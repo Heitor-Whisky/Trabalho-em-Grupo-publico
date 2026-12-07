@@ -7,6 +7,8 @@ on purpose: a proxy would pass for the real indicator. A denominator that can be
 The approximate EBITDA is ebit_ttm + dda_dva_ttm, the D&A of the value-added statement. ebitda_ttm takes the D&A of the income statement, dda_income_ttm, and stays null where its coverage was not
 proven: the approximate one covers 320 companies against 203 at 2024-12-31. Where both exist they agree in 11,602 of 11,606 v17 rows; in the other 4 the two D&A differ, by R$ 1 mil in three (rounding)
 and by R$ 433 mil in BR_CVM_016306 at 2012-06-30. Use ebitda_ttm when the strict scope matters.
+Against the EBITDA the companies print (calibration of 06/12/2026, data/audits/ebitda_divulgado_calibracao_20261129), ebitda_ttm is within 1% in about 92% of the weight; PANEL_NOTES
+carries the note to docs/conhecimento/INDICADORES.md, and ACHADOS.md has the rates, ranges, weights and limits.
 
 The DuPont factors multiply to roe_total_ttm: tax burden over continuing operations, the effect of discontinued operations, interest burden, EBIT margin, asset turnover and equity
 multiplier. Version 1 of the tax burden took the total net income, which mixes in discontinued operations.
@@ -20,6 +22,10 @@ from marketdata.fundamentals.derived import REGISTRY, Indicator, check_published
 PUBLISHED = Path(__file__).resolve().parents[1] / "resources/catalogo_publicado.json"
 
 EBITDA = "(ebit_ttm + dda_dva_ttm)"
+PANEL_NOTES = {
+    "ebitda_ttm": "Contra o EBITDA divulgado sem ajuste (calibração de 06/12/2026, pesos W1), coincide dentro de 1% em cerca de 92% do peso, com erro mediano zero; o ebitda_estimated_ttm, "
+                  "em 70% a 76%. Só 8 dos 62 valores divulgados provam a definição da CVM: os outros são \"EBITDA\" sem qualificador. Contra o ajustado, a diferença absoluta mediana vai de 9,5% a 20,4%",
+}
 ENTRIES = {
     "Rentabilidade": [
         ("roe_owners_ttm", "net_income_owners_ttm / pos(equity_controlling_average)", "ROE dos controladores: lucro atribuível sobre PL médio dos controladores", "razão"),

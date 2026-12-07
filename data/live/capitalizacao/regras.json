@@ -1,7 +1,7 @@
 {
  "id": "capitalizacao_unica_20261203",
  "data": "2026-12-05",
- "decisao": "Regras da capitalização única (data/research/ff3_capitalizacao_unica_20261203/corrigir.py), iguais para todas as companhias, decididas pelo pesquisador de 29/11 a 05/12/2026: escopo de B nos meses que a formação lê (04/12), tesouraria T2 (04/12), outra posição da mesma data quando a escolhida é só aumento (05/12), janela de 30 dias da data ex (05/12), C com limite 1000 (29/11, 7d item 2, opção a); regra b da marca (05/12). Explicação: data/audits/capitalizacao_unica_20261203/LEIA_ME.md.",
+ "decisao": "Regras da capitalização única (data/research/ff3_capitalizacao_unica_20261203/corrigir.py), iguais para todas as companhias, decididas pelo pesquisador de 29/11 a 05/12/2026: escopo de B nos meses que a formação lê (04/12), tesouraria T2 (04/12), outra posição da mesma data quando a escolhida é só aumento (05/12), janela de 30 dias da data ex (05/12), C com limite 1000 (29/11, 7d item 2, opção a); regra b da marca (05/12). Explicação: data/audits/capitalizacao_unica_20261203/LEIA_ME.md. Mês novo (pendência 0o, etapa 4), aprovado pelo pesquisador em 07/12/2026 (D1, D2, D3 e D5 do plano): EMENDA congelar (os meses até o último mês completo ficam iguais à tabela vigente; só entram os posteriores; as diferenças da linha-base nova no passado são listadas, sem aplicar); MES_COMPLETO ultimo_pregao_b3 (o mês é completo só se a data do preço d é o último pregão do mês); correções de estrutura em estruturais.json; erro provado num registro único (erro_provado.csv); DETECTOR_RAZAO_SERIE só aponta casos, nunca muda valor. Fontes de C no mês novo (etapa 5), aprovadas em 07/12/2026 (D7 e D8): nas linhas posteriores ao mês congelado, o capital social do último FRE dos dados abertos (todos os anos, de 2010 ao corrente) entregue até a e o patrimônio líquido do release conhecido até a, com o mesmo LIMITE_C nas duas razões; sem capital, sem patrimônio ou com patrimônio não positivo, a linha fica fora do alcance do teste; os meses congelados ficam com o teste já feito (FREs até 2020), desigualdade registrada como errata para a próxima base.",
  "ESCOPO_B": ["2011-06", "2011-09", "2011-12", "2012-03"],
  "TIPOS_B": ["emitido", "integralizado", "subscrito"],
  "K_AUMENTO": 0.5,
@@ -15,5 +15,9 @@
  "LIMITE_C": 1000,
  "LIMITE_BUSCA_C": 100,
  "REGRA_MARCA": "b",
- "TOLERANCIA_MARCA": 1e-12
+ "TOLERANCIA_MARCA": 1e-12,
+ "EMENDA": "congelar",
+ "MES_COMPLETO": "ultimo_pregao_b3",
+ "DETECTOR_RAZAO_SERIE": 2.0,
+ "DETECTOR_RAZAO_SERIE_nota": "aponta à curadoria a linha de mês novo cujo valor difere da série de mercado (mktcap_serie_v2) mais desta razão, para cima ou para baixo; é a porta |ln(me/série)| > ln 2 das curadorias anteriores e nunca muda valor"
 }

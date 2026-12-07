@@ -17,13 +17,37 @@ de ações vezes preço no fim do mês. A formação lê só a linha mensal, e d
 A trava de cobertura (cobertura) para quando o mês não tem linha mensal nenhuma: a formação junta a capitalização à esquerda, e um mês ausente daria
 valor de mercado vazio a todas as companhias sem erro.
 
-Fora daqui, por depender de decisões pendentes do pesquisador (plano da 0o, D1 a D8): a emenda do mês novo, o mês 2026-10, as correções de
-estrutura e as fontes de C para meses novos (etapas 4 e 5).
+O mês novo (etapa 4, decisões D1, D2, D3 e D5 do pesquisador em 07/12/2026), com --anterior (a tabela vigente):
+
+    python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <linha-base nova do FF3> --anterior <tabela vigente> \
+        --regras data/live/capitalizacao --saida <pasta> --mes-cobertura <AAAA-MM> [--ultimo-mes-congelado AAAA-MM]
+
+- emendar (D1): os meses até o último mês completo ficam congelados, iguais à tabela vigente; só entram as linhas posteriores da linha-base nova; as
+  diferenças da linha-base nova nos meses congelados vão para diferencas_passado.csv, sem aplicar.
+- mês completo (D2): a data do preço d é o último pregão da B3 no mês. 2026-10 (d = 01/10/2026) não é completo e é substituído pela linha nova.
+- correções de estrutura (D3, estruturais.json): valem nos meses novos enquanto o documento lido na linha mostra a mesma estrutura; se contradiz, a
+  execução para e o caso vai à curadoria. As pendentes ficam NA com causa.
+- erro provado (D5, erro_provado.csv): o registro único das correções com documento, copiado das camadas já aplicadas; vale no mês do registro.
+  O detector (apontar) só aponta casos, nunca muda valor.
+
+As fontes de C para meses novos (etapa 5, decisões D7 e D8):
+
+    python -m marketdata atualizar fre-capital <rotulo> --saida <pasta nova, fora do projeto>     (baixar_fre: o FRE de 2010 ao ano corrente)
+    python -m marketdata atualizar capitalizacao ... --anterior <tabela vigente> --fre-capital <pasta> --patrimonio <release>
+
+- capital_conhecido: o capital social do último FRE entregue até a (porta de medir_limite.py.txt); patrimonio_conhecido: o equity_total do release
+  com data de conhecimento até a, pela camada de leitura. LIMITE_C nas duas razões; sem capital, sem PL ou com PL não positivo, fora do alcance.
+- só as linhas novas (depois do mês congelado) usam essas fontes; os meses até 2026-09 ficam com o teste já feito (FREs até 2020, D8); o 2026-10
+  da vigente, incompleto, é substituído pela linha nova (D2) e passa por C com as fontes novas.
 """
+import csv
+import io
 import json
 import math
 import re
 import shutil
+import warnings
+import zipfile
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Optional
@@ -51,8 +75,9 @@ SAIDA_CORRECOES = "correcoes_capitalizacao_unica.csv"
 SAIDA_LOG = "log_marca.csv"
 
 REGRAS_CHAVES = {"id", "data", "decisao", "ESCOPO_B", "TIPOS_B", "K_AUMENTO", "AUMENTO_OUTRA_POSICAO", "TESOURARIA", "EVENTOS", "JANELA_EX_DIAS", "TOL_PROVA",
-                 "FATOR_SALTO", "FATOR_SALTO_nota", "LIMITE_C", "LIMITE_BUSCA_C", "REGRA_MARCA", "TOLERANCIA_MARCA"}
-REGRAS_OBRIGATORIAS = REGRAS_CHAVES - {"FATOR_SALTO_nota"}
+                 "FATOR_SALTO", "FATOR_SALTO_nota", "LIMITE_C", "LIMITE_BUSCA_C", "REGRA_MARCA", "TOLERANCIA_MARCA", "EMENDA", "MES_COMPLETO",
+                 "DETECTOR_RAZAO_SERIE", "DETECTOR_RAZAO_SERIE_nota"}
+REGRAS_OBRIGATORIAS = REGRAS_CHAVES - {"FATOR_SALTO_nota", "DETECTOR_RAZAO_SERIE_nota"}
 COMPANHIA = re.compile(r"BR_CVM_|company_id|(?<![\d-])\d{6}(?![\d-])")  # o identificador ou o código CVM de seis dígitos
 COMPANHIA_TEXTO = re.compile(r"BR_CVM_|company_id")
 ESPERADO_CONTAGENS = ("A", "B", "C", "causas_B", "eventos_B", "teste_C")
@@ -74,6 +99,53 @@ TOL = 1e-6
 KEY = ["company_id", "ano_mes", "finalidade"]
 
 
+# --- identidade dos dados de um parquet --------------------------------------------------------------------------------------------------------------
+
+CREATED_BY_NORMALIZADO = b"normalizado"
+
+
+def _varint(n: int) -> bytes:
+    out = bytearray()
+    while True:
+        b, n = n & 0x7F, n >> 7
+        out.append(b | (0x80 if n else 0))
+        if not n:
+            return bytes(out)
+
+
+def sha256_parquet_dados(caminho) -> str:
+    """O sha256 do parquet com o campo created_by do rodapé trocado por um texto fixo. Esse campo traz a versão e o build da biblioteca que gravou
+    ("Polars (python) version 2.1.0 (build ...)"), e o mesmo polars 2.1.0 grava build <unknown> no PC e o hash do build no contêiner: os bytes de
+    dados e o resto do rodapé são os mesmos. Este sha256 identifica os dados sem depender do build; o sha256 do arquivo continua no manifest.
+    Para se o created_by não aparece uma vez só no rodapé (aí não há como normalizar sem ler o thrift inteiro)."""
+    import hashlib
+    import struct
+
+    import pyarrow.parquet as pq
+
+    b = Path(caminho).read_bytes()
+    if b[:4] != b"PAR1" or b[-4:] != b"PAR1":
+        raise SystemExit(f"{caminho}: não é parquet")
+    n = struct.unpack("<I", b[-8:-4])[0]
+    corpo, rodape = b[:-8 - n], b[-8 - n:-8]
+    cb = (pq.read_metadata(caminho).created_by or "").encode("utf8")
+    alvo = _varint(len(cb)) + cb
+    if not cb or rodape.count(alvo) != 1:
+        raise SystemExit(f"{caminho}: created_by {cb!r} não aparece uma vez só no rodapé")
+    rodape = rodape.replace(alvo, _varint(len(CREATED_BY_NORMALIZADO)) + CREATED_BY_NORMALIZADO)
+    return hashlib.sha256(corpo + rodape + struct.pack("<I", len(rodape)) + b"PAR1").hexdigest()
+
+
+def _sha256_dados_insumo(caminho) -> dict:
+    """O sha256 dos dados de um insumo parquet, para o manifest. É informativo (o sha256 do arquivo é a identidade do insumo): um parquet válido que
+    não se normaliza (gravado por outra ferramenta, ou com o created_by repetido no rodapé) fica com null e a causa, sem parar a execução. A tabela de
+    saída continua parando (sha256_parquet_dados)."""
+    try:
+        return {"sha256_dados": sha256_parquet_dados(caminho)}
+    except SystemExit as e:
+        return {"sha256_dados": None, "sha256_dados_causa": str(e)}
+
+
 # --- regras ----------------------------------------------------------------------------------------------------------------------------------------
 
 def _textos(value):
@@ -93,7 +165,7 @@ def validar_regras(regras: dict) -> dict:
     faltam, sobram = REGRAS_OBRIGATORIAS - set(regras), set(regras) - REGRAS_CHAVES
     if faltam or sobram:
         raise SystemExit(f"regras.json: faltam {sorted(faltam)}, sobram {sorted(sobram)}")
-    livres = ("decisao", "FATOR_SALTO_nota")  # texto livre: só o identificador da companhia conta (um número de seis dígitos pode ser outra coisa)
+    livres = ("decisao", "FATOR_SALTO_nota", "DETECTOR_RAZAO_SERIE_nota")  # texto livre: só o identificador da companhia conta (um número de seis dígitos pode ser outra coisa)
     citam = [t for k, v in regras.items() for t in _textos({k: v}) if (COMPANHIA if k not in livres else COMPANHIA_TEXTO).search(t)]
     if citam:
         raise SystemExit(f"regras.json cita companhia ({citam}): caso por companhia vai em conferidos.json, com documento e motivo")
@@ -181,8 +253,8 @@ def posicoes_fre(fre: pl.DataFrame) -> dict:
     return pos
 
 
-def capital_conhecido(ps: list, a) -> Optional[float]:
-    """Capital social em reais conhecido até a, como medir_limite.py: por documento, a aprovação mais recente (empate, o maior valor), autorizado
+def capital_conhecido_posicoes(ps: list, a) -> Optional[float]:
+    """Capital social em reais conhecido até a, nas posições lidas dos pacotes do FRE (parte B), como medir_limite.py: por documento, a aprovação mais recente (empate, o maior valor), autorizado
     fora, aprovação até a entrega; vale o último documento entregue até a."""
     by_doc = {}
     for p in ps:
@@ -384,7 +456,7 @@ def parte_c(tabela_pos_b: pl.DataFrame, fix_b: pl.DataFrame, posicoes: dict, ext
     for r in m.iter_rows(named=True):
         me = r["me_documental"]
         if r["@b"]:
-            cap, pl_ = capital_conhecido(posicoes.get(r["company_id"], []), r["a"]), None
+            cap, pl_ = capital_conhecido_posicoes(posicoes.get(r["company_id"], []), r["a"]), None
             teste = "b_sem_capital" if cap is None else "b_capital_ate_limite" if me / cap <= limite else "b_falta_patrimonio"
             if teste == "b_falta_patrimonio":
                 raise SystemExit(f"parte C: {r['company_id']} {r['ano_mes']} de B com valor/capital > {limite}; o patrimônio não está aqui")
@@ -542,6 +614,912 @@ def cobertura(tabela: pl.DataFrame, mes: str) -> dict:
     return {"mes": mes, "linhas": len(agora), "mes_anterior": antes_mes, "linhas_mes_anterior": len(antes), "somem": sorted(antes - agora)}
 
 
+# --- mês novo: calendário e mês completo (D2) ----------------------------------------------------------------------------------------------------
+
+def _pascoa(ano: int) -> date:
+    """Domingo de Páscoa (algoritmo de Meeus, calendário gregoriano)."""
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d, e = b // 4, b % 4
+    g = (b - (b + 8) // 25 + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    m7 = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * m7) // 451
+    return date(ano, (h + m7 - 7 * m + 114) // 31, (h + m7 - 7 * m + 114) % 31 + 1)
+
+
+def dias_sem_pregao(ano: int) -> set:
+    """Dias úteis sem pregão na B3: os feriados nacionais (Carnaval, Sexta-feira Santa e Corpus Christi pela Páscoa; Consciência Negra desde 2024),
+    24 e 25/12 e o último dia útil do ano. Formato do calendário, não regra: o teste confere que ele dá a data d de todos os meses completos da
+    capitalização de 03/12/2026 (2010-01 a 2026-09, mensal e dezembro)."""
+    p = _pascoa(ano)
+    dias = {p - timedelta(days=48), p - timedelta(days=47), p - timedelta(days=2), p + timedelta(days=60)}
+    dias |= {date(ano, m, d) for m, d in ((1, 1), (4, 21), (5, 1), (9, 7), (10, 12), (11, 2), (11, 15), (12, 24), (12, 25), (12, 31))}
+    if ano >= 2024:
+        dias.add(date(ano, 11, 20))
+    fim = date(ano, 12, 31)
+    while fim.weekday() >= 5:
+        fim -= timedelta(days=1)
+    return dias | {fim}
+
+
+def ultimo_pregao(ano_mes: str) -> date:
+    """O último pregão da B3 no mês AAAA-MM."""
+    y, m = int(ano_mes[:4]), int(ano_mes[5:7])
+    d = date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)
+    fora = dias_sem_pregao(y)
+    while d.weekday() >= 5 or d in fora:
+        d -= timedelta(days=1)
+    return d
+
+
+def linha_completa(tabela: pl.DataFrame) -> pl.Series:
+    """Regra MES_COMPLETO (D2), igual para todas as linhas: a linha é completa quando a data do preço d é o último pregão do mês da linha (ano_mes).
+    Para (SystemExit) se d cai depois do último pregão ou fora do mês: o calendário ou a linha estão errados."""
+    ult = {m: ultimo_pregao(m) for m in tabela["ano_mes"].unique().to_list()}
+    lp = tabela["ano_mes"].replace_strict(ult, return_dtype=pl.Date)
+    d = tabela["d"]
+    fora = tabela.filter((d > lp) | (d.dt.strftime("%Y-%m") != tabela["ano_mes"]))
+    if fora.height:
+        raise SystemExit(f"data do preço d depois do último pregão ou fora do mês: {fora.select('company_id', 'ano_mes', 'finalidade', 'd').head(5).rows()}")
+    return (d == lp).fill_null(False).alias("completa")
+
+
+def meses_completos(tabela: pl.DataFrame) -> dict:
+    """{ano_mes: completo}: o mês é completo quando todas as suas linhas são."""
+    t = tabela.select("ano_mes", linha_completa(tabela))
+    return dict(t.group_by("ano_mes").agg(pl.col("completa").all()).sort("ano_mes").iter_rows())
+
+
+def ultimo_mes_completo(vigente: pl.DataFrame) -> str:
+    """O último mês completo da tabela vigente: o ultimo_mes_congelado quando quem chama não o dá."""
+    completos = [m for m, ok in meses_completos(vigente).items() if ok]
+    if not completos:
+        raise SystemExit("a tabela vigente não tem mês completo")
+    return max(completos)
+
+
+# --- mês novo: a emenda (D1) -----------------------------------------------------------------------------------------------------------------------
+
+# as camadas de correção da tabela vigente, da mais antiga à mais nova: (coluna da correção, coluna do valor antes dela)
+CAMADAS_TABELA = (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
+                  ("correcao_auditoria", "me_documental_antes_auditoria"), ("correcao_unica", "me_documental_antes_unica"),
+                  ("correcao_mes_novo", "me_documental_antes_mes_novo"))
+ENTROU = "entrou_apos_congelado"  # o ultimo_mes_congelado da execução em que a linha entrou; fica com a linha quando ela é congelada
+TIPOS_APLICADOS = ["substituida_posterior_ao_congelado", "substituida_mes_incompleto", "retirada_sem_linha_nova"]  # depois do congelado
+DIF_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "tipo": pl.String, "d_vigente": pl.Date, "d_base_nova": pl.Date,
+              "me_vigente": pl.Float64, "me_vigente_linha_base": pl.Float64, "me_base_nova": pl.Float64, "correcoes_vigentes": pl.String,
+              "aplicado": pl.Boolean}
+
+
+def _ym(ano_mes: str) -> str:
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", str(ano_mes or "")):
+        raise SystemExit(f"mês {ano_mes!r} fora do formato AAAA-MM")
+    return ano_mes
+
+
+def linha_base_vigente(vigente: pl.DataFrame) -> pl.Expr:
+    """O me_documental da linha-base de que a tabela vigente partiu: o valor antes da camada de correção mais antiga que decidiu a linha (vazio, se
+    ela era vazia); sem correção, o próprio me_documental. É com ele que a linha-base nova se compara: uma linha corrigida cuja linha-base não mudou
+    não é diferença."""
+    out = pl.col("me_documental")
+    for corr, antes in reversed([c for c in CAMADAS_TABELA if c[0] in vigente.columns]):
+        out = pl.when(pl.col(corr).is_not_null()).then(pl.col(antes)).otherwise(out)
+    return out
+
+
+def _correcoes_vigentes(vigente: pl.DataFrame) -> pl.Expr:
+    cols = [corr for corr, _ in CAMADAS_TABELA if corr in vigente.columns]
+    if not cols:
+        return pl.lit(None, pl.String)
+    return pl.concat_str([pl.when(pl.col(c).is_not_null()).then(pl.lit(c + "=") + pl.col(c)) for c in cols], separator="; ", ignore_nulls=True).replace("", None)
+
+
+def _diferente(a: pl.Expr, b: pl.Expr) -> pl.Expr:
+    return (a.is_null() != b.is_null()) | (a.is_not_null() & b.is_not_null() & ((a - b).abs() > TOL * b.abs()))
+
+
+def conferir_data_de_conhecimento(linhas: pl.DataFrame) -> None:
+    """Trava de look-ahead das linhas novas, igual para todas: a data do preço d e a entrega de cada documento lido (as colunas pub_*) não podem ser
+    posteriores à data de conhecimento a da linha. As regras do mês novo (a de estrutura lê doc_PN e pub_PN) confiam nisso; uma linha que lê o
+    futuro para a execução (SystemExit), e o caso vai ao FF3 ou à curadoria."""
+    a = pl.col("a").cast(pl.Date)
+    datas = ["d"] + sorted(c for c in linhas.columns if c.startswith("pub_"))
+    erros = []
+    for c in datas:
+        fut = linhas.filter(pl.col(c).cast(pl.Date) > a)
+        if fut.height:
+            erros.append(f"{c} depois de a em {fut.height} linhas, por exemplo {fut.select('company_id', 'ano_mes', 'finalidade', c, 'a').head(3).rows()}")
+    if erros:
+        raise SystemExit("look-ahead na linha-base nova: " + "; ".join(erros))
+
+
+def emendar(vigente: pl.DataFrame, linha_base_nova: pl.DataFrame, ultimo_mes_congelado: str, regras: dict):
+    """Decisão D1 (EMENDA congelar): os meses até ultimo_mes_congelado ficam iguais à tabela vigente; só entram as linhas da linha-base nova dos meses
+    posteriores; as diferenças da linha-base nova nos meses congelados vão para a lista de diferenças, sem aplicar (a curadoria decide, com documento).
+    As linhas vigentes dos meses posteriores (2026-10, cujo preço é de 01/10, pela D2) são substituídas e também listadas; a que a linha-base nova
+    não traz sai da tabela e é listada como retirada_sem_linha_nova (lista, não para: a regra da companhia que some, D4).
+
+    Devolve (tabela, diferencas). A tabela tem as colunas da vigente (mais ENTROU), as congeladas na ordem da vigente e depois as novas na ordem da
+    linha-base. Para se: o mês congelado não é completo, um mês até ele não é completo, a linha-base nova traz coluna que a vigente não tem ou chave
+    repetida, não traz nenhuma linha depois do congelado, ou uma linha nova lê o futuro (conferir_data_de_conhecimento)."""
+    if regras.get("EMENDA") != "congelar" or regras.get("MES_COMPLETO") != "ultimo_pregao_b3":
+        raise SystemExit("regras.json: EMENDA congelar e MES_COMPLETO ultimo_pregao_b3 são as únicas implementadas (D1 e D2)")
+    u = _ym(ultimo_mes_congelado)
+    for nome, t in (("vigente", vigente), ("linha-base nova", linha_base_nova)):
+        if t.select(KEY).is_duplicated().any():
+            raise SystemExit(f"tabela {nome} com linha repetida (company_id, ano_mes, finalidade)")
+    completos = meses_completos(vigente)
+    if not completos.get(u):
+        raise SystemExit(f"o mês congelado {u} não é mês completo da tabela vigente (o preço não é do último pregão, ou o mês não existe): só mês completo congela")
+    abertos = [m for m, ok in completos.items() if m <= u and not ok]
+    if abertos:
+        raise SystemExit(f"meses não completos até o congelado {u}: {abertos}; conferir antes de congelar")
+    sobra = [c for c in linha_base_nova.columns if c not in vigente.columns]
+    if sobra:
+        raise SystemExit(f"a linha-base nova traz colunas que a tabela vigente não tem: {sobra}; conferir o FF3 antes de emendar")
+    for c in KEY + ["me_documental", "d", "a"]:
+        if c not in linha_base_nova.columns:
+            raise SystemExit(f"a linha-base nova não tem a coluna {c}")
+    cols = vigente.columns + ([ENTROU] if ENTROU not in vigente.columns else [])
+    vig = vigente if ENTROU in vigente.columns else vigente.with_columns(pl.lit(None, pl.String).alias(ENTROU))
+    schema = vig.schema
+    congeladas = vig.filter(pl.col("ano_mes") <= u)
+    novas = linha_base_nova.filter(pl.col("ano_mes") > u)
+    if not novas.height:
+        raise SystemExit(f"a linha-base nova não tem linha depois do mês congelado {u}")
+    conferir_data_de_conhecimento(novas)
+    novas = novas.select([pl.col(c).cast(schema[c], strict=True) if c in novas.columns else pl.lit(None, schema[c]).alias(c) for c in cols]
+                         ).with_columns(pl.lit(u).alias(ENTROU))
+    tabela = pl.concat([congeladas.select(cols), novas])
+
+    # diferenças no passado: a linha-base nova contra a linha-base da vigente, linha a linha, nos meses congelados
+    v = congeladas.select(*KEY, pl.col("d").alias("d_vigente"), pl.col("me_documental").alias("me_vigente"),
+                          linha_base_vigente(vigente).alias("me_vigente_linha_base"), _correcoes_vigentes(vigente).alias("correcoes_vigentes"))
+    b = linha_base_nova.filter(pl.col("ano_mes") <= u).select(*KEY, pl.col("d").cast(pl.Date).alias("d_base_nova"),
+                                                               pl.col("me_documental").cast(pl.Float64).alias("me_base_nova"))
+    j = v.join(b, on=KEY, how="full", coalesce=True)
+    j = j.with_columns(pl.when(pl.col("d_vigente").is_null()).then(pl.lit("so_na_base_nova")).when(pl.col("d_base_nova").is_null())
+                       .then(pl.lit("so_na_vigente")).when(_diferente(pl.col("me_base_nova"), pl.col("me_vigente_linha_base")))
+                       .then(pl.lit("valor_diferente")).otherwise(None).alias("tipo")).filter(pl.col("tipo").is_not_null())
+    # os meses depois do congelado: a linha vigente é substituída pela nova (o mês não completo pela D2)
+    s = vig.filter(pl.col("ano_mes") > u)
+    s = s.select(*KEY, pl.col("d").alias("d_vigente"), pl.col("me_documental").alias("me_vigente"), linha_base_vigente(vigente).alias("me_vigente_linha_base"),
+                 _correcoes_vigentes(vigente).alias("correcoes_vigentes"), linha_completa(s).alias("@completa"))
+    # a linha vigente que a linha-base nova não traz sai da tabela (como a companhia que some da trava de cobertura, D4: lista, não para)
+    s = s.join(novas.select(*KEY, pl.col("d").alias("d_base_nova"), pl.col("me_documental").alias("me_base_nova")), on=KEY, how="left").with_columns(
+        pl.when(pl.col("d_base_nova").is_null()).then(pl.lit("retirada_sem_linha_nova")).when(pl.col("@completa"))
+        .then(pl.lit("substituida_posterior_ao_congelado")).otherwise(pl.lit("substituida_mes_incompleto")).alias("tipo"))
+    dif = pl.concat([j.select(list(DIF_SCHEMA)[:-1]), s.select(list(DIF_SCHEMA)[:-1])]).with_columns(
+        pl.col("tipo").is_in(TIPOS_APLICADOS).alias("aplicado"))
+    return tabela, dif.select(list(DIF_SCHEMA)).cast(DIF_SCHEMA).sort("tipo", "company_id", "ano_mes", "finalidade")
+
+
+# --- mês novo: registro do erro provado (D5) ------------------------------------------------------------------------------------------------------
+
+ERRO_PROVADO = "erro_provado.csv"
+ERRO_PROVADO_FONTES = "erro_provado_fontes.json"
+ERRO_PROVADO_COLUNAS = ["company_id", "ano_mes", "antes", "depois", "documento", "sha256", "motivo", "camada"]
+SHA = re.compile(r"[0-9a-f]{64}")
+
+
+def _shas(texto: str) -> list:
+    return [s.strip() for s in str(texto or "").split("|") if s.strip()]
+
+
+def validar_erro_provado(reg: pl.DataFrame) -> pl.DataFrame:
+    """erro_provado.csv, lido como texto: as colunas na ordem; companhia, mês, documento, sha256, motivo e camada sempre; antes e depois números ou
+    vazios; sha256 um ou mais (separados por |) de 64 hexadecimais, também quando o depois é vazio (a linha vira NA com causa: o documento que prova
+    a causa também precisa de sha256; decisão "Exigir sempre", 07/12/2026); uma linha por companhia, mês e camada."""
+    if reg.columns != ERRO_PROVADO_COLUNAS:
+        raise SystemExit(f"{ERRO_PROVADO}: colunas {reg.columns}, esperado {ERRO_PROVADO_COLUNAS}")
+    erros = []
+    for i, r in enumerate(reg.iter_rows(named=True), 2):
+        if not re.fullmatch(r"BR_CVM_\d{6}", r["company_id"] or "") or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", r["ano_mes"] or ""):
+            erros.append(f"linha {i}: companhia ou mês fora do formato")
+        for k in ("documento", "motivo", "camada"):
+            if not str(r[k] or "").strip():
+                erros.append(f"linha {i}: sem {k}")
+        for k in ("antes", "depois"):
+            try:
+                float(r[k]) if r[k] not in (None, "") else None
+            except ValueError:
+                erros.append(f"linha {i}: {k} {r[k]!r} não é número")
+        shas = _shas(r["sha256"])
+        if not shas or any(not SHA.fullmatch(s) for s in shas):
+            erros.append(f"linha {i}: sha256 ausente ou fora do formato ({r['company_id']} {r['ano_mes']})")
+    if reg.select("company_id", "ano_mes", "camada").is_duplicated().any():
+        erros.append("linha repetida (companhia, mês e camada)")
+    if erros:
+        raise SystemExit(f"{ERRO_PROVADO}: " + "; ".join(erros[:10]))
+    return reg
+
+
+def ler_erro_provado(pasta) -> pl.DataFrame:
+    return validar_erro_provado(pl.read_csv(Path(pasta) / ERRO_PROVADO, infer_schema_length=0))
+
+
+def _fonte(f: dict, raiz: Path) -> Path:
+    """Um arquivo das fontes do registro, com o sha256 conferido contra o registrado e o registrado contra o manifesto que o gravou."""
+    p = _caminho(f["caminho"], raiz)
+    if not p.is_file():
+        raise SystemExit(f"fonte do erro provado ausente: {f['caminho']}")
+    if compute_file_sha256(p) != f["sha256"]:
+        raise SystemExit(f"fonte do erro provado {f['caminho']} com sha256 diferente do registrado")
+    if f.get("atestado_em") and f["sha256"] not in _caminho(f["atestado_em"], raiz).read_text("utf8"):
+        raise SystemExit(f"o sha256 de {f['caminho']} não está em {f['atestado_em']}")
+    return p
+
+
+def _qtd(x) -> str:
+    v = float(x)
+    return f"{int(v):_}".replace("_", ".") if v == int(v) else str(x)
+
+
+def _atestado_substituicao(s: dict, zsha: str, dq: dict, raiz: Path) -> str:
+    """O atestado de uma substituição: o documento que dá a quantidade, no zip e com o sha256 que o registro vai citar, juntos numa linha.
+    - atestado_em .csv (formato de documentos.csv, gravado pelo levantamento no PC): uma linha só da companhia com id_doc igual ao documento, o zip,
+      o zip_sha256 igual ao do zip em documentos.csv, situação encontrado e a quantidade ON igual à que o FF3 leu do documento de quebra. Devolve "".
+    - qualquer outro arquivo: só com o campo pendente (a causa) dito, e o documento citado no arquivo; a pendência entra no motivo do registro.
+      É o estado de transição até o levantamento no PC gravar a linha; o teste exige o .csv quando o pendente sai."""
+    arq = _caminho(s["atestado_em"], raiz)
+    if arq.suffix != ".csv":
+        if not str(s.get("pendente") or "").strip():
+            raise SystemExit(f"correcao_v15_3: a substituição do {s['doc_quebra']} pelo {s['documento']} pede um atestado .csv com o documento, o zip e o "
+                             f"sha256 numa linha; {s['atestado_em']} só vale com a causa em pendente")
+        if s["documento"] not in arq.read_text("utf8"):
+            raise SystemExit(f"correcao_v15_3: o documento {s['documento']} da substituição não está em {s['atestado_em']}")
+        return s["pendente"].strip()
+    if s.get("pendente"):
+        raise SystemExit(f"correcao_v15_3: a substituição do {s['doc_quebra']} tem atestado .csv e pendente ao mesmo tempo")
+    at = _ler_csv(arq, infer_schema_length=0).filter((pl.col("company_id") == s["company_id"]) & (pl.col("id_doc") == s["documento"]))
+    if at.height != 1:
+        raise SystemExit(f"correcao_v15_3: o documento {s['documento']} da substituição não está em {s['atestado_em']} numa linha só")
+    a = at.row(0, named=True)
+    erros = [f"{k} {a[k]!r}, esperado {v!r}" for k, v in (("zip", s["zip"]), ("zip_sha256", zsha), ("situacao", "encontrado")) if a[k] != v]
+    if not erros and float(a["qt_on"] or "nan") != float(dq["q_on_ff3"]):
+        erros.append(f"qt_on {a['qt_on']!r}, esperado a quantidade que o FF3 leu do {s['doc_quebra']} ({dq['q_on_ff3']})")
+    if erros:
+        raise SystemExit(f"correcao_v15_3: o atestado {s['atestado_em']} do documento {s['documento']} não confere: " + "; ".join(erros))
+    return ""
+
+
+def _camada_v15_3(c: dict, corr: pl.DataFrame, raiz: Path) -> pl.DataFrame:
+    """A correção de escala da v15.3 (127 linhas mensais, classe ON): antes e depois são o me_documental mensal antes e depois (me_antes_mes e
+    me_depois_mes, a mesma grandeza das outras camadas). O documento que prova o valor corrigido vem do levantamento de 07/12/2026 (linhas.csv e
+    documentos.csv, com o zip e o sha256 de cada documento), pela mesma regra para todas as companhias:
+    - papel quebra: o documento de quebra, o primeiro que traz a quantidade na escala certa;
+    - papel volta (a quantidade sobe por 10^k e volta): o documento do mês e o da volta;
+    - documento de quebra sem quantidade nos dados abertos: só com uma substituição em erro_provado_fontes.json, que nomeia o documento que dá a
+      quantidade e o arquivo que o atesta (_atestado_substituicao: o documento, o zip e o sha256 numa linha); o sha256 do zip vem de documentos.csv e
+      tem de ser o do atestado. Sem ela, para.
+    O motivo traz a evidência da v15.3 e o documento do mês (o que o FF3 leu, com a quantidade igual a q_antes)."""
+    texto = {"infer_schema_length": 0}
+    lin = _ler_csv(_fonte(c["linhas"], raiz), **texto)
+    docs = _ler_csv(_fonte(c["documentos"], raiz), **texto)
+    por_doc = {(r["company_id"], r["id_doc"]): r for r in docs.iter_rows(named=True)}
+    sha_zip = {}
+    for r in docs.iter_rows(named=True):
+        sha_zip.setdefault(r["zip"], set()).add(r["zip_sha256"])
+    subs = {}
+    for s in c.get("substituicoes", []):
+        if len(sha_zip.get(s["zip"], ())) != 1:
+            raise SystemExit(f"correcao_v15_3: o zip {s['zip']} da substituição não tem um sha256 só em documentos.csv")
+        zsha = next(iter(sha_zip[s["zip"]]))
+        dq = por_doc.get((s["company_id"], s["doc_quebra"]))
+        if dq is None:
+            raise SystemExit(f"correcao_v15_3: o documento de quebra {s['doc_quebra']} da substituição não está em documentos.csv")
+        subs[(s["company_id"], s["doc_quebra"])] = s | {"zip_sha256": zsha, "pendencia": _atestado_substituicao(s, zsha, dq, raiz)}
+    j = corr.join(lin, on=["company_id", "ano_mes", "classe"], how="left", suffix="_lin")
+    linhas = []
+    for r in j.iter_rows(named=True):
+        onde = f"{r['company_id']} {r['ano_mes']}"
+        if r["doc_mes"] is None or float(r["q_antes_lin"]) != float(r["q_antes"]) or float(r["q_depois_lin"]) != float(r["q_depois"]):
+            raise SystemExit(f"correcao_v15_3: {onde} sem a linha do levantamento, ou com outra quantidade")
+        dm, dq = por_doc[(r["company_id"], r["doc_mes"])], por_doc[(r["company_id"], r["doc_quebra"])]
+        if r["situacao_doc_mes"] != "encontrado" or float(r["qt_on_doc_mes_pacote"]) != float(r["q_antes"]):
+            raise SystemExit(f"correcao_v15_3: {onde}: o documento do mês {r['doc_mes']} não está no pacote com a quantidade q_antes")
+        mes = (f"Documento do mês: {r['tipo_doc_mes']} {r['doc_mes']} v{dm['versao']}, entregue em {dm['dt_receb']}, com {_qtd(r['q_antes'])} "
+               f"ações ON no pacote, igual a q_antes ({dm['zip']}, sha256 {dm['zip_sha256']}).")
+        quebra = f"{r['tipo_doc_quebra']} {r['doc_quebra']} v{dq['versao']}, entregue em {dq['dt_receb']}"
+        if r["situacao_doc_quebra"] == "encontrado":
+            documento, sha = f"{r['tipo_doc_quebra']} {r['doc_quebra']} ({dq['zip']})", dq["zip_sha256"]
+            extra = f"Documento de {r['papel_quebra']}: {quebra}, com {_qtd(r['qt_on_doc_quebra_pacote'])} ações ON no pacote."
+        elif (r["company_id"], r["doc_quebra"]) in subs:
+            s = subs[(r["company_id"], r["doc_quebra"])]
+            documento, sha = f"{s['tipo']} {s['documento']} ({s['zip']})", s["zip_sha256"]
+            extra = (f"Documento de {r['papel_quebra']}: {quebra} ({dq['zip']}, sha256 {dq['zip_sha256']}), sem quantidade nos dados abertos: "
+                     f"{dq['causa']}. Prova da quantidade: {s['motivo']}" + (f" Conferência pendente: {s['pendencia']}" if s["pendencia"] else ""))
+        else:
+            raise SystemExit(f"correcao_v15_3: {onde}: o documento de {r['papel_quebra']} {r['doc_quebra']} está {r['situacao_doc_quebra']}, sem substituição")
+        if r["papel_quebra"] == "volta":
+            documento, sha = f"{r['tipo_doc_mes']} {r['doc_mes']} ({dm['zip']}) | {documento}", f"{dm['zip_sha256']} | {sha}"
+        elif r["papel_quebra"] != "quebra":
+            raise SystemExit(f"correcao_v15_3: {onde}: papel {r['papel_quebra']} fora de quebra e volta")
+        linhas.append({"company_id": r["company_id"], "ano_mes": r["ano_mes"], "antes": r["me_antes_mes"], "depois": r["me_depois_mes"],
+                       "documento": documento, "sha256": sha, "motivo": f"{r['tipo']}: {r['evidencia']}. {mes} {extra}"})
+    return pl.DataFrame(linhas, schema={k: pl.String for k in ("company_id", "ano_mes", "antes", "depois", "documento", "sha256", "motivo")})
+
+
+def _complementar(f: pl.DataFrame, nome: str, complementos: list, raiz: Path) -> pl.DataFrame:
+    """Um documento conferido depois da camada (por exemplo, o zip e o sha256 achados no PC) completa uma linha dela sem mudar valor: só preenche o
+    sha256 vazio, o documento novo começa pelo da fonte, e o sha256 tem de estar no arquivo que registrou a conferência (atestado_em)."""
+    for k in complementos:
+        chave = (pl.col("company_id") == k["company_id"]) & (pl.col("ano_mes") == k["ano_mes"])
+        alvo = f.filter(chave)
+        if alvo.height != 1 or alvo["sha256"][0] not in (None, ""):
+            raise SystemExit(f"{nome}: complemento de {k['company_id']} {k['ano_mes']} sem uma linha só com sha256 vazio")
+        if not k["documento"].startswith(alvo["documento"][0]):
+            raise SystemExit(f"{nome}: complemento de {k['company_id']} {k['ano_mes']} muda o documento da fonte")
+        if not SHA.fullmatch(k["sha256"]) or k["sha256"] not in _caminho(k["atestado_em"], raiz).read_text("utf8"):
+            raise SystemExit(f"{nome}: o sha256 do complemento de {k['company_id']} {k['ano_mes']} não está em {k['atestado_em']}")
+        f = f.with_columns(pl.when(chave).then(pl.lit(k["documento"])).otherwise(pl.col("documento")).alias("documento"),
+                           pl.when(chave).then(pl.lit(k["sha256"])).otherwise(pl.col("sha256")).alias("sha256"),
+                           pl.when(chave).then(pl.col("motivo") + pl.lit(" " + k["motivo"])).otherwise(pl.col("motivo")).alias("motivo"))
+    return f
+
+
+def montar_erro_provado(raiz: Optional[Path] = None, fontes: Optional[Path] = None) -> pl.DataFrame:
+    """O registro único do erro provado (D5), copiado das camadas já aplicadas, sem mudar valor: correcao_v17, correcao_bloco8, correcao_auditoria, o
+    erro_provado da revisão da capitalização única (parte A) e a correção de escala da v15.3. Os valores antes e depois são o texto da fonte.
+    Documento, sha256 e motivo: na v17, o arquivo de evidência do manifesto cujo sha256 é o da correção; no Bloco 8 e na auditoria, a decisão da
+    curadoria (documento, arquivo e zip_sha256); na única, as colunas documentos, sha256 e motivo da revisão; na v15.3, o levantamento dos
+    documentos de 07/12/2026 (_camada_v15_3). Os complementos de uma camada (_complementar) só preenchem um sha256 que a fonte não trazia."""
+    raiz = Path(raiz or _raiz())
+    cfg = json.loads(Path(fontes or raiz / "data/live/capitalizacao" / ERRO_PROVADO_FONTES).read_text("utf8"))
+    texto = {"infer_schema_length": 0}
+    partes = []
+    for c in cfg["camadas"]:
+        nome, corr = c["camada"], _ler_csv(_fonte(c["correcoes"], raiz), **texto)
+        if nome == "correcao_v17":
+            ev = json.loads(_fonte(c["evidencias"], raiz).read_text("utf8"))["evidencias"]
+            por_sha = {v["sha256"]: k for k, v in ev.items()}
+            falta = corr.filter(~pl.col("sha256").is_in(list(por_sha)))
+            if falta.height:
+                raise SystemExit(f"correcao_v17: sha256 sem arquivo de evidência no manifesto: {falta.select('company_id', 'ano_mes').rows()}")
+            f = corr.select("company_id", "ano_mes", pl.col("me_antes_mes").alias("antes"), pl.col("me_depois_mes").alias("depois"),
+                            pl.col("sha256").replace_strict(por_sha).alias("documento"), "sha256",
+                            pl.concat_str(pl.col("tipo"), pl.lit(": "), pl.col("evidencia")).alias("motivo"))
+        elif nome in ("correcao_bloco8", "correcao_auditoria"):
+            sufixo = nome.removeprefix("correcao_")
+            dec = pl.concat([_ler_csv(_fonte(d, raiz), **texto).select("company_id", "ano_mes", "decisao", "regra", "evidencia", "documento", "zip", "zip_sha256")
+                             for d in c["decisoes"]]).filter(pl.col("decisao").is_in(["corrigir", "anular"]))
+            # a decisão que explica a correção é a da mesma companhia, mês e regra (uma decisão anterior de outra regra pode ter sido superada)
+            j = corr.join(dec, left_on=["company_id", "ano_mes", "correcao_" + sufixo], right_on=["company_id", "ano_mes", "regra"], how="left",
+                          coalesce=False)
+            sem = j.filter(pl.col("decisao").is_null())
+            if sem.height or j.height != corr.height:
+                raise SystemExit(f"{nome}: correção sem a decisão que a explica: {sem.select('company_id', 'ano_mes').rows()}")
+            doc = pl.concat_str(pl.col("documento"), pl.when(pl.col("zip").is_not_null()).then(pl.lit(" (") + pl.col("zip") + pl.lit(")")).otherwise(pl.lit("")))
+            f = j.select("company_id", "ano_mes", pl.col("me_documental_antes_" + sufixo).alias("antes"), pl.col("me_documental").alias("depois"),
+                         doc.alias("documento"), pl.col("zip_sha256").alias("sha256"),
+                         pl.concat_str(pl.col("regra"), pl.lit(": "), pl.col("evidencia")).alias("motivo"))
+        elif nome == "unica_A":
+            f = corr.filter(pl.col("veredito") == "erro_provado").select(
+                "company_id", pl.col("formacao").str.slice(0, 7).alias("ano_mes"), pl.col("valor_de_mercado_antes").alias("antes"),
+                pl.col("valor_de_mercado_depois").alias("depois"), pl.col("documentos").alias("documento"), "sha256", "motivo")
+        elif nome == "correcao_v15_3":
+            f = _camada_v15_3(c, corr, raiz)
+        else:
+            raise SystemExit(f"{ERRO_PROVADO_FONTES}: camada {nome} desconhecida")
+        f = _complementar(f, nome, c.get("complementos", []), raiz)
+        partes.append(f.with_columns(pl.lit(nome).alias("camada")))
+    reg = pl.concat(partes).select(ERRO_PROVADO_COLUNAS)
+    return validar_erro_provado(reg)
+
+
+# --- mês novo: correções de estrutura (D3) --------------------------------------------------------------------------------------------------------
+
+ESTRUTURAIS = "estruturais.json"
+TIPOS_ESTRUTURA = {"classe_a_somar": {"coluna_quantidade", "coluna_preco", "colunas_fora_da_soma"},
+                   "escala_classe": {"classe", "fator", "quantidade_lida"}}
+
+
+def validar_estruturais(est: dict) -> dict:
+    """estruturais.json: regras (correções de estrutura) e pendentes (companhias cujo mês novo fica NA com causa até a triagem); cada entrada com
+    company_id, documento, sha256 (um ou mais, separados por |) e motivo; regra com tipo classe_a_somar ou escala_classe. Uma entrada por companhia."""
+    if set(est) - {"id", "data", "decisao", "nota", "regras", "pendentes"} or not {"regras", "pendentes"} <= set(est):
+        raise SystemExit(f"{ESTRUTURAIS}: as listas são regras e pendentes")
+    vistos = set()
+    for lista in ("regras", "pendentes"):
+        for e in est[lista]:
+            cid = e.get("company_id")
+            shas = _shas(e.get("sha256"))
+            if (not re.fullmatch(r"BR_CVM_\d{6}", cid or "") or not str(e.get("documento") or "").strip() or not shas
+                    or any(not SHA.fullmatch(s) for s in shas) or not str(e.get("motivo") or "").strip()):
+                raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} sem documento, sha256 ou motivo")
+            if cid in vistos:
+                raise SystemExit(f"{ESTRUTURAIS}: {cid} em mais de uma entrada")
+            vistos.add(cid)
+            if lista == "pendentes" and not str(e.get("causa") or "").strip():
+                raise SystemExit(f"{ESTRUTURAIS}, pendentes: {cid} sem causa")
+            if lista == "regras":
+                r = e.get("regra") or {}
+                if r.get("tipo") not in TIPOS_ESTRUTURA or set(r) - {"tipo"} != TIPOS_ESTRUTURA[r["tipo"]]:
+                    raise SystemExit(f"{ESTRUTURAIS}: regra de {cid} fora dos tipos {sorted(TIPOS_ESTRUTURA)} ou com campos errados")
+    return est
+
+
+def ler_estruturais(pasta) -> dict:
+    return validar_estruturais(json.loads((Path(pasta) / ESTRUTURAIS).read_text("utf8")))
+
+
+def _num(x) -> Optional[float]:
+    return None if x is None or (isinstance(x, float) and math.isnan(x)) else float(x)
+
+
+def _estrutura(r: dict, e: dict):
+    """(depois, causa) de uma linha mensal nova pela regra de estrutura e, ou para (SystemExit) se o documento lido na linha contradiz a estrutura que
+    o documento da regra provou. A linha sem documento de quantidade e sem valor fica como está (None, None). Fica NA com causa: a linha sem valor-base
+    (linha_sem_valor) e a classe sem preço, com preço não positivo ou estimado (classe_sem_preco), nos dois tipos."""
+    regra, cid, me = e["regra"], e["company_id"], _num(r["me_documental"])
+    if regra["tipo"] == "classe_a_somar":
+        q = _num(r.get(regra["coluna_quantidade"]))
+        if q is None and me is None:
+            return None, None
+        dentro = [c for c in regra["colunas_fora_da_soma"] if (_num(r.get(c)) or 0) != 0]
+        if not q or q <= 0 or dentro:
+            raise SystemExit(f"estrutura contradita: {cid} {r['ano_mes']}: o documento lido ({r.get('tipo_doc_PN')} {r.get('doc_PN')} de {r.get('pub_PN')}) "
+                             f"não traz a classe fora da soma ({regra['coluna_quantidade']}={q}, {dentro} com quantidade); a regra de {ESTRUTURAIS} vale só "
+                             "com a mesma estrutura: o caso vai à curadoria")
+        p = _num(r.get(regra["coluna_preco"]))
+        if me is None:
+            return None, "estrutural:NA:linha_sem_valor"
+        if p is None or p <= 0 or r.get("estimada_" + regra["coluna_preco"].removeprefix("p_")):
+            return None, "estrutural:NA:classe_sem_preco"
+        return me + q * p, "estrutural:classe_a_somar"
+    classe = regra["classe"]
+    q = _num(r.get("q_" + classe))
+    if q is None and me is None:
+        return None, None
+    if q is None or abs(q - float(regra["quantidade_lida"])) > 0.5:
+        raise SystemExit(f"estrutura contradita: {cid} {r['ano_mes']}: a quantidade lida de {classe} é {q}, não {regra['quantidade_lida']} (a escala que "
+                         f"o documento da regra provou); o caso vai à curadoria")
+    p = _num(r.get("p_" + classe))
+    if me is None:
+        return None, "estrutural:NA:linha_sem_valor"
+    if p is None or p <= 0 or r.get("estimada_" + classe):
+        return None, "estrutural:NA:classe_sem_preco"
+    return me + (float(regra["fator"]) - 1) * q * p, "estrutural:escala_classe"
+
+
+# --- mês novo: aplicar e apontar ------------------------------------------------------------------------------------------------------------------
+
+MES_NOVO_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "@antes": pl.Float64, "@depois": pl.Float64,
+                   "@correcao": pl.String, "@documento": pl.String}
+REGISTRO_MES_NOVO = ["me_documental_antes_mes_novo", "correcao_mes_novo", "documento_mes_novo"]
+
+
+def decisoes_mes_novo(tabela: pl.DataFrame, ultimo_mes_congelado: str, erro_provado: pl.DataFrame, estruturais: dict) -> pl.DataFrame:
+    """As decisões sobre as linhas mensais novas (depois do mês congelado), nesta ordem, uma por linha:
+    - erro provado do registro (D5) do mês novo: o antes tem de ser o da linha-base nova (aplicar confere);
+    - correção de estrutura (D3) das companhias de estruturais.json, nas linhas sem erro provado; o documento que a linha lê tem de mostrar a mesma
+      estrutura, senão para;
+    - pendente de estruturais.json: a linha fica NA com a causa, nas linhas sem erro provado.
+    As linhas dos meses congelados não são decididas aqui: ficam como na tabela vigente (erro_provado_no_passado lista as que o registro contradiz)."""
+    u = _ym(ultimo_mes_congelado)
+    novas = tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") > u))
+    reg = erro_provado.filter(pl.col("ano_mes") > u)
+    if reg.select("company_id", "ano_mes").is_duplicated().any():
+        raise SystemExit(f"{ERRO_PROVADO}: mês novo com mais de uma linha da mesma companhia (camadas diferentes); deixe uma")
+    fix_a = reg.select("company_id", "ano_mes", pl.lit("mensal").alias("finalidade"), pl.col("antes").cast(pl.Float64).alias("@antes"),
+                       pl.col("depois").cast(pl.Float64).alias("@depois"), (pl.lit("A:erro_provado:") + pl.col("camada")).alias("@correcao"),
+                       pl.concat_str(pl.col("documento"), pl.lit(" | sha256 "), pl.col("sha256").fill_null("")).alias("@documento"))
+    falta = fix_a.join(novas.select(KEY), on=KEY, how="anti")
+    if falta.height:
+        raise SystemExit(f"{ERRO_PROVADO}: linha de mês novo que a linha-base nova não tem: {falta.select('company_id', 'ano_mes').rows()}")
+    decididas = set(fix_a.select("company_id", "ano_mes").iter_rows())
+    rows = []
+    for e in estruturais["regras"]:
+        for r in novas.filter(pl.col("company_id") == e["company_id"]).sort("ano_mes").iter_rows(named=True):
+            if (r["company_id"], r["ano_mes"]) in decididas:
+                continue
+            depois, causa = _estrutura(r, e)
+            if causa:
+                rows.append({k: r[k] for k in KEY} | {"@antes": r["me_documental"], "@depois": depois, "@correcao": causa,
+                                                      "@documento": f"{e['documento']} | sha256 {e['sha256']} | lido {r.get('tipo_doc_PN')} {r.get('doc_PN')}"})
+    for e in estruturais["pendentes"]:
+        for r in novas.filter(pl.col("company_id") == e["company_id"]).sort("ano_mes").iter_rows(named=True):
+            if (r["company_id"], r["ano_mes"]) not in decididas:
+                rows.append({k: r[k] for k in KEY} | {"@antes": r["me_documental"], "@depois": None, "@correcao": "estrutural:NA:" + e["causa"],
+                                                      "@documento": f"{e['documento']} | sha256 {e['sha256']}"})
+    return pl.concat([fix_a.cast(MES_NOVO_SCHEMA), pl.DataFrame(rows, schema=MES_NOVO_SCHEMA)])
+
+
+def aplicar_mes_novo(tabela: pl.DataFrame, decisoes: pl.DataFrame) -> pl.DataFrame:
+    """Aplica as decisões do mês novo: só me_documental muda; o antes tem de bater com a linha (TOL relativo; vazio só com vazio); nenhuma linha
+    decidida duas vezes. As colunas de registro (REGISTRO_MES_NOVO) ficam no fim; numa linha congelada que já as tem, ficam como estão."""
+    if decisoes.select(KEY).is_duplicated().any():
+        raise SystemExit("linha do mês novo decidida duas vezes")
+    base = tabela.with_columns([pl.lit(None, pl.Float64 if c.startswith("me_") else pl.String).alias(c) for c in REGISTRO_MES_NOVO if c not in tabela.columns])
+    out = base.with_row_index("_i").join(decisoes, on=KEY, how="left")
+    if out.height != tabela.height or out.filter(pl.col("@correcao").is_not_null()).height != decisoes.height:
+        raise SystemExit("linha do mês novo ausente ou repetida")
+    hit = out.filter(pl.col("@correcao").is_not_null())
+    if hit.filter(_diferente(pl.col("me_documental"), pl.col("@antes"))).height:
+        raise SystemExit("me_documental da linha-base nova diferente do antes da decisão do mês novo: a correção não casa")
+    dec = pl.col("@correcao").is_not_null()
+    out = out.with_columns(pl.when(dec).then(pl.col("me_documental")).otherwise(pl.col("me_documental_antes_mes_novo")).alias("me_documental_antes_mes_novo"),
+                           pl.when(dec).then(pl.col("@correcao")).otherwise(pl.col("correcao_mes_novo")).alias("correcao_mes_novo"),
+                           pl.when(dec).then(pl.col("@documento")).otherwise(pl.col("documento_mes_novo")).alias("documento_mes_novo"),
+                           pl.when(dec).then(pl.col("@depois")).otherwise(pl.col("me_documental")).alias("me_documental")).sort("_i")
+    return out.select([c for c in base.columns if c not in REGISTRO_MES_NOVO] + REGISTRO_MES_NOVO)
+
+
+def apontar(tabela: pl.DataFrame, ultimo_mes_congelado: str, estruturais: dict, regras: dict) -> pl.DataFrame:
+    """O detector da curadoria nos meses novos: só aponta, nunca muda valor. Casos: o valor difere da série de mercado (mktcap_serie_v2) mais de
+    DETECTOR_RAZAO_SERIE vezes, para cima ou para baixo; e a classe PN fora do conjunto do FF3 (classe_pn_fora_do_conjunto) com quantidade, numa
+    companhia sem regra de estrutura (o valor pode estar sem essa classe)."""
+    u, lim = _ym(ultimo_mes_congelado), float(regras["DETECTOR_RAZAO_SERIE"])
+    com_regra = [e["company_id"] for e in estruturais["regras"]]
+    n = tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") > u))
+    serie = pl.col("mktcap_serie_v2") if "mktcap_serie_v2" in n.columns else pl.lit(None, pl.Float64)
+    fora = pl.col("classe_pn_fora_do_conjunto") if "classe_pn_fora_do_conjunto" in n.columns else pl.lit(None, pl.Float64)
+    me = pl.col("me_documental")
+    casos = n.select("company_id", "ano_mes", "finalidade", "me_documental", serie.alias("mktcap_serie_v2"), fora.alias("classe_pn_fora_do_conjunto"),
+                     pl.when((me > 0) & (serie > 0) & ((me / serie > lim) | (serie / me > lim))).then(pl.lit("serie_diverge")).alias("@s"),
+                     pl.when((fora > 0) & ~pl.col("company_id").is_in(com_regra)).then(pl.lit("classe_pn_fora_do_conjunto_sem_regra")).alias("@f"))
+    return (casos.with_columns(pl.concat_str("@s", "@f", separator="; ", ignore_nulls=True).replace("", None).alias("caso"))
+            .filter(pl.col("caso").is_not_null()).drop("@s", "@f").sort("company_id", "ano_mes"))
+
+
+CASOS_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "me_documental": pl.Float64, "mktcap_serie_v2": pl.Float64,
+                "classe_pn_fora_do_conjunto": pl.Float64, "caso": pl.String, "erro_provado_depois": pl.Float64, "erro_provado_camada": pl.String}
+
+
+def erro_provado_no_passado(tabela: pl.DataFrame, ultimo_mes_congelado: str, erro_provado: pl.DataFrame) -> pl.DataFrame:
+    """As linhas do registro do erro provado (D5) nos meses congelados que a tabela não reflete. Pela D1 o passado não muda nesta execução: o registro
+    vale na linha mensal congelada só pela sua última linha (na ordem do arquivo) de cada companhia e mês, cujo depois tem de ser o me_documental da
+    tabela (vazio com vazio). Uma decisão nova da curadoria sobre um mês congelado, ou uma linha que a tabela não tem, não é aplicada nem ignorada em
+    silêncio: vai para casos_para_curadoria.csv (erro_provado_congelado_nao_aplicado), e o manifest a conta."""
+    u = _ym(ultimo_mes_congelado)
+    reg = (erro_provado.with_row_index("@o").filter(pl.col("ano_mes") <= u).sort("@o").group_by("company_id", "ano_mes", maintain_order=True).last()
+           .select("company_id", "ano_mes", pl.col("depois").cast(pl.Float64).alias("erro_provado_depois"), pl.col("camada").alias("erro_provado_camada")))
+    mensal = tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") <= u)).select("company_id", "ano_mes", "finalidade", "me_documental",
+                                                                                                  pl.lit(True).alias("@tem"))
+    j = reg.join(mensal, on=["company_id", "ano_mes"], how="left")
+    falha = j.filter(pl.col("@tem").is_null() | _diferente(pl.col("erro_provado_depois"), pl.col("me_documental")))
+    return falha.select(pl.col("company_id"), "ano_mes", pl.col("finalidade").fill_null("mensal"), "me_documental", pl.lit(None, pl.Float64).alias("mktcap_serie_v2"),
+                        pl.lit(None, pl.Float64).alias("classe_pn_fora_do_conjunto"),
+                        pl.when(pl.col("@tem").is_null()).then(pl.lit("erro_provado_congelado_sem_linha")).otherwise(pl.lit("erro_provado_congelado_nao_aplicado"))
+                        .alias("caso"), "erro_provado_depois", "erro_provado_camada").cast(CASOS_SCHEMA).sort("company_id", "ano_mes")
+
+
+def log_marca_mes_novo(tabela: pl.DataFrame, ultimo_mes_congelado: str, regras: dict) -> pl.DataFrame:
+    """O log da marca das linhas do mês novo cujo me_documental mudou (regra b, TOLERANCIA_MARCA), no formato de log_marca: company_id, ano_mes,
+    origem (mes_novo: e a correção) e mudanca. Só linhas decididas nesta execução: as congeladas já estão nos logs anteriores."""
+    c = tabela.filter((pl.col("finalidade") == "mensal") & pl.col("correcao_mes_novo").is_not_null()
+                       & (pl.col(ENTROU) == ultimo_mes_congelado))
+    tol = regras["TOLERANCIA_MARCA"]
+    mud = [not _igual(a, b, tol) for a, b in c.select("me_documental_antes_mes_novo", "me_documental").iter_rows()]
+    c = c.filter(pl.Series(mud, dtype=pl.Boolean))
+    return c.select("company_id", pl.col("ano_mes").cast(pl.String), (pl.lit("mes_novo:") + pl.col("correcao_mes_novo")).alias("origem"),
+                    _mudanca_marca(pl.col("me_documental_antes_mes_novo"), pl.col("me_documental")).alias("mudanca")).sort("company_id", "ano_mes", "origem")
+
+
+# --- fontes de C para meses novos (etapa 5, decisões D7 e D8) -----------------------------------------------------------------------------------
+# O capital vem do FRE dos dados abertos da CVM, todos os anos de FRE_ANO_INICIAL ao corrente (em janeiro o FRE do ano novo ainda não existe, e a
+# regra é o último documento entregue até a data); o patrimônio, do release pela camada de leitura, com a data de conhecimento até a. Os meses
+# congelados não passam por aqui (D8): de 2021 ao último mês completo da vigente (2026-09 na de 03/12/2026) fica o teste já feito com os FREs até
+# 2020, registrado como errata em PENDENCIAS (0o); o 2026-10 dela, incompleto, é substituído pela linha nova (D2) e passa por C com estas fontes.
+# Os pacotes baixados são dados não confiáveis: só zipfile e csv os leem, sem extrair para o disco, e nada deles é executado.
+
+FRE_URL = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_{ano}.zip"  # constante daqui: fora de config.py e de download.KINDS
+FRE_ANO_INICIAL = 2010
+FRE_REGISTRO = "fre_baixados.json"
+FRE_ZIP = re.compile(r"fre_cia_aberta_(\d{4})\.zip")
+FRE_INDICE_COLUNAS = ("ID_DOC", "CD_CVM", "DT_RECEB")
+FRE_CAPITAL_COLUNAS = ("ID_Documento", "Tipo_Capital", "Valor_Capital", "Data_Autorizacao_Aprovacao")
+CAPITAL_SCHEMA = {"company_id": pl.String, "entrega": pl.Date, "doc_capital": pl.String, "aprovacao": pl.Date, "capital": pl.Float64,
+                  "arquivo_fre": pl.String, "sha256_fre": pl.String}
+PATRIMONIO_SCHEMA = {"company_id": pl.String, "knowledge_date": pl.Date, "reference_date": pl.Date, "equity_total": pl.Float64, "conhecido_em": pl.Date}
+TESTE_C_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "a": pl.Date, "me_documental": pl.Float64,
+                  "entrega": pl.Date, "doc_capital": pl.String, "capital": pl.Float64, "arquivo_fre": pl.String, "sha256_fre": pl.String,
+                  "reference_date": pl.Date, "conhecido_em": pl.Date, "equity_total": pl.Float64, "razao_capital": pl.Float64, "razao_pl": pl.Float64,
+                  "teste": pl.String, "hit": pl.Boolean, "fator_provado": pl.Boolean}
+SAIDA_TESTE_C = "teste_c_mes_novo.csv"
+
+
+def _membros_fre(ano: int) -> tuple:
+    return f"fre_cia_aberta_{ano}.csv", f"fre_cia_aberta_capital_social_{ano}.csv"
+
+
+def _cabecalho(z: zipfile.ZipFile, nome: str) -> list:
+    with z.open(nome) as h:
+        linha = h.readline(65536).decode("latin1")
+    return [c.strip().lstrip("﻿") for c in linha.rstrip("\r\n").split(";")]
+
+
+def conferir_pacote_fre(caminho, ano: int) -> list:
+    """Os problemas do pacote do FRE de ano (lista vazia: serve): ZIP legível com o índice e o quadro de capital social do ano e as colunas que
+    capital_conhecido lê. Só abre o ZIP e lê a primeira linha de cada membro."""
+    try:
+        with zipfile.ZipFile(caminho) as z:
+            nomes = set(z.namelist())
+            problemas = [f"sem {m}" for m in _membros_fre(ano) if m not in nomes]
+            if problemas:
+                return problemas
+            indice, capital = (_cabecalho(z, m) for m in _membros_fre(ano))
+    except (zipfile.BadZipFile, OSError) as e:
+        return [f"ZIP ilegível: {e}"]
+    return ([f"índice sem a coluna {c}" for c in FRE_INDICE_COLUNAS if c not in indice]
+            + [f"capital social sem a coluna {c}" for c in FRE_CAPITAL_COLUNAS if c not in capital])
+
+
+def _validador_fre(ano: int):
+    def validar(caminho) -> dict:
+        problemas = conferir_pacote_fre(caminho, ano)
+        return {"usable": not problemas, "status": "valid" if not problemas else "invalid", "issues": problemas}
+    return validar
+
+
+def baixar_fre(anos, pasta, downloader=None, hoje: Optional[date] = None, raiz: Optional[Path] = None) -> dict:
+    """Baixa o FRE dos dados abertos da CVM (FRE_URL) de cada ano de anos para uma pasta nova, própria, e grava o registro (FRE_REGISTRO) com o
+    sha256 de cada pacote. A pasta é uma safra: existente, é recusada, porque o pacote do ano corrente muda a cada dia e o registro tem de dizer
+    qual versão foi lida. O ano corrente sem pacote (404, como em janeiro) fica registrado como ausente; outro ano sem pacote para a execução.
+    Os pacotes são dados não confiáveis: este código só os grava e confere como ZIP; nada é extraído nem executado. downloader: o de
+    marketdata.sources.base (o padrão, com a rede de config.yaml), ou um com o mesmo download_file nos testes. Uma pasta dentro do projeto (raiz)
+    é recusada: dado não confiável fica fora dele."""
+    hoje = hoje or date.today()
+    anos = sorted({int(a) for a in anos})
+    if not anos or anos[0] < FRE_ANO_INICIAL or anos[-1] > hoje.year:
+        raise SystemExit(f"baixar_fre: anos de {FRE_ANO_INICIAL} a {hoje.year}, não {anos}")
+    pasta = Path(pasta)
+    raiz = Path(raiz or _raiz()).resolve()
+    if pasta.resolve().is_relative_to(raiz):
+        raise SystemExit(f"{pasta} fica dentro do projeto ({raiz}): o FRE baixado é dado não confiável e vai para uma pasta fora dele")
+    if pasta.exists():
+        raise SystemExit(f"{pasta} existe: cada download vai para uma pasta nova (o FRE do ano corrente muda e o registro diz qual versão foi lida)")
+    if downloader is None:
+        from marketdata.config import load_config
+        from marketdata.sources.base import BaseDownloader
+
+        rede = load_config().network
+        downloader = BaseDownloader(timeout=rede.timeout, retries=rede.retries, backoff_factor=rede.backoff_factor, user_agent=rede.user_agent)
+    parcial = _abrir_parcial(pasta)
+    registro = {}
+    for ano in anos:
+        nome, url = f"fre_cia_aberta_{ano}.zip", FRE_URL.format(ano=ano)
+        r = downloader.download_file(url, parcial / nome, force=True, is_zip=True, content_validator=_validador_fre(ano))
+        if not r.success:
+            if r.status_code == 404 and ano == hoje.year:
+                registro[str(ano)] = {"url": url, "status": "ausente_404"}
+                continue
+            raise SystemExit(f"FRE {ano}: {r.error_message} ({url}); a pasta parcial {parcial} fica para conferência: apague-a só com autorização")
+        problemas = conferir_pacote_fre(parcial / nome, ano)
+        if problemas:
+            raise SystemExit(f"FRE {ano}: {problemas}; a pasta parcial {parcial} fica para conferência")
+        registro[str(ano)] = {"url": url, "status": "ok", "arquivo": nome, "bytes": (parcial / nome).stat().st_size,
+                              "sha256": compute_file_sha256(parcial / nome)}
+    out = {"fonte": FRE_URL, "baixado_em": hoje.isoformat(), "anos": registro,
+           "nota": "dados não confiáveis: só leitura com zipfile e csv (marketdata/live/capitalizacao.py), nunca executar; um script avulso que os leia "
+                   "roda com python -I, fora desta pasta"}
+    _json(parcial / FRE_REGISTRO, out)
+    parcial.rename(pasta)
+    return out
+
+
+def _arquivos_fre(fonte) -> list:
+    """Os pacotes do FRE de fonte: uma pasta de baixar_fre (com o registro: cada sha256 é conferido, e só entram os anos ok), uma pasta sem
+    registro (os fre_cia_aberta_<ano>.zip dela) ou uma lista de caminhos."""
+    if isinstance(fonte, (list, tuple)):
+        return [Path(p) for p in fonte]
+    pasta = Path(fonte)
+    reg = pasta / FRE_REGISTRO
+    if not reg.is_file():
+        return sorted(p for p in pasta.iterdir() if FRE_ZIP.fullmatch(p.name))
+    anos = json.loads(reg.read_text("utf8"))["anos"]
+    out = []
+    for ano, e in sorted(anos.items()):
+        if e["status"] != "ok":
+            continue
+        p = pasta / e["arquivo"]
+        if not p.is_file() or compute_file_sha256(p) != e["sha256"]:
+            raise SystemExit(f"FRE {ano}: {p} ausente ou com sha256 diferente do registro {FRE_REGISTRO}")
+        out.append(p)
+    return out
+
+
+def _dia(texto: str) -> Optional[date]:
+    try:
+        return date.fromisoformat((texto or "").strip()[:10])
+    except ValueError:
+        return None
+
+
+def ler_capital_fre(fonte) -> pl.DataFrame:
+    """As posições de capital social dos pacotes do FRE (fonte: ver _arquivos_fre), como medir_limite.py.txt: o índice do pacote dá a companhia e a
+    entrega (DT_RECEB) de cada documento; do quadro de capital social, o capital autorizado fica fora, e só entra valor maior que zero. Lido com
+    csv em latin1 e separador ;, sem extrair o ZIP."""
+    linhas = []
+    for p in _arquivos_fre(fonte):
+        m = FRE_ZIP.fullmatch(p.name)
+        if not m:
+            raise SystemExit(f"{p.name}: o nome do pacote tem de ser fre_cia_aberta_<ano>.zip")
+        ano = int(m.group(1))
+        problemas = conferir_pacote_fre(p, ano)
+        if problemas:
+            raise SystemExit(f"{p}: {problemas}")
+        sha = compute_file_sha256(p)
+        indice_nome, capital_nome = _membros_fre(ano)
+        with zipfile.ZipFile(p) as z:
+            with z.open(indice_nome) as h:
+                idx = {r["ID_DOC"]: ("BR_CVM_" + r["CD_CVM"].strip().zfill(6), _dia(r["DT_RECEB"]))
+                       for r in csv.DictReader(io.TextIOWrapper(h, "latin1"), delimiter=";")}
+            with z.open(capital_nome) as h:
+                for r in csv.DictReader(io.TextIOWrapper(h, "latin1"), delimiter=";"):
+                    if r["ID_Documento"] not in idx or r["Tipo_Capital"] == "Capital Autorizado":
+                        continue
+                    try:
+                        valor = float(r["Valor_Capital"] or 0)
+                    except ValueError:
+                        raise SystemExit(f"{p.name}: Valor_Capital {r['Valor_Capital']!r} do documento {r['ID_Documento']} não é número") from None
+                    if valor > 0:
+                        cid, entrega = idx[r["ID_Documento"]]
+                        linhas.append((cid, entrega, r["ID_Documento"], _dia(r["Data_Autorizacao_Aprovacao"]), valor, p.name, sha))
+    return pl.DataFrame(linhas, schema=CAPITAL_SCHEMA, orient="row")
+
+
+def posicao_por_documento(capital: pl.DataFrame) -> pl.DataFrame:
+    """Uma posição por documento, como medir_limite.py.txt: aprovação depois da entrega fica fora (aprovação vazia fica); vale a aprovação mais
+    recente (a vazia vem antes de qualquer data) e, no empate, o maior valor. Dois documentos da mesma companhia entregues no mesmo dia: vale o de
+    maior número (ID_DOC), que é o enviado por último; o script deixava esse empate à ordem da ordenação (escolha registrada na NOTA da etapa 5)."""
+    k = capital.filter(pl.col("entrega").is_not_null() & (pl.col("aprovacao").is_null() | (pl.col("aprovacao") <= pl.col("entrega"))))
+    k = (k.sort(["company_id", "doc_capital", "aprovacao", "capital"], nulls_last=False, maintain_order=True)
+         .group_by(["company_id", "doc_capital"], maintain_order=True).last())
+    return (k.with_columns(pl.col("doc_capital").cast(pl.Int64, strict=False).alias("@n")).sort(["company_id", "entrega", "@n", "doc_capital"])
+            .group_by(["company_id", "entrega"], maintain_order=True).last().drop("@n").sort("company_id", "entrega"))
+
+
+def _ate(ate, chaves: pl.DataFrame) -> pl.DataFrame:
+    """ate como tabela (company_id, a): a própria tabela, ou uma data só, para todas as companhias de chaves."""
+    if isinstance(ate, pl.DataFrame):
+        if not {"company_id", "a"} <= set(ate.columns):
+            raise SystemExit("ate: a tabela pede company_id e a")
+        return ate.with_columns(pl.col("a").cast(pl.Date))
+    dia = ate if isinstance(ate, date) else date.fromisoformat(str(ate))
+    return chaves.select(pl.col("company_id").unique().sort()).with_columns(pl.lit(dia, pl.Date).alias("a"))
+
+
+def _asof(esquerda: pl.DataFrame, direita: pl.DataFrame, chave: str) -> pl.DataFrame:
+    """A última linha de direita, da mesma companhia, com chave até a (inclusive). As duas tabelas vão ordenadas pela data inteira, então o aviso
+    do polars de que não confere a ordem dentro de cada companhia não se aplica."""
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="Sortedness of columns cannot be checked")
+        return esquerda.sort("a").join_asof(direita.sort(chave), left_on="a", right_on=chave, by="company_id", strategy="backward")
+
+
+def capital_conhecido(fre_zips, ate) -> pl.DataFrame:
+    """O capital social conhecido até a data a de cada linha de ate (tabela com company_id e a, ou uma data para todas as companhias), pela regra de
+    medir_limite.py.txt: por documento, a aprovação mais recente, autorizado fora, aprovação até a entrega; vale o último documento entregue até a
+    (nunca um entregue depois: sem informação do futuro). fre_zips: a fonte de ler_capital_fre, ou a tabela que ela devolve. Devolve ate com
+    entrega, doc_capital, aprovacao, capital, arquivo_fre e sha256_fre (vazios quando nenhum documento tinha sido entregue)."""
+    cap = fre_zips if isinstance(fre_zips, pl.DataFrame) else ler_capital_fre(fre_zips)
+    docs = posicao_por_documento(cap.cast(CAPITAL_SCHEMA))
+    t = _ate(ate, docs)
+    out = _asof(t.with_row_index("@i"), docs.sort("entrega"), "entrega").sort("@i").drop("@i")
+    if out.filter(pl.col("entrega") > pl.col("a")).height:
+        raise SystemExit("capital_conhecido: documento entregue depois da data")  # trava contra informação do futuro
+    return out
+
+
+def _painel_do_release(release) -> tuple:
+    """(nome, painel, conhecimento) do release: o nome de um release ou a pasta com release.json, pela camada de leitura
+    (marketdata.fundamentals.release), ou um painel_fundamentos.parquet avulso (sem a tabela das células conhecidas depois da linha: só o teste de
+    reprodução, que lê data/live/bloco8_3 como medir_limite.py)."""
+    if str(release).endswith(".parquet"):
+        return Path(release).as_posix(), Path(release), None
+    from marketdata.fundamentals.release import Release, open_release
+
+    r = release if isinstance(release, Release) else open_release(str(Path(release).resolve()) if Path(str(release)).is_dir() else str(release))
+    conhecimento = r.path("knowledge") if "knowledge" in r.files else None
+    return r.name, r.path("panel"), conhecimento
+
+
+def _fonte_patrimonio(patrimonio, raiz: Path):
+    """--patrimonio como _painel_do_release o lê: um parquet ou uma pasta (relativos à raiz do projeto), ou o nome de um release."""
+    p = _caminho(patrimonio, raiz)
+    return p if str(patrimonio).endswith(".parquet") or p.is_dir() else str(patrimonio)
+
+
+def ler_patrimonio(release) -> pl.DataFrame:
+    """O patrimônio líquido (equity_total) com data de conhecimento do painel do release (ver _painel_do_release). conhecido_em é a data da linha
+    (knowledge_date) ou, quando a camada de leitura registra a célula como conhecida depois da linha (conhecimento_celulas), essa data."""
+    nome, painel, conhecimento = _painel_do_release(release)
+    p = (pl.read_parquet(painel, columns=["company_id", "knowledge_date", "reference_date", "equity_total"])
+         .with_columns(pl.col(c).cast(pl.String).str.slice(0, 10).str.to_date(strict=False) for c in ("knowledge_date", "reference_date"))
+         .filter(pl.col("equity_total").is_not_null() & pl.col("knowledge_date").is_not_null()))
+    if conhecimento is not None:
+        tarde = (pl.read_parquet(conhecimento).filter(pl.col("variable") == "equity_total")
+                 .select("company_id", pl.col("reference_date").cast(pl.String).str.slice(0, 10).str.to_date(),
+                         pl.col("known_from").cast(pl.String).str.slice(0, 10).str.to_date().alias("@tarde")))
+        p = p.join(tarde, on=["company_id", "reference_date"], how="left")
+    else:
+        p = p.with_columns(pl.lit(None, pl.Date).alias("@tarde"))
+    p = p.with_columns(pl.max_horizontal("knowledge_date", "@tarde").alias("conhecido_em")).drop("@tarde")
+    return p.select(list(PATRIMONIO_SCHEMA)).cast(PATRIMONIO_SCHEMA)
+
+
+def patrimonio_conhecido(release, ate) -> pl.DataFrame:
+    """O patrimônio líquido conhecido até a data a de cada linha de ate (tabela com company_id e a, ou uma data), como medir_limite.py.txt: a linha do
+    painel com a data de conhecimento mais recente até a (empate, a referência mais recente). Uma célula que a camada de leitura só conhece depois
+    da linha (conhecido_em > a) não vale: fica a linha anterior. release: ver _painel_do_release, ou a tabela de ler_patrimonio. Devolve ate com
+    knowledge_date, reference_date, equity_total e conhecido_em (vazios sem linha conhecida). O sinal não é julgado aqui: PL negativo volta como
+    é, e parte_c_mes_novo o deixa fora do alcance."""
+    p = release if isinstance(release, pl.DataFrame) else ler_patrimonio(release)
+    p = p.cast(PATRIMONIO_SCHEMA).with_row_index("@o").sort(["company_id", "knowledge_date", "reference_date", "@o"])
+    unico = p.group_by(["company_id", "knowledge_date"], maintain_order=True).last()
+    t = _ate(ate, p)
+    out = _asof(t.with_row_index("@i"), unico.drop("@o").sort("knowledge_date"), "knowledge_date").sort("@i")
+    tarde = out.filter(pl.col("conhecido_em") > pl.col("a"))
+    if tarde.height:  # raro (2 células na v17): refaz a escolha dessas linhas só com as células já conhecidas em a
+        sub = []
+        for r in tarde.select("@i", "company_id", "a").iter_rows(named=True):
+            c = (p.filter((pl.col("company_id") == r["company_id"]) & (pl.col("knowledge_date") <= r["a"]) & (pl.col("conhecido_em") <= r["a"]))
+                 .tail(1))
+            sub.append({"@i": r["@i"]} | (c.drop("@o", "company_id").row(0, named=True) if c.height else
+                                          {k: None for k in ("knowledge_date", "reference_date", "equity_total", "conhecido_em")}))
+        troca = pl.DataFrame(sub, schema={"@i": pl.UInt32, **{k: v for k, v in PATRIMONIO_SCHEMA.items() if k != "company_id"}})
+        out = out.update(troca, on="@i", include_nulls=True)
+    out = out.drop("@i")
+    if out.filter(pl.col("conhecido_em") > pl.col("a")).height:
+        raise SystemExit("patrimonio_conhecido: patrimônio conhecido depois da data")  # trava contra informação do futuro
+    return out
+
+
+def parte_c_mes_novo(tabela: pl.DataFrame, ultimo_mes_congelado: str, capital, patrimonio, regras: dict, conferidos: dict):
+    """A parte C nas linhas mensais novas (depois do mês congelado), com as fontes da D7: o valor de mercado mais de LIMITE_C vezes o capital social
+    conhecido até a e mais de LIMITE_C vezes o patrimônio líquido conhecido até a, sem fator provado (conferidos.json), é preço em escala errada:
+    fica NA (C:NA:escala_contradiz_capital). Sem capital, sem patrimônio ou com patrimônio não positivo, a linha fica fora do alcance do teste (o
+    valor não muda; a causa vai em teste). capital: a tabela de ler_capital_fre; patrimonio: a de ler_patrimonio.
+    Devolve (fix, teste): as decisões, no formato de decisoes_mes_novo, e uma linha por linha mensal nova com as fontes e a causa."""
+    u, limite = _ym(ultimo_mes_congelado), regras["LIMITE_C"]
+    fator = _chaves(conferidos, "fator_provado")
+    novas = tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") > u)).select(*KEY, "a", "me_documental")
+    chaves = novas.select("company_id", "a").unique()
+    cap = capital_conhecido(capital, chaves).select("company_id", "a", "entrega", "doc_capital", "capital", "arquivo_fre", "sha256_fre")
+    pat = patrimonio_conhecido(patrimonio, chaves).select("company_id", "a", "reference_date", "conhecido_em", "equity_total")
+    t = novas.join(cap, on=["company_id", "a"], how="left").join(pat, on=["company_id", "a"], how="left")
+    me, c, e = pl.col("me_documental"), pl.col("capital"), pl.col("equity_total")
+    teste = (pl.when(me.is_null() | (me <= 0)).then(pl.lit("sem_valor")).when(c.is_null()).then(pl.lit("fora_do_alcance:sem_capital"))
+             .when(e.is_null()).then(pl.lit("fora_do_alcance:sem_patrimonio")).when(e <= 0).then(pl.lit("fora_do_alcance:patrimonio_nao_positivo"))
+             .otherwise(pl.lit("testada")))
+    provado = pl.Series([(a, b) in fator for a, b in t.select("company_id", "ano_mes").iter_rows()], dtype=pl.Boolean)
+    t = t.with_columns(teste.alias("teste"), pl.when(me > 0).then(me / c).alias("razao_capital"), pl.when((me > 0) & (e > 0)).then(me / e).alias("razao_pl"),
+                       provado.alias("fator_provado"))
+    t = t.with_columns(((pl.col("teste") == "testada") & (pl.col("razao_capital") > limite) & (pl.col("razao_pl") > limite) & ~pl.col("fator_provado"))
+                       .alias("hit")).select(list(TESTE_C_SCHEMA)).cast(TESTE_C_SCHEMA).sort(KEY)
+    doc = pl.format("FRE {} entregue {} ({} | sha256 {}) | PL de referência {} conhecido {} | razões {} e {}", "doc_capital", "entrega", "arquivo_fre",
+                    "sha256_fre", "reference_date", "conhecido_em", pl.col("razao_capital").round(3), pl.col("razao_pl").round(3))
+    fix = t.filter("hit").select(*KEY, pl.col("me_documental").alias("@antes"), pl.lit(None, pl.Float64).alias("@depois"),
+                                 pl.lit("C:NA:escala_contradiz_capital").alias("@correcao"), doc.alias("@documento"))
+    return fix.cast(MES_NOVO_SCHEMA), t
+
+
+def teste_c_contagens(teste: pl.DataFrame) -> dict:
+    return {f"{k}|{h}": n for k, h, n in teste.group_by("teste", "hit").len().sort("teste", "hit").iter_rows()}
+
+
+def conferir_fre_cobre(fre_capital, ate_max: date) -> dict:
+    """A trava das fontes de C no mês novo: a pasta de baixar_fre tem o registro, todos os anos de FRE_ANO_INICIAL ao ano anterior ao da última
+    data a (ok), o ano dessa data ok ou ausente (404: em janeiro o FRE do ano novo ainda não existe, e vale o último documento entregue até a, D7),
+    e foi baixada depois dessa data (um pacote baixado antes não traz os documentos entregues entre o download e a). Devolve o registro."""
+    reg_path = Path(fre_capital) / FRE_REGISTRO
+    if not reg_path.is_file():
+        raise SystemExit(f"--fre-capital: {fre_capital} sem {FRE_REGISTRO}; baixe com atualizar fre-capital")
+    reg = json.loads(reg_path.read_text("utf8"))
+    def aceito(a: int) -> bool:
+        status = reg["anos"].get(str(a), {}).get("status")
+        return status == "ok" or (a == ate_max.year and status == "ausente_404")
+
+    faltam = [a for a in range(FRE_ANO_INICIAL, ate_max.year + 1) if not aceito(a)]
+    if faltam:
+        raise SystemExit(f"--fre-capital: sem o FRE dos anos {faltam} (de {FRE_ANO_INICIAL} ao ano da última data a, {ate_max})")
+    if date.fromisoformat(reg["baixado_em"]) <= ate_max:
+        raise SystemExit(f"--fre-capital: baixado em {reg['baixado_em']}, até a última data a ({ate_max}); baixe de novo depois dela")
+    return reg
+
+
 # --- leitura dos insumos e execução --------------------------------------------------------------------------------------------------------------
 
 def _raiz() -> Path:
@@ -586,10 +1564,29 @@ def calcular(base: pl.DataFrame, revisao: pl.DataFrame, fre_lido: list, fre_docu
 
 
 def executar(rotulo: str, base, regras_pasta, esperado, saida, revisao=None, fre=None, eventos=None, extremos=None, log_auditoria=None,
-             logs_anteriores=None, anterior=None, meses_cobertura=None, raiz: Optional[Path] = None) -> dict:
+             logs_anteriores=None, anterior=None, meses_cobertura=None, raiz: Optional[Path] = None, ultimo_mes_congelado=None, fre_capital=None,
+             patrimonio=None, sem_teste_c=False) -> dict:
     """O subcomando atualizar capitalizacao: lê e confere os insumos, calcula, confere o esperado e a cobertura e grava a pasta de saída. Idempotente:
-    uma pasta existente com as mesmas saídas é aceita; com outras, para. Devolve o manifest."""
+    uma pasta existente com as mesmas saídas é aceita; com outras, para. Devolve o manifest.
+
+    Sem anterior, é a reprodução da capitalização única de 03/12/2026 (A, B e C sobre a base, conferidos pelo esperado). Com anterior (a tabela
+    vigente), é o mês novo (executar_mes_novo): base é a linha-base nova do FF3, e esperado e os insumos de A, B e C não se aplicam; as fontes de C
+    do mês novo são fre_capital e patrimonio (ou sem_teste_c, dito)."""
     raiz = Path(raiz or _raiz())
+    if anterior is not None:
+        sobra = [k for k, v in (("esperado", esperado), ("revisao", revisao), ("fre", fre), ("eventos", eventos), ("extremos", extremos),
+                                ("log_auditoria", log_auditoria)) if v is not None]
+        if sobra:
+            raise SystemExit(f"com a tabela vigente (mês novo), {', '.join(sobra)} não se aplica: são insumos da reprodução de 03/12/2026")
+        return executar_mes_novo(rotulo, base, anterior, regras_pasta, saida, ultimo_mes_congelado=ultimo_mes_congelado, meses_cobertura=meses_cobertura,
+                                 logs_anteriores=logs_anteriores, raiz=raiz, fre_capital=fre_capital, patrimonio=patrimonio, sem_teste_c=sem_teste_c)
+    if ultimo_mes_congelado is not None:
+        raise SystemExit("o mês congelado só vale com a tabela vigente (--anterior)")
+    if fre_capital is not None or patrimonio is not None or sem_teste_c:
+        raise SystemExit("as fontes de C do mês novo (fre_capital, patrimonio, sem_teste_c) só valem com a tabela vigente (--anterior); a reprodução "
+                         "usa casos_extremos.csv (D8)")
+    if esperado is None:
+        raise SystemExit("a reprodução pede o esperado (--esperado)")
     pad = INSUMOS_PADRAO
     regras_pasta = _caminho(regras_pasta, raiz)
     regras, conferidos = ler_regras(regras_pasta)
@@ -602,8 +1599,6 @@ def executar(rotulo: str, base, regras_pasta, esperado, saida, revisao=None, fre
         arquivos[f"fre_{i}_lido"], arquivos[f"fre_{i}_documentos"] = p / FRE_LIDO, p / FRE_DOCUMENTOS
     arquivos |= {"eventos": ev_pasta / EVENTOS_ARQUIVO, "emissores": ev_pasta / EMISSORES_ARQUIVO, "extremos": _caminho(extremos or pad["extremos"], raiz),
                  "log_auditoria": _caminho(log_auditoria or pad["log_auditoria"], raiz)}
-    if anterior is not None:
-        arquivos["anterior"] = _caminho(anterior, raiz)  # registrada; a emenda do mês novo é a etapa 4 (D1 a D3), ainda não implementada
     anteriores = [_caminho(p, raiz) for p in (pad["logs_anteriores"] if logs_anteriores is None else logs_anteriores)]
     faltam = [f"{k}: {p}" for k, p in arquivos.items() if not p.is_file()] + [f"log anterior: {p}" for p in anteriores if not p.is_file()]
     if faltam:
@@ -614,7 +1609,7 @@ def executar(rotulo: str, base, regras_pasta, esperado, saida, revisao=None, fre
                    [_ler_csv(arquivos[f"fre_{i}_lido"], **texto) for i in range(1, len(fre_pastas) + 1)],
                    [_ler_csv(arquivos[f"fre_{i}_documentos"], **texto) for i in range(1, len(fre_pastas) + 1)],
                    pl.read_parquet(arquivos["eventos"]), pl.read_parquet(arquivos["emissores"]), _ler_csv(arquivos["extremos"], infer_schema_length=None),
-                   _ler_csv(arquivos["log_auditoria"], **texto), regras, conferidos, {k: v for k, v in sha.items() if k != "anterior"}, esp)
+                   _ler_csv(arquivos["log_auditoria"], **texto), regras, conferidos, sha, esp)
     tabela = out["tabela"]
     if not meses_cobertura:  # o último mês da própria tabela sempre tem linha: a trava só vale com o mês da formação dado por quem chama
         raise SystemExit("capitalizacao pede o mês da formação da trava de cobertura (--mes-cobertura AAAA-MM)")
@@ -622,10 +1617,7 @@ def executar(rotulo: str, base, regras_pasta, esperado, saida, revisao=None, fre
     cob = [cobertura(tabela, m) for m in meses]
 
     saida = _caminho(saida, raiz)
-    parcial = saida.with_name(saida.name + ".parcial")
-    if parcial.exists():
-        raise SystemExit(f"{parcial} existe (execução interrompida): apague-a só com autorização do pesquisador e rode de novo")
-    parcial.mkdir(parents=True)
+    parcial = _abrir_parcial(saida)
     tabela.write_parquet(parcial / SAIDA_TABELA, compression="zstd")
     out["correcoes"].write_csv(parcial / SAIDA_CORRECOES)
     out["c_nao_testadas"].write_csv(parcial / "c_nao_testadas.csv")
@@ -648,7 +1640,22 @@ def executar(rotulo: str, base, regras_pasta, esperado, saida, revisao=None, fre
                 "recibo_sha256": compute_file_sha256(parcial / "recibo.json"),
                 "cobertura": [{k: v for k, v in c.items() if k != "somem"} | {"somem": len(c["somem"])} for c in cob],
                 "saidas_sha256": {n: compute_file_sha256(parcial / n) for n in saidas},
-                "fora_desta_execucao": "emenda do mês novo, 2026-10, correções de estrutura e fontes de C para meses novos (etapas 4 e 5 da pendência 0o)"}
+                "saidas_sha256_dados": {SAIDA_TABELA: sha256_parquet_dados(parcial / SAIDA_TABELA)},
+                "modo": "reproducao",
+                "fora_desta_execucao": "reprodução de 03/12/2026: sem --anterior não há emenda do mês novo; fontes de C para meses novos (etapa 5 da pendência 0o)"}
+    return _fechar(saida, parcial, manifest)
+
+
+def _abrir_parcial(saida: Path) -> Path:
+    parcial = saida.with_name(saida.name + ".parcial")
+    if parcial.exists():
+        raise SystemExit(f"{parcial} existe (execução interrompida): apague-a só com autorização do pesquisador e rode de novo")
+    parcial.mkdir(parents=True)
+    return parcial
+
+
+def _fechar(saida: Path, parcial: Path, manifest: dict) -> dict:
+    """Grava o manifest e troca a pasta parcial pela de saída; uma saída existente só é aceita com os mesmos arquivos."""
     _json(parcial / "manifest.json", manifest)
     if saida.exists():
         antes = {p.name: compute_file_sha256(p) for p in saida.iterdir() if p.is_file()}
@@ -659,6 +1666,132 @@ def executar(rotulo: str, base, regras_pasta, esperado, saida, revisao=None, fre
         return manifest | {"ja_gravado": True}
     parcial.rename(saida)
     return manifest
+
+
+SAIDA_DIFERENCAS = "diferencas_passado.csv"
+SAIDA_CORRECOES_MES_NOVO = "correcoes_mes_novo.csv"
+SAIDA_CASOS = "casos_para_curadoria.csv"
+
+
+def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_mes_congelado=None, meses_cobertura=None, logs_anteriores=None,
+                      raiz: Optional[Path] = None, fre_capital=None, patrimonio=None, sem_teste_c=False) -> dict:
+    """O mês novo (etapa 4 da pendência 0o, decisões D1, D2, D3 e D5): emenda a linha-base nova (base) à tabela vigente (anterior) depois do mês
+    congelado (dado, ou o último mês completo da vigente), aplica às linhas novas o erro provado do registro e as correções de estrutura, aponta os
+    casos para a curadoria e confere a cobertura. A parte B tem escopo fixo no passado (D6) e não alcança mês novo. A parte C (etapa 5, D7) testa
+    as linhas novas depois de A e da estrutura, com o capital dos FREs de fre_capital (a pasta de baixar_fre, conferida por conferir_fre_cobre) e
+    o patrimônio do release patrimonio; uma linha que A ou a estrutura já decidiram e que C reprovaria para a execução (vai à curadoria). Sem as
+    fontes, só com sem_teste_c dito, e o manifest registra que as linhas novas não passaram por C.
+
+    Para também quando um mês de meses_cobertura (o mês da formação) não é completo na tabela de saída (D2).
+
+    Saídas: a tabela, diferencas_passado.csv (nada aplicado no passado; as substituídas e as retiradas depois do congelado com aplicado verdadeiro),
+    correcoes_mes_novo.csv, casos_para_curadoria.csv (só aponta: o detector nos meses novos e o erro provado de mês congelado que a tabela não
+    reflete), teste_c_mes_novo.csv (com as fontes de C: as fontes e a causa de cada linha mensal nova), log_marca.csv (as linhas do mês novo cujo
+    valor mudou), logs_marca.json, cobertura.json e manifest.json."""
+    raiz = Path(raiz or _raiz())
+    regras_pasta = _caminho(regras_pasta, raiz)
+    regras, _ = ler_regras(regras_pasta)
+    estruturais = ler_estruturais(regras_pasta)
+    erro_provado = ler_erro_provado(regras_pasta)
+    arquivos = {"base": _caminho(base, raiz), "anterior": _caminho(anterior, raiz)}
+    if logs_anteriores is None:  # os logs que a vigente já trazia: os da execução que a gravou, ou os da capitalização única
+        vizinho = arquivos["anterior"].parent / "logs_marca.json"
+        logs_anteriores = json.loads(vizinho.read_text("utf8"))["logs"] if vizinho.is_file() else INSUMOS_PADRAO["logs_anteriores"]
+    anteriores = [_caminho(p, raiz) for p in logs_anteriores]
+    faltam = [f"{k}: {p}" for k, p in arquivos.items() if not p.is_file()] + [f"log anterior: {p}" for p in anteriores if not p.is_file()]
+    if faltam:
+        raise SystemExit("insumo ausente: " + "; ".join(faltam))
+    if not meses_cobertura:
+        raise SystemExit("capitalizacao pede o mês da formação da trava de cobertura (--mes-cobertura AAAA-MM)")
+    com_c = fre_capital is not None or patrimonio is not None
+    if com_c == bool(sem_teste_c) or (com_c and (fre_capital is None or patrimonio is None)):
+        raise SystemExit("mês novo: a parte C pede as duas fontes (--fre-capital e --patrimonio); sem elas, diga --sem-teste-c (o manifest registra)")
+    sha = {k: compute_file_sha256(p) for k, p in arquivos.items()}
+    sha_dados = {k: _sha256_dados_insumo(p) for k, p in arquivos.items()}
+    vigente, nova = pl.read_parquet(arquivos["anterior"]), pl.read_parquet(arquivos["base"])
+    derivado = ultimo_mes_congelado is None
+    u = ultimo_mes_completo(vigente) if derivado else _ym(ultimo_mes_congelado)
+    if not derivado and u > ultimo_mes_completo(vigente):
+        raise SystemExit(f"o mês congelado {u} é posterior ao último mês completo da tabela vigente ({ultimo_mes_completo(vigente)})")
+    if not derivado and u < ultimo_mes_completo(vigente):  # as linhas completas depois de u seriam trocadas pela linha-base nova
+        marcas = [c for c in ("correcao_unica", "correcao_mes_novo") if c in vigente.columns]
+        perdidas = vigente.filter((pl.col("ano_mes") > u) & (pl.col("ano_mes") <= ultimo_mes_completo(vigente))
+                                  & pl.any_horizontal([pl.col(c).is_not_null() for c in marcas] or [pl.lit(False)]))
+        if perdidas.height:  # as decisões de B e de C dessas linhas não estão no registro do erro provado e se perderiam
+            raise SystemExit(f"o mês congelado {u} é anterior ao último mês completo da vigente ({ultimo_mes_completo(vigente)}), e {perdidas.height} "
+                             f"linhas vigentes depois dele têm correção ({perdidas.select('company_id', 'ano_mes').head(5).rows()}...); "
+                             "a troca perderia as decisões que não estão no registro: congele até o último mês completo")
+    emendada, dif = emendar(vigente, nova, u, regras)
+    decisoes = decisoes_mes_novo(emendada, u, erro_provado, estruturais)
+    tabela = aplicar_mes_novo(emendada, decisoes)
+    fontes_c, teste_c = {}, None
+    if com_c:
+        _, conferidos = ler_regras(regras_pasta)
+        fre_pasta = _caminho(fre_capital, raiz)
+        a_max = tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") > u))["a"].max()
+        reg_fre = conferir_fre_cobre(fre_pasta, a_max)
+        fonte_pl = _fonte_patrimonio(patrimonio, raiz)
+        nome_pl, painel, conhecimento = _painel_do_release(fonte_pl)
+        fix_c, teste_c = parte_c_mes_novo(tabela, u, ler_capital_fre(fre_pasta), ler_patrimonio(fonte_pl), regras, conferidos)
+        ja = fix_c.join(decisoes.select(KEY), on=KEY, how="semi")
+        if ja.height:
+            raise SystemExit(f"parte C reprova linhas que o erro provado ou a estrutura já decidiram: {ja.select('company_id', 'ano_mes').rows()}; vão à curadoria")
+        decisoes = pl.concat([decisoes, fix_c])
+        tabela = aplicar_mes_novo(emendada, decisoes)
+        fontes_c = {"fre_capital": {"caminho": _rel(fre_pasta / FRE_REGISTRO, raiz), "sha256": compute_file_sha256(fre_pasta / FRE_REGISTRO),
+                                    "baixado_em": reg_fre["baixado_em"], "anos": {a: e.get("sha256", e["status"]) for a, e in reg_fre["anos"].items()},
+                                    "anos_ausentes_aceitos": sorted(a for a, e in reg_fre["anos"].items() if e["status"] == "ausente_404")},
+                    "patrimonio": {"release": nome_pl, "painel": _rel(painel, raiz), "sha256": compute_file_sha256(painel),
+                                   "conhecimento": None if conhecimento is None else _rel(conhecimento, raiz)}}
+    congeladas = vigente.filter(pl.col("ano_mes") <= u)
+    if not tabela.filter(pl.col("ano_mes") <= u).select(vigente.columns).equals(congeladas, null_equal=True):
+        raise SystemExit("linha de mês congelado diferente da tabela vigente")  # trava da D1: o passado não muda
+    passado_reg = erro_provado_no_passado(tabela, u, erro_provado)
+    casos = pl.concat([passado_reg, apontar(tabela, u, estruturais, regras)], how="diagonal").select(list(CASOS_SCHEMA)).cast(CASOS_SCHEMA)  # só listas
+    cob = [cobertura(tabela, m) for m in meses_cobertura]
+    correcoes = (tabela.filter(pl.col("correcao_mes_novo").is_not_null() & (pl.col(ENTROU) == u))
+                 .select(*KEY, "d", "a", pl.col("me_documental_antes_mes_novo").alias("antes"), pl.col("me_documental").alias("depois"),
+                         pl.col("correcao_mes_novo").alias("correcao"), mudanca(pl.col("me_documental_antes_mes_novo"), pl.col("me_documental")).alias("mudanca"),
+                         pl.col("documento_mes_novo").alias("documento")).sort("company_id", "ano_mes"))
+    completos = meses_completos(tabela)
+    incompletos = [m for m in meses_cobertura if not completos.get(m)]
+    if incompletos:  # D2: mês incompleto não conta; a formação leria um preço que não é o do fim do mês
+        raise SystemExit(f"cobertura: o mês da formação {incompletos} não é mês completo na tabela de saída (o preço d não é do último pregão da B3); "
+                         "rode o FF3 depois do fim do mês")
+
+    saida = _caminho(saida, raiz)
+    parcial = _abrir_parcial(saida)
+    tabela.write_parquet(parcial / SAIDA_TABELA, compression="zstd")
+    dif.write_csv(parcial / SAIDA_DIFERENCAS)
+    correcoes.write_csv(parcial / SAIDA_CORRECOES_MES_NOVO)
+    casos.write_csv(parcial / SAIDA_CASOS)
+    if teste_c is not None:
+        teste_c.write_csv(parcial / SAIDA_TESTE_C)
+    (parcial / SAIDA_LOG).write_text(log_marca_mes_novo(tabela, u, regras).write_csv(), encoding="utf8", newline="")
+    _json(parcial / "cobertura.json", cob)
+    log_novo = saida / SAIDA_LOG
+    _json(parcial / "logs_marca.json", {"nota": "os logs que FlagSources.live_capitalization lê, na ordem: os anteriores e o desta execução",
+                                        "logs": [_rel(p, raiz) for p in [*anteriores, log_novo]],
+                                        "sha256": {_rel(p, raiz): compute_file_sha256(p) for p in anteriores} | {_rel(log_novo, raiz): compute_file_sha256(parcial / SAIDA_LOG)}})
+    saidas = sorted(p.name for p in parcial.iterdir())
+    regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO)
+    manifest = {"rotulo": rotulo, "modo": "mes_novo", "ultimo_mes_congelado": u, "ultimo_mes_congelado_derivado": derivado,
+                "linhas": tabela.height, "congeladas": congeladas.height, "novas": tabela.height - congeladas.height,
+                "insumos": {k: {"caminho": _rel(p, raiz), "sha256": sha[k]} | sha_dados[k] for k, p in arquivos.items()},
+                "regras": {n: {"caminho": _rel(regras_pasta / n, raiz), "sha256": compute_file_sha256(regras_pasta / n)} for n in regras_arquivos},
+                "diferencas_por_tipo": {k: n for k, n in dif.group_by("tipo").len().sort("tipo").iter_rows()},
+                "correcoes_por_tipo_e_mudanca": {f"{c}|{k}": n for c, k, n in correcoes.group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()},
+                "retiradas_sem_linha_nova": dif.filter(pl.col("tipo") == "retirada_sem_linha_nova").height,
+                "casos_para_curadoria": casos.height,
+                "erro_provado_congelado_nao_aplicado": passado_reg.height,
+                "meses_incompletos_na_saida": [m for m, ok in completos.items() if not ok],
+                "cobertura": [{k: v for k, v in c.items() if k != "somem"} | {"somem": len(c["somem"])} for c in cob],
+                "teste_c": ({"limite": regras["LIMITE_C"], "fontes": fontes_c, "por_teste_e_hit": teste_c_contagens(teste_c)} if teste_c is not None else
+                            {"nao_rodou": "sem_teste_c dito por quem chamou: as linhas novas não passaram pela parte C"}),
+                "saidas_sha256": {n: compute_file_sha256(parcial / n) for n in saidas},
+                "saidas_sha256_dados": {SAIDA_TABELA: sha256_parquet_dados(parcial / SAIDA_TABELA)},
+                "fora_desta_execucao": "a parte B tem escopo fixo no passado (D6); os meses congelados ficam com o teste C já feito (FREs até 2020, D8)"}
+    return _fechar(saida, parcial, manifest)
 
 
 def _json(path: Path, value) -> None:

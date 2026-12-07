@@ -88,6 +88,10 @@ Gerado por `scripts/gerar_conhecimento.py`. A cobertura é o número de companhi
 | `asset_turnover_ttm` | Receita líquida TTM ÷ ativo total médio dos extremos separados por 12 meses. | vezes | 319 |
 | `net_debt_ebitda` | Alias explícito de dívida financeira identificada menos disponibilidades elegíveis, dividido por EBITDA TTM positivo. Não alterna com variantes de arrendamentos. | vezes | 166 |
 
+Notas (`PANEL_NOTES` em `catalog.py`; números, faixas e limites em [ACHADOS.md](ACHADOS.md)):
+
+- `ebitda_ttm`: Contra o EBITDA divulgado sem ajuste (calibração de 06/12/2026, pesos W1), coincide dentro de 1% em cerca de 92% do peso, com erro mediano zero; o ebitda_estimated_ttm, em 70% a 76%. Só 8 dos 62 valores divulgados provam a definição da CVM: os outros são "EBITDA" sem qualificador. Contra o ajustado, a diferença absoluta mediana vai de 9,5% a 20,4%.
+
 ## Múltiplos
 
 `multiples(data)` traz, em um fim de trimestre desde 2011-06-30: P/L (`market_value / pos(net_income_owners_ttm)`), P/VP (`market_value / pos(equity_controlling)`) e EV/EBITDA (`(market_value + net_debt_identified) / pos(ebitda_approx_ttm)`).
