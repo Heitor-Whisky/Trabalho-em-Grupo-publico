@@ -20,9 +20,14 @@ Arquivos:
     - FRE 2025: `76c81b38…`;
     - ITR 2026: `0722205f…`;
     - ITR 2025: `6df2922b…`.
-- `registro_download_rad.json`: o único download. É o pacote do FRE 161481 da OceanPact, baixado do RAD em 07/12/2026.
+- `registro_download_rad.json`: pacote do FRE 161481 da OceanPact, baixado do RAD em 07/12/2026.
   - Está em `C:/motor_execucoes/curadoria_mes_novo_20261207/rad/161481.zip`, com sha256 `6f9c26ce93fa52f777adf99ab6b4a5693b2e5af0ef2106cf218bb0b331b0ae03`.
   - O pacote é dado não confiável: lido como XML, com DTD e entidade recusados, e nunca executado.
+- `registro_download_rad_161294.json`: pacote do FRE 161294 da Gafisa, baixado do RAD em 07/12/2026 na segunda tentativa.
+  - Está em `C:/motor_execucoes/curadoria_mes_novo_20261207/rad_161294_t2/161294.zip` (9.603.824 bytes), com sha256 `8f8f1bb37ad81e709d4bf58dbd231dc9619a7918275b88c3dc92b85f8d12578f`.
+  - `registro_download_rad_161294_tentativa1.json`: a primeira tentativa recebeu do RAD uma página de 297 bytes de serviço indisponível, guardada em `rad_161294/161294_resposta.bin`.
+  - Mesmo tratamento: dado não confiável, lido com `python -I`, nunca executado.
+- `erro_provado_curadoria.csv`: as 6 linhas do mês novo com erro provado, no formato de `data/live/capitalizacao/erro_provado.csv`. Ver a seção própria abaixo.
 - `scripts/*.py.txt`: os scripts de leitura usados, todos só leitura.
 
 ## Resultado
@@ -148,12 +153,14 @@ O registro da B3 (`supplement_*.json`, coletado em 07/12/2026) bate com o docume
 - Em outubro, o 0,666 da AXIA é arredondamento da partição da PN total do ITR 2T26 entre PNA, PNB e PNC, que é uma estimativa.
 - Nenhuma classe com quantidade e preço fica de fora, ao contrário da Schulz.
 
-## Fora da lista: quatro linhas que parecem erradas e não foram apontadas
+## Fora da lista: quatro linhas erradas que o detector não apontou
 
 Estas linhas não viraram caso porque o `me_documental` e a série erram juntos, então o detector não as vê.
 
-- Não estão no `revisao.csv`.
-- Envolvem regra do motor: só informo, não proponho correção.
+- Na primeira versão desta revisão (9d29cb3b) elas ficaram só informadas.
+- Agora as quatro estão provadas e foram anexadas ao `revisao.csv` com `caso=fora_da_lista_me_e_serie_erram_juntos` e `classificacao=b_me_documental_errado_com_prova`, que é a mesma classificação das duas linhas (b) da lista.
+- Gafisa ficou provada pelo FRE 161294, baixado do RAD: versão 9, entregue em 10/09/2026, com capital emitido, subscrito e integralizado de 157.368.967 ON aprovado em 31/08/2026. A tabela abaixo é a da primeira versão; os valores provados estão em `erro_provado_curadoria.csv`.
+- A causa é leitura do motor, e nenhuma regra foi mudada.
 
 | Linha | me_documental | O que os documentos dizem | Mecanismo |
 |---|---|---|---|
@@ -168,3 +175,27 @@ Os dois primeiros mecanismos de leitura do motor estão nas causas destas linhas
 - um documento entregue depois, mas com data de referência anterior, desloca um documento mais novo.
 
 Eles também explicam a OceanPact de outubro.
+
+## Erro provado: `erro_provado_curadoria.csv`
+
+Seis linhas do mês novo, todas com documento entregue antes da data `a` do mês. O formato é o de `data/live/capitalizacao/erro_provado.csv`, com as mesmas colunas na mesma ordem e `camada = curadoria_mes_novo_20261207`.
+
+- `antes` é o `me_documental` da saída do mês novo com a FASA (`C:/motor_execucoes/capitalizacao_mes_novo_fasa_20261207/capitalizacao_documental_contemporanea.parquet`).
+- `depois` é a quantidade provada × o fechamento do último pregão do mês.
+- `documento` traz o tipo, o ID e o caminho do zip.
+- `sha256` é o sha256 do zip.
+  - Os zips só existem no PC, em `C:/motor_execucoes`, e não estão versionados; o `motivo` de cada linha diz isso.
+  - A cópia do corte da 2.24 tem outro sha256.
+
+| Linha | antes | depois | Documento |
+|---|---|---|---|
+| IMC 2026-10 | 2.396.615.874,40 | 217.874.170,40 | FRE 155177 (dados abertos FRE 2025) |
+| IMC 2026-11 | 19.866.684.222,00 | 180.606.220,20 | FRE 155177 (dados abertos FRE 2025) |
+| OceanPact 2026-10 | 1.795.595.379,16 | 4.261.067.364,24 | FRE 161481 (RAD) |
+| PDG 2026-11 | 493.050,00 | 4.079.237,25 | FRE 161835 (dados abertos FRE 2026) |
+| Revee 2026-11 | 73.270.150,00 | 6.204.401,50 | FRE 159397 (dados abertos FRE 2026) |
+| Gafisa 2026-10 | 5.393.063,28 | 34.620.732,74 | FRE 161294 (RAD) |
+
+Gafisa: (157.368.967 − 2.000 em tesouraria, pelo ITR 1T26) × 0,22, que é o fechamento da GFSA3 em 30/10.
+
+Este arquivo **não** foi aplicado. `data/live/capitalizacao/erro_provado.csv`, `estruturais.json` e a 2.24 não mudaram. Registrar as linhas é decisão do pesquisador.

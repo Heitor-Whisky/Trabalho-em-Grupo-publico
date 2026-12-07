@@ -1,0 +1,15 @@
+"""Acrescenta ao revisao.csv as linhas fora da lista provadas em erro_provado_curadoria.csv (classificação b). Uso: anexar_revisao.py <pasta>"""
+import csv, sys
+from pathlib import Path
+A = Path(sys.argv[1])
+rev = list(csv.DictReader(open(A / "revisao.csv", encoding="utf-8")))
+rev = [r for r in rev if r["caso"] != "fora_da_lista_me_e_serie_erram_juntos"]
+for e in csv.DictReader(open(A / "erro_provado_curadoria.csv", encoding="utf-8")):
+    if any(r["company_id"] == e["company_id"] and r["ano_mes"] == e["ano_mes"] for r in rev):
+        continue
+    doc, zp = e["documento"].split(" (", 1)
+    rev.append(dict(company_id=e["company_id"], ano_mes=e["ano_mes"], caso="fora_da_lista_me_e_serie_erram_juntos", classificacao="b_me_documental_errado_com_prova",
+                    valor_documental=f"{float(e['antes']):.2f}", valor_proposto=f"{float(e['depois']):.2f}", documento=doc, zip=zp.rstrip(")"), sha256=e["sha256"], causa=e["motivo"]))
+with open(A / "revisao.csv", "w", encoding="utf-8", newline="") as h:
+    w = csv.DictWriter(h, list(rev[0].keys())); w.writeheader(); w.writerows(rev)
+print(len(rev), "linhas")

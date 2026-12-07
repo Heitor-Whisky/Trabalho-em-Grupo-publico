@@ -1,0 +1,38 @@
+"""Grava erro_provado_curadoria.csv no formato de data/live/capitalizacao/erro_provado.csv (mesmas colunas e ordem). Não toca data/live.
+Uso: python -I -X utf8 gerar_erro_provado.py <pasta de saída> <me_documental parquet do mês novo com a FASA> [gafisa.json]"""
+import csv, json, sys
+from pathlib import Path
+import polars as pl
+OUT, PQ = Path(sys.argv[1]), sys.argv[2]
+t = pl.read_parquet(PQ).filter(pl.col("finalidade") == "mensal")
+def antes(cid, m):
+    return t.filter(pl.col("company_id") == cid, pl.col("ano_mes") == m)["me_documental"][0]
+F25 = "C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2025.zip"; S25 = "76c81b38546b4f37444c2afe15a35aa6e1b801c99bdc742784e93f3f586fe238"
+F26 = "C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2026.zip"; S26 = "7341c6db7d973fe4fc626f4695351d2487001a0961869f44bf17a26ffb1a8431"
+RAD = "C:/motor_execucoes/curadoria_mes_novo_20261207/rad/161481.zip"; SRAD = "6f9c26ce93fa52f777adf99ab6b4a5693b2e5af0ef2106cf218bb0b331b0ae03"
+SO_PC = " O zip só está no PC, em C:/motor_execucoes (não versionado); a cópia do corte da 2.24 tem outro sha256 (ver registro_corte.json)."
+IMC = ("ITR com ON x100 e PN inexistente: o ITR {itr} traz ON {on} e PN 2.866.765.400 (a ON x10 repetida na PN); a IMC só tem ON. "
+       "Documento da quantidade: FRE 2025 ID 155177 v13, entregue em 2026-03-09, capital integralizado 286.676.540 ON e 0 PN (a mesma da nota explicativa do ITR 1T26, curadoria v2.14). "
+       "Depois = 286.676.540 x {p} (MEAL3 no último pregão do mês), sem tesouraria, como na curadoria v2.14.")
+L = [
+ ("BR_CVM_023574", "2026-10", 286676540 * 0.76, f"FRE 155177 ({F25})", S25, IMC.format(itr="2T26 ID 160721 (entregue em 2026-08-13)", on="28.667.654.000", p="0,76") + SO_PC),
+ ("BR_CVM_023574", "2026-11", 286676540 * 0.63, f"FRE 155177 ({F25})", S25, IMC.format(itr="3T26 ID 162471 (entregue em 2026-11-12)", on="28.667.654.000", p="0,63") + SO_PC),
+ ("BR_CVM_025534", "2026-10", 474506388 * 8.98, f"FRE 161481 ({RAD})", SRAD,
+  "versão de FRE substituída fora dos dados abertos: o FRE 2026 ID 161481 v6, entregue em 2026-09-28 (DT_RECEB no índice fre_cia_aberta_2026.csv), traz capital emitido de 474.511.000 ON (aprovação 2026-09-16), "
+  "mas só a versão de 16/11 tem tabela nos dados abertos e a contemporânea de outubro voltou ao ITR 2T26 (199.959.554). Depois = (474.511.000 - 4.612 de tesouraria do ITR 2T26) x 8,98 (OPCT3 em 30/10). "
+  "Pacote baixado do RAD em 2026-12-07." + " O zip só está no PC, em C:/motor_execucoes (não versionado)."),
+ ("BR_CVM_020478", "2026-11", 27194915 * 0.15, f"FRE 161835 ({F26})", S26,
+  "documento entregue depois com referência anterior: o ITR 3T26 ID 162589 (ref 2026-09-30, entregue em 2026-11-13, 3.287 mil ON) deslocou o FRE 2026 ID 161835 v12, entregue em 2026-10-23, "
+  "com capital emitido de 27.194.915 ON por aumento aprovado em 2026-10-08, posterior à referência do ITR. Depois = 27.194.915 x 0,15 (PDGR3 em 30/11)." + SO_PC),
+ ("BR_CVM_027650", "2026-11", 10171150 * 0.61, f"FRE 159397 ({F26})", S26,
+  "valor do capital no campo de quantidade: o ITR 3T26 ID 162720 (entregue em 2026-11-16) traz 120.115.000 ações, que é o capital em reais (R$ 120.115 mil); "
+  "o FRE 2026 ID 159397 v2, entregue em 2026-07-07, traz 10.171.150 ON com valor do capital de R$ 120.115.081,52. Depois = 10.171.150 x 0,61 (RVEE3 em 30/11)." + SO_PC),
+]
+if len(sys.argv) > 3:
+    g = json.loads(Path(sys.argv[3]).read_text("utf8"))
+    L.append(("BR_CVM_016101", "2026-10", g["depois"], f"FRE 161294 ({g['zip']})", g["sha256"], g["motivo"]))
+with open(OUT / "erro_provado_curadoria.csv", "w", encoding="utf-8", newline="") as h:
+    w = csv.writer(h); w.writerow(["company_id", "ano_mes", "antes", "depois", "documento", "sha256", "motivo", "camada"])
+    for cid, m, dep, doc, sha, mot in L:
+        w.writerow([cid, m, repr(float(antes(cid, m))), repr(round(dep, 6)), doc, sha, mot, "curadoria_mes_novo_20261207"])
+        print(cid, m, antes(cid, m), round(dep, 2), doc, sha[:12])
