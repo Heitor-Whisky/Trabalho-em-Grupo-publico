@@ -1,0 +1,28 @@
+"""Pacote FRE do RAD em XML único: imprime as posições de capital (tags com Quantidade*Acoes*) e cabeçalho. Só leitura; DTD/entidade recusados.
+Uso: ler_xml_fre.py <zip>"""
+import re, sys, zipfile
+import xml.etree.ElementTree as ET
+z = zipfile.ZipFile(sys.argv[1])
+for n in z.namelist():
+    b = z.read(n)
+    if b'<!DOCTYPE' in b[:5000].upper() or b'<!ENTITY' in b.upper():
+        sys.exit('DTD/entidade: recusado')
+    r = ET.fromstring(re.sub(rb'[\x00-\x08\x0b\x0c\x0e-\x1f]', b'', b))
+    print('##', n, r.tag)
+    if n == 'FormularioCadastral.xml':
+        for e in r.iter():
+            if e.text and e.text.strip() and len(e.text.strip()) < 80:
+                print(' ', e.tag, e.text.strip())
+        continue
+    tags = {}
+    for e in r.iter():
+        tags[e.tag] = tags.get(e.tag, 0) + 1
+    print('tags com Capital:', sorted(t for t in tags if 'apital' in t)[:40])
+    for e in r.iter():
+        if e.tag in ('CapitalSocial', 'CapitalSocialEmitido', 'CapitalSocialIntegralizado', 'CapitalSocialSubscrito'):
+            filhos = {c.tag: (c.text or '').strip() for c in e if (c.text or '').strip()}
+            if any('Quantidade' in k for k in filhos):
+                print('  ', e.tag, filhos)
+    for e in r.iter():
+        if 'Circulacao' in e.tag and (e.text or '').strip():
+            print('  ', e.tag, e.text.strip())

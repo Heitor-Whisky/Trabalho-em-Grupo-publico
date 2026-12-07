@@ -27,7 +27,9 @@ O mês novo (etapa 4, decisões D1, D2, D3 e D5 do pesquisador em 07/12/2026), c
 - mês completo (D2): a data do preço d é o último pregão da B3 no mês. 2026-10 (d = 01/10/2026) não é completo e é substituído pela linha nova.
 - correções de estrutura (D3, estruturais.json): valem nos meses novos enquanto o documento lido na linha mostra a mesma estrutura; se contradiz, a
   execução para e o caso vai à curadoria. As pendentes ficam NA com causa.
-- erro provado (D5, erro_provado.csv): o registro único das correções com documento, copiado das camadas já aplicadas; vale no mês do registro.
+- erro provado (D5, erro_provado.csv): o registro único das correções com documento, copiado das camadas já aplicadas, mais as revisões novas
+  com documento, cada uma com sua camada; vale no mês do registro. Linha de mês posterior ao último mês da linha-base nova ainda não se aplica
+  (o manifest a lista em erro_provado_ainda_nao_aplicavel); linha de mês dentro da base sem a companhia e o mês na base para.
   O detector (apontar) só aponta casos, nunca muda valor.
 
 As fontes de C para meses novos (etapa 5, decisões D7 e D8):
@@ -1090,16 +1092,36 @@ MES_NOVO_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": 
 REGISTRO_MES_NOVO = ["me_documental_antes_mes_novo", "correcao_mes_novo", "documento_mes_novo"]
 
 
+def _ultimo_mes_da_base(tabela: pl.DataFrame, u: str) -> Optional[str]:
+    """O último mês mensal da linha-base nova depois do mês congelado u (vazio, se ela não traz mês novo)."""
+    return tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") > u))["ano_mes"].max()
+
+
+def erro_provado_ainda_nao_aplicavel(tabela: pl.DataFrame, ultimo_mes_congelado: str, erro_provado: pl.DataFrame) -> pl.DataFrame:
+    """As linhas do registro (D5) de mês posterior ao último mês da linha-base nova: ainda não se aplicam, e não são erro. O registro é permanente
+    e é lido também por execuções cuja base termina antes (uma reprodução, por exemplo); a linha vale quando a base chegar ao mês dela. A regra é a
+    mesma para todas as companhias, e o manifest conta e lista essas linhas. Sem mês novo na base, todas as linhas depois do congelado ficam aqui."""
+    u = _ym(ultimo_mes_congelado)
+    fim = _ultimo_mes_da_base(tabela, u)
+    reg = erro_provado.filter(pl.col("ano_mes") > u)
+    if fim is not None:
+        reg = reg.filter(pl.col("ano_mes") > fim)
+    return reg.select("company_id", "ano_mes", "camada").sort("company_id", "ano_mes", "camada")
+
+
 def decisoes_mes_novo(tabela: pl.DataFrame, ultimo_mes_congelado: str, erro_provado: pl.DataFrame, estruturais: dict) -> pl.DataFrame:
     """As decisões sobre as linhas mensais novas (depois do mês congelado), nesta ordem, uma por linha:
-    - erro provado do registro (D5) do mês novo: o antes tem de ser o da linha-base nova (aplicar confere);
+    - erro provado do registro (D5) do mês novo: o antes tem de ser o da linha-base nova (aplicar confere); a linha do registro de mês posterior ao
+      último mês da linha-base nova ainda não se aplica (erro_provado_ainda_nao_aplicavel, que o manifest lista); a de mês dentro da base cuja
+      companhia e mês a base não traz para;
     - correção de estrutura (D3) das companhias de estruturais.json, nas linhas sem erro provado; o documento que a linha lê tem de mostrar a mesma
       estrutura, senão para;
     - pendente de estruturais.json: a linha fica NA com a causa, nas linhas sem erro provado.
     As linhas dos meses congelados não são decididas aqui: ficam como na tabela vigente (erro_provado_no_passado lista as que o registro contradiz)."""
     u = _ym(ultimo_mes_congelado)
     novas = tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") > u))
-    reg = erro_provado.filter(pl.col("ano_mes") > u)
+    fim = _ultimo_mes_da_base(tabela, u)
+    reg = erro_provado.filter((pl.col("ano_mes") > u) & (pl.col("ano_mes") <= (fim or u)))
     if reg.select("company_id", "ano_mes").is_duplicated().any():
         raise SystemExit(f"{ERRO_PROVADO}: mês novo com mais de uma linha da mesma companhia (camadas diferentes); deixe uma")
     fix_a = reg.select("company_id", "ano_mes", pl.lit("mensal").alias("finalidade"), pl.col("antes").cast(pl.Float64).alias("@antes"),
@@ -1747,6 +1769,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     if not tabela.filter(pl.col("ano_mes") <= u).select(vigente.columns).equals(congeladas, null_equal=True):
         raise SystemExit("linha de mês congelado diferente da tabela vigente")  # trava da D1: o passado não muda
     passado_reg = erro_provado_no_passado(tabela, u, erro_provado)
+    futuro_reg = erro_provado_ainda_nao_aplicavel(tabela, u, erro_provado)
     casos = pl.concat([passado_reg, apontar(tabela, u, estruturais, regras)], how="diagonal").select(list(CASOS_SCHEMA)).cast(CASOS_SCHEMA)  # só listas
     cob = [cobertura(tabela, m) for m in meses_cobertura]
     correcoes = (tabela.filter(pl.col("correcao_mes_novo").is_not_null() & (pl.col(ENTROU) == u))
@@ -1784,6 +1807,10 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
                 "retiradas_sem_linha_nova": dif.filter(pl.col("tipo") == "retirada_sem_linha_nova").height,
                 "casos_para_curadoria": casos.height,
                 "erro_provado_congelado_nao_aplicado": passado_reg.height,
+                "erro_provado_ainda_nao_aplicavel": {"ultimo_mes_da_base": _ultimo_mes_da_base(tabela, u), "linhas": futuro_reg.height,
+                                                     "lista": [list(r) for r in futuro_reg.iter_rows()],
+                                                     "regra": "linha do registro de mês posterior ao último mês da linha-base nova: vale quando a base "
+                                                              "chegar ao mês dela; não é erro"},
                 "meses_incompletos_na_saida": [m for m, ok in completos.items() if not ok],
                 "cobertura": [{k: v for k, v in c.items() if k != "somem"} | {"somem": len(c["somem"])} for c in cob],
                 "teste_c": ({"limite": regras["LIMITE_C"], "fontes": fontes_c, "por_teste_e_hit": teste_c_contagens(teste_c)} if teste_c is not None else

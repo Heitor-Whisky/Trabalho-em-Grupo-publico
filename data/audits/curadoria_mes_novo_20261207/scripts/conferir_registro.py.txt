@@ -1,0 +1,48 @@
+"""Confere a execução do mês novo com o registro da curadoria contra a execução anterior (só leitura).
+Uso: python -I -X utf8 conferir_registro.py <pasta nova> <pasta anterior> <erro_provado_curadoria.csv>"""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+N, A, EP = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+pl.Config.set_tbl_rows(60); pl.Config.set_tbl_width_chars(250); pl.Config.set_tbl_cols(20); pl.Config.set_fmt_str_lengths(60)
+ep = pl.read_csv(EP, infer_schema_length=0)
+cor = pl.read_csv(N / "correcoes_mes_novo.csv", infer_schema_length=0).filter(pl.col("correcao").str.contains("curadoria_mes_novo_20261207"))
+j = ep.select("company_id", "ano_mes", pl.col("antes").alias("antes_ep"), pl.col("depois").alias("depois_ep")).join(
+    cor.select("company_id", "ano_mes", "finalidade", "antes", "depois", "correcao"), on=["company_id", "ano_mes"], how="full", coalesce=True)
+j = j.with_columns((pl.col("antes").cast(pl.Float64) == pl.col("antes_ep").cast(pl.Float64)).alias("antes_casa"),
+                   (pl.col("depois").cast(pl.Float64) == pl.col("depois_ep").cast(pl.Float64)).alias("depois_casa"))
+print("== correções da camada curadoria_mes_novo_20261207 ==")
+print(j)
+pn = pl.read_parquet(N / "capitalizacao_documental_contemporanea.parquet")
+pa = pl.read_parquet(A / "capitalizacao_documental_contemporanea.parquet")
+print("linhas", pn.height, pa.height, "colunas iguais", pn.columns == pa.columns)
+k = ["company_id", "ano_mes", "finalidade"]
+assert pn.select(k).is_duplicated().sum() == 0 and pa.select(k).is_duplicated().sum() == 0
+so_n = pn.join(pa, on=k, how="anti"); so_a = pa.join(pn, on=k, how="anti")
+print("chaves só na nova", so_n.height, "só na anterior", so_a.height)
+m = pn.join(pa, on=k, how="inner", suffix="__a")
+dif = []
+for c in pn.columns:
+    if c in k:
+        continue
+    x, y = pl.col(c), pl.col(c + "__a")
+    neq = m.filter(~(x.eq_missing(y)))
+    for r in neq.select(*k, x.cast(pl.String).alias("nova"), y.cast(pl.String).alias("anterior")).iter_rows(named=True):
+        dif.append({**r, "coluna": c})
+d = pl.DataFrame(dif, schema={"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "nova": pl.String, "anterior": pl.String, "coluna": pl.String}) if dif else pl.DataFrame()
+print("células diferentes", d.height)
+if d.height:
+    print(d.group_by("company_id", "ano_mes", "finalidade").agg(pl.col("coluna").sort().str.join(";")).sort(k))
+    print(d.group_by("coluna").len().sort("coluna"))
+    fora = d.join(ep.select("company_id", "ano_mes"), on=["company_id", "ano_mes"], how="anti")
+    print("células fora das 6 linhas", fora.height)
+    if fora.height: print(fora)
+    print(d.filter(pl.col("coluna").is_in(["me_documental"])).select(*k, "anterior", "nova"))
+    d.write_csv(N.parent / (N.name + "__diff_celulas.csv")) if False else None
+ca = pl.read_csv(A / "casos_para_curadoria.csv", infer_schema_length=0); cn = pl.read_csv(N / "casos_para_curadoria.csv", infer_schema_length=0)
+print("casos", ca.height, cn.height, "colunas", cn.columns)
+kk = [c for c in ("company_id", "ano_mes") if c in cn.columns]
+print("casos novos:"); print(cn.join(ca, on=kk, how="anti"))
+print("casos que saíram:"); print(ca.join(cn, on=kk, how="anti"))
