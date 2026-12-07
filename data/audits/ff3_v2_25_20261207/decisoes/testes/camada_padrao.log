@@ -1,0 +1,23 @@
+posições FRE descartadas (escala inconsistente com a distribuição do capital): 345
+âncoras ITR/DFP em milhares (x1000): 4387 de 17970
+eventos inferidos por salto de preço: 31
+séries companhia/espécie: 642 | linhas diárias: 2692548
+shape: (37, 3)
+┌──────────────────┬───────────────────────────────┬──────┐
+│ fonte            ┆ tratamento                    ┆ len  │
+│ ---              ┆ ---                           ┆ ---  │
+│ str              ┆ str                           ┆ u32  │
+╞══════════════════╪═══════════════════════════════╪══════╡
+│ B3_atual         ┆ confere                       ┆ 343  │
+│ B3_atual         ┆ defasagem_de_base_ignorada    ┆ 4    │
+│ B3_atual         ┆ mudanca_de_capital_nao_datada ┆ 4    │
+│ FRE              ┆ ancora_isolada_ignorada       ┆ 47   │
+│ FRE              ┆ confere                       ┆ 5875 │
+│ …                ┆ …                             ┆ …    │
+│ ITR/DFP_milhares ┆ escala_suspeita_ignorada      ┆ 51   │
+│ ITR/DFP_milhares ┆ itr_em_milhares_corrigido     ┆ 7    │
+│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ 248  │
+│ ITR/DFP_milhares ┆ primeira_ancora               ┆ 29   │
+│ ITR/DFP_milhares ┆ reinicio_apos_zero            ┆ 2    │
+└──────────────────┴───────────────────────────────┴──────┘
+conferência B3 atual (ON): companhias 431 | |dif|<1%: 402 | |dif|<5%: 405

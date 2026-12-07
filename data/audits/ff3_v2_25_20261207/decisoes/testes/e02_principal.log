@@ -1,0 +1,4 @@
+fre recalculado: 10684 | entradas da 2.24: 10684
+RAD: FRE ? | ITR/DFP novos: 0 | registro: []
+impossíveis: 38
+descartados pela triagem: 146 | pré: [{'_ev': 'documental_contemporanea', 'count': 3}, {'_ev': 'interna_classe_pn_duplicada', 'count': 5}, {'_ev': 'interna_composicao_total_zero', 'count': 2}, {'_ev': 'interna_quantidade_impossivel_contra_fre', 'count': 38}, {'_ev': 'posterior_reapresentacao_do_documento', 'count': 35}]

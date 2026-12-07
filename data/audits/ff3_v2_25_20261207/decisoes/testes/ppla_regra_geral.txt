@@ -1,0 +1,3 @@
+R1 (FRE ON=PN=0, ITR positivo a 400 dias): companhias 24 | FREs 40
+R2 ON: qualquer ITR positivo 1 | ITR positivo em >= metade: ['BR_CVM_080152']
+R2 PN: qualquer ITR positivo 11 | ITR positivo em >= metade: []

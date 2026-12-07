@@ -1,0 +1,28 @@
+--- antes/scripts/comum.py
++++ ff3_v2_25/scripts/comum.py
+@@ -114,9 +114,9 @@
+ RAD_SEM_QUADRO_CONFERIDOS = _RAD_DIR_CONF / "sem_quadro_conferidos.csv"
+ # v2.25 (revisão, item 1): regras ainda sem decisão do pesquisador, cada uma atrás de uma chave com nome, registrada no manifesto do e02. A variável de
+ # ambiente só serve para medir a regra ligada e desligada.
+-REGRA_A_DUAS_PASSADAS = os.environ.get("FF3_REGRA_A_DUAS_PASSADAS", "1") == "1"     # regra (a): FRE de comparação não descartado por uma 1ª triagem
+-RAD_NA_PRINCIPAL = os.environ.get("FF3_RAD_NA_PRINCIPAL", "0") == "1"               # versões do RAD também fora da contemporânea (padrão: só nela)
+-B2_VIZINHO_CONCORDANTE = os.environ.get("FF3_B2_VIZINHO_CONCORDANTE", "0") == "1"   # item 8 (medição): vizinho seguinte do B2 só não condena o FRE
++REGRA_A_DUAS_PASSADAS = os.environ.get("FF3_REGRA_A_DUAS_PASSADAS", "1") == "1"     # regra (a): FRE de comparação não descartado por uma 1ª triagem (aprovado, cartão 07/12 20:22 UTC)
++RAD_NA_PRINCIPAL = os.environ.get("FF3_RAD_NA_PRINCIPAL", "0") == "1"               # versões do RAD também fora da contemporânea (decisão: só nela, cartão 07/12 20:26 UTC)
++B2_VIZINHO_CONCORDANTE = os.environ.get("FF3_B2_VIZINHO_CONCORDANTE", "1") == "1"   # B2 ajustado: vizinho seguinte que concorda (até 2x) mantém o FRE (cartão 07/12 20:26 UTC)
+ REGRA_A_POTENCIA_BRUTA = os.environ.get("FF3_REGRA_A_POTENCIA_BRUTA", "0") == "1"   # medições 2 (027707): escala só com razão bruta 10^k ou evento sozinho
+ CHAVES_V2_25 = {"REGRA_A_DUAS_PASSADAS": REGRA_A_DUAS_PASSADAS, "RAD_NA_PRINCIPAL": RAD_NA_PRINCIPAL, "B2_VIZINHO_CONCORDANTE": B2_VIZINHO_CONCORDANTE, "REGRA_A_POTENCIA_BRUTA": REGRA_A_POTENCIA_BRUTA,
+                 "RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+--- antes/camada_dados/scripts/comum.py
++++ ff3_v2_25/camada_dados/scripts/comum.py
+@@ -40,8 +40,8 @@
+ # v2.25 (revisão independente de 07/12/2026): regras ainda sem decisão do pesquisador, cada uma atrás de uma chave com nome, registrada no manifesto
+ # da v2_06. A variável de ambiente só serve para medir a regra ligada e desligada; o valor usado fica no manifesto.
+ import os as _os  # noqa: E402
+-PORTAO_FRE_CONFIRMADO = _os.environ.get("FF3_PORTAO_FRE_CONFIRMADO", "1") == "1"   # FRE que muda a série depois do 1º ITR só vale se a âncora seguinte o confirmar
+-ZERO_REGRA = _os.environ.get("FF3_ZERO_REGRA", "atual")                            # item 7: atual | i | ii | iii (medição)
++PORTAO_FRE_CONFIRMADO = _os.environ.get("FF3_PORTAO_FRE_CONFIRMADO", "1") == "1"   # FRE que muda a série depois do 1º ITR só vale se a âncora seguinte o confirmar (aprovado, cartão 07/12 20:16 UTC)
++ZERO_REGRA = _os.environ.get("FF3_ZERO_REGRA", "i")                                # decisão (cartão 07/12 20:23 UTC): i = zero só com a outra espécie positiva no mesmo documento; atual | ii | iii só para medir
+ REINICIO_COM_TESTES = _os.environ.get("FF3_REINICIO_COM_TESTES", "1") == "1"      # item 7: o reinício após zero passa pelos testes dos outros ramos
+ assert ZERO_REGRA in ("atual", "i", "ii", "iii"), ZERO_REGRA
+ ANOS_FORMACAO = list(range(2011, 2026))   # formação em jun/t, com Dec t-1 em 2010; 2026 só na base (sem NEFIN completo)

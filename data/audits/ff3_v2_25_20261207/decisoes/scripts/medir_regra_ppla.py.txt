@@ -1,0 +1,28 @@
+"""Decisão 4 (PPLA 080152): quantas companhias a regra geral atinge. Só mede. Uso: python -I -X utf8 medir_regra_ppla.py <emit.parquet> <saida_dir>
+R1 (como pedida): FRE usado com ON = PN = 0 e ITR/DFP com quantidade positiva a até 400 dias -> vale o ITR.
+R2 (forma da PPLA): numa espécie, TODOS os FREs da companhia dão zero e os ITR/DFP dão positivo (qualquer um / em pelo menos metade)."""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+out = Path(sys.argv[2])
+e = pl.read_parquet(sys.argv[1]).filter(~pl.col("descartado_por_inconsistencia"))
+w = e.pivot(on="especie", index=["company_id", "tipo_doc", "doc_id", "versao", "data_ref_efetiva"], values="emitidas", aggregate_function="first").with_columns(
+    pl.col("ON").fill_null(0), pl.col("PN").fill_null(0))
+fre, itr = w.filter(pl.col("tipo_doc") == "FRE"), w.filter(pl.col("tipo_doc") != "FRE")
+z = fre.filter((pl.col("ON") == 0) & (pl.col("PN") == 0))
+r1 = z.join(itr.filter((pl.col("ON") + pl.col("PN")) > 0), on="company_id", suffix="_itr").filter(
+    (pl.col("data_ref_efetiva_itr") - pl.col("data_ref_efetiva")).dt.total_days().abs() <= 400)
+r1.group_by("company_id").agg(pl.col("doc_id").unique().sort().str.join(" ").alias("fres_zero"), pl.col("doc_id_itr").n_unique().alias("itrs_positivos_400d")).sort(
+    "company_id").write_csv(out / "ppla_r1_como_pedida.csv")
+print("R1 (FRE ON=PN=0, ITR positivo a 400 dias): companhias", r1["company_id"].n_unique(), "| FREs", r1["doc_id"].n_unique())
+lin = []
+for esp in ("ON", "PN"):
+    f = fre.group_by("company_id").agg(pl.col(esp).max().alias("max_fre"), pl.len().alias("n_fre")).filter(pl.col("max_fre") == 0)
+    i = itr.group_by("company_id").agg((pl.col(esp) > 0).sum().alias("itr_positivos"), pl.len().alias("n_itr"), pl.col(esp).max().alias("max_itr"))
+    r = f.join(i, on="company_id").filter(pl.col("itr_positivos") > 0).with_columns(pl.lit(esp).alias("especie"),
+                                                                                   (pl.col("itr_positivos") / pl.col("n_itr")).alias("fracao"))
+    lin.append(r)
+    print(f"R2 {esp}: qualquer ITR positivo {r.height} | ITR positivo em >= metade: {r.filter(pl.col('fracao') >= 0.5)['company_id'].to_list()}")
+pl.concat(lin).sort("especie", "fracao", descending=[False, True]).write_csv(out / "ppla_r2_forma_da_ppla.csv")

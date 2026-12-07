@@ -1,0 +1,23 @@
+camada acoes_diarias == zero_i da revisão: True
+camada conferencia_ancoras == zero_i da revisão: True
+camada classes_pn == zero_i da revisão: True
+camada conferencia_b3_atual == zero_i da revisão: True
+e02 contemporanea emit == revisão/ b2_concordante : True
+e02 contemporanea impossiveis == revisão/ b2_concordante : True
+e02 principal emit == revisão/ principal : False
+e02 principal impossiveis == revisão/ principal : True
+e02 cortes emit == revisão/ cortes : False
+e02 cortes impossiveis == revisão/ cortes : True
+principal: linhas diferentes 2
+shape: (2, 11)
+┌───────────────┬─────────┬──────────┬────────┬────────┬──────────┬───────────────────────────────┬────────────────────┬───────────────┬────────────────────────────────────┬─────────────────────────┐
+│ company_id    ┆ especie ┆ tipo_doc ┆ doc_id ┆ versao ┆ emitidas ┆ descartado_por_inconsistencia ┆ evidencia_exclusao ┆ emitidas_novo ┆ descartado_por_inconsistencia_novo ┆ evidencia_exclusao_novo │
+│ ---           ┆ ---     ┆ ---      ┆ ---    ┆ ---    ┆ ---      ┆ ---                           ┆ ---                ┆ ---           ┆ ---                                ┆ ---                     │
+│ str           ┆ str     ┆ str      ┆ str    ┆ i64    ┆ f64      ┆ bool                          ┆ str                ┆ f64           ┆ bool                               ┆ str                     │
+╞═══════════════╪═════════╪══════════╪════════╪════════╪══════════╪═══════════════════════════════╪════════════════════╪═══════════════╪════════════════════════════════════╪═════════════════════════╡
+│ BR_CVM_017493 ┆ ON      ┆ FRE      ┆ 144580 ┆ 3      ┆ 913.0    ┆ true                          ┆ contemporanea      ┆ 913.0         ┆ false                              ┆ nenhuma                 │
+│ BR_CVM_017493 ┆ PN      ┆ FRE      ┆ 144580 ┆ 3      ┆ 1646.0   ┆ true                          ┆ contemporanea      ┆ 1646.0        ┆ false                              ┆ nenhuma                 │
+└───────────────┴─────────┴──────────┴────────┴────────┴──────────┴───────────────────────────────┴────────────────────┴───────────────┴────────────────────────────────────┴─────────────────────────┘
+estados dos pares medidos iguais à revisão: True 32
+cortes emit == contemporanea (mesmos padrões): True
+estados por corte iguais à revisão: True 1933 1933

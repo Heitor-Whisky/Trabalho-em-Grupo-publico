@@ -1,0 +1,17 @@
+#!/bin/bash
+# testes leves da 2.25 com os padrões das decisões de 07/12 (sem nenhuma chave FF3_* no ambiente, salvo a pasta de teste do RAD)
+S=C:/Users/hcarr/AppData/Local/Temp/claude/s/046622337346/scratchpad/v224
+F="C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores"
+CASOS="C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/ff3_v2_25_preparo_20261207/casos_regra_proposta.csv"
+P=C:/Users/hcarr/anaconda3/envs/P314/python.exe
+unset FF3_PORTAO_FRE_CONFIRMADO FF3_ZERO_REGRA FF3_REINICIO_COM_TESTES FF3_REGRA_A_DUAS_PASSADAS FF3_RAD_NA_PRINCIPAL FF3_B2_VIZINHO_CONCORDANTE FF3_REGRA_A_POTENCIA_BRUTA FF3_CRITERIO FF3_TESTE_CORTES
+export MKL_THREADING_LAYER=sequential MKL_CBWR=COMPATIBLE PYTHONHASHSEED=0 FF3_RAD_VERSOES=$S/rad_teste
+R=$S/decisoes; mkdir -p $R/camada $R/e02
+echo "== camada $(date +%T)"
+$P -I -X utf8 $S/scripts/rodar_v2_06_isolado.py "$F/ff3_v2_25/camada_dados/scripts/v2_06_acoes.py" "$F/ff3_v2_25/camada_dados/scripts" "$F/ff3_v2_24/camada_dados/dados" $R/camada/padrao > $R/camada/padrao.log 2>&1; echo "rc $?"
+echo "== e02 contemporanea $(date +%T)"
+$P -I -X utf8 $S/scripts/rodar_cadeia_isolada.py "$F/ff3_v2_25/scripts" "$F/ff3_v2_24" "$F/ff3_v2_23" $R/e02/contemporanea $S/rad_teste/lista_teste.csv > $R/e02/contemporanea.log 2>&1; echo "rc $?"
+echo "== e02 principal $(date +%T)"
+FF3_CRITERIO=reconstruida_retrospectiva $P -I -X utf8 $S/scripts/rodar_cadeia_isolada.py "$F/ff3_v2_25/scripts" "$F/ff3_v2_24" "$F/ff3_v2_23" $R/e02/principal $S/rad_teste/lista_teste.csv > $R/e02/principal.log 2>&1; echo "rc $?"
+echo "== e02 cortes $(date +%T)"
+FF3_TESTE_CORTES="$CASOS" $P -I -X utf8 $S/scripts/rodar_cadeia_isolada.py "$F/ff3_v2_25/scripts" "$F/ff3_v2_24" "$F/ff3_v2_23" $R/e02/cortes $S/rad_teste/lista_teste.csv > $R/e02/cortes.log 2>&1; echo "rc $? $(date +%T)"

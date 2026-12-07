@@ -1,0 +1,3 @@
+company_id,especie,tipo_doc,doc_id,versao,emitidas,descartado_por_inconsistencia,evidencia_exclusao,emitidas_novo,descartado_por_inconsistencia_novo,evidencia_exclusao_novo
+BR_CVM_017493,ON,FRE,144580,3,913.0,true,contemporanea,913.0,false,nenhuma
+BR_CVM_017493,PN,FRE,144580,3,1646.0,true,contemporanea,1646.0,false,nenhuma
