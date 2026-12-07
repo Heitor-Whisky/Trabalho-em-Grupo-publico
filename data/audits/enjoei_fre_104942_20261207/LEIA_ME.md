@@ -20,3 +20,7 @@ python -I -X utf8 data/audits/enjoei_fre_104942_20261207/levantar_104942.py --sa
 - Depois, em `data/live/capitalizacao/erro_provado_fontes.json`, na substituição da Enjoei: `atestado_em` passa a ser `data/audits/enjoei_fre_104942_20261207/documento.csv`, e o campo `pendente` sai.
 - `capitalizacao.montar_erro_provado` só aceita esse atestado se a linha tiver o ID 104942, o zip, o sha256 igual ao do zip em `documentos.csv`, situação `encontrado` e 197.855.783 ações ON (a quantidade que o FF3 leu do 105300).
 - Se a linha não conferir, o 104942 não prova a quebra, e as seis linhas da Enjoei voltam à curadoria.
+
+## Resultado (07/12/2026, PC)
+
+`documento.csv` gravado: ID 104942, FRE NOVO versão 16, DT_RECEB 2021-05-28, 197.855.783 ações ON e total, zip `C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2020.zip` com sha256 `17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab`, situação encontrado. O mesmo zip, com o mesmo sha256, está também em `data/audits/capital_2011_2019_20261129/fontes/fre_cia_aberta_2020.zip` (a coluna `outros_zips_com_o_documento` diz 0 porque o script só olha o zip que recebe). A substituição da Enjoei em `erro_provado_fontes.json` aponta para este arquivo desde então.
