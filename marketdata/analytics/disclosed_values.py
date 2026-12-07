@@ -8,6 +8,11 @@ from pathlib import Path
 from marketdata.analytics.knowledge_quarters import Cell, quarter_end, quarter_start
 
 
+# Proof that a disclosed value follows the CVM definition (FORMATO_COLETA of the 6a calibration): the company declares the norm,
+# the printed reconciliation closes on its four lines, or the label is only "EBITDA". Optional field 'proof' of a record.
+PROOFS = ('declarado', 'conciliacao', 'rotulo_sem_qualificador')
+
+
 class DisclosedValues:
     def __init__(self, catalog=None):
         self.catalog = catalog or {'schema_version': 1, 'version': 'empty', 'records': []}
@@ -35,6 +40,8 @@ class DisclosedValues:
                 raise ValueError('Source scale and conversion factor disagree')
             if not Decimal(str(r['value_original'])).is_finite() or not isinstance(r['consolidated'],bool):
                 raise ValueError('Disclosed value must be finite, with explicit regime')
+            if r.get('proof') is not None and r['proof'] not in PROOFS:
+                raise ValueError('Unknown disclosed value proof')
             if any(not r['source'].get(k) for k in ['uri','locator','local_file','sha256','availability_basis']):
                 raise ValueError('Documentary source and locator required')
             p=Path(r['source']['local_file'])
@@ -73,3 +80,23 @@ class DisclosedValues:
                         'catalog_sha256':self.digest,'sources':rows,'document':obs['document_key'],
                         'period_start':start,'period_end':end,'no_roll_forward_or_mixed_definitions':True})
         return out
+
+    def for_period(self,company_id,consolidated,start,end,cutoff,breaks=(),measure='ebitda_disclosed',proofs=None):
+        """The value disclosed for exactly [start, end], known at cutoff, whatever document carried it (a release is not the
+        observation's document). None when there is no record; otherwise a Cell that is empty, with the reasons, when the records
+        are not validated, carry a proof outside ``proofs``, cross an accounting break or disagree."""
+        rows=[r for r in self.catalog['records'] if r['company_id']==company_id and r['consolidated']==consolidated
+              and r['measure']==measure and r['period_start']==start and r['period_end']==end
+              and cutoff and r['available_date']<=cutoff]
+        if not rows:
+            return None
+        reasons=set()
+        if any(r['status']!='validated' for r in rows):reasons.add('external_disclosure_not_validated')
+        if proofs is not None and any(r.get('proof') not in proofs for r in rows):reasons.add('external_disclosure_proof_not_accepted')
+        if any(start<b<=end for b in breaks):reasons.add('external_accounting_break_crossed')
+        values={Decimal(str(r['value_original']))*Decimal(str(r['factor_to_brl'])) for r in rows}
+        if len(values)!=1:reasons.add('conflicting_external_disclosures')
+        return Cell(None if reasons else next(iter(values)),reasons,{'disclosed:'+r['id'] for r in rows},
+            formula='externally_disclosed_exact_period',
+            calculation={'method':'externally_disclosed_exact_period','catalog_version':self.catalog['version'],
+                'catalog_sha256':self.digest,'sources':rows,'period_start':start,'period_end':end,'cutoff':cutoff})

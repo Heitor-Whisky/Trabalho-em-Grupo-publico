@@ -27,6 +27,21 @@ python -m marketdata atualizar comparar <rotulo>
 
 O primeiro uso é `data/audits/ebitda_dfc_20261128/current_dictionary_20261128.json` (ver o LEIA_ME da pasta): a D&A da DFC pela definição do pesquisador, com soma das linhas folha, e a confirmação pela DFC estendida à DVA com outras retenções.
 
+### Juiz do EBITDA divulgado
+
+Quando a D&A da DVA e a da DFC divergem além de qualquer leitura aceita, o motor deixa a célula vazia (`known_DVA_DFC_scope_divergence`). O juiz (decisão do pesquisador de 28/11/2026) usa o EBITDA que a própria companhia divulgou, sem ajuste, para a mesma janela e entregue até o corte da observação: vale a fonte cujo EBIT + D&A fica dentro da tolerância relativa em torno dele. Se bate com as duas, ou com nenhuma, a célula continua vazia, com a causa (`disclosed_EBITDA_judge_ambiguous`, `disclosed_EBITDA_matches_neither_DVA_nor_DFC`). O divulgado nunca vira o EBITDA calculado nem coluna do painel (D9). A DVA escolhida ainda passa pelas próprias travas de escopo; a DFC escolhida sai com `primary_source` DFC e o registro do juiz no `calculation_json`.
+
+```
+# o catálogo a partir de uma coleta no contrato da 6a (PDFs procurados pelo sha256; dados não confiáveis, só lidos como bytes)
+python -m marketdata atualizar ebitda-divulgado <rotulo> --coleta data/audits/ebitda_divulgado_calibracao_20261129/coleta_final/coleta.csv \
+    --documentos data/audits/ebitda_divulgado_calibracao_20261129/documentos_candidatos.csv --pdfs <pasta dos PDFs> --revisado-em 2026-12-06 \
+    --saida C:/motor_execucoes/ebitda_divulgado_<data> [--exercicio-nao-civil <csv>]
+# a rodada inteira com o juiz: o dicionário traz disclosed_ebitda_judge ligado; o catálogo vai para as configurações current (PIT e reapresentado)
+python -m marketdata atualizar preparar <rotulo> --dicionario <dicionário com o juiz> --juiz-ebitda C:/motor_execucoes/ebitda_divulgado_<data>/catalogo_ebitda_divulgado.json
+```
+
+No dicionário: `"disclosed_ebitda_judge": {"enabled": true, "version": "...", "tolerance_relative": "0.01", "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"]}`. `accepted_proofs` diz quais provas da definição da CVM (`cvm_fundamento` da coleta) podem decidir. Uma é exigida sem a outra: o `preparar` recusa o dicionário com o juiz ligado sem `--juiz-ebitda`, e o contrário. Carregar o catálogo confere o sha256 de cada PDF. O juiz só age na janela exata do valor divulgado (hoje, o exercício civil) e só na divergência direta; a divergência só no acumulado do ano (`known_YTD_DVA_DFC_scope_divergence`) não passa por ele.
+
 ### Primeira atualização com seleção nova (Bloco 7)
 
 A seleção de `data/research/round20` traz a sucessora da Brisanet (027693), e a última rodada já foi apagada. Por isso a primeira atualização real parte de uma base preparada com as entradas da v17 e roda inteira:

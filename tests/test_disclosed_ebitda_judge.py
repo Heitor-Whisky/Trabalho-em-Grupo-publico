@@ -1,0 +1,130 @@
+"""EBITDA divulgado como juiz entre a D&A da DVA e a da DFC (decisão de 28/11/2026; pendência 0o).
+
+O juiz só age onde as duas fontes existem e divergem e há um EBITDA divulgado sem ajuste da mesma janela, conhecido no corte.
+Ele nunca vira o EBITDA: só escolhe a fonte documentada cujo EBIT + D&A cabe na tolerância relativa."""
+import hashlib
+from decimal import Decimal
+from types import SimpleNamespace
+
+import pytest
+
+from marketdata.analytics.advanced_indicators import unavailable
+from marketdata.analytics.disclosed_values import DisclosedValues
+from marketdata.analytics.knowledge_quarters import Cell
+from marketdata.analytics.research_indicators import ResearchIndicators
+
+JUDGE = {'enabled': True, 'version': 'teste', 'tolerance_relative': '0.01',
+         'accepted_proofs': ['declarado', 'conciliacao', 'rotulo_sem_qualificador']}
+
+
+def values(**kw):
+    # EBIT 100; DVA 5 e DFC 7 divergem; nada mais bloqueia a DVA
+    return dict(ebit=100, dda_dva=5, dva_own_construction=0, dva_gross=100, dva_retained=-5, dva_net=95, discontinued_profit=0,
+                continuing_profit=10, net_profit=10, dda_dfc_candidate=7) | kw
+
+
+def record(tmp_path, value='105', start='2023-01-01', end='2023-03-31', available='2023-04-20', proof='rotulo_sem_qualificador', **kw):
+    pdf = tmp_path / 'release.pdf'
+    pdf.write_bytes(b'release')
+    return {'id': f'r-{start}-{end}-{value}', 'company_id': 'C', 'document_key': 'C|IPE|1', 'filing_version': 1,
+            'filing_date': available, 'period_start': start, 'period_end': end, 'measure': 'ebitda_disclosed',
+            'definition': 'EBITDA sem ajuste', 'consolidated': True, 'currency': 'BRL', 'scale': 'UNIDADE', 'factor_to_brl': 1,
+            'value_original': value, 'available_date': available, 'reviewed_at': '2026-12-06', 'status': 'validated', 'proof': proof,
+            'source': {'uri': 'rad', 'locator': 'p. 3', 'local_file': str(pdf), 'sha256': hashlib.sha256(b'release').hexdigest(),
+                       'availability_basis': 'entrega no RAD'},
+            'limitations': []} | kw
+
+
+def calculator(vals, records=(), judge=JUDGE, cutoff='2023-05-15', breaks=()):
+    catalog = DisclosedValues({'schema_version': 1, 'version': 't', 'records': list(records)})
+    engine = SimpleNamespace(rows=[], tolerance=Decimal('.01'), observation={'company_id': 'C'}, consolidated=True,
+                             cutoff=cutoff, breaks=list(breaks), disclosed_judge=catalog)
+    dictionary = dict(components={}, dda_policy_source='CPC', **({'disclosed_ebitda_judge': judge} if judge else {}))
+    a = ResearchIndicators(engine, dictionary)
+    a.component = lambda name, end, ttm=False: Cell(Decimal(str(vals[name])), formula=name) if vals.get(name) is not None else unavailable('absent')
+    return a
+
+
+def test_without_the_judge_the_divergence_still_blocks(tmp_path):
+    assert calculator(values(), [record(tmp_path)], judge=None).result_dda('2023-03-31', False).reasons >= {'known_DVA_DFC_scope_divergence'}
+    off = JUDGE | {'enabled': False}
+    assert calculator(values(), [record(tmp_path)], judge=off).result_dda('2023-03-31', False).value is None
+
+
+def test_disclosed_selects_the_dva(tmp_path):
+    cell = calculator(values(), [record(tmp_path, '105')]).result_dda('2023-03-31', False)
+    assert cell.value == 5 and cell.calculation['primary_source'] == 'DVA'
+    assert cell.calculation['comparability'] == 'disclosed_EBITDA_judge_selected_DVA'
+    judge = cell.calculation['disclosed_ebitda_judge']
+    assert judge['selected'] == 'DVA' and judge['disclosed'] == '105' and judge['dda_dfc'] == '7'
+    assert any(o.startswith('disclosed:') for o in cell.origins)
+
+
+def test_disclosed_selects_the_dfc(tmp_path):
+    cell = calculator(values(), [record(tmp_path, '107.5')]).result_dda('2023-03-31', False)
+    assert cell.value == 7 and cell.calculation['primary_source'] == 'DFC'
+    assert cell.calculation['comparability'] == 'disclosed_EBITDA_judge_selected_DFC'
+    assert cell.calculation['disclosed_ebitda_judge']['selected'] == 'DFC'
+
+
+def test_disclosed_matching_neither_leaves_na_with_cause(tmp_path):
+    cell = calculator(values(), [record(tmp_path, '120')]).result_dda('2023-03-31', False)
+    assert cell.value is None
+    assert cell.reasons >= {'known_DVA_DFC_scope_divergence', 'disclosed_EBITDA_matches_neither_DVA_nor_DFC'}
+    assert cell.calculation['disclosed_ebitda_judge']['selected'] is None
+
+
+def test_both_within_tolerance_is_ambiguous(tmp_path):
+    cell = calculator(values(), [record(tmp_path, '106')], judge=JUDGE | {'tolerance_relative': '0.1'}).result_dda('2023-03-31', False)
+    assert cell.value is None and 'disclosed_EBITDA_judge_ambiguous' in cell.reasons
+
+
+def test_disclosed_known_after_the_cutoff_is_not_used(tmp_path):
+    cell = calculator(values(), [record(tmp_path, '105', available='2023-06-01')]).result_dda('2023-03-31', False)
+    assert cell.value is None and cell.reasons >= {'known_DVA_DFC_scope_divergence'}
+    assert 'disclosed_ebitda_judge' not in cell.calculation
+
+
+def test_only_the_exact_window_counts(tmp_path):
+    cell = calculator(values(), [record(tmp_path, '105', start='2022-04-01')]).result_dda('2023-03-31', False)
+    assert cell.value is None and 'disclosed_EBITDA_judge_unusable' not in cell.reasons
+    ttm = calculator(values(), [record(tmp_path, '105', start='2023-01-01', end='2023-12-31', available='2024-02-20')],
+                     cutoff='2024-03-01').result_dda('2023-12-31', True)
+    assert ttm.value == 5 and ttm.calculation['disclosed_ebitda_judge']['window'] == ['2023-01-01', '2023-12-31']
+
+
+def test_proof_outside_the_accepted_list_makes_the_judge_unusable(tmp_path):
+    strict = JUDGE | {'accepted_proofs': ['declarado', 'conciliacao']}
+    cell = calculator(values(), [record(tmp_path, '105')], judge=strict).result_dda('2023-03-31', False)
+    assert cell.value is None and cell.reasons >= {'disclosed_EBITDA_judge_unusable', 'external_disclosure_proof_not_accepted'}
+    assert calculator(values(), [record(tmp_path, '105', proof='declarado')], judge=strict).result_dda('2023-03-31', False).value == 5
+
+
+def test_break_in_the_window_and_conflicting_records_make_it_unusable(tmp_path):
+    cell = calculator(values(), [record(tmp_path, '105')], breaks=['2023-02-01']).result_dda('2023-03-31', False)
+    assert cell.value is None and 'external_accounting_break_crossed' in cell.reasons
+    two = [record(tmp_path, '105'), record(tmp_path, '107', id='outro')]
+    assert 'conflicting_external_disclosures' in calculator(values(), two).result_dda('2023-03-31', False).reasons
+
+
+def test_not_validated_record_is_unusable(tmp_path):
+    cell = calculator(values(), [record(tmp_path, '105', status='pending')]).result_dda('2023-03-31', False)
+    assert cell.value is None and 'external_disclosure_not_validated' in cell.reasons
+
+
+def test_agreeing_sources_never_reach_the_judge(tmp_path):
+    cell = calculator(values(dda_dfc_candidate=5), [record(tmp_path, '120')]).result_dda('2023-03-31', False)
+    assert cell.value == 5 and cell.calculation['comparability'] == 'DFC_within_comparison_limit'
+    assert 'disclosed_ebitda_judge' not in cell.calculation
+
+
+def test_dva_still_passes_its_own_scope_checks(tmp_path):
+    cell = calculator(values(dva_own_construction=2), [record(tmp_path, '105')]).result_dda('2023-03-31', False)
+    assert cell.value is None and 'own_construction_capitalized_DDA_scope_unresolved' in cell.reasons
+
+
+def test_catalog_rejects_unknown_proof_and_bad_tolerance(tmp_path):
+    with pytest.raises(ValueError, match='proof'):
+        DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path, proof='ajustado')]})
+    with pytest.raises(ValueError, match='tolerance'):
+        calculator(values(), [record(tmp_path)], judge=JUDGE | {'tolerance_relative': '0.7'}).result_dda('2023-03-31', False)

@@ -166,6 +166,10 @@ class QuarterlyResearch:
         self.disclosed_values = DisclosedValues.load(self.cfg.get('disclosed_values'))
         self.code['disclosed_values'] = self.disclosed_values.digest
         self.code['disclosed_values_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/disclosed_values.py')
+        # Judge between DVA and DFC D&A (dictionary 'disclosed_ebitda_judge'); a catalog of its own, never exposed as a column
+        self.disclosed_judge = DisclosedValues.load(self.cfg['disclosed_ebitda_judge']) if self.cfg.get('disclosed_ebitda_judge') else None
+        if self.disclosed_judge is not None:
+            self.code['disclosed_ebitda_judge'] = self.disclosed_judge.digest
         self.code['documentary_evidence_service'] = compute_file_sha256(Path(__file__).parents[1] / 'analytics/documentary_evidence.py')
         if self.cfg.get('documentary_evidence'):
             evidence_path = Path(self.cfg['documentary_evidence'])

@@ -188,6 +188,45 @@ class ResearchIndicators(AdvancedIndicators):
             'source':policy.get('source'),'not_performed':['notes_review_of_other_DVA_retentions']})
         return confirmed
 
+    def _disclosed_ebitda_judge(self,dda,dfc,rou,end,ttm):
+        """EBITDA disclosed by the company as the judge between the DVA and the DFC D&A (decision of 28/11/2026).
+
+        Runs only where both D&A sources exist, disagree beyond every accepted reading, and a disclosed EBITDA without
+        adjustment exists for exactly the same window, known at the cutoff (``DisclosedValues.for_period``). The disclosed value
+        never becomes the EBITDA here: it only picks the documented source whose EBIT + D&A lies within the relative tolerance.
+        None leaves the old restriction untouched (judge off, no catalog, no record, no EBIT). Otherwise (side, cell): 'DVA' with
+        the record for the normal DVA path, 'DFC' with the DFC D&A, or 'none' with an empty cell and the cause.
+        """
+        policy=self.dictionary.get('disclosed_ebitda_judge') or {}
+        catalog=getattr(self.engine,'disclosed_judge',None)
+        if not policy.get('enabled') or catalog is None:return None
+        tolerance=Decimal(str(policy['tolerance_relative']))
+        if not tolerance.is_finite() or not 0<=tolerance<Decimal('0.5'):raise ValueError('Invalid disclosed EBITDA judge tolerance')
+        start=(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat() if ttm else quarter_start(end)
+        disclosed=catalog.for_period(self.engine.observation['company_id'],getattr(self.engine,'consolidated',True),start,end,
+            self.engine.cutoff,self.engine.breaks,measure=policy.get('measure','ebitda_disclosed'),proofs=policy.get('accepted_proofs'))
+        if disclosed is None:return None
+        blocked=unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
+        if disclosed.value is None:return 'none',unavailable('disclosed_EBITDA_judge_unusable',[blocked,disclosed])
+        ebit=self.component('ebit',end,ttm)
+        if ebit.value is None:return None
+        limit=tolerance*abs(disclosed.value)
+        distance={side:abs(ebit.value+cell.value-disclosed.value) for side,cell in (('DVA',dda),('DFC',dfc))}
+        fits=[side for side,d in distance.items() if d<=limit]
+        record={'policy_version':policy['version'],'tolerance_relative':str(tolerance),'window':[start,end],
+            'disclosed':str(disclosed.value),'disclosed_origins':sorted(disclosed.origins),'ebit':str(ebit.value),
+            'dda_dva':str(dda.value),'dda_dfc':str(dfc.value),'distance':{k:str(v) for k,v in distance.items()},'selected':None}
+        if len(fits)!=1:
+            reason='disclosed_EBITDA_judge_ambiguous' if fits else 'disclosed_EBITDA_matches_neither_DVA_nor_DFC'
+            cell=unavailable(reason,[blocked,disclosed,ebit]);cell.calculation['disclosed_ebitda_judge']=record
+            return 'none',cell
+        record['selected']=fits[0]
+        if fits[0]=='DVA':
+            return 'DVA',{'record':record,'disclosed':disclosed,'dfc':dfc}
+        cell=arithmetic([dfc,dda,disclosed,ebit],[1,0,0,0],'DFC_DDA_selected_by_disclosed_EBITDA')
+        cell.calculation.update(primary_source='DFC',comparability='disclosed_EBITDA_judge_selected_DFC',disclosed_ebitda_judge=record)
+        return 'DFC',cell
+
     def result_dda(self,end,ttm):
         # Optional, explicitly reviewed expense source. This is not DVA/DFC
         # equivalence and never silently coalesces EBITDA disclosed into EBITDA
@@ -278,7 +317,7 @@ class ResearchIndicators(AdvancedIndicators):
         # v12 operand scope: a DFC read from an individual-equivalent operand is not an independent confirmation that can
         # block a DVA built from consolidated rows only; the divergent DFC stays in the lineage.
         operand_scope=getattr(self.engine,'operand_scope_dependent',lambda cell:False)
-        rejected_dfc=None;alternative=None
+        rejected_dfc=None;alternative=None;judge=None
         if dfc.value is not None:
             if abs(dda.value-dfc.value)<=self.comparison_limit([dda,dfc]):comparison='DFC_within_comparison_limit'
             elif rou.value is not None and abs(dda.value-dfc.value-rou.value)<=self.comparison_limit([dda,dfc,rou]):comparison='DFC_plus_separate_ROU_within_limit'
@@ -286,7 +325,11 @@ class ResearchIndicators(AdvancedIndicators):
                 comparison='DFC_scope_operand_divergence_not_independent_confirmation';rejected_dfc=dfc
             elif (alternative:=self.dfc_alternative_agrees(dda,lambda name:self.component(name,end,ttm))) is not None:
                 comparison='DFC_alternative_reading_within_limit';rejected_dfc=dfc
-            else:return unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
+            else:
+                judged=self._disclosed_ebitda_judge(dda,dfc,rou,end,ttm)
+                if judged is None:return unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
+                if judged[0]!='DVA':return judged[1]
+                comparison='disclosed_EBITDA_judge_selected_DVA';judge=judged[1]
         elif dfc.origins:
             # Do not hide known disagreements in available YTD source values
             # behind a missing quarter in the redundant DFC time series.
@@ -330,10 +373,12 @@ class ResearchIndicators(AdvancedIndicators):
             comparison='DFC_temporal_series_incomplete_DVA_primary_validated'
         validators=([structural,scope]+([] if attestation else [construction])+([confirmation['dfc']] if confirmation else [])
                     +([retention_confirmation] if retention_confirmation is not None else [])
-                    +([alternative] if alternative is not None else []))
+                    +([alternative] if alternative is not None else [])+([judge['disclosed'],judge['dfc']] if judge is not None else []))
         dda=arithmetic([dda]+validators,[1]+[0]*len(validators),'DVA_result_DDA_primary_with_statement_scope_checks')
         if confirmation:
             dda.calculation['scope_assumption']=confirmation['assumption']
+        if judge is not None:
+            dda.calculation['disclosed_ebitda_judge']=judge['record']
         dda.calculation.update(primary_source='DVA',comparability=comparison,capitalized_DDA='not_added_from_DFC',
             evidence=self.dictionary['dda_policy_source'],scope_validation=attestation,
             scope_route='reported_annual_window' if annual_scope and (annual_construction or attestation) else 'quarter_scope_checks',
