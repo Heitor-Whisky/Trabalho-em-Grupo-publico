@@ -626,6 +626,7 @@ CAMADAS_TABELA = (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8
                   ("correcao_auditoria", "me_documental_antes_auditoria"), ("correcao_unica", "me_documental_antes_unica"),
                   ("correcao_mes_novo", "me_documental_antes_mes_novo"))
 ENTROU = "entrou_apos_congelado"  # o ultimo_mes_congelado da execução em que a linha entrou; fica com a linha quando ela é congelada
+TIPOS_APLICADOS = ["substituida_posterior_ao_congelado", "substituida_mes_incompleto", "retirada_sem_linha_nova"]  # depois do congelado
 DIF_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "tipo": pl.String, "d_vigente": pl.Date, "d_base_nova": pl.Date,
               "me_vigente": pl.Float64, "me_vigente_linha_base": pl.Float64, "me_base_nova": pl.Float64, "correcoes_vigentes": pl.String,
               "aplicado": pl.Boolean}
@@ -658,14 +659,30 @@ def _diferente(a: pl.Expr, b: pl.Expr) -> pl.Expr:
     return (a.is_null() != b.is_null()) | (a.is_not_null() & b.is_not_null() & ((a - b).abs() > TOL * b.abs()))
 
 
+def conferir_data_de_conhecimento(linhas: pl.DataFrame) -> None:
+    """Trava de look-ahead das linhas novas, igual para todas: a data do preço d e a entrega de cada documento lido (as colunas pub_*) não podem ser
+    posteriores à data de conhecimento a da linha. As regras do mês novo (a de estrutura lê doc_PN e pub_PN) confiam nisso; uma linha que lê o
+    futuro para a execução (SystemExit), e o caso vai ao FF3 ou à curadoria."""
+    a = pl.col("a").cast(pl.Date)
+    datas = ["d"] + sorted(c for c in linhas.columns if c.startswith("pub_"))
+    erros = []
+    for c in datas:
+        fut = linhas.filter(pl.col(c).cast(pl.Date) > a)
+        if fut.height:
+            erros.append(f"{c} depois de a em {fut.height} linhas, por exemplo {fut.select('company_id', 'ano_mes', 'finalidade', c, 'a').head(3).rows()}")
+    if erros:
+        raise SystemExit("look-ahead na linha-base nova: " + "; ".join(erros))
+
+
 def emendar(vigente: pl.DataFrame, linha_base_nova: pl.DataFrame, ultimo_mes_congelado: str, regras: dict):
     """Decisão D1 (EMENDA congelar): os meses até ultimo_mes_congelado ficam iguais à tabela vigente; só entram as linhas da linha-base nova dos meses
     posteriores; as diferenças da linha-base nova nos meses congelados vão para a lista de diferenças, sem aplicar (a curadoria decide, com documento).
-    As linhas vigentes dos meses posteriores (2026-10, cujo preço é de 01/10, pela D2) são substituídas e também listadas.
+    As linhas vigentes dos meses posteriores (2026-10, cujo preço é de 01/10, pela D2) são substituídas e também listadas; a que a linha-base nova
+    não traz sai da tabela e é listada como retirada_sem_linha_nova (lista, não para: a regra da companhia que some, D4).
 
     Devolve (tabela, diferencas). A tabela tem as colunas da vigente (mais ENTROU), as congeladas na ordem da vigente e depois as novas na ordem da
     linha-base. Para se: o mês congelado não é completo, um mês até ele não é completo, a linha-base nova traz coluna que a vigente não tem ou chave
-    repetida, ou não traz nenhuma linha depois do congelado."""
+    repetida, não traz nenhuma linha depois do congelado, ou uma linha nova lê o futuro (conferir_data_de_conhecimento)."""
     if regras.get("EMENDA") != "congelar" or regras.get("MES_COMPLETO") != "ultimo_pregao_b3":
         raise SystemExit("regras.json: EMENDA congelar e MES_COMPLETO ultimo_pregao_b3 são as únicas implementadas (D1 e D2)")
     u = _ym(ultimo_mes_congelado)
@@ -691,6 +708,7 @@ def emendar(vigente: pl.DataFrame, linha_base_nova: pl.DataFrame, ultimo_mes_con
     novas = linha_base_nova.filter(pl.col("ano_mes") > u)
     if not novas.height:
         raise SystemExit(f"a linha-base nova não tem linha depois do mês congelado {u}")
+    conferir_data_de_conhecimento(novas)
     novas = novas.select([pl.col(c).cast(schema[c], strict=True) if c in novas.columns else pl.lit(None, schema[c]).alias(c) for c in cols]
                          ).with_columns(pl.lit(u).alias(ENTROU))
     tabela = pl.concat([congeladas.select(cols), novas])
@@ -708,10 +726,12 @@ def emendar(vigente: pl.DataFrame, linha_base_nova: pl.DataFrame, ultimo_mes_con
     s = vig.filter(pl.col("ano_mes") > u)
     s = s.select(*KEY, pl.col("d").alias("d_vigente"), pl.col("me_documental").alias("me_vigente"), linha_base_vigente(vigente).alias("me_vigente_linha_base"),
                  _correcoes_vigentes(vigente).alias("correcoes_vigentes"), linha_completa(s).alias("@completa"))
+    # a linha vigente que a linha-base nova não traz sai da tabela (como a companhia que some da trava de cobertura, D4: lista, não para)
     s = s.join(novas.select(*KEY, pl.col("d").alias("d_base_nova"), pl.col("me_documental").alias("me_base_nova")), on=KEY, how="left").with_columns(
-        pl.when(pl.col("@completa")).then(pl.lit("substituida_posterior_ao_congelado")).otherwise(pl.lit("substituida_mes_incompleto")).alias("tipo"))
+        pl.when(pl.col("d_base_nova").is_null()).then(pl.lit("retirada_sem_linha_nova")).when(pl.col("@completa"))
+        .then(pl.lit("substituida_posterior_ao_congelado")).otherwise(pl.lit("substituida_mes_incompleto")).alias("tipo"))
     dif = pl.concat([j.select(list(DIF_SCHEMA)[:-1]), s.select(list(DIF_SCHEMA)[:-1])]).with_columns(
-        pl.when(pl.col("tipo").str.starts_with("substituida")).then(True).otherwise(False).alias("aplicado"))
+        pl.col("tipo").is_in(TIPOS_APLICADOS).alias("aplicado"))
     return tabela, dif.select(list(DIF_SCHEMA)).cast(DIF_SCHEMA).sort("tipo", "company_id", "ano_mes", "finalidade")
 
 
@@ -858,7 +878,8 @@ def _num(x) -> Optional[float]:
 
 def _estrutura(r: dict, e: dict):
     """(depois, causa) de uma linha mensal nova pela regra de estrutura e, ou para (SystemExit) se o documento lido na linha contradiz a estrutura que
-    o documento da regra provou. A linha sem documento de quantidade e sem valor fica como está (None, None)."""
+    o documento da regra provou. A linha sem documento de quantidade e sem valor fica como está (None, None). Fica NA com causa: a linha sem valor-base
+    (linha_sem_valor) e a classe sem preço, com preço não positivo ou estimado (classe_sem_preco), nos dois tipos."""
     regra, cid, me = e["regra"], e["company_id"], _num(r["me_documental"])
     if regra["tipo"] == "classe_a_somar":
         q = _num(r.get(regra["coluna_quantidade"]))
@@ -870,7 +891,9 @@ def _estrutura(r: dict, e: dict):
                              f"não traz a classe fora da soma ({regra['coluna_quantidade']}={q}, {dentro} com quantidade); a regra de {ESTRUTURAIS} vale só "
                              "com a mesma estrutura: o caso vai à curadoria")
         p = _num(r.get(regra["coluna_preco"]))
-        if me is None or p is None or p <= 0 or r.get("estimada_" + regra["coluna_preco"].removeprefix("p_")):
+        if me is None:
+            return None, "estrutural:NA:linha_sem_valor"
+        if p is None or p <= 0 or r.get("estimada_" + regra["coluna_preco"].removeprefix("p_")):
             return None, "estrutural:NA:classe_sem_preco"
         return me + q * p, "estrutural:classe_a_somar"
     classe = regra["classe"]
@@ -881,7 +904,9 @@ def _estrutura(r: dict, e: dict):
         raise SystemExit(f"estrutura contradita: {cid} {r['ano_mes']}: a quantidade lida de {classe} é {q}, não {regra['quantidade_lida']} (a escala que "
                          f"o documento da regra provou); o caso vai à curadoria")
     p = _num(r.get("p_" + classe))
-    if me is None or p is None or p <= 0:
+    if me is None:
+        return None, "estrutural:NA:linha_sem_valor"
+    if p is None or p <= 0 or r.get("estimada_" + classe):
         return None, "estrutural:NA:classe_sem_preco"
     return me + (float(regra["fator"]) - 1) * q * p, "estrutural:escala_classe"
 
@@ -899,7 +924,7 @@ def decisoes_mes_novo(tabela: pl.DataFrame, ultimo_mes_congelado: str, erro_prov
     - correção de estrutura (D3) das companhias de estruturais.json, nas linhas sem erro provado; o documento que a linha lê tem de mostrar a mesma
       estrutura, senão para;
     - pendente de estruturais.json: a linha fica NA com a causa, nas linhas sem erro provado.
-    As linhas dos meses congelados não são decididas aqui: ficam como na tabela vigente."""
+    As linhas dos meses congelados não são decididas aqui: ficam como na tabela vigente (erro_provado_no_passado lista as que o registro contradiz)."""
     u = _ym(ultimo_mes_congelado)
     novas = tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") > u))
     reg = erro_provado.filter(pl.col("ano_mes") > u)
@@ -964,6 +989,28 @@ def apontar(tabela: pl.DataFrame, ultimo_mes_congelado: str, estruturais: dict, 
                      pl.when((fora > 0) & ~pl.col("company_id").is_in(com_regra)).then(pl.lit("classe_pn_fora_do_conjunto_sem_regra")).alias("@f"))
     return (casos.with_columns(pl.concat_str("@s", "@f", separator="; ", ignore_nulls=True).replace("", None).alias("caso"))
             .filter(pl.col("caso").is_not_null()).drop("@s", "@f").sort("company_id", "ano_mes"))
+
+
+CASOS_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "me_documental": pl.Float64, "mktcap_serie_v2": pl.Float64,
+                "classe_pn_fora_do_conjunto": pl.Float64, "caso": pl.String, "erro_provado_depois": pl.Float64, "erro_provado_camada": pl.String}
+
+
+def erro_provado_no_passado(tabela: pl.DataFrame, ultimo_mes_congelado: str, erro_provado: pl.DataFrame) -> pl.DataFrame:
+    """As linhas do registro do erro provado (D5) nos meses congelados que a tabela não reflete. Pela D1 o passado não muda nesta execução: o registro
+    vale na linha mensal congelada só pela sua última linha (na ordem do arquivo) de cada companhia e mês, cujo depois tem de ser o me_documental da
+    tabela (vazio com vazio). Uma decisão nova da curadoria sobre um mês congelado, ou uma linha que a tabela não tem, não é aplicada nem ignorada em
+    silêncio: vai para casos_para_curadoria.csv (erro_provado_congelado_nao_aplicado), e o manifest a conta."""
+    u = _ym(ultimo_mes_congelado)
+    reg = (erro_provado.with_row_index("@o").filter(pl.col("ano_mes") <= u).sort("@o").group_by("company_id", "ano_mes", maintain_order=True).last()
+           .select("company_id", "ano_mes", pl.col("depois").cast(pl.Float64).alias("erro_provado_depois"), pl.col("camada").alias("erro_provado_camada")))
+    mensal = tabela.filter((pl.col("finalidade") == "mensal") & (pl.col("ano_mes") <= u)).select("company_id", "ano_mes", "finalidade", "me_documental",
+                                                                                                  pl.lit(True).alias("@tem"))
+    j = reg.join(mensal, on=["company_id", "ano_mes"], how="left")
+    falha = j.filter(pl.col("@tem").is_null() | _diferente(pl.col("erro_provado_depois"), pl.col("me_documental")))
+    return falha.select(pl.col("company_id"), "ano_mes", pl.col("finalidade").fill_null("mensal"), "me_documental", pl.lit(None, pl.Float64).alias("mktcap_serie_v2"),
+                        pl.lit(None, pl.Float64).alias("classe_pn_fora_do_conjunto"),
+                        pl.when(pl.col("@tem").is_null()).then(pl.lit("erro_provado_congelado_sem_linha")).otherwise(pl.lit("erro_provado_congelado_nao_aplicado"))
+                        .alias("caso"), "erro_provado_depois", "erro_provado_camada").cast(CASOS_SCHEMA).sort("company_id", "ano_mes")
 
 
 def log_marca_mes_novo(tabela: pl.DataFrame, ultimo_mes_congelado: str, regras: dict) -> pl.DataFrame:
@@ -1132,8 +1179,11 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     casos para a curadoria e confere a cobertura. A parte B tem escopo fixo no passado (D6) e não alcança mês novo; a parte C nos meses novos depende
     das fontes da etapa 5 e fica fora (as linhas novas não passam por C, o que o manifest registra).
 
-    Saídas: a tabela, diferencas_passado.csv (nada aplicado no passado; as substituídas depois do congelado com aplicado verdadeiro),
-    correcoes_mes_novo.csv, casos_para_curadoria.csv (só aponta), log_marca.csv (as linhas do mês novo cujo valor mudou), logs_marca.json,
+    Para também quando um mês de meses_cobertura (o mês da formação) não é completo na tabela de saída (D2).
+
+    Saídas: a tabela, diferencas_passado.csv (nada aplicado no passado; as substituídas e as retiradas depois do congelado com aplicado verdadeiro),
+    correcoes_mes_novo.csv, casos_para_curadoria.csv (só aponta: o detector nos meses novos e o erro provado de mês congelado que a tabela não
+    reflete), log_marca.csv (as linhas do mês novo cujo valor mudou), logs_marca.json,
     cobertura.json e manifest.json."""
     raiz = Path(raiz or _raiz())
     regras_pasta = _caminho(regras_pasta, raiz)
@@ -1162,13 +1212,18 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     congeladas = vigente.filter(pl.col("ano_mes") <= u)
     if not tabela.filter(pl.col("ano_mes") <= u).select(vigente.columns).equals(congeladas, null_equal=True):
         raise SystemExit("linha de mês congelado diferente da tabela vigente")  # trava da D1: o passado não muda
-    casos = apontar(tabela, u, estruturais, regras)  # só uma lista: a tabela não passa por ele
+    passado_reg = erro_provado_no_passado(tabela, u, erro_provado)
+    casos = pl.concat([passado_reg, apontar(tabela, u, estruturais, regras)], how="diagonal").select(list(CASOS_SCHEMA)).cast(CASOS_SCHEMA)  # só listas
     cob = [cobertura(tabela, m) for m in meses_cobertura]
     correcoes = (tabela.filter(pl.col("correcao_mes_novo").is_not_null() & (pl.col(ENTROU) == u))
                  .select(*KEY, "d", "a", pl.col("me_documental_antes_mes_novo").alias("antes"), pl.col("me_documental").alias("depois"),
                          pl.col("correcao_mes_novo").alias("correcao"), mudanca(pl.col("me_documental_antes_mes_novo"), pl.col("me_documental")).alias("mudanca"),
                          pl.col("documento_mes_novo").alias("documento")).sort("company_id", "ano_mes"))
     completos = meses_completos(tabela)
+    incompletos = [m for m in meses_cobertura if not completos.get(m)]
+    if incompletos:  # D2: mês incompleto não conta; a formação leria um preço que não é o do fim do mês
+        raise SystemExit(f"cobertura: o mês da formação {incompletos} não é mês completo na tabela de saída (o preço d não é do último pregão da B3); "
+                         "rode o FF3 depois do fim do mês")
 
     saida = _caminho(saida, raiz)
     parcial = _abrir_parcial(saida)
@@ -1190,7 +1245,9 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
                 "regras": {n: {"caminho": _rel(regras_pasta / n, raiz), "sha256": compute_file_sha256(regras_pasta / n)} for n in regras_arquivos},
                 "diferencas_por_tipo": {k: n for k, n in dif.group_by("tipo").len().sort("tipo").iter_rows()},
                 "correcoes_por_tipo_e_mudanca": {f"{c}|{k}": n for c, k, n in correcoes.group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()},
+                "retiradas_sem_linha_nova": dif.filter(pl.col("tipo") == "retirada_sem_linha_nova").height,
                 "casos_para_curadoria": casos.height,
+                "erro_provado_congelado_nao_aplicado": passado_reg.height,
                 "meses_incompletos_na_saida": [m for m, ok in completos.items() if not ok],
                 "cobertura": [{k: v for k, v in c.items() if k != "somem"} | {"somem": len(c["somem"])} for c in cob],
                 "saidas_sha256": {n: compute_file_sha256(parcial / n) for n in saidas},
