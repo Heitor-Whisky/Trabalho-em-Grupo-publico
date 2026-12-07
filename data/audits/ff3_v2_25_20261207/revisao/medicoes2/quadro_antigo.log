@@ -1,0 +1,70 @@
+FREs lidos: RAD 679 (trechos conferidos), dados abertos 5155
+shape: (25, 5)
+┌─────────────────────────────────┬────────────────────┬──────────────────┬───────────────┬──────────┐
+│ column                          ┆ column_0           ┆ column_1         ┆ column_2      ┆ column_3 │
+│ ---                             ┆ ---                ┆ ---              ┆ ---           ┆ ---      │
+│ str                             ┆ str                ┆ str              ┆ str           ┆ str      │
+╞═════════════════════════════════╪════════════════════╪══════════════════╪═══════════════╪══════════╡
+│ rotulo                          ┆ RAD formato antigo ┆ RAD formato novo ┆ dados abertos ┆ todos    │
+│ fres                            ┆ 679                ┆ 0                ┆ 5155          ┆ 5834     │
+│ cias                            ┆ 111                ┆ 0                ┆ 448           ┆ 448      │
+│ proposta_muda_fres              ┆ 16                 ┆ 0                ┆ 100           ┆ 116      │
+│ proposta_muda_cias              ┆ 8                  ┆ 0                ┆ 39            ┆ 44       │
+│ proposta_com_itr                ┆ 7                  ┆ 0                ┆ 68            ┆ 75       │
+│ proposta_itr_confirma_nova      ┆ 2                  ┆ 0                ┆ 2             ┆ 4        │
+│ proposta_itr_confirma_atual     ┆ 2                  ┆ 0                ┆ 53            ┆ 55       │
+│ proposta_itr_nenhuma            ┆ 3                  ┆ 0                ┆ 13            ┆ 16       │
+│ propvalor_muda_fres             ┆ 8                  ┆ 0                ┆ 9             ┆ 17       │
+│ propvalor_muda_cias             ┆ 2                  ┆ 0                ┆ 7             ┆ 9        │
+│ propvalor_com_itr               ┆ 3                  ┆ 0                ┆ 3             ┆ 6        │
+│ propvalor_itr_confirma_nova     ┆ 2                  ┆ 0                ┆ 2             ┆ 4        │
+│ propvalor_itr_confirma_atual    ┆ 0                  ┆ 0                ┆ 0             ┆ 0        │
+│ propvalor_itr_nenhuma           ┆ 1                  ┆ 0                ┆ 1             ┆ 2        │
+│ soma_muda_fres                  ┆ 178                ┆ 0                ┆ 766           ┆ 944      │
+│ soma_muda_cias                  ┆ 41                 ┆ 0                ┆ 191           ┆ 198      │
+│ soma_com_itr                    ┆ 96                 ┆ 0                ┆ 519           ┆ 615      │
+│ soma_itr_confirma_nova          ┆ 2                  ┆ 0                ┆ 1             ┆ 3        │
+│ soma_itr_confirma_atual         ┆ 63                 ┆ 0                ┆ 449           ┆ 512      │
+│ soma_itr_nenhuma                ┆ 31                 ┆ 0                ┆ 69            ┆ 100      │
+│ proposta_bloqueada_reducao      ┆ 1                  ┆ 0                ┆ 9             ┆ 10       │
+│ proposta_dispara_com_grupament… ┆ 4                  ┆ 0                ┆ 48            ┆ 52       │
+│ atual_com_itr                   ┆ 354                ┆ 0                ┆ 3753          ┆ 4107     │
+│ atual_itr_confirma              ┆ 249                ┆ 0                ┆ 3410          ┆ 3659     │
+└─────────────────────────────────┴────────────────────┴──────────────────┴───────────────┴──────────┘
+shape: (30, 12)
+┌───────────┬───────────┬───────────────┬──────────────┬─────────────┬──────────────┬─────────────┬──────────────┬─────────────┬────────────────────┬───────────────────┬─────────────────────────┐
+│ regra     ┆ doc       ┆ company_id    ┆ atual_ON     ┆ atual_PN    ┆ nova_ON      ┆ nova_PN     ┆ itr_ON       ┆ itr_PN      ┆ itr_confirma_atual ┆ itr_confirma_nova ┆ grupamento_entre_linhas │
+│ ---       ┆ ---       ┆ ---           ┆ ---          ┆ ---         ┆ ---          ┆ ---         ┆ ---          ┆ ---         ┆ ---                ┆ ---               ┆ ---                     │
+│ str       ┆ str       ┆ str           ┆ f64          ┆ f64         ┆ f64          ┆ f64         ┆ f64          ┆ f64         ┆ bool               ┆ bool              ┆ bool                    │
+╞═══════════╪═══════════╪═══════════════╪══════════════╪═════════════╪══════════════╪═════════════╪══════════════╪═════════════╪════════════════════╪═══════════════════╪═════════════════════════╡
+│ proposta  ┆ DA_26838  ┆ BR_CVM_016608 ┆ 0.0          ┆ 0.0         ┆ 1.61318939e8 ┆ 2.86496e6   ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ proposta  ┆ DA_36849  ┆ BR_CVM_016608 ┆ 0.0          ┆ 0.0         ┆ 1.61318939e8 ┆ 2.86496e6   ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ proposta  ┆ 18295     ┆ BR_CVM_011258 ┆ 8.8695913e7  ┆ 2.1002999e7 ┆ 8.8705e11    ┆ 2.1005e11   ┆ 8.8695913e7  ┆ 2.1002999e7 ┆ true               ┆ false             ┆ true                    │
+│ proposta  ┆ DA_6423   ┆ BR_CVM_011258 ┆ 8.8695913e7  ┆ 2.1002999e7 ┆ 8.8705e11    ┆ 2.1005e11   ┆ null         ┆ null        ┆ null               ┆ null              ┆ true                    │
+│ proposta  ┆ DA_16145  ┆ BR_CVM_011258 ┆ 8.8695913e7  ┆ 2.1002999e7 ┆ 8.8705e11    ┆ 2.1005e11   ┆ 8.8695913e7  ┆ 2.1002999e7 ┆ true               ┆ false             ┆ true                    │
+│ proposta  ┆ DA_18096  ┆ BR_CVM_022519 ┆ 268565.0     ┆ 0.0         ┆ 7.5636554e7  ┆ 0.0         ┆ 7.7094076e7  ┆ 0.0         ┆ false              ┆ true              ┆ false                   │
+│ proposta  ┆ DA_56258  ┆ BR_CVM_017493 ┆ 143243.0     ┆ 0.0         ┆ 1.4467614e7  ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ true                    │
+│ proposta  ┆ DA_61280  ┆ BR_CVM_017493 ┆ 143243.0     ┆ 0.0         ┆ 1.4467614e7  ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ true                    │
+│ proposta  ┆ DA_70907  ┆ BR_CVM_017493 ┆ 143243.0     ┆ 0.0         ┆ 1.4467614e7  ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ true                    │
+│ proposta  ┆ DA_78132  ┆ BR_CVM_017493 ┆ 143243.0     ┆ 0.0         ┆ 1.4467614e7  ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ true                    │
+│ propvalor ┆ DA_18096  ┆ BR_CVM_022519 ┆ 268565.0     ┆ 0.0         ┆ 7.5636554e7  ┆ 0.0         ┆ 7.7094076e7  ┆ 0.0         ┆ false              ┆ true              ┆ false                   │
+│ propvalor ┆ DA_5996   ┆ BR_CVM_022284 ┆ 419504.0     ┆ 0.0         ┆ 2.19999e7    ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ propvalor ┆ DA_103423 ┆ BR_CVM_000701 ┆ 176611.0     ┆ 0.0         ┆ 2.41907e6    ┆ 0.0         ┆ 2.242459e6   ┆ 0.0         ┆ false              ┆ false             ┆ false                   │
+│ propvalor ┆ DA_26375  ┆ BR_CVM_021300 ┆ 2.511246e6   ┆ 0.0         ┆ 1.925289e7   ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ propvalor ┆ DA_5396   ┆ BR_CVM_022365 ┆ 1.0401002e7  ┆ 0.0         ┆ 7.9741019e7  ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ propvalor ┆ DA_18076  ┆ BR_CVM_022365 ┆ 1.0401002e7  ┆ 0.0         ┆ 7.9741019e7  ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ propvalor ┆ DA_23105  ┆ BR_CVM_022365 ┆ 1.0401002e7  ┆ 0.0         ┆ 7.9741019e7  ┆ 0.0         ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ propvalor ┆ 10174     ┆ BR_CVM_020575 ┆ 4.93972715e8 ┆ 0.0         ┆ 3.0614e9     ┆ 0.0         ┆ 2.5675e9     ┆ 0.0         ┆ false              ┆ false             ┆ false                   │
+│ propvalor ┆ 11563     ┆ BR_CVM_020575 ┆ 4.93972715e8 ┆ 0.0         ┆ 3.0614e9     ┆ 0.0         ┆ 3.0614e9     ┆ 0.0         ┆ false              ┆ true              ┆ false                   │
+│ propvalor ┆ 12857     ┆ BR_CVM_020575 ┆ 4.93972715e8 ┆ 0.0         ┆ 3.0614e9     ┆ 0.0         ┆ 3.0614e9     ┆ 0.0         ┆ false              ┆ true              ┆ false                   │
+│ soma      ┆ DA_26838  ┆ BR_CVM_016608 ┆ 0.0          ┆ 0.0         ┆ 1.61318939e8 ┆ 2.86496e6   ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ soma      ┆ DA_36849  ┆ BR_CVM_016608 ┆ 0.0          ┆ 0.0         ┆ 1.61318939e8 ┆ 2.86496e6   ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ soma      ┆ DA_73852  ┆ BR_CVM_015369 ┆ 1.12303527e8 ┆ 19.0        ┆ 3.6765e14    ┆ 6.666505e7  ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ soma      ┆ DA_75799  ┆ BR_CVM_015369 ┆ 1.12303527e8 ┆ 19.0        ┆ 3.6765e14    ┆ 6.666505e7  ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ soma      ┆ DA_85671  ┆ BR_CVM_015369 ┆ 1.25445701e8 ┆ 19.0        ┆ 3.6765e14    ┆ 6.6665069e7 ┆ null         ┆ null        ┆ null               ┆ null              ┆ false                   │
+│ soma      ┆ DA_102526 ┆ BR_CVM_015369 ┆ 1.36242616e8 ┆ 19.0        ┆ 3.6765e14    ┆ 6.6665088e7 ┆ 1.36242616e8 ┆ 19.0        ┆ true               ┆ false             ┆ false                   │
+│ soma      ┆ DA_108092 ┆ BR_CVM_015369 ┆ 1.42807784e8 ┆ 19.0        ┆ 3.6765e14    ┆ 6.6665107e7 ┆ 1.42807784e8 ┆ 19.0        ┆ true               ┆ false             ┆ false                   │
+│ soma      ┆ DA_123538 ┆ BR_CVM_015369 ┆ 1.42807784e8 ┆ 19.0        ┆ 3.6765e14    ┆ 6.6665107e7 ┆ 1.42807784e8 ┆ 19.0        ┆ true               ┆ false             ┆ false                   │
+│ soma      ┆ DA_137128 ┆ BR_CVM_015369 ┆ 1.42807784e8 ┆ 19.0        ┆ 3.6765e14    ┆ 6.6665088e7 ┆ 1.42807784e8 ┆ 19.0        ┆ true               ┆ false             ┆ false                   │
+│ soma      ┆ DA_146688 ┆ BR_CVM_015369 ┆ 1.42807784e8 ┆ 19.0        ┆ 3.6765e14    ┆ 6.6665088e7 ┆ 1.42807783e8 ┆ 20.0        ┆ false              ┆ false             ┆ false                   │
+└───────────┴───────────┴───────────────┴──────────────┴─────────────┴──────────────┴─────────────┴──────────────┴─────────────┴────────────────────┴───────────────────┴─────────────────────────┘

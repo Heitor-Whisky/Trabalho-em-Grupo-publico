@@ -1,0 +1,240 @@
+"""Medições 2, item 1: regras para o quadro do capital do FRE com mais de uma linha do mesmo tipo (padrão da JBS: o aumento lançado como linha própria).
+Só mede; não muda código nem dado. Uso: python -I -X utf8 medir_quadro_antigo.py <camada_dados_v224> <emit_base.parquet> <saida> <dir_rad>:<lista.csv> [...]
+Regras comparadas, por FRE e espécie (ON, PN):
+  atual       a escolha do código: formato antigo do RAD = autorização mais recente, depois o tipo; dados abertos = tipo (integralizado > emitido > subscrito),
+              depois a autorização mais recente;
+  proposta    nas linhas do tipo escolhido pela regra atual, ordenadas por data: se a linha mais recente tem total (ON+PN) menor que a anterior e não há redução de
+              capital registrada entre as duas datas (no próprio FRE ou em fre_reducao dos dados abertos), a linha é um acréscimo: total = soma das duas;
+  propvalor   a proposta, mas só quando o valor do capital em R$ da linha mais recente também é menor que o da anterior e não há grupamento
+              (B3/CVM ou no próprio FRE) entre as duas datas;
+  soma        soma de todas as linhas integralizadas (se não houver integralizada, todas as do tipo escolhido).
+Conferência: o ITR/DFP mais próximo da entrega do FRE (|dias| <= 200, sem evento de B3/CVM entre as duas datas). Confirma = as duas espécies a 2%."""
+import csv
+import json
+import math
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+import polars as pl
+
+cam, emit_p, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+out.mkdir(parents=True, exist_ok=True)
+fontes = [a.split("=", 1) for a in sys.argv[4:]]
+COD = {"3": ("Capital Integralizado", 0), "1": ("Capital Emitido", 1), "2": ("Capital Subscrito", 2)}
+PRIOR = {"Capital Integralizado": 0, "Capital Emitido": 1, "Capital Subscrito": 2}
+TOL = math.log(1.02)
+
+
+def num(s):
+    s = (s or "").strip()
+    try:
+        return float(s.replace(",", ".")) if s else 0.0
+    except ValueError:
+        return 0.0
+
+
+def d10(s):
+    s = (s or "")[:10]
+    try:
+        return date.fromisoformat(s) if s and not s.startswith("0001") else None
+    except ValueError:
+        return None
+
+
+# ---------- linhas do quadro: RAD (trechos conferidos) ----------
+linhas, red_doc, ev_doc, meta = [], {}, {}, {}
+for dir_rad, lista in fontes:
+    dir_rad = Path(dir_rad)
+    lst = {r["id_rad"]: r for r in csv.DictReader(open(lista, encoding="utf-8"))}
+    tr = {r["id_rad"]: r for r in csv.DictReader(open(dir_rad / "trechos.csv", encoding="utf-8"))}
+    for i, r in tr.items():
+        if r["tipo_doc"] != "FRE" or r["conferencia"] != "ok" or i in meta or i not in lst:
+            continue
+        pasta = dir_rad / "trechos" / i
+        cs = list(pasta.glob("*CapitalSocial.xml"))
+        if not cs:
+            continue
+        meta[i] = {"origem": "RAD", "company_id": lst[i]["company_id"], "entrega": d10(lst[i]["data_entrega"]), "versao": lst[i]["versao"], "formato": r["formato"]}
+        for f in cs:
+            b = f.read_bytes()
+            for m in re.finditer(rb"<CapitalSocial>(.*?)</CapitalSocial>", b, re.S):
+                g = lambda t: ((re.search(rb"<" + t + rb">(.*?)</" + t + rb">", m.group(1)) or [None, b""])[1]).decode("utf-8", "replace")
+                c = g(b"CodigoTipoCapital").strip()
+                if c in COD:
+                    linhas.append({"doc": i, "tipo": COD[c][0], "prio": COD[c][1], "data": d10(g(b"DataAutorizacaoCapital")),
+                                   "ON": num(g(b"QuantidadeAcoesOrdinarias")), "PN": num(g(b"QuantidadeAcoesPreferenciais")), "valor": num(g(b"ValorCapitalSocial")), "antigo": True})
+        for f in pasta.glob("*ReducaoCapitalEmissor.xml"):
+            for m in re.finditer(rb"<HistoricoReducaoCapitalEmissor>(.*?)</HistoricoReducaoCapitalEmissor>", f.read_bytes(), re.S):
+                corpo = re.sub(rb"<FormularioReferencia>.*?</FormularioReferencia>", b"", m.group(1), flags=re.S)
+                for t in (rb"DataDeliberacao", rb"DataReducaoCapital"):
+                    x = re.search(rb"<" + t + rb">(.*?)</" + t + rb">", corpo)
+                    if x and d10(x.group(1).decode()):
+                        red_doc.setdefault(i, []).append(d10(x.group(1).decode()))
+        for f in pasta.glob("*DesdobramentoGrupamentoBonificacao.xml"):
+            for m in re.finditer(rb"<HistoricoEventoSocietario>(.*?)</HistoricoEventoSocietario>", f.read_bytes(), re.S):
+                corpo = re.sub(rb"<FormularioReferencia>.*?</FormularioReferencia>", b"", m.group(1), flags=re.S)
+                g = lambda t: ((re.search(rb"<" + t + rb">(.*?)</" + t + rb">", corpo) or [None, b""])[1]).decode("utf-8", "replace")
+                if d10(g(b"DataAprovacao")):
+                    ev_doc.setdefault(i, []).append(d10(g(b"DataAprovacao")))
+n_rad = len(meta)
+
+# ---------- linhas do quadro: dados abertos ----------
+fc = pl.read_parquet(cam / "fre_capital.parquet").filter(pl.col("Tipo_Capital").is_in(list(PRIOR)))
+for r in fc.iter_rows(named=True):
+    i = "DA_" + str(r["ID_Documento"])
+    if i not in meta:
+        meta[i] = {"origem": "dados_abertos", "company_id": r["company_id"], "entrega": d10(r["data_entrega"]), "versao": r["Versao"], "formato": "dados_abertos"}
+    linhas.append({"doc": i, "tipo": r["Tipo_Capital"], "prio": PRIOR[r["Tipo_Capital"]], "data": d10(r["Data_Autorizacao_Aprovacao"]),
+                   "ON": num(r["Quantidade_Acoes_Ordinarias"]), "PN": num(r["Quantidade_Acoes_Preferenciais"]), "valor": num(r["Valor_Capital"]), "antigo": False})
+for r in pl.read_parquet(cam / "fre_reducao.parquet").iter_rows(named=True):
+    for c_ in ("Data_Deliberacao", "Data_Reducao"):
+        if d10(r[c_]):
+            red_doc.setdefault("DA_" + str(r["ID_Documento"]), []).append(d10(r[c_]))
+# reduções conhecidas por companhia (qualquer FRE): a regra fala em "redução registrada"; vale a do próprio documento e a de outro FRE da mesma companhia
+red_cia = {}
+for i, ds in red_doc.items():
+    if i in meta:
+        red_cia.setdefault(meta[i]["company_id"], set()).update(ds)
+evs = pl.read_parquet(cam / "eventos.parquet")
+ev_cia = {}
+for r in evs.iter_rows(named=True):
+    for d_ in (r["data_aprovacao"], r["data_ex"]):
+        if d_:
+            ev_cia.setdefault(r["company_id"], []).append((d_, r["label"], r["razao"]))
+n_da = len(meta) - n_rad
+
+# ---------- regras ----------
+por_doc = {}
+for x in linhas:
+    por_doc.setdefault(x["doc"], []).append(x)
+desc = lambda d: -(d.toordinal()) if d else 10 ** 9
+res = []
+for i, ls in por_doc.items():
+    antigo = ls[0]["antigo"]
+    ordem = sorted(ls, key=lambda x: (desc(x["data"]), x["prio"]) if antigo else (x["prio"], desc(x["data"])))
+    esc = ordem[0]
+    mesmo = sorted([x for x in ls if x["tipo"] == esc["tipo"] and x["data"]], key=lambda x: (x["data"], x["ON"] + x["PN"]))
+    # linhas idênticas (mesma data e quantidades) são uma só
+    uniq = []
+    for x in mesmo:
+        if not uniq or (x["data"], x["ON"], x["PN"]) != (uniq[-1]["data"], uniq[-1]["ON"], uniq[-1]["PN"]):
+            uniq.append(x)
+    prop = {"ON": esc["ON"], "PN": esc["PN"]}
+    prop_v = dict(prop)
+    gatilho, bloqueio, grup_entre = False, "", False
+    if len(uniq) >= 2:
+        L, P = uniq[-1], uniq[-2]
+        if L["ON"] + L["PN"] < P["ON"] + P["PN"] and L["data"] > P["data"]:
+            reds = [d_ for d_ in red_doc.get(i, []) + sorted(red_cia.get(meta[i]["company_id"], set())) if P["data"] < d_ <= L["data"]]
+            grup_entre = any(P["data"] < d_ <= L["data"] and lab == "GRUPAMENTO" for (d_, lab, _) in ev_cia.get(meta[i]["company_id"], [])) or \
+                any(P["data"] < d_ <= L["data"] for d_ in ev_doc.get(i, []))
+            if reds:
+                bloqueio = "reducao_registrada"
+            else:
+                gatilho = True
+                prop = {"ON": L["ON"] + P["ON"], "PN": L["PN"] + P["PN"]}
+                # variante: acréscimo só se o valor em R$ da linha também é menor (cancelamento de ações em tesouraria muda a quantidade, não o capital) e sem grupamento
+                if L["valor"] < P["valor"] and not grup_entre:
+                    prop_v = dict(prop)
+    base_soma = [x for x in ls if x["tipo"] == "Capital Integralizado"] or [x for x in ls if x["tipo"] == esc["tipo"]]
+    vistos, soma = set(), {"ON": 0.0, "PN": 0.0}
+    for x in base_soma:
+        k = (x["data"], x["ON"], x["PN"])
+        if k not in vistos:
+            vistos.add(k)
+            soma["ON"] += x["ON"]
+            soma["PN"] += x["PN"]
+    m_ = meta[i]
+    res.append({"doc": i, "origem": m_["origem"], "formato": m_["formato"], "company_id": m_["company_id"], "versao": m_["versao"], "entrega": m_["entrega"],
+                "tipo_escolhido": esc["tipo"], "data_escolhida": esc["data"], "linhas_tipo": len(uniq),
+                "atual_ON": esc["ON"], "atual_PN": esc["PN"], "proposta_ON": prop["ON"], "proposta_PN": prop["PN"], "propvalor_ON": prop_v["ON"], "propvalor_PN": prop_v["PN"], "soma_ON": soma["ON"], "soma_PN": soma["PN"],
+                "proposta_dispara": gatilho, "proposta_bloqueio": bloqueio, "grupamento_entre_linhas": grup_entre})
+r = pl.DataFrame(res, infer_schema_length=None)
+
+# ---------- conferência com o ITR/DFP mais próximo ----------
+em = pl.read_parquet(emit_p).filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]))
+itr = em.pivot(on="especie", index=["company_id", "doc_id", "versao", "data_ref_efetiva", "tipo_doc"], values="emitidas", aggregate_function="first")
+itr = itr.rename({"ON": "itr_ON", "PN": "itr_PN"}).with_columns(pl.col("itr_PN").fill_null(0.0), pl.col("itr_ON").fill_null(0.0))
+itr_d = {}
+for x in itr.iter_rows(named=True):
+    itr_d.setdefault(x["company_id"], []).append(x)
+
+
+def perto(a, b):
+    if a == 0 and b == 0:
+        return True
+    if a <= 0 or b <= 0:
+        return False
+    return abs(math.log(a / b)) <= TOL
+
+
+conf = []
+for x in r.iter_rows(named=True):
+    c, d_ = x["company_id"], x["entrega"]
+    cand = [y for y in itr_d.get(c, []) if d_ and y["data_ref_efetiva"] and abs((y["data_ref_efetiva"] - d_).days) <= 200]
+    cand.sort(key=lambda y: (abs((y["data_ref_efetiva"] - d_).days), -y["versao"]))
+    y = None
+    for z in cand:
+        lo, hi = sorted([z["data_ref_efetiva"], d_])
+        if not any(lo < e_[0] <= hi for e_ in ev_cia.get(c, [])):
+            y = z
+            break
+    o = {"itr_doc": None, "itr_ref": None, "itr_ON": None, "itr_PN": None}
+    for rg in ("atual", "proposta", "propvalor", "soma"):
+        o[f"itr_confirma_{rg}"] = None
+    if y:
+        o.update({"itr_doc": str(y["doc_id"]), "itr_ref": y["data_ref_efetiva"], "itr_ON": y["itr_ON"], "itr_PN": y["itr_PN"]})
+        for rg in ("atual", "proposta", "propvalor", "soma"):
+            o[f"itr_confirma_{rg}"] = perto(x[f"{rg}_ON"], y["itr_ON"]) and perto(x[f"{rg}_PN"], y["itr_PN"])
+    conf.append(o)
+r = pl.concat([r, pl.DataFrame(conf, infer_schema_length=None)], how="horizontal")
+r = r.with_columns((pl.col("proposta_ON").ne(pl.col("atual_ON")) | pl.col("proposta_PN").ne(pl.col("atual_PN"))).alias("proposta_muda"),
+                   (pl.col("propvalor_ON").ne(pl.col("atual_ON")) | pl.col("propvalor_PN").ne(pl.col("atual_PN"))).alias("propvalor_muda"),
+                   ((pl.col("propvalor_ON") + pl.col("propvalor_PN")) / (pl.col("atual_ON") + pl.col("atual_PN"))).alias("propvalor_razao"),
+                   ((pl.col("soma_ON") - pl.col("atual_ON")).abs() > 0.5).or_((pl.col("soma_PN") - pl.col("atual_PN")).abs() > 0.5).alias("soma_muda"),
+                   ((pl.col("soma_ON") + pl.col("soma_PN")) / (pl.col("atual_ON") + pl.col("atual_PN"))).alias("soma_razao"),
+                   ((pl.col("proposta_ON") + pl.col("proposta_PN")) / (pl.col("atual_ON") + pl.col("atual_PN"))).alias("proposta_razao"))
+r.sort("origem", "company_id", "entrega").write_csv(out / "quadro_por_fre.csv")
+
+linhas_rel = []
+
+
+def bloco(nome, f):
+    s = r.filter(f)
+    tot = {"rotulo": nome, "fres": s.height, "cias": s["company_id"].n_unique()}
+    for rg in ("proposta", "propvalor", "soma"):
+        m_ = s.filter(pl.col(f"{rg}_muda"))
+        com = m_.filter(pl.col("itr_doc").is_not_null())
+        tot.update({f"{rg}_muda_fres": m_.height, f"{rg}_muda_cias": m_["company_id"].n_unique(), f"{rg}_com_itr": com.height,
+                    f"{rg}_itr_confirma_nova": int(com[f"itr_confirma_{rg}"].sum()), f"{rg}_itr_confirma_atual": int(com["itr_confirma_atual"].sum()),
+                    f"{rg}_itr_nenhuma": int((~com[f"itr_confirma_{rg}"] & ~com["itr_confirma_atual"]).sum())})
+    tot["proposta_bloqueada_reducao"] = int((s["proposta_bloqueio"] == "reducao_registrada").sum())
+    tot["proposta_dispara_com_grupamento_entre"] = int((s["proposta_dispara"] & s["grupamento_entre_linhas"]).sum())
+    com = s.filter(pl.col("itr_doc").is_not_null())
+    tot["atual_com_itr"], tot["atual_itr_confirma"] = com.height, int(com["itr_confirma_atual"].sum())
+    linhas_rel.append(tot)
+
+
+bloco("RAD formato antigo", (pl.col("origem") == "RAD") & (pl.col("formato") != "novo_xml"))
+bloco("RAD formato novo", (pl.col("origem") == "RAD") & (pl.col("formato") == "novo_xml"))
+bloco("dados abertos", pl.col("origem") == "dados_abertos")
+bloco("todos", pl.lit(True))
+rel = pl.DataFrame(linhas_rel)
+rel.write_csv(out / "resumo_regras.csv")
+top = []
+for rg in ("proposta", "propvalor", "soma"):
+    t = r.filter(pl.col(f"{rg}_muda")).with_columns(pl.col(f"{rg}_razao").log().abs().alias("_m")).sort("_m", descending=True).head(10)
+    top.append(t.select(pl.lit(rg).alias("regra"), "doc", "origem", "company_id", "versao", "entrega", "tipo_escolhido", "linhas_tipo", "atual_ON", "atual_PN",
+                        pl.col(f"{rg}_ON").alias("nova_ON"), pl.col(f"{rg}_PN").alias("nova_PN"), "itr_doc", "itr_ref", "itr_ON", "itr_PN",
+                        "itr_confirma_atual", pl.col(f"itr_confirma_{rg}").alias("itr_confirma_nova"), "proposta_bloqueio", "grupamento_entre_linhas"))
+pl.concat(top).write_csv(out / "dez_maiores.csv")
+pl.Config.set_tbl_rows(40)
+pl.Config.set_tbl_cols(30)
+pl.Config.set_tbl_width_chars(250)
+print(f"FREs lidos: RAD {n_rad} (trechos conferidos), dados abertos {n_da}")
+print(rel.transpose(include_header=True))
+print(pl.concat(top).select("regra", "doc", "company_id", "atual_ON", "atual_PN", "nova_ON", "nova_PN", "itr_ON", "itr_PN", "itr_confirma_atual", "itr_confirma_nova",
+                            "grupamento_entre_linhas"))
+json.dump({"fres_rad": n_rad, "fres_dados_abertos": n_da}, open(out / "contagem.json", "w"))

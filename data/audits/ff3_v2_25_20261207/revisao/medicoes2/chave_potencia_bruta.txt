@@ -1,0 +1,17 @@
+Linhas acrescentadas à 2.25 para a medição (chave REGRA_A_POTENCIA_BRUTA, padrão desligada: com a chave desligada a cadeia sai igual, ver potencia_bruta/base_rerun.log)
+
+== scripts/comum.py
+120:REGRA_A_POTENCIA_BRUTA = os.environ.get("FF3_REGRA_A_POTENCIA_BRUTA", "0") == "1"   # medições 2 (027707): escala só com razão bruta 10^k ou evento sozinho
+121:CHAVES_V2_25 = {"REGRA_A_DUAS_PASSADAS": REGRA_A_DUAS_PASSADAS, "RAD_NA_PRINCIPAL": RAD_NA_PRINCIPAL, "B2_VIZINHO_CONCORDANTE": B2_VIZINHO_CONCORDANTE, "REGRA_A_POTENCIA_BRUTA": REGRA_A_POTENCIA_BRUTA,
+
+== scripts/e02_documentos_acoes.py
+            # medição (chave REGRA_A_POTENCIA_BRUTA, padrão desligada): a potência vinda do evento só vale se o evento explica sozinho (ITR igual ao FRE bruto e fator 10^k)
+            if so_ev and _cm_b2.REGRA_A_POTENCIA_BRUTA:
+                l10f = math.log10(F)
+                if not (abs(round(l10f)) >= 1 and abs(l10f - round(l10f)) <= math.log10(1 + _TOL_P10) and any(abs(math.log(q_itr / x)) <= _TOL_P10 for x in brutas)):
+                    continue
+        fora.append({**{k: r[k] for k in kd}, "especie": r["especie"]})
+
+sha256 depois da mudança:
+e91443c4cb48536f08a71c311809f35f14e93e92b63461b812b662367134b6e6 *comum.py
+337bb61bc5908ff6a451ef3102696ac5c37d48e796177f0ccc4ed3551f35aea0 *e02_documentos_acoes.py
