@@ -569,6 +569,35 @@ def test_mes_novo_congela_ate_2026_09_e_troca_2026_10(mes_novo):
     assert again["ja_gravado"]
 
 
+
+def test_duas_execucoes_em_cadeia_preservam_o_passado_e_as_colunas_do_mes_novo(tmp_path, mes_novo):
+    # a saída de 2026-10 vira a vigente de um 2026-11 fabricado (as linhas de 2026-10 copiadas, com o preço do último pregão de novembro)
+    pasta, _ = mes_novo
+    nova = pl.read_parquet(pasta / "nova.parquet")
+    nov = nova.filter(pl.col("ano_mes") == "2026-10").with_columns(pl.lit("2026-11").alias("ano_mes"), pl.lit(date(2026, 11, 30)).alias("d"),
+                                                                     pl.lit(date(2026, 11, 30)).alias("a"))
+    pl.concat([nova, nov]).write_parquet(tmp_path / "nova2.parquet")
+    vig1 = pasta / "saida" / cap.SAIDA_TABELA
+    m = cap.executar("mn2", tmp_path / "nova2.parquet", REGRAS, None, tmp_path / "saida2", anterior=vig1, meses_cobertura=["2026-11"], raiz=ROOT,
+                     sem_teste_c=True)
+    assert m["ultimo_mes_congelado"] == "2026-10" and m["novas"] == 280 and m["diferencas_por_tipo"].get("substituida_mes_incompleto", 0) == 0
+    um, dois = pl.read_parquet(vig1), pl.read_parquet(tmp_path / "saida2" / cap.SAIDA_TABELA)
+    assert dois.filter(pl.col("ano_mes") <= "2026-10").select(um.columns).equals(um, null_equal=True)  # o passado, com as colunas _mes_novo, idêntico
+    c = pl.read_csv(tmp_path / "saida2" / cap.SAIDA_CORRECOES_MES_NOVO)
+    assert c.select("company_id", "ano_mes", "correcao").rows() == [("BR_CVM_014664", "2026-11", "estrutural:classe_a_somar"),
+                                                                     ("BR_CVM_021148", "2026-11", "estrutural:NA:pendente_triagem")]
+    logs = json.loads((tmp_path / "saida2" / "logs_marca.json").read_text("utf8"))["logs"]
+    assert logs[-2].endswith("saida/" + cap.SAIDA_LOG) and logs[-1].endswith("saida2/" + cap.SAIDA_LOG)
+
+
+def test_congelar_antes_do_ultimo_mes_completo_para_se_perderia_correcao(tmp_path, mes_novo):
+    pasta, _ = mes_novo
+    with pytest.raises(SystemExit, match="perderia as decisões"):
+        cap.executar("x", pasta / "nova.parquet", REGRAS, None, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT,
+                     sem_teste_c=True, ultimo_mes_congelado="2025-03")  # 2025-06 e 2025-12 têm correcao_unica
+    assert not (tmp_path / "s").exists()
+
+
 def test_mes_novo_para_se_o_mes_da_formacao_nao_e_completo(tmp_path):
     # a origem de 03/12 como linha-base nova: o 2026-10 tem o preço de 01/10 (rodada no meio do mês)
     with pytest.raises(SystemExit, match="não é mês completo na tabela de saída"):
@@ -805,6 +834,24 @@ def test_mes_novo_com_as_fontes_de_c_poe_na_a_escala_errada_e_lista_o_alcance(tm
     with pytest.raises(SystemExit, match="só valem com a tabela vigente"):
         cap.executar("c", ORIGEM, REGRAS, ESPERADO, tmp_path / "s7", meses_cobertura=["2026-10"], raiz=ROOT, sem_teste_c=True)
     assert not any((tmp_path / f"s{i}").exists() for i in range(2, 8))
+
+
+
+def test_em_janeiro_o_fre_do_ano_novo_pode_faltar_e_os_anteriores_nao(tmp_path):
+    anos = {str(a): {"status": "ok", "arquivo": f"fre_cia_aberta_{a}.zip", "sha256": "x"} for a in range(cap.FRE_ANO_INICIAL, 2027)}
+    anos["2027"] = {"status": "ausente_404"}
+    (tmp_path / cap.FRE_REGISTRO).write_text(json.dumps({"baixado_em": "2027-02-02", "anos": anos}), encoding="utf8")
+    assert cap.conferir_fre_cobre(tmp_path, date(2027, 1, 31))["anos"]["2027"]["status"] == "ausente_404"
+    anos["2026"] = {"status": "ausente_404"}
+    (tmp_path / cap.FRE_REGISTRO).write_text(json.dumps({"baixado_em": "2027-02-02", "anos": anos}), encoding="utf8")
+    with pytest.raises(SystemExit, match=r"sem o FRE dos anos \[2026\]"):
+        cap.conferir_fre_cobre(tmp_path, date(2027, 1, 31))
+
+
+def test_baixar_fre_recusa_pasta_dentro_do_projeto():
+    with pytest.raises(SystemExit, match="dentro do projeto"):
+        cap.baixar_fre([2024], ROOT / "fre_nao_criar", downloader=object(), hoje=date(2026, 1, 15), raiz=ROOT)
+    assert not (ROOT / "fre_nao_criar").exists()
 
 
 def test_o_subcomando_fre_capital_e_as_flags_das_fontes_de_c(tmp_path):

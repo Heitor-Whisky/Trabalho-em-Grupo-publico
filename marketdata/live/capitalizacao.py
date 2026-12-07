@@ -37,7 +37,8 @@ As fontes de C para meses novos (etapa 5, decisões D7 e D8):
 
 - capital_conhecido: o capital social do último FRE entregue até a (porta de medir_limite.py.txt); patrimonio_conhecido: o equity_total do release
   com data de conhecimento até a, pela camada de leitura. LIMITE_C nas duas razões; sem capital, sem PL ou com PL não positivo, fora do alcance.
-- só as linhas novas (depois do mês congelado) usam essas fontes; os meses até 2026-10 ficam com o teste já feito (FREs até 2020, D8).
+- só as linhas novas (depois do mês congelado) usam essas fontes; os meses até 2026-09 ficam com o teste já feito (FREs até 2020, D8); o 2026-10
+  da vigente, incompleto, é substituído pela linha nova (D2) e passa por C com as fontes novas.
 """
 import csv
 import io
@@ -1040,7 +1041,8 @@ def log_marca_mes_novo(tabela: pl.DataFrame, ultimo_mes_congelado: str, regras: 
 # --- fontes de C para meses novos (etapa 5, decisões D7 e D8) -----------------------------------------------------------------------------------
 # O capital vem do FRE dos dados abertos da CVM, todos os anos de FRE_ANO_INICIAL ao corrente (em janeiro o FRE do ano novo ainda não existe, e a
 # regra é o último documento entregue até a data); o patrimônio, do release pela camada de leitura, com a data de conhecimento até a. Os meses
-# congelados não passam por aqui (D8): de 2021 a 2026-10 fica o teste já feito com os FREs até 2020, registrado como errata em PENDENCIAS (0o).
+# congelados não passam por aqui (D8): de 2021 ao último mês completo da vigente (2026-09 na de 03/12/2026) fica o teste já feito com os FREs até
+# 2020, registrado como errata em PENDENCIAS (0o); o 2026-10 dela, incompleto, é substituído pela linha nova (D2) e passa por C com estas fontes.
 # Os pacotes baixados são dados não confiáveis: só zipfile e csv os leem, sem extrair para o disco, e nada deles é executado.
 
 FRE_URL = "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_{ano}.zip"  # constante daqui: fora de config.py e de download.KINDS
@@ -1092,17 +1094,21 @@ def _validador_fre(ano: int):
     return validar
 
 
-def baixar_fre(anos, pasta, downloader=None, hoje: Optional[date] = None) -> dict:
+def baixar_fre(anos, pasta, downloader=None, hoje: Optional[date] = None, raiz: Optional[Path] = None) -> dict:
     """Baixa o FRE dos dados abertos da CVM (FRE_URL) de cada ano de anos para uma pasta nova, própria, e grava o registro (FRE_REGISTRO) com o
     sha256 de cada pacote. A pasta é uma safra: existente, é recusada, porque o pacote do ano corrente muda a cada dia e o registro tem de dizer
     qual versão foi lida. O ano corrente sem pacote (404, como em janeiro) fica registrado como ausente; outro ano sem pacote para a execução.
     Os pacotes são dados não confiáveis: este código só os grava e confere como ZIP; nada é extraído nem executado. downloader: o de
-    marketdata.sources.base (o padrão, com a rede de config.yaml), ou um com o mesmo download_file nos testes."""
+    marketdata.sources.base (o padrão, com a rede de config.yaml), ou um com o mesmo download_file nos testes. Uma pasta dentro do projeto (raiz)
+    é recusada: dado não confiável fica fora dele."""
     hoje = hoje or date.today()
     anos = sorted({int(a) for a in anos})
     if not anos or anos[0] < FRE_ANO_INICIAL or anos[-1] > hoje.year:
         raise SystemExit(f"baixar_fre: anos de {FRE_ANO_INICIAL} a {hoje.year}, não {anos}")
     pasta = Path(pasta)
+    raiz = Path(raiz or _raiz()).resolve()
+    if pasta.resolve().is_relative_to(raiz):
+        raise SystemExit(f"{pasta} fica dentro do projeto ({raiz}): o FRE baixado é dado não confiável e vai para uma pasta fora dele")
     if pasta.exists():
         raise SystemExit(f"{pasta} existe: cada download vai para uma pasta nova (o FRE do ano corrente muda e o registro diz qual versão foi lida)")
     if downloader is None:
@@ -1336,13 +1342,18 @@ def teste_c_contagens(teste: pl.DataFrame) -> dict:
 
 
 def conferir_fre_cobre(fre_capital, ate_max: date) -> dict:
-    """A trava das fontes de C no mês novo: a pasta de baixar_fre tem o registro, todos os anos de FRE_ANO_INICIAL ao ano da última data a (ok), e
-    foi baixada depois dessa data (um pacote baixado antes não traz os documentos entregues entre o download e a). Devolve o registro."""
+    """A trava das fontes de C no mês novo: a pasta de baixar_fre tem o registro, todos os anos de FRE_ANO_INICIAL ao ano anterior ao da última
+    data a (ok), o ano dessa data ok ou ausente (404: em janeiro o FRE do ano novo ainda não existe, e vale o último documento entregue até a, D7),
+    e foi baixada depois dessa data (um pacote baixado antes não traz os documentos entregues entre o download e a). Devolve o registro."""
     reg_path = Path(fre_capital) / FRE_REGISTRO
     if not reg_path.is_file():
         raise SystemExit(f"--fre-capital: {fre_capital} sem {FRE_REGISTRO}; baixe com atualizar fre-capital")
     reg = json.loads(reg_path.read_text("utf8"))
-    faltam = [a for a in range(FRE_ANO_INICIAL, ate_max.year + 1) if reg["anos"].get(str(a), {}).get("status") != "ok"]
+    def aceito(a: int) -> bool:
+        status = reg["anos"].get(str(a), {}).get("status")
+        return status == "ok" or (a == ate_max.year and status == "ausente_404")
+
+    faltam = [a for a in range(FRE_ANO_INICIAL, ate_max.year + 1) if not aceito(a)]
     if faltam:
         raise SystemExit(f"--fre-capital: sem o FRE dos anos {faltam} (de {FRE_ANO_INICIAL} ao ano da última data a, {ate_max})")
     if date.fromisoformat(reg["baixado_em"]) <= ate_max:
@@ -1541,6 +1552,14 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     u = ultimo_mes_completo(vigente) if derivado else _ym(ultimo_mes_congelado)
     if not derivado and u > ultimo_mes_completo(vigente):
         raise SystemExit(f"o mês congelado {u} é posterior ao último mês completo da tabela vigente ({ultimo_mes_completo(vigente)})")
+    if not derivado and u < ultimo_mes_completo(vigente):  # as linhas completas depois de u seriam trocadas pela linha-base nova
+        marcas = [c for c in ("correcao_unica", "correcao_mes_novo") if c in vigente.columns]
+        perdidas = vigente.filter((pl.col("ano_mes") > u) & (pl.col("ano_mes") <= ultimo_mes_completo(vigente))
+                                  & pl.any_horizontal([pl.col(c).is_not_null() for c in marcas] or [pl.lit(False)]))
+        if perdidas.height:  # as decisões de B e de C dessas linhas não estão no registro do erro provado e se perderiam
+            raise SystemExit(f"o mês congelado {u} é anterior ao último mês completo da vigente ({ultimo_mes_completo(vigente)}), e {perdidas.height} "
+                             f"linhas vigentes depois dele têm correção ({perdidas.select('company_id', 'ano_mes').head(5).rows()}...); "
+                             "a troca perderia as decisões que não estão no registro: congele até o último mês completo")
     emendada, dif = emendar(vigente, nova, u, regras)
     decisoes = decisoes_mes_novo(emendada, u, erro_provado, estruturais)
     tabela = aplicar_mes_novo(emendada, decisoes)
@@ -1559,7 +1578,8 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
         decisoes = pl.concat([decisoes, fix_c])
         tabela = aplicar_mes_novo(emendada, decisoes)
         fontes_c = {"fre_capital": {"caminho": _rel(fre_pasta / FRE_REGISTRO, raiz), "sha256": compute_file_sha256(fre_pasta / FRE_REGISTRO),
-                                    "baixado_em": reg_fre["baixado_em"], "anos": {a: e.get("sha256", e["status"]) for a, e in reg_fre["anos"].items()}},
+                                    "baixado_em": reg_fre["baixado_em"], "anos": {a: e.get("sha256", e["status"]) for a, e in reg_fre["anos"].items()},
+                                    "anos_ausentes_aceitos": sorted(a for a, e in reg_fre["anos"].items() if e["status"] == "ausente_404")},
                     "patrimonio": {"release": nome_pl, "painel": _rel(painel, raiz), "sha256": compute_file_sha256(painel),
                                    "conhecimento": None if conhecimento is None else _rel(conhecimento, raiz)}}
     congeladas = vigente.filter(pl.col("ano_mes") <= u)

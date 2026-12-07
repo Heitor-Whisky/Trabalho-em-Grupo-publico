@@ -45,7 +45,7 @@ Esta seção não vem da v17. Ela vem da calibração de 06/12/2026, que comparo
 | bloco8_3 | `ebitda_ttm` | cvm_sem_prova | 21 | 0,0% | 92,2% [76,9; 100] | 93,1% |
 | dfc2 | `ebitda_ttm` | cvm_sem_prova | 25 | 0,0% | 92,5% [78,7; 100] | 93,7% |
 | dfc2 | `ebitda_ttm` | cvm | 6 | 0,0% | 100% | 100% |
-| bloco8_3 | `ebitda_estimated_ttm` | cvm_sem_prova | 18 | 0,0% | 76,3% [51,9; 92,2] | 81,1% |
+| bloco8_3 | `ebitda_estimated_ttm` | cvm_sem_prova | 18 | 0,0% | 76,3% [51,8; 92,2] | 81,1% |
 | dfc2 | `ebitda_estimated_ttm` | cvm_sem_prova | 8 | 0,0% [−0,4; 0,5] | 69,9% [25,5; 100] | 69,9% |
 | bloco8_3 | `ebitda_estimated_ttm` | cvm | 3 | 0,0% | 100% | 100% |
 
