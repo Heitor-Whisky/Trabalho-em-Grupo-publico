@@ -35,7 +35,8 @@ RESEARCH = Path("data/research")
 FORMATION = Path("data/audits/formacao_v17_20261030/formacao_v17.json")
 OLD_VISTA = RESEARCH / "cotahist_vista_v11_20261004" / "anos"
 CVM_VINTAGES = Path("data/raw/safras")
-ADDED_REASON = "negociado no à vista (mercado 010, BDI v1) depois do fim das séries de referência; companhia pelo FCA (código de negociação por CNPJ) e cadastro da CVM"
+ADDED_REASON = ("negociado no à vista (mercado 010, BDI v1) depois do fim das séries de referência; companhia pelo FCA (ticker inteiro declarado pelo CNPJ) "
+                "e cadastro da CVM")
 
 
 def formation_inputs(root: Path, config: Path = FORMATION) -> dict:
@@ -81,19 +82,24 @@ def series_end(series: list) -> str:
 
 
 def traded_after(vista: list, end: str, known) -> pl.DataFrame:
-    """Four-letter codes traded in the spot market under BDI v1 (the filter of trading_names) after ``end`` and not in ``known``: the tickers,
-    the first and the last session of each."""
-    return (pl.scan_parquet([str(p) for p in vista])
-            .filter((pl.col("market_type_code") == "010") & pl.col("bdi_code").is_in(market.BDI_V1) & (pl.col("date") > end)
-                    & ~pl.col("ticker").str.slice(0, 4).is_in(sorted(known)))
-            .group_by(pl.col("ticker").str.slice(0, 4).alias("code"))
-            .agg(pl.col("ticker").unique().sort().alias("tickers"), pl.col("date").min().alias("primeiro_pregao"), pl.col("date").max().alias("ultimo_pregao"))
+    """Four-letter codes traded in the spot market under BDI v1 (the filter of trading_names) after ``end`` and not in ``known``: the tickers traded
+    after ``end``, the first session after ``end``, the last session, the first session in the whole spot series (``vista``) and whether that first
+    session is after ``end`` (a code that debuted after the series, not an old code outside them, such as a bank)."""
+    spot = (pl.scan_parquet([str(p) for p in vista])
+            .filter((pl.col("market_type_code") == "010") & pl.col("bdi_code").is_in(market.BDI_V1) & ~pl.col("ticker").str.slice(0, 4).is_in(sorted(known)))
+            .with_columns(pl.col("ticker").str.slice(0, 4).alias("code")))
+    after = (spot.filter(pl.col("date") > end).group_by("code")
+             .agg(pl.col("ticker").unique().sort().alias("tickers"), pl.col("date").min().alias("primeiro_pregao_depois_das_series"),
+                  pl.col("date").max().alias("ultimo_pregao")))
+    first = spot.group_by("code").agg(pl.col("date").min().alias("primeiro_pregao_na_serie"))
+    return (after.join(first, on="code", how="left").with_columns((pl.col("primeiro_pregao_na_serie") > end).alias("estreou_depois_das_series"))
             .collect().sort("code"))
 
 
 def fca_codes(archives: list) -> pl.DataFrame:
-    """Four-letter codes each CNPJ declares in its FCA (valor_mobiliario of every document of ``archives``): ON, PN and Units, the B suffix of the
-    organized over-the-counter market included, because the B3 query is by code."""
+    """Tickers each CNPJ declares in its FCA (valor_mobiliario of every document of ``archives``), ON, PN and Units, with their four-letter code.
+    The ticker is kept whole: codes_after_series asks for the ticker traded in the spot market, so a ticker of another market (the B suffix of the
+    organized over-the-counter market, a foreign one) whose prefix matches the code of another company never gives the company."""
     from marketdata.live.companies import SHARES
 
     frames = []
@@ -104,11 +110,12 @@ def fca_codes(archives: list) -> pl.DataFrame:
         frames.append(pl.read_csv(io.BytesIO(body), separator=";", encoding="latin1", infer_schema_length=0)
                       .select("CNPJ_Companhia", "Valor_Mobiliario", "Codigo_Negociacao"))
     if not frames:
-        return pl.DataFrame(schema={"code": pl.String, "cnpj_digitos": pl.String})
+        return pl.DataFrame(schema={"code": pl.String, "ticker": pl.String, "cnpj_digitos": pl.String})
     rows = pl.concat(frames).filter(pl.col("Valor_Mobiliario").is_in(SHARES) & pl.col("Codigo_Negociacao").is_not_null())
-    return (rows.select(pl.col("Codigo_Negociacao").str.strip_chars().str.to_uppercase().str.slice(0, 4).alias("code"),
-                        pl.col("CNPJ_Companhia").str.replace_all(r"\D", "").alias("cnpj_digitos"))
-            .filter(pl.col("code").str.contains(r"^[A-Z0-9]{4}$")).unique().sort("code", "cnpj_digitos"))
+    tickers = rows.select(pl.col("Codigo_Negociacao").str.strip_chars().str.to_uppercase().alias("ticker"),
+                          pl.col("CNPJ_Companhia").str.replace_all(r"\D", "").alias("cnpj_digitos"))
+    return (tickers.filter(pl.col("ticker").str.contains(r"^[A-Z0-9]{4}[0-9]{1,2}[A-Z]?$"))
+            .select(pl.col("ticker").str.slice(0, 4).alias("code"), "ticker", "cnpj_digitos").unique().sort("code", "ticker", "cnpj_digitos"))
 
 
 def registry_companies(registry: pl.DataFrame) -> pl.DataFrame:
@@ -118,15 +125,20 @@ def registry_companies(registry: pl.DataFrame) -> pl.DataFrame:
 
 
 def codes_after_series(traded: pl.DataFrame, declared: pl.DataFrame, companies: pl.DataFrame) -> tuple:
-    """Company of each code of ``traded`` (traded_after), by one rule for every company: the CNPJ that declares the code in the FCA (fca_codes), and
+    """Company of each code of ``traded`` (traded_after), by one rule for every company: the CNPJ that declares in the FCA (fca_codes) a ticker of the
+    code traded after the series, the whole ticker and not only its four letters, and
     the CVM code of that CNPJ in the registry (registry_companies), the active one when the CNPJ has more than one. Returns ({code: company_id} of
     the codes mapped to exactly one company, [the added codes with their evidence], [the codes left out, with the cause]); a code is never guessed."""
     company_of, added, left_out = {}, [], []
     for row in traded.iter_rows(named=True):
-        base = {"code": row["code"], "tickers": list(row["tickers"]), "primeiro_pregao": row["primeiro_pregao"], "ultimo_pregao": row["ultimo_pregao"]}
-        cnpjs = declared.filter(pl.col("code") == row["code"])["cnpj_digitos"].unique().sort().to_list()
+        base = {"code": row["code"], "tickers": list(row["tickers"]), "primeiro_pregao_depois_das_series": row["primeiro_pregao_depois_das_series"],
+                "ultimo_pregao": row["ultimo_pregao"], "primeiro_pregao_na_serie": row["primeiro_pregao_na_serie"],
+                "estreou_depois_das_series": row["estreou_depois_das_series"]}
+        cnpjs = declared.filter(pl.col("ticker").is_in(list(row["tickers"])))["cnpj_digitos"].unique().sort().to_list()
         if not cnpjs:
-            left_out.append(base | {"cnpjs": [], "companhias": [], "causa": "codigo_sem_cnpj_no_fca"})
+            prefix = declared.filter(pl.col("code") == row["code"])["cnpj_digitos"].unique().sort().to_list()
+            cause = "ticker_negociado_nao_declarado_no_fca" if prefix else "codigo_sem_cnpj_no_fca"
+            left_out.append(base | {"cnpjs": prefix, "companhias": [], "causa": cause})
             continue
         if len(cnpjs) > 1:
             left_out.append(base | {"cnpjs": cnpjs, "companhias": [], "causa": "codigo_declarado_por_mais_de_um_cnpj_no_fca"})
@@ -264,13 +276,24 @@ def renew_events(root: Optional[Path] = None, today: Optional[date] = None, conf
                                           "depois_das_series": {"fim_das_series": end, "regra": ADDED_REASON, "fca": [rel(a) for a in archives], "cadastro": rel(registry_path),
                                                                 "acrescentados": added, "sem_companhia": left_out}})
     manifest = collect_to_folder(partial, queried, names, last, **client_args)
+    other_cvm = []
+    if later and (partial / "emissores.parquet").exists():
+        issuers = pl.read_parquet(partial / "emissores.parquet")
+        if {"code", "code_cvm", "same_cvm"} <= set(issuers.columns):
+            other_cvm = sorted(issuers.filter(pl.col("code").is_in(sorted(later)) & pl.col("code_cvm").is_not_null()
+                                              & ~pl.col("same_cvm").fill_null(False))["code"].to_list())
     _promote(partial, target)
     return {"safra": str(target), "codigos": len(queried), "codigos_das_series": len(company_of), "codigos_compartilhados": [s["code"] for s in shared],
             "codigos_acrescentados": sorted(later), "codigos_sem_companhia": [r["code"] for r in left_out],
+            "acrescentados_que_estrearam_depois_das_series": [a["code"] for a in added if a["estreou_depois_das_series"]],
+            "acrescentados_com_codigo_cvm_da_b3_diferente": other_cvm,
             **{k: manifest.get(k) for k in ("requests_this_run", "cash_events", "stock_events", "issuers_by_status")}}
 
 
 def renew_b3(root: Optional[Path] = None, today: Optional[date] = None, **client_args) -> dict:
+    """COTAHIST, then events. The FCA and the registry the events need are checked first, so a missing one stops before the COTAHIST vintage is
+    written: a COTAHIST vintage of the day would make a second try on the same day stop with 'a safra já existe'."""
+    cvm_mapping_sources(Path(root or project_root()))
     return {"cotahist": renew_cotahist(root, today), "eventos": renew_events(root, today, **client_args)}
 
 
