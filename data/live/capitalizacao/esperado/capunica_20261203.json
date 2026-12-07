@@ -1,0 +1,22 @@
+{
+ "safra": "capunica_20261203",
+ "nota": "Contagens de data/research/ff3_capitalizacao_unica_20261203/corrigir.py (EXPECTED, EXPECTED_CAUSAS_B, EXPECTED_EVENTOS_B, EXPECTED_C_TESTE) e o sha256 de cada insumo de 03/12/2026. Uma contagem ou um insumo diferente para a execução.",
+ "A": {"valor_para_valor": 119, "vazio_para_valor": 5, "vazio_continua_vazio": 2},
+ "B": {"vazio_para_valor": 107, "vazio_continua_vazio": 124},
+ "C": {"valor_para_vazio": 6},
+ "causas_B": {"B:recuo_fre": 107, "B:NA:sem_fre_lido": 11, "B:NA:sem_quantidade": 58, "B:NA:classe_sem_preco": 46, "B:NA:posicao_so_aumento": 9},
+ "eventos_B": {"ja_no_fre": 5, "provado_no_fre": 4},
+ "teste_C": {"b_capital_ate_limite|False": 107, "extremos|False": 699, "extremos|True": 6, "razoes_ate_100_na_origem|False": 52566, "nao_testada_aqui": 6},
+ "insumos_sha256": {
+  "base": "2b6d4b36bde2e7245874dba6d037b4d86efb5a97da4d8dd5e2b07eec0fa7246e",
+  "revisao": "054e415e8219fec1a27bf1b2f186d75182902f5809dac1899e53488c2790de4c",
+  "fre_1_lido": "c5626f574e88a0f7c87dc977e38180049dbf78f2b8d0926e9efb1a909cd6b200",
+  "fre_1_documentos": "f77cd621cfc720ab186496a1090aad2342bff73d054f27153f1db9848c8200e2",
+  "fre_2_lido": "a09f619966df6b1e436541f61402b689a91284f332d58f26021f579661d539e7",
+  "fre_2_documentos": "b5a96c4e380e4907bf6e0144e89c1ffc0a3f5a99d95945852cfc1bd996d59fde",
+  "eventos": "6529849dc196e00f2573fdbbf1627ddbdb99d01675fe1f34163dcb41852c39cc",
+  "emissores": "5d1a08c70d516b334c93e5495c27c67ae6bf49760de39263352225b8b8cb6b24",
+  "extremos": "4426e5e407757eb3901807cf76500d7f9011bbe0ee4d2c166501cd43d87908d9",
+  "log_auditoria": "04fb36e215e882ecba217f31ecd35e6463d0464d7df17b80cdfc31ab724c76ea"
+ }
+}
