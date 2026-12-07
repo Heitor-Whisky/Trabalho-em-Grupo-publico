@@ -1,48 +1,48 @@
 acoes_diarias isolada 2.24 == oficial 2.24: True
 conferencia_ancoras isolada 2.24 == oficial 2.24: True
 shape: (36, 5)
-┌──────────────────┬───────────────────────────────┬───────┬───────┬────────────┐
-│ fonte            ┆ tratamento                    ┆ v2_24 ┆ v2_25 ┆ dif        │
-│ ---              ┆ ---                           ┆ ---   ┆ ---   ┆ ---        │
-│ str              ┆ str                           ┆ u32   ┆ u32   ┆ u32        │
-╞══════════════════╪═══════════════════════════════╪═══════╪═══════╪════════════╡
-│ B3_atual         ┆ confere                       ┆ 324   ┆ 343   ┆ 19         │
-│ B3_atual         ┆ defasagem_de_base_ignorada    ┆ 4     ┆ 4     ┆ 0          │
-│ B3_atual         ┆ escala_suspeita_ignorada      ┆ 1     ┆ 0     ┆ 4294967295 │
-│ B3_atual         ┆ mudanca_de_capital_nao_datada ┆ 22    ┆ 4     ┆ 4294967278 │
-│ FRE              ┆ ancora_isolada_ignorada       ┆ 4     ┆ 47    ┆ 43         │
-│ FRE              ┆ confere                       ┆ 2765  ┆ 5875  ┆ 3110       │
-│ FRE              ┆ defasagem_de_base_ignorada    ┆ 11    ┆ 29    ┆ 18         │
-│ FRE              ┆ escala_suspeita_ignorada      ┆ 34    ┆ 44    ┆ 10         │
-│ FRE              ┆ evento_inferido_por_salto     ┆ 1     ┆ 1     ┆ 0          │
-│ FRE              ┆ fre_nao_confirmado_ignorado   ┆ 0     ┆ 79    ┆ 79         │
-│ FRE              ┆ mudanca_de_capital_nao_datada ┆ 286   ┆ 383   ┆ 97         │
-│ FRE              ┆ primeira_ancora               ┆ 526   ┆ 536   ┆ 10         │
-│ FRE              ┆ reinicio_apos_zero            ┆ 0     ┆ 3     ┆ 3          │
-│ FRE              ┆ zero_documentado              ┆ 0     ┆ 17    ┆ 17         │
-│ FRE              ┆ zero_isolado_ignorado         ┆ 0     ┆ 5     ┆ 5          │
-│ ITR/DFP          ┆ ancora_isolada_ignorada       ┆ 22    ┆ 45    ┆ 23         │
-│ ITR/DFP          ┆ ancora_movida_para_data_ex    ┆ 0     ┆ 1     ┆ 1          │
-│ ITR/DFP          ┆ capital_em_reais_ignorado     ┆ 0     ┆ 2     ┆ 2          │
-│ ITR/DFP          ┆ confere                       ┆ 6744  ┆ 7707  ┆ 963        │
-│ ITR/DFP          ┆ defasagem_de_base_ignorada    ┆ 20    ┆ 19    ┆ 4294967295 │
-│ ITR/DFP          ┆ escala_suspeita_ignorada      ┆ 19    ┆ 36    ┆ 17         │
-│ ITR/DFP          ┆ itr_em_milhares_corrigido     ┆ 9     ┆ 9     ┆ 0          │
-│ ITR/DFP          ┆ mudanca_de_capital_nao_datada ┆ 548   ┆ 492   ┆ 4294967240 │
-│ ITR/DFP          ┆ primeira_ancora               ┆ 85    ┆ 77    ┆ 4294967288 │
-│ ITR/DFP          ┆ reinicio_apos_zero            ┆ 0     ┆ 12    ┆ 12         │
-│ ITR/DFP          ┆ zero_documentado              ┆ 0     ┆ 25    ┆ 25         │
-│ ITR/DFP          ┆ zero_isolado_ignorado         ┆ 0     ┆ 31    ┆ 31         │
-│ ITR/DFP_milhares ┆ ancora_isolada_ignorada       ┆ 8     ┆ 11    ┆ 3          │
-│ ITR/DFP_milhares ┆ ancora_movida_para_data_ex    ┆ 0     ┆ 2     ┆ 2          │
-│ ITR/DFP_milhares ┆ confere                       ┆ 4026  ┆ 4037  ┆ 11         │
-│ ITR/DFP_milhares ┆ defasagem_de_base_ignorada    ┆ 4     ┆ 2     ┆ 4294967294 │
-│ ITR/DFP_milhares ┆ escala_suspeita_ignorada      ┆ 52    ┆ 51    ┆ 4294967295 │
-│ ITR/DFP_milhares ┆ itr_em_milhares_corrigido     ┆ 7     ┆ 7     ┆ 0          │
-│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ 259   ┆ 247   ┆ 4294967284 │
-│ ITR/DFP_milhares ┆ primeira_ancora               ┆ 31    ┆ 29    ┆ 4294967294 │
-│ ITR/DFP_milhares ┆ reinicio_apos_zero            ┆ 0     ┆ 3     ┆ 3          │
-└──────────────────┴───────────────────────────────┴───────┴───────┴────────────┘
+┌──────────────────┬───────────────────────────────┬───────┬───────┬──────┐
+│ fonte            ┆ tratamento                    ┆ v2_24 ┆ v2_25 ┆ dif  │
+│ ---              ┆ ---                           ┆ ---   ┆ ---   ┆ ---  │
+│ str              ┆ str                           ┆ u32   ┆ u32   ┆ i64  │
+╞══════════════════╪═══════════════════════════════╪═══════╪═══════╪══════╡
+│ B3_atual         ┆ confere                       ┆ 324   ┆ 343   ┆ 19   │
+│ B3_atual         ┆ defasagem_de_base_ignorada    ┆ 4     ┆ 4     ┆ 0    │
+│ B3_atual         ┆ escala_suspeita_ignorada      ┆ 1     ┆ 0     ┆ -1   │
+│ B3_atual         ┆ mudanca_de_capital_nao_datada ┆ 22    ┆ 4     ┆ -18  │
+│ FRE              ┆ ancora_isolada_ignorada       ┆ 4     ┆ 47    ┆ 43   │
+│ FRE              ┆ confere                       ┆ 2765  ┆ 5875  ┆ 3110 │
+│ FRE              ┆ defasagem_de_base_ignorada    ┆ 11    ┆ 29    ┆ 18   │
+│ FRE              ┆ escala_suspeita_ignorada      ┆ 34    ┆ 44    ┆ 10   │
+│ FRE              ┆ evento_inferido_por_salto     ┆ 1     ┆ 1     ┆ 0    │
+│ FRE              ┆ fre_nao_confirmado_ignorado   ┆ 0     ┆ 79    ┆ 79   │
+│ FRE              ┆ mudanca_de_capital_nao_datada ┆ 286   ┆ 383   ┆ 97   │
+│ FRE              ┆ primeira_ancora               ┆ 526   ┆ 536   ┆ 10   │
+│ FRE              ┆ reinicio_apos_zero            ┆ 0     ┆ 3     ┆ 3    │
+│ FRE              ┆ zero_documentado              ┆ 0     ┆ 17    ┆ 17   │
+│ FRE              ┆ zero_isolado_ignorado         ┆ 0     ┆ 5     ┆ 5    │
+│ ITR/DFP          ┆ ancora_isolada_ignorada       ┆ 22    ┆ 45    ┆ 23   │
+│ ITR/DFP          ┆ ancora_movida_para_data_ex    ┆ 0     ┆ 1     ┆ 1    │
+│ ITR/DFP          ┆ capital_em_reais_ignorado     ┆ 0     ┆ 2     ┆ 2    │
+│ ITR/DFP          ┆ confere                       ┆ 6744  ┆ 7707  ┆ 963  │
+│ ITR/DFP          ┆ defasagem_de_base_ignorada    ┆ 20    ┆ 19    ┆ -1   │
+│ ITR/DFP          ┆ escala_suspeita_ignorada      ┆ 19    ┆ 36    ┆ 17   │
+│ ITR/DFP          ┆ itr_em_milhares_corrigido     ┆ 9     ┆ 9     ┆ 0    │
+│ ITR/DFP          ┆ mudanca_de_capital_nao_datada ┆ 548   ┆ 492   ┆ -56  │
+│ ITR/DFP          ┆ primeira_ancora               ┆ 85    ┆ 77    ┆ -8   │
+│ ITR/DFP          ┆ reinicio_apos_zero            ┆ 0     ┆ 12    ┆ 12   │
+│ ITR/DFP          ┆ zero_documentado              ┆ 0     ┆ 25    ┆ 25   │
+│ ITR/DFP          ┆ zero_isolado_ignorado         ┆ 0     ┆ 31    ┆ 31   │
+│ ITR/DFP_milhares ┆ ancora_isolada_ignorada       ┆ 8     ┆ 11    ┆ 3    │
+│ ITR/DFP_milhares ┆ ancora_movida_para_data_ex    ┆ 0     ┆ 2     ┆ 2    │
+│ ITR/DFP_milhares ┆ confere                       ┆ 4026  ┆ 4037  ┆ 11   │
+│ ITR/DFP_milhares ┆ defasagem_de_base_ignorada    ┆ 4     ┆ 2     ┆ -2   │
+│ ITR/DFP_milhares ┆ escala_suspeita_ignorada      ┆ 52    ┆ 51    ┆ -1   │
+│ ITR/DFP_milhares ┆ itr_em_milhares_corrigido     ┆ 7     ┆ 7     ┆ 0    │
+│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ 259   ┆ 247   ┆ -12  │
+│ ITR/DFP_milhares ┆ primeira_ancora               ┆ 31    ┆ 29    ┆ -2   │
+│ ITR/DFP_milhares ┆ reinicio_apos_zero            ┆ 0     ┆ 3     ┆ 3    │
+└──────────────────┴───────────────────────────────┴───────┴───────┴──────┘
 séries com algum dia diferente: 146 de 642 | dias: 139342 de 2692548
 shape: (60, 6)
 ┌───────────────┬─────────┬─────────────────┬────────────┬────────────┬────────────┐
@@ -50,12 +50,12 @@ shape: (60, 6)
 │ ---           ┆ ---     ┆ ---             ┆ ---        ┆ ---        ┆ ---        │
 │ str           ┆ str     ┆ u32             ┆ date       ┆ date       ┆ f64        │
 ╞═══════════════╪═════════╪═════════════════╪════════════╪════════════╪════════════╡
+│ BR_CVM_020494 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_024929 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_023574 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_020800 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_025119 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_016101 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_023574 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_024929 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_020800 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_020494 ┆ PN      ┆ 4194            ┆ 2010-01-04 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_014460 ┆ PN      ┆ 4027            ┆ 2010-01-04 ┆ 2026-03-30 ┆ inf        │
 │ BR_CVM_019739 ┆ PN      ┆ 3967            ┆ 2010-01-04 ┆ 2025-12-30 ┆ inf        │
 │ BR_CVM_027910 ┆ PN      ┆ 3838            ┆ 2010-01-04 ┆ 2025-06-27 ┆ inf        │
@@ -81,25 +81,25 @@ shape: (60, 6)
 │ BR_CVM_013986 ┆ PN      ┆ 2130            ┆ 2018-05-08 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_003190 ┆ PN      ┆ 2121            ┆ 2018-05-21 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_004669 ┆ PN      ┆ 1883            ┆ 2019-05-10 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_009989 ┆ PN      ┆ 1661            ┆ 2020-03-31 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_014826 ┆ PN      ┆ 1661            ┆ 2020-03-31 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_015458 ┆ PN      ┆ 1661            ┆ 2020-03-31 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_014826 ┆ PN      ┆ 1661            ┆ 2020-03-31 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_009989 ┆ PN      ┆ 1661            ┆ 2020-03-31 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_011215 ┆ PN      ┆ 1555            ┆ 2020-03-31 ┆ 2026-06-29 ┆ 2.302582   │
-│ BR_CVM_025470 ┆ PN      ┆ 1535            ┆ 2020-09-30 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_025160 ┆ PN      ┆ 1535            ┆ 2020-09-30 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_025291 ┆ PN      ┆ 1535            ┆ 2020-09-30 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_025160 ┆ PN      ┆ 1535            ┆ 2020-09-30 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_025470 ┆ PN      ┆ 1535            ┆ 2020-09-30 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_017671 ┆ PN      ┆ 1473            ┆ 2021-01-04 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_002429 ┆ PN      ┆ 1473            ┆ 2021-01-04 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_025445 ┆ PN      ┆ 1473            ┆ 2021-01-04 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_025399 ┆ PN      ┆ 1473            ┆ 2021-01-04 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_002429 ┆ PN      ┆ 1473            ┆ 2021-01-04 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_017671 ┆ PN      ┆ 1473            ┆ 2021-01-04 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_025780 ┆ PN      ┆ 1414            ┆ 2021-03-31 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_009342 ┆ PN      ┆ 1288            ┆ 2021-09-30 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_026034 ┆ PN      ┆ 1288            ┆ 2021-09-30 ┆ 2026-11-30 ┆ inf        │
+│ BR_CVM_009342 ┆ PN      ┆ 1288            ┆ 2021-09-30 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_024260 ┆ PN      ┆ 1288            ┆ 2021-09-30 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_024112 ┆ PN      ┆ 1120            ┆ 2021-05-03 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_004723 ┆ PN      ┆ 1103            ┆ 2022-06-30 ┆ 2026-11-30 ┆ inf        │
-│ BR_CVM_012319 ┆ PN      ┆ 1056            ┆ 2022-09-05 ┆ 2026-11-30 ┆ 0.693147   │
 │ BR_CVM_012319 ┆ ON      ┆ 1056            ┆ 2022-09-05 ┆ 2026-11-30 ┆ 0.71784    │
+│ BR_CVM_012319 ┆ PN      ┆ 1056            ┆ 2022-09-05 ┆ 2026-11-30 ┆ 0.693147   │
 │ BR_CVM_008672 ┆ PN      ┆ 990             ┆ 2018-04-26 ┆ 2024-06-28 ┆ inf        │
 │ BR_CVM_002577 ┆ PN      ┆ 976             ┆ 2023-01-02 ┆ 2026-11-30 ┆ inf        │
 │ BR_CVM_020982 ┆ PN      ┆ 788             ┆ 2023-10-02 ┆ 2026-11-30 ┆ inf        │
@@ -132,38 +132,40 @@ shape: (48, 4)
 │ ITR/DFP          ┆ confere                       ┆ escala_suspeita_ignorada      ┆ 17   │
 │ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ confere                       ┆ 13   │
 │ FRE              ┆ null                          ┆ primeira_ancora               ┆ 12   │
-│ FRE              ┆ null                          ┆ escala_suspeita_ignorada      ┆ 10   │
 │ ITR/DFP          ┆ confere                       ┆ ancora_isolada_ignorada       ┆ 10   │
+│ FRE              ┆ null                          ┆ escala_suspeita_ignorada      ┆ 10   │
 │ ITR/DFP          ┆ confere                       ┆ mudanca_de_capital_nao_datada ┆ 7    │
 │ ITR/DFP          ┆ primeira_ancora               ┆ ancora_isolada_ignorada       ┆ 6    │
 │ ITR/DFP          ┆ primeira_ancora               ┆ reinicio_apos_zero            ┆ 6    │
 │ ITR/DFP          ┆ mudanca_de_capital_nao_datada ┆ ancora_isolada_ignorada       ┆ 6    │
-│ FRE              ┆ null                          ┆ zero_isolado_ignorado         ┆ 5    │
 │ ITR/DFP          ┆ null                          ┆ primeira_ancora               ┆ 5    │
+│ FRE              ┆ null                          ┆ zero_isolado_ignorado         ┆ 5    │
 │ ITR/DFP          ┆ mudanca_de_capital_nao_datada ┆ reinicio_apos_zero            ┆ 3    │
-│ ITR/DFP_milhares ┆ confere                       ┆ mudanca_de_capital_nao_datada ┆ 3    │
-│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ ancora_isolada_ignorada       ┆ 3    │
 │ ITR/DFP          ┆ confere                       ┆ reinicio_apos_zero            ┆ 3    │
+│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ ancora_isolada_ignorada       ┆ 3    │
+│ ITR/DFP_milhares ┆ confere                       ┆ mudanca_de_capital_nao_datada ┆ 3    │
 │ FRE              ┆ primeira_ancora               ┆ confere                       ┆ 2    │
-│ ITR/DFP_milhares ┆ defasagem_de_base_ignorada    ┆ confere                       ┆ 2    │
-│ ITR/DFP_milhares ┆ null                          ┆ mudanca_de_capital_nao_datada ┆ 2    │
 │ ITR/DFP_milhares ┆ primeira_ancora               ┆ reinicio_apos_zero            ┆ 2    │
-│ ITR/DFP          ┆ mudanca_de_capital_nao_datada ┆ capital_em_reais_ignorado     ┆ 2    │
-│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ ancora_movida_para_data_ex    ┆ 2    │
+│ ITR/DFP_milhares ┆ defasagem_de_base_ignorada    ┆ confere                       ┆ 2    │
 │ FRE              ┆ primeira_ancora               ┆ reinicio_apos_zero            ┆ 2    │
-│ FRE              ┆ confere                       ┆ mudanca_de_capital_nao_datada ┆ 2    │
-│ FRE              ┆ confere                       ┆ primeira_ancora               ┆ 2    │
+│ ITR/DFP          ┆ mudanca_de_capital_nao_datada ┆ capital_em_reais_ignorado     ┆ 2    │
 │ ITR/DFP_milhares ┆ ancora_isolada_ignorada       ┆ mudanca_de_capital_nao_datada ┆ 2    │
+│ ITR/DFP_milhares ┆ null                          ┆ mudanca_de_capital_nao_datada ┆ 2    │
+│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ ancora_movida_para_data_ex    ┆ 2    │
 │ FRE              ┆ mudanca_de_capital_nao_datada ┆ confere                       ┆ 2    │
-│ ITR/DFP          ┆ escala_suspeita_ignorada      ┆ ancora_isolada_ignorada       ┆ 1    │
+│ FRE              ┆ confere                       ┆ primeira_ancora               ┆ 2    │
+│ FRE              ┆ confere                       ┆ mudanca_de_capital_nao_datada ┆ 2    │
 │ ITR/DFP          ┆ mudanca_de_capital_nao_datada ┆ escala_suspeita_ignorada      ┆ 1    │
+│ ITR/DFP          ┆ primeira_ancora               ┆ confere                       ┆ 1    │
 │ ITR/DFP_milhares ┆ confere                       ┆ ancora_isolada_ignorada       ┆ 1    │
 │ ITR/DFP          ┆ mudanca_de_capital_nao_datada ┆ ancora_movida_para_data_ex    ┆ 1    │
+│ ITR/DFP          ┆ escala_suspeita_ignorada      ┆ ancora_isolada_ignorada       ┆ 1    │
+│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ reinicio_apos_zero            ┆ 1    │
+│ ITR/DFP_milhares ┆ escala_suspeita_ignorada      ┆ ancora_isolada_ignorada       ┆ 1    │
 │ B3_atual         ┆ escala_suspeita_ignorada      ┆ confere                       ┆ 1    │
 │ ITR/DFP          ┆ defasagem_de_base_ignorada    ┆ confere                       ┆ 1    │
-│ ITR/DFP_milhares ┆ escala_suspeita_ignorada      ┆ ancora_isolada_ignorada       ┆ 1    │
-│ FRE              ┆ null                          ┆ reinicio_apos_zero            ┆ 1    │
-│ ITR/DFP          ┆ primeira_ancora               ┆ confere                       ┆ 1    │
-│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ reinicio_apos_zero            ┆ 1    │
 │ ITR/DFP          ┆ null                          ┆ mudanca_de_capital_nao_datada ┆ 1    │
+│ FRE              ┆ null                          ┆ reinicio_apos_zero            ┆ 1    │
 └──────────────────┴───────────────────────────────┴───────────────────────────────┴──────┘
+v2_24 B3_atual: séries (cia x espécie) dentro de 1%: 326 de 351 | companhias com todas dentro de 1%: 249 de 272
+v2_25 B3_atual: séries (cia x espécie) dentro de 1%: 343 de 351 | companhias com todas dentro de 1%: 264 de 272

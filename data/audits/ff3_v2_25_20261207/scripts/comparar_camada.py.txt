@@ -18,7 +18,7 @@ for n in ("acoes_diarias", "conferencia_ancoras"):
 ca, cb = pl.read_parquet(a / "conferencia_ancoras.parquet"), pl.read_parquet(b / "conferencia_ancoras.parquet")
 t = ca.group_by("fonte", "tratamento").len().rename({"len": "v2_24"}).join(cb.group_by("fonte", "tratamento").len().rename({"len": "v2_25"}),
                                                                           on=["fonte", "tratamento"], how="full", coalesce=True) \
-    .fill_null(0).with_columns((pl.col("v2_25") - pl.col("v2_24")).alias("dif")).sort("fonte", "tratamento")
+    .fill_null(0).with_columns((pl.col("v2_25").cast(pl.Int64) - pl.col("v2_24").cast(pl.Int64)).alias("dif")).sort("fonte", "tratamento")
 print(t)
 t.write_csv(out / "tratamentos_v2_24_v2_25.csv")
 # 2) diário: séries que mudaram
@@ -41,3 +41,10 @@ m = m.filter(pl.col("t24").ne_missing(pl.col("t25")))
 m.sort(kk).write_csv(out / "ancoras_tratamento_diferente.csv")
 print("âncoras com tratamento diferente:", m.height)
 print(m.group_by("fonte", "t24", "t25").len().sort("len", descending=True))
+# 4) concordância com a B3 atual (âncora B3_atual dentro de 1% da série projetada)
+import math  # noqa: E402
+for nome, c in (("v2_24", ca), ("v2_25", cb)):
+    b3 = c.filter(pl.col("fonte") == "B3_atual")
+    ok = (pl.col("dif_log").abs() <= math.log(1.01))
+    print(nome, "B3_atual: séries (cia x espécie) dentro de 1%:", b3.filter(ok).height, "de", b3.height,
+          "| companhias com todas dentro de 1%:", int(b3.group_by("company_id").agg(ok.all().alias("a"))["a"].sum()), "de", b3["company_id"].n_unique())

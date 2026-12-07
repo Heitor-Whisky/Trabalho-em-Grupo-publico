@@ -60,7 +60,7 @@ Todos os testes rodaram fora da versão, com os insumos gravados pela 2.24.
 A rodada isolada da 2.24 reproduz a camada oficial da 2.24 em `acoes_diarias` e em `conferencia_ancoras`. A diferença medida vem só do código.
 
 - **Séries alteradas:** 146 de 642 séries mudam, em 139 mil de 2,69 milhões de dias.
-- **Concordância com a B3:** sobe de 387 para 401 companhias dentro de 1% (veja `B3_atual confere` em `tratamentos_v2_24_v2_25.csv`).
+- **Concordância com a B3 atual:** as séries (companhia × espécie) com a âncora `B3_atual` a até 1% da série projetada sobem de 326 para 343, de 351. As companhias com todas as séries dentro de 1% sobem de 249 para 264, de 272. Os números estão no fim de `resumo.txt`.
 - **Casos medidos** (detalhe em `casos_medidos.txt`):
   - A PN de Contax, Manguinhos e Azul vai a zero.
   - AZTE (027626): o ITR de 30/06/2026 vai para a data ex de 09/07/2026, e a B3 passa a confirmar.
@@ -68,8 +68,15 @@ A rodada isolada da 2.24 reproduz a camada oficial da 2.24 em `acoes_diarias` e 
   - PDG e Gafisa: os aumentos do FRE entram na data de entrega do FRE.
 - **Efeito fora dos casos medidos:**
   - A maior parte das 146 séries é PN de companhias que só têm ON. Na 2.24, uma quantidade PN de um único documento era levada para trás por toda a história (por exemplo 025119, um ITR com PN de 5,78 milhões). Na 2.25 essas séries ficam em zero, pela mesma regra dos zeros.
-  - O número de âncoras FRE `confere` sobe porque os FRE deixaram de ser filtrados.
-  - 30 linhas ainda vão e voltam abaixo de 1% (`fre_vaivem.csv`): são mudanças pequenas.
+  - As âncoras FRE `confere` sobem 3.110 porque os FRE deixaram de ser filtrados. Pelo mesmo motivo sobem `ancora_isolada_ignorada` (+43) e `mudanca_de_capital_nao_datada` (+97) no FRE.
+  - As âncoras ITR/DFP `confere` sobem 947. São todas PN de quantidade zero, em 48 séries, que agora ficam na camada e confirmam a série zerada.
+  - Há 28 âncoras ITR que passam a `ancora_isolada_ignorada`, em 20 séries. Há duas causas:
+    - um FRE agora visível as contradiz, por exemplo TecBlu 011215 PN com ITR de 1.025.897 contra 102.590 do FRE (10 vezes);
+    - são valores positivos entre zeros, por exemplo 016101 PN com 33 ações.
+  - **Regra (c) fora da medição:** além da AZTE, duas âncoras foram levadas à data ex, e nas duas um evento da B3 explica a mudança:
+    - 004081 PN, ITR de 30/06/2020 levado a 02/07/2020 (bonificação, razão 2,83). O FRE de 06/07/2020 confere;
+    - 021180 ON, ITR de 31/12/2022 levado a 27/01/2023 (grupamento 50:1). O ITR de 31/03/2023 passa de `defasagem_de_base_ignorada` a `confere`.
+  - 31 linhas ainda vão e voltam abaixo de 1% (`fre_vaivem.csv`): são mudanças pequenas.
 
 ### e02 (`testes_e02/`)
 
@@ -107,6 +114,12 @@ As versões v3–v5 do FRE no RAD trazem 4,94e8, um valor errado, e na triagem e
 2. Proposta: medir a alternância de valores no conjunto completo do RAD quando a coleta terminar, antes da rodada completa.
 3. Confirmar o portão de confirmação do FRE na camada, descrito em (b).
 4. Confirmar a regra (a) em duas passadas, com o FRE de comparação não descartado e entregue até a entrega do ITR.
+
+## Conferências deste pacote
+
+- O sha256 dos cinco arquivos alterados na pasta da versão é igual ao de `arvore_py_sha256_v2_25.csv`.
+- A cadeia do e02 rodou de novo com o código atual e os mesmos insumos. Saíram iguais `emit`, `impossiveis`, `versoes_rad` e o conteúdo de `pre` (só a ordem das linhas difere). Os resultados de `testes_e02/` são do código do diff.
+- Na primeira versão deste pacote (358eeb8d), a coluna `dif` de `tratamentos_v2_24_v2_25.csv` vinha com 4294967295 no lugar dos negativos, um estouro de inteiro sem sinal. Ela foi corrigida.
 
 ## Vestígios dos testes deixados na pasta da versão
 
