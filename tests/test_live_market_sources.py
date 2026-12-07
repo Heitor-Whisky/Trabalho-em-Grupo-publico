@@ -130,3 +130,84 @@ def test_promote_tries_again_while_the_folder_is_held(tmp_path, monkeypatch):
     calls.clear()
     with pytest.raises(PermissionError):
         ms._promote(partial, tmp_path / "b", attempts=2, sleep=lambda s: None)
+
+
+def test_codes_after_series_map_by_fca_cnpj_and_list_the_rest_with_a_cause():
+    traded = pl.DataFrame({"code": ["DUPL", "FASA", "FICT", "MULT", "NOCV", "ZZZZ"],
+                           "tickers": [["DUPL3"], ["FASA3"], ["FICT3"], ["MULT3"], ["NOCV3"], ["ZZZZ34"]],
+                           "primeiro_pregao": ["2026-10-02"] * 6, "ultimo_pregao": ["2026-11-25"] * 6})
+    declared = pl.DataFrame({"code": ["DUPL", "DUPL", "FASA", "FICT", "MULT", "NOCV"],
+                             "cnpj_digitos": ["111", "222", "359", "359", "333", "444"]})
+    companies = pl.DataFrame({"cnpj_digitos": ["111", "222", "359", "333", "333"],
+                              "company_id": ["BR_CVM_000001", "BR_CVM_000002", "BR_CVM_015423", "BR_CVM_000010", "BR_CVM_000011"],
+                              "situacao": ["ATIVO", "ATIVO", "ATIVO", "CANCELADA", "ATIVO"]})
+    company_of, added, left_out = ms.codes_after_series(traded, declared, companies)
+    assert company_of == {"FASA": "BR_CVM_015423", "FICT": "BR_CVM_015423", "MULT": "BR_CVM_000011"}
+    assert [(a["code"], a["cnpj"], a["motivo"] == ms.ADDED_REASON) for a in added] == [("FASA", "359", True), ("FICT", "359", True), ("MULT", "333", True)]
+    assert [(r["code"], r["causa"]) for r in left_out] == [("DUPL", "codigo_declarado_por_mais_de_um_cnpj_no_fca"), ("NOCV", "cnpj_sem_codigo_cvm_no_cadastro"),
+                                                           ("ZZZZ", "codigo_sem_cnpj_no_fca")]
+
+
+def events_setup(tmp_path, with_fca=True):
+    """A formation whose reference series ends on 01/10/2026: ATOM (015423, which trades as FICT and then FASA after it) and ABCD; a COTAHIST vintage;
+    a CVM vintage with the FCA and the registry."""
+    import zipfile
+
+    research = tmp_path / "data/research"
+    series_path = research / "serie/series_b3.parquet"
+    series_path.parent.mkdir(parents=True)
+    pl.DataFrame({"company_id": ["BR_CVM_015423", "BR_CVM_015423", "BR_CVM_000100"], "date": [date(2024, 12, 18), date(2026, 10, 1), date(2026, 10, 1)],
+                  "source_ticker": ["ATOM3", "ATOM3", "ABCD3"], "provider_symbol": ["ATOM3.B3", "ATOM3.B3", "ABCD3.B3"]}).write_parquet(series_path)
+    config = tmp_path / "cfg/formacao.json"
+    config.parent.mkdir()
+    config.write_text(json.dumps({"inputs": {"signal_reference_series": ["../data/research/serie/series_b3.parquet"]}}))
+    vintage = research / "cotahist_b3_20261207"
+    (vintage / "vista").mkdir(parents=True)
+    (vintage / "manifest.json").write_text(json.dumps({"ano": 2026, "vista": {"arquivo": "vista/COTAHIST_VISTA_2026.parquet"}}))
+    rows = [("ATOM3", "2026-10-01", "02", "ATOMPAR"), ("ABCD3", "2026-10-01", "02", "ABCD"), ("ABCD3", "2026-11-20", "02", "ABCD"),
+            ("FICT3", "2026-10-05", "02", "FICTOR"), ("FASA3", "2026-11-24", "02", "FICTOR ALIM"), ("ZZZZ34", "2026-11-24", "02", "ZZZZ DRN"),
+            ("OPCX3", "2026-11-24", "96", "FRAC")]  # BDI 96 is outside BDI v1
+    pl.DataFrame({"ticker": [r[0] for r in rows], "date": [r[1] for r in rows], "market_type_code": ["010"] * len(rows), "bdi_code": [r[2] for r in rows],
+                  "source_line": list(range(len(rows))), "short_name": [r[3] for r in rows]}).write_parquet(vintage / "vista/COTAHIST_VISTA_2026.parquet")
+    cvm = tmp_path / "data/raw/safras/20261207"
+    (cvm / "cad").mkdir(parents=True)
+    (cvm / "manifest.json").write_text("{}")
+    (cvm / "cad/cad_cia_aberta.csv").write_bytes("CNPJ_CIA;DENOM_SOCIAL;CD_CVM;DT_INI_SIT;SIT\n00.359.742/0001-08;FICTOR ALIMENTOS S.A.;15423;1996-02-28;ATIVO\n".encode("latin1"))
+    if with_fca:
+        (cvm / "fca").mkdir()
+        body = "CNPJ_Companhia;Valor_Mobiliario;Codigo_Negociacao\n00.359.742/0001-08;Ações Ordinárias;FASA3\n00.359.742/0001-08;Ações Ordinárias;FICT3\n"
+        with zipfile.ZipFile(cvm / "fca/fca_cia_aberta_2026.zip", "w") as z:
+            z.writestr("fca_cia_aberta_valor_mobiliario_2026.csv", body.encode("latin1"))
+    return config.relative_to(tmp_path), series_path
+
+
+def test_renew_events_queries_the_codes_traded_after_the_series(tmp_path, monkeypatch):
+    from marketdata.sources.b3 import listed_companies
+
+    config, series_path = events_setup(tmp_path)
+    seen = {}
+
+    def collect(folder, company_of, names, last, **kwargs):
+        seen.update(company_of=company_of, names=names, last=last)
+        return {"cash_events": 0}
+
+    monkeypatch.setattr(listed_companies, "collect_to_folder", collect)
+    out = ms.renew_events(tmp_path, date(2026, 12, 7), config=config)
+    old, _ = ms.issuer_codes([pl.read_parquet(series_path)])
+    assert old == {"ATOM": "BR_CVM_015423", "ABCD": "BR_CVM_000100"}
+    assert seen["company_of"] == old | {"FASA": "BR_CVM_015423", "FICT": "BR_CVM_015423"}
+    assert seen["last"]["FASA"] == "FICTOR ALIM" and seen["last"]["ATOM"] == "ATOMPAR" and "OPCX" not in seen["company_of"]
+    assert out["codigos_acrescentados"] == ["FASA", "FICT"] and out["codigos_sem_companhia"] == ["ZZZZ"] and out["codigos_das_series"] == 2
+    pedido = json.loads((tmp_path / "data/research/eventos_b3_20261207/pedido.json").read_text(encoding="utf8"))
+    assert pedido["origem_do_codigo"] == {"ABCD": "series", "ATOM": "series", "FASA": "negociado_depois_das_series", "FICT": "negociado_depois_das_series"}
+    after = pedido["depois_das_series"]
+    assert after["fim_das_series"] == "2026-10-01" and after["fca"] == ["data/raw/safras/20261207/fca/fca_cia_aberta_2026.zip"]
+    assert [(a["code"], a["companhia"], a["tickers"]) for a in after["acrescentados"]] == [("FASA", "BR_CVM_015423", ["FASA3"]), ("FICT", "BR_CVM_015423", ["FICT3"])]
+    assert [(r["code"], r["causa"]) for r in after["sem_companhia"]] == [("ZZZZ", "codigo_sem_cnpj_no_fca")]
+
+
+def test_renew_events_stops_without_an_fca(tmp_path):
+    config, _ = events_setup(tmp_path, with_fca=False)
+    with pytest.raises(FileNotFoundError, match="FCA"):
+        ms.renew_events(tmp_path, date(2026, 12, 7), config=config)
+    assert not (tmp_path / "data/research/eventos_b3_20261207.parcial").exists()

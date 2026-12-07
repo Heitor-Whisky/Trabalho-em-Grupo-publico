@@ -4,10 +4,10 @@
     python -m marketdata fontes yahoo [--fim AAAA-MM-DD]
 
 b3: the COTAHIST of the year (data/research/cotahist_b3_<date>: the ZIP, its spot-market parquet in the format of
-cotahist_vista_v11_20261004 and a manifest) and the B3 events of every issuer code of the reference series of the formation
-(data/research/eventos_b3_<date>: the responses as they came, by marketdata.sources.b3.listed_companies, with the issuer rule of every
-collection since v8). The trading names come from the spot market under BDI v1, the old years from cotahist_vista_v11_20261004 and this
-year from the new file.
+cotahist_vista_v11_20261004 and a manifest) and the B3 events of every issuer code of the reference series of the formation, plus every
+code traded in the spot market after the series end that the FCA maps to one company (data/research/eventos_b3_<date>: the responses as
+they came, by marketdata.sources.b3.listed_companies, with the issuer rule of every collection since v8). The trading names come from the
+spot market under BDI v1, the old years from cotahist_vista_v11_20261004 and this year from the new file.
 yahoo: the daily chart of every symbol the formation's Yahoo collection observed, with the same start and the same ISIN binding as that
 collection (data/research/precos_yahoo_<date>: workspace/, precos.parquet, fontes.csv and cobertura.csv in the columns of
 precos_yahoo_v12_20261017). The end is the last session of the newest COTAHIST vintage, never today: a bar of an open session would
@@ -16,9 +16,11 @@ enter the vintage.
 A vintage never overwrites another: an existing folder is refused. Each is written to <name>.parcial and renamed when complete; an
 interrupted collection resumes from the partial folder, because saved responses and captures are reused.
 """
+import io
 import json
 import os
 import shutil
+import zipfile
 from datetime import date
 from pathlib import Path
 from typing import Optional
@@ -32,6 +34,8 @@ from marketdata.utils.files import compute_file_sha256
 RESEARCH = Path("data/research")
 FORMATION = Path("data/audits/formacao_v17_20261030/formacao_v17.json")
 OLD_VISTA = RESEARCH / "cotahist_vista_v11_20261004" / "anos"
+CVM_VINTAGES = Path("data/raw/safras")
+ADDED_REASON = "negociado no à vista (mercado 010, BDI v1) depois do fim das séries de referência; companhia pelo FCA (código de negociação por CNPJ) e cadastro da CVM"
 
 
 def formation_inputs(root: Path, config: Path = FORMATION) -> dict:
@@ -69,6 +73,96 @@ def trading_names(vista: list, codes) -> tuple:
     by_code = quotes.group_by("code", maintain_order=True).agg(pl.col("short_name").last().alias("last"), pl.col("short_name").unique().alias("all"))
     return ({c: {normalized(n) for n in names} for c, names in by_code.select("code", "all").iter_rows()},
             dict(by_code.select("code", "last").iter_rows()))
+
+
+def series_end(series: list) -> str:
+    """Last bar of the reference series, as the vista files write a date (AAAA-MM-DD)."""
+    return str(max(s["date"].max() for s in series))
+
+
+def traded_after(vista: list, end: str, known) -> pl.DataFrame:
+    """Four-letter codes traded in the spot market under BDI v1 (the filter of trading_names) after ``end`` and not in ``known``: the tickers,
+    the first and the last session of each."""
+    return (pl.scan_parquet([str(p) for p in vista])
+            .filter((pl.col("market_type_code") == "010") & pl.col("bdi_code").is_in(market.BDI_V1) & (pl.col("date") > end)
+                    & ~pl.col("ticker").str.slice(0, 4).is_in(sorted(known)))
+            .group_by(pl.col("ticker").str.slice(0, 4).alias("code"))
+            .agg(pl.col("ticker").unique().sort().alias("tickers"), pl.col("date").min().alias("primeiro_pregao"), pl.col("date").max().alias("ultimo_pregao"))
+            .collect().sort("code"))
+
+
+def fca_codes(archives: list) -> pl.DataFrame:
+    """Four-letter codes each CNPJ declares in its FCA (valor_mobiliario of every document of ``archives``): ON, PN and Units, the B suffix of the
+    organized over-the-counter market included, because the B3 query is by code."""
+    from marketdata.live.companies import SHARES
+
+    frames = []
+    for path in archives:
+        year = Path(path).stem.rsplit("_", 1)[-1]
+        with zipfile.ZipFile(path) as archive:
+            body = archive.read(f"fca_cia_aberta_valor_mobiliario_{year}.csv")
+        frames.append(pl.read_csv(io.BytesIO(body), separator=";", encoding="latin1", infer_schema_length=0)
+                      .select("CNPJ_Companhia", "Valor_Mobiliario", "Codigo_Negociacao"))
+    if not frames:
+        return pl.DataFrame(schema={"code": pl.String, "cnpj_digitos": pl.String})
+    rows = pl.concat(frames).filter(pl.col("Valor_Mobiliario").is_in(SHARES) & pl.col("Codigo_Negociacao").is_not_null())
+    return (rows.select(pl.col("Codigo_Negociacao").str.strip_chars().str.to_uppercase().str.slice(0, 4).alias("code"),
+                        pl.col("CNPJ_Companhia").str.replace_all(r"\D", "").alias("cnpj_digitos"))
+            .filter(pl.col("code").str.contains(r"^[A-Z0-9]{4}$")).unique().sort("code", "cnpj_digitos"))
+
+
+def registry_companies(registry: pl.DataFrame) -> pl.DataFrame:
+    """CNPJ (digits) -> company_id of the CVM registry (marketdata.live.companies.registry: one row per CVM code, its latest situation)."""
+    return registry.select(pl.col("CNPJ_CIA").str.replace_all(r"\D", "").alias("cnpj_digitos"),
+                           ("BR_CVM_" + pl.col("cd_cvm")).alias("company_id"), pl.col("SIT").alias("situacao")).unique().sort("cnpj_digitos", "company_id")
+
+
+def codes_after_series(traded: pl.DataFrame, declared: pl.DataFrame, companies: pl.DataFrame) -> tuple:
+    """Company of each code of ``traded`` (traded_after), by one rule for every company: the CNPJ that declares the code in the FCA (fca_codes), and
+    the CVM code of that CNPJ in the registry (registry_companies), the active one when the CNPJ has more than one. Returns ({code: company_id} of
+    the codes mapped to exactly one company, [the added codes with their evidence], [the codes left out, with the cause]); a code is never guessed."""
+    company_of, added, left_out = {}, [], []
+    for row in traded.iter_rows(named=True):
+        base = {"code": row["code"], "tickers": list(row["tickers"]), "primeiro_pregao": row["primeiro_pregao"], "ultimo_pregao": row["ultimo_pregao"]}
+        cnpjs = declared.filter(pl.col("code") == row["code"])["cnpj_digitos"].unique().sort().to_list()
+        if not cnpjs:
+            left_out.append(base | {"cnpjs": [], "companhias": [], "causa": "codigo_sem_cnpj_no_fca"})
+            continue
+        if len(cnpjs) > 1:
+            left_out.append(base | {"cnpjs": cnpjs, "companhias": [], "causa": "codigo_declarado_por_mais_de_um_cnpj_no_fca"})
+            continue
+        found = companies.filter(pl.col("cnpj_digitos") == cnpjs[0])
+        every = found["company_id"].unique().sort().to_list()
+        ids = every if len(every) <= 1 else found.filter(pl.col("situacao") == "ATIVO")["company_id"].unique().sort().to_list()
+        if len(ids) != 1:
+            cause = "cnpj_sem_codigo_cvm_no_cadastro" if not every else "cnpj_com_mais_de_um_codigo_cvm_sem_um_unico_ativo"
+            left_out.append(base | {"cnpjs": cnpjs, "companhias": every, "causa": cause})
+            continue
+        company_of[row["code"]] = ids[0]
+        added.append(base | {"cnpj": cnpjs[0], "companhia": ids[0], "motivo": ADDED_REASON})
+    return company_of, added, left_out
+
+
+def latest_cvm_vintage(root: Path) -> Optional[Path]:
+    """The newest CVM vintage (data/raw/safras/<AAAAMMDD> with a manifest), or None."""
+    found = sorted(p for p in (Path(root) / CVM_VINTAGES).glob("[0-9]" * 8) if p.is_dir() and (p / "manifest.json").exists())
+    return found[-1] if found else None
+
+
+def cvm_mapping_sources(root: Path, safra: Optional[Path] = None) -> tuple:
+    """(FCA archives, registry path) of the CVM vintage ``safra`` (default: the newest), or the stored ones (marketdata.live.companies) when it has none.
+    Without an FCA or a registry the codes after the series cannot be mapped, and the collection stops instead of leaving them out unseen."""
+    from marketdata.live import companies
+
+    root = Path(root)
+    folder = Path(safra) if safra else latest_cvm_vintage(root)
+    if folder is not None and not folder.is_absolute():
+        folder = root / folder
+    archives = companies.fca_archives(root, folder) if folder is not None else []
+    registry = folder / companies.REGISTRY_IN_VINTAGE if folder is not None and (folder / companies.REGISTRY_IN_VINTAGE).exists() else root / companies.REGISTRY_FALLBACK
+    if not archives or not registry.exists():
+        raise FileNotFoundError(f"sem FCA ou cadastro da CVM para mapear os códigos negociados depois das séries (safra: {folder}; cadastro: {registry})")
+    return archives, registry
 
 
 def _partial(target: Path, resume: bool) -> Path:
@@ -143,23 +237,36 @@ def vintage_vista(root: Path, vintage: Optional[Path] = None) -> list:
     return old + [vintage / manifest["vista"]["arquivo"]]
 
 
-def renew_events(root: Optional[Path] = None, today: Optional[date] = None, config: Path = FORMATION, **client_args) -> dict:
-    """The B3 events of every issuer code of the formation's reference series, in data/research/eventos_b3_<today>."""
+def renew_events(root: Optional[Path] = None, today: Optional[date] = None, config: Path = FORMATION, safra: Optional[Path] = None, **client_args) -> dict:
+    """The B3 events of every issuer code of the formation's reference series and of every code traded in the spot market after the series end
+    that the FCA maps to exactly one company (codes_after_series; the CVM vintage ``safra``, default the newest), in data/research/eventos_b3_<today>.
+    The series codes keep the company issuer_codes gives them. pedido.json records which codes came from the series, which were added and why,
+    and the codes traded after the series that were left out, each with its cause."""
+    from marketdata.live.companies import registry as read_registry
     from marketdata.sources.b3.listed_companies import collect_to_folder
 
     root, today = Path(root or project_root()), today or date.today()
     target = root / RESEARCH / f"eventos_b3_{today:%Y%m%d}"
-    partial = _partial(target, resume=True)
     series = [pl.read_parquet(p, columns=["company_id", "date", "source_ticker", "provider_symbol"])
               for p in formation_inputs(root, config)["signal_reference_series"]]
     company_of, shared = issuer_codes(series)
     vista = vintage_vista(root)
-    names, last = trading_names(vista, company_of)
-    _write_json(partial / "pedido.json", {"configuracao": Path(config).as_posix(), "codigos": len(company_of), "codigos_compartilhados": shared,
-                                          "nomes_de_pregao": [p.relative_to(root).as_posix() for p in vista], "companhia_do_codigo": company_of})
-    manifest = collect_to_folder(partial, company_of, names, last, **client_args)
+    end = series_end(series)
+    archives, registry_path = cvm_mapping_sources(root, safra)
+    later, added, left_out = codes_after_series(traded_after(vista, end, company_of), fca_codes(archives), registry_companies(read_registry(registry_path)))
+    queried = company_of | later
+    partial = _partial(target, resume=True)
+    names, last = trading_names(vista, queried)
+    rel = lambda p: Path(p).relative_to(root).as_posix() if Path(p).is_relative_to(root) else Path(p).as_posix()
+    _write_json(partial / "pedido.json", {"configuracao": Path(config).as_posix(), "codigos": len(queried), "codigos_das_series": len(company_of),
+                                          "codigos_compartilhados": shared, "nomes_de_pregao": [p.relative_to(root).as_posix() for p in vista],
+                                          "companhia_do_codigo": queried, "origem_do_codigo": {c: "series" if c in company_of else "negociado_depois_das_series" for c in sorted(queried)},
+                                          "depois_das_series": {"fim_das_series": end, "regra": ADDED_REASON, "fca": [rel(a) for a in archives], "cadastro": rel(registry_path),
+                                                                "acrescentados": added, "sem_companhia": left_out}})
+    manifest = collect_to_folder(partial, queried, names, last, **client_args)
     _promote(partial, target)
-    return {"safra": str(target), "codigos": len(company_of), "codigos_compartilhados": [s["code"] for s in shared],
+    return {"safra": str(target), "codigos": len(queried), "codigos_das_series": len(company_of), "codigos_compartilhados": [s["code"] for s in shared],
+            "codigos_acrescentados": sorted(later), "codigos_sem_companhia": [r["code"] for r in left_out],
             **{k: manifest.get(k) for k in ("requests_this_run", "cash_events", "stock_events", "issuers_by_status")}}
 
 
