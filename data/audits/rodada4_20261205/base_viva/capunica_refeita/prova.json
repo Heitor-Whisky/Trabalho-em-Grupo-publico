@@ -1,0 +1,249 @@
+{
+ "tudo_ok": true,
+ "pasta": "C:/motor_execucoes/vivo_capunica_refeita/formacao",
+ "origem": "C:/motor_execucoes/rodada3_formacao",
+ "configuracao": {
+  "A": {
+   "origem": "C:/motor_execucoes/rodada3_formacao/A/formacao.json",
+   "origem_sha256": "4659cae924be85d091e5368d4cf149fe4c17112698c2a7f51cb5d6c216e1a4d1",
+   "configuracao": "C:/motor_execucoes/vivo_capunica_refeita/formacao/A/formacao.json",
+   "insumos_conferidos": 19,
+   "capitalizacao": {
+    "antes": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\ff3_capitalizacao_auditoria_20261128\\capitalizacao_documental_contemporanea.parquet",
+    "depois": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\ff3_capitalizacao_unica_20261203\\capitalizacao_documental_contemporanea.parquet",
+    "depois_sha256": "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714",
+    "mesmo_caminho_que_a_capunica": true
+   },
+   "configuracao_sha256": "90120bbe3c994b511e97a232336834611048cf3c4efefde3e62a11079e34bc51"
+  },
+  "B": {
+   "origem": "C:/motor_execucoes/rodada3_formacao/B/formacao.json",
+   "origem_sha256": "e436103ff4feba7813dedb4cdd1b3da51ab9b2525422e76a6e294b9d4e69e470",
+   "configuracao": "C:/motor_execucoes/vivo_capunica_refeita/formacao/B/formacao.json",
+   "insumos_conferidos": 19,
+   "capitalizacao": {
+    "antes": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\ff3_capitalizacao_auditoria_20261128\\capitalizacao_documental_contemporanea.parquet",
+    "depois": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\ff3_capitalizacao_unica_20261203\\capitalizacao_documental_contemporanea.parquet",
+    "depois_sha256": "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714",
+    "mesmo_caminho_que_a_capunica": true
+   },
+   "configuracao_sha256": "3b894eed8cc814260987ffb668c32739c6f48f990e80244ad2887ebea27691ef"
+  }
+ },
+ "execucao": {
+  "A": {
+   "executada": true,
+   "log": "data/audits/rodada4_20261205/base_viva/capunica_refeita/formacao_A.log"
+  },
+  "B": {
+   "executada": true,
+   "log": "data/audits/rodada4_20261205/base_viva/capunica_refeita/formacao_B.log"
+  }
+ },
+ "A": {
+  "arquivos": {
+   "so_na_rodada3": [],
+   "so_na_refeita": [],
+   "iguais": [
+    "calendario.parquet",
+    "candidatos_liquidez.parquet",
+    "correcoes_retorno.csv",
+    "demonstracoes_anteriores.parquet",
+    "instrumentos_sem_yahoo.csv",
+    "por_data.csv",
+    "retornos_formacao.parquet",
+    "selecao_instrumentos.csv"
+   ],
+   "diferentes": [
+    "manifest.json",
+    "painel_formacao.parquet"
+   ],
+   "iguais_na_capunica": 8,
+   "ok": true
+  },
+  "painel": {
+   "sha256": "af8c80ba447fb2c3edc5b4cf56274d102e25c6e826338e49055e48e9ae1b3816",
+   "gravado_pela_capunica": "af8c80ba447fb2c3edc5b4cf56274d102e25c6e826338e49055e48e9ae1b3816",
+   "ok": true
+  },
+  "celulas": {
+   "colunas_iguais": true,
+   "linhas": [
+    18936,
+    18936
+   ],
+   "linhas_so_na_antiga": 0,
+   "linhas_so_na_nova": 0,
+   "celulas": 230,
+   "celulas_gravadas": 230,
+   "colunas": [
+    "market_value"
+   ],
+   "por_classe_gravada": {
+    "capitalizacao_unica:A:erro_provado": 124,
+    "capitalizacao_unica:B:recuo_fre": 104,
+    "capitalizacao_unica:C:NA:escala_contradiz_capital": 2
+   },
+   "so_na_refeita": [],
+   "so_na_gravada": [],
+   "valor_diferente": [],
+   "ok": true,
+   "igual_a_comparacao_da_capunica": true
+  },
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.market_capitalization",
+    "config.output",
+    "market_signals.filled.market_value"
+   ],
+   "codigo_mudado": [
+    "code",
+    "code_identity.marketdata/services/formation_panel.py"
+   ],
+   "codigo_fora_do_admitido": [],
+   "esperados": [
+    "config.inputs.market_capitalization",
+    "config.output",
+    "market_signals.filled.market_value"
+   ],
+   "market_value_preenchido": [
+    17225,
+    17225
+   ],
+   "insumos_ok": true,
+   "ok": true,
+   "configuracao_lida_e_a_gravada": true
+  },
+  "ok": true
+ },
+ "B": {
+  "arquivos": {
+   "so_na_rodada3": [],
+   "so_na_refeita": [],
+   "iguais": [
+    "calendario.parquet",
+    "candidatos_liquidez.parquet",
+    "correcoes_retorno.csv",
+    "demonstracoes_anteriores.parquet",
+    "instrumentos_sem_yahoo.csv",
+    "por_data.csv",
+    "retornos_formacao.parquet",
+    "selecao_instrumentos.csv"
+   ],
+   "diferentes": [
+    "manifest.json",
+    "painel_formacao.parquet"
+   ],
+   "iguais_na_capunica": 8,
+   "ok": true
+  },
+  "painel": {
+   "sha256": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4",
+   "gravado_pela_capunica": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4",
+   "ok": true
+  },
+  "celulas": {
+   "colunas_iguais": true,
+   "linhas": [
+    18936,
+    18936
+   ],
+   "linhas_so_na_antiga": 0,
+   "linhas_so_na_nova": 0,
+   "celulas": 230,
+   "celulas_gravadas": 230,
+   "colunas": [
+    "market_value"
+   ],
+   "por_classe_gravada": {
+    "capitalizacao_unica:A:erro_provado": 124,
+    "capitalizacao_unica:B:recuo_fre": 104,
+    "capitalizacao_unica:C:NA:escala_contradiz_capital": 2
+   },
+   "so_na_refeita": [],
+   "so_na_gravada": [],
+   "valor_diferente": [],
+   "ok": true,
+   "igual_a_comparacao_da_capunica": true
+  },
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.market_capitalization",
+    "config.output",
+    "market_signals.filled.market_value"
+   ],
+   "codigo_mudado": [
+    "code",
+    "code_identity.marketdata/services/formation_panel.py"
+   ],
+   "codigo_fora_do_admitido": [],
+   "esperados": [
+    "config.inputs.market_capitalization",
+    "config.output",
+    "market_signals.filled.market_value"
+   ],
+   "market_value_preenchido": [
+    17225,
+    17225
+   ],
+   "insumos_ok": true,
+   "ok": true,
+   "configuracao_lida_e_a_gravada": true
+  },
+  "lidos_pela_base": {
+   "panel": {
+    "sha256": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4",
+    "gravado": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4",
+    "ok": true
+   },
+   "returns": {
+    "sha256": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf",
+    "gravado": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf",
+    "ok": true
+   },
+   "fallback_panel": {
+    "sha256": "b2f17456a985e077bf3e7cf2323b017a6e5f2eac81041da4eef565fc22ff0376",
+    "gravado": "b2f17456a985e077bf3e7cf2323b017a6e5f2eac81041da4eef565fc22ff0376",
+    "ok": true
+   }
+  },
+  "painel_rodada3": {
+   "sha256": "e6c25bf2f24f1c2edca3ec67ddf7947907dd252041a3ae89ff72f43e23a56d18",
+   "gravado": "e6c25bf2f24f1c2edca3ec67ddf7947907dd252041a3ae89ff72f43e23a56d18",
+   "ok": true
+  },
+  "ok": true
+ },
+ "sha256": {
+  "A/formacao.json": "90120bbe3c994b511e97a232336834611048cf3c4efefde3e62a11079e34bc51",
+  "A/resultado/calendario.parquet": "8d3bb79540f6e0264b080cd6be306f608ed325b2275460d595801fde47637c36",
+  "A/resultado/candidatos_liquidez.parquet": "1f52971e616f9498434137d40d1db5ec7c08f7ead844614ee78cfc4c8ed120c0",
+  "A/resultado/correcoes_retorno.csv": "4352be1a6318be84b2b817f84d129586dfda2666493f5752b3d8797030c2c513",
+  "A/resultado/demonstracoes_anteriores.parquet": "b2f17456a985e077bf3e7cf2323b017a6e5f2eac81041da4eef565fc22ff0376",
+  "A/resultado/instrumentos_sem_yahoo.csv": "abfb82dc78463676dd47644b0a369bbb1e94e9b49480031cf86b334384119dfe",
+  "A/resultado/manifest.json": "402b7ba7a453b6b329c643e70b6dd97e5237e8758cb91f63d57a717f043ea555",
+  "A/resultado/painel_formacao.parquet": "af8c80ba447fb2c3edc5b4cf56274d102e25c6e826338e49055e48e9ae1b3816",
+  "A/resultado/por_data.csv": "11faff8105efee16710db22b3b333dd3668f8da0de48c9bf95f0c4bfed15d49c",
+  "A/resultado/retornos_formacao.parquet": "8ffab1e8b8d1bfe7f52684989b33c73b1bece8647f7e7636d94a8fe1824c9c77",
+  "A/resultado/selecao_instrumentos.csv": "287eafe661359445891fa5cf26d116d5a27b5a4f61a994621e750b3f461b8caa",
+  "B/formacao.json": "3b894eed8cc814260987ffb668c32739c6f48f990e80244ad2887ebea27691ef",
+  "B/resultado/calendario.parquet": "67d8b3763e94e869f8efd5f6b3c8ae513409f7fe87091f91ca364ae0dc993f90",
+  "B/resultado/candidatos_liquidez.parquet": "aa9d81b2bcaf2ba697d74485255370a3864fd0f61741a567a90ac496b33d4ca1",
+  "B/resultado/correcoes_retorno.csv": "4352be1a6318be84b2b817f84d129586dfda2666493f5752b3d8797030c2c513",
+  "B/resultado/demonstracoes_anteriores.parquet": "b2f17456a985e077bf3e7cf2323b017a6e5f2eac81041da4eef565fc22ff0376",
+  "B/resultado/instrumentos_sem_yahoo.csv": "abfb82dc78463676dd47644b0a369bbb1e94e9b49480031cf86b334384119dfe",
+  "B/resultado/manifest.json": "00116a66ec9a325a3ccc9ff2b65553ea20e89bed69a1b6882c58fd96e1c2dde8",
+  "B/resultado/painel_formacao.parquet": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4",
+  "B/resultado/por_data.csv": "11faff8105efee16710db22b3b333dd3668f8da0de48c9bf95f0c4bfed15d49c",
+  "B/resultado/retornos_formacao.parquet": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf",
+  "B/resultado/selecao_instrumentos.csv": "287eafe661359445891fa5cf26d116d5a27b5a4f61a994621e750b3f461b8caa"
+ },
+ "identidade": {
+  "data/audits/rodada4_20261205/comum.py": "5d0de5ce4a1c41c22f3c3b7568eba5c222a47fbaa58708218e20dd8f9fbd1c63",
+  "data/audits/rodada4_20261205/base_comum.py": "53fda61194d2c659e2766c0cf3ac0f53aa6b018c412ee400a77215bf66b2887c",
+  "data/audits/rodada4_20261205/refazer_formacao_capunica.py": "fdb24394c1c9399c0de068c6391220abb2cd58047a7ee27af91826a7968be2ef",
+  "data/audits/base_capunica_20261204/formacao/configuracao.json": "df07d48f22e8d1e72525d86ff1c9e026bbb555e02006272239dbba99fcf1f4fe",
+  "data/audits/base_capunica_20261204/formacao/comparacao.json": "5071ec7ff28ebc24b02fbcfe0663b809a01a8b382f56336f01ac9829e588c7a9",
+  "data/audits/base_capunica_20261204/base/configuracao.json": "520863ad02727d4fe42ebc26b3429e0e47b2d1a525cfc18dfb885105529cb49a"
+ }
+}

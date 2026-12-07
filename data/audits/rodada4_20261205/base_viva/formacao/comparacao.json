@@ -1,0 +1,204 @@
+{
+ "painel_sha256": {
+  "rodada3": "c4dabc663d2f4ef504c21e3f78a1ccc5ab2c5b8271c604a8ccf67ff4ca4c3c28",
+  "rodada4": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1"
+ },
+ "celulas_painel_por_classe": {
+  "acompanha": 4,
+  "companheira": 32,
+  "derivada": 35,
+  "excecao": 6,
+  "resumo": 17
+ },
+ "A": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": [
+   "calendario.parquet",
+   "candidatos_liquidez.parquet",
+   "correcoes_retorno.csv",
+   "instrumentos_sem_yahoo.csv",
+   "por_data.csv",
+   "retornos_formacao.parquet"
+  ],
+  "diferentes": [],
+  "por_tabela": {
+   "demonstracoes_anteriores.parquet": {
+    "colunas": {
+     "retiradas": [],
+     "novas": [],
+     "declaradas_presentes_na_antiga": [],
+     "ordem_igual": true,
+     "ok": true
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 79,
+    "trocas_de_referencia": 0,
+    "por_classe": {
+     "acompanha": 3,
+     "companheira": 29,
+     "derivada": 30,
+     "excecao": 4,
+     "resumo": 13
+    }
+   },
+   "painel_formacao.parquet": {
+    "colunas": {
+     "retiradas": [
+      "v10d_ticker"
+     ],
+     "novas": [],
+     "declaradas_presentes_na_antiga": [
+      "v10d_ticker"
+     ],
+     "ordem_igual": true,
+     "ok": true
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 79,
+    "trocas_de_referencia": 0,
+    "por_classe": {
+     "acompanha": 3,
+     "companheira": 29,
+     "derivada": 30,
+     "excecao": 4,
+     "resumo": 13
+    }
+   },
+   "selecao_instrumentos.csv": {
+    "colunas": {
+     "retiradas": [
+      "v10d_ticker"
+     ],
+     "novas": [],
+     "declaradas_presentes_na_antiga": [
+      "v10d_ticker"
+     ],
+     "ordem_igual": true,
+     "ok": true
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 0,
+    "trocas_de_referencia": 0,
+    "resto_igual": true
+   }
+  },
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.panel",
+    "config.output"
+   ],
+   "identidade_do_codigo": {},
+   "fora_do_esperado": [],
+   "insumos_ok": true,
+   "ok": true
+  },
+  "sem_causa": {
+   "celulas": 0,
+   "exemplos": []
+  },
+  "ok": true
+ },
+ "B": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": [
+   "calendario.parquet",
+   "candidatos_liquidez.parquet",
+   "correcoes_retorno.csv",
+   "instrumentos_sem_yahoo.csv",
+   "por_data.csv",
+   "retornos_formacao.parquet"
+  ],
+  "diferentes": [],
+  "por_tabela": {
+   "demonstracoes_anteriores.parquet": {
+    "colunas": {
+     "retiradas": [],
+     "novas": [],
+     "declaradas_presentes_na_antiga": [],
+     "ordem_igual": true,
+     "ok": true
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 79,
+    "trocas_de_referencia": 0,
+    "por_classe": {
+     "acompanha": 3,
+     "companheira": 29,
+     "derivada": 30,
+     "excecao": 4,
+     "resumo": 13
+    }
+   },
+   "painel_formacao.parquet": {
+    "colunas": {
+     "retiradas": [
+      "v10d_ticker"
+     ],
+     "novas": [],
+     "declaradas_presentes_na_antiga": [
+      "v10d_ticker"
+     ],
+     "ordem_igual": true,
+     "ok": true
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 79,
+    "trocas_de_referencia": 0,
+    "por_classe": {
+     "acompanha": 3,
+     "companheira": 29,
+     "derivada": 30,
+     "excecao": 4,
+     "resumo": 13
+    }
+   },
+   "selecao_instrumentos.csv": {
+    "colunas": {
+     "retiradas": [
+      "v10d_ticker"
+     ],
+     "novas": [],
+     "declaradas_presentes_na_antiga": [
+      "v10d_ticker"
+     ],
+     "ordem_igual": true,
+     "ok": true
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "celulas": 0,
+    "trocas_de_referencia": 0,
+    "resto_igual": true
+   }
+  },
+  "manifesto": {
+   "campos_mudados": [
+    "config.inputs.panel",
+    "config.output"
+   ],
+   "identidade_do_codigo": {},
+   "fora_do_esperado": [],
+   "insumos_ok": true,
+   "ok": true
+  },
+  "sem_causa": {
+   "celulas": 0,
+   "exemplos": []
+  },
+  "ok": true
+ },
+ "tudo_ok": true,
+ "sha256": {
+  "celulas_A.csv": "da6bd0e9fe6d48c4220aac9d53a5d0100263a662c03b4ad1ba55cf5537461b59",
+  "celulas_B.csv": "da6bd0e9fe6d48c4220aac9d53a5d0100263a662c03b4ad1ba55cf5537461b59",
+  "painel_A": "186ac6b7fbfe775b82360136aff7192599739fb87dc1c50e21ae53ca941d9d2a",
+  "painel_B": "33c3489628b21b26b117430f3b941c0d219a5ec48a60c816f9826af5c4db86be"
+ }
+}

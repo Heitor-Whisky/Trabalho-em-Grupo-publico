@@ -1,0 +1,154 @@
+{
+ "tudo_ok": true,
+ "trilha_igual_a_publicada": {
+  "celulas": 3164994,
+  "documentos_citados_so_pelo_numero": 18
+ },
+ "chaves_curadas_iguais_as_da_rodada3": {
+  "chaves_diferentes": [],
+  "capitalizacao_viva_ganhou": 3,
+  "capitalizacao_viva_ganhou_fora_do_log": [],
+  "capitalizacao_viva_perdeu": [],
+  "contagens_ttm": {
+   "ttm_perimetro_misto_celulas": [
+    2716,
+    2716
+   ],
+   "ttm_quebra_apresentacao_celulas": [
+    234,
+    234
+   ]
+  },
+  "ok": true
+ },
+ "marcas_verdadeiras": {
+  "individual_presumido": 2794,
+  "individual_documentado": 10,
+  "ttm_trimestres_aceitos": 729,
+  "continuidade_sem_ponte": 14093,
+  "janela_apos_cancelamento_registro": 3,
+  "v12_escopo_operando": 34,
+  "v12_mills": 1,
+  "v12_controladores": 1322,
+  "v12_tolerancia": 470,
+  "v12_rota_fiscal": 224,
+  "v12_escala": 85,
+  "v12_cemig": 1,
+  "v12_camil": 4,
+  "v12_datacao_e2": 26,
+  "ir_diferido_revertido": 8,
+  "ponta_sem_negocio_cotahist": 82,
+  "direito_no_preco_minimo_ate_1pp": 13,
+  "transicao_ifrs16": 1115,
+  "sinal_mercado_ajustado": 2838,
+  "capitalizacao_pos_documento": 5,
+  "capitalizacao_direitos_economicos": 95,
+  "capitalizacao_corrigida": 51,
+  "capitalizacao_restrita": 14,
+  "evento_societario_sem_alerta": 2,
+  "preco_bruto_abaixo_1": 527,
+  "liquidez_flexivel": 649,
+  "historico_menor_que_um_ano": 268,
+  "ativo_anterior_individual": 155,
+  "contexto_restrito_superado": 19,
+  "capitalizacao_unit": 59,
+  "capitalizacao_unit_alupar": 9,
+  "capitalizacao_quantidade_documental": 2,
+  "revisao_conhecida_nao_usada": 526,
+  "formacao_2011": 923,
+  "cfo_ponte_substituida": 32,
+  "cfo_ponte_na": 12,
+  "ttm_rotas_divergentes": 853,
+  "capitalizacao_v17_corrigida": 77,
+  "sucessao_v17": 92,
+  "capitalizacao_viva_corrigida": 255,
+  "curadoria_pendente": 307,
+  "ttm_perimetro_misto": 2116,
+  "exercicio_nao_civil": 357,
+  "ttm_quebra_apresentacao": 217
+ },
+ "marcas_verdadeiras_na_capunica": {
+  "individual_presumido": 2794,
+  "individual_documentado": 10,
+  "ttm_trimestres_aceitos": 729,
+  "continuidade_sem_ponte": 14093,
+  "janela_apos_cancelamento_registro": 3,
+  "v12_escopo_operando": 34,
+  "v12_mills": 1,
+  "v12_controladores": 1322,
+  "v12_tolerancia": 470,
+  "v12_rota_fiscal": 224,
+  "v12_escala": 85,
+  "v12_cemig": 1,
+  "v12_camil": 4,
+  "v12_datacao_e2": 26,
+  "ir_diferido_revertido": 8,
+  "ponta_sem_negocio_cotahist": 82,
+  "direito_no_preco_minimo_ate_1pp": 13,
+  "transicao_ifrs16": 1115,
+  "sinal_mercado_ajustado": 2838,
+  "capitalizacao_pos_documento": 5,
+  "capitalizacao_direitos_economicos": 95,
+  "capitalizacao_corrigida": 51,
+  "capitalizacao_restrita": 14,
+  "evento_societario_sem_alerta": 2,
+  "preco_bruto_abaixo_1": 527,
+  "liquidez_flexivel": 649,
+  "historico_menor_que_um_ano": 268,
+  "ativo_anterior_individual": 155,
+  "contexto_restrito_superado": 19,
+  "capitalizacao_unit": 59,
+  "capitalizacao_unit_alupar": 9,
+  "capitalizacao_quantidade_documental": 2,
+  "revisao_conhecida_nao_usada": 526,
+  "formacao_2011": 923,
+  "cfo_ponte_substituida": 32,
+  "cfo_ponte_na": 12,
+  "ttm_rotas_divergentes": 853,
+  "capitalizacao_v17_corrigida": 77,
+  "sucessao_v17": 92,
+  "capitalizacao_viva_corrigida": 255,
+  "curadoria_pendente": 307,
+  "ttm_perimetro_misto": 2116,
+  "exercicio_nao_civil": 357,
+  "ttm_quebra_apresentacao": 217
+ },
+ "diferencas_por_camada_e_classe": {
+  "metadados:metadado_da_regra": 17,
+  "metadados:regra": 4
+ },
+ "inesperadas": [],
+ "celulas_ttm_divergentes": 1356,
+ "fontes": {
+  "trilha": "C:/motor_execucoes/vivo_rodada4/pit/reintegrado/analytical_long.parquet",
+  "linhagem": "data/live/rodada4/linhagem_pit.parquet",
+  "documentos": "data/live/rodada4/documentos.parquet",
+  "log_marca": {
+   "caminho": "data/audits/base_capunica_20261204/marcas/log_marca.csv",
+   "sha256": "31c3aba1c09ec933972119563b686197a98888c843f2f1f0a4420326c34dc626"
+  },
+  "log_auditoria": {
+   "caminho": "data/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+   "sha256": "04fb36e215e882ecba217f31ecd35e6463d0464d7df17b80cdfc31ab724c76ea"
+  },
+  "contas": [
+   "C:\\motor_execucoes\\vivo_rodada4\\insumos\\basic_candidate_accounts_v17.parquet",
+   "C:\\motor_execucoes\\vivo_rodada4\\insumos\\legacy_candidate_accounts_v17.parquet",
+   "C:\\motor_execucoes\\vivo_rodada4\\insumos\\current_candidate_accounts_v17.parquet"
+  ]
+ },
+ "formacao": {
+  "celulas_A.csv": "da6bd0e9fe6d48c4220aac9d53a5d0100263a662c03b4ad1ba55cf5537461b59",
+  "celulas_B.csv": "da6bd0e9fe6d48c4220aac9d53a5d0100263a662c03b4ad1ba55cf5537461b59",
+  "painel_A": "186ac6b7fbfe775b82360136aff7192599739fb87dc1c50e21ae53ca941d9d2a",
+  "painel_B": "33c3489628b21b26b117430f3b941c0d219a5ec48a60c816f9826af5c4db86be"
+ },
+ "sha256": {
+  "metadados.parquet": "49c1234aaf6c10aa3309900633f9cc9827a57ddb27be6c5f20c3816022940881",
+  "revisoes_conhecidas_por_linha.csv": "a9d0dfb8eaa7cf59ad9bf3ce80d20d848453682659159ccf34ac24e1cd38da52",
+  "equivalencia_escopo_b3.csv": "56b6d4f9263725cb1ae20f3adc55e652f006adcb02dbb665f1d859ec7cf5cea6",
+  "equivalencia_escopo_b3_teste.csv": "07a3f6258dd9a09d3bfc770812ab149cb069a6e90817f022f3bb3bcb2418f162",
+  "marcas.csv": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35",
+  "diferencas_camadas.csv": "5a71db600c6baee4d89427705ade8beaec23ba2922a0c40e170d5bda76845e22"
+ }
+}
