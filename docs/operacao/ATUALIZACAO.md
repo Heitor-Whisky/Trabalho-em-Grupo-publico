@@ -310,7 +310,24 @@ python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <parq
 - **Trava de cobertura:** a formação junta a capitalização à esquerda, e um mês sem linha nenhuma daria valor de mercado vazio a todas as companhias sem erro. O comando exige `--mes-cobertura` (o mês da formação, sem padrão) e para quando esse mês não tem nenhuma linha mensal, e lista em `cobertura.json`, sem parar, a companhia que tinha linha no mês anterior e não tem no novo. De 25 a 32 companhias por data sem linha é normal. Ainda falta o script que configura a formação viva chamar a mesma função (`capitalizacao.cobertura`); está em PENDENCIAS 0o.
 - **Saídas:** o parquet, `correcoes_capitalizacao_unica.csv`, `c_nao_testadas.csv`, `revisao_b_documento_seguinte.csv`, `log_marca.csv` (o log da marca `capitalizacao_viva_corrigida` na regra b), `logs_marca.json` (os logs que `FlagSources.live_capitalization` lê, na ordem: Bloco 8, auditoria, capitalização única e o novo), `recibo.json`, `cobertura.json` e `manifest.json`, com o sha256 de cada insumo, das regras, do esperado e das saídas. Uma pasta de saída existente só é aceita com saídas iguais.
 - **Reprodução de 03/12/2026:** `--base-capitalizacao data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet` com o esperado `capunica_20261203.json` e os insumos padrão dá o parquet de `data/research/ff3_capitalizacao_unica_20261203` (sha256 `360f93d5…`), o CSV de correções (`62469687…`) e o `log_marca.csv` da `base_capunica_20261204`, byte a byte (`tests/test_live_capitalizacao.py`). Com outra versão do polars, o sha256 do parquet pode mudar: o teste compara então célula a célula.
-- **Ainda não:** `--anterior` só registra a tabela vigente no manifest. A emenda do mês novo, o mês 2026-10, as correções de estrutura e as fontes de C para meses novos dependem de decisões do pesquisador (pendência 0o, etapas 4 e 5).
+
+#### Mês novo
+
+Quando o FF3 entrega uma linha-base nova (a tabela inteira refeita, com os meses novos), ela não substitui a tabela vigente: só os meses novos entram. O FF3 refaz o passado a cada rodada, e um mês antigo pode sair diferente por documento reapresentado ou preço revisto; as correções antigas foram feitas sobre a tabela antiga. Por isso o passado fica congelado, e o que mudou nele vira lista para a curadoria (decisões D1, D2, D3 e D5 do pesquisador, 07/12/2026).
+
+```powershell
+python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <linha-base nova do FF3> `
+    --anterior <tabela vigente> --regras data/live/capitalizacao --saida C:/motor_execucoes/capitalizacao_<rotulo> `
+    --mes-cobertura AAAA-MM [--ultimo-mes-congelado AAAA-MM]
+```
+
+- **Mês completo (D2):** o mês é completo quando a data do preço (`d`) é o último pregão da B3 no mês, regra igual para todas as linhas. O 2026-10 da tabela vigente tem `d` = 01/10/2026: não é completo, e a linha nova o substitui.
+- **Congelar e emendar (D1):** os meses até o último mês completo da vigente (ou `--ultimo-mes-congelado`, que tem de ser completo) ficam iguais a ela, célula a célula. Só entram as linhas posteriores da linha-base nova. `diferencas_passado.csv` lista, sem aplicar, cada linha dos meses congelados em que a linha-base nova difere da linha-base da vigente (o valor antes da correção mais antiga daquela linha), e as linhas substituídas depois do congelado (`aplicado` verdadeiro).
+- **Correções de estrutura (D3):** `estruturais.json` (a Schulz, com a PN fora da soma) vale nas linhas novas enquanto o documento que a linha lê mostra a mesma estrutura; se ele contradiz, a execução para e o caso vai à curadoria. A pendente (a Tenda) fica NA com a causa `pendente_triagem` até a triagem.
+- **Erro provado (D5):** `erro_provado.csv` é o registro único das correções com documento; uma linha de mês novo nele é aplicada se o "antes" bate com a linha nova. Correção nova entra só por revisão com documento.
+- **Detector:** `casos_para_curadoria.csv` aponta as linhas novas cujo valor difere da série de mercado mais de duas vezes e as que têm classe PN fora do conjunto do FF3 sem regra. Ele nunca muda valor.
+- **Ainda fora:** a parte C nas linhas novas, que depende das fontes da etapa 5; a parte B tem escopo fixo no passado (D6) e não alcança mês novo.
+- **Saídas:** o parquet (com `entrou_apos_congelado` e as colunas `_mes_novo` de registro), `diferencas_passado.csv`, `correcoes_mes_novo.csv`, `casos_para_curadoria.csv`, `log_marca.csv` (só as linhas novas cujo valor mudou), `logs_marca.json` (os logs da vigente e o novo), `cobertura.json` e `manifest.json`. Sem `--anterior`, o comando é a reprodução de 03/12/2026, como acima.
 
 ### Base viva
 

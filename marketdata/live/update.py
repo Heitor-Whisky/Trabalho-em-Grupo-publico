@@ -10,6 +10,7 @@
     python -m marketdata atualizar mercado <rotulo> --mercado <pasta> [--anterior <release>] [--so-montar]
     python -m marketdata atualizar base <rotulo> --base <pasta> [--anterior <release>] [--so-montar]
     python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <parquet> --regras <pasta> --esperado <json> --saida <pasta> [--fre <pasta>] [...]
+    python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <linha-base nova> --anterior <tabela vigente> --regras <pasta> --saida <pasta> [--ultimo-mes-congelado AAAA-MM]
 
 preparar writes the inputs and configurations of a run under C:/motor_execucoes/vivo_<rotulo>: the v17 configurations with their paths replaced, each replacement counted. --ate takes out the documents filed
 after that date, which gives the state an update starts from: this is how the replay against v17 works. rodar runs the steps of the run in order, one heavy step at a time, with the memory watchdog of
@@ -30,7 +31,8 @@ stays empty with its cause (the researcher's rule of 29/11/2026). Without the fl
 full run stays the path that needs nothing else. A moved restated cutoff refuses reuse only in the restated steps. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
 
 capitalizacao applies parts A, B and C of the single capitalization (marketdata/live/capitalizacao.py) with the rules of data/live/capitalizacao and stops on a
-count other than the expected one; it reproduces data/research/ff3_capitalizacao_unica_20261203 byte for byte.
+count other than the expected one; it reproduces data/research/ff3_capitalizacao_unica_20261203 byte for byte. With --anterior (the current table) it runs the
+new month instead: the months up to the last complete one stay frozen and only later lines of the new FF3 base enter (decisions D1 to D5 of 07/12/2026).
 """
 import hashlib
 import json
@@ -708,20 +710,25 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
 
 CAPITALIZATION_FLAGS = {"base_capitalizacao": "--base-capitalizacao", "regras": "--regras", "esperado": "--esperado", "saida": "--saida", "revisao": "--revisao",
                         "fre": "--fre", "eventos": "--eventos", "extremos": "--extremos", "log_auditoria": "--log-auditoria", "log_anterior": "--log-anterior",
-                        "mes_cobertura": "--mes-cobertura"}
-CAPITALIZATION_REQUIRED = ("base_capitalizacao", "regras", "esperado", "saida", "mes_cobertura")  # sem padrão: o último mês da própria tabela sempre tem linha
+                        "mes_cobertura": "--mes-cobertura", "ultimo_mes_congelado": "--ultimo-mes-congelado"}
+# sem padrão o mês da cobertura: o último mês da própria tabela sempre tem linha; --esperado só na reprodução (sem --anterior)
+CAPITALIZATION_REQUIRED = ("base_capitalizacao", "regras", "saida", "mes_cobertura")
 
 
 def capitalization(args) -> dict:
-    """atualizar capitalizacao: A, B e C da capitalização única com as regras de --regras e a conferência de --esperado (marketdata/live/capitalizacao.py)."""
+    """atualizar capitalizacao (marketdata/live/capitalizacao.py): sem --anterior, a reprodução de A, B e C da capitalização única com as regras de
+    --regras e a conferência de --esperado; com --anterior (a tabela vigente), o mês novo: a linha-base nova emendada depois do mês congelado."""
     from marketdata.live import capitalizacao
 
-    missing = [CAPITALIZATION_FLAGS[k] for k in CAPITALIZATION_REQUIRED if getattr(args, k, None) is None]
+    anterior = None if args.anterior == "latest" else args.anterior
+    required = CAPITALIZATION_REQUIRED + (() if anterior is not None else ("esperado",))
+    missing = [CAPITALIZATION_FLAGS[k] for k in required if getattr(args, k, None) is None]
     if missing:
         raise SystemExit(f"capitalizacao pede {', '.join(missing)}")
     return capitalizacao.executar(args.rotulo, args.base_capitalizacao, args.regras, args.esperado, args.saida, revisao=args.revisao, fre=args.fre,
                                   eventos=args.eventos, extremos=args.extremos, log_auditoria=args.log_auditoria, logs_anteriores=args.log_anterior,
-                                  anterior=None if args.anterior == "latest" else args.anterior, meses_cobertura=args.mes_cobertura)
+                                  anterior=anterior, meses_cobertura=args.mes_cobertura,
+                                  ultimo_mes_congelado=getattr(args, "ultimo_mes_congelado", None))
 
 
 def run(args) -> None:

@@ -274,7 +274,7 @@ def test_cobertura_para_no_mes_sem_linhas_e_lista_a_companhia_que_some():
 
 def _args(**kw):
     base = dict(acao="capitalizacao", rotulo="x", anterior="latest", regra=None, base_capitalizacao=ORIGEM, regras=REGRAS, esperado=ESPERADO, saida=None,
-                revisao=None, fre=None, eventos=None, extremos=None, log_auditoria=None, log_anterior=None, mes_cobertura=None)
+                revisao=None, fre=None, eventos=None, extremos=None, log_auditoria=None, log_anterior=None, mes_cobertura=None, ultimo_mes_congelado=None)
     return argparse.Namespace(**(base | kw))
 
 
@@ -292,3 +292,259 @@ def test_o_subcomando_recusa_argumento_obrigatorio_ausente_insumo_ausente_e_flag
     a = parser.parse_args(["capitalizacao", "r", "--base-capitalizacao", "b.parquet", "--regras", "p", "--esperado", "e.json", "--saida", "s",
                            "--fre", "f1", "--fre", "f2", "--mes-cobertura", "2026-10"])
     assert a.acao == "capitalizacao" and a.fre == [Path("f1"), Path("f2")] and a.mes_cobertura == ["2026-10"]
+
+
+# --- mês novo (etapa 4: D1, D2, D3 e D5) ---------------------------------------------------------------------------------------------------------
+
+VIGENTE = GRAVADO / cap.SAIDA_TABELA
+
+
+def test_o_calendario_da_b3_da_a_data_d_de_todos_os_meses_completos_e_2026_10_nao_e_completo():
+    t = pl.read_parquet(ORIGEM, columns=["company_id", "ano_mes", "finalidade", "d"])
+    completa = cap.linha_completa(t)
+    assert t.filter(~completa)["ano_mes"].unique().to_list() == ["2026-10"]
+    meses = cap.meses_completos(t)
+    assert len(meses) == 202 and [m for m, ok in meses.items() if not ok] == ["2026-10"]
+    assert cap.ultimo_mes_completo(t) == "2026-09"
+    assert cap.ultimo_pregao("2026-10") == date(2026, 10, 30) and cap.ultimo_pregao("2017-02") == date(2017, 2, 24)  # Carnaval
+    assert cap.ultimo_pregao("2023-12") == date(2023, 12, 28)  # o último dia útil do ano não tem pregão
+    with pytest.raises(SystemExit, match="depois do último pregão"):
+        cap.linha_completa(t.head(1).with_columns(pl.lit(date(2010, 1, 31)).alias("d"), pl.lit("2010-01").alias("ano_mes")))  # domingo
+
+
+def _mn(ano_mes, d, me, cid=CID, finalidade="mensal", **extra):
+    y, m = int(ano_mes[:4]), int(ano_mes[5:7])
+    a = date(y + (m == 12), m % 12 + 1, 1).toordinal() - 1
+    return {"company_id": cid, "ano_mes": ano_mes, "finalidade": finalidade, "d": d, "a": date.fromordinal(a), "me_documental": me} | extra
+
+
+MN_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "d": pl.Date, "a": pl.Date, "me_documental": pl.Float64,
+             "correcao_v17": pl.String, "me_documental_antes_v17": pl.Float64, "classe_pn_fora_do_conjunto": pl.Float64, "q_PN": pl.Float64,
+             "q_PNA": pl.Float64, "q_PNB": pl.Float64, "q_PNC": pl.Float64, "q_PND": pl.Float64, "p_PN": pl.Float64, "estimada_PN": pl.Boolean,
+             "doc_PN": pl.String, "tipo_doc_PN": pl.String, "pub_PN": pl.Date, "q_ON": pl.Float64, "p_ON": pl.Float64, "mktcap_serie_v2": pl.Float64}
+
+
+def _mt(*linhas):
+    return pl.DataFrame(list(linhas), schema=MN_SCHEMA)
+
+
+def _vigente_e_nova():
+    vig = _mt(_mn("2026-08", date(2026, 8, 31), 100.0), _mn("2026-09", date(2026, 9, 30), 110.0, correcao_v17="fre_defasado", me_documental_antes_v17=55.0),
+              _mn("2026-10", date(2026, 10, 1), 120.0))
+    nova = _mt(_mn("2026-08", date(2026, 8, 31), 90.0), _mn("2026-09", date(2026, 9, 30), 55.0), _mn("2026-10", date(2026, 10, 30), 125.0),
+               _mn("2026-11", date(2026, 11, 30), 130.0))
+    return vig, nova
+
+
+def test_emenda_congela_o_passado_lista_a_diferenca_sem_aplicar_e_troca_o_mes_incompleto():
+    regras, _ = _regras()
+    vig, nova = _vigente_e_nova()
+    u = cap.ultimo_mes_completo(vig)
+    assert u == "2026-09"
+    tabela, dif = cap.emendar(vig, nova, u, regras)
+    assert tabela.filter(pl.col("ano_mes") <= u).drop(cap.ENTROU).equals(vig.filter(pl.col("ano_mes") <= u))  # passado alterado: nada aplicado
+    assert tabela.filter(pl.col("ano_mes") > u).select("ano_mes", "d", "me_documental").rows() == [
+        ("2026-10", date(2026, 10, 30), 125.0), ("2026-11", date(2026, 11, 30), 130.0)]
+    assert tabela[cap.ENTROU].to_list() == [None, None, "2026-09", "2026-09"]
+    rows = {r["ano_mes"]: r for r in dif.iter_rows(named=True)}
+    assert set(rows) == {"2026-08", "2026-10"}  # 2026-09: a linha-base nova é igual à linha-base da vigente (antes da correção da v17)
+    assert rows["2026-08"]["tipo"] == "valor_diferente" and not rows["2026-08"]["aplicado"] and rows["2026-08"]["me_base_nova"] == 90.0
+    assert rows["2026-10"]["tipo"] == "substituida_mes_incompleto" and rows["2026-10"]["aplicado"]
+    assert (rows["2026-10"]["me_vigente"], rows["2026-10"]["me_base_nova"]) == (120.0, 125.0)
+    # a correção da v17 continua no mês congelado, mesmo com a linha-base nova diferente dela
+    assert tabela.filter(pl.col("ano_mes") == "2026-09")["me_documental"].to_list() == [110.0]
+
+
+def test_emenda_so_congela_mes_completo_e_recusa_coluna_desconhecida():
+    regras, _ = _regras()
+    vig, nova = _vigente_e_nova()
+    with pytest.raises(SystemExit, match="não é mês completo"):
+        cap.emendar(vig, nova, "2026-10", regras)
+    with pytest.raises(SystemExit, match="colunas que a tabela vigente não tem"):
+        cap.emendar(vig, nova.with_columns(pl.lit(1).alias("coluna_nova")), "2026-09", regras)
+    with pytest.raises(SystemExit, match="nenhuma linha|não tem linha depois"):
+        cap.emendar(vig, nova.filter(pl.col("ano_mes") <= "2026-09"), "2026-09", regras)
+    with pytest.raises(SystemExit, match="EMENDA congelar"):
+        cap.emendar(vig, nova, "2026-09", regras | {"EMENDA": "substituir"})
+
+
+SCHULZ = {"company_id": CID, "regra": {"tipo": "classe_a_somar", "coluna_quantidade": "classe_pn_fora_do_conjunto", "coluna_preco": "p_PN",
+                                       "colunas_fora_da_soma": ["q_PN", "q_PNA", "q_PNB", "q_PNC", "q_PND"]},
+          "documento": "FRE 1", "sha256": "a" * 64, "motivo": "classe fora da soma"}
+
+
+def _estrutural(**pn):
+    base = dict(classe_pn_fora_do_conjunto=200.0, q_PN=0.0, q_PNA=0.0, p_PN=2.0, doc_PN="9", tipo_doc_PN="ITR", pub_PN=date(2026, 11, 10))
+    vig = _mt(_mn("2026-09", date(2026, 9, 30), 100.0, **base))
+    nova = _mt(_mn("2026-09", date(2026, 9, 30), 100.0, **base), _mn("2026-10", date(2026, 10, 30), 100.0, **(base | pn)))
+    regras, _ = _regras()
+    tabela, _ = cap.emendar(vig, nova, "2026-09", regras)
+    return tabela
+
+
+def _vazio():
+    return pl.DataFrame(schema={c: pl.String for c in cap.ERRO_PROVADO_COLUNAS})
+
+
+def test_correcao_de_estrutura_vale_no_mes_novo_e_para_se_o_documento_a_contradiz():
+    est = {"regras": [SCHULZ], "pendentes": []}
+    t = _estrutural()
+    dec = cap.decisoes_mes_novo(t, "2026-09", _vazio(), est)
+    out = cap.aplicar_mes_novo(t, dec)
+    assert out.select("ano_mes", "me_documental", "correcao_mes_novo").rows() == [("2026-09", 100.0, None), ("2026-10", 500.0, "estrutural:classe_a_somar")]
+    assert out.columns[-3:] == cap.REGISTRO_MES_NOVO
+    with pytest.raises(SystemExit, match="estrutura contradita"):  # o documento novo traz a PN na soma
+        cap.decisoes_mes_novo(_estrutural(classe_pn_fora_do_conjunto=None, q_PN=200.0), "2026-09", _vazio(), est)
+    with pytest.raises(SystemExit, match="estrutura contradita"):
+        cap.decisoes_mes_novo(_estrutural(q_PNA=5.0), "2026-09", _vazio(), est)
+    sem_preco = cap.decisoes_mes_novo(_estrutural(p_PN=None), "2026-09", _vazio(), est)
+    assert sem_preco.select("@depois", "@correcao").rows() == [(None, "estrutural:NA:classe_sem_preco")]
+    escala = {"regras": [{**SCHULZ, "regra": {"tipo": "escala_classe", "classe": "ON", "fator": 1000, "quantidade_lida": 10}}], "pendentes": []}
+    t = _estrutural().with_columns(pl.lit(10.0).alias("q_ON"), pl.lit(3.0).alias("p_ON"))
+    assert cap.decisoes_mes_novo(t, "2026-09", _vazio(), escala)["@depois"].to_list() == [100.0 + 999 * 10 * 3.0]
+    with pytest.raises(SystemExit, match="estrutura contradita"):
+        cap.decisoes_mes_novo(t.with_columns(pl.lit(10_000.0).alias("q_ON")), "2026-09", _vazio(), escala)
+
+
+def test_pendente_fica_na_com_causa_e_o_erro_provado_do_mes_vence_a_estrutura():
+    pend = {"regras": [], "pendentes": [{"company_id": CID, "documento": "ITR 1", "sha256": "b" * 64, "motivo": "m", "causa": "pendente_triagem"}]}
+    t = _estrutural()
+    dec = cap.decisoes_mes_novo(t, "2026-09", _vazio(), pend)
+    assert dec.select("ano_mes", "@antes", "@depois", "@correcao").rows() == [("2026-10", 100.0, None, "estrutural:NA:pendente_triagem")]
+    reg = pl.DataFrame([{"company_id": CID, "ano_mes": "2026-10", "antes": "100.0", "depois": "321.0", "documento": "ITR 2", "sha256": "c" * 64,
+                         "motivo": "m", "camada": "curadoria_202612"}])
+    dec = cap.decisoes_mes_novo(t, "2026-09", cap.validar_erro_provado(reg), {"regras": [SCHULZ], "pendentes": pend["pendentes"][:0]})
+    assert dec.select("@depois", "@correcao").rows() == [(321.0, "A:erro_provado:curadoria_202612")]
+    assert cap.aplicar_mes_novo(t, dec).filter(pl.col("ano_mes") == "2026-10")["me_documental"].to_list() == [321.0]
+    with pytest.raises(SystemExit, match="não casa"):
+        cap.aplicar_mes_novo(t, cap.decisoes_mes_novo(t, "2026-09", cap.validar_erro_provado(reg.with_columns(pl.lit("99").alias("antes"))),
+                                                      {"regras": [], "pendentes": []}))
+    # erro provado de mês congelado não é aplicado: o mês fica como na vigente
+    antigo = reg.with_columns(pl.lit("2026-09").alias("ano_mes"))
+    assert cap.decisoes_mes_novo(t, "2026-09", cap.validar_erro_provado(antigo), {"regras": [], "pendentes": []}).height == 0
+
+
+def test_o_detector_so_aponta():
+    regras, _ = _regras()
+    t = _estrutural().with_columns(pl.lit(1000.0).alias("mktcap_serie_v2"))
+    antes = t.clone()
+    casos = cap.apontar(t, "2026-09", {"regras": [], "pendentes": []}, regras)
+    assert casos.select("ano_mes", "caso").rows() == [("2026-10", "serie_diverge; classe_pn_fora_do_conjunto_sem_regra")]
+    assert t.equals(antes, null_equal=True)
+    assert cap.apontar(t, "2026-09", {"regras": [SCHULZ], "pendentes": []}, regras)["caso"].to_list() == ["serie_diverge"]
+
+
+# --- registro do erro provado (D5) ----------------------------------------------------------------------------------------------------------------
+
+def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(tmp_path):
+    reg = cap.montar_erro_provado(ROOT)
+    # as linhas copiadas das camadas são as do registro, byte a byte (uma revisão nova com documento entra depois delas, com camada própria)
+    gravado = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
+    assert gravado.filter(pl.col("camada").is_in(reg["camada"].unique().implode())).write_csv() == reg.write_csv()
+    assert (REGRAS / cap.ERRO_PROVADO).read_text("utf8").startswith(reg.write_csv())
+    assert dict(reg.group_by("camada").len().iter_rows()) == {"correcao_v17": 77, "correcao_bloco8": 3, "correcao_auditoria": 22, "unica_A": 126}
+    # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
+    origem = pl.read_parquet(ORIGEM)
+    for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
+                          ("correcao_auditoria", "me_documental_antes_auditoria")):
+        r = reg.filter(pl.col("camada") == camada).with_columns(pl.col("antes", "depois").cast(pl.Float64))
+        j = r.join(origem.filter(pl.col("finalidade") == "mensal").filter(pl.col(camada).is_not_null()), on=["company_id", "ano_mes"], how="full")
+        assert j.height == r.height and j["company_id"].null_count() == 0
+        assert not j.filter(cap._diferente(pl.col("antes"), pl.col(antes))).height, camada
+    a = reg.filter(pl.col("camada") == "unica_A").with_columns(pl.col("antes", "depois").cast(pl.Float64))
+    unica = pl.read_csv(GRAVADO / cap.SAIDA_CORRECOES).filter(pl.col("correcao_unica") == "A:erro_provado")
+    j = a.join(unica, on=["company_id", "ano_mes"])
+    assert j.height == 126 and not j.filter(cap._diferente(pl.col("depois"), pl.col("me_documental"))).height
+    # fonte com sha256 diferente do registrado para
+    fontes = json.loads((REGRAS / cap.ERRO_PROVADO_FONTES).read_text("utf8"))
+    fontes["camadas"][0]["correcoes"]["sha256"] = "0" * 64
+    (tmp_path / "f.json").write_text(json.dumps(fontes), encoding="utf8")
+    with pytest.raises(SystemExit, match="sha256 diferente do registrado"):
+        cap.montar_erro_provado(ROOT, tmp_path / "f.json")
+
+
+def test_o_registro_recusa_valor_sem_documento():
+    reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
+    cap.validar_erro_provado(reg)
+    com_valor = reg.filter(pl.col("depois").is_not_null()).head(1)
+    with pytest.raises(SystemExit, match="sha256 ausente"):
+        cap.validar_erro_provado(com_valor.with_columns(pl.lit(None, pl.String).alias("sha256")))
+    with pytest.raises(SystemExit, match="sem documento"):
+        cap.validar_erro_provado(com_valor.with_columns(pl.lit(" ").alias("documento")))
+    with pytest.raises(SystemExit, match="repetida"):
+        cap.validar_erro_provado(pl.concat([com_valor, com_valor]))
+    # o depois vazio (a linha vira NA com causa) aceita sha256 vazio: a Brisanet de 2024-12, que o Bloco 8 anulou citando o ITR 143189 sem sha256
+    assert reg.filter(pl.col("sha256").is_null())[["company_id", "ano_mes", "depois"]].rows() == [("BR_CVM_027693", "2024-12", None)]
+
+
+def test_estruturais_exigem_documento_sha256_e_motivo():
+    est = cap.ler_estruturais(REGRAS)
+    assert [e["company_id"] for e in est["regras"]] == ["BR_CVM_014664"] and [e["company_id"] for e in est["pendentes"]] == ["BR_CVM_021148"]
+    with pytest.raises(SystemExit, match="sem documento, sha256 ou motivo"):
+        cap.validar_estruturais(est | {"regras": [SCHULZ | {"sha256": "x"}]})
+    with pytest.raises(SystemExit, match="mais de uma entrada"):
+        cap.validar_estruturais({"regras": [SCHULZ, SCHULZ], "pendentes": []})
+    with pytest.raises(SystemExit, match="fora dos tipos"):
+        cap.validar_estruturais({"regras": [SCHULZ | {"regra": {"tipo": "outro"}}], "pendentes": []})
+
+
+# --- mês novo de ponta a ponta, com a tabela vigente de 03/12 ------------------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def mes_novo(tmp_path_factory):
+    pasta = tmp_path_factory.mktemp("mes_novo")
+    # a linha-base nova: a origem de 03/12 com 2026-10 completo (o preço passa a ser do último pregão)
+    nova = pl.read_parquet(ORIGEM).with_columns(pl.when(pl.col("ano_mes") == "2026-10").then(pl.lit(date(2026, 10, 30))).otherwise(pl.col("d")).alias("d"))
+    nova.write_parquet(pasta / "nova.parquet")
+    manifest = cap.executar("mn", pasta / "nova.parquet", REGRAS, None, pasta / "saida", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT)
+    return pasta, manifest
+
+
+def test_mes_novo_congela_ate_2026_09_e_troca_2026_10(mes_novo):
+    pasta, manifest = mes_novo
+    assert manifest["modo"] == "mes_novo" and manifest["ultimo_mes_congelado"] == "2026-09" and manifest["ultimo_mes_congelado_derivado"]
+    assert manifest["novas"] == 280 and manifest["meses_incompletos_na_saida"] == []
+    vig = pl.read_parquet(VIGENTE)
+    out = pl.read_parquet(pasta / "saida" / cap.SAIDA_TABELA)
+    assert out.filter(pl.col("ano_mes") <= "2026-09").select(vig.columns).equals(vig.filter(pl.col("ano_mes") <= "2026-09"), null_equal=True)
+    dif = pl.read_csv(pasta / "saida" / cap.SAIDA_DIFERENCAS)
+    assert manifest["diferencas_por_tipo"] == {"substituida_mes_incompleto": 280, "valor_diferente": 102}
+    # toda diferença no passado é linha que uma camada corrigiu (a linha-base nova, aqui, já traz v17, Bloco 8 e auditoria)
+    passado = dif.filter(pl.col("tipo") == "valor_diferente")
+    assert passado["correcoes_vigentes"].null_count() == 0 and not passado["aplicado"].any()
+    c = pl.read_csv(pasta / "saida" / cap.SAIDA_CORRECOES_MES_NOVO)
+    assert c.select("company_id", "correcao", "mudanca").rows() == [("BR_CVM_014664", "estrutural:classe_a_somar", "valor_para_valor"),
+                                                                     ("BR_CVM_021148", "estrutural:NA:pendente_triagem", "valor_para_vazio")]
+    s = out.filter((pl.col("company_id") == "BR_CVM_014664") & (pl.col("ano_mes") == "2026-10")).row(0, named=True)
+    assert abs(s["me_documental"] - (s["me_documental_antes_mes_novo"] + s["classe_pn_fora_do_conjunto"] * s["p_PN"])) < 1e-3
+    assert (pasta / "saida" / cap.SAIDA_LOG).read_text("utf8").splitlines()[1:] == [
+        "BR_CVM_014664,2026-10,mes_novo:estrutural:classe_a_somar,valor_valor", "BR_CVM_021148,2026-10,mes_novo:estrutural:NA:pendente_triagem,valor_na"]
+    assert manifest["regras"]["erro_provado.csv"]["sha256"] == compute_file_sha256(REGRAS / cap.ERRO_PROVADO)
+    again = cap.executar("mn", pasta / "nova.parquet", REGRAS, None, pasta / "saida", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT)
+    assert again["ja_gravado"]
+
+
+def test_mes_novo_recusa_insumo_da_reproducao_e_congelado_incompleto(tmp_path):
+    with pytest.raises(SystemExit, match="esperado não se aplica"):
+        cap.executar("x", ORIGEM, REGRAS, ESPERADO, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT)
+    with pytest.raises(SystemExit, match="posterior ao último mês completo"):
+        cap.executar("x", ORIGEM, REGRAS, None, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT, ultimo_mes_congelado="2026-10")
+    with pytest.raises(SystemExit, match="só vale com a tabela vigente"):
+        cap.executar("x", ORIGEM, REGRAS, ESPERADO, tmp_path / "s", meses_cobertura=["2026-10"], raiz=ROOT, ultimo_mes_congelado="2026-09")
+    assert not (tmp_path / "s").exists()
+
+
+def test_o_subcomando_liga_o_mes_novo_com_anterior(tmp_path):
+    with pytest.raises(SystemExit, match="capitalizacao pede --esperado"):
+        update.run(_args(esperado=None, saida=tmp_path / "s", mes_cobertura=["2026-10"]))
+    with pytest.raises(SystemExit, match="esperado não se aplica"):
+        update.run(_args(anterior=str(VIGENTE), saida=tmp_path / "s", mes_cobertura=["2026-10"]))
+    with pytest.raises(SystemExit, match="--ultimo-mes-congelado só vale em capitalizacao"):
+        update.run(_args(acao="comparar", ultimo_mes_congelado="2026-09"))
+    from marketdata.fundamentals.command import update_arguments
+
+    parser = argparse.ArgumentParser()
+    update_arguments(parser)
+    a = parser.parse_args(["capitalizacao", "r", "--base-capitalizacao", "b.parquet", "--anterior", "v.parquet", "--regras", "p", "--saida", "s",
+                           "--mes-cobertura", "2026-11", "--ultimo-mes-congelado", "2026-10"])
+    assert a.anterior == "v.parquet" and a.ultimo_mes_congelado == "2026-10" and a.esperado is None

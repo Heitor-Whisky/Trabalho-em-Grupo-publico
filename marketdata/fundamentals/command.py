@@ -60,7 +60,8 @@ def update_arguments(parser):
     parser.add_argument("--piloto", action="store_true", help="em rodar e comparar, só as companhias do piloto")
     parser.add_argument("--destacado", action="store_true", help="em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão")
     parser.add_argument("--anterior", default="latest", help="em publicar, o release sobre o qual a rodada é publicada: v17 ou um release vivo; em mercado e base, o release vivo copiado; padrão, o mais recente; "
-                        "em capitalizacao, o parquet da tabela vigente, só registrado no manifest (a emenda do mês novo ainda não existe)")
+                        "em capitalizacao, o parquet da tabela vigente: liga o mês novo (os meses até o último mês completo ficam congelados e só entram os posteriores da "
+                        "linha-base nova, --base-capitalizacao); sem ele, a reprodução de 03/12/2026")
     parser.add_argument("--so-montar", dest="so_montar", action="store_true", help="em publicar, mercado e base, monta e confere na pasta da rodada, sem copiar para data/live nem registrar")
     parser.add_argument("--mercado", help="em mercado, a pasta com mercado.json: o release novo tem os arquivos do release --anterior e os símbolos da leitura desta pasta")
     parser.add_argument("--base", help="em base, a pasta da base viva (saída do prepare-estimation, dentro do projeto): o release novo tem os arquivos do release --anterior e as linhas "
@@ -68,7 +69,8 @@ def update_arguments(parser):
     cap = "em capitalizacao, "
     parser.add_argument("--base-capitalizacao", dest="base_capitalizacao", type=Path, help=cap + "o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório)")
     parser.add_argument("--regras", type=Path, help=cap + "a pasta com regras.json e conferidos.json, como data/live/capitalizacao (obrigatório)")
-    parser.add_argument("--esperado", type=Path, help=cap + "as contagens esperadas, como data/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório)")
+    parser.add_argument("--esperado", type=Path, help=cap + "as contagens esperadas, como data/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; "
+                        "não se aplica com --anterior)")
     parser.add_argument("--saida", type=Path, help=cap + "a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório)")
     parser.add_argument("--revisao", type=Path, help=cap + "a revisão com os vereditos erro_provado da parte A; padrão, a de 03/12/2026 (revisao_36.csv)")
     parser.add_argument("--fre", type=Path, action="append", help=cap + "uma pasta com fre_capital_lido.csv e fre_capital_documentos.csv, na ordem da união; padrão, o lote do 7d e o complemento de 03/12/2026")
@@ -77,6 +79,8 @@ def update_arguments(parser):
     parser.add_argument("--log-auditoria", dest="log_auditoria", type=Path, help=cap + "o log da auditoria de 28/11/2026, que entra no log da marca; padrão, o da auditoria")
     parser.add_argument("--log-anterior", dest="log_anterior", type=Path, action="append", help=cap + "um log já lido pela marca, listado em logs_marca.json antes do novo; padrão, Bloco 8, auditoria e capitalização única")
     parser.add_argument("--mes-cobertura", dest="mes_cobertura", action="append", help=cap + "o mês da formação (AAAA-MM) da trava de cobertura (obrigatório; repetível)")
+    parser.add_argument("--ultimo-mes-congelado", dest="ultimo_mes_congelado", help=cap + "com --anterior, o último mês (AAAA-MM) que fica igual à tabela vigente; tem de ser completo; "
+                        "padrão, o último mês completo da vigente (o preço é do último pregão do mês)")
 
 
 def source_arguments(parser):

@@ -237,13 +237,13 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--safra` | não |  | em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir |
 | `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
 | `--destacado` | não |  | em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão |
-| `--anterior` | não | `latest` | em publicar, o release sobre o qual a rodada é publicada: v17 ou um release vivo; em mercado e base, o release vivo copiado; padrão, o mais recente; em capitalizacao, o parquet da tabela vigente, só registrado no manifest (a emenda do mês novo ainda não existe) |
+| `--anterior` | não | `latest` | em publicar, o release sobre o qual a rodada é publicada: v17 ou um release vivo; em mercado e base, o release vivo copiado; padrão, o mais recente; em capitalizacao, o parquet da tabela vigente: liga o mês novo (os meses até o último mês completo ficam congelados e só entram os posteriores da linha-base nova, --base-capitalizacao); sem ele, a reprodução de 03/12/2026 |
 | `--so-montar` | não |  | em publicar, mercado e base, monta e confere na pasta da rodada, sem copiar para data/live nem registrar |
 | `--mercado` | não |  | em mercado, a pasta com mercado.json: o release novo tem os arquivos do release --anterior e os símbolos da leitura desta pasta |
 | `--base` | não |  | em base, a pasta da base viva (saída do prepare-estimation, dentro do projeto): o release novo tem os arquivos do release --anterior e as linhas auditadas da base como linhas de formação (múltiplos) |
 | `--base-capitalizacao` | não |  | em capitalizacao, o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório) |
 | `--regras` | não |  | em capitalizacao, a pasta com regras.json e conferidos.json, como data/live/capitalizacao (obrigatório) |
-| `--esperado` | não |  | em capitalizacao, as contagens esperadas, como data/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório) |
+| `--esperado` | não |  | em capitalizacao, as contagens esperadas, como data/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; não se aplica com --anterior) |
 | `--saida` | não |  | em capitalizacao, a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório) |
 | `--revisao` | não |  | em capitalizacao, a revisão com os vereditos erro_provado da parte A; padrão, a de 03/12/2026 (revisao_36.csv) |
 | `--fre` | não |  | em capitalizacao, uma pasta com fre_capital_lido.csv e fre_capital_documentos.csv, na ordem da união; padrão, o lote do 7d e o complemento de 03/12/2026 Pode repetir. |
@@ -252,6 +252,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--log-auditoria` | não |  | em capitalizacao, o log da auditoria de 28/11/2026, que entra no log da marca; padrão, o da auditoria |
 | `--log-anterior` | não |  | em capitalizacao, um log já lido pela marca, listado em logs_marca.json antes do novo; padrão, Bloco 8, auditoria e capitalização única Pode repetir. |
 | `--mes-cobertura` | não |  | em capitalizacao, o mês da formação (AAAA-MM) da trava de cobertura (obrigatório; repetível) Pode repetir. |
+| `--ultimo-mes-congelado` | não |  | em capitalizacao, com --anterior, o último mês (AAAA-MM) que fica igual à tabela vigente; tem de ser completo; padrão, o último mês completo da vigente (o preço é do último pregão do mês) |
 
 ### `extract`
 

@@ -1,0 +1,32 @@
+{
+ "id": "erro_provado_20261207",
+ "data": "2026-12-07",
+ "nota": "As fontes de erro_provado.csv (decisão D5 da pendência 0o, 07/12/2026): as correções das camadas já aplicadas à capitalização, copiadas sem mudança. Cada arquivo tem o sha256 conferido contra o registrado aqui, e o registrado aqui contra o manifesto que o gravou (atestado_em). capitalizacao.montar_erro_provado refaz o registro a partir delas; o teste confere que o registro gravado é o refeito, byte a byte.",
+ "camadas": [
+  {
+   "camada": "correcao_v17",
+   "correcoes": {"caminho": "data/research/ff3_capitalizacao_v17_20261030/correcoes_capitalizacao_v17.csv", "sha256": "57edfc2a226b5ca53b285a86a2a5a9faff699e594d27493bbdf0344fbdb39fee", "atestado_em": "data/research/ff3_capitalizacao_v17_20261030/manifest.json"},
+   "evidencias": {"caminho": "data/research/ff3_capitalizacao_v17_20261030/manifest.json", "sha256": "b3ab7b13b5665cabdd96f6b954972e9d3a914da8a2fd7876bb0dfd0d1f3bc612"}
+  },
+  {
+   "camada": "correcao_bloco8",
+   "correcoes": {"caminho": "data/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv", "sha256": "a3434a7d193faa24d27075bf1238f0968b4d3b90305a0efda71504c4ee060171", "atestado_em": "data/research/base_viva_bloco8_20261126/manifest.json"},
+   "decisoes": [
+    {"caminho": "data/audits/bloco8_20261126/curadoria_capitalizacao/decisoes_setembro.csv", "sha256": "f73441662bd8e0c1756f1f7ec25e9def6b7557e2b948ab41d5850a0b8eb3f1ba", "atestado_em": "data/research/ff3_capitalizacao_bloco8_20261126/manifest.json"},
+    {"caminho": "data/audits/bloco8_20261126/curadoria_capitalizacao/decisoes_brisanet.csv", "sha256": "fd1bc562b98e0b43c30c831396936a149065f039c7187a05b86efdef3e4c12d6", "atestado_em": "data/research/ff3_capitalizacao_bloco8_20261126/manifest.json"}
+   ]
+  },
+  {
+   "camada": "correcao_auditoria",
+   "correcoes": {"caminho": "data/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv", "sha256": "04fb36e215e882ecba217f31ecd35e6463d0464d7df17b80cdfc31ab724c76ea", "atestado_em": "data/research/base_viva_auditoria_20261128/manifest.json"},
+   "decisoes": [
+    {"caminho": "data/audits/auditoria_20261128/curadoria_capitalizacao/decisoes_quantidade.csv", "sha256": "21e6d7f6fe0a7688bf313da9b323413207904aca56ce418e42025e6e6c167dd5", "atestado_em": "data/research/ff3_capitalizacao_auditoria_20261128/manifest.json"},
+    {"caminho": "data/audits/auditoria_20261128/documentos/decisoes_documentos.csv", "sha256": "3d533356601c166fb3eb7ab406c090f61bcac96c2014391cc3011adf7da36c74", "atestado_em": "data/research/ff3_capitalizacao_auditoria_20261128/manifest.json"}
+   ]
+  },
+  {
+   "camada": "unica_A",
+   "correcoes": {"caminho": "data/audits/capital_2011_2019_20261129/revisao_36.csv", "sha256": "054e415e8219fec1a27bf1b2f186d75182902f5809dac1899e53488c2790de4c", "atestado_em": "data/research/ff3_capitalizacao_unica_20261203/manifest.json"}
+  }
+ ]
+}

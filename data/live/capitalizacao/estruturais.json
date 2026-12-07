@@ -1,0 +1,24 @@
+{
+ "id": "estruturais_20261207",
+ "data": "2026-12-07",
+ "decisao": "Correções de estrutura nos meses novos (decisão D3 da pendência 0o, opção i, aprovada pelo pesquisador em 07/12/2026): a regra vale nos meses novos enquanto o documento mais recente entregue até a data, o que a linha lê, mostrar a mesma estrutura; se ele contradisser, a execução para e o caso vai à curadoria. A companhia pendente fica NA com causa até a triagem.",
+ "nota": "regras: classe_a_somar soma ao me_documental a quantidade da coluna_quantidade vezes o preço da coluna_preco; a estrutura é a mesma quando a coluna_quantidade tem quantidade e as colunas_fora_da_soma estão zeradas. escala_classe multiplica a classe pelo fator enquanto a quantidade lida for a quantidade_lida. Ficam fora, sem documento com sha256 ou por não valerem em mês novo: as 127 linhas da v15.3 (escala da classe em 11 companhias, cada uma com o fim no documento que já traz a escala certa; o CSV da v15.3 cita os documentos pelo número, sem sha256).",
+ "regras": [
+  {
+   "company_id": "BR_CVM_014664",
+   "regra": {"tipo": "classe_a_somar", "coluna_quantidade": "classe_pn_fora_do_conjunto", "coluna_preco": "p_PN", "colunas_fora_da_soma": ["q_PN", "q_PNA", "q_PNB", "q_PNC", "q_PND"]},
+   "documento": "FRE 25917 v4, entregue em 04/04/2013 (data/audits/v17_20261030/curadoria/capitalizacao/fontes/schulz/25917.zip) | ITR 2T26, ID 160644, entregue em 13/08/2026 (data/raw/safras/20261124/itr/itr_cia_aberta_2026.zip)",
+   "sha256": "71ec545cc0b59b54f23f0b2b36e7014ed155ffbdc393135cc5680caca94bd781 | bc09a9809f77bb66966d0ceff22dda1abde87e2f84bfdb668adc44146cf8da14",
+   "motivo": "classe_pn_fora_da_soma: o FRE registra a PN da Schulz como código 21, 'Preferencial Classe U', que o FF3 põe em classe_pn_fora_do_conjunto e deixa fora da soma (q_PN e q_PNA a q_PND zerados). A v17 somou a PN em 48 meses de 2013-06 a 2026-06 (correcao_v17) e o Bloco 8 em 2026-09 (correcao_bloco8, ITR 2T26: 152.689.623 ON e 203.864.596 PN); a ON sem preço usa o da PN, convenção do FF3. Em mês novo, soma classe_pn_fora_do_conjunto vezes p_PN."
+  }
+ ],
+ "pendentes": [
+  {
+   "company_id": "BR_CVM_021148",
+   "documento": "ITR 2T26 v2, ID 160192, entregue em 05/08/2026 (data/research/documentos_rad_bloco8_20261126/fontes/tenda_itr_20260630_v2.zip, sha256 em fontes.json)",
+   "sha256": "70004bd284a3d4e3c28c92f8c933665db213a4a827b1ab3a1eee94161287aaa6",
+   "motivo": "Tenda: o campo Composição do Capital do ITR 2T26 está em milhares (65.148 ações compradas em 14/05/2026 são 65,1 milhões), e o FRE de 10/09/2026 repete a conta errada (57.430.152 ações). O Bloco 8 corrigiu 2026-09 (campo_do_formulario_errado). Não se sabe se os documentos seguintes repetem o erro: pelo plano da 0o (D3), o mês novo fica NA até a triagem.",
+   "causa": "pendente_triagem"
+  }
+ ]
+}
