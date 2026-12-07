@@ -1,0 +1,72 @@
+"""Classifica o inventário da limpeza (nada é apagado). Uso: python -I classificar_limpeza.py <inventario.csv> <saida.csv>"""
+import csv
+import sys
+
+IN, OUT = sys.argv[1], sys.argv[2]
+REL_SUPERADA = "release registrada no catálogo, mas superada pela rodada4_base (latest); o painel da release fica em data/live/<release>, a pasta aqui é só proveniência"
+C = {
+    # (1) manter
+    "vivo_rodada4": (1, "base viva da rodada 4, de onde sai a próxima atualização incremental"),
+    "vivo_rodada4_base": (1, "base da rodada4_base (latest do catálogo)"),
+    "vivo_capunica_refeita": (1, "lista de manter; citada no LEIA_ME da rodada 4"),
+    "capunica_repro_20261207": (1, "lista de manter (reprodução da capitalização de 07/12)"),
+    "fre_capital_20261207": (1, "lista de manter; erro_provado.csv cita os zips por sha256"),
+    "ff3_v2_24_insumos_20261207": (1, "insumos da FF3 2.24 vigente"),
+    "curadoria_mes_novo_20261207": (1, "lista de manter; erro_provado.csv cita"),
+    "capitalizacao_mes_novo_20261207": (1, "lista de manter (capitalizacao_mes_novo_*)"),
+    "capitalizacao_mes_novo_fasa_20261207": (1, "lista de manter (capitalizacao_mes_novo_*)"),
+    "capitalizacao_mes_novo_registro_20261207": (1, "lista de manter (capitalizacao_mes_novo_*)"),
+    "mecanismos_rad_20261207": (1, "lista de manter; pacotes do RAD da medição dos mecanismos A e B"),
+    "mecanismos_rad_top10_20261207": (1, "lista de manter; pacotes do RAD do top 10"),
+    "fre_versoes_rad_20261207": (1, "download do RAD em andamento"),
+    "fre_2010_2012_20261129": (1, "lista de manter"),
+    "vivo_bloco7_1": (1, "lista de manter (resto do vivo_bloco7_1: trilha PIT, insumos, configs)"),
+    "vivo_bloco8_3": (1, "lista de manter; release bloco8_3 do catálogo"),
+    "bloco8_formacao_2": (1, "lista de manter; citada por data/live/bases/viva_20261125"),
+    "bloco8_base_2": (1, "memória manda manter junto com bloco8_formacao_2; citada por data/live/bases/viva_20261125"),
+    # (2) candidatas
+    "vivo_rodada3": (2, "base viva da rodada 3; a rodada 4 já tem a sua (vivo_rodada4). Citada só como proveniência por capunica_base, rodada3 e rodada3_base, " + "releases superadas pela rodada4_base"),
+    "vivo_rodada3_base": (2, "base da rodada3_base; " + REL_SUPERADA),
+    "rodada3_base": (2, REL_SUPERADA),
+    "rodada3_formacao": (2, "formação da rodada 3, citada só por data/live/bases/viva_20261125_rodada3 (fora do catálogo de releases)"),
+    "vivo_rodada2_base": (2, "a memória dizia manter para preparar a rodada 3, que já rodou (03/12); nenhuma release ou cadeia vigente cita"),
+    "auditoria_20261128_base": (2, "citada só por data/live/bases/viva_20261125_auditoria, fora do catálogo de releases"),
+    "auditoria_20261128_formacao": (2, "citada só por data/live/bases/viva_20261125_auditoria, fora do catálogo de releases"),
+    "auditoria_20261128_docs": (2, "worktree git do branch claude/project-thread-29wt2h, limpo e já no origin; os 1,7 GB são arquivos ignorados. Se aprovada, sai por git worktree remove, não por apagar a pasta"),
+    "wt_frente5": (2, "worktree git do branch claude/project-thread-ucjp0z, limpo; o commit c4d12c3f já está em origin/master. Se aprovada, sai por git worktree remove"),
+    "ff3_v2_24_rodada_antes_fasa_20261207": (2, "tentativa da 2.24 anterior à correção da FASA; a 2.24 final está entregue e o LEIA_ME só a cita como histórico"),
+    "ff3_v2_24_rodada_antes_fre_20261207": (2, "tentativa da 2.24 anterior ao FRE; a 2.24 final está entregue e o LEIA_ME só a cita como histórico"),
+    "ff3_v2_24_tentativa_eB2_20261207": (2, "tentativa descartada da 2.24 (eB2); citada só como histórico"),
+    "catalogo_v17_refresh_20261205": (2, "vazia (0 GB) e sem nenhuma referência"),
+    # (3) dúvida
+    "ebitda_divulgado_20261129": (3, "frente 6a concluída (PR #15), mas o LEIA_ME da rodada 4 a lista entre as pastas que a rodada lê, e a memória diz que os PDFs dos titulares esperam uma decisão de regra"),
+    "fre_2010_2012_complemento_20261203": (3, "complemento de fre_2010_2012 (que fica); 207 FREs lidos. Só a memória cita; apagar uma e manter a outra deixa a coleta pela metade"),
+    "rad_versoes_20261024": (3, "versões do RAD de outubro (v15); nenhuma cadeia vigente cita, mas pode ter pacotes reaproveitáveis no download em curso"),
+    "safra_20261031": (3, "0,06 GB; os 4 ZIPs são hard links para arquivos do OneDrive em data/research, apagar não libera espaço real"),
+    "docs_011207_022012_20261205": (3, "0,08 GB; documentos da regra de quebras da receita citados na memória da rodada 2-4"),
+}
+saida = []
+for r in csv.DictReader(open(IN, encoding="utf-8")):
+    n, g = r["nome"], r["grupo"]
+    if g == "motor_execucoes":
+        cl, mot = C.get(n, (3, "sem regra; conferir"))
+    elif g == "repo_staging":
+        cl, mot = (1, "só o registro (LEIA_ME, removidos.csv) de uma limpeza anterior; 0 GB, nada a ganhar")
+    else:
+        if n in ("ff3_v2_24",):
+            cl, mot = 1, "FF3 vigente (2.24)"
+        else:
+            cl, mot = 1, "versão antiga da FF3: regra de não alterar (ff3_v2_23, ff3_v2 e anteriores ficam); só listada"
+    r["classe"] = {1: "1_manter", 2: "2_candidata", 3: "3_duvida"}[cl]
+    r["motivo"] = mot
+    saida.append(r)
+campos = ["classe", "grupo", "nome", "gb", "arquivos", "ultima_modificacao", "eh_junction", "junctions_dentro", "motivo", "referencias", "pasta"]
+with open(OUT, "w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
+    w.writeheader()
+    w.writerows(sorted(saida, key=lambda r: (r["classe"], r["grupo"], -float(r["gb"] or 0))))
+for k in ("1_manter", "2_candidata", "3_duvida"):
+    x = [r for r in saida if r["classe"] == k]
+    print(k, len(x), round(sum(float(r["gb"] or 0) for r in x), 2), "GB")
+    for g in ("motor_execucoes",):
+        print("   ", ", ".join(f"{r['nome']} {r['gb']}" for r in x if r["grupo"] == g))

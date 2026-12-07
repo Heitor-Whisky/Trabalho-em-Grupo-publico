@@ -1,0 +1,96 @@
+"""Inventário só de leitura para a limpeza (nada é apagado). Tamanho por pasta de primeiro nível sem seguir junctions/links (listados à parte), última
+modificação e referências nos textos vigentes. Uso: python -I inventario_limpeza.py <repo> <memoria> <ff3_raiz> <saida.csv>"""
+import csv
+import os
+import shutil
+import sys
+from datetime import datetime
+from pathlib import Path
+
+REPO, MEM, FF3R, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
+ME = Path("C:/motor_execucoes")
+
+
+def eh_link(p):
+    try:
+        return os.path.islink(p) or (hasattr(os.path, "isjunction") and os.path.isjunction(p))
+    except OSError:
+        return False
+
+
+def medir(raiz):
+    tot, n, ult, links = 0, 0, 0.0, []
+    pilha = [raiz]
+    while pilha:
+        d = pilha.pop()
+        try:
+            it = os.scandir(d)
+        except OSError:
+            continue
+        with it:
+            for e in it:
+                if eh_link(e.path):
+                    links.append(e.path)
+                    continue
+                try:
+                    if e.is_dir(follow_symlinks=False):
+                        pilha.append(e.path)
+                    else:
+                        st = e.stat(follow_symlinks=False)
+                        tot += st.st_size
+                        n += 1
+                        ult = max(ult, st.st_mtime)
+                except OSError:
+                    pass
+    return tot, n, ult, links
+
+
+# textos vigentes onde procurar o nome de cada pasta
+fontes = []
+for p in [REPO / "data/live/catalogo_live.json", REPO / "data/live/capitalizacao/erro_provado.csv"]:
+    fontes.append(p)
+fontes += sorted((REPO / "data/live").rglob("*.json"))
+for ch in ["rodada4_20261205", "base_capunica_20261204", "ff3_v2_24_20261207", "curadoria_mes_novo_20261207", "ff3_v2_25_preparo_20261207"]:
+    fontes += sorted((REPO / "data/audits" / ch).rglob("*.md"))
+fontes += sorted(MEM.glob("*.md"))
+textos = {}
+for p in dict.fromkeys(fontes):
+    try:
+        if p.exists() and p.stat().st_size < 50e6:
+            textos[p] = p.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        pass
+
+
+def refs(nome):
+    out = []
+    for p, t in textos.items():
+        if nome in t:
+            try:
+                out.append(str(p.relative_to(REPO)).replace("\\", "/"))
+            except ValueError:
+                out.append("memoria/" + p.name if MEM in p.parents else str(p))
+    return out
+
+
+linhas = []
+alvos = [("motor_execucoes", p) for p in sorted(ME.iterdir()) if p.is_dir() or eh_link(p)]
+alvos += [("repo_staging", p) for p in sorted((REPO / "data/maintenance").glob("staging_*"))]
+alvos += [("ff3_onedrive", p) for p in sorted(FF3R.iterdir()) if p.is_dir() and (p.name.startswith("ff3_v") or p.name.startswith("cotacoes"))]
+for grupo, p in alvos:
+    if eh_link(p):
+        linhas.append(dict(grupo=grupo, pasta=str(p), nome=p.name, gb="", arquivos="", ultima_modificacao="", junctions_dentro="", eh_junction=True, referencias=""))
+        continue
+    tot, n, ult, links = medir(str(p))
+    r = refs(p.name)
+    linhas.append(dict(grupo=grupo, pasta=str(p).replace("\\", "/"), nome=p.name, gb=round(tot / 1e9, 2), arquivos=n,
+                       ultima_modificacao=datetime.fromtimestamp(ult).strftime("%Y-%m-%d %H:%M") if ult else "",
+                       junctions_dentro=" | ".join(links[:5]) + (f" (+{len(links) - 5})" if len(links) > 5 else ""), eh_junction=False,
+                       referencias=" | ".join(r[:8]) + (f" (+{len(r) - 8})" if len(r) > 8 else "")))
+    print(grupo, p.name, linhas[-1]["gb"], flush=True)
+with open(OUT, "w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(linhas[0].keys()))
+    w.writeheader()
+    w.writerows(linhas)
+du = shutil.disk_usage("C:/")
+print(f"livre C: {du.free / 1e9:.1f} GB de {du.total / 1e9:.1f} GB")
