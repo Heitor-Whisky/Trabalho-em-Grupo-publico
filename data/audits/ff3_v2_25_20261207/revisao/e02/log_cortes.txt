@@ -1,0 +1,52 @@
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\scripts\e02_documentos_acoes.py:489: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  return df.sort(col).join_asof(cum.rename({"data": col}), on=col, by=["company_id", "especie"], strategy="backward").with_columns(pl.col("_cum").fill_null(0.0).alias(nome)).drop("_cum")
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\scripts\e02_documentos_acoes.py:592: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  e = emit.filter(pl.col("emitidas") > 0).sort("data_ref_efetiva").join_asof(cum.rename({"data": "data_ref_efetiva"}), on="data_ref_efetiva", by=["company_id", "especie"], strategy="backward").join(tot, on=["company_id", "especie"], how="left")
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\scripts\e02_documentos_acoes.py:652: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  e = emit.filter(pl.col("emitidas") >= 0).sort("data_ref_efetiva").join_asof(cum.rename({"data": "data_ref_efetiva"}), on="data_ref_efetiva", by=["company_id", "especie"],
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\scripts\e02_documentos_acoes.py:665: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  c = itr.with_columns(pl.col("data_pub").alias("_pub_f")).sort("_pub_f").join_asof(fre_s.sort("_pub_f"), on="_pub_f", by=["company_id", "especie"], strategy="backward")
+fre recalculado: 11398 | entradas da 2.24: 10684
+RAD: FRE ? | ITR/DFP novos: 0 | registro: [{'decisao': 'incluido', 'count': 357}, {'decisao': 'sem_quadro_de_capital_emitido (conferido em sem_quadro_conferidos.csv): fica fora', 'count': 2}]
+impossíveis: 41
+descartados pela triagem: 156 | pré: [{'_ev': 'documental_contemporanea', 'count': 3}, {'_ev': 'interna_classe_pn_duplicada', 'count': 5}, {'_ev': 'interna_composicao_total_zero', 'count': 2}, {'_ev': 'interna_quantidade_impossivel_contra_fre', 'count': 41}, {'_ev': 'posterior_reapresentacao_do_documento', 'count': 35}]
+cortes: 39
+shape: (32, 9)
+┌───────────────────────────────┬───────────────┬─────────┬────────┬───┬────────────┬──────────────┬───────────────────────────────┬──────────────────────────────────────────┐
+│ motivo                        ┆ company_id    ┆ especie ┆ doc_id ┆ … ┆ estado_ate ┆ emitidas     ┆ descartado_por_inconsistencia ┆ evidencia_exclusao                       │
+│ ---                           ┆ ---           ┆ ---     ┆ ---    ┆   ┆ ---        ┆ ---          ┆ ---                           ┆ ---                                      │
+│ str                           ┆ str           ┆ str     ┆ str    ┆   ┆ date       ┆ f64          ┆ bool                          ┆ str                                      │
+╞═══════════════════════════════╪═══════════════╪═════════╪════════╪═══╪════════════╪══════════════╪═══════════════════════════════╪══════════════════════════════════════════╡
+│ escala_10^1                   ┆ BR_CVM_006815 ┆ ON      ┆ 115629 ┆ … ┆ null       ┆ 1.2504967e7  ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ classe_copia_da_outra_especie ┆ BR_CVM_007510 ┆ PN      ┆ 109229 ┆ … ┆ 2022-02-28 ┆ 73334.0      ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ classe_copia_da_outra_especie ┆ BR_CVM_007510 ┆ PN      ┆ 109229 ┆ … ┆ null       ┆ 73334.0      ┆ true                          ┆ posterior_reapresentacao_do_documento    │
+│ escala_10^1                   ┆ BR_CVM_009393 ┆ ON      ┆ 130192 ┆ … ┆ null       ┆ 4.3403849e8  ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^1                   ┆ BR_CVM_011258 ┆ ON      ┆ 59131  ┆ … ┆ null       ┆ 9.7437783e7  ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^1                   ┆ BR_CVM_011258 ┆ PN      ┆ 59131  ┆ … ┆ null       ┆ 2.1002999e7  ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^3                   ┆ BR_CVM_014311 ┆ PN      ┆ 154946 ┆ … ┆ 2026-04-30 ┆ 1000.0       ┆ true                          ┆ contemporanea                            │
+│ escala_10^3                   ┆ BR_CVM_014311 ┆ PN      ┆ 154946 ┆ … ┆ null       ┆ 1000.0       ┆ false                         ┆ nenhuma                                  │
+│ escala_10^1                   ┆ BR_CVM_016306 ┆ ON      ┆ 141256 ┆ … ┆ null       ┆ 2e8          ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ capital_em_reais              ┆ BR_CVM_020451 ┆ ON      ┆ 60651  ┆ … ┆ null       ┆ 5.12438e8    ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ JBS 2011                      ┆ BR_CVM_020575 ┆ ON      ┆ 10174  ┆ … ┆ null       ┆ 4.93972715e8 ┆ false                         ┆ nenhuma                                  │
+│ JBS 2011                      ┆ BR_CVM_020575 ┆ ON      ┆ 11164  ┆ … ┆ 2011-09-30 ┆ 2.5675e9     ┆ false                         ┆ nenhuma                                  │
+│ JBS 2011                      ┆ BR_CVM_020575 ┆ ON      ┆ 11164  ┆ … ┆ null       ┆ 2.5675e9     ┆ true                          ┆ posterior                                │
+│ JBS 2011                      ┆ BR_CVM_020575 ┆ ON      ┆ 11563  ┆ … ┆ 2011-11-30 ┆ 4.93972715e8 ┆ false                         ┆ nenhuma                                  │
+│ JBS 2011                      ┆ BR_CVM_020575 ┆ ON      ┆ 11563  ┆ … ┆ null       ┆ 4.93972715e8 ┆ true                          ┆ posterior                                │
+│ JBS 2011                      ┆ BR_CVM_020575 ┆ ON      ┆ 12967  ┆ … ┆ null       ┆ 3.0614e9     ┆ true                          ┆ posterior                                │
+│ escala_10^1                   ┆ BR_CVM_020630 ┆ ON      ┆ 153540 ┆ … ┆ null       ┆ 2.422153e7   ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^1                   ┆ BR_CVM_020630 ┆ ON      ┆ 161557 ┆ … ┆ null       ┆ 2.422153e7   ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^1                   ┆ BR_CVM_020630 ┆ ON      ┆ 162709 ┆ … ┆ null       ┆ 2.422153e7   ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ classe_copia_da_outra_especie ┆ BR_CVM_020800 ┆ PN      ┆ 155185 ┆ … ┆ null       ┆ 65143.0      ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ capital_em_reais              ┆ BR_CVM_022055 ┆ ON      ┆ 67798  ┆ … ┆ null       ┆ 8.99597e8    ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^1                   ┆ BR_CVM_022179 ┆ ON      ┆ 131594 ┆ … ┆ null       ┆ 6.3085e8     ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ classe_copia_da_outra_especie ┆ BR_CVM_023574 ┆ PN      ┆ 160721 ┆ … ┆ null       ┆ 2.8668e9     ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^2                   ┆ BR_CVM_023574 ┆ ON      ┆ 162471 ┆ … ┆ null       ┆ 2.8668e10    ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ classe_copia_da_outra_especie ┆ BR_CVM_023574 ┆ PN      ┆ 162471 ┆ … ┆ null       ┆ 2.8668e9     ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^1                   ┆ BR_CVM_025186 ┆ ON      ┆ 119647 ┆ … ┆ null       ┆ 2.2093e10    ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^1                   ┆ BR_CVM_025526 ┆ ON      ┆ 135364 ┆ … ┆ 2024-07-31 ┆ 3.6454e9     ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^1                   ┆ BR_CVM_025526 ┆ ON      ┆ 135364 ┆ … ┆ null       ┆ 3.6454e9     ┆ true                          ┆ posterior_reapresentacao_do_documento    │
+│ escala_10^1                   ┆ BR_CVM_025585 ┆ ON      ┆ 155318 ┆ … ┆ null       ┆ 5.4320e10    ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ capital_em_reais              ┆ BR_CVM_027650 ┆ ON      ┆ 156134 ┆ … ┆ null       ┆ 1.20115e8    ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ capital_em_reais              ┆ BR_CVM_027650 ┆ ON      ┆ 162720 ┆ … ┆ null       ┆ 1.20115e8    ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+│ escala_10^2                   ┆ BR_CVM_027707 ┆ ON      ┆ 152990 ┆ … ┆ null       ┆ 3.7886e9     ┆ true                          ┆ interna_quantidade_impossivel_contra_fre │
+└───────────────────────────────┴───────────────┴─────────┴────────┴───┴────────────┴──────────────┴───────────────────────────────┴──────────────────────────────────────────┘

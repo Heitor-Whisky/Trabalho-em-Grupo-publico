@@ -1,0 +1,12 @@
+#!/bin/bash
+S=C:/Users/hcarr/AppData/Local/Temp/claude/s/046622337346/scratchpad/v224
+F="C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores"
+P=C:/Users/hcarr/anaconda3/envs/P314/python.exe
+export MKL_THREADING_LAYER=sequential MKL_CBWR=COMPATIBLE PYTHONHASHSEED=0
+R=$S/revisao/camada; mkdir -p $R
+for v in base:1:atual:1 portao_off:0:atual:1 reinicio_off:1:atual:0 zero_i:1:i:1 zero_ii:1:ii:1 zero_iii:1:iii:1; do
+  IFS=: read nome po zr ri <<< "$v"
+  echo "== $nome $(date +%T)"
+  FF3_PORTAO_FRE_CONFIRMADO=$po FF3_ZERO_REGRA=$zr FF3_REINICIO_COM_TESTES=$ri $P -I -X utf8 $S/scripts/rodar_v2_06_isolado.py "$F/ff3_v2_25/camada_dados/scripts/v2_06_acoes.py" "$F/ff3_v2_25/camada_dados/scripts" "$F/ff3_v2_24/camada_dados/dados" $R/$nome > $R/$nome.log 2>&1
+  echo "rc $? $(date +%T)"; tail -3 $R/$nome.log
+done

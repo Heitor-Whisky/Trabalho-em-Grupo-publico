@@ -73,9 +73,9 @@ A rodada isolada da 2.24 reproduz a camada oficial da 2.24 em `acoes_diarias` e 
   - Há 28 âncoras ITR que passam a `ancora_isolada_ignorada`, em 20 séries. Há duas causas:
     - um FRE agora visível as contradiz, por exemplo TecBlu 011215 PN com ITR de 1.025.897 contra 102.590 do FRE (10 vezes);
     - são valores positivos entre zeros, por exemplo 016101 PN com 33 ações.
-  - **Regra (c) fora da medição:** além da AZTE, duas âncoras foram levadas à data ex, e nas duas um evento da B3 explica a mudança:
-    - 004081 PN, ITR de 30/06/2020 levado a 02/07/2020 (bonificação, razão 2,83). O FRE de 06/07/2020 confere;
-    - 021180 ON, ITR de 31/12/2022 levado a 27/01/2023 (grupamento 50:1). O ITR de 31/03/2023 passa de `defasagem_de_base_ignorada` a `confere`.
+  - **Regra (c) fora da medição:** além da AZTE, duas âncoras foram levadas à data ex. Nas duas, o evento da B3 explica **só parte** da diferença, e o resíduo entra como `mudanca_de_capital_nao_datada` na data ex (frase corrigida na revisão de 07/12, ver `revisao/LEIA_ME.md`):
+    - 004081 PN, ITR de 30/06/2020 levado a 02/07/2020 (bonificação, razão 2,83). Sobra ln 3,02 (×20,6). O FRE de 06/07/2020 confere;
+    - 021180 ON, ITR de 31/12/2022 levado a 27/01/2023 (grupamento 50:1). Sobra ln 0,525 (×1,69). O ITR de 31/03/2023 passa de `defasagem_de_base_ignorada` a `confere`.
   - 31 linhas ainda vão e voltam abaixo de 1% (`fre_vaivem.csv`): são mudanças pequenas.
 
 ### e02 (`testes_e02/`)

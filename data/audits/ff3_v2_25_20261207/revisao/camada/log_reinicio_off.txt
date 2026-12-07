@@ -1,0 +1,33 @@
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\camada_dados\scripts\v2_06_acoes.py:415: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  return df.sort("data").join_asof(fator, on="data", by=["company_id", "especie"], strategy="backward") \
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\camada_dados\scripts\v2_06_acoes.py:511: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  diario = diario.join_asof(passos.sort("company_id", "especie", "data"), on="data", by=["company_id", "especie"], strategy="backward")
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\camada_dados\scripts\v2_06_acoes.py:518: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  tanc = tanc.sort("data", maintain_order=True).join_asof(fator.sort("data", maintain_order=True), on="data", by=["company_id", "especie"], strategy="backward") \
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\camada_dados\scripts\v2_06_acoes.py:520: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  diario = diario.join_asof(fator.sort("data", maintain_order=True), on="data", by=["company_id", "especie"], strategy="backward") \
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\camada_dados\scripts\v2_06_acoes.py:522: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  diario = diario.join_asof(tanc.sort("data"), on="data", by=["company_id", "especie"], strategy="backward")
+posições FRE descartadas (escala inconsistente com a distribuição do capital): 345
+âncoras ITR/DFP em milhares (x1000): 4387 de 17970
+eventos inferidos por salto de preço: 31
+séries companhia/espécie: 642 | linhas diárias: 2692548
+shape: (35, 3)
+┌──────────────────┬───────────────────────────────┬──────┐
+│ fonte            ┆ tratamento                    ┆ len  │
+│ ---              ┆ ---                           ┆ ---  │
+│ str              ┆ str                           ┆ u32  │
+╞══════════════════╪═══════════════════════════════╪══════╡
+│ B3_atual         ┆ confere                       ┆ 343  │
+│ B3_atual         ┆ defasagem_de_base_ignorada    ┆ 4    │
+│ B3_atual         ┆ mudanca_de_capital_nao_datada ┆ 4    │
+│ FRE              ┆ ancora_isolada_ignorada       ┆ 47   │
+│ FRE              ┆ confere                       ┆ 5875 │
+│ …                ┆ …                             ┆ …    │
+│ ITR/DFP_milhares ┆ escala_suspeita_ignorada      ┆ 51   │
+│ ITR/DFP_milhares ┆ itr_em_milhares_corrigido     ┆ 7    │
+│ ITR/DFP_milhares ┆ mudanca_de_capital_nao_datada ┆ 247  │
+│ ITR/DFP_milhares ┆ primeira_ancora               ┆ 29   │
+│ ITR/DFP_milhares ┆ reinicio_apos_zero            ┆ 3    │
+└──────────────────┴───────────────────────────────┴──────┘
+conferência B3 atual (ON): companhias 431 | |dif|<1%: 401 | |dif|<5%: 404

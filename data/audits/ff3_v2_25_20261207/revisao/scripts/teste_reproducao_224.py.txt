@@ -1,0 +1,22 @@
+"""Item 6: a cadeia isolada da 2.24 (rodar_cadeia_isolada.py) reproduz a saída oficial da 2.24 (acoes_docs_emitidas e acoes_docs_descartados)?
+Uso: python -I teste_reproducao_224.py <saida_isolada> <dados_oficiais> <criterio>. Na contemporânea aplica o mesmo passo do main (utilizavel_desde = data_pub)."""
+import sys
+
+import polars as pl
+
+iso_d, of_d, crit = sys.argv[1:4]
+of = pl.read_parquet(f"{of_d}/acoes_docs_emitidas.parquet")
+iso = pl.read_parquet(f"{iso_d}/emit.parquet")
+if crit == "contemporanea":
+    iso = iso.with_columns(pl.col("data_pub").alias("utilizavel_desde"), pl.lit(False).alias("uso_de_versao_posterior_possivel"), pl.col("data_pub").alias("vigencia_inicio"))
+iso = iso.select(of.columns).cast(of.schema)
+print(f"[{crit}] acoes_docs_emitidas: linhas oficial {of.height}, isolada {iso.height}, iguais: {of.sort(pl.all()).equals(iso.sort(pl.all()))}")
+k = ["company_id", "tipo_doc", "doc_id", "versao", "especie"]
+j = of.join(iso, on=k, how="full", suffix="_iso", coalesce=True)
+for c in of.columns:
+    if c not in k:
+        n = j.filter(pl.col(c).ne_missing(pl.col(c + "_iso"))).height
+        if n:
+            print("  coluna diferente:", c, n)
+od, idd = pl.read_parquet(f"{of_d}/acoes_docs_descartados.parquet"), pl.read_parquet(f"{iso_d}/descartados.parquet")
+print(f"[{crit}] acoes_docs_descartados: linhas {od.height}, {idd.height}, iguais: {od.sort(pl.all()).equals(idd.select(od.columns).sort(pl.all()))}")

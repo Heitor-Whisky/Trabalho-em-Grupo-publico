@@ -1,0 +1,12 @@
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\scripts\e02_documentos_acoes.py:489: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  return df.sort(col).join_asof(cum.rename({"data": col}), on=col, by=["company_id", "especie"], strategy="backward").with_columns(pl.col("_cum").fill_null(0.0).alias(nome)).drop("_cum")
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\scripts\e02_documentos_acoes.py:592: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  e = emit.filter(pl.col("emitidas") > 0).sort("data_ref_efetiva").join_asof(cum.rename({"data": "data_ref_efetiva"}), on="data_ref_efetiva", by=["company_id", "especie"], strategy="backward").join(tot, on=["company_id", "especie"], how="left")
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\scripts\e02_documentos_acoes.py:652: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  e = emit.filter(pl.col("emitidas") >= 0).sort("data_ref_efetiva").join_asof(cum.rename({"data": "data_ref_efetiva"}), on="data_ref_efetiva", by=["company_id", "especie"],
+C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho Fama 3 Fatores\ff3_v2_25\scripts\e02_documentos_acoes.py:665: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  c = itr.with_columns(pl.col("data_pub").alias("_pub_f")).sort("_pub_f").join_asof(fre_s.sort("_pub_f"), on="_pub_f", by=["company_id", "especie"], strategy="backward")
+fre recalculado: 11398 | entradas da 2.24: 10684
+RAD: FRE ? | ITR/DFP novos: 0 | registro: [{'decisao': 'sem_quadro_de_capital_emitido (conferido em sem_quadro_conferidos.csv): fica fora', 'count': 2}, {'decisao': 'incluido', 'count': 357}]
+impossíveis: 41
+descartados pela triagem: 156 | pré: [{'_ev': 'documental_contemporanea', 'count': 3}, {'_ev': 'interna_classe_pn_duplicada', 'count': 5}, {'_ev': 'interna_composicao_total_zero', 'count': 2}, {'_ev': 'interna_quantidade_impossivel_contra_fre', 'count': 41}, {'_ev': 'posterior_reapresentacao_do_documento', 'count': 35}]

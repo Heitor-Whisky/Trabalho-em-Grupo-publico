@@ -1,0 +1,4 @@
+[contemporanea] acoes_docs_emitidas: linhas oficial 36114, isolada 36114, iguais: True
+[contemporanea] acoes_docs_descartados: linhas 347, 347, iguais: True
+[reconstruida_retrospectiva] acoes_docs_emitidas: linhas oficial 36114, isolada 36114, iguais: True
+[reconstruida_retrospectiva] acoes_docs_descartados: linhas 347, 347, iguais: True

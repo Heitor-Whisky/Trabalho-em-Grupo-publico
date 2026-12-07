@@ -1,0 +1,58 @@
+"""Compara variantes da camada (v2_06) contra uma referência. Uso: python -I comparar_variantes_camada.py <saida_dir> <ref_nome>=<dir> <nome>=<dir> ...
+Para cada variante: séries com algum dia diferente, tratamentos diferentes, circulação/tesouraria negativas, classes_pn, conferência B3 atual (ON e PN a 1%),
+e as séries ON com algum dia zerado."""
+import math
+import sys
+from pathlib import Path
+
+import polars as pl
+
+pl.Config.set_tbl_rows(80)
+pl.Config.set_tbl_cols(14)
+pl.Config.set_fmt_str_lengths(50)
+pl.Config.set_tbl_width_chars(230)
+out = Path(sys.argv[1])
+out.mkdir(parents=True, exist_ok=True)
+pares = [a.split("=", 1) for a in sys.argv[2:]]
+ref_nome, ref = pares[0][0], Path(pares[0][1])
+k = ["company_id", "especie", "data"]
+
+
+def ler(d, n):
+    return pl.read_parquet(Path(d) / f"{n}.parquet")
+
+
+def resumo(nome, d):
+    di, cb, cl = ler(d, "acoes_diarias"), ler(d, "conferencia_b3_atual"), ler(d, "classes_pn")
+    neg = {c: di.filter(pl.col(c) < 0).height for c in ("emitidas", "circulacao", "tesouraria") if c in di.columns}
+    b3 = {e: (cb.filter(pl.col(f"dif_log_{e}").is_not_null()).height, int((cb[f"dif_log_{e}"].abs() < math.log(1.01)).sum()))
+          for e in ("on", "pn") if f"dif_log_{e}" in cb.columns}
+    zer = di.filter(pl.col("especie") == "ON").group_by("company_id").agg((pl.col("emitidas") == 0).sum().alias("dias_zero"),
+                                                                         pl.col("data").filter(pl.col("emitidas") == 0).min().alias("de")).filter(pl.col("dias_zero") > 0)
+    print(f"[{nome}] negativos: {neg} | B3 (comparadas, a 1%): {b3} | classes_pn linhas: {cl.height} | séries ON com dia zerado: {zer.height}")
+    zer.sort("company_id").write_csv(out / f"on_com_dia_zero_{nome}.csv")
+    return di, cl, cb
+
+
+r_di, r_cl, r_cb = resumo(ref_nome, ref)
+r_cf = ler(ref, "conferencia_ancoras")
+for nome, d in pares[1:]:
+    di, cl, cb = resumo(nome, d)
+    j = r_di.select(*k, pl.col("emitidas").alias("e_ref"), pl.col("circulacao").alias("c_ref")).join(
+        di.select(*k, pl.col("emitidas").alias("e_alt"), pl.col("circulacao").alias("c_alt")), on=k, how="full", coalesce=True)
+    dif = j.filter(~((pl.col("e_ref") - pl.col("e_alt")).abs() <= 1e-6 * pl.col("e_ref").abs()).fill_null(False))
+    ser = dif.group_by("company_id", "especie").agg(pl.len().alias("dias"), pl.col("data").min().alias("de"), pl.col("data").max().alias("ate"),
+                                                   pl.col("e_ref").first(), pl.col("e_alt").first()).sort("company_id", "especie")
+    print(f"  {nome} x {ref_nome}: séries com dia diferente {ser.height}, dias {dif.height}; classes_pn iguais: {cl.sort(pl.all()).equals(r_cl.sort(pl.all()))}")
+    ser.write_csv(out / f"series_{nome}_x_{ref_nome}.csv")
+    if ser.height:
+        print(ser.head(40))
+    cf = ler(d, "conferencia_ancoras")
+    kk = ["company_id", "especie", "data", "fonte"]
+    m = r_cf.select(*kk, pl.col("tratamento").alias("t_ref"), pl.col("ancora").alias("a_ref")).join(
+        cf.select(*kk, pl.col("tratamento").alias("t_alt"), pl.col("ancora").alias("a_alt")), on=kk, how="full", coalesce=True).filter(
+        pl.col("t_ref").ne_missing(pl.col("t_alt")))
+    m.sort(kk).write_csv(out / f"tratamentos_{nome}_x_{ref_nome}.csv")
+    print(f"  âncoras com tratamento diferente: {m.height}")
+    if m.height:
+        print(m.group_by("fonte", "t_ref", "t_alt").len().sort("len", descending=True))

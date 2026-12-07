@@ -1,0 +1,21 @@
+"""Roda um v2_06_acoes.py sobre uma cópia dos insumos da camada (pasta de trabalho), sem tocar a camada da versão.
+Uso: python -I rodar_v2_06_isolado.py <v2_06_acoes.py> <camada_scripts_da_2.24 (comum.py)> <dados_origem> <dados_trabalho>"""
+import importlib.util
+import runpy
+import shutil
+import sys
+from pathlib import Path
+
+script, camada_scripts, origem, trabalho = map(Path, sys.argv[1:5])
+INSUMOS = ("cvm_composicao", "fre_capital", "fre_distribuicao", "fre_aumento", "fre_tesouraria", "fre_capital_classe", "eventos",
+           "pregoes", "tickers_v2")
+trabalho.mkdir(parents=True, exist_ok=True)
+for n in INSUMOS:
+    shutil.copy2(origem / f"{n}.parquet", trabalho / f"{n}.parquet")
+spec = importlib.util.spec_from_file_location("comum", camada_scripts / "comum.py")
+comum = importlib.util.module_from_spec(spec)
+sys.modules["comum"] = comum
+spec.loader.exec_module(comum)
+comum.DADOS = trabalho
+comum.registrar = lambda *a, **k: None
+runpy.run_path(str(script), run_name="__main__")

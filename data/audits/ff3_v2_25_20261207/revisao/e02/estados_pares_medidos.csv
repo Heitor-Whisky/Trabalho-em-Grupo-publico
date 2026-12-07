@@ -1,0 +1,33 @@
+motivo,company_id,especie,doc_id,estado_desde,estado_ate,emitidas,descartado_por_inconsistencia,evidencia_exclusao
+escala_10^1,BR_CVM_006815,ON,115629,2022-05-31,,12504967.0,true,interna_quantidade_impossivel_contra_fre
+classe_copia_da_outra_especie,BR_CVM_007510,PN,109229,2021-10-31,2022-02-28,73334.0,true,interna_quantidade_impossivel_contra_fre
+classe_copia_da_outra_especie,BR_CVM_007510,PN,109229,2022-02-28,,73334.0,true,posterior_reapresentacao_do_documento
+escala_10^1,BR_CVM_009393,ON,130192,2023-08-31,,434038490.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^1,BR_CVM_011258,ON,59131,2016-08-31,,97437783.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^1,BR_CVM_011258,PN,59131,2016-08-31,,21002999.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^3,BR_CVM_014311,PN,154946,2026-02-28,2026-04-30,1000.0,true,contemporanea
+escala_10^3,BR_CVM_014311,PN,154946,2026-04-30,,1000.0,false,nenhuma
+escala_10^1,BR_CVM_016306,ON,141256,2024-08-31,,200000000.0,true,interna_quantidade_impossivel_contra_fre
+capital_em_reais,BR_CVM_020451,ON,60651,2016-11-30,,512438000.0,true,interna_quantidade_impossivel_contra_fre
+JBS 2011,BR_CVM_020575,ON,10174,2011-07-31,,493972715.0,false,nenhuma
+JBS 2011,BR_CVM_020575,ON,11164,2011-08-31,2011-09-30,2567471476.0,false,nenhuma
+JBS 2011,BR_CVM_020575,ON,11164,2011-09-30,,2567471476.0,true,posterior
+JBS 2011,BR_CVM_020575,ON,11563,2011-09-30,2011-11-30,493972715.0,false,nenhuma
+JBS 2011,BR_CVM_020575,ON,11563,2011-11-30,,493972715.0,true,posterior
+JBS 2011,BR_CVM_020575,ON,12967,2011-11-30,,3061444191.0,true,posterior
+escala_10^1,BR_CVM_020630,ON,153540,2025-11-30,,24221530.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^1,BR_CVM_020630,ON,161557,2026-10-31,,24221530.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^1,BR_CVM_020630,ON,162709,2026-11-30,,24221530.0,true,interna_quantidade_impossivel_contra_fre
+classe_copia_da_outra_especie,BR_CVM_020800,PN,155185,2026-03-31,,65143.0,true,interna_quantidade_impossivel_contra_fre
+capital_em_reais,BR_CVM_022055,ON,67798,2017-08-31,,899597000.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^1,BR_CVM_022179,ON,131594,2023-10-31,,630850000.0,true,interna_quantidade_impossivel_contra_fre
+classe_copia_da_outra_especie,BR_CVM_023574,PN,160721,2026-08-31,,2866765400.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^2,BR_CVM_023574,ON,162471,2026-11-30,,28667654000.0,true,interna_quantidade_impossivel_contra_fre
+classe_copia_da_outra_especie,BR_CVM_023574,PN,162471,2026-11-30,,2866765400.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^1,BR_CVM_025186,ON,119647,2022-08-31,,22093460790.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^1,BR_CVM_025526,ON,135364,2024-03-31,2024-07-31,3645425520.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^1,BR_CVM_025526,ON,135364,2024-07-31,,3645425520.0,true,posterior_reapresentacao_do_documento
+escala_10^1,BR_CVM_025585,ON,155318,2026-03-31,,54320445380.0,true,interna_quantidade_impossivel_contra_fre
+capital_em_reais,BR_CVM_027650,ON,156134,2026-04-30,,120115000.0,true,interna_quantidade_impossivel_contra_fre
+capital_em_reais,BR_CVM_027650,ON,162720,2026-11-30,,120115000.0,true,interna_quantidade_impossivel_contra_fre
+escala_10^2,BR_CVM_027707,ON,152990,2025-11-30,,3788605704.0,true,interna_quantidade_impossivel_contra_fre

@@ -1,0 +1,117 @@
+"""Revisão independente da 2.25 (07/12/2026): itens 1, 5 e 7 na camada (v2_06_acoes.py e comum.py da camada). Uso: python -I patch_rev_camada.py <ff3_v2_25>"""
+import sys
+from pathlib import Path
+
+base = Path(sys.argv[1]) / "camada_dados" / "scripts"
+
+
+def troca(p, pares):
+    raw = p.read_bytes()
+    crlf = b"\r\n" in raw
+    t = raw.decode("utf8").replace("\r\n", "\n")
+    for a, b in pares:
+        assert t.count(a) == 1, (p.name, a[:80], t.count(a))
+        t = t.replace(a, b)
+    if crlf:
+        t = t.replace("\n", "\r\n")
+    p.write_bytes(t.encode("utf8"))
+
+
+troca(base / "comum.py", [(
+    'ANO_INI, ANO_FIM = 2010, 2026\n',
+    'ANO_INI, ANO_FIM = 2010, 2026\n'
+    '# v2.25 (revisão independente de 07/12/2026): regras ainda sem decisão do pesquisador, cada uma atrás de uma chave com nome, registrada no manifesto\n'
+    '# da v2_06. A variável de ambiente só serve para medir a regra ligada e desligada; o valor usado fica no manifesto.\n'
+    'import os as _os  # noqa: E402\n'
+    'PORTAO_FRE_CONFIRMADO = _os.environ.get("FF3_PORTAO_FRE_CONFIRMADO", "1") == "1"   # FRE que muda a série depois do 1º ITR só vale se a âncora seguinte o confirmar\n'
+    'ZERO_REGRA = _os.environ.get("FF3_ZERO_REGRA", "atual")                            # item 7: atual | i | ii | iii (medição)\n'
+    'REINICIO_COM_TESTES = _os.environ.get("FF3_REINICIO_COM_TESTES", "1") == "1"      # item 7: o reinício após zero passa pelos testes dos outros ramos\n'
+    'assert ZERO_REGRA in ("atual", "i", "ii", "iii"), ZERO_REGRA\n')])
+
+troca(base / "v2_06_acoes.py", [
+    ('from comum import DADOS, EVENTOS_B, EVENTOS_NOVOS, registrar\n',
+     'from comum import DADOS, EVENTOS_B, EVENTOS_NOVOS, PORTAO_FRE_CONFIRMADO, REINICIO_COM_TESTES, ZERO_REGRA, registrar\n'),
+    ('def serie(ancs, evs, incs, t0, t1, barras=(), capitais=()):\n',
+     'def _ordem_fonte(f):\n'
+     '    """v2.25 (revisão, item 5): empate de âncoras na mesma data como no e04: ITR/DFP antes de FRE, depois a B3 (antes: a ordem vinha do valor)."""\n'
+     '    return 0 if f is not None and f.startswith("ITR") else 1 if f == "FRE" else 2\n'
+     '\n'
+     '\n'
+     'def serie(ancs, evs, incs, t0, t1, barras=(), capitais=(), outra_pos=frozenset()):\n'),
+    ('    itens.sort(key=lambda x: (x[0], x[1]))\n',
+     '    itens.sort(key=lambda x: (x[0], x[1], _ordem_fonte(x[4]) if x[2] == "anc" else 0))\n'),
+    ('    def proxima_bruta(j):\n',
+     '    def zero_vale(j, d, f):\n'
+     '        """v2.25 (revisão, item 7): o zero documentado vale como passo? atual: sempre; i: só quando o mesmo documento traz a outra espécie\n'
+     '        positiva; ii: só quando a âncora seguinte de OUTRA fonte também é zero; iii: zero do FRE não derruba a série se o ITR/DFP seguinte é positivo."""\n'
+     '        if ZERO_REGRA == "i":\n'
+     '            return (d, f) in outra_pos\n'
+     '        if ZERO_REGRA == "ii":\n'
+     '            for x in itens[j + 1:]:\n'
+     '                if x[2] == "anc" and x[3] is not None and x[4] != f:\n'
+     '                    return x[3] == 0\n'
+     '            return False\n'
+     '        if ZERO_REGRA == "iii" and f == "FRE":\n'
+     '            for x in itens[j + 1:]:\n'
+     '                if x[2] == "anc" and x[3] is not None and x[4] is not None and x[4].startswith("ITR"):\n'
+     '                    return x[3] == 0\n'
+     '        return True\n'
+     '\n'
+     '    def proxima_bruta(j):\n'),
+    ('    j = primeiro\n    while j + 1 < len(itens):\n',
+     '    q_antes_zero = None\n    j = primeiro\n    while j + 1 < len(itens):\n'),
+    ('                if v == 0 and q > 0 and isolada(j, q):\n'
+     '                    trat = "zero_isolado_ignorado"\n'
+     '                elif v == 0:\n'
+     '                    trat = "zero_documentado" if q > 0 else "confere"\n'
+     '                    q = 0.0\n'
+     '                elif proxima_bruta(j) == 0:\n'
+     '                    trat = "ancora_isolada_ignorada"    # positivo entre zeros (a âncora seguinte volta a zero): erro isolado\n'
+     '                else:\n'
+     '                    trat = "reinicio_apos_zero"\n'
+     '                    q = v\n',
+     '                nx = proxima_ancora(j) if v > 0 else None\n'
+     '                if v == 0 and q > 0 and isolada(j, q):\n'
+     '                    trat = "zero_isolado_ignorado"\n'
+     '                elif v == 0 and q > 0 and not zero_vale(j, d, f):\n'
+     '                    trat = "zero_nao_confirmado_ignorado"      # v2.25 (revisão, item 7): opção de medição i, ii ou iii\n'
+     '                elif v == 0:\n'
+     '                    trat = "zero_documentado" if q > 0 else "confere"\n'
+     '                    if q > 0:\n'
+     '                        q_antes_zero = q\n'
+     '                    q = 0.0\n'
+     '                elif proxima_bruta(j) == 0:\n'
+     '                    trat = "ancora_isolada_ignorada"    # positivo entre zeros (a âncora seguinte volta a zero): erro isolado\n'
+     '                # v2.25 (revisão, item 7): o reinício passa pelos mesmos testes dos outros ramos (capital em reais, escala 10^k contra o nível\n'
+     '                # anterior ao zero sem confirmação adiante, FRE não confirmado pela âncora seguinte)\n'
+     '                elif REINICIO_COM_TESTES and f.startswith("ITR") and capital_em_reais(e or d, v, f):\n'
+     '                    trat = "capital_em_reais_ignorado"\n'
+     '                elif REINICIO_COM_TESTES and q_antes_zero and abs(math.log(v / q_antes_zero)) > 0.2 \\\n'
+     '                        and abs(math.log(v / q_antes_zero) / math.log(10) - round(math.log(v / q_antes_zero) / math.log(10))) < 0.01 \\\n'
+     '                        and not confirmada_adiante(j, v):\n'
+     '                    trat = "escala_suspeita_ignorada"\n'
+     '                elif REINICIO_COM_TESTES and PORTAO_FRE_CONFIRMADO and f == "FRE" and depois_do_1o_itr(j) and nx is not None and nx < v / 2:\n'
+     '                    trat = "fre_nao_confirmado_ignorado"\n'
+     '                else:\n'
+     '                    trat = "reinicio_apos_zero"\n'
+     '                    q = v\n'),
+    ('                elif f == "FRE" and depois_do_1o_itr(j) and (nx := proxima_ancora(j))',
+     '                elif PORTAO_FRE_CONFIRMADO and f == "FRE" and depois_do_1o_itr(j) and (nx := proxima_ancora(j))'),
+    ('    linhas, confs, infs = [], [], []\n',
+     '    # v2.25 (revisão, item 7, opção i): (companhia, espécie) -> datas/fontes em que o mesmo documento traz a OUTRA espécie positiva\n'
+     '    _pos = anc.filter(pl.col("emitidas") > 0).select("company_id", pl.when(pl.col("especie") == "ON").then(pl.lit("PN")).otherwise(pl.lit("ON")).alias("especie"),\n'
+     '                                                    "data", "fonte")\n'
+     '    outra = {}\n'
+     '    for r_ in _pos.iter_rows(named=True):\n'
+     '        outra.setdefault((r_["company_id"], r_["especie"]), set()).add((r_["data"], r_["fonte"]))\n'
+     '    linhas, confs, infs = [], [], []\n'),
+    ('        passos, conf, inferidos = serie(ancs, ev_l, inc_l, t0, t1, b, cap)\n',
+     '        op = frozenset(outra.get((cid, esp), ()))\n'
+     '        passos, conf, inferidos = serie(ancs, ev_l, inc_l, t0, t1, b, cap, op)\n'),
+    ('            passos, conf, _ = serie(ancs, ev_l + inferidos, inc_l, t0, t1, b, cap)\n',
+     '            passos, conf, _ = serie(ancs, ev_l + inferidos, inc_l, t0, t1, b, cap, op)\n'),
+    ('               DADOS / "conferencia_b3_atual.parquet"])\n',
+     '               DADOS / "conferencia_b3_atual.parquet"],\n'
+     '              {"chaves_v2_25": {"PORTAO_FRE_CONFIRMADO": PORTAO_FRE_CONFIRMADO, "ZERO_REGRA": ZERO_REGRA, "REINICIO_COM_TESTES": REINICIO_COM_TESTES}})\n'),
+])
+print("ok")

@@ -1,0 +1,200 @@
+"""Revisão independente da 2.25 (07/12/2026): itens 1, 2, 3, 4, 5 e 8 no e02 e no comum.py dos scripts. Uso: python -I patch_rev_e02.py <ff3_v2_25>"""
+import sys
+from pathlib import Path
+
+base = Path(sys.argv[1]) / "scripts"
+
+
+def troca(p, pares):
+    raw = p.read_bytes()
+    crlf = b"\r\n" in raw
+    t = raw.decode("utf8").replace("\r\n", "\n")
+    for a, b in pares:
+        assert t.count(a) == 1, (p.name, a[:90], t.count(a))
+        t = t.replace(a, b)
+    if crlf:
+        t = t.replace("\n", "\r\n")
+    p.write_bytes(t.encode("utf8"))
+
+
+troca(base / "comum.py", [(
+    'RAD_LISTA = FONTES / "recuperacoes_v225" / "rad_versoes" / "lista.csv"\n',
+    'RAD_LISTA = FONTES / "recuperacoes_v225" / "rad_versoes" / "lista.csv"\n'
+    '# v2.25 (revisão independente de 07/12/2026, item 3): a coleta fechada grava em fontes o sha256 e o nº de linhas da lista e o sha256 de trechos.csv\n'
+    '# (conferencia_coleta.json); o e02 confere na partida. Documento da lista sem quadro de capital só fica fora se estiver em sem_quadro_conferidos.csv\n'
+    '# (id_rad, causa), conferido à mão; senão a rodada para. Com FF3_RAD_VERSOES (teste leve), os dois arquivos vêm da pasta de teste e o caminho vai ao manifesto.\n'
+    'RAD_VERSOES_TESTE = "FF3_RAD_VERSOES" in os.environ\n'
+    '_RAD_DIR_CONF = RAD_VERSOES if RAD_VERSOES_TESTE else FONTES / "recuperacoes_v225" / "rad_versoes"\n'
+    'RAD_CONFERENCIA = _RAD_DIR_CONF / "conferencia_coleta.json"\n'
+    'RAD_SEM_QUADRO_CONFERIDOS = _RAD_DIR_CONF / "sem_quadro_conferidos.csv"\n'
+    '# v2.25 (revisão, item 1): regras ainda sem decisão do pesquisador, cada uma atrás de uma chave com nome, registrada no manifesto do e02. A variável de\n'
+    '# ambiente só serve para medir a regra ligada e desligada.\n'
+    'REGRA_A_DUAS_PASSADAS = os.environ.get("FF3_REGRA_A_DUAS_PASSADAS", "1") == "1"     # regra (a): FRE de comparação não descartado por uma 1ª triagem\n'
+    'RAD_NA_PRINCIPAL = os.environ.get("FF3_RAD_NA_PRINCIPAL", "0") == "1"               # versões do RAD também fora da contemporânea (padrão: só nela)\n'
+    'B2_VIZINHO_CONCORDANTE = os.environ.get("FF3_B2_VIZINHO_CONCORDANTE", "0") == "1"   # item 8 (medição): vizinho seguinte do B2 só não condena o FRE\n'
+    'CHAVES_V2_25 = {"REGRA_A_DUAS_PASSADAS": REGRA_A_DUAS_PASSADAS, "RAD_NA_PRINCIPAL": RAD_NA_PRINCIPAL, "B2_VIZINHO_CONCORDANTE": B2_VIZINHO_CONCORDANTE,\n'
+    '                "RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}\n')])
+
+e02 = base / "e02_documentos_acoes.py"
+troca(e02, [
+    # item 4: formato antigo na ordem validada em ler_amostra_rad.py (autorização mais recente, depois o tipo)
+    ('    # prioridade crescente; dentro dela, autorização mais recente (data vazia por último)\n'
+     '    lin.sort(key=lambda x: (x[0], "".join(chr(0x10FFFF - ord(ch)) for ch in x[1]) if x[1] else "\\U0010FFFF"))\n'
+     '    p, dt, t, on, pn, vc = lin[0]\n',
+     '    # formato antigo (CapitalSocial.xml): autorização mais recente, depois o tipo (integralizado > emitido > subscrito): a ordem validada na amostra do RAD\n'
+     '    # (ler_amostra_rad.py, 07/12/2026). Formato novo: tipo, depois a autorização mais recente (a mesma de fre_emitidas nos dados abertos). Data vazia por último.\n'
+     '    desc = lambda s: "".join(chr(0x10FFFF - ord(ch)) for ch in s) if s else "\\U0010FFFF"\n'
+     '    lin.sort(key=lambda x: (desc(x[1]), x[0]) if x[6] else (x[0], desc(x[1])))\n'
+     '    p, dt, t, on, pn, vc, _ant = lin[0]\n'),
+    ('                    lin.append((cod[c][1], dt, cod[c][0], _num_br(g(b"QuantidadeAcoesOrdinarias")), _num_br(g(b"QuantidadeAcoesPreferenciais")), _num_br(g(b"ValorCapitalSocial"))))\n',
+     '                    lin.append((cod[c][1], dt, cod[c][0], _num_br(g(b"QuantidadeAcoesOrdinarias")), _num_br(g(b"QuantidadeAcoesPreferenciais")), _num_br(g(b"ValorCapitalSocial")), True))\n'),
+    # item 4: formato novo por registro (cada campo do MESMO registro: o trecho entre um <TipoCapital> e o seguinte)
+    ('        for bl in _re.finditer(rb"<InformacoesCapitalSocial>(.*?)</InformacoesCapitalSocial>", b, _re.S):\n'
+     '            for m in _re.finditer(rb"<TipoCapital>(.*?)</TipoCapital>.*?<DataAutorizacao>(.*?)</DataAutorizacao>.*?<ValorCapital>(.*?)</ValorCapital>.*?"\n'
+     '                                  rb"<QtdAcoesOrdinarias>(.*?)</QtdAcoesOrdinarias>\\s*<QtdAcoesPreferenciais>(.*?)</QtdAcoesPreferenciais>", bl.group(1), _re.S):\n'
+     '                t = m.group(1).decode("utf-8", "replace").strip()\n'
+     '                if t in PRIOR:\n'
+     '                    d = m.group(2).decode("utf-8", "replace").strip()\n'
+     '                    iso = f"{d[6:10]}-{d[3:5]}-{d[0:2]}" if len(d) == 10 else ""\n'
+     '                    lin.append((PRIOR[t], iso, t, _num_br(m.group(4).decode()), _num_br(m.group(5).decode()), _num_br(m.group(3).decode())))\n',
+     '        for bl in _re.finditer(rb"<InformacoesCapitalSocial>(.*?)</InformacoesCapitalSocial>", b, _re.S):\n'
+     '            corpo = bl.group(1)\n'
+     '            ini = [m.start() for m in _re.finditer(rb"<TipoCapital>", corpo)] + [len(corpo)]\n'
+     '            for a_, b_ in zip(ini[:-1], ini[1:]):\n'
+     '                reg_ = corpo[a_:b_]\n'
+     '                g = lambda tag: (lambda m_: m_.group(1).decode("utf-8", "replace").strip() if m_ else None)(\n'
+     '                    _re.search(rb"<" + tag + rb">(.*?)</" + tag + rb">", reg_, _re.S))\n'
+     '                t = g(b"TipoCapital")\n'
+     '                if t in PRIOR:\n'
+     '                    d = g(b"DataAutorizacao") or ""\n'
+     '                    iso = f"{d[6:10]}-{d[3:5]}-{d[0:2]}" if len(d) == 10 else ""\n'
+     '                    lin.append((PRIOR[t], iso, t, _num_br(g(b"QtdAcoesOrdinarias")), _num_br(g(b"QtdAcoesPreferenciais")), _num_br(g(b"ValorCapital")), False))\n'),
+    # item 1 e 3: RAD só na contemporânea; conferência da coleta na partida
+    ('    if _cm.CRITERIO == "retrospectiva_sem_coleta_enet":\n'
+     '        _RAD_CACHE["r"] = vazio\n'
+     '        return vazio\n'
+     '    lista = E.ler_csv(_cm.RAD_LISTA, infer_schema_length=0)\n'
+     '    idx = _cm.RAD_VERSOES / "trechos.csv"\n'
+     '    tre = E.ler_csv(idx, infer_schema_length=0) if idx.exists() else',
+     '    if _cm.CRITERIO == "retrospectiva_sem_coleta_enet" or (_cm.CRITERIO != "contemporanea" and not _cm.RAD_NA_PRINCIPAL):\n'
+     '        # v2.25 (revisão, item 1): RAD_NA_PRINCIPAL = False: as versões do RAD só entram na contemporânea até a decisão do pesquisador\n'
+     '        _RAD_CACHE["r"] = vazio\n'
+     '        return vazio\n'
+     '    import io as _io\n'
+     '    if not _cm.RAD_CONFERENCIA.exists():\n'
+     '        raise SystemExit(f"v2.25 (d): {_cm.RAD_CONFERENCIA} não existe (coleta do RAD não fechada). A rodada para.")\n'
+     '    conf = _j.loads(E.ler_bytes(_cm.RAD_CONFERENCIA))\n'
+     '    lb = E.ler_bytes(_cm.RAD_LISTA)\n'
+     '    lista = pl.read_csv(_io.BytesIO(lb), infer_schema_length=0)\n'
+     '    if _h.sha256(lb).hexdigest() != conf["lista_sha256"] or lista.height != int(conf["lista_linhas"]):\n'
+     '        raise SystemExit(f"v2.25 (d): lista do RAD difere da conferida na coleta (sha256/linhas: {lista.height} x {conf[\'lista_linhas\']}). A rodada para.")\n'
+     '    idx = _cm.RAD_VERSOES / "trechos.csv"\n'
+     '    tb = E.ler_bytes(idx) if idx.exists() else b""\n'
+     '    if _h.sha256(tb).hexdigest() != conf["trechos_csv_sha256"]:\n'
+     '        raise SystemExit(f"v2.25 (d): {idx} difere do sha256 gravado no fim da coleta. A rodada para.")\n'
+     '    sq = _cm.RAD_SEM_QUADRO_CONFERIDOS\n'
+     '    sem_quadro_ok = set(pl.read_csv(_io.BytesIO(E.ler_bytes(sq)), infer_schema_length=0)["id_rad"].to_list()) if sq.exists() else set()\n'
+     '    tre = pl.read_csv(_io.BytesIO(tb), infer_schema_length=0) if tb else'),
+    ('    rf, ri, reg = [], [], []\n    for r in lista.sort(',
+     '    rf, ri, reg, parar = [], [], [], []\n    for r in lista.sort('),
+    ('            if c is None or c["ON"] is None:\n'
+     '                reg.append({"id_rad": r["id_rad"], "decisao": "sem_quadro_de_capital_emitido (só autorizado ou vazio): fica fora"})\n'
+     '                continue\n',
+     '            if c is None or c["ON"] is None:\n'
+     '                # v2.25 (revisão, item 3): só fica fora se conferido à mão (sem_quadro_conferidos.csv); senão a rodada para com a lista\n'
+     '                if r["id_rad"] in sem_quadro_ok:\n'
+     '                    reg.append({"id_rad": r["id_rad"], "decisao": "sem_quadro_de_capital_emitido (conferido em sem_quadro_conferidos.csv): fica fora"})\n'
+     '                else:\n'
+     '                    parar.append({"id_rad": r["id_rad"], "tipo_doc": "FRE", "causa": "sem_quadro_de_capital_emitido", "detalhe": ""})\n'
+     '                continue\n'),
+    ('            if on is None and pn is None:\n'
+     '                reg.append({"id_rad": r["id_rad"], "decisao": "sem_composicao_do_capital: fica fora"})\n'
+     '                continue\n'
+     '            ref = __import__("datetime").date.fromisoformat(r["data_referencia"][:10])\n',
+     '            if on is None and pn is None:\n'
+     '                if r["id_rad"] in sem_quadro_ok:\n'
+     '                    reg.append({"id_rad": r["id_rad"], "decisao": "sem_composicao_do_capital (conferido em sem_quadro_conferidos.csv): fica fora"})\n'
+     '                else:\n'
+     '                    parar.append({"id_rad": r["id_rad"], "tipo_doc": r["tipo_doc"], "causa": "sem_composicao_do_capital", "detalhe": ""})\n'
+     '                continue\n'
+     '            if x.get("data_ref") not in (None, r["data_referencia"][:10]):\n'
+     '                # v2.25 (revisão, item 3): referência do XML diferente da lista = documento que falta (a rodada para)\n'
+     '                parar.append({"id_rad": r["id_rad"], "tipo_doc": r["tipo_doc"], "causa": "referencia_do_xml_difere_da_lista",\n'
+     '                              "detalhe": f"xml {x.get(\'data_ref\')} x lista {r[\'data_referencia\'][:10]}"})\n'
+     '                continue\n'
+     '            ref = __import__("datetime").date.fromisoformat(r["data_referencia"][:10])\n'),
+    ('            reg.append({"id_rad": r["id_rad"], "decisao": "incluido" + ("" if x.get("data_ref") in (None, r["data_referencia"][:10]) else f" (data de referência do XML {x.get(\'data_ref\')})")})\n'
+     '    out = (',
+     '            reg.append({"id_rad": r["id_rad"], "decisao": "incluido"})\n'
+     '    if parar:\n'
+     '        destino = _cm.LOGS / "rad_versoes_sem_quadro_ou_referencia.csv"\n'
+     '        pl.DataFrame(parar, schema={"id_rad": pl.String, "tipo_doc": pl.String, "causa": pl.String, "detalhe": pl.String}).sort("id_rad").write_csv(destino)\n'
+     '        raise SystemExit(f"v2.25 (d): {len(parar)} documentos da lista do RAD sem quadro de capital (não conferidos) ou com referência diferente; lista em {destino}. "\n'
+     '                         "A rodada para.")\n'
+     '    out = ('),
+    # item 8 (medição): B2 com vizinho concordante
+    ('            if rn is not None and g["tipo_doc"][i] == "FRE":                      # v2.25 (b): B2\n'
+     '                ap = g["data_autorizacao_17_1"][i]\n'
+     '                if ap is not None and g["data_ref_efetiva"][i + 1] < ap:\n'
+     '                    rn = None\n',
+     '            rn_b2 = None\n'
+     '            if rn is not None and g["tipo_doc"][i] == "FRE":                      # v2.25 (b): B2\n'
+     '                ap = g["data_autorizacao_17_1"][i]\n'
+     '                if ap is not None and g["data_ref_efetiva"][i + 1] < ap:\n'
+     '                    rn_b2, rn = rn, None\n'),
+    ('            res.append((cid, esp, g["doc_id"][i], g["versao"][i], g["tipo_doc"][i], flag, ev_tipo, rp, rn))\n',
+     '            if flag and rn_b2 is not None and _cm_b2.B2_VIZINHO_CONCORDANTE and abs(rn_b2) <= L2:\n'
+     '                # item 8 (medição): o vizinho do B2 não condena o FRE, mas, se concorda com ele (até 2x), o FRE não cai\n'
+     '                flag, ev_tipo = False, "nenhuma"\n'
+     '            res.append((cid, esp, g["doc_id"][i], g["versao"][i], g["tipo_doc"][i], flag, ev_tipo, rp, rn))\n'),
+    ('def triagem(emit, ev):\n', 'import comum as _cm_b2  # noqa: E402\n\n\ndef triagem(emit, ev):\n'),
+    # item 2: k de 1 a 3; potência só por evento; fluxo sem entrega não é conhecido
+    ('        F = math.exp(sum(math.log(x) for (dx, x) in _EV_D225.get(chave, []) if lo < dx <= hi))\n'
+     '        somas = _somas_fluxos(chave, lo, hi, corte)\n',
+     '        F = math.exp(sum(math.log(x) for (dx, x) in _EV_D225.get(chave, []) if lo < dx <= hi))\n'
+     '        somas = _somas_fluxos(chave, lo, hi, corte) if corte is not None else [0.0]     # item 2: sem data de entrega nada é conhecido\n'),
+    ('            k = round(lr / L10)\n'
+     '            if k != 0 and abs(lr - k * L10) <= _TOL_P10:\n',
+     '            k = round(lr / L10)\n'
+     '            if 1 <= abs(k) <= 3 and abs(lr - k * L10) <= _TOL_P10:          # item 2: só x10, x100, x1000 (decisão de 07/12)\n'),
+    ('        if crit is None and q_fre == 0 and not any(lo < d_ <= hi and (e_ is None or e_ <= corte) and q_ > 0 for',
+     '        if crit is None and q_fre == 0 and not any(lo < d_ <= hi and e_ is not None and corte is not None and e_ <= corte and q_ > 0 for'),
+    ('                if abs(l10 - round(l10)) <= math.log10(1.02):\n',
+     '                if abs(round(l10)) <= 3 and abs(l10 - round(l10)) <= math.log10(1.02):\n'),
+    ('        fora.append({**{k: r[k] for k in kd}, "especie": r["especie"]})\n',
+     '        # item 2: a potência de 10 vem só do evento? (sem os eventos entre as referências, a razão ITR/FRE não seria 10^k): registrado à parte\n'
+     '        so_ev = False\n'
+     '        if crit.startswith("escala") and abs(math.log(F)) > 1e-9:\n'
+     '            brutas = [x for x in ((q_fre + s_) if rf <= ri else (q_fre - s_) for s_ in somas) if x and x > 0]\n'
+     '            so_ev = not any(1 <= abs(round(math.log(q_itr / x) / L10)) <= 3 and abs(math.log(q_itr / x) - round(math.log(q_itr / x) / L10) * L10) <= _TOL_P10\n'
+     '                            for x in brutas)\n'
+     '        fora.append({**{k: r[k] for k in kd}, "especie": r["especie"]})\n'),
+    ('                    "esperada": esperadas[0] if esperadas else None, "valor_capital_fre": _VALOR_CAPITAL_D225.get(str(r["doc_fre"]))})\n',
+     '                    "esperada": esperadas[0] if esperadas else None, "valor_capital_fre": _VALOR_CAPITAL_D225.get(str(r["doc_fre"])),\n'
+     '                    "fator_eventos": F, "potencia_so_por_evento": so_ev})\n'),
+    # item 1: duas passadas atrás da chave
+    ('    fre_fora = triagem(emit0, ev).filter(pl.col("tipo_doc") == "FRE", pl.col("descartado_por_inconsistencia")).select(*kd, "especie")\n',
+     '    if _cm_b2.REGRA_A_DUAS_PASSADAS:\n'
+     '        fre_fora = triagem(emit0, ev).filter(pl.col("tipo_doc") == "FRE", pl.col("descartado_por_inconsistencia")).select(*kd, "especie")\n'
+     '    else:                                                                   # chave desligada: FRE de comparação sem a 1ª triagem\n'
+     '        fre_fora = emit0.select(*kd, "especie").clear()\n'),
+    # item 5: pre determinístico
+    ('        *kd, "especie", "_p").unique(kd + ["especie"], keep="first").drop("_p")\n',
+     '        *kd, "especie", "_p").unique(kd + ["especie"], keep="first", maintain_order=True).drop("_p").sort(*kd, "especie")\n'),
+    # item 5: valor do capital por doc_id com ordenação completa
+    ('        _VALOR_CAPITAL_D225 = {str(r_["doc_id"]): r_["valor_capital"] for r_ in fre.filter(pl.col("valor_capital").is_not_null()).select("doc_id", "valor_capital").unique("doc_id").iter_rows(named=True)}\n',
+     '        _VALOR_CAPITAL_D225 = valor_capital_por_doc(fre)\n'
+     '        E.extra["chaves_v2_25"] = dict(_cm.CHAVES_V2_25)                 # v2.25 (revisão, item 1): chaves e caminho do RAD no manifesto\n'),
+    ('def impossiveis_contra_fre(emit, ev, kd):\n',
+     'def valor_capital_por_doc(fre):\n'
+     '    """v2.25 (revisão, item 5): valor do capital (R$) de cada FRE, com ordenação completa e a primeira linha (determinístico)."""\n'
+     '    v = fre.filter(pl.col("valor_capital").is_not_null()).select(pl.col("doc_id").cast(pl.String), "versao", "valor_capital")\n'
+     '    v = v.sort("doc_id", "versao", "valor_capital").unique("doc_id", keep="first", maintain_order=True)\n'
+     '    return {r_["doc_id"]: r_["valor_capital"] for r_ in v.iter_rows(named=True)}\n'
+     '\n'
+     '\n'
+     'def impossiveis_contra_fre(emit, ev, kd):\n'),
+    ('        E.gravar(pl.DataFrame(_IMPOSSIVEIS_D225, infer_schema_length=None) if _IMPOSSIVEIS_D225 else',
+     '        E.gravar(pl.DataFrame(_IMPOSSIVEIS_D225, infer_schema_length=None).sort("company_id", "tipo_doc", "doc_id", "versao", "especie") if _IMPOSSIVEIS_D225 else'),
+])
+print("ok")

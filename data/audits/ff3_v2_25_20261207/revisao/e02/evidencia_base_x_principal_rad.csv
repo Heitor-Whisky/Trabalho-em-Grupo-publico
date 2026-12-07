@@ -1,0 +1,6 @@
+company_id,tipo_doc,doc_id,versao,especie,data_ref,emitidas,ev_base,ev_principal_rad
+BR_CVM_006815,DFP,115629,1,ON,2021-12-31,12504967.0,interna_quantidade_impossivel_contra_fre,nenhuma
+BR_CVM_011258,ITR,59131,1,ON,2016-06-30,97437783.0,interna_quantidade_impossivel_contra_fre,nenhuma
+BR_CVM_011258,ITR,59131,1,PN,2016-06-30,21002999.0,interna_quantidade_impossivel_contra_fre,nenhuma
+BR_CVM_025879,ITR,147939,1,ON,2025-03-31,773348000.0,interna_quantidade_impossivel_contra_fre,nenhuma
+BR_CVM_025879,ITR,151177,1,ON,2025-06-30,773348000.0,nenhuma,interna_quantidade_impossivel_contra_fre

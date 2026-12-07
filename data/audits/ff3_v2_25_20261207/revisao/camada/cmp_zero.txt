@@ -1,0 +1,103 @@
+[base] negativos: {'emitidas': 0, 'circulacao': 0, 'tesouraria': 0} | B3 (comparadas, a 1%): {'on': (431, 401), 'pn': (194, 139)} | classes_pn linhas: 991 | séries ON com dia zerado: 2
+[zero_i] negativos: {'emitidas': 0, 'circulacao': 0, 'tesouraria': 0} | B3 (comparadas, a 1%): {'on': (431, 402), 'pn': (194, 139)} | classes_pn linhas: 991 | séries ON com dia zerado: 1
+  zero_i x base: séries com dia diferente 2, dias 287; classes_pn iguais: True
+shape: (2, 7)
+┌───────────────┬─────────┬──────┬────────────┬────────────┬───────┬─────────────┐
+│ company_id    ┆ especie ┆ dias ┆ de         ┆ ate        ┆ e_ref ┆ e_alt       │
+│ ---           ┆ ---     ┆ ---  ┆ ---        ┆ ---        ┆ ---   ┆ ---         │
+│ str           ┆ str     ┆ u32  ┆ date       ┆ date       ┆ f64   ┆ f64         │
+╞═══════════════╪═════════╪══════╪════════════╪════════════╪═══════╪═════════════╡
+│ BR_CVM_004448 ┆ ON      ┆ 227  ┆ 2026-01-02 ┆ 2026-11-30 ┆ 0.0   ┆ 4.0304114e7 │
+│ BR_CVM_004448 ┆ PN      ┆ 60   ┆ 2026-01-02 ┆ 2026-03-30 ┆ 0.0   ┆ 1000.0      │
+└───────────────┴─────────┴──────┴────────────┴────────────┴───────┴─────────────┘
+  âncoras com tratamento diferente: 15
+shape: (10, 4)
+┌──────────────────┬───────────────────────────────┬───────────────────────────────┬─────┐
+│ fonte            ┆ t_ref                         ┆ t_alt                         ┆ len │
+│ ---              ┆ ---                           ┆ ---                           ┆ --- │
+│ str              ┆ str                           ┆ str                           ┆ u32 │
+╞══════════════════╪═══════════════════════════════╪═══════════════════════════════╪═════╡
+│ ITR/DFP          ┆ zero_documentado              ┆ zero_nao_confirmado_ignorado  ┆ 2   │
+│ FRE              ┆ confere                       ┆ mudanca_de_capital_nao_datada ┆ 2   │
+│ FRE              ┆ confere                       ┆ primeira_ancora               ┆ 2   │
+│ FRE              ┆ mudanca_de_capital_nao_datada ┆ confere                       ┆ 2   │
+│ FRE              ┆ primeira_ancora               ┆ confere                       ┆ 2   │
+│ FRE              ┆ confere                       ┆ ancora_isolada_ignorada       ┆ 1   │
+│ FRE              ┆ confere                       ┆ fre_nao_confirmado_ignorado   ┆ 1   │
+│ ITR/DFP_milhares ┆ reinicio_apos_zero            ┆ mudanca_de_capital_nao_datada ┆ 1   │
+│ FRE              ┆ fre_nao_confirmado_ignorado   ┆ confere                       ┆ 1   │
+│ FRE              ┆ ancora_isolada_ignorada       ┆ confere                       ┆ 1   │
+└──────────────────┴───────────────────────────────┴───────────────────────────────┴─────┘
+[zero_ii] negativos: {'emitidas': 0, 'circulacao': 0, 'tesouraria': 0} | B3 (comparadas, a 1%): {'on': (431, 402), 'pn': (194, 139)} | classes_pn linhas: 991 | séries ON com dia zerado: 1
+  zero_ii x base: séries com dia diferente 9, dias 6431; classes_pn iguais: True
+shape: (9, 7)
+┌───────────────┬─────────┬──────┬────────────┬────────────┬───────┬──────────────┐
+│ company_id    ┆ especie ┆ dias ┆ de         ┆ ate        ┆ e_ref ┆ e_alt        │
+│ ---           ┆ ---     ┆ ---  ┆ ---        ┆ ---        ┆ ---   ┆ ---          │
+│ str           ┆ str     ┆ u32  ┆ date       ┆ date       ┆ f64   ┆ f64          │
+╞═══════════════╪═════════╪══════╪════════════╪════════════╪═══════╪══════════════╡
+│ BR_CVM_002577 ┆ PN      ┆ 976  ┆ 2023-01-02 ┆ 2026-11-30 ┆ 0.0   ┆ 2.18335115e8 │
+│ BR_CVM_004448 ┆ ON      ┆ 227  ┆ 2026-01-02 ┆ 2026-11-30 ┆ 0.0   ┆ 4.0304114e7  │
+│ BR_CVM_004448 ┆ PN      ┆ 101  ┆ 2026-01-02 ┆ 2026-11-30 ┆ 0.0   ┆ 1000.0       │
+│ BR_CVM_009989 ┆ PN      ┆ 1661 ┆ 2020-03-31 ┆ 2026-11-30 ┆ 0.0   ┆ 1.50588206e8 │
+│ BR_CVM_018139 ┆ PN      ┆ 290  ┆ 2025-09-30 ┆ 2026-11-30 ┆ 0.0   ┆ 3.8073e7     │
+│ BR_CVM_022551 ┆ PN      ┆ 2869 ┆ 2015-05-12 ┆ 2026-11-30 ┆ 0.0   ┆ 1.25457844e8 │
+│ BR_CVM_025917 ┆ PN      ┆ 64   ┆ 2021-06-30 ┆ 2021-09-29 ┆ 0.0   ┆ 8.1997058e7  │
+│ BR_CVM_080152 ┆ ON      ┆ 117  ┆ 2022-01-11 ┆ 2022-06-29 ┆ 0.0   ┆ 938223.0     │
+│ BR_CVM_080152 ┆ PN      ┆ 126  ┆ 2020-03-31 ┆ 2020-09-29 ┆ 0.0   ┆ 2.814667e6   │
+└───────────────┴─────────┴──────┴────────────┴────────────┴───────┴──────────────┘
+  âncoras com tratamento diferente: 73
+shape: (17, 4)
+┌──────────────────┬───────────────────────────────┬───────────────────────────────┬─────┐
+│ fonte            ┆ t_ref                         ┆ t_alt                         ┆ len │
+│ ---              ┆ ---                           ┆ ---                           ┆ --- │
+│ str              ┆ str                           ┆ str                           ┆ u32 │
+╞══════════════════╪═══════════════════════════════╪═══════════════════════════════╪═════╡
+│ ITR/DFP          ┆ confere                       ┆ zero_nao_confirmado_ignorado  ┆ 41  │
+│ ITR/DFP          ┆ zero_documentado              ┆ zero_nao_confirmado_ignorado  ┆ 8   │
+│ FRE              ┆ confere                       ┆ zero_nao_confirmado_ignorado  ┆ 4   │
+│ FRE              ┆ confere                       ┆ mudanca_de_capital_nao_datada ┆ 2   │
+│ FRE              ┆ zero_documentado              ┆ zero_nao_confirmado_ignorado  ┆ 2   │
+│ FRE              ┆ confere                       ┆ primeira_ancora               ┆ 2   │
+│ ITR/DFP          ┆ reinicio_apos_zero            ┆ mudanca_de_capital_nao_datada ┆ 2   │
+│ FRE              ┆ primeira_ancora               ┆ confere                       ┆ 2   │
+│ FRE              ┆ mudanca_de_capital_nao_datada ┆ confere                       ┆ 2   │
+│ FRE              ┆ fre_nao_confirmado_ignorado   ┆ confere                       ┆ 1   │
+│ FRE              ┆ confere                       ┆ zero_isolado_ignorado         ┆ 1   │
+│ ITR/DFP_milhares ┆ reinicio_apos_zero            ┆ mudanca_de_capital_nao_datada ┆ 1   │
+│ FRE              ┆ confere                       ┆ fre_nao_confirmado_ignorado   ┆ 1   │
+│ ITR/DFP          ┆ reinicio_apos_zero            ┆ confere                       ┆ 1   │
+│ FRE              ┆ ancora_isolada_ignorada       ┆ confere                       ┆ 1   │
+│ FRE              ┆ confere                       ┆ ancora_isolada_ignorada       ┆ 1   │
+│ ITR/DFP          ┆ ancora_isolada_ignorada       ┆ mudanca_de_capital_nao_datada ┆ 1   │
+└──────────────────┴───────────────────────────────┴───────────────────────────────┴─────┘
+[zero_iii] negativos: {'emitidas': 0, 'circulacao': 0, 'tesouraria': 0} | B3 (comparadas, a 1%): {'on': (431, 401), 'pn': (194, 139)} | classes_pn linhas: 991 | séries ON com dia zerado: 2
+  zero_iii x base: séries com dia diferente 1, dias 117; classes_pn iguais: True
+shape: (1, 7)
+┌───────────────┬─────────┬──────┬────────────┬────────────┬───────┬──────────┐
+│ company_id    ┆ especie ┆ dias ┆ de         ┆ ate        ┆ e_ref ┆ e_alt    │
+│ ---           ┆ ---     ┆ ---  ┆ ---        ┆ ---        ┆ ---   ┆ ---      │
+│ str           ┆ str     ┆ u32  ┆ date       ┆ date       ┆ f64   ┆ f64      │
+╞═══════════════╪═════════╪══════╪════════════╪════════════╪═══════╪══════════╡
+│ BR_CVM_080152 ┆ ON      ┆ 117  ┆ 2022-01-11 ┆ 2022-06-29 ┆ 0.0   ┆ 938223.0 │
+└───────────────┴─────────┴──────┴────────────┴────────────┴───────┴──────────┘
+  âncoras com tratamento diferente: 16
+shape: (12, 4)
+┌─────────┬───────────────────────────────┬───────────────────────────────┬─────┐
+│ fonte   ┆ t_ref                         ┆ t_alt                         ┆ len │
+│ ---     ┆ ---                           ┆ ---                           ┆ --- │
+│ str     ┆ str                           ┆ str                           ┆ u32 │
+╞═════════╪═══════════════════════════════╪═══════════════════════════════╪═════╡
+│ FRE     ┆ mudanca_de_capital_nao_datada ┆ confere                       ┆ 2   │
+│ FRE     ┆ confere                       ┆ mudanca_de_capital_nao_datada ┆ 2   │
+│ FRE     ┆ primeira_ancora               ┆ confere                       ┆ 2   │
+│ FRE     ┆ confere                       ┆ primeira_ancora               ┆ 2   │
+│ FRE     ┆ zero_documentado              ┆ zero_nao_confirmado_ignorado  ┆ 1   │
+│ ITR/DFP ┆ reinicio_apos_zero            ┆ confere                       ┆ 1   │
+│ ITR/DFP ┆ ancora_isolada_ignorada       ┆ mudanca_de_capital_nao_datada ┆ 1   │
+│ FRE     ┆ ancora_isolada_ignorada       ┆ confere                       ┆ 1   │
+│ FRE     ┆ confere                       ┆ ancora_isolada_ignorada       ┆ 1   │
+│ FRE     ┆ fre_nao_confirmado_ignorado   ┆ confere                       ┆ 1   │
+│ FRE     ┆ confere                       ┆ zero_isolado_ignorado         ┆ 1   │
+│ FRE     ┆ confere                       ┆ fre_nao_confirmado_ignorado   ┆ 1   │
+└─────────┴───────────────────────────────┴───────────────────────────────┴─────┘
