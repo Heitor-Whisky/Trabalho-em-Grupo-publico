@@ -1,0 +1,197 @@
+{
+ "tudo_ok": true,
+ "retomada": true,
+ "checagens": {
+  "git": {
+   "commit": "a93fc96cde449bb59a57aacda2e91528b95ac92f",
+   "descende_de": "1695c84",
+   "descende": true,
+   "mudancas_locais": [],
+   "codigo": {
+    "release.DROPPED_COLUMNS": true,
+    "formation_panel tolera a ausência de ticker": true,
+    "curation.carry": true,
+    "update.single_ttm_policy": true
+   },
+   "ok": true
+  },
+  "disco": {
+   "livre_gb": 46.6,
+   "exigido_gb": 10,
+   "ok": true
+  },
+  "tarefas": {
+   "ativas": [],
+   "ok": true
+  },
+  "safra": {
+   "safra": "data/raw/safras/20261124",
+   "safra_da_rodada3": "data/raw/safras/20261124",
+   "safras_com_manifest": [
+    "20261102",
+    "20261104",
+    "20261124"
+   ],
+   "mais_novas": [],
+   "a_partir_da_rodada3": "rodada2_base",
+   "pasta_do_a_partir": "C:\\motor_execucoes\\vivo_rodada2_base",
+   "a_partir_tem_configuracoes": true,
+   "rodada3_com_versoes_fora": true,
+   "rodada3_com_quebras_receita": true,
+   "corte_reapresentado_da_rodada3": "2026-11-24",
+   "manifest_da_safra": true,
+   "baixada_em": "2026-11-24",
+   "ok": true
+  },
+  "insumos": {
+   "excecoes_novas": 5,
+   "problemas_das_excecoes": [],
+   "versoes_fora": [
+    "BR_CVM_024260|DFP|2022-12-31|1|124210",
+    "BR_CVM_024260|ITR|2026-06-30|1|160180"
+   ],
+   "versoes_fora_iguais_as_da_rodada3": true,
+   "versoes_da_rodada3": [
+    "124210",
+    "160180"
+   ],
+   "decisoes": 11,
+   "problema_do_registro": null,
+   "regra": {
+    "id": "quebras_excecoes_20261205",
+    "sha256": "7d68a17587d65fd91c44e1025ce68316278fd1bb25c16d8e4ffbdcb8c9a8ca7b"
+   },
+   "problema_da_regra": null,
+   "regras_curadas": 31,
+   "regras_curadas_na_rodada3": 31,
+   "ok": true
+  },
+  "catalogo": {
+   "latest": "rodada4",
+   "esperado": "capunica_base",
+   "sha256_catalogo": "7a0aa8c06d297f98b8294e904b162926f7fd79d369c194baae4f898e944ad1b6",
+   "painel": {
+    "anterior": "c4dabc663d2f4ef504c21e3f78a1ccc5ab2c5b8271c604a8ccf67ff4ca4c3c28",
+    "rodada3": "c4dabc663d2f4ef504c21e3f78a1ccc5ab2c5b8271c604a8ccf67ff4ca4c3c28",
+    "recibo_do_anterior": "c4dabc663d2f4ef504c21e3f78a1ccc5ab2c5b8271c604a8ccf67ff4ca4c3c28"
+   },
+   "fila_do_anterior": "curadoria_pendente.parquet",
+   "fila_existe": true,
+   "ocupados": {
+    "catalogo": [
+     "rodada4"
+    ],
+    "data_live": [
+     "data/live/rodada4"
+    ],
+    "staging": [
+     "C:\\motor_execucoes\\vivo_rodada4"
+    ]
+   },
+   "retomada": true,
+   "aceitos_na_retomada": {
+    "staging_da_rodada": {
+     "safra": [
+      "20261124",
+      "20261124"
+     ],
+     "a_partir": [
+      "rodada2_base",
+      "rodada2_base"
+     ],
+     "novos": [
+      311,
+      311
+     ],
+     "reversionados": [
+      3,
+      3
+     ],
+     "sumidos": [
+      345,
+      345
+     ],
+     "corte_reapresentado": [
+      "2026-11-24",
+      "2026-11-24"
+     ],
+     "versoes_fora": [
+      [
+       "124210",
+       "160180"
+      ],
+      [
+       "124210",
+       "160180"
+      ]
+     ],
+     "quebras": [
+      240,
+      240
+     ],
+     "excecoes": [
+      11,
+      16
+     ],
+     "excecoes_a_mais_no_arquivo": 5,
+     "ok": true
+    },
+    "registro_da_rodada4": {
+     "registrado": true,
+     "anterior": "capunica_base",
+     "ok": true
+    }
+   },
+   "ocupados_nao_aceitos": {
+    "catalogo": [],
+    "data_live": [],
+    "staging": []
+   },
+   "ok": true
+  },
+  "protegidos": {
+   "pastas": [
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\bloco8_3",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\bases\\viva_20261125_auditoria",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada3",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\bases\\viva_20261125_rodada3",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\bases\\viva_20261125_capunica",
+    "C:\\motor_execucoes\\vivo_rodada3",
+    "C:\\motor_execucoes\\vivo_rodada3_base",
+    "C:\\motor_execucoes\\rodada3_formacao",
+    "C:\\motor_execucoes\\rodada3_base",
+    "C:\\motor_execucoes\\auditoria_20261128_base",
+    "C:\\motor_execucoes\\auditoria_20261128_docs",
+    "C:\\motor_execucoes\\auditoria_20261128_formacao",
+    "C:\\motor_execucoes\\ebitda_divulgado_20261129",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\ebitda_divulgado_calibracao_20261129",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\capunica_base",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada3_base",
+    "C:\\motor_execucoes\\vivo_capunica",
+    "C:\\motor_execucoes\\vivo_capunica_base",
+    "C:\\motor_execucoes\\vivo_base_v17",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\base_viva_rodada3_20261201",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\ff3_capitalizacao_unica_20261203",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\ff3_capitalizacao_auditoria_20261128",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124"
+   ],
+   "ausentes": [
+    "c:/motor_execucoes/vivo_capunica",
+    "c:/motor_execucoes/vivo_capunica_base",
+    "c:/motor_execucoes/vivo_base_v17"
+   ],
+   "arquivos": 75279,
+   "ok": true,
+   "mudancas_desde_o_retrato_anterior": {}
+  }
+ },
+ "protegidos_sha256": "7b46ddd94b4b36aa0354b204b5bd95b3acdd060e884faeb91ff9996e9f3f1a20",
+ "identidade": {
+  "data/audits/rodada4_20261205/comum.py": "5d0de5ce4a1c41c22f3c3b7568eba5c222a47fbaa58708218e20dd8f9fbd1c63",
+  "data/audits/rodada4_20261205/preflight.py": "15d33d55c97735490682b8d4c2fe68c7ed430a3ce42f0fcbdf7cac7c16ceabf9",
+  "data/live/quebras_excecoes.json": "ac7b545a2878c7c0772586dee5785ce2a5d6f600a6352a8a8f68f90ffa7d6a51",
+  "data/live/curadoria_decisoes.json": "54baf212d74fc944f73e050911ffaf2cf39bae04c0e28685d7ed50ab388de397",
+  "data/live/versoes_fora.json": "436bf0323c6d77a1fe5d1ff89e3439516ad35054b508245e619948f36a10df91",
+  "data/live/regras_release/quebras_excecoes_20261205.json": "7d68a17587d65fd91c44e1025ce68316278fd1bb25c16d8e4ffbdcb8c9a8ca7b"
+ }
+}

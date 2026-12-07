@@ -1,0 +1,72 @@
+{
+ "tudo_ok": true,
+ "retomada": false,
+ "checagens": {
+  "painel": {
+   "conferencia": "conferencia_painel_registrado.json",
+   "latest": "rodada4",
+   "registrado": true,
+   "anterior": "capunica_base",
+   "diferentes_do_conferido": {},
+   "sha256": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
+   "documentos_sha256": "239de767605f440eff18c688a98c1e2a6031c8ca97a98c9be02f553931ba53f0",
+   "linhagem_sha256": "3795660cbd55ed98574b011f08c051ade5ecd57b4db54f59593002dba640bc2d",
+   "calculo_ok": true,
+   "ok": true
+  },
+  "capunica": {
+   "base": {
+    "base_principal.parquet": "1afb9d43c0a63f1cd11f1e8372b02aebeeae12eeeb82247f45ef8c846b277080",
+    "observacoes_auditadas.parquet": "e434999885fd5193df70cf85487f9d024a815fa42186b0b78ce43f97ac549c16",
+    "config_used.json": "1f7067a6db489f81601acc44d148920decd5742b1072ce64742f06de24c69230",
+    "manifest.json": "b8ee84173e1dbca9af5e841b5095d285659d802690e49cb6b65339d3f899cfdd"
+   },
+   "base_igual_a_trava_da_capunica": true,
+   "formacao_pasta": "C:/motor_execucoes/vivo_capunica_refeita/formacao",
+   "formacao_prova": "base_viva/capunica_refeita/prova.json",
+   "formacao_prova_aprovada": true,
+   "formacao": {
+    "A": "af8c80ba447fb2c3edc5b4cf56274d102e25c6e826338e49055e48e9ae1b3816",
+    "B": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4"
+   },
+   "formacao_igual_a_da_capunica": true,
+   "marcas": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35",
+   "marcas_iguais": true,
+   "log_marca_igual": true,
+   "camadas_rodada3": {
+    "metadados.parquet": true,
+    "revisoes_conhecidas_por_linha.csv": true,
+    "equivalencia_escopo_b3.csv": true,
+    "equivalencia_escopo_b3_teste.csv": true
+   },
+   "ok": true
+  },
+  "disco": {
+   "livre_gb": 46.6,
+   "exigido_gb": 10,
+   "ok": true
+  },
+  "tarefas": {
+   "ativas": [],
+   "ok": true
+  },
+  "livres": {
+   "catalogo": [],
+   "pastas": [],
+   "ok": true
+  }
+ },
+ "identidade": {
+  "data/audits/rodada4_20261205/comum.py": "5d0de5ce4a1c41c22f3c3b7568eba5c222a47fbaa58708218e20dd8f9fbd1c63",
+  "data/audits/rodada4_20261205/base_comum.py": "53fda61194d2c659e2766c0cf3ac0f53aa6b018c412ee400a77215bf66b2887c",
+  "data/audits/rodada4_20261205/preflight_base.py": "8acf9705bccd2c6d97c032ec55d6164f053f54a02e34260f11446ffa4f1b5e30",
+  "data/audits/base_capunica_20261204/marcas/log_marca.csv": "31c3aba1c09ec933972119563b686197a98888c843f2f1f0a4420326c34dc626",
+  "data/audits/base_capunica_20261204/formacao/comparacao.json": "5071ec7ff28ebc24b02fbcfe0663b809a01a8b382f56336f01ac9829e588c7a9",
+  "data/audits/base_capunica_20261204/trava.json": "951cea8cb312f985e02f70047c71288e1f5d351a76d5f37891b66c70f28fdffc",
+  "data/audits/base_capunica_20261204/marcas/camada.json": "ab5f5c0f2cd5151dca39e1440a81c1a60851ab48e785722df6e06e28d19d44e4",
+  "data/audits/base_capunica_20261204/formacao/configuracao.json": "df07d48f22e8d1e72525d86ff1c9e026bbb555e02006272239dbba99fcf1f4fe",
+  "data/audits/base_capunica_20261204/base/configuracao.json": "520863ad02727d4fe42ebc26b3429e0e47b2d1a525cfc18dfb885105529cb49a",
+  "data/audits/rodada4_20261205/refazer_formacao_capunica.py": "fdb24394c1c9399c0de068c6391220abb2cd58047a7ee27af91826a7968be2ef",
+  "data/audits/rodada4_20261205/base_viva/capunica_refeita/prova.json": "e4bb9b46887b49b8e560f032408edb6c9b396bd823af469bd4147e0aea60219b"
+ }
+}

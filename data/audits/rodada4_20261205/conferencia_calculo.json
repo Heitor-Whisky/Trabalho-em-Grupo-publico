@@ -1,0 +1,40 @@
+{
+ "pit": {
+  "celulas": 3164994,
+  "mudadas": 36,
+  "campos_da_trilha_comparados": [
+   "result_available_from",
+   "component_documents"
+  ],
+  "trilha_mudou_sem_valor": 6,
+  "direta_com_conteudo_novo_fora_das_chaves": 0,
+  "por_calculo_e_valor": {
+   "conteudo|valor_mudou=False": 7,
+   "conteudo|valor_mudou=True": 29
+  },
+  "companhias_so_ordem": 0,
+  "inesperadas": 0,
+  "exemplos": [],
+  "ok": true
+ },
+ "restated": {
+  "celulas": 3437802,
+  "mudadas": 25,
+  "campos_da_trilha_comparados": [
+   "result_available_from",
+   "component_documents"
+  ],
+  "trilha_mudou_sem_valor": 2,
+  "direta_com_conteudo_novo_fora_das_chaves": 0,
+  "por_calculo_e_valor": {
+   "conteudo|valor_mudou=False": 6,
+   "conteudo|valor_mudou=True": 14,
+   "so_identidade|valor_mudou=False": 5
+  },
+  "companhias_so_ordem": 0,
+  "inesperadas": 0,
+  "exemplos": [],
+  "ok": true
+ },
+ "tudo_ok": true
+}

@@ -1,0 +1,5 @@
+company_id,reference_date,variable
+BR_CVM_011207,2013-09-30,asset_turnover_ttm
+BR_CVM_022012,2013-09-30,asset_turnover_ttm
+BR_CVM_022012,2018-09-30,asset_turnover_ttm
+BR_CVM_022012,2019-06-30,asset_turnover_ttm

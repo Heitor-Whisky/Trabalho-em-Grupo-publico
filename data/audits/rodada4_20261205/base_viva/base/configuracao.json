@@ -1,0 +1,198 @@
+{
+ "origem": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/bases/viva_20261125_capunica/base_rodada.json",
+ "origem_sha256": "f398fcad8ee1412fc5eb532110cb7c480009ed159a0890a510700aa278f7aa8e",
+ "configuracao": "C:/motor_execucoes/vivo_rodada4_base/base/base.json",
+ "configuracao_sha256": "cd8fa7eadd446f3a8ef8280202e6be3a4c0c221f6770dfc36097d4823fa0c365",
+ "trocados": [
+  "documents",
+  "fallback_panel",
+  "lineage",
+  "panel",
+  "returns",
+  "row_flags",
+  "scale_panel",
+  "scope_equivalence",
+  "value_corrections"
+ ],
+ "insumos": {
+  "documents": {
+   "depois": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada4\\documentos.parquet",
+   "sha256": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada4\\documentos.parquet": "239de767605f440eff18c688a98c1e2a6031c8ca97a98c9be02f553931ba53f0"
+   },
+   "antes": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada3\\documentos.parquet",
+   "antes_lido_de": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/rodada3/documentos.parquet",
+   "antes_sha256": "b234a83ba13d1fc026b1d2c5c02a9f4303f84b77d7147416bb4e753eeb4e57f3"
+  },
+  "fallback_panel": {
+   "depois": "C:\\motor_execucoes\\vivo_rodada4_base\\formacao\\B\\resultado\\demonstracoes_anteriores.parquet",
+   "sha256": {
+    "C:\\motor_execucoes\\vivo_rodada4_base\\formacao\\B\\resultado\\demonstracoes_anteriores.parquet": "9e194b850309129fca7133b9ebc0a94e2e8af67fe43d69694d417d37994968a7"
+   },
+   "antes": "C:\\motor_execucoes\\vivo_capunica\\formacao\\B\\resultado\\demonstracoes_anteriores.parquet",
+   "antes_lido_de": "C:/motor_execucoes/vivo_capunica_refeita/formacao/B/resultado/demonstracoes_anteriores.parquet",
+   "antes_sha256": "b2f17456a985e077bf3e7cf2323b017a6e5f2eac81041da4eef565fc22ff0376"
+  },
+  "lineage": {
+   "depois": "C:\\motor_execucoes\\vivo_rodada4_base\\camadas\\metadados.parquet",
+   "sha256": {
+    "C:\\motor_execucoes\\vivo_rodada4_base\\camadas\\metadados.parquet": "49c1234aaf6c10aa3309900633f9cc9827a57ddb27be6c5f20c3816022940881"
+   },
+   "antes": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\base_viva_rodada3_20261201\\metadados.parquet",
+   "antes_lido_de": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/base_viva_rodada3_20261201/metadados.parquet",
+   "antes_sha256": "d9f6b2b50af31eb8d7024b6711d9c15a8ccfb57054c308d9d21923c8c33cd2bf"
+  },
+  "panel": {
+   "depois": "C:\\motor_execucoes\\vivo_rodada4_base\\formacao\\B\\resultado\\painel_formacao.parquet",
+   "sha256": {
+    "C:\\motor_execucoes\\vivo_rodada4_base\\formacao\\B\\resultado\\painel_formacao.parquet": "33c3489628b21b26b117430f3b941c0d219a5ec48a60c816f9826af5c4db86be"
+   },
+   "antes": "C:\\motor_execucoes\\vivo_capunica\\formacao\\B\\resultado\\painel_formacao.parquet",
+   "antes_lido_de": "C:/motor_execucoes/vivo_capunica_refeita/formacao/B/resultado/painel_formacao.parquet",
+   "antes_sha256": "9965e4b7ace2a8485ed9cdac6a6effd6fb84b6c28174ad760b196ccb8d1a7ac4"
+  },
+  "returns": {
+   "depois": "C:\\motor_execucoes\\vivo_rodada4_base\\formacao\\B\\resultado\\retornos_formacao.parquet",
+   "sha256": {
+    "C:\\motor_execucoes\\vivo_rodada4_base\\formacao\\B\\resultado\\retornos_formacao.parquet": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf"
+   },
+   "antes": "C:\\motor_execucoes\\vivo_capunica\\formacao\\B\\resultado\\retornos_formacao.parquet",
+   "antes_lido_de": "C:/motor_execucoes/vivo_capunica_refeita/formacao/B/resultado/retornos_formacao.parquet",
+   "antes_sha256": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf"
+  },
+  "row_flags": {
+   "depois": "C:\\motor_execucoes\\vivo_rodada4_base\\camadas\\marcas.csv",
+   "sha256": {
+    "C:\\motor_execucoes\\vivo_rodada4_base\\camadas\\marcas.csv": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35"
+   },
+   "antes": "C:\\motor_execucoes\\vivo_capunica\\marcas\\marcas.csv",
+   "antes_lido_de": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/bases/viva_20261125_capunica/marcas.csv",
+   "antes_sha256": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35"
+  },
+  "scale_panel": {
+   "depois": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada4\\painel_fundamentos.parquet",
+   "sha256": {
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada4\\painel_fundamentos.parquet": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1"
+   },
+   "antes": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada3\\painel_fundamentos.parquet",
+   "antes_lido_de": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/rodada3/painel_fundamentos.parquet",
+   "antes_sha256": "c4dabc663d2f4ef504c21e3f78a1ccc5ab2c5b8271c604a8ccf67ff4ca4c3c28"
+  },
+  "scope_equivalence": {
+   "depois": "C:\\motor_execucoes\\vivo_rodada4_base\\camadas\\equivalencia_escopo_b3.csv",
+   "sha256": {
+    "C:\\motor_execucoes\\vivo_rodada4_base\\camadas\\equivalencia_escopo_b3.csv": "56b6d4f9263725cb1ae20f3adc55e652f006adcb02dbb665f1d859ec7cf5cea6"
+   },
+   "antes": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\base_viva_rodada3_20261201\\equivalencia_escopo_b3.csv",
+   "antes_lido_de": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/base_viva_rodada3_20261201/equivalencia_escopo_b3.csv",
+   "antes_sha256": "56b6d4f9263725cb1ae20f3adc55e652f006adcb02dbb665f1d859ec7cf5cea6"
+  },
+  "value_corrections": {
+   "depois": "C:\\motor_execucoes\\vivo_rodada4_base\\base\\correcoes_valor_rodada4.csv",
+   "sha256": {
+    "C:\\motor_execucoes\\vivo_rodada4_base\\base\\correcoes_valor_rodada4.csv": "3c34fb66f929757ad62cb5e06db23039f2318c7acf806aedb12304b2b994bca8"
+   },
+   "antes": "C:\\motor_execucoes\\rodada3_base\\correcoes_valor_rodada3.csv",
+   "antes_lido_de": "C:/motor_execucoes/rodada3_base/correcoes_valor_rodada3.csv",
+   "antes_sha256": "3c34fb66f929757ad62cb5e06db23039f2318c7acf806aedb12304b2b994bca8"
+  },
+  "universe": {
+   "depois": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round20/universo_20261103.parquet",
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round20/universo_20261103.parquet": "68af2f2452b3e48cc6dbdf28d0119b95ea5677ece24989717b9ff2debf4d3344"
+   }
+  },
+  "registry": {
+   "depois": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round20/companies_reference_20261103.parquet",
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round20/companies_reference_20261103.parquet": "6249fc858e15019f032448ef938d7a895ae714d58cd2b4f340dfef1faa21e9e5"
+   }
+  },
+  "previous_sample": {
+   "depois": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/exports/mestrado_didatico_v16_2_20261030/base_principal.parquet",
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/exports/mestrado_didatico_v16_2_20261030/base_principal.parquet": "6a660f438f1bac7df845dbbc402053277e949dc3984d1ee42280bdf98913bb68"
+   }
+  },
+  "window_alerts": {
+   "depois": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/formacao_v12_1_20261017/alertas/alertas_janela_v12_1.parquet",
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/formacao_v12_1_20261017/alertas/alertas_janela_v12_1.parquet": "09017f068e0ad34657ed93df174673311c702a5bd2d776eed99d7768bb420b8b"
+   }
+  },
+  "comparability_alerts": {
+   "depois": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/didatico_v17_20261030/alertas_comparabilidade_v17.csv",
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/didatico_v17_20261030/alertas_comparabilidade_v17.csv": "65a5fc01e7235047fbdb34768df13d7959281160df9a6e5011ef1208cc503293"
+   }
+  },
+  "fca_archives": {
+   "depois": [
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2010.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2011.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2012.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2013.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2014.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2015.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2016.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2017.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2018.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2019.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2020.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2021.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2022.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2023.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2024.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2025.zip",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2026.zip"
+   ],
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2010.zip": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2011.zip": "f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2012.zip": "ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2013.zip": "d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2014.zip": "1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2015.zip": "74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2016.zip": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2017.zip": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2018.zip": "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2019.zip": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2020.zip": "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2021.zip": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2022.zip": "af329d61aa555dd0b2c766d60e91c8c7bbd4521519e69e0ea907de8e5966dd91",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2023.zip": "8cd5dbe13c0dc316c69ab1ced8d5b6167ceda8bee57d51bab18693d955a48f9a",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2024.zip": "3828c976a0f9ae0393a86c18376f88ad1efb1553e8a1aa883af4f454ebe12e60",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2025.zip": "b8728d571587ebee9dc603d3150ffcf1146a38962a621862116e96d40185a7ef",
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2026.zip": "21d4bb18fb6923cf2253c2a1d76496ef71366287fbde5ca725d76f303a2069b8"
+   }
+  },
+  "v9_window_alerts": {
+   "depois": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/didatico_v12_1_20261017/janelas_testadas_provento_alertas.parquet",
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/didatico_v12_1_20261017/janelas_testadas_provento_alertas.parquet": "3d79977f2003da973808da59e815ba601fdfbb1fa6dadd93628cdcc36404f952"
+   }
+  },
+  "v9_returns": {
+   "depois": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/didatico_v12_1_20261017/janelas_testadas_provento_retornos.parquet",
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/didatico_v12_1_20261017/janelas_testadas_provento_retornos.parquet": "aa17e4236d704677aa68e847c510a77af77cd551fb47172bb50b9af5033e0eb8"
+   }
+  },
+  "e10_reconstructions": {
+   "depois": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E10_subscricoes_direitos/reconstrucoes.csv",
+   "sha256": {
+    "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E10_subscricoes_direitos/reconstrucoes.csv": "70ea485ac290cfffed08c5f8a4bb6c4f5c96da90676b1ea503b85f7394ddb8f1"
+   }
+  }
+ },
+ "correcoes_v17": {
+  "modo": "so_sobre_valor_corrigido",
+  "origem": "C:\\motor_execucoes\\rodada3_base\\correcoes_valor_rodada3.csv",
+  "origem_sha256": "3c34fb66f929757ad62cb5e06db23039f2318c7acf806aedb12304b2b994bca8",
+  "linhas": 101,
+  "mantidas": 101,
+  "retiradas": 0,
+  "sha256": "3c34fb66f929757ad62cb5e06db23039f2318c7acf806aedb12304b2b994bca8",
+  "retiradas_sha256": "ca53db4830f9a6145060a49c00de3df0b6c888005ecfe896aefcc078a611852c"
+ }
+}
