@@ -15,7 +15,7 @@
                  "RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 --- antes/camada_dados/scripts/comum.py
 +++ ff3_v2_25/camada_dados/scripts/comum.py
-@@ -40,8 +40,8 @@
+@@ -40,9 +40,10 @@
  # v2.25 (revisão independente de 07/12/2026): regras ainda sem decisão do pesquisador, cada uma atrás de uma chave com nome, registrada no manifesto
  # da v2_06. A variável de ambiente só serve para medir a regra ligada e desligada; o valor usado fica no manifesto.
  import os as _os  # noqa: E402
@@ -24,5 +24,67 @@
 +PORTAO_FRE_CONFIRMADO = _os.environ.get("FF3_PORTAO_FRE_CONFIRMADO", "1") == "1"   # FRE que muda a série depois do 1º ITR só vale se a âncora seguinte o confirmar (aprovado, cartão 07/12 20:16 UTC)
 +ZERO_REGRA = _os.environ.get("FF3_ZERO_REGRA", "i")                                # decisão (cartão 07/12 20:23 UTC): i = zero só com a outra espécie positiva no mesmo documento; atual | ii | iii só para medir
  REINICIO_COM_TESTES = _os.environ.get("FF3_REINICIO_COM_TESTES", "1") == "1"      # item 7: o reinício após zero passa pelos testes dos outros ramos
++ITR_CONTRA_FRE_ZERO = _os.environ.get("FF3_ITR_CONTRA_FRE_ZERO", "1") == "1"      # decisão (cartão 07/12 20:35 UTC): espécie com todos os FREs zero e ITR/DFP positivo em >= metade: vale o ITR
  assert ZERO_REGRA in ("atual", "i", "ii", "iii"), ZERO_REGRA
  ANOS_FORMACAO = list(range(2011, 2026))   # formação em jun/t, com Dec t-1 em 2010; 2026 só na base (sem NEFIN completo)
+ 
+--- antes/camada_dados/scripts/v2_06_acoes.py
++++ ff3_v2_25/camada_dados/scripts/v2_06_acoes.py
+@@ -32,7 +32,7 @@
+ 
+ import polars as pl
+ 
+-from comum import DADOS, EVENTOS_B, EVENTOS_NOVOS, PORTAO_FRE_CONFIRMADO, REINICIO_COM_TESTES, ZERO_REGRA, registrar
++from comum import DADOS, EVENTOS_B, EVENTOS_NOVOS, ITR_CONTRA_FRE_ZERO, PORTAO_FRE_CONFIRMADO, REINICIO_COM_TESTES, ZERO_REGRA, registrar
+ 
+ EVENTOS = EVENTOS_B + [EVENTOS_NOVOS]
+ 
+@@ -475,9 +475,21 @@
+     for r_ in _pos.iter_rows(named=True):
+         outra.setdefault((r_["company_id"], r_["especie"]), set()).add((r_["data"], _fonte_base(r_["fonte"])))
+     linhas, confs, infs = [], [], []
++    itr_contra_zero = []
+     for (cid, esp), g in anc.group_by(["company_id", "especie"], maintain_order=True):
+         if g["emitidas"].max() <= 0:
+             continue
++        # v2.25 (decisão de 07/12, cartão 20:35 UTC; caso PPLA 080152): numa espécie em que TODOS os FREs da companhia dão zero e pelo menos metade das
++        # âncoras ITR/DFP dão quantidade positiva, o FRE não informa a espécie (a companhia põe a quantidade em outra espécie ou não preenche o quadro):
++        # vale o ITR. As âncoras FRE zero saem da série e ficam na conferência com o tratamento itr_contra_fre_zero. Regra igual para todas as companhias.
++        pre_conf = []
++        if ITR_CONTRA_FRE_ZERO:
++            g_fre = g.filter(pl.col("fonte") == "FRE")
++            g_itr = g.filter(pl.col("fonte").str.starts_with("ITR"))
++            if g_fre.height and g_fre["emitidas"].max() == 0 and g_itr.height and (g_itr["emitidas"] > 0).mean() >= 0.5:
++                itr_contra_zero.append(f"{cid}:{esp}")
++                pre_conf = [{"data": d_, "fonte": "FRE", "ancora": 0.0, "projetada": None, "dif_log": None, "tratamento": "itr_contra_fre_zero"} for d_ in g_fre["data"]]
++                g = g.filter(pl.col("fonte") != "FRE")
+         # v2.25 (a): as âncoras zero ficam (antes eram descartadas e a última quantidade positiva seguia na série)
+         e = evs.filter(pl.col("company_id") == cid, pl.col("especie") == esp)
+         i = inc.filter(pl.col("company_id") == cid, pl.col("especie") == esp)
+@@ -490,6 +502,8 @@
+         passos, conf, inferidos = serie(ancs, ev_l, inc_l, t0, t1, b, cap, op)
+         if inferidos:  # refaz com os eventos inferidos na data do salto
+             passos, conf, _ = serie(ancs, ev_l + inferidos, inc_l, t0, t1, b, cap, op)
++        if pre_conf:
++            conf = sorted(pre_conf + conf, key=lambda x: x["data"])
+             infs.append(pl.DataFrame(inferidos, schema={"data_ex": pl.Date, "razao": pl.Float64}, orient="row")
+                         .with_columns(pl.lit(cid).alias("company_id"), pl.lit(esp).alias("especie")))
+         df = pl.DataFrame(passos, schema={"data": pl.Date, "emitidas": pl.Float64}, orient="row").with_columns(
+@@ -501,6 +515,7 @@
+     inferidos = pl.concat(infs) if infs else pl.DataFrame(schema={"data_ex": pl.Date, "razao": pl.Float64, "company_id": pl.String, "especie": pl.String})
+     inferidos.write_parquet(DADOS / "eventos_inferidos.parquet")
+     print("eventos inferidos por salto de preço:", inferidos.height)
++    print("espécies com ITR contra FRE zero (itr_contra_fre_zero):", itr_contra_zero)
+     # A tesouraria também anda com os eventos inferidos
+     evs = pl.concat([evs, inferidos.select("company_id", "especie", "data_ex", "razao", pl.lit("INFERIDO").alias("label"),
+                                            pl.lit("salto_preco").alias("fonte"))], how="diagonal_relaxed")
+@@ -562,7 +577,8 @@
+                                                "fre_capital_classe.parquet", "eventos.parquet")],
+               [DADOS / "acoes_diarias.parquet", DADOS / "classes_pn.parquet", DADOS / "conferencia_ancoras.parquet",
+                DADOS / "conferencia_b3_atual.parquet"],
+-              {"chaves_v2_25": {"PORTAO_FRE_CONFIRMADO": PORTAO_FRE_CONFIRMADO, "ZERO_REGRA": ZERO_REGRA, "REINICIO_COM_TESTES": REINICIO_COM_TESTES}})
++              {"chaves_v2_25": {"PORTAO_FRE_CONFIRMADO": PORTAO_FRE_CONFIRMADO, "ZERO_REGRA": ZERO_REGRA, "REINICIO_COM_TESTES": REINICIO_COM_TESTES,
++                                "ITR_CONTRA_FRE_ZERO": ITR_CONTRA_FRE_ZERO}, "itr_contra_fre_zero": itr_contra_zero})
+ 
+ 
+ if __name__ == "__main__":

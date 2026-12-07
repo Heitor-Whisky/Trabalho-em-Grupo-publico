@@ -21,3 +21,18 @@ shape: (2, 11)
 estados dos pares medidos iguais à revisão: True 32
 cortes emit == contemporanea (mesmos padrões): True
 estados por corte iguais à revisão: True 1933 1933
+== rodada 2 (com a regra da PPLA, 07/12 ~20:40 UTC)
+camada acoes_diarias == zero_i da revisão: False
+camada conferencia_ancoras == zero_i da revisão: False
+camada classes_pn == zero_i da revisão: True
+camada conferencia_b3_atual == zero_i da revisão: True
+camada: só 080152 ON difere em acoes_diarias (camada_ppla_dias_x_antes.csv); fora da 080152 a conferência é igual como multiconjunto (as trocas de tratamento em 5 cias são linhas de chave duplicada que trocam de ordem no join)
+e02 contemporanea emit == revisão/ b2_concordante : True
+e02 contemporanea impossiveis == revisão/ b2_concordante : True
+e02 principal emit == revisão/ principal : False
+e02 principal impossiveis == revisão/ principal : True
+e02 cortes emit == revisão/ cortes : False
+e02 cortes impossiveis == revisão/ cortes : True
+cortes emit == contemporanea: True
+estados por corte iguais à revisão: True
+estados dos pares medidos iguais à revisão: True 32

@@ -1,6 +1,7 @@
 posições FRE descartadas (escala inconsistente com a distribuição do capital): 345
 âncoras ITR/DFP em milhares (x1000): 4387 de 17970
-eventos inferidos por salto de preço: 31
+eventos inferidos por salto de preço: 0
+espécies com ITR contra FRE zero (itr_contra_fre_zero): ['BR_CVM_080152:ON']
 séries companhia/espécie: 642 | linhas diárias: 2692548
 shape: (37, 3)
 ┌──────────────────┬───────────────────────────────┬──────┐
@@ -12,7 +13,7 @@ shape: (37, 3)
 │ B3_atual         ┆ defasagem_de_base_ignorada    ┆ 4    │
 │ B3_atual         ┆ mudanca_de_capital_nao_datada ┆ 4    │
 │ FRE              ┆ ancora_isolada_ignorada       ┆ 47   │
-│ FRE              ┆ confere                       ┆ 5875 │
+│ FRE              ┆ confere                       ┆ 5867 │
 │ …                ┆ …                             ┆ …    │
 │ ITR/DFP_milhares ┆ escala_suspeita_ignorada      ┆ 51   │
 │ ITR/DFP_milhares ┆ itr_em_milhares_corrigido     ┆ 7    │
