@@ -45,7 +45,7 @@ import polars as pl
 from base_comum import (B_O, DOCUMENTS, LAYER_INHERITED, LAYER_META, LAYER_ORDER, LAYER_RULE, PANEL, approved_base_config, approved_formation, cell_kind, gretl_removed,
                         guard_published)
 from comum import (BASE_LABEL, COMPANION, DERIVED, DIRECT, FOLLOW, FORMATION_DROPPED, KEY, LAYERS, NOISE, OLD_BASE, PANEL_TABLE, PK, REMOVED_CORRECTIONS, ROOT, RULE_ID,
-                   RUN_BASE, SUMMARY, assert_writable, close, norm, read_json, require_snapshot, sha, strings, write_json)
+                   RUN_BASE, STALE_STAGING, SUMMARY, assert_writable, close, norm, read_json, require_snapshot, sha, strings, write_json)
 
 from marketdata.live.base import LIVE_MARKS, PLAN_MARKS
 from marketdata.services.preparation.winsor import admissible
@@ -387,7 +387,7 @@ def origin_proof(formation_sha: str) -> dict:
     used = read_json(B / "config_used.json")
     fb = {norm(k): v for k, v in read_json(Path(used["inputs"]["panel"]).parents[0] / "manifest.json")["inputs"].items()}
     find = lambda table, path: table.get(norm(path)) or table.get(norm(Path(path).resolve()))
-    stale = sorted({s for s in [*strings(used), *inputs] if any(t in norm(s) for t in ("vivo_capunica/formacao", "data/live/rodada3/", "base_viva_rodada3_20261201"))})
+    stale = sorted({s for s in [*strings(used), *inputs] if any(t in norm(s) for t in (STALE_STAGING, "data/live/rodada3/", "base_viva_rodada3_20261201"))})
     codes = {k: read_json(p / "manifest.json").get("code_sha256") for k, p in (("A", OLD_BASE), ("B", B))}
     out = {"formacao_B": find(inputs, used["inputs"]["panel"]) == formation_sha, "painel_de_escala": find(inputs, used["inputs"]["scale_panel"]) == sha(PANEL),
            "documentos": find(inputs, used["inputs"]["documents"]) == sha(DOCUMENTS),
