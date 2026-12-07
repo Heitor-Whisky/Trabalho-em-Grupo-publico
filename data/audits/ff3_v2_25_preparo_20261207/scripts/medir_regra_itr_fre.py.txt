@@ -1,0 +1,225 @@
+"""Medição (só leitura) da regra do FF3 2.25: "quando o ITR traz uma quantidade de ações impossível e um FRE entregue até a data tem a quantidade certa, vale o FRE".
+
+Uso: python -I -X utf8 medir_regra_itr_fre.py <ff3_v2_24> <erro_provado.csv> <pasta de saída>
+
+Sobre a saída contemporânea da 2.24 (variantes/contemporanea/dados), para cada linha (company_id, ano_mes, finalidade) e espécie (ON, PN) cuja âncora de ações emitidas é
+ITR ou DFP:
+  - FRE de comparação: o FRE da mesma espécie entregue até a (data_pub <= a), no estado válido em a (estado_desde <= a < estado_ate), não descartado, o de entrega mais
+    recente (desempate: maior versão, doc_id). Sem FRE, ou FRE com referência a mais de JANELA dias da referência do ITR: a regra não se aplica;
+  - quantidade esperada na referência do ITR: a do FRE levada até ela pelos eventos em ações da espécie (razão do eventos_ledger, data_ex entre as duas referências) e pelos
+    aumentos e reduções da espécie (acoes_docs_fluxos, sem as duplicatas de bonificação, publicados até a, datados entre as duas referências);
+  - quantidade impossível:
+      (i) fator: |ln(q_ITR / q_esperada)| >= ln(X);
+      (ii) classe que o FRE não tem: FRE com zero documentado na espécie, ITR com quantidade positiva e nenhum aumento da espécie entre as referências;
+  - troca: a quantidade emitida da espécie (projetada até d, como na linha) é multiplicada por q_esperada / q_ITR (zero no caso ii); a tesouraria fica a da linha;
+    o valor da espécie passa a (emitidas novas - tesouraria) x preço da linha (PN: o valor das classes PN é escalado pela razão das circulações).
+X é medido em 2, 5, 10 e 50. Nada é gravado fora da pasta de saída.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import polars as pl
+
+V, EP, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+OUT.mkdir(parents=True, exist_ok=False)
+D = V / "variantes" / "contemporanea" / "dados"
+JANELA = 400
+XS = [2, 5, 10, 50]
+PN_CLS = ["me_PN", "me_PNA", "me_PNB", "me_PNC", "me_PND"]
+
+cap = pl.read_parquet(D / "capitalizacao_documental.parquet")
+tem = pl.read_parquet(D / "acoes_docs_emitidas_temporal.parquet")
+# um evento por espécie e data ex (PNA e PNB simultâneos não se multiplicam entre si, como no motor)
+# eventos da mesma classe no mesmo dia se combinam (desdobramento + grupamento); classes PN diferentes no mesmo dia não se multiplicam entre si
+led = (pl.read_parquet(D / "eventos_ledger.parquet").group_by("company_id", "especie", "data_ex", "classe").agg(pl.col("razao").log().sum().alias("_ln"))
+       .sort("company_id", "especie", "data_ex", "classe").unique(["company_id", "especie", "data_ex"], keep="first")
+       .select("company_id", "especie", "data_ex", pl.col("_ln").exp().alias("razao")))
+conv = pl.read_parquet(D / "conversoes_classe.parquet").select("company_id", pl.coalesce("data_vigencia", "primeiro_pregao_novo").alias("data_conv")).drop_nulls()
+fcap = pl.read_parquet(V / "camada_dados" / "dados" / "fre_capital.parquet").select(pl.col("ID_Documento").alias("doc_fre"),
+    pl.col("Valor_Capital").cast(pl.Float64, strict=False).alias("valor_capital")).drop_nulls().filter(pl.col("valor_capital") > 0).unique()
+emit_final = pl.read_parquet(D / "acoes_docs_emitidas.parquet").filter(~pl.col("descartado_por_inconsistencia").fill_null(False), pl.col("emitidas") >= 0).select(
+    "company_id", "especie", pl.col("tipo_doc").alias("tipo_seg"), pl.col("doc_id").alias("doc_seg"), pl.col("data_pub").alias("pub_seg"),
+    pl.col("data_ref_efetiva").alias("ref_seg"), pl.col("emitidas").alias("q_seg"))
+flu = pl.read_parquet(D / "acoes_docs_fluxos.parquet").filter(~pl.col("duplicata_de_bonificacao").fill_null(False)).select(
+    "company_id", "especie", pl.col("data").alias("data_fluxo"), "delta", "publicado_em")
+
+base = cap.filter(pl.col("me_documental").is_not_null()).with_row_index("_lin")
+linhas = []
+for esp in ("ON", "PN"):
+    x = base.filter(pl.col(f"tipo_doc_{esp}").is_in(["ITR", "DFP"])).select(
+        "_lin", "company_id", "ano_mes", "finalidade", "d", "a", pl.lit(esp).alias("especie"),
+        pl.col(f"doc_{esp}").alias("doc_itr"), pl.col(f"versao_{esp}").alias("versao_itr"), pl.col(f"tipo_doc_{esp}").alias("tipo_itr"),
+        pl.col(f"ref_efetiva_{esp}").alias("ref_itr"), pl.col(f"emitidas_{esp}").alias("emitidas_linha"), pl.col(f"tes_{esp}").alias("tes_linha"),
+        pl.col(f"circ_{esp}").alias("circ_linha"))
+    linhas.append(x)
+L = pl.concat(linhas)
+
+# quantidade do próprio documento âncora, no estado válido em a
+st = tem.with_columns(pl.col("estado_ate").fill_null(pl.date(2100, 1, 1)))
+itr_q = L.join(st.select("company_id", "especie", pl.col("doc_id").alias("doc_itr"), pl.col("versao").alias("versao_itr"), "estado_desde", "estado_ate",
+                         pl.col("emitidas").alias("q_itr")), on=["company_id", "especie", "doc_itr", "versao_itr"], how="left").filter(
+    pl.col("estado_desde").is_null() | ((pl.col("estado_desde") <= pl.col("a")) & (pl.col("a") < pl.col("estado_ate")))).drop("estado_desde", "estado_ate")
+itr_q = itr_q.unique(["_lin", "especie"], keep="first")
+
+fre = st.filter(pl.col("tipo_doc") == "FRE", ~pl.col("descartado_por_inconsistencia").fill_null(False)).select(
+    "company_id", "especie", pl.col("doc_id").alias("doc_fre"), pl.col("versao").alias("versao_fre"), pl.col("data_pub").alias("pub_fre"),
+    pl.col("data_ref_efetiva").alias("ref_fre"), pl.col("emitidas").alias("q_fre"), "estado_desde", "estado_ate")
+c = itr_q.join(fre, on=["company_id", "especie"], how="inner").filter(
+    pl.col("pub_fre") <= pl.col("a"), pl.col("estado_desde") <= pl.col("a"), pl.col("a") < pl.col("estado_ate"))
+c = c.sort("pub_fre", "versao_fre", "doc_fre", descending=True).unique(["_lin", "especie"], keep="first").drop("estado_desde", "estado_ate")
+c = c.with_columns((pl.col("ref_fre") - pl.col("ref_itr")).dt.total_days().alias("dias_fre_menos_itr"))
+
+# eventos entre as referências (fator multiplicativo da referência mais antiga para a mais nova)
+ev = c.select("_lin", "especie", "company_id", "ref_itr", "ref_fre").join(led, on=["company_id", "especie"], how="inner").filter(
+    pl.col("data_ex") > pl.min_horizontal("ref_itr", "ref_fre"), pl.col("data_ex") <= pl.max_horizontal("ref_itr", "ref_fre")).group_by("_lin", "especie").agg(
+    pl.col("razao").log().sum().alias("ln_eventos"), pl.len().alias("n_eventos"))
+fl = c.select("_lin", "especie", "company_id", "ref_itr", "ref_fre", "a").join(flu, on=["company_id", "especie"], how="inner").filter(
+    pl.col("data_fluxo") > pl.min_horizontal("ref_itr", "ref_fre"), pl.col("data_fluxo") <= pl.max_horizontal("ref_itr", "ref_fre"),
+    pl.col("publicado_em").is_null() | (pl.col("publicado_em") <= pl.col("a"))).group_by("_lin", "especie").agg(
+    pl.col("delta").sum().alias("soma_fluxos"), pl.len().alias("n_fluxos"), (pl.col("delta") > 0).any().alias("tem_aumento"))
+cv = c.select("_lin", "especie", "company_id", "ref_itr", "ref_fre").join(conv, on="company_id", how="inner").filter(
+    pl.col("data_conv") > pl.min_horizontal("ref_itr", "ref_fre"), pl.col("data_conv") <= pl.max_horizontal("ref_itr", "ref_fre")).group_by("_lin", "especie").agg(
+    pl.len().alias("n_conversoes"))
+vc = c.select("_lin", "especie", "doc_fre", "q_itr").join(fcap, on="doc_fre", how="inner").filter(
+    ((pl.col("q_itr") - pl.col("valor_capital")).abs() <= 0.005 * pl.col("valor_capital"))
+    | ((pl.col("q_itr") - pl.col("valor_capital") / 1000).abs() <= 0.005 * pl.col("valor_capital") / 1000)).group_by("_lin", "especie").agg(
+    pl.col("valor_capital").first().alias("valor_capital_igual"))
+c = c.join(cv, on=["_lin", "especie"], how="left").join(vc, on=["_lin", "especie"], how="left").with_columns(pl.col("n_conversoes").fill_null(0))
+c = c.join(ev, on=["_lin", "especie"], how="left").join(fl, on=["_lin", "especie"], how="left").with_columns(
+    pl.col("ln_eventos").fill_null(0.0), pl.col("n_eventos").fill_null(0), pl.col("soma_fluxos").fill_null(0.0), pl.col("n_fluxos").fill_null(0),
+    pl.col("tem_aumento").fill_null(False))
+F = pl.col("ln_eventos").exp()
+c = c.with_columns(pl.when(pl.col("ref_fre") <= pl.col("ref_itr")).then(pl.col("q_fre") * F + pl.col("soma_fluxos"))
+                   .otherwise((pl.col("q_fre") - pl.col("soma_fluxos")) / F).alias("q_esperada"))
+# razão pelas quantidades normalizadas do próprio e02 (mesma base de eventos e mesmo alinhamento de base do motor), quando as duas existem; senão, pela projeção acima
+qn = pl.read_parquet(D / "acoes_docs_emitidas.parquet").select("company_id", "especie", "doc_id", "versao", "q_normalizada").unique(["company_id", "especie", "doc_id", "versao"])
+c = c.join(qn.rename({"doc_id": "doc_itr", "versao": "versao_itr", "q_normalizada": "qn_itr"}), on=["company_id", "especie", "doc_itr", "versao_itr"], how="left").join(
+    qn.rename({"doc_id": "doc_fre", "versao": "versao_fre", "q_normalizada": "qn_fre"}), on=["company_id", "especie", "doc_fre", "versao_fre"], how="left")
+c = c.with_columns(pl.when(pl.col("qn_itr").is_not_null() & pl.col("qn_fre").is_not_null() & (pl.col("qn_fre") > 0) & (pl.col("n_fluxos") == 0))
+                   .then(pl.col("q_itr") * pl.col("qn_fre") / pl.col("qn_itr")).otherwise(pl.col("q_esperada")).alias("q_esperada"),
+                   (pl.col("qn_itr").is_not_null() & pl.col("qn_fre").is_not_null() & (pl.col("qn_fre") > 0) & (pl.col("n_fluxos") == 0)).alias("razao_pelo_e02"))
+c = c.with_columns(pl.when((pl.col("q_itr") > 0) & (pl.col("q_esperada") > 0)).then((pl.col("q_itr") / pl.col("q_esperada")).log()).alias("ln_razao"),
+                   (pl.col("dias_fre_menos_itr").abs() <= JANELA).alias("na_janela"),
+                   ((pl.col("q_fre") == 0) & (pl.col("q_itr") > 0) & ~pl.col("tem_aumento")).alias("classe_que_o_fre_nao_tem"))
+L10 = math.log(10)
+c = c.with_columns((pl.col("ln_razao") / L10).round(0).alias("k_escala"))
+c = c.with_columns(
+    (pl.col("na_janela") & (pl.col("n_conversoes") == 0) & (pl.col("k_escala") != 0) & ((pl.col("ln_razao") - pl.col("k_escala") * L10).abs() <= math.log(1.02))).fill_null(False).alias("crit_escala"),
+    (pl.col("na_janela") & (pl.col("n_conversoes") == 0) & pl.col("classe_que_o_fre_nao_tem")).fill_null(False).alias("crit_classe"),
+    (pl.col("na_janela") & (pl.col("n_conversoes") == 0) & pl.col("valor_capital_igual").is_not_null() & (pl.col("ln_razao").abs() >= math.log(2))).fill_null(False).alias("crit_capital_em_reais"))
+# (ii) na versão estrita: a quantidade da classe que o FRE não tem é cópia da outra espécie do mesmo documento vezes 10^k (IMC: PN = ON x 10)
+on_doc = st.filter(pl.col("especie") == "ON").select("company_id", pl.col("doc_id").alias("doc_itr"), pl.col("versao").alias("versao_itr"), "estado_desde", "estado_ate",
+                                                    pl.col("emitidas").alias("q_on_mesmo_doc"))
+cpn = c.filter(pl.col("especie") == "PN").select("_lin", "company_id", "doc_itr", "versao_itr", "a").join(on_doc, on=["company_id", "doc_itr", "versao_itr"], how="inner").filter(
+    pl.col("estado_desde") <= pl.col("a"), pl.col("a") < pl.col("estado_ate")).unique("_lin", keep="first").select("_lin", pl.lit("PN").alias("especie"), "q_on_mesmo_doc")
+c = c.join(cpn, on=["_lin", "especie"], how="left").with_columns(
+    pl.when((pl.col("q_on_mesmo_doc") > 0) & (pl.col("q_itr") > 0)).then((pl.col("q_itr") / pl.col("q_on_mesmo_doc")).log10()).alias("_l10"))
+c = c.with_columns((pl.col("crit_classe") & ((pl.col("_l10") - pl.col("_l10").round(0)).abs() <= math.log10(1.02))).fill_null(False).alias("crit_classe_copia")).drop("_l10")
+c = c.with_columns((pl.col("crit_escala") | pl.col("crit_classe_copia") | pl.col("crit_capital_em_reais")).alias("regra_proposta"),
+                   (pl.col("crit_escala") | pl.col("crit_classe") | pl.col("crit_capital_em_reais")).alias("regra_ampla"))
+# confirmação posterior (só diagnóstico, usa documentos entregues depois de a): o primeiro documento da espécie entregue depois de a, levado à referência do ITR pelos eventos
+seg = c.filter(pl.col("na_janela")).select("_lin", "especie", "company_id", "a", "ref_itr", "q_itr", "q_esperada").join(emit_final, on=["company_id", "especie"], how="inner").filter(
+    pl.col("pub_seg") > pl.col("a")).sort("pub_seg", "tipo_seg", "doc_seg").unique(["_lin", "especie"], keep="first")
+evs = seg.select("_lin", "especie", "company_id", "ref_itr", "ref_seg").join(led, on=["company_id", "especie"], how="inner").filter(
+    pl.col("data_ex") > pl.min_horizontal("ref_itr", "ref_seg"), pl.col("data_ex") <= pl.max_horizontal("ref_itr", "ref_seg")).group_by("_lin", "especie").agg(
+    pl.col("razao").log().sum().alias("_lns"))
+seg = seg.join(evs, on=["_lin", "especie"], how="left").with_columns(pl.col("_lns").fill_null(0.0)).with_columns(
+    pl.when(pl.col("ref_seg") >= pl.col("ref_itr")).then(pl.col("q_seg") / pl.col("_lns").exp()).otherwise(pl.col("q_seg") * pl.col("_lns").exp()).alias("q_seg_na_ref_itr"))
+perto = lambda a_, b_: ((pl.col(a_) - pl.col(b_)).abs() <= 0.02 * pl.col(b_).abs()) | ((pl.col(a_) == 0) & (pl.col(b_) == 0))
+seg = seg.with_columns(pl.when(perto("q_seg_na_ref_itr", "q_esperada")).then(pl.lit("confirma_fre")).when(perto("q_seg_na_ref_itr", "q_itr")).then(pl.lit("confirma_itr"))
+                       .otherwise(pl.lit("nenhum")).alias("confirmacao_posterior")).select("_lin", "especie", "tipo_seg", "doc_seg", "pub_seg", "q_seg", "confirmacao_posterior")
+c = c.join(seg, on=["_lin", "especie"], how="left")
+
+c.write_parquet(OUT / "comparacoes.parquet")
+lin = base.select("_lin", "company_id", "ano_mes", "finalidade", "d", "a", "me_documental", "me_ON", *PN_CLS, "p_ON", "circ_ON", "circ_PN", "emitidas_ON", "tes_ON",
+                  "emitidas_PN", "tes_PN")
+
+
+def aplicar(mask):
+    t = c.filter(mask).with_columns(
+        pl.when(pl.col("crit_classe_copia")).then(pl.lit("classe_copia_da_outra_especie")).when(pl.col("crit_classe")).then(pl.lit("classe_que_o_fre_nao_tem")).when(pl.col("crit_escala")).then(pl.concat_str(pl.lit("escala_10^"), pl.col("k_escala").cast(pl.Int64).cast(pl.String)))
+        .when(pl.col("crit_capital_em_reais")).then(pl.lit("capital_em_reais")).otherwise(pl.lit("fator")).alias("motivo"),
+        pl.when(pl.col("crit_classe")).then(0.0).otherwise(pl.col("emitidas_linha") * pl.col("q_esperada") / pl.col("q_itr")).alias("emitidas_nova"))
+    w = t.pivot(on="especie", index="_lin", values=["emitidas_nova", "motivo", "doc_itr", "tipo_itr", "q_itr", "doc_fre", "q_fre", "q_esperada", "ln_razao", "confirmacao_posterior"])
+    for col in ("emitidas_nova_ON", "emitidas_nova_PN", "motivo_ON", "motivo_PN", "doc_itr_ON", "doc_itr_PN", "tipo_itr_ON", "tipo_itr_PN", "q_itr_ON", "q_itr_PN",
+                "doc_fre_ON", "doc_fre_PN", "q_fre_ON", "q_fre_PN", "q_esperada_ON", "q_esperada_PN", "ln_razao_ON", "ln_razao_PN",
+                "confirmacao_posterior_ON", "confirmacao_posterior_PN"):
+        if col not in w.columns:
+            w = w.with_columns(pl.lit(None).alias(col))
+    r = lin.join(w, on="_lin", how="inner")
+    me_pn = pl.sum_horizontal([pl.col(k).fill_null(0.0) for k in PN_CLS])
+    me_on_novo = pl.when(pl.col("emitidas_nova_ON").is_not_null()).then(
+        pl.when(pl.col("p_ON").is_not_null()).then((pl.col("emitidas_nova_ON") - pl.col("tes_ON").fill_null(0.0)) * pl.col("p_ON"))
+        .otherwise(pl.col("me_ON") * (pl.col("emitidas_nova_ON") - pl.col("tes_ON").fill_null(0.0)) / pl.col("circ_ON"))).otherwise(pl.col("me_ON").fill_null(0.0))
+    circ_pn_novo = (pl.col("emitidas_nova_PN") - pl.col("tes_PN").fill_null(0.0)).clip(lower_bound=0.0)
+    me_pn_novo = pl.when(pl.col("emitidas_nova_PN").is_not_null()).then(
+        pl.when(pl.col("emitidas_nova_PN") == 0).then(0.0).otherwise(me_pn * circ_pn_novo / pl.col("circ_PN"))).otherwise(me_pn)
+    r = r.with_columns(me_pn.alias("_me_pn"), me_on_novo.alias("me_ON_depois"), me_pn_novo.alias("me_PN_depois")).with_columns(
+        (pl.col("me_documental") - pl.col("me_ON").fill_null(0.0) - pl.col("_me_pn") + pl.col("me_ON_depois") + pl.col("me_PN_depois")).alias("me_depois"))
+    r = r.with_columns((pl.col("me_depois") - pl.col("me_documental")).alias("dif_vm"),
+                       (pl.col("me_depois") / pl.col("me_documental")).alias("razao_vm"))
+    return r.drop("_me_pn", "_lin").sort("company_id", "ano_mes", "finalidade")
+
+
+resumo = {"janela_dias": JANELA, "linhas_com_me_documental": base.height, "linhas_mensais_com_me_documental": base.filter(pl.col("finalidade") == "mensal").height,
+          "especies_com_ancora_itr_dfp": L.height, "com_fre_ate_a": c.height, "com_fre_na_janela": int(c["na_janela"].sum()),
+          "criterios_por_especie": {k: int(c[k].sum()) for k in ("crit_escala", "crit_classe", "crit_classe_copia", "crit_capital_em_reais", "regra_proposta", "regra_ampla")}}
+
+
+def contar(r, nome):
+    m = r.filter(pl.col("finalidade") == "mensal")
+    ep_ = pl.read_csv(EP, infer_schema_length=0).with_columns(pl.col("depois").cast(pl.Float64))
+    ex = ep_.join(m.select("company_id", "ano_mes", "me_depois"), on=["company_id", "ano_mes"], how="inner")
+    conf = pl.concat([r.select(pl.col("confirmacao_posterior_ON").alias("x")), r.select(pl.col("confirmacao_posterior_PN").alias("x"))]).drop_nulls()
+    return {"linhas": r.height, "linhas_mensais": m.height, "companhias": r["company_id"].n_unique(), "companhias_mensais": m["company_id"].n_unique(),
+            "meses_mensais": m["ano_mes"].n_unique(), "primeiro_mes": m["ano_mes"].min(), "ultimo_mes": m["ano_mes"].max(),
+            "motivo_ON": r["motivo_ON"].drop_nulls().value_counts().sort("motivo_ON").to_dicts(), "motivo_PN": r["motivo_PN"].drop_nulls().value_counts().sort("motivo_PN").to_dicts(),
+            "confirmacao_posterior_especies": conf["x"].value_counts().sort("x").to_dicts(),
+            "erro_provado_dispara": ex.height,
+            "erro_provado_resolve_1pct": ex.filter(((pl.col("me_depois") - pl.col("depois")).abs() / pl.col("depois").abs()) <= 0.01).height}
+
+
+prop = aplicar(pl.col("regra_proposta"))
+prop.write_csv(OUT / "casos_regra_proposta.csv")
+resumo["regra_proposta"] = contar(prop, "regra_proposta")
+amp = aplicar(pl.col("regra_ampla"))
+amp.write_csv(OUT / "casos_regra_ampla.csv")
+resumo["regra_ampla_classe_sem_copia"] = contar(amp, "regra_ampla")
+resumo["so_fator_nao_proposto"] = {}
+for X in XS:
+    r = aplicar(pl.col("na_janela") & (pl.col("n_conversoes") == 0) & ~pl.col("regra_ampla") & (pl.col("ln_razao").abs() >= math.log(X)).fill_null(False))
+    r.write_csv(OUT / f"so_fator_X{X}.csv")
+    resumo["so_fator_nao_proposto"][str(X)] = contar(r, f"fator{X}")
+
+# 20 maiores casos (mensais) da regra proposta pela diferença absoluta de valor de mercado
+top = prop.filter(pl.col("finalidade") == "mensal").with_columns(pl.col("dif_vm").abs().alias("_abs")).sort("_abs", descending=True).head(20).drop("_abs")
+top = top.select("company_id", "ano_mes", "tipo_itr_ON", "doc_itr_ON", "q_itr_ON", "doc_fre_ON", "q_fre_ON", "motivo_ON", "confirmacao_posterior_ON",
+                 "tipo_itr_PN", "doc_itr_PN", "q_itr_PN", "doc_fre_PN", "q_fre_PN", "motivo_PN", "confirmacao_posterior_PN", "me_documental", "me_depois")
+top.write_csv(OUT / "top20_regra_proposta.csv")
+
+# erro_provado: quantas linhas a regra resolveria sozinha
+ep = pl.read_csv(EP, infer_schema_length=0).with_columns(pl.col("antes").cast(pl.Float64), pl.col("depois").cast(pl.Float64))
+capm = cap.filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes", pl.col("me_documental").alias("me_224"))
+e = ep.join(capm, on=["company_id", "ano_mes"], how="left").join(
+    prop.filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes", "me_depois", "motivo_ON", "motivo_PN"), on=["company_id", "ano_mes"], how="left")
+rel = lambda a_, b_: ((pl.col(a_) - pl.col(b_)).abs() / pl.col(b_).abs())
+e = e.with_columns((rel("me_224", "antes") <= 1e-6).fill_null(False).alias("antes_casa_224"),
+                   pl.col("me_depois").is_not_null().alias("regra_dispara"),
+                   (rel("me_depois", "depois") <= 0.01).fill_null(False).alias("depois_em_1pct"),
+                   (rel("me_depois", "depois") <= 0.05).fill_null(False).alias("depois_em_5pct"))
+e.drop("motivo").write_csv(OUT / "erro_provado_x_regra_proposta.csv")
+resumo["erro_provado"] = {
+    "linhas": ep.height, "antes_casa_224": int(e["antes_casa_224"].sum()), "sem_linha_mensal_na_224": int(e["me_224"].is_null().sum()),
+    "regra_dispara": int(e["regra_dispara"].sum()), "resolve_em_1pct": int(e["depois_em_1pct"].sum()), "resolve_em_5pct": int(e["depois_em_5pct"].sum()),
+    "resolve_em_1pct_por_camada": e.filter(pl.col("depois_em_1pct")).group_by("camada").len().sort("camada").to_dicts(),
+    "dispara_por_camada": e.filter(pl.col("regra_dispara")).group_by("camada").len().sort("camada").to_dicts(),
+    "por_camada": e.group_by("camada").len().sort("camada").to_dicts(),
+    "dispara_sem_resolver": e.filter(pl.col("regra_dispara"), ~pl.col("depois_em_1pct")).select("company_id", "ano_mes", "camada", "antes", "depois", "me_depois").to_dicts(),
+}
+(OUT / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1, default=str) + "\n", "utf8")
+print(json.dumps(resumo, ensure_ascii=False, indent=1, default=str))
+pl.Config.set_tbl_rows(25); pl.Config.set_tbl_width_chars(320); pl.Config.set_tbl_cols(20); pl.Config.set_fmt_str_lengths(20)
+print(top.select("company_id", "ano_mes", "doc_itr_ON", "q_itr_ON", "q_fre_ON", "motivo_ON", "confirmacao_posterior_ON", "doc_itr_PN", "q_itr_PN", "q_fre_PN", "motivo_PN",
+                 "me_documental", "me_depois"))

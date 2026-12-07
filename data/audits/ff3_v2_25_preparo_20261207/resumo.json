@@ -1,0 +1,328 @@
+{
+ "janela_dias": 400,
+ "linhas_com_me_documental": 58088,
+ "linhas_mensais_com_me_documental": 53523,
+ "especies_com_ancora_itr_dfp": 59946,
+ "com_fre_ate_a": 58864,
+ "com_fre_na_janela": 55236,
+ "criterios_por_especie": {
+  "crit_escala": 39,
+  "crit_classe": 18,
+  "crit_classe_copia": 7,
+  "crit_capital_em_reais": 11,
+  "regra_proposta": 57,
+  "regra_ampla": 68
+ },
+ "regra_proposta": {
+  "linhas": 53,
+  "linhas_mensais": 49,
+  "companhias": 17,
+  "companhias_mensais": 16,
+  "meses_mensais": 37,
+  "primeiro_mes": "2016-08",
+  "ultimo_mes": "2026-11",
+  "motivo_ON": [
+   {
+    "motivo_ON": "capital_em_reais",
+    "count": 11
+   },
+   {
+    "motivo_ON": "escala_10^1",
+    "count": 28
+   },
+   {
+    "motivo_ON": "escala_10^2",
+    "count": 7
+   }
+  ],
+  "motivo_PN": [
+   {
+    "motivo_PN": "classe_copia_da_outra_especie",
+    "count": 7
+   },
+   {
+    "motivo_PN": "escala_10^1",
+    "count": 3
+   },
+   {
+    "motivo_PN": "escala_10^3",
+    "count": 1
+   }
+  ],
+  "confirmacao_posterior_especies": [
+   {
+    "x": "confirma_fre",
+    "count": 49
+   },
+   {
+    "x": "confirma_itr",
+    "count": 4
+   }
+  ],
+  "erro_provado_dispara": 10,
+  "erro_provado_resolve_1pct": 9
+ },
+ "regra_ampla_classe_sem_copia": {
+  "linhas": 64,
+  "linhas_mensais": 59,
+  "companhias": 21,
+  "companhias_mensais": 20,
+  "meses_mensais": 41,
+  "primeiro_mes": "2016-08",
+  "ultimo_mes": "2026-11",
+  "motivo_ON": [
+   {
+    "motivo_ON": "capital_em_reais",
+    "count": 11
+   },
+   {
+    "motivo_ON": "escala_10^1",
+    "count": 28
+   },
+   {
+    "motivo_ON": "escala_10^2",
+    "count": 7
+   }
+  ],
+  "motivo_PN": [
+   {
+    "motivo_PN": "classe_copia_da_outra_especie",
+    "count": 7
+   },
+   {
+    "motivo_PN": "classe_que_o_fre_nao_tem",
+    "count": 11
+   },
+   {
+    "motivo_PN": "escala_10^1",
+    "count": 3
+   },
+   {
+    "motivo_PN": "escala_10^3",
+    "count": 1
+   }
+  ],
+  "confirmacao_posterior_especies": [
+   {
+    "x": "confirma_fre",
+    "count": 55
+   },
+   {
+    "x": "confirma_itr",
+    "count": 9
+   }
+  ],
+  "erro_provado_dispara": 10,
+  "erro_provado_resolve_1pct": 9
+ },
+ "so_fator_nao_proposto": {
+  "2": {
+   "linhas": 259,
+   "linhas_mensais": 239,
+   "companhias": 50,
+   "companhias_mensais": 42,
+   "meses_mensais": 129,
+   "primeiro_mes": "2011-05",
+   "ultimo_mes": "2026-11",
+   "motivo_ON": [
+    {
+     "motivo_ON": "fator",
+     "count": 254
+    }
+   ],
+   "motivo_PN": [
+    {
+     "motivo_PN": "fator",
+     "count": 53
+    }
+   ],
+   "confirmacao_posterior_especies": [
+    {
+     "x": "confirma_fre",
+     "count": 13
+    },
+    {
+     "x": "confirma_itr",
+     "count": 254
+    },
+    {
+     "x": "nenhum",
+     "count": 39
+    }
+   ],
+   "erro_provado_dispara": 6,
+   "erro_provado_resolve_1pct": 1
+  },
+  "5": {
+   "linhas": 107,
+   "linhas_mensais": 98,
+   "companhias": 20,
+   "companhias_mensais": 17,
+   "meses_mensais": 69,
+   "primeiro_mes": "2016-03",
+   "ultimo_mes": "2026-09",
+   "motivo_ON": [
+    {
+     "motivo_ON": "fator",
+     "count": 105
+    }
+   ],
+   "motivo_PN": [
+    {
+     "motivo_PN": "fator",
+     "count": 7
+    }
+   ],
+   "confirmacao_posterior_especies": [
+    {
+     "x": "confirma_fre",
+     "count": 2
+    },
+    {
+     "x": "confirma_itr",
+     "count": 98
+    },
+    {
+     "x": "nenhum",
+     "count": 12
+    }
+   ],
+   "erro_provado_dispara": 0,
+   "erro_provado_resolve_1pct": 0
+  },
+  "10": {
+   "linhas": 71,
+   "linhas_mensais": 67,
+   "companhias": 10,
+   "companhias_mensais": 10,
+   "meses_mensais": 47,
+   "primeiro_mes": "2016-03",
+   "ultimo_mes": "2026-04",
+   "motivo_ON": [
+    {
+     "motivo_ON": "fator",
+     "count": 70
+    }
+   ],
+   "motivo_PN": [
+    {
+     "motivo_PN": "fator",
+     "count": 5
+    }
+   ],
+   "confirmacao_posterior_especies": [
+    {
+     "x": "confirma_itr",
+     "count": 67
+    },
+    {
+     "x": "nenhum",
+     "count": 8
+    }
+   ],
+   "erro_provado_dispara": 0,
+   "erro_provado_resolve_1pct": 0
+  },
+  "50": {
+   "linhas": 5,
+   "linhas_mensais": 5,
+   "companhias": 2,
+   "companhias_mensais": 2,
+   "meses_mensais": 5,
+   "primeiro_mes": "2025-11",
+   "ultimo_mes": "2026-04",
+   "motivo_ON": [
+    {
+     "motivo_ON": "fator",
+     "count": 4
+    }
+   ],
+   "motivo_PN": [
+    {
+     "motivo_PN": "fator",
+     "count": 5
+    }
+   ],
+   "confirmacao_posterior_especies": [
+    {
+     "x": "confirma_itr",
+     "count": 8
+    },
+    {
+     "x": "nenhum",
+     "count": 1
+    }
+   ],
+   "erro_provado_dispara": 0,
+   "erro_provado_resolve_1pct": 0
+  }
+ },
+ "erro_provado": {
+  "linhas": 361,
+  "antes_casa_224": 353,
+  "sem_linha_mensal_na_224": 4,
+  "regra_dispara": 10,
+  "resolve_em_1pct": 9,
+  "resolve_em_5pct": 9,
+  "resolve_em_1pct_por_camada": [
+   {
+    "camada": "correcao_v15_3",
+    "len": 6
+   },
+   {
+    "camada": "curadoria_mes_novo_20261207",
+    "len": 3
+   }
+  ],
+  "dispara_por_camada": [
+   {
+    "camada": "correcao_v15_3",
+    "len": 6
+   },
+   {
+    "camada": "correcao_v17",
+    "len": 1
+   },
+   {
+    "camada": "curadoria_mes_novo_20261207",
+    "len": 3
+   }
+  ],
+  "por_camada": [
+   {
+    "camada": "correcao_auditoria",
+    "len": 22
+   },
+   {
+    "camada": "correcao_bloco8",
+    "len": 3
+   },
+   {
+    "camada": "correcao_v15_3",
+    "len": 127
+   },
+   {
+    "camada": "correcao_v17",
+    "len": 77
+   },
+   {
+    "camada": "curadoria_mes_novo_20261207",
+    "len": 6
+   },
+   {
+    "camada": "unica_A",
+    "len": 126
+   }
+  ],
+  "dispara_sem_resolver": [
+   {
+    "company_id": "BR_CVM_020451",
+    "ano_mes": "2016-12",
+    "camada": "correcao_v17",
+    "antes": 2705478100.0,
+    "depois": 231073503.6,
+    "me_depois": 151236453.6
+   }
+  ]
+ }
+}
