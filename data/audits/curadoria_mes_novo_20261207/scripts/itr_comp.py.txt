@@ -1,0 +1,15 @@
+"""Composição do capital do ITR/DFP para os IDs pedidos (via CNPJ, DT_REFER e VERSAO do índice). Uso: itr_comp.py <zip> <id,...>"""
+import csv, io, sys, zipfile
+zp, ids = sys.argv[1], set(sys.argv[2].split(","))
+z = zipfile.ZipFile(zp)
+nomes = z.namelist()
+idx = [n for n in nomes if n.count("_") == 3 and n.endswith(".csv") and "composicao" not in n][0]
+chave = {}
+for r in csv.DictReader(io.TextIOWrapper(z.open(idx), encoding="latin1"), delimiter=";"):
+    if r["ID_DOC"] in ids:
+        chave[(r["CNPJ_CIA"], r["DT_REFER"], r["VERSAO"])] = (r["ID_DOC"], r["CD_CVM"], r["DT_RECEB"])
+comp = [n for n in nomes if "composicao" in n][0]
+for r in csv.DictReader(io.TextIOWrapper(z.open(comp), encoding="latin1"), delimiter=";"):
+    k = (r["CNPJ_CIA"], r["DT_REFER"], r["VERSAO"])
+    if k in chave:
+        print(chave[k], r["DT_REFER"], "v" + r["VERSAO"], {c: r[c] for c in r if c.startswith("QT_")})

@@ -1,0 +1,22 @@
+"""Dossiê por companhia: série da camada (mktcap_mensal), base diária (emitidas e eventos), eventos e documentos.
+Uso: python -I -X utf8 dossie.py <ff3_v2_24> <company_id> [<desde>]"""
+import sys, datetime as dt, polars as pl
+from pathlib import Path
+V, cid = Path(sys.argv[1]), sys.argv[2]
+desde = sys.argv[3] if len(sys.argv) > 3 else "2025-06-01"
+d0 = dt.date.fromisoformat(desde)
+pl.Config.set_tbl_rows(200); pl.Config.set_tbl_width_chars(300); pl.Config.set_tbl_cols(30); pl.Config.set_fmt_str_lengths(60)
+C = V / "camada_dados" / "dados"
+m = pl.read_parquet(C / "mktcap_mensal.parquet").filter(pl.col("company_id") == cid, pl.col("ano_mes") >= "2026-06")
+cols = [c for c in m.columns if c in ("ano_mes", "data_mes", "company_name", "mktcap_total", "acoes_sem_cotacao", "marcas") or (c.startswith(("ticker_", "fechamento_", "acoes_")) and m[c].null_count() < m.height)]
+print("== mktcap_mensal"); print(m.select(cols))
+b = pl.read_parquet(C / "base_diaria.parquet", columns=["data", "company_id", "ticker", "classe", "share_spec", "fechamento", "quote_factor", "emitidas", "tesouraria", "acoes_circulacao_classe", "razao_evento_dia", "evento_dia", "marca_acoes", "marca_ex"]).filter(pl.col("company_id") == cid, pl.col("data") >= d0)
+mud = b.sort("ticker", "data").filter((pl.col("emitidas") != pl.col("emitidas").shift().over("ticker")) | pl.col("evento_dia").is_not_null() | (pl.col("marca_ex").fill_null("") != "") | (pl.col("data") == pl.col("data").max().over("ticker")))
+print("== base_diaria (mudanças, eventos, último)"); print(mud)
+e = pl.read_parquet(C / "eventos.parquet").filter(pl.col("company_id") == cid, pl.col("data_ex") >= dt.date(2024, 1, 1))
+print("== eventos camada"); print(e.select("classe", "label", "fator", "razao", "data_aprovacao", "data_com", "data_ex", "fonte", "status", "confirmado_fre"))
+L = pl.read_parquet(V / "variantes" / "contemporanea" / "dados" / "eventos_ledger.parquet").filter(pl.col("company_id") == cid)
+L = L.filter(pl.col("data_ex") >= dt.date(2024, 1, 1)) if "data_ex" in L.columns else L
+print("== razão contemporânea"); print(L)
+D = pl.read_parquet(V / "variantes" / "contemporanea" / "dados" / "acoes_docs_emitidas.parquet").filter(pl.col("company_id") == cid, pl.col("data_pub") >= d0)
+print("== documentos"); print(D.select("especie", "tipo_doc", "doc_id", "versao", "data_ref", "data_pub", "emitidas", "emitidas_no_documento", "escala_corrigida_x1000", "base_do_documento", "estado_emitidas", "descartado_por_inconsistencia", "evidencia_exclusao").sort("data_pub", "especie"))

@@ -1,0 +1,15 @@
+"""Mudanças de emitidas/tesouraria por espécie na camada (acoes_diarias) e composição CVM. Uso: acoes_camada.py <ff3_v2_24> <cid>..."""
+import sys, polars as pl
+from pathlib import Path
+V = Path(sys.argv[1]); C = V / "camada_dados" / "dados"
+pl.Config.set_tbl_rows(100); pl.Config.set_tbl_width_chars(250); pl.Config.set_tbl_cols(20)
+a = pl.read_parquet(C / "acoes_diarias.parquet")
+cc = pl.read_parquet(C / "cvm_composicao.parquet")
+print(dict(cc.schema))
+for cid in sys.argv[2:]:
+    x = a.filter(pl.col("company_id") == cid).sort("especie", "data")
+    x = x.filter((pl.col("emitidas") != pl.col("emitidas").shift().over("especie")) | (pl.col("tesouraria") != pl.col("tesouraria").shift().over("especie")) | (pl.col("data") == pl.col("data").min().over("especie")) | (pl.col("data") == pl.col("data").max().over("especie")))
+    print("==", cid); print(x.filter(pl.col("data") >= pl.date(2024, 1, 1)))
+    y = cc.filter(pl.col("company_id") == cid) if "company_id" in cc.columns else None
+    if y is not None:
+        print(y.tail(12))
