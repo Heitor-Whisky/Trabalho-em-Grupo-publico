@@ -226,7 +226,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`. |
+| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`. |
 | `<rotulo>` | sim |  | nome da rodada, como 20261116 |
 | `--a-partir` | não |  | rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência |
 | `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
@@ -244,7 +244,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--base-capitalizacao` | não |  | em capitalizacao, o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório) |
 | `--regras` | não |  | em capitalizacao, a pasta com regras.json e conferidos.json, como data/live/capitalizacao (obrigatório) |
 | `--esperado` | não |  | em capitalizacao, as contagens esperadas, como data/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; não se aplica com --anterior) |
-| `--saida` | não |  | em capitalizacao, a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório) |
+| `--saida` | não |  | em capitalizacao, a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório); em fre-capital, a pasta nova dos pacotes do FRE (fora do projeto; existente, é recusada) |
 | `--revisao` | não |  | em capitalizacao, a revisão com os vereditos erro_provado da parte A; padrão, a de 03/12/2026 (revisao_36.csv) |
 | `--fre` | não |  | em capitalizacao, uma pasta com fre_capital_lido.csv e fre_capital_documentos.csv, na ordem da união; padrão, o lote do 7d e o complemento de 03/12/2026 Pode repetir. |
 | `--eventos` | não |  | em capitalizacao, a pasta com eventos_acoes.parquet e emissores.parquet da B3; padrão, a de 26/11/2026 |
@@ -253,6 +253,9 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--log-anterior` | não |  | em capitalizacao, um log já lido pela marca, listado em logs_marca.json antes do novo; padrão, Bloco 8, auditoria e capitalização única Pode repetir. |
 | `--mes-cobertura` | não |  | em capitalizacao, o mês da formação (AAAA-MM) da trava de cobertura (obrigatório; repetível) Pode repetir. |
 | `--ultimo-mes-congelado` | não |  | em capitalizacao, com --anterior, o último mês (AAAA-MM) que fica igual à tabela vigente; tem de ser completo; padrão, o último mês completo da vigente (o preço é do último pregão do mês) |
+| `--fre-capital` | não |  | em capitalizacao, com --anterior, a pasta do FRE baixada por atualizar fre-capital (com fre_baixados.json, de 2010 ao ano da última data, baixada depois dela): o capital social da parte C nas linhas novas |
+| `--patrimonio` | não |  | em capitalizacao, com --anterior, o release (nome ou pasta com release.json) do patrimônio líquido da parte C nas linhas novas, com a data de conhecimento até a data da linha |
+| `--sem-teste-c` | não |  | em capitalizacao, com --anterior, roda sem a parte C nas linhas novas; o manifest registra |
 
 ### `extract`
 

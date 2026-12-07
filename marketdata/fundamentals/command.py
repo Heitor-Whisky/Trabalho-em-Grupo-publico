@@ -48,7 +48,7 @@ def study_arguments(parser):
 
 
 def update_arguments(parser):
-    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado", "base", "capitalizacao"))
+    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado", "base", "capitalizacao", "fre-capital"))
     parser.add_argument("rotulo", help="nome da rodada, como 20261116")
     parser.add_argument("--a-partir", dest="a_partir", help="rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência")
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
@@ -71,7 +71,8 @@ def update_arguments(parser):
     parser.add_argument("--regras", type=Path, help=cap + "a pasta com regras.json e conferidos.json, como data/live/capitalizacao (obrigatório)")
     parser.add_argument("--esperado", type=Path, help=cap + "as contagens esperadas, como data/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; "
                         "não se aplica com --anterior)")
-    parser.add_argument("--saida", type=Path, help=cap + "a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório)")
+    parser.add_argument("--saida", type=Path, help=cap + "a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório); em fre-capital, a pasta nova "
+                        "dos pacotes do FRE (fora do projeto; existente, é recusada)")
     parser.add_argument("--revisao", type=Path, help=cap + "a revisão com os vereditos erro_provado da parte A; padrão, a de 03/12/2026 (revisao_36.csv)")
     parser.add_argument("--fre", type=Path, action="append", help=cap + "uma pasta com fre_capital_lido.csv e fre_capital_documentos.csv, na ordem da união; padrão, o lote do 7d e o complemento de 03/12/2026")
     parser.add_argument("--eventos", type=Path, help=cap + "a pasta com eventos_acoes.parquet e emissores.parquet da B3; padrão, a de 26/11/2026")
@@ -81,6 +82,12 @@ def update_arguments(parser):
     parser.add_argument("--mes-cobertura", dest="mes_cobertura", action="append", help=cap + "o mês da formação (AAAA-MM) da trava de cobertura (obrigatório; repetível)")
     parser.add_argument("--ultimo-mes-congelado", dest="ultimo_mes_congelado", help=cap + "com --anterior, o último mês (AAAA-MM) que fica igual à tabela vigente; tem de ser completo; "
                         "padrão, o último mês completo da vigente (o preço é do último pregão do mês)")
+    parser.add_argument("--fre-capital", dest="fre_capital", type=Path, help=cap + "com --anterior, a pasta do FRE baixada por atualizar fre-capital (com fre_baixados.json, "
+                        "de 2010 ao ano da última data, baixada depois dela): o capital social da parte C nas linhas novas")
+    parser.add_argument("--patrimonio", help=cap + "com --anterior, o release (nome ou pasta com release.json) do patrimônio líquido da parte C nas linhas novas, "
+                        "com a data de conhecimento até a data da linha")
+    parser.add_argument("--sem-teste-c", dest="sem_teste_c", action="store_true", default=None, help=cap + "com --anterior, roda sem a parte C nas linhas novas; "
+                        "o manifest registra")
 
 
 def source_arguments(parser):
