@@ -110,10 +110,15 @@ def main():
             if not hits:
                 continue
             if tipo == "fre":
-                cap = {}
+                cap, outra = {}, {}
+                cnpjs = {r["CNPJ_CIA"] for r in hits}
                 for r in ler(zf, f"fre_cia_aberta_capital_social_{ano}.csv"):
-                    if r["ID_Documento"] in ids and r["Tipo_Capital"] == "Capital Integralizado":
+                    if r["Tipo_Capital"] != "Capital Integralizado":
+                        continue
+                    if r["ID_Documento"] in ids:
                         cap.setdefault(r["ID_Documento"], []).append(r)
+                    elif r["CNPJ_Companhia"] in cnpjs:  # o detalhe de outra versão do mesmo FRE (o pacote guarda só a última)
+                        outra.setdefault((r["CNPJ_Companhia"], r["Data_Referencia"]), []).append(r)
             else:
                 chaves = {(r["CNPJ_CIA"], r["DT_REFER"], r["VERSAO"]) for r in hits}
                 comp = {(r["CNPJ_CIA"], r["DT_REFER"], r["VERSAO"]): r for r in ler(zf, f"{tipo}_cia_aberta_composicao_capital_{ano}.csv")
@@ -134,6 +139,7 @@ def main():
                     o.update(qt_on=num(rs[-1]["Quantidade_Acoes_Ordinarias"]) if unico else None,
                              qt_total=num(rs[-1]["Quantidade_Total_Acoes"]) if unico else None, qt_on_tesouraria=None,
                              linhas_quantidade=1 if unico else len(rs), escala_moeda="",
+                             outra_versao=sorted(outra.get((h["CNPJ_CIA"], h["DT_REFER"]), []), key=lambda r: r["Data_Autorizacao_Aprovacao"]),
                              fonte_quantidade=f"fre_cia_aberta_capital_social_{ano}.csv (Capital Integralizado, aprovação mais recente"
                                               f"{'' if len(rs) < 2 else f' de {len(rs)}'})")
                 else:
@@ -171,8 +177,12 @@ def main():
             row.update(situacao="encontrado_outra_versao", causa=f"o FF3 leu a versão {e['versao_ff3']}; os zips têm {','.join(vers)}")
         elif o["linhas_quantidade"] != 1:
             causa = f"{o['linhas_quantidade']} linhas de quantidade no pacote"
-            if o["tipo_pacote"] == "FRE NOVO" and o["linhas_quantidade"] == 0:
-                causa = "FRE NOVO: o pacote lista o documento no índice, mas nenhuma tabela de detalhe (capital social) traz o ID_DOC"
+            ov = o.get("outra_versao") or []
+            if o["linhas_quantidade"] == 0 and ov:
+                u = ov[-1]
+                causa = (f"versão substituída: o índice lista a versão {o['versao']}, mas o capital_social do pacote só traz a versão "
+                         f"{u['Versao']} (ID {u['ID_Documento']}), cujo capital integralizado mais recente ({u['Data_Autorizacao_Aprovacao']}) "
+                         f"tem {int(float(u['Quantidade_Acoes_Ordinarias']))} ações ON")
             row.update(situacao="encontrado_sem_quantidade", causa=causa)
         else:
             row.update(situacao="encontrado", causa="")

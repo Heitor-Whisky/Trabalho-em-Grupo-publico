@@ -48,13 +48,24 @@ A coluna `outros_zips_com_o_documento` conta os demais zips em que o documento a
 - **Quantidades:** em 37 documentos, a quantidade ON do pacote é igual à que o FF3 leu (razão 1,0). Nas 127 linhas, a quantidade do documento do mês é igual a `q_antes`.
 - **Um documento sem quantidade:**
   - É o FRE 105300 da Enjoei (025259), de quebra, entregue em 31/05/2021 com versão 1 e categoria "FRE NOVO".
-  - O pacote `fre_cia_aberta_2021.zip` o lista no índice, mas nenhuma tabela de detalhe traz esse ID_DOC.
-  - O FF3 leu 197.855.783 ações dele, e esse número não se confere pelos dados abertos.
-  - O documento existe e tem sha256 do zip. Só a quantidade fica sem prova nos dados abertos, e isso afeta as 6 linhas da Enjoei (2020-11 a 2021-04).
+  - O pacote `fre_cia_aberta_2021.zip` o lista no índice com as 16 versões do FRE 2021, mas as tabelas de detalhe só trazem a última versão.
+    - A última é a 16, ID 115750, entregue em 25/05/2022.
+    - O mesmo acontece no FRE 2020, cujo detalhe só existe para a versão 16 (ID 104942).
+  - Corroboração, sem substituir o 105300:
+    - O FRE 2020 versão 16 (ID 104942, entregue em 28/05/2021, três dias antes do 105300) dá 197.855.783 ações ON integralizadas, por aprovação de 13/05/2021.
+    - O FRE 2021 versão 16 (ID 115750) dá o mesmo número.
+    - O FF3 leu 197.855.783 do 105300.
+  - Não achei no PC o pacote de onde o FF3 tirou esse número, de quando a versão 1 ainda era a última.
+  - O 105300 existe e tem sha256 do zip, mas a quantidade dele não se lê nos dados abertos de hoje. Isso toca a quebra das 6 linhas da Enjoei (2020-11 a 2021-04). Os documentos do mês dessas linhas estão todos no pacote e batem com `q_antes`.
 - **Escala:** nenhum dos CSVs de quantidade tem coluna de escala, nem o `composicao_capital` do ITR/DFP nem o `capital_social` do FRE. Os pacotes só informam a escala das demonstrações (`ESCALA_MOEDA`).
-  - Em todos os 23 ITR e DFP, `ESCALA_MOEDA` é `MIL`, inclusive no ITR 152990 da Automob.
-  - Nas dez companhias com fator 10^-3, isso combina com a quantidade publicada em milhares. O FRE seguinte traz cerca de 1000 vezes a quantidade do último ITR ou DFP. Em oito companhias, ela cai exatamente nos milhares publicados: arredondada em sete e truncada na 025046 (50.602.842 contra 50.602). Em duas, a quantidade mudou entre os dois documentos: Enjoei (195.468 mil contra 197.855.783) e 025895 (64.329 mil contra 64.663.063). A evidência da v15.3 já registra isso como nível com quebra, com preço contínuo.
+  - Nos 23 ITR e DFP, `ESCALA_MOEDA` é `MIL`. São 22 documentos de nove companhias com fator 10^-3 e o ITR 152990 da Automob.
+  - Na Nordon (009083), os documentos do mês são FREs (2086, 12295, 17080 e 26886). O pacote não traz nenhuma informação de escala, e a comparação é FRE contra FRE: 6.621.487 nos FREs de 2010 a 2013 contra 6.621.486.930 no FRE 46980 de 2015.
+  - Nas nove companhias com ITR ou DFP, `MIL` combina com a quantidade publicada em milhares. O FRE seguinte traz cerca de 1000 vezes a quantidade do último ITR ou DFP:
+    - Em sete, cai exatamente nos milhares publicados: arredondada em seis e truncada na 025046 (50.602.842 contra 50.602).
+    - Em duas, a quantidade mudou entre os dois documentos: Enjoei (195.468 mil contra 197.855.783) e 025895 (64.329 mil contra 64.663.063).
+    - A evidência da v15.3 já registra isso como nível com quebra, com preço contínuo.
   - Na Automob, o ITR 152990 traz 3.788.605.704 ações, 100 vezes o FRE 157200 (37.886.057). A escala `MIL` não explica esse fator.
+- **Pasta de staging:** a evidência dos FREs de 2021 e de 2025 está só em `C:/motor_execucoes/fre_capital_20261207`. Os de 2010 a 2020 estão também em `data/audits/capital_2011_2019_20261129/fontes`. Essa pasta precisa ficar para que os sha256 registrados aqui continuem conferíveis.
 
 ## Outras conferências feitas no PC na mesma etapa (07/12/2026, commit b3b70243)
 
@@ -74,6 +85,7 @@ A coluna `outros_zips_com_o_documento` conta os demais zips em que o documento a
 - **FRE e casos extremos:** `python -I -c "import marketdata"` funciona.
   - O download `fre-capital` trouxe os 17 pacotes de 2010 a 2026, com sha256 em `C:/motor_execucoes/fre_capital_20261207/fre_baixados.json`.
   - `-k casos_extremos` passou sem pular: as 760 linhas batem, sem coluna divergente.
+  - O teste lê os FREs de `data/audits/capital_2011_2019_20261129/fontes`, não o download de hoje. Os pacotes de 2010 a 2020 dos dois lugares têm o mesmo sha256, então o resultado vale para os dois.
 - **Brisanet, ITR 143189:**
   - Está em `data/raw/safras/20261124/itr/itr_cia_aberta_2024.zip`, sha256 `c2fb52cb213cf5fc09e75a47aec60fffe027e0e49ad630744861907842237189`.
   - No pacote: CD_CVM 027693, DT_REFER 2024-09-30, VERSAO 1, DT_RECEB 2024-11-13.
