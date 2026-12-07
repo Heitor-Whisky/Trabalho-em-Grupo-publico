@@ -1,0 +1,27 @@
+import sys
+import polars as pl
+pl.Config.set_tbl_rows(80); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(70); pl.Config.set_tbl_cols(14)
+base = sys.argv[1]
+K = ["company_id", "especie", "doc_id", "versao"]
+
+
+def est(v):
+    e = pl.read_parquet(f"{base}/{v}/emit.parquet").with_columns(pl.col("doc_id").cast(pl.String))
+    p = pl.read_parquet(f"{base}/{v}/pre.parquet").with_columns(pl.col("doc_id").cast(pl.String))
+    e = e.select(*K, "tipo_doc", "data_ref", "data_pub", "emitidas",
+                 pl.when(pl.col("descartado_por_inconsistencia")).then(pl.col("evidencia_exclusao")).otherwise(pl.lit("usado")).alias("st"))
+    p = p.select(*K, "tipo_doc", pl.col("_ev").alias("st"))
+    return pl.concat([e, p], how="diagonal_relaxed").unique(K, keep="first")
+
+
+a, b, c = est("v24"), est("v25_sem_rad"), est("v25")
+j = a.join(b.select(*K, pl.col("st").alias("st_ab")), on=K, how="full", coalesce=True).rename({"st": "st24"}) \
+    .join(c.select(*K, pl.col("st").alias("st25"), pl.col("tipo_doc").alias("td25"), pl.col("data_ref").alias("ref25"), pl.col("data_pub").alias("pub25"),
+                   pl.col("emitidas").alias("q25")), on=K, how="full", coalesce=True)
+j = j.with_columns(pl.coalesce("tipo_doc", "td25").alias("tipo_doc"), pl.coalesce("data_ref", "ref25").alias("data_ref"), pl.coalesce("data_pub", "pub25").alias("data_pub"),
+                   pl.coalesce("emitidas", "q25").alias("emitidas")).drop("td25", "ref25", "pub25", "q25")
+j.write_parquet(f"{base}/comparacao.parquet")
+print("== 2.24 -> 2.25 sem RAD (regras a e b)")
+print(j.filter(pl.col("st24").ne_missing(pl.col("st_ab"))).group_by("st24", "st_ab").len().sort("len", descending=True))
+print("== 2.25 sem RAD -> 2.25 com RAD (mecanismo A)")
+print(j.filter(pl.col("st_ab").ne_missing(pl.col("st25"))).group_by("st_ab", "st25").len().sort("len", descending=True))

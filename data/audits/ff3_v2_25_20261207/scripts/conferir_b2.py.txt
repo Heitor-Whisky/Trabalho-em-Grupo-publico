@@ -1,0 +1,9 @@
+import sys
+import polars as pl
+pl.Config.set_tbl_rows(60); pl.Config.set_tbl_width_chars(260); pl.Config.set_tbl_cols(16)
+cmp = pl.read_parquet(sys.argv[1] + "/comparacao.parquet")
+x = cmp.filter((pl.col("st_ab") == "contemporanea") & (pl.col("st24") == "usado") | (pl.col("st25") == "contemporanea") & pl.col("st_ab").is_null())
+print(x.select("company_id", "especie", "tipo_doc", "doc_id", "versao", "data_ref", "data_pub", "emitidas", "st24", "st_ab", "st25"))
+for cid in ["BR_CVM_020478", "BR_CVM_025275"] + x["company_id"].unique().to_list():
+    print(cid); print(cmp.filter(pl.col("company_id") == cid, pl.col("especie") == "ON", pl.col("data_pub") >= pl.date(2024, 1, 1)).sort("data_pub").select(
+        "tipo_doc", "doc_id", "versao", "data_ref", "data_pub", "emitidas", "st24", "st_ab", "st25").tail(12))

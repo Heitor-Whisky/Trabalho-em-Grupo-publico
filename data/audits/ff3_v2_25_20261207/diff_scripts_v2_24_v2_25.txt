@@ -1,0 +1,422 @@
+diff -ruN --strip-trailing-cr -x __pycache__ -x '*.pyc' ff3_v2_24/scripts/comum.py ff3_v2_25/scripts/comum.py
+--- ff3_v2_24/scripts/comum.py	2026-12-07 10:51:15.768266900 -0300
++++ ff3_v2_25/scripts/comum.py	2026-12-07 15:51:15.320514000 -0300
+@@ -99,6 +99,12 @@
+ DADOS, FONTES, SAIDA, LOGS = RAIZ_SAIDAS / "dados", BASE / "fontes", RAIZ_SAIDAS / "saida", RAIZ_SAIDAS / "logs"
+ for _p in (DADOS, FONTES, SAIDA, LOGS):
+     _p.mkdir(parents=True, exist_ok=True)
++# v2.25 (decisão d de 07/12/2026, mecanismo A): versões vigentes do FRE/ITR/DFP que os dados abertos não guardam, baixadas do RAD da CVM.
++# A lista (25.013 documentos, com data de entrega do índice da CVM) fica dentro da versão; os trechos lidos ficam fora do OneDrive (que trava
++# arquivos), em C:/motor_execucoes. Cada trecho tem sha256 registrado em trechos.csv e o e02 confere o sha antes de ler.
++# FF3_RAD_VERSOES só serve aos testes leves (cópia congelada de trechos.csv); a rodada oficial usa o caminho fixo.
++RAD_VERSOES = Path(os.environ.get("FF3_RAD_VERSOES", "C:/motor_execucoes/fre_versoes_rad_20261207"))
++RAD_LISTA = FONTES / "recuperacoes_v225" / "rad_versoes" / "lista.csv"
+ 
+ 
+ def _na_variante(path, leitura):
+diff -ruN --strip-trailing-cr -x __pycache__ -x '*.pyc' ff3_v2_24/scripts/dicionario_extra.py ff3_v2_25/scripts/dicionario_extra.py
+--- ff3_v2_24/scripts/dicionario_extra.py	2026-10-13 14:22:29.137173500 -0300
++++ ff3_v2_25/scripts/dicionario_extra.py	2026-12-07 16:06:48.410071000 -0300
+@@ -651,7 +651,8 @@
+     "evidencia_exclusao": ("evidência da exclusão do documento: nenhuma | contemporanea (bastaria o documento anterior) | posterior (depende do seguinte) | interna "
+                            "(distribuição de capital do próprio documento) | interna_composicao_total_zero (capital total zero: composição não preenchida — v2.12) | "
+                            "interna_classe_pn_duplicada (bloco PN idêntico ao ON em empresa sem classe preferencial — v2.13) | posterior_reapresentacao_do_documento "
+-                           "(campo difere da versão final reapresentada — v2.13)"),
++                           "(campo difere da versão final reapresentada — v2.13) | interna_quantidade_impossivel_contra_fre (ITR/DFP com quantidade impossível "
++                           "contra o FRE entregue até a sua entrega e não descartado: escala 10^k, classe copiada da outra espécie ou capital em reais — v2.25)"),
+     "filtro_exato": "expressão exata do filtro da amostra sobre as colunas de amostra_principal — v2.13, E",
+     "premio": "prêmio estimado no passo 2: const (intercepto), mkt, smb, hml — v2.13, E",
+     "tNW": "t de Newey–West (lag 4) da série de coeficientes mensais — v2.13, E",
+diff -ruN --strip-trailing-cr -x __pycache__ -x '*.pyc' ff3_v2_24/scripts/e02_documentos_acoes.py ff3_v2_25/scripts/e02_documentos_acoes.py
+--- ff3_v2_24/scripts/e02_documentos_acoes.py	2026-12-07 11:41:06.135886800 -0300
++++ ff3_v2_25/scripts/e02_documentos_acoes.py	2026-12-07 16:04:27.024399300 -0300
+@@ -20,12 +20,22 @@
+      (senão a data de entrega do nome do arquivo). Documento já presente nos dados abertos (empresa, tipo, referência) não é duplicado. Documentos de quantidade NÃO
+      estruturados (aviso de homologação, ata) entram pelo lote curado fontes/recuperacoes_v211/quantidades (trecho conferido por script), em unidades, sem tesouraria
+      quando o documento não a informa (tesouraria desconhecida nunca é zero). Registro: acoes_docs_arquivados.
+-Saídas (dados/): acoes_docs_emitidas, acoes_docs_tesouraria, acoes_docs_classes, acoes_docs_fluxos (aumentos e reduções), acoes_docs_descartados, acoes_docs_tesouraria_fre_classe
++  7. (v2.25, decisões do pesquisador de 07/12/2026) (a) quantidade impossível contra o FRE: descarte antes da triagem (evidência interna_quantidade_impossivel_contra_fre);
++     (b) B2: na triagem, o vizinho seguinte de um FRE não conta quando a referência dele é anterior à aprovação do capital que o FRE informa; (d) mecanismo A: as versões
++     vigentes do FRE/ITR/DFP que os dados abertos não guardam entram pelos trechos conferidos do RAD (a rodada para se faltar algum documento da lista).
++Saídas (dados/): acoes_docs_emitidas, acoes_docs_tesouraria, acoes_docs_classes, acoes_docs_fluxos (aumentos e reduções), acoes_docs_descartados, acoes_docs_tesouraria_fre_classe,
++acoes_docs_quantidade_impossivel (v2.25), acoes_docs_versoes_rad (v2.25)
+ """
+ import math
+ 
+ import polars as pl
+ 
++_TOL_P10 = math.log(1.02)            # v2.25 (a): critérios (i) e (ii), 2%
++_TOL_CAPITAL_REAIS = 0.005           # v2.25 (a): critério (iii), 0,5%
++_CONV_D225 = {}                      # v2.25 (a): datas de conversão entre espécies por companhia (e01, conversoes_classe)
++_VALOR_CAPITAL_D225 = {}             # v2.25 (a): valor do capital (R$) do quadro 17.1 usado de cada FRE, por doc_id
++_IMPOSSIVEIS_D225 = []               # v2.25 (a): registro da última cadeia (a principal é gravada em acoes_docs_quantidade_impossivel)
++
+ from comum import Etapa
+ 
+ PRIOR = {"Capital Integralizado": 0, "Capital Emitido": 1, "Capital Subscrito": 2}
+@@ -34,6 +44,8 @@
+ # NGRD 2025: dois FRE entregues no mesmo dia; ITR de 2020 da mesma data). Achado ao comparar v2.10 x v2.11 (declarado no relatório).
+ ORDEM_DOCS = ("company_id", "especie", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao")
+ DIAS_CORROB = 130
++# v2.25 (a): janela entre as referências do ITR/DFP e do FRE de comparação e tolerâncias dos três critérios (cartão do pesquisador de 07/12/2026, 17:51 UTC)
++JANELA_IMPOSSIVEL = 400
+ 
+ 
+ def num(c):
+@@ -54,9 +66,11 @@
+     f = f.filter(~(pl.col("dif_log_distribuicao").abs() > 2).fill_null(False))
+     out = pl.concat([
+         f.select("company_id", pl.lit("ON").alias("especie"), pl.lit("FRE").alias("tipo_doc"), pl.col("ID_Documento").alias("doc_id"), pl.col("Versao").cast(pl.Int64).alias("versao"),
+-                 pl.col("entrega").alias("data_ref"), pl.col("entrega").alias("data_pub"), num("Quantidade_Acoes_Ordinarias").alias("emitidas"), pl.col("Tipo_Capital").alias("tipo_capital"), "ano_fre", "aprov"),
++                 pl.col("entrega").alias("data_ref"), pl.col("entrega").alias("data_pub"), num("Quantidade_Acoes_Ordinarias").alias("emitidas"), pl.col("Tipo_Capital").alias("tipo_capital"), "ano_fre", "aprov",
++                 num("Valor_Capital").alias("valor_capital")),
+         f.select("company_id", pl.lit("PN").alias("especie"), pl.lit("FRE").alias("tipo_doc"), pl.col("ID_Documento").alias("doc_id"), pl.col("Versao").cast(pl.Int64).alias("versao"),
+-                 pl.col("entrega").alias("data_ref"), pl.col("entrega").alias("data_pub"), num("Quantidade_Acoes_Preferenciais").alias("emitidas"), pl.col("Tipo_Capital").alias("tipo_capital"), "ano_fre", "aprov")])
++                 pl.col("entrega").alias("data_ref"), pl.col("entrega").alias("data_pub"), num("Quantidade_Acoes_Preferenciais").alias("emitidas"), pl.col("Tipo_Capital").alias("tipo_capital"), "ano_fre", "aprov",
++                 num("Valor_Capital").alias("valor_capital"))])
+     # v2.18 (DECLARACOES_V2_18.md, D39): VERSÃO 1 dos FRE âncora selecionados (os dados abertos só guardam a última versão), baixada do ENET e conferida por script: entra
+     # como documento FRE próprio, com a sua entrega e o quadro 17.1 na autorização mais recente do mesmo tipo de capital que reproduz a base na última versão
+     from comum import FONTES as _F39
+@@ -75,7 +89,11 @@
+                                    pl.col("dt_refer").str.slice(0, 4).cast(pl.Int32, strict=False).alias("ano_fre"))
+             out = pl.concat([out, *[v39.select("company_id", pl.lit(e_).alias("especie"), pl.lit("FRE").alias("tipo_doc"), "doc_id", pl.col("versao").cast(pl.Int64),
+                                                pl.col("entrega").alias("data_ref"), pl.col("entrega").alias("data_pub"), pl.col(f"emitidas_{e_}").cast(pl.Float64).alias("emitidas"),
+-                                               pl.col("tipo_capital").alias("tipo_capital"), "ano_fre", "aprov") for e_ in ("ON", "PN")]], how="vertical_relaxed")
++                                               pl.col("tipo_capital").alias("tipo_capital"), "ano_fre", "aprov", pl.lit(None, pl.Float64).alias("valor_capital")) for e_ in ("ON", "PN")]], how="vertical_relaxed")
++    # v2.25 (d, mecanismo A): versões vigentes do FRE que os dados abertos não guardam, lidas dos trechos conferidos do RAD (mesmo esquema das versões da D39/D48)
++    fre_rad = _versoes_rad(E)[0]
++    if fre_rad.height:
++        out = pl.concat([out, fre_rad.select(out.columns)], how="vertical_relaxed")
+     out = out.filter(pl.col("emitidas").is_not_null())
+     # v2.14 (PLANO_V2_14.md, C5): QUADRO DE CAPITAL DESATUALIZADO. O FRE é datado pela entrega, mas o quadro 17.1 pode trazer a quantidade de ANTES de um desdobramento,
+     # grupamento ou bonificação que o próprio FRE registra no quadro 17.3 (AEDU3 FRE 27038/38087; SGPS3 FRE 55939/65519/75009/83369: quadro 17.1 com data de autorização
+@@ -103,6 +121,128 @@
+     return out, ruins
+ 
+ 
++_RAD_CACHE = {}
++
++
++def _num_br(t):
++    """número do XML do RAD: '1.300.347.300' ou '12.831.618.938,25' (formato novo) ou '69887303.73' (formato antigo, ponto decimal)."""
++    t = (t or "").strip()
++    if not t:
++        return None
++    if "," in t:
++        t = t.replace(".", "").replace(",", ".")
++    elif t.count(".") > 1 or (t.count(".") == 1 and len(t.split(".")[1]) == 3):
++        t = t.replace(".", "")
++    try:
++        return float(t)
++    except ValueError:
++        return None
++
++
++def _capital_fre_trecho(blobs):
++    """quadro 17.1 de um FRE do RAD (trechos): mesma escolha de fre_emitidas — prioridade integralizado > emitido > subscrito, depois a autorização mais recente.
++    Formato antigo (até 2022, CapitalSocial.xml): CodigoTipoCapital 3 = integralizado, 1 = emitido, 2 = subscrito (4 = autorizado, fora). Formato novo:
++    InformacoesCapitalSocial com TipoCapital por extenso. Devolve dict (tipo_capital, aprov, ON, PN, valor_capital) ou None."""
++    import re as _re
++    from datetime import date as _d
++    cod = {"3": ("Capital Integralizado", 0), "1": ("Capital Emitido", 1), "2": ("Capital Subscrito", 2)}
++    lin = []
++    for n, b in blobs:
++        if n == "CapitalSocial.xml":
++            for m in _re.finditer(rb"<CapitalSocial>(.*?)</CapitalSocial>", b, _re.S):
++                g = lambda t: ((_re.search(rb"<" + t + rb">(.*?)</" + t + rb">", m.group(1)) or [None, b""])[1]).decode("utf-8", "replace")
++                c = g(b"CodigoTipoCapital").strip()
++                if c in cod:
++                    dt = g(b"DataAutorizacaoCapital")[:10]
++                    lin.append((cod[c][1], dt, cod[c][0], _num_br(g(b"QuantidadeAcoesOrdinarias")), _num_br(g(b"QuantidadeAcoesPreferenciais")), _num_br(g(b"ValorCapitalSocial"))))
++        for bl in _re.finditer(rb"<InformacoesCapitalSocial>(.*?)</InformacoesCapitalSocial>", b, _re.S):
++            for m in _re.finditer(rb"<TipoCapital>(.*?)</TipoCapital>.*?<DataAutorizacao>(.*?)</DataAutorizacao>.*?<ValorCapital>(.*?)</ValorCapital>.*?"
++                                  rb"<QtdAcoesOrdinarias>(.*?)</QtdAcoesOrdinarias>\s*<QtdAcoesPreferenciais>(.*?)</QtdAcoesPreferenciais>", bl.group(1), _re.S):
++                t = m.group(1).decode("utf-8", "replace").strip()
++                if t in PRIOR:
++                    d = m.group(2).decode("utf-8", "replace").strip()
++                    iso = f"{d[6:10]}-{d[3:5]}-{d[0:2]}" if len(d) == 10 else ""
++                    lin.append((PRIOR[t], iso, t, _num_br(m.group(4).decode()), _num_br(m.group(5).decode()), _num_br(m.group(3).decode())))
++    if not lin:
++        return None
++    # prioridade crescente; dentro dela, autorização mais recente (data vazia por último)
++    lin.sort(key=lambda x: (x[0], "".join(chr(0x10FFFF - ord(ch)) for ch in x[1]) if x[1] else "\U0010FFFF"))
++    p, dt, t, on, pn, vc = lin[0]
++    try:
++        aprov = _d.fromisoformat(dt) if dt and not dt.startswith("0001") else None
++    except ValueError:
++        aprov = None
++    return {"tipo_capital": t, "aprov": aprov, "ON": on, "PN": pn, "valor_capital": vc}
++
++
++def _versoes_rad(E):
++    """v2.25 (d, mecanismo A; cartão do pesquisador de 07/12/2026, 18:22 UTC): para cada FRE/ITR/DFP cuja versão vigente na data não está nos dados abertos (a CVM guarda só a
++    última versão), a versão vigente vem do RAD, baixada e guardada só como trechos (C:/motor_execucoes/fre_versoes_rad_20261207/trechos), com o sha256 de cada trecho
++    conferido contra trechos.csv. A lista dos documentos (fontes/recuperacoes_v225/rad_versoes/lista.csv) vem da medição dos mecanismos. Se algum documento da lista não tem
++    trecho conferido (não baixado, sha256 diferente, versão do pacote diferente da lista), a rodada PARA com a lista do que falta: não cai para o comportamento anterior.
++    Documento com trecho completo mas sem quadro de capital emitido (formato antigo só com o capital autorizado) fica fora, registrado com a causa.
++    A variante sem coleta ENET não lê o RAD (é coleta, como a D53). Devolve (fre_rad, itr_rad, registro)."""
++    import hashlib as _h
++    import json as _j
++    import comum as _cm
++    if "r" in _RAD_CACHE:
++        return _RAD_CACHE["r"]
++    sch_f = {"company_id": pl.String, "especie": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_ref": pl.Date, "data_pub": pl.Date,
++             "emitidas": pl.Float64, "tipo_capital": pl.String, "ano_fre": pl.Int32, "aprov": pl.Date, "valor_capital": pl.Float64}
++    sch_i = {"company_id": pl.String, "especie": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_ref": pl.Date, "data_pub": pl.Date,
++             "pub_primeira": pl.Date, "versao_maxima": pl.Int64, "n_versoes_indice": pl.UInt32, "emitidas": pl.Float64, "tesouraria": pl.Float64}
++    vazio = (pl.DataFrame(schema=sch_f), pl.DataFrame(schema=sch_i), pl.DataFrame(schema={"id_rad": pl.String, "decisao": pl.String}))
++    if _cm.CRITERIO == "retrospectiva_sem_coleta_enet":
++        _RAD_CACHE["r"] = vazio
++        return vazio
++    lista = E.ler_csv(_cm.RAD_LISTA, infer_schema_length=0)
++    idx = _cm.RAD_VERSOES / "trechos.csv"
++    tre = E.ler_csv(idx, infer_schema_length=0) if idx.exists() else pl.DataFrame(schema={c: pl.String for c in ("id_rad", "versao_confere", "bytes_identicos", "erro", "trechos_sha256", "conferencia")})
++    tre = tre.unique("id_rad", keep="last")
++    ok = tre.filter(pl.col("bytes_identicos") == "True", pl.col("versao_confere") == "True", pl.col("erro").fill_null("") == "")
++    falta = lista.join(ok.select("id_rad"), on="id_rad", how="anti")
++    if falta.height:
++        destino = _cm.LOGS / "rad_versoes_faltantes.csv"
++        falta.join(tre.select("id_rad", "conferencia", "versao_confere", "bytes_identicos", "erro"), on="id_rad", how="left").write_csv(destino)
++        raise SystemExit(f"v2.25 (d): {falta.height} de {lista.height} documentos da lista do RAD sem trecho conferido; lista em {destino}. A rodada para (não usa o comportamento antigo).")
++    sha = {r["id_rad"]: _j.loads(r["trechos_sha256"]) for r in ok.iter_rows(named=True)}
++    rf, ri, reg = [], [], []
++    for r in lista.sort("tipo_doc", "company_id", "data_entrega", "id_rad").iter_rows(named=True):
++        d = _cm.RAD_VERSOES / "trechos" / r["id_rad"]
++        blobs = []
++        for nome, h in sorted(sha[r["id_rad"]].items()):
++            b = (d / nome).read_bytes()
++            if _h.sha256(b).hexdigest() != h:
++                raise SystemExit(f"v2.25 (d): sha256 do trecho {d / nome} difere de trechos.csv; a rodada para.")
++            blobs.append((nome.split("__")[-1], b))
++        entrega = __import__("datetime").date.fromisoformat(r["data_entrega"][:10])
++        if r["tipo_doc"] == "FRE":
++            c = _capital_fre_trecho(blobs)
++            if c is None or c["ON"] is None:
++                reg.append({"id_rad": r["id_rad"], "decisao": "sem_quadro_de_capital_emitido (só autorizado ou vazio): fica fora"})
++                continue
++            for esp in ("ON", "PN"):
++                rf.append({"company_id": r["company_id"], "especie": esp, "tipo_doc": "FRE", "doc_id": r["id_rad"], "versao": int(r["versao"]), "data_ref": entrega,
++                           "data_pub": entrega, "emitidas": c[esp], "tipo_capital": c["tipo_capital"], "ano_fre": int(r["ano_fre"]) if r["ano_fre"] else None,
++                           "aprov": c["aprov"], "valor_capital": c["valor_capital"]})
++            reg.append({"id_rad": r["id_rad"], "decisao": "incluido"})
++        else:
++            x = _capital_de_xml(blobs)
++            on, pn = x.get("QuantidadeAcaoOrdinariaCapitalIntegralizado"), x.get("QuantidadeAcaoPreferencialCapitalIntegralizado")
++            if on is None and pn is None:
++                reg.append({"id_rad": r["id_rad"], "decisao": "sem_composicao_do_capital: fica fora"})
++                continue
++            ref = __import__("datetime").date.fromisoformat(r["data_referencia"][:10])
++            for esp, q, t in (("ON", on, x.get("QuantidadeAcaoOrdinariaTesouraria")), ("PN", pn, x.get("QuantidadeAcaoPreferencialTesouraria"))):
++                ri.append({"company_id": r["company_id"], "especie": esp, "tipo_doc": r["tipo_doc"], "doc_id": r["id_rad"], "versao": int(r["versao"]), "data_ref": ref,
++                           "data_pub": entrega, "pub_primeira": None, "versao_maxima": int(r["versao_maxima"]) if r["versao_maxima"] else None, "n_versoes_indice": None,
++                           "emitidas": q, "tesouraria": t})
++            reg.append({"id_rad": r["id_rad"], "decisao": "incluido" + ("" if x.get("data_ref") in (None, r["data_referencia"][:10]) else f" (data de referência do XML {x.get('data_ref')})")})
++    out = (pl.DataFrame(rf, schema=sch_f), pl.DataFrame(ri, schema=sch_i), pl.DataFrame(reg, schema={"id_rad": pl.String, "decisao": pl.String}))
++    _RAD_CACHE["r"] = out
++    return out
++
++
+ def itr_dfp(E):
+     c = E.ler_v2("cvm_composicao")
+     iv = E.ler_v2("indice_versoes_cvm").select("company_id", "doc", pl.col("DT_REFER").alias("data_ref"), "versao", pl.col("ID_DOC").alias("doc_id"), pl.col("DT_RECEB").alias("data_pub_indice"))
+@@ -112,7 +252,15 @@
+     mk = lambda esp, q, t: c.select("company_id", pl.lit(esp).alias("especie"), pl.col("doc").alias("tipo_doc"), "doc_id", "versao", "data_ref", pl.col("data_entrega").alias("data_pub"),
+                                      pl.col("pub_primeira").cast(pl.Date), "versao_maxima", "n_versoes_indice", num(q).alias("emitidas"), num(t).alias("tesouraria"))
+     out = pl.concat([mk("ON", "QT_ACAO_ORDIN_CAP_INTEGR", "QT_ACAO_ORDIN_TESOURO"), mk("PN", "QT_ACAO_PREF_CAP_INTEGR", "QT_ACAO_PREF_TESOURO")])
+-    return out.with_columns(pl.col("data_pub").cast(pl.Date))
++    out = out.with_columns(pl.col("data_pub").cast(pl.Date))
++    # v2.25 (d, mecanismo A): versão vigente do ITR/DFP que os dados abertos não guardam, lida do trecho conferido do RAD; primeira entrega e nº de versões pelo índice da CVM
++    itr_rad = _versoes_rad(E)[1]
++    if itr_rad.height:
++        itr_rad = itr_rad.drop("pub_primeira", "n_versoes_indice").join(prim.rename({"doc": "tipo_doc"}).select("company_id", "tipo_doc", "data_ref", "pub_primeira", "n_versoes_indice"),
++                                                                        on=["company_id", "tipo_doc", "data_ref"], how="left").with_columns(pl.col("pub_primeira").cast(pl.Date))
++        itr_rad = itr_rad.join(out.select("doc_id").unique(), on="doc_id", how="anti")
++        out = pl.concat([out, itr_rad.select(out.columns).cast(out.schema)], how="vertical_relaxed")
++    return out
+ 
+ 
+ def _xml_capital(E, caminho):
+@@ -396,7 +544,10 @@
+ 
+ def triagem(emit, ev):
+     """Valor isolado incompatível com os vizinhos (> x5 de AMBOS, vizinhos concordantes em x2; ou > x50 do único vizinho) é erro de unidade/data da fonte e não é usado.
+-    evidencia_exclusao: contemporanea = bastaria o documento ANTERIOR (desvio >= x50 contra o anterior); posterior = depende do documento seguinte."""
++    evidencia_exclusao: contemporanea = bastaria o documento ANTERIOR (desvio >= x50 contra o anterior); posterior = depende do documento seguinte.
++    v2.25 (b, regra B2; cartão do pesquisador de 07/12/2026, 18:22 UTC): para um FRE, o vizinho SEGUINTE (na ordem de entrega) não conta quando a referência dele é anterior à
++    data de aprovação do capital que o FRE informa (quadro 17.1): esse documento descreve o capital de antes da aprovação, e não serve para julgar o FRE. O FRE é então
++    julgado só contra o anterior (desvio > x50), como na regra de vizinho único."""
+     cum = ev.with_columns(pl.col("razao").log().cum_sum().over("company_id", "especie").alias("_cum")).select("company_id", "especie", pl.col("data_ex").alias("data"), "_cum").sort("data")
+     tot = cum.group_by("company_id", "especie").agg(pl.col("_cum").max().alias("_tot"))
+     e = emit.filter(pl.col("emitidas") > 0).sort("data_ref_efetiva").join_asof(cum.rename({"data": "data_ref_efetiva"}), on="data_ref_efetiva", by=["company_id", "especie"], strategy="backward").join(tot, on=["company_id", "especie"], how="left")
+@@ -409,6 +560,10 @@
+         for i in range(n):
+             rp = math.log(q[i] / q[i - 1]) if i > 0 and q[i - 1] > 0 else None
+             rn = math.log(q[i] / q[i + 1]) if i < n - 1 and q[i + 1] > 0 else None
++            if rn is not None and g["tipo_doc"][i] == "FRE":                      # v2.25 (b): B2
++                ap = g["data_autorizacao_17_1"][i]
++                if ap is not None and g["data_ref_efetiva"][i + 1] < ap:
++                    rn = None
+             flag, ev_tipo = False, "nenhuma"
+             if rp is not None and rn is not None:
+                 viz = abs(math.log(q[i - 1] / q[i + 1])) if q[i - 1] > 0 and q[i + 1] > 0 else 99
+@@ -427,6 +582,85 @@
+     return out.with_columns(pl.col("descartado_por_inconsistencia").fill_null(False), pl.col("evidencia_exclusao").fill_null("nenhuma"))
+ 
+ 
++def impossiveis_contra_fre(emit, ev, kd):
++    """v2.25 (a; cartão do pesquisador de 07/12/2026, 17:51 UTC: "os três critérios, janela 400 dias"). Regra igual para todas as companhias, por espécie de cada ITR/DFP
++    com quantidade positiva: quando a quantidade é IMPOSSÍVEL diante do FRE entregue até a entrega do próprio ITR/DFP, o ITR/DFP não é usado nessa espécie e vale o
++    documento seguinte (em geral o FRE). Mecanismo: o ITR pede a quantidade em unidades, mas a companhia às vezes digita em milhares, repete a outra espécie ou põe o
++    valor do capital em reais no campo de quantidade; o FRE do mesmo período, que tem o quadro do capital, mostra o número certo.
++      FRE de comparação: o FRE da mesma espécie de entrega mais recente até a entrega do ITR/DFP (desempate: maior versão, doc_id), não descartado antes da triagem, com
++      referência a até 400 dias da referência do ITR/DFP e sem conversão entre espécies (conversoes_classe) entre as duas referências.
++      Quantidade esperada na referência do ITR/DFP: a do FRE pela normalização de eventos da triagem (q_normalizada); com aumento/redução do FRE entre as referências
++      (entregue até a entrega do ITR/DFP), a do FRE levada pelos eventos e somada aos fluxos (cada conjunto possível de fluxos é uma candidata).
++      Impossível (basta um): (i) ITR / esperada = 10^k, k != 0, a 2%; (ii) o FRE traz zero na espécie, o ITR traz quantidade positiva, sem aumento da espécie entre as
++      referências, e a quantidade é a da outra espécie do MESMO documento x 10^k a 2%; (iii) a quantidade é o valor do capital do FRE em reais ou em milhares de reais a 0,5%
++      e difere da esperada por 2 vezes ou mais.
++    Devolve as chaves (kd + especie) descartadas e guarda o registro em _IMPOSSIVEIS_D225."""
++    global _IMPOSSIVEIS_D225
++    from datetime import timedelta as _td
++    cum = ev.with_columns(pl.col("razao").log().cum_sum().over("company_id", "especie").alias("_cum")).select("company_id", "especie", pl.col("data_ex").alias("data"), "_cum").sort("data")
++    tot = cum.group_by("company_id", "especie").agg(pl.col("_cum").max().alias("_tot"))
++    e = emit.filter(pl.col("emitidas") >= 0).sort("data_ref_efetiva").join_asof(cum.rename({"data": "data_ref_efetiva"}), on="data_ref_efetiva", by=["company_id", "especie"],
++                                                                                 strategy="backward").join(tot, on=["company_id", "especie"], how="left")
++    e = e.with_columns((pl.col("emitidas") * (pl.col("_tot").fill_null(0.0) - pl.col("_cum").fill_null(0.0)).exp()).alias("_qn"))
++    itr = e.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]), pl.col("emitidas") > 0)
++    fre = e.filter(pl.col("tipo_doc") == "FRE")
++    if itr.height == 0 or fre.height == 0:
++        _IMPOSSIVEIS_D225 = []
++        return pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String})
++    outra = e.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"])).select(*kd, pl.when(pl.col("especie") == "ON").then(pl.lit("PN")).otherwise(pl.lit("ON")).alias("especie"),
++                                                                      pl.col("emitidas").alias("_q_outra"))
++    fre_s = fre.sort("company_id", "especie", "data_pub", "versao", "doc_id").select(
++        "company_id", "especie", pl.col("data_pub").alias("_pub_f"), pl.col("doc_id").alias("doc_fre"), pl.col("versao").alias("versao_fre"),
++        pl.col("data_ref_efetiva").alias("ref_fre"), pl.col("emitidas").alias("q_fre"), pl.col("_qn").alias("_qn_fre")).unique(["company_id", "especie", "_pub_f"], keep="last", maintain_order=True)
++    c = itr.with_columns(pl.col("data_pub").alias("_pub_f")).sort("_pub_f").join_asof(fre_s.sort("_pub_f"), on="_pub_f", by=["company_id", "especie"], strategy="backward")
++    c = c.filter(pl.col("doc_fre").is_not_null()).join(outra, on=kd + ["especie"], how="left")
++    reg, fora = [], []
++    L10 = math.log(10)
++    for r in c.iter_rows(named=True):
++        ri, rf = r["data_ref_efetiva"], r["ref_fre"]
++        if ri is None or rf is None or abs((rf - ri).days) > JANELA_IMPOSSIVEL:
++            continue
++        lo, hi = min(ri, rf), max(ri, rf)
++        if any(lo < dc <= hi for dc in _CONV_D225.get(r["company_id"], [])):
++            continue
++        chave = (r["company_id"], r["especie"])
++        corte = r["data_pub"]
++        q_itr, q_fre = r["emitidas"], r["q_fre"]
++        F = math.exp(sum(math.log(x) for (dx, x) in _EV_D225.get(chave, []) if lo < dx <= hi))
++        somas = _somas_fluxos(chave, lo, hi, corte)
++        if somas == [0.0] and r["_qn_fre"] and r["_qn_fre"] > 0:
++            esperadas = [q_itr * r["_qn_fre"] / r["_qn"]]
++        else:
++            esperadas = [(q_fre * F + s_) if rf <= ri else (q_fre - s_) / F for s_ in somas]
++        esperadas = [x for x in esperadas if x and x > 0]
++        crit = None
++        for x in esperadas:
++            lr = math.log(q_itr / x)
++            k = round(lr / L10)
++            if k != 0 and abs(lr - k * L10) <= _TOL_P10:
++                crit = f"escala_10^{k}"
++                break
++        if crit is None and q_fre == 0 and not any(lo < d_ <= hi and (e_ is None or e_ <= corte) and q_ > 0 for (d_, e_, q_) in (_FLUXOS_D42 or {}).get(chave, [])):
++            qo = r["_q_outra"]
++            if qo and qo > 0:
++                l10 = math.log10(q_itr / qo)
++                if abs(l10 - round(l10)) <= math.log10(1.02):
++                    crit = "classe_copia_da_outra_especie"
++        if crit is None:
++            vc = _VALOR_CAPITAL_D225.get(str(r["doc_fre"]))
++            if vc and vc > 0 and esperadas and min(abs(math.log(q_itr / x)) for x in esperadas) >= math.log(2):
++                if abs(q_itr - vc) <= _TOL_CAPITAL_REAIS * vc or abs(q_itr - vc / 1000) <= _TOL_CAPITAL_REAIS * vc / 1000:
++                    crit = "capital_em_reais"
++        if crit is None:
++            continue
++        fora.append({**{k: r[k] for k in kd}, "especie": r["especie"]})
++        reg.append({**{k: r[k] for k in kd}, "especie": r["especie"], "data_ref_efetiva": ri, "data_pub": r["data_pub"], "emitidas": q_itr, "criterio": crit,
++                    "doc_fre": str(r["doc_fre"]), "versao_fre": r["versao_fre"], "ref_fre": rf, "emitidas_fre": q_fre,
++                    "esperada": esperadas[0] if esperadas else None, "valor_capital_fre": _VALOR_CAPITAL_D225.get(str(r["doc_fre"]))})
++    _IMPOSSIVEIS_D225 = reg
++    return pl.DataFrame(fora, schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String})
++
++
+ def corroboracao(emit, led):
+     """Marca documentos ITR/DFP com versão > 1 cujo valor armazenado é corroborado por outro documento publicado até pub_primeira."""
+     cand = emit.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]), pl.col("versao") > 1, pl.col("pub_primeira").is_not_null()).select(
+@@ -461,6 +695,9 @@
+ _D49_ATIVA = _cm49.CRITERIO not in ("contemporanea", "retrospectiva_so_documentadas")      # v2.19 (D49): fora da contemporânea (e do T4) e da sensibilidade só documentadas
+ 
+ 
++_EV_D225 = {}                        # v2.25 (a): razões dos eventos por (companhia, espécie)
++
++
+ def carregar_datas_fluxos(E):
+     """v2.19 (D42): datas dos aumentos e reduções do FRE (dados abertos), com a entrega, para a confirmação da D10 não atravessar mudança de capital."""
+     global _FLUXOS_D42
+@@ -1125,9 +1362,17 @@
+                                                           on=["company_id", "doc_id", "especie"], how="inner").with_columns(
+             pl.when(pl.col("evidencia_disponivel_desde") <= pl.col("data_pub")).then(pl.lit("documental_contemporanea")).otherwise(pl.lit("documental_posterior")).alias("_ev"),
+             pl.lit(3).alias("_p")).select(*kd, "especie", "_ev", "_p")
++    # v2.25 (a): quantidade impossível contra o FRE, com os documentos que não saem pelos descartes acima. O FRE de comparação também não pode ter saído:
++    # nem pelos descartes acima nem pela triagem feita sem a regra (primeira passada). É o FRE que a medição de 07/12 usou (estado válido, não descartado);
++    # sem isso, um quadro 17.1 defasado (FRE com a quantidade de antes de um grupamento já aplicado) tornaria "impossíveis" os ITR corretos seguintes.
++    pre0 = pl.concat([emit.select(*kd, "especie").join(zt, on=kd, how="inner"), dup, er_e] + ([dd_e.select(*kd, "especie")] if dd_e is not None else []), how="vertical_relaxed")
++    emit0 = emit.join(pre0, on=kd + ["especie"], how="anti")
++    fre_fora = triagem(emit0, ev).filter(pl.col("tipo_doc") == "FRE", pl.col("descartado_por_inconsistencia")).select(*kd, "especie")
++    imp = impossiveis_contra_fre(emit0.join(fre_fora, on=kd + ["especie"], how="anti"), ev, kd)
+     pre = pl.concat([emit.select(*kd, "especie").join(zt, on=kd, how="inner").with_columns(pl.lit("interna_composicao_total_zero").alias("_ev"), pl.lit(0).alias("_p")),
+                      dup.with_columns(pl.lit("interna_classe_pn_duplicada").alias("_ev"), pl.lit(1).alias("_p")),
+-                     er_e.with_columns(pl.lit("posterior_reapresentacao_do_documento").alias("_ev"), pl.lit(2).alias("_p"))] + ([dd_e] if dd_e is not None else []), how="vertical_relaxed").sort(
++                     er_e.with_columns(pl.lit("posterior_reapresentacao_do_documento").alias("_ev"), pl.lit(2).alias("_p"))] + ([dd_e] if dd_e is not None else [])
++                    + [imp.with_columns(pl.lit("interna_quantidade_impossivel_contra_fre").alias("_ev"), pl.lit(4).alias("_p"))], how="vertical_relaxed").sort(
+         *kd, "especie", "_p").unique(kd + ["especie"], keep="first").drop("_p")
+     emit_x = emit.join(pre, on=kd + ["especie"], how="inner").with_columns(pl.lit(True).alias("descartado_por_inconsistencia"),
+                                                                           pl.col("_ev").alias("evidencia_exclusao")).drop("_ev")
+@@ -1234,7 +1479,17 @@
+     with Etapa(__file__) as E:
+         ev, led = eventos_especie(E)
+         carregar_datas_fluxos(E)                       # v2.19 (D42)
++        # v2.25 (a): conversões entre espécies (e01) e eventos por espécie para a quantidade esperada
++        global _CONV_D225, _EV_D225, _VALOR_CAPITAL_D225
++        cv = E.ler_dado("conversoes_classe").select("company_id", pl.coalesce("data_vigencia", "primeiro_pregao_novo").alias("d")).drop_nulls()
++        _CONV_D225 = {}
++        for r_ in cv.iter_rows(named=True):
++            _CONV_D225.setdefault(r_["company_id"], []).append(r_["d"])
++        _EV_D225 = {}
++        for r_ in ev.sort("company_id", "especie", "data_ex").iter_rows(named=True):
++            _EV_D225.setdefault((r_["company_id"], r_["especie"]), []).append((r_["data_ex"], r_["razao"]))
+         fre, ruins = fre_emitidas(E)
++        _VALOR_CAPITAL_D225 = {str(r_["doc_id"]): r_["valor_capital"] for r_ in fre.filter(pl.col("valor_capital").is_not_null()).select("doc_id", "valor_capital").unique("doc_id").iter_rows(named=True)}
+         itr = itr_dfp(E)
+         # v2.11 (T2.1): ITR/DFP arquivados ausentes dos dados abertos
+         ja_ref = {(r["company_id"], r["tipo_doc"], r["data_ref"]) for r in itr.select("company_id", "tipo_doc", "data_ref").unique().iter_rows(named=True)}
+@@ -1279,6 +1534,11 @@
+         cls = E.ler_dado("base_mestre_diaria", columns=["company_id", "classe"]).unique()
+         com_pn = cls.filter(pl.col("classe").is_in(["PN", "PNA", "PNB", "PNC", "UNT"]))["company_id"].unique().implode()
+         itr, emit, errata, zt, dup, pre = cadeia(itr_bruto, fre, ev, led, reg_arq, qc, com_pn, itr_arb if adotar else None, desc_doc=desc_doc)
++        # v2.25 (a): registro dos descartes por quantidade impossível (cadeia com todos os documentos recebidos); (d): registro das versões do RAD
++        E.gravar(pl.DataFrame(_IMPOSSIVEIS_D225, infer_schema_length=None) if _IMPOSSIVEIS_D225 else pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "especie": pl.String, "criterio": pl.String}),
++                 "acoes_docs_quantidade_impossivel")
++        E.gravar(_versoes_rad(E)[2], "acoes_docs_versoes_rad")
++        print("v2.25 (a) quantidade impossível contra o FRE:", len(_IMPOSSIVEIS_D225), "| (d) versões do RAD:", _versoes_rad(E)[2]["decisao"].value_counts().to_dicts() if _versoes_rad(E)[2].height else 0)
+         if reg_arq.height:
+             esc = itr.filter(pl.col("doc_id").is_in(reg_arq["doc_id"].implode())).group_by("doc_id").agg(pl.col("escala_corrigida_x1000").any().alias("escala_x1000_aplicada"),
+                                                                                                          pl.col("escala_evidencia").first())
+diff -ruN --strip-trailing-cr -x __pycache__ -x '*.pyc' ff3_v2_24/scripts/versao.py ff3_v2_25/scripts/versao.py
+--- ff3_v2_24/scripts/versao.py	2026-12-07 10:25:49.171472000 -0300
++++ ff3_v2_25/scripts/versao.py	2026-12-07 15:46:23.697880600 -0300
+@@ -3,9 +3,9 @@
+ Uma versão nova é uma cópia da pasta da anterior (fontes/ e scripts/) com estas duas constantes alteradas; nomes de etapas, tabelas por rodada, colunas de comparação,
+ relatório e planilha são derivados daqui. Nenhum script é renomeado por expressão regular.
+ """
+-ROTULO = "2.24"          # versão desta pasta
+-ROTULO_ANT = "2.23"       # versão anterior (comparações por chave, decomposição, integridade)
+-PACOTE = "ff3_v3_11"      # v2.24: pacote acadêmico gerado por esta versão (os anteriores ficam congelados no e00)
++ROTULO = "2.25"          # versão desta pasta
++ROTULO_ANT = "2.24"       # versão anterior (comparações por chave, decomposição, integridade)
++PACOTE = "ff3_v3_12"      # v2.25: pacote acadêmico gerado por esta versão (os anteriores, até o ff3_v3_11, ficam congelados no e00)
+ 
+ 
+ def _tag(r):

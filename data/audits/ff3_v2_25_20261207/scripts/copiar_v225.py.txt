@@ -1,0 +1,28 @@
+"""Cria ff3_v2_25 como cópia da ff3_v2_24 (scripts, fontes sem integridade_inicial.json, insumos cortados, camada_dados/scripts+fontes+trocas_de_ordem.json),
+sem dados, saídas, logs, variantes nem manifest. Confere sha256 de cada arquivo copiado. A 2.24 só é lida."""
+import hashlib, json, shutil, sys
+from pathlib import Path
+A = Path(sys.argv[1]); SRC, DST = A / "ff3_v2_24", A / "ff3_v2_25"
+assert not DST.exists(), "ff3_v2_25 já existe"
+ITENS = ["scripts", "fontes", "insumos_corte_20261130", "camada_dados/scripts", "camada_dados/fontes", "camada_dados/trocas_de_ordem.json"]
+def h(p):
+    x = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            x.update(b)
+    return x.hexdigest()
+reg = {}
+for it in ITENS:
+    s = SRC / it
+    for f in ([s] if s.is_file() else sorted(p for p in s.rglob("*") if p.is_file())):
+        rel = f.relative_to(SRC)
+        if rel.as_posix() == "fontes/integridade_inicial.json" or "__pycache__" in rel.parts:
+            continue
+        d = DST / rel
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, d)
+        a, b = h(f), h(d)
+        assert a == b, rel
+        reg[rel.as_posix()] = a
+(DST / "registro_copia_de_v2_24.json").write_text(json.dumps({"origem": "ff3_v2_24", "arquivos": len(reg), "sha256": reg}, ensure_ascii=False, indent=1), encoding="utf-8")
+print("copiados", len(reg))

@@ -1,0 +1,106 @@
+"""Roda a cadeia do e02 (2.24 ou 2.25) sobre as entradas gravadas pela contemporânea da 2.24, sem gravar nada na versão.
+Uso: python -I rodar_cadeia_isolada.py <pasta_scripts_versao> <ff3_v2_24> <ff3_v2_23> <saida_dir> [lista_rad_filtrada]
+A leitura vai a um objeto de leitura próprio (FakeE) que só lê: dados da contemporânea da 2.24 (variante primeiro), camada da 2.24 e, para
+ler_anterior, a 2.23 (o que a rodada da 2.24 leu). Assim, a diferença entre as duas rodadas vem só do código."""
+import io
+import os
+import sys
+from pathlib import Path
+
+os.environ["FF3_CRITERIO"] = "contemporanea"
+scripts, v224, v223, saida = map(Path, sys.argv[1:5])
+lista_rad = Path(sys.argv[5]) if len(sys.argv) > 5 else None
+saida.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(scripts))
+import polars as pl  # noqa: E402
+
+import comum as _cm  # noqa: E402
+
+if lista_rad is not None:
+    _cm.RAD_LISTA = lista_rad                                  # só os documentos do RAD já extraídos (teste leve)
+import e02_documentos_acoes as m  # noqa: E402
+
+DADOS = [v224 / "variantes" / "contemporanea" / "dados", v224 / "dados"]
+CAMADA = v224 / "camada_dados" / "dados"
+
+
+class FakeE:
+    eventos = []
+    insumos = {}
+
+    def ler_bytes(self, p):
+        return Path(p).read_bytes()
+
+    def ler(self, p, columns=None):
+        return pl.read_parquet(p, columns=columns)
+
+    def ler_csv(self, p, **kw):
+        return pl.read_csv(io.BytesIO(Path(p).read_bytes()), **kw)
+
+    def ler_dado(self, n, **kw):
+        for d in DADOS:
+            if (d / f"{n}.parquet").exists():
+                return pl.read_parquet(d / f"{n}.parquet", **kw)
+        raise FileNotFoundError(n)
+
+    def ler_v2(self, n, **kw):
+        return pl.read_parquet(CAMADA / f"{n}.parquet", **kw)
+
+    def ler_anterior(self, n, **kw):
+        return pl.read_parquet(v223 / "dados" / f"{n}.parquet", **kw)
+
+    def gravar(self, df, n):
+        pass
+
+
+E = FakeE()
+ent = lambda n: E.ler_dado(f"cadeia_entradas_{n}")
+ev, led = m.eventos_especie(E)
+m.carregar_datas_fluxos(E)
+nova = hasattr(m, "_versoes_rad")
+if nova:
+    cv = E.ler_dado("conversoes_classe").select("company_id", pl.coalesce("data_vigencia", "primeiro_pregao_novo").alias("d")).drop_nulls()
+    m._CONV_D225 = {}
+    for r_ in cv.iter_rows(named=True):
+        m._CONV_D225.setdefault(r_["company_id"], []).append(r_["d"])
+    m._EV_D225 = {}
+    for r_ in ev.sort("company_id", "especie", "data_ex").iter_rows(named=True):
+        m._EV_D225.setdefault((r_["company_id"], r_["especie"]), []).append((r_["data_ex"], r_["razao"]))
+fre, ruins = m.fre_emitidas(E)
+fre_224 = ent("fre")
+print("fre recalculado:", fre.height, "| entradas da 2.24:", fre_224.height)
+if nova:
+    m._VALOR_CAPITAL_D225 = {str(r_["doc_id"]): r_["valor_capital"] for r_ in fre.filter(pl.col("valor_capital").is_not_null()).select("doc_id", "valor_capital").unique("doc_id").iter_rows(named=True)}
+    _, itr_rad, reg_rad = m._versoes_rad(E)
+    # ITR/DFP: as entradas da 2.24 (inclui os arquivados do ENET) mais as versões do RAD, como no itr_dfp da 2.25
+    itr_novo = m.itr_dfp(E)
+    so_rad = itr_novo.join(ent("itr").select("doc_id").unique(), on="doc_id", how="anti")
+    itr_bruto = pl.concat([ent("itr"), so_rad.select(ent("itr").columns).cast(ent("itr").schema)], how="vertical_relaxed")
+    reg_rad.write_parquet(saida / "versoes_rad.parquet")
+    print("RAD: FRE", fre.filter(pl.col("doc_id").cast(pl.String).is_in(reg_rad["doc_id"].cast(pl.String).implode())).height if "doc_id" in reg_rad.columns else "?",
+          "| ITR/DFP novos:", so_rad.height, "| registro:", reg_rad["decisao"].value_counts().to_dicts() if "decisao" in reg_rad.columns else reg_rad.height)
+else:
+    itr_bruto = ent("itr")
+    print("fre recalculado == entradas da 2.24:", fre.select(fre_224.columns).sort(pl.all()).equals(fre_224.sort(pl.all())))
+reg_arq, qc, desc_doc = ent("registro_arquivados"), ent("curados"), ent("descartes")
+com_pn = ent("empresas_com_pn")["company_id"].implode()
+itr_esc = m.escala(itr_bruto, fre, ev)
+if reg_arq.height:
+    mil = reg_arq.filter(pl.col("escala_declarada") == "2", pl.col("decisao").str.starts_with("incluido"))["doc_id"].unique().implode()
+    sem = (pl.col("escala_evidencia") == "sem_fre_para_comparar") & pl.col("doc_id").is_in(mil)
+    itr_esc = itr_esc.with_columns(pl.when(sem).then(pl.col("emitidas") * 1000).otherwise(pl.col("emitidas")).alias("emitidas"),
+                                   pl.when(sem).then(pl.col("tesouraria") * 1000).otherwise(pl.col("tesouraria")).alias("tesouraria"),
+                                   (pl.col("escala_corrigida_x1000") | sem).alias("escala_corrigida_x1000"),
+                                   pl.when(sem).then(pl.lit("escala_declarada_no_documento")).otherwise(pl.col("escala_evidencia")).alias("escala_evidencia"))
+casos, cias_impl = m.casos_escala(E, reg_arq, itr_esc)
+itr_arb, reg_esc = m.arbitro_escala(itr_esc, fre, ev, casos)
+adotar = int(reg_esc["escala_trocada_no_documento"].sum()) > 0 if reg_esc.height else False
+m._VERIF = None
+itr, emit, errata, zt, dup, pre = m.cadeia(itr_bruto, fre, ev, led, reg_arq, qc, com_pn, itr_arb if adotar else None, desc_doc=desc_doc)
+emit.write_parquet(saida / "emit.parquet")
+pre.write_parquet(saida / "pre.parquet")
+if nova:
+    imp = pl.DataFrame(m._IMPOSSIVEIS_D225, infer_schema_length=None) if m._IMPOSSIVEIS_D225 else pl.DataFrame()
+    imp.write_parquet(saida / "impossiveis.parquet")
+    print("impossíveis:", imp.height)
+print("descartados pela triagem:", int(emit["descartado_por_inconsistencia"].sum()), "| pré:", pre["_ev"].value_counts().sort("_ev").to_dicts())

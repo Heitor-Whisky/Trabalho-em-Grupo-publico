@@ -1,0 +1,43 @@
+"""Compara a v2_06 da 2.24 com a da 2.25 (mesmos insumos). Uso: python -I comparar_camada.py <oficial_2.24_dados> <v24> <v25> <saida_dir>"""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+of, a, b, out = map(Path, sys.argv[1:5])
+out.mkdir(parents=True, exist_ok=True)
+pl.Config.set_tbl_rows(200)
+pl.Config.set_tbl_cols(20)
+pl.Config.set_fmt_str_lengths(60)
+pl.Config.set_tbl_width_chars(250)
+# 0) a rodada isolada da 2.24 reproduz a camada oficial da 2.24?
+for n in ("acoes_diarias", "conferencia_ancoras"):
+    x, y = pl.read_parquet(of / f"{n}.parquet"), pl.read_parquet(a / f"{n}.parquet")
+    print(n, "isolada 2.24 == oficial 2.24:", x.equals(y))
+# 1) tratamentos
+ca, cb = pl.read_parquet(a / "conferencia_ancoras.parquet"), pl.read_parquet(b / "conferencia_ancoras.parquet")
+t = ca.group_by("fonte", "tratamento").len().rename({"len": "v2_24"}).join(cb.group_by("fonte", "tratamento").len().rename({"len": "v2_25"}),
+                                                                          on=["fonte", "tratamento"], how="full", coalesce=True) \
+    .fill_null(0).with_columns((pl.col("v2_25") - pl.col("v2_24")).alias("dif")).sort("fonte", "tratamento")
+print(t)
+t.write_csv(out / "tratamentos_v2_24_v2_25.csv")
+# 2) diário: séries que mudaram
+da, db = pl.read_parquet(a / "acoes_diarias.parquet"), pl.read_parquet(b / "acoes_diarias.parquet")
+k = ["company_id", "especie", "data"]
+j = da.select(*k, pl.col("emitidas").alias("e24"), pl.col("circulacao").alias("c24")).join(
+    db.select(*k, pl.col("emitidas").alias("e25"), pl.col("circulacao").alias("c25")), on=k, how="full", coalesce=True)
+dif = j.filter(~((pl.col("e24") - pl.col("e25")).abs() <= 1e-6 * pl.col("e24").abs()).fill_null(False))
+res = dif.group_by("company_id", "especie").agg(pl.len().alias("dias_diferentes"), pl.col("data").min().alias("de"), pl.col("data").max().alias("ate"),
+                                                ((pl.col("e25") / pl.col("e24")).log().abs()).max().alias("max_abs_ln")).sort("dias_diferentes", descending=True)
+print("séries com algum dia diferente:", res.height, "de", da.select("company_id", "especie").unique().height, "| dias:", dif.height, "de", j.height)
+res.write_csv(out / "series_alteradas.csv")
+print(res.head(60))
+# 3) por que cada série mudou: âncoras da 2.25 com tratamento diferente da 2.24 (por companhia/espécie/data/fonte)
+kk = ["company_id", "especie", "data", "fonte"]
+m = ca.select(*kk, pl.col("tratamento").alias("t24"), pl.col("ancora").alias("anc24")).join(
+    cb.select(*kk, pl.col("tratamento").alias("t25"), pl.col("ancora").alias("anc25"), pl.col("projetada").alias("proj25"),
+              *([pl.col("data_movida")] if "data_movida" in cb.columns else [])), on=kk, how="full", coalesce=True)
+m = m.filter(pl.col("t24").ne_missing(pl.col("t25")))
+m.sort(kk).write_csv(out / "ancoras_tratamento_diferente.csv")
+print("âncoras com tratamento diferente:", m.height)
+print(m.group_by("fonte", "t24", "t25").len().sort("len", descending=True))

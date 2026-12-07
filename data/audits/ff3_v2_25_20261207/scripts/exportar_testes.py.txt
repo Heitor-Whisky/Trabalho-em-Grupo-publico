@@ -1,0 +1,9 @@
+import sys
+import polars as pl
+base, o = sys.argv[1], sys.argv[2]
+cmp = pl.read_parquet(base + "/comparacao.parquet")
+ch = cmp.filter(pl.col("st24").ne_missing(pl.col("st_ab")) | pl.col("st_ab").ne_missing(pl.col("st25"))).sort("company_id", "especie", "data_pub")
+ch.rename({"st24": "status_2_24", "st_ab": "status_2_25_sem_rad", "st25": "status_2_25_com_rad"}).write_csv(o + "/documentos_que_mudam.csv")
+pl.read_parquet(base + "/v25/impossiveis.parquet").sort("company_id", "data_pub", "especie").write_csv(o + "/quantidade_impossivel.csv")
+pl.read_parquet(base + "/v25/versoes_rad.parquet").write_csv(o + "/versoes_rad_registro.csv")
+print(ch.height)

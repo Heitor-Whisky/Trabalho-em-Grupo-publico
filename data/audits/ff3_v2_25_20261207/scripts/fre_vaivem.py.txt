@@ -1,0 +1,15 @@
+import sys
+import polars as pl
+pl.Config.set_tbl_rows(60); pl.Config.set_tbl_width_chars(250)
+b = pl.read_parquet(sys.argv[1] + "/v25/conferencia_ancoras.parquet").sort("company_id", "especie", "data")
+b = b.with_columns(pl.col("tratamento").shift(-1).over("company_id", "especie").alias("t_prox"), pl.col("ancora").shift(-1).over("company_id", "especie").alias("a_prox"),
+                   pl.col("fonte").shift(-1).over("company_id", "especie").alias("f_prox"), pl.col("data").shift(-1).over("company_id", "especie").alias("d_prox"),
+                   pl.col("projetada").shift(-1).over("company_id", "especie").alias("p_prox"))
+m = b.filter(pl.col("fonte") == "FRE", pl.col("tratamento") == "mudanca_de_capital_nao_datada")
+m = m.with_columns((pl.col("a_prox") / pl.col("projetada")).log().abs().alias("ln_prox_vs_antes"), (pl.col("ancora") / pl.col("projetada")).log().alias("dif_log"))
+volta = m.filter(pl.col("ln_prox_vs_antes") < 0.01)
+print("FRE que muda a série:", m.height, "| a âncora seguinte volta ao nível de antes (<1%):", volta.height,
+      "| empresas:", volta["company_id"].n_unique())
+print(volta.select("company_id", "especie", "data", "ancora", "projetada", "dif_log", "f_prox", "d_prox", "a_prox", "t_prox").head(40))
+print(m.with_columns(pl.col("dif_log").abs().cut([0.01, 0.05, 0.2, 0.7]).alias("faixa")).group_by("faixa").len().sort("faixa"))
+volta.write_csv(sys.argv[1] + "/cmp/fre_vaivem.csv"); m.write_csv(sys.argv[1] + "/cmp/fre_muda_serie.csv")

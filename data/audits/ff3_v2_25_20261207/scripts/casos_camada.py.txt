@@ -1,0 +1,19 @@
+import sys
+import polars as pl
+pl.Config.set_tbl_rows(40); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(40)
+dados, base = sys.argv[1], sys.argv[2]
+nomes = pl.read_parquet(dados + "/fre_capital.parquet").select("company_id", "Nome_Companhia").unique("company_id")
+casos = {"a": ["CONTAX", "MANGUINHOS", "AZUL"], "b": ["GAFISA", "PDG", "VIVEO"], "c": ["AZEVEDO"], "d": ["REVEE"]}
+ca = pl.read_parquet(base + "/v24/conferencia_ancoras.parquet"); cb = pl.read_parquet(base + "/v25/conferencia_ancoras.parquet")
+alt = pl.read_csv(base + "/cmp/series_alteradas.csv")
+k = ["company_id", "especie", "data", "fonte"]
+for defeito, ns in casos.items():
+    for n in ns:
+        ids = nomes.filter(pl.col("Nome_Companhia").str.to_uppercase().str.contains(n))
+        for cid, nome in ids.iter_rows():
+            print(f"\n### ({defeito}) {nome} {cid}")
+            print(alt.filter(pl.col("company_id") == cid))
+            m = ca.select(*k, pl.col("tratamento").alias("t24"), pl.col("ancora").alias("a24")).join(
+                cb.select(*k, pl.col("tratamento").alias("t25"), pl.col("ancora").alias("a25"), pl.col("projetada").alias("proj25")), on=k, how="full", coalesce=True) \
+                .filter(pl.col("company_id") == cid, pl.col("t24").ne_missing(pl.col("t25"))).sort("especie", "data")
+            print(m.filter(~((pl.col("t24").is_null()) & (pl.col("t25") == "confere"))).drop("company_id"))

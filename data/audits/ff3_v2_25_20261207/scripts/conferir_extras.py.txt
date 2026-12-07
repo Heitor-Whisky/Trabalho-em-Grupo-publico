@@ -1,0 +1,16 @@
+import sys
+import polars as pl
+pl.Config.set_tbl_rows(60); pl.Config.set_tbl_width_chars(260); pl.Config.set_tbl_cols(16); pl.Config.set_fmt_str_lengths(30)
+base, camada = sys.argv[1], sys.argv[2]
+x = pl.read_csv(f"{base}/impossiveis_fora_dos_medidos.csv", infer_schema_length=0)
+b3 = pl.read_parquet(camada + "/conferencia_b3_atual.parquet").select("company_id", "codigo", "on_b3", "pn_b3")
+nm = pl.read_parquet(camada + "/fre_capital.parquet").select("company_id", "Nome_Companhia").unique("company_id")
+cmp = pl.read_parquet(f"{base}/comparacao.parquet")
+x = x.join(b3, on="company_id", how="left").join(nm, on="company_id", how="left")
+x = x.with_columns(pl.when(pl.col("especie") == "ON").then(pl.col("on_b3")).otherwise(pl.col("pn_b3")).alias("b3"))
+print(x.group_by("company_id", "Nome_Companhia").len())
+print(x.select("company_id", "codigo", "doc_id", "especie", "data_pub", "emitidas", "criterio", "doc_fre", "emitidas_fre", "esperada", "b3").sort("company_id", "data_pub"))
+# documento seguinte da mesma espécie (2.25) depois de cada descarte
+for r in x.unique(["company_id", "especie"]).iter_rows(named=True):
+    s = cmp.filter(pl.col("company_id") == r["company_id"], pl.col("especie") == r["especie"], pl.col("data_pub") >= pl.lit(r["data_pub"]).str.to_date()).sort("data_pub").head(5)
+    print(r["company_id"], r["especie"]); print(s.select("tipo_doc", "doc_id", "data_ref", "data_pub", "emitidas", "st24", "st25"))

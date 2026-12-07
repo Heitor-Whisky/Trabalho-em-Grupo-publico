@@ -1,0 +1,42 @@
+"""Monta uma pasta RAD congelada para os testes leves: copia os trechos já extraídos (pasta viva) e prepara os dois zips da curadoria
+(OceanPact 161481, Gafisa 161294) com um indice.csv para o extrator. Uso: python -I montar_rad_teste.py <rad_viva> <destino> <zip1> <zip2> <lista> <lista_filtrada>"""
+import csv
+import hashlib
+import shutil
+import sys
+from pathlib import Path
+
+viva, dest, z1, z2, lista, lista_f = map(Path, sys.argv[1:7])
+assert not dest.exists(), "destino já existe"
+(dest / "trechos").mkdir(parents=True)
+txt = (viva / "trechos.csv").read_text(encoding="utf-8")
+linhas = txt.splitlines()
+if not txt.endswith("\n"):
+    linhas = linhas[:-1]
+rows = list(csv.DictReader(linhas))
+for r in rows:
+    shutil.copytree(viva / "trechos" / r["id_rad"], dest / "trechos" / r["id_rad"])
+with open(dest / "trechos_viva.csv", "w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+    w.writeheader()
+    w.writerows(rows)
+cab = ["id_rad", "arquivo", "bytes", "sha256", "status", "erro", "http", "origem", "tentativas", "baixado_em"]
+with open(dest / "indice.csv", "w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=cab)
+    w.writeheader()
+    for z in (z1, z2):
+        b = z.read_bytes()
+        shutil.copy2(z, dest / z.name)
+        w.writerow(dict(id_rad=z.stem, arquivo=z.name, bytes=len(b), sha256=hashlib.sha256(b).hexdigest(), status="ok", erro="", http="200", origem="curadoria_mes_novo",
+                        tentativas="1", baixado_em=""))
+ids = {r["id_rad"] for r in rows} | {z1.stem, z2.stem}
+with open(lista, encoding="utf-8") as f, open(lista_f, "w", encoding="utf-8", newline="") as g:
+    rd = csv.DictReader(f)
+    w = csv.DictWriter(g, fieldnames=rd.fieldnames)
+    w.writeheader()
+    n = 0
+    for r in rd:
+        if r["id_rad"] in ids:
+            w.writerow(r)
+            n += 1
+print("trechos copiados:", len(rows), "| lista filtrada:", n)

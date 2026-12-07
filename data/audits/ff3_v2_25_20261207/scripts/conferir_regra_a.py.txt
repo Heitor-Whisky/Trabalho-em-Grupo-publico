@@ -1,0 +1,17 @@
+import sys
+import polars as pl
+pl.Config.set_tbl_rows(100); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(50); pl.Config.set_tbl_cols(14)
+base, prep = sys.argv[1], sys.argv[2]
+imp = pl.read_parquet(f"{base}/v25/impossiveis.parquet").with_columns(pl.col("doc_id").cast(pl.String))
+print(imp.columns); print(imp["criterio"].value_counts())
+c = pl.read_csv(f"{prep}/casos_regra_proposta.csv", infer_schema_length=0)
+med = pl.concat([c.select("company_id", pl.lit(e).alias("especie"), pl.col(f"doc_itr_{e}").alias("doc_id"), pl.col(f"motivo_{e}").alias("motivo"), pl.col(f"doc_fre_{e}").alias("doc_fre"))
+                 for e in ("ON", "PN")]).filter(pl.col("doc_id").is_not_null(), pl.col("motivo").is_not_null()).unique()
+print("medidos (doc, espécie):", med.height)
+j = med.join(imp.select("company_id", "especie", "doc_id", "criterio", *[x for x in ("doc_fre",) if x in imp.columns]), on=["company_id", "especie", "doc_id"], how="left", suffix="_25")
+print("medidos que a 2.25 descarta:", j.filter(pl.col("criterio").is_not_null()).height, "| não descarta:", j.filter(pl.col("criterio").is_null()).height)
+print(j.filter(pl.col("criterio").is_null()))
+extra = imp.join(med, on=["company_id", "especie", "doc_id"], how="anti")
+print("descartes da 2.25 fora dos medidos:", extra.height, "em", extra["company_id"].n_unique(), "companhias")
+print(extra.sort("company_id", "doc_id"))
+extra.write_csv(f"{base}/impossiveis_fora_dos_medidos.csv")
