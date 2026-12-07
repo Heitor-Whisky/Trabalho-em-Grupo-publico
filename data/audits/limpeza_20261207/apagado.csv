@@ -1,0 +1,14 @@
+pasta,classe,metodo,gb,arquivos,livre_antes_gb,livre_depois_gb,status,erro,apagado_em
+C:/motor_execucoes/ff3_v2_24_rodada_antes_fasa_20261207,2_candidata,shutil.rmtree,1.679,1284,27.38,29.07,apagado,,2026-12-07T18:39:56.883494+00:00
+C:/motor_execucoes/ff3_v2_24_rodada_antes_fre_20261207,2_candidata,shutil.rmtree,1.034,790,29.07,30.1,apagado,,2026-12-07T18:39:57.086872+00:00
+C:/motor_execucoes/ff3_v2_24_tentativa_eB2_20261207,2_candidata,shutil.rmtree,0.007,9,30.1,30.11,apagado,,2026-12-07T18:39:57.089487+00:00
+C:/motor_execucoes/vivo_rodada2_base,2_candidata,shutil.rmtree,0.667,31,30.11,30.77,apagado,,2026-12-07T18:39:57.095450+00:00
+C:/motor_execucoes/catalogo_v17_refresh_20261205,2_candidata,shutil.rmtree,0.0,4,30.77,30.77,apagado,,2026-12-07T18:39:57.096539+00:00
+C:/motor_execucoes/auditoria_20261128_docs,2_candidata,git worktree remove (sem --force),1.729,3633,30.77,32.51,apagado,,2026-12-07T18:39:58.573839+00:00
+C:/motor_execucoes/wt_frente5,2_candidata,git worktree remove (sem --force),1.173,3633,32.51,33.69,apagado,,2026-12-07T18:39:59.661080+00:00
+C:/motor_execucoes/vivo_rodada3,2_candidata,shutil.rmtree,29.488,4914,33.69,62.95,apagado,,2026-12-07T18:40:00.648646+00:00
+C:/motor_execucoes/vivo_rodada3_base,2_candidata,shutil.rmtree,0.552,50,62.95,63.5,apagado,,2026-12-07T18:40:00.663231+00:00
+C:/motor_execucoes/rodada3_base,2_candidata,shutil.rmtree,0.188,77,63.5,63.69,apagado,,2026-12-07T18:40:00.677915+00:00
+C:/motor_execucoes/rodada3_formacao,2_candidata,shutil.rmtree,0.067,22,63.69,63.76,apagado,,2026-12-07T18:40:00.684923+00:00
+C:/motor_execucoes/auditoria_20261128_base,2_candidata,shutil.rmtree,0.188,76,63.76,63.95,apagado,,2026-12-07T18:40:00.704183+00:00
+C:/motor_execucoes/auditoria_20261128_formacao,2_candidata,shutil.rmtree,0.066,22,63.95,64.01,apagado,,2026-12-07T18:40:00.711631+00:00

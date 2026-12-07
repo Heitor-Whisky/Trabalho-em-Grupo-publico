@@ -1,0 +1,89 @@
+"""Apaga as 13 candidatas do inventário de 07/12 (autorização escrita do Heitor, 07/12 18:35 UTC). Antes de cada uma: caminho exato do inventário, não é junction/link,
+nenhuma junction dentro. Worktrees git saem por `git worktree remove` sem --force (se recusar, para). Registra caminho, GB, arquivos e espaço livre.
+Uso: python -I apagar_limpeza.py <inventario.csv> <apagado.csv>"""
+import csv
+import os
+import shutil
+import stat
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+INV, OUT = sys.argv[1], sys.argv[2]
+ME = "C:/motor_execucoes/"
+ALVOS = ["ff3_v2_24_rodada_antes_fasa_20261207", "ff3_v2_24_rodada_antes_fre_20261207", "ff3_v2_24_tentativa_eB2_20261207", "vivo_rodada2_base", "catalogo_v17_refresh_20261205",
+         "auditoria_20261128_docs", "wt_frente5", "vivo_rodada3", "vivo_rodada3_base", "rodada3_base", "rodada3_formacao", "auditoria_20261128_base", "auditoria_20261128_formacao"]
+WORKTREES = {"auditoria_20261128_docs", "wt_frente5"}
+inv = {r["nome"]: r for r in csv.DictReader(open(INV, encoding="utf-8")) if r["grupo"] == "motor_execucoes"}
+assert len(ALVOS) == 13 and all(inv[a]["classe"] == "2_candidata" for a in ALVOS), "lista não bate com o inventário"
+assert sum(1 for r in inv.values() if r["classe"] == "2_candidata") == 13
+
+
+def eh_link(p):
+    return os.path.islink(p) or os.path.isjunction(p)
+
+
+def medir(raiz):
+    tot = n = 0
+    links = []
+    for d, ds, fs in os.walk(raiz, followlinks=False):
+        for x in list(ds):
+            if eh_link(os.path.join(d, x)):
+                links.append(os.path.join(d, x))
+                ds.remove(x)
+        for f in fs:
+            p = os.path.join(d, f)
+            if eh_link(p):
+                links.append(p)
+                continue
+            tot += os.stat(p, follow_symlinks=False).st_size
+            n += 1
+    return tot, n, links
+
+
+def tirar_somente_leitura(func, path, exc):
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+livre_ini = shutil.disk_usage("C:/").free
+reg = []
+for a in ALVOS:
+    p = ME + a
+    assert inv[a]["pasta"].rstrip("/") == p, (a, inv[a]["pasta"])
+    r = dict(pasta=p, classe="2_candidata", metodo="", gb="", arquivos="", livre_antes_gb=round(shutil.disk_usage("C:/").free / 1e9, 2), livre_depois_gb="", status="", erro="",
+             apagado_em="")
+    if not os.path.exists(p):
+        r.update(status="ja_ausente")
+        reg.append(r)
+        continue
+    if eh_link(p):
+        r.update(status="pulado", erro="é junction/link")
+        reg.append(r)
+        continue
+    tot, n, links = medir(p)
+    r.update(gb=round(tot / 1e9, 3), arquivos=n)
+    if links:
+        r.update(status="pulado", erro=f"junction/link dentro: {links[:3]}")
+        reg.append(r)
+        continue
+    if a in WORKTREES:
+        r["metodo"] = "git worktree remove (sem --force)"
+        cp = subprocess.run(["git", "-C", "C:/repositorios/fundamentos.git", "worktree", "remove", p], capture_output=True, text=True)
+        if cp.returncode != 0:
+            r.update(status="recusado", erro=(cp.stderr or cp.stdout).strip()[:300])
+            reg.append(r)
+            print("PARADA:", a, r["erro"], flush=True)
+            break
+    else:
+        r["metodo"] = "shutil.rmtree"
+        shutil.rmtree(p, onexc=tirar_somente_leitura)
+    r.update(status="apagado" if not os.path.exists(p) else "resto_ficou", livre_depois_gb=round(shutil.disk_usage("C:/").free / 1e9, 2),
+             apagado_em=datetime.now(timezone.utc).isoformat())
+    reg.append(r)
+    print(a, r["status"], r["gb"], "GB", r["arquivos"], "arquivos", flush=True)
+with open(OUT, "w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(reg[0].keys()))
+    w.writeheader()
+    w.writerows(reg)
+print(f"livre antes {livre_ini / 1e9:.1f} GB, depois {shutil.disk_usage('C:/').free / 1e9:.1f} GB")
