@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 import polars as pl
+import pyarrow.parquet as pq
 import pytest
 
 from marketdata.live import capitalizacao as cap
@@ -19,7 +20,11 @@ REGRAS = ROOT / "data/live/capitalizacao"
 ESPERADO = REGRAS / "esperado/capunica_20261203.json"
 ORIGEM = ROOT / "data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet"
 GRAVADO = ROOT / "data/research/ff3_capitalizacao_unica_20261203"
+V15 = ROOT / "data/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet"
+V15_3 = ROOT / "data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet"
 LOG_GRAVADO = ROOT / "data/audits/base_capunica_20261204/marcas/log_marca.csv"
+# o sha256 do parquet de 03/12 com o created_by normalizado (cap.sha256_parquet_dados): a identidade dos dados, igual em qualquer build
+PARQUET_03_12_DADOS = "a9d0e11b598a9b9c83c11547034b237682e7565ef6a412cc3cfa90cb3efdb11e"
 
 
 @pytest.fixture(scope="module")
@@ -42,14 +47,39 @@ def test_reproduz_a_capitalizacao_unica_de_03_12(ouro):
     assert novo.filter(mudou)["me_documental"].equals(antigo.filter(mudou)["me_documental"])
     for nome in ("correcoes_capitalizacao_unica.csv", "c_nao_testadas.csv", "revisao_b_documento_seguinte.csv"):
         assert compute_file_sha256(saida / nome) == gravado[nome], nome
-    # o sha256 do parquet depende da versão do polars: no contêiner (polars 2.1.0) é o de 03/12
-    if pl.__version__ == "2.1.0":
-        assert compute_file_sha256(saida / cap.SAIDA_TABELA) == gravado[cap.SAIDA_TABELA] == "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714"
+    # o parquet de 03/12 é o versionado, com o sha256 gravado
+    assert compute_file_sha256(GRAVADO / cap.SAIDA_TABELA) == gravado[cap.SAIDA_TABELA] == "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714"
+    # o parquet novo é o de 03/12 byte a byte, salvo o created_by do rodapé, que traz o build do polars (build <unknown> no PC, o hash do build no
+    # contêiner, ambos polars 2.1.0); com o mesmo created_by, o arquivo inteiro é o mesmo
+    dados = cap.sha256_parquet_dados(saida / cap.SAIDA_TABELA)
+    assert dados == cap.sha256_parquet_dados(GRAVADO / cap.SAIDA_TABELA) == PARQUET_03_12_DADOS
+    assert manifest["saidas_sha256_dados"] == {cap.SAIDA_TABELA: PARQUET_03_12_DADOS}
+    if pq.read_metadata(saida / cap.SAIDA_TABELA).created_by == pq.read_metadata(GRAVADO / cap.SAIDA_TABELA).created_by:
+        assert manifest["saidas_sha256"][cap.SAIDA_TABELA] == gravado[cap.SAIDA_TABELA]
     assert manifest["saidas_sha256"][cap.SAIDA_CORRECOES] == "62469687668ccbd6c9fcd76bfef10c528c006271af7672c3e26ae0f2e3406833"
     recibo = json.loads((saida / "recibo.json").read_text("utf8"))
     esperado = json.loads(ESPERADO.read_text("utf8"))
     assert {k: recibo[k] for k in cap.ESPERADO_CONTAGENS} == {k: esperado[k] for k in cap.ESPERADO_CONTAGENS}
     assert manifest["decididas"] == 363 and manifest["linhas"] == 64391
+
+
+def test_a_identidade_dos_dados_do_parquet_nao_depende_do_build(tmp_path):
+    # o PC (polars 2.1.0, build <unknown>) grava o parquet de 03/12 com outro created_by; os dados e o sha256 normalizado são os mesmos
+    import struct
+    b = (GRAVADO / cap.SAIDA_TABELA).read_bytes()
+    n = struct.unpack("<I", b[-8:-4])[0]
+    cb = pq.read_metadata(GRAVADO / cap.SAIDA_TABELA).created_by.encode()
+    pc = b"Polars (python) version 2.1.0 (build <unknown>)"
+    rodape = b[-8 - n:-8].replace(bytes([len(cb)]) + cb, bytes([len(pc)]) + pc)
+    (tmp_path / "pc.parquet").write_bytes(b[:-8 - n] + rodape + struct.pack("<I", len(rodape)) + b"PAR1")
+    assert compute_file_sha256(tmp_path / "pc.parquet") != compute_file_sha256(GRAVADO / cap.SAIDA_TABELA)
+    assert pl.read_parquet(tmp_path / "pc.parquet").equals(pl.read_parquet(GRAVADO / cap.SAIDA_TABELA), null_equal=True)
+    assert cap.sha256_parquet_dados(tmp_path / "pc.parquet") == PARQUET_03_12_DADOS
+    # um byte de dados diferente muda o sha256 normalizado
+    outro = bytearray(b)
+    outro[100] ^= 1
+    (tmp_path / "outro.parquet").write_bytes(bytes(outro))
+    assert cap.sha256_parquet_dados(tmp_path / "outro.parquet") != PARQUET_03_12_DADOS
 
 
 def test_o_log_da_marca_e_o_da_base_capunica_byte_a_byte(ouro):
@@ -485,7 +515,8 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
     gravado = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     assert gravado.filter(pl.col("camada").is_in(reg["camada"].unique().implode())).write_csv() == reg.write_csv()
     assert (REGRAS / cap.ERRO_PROVADO).read_text("utf8").startswith(reg.write_csv())
-    assert dict(reg.group_by("camada").len().iter_rows()) == {"correcao_v17": 77, "correcao_bloco8": 3, "correcao_auditoria": 22, "unica_A": 126}
+    assert dict(reg.group_by("camada").len().iter_rows()) == {"correcao_v17": 77, "correcao_bloco8": 3, "correcao_auditoria": 22, "unica_A": 126,
+                                                              "correcao_v15_3": 127}
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -498,12 +529,36 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
     unica = pl.read_csv(GRAVADO / cap.SAIDA_CORRECOES).filter(pl.col("correcao_unica") == "A:erro_provado")
     j = a.join(unica, on=["company_id", "ano_mes"])
     assert j.height == 126 and not j.filter(cap._diferente(pl.col("depois"), pl.col("me_documental"))).height
+    # v15.3: o antes é o me_documental mensal da v15, o depois o da v15.3 e o da tabela de 03/12 (nenhuma camada posterior mexeu nesses meses)
+    v = reg.filter(pl.col("camada") == "correcao_v15_3").with_columns(pl.col("antes", "depois").cast(pl.Float64))
+    for caminho, coluna in ((V15, "antes"), (V15_3, "depois"), (GRAVADO / cap.SAIDA_TABELA, "depois")):
+        m = pl.read_parquet(caminho).filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes", "me_documental")
+        j = v.join(m, on=["company_id", "ano_mes"], how="left")
+        assert j.height == 127 and not j.filter(pl.col("me_documental").is_null() | (pl.col(coluna) != pl.col("me_documental"))).height, caminho
+    assert reg.filter(pl.col("camada") != "correcao_v15_3").join(v, on=["company_id", "ano_mes"], how="semi").height == 0
+    assert v.filter(pl.col("company_id") == "BR_CVM_025259")["documento"].unique().to_list() == [
+        "FRE 104942 (C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2020.zip)"]
+    assert v.filter(pl.col("company_id") == "BR_CVM_027707")["sha256"].str.count_matches(r"\|").to_list() == [1] * 6  # o documento do mês e o da volta
     # fonte com sha256 diferente do registrado para
     fontes = json.loads((REGRAS / cap.ERRO_PROVADO_FONTES).read_text("utf8"))
     fontes["camadas"][0]["correcoes"]["sha256"] = "0" * 64
     (tmp_path / "f.json").write_text(json.dumps(fontes), encoding="utf8")
     with pytest.raises(SystemExit, match="sha256 diferente do registrado"):
         cap.montar_erro_provado(ROOT, tmp_path / "f.json")
+
+
+def test_complemento_e_substituicao_do_registro_so_valem_com_atestado(tmp_path):
+    fontes = json.loads((REGRAS / cap.ERRO_PROVADO_FONTES).read_text("utf8"))
+    bloco8 = next(c for c in fontes["camadas"] if c["camada"] == "correcao_bloco8")
+    v15_3 = next(c for c in fontes["camadas"] if c["camada"] == "correcao_v15_3")
+    casos = [(bloco8["complementos"][0], "sha256", "c" * 64, "não está em"), (bloco8["complementos"][0], "documento", "999", "muda o documento"),
+             (v15_3, "substituicoes", [], "sem substituição"), (v15_3["substituicoes"][0], "documento", "999999", "não está em")]
+    for alvo, chave, valor, erro in casos:
+        antigo, alvo[chave] = alvo[chave], valor
+        (tmp_path / "f.json").write_text(json.dumps(fontes), encoding="utf8")
+        with pytest.raises(SystemExit, match=erro):
+            cap.montar_erro_provado(ROOT, tmp_path / "f.json")
+        alvo[chave] = antigo
 
 
 def test_o_registro_recusa_valor_sem_documento():
@@ -516,8 +571,14 @@ def test_o_registro_recusa_valor_sem_documento():
         cap.validar_erro_provado(com_valor.with_columns(pl.lit(" ").alias("documento")))
     with pytest.raises(SystemExit, match="repetida"):
         cap.validar_erro_provado(pl.concat([com_valor, com_valor]))
-    # o depois vazio (a linha vira NA com causa) aceita sha256 vazio: a Brisanet de 2024-12, que o Bloco 8 anulou citando o ITR 143189 sem sha256
-    assert reg.filter(pl.col("sha256").is_null())[["company_id", "ano_mes", "depois"]].rows() == [("BR_CVM_027693", "2024-12", None)]
+    # sha256 sempre (decisão "Exigir sempre", 07/12/2026), também quando o depois é vazio (a linha vira NA com causa)
+    sem_valor = reg.filter(pl.col("depois").is_null())
+    assert sem_valor.height == 3 and sem_valor["sha256"].null_count() == 0 and reg["sha256"].null_count() == 0
+    with pytest.raises(SystemExit, match="sha256 ausente"):
+        cap.validar_erro_provado(sem_valor.head(1).with_columns(pl.lit(None, pl.String).alias("sha256")))
+    # a Brisanet de 2024-12, que o Bloco 8 anulou citando o ITR 143189: o zip e o sha256 conferidos no PC em 07/12/2026
+    b = reg.filter((pl.col("company_id") == "BR_CVM_027693") & (pl.col("ano_mes") == "2024-12")).row(0, named=True)
+    assert b["sha256"] == "c2fb52cb213cf5fc09e75a47aec60fffe027e0e49ad630744861907842237189" and b["documento"].startswith("143189 (")
 
 
 def test_estruturais_exigem_documento_sha256_e_motivo():
@@ -547,7 +608,7 @@ def test_mes_novo_congela_ate_2026_09_e_troca_2026_10(mes_novo):
     pasta, manifest = mes_novo
     assert manifest["modo"] == "mes_novo" and manifest["ultimo_mes_congelado"] == "2026-09" and manifest["ultimo_mes_congelado_derivado"]
     assert manifest["novas"] == 280 and manifest["meses_incompletos_na_saida"] == []
-    # as 228 linhas do registro nos meses congelados batem com a tabela vigente (a última camada de cada companhia e mês)
+    # as 355 linhas do registro nos meses congelados batem com a tabela vigente (a última camada de cada companhia e mês)
     assert manifest["erro_provado_congelado_nao_aplicado"] == 0 and manifest["retiradas_sem_linha_nova"] == 0
     vig = pl.read_parquet(VIGENTE)
     out = pl.read_parquet(pasta / "saida" / cap.SAIDA_TABELA)

@@ -99,6 +99,43 @@ TOL = 1e-6
 KEY = ["company_id", "ano_mes", "finalidade"]
 
 
+# --- identidade dos dados de um parquet --------------------------------------------------------------------------------------------------------------
+
+CREATED_BY_NORMALIZADO = b"normalizado"
+
+
+def _varint(n: int) -> bytes:
+    out = bytearray()
+    while True:
+        b, n = n & 0x7F, n >> 7
+        out.append(b | (0x80 if n else 0))
+        if not n:
+            return bytes(out)
+
+
+def sha256_parquet_dados(caminho) -> str:
+    """O sha256 do parquet com o campo created_by do rodapé trocado por um texto fixo. Esse campo traz a versão e o build da biblioteca que gravou
+    ("Polars (python) version 2.1.0 (build ...)"), e o mesmo polars 2.1.0 grava build <unknown> no PC e o hash do build no contêiner: os bytes de
+    dados e o resto do rodapé são os mesmos. Este sha256 identifica os dados sem depender do build; o sha256 do arquivo continua no manifest.
+    Para se o created_by não aparece uma vez só no rodapé (aí não há como normalizar sem ler o thrift inteiro)."""
+    import hashlib
+    import struct
+
+    import pyarrow.parquet as pq
+
+    b = Path(caminho).read_bytes()
+    if b[:4] != b"PAR1" or b[-4:] != b"PAR1":
+        raise SystemExit(f"{caminho}: não é parquet")
+    n = struct.unpack("<I", b[-8:-4])[0]
+    corpo, rodape = b[:-8 - n], b[-8 - n:-8]
+    cb = (pq.read_metadata(caminho).created_by or "").encode("utf8")
+    alvo = _varint(len(cb)) + cb
+    if not cb or rodape.count(alvo) != 1:
+        raise SystemExit(f"{caminho}: created_by {cb!r} não aparece uma vez só no rodapé")
+    rodape = rodape.replace(alvo, _varint(len(CREATED_BY_NORMALIZADO)) + CREATED_BY_NORMALIZADO)
+    return hashlib.sha256(corpo + rodape + struct.pack("<I", len(rodape)) + b"PAR1").hexdigest()
+
+
 # --- regras ----------------------------------------------------------------------------------------------------------------------------------------
 
 def _textos(value):
@@ -761,9 +798,9 @@ def _shas(texto: str) -> list:
 
 
 def validar_erro_provado(reg: pl.DataFrame) -> pl.DataFrame:
-    """erro_provado.csv, lido como texto: as colunas na ordem; companhia, mês, documento, motivo e camada sempre; antes e depois números ou vazios;
-    sha256 um ou mais (separados por |) de 64 hexadecimais, obrigatório quando o depois é um valor (valor sem documento não entra); só o depois vazio
-    (a linha vira NA com causa) aceita sha256 vazio; uma linha por companhia, mês e camada."""
+    """erro_provado.csv, lido como texto: as colunas na ordem; companhia, mês, documento, sha256, motivo e camada sempre; antes e depois números ou
+    vazios; sha256 um ou mais (separados por |) de 64 hexadecimais, também quando o depois é vazio (a linha vira NA com causa: o documento que prova
+    a causa também precisa de sha256; decisão "Exigir sempre", 07/12/2026); uma linha por companhia, mês e camada."""
     if reg.columns != ERRO_PROVADO_COLUNAS:
         raise SystemExit(f"{ERRO_PROVADO}: colunas {reg.columns}, esperado {ERRO_PROVADO_COLUNAS}")
     erros = []
@@ -779,7 +816,7 @@ def validar_erro_provado(reg: pl.DataFrame) -> pl.DataFrame:
             except ValueError:
                 erros.append(f"linha {i}: {k} {r[k]!r} não é número")
         shas = _shas(r["sha256"])
-        if any(not SHA.fullmatch(s) for s in shas) or (not shas and r["depois"] not in (None, "")):
+        if not shas or any(not SHA.fullmatch(s) for s in shas):
             erros.append(f"linha {i}: sha256 ausente ou fora do formato ({r['company_id']} {r['ano_mes']})")
     if reg.select("company_id", "ano_mes", "camada").is_duplicated().any():
         erros.append("linha repetida (companhia, mês e camada)")
@@ -804,11 +841,89 @@ def _fonte(f: dict, raiz: Path) -> Path:
     return p
 
 
+def _qtd(x) -> str:
+    v = float(x)
+    return f"{int(v):_}".replace("_", ".") if v == int(v) else str(x)
+
+
+def _camada_v15_3(c: dict, corr: pl.DataFrame, raiz: Path) -> pl.DataFrame:
+    """A correção de escala da v15.3 (127 linhas mensais, classe ON): antes e depois são o me_documental mensal antes e depois (me_antes_mes e
+    me_depois_mes, a mesma grandeza das outras camadas). O documento que prova o valor corrigido vem do levantamento de 07/12/2026 (linhas.csv e
+    documentos.csv, com o zip e o sha256 de cada documento), pela mesma regra para todas as companhias:
+    - papel quebra: o documento de quebra, o primeiro que traz a quantidade na escala certa;
+    - papel volta (a quantidade sobe por 10^k e volta): o documento do mês e o da volta;
+    - documento de quebra sem quantidade nos dados abertos: só com uma substituição em erro_provado_fontes.json, que nomeia o documento que dá a
+      quantidade e o arquivo que o atesta; o zip e o sha256 vêm de documentos.csv. Sem ela, para.
+    O motivo traz a evidência da v15.3 e o documento do mês (o que o FF3 leu, com a quantidade igual a q_antes)."""
+    texto = {"infer_schema_length": 0}
+    lin = _ler_csv(_fonte(c["linhas"], raiz), **texto)
+    docs = _ler_csv(_fonte(c["documentos"], raiz), **texto)
+    por_doc = {(r["company_id"], r["id_doc"]): r for r in docs.iter_rows(named=True)}
+    sha_zip = {}
+    for r in docs.iter_rows(named=True):
+        sha_zip.setdefault(r["zip"], set()).add(r["zip_sha256"])
+    subs = {}
+    for s in c.get("substituicoes", []):
+        if s["documento"] not in _caminho(s["atestado_em"], raiz).read_text("utf8"):
+            raise SystemExit(f"correcao_v15_3: o documento {s['documento']} da substituição não está em {s['atestado_em']}")
+        if len(sha_zip.get(s["zip"], ())) != 1:
+            raise SystemExit(f"correcao_v15_3: o zip {s['zip']} da substituição não tem um sha256 só em documentos.csv")
+        subs[(s["company_id"], s["doc_quebra"])] = s | {"zip_sha256": next(iter(sha_zip[s["zip"]]))}
+    j = corr.join(lin, on=["company_id", "ano_mes", "classe"], how="left", suffix="_lin")
+    linhas = []
+    for r in j.iter_rows(named=True):
+        onde = f"{r['company_id']} {r['ano_mes']}"
+        if r["doc_mes"] is None or float(r["q_antes_lin"]) != float(r["q_antes"]) or float(r["q_depois_lin"]) != float(r["q_depois"]):
+            raise SystemExit(f"correcao_v15_3: {onde} sem a linha do levantamento, ou com outra quantidade")
+        dm, dq = por_doc[(r["company_id"], r["doc_mes"])], por_doc[(r["company_id"], r["doc_quebra"])]
+        if r["situacao_doc_mes"] != "encontrado" or float(r["qt_on_doc_mes_pacote"]) != float(r["q_antes"]):
+            raise SystemExit(f"correcao_v15_3: {onde}: o documento do mês {r['doc_mes']} não está no pacote com a quantidade q_antes")
+        mes = (f"Documento do mês: {r['tipo_doc_mes']} {r['doc_mes']} v{dm['versao']}, entregue em {dm['dt_receb']}, com {_qtd(r['q_antes'])} "
+               f"ações ON no pacote, igual a q_antes ({dm['zip']}, sha256 {dm['zip_sha256']}).")
+        quebra = f"{r['tipo_doc_quebra']} {r['doc_quebra']} v{dq['versao']}, entregue em {dq['dt_receb']}"
+        if r["situacao_doc_quebra"] == "encontrado":
+            documento, sha = f"{r['tipo_doc_quebra']} {r['doc_quebra']} ({dq['zip']})", dq["zip_sha256"]
+            extra = f"Documento de {r['papel_quebra']}: {quebra}, com {_qtd(r['qt_on_doc_quebra_pacote'])} ações ON no pacote."
+        elif (r["company_id"], r["doc_quebra"]) in subs:
+            s = subs[(r["company_id"], r["doc_quebra"])]
+            documento, sha = f"{s['tipo']} {s['documento']} ({s['zip']})", s["zip_sha256"]
+            extra = (f"Documento de {r['papel_quebra']}: {quebra} ({dq['zip']}, sha256 {dq['zip_sha256']}), sem quantidade nos dados abertos: "
+                     f"{dq['causa']}. Prova da quantidade: {s['motivo']}")
+        else:
+            raise SystemExit(f"correcao_v15_3: {onde}: o documento de {r['papel_quebra']} {r['doc_quebra']} está {r['situacao_doc_quebra']}, sem substituição")
+        if r["papel_quebra"] == "volta":
+            documento, sha = f"{r['tipo_doc_mes']} {r['doc_mes']} ({dm['zip']}) | {documento}", f"{dm['zip_sha256']} | {sha}"
+        elif r["papel_quebra"] != "quebra":
+            raise SystemExit(f"correcao_v15_3: {onde}: papel {r['papel_quebra']} fora de quebra e volta")
+        linhas.append({"company_id": r["company_id"], "ano_mes": r["ano_mes"], "antes": r["me_antes_mes"], "depois": r["me_depois_mes"],
+                       "documento": documento, "sha256": sha, "motivo": f"{r['tipo']}: {r['evidencia']}. {mes} {extra}"})
+    return pl.DataFrame(linhas, schema={k: pl.String for k in ("company_id", "ano_mes", "antes", "depois", "documento", "sha256", "motivo")})
+
+
+def _complementar(f: pl.DataFrame, nome: str, complementos: list, raiz: Path) -> pl.DataFrame:
+    """Um documento conferido depois da camada (por exemplo, o zip e o sha256 achados no PC) completa uma linha dela sem mudar valor: só preenche o
+    sha256 vazio, o documento novo começa pelo da fonte, e o sha256 tem de estar no arquivo que registrou a conferência (atestado_em)."""
+    for k in complementos:
+        chave = (pl.col("company_id") == k["company_id"]) & (pl.col("ano_mes") == k["ano_mes"])
+        alvo = f.filter(chave)
+        if alvo.height != 1 or alvo["sha256"][0] not in (None, ""):
+            raise SystemExit(f"{nome}: complemento de {k['company_id']} {k['ano_mes']} sem uma linha só com sha256 vazio")
+        if not k["documento"].startswith(alvo["documento"][0]):
+            raise SystemExit(f"{nome}: complemento de {k['company_id']} {k['ano_mes']} muda o documento da fonte")
+        if not SHA.fullmatch(k["sha256"]) or k["sha256"] not in _caminho(k["atestado_em"], raiz).read_text("utf8"):
+            raise SystemExit(f"{nome}: o sha256 do complemento de {k['company_id']} {k['ano_mes']} não está em {k['atestado_em']}")
+        f = f.with_columns(pl.when(chave).then(pl.lit(k["documento"])).otherwise(pl.col("documento")).alias("documento"),
+                           pl.when(chave).then(pl.lit(k["sha256"])).otherwise(pl.col("sha256")).alias("sha256"),
+                           pl.when(chave).then(pl.col("motivo") + pl.lit(" " + k["motivo"])).otherwise(pl.col("motivo")).alias("motivo"))
+    return f
+
+
 def montar_erro_provado(raiz: Optional[Path] = None, fontes: Optional[Path] = None) -> pl.DataFrame:
-    """O registro único do erro provado (D5), copiado das camadas já aplicadas, sem mudar valor: correcao_v17, correcao_bloco8, correcao_auditoria e o
-    erro_provado da revisão da capitalização única (parte A). Os valores antes e depois são o texto da fonte. Documento, sha256 e motivo: na v17,
-    o arquivo de evidência do manifesto cujo sha256 é o da correção; no Bloco 8 e na auditoria, a decisão da curadoria (documento, arquivo e
-    zip_sha256); na única, as colunas documentos, sha256 e motivo da revisão."""
+    """O registro único do erro provado (D5), copiado das camadas já aplicadas, sem mudar valor: correcao_v17, correcao_bloco8, correcao_auditoria, o
+    erro_provado da revisão da capitalização única (parte A) e a correção de escala da v15.3. Os valores antes e depois são o texto da fonte.
+    Documento, sha256 e motivo: na v17, o arquivo de evidência do manifesto cujo sha256 é o da correção; no Bloco 8 e na auditoria, a decisão da
+    curadoria (documento, arquivo e zip_sha256); na única, as colunas documentos, sha256 e motivo da revisão; na v15.3, o levantamento dos
+    documentos de 07/12/2026 (_camada_v15_3). Os complementos de uma camada (_complementar) só preenchem um sha256 que a fonte não trazia."""
     raiz = Path(raiz or _raiz())
     cfg = json.loads(Path(fontes or raiz / "data/live/capitalizacao" / ERRO_PROVADO_FONTES).read_text("utf8"))
     texto = {"infer_schema_length": 0}
@@ -842,8 +957,11 @@ def montar_erro_provado(raiz: Optional[Path] = None, fontes: Optional[Path] = No
             f = corr.filter(pl.col("veredito") == "erro_provado").select(
                 "company_id", pl.col("formacao").str.slice(0, 7).alias("ano_mes"), pl.col("valor_de_mercado_antes").alias("antes"),
                 pl.col("valor_de_mercado_depois").alias("depois"), pl.col("documentos").alias("documento"), "sha256", "motivo")
+        elif nome == "correcao_v15_3":
+            f = _camada_v15_3(c, corr, raiz)
         else:
             raise SystemExit(f"{ERRO_PROVADO_FONTES}: camada {nome} desconhecida")
+        f = _complementar(f, nome, c.get("complementos", []), raiz)
         partes.append(f.with_columns(pl.lit(nome).alias("camada")))
     reg = pl.concat(partes).select(ERRO_PROVADO_COLUNAS)
     return validar_erro_provado(reg)
@@ -1481,6 +1599,7 @@ def executar(rotulo: str, base, regras_pasta, esperado, saida, revisao=None, fre
                 "recibo_sha256": compute_file_sha256(parcial / "recibo.json"),
                 "cobertura": [{k: v for k, v in c.items() if k != "somem"} | {"somem": len(c["somem"])} for c in cob],
                 "saidas_sha256": {n: compute_file_sha256(parcial / n) for n in saidas},
+                "saidas_sha256_dados": {SAIDA_TABELA: sha256_parquet_dados(parcial / SAIDA_TABELA)},
                 "modo": "reproducao",
                 "fora_desta_execucao": "reprodução de 03/12/2026: sem --anterior não há emenda do mês novo; fontes de C para meses novos (etapa 5 da pendência 0o)"}
     return _fechar(saida, parcial, manifest)
@@ -1616,7 +1735,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO)
     manifest = {"rotulo": rotulo, "modo": "mes_novo", "ultimo_mes_congelado": u, "ultimo_mes_congelado_derivado": derivado,
                 "linhas": tabela.height, "congeladas": congeladas.height, "novas": tabela.height - congeladas.height,
-                "insumos": {k: {"caminho": _rel(p, raiz), "sha256": sha[k]} for k, p in arquivos.items()},
+                "insumos": {k: {"caminho": _rel(p, raiz), "sha256": sha[k], "sha256_dados": sha256_parquet_dados(p)} for k, p in arquivos.items()},
                 "regras": {n: {"caminho": _rel(regras_pasta / n, raiz), "sha256": compute_file_sha256(regras_pasta / n)} for n in regras_arquivos},
                 "diferencas_por_tipo": {k: n for k, n in dif.group_by("tipo").len().sort("tipo").iter_rows()},
                 "correcoes_por_tipo_e_mudanca": {f"{c}|{k}": n for c, k, n in correcoes.group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()},
@@ -1628,6 +1747,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
                 "teste_c": ({"limite": regras["LIMITE_C"], "fontes": fontes_c, "por_teste_e_hit": teste_c_contagens(teste_c)} if teste_c is not None else
                             {"nao_rodou": "sem_teste_c dito por quem chamou: as linhas novas não passaram pela parte C"}),
                 "saidas_sha256": {n: compute_file_sha256(parcial / n) for n in saidas},
+                "saidas_sha256_dados": {SAIDA_TABELA: sha256_parquet_dados(parcial / SAIDA_TABELA)},
                 "fora_desta_execucao": "a parte B tem escopo fixo no passado (D6); os meses congelados ficam com o teste C já feito (FREs até 2020, D8)"}
     return _fechar(saida, parcial, manifest)
 
