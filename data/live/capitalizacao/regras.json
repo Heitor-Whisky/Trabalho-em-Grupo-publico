@@ -1,0 +1,19 @@
+{
+ "id": "capitalizacao_unica_20261203",
+ "data": "2026-12-05",
+ "decisao": "Regras da capitalização única (data/research/ff3_capitalizacao_unica_20261203/corrigir.py), iguais para todas as companhias, decididas pelo pesquisador de 29/11 a 05/12/2026: escopo de B nos meses que a formação lê (04/12), tesouraria T2 (04/12), outra posição da mesma data quando a escolhida é só aumento (05/12), janela de 30 dias da data ex (05/12), C com limite 1000 (29/11, 7d item 2, opção a); regra b da marca (05/12). Explicação: data/audits/capitalizacao_unica_20261203/LEIA_ME.md.",
+ "ESCOPO_B": ["2011-06", "2011-09", "2011-12", "2012-03"],
+ "TIPOS_B": ["emitido", "integralizado", "subscrito"],
+ "K_AUMENTO": 0.5,
+ "AUMENTO_OUTRA_POSICAO": true,
+ "TESOURARIA": "T2",
+ "EVENTOS": ["DESDOBRAMENTO", "GRUPAMENTO", "BONIFICACAO"],
+ "JANELA_EX_DIAS": 30,
+ "TOL_PROVA": 0.005,
+ "FATOR_SALTO": 2.0,
+ "FATOR_SALTO_nota": "o menor desdobramento usual (1:2); escolha de implementação, não validada",
+ "LIMITE_C": 1000,
+ "LIMITE_BUSCA_C": 100,
+ "REGRA_MARCA": "b",
+ "TOLERANCIA_MARCA": 1e-12
+}

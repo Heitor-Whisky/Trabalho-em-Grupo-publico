@@ -296,6 +296,22 @@ python -m marketdata atualizar mercado bloco8_1 --mercado data/research/simbolos
 - **Herança:** um release contábil novo (`atualizar publicar`) herda os símbolos do release anterior, e não os da v17. Antes, ele voltaria aos da v17 e desfaria o `bloco8_1`.
 - **Conferência:** `data/audits/bloco8_20261126/simbolos/comparar_simbolos.py` compara os intervalos de símbolo com os do release anterior e exige uma causa de uma lista fechada para cada mudança. A conferência da leitura do release novo tem de dar zero omissões conhecidas.
 
+### Capitalização
+
+Depois de `atualizar mercado` e antes da formação viva, a capitalização (valor de mercado por companhia e mês) recebe as correções com documento. O valor de mercado é a soma, classe por classe, de ações vezes preço no fim do mês, e a formação lê só a linha mensal e dela só `me_documental`. Por isso só `me_documental` muda.
+
+```powershell
+python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <parquet> --regras data/live/capitalizacao `
+    --esperado data/live/capitalizacao/esperado/<safra>.json --saida C:/motor_execucoes/capitalizacao_<rotulo> [--mes-cobertura AAAA-MM]
+```
+
+- **O que faz:** as partes A (erros provados com documento), B (recuo com o quadro de capital do FRE nos meses de `ESCOPO_B`) e C (escala de preço que contradiz o capital e o patrimônio), nessa ordem, com as regras iguais para todas as companhias de [data/live/capitalizacao](../../data/live/capitalizacao/LEIA_ME.md). Código: `marketdata/live/capitalizacao.py`.
+- **Para quando:** uma contagem difere da do arquivo `esperado` (como o `EXPECTED` de `corrigir.py`), um insumo tem sha256 diferente do registrado no esperado, o "antes" de uma correção não bate com a tabela, uma linha é decidida duas vezes, ou um salto de preço acima de `FATOR_SALTO` aparece sem conferência em `conferidos.json`.
+- **Trava de cobertura:** a formação junta a capitalização à esquerda, e um mês sem linha nenhuma daria valor de mercado vazio a todas as companhias sem erro. O comando para quando o mês de `--mes-cobertura` (padrão: o último mês mensal da tabela) não tem nenhuma linha mensal, e lista em `cobertura.json`, sem parar, a companhia que tinha linha no mês anterior e não tem no novo. De 25 a 32 companhias por data sem linha é normal. O script que configura a formação viva chama a mesma função (`capitalizacao.cobertura`).
+- **Saídas:** o parquet, `correcoes_capitalizacao_unica.csv`, `c_nao_testadas.csv`, `revisao_b_documento_seguinte.csv`, `log_marca.csv` (o log da marca `capitalizacao_viva_corrigida` na regra b), `logs_marca.json` (os logs que `FlagSources.live_capitalization` lê, na ordem: Bloco 8, auditoria, capitalização única e o novo), `recibo.json`, `cobertura.json` e `manifest.json`, com o sha256 de cada insumo, das regras, do esperado e das saídas. Uma pasta de saída existente só é aceita com saídas iguais.
+- **Reprodução de 03/12/2026:** `--base-capitalizacao data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet` com o esperado `capunica_20261203.json` e os insumos padrão dá o parquet de `data/research/ff3_capitalizacao_unica_20261203` (sha256 `360f93d5…`), o CSV de correções (`62469687…`) e o `log_marca.csv` da `base_capunica_20261204`, byte a byte (`tests/test_live_capitalizacao.py`). Com outra versão do polars, o sha256 do parquet pode mudar: o teste compara então célula a célula.
+- **Ainda não:** `--anterior` só registra a tabela vigente no manifest. A emenda do mês novo, o mês 2026-10, as correções de estrutura e as fontes de C para meses novos dependem de decisões do pesquisador (pendência 0o, etapas 4 e 5).
+
 ### Base viva
 
 ```powershell

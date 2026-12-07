@@ -1,0 +1,17 @@
+{
+ "id": "capitalizacao_unica_20261203",
+ "data": "2026-12-05",
+ "nota": "Casos por companhia, cada um com documento e motivo. salto_conferido: linha de B com valor cujo salto de preço acima de FATOR_SALTO foi conferido um a um (não há evento não aplicado). fator_provado: linha da parte C com documento entregue até a que prova o fator de cotação; nenhum até hoje.",
+ "salto_conferido": [
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2011-06",
+   "documentos": [
+    {"doc": "9378", "tipo": "FRE", "entrega": "2011-06-01", "sha256": "906a23858367c131ea8e56a072e1e987f41b66232fabaa2336de623423b5caa4"},
+    {"doc": "11631", "tipo": "FRE", "nota": "FRE de 09/2011, usado pela capitalização de 09/2011 em diante"}
+   ],
+   "motivo": "ON de 0,41 (05/2011) a 2,98 (06/2011) e 3,10 (07/2011), volta a 0,57 em 08/2011; a PN não salta; o FRE 9378 traz 14.566.031 ON e 28.026.779 PN, as mesmas do FRE 11631 de 09/2011; nenhum evento na lista"
+  }
+ ],
+ "fator_provado": []
+}

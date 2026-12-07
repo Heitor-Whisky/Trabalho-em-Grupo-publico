@@ -18,6 +18,8 @@ O pesquisador decidiu, em 05/12/2026, levar tudo ao pacote `marketdata` em um mo
   - escala de preço que contradiz o capital (parte C).
 
   Destino provável: `marketdata/live`, aplicado a cada safra, com as constantes decididas (ESCOPO, K_AUMENTO, AUMENTO_OUTRA_POSICAO, JANELA_EX_DIAS, FATOR_SALTO, LIMITE_C).
+
+  **Etapas 1 a 3 feitas em 07/12/2026, só reprodução:** `marketdata/live/capitalizacao.py`, as regras em `data/live/capitalizacao/` e `python -m marketdata atualizar capitalizacao`, com a trava de cobertura. Reproduz o parquet, o CSV de correções e o log da marca de 03 e 04/12/2026 byte a byte no contêiner (`tests/test_live_capitalizacao.py`); nenhum valor mudou e nada do fecho de imports foi tocado. Pela ordem da etapa 0, o merge espera o registro da `rodada4_base`, porque qualquer arquivo novo em `marketdata/` faz o preflight da rodada4 parar. Faltam: a ida ao PC (sha256 no P314 e a suíte inteira); as etapas 4 e 5 (emenda do mês novo, 2026-10, correções de estrutura, registro único de A e fontes de C), que dependem das decisões D1 a D8; e levar ao pacote a configuração da formação viva, que hoje é o `configurar.py` de cada rodada e deve chamar `capitalizacao.cobertura`.
 - **EBITDA divulgado** (calibração da 6a, `data/audits/ebitda_divulgado_calibracao_20261129/`). Ainda é pesquisa. Entra no pacote como variável quando a calibração fechar.
 
 Momento sugerido: antes da próxima safra de documentos, porque é quando meses novos passam a precisar dessas regras.

@@ -9,6 +9,7 @@
     python -m marketdata atualizar publicar <rotulo> [--anterior <release>] [--so-montar]
     python -m marketdata atualizar mercado <rotulo> --mercado <pasta> [--anterior <release>] [--so-montar]
     python -m marketdata atualizar base <rotulo> --base <pasta> [--anterior <release>] [--so-montar]
+    python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <parquet> --regras <pasta> --esperado <json> --saida <pasta> [--fre <pasta>] [...]
 
 preparar writes the inputs and configurations of a run under C:/motor_execucoes/vivo_<rotulo>: the v17 configurations with their paths replaced, each replacement counted. --ate takes out the documents filed
 after that date, which gives the state an update starts from: this is how the replay against v17 works. rodar runs the steps of the run in order, one heavy step at a time, with the memory watchdog of
@@ -27,6 +28,9 @@ stays empty with its cause (the researcher's rule of 29/11/2026). Without the fl
 
 --a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
 full run stays the path that needs nothing else. A moved restated cutoff refuses reuse only in the restated steps. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
+
+capitalizacao applies parts A, B and C of the single capitalization (marketdata/live/capitalizacao.py) with the rules of data/live/capitalizacao and stops on a
+count other than the expected one; it reproduces data/research/ff3_capitalizacao_unica_20261203 byte for byte.
 """
 import hashlib
 import json
@@ -702,9 +706,33 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
     return report
 
 
+CAPITALIZATION_FLAGS = {"base_capitalizacao": "--base-capitalizacao", "regras": "--regras", "esperado": "--esperado", "saida": "--saida", "revisao": "--revisao",
+                        "fre": "--fre", "eventos": "--eventos", "extremos": "--extremos", "log_auditoria": "--log-auditoria", "log_anterior": "--log-anterior",
+                        "mes_cobertura": "--mes-cobertura"}
+CAPITALIZATION_REQUIRED = ("base_capitalizacao", "regras", "esperado", "saida")
+
+
+def capitalization(args) -> dict:
+    """atualizar capitalizacao: A, B e C da capitalização única com as regras de --regras e a conferência de --esperado (marketdata/live/capitalizacao.py)."""
+    from marketdata.live import capitalizacao
+
+    missing = [CAPITALIZATION_FLAGS[k] for k in CAPITALIZATION_REQUIRED if getattr(args, k, None) is None]
+    if missing:
+        raise SystemExit(f"capitalizacao pede {', '.join(missing)}")
+    return capitalizacao.executar(args.rotulo, args.base_capitalizacao, args.regras, args.esperado, args.saida, revisao=args.revisao, fre=args.fre,
+                                  eventos=args.eventos, extremos=args.extremos, log_auditoria=args.log_auditoria, logs_anteriores=args.log_anterior,
+                                  anterior=None if args.anterior == "latest" else args.anterior, meses_cobertura=args.mes_cobertura)
+
+
 def run(args) -> None:
     if getattr(args, "regra", None) and args.acao != "publicar":
         raise SystemExit("--regra só vale em publicar")
+    misplaced = [flag for name, flag in CAPITALIZATION_FLAGS.items() if getattr(args, name, None) is not None and args.acao != "capitalizacao"]
+    if misplaced:
+        raise SystemExit(f"{', '.join(misplaced)} só vale em capitalizacao")
+    if args.acao == "capitalizacao":
+        print(json.dumps(capitalization(args), ensure_ascii=False, indent=1, default=str))
+        return
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
