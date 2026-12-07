@@ -1,0 +1,17 @@
+"""B: o FRE envolvido tem capital aprovado depois da referência do ITR concorrente? Separa os acertos dos erros da ordem por referência? Só leitura."""
+import sys
+import polars as pl
+FF3, M = sys.argv[1], sys.argv[2]
+b = pl.read_csv(f"{M}/B_casos.csv", infer_schema_length=0)
+fc = pl.read_parquet(f"{FF3}/camada_dados/dados/fre_capital.parquet").filter(pl.col("Tipo_Capital").is_in(["Capital Integralizado", "Capital Emitido", "Capital Subscrito"])).with_columns(
+    pl.col("Data_Autorizacao_Aprovacao").str.to_date(strict=False).alias("aprov"), pl.col("Tipo_Capital").replace_strict({"Capital Integralizado": 0, "Capital Emitido": 1, "Capital Subscrito": 2}).alias("_p"))
+ap = fc.sort("ID_Documento", "_p", "aprov", descending=[False, False, True]).unique("ID_Documento", keep="first").select(pl.col("ID_Documento").alias("fre"), "aprov", "ano_fre")
+b = b.with_columns(pl.when(pl.col("doc_regra").str.starts_with("FRE")).then(pl.col("doc_regra")).otherwise(pl.col("doc_atual")).str.extract(r"FRE (\d+)").alias("fre"),
+                   pl.when(pl.col("doc_regra").str.starts_with("FRE")).then(pl.col("ref_atual")).otherwise(pl.col("ref_regra")).str.to_date().alias("ref_outro"))
+b = b.join(ap, on="fre", how="left").with_columns((pl.col("aprov") > pl.col("ref_outro")).alias("aprovacao_depois_da_ref_do_outro"),
+                                                 (pl.col("razao_q_normalizada").cast(pl.Float64).log().abs() > 0.0198).alias("material"))
+o = b.select("company_id", "ano_mes", "especie", "doc_atual", "doc_regra", "fre", "ano_fre", "aprov", "ref_outro", "aprovacao_depois_da_ref_do_outro", "material", "veredito_seguinte")
+o.write_csv(f"{M}/B_discriminador_aprovacao.csv")
+with pl.Config(tbl_rows=40, tbl_cols=12, tbl_width_chars=250, fmt_str_lengths=40):
+    print(o)
+    print(o.filter(pl.col("material")).group_by("aprovacao_depois_da_ref_do_outro", "veredito_seguinte").len().sort("aprovacao_depois_da_ref_do_outro", "veredito_seguinte"))

@@ -1,0 +1,16 @@
+"""Sorteio (semente fixa) da amostra do RAD por classe de aprovação, mais os 10 maiores casos da classe em que a regra se aplica. Só leitura."""
+import sys
+import polars as pl
+M = sys.argv[1]
+m = pl.read_csv(f"{M}/A_fre_casos_materiais.csv", infer_schema_length=0)
+top = pl.read_csv(f"{M}/A_fre_top10.csv", infer_schema_length=0)
+n = {"aprovado_ate_a_versao_vigente": 10, "aprovado_depois_de_a": 6, "aprovado_entre_vigente_e_a": 4, "sem_data_de_aprovacao": 4}
+partes = []
+for k, q in n.items():
+    g = m.filter(pl.col("classe_aprovacao") == k).unique("fre_vigente_doc", keep="first").sort("fre_vigente_doc")
+    partes.append(g.sample(n=min(q, g.height), seed=20261207, shuffle=True).with_columns(pl.lit("sorteio").alias("origem")))
+partes.append(top.with_columns(pl.lit("top10").alias("origem")))
+a = pl.concat(partes, how="diagonal_relaxed").select("origem", "classe_aprovacao", "company_id", "ano_mes", "fre_vigente_doc", "fre_vigente", "posterior_ON", "q_posterior_ON", "q_ON", "emit_a_ON")
+a.write_csv(f"{M}/amostra_rad.csv")
+print(a)
+print(" ".join(sorted(set(a["fre_vigente_doc"].to_list()) - {"161481", "161294"})))

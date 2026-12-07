@@ -1,0 +1,103 @@
+"""Lê o quadro 17.1 (capital social) das versões vigentes baixadas do RAD (dados não confiáveis: só regex sobre bytes, nada é executado) e compara com
+a versão posterior guardada nos dados abertos e com a quantidade da linha do motor. Uso: python -I ler_amostra_rad.py <mecanismos> <pasta_rad>..."""
+import hashlib
+import re
+import sys
+import zipfile
+from datetime import datetime
+from pathlib import Path
+import polars as pl
+M = Path(sys.argv[1])
+zips = {}
+for d in sys.argv[2:]:
+    for z in Path(d).glob("*.zip"):
+        zips[z.stem] = z
+def num(b):
+    t = (b or b"0").decode("utf8", "replace").strip().replace(".", "").replace(",", ".")
+    return float(t or 0)
+
+
+PRIOR = {"Capital Integralizado": 0, "Capital Emitido": 1, "Capital Subscrito": 2}
+
+
+def capital_antigo(zf):
+    """Formato antigo do RAD: um .fre que é outro zip com CapitalSocial.xml. CodigoTipoCapital 1-3 = emitido/subscrito/integralizado (quantidades iguais nos
+    pacotes lidos), 4 = autorizado (fica fora). Vale o registro de autorização mais recente."""
+    import io
+    n = next((x for x in zf.namelist() if x.lower().endswith(".fre")), None)
+    if n is None:
+        return None
+    b = zf.read(n)
+    if b[:2] != b"PK":
+        return None
+    zz = zipfile.ZipFile(io.BytesIO(b))
+    if "CapitalSocial.xml" not in zz.namelist():
+        return None
+    c = zz.read("CapitalSocial.xml")
+    lin = []
+    for m in re.finditer(rb"<CapitalSocial>(.*?)</CapitalSocial>", c, re.S):
+        g = lambda t: (re.search(rb"<" + t + rb">(.*?)</" + t + rb">", m.group(1)) or [None, b""])[1]
+        cod = g(b"CodigoTipoCapital").strip()
+        if cod not in (b"1", b"2", b"3"):
+            continue
+        try:
+            dt = datetime.strptime(g(b"DataAutorizacaoCapital").decode()[:10], "%Y-%m-%d").date()
+        except ValueError:
+            dt = None
+        lin.append((-(dt.toordinal() if dt else 0), {b"3": 0, b"1": 1, b"2": 2}[cod], dt, float(g(b"QuantidadeAcoesOrdinarias") or 0), float(g(b"QuantidadeAcoesPreferenciais") or 0)))
+    if not lin:
+        return None
+    lin.sort()
+    _, _, dt, on, pn = lin[0]
+    return {"tipo_capital": "formato_antigo_codigo_1a3", "aprovacao": dt, "ON": on, "PN": pn, "arquivo_xml": n + "/CapitalSocial.xml"}
+
+
+def capital(z):
+    zf = zipfile.ZipFile(z)
+    if any(x.lower().endswith(".fre") for x in zf.namelist()):
+        return capital_antigo(zf)
+    for n in zf.namelist():
+        if "FRE" not in n or not n.lower().endswith(".xml"):
+            continue
+        b = zf.read(n)
+        bloco = re.search(rb"<CapitalSocialValoresMobiliarios>(.*?)</CapitalSocialValoresMobiliarios>", b, re.S)
+        if not bloco:
+            return None
+        lin = []
+        for it in re.finditer(rb"<TipoCapital>(.*?)</TipoCapital>.*?<DataAutorizacao>(.*?)</DataAutorizacao>.*?<QtdAcoesOrdinarias>(.*?)</QtdAcoesOrdinarias>\s*<QtdAcoesPreferenciais>(.*?)</QtdAcoesPreferenciais>",
+                              bloco.group(1), re.S):
+            t = it.group(1).decode("utf8", "replace").strip()
+            if t in PRIOR:
+                try:
+                    dt = datetime.strptime(it.group(2).decode().strip(), "%d/%m/%Y").date()
+                except ValueError:
+                    dt = None
+                lin.append((PRIOR[t], -(dt.toordinal() if dt else 0), t, dt, num(it.group(3)), num(it.group(4))))
+        if not lin:
+            return None
+        lin.sort()
+        _, _, t, dt, on, pn = lin[0]
+        return {"tipo_capital": t, "aprovacao": dt, "ON": on, "PN": pn, "arquivo_xml": n}
+    return None
+
+
+a = pl.read_csv(M / "amostra_rad.csv", infer_schema_length=0)
+out = []
+for r in a.iter_rows(named=True):
+    z = zips.get(r["fre_vigente_doc"])
+    c = capital(z) if z else None
+    q_post = float(r["q_posterior_ON"]) if r["q_posterior_ON"] else None
+    q_mot = float(r["emit_a_ON"]) if r["emit_a_ON"] else None
+    v = None if c is None else c["ON"]
+    def perto(x, y):
+        return x is not None and y is not None and y > 0 and abs(x / y - 1) <= 0.02
+    res = "sem_leitura" if c is None else ("vigente_igual_posterior" if perto(v, q_post) and not perto(v, q_mot) else "vigente_igual_motor" if perto(v, q_mot) and not perto(v, q_post)
+                                         else "igual_a_ambos" if perto(v, q_post) else "diferente_de_ambos")
+    out.append({**r, "zip": None if z is None else z.name, "sha256": None if z is None else hashlib.sha256(z.read_bytes()).hexdigest(),
+                "vigente_tipo_capital": None if c is None else c["tipo_capital"], "vigente_aprovacao": None if c is None else c["aprovacao"],
+                "vigente_ON": v, "vigente_PN": None if c is None else c["PN"], "resultado": res})
+o = pl.DataFrame(out, infer_schema_length=None)
+o.write_csv(M / "amostra_rad_resultado.csv")
+with pl.Config(tbl_rows=50, tbl_cols=14, tbl_width_chars=260, fmt_str_lengths=30):
+    print(o.select("origem", "classe_aprovacao", "company_id", "ano_mes", "fre_vigente_doc", "emit_a_ON", "q_posterior_ON", "vigente_ON", "vigente_aprovacao", "resultado"))
+    print(o.group_by("origem", "classe_aprovacao", "resultado").len().sort("origem", "classe_aprovacao", "resultado"))

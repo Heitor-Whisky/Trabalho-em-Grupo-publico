@@ -1,0 +1,11 @@
+company_id,ano_mes,a,documento_ausente,ancora_ON,razao_ON,razao_PN,me_documental,me_estimado_versao_posterior,veredito_ON,veredito_PN
+BR_CVM_021440,2023-03,2023-03-31,"DFP 132849 ref 2022-12-31: v1 entregue 2023-03-29, motor só tem v2 de 2023-11-30",ITR 121807 (ref 2022-09-30),12.32504974510174,,1101616000.0,13577471999.999998,seguinte_diverge_de_ambos,
+BR_CVM_021440,2023-04,2023-04-30,"DFP 132849 ref 2022-12-31: v1 entregue 2023-03-29, motor só tem v2 de 2023-11-30",ITR 121807 (ref 2022-09-30),12.32504974510174,,1094730900.0,13492612799.999998,seguinte_diverge_de_ambos,
+BR_CVM_025984,2021-09,2021-09-30,"ITR 109637 ref 2021-06-30: v1 entregue 2021-08-10, motor só tem v4 de 2021-11-10",ITR 104503 (ref 2021-03-31),0.4324175566476047,,17242593138.78,7455999995.34,seguinte_confirma_regra,
+BR_CVM_025984,2021-10,2021-10-31,"ITR 109637 ref 2021-06-30: v1 entregue 2021-08-10, motor só tem v4 de 2021-11-10",ITR 104503 (ref 2021-03-31),0.4324175566476047,,15750208467.97,6810666662.410002,seguinte_confirma_regra,
+BR_CVM_025984,2021-08,2021-08-31,"ITR 109637 ref 2021-06-30: v1 entregue 2021-08-10, motor só tem v4 de 2021-11-10",ITR 104503 (ref 2021-03-31),0.4324175566476047,,14985515496.15,6479999995.950001,seguinte_confirma_regra,
+BR_CVM_025461,2021-03,2021-03-31,"DFP 102933 ref 2020-12-31: v1 entregue 2021-03-30, motor só tem v2 de 2021-04-16",ITR 99054 (ref 2020-09-30),986.8632900819424,,7638290.0,7537948000.0,seguinte_confirma_regra,
+BR_CVM_016705,2023-11,2023-11-30,"ITR 139530 ref 2023-06-30: v1 entregue 2023-08-21, motor só tem v5 de 2024-07-09",FRE 124153 (ref 2023-03-14),1.0,582.87,4759708240.0,9503112480.0,posterior_igual_a_atual,seguinte_confirma_regra
+BR_CVM_016705,2023-12,2023-12-31,"ITR 139577 ref 2023-09-30: v1 entregue 2023-12-15, motor só tem v5 de 2024-07-11",FRE 124153 (ref 2023-03-14),1.0,582.87,4759708240.0,9503112480.0,posterior_igual_a_atual,seguinte_confirma_regra
+BR_CVM_016705,2023-10,2023-10-31,"ITR 139530 ref 2023-06-30: v1 entregue 2023-08-21, motor só tem v5 de 2024-07-09",FRE 124153 (ref 2023-03-14),1.0,582.87,4746863100.0,9477466200.0,posterior_igual_a_atual,seguinte_confirma_regra
+BR_CVM_025100,2020-11,2020-11-30,"ITR 99151 ref 2020-09-30: v1 entregue 2020-11-12, motor só tem v2 de 2020-12-10",ITR 94983 (ref 2020-06-30),2.1328627335264767,,1546366975.5,3298188494.4000006,seguinte_confirma_regra,

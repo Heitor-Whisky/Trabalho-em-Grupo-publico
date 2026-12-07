@@ -1,0 +1,244 @@
+{
+ "linhas_mensais": 59971,
+ "B": {
+  "validacao_triagem_reproduzida": [
+   {
+    "motor": false,
+    "reproduzido": false,
+    "len": 2274120
+   },
+   {
+    "motor": true,
+    "reproduzido": true,
+    "len": 6699
+   }
+  ],
+  "validacao_escolha_ON_PN": {
+   "casa": 107682,
+   "difere": 47
+  },
+  "documentos_estado_descarte_muda": {
+   "total": 1380,
+   "deixa_de_ser_descartado": 1344,
+   "passa_a_ser_descartado": 36
+  },
+  "linhas_ancora_muda": {
+   "linhas": 30,
+   "empresas": 11,
+   "direcao": {
+    "regra_usa_referencia_mais_nova": 27,
+    "regra_usa_referencia_igual_ou_mais_antiga": 4
+   },
+   "veredito_seguinte": {
+    "seguinte_confirma_atual": 10,
+    "sem_documento_seguinte": 1,
+    "seguinte_nao_distingue": 7,
+    "seguinte_diverge_de_ambos": 6,
+    "seguinte_confirma_regra": 7
+   }
+  },
+  "linhas_mudanca_material_2pct": {
+   "linhas": 23,
+   "empresas": 11
+  },
+  "erro_provado": {
+   "linhas_no_registro": 1,
+   "antes_casa_com_a_base": 1,
+   "resolvidas_2pct": 1
+  }
+ },
+ "C": {
+  "linhas": {
+   "linhas": 424,
+   "empresas": 63,
+   "veredito_seguinte": {
+    "seguinte_diverge_de_ambos": 6,
+    "sem_alternativa": 136,
+    "seguinte_confirma_regra": 12,
+    "seguinte_confirma_atual": 27,
+    "igual_a_atual": 650
+   }
+  },
+  "erro_provado": {
+   "linhas_no_registro": 4,
+   "antes_casa_com_a_base": 4,
+   "resolvidas_2pct": 0
+  }
+ },
+ "A_fre": {
+  "linhas_versao_vigente_fora_do_motor": {
+   "linhas": 51235,
+   "empresas": 447
+  },
+  "versoes_distintas_fora": 24962,
+  "linhas_em_que_seria_ancora_mais_nova": {
+   "linhas": 45764,
+   "empresas": 447
+  },
+  "versoes_a_baixar_do_RAD": 24908,
+  "versao_posterior": {
+   "linhas": 45764,
+   "empresas": 447,
+   "veredito_ON": {
+    "null": 6499,
+    "posterior_igual_a_atual": 33073,
+    "sem_documento_seguinte": 51,
+    "seguinte_confirma_regra": 2871,
+    "seguinte_diverge_de_ambos": 764,
+    "seguinte_confirma_atual": 2469,
+    "seguinte_nao_distingue": 37
+   },
+   "veredito_PN": {
+    "seguinte_diverge_de_ambos": 240,
+    "null": 32058,
+    "sem_documento_seguinte": 30,
+    "seguinte_confirma_atual": 468,
+    "seguinte_nao_distingue": 3,
+    "posterior_igual_a_atual": 12207,
+    "seguinte_confirma_regra": 758
+   }
+  },
+  "linhas_mudanca_material_2pct": {
+   "linhas": 6592,
+   "empresas": 316
+  },
+  "materiais_por_aprovacao": {
+   "aprovado_ate_a_versao_vigente": 2832,
+   "aprovado_depois_de_a": 3112,
+   "aprovado_entre_vigente_e_a": 167,
+   "sem_data_de_aprovacao": 481
+  },
+  "materiais_aprovacao_x_veredito_ON": [
+   {
+    "classe": "aprovado_ate_a_versao_vigente",
+    "veredito": "seguinte_confirma_atual",
+    "n": 655
+   },
+   {
+    "classe": "aprovado_ate_a_versao_vigente",
+    "veredito": "seguinte_confirma_regra",
+    "n": 1671
+   },
+   {
+    "classe": "aprovado_ate_a_versao_vigente",
+    "veredito": "seguinte_diverge_de_ambos",
+    "n": 288
+   },
+   {
+    "classe": "aprovado_ate_a_versao_vigente",
+    "veredito": "seguinte_nao_distingue",
+    "n": 6
+   },
+   {
+    "classe": "aprovado_ate_a_versao_vigente",
+    "veredito": "sem_documento_seguinte",
+    "n": 37
+   },
+   {
+    "classe": "aprovado_depois_de_a",
+    "veredito": "seguinte_confirma_atual",
+    "n": 1537
+   },
+   {
+    "classe": "aprovado_depois_de_a",
+    "veredito": "seguinte_confirma_regra",
+    "n": 936
+   },
+   {
+    "classe": "aprovado_depois_de_a",
+    "veredito": "seguinte_diverge_de_ambos",
+    "n": 415
+   },
+   {
+    "classe": "aprovado_depois_de_a",
+    "veredito": "seguinte_nao_distingue",
+    "n": 31
+   },
+   {
+    "classe": "aprovado_depois_de_a",
+    "veredito": "sem_documento_seguinte",
+    "n": 7
+   },
+   {
+    "classe": "aprovado_entre_vigente_e_a",
+    "veredito": "seguinte_confirma_atual",
+    "n": 36
+   },
+   {
+    "classe": "aprovado_entre_vigente_e_a",
+    "veredito": "seguinte_confirma_regra",
+    "n": 95
+   },
+   {
+    "classe": "aprovado_entre_vigente_e_a",
+    "veredito": "seguinte_diverge_de_ambos",
+    "n": 18
+   },
+   {
+    "classe": "aprovado_entre_vigente_e_a",
+    "veredito": "sem_documento_seguinte",
+    "n": 7
+   },
+   {
+    "classe": "sem_data_de_aprovacao",
+    "veredito": "seguinte_confirma_atual",
+    "n": 241
+   },
+   {
+    "classe": "sem_data_de_aprovacao",
+    "veredito": "seguinte_confirma_regra",
+    "n": 169
+   },
+   {
+    "classe": "sem_data_de_aprovacao",
+    "veredito": "seguinte_diverge_de_ambos",
+    "n": 43
+   }
+  ],
+  "erro_provado": {
+   "linhas_no_registro": 257,
+   "antes_casa_com_a_base": 252,
+   "resolvidas_2pct": 116,
+   "resolvidas_por_classe": {
+    "aprovado_depois_de_a": 18,
+    "aprovado_ate_a_versao_vigente": 86,
+    "aprovado_entre_vigente_e_a": 4,
+    "sem_data_de_aprovacao": 5,
+    "null": 3
+   }
+  }
+ },
+ "A_itr": {
+  "linhas_versao_1_fora_do_motor_seria_ancora": {
+   "linhas": 161,
+   "empresas": 66
+  },
+  "versao_posterior": {
+   "linhas": 161,
+   "empresas": 66,
+   "veredito_ON": {
+    "null": 2,
+    "seguinte_diverge_de_ambos": 6,
+    "seguinte_confirma_atual": 9,
+    "seguinte_confirma_regra": 26,
+    "posterior_igual_a_atual": 118
+   },
+   "veredito_PN": {
+    "posterior_igual_a_atual": 60,
+    "null": 85,
+    "seguinte_diverge_de_ambos": 2,
+    "seguinte_confirma_atual": 7,
+    "seguinte_confirma_regra": 7
+   }
+  },
+  "linhas_mudanca_material_2pct": {
+   "linhas": 45,
+   "empresas": 21
+  },
+  "erro_provado": {
+   "linhas_no_registro": 6,
+   "antes_casa_com_a_base": 6,
+   "resolvidas_2pct": 3
+  }
+ }
+}

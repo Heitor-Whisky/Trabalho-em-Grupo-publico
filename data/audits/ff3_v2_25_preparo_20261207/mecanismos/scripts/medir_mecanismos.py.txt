@@ -1,0 +1,405 @@
+"""Medição, só de leitura, de dois mecanismos de leitura da contemporânea da FF3 2.24 (preparo da 2.25).
+
+(A) versão vigente na data que não está nos dados abertos (FRE: só a última versão de cada ano fica; ITR/DFP: só a última versão de cada referência);
+(B) triagem de coerência ordenada pela data de ENTREGA: um documento entregue depois, de referência mais antiga, vira o vizinho "seguinte" do documento mais novo
+    e o descarta.
+
+Uso: python -I medir_mecanismos.py <pasta ff3_v2_24> <erro_provado.csv> <saida>
+"""
+import json
+import math
+import sys
+from datetime import date
+from pathlib import Path
+
+import polars as pl
+
+FF3, EP, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+OUT.mkdir(parents=True, exist_ok=True)
+D = FF3 / "variantes" / "contemporanea" / "dados"
+FIM = date(2100, 1, 1)
+LIM_REF_APOS = 200
+TOL = math.log(1.02)
+PRE = {"interna_classe_pn_duplicada", "interna_composicao_total_zero", "posterior_reapresentacao_do_documento", "documental_contemporanea", "documental_posterior"}
+ORDEM_PUB = ("company_id", "especie", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao")             # e02 ORDEM_DOCS (linha 35)
+ORDEM_REF = ("company_id", "especie", "data_ref_efetiva", "data_pub", "tipo_doc", "doc_id", "versao")     # regra proposta B
+
+cap = pl.read_parquet(D / "capitalizacao_documental.parquet").filter(pl.col("finalidade") == "mensal")
+tmp = pl.read_parquet(D / "acoes_docs_emitidas_temporal.parquet").with_columns(pl.col("estado_ate").fill_null(FIM))
+fin = pl.read_parquet(D / "acoes_docs_emitidas.parquet")
+idx = pl.read_parquet(D / "fre_indice_versoes.parquet")
+itr_in = pl.read_parquet(D / "cadeia_entradas_itr.parquet")
+comp = pl.read_parquet(D / "eventos_composicao.parquet").with_columns(
+    pl.when(pl.col("classe") == "ON").then(pl.lit("ON")).otherwise(pl.lit("PN")).alias("especie"))
+ev = comp.group_by("company_id", "especie", "data_ex").agg(pl.col("razao_composta").sort().mean().alias("razao")).sort("data_ex")   # e02 eventos_especie
+ep = pl.read_csv(EP, infer_schema_length=0).with_columns(pl.col("antes").cast(pl.Float64), pl.col("depois").cast(pl.Float64))
+
+cum = ev.with_columns(pl.col("razao").log().cum_sum().over("company_id", "especie").alias("_cum")).select("company_id", "especie", pl.col("data_ex").alias("data_ref_efetiva"), "_cum").sort("data_ref_efetiva")
+tot = cum.group_by("company_id", "especie").agg(pl.col("_cum").max().alias("_tot"))
+
+
+def normalizar(df):
+    """q_normalizada como na triagem do e02: quantidade levada à base final de eventos da espécie (as razões entre documentos não dependem da base)."""
+    o = df.with_row_index("_r").sort("data_ref_efetiva").join_asof(cum, on="data_ref_efetiva", by=["company_id", "especie"], strategy="backward").join(tot, on=["company_id", "especie"], how="left")
+    return o.with_columns((pl.col("emitidas") * (pl.col("_tot").fill_null(0.0) - pl.col("_cum").fill_null(0.0)).exp()).alias("qn")).sort("_r").drop("_r", "_cum", "_tot")
+
+
+def triagem(e, ordem):
+    """Mesma regra da triagem do e02 (linhas 397-427), com a ordem dos vizinhos como parâmetro."""
+    L5, L50, L2 = math.log(5), math.log(50), math.log(2)
+    res = []
+    for (cid, esp), g in e.sort(*ordem).group_by(["company_id", "especie"], maintain_order=True):
+        q = g["qn"].to_list()
+        n = len(q)
+        for i in range(n):
+            rp = math.log(q[i] / q[i - 1]) if i > 0 and q[i - 1] > 0 else None
+            rn = math.log(q[i] / q[i + 1]) if i < n - 1 and q[i + 1] > 0 else None
+            flag = False
+            if rp is not None and rn is not None:
+                viz = abs(math.log(q[i - 1] / q[i + 1])) if q[i - 1] > 0 and q[i + 1] > 0 else 99
+                flag = abs(rp) > L5 and abs(rn) > L5 and viz <= L2
+            elif rp is not None:
+                flag = abs(rp) > L50
+            elif rn is not None:
+                flag = abs(rn) > L50
+            res.append((cid, esp, g["tipo_doc"][i], g["doc_id"][i], g["versao"][i], flag))
+    return pl.DataFrame(res, schema=["company_id", "especie", "tipo_doc", "doc_id", "versao", "desc"], orient="row")
+
+
+def escolher(docs, a, d):
+    """e04 escolher (linhas 55-81) sem preferir_doc: menor |ref - d|, ref <= d, entrega mais recente, ITR/DFP antes de FRE, maior versão, doc_id."""
+    best = None
+    for x in docs:
+        if x["desc"] or x["data_pub"] > a:
+            continue
+        dist = (x["data_ref_efetiva"] - d).days
+        if dist > LIM_REF_APOS:
+            continue
+        key = (abs(dist), dist > 0, -x["data_pub"].toordinal(), 0 if x["tipo_doc"] in ("ITR", "DFP") else 1, -(x["versao"] or 0), str(x["doc_id"]))
+        if best is None or key < best[0]:
+            best = (key, x)
+    return best[1] if best else None
+
+
+# ---------------------------------------------------------------- linhas mensais: âncora atual por espécie
+linhas = cap.select("company_id", "ano_mes", "a", "d", "me_documental", "me_ON", "me_PN", "q_ON", "q_PN_total",
+                    "doc_ON", "tipo_doc_ON", "ref_efetiva_ON", "pub_ON", "versao_ON", "doc_PN", "tipo_doc_PN", "ref_efetiva_PN", "pub_PN", "versao_PN")
+cortes = sorted(linhas["a"].unique().to_list())
+
+# ================================================================= (B) ordem da triagem
+estados = []
+for a in cortes:
+    cias = linhas.filter(pl.col("a") == a)["company_id"].unique().implode()
+    st = tmp.filter(pl.col("company_id").is_in(cias), pl.col("estado_desde") <= a, pl.col("estado_ate") > a, pl.col("data_pub") <= a)
+    st = st.with_columns(pl.lit(a).alias("a"))
+    estados.append(st)
+est = pl.concat(estados)
+est = normalizar(est)
+tri_in = est.filter(pl.col("emitidas") > 0, ~pl.col("evidencia_exclusao").is_in(list(PRE)))
+saidas = []
+for a in cortes:
+    g = tri_in.filter(pl.col("a") == a)
+    if g.height == 0:
+        continue
+    t1 = triagem(g, ORDEM_PUB).rename({"desc": "desc_pub"})
+    t2 = triagem(g, ORDEM_REF).rename({"desc": "desc_ref"})
+    saidas.append(t1.join(t2, on=["company_id", "especie", "tipo_doc", "doc_id", "versao"]).with_columns(pl.lit(a).alias("a")))
+tri = pl.concat(saidas)
+k5 = ["a", "company_id", "especie", "tipo_doc", "doc_id", "versao"]
+est = est.join(tri, on=k5, how="left").with_columns(
+    pl.when(pl.col("evidencia_exclusao").is_in(list(PRE))).then(True).otherwise(pl.col("desc_pub")).fill_null(False).alias("desc_pub"),
+    pl.when(pl.col("evidencia_exclusao").is_in(list(PRE))).then(True).otherwise(pl.col("desc_ref")).fill_null(False).alias("desc_ref"))
+# validação: a reprodução da triagem atual tem de casar com o estado gravado pelo motor
+val_b = est.group_by(pl.col("descartado_por_inconsistencia").alias("motor"), pl.col("desc_pub").alias("reproduzido")).len().sort("motor", "reproduzido")
+
+# escolha da âncora em cada linha, com a triagem atual e com a triagem por referência
+docs_por = {}
+for r in est.select("a", "company_id", "especie", "tipo_doc", "doc_id", "versao", "data_pub", "data_ref_efetiva", "qn", "emitidas", "desc_pub", "desc_ref").iter_rows(named=True):
+    docs_por.setdefault((r["a"], r["company_id"], r["especie"]), []).append(r)
+
+# documento seguinte (entregue depois de a), no estado final do motor, para conferir a regra
+fin_n = normalizar(fin.filter(pl.col("emitidas") > 0, ~pl.col("descartado_por_inconsistencia")).select(
+    "company_id", "especie", "tipo_doc", "doc_id", "versao", "data_pub", "data_ref", "data_ref_efetiva", "emitidas"))
+seg_por = {}
+for r in fin_n.sort("data_pub", "data_ref_efetiva").iter_rows(named=True):
+    seg_por.setdefault((r["company_id"], r["especie"]), []).append(r)
+
+
+def seguinte(cid, esp, a, ref_min=None):
+    for r in seg_por.get((cid, esp), []):
+        if r["data_pub"] > a and (ref_min is None or r["data_ref_efetiva"] >= ref_min):
+            return r
+    return None
+
+
+def veredito(q_novo, q_velho, s):
+    if s is None:
+        return "sem_documento_seguinte"
+    if not q_novo or not q_velho or not s["qn"]:
+        return "quantidade_zero_em_um_dos_lados"
+    dn, dv = abs(math.log(s["qn"] / q_novo)), abs(math.log(s["qn"] / q_velho))
+    if dn <= TOL and dv > TOL:
+        return "seguinte_confirma_regra"
+    if dv <= TOL and dn > TOL:
+        return "seguinte_confirma_atual"
+    if dn <= TOL and dv <= TOL:
+        return "seguinte_nao_distingue"
+    return "seguinte_diverge_de_ambos"
+
+
+rows_b = []
+val_esc = {"casa": 0, "difere": 0}
+for r in linhas.iter_rows(named=True):
+    mudou = {}
+    for esp in ("ON", "PN"):
+        docs = docs_por.get((r["a"], r["company_id"], esp), [])
+        if not docs:
+            continue
+        p0 = escolher([{**x, "desc": x["desc_pub"]} for x in docs], r["a"], r["d"])
+        p1 = escolher([{**x, "desc": x["desc_ref"]} for x in docs], r["a"], r["d"])
+        doc_cap = r[f"doc_{esp}"]
+        if p0 is not None and doc_cap is not None:
+            val_esc["casa" if str(p0["doc_id"]) == str(doc_cap) else "difere"] += 1
+        if p0 is None or p1 is None or (p0["doc_id"], p0["versao"], p0["tipo_doc"]) == (p1["doc_id"], p1["versao"], p1["tipo_doc"]):
+            continue
+        if doc_cap is None or str(p0["doc_id"]) != str(doc_cap):
+            continue                                     # a linha não usa a âncora reproduzida (sucessão, curado, âncora sintética): fica de fora da medida
+        mudou[esp] = (p0, p1)
+    if not mudou:
+        continue
+    me0 = r["me_documental"]
+    me1 = me0
+    for esp, (p0, p1) in mudou.items():
+        me_e = r[f"me_{esp}"]
+        if me_e is not None and me1 is not None and p0["qn"] > 0:
+            me1 = me1 + me_e * (p1["qn"] / p0["qn"] - 1.0)
+    for esp, (p0, p1) in mudou.items():
+        s = seguinte(r["company_id"], esp, r["a"])
+        rows_b.append({"company_id": r["company_id"], "ano_mes": r["ano_mes"], "a": r["a"], "especie": esp,
+                       "doc_atual": f"{p0['tipo_doc']} {p0['doc_id']} v{p0['versao']}", "ref_atual": p0["data_ref_efetiva"], "pub_atual": p0["data_pub"], "q_atual": p0["emitidas"],
+                       "doc_regra": f"{p1['tipo_doc']} {p1['doc_id']} v{p1['versao']}", "ref_regra": p1["data_ref_efetiva"], "pub_regra": p1["data_pub"], "q_regra": p1["emitidas"],
+                       "razao_q_normalizada": p1["qn"] / p0["qn"], "direcao": "regra_usa_referencia_mais_nova" if p1["data_ref_efetiva"] > p0["data_ref_efetiva"] else "regra_usa_referencia_igual_ou_mais_antiga",
+                       "me_documental": me0, "me_estimado_regra": me1,
+                       "doc_seguinte": None if s is None else f"{s['tipo_doc']} {s['doc_id']} v{s['versao']} (ref {s['data_ref_efetiva']}, entregue {s['data_pub']})",
+                       "q_seguinte": None if s is None else s["emitidas"], "veredito_seguinte": veredito(p1["qn"], p0["qn"], s)})
+casos_b = pl.DataFrame(rows_b, infer_schema_length=None) if rows_b else pl.DataFrame()
+
+idx_ano = {r["doc_id"]: r["ano_fre"] for r in idx.iter_rows(named=True)}
+idx_s0 = idx.sort("company_id", "dt_receb", "versao").with_columns(pl.col("ano_fre").cum_max().over("company_id").alias("_ano_max"))
+antigo = {r["doc_id"]: (r["ano_fre"], r["_ano_max"]) for r in idx_s0.filter(pl.col("ano_fre") < pl.col("_ano_max")).iter_rows(named=True)}
+rows_c = []
+for r in linhas.iter_rows(named=True):
+    mud = {}
+    for esp in ("ON", "PN"):
+        docs = docs_por.get((r["a"], r["company_id"], esp), [])
+        if not docs or r[f"doc_{esp}"] is None:
+            continue
+        p0 = escolher([{**x, "desc": x["desc_pub"]} for x in docs], r["a"], r["d"])
+        if p0 is None or str(p0["doc_id"]) != str(r[f"doc_{esp}"]) or p0["tipo_doc"] != "FRE" or str(p0["doc_id"]) not in antigo:
+            continue
+        p1 = escolher([{**x, "desc": x["desc_pub"] or (x["tipo_doc"] == "FRE" and str(x["doc_id"]) in antigo)} for x in docs], r["a"], r["d"])
+        mud[esp] = (p0, p1)
+    if not mud:
+        continue
+    me1 = r["me_documental"]
+    for esp, (p0, p1) in mud.items():
+        if p1 is not None and r[f"me_{esp}"] is not None and me1 is not None and p0["qn"]:
+            me1 = me1 + r[f"me_{esp}"] * (p1["qn"] / p0["qn"] - 1.0)
+    for esp, (p0, p1) in mud.items():
+        s_ = seguinte(r["company_id"], esp, r["a"])
+        rz = None if p1 is None else (p1["qn"] / p0["qn"] if p0["qn"] else (1.0 if not p1["qn"] else float("inf")))
+        rows_c.append({"company_id": r["company_id"], "ano_mes": r["ano_mes"], "a": r["a"], "especie": esp,
+                       "doc_atual": f"FRE {p0['doc_id']} v{p0['versao']} (ano {antigo[str(p0['doc_id'])][0]}, entregue {p0['data_pub']}; já havia FRE do ano {antigo[str(p0['doc_id'])][1]})",
+                       "q_atual": p0["emitidas"], "doc_regra": None if p1 is None else f"{p1['tipo_doc']} {p1['doc_id']} v{p1['versao']} (ref {p1['data_ref_efetiva']})",
+                       "q_regra": None if p1 is None else p1["emitidas"], "razao_q_normalizada": rz, "me_documental": r["me_documental"], "me_estimado_regra": me1,
+                       "doc_seguinte": None if s_ is None else f"{s_['tipo_doc']} {s_['doc_id']} v{s_['versao']} (ref {s_['data_ref_efetiva']}, entregue {s_['data_pub']})",
+                       "veredito_seguinte": "sem_alternativa" if p1 is None else ("igual_a_atual" if abs(math.log(rz)) <= TOL else veredito(p1["qn"], p0["qn"], s_))})
+casos_c = pl.DataFrame(rows_c, infer_schema_length=None) if rows_c else pl.DataFrame()
+
+# documentos cujo descarte muda com a ordem (independe de mudar a âncora)
+mud_desc = est.filter(pl.col("desc_pub") != pl.col("desc_ref"), ~pl.col("evidencia_exclusao").is_in(list(PRE))).select(
+    "a", "company_id", "especie", "tipo_doc", "doc_id", "versao", "data_pub", "data_ref_efetiva", "emitidas", "desc_pub", "desc_ref")
+
+# ================================================================= (A) versão vigente fora dos dados abertos
+docs_motor = set(tmp.select(pl.col("doc_id").cast(pl.String)).unique()["doc_id"].to_list())
+# FRE: versão vigente na data a = a de maior dt_receb (e maior versão) entre as versões entregues até a, de qualquer ano
+idx_s = idx.sort("company_id", "dt_receb", "versao").with_columns(pl.col("ano_fre").cum_max().over("company_id").alias("_ano_max"))
+ano_antigo = {r["doc_id"]: (r["ano_fre"], r["_ano_max"]) for r in idx_s.filter(pl.col("ano_fre") < pl.col("_ano_max")).iter_rows(named=True)}   # FRE de ano antigo reentregue
+idx_s = idx_s.filter(pl.col("ano_fre") == pl.col("_ano_max")).drop("_ano_max")
+fre_vig = linhas.select("company_id", "ano_mes", "a").sort("a").join_asof(
+    idx_s.select("company_id", pl.col("dt_receb").alias("a"), pl.col("dt_receb"), pl.col("doc_id").alias("fre_vig_doc"), pl.col("versao").alias("fre_vig_versao"), "ano_fre", "versao_maxima_fre").sort("a"),
+    on="a", by="company_id", strategy="backward")
+fre_vig = fre_vig.with_columns(pl.col("fre_vig_doc").is_in(list(docs_motor)).alias("vig_no_motor"))
+lin_a = linhas.join(fre_vig.drop("a"), on=["company_id", "ano_mes"], how="left").with_columns(
+    pl.max_horizontal("ref_efetiva_ON", "ref_efetiva_PN").alias("ref_ancora"))
+a_fre = lin_a.filter(pl.col("fre_vig_doc").is_not_null(), ~pl.col("vig_no_motor"))
+a_fre_rel = a_fre.filter((pl.col("ref_ancora").is_null()) | (pl.col("dt_receb") > pl.col("ref_ancora")))
+# versão posterior guardada do mesmo ano do FRE (a que os dados abertos mantêm), entregue depois de a
+fre_fin = normalizar(fin.filter(pl.col("tipo_doc") == "FRE", pl.col("emitidas") > 0).select("company_id", "especie", "doc_id", "versao", "ano_fre", "data_pub", "data_ref_efetiva", "emitidas",
+                                                                                            "descartado_por_inconsistencia"))
+fre_fin = fre_fin.with_columns(pl.col("doc_id").cast(pl.String))
+q_anc = {}
+for r in est.select("a", "company_id", "especie", "tipo_doc", "doc_id", "versao", "qn", "emitidas").iter_rows(named=True):
+    q_anc[(r["a"], r["company_id"], r["especie"], str(r["doc_id"]), r["versao"])] = (r["qn"], r["emitidas"])
+fre_por = {}
+for r in fre_fin.sort("data_pub").iter_rows(named=True):
+    fre_por.setdefault((r["company_id"], r["especie"], r["ano_fre"]), []).append(r)
+
+# quantidade da linha em a (emitidas reconstruídas = circulantes + tesouraria), levada à base final de eventos, para comparar com a versão posterior
+def fator_em(df, data_col, esp):
+    o = df.select("company_id", "ano_mes", pl.col(data_col).alias("data_ref_efetiva")).with_columns(pl.lit(esp).alias("especie")).sort("data_ref_efetiva").join_asof(
+        cum, on="data_ref_efetiva", by=["company_id", "especie"], strategy="backward").join(tot, on=["company_id", "especie"], how="left")
+    return o.select("company_id", "ano_mes", (pl.col("_tot").fill_null(0.0) - pl.col("_cum").fill_null(0.0)).exp().alias(f"fator_{esp}"))
+
+
+a_fre_rel = a_fre_rel.join(fator_em(a_fre_rel, "d", "ON"), on=["company_id", "ano_mes"], how="left").join(fator_em(a_fre_rel, "d", "PN"), on=["company_id", "ano_mes"], how="left")
+q_row = cap.select("company_id", "ano_mes", (pl.col("q_ON") + pl.col("tes_ON").fill_null(0.0)).alias("emit_a_ON"), (pl.col("q_PN_total") + pl.col("tes_PN").fill_null(0.0)).alias("emit_a_PN"))
+a_fre_rel = a_fre_rel.join(q_row, on=["company_id", "ano_mes"], how="left")
+# data de aprovação do capital que a versão posterior traz (FRE 17.1, capital integralizado; na falta, emitido/subscrito)
+fc = pl.read_parquet(FF3 / "camada_dados" / "dados" / "fre_capital.parquet").with_columns(
+    pl.col("Data_Autorizacao_Aprovacao").str.to_date(strict=False).alias("aprov"),
+    pl.col("Tipo_Capital").replace_strict({"Capital Integralizado": 0, "Capital Emitido": 1, "Capital Subscrito": 2, "Capital Autorizado": 9}, default=9).alias("_p"))
+aprov_por = {r["ID_Documento"]: r["aprov"] for r in fc.filter(pl.col("_p") < 9).sort("ID_Documento", "_p").unique("ID_Documento", keep="first").iter_rows(named=True)}
+
+
+def classe_aprov(aprov, dt_vig, a):
+    if aprov is None:
+        return "sem_data_de_aprovacao"
+    if aprov <= dt_vig:
+        return "aprovado_ate_a_versao_vigente"          # a versão vigente, entregue depois da aprovação, provavelmente já trazia o capital novo: o motor fica defasado
+    if aprov <= a:
+        return "aprovado_entre_vigente_e_a"             # aprovação depois da versão vigente: ela trazia o capital antigo
+    return "aprovado_depois_de_a"                        # a versão posterior traz capital que ainda não existia em a (antecipação)
+
+
+rows_a = []
+for r in a_fre_rel.iter_rows(named=True):
+    me0 = r["me_documental"]
+    me1, info = me0, {}
+    for esp in ("ON", "PN"):
+        later = [x for x in fre_por.get((r["company_id"], esp, r["ano_fre"]), []) if x["data_pub"] > r["a"]]
+        qa = (r[f"emit_a_{esp}"] * r[f"fator_{esp}"],) if r[f"emit_a_{esp}"] and r[f"fator_{esp}"] else None
+        if not later or qa is None:
+            info[esp] = (None, None, None, None)
+            continue
+        x = later[0]
+        rz = x["qn"] / qa[0] if qa[0] else None
+        if rz is not None and r[f"me_{esp}"] is not None and me1 is not None:
+            me1 = me1 + r[f"me_{esp}"] * (rz - 1.0)
+        s = seguinte(r["company_id"], esp, r["a"])
+        s = s if s is None or str(s["doc_id"]) != str(x["doc_id"]) else next((y for y in seg_por.get((r["company_id"], esp), []) if y["data_pub"] > x["data_pub"]), None)
+        info[esp] = (x, rz, s, veredito(x["qn"], qa[0], s) if rz is not None and abs(math.log(rz)) > TOL else "posterior_igual_a_atual")
+    xo = info["ON"]
+    xl = xo[0] if xo[0] is not None else info["PN"][0]
+    rows_a.append({"classe_aprovacao": None if xl is None else classe_aprov(aprov_por.get(str(xl["doc_id"])), r["dt_receb"], r["a"]),
+                   "aprovacao_capital_posterior": None if xl is None else aprov_por.get(str(xl["doc_id"])),"company_id": r["company_id"], "ano_mes": r["ano_mes"], "a": r["a"],
+                   "fre_vigente": f"FRE {r['fre_vig_doc']} v{r['fre_vig_versao']} (ano {r['ano_fre']}, entregue {r['dt_receb']})", "fre_vigente_doc": r["fre_vig_doc"],
+                   "ancora_ON": f"{r['tipo_doc_ON']} {r['doc_ON']} v{r['versao_ON']} (ref {r['ref_efetiva_ON']})" if r["doc_ON"] else None, "q_ON": r["q_ON"], "emit_a_ON": r["emit_a_ON"],
+                   "posterior_ON": None if xo[0] is None else f"FRE {xo[0]['doc_id']} v{xo[0]['versao']} (entregue {xo[0]['data_pub']})",
+                   "q_posterior_ON": None if xo[0] is None else xo[0]["emitidas"], "razao_ON": xo[1],
+                   "razao_PN": info["PN"][1], "me_documental": me0, "me_estimado_versao_posterior": me1,
+                   "veredito_ON": xo[3], "veredito_PN": info["PN"][3],
+                   "doc_seguinte_ON": None if xo[2] is None else f"{xo[2]['tipo_doc']} {xo[2]['doc_id']} v{xo[2]['versao']} (entregue {xo[2]['data_pub']})"})
+casos_a_fre = pl.DataFrame(rows_a, infer_schema_length=None)
+
+# ITR/DFP: versão 1 entregue em pub_primeira <= a, mas o motor só tem a versão posterior (data_pub > a)
+itr_v = itr_in.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]), pl.col("pub_primeira").is_not_null(), pl.col("pub_primeira") < pl.col("data_pub")).select(
+    "company_id", "tipo_doc", "doc_id", "versao", "data_ref", "data_pub", "pub_primeira").unique()
+a_itr = linhas.join(itr_v, on="company_id", how="inner").filter(pl.col("pub_primeira") <= pl.col("a"), pl.col("data_pub") > pl.col("a"),
+                                                                 (pl.col("data_ref") - pl.col("d")).dt.total_days() <= LIM_REF_APOS).with_columns(
+    pl.max_horizontal("ref_efetiva_ON", "ref_efetiva_PN").alias("ref_ancora"))
+a_itr_rel = a_itr.filter(pl.col("ref_ancora").is_null() | (pl.col("data_ref") > pl.col("ref_ancora")))
+itr_fin = normalizar(fin.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]), pl.col("emitidas") > 0).select("company_id", "especie", "tipo_doc", "doc_id", "versao", "data_pub", "data_ref_efetiva", "emitidas", "descartado_por_inconsistencia"))
+itr_q = {(r["company_id"], r["especie"], str(r["doc_id"]), r["versao"]): r for r in itr_fin.iter_rows(named=True)}
+rows_ai = []
+for r in a_itr_rel.sort("company_id", "ano_mes", "data_ref", descending=[False, False, True]).unique(["company_id", "ano_mes"], keep="first", maintain_order=True).iter_rows(named=True):
+    me1, vd = r["me_documental"], {}
+    for esp in ("ON", "PN"):
+        x = itr_q.get((r["company_id"], esp, str(r["doc_id"]), r["versao"]))
+        qa = q_anc.get((r["a"], r["company_id"], esp, str(r[f"doc_{esp}"]), r[f"versao_{esp}"])) if r[f"doc_{esp}"] is not None else None
+        if x is None or qa is None or not qa[0]:
+            vd[esp] = (None, None)
+            continue
+        rz = x["qn"] / qa[0]
+        if r[f"me_{esp}"] is not None and me1 is not None:
+            me1 = me1 + r[f"me_{esp}"] * (rz - 1.0)
+        s = seguinte(r["company_id"], esp, r["a"])
+        vd[esp] = (rz, veredito(x["qn"], qa[0], s) if abs(math.log(rz)) > TOL else "posterior_igual_a_atual")
+    rows_ai.append({"company_id": r["company_id"], "ano_mes": r["ano_mes"], "a": r["a"],
+                    "documento_ausente": f"{r['tipo_doc']} {r['doc_id']} ref {r['data_ref']}: v1 entregue {r['pub_primeira']}, motor só tem v{r['versao']} de {r['data_pub']}",
+                    "ancora_ON": f"{r['tipo_doc_ON']} {r['doc_ON']} (ref {r['ref_efetiva_ON']})" if r["doc_ON"] else None,
+                    "razao_ON": vd["ON"][0], "razao_PN": vd["PN"][0], "me_documental": r["me_documental"], "me_estimado_versao_posterior": me1,
+                    "veredito_ON": vd["ON"][1], "veredito_PN": vd["PN"][1]})
+casos_a_itr = pl.DataFrame(rows_ai, infer_schema_length=None)
+
+# ================================================================= cruzamento com o erro_provado
+def cruzar(casos, col_me, nome):
+    if casos.height == 0:
+        return pl.DataFrame(), {"linhas_no_registro": 0, "resolvidas_2pct": 0}
+    c = casos.group_by("company_id", "ano_mes").agg(pl.col(col_me).first()).join(ep.select("company_id", "ano_mes", "antes", "depois", "camada"), on=["company_id", "ano_mes"], how="inner")
+    c = c.join(cap.select("company_id", "ano_mes", pl.col("me_documental").alias("_me_base")), on=["company_id", "ano_mes"], how="left")
+    c = c.with_columns((((pl.col(col_me) / pl.col("depois")).log().abs() <= TOL) & ((pl.col("_me_base") / pl.col("antes")).log().abs() <= TOL)).fill_null(False).alias("resolve"),
+                       ((pl.col("_me_base") / pl.col("antes")).log().abs() <= TOL).fill_null(False).alias("antes_casa_com_a_base")).with_columns(pl.lit(nome).alias("regra"))
+    if "classe_aprovacao" in casos.columns:
+        c = c.join(casos.select("company_id", "ano_mes", "classe_aprovacao").unique(["company_id", "ano_mes"]), on=["company_id", "ano_mes"], how="left")
+    o = {"linhas_no_registro": c.height, "antes_casa_com_a_base": int(c["antes_casa_com_a_base"].sum()), "resolvidas_2pct": int(c["resolve"].sum())}
+    if "classe_aprovacao" in c.columns:
+        o["resolvidas_por_classe"] = dict(c.filter(pl.col("resolve"))["classe_aprovacao"].value_counts().iter_rows())
+    return c, o
+
+
+def top10(casos, col_me):
+    if casos.height == 0:
+        return casos
+    return casos.with_columns((pl.col(col_me) - pl.col("me_documental")).abs().alias("_dme")).sort("_dme", descending=True, nulls_last=True).unique(
+        ["company_id", "ano_mes"], keep="first", maintain_order=True).head(10).drop("_dme")
+
+
+ep_b, r_b = cruzar(casos_b, "me_estimado_regra", "B_triagem_por_referencia")
+ep_c, r_c = cruzar(casos_c, "me_estimado_regra", "C_fre_de_ano_antigo_nao_conta")
+ep_af, r_af = cruzar(casos_a_fre, "me_estimado_versao_posterior", "A_fre_versao_posterior")
+ep_ai, r_ai = cruzar(casos_a_itr, "me_estimado_versao_posterior", "A_itr_versao_posterior")
+
+for nome, df in {"B_casos.csv": casos_b, "B_top10.csv": top10(casos_b, "me_estimado_regra"), "B_descartes_que_mudam.csv": mud_desc,
+                 "A_fre_casos_materiais.csv": casos_a_fre.filter((pl.col("razao_ON").fill_null(1.0).log().abs() > TOL) | (pl.col("razao_PN").fill_null(1.0).log().abs() > TOL)),
+                 "A_fre_top10.csv": top10(casos_a_fre.filter(pl.col("classe_aprovacao") == "aprovado_ate_a_versao_vigente"), "me_estimado_versao_posterior"),
+                 "C_casos.csv": casos_c, "C_top10.csv": top10(casos_c, "me_estimado_regra"),
+                 "A_itr_casos.csv": casos_a_itr, "A_itr_top10.csv": top10(casos_a_itr, "me_estimado_versao_posterior"),
+                 "erro_provado_x_mecanismos.csv": pl.concat([x for x in (ep_b, ep_c, ep_af, ep_ai) if x.height], how="diagonal_relaxed")}.items():
+    if df.height:
+        df.write_csv(OUT / nome)
+
+
+def contagem(df, col=None):
+    if df.height == 0:
+        return {"linhas": 0, "empresas": 0}
+    o = {"linhas": df.select("company_id", "ano_mes").unique().height, "empresas": df["company_id"].n_unique()}
+    if col:
+        for c in col:
+            if c in df.columns:
+                o[c] = dict(df[c].value_counts().iter_rows())
+    return o
+
+
+resumo = {
+    "linhas_mensais": linhas.height,
+    "B": {"validacao_triagem_reproduzida": [dict(zip(val_b.columns, r)) for r in val_b.rows()], "validacao_escolha_ON_PN": val_esc,
+          "documentos_estado_descarte_muda": {"total": mud_desc.height, "deixa_de_ser_descartado": int((mud_desc["desc_pub"] & ~mud_desc["desc_ref"]).sum()) if mud_desc.height else 0,
+                                              "passa_a_ser_descartado": int((~mud_desc["desc_pub"] & mud_desc["desc_ref"]).sum()) if mud_desc.height else 0},
+          "linhas_ancora_muda": contagem(casos_b, ["direcao", "veredito_seguinte"]),
+          "linhas_mudanca_material_2pct": contagem(casos_b.filter((pl.col("razao_q_normalizada").log().abs() > TOL))) if casos_b.height else {},
+          "erro_provado": r_b},
+    "C": {"linhas": contagem(casos_c, ["veredito_seguinte"]), "erro_provado": r_c},
+    "A_fre": {"linhas_versao_vigente_fora_do_motor": contagem(a_fre), "versoes_distintas_fora": a_fre["fre_vig_doc"].n_unique(),
+              "linhas_em_que_seria_ancora_mais_nova": contagem(a_fre_rel), "versoes_a_baixar_do_RAD": a_fre_rel["fre_vig_doc"].n_unique(),
+              "versao_posterior": contagem(casos_a_fre, ["veredito_ON", "veredito_PN"]),
+              "linhas_mudanca_material_2pct": contagem(casos_a_fre.filter((pl.col("razao_ON").log().abs() > TOL) | (pl.col("razao_PN").fill_null(1.0).log().abs() > TOL))),
+              "materiais_por_aprovacao": dict(casos_a_fre.filter((pl.col("razao_ON").fill_null(1.0).log().abs() > TOL) | (pl.col("razao_PN").fill_null(1.0).log().abs() > TOL))["classe_aprovacao"].value_counts().iter_rows()),
+              "materiais_aprovacao_x_veredito_ON": [dict(zip(("classe", "veredito", "n"), x)) for x in casos_a_fre.filter(pl.col("razao_ON").fill_null(1.0).log().abs() > TOL).group_by("classe_aprovacao", "veredito_ON").len().sort("classe_aprovacao", "veredito_ON").rows()],
+              "erro_provado": r_af},
+    "A_itr": {"linhas_versao_1_fora_do_motor_seria_ancora": contagem(casos_a_itr), "versao_posterior": contagem(casos_a_itr, ["veredito_ON", "veredito_PN"]),
+              "linhas_mudanca_material_2pct": contagem(casos_a_itr.filter((pl.col("razao_ON").fill_null(1.0).log().abs() > TOL) | (pl.col("razao_PN").fill_null(1.0).log().abs() > TOL))) if casos_a_itr.height else {},
+              "erro_provado": r_ai},
+}
+(OUT / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+print(json.dumps(resumo, ensure_ascii=False, indent=1, default=str))
