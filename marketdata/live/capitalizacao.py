@@ -557,7 +557,7 @@ def _caminho(p, raiz: Path) -> Path:
 
 def _rel(p: Path, raiz: Path) -> str:
     p = Path(p).resolve()
-    return p.relative_to(raiz.resolve()).as_posix() if p.is_relative_to(raiz.resolve()) else str(p)
+    return p.relative_to(raiz.resolve()).as_posix() if p.is_relative_to(raiz.resolve()) else p.as_posix()
 
 
 def _ler_csv(p: Path, **kw) -> pl.DataFrame:
