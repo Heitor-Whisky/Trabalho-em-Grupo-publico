@@ -1,0 +1,110 @@
+{
+ "outubro_x_controle (sorteio)": {
+  "base_diaria ate 01/10/2026": {
+   "linhas_a": 1215455,
+   "linhas_b": 1215455,
+   "comuns": 1215455,
+   "emitidas": {
+    "linhas": 176,
+    "companhias": 5
+   },
+   "tesouraria": {
+    "linhas": 64474,
+    "companhias": 121
+   },
+   "acoes_circulacao_classe": {
+    "linhas": 68329,
+    "companhias": 125
+   },
+   "mktcap_classe": {
+    "linhas": 68329,
+    "companhias": 125
+   },
+   "fator_ajuste": {
+    "linhas": 0,
+    "companhias": 0
+   }
+  },
+  "mktcap_mensal ate 2026-09": {
+   "linhas_a": 57429,
+   "linhas_b": 57429,
+   "comuns": 57429,
+   "mktcap_total": {
+    "linhas": 3463,
+    "companhias": 138
+   }
+  }
+ },
+ "controle_x_2.24 (documentos e preços novos)": {
+  "base_diaria ate 01/10/2026": {
+   "linhas_a": 1215455,
+   "linhas_b": 1215455,
+   "comuns": 1215455,
+   "emitidas": {
+    "linhas": 62,
+    "companhias": 23
+   },
+   "tesouraria": {
+    "linhas": 180,
+    "companhias": 84
+   },
+   "acoes_circulacao_classe": {
+    "linhas": 216,
+    "companhias": 95
+   },
+   "mktcap_classe": {
+    "linhas": 216,
+    "companhias": 95
+   },
+   "fator_ajuste": {
+    "linhas": 14392,
+    "companhias": 4
+   }
+  },
+  "mktcap_mensal ate 2026-09": {
+   "linhas_a": 57429,
+   "linhas_b": 57429,
+   "comuns": 57429,
+   "mktcap_total": {
+    "linhas": 100,
+    "companhias": 95
+   }
+  }
+ },
+ "outubro_x_2.24 (total)": {
+  "base_diaria ate 01/10/2026": {
+   "linhas_a": 1215455,
+   "linhas_b": 1215455,
+   "comuns": 1215455,
+   "emitidas": {
+    "linhas": 238,
+    "companhias": 27
+   },
+   "tesouraria": {
+    "linhas": 64654,
+    "companhias": 166
+   },
+   "acoes_circulacao_classe": {
+    "linhas": 68544,
+    "companhias": 178
+   },
+   "mktcap_classe": {
+    "linhas": 68544,
+    "companhias": 178
+   },
+   "fator_ajuste": {
+    "linhas": 14392,
+    "companhias": 4
+   }
+  },
+  "mktcap_mensal ate 2026-09": {
+   "linhas_a": 57429,
+   "linhas_b": 57429,
+   "comuns": 57429,
+   "mktcap_total": {
+    "linhas": 3563,
+    "companhias": 191
+   }
+  }
+ }
+}

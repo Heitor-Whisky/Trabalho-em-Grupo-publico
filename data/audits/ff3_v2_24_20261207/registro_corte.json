@@ -1,0 +1,895 @@
+{
+ "corte": "2026-11-30",
+ "cvm": [
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2020.zip",
+   "sha256_origem": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\dfp\\dfp_cia_aberta_2020.zip",
+   "sha256_destino": "7069dc5b03107559dc572729bc3d1b0d0c355c95b3f060e3e59f4f6a3568a599",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2021.zip",
+   "sha256_origem": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\dfp\\dfp_cia_aberta_2021.zip",
+   "sha256_destino": "d8038ca5fb697c8427b55cd263f0b1cd91473d00ce7deb7e9d6024e13a138c0b",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2022.zip",
+   "sha256_origem": "3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\dfp\\dfp_cia_aberta_2022.zip",
+   "sha256_destino": "6c5ffb6a07089a9bef1d90720b080d94ba30d4435bfb4384f325e5b477856dc7",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2023.zip",
+   "sha256_origem": "8a1d3fcbe713bb6ea7dbb028605f9a83ee2a94e4157d3b198e04732ad22705ec",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\dfp\\dfp_cia_aberta_2023.zip",
+   "sha256_destino": "cb7671ef36ea9257fa6fe84fb30b6b2692e15a672171d116c971bd2f8cd02200",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2024.zip",
+   "sha256_origem": "ddf81280f2d6e9b1090121ba41b695cd2dd1f87ce5d1a28d58969fd36d2e8c76",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\dfp\\dfp_cia_aberta_2024.zip",
+   "sha256_destino": "42c07765c5cb114c69ee17f2f9b55095c878a4238aced3b10b33abc8463926a4",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2025.zip",
+   "sha256_origem": "d8624b54b2ab2f4963b3b3f3ddc8b159b4e5c9216d9788f711148c8570da31f8",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\dfp\\dfp_cia_aberta_2025.zip",
+   "sha256_destino": "cbb4b51b32a883dea93614e13054b88113dd0bbd855653906cd191d6e196dec5",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2026.zip",
+   "sha256_origem": "d5a2905d4527f2b7c381501492be5788db3badd770efca3c7b1e4e01e079a0f6",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\dfp\\dfp_cia_aberta_2026.zip",
+   "sha256_destino": "879f6c55d9182577f76a032b8c1158f6d163c8fc7bcdf80ecda73fe75f764961",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2020.zip",
+   "sha256_origem": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\itr\\itr_cia_aberta_2020.zip",
+   "sha256_destino": "8adc779fc614d7f9574934fb83b588ce62799665a4e7357191f65dd531f97767",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2021.zip",
+   "sha256_origem": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\itr\\itr_cia_aberta_2021.zip",
+   "sha256_destino": "2828d969c9b3f7d8770db23a887162049882597dc1038eff897621f2fa1c108e",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2022.zip",
+   "sha256_origem": "0a929545062110edd1e94e4e887a898626bba76efa25cafb41e80b128eef5743",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\itr\\itr_cia_aberta_2022.zip",
+   "sha256_destino": "dead593379d7ab52cb8a943e9bb47f56157e80c6c8e14443ca75503b816c2c56",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2023.zip",
+   "sha256_origem": "796960808c11cee1741a2a881a139777f13ce53f71710706cf6c31f8cd4b6b8a",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\itr\\itr_cia_aberta_2023.zip",
+   "sha256_destino": "487fa43861cd1481b62ba7f8da21374647af41dff241b63fdb861a75b1f71d20",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2024.zip",
+   "sha256_origem": "49830b15019274f9b279a2e7b42c3e0e513df768f5766d2d15fcb908da811fd6",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\itr\\itr_cia_aberta_2024.zip",
+   "sha256_destino": "3332c5f4ce952b1ef56e4eee62e322931eb25405ca582a3e49114bbf28e84911",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2025.zip",
+   "sha256_origem": "6df2922b90783a5e65314c3e48f3acde34564854f050ea7dd0433bffb0a99f1b",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\itr\\itr_cia_aberta_2025.zip",
+   "sha256_destino": "15535bc17f88f111342a74ea30c4c692623760f92c88cea972e12afef8be63bf",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2026.zip",
+   "sha256_origem": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\cvm\\itr\\itr_cia_aberta_2026.zip",
+   "sha256_destino": "6209f0b8b48720bbbdf79256ce7cb77d0dcc08590b865ea5b31b21001430d351",
+   "versoes_removidas": 6,
+   "documentos_removidos": [
+    {
+     "CNPJ_CIA": "04.752.991/0001-10",
+     "DT_REFER": "2026-09-30",
+     "VERSAO": "1",
+     "ID_DOC": "162957",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "019305"
+    },
+    {
+     "CNPJ_CIA": "10.319.900/0001-50",
+     "DT_REFER": "2026-09-30",
+     "VERSAO": "2",
+     "ID_DOC": "162967",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "026921"
+    },
+    {
+     "CNPJ_CIA": "16.676.520/0001-59",
+     "DT_REFER": "2026-09-30",
+     "VERSAO": "2",
+     "ID_DOC": "162954",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "025690"
+    },
+    {
+     "CNPJ_CIA": "36.542.025/0001-64",
+     "DT_REFER": "2026-09-30",
+     "VERSAO": "2",
+     "ID_DOC": "162912",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "023817"
+    },
+    {
+     "CNPJ_CIA": "42.771.949/0001-35",
+     "DT_REFER": "2026-03-31",
+     "VERSAO": "1",
+     "ID_DOC": "162949",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "024058"
+    },
+    {
+     "CNPJ_CIA": "61.351.532/0001-68",
+     "DT_REFER": "2026-09-30",
+     "VERSAO": "3",
+     "ID_DOC": "162917",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "011975"
+    }
+   ],
+   "registros_removidos_por_csv": {
+    "itr_cia_aberta_2026.csv": 6,
+    "itr_cia_aberta_BPA_con_2026.csv": 652,
+    "itr_cia_aberta_BPA_ind_2026.csv": 790,
+    "itr_cia_aberta_BPP_con_2026.csv": 1148,
+    "itr_cia_aberta_BPP_ind_2026.csv": 1374,
+    "itr_cia_aberta_composicao_capital_2026.csv": 6,
+    "itr_cia_aberta_DFC_MI_con_2026.csv": 422,
+    "itr_cia_aberta_DFC_MI_ind_2026.csv": 514,
+    "itr_cia_aberta_DMPL_con_2026.csv": 2256,
+    "itr_cia_aberta_DMPL_ind_2026.csv": 2004,
+    "itr_cia_aberta_DRA_con_2026.csv": 104,
+    "itr_cia_aberta_DRA_ind_2026.csv": 80,
+    "itr_cia_aberta_DRE_con_2026.csv": 540,
+    "itr_cia_aberta_DRE_ind_2026.csv": 616,
+    "itr_cia_aberta_DVA_con_2026.csv": 428,
+    "itr_cia_aberta_DVA_ind_2026.csv": 500,
+    "itr_cia_aberta_parecer_2026.csv": 17
+   }
+  }
+ ],
+ "fre": [
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2010.zip",
+   "sha256_origem": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2010.zip",
+   "sha256_destino": "b5cd4afb846e2bc759ffa0785f82b3b19389b03c0406ad9bff6d1897a440a64f",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2011.zip",
+   "sha256_origem": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2011.zip",
+   "sha256_destino": "fb8ab900170e610b5312d09859a97efa2468e20098624845ba468ec1b41c98be",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2012.zip",
+   "sha256_origem": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2012.zip",
+   "sha256_destino": "527554e6f2946ecf9ca48e705695d3e5a2939a5d7f00dce78b4fb5fe82866f7b",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2013.zip",
+   "sha256_origem": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2013.zip",
+   "sha256_destino": "0b0c3c6259351ee10640cb2b4c05f4b50739180d051b5e5e4481f05708627650",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2014.zip",
+   "sha256_origem": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2014.zip",
+   "sha256_destino": "6badb04d48299292630bf23485760f3b7068bdc9616bee346865cba8dc07bbce",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2015.zip",
+   "sha256_origem": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2015.zip",
+   "sha256_destino": "817c4abf94a57a8cace13752b85ef86f2b646daea364ea0690d588355e654cbd",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2016.zip",
+   "sha256_origem": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2016.zip",
+   "sha256_destino": "e0badb4ff3d4fb6558d049c6b4b921c87f473b803b90d15cebfa55a4ed3fe46c",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2017.zip",
+   "sha256_origem": "cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2017.zip",
+   "sha256_destino": "18822540c36394353ee61bc9c0368eba879f68e3712b0eb8b372eb2874384b83",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2018.zip",
+   "sha256_origem": "7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2018.zip",
+   "sha256_destino": "0fbd6cc8e897bb22de005344dd7d6ab97b1bef4843f623e0607d1ca639acb61a",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2019.zip",
+   "sha256_origem": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2019.zip",
+   "sha256_destino": "0b873ea969dde0ba82a2d9f1b02805331589a3b322836a979aaddd02a04d1f03",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2020.zip",
+   "sha256_origem": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2020.zip",
+   "sha256_destino": "2145d3891b8f09385ae3c3484106c10314f6cd643f00a56022ab440fee1056fe",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2021.zip",
+   "sha256_origem": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2021.zip",
+   "sha256_destino": "4fb03b1a0a05da5c691dca932cf48975c76a8d1870a5d10c859ff1a8bda6df9f",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2022.zip",
+   "sha256_origem": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2022.zip",
+   "sha256_destino": "ceb96d5b251dc952f0ed0fa59b7b45f5dd6a9678b1642a47fdac793b3ede02bb",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2023.zip",
+   "sha256_origem": "d55b7a95a7e43ed8cf7f92699135d18392d261ee11f5e94b03b82376226de02d",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2023.zip",
+   "sha256_destino": "183874b2a2b405149f588b70ba16efb4c5744b403cf7c6d1233a04e4290da0b2",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2024.zip",
+   "sha256_origem": "73fb6fe5a3a98c92e883f60ee2331bf7da3d557ee289e769fe9e1cbadd444a7e",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2024.zip",
+   "sha256_destino": "5f4e3ec9c3a6dda034024285cf655e968de4995138df1ff5028fe37a1f022787",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2025.zip",
+   "sha256_origem": "76c81b38546b4f37444c2afe15a35aa6e1b801c99bdc742784e93f3f586fe238",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2025.zip",
+   "sha256_destino": "23e1d532d3e93d8b1d9ef4919101ace89a4c0e486f8ccd7a5cc84879cab7178f",
+   "versoes_removidas": 0,
+   "documentos_removidos": [],
+   "registros_removidos_por_csv": {}
+  },
+  {
+   "origem": "C:\\motor_execucoes\\fre_capital_20261207\\fre_cia_aberta_2026.zip",
+   "sha256_origem": "7341c6db7d973fe4fc626f4695351d2487001a0961869f44bf17a26ffb1a8431",
+   "destino": "C:\\motor_execucoes\\ff3_v2_24_insumos_20261207\\fre\\fre_cia_aberta_2026.zip",
+   "sha256_destino": "10678d356a50167cf344bc50df4301d1ed34fd0b1caf81f3b15b03b3dd9bc7b6",
+   "versoes_removidas": 56,
+   "documentos_removidos": [
+    {
+     "CNPJ_CIA": "00.383.281/0001-09",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "8",
+     "ID_DOC": "162953",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "016772"
+    },
+    {
+     "CNPJ_CIA": "00.864.214/0001-06",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "7",
+     "ID_DOC": "162922",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "015253"
+    },
+    {
+     "CNPJ_CIA": "02.421.421/0001-11",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "6",
+     "ID_DOC": "162945",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "024929"
+    },
+    {
+     "CNPJ_CIA": "02.474.103/0001-19",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "8",
+     "ID_DOC": "162952",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "017329"
+    },
+    {
+     "CNPJ_CIA": "03.014.553/0001-91",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "5",
+     "ID_DOC": "162971",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "019330"
+    },
+    {
+     "CNPJ_CIA": "03.220.438/0001-73",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "19",
+     "ID_DOC": "162972",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "020010"
+    },
+    {
+     "CNPJ_CIA": "03.847.461/0001-92",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "3",
+     "ID_DOC": "162964",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "018724"
+    },
+    {
+     "CNPJ_CIA": "04.149.454/0001-80",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "4",
+     "ID_DOC": "162935",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "019453"
+    },
+    {
+     "CNPJ_CIA": "04.423.567/0001-21",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "9",
+     "ID_DOC": "162974",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "021237"
+    },
+    {
+     "CNPJ_CIA": "04.752.991/0001-10",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "7",
+     "ID_DOC": "162940",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "019305"
+    },
+    {
+     "CNPJ_CIA": "05.197.443/0001-38",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "6",
+     "ID_DOC": "162976",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "024392"
+    },
+    {
+     "CNPJ_CIA": "05.878.397/0001-32",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "8",
+     "ID_DOC": "162933",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "022357"
+    },
+    {
+     "CNPJ_CIA": "06.981.176/0001-58",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "10",
+     "ID_DOC": "162969",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "020320"
+    },
+    {
+     "CNPJ_CIA": "06.981.180/0001-16",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "10",
+     "ID_DOC": "162968",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "020303"
+    },
+    {
+     "CNPJ_CIA": "07.047.251/0001-70",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "5",
+     "ID_DOC": "162907",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "014869"
+    },
+    {
+     "CNPJ_CIA": "07.237.373/0001-20",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "11",
+     "ID_DOC": "162915",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "001228"
+    },
+    {
+     "CNPJ_CIA": "07.237.373/0001-20",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "12",
+     "ID_DOC": "162937",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "001228"
+    },
+    {
+     "CNPJ_CIA": "07.415.333/0001-20",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "8",
+     "ID_DOC": "162906",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "025003"
+    },
+    {
+     "CNPJ_CIA": "07.682.638/0001-07",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "4",
+     "ID_DOC": "162909",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "027731"
+    },
+    {
+     "CNPJ_CIA": "07.859.971/0001-30",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "9",
+     "ID_DOC": "162923",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "020257"
+    },
+    {
+     "CNPJ_CIA": "08.534.605/0001-74",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "8",
+     "ID_DOC": "162910",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "021636"
+    },
+    {
+     "CNPJ_CIA": "08.926.302/0001-05",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "4",
+     "ID_DOC": "162926",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "027740"
+    },
+    {
+     "CNPJ_CIA": "10.629.105/0001-68",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "11",
+     "ID_DOC": "162925",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "022187"
+    },
+    {
+     "CNPJ_CIA": "13.217.485/0001-11",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "5",
+     "ID_DOC": "162956",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "024694"
+    },
+    {
+     "CNPJ_CIA": "14.776.142/0001-50",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "9",
+     "ID_DOC": "162951",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "025518"
+    },
+    {
+     "CNPJ_CIA": "16.404.287/0001-55",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "7",
+     "ID_DOC": "162943",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "013986"
+    },
+    {
+     "CNPJ_CIA": "16.670.085/0001-55",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "7",
+     "ID_DOC": "162920",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "019739"
+    },
+    {
+     "CNPJ_CIA": "16.811.931/0001-00",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "4",
+     "ID_DOC": "162914",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "025275"
+    },
+    {
+     "CNPJ_CIA": "17.155.730/0001-64",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "10",
+     "ID_DOC": "162970",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "002453"
+    },
+    {
+     "CNPJ_CIA": "17.281.106/0001-03",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "11",
+     "ID_DOC": "162975",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "019445"
+    },
+    {
+     "CNPJ_CIA": "17.314.329/0001-20",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "7",
+     "ID_DOC": "162958",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "023574"
+    },
+    {
+     "CNPJ_CIA": "17.314.329/0001-20",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "8",
+     "ID_DOC": "162959",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "023574"
+    },
+    {
+     "CNPJ_CIA": "17.344.597/0001-94",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "5",
+     "ID_DOC": "162936",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "023159"
+    },
+    {
+     "CNPJ_CIA": "18.174.270/0001-84",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "4",
+     "ID_DOC": "162973",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "025836"
+    },
+    {
+     "CNPJ_CIA": "20.247.322/0001-47",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "6",
+     "ID_DOC": "162965",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "025330"
+    },
+    {
+     "CNPJ_CIA": "26.345.998/0001-50",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "6",
+     "ID_DOC": "162921",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "026077"
+    },
+    {
+     "CNPJ_CIA": "28.127.603/0001-78",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "13",
+     "ID_DOC": "162916",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "001155"
+    },
+    {
+     "CNPJ_CIA": "33.000.167/0001-01",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "14",
+     "ID_DOC": "162934",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "009512"
+    },
+    {
+     "CNPJ_CIA": "33.228.024/0001-51",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "3",
+     "ID_DOC": "162947",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "011070"
+    },
+    {
+     "CNPJ_CIA": "35.654.688/0001-08",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "6",
+     "ID_DOC": "162941",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "027707"
+    },
+    {
+     "CNPJ_CIA": "46.573.272/0001-81",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "9",
+     "ID_DOC": "162978",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "027618"
+    },
+    {
+     "CNPJ_CIA": "47.508.411/0001-56",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "11",
+     "ID_DOC": "162908",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "014826"
+    },
+    {
+     "CNPJ_CIA": "47.508.411/0001-56",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "12",
+     "ID_DOC": "162962",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "014826"
+    },
+    {
+     "CNPJ_CIA": "47.509.120/0001-82",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "7",
+     "ID_DOC": "162963",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "019640"
+    },
+    {
+     "CNPJ_CIA": "50.926.955/0001-42",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "3",
+     "ID_DOC": "162950",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "011762"
+    },
+    {
+     "CNPJ_CIA": "58.119.199/0001-51",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "9",
+     "ID_DOC": "162960",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "020125"
+    },
+    {
+     "CNPJ_CIA": "60.398.369/0004-79",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "16",
+     "ID_DOC": "162913",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "009393"
+    },
+    {
+     "CNPJ_CIA": "60.746.948/0001-12",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "11",
+     "ID_DOC": "162939",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "000906"
+    },
+    {
+     "CNPJ_CIA": "61.190.096/0001-92",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "5",
+     "ID_DOC": "162924",
+     "DT_RECEB": "2026-12-01",
+     "CD_CVM": "026700"
+    },
+    {
+     "CNPJ_CIA": "61.856.571/0001-17",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "3",
+     "ID_DOC": "162948",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "015636"
+    },
+    {
+     "CNPJ_CIA": "71.208.516/0001-74",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "3",
+     "ID_DOC": "162966",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "021032"
+    },
+    {
+     "CNPJ_CIA": "73.178.600/0001-18",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "12",
+     "ID_DOC": "162955",
+     "DT_RECEB": "2026-12-03",
+     "CD_CVM": "014460"
+    },
+    {
+     "CNPJ_CIA": "76.627.504/0001-06",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "7",
+     "ID_DOC": "162961",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "007595"
+    },
+    {
+     "CNPJ_CIA": "91.983.056/0001-69",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "9",
+     "ID_DOC": "162938",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "007870"
+    },
+    {
+     "CNPJ_CIA": "96.298.013/0001-68",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "6",
+     "ID_DOC": "162946",
+     "DT_RECEB": "2026-12-02",
+     "CD_CVM": "025143"
+    },
+    {
+     "CNPJ_CIA": "96.298.013/0001-68",
+     "DT_REFER": "2026-12-31",
+     "VERSAO": "7",
+     "ID_DOC": "162977",
+     "DT_RECEB": "2026-12-04",
+     "CD_CVM": "025143"
+    }
+   ],
+   "registros_removidos_por_csv": {
+    "fre_cia_aberta_2026.csv": 56,
+    "fre_cia_aberta_acao_entregue_2026.csv": 128,
+    "fre_cia_aberta_administrador_declaracao_genero_2026.csv": 255,
+    "fre_cia_aberta_administrador_declaracao_raca_2026.csv": 255,
+    "fre_cia_aberta_administrador_membro_conselho_fiscal_2026.csv": 625,
+    "fre_cia_aberta_administrador_PCD_2026.csv": 260,
+    "fre_cia_aberta_auditor_2026.csv": 50,
+    "fre_cia_aberta_capital_social_2026.csv": 191,
+    "fre_cia_aberta_capital_social_classe_acao_2026.csv": 19,
+    "fre_cia_aberta_capital_social_titulo_conversivel_2026.csv": 3,
+    "fre_cia_aberta_distribuicao_capital_2026.csv": 52,
+    "fre_cia_aberta_distribuicao_capital_classe_acao_2026.csv": 6,
+    "fre_cia_aberta_empregado_local_declaracao_genero_2026.csv": 282,
+    "fre_cia_aberta_empregado_local_declaracao_raca_2026.csv": 282,
+    "fre_cia_aberta_empregado_local_faixa_etaria_2026.csv": 282,
+    "fre_cia_aberta_empregado_PCD_2026.csv": 98,
+    "fre_cia_aberta_empregado_posicao_declaracao_genero_2026.csv": 94,
+    "fre_cia_aberta_empregado_posicao_declaracao_raca_2026.csv": 94,
+    "fre_cia_aberta_empregado_posicao_faixa_etaria_2026.csv": 94,
+    "fre_cia_aberta_empregado_posicao_local_2026.csv": 94,
+    "fre_cia_aberta_membro_comite_2026.csv": 527,
+    "fre_cia_aberta_outro_valor_mobiliario_2026.csv": 210,
+    "fre_cia_aberta_participacao_sociedade_2026.csv": 608,
+    "fre_cia_aberta_posicao_acionaria_2026.csv": 1963,
+    "fre_cia_aberta_posicao_acionaria_classe_acao_2026.csv": 85,
+    "fre_cia_aberta_relacao_familiar_2026.csv": 395,
+    "fre_cia_aberta_relacao_subordinacao_2026.csv": 1026,
+    "fre_cia_aberta_remuneracao_acao_2026.csv": 184,
+    "fre_cia_aberta_remuneracao_maxima_minima_media_2026.csv": 373,
+    "fre_cia_aberta_remuneracao_total_orgao_2026.csv": 224,
+    "fre_cia_aberta_remuneracao_variavel_2026.csv": 458,
+    "fre_cia_aberta_responsavel_2026.csv": 100,
+    "fre_cia_aberta_titulo_exterior_2026.csv": 40,
+    "fre_cia_aberta_transacao_parte_relacionada_2026.csv": 381
+   }
+  }
+ ],
+ "cotahist": {
+  "vista_2010_2025_copiados": {
+   "COTAHIST_VISTA_2010.parquet": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3",
+   "COTAHIST_VISTA_2011.parquet": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f",
+   "COTAHIST_VISTA_2012.parquet": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb",
+   "COTAHIST_VISTA_2013.parquet": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851",
+   "COTAHIST_VISTA_2014.parquet": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0",
+   "COTAHIST_VISTA_2015.parquet": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a",
+   "COTAHIST_VISTA_2016.parquet": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a",
+   "COTAHIST_VISTA_2017.parquet": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad",
+   "COTAHIST_VISTA_2018.parquet": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c",
+   "COTAHIST_VISTA_2019.parquet": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a",
+   "COTAHIST_VISTA_2020.parquet": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0",
+   "COTAHIST_VISTA_2021.parquet": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40",
+   "COTAHIST_VISTA_2022.parquet": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8",
+   "COTAHIST_VISTA_2023.parquet": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052",
+   "COTAHIST_VISTA_2024.parquet": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f",
+   "COTAHIST_VISTA_2025.parquet": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c"
+  },
+  "vista_2026": {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\cotahist_b3_20261207\\vista\\COTAHIST_VISTA_2026.parquet",
+   "sha256_origem": "fa29000f4b8918fe12592f7070ea4c4bb6cf335fed90246b218cc0e8348a501b",
+   "linhas_origem": 330011,
+   "linhas": 324223,
+   "removidas": 5788,
+   "ultimo_pregao": "2026-11-30",
+   "sha256_destino": "45eb1a38ee446a72322167e7cc978e7e8d94cd340924a32ea20f80d57bff8019"
+  },
+  "zip_2026": {
+   "origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\cotahist_b3_20261207\\COTAHIST_A2026.ZIP",
+   "sha256_origem": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8",
+   "membro": "COTAHIST_A2026.TXT",
+   "linhas_origem": 3707639,
+   "linhas": 3654458,
+   "removidas": 53181,
+   "sha256_destino": "55576485f789e9eccfab7cd1af01a2f33b0f5cdaa963edf3898af4b3fd0ba27f",
+   "ultimo_pregao": "20261130",
+   "regravacao_latin1": {
+    "regra": "linha de detalhe com tamanho errado que, lida como UTF-8, tem 245 caracteres é regravada em latin1 como o resto do arquivo (decisão do pesquisador, 07/12/2026); qualquer outro desvio para",
+    "sha256_zip_antes": "5ad0cdf3ff2b823918a82c1e31f1d8870db50e0d03972c50f4814f51d86d3246",
+    "sha256_zip_depois": "55576485f789e9eccfab7cd1af01a2f33b0f5cdaa963edf3898af4b3fd0ba27f",
+    "linhas_total": 3654458,
+    "trocas": [
+     {
+      "linha": 2083859,
+      "bytes_antes": 246,
+      "bytes_depois": 245,
+      "hex_antes": "30313230323631303232353246523054354c20202020202030313746524f5441204f4345c3824e49504e412a2020202020202020205224202030303030303030303030303035303030303030303030303030353030303030303030303030303530303030303030303030303035303030303030303030303030353030303030303030303030303030303030303030303030303030303030303130303030303030303030303639333033313230303030303030303030303030333436353230303030303030303030303030303939393931323331303030313030303030303030303030303030303042524652305441434e504139313039",
+      "hex_depois": "30313230323631303232353246523054354c20202020202030313746524f5441204f4345c24e49504e412a2020202020202020205224202030303030303030303030303035303030303030303030303030353030303030303030303030303530303030303030303030303035303030303030303030303030353030303030303030303030303030303030303030303030303030303030303130303030303030303030303639333033313230303030303030303030303030333436353230303030303030303030303030303939393931323331303030313030303030303030303030303030303042524652305441434e504139313039",
+      "texto": "012026102252FR0T5L      017FROTA OCEÂNIPNA*         R$  000000000000500000000000050000000000005000000000000500000000000050000000000000000000000000000001000000000006930312000000000000034652000000000000009999123100010000000000000000BRFR0TACNPA9109",
+      "sha256_linha_antes": "71f639274096c794d84825c4bf48bae5cdd0d4feae0187ea0af2dd9b5a960194",
+      "sha256_linha_depois": "179d03232a68c49a224c5cd9d7ae1e07c6bab04cef1cfa57eb74d3cb327e0f0f"
+     }
+    ],
+    "zip_da_b3_intacto": "data/research/cotahist_b3_20261207/COTAHIST_A2026.ZIP (sha256 3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8)"
+   }
+  }
+ }
+}
