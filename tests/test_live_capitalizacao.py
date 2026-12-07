@@ -552,13 +552,60 @@ def test_complemento_e_substituicao_do_registro_so_valem_com_atestado(tmp_path):
     bloco8 = next(c for c in fontes["camadas"] if c["camada"] == "correcao_bloco8")
     v15_3 = next(c for c in fontes["camadas"] if c["camada"] == "correcao_v15_3")
     casos = [(bloco8["complementos"][0], "sha256", "c" * 64, "não está em"), (bloco8["complementos"][0], "documento", "999", "muda o documento"),
-             (v15_3, "substituicoes", [], "sem substituição"), (v15_3["substituicoes"][0], "documento", "999999", "não está em")]
+             (v15_3, "substituicoes", [], "sem substituição"), (v15_3["substituicoes"][0], "documento", "999999", "não está em"),
+             (v15_3["substituicoes"][0], "pendente", "", "pede um atestado .csv")]
     for alvo, chave, valor, erro in casos:
         antigo, alvo[chave] = alvo[chave], valor
         (tmp_path / "f.json").write_text(json.dumps(fontes), encoding="utf8")
         with pytest.raises(SystemExit, match=erro):
             cap.montar_erro_provado(ROOT, tmp_path / "f.json")
         alvo[chave] = antigo
+
+
+def test_substituicao_com_atestado_csv_exige_documento_zip_e_sha256_numa_linha(tmp_path):
+    # a Enjoei (FRE 105300 sem quantidade, provado pelo FRE 104942) está pendente até o levantamento no PC gravar a linha do 104942; o motivo diz
+    fontes = json.loads((REGRAS / cap.ERRO_PROVADO_FONTES).read_text("utf8"))
+    s = next(c for c in fontes["camadas"] if c["camada"] == "correcao_v15_3")["substituicoes"][0]
+    assert s["pendente"] and s["atestado_em"].endswith("LEIA_ME.md")
+    reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
+    assert reg.filter(pl.col("motivo").str.contains("Conferência pendente"))["company_id"].unique().to_list() == ["BR_CVM_025259"]
+    # o atestado .csv: a linha que levantar_104942.py grava (formato de documentos.csv)
+    docs = pl.read_csv(ROOT / "data/audits/escala_v15_3_documentos_20261207/documentos.csv", infer_schema_length=0)
+    linha = docs.filter(pl.col("id_doc") == "105300").with_columns(
+        pl.lit("104942").alias("id_doc"), pl.lit("16").alias("versao"), pl.lit("197855783.0").alias("qt_on"), pl.lit(s["zip"]).alias("zip"),
+        pl.lit("17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab").alias("zip_sha256"), pl.lit("encontrado").alias("situacao"),
+        pl.lit("").alias("causa"))
+    del s["pendente"]
+    s["atestado_em"] = (tmp_path / "documento.csv").as_posix()
+    (tmp_path / "f.json").write_text(json.dumps(fontes), encoding="utf8")
+    linha.write_csv(tmp_path / "documento.csv")
+    novo = cap.montar_erro_provado(ROOT, tmp_path / "f.json").filter(pl.col("company_id") == "BR_CVM_025259")
+    assert novo.height == 6 and not novo["motivo"].str.contains("Conferência pendente").any()
+    assert novo["sha256"].unique().to_list() == ["17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab"]
+    for coluna, valor, erro in (("zip_sha256", "0" * 64, "zip_sha256"), ("zip", "outro.zip", "zip"), ("qt_on", "197855.0", "qt_on"),
+                                ("situacao", "encontrado_sem_quantidade", "situacao"), ("id_doc", "999", "numa linha só")):
+        linha.with_columns(pl.lit(valor).alias(coluna)).write_csv(tmp_path / "documento.csv")
+        with pytest.raises(SystemExit, match=erro):
+            cap.montar_erro_provado(ROOT, tmp_path / "f.json")
+    # atestado .csv e pendente juntos não valem
+    linha.write_csv(tmp_path / "documento.csv")
+    s["pendente"] = "x"
+    (tmp_path / "f.json").write_text(json.dumps(fontes), encoding="utf8")
+    with pytest.raises(SystemExit, match="ao mesmo tempo"):
+        cap.montar_erro_provado(ROOT, tmp_path / "f.json")
+
+
+def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_path):
+    # um insumo parquet válido sem created_by (outra ferramenta) não para a execução: o campo é informativo; a tabela de saída continua parando
+    import pyarrow as pa
+    import pyarrow.parquet as pq_
+    pq_.write_table(pa.table({"x": [1]}), tmp_path / "a.parquet")
+    assert cap._sha256_dados_insumo(tmp_path / "a.parquet")["sha256_dados"]
+    cb = pq.read_metadata(tmp_path / "a.parquet").created_by
+    t = pa.table({"x": [1]})
+    pq_.write_table(t.replace_schema_metadata({"nota": cb}), tmp_path / "b.parquet")  # o texto do created_by repetido nos metadados
+    fora = cap._sha256_dados_insumo(tmp_path / "b.parquet")
+    assert pl.read_parquet(tmp_path / "b.parquet").height == 1 and fora["sha256_dados"] is None and "created_by" in fora["sha256_dados_causa"]
 
 
 def test_o_registro_recusa_valor_sem_documento():

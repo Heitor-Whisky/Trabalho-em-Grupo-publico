@@ -136,6 +136,16 @@ def sha256_parquet_dados(caminho) -> str:
     return hashlib.sha256(corpo + rodape + struct.pack("<I", len(rodape)) + b"PAR1").hexdigest()
 
 
+def _sha256_dados_insumo(caminho) -> dict:
+    """O sha256 dos dados de um insumo parquet, para o manifest. É informativo (o sha256 do arquivo é a identidade do insumo): um parquet válido que
+    não se normaliza (gravado por outra ferramenta, ou com o created_by repetido no rodapé) fica com null e a causa, sem parar a execução. A tabela de
+    saída continua parando (sha256_parquet_dados)."""
+    try:
+        return {"sha256_dados": sha256_parquet_dados(caminho)}
+    except SystemExit as e:
+        return {"sha256_dados": None, "sha256_dados_causa": str(e)}
+
+
 # --- regras ----------------------------------------------------------------------------------------------------------------------------------------
 
 def _textos(value):
@@ -846,6 +856,34 @@ def _qtd(x) -> str:
     return f"{int(v):_}".replace("_", ".") if v == int(v) else str(x)
 
 
+def _atestado_substituicao(s: dict, zsha: str, dq: dict, raiz: Path) -> str:
+    """O atestado de uma substituição: o documento que dá a quantidade, no zip e com o sha256 que o registro vai citar, juntos numa linha.
+    - atestado_em .csv (formato de documentos.csv, gravado pelo levantamento no PC): uma linha só da companhia com id_doc igual ao documento, o zip,
+      o zip_sha256 igual ao do zip em documentos.csv, situação encontrado e a quantidade ON igual à que o FF3 leu do documento de quebra. Devolve "".
+    - qualquer outro arquivo: só com o campo pendente (a causa) dito, e o documento citado no arquivo; a pendência entra no motivo do registro.
+      É o estado de transição até o levantamento no PC gravar a linha; o teste exige o .csv quando o pendente sai."""
+    arq = _caminho(s["atestado_em"], raiz)
+    if arq.suffix != ".csv":
+        if not str(s.get("pendente") or "").strip():
+            raise SystemExit(f"correcao_v15_3: a substituição do {s['doc_quebra']} pelo {s['documento']} pede um atestado .csv com o documento, o zip e o "
+                             f"sha256 numa linha; {s['atestado_em']} só vale com a causa em pendente")
+        if s["documento"] not in arq.read_text("utf8"):
+            raise SystemExit(f"correcao_v15_3: o documento {s['documento']} da substituição não está em {s['atestado_em']}")
+        return s["pendente"].strip()
+    if s.get("pendente"):
+        raise SystemExit(f"correcao_v15_3: a substituição do {s['doc_quebra']} tem atestado .csv e pendente ao mesmo tempo")
+    at = _ler_csv(arq, infer_schema_length=0).filter((pl.col("company_id") == s["company_id"]) & (pl.col("id_doc") == s["documento"]))
+    if at.height != 1:
+        raise SystemExit(f"correcao_v15_3: o documento {s['documento']} da substituição não está em {s['atestado_em']} numa linha só")
+    a = at.row(0, named=True)
+    erros = [f"{k} {a[k]!r}, esperado {v!r}" for k, v in (("zip", s["zip"]), ("zip_sha256", zsha), ("situacao", "encontrado")) if a[k] != v]
+    if not erros and float(a["qt_on"] or "nan") != float(dq["q_on_ff3"]):
+        erros.append(f"qt_on {a['qt_on']!r}, esperado a quantidade que o FF3 leu do {s['doc_quebra']} ({dq['q_on_ff3']})")
+    if erros:
+        raise SystemExit(f"correcao_v15_3: o atestado {s['atestado_em']} do documento {s['documento']} não confere: " + "; ".join(erros))
+    return ""
+
+
 def _camada_v15_3(c: dict, corr: pl.DataFrame, raiz: Path) -> pl.DataFrame:
     """A correção de escala da v15.3 (127 linhas mensais, classe ON): antes e depois são o me_documental mensal antes e depois (me_antes_mes e
     me_depois_mes, a mesma grandeza das outras camadas). O documento que prova o valor corrigido vem do levantamento de 07/12/2026 (linhas.csv e
@@ -853,7 +891,8 @@ def _camada_v15_3(c: dict, corr: pl.DataFrame, raiz: Path) -> pl.DataFrame:
     - papel quebra: o documento de quebra, o primeiro que traz a quantidade na escala certa;
     - papel volta (a quantidade sobe por 10^k e volta): o documento do mês e o da volta;
     - documento de quebra sem quantidade nos dados abertos: só com uma substituição em erro_provado_fontes.json, que nomeia o documento que dá a
-      quantidade e o arquivo que o atesta; o zip e o sha256 vêm de documentos.csv. Sem ela, para.
+      quantidade e o arquivo que o atesta (_atestado_substituicao: o documento, o zip e o sha256 numa linha); o sha256 do zip vem de documentos.csv e
+      tem de ser o do atestado. Sem ela, para.
     O motivo traz a evidência da v15.3 e o documento do mês (o que o FF3 leu, com a quantidade igual a q_antes)."""
     texto = {"infer_schema_length": 0}
     lin = _ler_csv(_fonte(c["linhas"], raiz), **texto)
@@ -864,11 +903,13 @@ def _camada_v15_3(c: dict, corr: pl.DataFrame, raiz: Path) -> pl.DataFrame:
         sha_zip.setdefault(r["zip"], set()).add(r["zip_sha256"])
     subs = {}
     for s in c.get("substituicoes", []):
-        if s["documento"] not in _caminho(s["atestado_em"], raiz).read_text("utf8"):
-            raise SystemExit(f"correcao_v15_3: o documento {s['documento']} da substituição não está em {s['atestado_em']}")
         if len(sha_zip.get(s["zip"], ())) != 1:
             raise SystemExit(f"correcao_v15_3: o zip {s['zip']} da substituição não tem um sha256 só em documentos.csv")
-        subs[(s["company_id"], s["doc_quebra"])] = s | {"zip_sha256": next(iter(sha_zip[s["zip"]]))}
+        zsha = next(iter(sha_zip[s["zip"]]))
+        dq = por_doc.get((s["company_id"], s["doc_quebra"]))
+        if dq is None:
+            raise SystemExit(f"correcao_v15_3: o documento de quebra {s['doc_quebra']} da substituição não está em documentos.csv")
+        subs[(s["company_id"], s["doc_quebra"])] = s | {"zip_sha256": zsha, "pendencia": _atestado_substituicao(s, zsha, dq, raiz)}
     j = corr.join(lin, on=["company_id", "ano_mes", "classe"], how="left", suffix="_lin")
     linhas = []
     for r in j.iter_rows(named=True):
@@ -888,7 +929,7 @@ def _camada_v15_3(c: dict, corr: pl.DataFrame, raiz: Path) -> pl.DataFrame:
             s = subs[(r["company_id"], r["doc_quebra"])]
             documento, sha = f"{s['tipo']} {s['documento']} ({s['zip']})", s["zip_sha256"]
             extra = (f"Documento de {r['papel_quebra']}: {quebra} ({dq['zip']}, sha256 {dq['zip_sha256']}), sem quantidade nos dados abertos: "
-                     f"{dq['causa']}. Prova da quantidade: {s['motivo']}")
+                     f"{dq['causa']}. Prova da quantidade: {s['motivo']}" + (f" Conferência pendente: {s['pendencia']}" if s["pendencia"] else ""))
         else:
             raise SystemExit(f"correcao_v15_3: {onde}: o documento de {r['papel_quebra']} {r['doc_quebra']} está {r['situacao_doc_quebra']}, sem substituição")
         if r["papel_quebra"] == "volta":
@@ -1666,6 +1707,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     if com_c == bool(sem_teste_c) or (com_c and (fre_capital is None or patrimonio is None)):
         raise SystemExit("mês novo: a parte C pede as duas fontes (--fre-capital e --patrimonio); sem elas, diga --sem-teste-c (o manifest registra)")
     sha = {k: compute_file_sha256(p) for k, p in arquivos.items()}
+    sha_dados = {k: _sha256_dados_insumo(p) for k, p in arquivos.items()}
     vigente, nova = pl.read_parquet(arquivos["anterior"]), pl.read_parquet(arquivos["base"])
     derivado = ultimo_mes_congelado is None
     u = ultimo_mes_completo(vigente) if derivado else _ym(ultimo_mes_congelado)
@@ -1735,7 +1777,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO)
     manifest = {"rotulo": rotulo, "modo": "mes_novo", "ultimo_mes_congelado": u, "ultimo_mes_congelado_derivado": derivado,
                 "linhas": tabela.height, "congeladas": congeladas.height, "novas": tabela.height - congeladas.height,
-                "insumos": {k: {"caminho": _rel(p, raiz), "sha256": sha[k], "sha256_dados": sha256_parquet_dados(p)} for k, p in arquivos.items()},
+                "insumos": {k: {"caminho": _rel(p, raiz), "sha256": sha[k]} | sha_dados[k] for k, p in arquivos.items()},
                 "regras": {n: {"caminho": _rel(regras_pasta / n, raiz), "sha256": compute_file_sha256(regras_pasta / n)} for n in regras_arquivos},
                 "diferencas_por_tipo": {k: n for k, n in dif.group_by("tipo").len().sort("tipo").iter_rows()},
                 "correcoes_por_tipo_e_mudanca": {f"{c}|{k}": n for c, k, n in correcoes.group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()},
