@@ -709,7 +709,7 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
 CAPITALIZATION_FLAGS = {"base_capitalizacao": "--base-capitalizacao", "regras": "--regras", "esperado": "--esperado", "saida": "--saida", "revisao": "--revisao",
                         "fre": "--fre", "eventos": "--eventos", "extremos": "--extremos", "log_auditoria": "--log-auditoria", "log_anterior": "--log-anterior",
                         "mes_cobertura": "--mes-cobertura"}
-CAPITALIZATION_REQUIRED = ("base_capitalizacao", "regras", "esperado", "saida")
+CAPITALIZATION_REQUIRED = ("base_capitalizacao", "regras", "esperado", "saida", "mes_cobertura")  # sem padrão: o último mês da própria tabela sempre tem linha
 
 
 def capitalization(args) -> dict:

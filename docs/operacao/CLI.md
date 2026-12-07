@@ -251,7 +251,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--extremos` | não |  | em capitalizacao, casos_extremos.csv da parte C (capital e patrimônio das linhas com razão acima de 100); padrão, o de 03/12/2026 |
 | `--log-auditoria` | não |  | em capitalizacao, o log da auditoria de 28/11/2026, que entra no log da marca; padrão, o da auditoria |
 | `--log-anterior` | não |  | em capitalizacao, um log já lido pela marca, listado em logs_marca.json antes do novo; padrão, Bloco 8, auditoria e capitalização única Pode repetir. |
-| `--mes-cobertura` | não |  | em capitalizacao, o mês da formação (AAAA-MM) da trava de cobertura; padrão, o último mês mensal da tabela Pode repetir. |
+| `--mes-cobertura` | não |  | em capitalizacao, o mês da formação (AAAA-MM) da trava de cobertura (obrigatório; repetível) Pode repetir. |
 
 ### `extract`
 

@@ -616,7 +616,9 @@ def executar(rotulo: str, base, regras_pasta, esperado, saida, revisao=None, fre
                    pl.read_parquet(arquivos["eventos"]), pl.read_parquet(arquivos["emissores"]), _ler_csv(arquivos["extremos"], infer_schema_length=None),
                    _ler_csv(arquivos["log_auditoria"], **texto), regras, conferidos, {k: v for k, v in sha.items() if k != "anterior"}, esp)
     tabela = out["tabela"]
-    meses = list(meses_cobertura or [tabela.filter(pl.col("finalidade") == "mensal")["ano_mes"].cast(pl.String).max()])
+    if not meses_cobertura:  # o último mês da própria tabela sempre tem linha: a trava só vale com o mês da formação dado por quem chama
+        raise SystemExit("capitalizacao pede o mês da formação da trava de cobertura (--mes-cobertura AAAA-MM)")
+    meses = list(meses_cobertura)
     cob = [cobertura(tabela, m) for m in meses]
 
     saida = _caminho(saida, raiz)

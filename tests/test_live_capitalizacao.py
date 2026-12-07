@@ -24,7 +24,7 @@ LOG_GRAVADO = ROOT / "data/audits/base_capunica_20261204/marcas/log_marca.csv"
 @pytest.fixture(scope="module")
 def ouro(tmp_path_factory):
     saida = tmp_path_factory.mktemp("capitalizacao") / "repro"
-    manifest = cap.executar("repro", ORIGEM, REGRAS, ESPERADO, saida, raiz=ROOT)
+    manifest = cap.executar("repro", ORIGEM, REGRAS, ESPERADO, saida, raiz=ROOT, meses_cobertura=["2026-10"])
     return saida, manifest
 
 
@@ -61,11 +61,11 @@ def test_o_log_da_marca_e_o_da_base_capunica_byte_a_byte(ouro):
 
 def test_rodar_de_novo_na_mesma_pasta_e_idempotente_e_outra_saida_para(ouro, tmp_path):
     saida, _ = ouro
-    assert cap.executar("repro", ORIGEM, REGRAS, ESPERADO, saida, raiz=ROOT)["ja_gravado"]
+    assert cap.executar("repro", ORIGEM, REGRAS, ESPERADO, saida, raiz=ROOT, meses_cobertura=["2026-10"])["ja_gravado"]
     (saida / "recibo.json").write_text("{}", encoding="utf8")
     try:
         with pytest.raises(SystemExit, match="existe com outras saídas"):
-            cap.executar("repro", ORIGEM, REGRAS, ESPERADO, saida, raiz=ROOT)
+            cap.executar("repro", ORIGEM, REGRAS, ESPERADO, saida, raiz=ROOT, meses_cobertura=["2026-10"])
     finally:
         (saida.with_name(saida.name + ".parcial") / "recibo.json").replace(saida / "recibo.json")
 
@@ -75,7 +75,7 @@ def test_contagem_ou_insumo_diferente_do_esperado_para(tmp_path):
     esperado["C"] = {"valor_para_vazio": 5}
     (tmp_path / "esperado.json").write_text(json.dumps(esperado), encoding="utf8")
     with pytest.raises(SystemExit, match="diferente do esperado"):
-        cap.executar("x", ORIGEM, REGRAS, tmp_path / "esperado.json", tmp_path / "saida", raiz=ROOT)
+        cap.executar("x", ORIGEM, REGRAS, tmp_path / "esperado.json", tmp_path / "saida", raiz=ROOT, meses_cobertura=["2026-10"])
     assert not (tmp_path / "saida").exists() and not (tmp_path / "saida.parcial").exists()
     rec = {k: esperado[k] for k in cap.ESPERADO_CONTAGENS} | {"insumos_sha256": {"base": "0" * 64}}
     with pytest.raises(SystemExit, match="insumo base"):
@@ -282,7 +282,7 @@ def test_o_subcomando_recusa_argumento_obrigatorio_ausente_insumo_ausente_e_flag
     with pytest.raises(SystemExit, match="capitalizacao pede --saida"):
         update.run(_args())
     with pytest.raises(SystemExit, match="insumo ausente: fre_1_lido"):
-        update.run(_args(saida=tmp_path / "s", fre=[tmp_path / "nao_existe"]))
+        update.run(_args(saida=tmp_path / "s", fre=[tmp_path / "nao_existe"], mes_cobertura=["2026-10"]))
     with pytest.raises(SystemExit, match="--saida só vale em capitalizacao"):
         update.run(_args(acao="comparar", saida=tmp_path / "s"))
     from marketdata.fundamentals.command import update_arguments

@@ -76,7 +76,7 @@ def update_arguments(parser):
     parser.add_argument("--extremos", type=Path, help=cap + "casos_extremos.csv da parte C (capital e patrimônio das linhas com razão acima de 100); padrão, o de 03/12/2026")
     parser.add_argument("--log-auditoria", dest="log_auditoria", type=Path, help=cap + "o log da auditoria de 28/11/2026, que entra no log da marca; padrão, o da auditoria")
     parser.add_argument("--log-anterior", dest="log_anterior", type=Path, action="append", help=cap + "um log já lido pela marca, listado em logs_marca.json antes do novo; padrão, Bloco 8, auditoria e capitalização única")
-    parser.add_argument("--mes-cobertura", dest="mes_cobertura", action="append", help=cap + "o mês da formação (AAAA-MM) da trava de cobertura; padrão, o último mês mensal da tabela")
+    parser.add_argument("--mes-cobertura", dest="mes_cobertura", action="append", help=cap + "o mês da formação (AAAA-MM) da trava de cobertura (obrigatório; repetível)")
 
 
 def source_arguments(parser):
