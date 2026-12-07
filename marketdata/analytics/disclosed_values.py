@@ -99,4 +99,5 @@ class DisclosedValues:
         return Cell(None if reasons else next(iter(values)),reasons,{'disclosed:'+r['id'] for r in rows},
             formula='externally_disclosed_exact_period',
             calculation={'method':'externally_disclosed_exact_period','catalog_version':self.catalog['version'],
-                'catalog_sha256':self.digest,'sources':rows,'period_start':start,'period_end':end,'cutoff':cutoff})
+                'catalog_sha256':self.digest,'sources':rows,'document':';'.join(sorted({r['document_key'] for r in rows})),
+                'period_start':start,'period_end':end,'cutoff':cutoff})

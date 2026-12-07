@@ -9,11 +9,12 @@ from types import SimpleNamespace
 import pytest
 
 from marketdata.analytics.advanced_indicators import unavailable
+from marketdata.analytics.comparability_policy import ComparabilityPolicy, result_metadata
 from marketdata.analytics.disclosed_values import DisclosedValues
 from marketdata.analytics.knowledge_quarters import Cell
 from marketdata.analytics.research_indicators import ResearchIndicators
 
-JUDGE = {'enabled': True, 'version': 'teste', 'tolerance_relative': '0.01',
+JUDGE = {'enabled': True, 'version': 'teste', 'tolerance_relative': '0.01', 'no_match': 'unavailable',
          'accepted_proofs': ['declarado', 'conciliacao', 'rotulo_sem_qualificador']}
 
 
@@ -72,6 +73,38 @@ def test_disclosed_matching_neither_leaves_na_with_cause(tmp_path):
     assert cell.value is None
     assert cell.reasons >= {'known_DVA_DFC_scope_divergence', 'disclosed_EBITDA_matches_neither_DVA_nor_DFC'}
     assert cell.calculation['disclosed_ebitda_judge']['selected'] is None
+
+
+def metadata(cell):
+    return result_metadata(cell, SimpleNamespace(history=[], comparability_policy=ComparabilityPolicy(), scope_resolution=None))
+
+
+def test_disclosed_matching_neither_becomes_the_ebitda_when_the_policy_says_so(tmp_path):
+    # decisão do pesquisador de 07/12/2026: sem par, vale o divulgado, marcado; a D&A é o divulgado menos o EBIT
+    cell = calculator(values(), [record(tmp_path, '120')], judge=JUDGE | {'no_match': 'use_disclosed'}).result_dda('2023-03-31', False)
+    assert cell.value == 20 and cell.calculation['primary_source'] == 'disclosed_EBITDA'
+    assert cell.calculation['scope_assumption']['hypothesis'] == 'ebitda_taken_from_disclosed_without_DVA_DFC_match'
+    assert cell.calculation['disclosed_ebitda_judge']['selected'] == 'disclosed' and not cell.calculation['implied_dda_negative']
+    meta = metadata(cell)
+    assert meta['evidence_class'] == 'scope_hypothesis' and 'C|IPE|1' in meta['component_documents']
+    below = calculator(values(), [record(tmp_path, '90')], judge=JUDGE | {'no_match': 'use_disclosed'}).result_dda('2023-03-31', False)
+    assert below.value == -10 and below.calculation['implied_dda_negative']
+    # o empate continua vazio
+    tie = calculator(values(), [record(tmp_path, '106')], judge=JUDGE | {'no_match': 'use_disclosed', 'tolerance_relative': '0.1'})
+    assert 'disclosed_EBITDA_judge_ambiguous' in tie.result_dda('2023-03-31', False).reasons
+
+
+def test_selection_is_labelled_as_a_scope_hypothesis(tmp_path):
+    for value, hypothesis in [('105', 'dda_source_DVA_selected_by_disclosed_EBITDA'), ('107', 'dda_source_DFC_selected_by_disclosed_EBITDA')]:
+        cell = calculator(values(), [record(tmp_path, value)]).result_dda('2023-03-31', False)
+        assert cell.calculation['scope_assumption']['hypothesis'] == hypothesis
+        assert cell.calculation['scope_assumption']['proof'] == ['rotulo_sem_qualificador']
+        assert metadata(cell)['evidence_class'] == 'scope_hypothesis'
+
+
+def test_policy_must_say_what_happens_without_a_match(tmp_path):
+    with pytest.raises(ValueError, match='no_match'):
+        calculator(values(), [record(tmp_path)], judge={k: v for k, v in JUDGE.items() if k != 'no_match'}).result_dda('2023-03-31', False)
 
 
 def test_both_within_tolerance_is_ambiguous(tmp_path):
