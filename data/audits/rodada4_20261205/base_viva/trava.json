@@ -1,0 +1,196 @@
+{
+ "tudo_ok": true,
+ "checagens": {
+  "esquema": "ok",
+  "linhas": "ok",
+  "celulas": "ok",
+  "recalculo_winsor": "ok",
+  "limites": "ok",
+  "recalculo_historico": "ok",
+  "dicionario": "ok",
+  "cenarios": "ok"
+ },
+ "colunas_retiradas_declaradas": {
+  "base_principal": [
+   "v10d_ticker"
+  ],
+  "dicionario": [],
+  "dicionario_sem_coluna": [
+   "v10d_ticker"
+  ]
+ },
+ "linhas": {
+  "novas": 0,
+  "retiradas": 0,
+  "sem_causa": 0
+ },
+ "linhas_causas": {
+  "nova": {
+   "linhas": 0,
+   "com_causa": 0
+  },
+  "retirada": {
+   "linhas": 0,
+   "com_causa": 0
+  }
+ },
+ "amostra_principal": {
+  "a": {
+   "linhas": 11771,
+   "companhias": 353
+  },
+  "b": {
+   "linhas": 11771,
+   "companhias": 353
+  },
+  "esperada": {
+   "linhas": 11771,
+   "companhias": 353
+  },
+  "a_igual_a_esperada": true,
+  "amostra_principal_mudou": false
+ },
+ "celulas_por_causa": {
+  "limites_recalculados": 26,
+  "quebras_excecoes_20261205:derivada": 20,
+  "quebras_excecoes_20261205:excecao": 3,
+  "resumo": 1
+ },
+ "fora_das_causas": [],
+ "causas_sem_celula": [
+  "camadas_escopo",
+  "camadas_escopo_metadado",
+  "camadas_linhagem",
+  "camadas_linhagem_metadado",
+  "camadas_marcas",
+  "quebras_excecoes_20261205:acompanha",
+  "quebras_excecoes_20261205:companheira",
+  "ruido"
+ ],
+ "depois_da_mestra": {
+  "ruido_fora_do_limite": [],
+  "metadado_que_muda_numero": [],
+  "marcas_vivas_mudadas": [],
+  "ok": true
+ },
+ "limites": {
+  "mudados": 4,
+  "provados": 4,
+  "sem_prova": [],
+  "excecoes_passadas_a_mestra": [
+   {
+    "variable": "asset_turnover",
+    "signal_date": "2013-12-31",
+    "reason": "propagacao:quebras_excecoes_20261205: limites de asset_turnover_winsor em 2013-12-31 (0.0 -> 0.0, 2.2218998582187437 -> 2.215170697984533); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_022012 2013-12-31 | propagacao:quebras_excecoes_20261205: limites de asset_turnover_winsor_w25 em 2013-12-31 (0.0008449763759825703 -> 0.0009013081343814091, 1.8219808846815997 -> 1.8205016581741242); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_022012 2013-12-31"
+   },
+   {
+    "variable": "asset_turnover",
+    "signal_date": "2018-12-31",
+    "reason": "propagacao:quebras_excecoes_20261205: limites de asset_turnover_winsor em 2018-12-31 (0.0 -> 0.0, 2.374604445593936 -> 2.3651217387028813); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_022012 2018-12-31 | propagacao:quebras_excecoes_20261205: limites de asset_turnover_winsor_w25 em 2018-12-31 (0.0018060430719669279 -> 0.001878284794845606, 1.685754350402051 -> 1.6833018094919938); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_022012 2018-12-31"
+   }
+  ]
+ },
+ "cenarios": {
+  "mudados": 0,
+  "provados": 0,
+  "sem_prova": []
+ },
+ "correcoes_v17_retiradas": 0,
+ "linhas_da_base_com_causa_forte": 5,
+ "configuracao_da_base": {
+  "configuracao_sha256": "cd8fa7eadd446f3a8ef8280202e6be3a4c0c221f6770dfc36097d4823fa0c365"
+ },
+ "marcas": {
+  "base_principal": {
+   "tabela": "base_principal",
+   "colunas": [
+    "capitalizacao_viva_corrigida",
+    "curadoria_pendente",
+    "ttm_perimetro_misto",
+    "exercicio_nao_civil",
+    "ttm_quebra_apresentacao"
+   ],
+   "diferentes": {},
+   "ok": true
+  },
+  "observacoes_auditadas": {
+   "tabela": "observacoes_auditadas",
+   "colunas": [
+    "capitalizacao_viva_corrigida",
+    "curadoria_pendente",
+    "ttm_perimetro_misto",
+    "exercicio_nao_civil",
+    "ttm_quebra_apresentacao"
+   ],
+   "diferentes": {},
+   "ok": true
+  }
+ },
+ "observacoes_auditadas": {
+  "linhas_so_num_lado": 0,
+  "colunas_comparadas": 732,
+  "celulas": 94,
+  "por_causa": {
+   "forte": 94
+  },
+  "exemplos_sem_causa": [],
+  "esquema": {
+   "so_a": [
+    "v10d_ticker"
+   ],
+   "so_b": [],
+   "declaradas": [
+    "v10d_ticker"
+   ]
+  },
+  "ok": true
+ },
+ "gretl": {
+  "retiradas": [],
+  "novas": [],
+  "esperadas": [],
+  "ok": true,
+  "linhas": [
+   11771,
+   11771
+  ]
+ },
+ "origem": {
+  "formacao_B": true,
+  "painel_de_escala": true,
+  "documentos": true,
+  "formacao_leu_o_painel_da_rodada4": true,
+  "camadas": {
+   "lineage": true,
+   "scope_equivalence": true,
+   "row_flags": true
+  },
+  "cadeia_antiga_citada": [],
+  "codigo": {
+   "A": "6f600349c6654be90245ea4ac67c979c6dd27a19258abebfc4ff8ad3a8b18ffe",
+   "B": "6f600349c6654be90245ea4ac67c979c6dd27a19258abebfc4ff8ad3a8b18ffe"
+  },
+  "codigo_mudou": false,
+  "ok": true
+ },
+ "sha256": {
+  "manifest.json": "22c2585ec5f45fcbc708cea91ad92a616ba46e1e6424e5bcdc55ad1932cc3c9f",
+  "config_used.json": "eb26632a518f5a32dd68fe250b0c93e84eaf37db389ac772412a39a3ce3d8659",
+  "base_principal.parquet": "fd98e7a6173fda54965055a56acd327acf7fe97958d1c3a64fb5ecd327173a43",
+  "observacoes_auditadas.parquet": "7027a9d632f13428f7d9fe7a31606a4d387e8a3c09f838dee728864565d38e46",
+  "base.json": "cd8fa7eadd446f3a8ef8280202e6be3a4c0c221f6770dfc36097d4823fa0c365"
+ },
+ "sha256_causas": {
+  "camadas_escopo.csv": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294",
+  "camadas_escopo_metadado.csv": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294",
+  "camadas_linhagem.csv": "b8226acbcc894e0dde8f1470051ca48c636a24e3dbf83be285a031ffcb2fdcde",
+  "camadas_linhagem_metadado.csv": "b8226acbcc894e0dde8f1470051ca48c636a24e3dbf83be285a031ffcb2fdcde",
+  "camadas_marcas.csv": "9c19258b827ff94572487dcdd656bb040ce87921611517ac7ab9035b473b2f53",
+  "linhas_base_nova.csv": "2fd123e9c6a5e9d851a7c8616027c33664218165ab73775a9c709d93da476425",
+  "linhas_base_retirada.csv": "2fd123e9c6a5e9d851a7c8616027c33664218165ab73775a9c709d93da476425",
+  "observacoes_auditadas_celulas.csv": "db37bfc739973e9f76717b5c5d3338f683ecbe02677543b1048c908852e5ac55",
+  "propagacao_cenarios.csv": "47405a66de05ebb0aa3e7802707a9dd14f6cecb16fc36b9668b9450b507f04ec",
+  "propagacao_limites.csv": "fc70c6dada83fc4c2bc52aa939215a3f45f658fa81243abe845b013b0eca1edb"
+ },
+ "release": "rodada4_base"
+}

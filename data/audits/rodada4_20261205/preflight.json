@@ -3,7 +3,7 @@
  "retomada": true,
  "checagens": {
   "git": {
-   "commit": "e57bc232020485a2b583adb856b7febdde2a9673",
+   "commit": "a93fc96cde449bb59a57aacda2e91528b95ac92f",
    "descende_de": "1695c84",
    "descende": true,
    "mudancas_locais": [],
@@ -16,7 +16,7 @@
    "ok": true
   },
   "disco": {
-   "livre_gb": 47.2,
+   "livre_gb": 46.6,
    "exigido_gb": 10,
    "ok": true
   },
@@ -67,9 +67,9 @@
    "ok": true
   },
   "catalogo": {
-   "latest": "capunica_base",
+   "latest": "rodada4",
    "esperado": "capunica_base",
-   "sha256_catalogo": "43062bc90d766248c465a7e5b3ee1c381035f84e844d98eb0aa626932e129a09",
+   "sha256_catalogo": "7a0aa8c06d297f98b8294e904b162926f7fd79d369c194baae4f898e944ad1b6",
    "painel": {
     "anterior": "c4dabc663d2f4ef504c21e3f78a1ccc5ab2c5b8271c604a8ccf67ff4ca4c3c28",
     "rodada3": "c4dabc663d2f4ef504c21e3f78a1ccc5ab2c5b8271c604a8ccf67ff4ca4c3c28",
@@ -78,8 +78,12 @@
    "fila_do_anterior": "curadoria_pendente.parquet",
    "fila_existe": true,
    "ocupados": {
-    "catalogo": [],
-    "data_live": [],
+    "catalogo": [
+     "rodada4"
+    ],
+    "data_live": [
+     "data/live/rodada4"
+    ],
     "staging": [
      "C:\\motor_execucoes\\vivo_rodada4"
     ]
@@ -131,6 +135,11 @@
      ],
      "excecoes_a_mais_no_arquivo": 5,
      "ok": true
+    },
+    "registro_da_rodada4": {
+     "registrado": true,
+     "anterior": "capunica_base",
+     "ok": true
     }
    },
    "ocupados_nao_aceitos": {
@@ -178,7 +187,7 @@
  },
  "protegidos_sha256": "7b46ddd94b4b36aa0354b204b5bd95b3acdd060e884faeb91ff9996e9f3f1a20",
  "identidade": {
-  "data/audits/rodada4_20261205/comum.py": "d62e993300e9c05bd64609d7e264d8d0978eb7f8b6d812bd52f00f25b1174570",
+  "data/audits/rodada4_20261205/comum.py": "5d0de5ce4a1c41c22f3c3b7568eba5c222a47fbaa58708218e20dd8f9fbd1c63",
   "data/audits/rodada4_20261205/preflight.py": "15d33d55c97735490682b8d4c2fe68c7ed430a3ce42f0fcbdf7cac7c16ceabf9",
   "data/live/quebras_excecoes.json": "ac7b545a2878c7c0772586dee5785ce2a5d6f600a6352a8a8f68f90ffa7d6a51",
   "data/live/curadoria_decisoes.json": "54baf212d74fc944f73e050911ffaf2cf39bae04c0e28685d7ed50ab388de397",
