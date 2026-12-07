@@ -1,0 +1,119 @@
+{
+ "rotulo": "mes_novo_20261207",
+ "modo": "mes_novo",
+ "ultimo_mes_congelado": "2026-09",
+ "ultimo_mes_congelado_derivado": true,
+ "linhas": 64671,
+ "congeladas": 64111,
+ "novas": 560,
+ "insumos": {
+  "base": {
+   "caminho": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet",
+   "sha256": "6810f12193029807c3ea9feb69a4490c79d651aa9d60bbd4c377ec07bcac883a",
+   "sha256_dados": "b0e81532b7a93c2125b390a5b735c3aa8aa83493b64afa2336fb4995cb4e4c12"
+  },
+  "anterior": {
+   "caminho": "data/research/ff3_capitalizacao_unica_20261203/capitalizacao_documental_contemporanea.parquet",
+   "sha256": "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714",
+   "sha256_dados": "a9d0e11b598a9b9c83c11547034b237682e7565ef6a412cc3cfa90cb3efdb11e"
+  }
+ },
+ "regras": {
+  "regras.json": {
+   "caminho": "data/live/capitalizacao/regras.json",
+   "sha256": "1ca475afe62ea172d823aa34cb69d4e1e3df0f711f886ddb7796f1dc60665ac8"
+  },
+  "conferidos.json": {
+   "caminho": "data/live/capitalizacao/conferidos.json",
+   "sha256": "9f0ae1cb53d6a3f590a87fe10a8c2ee093ae1f479e0364c3a57c7ad7897fb359"
+  },
+  "estruturais.json": {
+   "caminho": "data/live/capitalizacao/estruturais.json",
+   "sha256": "d063a5676a3fbe95b348d5a22194915283eedb9ae3368ea63b72f7b5dc1fbebd"
+  },
+  "erro_provado.csv": {
+   "caminho": "data/live/capitalizacao/erro_provado.csv",
+   "sha256": "a4156e7fa0ed37278d21a59de9203b439d7c5c6149a32be902090b88c3d6fcd6"
+  }
+ },
+ "diferencas_por_tipo": {
+  "retirada_sem_linha_nova": 1,
+  "so_na_base_nova": 44,
+  "substituida_mes_incompleto": 279,
+  "valor_diferente": 729
+ },
+ "correcoes_por_tipo_e_mudanca": {
+  "estrutural:NA:pendente_triagem|valor_para_vazio": 2,
+  "estrutural:classe_a_somar|valor_para_valor": 2
+ },
+ "retiradas_sem_linha_nova": 1,
+ "casos_para_curadoria": 16,
+ "erro_provado_congelado_nao_aplicado": 0,
+ "meses_incompletos_na_saida": [],
+ "cobertura": [
+  {
+   "mes": "2026-11",
+   "linhas": 279,
+   "mes_anterior": "2026-10",
+   "linhas_mes_anterior": 281,
+   "somem": 2
+  }
+ ],
+ "teste_c": {
+  "limite": 1000,
+  "fontes": {
+   "fre_capital": {
+    "caminho": "C:/motor_execucoes/fre_capital_20261207/fre_baixados.json",
+    "sha256": "575d2c5cd168d4b8e3b9e32228aae7cfc2fa6a177cb0a47e34a2c2b3b54dd42b",
+    "baixado_em": "2026-12-07",
+    "anos": {
+     "2010": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+     "2011": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+     "2012": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+     "2013": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+     "2014": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+     "2015": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+     "2016": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+     "2017": "cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab",
+     "2018": "7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082",
+     "2019": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+     "2020": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+     "2021": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+     "2022": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+     "2023": "d55b7a95a7e43ed8cf7f92699135d18392d261ee11f5e94b03b82376226de02d",
+     "2024": "73fb6fe5a3a98c92e883f60ee2331bf7da3d557ee289e769fe9e1cbadd444a7e",
+     "2025": "76c81b38546b4f37444c2afe15a35aa6e1b801c99bdc742784e93f3f586fe238",
+     "2026": "7341c6db7d973fe4fc626f4695351d2487001a0961869f44bf17a26ffb1a8431"
+    },
+    "anos_ausentes_aceitos": []
+   },
+   "patrimonio": {
+    "release": "rodada4_base",
+    "painel": "data/live/rodada4_base/painel_fundamentos.parquet",
+    "sha256": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
+    "conhecimento": "data/live/rodada4_base/conhecimento_celulas.parquet"
+   }
+  },
+  "por_teste_e_hit": {
+   "fora_do_alcance:patrimonio_nao_positivo|False": 74,
+   "fora_do_alcance:sem_patrimonio|False": 8,
+   "sem_valor|False": 4,
+   "testada|False": 474
+  }
+ },
+ "saidas_sha256": {
+  "capitalizacao_documental_contemporanea.parquet": "ab54ebc52655ee2fff4d75864f15847ee734f019046a341ef357c2e246b681b1",
+  "casos_para_curadoria.csv": "09a87a06c70d17e69401d637d6481b96d619b9e74f7731e7028598f26c732855",
+  "cobertura.json": "4d9e0c362d7490f9e8fd7a33fbc33e244b7be54018601d78f88643443dac3368",
+  "correcoes_mes_novo.csv": "eec0c917f78e62a6e8218cbbe7813d4370b77f3508502d29171e710e777f506d",
+  "diferencas_passado.csv": "09aa71fc5d6563f74494bcc2ed3f623f0bed729b0ce6eba1975fbbd3897a022c",
+  "log_marca.csv": "e67fe8f80ab02e789ee7bab5e6b02c12c25952d6a76843116e4cb2c982d1f8ad",
+  "logs_marca.json": "e2ba487a00d39b58604667a98674a59650fa545e8fbab15efa4a7943d5254ff4",
+  "teste_c_mes_novo.csv": "5bbd136e340b5356aefde9f5435577bcc37b97b94610a0a070158fd0a6f425d7"
+ },
+ "saidas_sha256_dados": {
+  "capitalizacao_documental_contemporanea.parquet": "e6d6c9271850062af0c2cfad92706f152345dc126c9e10012d6777d6d73f6174"
+ },
+ "fora_desta_execucao": "a parte B tem escopo fixo no passado (D6); os meses congelados ficam com o teste C já feito (FREs até 2020, D8)"
+}
+exit 0 (3s)

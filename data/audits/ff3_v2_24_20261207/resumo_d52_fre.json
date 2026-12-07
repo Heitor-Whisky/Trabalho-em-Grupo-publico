@@ -1,0 +1,38 @@
+{
+ "principal": {
+  "docs_antes": 36114,
+  "docs_depois": 36114,
+  "classificacoes_mudaram": 4,
+  "linhas_antes": 64715,
+  "linhas_depois": 64715,
+  "meses_que_mudaram": 6,
+  "companhias_meses_que_mudaram": 2
+ },
+ "contemporanea": {
+  "docs_antes": 36114,
+  "docs_depois": 36114,
+  "classificacoes_mudaram": 0,
+  "linhas_antes": 64715,
+  "linhas_depois": 64715,
+  "meses_que_mudaram": 0,
+  "companhias_meses_que_mudaram": 0
+ },
+ "retrospectiva_sem_coleta_enet": {
+  "docs_antes": 27643,
+  "docs_depois": 27643,
+  "classificacoes_mudaram": 3,
+  "linhas_antes": 64715,
+  "linhas_depois": 64715,
+  "meses_que_mudaram": 6,
+  "companhias_meses_que_mudaram": 2
+ },
+ "retrospectiva_so_documentadas": {
+  "docs_antes": 36114,
+  "docs_depois": 36114,
+  "classificacoes_mudaram": 0,
+  "linhas_antes": 64715,
+  "linhas_depois": 64715,
+  "meses_que_mudaram": 0,
+  "companhias_meses_que_mudaram": 0
+ }
+}

@@ -1,0 +1,8 @@
+company_id,especie,doc_id,tipo_doc,data_ref,data_pub,base_do_documento_antes,descartado_por_inconsistencia_antes,emitidas_antes,base_do_documento_depois,descartado_por_inconsistencia_depois,emitidas_depois,saida
+BR_CVM_019100,ON,162726,ITR,2026-09-30,2026-11-16,sem_evento_no_intervalo,false,26710356.0,pre_evento_capa_defasada,false,26710356.0,principal
+BR_CVM_022055,ON,139652,ITR,2024-03-31,2024-07-15,pre_evento_capa_defasada,true,342842912.0,sem_evento_no_intervalo,true,342842912.0,principal
+BR_CVM_025879,ON,147939,ITR,2025-03-31,2025-05-15,sem_evento_no_intervalo,true,773348000.0,pre_evento_capa_defasada,false,773348000.0,principal
+BR_CVM_025879,ON,148114,FRE,2025-05-21,2025-05-21,sem_evento_no_intervalo,true,77334806.0,sem_evento_no_intervalo,false,77334806.0,principal
+BR_CVM_019100,ON,162726,ITR,2026-09-30,2026-11-16,sem_evento_no_intervalo,false,26710356.0,pre_evento_capa_defasada,false,26710356.0,retrospectiva_sem_coleta_enet
+BR_CVM_025879,ON,147939,ITR,2025-03-31,2025-05-15,sem_evento_no_intervalo,true,773348000.0,pre_evento_capa_defasada,false,773348000.0,retrospectiva_sem_coleta_enet
+BR_CVM_025879,ON,148114,FRE,2025-05-21,2025-05-21,sem_evento_no_intervalo,true,77334806.0,sem_evento_no_intervalo,false,77334806.0,retrospectiva_sem_coleta_enet

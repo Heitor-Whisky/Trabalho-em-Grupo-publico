@@ -1,0 +1,150 @@
+{
+ "rotulo": "ff3_v2_24_20261207",
+ "data": "2026-12-07",
+ "arquivos": {
+  "camada_sha256.txt": {
+   "sha256": "d931398c37d96d95c1c534fe5f828e9899325d47b81b16106197fd9ff05ed35e",
+   "bytes": 2696
+  },
+  "capitalizacao_mensal_que_mudou_d52_fre.csv": {
+   "sha256": "8e79e70c4eea312df8ce59f977b6c6484cfdaf44c6f11cedb318a12c19a0e61a",
+   "bytes": 4472
+  },
+  "capitalizacao_mensal_que_mudou_fasa_b3.csv": {
+   "sha256": "68758c68ffde62c8734cfb6ee42f7e4a5f8145ffb6c9745b8ce6d4c3b33bcc01",
+   "bytes": 1982
+  },
+  "casos_para_curadoria.csv": {
+   "sha256": "09a87a06c70d17e69401d637d6481b96d619b9e74f7731e7028598f26c732855",
+   "bytes": 1431
+  },
+  "classificacoes_que_mudaram_d52_fre.csv": {
+   "sha256": "f1e4cfebad2ac11cba9194d811caa90989b66391511709abc90264a1c12230ba",
+   "bytes": 1271
+  },
+  "classificacoes_que_mudaram_fasa_b3.csv": {
+   "sha256": "f7ecb17a9d0f4e835b39150fac1fc4c16fcd2b3fd989cd1d18fedec2a149c2cf",
+   "bytes": 212
+  },
+  "cobertura.json": {
+   "sha256": "4d9e0c362d7490f9e8fd7a33fbc33e244b7be54018601d78f88643443dac3368",
+   "bytes": 174
+  },
+  "coleta_b3_faltantes_20261207_manifest.json": {
+   "sha256": "51c5eee759b6309c09f355f63b98ea85bc35f1d6ce586b15c71d68bf0852b4e7",
+   "bytes": 1814
+  },
+  "coleta_b3_faltantes_20261207_pedido.json": {
+   "sha256": "39f18266f023c96d8b0380b9009027c745716d07e3846d12e71177178c890945",
+   "bytes": 2210
+  },
+  "coleta_b3_fasa_20261207_manifest.json": {
+   "sha256": "300050306b24f98a8cd619ab79a78defa1f3071f1ede8a3dca03cc4d29bee564",
+   "bytes": 551
+  },
+  "coleta_b3_fasa_20261207_pedido.json": {
+   "sha256": "eea99c5c0ee6ca8d6b29d3c923cd0e55f92b373411f2042505575857c8bbbadc",
+   "bytes": 1670
+  },
+  "correcoes_mes_novo.csv": {
+   "sha256": "eec0c917f78e62a6e8218cbbe7813d4370b77f3508502d29171e710e777f506d",
+   "bytes": 1742
+  },
+  "diferencas_passado.csv": {
+   "sha256": "09aa71fc5d6563f74494bcc2ed3f623f0bed729b0ce6eba1975fbbd3897a022c",
+   "bytes": 124791
+  },
+  "efeitos_camada_outubro.json": {
+   "sha256": "28ba171c20cf6d12cdacfcad5ac8472433af222bfe31b4c49abc42efda2c19b8",
+   "bytes": 2105
+  },
+  "LEIA_ME.md": {
+   "sha256": "fd0bc4838747979d18ded2fa9666fced4cb5d5f092c12ff1d91865db0480134c",
+   "bytes": 18243
+  },
+  "manifest_mes_novo.json": {
+   "sha256": "04fa40e3f8ec2a0db7b028eca4a454d613fc5849db9d3464cde13c696fafa19f",
+   "bytes": 5479
+  },
+  "mes_novo.log": {
+   "sha256": "3e21affb89a473a2511f09029cd6a88d40b199959baeee73796af007653935cd",
+   "bytes": 5486
+  },
+  "mes_novo_fasa.log": {
+   "sha256": "04fa40e3f8ec2a0db7b028eca4a454d613fc5849db9d3464cde13c696fafa19f",
+   "bytes": 5479
+  },
+  "MUDANCAS_V2_24.md": {
+   "sha256": "0b167ddfd27d5c74ca84b8e241ac57575b082111765551031cd44d9a0d94b559",
+   "bytes": 35255
+  },
+  "pytest_v224.log": {
+   "sha256": "aa267a4ca2426279aa9407df4220384c87d5e2471b08894b5e41c1e2a020bc67",
+   "bytes": 113
+  },
+  "pytest_v224_fasa.log": {
+   "sha256": "35c9bd3933efefed9367ec280c68349e280632e2bef6839c19dc0b2eeec969d4",
+   "bytes": 108
+  },
+  "registro_corte.json": {
+   "sha256": "8c06b3c5aeea0c8df8ec884e73c7ffca56c7cf9809231ffde7da29cd5bc95b2b",
+   "bytes": 35509
+  },
+  "registro_corte_eventos_b3.json": {
+   "sha256": "add581c07dba2c48c85a35e7e3c26268899702622a7c44ccc457d8a5110fb6e3",
+   "bytes": 4204
+  },
+  "resumo_d52_fre.json": {
+   "sha256": "efa228939fc684a3d7db60805b3184a3b388d31a83fbd50307f5d4f42d1693db",
+   "bytes": 927
+  },
+  "resumo_fasa_b3.json": {
+   "sha256": "d41d05b94a1fcce0be1f4efcdbefd00044555c74bb488f471d2d724f6c67f27e",
+   "bytes": 927
+  },
+  "run_all.log": {
+   "sha256": "5299dbe0ca518c38c91df2d60347b4166bc565703c1f2751fcd0e05ef7b215b9",
+   "bytes": 9224
+  },
+  "run_all_fasa.log": {
+   "sha256": "b985d0dc63c7ce3341ada343032d5f85f4d723925b140e91fd34612ea6efe8a4",
+   "bytes": 6320
+  },
+  "run_all_retomada_e15.log": {
+   "sha256": "6e7afcc7155faadcd98a80876bb1a382547625f6fd7776fcaaeced06f82d533f",
+   "bytes": 192
+  },
+  "sha256_py_arvore_toda.txt": {
+   "sha256": "75df75d7a64e8b69ee3504a45208ddbca11be2083f1447c24c6ffb270e1fbefc",
+   "bytes": 30632
+  },
+  "sha256_py_scripts_e_camada.txt": {
+   "sha256": "41eddc7c10e09175f3c55f43136c57e323cfa476ae509968a5a1afdc4e6a74bc",
+   "bytes": 6841
+  },
+  "trocas_de_ordem.json": {
+   "sha256": "5a9f31f38ca97a0fa188996ccc02fd9f7d2b2b52b63d99fa461d817e78690210",
+   "bytes": 14922
+  }
+ },
+ "insumos": {
+  "registro_corte.json (ff3_v2_24/insumos_corte_20261130)": "8c06b3c5aeea0c8df8ec884e73c7ffca56c7cf9809231ffde7da29cd5bc95b2b",
+  "capitalizacao_unica_anterior (data/research/ff3_capitalizacao_unica_20261203/capitalizacao_documental_contemporanea.parquet)": "360f93d5bbc3dbada1077e76e5bd621b1ed98b26ac39e028736d6b5aaced9714",
+  "regras, FRE e patrimônio do mês novo": "ver manifest_mes_novo.json"
+ },
+ "codigo": {
+  "ff3_v2_24 scripts e camada_dados/scripts (71 .py)": "41eddc7c10e09175f3c55f43136c57e323cfa476ae509968a5a1afdc4e6a74bc",
+  "ff3_v2_24 árvore toda (259 .py)": "75df75d7a64e8b69ee3504a45208ddbca11be2083f1447c24c6ffb270e1fbefc",
+  "marketdata (mês novo)": "git aff154030c1733c041e98ef35be3bfd0cdd74e32"
+ },
+ "saidas": {
+  "ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet": "b838dab897ee95d563b5e11b02f5dc62652035cf7b8ad896f619840979c20b97",
+  "ff3_v2_24/dados/capitalizacao_documental.parquet": "69565c2f41eb2bdd17fbb9b527d20c5b3279cbb2548479aa692cd5ea9370e948",
+  "ff3_v2_24/manifest.json": "c58a224705c03d0f466786c6ff3b4a4c36557e20349192008c6a8eee23f0df84",
+  "ff3_v2_24/RELATORIO_V2_24.md": "4452997495edfe0fdde1a531e766922d34042499fd170490f3a0369312f399df",
+  "ff3_v2_24/MUDANCAS_V2_24.md": "0b167ddfd27d5c74ca84b8e241ac57575b082111765551031cd44d9a0d94b559",
+  "camada_dados/dados (30 parquets)": "ver camada_sha256.txt",
+  "C:/motor_execucoes/capitalizacao_mes_novo_fasa_20261207/capitalizacao_documental_contemporanea.parquet": "c4b3405bc854a27b5162e794c1bfec42b422a96fdb71465516d2305b4c8b83d0",
+  "C:/motor_execucoes/capitalizacao_mes_novo_fasa_20261207/manifest.json": "04fa40e3f8ec2a0db7b028eca4a454d613fc5849db9d3464cde13c696fafa19f"
+ }
+}
