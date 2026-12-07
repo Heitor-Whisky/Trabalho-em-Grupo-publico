@@ -1,0 +1,237 @@
+{
+ "nome": "rodada4_base",
+ "anterior": "rodada4",
+ "rodada": "C:\\motor_execucoes\\vivo_rodada4",
+ "criado_em": "2026-12-07T09:08:33+00:00",
+ "documentos_da_rodada": "C:\\motor_execucoes\\vivo_rodada4\\insumos\\documents_v16.parquet",
+ "companhias_com_entrada_nova": [],
+ "companhias_com_leitura_mudada": 0,
+ "versoes_fora": {
+  "versoes": [
+   "BR_CVM_024260|DFP|2022-12-31|1|124210",
+   "BR_CVM_024260|ITR|2026-06-30|1|160180"
+  ],
+  "reescritas_pit": 0
+ },
+ "versoes_substituidas_citadas": [
+  {
+   "chave": "BR_CVM_011207|DFP|2012-12-31|1|36116",
+   "entrega": "2014-04-04",
+   "substituta": "BR_CVM_011207|DFP|2012-12-31|2|36134"
+  }
+ ],
+ "corte_reapresentado": "2026-11-24",
+ "companhias_pelo_corte": {},
+ "pit_no_rewrite": {
+  "contra": "release capunica_base",
+  "celulas_conferidas": 3164994,
+  "reescritas": 0,
+  "reescritas_por_regra": {},
+  "reescritas_versoes_fora": 0
+ },
+ "regras": [
+  {
+   "id": "quebras_excecoes_20261205",
+   "data": "2026-12-05",
+   "decisao": "pesquisador, 05/12/2026: nota explicativa de documento conhecido no corte vale como prova da ponte de reclassificação; as cinco células lidas nos documentos entram como exceção",
+   "arquivo": "data/live/regras_release/quebras_excecoes_20261205.json",
+   "sha256": "7d68a17587d65fd91c44e1025ce68316278fd1bb25c16d8e4ffbdcb8c9a8ca7b",
+   "documentos": [
+    "data/audits/receita_ttm_011207_022012_20261205/prova.md",
+    "data/live/quebras_excecoes.json",
+    "docs/operacao/ATUALIZACAO.md"
+   ],
+   "reescritas_pit": 0,
+   "linhas_de_colunas_mudadas": 77,
+   "colunas_mudadas": [
+    "asset_turnover_ttm",
+    "ebit_margin_ttm",
+    "ebitda_margin",
+    "ebitda_margin_estimated",
+    "net_margin_ttm",
+    "revenue_ttm",
+    "revenue_ttm__gap",
+    "revenue_ttm__gap_cause",
+    "revenue_ttm__route_class",
+    "revenue_ttm_restated",
+    "revenue_ttm_yoy_panel",
+    "revenue_ttm_yoy_panel__gap",
+    "revenue_ttm_yoy_panel__gap_cause",
+    "revenue_ttm_yoy_panel__gap_operand",
+    "revenue_ttm_yoy_panel__prior_restated",
+    "revenue_ttm_yoy_panel__prior_restatement_pct",
+    "revenue_ttm_yoy_panel__route_class",
+    "revenue_ttm_yoy_panel_restated",
+    "revenue_ttm_yoy_panel_restated__basis_alert",
+    "round7__revenue_ttm"
+   ],
+   "falhas_de_lacuna_explicadas": 0
+  }
+ ],
+ "colunas_de_resumo": {
+  "core_internal_gap_count": 7,
+  "core_internal_gap_variables": 7,
+  "variables_known_later": 1,
+  "variables_mixed_scope": 2
+ },
+ "chaves_novas": 0,
+ "linhas": 19537,
+ "companhias": 430,
+ "curadoria_pendente": 0,
+ "curadoria": {
+  "novos": 4,
+  "carregados": 0,
+  "linha_nova_nao_carregada": 0,
+  "painel_inteiro_nao_carregado": 0,
+  "encerrados_por_documento": 0,
+  "encerrados_por_versao_nova": 0,
+  "fora_por_decisao": 4,
+  "decisoes_sem_achado": [],
+  "por_estado": {}
+ },
+ "curadoria_decisoes": {
+  "arquivo": "data/live/curadoria_decisoes.json",
+  "sha256": "54baf212d74fc944f73e050911ffaf2cf39bae04c0e28685d7ed50ab388de397",
+  "decisoes": 11
+ },
+ "companhias_propostas": {
+  "companhias": 107,
+  "atendem_regra_do_universo": 0,
+  "motivos": {
+   "sem ação no FCA": 46,
+   "estreia em 2026": 2,
+   "negociação só em balcão": 22,
+   "sem pregão no lote padrão desde 2011": 37
+  },
+  "fontes": {
+   "cadastro": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\cad\\cad_cia_aberta.csv",
+   "fca": [
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2020.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2021.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2022.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2023.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2024.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2025.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2026.zip"
+   ],
+   "cotahist": "data/research/cotahist_vista_v11_20261004/anos/*.parquet"
+  }
+ },
+ "celulas_conhecidas_depois": 1854,
+ "celulas_com_valor": 2342881,
+ "arquivos": {
+  "panel": "painel_fundamentos.parquet",
+  "dictionary": "dicionario.parquet",
+  "companies": "empresas_rodada4.parquet",
+  "columns": "colunas.csv",
+  "knowledge": "conhecimento_celulas.parquet",
+  "restated_knowledge": "pit_vs_reapresentado.parquet",
+  "lineage": "linhagem_pit.parquet",
+  "lineage_restated": "linhagem_reapresentado.parquet",
+  "gap_cells": "lacunas_celulas.parquet",
+  "signatures": "assinaturas_companhias.parquet",
+  "curation": "curadoria_pendente.parquet",
+  "documents": "documentos.parquet"
+ },
+ "mercado": {
+  "instruments": "data/research/simbolos_bloco8_20261126/candidatos_bloco8.csv",
+  "ticker_windows": "data/research/simbolos_bloco8_20261126/janelas_ticker_bloco8.csv",
+  "symbol_dates": "data/research/simbolos_bloco8_20261126/tickers_b3_bloco8.csv",
+  "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"
+ },
+ "mercado_de": "data/research/simbolos_bloco8_20261126",
+ "painel_de": "rodada4",
+ "base": {
+  "pasta": "data/live/bases/viva_20261125_rodada4",
+  "arquivos": {
+   "formation_rows": "data/live/bases/viva_20261125_rodada4/observacoes_auditadas.parquet"
+  },
+  "sha256": {
+   "base_principal.parquet": "fd98e7a6173fda54965055a56acd327acf7fe97958d1c3a64fb5ecd327173a43",
+   "observacoes_auditadas.parquet": "7027a9d632f13428f7d9fe7a31606a4d387e8a3c09f838dee728864565d38e46",
+   "config_used.json": "eb26632a518f5a32dd68fe250b0c93e84eaf37db389ac772412a39a3ce3d8659"
+  }
+ },
+ "conferencias": {
+  "conferir_leitura": {
+   "ok": true,
+   "relatorio": "C:\\motor_execucoes\\vivo_rodada4_base\\publicacao\\release\\conferencias\\conferencia_leitura.json",
+   "erro": null
+  },
+  "conferir_catalogo": {
+   "ok": true,
+   "relatorio": "C:\\motor_execucoes\\vivo_rodada4_base\\publicacao\\release\\conferencias\\conferencia_catalogo.json",
+   "erro": null
+  }
+ },
+ "sha256": {
+  "assinaturas_companhias.parquet": "7e87c4aeb91d65fecd4ad4a3cf89d3f465e2660af106b5ba1b1eb6b42a509e79",
+  "cobertura_nova_vs_capunica_base.csv": "62a385c42cd0272c311ef030327967ab6cc4e5a82d9ea2759279350509f137fa",
+  "cobertura_nova_vs_capunica_base.parquet": "353e85d60dcced28da88dc56bb9a9354317c6692954d4ee5b2a3c645aa5729c8",
+  "cobertura_variavel.csv": "3181cfac7f03a145e455d76099dda16a32d038453f00db4a83b74bd02741e10d",
+  "cobertura_variavel.parquet": "cf2b8b6fcdc9baff133dd8ab83f36de874ea4f74d17c9f2a5497135952edb64e",
+  "colunas.csv": "0ba29b885e1f6782b3485b8d37f7319435d88cae858a9583cbd76a0ded84e2bf",
+  "companhias_propostas.csv": "e7ffa2e73b11562f9439f2c275d2d63b9ad83a004d68bf7f2417a5b274d908f2",
+  "comparacao_capunica_base.csv": "8259212162855c53cb8217e415cf70bc3b9b8cbb4f5844828c64a4131e4e99ed",
+  "comparacao_capunica_base.parquet": "ee0ee2d4cd93a8f3459b5b1eef01a4edf188032839ca11b97c8f03df3852074d",
+  "conferencias/conferencia_catalogo.json": "9c94a1b9cc066941ba33d26370298a9218fc7f71e0cbe677eda1cdd4637f2222",
+  "conferencias/conferencia_leitura.json": "df2922b33f4622d251953e2ba0157357c5136b701e4f2f9b2017746bf0a5da39",
+  "conhecimento_celulas.parquet": "b0bb00ee14227ce72da6f42fe25a5c759bee6acf0a2c7610f9e810f164e39a01",
+  "crescimento_base_unica_resumo.csv": "5ff45bb232ee314aec841e6b513f2bb25f71ba2debd0143bffdc59a84cb8a2f0",
+  "crescimento_base_unica_resumo.parquet": "ceaf7a7145f43bac8d7cd2ede25634176224a51174f51b4c95cf225cd6a542de",
+  "curadoria_pendente.parquet": "4e5cf82abd539092a41eed98576bc9d9388ad0cc38979e8f29874184475de414",
+  "dicionario.csv": "6b976081b5bf8fd8f0c3c76193f101c6c912ea10d17b68beb8c0ff97a295cf0c",
+  "dicionario.parquet": "9b4dca3da499e7e8f5ef19da6f2305bef0d91a2e6d433e828ccf2d5dcfe340f8",
+  "disponibilidade_temporal.csv": "1140d146e63cb2e29aefa469047cf9af902f14879062924047bc44341751985f",
+  "disponibilidade_temporal.parquet": "442813efff545b2769f9e034d417bbfc15481ec46a18b4d43e4e962d3ceddf41",
+  "documentos.parquet": "239de767605f440eff18c688a98c1e2a6031c8ca97a98c9be02f553931ba53f0",
+  "empresas_rodada4.parquet": "bacc60a2265907df799a1657b115754316a706a5f17adbc967b4e069a9a7644d",
+  "exportacao_documentada.json": "ebdde97a73689ca92027d3d09138d1323702365a9d9d513ad0eb03ae02804051",
+  "icpc09_concordancia.csv": "e7a746b01ddd8189a9a9a7928932bf7773c8bca3fbd4162c40881f266157b18f",
+  "icpc09_concordancia.parquet": "0f0a0dd0cac2010ea91e80058957e74d30e846d27f4ff2c0886e9805216bb2d5",
+  "lacunas_celulas.parquet": "556f9d957008fed9717a553e92d31147e3ccf59571beeeb96a6f2c6cd505c70e",
+  "lacunas_internas.csv": "2e4e29cd049e951be95c54a52c0405da3c13c88bf68d6732fc78e6ecc1d902e3",
+  "lacunas_internas.parquet": "56b7626f59fc2b354033acd21e96a1aae405cadb2cfb4ae917af05a38d05e0e8",
+  "lacunas_taxonomia.csv": "d5ff6ba4bc129573e8c35a9b464c3e88fdb0619cf144d5839c0a01adf5409c0b",
+  "lacunas_taxonomia.parquet": "ade9027818675868cb282c3b4c03b5800f63fef52414e423295a61f6f52ea1a0",
+  "linhagem_pit.parquet": "3795660cbd55ed98574b011f08c051ade5ecd57b4db54f59593002dba640bc2d",
+  "linhagem_reapresentado.parquet": "0dbdd4eccfcbfbc60a886e68ae21094a348e3357914fc42f4ba2a4012dfdf689",
+  "manifest.json": "a7f18b5dab3705bb49b93598ed38f3d3ceedb815d383f9ca37f782f2a2d9fe26",
+  "mudancas_vs_capunica_base.csv": "96eace752c84b9a4a9e2646a2a33d53aee90948a358dd0385fb1420d4b6326e5",
+  "mudancas_vs_capunica_base.parquet": "09cb5309b68b1aeed4d0cd49aa134782b82ccdba1cdc63ceb427e7a344011a3a",
+  "orientacoes.json": "f8b5e73b07714fb0ec60e16ed3dc8dc5d8efa61cdcaf4ac8d9c6ed1e38907592",
+  "painel_fundamentos.csv": "ff4fcc537a0d31a3ed21bca1e93e5b80de1e0f8707bced06927175fac3bd24a1",
+  "painel_fundamentos.parquet": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
+  "painel_reapresentado.parquet": "3a6ae75567304f0d8d30f488730fef8fbfd369fa0a68cc8d469e588a1f299b5e",
+  "pit_vs_reapresentado.csv": "7fbd5fe8566280e5d3664a159014e08d7f68ba21d41b618ca7a479134da831a6",
+  "pit_vs_reapresentado.parquet": "03cbca19e60465122be9aa3c0eb3c750ad8b9843fe04ee1553b2d342e405ae14",
+  "pit_vs_reapresentado_resumo.csv": "202116b3d6c2b37847c171c063b3828708440165955881b42447a319a964aae5",
+  "pit_vs_reapresentado_resumo.parquet": "c15852fd9e0fbaf5d53e772ca35e42b0d6739f1d6c524e50f26e9d78c3936d87",
+  "qualidade/painel_escala_suspeita.parquet": "8b9d4d62dc82c0b82ed8e18e71c474f24088d6555f7e1b7b845f0a4af85a507d",
+  "qualidade/painel_escala_transicoes.parquet": "b77091f8537d83f7f1f9e2364a1e6d4e97e511f9396b16b46434cf86fe94ebe2",
+  "qualidade/painel_identidade_contabil.parquet": "d17974f2fb70c51a81847d1324275d3f9085f0bc8589ed4adfc07dae95c6190a",
+  "qualidade/painel_lacunas_identidade.parquet": "24bd17812c657eedb52f92f4eeb3dec9cf7a5d9e7ad2caa266b01fde11bc10ac",
+  "qualidade/qualidade.json": "7fabfd0abd9404352276fab4aa5f0bdf2ee976d198a8585bdba2c1d60e076271",
+  "trava_vs_capunica_base.csv": "50dd59f922ce47cabe4bfc3905ef79234515544ce36314a76d96fd897b76c9ba",
+  "trava_vs_capunica_base.parquet": "83786327492f6e7fc18beef4fc319033b70c18fa59f94c1fe4ad6a1ec5da0068"
+ },
+ "files": {
+  "panel": "data/live/rodada4_base/painel_fundamentos.parquet",
+  "dictionary": "data/live/rodada4_base/dicionario.parquet",
+  "companies": "data/live/rodada4_base/empresas_rodada4.parquet",
+  "columns": "data/live/rodada4_base/colunas.csv",
+  "knowledge": "data/live/rodada4_base/conhecimento_celulas.parquet",
+  "restated_knowledge": "data/live/rodada4_base/pit_vs_reapresentado.parquet",
+  "lineage": "data/live/rodada4_base/linhagem_pit.parquet",
+  "lineage_restated": "data/live/rodada4_base/linhagem_reapresentado.parquet",
+  "gap_cells": "data/live/rodada4_base/lacunas_celulas.parquet",
+  "signatures": "data/live/rodada4_base/assinaturas_companhias.parquet",
+  "curation": "data/live/rodada4_base/curadoria_pendente.parquet",
+  "documents": "data/live/rodada4_base/documentos.parquet",
+  "instruments": "data/research/simbolos_bloco8_20261126/candidatos_bloco8.csv",
+  "ticker_windows": "data/research/simbolos_bloco8_20261126/janelas_ticker_bloco8.csv",
+  "symbol_dates": "data/research/simbolos_bloco8_20261126/tickers_b3_bloco8.csv",
+  "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv",
+  "formation_rows": "data/live/bases/viva_20261125_rodada4/observacoes_auditadas.parquet"
+ }
+}
