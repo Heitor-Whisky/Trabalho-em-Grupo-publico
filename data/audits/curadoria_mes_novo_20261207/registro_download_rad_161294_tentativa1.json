@@ -1,0 +1,12 @@
+[
+ {
+  "doc": "161294",
+  "url": "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161294",
+  "http": 200,
+  "arquivo": "161294_resposta.bin",
+  "bytes": 297,
+  "sha256": "a3c50413490bac3046ecc1fb5d45a7c1b6c3ea164cc9ce59cd59acd92b75848e",
+  "baixado_em": "2026-12-07T16:53:36.167139+00:00",
+  "status": "nao_zip"
+ }
+]

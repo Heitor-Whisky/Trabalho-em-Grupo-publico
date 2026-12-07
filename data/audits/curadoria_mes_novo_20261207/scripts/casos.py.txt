@@ -1,0 +1,11 @@
+import sys, polars as pl
+t = pl.read_parquet(sys.argv[1])
+c = pl.read_csv(sys.argv[2], infer_schema_length=0)
+ids = c["company_id"].unique().to_list()
+x = t.filter(pl.col("company_id").is_in(ids), pl.col("finalidade") == "mensal", pl.col("ano_mes") >= "2026-09")
+cols = ["company_id", "ano_mes", "me_documental", "mktcap_serie_v2", "classe_pn_fora_do_conjunto"]
+for e in ("ON", "PN", "PNA", "PNB"):
+    cols += [f"q_{e}", f"p_{e}", f"doc_{e}", f"tipo_doc_{e}", f"pub_{e}", f"ref_{e}", f"n_eventos_{e}", f"base_documento_{e}"]
+cols = [k for k in cols if k in x.columns]
+for r in x.sort("company_id", "ano_mes").select(cols).iter_rows(named=True):
+    print({k: v for k, v in r.items() if v is not None and v != 0})

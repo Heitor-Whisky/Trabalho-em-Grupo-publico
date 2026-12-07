@@ -1,0 +1,21 @@
+"""Baixa pacotes do RAD da CVM por ID (dados não confiáveis: grava bytes, nunca executa). Uso: python -I baixar_rad.py <pasta nova> <id>..."""
+import hashlib, io, json, sys, time, zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+import httpx
+D = Path(sys.argv[1]); D.mkdir(parents=True, exist_ok=True)
+URL = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
+reg = []
+with httpx.Client(timeout=120, follow_redirects=False, headers={"User-Agent": "Mozilla/5.0"}) as c:
+    for i in sys.argv[2:]:
+        r = c.get(URL.format(int(i)))
+        b = r.content
+        st = "nao_zip"
+        if b[:4] == b"PK\x03\x04":
+            st = "ok" if zipfile.ZipFile(io.BytesIO(b)).testzip() is None else "zip_corrompido"
+        nome = f"{int(i)}.zip" if st == "ok" else f"{int(i)}_resposta.bin"
+        (D / nome).write_bytes(b)
+        reg.append(dict(doc=i, url=URL.format(int(i)), http=r.status_code, arquivo=nome, bytes=len(b), sha256=hashlib.sha256(b).hexdigest(), baixado_em=datetime.now(timezone.utc).isoformat(), status=st))
+        print(reg[-1], flush=True)
+        time.sleep(5)
+(D / "registro_download.json").write_text(json.dumps(reg, ensure_ascii=False, indent=1), "utf8")

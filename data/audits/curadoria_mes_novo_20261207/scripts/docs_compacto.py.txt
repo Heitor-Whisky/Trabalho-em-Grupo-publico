@@ -1,0 +1,11 @@
+import sys, datetime as dt, polars as pl
+from pathlib import Path
+V = Path(sys.argv[1])
+D = pl.read_parquet(V / "variantes" / "contemporanea" / "dados" / "acoes_docs_emitidas.parquet")
+for cid in sys.argv[2:]:
+    x = D.filter(pl.col("company_id") == cid, pl.col("data_pub") >= dt.date(2025, 9, 1)).sort("data_pub", "especie")
+    print("==", cid)
+    for r in x.iter_rows(named=True):
+        print(r["especie"], r["tipo_doc"], r["doc_id"], "v", r["versao"], "ref", r["data_ref"], "pub", r["data_pub"], "q", r["emitidas"], "doc", r["emitidas_no_documento"],
+              "x1000" if r["escala_corrigida_x1000"] else "", r["base_do_documento"], r["estado_emitidas"], "DESC" if r["descartado_por_inconsistencia"] else "", r["evidencia_exclusao"],
+              "util", r["utilizavel_desde"], "vig", r["vigencia_inicio"], r["vigencia_fim"], "ev", r["evento_pos_aprovado_em"], r["evento_pos_razao"])

@@ -1,0 +1,15 @@
+"""Linhas dos documentos pedidos nos zips da CVM (só leitura). Uso: python -I -X utf8 docs_zip.py <zip> <id_doc>[,<id_doc>...]"""
+import csv, io, sys, zipfile
+zp, ids = sys.argv[1], set(sys.argv[2].split(","))
+z = zipfile.ZipFile(zp)
+alvo = ("capital_social", "composicao_capital", "distribuicao_capital", "_aberta_20", "acao_entregue")
+for n in z.namelist():
+    if not any(a in n for a in alvo):
+        continue
+    r = csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin1"), delimiter=";")
+    linhas = [row for row in r if row.get("ID_DOC") in ids or row.get("ID_Documento") in ids]
+    if not linhas:
+        continue
+    print("##", n, len(linhas))
+    for row in linhas[:40]:
+        print({k: v for k, v in row.items() if v not in ("", None) and k not in ("CNPJ_CIA", "DENOM_CIA", "Nome_Companhia", "CNPJ_Companhia")})
