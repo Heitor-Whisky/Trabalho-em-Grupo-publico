@@ -109,11 +109,18 @@ def extra_row_scenarios(spec,audit,sample,state,bounds,cfg,inputs,groups=None):
         companies=set(sample.company_id)|set(t.company_id);refs=pd.concat([sample.reference_date.astype(str),t.reference_date.astype(str)])
         lines.append(dict(scenario=label,observations=len(sample)+len(t),companies=len(companies),reference_first=refs.min(),reference_last=refs.max(),
                           added_rows=len(t),mean_return_pct=float(np.mean(np.concatenate([sample.return_future_pct.to_numpy(dtype=float),np.asarray(returns,dtype=float)])))))
+    last_trade=[]
     if spec.get('delisting'):
         if state is None:raise ValueError('extra_row_scenarios.delisting requer company_coverage')
         rows=qf.delisting_rows(state,audit)
         for r in (spec['delisting'] if isinstance(spec['delisting'],dict) else {}).get('returns_pct',[-30,-100]):
             add(f"deslistagem_{'menos_' if r<0 else ''}{abs(int(r))}",rows,[float(r)]*len(rows),f'retorno de {r:g}% atribuído à janela do fim da negociação')
+        # B1 of 08/12/2026: a main-sample window priced at the last trade (no documented terminal value) takes the assumed returns too.
+        marked=sample.loc[sample.price_source.eq('last_trade_marked')] if 'price_source' in sample else sample.iloc[:0]
+        for r in (spec['delisting'] if isinstance(spec['delisting'],dict) else {}).get('last_trade_returns_pct',[]):
+            last_trade.append(dict(label=f"deslistagem_ultimo_negocio_{'menos_' if r<0 else ''}{abs(int(r))}",
+                                   rows=marked[['company_id','formation_date']].assign(return_pct=float(r)).to_dict('records'),
+                                   note=f'retorno de {r:g}% no lugar do último negócio nas janelas de saída sem valor documentado'))
     if spec.get('e10_bounds'):
         reconstructions=pl.read_csv(inputs['e10_reconstructions'],infer_schema_length=0).to_pandas()
         rows=qf.e10_rows(audit,reconstructions,cfg['horizon_months'],return_steps(cfg))
@@ -128,8 +135,8 @@ def extra_row_scenarios(spec,audit,sample,state,bounds,cfg,inputs,groups=None):
         main=sample[['company_id']].assign(_fd=pd.to_datetime(sample.formation_date))
         if len(rows.merge(main,on=['company_id','_fd'])):raise ValueError(f"extra_row_scenarios.fixed_rows {fixed['label']}: observação já na amostra principal")
         add(fixed['label'],rows.drop(columns=['_fd']),rows.return_pct.to_numpy(dtype=float),fixed.get('note',''))
-    for fixed in spec.get('replaced_rows') or []:  # v17: a documented alternative return for rows that stay in the main sample
-        keys=pd.DataFrame(fixed['rows'])[['company_id','formation_date','return_pct']].rename(columns={'return_pct':'_alternative'})
+    for fixed in (spec.get('replaced_rows') or [])+last_trade:  # v17: a documented alternative return for rows that stay in the main sample
+        keys=pd.DataFrame(fixed['rows']).reindex(columns=['company_id','formation_date','return_pct']).rename(columns={'return_pct':'_alternative'})
         keys['_fd']=pd.to_datetime(keys.pop('formation_date'))
         main=sample.assign(_fd=pd.to_datetime(sample.formation_date)).merge(keys,on=['company_id','_fd'],how='left',validate='one_to_one')
         if main._alternative.notna().sum()!=len(keys):raise ValueError(f"extra_row_scenarios.replaced_rows {fixed['label']}: observação fora da amostra principal")

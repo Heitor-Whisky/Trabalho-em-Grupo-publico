@@ -229,3 +229,20 @@ def test_a_ttm_that_held_a_revenue_presentation_break_is_marked_with_or_without_
         {"company_id": "C", "reference_date": "2025-03-31", "variable": "revenue_ttm"},
         {"company_id": "D", "reference_date": "2025-03-31", "variable": "assets", "reasons": [base.BREAK_CAUSE]}])
     assert sorted(base.presentation_break(trail).rows()) == [("A", "2025-03-31", "revenue_ttm"), ("B", "2025-03-31", "revenue_ttm")]
+
+
+def test_debt_without_leases_rewrites_every_debt_feature_of_the_v17_configuration():
+    import json
+    from pathlib import Path
+
+    from marketdata.live.base import debt_without_leases, lineage_variables
+
+    cfg = json.loads(Path("examples/prepare_didactic_panel_v17.json").read_text("utf8"))
+    out = debt_without_leases(cfg)
+    debt = [f for f in out["features"] + [f for _, p in out["sensitivity_scenarios"] for f in p.get("features", [])] if f["name"] == "debt_assets_pct"]
+    assert len(debt) == 5 and {f["source"] for f in debt} == {"gross_debt_without_leases"}
+    assert all("gross_debt_without_leases" in f["component_units"] and "financial_debt_identified" not in f["component_units"] for f in debt)
+    assert "gross_debt_without_leases" in lineage_variables(out) and "financial_debt_identified" not in lineage_variables(out)
+    assert cfg["features"][5]["source"] == "financial_debt_identified"  # the input is not changed
+    with pytest.raises(ValueError):
+        debt_without_leases(out)

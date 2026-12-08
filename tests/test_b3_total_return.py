@@ -73,6 +73,26 @@ def test_cash_and_split_follow_yahoo_convention_and_anchor_last_close():
     assert out["adjustment_segment"].to_list() == [0] * 5
 
 
+def test_canonical_cash_formula_counts_the_cash_received_on_the_ex_day():
+    # Decision of 08/12/2026 (B4): (P + D) / P_previous instead of P / (P_previous - D). A 30% dividend on a 10 close, ex price 8:
+    # reinvest gives 8 / 7 = 14.3%, canonical (8 + 3) / 10 = 10%.
+    b = bars([10.0, 10.0, 8.0, 8.8])
+    c = cash([dict(valueCash="3,0", lastDatePriorEx="03/03/2020")])
+    s = stock([dict(label="DESDOBRAMENTO", factor="100,0", lastDatePrior="04/03/2020")])
+    old, _ = total_return(b, c, EMPTY_STOCK)
+    new, _ = total_return(b, c, EMPTY_STOCK, cash_formula="canonical")
+    ratio = lambda out: [out["adjusted_close"][i] / out["adjusted_close"][i - 1] for i in range(1, out.height)]
+    assert ratio(old) == pytest.approx([1.0, 8.0 / 7.0, 1.1])
+    assert ratio(new) == pytest.approx([1.0, 11.0 / 10.0, 1.1])
+    assert new["adjusted_close"][-1] == pytest.approx(8.8)
+    # With a split on the same bar the cash is per old share, added to the new shares' value.
+    split, _ = total_return(bars([10.0, 10.0, 4.0]), cash([dict(valueCash="1,0", lastDatePriorEx="03/03/2020")]),
+                            s.with_columns(pl.lit(date(2020, 3, 3)).alias("com_date")), cash_formula="canonical")
+    assert split["adjusted_close"][2] / split["adjusted_close"][1] == pytest.approx((4.0 * 2 + 1.0) / 10.0)
+    with pytest.raises(ValueError, match="cash_formula"):
+        total_return(b, c, EMPTY_STOCK, cash_formula="other")
+
+
 def test_breaking_event_opens_segment_and_anchors_each_segment():
     b = bars([10.0, 11.0, 5.0, 6.0])
     s = stock([dict(label="CIS RED CAP", factor="50,0", lastDatePrior="03/03/2020")])

@@ -8,7 +8,9 @@ numa pasta de C:/motor_execucoes. Cada rodada isola uma classe de causa, como na
   configuração (d1_values).
 - 3: a 2 com a formação B (a viva, mercado emendado) e as datas do corte novo (market_coverage_end no último pregão das safras, assessment_date no dia
   seguinte). É a base viva.
-Executar da raiz: python data/audits/bloco8_20261126/base/configurar.py <rodada> [pasta]   (pasta padrão C:/motor_execucoes/bloco8_base_2)
+Executar da raiz: python data/audits/bloco8_20261126/base/configurar.py <rodada> [pasta] [--sem-arrendamento]   (pasta padrão C:/motor_execucoes/bloco8_base_2)
+--sem-arrendamento (rodada inteira nova, decisão B2 de 08/12/2026, PENDENCIAS 0q): debt_assets_pct sobre gross_debt_without_leases
+(marketdata.live.base.debt_without_leases), nas features e nos cenários. Use a mesma opção no montar.py da linhagem.
 Depois: python -m marketdata prepare-estimation <pasta>/<rodada>/base.json, uma de cada vez.
 """
 import csv
@@ -17,12 +19,14 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-from marketdata.live import market
+from marketdata.live import base, market
 
 ROOT = Path.cwd()
 BASE = ROOT / "examples/prepare_didactic_panel_v17.json"
 FORMATION = Path("C:/motor_execucoes/bloco8_formacao_2")
-STAGING = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("C:/motor_execucoes/bloco8_base_2")  # bloco8_base: as rodadas antes da correção da deslistagem
+NO_LEASES = "--sem-arrendamento" in sys.argv
+ARGS = [a for a in sys.argv[1:] if a != "--sem-arrendamento"]
+STAGING = Path(ARGS[1]) if len(ARGS) > 1 else Path("C:/motor_execucoes/bloco8_base_2")  # bloco8_base: as rodadas antes da correção da deslistagem
 R = ROOT / "data/research"
 LAYERS = R / "base_viva_bloco8_20261126"
 SUCCESSIONS = R / "formacao_viva_bloco8_20261126/sucessoes_liquidez.csv"
@@ -60,8 +64,11 @@ def runs() -> dict:
 
 
 def main():
-    run = sys.argv[1]
+    run = ARGS[0]
     inputs, values = runs()[run]
+    if NO_LEASES:
+        rule = base.debt_without_leases(json.loads(BASE.read_text("utf8")))
+        values = {**values, "features": rule["features"], "sensitivity_scenarios": rule["sensitivity_scenarios"]}
     folder = STAGING / run
     if folder.exists():
         raise SystemExit(f"{folder} já existe")

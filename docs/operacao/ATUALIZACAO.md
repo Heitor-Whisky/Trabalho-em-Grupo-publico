@@ -388,6 +388,15 @@ python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capi
 - **Ainda fora:** as correções anteriores à v15.3 (v12.3, v12.4 e v15). O pesquisador decidiu em 08/12/2026 ("Regras no pacote, com documento") que units e direitos econômicos virem regras de estrutura (tipos `direitos_economicos`, `classes_pela_unit` e `classe_pela_unit`, já no código), e as 41 linhas isoladas, registro com cadeia. Faltam os documentos com sha256, levantados no PC ([data/audits/capitalizacao_base_inteira_20261208](../../data/audits/capitalizacao_base_inteira_20261208/LEIA_ME.md)); até lá, uma linha-base nova do FF3 volta a ter o valor cru nessas linhas, e a base inteira não deve rodar para valer.
 
 
+### Regras da segunda bateria de estresse (08/12/2026)
+
+Decisões do pesquisador de 08/12/2026 ([PENDENCIAS 0q](../pesquisa/PENDENCIAS_PROXIMA_VERSAO.md)), programadas para a rodada inteira nova. Sem as opções abaixo, o motor sai igual.
+
+- **B4, retorno do dia-ex:** `total_return(..., cash_formula="canonical")` em `marketdata/services/b3_total_return.py` (e `extend_b3_series` em `marketdata/live/market.py`) calcula o dia em que a ação fica ex-provento como (P + D) / P anterior: o acionista tem a ação a P e recebeu D. O padrão (`reinvest`, o do Yahoo) é P / (P anterior − D), que trata o provento como reinvestido no preço teórico e exagera o retorno de provento grande. As séries da B3 da rodada nova são refeitas com a opção (`construir.py` das pastas `serie_b3_*`).
+- **B3 e B4, fonte da janela:** `return_rules.b3_window_corrections(janelas, barras_b3)` devolve as correções `b3_series` das janelas do Yahoo que divergem da B3 mais de 1 p.p. ou têm provento acima de 5% do preço, quando a série da B3 está completa na janela (os dois extremos com fechamento e volume, um segmento, nenhuma quebra). As que a B3 não consegue precificar ficam no Yahoo e saem numa segunda tabela, com o motivo, para marcar na base. As correções entram em `inputs.return_corrections` da formação, junto com as curadas.
+- **B1, saída da bolsa:** `return_rules.delisting_corrections(registro, retornos, barras_b3)` lê o registro dos valores terminais (fila em [data/audits/deslistagem_20261208](../../data/audits/deslistagem_20261208/LEIA_ME.md)) e devolve correções `opa_cash_exit` (dinheiro), `delisting_exchange` (troca de ações), `delisting_last_trade` (último negócio, sem valor documentado) ou `suspend` (sem documento: NA com causa). Na base, `extra_row_scenarios.delisting.last_trade_returns_pct: [-100]` cria o cenário `deslistagem_ultimo_negocio_menos_100`, que troca o retorno dessas janelas.
+- **B2, dívida sobre ativo:** `base.debt_without_leases(cfg)` em `marketdata/live/base.py` põe `debt_assets_pct` sobre `gross_debt_without_leases` nas features e nos cenários. Na cadeia da base viva, a opção `--sem-arrendamento` de `configurar.py` e de `montar.py` (a linhagem precisa ler a mesma variável).
+
 ### Base viva
 
 ```powershell

@@ -14,6 +14,8 @@ which loaded the scripts of earlier versions and swapped their constants, as fun
   keys the curated layers never examined (absent from the anchor formation). With the release's documents, the rule marks of step 5c of the plan
   of 28/11/2026 (``PLAN_MARKS``): ``ttm_perimetro_misto`` (``mixed_perimeter``), ``exercicio_nao_civil`` (``noncalendar_fiscal_year``) and
   ``ttm_quebra_apresentacao`` (``presentation_break``).
+- ``debt_without_leases``: the decision B2 of 08/12/2026 (PENDENCIAS 0q) on a base configuration: ``debt_assets_pct`` reads the gross debt
+  without leases instead of 2.01.04 + 2.02.01 whole, in the features and in every sensitivity scenario.
 
 On the v17 inputs each function gives the v17 output (data/audits/bloco8_20261126/base/controle_camadas.py). Outside the import closure of the
 runs: it calls the services, never the reverse.
@@ -41,6 +43,38 @@ MARKET = {"beta_capm", "market_value", "mom_12_1", "beta_ff3_mkt", "beta_ff3_smb
 
 def _day(column: str) -> pl.Expr:
     return pl.col(column).cast(pl.String).str.slice(0, 10)
+
+
+# --- configuration rules -------------------------------------------------------------------------------------------------------------
+
+DEBT_FEATURE, DEBT_OLD, DEBT_NEW = "debt_assets_pct", "financial_debt_identified", "gross_debt_without_leases"
+DEBT_TEXT = {"definition": "Dívida financeira bruta sem arrendamento, de curto e longo prazo, sobre ativo total",
+             "formula": "100 × gross_debt_without_leases / assets",
+             "limitation": ("Não é passivo total. Sem arrendamento (IFRS 16) para todas as companhias e anos, esteja ele dentro de 2.01.04/2.02.01 "
+                            "ou em conta própria (decisão do pesquisador de 08/12/2026, PENDENCIAS 0q, B2); o arrendamento fica em coluna própria. "
+                            "Não limitado a 100%.")}
+
+
+def debt_without_leases(cfg: dict) -> dict:
+    """A copy of the base configuration ``cfg`` with ``debt_assets_pct`` on ``gross_debt_without_leases`` (decision B2 of 08/12/2026), in
+    ``features`` and in the features of every sensitivity scenario; every such feature must read ``financial_debt_identified`` over assets."""
+    out = json.loads(json.dumps(cfg))
+    groups = [out.get("features", [])] + [patch.get("features", []) for _, patch in out.get("sensitivity_scenarios", [])]
+    hits = 0
+    for features in groups:
+        for f in features:
+            if f.get("name") != DEBT_FEATURE:
+                continue
+            if f.get("source") != DEBT_OLD or f.get("denominator") != "assets":
+                raise ValueError(f"{DEBT_FEATURE} lê {f.get('source')}/{f.get('denominator')}, não {DEBT_OLD}/assets")
+            f["source"] = DEBT_NEW
+            f.update({k: v for k, v in DEBT_TEXT.items() if k in f})
+            if "component_units" in f:
+                f["component_units"] = {(DEBT_NEW if k == DEBT_OLD else k): v for k, v in f["component_units"].items()}
+            hits += 1
+    if not hits:
+        raise ValueError(f"configuração sem a variável {DEBT_FEATURE}")
+    return out
 
 
 # --- lineage -------------------------------------------------------------------------------------------------------------------------------
