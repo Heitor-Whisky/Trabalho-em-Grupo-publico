@@ -78,11 +78,15 @@ def test_the_preparation_puts_the_breaks_of_the_run_in_both_contracts(tmp_path):
     # the rule of one route for the four profit TTMs (data/live/identidade_lucro.json, 08/12/2026) goes into both views when the file exists
     (tmp_path / update.PROFIT_IDENTITY).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / update.PROFIT_IDENTITY).write_text(json.dumps({"version": "identidade_lucro_teste"}), encoding="utf8")
+    (tmp_path / update.ROUTE_CONFLICT).write_text(json.dumps({"version": "conflito_teste"}), encoding="utf8")
     receipt = update._revenue_breaks(run, {}, [], inputs)
     for name in update.CONTRACTS:
         for target in (inputs / name, inputs / update._restated_name(name)):
-            assert json.loads(target.read_text("utf8"))["accepted_quarters"]["profit_identity_family"]["version"] == "identidade_lucro_teste"
+            accepted = json.loads(target.read_text("utf8"))["accepted_quarters"]
+            assert accepted["profit_identity_family"]["version"] == "identidade_lucro_teste"
+            assert accepted["route_conflict_accumulated"]["version"] == "conflito_teste"
         assert receipt["contratos"][name]["identidade_lucro"] == "identidade_lucro_teste"
+        assert receipt["contratos"][name]["conflito_rotas"] == "conflito_teste"
 
 
 def _guarded_run(tmp_path, label, contracts, version="v"):

@@ -30,7 +30,9 @@ their place (marketdata/live/versions.py). The researcher's rule, not a default:
 --quebras-receita finds the revenue presentation breaks in the run's own first versions (marketdata/live/breaks.py) and writes them as
 presentation_break_guard in copies of both contracts: a TTM summed from four quarters that holds a break takes the accumulated route, marked, or
 stays empty with its cause (the researcher's rule of 29/11/2026). Without the flag the contracts are those of v17. The same copies carry, under
-profit_identity_family, the rule of data/live/identidade_lucro.json when it exists: the four profit TTMs on one route (decision of 08/12/2026).
+profit_identity_family, the rule of data/live/identidade_lucro.json when it exists: the four profit TTMs on one route (decision of 08/12/2026),
+and, under route_conflict_accumulated, the rule of data/live/conflito_rotas.json: a TTM whose accumulated route and quarter sum disagree takes the
+accumulated route instead of the sum of the accepted quarters (decision of 08/12/2026).
 
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
 
@@ -374,6 +376,21 @@ def _profit_identity_settings(root: Path) -> Optional[dict]:
     return settings
 
 
+ROUTE_CONFLICT = Path("data/live/conflito_rotas.json")
+
+
+def _route_conflict_settings(root: Path) -> Optional[dict]:
+    """The rule of the TTMs whose accumulated route and quarter sum disagree (data/live/conflito_rotas.json, decision of 08/12/2026): the accumulated
+    route instead of the sum of the accepted quarters, for the accepted-quarter key route_conflict_accumulated. None when the file does not exist."""
+    path = root / ROUTE_CONFLICT
+    if not path.exists():
+        return None
+    settings = json.loads(path.read_text("utf8"))
+    if not settings.get("version"):
+        raise ValueError(f"{ROUTE_CONFLICT}: falta version")
+    return settings
+
+
 VEHICLE = Path("data/live/veiculo.json")
 
 
@@ -424,10 +441,14 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             identity = _profit_identity_settings(run.root)
             if identity is not None:
                 contract["accepted_quarters"]["profit_identity_family"] = identity
+            conflict = _route_conflict_settings(run.root)
+            if conflict is not None:
+                contract["accepted_quarters"]["route_conflict_accumulated"] = conflict
             target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
             receipt["contratos"][target.name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
                                                  "veiculo": (contract.get("vehicle_prior_year_stock") or {}).get("version"),
-                                                 "identidade_lucro": (identity or {}).get("version"), "sha256": compute_file_sha256(target)}
+                                                 "identidade_lucro": (identity or {}).get("version"),
+                                                 "conflito_rotas": (conflict or {}).get("version"), "sha256": compute_file_sha256(target)}
         if register:
             table[str(run.base / name)] = str(inputs / name)
             cut.append(str(run.base / name))

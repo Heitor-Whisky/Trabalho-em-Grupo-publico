@@ -99,3 +99,12 @@ def test_the_accepted_quarter_pass_applies_the_rule_behind_its_key():
     assert [c['variable'] for c in changes] == ['income_tax_ttm'] and group['income_tax_ttm']['value'] == -4729.0
     with pytest.raises(ValueError):
         validate_accepted_settings({**settings, 'profit_identity_family': {'version': 'v', 'routes': ['Z']}})
+
+
+def test_a_value_of_the_conflict_rule_counts_as_the_accumulated_route_and_its_sum_is_not_a_candidate():
+    row = _row('income_tax_ttm', -4729, 'Q', {'A': -4729, 'Q': 22659}, accepted=22659,
+               formula='accumulated_route_preferred_over_disagreeing_quarter_sum')
+    calculation = json.loads(row['calculation_json'])
+    calculation['accepted_quarters_candidate']['decision'] = 'route_conflict_accumulated_route'
+    row['calculation_json'] = json.dumps(calculation)
+    assert pi.current_route(row, END) == 'A' and 'S' not in pi.candidates(row, END)

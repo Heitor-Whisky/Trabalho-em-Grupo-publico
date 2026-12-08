@@ -1,0 +1,35 @@
+company_id,reference_date,regra_mesma_rota,rota,fecha_depois,mudancas
+BR_CVM_008427,2021-09-30,nao_precisou,,True,profit_before_tax_ttm: -19340000.0 -> 8047000.0; income_tax_ttm: 0.0 -> -27388000.0
+BR_CVM_008427,2022-03-31,nao_precisou,,True,income_tax_ttm: 22659000.0 -> -4729000.0
+BR_CVM_008427,2022-06-30,nao_precisou,,True,income_tax_ttm: 22659000.0 -> -4729000.0
+BR_CVM_008427,2022-09-30,nao_precisou,,True,profit_before_tax_ttm: -60657000.0 -> -36722000.0; net_income_total_ttm: -37998000.0 -> -14063000.0
+BR_CVM_010880,2012-03-31,nao_precisou,,True,profit_before_tax_ttm: 11663000.0 -> 11234000.0; income_tax_ttm: -2732000.0 -> -2148000.0; net_income_total_ttm: 8931000.0 -> 9086000.0
+BR_CVM_010880,2012-06-30,nao_precisou,,True,profit_before_tax_ttm: 9047000.0 -> 8618000.0; income_tax_ttm: -3932000.0 -> -3348000.0; net_income_total_ttm: 5115000.0 -> 5270000.0
+BR_CVM_010880,2013-09-30,nao_precisou,,False,income_tax_ttm: -10088000.0 -> -23951000.0; net_income_total_ttm: 119396000.0 -> 108681000.0
+BR_CVM_010880,2017-06-30,nao_precisou,,True,profit_before_tax_ttm: -2643000.0 -> -3102000.0; net_income_total_ttm: -1689000.0 -> -2148000.0
+BR_CVM_010880,2018-06-30,nao_precisou,,True,profit_before_tax_ttm: 3638000.0 -> 4097000.0; net_income_total_ttm: 4130000.0 -> 4589000.0
+BR_CVM_011312,2021-06-30,common_route,S,True,net_income_total_ttm: -2683652000.0 -> -3150153000.0
+BR_CVM_011312,2021-09-30,common_route,S,True,net_income_total_ttm: -4915598000.0 -> -5382099000.0
+BR_CVM_014826,2016-03-31,nao_precisou,,False,income_tax_ttm: -87000000.0 -> -86000000.0
+BR_CVM_014826,2016-06-30,common_route,S,True,income_tax_ttm: -196000000.0 -> -72000000.0
+BR_CVM_015253,2015-03-31,common_route,S,True,net_income_total_ttm: 506236000.0 -> 556107000.0
+BR_CVM_015253,2015-06-30,common_route,Q,True,net_income_total_ttm: 509803000.0 -> 500283000.0
+BR_CVM_015253,2016-06-30,common_route,S,True,net_income_total_ttm: 123121000.0 -> 136537000.0
+BR_CVM_015253,2016-09-30,common_route,S,True,net_income_total_ttm: 318923000.0 -> 332339000.0
+BR_CVM_015539,2016-09-30,common_route,S,True,profit_before_tax_ttm: 872149000.0 -> 890447000.0
+BR_CVM_015539,2017-03-31,nao_precisou,,True,discontinued_profit_ttm: 10822000.0 -> 0.0; net_income_total_ttm: 376007000.0 -> 365187000.0
+BR_CVM_015539,2024-06-30,nao_precisou,,True,profit_before_tax_ttm: 5146000000.0 -> 5119000000.0; net_income_total_ttm: 4549000000.0 -> 4522000000.0
+BR_CVM_015539,2024-09-30,nao_precisou,,True,profit_before_tax_ttm: 4813000000.0 -> 4786000000.0; net_income_total_ttm: 3838000000.0 -> 3811000000.0
+BR_CVM_015539,2025-03-31,nao_precisou,,True,profit_before_tax_ttm: 4641000000.0 -> 4614000000.0; net_income_total_ttm: 3569000000.0 -> 3542000000.0
+BR_CVM_020036,2014-12-31,nao_precisou,,True,profit_before_tax_ttm: -18368000.0 -> -18468000.0; income_tax_ttm: 12216000.0 -> 12316000.0
+BR_CVM_020036,2022-03-31,nao_precisou,,True,income_tax_ttm: -73198000.0 -> 179608000.0
+BR_CVM_020036,2022-09-30,nao_precisou,,True,income_tax_ttm: -361395000.0 -> -108589000.0; net_income_total_ttm: 201425000.0 -> 454231000.0
+BR_CVM_020036,2022-12-31,nao_precisou,,True,income_tax_ttm: -312206000.0 -> -59400000.0; net_income_total_ttm: -110793000.0 -> 142013000.0
+BR_CVM_022055,2023-03-31,common_route,S,True,income_tax_ttm: -22063000.0 -> 52854000.0
+BR_CVM_022055,2023-06-30,common_route,S,True,income_tax_ttm: -32233000.0 -> 42684000.0
+BR_CVM_022055,2023-09-30,common_route,S,True,income_tax_ttm: -52452000.0 -> 22465000.0
+BR_CVM_022055,2024-03-31,common_route,S,True,net_income_total_ttm: -520096000.0 -> -502534000.0
+BR_CVM_022055,2024-06-30,common_route,S,True,net_income_total_ttm: -558720000.0 -> -541158000.0
+BR_CVM_022055,2024-09-30,common_route,S,True,net_income_total_ttm: -433553000.0 -> -415991000.0
+BR_CVM_026069,2023-03-31,common_route,Q,True,net_income_total_ttm: 146662000.0 -> 148931000.0
+BR_CVM_026069,2023-06-30,common_route,Q,True,net_income_total_ttm: 159260000.0 -> 161529000.0

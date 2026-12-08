@@ -31,6 +31,8 @@ ROUTE_NAMES = {'R': 'reported_exact_twelve_months', 'A': 'prior_annual_plus_curr
 ENGINE_KEYS = {'R': 'reported_route', 'A': 'accumulated_route', 'Q': 'quarter_sum_route'}
 DEFAULT = {'terms': ['net_income_total_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'discontinued_profit_ttm'],
            'followers': ['net_income_owners_ttm'], 'routes': ['R', 'A', 'Q', 'S'], 'tolerance_units': 4000, 'tolerance_relative': 0.005}
+# a value of the accumulated route written by the accepted-quarter pass (conflict rule of 08/12/2026, presentation break of 29/11/2026)
+ACCUMULATED_FORMULAS = ('accumulated_route_preferred_over_disagreeing_quarter_sum', 'accumulated_route_across_presentation_break')
 # metadata a changed variable copies from its sibling on the chosen route
 COPIED = ('component_documents', 'evidence_class', 'hypothesis_dependent', 'hypotheses_json', 'pending_checks', 'result_available_from',
           'result_known_at_observation_cutoff', 'accepted_series_source_scopes', 'unit')
@@ -76,6 +78,8 @@ def current_route(row, end):
     from marketdata.services.accepted_quarters import _ttm_selection
     if row.get('formula') == ROUTE_NAMES['S']:
         return 'S'
+    if row.get('formula') in ACCUMULATED_FORMULAS:
+        return 'A'
     selection = _ttm_selection(_calculation(row), end)
     names = {v: k for k, v in ROUTE_NAMES.items()}
     if selection and row.get('value') is not None:
@@ -96,7 +100,8 @@ def candidates(row, end):
             if value.is_finite():
                 out[route] = (value, sorted(cell.get('origins') or []))
     accepted = calculation.get('accepted_quarters_candidate')
-    if isinstance(accepted, dict) and accepted.get('value_decimal') is not None and not accepted.get('blockers'):
+    if (isinstance(accepted, dict) and accepted.get('value_decimal') is not None and not accepted.get('blockers')
+            and accepted.get('decision') != 'route_conflict_accumulated_route'):  # the sum gave way to the accumulated route
         out['S'] = (Decimal(accepted['value_decimal']), sorted({x for p in accepted.get('components') or [] for x in p.get('canonical_components') or []}))
     if row.get('formula') == ROUTE_NAMES['S'] and row.get('value') is not None:
         out['S'] = (_decimal(row), sorted(row.get('canonical_components') or []))
