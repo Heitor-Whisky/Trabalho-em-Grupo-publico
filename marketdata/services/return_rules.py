@@ -126,7 +126,7 @@ def delisting_corrections(registry, windows, bars):
         base = dict(company_id=x["company_id"], formation_date=x["formation_date"], provider_symbol=x["provider_symbol"], entry=x["entry"],
                     exit=x["exit"], correction_type=kind)
         if kind == "suspend":
-            out.append({**base, "evidence": f"Regra B1 de 08/12/2026 (PENDENCIAS 0q): saída da bolsa sem documento do valor recebido; NA com causa"})
+            out.append({**base, "evidence": "Regra B1 de 08/12/2026 (PENDENCIAS 0q): saída da bolsa sem documento do valor recebido; NA com causa"})
             continue
         if not all(str(x[c] or "").strip() for c in ["documento", "sha256", "publicado_em"]):
             raise ValueError(f"Saída sem documento: {key}")
