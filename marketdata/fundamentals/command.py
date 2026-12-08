@@ -90,6 +90,10 @@ def update_arguments(parser):
                         "com a data de conhecimento até a data da linha")
     parser.add_argument("--sem-teste-c", dest="sem_teste_c", action="store_true", default=None, help=cap + "com --anterior, roda sem a parte C nas linhas novas; "
                         "o manifest registra")
+    parser.add_argument("--base-inteira", dest="base_inteira", action="store_true", default=None, help=cap + "sem --anterior, aplica o erro provado, a "
+                        "estrutura, B e C a todos os meses da linha-base nova do FF3 (--base-capitalizacao), sem congelar nada (decisão de 07/12/2026); "
+                        "C pede --fre-capital e --patrimonio, ou --sem-teste-c")
+    parser.add_argument("--comparar", type=Path, help=cap + "com --base-inteira, a tabela vigente: diferencas_vigente.csv lista o que a base inteira muda")
 
 
     ebitda = "em ebitda-divulgado, "

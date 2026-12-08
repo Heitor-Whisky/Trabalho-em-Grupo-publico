@@ -41,6 +41,14 @@ As fontes de C para meses novos (etapa 5, decisões D7 e D8):
   com data de conhecimento até a, pela camada de leitura. LIMITE_C nas duas razões; sem capital, sem PL ou com PL não positivo, fora do alcance.
 - só as linhas novas (depois do mês congelado) usam essas fontes; os meses até 2026-09 ficam com o teste já feito (FREs até 2020, D8); o 2026-10
   da vigente, incompleto, é substituído pela linha nova (D2) e passa por C com as fontes novas.
+
+A base inteira (decisão do pesquisador de 07/12/2026, refazer a base sem congelar nada; pendência 0o, etapa 7):
+
+    python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capitalizacao <linha-base nova do FF3> --regras data/live/capitalizacao \
+        --saida <pasta> --mes-cobertura <AAAA-MM> (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) [--comparar <tabela vigente>]
+
+- o erro provado, a estrutura (desde a entrega do documento que a prova), B (ESCOPO_B) e C (fontes do mês novo) em todos os meses, nessa ordem;
+  ver a seção "base inteira" abaixo.
 """
 import csv
 import io
@@ -366,10 +374,13 @@ def salto_de_preco(prices: dict, evs: list, cid: str, p: dict, ym: str, classes,
     return worst
 
 
-def parte_b(tabela: pl.DataFrame, posicoes: dict, documentos_fre: pl.DataFrame, eventos: dict, regras: dict, conferidos: dict):
+def parte_b(tabela: pl.DataFrame, posicoes: dict, documentos_fre: pl.DataFrame, eventos: dict, regras: dict, conferidos: dict,
+            todos_os_saltos: bool = True):
     """O recuo com os FREs sobre a tabela depois de A. Devolve (fix_b, contagens): as decisões e as contagens por causa e por evento.
 
-    posicoes: posicoes_fre da união de fre_capital_lido.csv; documentos_fre: a união de fre_capital_documentos.csv (texto); eventos: eventos_b3."""
+    posicoes: posicoes_fre da união de fre_capital_lido.csv; documentos_fre: a união de fre_capital_documentos.csv (texto); eventos: eventos_b3.
+    todos_os_saltos: na reprodução, todo salto conferido tem de aparecer (a tabela é a de 03/12); na base inteira, a linha-base nova pode já ter
+    o valor de uma linha conferida, e o salto conferido que não aparece só é listado (salto_conferido_sem_salto nas contagens)."""
     salto_conferido = _chaves(conferidos, "salto_conferido")
     docs = documentos_fre.with_columns(pl.col("entrega").str.to_date("%Y-%m-%d"))
     first_doc = dict(docs.group_by("company_id").agg(pl.col("entrega").min()).iter_rows())
@@ -433,10 +444,13 @@ def parte_b(tabela: pl.DataFrame, posicoes: dict, documentos_fre: pl.DataFrame, 
                                  "sem evento da B3; conferir e registrar em salto_conferido (conferidos.json)")
             saltos.add((r["company_id"], r["ano_mes"]))
         rows.append(x | {"@correcao": "B:recuo_fre", "@depois": sum(q[k] * price[k] for k in q), "@tesouraria_unica": "sem_tes"})
-    if saltos != set(salto_conferido):
+    if saltos != set(salto_conferido) and (todos_os_saltos or not saltos <= set(salto_conferido)):
         raise SystemExit(f"parte B: salto_conferido {sorted(salto_conferido)} diferente dos saltos achados {sorted(saltos)}")
     out = pl.DataFrame(rows, schema=FIX_SCHEMA)
-    return out, {"causas_B": dict(out.group_by("@correcao").len().iter_rows()), "eventos_B": n_ev}
+    contagens = {"causas_B": dict(out.group_by("@correcao").len().iter_rows()), "eventos_B": n_ev}
+    if not todos_os_saltos:
+        contagens["salto_conferido_sem_salto"] = sorted(set(salto_conferido) - saltos)
+    return out, contagens
 
 
 # --- parte C -------------------------------------------------------------------------------------------------------------------------------------
@@ -1019,7 +1033,9 @@ TIPOS_ESTRUTURA = {"classe_a_somar": {"coluna_quantidade", "coluna_preco", "colu
 
 def validar_estruturais(est: dict) -> dict:
     """estruturais.json: regras (correções de estrutura) e pendentes (companhias cujo mês novo fica NA com causa até a triagem); cada entrada com
-    company_id, documento, sha256 (um ou mais, separados por |) e motivo; regra com tipo classe_a_somar ou escala_classe. Uma entrada por companhia."""
+    company_id, documento, sha256 (um ou mais, separados por |) e motivo; regra com tipo classe_a_somar ou escala_classe. Uma entrada por companhia.
+    entrega (AAAA-MM-DD, opcional no mês novo e obrigatória na base inteira): a entrega do documento mais antigo que prova a estrutura; na base
+    inteira, a entrada só vale nas linhas cuja data de conhecimento a é igual ou posterior a ela (sem informação do futuro)."""
     if set(est) - {"id", "data", "decisao", "nota", "regras", "pendentes"} or not {"regras", "pendentes"} <= set(est):
         raise SystemExit(f"{ESTRUTURAIS}: as listas são regras e pendentes")
     vistos = set()
@@ -1033,6 +1049,10 @@ def validar_estruturais(est: dict) -> dict:
             if cid in vistos:
                 raise SystemExit(f"{ESTRUTURAIS}: {cid} em mais de uma entrada")
             vistos.add(cid)
+            if "entrega" in e and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e["entrega"] or "")):
+                raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} com entrega fora do formato AAAA-MM-DD")
+            if "entrega" in e:
+                date.fromisoformat(e["entrega"])
             if lista == "pendentes" and not str(e.get("causa") or "").strip():
                 raise SystemExit(f"{ESTRUTURAIS}, pendentes: {cid} sem causa")
             if lista == "regras":
@@ -1818,6 +1838,306 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
                 "saidas_sha256": {n: compute_file_sha256(parcial / n) for n in saidas},
                 "saidas_sha256_dados": {SAIDA_TABELA: sha256_parquet_dados(parcial / SAIDA_TABELA)},
                 "fora_desta_execucao": "a parte B tem escopo fixo no passado (D6); os meses congelados ficam com o teste C já feito (FREs até 2020, D8)"}
+    return _fechar(saida, parcial, manifest)
+
+
+# --- base inteira (decisão do pesquisador de 07/12/2026: refazer a base inteira, nada congelado) -------------------------------------------------
+# A linha-base nova do FF3 cobre todos os meses, e as regras valem em todos eles, de uma vez, iguais para todas as companhias. Ordem (cada passo vê
+# o resultado dos anteriores, e uma linha é decidida uma vez só):
+#   1. erro provado (D5, erro_provado.csv), toda linha cujo mês a base traz: o valor da base igual ao antes aplica o depois; igual ao depois, a base
+#      já traz a correção e a linha só é listada (erro_provado_ja_na_base); um terceiro valor, ou a companhia e o mês fora da base, é divergência:
+#      a execução grava a lista ao lado da saída e para (ERRO_PROVADO_DIVERGENTE). A linha de mês depois do fim da base ainda não se aplica;
+#   2. estrutura (D3, estruturais.json), nas linhas sem erro provado e com a >= entrega do documento que prova a estrutura (o campo entrega,
+#      obrigatório aqui); antes dela, a linha que já mostra a estrutura vai para a curadoria (estrutura_antes_da_prova), sem mudar valor;
+#   3. B (D6, ESCOPO_B fixo), o recuo pelo FRE nas linhas mensais ainda vazias dos meses de ESCOPO_B, com os FREs lidos de 03/12/2026;
+#   4. C (D7, com as fontes da etapa 5 em todos os meses: resolve a errata da D8), nas linhas com valor: as duas razões acima de LIMITE_C ficam NA;
+#      uma linha já decidida em 1 a 3 que C reprovaria para a execução (vai à curadoria).
+# Nada disso muda valor publicado: é a regra da próxima rodada inteira.
+
+ERRO_PROVADO_DIVERGENTE = "parar"  # decisão do pesquisador de 08/12/2026 ("Parar e listar para curadoria"); a única implementada
+INICIO = "1900-01"  # o "mês congelado" da base inteira: nenhum
+REGISTRO_BASE_INTEIRA = ["me_documental_linha_base", "correcao_base_inteira", "documento_base_inteira"]
+BI_SCHEMA = MES_NOVO_SCHEMA
+COLUNAS_DE_CORRECAO = [c for par in CAMADAS_TABELA for c in par] + RECORD + REGISTRO_MES_NOVO + REGISTRO_BASE_INTEIRA + [ENTROU]
+SAIDA_CORRECOES_BASE_INTEIRA = "correcoes_base_inteira.csv"
+SAIDA_TESTE_C_BASE_INTEIRA = "teste_c_base_inteira.csv"
+SAIDA_DIFERENCAS_VIGENTE = "diferencas_vigente.csv"
+SAIDA_ERRO_PROVADO_JA = "erro_provado_ja_na_base.csv"
+DIVERGENCIA_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "camada": pl.String, "antes": pl.Float64, "depois": pl.Float64,
+                      "me_linha_base": pl.Float64, "caso": pl.String}
+
+
+def erro_provado_base_inteira(tabela: pl.DataFrame, erro_provado: pl.DataFrame):
+    """O registro do erro provado contra a linha-base nova inteira (passo 1). Devolve (fix, ja_na_base, divergentes, ainda_nao_aplicavel)."""
+    if erro_provado.select("company_id", "ano_mes").is_duplicated().any():
+        raise SystemExit(f"{ERRO_PROVADO}: companhia e mês com mais de uma linha (camadas diferentes); na base inteira cada linha vale sozinha, deixe uma")
+    mensal = tabela.filter(pl.col("finalidade") == "mensal")
+    fim = mensal["ano_mes"].max()
+    reg = erro_provado.with_row_index("@o").with_columns(pl.col("antes", "depois").cast(pl.Float64))
+    futuro = reg.filter(pl.col("ano_mes") > fim).select("company_id", "ano_mes", "camada").sort("company_id", "ano_mes", "camada")
+    j = (reg.filter(pl.col("ano_mes") <= fim)
+         .join(mensal.select("company_id", "ano_mes", pl.col("me_documental").cast(pl.Float64).alias("me_linha_base"), pl.lit(True).alias("@tem")),
+               on=["company_id", "ano_mes"], how="left"))
+    j = j.with_columns(pl.when(pl.col("@tem").is_null()).then(pl.lit("sem_linha_na_base"))
+                       .when(~_diferente(pl.col("me_linha_base"), pl.col("antes"))).then(pl.lit("aplica"))
+                       .when(~_diferente(pl.col("me_linha_base"), pl.col("depois"))).then(pl.lit("ja_na_base"))
+                       .otherwise(pl.lit("valor_da_base_nao_e_antes_nem_depois")).alias("caso")).sort("@o")
+    fix = j.filter(pl.col("caso") == "aplica").select(
+        "company_id", "ano_mes", pl.lit("mensal").alias("finalidade"), pl.col("antes").alias("@antes"), pl.col("depois").alias("@depois"),
+        (pl.lit("A:erro_provado:") + pl.col("camada")).alias("@correcao"),
+        pl.concat_str(pl.col("documento"), pl.lit(" | sha256 "), pl.col("sha256").fill_null("")).alias("@documento")).cast(BI_SCHEMA)
+    ja = j.filter(pl.col("caso") == "ja_na_base").select(list(DIVERGENCIA_SCHEMA)).cast(DIVERGENCIA_SCHEMA)
+    div = j.filter(pl.col("caso").is_in(["sem_linha_na_base", "valor_da_base_nao_e_antes_nem_depois"])).select(list(DIVERGENCIA_SCHEMA)).cast(DIVERGENCIA_SCHEMA)
+    return fix, ja, div, futuro
+
+
+def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas: set):
+    """As correções de estrutura e as pendentes (passo 2) em todos os meses: cada entrada só vale nas linhas mensais com a >= entrega (o documento
+    que a prova já estava entregue). Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
+    já mostra a estrutura (a classe fora do conjunto com quantidade, na classe_a_somar; a quantidade lida, na escala_classe), que vão à curadoria."""
+    rows, antes = [], []
+    mensal = tabela.filter(pl.col("finalidade") == "mensal")
+    for lista in ("regras", "pendentes"):
+        for e in estruturais[lista]:
+            if "entrega" not in e:
+                raise SystemExit(f"{ESTRUTURAIS}: {e['company_id']} sem entrega (a data de entrega do documento que prova a estrutura); a base inteira "
+                                 "só aplica a regra depois dela")
+            entrega = date.fromisoformat(e["entrega"])
+            for r in mensal.filter(pl.col("company_id") == e["company_id"]).sort("ano_mes").iter_rows(named=True):
+                if (r["company_id"], r["ano_mes"]) in decididas:
+                    continue
+                if r["a"] < entrega:
+                    regra = e.get("regra")
+                    if regra is not None and r["me_documental"] is not None and (
+                            (regra["tipo"] == "classe_a_somar" and (_num(r.get(regra["coluna_quantidade"])) or 0) > 0)
+                            or (regra["tipo"] == "escala_classe" and _num(r.get("q_" + regra["classe"])) is not None
+                                and abs(_num(r.get("q_" + regra["classe"])) - float(regra["quantidade_lida"])) <= 0.5)):
+                        antes.append({k: r[k] for k in KEY} | {"me_documental": r["me_documental"], "caso": "estrutura_antes_da_prova",
+                                                              "entrega_da_prova": entrega})
+                    continue
+                if lista == "regras":
+                    depois, causa = _estrutura(r, e)
+                    doc = f"{e['documento']} | sha256 {e['sha256']} | lido {r.get('tipo_doc_PN')} {r.get('doc_PN')}"
+                else:
+                    depois, causa = None, "estrutural:NA:" + e["causa"]
+                    doc = f"{e['documento']} | sha256 {e['sha256']}"
+                if causa:
+                    rows.append({k: r[k] for k in KEY} | {"@antes": r["me_documental"], "@depois": depois, "@correcao": causa, "@documento": doc})
+    antes_schema = {**{k: pl.String for k in KEY}, "me_documental": pl.Float64, "caso": pl.String, "entrega_da_prova": pl.Date}
+    return pl.DataFrame(rows, schema=BI_SCHEMA), pl.DataFrame(antes, schema=antes_schema)
+
+
+def parte_b_base_inteira(tabela: pl.DataFrame, decididas: set, fre_lido: list, fre_documentos: list, eventos: pl.DataFrame,
+                         emissores: pl.DataFrame, regras: dict, conferidos: dict):
+    """A parte B (passo 3) sobre a tabela depois dos passos 1 e 2, com os FREs lidos de 03/12/2026. Uma linha já decidida que B também decidiria
+    para a execução (vai à curadoria). Devolve (fix, contagens), as decisões no formato da base inteira, com o FRE no documento."""
+    posicoes = posicoes_fre(unir(fre_lido, FRE_LIDO))
+    fix_b, contagens = parte_b(tabela, posicoes, unir(fre_documentos, FRE_DOCUMENTOS), eventos_b3(eventos, emissores, regras), regras, conferidos,
+                               todos_os_saltos=False)
+    dup = [k for k in fix_b.select("company_id", "ano_mes").iter_rows() if k in decididas]
+    if dup:
+        raise SystemExit(f"parte B decidiria linhas que o erro provado ou a estrutura já decidiram: {dup}; vão à curadoria")
+    doc = pl.when(pl.col("@fre_doc_unica").is_not_null()).then(pl.format(
+        "FRE {} v{} entregue {} | sha256 {} | aprovação {} | {} | {} | eventos {} | tesouraria {}", "@fre_doc_unica", "@fre_versao_unica",
+        "@fre_entrega_unica", "@fre_sha256_unica", "@fre_aprovacao_unica", "@fre_tipo_unica", pl.col("@fre_quantidades_unica").fill_null("-"),
+        pl.col("@fre_eventos_unica").fill_null("-"), pl.col("@tesouraria_unica").fill_null("-")))
+    fix = fix_b.with_columns(pl.col("@antes").fill_null(pl.lit(None, pl.Float64)), doc.alias("@documento")).select(list(BI_SCHEMA)).cast(BI_SCHEMA)
+    return fix, contagens
+
+
+def aplicar_base_inteira(tabela: pl.DataFrame, decisoes: pl.DataFrame) -> pl.DataFrame:
+    """Aplica as decisões da base inteira: só me_documental muda; o antes tem de bater com a linha-base (TOL relativo; vazio só com vazio); nenhuma
+    linha decidida duas vezes. As colunas de registro (REGISTRO_BASE_INTEIRA) ficam no fim."""
+    if decisoes.select(KEY).is_duplicated().any():
+        raise SystemExit("linha da base inteira decidida duas vezes")
+    out = tabela.with_row_index("_i").join(decisoes, on=KEY, how="left")
+    dec = pl.col("@correcao").is_not_null()
+    if out.height != tabela.height or out.filter(dec).height != decisoes.height:
+        raise SystemExit("linha da base inteira ausente ou repetida")
+    if out.filter(dec & _diferente(pl.col("me_documental"), pl.col("@antes"))).height:
+        raise SystemExit("me_documental da linha-base diferente do antes da decisão da base inteira: a correção não casa")
+    out = out.with_columns(pl.when(dec).then(pl.col("me_documental")).alias("me_documental_linha_base"), pl.col("@correcao").alias("correcao_base_inteira"),
+                           pl.col("@documento").alias("documento_base_inteira"),
+                           pl.when(dec).then(pl.col("@depois")).otherwise(pl.col("me_documental")).alias("me_documental")).sort("_i")
+    return out.select(*tabela.columns, *REGISTRO_BASE_INTEIRA)
+
+
+def log_marca_base_inteira(tabela: pl.DataFrame, regras: dict) -> pl.DataFrame:
+    """O log da marca (regra b) da base inteira: toda linha mensal decidida cujo me_documental mudou, com a origem base_inteira: e a correção."""
+    c = tabela.filter((pl.col("finalidade") == "mensal") & pl.col("correcao_base_inteira").is_not_null())
+    tol = regras["TOLERANCIA_MARCA"]
+    mud = [not _igual(a, b, tol) for a, b in c.select("me_documental_linha_base", "me_documental").iter_rows()]
+    c = c.filter(pl.Series(mud, dtype=pl.Boolean))
+    return c.select("company_id", pl.col("ano_mes").cast(pl.String), (pl.lit("base_inteira:") + pl.col("correcao_base_inteira")).alias("origem"),
+                    _mudanca_marca(pl.col("me_documental_linha_base"), pl.col("me_documental")).alias("mudanca")).sort("company_id", "ano_mes", "origem")
+
+
+def diferencas_vigente(tabela: pl.DataFrame, vigente: pl.DataFrame) -> pl.DataFrame:
+    """A base inteira contra a tabela vigente, linha a linha: o que a rodada nova muda (só lista; quem decide é o pesquisador ao registrar)."""
+    v = vigente.select(*KEY, pl.col("me_documental").cast(pl.Float64).alias("me_vigente"), _correcoes_vigentes(vigente).alias("correcoes_vigentes"))
+    n = tabela.select(*KEY, pl.col("me_documental").alias("me_base_inteira"), "correcao_base_inteira", pl.lit(True).alias("@n"))
+    j = v.with_columns(pl.lit(True).alias("@v")).join(n, on=KEY, how="full", coalesce=True)
+    tipo = (pl.when(pl.col("@v").is_null()).then(pl.lit("so_na_base_inteira")).when(pl.col("@n").is_null()).then(pl.lit("so_na_vigente"))
+            .when(_diferente(pl.col("me_base_inteira"), pl.col("me_vigente"))).then(pl.lit("valor_diferente")))
+    return (j.with_columns(tipo.alias("tipo")).filter(pl.col("tipo").is_not_null())
+            .select(*KEY, "tipo", "me_vigente", "me_base_inteira", "correcoes_vigentes", "correcao_base_inteira").sort("tipo", *KEY))
+
+
+def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estruturais: dict, regras: dict, conferidos: dict, fre_lido: list,
+                          fre_documentos: list, eventos: pl.DataFrame, emissores: pl.DataFrame, capital=None, patrimonio=None) -> dict:
+    """Os passos 1 a 4 sobre a linha-base nova inteira, em memória. Sem capital e patrimonio, C não roda (quem chama diz por quê). Para (SystemExit)
+    na divergência do erro provado, com a lista em 'divergentes' da exceção (ErroProvadoDivergente)."""
+    sobra = [c for c in base.columns if c in COLUNAS_DE_CORRECAO]
+    if sobra:
+        raise SystemExit(f"a linha-base da base inteira traz colunas de correção ({sobra[:5]}...): ela tem de ser a saída crua do FF3")
+    for c in KEY + ["me_documental", "d", "a"]:
+        if c not in base.columns:
+            raise SystemExit(f"a linha-base nova não tem a coluna {c}")
+    if base.select(KEY).is_duplicated().any():
+        raise SystemExit("linha-base nova com linha repetida (company_id, ano_mes, finalidade)")
+    conferir_data_de_conhecimento(base)
+    fix_a, ja, div, futuro = erro_provado_base_inteira(base, erro_provado)
+    if div.height and ERRO_PROVADO_DIVERGENTE == "parar":
+        raise ErroProvadoDivergente(div)
+    decididas = set(fix_a.select("company_id", "ano_mes").iter_rows())
+    fix_e, antes_da_prova = estruturais_base_inteira(base, estruturais, decididas)
+    decididas |= set(fix_e.select("company_id", "ano_mes").iter_rows())
+    decisoes = pl.concat([fix_a, fix_e])
+    cur = aplicar_base_inteira(base, decisoes)
+    fix_b, contagens_b = parte_b_base_inteira(cur.drop(REGISTRO_BASE_INTEIRA), decididas, fre_lido, fre_documentos, eventos, emissores, regras, conferidos)
+    decisoes = pl.concat([decisoes, fix_b])
+    cur = aplicar_base_inteira(base, decisoes)
+    teste_c = None
+    if capital is not None:
+        fix_c, teste_c = parte_c_mes_novo(cur, INICIO, capital, patrimonio, regras, conferidos)
+        ja_c = fix_c.join(decisoes.select(KEY), on=KEY, how="semi")
+        if ja_c.height:
+            raise SystemExit(f"parte C reprova linhas que o erro provado, a estrutura ou B já decidiram: {ja_c.select('company_id', 'ano_mes').rows()}; "
+                             "vão à curadoria")
+        decisoes = pl.concat([decisoes, fix_c])
+        cur = aplicar_base_inteira(base, decisoes)
+    return {"tabela": cur, "decisoes": decisoes, "erro_provado_ja_na_base": ja, "erro_provado_ainda_nao_aplicavel": futuro,
+            "estrutura_antes_da_prova": antes_da_prova, "contagens_b": contagens_b, "teste_c": teste_c}
+
+
+class ErroProvadoDivergente(SystemExit):
+    """A divergência do registro do erro provado com a linha-base nova (ERRO_PROVADO_DIVERGENTE parar): leva a lista para quem chama gravá-la."""
+
+    def __init__(self, divergentes: pl.DataFrame):
+        self.divergentes = divergentes
+        super().__init__(f"{ERRO_PROVADO}: {divergentes.height} linhas do registro não batem com a linha-base nova (nem o antes nem o depois, ou "
+                         f"sem a linha na base), por exemplo {divergentes.select('company_id', 'ano_mes', 'caso').head(5).rows()}; vão à curadoria")
+
+
+def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertura=None, fre=None, eventos=None, fre_capital=None, patrimonio=None,
+                          sem_teste_c=False, comparar=None, raiz: Optional[Path] = None) -> dict:
+    """A base inteira (decisão de 07/12/2026): os passos 1 a 4 sobre a linha-base nova do FF3, todos os meses de uma vez. Insumos de B: os FREs
+    lidos de 03/12/2026 (fre, padrão INSUMOS_PADRAO) e os eventos da B3 (eventos). Fontes de C: fre_capital (a pasta de baixar_fre, conferida até
+    a última data a) e patrimonio (o release); sem elas, só com sem_teste_c dito. comparar: a tabela vigente, para diferencas_vigente.csv.
+
+    Saídas: a tabela, correcoes_base_inteira.csv, erro_provado_ja_na_base.csv, casos_para_curadoria.csv (o detector em todos os meses e a
+    estrutura antes da prova; só aponta), teste_c_base_inteira.csv (com as fontes de C), diferencas_vigente.csv (com comparar), log_marca.csv,
+    cobertura.json e manifest.json. Na divergência do erro provado, grava <saida>.erro_provado_divergente.csv e para, sem a pasta de saída."""
+    raiz = Path(raiz or _raiz())
+    regras_pasta = _caminho(regras_pasta, raiz)
+    regras, conferidos = ler_regras(regras_pasta)
+    estruturais = ler_estruturais(regras_pasta)
+    erro_provado = ler_erro_provado(regras_pasta)
+    if not meses_cobertura:
+        raise SystemExit("capitalizacao pede o mês da formação da trava de cobertura (--mes-cobertura AAAA-MM)")
+    com_c = fre_capital is not None or patrimonio is not None
+    if com_c == bool(sem_teste_c) or (com_c and (fre_capital is None or patrimonio is None)):
+        raise SystemExit("base inteira: a parte C pede as duas fontes (--fre-capital e --patrimonio); sem elas, diga --sem-teste-c (o manifest registra)")
+    pad = INSUMOS_PADRAO
+    fre_pastas = [_caminho(p, raiz) for p in (fre or pad["fre"])]
+    ev_pasta = _caminho(eventos or pad["eventos"], raiz)
+    arquivos = {"base": _caminho(base, raiz)}
+    for i, p in enumerate(fre_pastas, 1):
+        arquivos[f"fre_{i}_lido"], arquivos[f"fre_{i}_documentos"] = p / FRE_LIDO, p / FRE_DOCUMENTOS
+    arquivos |= {"eventos": ev_pasta / EVENTOS_ARQUIVO, "emissores": ev_pasta / EMISSORES_ARQUIVO}
+    if comparar is not None:
+        arquivos["comparar"] = _caminho(comparar, raiz)
+    faltam = [f"{k}: {p}" for k, p in arquivos.items() if not p.is_file()]
+    if faltam:
+        raise SystemExit("insumo ausente: " + "; ".join(faltam))
+    sha = {k: compute_file_sha256(p) for k, p in arquivos.items()}
+    sha_dados = {k: _sha256_dados_insumo(p) for k, p in arquivos.items() if p.suffix == ".parquet"}
+    nova = pl.read_parquet(arquivos["base"])
+    texto = {"infer_schema_length": 0}
+    capital = pat = None
+    fontes_c = {}
+    if com_c:
+        fre_pasta = _caminho(fre_capital, raiz)
+        reg_fre = conferir_fre_cobre(fre_pasta, nova.filter(pl.col("finalidade") == "mensal")["a"].max())
+        fonte_pl = _fonte_patrimonio(patrimonio, raiz)
+        nome_pl, painel, conhecimento = _painel_do_release(fonte_pl)
+        capital, pat = ler_capital_fre(fre_pasta), ler_patrimonio(fonte_pl)
+        fontes_c = {"fre_capital": {"caminho": _rel(fre_pasta / FRE_REGISTRO, raiz), "sha256": compute_file_sha256(fre_pasta / FRE_REGISTRO),
+                                    "baixado_em": reg_fre["baixado_em"], "anos": {a: e.get("sha256", e["status"]) for a, e in reg_fre["anos"].items()},
+                                    "anos_ausentes_aceitos": sorted(a for a, e in reg_fre["anos"].items() if e["status"] == "ausente_404")},
+                    "patrimonio": {"release": nome_pl, "painel": _rel(painel, raiz), "sha256": compute_file_sha256(painel),
+                                   "conhecimento": None if conhecimento is None else _rel(conhecimento, raiz)}}
+    saida = _caminho(saida, raiz)
+    try:
+        out = calcular_base_inteira(nova, erro_provado, estruturais, regras, conferidos,
+                                    [_ler_csv(arquivos[f"fre_{i}_lido"], **texto) for i in range(1, len(fre_pastas) + 1)],
+                                    [_ler_csv(arquivos[f"fre_{i}_documentos"], **texto) for i in range(1, len(fre_pastas) + 1)],
+                                    pl.read_parquet(arquivos["eventos"]), pl.read_parquet(arquivos["emissores"]), capital, pat)
+    except ErroProvadoDivergente as e:
+        lista = saida.with_name(saida.name + ".erro_provado_divergente.csv")
+        lista.parent.mkdir(parents=True, exist_ok=True)
+        e.divergentes.write_csv(lista)
+        raise SystemExit(f"{e.code} (lista completa em {lista})") from None
+    tabela = out["tabela"]
+    cob = [cobertura(tabela, m) for m in meses_cobertura]
+    completos = meses_completos(tabela)
+    incompletos = [m for m in meses_cobertura if not completos.get(m)]
+    if incompletos:
+        raise SystemExit(f"cobertura: o mês da formação {incompletos} não é mês completo na base inteira (o preço d não é do último pregão da B3)")
+    antes_da_prova = out["estrutura_antes_da_prova"].select(*KEY, "me_documental", pl.lit(None, pl.Float64).alias("mktcap_serie_v2"),
+                                                            pl.lit(None, pl.Float64).alias("classe_pn_fora_do_conjunto"), "caso")
+    casos = pl.concat([antes_da_prova, apontar(tabela, INICIO, estruturais, regras)], how="diagonal")
+    casos = casos.select([pl.col(c) if c in casos.columns else pl.lit(None, t).alias(c) for c, t in CASOS_SCHEMA.items()]).cast(CASOS_SCHEMA).sort(
+        "company_id", "ano_mes", "caso")
+    correcoes = (tabela.filter(pl.col("correcao_base_inteira").is_not_null())
+                 .select(*KEY, "d", "a", pl.col("me_documental_linha_base").alias("antes"), pl.col("me_documental").alias("depois"),
+                         pl.col("correcao_base_inteira").alias("correcao"), mudanca(pl.col("me_documental_linha_base"), pl.col("me_documental")).alias("mudanca"),
+                         pl.col("documento_base_inteira").alias("documento")).sort("company_id", "ano_mes", "finalidade"))
+    dif = diferencas_vigente(tabela, pl.read_parquet(arquivos["comparar"])) if comparar is not None else None
+
+    parcial = _abrir_parcial(saida)
+    tabela.write_parquet(parcial / SAIDA_TABELA, compression="zstd")
+    correcoes.write_csv(parcial / SAIDA_CORRECOES_BASE_INTEIRA)
+    out["erro_provado_ja_na_base"].write_csv(parcial / SAIDA_ERRO_PROVADO_JA)
+    casos.write_csv(parcial / SAIDA_CASOS)
+    if out["teste_c"] is not None:
+        out["teste_c"].write_csv(parcial / SAIDA_TESTE_C_BASE_INTEIRA)
+    if dif is not None:
+        dif.write_csv(parcial / SAIDA_DIFERENCAS_VIGENTE)
+    (parcial / SAIDA_LOG).write_text(log_marca_base_inteira(tabela, regras).write_csv(), encoding="utf8", newline="")
+    _json(parcial / "cobertura.json", cob)
+    saidas = sorted(p.name for p in parcial.iterdir())
+    futuro = out["erro_provado_ainda_nao_aplicavel"]
+    regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO)
+    manifest = {"rotulo": rotulo, "modo": "base_inteira", "linhas": tabela.height,
+                "insumos": {k: {"caminho": _rel(p, raiz), "sha256": sha[k]} | sha_dados.get(k, {}) for k, p in arquivos.items()},
+                "regras": {n: {"caminho": _rel(regras_pasta / n, raiz), "sha256": compute_file_sha256(regras_pasta / n)} for n in regras_arquivos},
+                "erro_provado_divergente": ERRO_PROVADO_DIVERGENTE,
+                "correcoes_por_tipo_e_mudanca": {f"{c}|{k}": n for c, k, n in correcoes.group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()},
+                "erro_provado_ja_na_base": out["erro_provado_ja_na_base"].height,
+                "erro_provado_ainda_nao_aplicavel": {"ultimo_mes_da_base": tabela.filter(pl.col("finalidade") == "mensal")["ano_mes"].max(),
+                                                     "linhas": futuro.height, "lista": [list(r) for r in futuro.iter_rows()]},
+                "estrutura_antes_da_prova": out["estrutura_antes_da_prova"].height,
+                "causas_B": dict(sorted(out["contagens_b"]["causas_B"].items())), "eventos_B": dict(sorted(out["contagens_b"]["eventos_B"].items())),
+                "salto_conferido_sem_salto": [list(k) for k in out["contagens_b"]["salto_conferido_sem_salto"]],
+                "casos_para_curadoria": casos.height,
+                "meses_incompletos_na_saida": [m for m, ok in completos.items() if not ok],
+                "cobertura": [{k: v for k, v in c.items() if k != "somem"} | {"somem": len(c["somem"])} for c in cob],
+                "teste_c": ({"limite": regras["LIMITE_C"], "fontes": fontes_c, "por_teste_e_hit": teste_c_contagens(out["teste_c"])}
+                            if out["teste_c"] is not None else {"nao_rodou": "sem_teste_c dito por quem chamou: nenhuma linha passou pela parte C"}),
+                "diferencas_vigente_por_tipo": None if dif is None else {k: n for k, n in dif.group_by("tipo").len().sort("tipo").iter_rows()},
+                "saidas_sha256": {n: compute_file_sha256(parcial / n) for n in saidas},
+                "saidas_sha256_dados": {SAIDA_TABELA: sha256_parquet_dados(parcial / SAIDA_TABELA)}}
     return _fechar(saida, parcial, manifest)
 
 

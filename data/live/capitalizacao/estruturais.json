@@ -6,6 +6,7 @@
  "regras": [
   {
    "company_id": "BR_CVM_014664",
+   "entrega": "2013-04-04",
    "regra": {"tipo": "classe_a_somar", "coluna_quantidade": "classe_pn_fora_do_conjunto", "coluna_preco": "p_PN", "colunas_fora_da_soma": ["q_PN", "q_PNA", "q_PNB", "q_PNC", "q_PND"]},
    "documento": "FRE 25917 v4, entregue em 04/04/2013 (data/audits/v17_20261030/curadoria/capitalizacao/fontes/schulz/25917.zip) | ITR 2T26, ID 160644, entregue em 13/08/2026 (data/raw/safras/20261124/itr/itr_cia_aberta_2026.zip)",
    "sha256": "71ec545cc0b59b54f23f0b2b36e7014ed155ffbdc393135cc5680caca94bd781 | bc09a9809f77bb66966d0ceff22dda1abde87e2f84bfdb668adc44146cf8da14",
@@ -15,6 +16,7 @@
  "pendentes": [
   {
    "company_id": "BR_CVM_021148",
+   "entrega": "2026-08-05",
    "documento": "ITR 2T26 v2, ID 160192, entregue em 05/08/2026 (data/research/documentos_rad_bloco8_20261126/fontes/tenda_itr_20260630_v2.zip, sha256 em fontes.json)",
    "sha256": "70004bd284a3d4e3c28c92f8c933665db213a4a827b1ab3a1eee94161287aaa6",
    "motivo": "Tenda: o campo Composição do Capital do ITR 2T26 está em milhares (65.148 ações compradas em 14/05/2026 são 65,1 milhões), e o FRE de 10/09/2026 repete a conta errada (57.430.152 ações). O Bloco 8 corrigiu 2026-09 (campo_do_formulario_errado). Não se sabe se os documentos seguintes repetem o erro: pelo plano da 0o (D3), o mês novo fica NA até a triagem.",
