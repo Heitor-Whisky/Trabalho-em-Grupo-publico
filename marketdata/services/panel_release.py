@@ -49,7 +49,7 @@ RESTATED_VARS = ["revenue_quarter", "ebit_quarter", "net_income_total_quarter", 
                  "revenue_ttm_yoy", "ebit_ttm_yoy", "net_income_total_ttm_yoy", "cfo_ttm_yoy",
                  "revenue_ttm_yoy_panel", "ebit_ttm_yoy_panel", "net_income_total_ttm_yoy_panel", "cfo_ttm_yoy_panel",
                  "assets", "equity_total", "financial_debt_identified", "net_debt_identified", "net_debt_without_leases",
-                 "lease_liabilities_identified", "ebitda_ttm", "ebitda_estimated_ttm", "ebitda_disclosed_ttm", "ebitda_with_disclosed_ttm", "capex_ttm", "capex_extended_ttm", "fcf_ttm"]
+                 "lease_liabilities_identified", "ebitda_ttm", "ebitda_estimated_ttm", "ebitda_disclosed_ttm", "capex_ttm", "capex_extended_ttm", "fcf_ttm"]
 RATIOS = {v for v in RESTATED_VARS if "yoy" in v}
 OBSERVATION = ["knowledge_date", "observation_document", "document_type", "filing_version", "first_version_missing", "comparability_policy",
                "comparability_policy_version", "comparability_policy_sha256", "scope_policy_version", "scope_policy_sha256",
@@ -133,13 +133,25 @@ def hypothesis_labels(panel: pl.DataFrame, pit: Path) -> pl.DataFrame:
 
 
 def last_resort_source(panel: pl.DataFrame, pit: Path) -> pl.DataFrame:
-    """Per-cell source of ebitda_with_disclosed_ttm (calculado, divulgado or estimado), from the record ebitda_last_resort of the PIT lineage.
-    Runs without the column (dictionary without disclosed_ebitda_last_resort) leave the panel as it is."""
-    if "ebitda_with_disclosed_ttm" not in panel.columns:
+    """Per-cell source of ebitda_ttm and ebitda_estimated_ttm (calculado, divulgado, divulgado_sem_par or estimado), from the record
+    ebitda_last_resort of the PIT lineage (dictionary key disclosed_ebitda_last_resort). Where the source is a disclosed value, the D&A scope
+    label says so instead of 'validado'. Runs without the key carry no record, and a lineage without calculation_json has none to read: the panel
+    stays as it is."""
+    variables = ["ebitda_ttm", "ebitda_estimated_ttm"]
+    lineage = pl.scan_parquet(pit / "analytical_long.parquet")
+    if "calculation_json" not in lineage.collect_schema().names():
         return panel
-    part = pl.scan_parquet(pit / "analytical_long.parquet").filter((pl.col("variable") == "ebitda_with_disclosed_ttm") & pl.col("value").is_not_null()).select(
-        KEY + [pl.col("calculation_json").str.json_path_match("$.ebitda_last_resort.source").alias("ebitda_with_disclosed_ttm__source")]).collect(engine="streaming")
-    return panel.join(part, on=KEY, how="left", validate="1:1")
+    part = lineage.filter(pl.col("variable").is_in(variables) & pl.col("value").is_not_null()).select(
+        KEY + ["variable", pl.col("calculation_json").str.json_path_match("$.ebitda_last_resort.source").alias("source")]).collect(engine="streaming")
+    if part["source"].is_null().all():
+        return panel
+    for variable in variables:
+        panel = panel.join(part.filter(pl.col("variable") == variable).select(KEY + [pl.col("source").alias(f"{variable}__source")]),
+                           on=KEY, how="left", validate="1:1")
+    if "ebitda_ttm__dda_scope" in panel.columns:
+        panel = panel.with_columns(pl.when(pl.col("ebitda_ttm__source").str.starts_with("divulgado")).then(pl.col("ebitda_ttm__source"))
+                                   .otherwise(pl.col("ebitda_ttm__dda_scope")).alias("ebitda_ttm__dda_scope"))
+    return panel
 
 
 def growth_columns(panel: pl.DataFrame, restated_wide: pl.DataFrame, restated: Path, documents: Path):

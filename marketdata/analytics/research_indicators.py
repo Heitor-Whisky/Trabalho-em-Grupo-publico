@@ -12,10 +12,6 @@ from marketdata.analytics.account_labels import label_matches
 from marketdata.analytics.disclosed_values import PROOFS
 
 
-# Orders of the column with the disclosed EBITDA as last resort (dictionary key disclosed_ebitda_last_resort): the calculated EBITDA always first.
-LAST_RESORT_ORDERS={('ebitda','ebitda_disclosed','ebitda_estimated'),('ebitda','ebitda_estimated','ebitda_disclosed'),('ebitda','ebitda_disclosed')}
-LAST_RESORT_SOURCES={'ebitda':'calculado','ebitda_disclosed':'divulgado','ebitda_estimated':'estimado'}
-
 
 class ResearchIndicators(AdvancedIndicators):
     def _dda_scope_at_selected_source_windows(self, end, dda):
@@ -426,6 +422,9 @@ class ResearchIndicators(AdvancedIndicators):
             out['capex_partial_ppe_'+suffix]=out['capex_ppe_'+suffix]
             out['ebitda_disclosed_'+suffix]=unavailable('disclosed_EBITDA_not_mapped')
             out['ebitda_adjusted_disclosed_'+suffix]=unavailable('adjusted_disclosed_EBITDA_not_mapped')
+        last_resort=self.dictionary.get('disclosed_ebitda_last_resort') or {}
+        if last_resort.get('enabled'):
+            self._disclosed_ebitda_last_resort(out,end,last_resort)
         out['ebitda']=out['ebitda_ttm']
         out['ebitda_margin']=ratio(out['ebitda'],out['revenue_ttm'],'EBITDA_TTM_over_positive_revenue')
         out['financial_debt_identified']=out['gross_debt_reported']
@@ -473,30 +472,23 @@ class ResearchIndicators(AdvancedIndicators):
         if self.dictionary.get('estimated_ebitda',{}).get('enabled'):
             from marketdata.analytics.estimated_ebitda import add_estimates
             add_estimates(self,out,end,self.dictionary['estimated_ebitda'])
-        if (self.dictionary.get('disclosed_ebitda_last_resort') or {}).get('enabled'):
-            self._disclosed_ebitda_last_resort(out,end,self.dictionary['disclosed_ebitda_last_resort'])
+            if last_resort.get('enabled'):
+                self._estimated_after_disclosed(out)
         return out
 
     def _disclosed_ebitda_last_resort(self,out,end,policy):
-        """The EBITDA disclosed by the company as a column of its own and as the value of last resort (decision of 28/11/2026, D9 revisited 08/12/2026).
+        """The EBITDA disclosed by the company as a column of its own and as the value of last resort of ebitda_<quarter|ttm>
+        (decision of 28/11/2026; D9 revisited by the researcher on 08/12/2026: inside ebitda_ttm itself, marked per cell).
 
         ebitda_disclosed_<quarter|ttm>: the unadjusted value disclosed for exactly the observation's window and known at the cutoff, whatever
-        document carried it (DisclosedValues.for_period, the catalog of the judge, configuration disclosed_ebitda_judge); empty with the reasons when
-        the records are not validated, carry a proof outside accepted_proofs, cross an accounting break or disagree.
-        ebitda_with_disclosed_<quarter|ttm>: the first column of ``order`` with a value, a copy of that cell with the record ebitda_last_resort
-        (source, order and the reasons of the columns passed over), so its evidence class is the source's own. ebitda_ttm, its margin and
-        net debt over EBITDA stay calculation only: the disclosed value never enters them through this column.
+        document carried it (DisclosedValues.for_period, the catalog of the judge, configuration disclosed_ebitda_judge); empty with the reasons
+        when the records are not validated, carry a proof outside accepted_proofs, cross an accounting break or disagree.
+        ebitda_<quarter|ttm>: where the calculation leaves it empty, a copy of the disclosed cell (evidence class externally_reported); the D&A
+        stays empty. Every EBITDA cell carries the record ebitda_last_resort with its source: calculado, divulgado (this last resort) or
+        divulgado_sem_par (the judge's no_match: use_disclosed). Margin and net debt over EBITDA, computed afterwards, inherit the value.
         """
         catalog=getattr(self.engine,'disclosed_judge',None)
         if catalog is None:raise ValueError('Disclosed EBITDA last resort needs the catalog of disclosed EBITDA (configuration disclosed_ebitda_judge)')
-        order=tuple(policy.get('order') or ())
-        if order not in LAST_RESORT_ORDERS:raise ValueError('Disclosed EBITDA last resort order must be one of '+str(sorted(LAST_RESORT_ORDERS)))
-        if 'ebitda_estimated' in order and not (self.dictionary.get('estimated_ebitda') or {}).get('enabled'):
-            raise ValueError('Disclosed EBITDA last resort order names ebitda_estimated, which the dictionary does not compute')
-        judge=self.dictionary.get('disclosed_ebitda_judge') or {}
-        if judge.get('enabled') and judge.get('no_match')=='use_disclosed' and not policy.get('judge_no_match_in_ebitda'):
-            # decision of 08/12/2026: ebitda_ttm stays calculation only; the disclosed value without a DVA/DFC match reaches this column instead
-            raise ValueError('With the last resort column the judge takes no_match: unavailable (ebitda_ttm stays calculation only)')
         proofs=policy.get('accepted_proofs')
         if not proofs or not set(proofs)<=set(PROOFS):raise ValueError('Disclosed EBITDA last resort needs accepted_proofs among '+str(PROOFS))
         observation=self.engine.observation
@@ -507,15 +499,41 @@ class ResearchIndicators(AdvancedIndicators):
             if disclosed is not None:
                 if out['ebitda_disclosed_'+suffix].value is not None:raise ValueError('Disclosed EBITDA must not overwrite an existing value')
                 out['ebitda_disclosed_'+suffix]=disclosed
-            candidates=[(name,out[name+'_'+suffix]) for name in order]
-            position=next((n for n,(_,cell) in enumerate(candidates) if cell.value is not None),None)
-            chosen=candidates[position] if position is not None else None
-            passed=[{'column':name+'_'+suffix,'reasons':sorted(cell.reasons)} for name,cell in candidates[:position]]
-            record={'policy_version':policy['version'],'order':[name+'_'+suffix for name in order],'window':[start,end],
-                'source':LAST_RESORT_SOURCES[chosen[0]] if chosen else None,'passed_over':passed}
-            if chosen is None:
-                cell=unavailable('no_calculated_or_disclosed_EBITDA',[c for _,c in candidates])
+            calculated=out['ebitda_'+suffix]
+            record={'policy_version':policy['version'],'window':[start,end],'source':None}
+            if calculated.value is not None:
+                judge=(out.get('dda_income_'+suffix) or Cell()).calculation.get('disclosed_ebitda_judge') or {}
+                record['source']='divulgado_sem_par' if judge.get('selected')=='disclosed' else 'calculado'
+                cell=calculated
+            elif disclosed is not None and disclosed.value is not None:
+                record.update(source='divulgado',calculated_reasons=sorted(calculated.reasons))
+                cell=deepcopy(disclosed)
             else:
-                cell=deepcopy(chosen[1]);cell.calculation=dict(cell.calculation)
-            cell.calculation['ebitda_last_resort']=record
-            out['ebitda_with_disclosed_'+suffix]=cell
+                cell=calculated
+            cell.calculation=dict(cell.calculation,ebitda_last_resort=record)
+            out['ebitda_'+suffix]=cell
+
+    def _estimated_after_disclosed(self,out):
+        """Order calculated, disclosed, estimated in ebitda_estimated_<quarter|ttm> (researcher, 08/12/2026): where ebitda_<suffix> took the
+        disclosed value, the estimated column takes it too, ahead of its own D&A estimate; its margin and net debt ratios follow."""
+        from marketdata.analytics.estimated_ebitda import estimated_ratios
+        for suffix in ('quarter','ttm'):
+            source=out['ebitda_'+suffix].calculation.get('ebitda_last_resort',{}).get('source')
+            estimated=out['ebitda_estimated_'+suffix]
+            if source=='divulgado':
+                cell=deepcopy(out['ebitda_'+suffix])
+            else:
+                cell=estimated
+                own='estimado' if any('estimation_assumption' in n and not n['estimation_assumption'].get('validated_result_scope',False)
+                    for n in _walk(cell.calculation)) else source
+                cell.calculation=dict(cell.calculation,ebitda_last_resort={'source':own if cell.value is not None else None})
+            out['ebitda_estimated_'+suffix]=cell
+        estimated_ratios(out)
+
+
+def _walk(node):
+    if isinstance(node,dict):
+        yield node
+        for value in node.values():yield from _walk(value)
+    elif isinstance(node,list):
+        for item in node:yield from _walk(item)
