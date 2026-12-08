@@ -94,6 +94,11 @@ def add_estimates(calculator, out, end, policy):
         out['dda_estimated_'+suffix]=dda
         out['ebitda_estimated_'+suffix]=arithmetic([out['ebit_'+suffix],dda],[1,1],
             'EBIT_plus_reported_DDA_scope_estimate')
+    estimated_ratios(out)
+
+
+def estimated_ratios(out):
+    """Margin and net debt over the estimated EBITDA; called again when the last resort puts the disclosed EBITDA in the estimated column."""
     out['ebitda_margin_estimated']=ratio(out['ebitda_estimated_ttm'],out['revenue_ttm'],
         'estimated_EBITDA_TTM_over_positive_revenue')
     for variant in ['identified','with_leases','without_leases']:

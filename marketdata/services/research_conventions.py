@@ -62,7 +62,8 @@ class ResearchConventions(AdvancedResearch):
                     r['debt_definition']='identified_financial_parents'
                     r['lease_policy']='identified_financial_parents_lease_scope_unresolved'
                 if r['value'] is not None:
-                    r['status']='estimated_DDA_scope' if r['evidence_class']=='estimated_DDA_scope' else 'estimated_variant_uses_validated_DDA'
+                    r['status']=('estimated_DDA_scope' if r['evidence_class']=='estimated_DDA_scope' else
+                        'disclosed_EBITDA_last_resort' if r['evidence_class']=='externally_reported' else 'estimated_variant_uses_validated_DDA')
             # A scenario's default lease convention does not describe every
             # explicitly named variant. Preserve the actual field definition.
             if r['variable'].endswith('_without_leases'):

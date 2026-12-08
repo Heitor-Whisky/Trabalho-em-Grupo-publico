@@ -49,13 +49,13 @@ RESTATED_VARS = ["revenue_quarter", "ebit_quarter", "net_income_total_quarter", 
                  "revenue_ttm_yoy", "ebit_ttm_yoy", "net_income_total_ttm_yoy", "cfo_ttm_yoy",
                  "revenue_ttm_yoy_panel", "ebit_ttm_yoy_panel", "net_income_total_ttm_yoy_panel", "cfo_ttm_yoy_panel",
                  "assets", "equity_total", "financial_debt_identified", "net_debt_identified", "net_debt_without_leases",
-                 "lease_liabilities_identified", "ebitda_ttm", "ebitda_estimated_ttm", "capex_ttm", "capex_extended_ttm", "fcf_ttm"]
+                 "lease_liabilities_identified", "ebitda_ttm", "ebitda_estimated_ttm", "ebitda_disclosed_ttm", "capex_ttm", "capex_extended_ttm", "fcf_ttm"]
 RATIOS = {v for v in RESTATED_VARS if "yoy" in v}
 OBSERVATION = ["knowledge_date", "observation_document", "document_type", "filing_version", "first_version_missing", "comparability_policy",
                "comparability_policy_version", "comparability_policy_sha256", "scope_policy_version", "scope_policy_sha256",
                "requested_consolidated", "source_consolidated", "scope_inherited", "scope_reason"]
 DELIVERY_SUFFIXES = ("_restated", "__prior_restated", "__prior_restatement_pct", "__basis_alert", "__basis", "__fallback_reason", "__dda_scope",
-                     "__intangible", "__extended_items", "__outside")
+                     "__intangible", "__extended_items", "__outside", "__source")
 REFRESHED = ["comparability_policy", "comparability_policy_version", "comparability_policy_sha256", "same_day_multiple_documents_alert"]
 HYPOTHESIS_RULES = {
     "ebitda_ttm": ("dda_scope", "dva_dda_scope_confirmed_by_dfc_addback", "confirmado_pela_dfc", "validado"),
@@ -129,6 +129,28 @@ def hypothesis_labels(panel: pl.DataFrame, pit: Path) -> pl.DataFrame:
         part = lineage.filter(pl.col("variable") == variable).select(
             KEY + [pl.when(pl.col("hypotheses_json").str.contains(marker, literal=True)).then(pl.lit(yes)).otherwise(pl.lit(no)).alias(f"{variable}__{suffix}")])
         panel = panel.join(part, on=KEY, how="left", validate="1:1")
+    return panel
+
+
+def last_resort_source(panel: pl.DataFrame, pit: Path) -> pl.DataFrame:
+    """Per-cell source of ebitda_ttm and ebitda_estimated_ttm (calculado, divulgado, divulgado_sem_par or estimado), from the record
+    ebitda_last_resort of the PIT lineage (dictionary key disclosed_ebitda_last_resort). Where the source is a disclosed value, the D&A scope
+    label says so instead of 'validado'. Runs without the key carry no record, and a lineage without calculation_json has none to read: the panel
+    stays as it is."""
+    variables = ["ebitda_ttm", "ebitda_estimated_ttm"]
+    lineage = pl.scan_parquet(pit / "analytical_long.parquet")
+    if "calculation_json" not in lineage.collect_schema().names():
+        return panel
+    part = lineage.filter(pl.col("variable").is_in(variables) & pl.col("value").is_not_null()).select(
+        KEY + ["variable", pl.col("calculation_json").str.json_path_match("$.ebitda_last_resort.source").alias("source")]).collect(engine="streaming")
+    if part["source"].is_null().all():
+        return panel
+    for variable in variables:
+        panel = panel.join(part.filter(pl.col("variable") == variable).select(KEY + [pl.col("source").alias(f"{variable}__source")]),
+                           on=KEY, how="left", validate="1:1")
+    if "ebitda_ttm__dda_scope" in panel.columns:
+        panel = panel.with_columns(pl.when(pl.col("ebitda_ttm__source").str.starts_with("divulgado")).then(pl.col("ebitda_ttm__source"))
+                                   .otherwise(pl.col("ebitda_ttm__dda_scope")).alias("ebitda_ttm__dda_scope"))
     return panel
 
 
@@ -416,7 +438,7 @@ def deliver(config_path) -> dict:
         agreement(pl.col("net_income_owners_icpc09_quarter"), pl.col("net_income_owners_quarter")).alias("icpc09_agreement_quarter"),
         agreement(pl.col("net_income_owners_icpc09_ttm"), pl.col("net_income_owners_ttm")).alias("icpc09_agreement_ttm"))
     panel, growth_summary, late_count = growth_columns(panel, restated_wide, restated, documents)
-    panel = hypothesis_labels(fiscal_columns(panel, documents), pit)
+    panel = last_resort_source(hypothesis_labels(fiscal_columns(panel, documents), pit), pit)
     if not set(previous.columns) <= set(panel.columns):
         raise ValueError(f"colunas do painel anterior ausentes: {sorted(set(previous.columns) - set(panel.columns))}")
     panel = panel.select(previous.columns + [c for c in panel.columns if c not in previous.columns])

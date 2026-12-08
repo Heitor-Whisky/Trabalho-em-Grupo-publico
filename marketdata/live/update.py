@@ -43,7 +43,8 @@ Part C on the new lines reads the share capital of the CVM open-data FRE of ever
 only read) and the equity of a release known up to the date (decisions D7 and D8).
 
 ebitda-divulgado turns a collection in the contract of the 6a calibration into the catalog of disclosed EBITDA read by the engine's judge between the
-DVA and the DFC D&A (marketdata/live/ebitda_divulgado.py; key disclosed_ebitda_judge of the dictionary and of the configuration). It changes no value.
+DVA and the DFC D&A and by the last resort inside ebitda_* (marketdata/live/ebitda_divulgado.py; keys disclosed_ebitda_judge and disclosed_ebitda_last_resort of
+the dictionary, key disclosed_ebitda_judge of the configuration). It changes no value.
 """
 import hashlib
 import json
@@ -215,9 +216,12 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     run = Run(label, Path(root or project_root()))
     cut = []
     table = {BASE_RUN: str(run.work), BASE_PILOT: str(run.work / "piloto")}
-    judge_on = dictionary is not None and bool((json.loads(Path(dictionary).read_text("utf8")).get("disclosed_ebitda_judge") or {}).get("enabled"))
+    keys = json.loads(Path(dictionary).read_text("utf8")) if dictionary is not None else {}
+    # the judge and the last resort column (D9 revisited, 08/12/2026) read the same catalog of disclosed EBITDA
+    judge_on = any((keys.get(k) or {}).get("enabled") for k in ("disclosed_ebitda_judge", "disclosed_ebitda_last_resort"))
     if judge_on != (disclosed_judge is not None):
-        raise ValueError("o juiz do EBITDA divulgado pede as duas coisas juntas: --dicionario com disclosed_ebitda_judge ligado e --juiz-ebitda com o catálogo")
+        raise ValueError("o juiz do EBITDA divulgado e o último recurso pedem as duas coisas juntas: --dicionario com disclosed_ebitda_judge "
+                         "ou disclosed_ebitda_last_resort ligado e --juiz-ebitda com o catálogo")
     if disclosed_judge is not None:
         from marketdata.analytics.disclosed_values import DisclosedValues
 

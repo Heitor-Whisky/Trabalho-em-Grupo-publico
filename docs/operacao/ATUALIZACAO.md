@@ -29,7 +29,7 @@ O primeiro uso é `data/audits/ebitda_dfc_20261128/current_dictionary_20261128.j
 
 ### Juiz do EBITDA divulgado
 
-Quando a D&A da DVA e a da DFC divergem além de qualquer leitura aceita, o motor deixa a célula vazia (`known_DVA_DFC_scope_divergence`). O juiz (decisão do pesquisador de 28/11/2026) usa o EBITDA que a própria companhia divulgou, sem ajuste, para a mesma janela e entregue até o corte da observação: vale a fonte cujo EBIT + D&A fica dentro da tolerância relativa em torno dele. Se bate com as duas, a célula continua vazia (`disclosed_EBITDA_judge_ambiguous`). Se não bate com nenhuma, vale `no_match`: com `use_disclosed` (decisão do pesquisador de 07/12/2026), a D&A é o divulgado menos o EBIT, então o EBITDA é o próprio divulgado, com `primary_source` `disclosed_EBITDA` (e `implied_dda_negative` quando o divulgado fica abaixo do EBIT); com `unavailable`, fica vazia (`disclosed_EBITDA_matches_neither_DVA_nor_DFC`). O divulgado não vira coluna do painel (D9). A DVA escolhida ainda passa pelas próprias travas de escopo. Toda escolha do juiz leva o registro no `calculation_json` e um `scope_assumption`, então a célula sai como `scope_hypothesis`, nunca como DVA ou DFC simples.
+Quando a D&A da DVA e a da DFC divergem além de qualquer leitura aceita, o motor deixa a célula vazia (`known_DVA_DFC_scope_divergence`). O juiz (decisão do pesquisador de 28/11/2026) usa o EBITDA que a própria companhia divulgou, sem ajuste, para a mesma janela e entregue até o corte da observação: vale a fonte cujo EBIT + D&A fica dentro da tolerância relativa em torno dele. Se bate com as duas, a célula continua vazia (`disclosed_EBITDA_judge_ambiguous`). Se não bate com nenhuma, vale `no_match`: com `use_disclosed` (decisão do pesquisador de 07/12/2026), a D&A é o divulgado menos o EBIT, então o EBITDA é o próprio divulgado, com `primary_source` `disclosed_EBITDA` (e `implied_dda_negative` quando o divulgado fica abaixo do EBIT); com `unavailable`, fica vazia (`disclosed_EBITDA_matches_neither_DVA_nor_DFC`). O juiz sozinho não preenche a coluna do divulgado; isso é papel do último recurso (D9 revista em 08/12/2026, ver abaixo). A DVA escolhida ainda passa pelas próprias travas de escopo. Toda escolha do juiz leva o registro no `calculation_json` e um `scope_assumption`, então a célula sai como `scope_hypothesis`, nunca como DVA ou DFC simples.
 
 ```
 # o catálogo a partir de uma coleta no contrato da 6a (PDFs procurados pelo sha256; dados não confiáveis, só lidos como bytes)
@@ -41,6 +41,22 @@ python -m marketdata atualizar preparar <rotulo> --dicionario <dicionário com o
 ```
 
 No dicionário: `"disclosed_ebitda_judge": {"enabled": true, "version": "...", "tolerance_relative": "0.01", "no_match": "use_disclosed", "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"]}`. `accepted_proofs` diz quais provas da definição da CVM (`cvm_fundamento` da coleta) podem decidir. Uma é exigida sem a outra: o `preparar` recusa o dicionário com o juiz ligado sem `--juiz-ebitda`, e o contrário. Carregar o catálogo confere o sha256 de cada PDF. O juiz só age na janela exata do valor divulgado (hoje, o exercício civil) e só na divergência direta; a divergência só no acumulado do ano (`known_YTD_DVA_DFC_scope_divergence`) não passa por ele.
+
+### EBITDA divulgado como coluna e como último recurso
+
+A chave `disclosed_ebitda_last_resort` do dicionário põe em código a decisão do pesquisador de 28/11/2026: o divulgado sem ajuste é valor de último recurso, com a origem marcada. A D9 foi revista em 08/12/2026, e o pesquisador escolheu que o divulgado entre no próprio `ebitda_ttm`, com a ordem calculado, divulgado, estimado. A chave usa o mesmo catálogo do juiz e faz três coisas:
+
+- `ebitda_disclosed_quarter` e `ebitda_disclosed_ttm` recebem o EBITDA sem ajuste que a companhia divulgou para a janela exata da observação (o trimestre ou os doze meses), entregue até o corte, venha do release ou da DFP. A célula fica vazia, com a causa, quando o registro não está validado, a prova não está em `accepted_proofs`, a janela cruza uma quebra contábil ou dois registros discordam. Hoje o catálogo traz exercícios civis, então só o TTM do quarto trimestre ganha valor.
+- `ebitda_quarter` e `ebitda_ttm`: onde o cálculo deixa a célula vazia, ela recebe o divulgado. A D&A continua vazia, e a classe de evidência é `externally_reported`. Toda célula de EBITDA leva o registro `ebitda_last_resort` no `calculation_json`, com a origem: `calculado`, `divulgado` (este último recurso) ou `divulgado_sem_par` (o `no_match: use_disclosed` do juiz). A margem e a dívida sobre EBITDA herdam o valor.
+- `ebitda_estimated_quarter` e `ebitda_estimated_ttm` seguem a mesma ordem: onde o `ebitda_*` recebeu o divulgado, o estimado também recebe, antes da própria estimativa da D&A. Sua margem e sua dívida sobre EBITDA são refeitas.
+
+O painel ganha `ebitda_ttm__source` e `ebitda_estimated_ttm__source`. Onde a origem é um divulgado, `ebitda_ttm__dda_scope` diz `divulgado` ou `divulgado_sem_par`, em vez de `validado`.
+
+```
+"disclosed_ebitda_last_resort": {"enabled": true, "version": "...", "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"]}
+```
+
+O `preparar` pede `--juiz-ebitda` também quando só esta chave está ligada. O código está em `research_indicators.py` e `estimated_ebitda.py`, dentro do fecho: a rodada é inteira. Sem a chave, o motor sai igual.
 
 ### Primeira atualização com seleção nova (Bloco 7)
 

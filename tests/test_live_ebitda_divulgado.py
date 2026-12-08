@@ -115,6 +115,10 @@ def test_prepare_needs_judge_dictionary_and_catalog_together(tmp_path, monkeypat
         update.prepare("x", root=tmp_path, dictionary=tmp_path / "sem.json", disclosed_judge=tmp_path / "c.json")
     with pytest.raises(ValueError, match="juiz do EBITDA divulgado"):
         update.prepare("x", root=tmp_path, disclosed_judge=tmp_path / "c.json")
+    # o último recurso (D9 revista em 08/12/2026) lê o mesmo catálogo
+    (tmp_path / "recurso.json").write_text(json.dumps({"version": "r", "disclosed_ebitda_last_resort": {"enabled": True}}), encoding="utf8")
+    with pytest.raises(ValueError, match="juiz do EBITDA divulgado"):
+        update.prepare("x", root=tmp_path, dictionary=tmp_path / "recurso.json")
     assert not (tmp_path / "motor").exists()
 
 
