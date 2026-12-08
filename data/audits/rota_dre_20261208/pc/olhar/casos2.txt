@@ -1,0 +1,246 @@
+==================== ('BR_CVM_002453', '2022-09-30')
+  revenue_ttm                v=   34366334000.0 rota=A formula=accumulated_route_across_presentation_break reasons=[]
+      cand_mod={'A': '34366334000.0000000000'} cand_pi={'A': '34366334000.0000000000', 'Q': '34940867000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '34940867000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '34366334000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '34940867000.0000000000', 'blockers': ['accepted_quarters_presentation_break'], 'decision': 'presentation_break_accumulated_route'}
+  ebit_ttm                   v=    4569402000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'A': '5399975000.0000000000', 'Q': '4569402000.0000000000', 'S': '4569402000.0000000000'} cand_pi={'A': '5399975000.0000000000', 'Q': '4569402000.0000000000', 'S': '4569402000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '4569402000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '5399975000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '4569402000.0000000000', 'blockers': [], 'decision': 'selected'}
+  profit_before_tax_ttm      v=    3592344000.0 rota=Q formula=mapped:profit_before_tax reasons=[]
+      cand_mod={'A': '3592344000.0000000000', 'Q': '3592344000.0000000000', 'S': '3592344000.0000000000'} cand_pi={'A': '3592344000.0000000000', 'Q': '3592344000.0000000000', 'S': '3592344000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '3592344000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '3592344000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '3592344000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  income_tax_ttm             v=      57858000.0 rota=Q formula=mapped:income_tax reasons=[]
+      cand_mod={'A': '57858000.0000000000', 'Q': '57858000.0000000000', 'S': '57858000.0000000000'} cand_pi={'A': '57858000.0000000000', 'Q': '57858000.0000000000', 'S': '57858000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '57858000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '57858000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '57858000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_total_ttm       v=    3650202000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'A': '3650202000.0000000000', 'Q': '3650202000.0000000000', 'S': '3650202000.0000000000'} cand_pi={'A': '3650202000.0000000000', 'Q': '3650202000.0000000000', 'S': '3650202000.0000000000'}
+      sel: {'accumulated_route': {'value': '3650202000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '3650202000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '3650202000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  discontinued_profit_ttm    v=             0.0 rota=Q formula=mapped:discontinued_profit reasons=[]
+      cand_mod={'A': '0E-10', 'Q': '0E-10', 'S': '0E-10'} cand_pi={'A': '0E-10', 'Q': '0E-10', 'S': '0E-10'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '0E-10', 'reasons': []}, 'accumulated_route': {'value': '0E-10', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '0E-10', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_owners_ttm      v=    3648578000.0 rota=A formula=prior_annual_plus_current_ytd_minus_prior_ytd reasons=[]
+      cand_mod={'A': '3648578000.0000000000'} cand_pi={'A': '3648578000.0000000000'}
+      sel: {'accumulated_route': {'value': '3648578000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_context_insufficient', 'accounting_reconciliation_divergence', 'missing_or_restricted_component', 'null_analytical_value']}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'prior_annual_plus_current_ytd_minus_prior_ytd'}
+  round7__revenue_ttm        v=   34366334000.0 rota=A formula=accumulated_route_across_presentation_break reasons=[]
+      cand_mod={'A': '34366334000.0000000000'} cand_pi={'A': '34366334000.0000000000', 'Q': '34940867000.0000000000'}
+      sel: {'accumulated_route': {'value': '34366334000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '34940867000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '34940867000.0000000000', 'blockers': ['accepted_quarters_presentation_break'], 'decision': 'presentation_break_accumulated_route'}
+  round7__ebit_ttm           v=    4569402000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'A': '5399975000.0000000000', 'Q': '4569402000.0000000000', 'S': '4569402000.0000000000'} cand_pi={'A': '5399975000.0000000000', 'Q': '4569402000.0000000000', 'S': '4569402000.0000000000'}
+      sel: {'accumulated_route': {'value': '5399975000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '4569402000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '4569402000.0000000000', 'blockers': [], 'decision': 'selected'}
+  MUDA ebit_ttm 4569402000.0 -> 5399975000.0
+  MUDA round7__ebit_ttm 4569402000.0 -> 5399975000.0
+  NOTA ebit_ttm {"decision": "common_route", "route": "A", "tried": [{"route": "R", "outcome": "not_valid_for_every_account"}, {"route": "Q", "outcome": "not_valid_for_every_account"}], "previous_routes": {"revenue_ttm": "A", "ebit_ttm": "S", "profit_before_tax_ttm": "Q", "income_tax_ttm": "Q", "net_income_total_ttm": "Q", "discontinued_profit_ttm": "Q"}, "fixed": [], "without_valid_route": [], "follower": null}
+==================== ('BR_CVM_004448', '2025-06-30')
+  revenue_ttm                v=        392000.0 rota=A formula=accumulated_route_across_presentation_break reasons=[]
+      cand_mod={'A': '392000.0000000000'} cand_pi={'A': '392000.0000000000', 'Q': '11699000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '11699000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '392000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '11699000.0000000000', 'blockers': ['accepted_quarters_presentation_break'], 'decision': 'presentation_break_accumulated_route'}
+  ebit_ttm                   v=     -24897000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'A': '-36194000.0000000000', 'Q': '-24897000.0000000000', 'S': '-24897000.0000000000'} cand_pi={'A': '-36194000.0000000000', 'Q': '-24897000.0000000000', 'S': '-24897000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '-24897000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '-36194000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-24897000.0000000000', 'blockers': [], 'decision': 'selected'}
+  profit_before_tax_ttm      v=   -4328374000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'A': '-422337000.0000000000', 'Q': '-4328374000.0000000000', 'S': '-4328374000.0000000000'} cand_pi={'A': '-422337000.0000000000', 'Q': '-4328374000.0000000000', 'S': '-4328374000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '-4328374000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '-422337000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-4328374000.0000000000', 'blockers': [], 'decision': 'selected'}
+  income_tax_ttm             v=        887000.0 rota=Q formula=mapped:income_tax reasons=[]
+      cand_mod={'A': '887000.0000000000', 'Q': '887000.0000000000', 'S': '887000.0000000000'} cand_pi={'A': '887000.0000000000', 'Q': '887000.0000000000', 'S': '887000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '887000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '887000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '887000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_total_ttm       v=   -4327487000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'A': '-421450000.0000000000', 'Q': '-4327487000.0000000000', 'S': '-4327487000.0000000000'} cand_pi={'A': '-421450000.0000000000', 'Q': '-4327487000.0000000000', 'S': '-4327487000.0000000000'}
+      sel: {'accumulated_route': {'value': '-421450000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '-4327487000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-4327487000.0000000000', 'blockers': [], 'decision': 'selected'}
+  discontinued_profit_ttm    v=             0.0 rota=Q formula=mapped:discontinued_profit reasons=[]
+      cand_mod={'A': '0E-10', 'Q': '0E-10', 'S': '0E-10'} cand_pi={'A': '0E-10', 'Q': '0E-10', 'S': '0E-10'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '0E-10', 'reasons': []}, 'accumulated_route': {'value': '0E-10', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '0E-10', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_owners_ttm      v=            None rota=None formula=sum_four_consecutive_quarters_at_current_cutoff reasons=['accounting_basis_context_insufficient', 'accounting_reconciliation_divergence', 'missing_or_restricted_component', 'null_analytical_value']
+      cand_mod={} cand_pi={}
+      sel: {'accumulated_route': {'value': None, 'reasons': ['accounting_basis_context_insufficient', 'accounting_reconciliation_divergence', 'missing_or_restricted_component', 'null_analytical_value']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_context_insufficient', 'accounting_reconciliation_divergence', 'missing_or_restricted_component', 'null_analytical_value']}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+  round7__revenue_ttm        v=        392000.0 rota=A formula=accumulated_route_across_presentation_break reasons=[]
+      cand_mod={'A': '392000.0000000000'} cand_pi={'A': '392000.0000000000', 'Q': '11699000.0000000000'}
+      sel: {'accumulated_route': {'value': '392000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '11699000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '11699000.0000000000', 'blockers': ['accepted_quarters_presentation_break'], 'decision': 'presentation_break_accumulated_route'}
+  round7__ebit_ttm           v=     -24897000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'A': '-36194000.0000000000', 'Q': '-24897000.0000000000', 'S': '-24897000.0000000000'} cand_pi={'A': '-36194000.0000000000', 'Q': '-24897000.0000000000', 'S': '-24897000.0000000000'}
+      sel: {'accumulated_route': {'value': '-36194000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '-24897000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-24897000.0000000000', 'blockers': [], 'decision': 'selected'}
+  MUDA ebit_ttm -24897000.0 -> -36194000.0
+  MUDA profit_before_tax_ttm -4328374000.0 -> -422337000.0
+  MUDA net_income_total_ttm -4327487000.0 -> -421450000.0
+  MUDA round7__ebit_ttm -24897000.0 -> -36194000.0
+  NOTA ebit_ttm {"decision": "common_route", "route": "A", "tried": [{"route": "R", "outcome": "not_valid_for_every_account"}, {"route": "Q", "outcome": "not_valid_for_every_account"}], "previous_routes": {"revenue_ttm": "A", "ebit_ttm": "S", "profit_before_tax_ttm": "S", "income_tax_ttm": "Q", "net_income_total_ttm": "S", "discontinued_profit_ttm": "Q"}, "fixed": [], "without_valid_route": [], "follower": null}
+==================== ('BR_CVM_006815', '2015-06-30')
+  revenue_ttm                v=       8813000.0 rota=A formula=accumulated_route_across_presentation_break reasons=[]
+      cand_mod={'A': '8813000.0000000000'} cand_pi={'A': '8813000.0000000000', 'Q': '6538000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '6538000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '8813000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '6538000.0000000000', 'blockers': ['accepted_quarters_presentation_break'], 'decision': 'presentation_break_accumulated_route'}
+  ebit_ttm                   v=      41869000.0 rota=Q formula=mapped:ebit reasons=[]
+      cand_mod={'Q': '41869000.0000000000', 'S': '41869000.0000000000'} cand_pi={'Q': '41869000.0000000000', 'S': '41869000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '41869000.0000000000', 'reasons': []}, 'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '41869000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  profit_before_tax_ttm      v=     -19956000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '-19956000.0000000000'} cand_pi={'S': '-19956000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-19956000.0000000000', 'blockers': [], 'decision': 'selected'}
+  income_tax_ttm             v=      19394000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '19394000.0000000000'} cand_pi={'S': '19394000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '19394000.0000000000', 'blockers': [], 'decision': 'selected'}
+  net_income_total_ttm       v=       -562000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '-562000.0000000000'} cand_pi={'S': '-562000.0000000000'}
+      sel: {'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-562000.0000000000', 'blockers': [], 'decision': 'selected'}
+  discontinued_profit_ttm    v=             0.0 rota=Q formula=mapped:discontinued_profit reasons=[]
+      cand_mod={'A': '0E-10', 'Q': '0E-10', 'S': '0E-10'} cand_pi={'A': '0E-10', 'Q': '0E-10', 'S': '0E-10'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '0E-10', 'reasons': []}, 'accumulated_route': {'value': '0E-10', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '0E-10', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_owners_ttm      v=       -562000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '-562000.0000000000'} cand_pi={'S': '-562000.0000000000'}
+      sel: {'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-562000.0000000000', 'blockers': [], 'decision': 'selected'}
+  round7__revenue_ttm        v=       8813000.0 rota=A formula=accumulated_route_across_presentation_break reasons=[]
+      cand_mod={'A': '8813000.0000000000'} cand_pi={'A': '8813000.0000000000', 'Q': '6538000.0000000000'}
+      sel: {'accumulated_route': {'value': '8813000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '6538000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '6538000.0000000000', 'blockers': ['accepted_quarters_presentation_break'], 'decision': 'presentation_break_accumulated_route'}
+  round7__ebit_ttm           v=      41869000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'Q': '41869000.0000000000', 'S': '41869000.0000000000'} cand_pi={'Q': '41869000.0000000000', 'S': '41869000.0000000000'}
+      sel: {'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'quarter_sum_route': {'value': '41869000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '41869000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  MUDA revenue_ttm 8813000.0 -> None
+  MUDA ebit_ttm 41869000.0 -> None
+  MUDA profit_before_tax_ttm -19956000.0 -> None
+  MUDA income_tax_ttm 19394000.0 -> None
+  MUDA net_income_total_ttm -562000.0 -> None
+  MUDA discontinued_profit_ttm 0.0 -> None
+  MUDA net_income_owners_ttm -562000.0 -> None
+  MUDA round7__revenue_ttm 8813000.0 -> None
+  MUDA round7__ebit_ttm 41869000.0 -> None
+  NOTA revenue_ttm {"decision": "no_common_route_na", "route": null, "tried": [{"route": "R", "outcome": "not_valid_for_every_account"}, {"route": "Q", "outcome": "not_valid_for_every_account"}, {"route": "A", "outcome": "not_valid_for_every_account"}, {"route": "S", "outcome": "not_valid_for_every_account"}], "previous_routes": {"revenue_ttm": "A", "ebit_ttm": "Q", "profit_before_tax_ttm": "S", "income_tax_ttm": "S", "net_income_total_ttm": "S", "discontinued_profit_ttm": "Q"}, "fixed": [], "without_valid_route": [], "follower": null}
+==================== ('BR_CVM_014346', '2024-09-30')
+  revenue_ttm                v=   12530711000.0 rota=Q formula=mapped:revenue reasons=[]
+      cand_mod={'A': '12530711000.0000000000', 'Q': '12530711000.0000000000', 'S': '12530711000.0000000000'} cand_pi={'A': '12530711000.0000000000', 'Q': '12530711000.0000000000', 'S': '12530711000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '12530711000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '12530711000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '12530711000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  ebit_ttm                   v=    2111077000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '2111077000.0000000000'} cand_pi={'S': '2111077000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '2111077000.0000000000', 'blockers': [], 'decision': 'selected'}
+  profit_before_tax_ttm      v=     602999000.0 rota=Q formula=mapped:profit_before_tax reasons=[]
+      cand_mod={'A': '602999000.0000000000', 'Q': '602999000.0000000000', 'S': '810312000.0000000000'} cand_pi={'A': '602999000.0000000000', 'Q': '602999000.0000000000', 'S': '810312000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '602999000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '602999000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '810312000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  income_tax_ttm             v=    -175300000.0 rota=Q formula=mapped:income_tax reasons=[]
+      cand_mod={'A': '-175300000.0000000000', 'Q': '-175300000.0000000000', 'S': '217398000.0000000000'} cand_pi={'A': '-175300000.0000000000', 'Q': '-175300000.0000000000', 'S': '217398000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '-175300000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '-175300000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '217398000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_total_ttm       v=     565222000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'A': '565222000.0000000000', 'Q': '565222000.0000000000', 'S': '1165233000.0000000000'} cand_pi={'A': '565222000.0000000000', 'Q': '565222000.0000000000', 'S': '1165233000.0000000000'}
+      sel: {'accumulated_route': {'value': '565222000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '565222000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '1165233000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  discontinued_profit_ttm    v=     137523000.0 rota=Q formula=mapped:discontinued_profit reasons=[]
+      cand_mod={'A': '137523000.0000000000', 'Q': '137523000.0000000000', 'S': '137523000.0000000000'} cand_pi={'A': '137523000.0000000000', 'Q': '137523000.0000000000', 'S': '137523000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '137523000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '137523000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '137523000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_owners_ttm      v=     562904000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'A': '562904000.0000000000', 'Q': '562904000.0000000000'} cand_pi={'A': '562904000.0000000000', 'Q': '562904000.0000000000'}
+      sel: {'accumulated_route': {'value': '562904000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '562904000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+  round7__revenue_ttm        v=   12530711000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'A': '12530711000.0000000000', 'Q': '12530711000.0000000000', 'S': '12530711000.0000000000'} cand_pi={'A': '12530711000.0000000000', 'Q': '12530711000.0000000000', 'S': '12530711000.0000000000'}
+      sel: {'accumulated_route': {'value': '12530711000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '12530711000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '12530711000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  round7__ebit_ttm           v=    2111077000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '2111077000.0000000000'} cand_pi={'S': '2111077000.0000000000'}
+      sel: {'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '2111077000.0000000000', 'blockers': [], 'decision': 'selected'}
+  MUDA profit_before_tax_ttm 602999000.0 -> 810312000.0
+  MUDA income_tax_ttm -175300000.0 -> 217398000.0
+  MUDA net_income_total_ttm 565222000.0 -> 1165233000.0
+  MUDA net_income_owners_ttm 562904000.0 -> None
+  NOTA revenue_ttm {"decision": "common_route", "route": "S", "tried": [{"route": "R", "outcome": "not_valid_for_every_account"}, {"route": "Q", "outcome": "not_valid_for_every_account"}, {"route": "A", "outcome": "not_valid_for_every_account"}], "previous_routes": {"revenue_ttm": "Q", "ebit_ttm": "S", "profit_before_tax_ttm": "Q", "income_tax_ttm": "Q", "net_income_total_ttm": "Q", "discontinued_profit_ttm": "Q"}, "fixed": [], "without_valid_route": [], "follower": null}
+==================== ('BR_CVM_019330', '2013-09-30')
+  revenue_ttm                v=     988608000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '988608000.0000000000'} cand_pi={'S': '988608000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '988608000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  ebit_ttm                   v=     173203000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '173203000.0000000000'} cand_pi={'S': '173203000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '173203000.0000000000', 'blockers': [], 'decision': 'selected'}
+  profit_before_tax_ttm      v=     -37454000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '-37454000.0000000000'} cand_pi={'S': '-37454000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-37454000.0000000000', 'blockers': [], 'decision': 'selected'}
+  income_tax_ttm             v=       8885000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '8885000.0000000000'} cand_pi={'S': '8885000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '8885000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_total_ttm       v=      -6883000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '-6883000.0000000000'} cand_pi={'S': '-6883000.0000000000'}
+      sel: {'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-6883000.0000000000', 'blockers': [], 'decision': 'selected'}
+  discontinued_profit_ttm    v=      21686000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'A': '10546000.0000000000', 'Q': '21686000.0000000000', 'S': '21686000.0000000000'} cand_pi={'A': '10546000.0000000000', 'Q': '21686000.0000000000', 'S': '21686000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '21686000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '10546000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '21686000.0000000000', 'blockers': [], 'decision': 'selected'}
+  net_income_owners_ttm      v=     514946000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'A': '514946000.0000000000', 'Q': '514946000.0000000000', 'S': '8657000.0000000000'} cand_pi={'A': '514946000.0000000000', 'Q': '514946000.0000000000', 'S': '8657000.0000000000'}
+      sel: {'accumulated_route': {'value': '514946000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '514946000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '8657000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  round7__revenue_ttm        v=     988608000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '988608000.0000000000'} cand_pi={'S': '988608000.0000000000'}
+      sel: {'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '988608000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  round7__ebit_ttm           v=     173203000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'S': '173203000.0000000000'} cand_pi={'S': '173203000.0000000000'}
+      sel: {'accumulated_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement']}, 'quarter_sum_route': {'value': None, 'reasons': ['accounting_basis_unproven_after_restatement', 'missing_or_restricted_component']}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '173203000.0000000000', 'blockers': [], 'decision': 'selected'}
+  MUDA net_income_owners_ttm 514946000.0 -> 8657000.0
+  NOTA net_income_owners_ttm {"decision": "common_route", "route": "S", "tried": [{"route": "R", "outcome": "not_valid_for_every_account"}, {"route": "Q", "outcome": "not_valid_for_every_account"}, {"route": "A", "outcome": "not_valid_for_every_account"}], "previous_routes": {"revenue_ttm": "S", "ebit_ttm": "S", "profit_before_tax_ttm": "S", "income_tax_ttm": "S", "net_income_total_ttm": "S", "discontinued_profit_ttm": "S"}, "fixed": [], "without_valid_route": [], "follower": null}
+==================== ('BR_CVM_021342', '2017-06-30')
+  revenue_ttm                v=       6133000.0 rota=Q formula=mapped:revenue reasons=[]
+      cand_mod={'A': '6133000.0000000000', 'Q': '6133000.0000000000', 'S': '45010000.0000000000'} cand_pi={'A': '6133000.0000000000', 'Q': '6133000.0000000000', 'S': '45010000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '6133000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '6133000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '45010000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  ebit_ttm                   v=      55962000.0 rota=Q formula=mapped:ebit reasons=[]
+      cand_mod={'A': '55963000.0000000000', 'Q': '55962000.0000000000', 'S': '-855142000.0000000000'} cand_pi={'A': '55963000.0000000000', 'Q': '55962000.0000000000', 'S': '-855142000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '55962000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '55963000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-855142000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  profit_before_tax_ttm      v=    -496256000.0 rota=Q formula=mapped:profit_before_tax reasons=[]
+      cand_mod={'A': '-496256000.0000000000', 'Q': '-496256000.0000000000', 'S': '-1600505000.0000000000'} cand_pi={'A': '-496256000.0000000000', 'Q': '-496256000.0000000000', 'S': '-1600505000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '-496256000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '-496256000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-1600505000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  income_tax_ttm             v=        -28000.0 rota=Q formula=mapped:income_tax reasons=[]
+      cand_mod={'A': '-28000.0000000000', 'Q': '-28000.0000000000', 'S': '-2213000.0000000000'} cand_pi={'A': '-28000.0000000000', 'Q': '-28000.0000000000', 'S': '-2213000.0000000000'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '-28000.0000000000', 'reasons': []}, 'accumulated_route': {'value': '-28000.0000000000', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-2213000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_total_ttm       v=    -496284000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'A': '-496284000.0000000000', 'Q': '-496284000.0000000000', 'S': '-1602718000.0000000000'} cand_pi={'A': '-496284000.0000000000', 'Q': '-496284000.0000000000', 'S': '-1602718000.0000000000'}
+      sel: {'accumulated_route': {'value': '-496284000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '-496284000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-1602718000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  discontinued_profit_ttm    v=             0.0 rota=Q formula=mapped:discontinued_profit reasons=[]
+      cand_mod={'A': '0E-10', 'Q': '0E-10', 'S': '0E-10'} cand_pi={'A': '0E-10', 'Q': '0E-10', 'S': '0E-10'}
+      sel: {'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'quarter_sum_route': {'value': '0E-10', 'reasons': []}, 'accumulated_route': {'value': '0E-10', 'reasons': []}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '0E-10', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  net_income_owners_ttm      v=   -1485599000.0 rota=S formula=sum_four_accepted_observation_quarters reasons=[]
+      cand_mod={'A': '-457876000.0000000000', 'Q': '-342276000.0000000000', 'S': '-1485599000.0000000000'} cand_pi={'A': '-457876000.0000000000', 'Q': '-342276000.0000000000', 'S': '-1485599000.0000000000'}
+      sel: {'accumulated_route': {'value': '-457876000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '-342276000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-1485599000.0000000000', 'blockers': [], 'decision': 'selected'}
+  round7__revenue_ttm        v=       6133000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'A': '6133000.0000000000', 'Q': '6133000.0000000000', 'S': '45010000.0000000000'} cand_pi={'A': '6133000.0000000000', 'Q': '6133000.0000000000', 'S': '45010000.0000000000'}
+      sel: {'accumulated_route': {'value': '6133000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '6133000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '45010000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  round7__ebit_ttm           v=      55962000.0 rota=Q formula=sum_four_consecutive_quarters_at_current_cutoff reasons=[]
+      cand_mod={'A': '55963000.0000000000', 'Q': '55962000.0000000000', 'S': '-855142000.0000000000'} cand_pi={'A': '55963000.0000000000', 'Q': '55962000.0000000000', 'S': '-855142000.0000000000'}
+      sel: {'accumulated_route': {'value': '55963000.0000000000', 'reasons': []}, 'quarter_sum_route': {'value': '55962000.0000000000', 'reasons': []}, 'reported_route': {'value': None, 'reasons': ['account_period_not_available_at_cutoff']}, 'selected_route': 'sum_four_consecutive_quarters_at_current_cutoff'}
+      aceitos: {'value_decimal': '-855142000.0000000000', 'blockers': [], 'decision': 'existing_valid_route_preserved'}
+  MUDA net_income_owners_ttm -1485599000.0 -> -342276000.0
+  NOTA net_income_owners_ttm {"decision": "common_route", "route": "Q", "tried": [{"route": "R", "outcome": "not_valid_for_every_account"}], "previous_routes": {"revenue_ttm": "Q", "ebit_ttm": "Q", "profit_before_tax_ttm": "Q", "income_tax_ttm": "Q", "net_income_total_ttm": "Q", "discontinued_profit_ttm": "Q"}, "fixed": [], "without_valid_route": [], "follower": null}

@@ -10,8 +10,11 @@ The rule, equal for every company, applied after the accepted quarters and befor
 - ``accounts`` (revenue, EBIT, profit before tax, income tax, net income) take the first route, in ``routes`` order (the engine's: R, Q,
   A, S), that is valid for every account that has a valid route at all;
 - a route is valid for an account when its engine candidate has a value and no reason (R, Q, A) or its accepted-quarter candidate has no
-  blocker (S) (``profit_identity.candidates``); the sum of the four quarters is not a candidate of a cell whose value came from the
-  accumulated route by the conflict or the presentation-break rule: those decisions already set the quarter sum aside;
+  blocker (S) (``profit_identity.candidates``);
+- a value the presentation-break rule or the conflict rule put on the accumulated route stays there, marked
+  ``dre_single_route_exception_accumulated_route_by_rule``, and does not restrict the choice of the other accounts: the break touches that
+  account only, and on the rodada4 trail taking the whole row to the accumulated route changed net income in 70 of 151 rows (004448
+  2025-06: -4.33 billion, which the documents support, to -0.42 billion);
 - an account with a value from one of the four routes and no valid candidate on any of them does not restrict the choice and is alone NA,
   with the cause ``dre_account_without_valid_route``;
 - ``companions`` (discontinued operations) restrict the choice only when they have a valid route (empty everywhere counts as zero);
@@ -39,6 +42,7 @@ CAUSE_EMPTY = 'dre_account_without_valid_route'
 CAUSE_FOLLOWER = 'dre_follower_without_value_on_leader_route'
 CAUSES = (CAUSE_NO_ROUTE, CAUSE_EMPTY, CAUSE_FOLLOWER)
 WARNING = 'dre_single_route_changed_route'
+EXCEPTION = 'dre_single_route_exception_accumulated_route_by_rule'
 DEFAULT = {'accounts': ['revenue_ttm', 'ebit_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'net_income_total_ttm'],
            'companions': ['discontinued_profit_ttm'], 'followers': {'net_income_owners_ttm': 'net_income_total_ttm', 'round7__revenue_ttm': 'revenue_ttm', 'round7__ebit_ttm': 'ebit_ttm'},
            'identity': ['net_income_total_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'discontinued_profit_ttm'],
@@ -67,10 +71,7 @@ def validate(settings):
 
 
 def _candidates(row, end):
-    out = profit_identity.candidates(row, end)
-    if row.get('formula') in profit_identity.ACCUMULATED_FORMULAS:
-        out.pop('Q', None)  # the conflict rule and the presentation-break rule set this cell's quarter sum aside
-    return out
+    return profit_identity.candidates(row, end)
 
 
 def _empty(row, cause, info):
@@ -126,6 +127,11 @@ def apply(company, end, group, settings, contract_version):
     options = {n: _candidates(r, end) for n, r in rows.items()}
     # a value from none of the four routes (a value a person proved) stays and does not restrict
     fixed = {n for n, r in rows.items() if r.get('value') is not None and current[n] is None}
+    # a value the presentation-break rule or the conflict rule put on the accumulated route stays there, marked, and does not restrict either
+    by_rule = {n for n, r in rows.items() if r.get('value') is not None and r.get('formula') in profit_identity.ACCUMULATED_FORMULAS}
+    for name in sorted(by_rule):
+        rows[name]['calculation_warnings'] = sorted(set(rows[name].get('calculation_warnings') or []) | {EXCEPTION})
+    fixed |= by_rule
     empty = [n for n in settings['accounts'] if n not in fixed and not options[n] and rows[n].get('value') is not None]
     binding = [n for n in names if n not in fixed and options[n]]
     with_value = [n for n in names if n not in fixed and rows[n].get('value') is not None]
@@ -189,15 +195,15 @@ def apply(company, end, group, settings, contract_version):
             record(rows[name], previous)
     for follower, leader in settings['followers'].items():
         row = group[follower]
-        if leader in fixed:
+        if leader in fixed - by_rule:
             continue  # the leader's value is a person's: the follower is not on a route of the rule
-        route = leader_route.get(leader)
+        route = 'A' if leader in by_rule else leader_route.get(leader)
         if route is not None and profit_identity.current_route(row, end) == route and row.get('value') is not None:
             continue
         own = _candidates(row, end).get(route) if route is not None else None
         previous = row.get('value')
         if own is not None:
-            _switch(row, own[0], own[1], route, chosen[1] or (rows[leader] if route != 'S' else None), info)
+            _switch(row, own[0], own[1], route, (chosen[1] if chosen and leader not in by_rule else None) or (rows[leader] if route != 'S' else None), info)
         elif previous is not None:
             _empty(row, CAUSE_FOLLOWER, {**info, 'follower': 'no_valid_value_on_leader_route' if route is not None else 'leader_without_route'})
         record(row, previous)

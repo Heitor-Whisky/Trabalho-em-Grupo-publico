@@ -1,0 +1,34 @@
+rota da medição: linhas com célula na medição 323 divergências 0 []
+('BR_CVM_011207', '2013-09-30')
+   atual     rota=S mudancas=[('revenue_ttm', 9178000.0, None), ('round7__revenue_ttm', 9178000.0, None)] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=None mudancas=[] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_022012', '2013-09-30')
+   atual     rota=S mudancas=[('revenue_ttm', 809724000.0, None), ('round7__revenue_ttm', 809724000.0, None)] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=S mudancas=[] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_022012', '2018-09-30')
+   atual     rota=Q mudancas=[('revenue_ttm', 306832000.0, None), ('round7__revenue_ttm', 306832000.0, None)] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=None mudancas=[] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_022179', '2014-09-30')
+   atual     rota=Q mudancas=[] herdaram_evidencia_de_pessoa=['ebit_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'net_income_total_ttm', 'round7__ebit_ttm']
+   corrigida rota=Q mudancas=[] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_024392', '2024-03-31')
+   atual     rota=S mudancas=[('revenue_ttm', 28190677000.0, None), ('round7__revenue_ttm', 28190677000.0, None)] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=None mudancas=[] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_024392', '2024-06-30')
+   atual     rota=S mudancas=[('revenue_ttm', 28003916000.0, None), ('net_income_owners_ttm', -548823000.0, None), ('round7__revenue_ttm', 28003916000.0, None)] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=S mudancas=[('net_income_owners_ttm', -548823000.0, None)] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_024392', '2024-09-30')
+   atual     rota=S mudancas=[('revenue_ttm', 28702187000.0, None), ('round7__revenue_ttm', 28702187000.0, None)] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=None mudancas=[] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_024392', '2025-03-31')
+   atual     rota=None mudancas=[] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=None mudancas=[] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_024392', '2025-06-30')
+   atual     rota=None mudancas=[] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=None mudancas=[] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_024392', '2026-03-31')
+   atual     rota=Q mudancas=[('net_income_owners_ttm', -428845000.0, None)] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=Q mudancas=[('net_income_owners_ttm', -428845000.0, None)] herdaram_evidencia_de_pessoa=[]
+('BR_CVM_024392', '2026-06-30')
+   atual     rota=Q mudancas=[('net_income_owners_ttm', -173622000.0, None)] herdaram_evidencia_de_pessoa=[]
+   corrigida rota=Q mudancas=[('net_income_owners_ttm', -173622000.0, None)] herdaram_evidencia_de_pessoa=[]

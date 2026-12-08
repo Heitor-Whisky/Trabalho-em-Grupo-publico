@@ -1,0 +1,30 @@
+  65289  mapped:*  rota=Q  ev=continuity_hypothesis
+  48954  sum_four_consecutive_quarters_at_current_cutoff  rota=Q  ev=continuity_hypothesis
+  19963  mapped:*  rota=R  ev=derived_with_component_evidence
+  15514  reported_exact_twelve_months  rota=R  ev=reported
+   7011  sum_four_accepted_observation_quarters  rota=S  ev=accepted_vintages_continuity_hypothesis
+   4235  mapped:*  rota=A  ev=continuity_hypothesis
+   3545  prior_annual_plus_current_ytd_minus_prior_ytd  rota=A  ev=continuity_hypothesis
+   3448  mapped:*  rota=R  ev=continuity_hypothesis
+   2071  reported_exact_twelve_months  rota=R  ev=continuity_hypothesis
+    380  reported_exact_twelve_months  rota=R  ev=control_hypothesis
+    322  accumulated_route_across_presentation_break  rota=A  ev=accumulated_route_continuity_hypothesis
+     51  mapped:*  rota=A  ev=derived_with_component_evidence
+     22  prior_annual_plus_current_ytd_minus_prior_ytd  rota=A  ev=derived_with_component_evidence
+     22  documented_value_across_presentation_break  rota=Q  ev=documented_value_read_by_person
+      5  mapped:*  rota=A  ev=documentary_supported_derivation
+      5  prior_annual_plus_current_ytd_minus_prior_ytd  rota=A  ev=documentary_supported_derivation
+      3  sum_four_consecutive_quarters_at_current_cutoff  rota=Q  ev=documentary_supported_derivation
+      2  mapped:*  rota=Q  ev=documentary_supported_derivation
+--- valor provado (documented_value_across_presentation_break) e o que o módulo faz
+('BR_CVM_011207', '2013-09-30') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [('revenue_ttm', 9178000.0, None), ('round7__revenue_ttm', 9178000.0, None)] herdaram_evidencia_de_pessoa []
+('BR_CVM_022012', '2013-09-30') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [('revenue_ttm', 809724000.0, None), ('round7__revenue_ttm', 809724000.0, None)] herdaram_evidencia_de_pessoa []
+('BR_CVM_022012', '2018-09-30') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [('revenue_ttm', 306832000.0, None), ('round7__revenue_ttm', 306832000.0, None)] herdaram_evidencia_de_pessoa []
+('BR_CVM_022179', '2014-09-30') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [] herdaram_evidencia_de_pessoa ['ebit_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'net_income_total_ttm', 'round7__ebit_ttm']
+('BR_CVM_024392', '2024-03-31') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [('revenue_ttm', 28190677000.0, None), ('round7__revenue_ttm', 28190677000.0, None)] herdaram_evidencia_de_pessoa []
+('BR_CVM_024392', '2024-06-30') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [('revenue_ttm', 28003916000.0, None), ('net_income_owners_ttm', -548823000.0, None), ('round7__revenue_ttm', 28003916000.0, None)] herdaram_evidencia_de_pessoa []
+('BR_CVM_024392', '2024-09-30') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [('revenue_ttm', 28702187000.0, None), ('round7__revenue_ttm', 28702187000.0, None)] herdaram_evidencia_de_pessoa []
+('BR_CVM_024392', '2025-03-31') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [] herdaram_evidencia_de_pessoa []
+('BR_CVM_024392', '2025-06-30') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [] herdaram_evidencia_de_pessoa []
+('BR_CVM_024392', '2026-03-31') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [('net_income_owners_ttm', -428845000.0, None)] herdaram_evidencia_de_pessoa []
+('BR_CVM_024392', '2026-06-30') provadas ['revenue_ttm', 'round7__revenue_ttm'] rota_atual ['Q', 'Q'] mudancas [('net_income_owners_ttm', -173622000.0, None)] herdaram_evidencia_de_pessoa []

@@ -1,0 +1,144 @@
+ITR | 2024-03-31 | v1 | PENÚ | 2023-01-01 | 2023-03-31 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 102.0000000000
+ITR | 2024-03-31 | v1 | ÚLTI | 2024-01-01 | 2024-03-31 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 102.0000000000
+ITR | 2024-03-31 | v1 | PENÚ | 2023-01-01 | 2023-03-31 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -7511.0000000000
+ITR | 2024-03-31 | v1 | ÚLTI | 2024-01-01 | 2024-03-31 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -8389.0000000000
+ITR | 2024-03-31 | v1 | PENÚ | 2023-01-01 | 2023-03-31 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -689451.0000000000
+ITR | 2024-03-31 | v1 | ÚLTI | 2024-01-01 | 2024-03-31 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -722192.0000000000
+ITR | 2024-03-31 | v1 | PENÚ | 2023-01-01 | 2023-03-31 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2024-03-31 | v1 | ÚLTI | 2024-01-01 | 2024-03-31 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2024-03-31 | v1 | PENÚ | 2023-01-01 | 2023-03-31 | 3.09 | Resultado Líquido das Operações Continua | MIL | -689229.0000000000
+ITR | 2024-03-31 | v1 | ÚLTI | 2024-01-01 | 2024-03-31 | 3.09 | Resultado Líquido das Operações Continua | MIL | -721970.0000000000
+ITR | 2024-03-31 | v1 | PENÚ | 2023-01-01 | 2023-03-31 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -689229.0000000000
+ITR | 2024-03-31 | v1 | ÚLTI | 2024-01-01 | 2024-03-31 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -721970.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-01-01 | 2023-06-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 204.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-04-01 | 2023-06-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 102.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-01-01 | 2024-06-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 202.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-04-01 | 2024-06-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 101.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-01-01 | 2023-06-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -15973.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-04-01 | 2023-06-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -8462.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-01-01 | 2024-06-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -17568.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-04-01 | 2024-06-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -9178.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-01-01 | 2023-06-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1008409.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-04-01 | 2023-06-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -318958.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-01-01 | 2024-06-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1746318.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-04-01 | 2024-06-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1024125.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-01-01 | 2023-06-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 444.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-04-01 | 2023-06-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-01-01 | 2024-06-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 444.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-04-01 | 2024-06-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-01-01 | 2023-06-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1007965.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-04-01 | 2023-06-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -318736.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-01-01 | 2024-06-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1745874.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-04-01 | 2024-06-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1023903.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-01-01 | 2023-06-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1007965.0000000000
+ITR | 2024-06-30 | v1 | PENÚ | 2023-04-01 | 2023-06-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -318736.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-01-01 | 2024-06-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1745874.0000000000
+ITR | 2024-06-30 | v1 | ÚLTI | 2024-04-01 | 2024-06-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1023903.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-01-01 | 2023-09-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 306.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-07-01 | 2023-09-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 102.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-01-01 | 2024-09-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 300.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-07-01 | 2024-09-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 98.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-01-01 | 2023-09-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -24024.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-07-01 | 2023-09-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -8051.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-01-01 | 2024-09-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -26789.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-07-01 | 2024-09-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -9222.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-01-01 | 2023-09-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1785338.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-07-01 | 2023-09-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -776929.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-01-01 | 2024-09-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -2785516.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-07-01 | 2024-09-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1039200.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-01-01 | 2023-09-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 666.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-07-01 | 2023-09-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-01-01 | 2024-09-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 666.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-07-01 | 2024-09-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-01-01 | 2023-09-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1784672.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-07-01 | 2023-09-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -776707.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-01-01 | 2024-09-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -2784850.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-07-01 | 2024-09-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1038978.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-01-01 | 2023-09-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1784672.0000000000
+ITR | 2024-09-30 | v1 | PENÚ | 2023-07-01 | 2023-09-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -776707.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-01-01 | 2024-09-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -2784850.0000000000
+ITR | 2024-09-30 | v1 | ÚLTI | 2024-07-01 | 2024-09-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1038978.0000000000
+ITR | 2025-03-31 | v1 | PENÚ | 2024-01-01 | 2024-03-31 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 102.0000000000
+ITR | 2025-03-31 | v1 | ÚLTI | 2025-01-01 | 2025-03-31 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 11405.0000000000
+ITR | 2025-03-31 | v1 | PENÚ | 2024-01-01 | 2024-03-31 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -8389.0000000000
+ITR | 2025-03-31 | v1 | ÚLTI | 2025-01-01 | 2025-03-31 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | 2132.0000000000
+ITR | 2025-03-31 | v1 | PENÚ | 2024-01-01 | 2024-03-31 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -722192.0000000000
+ITR | 2025-03-31 | v1 | ÚLTI | 2025-01-01 | 2025-03-31 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1107123.0000000000
+ITR | 2025-03-31 | v1 | PENÚ | 2024-01-01 | 2024-03-31 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2025-03-31 | v1 | ÚLTI | 2025-01-01 | 2025-03-31 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2025-03-31 | v1 | PENÚ | 2024-01-01 | 2024-03-31 | 3.09 | Resultado Líquido das Operações Continua | MIL | -721970.0000000000
+ITR | 2025-03-31 | v1 | ÚLTI | 2025-01-01 | 2025-03-31 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1106901.0000000000
+ITR | 2025-03-31 | v1 | PENÚ | 2024-01-01 | 2024-03-31 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -721970.0000000000
+ITR | 2025-03-31 | v1 | ÚLTI | 2025-01-01 | 2025-03-31 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1106901.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-01-01 | 2024-06-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 202.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-04-01 | 2024-06-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 101.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-01-01 | 2025-06-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 196.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-04-01 | 2025-06-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 98.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-01-01 | 2024-06-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -17568.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-04-01 | 2024-06-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -9178.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-01-01 | 2025-06-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -15950.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-04-01 | 2025-06-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -6784.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-01-01 | 2024-06-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1746318.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-04-01 | 2024-06-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1024125.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-01-01 | 2025-06-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | 1937029.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-04-01 | 2025-06-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -861883.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-01-01 | 2024-06-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 444.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-04-01 | 2024-06-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-01-01 | 2025-06-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 444.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-04-01 | 2025-06-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-01-01 | 2024-06-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1745874.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-04-01 | 2024-06-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1023903.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-01-01 | 2025-06-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | 1937473.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-04-01 | 2025-06-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -861661.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-01-01 | 2024-06-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1745874.0000000000
+ITR | 2025-06-30 | v1 | PENÚ | 2024-04-01 | 2024-06-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1023903.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-01-01 | 2025-06-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | 1937473.0000000000
+ITR | 2025-06-30 | v1 | ÚLTI | 2025-04-01 | 2025-06-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -861661.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-01-01 | 2024-09-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 300.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-07-01 | 2024-09-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 98.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-01-01 | 2025-09-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 292.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-07-01 | 2025-09-30 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 96.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-01-01 | 2024-09-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -26789.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-07-01 | 2024-09-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -9222.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-01-01 | 2025-09-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | 610.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-07-01 | 2025-09-30 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | 260.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-01-01 | 2024-09-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -2785516.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-07-01 | 2024-09-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1039200.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-01-01 | 2025-09-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -3070654.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-07-01 | 2025-09-30 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -1118025.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-01-01 | 2024-09-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 666.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-07-01 | 2024-09-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-01-01 | 2025-09-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-07-01 | 2025-09-30 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 222.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-01-01 | 2024-09-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -2784850.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-07-01 | 2024-09-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1038978.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-01-01 | 2025-09-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -3070432.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-07-01 | 2025-09-30 | 3.09 | Resultado Líquido das Operações Continua | MIL | -1117803.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-01-01 | 2024-09-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -2784850.0000000000
+ITR | 2025-09-30 | v1 | PENÚ | 2024-07-01 | 2024-09-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1038978.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-01-01 | 2025-09-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -3070432.0000000000
+ITR | 2025-09-30 | v1 | ÚLTI | 2025-07-01 | 2025-09-30 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -1117803.0000000000
+DFP | 2024-12-31 | v1 | PENÚ | 2023-01-01 | 2023-12-31 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 407.0000000000
+DFP | 2024-12-31 | v1 | ÚLTI | 2024-01-01 | 2024-12-31 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 398.0000000000
+DFP | 2024-12-31 | v1 | PENÚ | 2023-01-01 | 2023-12-31 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -32115.0000000000
+DFP | 2024-12-31 | v1 | ÚLTI | 2024-01-01 | 2024-12-31 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -37812.0000000000
+DFP | 2024-12-31 | v1 | PENÚ | 2023-01-01 | 2023-12-31 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -2727781.0000000000
+DFP | 2024-12-31 | v1 | ÚLTI | 2024-01-01 | 2024-12-31 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -4105684.0000000000
+DFP | 2024-12-31 | v1 | PENÚ | 2023-01-01 | 2023-12-31 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 887.0000000000
+DFP | 2024-12-31 | v1 | ÚLTI | 2024-01-01 | 2024-12-31 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 887.0000000000
+DFP | 2024-12-31 | v1 | PENÚ | 2023-01-01 | 2023-12-31 | 3.09 | Resultado Líquido das Operações Continua | MIL | -2726894.0000000000
+DFP | 2024-12-31 | v1 | ÚLTI | 2024-01-01 | 2024-12-31 | 3.09 | Resultado Líquido das Operações Continua | MIL | -4104797.0000000000
+DFP | 2024-12-31 | v1 | PENÚ | 2023-01-01 | 2023-12-31 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -2726894.0000000000
+DFP | 2024-12-31 | v1 | ÚLTI | 2024-01-01 | 2024-12-31 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -4104797.0000000000
+DFP | 2025-12-31 | v1 | PENÚ | 2024-01-01 | 2024-12-31 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 398.0000000000
+DFP | 2025-12-31 | v1 | ÚLTI | 2025-01-01 | 2025-12-31 | 3.01 | Receita de Venda de Bens e/ou Serviços | MIL | 398.0000000000
+DFP | 2025-12-31 | v1 | PENÚ | 2024-01-01 | 2024-12-31 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | -37812.0000000000
+DFP | 2025-12-31 | v1 | ÚLTI | 2025-01-01 | 2025-12-31 | 3.05 | Resultado Antes do Resultado Financeiro  | MIL | 35322.0000000000
+DFP | 2025-12-31 | v1 | PENÚ | 2024-01-01 | 2024-12-31 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -4105684.0000000000
+DFP | 2025-12-31 | v1 | ÚLTI | 2025-01-01 | 2025-12-31 | 3.07 | Resultado Antes dos Tributos sobre o Luc | MIL | -4344258.0000000000
+DFP | 2025-12-31 | v1 | PENÚ | 2024-01-01 | 2024-12-31 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 887.0000000000
+DFP | 2025-12-31 | v1 | ÚLTI | 2025-01-01 | 2025-12-31 | 3.08 | Imposto de Renda e Contribuição Social s | MIL | 887.0000000000
+DFP | 2025-12-31 | v1 | PENÚ | 2024-01-01 | 2024-12-31 | 3.09 | Resultado Líquido das Operações Continua | MIL | -4104797.0000000000
+DFP | 2025-12-31 | v1 | ÚLTI | 2025-01-01 | 2025-12-31 | 3.09 | Resultado Líquido das Operações Continua | MIL | -4343371.0000000000
+DFP | 2025-12-31 | v1 | PENÚ | 2024-01-01 | 2024-12-31 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -4104797.0000000000
+DFP | 2025-12-31 | v1 | ÚLTI | 2025-01-01 | 2025-12-31 | 3.11 | Lucro/Prejuízo Consolidado do Período | MIL | -4343371.0000000000

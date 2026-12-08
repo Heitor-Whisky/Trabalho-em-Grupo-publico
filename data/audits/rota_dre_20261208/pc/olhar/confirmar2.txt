@@ -1,0 +1,137 @@
+========== ('BR_CVM_011207', '2013-09-30') mudanças: []
+   revenue_ttm              9178000.0 -> 9178000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['36116', '36120']
+      docs depois ['36116', '36120']
+   round7__revenue_ttm      9178000.0 -> 9178000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['36116', '36120']
+      docs depois ['36116', '36120']
+========== ('BR_CVM_014311', '2019-06-30') mudanças: []
+   revenue_ttm              15541990000.0 -> 15541990000.0 | mapped:revenue -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+   ebit_ttm                 2715907000.0 -> 2715907000.0 | mapped:ebit -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+   profit_before_tax_ttm    2226479000.0 -> 2226479000.0 | mapped:profit_before_tax -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+   income_tax_ttm           -621755000.0 -> -621755000.0 | mapped:income_tax -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+   net_income_total_ttm     1604724000.0 -> 1604724000.0 | sum_four_consecutive_quarters_at_current_cutoff -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+   discontinued_profit_ttm  0.0 -> 0.0 | mapped:discontinued_profit -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+   net_income_owners_ttm    1574897000.0 -> 1574897000.0 | sum_four_consecutive_quarters_at_current_cutoff -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+   round7__revenue_ttm      15541990000.0 -> 15541990000.0 | prior_annual_plus_current_ytd_minus_prior_ytd -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+   round7__ebit_ttm         2715907000.0 -> 2715907000.0 | sum_four_consecutive_quarters_at_current_cutoff -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+      docs depois ['BR_CVM_014311|DFP|2018-12-31|1|81731', 'BR_CVM_014311|ITR|2018-09-30|1|78839', 'BR_CVM_014311|ITR|2019-03-31|2|99259', 'BR_CVM_014311|ITR|2019-06-30|1|86668']
+========== ('BR_CVM_022012', '2013-09-30') mudanças: []
+   revenue_ttm              809724000.0 -> 809724000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['24656', '32380']
+      docs depois ['24656', '32380']
+   net_income_total_ttm     168607000.0 -> 168607000.0 | sum_four_consecutive_quarters_at_current_cutoff -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_022012|DFP|2012-12-31|1|24656', 'BR_CVM_022012|ITR|2013-03-31|1|26889', 'BR_CVM_022012|ITR|2013-06-30|1|30241', 'BR_CVM_022012|ITR|2013-09-30|1|32380']
+      docs depois ['BR_CVM_022012|DFP|2012-12-31|1|24656', 'BR_CVM_022012|ITR|2012-09-30|1|22229', 'BR_CVM_022012|ITR|2013-03-31|1|26889', 'BR_CVM_022012|ITR|2013-06-30|1|30241', 'BR_CVM_022012|ITR|2013-09-30|1|32380']
+   round7__revenue_ttm      809724000.0 -> 809724000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['24656', '32380']
+      docs depois ['24656', '32380']
+========== ('BR_CVM_022012', '2018-09-30') mudanças: []
+   revenue_ttm              306832000.0 -> 306832000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['72387', '78751']
+      docs depois ['72387', '78751']
+   round7__revenue_ttm      306832000.0 -> 306832000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['72387', '78751']
+      docs depois ['72387', '78751']
+========== ('BR_CVM_022179', '2014-09-30') mudanças: []
+   revenue_ttm              33412000.0 -> 33412000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['35486', '42296']
+      docs depois ['35486', '42296']
+   ebit_ttm                 22975000.0 -> 22975000.0 | sum_four_accepted_observation_quarters -> sum_four_consecutive_quarters_at_current_cutoff | ev accepted_vintages_continuity_hypothesis -> continuity_hypothesis
+      docs antes ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2013-09-30|1|32486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+      docs depois ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+   profit_before_tax_ttm    26870000.0 -> 26870000.0 | sum_four_accepted_observation_quarters -> sum_four_consecutive_quarters_at_current_cutoff | ev accepted_vintages_continuity_hypothesis -> continuity_hypothesis
+      docs antes ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2013-09-30|1|32486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+      docs depois ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+   income_tax_ttm           -3209000.0 -> -3209000.0 | sum_four_accepted_observation_quarters -> sum_four_consecutive_quarters_at_current_cutoff | ev accepted_vintages_continuity_hypothesis -> continuity_hypothesis
+      docs antes ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2013-09-30|1|32486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+      docs depois ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+   net_income_total_ttm     23661000.0 -> 23661000.0 | sum_four_accepted_observation_quarters -> sum_four_consecutive_quarters_at_current_cutoff | ev accepted_vintages_continuity_hypothesis -> continuity_hypothesis
+      docs antes ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2013-09-30|1|32486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+      docs depois ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+   round7__revenue_ttm      33412000.0 -> 33412000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['35486', '42296']
+      docs depois ['35486', '42296']
+   round7__ebit_ttm         22975000.0 -> 22975000.0 | sum_four_accepted_observation_quarters -> sum_four_consecutive_quarters_at_current_cutoff | ev accepted_vintages_continuity_hypothesis -> continuity_hypothesis
+      docs antes ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2013-09-30|1|32486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+      docs depois ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739', 'BR_CVM_022179|ITR|2014-09-30|1|42296']
+========== ('BR_CVM_024392', '2024-03-31') mudanças: []
+   revenue_ttm              28190677000.0 -> 28190677000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['137197', '137769']
+      docs depois ['137197', '137769']
+   round7__revenue_ttm      28190677000.0 -> 28190677000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['137197', '137769']
+      docs depois ['137197', '137769']
+========== ('BR_CVM_024392', '2024-06-30') mudanças: [('net_income_owners_ttm', -548823000.0, None)]
+   revenue_ttm              28003916000.0 -> 28003916000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['137197', '141282']
+      docs depois ['137197', '141282']
+   discontinued_profit_ttm  -158000.0 -> -158000.0 | mapped:discontinued_profit -> sum_four_accepted_observation_quarters | ev continuity_hypothesis -> accepted_vintages_continuity_hypothesis
+      docs antes ['BR_CVM_024392|DFP|2023-12-31|2|137197', 'BR_CVM_024392|ITR|2023-09-30|1|131946', 'BR_CVM_024392|ITR|2024-03-31|2|137769', 'BR_CVM_024392|ITR|2024-06-30|2|141282']
+      docs depois ['BR_CVM_024392|DFP|2023-12-31|1|135370', 'BR_CVM_024392|ITR|2023-09-30|1|131946', 'BR_CVM_024392|ITR|2024-03-31|2|137769', 'BR_CVM_024392|ITR|2024-06-30|2|141282']
+   net_income_owners_ttm    -548823000.0 -> None | prior_annual_plus_current_ytd_minus_prior_ytd -> prior_annual_plus_current_ytd_minus_prior_ytd | ev continuity_hypothesis -> continuity_hypothesis
+      docs antes ['BR_CVM_024392|DFP|2023-12-31|2|137197', 'BR_CVM_024392|ITR|2024-06-30|2|141282']
+      docs depois ['BR_CVM_024392|DFP|2023-12-31|2|137197', 'BR_CVM_024392|ITR|2024-06-30|2|141282']
+   round7__revenue_ttm      28003916000.0 -> 28003916000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['137197', '141282']
+      docs depois ['137197', '141282']
+========== ('BR_CVM_024392', '2024-09-30') mudanças: []
+   revenue_ttm              28702187000.0 -> 28702187000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['137197', '142969']
+      docs depois ['137197', '142969']
+   round7__revenue_ttm      28702187000.0 -> 28702187000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['137197', '142969']
+      docs depois ['137197', '142969']
+========== ('BR_CVM_024392', '2025-03-31') mudanças: []
+   revenue_ttm              29563066000.0 -> 29563066000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['145552', '147408']
+      docs depois ['145552', '147408']
+   round7__revenue_ttm      29563066000.0 -> 29563066000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['145552', '147408']
+      docs depois ['145552', '147408']
+========== ('BR_CVM_024392', '2025-06-30') mudanças: []
+   revenue_ttm              30909787000.0 -> 30909787000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['145552', '151160']
+      docs depois ['145552', '151160']
+   round7__revenue_ttm      30909787000.0 -> 30909787000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['145552', '151160']
+      docs depois ['145552', '151160']
+========== ('BR_CVM_024392', '2026-03-31') mudanças: [('net_income_owners_ttm', -428845000.0, None)]
+   revenue_ttm              31848921000.0 -> 31848921000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['155457', '157076']
+      docs depois ['155457', '157076']
+   net_income_owners_ttm    -428845000.0 -> None | prior_annual_plus_current_ytd_minus_prior_ytd -> prior_annual_plus_current_ytd_minus_prior_ytd | ev continuity_hypothesis -> continuity_hypothesis
+      docs antes ['BR_CVM_024392|DFP|2025-12-31|1|155457', 'BR_CVM_024392|ITR|2026-03-31|1|157076']
+      docs depois ['BR_CVM_024392|DFP|2025-12-31|1|155457', 'BR_CVM_024392|ITR|2026-03-31|1|157076']
+   round7__revenue_ttm      31848921000.0 -> 31848921000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['155457', '157076']
+      docs depois ['155457', '157076']
+========== ('BR_CVM_024392', '2026-06-30') mudanças: [('net_income_owners_ttm', -173622000.0, None)]
+   revenue_ttm              32023457000.0 -> 32023457000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['155457', '160544']
+      docs depois ['155457', '160544']
+   net_income_owners_ttm    -173622000.0 -> None | prior_annual_plus_current_ytd_minus_prior_ytd -> prior_annual_plus_current_ytd_minus_prior_ytd | ev continuity_hypothesis -> continuity_hypothesis
+      docs antes ['BR_CVM_024392|DFP|2025-12-31|1|155457', 'BR_CVM_024392|ITR|2026-06-30|1|160544']
+      docs depois ['BR_CVM_024392|DFP|2025-12-31|1|155457', 'BR_CVM_024392|ITR|2026-06-30|1|160544']
+   round7__revenue_ttm      32023457000.0 -> 32023457000.0 | documented_value_across_presentation_break -> documented_value_across_presentation_break | ev documented_value_read_by_person -> documented_value_read_by_person
+      docs antes ['155457', '160544']
+      docs depois ['155457', '160544']
+células levadas para S: 2416 ; sem componentes dos trimestres aceitos (ficam com os metadados antigos): {}
+células que passam a ter evidence_class de pessoa sem ter antes: 0 []

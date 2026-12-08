@@ -1,0 +1,25 @@
+revenue_ttm
+   value: 33412000.0  ->  33412000.0
+   formula: documented_value_across_presentation_break  ->  documented_value_across_presentation_break
+   calculation_route: documented_value_across_presentation_break  ->  documented_value_across_presentation_break
+   evidence_class: documented_value_read_by_person  ->  documented_value_read_by_person
+   component_documents: ['35486', '42296']  ->  ['35486', '42296']
+   canonical_components: ['3.01']  ->  ['3.01']
+   calculation_warnings: ['accepted_quarters_presentation_break', 'accepted_quarters_presentation_break_value_proven_by_documents', 'existing_ttm_scope_or_conflict_requires_resolution',  ->  ['accepted_quarters_presentation_break', 'accepted_quarters_presentation_break_value_proven_by_documents', 'existing_ttm_scope_or_conflict_requires_resolution',
+   nota: null
+ebit_ttm
+   formula: sum_four_accepted_observation_quarters  ->  sum_four_consecutive_quarters_at_current_cutoff
+   calculation_route: sum_four_accepted_observation_quarters  ->  sum_four_consecutive_quarters_at_current_cutoff
+   evidence_class: accepted_vintages_continuity_hypothesis  ->  documented_value_read_by_person
+   component_documents: ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2013-09-30|1|32486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739',  ->  ['35486', '42296']
+   canonical_components: ['033c9d7ad2f45c96d4da8861d64ee8abacb701b47a553ac226a383bb95134149', '13d77ec5f8667c12ab5f71c048eaa69ce4394bd29b2dc9d242f0b1b04fc13920', '33ac8b645171e5260f5409  ->  ['033c9d7ad2f45c96d4da8861d64ee8abacb701b47a553ac226a383bb95134149', '13d77ec5f8667c12ab5f71c048eaa69ce4394bd29b2dc9d242f0b1b04fc13920', '33ac8b645171e5260f5409
+   calculation_warnings: ['accepted_series_not_revalidated_as_uniform_documentary_basis', 'existing_ttm_scope_or_conflict_requires_resolution', 'individual_scope_inherited_under_no_subs  ->  ['accepted_series_not_revalidated_as_uniform_documentary_basis', 'dre_single_route_changed_route', 'existing_ttm_scope_or_conflict_requires_resolution', 'indivi
+   nota: {"version": "rota_dre_20261208", "previous_values": {"revenue_ttm": "33412000", "ebit_ttm": "22975000.0000000000", "profit_before_tax_ttm": "26870000.0000000000", "income_tax_ttm": "-3209000.0000000000", "net_income_total_ttm": "23661000.0000000000", "discontinued_profit_ttm": "0E-10"}, "previous_routes": {"revenue_ttm": "Q", "ebit_ttm": "S", "profit_before_tax_ttm": "S", "income_tax_ttm": "S", "net_income_total_ttm": "S", "discontinued_profit_ttm": "Q"}, "tried": [{"route": "R", "outcome": "not_valid_for_every_account"}], "fixed": [], "without_valid_route": [], "decision": "common_route", "ro
+net_income_total_ttm
+   formula: sum_four_accepted_observation_quarters  ->  sum_four_consecutive_quarters_at_current_cutoff
+   calculation_route: sum_four_accepted_observation_quarters  ->  sum_four_consecutive_quarters_at_current_cutoff
+   evidence_class: accepted_vintages_continuity_hypothesis  ->  documented_value_read_by_person
+   component_documents: ['BR_CVM_022179|DFP|2013-12-31|2|35486', 'BR_CVM_022179|ITR|2013-09-30|1|32486', 'BR_CVM_022179|ITR|2014-03-31|2|38005', 'BR_CVM_022179|ITR|2014-06-30|1|40739',  ->  ['35486', '42296']
+   canonical_components: ['1cb78da0966fd09022367c06200d2f507ea45de4f878ade81d837dd4e4718ee6', '4f0b16966da5605bed0a52be92182d5225296d034152db107b3e678cc26c26ab', '59717ce7f0192189b896c5  ->  ['1cb78da0966fd09022367c06200d2f507ea45de4f878ade81d837dd4e4718ee6', '4f0b16966da5605bed0a52be92182d5225296d034152db107b3e678cc26c26ab', '59717ce7f0192189b896c5
+   calculation_warnings: ['accepted_series_not_revalidated_as_uniform_documentary_basis', 'existing_ttm_scope_or_conflict_requires_resolution', 'individual_scope_inherited_under_no_subs  ->  ['accepted_series_not_revalidated_as_uniform_documentary_basis', 'dre_single_route_changed_route', 'existing_ttm_scope_or_conflict_requires_resolution', 'indivi
+   nota: {"version": "rota_dre_20261208", "previous_values": {"revenue_ttm": "33412000", "ebit_ttm": "22975000.0000000000", "profit_before_tax_ttm": "26870000.0000000000", "income_tax_ttm": "-3209000.0000000000", "net_income_total_ttm": "23661000.0000000000", "discontinued_profit_ttm": "0E-10"}, "previous_routes": {"revenue_ttm": "Q", "ebit_ttm": "S", "profit_before_tax_ttm": "S", "income_tax_ttm": "S", "net_income_total_ttm": "S", "discontinued_profit_ttm": "Q"}, "tried": [{"route": "R", "outcome": "not_valid_for_every_account"}], "fixed": [], "without_valid_route": [], "decision": "common_route", "ro

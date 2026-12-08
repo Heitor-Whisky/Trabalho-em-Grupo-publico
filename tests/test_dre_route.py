@@ -150,11 +150,20 @@ def test_the_accepted_quarters_route_needs_no_sibling_and_carries_its_own_docume
     assert json.loads(group['ebit_ttm']['calculation_json'])[dr.KEY]['route'] == 'S'
 
 
-def test_the_quarter_sum_is_not_a_candidate_of_a_cell_the_conflict_rule_put_on_the_accumulated_route():
-    conflict = _row('revenue_ttm', 1010, 'Q', {'Q': 1000, 'A': 1010}, formula='accumulated_route_preferred_over_disagreeing_quarter_sum')
-    group = _line(revenue_ttm=conflict)
+def test_a_cell_a_rule_put_on_the_accumulated_route_stays_there_marked_and_does_not_restrict():
+    """Rodada4 trail: 151 rows with the revenue on the accumulated route of the presentation break; taking the row with it changed net income in 70."""
+    for formula in pi.ACCUMULATED_FORMULAS:
+        group = _line(revenue_ttm=_row('revenue_ttm', 1010, 'Q', {'Q': 1000, 'A': 1010}, formula=formula))
+        dr.apply('C', END, group, RULE, 'v')
+        assert group['revenue_ttm']['value'] == 1010 and group['revenue_ttm']['formula'] == formula
+        assert dr.EXCEPTION in group['revenue_ttm']['calculation_warnings']
+        assert group['ebit_ttm']['value'] == 200 and group['net_income_total_ttm']['value'] == 95.0
+    # the follower of such a leader is on the accumulated route with it
+    total = _row('net_income_total_ttm', 100, 'Q', {'Q': 95, 'A': 100}, formula=pi.ACCUMULATED_FORMULAS[0])
+    group = _line(net_income_total_ttm=total, net_income_owners_ttm=_row('net_income_owners_ttm', 85, 'Q', {'Q': 85, 'A': 90}))
     dr.apply('C', END, group, RULE, 'v')
-    assert group['revenue_ttm']['value'] == 1010 and group['ebit_ttm']['value'] == 210.0 and group['net_income_total_ttm']['value'] == 100
+    assert group['net_income_total_ttm']['value'] == 100 and group['net_income_owners_ttm']['value'] == 90.0
+    assert group['net_income_owners_ttm']['formula'] == pi.ROUTE_NAMES['A']
 
 
 def test_an_account_can_gain_a_value_on_the_common_route():
