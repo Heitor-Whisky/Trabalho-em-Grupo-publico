@@ -45,7 +45,15 @@ Panel (folder of release-panel):
   some ITRs); optional document transitions of AccountingControls.scale_alerts over the accounts (``contas``);
 - identidade_contabil (with ``controles``): accounts restricted by an accounting identity divergence, by control;
 - lacunas_identidade (with ``lacunas``): panel cells whose gap cause is an account identity divergence;
-- dicionario_painel: columns without an entry in the panel dictionary (gap columns excluded).
+- dicionario_painel: columns without an entry in the panel dictionary (gap columns excluded);
+- identidade_lucro_ttm and identidade_lucro_trimestre (alerta; achado A3 do estresse de 08/12/2026): net income
+  (net_income_total) equal to profit before tax + income tax + discontinued operations, in the TTM and in the quarter. The engine
+  chooses the twelve-month route of each of the four variables on its own (twelve months reported, quarter sum at the current cut,
+  prior annual + current year to date - prior year to date, sum of the quarters accepted at their own cuts), so the four can come from
+  different documents and stop adding up. A row is ``material`` when the difference is above ``PROFIT_IDENTITY_UNITS`` and
+  ``PROFIT_IDENTITY_RELATIVE`` of the largest absolute term, ``arredondamento`` when only above the units; the table keeps both, the
+  alert counts the material ones. A discontinued value NA counts as zero (column ``descontinuadas_na``); a column the check needs and
+  the panel lacks gives an alerta with ``executada`` false.
 ``run`` writes qualidade.json and the tables of the cases (Parquet) to the output folder.
 """
 from __future__ import annotations
@@ -71,6 +79,9 @@ MAIN_PRESENCE = 0.95  # the main liquidity level of the formation (instrument_po
 SUFFIXES = ("_available_from", "_known_at_signal", "_cutoff_mark", "_routes", "_mixed_scope", "_components_consistent", "_admissible")
 PREFIXES = ("source_entry_", "source_exit_")
 SINGLE_SOURCE = ("somente_b3", "somente_yahoo", "sem_comparacao_b3_quebra")
+PROFIT_IDENTITY_UNITS = 4000.0  # four units of the thousand scale: four terms rounded to the thousand
+PROFIT_IDENTITY_RELATIVE = 0.005
+PROFIT_TERMS = ("net_income_total", "profit_before_tax", "income_tax", "discontinued_profit")
 
 
 def _check(code: str, situation: str, description: str, **details) -> dict:
@@ -111,6 +122,41 @@ def scale_rows(panel: pl.DataFrame, ratio: float = SCALE_RATIO) -> pl.DataFrame:
     p = p.with_columns(pl.col("assets").median().over("company_id").alias("company_median_assets"))
     p = p.with_columns((pl.col("assets") / pl.col("company_median_assets")).alias("ratio_to_median"))
     return p.filter((pl.col("ratio_to_median") > ratio) | (pl.col("ratio_to_median") < 1 / ratio)).sort("company_id", "reference_date")
+
+
+def profit_identity_rows(panel: pl.DataFrame, window: str = "ttm", units: float = PROFIT_IDENTITY_UNITS,
+                         relative: float = PROFIT_IDENTITY_RELATIVE) -> pl.DataFrame:
+    """Rows where net income differs from profit before tax + income tax + discontinued operations (``window`` ttm or quarter).
+
+    Only rows with net income, profit before tax and income tax present; a discontinued value NA counts as zero (the column
+    ``descontinuadas_na`` says so). ``classe`` is material or arredondamento (see the module docstring)."""
+    ni, pbt, tax, disc = (f"{t}_{window}" for t in PROFIT_TERMS)
+    keys = [c for c in ["company_id", "reference_date", "document_type", "observation_document"] if c in panel.columns]
+    p = panel.select(*keys, *[pl.col(c).cast(pl.Float64) for c in (ni, pbt, tax, disc)])
+    p = p.filter(pl.col(ni).is_not_null() & pl.col(pbt).is_not_null() & pl.col(tax).is_not_null())
+    p = p.with_columns((pl.col(ni) - pl.col(pbt) - pl.col(tax) - pl.col(disc).fill_null(0.0)).alias("diferenca"),
+                       pl.col(disc).is_null().alias("descontinuadas_na"),
+                       pl.max_horizontal(*[pl.col(c).abs() for c in (ni, pbt, tax, disc)]).alias("maior_termo"))
+    p = p.filter(pl.col("diferenca").abs() > units)
+    p = p.with_columns((pl.col("diferenca") / pl.col("maior_termo")).alias("diferenca_relativa"),
+                       pl.when(pl.col("diferenca").abs() > relative * pl.col("maior_termo")).then(pl.lit("material"))
+                       .otherwise(pl.lit("arredondamento")).alias("classe"))
+    return p.drop("maior_termo").sort("company_id", "reference_date")
+
+
+def profit_identity_check(panel: pl.DataFrame, window: str) -> tuple[dict, Optional[pl.DataFrame]]:
+    code = f"identidade_lucro_{'ttm' if window == 'ttm' else 'trimestre'}"
+    description = (f"Lucro líquido ({'TTM' if window == 'ttm' else 'trimestre'}) igual a LAIR + IR + descontinuadas; acima de "
+                   f"{PROFIT_IDENTITY_UNITS:g} e de {PROFIT_IDENTITY_RELATIVE:.1%} do maior termo é material")
+    needed = [f"{t}_{window}" for t in PROFIT_TERMS]
+    missing = [c for c in needed if c not in panel.columns]
+    if missing:
+        return _check(code, ALERT, description, executada=False, colunas_ausentes=missing), None
+    rows = profit_identity_rows(panel, window)
+    material = rows.filter(pl.col("classe") == "material")
+    return _check(code, ALERT if material.height else OK, description, executada=True, linhas_material=material.height,
+                  empresas_material=material["company_id"].n_unique(), linhas_arredondamento=rows.height - material.height,
+                  material_com_descontinuadas_na=int(material["descontinuadas_na"].sum())), rows
 
 
 def market_value_scale_breaks(base: pd.DataFrame, tolerance: float = MV_SCALE_TOL, minimum_power: int = MV_SCALE_MIN_POWER) -> pl.DataFrame:
@@ -582,6 +628,11 @@ def panel_checks(folder: Path, accounts: Optional[Path] = None, controls: Option
         tables["lacunas_identidade"] = cells.group_by("variable").agg(pl.len().alias("celulas"), pl.col("company_id").n_unique().alias("empresas")).sort("celulas", descending=True)
         out.append(_check("lacunas_identidade", ALERT if cells.height else OK, "Células do painel vazias por divergência de identidade contábil",
                           celulas=cells.height, empresas=cells["company_id"].n_unique()))
+    for window in ("ttm", "quarter"):
+        check, rows = profit_identity_check(panel, window)
+        out.append(check)
+        if rows is not None:
+            tables[check["checagem"]] = rows
     dictionary = folder / "dicionario.parquet"
     if dictionary.exists():
         variables = set(pl.read_parquet(dictionary)["variable"].to_list())
