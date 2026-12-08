@@ -83,6 +83,9 @@ OVERRIDE_SUM = 'accepted_quarters_presentation_break_sum_proven_by_documents'
 OVERRIDE_VALUE = 'accepted_quarters_presentation_break_value_proven_by_documents'
 OVERRIDE_LATE = 'accepted_quarters_presentation_break_proof_filed_after_cutoff'
 PROVEN_ROUTE = 'documented_value_across_presentation_break'
+# settings key route_conflict_accumulated (decision of 08/12/2026): a TTM the engine left empty because its accumulated route and its sum of
+# the four quarters at the current cutoff disagree takes the accumulated route, marked, instead of the sum of the accepted quarters
+CONFLICT_ROUTE = 'accumulated_route_preferred_over_disagreeing_quarter_sum'
 OVERRIDE_ACTIONS = {'keep_sum', 'empty', 'proven_value'}
 PROVEN_FIELDS = {'value', 'documents', 'accounts', 'known_at'}
 
@@ -153,7 +156,7 @@ def validate_accepted_settings(settings):
     rules = settings['flows']
     if any(r.get('kind') != 'additive_flow' or r['quarter'] == r['ttm'] for r in rules):
         raise ValueError('Accepted-quarter recipes require explicitly declared additive flows')
-    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard'):
+    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard', 'route_conflict_accumulated'):
         if name in settings and (not isinstance(settings[name], dict) or not settings[name].get('version')):
             raise ValueError(name + ' requires a version')
     guard = settings.get('dfc_method_guard')
@@ -170,6 +173,9 @@ def validate_accepted_settings(settings):
                       or (o['action'] == 'proven_value' and not _proven_value_ok(o)) for o in breaks.get('overrides') or []):
         raise ValueError('presentation_break_guard overrides require company_id, consolidated, reference_date, proof and action keep_sum, empty or '
                          'proven_value (with value, documents, accounts and known_at)')
+    if settings.get('profit_identity_family'):
+        from marketdata.services import profit_identity
+        profit_identity.validate(settings['profit_identity_family'])
     return rules
 
 
@@ -281,6 +287,13 @@ def accept_key(company, end, group, part, settings):
         if accumulated is not None:
             candidate['presentation_break_route'] = {'value_decimal': str(accumulated['value']), 'formula': accumulated.get('formula'),
                                                      'origins': accumulated.get('origins')}
+        conflict_route, conflict_quarter_sum = None, None
+        if settings.get('route_conflict_accumulated') and target['value'] is None and proven is None and accumulated is None:
+            selection = _ttm_selection(original_calc, end)
+            if selection and selection.get('comparison') == 'conflict':
+                a, q = selection.get('accumulated_route') or {}, selection.get('quarter_sum_route') or {}
+                if all(isinstance(x, dict) and x.get('value') is not None and not x.get('reasons') for x in (a, q)) and Decimal(str(a['value'])).is_finite():
+                    conflict_route, conflict_quarter_sum = a, q['value']
         # Keep a valid annual/current-cut route; equality is not proof of basis.
         if target['value'] is not None:
             candidate['decision'] = 'existing_valid_route_preserved'
@@ -319,6 +332,24 @@ def accept_key(company, end, group, part, settings):
                 'guard_version': settings['presentation_break_guard']['version'], 'cutoff': cutoff}], ensure_ascii=False)
             changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
                 'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
+        elif conflict_route is not None and set(blockers) <= {'existing_ttm_scope_or_conflict_requires_resolution'}:
+            # the researcher's rule of 08/12/2026: where the engine's accumulated route and its quarter sum disagree, the accumulated one
+            candidate['decision'] = 'route_conflict_accumulated_route'
+            value = Decimal(str(conflict_route['value']))
+            target.update(value=float(value), value_decimal=str(value), reasons=[], status='available', unit=next(iter(units)),
+                formula=CONFLICT_ROUTE, calculation_route=CONFLICT_ROUTE, evidence_class='accumulated_route_continuity_hypothesis', hypothesis_dependent=True)
+            if conflict_route.get('origins'):
+                target['canonical_components'] = sorted(conflict_route['origins'])
+            if complete:
+                target.update(result_available_from=cutoff, result_known_at_observation_cutoff=bool(cutoff),
+                              accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
+            target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) | {CONFLICT_ROUTE})
+            target['hypotheses_json'] = json.dumps(json.loads(target.get('hypotheses_json') or '[]') + [{
+                'hypothesis': 'accumulated_route_preferred_over_disagreeing_quarter_sum', 'contract_version': settings['version'],
+                'rule_version': settings['route_conflict_accumulated']['version'], 'cutoff': cutoff,
+                'quarter_sum_value': str(conflict_quarter_sum)}], ensure_ascii=False)
+            changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
+                'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
         elif blockers:
             candidate['decision'] = 'candidate_restricted'
             if PRESENTATION_BREAK in blockers and target['value'] is None:
@@ -352,4 +383,8 @@ def accept_key(company, end, group, part, settings):
             original_calc = original_calc['original_route']
         target['calculation_json'] = json.dumps({'method': 'accepted_quarters_route_selection',
             'original_route': original_calc, 'accepted_quarters_candidate': candidate}, ensure_ascii=False)
+    if settings.get('profit_identity_family'):
+        # A3 of the stress battery of 08/12/2026: the four profit TTMs on one route (marketdata/services/profit_identity.py)
+        from marketdata.services import profit_identity
+        changes += profit_identity.apply(company, end, group, settings['profit_identity_family'], settings['version'])
     return changes

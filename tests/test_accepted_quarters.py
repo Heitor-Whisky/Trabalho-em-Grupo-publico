@@ -270,3 +270,36 @@ def test_an_override_without_a_break_touches_only_the_revenue_quarters():
     g['quarters']=[]
     g['breaks']=[]
     out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
+
+
+def _conflict_fixture(mode='accepted_series_complete', accumulated='75', comparison='conflict', rule=True):
+    # the engine left the TTM empty because its accumulated route (75) and its quarter sum (60) disagree
+    rows,c=fixture();c['accepted_quarters']['mode']=mode
+    if rule:
+        c['accepted_quarters']['route_conflict_accumulated']={'version':'conflito-teste'}
+    rows[-3]['reasons']=['valid_ttm_routes_disagree']
+    rows[-3]['calculation_json']=json.dumps({'period_end':'2023-09-30','comparison':comparison,'reported_route':{'value':None,'reasons':['x']},
+        'quarter_sum_route':{'value':'60','reasons':[]},'accumulated_route':{'value':accumulated,'reasons':[],'origins':['a','b']}})
+    return rows,c
+
+
+@pytest.mark.parametrize('mode',['accepted_series_complete','accepted_observation_quarters'])
+def test_routes_that_disagree_take_the_accumulated_route_with_a_mark(mode):
+    # the researcher's rule of 08/12/2026: the sum of the accepted quarters no longer fills a cell the engine found in conflict
+    out,_=apply_contract(pl.DataFrame(_conflict_fixture(mode)[0]),_conflict_fixture(mode)[1]);r=last(out)
+    assert r['value']==75 and r['formula']=='accumulated_route_preferred_over_disagreeing_quarter_sum' and r['canonical_components']==['a','b']
+    assert 'accumulated_route_preferred_over_disagreeing_quarter_sum' in r['calculation_warnings'] and r['hypothesis_dependent']
+    assert json.loads(r['hypotheses_json'])[-1]['quarter_sum_value']=='60'
+    assert json.loads(r['calculation_json'])['accepted_quarters_candidate']['decision']=='route_conflict_accumulated_route'
+    assert last(out,'margin')['value']==.75
+
+
+def test_without_the_rule_a_conflict_or_an_invalid_accumulated_route_keeps_the_earlier_behavior():
+    rows,c=_conflict_fixture(rule=False)
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60  # the sum, as in v17
+    rows,c=_conflict_fixture(mode='accepted_observation_quarters',rule=False)
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value'] is None
+    rows,c=_conflict_fixture(accumulated=None)
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
+    rows,c=_conflict_fixture(comparison='no_valid_route')
+    out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
