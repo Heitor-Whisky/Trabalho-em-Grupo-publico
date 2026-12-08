@@ -1,0 +1,257 @@
+"""Versão 1 dos ITR/DFP reapresentados (estresse A2): lê os pacotes do RAD baixados (dados não confiáveis: só zipfile + regex sobre bytes; nada é executado nem
+extraído para o disco), registra a versão do pacote, a data de entrega e se ela cabe no prazo legal + 15 dias, e compara seis contas consolidadas da versão 1
+(receita 3.01, EBIT 3.05, lucro 3.11, ativo total 1, PL 2.03, caixa 1.01.01) com a versão guardada nos dados abertos da CVM.
+Uso: python -I -X utf8 comparar_versao1.py <lista_v1.csv> <pasta_zips> <alvo.csv> <formacoes.csv> <saida_dir> <zip_dados_abertos>...
+Colunas do XML: InfoFinaDFin traz ValorConta1..12; a coluna do período corrente é descoberta pelos próprios dados (a coluna que mais vezes repete o valor
+guardado, por tipo de documento e grupo de conta), e a escolha fica registrada em colunas.csv.
+Formato novo (pacotes a partir de 2021, um XML <cvm>ITR|DFP<data>v<versao>.xml sem zip interno): os campos têm nome (TrimestreAtual, AcumuladoExercicioAtual,
+UltimoExercicio) e não há coluna a descobrir; os números vêm no formato brasileiro (163.453). Esse XML é lido com xml.etree (expat, sem DTD externo).
+A escala do pacote (EscalaMoeda) fica registrada na saída."""
+import csv
+import io
+import re
+import sys
+import zipfile
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+
+lista_p, zdir, alvo_p, form_p, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5])
+abertos = [Path(p) for p in sys.argv[6:]]
+out.mkdir(parents=True, exist_ok=True)
+CONTAS = {"1": "ativo_total", "1.01.01": "caixa", "2.03": "pl", "3.01": "receita", "3.05": "ebit", "3.11": "lucro"}
+GRUPO = {"1": "BPA", "1.01.01": "BPA", "2.03": "BPP", "3.01": "DRE", "3.05": "DRE", "3.11": "DRE"}
+TOL = 0.5     # unidades da escala (milhares): diferença de arredondamento
+
+
+def d(s):
+    return date.fromisoformat(s[:10]) if s else None
+
+
+lista = list(csv.DictReader(open(lista_p, encoding="utf-8")))
+alvo = {(r["company_id"], r["document_type"], r["reference_date"]): r for r in csv.DictReader(open(alvo_p, encoding="utf-8"))}
+cnpjs = {r["cnpj14"] for r in lista}
+chaves = {(r["cnpj14"], r["tipo_doc"], r["data_referencia"]) for r in lista}
+
+# ---------- versão guardada: dados abertos ----------
+guard = defaultdict(dict)          # (cnpj, tipo, ref) -> {(conta, base): (valor, versao, dt_ini)}
+for zp in abertos:
+    tipo = "ITR" if zp.name.startswith("itr") else "DFP"
+    z = zipfile.ZipFile(zp)
+    for n in z.namelist():
+        if not re.search(r"_(BPA|BPP|DRE)_(con|ind)_\d{4}\.csv$", n):
+            continue
+        base = "con" if "_con_" in n else "ind"
+        for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin1"), delimiter=";"):
+            c = re.sub(r"\D", "", r["CNPJ_CIA"])
+            if c not in cnpjs or r["CD_CONTA"] not in CONTAS:
+                continue
+            k = (c, tipo, r["DT_REFER"])
+            if k not in chaves or not r["ORDEM_EXERC"].endswith("LTIMO") or r["ORDEM_EXERC"].startswith("PEN") or r["DT_FIM_EXERC"] != r["DT_REFER"]:
+                continue
+            ini = r.get("DT_INI_EXERC") or ""
+            atual = guard[k].get((r["CD_CONTA"], base))
+            # DRE: o acumulado do exercício (DT_INI mais antigo); balanço: um valor só
+            if atual is None or (ini and ini < atual[2]):
+                guard[k][(r["CD_CONTA"], base)] = (float(r["VL_CONTA"]), r["VERSAO"], ini, r.get("ESCALA_MOEDA", ""))
+
+
+# ---------- versão 1: pacote do RAD ----------
+SECAO_NOVO = {"BalancoPatrimonialAtivo": "BPA", "BalancoPatrimonialPassivo": "BPP", "DemonstracaoResultado": "DRE"}
+# campo do período corrente no formato novo (um XML por documento): BPA/BPP no fim do trimestre/exercício; DRE acumulado do exercício
+CAMPO_NOVO = {("ITR", "BPA"): "TrimestreAtual", ("ITR", "BPP"): "TrimestreAtual", ("ITR", "DRE"): "AcumuladoExercicioAtual",
+              ("DFP", "BPA"): "UltimoExercicio", ("DFP", "BPP"): "UltimoExercicio", ("DFP", "DRE"): "UltimoExercicio"}
+
+
+def num_br(s):
+    """'163.453' -> 163453; '-1.234,5' ou '(1.234,5)' -> -1234.5; vazio -> None."""
+    s = (s or "").strip()
+    if not s:
+        return None
+    neg = s.startswith("-") or (s.startswith("(") and s.endswith(")"))
+    s = s.strip("-()").replace(".", "").replace(",", ".")
+    return -float(s) if neg else float(s)
+
+
+def ler_formato_novo(z, nome):
+    import xml.etree.ElementTree as ET
+    tipo = "ITR" if re.search(r"ITR\d", nome) else "DFP"
+    r = ET.fromstring(z.read(nome))
+    ver = r.findtext("Documento/VersaoDocumento")
+    esc = r.findtext(".//EscalaMoeda")
+    vals = {}
+    for df, base in (("DfConsolidadas", "con"), ("DfIndividuais", "ind")):
+        for sec in r.iter(df):
+            for tag, grp in SECAO_NOVO.items():
+                s = sec.find(tag)
+                if s is None:
+                    continue
+                for c in s.findall("Conta"):
+                    conta = (c.findtext("CodigoConta") or "").strip()
+                    if conta in CONTAS and GRUPO[conta] == grp:
+                        v = num_br(c.findtext(CAMPO_NOVO[(tipo, grp)]))
+                        if v is None and tipo == "ITR" and grp == "DRE":
+                            v = num_br(c.findtext("TrimestreAtual"))
+                        if v is not None:
+                            vals[(conta, base)] = v
+    return (int(ver) if ver and ver.strip().isdigit() else None), vals, "novo", esc
+
+
+def ler_pacote(zb):
+    z = zipfile.ZipFile(io.BytesIO(zb))
+    novo = [n for n in z.namelist() if re.search(r"(ITR|DFP)\d{2}-\d{2}-\d{4}v\d+\.xml$", n)]
+    inner = [n for n in z.namelist() if n.lower().endswith((".itr", ".dfp")) and z.read(n)[:2] == b"PK"]
+    if not inner and novo:
+        return ler_formato_novo(z, novo[0])
+    if not inner:
+        return None, {}, "", ""
+    zz = zipfile.ZipFile(io.BytesIO(z.read(inner[0])))
+    ver = None
+    if "Documento.xml" in zz.namelist():
+        m = re.search(rb"<NumeroVersaoDocumento>(\d+)</NumeroVersaoDocumento>", zz.read("Documento.xml"))
+        ver = int(m.group(1)) if m else None
+    vals = {}
+    b = zz.read("InfoFinaDFin.xml") if "InfoFinaDFin.xml" in zz.namelist() else b""
+    for m in re.finditer(rb"<InfoFinaDFin>(.*?)</InfoFinaDFin>", b, re.S):
+        x = re.sub(rb"<PeriodoDemonstracaoFinanceira>.*?</PeriodoDemonstracaoFinanceira>", b"", m.group(1), flags=re.S)
+        conta = re.search(rb"<NumeroConta>([^<]*)</NumeroConta>", x)
+        if not conta or conta.group(1).decode() not in CONTAS:
+            continue
+        td = re.search(rb"<CodigoTipoDemonstracaoFinanceira>(\d+)<", x)
+        ti = re.search(rb"<CodigoTipoInformacaoFinanceira>(\d+)<", x)
+        v = [float((re.search(rb"<ValorConta" + str(i).encode() + rb">([^<]*)<", x) or [0, b"0"])[1] or 0) for i in range(1, 13)]
+        vals[(conta.group(1).decode(), (td.group(1).decode() if td else "?") + "/" + (ti.group(1).decode() if ti else "?"))] = v
+    return ver, vals, "antigo", ""
+
+
+idx = {r["id_rad"]: r for r in csv.DictReader(open(zdir / "indice.csv", encoding="utf-8")) if r["status"] == "ok"}
+pac = {}
+for r in lista:
+    i = r["id_rad"]
+    if i in idx and (zdir / idx[i]["arquivo"]).exists():
+        pac[i] = ler_pacote((zdir / idx[i]["arquivo"]).read_bytes())
+
+# código da demonstração (individual/consolidado) e coluna do período: escolhidos pelos dados, só com a versão 1 cujo valor coincide com a guardada
+cont = Counter()
+for r in lista:
+    if r["versao"] != "1" or r["id_rad"] not in pac or pac[r["id_rad"]][2] != "antigo":
+        continue
+    g = guard.get((r["cnpj14"], r["tipo_doc"], r["data_referencia"]), {})
+    for (conta, td), v in pac[r["id_rad"]][1].items():
+        for base in ("con", "ind"):
+            if (conta, base) in g:
+                gv = g[(conta, base)][0]
+                for k, x in enumerate(v, 1):
+                    if gv != 0 and abs(x - gv) <= TOL:
+                        cont[(r["tipo_doc"], GRUPO[conta], base, td, k)] += 1
+escolha = {}
+for (tipo, grp, base, td, k), n in cont.most_common():
+    if (tipo, grp, base) not in escolha:
+        escolha[(tipo, grp, base)] = (td, k, n)
+with open(out / "colunas.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["tipo_doc", "grupo", "base", "codigo_tipo_demonstracao", "coluna_valor", "coincidencias", "total_contagens_do_grupo"])
+    for (tipo, grp, base), (td, k, n) in sorted(escolha.items()):
+        w.writerow([tipo, grp, base, td, k, n, sum(v for kk, v in cont.items() if kk[:3] == (tipo, grp, base))])
+
+
+def prazo(tipo, ref):
+    """ITR: 45 dias após o fim do trimestre. DFP: último dia do 3º mês após o encerramento do exercício."""
+    r = date.fromisoformat(ref)
+    if tipo == "ITR":
+        return r + timedelta(days=45)
+    m = r.month + 3
+    y, m = r.year + (m - 1) // 12, (m - 1) % 12 + 1
+    return date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)
+
+
+res = []
+for r in lista:
+    i, k_ = r["id_rad"], (r["cnpj14"], r["tipo_doc"], r["data_referencia"])
+    al = alvo[(r["company_id"], r["tipo_doc"], r["data_referencia"])]
+    p = prazo(r["tipo_doc"], r["data_referencia"])
+    ent = d(r["data_entrega"])
+    lin = {"id_rad": i, "company_id": r["company_id"], "nome": r["name"], "tipo_doc": r["tipo_doc"], "data_referencia": r["data_referencia"], "versao": r["versao"],
+           "versao_guardada": r["versao_guardada"], "data_entrega": r["data_entrega"], "prazo_legal": p.isoformat(), "prazo_mais_15": (p + timedelta(days=15)).isoformat(),
+           "no_prazo_mais_15": ent is not None and ent <= p + timedelta(days=15), "conhecimento_painel": al["knowledge_date"], "atraso_painel": al["lag"],
+           "dias_ganhos": (d(al["knowledge_date"]) - ent).days if ent else None, "baixado": i in pac}
+    ver_pac, vals, fmt, esc_moeda = pac.get(i, (None, {}, "", ""))
+    lin["versao_pacote"] = ver_pac
+    lin["formato_pacote"] = fmt
+    lin["escala_moeda_pacote"] = esc_moeda
+    g = guard.get(k_, {})
+    base = "con" if any(b_ == "con" for (_, b_) in g) else ("ind" if g else "")
+    lin["base"] = base
+    lin["versao_dados_abertos"] = next((v[1] for v in g.values()), "")
+    esc_g = next((v[3] for v in g.values()), "")
+    lin["escala_dados_abertos"] = esc_g
+    # Os campos de escala não são confiáveis nos dois lados (pacote Toky com EscalaMoeda 1 e números em milhares; dados abertos 004820 com MIL e números
+    # em reais). Regra: conta a conta, v1 e guardada que diferem por 1000x exato (a menos do arredondamento) são o mesmo valor em outra unidade.
+    difs, escala, comparadas = [], [], 0
+    for conta, nome in CONTAS.items():
+        gv = g.get((conta, base), (None,))[0]
+        esc = escolha.get((r["tipo_doc"], GRUPO[conta], base))
+        v1 = None
+        if fmt == "novo":
+            v1 = vals.get((conta, base))
+        elif esc and (conta, esc[0]) in vals:
+            v1 = vals[(conta, esc[0])][esc[1] - 1]
+        lin[f"{nome}_v1"], lin[f"{nome}_guardada"] = v1, gv
+        if v1 is not None and gv is not None:
+            comparadas += 1
+            if abs(v1 - gv) > TOL:
+                if v1 != 0 and gv != 0 and (abs(v1 * 1000 - gv) <= 500 or abs(v1 - gv * 1000) <= 500):
+                    escala.append(nome)
+                else:
+                    difs.append(nome)
+    lin["contas_comparadas"] = comparadas
+    lin["contas_diferentes"] = " ".join(difs)
+    lin["contas_so_escala_1000"] = " ".join(escala)
+    lin["valores"] = "" if not lin["baixado"] else ("sem_comparacao" if comparadas == 0 else ("diferentes" if difs else "iguais"))
+    lin["causa_sem_comparacao"] = ("v1 sem demonstração " + ("consolidada" if base == "con" else "individual")) if lin["valores"] == "sem_comparacao" else ""
+    res.append(lin)
+
+cols = list(res[0].keys())
+with open(out / "versoes_comparadas.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=cols)
+    w.writeheader()
+    w.writerows(res)
+
+# ---------- resumo por documento (os 309): a v1 decide a data de conhecimento ----------
+por_doc = defaultdict(list)
+for x in res:
+    por_doc[(x["company_id"], x["tipo_doc"], x["data_referencia"])].append(x)
+docs = []
+for k, xs in por_doc.items():
+    v1 = next((x for x in xs if x["versao"] == "1"), None)
+    docs.append({"company_id": k[0], "tipo_doc": k[1], "data_referencia": k[2], "versao_guardada": v1["versao_guardada"], "id_rad_v1": v1["id_rad"],
+                 "entrega_v1": v1["data_entrega"], "prazo_mais_15": v1["prazo_mais_15"], "v1_no_prazo_mais_15": v1["no_prazo_mais_15"],
+                 "conhecimento_painel": v1["conhecimento_painel"], "dias_ganhos": v1["dias_ganhos"], "v1_baixada": v1["baixado"], "v1_versao_pacote": v1["versao_pacote"],
+                 "valores_v1_x_guardada": v1["valores"], "contas_diferentes": v1["contas_diferentes"],
+                 "intermediarias": len(xs) - 1, "intermediarias_diferentes_da_guardada": sum(1 for x in xs if x["versao"] != "1" and x["valores"] == "diferentes")})
+with open(out / "resumo.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=list(docs[0].keys()))
+    w.writeheader()
+    w.writerows(sorted(docs, key=lambda x: (x["company_id"], x["tipo_doc"], x["data_referencia"])))
+
+# ---------- formações afetadas ----------
+dd = {(x["company_id"], x["data_referencia"]): x for x in docs}
+fs = []
+for r in csv.DictReader(open(form_p, encoding="utf-8")):
+    x = dd.get((r["company_id"], r["referencia_atrasada"]))
+    ok = x is not None and x["entrega_v1"] and x["entrega_v1"] <= r["formacao"]
+    fs.append({**r, "entrega_v1": x["entrega_v1"] if x else "", "v1_conhecida_na_formacao": ok, "valores_v1_x_guardada": x["valores_v1_x_guardada"] if x else "",
+               "contas_diferentes": x["contas_diferentes"] if x else ""})
+with open(out / "formacoes_afetadas.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=list(fs[0].keys()))
+    w.writeheader()
+    w.writerows(fs)
+
+n = len(docs)
+print("documentos:", n, "| v1 baixada:", sum(x["v1_baixada"] for x in docs), "| v1 no prazo + 15:", sum(x["v1_no_prazo_mais_15"] for x in docs),
+      "| valores v1 x guardada:", dict(Counter(x["valores_v1_x_guardada"] for x in docs)))
+print("versão do pacote = lista:", dict(Counter(str(x["versao_pacote"]) == x["versao"] for x in res if x["baixado"])))
+print("contas diferentes:", dict(Counter(c for x in docs for c in x["contas_diferentes"].split())))
+print("formações:", len(fs), "| v1 conhecida na data da formação:", sum(1 for x in fs if x["v1_conhecida_na_formacao"]),
+      "| com valores diferentes:", sum(1 for x in fs if x["v1_conhecida_na_formacao"] and x["valores_v1_x_guardada"] == "diferentes"))
+print("colunas escolhidas:", {k: v for k, v in sorted(escolha.items())})

@@ -1,0 +1,13 @@
+tipo_doc,grupo,base,codigo_tipo_demonstracao,coluna_valor,coincidencias,total_contagens_do_grupo
+DFP,BPA,con,2/2,1,56,61
+DFP,BPA,ind,2/1,1,67,70
+DFP,BPP,con,3/2,1,27,37
+DFP,BPP,ind,3/1,1,33,43
+DFP,DRE,con,4/2,1,79,97
+DFP,DRE,ind,4/1,1,89,107
+ITR,BPA,con,2/2,2,352,367
+ITR,BPA,ind,2/1,2,386,400
+ITR,BPP,con,3/2,2,175,245
+ITR,BPP,ind,3/1,2,197,267
+ITR,DRE,con,4/2,4,515,613
+ITR,DRE,ind,4/1,4,535,628

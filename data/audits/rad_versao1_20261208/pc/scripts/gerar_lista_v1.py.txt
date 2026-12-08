@@ -1,0 +1,20 @@
+"""Lista das versões anteriores (v1 e intermediárias até a guardada nos dados abertos) dos 309 ITR/DFP do estresse A2 (versão 1 ausente), pelo índice de versões
+da CVM (indice_versoes_cvm.parquet da camada da 2.24). Só leitura. Uso: python -I gerar_lista_v1.py <indice_versoes_cvm.parquet> <alvo.csv> <lista_rad_atual.csv> <saida.csv>"""
+import sys
+
+import polars as pl
+
+iv = pl.read_parquet(sys.argv[1]).rename({"doc": "document_type", "DT_REFER": "reference_date"})
+a = pl.read_csv(sys.argv[2], try_parse_dates=True)
+atual = pl.read_csv(sys.argv[3], infer_schema_length=0)["id_rad"]
+vmax = iv.group_by("company_id", "document_type", "reference_date").agg(pl.col("versao").max().alias("versao_maxima_indice"))
+x = a.join(iv, on=["company_id", "document_type", "reference_date"], how="inner").join(vmax, on=["company_id", "document_type", "reference_date"]).filter(
+    pl.col("versao") < pl.col("filing_version"))
+x = x.select(pl.col("ID_DOC").alias("id_rad"), "company_id", "name", "cnpj14", pl.col("document_type").alias("tipo_doc"), pl.col("reference_date").alias("data_referencia"),
+             "versao", pl.col("filing_version").alias("versao_guardada"), "versao_maxima_indice", pl.col("DT_RECEB").alias("data_entrega"),
+             pl.col("knowledge_date").alias("conhecimento_painel"), pl.col("lag").alias("atraso_painel"),
+             pl.col("ID_DOC").is_in(atual.implode()).alias("na_lista_atual"), pl.lit("0").alias("linhas_materiais")).sort("company_id", "tipo_doc", "data_referencia", "versao")
+x.write_csv(sys.argv[4])
+print("versões:", x.height, "| v1:", x.filter(pl.col("versao") == 1).height, "| docs:", x.select("company_id", "tipo_doc", "data_referencia").n_unique(),
+      "| já na lista atual:", x["na_lista_atual"].sum(), "| docs com versão no índice além da guardada:",
+      x.filter(pl.col("versao_maxima_indice") > pl.col("versao_guardada")).select("company_id", "tipo_doc", "data_referencia").n_unique())
