@@ -79,14 +79,17 @@ def test_the_preparation_puts_the_breaks_of_the_run_in_both_contracts(tmp_path):
     (tmp_path / update.PROFIT_IDENTITY).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / update.PROFIT_IDENTITY).write_text(json.dumps({"version": "identidade_lucro_teste"}), encoding="utf8")
     (tmp_path / update.ROUTE_CONFLICT).write_text(json.dumps({"version": "conflito_teste"}), encoding="utf8")
+    (tmp_path / update.DRE_ROUTE).write_text(json.dumps({"version": "rota_dre_teste"}), encoding="utf8")
     receipt = update._revenue_breaks(run, {}, [], inputs)
     for name in update.CONTRACTS:
         for target in (inputs / name, inputs / update._restated_name(name)):
             accepted = json.loads(target.read_text("utf8"))["accepted_quarters"]
             assert accepted["profit_identity_family"]["version"] == "identidade_lucro_teste"
             assert accepted["route_conflict_accumulated"]["version"] == "conflito_teste"
+            assert accepted["dre_single_route"]["version"] == "rota_dre_teste"
         assert receipt["contratos"][name]["identidade_lucro"] == "identidade_lucro_teste"
         assert receipt["contratos"][name]["conflito_rotas"] == "conflito_teste"
+        assert receipt["contratos"][name]["rota_dre"] == "rota_dre_teste"
 
 
 def _guarded_run(tmp_path, label, contracts, version="v"):

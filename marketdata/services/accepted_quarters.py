@@ -176,6 +176,9 @@ def validate_accepted_settings(settings):
     if settings.get('profit_identity_family'):
         from marketdata.services import profit_identity
         profit_identity.validate(settings['profit_identity_family'])
+    if settings.get('dre_single_route'):
+        from marketdata.services import dre_route
+        dre_route.validate(settings['dre_single_route'])
     return rules
 
 
@@ -383,7 +386,11 @@ def accept_key(company, end, group, part, settings):
             original_calc = original_calc['original_route']
         target['calculation_json'] = json.dumps({'method': 'accepted_quarters_route_selection',
             'original_route': original_calc, 'accepted_quarters_candidate': candidate}, ensure_ascii=False)
-    if settings.get('profit_identity_family'):
+    if settings.get('dre_single_route'):
+        # researcher's decisions of 08/12/2026: one route for the whole income statement, which contains the rule of the four profit TTMs
+        from marketdata.services import dre_route
+        changes += dre_route.apply(company, end, group, settings['dre_single_route'], settings['version'])
+    elif settings.get('profit_identity_family'):
         # A3 of the stress battery of 08/12/2026: the four profit TTMs on one route (marketdata/services/profit_identity.py)
         from marketdata.services import profit_identity
         changes += profit_identity.apply(company, end, group, settings['profit_identity_family'], settings['version'])

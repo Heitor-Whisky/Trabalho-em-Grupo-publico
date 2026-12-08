@@ -1,0 +1,45 @@
+linhas com célula no acumulado por regra: 161 ; com a receita da quebra: 161
+contas no acumulado por regra: Counter({'revenue_ttm': 161})
+====== 151 (causa 3 da segunda) 151 linhas; NA sem rota comum: 0
+   decisões: {'common_route:Q': 94, 'None:None': 57}
+   mudanças por variável e tipo: {('net_income_owners_ttm', 'vira_na'): 8}
+   seguidoras (fórmula antes -> depois, aviso no líder):
+      151 ('round7__revenue_ttm', 'accumulated_route_across_presentation_break', 'accumulated_route_across_presentation_break', 'aviso_excecao')
+      105 ('net_income_owners_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      86 ('round7__ebit_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      64 ('round7__ebit_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      37 ('net_income_owners_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      5 ('net_income_owners_ttm', 'prior_annual_plus_current_ytd_minus_prior_ytd', 'prior_annual_plus_current_ytd_minus_prior_ytd', '')
+      4 ('net_income_owners_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_accepted_observation_quarters', '')
+      1 ('round7__ebit_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_accepted_observation_quarters', '')
+====== 161 receita da quebra 161 linhas; NA sem rota comum: 0
+   decisões: {'common_route:Q': 94, 'None:None': 57, 'common_route:S': 8, 'common_route:A': 2}
+   mudanças por variável e tipo: {('net_income_owners_ttm', 'vira_na'): 8}
+   seguidoras (fórmula antes -> depois, aviso no líder):
+      161 ('round7__revenue_ttm', 'accumulated_route_across_presentation_break', 'accumulated_route_across_presentation_break', 'aviso_excecao')
+      110 ('net_income_owners_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      86 ('round7__ebit_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      64 ('round7__ebit_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      37 ('net_income_owners_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      8 ('round7__ebit_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_accepted_observation_quarters', '')
+      8 ('net_income_owners_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_accepted_observation_quarters', '')
+      5 ('net_income_owners_ttm', 'prior_annual_plus_current_ytd_minus_prior_ytd', 'prior_annual_plus_current_ytd_minus_prior_ytd', '')
+      2 ('round7__ebit_ttm', 'prior_annual_plus_current_ytd_minus_prior_ytd', 'prior_annual_plus_current_ytd_minus_prior_ytd', '')
+      1 ('net_income_owners_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_accepted_observation_quarters', '')
+      1 ('round7__ebit_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_accepted_observation_quarters', '')
+====== todas por regra 161 linhas; NA sem rota comum: 0
+   decisões: {'common_route:Q': 94, 'None:None': 57, 'common_route:S': 8, 'common_route:A': 2}
+   mudanças por variável e tipo: {('net_income_owners_ttm', 'vira_na'): 8}
+   seguidoras (fórmula antes -> depois, aviso no líder):
+      161 ('round7__revenue_ttm', 'accumulated_route_across_presentation_break', 'accumulated_route_across_presentation_break', 'aviso_excecao')
+      110 ('net_income_owners_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      86 ('round7__ebit_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      64 ('round7__ebit_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      37 ('net_income_owners_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_consecutive_quarters_at_current_cutoff', '')
+      8 ('round7__ebit_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_accepted_observation_quarters', '')
+      8 ('net_income_owners_ttm', 'sum_four_accepted_observation_quarters', 'sum_four_accepted_observation_quarters', '')
+      5 ('net_income_owners_ttm', 'prior_annual_plus_current_ytd_minus_prior_ytd', 'prior_annual_plus_current_ytd_minus_prior_ytd', '')
+      2 ('round7__ebit_ttm', 'prior_annual_plus_current_ytd_minus_prior_ytd', 'prior_annual_plus_current_ytd_minus_prior_ytd', '')
+      1 ('net_income_owners_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_accepted_observation_quarters', '')
+      1 ('round7__ebit_ttm', 'sum_four_consecutive_quarters_at_current_cutoff', 'sum_four_accepted_observation_quarters', '')
+004448 2025-06: {'revenue_ttm': (392000.0, 392000.0, 'accumulated_route_across_presentation_break', True), 'ebit_ttm': (-24897000.0, -24897000.0, 'sum_four_consecutive_quarters_at_current_cutoff', False), 'profit_before_tax_ttm': (-4328374000.0, -4328374000.0, 'sum_four_consecutive_quarters_at_current_cutoff', False), 'income_tax_ttm': (887000.0, 887000.0, 'mapped:income_tax', False), 'net_income_total_ttm': (-4327487000.0, -4327487000.0, 'sum_four_consecutive_quarters_at_current_cutoff', False), 'discontinued_profit_ttm': (0.0, 0.0, 'mapped:discontinued_profit', False), 'net_income_owners_ttm': (None, None, 'sum_four_consecutive_quarters_at_current_cutoff', False), 'round7__revenue_ttm': (392000.0, 392000.0, 'accumulated_route_across_presentation_break', False), 'round7__ebit_ttm': (-24897000.0, -24897000.0, 'sum_four_consecutive_quarters_at_current_cutoff', False)}

@@ -1,0 +1,27 @@
+{
+ "version": "rota_dre_20261208",
+ "decisao": "Pesquisador, 08/12/2026, cartões: uma rota para a DRE inteira. Receita, EBIT, LAIR, IR e lucro líquido de doze meses de uma linha vêm da primeira rota, na ordem do motor (doze meses publicados, soma dos quatro trimestres no corte, anual anterior + acumulado atual − acumulado anterior, soma dos trimestres aceitos), que vale para todas as contas que têm valor válido em alguma rota. A conta sem valor válido em nenhuma rota fica só ela NA com causa (dre_account_without_valid_route) e não restringe a escolha. Sem rota comum, as contas ficam NA com causa (dre_routes_without_common_route). O lucro dos controladores fica sempre na rota do lucro total; sem valor nela, NA com causa (dre_follower_without_value_on_leader_route). O caixa operacional segue à parte. Consequências da forma como a regra foi programada, iguais para todas as companhias: a conta que muda para R, Q ou A leva os documentos de uma conta da linha que já está nessa rota, e a rota em que nenhuma está é pulada; a conta que muda para S leva os documentos dos próprios trimestres aceitos; a conta que já está na rota escolhida mantém o valor publicado; a célula que a regra da quebra de apresentação ou a do conflito de rotas pôs no acumulado fica nele, marcada (dre_single_route_exception_accumulated_route_by_rule), e não restringe a rota das outras contas; o valor que uma pessoa provou nos documentos fica como está e não restringe; a rota só é aceita se lucro = LAIR + IR + descontinuadas fechar nela.",
+ "accounts": [
+  "revenue_ttm",
+  "ebit_ttm",
+  "profit_before_tax_ttm",
+  "income_tax_ttm",
+  "net_income_total_ttm"
+ ],
+ "companions": [
+  "discontinued_profit_ttm"
+ ],
+ "followers": {
+  "net_income_owners_ttm": "net_income_total_ttm",
+  "round7__revenue_ttm": "revenue_ttm",
+  "round7__ebit_ttm": "ebit_ttm"
+ },
+ "routes": [
+  "R",
+  "Q",
+  "A",
+  "S"
+ ],
+ "tolerance_units": 4000,
+ "tolerance_relative": 0.005
+}

@@ -1,0 +1,150 @@
+{
+ "linhas_com_troca_de_rota": 1732,
+ "celulas_com_troca_de_rota_por_rota_nova": {
+  "sum_four_consecutive_quarters_at_current_cutoff": 2251,
+  "sum_four_accepted_observation_quarters": 2416,
+  "prior_annual_plus_current_ytd_minus_prior_ytd": 1225
+ },
+ "celulas_com_troca_de_rota_sem_mudar_valor": {
+  "sum_four_consecutive_quarters_at_current_cutoff": 2213,
+  "sum_four_accepted_observation_quarters": 2287,
+  "prior_annual_plus_current_ytd_minus_prior_ytd": 620
+ },
+ "linhas_com_receita_da_quebra": 161,
+ "linhas_causa3": 151,
+ "causa3_sem_receita_da_quebra": 0,
+ "causa3_modulo": {
+  "linhas": 151,
+  "linhas_inteiras_no_acumulado": 149,
+  "linhas_na_sem_rota_comum": 2,
+  "rota": {
+   "A": 149,
+   "None": 2
+  },
+  "materiais_por_conta": {
+   "discontinued_profit_ttm": 9,
+   "ebit_ttm": 87,
+   "income_tax_ttm": 57,
+   "net_income_owners_ttm": 37,
+   "net_income_total_ttm": 70,
+   "profit_before_tax_ttm": 77
+  },
+  "vira_na_por_conta": {
+   "discontinued_profit_ttm": 2,
+   "ebit_ttm": 2,
+   "income_tax_ttm": 2,
+   "net_income_owners_ttm": 11,
+   "net_income_total_ttm": 2,
+   "profit_before_tax_ttm": 2,
+   "revenue_ttm": 2
+  },
+  "ganha_valor_por_conta": {},
+  "variacao_pct_net_income_total_ttm": {
+   "n_mudam": 93,
+   "mediana": 22.03,
+   "q90": 127.38,
+   "max": 714.67
+  },
+  "variacao_pct_ebit_ttm": {
+   "n_mudam": 114,
+   "mediana": 15.11,
+   "q90": 113.9,
+   "max": 2022.21
+  }
+ },
+ "causa3_receita_fixa": {
+  "linhas": 151,
+  "linhas_inteiras_no_acumulado": 0,
+  "linhas_na_sem_rota_comum": 0,
+  "rota": {
+   "Q": 94,
+   "sem_mudanca:Q": 56,
+   "sem_mudanca:S": 1
+  },
+  "materiais_por_conta": {},
+  "vira_na_por_conta": {
+   "net_income_owners_ttm": 8
+  },
+  "ganha_valor_por_conta": {},
+  "variacao_pct_net_income_total_ttm": {
+   "n_mudam": 0,
+   "mediana": null,
+   "q90": null,
+   "max": null
+  },
+  "variacao_pct_ebit_ttm": {
+   "n_mudam": 0,
+   "mediana": null,
+   "q90": null,
+   "max": null
+  }
+ },
+ "todas_quebra_modulo": {
+  "linhas": 161,
+  "linhas_inteiras_no_acumulado": 154,
+  "linhas_na_sem_rota_comum": 7,
+  "rota": {
+   "A": 154,
+   "None": 7
+  },
+  "materiais_por_conta": {
+   "discontinued_profit_ttm": 9,
+   "ebit_ttm": 90,
+   "income_tax_ttm": 57,
+   "net_income_owners_ttm": 37,
+   "net_income_total_ttm": 73,
+   "profit_before_tax_ttm": 80
+  },
+  "vira_na_por_conta": {
+   "discontinued_profit_ttm": 7,
+   "ebit_ttm": 7,
+   "income_tax_ttm": 7,
+   "net_income_owners_ttm": 16,
+   "net_income_total_ttm": 7,
+   "profit_before_tax_ttm": 7,
+   "revenue_ttm": 7
+  },
+  "ganha_valor_por_conta": {},
+  "variacao_pct_net_income_total_ttm": {
+   "n_mudam": 96,
+   "mediana": 22.74,
+   "q90": 163.93,
+   "max": 714.67
+  },
+  "variacao_pct_ebit_ttm": {
+   "n_mudam": 117,
+   "mediana": 14.66,
+   "q90": 110.8,
+   "max": 2022.21
+  }
+ },
+ "todas_quebra_receita_fixa": {
+  "linhas": 161,
+  "linhas_inteiras_no_acumulado": 2,
+  "linhas_na_sem_rota_comum": 0,
+  "rota": {
+   "A": 2,
+   "Q": 94,
+   "S": 8,
+   "sem_mudanca:Q": 56,
+   "sem_mudanca:S": 1
+  },
+  "materiais_por_conta": {},
+  "vira_na_por_conta": {
+   "net_income_owners_ttm": 8
+  },
+  "ganha_valor_por_conta": {},
+  "variacao_pct_net_income_total_ttm": {
+   "n_mudam": 0,
+   "mediana": null,
+   "q90": null,
+   "max": null
+  },
+  "variacao_pct_ebit_ttm": {
+   "n_mudam": 0,
+   "mediana": null,
+   "q90": null,
+   "max": null
+  }
+ }
+}
