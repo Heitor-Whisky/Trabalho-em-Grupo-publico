@@ -125,6 +125,21 @@ def test_a_run_is_not_prepared_twice_nor_without_disk(tmp_path, monkeypatch):
         update.prepare("y", root=tmp_path)
 
 
+def test_a_whole_run_does_not_leave_the_registered_contract_rules_out_in_silence(tmp_path, monkeypatch):
+    # auditoria de 08/12/2026, achado 2: veículo, identidade do lucro e conflito de rotas só entram nos contratos com --quebras-receita
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    (tmp_path / "data/live").mkdir(parents=True)
+    (tmp_path / update.VEHICLE).write_text("{}", encoding="utf8")
+    (tmp_path / "vivo_x").mkdir()
+    with pytest.raises(ValueError, match="regras de contrato registradas .*veiculo.json.* só entram com --quebras-receita"):
+        update.prepare("x", root=tmp_path)
+    with pytest.raises(ValueError, match="se excluem"):
+        update.prepare("x", root=tmp_path, revenue_breaks=True, v17_contracts=True)
+    for said in ({"v17_contracts": True}, {"revenue_breaks": True}):  # dito de um jeito ou de outro, o preparo segue (e para na pasta que já existe)
+        with pytest.raises(FileExistsError):
+            update.prepare("x", root=tmp_path, **said)
+
+
 def test_documents_after_the_cut_are_the_ones_held(tmp_path):
     (tmp_path / update.DOCUMENTS.parent).mkdir(parents=True)
     pl.DataFrame({"document_id": ["1", "2", "3"], "filing_date": ["2026-07-31", "2026-08-01", "2026-08-02 10:00:00"]}).write_parquet(tmp_path / update.DOCUMENTS)

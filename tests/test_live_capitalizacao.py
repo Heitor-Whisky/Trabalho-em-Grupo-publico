@@ -709,18 +709,33 @@ def regras_copiadas(tmp_path_factory):
     return _regras_ate(tmp_path_factory.mktemp("regras_copiadas"), CAMADAS_COPIADAS)
 
 
+@pytest.fixture
+def sem_controle_tesouraria():
+    """Para os testes do mês novo que medem outra coisa sobre a origem real: o controle pararia no documento 160730 da 027910, ainda não lido."""
+    with _sem_controle_tesouraria():
+        yield
+
+
 @pytest.fixture(scope="module")
 def mes_novo(tmp_path_factory, regras_copiadas):
     pasta = tmp_path_factory.mktemp("mes_novo")
     # a linha-base nova: a origem de 03/12 com 2026-10 completo (o preço passa a ser do último pregão)
     nova = pl.read_parquet(ORIGEM).with_columns(pl.when(pl.col("ano_mes") == "2026-10").then(pl.lit(date(2026, 10, 30))).otherwise(pl.col("d")).alias("d"))
     nova.write_parquet(pasta / "nova.parquet")
-    manifest = cap.executar("mn", pasta / "nova.parquet", regras_copiadas, None, pasta / "saida", anterior=VIGENTE, meses_cobertura=["2026-10"],
-                            raiz=ROOT, sem_teste_c=True)
+    with _sem_controle_tesouraria():  # o controle pararia no documento 160730 da 027910, ainda não lido (teste próprio abaixo)
+        manifest = cap.executar("mn", pasta / "nova.parquet", regras_copiadas, None, pasta / "saida", anterior=VIGENTE, meses_cobertura=["2026-10"],
+                                raiz=ROOT, sem_teste_c=True)
     return pasta, manifest
 
 
-def test_mes_novo_congela_ate_2026_09_e_troca_2026_10(mes_novo, regras_copiadas):
+def test_mes_novo_para_na_tesouraria_suspeita_que_o_vizinho_da_mesma_grandeza_escondia(tmp_path, regras_copiadas):
+    # auditoria de 08/12/2026, achado 4: o 160730 da 027910 vem depois do 157669, também suspeito; contra o vizinho mais próximo ele passava
+    with pytest.raises(SystemExit, match=r"tesouraria em escala trocada: 1 linhas mensais \(1 documentos\).*'BR_CVM_027910', '160730'"):
+        cap.executar("x", ORIGEM, regras_copiadas, None, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT, sem_teste_c=True)
+    assert not (tmp_path / "s").exists()
+
+
+def test_mes_novo_congela_ate_2026_09_e_troca_2026_10(mes_novo, regras_copiadas, sem_controle_tesouraria):
     pasta, manifest = mes_novo
     assert manifest["modo"] == "mes_novo" and manifest["ultimo_mes_congelado"] == "2026-09" and manifest["ultimo_mes_congelado_derivado"]
     assert manifest["novas"] == 280 and manifest["meses_incompletos_na_saida"] == []
@@ -748,7 +763,7 @@ def test_mes_novo_congela_ate_2026_09_e_troca_2026_10(mes_novo, regras_copiadas)
     assert manifest["erro_provado_ainda_nao_aplicavel"]["linhas"] == 0
 
 
-def test_as_linhas_de_2026_11_da_curadoria_ainda_nao_se_aplicam_a_base_que_termina_em_2026_10(tmp_path, mes_novo):
+def test_as_linhas_de_2026_11_da_curadoria_ainda_nao_se_aplicam_a_base_que_termina_em_2026_10(tmp_path, mes_novo, sem_controle_tesouraria):
     # o registro com as camadas copiadas e as linhas de 2026-11 da curadoria (as de 2026-10 trazem o antes da rodada real, que não está aqui)
     pasta, _ = mes_novo
     regras = _regras_ate(tmp_path / "regras", (*CAMADAS_COPIADAS, CURADORIA_MES_NOVO))
@@ -763,7 +778,7 @@ def test_as_linhas_de_2026_11_da_curadoria_ainda_nao_se_aplicam_a_base_que_termi
 
 
 
-def test_duas_execucoes_em_cadeia_preservam_o_passado_e_as_colunas_do_mes_novo(tmp_path, mes_novo, regras_copiadas):
+def test_duas_execucoes_em_cadeia_preservam_o_passado_e_as_colunas_do_mes_novo(tmp_path, mes_novo, regras_copiadas, sem_controle_tesouraria):
     # a saída de 2026-10 vira a vigente de um 2026-11 fabricado (as linhas de 2026-10 copiadas, com o preço do último pregão de novembro)
     pasta, _ = mes_novo
     nova = pl.read_parquet(pasta / "nova.parquet")
@@ -793,7 +808,7 @@ def test_congelar_antes_do_ultimo_mes_completo_para_se_perderia_correcao(tmp_pat
 
 def test_mes_novo_para_se_o_mes_da_formacao_nao_e_completo(tmp_path, regras_copiadas):
     # a origem de 03/12 como linha-base nova: o 2026-10 tem o preço de 01/10 (rodada no meio do mês)
-    with pytest.raises(SystemExit, match="não é mês completo na tabela de saída"):
+    with _sem_controle_tesouraria(), pytest.raises(SystemExit, match="não é mês completo na tabela de saída"):
         cap.executar("x", ORIGEM, regras_copiadas, None, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT, sem_teste_c=True)
     assert not (tmp_path / "s").exists() and not (tmp_path / "s.parcial").exists()
 
@@ -988,7 +1003,7 @@ def _fre_pasta(pasta: Path, docs_2025, baixado_em="2026-11-05") -> Path:
     return pasta
 
 
-def test_mes_novo_com_as_fontes_de_c_poe_na_a_escala_errada_e_lista_o_alcance(tmp_path, mes_novo, regras_copiadas):
+def test_mes_novo_com_as_fontes_de_c_poe_na_a_escala_errada_e_lista_o_alcance(tmp_path, mes_novo, regras_copiadas, sem_controle_tesouraria):
     pasta_mn, _ = mes_novo
     integ = "Capital Integralizado"
     fre = _fre_pasta(tmp_path / "fre", [(1, "27570", "2025-05-10", [(integ, "2025-04-01", 100)]), (2, "13854", "2025-05-10", [(integ, "2025-04-01", 100)])])
@@ -1371,8 +1386,11 @@ def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_con
     sus = cap.tesouraria_escala_suspeita(base)
     docs = set(sus.select("company_id", "documento").unique().iter_rows())
     assert ("BR_CVM_006505", "107539") in docs and ("BR_CVM_016101", "145879") in docs and ("BR_CVM_016101", "155755") in docs
-    assert {c for c, _ in docs} == {"BR_CVM_006505", "BR_CVM_011991", "BR_CVM_016101", "BR_CVM_016390", "BR_CVM_019615", "BR_CVM_021180",
-                                     "BR_CVM_022454", "BR_CVM_027910"}
+    # com o vizinho de outra grandeza (auditoria de 08/12/2026), entram o meio das sequências (Grendene ITR 3T19, 88803) e a tesouraria sem referência
+    assert ("BR_CVM_019615", "88803") in docs and ("BR_CVM_021393", "16548") in docs
+    assert {c for c, _ in docs} == {"BR_CVM_006505", "BR_CVM_011312", "BR_CVM_011991", "BR_CVM_016101", "BR_CVM_016390", "BR_CVM_019615",
+                                     "BR_CVM_019909", "BR_CVM_021180", "BR_CVM_021393", "BR_CVM_022357", "BR_CVM_022454", "BR_CVM_027677",
+                                     "BR_CVM_027910"}
     reg = cap.ler_erro_provado(REGRAS)
     _, conferidos = _regras()
     with pytest.raises(cap.TesourariaEscalaSuspeita) as e:
@@ -1392,6 +1410,34 @@ def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_con
         cap.validar_conferidos(conferidos | {cap.TESOURARIA_CONFERIDA: [{"company_id": "BR_CVM_011991", "documento": "94067"}]})
     # só os meses depois de desde
     assert cap.conferir_tesouraria_escala(base, reg, conferidos, "2026-12").height == 0
+
+
+def _tesouraria_em_sequencia(valores, emitidas=1e9):
+    return pl.DataFrame([{"company_id": "X", "ano_mes": f"2024-{i + 1:02d}", "finalidade": "mensal", "doc_ON": str(100 + i), "tes_ON": float(t),
+                          "emitidas_ON": emitidas} for i, t in enumerate(valores)])
+
+
+@pytest.mark.parametrize("valores, suspeitos", [
+    ([300e3, 300e6, 300e3], ["101"]),                                  # um documento errado entre dois certos
+    ([300e3, 300e6, 310e6, 320e6, 330e6, 300e3], ["101", "102", "103", "104"]),  # a sequência de errados é pega inteira, não só as pontas
+    ([0, 0, 300e6, 310e6], ["102", "103"]),                            # a primeira tesouraria já na escala errada: sem referência e acima do limite
+    ([80e6, 81e6, 82e6], []),                                          # tesouraria estável abaixo do limite sem referência
+    ([1e6, 5e6, 20e6, 60e6, 90e6], []),                                # tesouraria que cresce aos poucos não é troca de escala
+    ([30e3, 30e6, 30e3], []),                                          # abaixo de TES_FRACAO_MIN das emitidas
+])
+def test_controle_da_tesouraria_pega_sequencia_e_primeira_tesouraria(valores, suspeitos):
+    assert cap.tesouraria_escala_suspeita(_tesouraria_em_sequencia(valores))["documento"].to_list() == suspeitos
+
+
+def test_controle_da_tesouraria_so_resolve_com_linha_do_registro_sobre_a_tesouraria():
+    base = _tesouraria_em_sequencia([300e3, 300e6, 300e3])
+    def reg(motivo):
+        return pl.DataFrame([{"company_id": "X", "ano_mes": "2024-02", "antes": 1.0, "depois": 2.0, "documento": "d", "sha256": "s", "motivo": motivo,
+                              "camada": "teste"}])
+    with pytest.raises(cap.TesourariaEscalaSuspeita):  # uma linha do registro sobre outro erro do mesmo mês não resolve
+        cap.conferir_tesouraria_escala(base, reg("preco_em_escala_errada: outro erro"), {})
+    r = cap.conferir_tesouraria_escala(base, reg("tesouraria_em_unidades_lida_como_milhares: ITR lido"), {})
+    assert r["resolvida_por"].to_list() == ["erro_provado:teste"]
 
 
 def test_controle_da_tesouraria_grava_a_lista_e_a_base_inteira_para_sem_a_pasta_de_saida(tmp_path):

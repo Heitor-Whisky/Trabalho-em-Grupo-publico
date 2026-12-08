@@ -81,14 +81,18 @@ def metadata(cell):
 
 def test_disclosed_matching_neither_becomes_the_ebitda_when_the_policy_says_so(tmp_path):
     # decisão do pesquisador de 07/12/2026: sem par, vale o divulgado, marcado; a D&A é o divulgado menos o EBIT
-    cell = calculator(values(), [record(tmp_path, '120')], judge=JUDGE | {'no_match': 'use_disclosed'}).result_dda('2023-03-31', False)
-    assert cell.value == 20 and cell.calculation['primary_source'] == 'disclosed_EBITDA'
+    cell = calculator(values(), [record(tmp_path, '112')], judge=JUDGE | {'no_match': 'use_disclosed'}).result_dda('2023-03-31', False)
+    assert cell.value == 12 and cell.calculation['primary_source'] == 'disclosed_EBITDA'
     assert cell.calculation['scope_assumption']['hypothesis'] == 'ebitda_taken_from_disclosed_without_DVA_DFC_match'
     assert cell.calculation['disclosed_ebitda_judge']['selected'] == 'disclosed' and not cell.calculation['implied_dda_negative']
+    assert cell.calculation['disclosed_ebitda_judge']['implied_dda_band']['limits'] == ['2.5', '14']
     meta = metadata(cell)
     assert meta['evidence_class'] == 'scope_hypothesis' and 'C|IPE|1' in meta['component_documents']
-    below = calculator(values(), [record(tmp_path, '90')], judge=JUDGE | {'no_match': 'use_disclosed'}).result_dda('2023-03-31', False)
-    assert below.value == -10 and below.calculation['implied_dda_negative']
+    # decisão de 08/12/2026 (cartão, achado 3 da auditoria): fora da faixa das fontes (metade da menor, dobro da maior), NA com causa
+    for value in ('120', '90', '105000'):  # D&A implícita de 20 (acima de 14), negativa, e o erro de unidade
+        out = calculator(values(), [record(tmp_path, value)], judge=JUDGE | {'no_match': 'use_disclosed'}).result_dda('2023-03-31', False)
+        assert out.value is None and 'disclosed_EBITDA_implied_DDA_outside_source_band' in out.reasons
+        assert out.calculation['disclosed_ebitda_judge']['selected'] is None
     # o empate continua vazio
     tie = calculator(values(), [record(tmp_path, '106')], judge=JUDGE | {'no_match': 'use_disclosed', 'tolerance_relative': '0.1'})
     assert 'disclosed_EBITDA_judge_ambiguous' in tie.result_dda('2023-03-31', False).reasons

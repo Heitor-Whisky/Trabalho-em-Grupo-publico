@@ -1040,12 +1040,16 @@ def montar_erro_provado(raiz: Optional[Path] = None, fontes: Optional[Path] = No
 # em unidades no mesmo formulário (Grupo Casas Bahia, ITR 2T21: 1.597.354 mil ações e 300.000 em tesouraria, contra 300 nos ITR vizinhos); a
 # leitura multiplica as duas por 1.000 e tira da quantidade em circulação ações que não existem. Regra igual para todas: por classe, na sequência
 # dos documentos da tesouraria de cada companhia, o documento cuja tesouraria passa de TES_FRACAO_MIN das emitidas e fica entre TES_FAIXA vezes
-# 1.000 vezes a tesouraria do documento vizinho mais próximo com tesouraria diferente é suspeito. Cada linha mensal que usa um documento suspeito
-# tem de estar no registro do erro provado (a correção com documento) ou o documento em conferidos.json, tesouraria_conferida (lido e certo);
-# senão a execução grava a lista ao lado da saída e para.
+# 1.000 vezes a tesouraria do documento vizinho mais próximo com tesouraria de outra grandeza (fora de TES_FAIXA vezes a dele) é suspeito; os
+# vizinhos da mesma grandeza são pulados, e assim uma sequência de documentos errados é pega inteira. O documento sem nenhum vizinho de outra
+# grandeza (a companhia nunca informou tesouraria noutra escala) é suspeito quando a tesouraria passa de TES_SEM_REFERENCIA das emitidas.
+# Cada linha mensal que usa um documento suspeito tem de estar no registro do erro provado, numa linha cujo motivo trata da tesouraria (a
+# correção com documento; uma linha do registro sobre outro erro do mesmo mês não resolve), ou o documento em conferidos.json,
+# tesouraria_conferida (lido e certo); senão a execução grava a lista ao lado da saída e para.
 
 TESOURARIA_CONFERIDA = "tesouraria_conferida"
 TES_FRACAO_MIN = 0.05
+TES_SEM_REFERENCIA = 0.10  # sem vizinho de outra grandeza (a primeira tesouraria já na escala errada), suspeita acima desta fração das emitidas
 TES_FAIXA = (0.2, 5.0)
 TES_CLASSES = ("ON", "PN")
 TESOURARIA_ESCALA_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "classe": pl.String, "documento": pl.String, "emitidas": pl.Float64,
@@ -1071,11 +1075,19 @@ def tesouraria_escala_suspeita(tabela: pl.DataFrame) -> pl.DataFrame:
                 t, e = d["tesouraria"] or 0.0, d["emitidas"] or 0.0
                 if not (t > 0 and e > 0 and t / e > TES_FRACAO_MIN):
                     continue
+                referencia = False
                 for rng in (range(i - 1, -1, -1), range(i + 1, len(r))):
-                    v = next((r[j] for j in rng if (r[j]["tesouraria"] or 0) > 0 and r[j]["tesouraria"] != t), None)
-                    if v is not None and TES_FAIXA[0] <= t / 1000 / v["tesouraria"] <= TES_FAIXA[1]:
+                    # o vizinho de comparação é o mais próximo com tesouraria de outra grandeza: os da mesma grandeza (a mesma escala, certa ou
+                    # errada) são pulados, para que o meio de uma sequência de documentos errados não escape (auditoria de 08/12/2026, achado 4)
+                    v = next((r[j] for j in rng if (r[j]["tesouraria"] or 0) > 0 and not TES_FAIXA[0] <= t / r[j]["tesouraria"] <= TES_FAIXA[1]), None)
+                    if v is None:
+                        continue
+                    referencia = True
+                    if TES_FAIXA[0] <= t / 1000 / v["tesouraria"] <= TES_FAIXA[1]:
                         suspeitos[(cid, d["documento"])] = (v["documento"], v["tesouraria"])
                         break
+                if not referencia and t / e > TES_SEM_REFERENCIA:
+                    suspeitos[(cid, d["documento"])] = (None, None)  # sem vizinho de outra grandeza para comparar e acima do limite
         for r in x.iter_rows(named=True):
             v = suspeitos.get((r["company_id"], r["documento"]))
             if v is not None:
@@ -1097,7 +1109,8 @@ def conferir_tesouraria_escala(tabela: pl.DataFrame, erro_provado: pl.DataFrame,
     """O controle: as linhas suspeitas (meses depois de desde) sem linha no registro do erro provado nem documento em tesouraria_conferida param
     a execução (TesourariaEscalaSuspeita). Devolve as suspeitas resolvidas, com a causa, para o manifest."""
     sus = tesouraria_escala_suspeita(tabela).filter(pl.col("ano_mes") > desde)
-    reg = erro_provado.select("company_id", "ano_mes", pl.col("camada").alias("@camada")).group_by("company_id", "ano_mes").agg(pl.col("@camada").first())
+    reg = (erro_provado.filter(pl.col("motivo").str.to_lowercase().str.contains("tesouraria"))  # só a linha do registro que trata da tesouraria resolve
+           .select("company_id", "ano_mes", pl.col("camada").alias("@camada")).group_by("company_id", "ano_mes").agg(pl.col("@camada").first()))
     conf = pl.DataFrame([{"company_id": e["company_id"], "documento": str(e["documento"])} for e in conferidos.get(TESOURARIA_CONFERIDA, [])],
                         schema={"company_id": pl.String, "documento": pl.String}).with_columns(pl.lit(True).alias("@conferida"))
     j = sus.join(reg, on=["company_id", "ano_mes"], how="left").join(conf, on=["company_id", "documento"], how="left")

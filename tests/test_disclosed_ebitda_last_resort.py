@@ -39,6 +39,25 @@ def test_disclosed_fills_its_own_column_and_the_empty_ebitda(tmp_path):
     assert out['ebitda_ttm'].value is None and out['ebitda_ttm'].calculation['ebitda_last_resort']['source'] is None
 
 
+def test_last_resort_keeps_out_a_disclosed_value_outside_the_band(tmp_path):
+    # decisão de 08/12/2026 (cartão, achado 3 da auditoria). EBIT 100, DVA 5, DFC 7: a D&A implícita tem de ficar entre 2,5 e 14
+    for value in ('105000', '90', '120'):  # erro de unidade, abaixo do EBIT, acima do dobro da maior fonte
+        out = run(tmp_path, {}, records=[record(tmp_path, value)])
+        assert out['ebitda_disclosed_quarter'].value == Decimal(value)  # a coluna própria guarda o que foi divulgado
+        cell = out['ebitda_quarter']
+        assert cell.value is None and 'disclosed_EBITDA_implied_DDA_outside_source_band' in cell.reasons
+        assert cell.calculation['ebitda_last_resort']['source'] is None and not cell.calculation['ebitda_last_resort']['implied_dda_band']['inside']
+    # sem fonte de D&A, basta não ficar abaixo do EBIT; sem EBIT, não há com o que comparar
+    a = calculator(values(dda_dva=None, dda_dfc_candidate=None), [record(tmp_path, '150')])
+    full = {f'{n}_{s}': unavailable('absent') for n in ('ebitda', 'ebitda_disclosed', 'dda_income') for s in ('quarter', 'ttm')}
+    a._disclosed_ebitda_last_resort(full, '2023-03-31', POLICY)
+    assert full['ebitda_quarter'].value == 150 and full['ebitda_quarter'].calculation['ebitda_last_resort']['implied_dda_band']['limits'] == ['0', None]
+    a = calculator(values(ebit=None), [record(tmp_path, '150')])
+    full = {f'{n}_{s}': unavailable('absent') for n in ('ebitda', 'ebitda_disclosed', 'dda_income') for s in ('quarter', 'ttm')}
+    a._disclosed_ebitda_last_resort(full, '2023-03-31', POLICY)
+    assert full['ebitda_quarter'].value == 150 and full['ebitda_quarter'].calculation['ebitda_last_resort']['implied_dda_band']['checked'] is False
+
+
 def test_calculated_comes_first(tmp_path):
     calculated = Cell(Decimal('104'), origins={'a'}, formula='EBIT_plus_validated_result_DDA', calculation={'method': 'm'})
     cell = run(tmp_path, {'ebitda_quarter': calculated})['ebitda_quarter']
@@ -136,3 +155,49 @@ def test_panel_gets_the_source_columns(tmp_path):
     assert delivery_column('ebitda_ttm__source')
     pl.DataFrame(key | {'variable': ['ebitda_ttm'] * 4, 'value': [1.0] * 4, 'calculation_json': ['{}'] * 4}).write_parquet(tmp_path / 'analytical_long.parquet')
     assert last_resort_source(panel, tmp_path).columns == panel.columns  # sem a chave, o painel não muda
+
+
+def _contract_row(variable, value, calculation=None):
+    return {'company_id': 'X', 'reference_date': '2023-12-31', 'variable': variable, 'value': value, 'value_decimal': None if value is None else str(value),
+            'reasons': [] if value is not None else ['known_DVA_DFC_scope_divergence'], 'knowledge_date': '2024-03-20', 'observation_document': 'd',
+            'consolidated': True, 'comparability_policy_sha256': 's', 'calculation_json': json.dumps(calculation or {}), 'formula': 'f'}
+
+
+def _integrate(group):
+    """As receitas de EBITDA do contrato de integração da v17 sobre uma observação (auditoria de 08/12/2026, achado 1)."""
+    from marketdata.services.analytical_contract import _recipes_for_key
+    full = json.loads((Path(__file__).parents[1] / 'data/audits/v17_20261030/dependency_contract_integracao_v17.json').read_text('utf8'))
+    names = ['ebitda_ttm', 'ebitda_estimated_ttm', 'ebitda', 'ebitda_margin']
+    contract = {'version': 't', 'recipes': [r for r in full['recipes'] if r['variable'] in names]}
+    assert [r['variable'] for r in contract['recipes']] == names
+    _recipes_for_key(('X', '2023-12-31'), group, set(), contract, False)
+    return {v: (group[v]['value'], json.loads(group[v]['calculation_json']).get('ebitda_last_resort', {}).get('source')) for v in names[:2]}
+
+
+def _group(ebitda, estimated, dda_income, source, estimated_source):
+    return {'ebit_ttm': _contract_row('ebit_ttm', 100.0), 'revenue_ttm': _contract_row('revenue_ttm', 1000.0),
+            'dda_income_ttm': _contract_row('dda_income_ttm', dda_income), 'dda_estimated_ttm': _contract_row('dda_estimated_ttm', 30.0),
+            'ebitda_ttm': _contract_row('ebitda_ttm', ebitda, {'ebitda_last_resort': {'source': source}}),
+            'ebitda_estimated_ttm': _contract_row('ebitda_estimated_ttm', estimated, {'ebitda_last_resort': {'source': estimated_source}}),
+            'ebitda': _contract_row('ebitda', ebitda), 'ebitda_margin': _contract_row('ebitda_margin', None)}
+
+
+def test_a_integracao_nao_apaga_o_divulgado_de_ultimo_recurso():
+    # o motor deixou a D&A vazia e pôs o divulgado: a receita ebit + D&A não pode apagar a célula, e o estimado segue a ordem calculado, divulgado, estimado
+    group = _group(777.0, 777.0, None, 'divulgado', 'divulgado')
+    assert _integrate(group) == {'ebitda_ttm': (777.0, 'divulgado'), 'ebitda_estimated_ttm': (777.0, 'divulgado')}
+    assert group['ebitda']['value'] == 777.0 and group['ebitda_margin']['value'] == pytest.approx(0.777)  # a margem herda
+
+
+def test_a_integracao_que_calcula_o_ebitda_vence_o_divulgado():
+    # os trimestres aceitos preencheram a D&A na integração: o calculado vem antes do divulgado, também no estimado
+    group = _group(777.0, 777.0, 20.0, 'divulgado', 'divulgado')
+    assert _integrate(group) == {'ebitda_ttm': (120.0, 'calculado'), 'ebitda_estimated_ttm': (130.0, 'estimado')}
+
+
+def test_a_integracao_mantem_a_origem_na_raiz_da_linhagem():
+    # a coluna ebitda_ttm__source do painel lê a raiz do calculation_json: a receita não pode tirar o registro de lá
+    assert _integrate(_group(120.0, 120.0, 20.0, 'calculado', 'calculado'))['ebitda_ttm'] == (120.0, 'calculado')
+    assert _integrate(_group(140.0, 140.0, 40.0, 'divulgado_sem_par', 'divulgado_sem_par'))['ebitda_ttm'] == (140.0, 'divulgado_sem_par')
+    vazio = _integrate(_group(None, 130.0, None, None, 'estimado'))
+    assert vazio == {'ebitda_ttm': (None, None), 'ebitda_estimated_ttm': (130.0, 'estimado')}
