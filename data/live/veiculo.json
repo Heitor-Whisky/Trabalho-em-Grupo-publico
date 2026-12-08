@@ -1,7 +1,7 @@
 {
  "version": "veiculo_20261208",
  "data": "2026-12-08",
- "decisao": "pesquisador, 08/12/2026 (três cartões): ativo de doze meses antes menor que 1/20 do atual, sem sucessão documentada utilizável, deixa NA com causa todas as médias de estoque da linha (ativo, PL, capital investido) e o que se lê delas; com sucessão documentada, usa-se o estoque da antecessora só quando a janela de doze meses começa na eficácia da incorporação ou depois",
+ "decisao": "pesquisador, 08/12/2026 (três cartões): ativo de doze meses antes menor que 1/20 do atual, sem sucessão documentada utilizável, deixa NA com causa todas as médias de estoque da linha (ativo, PL, capital investido) e o que se lê delas; com sucessão documentada, usa-se o estoque da antecessora só quando a janela de doze meses começa na eficácia da incorporação ou depois; fluxos de doze meses da linha-veículo sem essa sucessão e o crescimento que os toma como base no ano seguinte ficam NA com causa (quarto cartão, 08/12/2026)",
  "documentos": [
   "docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md",
   "marketdata/services/vehicle_stock.py"
@@ -53,6 +53,25 @@
   "roic",
   "roic_proxy",
   "roic_research"
+ ],
+ "flows": [
+  "*_ttm",
+  "*_ttm_prior_year_at_current_cutoff",
+  "*_ttm_yoy*",
+  "capex",
+  "ebitda",
+  "ebitda_margin",
+  "ebitda_margin_estimated",
+  "fcf",
+  "net_debt_ebitda*",
+  "nopat*",
+  "research_tax_rate",
+  "tax_rate_proxy",
+  "roic*"
+ ],
+ "growth": [
+  "*_ttm_prior_year_at_current_cutoff",
+  "*_ttm_yoy*"
  ],
  "successions": [
   {
