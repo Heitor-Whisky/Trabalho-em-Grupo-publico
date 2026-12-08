@@ -28,14 +28,18 @@ No formato novo, os números vêm no formato brasileiro (163.453).
 
 A regra usada é igual para todas as companhias. Conta a conta, quando a versão 1 e a guardada diferem por 1.000 vezes exatas (a menos do arredondamento), é o mesmo valor em outra unidade: a conta vai para `contas_so_escala_1000` e não conta como diferente. Isso aconteceu numa única linha, a DFP 2023 da 004820, em quatro contas. O EBIT e o lucro dessa linha diferem de verdade.
 
+Esse caso também mostra um defeito na versão guardada: os dados abertos da DFP 2023 da 004820 dizem MIL, mas os números estão em reais (91.741.000 de ativo, e não 91.741 mil).
+
 ## Resultado das 309 versões 1 (`resumo.csv`, uma linha por documento)
 
 As contas comparadas são consolidadas, ou individuais quando a guardada é só individual: ativo total (1), caixa (1.01.01), PL (2.03), receita (3.01), EBIT (3.05) e lucro (3.11). A tolerância é de 0,5 na escala do documento.
 
 | | documentos |
 |---|---|
-| versão 1 com as seis contas **iguais** à guardada | **281** |
+| versão 1 com as seis contas **iguais** à guardada (todas as 281 comparadas nas seis contas) | **281** |
 | versão 1 **diferente** da guardada em pelo menos uma conta | **27** |
+| ↳ demonstração consolidada vazia na versão 1 (003190, DFP 2012 e ITR 1T13): falta de demonstração, como no caso sem comparação | 2 |
+| ↳ números diferentes | 25 |
 | sem comparação: a versão 1 não tem demonstração consolidada (027626, ITR 30/09/2024) | 1 |
 
 **Prazo.** O prazo legal é de 45 dias após o trimestre no ITR e o último dia do 3º mês após o exercício na DFP. Somei 15 dias de folga a ele.
@@ -49,12 +53,15 @@ As contas comparadas são consolidadas, ou individuais quando a guardada é só 
 - As 87 versões intermediárias são iguais à guardada em 84 casos. As 3 diferentes (008087 1T11, 019925 1T17, 020010 3T12) são de documentos em que a versão 1 também difere.
 - Contas diferentes nas 27 versões 1: EBIT 17, lucro 17, PL 12, receita 12, ativo total 11, caixa 5.
 
-**Leitura.** Em 91% dos documentos (281 de 309), a reapresentação não mexeu em nenhuma das seis contas. Nesses casos, a versão 1 teria dado os mesmos números, só que antes. Nos 27 diferentes, a reapresentação corrigiu valores. Exemplos:
+**Leitura.** Em 91% dos documentos (281 de 309), a reapresentação não mexeu em nenhuma das seis contas. Nesses casos, a versão 1 teria dado os mesmos números, só que antes.
+
+Nos 25 com números diferentes, a reapresentação mudou valores. Abri cinco pacotes à mão (020540, 003204, 004820, 021342 e 003190). Nos outros, a diferença é a medida mecânica das contas listadas em `contas_diferentes`; não conferi cada um à mão. Exemplos:
 - 020540 1T23: a receita consolidada da versão 1 é de 93 milhões, contra 398 milhões na individual do mesmo pacote;
 - 024961 1T22: o EBIT passa de 735 para 130 milhões;
-- 003336 1T12: o EBIT e o lucro caem os mesmos 5.500.
+- 003336 1T12: o EBIT e o lucro caem os mesmos 5.500;
+- 021342 1T16: a versão 1 é coerente (ativo consolidado de 7,6 bilhões, contra 8,3 bilhões no exercício anterior), e a reapresentação muda o perímetro (ativo de 1,8 bilhão).
 
-Usar a versão 1 nesses 27 mudaria o número, e não só a data.
+Usar a versão 1 nesses 25 mudaria o número, e não só a data.
 
 ## Efeito nas 21 formações afetadas (`formacoes_afetadas.csv`)
 
@@ -63,6 +70,8 @@ Usar a versão 1 nesses 27 mudaria o número, e não só a data.
 | versão 1 entregue **depois** da data da formação: a formação continua sem esse documento | 11 |
 | versão 1 conhecida na data da formação, com valores **iguais** aos guardados | **8** |
 | versão 1 conhecida na data da formação, com valores **diferentes** | **2** |
+
+"Conhecida" quer dizer entregue até a data da formação, inclusive, a mesma convenção da camada de leitura (`knowledge_date <= as_of`). A Têxtil Renaux 2020-06 tem a versão 1 entregue no próprio dia da formação (30/06/2020). Com uma regra estrita, seriam 9 formações, e não 10.
 
 Nas 8 formações com valores iguais, a formação passaria a usar a demonstração do trimestre certo com os mesmos números que a base já tem para ele:
 - Celesc 2021-12;
@@ -73,7 +82,7 @@ Nas 8 formações com valores iguais, a formação passaria a usar a demonstraç
 - Boa Vista 2021-06;
 - Toky 2025-06 e 2026-06.
 
-Na Toky 2026-06, os valores ficaram iguais depois da regra de escala.
+As versões 1 da Toky são iguais à guardada nos valores brutos.
 
 As duas com valores diferentes:
 
