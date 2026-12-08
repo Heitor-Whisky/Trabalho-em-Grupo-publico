@@ -108,11 +108,22 @@ def _write_partitions(paths, path):
         pl.DataFrame(schema=schema).write_parquet(path, compression=WRITE['compression'])
 
 
+def _predecessors(contract, company, load):
+    """Rows of the documented predecessors of ``company`` (contract key vehicle_prior_year_stock), read before the contract pass;
+    None when the contract names none."""
+    from marketdata.services.analytical_contract import _load_contract
+    from marketdata.services import vehicle_stock
+    ids = vehicle_stock.predecessor_companies(_load_contract(contract).get(vehicle_stock.KEY), [company])
+    return load(ids) if ids else None
+
+
 def _integrate_company(long_path, company, contract, destination):
     """One company's contract pass, read from the integrated long file and streamed to its partition."""
     from marketdata.services.analytical_contract import apply_contract_to_parquet
     destination = Path(destination); temporary = destination.with_suffix('.partial.parquet')
-    _, changes = apply_contract_to_parquet(pl.scan_parquet(long_path).filter(pl.col('company_id') == company).collect(), contract, temporary)
+    others = _predecessors(contract, company, lambda ids: pl.scan_parquet(long_path).filter(pl.col('company_id').is_in(ids)).collect())
+    _, changes = apply_contract_to_parquet(pl.scan_parquet(long_path).filter(pl.col('company_id') == company).collect(), contract, temporary,
+                                           predecessors=others)
     replace_file(temporary, destination)
     return changes
 
@@ -142,7 +153,8 @@ def _integrate_company_from_parts(sources, company, renames, schema, contract, d
     """``_integrate_company`` reading the company's stage files instead of the integrated long file."""
     from marketdata.services.analytical_contract import apply_contract_to_parquet
     destination = Path(destination); temporary = destination.with_suffix('.partial.parquet')
-    _, changes = apply_contract_to_parquet(_company_frame(sources, company, renames, schema), contract, temporary)
+    others = _predecessors(contract, company, lambda ids: pl.concat([_company_frame(sources, c, renames, schema) for c in ids], how='diagonal_relaxed'))
+    _, changes = apply_contract_to_parquet(_company_frame(sources, company, renames, schema), contract, temporary, predecessors=others)
     replace_file(temporary, destination)
     return changes
 

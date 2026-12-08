@@ -35,7 +35,7 @@ CAUSES = ["source_refiled_after_cutoff", "source_first_filed_after_cutoff", "sou
           "account_identity_divergence", "account_label_not_verified", "scope_transition_blocked", "basis_operand_restated",
           "basis_restatement_unbridged", "basis_context_unwaived", "basis_incompatible_overlap",
           "route_disagreement", "dimension_or_scale_mismatch",
-          "non_calendar_fiscal_period", "ambiguous_original_documents", "external_break_crossed",
+          "non_calendar_fiscal_period", "ambiguous_original_documents", "external_break_crossed", "vehicle_company_prior_year_stock",
           "indicator_scope_unresolved", "ratio_undefined_nonpositive_denominator", "unmapped"]
 RANK = {c: n for n, c in enumerate(CAUSES)}
 REASON_CAUSE = {
@@ -63,6 +63,9 @@ REASON_CAUSE = {
     "non_calendar_or_irregular_period": "non_calendar_fiscal_period",
     "ambiguous_original_documents": "ambiguous_original_documents", "receipt_date_unavailable": "ambiguous_original_documents",
     "external_accounting_break_crossed": "external_break_crossed",
+    # vehicle_stock (08/12/2026): the prior-year stock is the shell's of a reorganization, or the documented predecessor's is not usable
+    "prior_year_stock_of_vehicle_company": "vehicle_company_prior_year_stock", "predecessor_stock_not_known_at_cutoff": "vehicle_company_prior_year_stock",
+    "predecessor_stock_unavailable": "vehicle_company_prior_year_stock", "vehicle_predecessor_dependent_not_recomputed": "vehicle_company_prior_year_stock",
     "nonpositive_denominator": "ratio_undefined_nonpositive_denominator",
     "invalid_denominator": "ratio_undefined_nonpositive_denominator",
     "cross_row_prior_observation_absent": "source_document_absent",

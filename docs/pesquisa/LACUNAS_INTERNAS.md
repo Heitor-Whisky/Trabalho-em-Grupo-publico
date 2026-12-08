@@ -64,6 +64,7 @@ vocabulário vira `unmapped`, e a liberação exige `unmapped = 0` nas células 
 | `non_calendar_fiscal_period` | Período fiscal irregular. |
 | `ambiguous_original_documents` | Documentos originais ambíguos no mesmo dia, ou data de recebimento ausente. |
 | `external_break_crossed` | Quebra contábil externa cruzada. |
+| `vehicle_company_prior_year_stock` | Companhia-veículo de reorganização: o ativo de doze meses antes é menor que 1/20 do atual e é o da casca. Ficam NA todas as médias de estoque da linha e o que se lê delas (ROA, ROE, giro, FCO/ativo, ROIC). Com sucessão documentada e os doze meses inteiros depois da eficácia, entra o estoque da antecessora (regra de 08/12/2026, `marketdata/services/vehicle_stock.py`). |
 | `indicator_scope_unresolved` | Escopo de D&A/DVA não resolvido. |
 | `ratio_undefined_nonpositive_denominator` | Crescimento ou razão indefinidos por denominador ≤ 0. É legítimo, não é falha de dado. |
 | `unmapped` | Causa não reconhecida. Tem de ser zero. |
