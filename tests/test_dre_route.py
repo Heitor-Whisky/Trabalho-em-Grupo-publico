@@ -115,6 +115,41 @@ def test_a_value_a_person_proved_stays_and_does_not_restrict():
     assert group['net_income_total_ttm']['value'] == 95.0
 
 
+def test_a_proven_value_that_keeps_the_engine_selection_underneath_is_still_fixed_and_lends_no_documents():
+    """Conference on the rodada4 trail (08/12/2026): the proven cell keeps the engine's quarter-sum selection; it was read as route Q, six proven
+    revenues were erased and 022179 2014-09 passed the documents of the proof to the other accounts."""
+    proven = _row('revenue_ttm', 777, 'Q', {}, formula=PROVEN_ROUTE)  # no clean candidate anywhere, selection says Q
+    proven['evidence_class'] = 'documented_value_read_by_person'
+    assert pi.current_route(proven, END) is None
+    group = _line(revenue_ttm=proven)
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['revenue_ttm']['value'] == 777 and group['revenue_ttm']['reasons'] == []
+    assert group['net_income_total_ttm']['value'] == 95.0 and group['net_income_total_ttm']['evidence_class'] == 'class_Q'
+    assert json.loads(group['net_income_total_ttm']['calculation_json'])[dr.KEY]['fixed'] == ['revenue_ttm']
+
+
+def test_the_accepted_quarters_route_needs_no_sibling_and_carries_its_own_documents():
+    """014311 2019-06 on the rodada4 trail: every account had only the accepted-quarter candidate and none was on it, so the line became NA."""
+    def cell(name, value, selected):
+        row = _row(name, value, selected, {selected: value}, accepted=value)
+        calculation = json.loads(row['calculation_json'])
+        calculation['original_route']['inputs'][0][pi.ENGINE_KEYS[selected]]['reasons'] = ['published_by_preference']
+        calculation['accepted_quarters_candidate'].update(cutoff='2022-05-15', version='aq', mode='accepted_series_complete', components=[
+            {'canonical_components': ['s1'], 'component_documents': ['d1', 'd2'], 'knowledge_date': '2022-05-10', 'consolidated': True}])
+        row['calculation_json'] = json.dumps(calculation)
+        return row
+    rows = {n: cell(n, v, r) for n, v, r in (('revenue_ttm', 1000, 'Q'), ('ebit_ttm', 200, 'A'), ('profit_before_tax_ttm', 150, 'A'),
+                                             ('income_tax_ttm', -50, 'A'), ('net_income_total_ttm', 100, 'A'), ('net_income_owners_ttm', 90, 'A'))}
+    group = _line(**rows)
+    dr.apply('C', END, group, RULE, 'v')
+    for name in ACCOUNTS + ['net_income_owners_ttm']:
+        row = group[name]
+        assert row['value'] is not None and row['formula'] == pi.ROUTE_NAMES['S'] and row['component_documents'] == ['d1', 'd2']
+        assert row['evidence_class'] == 'accepted_vintages_continuity_hypothesis' and row['hypothesis_dependent'] is True
+        assert row['result_available_from'] == '2022-05-10' and row['result_known_at_observation_cutoff'] is True
+    assert json.loads(group['ebit_ttm']['calculation_json'])[dr.KEY]['route'] == 'S'
+
+
 def test_the_quarter_sum_is_not_a_candidate_of_a_cell_the_conflict_rule_put_on_the_accumulated_route():
     conflict = _row('revenue_ttm', 1010, 'Q', {'Q': 1000, 'A': 1010}, formula='accumulated_route_preferred_over_disagreeing_quarter_sum')
     group = _line(revenue_ttm=conflict)

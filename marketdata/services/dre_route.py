@@ -17,8 +17,9 @@ The rule, equal for every company, applied after the accepted quarters and befor
 - ``companions`` (discontinued operations) restrict the choice only when they have a valid route (empty everywhere counts as zero);
 - when net income, profit before tax and income tax are all on the route, they must close the identity net income = profit before tax +
   income tax + discontinued (tolerance of the profit identity rule); a route that does not close is not taken;
-- an account that changes route takes the documents and metadata of a sibling already on that route; a route no member is on has no
-  recorded documents and is skipped ("valor sem documento não entra"); an account already on the chosen route keeps its published value;
+- an account that changes to R, Q or A takes the documents and metadata of a sibling already on that route; such a route no member is on
+  has no recorded documents and is skipped ("valor sem documento não entra"); an account that changes to S takes the documents of its own
+  accepted quarters, so S needs no sibling; an account already on the chosen route keeps its published value;
 - without such a route, the accounts and companions with a value are NA with the cause ``dre_routes_without_common_route``;
 - ``followers`` (``{follower: leader}``: net income of the owners follows total net income, and the round-7 copies of revenue and EBIT
   follow revenue and EBIT) are always on the leader's route; without a
@@ -81,13 +82,34 @@ def _empty(row, cause, info):
 
 def _switch(row, value, origins, route, donor, info):
     kept = profit_identity._calculation(row).get(profit_identity.KEY)
-    profit_identity._switch(row, value, origins, route, donor, info)
+    profit_identity._switch(row, value, origins, route, donor or {}, info)
     calculation = profit_identity._calculation(row)
     calculation[KEY] = calculation.pop(profit_identity.KEY)
     if kept is not None:
         calculation[profit_identity.KEY] = kept
     row['calculation_json'] = json.dumps(calculation, ensure_ascii=False)
     row['calculation_warnings'] = sorted((set(row.get('calculation_warnings') or []) - {profit_identity.WARNING}) | {WARNING})
+    if route == 'S':
+        _accepted_metadata(row, calculation)
+
+
+def _accepted_metadata(row, calculation):
+    """The documents and the evidence of the cell's own accepted quarters, as the accepted-quarter pass writes them when it selects the sum."""
+    candidate = calculation.get('accepted_quarters_candidate') or {}
+    parts = candidate.get('components') or []
+    if not parts:
+        return  # a cell already published on S is never switched; without components the sibling's metadata stays
+    row.update(evidence_class='accepted_vintages_continuity_hypothesis', hypothesis_dependent=True,
+               component_documents=sorted({x for p in parts for x in p.get('component_documents') or []}))
+    cutoff = candidate.get('cutoff')
+    known = [p.get('knowledge_date') for p in parts]
+    if candidate.get('mode') == 'accepted_series_complete' and cutoff and all(known):
+        row.update(result_available_from=max(known), result_known_at_observation_cutoff=max(known) <= cutoff,
+                   accepted_series_source_scopes=sorted({str(p.get('consolidated')) for p in parts}))
+    row['hypotheses_json'] = json.dumps([{'hypothesis': 'accepted_quarters_comparable_across_observation_vintages',
+                                          'contract_version': candidate.get('version'), 'cutoff': cutoff,
+                                          'not_performed': ['new_documentary_review_of_cross_vintage_continuity']}], ensure_ascii=False)
+    row['pending_checks'] = sorted(set(row.get('pending_checks') or []) | {'new_documentary_review_of_cross_vintage_continuity'})
 
 
 def apply(company, end, group, settings, contract_version):
@@ -133,7 +155,7 @@ def apply(company, end, group, settings, contract_version):
                 tried.append({'route': route, 'outcome': 'does_not_close', 'values': [str(v) if v is not None else None for v in terms]})
                 continue
         donors = [rows[n] for n in binding if current[n] == route and rows[n].get('value') is not None]
-        if not donors and any(current[n] != route for n in binding):
+        if not donors and route != 'S' and any(current[n] != route for n in binding):
             tried.append({'route': route, 'outcome': 'no_member_on_route_documents_unknown'})
             continue
         chosen = (route, donors[0] if donors else None)
@@ -174,10 +196,8 @@ def apply(company, end, group, settings, contract_version):
             continue
         own = _candidates(row, end).get(route) if route is not None else None
         previous = row.get('value')
-        if own is not None and chosen[1] is not None:
-            _switch(row, own[0], own[1], route, chosen[1], info)
-        elif own is not None and rows[leader].get('value') is not None:
-            _switch(row, own[0], own[1], route, rows[leader], info)
+        if own is not None:
+            _switch(row, own[0], own[1], route, chosen[1] or (rows[leader] if route != 'S' else None), info)
         elif previous is not None:
             _empty(row, CAUSE_FOLLOWER, {**info, 'follower': 'no_valid_value_on_leader_route' if route is not None else 'leader_without_route'})
         record(row, previous)

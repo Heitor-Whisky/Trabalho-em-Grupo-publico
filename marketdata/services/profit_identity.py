@@ -75,7 +75,9 @@ def _calculation(row):
 
 def current_route(row, end):
     """R, A, Q or S: the route the value of ``row`` came from; None for any other (a value a person proved, a break route)."""
-    from marketdata.services.accepted_quarters import _ttm_selection
+    from marketdata.services.accepted_quarters import PROVEN_ROUTE, _ttm_selection
+    if row.get('formula') == PROVEN_ROUTE:
+        return None  # the cell keeps the engine's selection underneath, but its value is the one a person read in the documents
     if row.get('formula') == ROUTE_NAMES['S']:
         return 'S'
     if row.get('formula') in ACCUMULATED_FORMULAS:
