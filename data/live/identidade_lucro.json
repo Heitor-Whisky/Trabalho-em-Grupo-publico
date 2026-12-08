@@ -1,0 +1,9 @@
+{
+ "version": "identidade_lucro_20261208",
+ "decisao": "Pesquisador, 08/12/2026, cartão: mesma rota para os quatro. Lucro líquido, LAIR, IR e descontinuadas TTM de uma linha vêm da primeira rota que vale para os quatro e fecha a identidade (doze meses publicados, acumulado, soma no corte atual, soma dos trimestres aceitos); sem rota comum, os quatro e o lucro dos controladores ficam NA com causa (profit_identity_routes_disagree).",
+ "terms": ["net_income_total_ttm", "profit_before_tax_ttm", "income_tax_ttm", "discontinued_profit_ttm"],
+ "followers": ["net_income_owners_ttm"],
+ "routes": ["R", "A", "Q", "S"],
+ "tolerance_units": 4000,
+ "tolerance_relative": 0.005
+}

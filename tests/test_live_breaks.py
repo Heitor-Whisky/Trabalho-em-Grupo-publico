@@ -74,6 +74,15 @@ def test_the_preparation_puts_the_breaks_of_the_run_in_both_contracts(tmp_path):
         assert table[str(run.base / name)] == str(inputs / name) and str(run.base / name) in cut
         restated = json.loads((inputs / update._restated_name(name)).read_text("utf8"))["accepted_quarters"]["presentation_break_guard"]
         assert restated["breaks"] == guard["breaks"] and restated["version"] == guard["version"] + "-reapresentado"
+        assert "profit_identity_family" not in json.loads((inputs / name).read_text("utf8"))["accepted_quarters"]
+    # the rule of one route for the four profit TTMs (data/live/identidade_lucro.json, 08/12/2026) goes into both views when the file exists
+    (tmp_path / update.PROFIT_IDENTITY).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / update.PROFIT_IDENTITY).write_text(json.dumps({"version": "identidade_lucro_teste"}), encoding="utf8")
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    for name in update.CONTRACTS:
+        for target in (inputs / name, inputs / update._restated_name(name)):
+            assert json.loads(target.read_text("utf8"))["accepted_quarters"]["profit_identity_family"]["version"] == "identidade_lucro_teste"
+        assert receipt["contratos"][name]["identidade_lucro"] == "identidade_lucro_teste"
 
 
 def _guarded_run(tmp_path, label, contracts, version="v"):
