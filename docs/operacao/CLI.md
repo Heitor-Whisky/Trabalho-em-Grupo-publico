@@ -226,7 +226,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`. |
+| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`, `ebitda-divulgado`. |
 | `<rotulo>` | sim |  | nome da rodada, como 20261116 |
 | `--a-partir` | não |  | rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência |
 | `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
@@ -234,6 +234,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--dicionario` | não |  | em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira |
 | `--quebras-receita` | não |  | em preparar, põe nos contratos a trava das quebras de apresentação da receita (5a): o TTM somado que cruza uma quebra usa a rota do acumulado, marcada, ou fica vazio |
 | `--versoes-fora` | não |  | em preparar, tira das entradas as versões de data/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação) |
+| `--juiz-ebitda` | não |  | em preparar, o catálogo do EBITDA divulgado (atualizar ebitda-divulgado) que o juiz entre a D&A da DVA e a da DFC lê; pede --dicionario com disclosed_ebitda_judge ligado, e a rodada é inteira |
 | `--safra` | não |  | em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir |
 | `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
 | `--destacado` | não |  | em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão |
@@ -256,6 +257,11 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--fre-capital` | não |  | em capitalizacao, com --anterior, a pasta do FRE baixada por atualizar fre-capital (com fre_baixados.json, de 2010 ao ano da última data, baixada depois dela): o capital social da parte C nas linhas novas |
 | `--patrimonio` | não |  | em capitalizacao, com --anterior, o release (nome ou pasta com release.json) do patrimônio líquido da parte C nas linhas novas, com a data de conhecimento até a data da linha |
 | `--sem-teste-c` | não |  | em capitalizacao, com --anterior, roda sem a parte C nas linhas novas; o manifest registra |
+| `--coleta` | não |  | em ebitda-divulgado, a coleta no contrato de FORMATO_COLETA.md da 6a, como coleta_final/coleta.csv (obrigatório) |
+| `--documentos` | não |  | em ebitda-divulgado, documentos_candidatos.csv, com a data de entrega de cada documento no RAD (obrigatório) |
+| `--pdfs` | não |  | em ebitda-divulgado, a pasta dos PDFs baixados, procurados pelo sha256 da coleta (obrigatório; dados não confiáveis, só lidos como bytes) |
+| `--revisado-em` | não |  | em ebitda-divulgado, a data (AAAA-MM-DD) em que a coleta foi fechada (obrigatório) |
+| `--exercicio-nao-civil` | não |  | em ebitda-divulgado, um CSV com company_id das companhias cujo exercício não é civil: as linhas delas ficam fora, com a causa |
 
 ### `extract`
 

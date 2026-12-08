@@ -163,7 +163,7 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
         from marketdata.services.quarterly_research import mapping_source_paths
         if settings.get('dictionary'):
             inputs.extend(mapping_source_paths(json.loads(Path(settings['dictionary']).read_text(encoding='utf8'))))
-        inputs.extend(Path(settings[k]) for k in ['dictionary', 'accounting_breaks', 'account_controls', 'documentary_evidence', 'comparability_policy', 'scope_policy','disclosed_values','documentary_accounts','documentary_metadata_catalog'] if settings.get(k))
+        inputs.extend(Path(settings[k]) for k in ['dictionary', 'accounting_breaks', 'account_controls', 'documentary_evidence', 'comparability_policy', 'scope_policy','disclosed_values','disclosed_ebitda_judge','documentary_accounts','documentary_metadata_catalog'] if settings.get(k))
         if settings.get('documentary_metadata_catalog'):
             from marketdata.services.documentary_metadata import DocumentaryMetadata
             inputs.extend(DocumentaryMetadata(settings['documentary_metadata_catalog']).source_paths)
@@ -173,6 +173,9 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
         if settings.get('disclosed_values'):
             from marketdata.analytics.disclosed_values import DisclosedValues
             inputs.extend(DisclosedValues.load(settings['disclosed_values']).source_paths)
+        if settings.get('disclosed_ebitda_judge'):
+            from marketdata.analytics.disclosed_values import DisclosedValues
+            inputs.extend(DisclosedValues.load(settings['disclosed_ebitda_judge']).source_paths)
     if any(p.resolve() == root.resolve() or root.resolve() in p.resolve().parents for p in inputs if p != config_path):
         raise ValueError('Output must be separate from frozen inputs')
     root.mkdir(parents=True, exist_ok=True)

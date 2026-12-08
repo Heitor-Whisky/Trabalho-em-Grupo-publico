@@ -48,7 +48,7 @@ def study_arguments(parser):
 
 
 def update_arguments(parser):
-    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado", "base", "capitalizacao", "fre-capital"))
+    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado", "base", "capitalizacao", "fre-capital", "ebitda-divulgado"))
     parser.add_argument("rotulo", help="nome da rodada, como 20261116")
     parser.add_argument("--a-partir", dest="a_partir", help="rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência")
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
@@ -56,6 +56,8 @@ def update_arguments(parser):
     parser.add_argument("--dicionario", type=Path, help="em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira")
     parser.add_argument("--quebras-receita", dest="quebras_receita", action="store_true", help="em preparar, põe nos contratos a trava das quebras de apresentação da receita (5a): o TTM somado que cruza uma quebra usa a rota do acumulado, marcada, ou fica vazio")
     parser.add_argument("--versoes-fora", dest="versoes_fora", action="store_true", help="em preparar, tira das entradas as versões de data/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação)")
+    parser.add_argument("--juiz-ebitda", dest="juiz_ebitda", type=Path, help="em preparar, o catálogo do EBITDA divulgado (atualizar ebitda-divulgado) que o juiz entre a D&A da DVA "
+                        "e a da DFC lê; pede --dicionario com disclosed_ebitda_judge ligado, e a rodada é inteira")
     parser.add_argument("--safra", help="em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir")
     parser.add_argument("--piloto", action="store_true", help="em rodar e comparar, só as companhias do piloto")
     parser.add_argument("--destacado", action="store_true", help="em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão")
@@ -88,6 +90,15 @@ def update_arguments(parser):
                         "com a data de conhecimento até a data da linha")
     parser.add_argument("--sem-teste-c", dest="sem_teste_c", action="store_true", default=None, help=cap + "com --anterior, roda sem a parte C nas linhas novas; "
                         "o manifest registra")
+
+
+    ebitda = "em ebitda-divulgado, "
+    parser.add_argument("--coleta", type=Path, help=ebitda + "a coleta no contrato de FORMATO_COLETA.md da 6a, como coleta_final/coleta.csv (obrigatório)")
+    parser.add_argument("--documentos", type=Path, help=ebitda + "documentos_candidatos.csv, com a data de entrega de cada documento no RAD (obrigatório)")
+    parser.add_argument("--pdfs", type=Path, help=ebitda + "a pasta dos PDFs baixados, procurados pelo sha256 da coleta (obrigatório; dados não confiáveis, só lidos como bytes)")
+    parser.add_argument("--revisado-em", dest="revisado_em", help=ebitda + "a data (AAAA-MM-DD) em que a coleta foi fechada (obrigatório)")
+    parser.add_argument("--exercicio-nao-civil", dest="exercicio_nao_civil", type=Path, help=ebitda + "um CSV com company_id das companhias cujo exercício não é civil: "
+                        "as linhas delas ficam fora, com a causa")
 
 
 def source_arguments(parser):

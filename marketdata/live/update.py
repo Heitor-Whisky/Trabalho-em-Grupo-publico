@@ -1,6 +1,6 @@
 """The accounting run as one command, in place of the scripts of each version (preparar_v17.py, rodar_v17.sh).
 
-    python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31] [--dicionario <arquivo>] [--versoes-fora]
+    python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31] [--dicionario <arquivo>] [--versoes-fora] [--juiz-ebitda <catálogo>]
     python -m marketdata atualizar preparar <rotulo> --safra <pasta> --a-partir <rotulo_anterior> [--versoes-fora]
     python -m marketdata atualizar rodar <rotulo> [--piloto] [--destacado]
     python -m marketdata atualizar comparar <rotulo> [--piloto]
@@ -13,6 +13,8 @@
     python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <linha-base nova> --anterior <tabela vigente> --regras <pasta> --saida <pasta> [--ultimo-mes-congelado AAAA-MM]
         (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c)
     python -m marketdata atualizar fre-capital <rotulo> --saida <pasta nova>
+    python -m marketdata atualizar ebitda-divulgado <rotulo> --coleta <csv> --documentos <csv> --pdfs <pasta> --revisado-em AAAA-MM-DD --saida <pasta nova>
+        [--exercicio-nao-civil <csv>]
 
 preparar writes the inputs and configurations of a run under C:/motor_execucoes/vivo_<rotulo>: the v17 configurations with their paths replaced, each replacement counted. --ate takes out the documents filed
 after that date, which gives the state an update starts from: this is how the replay against v17 works. rodar runs the steps of the run in order, one heavy step at a time, with the memory watchdog of
@@ -37,6 +39,9 @@ count other than the expected one; it reproduces data/research/ff3_capitalizacao
 new month instead: the months up to the last complete one stay frozen and only later lines of the new FF3 base enter (decisions D1 to D5 of 07/12/2026).
 Part C on the new lines reads the share capital of the CVM open-data FRE of every year (fre-capital downloads it to a new folder, untrusted data that is
 only read) and the equity of a release known up to the date (decisions D7 and D8).
+
+ebitda-divulgado turns a collection in the contract of the 6a calibration into the catalog of disclosed EBITDA read by the engine's judge between the
+DVA and the DFC D&A (marketdata/live/ebitda_divulgado.py; key disclosed_ebitda_judge of the dictionary and of the configuration). It changes no value.
 """
 import hashlib
 import json
@@ -202,12 +207,19 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
 
 
 def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB, dictionary: Optional[Path] = None,
-            versions_out: bool = False, revenue_breaks: bool = False) -> dict:
+            versions_out: bool = False, revenue_breaks: bool = False, disclosed_judge: Optional[Path] = None) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole."""
     run = Run(label, Path(root or project_root()))
     cut = []
     table = {BASE_RUN: str(run.work), BASE_PILOT: str(run.work / "piloto")}
+    judge_on = dictionary is not None and bool((json.loads(Path(dictionary).read_text("utf8")).get("disclosed_ebitda_judge") or {}).get("enabled"))
+    if judge_on != (disclosed_judge is not None):
+        raise ValueError("o juiz do EBITDA divulgado pede as duas coisas juntas: --dicionario com disclosed_ebitda_judge ligado e --juiz-ebitda com o catálogo")
+    if disclosed_judge is not None:
+        from marketdata.analytics.disclosed_values import DisclosedValues
+
+        DisclosedValues.load(disclosed_judge)  # antes do trabalho: confere o sha256 de cada PDF citado
     if dictionary is not None:
         dictionary = Path(dictionary).resolve()
         old = json.loads((run.base / CURRENT_CONFIG).read_text("utf8"))["dictionary"]
@@ -256,6 +268,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
         run.config(name).write_text(json.dumps(replace_paths(json.loads(source.read_text("utf8")), table, used), ensure_ascii=False, indent=1), encoding="utf8")
     if revenue_breaks:
         receipt["quebras_receita"]["trocas_reapresentado"] = _point_restated(run, inputs)
+    if disclosed_judge is not None:
+        receipt["juiz_ebitda"] = _disclosed_judge(run, inputs, Path(disclosed_judge))
     receipt["trocas"] = {k.rsplit("\\", 1)[-1]: v for k, v in used.items()}
     if not used.get(BASE_RUN):
         raise ValueError("nenhuma configuração apontava para a saída da v17")
@@ -264,6 +278,24 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
         raise ValueError(f"arquivo trocado que nenhuma configuração lê: {unread}")
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
+
+
+def _disclosed_judge(run: Run, inputs: Path, catalog: Path) -> dict:
+    """The catalog of disclosed EBITDA (atualizar ebitda-divulgado) copied to the inputs and read by the current-stage configurations of both views,
+    under disclosed_ebitda_judge: the engine's judge between the DVA and the DFC D&A. Loading it checks the sha256 of every PDF it cites."""
+    from marketdata.analytics.disclosed_values import DisclosedValues
+
+    loaded = DisclosedValues.load(catalog)
+    target = inputs / "catalogo_ebitda_divulgado.json"
+    shutil.copyfile(catalog, target)
+    names = [f"current_config_v17{x}.json" for x in VARIANTS.values()]
+    for name in names:
+        path = run.configs / name
+        text = json.loads(path.read_text("utf8"))
+        text["disclosed_ebitda_judge"] = str(target)
+        path.write_text(json.dumps(text, ensure_ascii=False, indent=1), encoding="utf8")
+    return {"catalogo": str(target), "sha256": compute_file_sha256(target), "digest": loaded.digest, "registros": len(loaded.catalog["records"]),
+            "configuracoes": names}
 
 
 CONTRACTS = ("dependency_contract_integracao_v17.json", "dependency_contract_reintegracao_v17.json")
@@ -753,9 +785,36 @@ def fre_capital(args) -> dict:
     return {"rotulo": args.rotulo, "saida": str(args.saida)} | registro
 
 
+EBITDA_FLAGS = {"coleta": "--coleta", "documentos": "--documentos", "pdfs": "--pdfs", "revisado_em": "--revisado-em",
+                "exercicio_nao_civil": "--exercicio-nao-civil"}
+EBITDA_REQUIRED = ("coleta", "documentos", "pdfs", "revisado_em", "saida")
+
+
+def disclosed_ebitda(args) -> dict:
+    """atualizar ebitda-divulgado (marketdata/live/ebitda_divulgado.py): o catálogo do EBITDA divulgado sem ajuste que o juiz do motor lê, a partir
+    de uma coleta no contrato da 6a; as linhas que ficam fora vão para linhas_fora.csv, com a causa. Nenhum valor do painel muda aqui."""
+    from marketdata.live import ebitda_divulgado
+
+    missing = [EBITDA_FLAGS.get(k, "--" + k) for k in EBITDA_REQUIRED if getattr(args, k, None) is None]
+    if missing:
+        raise SystemExit(f"ebitda-divulgado pede {', '.join(missing)}")
+    outras = [flag for name, flag in CAPITALIZATION_FLAGS.items() if name != "saida" and getattr(args, name, None) is not None]
+    if outras:
+        raise SystemExit(f"{', '.join(outras)} não vale em ebitda-divulgado")
+    date.fromisoformat(args.revisado_em)
+    return ebitda_divulgado.executar(args.rotulo, args.coleta, args.documentos, args.pdfs, args.saida, args.revisado_em,
+                                     nao_civil=args.exercicio_nao_civil)
+
+
 def run(args) -> None:
     if getattr(args, "regra", None) and args.acao != "publicar":
         raise SystemExit("--regra só vale em publicar")
+    misplaced = [flag for name, flag in EBITDA_FLAGS.items() if getattr(args, name, None) is not None and args.acao != "ebitda-divulgado"]
+    if misplaced:
+        raise SystemExit(f"{', '.join(misplaced)} só vale em ebitda-divulgado")
+    if args.acao == "ebitda-divulgado":
+        print(json.dumps(disclosed_ebitda(args), ensure_ascii=False, indent=1, default=str))
+        return
     if args.acao == "fre-capital":
         print(json.dumps(fre_capital(args), ensure_ascii=False, indent=1, default=str))
         return
@@ -765,6 +824,8 @@ def run(args) -> None:
     if args.acao == "capitalizacao":
         print(json.dumps(capitalization(args), ensure_ascii=False, indent=1, default=str))
         return
+    if getattr(args, "juiz_ebitda", None) is not None and (args.acao != "preparar" or args.safra):
+        raise SystemExit("--juiz-ebitda só vale em preparar sem --safra (a rodada é inteira; a safra herda as configurações da rodada anterior)")
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
@@ -772,7 +833,8 @@ def run(args) -> None:
                                          revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))
     elif args.acao == "preparar":
         print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario,
-                                 versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False)), ensure_ascii=False, indent=1))
+                                 versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False),
+                                 disclosed_judge=getattr(args, "juiz_ebitda", None)), ensure_ascii=False, indent=1))
     elif args.acao == "rodar" and args.destacado:
         print(launch(args.rotulo, args.piloto, after=args.a_partir))
     elif args.acao == "rodar":

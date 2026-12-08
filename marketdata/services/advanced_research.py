@@ -85,8 +85,10 @@ class AdvancedResearch(QuarterlyResearch):
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
         def factory(rows,docs,obs):
             rows=drop_superseded_warmup(rows,obs.get('filing_date'),self.cfg.get('observation_start'))
-            return self.engine_class(rows,docs,obs,self.cfg.get('consolidated',True),self.cfg.get('tolerance_brl','0.01'),
+            engine=self.engine_class(rows,docs,obs,self.cfg.get('consolidated',True),self.cfg.get('tolerance_brl','0.01'),
                 [b['date'] for b in self.breaks if b['company_id']==obs['company_id']],self.cfg.get('precision_evidence',{}),self.documentary_evidence,self.comparability_policy,allow_individual_fallback=allow_fallback,scope_policy=getattr(self,'scope_policy',None),method_invariant=self.cfg.get('method_invariant_cash_flow_totals',False))
+            engine.disclosed_judge=getattr(self,'disclosed_judge',None)
+            return engine
         def compute(engine):
             cells=self.calculator_class(engine,self.dictionary).calculate(obs['reference_date'])
             cells.update(self.disclosed_values.for_observation(engine, cells))
