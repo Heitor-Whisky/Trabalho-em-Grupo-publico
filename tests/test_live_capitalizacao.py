@@ -1122,3 +1122,206 @@ def test_reproduz_casos_extremos_linha_a_linha():
     g = pl.read_csv(EXTREMOS, infer_schema_length=0)
     assert g.height == 760
     assert _diferencas_extremos(x, g) == {}
+
+
+# --- base inteira (decisão de 07/12/2026: refazer a base inteira, nada congelado) -----------------------------------------------------------------
+
+LINHA_BASE_V15_3 = ROOT / "data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet"
+
+
+def _bi_reg(*linhas):
+    return cap.validar_erro_provado(pl.DataFrame([{"company_id": cid, "ano_mes": m, "antes": a, "depois": d, "documento": "ITR 1", "sha256": "c" * 64,
+                                                   "motivo": "m", "camada": "curadoria_202612"} for cid, m, a, d in linhas],
+                                                 schema={c: pl.String for c in cap.ERRO_PROVADO_COLUNAS}))
+
+
+def _bi_tabela():
+    return _mt(_mn("2026-08", date(2026, 8, 31), 100.0), _mn("2026-09", date(2026, 9, 30), 200.0), _mn("2026-10", date(2026, 10, 30), 300.0),
+               _mn("2026-10", date(2026, 10, 30), 999.0, cid="BR_CVM_000002")).drop("correcao_v17", "me_documental_antes_v17")  # a saída crua do FF3
+
+
+def test_base_inteira_aplica_o_registro_onde_a_base_tem_o_antes_e_so_lista_onde_ja_tem_o_depois():
+    reg = _bi_reg((CID, "2026-08", "100", "150"), (CID, "2026-09", "190", "200"), (CID, "2026-11", "1", "2"))
+    fix, ja, div, futuro = cap.erro_provado_base_inteira(_bi_tabela(), reg)
+    assert fix.select("ano_mes", "@antes", "@depois", "@correcao").rows() == [("2026-08", 100.0, 150.0, "A:erro_provado:curadoria_202612")]
+    assert ja.select("ano_mes", "me_linha_base", "caso").rows() == [("2026-09", 200.0, "ja_na_base")]
+    assert div.height == 0 and futuro.rows() == [(CID, "2026-11", "curadoria_202612")]  # depois do fim da base: ainda não se aplica
+
+
+def test_base_inteira_para_quando_o_registro_nao_bate_com_a_base_nem_tem_a_linha():
+    reg = _bi_reg((CID, "2026-08", "90", "150"), ("BR_CVM_000002", "2026-09", "1", "2"))
+    _, _, div, _ = cap.erro_provado_base_inteira(_bi_tabela(), reg)
+    assert div.select("company_id", "ano_mes", "caso").rows() == [(CID, "2026-08", "valor_da_base_nao_e_antes_nem_depois"),
+                                                                   ("BR_CVM_000002", "2026-09", "sem_linha_na_base")]
+    assert cap.ERRO_PROVADO_DIVERGENTE == "parar"
+    with pytest.raises(cap.ErroProvadoDivergente) as e:
+        cap.calcular_base_inteira(_bi_tabela(), reg, {"regras": [], "pendentes": []}, _regras()[0], _regras()[1], [], [], None, None)
+    assert e.value.divergentes.height == 2
+
+
+def test_base_inteira_so_aplica_a_estrutura_depois_da_entrega_do_documento_que_a_prova():
+    base = dict(classe_pn_fora_do_conjunto=200.0, q_PN=0.0, q_PNA=0.0, p_PN=2.0, doc_PN="9", tipo_doc_PN="ITR", pub_PN=date(2026, 8, 13))
+    t = _mt(_mn("2026-08", date(2026, 8, 31), 100.0, **base), _mn("2026-09", date(2026, 9, 30), 100.0, **base),
+            _mn("2026-10", date(2026, 10, 30), 100.0, **base))
+    regra = SCHULZ | {"entrega": "2026-09-15"}
+    fix, antes = cap.estruturais_base_inteira(t, {"regras": [regra], "pendentes": []}, set())
+    assert fix.select("ano_mes", "@depois", "@correcao").rows() == [("2026-09", 500.0, "estrutural:classe_a_somar"),
+                                                                     ("2026-10", 500.0, "estrutural:classe_a_somar")]
+    assert antes.select("ano_mes", "caso").rows() == [("2026-08", "estrutura_antes_da_prova")]  # sem prova em a: só aponta, o valor não muda
+    fix, _ = cap.estruturais_base_inteira(t, {"regras": [regra], "pendentes": []}, {(CID, "2026-09")})  # o erro provado vence a estrutura
+    assert fix["ano_mes"].to_list() == ["2026-10"]
+    pend = {"company_id": CID, "documento": "ITR 1", "sha256": "b" * 64, "motivo": "m", "causa": "pendente_triagem", "entrega": "2026-10-01"}
+    fix, _ = cap.estruturais_base_inteira(t, {"regras": [], "pendentes": [pend]}, set())
+    assert fix.select("ano_mes", "@depois", "@correcao").rows() == [("2026-10", None, "estrutural:NA:pendente_triagem")]
+    with pytest.raises(SystemExit, match="sem entrega"):
+        cap.estruturais_base_inteira(t, {"regras": [SCHULZ], "pendentes": []}, set())
+    with pytest.raises(SystemExit, match="entrega fora do formato"):
+        cap.validar_estruturais({"regras": [], "pendentes": [pend | {"entrega": "01/10/2026"}]})
+
+
+def test_base_inteira_recusa_linha_base_com_colunas_de_correcao():
+    t = _mt(_mn("2026-08", date(2026, 8, 31), 100.0, correcao_v17="x", me_documental_antes_v17=1.0))
+    with pytest.raises(SystemExit, match="saída crua do FF3"):
+        cap.calcular_base_inteira(t, _vazio(), {"regras": [], "pendentes": []}, _regras()[0], _regras()[1], [], [], None, None)
+
+
+@pytest.fixture(scope="module")
+def base_inteira(tmp_path_factory, regras_copiadas):
+    """A base inteira sobre a linha-base da v15.3 (a saída do FF3 com as correções anteriores à v17), com o registro nas camadas copiadas e sem C."""
+    pasta = tmp_path_factory.mktemp("base_inteira")
+    m = cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras_copiadas, pasta / "saida", meses_cobertura=["2026-09"], sem_teste_c=True,
+                                  comparar=VIGENTE, raiz=ROOT)
+    return pasta, m
+
+
+def test_base_inteira_reproduz_a_tabela_de_03_12_menos_as_regras_que_passam_a_valer_em_todo_mes(base_inteira):
+    pasta, m = base_inteira
+    esperado = json.loads(ESPERADO.read_text("utf8"))
+    por = m["correcoes_por_tipo_e_mudanca"]
+    assert {k.split("|")[1]: n for k, n in por.items() if k.startswith("A:erro_provado:unica_A")} == esperado["A"]  # 119/5/2, como em 03/12
+    assert m["causas_B"] == esperado["causas_B"] and m["eventos_B"] == esperado["eventos_B"] and m["salto_conferido_sem_salto"] == []
+    assert m["erro_provado_ja_na_base"] == 127  # a v15.3 já está na linha-base
+    assert m["erro_provado_ainda_nao_aplicavel"]["linhas"] == 0 and m["teste_c"]["nao_rodou"]
+    dif = pl.read_csv(pasta / "saida" / cap.SAIDA_DIFERENCAS_VIGENTE, infer_schema_length=0)
+    assert dif["tipo"].unique().to_list() == ["valor_diferente"]
+    por_causa = dict(dif.group_by(pl.col("correcao_base_inteira").fill_null("sem_C_aqui")).len().iter_rows())
+    # Schulz: a classe U somada em todo mês desde a entrega do FRE 25917 (04/04/2013), e não só nos de formação (a errata da 0o);
+    # Tenda: NA desde a entrega do ITR 2T26 (05/08/2026), fora 2026-09 (erro provado do Bloco 8); 015369: as 6 linhas de C, que aqui não roda
+    assert por_causa == {"estrutural:classe_a_somar": 110, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6}
+    assert set(dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")["company_id"]) == {"BR_CVM_014664"}
+    assert dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")["ano_mes"].min() == "2013-04"
+    assert set(dif.filter(pl.col("correcao_base_inteira").is_null())["company_id"]) == {"BR_CVM_015369"}
+    casos = pl.read_csv(pasta / "saida" / cap.SAIDA_CASOS, infer_schema_length=0)
+    antes = casos.filter(pl.col("caso") == "estrutura_antes_da_prova")
+    assert antes.height == 23 and antes["ano_mes"].min() == "2011-05" and antes["ano_mes"].max() == "2013-03"
+
+
+def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tmp_path, regras_copiadas):
+    integ = "Capital Integralizado"
+    fre = tmp_path / "fre"
+    anos = {}
+    for ano in range(cap.FRE_ANO_INICIAL, 2027):
+        z = _zip_fre(fre, ano, [(1, "15369", "2016-01-15", [(integ, "2015-12-01", 1_000_000)])] if ano == 2015 else [])
+        anos[str(ano)] = {"status": "ok", "arquivo": z.name, "sha256": compute_file_sha256(z)}
+    (fre / cap.FRE_REGISTRO).write_text(json.dumps({"fonte": cap.FRE_URL, "baixado_em": "2026-11-05", "anos": anos}), encoding="utf8")
+    painel = _painel(tmp_path / "pl", [("BR_CVM_015369", "2016-03-30", "2015-12-31", 1_000_000.0)])
+    m = cap.executar_base_inteira("bi_c", LINHA_BASE_V15_3, regras_copiadas, tmp_path / "s", meses_cobertura=["2026-09"], fre_capital=fre,
+                                  patrimonio=painel, comparar=VIGENTE, raiz=ROOT)
+    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 112}
+    c = pl.read_csv(tmp_path / "s" / cap.SAIDA_CORRECOES_BASE_INTEIRA, infer_schema_length=0)
+    hit = c.filter(pl.col("correcao") == "C:NA:escala_contradiz_capital")
+    assert hit["ano_mes"].to_list() == ["2016-05", "2016-06", "2016-07", "2016-08", "2016-09", "2016-10"]  # as mesmas de 03/12
+    assert "base_inteira:C:NA:escala_contradiz_capital" in (tmp_path / "s" / cap.SAIDA_LOG).read_text("utf8")
+
+
+def test_base_inteira_grava_a_lista_da_divergencia_e_para_sem_a_pasta_de_saida(tmp_path):
+    regras = _regras_ate(tmp_path / "regras", (*CAMADAS_COPIADAS, CURADORIA_MES_NOVO))  # 2026-10 da curadoria: o antes é o da rodada 2.24
+    with pytest.raises(SystemExit, match="3 linhas do registro não batem"):
+        cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras, tmp_path / "s", meses_cobertura=["2026-09"], sem_teste_c=True, raiz=ROOT)
+    lista = pl.read_csv(tmp_path / "s.erro_provado_divergente.csv")
+    assert lista["ano_mes"].unique().to_list() == ["2026-10"] and lista.height == 3
+    assert not (tmp_path / "s").exists() and not (tmp_path / "s.parcial").exists()
+
+
+def test_o_subcomando_liga_a_base_inteira_e_recusa_o_que_nao_se_aplica(tmp_path):
+    kw = dict(base_inteira=True, base_capitalizacao=LINHA_BASE_V15_3, esperado=None, comparar=None, mes_cobertura=["2026-09"])
+    with pytest.raises(SystemExit, match="--base-inteira não aceita --esperado"):
+        update.run(_args(**(kw | {"esperado": ESPERADO, "saida": tmp_path / "s"})))
+    with pytest.raises(SystemExit, match="--base-inteira não aceita --anterior"):
+        update.run(_args(**(kw | {"anterior": str(VIGENTE), "saida": tmp_path / "s"})))
+    with pytest.raises(SystemExit, match="capitalizacao pede --saida"):
+        update.run(_args(**kw))
+    with pytest.raises(SystemExit, match="--comparar só vale com --base-inteira"):
+        update.run(_args(comparar=VIGENTE, saida=tmp_path / "s", mes_cobertura=["2026-10"]))
+    with pytest.raises(SystemExit, match="a parte C pede as duas fontes"):
+        update.run(_args(**(kw | {"saida": tmp_path / "s"})))
+    from marketdata.fundamentals.command import update_arguments
+
+    parser = argparse.ArgumentParser()
+    update_arguments(parser)
+    a = parser.parse_args(["capitalizacao", "r", "--base-inteira", "--base-capitalizacao", "b.parquet", "--regras", "p", "--saida", "s",
+                           "--mes-cobertura", "2026-11", "--sem-teste-c", "--comparar", "v.parquet"])
+    assert a.base_inteira and a.comparar == Path("v.parquet")
+
+
+def test_base_inteira_compoe_as_camadas_da_mesma_linha_em_cadeia():
+    reg = cap.validar_erro_provado(pl.DataFrame(
+        [{"company_id": CID, "ano_mes": "2026-08", "antes": "150", "depois": "170", "documento": "FRE 2", "sha256": "d" * 64, "motivo": "m", "camada": "unica_A"},
+         {"company_id": CID, "ano_mes": "2026-08", "antes": "100", "depois": "150", "documento": "ITR 1", "sha256": "c" * 64, "motivo": "m", "camada": "correcao_v12_3"}],
+        schema={c: pl.String for c in cap.ERRO_PROVADO_COLUNAS}))
+    fix, ja, div, _ = cap.erro_provado_base_inteira(_bi_tabela(), reg)  # a base tem 100: a cadeia inteira, na ordem das camadas
+    assert fix.select("@antes", "@depois", "@correcao").rows() == [(100.0, 170.0, "A:erro_provado:correcao_v12_3+unica_A")]
+    assert "ITR 1" in fix["@documento"][0] and "FRE 2" in fix["@documento"][0]
+    meio = _bi_tabela().with_columns(pl.when(pl.col("ano_mes") == "2026-08").then(150.0).otherwise(pl.col("me_documental")).alias("me_documental"))
+    fix, _, _, _ = cap.erro_provado_base_inteira(meio, reg)  # o FF3 já corrigiu o primeiro erro: só o resto da cadeia
+    assert fix.select("@antes", "@depois", "@correcao").rows() == [(150.0, 170.0, "A:erro_provado:unica_A")]
+    quebrada = reg.with_columns(pl.when(pl.col("camada") == "unica_A").then(pl.lit("140")).otherwise(pl.col("antes")).alias("antes"))
+    with pytest.raises(SystemExit, match="cadeia quebrada"):
+        cap.erro_provado_base_inteira(_bi_tabela(), quebrada)
+
+
+# as regras das camadas v12.3 e v12.4 (decisão de 08/12/2026, "Regras no pacote, com documento"), com a entrega no primeiro mês de cada camada
+REGRAS_V12 = {"BR_CVM_019569": {"tipo": "direitos_economicos", "classe": "ON", "classe_do_preco": "PN", "numerador": 1, "denominador": 35},
+              "BR_CVM_024112": {"tipo": "direitos_economicos", "classe": "ON", "classe_do_preco": "PN", "numerador": 1, "denominador": 75},
+              "BR_CVM_025208": {"tipo": "direitos_economicos", "classe": "ON", "classe_do_preco": "PN", "numerador": 1, "denominador": 10},
+              "BR_CVM_017892": {"tipo": "classes_pela_unit", "unit": "STBP11", "acoes_por_unit": 5},
+              "BR_CVM_020257": {"tipo": "classes_pela_unit", "unit": "TAEE11", "acoes_por_unit": 3},
+              "BR_CVM_021490": {"tipo": "classes_pela_unit", "unit": "ALUP11", "acoes_por_unit": 3},
+              "BR_CVM_022551": {"tipo": "classes_pela_unit", "unit": "ABRE11", "acoes_por_unit": 3},
+              "BR_CVM_008672": {"tipo": "classe_pela_unit", "unit": "IGTI11", "classe": "PN", "composicao": {"ON": 1, "PN": 2}}}
+V12_3 = ROOT / "data/research/ff3_capitalizacao_v12_3_20261018/correcoes_capitalizacao.csv"
+V12_4 = ROOT / "data/research/ff3_capitalizacao_v12_4_20261018/correcoes_capitalizacao_v12_4.csv"
+SAIDA_FF3_20261016 = ROOT / "data/research/ff3_capitalizacao_20261016/capitalizacao_documental_contemporanea.parquet"
+TABELA_V15 = ROOT / "data/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet"
+
+
+def test_as_regras_de_unit_e_de_direitos_economicos_reproduzem_as_camadas_v12_3_e_v12_4():
+    k = ["company_id", "ano_mes"]
+    v123 = pl.read_csv(V12_3, infer_schema_length=0)
+    regra = pl.concat([v123.filter(pl.col("tipo").is_in(["direitos_economicos_classe", "classe_pela_unit"])).select(k), pl.read_csv(V12_4, infer_schema_length=0).select(k)])
+    isoladas = v123.filter(~pl.col("tipo").is_in(["direitos_economicos_classe", "classe_pela_unit"])).select(k).unique()  # vão ao registro
+    inicio = dict(regra.group_by("company_id").agg(pl.col("ano_mes").min()).iter_rows())
+    est = cap.validar_estruturais({"regras": [{"company_id": c, "documento": "a levantar", "sha256": "a" * 64, "motivo": "m", "entrega": inicio[c] + "-01",
+                                               "regra": r} | ({"fim": "2026-01-15"} if c == "BR_CVM_024112" else {}) for c, r in REGRAS_V12.items()],
+                                   "pendentes": []})
+    raw = pl.read_parquet(SAIDA_FF3_20261016)
+    fix, _ = cap.estruturais_base_inteira(raw, est, set(isoladas.iter_rows()), cap.ler_cotacoes_unit(ROOT / cap.COTACOES_UNIT, est))
+    v15 = pl.read_parquet(TABELA_V15).filter(pl.col("finalidade") == "mensal").select(*k, pl.col("me_documental").alias("v15"))
+    feitas = fix.filter(pl.col("@depois").is_not_null() | pl.col("@antes").is_not_null())
+    esperadas = regra.unique().join(isoladas, on=k, how="anti")
+    assert sorted(feitas.select(k).rows()) == sorted(esperadas.rows())  # as mesmas 472 linhas (474 menos as 2 da Iguatemi com escala, que vão ao registro)
+    j = feitas.join(v15, on=k)
+    assert j.height == esperadas.height and ((j["@depois"] - j["v15"]).abs() <= 1e-9 * j["v15"].abs()).all()
+    # o que sobrar só pode ser vazio que continua vazio: a unit sem pregão na data
+    assert set(fix.join(feitas.select(k), on=k, how="anti")["@correcao"]) <= {"estrutural:NA:unit_sem_preco"}
+
+
+def test_direitos_economicos_param_se_a_classe_ganha_preco_proprio_e_terminam_no_fim():
+    linha = dict(q_ON=10.0, q_PN=1.0, p_PN=35.0, estimada_ON=True, me_ON=350.0, me_PN=35.0)
+    e = {"company_id": CID, "documento": "x", "sha256": "a" * 64, "motivo": "m", "entrega": "2020-01-01", "fim": "2026-09-15",
+         "regra": REGRAS_V12["BR_CVM_019569"]}
+    t = pl.DataFrame([_mn("2026-08", date(2026, 8, 31), 385.0, **linha), _mn("2026-09", date(2026, 9, 30), 385.0, **linha)])
+    fix, _ = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, set())
+    assert fix.select("ano_mes", "@depois").rows() == [("2026-08", 35.0 + 10.0)]  # 10 ON valem 10/35 PN; 2026-09 depois do fim
+    with pytest.raises(SystemExit, match="estrutura contradita"):
+        cap.estruturais_base_inteira(t.with_columns(pl.lit(False).alias("estimada_ON")), {"regras": [e], "pendentes": []}, set())

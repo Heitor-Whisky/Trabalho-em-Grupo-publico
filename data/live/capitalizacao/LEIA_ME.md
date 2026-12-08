@@ -49,3 +49,21 @@ A parte C diz que um valor de mercado mais de mil vezes maior que o capital soci
 - Só as linhas posteriores ao mês congelado usam essas fontes. Os meses até o último mês completo da vigente (2026-09 na tabela de 03/12/2026) ficam com o teste já feito em 03/12/2026, com o capital dos FREs de 2010 a 2020 (D8); a desigualdade está registrada como errata em [PENDENCIAS](../../../docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md), seção 0o. O 2026-10 dessa tabela, incompleto, é substituído pela linha nova (D2) e passa por C com as fontes novas.
 - Em janeiro, o FRE do ano novo ainda não existe: o ano da última data `a` pode estar ausente na pasta (404 no download), e vale o último documento entregue até `a`. Os anos anteriores têm de estar todos.
 - Os pacotes do FRE são dados não confiáveis: ficam numa pasta própria, fora do projeto, e só são lidos com `zipfile` e `csv`, sem extrair nada. O download roda com `python -I -X utf8 -m marketdata atualizar fre-capital` (o `-I` pede o pacote instalado no ambiente) e recusa uma pasta dentro do projeto; o mês novo roda no ambiente padrão do projeto.
+
+## Base inteira (etapa 7, decisão de 07/12/2026)
+
+O pesquisador decidiu, em 07/12/2026, refazer a base inteira a partir da FF3 2.25, sem congelar nada. Para isso, `atualizar capitalizacao --base-inteira` aplica as regras desta pasta a todos os meses da linha-base nova do FF3, de uma vez, iguais para todas as companhias (passo a passo em [ATUALIZACAO.md](../../../docs/operacao/ATUALIZACAO.md), seção "Base inteira"):
+
+1. **Erro provado** (`erro_provado.csv`): aplica-se a linha cujo "antes" é o valor da linha-base. A linha cujo "depois" já está na linha-base (o FF3 corrigiu o erro) só é listada. Um terceiro valor faz a execução parar, com a lista gravada ao lado da saída (`capitalizacao.ERRO_PROVADO_DIVERGENTE`, decisão do pesquisador de 08/12/2026, "Parar e listar para curadoria").
+2. **Estrutura** (`estruturais.json`): cada entrada tem a `entrega` do documento mais antigo que a prova e só vale nas linhas com data de conhecimento `a` igual ou posterior a ela. A Schulz vale desde 04/04/2013 (FRE 25917 v4), e a Tenda pendente desde 05/08/2026 (ITR 2T26). No mês novo, a `entrega` não é lida.
+3. **Parte B** nos meses de `ESCOPO_B`, com os FREs lidos em 03/12/2026. Um salto conferido em `conferidos.json` que não aparece mais (a linha-base nova já tem o valor) só é listado.
+4. **Parte C** em todas as linhas com valor, com as fontes do mês novo: resolve a errata da D8.
+
+**O que ainda fica fora (decisão do pesquisador de 08/12/2026, "Regras no pacote, com documento", em curso):** as correções anteriores à v15.3 não estão no registro nem em `estruturais.json`. São 512 linhas: v12.3, com os direitos econômicos da Gol, da Azul e da Track & Field, a unit da Iguatemi e 37 casos isolados; v12.4, com as units da Santos Brasil, Taesa, Alupar e ABRE; e v15, com a Azul. O FF3 devolve o valor cru nelas, e são a maior parte das 729 diferenças no passado do FF3 2.24. Os logs dessas camadas também alimentam marcas em `marketdata/live/base.py`.
+
+Os tipos de regra para essas camadas já estão no código, e as camadas do mesmo mês se compõem em cadeia no registro. Faltam os documentos, com entrega e sha256, levantados no PC: [data/audits/capitalizacao_base_inteira_20261208](../../audits/capitalizacao_base_inteira_20261208/LEIA_ME.md). Tipos novos:
+- `direitos_economicos`: classe, classe_do_preco, numerador e denominador. A classe sem preço próprio vale o preço da outra vezes numerador/denominador. Se a classe ganha preço próprio, a execução para.
+- `classes_pela_unit`: unit e acoes_por_unit. Na linha sem valor e sem preço das classes, todas as ações valem o fechamento da unit dividido pelas ações por unit.
+- `classe_pela_unit`: unit, classe e composicao. A classe sem preço próprio vale o preço da unit menos o das outras classes, dividido pela quantidade dela na unit.
+- `fim` (opcional): a entrega do documento que encerra a estrutura.
+

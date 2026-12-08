@@ -353,6 +353,25 @@ python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <linh
 - **Ainda fora:** a parte B tem escopo fixo no passado (D6) e não alcança mês novo.
 - **Saídas:** o parquet (com `entrou_apos_congelado` e as colunas `_mes_novo` de registro), `diferencas_passado.csv`, `correcoes_mes_novo.csv`, `casos_para_curadoria.csv`, `teste_c_mes_novo.csv` (as fontes e a causa de cada linha nova), `log_marca.csv` (só as linhas novas cujo valor mudou), `logs_marca.json` (os logs da vigente e o novo), `cobertura.json` e `manifest.json` (com o sha256 do registro do FRE e do painel do patrimônio e as contagens do teste C). Sem `--anterior`, o comando é a reprodução de 03/12/2026, como acima.
 
+#### Base inteira
+
+Quando a base é refeita inteira (decisão do pesquisador de 07/12/2026: "Nada do passado precisa ficar congelado"), a linha-base nova do FF3 entra em todos os meses e as regras valem em todos eles, de uma vez, iguais para todas as companhias. Nada fica congelado e não há tabela vigente como insumo; ela só entra, opcionalmente, para listar o que muda.
+
+```powershell
+python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capitalizacao <linha-base nova do FF3> `
+    --regras data/live/capitalizacao --saida C:/motor_execucoes/capitalizacao_<rotulo> --mes-cobertura AAAA-MM `
+    --fre-capital C:/motor_execucoes/fre_capital_<data> --patrimonio <release> [--comparar <tabela vigente>]
+```
+
+- **Ordem:** (1) o erro provado de `erro_provado.csv`; (2) a estrutura de `estruturais.json`; (3) a parte B nos meses de `ESCOPO_B`, com os FREs lidos em 03/12/2026 (os mesmos insumos padrão da reprodução); (4) a parte C em todas as linhas com valor, com as fontes do mês novo (`--fre-capital` e `--patrimonio`). Cada passo vê o resultado dos anteriores, e uma linha é decidida uma vez só. A parte C reprovando uma linha já decidida para a execução (vai à curadoria).
+- **Erro provado:** a linha do registro cujo "antes" é o valor da linha-base é aplicada. Se a linha-base já traz o "depois" (o FF3 corrigiu o erro), nada muda e a linha vai para `erro_provado_ja_na_base.csv`. Se traz um terceiro valor, ou se a companhia e o mês não estão na linha-base, a execução grava `<saida>.erro_provado_divergente.csv` e para, sem criar a pasta de saída (decisão do pesquisador de 08/12/2026, "Parar e listar para curadoria"; `capitalizacao.ERRO_PROVADO_DIVERGENTE`). A linha de mês posterior ao fim da linha-base ainda não se aplica e é listada no manifest.
+- **Estrutura:** cada entrada de `estruturais.json` tem a `entrega` do documento mais antigo que a prova, e só vale nas linhas com data de conhecimento `a` igual ou posterior a ela, sem informação do futuro. A Schulz vale desde 04/04/2013 (FRE 25917), e a Tenda pendente desde 05/08/2026 (ITR 2T26). A linha anterior à entrega que já mostra a estrutura não muda e vai para `casos_para_curadoria.csv` (`estrutura_antes_da_prova`; na Schulz, 2011-05 a 2013-03).
+- **Linha-base crua:** a linha-base tem de ser a saída do FF3, sem colunas de correção das camadas antigas (`correcao_v17`, `correcao_unica`, `correcao_mes_novo` e as demais), e passa pela trava de data de conhecimento em todos os meses.
+- **Saídas:** o parquet (com `me_documental_linha_base`, `correcao_base_inteira` e `documento_base_inteira`), `correcoes_base_inteira.csv`, `erro_provado_ja_na_base.csv`, `casos_para_curadoria.csv` (o detector em todos os meses e a estrutura antes da prova; só aponta), `teste_c_base_inteira.csv`, `diferencas_vigente.csv` (com `--comparar`), `log_marca.csv` (toda linha cujo valor mudou, com a origem `base_inteira:`), `cobertura.json` e `manifest.json`.
+- **Conferência (teste):** sobre a linha-base da v15.3 (a saída do FF3 com as correções anteriores à v17), com o registro nas camadas copiadas, a base inteira dá a tabela de 03/12/2026 com A 119/5/2 e B 107/124 iguais, e só difere dela onde a regra passa a valer em todo mês: a Schulz em 110 meses fora da formação (errata da 0o), a Tenda em 2026-08 e 2026-10 e, sem C, as 6 linhas da 015369 que C põe em NA.
+- **Ainda fora:** as correções anteriores à v15.3 (v12.3, v12.4 e v15). O pesquisador decidiu em 08/12/2026 ("Regras no pacote, com documento") que units e direitos econômicos virem regras de estrutura (tipos `direitos_economicos`, `classes_pela_unit` e `classe_pela_unit`, já no código), e as 41 linhas isoladas, registro com cadeia. Faltam os documentos com sha256, levantados no PC ([data/audits/capitalizacao_base_inteira_20261208](../../data/audits/capitalizacao_base_inteira_20261208/LEIA_ME.md)); até lá, uma linha-base nova do FF3 volta a ter o valor cru nessas linhas, e a base inteira não deve rodar para valer.
+
+
 ### Base viva
 
 ```powershell
