@@ -8,6 +8,16 @@ Lista do que ficou depois da v17, a entrega vigente ([LEIA_ME](../../ENTREGA_FIN
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
 base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
+## 0p. Estresse da base de 08/12/2026: o que a rodada inteira nova corrige
+
+Bateria só de leitura sobre o painel e a base da v17 e os registros de `data/live` (master 3a8d2f1). Relatório: https://claude.ai/artifact/Cynsqh2RaLMVdyDrXqTKx1. A base viva `viva_20261125_rodada4` mantém os valores brutos da v17 nas linhas comuns; confirmar os números nela no computador antes da rodada.
+
+- **A1. Ativo médio com a companhia-veículo.** Em reorganizações (Ambev 2014-06, Natura &Co 2020, Auren 2021-06 e 2022-03, Smiles Fidelidade 2018, Vigor, Serena, CCX, A&T Energia, TC, Smiles S.A.), o ativo de doze meses antes é o da casca e o ROA, o FCO/ativo e o giro quase dobram (Ambev 2014-06: ROA 35,9). São 18 linhas da base com ativo de um ano antes abaixo de 1/20 do atual; `salto_ativo` não marca 5 delas. **Decisão do pesquisador (08/12/2026, cartão): NA com causa.** Regra igual para todas as companhias: quando o ativo de doze meses antes é menor que 1/20 do ativo atual e não há sucessão documentada, as razões sobre ativo médio (ROA, FCO/ativo, giro) ficam NA com causa; com sucessão documentada, usa-se o ativo da antecessora. Conferir também o TTM de resultado que ainda é da casca (Auren 2021-06: ROA 0 e giro 0).
+- **A2. Versão 1 ausente.** 309 linhas do painel (184 companhias) com `first_version_missing_alert` têm data de conhecimento mais de 15 dias depois do prazo legal (Copel 1T19 em 17/12/2020; Vale 2T19 em 29/05/2020; WEG 1T18 em 05/11/2018). Na base, 21 formações usaram demonstração mais velha e 29 ficaram sem linha. Errata da seção 0i: o atraso não fica entre 0 e 15 dias. Baixar do RAD a versão 1 desses documentos pela montagem da v15 (`rad_versoes`).
+- **A3. TTM de lucro incoerente com LAIR, IR e descontinuadas:** 20 linhas de 9 companhias (Estrela 2022, Armac 2023, Energisa 2015-2016, Marisa 2023-2024, Oi 2021, Neoenergia, GPA, Brasilagro, Sondotécnica). Acrescentar à conferência do release um controle de identidade dos TTM.
+- **A4. Capitalização entre 20% e 50%:** 320 pares de formações sem evento nem erro provado, nunca triados (a triagem de 28/11 começava em 50%).
+- **Menores:** Brasilagro 2023-03 com `cfo_assets_pct` bruto não conhecido na formação e `model_all_known_at_signal` verdadeiro; Ybyrá 2023-03 e 2023-06 com PL maior que o ativo; ativo zero na Belora e na Revee; giro vazio da Padtec 2017-03 com receita positiva; `return_extreme_review` não marca quedas acima de 90%.
+
 ## 0o. Levar ao pacote o que ainda vive em scripts (decisão de 05/12/2026)
 
 O pesquisador decidiu, em 05/12/2026, levar tudo ao pacote `marketdata` em um momento oportuno, sem executar agora. Hoje estão fora do pacote:
