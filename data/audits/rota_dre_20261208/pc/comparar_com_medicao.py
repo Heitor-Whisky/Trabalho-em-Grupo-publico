@@ -24,6 +24,7 @@ CONTA = {'receita': 'revenue_ttm', 'ebit': 'ebit_ttm', 'lair': 'profit_before_ta
          'descontinuadas': 'discontinued_profit_ttm', 'lucro_controladores': 'net_income_owners_ttm'}
 CONTAS, COMP, SEG = list(S['accounts']), list(S['companions']), dict(S['followers'])
 NOMES = CONTAS + COMP
+POR_REGRA = hasattr(dre_route, 'EXCEPTION')
 S_SEM_IRMA = hasattr(dre_route, '_accepted_metadata')  # a partir de 3e2ced2f a rota S leva os documentos dos próprios trimestres aceitos
 
 mod = pl.read_csv(mod_p, infer_schema_length=0).with_columns(pl.col('antes', 'depois').cast(pl.Float64))
@@ -47,6 +48,8 @@ def tracar(rows, fim):
     atual = {n: pi.current_route(r, fim) for n, r in rows.items()}
     op = {n: dre_route._candidates(r, fim) for n, r in rows.items()}
     fixos = {n for n in NOMES if rows[n].get('value') is not None and atual[n] is None}
+    if POR_REGRA:  # a partir de 92a5c3eb a célula posta no acumulado pela quebra ou pelo conflito fica fixa e não restringe
+        fixos |= {n for n in NOMES if rows[n].get('value') is not None and rows[n].get('formula') in pi.ACCUMULATED_FORMULAS}
     vazias = [n for n in CONTAS if n not in fixos and not op[n] and rows[n].get('value') is not None]
     binding = [n for n in NOMES if n not in fixos and op[n]]
 
@@ -124,8 +127,13 @@ def classificar(d):
     tr = traco[(cia, fim)]
     conta = SEG.get(var, var)
     rm, rmod = tr['rota_med'], tr['rota']
+    regra = [n for n in (var, conta) if n in tr['fixos'] and tr['formula'].get(n) in pi.ACCUMULATED_FORMULAS]
+    if regra:
+        return 3, 'célula posta no acumulado pela quebra ou pelo conflito fica fixa (exceção da regra)' + (' (o líder)' if regra[0] != var else '')
     if var in tr['fixos'] or conta in tr['fixos']:
         return 4, 'valor provado por pessoa (sem rota) fica fixo' + (' (o líder)' if conta != var else '')
+    if POR_REGRA and rm != rmod and any(tr['formula'].get(n) in pi.ACCUMULATED_FORMULAS for n in tr['fixos']):
+        return 3, 'a célula fixa no acumulado por regra sai da escolha da rota; módulo ' + str(rmod) + ', medição ' + str(rm)
     if tr['fixos'] and rm != rmod:
         return 4, 'valor fixo de ' + ','.join(sorted(tr['fixos'])) + f' sai da escolha da rota; módulo {rmod}, medição {rm}'
     acum = sorted(n for n in NOMES if tr['formula'].get(n) in pi.ACCUMULATED_FORMULAS)
