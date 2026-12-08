@@ -32,7 +32,8 @@ presentation_break_guard in copies of both contracts: a TTM summed from four qua
 stays empty with its cause (the researcher's rule of 29/11/2026). Without the flag the contracts are those of v17. The same copies carry, under
 profit_identity_family, the rule of data/live/identidade_lucro.json when it exists: the four profit TTMs on one route (decision of 08/12/2026),
 and, under route_conflict_accumulated, the rule of data/live/conflito_rotas.json: a TTM whose accumulated route and quarter sum disagree takes the
-accumulated route instead of the sum of the accepted quarters (decision of 08/12/2026).
+accumulated route instead of the sum of the accepted quarters (decision of 08/12/2026), and, under dre_single_route, the rule of
+data/live/rota_dre.json: one twelve-month route for the whole income statement, which replaces the rule of the four profit TTMs (decisions of 08/12/2026).
 
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
 
@@ -216,7 +217,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             versions_out: bool = False, revenue_breaks: bool = False, disclosed_judge: Optional[Path] = None, v17_contracts: bool = False) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole.
-    The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict) are written to the contracts together with the
+    The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict, income statement route) are written to the contracts together with the
     revenue breaks. Without ``revenue_breaks`` the contracts are those of v17 and those rules are off: the preparation stops unless ``v17_contracts`` says so
     (the replay against v17), so a whole run never leaves them out in silence (audit of 08/12/2026, finding 2)."""
     run = Run(label, Path(root or project_root()))
@@ -402,8 +403,23 @@ def _route_conflict_settings(root: Path) -> Optional[dict]:
     return settings
 
 
+DRE_ROUTE = Path("data/live/rota_dre.json")
+
+
+def _dre_route_settings(root: Path) -> Optional[dict]:
+    """The rule of one twelve-month route for the whole income statement (data/live/rota_dre.json, decisions of 08/12/2026;
+    marketdata/services/dre_route.py), for the accepted-quarter key dre_single_route of both contracts. None when the file does not exist."""
+    from marketdata.services import dre_route
+    path = root / DRE_ROUTE
+    if not path.exists():
+        return None
+    settings = json.loads(path.read_text("utf8"))
+    dre_route.validate(settings)
+    return settings
+
+
 VEHICLE = Path("data/live/veiculo.json")
-CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT)  # written to the contracts by _revenue_breaks, with the revenue breaks
+CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT, DRE_ROUTE)  # written to the contracts by _revenue_breaks, with the revenue breaks
 
 
 def _vehicle_settings(root: Path) -> Optional[dict]:
@@ -456,11 +472,14 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             conflict = _route_conflict_settings(run.root)
             if conflict is not None:
                 contract["accepted_quarters"]["route_conflict_accumulated"] = conflict
+            dre = _dre_route_settings(run.root)
+            if dre is not None:
+                contract["accepted_quarters"]["dre_single_route"] = dre
             target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
             receipt["contratos"][target.name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
                                                  "veiculo": (contract.get("vehicle_prior_year_stock") or {}).get("version"),
                                                  "identidade_lucro": (identity or {}).get("version"),
-                                                 "conflito_rotas": (conflict or {}).get("version"), "sha256": compute_file_sha256(target)}
+                                                 "conflito_rotas": (conflict or {}).get("version"), "rota_dre": (dre or {}).get("version"), "sha256": compute_file_sha256(target)}
         if register:
             table[str(run.base / name)] = str(inputs / name)
             cut.append(str(run.base / name))

@@ -1,0 +1,27 @@
+{
+ "version": "rota_dre_20261208",
+ "decisao": "Pesquisador, 08/12/2026, cartões: uma rota para a DRE inteira. Receita, EBIT, LAIR, IR e lucro líquido de doze meses de uma linha vêm da primeira rota, na ordem do motor (doze meses publicados, soma dos quatro trimestres no corte, anual anterior + acumulado atual − acumulado anterior, soma dos trimestres aceitos), que vale para todas as contas que têm valor válido em alguma rota. A conta sem valor válido em nenhuma rota fica só ela NA com causa (dre_account_without_valid_route) e não restringe a escolha. Sem rota comum, as contas ficam NA com causa (dre_routes_without_common_route). O lucro dos controladores fica sempre na rota do lucro total; sem valor nela, NA com causa (dre_follower_without_value_on_leader_route). O caixa operacional segue à parte.",
+ "accounts": [
+  "revenue_ttm",
+  "ebit_ttm",
+  "profit_before_tax_ttm",
+  "income_tax_ttm",
+  "net_income_total_ttm"
+ ],
+ "companions": [
+  "discontinued_profit_ttm"
+ ],
+ "followers": {
+  "net_income_owners_ttm": "net_income_total_ttm",
+  "round7__revenue_ttm": "revenue_ttm",
+  "round7__ebit_ttm": "ebit_ttm"
+ },
+ "routes": [
+  "R",
+  "Q",
+  "A",
+  "S"
+ ],
+ "tolerance_units": 4000,
+ "tolerance_relative": 0.005
+}

@@ -1,0 +1,159 @@
+"""One twelve-month route for the whole income statement (researcher's decisions of 08/12/2026)."""
+import json
+
+import pytest
+
+from marketdata.services import dre_route as dr
+from marketdata.services import profit_identity as pi
+from marketdata.services.accepted_quarters import PROVEN_ROUTE, accept_key, validate_accepted_settings
+from tests.test_profit_identity import END, _row
+
+RULE = {'version': 'teste', 'followers': {'net_income_owners_ttm': 'net_income_total_ttm'}}
+ACCOUNTS = dr.DEFAULT['accounts']
+
+
+def _line(**over):
+    """Revenue and EBIT by the quarter sum, the profit lines by the accumulated route; every account has both candidates and closes on both."""
+    rows = {'revenue_ttm': _row('revenue_ttm', 1000, 'Q', {'Q': 1000, 'A': 1010}),
+            'ebit_ttm': _row('ebit_ttm', 200, 'Q', {'Q': 200, 'A': 210}),
+            'profit_before_tax_ttm': _row('profit_before_tax_ttm', 150, 'A', {'Q': 140, 'A': 150}),
+            'income_tax_ttm': _row('income_tax_ttm', -50, 'A', {'Q': -45, 'A': -50}),
+            'net_income_total_ttm': _row('net_income_total_ttm', 100, 'A', {'Q': 95, 'A': 100}),
+            'discontinued_profit_ttm': _row('discontinued_profit_ttm', None, None, {}),
+            'net_income_owners_ttm': _row('net_income_owners_ttm', 90, 'A', {'Q': 85, 'A': 90})}
+    rows.update(over)
+    return rows
+
+
+def _values(group):
+    return {n: group[n]['value'] for n in group}
+
+
+def test_every_account_takes_the_first_route_of_the_engine_order_valid_for_all():
+    group = _line()
+    changes = dr.apply('C', END, group, RULE, 'v')
+    assert _values(group) == {'revenue_ttm': 1000, 'ebit_ttm': 200, 'profit_before_tax_ttm': 140.0, 'income_tax_ttm': -45.0,
+                              'net_income_total_ttm': 95.0, 'discontinued_profit_ttm': None, 'net_income_owners_ttm': 85.0}
+    assert sorted(c['variable'] for c in changes) == ['income_tax_ttm', 'net_income_owners_ttm', 'net_income_total_ttm', 'profit_before_tax_ttm']
+    tax = group['income_tax_ttm']
+    assert tax['formula'] == pi.ROUTE_NAMES['Q'] and tax['component_documents'] == ['doc_Q'] and dr.WARNING in tax['calculation_warnings']
+    note = json.loads(tax['calculation_json'])[dr.KEY]
+    assert note['decision'] == 'common_route' and note['route'] == 'Q' and note['previous_routes']['income_tax_ttm'] == 'A'
+    assert pi.KEY not in json.loads(tax['calculation_json'])
+    assert json.loads(group['revenue_ttm']['calculation_json']).get(dr.KEY) is None  # already on the route: untouched
+
+
+def test_the_order_of_the_routes_is_the_rule_s():
+    group = _line()
+    dr.apply('C', END, group, {**RULE, 'routes': ['R', 'A', 'Q', 'S']}, 'v')
+    assert group['revenue_ttm']['value'] == 1010.0 and group['net_income_total_ttm']['value'] == 100
+
+
+def test_an_account_without_a_valid_route_is_alone_na_and_does_not_restrict():
+    group = _line(revenue_ttm=_row('revenue_ttm', 1000, 'Q', {}))  # published by preference: its candidates all carry a reason
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['revenue_ttm']['value'] is None and group['revenue_ttm']['reasons'] == [dr.CAUSE_EMPTY]
+    assert group['ebit_ttm']['value'] == 200 and group['net_income_total_ttm']['value'] == 95.0
+    already_empty = _line(revenue_ttm=_row('revenue_ttm', None, None, {}))
+    dr.apply('C', END, already_empty, RULE, 'v')
+    assert already_empty['revenue_ttm']['reasons'] == [] and already_empty['net_income_total_ttm']['value'] == 95.0
+
+
+def test_without_a_common_route_the_accounts_and_the_owners_are_na_with_the_cause():
+    group = _line(revenue_ttm=_row('revenue_ttm', 1000, 'Q', {'Q': 1000}), ebit_ttm=_row('ebit_ttm', 210, 'A', {'A': 210}))
+    changes = dr.apply('C', END, group, RULE, 'v')
+    for name in ACCOUNTS:
+        assert group[name]['value'] is None and group[name]['reasons'] == [dr.CAUSE_NO_ROUTE] and group[name]['status'] == 'unavailable'
+    assert group['net_income_owners_ttm']['value'] is None and group['net_income_owners_ttm']['reasons'] == [dr.CAUSE_FOLLOWER]
+    assert len(changes) == 6
+    tried = json.loads(group['ebit_ttm']['calculation_json'])[dr.KEY]['tried']
+    assert [t['outcome'] for t in tried] == ['not_valid_for_every_account'] * 4
+
+
+def test_a_route_that_does_not_close_the_profit_identity_is_not_taken():
+    group = _line(income_tax_ttm=_row('income_tax_ttm', -50, 'A', {'Q': 30000, 'A': -50}),
+                  revenue_ttm=_row('revenue_ttm', 1010, 'A', {'Q': 1000, 'A': 1010}))
+    dr.apply('C', END, group, RULE, 'v')
+    note = json.loads(group['ebit_ttm']['calculation_json'])[dr.KEY]
+    assert note['route'] == 'A' and [t['outcome'] for t in note['tried']] == ['not_valid_for_every_account', 'does_not_close']
+    assert group['ebit_ttm']['value'] == 210.0 and group['income_tax_ttm']['value'] == -50
+
+
+def test_a_route_no_member_is_on_has_no_documents_and_is_skipped():
+    rows = {n: _row(n, v, 'A', {'R': v + 1, 'A': v}) for n, v in (('revenue_ttm', 1000), ('ebit_ttm', 200), ('profit_before_tax_ttm', 150),
+                                                                   ('income_tax_ttm', -50), ('net_income_total_ttm', 100))}
+    group = _line(**rows)
+    assert dr.apply('C', END, group, RULE, 'v') == []
+    assert group['revenue_ttm']['value'] == 1000 and group['net_income_owners_ttm']['value'] == 90
+
+
+def test_the_owners_are_always_on_the_route_of_total_net_income():
+    group = _line(net_income_owners_ttm=_row('net_income_owners_ttm', 90, 'A', {'A': 90}))  # no value on the route of the total
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['net_income_total_ttm']['value'] == 95.0
+    assert group['net_income_owners_ttm']['value'] is None and group['net_income_owners_ttm']['reasons'] == [dr.CAUSE_FOLLOWER]
+    same = {n: _row(n, v, 'Q', {'Q': v}) for n, v in (('revenue_ttm', 1000), ('ebit_ttm', 200), ('profit_before_tax_ttm', 140),
+                                                      ('income_tax_ttm', -45), ('net_income_total_ttm', 95))}
+    aligned = _line(**same)  # the line is already on one route: only the owners move
+    changes = dr.apply('C', END, aligned, RULE, 'v')
+    assert [(c['variable'], c['value']) for c in changes] == [('net_income_owners_ttm', 85.0)]
+    assert aligned['net_income_owners_ttm']['component_documents'] == ['doc_Q']
+
+
+def test_the_discontinued_result_restricts_only_when_it_has_a_route():
+    group = _line(discontinued_profit_ttm=_row('discontinued_profit_ttm', 5, 'A', {'A': 5}),
+                  net_income_total_ttm=_row('net_income_total_ttm', 105, 'A', {'Q': 95, 'A': 105}))
+    dr.apply('C', END, group, RULE, 'v')
+    assert json.loads(group['revenue_ttm']['calculation_json'])[dr.KEY]['route'] == 'A' and group['revenue_ttm']['value'] == 1010.0
+
+
+def test_a_value_a_person_proved_stays_and_does_not_restrict():
+    proven = _row('revenue_ttm', 777, None, {'A': 1010}, formula=PROVEN_ROUTE)
+    group = _line(revenue_ttm=proven)
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['revenue_ttm']['value'] == 777 and group['revenue_ttm']['formula'] == PROVEN_ROUTE
+    assert group['net_income_total_ttm']['value'] == 95.0
+
+
+def test_the_quarter_sum_is_not_a_candidate_of_a_cell_the_conflict_rule_put_on_the_accumulated_route():
+    conflict = _row('revenue_ttm', 1010, 'Q', {'Q': 1000, 'A': 1010}, formula='accumulated_route_preferred_over_disagreeing_quarter_sum')
+    group = _line(revenue_ttm=conflict)
+    dr.apply('C', END, group, RULE, 'v')
+    assert group['revenue_ttm']['value'] == 1010 and group['ebit_ttm']['value'] == 210.0 and group['net_income_total_ttm']['value'] == 100
+
+
+def test_an_account_can_gain_a_value_on_the_common_route():
+    group = _line(ebit_ttm=_row('ebit_ttm', None, None, {'Q': 200}))
+    changes = dr.apply('C', END, group, RULE, 'v')
+    assert group['ebit_ttm']['value'] == 200.0 and ('ebit_ttm', None) in [(c['variable'], c['previous_value']) for c in changes]
+
+
+def test_without_the_rule_nothing_changes_and_a_malformed_rule_is_refused():
+    group = _line()
+    assert dr.apply('C', END, group, None, 'v') == [] and group['net_income_total_ttm']['value'] == 100
+    for bad in ({'routes': ['Q', 'X']}, {'accounts': []}, {'followers': {'x': 'not_an_account'}}, {'tolerance_relative': 2}, {'version': ''}):
+        with pytest.raises(ValueError):
+            dr.validate({'version': 'v', **bad})
+    with pytest.raises(ValueError):
+        dr.apply('C', END, {k: v for k, v in _line().items() if k != 'ebit_ttm'}, RULE, 'v')
+
+
+def test_the_accepted_quarter_pass_applies_the_rule_in_place_of_the_profit_identity():
+    settings = {'schema_version': 1, 'mode': 'accepted_observation_quarters', 'version': 'aq', 'flows': [
+        {'quarter': 'x_quarter', 'ttm': 'x_ttm', 'kind': 'additive_flow'}], 'dre_single_route': RULE,
+        'profit_identity_family': {'version': 'teste', 'routes': ['A']}}
+    validate_accepted_settings(settings)
+    group = {**_line(), 'x_ttm': {'variable': 'x_ttm', 'value': 1, 'reasons': [], 'calculation_json': '{}'}}
+    accept_key('C', END, group, lambda d, v: None, settings)
+    assert group['net_income_total_ttm']['value'] == 95.0 and pi.KEY not in json.loads(group['net_income_total_ttm']['calculation_json'])
+    with pytest.raises(ValueError):
+        validate_accepted_settings({**settings, 'dre_single_route': {'version': 'v', 'routes': ['Z']}})
+
+
+def test_the_registered_rule_is_valid_and_follows_the_decisions():
+    from pathlib import Path
+
+    from marketdata.live import update
+    rule = dr.validate(json.loads((Path(__file__).parents[1] / update.DRE_ROUTE).read_text('utf8')))
+    assert rule['routes'] == ['R', 'Q', 'A', 'S'] and rule['followers']['net_income_owners_ttm'] == 'net_income_total_ttm'
+    assert update.DRE_ROUTE in update.CONTRACT_RULES

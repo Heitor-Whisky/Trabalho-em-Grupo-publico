@@ -69,6 +69,8 @@ REASON_CAUSE = {
     "twelve_month_flow_of_vehicle_company": "vehicle_company_prior_year_stock", "growth_base_of_vehicle_company": "vehicle_company_prior_year_stock",
     # audit of 08/12/2026: causes that could appear alone and fall into "unmapped" (a failure of the gap step)
     "profit_identity_routes_disagree": "route_disagreement",
+    "dre_routes_without_common_route": "route_disagreement", "dre_account_without_valid_route": "route_disagreement",
+    "dre_follower_without_value_on_leader_route": "route_disagreement",
     "disclosed_EBITDA_judge_unusable": "indicator_scope_unresolved", "disclosed_EBITDA_judge_ambiguous": "indicator_scope_unresolved",
     "disclosed_EBITDA_implied_DDA_outside_source_band": "indicator_scope_unresolved",
     "external_disclosure_not_validated": "indicator_scope_unresolved", "external_disclosure_proof_not_accepted": "indicator_scope_unresolved",
