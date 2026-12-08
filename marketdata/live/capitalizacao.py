@@ -1048,7 +1048,7 @@ def montar_erro_provado(raiz: Optional[Path] = None, fontes: Optional[Path] = No
 # tesouraria_conferida (lido e certo); senão a execução grava a lista ao lado da saída e para.
 
 TESOURARIA_CONFERIDA = "tesouraria_conferida"
-TES_FRACAO_MIN = 0.05
+TES_FRACAO_MIN = 0.02  # decisão do pesquisador de 08/12/2026 (cartão): era 0,05; erro de 2% a 5% no valor de mercado ainda move carteiras por tamanho
 TES_SEM_REFERENCIA = 0.10  # sem vizinho de outra grandeza (a primeira tesouraria já na escala errada), suspeita acima desta fração das emitidas
 TES_FAIXA = (0.2, 5.0)
 TES_CLASSES = ("ON", "PN")

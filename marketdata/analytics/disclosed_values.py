@@ -94,10 +94,28 @@ class DisclosedValues:
         if any(r['status']!='validated' for r in rows):reasons.add('external_disclosure_not_validated')
         if proofs is not None and any(r.get('proof') not in proofs for r in rows):reasons.add('external_disclosure_proof_not_accepted')
         if any(start<b<=end for b in breaks):reasons.add('external_accounting_break_crossed')
-        values={Decimal(str(r['value_original']))*Decimal(str(r['factor_to_brl'])) for r in rows}
-        if len(values)!=1:reasons.add('conflicting_external_disclosures')
-        return Cell(None if reasons else next(iter(values)),reasons,{'disclosed:'+r['id'] for r in rows},
+        value,rounding=_agreed_value(rows)
+        if value is None:reasons.add('conflicting_external_disclosures')
+        return Cell(None if reasons else value,reasons,{'disclosed:'+r['id'] for r in rows},
             formula='externally_disclosed_exact_period',
             calculation={'method':'externally_disclosed_exact_period','catalog_version':self.catalog['version'],
                 'catalog_sha256':self.digest,'sources':rows,'document':';'.join(sorted({r['document_key'] for r in rows})),
-                'period_start':start,'period_end':end,'cutoff':cutoff})
+                'period_start':start,'period_end':end,'cutoff':cutoff}|({'rounding_agreement':rounding} if rounding else {}))
+
+
+ROUNDING_TOLERANCE=Decimal('0.005')
+
+
+def _agreed_value(rows):
+    """(value, record of the agreement) of the records of one period. Researcher, 08/12/2026 (card after the audit of the same day): two documents
+    that print the same figure in different units differ by rounding, so values within ROUNDING_TOLERANCE (0.5%) of the largest count as the same
+    and the one printed with the most significant digits is taken (ties: the largest absolute value, so the choice does not depend on the order).
+    Beyond the tolerance the records conflict and the value is None."""
+    values=sorted({Decimal(str(r['value_original']))*Decimal(str(r['factor_to_brl'])) for r in rows})
+    if len(values)==1:return values[0],None
+    largest=max(abs(v) for v in values)
+    if values[-1]-values[0]>ROUNDING_TOLERANCE*largest:return None,None
+    digits=lambda r:len(Decimal(str(r['value_original'])).normalize().as_tuple().digits)
+    best=max(rows,key=lambda r:(digits(r),abs(Decimal(str(r['value_original']))*Decimal(str(r['factor_to_brl']))),r['id']))
+    return Decimal(str(best['value_original']))*Decimal(str(best['factor_to_brl'])),{'tolerance_relative':str(ROUNDING_TOLERANCE),
+        'values':[str(v) for v in values],'selected_record':best['id']}
