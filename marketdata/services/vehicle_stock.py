@@ -16,11 +16,18 @@ The researcher's rule (08/12/2026, three cards), equal for every company:
   not positive gives ``predecessor_stock_unavailable``. A dependent that is not an output of a contract recipe cannot be recomputed here
   and is NA with ``vehicle_predecessor_dependent_not_recomputed``.
 
+Twelve-month flows (fourth card of 08/12/2026, optional keys ``flows`` and ``growth``, fnmatch patterns): when the detector fires and no documented
+succession has its effective date on or before the first day of the twelve-month window, the twelve months still add quarters of the shell
+(AES Brasil 2021-03: revenue TTM zero). The observation's variables matching ``flows`` are NA with ``twelve_month_flow_of_vehicle_company``,
+and, at the observation four quarters later, the growth over that base (``growth``) is NA with ``growth_base_of_vehicle_company``. The cross-row
+growth of the next year reads the TTM of the vehicle observation, now NA, and the gap diagnostics follow its cause.
+
 Any observation variable ending in ``_average`` that is not listed in ``stocks`` stops the pass: a new mean stock has to be classified
 before it can escape the rule. Off when the contract has no ``vehicle_prior_year_stock`` key, so earlier contracts give the same output.
 """
 from datetime import date, timedelta
 from decimal import Decimal
+from fnmatch import fnmatchcase
 import hashlib
 import json
 from pathlib import Path
@@ -32,7 +39,9 @@ NA_REASON = 'prior_year_stock_of_vehicle_company'
 NOT_KNOWN = 'predecessor_stock_not_known_at_cutoff'
 UNAVAILABLE = 'predecessor_stock_unavailable'
 NOT_RECOMPUTED = 'vehicle_predecessor_dependent_not_recomputed'
-REASONS = (NA_REASON, NOT_KNOWN, UNAVAILABLE, NOT_RECOMPUTED)
+FLOW_REASON = 'twelve_month_flow_of_vehicle_company'
+GROWTH_REASON = 'growth_base_of_vehicle_company'
+REASONS = (NA_REASON, NOT_KNOWN, UNAVAILABLE, NOT_RECOMPUTED, FLOW_REASON, GROWTH_REASON)
 HYPOTHESIS = 'prior_year_stock_of_documented_predecessor'
 STOCK_FIELDS = ('average', 'current', 'prior')
 SUCCESSION_FIELDS = ('company_id', 'predecessor_company_id', 'effective_date', 'evidence', 'evidence_sha256')
@@ -59,6 +68,10 @@ def validate(settings, check_evidence=True):
         averages.add(stock['average'])
     if set(settings['dependents']) & averages:
         raise ValueError(f'{KEY}: dependente listado também como estoque')
+    for field in ('flows', 'growth'):
+        patterns = settings.get(field)
+        if patterns is not None and (not isinstance(patterns, list) or not patterns or not all(isinstance(x, str) and x for x in patterns)):
+            raise ValueError(f'{KEY}: {field} tem de ser uma lista de padrões')
     seen = set()
     for entry in settings.get('successions') or []:
         missing = [f for f in SUCCESSION_FIELDS if not entry.get(f)]
@@ -73,6 +86,23 @@ def validate(settings, check_evidence=True):
             if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != entry['evidence_sha256']:
                 raise ValueError(f'{KEY}: evidência ausente ou com sha256 diferente: {entry["evidence"]}')
     return settings
+
+
+def flow_keys(settings, rows):
+    """The (company_id, reference_date) whose twelve-month flows still hold the shell: the detector fires and no documented succession has its
+    effective date on or before the first day of the window. ``rows``: dicts with company_id, reference_date, variable, value (and value_decimal)."""
+    if not settings or not settings.get('flows'):
+        return set()
+    wanted = {settings['detector']['current'], settings['detector']['prior']}
+    groups = {}
+    for r in rows:
+        if r['variable'] in wanted:
+            groups.setdefault((r['company_id'], r['reference_date']), {})[r['variable']] = r
+    return {key for key, group in groups.items() if detect(settings, group) is not None and _succession(settings, *key) is None}
+
+
+def _matching(group, patterns):
+    return sorted(v for v in group if any(fnmatchcase(v, p) for p in patterns or []))
 
 
 def predecessor_companies(settings, companies):
@@ -145,22 +175,38 @@ def detect(settings, group):
     return (current, prior) if prior * Decimal(str(settings['ratio'])) < current else None
 
 
-def before_recipes(key, group, changed, settings, predecessors, recipe_outputs):
-    """Apply the rule to one observation before its recipes. Returns (state for after_recipe, change records)."""
+def before_recipes(key, group, changed, settings, predecessors, recipe_outputs, flows=frozenset()):
+    """Apply the rule to one observation before its recipes. ``flows``: flow_keys of the company. Returns (state for after_recipe, change records)."""
     if not settings:
         return None, []
     unknown = sorted(v for v in group if v.endswith('_average') and v not in {s['average'] for s in settings['stocks']})
     if unknown:
         raise ValueError(f'{KEY}: médias de estoque fora da regra: {unknown}')
+    company, end = key
+    changes = []
+    nulled = {}
+    for active, field, reason in ((key in flows, 'flows', FLOW_REASON), ((company, quarter_end(end, -4)) in flows, 'growth', GROWTH_REASON)):
+        if not active:
+            continue
+        for name in _matching(group, settings.get(field)):
+            row = group[name]
+            previous = row['value']
+            _set(row, None, set(row.get('reasons') or []) | {reason},
+                 {'method': 'vehicle_twelve_month_flow_na', 'rule': settings['version'], 'reason': reason,
+                  'vehicle_observation': end if field == 'flows' else quarter_end(end, -4), 'superseded': _superseded(row)})
+            nulled[name] = reason
+            if previous is not None:
+                changed.add((*key, name))
+            changes.append({'company_id': company, 'reference_date': end, 'variable': name, 'previous_value': previous,
+                            'value': None, 'contract_version': settings['version']})
     found = detect(settings, group)
     if found is None:
-        return None, []
-    company, end = key
+        return ({'branch': 'flows', 'nulled': nulled, 'averages': set()} if nulled else None), changes
     current, prior = found
     evidence = {'rule': settings['version'], 'detector': settings['detector'], 'ratio': str(settings['ratio']),
                 'current': str(current), 'prior': str(prior)}
     succession = _succession(settings, company, end)
-    state = {'branch': 'na', 'reason': NA_REASON, 'evidence': evidence, 'averages': {s['average'] for s in settings['stocks']}}
+    state = {'branch': 'na', 'reason': NA_REASON, 'evidence': evidence, 'averages': {s['average'] for s in settings['stocks']}, 'nulled': nulled}
     replacements = {}
     if succession is not None:
         state['evidence'] = evidence = {**evidence, 'succession': succession, 'window_start': _window_start(end)}
@@ -175,7 +221,6 @@ def before_recipes(key, group, changed, settings, predecessors, recipe_outputs):
                 state['reason'] = NOT_KNOWN
             else:
                 state.update(branch='predecessor', pred_group=pred_group, pred_end=pred_end)
-    changes = []
 
     def record(name, previous):
         row = group[name]
@@ -255,8 +300,15 @@ def before_recipes(key, group, changed, settings, predecessors, recipe_outputs):
 
 
 def after_recipe(name, row, state):
-    """A mean-stock recipe of a vehicle observation without a usable predecessor recomputes the shell's mean: set it NA again."""
-    if state is None or state['branch'] != 'na' or name not in state['averages']:
+    """A recipe output this rule set NA is set NA again after its recipe: a mean-stock recipe of a vehicle observation without a usable
+    predecessor (it recomputes the shell's mean), and any flow or growth variable of the flow rule."""
+    if state is None:
+        return
+    if name in state.get('nulled', {}):
+        _set(row, None, set(row.get('reasons') or []) | {state['nulled'][name]},
+             {'method': 'vehicle_twelve_month_flow_na', 'reason': state['nulled'][name], 'superseded': _superseded(row)})
+        return
+    if state['branch'] != 'na' or name not in state['averages']:
         return
     _set(row, None, set(row.get('reasons') or []) | {state['reason']},
          {'method': 'vehicle_prior_year_stock_na', 'vehicle': state['evidence'], 'superseded': _superseded(row)})

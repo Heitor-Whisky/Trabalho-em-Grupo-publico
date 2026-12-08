@@ -66,6 +66,7 @@ REASON_CAUSE = {
     # vehicle_stock (08/12/2026): the prior-year stock is the shell's of a reorganization, or the documented predecessor's is not usable
     "prior_year_stock_of_vehicle_company": "vehicle_company_prior_year_stock", "predecessor_stock_not_known_at_cutoff": "vehicle_company_prior_year_stock",
     "predecessor_stock_unavailable": "vehicle_company_prior_year_stock", "vehicle_predecessor_dependent_not_recomputed": "vehicle_company_prior_year_stock",
+    "twelve_month_flow_of_vehicle_company": "vehicle_company_prior_year_stock", "growth_base_of_vehicle_company": "vehicle_company_prior_year_stock",
     "nonpositive_denominator": "ratio_undefined_nonpositive_denominator",
     "invalid_denominator": "ratio_undefined_nonpositive_denominator",
     "cross_row_prior_observation_absent": "source_document_absent",

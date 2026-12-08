@@ -163,3 +163,47 @@ def test_registry_of_the_repository_is_valid_and_written_into_the_contracts():
     v17 = json.loads((ROOT / 'data/audits/v17_20261030/dependency_contract_integracao_v17.json').read_text('utf8'))
     averages = {r['variable'] for r in v17['recipes'] if r['variable'].endswith('_average')}
     assert averages <= {s['average'] for s in loaded['stocks']}
+
+
+FLOWS = {'flows': ['*_ttm', '*_ttm_prior_year_at_current_cutoff', '*_ttm_yoy*', 'ebitda'],
+         'growth': ['*_ttm_prior_year_at_current_cutoff', '*_ttm_yoy*']}
+
+
+def flow_frame(next_year=True):
+    vehicle = dict(successor(), revenue_quarter=100.0, revenue_ttm=150.0, revenue_ttm_prior_year_at_current_cutoff=0.0, revenue_ttm_yoy=None,
+                   ebitda=50.0)
+    later = dict(successor(2200.0, 2000.0), revenue_quarter=120.0, revenue_ttm=480.0, revenue_ttm_prior_year_at_current_cutoff=150.0,
+                 revenue_ttm_yoy=2.2, ebitda=90.0)
+    data = rows('S', END, vehicle)
+    if next_year:
+        data += rows('S', '2019-06-30', later, knowledge='2019-08-01')
+    return pl.DataFrame(data, infer_schema_length=None)
+
+
+def flow_contract(successions=()):
+    c = contract(dict(settings(successions), **FLOWS))
+    c['recipes'].append(dict(variable='ebitda', components=['ebitda_ttm'], operation='alias', formula='alias'))
+    return c
+
+
+def test_twelve_month_flows_of_the_vehicle_and_next_year_growth_are_na_with_cause():
+    frame = flow_frame().with_columns(pl.col('variable'))
+    frame = pl.concat([frame, pl.DataFrame(rows('S', END, dict(ebitda_ttm=50.0)) + rows('S', '2019-06-30', dict(ebitda_ttm=90.0), knowledge='2019-08-01'),
+                                           infer_schema_length=None)], how='diagonal_relaxed')
+    out, _ = apply_contract(frame, flow_contract())
+    now = {r['variable']: r for r in out.filter(pl.col('reference_date') == END).to_dicts()}
+    later = {r['variable']: r for r in out.filter(pl.col('reference_date') == '2019-06-30').to_dicts()}
+    for name in ['revenue_ttm', 'revenue_ttm_prior_year_at_current_cutoff', 'ebitda_ttm', 'ebitda', 'net_income_total_ttm']:
+        assert now[name]['value'] is None and vehicle_stock.FLOW_REASON in now[name]['reasons'], name
+    assert now['revenue_quarter']['value'] == 100.0  # the quarter alone is the company's own
+    for name in ['revenue_ttm_prior_year_at_current_cutoff', 'revenue_ttm_yoy']:
+        assert later[name]['value'] is None and vehicle_stock.GROWTH_REASON in later[name]['reasons'], name
+    assert later['revenue_ttm']['value'] == 480.0 and later['assets_average']['value'] == 2100.0
+    assert _reason_cause(vehicle_stock.FLOW_REASON) == _reason_cause(vehicle_stock.GROWTH_REASON) == 'vehicle_company_prior_year_stock'
+
+
+def test_flows_stay_when_the_window_starts_after_the_documented_effective_date():
+    frame = pl.concat([flow_frame(False), pl.DataFrame(rows('S', END, dict(ebitda_ttm=50.0)), infer_schema_length=None)], how='diagonal_relaxed')
+    keys = vehicle_stock.flow_keys(dict(settings([SUCCESSION]), **FLOWS), frame.to_dicts())
+    assert keys == set()
+    assert vehicle_stock.flow_keys(dict(settings(), **FLOWS), frame.to_dicts()) == {('S', END)}

@@ -1,8 +1,8 @@
 {
  "id": "veiculo_20261208",
  "data": "2026-12-08",
- "descricao": "A1 do estresse de 08/12/2026: na companhia-veículo de uma reorganização (ativo de doze meses antes menor que 1/20 do atual), as médias de estoque da linha e o que se lê delas ficam NA com causa (vehicle_company_prior_year_stock); com sucessão documentada e os doze meses inteiros depois da eficácia, entra o estoque da antecessora (data/live/veiculo.json, marketdata/services/vehicle_stock.py)",
- "decisao": "pesquisador, 08/12/2026, três cartões: NA com causa; todas as médias da linha; antecessora só com doze meses pós-incorporação",
+ "descricao": "A1 do estresse de 08/12/2026: na companhia-veículo de uma reorganização (ativo de doze meses antes menor que 1/20 do atual), as médias de estoque da linha e o que se lê delas ficam NA com causa (vehicle_company_prior_year_stock); com sucessão documentada e os doze meses inteiros depois da eficácia, entra o estoque da antecessora (data/live/veiculo.json, marketdata/services/vehicle_stock.py); e os fluxos de doze meses dessa linha e o crescimento que os toma como base um ano depois ficam NA com causa (quarto cartão de 08/12/2026)",
+ "decisao": "pesquisador, 08/12/2026, três cartões: NA com causa; todas as médias da linha; antecessora só com doze meses pós-incorporação; fluxos e crescimento NA com causa",
  "documentos": [
   "data/live/veiculo.json",
   "docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md"
@@ -27,7 +27,20 @@
   "cfo_assets_ttm",
   "roic",
   "roic_proxy",
-  "roic_research"
+  "roic_research",
+  "*_ttm",
+  "*_ttm_prior_year_at_current_cutoff",
+  "*_ttm_yoy*",
+  "capex",
+  "ebitda",
+  "ebitda_margin",
+  "ebitda_margin_estimated",
+  "fcf",
+  "net_debt_ebitda*",
+  "nopat*",
+  "research_tax_rate",
+  "tax_rate_proxy",
+  "roic*"
  ],
  "colunas": [
   "assets_average",
@@ -69,6 +82,392 @@
   "cfo_assets_ttm_restated",
   "roic_restated",
   "roic_proxy_restated",
-  "roic_research_restated"
- ]
+  "roic_research_restated",
+  "*_ttm",
+  "*_ttm_prior_year_at_current_cutoff",
+  "*_ttm_yoy*",
+  "capex",
+  "ebitda",
+  "ebitda_margin",
+  "ebitda_margin_estimated",
+  "fcf",
+  "net_debt_ebitda*",
+  "nopat*",
+  "research_tax_rate",
+  "tax_rate_proxy",
+  "roic*",
+  "*_ttm_restated",
+  "*_ttm_prior_year_at_current_cutoff_restated",
+  "*_ttm_yoy*_restated",
+  "capex_restated",
+  "ebitda_restated",
+  "ebitda_margin_restated",
+  "ebitda_margin_estimated_restated",
+  "fcf_restated",
+  "net_debt_ebitda*_restated",
+  "nopat*_restated",
+  "research_tax_rate_restated",
+  "tax_rate_proxy_restated",
+  "roic*_restated"
+ ],
+ "derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel": {
+   "fontes": [
+    "ebit_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel": {
+   "fontes": [
+    "net_income_total_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel": {
+   "fontes": [
+    "cfo_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_single_basis": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_single_basis__basis": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_single_basis__fallback_reason": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel_restated": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_single_basis": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_single_basis__basis": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_single_basis__fallback_reason": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel_restated": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_single_basis": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_single_basis__basis": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_single_basis__fallback_reason": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel_restated": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_single_basis": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_single_basis__basis": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_single_basis__fallback_reason": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  }
+ }
 }

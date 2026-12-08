@@ -85,6 +85,17 @@ def _predecessor_index(contract, frame, predecessors):
     return vehicle_stock.predecessor_index(settings, rows)
 
 
+def _vehicle_flow_keys(contract, frame):
+    """The observations of the frame whose twelve-month flows still hold the shell (vehicle_stock.flow_keys)."""
+    from marketdata.services import vehicle_stock
+    settings = contract.get(vehicle_stock.KEY)
+    if not settings or not settings.get('flows') or frame is None or not frame.height:
+        return frozenset()
+    detector = [settings['detector']['current'], settings['detector']['prior']]
+    columns = [c for c in KEYS + ['variable', 'value', 'value_decimal'] if c in frame.columns]
+    return frozenset(vehicle_stock.flow_keys(settings, frame.filter(pl.col('variable').is_in(detector)).select(columns).to_dicts()))
+
+
 def lineage_sha256(text):
     """Reference to a row's calculation lineage: sha256 of its calculation_json text
     (the same digest accepted quarters already store as lineage_sha256)."""
@@ -108,7 +119,7 @@ def _complete_series_row(r, series_settings, digest):
         if r.get('result_available_from') and r.get('knowledge_date') else None)
 
 
-def _recipes_for_key(key, group, changed, contract, complete_series, original_text=None, predecessors=None):
+def _recipes_for_key(key, group, changed, contract, complete_series, original_text=None, predecessors=None, flows=frozenset()):
     """Apply every recipe to one observation's rows; return its change records.
 
     ``original_text`` maps each variable to its calculation_json as this contract pass
@@ -117,7 +128,7 @@ def _recipes_for_key(key, group, changed, contract, complete_series, original_te
     for the contract key ``vehicle_prior_year_stock``, applied before the recipes."""
     from marketdata.services import vehicle_stock
     vehicle, changes = vehicle_stock.before_recipes(key, group, changed, contract.get(vehicle_stock.KEY), predecessors or {},
-                                                    {r['variable'] for r in contract.get('recipes', [])})
+                                                    {r['variable'] for r in contract.get('recipes', [])}, flows)
     reference = contract.get('lineage_mode') == 'reference'
     if reference:
         outputs = [r['variable'] for r in contract.get('recipes', [])]
@@ -240,6 +251,7 @@ def _apply_contract_whole(frame, contract, predecessors=None):
     """
     contract = _load_contract(contract)
     vehicle_index = _predecessor_index(contract, frame, predecessors)
+    vehicle_flows = _vehicle_flow_keys(contract, frame)
     rows = frame.to_dicts()
     del frame
     series_settings, complete_series, digest = _series_settings(contract)
@@ -258,7 +270,7 @@ def _apply_contract_whole(frame, contract, predecessors=None):
     changes = apply_accepted_quarters(index, contract.get('accepted_quarters'))
     changed = {(r['company_id'], r['reference_date'], r['variable']) for r in changes}
     for key, group in index.items():
-        changes += _recipes_for_key(key, group, changed, contract, complete_series, original_text[key], vehicle_index)
+        changes += _recipes_for_key(key, group, changed, contract, complete_series, original_text[key], vehicle_index, vehicle_flows)
     # Cross-row variables read the final (post-recipe, accepted-series) TTMs.
     from marketdata.services.panel_growth import apply_cross_row_ratios
     rows.extend(apply_cross_row_ratios(index, contract.get('cross_row_ratios')))
@@ -404,6 +416,7 @@ def _contract_parts(box, contract, stage, predecessors=None):
     into what is stored. Returns (segments in input order, cross-row extra or None, changes)."""
     frame = box.pop()
     vehicle_index = _predecessor_index(contract, frame, predecessors)
+    vehicle_flows = _vehicle_flow_keys(contract, frame)
     from marketdata.services.accepted_quarters import accept_key, validate_accepted_settings
     from marketdata.services.panel_growth import _validate, cross_row_for_key, prior_key
     flows = validate_accepted_settings(contract.get('accepted_quarters'))
@@ -458,7 +471,7 @@ def _contract_parts(box, contract, stage, predecessors=None):
         accepted[key] = (accept_key(company, end, group, lambda d, v: parts.get((company, d), {}).get(v),
                                     contract['accepted_quarters']) if flows else [])
         changed = {(r['company_id'], r['reference_date'], r['variable']) for r in accepted[key]}
-        recipes[key] = _recipes_for_key(key, group, changed, contract, complete_series, original_text, vehicle_index)
+        recipes[key] = _recipes_for_key(key, group, changed, contract, complete_series, original_text, vehicle_index, vehicle_flows)
         del original_text
         for rule, out in zip(cross_rules, cross):
             prior = prior_key(rule, company, end)
