@@ -536,6 +536,8 @@ def test_o_detector_so_aponta():
 CAMADAS_COPIADAS = ("correcao_v17", "correcao_bloco8", "correcao_auditoria", "unica_A", "correcao_v15_3")
 CURADORIA_MES_NOVO = "curadoria_mes_novo_20261207"
 CURADORIA_PASTA = ROOT / "data/audits/curadoria_mes_novo_20261207"
+TRIAGEM_20A50 = "triagem_faixa_20a50_20261208"
+TRIAGEM_PASTA = ROOT / "data/audits/capitalizacao_faixa_20a50_20261208"
 
 
 def _regras_ate(pasta: Path, camadas) -> Path:
@@ -559,7 +561,7 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
                                                               "correcao_v15_3": 127}
     assert tuple(reg["camada"].unique(maintain_order=True)) == CAMADAS_COPIADAS
     # depois das camadas copiadas, só camadas próprias de revisão nova
-    assert gravado.slice(reg.height)["camada"].unique().to_list() == [CURADORIA_MES_NOVO]
+    assert gravado.slice(reg.height)["camada"].unique(maintain_order=True).to_list() == [CURADORIA_MES_NOVO, TRIAGEM_20A50]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -654,7 +656,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 361
+    assert cur.height == 6 and reg.height == 372
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -1185,12 +1187,33 @@ def test_base_inteira_recusa_linha_base_com_colunas_de_correcao():
         cap.calcular_base_inteira(t, _vazio(), {"regras": [], "pendentes": []}, _regras()[0], _regras()[1], [], [], None, None)
 
 
+def _sem_controle_tesouraria():
+    """Os testes da base inteira sobre a linha-base real que medem outra coisa: o controle da tesouraria em escala pararia nos documentos ainda não
+    conferidos (Wetzel, TAM, Grendene, Nexpe, T4F, 027910). O controle tem testes próprios (test_controle_da_tesouraria_*)."""
+    vazio = pl.DataFrame(schema=cap.TESOURARIA_ESCALA_SCHEMA | {"resolvida_por": pl.String})
+    mp = pytest.MonkeyPatch()
+    mp.setattr(cap, "conferir_tesouraria_escala", lambda *a, **k: vazio)
+    return _desfazer(mp)
+
+
+class _desfazer:
+    def __init__(self, mp):
+        self.mp = mp
+
+    def __enter__(self):
+        return self.mp
+
+    def __exit__(self, *exc):
+        self.mp.undo()
+
+
 @pytest.fixture(scope="module")
 def base_inteira(tmp_path_factory, regras_copiadas):
     """A base inteira sobre a linha-base da v15.3 (a saída do FF3 com as correções anteriores à v17), com o registro nas camadas copiadas e sem C."""
     pasta = tmp_path_factory.mktemp("base_inteira")
-    m = cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras_copiadas, pasta / "saida", meses_cobertura=["2026-09"], sem_teste_c=True,
-                                  comparar=VIGENTE, raiz=ROOT)
+    with _sem_controle_tesouraria():
+        m = cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras_copiadas, pasta / "saida", meses_cobertura=["2026-09"], sem_teste_c=True,
+                                      comparar=VIGENTE, raiz=ROOT)
     return pasta, m
 
 
@@ -1225,8 +1248,9 @@ def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tm
         anos[str(ano)] = {"status": "ok", "arquivo": z.name, "sha256": compute_file_sha256(z)}
     (fre / cap.FRE_REGISTRO).write_text(json.dumps({"fonte": cap.FRE_URL, "baixado_em": "2026-11-05", "anos": anos}), encoding="utf8")
     painel = _painel(tmp_path / "pl", [("BR_CVM_015369", "2016-03-30", "2015-12-31", 1_000_000.0)])
-    m = cap.executar_base_inteira("bi_c", LINHA_BASE_V15_3, regras_copiadas, tmp_path / "s", meses_cobertura=["2026-09"], fre_capital=fre,
-                                  patrimonio=painel, comparar=VIGENTE, raiz=ROOT)
+    with _sem_controle_tesouraria():
+        m = cap.executar_base_inteira("bi_c", LINHA_BASE_V15_3, regras_copiadas, tmp_path / "s", meses_cobertura=["2026-09"], fre_capital=fre,
+                                      patrimonio=painel, comparar=VIGENTE, raiz=ROOT)
     assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 112}
     c = pl.read_csv(tmp_path / "s" / cap.SAIDA_CORRECOES_BASE_INTEIRA, infer_schema_length=0)
     hit = c.filter(pl.col("correcao") == "C:NA:escala_contradiz_capital")
@@ -1236,7 +1260,7 @@ def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tm
 
 def test_base_inteira_grava_a_lista_da_divergencia_e_para_sem_a_pasta_de_saida(tmp_path):
     regras = _regras_ate(tmp_path / "regras", (*CAMADAS_COPIADAS, CURADORIA_MES_NOVO))  # 2026-10 da curadoria: o antes é o da rodada 2.24
-    with pytest.raises(SystemExit, match="3 linhas do registro não batem"):
+    with _sem_controle_tesouraria(), pytest.raises(SystemExit, match="3 linhas do registro não batem"):
         cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras, tmp_path / "s", meses_cobertura=["2026-09"], sem_teste_c=True, raiz=ROOT)
     lista = pl.read_csv(tmp_path / "s.erro_provado_divergente.csv")
     assert lista["ano_mes"].unique().to_list() == ["2026-10"] and lista.height == 3
@@ -1325,3 +1349,56 @@ def test_direitos_economicos_param_se_a_classe_ganha_preco_proprio_e_terminam_no
     assert fix.select("ano_mes", "@depois").rows() == [("2026-08", 35.0 + 10.0)]  # 10 ON valem 10/35 PN; 2026-09 depois do fim
     with pytest.raises(SystemExit, match="estrutura contradita"):
         cap.estruturais_base_inteira(t.with_columns(pl.lit(False).alias("estimada_ON")), {"regras": [e], "pendentes": []}, set())
+
+
+# --- controle da tesouraria em escala trocada (decisão do pesquisador de 08/12/2026, "Registrar e criar controle") ----------------------------------
+
+def test_as_linhas_da_triagem_20a50_sao_as_da_auditoria_e_batem_com_a_capitalizacao():
+    reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
+    tri = reg.filter(pl.col("camada") == TRIAGEM_20A50)
+    fonte = pl.read_csv(TRIAGEM_PASTA / "erro_provado_proposto.csv", infer_schema_length=0)
+    assert tri.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and tri.height == 11
+    cap.validar_erro_provado(tri)
+    # o antes é o me_documental mensal da v15.3 (e de todas as tabelas seguintes): a correção casa na base inteira
+    m = pl.read_parquet(LINHA_BASE_V15_3).filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes", "me_documental")
+    j = tri.with_columns(pl.col("antes", "depois").cast(pl.Float64)).join(m, on=["company_id", "ano_mes"], how="left")
+    assert j.filter((pl.col("me_documental") - pl.col("antes")).abs() > 0.01).height == 0
+    assert (j["depois"] > j["antes"]).all()  # tirar ações que não existem só baixa o valor; a correção sobe
+
+
+def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_conferidos(tmp_path):
+    base = pl.read_parquet(LINHA_BASE_V15_3)
+    sus = cap.tesouraria_escala_suspeita(base)
+    docs = set(sus.select("company_id", "documento").unique().iter_rows())
+    assert ("BR_CVM_006505", "107539") in docs and ("BR_CVM_016101", "145879") in docs and ("BR_CVM_016101", "155755") in docs
+    assert {c for c, _ in docs} == {"BR_CVM_006505", "BR_CVM_011991", "BR_CVM_016101", "BR_CVM_016390", "BR_CVM_019615", "BR_CVM_021180",
+                                     "BR_CVM_022454", "BR_CVM_027910"}
+    reg = cap.ler_erro_provado(REGRAS)
+    _, conferidos = _regras()
+    with pytest.raises(cap.TesourariaEscalaSuspeita) as e:
+        cap.conferir_tesouraria_escala(base, reg, conferidos)
+    falta = e.value.lista
+    # as 11 linhas do registro resolvem Casas Bahia e Gafisa; o resto espera a leitura dos documentos
+    assert not falta["company_id"].is_in(["BR_CVM_006505", "BR_CVM_016101"]).any()
+    assert falta.height == sus.height - 11
+    # documento lido e certo (tesouraria_conferida) resolve; sem motivo é recusado
+    pend = falta.select("company_id", "documento").unique().rows()
+    conf = conferidos | {cap.TESOURARIA_CONFERIDA: [{"company_id": c, "documento": d, "motivo": "teste"} for c, d in pend]}
+    cap.validar_conferidos(conf)
+    r = cap.conferir_tesouraria_escala(base, reg, conf)
+    assert r.height == sus.height and dict(r.group_by("resolvida_por").len().iter_rows()) == {
+        f"erro_provado:{TRIAGEM_20A50}": 11, cap.TESOURARIA_CONFERIDA: sus.height - 11}
+    with pytest.raises(SystemExit, match="sem documento ou motivo"):
+        cap.validar_conferidos(conferidos | {cap.TESOURARIA_CONFERIDA: [{"company_id": "BR_CVM_011991", "documento": "94067"}]})
+    # só os meses depois de desde
+    assert cap.conferir_tesouraria_escala(base, reg, conferidos, "2026-12").height == 0
+
+
+def test_controle_da_tesouraria_grava_a_lista_e_a_base_inteira_para_sem_a_pasta_de_saida(tmp_path):
+    regras = _regras_ate(tmp_path / "regras", (*CAMADAS_COPIADAS, TRIAGEM_20A50))
+    with pytest.raises(SystemExit, match="tesouraria em escala trocada"):
+        cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras, tmp_path / "s", meses_cobertura=["2026-09"], sem_teste_c=True, raiz=ROOT)
+    lista = pl.read_csv(tmp_path / "s.tesouraria_escala_suspeita.csv", infer_schema_length=0)
+    assert list(lista.columns) == list(cap.TESOURARIA_ESCALA_SCHEMA) and lista.height > 0
+    assert not lista["company_id"].is_in(["BR_CVM_006505", "BR_CVM_016101"]).any()
+    assert not (tmp_path / "s").exists() and not (tmp_path / "s.parcial").exists()
