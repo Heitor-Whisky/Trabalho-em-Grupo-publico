@@ -73,3 +73,4 @@ mudaria mais de 20% em 115.
 ## Decisões do pesquisador
 
 - 08/12/2026 12:48 UTC, classe sem negócio no mês: **sempre pela mais líquida.** Classe abaixo de uma liquidez mínima no mês vale pelo preço da classe mais líquida (ou da unit, quando a unit negocia). O limite de liquidez será medido no PC com a COTAHIST antes de codificar.
+- 08/12/2026 12:48 UTC, aumento de capital antes da formação com documento periódico depois: **entra na data do anúncio (IPE).** A quantidade nova vale a partir da entrega à CVM da ata ou do anúncio de encerramento, se a entrega for até a formação. Depende dos IPE baixados do RAD (27 pares).
