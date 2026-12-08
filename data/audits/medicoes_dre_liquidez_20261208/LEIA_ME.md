@@ -194,6 +194,37 @@ L3 e L4 dão quase o mesmo resultado. Ficam três opções de natureza diferente
 - **L2**: negócio em 6 de 12 meses. Faz as duas coisas: 22 classes passam ao preço próprio e 181 ao da mais líquida.
 - **L4**: 60 pregões. É o mais exigente: 529 classes passam ao preço da mais líquida e leva o VM para baixo (razão mediana 0,89).
 
+### Complemento de 08/12/2026: limites mais exigentes (L5 a L8)
+
+O pesquisador achou "6 de 12 meses" (L2) pouco. Como os meses são contados:
+
+- um mês conta 1 se a classe teve pelo menos um negócio nele, com 1 ou com 200 negócios;
+- um mês sem nenhum negócio conta 0;
+- a contagem de L2 inclui o mês da formação, e a classe sem negócio no mês tem no máximo 11.
+
+Os novos limites olham os 11 meses anteriores ao da formação, iguais para toda classe:
+
+- **L5**: negócio em pelo menos 9 dos 11 meses;
+- **L6**: negócio nos 11 meses;
+- **L7**: pelo menos 3 pregões em cada um de pelo menos 9 dos 11 meses;
+- **L8**: pelo menos 120 pregões em 12 meses.
+
+L1 a L4 ficaram idênticos aos da versão anterior.
+
+| Limite | Classes no preço próprio (cias) | Classes no preço da mais líquida (cias) | Formações > 20%: sobe / desce | Se abaixo do limite = NA: formações (cias), só medidas | idem, com as sem série |
+|---|---|---|---|---|---|
+| L1 | 144 (25) | 1 (1) | 45 / 0 | 281 (25) | 548 (38) |
+| L2 | 22 (13) | 181 (34) | 8 / 38 | 557 (39) | 824 (52) |
+| L4 | 0 | 529 (50) | 2 / 92 | 855 (54) | 1.122 (67) |
+| L5 | 2 (2) | 392 (43) | 3 / 67 | 741 (47) | 1.008 (60) |
+| L6 | 0 | 577 (53) | 3 / 100 | 895 (57) | 1.162 (69) |
+| L7 | 0 | 581 (54) | 3 / 102 | 897 (58) | 1.162 (70) |
+| L8 | 0 | 827 (61) | 3 / 126 | 1.127 (65) | 1.388 (77) |
+
+Das 471 classes medidas sem negócio no mês, 315 não negociaram em nenhum dos 11 meses anteriores e só 2 negociaram em 9 ou mais. Com
+limites a partir de L5, quase nenhuma classe sem negócio no mês ganha preço próprio. O limite passa a decidir quase só quando a classe que
+negocia no mês, mas pouco no ano, cai para o preço da mais líquida. L6 e L7 ficam perto de L3 e L4.
+
 ## Limites desta medição
 
 - Parte 1: o efeito é medido célula a célula sobre a trilha. Não roda o motor, nem a formação, nem a estimação.

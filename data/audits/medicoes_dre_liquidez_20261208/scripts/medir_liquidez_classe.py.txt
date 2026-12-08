@@ -87,8 +87,14 @@ agg = j.sort('ultima_data').group_by('company_id', 'reference_date', 'dt', 'clas
     dias_com_negocio=c('dias').sum(), negocios=c('negocios').sum(), volume=c('volume').sum(), meses_com_negocio=c('mes').n_unique(),
     ultimo_preco=c('ultimo_preco').last(), ultima_data=c('ultima_data').last(), codnegs=c('codnegs').unique().sort().str.join(';'),
     dias_no_mes=c('dias').filter(c('mes') == c('am')).sum())
+# meses anteriores ao da formação (os 11 de am-11 a am-1): meses com negócio e meses com pelo menos 3 pregões, somando as séries da classe
+# no mês. Um mês conta 1 se tem negócio, tenha 1 ou 200 negócios.
+cm = j.filter(c('mes') < c('am')).group_by('company_id', 'reference_date', 'dt', 'classe', 'mes').agg(d=c('dias').sum())
+agg = agg.join(cm.group_by('company_id', 'reference_date', 'dt', 'classe').agg(
+    meses_anteriores_com_negocio=pl.len(), meses_anteriores_com_3_pregoes=(c('d') >= 3).sum()),
+    on=['company_id', 'reference_date', 'dt', 'classe'], how='left')
 K = K.join(agg, on=['company_id', 'reference_date', 'dt', 'classe'], how='left').with_columns(
-    [c(x).fill_null(0) for x in ('dias_com_negocio', 'negocios', 'meses_com_negocio', 'dias_no_mes')] + [c('volume').fill_null(0.0)])
+    [c(x).fill_null(0) for x in ('dias_com_negocio', 'negocios', 'meses_com_negocio', 'dias_no_mes', 'meses_anteriores_com_negocio', 'meses_anteriores_com_3_pregoes')] + [c('volume').fill_null(0.0)])
 # classe mais líquida da formação = maior volume em doze meses
 K = K.with_columns(mais_liquida=(c('volume') == c('volume').max().over('company_id', 'reference_date', 'dt')) & (c('volume') > 0))
 K = K.with_columns(mais_liquida=c('mais_liquida') & (c('classe') == c('classe').filter(c('mais_liquida')).first().over('company_id', 'reference_date', 'dt')))
@@ -172,7 +178,12 @@ print(D)
 LIM = {'L1_um_negocio_12m': c('dias_com_negocio') >= 1,
        'L2_negocio_em_6_de_12_meses': c('meses_com_negocio') >= 6,
        'L3_negocio_nos_12_meses': c('meses_com_negocio') >= 12,
-       'L4_60_dias_com_negocio': c('dias_com_negocio') >= 60}
+       'L4_60_dias_com_negocio': c('dias_com_negocio') >= 60,
+       # pedido de 08/12/2026 (6 de 12 pareceu pouco): meses anteriores ao da formação, iguais para toda classe
+       'L5_negocio_em_9_dos_11_meses_anteriores': c('meses_anteriores_com_negocio') >= 9,
+       'L6_negocio_nos_11_meses_anteriores': c('meses_anteriores_com_negocio') >= 11,
+       'L7_3_pregoes_em_9_dos_11_meses_anteriores': c('meses_anteriores_com_3_pregoes') >= 9,
+       'L8_120_dias_com_negocio': c('dias_com_negocio') >= 120}
 res, efe = [], []
 # preço da mais líquida da formação: preco_mais_liquida da capitalização; sem ele, o p_atual da classe de maior volume em doze meses
 K = K.with_columns(preco_ref=c('preco_mais_liquida').fill_null(c('p_atual').filter(c('mais_liquida')).first().over('company_id', 'reference_date', 'dt')))
@@ -237,6 +248,8 @@ for nome, cond in LIM.items():
                 'formacoes_vm_muda_1pct': mud.height,
                 'formacoes_vm_muda_5pct': F.filter((c('razao') - 1).abs() > 0.05).height,
                 'formacoes_vm_muda_20pct': F.filter((c('razao') - 1).abs() > 0.20).height,
+                'formacoes_vm_sobe_20pct': F.filter(c('razao') > 1.20).height,
+                'formacoes_vm_desce_20pct': F.filter(c('razao') < 0.80).height,
                 'formacoes_complete_mercado_muda_5pct': F.filter(c('complete_mercado'), (c('razao') - 1).abs() > 0.05).height,
                 'cias_vm_muda_1pct': mud['company_id'].n_unique(),
                 'razao_q10_quando_muda': mud['razao'].quantile(0.1), 'razao_mediana_quando_muda': mud['razao'].median(),
