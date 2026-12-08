@@ -92,11 +92,12 @@ K = K.join(agg, on=['company_id', 'reference_date', 'dt', 'classe'], how='left')
 # classe mais líquida da formação = maior volume em doze meses
 K = K.with_columns(mais_liquida=(c('volume') == c('volume').max().over('company_id', 'reference_date', 'dt')) & (c('volume') > 0))
 K = K.with_columns(mais_liquida=c('mais_liquida') & (c('classe') == c('classe').filter(c('mais_liquida')).first().over('company_id', 'reference_date', 'dt')))
-# medida: a classe tem série aceita no mapa e, se a capitalização diz que negociou no mês, a série também negociou no mês (senão o mapa
-# não cobre a classe naquela data e a liquidez dela não foi medida; a regra não muda nada nela).
+# medida: a classe tem série aceita no mapa. Sem série, a liquidez não foi medida e a regra não muda nada nela. Quando a capitalização
+# diz que a classe negociou no mês e a série não negociou, o p_* da capitalização é o último preço próprio de um mês anterior (conferido:
+# 184 de 186 iguais ao centavo); a classe é medida e a regra trata como hoje: preço próprio se atinge L, o da mais líquida se não.
 K = K.join(mapa.select('company_id', 'classe').unique().with_columns(tem_serie_b3=pl.lit(True)), on=['company_id', 'classe'], how='left'
            ).with_columns(tem_serie_b3=c('tem_serie_b3').fill_null(False))
-K = K.with_columns(liquidez_medida=c('tem_serie_b3') & ~(~c('sem_negocio_no_mes') & (c('dias_no_mes') == 0)))
+K = K.with_columns(liquidez_medida=c('tem_serie_b3'))
 # sonda por ticker para as classes não medidas: raiz(es) do ticker da formação + dígito da classe (ON 3, PN 4, PNA 5, PNB 6, PNC 7, PND 8)
 DIG = {'ON': '3', 'PN': '4', 'PNA': '5', 'PNB': '6', 'PNC': '7', 'PND': '8'}
 cod = cot.select('data', cod=c('codneg').str.strip_chars()).with_columns(mes=c('data').dt.strftime('%Y-%m'))
@@ -134,7 +135,9 @@ conf = {
     'classes_liquidez_medida': K.filter(c('liquidez_medida')).height,
     'classes_nao_medidas': K.filter(~c('liquidez_medida')).height,
     'nao_medidas_sem_serie_b3': K.filter(~c('tem_serie_b3')).height,
-    'nao_medidas_serie_sem_negocio_no_mes_que_a_cap_diz_negociado': K.filter(c('tem_serie_b3'), ~c('liquidez_medida')).height,
+    'cap_diz_negociado_serie_sem_negocio_no_mes': K.filter(c('tem_serie_b3'), ~c('sem_negocio_no_mes'), c('dias_no_mes') == 0).height,
+    'cap_diz_negociado_serie_sem_negocio_preco_igual_ultimo_proprio': K.filter(c('tem_serie_b3'), ~c('sem_negocio_no_mes'), c('dias_no_mes') == 0,
+                                                                              (c('ultimo_preco') - c('p_atual')).abs() <= 0.011).height,
     'nao_medidas_sem_negocio_no_mes_sonda_ticker_zero': K.filter(~c('liquidez_medida'), c('sem_negocio_no_mes'), c('sonda_ticker_dias') == 0).height,
     'nao_medidas_sem_negocio_no_mes_sonda_ticker_positiva': K.filter(~c('liquidez_medida'), c('sem_negocio_no_mes'), c('sonda_ticker_dias') > 0).height,
     'medidas_sem_negocio_no_mes': K.filter(c('liquidez_medida'), c('sem_negocio_no_mes')).height,
@@ -205,10 +208,16 @@ for nome, cond in LIM.items():
     # alternativa estrita: classe (não a mais líquida) abaixo do limite deixa o VM da formação NA
     na = X.filter(~c('mais_liquida'), c('liquidez_medida'), ~c('atinge')).select('company_id', 'reference_date', 'dt', 'complete_mercado').unique()
     nac = na.group_by('company_id', 'reference_date', 'dt').agg(c('complete_mercado').any())
+    # com as classes sem série e sem negócio no mês que a sonda pelo ticker também acha sem nenhum negócio em doze meses
+    na2 = (X.filter(~c('mais_liquida'), (c('liquidez_medida') & ~c('atinge')) | (~c('liquidez_medida') & c('sem_negocio_no_mes') & (c('sonda_ticker_dias') == 0)))
+           .group_by('company_id', 'reference_date', 'dt').agg(c('complete_mercado').any()))
     res.append({'limite': nome,
                 'alternativa_estrita_formacoes_vm_na': nac.height,
                 'alternativa_estrita_formacoes_complete_mercado_vm_na': nac.filter(c('complete_mercado')).height,
                 'alternativa_estrita_cias_com_alguma_formacao_na': nac['company_id'].n_unique(),
+                'alternativa_estrita_com_sem_serie_sonda_zero_formacoes_vm_na': na2.height,
+                'alternativa_estrita_com_sem_serie_sonda_zero_complete_mercado_vm_na': na2.filter(c('complete_mercado')).height,
+                'alternativa_estrita_com_sem_serie_sonda_zero_cias': na2['company_id'].n_unique(),
                 'alternativa_estrita_cias_sem_nenhuma_formacao': K.select('company_id').unique().join(
                     K.select('company_id', 'reference_date', 'dt').unique().join(nac, on=['company_id', 'reference_date', 'dt'], how='anti').select('company_id').unique(),
                     on='company_id', how='anti').height,

@@ -39,7 +39,11 @@ quando passa de 4.000 e de 0,5% (a tolerância da identidade do lucro).
 3. **Validade.** "Estrita": só os candidatos limpos. "Publicado": também o valor que a célula publica hoje, na rota de onde veio. A
    diferença é pequena (110 contra 109 linhas NA no painel).
 
-### Números (painel da trilha: 19.537 linhas, 19.424 com valor; base viva rodada4: 11.663 linhas)
+### Números
+
+- Painel da trilha: 19.537 linhas, 19.424 com valor.
+- Base viva rodada4: 11.663 linhas. São pares companhia × data de referência distintos: a base tem duas formações para algumas datas, mas
+  a DRE é a mesma nas duas.
 
 Linhas com rotas misturadas hoje: dre 1.380 no painel e 737 na base; alternativa 1.276 e 685.
 
@@ -65,8 +69,11 @@ Causas do NA na base (RQAS, estrita, vazia restringe):
 | EBIT sem candidato | 6 | 2 |
 | rotas sem interseção | 4 | 3 |
 
-Das 50 linhas da receita, só 15 tinham receita com valor na base. Nas outras, a regra apaga EBIT, LAIR, IR e lucro por causa de uma receita
-que já era NA. É por isso que a escolha 2 pesa tanto.
+Das 56 linhas cuja causa inclui a receita, só 5 tinham receita com valor na base. Nas outras 51, a regra apaga EBIT, LAIR, IR e lucro por
+causa de uma receita que já era NA. É por isso que a escolha 2 pesa tanto.
+
+Das 210 mudanças materiais com RQAS, 205 vêm da troca de rota (97 de 100 na base). As outras 5 ficam na mesma rota Q, mas o candidato limpo
+difere do valor publicado: 024392 em 2025-03, 2025-06, 2026-03 e 2026-06, e 022179 em 2014-09.
 
 **Lucro dos controladores.** Exigir a rota do lucro total já hoje, com as rotas atuais, deixa 520 células NA no painel (186 cias) e 333 na
 base (137). O mecanismo: o lucro dos controladores tem candidato em A ou S, e o lucro total está em Q. Depois da rota única:
@@ -82,9 +89,11 @@ base (137). O mecanismo: o lucro dos controladores tem candidato em A ou S, e o 
 - 009512 (2019-09): EBIT, LAIR e lucro somem porque a receita, já vazia hoje, não tem candidato (vazia restringe).
 - 014826 (2021-09): a receita some porque o EBIT não tem candidato válido (vazia restringe).
 - 002437 (2018-09): rotas sem interseção.
-- 024392 (2024 a 2026): a receita só tem candidato em Q, e as outras contas estão em S.
-  - Com vazia livre, a receita de 2025 e 2026 cai de cerca de 31 para 18 bilhões, porque o candidato Q limpo não é o valor publicado.
-  - Este caso merece conferência no documento antes de qualquer decisão.
+- 024392 (2024 a 2026):
+  - em 2024, a receita fica NA;
+  - em 2025 e 2026, a receita cai de cerca de 31 para 18 bilhões nas duas variantes da conta vazia, porque o candidato Q limpo não é o valor
+    publicado;
+  - este caso merece conferência no documento antes de qualquer decisão.
 
 NA por conta e por ano: `na_por_conta_{painel,base_viva_rodada4}.csv` e `na_por_ano_*.csv` de cada variante. A célula a célula de RQAS
 estrita está em `celulas_efeito.csv` (vazia restringe e vazia livre), e a linha a linha em `linhas_rotas.csv`.
@@ -117,16 +126,20 @@ centavo, ao `p_*` da capitalização em pelo menos 2 meses, e em pelo menos meta
 - as trocas de nome: ELET3 para AXIA3, TRPL4 para ISAE4;
 - os rótulos diferentes: Petrobras PNA contra PETR4; Celesc PNA/PNB contra CLSC4.
 
-Foram aceitas 703 séries (434 companhias) e rejeitadas 1.832, casamentos de preço por acaso. O resultado está em `mapa_classe_serie_b3.csv`.
+Foram aceitas 703 séries (434 companhias) e rejeitadas 1.832. A rejeição é pela densidade: a série coincide em poucos meses espalhados,
+como os casamentos por acaso vistos na Eletrobras PNA (SOND, CEGR, JOPA). Nem toda rejeitada foi conferida uma a uma. O resultado está em
+`mapa_classe_serie_b3.csv`.
 
 ### Conferências (`conferencias.csv`)
 
 - Formações com duas classes ou mais: 3.094, em 106 companhias, com 6.807 classes.
   - A formação é companhia, data de referência e data do valor de mercado: a base tem duas formações para algumas datas, uma por calendário.
-- O último preço próprio é igual ao da capitalização quando a classe negocia: 5.822 de 5.824.
-- **Classes não medidas: 512.** Delas, 325 não têm série aceita. Em 187, a capitalização diz que a classe negociou no mês, mas a série não
-  negociou. A regra não mexe nelas, que ficam como hoje.
-  - Sonda pelo ticker (raiz mais o dígito da classe) nas não medidas sem negócio no mês: 294 sem nenhum negócio na janela, 4 com algum.
+- O último preço próprio é igual ao da capitalização quando a classe negocia no mês: 5.822 de 5.824.
+- **Preço velho marcado como negociado.** Em 187 classes, a capitalização diz que a classe negociou no mês, mas a série não negociou. Em 184
+  delas, o `p_*` é, ao centavo, o último preço próprio de um mês anterior (mediana de 48 dias antes da formação). A capitalização carrega um
+  preço velho próprio, e a classe é medida como as outras: com a regra, mantém o preço próprio se atinge L e passa ao da mais líquida se não.
+- **Classes não medidas: 325**, sem série B3 aceita, em 312 das 3.094 formações. A regra não mexe nelas, que ficam como hoje. A sonda pelo
+  ticker (raiz mais o dígito da classe) nas que estão sem negócio no mês acha 294 sem nenhum negócio na janela e 4 com algum.
 - Σ q × preço de hoje confere com `me_documental` em 3.077 formações e difere em 17 (`conferencia_soma_q_x_p_diferente_me_documental.csv`):
   - 005380, de 2018-09 a 2019-12: exatamente 11 vezes, porque a quantidade por classe e a de `me_documental` diferem por um fator 11. É
     achado da camada de capitalização, a conferir.
@@ -135,20 +148,20 @@ Foram aceitas 703 séries (434 companhias) e rejeitadas 1.832, casamentos de pre
 
 ### Distribuição (`distribuicao_liquidez.csv`, só classes medidas)
 
-- As 471 classes medidas sem negócio no mês:
+- As 471 classes medidas sem negócio no mês (marcadas `estimada_*`):
   - 315 sem nenhum pregão em doze meses;
   - q75 de 2 pregões e q90 de 6;
   - volume q90 de R$ 74 mil.
-- As outras 2.809 classes, que não são a mais líquida: mediana de 237 pregões, q10 de 42.
+- As outras 2.989 classes, que não são a mais líquida: mediana de 231 pregões, q10 de 21.
 
 ### Limites (`limites.csv`; efeito por formação em `efeito_vm_por_formacao.csv`)
 
 | Limite | Sem negócio no mês que passam ao preço próprio (cias) | Com negócio que passam ao preço da mais líquida (cias) | Formações com VM muda > 1% / > 5% / > 20% | Cias com VM > 1% | Razão mediana quando muda | complete_mercado com VM > 5% |
 |---|---|---|---|---|---|---|
-| L1 | 144 (25) | 0 | 78 / 67 / 44 | 19 | 1,26 | 56 |
-| L2 | 22 (13) | 101 (31) | 62 / 48 / 24 | 22 | 0,93 | 37 |
-| L3 | 0 | 414 (51) | 186 / 142 / 66 | 40 | 0,89 | 110 |
-| L4 | 0 | 361 (46) | 172 / 128 / 58 | 36 | 0,90 | 102 |
+| L1 | 144 (25) | 1 (1) | 79 / 68 / 45 | 20 | 1,26 | 56 |
+| L2 | 22 (13) | 181 (34) | 108 / 86 / 46 | 26 | 0,87 | 69 |
+| L3 | 0 | 594 (55) | 294 / 226 / 105 | 43 | 0,88 | 178 |
+| L4 | 0 | 529 (50) | 268 / 203 / 94 | 39 | 0,89 | 163 |
 
 Com a regra medida, nenhuma linha fica NA: a classe abaixo do limite cai no preço da mais líquida. Nove classes em L1 têm o último negócio
 antes de uma mudança de quantidade (grupamento ou desdobramento: q no mês do negócio difere em mais de 1% do q da formação). Elas ficam como
@@ -156,19 +169,21 @@ hoje e estão marcadas em `classes_formacoes.csv` (`q_mudou_desde_ultimo`).
 
 Os efeitos grandes de L1 são preços reais da B3, não erro de leitura:
 
-- 006629 (2021): a ON negociou a R$ 120 em 4 pregões, e a PN valia R$ 9,20.
-- 008427: a ON negociou uma vez a R$ 1,86, e a PNA valia R$ 0,41.
+- 006629, formações de 2021-09 e 2021-12: a ON negociou pela última vez a R$ 96, em 14/09/2021, e a PN estava a R$ 7,95 e R$ 7,11.
+- 008427, formações de 2015: a ON negociou uma vez, a R$ 1,86, em 31/10/2014, e a PNA estava a R$ 0,41 e R$ 0,38.
 
 O preço de uma classe com um ou dois negócios no ano pode ficar muito longe do da classe líquida. É exatamente o que o limite decide.
 
-**Alternativa estrita**, para comparar: classe medida abaixo de L deixa o valor de mercado da formação NA.
+**Alternativa estrita**, para comparar: classe abaixo de L deixa o valor de mercado da formação NA. A primeira contagem usa só as classes
+medidas. A segunda soma as classes sem série que estão sem negócio no mês e que a sonda pelo ticker acha sem negócio em doze meses. A
+verdade fica entre as duas.
 
-| Limite | Formações NA | complete_mercado NA | Cias com alguma formação NA | Cias que perdem todas |
-|---|---|---|---|---|
-| L1 | 280 | 198 | 25 | 2 |
-| L2 | 486 | 383 | 38 | 4 |
-| L3 | 763 | 602 | 57 | 7 |
-| L4 | 718 | 576 | 52 | 5 |
+| Limite | Formações NA (medidas) | complete_mercado NA | Cias com alguma NA | Cias que perdem todas | Formações NA (com sem série) | complete_mercado NA | Cias |
+|---|---|---|---|---|---|---|---|
+| L1 | 281 | 198 | 25 | 3 | 548 | 309 | 38 |
+| L2 | 557 | 447 | 39 | 7 | 824 | 558 | 52 |
+| L3 | 911 | 730 | 59 | 18 | 1.178 | 841 | 71 |
+| L4 | 855 | 696 | 54 | 14 | 1.122 | 807 | 67 |
 
 ### Proposta de limites para decidir
 
@@ -176,12 +191,12 @@ L3 e L4 dão quase o mesmo resultado. Ficam três opções de natureza diferente
 
 - **L1**: um negócio em doze meses basta. É o mínimo, quase só ativa o preço próprio da classe sem negócio no mês e leva o VM para cima
   (razão mediana 1,26).
-- **L2**: negócio em 6 de 12 meses. Faz as duas coisas: 22 classes passam ao preço próprio e 101 ao da mais líquida.
-- **L4**: 60 pregões. É o mais exigente: 361 classes passam ao preço da mais líquida e leva o VM para baixo (razão mediana 0,90).
+- **L2**: negócio em 6 de 12 meses. Faz as duas coisas: 22 classes passam ao preço próprio e 181 ao da mais líquida.
+- **L4**: 60 pregões. É o mais exigente: 529 classes passam ao preço da mais líquida e leva o VM para baixo (razão mediana 0,89).
 
 ## Limites desta medição
 
 - Parte 1: o efeito é medido célula a célula sobre a trilha. Não roda o motor, nem a formação, nem a estimação.
 - Parte 2: a janela termina no mês do valor de mercado (data de formação), não na data de referência. O último preço próprio não é ajustado
-  por proventos (só a marca de mudança de quantidade). As 512 classes não medidas ficam fora da regra.
+  por proventos (só a marca de mudança de quantidade). As 325 classes sem série B3 ficam fora da regra.
 - O 024392 (Parte 1) e o fator 11 do 005380 (Parte 2) pedem conferência no documento.

@@ -3,7 +3,7 @@ sem_negocio_no_mes_medidas,dias_com_negocio,471,0.0,0.0,0.0,2.0,6.0,315
 sem_negocio_no_mes_medidas,negocios,471,0.0,0.0,0.0,2.0,10.0,315
 sem_negocio_no_mes_medidas,volume,471,0.0,0.0,0.0,7000.0,74366.0,315
 sem_negocio_no_mes_medidas,meses_com_negocio,471,0.0,0.0,0.0,2.0,4.0,315
-outras_nao_mais_liquidas_medidas,dias_com_negocio,2809,42.0,131.0,237.0,248.0,250.0,0
-outras_nao_mais_liquidas_medidas,negocios,2809,136.0,779.0,4850.0,48332.0,353245.0,0
-outras_nao_mais_liquidas_medidas,volume,2809,375836.0,3087153.0,22641581.0,199333398.0,1368143176.0,0
-outras_nao_mais_liquidas_medidas,meses_com_negocio,2809,10.0,12.0,12.0,12.0,12.0,0
+outras_nao_mais_liquidas_medidas,dias_com_negocio,2989,21.0,102.0,231.0,248.0,250.0,1
+outras_nao_mais_liquidas_medidas,negocios,2989,50.0,481.0,3829.0,39317.0,317308.0,1
+outras_nao_mais_liquidas_medidas,volume,2989,172658.0,1963217.0,18172348.0,176610756.0,1236403067.0,1
+outras_nao_mais_liquidas_medidas,meses_com_negocio,2989,8.0,12.0,12.0,12.0,12.0,1
