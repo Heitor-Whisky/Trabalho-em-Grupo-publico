@@ -346,3 +346,29 @@ def test_recompute_feature_knows_log_ratio():
     frame = pd.DataFrame({"pl": [50.0, -5.0, 50.0], "me": [200.0, 200.0, 0.0]})
     out = recompute_feature(frame, {"source": "pl", "denominator": "me", "transform": "log_ratio"})
     assert out[0] == pytest.approx(np.log(0.25)) and out[1:].isna().all()
+
+
+def test_profit_identity_finds_ttm_routes_that_stop_adding_up(tmp_path):
+    from marketdata.validation.research_gate import profit_identity_rows
+    # A closes; B is the Estrela 1T22 case (tax from another route); C differs by rounding; D lacks the discontinued value
+    panel = pl.DataFrame({"company_id": ["A", "B", "C", "D"], "reference_date": ["2022-03-31"] * 4, "document_type": ["ITR"] * 4, "assets": [1.0] * 4,
+                          "net_income_total_ttm": [-9_682_000.0, -9_682_000.0, 1_000_000_000.0, 50_000.0],
+                          "profit_before_tax_ttm": [-4_953_000.0, -4_953_000.0, 1_400_000_000.0, 70_000.0],
+                          "income_tax_ttm": [-4_729_000.0, 22_659_000.0, -399_990_000.0, -20_000.0],
+                          "discontinued_profit_ttm": [0.0, 0.0, 0.0, None]})
+    rows = profit_identity_rows(panel)
+    assert rows.select("company_id", "classe").rows() == [("B", "material"), ("C", "arredondamento")]
+    assert rows.filter(pl.col("company_id") == "B")["diferenca"].item() == -27_388_000.0
+    folder = tmp_path / "painel"
+    folder.mkdir()
+    panel.write_parquet(folder / "painel_fundamentos.parquet")
+    result = run(panel=folder, output=tmp_path / "qualidade")
+    check = {c["checagem"]: c for c in result["checagens"]["painel"]}
+    assert check["identidade_lucro_ttm"]["situacao"] == ALERT and check["identidade_lucro_ttm"]["linhas_material"] == 1
+    assert check["identidade_lucro_trimestre"]["situacao"] == ALERT and check["identidade_lucro_trimestre"]["executada"] is False
+    assert (tmp_path / "qualidade" / "painel_identidade_lucro_ttm.parquet").exists()
+    closed = panel.filter(pl.col("company_id") == "A").with_columns(**{f"{t}_quarter": pl.col(f"{t}_ttm") for t in
+                                                                      ["net_income_total", "profit_before_tax", "income_tax", "discontinued_profit"]})
+    closed.write_parquet(folder / "painel_fundamentos.parquet")
+    check = {c["checagem"]: c["situacao"] for c in run(panel=folder)["checagens"]["painel"]}
+    assert check["identidade_lucro_ttm"] == OK and check["identidade_lucro_trimestre"] == OK
