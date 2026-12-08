@@ -64,7 +64,25 @@ def _load_contract(contract):
         raise ValueError('Unsupported lineage_mode: ' + str(contract.get('lineage_mode')))
     if contract.get('superseded_lineage') not in (None, 'reference', 'embedded'):
         raise ValueError('Unsupported superseded_lineage: ' + str(contract.get('superseded_lineage')))
+    from marketdata.services import vehicle_stock
+    vehicle_stock.validate(contract.get(vehicle_stock.KEY), check_evidence=False)  # the evidence sha256 is checked when the contract is written (live.update)
     return contract
+
+
+def _predecessor_index(contract, frame, predecessors):
+    """The documented predecessors' stock rows (contract key vehicle_prior_year_stock), from the frame itself and from
+    ``predecessors`` (a frame of other companies' rows), taken before any recipe."""
+    from marketdata.services import vehicle_stock
+    settings = contract.get(vehicle_stock.KEY)
+    if not settings or not settings.get('successions'):
+        return {}
+    wanted = vehicle_stock.predecessor_companies(settings, [e['company_id'] for e in settings['successions']])
+    variables = vehicle_stock.needed_variables(settings)
+    rows = []
+    for f in [frame, predecessors]:
+        if f is not None and f.height:
+            rows += f.filter(pl.col('company_id').is_in(wanted) & pl.col('variable').is_in(variables)).to_dicts()
+    return vehicle_stock.predecessor_index(settings, rows)
 
 
 def lineage_sha256(text):
@@ -90,12 +108,16 @@ def _complete_series_row(r, series_settings, digest):
         if r.get('result_available_from') and r.get('knowledge_date') else None)
 
 
-def _recipes_for_key(key, group, changed, contract, complete_series, original_text=None):
+def _recipes_for_key(key, group, changed, contract, complete_series, original_text=None, predecessors=None):
     """Apply every recipe to one observation's rows; return its change records.
 
     ``original_text`` maps each variable to its calculation_json as this contract pass
-    received it (before accepted quarters or any recipe), for reference-mode lineage."""
-    changes = []
+    received it (before accepted quarters or any recipe), for reference-mode lineage.
+    ``predecessors``: the documented predecessors' stock rows (``vehicle_stock.predecessor_index``)
+    for the contract key ``vehicle_prior_year_stock``, applied before the recipes."""
+    from marketdata.services import vehicle_stock
+    vehicle, changes = vehicle_stock.before_recipes(key, group, changed, contract.get(vehicle_stock.KEY), predecessors or {},
+                                                    {r['variable'] for r in contract.get('recipes', [])})
     reference = contract.get('lineage_mode') == 'reference'
     if reference:
         outputs = [r['variable'] for r in contract.get('recipes', [])]
@@ -202,15 +224,22 @@ def _recipes_for_key(key, group, changed, contract, complete_series, original_te
                     result[field] = sorted(set(x for value in selected for x in value))
                 elif selected:
                     result[field] = ' | '.join(dict.fromkeys(str(v) for v in selected))
+        if vehicle is not None:
+            vehicle_stock.after_recipe(name, result, vehicle)
+            if result['value'] is None and changes[-1]['value'] is not None:
+                changes[-1]['value'] = None
+                if previous['value'] is not None:
+                    changed.add((*key, name))
     return changes
 
 
-def _apply_contract_whole(frame, contract):
+def _apply_contract_whole(frame, contract, predecessors=None):
     """Reference implementation: the whole frame as Python rows at once.
 
     Kept to verify ``apply_contract`` (same output, far higher peak memory).
     """
     contract = _load_contract(contract)
+    vehicle_index = _predecessor_index(contract, frame, predecessors)
     rows = frame.to_dicts()
     del frame
     series_settings, complete_series, digest = _series_settings(contract)
@@ -229,7 +258,7 @@ def _apply_contract_whole(frame, contract):
     changes = apply_accepted_quarters(index, contract.get('accepted_quarters'))
     changed = {(r['company_id'], r['reference_date'], r['variable']) for r in changes}
     for key, group in index.items():
-        changes += _recipes_for_key(key, group, changed, contract, complete_series, original_text[key])
+        changes += _recipes_for_key(key, group, changed, contract, complete_series, original_text[key], vehicle_index)
     # Cross-row variables read the final (post-recipe, accepted-series) TTMs.
     from marketdata.services.panel_growth import apply_cross_row_ratios
     rows.extend(apply_cross_row_ratios(index, contract.get('cross_row_ratios')))
@@ -246,7 +275,7 @@ def _ipc(frame):
     return buffer.getvalue()
 
 
-def apply_contract(frame, contract):
+def apply_contract(frame, contract, predecessors=None):
     """Apply the contract one observation (company, reference_date) at a time.
 
     Same result as ``_apply_contract_whole`` (rows, row and column order, dtypes,
@@ -265,10 +294,10 @@ def apply_contract(frame, contract):
     from marketdata.services.panel_growth import _validate
     cross_rules = _validate(contract.get('cross_row_ratios'))
     if frame.height == 0 or any(rule.get('lag_quarters', 4) <= 0 for rule in cross_rules):
-        return _apply_contract_whole(frame, contract)  # nothing to split, or a lead needs a later observation first
+        return _apply_contract_whole(frame, contract, predecessors)  # nothing to split, or a lead needs a later observation first
     box = [frame]
     del frame
-    segments, extra, changes = _contract_parts(box, contract, lambda f: f)
+    segments, extra, changes = _contract_parts(box, contract, lambda f: f, predecessors)
     frames = segments + ([extra] if extra is not None else [])
     del segments, extra
     output = refresh_result_metadata(frames[0] if len(frames) == 1 else pl.concat(frames, how='diagonal_relaxed'))
@@ -277,7 +306,7 @@ def apply_contract(frame, contract):
     return output, pl.DataFrame(changes, infer_schema_length=None)
 
 
-def apply_contract_to_parquet(frame, contract, path, rows=2048, live_bytes=512 * 2**20, buffer_bytes=256 * 2**20):
+def apply_contract_to_parquet(frame, contract, path, rows=2048, live_bytes=512 * 2**20, buffer_bytes=256 * 2**20, predecessors=None):
     """``apply_contract`` written to ``path`` as it is produced, with bounded memory.
 
     Built segments stay as live frames up to ``live_bytes`` in total and are kept as
@@ -292,7 +321,7 @@ def apply_contract_to_parquet(frame, contract, path, rows=2048, live_bytes=512 *
     from marketdata.services.panel_growth import _validate
     cross_rules = _validate(contract.get('cross_row_ratios'))
     if frame.height == 0 or any(rule.get('lag_quarters', 4) <= 0 for rule in cross_rules):
-        output, changes = _apply_contract_whole(frame, contract)
+        output, changes = _apply_contract_whole(frame, contract, predecessors)
         return _write_frames([output], path, rows, buffer_bytes), changes
     heads, held = [], [0]
 
@@ -305,7 +334,7 @@ def apply_contract_to_parquet(frame, contract, path, rows=2048, live_bytes=512 *
         return _ipc(built)
     box = [frame]
     del frame
-    segments, extra, changes = _contract_parts(box, contract, stage)
+    segments, extra, changes = _contract_parts(box, contract, stage, predecessors)
     stored = segments + ([extra] if extra is not None else [])
     del segments, extra
     schema = (pl.concat(heads, how='diagonal_relaxed') if len(heads) > 1 else heads[0]).schema
@@ -369,11 +398,12 @@ def _write_frames(frames, path, rows=2048, buffer_bytes=256 * 2**20):
     return total
 
 
-def _contract_parts(box, contract, stage):
+def _contract_parts(box, contract, stage, predecessors=None):
     """Core of ``apply_contract``: the per-observation pass. ``box`` holds the input frame
     (popped here so the caller keeps no reference); ``stage`` turns each built segment frame
     into what is stored. Returns (segments in input order, cross-row extra or None, changes)."""
     frame = box.pop()
+    vehicle_index = _predecessor_index(contract, frame, predecessors)
     from marketdata.services.accepted_quarters import accept_key, validate_accepted_settings
     from marketdata.services.panel_growth import _validate, cross_row_for_key, prior_key
     flows = validate_accepted_settings(contract.get('accepted_quarters'))
@@ -428,7 +458,7 @@ def _contract_parts(box, contract, stage):
         accepted[key] = (accept_key(company, end, group, lambda d, v: parts.get((company, d), {}).get(v),
                                     contract['accepted_quarters']) if flows else [])
         changed = {(r['company_id'], r['reference_date'], r['variable']) for r in accepted[key]}
-        recipes[key] = _recipes_for_key(key, group, changed, contract, complete_series, original_text)
+        recipes[key] = _recipes_for_key(key, group, changed, contract, complete_series, original_text, vehicle_index)
         del original_text
         for rule, out in zip(cross_rules, cross):
             prior = prior_key(rule, company, end)

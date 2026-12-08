@@ -11,3 +11,7 @@ A retirada das duas versões com erro provado (5b, `data/live/versoes_fora.json`
 ## Rodada 4 (05/12/2026)
 
 - `quebras_excecoes_20261205.json`: as cinco exceções da trava das quebras lidas nos documentos da 011207 e da 022012 (`data/live/quebras_excecoes.json`, versão `quebras_excecoes_20261205`; prova em `data/audits/receita_ttm_011207_022012_20261205/prova.md`). Variáveis, colunas e derivadas são as de `quebras_receita_20261130.json`; mudam o id, a data e a decisão. A publicação da rodada4 passa só esta regra (`data/audits/rodada4_20261205/LEIA_ME.md`): a 30/11 já está no painel anterior, e duas regras com os mesmos padrões dariam toda célula à primeira.
+
+## Ativo da companhia-veículo (08/12/2026)
+
+- `veiculo_20261208.json`: A1 do estresse de 08/12/2026. Na companhia-veículo de uma reorganização, as médias de estoque da linha e as razões que leem delas ficam NA com causa; com sucessão documentada e os doze meses inteiros depois da eficácia, entra o estoque da antecessora. A regra está em `data/live/veiculo.json`, que o preparo grava nos contratos de integração das duas visões (chave `vehicle_prior_year_stock`). Conferência no painel v17: [casos_painel_v17.csv](../../audits/veiculo_20261208/casos_painel_v17.csv).

@@ -358,6 +358,26 @@ def _paths_ending(value, name: str) -> list:
     return [value] if isinstance(value, str) and value.replace("\\", "/").endswith("/" + name) else []
 
 
+VEHICLE = Path("data/live/veiculo.json")
+
+
+def _vehicle_settings(root: Path) -> Optional[dict]:
+    """The rule of the vehicle company's prior-year stock (data/live/veiculo.json, decision of 08/12/2026; marketdata/services/vehicle_stock.py), checked
+    with the sha256 of every succession's evidence, for the contract key vehicle_prior_year_stock. None when the file does not exist."""
+    from marketdata.services import vehicle_stock
+
+    path = Path(root) / VEHICLE
+    if not path.exists():
+        return None
+    settings = json.loads(path.read_text("utf8"))
+    for entry in settings.get("successions") or []:
+        evidence = Path(root) / entry["evidence"]
+        if not evidence.is_file() or hashlib.sha256(evidence.read_bytes()).hexdigest() != entry["evidence_sha256"]:
+            raise ValueError(f"{VEHICLE}: evidência ausente ou com sha256 diferente: {entry['evidence']}")
+    vehicle_stock.validate(settings, check_evidence=False)
+    return settings
+
+
 def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Optional[Path] = None, documents: Optional[Path] = None,
                     register: bool = True) -> dict:
     """Step 5a: the revenue presentation breaks of the run's own first versions (marketdata/live/breaks.py) in the accepted quarters of both contracts."""
@@ -382,8 +402,12 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             declared = tuple(f["quarter"] for f in contract["accepted_quarters"]["flows"] if f["quarter"] in breaks.QUARTERS)
             contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version + ("" if view == "pit" else "-" + view), declared,
                                                                                      breaks.for_view(exceptions, view))
+            vehicle = _vehicle_settings(run.root)
+            if vehicle is not None:
+                contract["vehicle_prior_year_stock"] = vehicle
             target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
             receipt["contratos"][target.name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
+                                                 "veiculo": (contract.get("vehicle_prior_year_stock") or {}).get("version"),
                                                  "sha256": compute_file_sha256(target)}
         if register:
             table[str(run.base / name)] = str(inputs / name)

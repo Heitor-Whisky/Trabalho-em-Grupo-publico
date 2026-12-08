@@ -1,0 +1,107 @@
+{
+ "version": "veiculo_20261208",
+ "data": "2026-12-08",
+ "decisao": "pesquisador, 08/12/2026 (três cartões): ativo de doze meses antes menor que 1/20 do atual, sem sucessão documentada utilizável, deixa NA com causa todas as médias de estoque da linha (ativo, PL, capital investido) e o que se lê delas; com sucessão documentada, usa-se o estoque da antecessora só quando a janela de doze meses começa na eficácia da incorporação ou depois",
+ "documentos": [
+  "docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md",
+  "marketdata/services/vehicle_stock.py"
+ ],
+ "ratio": 20,
+ "detector": {
+  "current": "assets",
+  "prior": "assets_prior_year_at_current_cutoff"
+ },
+ "stocks": [
+  {
+   "average": "assets_average",
+   "current": "assets",
+   "prior": "assets_prior_year_at_current_cutoff"
+  },
+  {
+   "average": "equity_total_average",
+   "current": "equity_total",
+   "prior": "equity_total_prior_year_at_current_cutoff"
+  },
+  {
+   "average": "equity_noncontrolling_average",
+   "current": "equity_noncontrolling",
+   "prior": "equity_noncontrolling_prior_year_at_current_cutoff"
+  },
+  {
+   "average": "equity_noncontrolling_gate_average",
+   "current": "equity_noncontrolling_gate"
+  },
+  {
+   "average": "equity_controlling_average",
+   "current": "equity_controlling"
+  },
+  {
+   "average": "invested_capital_average",
+   "current": "invested_capital",
+   "prior": "invested_capital_prior_year"
+  },
+  {
+   "average": "invested_capital_research_average",
+   "current": "invested_capital_research"
+  }
+ ],
+ "dependents": [
+  "roa_ttm",
+  "roe_total_ttm",
+  "asset_turnover_ttm",
+  "cfo_assets_ttm",
+  "roic",
+  "roic_proxy",
+  "roic_research"
+ ],
+ "successions": [
+  {
+   "company_id": "BR_CVM_017450",
+   "predecessor_company_id": "BR_CVM_023450",
+   "effective_date": "2016-12-31",
+   "evidence": "data/audits/formacao_v16_20261028/sucessao_rumo3_rail3.json",
+   "evidence_sha256": "951cc708a182a17c11a8bab432a4edc514db5d9a42fa934988ad56f716e3b796",
+   "par": "RAIL3 <- RUMO3"
+  },
+  {
+   "company_id": "BR_CVM_024252",
+   "predecessor_company_id": "BR_CVM_023140",
+   "effective_date": "2017-07-01",
+   "evidence": "data/audits/v17_20261030/curadoria/sucessoes/sucessao_smls3_smle3.json",
+   "evidence_sha256": "364197f0a5240e42a80d23d9eee302526536662d9cb11cb353140f11798980a0",
+   "par": "SMLS3 <- SMLE3"
+  },
+  {
+   "company_id": "BR_CVM_024929",
+   "predecessor_company_id": "BR_CVM_017639",
+   "effective_date": "2020-09-28",
+   "evidence": "data/audits/v17_20261030/curadoria/sucessoes/sucessao_tims3_timp3.json",
+   "evidence_sha256": "48111bf31c0627153d12c59dd1ca26cbfa842aee3b04c7727f270626067d9b3d",
+   "par": "TIMS3 <- TIMP3"
+  },
+  {
+   "company_id": "BR_CVM_025640",
+   "predecessor_company_id": "BR_CVM_018970",
+   "effective_date": "2021-03-26",
+   "evidence": "data/audits/v17_20261030/curadoria/sucessoes/sucessao_aesb3_tiet.json",
+   "evidence_sha256": "236348480838ade67a94c2982eac731bc5d6bb9b4989cc0f23afcac78361ea56",
+   "par": "AESB3 <- TIET3"
+  },
+  {
+   "company_id": "BR_CVM_026441",
+   "predecessor_company_id": "BR_CVM_023426",
+   "effective_date": "2021-12-23",
+   "evidence": "data/audits/v17_20261030/curadoria/sucessoes/sucessao_srna3_omge3.json",
+   "evidence_sha256": "d39c4f53c63e7a1107498a7aada856adc748970a7af62d638b2943e3147d93fb",
+   "par": "SRNA3 <- OMGE3"
+  },
+  {
+   "company_id": "BR_CVM_026620",
+   "predecessor_company_id": "BR_CVM_002577",
+   "effective_date": "2022-03-25",
+   "evidence": "data/audits/v17_20261030/curadoria/sucessoes/sucessao_aure3_cesp.json",
+   "evidence_sha256": "1fc8a35c7ca88c547c6a4a52a75ffc1fb64546a81e8f8e9278c62ce1e39b318d",
+   "par": "AURE3 <- CESP3"
+  }
+ ]
+}
