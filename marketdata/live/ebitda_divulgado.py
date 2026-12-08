@@ -8,7 +8,8 @@ Quando as duas discordam além de qualquer leitura aceita, o motor deixa a célu
 pesquisador de 28/11/2026, o EBITDA que a própria companhia divulgou, sem ajuste, é o juiz: vale a fonte cujo EBIT + D&A cabe na tolerância
 relativa em torno dele. O divulgado nunca vira o EBITDA calculado; ele só escolhe entre dois valores documentados. O juiz mora no motor
 (ResearchIndicators._disclosed_ebitda_judge), ligado pela chave disclosed_ebitda_judge do dicionário, e lê um catálogo próprio de valores
-divulgados (DisclosedValues, schema 1) pela configuração disclosed_ebitda_judge; o catálogo nunca vira coluna do painel (decisão D9).
+divulgados (DisclosedValues, schema 1) pela configuração disclosed_ebitda_judge. O mesmo catálogo alimenta, pela chave disclosed_ebitda_last_resort
+do dicionário, a coluna ebitda_disclosed_* e a coluna com o divulgado como último recurso, ebitda_with_disclosed_* (D9 revista em 08/12/2026).
 
 Este módulo monta esse catálogo a partir de uma coleta no contrato de FORMATO_COLETA.md (data/audits/ebitda_divulgado_calibracao_20261129):
 - entra só a linha lida com o EBITDA sem ajuste (cvm_valor_reais); o ajustado nunca entra;

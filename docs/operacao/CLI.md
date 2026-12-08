@@ -234,7 +234,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--dicionario` | não |  | em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira |
 | `--quebras-receita` | não |  | em preparar, põe nos contratos a trava das quebras de apresentação da receita (5a): o TTM somado que cruza uma quebra usa a rota do acumulado, marcada, ou fica vazio |
 | `--versoes-fora` | não |  | em preparar, tira das entradas as versões de data/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação) |
-| `--juiz-ebitda` | não |  | em preparar, o catálogo do EBITDA divulgado (atualizar ebitda-divulgado) que o juiz entre a D&A da DVA e a da DFC lê; pede --dicionario com disclosed_ebitda_judge ligado, e a rodada é inteira |
+| `--juiz-ebitda` | não |  | em preparar, o catálogo do EBITDA divulgado (atualizar ebitda-divulgado) que o juiz entre a D&A da DVA e a da DFC e a coluna de último recurso leem; pede --dicionario com disclosed_ebitda_judge ou disclosed_ebitda_last_resort ligado, e a rodada é inteira |
 | `--safra` | não |  | em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir |
 | `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
 | `--destacado` | não |  | em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão |

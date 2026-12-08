@@ -63,6 +63,12 @@ class ResearchConventions(AdvancedResearch):
                     r['lease_policy']='identified_financial_parents_lease_scope_unresolved'
                 if r['value'] is not None:
                     r['status']='estimated_DDA_scope' if r['evidence_class']=='estimated_DDA_scope' else 'estimated_variant_uses_validated_DDA'
+            if r['variable'].startswith('ebitda_with_disclosed_'):
+                # D9 revisited (08/12/2026): calculated EBITDA, else the disclosed one, else (by order) the estimate; source per cell
+                source=json.loads(r['calculation_json'] or '{}').get('ebitda_last_resort',{}).get('source')
+                r['definition_kind']='last_resort_combination'
+                r['definition_limitation']=('First available of calculated, disclosed and estimated EBITDA (ebitda_last_resort.order); '
+                    'source of this cell: '+str(source)+'. Does not replace calculated EBITDA.')
             # A scenario's default lease convention does not describe every
             # explicitly named variant. Preserve the actual field definition.
             if r['variable'].endswith('_without_leases'):
