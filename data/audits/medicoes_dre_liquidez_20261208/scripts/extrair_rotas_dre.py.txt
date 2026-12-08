@@ -1,0 +1,38 @@
+"""Extrai, de cada célula TTM da DRE na trilha da rodada4, a rota atual e os candidatos válidos de cada rota (R, A, Q, S).
+
+Usa as funções `current_route` e `candidates` de marketdata/services/profit_identity.py (publico/master), as mesmas que a regra da
+identidade do lucro usa: um candidato vale quando o motor tem valor sem motivo (R, A, Q) ou quando a soma dos trimestres aceitos não
+tem bloqueio (S). Lê o parquet em lotes e guarda só o resumo de cada célula; o calculation_json não fica na memória.
+
+Uso: python extrair_rotas_dre.py <raiz_do_worktree> <analytical_long.parquet> <saida.parquet>
+"""
+import sys
+
+import pyarrow.parquet as pq
+import polars as pl
+
+raiz, entrada, saida = sys.argv[1:4]
+sys.path.insert(0, raiz)
+from marketdata.services import profit_identity as pi  # noqa: E402
+
+V = ['revenue_ttm', 'ebit_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'net_income_total_ttm', 'discontinued_profit_ttm',
+     'net_income_owners_ttm']
+COLS = ['company_id', 'reference_date', 'knowledge_date', 'variable', 'value', 'value_decimal', 'formula', 'canonical_components',
+        'calculation_json', 'status', 'reasons']
+f = pq.ParquetFile(entrada)
+out = []
+for lote in f.iter_batches(columns=COLS, batch_size=20000):
+    t = pl.from_arrow(lote).filter(pl.col('variable').is_in(V))
+    for r in t.iter_rows(named=True):
+        end = r['reference_date'][:10]
+        try:
+            rota = pi.current_route(r, end)
+            cand = pi.candidates(r, end)
+        except Exception as e:  # registra e segue: a célula fica sem candidatos, com o erro
+            rota, cand = None, {}
+            r['reasons'] = (r.get('reasons') or []) + ['erro_extracao:' + type(e).__name__]
+        out.append({'company_id': r['company_id'], 'reference_date': end, 'knowledge_date': r['knowledge_date'], 'variable': r['variable'],
+                    'value': r['value'], 'formula': r['formula'], 'status': r['status'], 'reasons': '|'.join(r.get('reasons') or []),
+                    'rota_atual': rota, **{f'cand_{k}': (float(cand[k][0]) if k in cand else None) for k in ('R', 'A', 'Q', 'S')}})
+pl.DataFrame(out).write_parquet(saida)
+print('células', len(out))

@@ -1,0 +1,14 @@
+conjunto,conta,celulas,cias
+alternativa,descontinuadas,105,62
+alternativa,ebit,90,54
+alternativa,lucro,100,61
+alternativa,receita,29,13
+controladores_depois_alternativa,lucro_controladores,589,214
+controladores_depois_dre,lucro_controladores,589,214
+controladores_hoje,lucro_controladores,520,186
+dre,descontinuadas,105,62
+dre,ebit,90,54
+dre,ir,103,62
+dre,lair,100,60
+dre,lucro,100,61
+dre,receita,29,13

@@ -1,0 +1,40 @@
+"""Lê os COTAHIST anuais da B3 (dados não confiáveis: só zipfile e fatias de texto; nada é extraído nem executado) e grava um parquet diário
+do mercado à vista (TPMERC 010): data, CODBDI, CODNEG, ESPECI, PREULT, TOTNEG, QUATOT, VOLTOT e CODISI (ISIN).
+
+Layout de registro tipo 01 (posições 1-based do layout da B3): DATA 3-10, CODBDI 11-12, CODNEG 13-24, TPMERC 25-27, NOMRES 28-39,
+ESPECI 40-49, PREULT 109-121 (2 decimais), TOTNEG 148-152, QUATOT 153-170, VOLTOT 171-188 (2 decimais), CODISI 231-242.
+
+Uso: python -I -X utf8 ler_cotahist.py <saida.parquet> <COTAHIST_Axxxx.ZIP>...
+"""
+import io
+import sys
+import zipfile
+
+import polars as pl
+
+saida, zips = sys.argv[1], sys.argv[2:]
+partes = []
+for zp in zips:
+    z = zipfile.ZipFile(zp)
+    nomes = [n for n in z.namelist() if n.upper().startswith('COTAHIST')]
+    if len(nomes) != 1:
+        raise SystemExit(f'{zp}: esperado um arquivo COTAHIST, achei {z.namelist()}')
+    cols = {k: [] for k in ('data', 'codbdi', 'codneg', 'nomres', 'especi', 'preult', 'totneg', 'quatot', 'voltot', 'codisi')}
+    with z.open(nomes[0]) as f:
+        for linha in io.TextIOWrapper(f, encoding='latin1'):
+            if linha[:2] != '01' or linha[24:27] != '010':
+                continue
+            cols['data'].append(linha[2:10])
+            cols['codbdi'].append(linha[10:12])
+            cols['codneg'].append(linha[12:24].strip())
+            cols['nomres'].append(linha[27:39].strip())
+            cols['especi'].append(linha[39:49].strip())
+            cols['preult'].append(int(linha[108:121]) / 100)
+            cols['totneg'].append(int(linha[147:152]))
+            cols['quatot'].append(int(linha[152:170]))
+            cols['voltot'].append(int(linha[170:188]) / 100)
+            cols['codisi'].append(linha[230:242].strip())
+    d = pl.DataFrame(cols).with_columns(pl.col('data').str.strptime(pl.Date, '%Y%m%d'))
+    partes.append(d)
+    print(zp.rsplit('/', 1)[-1], d.height, d['data'].min(), d['data'].max(), flush=True)
+pl.concat(partes).write_parquet(saida)

@@ -1,0 +1,11 @@
+escopo,conjunto,linhas,linhas_com_valor,linhas_rotas_mistas_hoje,linhas_com_rota_comum,linhas_rota_comum_sem_membro_hoje,linhas_na,linhas_na_conta_vazia,linhas_na_sem_intersecao,cias_com_linha_na,celulas_viram_na,celulas_mudam_material,celulas_mudam_arredondamento,celulas_ganham_valor,linhas_com_valor_mudado
+painel,dre,19537,19424,1380,19314,59,110,103,7,64,527,210,75,168,190
+painel,alternativa,19537,19423,1276,19313,100,110,103,7,64,324,188,50,109,181
+painel,controladores_hoje,19537,,,,,,,,186,520,4,3,13,
+painel,controladores_depois_dre,19537,,,,,,,,214,589,13,11,29,
+painel,controladores_depois_alternativa,19537,,,,,,,,214,589,13,10,29,
+base_viva_rodada4,dre,11663,11663,737,11597,19,66,62,4,43,333,100,41,0,93
+base_viva_rodada4,alternativa,11663,11663,685,11597,35,66,62,4,43,201,89,28,0,88
+base_viva_rodada4,controladores_hoje,11663,,,,,,,,137,333,2,2,0,
+base_viva_rodada4,controladores_depois_dre,11663,,,,,,,,161,387,7,6,0,
+base_viva_rodada4,controladores_depois_alternativa,11663,,,,,,,,161,387,7,6,0,

@@ -1,0 +1,239 @@
+"""Liquidez de doze meses das classes nas formações da base viva rodada4 (decisão do pesquisador de 08/12/2026: a classe vale pela mais
+líquida quando a liquidez dos doze meses até a data fica abaixo de um limite, e não a do mês).
+
+Entradas:
+- base viva rodada4 (formações com valor de mercado, ticker, data do valor de mercado);
+- capitalização documental contemporânea da v17 (q_*, p_*, me_*, estimada_* e preco_mais_liquida por companhia e mês), a usada pela base;
+- COTAHIST diário do mercado à vista (ler_cotahist.py).
+
+Para cada formação com duas classes ou mais (ON, PN, PNA... com quantidade > 0; PN genérica fora quando há PNA/PNB...), e cada classe:
+dias com negócio, negócios, volume em R$ e meses com negócio nos doze meses que terminam no fim do mês do valor de mercado, e o último preço
+próprio nessa janela. A classe é achada na COTAHIST pela série B3 (ISIN sem o dígito) casada
+pelo preço de fim de mês (ver o comentário do mapa abaixo).
+
+Regra medida para um limite L, igual para todas as companhias: a classe que atinge L vale pelo próprio último preço da janela, mesmo sem
+negócio no mês; a que não atinge vale pelo preço da mais líquida, mesmo com negócio no mês. O efeito é medido só no que a regra muda, contra
+o preço de hoje (p_* da capitalização; na classe sem negócio no mês, me_*/q, que é o preço da mais líquida). Classe sem série B3 aceita, ou
+cuja série não negociou num mês em que a capitalização diz que negociou, não é medida e fica igual; preço próprio anterior a uma mudança de
+quantidade (grupamento/desdobramento) também fica igual. A formação é companhia + data de referência + data do valor de mercado.
+
+Uso: python medir_liquidez_classe.py <base_principal.parquet> <capitalizacao.parquet> <cotahist.parquet> <saida_dir>
+"""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+base_p, cap_p, cot_p, out = sys.argv[1], sys.argv[2], sys.argv[3], Path(sys.argv[4])
+out.mkdir(parents=True, exist_ok=True)
+c = pl.col
+CL = ['ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND']
+
+b = pl.read_parquet(base_p).filter(c('market_value').is_not_null()).select(
+    'company_id', 'reference_date', 'ticker', 'alt_ticker', 'best_other_class_ticker', 'complete_mercado', 'market_value',
+    dt=c('market_value_date').cast(pl.Date)).with_columns(am=c('dt').dt.strftime('%Y-%m'))
+cap = pl.read_parquet(cap_p).filter(c('finalidade') == 'mensal')
+cols = ['company_id', 'ano_mes', 'me_documental', 'preco_mais_liquida'] + [f'{p}_{k}' for k in CL for p in ('q', 'p', 'me', 'estimada')]
+cap = cap.select([x for x in cols if x in cap.columns])
+
+# classes de cada formação (a formação é companhia + data de referência + data do valor de mercado: a base tem duas formações para
+# algumas datas, uma por calendário de formação)
+linhas = []
+for r in b.join(cap, left_on=['company_id', 'am'], right_on=['company_id', 'ano_mes'], how='inner').iter_rows(named=True):
+    tem_pn_div = any((r.get('q_' + x) or 0) > 0 for x in ('PNA', 'PNB', 'PNC', 'PND'))
+    classes = [k for k in CL if (r.get('q_' + k) or 0) > 0 and not (k == 'PN' and tem_pn_div)]
+    if len(classes) < 2:
+        continue
+    raizes = sorted({t[:4] for t in (r['ticker'], r['alt_ticker'], r['best_other_class_ticker']) if t})
+    for k in classes:
+        linhas.append({'company_id': r['company_id'], 'reference_date': str(r['reference_date'])[:10], 'dt': r['dt'], 'am': r['am'],
+                       'complete_mercado': r['complete_mercado'], 'raizes': '|'.join(raizes), 'classe': k, 'q': r['q_' + k],
+                       'p_atual': r.get('p_' + k), 'me_classe': r.get('me_' + k), 'sem_negocio_no_mes': bool(r.get('estimada_' + k)),
+                       'me_documental': r['me_documental'], 'preco_mais_liquida': r['preco_mais_liquida']})
+K = pl.DataFrame(linhas, infer_schema_length=None)
+
+# COTAHIST das raízes envolvidas, por classe
+# Séries da B3: uma por ISIN de ação (emissor + ACN + espécie, sem o dígito; recibos, direitos e units ficam fora). O ticker e o ISIN mudam
+# com a troca de nome (ELET3 -> AXIA3, TRPL4 -> ISAE4) e o rótulo da classe na capitalização nem sempre é o da B3 (Petrobras PNA x PETR4 PN;
+# Celesc PNA/PNB até 2026 x CLSC4 PN desde 2012). Por isso a série de cada companhia-classe é achada pelo preço: nos meses em que a classe
+# negocia, p_* da capitalização é o último preço do mês na B3. Vale a série que coincide ao centavo em pelo menos 2 meses e em pelo menos
+# metade dos meses em que a classe e a série negociam juntas (densidade): coincidências de preço com outra empresa somam 2 a 5 meses espalhados
+# por anos (Eletrobras PNA x SOND, CEGR, JOPA), e a série verdadeira coincide em quase todos (ELET3 174 meses; AXIA3 11 de 11).
+cot = pl.scan_parquet(cot_p).filter(c('codisi').str.slice(6, 3) == 'ACN').with_columns(serie=c('codisi').str.slice(2, 9)).collect()
+fim = cot.sort('data').group_by('serie', am=c('data').dt.strftime('%Y-%m')).agg(centavos=(c('preult').last() * 100).round(0).cast(pl.Int64))
+neg = pl.concat([cap.filter((c('q_' + k) > 0) & ~c('estimada_' + k).fill_null(False) & c('p_' + k).is_not_null())
+                 .select('company_id', am=c('ano_mes'), classe=pl.lit(k), centavos=(c('p_' + k) * 100).round(0).cast(pl.Int64))
+                 for k in CL if 'estimada_' + k in cap.columns])
+casa = neg.join(fim, on=['am', 'centavos'], how='inner')
+mapa = casa.group_by('company_id', 'classe', 'serie').agg(meses_casados=pl.len(), de=c('am').min(), ate=c('am').max()).filter(c('meses_casados') >= 2)
+juntos = (mapa.select('company_id', 'classe', 'serie').join(neg.select('company_id', 'classe', 'am'), on=['company_id', 'classe'])
+          .join(fim.select('serie', 'am'), on=['serie', 'am'], how='semi').group_by('company_id', 'classe', 'serie').agg(meses_juntos=pl.len()))
+tot = neg.group_by('company_id', 'classe').agg(meses_negociados=pl.len())
+mapa = (mapa.join(juntos, on=['company_id', 'classe', 'serie'], how='left').join(tot, on=['company_id', 'classe'], how='left')
+        .with_columns(densidade=c('meses_casados') / c('meses_juntos'))
+        .with_columns(aceita=c('densidade') >= 0.5).sort('company_id', 'classe', 'de'))
+mapa.write_csv(out / 'mapa_classe_serie_b3.csv')
+mapa = mapa.filter(c('aceita'))
+
+# janela de doze meses: os meses am-11 a am (dt é o último pregão do mês). Agregado por série e mês antes de cruzar, para caber na memória.
+mensal = cot.sort('data').group_by('serie', mes=c('data').dt.strftime('%Y-%m')).agg(
+    dias=c('data').n_unique(), negocios=c('totneg').sum(), volume=c('voltot').sum(), ultimo_preco=c('preult').last(), ultima_data=c('data').last(),
+    codnegs=c('codneg').unique().sort().str.join(','))
+K = K.with_columns(ini=c('dt').dt.month_start().dt.offset_by('-11mo').dt.strftime('%Y-%m'))
+ex = K.select('company_id', 'reference_date', 'dt', 'classe', 'ini', 'am').join(mapa.select('company_id', 'classe', 'serie'), on=['company_id', 'classe'])
+j = ex.join(mensal, on='serie', how='inner').filter(c('mes') >= c('ini'), c('mes') <= c('am'))
+# séries da mesma classe somam (renomeação); dias com negócio por série (duas séries da mesma classe raramente negociam no mesmo dia)
+agg = j.sort('ultima_data').group_by('company_id', 'reference_date', 'dt', 'classe').agg(
+    dias_com_negocio=c('dias').sum(), negocios=c('negocios').sum(), volume=c('volume').sum(), meses_com_negocio=c('mes').n_unique(),
+    ultimo_preco=c('ultimo_preco').last(), ultima_data=c('ultima_data').last(), codnegs=c('codnegs').unique().sort().str.join(';'),
+    dias_no_mes=c('dias').filter(c('mes') == c('am')).sum())
+K = K.join(agg, on=['company_id', 'reference_date', 'dt', 'classe'], how='left').with_columns(
+    [c(x).fill_null(0) for x in ('dias_com_negocio', 'negocios', 'meses_com_negocio', 'dias_no_mes')] + [c('volume').fill_null(0.0)])
+# classe mais líquida da formação = maior volume em doze meses
+K = K.with_columns(mais_liquida=(c('volume') == c('volume').max().over('company_id', 'reference_date', 'dt')) & (c('volume') > 0))
+K = K.with_columns(mais_liquida=c('mais_liquida') & (c('classe') == c('classe').filter(c('mais_liquida')).first().over('company_id', 'reference_date', 'dt')))
+# medida: a classe tem série aceita no mapa e, se a capitalização diz que negociou no mês, a série também negociou no mês (senão o mapa
+# não cobre a classe naquela data e a liquidez dela não foi medida; a regra não muda nada nela).
+K = K.join(mapa.select('company_id', 'classe').unique().with_columns(tem_serie_b3=pl.lit(True)), on=['company_id', 'classe'], how='left'
+           ).with_columns(tem_serie_b3=c('tem_serie_b3').fill_null(False))
+K = K.with_columns(liquidez_medida=c('tem_serie_b3') & ~(~c('sem_negocio_no_mes') & (c('dias_no_mes') == 0)))
+# sonda por ticker para as classes não medidas: raiz(es) do ticker da formação + dígito da classe (ON 3, PN 4, PNA 5, PNB 6, PNC 7, PND 8)
+DIG = {'ON': '3', 'PN': '4', 'PNA': '5', 'PNB': '6', 'PNC': '7', 'PND': '8'}
+cod = cot.select('data', cod=c('codneg').str.strip_chars()).with_columns(mes=c('data').dt.strftime('%Y-%m'))
+cod_m = cod.group_by('cod', 'mes').agg(dias=c('data').n_unique())
+sonda = (K.filter(~c('liquidez_medida')).select('company_id', 'reference_date', 'dt', 'classe', 'ini', 'am', 'raizes')
+         .with_columns(cod=c('raizes').str.split('|')).explode('cod')
+         .with_columns(cod=c('cod') + c('classe').replace_strict(DIG, default=None))
+         .join(cod_m, on='cod', how='inner').filter(c('mes') >= c('ini'), c('mes') <= c('am'))
+         .group_by('company_id', 'reference_date', 'dt', 'classe').agg(sonda_ticker_dias=c('dias').sum(), sonda_ticker_codigos=c('cod').unique().sort().str.join(',')))
+K = K.join(sonda, on=['company_id', 'reference_date', 'dt', 'classe'], how='left').with_columns(sonda_ticker_dias=c('sonda_ticker_dias').fill_null(0))
+# quantidade da classe no mês do último negócio próprio x no mês da formação (preço velho com grupamento/desdobramento no meio)
+qcap = pl.concat([cap.select('company_id', mes_ult=c('ano_mes'), classe=pl.lit(k), q_no_ultimo=c('q_' + k)) for k in CL if 'q_' + k in cap.columns])
+K = (K.with_columns(mes_ult=c('ultima_data').dt.strftime('%Y-%m')).join(qcap, on=['company_id', 'mes_ult', 'classe'], how='left')
+     .with_columns(q_mudou_desde_ultimo=(c('q_no_ultimo').is_not_null() & ((c('q_no_ultimo') / c('q') - 1).abs() > 0.01))).drop('mes_ult'))
+# preço de hoje: p_* da capitalização; a classe sem negócio no mês tem p_* nulo e me_* calculado ao preço da mais líquida,
+# então o preço de hoje dela é me_*/q.
+K = K.with_columns(p_hoje=c('p_atual').fill_null(c('me_classe') / c('q')))
+assert K.select('company_id', 'reference_date', 'dt', 'classe').is_unique().all(), 'K não é única por companhia, data, data do valor de mercado e classe'
+K.write_parquet(out / 'classes_formacoes.parquet')
+K.drop('ini').write_csv(out / 'classes_formacoes.csv')
+
+# conferências
+conf = {
+    'formacoes_com_2_classes_ou_mais': K.select('company_id', 'reference_date', 'dt').unique().height,
+    'cias': K['company_id'].n_unique(),
+    'classes_formacao': K.height,
+    'classes_formacao_sem_serie_b3': K.join(mapa.select('company_id', 'classe').unique(), on=['company_id', 'classe'], how='anti').height,
+    'classes_sem_negocio_no_mes_capitalizacao': K.filter(c('sem_negocio_no_mes')).height,
+    'sem_negocio_cap_mas_com_negocio_na_cotahist': K.filter(c('sem_negocio_no_mes'), c('dias_no_mes') > 0).height,
+    'com_negocio_cap_mas_sem_negocio_na_cotahist': K.filter(~c('sem_negocio_no_mes'), c('dias_no_mes') == 0).height,
+    'classes_nao_achadas_na_cotahist_em_12m': K.filter(c('dias_com_negocio') == 0).height,
+    'preco_proprio_igual_capitalizacao_quando_negocia': K.filter(~c('sem_negocio_no_mes'), c('dias_no_mes') > 0,
+                                                                 (c('ultimo_preco') - c('p_atual')).abs() <= 0.011).height,
+    'negocia_no_mes_total': K.filter(~c('sem_negocio_no_mes'), c('dias_no_mes') > 0).height,
+    'classes_liquidez_medida': K.filter(c('liquidez_medida')).height,
+    'classes_nao_medidas': K.filter(~c('liquidez_medida')).height,
+    'nao_medidas_sem_serie_b3': K.filter(~c('tem_serie_b3')).height,
+    'nao_medidas_serie_sem_negocio_no_mes_que_a_cap_diz_negociado': K.filter(c('tem_serie_b3'), ~c('liquidez_medida')).height,
+    'nao_medidas_sem_negocio_no_mes_sonda_ticker_zero': K.filter(~c('liquidez_medida'), c('sem_negocio_no_mes'), c('sonda_ticker_dias') == 0).height,
+    'nao_medidas_sem_negocio_no_mes_sonda_ticker_positiva': K.filter(~c('liquidez_medida'), c('sem_negocio_no_mes'), c('sonda_ticker_dias') > 0).height,
+    'medidas_sem_negocio_no_mes': K.filter(c('liquidez_medida'), c('sem_negocio_no_mes')).height,
+    'medidas_sem_negocio_no_mes_zero_dias_12m': K.filter(c('liquidez_medida'), c('sem_negocio_no_mes'), c('dias_com_negocio') == 0).height,
+    'medidas_com_negocio_zero_dias_12m': K.filter(c('liquidez_medida'), ~c('sem_negocio_no_mes'), c('dias_com_negocio') == 0).height,
+    'formacoes_soma_q_x_p_hoje_igual_me_documental_1pct': None,
+    'formacoes_soma_q_x_p_hoje_difere_me_documental_1pct': None,
+}
+fq = K.group_by('company_id', 'reference_date', 'dt').agg(s=(c('q') * c('p_hoje')).sum(), me=c('me_documental').first())
+fq = fq.with_columns(ok=((c('s') / c('me') - 1).abs() <= 0.01))
+conf['formacoes_soma_q_x_p_hoje_igual_me_documental_1pct'] = fq.filter(c('ok')).height
+conf['formacoes_soma_q_x_p_hoje_difere_me_documental_1pct'] = fq.filter(~c('ok').fill_null(False)).height
+fq.filter(~c('ok').fill_null(False)).sort('company_id', 'reference_date', 'dt').write_csv(out / 'conferencia_soma_q_x_p_diferente_me_documental.csv')
+pl.DataFrame([conf]).write_csv(out / 'conferencias.csv')
+print(conf)
+
+# distribuição da liquidez das classes sem negócio no mês e das demais classes não mais líquidas
+qs = [0.1, 0.25, 0.5, 0.75, 0.9]
+dist = []
+for nome, f in (('sem_negocio_no_mes_medidas', c('sem_negocio_no_mes') & c('liquidez_medida')),
+                ('outras_nao_mais_liquidas_medidas', ~c('sem_negocio_no_mes') & ~c('mais_liquida') & c('liquidez_medida'))):
+    s = K.filter(f)
+    for m in ('dias_com_negocio', 'negocios', 'volume', 'meses_com_negocio'):
+        dist.append({'grupo': nome, 'medida': m, 'n': s.height, **{f'q{int(q * 100)}': s[m].quantile(q) for q in qs},
+                     'zero': s.filter(c(m) == 0).height})
+D = pl.DataFrame(dist)
+D.write_csv(out / 'distribuicao_liquidez.csv')
+pl.Config.set_tbl_width_chars(200)
+print(D)
+
+# limites
+LIM = {'L1_um_negocio_12m': c('dias_com_negocio') >= 1,
+       'L2_negocio_em_6_de_12_meses': c('meses_com_negocio') >= 6,
+       'L3_negocio_nos_12_meses': c('meses_com_negocio') >= 12,
+       'L4_60_dias_com_negocio': c('dias_com_negocio') >= 60}
+res, efe = [], []
+# preço da mais líquida da formação: preco_mais_liquida da capitalização; sem ele, o p_atual da classe de maior volume em doze meses
+K = K.with_columns(preco_ref=c('preco_mais_liquida').fill_null(c('p_atual').filter(c('mais_liquida')).first().over('company_id', 'reference_date', 'dt')))
+for nome, cond in LIM.items():
+    # Só muda o que a regra muda, contra o preço de hoje (p_hoje):
+    # - mais líquida: igual;
+    # - sem negócio no mês e liquidez >= L: passa ao último preço próprio da janela (sem preço próprio, fica igual);
+    # - com negócio no mês e liquidez < L: passa ao preço da mais líquida (sem ele, fica igual, marcado);
+    # - sem negócio no mês e < L, ou com negócio e >= L: igual (já é o preço da mais líquida/unit, ou o próprio).
+    X = K.with_columns(atinge=cond).with_columns(
+        origem=pl.when(c('mais_liquida')).then(pl.lit('mais_liquida'))
+        .when(~c('liquidez_medida')).then(pl.lit('nao_medida'))
+        .when(c('sem_negocio_no_mes') & c('atinge') & c('ultimo_preco').is_not_null() & c('q_mudou_desde_ultimo')).then(pl.lit('preco_proprio_antes_de_evento_de_quantidade'))
+        .when(c('sem_negocio_no_mes') & c('atinge') & c('ultimo_preco').is_not_null()).then(pl.lit('passa_a_preco_proprio'))
+        .when(~c('sem_negocio_no_mes') & ~c('atinge') & c('preco_ref').is_not_null()).then(pl.lit('passa_a_preco_da_mais_liquida'))
+        .when(~c('sem_negocio_no_mes') & ~c('atinge')).then(pl.lit('ficaria_na_mais_liquida_sem_preco_de_referencia'))
+        .otherwise(pl.lit('igual')))
+    X = X.with_columns(preco_novo=pl.when(c('origem') == 'passa_a_preco_proprio').then(c('ultimo_preco'))
+                       .when(c('origem') == 'passa_a_preco_da_mais_liquida').then(c('preco_ref')).otherwise(c('p_hoje')))
+    F = X.group_by('company_id', 'reference_date', 'dt').agg(complete_mercado=c('complete_mercado').any(),
+        me_novo=(c('q') * c('preco_novo')).sum(), me_atual=(c('q') * c('p_hoje')).sum(),
+        classe_sem_preco_hoje=c('p_hoje').is_null().sum(),
+        passa_a_preco_proprio=(c('origem') == 'passa_a_preco_proprio').sum(),
+        passa_a_preco_da_mais_liquida=(c('origem') == 'passa_a_preco_da_mais_liquida').sum(),
+        sem_preco_de_referencia=(c('origem') == 'ficaria_na_mais_liquida_sem_preco_de_referencia').sum(),
+        classes_nao_medidas=(c('origem') == 'nao_medida').sum(),
+        preco_proprio_antes_de_evento=(c('origem') == 'preco_proprio_antes_de_evento_de_quantidade').sum())
+    F = F.filter(c('classe_sem_preco_hoje') == 0).with_columns(razao=c('me_novo') / c('me_atual'), limite=pl.lit(nome))
+    efe.append(F)
+    s = X.filter(c('sem_negocio_no_mes'), c('liquidez_medida'))
+    o = X.filter(~c('sem_negocio_no_mes') & ~c('mais_liquida') & c('liquidez_medida'))
+    mud = F.filter((c('razao') - 1).abs() > 0.01)
+    # alternativa estrita: classe (não a mais líquida) abaixo do limite deixa o VM da formação NA
+    na = X.filter(~c('mais_liquida'), c('liquidez_medida'), ~c('atinge')).select('company_id', 'reference_date', 'dt', 'complete_mercado').unique()
+    nac = na.group_by('company_id', 'reference_date', 'dt').agg(c('complete_mercado').any())
+    res.append({'limite': nome,
+                'alternativa_estrita_formacoes_vm_na': nac.height,
+                'alternativa_estrita_formacoes_complete_mercado_vm_na': nac.filter(c('complete_mercado')).height,
+                'alternativa_estrita_cias_com_alguma_formacao_na': nac['company_id'].n_unique(),
+                'alternativa_estrita_cias_sem_nenhuma_formacao': K.select('company_id').unique().join(
+                    K.select('company_id', 'reference_date', 'dt').unique().join(nac, on=['company_id', 'reference_date', 'dt'], how='anti').select('company_id').unique(),
+                    on='company_id', how='anti').height,
+                'sem_negocio_no_mes_classes_medidas': s.height,
+                'sem_negocio_atinge_limite': s.filter(c('atinge')).height,
+                'sem_negocio_passa_a_preco_proprio': s.filter(c('origem') == 'passa_a_preco_proprio').height,
+                'sem_negocio_preco_proprio_antes_de_evento_fica_igual': s.filter(c('origem') == 'preco_proprio_antes_de_evento_de_quantidade').height,
+                'classes_nao_medidas_ficam_iguais': X.filter(c('origem') == 'nao_medida').height,
+                'formacoes_com_classe_nao_medida': X.filter(c('origem') == 'nao_medida').select('company_id', 'reference_date', 'dt').unique().height,
+                'sem_negocio_cias_passa_a_preco_proprio': s.filter(c('origem') == 'passa_a_preco_proprio')['company_id'].n_unique(),
+                'com_negocio_nao_mais_liquida_classes_medidas': o.height,
+                'com_negocio_abaixo_do_limite': o.filter(~c('atinge')).height,
+                'com_negocio_passa_a_preco_da_mais_liquida': o.filter(c('origem') == 'passa_a_preco_da_mais_liquida').height,
+                'com_negocio_cias_passa_a_mais_liquida': o.filter(c('origem') == 'passa_a_preco_da_mais_liquida')['company_id'].n_unique(),
+                'com_negocio_sem_preco_de_referencia': o.filter(c('origem') == 'ficaria_na_mais_liquida_sem_preco_de_referencia').height,
+                'formacoes_medidas': F.height, 'formacoes_fora_classe_sem_preco_hoje': K.select('company_id', 'reference_date', 'dt').unique().height - F.height,
+                'formacoes_vm_muda_1pct': mud.height,
+                'formacoes_vm_muda_5pct': F.filter((c('razao') - 1).abs() > 0.05).height,
+                'formacoes_vm_muda_20pct': F.filter((c('razao') - 1).abs() > 0.20).height,
+                'formacoes_complete_mercado_muda_5pct': F.filter(c('complete_mercado'), (c('razao') - 1).abs() > 0.05).height,
+                'cias_vm_muda_1pct': mud['company_id'].n_unique(),
+                'razao_q10_quando_muda': mud['razao'].quantile(0.1), 'razao_mediana_quando_muda': mud['razao'].median(),
+                'razao_q90_quando_muda': mud['razao'].quantile(0.9)})
+Rz = pl.DataFrame(res)
+Rz.write_csv(out / 'limites.csv')
+pl.concat(efe).write_csv(out / 'efeito_vm_por_formacao.csv')
+pl.Config.set_tbl_cols(20)
+print(Rz)

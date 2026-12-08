@@ -1,0 +1,186 @@
+"""Rota única da DRE (decisões do pesquisador de 08/12/2026): mede, na trilha da rodada4, o efeito de tirar receita, EBIT, LAIR, IR e lucro
+líquido de doze meses de uma linha da primeira rota que vale para todos, e de pôr o lucro dos controladores na rota do lucro total.
+
+Entrada: o resumo por célula de extrair_rotas_dre.py (rota atual e candidatos válidos R, A, Q, S de cada TTM) e a base viva rodada4.
+Regra medida, igual para todas as companhias:
+- rota comum = a primeira, na ordem R, A, Q, S (a de profit_identity.py), que tem candidato válido para cada conta do conjunto;
+- o resultado descontinuado acompanha como na regra da identidade do lucro: só restringe quando tem candidato em alguma rota (vazio em
+  todas = zero);
+- sem rota comum, as contas do conjunto ficam NA com causa; a causa separa "uma conta sem valor em nenhuma rota" de "rotas sem interseção";
+- lucro dos controladores: o candidato dele na rota do lucro total; sem candidato nessa rota, NA.
+Conjuntos: "dre" (receita, EBIT, LAIR, IR, lucro) e "alternativa" (receita, EBIT, lucro).
+Uma mudança de valor é material quando passa de 4.000 e de 0,5% do maior dos dois (a tolerância da identidade do lucro).
+
+Uso: python medir_rota_unica_dre.py <rotas_celulas.parquet> <base_principal.parquet> <saida_dir> <ordem: RAQS ou RQAS> <validade: estrita ou publicado>
+       [conta vazia: restringe (padrão) ou livre]
+Conta vazia restringe: uma conta do conjunto sem candidato válido em nenhuma rota deixa a linha inteira do conjunto NA. Conta vazia livre: ela
+não restringe a escolha da rota (como o descontinuado) e só ela fica NA; as outras contas seguem a rota comum das que têm candidato.
+Validade estrita: só os candidatos limpos de profit_identity.candidates (sem motivo; S sem bloqueio). Validade publicado: também o valor que a
+célula publica hoje, na rota de onde veio (o motor publica valores escolhidos por preferência num conflito, e o candidato deles leva motivo).
+Ordem RAQS: a da regra da identidade do lucro (publicados, acumulado, soma no corte, aceitos). Ordem RQAS: a do motor (doze meses publicados;
+entre soma no corte e acumulado, a soma, salvo evidência melhor do acumulado; aceitos só onde o motor deixou vazio).
+"""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+cel_p, base_p, out = sys.argv[1], sys.argv[2], Path(sys.argv[3])
+ORDEM = list(sys.argv[4])
+VALIDADE = sys.argv[5]
+assert VALIDADE in ('estrita', 'publicado')
+VAZIA = sys.argv[6] if len(sys.argv) > 6 else 'restringe'
+assert VAZIA in ('restringe', 'livre')
+assert sorted(ORDEM) == sorted('RAQS')
+out.mkdir(parents=True, exist_ok=True)
+ROTAS = ['R', 'A', 'Q', 'S']
+NOME = {'revenue_ttm': 'receita', 'ebit_ttm': 'ebit', 'profit_before_tax_ttm': 'lair', 'income_tax_ttm': 'ir', 'net_income_total_ttm': 'lucro',
+        'discontinued_profit_ttm': 'descontinuadas', 'net_income_owners_ttm': 'lucro_controladores'}
+CONJ = {'dre': ['receita', 'ebit', 'lair', 'ir', 'lucro'], 'alternativa': ['receita', 'ebit', 'lucro']}
+TOL_U, TOL_R = 4000.0, 0.005
+
+d = pl.read_parquet(cel_p).with_columns(conta=pl.col('variable').replace_strict(NOME))
+base = pl.read_parquet(base_p).select('company_id', 'reference_date').with_columns(pl.col('reference_date').cast(pl.Utf8).str.slice(0, 10)).unique()
+chave_base = set(base.iter_rows())
+
+linhas = {}
+for r in d.iter_rows(named=True):
+    k = (r['company_id'], r['reference_date'])
+    linhas.setdefault(k, {})[r['conta']] = r
+
+
+def cands(c):
+    out = {x: c[f'cand_{x}'] for x in ROTAS if c is not None and c[f'cand_{x}'] is not None}
+    if VALIDADE == 'publicado' and c is not None and c['value'] is not None and c['rota_atual'] and c['rota_atual'] not in out:
+        out[c['rota_atual']] = c['value']
+    return out
+
+
+def material(a, b):
+    if a is None or b is None:
+        return a is not b
+    dif = abs(a - b)
+    return dif > TOL_U and dif > TOL_R * max(abs(a), abs(b))
+
+
+res_l, res_c = [], []
+for (cid, ref), g in linhas.items():
+    na_base = (cid, ref) in chave_base
+    ano = int(ref[:4])
+    atual = {c: (g[c]['rota_atual'] if c in g else None) for c in NOME.values()}
+    valor = {c: (g[c]['value'] if c in g else None) for c in NOME.values()}
+    lin = {'company_id': cid, 'reference_date': ref, 'ano': ano, 'na_base': na_base,
+           **{f'rota_{c}': atual[c] for c in ['receita', 'ebit', 'lair', 'ir', 'lucro', 'descontinuadas', 'lucro_controladores']}}
+    for nome_c, contas in CONJ.items():
+        com_valor = [c for c in contas if valor[c] is not None]
+        rotas_atuais = {atual[c] for c in com_valor}
+        lin[f'{nome_c}_rotas_mistas'] = len(rotas_atuais) > 1
+        lin[f'{nome_c}_alguma_com_valor'] = bool(com_valor)
+        cd = {c: cands(g.get(c)) for c in contas}
+        disc = cands(g.get('descontinuadas'))
+        vazias = [c for c in contas if not cd[c]]
+        restritivas = [c for c in contas if cd[c]] if VAZIA == 'livre' else contas
+        escolhida = None
+        for rt in ORDEM:
+            if restritivas and all(rt in cd[c] for c in restritivas) and (not disc or rt in disc):
+                escolhida = rt
+                break
+        causa = ''
+        if escolhida is None and com_valor:
+            causa = ('conta_sem_candidato_valido_em_nenhuma_rota:' + '+'.join(vazias)) if (vazias and VAZIA == 'restringe') or not restritivas                 else 'rotas_sem_intersecao'
+        lin[f'{nome_c}_rota_comum'] = escolhida
+        lin[f'{nome_c}_causa_na'] = causa
+        lin[f'{nome_c}_rota_sem_membro_hoje'] = escolhida is not None and escolhida not in rotas_atuais
+        # efeito por conta
+        n_mud, n_na, n_ganho = 0, 0, 0
+        alvo_contas = contas + (['descontinuadas'] if disc else [])
+        for c in alvo_contas:
+            antes = valor[c]
+            if escolhida is None:
+                depois = None if com_valor else antes
+            else:
+                depois = cands(g.get(c)).get(escolhida, None if c != 'descontinuadas' else antes)
+            if antes is None and depois is None:
+                continue
+            tipo = ('vira_na' if depois is None else 'ganha_valor' if antes is None
+                    else 'muda_material' if material(antes, depois) else ('muda_arredondamento' if antes != depois else ''))
+            if not tipo:
+                continue
+            n_na += tipo == 'vira_na'
+            n_ganho += tipo == 'ganha_valor'
+            n_mud += tipo == 'muda_material'
+            res_c.append({'conjunto': nome_c, 'company_id': cid, 'reference_date': ref, 'ano': ano, 'na_base': na_base, 'conta': c,
+                          'rota_antes': atual[c], 'rota_depois': escolhida, 'antes': antes, 'depois': depois, 'tipo': tipo,
+                          'causa_na': (causa or ('conta_sem_candidato_valido_em_nenhuma_rota:' + c if c in vazias else '')) if tipo == 'vira_na' else ''})
+        lin[f'{nome_c}_celulas_na'] = n_na
+        lin[f'{nome_c}_celulas_mudam'] = n_mud
+        lin[f'{nome_c}_celulas_ganham'] = n_ganho
+        # lucro dos controladores na rota do lucro total
+        for quando, rota_lucro in (('hoje', atual['lucro']), ('depois', escolhida if escolhida is not None else None)):
+            if nome_c != 'dre' and quando == 'hoje':
+                continue
+            antes = valor['lucro_controladores']
+            co = cands(g.get('lucro_controladores'))
+            depois = co.get(rota_lucro) if rota_lucro else None
+            if quando == 'hoje' and valor['lucro'] is None:
+                depois = None
+            tipo = ('' if antes is None and depois is None else 'vira_na' if depois is None else 'ganha_valor' if antes is None
+                    else 'muda_material' if material(antes, depois) else ('muda_arredondamento' if antes != depois else ''))
+            lin[f'controladores_{quando}_{nome_c}' if quando == 'depois' else 'controladores_hoje'] = tipo
+            if tipo:
+                res_c.append({'conjunto': f'controladores_{quando}' + ('' if quando == 'hoje' else '_' + nome_c), 'company_id': cid,
+                              'reference_date': ref, 'ano': ano, 'na_base': na_base, 'conta': 'lucro_controladores',
+                              'rota_antes': atual['lucro_controladores'], 'rota_depois': rota_lucro, 'antes': antes, 'depois': depois,
+                              'tipo': tipo, 'causa_na': ('controladores_sem_valor_na_rota_do_lucro' if tipo == 'vira_na' else '')})
+    res_l.append(lin)
+
+L = pl.DataFrame(res_l, infer_schema_length=None)
+C = pl.DataFrame(res_c, infer_schema_length=None)
+L.write_csv(out / 'linhas_rotas.csv')
+C.write_csv(out / 'celulas_efeito.csv')
+
+c = pl.col
+res = []
+for esc, filtro in (('painel', c('ano') > 0), ('base_viva_rodada4', c('na_base'))):
+    Lf = L.filter(filtro)
+    for nome_c in CONJ:
+        Cf = C.filter(filtro, c('conjunto') == nome_c)
+        com = Lf.filter(c(f'{nome_c}_alguma_com_valor'))
+        res.append({'escopo': esc, 'conjunto': nome_c, 'linhas': Lf.height, 'linhas_com_valor': com.height,
+                    'linhas_rotas_mistas_hoje': com.filter(c(f'{nome_c}_rotas_mistas')).height,
+                    'linhas_com_rota_comum': com.filter(c(f'{nome_c}_rota_comum').is_not_null()).height,
+                    'linhas_rota_comum_sem_membro_hoje': com.filter(c(f'{nome_c}_rota_sem_membro_hoje')).height,
+                    'linhas_na': com.filter(c(f'{nome_c}_rota_comum').is_null()).height,
+                    'linhas_na_conta_vazia': com.filter(c(f'{nome_c}_causa_na').str.starts_with('conta_sem_candidato')).height,
+                    'linhas_na_sem_intersecao': com.filter(c(f'{nome_c}_causa_na') == 'rotas_sem_intersecao').height,
+                    'cias_com_linha_na': com.filter(c(f'{nome_c}_rota_comum').is_null())['company_id'].n_unique(),
+                    'celulas_viram_na': Cf.filter(c('tipo') == 'vira_na').height,
+                    'celulas_mudam_material': Cf.filter(c('tipo') == 'muda_material').height,
+                    'celulas_mudam_arredondamento': Cf.filter(c('tipo') == 'muda_arredondamento').height,
+                    'celulas_ganham_valor': Cf.filter(c('tipo') == 'ganha_valor').height,
+                    'linhas_com_valor_mudado': Cf.filter(c('tipo') == 'muda_material')['reference_date'].len() and
+                    Cf.filter(c('tipo') == 'muda_material').select('company_id', 'reference_date').unique().height})
+    for conj in ('controladores_hoje', 'controladores_depois_dre', 'controladores_depois_alternativa'):
+        Cf = C.filter(filtro, c('conjunto') == conj)
+        res.append({'escopo': esc, 'conjunto': conj, 'linhas': Lf.height, 'celulas_viram_na': Cf.filter(c('tipo') == 'vira_na').height,
+                    'celulas_mudam_material': Cf.filter(c('tipo') == 'muda_material').height,
+                    'celulas_mudam_arredondamento': Cf.filter(c('tipo') == 'muda_arredondamento').height,
+                    'celulas_ganham_valor': Cf.filter(c('tipo') == 'ganha_valor').height,
+                    'cias_com_linha_na': Cf.filter(c('tipo') == 'vira_na')['company_id'].n_unique()})
+R = pl.DataFrame(res, infer_schema_length=None)
+R.write_csv(out / 'resumo.csv')
+
+# NA por conta, por ano e por escopo
+na = C.filter(c('tipo') == 'vira_na')
+for esc, filtro in (('painel', c('ano') > 0), ('base_viva_rodada4', c('na_base'))):
+    na.filter(filtro).group_by('conjunto', 'conta').agg(celulas=pl.len(), cias=c('company_id').n_unique()).sort('conjunto', 'conta') \
+        .write_csv(out / f'na_por_conta_{esc}.csv')
+    na.filter(filtro).group_by('conjunto', 'ano').agg(celulas=pl.len(), linhas=pl.struct('company_id', 'reference_date').n_unique(),
+                                                       cias=c('company_id').n_unique()).sort('conjunto', 'ano').write_csv(out / f'na_por_ano_{esc}.csv')
+# 20 maiores efeitos de cada conjunto (tamanho = |antes - depois|, NA conta como |antes|)
+top = C.filter(c('tipo').is_in(['vira_na', 'muda_material'])).with_columns(
+    efeito=pl.when(c('depois').is_null()).then(c('antes').abs()).otherwise((c('antes') - c('depois')).abs()))
+pl.concat([g.sort('efeito', descending=True).head(20) for _, g in top.group_by('conjunto', maintain_order=True)]).write_csv(out / 'maiores_efeitos.csv')
+pl.Config.set_tbl_cols(30)
+pl.Config.set_tbl_width_chars(250)
+print(R)
