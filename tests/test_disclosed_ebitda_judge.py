@@ -165,3 +165,13 @@ def test_catalog_rejects_unknown_proof_and_bad_tolerance(tmp_path):
         DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path, proof='ajustado')]})
     with pytest.raises(ValueError, match='tolerance'):
         calculator(values(), [record(tmp_path)], judge=JUDGE | {'tolerance_relative': '0.7'}).result_dda('2023-03-31', False)
+
+
+def test_two_documents_that_differ_by_rounding_agree(tmp_path):
+    # decisão do pesquisador de 08/12/2026 (cartão): até 0,5% é arredondamento, e vale o documento com mais casas; acima disso, conflito
+    catalog = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [
+        record(tmp_path, '1234.5', scale='MIL', factor_to_brl=1000, id='milhoes'), record(tmp_path, '1234512', id='milhares')]})
+    cell = catalog.for_period('C', True, '2023-01-01', '2023-03-31', '2023-05-15')
+    assert cell.value == 1234512 and cell.calculation['rounding_agreement']['selected_record'] == 'milhares'
+    far = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path, '100', id='a'), record(tmp_path, '101', id='b')]})
+    assert 'conflicting_external_disclosures' in far.for_period('C', True, '2023-01-01', '2023-03-31', '2023-05-15').reasons
