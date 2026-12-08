@@ -213,10 +213,19 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
 
 
 def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None, minimum_gb: float = MIN_FREE_GB, dictionary: Optional[Path] = None,
-            versions_out: bool = False, revenue_breaks: bool = False, disclosed_judge: Optional[Path] = None) -> dict:
+            versions_out: bool = False, revenue_breaks: bool = False, disclosed_judge: Optional[Path] = None, v17_contracts: bool = False) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
-    ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole."""
+    ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole.
+    The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict) are written to the contracts together with the
+    revenue breaks. Without ``revenue_breaks`` the contracts are those of v17 and those rules are off: the preparation stops unless ``v17_contracts`` says so
+    (the replay against v17), so a whole run never leaves them out in silence (audit of 08/12/2026, finding 2)."""
     run = Run(label, Path(root or project_root()))
+    registered = [str(path) for path in CONTRACT_RULES if (run.root / path).exists()]
+    if revenue_breaks and v17_contracts:
+        raise ValueError("--contratos-v17 e --quebras-receita se excluem: os contratos da v17 não levam a trava nem as regras de data/live")
+    if registered and not revenue_breaks and not v17_contracts:
+        raise ValueError(f"as regras de contrato registradas ({', '.join(registered)}) só entram com --quebras-receita; sem ela a rodada sairia sem elas. "
+                         "Use --quebras-receita, ou --contratos-v17 para reproduzir a v17 com as regras desligadas")
     cut = []
     table = {BASE_RUN: str(run.work), BASE_PILOT: str(run.work / "piloto")}
     keys = json.loads(Path(dictionary).read_text("utf8")) if dictionary is not None else {}
@@ -279,6 +288,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
         receipt["quebras_receita"]["trocas_reapresentado"] = _point_restated(run, inputs)
     if disclosed_judge is not None:
         receipt["juiz_ebitda"] = _disclosed_judge(run, inputs, Path(disclosed_judge))
+    receipt["regras_de_contrato"] = ({"ligadas": registered} if revenue_breaks else
+                                     {"ligadas": [], "desligadas": registered, "motivo": "contratos da v17 (--contratos-v17)"})
     receipt["trocas"] = {k.rsplit("\\", 1)[-1]: v for k, v in used.items()}
     if not used.get(BASE_RUN):
         raise ValueError("nenhuma configuração apontava para a saída da v17")
@@ -392,6 +403,7 @@ def _route_conflict_settings(root: Path) -> Optional[dict]:
 
 
 VEHICLE = Path("data/live/veiculo.json")
+CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT)  # written to the contracts by _revenue_breaks, with the revenue breaks
 
 
 def _vehicle_settings(root: Path) -> Optional[dict]:
@@ -910,6 +922,8 @@ def run(args) -> None:
         return
     if getattr(args, "juiz_ebitda", None) is not None and (args.acao != "preparar" or args.safra):
         raise SystemExit("--juiz-ebitda só vale em preparar sem --safra (a rodada é inteira; a safra herda as configurações da rodada anterior)")
+    if getattr(args, "contratos_v17", False) and (args.acao != "preparar" or args.safra):
+        raise SystemExit("--contratos-v17 só vale em preparar sem --safra")
     if args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
@@ -918,7 +932,8 @@ def run(args) -> None:
     elif args.acao == "preparar":
         print(json.dumps(prepare(args.rotulo, args.ate, minimum_gb=MIN_FREE_INCREMENTAL_GB if args.a_partir else MIN_FREE_GB, dictionary=args.dicionario,
                                  versions_out=getattr(args, "versoes_fora", False), revenue_breaks=getattr(args, "quebras_receita", False),
-                                 disclosed_judge=getattr(args, "juiz_ebitda", None)), ensure_ascii=False, indent=1))
+                                 disclosed_judge=getattr(args, "juiz_ebitda", None), v17_contracts=getattr(args, "contratos_v17", False)),
+                         ensure_ascii=False, indent=1))
     elif args.acao == "rodar" and args.destacado:
         print(launch(args.rotulo, args.piloto, after=args.a_partir))
     elif args.acao == "rodar":

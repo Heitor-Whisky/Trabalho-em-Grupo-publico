@@ -96,6 +96,19 @@ def _vehicle_flow_keys(contract, frame):
     return frozenset(vehicle_stock.flow_keys(settings, frame.filter(pl.col('variable').is_in(detector)).select(columns).to_dicts()))
 
 
+LAST_RESORT = 'ebitda_last_resort'  # record the engine writes on every EBITDA cell (ResearchIndicators._disclosed_ebitda_last_resort)
+LAST_RESORT_DISCLOSED, LAST_RESORT_CALCULATED, LAST_RESORT_ESTIMATED = 'divulgado', 'calculado', 'estimado'
+
+
+def _last_resort_record(row):
+    """The engine's ebitda_last_resort record at the root of a row's lineage, or None."""
+    text = row.get('calculation_json')
+    if not text or LAST_RESORT not in text:
+        return None
+    record = json.loads(text).get(LAST_RESORT)
+    return record if isinstance(record, dict) else None
+
+
 def lineage_sha256(text):
     """Reference to a row's calculation lineage: sha256 of its calculation_json text
     (the same digest accepted quarters already store as lineage_sha256)."""
@@ -174,6 +187,13 @@ def _recipes_for_key(key, group, changed, contract, complete_series, original_te
             value = None if reasons else values[0] * (1 - values[1])
         else:
             raise ValueError('Unsupported integration recipe')
+        # Disclosed EBITDA of last resort (dictionary key disclosed_ebitda_last_resort; researcher, 08/12/2026: calculated, disclosed, estimated).
+        # The engine leaves the D&A empty where it put the disclosed value in the EBITDA cell, so this recipe would erase it: the cell is kept.
+        last_resort = _last_resort_record(result)
+        if last_resort is not None and last_resort.get('source') == LAST_RESORT_DISCLOSED:
+            sibling = group.get(name.replace('_estimated', '')) if '_estimated' in name else None
+            if (sibling is not None and (_last_resort_record(sibling) or {}).get('source') == LAST_RESORT_DISCLOSED) or (sibling is None and value is None):
+                continue
         # Embedded mode copies the operands' and the superseded route's whole lineage text
         # into this result (escaped again at every level of nesting). Reference mode keeps a
         # sha256 instead, but only where that exact text is stored elsewhere: an operand's in
@@ -222,6 +242,20 @@ def _recipes_for_key(key, group, changed, contract, complete_series, original_te
             result['calculation_json'] = json.dumps({'method': rule['formula'], 'operation': operation, 'contract': contract['version'],
                 'selected_components': [{k:r.get(k) for k in fields+['calculation_json']} for r in components],
                 'superseded_recipe': previous}, ensure_ascii=False)
+        if last_resort is not None:
+            # the record stays at the root of the lineage, where the panel reads the source of the cell (panel_release.last_resort_source)
+            source = last_resort.get('source')
+            if value is None:
+                source = None
+            elif '_estimated' in name:
+                calculated = group.get(name.replace('_estimated', ''))
+                same = calculated is not None and calculated['value'] is not None and calculated['value'] == float(value)
+                source = ((_last_resort_record(calculated) or {}).get('source') or LAST_RESORT_CALCULATED) if same else LAST_RESORT_ESTIMATED
+            elif source in (None, LAST_RESORT_DISCLOSED):
+                source = LAST_RESORT_CALCULATED
+            lineage = json.loads(result['calculation_json'])
+            lineage[LAST_RESORT] = {**last_resort, 'source': source, 'engine_source': last_resort.get('source')}
+            result['calculation_json'] = json.dumps(lineage, ensure_ascii=False)
         for field in ['hypotheses_json', 'pending_checks', 'calculation_warnings', 'conflict_search_scope', 'notes_review_scope']:
             if field.endswith('_json'):
                 merged = []

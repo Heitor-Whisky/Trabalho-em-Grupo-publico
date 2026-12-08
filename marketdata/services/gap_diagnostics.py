@@ -67,6 +67,12 @@ REASON_CAUSE = {
     "prior_year_stock_of_vehicle_company": "vehicle_company_prior_year_stock", "predecessor_stock_not_known_at_cutoff": "vehicle_company_prior_year_stock",
     "predecessor_stock_unavailable": "vehicle_company_prior_year_stock", "vehicle_predecessor_dependent_not_recomputed": "vehicle_company_prior_year_stock",
     "twelve_month_flow_of_vehicle_company": "vehicle_company_prior_year_stock", "growth_base_of_vehicle_company": "vehicle_company_prior_year_stock",
+    # audit of 08/12/2026: causes that could appear alone and fall into "unmapped" (a failure of the gap step)
+    "profit_identity_routes_disagree": "route_disagreement",
+    "disclosed_EBITDA_judge_unusable": "indicator_scope_unresolved", "disclosed_EBITDA_judge_ambiguous": "indicator_scope_unresolved",
+    "disclosed_EBITDA_implied_DDA_outside_source_band": "indicator_scope_unresolved",
+    "external_disclosure_not_validated": "indicator_scope_unresolved", "external_disclosure_proof_not_accepted": "indicator_scope_unresolved",
+    "conflicting_external_disclosures": "indicator_scope_unresolved",
     "nonpositive_denominator": "ratio_undefined_nonpositive_denominator",
     "invalid_denominator": "ratio_undefined_nonpositive_denominator",
     "cross_row_prior_observation_absent": "source_document_absent",

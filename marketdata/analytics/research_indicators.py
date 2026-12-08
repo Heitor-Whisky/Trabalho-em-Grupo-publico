@@ -228,6 +228,12 @@ class ResearchIndicators(AdvancedIndicators):
                 'proof':sorted({r.get('proof') for r in disclosed.calculation['sources']},key=str),'source':policy.get('source'),
                 'not_performed':['definition_of_the_disclosed_EBITDA_beyond_its_label']}
         if not fits and no_match=='use_disclosed':
+            band=_implied_dda_band(policy,disclosed.value-ebit.value,[dda.value,dfc.value])
+            record['implied_dda_band']=band
+            if not band['inside']:
+                # researcher, 08/12/2026 (card, audit finding 3): a disclosed value that fits neither source only enters inside the band of the sources
+                cell=unavailable(BAND_REASON,[blocked,disclosed,ebit]);cell.calculation['disclosed_ebitda_judge']=record
+                return 'none',cell
             record['selected']='disclosed'
             cell=arithmetic([disclosed,ebit,dda,dfc],[1,-1,0,0],'DDA_implied_by_disclosed_EBITDA_without_source_match')
             cell.calculation.update(primary_source='disclosed_EBITDA',comparability='disclosed_EBITDA_matches_neither_DVA_nor_DFC',
@@ -506,8 +512,15 @@ class ResearchIndicators(AdvancedIndicators):
                 record['source']='divulgado_sem_par' if judge.get('selected')=='disclosed' else 'calculado'
                 cell=calculated
             elif disclosed is not None and disclosed.value is not None:
-                record.update(source='divulgado',calculated_reasons=sorted(calculated.reasons))
-                cell=deepcopy(disclosed)
+                ebit=self.component('ebit',end,ttm)
+                sources=[c.value for c in (self.component('dda_dva',end,ttm),self.component('dda_dfc_candidate',end,ttm)) if c.value is not None]
+                band=_implied_dda_band(policy,disclosed.value-ebit.value,sources) if ebit.value is not None else {'inside':True,'checked':False,'reason':'no_EBIT_to_compare'}
+                record['implied_dda_band']=band
+                if band['inside']:
+                    record.update(source='divulgado',calculated_reasons=sorted(calculated.reasons))
+                    cell=deepcopy(disclosed)
+                else:
+                    cell=unavailable(BAND_REASON,[calculated,disclosed,ebit])
             else:
                 cell=calculated
             cell.calculation=dict(cell.calculation,ebitda_last_resort=record)
@@ -529,6 +542,27 @@ class ResearchIndicators(AdvancedIndicators):
                 cell.calculation=dict(cell.calculation,ebitda_last_resort={'source':own if cell.value is not None else None})
             out['ebitda_estimated_'+suffix]=cell
         estimated_ratios(out)
+
+
+BAND_REASON='disclosed_EBITDA_implied_DDA_outside_source_band'
+DEFAULT_BAND=('0.5','2')
+
+
+def _implied_dda_band(policy,implied,sources):
+    """Plausibility band of a disclosed EBITDA that enters as a value (researcher, 08/12/2026, card after the audit of the same day).
+
+    ``implied`` is the disclosed EBITDA minus the EBIT. With D&A sources (DVA, DFC) it has to lie between ``implied_dda_band[0]`` times the
+    smallest and ``implied_dda_band[1]`` times the largest of them (0.5 and 2); a source that is negative gives no band and the value stays out.
+    Without any source the disclosed value only has not to be below the EBIT. A unit error of the collection (thousand for million) falls outside."""
+    low,high=(Decimal(str(x)) for x in policy.get('implied_dda_band',DEFAULT_BAND))
+    if not (low.is_finite() and high.is_finite() and 0<=low<=1<=high):raise ValueError('Invalid implied_dda_band')
+    out={'checked':True,'implied_dda':str(implied),'sources':[str(v) for v in sources],'band':[str(low),str(high)]}
+    if not sources:
+        return {**out,'limits':['0',None],'inside':implied>=0}
+    if min(sources)<0:
+        return {**out,'limits':None,'inside':False}
+    limits=(low*min(sources),high*max(sources))
+    return {**out,'limits':[str(x) for x in limits],'inside':limits[0]<=implied<=limits[1]}
 
 
 def _walk(node):
