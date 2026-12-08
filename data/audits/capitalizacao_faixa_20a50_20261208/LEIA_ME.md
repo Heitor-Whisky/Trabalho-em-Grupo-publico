@@ -69,3 +69,7 @@ mudaria mais de 20% em 115.
 - `entrada_pares_estresse.csv`: cópia de `capitalizacao_faixa_20a50pct_sem_explicacao.csv` do estresse (sha256 conferido em `triar.py`).
 - Base v17, capitalização da v17 (`data/research/ff3_capitalizacao_v17_20261030`), eventos da B3 (`data/research/eventos_b3_20261126`) e preços do
   Yahoo (`data/research/precos_yahoo_20261126`), todos versionados.
+
+## Decisões do pesquisador
+
+- 08/12/2026 12:48 UTC, classe sem negócio no mês: **sempre pela mais líquida.** Classe abaixo de uma liquidez mínima no mês vale pelo preço da classe mais líquida (ou da unit, quando a unit negocia). O limite de liquidez será medido no PC com a COTAHIST antes de codificar.
