@@ -711,7 +711,7 @@ def regras_copiadas(tmp_path_factory):
 
 @pytest.fixture
 def sem_controle_tesouraria():
-    """Para os testes do mês novo que medem outra coisa sobre a origem real: o controle pararia no documento 160730 da 027910, ainda não lido."""
+    """Para os testes do mês novo que medem outra coisa sobre a origem real: o controle pararia em sete documentos ainda não lidos (o 160730 da 027910 entre eles)."""
     with _sem_controle_tesouraria():
         yield
 
@@ -722,7 +722,7 @@ def mes_novo(tmp_path_factory, regras_copiadas):
     # a linha-base nova: a origem de 03/12 com 2026-10 completo (o preço passa a ser do último pregão)
     nova = pl.read_parquet(ORIGEM).with_columns(pl.when(pl.col("ano_mes") == "2026-10").then(pl.lit(date(2026, 10, 30))).otherwise(pl.col("d")).alias("d"))
     nova.write_parquet(pasta / "nova.parquet")
-    with _sem_controle_tesouraria():  # o controle pararia no documento 160730 da 027910, ainda não lido (teste próprio abaixo)
+    with _sem_controle_tesouraria():  # o controle pararia em sete documentos ainda não lidos (o 160730 da 027910 entre eles) (teste próprio abaixo)
         manifest = cap.executar("mn", pasta / "nova.parquet", regras_copiadas, None, pasta / "saida", anterior=VIGENTE, meses_cobertura=["2026-10"],
                                 raiz=ROOT, sem_teste_c=True)
     return pasta, manifest
@@ -730,8 +730,10 @@ def mes_novo(tmp_path_factory, regras_copiadas):
 
 def test_mes_novo_para_na_tesouraria_suspeita_que_o_vizinho_da_mesma_grandeza_escondia(tmp_path, regras_copiadas):
     # auditoria de 08/12/2026, achado 4: o 160730 da 027910 vem depois do 157669, também suspeito; contra o vizinho mais próximo ele passava
-    with pytest.raises(SystemExit, match=r"tesouraria em escala trocada: 1 linhas mensais \(1 documentos\).*'BR_CVM_027910', '160730'"):
+    with pytest.raises(SystemExit, match=r"tesouraria em escala trocada: 7 linhas mensais \(7 documentos\)"):
         cap.executar("x", ORIGEM, regras_copiadas, None, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT, sem_teste_c=True)
+    lista = pl.read_csv(tmp_path / "s.tesouraria_escala_suspeita.csv", infer_schema_length=0)
+    assert ("BR_CVM_027910", "160730") in set(lista.select("company_id", "documento").iter_rows())
     assert not (tmp_path / "s").exists()
 
 
@@ -1388,9 +1390,10 @@ def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_con
     assert ("BR_CVM_006505", "107539") in docs and ("BR_CVM_016101", "145879") in docs and ("BR_CVM_016101", "155755") in docs
     # com o vizinho de outra grandeza (auditoria de 08/12/2026), entram o meio das sequências (Grendene ITR 3T19, 88803) e a tesouraria sem referência
     assert ("BR_CVM_019615", "88803") in docs and ("BR_CVM_021393", "16548") in docs
-    assert {c for c, _ in docs} == {"BR_CVM_006505", "BR_CVM_011312", "BR_CVM_011991", "BR_CVM_016101", "BR_CVM_016390", "BR_CVM_019615",
-                                     "BR_CVM_019909", "BR_CVM_021180", "BR_CVM_021393", "BR_CVM_022357", "BR_CVM_022454", "BR_CVM_027677",
-                                     "BR_CVM_027910"}
+    # piso de 2% das emitidas (decisão do pesquisador de 08/12/2026): 150 documentos de 30 companhias na linha-base da v15.3
+    assert len(docs) == 150 and len({c for c, _ in docs}) == 30
+    assert {"BR_CVM_006505", "BR_CVM_011312", "BR_CVM_011991", "BR_CVM_016101", "BR_CVM_016390", "BR_CVM_019615", "BR_CVM_019909", "BR_CVM_021180",
+            "BR_CVM_021393", "BR_CVM_022357", "BR_CVM_022454", "BR_CVM_027677", "BR_CVM_027910"} <= {c for c, _ in docs}
     reg = cap.ler_erro_provado(REGRAS)
     _, conferidos = _regras()
     with pytest.raises(cap.TesourariaEscalaSuspeita) as e:
@@ -1398,14 +1401,16 @@ def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_con
     falta = e.value.lista
     # as 11 linhas do registro resolvem Casas Bahia e Gafisa; o resto espera a leitura dos documentos
     assert not falta["company_id"].is_in(["BR_CVM_006505", "BR_CVM_016101"]).any()
-    assert falta.height == sus.height - 11
+    # mais duas linhas com correção da própria tesouraria em camadas anteriores (002437 2025-12, auditoria; 019100 2017-03, única)
+    assert falta.height == sus.height - 13
     # documento lido e certo (tesouraria_conferida) resolve; sem motivo é recusado
     pend = falta.select("company_id", "documento").unique().rows()
     conf = conferidos | {cap.TESOURARIA_CONFERIDA: [{"company_id": c, "documento": d, "motivo": "teste"} for c, d in pend]}
     cap.validar_conferidos(conf)
     r = cap.conferir_tesouraria_escala(base, reg, conf)
     assert r.height == sus.height and dict(r.group_by("resolvida_por").len().iter_rows()) == {
-        f"erro_provado:{TRIAGEM_20A50}": 11, cap.TESOURARIA_CONFERIDA: sus.height - 11}
+        f"erro_provado:{TRIAGEM_20A50}": 11, "erro_provado:correcao_auditoria": 1, "erro_provado:unica_A": 1,
+        cap.TESOURARIA_CONFERIDA: sus.height - 13}
     with pytest.raises(SystemExit, match="sem documento ou motivo"):
         cap.validar_conferidos(conferidos | {cap.TESOURARIA_CONFERIDA: [{"company_id": "BR_CVM_011991", "documento": "94067"}]})
     # só os meses depois de desde
@@ -1423,7 +1428,8 @@ def _tesouraria_em_sequencia(valores, emitidas=1e9):
     ([0, 0, 300e6, 310e6], ["102", "103"]),                            # a primeira tesouraria já na escala errada: sem referência e acima do limite
     ([80e6, 81e6, 82e6], []),                                          # tesouraria estável abaixo do limite sem referência
     ([1e6, 5e6, 20e6, 60e6, 90e6], []),                                # tesouraria que cresce aos poucos não é troca de escala
-    ([30e3, 30e6, 30e3], []),                                          # abaixo de TES_FRACAO_MIN das emitidas
+    ([30e3, 30e6, 30e3], ["101"]),                                     # 3% das emitidas: acima do piso de 2% (decisão de 08/12/2026)
+    ([10e3, 10e6, 10e3], []),                                          # abaixo de TES_FRACAO_MIN das emitidas
 ])
 def test_controle_da_tesouraria_pega_sequencia_e_primeira_tesouraria(valores, suspeitos):
     assert cap.tesouraria_escala_suspeita(_tesouraria_em_sequencia(valores))["documento"].to_list() == suspeitos
