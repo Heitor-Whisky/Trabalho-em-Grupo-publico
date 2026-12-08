@@ -60,3 +60,10 @@ O pesquisador decidiu, em 07/12/2026, refazer a base inteira a partir da FF3 2.2
 4. **Parte C** em todas as linhas com valor, com as fontes do mês novo: resolve a errata da D8.
 
 **O que ainda fica fora (decisão do pesquisador de 08/12/2026, "Regras no pacote, com documento", em curso):** as correções anteriores à v15.3 não estão no registro nem em `estruturais.json`. São 512 linhas: v12.3, com os direitos econômicos da Gol, da Azul e da Track & Field, a unit da Iguatemi e 37 casos isolados; v12.4, com as units da Santos Brasil, Taesa, Alupar e ABRE; e v15, com a Azul. O FF3 devolve o valor cru nelas, e são a maior parte das 729 diferenças no passado do FF3 2.24. Os logs dessas camadas também alimentam marcas em `marketdata/live/base.py`.
+
+Os tipos de regra para essas camadas já estão no código, e as camadas do mesmo mês se compõem em cadeia no registro. Faltam os documentos, com entrega e sha256, levantados no PC: [data/audits/capitalizacao_base_inteira_20261208](../../audits/capitalizacao_base_inteira_20261208/LEIA_ME.md). Tipos novos:
+- `direitos_economicos`: classe, classe_do_preco, numerador e denominador. A classe sem preço próprio vale o preço da outra vezes numerador/denominador. Se a classe ganha preço próprio, a execução para.
+- `classes_pela_unit`: unit e acoes_por_unit. Na linha sem valor e sem preço das classes, todas as ações valem o fechamento da unit dividido pelas ações por unit.
+- `classe_pela_unit`: unit, classe e composicao. A classe sem preço próprio vale o preço da unit menos o das outras classes, dividido pela quantidade dela na unit.
+- `fim` (opcional): a entrega do documento que encerra a estrutura.
+

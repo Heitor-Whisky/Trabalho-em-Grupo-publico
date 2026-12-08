@@ -1262,3 +1262,66 @@ def test_o_subcomando_liga_a_base_inteira_e_recusa_o_que_nao_se_aplica(tmp_path)
     a = parser.parse_args(["capitalizacao", "r", "--base-inteira", "--base-capitalizacao", "b.parquet", "--regras", "p", "--saida", "s",
                            "--mes-cobertura", "2026-11", "--sem-teste-c", "--comparar", "v.parquet"])
     assert a.base_inteira and a.comparar == Path("v.parquet")
+
+
+def test_base_inteira_compoe_as_camadas_da_mesma_linha_em_cadeia():
+    reg = cap.validar_erro_provado(pl.DataFrame(
+        [{"company_id": CID, "ano_mes": "2026-08", "antes": "150", "depois": "170", "documento": "FRE 2", "sha256": "d" * 64, "motivo": "m", "camada": "unica_A"},
+         {"company_id": CID, "ano_mes": "2026-08", "antes": "100", "depois": "150", "documento": "ITR 1", "sha256": "c" * 64, "motivo": "m", "camada": "correcao_v12_3"}],
+        schema={c: pl.String for c in cap.ERRO_PROVADO_COLUNAS}))
+    fix, ja, div, _ = cap.erro_provado_base_inteira(_bi_tabela(), reg)  # a base tem 100: a cadeia inteira, na ordem das camadas
+    assert fix.select("@antes", "@depois", "@correcao").rows() == [(100.0, 170.0, "A:erro_provado:correcao_v12_3+unica_A")]
+    assert "ITR 1" in fix["@documento"][0] and "FRE 2" in fix["@documento"][0]
+    meio = _bi_tabela().with_columns(pl.when(pl.col("ano_mes") == "2026-08").then(150.0).otherwise(pl.col("me_documental")).alias("me_documental"))
+    fix, _, _, _ = cap.erro_provado_base_inteira(meio, reg)  # o FF3 já corrigiu o primeiro erro: só o resto da cadeia
+    assert fix.select("@antes", "@depois", "@correcao").rows() == [(150.0, 170.0, "A:erro_provado:unica_A")]
+    quebrada = reg.with_columns(pl.when(pl.col("camada") == "unica_A").then(pl.lit("140")).otherwise(pl.col("antes")).alias("antes"))
+    with pytest.raises(SystemExit, match="cadeia quebrada"):
+        cap.erro_provado_base_inteira(_bi_tabela(), quebrada)
+
+
+# as regras das camadas v12.3 e v12.4 (decisão de 08/12/2026, "Regras no pacote, com documento"), com a entrega no primeiro mês de cada camada
+REGRAS_V12 = {"BR_CVM_019569": {"tipo": "direitos_economicos", "classe": "ON", "classe_do_preco": "PN", "numerador": 1, "denominador": 35},
+              "BR_CVM_024112": {"tipo": "direitos_economicos", "classe": "ON", "classe_do_preco": "PN", "numerador": 1, "denominador": 75},
+              "BR_CVM_025208": {"tipo": "direitos_economicos", "classe": "ON", "classe_do_preco": "PN", "numerador": 1, "denominador": 10},
+              "BR_CVM_017892": {"tipo": "classes_pela_unit", "unit": "STBP11", "acoes_por_unit": 5},
+              "BR_CVM_020257": {"tipo": "classes_pela_unit", "unit": "TAEE11", "acoes_por_unit": 3},
+              "BR_CVM_021490": {"tipo": "classes_pela_unit", "unit": "ALUP11", "acoes_por_unit": 3},
+              "BR_CVM_022551": {"tipo": "classes_pela_unit", "unit": "ABRE11", "acoes_por_unit": 3},
+              "BR_CVM_008672": {"tipo": "classe_pela_unit", "unit": "IGTI11", "classe": "PN", "composicao": {"ON": 1, "PN": 2}}}
+V12_3 = ROOT / "data/research/ff3_capitalizacao_v12_3_20261018/correcoes_capitalizacao.csv"
+V12_4 = ROOT / "data/research/ff3_capitalizacao_v12_4_20261018/correcoes_capitalizacao_v12_4.csv"
+SAIDA_FF3_20261016 = ROOT / "data/research/ff3_capitalizacao_20261016/capitalizacao_documental_contemporanea.parquet"
+TABELA_V15 = ROOT / "data/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet"
+
+
+def test_as_regras_de_unit_e_de_direitos_economicos_reproduzem_as_camadas_v12_3_e_v12_4():
+    k = ["company_id", "ano_mes"]
+    v123 = pl.read_csv(V12_3, infer_schema_length=0)
+    regra = pl.concat([v123.filter(pl.col("tipo").is_in(["direitos_economicos_classe", "classe_pela_unit"])).select(k), pl.read_csv(V12_4, infer_schema_length=0).select(k)])
+    isoladas = v123.filter(~pl.col("tipo").is_in(["direitos_economicos_classe", "classe_pela_unit"])).select(k).unique()  # vão ao registro
+    inicio = dict(regra.group_by("company_id").agg(pl.col("ano_mes").min()).iter_rows())
+    est = cap.validar_estruturais({"regras": [{"company_id": c, "documento": "a levantar", "sha256": "a" * 64, "motivo": "m", "entrega": inicio[c] + "-01",
+                                               "regra": r} | ({"fim": "2026-01-15"} if c == "BR_CVM_024112" else {}) for c, r in REGRAS_V12.items()],
+                                   "pendentes": []})
+    raw = pl.read_parquet(SAIDA_FF3_20261016)
+    fix, _ = cap.estruturais_base_inteira(raw, est, set(isoladas.iter_rows()), cap.ler_cotacoes_unit(ROOT / cap.COTACOES_UNIT, est))
+    v15 = pl.read_parquet(TABELA_V15).filter(pl.col("finalidade") == "mensal").select(*k, pl.col("me_documental").alias("v15"))
+    feitas = fix.filter(pl.col("@depois").is_not_null() | pl.col("@antes").is_not_null())
+    esperadas = regra.unique().join(isoladas, on=k, how="anti")
+    assert sorted(feitas.select(k).rows()) == sorted(esperadas.rows())  # as mesmas 472 linhas (474 menos as 2 da Iguatemi com escala, que vão ao registro)
+    j = feitas.join(v15, on=k)
+    assert j.height == esperadas.height and ((j["@depois"] - j["v15"]).abs() <= 1e-9 * j["v15"].abs()).all()
+    # o que sobrar só pode ser vazio que continua vazio: a unit sem pregão na data
+    assert set(fix.join(feitas.select(k), on=k, how="anti")["@correcao"]) <= {"estrutural:NA:unit_sem_preco"}
+
+
+def test_direitos_economicos_param_se_a_classe_ganha_preco_proprio_e_terminam_no_fim():
+    linha = dict(q_ON=10.0, q_PN=1.0, p_PN=35.0, estimada_ON=True, me_ON=350.0, me_PN=35.0)
+    e = {"company_id": CID, "documento": "x", "sha256": "a" * 64, "motivo": "m", "entrega": "2020-01-01", "fim": "2026-09-15",
+         "regra": REGRAS_V12["BR_CVM_019569"]}
+    t = pl.DataFrame([_mn("2026-08", date(2026, 8, 31), 385.0, **linha), _mn("2026-09", date(2026, 9, 30), 385.0, **linha)])
+    fix, _ = cap.estruturais_base_inteira(t, {"regras": [e], "pendentes": []}, set())
+    assert fix.select("ano_mes", "@depois").rows() == [("2026-08", 35.0 + 10.0)]  # 10 ON valem 10/35 PN; 2026-09 depois do fim
+    with pytest.raises(SystemExit, match="estrutura contradita"):
+        cap.estruturais_base_inteira(t.with_columns(pl.lit(False).alias("estimada_ON")), {"regras": [e], "pendentes": []}, set())

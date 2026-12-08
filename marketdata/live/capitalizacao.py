@@ -1028,14 +1028,22 @@ def montar_erro_provado(raiz: Optional[Path] = None, fontes: Optional[Path] = No
 
 ESTRUTURAIS = "estruturais.json"
 TIPOS_ESTRUTURA = {"classe_a_somar": {"coluna_quantidade", "coluna_preco", "colunas_fora_da_soma"},
-                   "escala_classe": {"classe", "fator", "quantidade_lida"}}
+                   "escala_classe": {"classe", "fator", "quantidade_lida"},
+                   # decisão do pesquisador de 08/12/2026 ("Regras no pacote, com documento"): as camadas v12.3 e v12.4 como regras
+                   "direitos_economicos": {"classe", "classe_do_preco", "numerador", "denominador"},
+                   "classes_pela_unit": {"unit", "acoes_por_unit"},
+                   "classe_pela_unit": {"unit", "classe", "composicao"}}
+TIPOS_COM_UNIT = ("classes_pela_unit", "classe_pela_unit")
+COTACOES_UNIT = "data/research/cotahist_b3_20261002/cotacoes.parquet"  # COTAHIST sem ajuste, com o sha256 do arquivo da B3 por linha
 
 
 def validar_estruturais(est: dict) -> dict:
     """estruturais.json: regras (correções de estrutura) e pendentes (companhias cujo mês novo fica NA com causa até a triagem); cada entrada com
     company_id, documento, sha256 (um ou mais, separados por |) e motivo; regra com tipo classe_a_somar ou escala_classe. Uma entrada por companhia.
     entrega (AAAA-MM-DD, opcional no mês novo e obrigatória na base inteira): a entrega do documento mais antigo que prova a estrutura; na base
-    inteira, a entrada só vale nas linhas cuja data de conhecimento a é igual ou posterior a ela (sem informação do futuro)."""
+    inteira, a entrada só vale nas linhas cuja data de conhecimento a é igual ou posterior a ela (sem informação do futuro). fim (opcional): a
+    entrega do documento que encerra a estrutura (a conversão das PN da Azul, por exemplo); a entrada não vale nas linhas com a igual ou posterior.
+    Os tipos direitos_economicos, classes_pela_unit e classe_pela_unit (decisão de 08/12/2026) vêm das camadas v12.3 e v12.4."""
     if set(est) - {"id", "data", "decisao", "nota", "regras", "pendentes"} or not {"regras", "pendentes"} <= set(est):
         raise SystemExit(f"{ESTRUTURAIS}: as listas são regras e pendentes")
     vistos = set()
@@ -1051,8 +1059,13 @@ def validar_estruturais(est: dict) -> dict:
             vistos.add(cid)
             if "entrega" in e and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e["entrega"] or "")):
                 raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} com entrega fora do formato AAAA-MM-DD")
-            if "entrega" in e:
-                date.fromisoformat(e["entrega"])
+            for campo in ("entrega", "fim"):
+                if campo in e and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e[campo] or "")):
+                    raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} com {campo} fora do formato AAAA-MM-DD")
+                if campo in e:
+                    date.fromisoformat(e[campo])
+            if "fim" in e and ("entrega" not in e or e["fim"] <= e["entrega"]):
+                raise SystemExit(f"{ESTRUTURAIS}, {lista}: {cid} com fim sem entrega ou não posterior a ela")
             if lista == "pendentes" and not str(e.get("causa") or "").strip():
                 raise SystemExit(f"{ESTRUTURAIS}, pendentes: {cid} sem causa")
             if lista == "regras":
@@ -1070,11 +1083,76 @@ def _num(x) -> Optional[float]:
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else float(x)
 
 
-def _estrutura(r: dict, e: dict):
+def _me_classe(r: dict, classe: str, preco: float) -> float:
+    """O valor da classe dentro de me_documental: a coluna me_<classe> do FF3, ou quantidade vezes o preço usado."""
+    v = _num(r.get("me_" + classe))
+    return v if v is not None else (_num(r.get("q_" + classe)) or 0.0) * preco
+
+
+def _estrutura_unit(r: dict, e: dict, precos: Optional[dict]):
+    """Os tipos com unit (decisão de 08/12/2026, camadas v12.3 e v12.4). A regra só se aplica enquanto a classe não tem preço próprio na linha; com
+    preço próprio, a linha fica como está (a classe passou a ser negociada, como a Taesa em 05/2017 e a Iguatemi em 09/2022). O preço da unit é o
+    fechamento sem ajuste na data d da linha (COTACOES_UNIT); sem pregão da unit em d, NA (unit_sem_preco)."""
+    regra, me = e["regra"], _num(r["me_documental"])
+
+    def preco_unit():
+        if precos is None:
+            raise SystemExit(f"{ESTRUTURAIS}: a regra {regra['tipo']} de {e['company_id']} pede as cotações da unit ({COTACOES_UNIT})")
+        return precos.get((regra["unit"], r["d"]))
+    if regra["tipo"] == "classes_pela_unit":
+        sem_preco = all(_num(r.get("p_" + c)) is None or r.get("estimada_" + c) for c in ("ON", "PN"))
+        if me is not None or not sem_preco:
+            return None, None
+        q = sum(_num(r.get("q_" + c)) or 0.0 for c in ("ON", "PN"))
+        if q <= 0:
+            return None, None
+        unit = preco_unit()
+        if unit is None or unit <= 0:
+            return None, "estrutural:NA:unit_sem_preco"
+        return q * unit / float(regra["acoes_por_unit"]), "estrutural:classes_pela_unit"
+    classe, comp = regra["classe"], regra["composicao"]
+    q = _num(r.get("q_" + classe))
+    if me is None or not q or q <= 0 or not r.get("estimada_" + classe):
+        return None, None
+    outras = {c: _num(r.get("p_" + c)) for c in comp if c != classe}
+    if any(v is None or v <= 0 or r.get("estimada_" + c) for c, v in outras.items()):
+        return None, "estrutural:NA:classe_sem_preco"
+    unit = preco_unit()
+    if unit is None or unit <= 0:
+        return None, "estrutural:NA:unit_sem_preco"
+    p = (unit - sum(float(comp[c]) * v for c, v in outras.items())) / float(comp[classe])
+    if p <= 0:
+        return None, "estrutural:NA:unit_sem_preco"
+    usado = _num(r.get("preco_mais_liquida")) or 0.0
+    return me - _me_classe(r, classe, usado) + q * p, "estrutural:classe_pela_unit"
+
+
+def _estrutura(r: dict, e: dict, precos: Optional[dict] = None):
     """(depois, causa) de uma linha mensal nova pela regra de estrutura e, ou para (SystemExit) se o documento lido na linha contradiz a estrutura que
     o documento da regra provou. A linha sem documento de quantidade e sem valor fica como está (None, None). Fica NA com causa: a linha sem valor-base
     (linha_sem_valor) e a classe sem preço, com preço não positivo ou estimado (classe_sem_preco), nos dois tipos."""
     regra, cid, me = e["regra"], e["company_id"], _num(r["me_documental"])
+    if "fim" in e and r["a"] >= date.fromisoformat(e["fim"]):
+        return None, None  # a estrutura terminou com o documento de fim
+    if regra["tipo"] in TIPOS_COM_UNIT:
+        return _estrutura_unit(r, e, precos)
+    if regra["tipo"] == "direitos_economicos":
+        classe, base = regra["classe"], regra["classe_do_preco"]
+        q = _num(r.get("q_" + classe))
+        if q is None and me is None:
+            return None, None
+        if q is not None and q > 0 and not r.get("estimada_" + classe):
+            raise SystemExit(f"estrutura contradita: {cid} {r['ano_mes']}: a {classe} tem preço próprio na linha; a regra de {ESTRUTURAIS} (direitos "
+                             f"econômicos pela {base}) vale só com a {classe} sem negociação: o caso vai à curadoria")
+        if not q or q <= 0:
+            return None, None
+        if me is None:
+            return None, "estrutural:NA:linha_sem_valor"
+        p = _num(r.get("p_" + base))
+        if p is None or p <= 0 or r.get("estimada_" + base):
+            return None, "estrutural:NA:classe_sem_preco"
+        v = _me_classe(r, classe, p)
+        return me - v + v * float(regra["numerador"]) / float(regra["denominador"]), "estrutural:direitos_economicos"
     if regra["tipo"] == "classe_a_somar":
         q = _num(r.get(regra["coluna_quantidade"]))
         if q is None and me is None:
@@ -1867,31 +1945,56 @@ DIVERGENCIA_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "camada": p
                       "me_linha_base": pl.Float64, "caso": pl.String}
 
 
+CAMADAS_ORDEM = ("correcao_v12_3", "correcao_v15", "correcao_v15_3", "correcao_v17", "correcao_bloco8", "correcao_auditoria", "unica_A")
+
+
+def _cadeias(reg: pl.DataFrame) -> list:
+    """As linhas do registro por companhia e mês, como cadeias: a ordem é a das camadas (CAMADAS_ORDEM, as históricas; depois, as novas na ordem do
+    arquivo), e cada antes tem de ser o depois da anterior (a camada seguinte corrigiu a tabela já corrigida). Cadeia quebrada para."""
+    ordem = {c: i for i, c in enumerate(CAMADAS_ORDEM)}
+    out = []
+    for (cid, mes), g in reg.group_by("company_id", "ano_mes", maintain_order=True):
+        linhas = sorted(g.iter_rows(named=True), key=lambda x: (ordem.get(x["camada"], len(ordem)), x["@o"]))
+        for x, y in zip(linhas, linhas[1:]):
+            if _igual(x["depois"], y["antes"], TOL) is False:
+                raise SystemExit(f"{ERRO_PROVADO}: {cid} {mes}: o antes da camada {y['camada']} não é o depois da {x['camada']} (cadeia quebrada)")
+        out.append(linhas)
+    return out
+
+
 def erro_provado_base_inteira(tabela: pl.DataFrame, erro_provado: pl.DataFrame):
-    """O registro do erro provado contra a linha-base nova inteira (passo 1). Devolve (fix, ja_na_base, divergentes, ainda_nao_aplicavel)."""
-    if erro_provado.select("company_id", "ano_mes").is_duplicated().any():
-        raise SystemExit(f"{ERRO_PROVADO}: companhia e mês com mais de uma linha (camadas diferentes); na base inteira cada linha vale sozinha, deixe uma")
+    """O registro do erro provado contra a linha-base nova inteira (passo 1). As linhas da mesma companhia e mês formam uma cadeia (_cadeias): a base
+    igual a um antes da cadeia: vale o último depois a partir dali; senão, igual ao último depois, já traz a correção (só lista); outro valor, ou sem a
+    linha na base, é divergência (decisão de 08/12/2026: para, com a lista). Devolve (fix, ja_na_base, divergentes, ainda_nao_aplicavel)."""
     mensal = tabela.filter(pl.col("finalidade") == "mensal")
     fim = mensal["ano_mes"].max()
     reg = erro_provado.with_row_index("@o").with_columns(pl.col("antes", "depois").cast(pl.Float64))
     futuro = reg.filter(pl.col("ano_mes") > fim).select("company_id", "ano_mes", "camada").sort("company_id", "ano_mes", "camada")
-    j = (reg.filter(pl.col("ano_mes") <= fim)
-         .join(mensal.select("company_id", "ano_mes", pl.col("me_documental").cast(pl.Float64).alias("me_linha_base"), pl.lit(True).alias("@tem")),
-               on=["company_id", "ano_mes"], how="left"))
-    j = j.with_columns(pl.when(pl.col("@tem").is_null()).then(pl.lit("sem_linha_na_base"))
-                       .when(~_diferente(pl.col("me_linha_base"), pl.col("antes"))).then(pl.lit("aplica"))
-                       .when(~_diferente(pl.col("me_linha_base"), pl.col("depois"))).then(pl.lit("ja_na_base"))
-                       .otherwise(pl.lit("valor_da_base_nao_e_antes_nem_depois")).alias("caso")).sort("@o")
-    fix = j.filter(pl.col("caso") == "aplica").select(
-        "company_id", "ano_mes", pl.lit("mensal").alias("finalidade"), pl.col("antes").alias("@antes"), pl.col("depois").alias("@depois"),
-        (pl.lit("A:erro_provado:") + pl.col("camada")).alias("@correcao"),
-        pl.concat_str(pl.col("documento"), pl.lit(" | sha256 "), pl.col("sha256").fill_null("")).alias("@documento")).cast(BI_SCHEMA)
-    ja = j.filter(pl.col("caso") == "ja_na_base").select(list(DIVERGENCIA_SCHEMA)).cast(DIVERGENCIA_SCHEMA)
-    div = j.filter(pl.col("caso").is_in(["sem_linha_na_base", "valor_da_base_nao_e_antes_nem_depois"])).select(list(DIVERGENCIA_SCHEMA)).cast(DIVERGENCIA_SCHEMA)
-    return fix, ja, div, futuro
+    base = {(c, m): v for c, m, v in mensal.select("company_id", "ano_mes", pl.col("me_documental").cast(pl.Float64)).iter_rows()}
+    fix, ja, div = [], [], []
+    for linhas in _cadeias(reg.filter(pl.col("ano_mes") <= fim)):
+        cid, mes, ultimo = linhas[0]["company_id"], linhas[0]["ano_mes"], linhas[-1]
+        camadas = "+".join(x["camada"] for x in linhas)
+        reg_linha = {"company_id": cid, "ano_mes": mes, "camada": camadas, "antes": linhas[0]["antes"], "depois": ultimo["depois"]}
+        if (cid, mes) not in base:
+            div.append(reg_linha | {"me_linha_base": None, "caso": "sem_linha_na_base"})
+            continue
+        v = base[(cid, mes)]
+        k = next((i for i, x in enumerate(linhas) if _igual(v, x["antes"], TOL)), None)  # o antes vence: a linha nula que continua nula é decidida
+        if k is None and _igual(v, ultimo["depois"], TOL):
+            ja.append(reg_linha | {"me_linha_base": v, "caso": "ja_na_base"})
+            continue
+        if k is None:
+            div.append(reg_linha | {"me_linha_base": v, "caso": "valor_da_base_nao_e_antes_nem_depois"})
+            continue
+        resto = linhas[k:]
+        fix.append({"company_id": cid, "ano_mes": mes, "finalidade": "mensal", "@antes": v, "@depois": ultimo["depois"],
+                    "@correcao": "A:erro_provado:" + "+".join(x["camada"] for x in resto),
+                    "@documento": " || ".join(f"{x['documento']} | sha256 {x['sha256'] or ''}" for x in resto)})
+    return (pl.DataFrame(fix, schema=BI_SCHEMA), pl.DataFrame(ja, schema=DIVERGENCIA_SCHEMA), pl.DataFrame(div, schema=DIVERGENCIA_SCHEMA), futuro)
 
 
-def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas: set):
+def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas: set, precos: Optional[dict] = None):
     """As correções de estrutura e as pendentes (passo 2) em todos os meses: cada entrada só vale nas linhas mensais com a >= entrega (o documento
     que a prova já estava entregue). Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
     já mostra a estrutura (a classe fora do conjunto com quantidade, na classe_a_somar; a quantidade lida, na escala_classe), que vão à curadoria."""
@@ -1906,17 +2009,18 @@ def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas:
             for r in mensal.filter(pl.col("company_id") == e["company_id"]).sort("ano_mes").iter_rows(named=True):
                 if (r["company_id"], r["ano_mes"]) in decididas:
                     continue
-                if r["a"] < entrega:
-                    regra = e.get("regra")
-                    if regra is not None and r["me_documental"] is not None and (
-                            (regra["tipo"] == "classe_a_somar" and (_num(r.get(regra["coluna_quantidade"])) or 0) > 0)
-                            or (regra["tipo"] == "escala_classe" and _num(r.get("q_" + regra["classe"])) is not None
-                                and abs(_num(r.get("q_" + regra["classe"])) - float(regra["quantidade_lida"])) <= 0.5)):
-                        antes.append({k: r[k] for k in KEY} | {"me_documental": r["me_documental"], "caso": "estrutura_antes_da_prova",
-                                                              "entrega_da_prova": entrega})
+                if r["a"] < entrega:  # sem prova em a: a linha que a regra mudaria só vai à curadoria
+                    if e.get("regra") is not None and r["me_documental"] is not None:
+                        try:
+                            depois, causa = _estrutura(r, e, precos)
+                        except SystemExit:  # a linha não mostra a estrutura
+                            depois, causa = None, None
+                        if causa and depois is not None:
+                            antes.append({k: r[k] for k in KEY} | {"me_documental": r["me_documental"], "caso": "estrutura_antes_da_prova",
+                                                                  "entrega_da_prova": entrega})
                     continue
                 if lista == "regras":
-                    depois, causa = _estrutura(r, e)
+                    depois, causa = _estrutura(r, e, precos)
                     doc = f"{e['documento']} | sha256 {e['sha256']} | lido {r.get('tipo_doc_PN')} {r.get('doc_PN')}"
                 else:
                     depois, causa = None, "estrutural:NA:" + e["causa"]
@@ -1925,6 +2029,22 @@ def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas:
                     rows.append({k: r[k] for k in KEY} | {"@antes": r["me_documental"], "@depois": depois, "@correcao": causa, "@documento": doc})
     antes_schema = {**{k: pl.String for k in KEY}, "me_documental": pl.Float64, "caso": pl.String, "entrega_da_prova": pl.Date}
     return pl.DataFrame(rows, schema=BI_SCHEMA), pl.DataFrame(antes, schema=antes_schema)
+
+
+def ler_cotacoes_unit(caminho, estruturais: dict) -> dict:
+    """{(ticker, data): fechamento sem ajuste} das units citadas pelas regras de estrutura, do parquet de COTACOES_UNIT (uma linha por ticker e
+    pregão, close_per_unit já dividido pelo fator de cotação). Um pregão repetido para (a fonte tem de ter uma linha por ticker e data)."""
+    units = sorted({e["regra"]["unit"] for e in estruturais["regras"] if e["regra"]["tipo"] in TIPOS_COM_UNIT})
+    if not units:
+        return {}
+    c = pl.read_parquet(caminho, columns=["ticker", "date", "close_per_unit"]).filter(pl.col("ticker").is_in(units))
+    c = c.with_columns(pl.col("date").cast(pl.String).str.to_date("%Y-%m-%d"))
+    if c.select("ticker", "date").is_duplicated().any():
+        raise SystemExit(f"{caminho}: pregão repetido de uma unit")
+    faltam = [u for u in units if u not in set(c["ticker"])]
+    if faltam:
+        raise SystemExit(f"{caminho}: sem cotação das units {faltam}")
+    return {(t, d): v for t, d, v in c.iter_rows()}
 
 
 def parte_b_base_inteira(tabela: pl.DataFrame, decididas: set, fre_lido: list, fre_documentos: list, eventos: pl.DataFrame,
@@ -1984,7 +2104,8 @@ def diferencas_vigente(tabela: pl.DataFrame, vigente: pl.DataFrame) -> pl.DataFr
 
 
 def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estruturais: dict, regras: dict, conferidos: dict, fre_lido: list,
-                          fre_documentos: list, eventos: pl.DataFrame, emissores: pl.DataFrame, capital=None, patrimonio=None) -> dict:
+                          fre_documentos: list, eventos: pl.DataFrame, emissores: pl.DataFrame, capital=None, patrimonio=None,
+                          precos_unit: Optional[dict] = None) -> dict:
     """Os passos 1 a 4 sobre a linha-base nova inteira, em memória. Sem capital e patrimonio, C não roda (quem chama diz por quê). Para (SystemExit)
     na divergência do erro provado, com a lista em 'divergentes' da exceção (ErroProvadoDivergente)."""
     sobra = [c for c in base.columns if c in COLUNAS_DE_CORRECAO]
@@ -2000,7 +2121,7 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
     if div.height and ERRO_PROVADO_DIVERGENTE == "parar":
         raise ErroProvadoDivergente(div)
     decididas = set(fix_a.select("company_id", "ano_mes").iter_rows())
-    fix_e, antes_da_prova = estruturais_base_inteira(base, estruturais, decididas)
+    fix_e, antes_da_prova = estruturais_base_inteira(base, estruturais, decididas, precos_unit)
     decididas |= set(fix_e.select("company_id", "ano_mes").iter_rows())
     decisoes = pl.concat([fix_a, fix_e])
     cur = aplicar_base_inteira(base, decisoes)
@@ -2055,6 +2176,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     for i, p in enumerate(fre_pastas, 1):
         arquivos[f"fre_{i}_lido"], arquivos[f"fre_{i}_documentos"] = p / FRE_LIDO, p / FRE_DOCUMENTOS
     arquivos |= {"eventos": ev_pasta / EVENTOS_ARQUIVO, "emissores": ev_pasta / EMISSORES_ARQUIVO}
+    if any(e["regra"]["tipo"] in TIPOS_COM_UNIT for e in estruturais["regras"]):
+        arquivos["cotacoes_unit"] = _caminho(COTACOES_UNIT, raiz)
     if comparar is not None:
         arquivos["comparar"] = _caminho(comparar, raiz)
     faltam = [f"{k}: {p}" for k, p in arquivos.items() if not p.is_file()]
@@ -2082,7 +2205,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
         out = calcular_base_inteira(nova, erro_provado, estruturais, regras, conferidos,
                                     [_ler_csv(arquivos[f"fre_{i}_lido"], **texto) for i in range(1, len(fre_pastas) + 1)],
                                     [_ler_csv(arquivos[f"fre_{i}_documentos"], **texto) for i in range(1, len(fre_pastas) + 1)],
-                                    pl.read_parquet(arquivos["eventos"]), pl.read_parquet(arquivos["emissores"]), capital, pat)
+                                    pl.read_parquet(arquivos["eventos"]), pl.read_parquet(arquivos["emissores"]), capital, pat,
+                                    ler_cotacoes_unit(arquivos["cotacoes_unit"], estruturais) if "cotacoes_unit" in arquivos else None)
     except ErroProvadoDivergente as e:
         lista = saida.with_name(saida.name + ".erro_provado_divergente.csv")
         lista.parent.mkdir(parents=True, exist_ok=True)
