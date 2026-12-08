@@ -187,9 +187,20 @@ def validar_regras(regras: dict) -> dict:
 
 
 def validar_conferidos(conferidos: dict) -> dict:
-    """conferidos.json: salto_conferido e fator_provado, listas de {company_id, ano_mes, documentos, motivo}; documento e motivo obrigatórios."""
-    if set(conferidos) - {"id", "data", "nota", "salto_conferido", "fator_provado"} or not {"salto_conferido", "fator_provado"} <= set(conferidos):
-        raise SystemExit("conferidos.json: as listas são salto_conferido e fator_provado")
+    """conferidos.json: salto_conferido e fator_provado, listas de {company_id, ano_mes, documentos, motivo}; documento e motivo obrigatórios.
+    tesouraria_conferida (opcional): {company_id, documento, motivo}, o documento cuja tesouraria o controle da escala aponta e que foi lido e está
+    certo (a tesouraria é mesmo essa)."""
+    if (set(conferidos) - {"id", "data", "nota", "salto_conferido", "fator_provado", TESOURARIA_CONFERIDA}
+            or not {"salto_conferido", "fator_provado"} <= set(conferidos)):
+        raise SystemExit(f"conferidos.json: as listas são salto_conferido, fator_provado e {TESOURARIA_CONFERIDA} (opcional)")
+    vistos = set()
+    for e in conferidos.get(TESOURARIA_CONFERIDA, []):
+        if not e.get("company_id") or not str(e.get("documento") or "").strip() or not str(e.get("motivo") or "").strip():
+            raise SystemExit(f"conferidos.json, {TESOURARIA_CONFERIDA}: {e.get('company_id')} {e.get('documento')} sem documento ou motivo")
+        k = (e["company_id"], str(e["documento"]))
+        if k in vistos:
+            raise SystemExit(f"conferidos.json, {TESOURARIA_CONFERIDA}: {k} repetido")
+        vistos.add(k)
     for lista in ("salto_conferido", "fator_provado"):
         vistos = set()
         for e in conferidos[lista]:
@@ -1024,6 +1035,90 @@ def montar_erro_provado(raiz: Optional[Path] = None, fontes: Optional[Path] = No
     return validar_erro_provado(reg)
 
 
+# --- controle da tesouraria em escala trocada (decisão do pesquisador de 08/12/2026, "Registrar e criar controle") ----------------------------------
+# Mecanismo: a composição do capital do ITR e da DFP vem em milhares ou em unidades. Algumas companhias informam o capital em milhares e a tesouraria
+# em unidades no mesmo formulário (Grupo Casas Bahia, ITR 2T21: 1.597.354 mil ações e 300.000 em tesouraria, contra 300 nos ITR vizinhos); a
+# leitura multiplica as duas por 1.000 e tira da quantidade em circulação ações que não existem. Regra igual para todas: por classe, na sequência
+# dos documentos da tesouraria de cada companhia, o documento cuja tesouraria passa de TES_FRACAO_MIN das emitidas e fica entre TES_FAIXA vezes
+# 1.000 vezes a tesouraria do documento vizinho mais próximo com tesouraria diferente é suspeito. Cada linha mensal que usa um documento suspeito
+# tem de estar no registro do erro provado (a correção com documento) ou o documento em conferidos.json, tesouraria_conferida (lido e certo);
+# senão a execução grava a lista ao lado da saída e para.
+
+TESOURARIA_CONFERIDA = "tesouraria_conferida"
+TES_FRACAO_MIN = 0.05
+TES_FAIXA = (0.2, 5.0)
+TES_CLASSES = ("ON", "PN")
+TESOURARIA_ESCALA_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "classe": pl.String, "documento": pl.String, "emitidas": pl.Float64,
+                            "tesouraria": pl.Float64, "documento_vizinho": pl.String, "tesouraria_vizinho": pl.Float64}
+
+
+def tesouraria_escala_suspeita(tabela: pl.DataFrame) -> pl.DataFrame:
+    """As linhas mensais que usam um documento de tesouraria suspeito de escala trocada (regra acima). O documento da tesouraria é tes_doc_<classe>
+    e, sem ele, doc_<classe>. Uma classe sem as colunas tes_, emitidas_ e doc_ não entra."""
+    mensal = tabela.filter(pl.col("finalidade") == "mensal").sort("company_id", "ano_mes")
+    out = []
+    for k in TES_CLASSES:
+        if not {f"tes_{k}", f"emitidas_{k}", f"doc_{k}"} <= set(mensal.columns):
+            continue
+        doc = pl.coalesce(pl.col(f"tes_doc_{k}").cast(pl.String), pl.col(f"doc_{k}").cast(pl.String)) if f"tes_doc_{k}" in mensal.columns else pl.col(f"doc_{k}").cast(pl.String)
+        x = mensal.select("company_id", "ano_mes", doc.alias("documento"), pl.col(f"emitidas_{k}").cast(pl.Float64).alias("emitidas"),
+                          pl.col(f"tes_{k}").cast(pl.Float64).alias("tesouraria")).filter(pl.col("documento").is_not_null() & pl.col("emitidas").is_not_null())
+        docs = x.unique(["company_id", "documento"], keep="first", maintain_order=True)
+        suspeitos = {}
+        for (cid,), g in docs.group_by("company_id", maintain_order=True):
+            r = g.rows(named=True)
+            for i, d in enumerate(r):
+                t, e = d["tesouraria"] or 0.0, d["emitidas"] or 0.0
+                if not (t > 0 and e > 0 and t / e > TES_FRACAO_MIN):
+                    continue
+                for rng in (range(i - 1, -1, -1), range(i + 1, len(r))):
+                    v = next((r[j] for j in rng if (r[j]["tesouraria"] or 0) > 0 and r[j]["tesouraria"] != t), None)
+                    if v is not None and TES_FAIXA[0] <= t / 1000 / v["tesouraria"] <= TES_FAIXA[1]:
+                        suspeitos[(cid, d["documento"])] = (v["documento"], v["tesouraria"])
+                        break
+        for r in x.iter_rows(named=True):
+            v = suspeitos.get((r["company_id"], r["documento"]))
+            if v is not None:
+                out.append(r | {"classe": k, "documento_vizinho": v[0], "tesouraria_vizinho": v[1]})
+    return pl.DataFrame(out, schema=TESOURARIA_ESCALA_SCHEMA).select(list(TESOURARIA_ESCALA_SCHEMA)).sort("company_id", "ano_mes", "classe")
+
+
+class TesourariaEscalaSuspeita(SystemExit):
+    """Linhas que usam documento de tesouraria suspeito de escala trocada sem erro provado nem conferência: leva a lista para quem chama gravá-la."""
+
+    def __init__(self, lista: pl.DataFrame):
+        self.lista = lista
+        docs = lista.select("company_id", "documento").unique(maintain_order=True)
+        super().__init__(f"tesouraria em escala trocada: {lista.height} linhas mensais ({docs.height} documentos) usam tesouraria suspeita sem erro "
+                         f"provado nem tesouraria_conferida, por exemplo {docs.head(5).rows()}; vão à curadoria")
+
+
+def conferir_tesouraria_escala(tabela: pl.DataFrame, erro_provado: pl.DataFrame, conferidos: dict, desde: str = "1900-01") -> pl.DataFrame:
+    """O controle: as linhas suspeitas (meses depois de desde) sem linha no registro do erro provado nem documento em tesouraria_conferida param
+    a execução (TesourariaEscalaSuspeita). Devolve as suspeitas resolvidas, com a causa, para o manifest."""
+    sus = tesouraria_escala_suspeita(tabela).filter(pl.col("ano_mes") > desde)
+    reg = erro_provado.select("company_id", "ano_mes", pl.col("camada").alias("@camada")).group_by("company_id", "ano_mes").agg(pl.col("@camada").first())
+    conf = pl.DataFrame([{"company_id": e["company_id"], "documento": str(e["documento"])} for e in conferidos.get(TESOURARIA_CONFERIDA, [])],
+                        schema={"company_id": pl.String, "documento": pl.String}).with_columns(pl.lit(True).alias("@conferida"))
+    j = sus.join(reg, on=["company_id", "ano_mes"], how="left").join(conf, on=["company_id", "documento"], how="left")
+    falta = j.filter(pl.col("@camada").is_null() & pl.col("@conferida").is_null())
+    if falta.height:
+        raise TesourariaEscalaSuspeita(falta.select(list(TESOURARIA_ESCALA_SCHEMA)))
+    return j.select(*TESOURARIA_ESCALA_SCHEMA, pl.when(pl.col("@camada").is_not_null()).then(pl.lit("erro_provado:") + pl.col("@camada"))
+                    .otherwise(pl.lit(TESOURARIA_CONFERIDA)).alias("resolvida_por"))
+
+
+def _gravar_tesouraria_suspeita(saida: Path, lista: pl.DataFrame) -> Path:
+    caminho = saida.with_name(saida.name + ".tesouraria_escala_suspeita.csv")
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    lista.write_csv(caminho)
+    return caminho
+
+
+def _contagem_tesouraria(resolvida: pl.DataFrame) -> dict:
+    return {"linhas": resolvida.height, "por_causa": {k: n for k, n in resolvida.group_by("resolvida_por").len().sort("resolvida_por").iter_rows()}}
+
+
 # --- mês novo: correções de estrutura (D3) --------------------------------------------------------------------------------------------------------
 
 ESTRUTURAIS = "estruturais.json"
@@ -1810,7 +1905,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     valor mudou), logs_marca.json, cobertura.json e manifest.json."""
     raiz = Path(raiz or _raiz())
     regras_pasta = _caminho(regras_pasta, raiz)
-    regras, _ = ler_regras(regras_pasta)
+    regras, conferidos_tes = ler_regras(regras_pasta)
     estruturais = ler_estruturais(regras_pasta)
     erro_provado = ler_erro_provado(regras_pasta)
     arquivos = {"base": _caminho(base, raiz), "anterior": _caminho(anterior, raiz)}
@@ -1842,6 +1937,10 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
                              f"linhas vigentes depois dele têm correção ({perdidas.select('company_id', 'ano_mes').head(5).rows()}...); "
                              "a troca perderia as decisões que não estão no registro: congele até o último mês completo")
     emendada, dif = emendar(vigente, nova, u, regras)
+    try:  # a sequência de documentos vem da tabela emendada; só as linhas novas são conferidas
+        tes_resolvida = conferir_tesouraria_escala(emendada, erro_provado, conferidos_tes, u)
+    except TesourariaEscalaSuspeita as e:
+        raise SystemExit(f"{e.code} (lista completa em {_gravar_tesouraria_suspeita(_caminho(saida, raiz), e.lista)})") from None
     decisoes = decisoes_mes_novo(emendada, u, erro_provado, estruturais)
     tabela = aplicar_mes_novo(emendada, decisoes)
     fontes_c, teste_c = {}, None
@@ -1905,6 +2004,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
                 "retiradas_sem_linha_nova": dif.filter(pl.col("tipo") == "retirada_sem_linha_nova").height,
                 "casos_para_curadoria": casos.height,
                 "erro_provado_congelado_nao_aplicado": passado_reg.height,
+                "tesouraria_escala_resolvida": _contagem_tesouraria(tes_resolvida),
                 "erro_provado_ainda_nao_aplicavel": {"ultimo_mes_da_base": _ultimo_mes_da_base(tabela, u), "linhas": futuro_reg.height,
                                                      "lista": [list(r) for r in futuro_reg.iter_rows()],
                                                      "regra": "linha do registro de mês posterior ao último mês da linha-base nova: vale quando a base "
@@ -2117,6 +2217,7 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
     if base.select(KEY).is_duplicated().any():
         raise SystemExit("linha-base nova com linha repetida (company_id, ano_mes, finalidade)")
     conferir_data_de_conhecimento(base)
+    tes_resolvida = conferir_tesouraria_escala(base, erro_provado, conferidos)
     fix_a, ja, div, futuro = erro_provado_base_inteira(base, erro_provado)
     if div.height and ERRO_PROVADO_DIVERGENTE == "parar":
         raise ErroProvadoDivergente(div)
@@ -2138,7 +2239,7 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
         decisoes = pl.concat([decisoes, fix_c])
         cur = aplicar_base_inteira(base, decisoes)
     return {"tabela": cur, "decisoes": decisoes, "erro_provado_ja_na_base": ja, "erro_provado_ainda_nao_aplicavel": futuro,
-            "estrutura_antes_da_prova": antes_da_prova, "contagens_b": contagens_b, "teste_c": teste_c}
+            "estrutura_antes_da_prova": antes_da_prova, "contagens_b": contagens_b, "teste_c": teste_c, "tesouraria_escala_resolvida": tes_resolvida}
 
 
 class ErroProvadoDivergente(SystemExit):
@@ -2212,6 +2313,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
         lista.parent.mkdir(parents=True, exist_ok=True)
         e.divergentes.write_csv(lista)
         raise SystemExit(f"{e.code} (lista completa em {lista})") from None
+    except TesourariaEscalaSuspeita as e:
+        raise SystemExit(f"{e.code} (lista completa em {_gravar_tesouraria_suspeita(saida, e.lista)})") from None
     tabela = out["tabela"]
     cob = [cobertura(tabela, m) for m in meses_cobertura]
     completos = meses_completos(tabela)
@@ -2249,6 +2352,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
                 "erro_provado_divergente": ERRO_PROVADO_DIVERGENTE,
                 "correcoes_por_tipo_e_mudanca": {f"{c}|{k}": n for c, k, n in correcoes.group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()},
                 "erro_provado_ja_na_base": out["erro_provado_ja_na_base"].height,
+                "tesouraria_escala_resolvida": _contagem_tesouraria(out["tesouraria_escala_resolvida"]),
                 "erro_provado_ainda_nao_aplicavel": {"ultimo_mes_da_base": tabela.filter(pl.col("finalidade") == "mensal")["ano_mes"].max(),
                                                      "linhas": futuro.height, "lista": [list(r) for r in futuro.iter_rows()]},
                 "estrutura_antes_da_prova": out["estrutura_antes_da_prova"].height,
