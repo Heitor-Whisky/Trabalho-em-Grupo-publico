@@ -61,3 +61,16 @@ def test_a_replaced_row_must_be_in_the_main_sample():
 def test_without_the_key_the_table_has_no_replacement_column():
     table, lines = run([{"company_id": "B", "formation_date": "2025-09-30", "return_pct": -92.623}])
     assert "replaces_main_row" not in table and "replaced_rows" not in lines[0]
+
+
+def test_last_trade_exit_takes_the_delisting_returns_in_its_own_scenario(monkeypatch):
+    # B1 of 08/12/2026: a main-sample window priced at the last trade (no documented value) is replaced by the assumed return.
+    from marketdata.services.preparation import scenarios
+    monkeypatch.setattr(scenarios.qf, "delisting_rows", lambda state, audit: audit.iloc[:0])
+    sample = SAMPLE.assign(price_source="last_trade_marked")
+    spec = {"delisting": {"returns_pct": [], "last_trade_returns_pct": [-100]}}
+    table, lines = extra_row_scenarios(spec, AUDIT, sample, pd.DataFrame(), [], CFG, {})
+    assert table.scenario.tolist() == ["deslistagem_ultimo_negocio_menos_100"] and table.return_future_pct.tolist() == [-100.0]
+    assert (lines[0]["observations"], lines[0]["replaced_rows"], lines[0]["mean_return_pct"]) == (1, 1, -100.0)
+    table, lines = extra_row_scenarios(spec, AUDIT, SAMPLE.assign(price_source="b3_cotahist_total_return"), pd.DataFrame(), [], CFG, {})
+    assert lines[0]["replaced_rows"] == 0

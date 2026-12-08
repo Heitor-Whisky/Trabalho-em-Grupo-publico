@@ -17,7 +17,16 @@ convention as Yahoo's adjusted close:
     g_k = P_k * ratio_k / (P_{k-1} - D_k)
 
 with P the unadjusted close per share, D_k the cash per old share and ratio_k the new shares
-per old share of the events whose last "com" date is in [d_{k-1}, d_k). When a bar (after days
+per old share of the events whose last "com" date is in [d_{k-1}, d_k).
+
+Optional ``cash_formula="canonical"`` (decision of 08/12/2026, second stress battery B4), the textbook
+total return with the cash received on the ex day:
+
+    g_k = (P_k * ratio_k + D_k) / P_{k-1}
+
+The default (``"reinvest"``) keeps the formula above, which reinvests the cash at the ex-day close and
+overstates the return of a large distribution (SYNE3 2021-09: 48.9% instead of 32.6%). Both formulas break
+the series where the cash is not below the previous close. When a bar (after days
 without trades) carries both a share-ratio event and a cash event with a later "com" date, that
 cash was declared per new share and is converted to old shares by the ratio. The adjusted close is
 anchored backwards: the last bar of each segment equals its unadjusted close.
@@ -41,6 +50,7 @@ RATIO_MARKS, BREAK_MARKS = "BG", "CS"
 BREAK_REASONS = ("recorded_event_without_ratio", "cash_not_below_previous_close", "unrecorded_stock_event", "spinoff_or_subscription",
                  "lineage_exchange", "unrecorded_cash_event")
 CASH_MARKS = "DJR"
+CASH_FORMULAS = ("reinvest", "canonical")
 
 
 def _number(column):
@@ -117,9 +127,21 @@ def ex_marks(share_spec):
                                                 .str.replace(r"^\*", "").str.slice(1)).list.join(""))
 
 
-def total_return(bars, cash, stock, marker_breaks=False, junction_break_log=None):
+def gross_return(previous, cash_formula="reinvest"):
+    """Daily gross return of a bar from its close, share_ratio and cash_per_share and the previous close (module docstring)."""
+    if cash_formula not in CASH_FORMULAS:
+        raise ValueError(f"cash_formula desconhecida: {cash_formula}")
+    if cash_formula == "reinvest":
+        return pl.col("close") * pl.col("share_ratio") / (previous - pl.col("cash_per_share"))
+    return (pl.col("close") * pl.col("share_ratio") + pl.col("cash_per_share")) / previous
+
+
+def total_return(bars, cash, stock, marker_breaks=False, junction_break_log=None, cash_formula="reinvest"):
     """Adjusted close per bar (see module docstring) with the cash per share, share ratio,
-    adjustment segment and break reason at each bar; also returns the bound events."""
+    adjustment segment and break reason at each bar; also returns the bound events.
+    ``cash_formula``: ``"reinvest"`` (default, v17) or ``"canonical"`` (see the module docstring)."""
+    if cash_formula not in CASH_FORMULAS:
+        raise ValueError(f"cash_formula desconhecida: {cash_formula}")
     bound = bind_events(bars, cash, stock).with_row_index("_event")
     # Cash declared after a share-ratio event bound to the same bar is per new share: convert to old shares.
     ratios = bound.filter((pl.col("kind") == "stock") & ~pl.col("breaks_series")).select(
@@ -143,6 +165,7 @@ def total_return(bars, cash, stock, marker_breaks=False, junction_break_log=None
                        pl.col("ratio_event").fill_null(False), pl.col("cash_event").fill_null(False))
          .with_columns(pl.col("close").shift(1).over("provider_symbol").alias("_previous")))
     denominator = pl.col("_previous") - pl.col("cash_per_share")
+    gross = gross_return(pl.col("_previous"), cash_formula)
     reason = (pl.when(pl.col("event_break")).then(pl.lit(BREAK_REASONS[0]))
               .when((pl.col("bar") > 0) & ~(denominator > 0)).then(pl.lit(BREAK_REASONS[1])))
     if marker_breaks or junction_break_log is not None:
@@ -160,12 +183,12 @@ def total_return(bars, cash, stock, marker_breaks=False, junction_break_log=None
                       .when(pl.col("distribution_changed") & pl.col("ex_marks").str.contains(f"[{CASH_MARKS}]") & ~pl.col("cash_event"))
                       .then(pl.lit(BREAK_REASONS[5])))
         if junction_break_log is not None:
-            jump = (pl.col("close") * pl.col("share_ratio") / denominator).log().abs()
+            jump = gross.log().abs()
             reason = reason.when((pl.col("bar") > 0) & ~same & (jump > junction_break_log)).then(pl.lit(BREAK_REASONS[4]))
     b = b.with_columns(reason.alias("break_reason")).with_columns(pl.col("break_reason").is_not_null().alias("break_here")).with_columns(
         pl.col("break_here").cast(pl.Int64).cum_sum().over("provider_symbol").alias("adjustment_segment"),
         pl.when((pl.col("bar") == 0) | pl.col("break_here")).then(0.0)
-        .otherwise((pl.col("close") * pl.col("share_ratio") / denominator).log()).alias("_log"))
+        .otherwise(gross.log()).alias("_log"))
     b = b.with_columns(pl.col("_log").cum_sum().over("provider_symbol", "adjustment_segment").alias("_cum"))
     segment = ["provider_symbol", "adjustment_segment"]
     b = b.with_columns((pl.col("close").last().over(segment) * (pl.col("_cum") - pl.col("_cum").last().over(segment)).exp()).alias("adjusted_close"))

@@ -65,12 +65,15 @@ B3_SOURCE = "b3_cotahist_total_return"
 DOCUMENTAL_SOURCE = "documental_reconstruction"
 OPA_SOURCE = "opa_cash_exit"
 SUCCESSION_SOURCE = "documental_code_succession"
+EXCHANGE_SOURCE = "documental_share_exchange"  # decision B1 of 08/12/2026: delisting by share exchange
+LAST_TRADE_SOURCE = "last_trade_marked"  # decision B1 of 08/12/2026: delisting without a documented value, at the last trade
 CORRECTION_COLUMNS = ["return_original", "entry_adjusted_original", "exit_adjusted_original", "return_correction", "return_correction_evidence"]
 # Only with a ``correction_type`` column in the corrections (v11); earlier corrections keep the columns above.
 TYPED_CORRECTION_COLUMNS = ["return_correction_type", "return_suspension"]
 CORRECTION_TYPES = {"b3_series": B3_SOURCE, "documental": DOCUMENTAL_SOURCE, "opa_cash_exit": OPA_SOURCE, "suspend": None,
                     "succession_documental": SUCCESSION_SOURCE,  # v11.1: window crossing a documented code succession
-                    "succession_documental_rights": SUCCESSION_SOURCE}  # v12.1: the same, with subscription rights in the exit value
+                    "succession_documental_rights": SUCCESSION_SOURCE,  # v12.1: the same, with subscription rights in the exit value
+                    "delisting_exchange": EXCHANGE_SOURCE, "delisting_last_trade": LAST_TRADE_SOURCE}  # decision B1 of 08/12/2026
 SUSPENDED_STATUS = "suspended_by_review"
 REASONS = ["on_selected", "pn_fallback", "unit_fallback", "below_threshold", "history_incomplete", "no_yahoo_series", "no_listed_candidate"]
 
@@ -413,6 +416,12 @@ def _apply_typed(returns, corrections, source=None, strict=True):
     ratio, cash events added, B3 volume at both ends. ``succession_documental_rights`` (v12.1): the same window with subscription
     rights distributed inside it, valued in the exit at their observed price (e.g. Contax 31/12/2019, LIQO3 > ATMP3 and LIQO1); same
     source and checks as ``succession_documental``, its own type label.
+    Delisting exits (decision B1 of 08/12/2026, PENDENCIAS 0q; built by ``return_rules.delisting_corrections``):
+    ``delisting_exchange``: the share leaves the exchange for shares of another company; the exit value is the documented exchange ratio
+    times the acquirer's value at the window exit (its total return from the last session of the delisted share), B3 volume at both ends
+    (the acquirer's at the exit). ``delisting_last_trade``: an exit without a documented value (bankruptcy, liquidation, cancellation
+    without an offer); the exit value is the last trade, held to the window's exit, B3 volume at entry only; the base marks these rows
+    and its delisting scenario gives them the assumed returns. A delisting without a document is a ``suspend`` row (NA with the cause).
     Every typed row must carry the window's own entry and exit dates and its evidence; the provider return
     need not exist. Replaced rows take the type's price source and are marked traded and observed.
     """
@@ -448,7 +457,8 @@ def _apply_typed(returns, corrections, source=None, strict=True):
         positive = pl.all_horizontal([p.is_finite() & (p > 0) for p in [pl.col("_c_entry_adjusted"), pl.col("_c_exit_adjusted")]])
         checks |= {"preços positivos": ~replace | positive,
                    "volume B3 na entrada": ~replace | (pl.col("_c_entry_volume") > 0),
-                   "volume B3 na saída": ~kind.is_in(["documental", "succession_documental", "succession_documental_rights"]) | (pl.col("_c_exit_volume") > 0)}
+                   "volume B3 na saída": ~kind.is_in(["documental", "succession_documental", "succession_documental_rights", "delisting_exchange"])
+                   | (pl.col("_c_exit_volume") > 0)}
         if "_c_return" in rows.columns:
             ratio = pl.col("_c_exit_adjusted") / pl.col("_c_entry_adjusted") - 1
             checks["retorno igual à razão dos valores"] = ~replace | ((pl.col("_c_return") - ratio).abs() <= 1e-9 * (1 + ratio.abs()))

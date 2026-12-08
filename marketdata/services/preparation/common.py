@@ -19,7 +19,9 @@ KNOWLEDGE_RULES = {'cutoff_and_signal','available_by_signal'}
 RETURN_SOURCES = {'b3_cotahist_total_return':'B3 COTAHIST close with B3 cash and share events (total return)',
                   'documental_reconstruction':'Documented reconstruction: B3 COTAHIST closes and observed value of distributed assets or rights (total return)',
                   'opa_cash_exit':'Cash tender offer (OPA) price paid at delisting, held to the window exit; B3 COTAHIST entry',
-                  'documental_code_succession':'Documented code succession inside the window: B3 COTAHIST entry on the old code, exit on the new code times the documented ratio, cash events added'}
+                  'documental_code_succession':'Documented code succession inside the window: B3 COTAHIST entry on the old code, exit on the new code times the documented ratio, cash events added',
+                  'documental_share_exchange':'Delisting by share exchange: B3 COTAHIST entry, exit = documented exchange ratio times the acquirer total return to the window exit',
+                  'last_trade_marked':'Delisting without a documented value: last B3 trade held to the window exit (marked; delisting scenario gives the assumed returns)'}
 
 
 LIQUIDITY_STEPS = {'invalid_liquidity_timing','liquidity_unavailable_or_below_threshold','no_listed_candidate',

@@ -28,9 +28,10 @@ from marketdata.utils.identifiers import b3_symbol_expr
 
 KEY = ["company_id", "formation_date"]
 LABEL = {"b3_series": "corrigido_para_b3", "documental": "corrigido_documental", "opa_cash_exit": "saida_opa_dinheiro",
+         "delisting_exchange": "saida_troca_acoes", "delisting_last_trade": "saida_ultimo_negocio",
          "succession_documental": "corrigido_documental", "succession_documental_rights": "corrigido_documental"}
 NEUTRAL = ["concordante", "corrigido_para_b3", "yahoo_confirmado", "somente_b3", "somente_yahoo", "repeticao", "codigo_duplo",
-           "corrigido_documental", "saida_opa_dinheiro"]
+           "corrigido_documental", "saida_opa_dinheiro", "saida_troca_acoes", "saida_ultimo_negocio"]
 SPECIAL_BDI = ["05", "06", "07", "08", "58"]
 AGREE, DIVERGE = 0.01, 0.05
 BREAK_LIMIT = 0.10  # log move of a bar that counts as strong (the revision of 30/10/2026 used it for its 29 windows)

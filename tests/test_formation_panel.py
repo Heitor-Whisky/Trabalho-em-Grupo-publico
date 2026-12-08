@@ -392,6 +392,19 @@ def test_typed_documental_and_opa_replace_the_return_with_their_source():
     assert set(TYPED_CORRECTION_COLUMNS) <= set(out.columns)
 
 
+def test_typed_delisting_exits_take_their_sources():
+    # B1 of 08/12/2026: share exchange (acquirer volume at the exit required) and last trade (no exit volume).
+    returns = returns_with_benchmark()
+    both = pl.concat([typed("delisting_exchange"), typed("delisting_last_trade", formation_date=date(2022, 6, 30), entry=date(2022, 7, 1),
+                                                         exit=date(2022, 9, 30), exit_volume=None)])
+    out = apply_return_corrections(returns, both)
+    rows = {r["return_correction_type"]: r for r in out.filter(pl.col("company_id") == "A").iter_rows(named=True) if r["return_correction_type"]}
+    assert rows["delisting_exchange"]["exit_price_source"] == "documental_share_exchange"
+    assert rows["delisting_last_trade"]["exit_price_source"] == "last_trade_marked" and rows["delisting_last_trade"]["return_status"] == "observed"
+    with pytest.raises(ValueError, match="volume B3 na saída"):
+        apply_return_corrections(returns, typed("delisting_exchange", exit_volume=None))
+
+
 def test_typed_corrections_fail_loudly():
     returns = returns_with_benchmark()
     for frame, message in [(typed("documental", exit_volume=0.0), "volume B3 na saída"), (typed("documental", entry_volume=0.0), "volume B3 na entrada"),

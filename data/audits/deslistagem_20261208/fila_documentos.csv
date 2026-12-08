@@ -1,0 +1,66 @@
+company_id,formation_date,simbolo_b3,tipo,valor_dinheiro,relacao_troca,simbolo_incorporadora,documento,sha256,publicado_em,nome,ultimo_pregao_b3,situacao
+BR_CVM_016390,2012-06-30,TAMM4.B3,"","","","","","","",TAM S.A.,2012-07-18,a_documentar
+BR_CVM_021776,2012-06-30,PRTX3.B3,"","","","","","","",PORTX OPERAÇÕES PORTUÁRIAS S.A.,2012-08-17,a_documentar
+BR_CVM_020486,2012-09-30,CCIM3.B3,"","","","","","","",CAMARGO CORREA DESENVOLVIMENTO  IMOBILIARIO SA,2012-10-18,a_documentar
+BR_CVM_021172,2013-03-31,AMIL3.B3,"","","","","","","",AMIL PARTICIPAÇÕES S/A,2013-05-08,a_documentar
+BR_CVM_018112,2013-09-30,AMBV3.B3,"","","","","","","",COMPANHIA DE BEBIDAS DAS AMÉRICAS-AMBEV,2013-11-08,a_documentar
+BR_CVM_018961,2014-06-30,AEDU3.B3,"","","","","","","",ANHANGUERA EDUCACIONAL PARTICIPAÇÕES S.A.,2014-07-03,a_documentar
+BR_CVM_020265,2014-09-30,BISA3.B3,"","","","","","","",BROOKFIELD INCORPORAÇÕES S.A.,2015-01-02,a_documentar
+BR_CVM_022381,2014-09-30,AUTM3.B3,"","","","","","","",AUTOMETAL S/A,2014-10-13,a_documentar
+BR_CVM_020907,2015-03-31,BHGR3.B3,"","","","","","","",BHG S.A. - BRAZIL HOSPITALITY GROUP,2015-06-08,a_documentar
+BR_CVM_004057,2015-09-30,CRUZ3.B3,"","","","","","","",SOUZA CRUZ SA,2015-11-30,a_documentar
+BR_CVM_020656,2015-09-30,BEMA3.B3,"","","","","","","",BEMATECH  S/A,2015-10-27,a_documentar
+BR_CVM_020974,2015-09-30,PRVI3.B3,"","","","","","","",COMPANHIA PROVIDENCIA IND E COMERCIO,2015-10-29,a_documentar
+BR_CVM_019917,2016-03-31,TEMP3.B3,"","","","","","","",TEMPO PARTICIPAÇOES S/A,2016-04-29,a_documentar
+BR_CVM_023450,2016-12-31,RUMO3.B3,"","","","","","","",RUMO LOGÍSTICA OPERADORA MULTIMODAL S.A.,2017-03-10,a_documentar
+BR_CVM_012793,2018-12-31,FIBR3.B3,"","","","","","","",FIBRIA CELULOSE S.A.,2019-01-03,a_documentar
+BR_CVM_020168,2018-12-31,OGXP3.B3,"","","","","","","",ÓLEO E GÁS PARTICIPAÇÕES S.A.,2019-01-10,a_documentar
+BR_CVM_020842,2018-12-31,MAGG3.B3,"","","","","","","",MAGNESITA REFRATARIOS S.A.,2019-01-22,a_documentar
+BR_CVM_022500,2019-03-31,BPHA3.B3,"","","","","","","",MASSA FALIDA DA BRASIL PHARMA S.A.,2019-06-10,a_documentar
+BR_CVM_022551,2019-03-31,SEDU3.B3,"","","","","","","",SOMOS EDUCAÇÃO S.A.,2019-05-20,a_documentar
+BR_CVM_021300,2019-06-30,ALSC3.B3,"","","","","","","",ALIANSCE SHOPPING CENTERS S.A.,2019-08-05,a_documentar
+BR_CVM_020184,2019-12-31,CCXC3.B3,"","","","","","","",CCX CARVÃO DA COLÔMBIA S.A. - EM LIQUIDAÇÃO,2020-01-17,a_documentar
+BR_CVM_017639,2020-09-30,TIMP3.B3,"","","","","","","",TIM PARTICIPACOES S.A.,2020-10-09,a_documentar
+BR_CVM_023485,2020-12-31,RLOG3.B3,"","","","","","","",COSAN LOGISTICA S.A.,2021-03-05,a_documentar
+BR_CVM_017914,2021-03-31,MMXM3.B3,"","","","","","","",MASSA FALIDA DA MMX MINERACAO E METALICOS S.A.,2021-05-19,a_documentar
+BR_CVM_022845,2021-03-31,BSEV3.B3,"","","","","","","",BIOSEV S.A.,2021-05-14,a_documentar
+BR_CVM_024252,2021-03-31,SMLS3.B3,"","","","","","","",SMILES FIDELIDADE S.A.,2021-06-04,a_documentar
+BR_CVM_014761,2021-06-30,HGTX3.B3,"","","","","","","",CIA HERING,2021-09-17,a_documentar
+BR_CVM_020354,2021-06-30,TESA3.B3,"","","","","","","",TERRA SANTA AGRO S.A.,2021-07-30,a_documentar
+BR_CVM_020494,2021-09-30,IGTA3.B3,"","","","","","","",IGUATEMI EMPRESA DE SHOPPING CENTERS S.A,2021-11-19,a_documentar
+BR_CVM_023426,2021-09-30,OMGE3.B3,"","","","","","","",SERENA GERAÇÃO S.A.,2021-12-23,a_documentar
+BR_CVM_002577,2021-12-31,CESP3.B3,"","","","","","","",CESP - CIA ENERGETICA DE SAO PAULO,2022-03-25,a_documentar
+BR_CVM_008087,2021-12-31,LAME3.B3,"","","","","","","",LOJAS AMERICANAS S.A.,2022-01-21,a_documentar
+BR_CVM_024384,2021-12-31,GNDI3.B3,"","","","","","","",NOTRE DAME INTERMÉDICA PARTICIPAÇÕES S.A.,2022-02-11,a_documentar
+BR_CVM_025470,2021-12-31,MOSI3.B3,"","","","","","","",MOSAICO TECNOLOGIA AO CONSUMIDOR S.A.,2022-03-18,a_documentar
+BR_CVM_025488,2021-12-31,POWE3.B3,"","","","","","","",FOCUS ENERGIA HOLDING PARTICIPAÇÕES S.A.,2022-03-11,a_documentar
+BR_CVM_022691,2022-06-30,LCAM3.B3,"","","","","","","",Companhia de Locação das Américas,2022-07-01,a_documentar
+BR_CVM_011207,2022-09-30,TCNO3.B3,"","","","","","","",TECNOSOLO ENGENHARIA S.A. - EMPRESA FALIDA,2022-10-26,a_documentar
+BR_CVM_019909,2022-12-31,BRML3.B3,"","","","","","","",BR MALLS PARTICIPACOES S.A.,2023-01-06,a_documentar
+BR_CVM_027740,2022-12-31,DMMO3.B3,"","","","","","","",PRIO Forte S.A.,2023-01-06,a_documentar
+BR_CVM_006815,2023-03-31,IGBR3.B3,"","","","","","","",IGB ELETRONICA S.A - EM RECUPERACAO JUDICIAL,2023-06-06,a_documentar
+BR_CVM_024090,2023-03-31,PARD3.B3,"","","","","","","",INSTITUTO HERMES PARDINI S.A.,2023-04-28,a_documentar
+BR_CVM_025135,2023-06-30,BOAS3.B3,"","","","","","","",Boa Vista Serviços S.A.,2023-08-07,a_documentar
+BR_CVM_010472,2023-09-30,SLED4.B3,"","","","","","","",SARAIVA LIVREIROS S.A. - EM RECUPERAÇÃO JUDICIAL,2023-10-04,a_documentar
+BR_CVM_022799,2023-09-30,SQIA3.B3,"","","","","","","",Sinqia S.A.,2023-11-01,a_documentar
+BR_CVM_019658,2024-03-31,FRTA3.B3,"","","","","","","",POMIFRUTAS S/A EM RECUPERACAO JUDICIAL,2024-04-17,a_documentar
+BR_CVM_022365,2024-06-30,ENAT3.B3,"","","","","","","",ENAUTA PARTICIPAÇÕES S.A.,2024-07-31,a_documentar
+BR_CVM_025011,2024-06-30,SOMA3.B3,"","","","","","","",GRUPO DE MODA SOMA S.A.,2024-07-31,a_documentar
+BR_CVM_015423,2024-09-30,ATOM3.B3,"","","","","","","",FICTOR ALIMENTOS S.A.,2024-12-18,a_documentar
+BR_CVM_020575,2025-03-31,JBSS3.B3,"","","","","","","",JBS S.A.,2025-06-06,a_documentar
+BR_CVM_024171,2025-03-31,CRFB3.B3,"","","","","","","",ATACADÃO S.A.,2025-05-30,a_documentar
+BR_CVM_025879,2025-03-31,KRSA3.B3,"","","","","","","",Kora Saúde Participações S.A.,2025-04-14,a_documentar
+BR_CVM_026093,2025-03-31,CLSA3.B3,"","","","","","","",CLEAR SALE S.A.,2025-04-01,a_documentar
+BR_CVM_016292,2025-06-30,BRFS3.B3,"","","","","","","",BRF S.A.,2025-09-22,a_documentar
+BR_CVM_024783,2025-06-30,NTCO3.B3,"","","","","","","",Natura &Co Holding S.A.,2025-07-01,a_documentar
+BR_CVM_024317,2025-09-30,ZAMP3.B3,"","","","","","","",ZAMP SA,2025-12-02,a_documentar
+BR_CVM_026247,2025-09-30,PORT3.B3,"","","","","","","",Wilson Sons S.A.,2025-12-03,a_documentar
+BR_CVM_026441,2025-09-30,SRNA3.B3,"","","","","","","",SERENA ENERGIA S.A.,2025-11-13,a_documentar
+BR_CVM_019569,2025-12-31,GOLL54.B3,"","","","","","","",GOL LINHAS AEREAS INTELIGENTES S.A.,2026-03-27,a_documentar
+BR_CVM_020478,2026-06-30,PDGR3.B3,"","","","","","","",PDG REALTY S.A. EMPREEND E PARTICIPACOES,2026-10-01,confirmar_saida
+BR_CVM_021342,2026-06-30,OSXB3.B3,"","","","","","","",OSX BRASIL S.A. - Em Recuperação Judicial,2026-10-01,confirmar_saida
+BR_CVM_024058,2026-06-30,AALR3.B3,"","","","","","","",ALLIANÇA SAÚDE E PARTICIPAÇÕES S.A.,2026-10-01,confirmar_saida
+BR_CVM_025399,2026-06-30,NGRD3.B3,"","","","","","","",NEOGRID PARTICIPAÇÕES S.A.,2026-07-13,confirmar_saida
+BR_CVM_025534,2026-06-30,OPCT3.B3,"","","","","","","",Oceanpact Serviços Maritimos S.A.,2026-10-01,confirmar_saida
+BR_CVM_025658,2026-06-30,AGXY3.B3,"","","","","","","",Agrogalaxy Participações S.A. - Em Recuperação Judicial,2026-10-01,confirmar_saida
+BR_CVM_025682,2026-06-30,VVEO3.B3,"","","","","","","",CM Hospitalar S.A,2026-10-01,confirmar_saida

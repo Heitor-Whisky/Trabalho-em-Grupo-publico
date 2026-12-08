@@ -328,6 +328,7 @@ def prepare_frame(panel, metadata, cfg):
     inside=d.entry_date.ge(_date(d.occurrence_start))&d.exit_date.le(_date(d.occurrence_end))
     if 'price_source' in d:inside |= d.entry_date.ge(_date(d.occurrence_start))&d.price_source.eq('opa_cash_exit')  # paid after the last session
     if 'price_source' in d:inside |= d.entry_date.ge(_date(d.occurrence_start))&d.price_source.eq('documental_code_succession')  # exit on the successor code
+    if 'price_source' in d:inside |= d.entry_date.ge(_date(d.occurrence_start))&d.price_source.isin(['documental_share_exchange','last_trade_marked'])  # delisting exits (B1, 08/12/2026)
     identity=d.instrument_id.notna()&d.provider_symbol.notna()&d.selection_status.eq('selected')
     recomputed=d.exit_adjusted_close/d.entry_adjusted_close-1
     numericmatch=np.isclose(d.return_raw,recomputed,rtol=1e-10,atol=1e-10,equal_nan=False)

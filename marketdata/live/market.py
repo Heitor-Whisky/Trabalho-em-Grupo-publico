@@ -31,7 +31,7 @@ from typing import Iterable, Optional
 
 import polars as pl
 
-from marketdata.services.b3_total_return import cash_events, stock_events, total_return
+from marketdata.services.b3_total_return import cash_events, gross_return, stock_events, total_return
 from marketdata.services.instrument_candidates import candidate_instrument_id
 from marketdata.sources.b3.cotahist import CotahistParser
 from marketdata.sources.yahoo import normalize_chart
@@ -187,7 +187,8 @@ def _new_bars(last: pl.DataFrame, quotes: pl.DataFrame, cut: date, end: Optional
 
 
 def extend_b3_series(frozen: pl.DataFrame, quotes: pl.DataFrame, cash: pl.DataFrame, stock: pl.DataFrame, cut: date, end: Optional[date] = None,
-                     junction_break_log: Optional[float] = JUNCTION, marker_breaks: bool = True, context: int = 2, stale_days: int = STALE_DAYS):
+                     junction_break_log: Optional[float] = JUNCTION, marker_breaks: bool = True, context: int = 2, stale_days: int = STALE_DAYS,
+                     cash_formula: str = "reinvest"):
     """Rows after ``cut`` of the B3 series in ``frozen`` (a series_b3.parquet), and a report.
 
     Each live symbol continues with its last ticker, or its own ticker from the first bar of it, unless the source has bars before the
@@ -219,10 +220,9 @@ def extend_b3_series(frozen: pl.DataFrame, quotes: pl.DataFrame, cash: pl.DataFr
     if not new_bars.height:
         return frozen.head(0), report
     bars = bars.join(extended.select("provider_symbol"), on="provider_symbol", how="semi")
-    series, _ = total_return(bars, cash, stock, marker_breaks=marker_breaks, junction_break_log=junction_break_log)
+    series, _ = total_return(bars, cash, stock, marker_breaks=marker_breaks, junction_break_log=junction_break_log, cash_formula=cash_formula)
     series = series.with_columns(pl.lit(B3_PRICE_SOURCE).alias("price_source"),
-                                 (pl.col("close") * pl.col("share_ratio") / (pl.col("close").shift(1).over("provider_symbol") - pl.col("cash_per_share")))
-                                 .log().alias("log_gross"))
+                                 gross_return(pl.col("close").shift(1).over("provider_symbol"), cash_formula).log().alias("log_gross"))
     anchor = series.join(last.select("provider_symbol", pl.col("_last").alias("date")), on=["provider_symbol", "date"], how="inner")
     fixed = extended.select("provider_symbol", pl.col("bar").alias("_bar_f"), pl.col("adjustment_segment").alias("_seg_f"),
                             pl.col("adjusted_close").alias("_adj_f"), *[pl.col(c).alias(f"_f_{c}") for c in SPLICE_CHECK])

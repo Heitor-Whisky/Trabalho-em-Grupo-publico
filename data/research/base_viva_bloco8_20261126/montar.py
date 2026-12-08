@@ -68,6 +68,8 @@ def write(frame: pl.DataFrame, name: str) -> None:
 
 def main():
     cfg = json.loads(CONFIG.read_text("utf8"))
+    if "--sem-arrendamento" in sys.argv:  # rodada inteira nova (decisão B2 de 08/12/2026): a linhagem lê a dívida sem arrendamento
+        cfg = base.debt_without_leases(cfg)
     cells = same_trail()
     lineage = base.lineage(PUBLISHED, base.lineage_variables(cfg))
     revisions = base.known_revisions(FORMATION, lineage, DOCUMENTS)
