@@ -1,0 +1,58 @@
+"""Parte M2, item 6: o caminho feliz do preparo com a regra da obra (recibo obra_concessao e dicionário gravado), numa pasta de scratch.
+Raiz de scratch com cópias dos JSON da base da v17 (data/audits/v17_20261030, só os .json; os parquets não são lidos sem --ate) e, em
+data/live, só data/live/capex_obra_concessao.json do PR (as regras de contrato registradas pediriam --quebras-receita, fora deste item).
+ENGINE_ROOT do preparo trocado pela pasta de scratch (nada em C:/motor_execucoes/vivo_*). Duas rodadas: 'com_regra' (padrão) e
+'contratos_v17' (--contratos-v17: a regra fica desligada). Código do worktree m2 (06efa11)."""
+import json, shutil, sys
+from pathlib import Path
+M2 = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/m2')
+sys.path.insert(0, str(M2))
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(M2.resolve())
+from marketdata.live import update, concession
+from marketdata.analytics import concession_works as cw
+from marketdata.utils.files import compute_file_sha256
+
+REPO = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+S = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_m2/preparo')
+assert not S.exists(), f'pasta de scratch já existe: {S}'
+root, engine = S / 'raiz', S / 'motor'
+base = root / update.BASE
+(base / 'configs').mkdir(parents=True)
+for p in (REPO / update.BASE).glob('*.json'):
+    shutil.copyfile(p, base / p.name)
+for p in (REPO / update.BASE / 'configs').glob('*.json'):
+    shutil.copyfile(p, base / 'configs' / p.name)
+(root / 'data/live').mkdir(parents=True)
+shutil.copyfile(M2 / concession.RULE, root / concession.RULE)
+(root / update.CURRENT_DICTIONARY).parent.mkdir(parents=True)
+shutil.copyfile(REPO / update.CURRENT_DICTIONARY, root / update.CURRENT_DICTIONARY)
+engine.mkdir()
+update.ENGINE_ROOT = engine
+out = {}
+for label, kw in (('com_regra', {}), ('contratos_v17', {'v17_contracts': True})):
+    receipt = update.prepare(f'm2_{label}', root=root, minimum_gb=0, **kw)
+    run = update.Run(f'm2_{label}', root)
+    o = {'recibo_obra_concessao': receipt.get('obra_concessao'), 'regras_de_contrato': receipt.get('regras_de_contrato')}
+    old = json.loads((base / update.CURRENT_CONFIG).read_text('utf8'))['dictionary']
+    readers = {}
+    for p in sorted(run.configs.glob('*.json')):
+        text = p.read_text('utf8')
+        if 'dicionario_obra_concessao.json' in text or old.replace('\\', '\\\\') in text or old in text:
+            cfg = json.loads(text)
+            readers[p.name] = cfg.get('dictionary')
+    o['configs_que_leem_um_dicionario_corrente'] = readers
+    target = run.work / 'insumos/dicionario_obra_concessao.json'
+    if target.exists():
+        d = json.loads(target.read_text('utf8'))
+        src = json.loads(Path(old).read_text('utf8'))
+        rule = concession.settings(root)
+        o['dicionario_gravado'] = {'versao': d['version'], 'versao_de_origem': src['version'], 'chave': d.get(cw.KEY),
+                                   'chave_igual_a_policy': d.get(cw.KEY) == concession.policy(rule),
+                                   'resto_igual_ao_de_origem': {k: v for k, v in d.items() if k not in ('version', cw.KEY)} == {k: v for k, v in src.items() if k != 'version'},
+                                   'sha256_confere_com_recibo': compute_file_sha256(target) == (receipt.get('obra_concessao') or {}).get('sha256')}
+    else:
+        o['dicionario_gravado'] = None
+    out[label] = o
+(S / 'm2_6_preparo.json').write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(out, ensure_ascii=False, indent=1, default=str)[:5000])

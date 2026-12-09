@@ -83,6 +83,7 @@ def test_the_registered_rule_is_valid_and_a_malformed_one_is_refused(tmp_path):
     root = Path(__file__).resolve().parents[1]
     rule = sup.settings(root)
     assert rule["only_when_changed"] is True and set(rule["statements"]) == {"DRE", "DFC_MI", "DFC_MD", "DVA"}
+    assert rule["reread_in_force"] is True and rule["block_both_sides_when_later_differs"] is True
     assert update.SUPERSEDED == sup.RULE and update.SUPERSEDED in update.CONTRACT_RULES and sup.settings(tmp_path) is None
     for bad in ({"version": ""}, {"only_when_changed": "sim"}, {"statements": []}, {"extra": 1}):
         with pytest.raises(ValueError):
@@ -152,6 +153,16 @@ def test_the_rows_to_read_again_list_each_later_version_only_where_a_value_chang
     assert reread["undated"] == [D1] and D1 not in reread["versions"]
     with pytest.raises(ValueError):
         sup.validate(RULE | {"reread_in_force": "sim"})
+    # the rule of the two sides restated (decision of 09/12/2026): a mark in the guard, only with the rows to read again
+    both = reread_rule | {"block_both_sides_when_later_differs": True}
+    reread = sup.in_force(DOCS, accounts, found, reread_rule)
+    marked = sup.guard(found, sup.validate(both), reread)
+    assert marked["reread_in_force"] == reread | {"block_both_sides_when_later_differs": True} and marked["version"] != guard["version"]
+    assert "block_both_sides_when_later_differs" not in reread and sup.guard(found, both | {"block_both_sides_when_later_differs": False}, reread) == guard
+    for bad in (RULE | {"block_both_sides_when_later_differs": True}, reread_rule | {"block_both_sides_when_later_differs": "sim"},
+                RULE | {"reread_in_force": False, "block_both_sides_when_later_differs": True}):
+        with pytest.raises(ValueError):
+            sup.validate(bad)
 
 
 def test_the_preparation_writes_the_rows_to_read_again_when_the_rule_asks(tmp_path):

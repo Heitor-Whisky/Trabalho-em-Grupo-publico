@@ -218,6 +218,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             versions_out: bool = False, revenue_breaks: bool = False, disclosed_judge: Optional[Path] = None, v17_contracts: bool = False) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole.
+    The rule of the concession works in the contract asset (data/live/capex_obra_concessao.json, marketdata/live/concession.py), when the file exists, is written as the key
+    capex_concession_works of a copy of the dictionary of the current stage (the given one, or that of v17), with a version of its own, in the inputs; ``v17_contracts`` leaves it off.
     The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict, income statement route, superseded version, contradicted year to date) are written to the contracts together with the
     revenue breaks. Without ``revenue_breaks`` the contracts are those of v17 and those rules are off: the preparation stops unless ``v17_contracts`` says so
     (the replay against v17), so a whole run never leaves them out in silence (audit of 08/12/2026, finding 2)."""
@@ -251,10 +253,26 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     out = versions.ids(run.root) if versions_out else []
     if versions_out and not out:
         raise ValueError(f"--versoes-fora sem versão listada em {versions.FILE}")
+    from marketdata.live import concession
+
+    # concession works in the contract asset counted as capex (decision of 09/12/2026): a dictionary key, off in the replay against v17
+    works = None if v17_contracts else concession.settings(run.root)
+    if works is not None:
+        works_old = json.loads((run.base / CURRENT_CONFIG).read_text("utf8"))["dictionary"]
+        works_dictionary = concession.with_rule(json.loads(Path(dictionary or works_old).read_text("utf8")), works)  # before the folders: it may stop
     inputs = _new_folders(run, minimum_gb)
     receipt = {"rotulo": label, "ate": until, "linhas": {}}
     if dictionary is not None:
         receipt["dicionario"] = {"antes": old, "depois": str(dictionary), "versao": version}
+    if works is not None:
+        target = inputs / "dicionario_obra_concessao.json"
+        target.write_text(json.dumps(works_dictionary, ensure_ascii=False, indent=1), encoding="utf8")
+        table[works_old] = str(target)
+        if works_old not in cut:
+            cut.append(works_old)
+        receipt["obra_concessao"] = {"regra": works["version"], "dicionario_de_origem": str(dictionary or works_old), "origem_dada_por_dicionario": dictionary is not None,
+                                     "dicionario": str(target),
+                                     "versao": works_dictionary["version"], "sha256": compute_file_sha256(target)}
     if out:
         receipt["versoes_fora"] = out
     if until or out:
@@ -291,7 +309,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     if disclosed_judge is not None:
         receipt["juiz_ebitda"] = _disclosed_judge(run, inputs, Path(disclosed_judge))
     receipt["regras_de_contrato"] = ({"ligadas": registered} if revenue_breaks else
-                                     {"ligadas": [], "desligadas": registered, "motivo": "contratos da v17 (--contratos-v17)"})
+                                     {"ligadas": [], "desligadas": registered,
+                                      "motivo": "contratos da v17 (--contratos-v17)" if v17_contracts else "sem --quebras-receita e sem regra de contrato registrada"})
     receipt["trocas"] = {k.rsplit("\\", 1)[-1]: v for k, v in used.items()}
     if not used.get(BASE_RUN):
         raise ValueError("nenhuma configuração apontava para a saída da v17")

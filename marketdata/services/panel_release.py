@@ -55,7 +55,7 @@ OBSERVATION = ["knowledge_date", "observation_document", "document_type", "filin
                "comparability_policy_version", "comparability_policy_sha256", "scope_policy_version", "scope_policy_sha256",
                "requested_consolidated", "source_consolidated", "scope_inherited", "scope_reason"]
 DELIVERY_SUFFIXES = ("_restated", "__prior_restated", "__prior_restatement_pct", "__basis_alert", "__basis", "__fallback_reason", "__dda_scope",
-                     "__intangible", "__extended_items", "__outside", "__source")
+                     "__intangible", "__extended_items", "__outside", "__source", "__concession_works")
 REFRESHED = ["comparability_policy", "comparability_policy_version", "comparability_policy_sha256", "same_day_multiple_documents_alert"]
 HYPOTHESIS_RULES = {
     "ebitda_ttm": ("dda_scope", "dva_dda_scope_confirmed_by_dfc_addback", "confirmado_pela_dfc", "validado"),
@@ -129,6 +129,29 @@ def hypothesis_labels(panel: pl.DataFrame, pit: Path) -> pl.DataFrame:
         part = lineage.filter(pl.col("variable") == variable).select(
             KEY + [pl.when(pl.col("hypotheses_json").str.contains(marker, literal=True)).then(pl.lit(yes)).otherwise(pl.lit(no)).alias(f"{variable}__{suffix}")])
         panel = panel.join(part, on=KEY, how="left", validate="1:1")
+    return panel
+
+
+def concession_works_labels(panel: pl.DataFrame, pit: Path) -> pl.DataFrame:
+    """A marca da obra de concessão em ativo contratual (decisão do pesquisador de 09/12/2026; marketdata/analytics/concession_works.py), da
+    linhagem PIT, nas colunas ``capex_ttm__concession_works`` e ``capex_quarter__concession_works``: ``inclui_obra_de_concessao`` quando o
+    capex soma a linha de adição ao ativo contratual, ``obra_de_concessao_sem_prova`` quando o documento tem a linha e ela não pôde entrar (o
+    capex ficou como estava; a causa está na linhagem) e ``sem_linha_de_obra`` nas outras células com valor. Rodada sem a regra não tem a
+    marca na linhagem: o painel fica como está."""
+    from marketdata.analytics.concession_works import HYPOTHESIS, NOT_COUNTED
+    variables = ["capex_ttm", "capex_quarter"]
+    lineage = pl.scan_parquet(pit / "analytical_long.parquet")
+    lineage = lineage.filter(pl.col("variable").is_in(variables) & pl.col("value").is_not_null())
+    counted = pl.col("hypotheses_json").str.contains(HYPOTHESIS, literal=True).fill_null(False)
+    unproven = (pl.col("calculation_json").str.contains(NOT_COUNTED, literal=True).fill_null(False)
+                if "calculation_json" in lineage.collect_schema().names() else pl.lit(False))
+    part = lineage.select(KEY + ["variable", pl.when(counted).then(pl.lit("inclui_obra_de_concessao")).when(unproven).then(
+        pl.lit("obra_de_concessao_sem_prova")).otherwise(pl.lit("sem_linha_de_obra")).alias("label")]).collect(engine="streaming")
+    if (part["label"] == "sem_linha_de_obra").all():
+        return panel
+    for variable in variables:
+        panel = panel.join(part.filter(pl.col("variable") == variable).select(KEY + [pl.col("label").alias(f"{variable}__concession_works")]),
+                           on=KEY, how="left", validate="1:1")
     return panel
 
 
@@ -438,7 +461,7 @@ def deliver(config_path) -> dict:
         agreement(pl.col("net_income_owners_icpc09_quarter"), pl.col("net_income_owners_quarter")).alias("icpc09_agreement_quarter"),
         agreement(pl.col("net_income_owners_icpc09_ttm"), pl.col("net_income_owners_ttm")).alias("icpc09_agreement_ttm"))
     panel, growth_summary, late_count = growth_columns(panel, restated_wide, restated, documents)
-    panel = last_resort_source(hypothesis_labels(fiscal_columns(panel, documents), pit), pit)
+    panel = concession_works_labels(last_resort_source(hypothesis_labels(fiscal_columns(panel, documents), pit), pit), pit)
     if not set(previous.columns) <= set(panel.columns):
         raise ValueError(f"colunas do painel anterior ausentes: {sorted(set(previous.columns) - set(panel.columns))}")
     panel = panel.select(previous.columns + [c for c in panel.columns if c not in previous.columns])

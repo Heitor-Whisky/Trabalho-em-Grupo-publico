@@ -427,13 +427,15 @@ def validate_accepted_settings(settings):
     if reread is not None and _REREAD_CHECKED.get(id(reread)) is not reread and (not isinstance(reread, dict) or any(not isinstance(reread.get(k), t) for k, t in (('versions', dict), ('rows', dict), ('undated', list)))
                                or any(not isinstance(e, dict) or e.get('document_key') not in reread['versions']
                                       or len(e.get('later') or []) != len(reread['versions'][e['document_key']]) for e in reread['rows'].values())
+                               or not isinstance(reread.get('block_both_sides_when_later_differs', False), bool)
                                or not isinstance(reread.get('proofs'), dict) or not isinstance(reread['proofs'].get('of'), dict)
                                or not isinstance(reread['proofs'].get('lists'), list)
                                or any(not isinstance(i, int) or not 0 <= i < len(reread['proofs']['lists']) for i in reread['proofs']['of'].values())
                                or any(not isinstance(r, list) or len(r) != 3 or not isinstance(r[0], str) or len(r[0]) != 10
                                       for rows in reread['proofs']['lists'] for r in rows)):
         raise ValueError('superseded_version_guard reread_in_force requires versions, rows (one later entry per version of the document), undated '
-                         'and proofs (of: canonical_id to the index of its list; lists: [filing date, value, canonical_id] of the rows of the same account and window)')
+                         'and proofs (of: canonical_id to the index of its list; lists: [filing date, value, canonical_id] of the rows of the same account and window); '
+                         'block_both_sides_when_later_differs, when present, is true or false')
     if reread is not None:
         _REREAD_CHECKED.clear()  # checked once per list, not on every observation (7,290 rows in the conference of 09/12/2026)
         _REREAD_CHECKED[id(reread)] = reread

@@ -1,0 +1,117 @@
+company_id,statement_type,account_code,account_name,cls
+BR_CVM_002437,DFC_MI,6.02.06,Infraestrutura da transmissão - ativo contratual,transmissao
+BR_CVM_002437,DFC_MI,6.02.13,Infraestrutura da transmissão - ativo contratual,transmissao
+BR_CVM_002437,DFC_MI,6.02.10,Infraestrutura da transmissão - ativo contratual,transmissao
+BR_CVM_002437,DFC_MI,6.02.07,Infraestrutura da transmissão - ativo contratual,transmissao
+BR_CVM_002437,DFC_MI,6.02.05,Infraestrutura da transmissão - ativo contratual,transmissao
+BR_CVM_002437,DFC_MI,6.02.12,Infraestrutura da transmissão - ativo contratual,transmissao
+BR_CVM_002453,DFC_MI,6.02.04,Em Intangível e Ativos de Contrato - infraestrutura de distribuição e gás,mista
+BR_CVM_002453,DFC_MI,6.02.06,Em Ativos de Contrato – Infraestrutura de Distribuição e Gás,obra
+BR_CVM_002453,DFC_MI,6.02.06,Em Ativos de Contrato - Infraestrutura de Distribuição e Gás,obra
+BR_CVM_002453,DFC_MI,6.02.06,Em ativos de contrato - infraestrutura de distribuição e gás,obra
+BR_CVM_002453,DFC_MI,6.02.04,Em ativos de contrato - infraestrutura de distribuição e gás,obra
+BR_CVM_002461,DFC_MI,6.02.02,Adições do Ativo de Contrato,obra
+BR_CVM_002461,DFC_MI,6.02.01,Adições Ativo Contrato,obra
+BR_CVM_002461,DFC_MI,6.02.02,Adições Ativo de Contrato,obra
+BR_CVM_002461,DFC_MI,6.02.11,Adições no Ativo de Contrato,obra
+BR_CVM_003050,DFC_MI,6.02.02,"Adições para ativo contratual, financeiro e intangível da concessão",mista
+BR_CVM_003050,DFC_MI,6.02.02,Adições para ativo contratual e imobilizado,mista
+BR_CVM_003050,DFC_MI,6.02.02,Adições para ativo contratual,obra
+BR_CVM_003190,DFC_MI,6.02.03,"Aplicações no imobilizado, intangível e ativo Contratual - Infra-estrutura em construção",mista
+BR_CVM_003190,DFC_MI,6.02.04,"Aplicações no imobilizado, intangível e ativo Contratual - Infra-estrutura em construção",mista
+BR_CVM_003204,DFC_MI,6.02.02,Aquisições no ativo contratual - Distribuidoras,obra
+BR_CVM_003204,DFC_MI,6.02.08,Aumento do Ativo Contratual,obra
+BR_CVM_003204,DFC_MI,6.02.07,Aumento do Ativo Contratual,obra
+BR_CVM_003204,DFC_MI,6.02.05,Aquisições no ativo contratual,obra
+BR_CVM_003204,DFC_MI,6.02.05,Aumento do Ativo Contratual,obra
+BR_CVM_008192,DFC_MI,6.02.04,Ativo de Contrato - Direito de Uso,fora
+BR_CVM_008192,DFC_MI,6.02.05,Em Ativo de Contrato - Direito de Uso,fora
+BR_CVM_008192,DFC_MI,6.02.03,Ativo de Contrato - Direito de Uso,fora
+BR_CVM_014176,DFC_MI,6.02.01,Adições para ativo contratual e intangível da concessão,mista
+BR_CVM_014176,DFC_MI,6.02.01,"Adições para ativo contratual, financeiro e intangível da concessão",mista
+BR_CVM_014311,DFC_MI,6.02.05,Participação financeira do consumidor - ativos de contrato,fora
+BR_CVM_014311,DFC_MI,6.02.03,Participação financeira do consumidor - ativos de contrato,fora
+BR_CVM_014311,DFC_MI,6.02.04,Aquisições de ativos de contrato,obra
+BR_CVM_014311,DFC_MI,6.02.02,Aquisições de ativos de contrato,obra
+BR_CVM_014362,DFC_MI,6.02.03,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_014362,DFC_MI,6.02.02,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_014362,DFC_MI,6.02.01,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_014443,DFC_MI,6.02.01,Aquisição de ativo de contrato e intangíveis,mista
+BR_CVM_014443,DFC_MI,6.02.01,"Aquisição de ativo de contrato, intangíveis e imobilizados",mista
+BR_CVM_014443,DFC_MI,6.02.01,Aquisição de Ativos de Contrato e Intangíveis,mista
+BR_CVM_014443,DFC_MI,6.02.01,Aquisição de Ativo de Contrato e Intangíveis,mista
+BR_CVM_014524,DFC_MI,6.02.02,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_014524,DFC_MI,6.02.03,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_014524,DFC_MI,6.02.01,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_014605,DFC_MI,6.02.03,"Aplicações no imobilizado, intangível  e ativo contratual - Infraestrutura em construção",mista
+BR_CVM_014605,DFC_MI,6.02.03,"Aplicações no imobilizado, intangível e ativo contratual - infraestrutura em construção",mista
+BR_CVM_014869,DFC_MI,6.02.01,Adições para ativo contratual e imobilizado,mista
+BR_CVM_014869,DFC_MI,6.02.01,"Adições para ativo contratual, financeiro e intangível da concessão",mista
+BR_CVM_015253,DFC_MI,6.02.07,"Alienação de bens do imobilizado, intangível e ativo Contratual - Infra-estrutura em construção",fora
+BR_CVM_015253,DFC_MI,6.02.04,"Aplicações no imobilizado, intangível e ativo contratual - Infra-estrutura em construção",mista
+BR_CVM_015253,DFC_MI,6.02.03,"Adições para ativo contratual, financeiro e intangível da concessão e imobilizado",mista
+BR_CVM_015253,DFC_MI,6.02.04,"Aplicações no imobilizado, intangível e ativo contratual - Infraestrutura em construção",mista
+BR_CVM_015539,DFC_MI,6.02.04,Concessão serviço público (Ativo contratual e financeiro),mista
+BR_CVM_015539,DFC_MI,6.02.02,Concessão serviço público (Ativo contratual e financeiro),mista
+BR_CVM_015539,DFC_MI,6.02.04,Concessão serviço público (Ativo contratual - Distribuição),obra
+BR_CVM_015539,DFC_MI,6.02.11,Concessão serviço público (Ativo contratual),obra
+BR_CVM_015539,DFC_MI,6.02.07,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_015539,DFC_MI,6.02.02,Concessão serviço público (Ativo contratual - distribuição),obra
+BR_CVM_015539,DFC_MI,6.02.02,Concessão serviço público (Ativo contratual),obra
+BR_CVM_015539,DFC_MI,6.02.03,Concessão serviço público (Ativo contratual),obra
+BR_CVM_015539,DFC_MI,6.02.02,Concessão serviço público (Ativo contratual - Distribuição),obra
+BR_CVM_015539,DFC_MI,6.02.03,Concessão serviço público (Ativo contratual - Distribuição),obra
+BR_CVM_015636,DFC_MI,6.02.03,Adições ao intangível e ativos de contrato,mista
+BR_CVM_015636,DFC_MI,6.02.03,Adições ao ativo e ativos de contrato,obra
+BR_CVM_016993,DFC_MI,6.02.02,Ativo Contratual,obra
+BR_CVM_017485,DFC_MI,6.02.09,Concessão serviço público (Ativo Contratual),obra
+BR_CVM_017485,DFC_MI,6.02.01,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_017485,DFC_MI,6.02.03,Concessão Serviço Publico ( Ativo Contratual),obra
+BR_CVM_017485,DFC_MI,6.02.02,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_018139,DFC_MI,6.02.01,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_018139,DFC_MI,6.02.03,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_018139,DFC_MI,6.02.02,Concessão Serviço Público (Ativo Contratual),obra
+BR_CVM_018309,DFC_MI,6.02.01,"Aquisições no ativo intangivel, contratual e imobilizado",mista
+BR_CVM_018309,DFC_MI,6.02.01,Aquisições no ativo contratual e intangível,mista
+BR_CVM_018309,DFC_MI,6.02.01,Aquisições no ativo intangível e ativo contratual,mista
+BR_CVM_018309,DFC_MI,6.02.01,Aquisições no ativo contratual,obra
+BR_CVM_018309,DFC_MI,6.02.01,Aquisições no ativo de contrato,obra
+BR_CVM_018309,DFC_MI,6.02.04,Aquisições no ativo contratuais,obra
+BR_CVM_018627,DFC_MI,6.02.01,"Aplicação no Imobilizado, Intangível e Ativo de Contrato",mista
+BR_CVM_018660,DFC_MI,6.02.02,Adições de ativo contratual,obra
+BR_CVM_018660,DFC_MI,6.02.16,Adições de ativo contratual em curso,obra
+BR_CVM_018660,DFC_MI,6.02.03,Adições de ativo contratual,obra
+BR_CVM_019445,DFC_MI,6.02.10,Aquisição de Ativo de Contrato,obra
+BR_CVM_019445,DFC_MI,6.02.10,Aquisição de Ativos  de contrato,obra
+BR_CVM_019445,DFC_MI,6.02.10,Aquisição de Ativos de Contrato,obra
+BR_CVM_019445,DFC_MI,6.02.16,Aquisição de Ativos de Contrato,obra
+BR_CVM_019836,DFC_MI,6.02.03,"Adições ao imobilizado, intangível, ativos de contrato e direito de uso",fora
+BR_CVM_019836,DFC_MI,6.02.04,"Adições ao imobilizado, intangível e ativos de contrato",mista
+BR_CVM_019836,DFC_MI,6.02.03,"Adições ao imobilizado, intangível e ativos de contrato",mista
+BR_CVM_019879,DFC_MI,6.02.10,Aquisições de bens do ativo intangível e do ativo de contrato,mista
+BR_CVM_019879,DFC_MI,6.02.11,Aquisições de bens do ativo intangível e do ativo de contrato,mista
+BR_CVM_019879,DFC_MI,6.02.10,Aquisições de bens do ativo intangível e do ativo contratual,mista
+BR_CVM_019879,DFC_MI,6.02.11,Aquisições de bens do ativo intangível e do ativo contratual,mista
+BR_CVM_019879,DFC_MI,6.02.11,Aquisições de Bens do Ativo Intangível e do Ativo Contratual,mista
+BR_CVM_019879,DFC_MI,6.02.07,Aquisições de bens do ativo intangível e do ativo contratual,mista
+BR_CVM_019879,DFC_MI,6.02.06,Aquisições de bens do ativo intangível e do ativo de contrato,mista
+BR_CVM_020010,DFC_MI,6.02.01,"Aquisições no ativo intangível, ativos de contrato, imobilizado e obrigação especiais",mista
+BR_CVM_020010,DFC_MI,6.02.01,"Aquisições no ativo intangível, ativo de contrato, imobilizado e obrigações especiais",mista
+BR_CVM_020010,DFC_MI,6.02.05,"Aquisições no ativo intangível, ativos de contrato, imobilizado e obrigações especiais",mista
+BR_CVM_020010,DFC_MI,6.02.05,Aquisições no ativo contratual,obra
+BR_CVM_020010,DFC_MI,6.02.03,Aquisições no ativo contratual - Distribuidoras,obra
+BR_CVM_020010,DFC_MI,6.02.03,Aquisições no ativo contratual - Distribuidoras e saneamento,obra
+BR_CVM_020010,DFC_MI,6.02.02,Aquisições no ativo contratual - Distribuidoras,obra
+BR_CVM_020010,DFC_MI,6.02.03,Aquisições no ativo contratual - Transmissoras,transmissao
+BR_CVM_020010,DFC_MI,6.02.05,Aquisições no ativo contratual - Transmissoras,transmissao
+BR_CVM_020648,DFC_MI,6.02.04,Aquisições no ativo contratual,obra
+BR_CVM_020648,DFC_MI,6.02.03,Aquisições no ativo contratual,obra
+BR_CVM_020648,DFC_MI,6.02.03,Aquisição de Ativo Contratual,obra
+BR_CVM_021393,DFC_MD,6.02.01,"Aquisição de Imobilizado, Investimentos, Ativo de Contrato e Intangível",mista
+BR_CVM_021393,DFC_MD,6.02.06,Aquisição de Ativo de Contrato e Imobilizado,mista
+BR_CVM_021393,DFC_MD,6.02.04,Aquisição de imobilizado e ativo de contrato,mista
+BR_CVM_021393,DFC_MD,6.02.01,"Caixa usado no Imobilizado, Investimentos, Ativo de Contrato e Intangível",mista
+BR_CVM_021393,DFC_MD,6.02.07,Aquisição de Ativo de Contrato e Imobilizado,mista
+BR_CVM_021393,DFC_MD,6.02.17,Aquisição de Ativo de Contrato,obra
+BR_CVM_021393,DFC_MD,6.02.06,Aquisição de Ativo de Contrato,obra
+BR_CVM_021393,DFC_MD,6.02.08,Aquisição de Ativo de Contrato,obra

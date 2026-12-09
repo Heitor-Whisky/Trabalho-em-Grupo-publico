@@ -12,8 +12,9 @@ from marketdata.utils.files import compute_file_sha256
 
 
 def absence_probes(dictionary):
-    """Enabled absence policies (labeled zero when no matching line exists)."""
-    policies = [dictionary.get('capex_intangible_absence'), dictionary.get('lease_outside_absence'),
+    """Enabled absence policies (labeled zero when no matching line exists), and the concession works rule (capex_concession_works,
+    marketdata/analytics/concession_works.py), which reads its lines by a pattern of the name and not by a list of names."""
+    policies = [dictionary.get('capex_intangible_absence'), dictionary.get('lease_outside_absence'), dictionary.get('capex_concession_works'),
                 (dictionary.get('capex_extended') or {}).get('absence') if (dictionary.get('capex_extended') or {}).get('enabled') else None]
     return [p for p in policies if p and p.get('enabled')]
 

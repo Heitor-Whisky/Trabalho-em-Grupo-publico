@@ -1,10 +1,42 @@
 """Validated, external concept equivalence over period- and cutoff-aware rows."""
+from decimal import Decimal
 from marketdata.analytics.knowledge_quarters import KnowledgeQuarters,Cell
 from marketdata.analytics.account_labels import label_matches
 
 
 class SemanticKnowledgeQuarters(KnowledgeQuarters):
     def reported(self,mapping,start,end):
+        cell=self.reported_members(mapping,start,end)
+        rule=mapping.get('absent_before_first_appearance')
+        if rule and not cell.origins and cell.reasons=={'account_period_not_available_at_cutoff'}:
+            return self.absent_before_first_appearance(mapping,rule,start,end) or cell
+        return cell
+
+    def absent_before_first_appearance(self,mapping,rule,start,end):
+        """Opt-in (mapping key ``absent_before_first_appearance``): the labeled zero of a concept whose line did not exist yet.
+
+        The window [start, end] counts as zero only when (1) it ends before the first appearance of the line, which is the
+        earliest reference date among the documents known at the cutoff that bring the line in any column, and (2) the
+        document the engine reads for this exact window (same pin and rank as a reported account) published the window in
+        ``rule['statements']`` under ``rule['prefix']`` without the line. A window nobody published stays absent, and so does
+        a window that ends at or after the first appearance: a line that disappears later is not zero by this rule."""
+        from marketdata.analytics.accounting_basis import matching_rows
+        lines=matching_rows(self,'rows',mapping)
+        if not lines:return None
+        first=min(r['reference_date'] for r in lines)
+        if not end<first:return None
+        published=[r for r in self.rows if r['end_date']==end and r['start_date']==start and r['statement_type'] in rule['statements']
+                   and r['account_code'].startswith(rule['prefix'])]
+        if self.pins(end):published=self.pinned(published)
+        if not published:return None
+        rank=max(self.candidate_rank(r) for r in published)
+        assumption={'hypothesis':rule['hypothesis'],'version':rule['version'],'window':[start,end],
+                    'documents':sorted({r['document_key'] for r in published if self.candidate_rank(r)==rank}),
+                    'first_appearance':first,'first_documents':sorted({r['document_key'] for r in lines if r['reference_date']==first}),
+                    'statements':list(rule['statements']),'prefix':rule['prefix'],'not_performed':list(rule.get('not_performed',[]))}
+        return Cell(Decimal(0),formula=rule['hypothesis'],calculation={'method':rule['hypothesis'],'scope_assumption':assumption})
+
+    def reported_members(self,mapping,start,end):
         members=mapping.get('semantic_members')
         if members is None:return super().reported(mapping,start,end)
         company=self.observation['company_id'];candidates=[];matched_rows=[]

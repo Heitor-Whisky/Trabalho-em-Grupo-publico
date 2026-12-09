@@ -24,6 +24,12 @@ substituído até o corte. A regra é igual para todas as companhias; as constan
   da versão vigente do lado que mudou, e até o corte, repete o valor do lado que não mudou; sem isso continua barrado, com causa. A trava leva
   a lista datada das linhas da mesma conta e janela (``proofs``; a mesma conta é a seção do código mais o nome, porque o código da subconta
   muda de um documento para outro).
+- ``block_both_sides_when_later_differs``: verdadeiro (só com ``reread_in_force``), a trava leva a marca de mesmo nome e o trimestre que é
+  diferença de dois períodos com os DOIS lados reapresentados deixa de valer sem condição (decisão do pesquisador de 09/12/2026, cartão "Barrar
+  se houver linha diferente", medição L da conferência): continua relido, salvo se a linha mais recente da mesma conta e janela (as mesmas
+  listas de ``proofs``), entregue depois da mais tardia das duas versões vigentes e até o corte, traz valor diferente do valor vigente de um
+  dos lados; aí fica barrado, com a causa ``both_sides_restated_later_document_differs``. Sem linha posterior, com linha que repete o valor
+  ou com linha ambígua, vale. Falso ou ausente, o trimestre de dois lados vale como antes.
 """
 import hashlib
 import json
@@ -37,7 +43,8 @@ from typing import Optional
 import polars as pl
 
 RULE = Path("data/live/versao_substituida.json")
-KEYS = {"version", "decisao", "statements", "only_when_changed", "reread_in_force"}
+KEYS = {"version", "decisao", "statements", "only_when_changed", "reread_in_force", "block_both_sides_when_later_differs"}
+OPTIONAL = {"reread_in_force", "block_both_sides_when_later_differs"}
 COLUMNS = {"document_key": pl.String, "company_id": pl.String, "document_type": pl.String, "reference_date": pl.String, "filing_version": pl.Int64,
            "filing_date": pl.String, "next_document_key": pl.String, "next_filing_version": pl.Int64, "next_filing_date": pl.String,
            "later_versions": pl.Int64, "later_versions_equal": pl.Int64, "later_versions_without_date": pl.Int64}
@@ -45,9 +52,12 @@ SAME = ["company_id", "document_type", "reference_date"]
 
 
 def validate(rule: dict) -> dict:
-    if (set(rule) | {"reread_in_force"} != KEYS or not rule.get("version") or not isinstance(rule["only_when_changed"], bool)
-            or not isinstance(rule.get("reread_in_force", False), bool)):
-        raise ValueError(f"{RULE}: as chaves são {sorted(KEYS)}, com version, only_when_changed e reread_in_force (verdadeiro ou falso)")
+    if (set(rule) | OPTIONAL != KEYS or not rule.get("version") or not isinstance(rule["only_when_changed"], bool)
+            or any(not isinstance(rule.get(k, False), bool) for k in OPTIONAL)):
+        raise ValueError(f"{RULE}: as chaves são {sorted(KEYS)}, com version, only_when_changed, reread_in_force e "
+                         "block_both_sides_when_later_differs (verdadeiro ou falso)")
+    if rule.get("block_both_sides_when_later_differs") and not rule.get("reread_in_force"):
+        raise ValueError(f"{RULE}: block_both_sides_when_later_differs só vale com reread_in_force verdadeiro")
     if not isinstance(rule["statements"], list) or not rule["statements"] or any(not isinstance(s, str) for s in rule["statements"]):
         raise ValueError(f"{RULE}: statements é a lista das demonstrações comparadas")
     return rule
@@ -241,7 +251,10 @@ def proofs(tables: list, documents: pl.DataFrame, accounts: pl.DataFrame, reread
 
 def guard(found: pl.DataFrame, rule: dict, reread: Optional[dict] = None) -> dict:
     """The accepted-quarter key: document_key -> filing date of the version that supersedes it, and, with ``reread`` (``in_force``), what reads a
-    quarter again in the version in force at the cutoff. The version follows the rule and the lists."""
+    quarter again in the version in force at the cutoff (with the mark of the rule of the two sides restated, when it is on). The version
+    follows the rule and the lists."""
+    if reread and rule.get("block_both_sides_when_later_differs"):
+        reread = {**reread, "block_both_sides_when_later_differs": True}
     listed = {k: d for k, d in found.filter(pl.col("next_filing_date").is_not_null()).select("document_key", "next_filing_date").iter_rows()}
     digest = hashlib.sha256(json.dumps([listed, reread], sort_keys=True).encode()).hexdigest()[:12] if reread else \
         hashlib.sha256(json.dumps(listed, sort_keys=True).encode()).hexdigest()[:12]
