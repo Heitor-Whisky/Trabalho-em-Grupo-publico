@@ -114,6 +114,8 @@ def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
     run.base.mkdir(parents=True)
     (tmp_path / update.DOCUMENTS).parent.mkdir(parents=True)
     rows = FIRST + SECOND
+    # the income of the owners is only in the basic table
+    owners = [_row(Q1, "2025-01-01", -1_000_000_000.0, code="3.11.01"), _row(Q2, "2025-04-01", -800_000_000.0, code="3.11.01"), _row(Q2, "2025-01-01", 1_800_000_000.0, code="3.11.01")]
     pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}).write_parquet(run.base / "current_candidate_accounts_v17.parquet")
     pl.DataFrame([_doc(Q1), _doc(Q2)]).write_parquet(tmp_path / update.DOCUMENTS)
     flows = [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]
@@ -125,10 +127,16 @@ def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
     assert receipt["acumulados_contraditados"] is None and not (inputs / "acumulados_contraditados.csv").exists()  # without the rule file nothing is written
     (tmp_path / update.ACCUMULATED).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE), encoding="utf8")
+    with pytest.raises(ValueError, match="faltam tabelas"):  # every account table the engine reads, or nothing
+        update._revenue_breaks(run, {}, [], inputs)
+    for suffix in update.VARIANTS.values():
+        for stage in update.STAGES:
+            pl.DataFrame(rows + owners if stage == "basic" else rows, schema_overrides={"equity_column": pl.String}).write_parquet(
+                run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
     receipt = update._revenue_breaks(run, {}, [], inputs)
-    assert receipt["acumulados_contraditados"] == {"linhas": 1, "documentos": 1, "companhias": 1, "por_caso": {acc.MIRROR: 1}}
-    assert pl.read_csv(inputs / "acumulados_contraditados.csv").height == 1
+    assert receipt["acumulados_contraditados"] == {"linhas": 2, "documentos": 1, "companhias": 1, "por_caso": {acc.MIRROR: 2}}
+    assert pl.read_csv(inputs / "acumulados_contraditados.csv").height == 2
     for name in update.CONTRACTS:
         for target in (inputs / name, inputs / update._restated_name(name)):
             guard = json.loads(target.read_text("utf8"))["accepted_quarters"]["accumulated_contradiction_guard"]
-            assert list(guard["contradicted"]) == [SECOND[1]["canonical_id"]] and guard["version"] == receipt["contratos"][name]["acumulado_contraditado"]
+            assert set(guard["contradicted"]) == {SECOND[1]["canonical_id"], owners[2]["canonical_id"]} and guard["version"] == receipt["contratos"][name]["acumulado_contraditado"]

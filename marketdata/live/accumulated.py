@@ -55,6 +55,21 @@ def settings(root) -> Optional[dict]:
     return validate(json.loads(path.read_text("utf8"))) if path.exists() else None
 
 
+def itr_rows(tables: list, documents: pl.DataFrame, rule: dict) -> pl.DataFrame:
+    """The current-exercise rows of the checked statements of every ITR, from every account table the engine reads (``tables``: parquet paths),
+    one per canonical_id. The income of the owners (3.11.01) is only in the basic table (conference of 09/12/2026): with one table alone its
+    contradicted year to date is not listed."""
+    keys = documents.filter(pl.col("document_type") == "ITR")["document_key"].unique().to_list()
+    columns = ["canonical_id", "document_key", "company_id", "statement_type", "consolidated", "account_code", "start_date", "end_date", "exercise_order",
+               "analytic_value"]
+    frames = [pl.scan_parquet(t).filter(pl.col("document_key").is_in(keys) & pl.col("statement_type").is_in(rule["statements"])
+                                        & (pl.col("exercise_order") == "ÚLTIMO")).select(columns).collect() for t in tables]
+    rows = pl.concat(frames, how="vertical_relaxed") if frames else pl.DataFrame(schema=columns)
+    if rows.unique(["canonical_id", "analytic_value"]).height != rows["canonical_id"].n_unique():
+        raise ValueError("acumulado contraditado: canonical_id com valores diferentes entre as tabelas de contas")
+    return rows.unique("canonical_id", keep="first", maintain_order=True).sort("document_key", "canonical_id")
+
+
 def case(accumulated: float, expected: float, rule: dict) -> Optional[str]:
     """MIRROR, FACTOR or None for one year to date against one expected value (prior year to date + quarter alone)."""
     if not accumulated or not expected or abs(accumulated - expected) <= rule["floor"]:

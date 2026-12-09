@@ -450,8 +450,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         return Path(table.get(str(path), str(path)))
 
     accumulated_rule = accumulated.settings(run.root)
-    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"),
-                               columns=curation.ACCOUNT_COLUMNS + (["canonical_id"] if accumulated_rule is not None else []))
+    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
     superseded_rule = superseded.settings(run.root)
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
                                 + (["document_key", "filing_date"] if superseded_rule is not None else ["document_key"] if accumulated_rule is not None else []))
@@ -466,7 +465,12 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     accumulated_guard = None
     if accumulated_rule is not None:
         # every version of every ITR, by the canonical_id of the year-to-date row: the same guard for both views
-        contradicted = accumulated.contradicted(accounts, documents, accumulated_rule)
+        # every account table the engine reads, in both views: a row that only one of them has must be seen (conference of 09/12/2026)
+        tables = [source(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet") for suffix in VARIANTS.values() for stage in STAGES]
+        missing = [str(t) for t in tables if not t.exists()]
+        if missing:
+            raise ValueError(f"acumulado contraditado: faltam tabelas de contas da rodada: {missing}")
+        contradicted = accumulated.contradicted(accumulated.itr_rows(tables, documents, accumulated_rule), documents, accumulated_rule)
         contradicted.write_csv(inputs / "acumulados_contraditados.csv")
         accumulated_guard = accumulated.guard(contradicted, accumulated_rule)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
