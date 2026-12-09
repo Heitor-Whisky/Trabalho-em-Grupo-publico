@@ -1,0 +1,156 @@
+{
+ "nos_por_lado": {
+  "annual_minus_nine_months|anual": {
+   "sem_prova_linha_so_depois_do_corte(igual)": 40,
+   "sem_prova_linha_so_depois_do_corte(difere)": 26
+  },
+  "annual_minus_nine_months|nove_meses": {
+   "prova_igual": 27,
+   "sem_prova_linha_so_depois_do_corte(difere)": 12,
+   "prova_difere": 10,
+   "sem_prova_linha_so_no_mesmo_dia(igual)": 9,
+   "sem_prova_linha_so_no_mesmo_dia(difere)": 6,
+   "sem_prova_linha_so_depois_do_corte(igual)": 2
+  },
+  "compatible_ytd_difference|acumulado": {
+   "sem_prova_linha_so_depois_do_corte(igual)": 54,
+   "sem_prova_linha_so_depois_do_corte(difere)": 19
+  },
+  "compatible_ytd_difference|anterior": {
+   "prova_igual": 31,
+   "sem_prova_linha_so_depois_do_corte(igual)": 21,
+   "prova_difere": 14,
+   "sem_prova_linha_so_depois_do_corte(difere)": 4,
+   "sem_prova_linha_so_no_mesmo_dia(igual)": 3
+  }
+ },
+ "nos_por_papel": {
+  "principal": {
+   "sem_prova_linha_so_depois_do_corte(igual)": 94,
+   "sem_prova_linha_so_depois_do_corte(difere)": 45
+  },
+  "subtraido": {
+   "prova_igual": 58,
+   "prova_difere": 24,
+   "sem_prova_linha_so_depois_do_corte(igual)": 23,
+   "sem_prova_linha_so_depois_do_corte(difere)": 16,
+   "sem_prova_linha_so_no_mesmo_dia(igual)": 12,
+   "sem_prova_linha_so_no_mesmo_dia(difere)": 6
+  }
+ },
+ "trimestres": 136,
+ "trimestres_por_papel": {
+  "principal": {
+   "sem_prova_linha_so_depois_do_corte(igual)": 91,
+   "sem_prova_linha_so_depois_do_corte(difere)": 45
+  },
+  "subtraido": {
+   "prova_igual": 56,
+   "prova_difere": 24,
+   "sem_prova_linha_so_depois_do_corte(igual)": 22,
+   "sem_prova_linha_so_depois_do_corte(difere)": 16,
+   "sem_prova_linha_so_no_mesmo_dia(igual)": 12,
+   "sem_prova_linha_so_no_mesmo_dia(difere)": 6
+  }
+ },
+ "trimestres_par": {
+  "sem_prova_linha_so_depois_do_corte + prova_igual": 56,
+  "sem_prova_linha_so_depois_do_corte + sem_prova_linha_so_depois_do_corte": 38,
+  "sem_prova_linha_so_depois_do_corte + prova_difere": 24,
+  "sem_prova_linha_so_depois_do_corte + sem_prova_linha_so_no_mesmo_dia": 18
+ },
+ "prova_ancora_B_por_lado": {
+  "annual_minus_nine_months|anual": {
+   "sem_prova (sem a própria versão: sem_prova)": 66
+  },
+  "annual_minus_nine_months|nove_meses": {
+   "igual (sem a própria versão: igual)": 36,
+   "igual (sem a própria versão: sem_prova)": 10,
+   "difere (sem a própria versão: difere)": 10,
+   "igual (sem a própria versão: difere)": 6,
+   "sem_prova (sem a própria versão: sem_prova)": 4
+  },
+  "compatible_ytd_difference|acumulado": {
+   "sem_prova (sem a própria versão: sem_prova)": 73
+  },
+  "compatible_ytd_difference|anterior": {
+   "igual (sem a própria versão: igual)": 31,
+   "sem_prova (sem a própria versão: sem_prova)": 28,
+   "difere (sem a própria versão: difere)": 14
+  }
+ },
+ "origem_da_prova_A": {
+  "ITR 03 coluna PENÚLTIMO": 26,
+  "ITR 06 coluna PENÚLTIMO": 19,
+  "ITR 09 coluna PENÚLTIMO": 37
+ },
+ "distancia_dias": {
+  "nos_por_valor": {
+   "0": 81,
+   "15": 20,
+   "25": 2,
+   "33": 8,
+   "68": 9,
+   "90": 9,
+   "91": 6,
+   "123": 4
+  },
+  "trimestres_por_valor": {
+   "0": 78,
+   "15": 20,
+   "25": 2,
+   "33": 8,
+   "68": 9,
+   "90": 9,
+   "91": 6,
+   "123": 4
+  },
+  "trimestres_por_faixa": {
+   "0": 78,
+   "91-180": 10,
+   "8-30": 22,
+   "31-90": 26
+  },
+  "trimestres_por_metodo_e_faixa": {
+   "compatible_ytd_difference|0": 70,
+   "annual_minus_nine_months|91-180": 10,
+   "annual_minus_nine_months|8-30": 22,
+   "annual_minus_nine_months|31-90": 26,
+   "annual_minus_nine_months|0": 8
+  },
+  "trimestres_por_ordem": {
+   "compatible_ytd_difference|mesmo_dia": 70,
+   "annual_minus_nine_months|subtraido_depois": 58,
+   "annual_minus_nine_months|mesmo_dia": 8
+  }
+ },
+ "grupos": 25,
+ "companhias": 17,
+ "gabarito_nos": {
+  "igual": 87,
+  "dentro_da_tolerancia": 3,
+  "difere_ate_1pct": 22,
+  "difere_mais_de_1pct": 27
+ },
+ "gabarito_por_faixa_de_dias_nos": {
+  "0": {
+   "igual": 53,
+   "dentro_da_tolerancia": 3,
+   "difere_ate_1pct": 4,
+   "difere_mais_de_1pct": 21
+  },
+  "8-30": {
+   "difere_ate_1pct": 16,
+   "igual": 6
+  },
+  "31-90": {
+   "difere_mais_de_1pct": 4,
+   "difere_ate_1pct": 2,
+   "igual": 20
+  },
+  "91-180": {
+   "igual": 8,
+   "difere_mais_de_1pct": 2
+  }
+ }
+}

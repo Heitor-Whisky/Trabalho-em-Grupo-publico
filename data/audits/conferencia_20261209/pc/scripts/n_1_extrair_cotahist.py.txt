@@ -1,0 +1,43 @@
+"""Parte N, passo 1: extrai da COTAHIST (TXT dentro do zip, lido em memória, python -I) os pregões à vista de todos os papéis dos
+emissores das linhas da trava, com FATCOT, ESPECI, CODBDI e DISMES. Só leitura; nada é extraído em disco."""
+import io, sys, zipfile, glob
+from pathlib import Path
+import polars as pl
+PC = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc')
+SAIDA_C = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_c')
+OUT = Path('C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_n'); OUT.mkdir(parents=True, exist_ok=True)
+K = ['company_id', 'ano_mes']
+a = pl.read_csv(PC / 'parte_c/trava_v15_3.csv').with_columns(lista_v15_3=pl.lit(True))
+b = pl.read_csv(PC / 'parte_c/trava_v2_24_bruta.csv').with_columns(lista_v2_24=pl.lit(True))
+u = a.join(b, on=K, how='full', coalesce=True, suffix='_b')
+cias = u['company_id'].unique().to_list()
+emissores = set()
+for nome in ('v15_3', 'v2_24_bruta'):
+    m = pl.read_csv(SAIDA_C / f'mapa_{nome}.csv').filter(pl.col('company_id').is_in(cias) & pl.col('aceita'))
+    emissores |= {s[:4] for s in m['serie'].to_list()}
+print(len(u), len(cias), len(emissores), sorted(emissores))
+cols = {k: [] for k in ('data', 'codbdi', 'codneg', 'tpmerc', 'nomres', 'especi', 'preult', 'totneg', 'quatot', 'voltot', 'fatcot', 'codisi', 'dismes')}
+fat = {}
+for zp in sorted(glob.glob('C:/motor_execucoes/cotahist_20261208/COTAHIST_A20*.ZIP')):
+    z = zipfile.ZipFile(zp)
+    nomes = [n for n in z.namelist() if n.upper().startswith('COTAHIST')]
+    assert len(nomes) == 1, nomes
+    with z.open(nomes[0]) as f:
+        for l in io.TextIOWrapper(f, encoding='latin1'):
+            if l[:2] != '01' or l[24:27] != '010':
+                continue
+            ano, fc = l[2:6], int(l[210:217])
+            fat[(ano, fc)] = fat.get((ano, fc), 0) + 1
+            if l[232:236] not in emissores:
+                continue
+            cols['data'].append(l[2:10]); cols['codbdi'].append(l[10:12]); cols['codneg'].append(l[12:24].strip()); cols['tpmerc'].append(l[24:27])
+            cols['nomres'].append(l[27:39].strip()); cols['especi'].append(l[39:49].strip()); cols['preult'].append(int(l[108:121]) / 100)
+            cols['totneg'].append(int(l[147:152])); cols['quatot'].append(int(l[152:170])); cols['voltot'].append(int(l[170:188]) / 100)
+            cols['fatcot'].append(fc); cols['codisi'].append(l[230:242].strip()); cols['dismes'].append(int(l[242:245]))
+d = pl.DataFrame(cols).with_columns(pl.col('data').str.strptime(pl.Date, '%Y%m%d'))
+d.write_parquet(OUT / 'cotahist_emissores_trava.parquet')
+u.write_parquet(OUT / 'uniao_trava.parquet')
+print(d.height, d['codisi'].n_unique())
+print('FATCOT no mercado à vista inteiro, por ano:', sorted(fat.items()))
+print(d.group_by('fatcot').len())
+import psutil; print('pico MB', psutil.Process().memory_info().peak_wset / 2**20)

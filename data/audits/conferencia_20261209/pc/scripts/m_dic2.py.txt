@@ -1,0 +1,19 @@
+import json,re,sys,collections
+d=json.load(open(r'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/contas_20261130/current_dictionary_20261130.json',encoding='utf8'))
+sm=d['semantic_mappings']
+print(json.dumps(sm[0],ensure_ascii=False)[:800])
+c=collections.Counter()
+for m in sm:
+    s=json.dumps(m,ensure_ascii=False)
+    if 'capex' in s:
+        c[m.get('component') or m.get('target') or str(list(m.keys()))]+=1
+print(c)
+pat=re.compile(r'contrat|concess|financeiro|infraestr|constru',re.I)
+n=0
+for m in sm:
+    s=json.dumps(m,ensure_ascii=False)
+    if 'capex' in s and pat.search(s):
+        n+=1
+        print(s[:700])
+print(n)
+print(json.dumps(d['overrides'],ensure_ascii=False)[:1500] if not isinstance(d['overrides'],list) else (len(d['overrides']), json.dumps(d['overrides'][:2],ensure_ascii=False)[:1200]))

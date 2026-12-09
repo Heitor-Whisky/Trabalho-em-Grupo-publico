@@ -1,0 +1,28 @@
+import polars as pl
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/';P='C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_m/'
+s=pl.read_parquet(O+'m4_serie_dfp.parquet')
+f=lambda v:'-' if v is None or v==0 else f'{v/1000:,.0f}'
+for cd in ['015539','018660','002453','014311','020010','014443','015253','019445','014524','019836','002437']:
+    g=s.filter(pl.col('cd_cvm')==cd).sort('ano_fluxo','dt_refer')
+    print('==',cd,g['denom'][0] if g.height else '')
+    for r in g.iter_rows(named=True):
+        print('  ',r['ano_fluxo'],'DFP',r['dt_refer'][:4],'v%d'%r['versao'],r['ordem'][:3],'intang',f(r['intang']),'ppe',f(r['ppe']),'junto',f(r['ppe_intang_junto']),'contr',f(r['contr']),'mista',f(r['contr_mista']),'finc',f(r['finc']),'fmista',f(r['finc_mista']),'infra',f(r['infra']))
+t=pl.read_csv(P+'m1_tamanho_dfp.csv',schema_overrides={'cd_cvm':pl.String})
+x=t.filter(pl.col('contr')>0)
+print('DFP com contr pura',x.height,'cias',x['cd_cvm'].n_unique(),'painel',x.filter(pl.col('no_painel')).height,x.filter(pl.col('no_painel'))['cd_cvm'].n_unique())
+for nm,y in [('todas',x),('painel',x.filter(pl.col('no_painel')))]:
+    print(nm,'intang=0:',y.filter(pl.col('intang')==0).height,'| contr/intang mediana (intang>0):',y.filter(pl.col('intang')>0)['contr_sobre_intang'].median(),'| contr>intang:',y.filter(pl.col('contr')>pl.col('intang')).height,
+      '| capex_simples=0:',y.filter(pl.col('capex_simples')==0).height,'| parte do total mediana:',y['contr_parte_do_total'].median(),'p25',y['contr_parte_do_total'].quantile(.25),'p75',y['contr_parte_do_total'].quantile(.75),
+      '| soma contr bi',y['contr'].sum()/1e6,'soma intang bi',y['intang'].sum()/1e6,'soma capex_simples bi',y['capex_simples'].sum()/1e6)
+d=pl.read_parquet(O+'m1_documentos_todos.parquet').filter(pl.col('ordem')=='ÚLTIMO')
+for c in ['contr','contr_mista','finc','finc_mista','infra','infra_mista','outorga','contr_601']:
+    y=d.filter(pl.col(c)>0);print(c,'docs',y.height,'cias',y['cd_cvm'].n_unique(),'| painel docs',y.filter(pl.col('no_painel')).height,'cias',y.filter(pl.col('no_painel'))['cd_cvm'].n_unique(),'| DFP',y.filter(pl.col('doc_type')=='DFP').height,'ITR',y.filter(pl.col('doc_type')=='ITR').height, '| ind',y.filter(pl.col('escopo')=='ind').height)
+y=d.filter(pl.sum_horizontal(['contr','contr_mista','finc','finc_mista','infra','infra_mista','outorga'])>0)
+print('qualquer classe 6.02: docs',y.height,'cias',y['cd_cvm'].n_unique(),'painel',y.filter(pl.col('no_painel'))['cd_cvm'].n_unique(), 'docs painel',y.filter(pl.col('no_painel')).height)
+y=d.filter((pl.col('contr')+pl.col('contr_mista'))>0);print('contratual pura ou mista: docs',y.height,'cias',y['cd_cvm'].n_unique(),'painel',y.filter(pl.col('no_painel'))['cd_cvm'].n_unique(),'docs painel',y.filter(pl.col('no_painel')).height,'primeiro',y['dt_refer'].min())
+print(y.filter(pl.col('no_painel')).group_by('setor_cvm').agg(pl.col('cd_cvm').n_unique()).sort('cd_cvm',descending=True).to_dicts())
+print(y.filter(~pl.col('no_painel')).group_by('setor_cvm').agg(pl.col('cd_cvm').n_unique()).sort('cd_cvm',descending=True).to_dicts())
+# 6.01 em setores de concessão
+y=d.filter(pl.col('contr_601')>0)
+print(y.group_by(pl.col('setor_cvm').fill_null('?').str.slice(0,30)).agg(pl.col('cd_cvm').n_unique(),pl.len()).sort('cd_cvm',descending=True).head(8).to_dicts())
+print(y.filter(pl.col('no_painel'),pl.col('contr')+pl.col('contr_mista')==0).group_by('cd_cvm','denom').agg(pl.len(),(pl.col('contr_601').filter(pl.col('doc_type')=='DFP').sum()/1e3).round(0).alias('dfp_mi'),pl.col('rotulos_601').first().str.slice(0,60)).sort('dfp_mi',descending=True).head(12).to_dicts())

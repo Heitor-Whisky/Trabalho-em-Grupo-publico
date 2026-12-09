@@ -1,0 +1,228 @@
+{
+ "celulas_lidas": 2329,
+ "companhias": 39,
+ "ancora": {
+  "capex_ttm|ok": 820,
+  "cfo_ttm|ok": 1483,
+  "cfo_ttm|ancora_mistura_escopos": 15,
+  "-|sem_origem_no_capex_nem_no_cfo": 11
+ },
+ "hoje_no_capex_ttm": [
+  {
+   "classes_no_capex": "CONTRATUAL",
+   "celulas": 37,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  },
+  {
+   "classes_no_capex": "CONTRATUAL+CONTRATUAL_MISTA",
+   "celulas": 2,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  },
+  {
+   "classes_no_capex": "CONTRATUAL_MISTA",
+   "celulas": 61,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  },
+  {
+   "classes_no_capex": "FINANCEIRO_CONCESSAO_MISTA",
+   "celulas": 8,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  },
+  {
+   "classes_no_capex": "INFRA_CONCESSAO_MISTA",
+   "celulas": 1,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  }
+ ],
+ "hoje_no_capex_intangible_ttm": [
+  {
+   "classes_no_intang": "CONTRATUAL",
+   "celulas": 24,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  },
+  {
+   "classes_no_intang": "CONTRATUAL_MISTA",
+   "celulas": 7,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  },
+  {
+   "classes_no_intang": "FINANCEIRO_CONCESSAO_MISTA",
+   "celulas": 3,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  }
+ ],
+ "hoje_no_capex_extended_ttm": [
+  {
+   "classes_no_ampliado": "CONTRATUAL",
+   "celulas": 176,
+   "celulas_com_valor": 49,
+   "cias_com_valor": 7,
+   "cias": "002461,003050,003204,014311,018660,020010,020648"
+  },
+  {
+   "classes_no_ampliado": "CONTRATUAL+CONTRATUAL_MISTA",
+   "celulas": 4,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  },
+  {
+   "classes_no_ampliado": "CONTRATUAL_MISTA",
+   "celulas": 114,
+   "celulas_com_valor": 62,
+   "cias_com_valor": 6,
+   "cias": "003050,014176,014443,014605,014869,019836"
+  },
+  {
+   "classes_no_ampliado": "CONTRATUAL_MISTA+FINANCEIRO_CONCESSAO_MISTA",
+   "celulas": 6,
+   "celulas_com_valor": 0,
+   "cias_com_valor": 0,
+   "cias": ""
+  },
+  {
+   "classes_no_ampliado": "FINANCEIRO_CONCESSAO",
+   "celulas": 12,
+   "celulas_com_valor": 4,
+   "cias_com_valor": 2,
+   "cias": "020010,022179"
+  },
+  {
+   "classes_no_ampliado": "FINANCEIRO_CONCESSAO_MISTA",
+   "celulas": 48,
+   "celulas_com_valor": 34,
+   "cias_com_valor": 1,
+   "cias": "014451"
+  }
+ ],
+ "contratual_ja_dentro_do_capex": {
+  "celulas": 79,
+  "com_valor": 0,
+  "cias": []
+ },
+ "intangivel_zero_por_ausencia": {
+  "celulas": 118,
+  "com_linha_contratual_na_janela": 112,
+  "cias": [
+   "003050",
+   "014362",
+   "014524",
+   "017485",
+   "018139"
+  ]
+ },
+ "a_puro": {
+  "celulas_com_linha_contratual_pura": 441,
+  "cias": 19,
+  "na_linha_pura_numa_janela_e_mista_em_outra": 23,
+  "valor_negativo": 10,
+  "efeito": {
+   "celulas": 408,
+   "cias": 19,
+   "capex_ttm": {
+    "celulas_com_valor_hoje": 239,
+    "cias": 16,
+    "soma_hoje_mi": 206113.6,
+    "soma_acrescimo_mi": 547899.1,
+    "mediana_acrescimo_sobre_valor": 32.61,
+    "celulas_sem_valor_hoje": 169
+   },
+   "capex_intangible_ttm": {
+    "celulas_com_valor_hoje": 233,
+    "cias": 15,
+    "soma_hoje_mi": 109965.1,
+    "soma_acrescimo_mi": 406920.6,
+    "mediana_acrescimo_sobre_valor": 8688.27,
+    "celulas_sem_valor_hoje": 175,
+    "intangivel_hoje_menor_que_10pct_da_obra": 192
+   },
+   "fcf_ttm": {
+    "celulas_com_valor_hoje": 239,
+    "cias": 16,
+    "soma_hoje_mi": 446040.1,
+    "soma_acrescimo_mi": 547899.1,
+    "mediana_acrescimo_sobre_valor": 0.99,
+    "celulas_sem_valor_hoje": 169
+   },
+   "por_status_capex_ttm": {
+    "available": 10,
+    "principal": 229,
+    "restricted_quality_or_temporal": 122,
+    "unavailable_mapping_or_source": 47
+   },
+   "por_status_capex_intangible_ttm": {
+    "restricted_quality_or_temporal": 127,
+    "available": 7,
+    "principal": 226,
+    "unavailable_mapping_or_source": 48
+   }
+  }
+ },
+ "a_mista": {
+  "celulas_com_linha_mista": 234,
+  "cias": 15,
+  "capex_ttm_sem_valor": 234,
+  "capex_extended_com_valor": 62,
+  "soma_mista_mi": 634845.8
+ },
+ "a2_financeiro_infra": {
+  "celulas_financeiro": 130,
+  "cias_financeiro": 13,
+  "soma_financeiro_mi": 2847.8,
+  "celulas_infra": 107,
+  "cias_infra": 7,
+  "soma_infra_mi": 125763.5,
+  "celulas_sem_versao_nos_dados_abertos": 335,
+  "financeiro_negativo": 27
+ },
+ "c_ampliado_hoje": {
+  "celulas_com_obra_contratual": 653,
+  "ampliado_com_valor": 106,
+  "ampliado_com_valor_e_obra_dentro": 106,
+  "ampliado_na": 547,
+  "ampliado_na_por_rotulo_fora_do_catalogo": 367,
+  "ampliado_na_e_capex_com_valor": 195,
+  "por_status": {
+   "restricted_quality_or_temporal": 147,
+   "principal": 106,
+   "unavailable_mapping_or_source": 400
+  },
+  "rotulos_contratuais_nas_celulas": 57,
+  "rotulos_fora_do_catalogo": 31,
+  "celulas_de_rotulos_fora_do_catalogo": 439
+ },
+ "base": {
+  "linhas_base_principal": 11771,
+  "colunas_capex_ou_fcf_na_base_principal": 0,
+  "linhas_da_base_em_celula_com_obra_pura": 208,
+  "cias": 10,
+  "linhas_da_base_em_celula_com_obra_pura_e_capex_com_valor": 113,
+  "linhas_da_base_em_celula_com_linha_mista": 164,
+  "observacoes_auditadas_linhas": 18936,
+  "observacoes_auditadas_com_obra_pura": 391,
+  "observacoes_auditadas_com_obra_pura_e_capex_ttm_com_valor": 231
+ },
+ "celulas_afetadas_arquivo": 851,
+ "queda_na_troca": {
+  "casos": 9,
+  "intang_cai_mais_de_50pct": 6,
+  "intang_fica_na": 1
+ },
+ "pico_mb": 87
+}

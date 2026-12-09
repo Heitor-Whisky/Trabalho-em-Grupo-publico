@@ -1,0 +1,57 @@
+{
+ "regra": {
+  "version": "acumulado_contraditado_20261209",
+  "mirror_tolerance": 0.05,
+  "factor": 1000,
+  "factor_tolerance": 0.05,
+  "floor": 1000000.0,
+  "confirm_tolerance": 0.05
+ },
+ "janelas_com_dois_valores_no_mesmo_documento": 0,
+ "linhas_DRE_ITR_lidas_sem_repeticao": 786202,
+ "controle_PR20_linhas": 11,
+ "controle_PR20_documentos": [
+  "BR_CVM_003077|ITR|2022-09-30|1|122016",
+  "BR_CVM_004448|ITR|2025-06-30|1|151454",
+  "BR_CVM_008893|ITR|2023-06-30|1|130433",
+  "BR_CVM_010472|ITR|2015-06-30|1|49985",
+  "BR_CVM_019739|ITR|2024-06-30|1|140953",
+  "BR_CVM_020036|ITR|2022-03-31|1|114676",
+  "BR_CVM_020036|ITR|2022-03-31|2|115809",
+  "BR_CVM_024848|ITR|2023-06-30|1|130052",
+  "BR_CVM_025453|ITR|2026-06-30|1|159769"
+ ],
+ "pares_1T_x_versao_do_ITR_seguinte": 95990,
+ "linhas_de_1T": 79638,
+ "documentos_de_1T": 5762,
+ "companhias_com_exercicio_fora_de_janeiro": 10,
+ "pares_que_fecham_no_piso": 92129,
+ "pares_com_caso": 156,
+ "por_caso_pares": {
+  "outra_escala": 87,
+  "sinal_trocado": 69
+ },
+ "janelas_com_caso": 104,
+ "por_caso_janelas": {
+  "outra_escala": 81,
+  "sinal_trocado": 23
+ },
+ "documentos_1T_com_caso": 28,
+ "companhias": 22,
+ "pares_na_pit": 116,
+ "pares_na_reapresentada": 156,
+ "janelas_na_pit": 103,
+ "janelas_na_reapresentada": 104,
+ "por_conta_janelas": {
+  "3.01": 10,
+  "3.05": 16,
+  "3.07": 17,
+  "3.08": 14,
+  "3.09": 17,
+  "3.11": 17,
+  "3.11.01": 13
+ },
+ "pares_tambem_na_regra_do_PR20": 1,
+ "pico_MB": 1131,
+ "segundos": 3.2
+}

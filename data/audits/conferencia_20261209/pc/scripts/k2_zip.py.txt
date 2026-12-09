@@ -1,0 +1,44 @@
+"""Parte K2: leitura dos dados abertos da CVM (zips, só como CSV em memória; rodar com python -I) para os documentos dos casos da K1.
+Extrai, das companhias com caso, as linhas da DRE (con e ind), da DRA (4.01, 4.03) e da DMPL (5.05.01, lucro do período) dos ITR do exercício do caso e do
+seguinte. Grava k2_zip_linhas.csv (fora da pasta dos zips)."""
+import csv, io, sys, zipfile
+from pathlib import Path
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_k')
+OLD = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw')
+NEW = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr')
+want = {}  # ano -> {cd_cvm}
+with open(OUT / 'k1_pares.csv', encoding='utf8') as f:
+    for r in csv.DictReader(f):
+        y = int(r['fim_1T'][:4]); cd = str(int(r['company_id'][-6:]))
+        for yy in (y, y + 1):
+            want.setdefault(yy, set()).add(cd)
+rows = []
+for y in sorted(want):
+    if y > 2026:
+        continue
+    z = (OLD if y <= 2019 else NEW) / f'itr_cia_aberta_{y}.zip'
+    if not z.exists():
+        print('falta', z); continue
+    with zipfile.ZipFile(z) as zf:
+        for name in zf.namelist():
+            if not any(k in name for k in ('_DRE_', '_DRA_', '_DMPL_')):
+                continue
+            with zf.open(name) as fh:
+                for r in csv.DictReader(io.TextIOWrapper(fh, encoding='latin-1'), delimiter=';'):
+                    if r['CD_CVM'].lstrip('0') not in want[y]:
+                        continue
+                    code = r['CD_CONTA']
+                    if '_DRA_' in name and code not in ('4.01', '4.03'):
+                        continue
+                    if '_DMPL_' in name and code not in ('5.05.01',):
+                        continue
+                    if '_DRE_' in name and code.count('.') > 2:
+                        continue
+                    rows.append({'arquivo': name, 'CD_CVM': r['CD_CVM'], 'DT_REFER': r['DT_REFER'], 'VERSAO': r['VERSAO'], 'ORDEM_EXERC': r['ORDEM_EXERC'],
+                                 'DT_INI_EXERC': r['DT_INI_EXERC'], 'DT_FIM_EXERC': r['DT_FIM_EXERC'], 'CD_CONTA': code, 'DS_CONTA': r['DS_CONTA'], 'COLUNA_DF': r.get('COLUNA_DF', ''),
+                                 'ESCALA_MOEDA': r['ESCALA_MOEDA'], 'VL_CONTA': r['VL_CONTA']})
+    print(y, len(rows), flush=True)
+with open(OUT / 'k2_zip_linhas.csv', 'w', encoding='utf8', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+import os
+print(os.path.getsize(OUT / 'k2_zip_linhas.csv'))

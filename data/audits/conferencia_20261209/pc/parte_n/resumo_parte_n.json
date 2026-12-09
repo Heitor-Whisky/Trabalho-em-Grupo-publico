@@ -1,0 +1,316 @@
+{
+ "entradas": 81,
+ "lidas_por_ler_conferidas": 81,
+ "regra": "liquidez_classe_20261208",
+ "tabelas": {
+  "v15_3": {
+   "trava_antes": 178,
+   "trava_depois": 97,
+   "linhas_mudadas_antes": 3127,
+   "linhas_mudadas_depois": 3208,
+   "saem_dos_casos": 81,
+   "entram_nas_mudadas": 81,
+   "propostas_na_trava_desta_tabela": 81,
+   "so_as_propostas_mudam": true,
+   "com_trava_liberada_no_documento": 81,
+   "soma_antes_das_liberadas": 80131479629.64,
+   "soma_depois_das_liberadas": 97422589419.59
+  },
+  "v2_24_bruta": {
+   "trava_antes": 178,
+   "trava_depois": 97,
+   "linhas_mudadas_antes": 3139,
+   "linhas_mudadas_depois": 3220,
+   "saem_dos_casos": 81,
+   "entram_nas_mudadas": 81,
+   "propostas_na_trava_desta_tabela": 81,
+   "so_as_propostas_mudam": true,
+   "com_trava_liberada_no_documento": 81,
+   "soma_antes_das_liberadas": 80131479629.64,
+   "soma_depois_das_liberadas": 97422589419.59
+  }
+ },
+ "uniao": {
+  "linhas": 180,
+  "companhias": 37,
+  "formacoes_da_base_viva": 12,
+  "na_lista_v15_3": 178,
+  "na_lista_v2_24_bruta": 178,
+  "altas": 72,
+  "quedas": 108,
+  "por_grupo": {
+   "1": 5,
+   "1b": 14,
+   "2": 81,
+   "3": 80
+  },
+  "liberadas_que_o_documento_contradiz_grupo_1": [
+   "BR_CVM_008672 2023-05",
+   "BR_CVM_017973 2012-12",
+   "BR_CVM_017973 2013-01",
+   "BR_CVM_017973 2013-02",
+   "BR_CVM_024112 2018-03"
+  ],
+  "liberadas_sem_documento_grupo_3": 80
+ },
+ "por_grupo": {
+  "1 grupamento_numa_classe_com_quantidade_antiga_da_outra": {
+   "linhas": 3,
+   "companhias": 1,
+   "formacoes_da_base_viva": 0,
+   "na_lista_v15_3": 3,
+   "na_lista_v2_24_bruta": 3,
+   "altas": 3,
+   "quedas": 0,
+   "por_grupo": {
+    "1": 3
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [
+    "BR_CVM_017973 2012-12",
+    "BR_CVM_017973 2013-01",
+    "BR_CVM_017973 2013-02"
+   ],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "1 razao_economica_documentada": {
+   "linhas": 2,
+   "companhias": 2,
+   "formacoes_da_base_viva": 1,
+   "na_lista_v15_3": 2,
+   "na_lista_v2_24_bruta": 1,
+   "altas": 1,
+   "quedas": 1,
+   "por_grupo": {
+    "1": 2
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [
+    "BR_CVM_008672 2023-05",
+    "BR_CVM_024112 2018-03"
+   ],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "1b referencia_nao_e_a_classe_mais_liquida_medida": {
+   "linhas": 8,
+   "companhias": 3,
+   "formacoes_da_base_viva": 0,
+   "na_lista_v15_3": 8,
+   "na_lista_v2_24_bruta": 8,
+   "altas": 8,
+   "quedas": 0,
+   "por_grupo": {
+    "1b": 8
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "1b serie_da_b3_casada_com_a_classe_errada": {
+   "linhas": 1,
+   "companhias": 1,
+   "formacoes_da_base_viva": 0,
+   "na_lista_v15_3": 1,
+   "na_lista_v2_24_bruta": 1,
+   "altas": 1,
+   "quedas": 0,
+   "por_grupo": {
+    "1b": 1
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "1b unit_negocia_e_a_referencia_e_a_acao": {
+   "linhas": 5,
+   "companhias": 1,
+   "formacoes_da_base_viva": 1,
+   "na_lista_v15_3": 5,
+   "na_lista_v2_24_bruta": 5,
+   "altas": 5,
+   "quedas": 0,
+   "por_grupo": {
+    "1b": 5
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "2 mesma_base_por_acao_provada": {
+   "linhas": 81,
+   "companhias": 22,
+   "formacoes_da_base_viva": 6,
+   "na_lista_v15_3": 81,
+   "na_lista_v2_24_bruta": 81,
+   "altas": 31,
+   "quedas": 50,
+   "por_grupo": {
+    "2": 81
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "3 falta_prova": {
+   "linhas": 80,
+   "companhias": 22,
+   "formacoes_da_base_viva": 4,
+   "na_lista_v15_3": 78,
+   "na_lista_v2_24_bruta": 79,
+   "altas": 23,
+   "quedas": 57,
+   "por_grupo": {
+    "3": 80
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 80
+  }
+ },
+ "opcoes": {
+  "A_linha_a_linha_com_FRE (a proposta: grupo 2)": {
+   "linhas": 81,
+   "companhias": 22,
+   "formacoes_da_base_viva": 6,
+   "na_lista_v15_3": 81,
+   "na_lista_v2_24_bruta": 81,
+   "altas": 31,
+   "quedas": 50,
+   "por_grupo": {
+    "2": 81
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "A2_linha_a_linha_so_dividendo_igual_ou_10_por_cento": {
+   "linhas": 66,
+   "companhias": 16,
+   "formacoes_da_base_viva": 6,
+   "na_lista_v15_3": 66,
+   "na_lista_v2_24_bruta": 66,
+   "altas": 18,
+   "quedas": 48,
+   "por_grupo": {
+    "2": 66
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "A3_linha_a_linha_so_com_FRE_recebido_ate_o_mes": {
+   "linhas": 70,
+   "companhias": 18,
+   "formacoes_da_base_viva": 3,
+   "na_lista_v15_3": 70,
+   "na_lista_v2_24_bruta": 70,
+   "altas": 27,
+   "quedas": 43,
+   "por_grupo": {
+    "2": 70
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 0
+  },
+  "B_regra_mecanica_no_motor_sem_FRE (testes a a f)": {
+   "linhas": 123,
+   "companhias": 30,
+   "formacoes_da_base_viva": 9,
+   "na_lista_v15_3": 122,
+   "na_lista_v2_24_bruta": 122,
+   "altas": 36,
+   "quedas": 87,
+   "por_grupo": {
+    "2": 81,
+    "3": 42
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 42
+  },
+  "C_regra_mecanica_so_nas_quedas (altas ficam linha a linha)": {
+   "linhas": 87,
+   "companhias": 16,
+   "formacoes_da_base_viva": 9,
+   "na_lista_v15_3": 86,
+   "na_lista_v2_24_bruta": 86,
+   "altas": 0,
+   "quedas": 87,
+   "por_grupo": {
+    "2": 50,
+    "3": 37
+   },
+   "liberadas_que_o_documento_contradiz_grupo_1": [],
+   "liberadas_sem_documento_grupo_3": 37
+  }
+ },
+ "padroes": {
+  "fator_de_cotacao_diferente_de_1": 0,
+  "unit_do_emissor_negocia_na_janela": 10,
+  "unit_negocia_e_a_referencia_e_a_acao (1b)": 9,
+  "grupamento_numa_classe_com_quantidade_antiga_da_outra": 3,
+  "razao_economica_documentada_no_FRE": 2,
+  "referencia_nao_e_a_classe_mais_liquida_medida": 8,
+  "serie_casada_com_a_classe_errada": 1,
+  "mais_liquida_sem_negocio_no_mes": 12,
+  "quantidade_reconstruida_ou_documentos_diferentes": 39,
+  "marcador_EG_EB_depois_do_documento": 17,
+  "marcador_EG_EB_na_janela": 32,
+  "preco_proprio_carregado_sem_marca_estimada": 97,
+  "fre_sem_tabela_de_direitos_no_ano": 47,
+  "fre_texto_nao_informa": 11
+ },
+ "grupo_3_criterios_que_falham": {
+  "b2_mais_liquida_sem_negocio_no_mes": 9,
+  "e_quantidade_reconstruida": 16,
+  "e_quantidade_fracionaria_sem_reconstrucao": 12,
+  "e_nao_comprovada_completa_so": 2,
+  "f_marcador_depois_do_documento": 14,
+  "h_sem_fre": 39,
+  "h_texto_nao_informa": 11,
+  "so_h_falha": 42
+ },
+ "grupo_2": {
+  "fre_recebido_ate_o_mes": 70,
+  "fre_recebido_depois_do_mes": 11,
+  "por_natureza_do_direito": {
+   "igual_ou_10_por_cento": [
+    66,
+    16
+   ],
+   "prioridade_ou_minimo_sobre_o_capital": [
+    15,
+    6
+   ]
+  },
+  "preco_proprio_carregado": 41,
+  "duas_classes_mudam": 3
+ },
+ "grupo_3_por_causa": {
+  "Não dá para decidir sem documento: quantidade reconstruída depois do documento (evento, fluxo ou conversão); marcador EG/EB/EX/EC depois da data do documento.": 12,
+  "Não dá para decidir sem documento: o texto não informa a relação entre as classes.": 8,
+  "Não dá para decidir sem documento: sem FRE de 2026 ou 2025 com o direito das classes da troca (ON, PN) na tabela direito_acao.": 7,
+  "Não dá para decidir sem documento: quantidade fracionária, não lida inteira do documento (PNA, PNB).": 5,
+  "Não dá para decidir sem documento: sem FRE de 2014 ou 2013 com o direito das classes da troca (ON, PNA) na tabela direito_acao.": 5,
+  "Não dá para decidir sem documento: sem FRE de 2025 ou 2024 com o direito das classes da troca (ON, PN) na tabela direito_acao.": 5,
+  "Não dá para decidir sem documento: sem FRE de 2024 ou 2023 com o direito das classes da troca (ON, PN) na tabela direito_acao.": 4,
+  "Não dá para decidir sem documento: a classe mais líquida não negociou no mês (preço de referência carregado).": 4,
+  "Não dá para decidir sem documento: sem FRE de 2015 ou 2014 com o direito das classes da troca (ON, PNA, PNB) na tabela direito_acao.": 3,
+  "Não dá para decidir sem documento: a classe mais líquida não negociou no mês (preço de referência carregado); o texto não informa a relação entre as classes.": 3,
+  "Não dá para decidir sem documento: quantidade fracionária, não lida inteira do documento (ON, PN).": 3,
+  "Não dá para decidir sem documento: sem FRE de 2024 ou 2023 com o direito das classes da troca (ON, PNA) na tabela direito_acao.": 3,
+  "Não dá para decidir sem documento: quantidade fracionária, não lida inteira do documento (PNA); sem FRE de 2026 ou 2025 com o direito das classes da troca (ON, PNA) na tabela direito_acao.": 3,
+  "Não dá para decidir sem documento: sem FRE de 2020 ou 2019 com o direito das classes da troca (ON, PNA) na tabela direito_acao.": 2,
+  "Não dá para decidir sem documento: sem FRE de 2021 ou 2020 com o direito das classes da troca (ON, PNA) na tabela direito_acao.": 2,
+  "Não dá para decidir sem documento: a tabela não marca a quantidade como comprovada completa.": 2,
+  "Não dá para decidir sem documento: quantidade reconstruída depois do documento (evento, fluxo ou conversão).": 2,
+  "Não dá para decidir sem documento: sem FRE de 2020 ou 2019 com o direito das classes da troca (ON, PN) na tabela direito_acao.": 2,
+  "Não dá para decidir sem documento: quantidade fracionária, não lida inteira do documento (PNA).": 1,
+  "Não dá para decidir sem documento: quantidade reconstruída depois do documento (evento, fluxo ou conversão); marcador EG/EB/EX/EC depois da data do documento; sem FRE de 2025 ou 2024 com o direito das classes da troca (ON, PN) na tabela direito_acao.": 1,
+  "Não dá para decidir sem documento: sem FRE de 2011 ou 2010 com o direito das classes da troca (PNA, PNC) na tabela direito_acao.": 1,
+  "Não dá para decidir sem documento: a classe mais líquida não negociou no mês (preço de referência carregado); sem FRE de 2024 ou 2023 com o direito das classes da troca (ON, PN) na tabela direito_acao.": 1,
+  "Não dá para decidir sem documento: a classe mais líquida não negociou no mês (preço de referência carregado); quantidade reconstruída depois do documento (evento, fluxo ou conversão); marcador EG/EB/EX/EC depois da data do documento.": 1
+ },
+ "controle_parte_c": {
+  "uniao": 180,
+  "lista_v15_3": 178,
+  "cias_v15_3": 37,
+  "lista_v2_24_bruta": 178,
+  "cias_v2_24": 36,
+  "formacoes_v15_3": {
+   "liquidez_classe_queda_acima_do_limite": 9,
+   "liquidez_classe_alta_acima_do_limite": 3
+  }
+ },
+ "pico_memoria_mb": 169.3
+}

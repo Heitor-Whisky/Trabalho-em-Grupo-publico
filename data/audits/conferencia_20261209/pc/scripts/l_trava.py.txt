@@ -1,0 +1,38 @@
+"""Parte L, o que a opção 2 precisaria da trava: as linhas dos 278 lados (as aceitas e as da versão vigente) estão em
+reread_in_force.proofs.of do guard da parte J (PR 21)? E o tamanho relativo dos lados com prova diferente. Só leitura."""
+import json, statistics
+from decimal import Decimal as D
+from pathlib import Path
+import polars as pl
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_l')
+G = json.loads(Path('C:/motor_execucoes/conferencia_20261209/saida/parte_j/guard_j.json').read_text('utf8'))
+RR = G['reread_in_force']
+OF = RR['proofs']['of']
+S = pl.read_csv(OUT / 'l1_lados.csv', infer_schema_length=0)
+F2 = json.loads(Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f2/guard_6tabelas.json').read_text('utf8'))['reread_in_force']
+T = pl.read_csv('C:/motor_execucoes/conferencia_20261209/saida/parte_f2/f2_3_trimestres.csv', infer_schema_length=0)
+changed = {(k, q): set(c.split(';')) if c else set() for k, q, c in T.select('k', 'quarter', 'linhas_mudadas').iter_rows()}
+by_doc = {}
+for cid, e in F2['rows'].items():
+    by_doc.setdefault(e['document_key'], []).append(cid)
+res = {'lados': S.height, 'aceita_em_of': 0, 'vigente_em_of': 0, 'nenhuma_em_of': 0}
+for r in S.iter_rows(named=True):
+    acc = [c for c in changed[(r['k'], r['quarter'])] if c in by_doc.get(r['doc_aceito'], [])]
+    vig = set()
+    for c in acc:
+        e = F2['rows'][c]
+        for (f, _), later in zip(F2['versions'][e['document_key']], e['later']):
+            if f <= r['cutoff'] and later[1]:
+                vig.add(later[1])
+    a, v = any(c in OF for c in acc), any(c in OF for c in vig)
+    res['aceita_em_of'] += a; res['vigente_em_of'] += v; res['nenhuma_em_of'] += not (a or v)
+dif = S.filter(pl.col('prova_A') == 'difere')
+rel = [float(abs(D(p) - D(v)) / abs(D(v))) for p, v in dif.select('prova_A_valor', 'valor_vigente').iter_rows() if D(v) != 0]
+res['prova_difere'] = {'lados': dif.height, 'dentro_da_tolerancia_4000': sum(abs(D(p) - D(v)) <= 4000 for p, v in dif.select('prova_A_valor', 'valor_vigente').iter_rows()),
+                       'dif_rel_mediana': statistics.median(rel), 'dif_rel_min': min(rel), 'dif_rel_max': max(rel), 'abaixo_de_1pct': sum(x < 0.01 for x in rel),
+                       'por_companhia': {c: [n, round(statistics.median(x), 4)] for c, n, x in ((c, len(x), x) for c, x in
+                                         ((c, [float(abs(D(p) - D(v)) / abs(D(v))) for p, v in g.select('prova_A_valor', 'valor_vigente').iter_rows()])
+                                          for (c,), g in dif.with_columns(pl.col('k').str.slice(7, 6).alias('c')).group_by('c')))}}
+(OUT / 'resumo_l7_trava.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))
+import psutil, os; print('pico_MB', psutil.Process(os.getpid()).memory_info().peak_wset // 2**20)
