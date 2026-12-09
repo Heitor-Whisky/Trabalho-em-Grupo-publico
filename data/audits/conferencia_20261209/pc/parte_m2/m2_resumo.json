@@ -1,0 +1,261 @@
+{
+ "companhias_rodadas": 18,
+ "controle_x_trilha": {
+  "BR_CVM_018139": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_002453": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_002461": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_003050": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_003204": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_014311": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_014362": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_014524": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_015539": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_015636": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_016993": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_017485": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_018309": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_018660": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_019445": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_020010": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_020648": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  },
+  "BR_CVM_021393": {
+   "current": 0,
+   "integration": 0,
+   "reintegrado": 0
+  }
+ },
+ "controle_reproduz_trilha": true,
+ "mudancas_por_variavel": {
+  "capex": 192,
+  "capex_intangible_quarter": 228,
+  "capex_intangible_ttm": 198,
+  "capex_quarter": 214,
+  "capex_ttm": 197,
+  "fcf": 192,
+  "fcf_quarter": 209,
+  "fcf_ttm": 192
+ },
+ "mudancas_familia_por_estado": {
+  "conta": 837
+ },
+ "mudancas_sem_celula_com_obra": {
+  "familia_sem_marca": 0,
+  "fcf_e_apelidos_sem_capex_que_conta": 0,
+  "outras_variaveis": 0,
+  "outras_variaveis_lista": []
+ },
+ "fcf_igual_menos_capex": {
+  "celulas": 401,
+  "divergem_mais_de_1_real": 0
+ },
+ "ja_lida_pelo_capex": 0,
+ "rotulo_pr_x_estado": {
+  "inclui_obra_de_concessao|conta": 837,
+  "sem_linha_de_obra|sem_linha": 1157,
+  "obra_de_concessao_sem_prova|sem_prova": 81
+ },
+ "item1_408": {
+  "conta_igual_a_m": 191,
+  "na_antes_e_depois": 159,
+  "companhia_sem_linha_de_obra_pela_regra:transmissao": 19,
+  "sem_prova:accounting_basis_context_insufficient;missing_or_restricted_component;overlapping_semantic_sources": 10,
+  "companhia_sem_linha_de_obra_pela_regra:fora": 7,
+  "sem_linha_na_celula:obra | sem_classe": 7,
+  "sem_linha_na_celula:mista | obra": 6,
+  "sem_prova:account_period_not_available_at_cutoff;accounting_basis_unproven_after_restatement;missing_or_restricted_component": 2,
+  "sem_prova:missing_or_restricted_component;overlapping_semantic_sources": 2,
+  "sem_prova:accounting_basis_unproven_after_restatement;missing_or_restricted_component": 2,
+  "sem_prova:account_period_not_available_at_cutoff;accounting_basis_context_insufficient;accounting_basis_unproven_after_restatement;missing_or_restricted_component": 2,
+  "conta_valor_diferente_de_m": 1
+ },
+ "item1_408_por_companhia": {
+  "002437|companhia_sem_linha_de_obra_pela_regra:transmissao": 19,
+  "002453|conta_igual_a_m": 19,
+  "002453|na_antes_e_depois": 9,
+  "002461|conta_igual_a_m": 3,
+  "002461|na_antes_e_depois": 9,
+  "003050|conta_igual_a_m": 2,
+  "003204|conta_igual_a_m": 1,
+  "003204|na_antes_e_depois": 14,
+  "008192|companhia_sem_linha_de_obra_pela_regra:fora": 7,
+  "014311|conta_igual_a_m": 22,
+  "014311|na_antes_e_depois": 9,
+  "014311|sem_prova:accounting_basis_unproven_after_restatement;missing_or_restricted_component": 1,
+  "014362|conta_igual_a_m": 24,
+  "014362|conta_valor_diferente_de_m": 1,
+  "014362|na_antes_e_depois": 3,
+  "014362|sem_linha_na_celula:obra | sem_classe": 2,
+  "014362|sem_prova:account_period_not_available_at_cutoff;accounting_basis_context_insufficient;accounting_basis_unproven_after_restatement;missing_or_restricted_component": 1,
+  "014524|conta_igual_a_m": 25,
+  "014524|na_antes_e_depois": 1,
+  "014524|sem_linha_na_celula:obra | sem_classe": 2,
+  "014524|sem_prova:account_period_not_available_at_cutoff;accounting_basis_context_insufficient;accounting_basis_unproven_after_restatement;missing_or_restricted_component": 1,
+  "015539|conta_igual_a_m": 22,
+  "015539|na_antes_e_depois": 3,
+  "015539|sem_linha_na_celula:mista | obra": 6,
+  "015636|na_antes_e_depois": 19,
+  "017485|conta_igual_a_m": 25,
+  "017485|na_antes_e_depois": 2,
+  "017485|sem_linha_na_celula:obra | sem_classe": 2,
+  "018139|conta_igual_a_m": 24,
+  "018139|na_antes_e_depois": 4,
+  "018139|sem_linha_na_celula:obra | sem_classe": 1,
+  "018139|sem_prova:account_period_not_available_at_cutoff;accounting_basis_unproven_after_restatement;missing_or_restricted_component": 2,
+  "018309|na_antes_e_depois": 17,
+  "018660|conta_igual_a_m": 12,
+  "018660|na_antes_e_depois": 17,
+  "018660|sem_prova:accounting_basis_unproven_after_restatement;missing_or_restricted_component": 1,
+  "019445|conta_igual_a_m": 1,
+  "019445|na_antes_e_depois": 28,
+  "020010|conta_igual_a_m": 6,
+  "020010|na_antes_e_depois": 2,
+  "020010|sem_prova:accounting_basis_context_insufficient;missing_or_restricted_component;overlapping_semantic_sources": 10,
+  "020010|sem_prova:missing_or_restricted_component;overlapping_semantic_sources": 2,
+  "020648|conta_igual_a_m": 5,
+  "020648|na_antes_e_depois": 17,
+  "021393|na_antes_e_depois": 5
+ },
+ "item2_015539": [
+  {
+   "reference_date": "2019-03-31",
+   "capex_ttm": 3429937000.0,
+   "valor_controle": 3429937000.0,
+   "valor_regra": 4362917000.0,
+   "acrescimo_m2": 932980000.0,
+   "contr_ttm": 932980000.0,
+   "intang_controle": 3027532000.0,
+   "intang_regra": 3960512000.0,
+   "estado": "conta",
+   "causa_sem_prova": "",
+   "ausente_antes_vale_zero": false,
+   "origens_obra": ""
+  },
+  {
+   "reference_date": "2019-06-30",
+   "capex_ttm": 2786528000.0,
+   "valor_controle": 2786528000.0,
+   "valor_regra": 4816237000.0,
+   "acrescimo_m2": 2029709000.0,
+   "contr_ttm": 2029709000.0,
+   "intang_controle": 2397126000.0,
+   "intang_regra": 4426835000.0,
+   "estado": "conta",
+   "causa_sem_prova": "",
+   "ausente_antes_vale_zero": false,
+   "origens_obra": ""
+  },
+  {
+   "reference_date": "2019-09-30",
+   "capex_ttm": 1769828000.0,
+   "valor_controle": 1769828000.0,
+   "valor_regra": 4843629000.0,
+   "acrescimo_m2": 3073801000.0,
+   "contr_ttm": 3073801000.0,
+   "intang_controle": 1439957000.0,
+   "intang_regra": 4513758000.0,
+   "estado": "conta",
+   "causa_sem_prova": "",
+   "ausente_antes_vale_zero": false,
+   "origens_obra": ""
+  },
+  {
+   "reference_date": "2019-12-31",
+   "capex_ttm": 427061000.0,
+   "valor_controle": 427061000.0,
+   "valor_regra": 4308510000.0,
+   "acrescimo_m2": 3881449000.0,
+   "contr_ttm": 3881449000.0,
+   "intang_controle": 6619000.0,
+   "intang_regra": 3888068000.0,
+   "estado": "conta",
+   "causa_sem_prova": "",
+   "ausente_antes_vale_zero": false,
+   "origens_obra": "ebdc0142998e54ba68a00b0a1fe6d846ce44da8336d60c824844a5e015653929"
+  }
+ ],
+ "item5_110": {
+  "celulas": 110,
+  "deixam_de_ser_zero": 99,
+  "por_estado": {
+   "sem_prova|account_period_not_available_at_cutoff;accounting_basis_unproven_after_restatement;missing_or_restricted_component": 2,
+   "sem_linha|": 7,
+   "sem_prova|account_period_not_available_at_cutoff;accounting_basis_context_insufficient;accounting_basis_unproven_after_restatement;missing_or_restricted_component": 2,
+   "conta|": 99
+  },
+  "ficam_zero_por_companhia": {
+   "017485": 2,
+   "014362": 3,
+   "018139": 3,
+   "014524": 3
+  }
+ },
+ "conta_fora_das_408": 5
+}

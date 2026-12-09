@@ -1,0 +1,59 @@
+"""Parte M2, item 4b: dez células que contam a obra, lidas no documento da CVM (dfc_602_linhas.parquet da parte M, extraído dos zips de
+dados abertos no PC). Para cada célula: as linhas da obra (origens da marca) e as linhas que o capex já lê nos mesmos documentos (componentes
+da célula), com código, nome e valor da tabela de contas candidatas, e o valor da mesma linha no zip (mesmo documento, versão, escopo,
+código e janela). Dupla contagem = a mesma linha (ou o mesmo código no mesmo documento e janela) nos dois lados."""
+import json, sys
+from pathlib import Path
+import polars as pl
+OUT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_m2')
+PC = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / 'pc'
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+Z = Path('C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/dfc_602_linhas.parquet')
+cells = pl.read_parquet(OUT / 'm2_celulas_familia.parquet').filter(pl.col('variable') == 'capex_ttm', pl.col('estado') == 'conta')
+want = [('BR_CVM_015539', '2019-12-31'), ('BR_CVM_015539', '2019-03-31'), ('BR_CVM_015539', '2019-09-30'), ('BR_CVM_018139', '2019-12-31'),
+        ('BR_CVM_014524', '2020-12-31'), ('BR_CVM_014362', '2023-12-31'), ('BR_CVM_002453', '2018-12-31'), ('BR_CVM_014311', '2018-12-31'),
+        ('BR_CVM_003204', '2022-12-31'), ('BR_CVM_020648', '2021-12-31')]
+pick = []
+for c, d in want:
+    x = cells.filter(pl.col('company_id') == c, pl.col('reference_date') == d)
+    if x.height == 0:  # a data pedida não conta: a primeira célula que conta da companhia depois dela
+        x = cells.filter(pl.col('company_id') == c, pl.col('reference_date') >= d).sort('reference_date').head(1)
+    pick.append(x)
+pick = pl.concat(pick).unique(['company_id', 'reference_date'], maintain_order=True)
+ids = set()
+for r in pick.iter_rows(named=True):
+    ids |= set(r['origens_obra'].split(';')) | set((r['componentes'] or '').split(';'))
+acc = pl.scan_parquet(INS / 'current_candidate_accounts_v17.parquet').filter(pl.col('canonical_id').is_in(sorted(ids - {''}))).select(
+    'canonical_id', 'document_key', 'consolidated', 'statement_type', 'account_code', 'account_name', pl.col('start_date').cast(pl.String).str.slice(0, 10),
+    pl.col('end_date').cast(pl.String).str.slice(0, 10), pl.col('analytic_value').cast(pl.Float64)).collect()
+z = pl.scan_parquet(Z).select('doc_type', 'cd_cvm', 'dt_refer', 'versao', 'escopo', 'dt_ini', 'dt_fim', 'cd_conta', 'ds_conta', 'vl', 'escala')
+rows = []
+for r in pick.iter_rows(named=True):
+    works = set(r['origens_obra'].split(';'))
+    comp = set((r['componentes'] or '').split(';')) - works
+    a = acc.filter(pl.col('canonical_id').is_in(sorted(works | comp))).with_columns(pl.col('canonical_id').is_in(sorted(works)).alias('obra'))
+    wdocs = set(a.filter(pl.col('obra'))['document_key'])
+    a = a.filter(pl.col('obra') | (pl.col('document_key').is_in(sorted(wdocs)) & pl.col('statement_type').str.starts_with('DFC') & pl.col('account_code').str.starts_with('6.02')))
+    for s in a.sort('obra', 'document_key', 'account_code', descending=[True, False, False]).iter_rows(named=True):
+        _, typ, ref, ver, _ = s['document_key'].split('|')
+        hit = z.filter(pl.col('cd_cvm') == r['company_id'][-6:], pl.col('doc_type') == typ, pl.col('dt_refer') == ref, pl.col('versao') == int(ver),
+                       pl.col('escopo') == ('con' if s['consolidated'] else 'ind'), pl.col('cd_conta') == s['account_code'],
+                       pl.col('dt_ini') == s['start_date'], pl.col('dt_fim') == s['end_date']).collect()
+        vz = None
+        if hit.height == 1:
+            h = hit.row(0, named=True)
+            vz = h['vl'] * (1000.0 if (h['escala'] or '').upper().startswith('MIL') else 1.0)
+        rows.append({'company_id': r['company_id'], 'reference_date': r['reference_date'], 'capex_controle': r['valor_controle'], 'capex_regra': r['valor_regra'],
+                     'obra_na_marca': r['obra'], 'ausente_antes_vale_zero': r['ausente_antes_vale_zero'], 'lado': 'obra' if s['obra'] else 'capex_ja_lia',
+                     'document_key': s['document_key'], 'consolidado': s['consolidated'], 'conta': s['account_code'], 'nome': s['account_name'],
+                     'janela': f"{s['start_date']}..{s['end_date']}", 'valor_tabela': s['analytic_value'], 'valor_zip_reais': vz,
+                     'zip_linhas': hit.height, 'zip_confere': vz is not None and abs(vz - (s['analytic_value'] or 0)) <= 1})
+out = pl.DataFrame(rows, infer_schema_length=None)
+out.write_csv(PC / 'm2_4_dez_celulas_no_documento.csv')
+dup = out.group_by('company_id', 'reference_date', 'document_key', 'conta', 'janela').agg(pl.col('lado').n_unique().alias('lados')).filter(pl.col('lados') > 1)
+res = {'celulas': pick.height, 'linhas': out.height, 'linhas_da_obra': out.filter(pl.col('lado') == 'obra').height,
+       'obra_confere_com_zip': out.filter(pl.col('lado') == 'obra', pl.col('zip_confere')).height,
+       'obra_sem_par_no_zip': out.filter(pl.col('lado') == 'obra', pl.col('zip_linhas') == 0).height,
+       'mesma_conta_nos_dois_lados': dup.height}
+print(json.dumps(res, ensure_ascii=False, indent=1))
+(OUT / 'm2_4_documento.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
