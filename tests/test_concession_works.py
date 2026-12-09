@@ -137,6 +137,92 @@ def test_the_line_that_changes_code_between_the_itr_and_the_dfp_is_one_concept()
     assert a.concession_works("2023-06-30", True) is None  # nenhum documento conhecido traz a linha nessa data
 
 
+def swap_year(contract=((-90, "2019-03-31", "2019-01-01"),)):
+    """O ano da troca: a DFP 2018 traz a obra dentro do intangível (300) e não tem a linha nova; o ITR do 1T19 traz a linha nova (90) e o
+    comparativo do 1T18 na base antiga, sem ela. A coluna do 1T18 na DFP é só a ponte entre os dois documentos."""
+    old, new = dict(ref="2018-12-31", receipt="2019-02-20"), dict(ref="2019-03-31", receipt="2019-05-10")
+    rows = [line("6.02.01", PPE, -40, "2018-12-31", "2018-01-01", **old), line("6.02.02", INTANGIBLE, -300, "2018-12-31", "2018-01-01", **old),
+            line("6.02.01", PPE, -8, "2018-03-31", "2018-01-01", **old), line("6.02.02", INTANGIBLE, -62, "2018-03-31", "2018-01-01", **old),
+            line("6.02.01", PPE, -8, "2018-03-31", "2018-01-01", **new), line("6.02.02", INTANGIBLE, -62, "2018-03-31", "2018-01-01", **new),
+            line("6.02.01", PPE, -10, "2019-03-31", "2019-01-01", **new), line("6.02.02", INTANGIBLE, -1, "2019-03-31", "2019-01-01", **new)]
+    return rows + [line("6.02.11", CONTRACT, value, end, start, **new) for value, end, start in contract]
+
+
+def test_in_the_year_of_the_change_the_line_absent_before_its_first_appearance_counts_as_zero_with_the_mark():
+    # decisão do pesquisador de 09/12/2026, cartão "Linha ausente antes vale zero"
+    end = "2019-03-31"
+    a = indicators(swap_year(), capex_concession_works=POLICY)
+    assert a.concession_works(end, True).value == 90  # anual de 2018 (0) + acumulado de 2019 (90) - acumulado de 2018 (0)
+    capex, ppe, intangible = a.capex(end, True)
+    # sem dupla contagem: a obra de 2018 entra uma vez, pelo intangível da base antiga (300 - 62), e a de 2019 uma vez, pela linha nova
+    assert (capex.value, ppe.value, intangible.value) == (42 + 239 + 90, 42, 239 + 90)
+    marks = {h["hypothesis"]: h for h in json.loads(result_metadata(capex, a.engine)["hypotheses_json"]) if h.get("window") != ["2018-01-01", "2018-03-31"]}
+    assert set(marks) == {works.HYPOTHESIS, works.ABSENT_BEFORE}
+    zero = marks[works.ABSENT_BEFORE]
+    assert zero["window"] == ["2018-01-01", "2018-12-31"] and zero["first_appearance"] == end and zero["documents"] == ["2018-12-31|1|2019-02-20"]
+    assert zero["first_documents"] == ["2019-03-31|1|2019-05-10"] and zero["version"] == RULE["version"]
+    # o trimestre do próprio documento não precisa do zero: leva só a marca da obra
+    quarter_capex = a.capex(end, False)[0]
+    assert quarter_capex.value == 101 and works.ABSENT_BEFORE not in result_metadata(quarter_capex, a.engine)["hypotheses_json"]
+    # companhia sem a linha: nada muda, com a regra ou sem ela
+    without = [c.value for c in indicators(swap_year(()), capex_concession_works=POLICY).capex(end, True)]
+    assert without == [c.value for c in indicators(swap_year(())).capex(end, True)] == [281, 42, 239]
+    assert works.ABSENT_BEFORE not in json.dumps([c.calculation for c in indicators(swap_year(()), capex_concession_works=POLICY).capex(end, True)])
+
+
+def test_the_line_that_first_appears_in_the_middle_of_the_year_gives_the_quarter_the_whole_accumulated():
+    # o 1T19 não traz a linha; o acumulado do 2T19 traz. Trimestre isolado = acumulado atual - acumulado anterior sem a linha = 200 - 0
+    def rows(intangible_before):
+        first, second = dict(ref="2019-03-31", receipt="2019-05-10"), dict(ref="2019-06-30", receipt="2019-08-10")
+        return [line("6.02.01", PPE, -10, "2019-03-31", "2019-01-01", **first), line("6.02.02", INTANGIBLE, intangible_before, "2019-03-31", "2019-01-01", **first),
+                line("6.02.01", PPE, -10, "2019-03-31", "2019-01-01", **second), line("6.02.02", INTANGIBLE, intangible_before, "2019-03-31", "2019-01-01", **second),
+                line("6.02.01", PPE, -25, "2019-06-30", "2019-01-01", **second), line("6.02.02", INTANGIBLE, -2, "2019-06-30", "2019-01-01", **second),
+                line("6.02.11", CONTRACT, -200, "2019-06-30", "2019-01-01", **second)]
+    a = indicators(rows(-1), capex_concession_works=POLICY)
+    capex, _, intangible = a.capex("2019-06-30", False)
+    assert (a.concession_works("2019-06-30", False).value, capex.value, intangible.value) == (200, 15 + 1 + 200, 1 + 200)
+    assert works.ABSENT_BEFORE in result_metadata(capex, a.engine)["hypotheses_json"]
+    # se o acumulado novo reclassificou a obra do 1T (que o 1T19 trazia no intangível: 80), o intangível do trimestre sai negativo, o
+    # capex fica vazio como hoje e a obra não entra: o mesmo período não é contado duas vezes
+    capex, _, intangible = indicators(rows(-80), capex_concession_works=POLICY).capex("2019-06-30", False)
+    assert capex.value is None and intangible.value is None and "unexpected_component_sign:capex_intangible" in capex.reasons
+
+
+def test_the_line_that_disappears_after_having_appeared_is_not_zero():
+    # a linha aparece no 1T21, some na DFP 2021 e volta no 1T22: a ausência é posterior à primeira aparição e a obra fica sem prova
+    first, annual, last = dict(ref="2021-03-31", receipt="2021-05-10"), dict(ref="2021-12-31", receipt="2022-02-20"), dict(ref="2022-03-31", receipt="2022-05-10")
+    base = [line("6.02.01", PPE, -8, "2021-03-31", "2021-01-01", **first), line("6.02.02", INTANGIBLE, -1, "2021-03-31", "2021-01-01", **first),
+            line("6.02.01", PPE, -40, "2021-12-31", "2021-01-01", **annual), line("6.02.02", INTANGIBLE, -4, "2021-12-31", "2021-01-01", **annual),
+            line("6.02.01", PPE, -8, "2021-03-31", "2021-01-01", **annual), line("6.02.02", INTANGIBLE, -1, "2021-03-31", "2021-01-01", **annual),
+            line("6.02.01", PPE, -8, "2021-03-31", "2021-01-01", **last), line("6.02.02", INTANGIBLE, -1, "2021-03-31", "2021-01-01", **last),
+            line("6.02.01", PPE, -10, "2022-03-31", "2022-01-01", **last), line("6.02.02", INTANGIBLE, -1, "2022-03-31", "2022-01-01", **last)]
+    contract = [line("6.02.11", CONTRACT, -50, "2021-03-31", "2021-01-01", **first), line("6.02.11", CONTRACT, -50, "2021-03-31", "2021-01-01", **last),
+                line("6.02.11", CONTRACT, -90, "2022-03-31", "2022-01-01", **last)]
+    a = indicators(base + contract, capex_concession_works=POLICY)
+    line_cell = a.concession_works("2022-03-31", True)
+    assert line_cell.value is None and works.ABSENT_BEFORE not in json.dumps(line_cell.calculation)
+    capex, _, intangible = a.capex("2022-03-31", True)
+    assert (capex.value, intangible.value) == (46, 4) and "scope_assumption" not in capex.calculation
+    assert "missing_or_restricted_component" in capex.calculation[works.NOT_COUNTED]["reasons"]
+    # a janela que nenhum documento publicou também não vale zero: sem a DFP 2021 a obra fica sem prova
+    rows = [r for r in base + contract if r["reference_date"] != "2021-12-31"]
+    assert indicators(rows, capex_concession_works=POLICY).concession_works("2022-03-31", True).value is None
+
+
+def test_the_works_that_used_the_zero_must_come_from_the_documents_the_capex_reads():
+    # a obra do comparativo reclassificado (ITR novo) contra o capex da mesma janela lido de outro documento (base antiga): não entra
+    rows = swap_year(((-90, "2019-03-31", "2019-01-01"), (-60, "2018-03-31", "2018-01-01")))
+    a = indicators(rows, capex_concession_works=POLICY)
+    old_ppe, new_contract = rows[2]["canonical_id"], rows[-1]["canonical_id"]
+    zero = {"method": "x", "weights": [1, -1], "operand_status": [], "inputs": [{"method": works.ABSENT_BEFORE}, {"method": "reported"}]}
+    cell = Cell(Decimal(12), origins={old_ppe}, calculation={})
+    assert a.add_concession_works(cell, Cell(Decimal(30), origins={new_contract}, calculation=zero)) is cell
+    assert cell.calculation[works.NOT_COUNTED]["reasons"] == [works.OTHER_DOCUMENT]
+    # do mesmo documento, ou sem o zero da ausência, a obra entra
+    assert a.add_concession_works(Cell(Decimal(12), origins={rows[4]["canonical_id"]}, calculation={}), Cell(Decimal(30), origins={new_contract}, calculation=zero)).value == 42
+    assert a.add_concession_works(Cell(Decimal(12), origins={old_ppe}, calculation={}), Cell(Decimal(30), origins={new_contract}, calculation={"method": "reported"})).value == 42
+
+
 def test_the_extended_capex_never_counts_the_works_twice():
     extended = {"enabled": True, "absence": {"enabled": True, "version": "t", "hypothesis": "no_extended_capex_line_in_document_window_assumed_zero",
                                              "statements": ["DFC_MI"], "prefix": "6.02.", "pattern": "propriedade|biologic|contrat"}}
@@ -162,6 +248,7 @@ def test_the_rule_needs_the_semantic_engine():
 
 def test_the_rule_file_is_checked_and_becomes_a_dictionary_key(tmp_path):
     assert set(RULE) == concession.KEYS and POLICY["enabled"] and POLICY["hypothesis"] == works.HYPOTHESIS
+    assert works.ABSENT_BEFORE not in RULE["decisao"]  # o texto da decisão vai para a linhagem de toda célula com obra: não pode trazer a marca da ausência
     assert concession.settings(tmp_path) is None
     for change in ({"extra": 1}, {"version": ""}, {"statements": []}, {"prefix": ""}, {"mixed_pattern": ""}, {"pattern": "("}):
         with pytest.raises(ValueError, match="capex_obra_concessao"):

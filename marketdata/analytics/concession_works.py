@@ -20,8 +20,19 @@ que é só adição ao ativo contratual conta no capex (e no capex de intangíve
   contrato (``not_contract_pattern``: retenção contratual, obrigação contratual etc.);
 - a entrada de caixa pelo nome (``inflow_pattern``: recebimento, baixa, venda, transferência etc.).
 
-Nada é decidido por lista de companhias. A linha que não tem prova (janela que falta, definição que muda entre documentos, soma negativa, linha
-que o capex já lê) não entra: a célula fica como está e a linhagem guarda a causa em ``NOT_COUNTED``.
+Nada é decidido por lista de companhias. A linha que não tem prova (janela que falta, definição que muda entre documentos, soma negativa, duas
+linhas de obra no mesmo documento, outra unidade, linha que o capex já lê) não entra: a célula fica como está, com o rótulo de obra sem prova, e a
+linhagem guarda a causa em ``NOT_COUNTED`` (decisão do pesquisador de 09/12/2026, 16:28 UTC, cartão "Fica como hoje, com aviso").
+
+O ano da troca (decisão do pesquisador de 09/12/2026, 16:27 UTC, cartão "Linha ausente antes vale zero"). Até adotar o CPC 47 a companhia lançava
+a obra direto no intangível, que o capex já conta; no ano em que a obra troca de linha, parte das janelas da célula vem de documento que ainda não
+tem a linha nova. Essa ausência vale zero, com a hipótese ``ABSENT_BEFORE`` na linhagem da célula, além de ``HYPOTHESIS``: a obra soma só os
+períodos em que a linha existe. Vale zero só a ausência de antes da primeira aparição: a janela termina antes da data de referência do primeiro
+documento conhecido da companhia que traz a linha (em qualquer coluna), e o documento que o motor lê para essa janela publicou a janela na DFC de
+investimento sem a linha. A janela que ninguém publicou continua faltando, e a linha que some depois de ter aparecido (janela que termina na
+primeira aparição ou depois dela) continua sem prova. Para não misturar bases, a obra que usou esse zero só entra se cada janela dela foi lida do
+mesmo documento de que a célula lê a mesma janela (``OTHER_DOCUMENT`` quando não); assim o intangível da base antiga, que já traz a obra, e a
+linha nova nunca cobrem o mesmo período. A regra está em ``SemanticKnowledgeQuarters.absent_before_first_appearance``.
 
 A política vive no dicionário, na chave ``KEY`` (gravada pelo preparo a partir de data/live/capex_obra_concessao.json; ver
 marketdata/live/concession.py). Sem a chave nada muda.
@@ -37,6 +48,8 @@ KEY = 'capex_concession_works'
 HYPOTHESIS = 'capex_includes_concession_works_in_contract_asset'  # a marca da célula que conta a obra
 NOT_COUNTED = 'concession_works_line_not_counted'  # a causa, na linhagem, da linha de obra que ficou fora por falta de prova
 ALREADY_IN_CAPEX = 'concession_works_line_already_read_by_capex'
+ABSENT_BEFORE = 'concession_works_line_absent_before_first_appearance_counts_as_zero'  # a marca da janela anterior à linha, contada como zero
+OTHER_DOCUMENT = 'concession_works_line_read_from_another_document_than_capex'
 PATTERNS = ('pattern', 'not_contract_pattern', 'inflow_pattern', 'mixed_pattern', 'transmission_pattern', 'not_concession_pattern')
 WORKS, MIXED, TRANSMISSION, OUT = 'obra', 'mista', 'transmissao', 'fora'
 

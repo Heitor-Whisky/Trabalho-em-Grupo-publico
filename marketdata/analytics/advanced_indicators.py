@@ -156,18 +156,23 @@ class AdvancedIndicators:
             raise ValueError('capex_concession_works pede o motor semântico (SemanticKnowledgeQuarters): a linha da obra muda de código entre documentos')
         name=concession_works.KEY
         mapping=dict(variable='semantic:'+name,concept=name,code='concept:'+name,names=['concept:'+name],kind='flow',sign=-1,
-                     semantic_members=members,description_normalization='nfd_lower_accent_whitespace_v2')
+                     semantic_members=members,description_normalization='nfd_lower_accent_whitespace_v2',
+                     # a janela anterior à primeira aparição da linha vale zero, com marca (decisão de 09/12/2026, "Linha ausente antes vale zero")
+                     absent_before_first_appearance=dict(hypothesis=concession_works.ABSENT_BEFORE,version=policy['version'],
+                         statements=policy['statements'],prefix=policy['prefix'],
+                         not_performed=['notes_review_that_the_works_were_in_a_line_the_capex_already_reads_before_the_change']))
         cell=self.engine.ttm(mapping,end) if ttm else self.engine.quarter(mapping,end)
         return nonnegative(arithmetic([cell],[-1],'semantic:'+name),'unexpected_component_sign:'+name)
 
     def add_concession_works(self,cell,works):
         """``cell`` (capex, capex de intangível ou capex ampliado) mais a obra de concessão, com a marca. Sem linha de obra, ou com a célula
-        já vazia, nada muda. A linha sem prova (vazia, com sinal trocado, em outra unidade, ou que a célula já lê) não entra: o valor fica
-        como está e a linhagem guarda a causa."""
+        já vazia, nada muda. A linha sem prova (vazia, com sinal trocado, em outra unidade, que a célula já lê, ou lida de outro documento no
+        ano da troca) não entra: o valor fica como está e a linhagem guarda a causa (decisão de 09/12/2026, "Fica como hoje, com aviso")."""
         if works is None or cell.value is None:return cell
         policy=self.dictionary[concession_works.KEY]
         total=arithmetic([cell,works],[1,1],'capex_plus_concession_works_in_contract_asset')
         reasons=[concession_works.ALREADY_IN_CAPEX] if works.origins & cell.origins else sorted(total.reasons)
+        if not reasons and self.other_document(cell,works):reasons=[concession_works.OTHER_DOCUMENT]
         if reasons:
             cell.calculation[concession_works.NOT_COUNTED]={'version':policy['version'],'reasons':reasons,'origins':sorted(works.origins)}
             return cell
@@ -175,6 +180,18 @@ class AdvancedIndicators:
             'concession_works':str(works.value),'origins':sorted(works.origins),
             'not_performed':['notes_review_of_financial_asset_share_inside_contract_asset_line']}
         return total
+
+    def other_document(self,cell,works):
+        """True quando a obra contou como zero uma janela anterior à linha (``ABSENT_BEFORE``) e alguma janela dela foi lida de um documento
+        diferente daquele de que ``cell`` lê a mesma janela: as duas somas estariam em bases diferentes (a antiga, com a obra no intangível, e
+        a nova, com a obra na linha própria), e o mesmo período poderia entrar ou sair duas vezes."""
+        from marketdata.analytics.comparability_policy import selected_evidence
+        if not any(n.get('method')==concession_works.ABSENT_BEFORE for n in selected_evidence(works.calculation)):return False
+        history=self.engine.history_by_origin
+        read={}
+        for o in works.origins:read.setdefault((history[o]['start_date'],history[o]['end_date']),set()).add(history[o]['document_key'])
+        return any(history[o]['document_key'] not in read.get((history[o]['start_date'],history[o]['end_date']),{history[o]['document_key']})
+                   for o in cell.origins if o in history)
 
     def capex(self,end,ttm):
         """Capex, capex de imobilizado e capex de intangível, com a obra de concessão em ativo contratual quando a chave está ligada."""
