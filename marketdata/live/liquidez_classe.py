@@ -18,7 +18,8 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
   referência (006505 em 2015-10: unit a 4,25, ON a 2,90, PN a 1,07; trocar a PN pela ON poria a soma acima da unit). Sem documento da
   composição da unit não há preço por ação: a classe fica como está e a linha vai à lista de casos;
 - a classe mais líquida serve de referência mesmo sem atingir MESES_MINIMOS (decisão do pesquisador, 09/12/2026, cartão "Aceitar como
-  está"): não se exige liquidez mínima da referência. Na conferência N3 isso vale para 738 linhas, 301 delas mudando mais de 5%;
+  está"): não se exige liquidez mínima da referência. Na conferência N5
+  (COTAHIST inteira, v15.3) são 745 linhas: 657 passam a mudar (255 em mais de 5%), 35 vão à trava e 53 ficam com o mesmo valor;
 - o último preço próprio, ou o da mais líquida, anterior a um pregão do emissor com marcador de grupamento, bonificação, desdobramento ou
   cisão (ESPECI com EG, EB ou EC, sozinho ou composto, ou EX com salto de preço de mais de 20%) não é usado: a tabela já traz a quantidade ajustada e o teste de quantidade não
   vê o evento (011223: a ON a 0,11 de 18/01/2016 e a PN ex-grupamento desde 28/01/2016). Só com cotações que tragam o ESPECI;

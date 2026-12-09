@@ -1,0 +1,39 @@
+{
+ "linhas": 657,
+ "linhas_em_que_a_referencia_perde_sem_o_maior_pregao": 153,
+ "companhias": 26,
+ "por_faixa": {
+  "5_a_20": 43,
+  "acima_de_20": 19,
+  "ate_5": 91
+ },
+ "por_companhia": {
+  "BR_CVM_004782": 18,
+  "BR_CVM_003654": 15,
+  "BR_CVM_020648": 13,
+  "BR_CVM_012262": 12,
+  "BR_CVM_017949": 11,
+  "BR_CVM_000094": 8,
+  "BR_CVM_003336": 8,
+  "BR_CVM_009415": 7,
+  "BR_CVM_016497": 6,
+  "BR_CVM_002909": 6,
+  "BR_CVM_009040": 6,
+  "BR_CVM_014451": 5,
+  "BR_CVM_003204": 5,
+  "BR_CVM_011215": 5,
+  "BR_CVM_004723": 4,
+  "BR_CVM_018708": 4,
+  "BR_CVM_018139": 4,
+  "BR_CVM_013285": 3,
+  "BR_CVM_001562": 2,
+  "BR_CVM_003077": 2,
+  "BR_CVM_014605": 2,
+  "BR_CVM_010880": 2,
+  "BR_CVM_016861": 2,
+  "BR_CVM_003174": 1,
+  "BR_CVM_017604": 1,
+  "BR_CVM_011207": 1
+ },
+ "linhas_com_maior_pregao_acima_de_50pct_do_volume": 173
+}
