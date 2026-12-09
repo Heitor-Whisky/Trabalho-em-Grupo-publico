@@ -102,7 +102,7 @@ def _later_differs(side, guard, after, cutoff):
     """Both sides of a difference changed: raises when the latest row of the same account and window as ``side``, filed after ``after`` (the
     later of the two versions in force) and on or before the cutoff, brings another value than the side's value in force. No such row, an
     ambiguous one or a side that is not one row: nothing contradicts the side."""
-    if len(side['leaves']) != 1:
+    if len(side['leaves']) != 1 or side['leaves'][0][1] is None:
         return
     candidates, known, change = side['leaves'][0]
     for i in sorted({guard['proofs']['of'][c] for c in candidates if c in guard['proofs']['of']}):
