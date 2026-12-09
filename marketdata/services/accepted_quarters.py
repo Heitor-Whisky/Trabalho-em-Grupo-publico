@@ -202,7 +202,8 @@ def _contradicted_rows(guard, cutoff):
 def _first_quarter_state(entry, cutoff):
     """(state, verdicts known) of one pair of the section ``first_quarter`` at ``cutoff``, on or after its ``since``."""
     known = sorted(v for v in entry['verdicts'] if v[0] <= cutoff)
-    return UNDECIDED if not known else 'inconclusive' if {FIRST_WRONG, NEXT_WRONG} <= {v[1] for v in known} else known[-1][1], known
+    sides = [v[1] for v in known if v[1] in (FIRST_WRONG, NEXT_WRONG)]  # an inconclusive verdict does not erase an earlier proof
+    return UNDECIDED if not known else 'inconclusive' if not sides or len(set(sides)) > 1 else sides[-1], known
 
 
 def _implied_row(origin, known, guard, cutoff, used, trace):

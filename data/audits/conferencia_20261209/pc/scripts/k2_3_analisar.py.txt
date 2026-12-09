@@ -1,0 +1,139 @@
+"""Parte K2, passo 3: efeito do PR 26 na trilha (saídas de k2_2_rodar) e casos 025704 e 004448. Só leitura.
+Controle: k2/A x trilha reintegrada da rodada4. Regressão: base/B x k2/B (o código do PR sem a seção first_quarter tem de dar o mesmo que o pai).
+Efeito: k2/B -> k2/C (o que a seção first_quarter muda)."""
+import json, sys
+from pathlib import Path
+import polars as pl
+K2 = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/k2')
+sys.path.insert(0, str(K2))
+from marketdata.services import accepted_quarters as aq
+from marketdata.live import accumulated as acc
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_k2')
+PC = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / 'pc'
+PC.mkdir(parents=True, exist_ok=True)
+K = ['company_id', 'reference_date', 'variable']
+CMP = ['value_decimal', 'value', 'status', 'formula', 'reasons']
+g1 = json.loads((OUT / 'trava_com_primeiro.json').read_text('utf8'))
+since = {}
+for e in g1['first_quarter']:
+    c = e['document_key'].split('|')[0]
+    since[c] = min(since.get(c, '9999'), e['since'])
+
+
+def norm(f):
+    return f.with_columns(pl.col('reasons').cast(pl.List(pl.String)).list.sort().list.join(';'), pl.col('value').cast(pl.Float64),
+                          pl.col('value_decimal').cast(pl.String), pl.col('reference_date').cast(pl.String).str.slice(0, 10),
+                          pl.col('knowledge_date').cast(pl.String).str.slice(0, 10))
+
+
+def diff(a, b, extra=()):
+    j = a.join(b.select(*K, *CMP, *extra), on=K, how='full', coalesce=True, suffix='_depois')
+    return j.filter(pl.any_horizontal([~pl.col(x).eq_missing(pl.col(x + '_depois')) for x in CMP]))
+
+
+res = {}
+changes = []
+for view in ('pit', 'restated'):
+    log = json.loads((OUT / f'log_rodar_k2_{view}.json').read_text('utf8'))
+    comps = log['listadas'] + log['controles']
+    trail_dir = R4 / view / 'reintegrado/partitions'
+    ctl, reg, ctl_comp = {}, {}, {}
+    for c in comps:
+        A = norm(pl.read_parquet(OUT / 'saidas/k2' / view / f'{c}_A.parquet'))
+        B = norm(pl.read_parquet(OUT / 'saidas/k2' / view / f'{c}_B.parquet'))
+        C = norm(pl.read_parquet(OUT / 'saidas/k2' / view / f'{c}_C.parquet'))
+        T = norm(pl.read_parquet(trail_dir / f'{c}.parquet', columns=['company_id', 'reference_date', 'knowledge_date', 'variable', *CMP]))
+        ctl[c] = diff(A.select(*K, *CMP), T).height
+        Bb = norm(pl.read_parquet(OUT / 'saidas/base' / view / f'{c}_B.parquet'))
+        reg[c] = diff(Bb.select(*K, *CMP), B).height
+        ctl_comp[c] = diff(A.select(*K, *CMP), C).height if c in log['controles'] else None
+        d = diff(B.select(*K, 'knowledge_date', *CMP), C, ('calculation_warnings', 'calculation_json', 'hypotheses_json'))
+        for r in d.iter_rows(named=True):
+            var = r['variable']
+            warn = r['calculation_warnings'] or []
+            if r['formula_depois'] == aq.FIRST_IMPLIED:
+                kind = 'trimestre_trocado_pelo_implicito'
+            elif r['value'] is not None and r['value_depois'] is None:
+                kind = 'barrada'
+            elif r['value'] is None and r['value_depois'] is not None:
+                kind = 'passa_a_ter_valor'
+            else:
+                kind = 'valor_muda' if not (r['value'] == r['value_depois']) else 'so_status_formula_ou_motivo'
+            text = r['calculation_json'] or ''
+            route = None
+            if var.endswith('_ttm') and text:
+                sel = aq._ttm_selection(json.loads(text), r['reference_date']) or {}
+                route = sel.get('selected_route')
+            changes.append({'visao': view, **{k: r[k] for k in K}, 'knowledge_date': r['knowledge_date'], 'tipo': kind,
+                            'valor_antes': r['value'], 'valor_depois': r['value_depois'], 'status_antes': r['status'], 'status_depois': r['status_depois'],
+                            'formula_antes': r['formula'], 'formula_depois': r['formula_depois'], 'motivos_depois': r['reasons_depois'],
+                            'rota_ttm_depois': route, 'antes_do_desde': (r['knowledge_date'] or '') < since.get(r['company_id'], '0000'),
+                            'aviso_nao_implicado': ';'.join(w for w in warn if w.startswith(aq.FIRST_NOT_IMPLIED + ':'))})
+        # avisos de 1T provado errado e não implicado em C (mesmo sem mudança de valor)
+        w = C.filter(pl.col('calculation_warnings').list.eval(pl.element().str.starts_with(aq.FIRST_NOT_IMPLIED + ':')).list.any().fill_null(False))
+        for r in w.iter_rows(named=True):
+            changes.append({'visao': view, **{k: r[k] for k in K}, 'knowledge_date': r['knowledge_date'], 'tipo': 'aviso_nao_implicado',
+                            'aviso_nao_implicado': ';'.join(x for x in r['calculation_warnings'] if x.startswith(aq.FIRST_NOT_IMPLIED + ':')),
+                            'valor_antes': r['value'], 'valor_depois': r['value']})
+    res[view] = {'controle_A_x_trilha_diferencas': {c: n for c, n in ctl.items() if n}, 'controle_A_x_trilha_total': sum(ctl.values()),
+                 'regressao_baseB_x_k2B_diferencas': {c: n for c, n in reg.items() if n}, 'regressao_total': sum(reg.values()),
+                 'companhias_de_controle_A_x_C': {c: n for c, n in ctl_comp.items() if n is not None}, 'companhias': len(comps)}
+ch = pl.DataFrame(changes, infer_schema_length=None)
+ch.write_csv(PC / 'k2_4_mudancas_B_para_C.csv')
+for view in ('pit', 'restated'):
+    x = ch.filter(pl.col('visao') == view)
+    m = x.filter(pl.col('tipo') != 'aviso_nao_implicado')
+    ttm = m.filter(pl.col('variable').str.ends_with('_ttm'))
+    res[view]['efeito'] = {
+        'celulas_que_mudam': m.height, 'companhias': m['company_id'].n_unique(),
+        'por_tipo_e_periodicidade': {f'{t}|{"ttm" if v.endswith("_ttm") else "trimestral" if v.endswith("_quarter") else "outra"}': 0 for t, v in []},
+        'ttm_barradas': ttm.filter(pl.col('tipo') == 'barrada').height,
+        'ttm_pela_rota_do_acumulado': ttm.filter(pl.col('valor_depois').is_not_null(), pl.col('rota_ttm_depois').fill_null('').str.contains('accumulated')).height,
+        'ttm_outras_com_valor': ttm.filter(pl.col('valor_depois').is_not_null(), ~pl.col('rota_ttm_depois').fill_null('').str.contains('accumulated')).height,
+        'ttm_rotas_depois': dict(ttm.group_by('rota_ttm_depois').len().sort('rota_ttm_depois', nulls_last=True).iter_rows()),
+        'trimestrais_trocadas_pelo_implicito': m.filter(pl.col('tipo') == 'trimestre_trocado_pelo_implicito').height,
+        'tipos': {f'{t}|{p}': n for t, p, n in m.with_columns(pl.when(pl.col('variable').str.ends_with('_ttm')).then(pl.lit('ttm'))
+                  .when(pl.col('variable').str.ends_with('_quarter')).then(pl.lit('trimestral')).otherwise(pl.lit('outra')).alias('p'))
+                  .group_by('tipo', 'p').len().sort('tipo', 'p').iter_rows()},
+        'avisos_nao_implicado_por_causa': dict(x.filter(pl.col('tipo') == 'aviso_nao_implicado').group_by('aviso_nao_implicado').len().sort('aviso_nao_implicado').iter_rows()),
+        'mudancas_antes_do_desde': m.filter(pl.col('antes_do_desde')).height,
+        'mudancas_em_companhia_de_controle': m.filter(pl.col('company_id').is_in(json.loads((OUT / f'log_rodar_k2_{view}.json').read_text('utf8'))['controles'])).height}
+    del res[view]['efeito']['por_tipo_e_periodicidade']
+
+# casos
+case = {}
+for view in ('pit', 'restated'):
+    for c, cells in (('BR_CVM_004448', [('2026-03-31', 'net_income_total_quarter'), ('2026-03-31', 'net_income_total_ttm'), ('2026-06-30', 'net_income_total_ttm'),
+                                        ('2026-09-30', 'net_income_total_ttm'), ('2026-03-31', 'net_income_owners_quarter'), ('2026-06-30', 'ebt_ttm'), ('2026-09-30', 'ebt_ttm')]),):
+        B = norm(pl.read_parquet(OUT / 'saidas/k2' / view / f'{c}_B.parquet'))
+        C = norm(pl.read_parquet(OUT / 'saidas/k2' / view / f'{c}_C.parquet'))
+        for d, v in cells:
+            b = B.filter(pl.col('reference_date') == d, pl.col('variable') == v)
+            cc = C.filter(pl.col('reference_date') == d, pl.col('variable') == v)
+            if not cc.height:
+                continue
+            rb, rc = b.row(0, named=True), cc.row(0, named=True)
+            sel = aq._ttm_selection(json.loads(rc['calculation_json']), d) if v.endswith('_ttm') and rc['calculation_json'] else None
+            case[f'{view}|{c}|{d}|{v}'] = {'knowledge_date': rc['knowledge_date'], 'B': rb['value'], 'C': rc['value'], 'status_C': rc['status'], 'formula_C': rc['formula'],
+                                           'motivos_C': rc['reasons'], 'rota_C': (sel or {}).get('selected_route'),
+                                           'avisos_C': [w for w in (rc['calculation_warnings'] or []) if 'first_quarter' in w]}
+# 025704 3.01: estado por data
+f = pl.read_csv(OUT / 'primeiros_trimestres_contraditados.csv', infer_schema_length=0)
+for e in g1['first_quarter']:
+    if e['document_key'].startswith('BR_CVM_025704'):
+        dates = sorted({e['since'], *[v[0] for v in e['verdicts']], '2021-06-01', '2021-06-02', '2021-06-03'})
+        case[f"025704|{e['first_quarter'][:12]}|{e['document_key']}|{e['next_itr']}"] = {
+            'since': e['since'], 'verdicts': e['verdicts'],
+            'estado_por_data': {d: aq._first_quarter_state(e, d)[0] for d in dates if d >= e['since']}}
+res['casos'] = case
+res['trava'] = {'versao': g1['version'], 'bytes_compacto': len(json.dumps(g1, ensure_ascii=False).encode()), 'bytes_indent1': len(json.dumps(g1, ensure_ascii=False, indent=1).encode()),
+                'secao_first_quarter_indent1': len(json.dumps(g1['first_quarter'], ensure_ascii=False, indent=1).encode()), 'pares': len(g1['first_quarter'])}
+for view in ('pit', 'restated'):
+    name = 'dependency_contract_reintegracao_v17' + ('' if view == 'pit' else '_reapresentado') + '.json'
+    A = json.loads((R4 / 'insumos' / name).read_text('utf8'))
+    A['accepted_quarters']['accumulated_contradiction_guard'] = g1
+    res['trava'][f'contrato_{view}_indent1_bytes'] = len(json.dumps(A, ensure_ascii=False, indent=1).encode())
+(PC / 'k2_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:9000])

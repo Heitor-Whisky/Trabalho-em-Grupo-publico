@@ -376,3 +376,16 @@ def test_the_preparation_writes_the_first_quarter_section_in_both_views(tmp_path
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert "primeiro_trimestre" not in receipt["acumulados_contraditados"] and not (inputs / "primeiros_trimestres_contraditados.csv").exists()
     assert "first_quarter" not in json.loads((inputs / update.CONTRACTS[0]).read_text("utf8"))["accepted_quarters"]["accumulated_contradiction_guard"]
+
+
+def test_veredito_inconclusivo_nao_apaga_a_prova_anterior():
+    """004820 em 2019 (conferência K2): o 1T refeito provou o erro em 07/08 e o ITR do 3T, em 14/11, não fechou com nenhum dos dois."""
+    from marketdata.services import accepted_quarters as aq
+    prova, nada, outro = ["2019-08-07", "first_quarter_wrong", "d1"], ["2019-11-14", "inconclusive", "d2"], ["2020-03-01", "next_document_wrong", "d3"]
+    assert acc.first_quarter_state([prova, nada]) == "first_quarter_wrong"
+    assert acc.first_quarter_state([nada]) == "inconclusive" and acc.first_quarter_state([prova, nada, outro]) == "inconclusive"
+    entry = {"verdicts": [prova, nada, outro]}
+    assert aq._first_quarter_state(entry, "2019-08-06")[0] == aq.UNDECIDED
+    assert aq._first_quarter_state(entry, "2019-12-31")[0] == "first_quarter_wrong"
+    assert aq._first_quarter_state(entry, "2020-12-31")[0] == "inconclusive"
+    assert aq._first_quarter_state({"verdicts": [nada]}, "2020-12-31")[0] == "inconclusive"

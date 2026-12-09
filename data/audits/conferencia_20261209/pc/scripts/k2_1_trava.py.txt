@@ -1,0 +1,91 @@
+"""Parte K2, passo 1: refaz a trava do PR 26 (4fc3227) sobre os insumos da rodada4, como update._revenue_breaks: as seis tabelas de contas
+(três estágios, duas visões) e os documentos de DOCUMENTS (documents_v16.parquet). Grava em scratch: acumulados_contraditados.csv,
+primeiros_trimestres_contraditados.csv, a trava com e sem a seção first_quarter e o tamanho delas. Variante de controle: os mesmos passos com
+documents_v16_reapresentado.parquet (para achar os pares que só existem lá). Compara pares e estados com a medição K (k1_pares.csv,
+k3_vereditos_pares.csv, k7_opcao_b_por_data.csv). Só leitura; código do worktree k2 por sys.path."""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+K2 = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/k2')
+sys.path.insert(0, str(K2))
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(K2.resolve())
+from marketdata.live import accumulated as acc
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_k2')
+OUT.mkdir(parents=True, exist_ok=True)
+PK = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_k')
+rule = acc.validate(json.loads((K2 / acc.RULE).read_text('utf8')))
+tables = [INS / f'{s}_candidate_accounts_v17{x}.parquet' for x in ('', '_reapresentado') for s in ('basic', 'legacy', 'current')]
+t0 = time.perf_counter()
+res = {}
+cols = ['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date']
+out = {}
+for label, docfile in (('documents_v16', 'documents_v16.parquet'), ('documents_v16_reapresentado', 'documents_v16_reapresentado.parquet')):
+    documents = pl.read_parquet(INS / docfile, columns=cols)
+    itr = acc.itr_rows(tables, documents, rule)
+    contradicted = acc.contradicted(itr, documents, rule)
+    contradicted = acc.extend(contradicted, acc.company_rows(tables, contradicted, rule), documents, rule)
+    first = acc.first_quarter(itr, documents, rule)
+    first = acc.extend_first(first, acc.company_rows(tables, first, rule), documents, rule)
+    del itr
+    out[label] = (contradicted, first)
+    if label == 'documents_v16':
+        contradicted.write_csv(OUT / 'acumulados_contraditados.csv')
+        first.write_csv(OUT / 'primeiros_trimestres_contraditados.csv')
+        g0 = acc.guard(contradicted, rule)
+        g1 = acc.guard(contradicted, rule, first)
+        (OUT / 'trava_sem_primeiro.json').write_text(json.dumps(g0, ensure_ascii=False), 'utf8')
+        (OUT / 'trava_com_primeiro.json').write_text(json.dumps(g1, ensure_ascii=False), 'utf8')
+        res['trava'] = {'versao_sem_primeiro': g0['version'], 'versao_com_primeiro': g1['version'], 'entradas_contradicted': len(g1['contradicted']),
+                        'entradas_first_quarter': len(g1['first_quarter']),
+                        'bytes_indent1_sem': len(json.dumps(g0, ensure_ascii=False, indent=1).encode()),
+                        'bytes_indent1_com': len(json.dumps(g1, ensure_ascii=False, indent=1).encode()),
+                        'bytes_secao_first_quarter_indent1': len(json.dumps(g1['first_quarter'], ensure_ascii=False, indent=1).encode()),
+                        'bytes_compacto_com': len(json.dumps(g1, ensure_ascii=False).encode())}
+    res[label] = {'pares': first.height, 'janelas': first.select('company_id', 'consolidated', 'account_code', 'end_date').unique().height,
+                  'documentos': first['document_key'].n_unique(), 'companhias': first['company_id'].n_unique(),
+                  'por_caso': dict(first.group_by('caso').len().sort('caso').iter_rows()),
+                  'por_estado': dict(first.with_columns(pl.col('desempates').map_elements(lambda d: acc.first_quarter_state(json.loads(d)), return_dtype=pl.String).alias('e'))
+                                     .group_by('e').len().sort('e').iter_rows()),
+                  'contradicted_pr20': contradicted.height}
+    print(label, json.dumps(res[label], ensure_ascii=False), f'{time.perf_counter() - t0:.0f}s', psutil.Process().memory_info().rss // 2**20, 'MB', flush=True)
+
+# --- comparação com a medição K
+first = out['documents_v16'][1].with_columns(pl.col('desempates').map_elements(lambda d: acc.first_quarter_state(json.loads(d)), return_dtype=pl.String).alias('estado'))
+rfirst = out['documents_v16_reapresentado'][1]
+k1 = pl.read_csv(PK / 'k1_pares.csv', infer_schema_length=0)
+k3 = pl.read_csv(PK / 'k3_vereditos_pares.csv', infer_schema_length=0)
+k7 = pl.read_csv(PK / 'k7_opcao_b_por_data.csv', infer_schema_length=0)
+key = ['company_id', 'consolidated', 'account_code', 'doc_1T', 'doc_2T']
+pr = first.select(pl.col('company_id'), pl.col('consolidated').cast(pl.String).str.to_lowercase(), 'account_code', pl.col('document_key').alias('doc_1T'),
+                  pl.col('documento_seguinte').alias('doc_2T'), 'caso', 'desde', 'estado', 'desempates', 'mesmo_primeiro', 'mesmo_acumulado', 'mesmo_isolado',
+                  'implicado', 'primeiro', pl.lit(True).alias('no_pr'))
+km = k1.select(key + [pl.col('caso').alias('caso_k'), 'na_pit', 'na_reapresentada', pl.col('entrega_2T')]).join(
+    k7.select(*key, 'veredito', 'veredito_leitura', 'opcao_b_final', 'entrega_ITR_3T', 'ITR_3T_diz', 'data_linha_refeita_ou_quadro'), on=key, how='left')
+j = km.join(pr, on=key, how='full', coalesce=True)
+docs_r = set(pl.read_parquet(INS / 'documents_v16_reapresentado.parquet', columns=['document_key'])['document_key'])
+docs_p = set(pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_key'])['document_key'])
+MAP = {'first_quarter_wrong': 'preenche_implicado', 'next_document_wrong': 'mantem_1T', 'inconclusive': 'barrado', 'sem_desempate': 'barrado'}
+j = j.with_columns(pl.col('estado').replace_strict(MAP, default=None).alias('estado_pr_como_k'),
+                   pl.col('doc_1T').is_in(list(docs_p)).alias('doc_1T_em_documents_v16'), pl.col('doc_2T').is_in(list(docs_p)).alias('doc_2T_em_documents_v16'),
+                   pl.col('doc_1T').is_in(list(docs_r)).alias('doc_1T_no_reapresentado'), pl.col('doc_2T').is_in(list(docs_r)).alias('doc_2T_no_reapresentado'))
+j = j.with_columns(pl.when(pl.col('no_pr').is_null()).then(pl.lit('so_na_medicao_k')).when(pl.col('caso_k').is_null()).then(pl.lit('so_no_pr'))
+                   .when(pl.col('estado_pr_como_k') == pl.col('opcao_b_final')).then(pl.lit('igual')).otherwise(pl.lit('estado_diferente')).alias('comparacao'))
+j.sort(key).write_csv(OUT / 'k2_1_pares_pr_x_k.csv')
+res['comparacao'] = dict(j['comparacao'].value_counts().sort('comparacao').iter_rows())
+res['opcao_b_k'] = dict(k7['opcao_b_final'].value_counts().sort('opcao_b_final').iter_rows())
+res['estado_pr_como_k'] = dict(j.filter(pl.col('no_pr').is_not_null())['estado_pr_como_k'].value_counts().sort('estado_pr_como_k').iter_rows())
+res['so_na_k_documentos'] = j.filter(pl.col('comparacao') == 'so_na_medicao_k').select('company_id', 'doc_1T', 'doc_2T', 'doc_1T_em_documents_v16',
+                                                                                         'doc_2T_em_documents_v16', 'doc_1T_no_reapresentado', 'doc_2T_no_reapresentado').unique().to_dicts()
+res['so_no_pr'] = j.filter(pl.col('comparacao') == 'so_no_pr').select(key + ['caso', 'estado']).to_dicts()
+res['estado_diferente'] = j.filter(pl.col('comparacao') == 'estado_diferente').select(key + ['veredito', 'veredito_leitura', 'opcao_b_final', 'estado', 'desempates']).to_dicts()
+# pares que só a lista de documentos reapresentada daria
+rk = rfirst.select('company_id', 'account_code', 'document_key', 'documento_seguinte').join(
+    first.select('company_id', 'account_code', 'document_key', 'documento_seguinte'), on=['company_id', 'account_code', 'document_key', 'documento_seguinte'], how='anti')
+res['pares_so_com_documents_reapresentado'] = rk.to_dicts()
+res['pico_mb'] = getattr(psutil.Process().memory_info(), 'peak_wset', 0) // 2**20
+res['segundos'] = round(time.perf_counter() - t0, 1)
+(OUT / 'k2_1_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:8000])

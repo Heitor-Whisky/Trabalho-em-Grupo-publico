@@ -338,11 +338,19 @@ def extend_first(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFram
 
 def first_quarter_state(verdicts: list) -> str:
     """The state of one pair with all its verdicts, as the accepted quarters read it at a cutoff after the last of them: the last verdict filed,
-    but ``inconclusive`` when the verdicts name both sides (the ITR of the third quarter and a restated row that disagree prove nothing:
+    that proves a side (``decided``), but ``inconclusive`` when the verdicts name both sides (the ITR of the third quarter and a restated row that disagree prove nothing:
     025704 in 2020, conference of 09/12/2026, part K)."""
     if not verdicts:
         return "sem_desempate"
-    return INCONCLUSIVE if {FIRST_WRONG, NEXT_WRONG} <= {v[1] for v in verdicts} else sorted(verdicts)[-1][1]
+    return decided(sorted(verdicts))
+
+
+def decided(known: list) -> str:
+    """The state of the verdicts known, in filing order: the last decisive one (a side proven wrong); ``inconclusive`` when the decisive ones
+    name both sides, or when none is decisive. An inconclusive verdict filed after a proof does not erase it (004820 in 2019: the restated
+    first quarter proved it wrong in 07/08/2019 and the ITR of the third quarter closed with neither; conference K2 of 09/12/2026)."""
+    sides = [v[1] for v in known if v[1] in (FIRST_WRONG, NEXT_WRONG)]
+    return INCONCLUSIVE if not sides or len(set(sides)) > 1 else sides[-1]
 
 
 def guard(found: pl.DataFrame, rule: dict, first: Optional[pl.DataFrame] = None) -> dict:

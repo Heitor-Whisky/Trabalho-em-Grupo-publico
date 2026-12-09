@@ -454,6 +454,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     superseded_rule = superseded.settings(run.root)
     reread = bool(superseded_rule and superseded_rule.get("reread_in_force"))  # the rows of each version, by canonical_id
     accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
+    own_list = documents is None  # the run's own list of documents, not one given by who calls
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
                                 + (["document_key", "filing_date"] if superseded_rule is not None or accumulated_rule is not None else []))
     found = breaks.presentation_breaks(accounts, documents)
@@ -484,6 +485,12 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         missing = [str(t) for t in tables if not t.exists()]
         if missing:
             raise ValueError(f"acumulado contraditado: faltam tabelas de contas da rodada: {missing}")
+        # the versions that only the restated list has (a first version superseded before the point-in-time list was cut): without them 40 of
+        # the 156 pairs of the first quarter were not listed (conference K2 of 09/12/2026)
+        restated_list = source(run.root / DOCUMENTS_RESTATED)
+        if own_list and restated_list.exists():
+            more = pl.read_parquet(restated_list, columns=documents.columns).filter(~pl.col("document_key").is_in(documents["document_key"]))
+            documents = pl.concat([documents, more.cast(documents.schema)], how="vertical").unique("document_key", keep="first", maintain_order=True)
         itr = accumulated.itr_rows(tables, documents, accumulated_rule)
         contradicted = accumulated.contradicted(itr, documents, accumulated_rule)
         # the same wrong number in other rows (the comparative column of the next year), and a restated row that decides
