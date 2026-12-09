@@ -1,0 +1,70 @@
+{
+ "linhas_repetidas_na_trava": 17,
+ "gemeos_parte_i": 17,
+ "gemeos_na_trava": 17,
+ "gemeos_fora_da_trava": [],
+ "na_trava_que_nao_sao_gemeos": [],
+ "linhas_nas_janelas": 40,
+ "linhas_nao_proprias": 20,
+ "nao_proprias_fora_da_trava": [
+  {
+   "company_id": "BR_CVM_003077",
+   "documento": "BR_CVM_003077|ITR|2023-09-30|1|132484",
+   "account_code": "3.11.01",
+   "janela": "acumulado",
+   "valor": -14919000.0,
+   "esperado": -14919000.0
+  },
+  {
+   "company_id": "BR_CVM_019739",
+   "documento": "BR_CVM_019739|ITR|2025-06-30|1|150882",
+   "account_code": "3.11.01",
+   "janela": "acumulado",
+   "valor": 164345000.0,
+   "esperado": 164345000.0
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "documento": "BR_CVM_020036|ITR|2023-03-31|1|126049",
+   "account_code": "3.08",
+   "janela": "acumulado",
+   "valor": -126403000.0,
+   "esperado": -126403000.0
+  }
+ ],
+ "vereditos_novos": [
+  {
+   "company_id": "BR_CVM_003077",
+   "documento_listado": "BR_CVM_003077|ITR|2022-09-30|1|122016",
+   "account_code": "3.11.01",
+   "consolidated": "true",
+   "entrega": "2023-11-14",
+   "veredito": "accumulated_wrong",
+   "documento": "BR_CVM_003077|ITR|2023-09-30|1|132484",
+   "vereditos_do_itr_seguinte": "[]",
+   "todos_os_vereditos_com_true": "[[\"2023-11-14\", \"accumulated_wrong\", \"BR_CVM_003077|ITR|2023-09-30|1|132484\"]]"
+  },
+  {
+   "company_id": "BR_CVM_019739",
+   "documento_listado": "BR_CVM_019739|ITR|2024-06-30|1|140953",
+   "account_code": "3.11.01",
+   "consolidated": "true",
+   "entrega": "2025-08-11",
+   "veredito": "accumulated_wrong",
+   "documento": "BR_CVM_019739|ITR|2025-06-30|1|150882",
+   "vereditos_do_itr_seguinte": "[[\"2024-11-11\", \"accumulated_wrong\", \"BR_CVM_019739|ITR|2024-09-30|1|142885\"]]",
+   "todos_os_vereditos_com_true": "[[\"2024-11-11\", \"accumulated_wrong\", \"BR_CVM_019739|ITR|2024-09-30|1|142885\"], [\"2025-08-11\", \"accumulated_wrong\", \"BR_CVM_019739|ITR|2025-06-30|1|150882\"]]"
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "documento_listado": "BR_CVM_020036|ITR|2022-03-31|2|115809",
+   "account_code": "3.08",
+   "consolidated": "true",
+   "entrega": "2023-05-09",
+   "veredito": "accumulated_wrong",
+   "documento": "BR_CVM_020036|ITR|2023-03-31|1|126049",
+   "vereditos_do_itr_seguinte": "[]",
+   "todos_os_vereditos_com_true": "[[\"2023-05-09\", \"accumulated_wrong\", \"BR_CVM_020036|ITR|2023-03-31|1|126049\"]]"
+  }
+ ]
+}

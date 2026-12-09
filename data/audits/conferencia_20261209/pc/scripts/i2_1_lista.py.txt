@@ -1,0 +1,46 @@
+"""Parte I2 passo 1: PR 20 (claude/acumulado-contraditado-20261209, e0a065e). Roda como o update._revenue_breaks da branch:
+itr_rows + contradicted + extend(company_rows) + guard, com restated_row_decides verdadeiro (a regra do commit) e falso (a mesma regra com a
+chave trocada). Entradas: as seis tabelas de contas da rodada4, insumos/documents_v16.parquet. Grava a lista, os dois guards, tamanhos,
+tempo e memória por passo. Só leitura; cwd = clone em e0a065e."""
+import copy, json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.live import accumulated as acc
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i2')
+proc = psutil.Process()
+rss = lambda: proc.memory_info().rss // 2**20
+t0 = time.perf_counter(); res = {'rss_inicio_mb': rss()}
+rule_true = acc.settings(Path('.'))
+assert rule_true['restated_row_decides'] is True
+rule_false = {**copy.deepcopy(rule_true), 'restated_row_decides': False}
+acc.validate(rule_false)
+tables = [INS / f'{stage}_candidate_accounts_v17{suffix}.parquet' for suffix in ('', '_reapresentado') for stage in ('basic', 'legacy', 'current')]
+documents = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version',
+                                                                      'document_key', 'filing_date'])
+t = {}
+s = time.perf_counter(); rows = acc.itr_rows(tables, documents, rule_true); t['itr_rows'] = time.perf_counter() - s; res['rss_apos_itr_rows_mb'] = rss()
+s = time.perf_counter(); found = acc.contradicted(rows, documents, rule_true); t['contradicted'] = time.perf_counter() - s
+del rows
+s = time.perf_counter(); crow = acc.company_rows(tables, found, rule_true); t['company_rows'] = time.perf_counter() - s; res['rss_apos_company_rows_mb'] = rss()
+res['company_rows_linhas'] = crow.height
+for name, rule in (('true', rule_true), ('false', rule_false)):
+    s = time.perf_counter(); ext = acc.extend(found, crow, documents, rule); t[f'extend_{name}'] = time.perf_counter() - s
+    s = time.perf_counter(); g = acc.guard(ext, rule); t[f'guard_{name}'] = time.perf_counter() - s
+    ext.write_csv(OUT / f'i2_1_lista_{name}.csv')
+    (OUT / f'i2_1_guard_{name}.json').write_text(json.dumps(g, sort_keys=True, ensure_ascii=False), encoding='utf8')
+    res[name] = {'guard_version': g['version'], 'bytes_compacto': len(json.dumps(g).encode()),
+                 'bytes_indent1': len(json.dumps(g, ensure_ascii=False, indent=1).encode()),
+                 'linhas_repetidas': sum(len(json.loads(x)) for c in ('mesmo_acumulado', 'mesmo_isolado') for x in ext[c]),
+                 'mesmo_acumulado': sum(len(json.loads(x)) for x in ext['mesmo_acumulado']),
+                 'mesmo_isolado': sum(len(json.loads(x)) for x in ext['mesmo_isolado']),
+                 'ultimo_desempate': dict(sorted(pl.Series([(json.loads(d) or [[None, 'sem_itr_seguinte']])[-1][1] for d in ext['desempates']]).value_counts().iter_rows()))}
+found.write_csv(OUT / 'i2_1_lista_sem_extend.csv')
+crow.write_parquet(OUT / 'i2_1_company_rows.parquet')
+mem = proc.memory_info()
+res.update({'regra': rule_true, 'segundos': {k: round(v, 2) for k, v in t.items()}, 'segundos_total': round(time.perf_counter() - t0, 1),
+            'rss_fim_mb': mem.rss // 2**20, 'pico_working_set_mb': getattr(mem, 'peak_wset', 0) // 2**20, 'linhas': found.height})
+(OUT / 'resumo_i2_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

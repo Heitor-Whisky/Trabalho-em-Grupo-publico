@@ -1,0 +1,83 @@
+"""Parte I2 passo 1b: as linhas repetidas da trava (mesmo_acumulado, mesmo_isolado) contra os 17 gêmeos da parte I (i3_gemeos.csv: mesma
+companhia, escopo, conta, janela e valor de uma linha listada) e contra todas as linhas da mesma janela (company_rows): para cada linha da
+janela, valor, documento, coluna (exercise_order), data de entrega, se entra na trava e por quê. Vereditos novos pela linha refeita. Só leitura."""
+import json, sys
+from datetime import date
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import accumulated as acc
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i2')
+PI = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i')
+rule = acc.settings(Path('.'))
+L = pl.read_csv(OUT / 'i2_1_lista_true.csv', infer_schema_length=0)
+LF = pl.read_csv(OUT / 'i2_1_lista_false.csv', infer_schema_length=0)
+tw = pl.read_csv(PI / 'i3_gemeos.csv', infer_schema_length=0)
+C = pl.read_parquet(OUT / 'i2_1_company_rows.parquet')
+docs = pl.read_parquet(R4 / 'insumos/documents_v16.parquet', columns=['document_key', 'filing_date', 'document_type', 'reference_date', 'filing_version'])
+filed = dict(docs.select('document_key', pl.col('filing_date').cast(pl.String).str.slice(0, 10)).unique('document_key').iter_rows())
+# exercise_order das linhas (não vem em company_rows)
+orders = {}
+for suffix in ('', '_reapresentado'):
+    for stage in ('basic', 'legacy', 'current'):
+        f = (pl.scan_parquet(R4 / f'insumos/{stage}_candidate_accounts_v17{suffix}.parquet')
+             .filter(pl.col('canonical_id').is_in(C['canonical_id'].to_list())).select('canonical_id', 'exercise_order').collect())
+        orders.update(dict(f.iter_rows()))
+same = set()
+for c in ('mesmo_acumulado', 'mesmo_isolado'):
+    for x in L[c]:
+        same |= set(json.loads(x))
+twins = set(tw['canonical_id'])
+res = {'linhas_repetidas_na_trava': len(same), 'gemeos_parte_i': len(twins), 'gemeos_na_trava': len(twins & same),
+       'gemeos_fora_da_trava': sorted(twins - same), 'na_trava_que_nao_sao_gemeos': sorted(same - twins)}
+C = C.with_columns(pl.col('start_date').cast(pl.String).str.slice(0, 10), pl.col('end_date').cast(pl.String).str.slice(0, 10), pl.col('analytic_value').cast(pl.Float64))
+rows = []
+for f in L.iter_rows(named=True):
+    acum, iso, ant, esp = (float(f[k]) for k in ('acumulado', 'isolado', 'acumulado_anterior', 'esperado'))
+    end = date.fromisoformat(f['end_date'])
+    quarter = date(end.year - (end.month <= 2), (end.month - 3) % 12 + 1, 1).isoformat()
+    cons = f['consolidated'] == 'true'
+    sa, si = set(json.loads(f['mesmo_acumulado'])), set(json.loads(f['mesmo_isolado']))
+    for janela, start, own, pool in (('acumulado', f['start_date'], f['canonical_id'], sa), ('isolado', quarter, f['isolado_canonical_id'], si)):
+        w = C.filter((pl.col('company_id') == f['company_id']) & (pl.col('consolidated') == cons) & (pl.col('account_code') == f['account_code'])
+                     & (pl.col('start_date') == start) & (pl.col('end_date') == f['end_date']))
+        for r in w.iter_rows(named=True):
+            v = r['analytic_value']
+            # o teste da trava: case(valor, esperado) na janela do acumulado; case(acumulado, anterior + valor) na do isolado
+            caso = acc.case(v, esp, rule) if janela == 'acumulado' else acc.case(acum, ant + v, rule)
+            depois = (filed.get(r['document_key']) or '') > (filed.get(f['document_key']) or '')
+            refeita = None
+            if depois and janela == 'acumulado' and abs(v - esp) <= rule['confirm_tolerance'] * abs(esp):
+                refeita = acc.ACCUMULATED_WRONG
+            if depois and janela == 'isolado' and acum and abs(ant + v - acum) <= rule['confirm_tolerance'] * abs(acum):
+                refeita = acc.ALONE_WRONG
+            rows.append({'listada': f['canonical_id'][:12], 'company_id': f['company_id'], 'documento_listado': f['document_key'], 'consolidated': cons,
+                         'account_code': f['account_code'], 'janela': janela, 'start_date': start, 'end_date': f['end_date'],
+                         'canonical_id': r['canonical_id'], 'propria': r['canonical_id'] == own, 'documento': r['document_key'],
+                         'exercise_order': orders.get(r['canonical_id']), 'entrega': filed.get(r['document_key']), 'valor': v,
+                         'acumulado_listado': acum, 'isolado_listado': iso, 'esperado': esp, 'caso_da_trava': caso,
+                         'na_trava': r['canonical_id'] in pool, 'gemeo_parte_i': r['canonical_id'] in twins, 'entregue_depois': depois,
+                         'veredito_por_linha_refeita': refeita})
+W = pl.DataFrame(rows, infer_schema_length=None).sort('company_id', 'documento_listado', 'account_code', 'janela', 'entrega', 'canonical_id')
+W.write_csv(OUT / 'i2_2_linhas_das_janelas.csv')
+res['linhas_nas_janelas'] = W.height
+res['linhas_nao_proprias'] = W.filter(~pl.col('propria')).height
+res['nao_proprias_fora_da_trava'] = W.filter(~pl.col('propria') & ~pl.col('na_trava')).select('company_id', 'documento', 'account_code', 'janela', 'valor', 'esperado').to_dicts()
+# vereditos novos: true contra false
+new = []
+for t, f in zip(L.iter_rows(named=True), LF.iter_rows(named=True)):
+    assert t['canonical_id'] == f['canonical_id']
+    vt, vf = json.loads(t['desempates']), json.loads(f['desempates'])
+    for v in vt:
+        if v not in vf:
+            new.append({'company_id': t['company_id'], 'documento_listado': t['document_key'], 'account_code': t['account_code'], 'consolidated': t['consolidated'],
+                        'entrega': v[0], 'veredito': v[1], 'documento': v[2], 'vereditos_do_itr_seguinte': json.dumps(vf), 'todos_os_vereditos_com_true': json.dumps(vt)})
+N = pl.DataFrame(new, infer_schema_length=None)
+N.write_csv(OUT / 'i2_2_vereditos_novos.csv')
+res['vereditos_novos'] = N.to_dicts()
+(OUT / 'resumo_i2_2.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+pl.Config.set_tbl_rows(200); pl.Config.set_tbl_width_chars(400); pl.Config.set_fmt_str_lengths(40); pl.Config.set_tbl_cols(30)
+print(W.select('company_id', 'documento_listado', 'account_code', 'consolidated', 'janela', 'propria', 'documento', 'exercise_order', 'entrega', 'valor', 'esperado', 'caso_da_trava', 'na_trava', 'gemeo_parte_i', 'veredito_por_linha_refeita'))

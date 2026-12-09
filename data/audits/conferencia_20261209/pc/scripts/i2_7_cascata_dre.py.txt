@@ -1,0 +1,27 @@
+"""Parte I2 passo 3d: as 44 linhas TTM da cascata da rota única da DRE na parte I (C->D no PIT, 008893 2023-09 e 2024-03, 020036 2022-09 e 2022-12,
+fora o próprio income_tax_ttm): quantas ainda mudam e perdem valor com e0a065e (C->Dt e C->Df). Só leitura."""
+import json
+from pathlib import Path
+import polars as pl
+
+PI = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i2')
+keys = [('BR_CVM_008893', '2023-09-30'), ('BR_CVM_008893', '2024-03-31'), ('BR_CVM_020036', '2022-09-30'), ('BR_CVM_020036', '2022-12-31')]
+sel = pl.any_horizontal([(pl.col('company_id') == c) & (pl.col('reference_date').str.slice(0, 10) == d) for c, d in keys])
+old = (pl.read_csv(PI / 'i3_mudancas_pit.csv', infer_schema_length=0).filter((pl.col('variante') == 'C->D') & sel & pl.col('variable').str.ends_with('_ttm')
+       & (pl.col('variable') != 'income_tax_ttm')).with_columns(pl.col('reference_date').str.slice(0, 10)))
+new = pl.read_csv(OUT / 'i3_mudancas.csv', infer_schema_length=0).filter(pl.col('visao') == 'pit').with_columns(pl.col('reference_date').str.slice(0, 10))
+res = {'linhas_parte_i': old.height, 'perdiam_valor_parte_i': int((old['valor_antes'].is_not_null() & old['valor_depois'].is_null()).sum()),
+       'perdiam_valor_nao_nulo_parte_i': int((old['valor_antes'].is_not_null() & old['valor_depois'].is_null() & (old['valor_antes'].cast(pl.Float64) != 0)).sum())}
+rows = old.select('company_id', 'reference_date', 'variable', pl.col('valor_antes').alias('C'), pl.col('valor_depois').alias('D_parte_i'))
+for v in ('C->Dt', 'C->Df'):
+    n = new.filter(pl.col('variante') == v).select('company_id', 'reference_date', 'variable', pl.col('valor_depois').alias('D' + v[-1]), pl.lit(True).alias('muda_' + v[-1]))
+    rows = rows.join(n, on=['company_id', 'reference_date', 'variable'], how='left').with_columns(pl.col('muda_' + v[-1]).fill_null(False))
+    rows = rows.with_columns(pl.when(pl.col('muda_' + v[-1])).then(pl.col('D' + v[-1])).otherwise(pl.col('C')).alias('D' + v[-1]))
+    lost = rows.filter(pl.col('C').is_not_null() & pl.col('D' + v[-1]).is_null())
+    res[v] = {'ainda_mudam': int(rows['muda_' + v[-1]].sum()), 'ainda_perdem_valor': lost.height,
+              'ainda_perdem_valor_nao_nulo': lost.filter(pl.col('C').cast(pl.Float64) != 0).height,
+              'perdem_por_data': dict(lost.group_by('company_id', 'reference_date').len().select(pl.concat_str('company_id', 'reference_date', separator=' '), 'len').iter_rows())}
+rows.sort('company_id', 'reference_date', 'variable').write_csv(OUT / 'i2_7_cascata_dre_44.csv')
+(OUT / 'resumo_i2_7.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

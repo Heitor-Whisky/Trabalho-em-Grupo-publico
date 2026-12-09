@@ -1,0 +1,73 @@
+"""Parte I2 passo 3b: células-foco nas duas visões e nos seis contratos (A, Bt, Bf, C, Dt, Df), lidas da saída de apply_contract (não só das
+marcadas): toda variável _ttm das datas-foco cujo valor, fórmula ou rotas mudam entre os contratos, ou que lê linha da trava. Valor de cada rota
+(acumulado, soma do motor, candidato da soma dos aceitos), valor final, fórmula, estado do veredito no corte, linhas barradas lidas. Só leitura."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.services import accepted_quarters as aq
+from marketdata.services.analytical_contract import apply_contract
+sys.path.insert(0, 'scripts_i2')
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i2')
+KEYS = ['A', 'Bt', 'Bf', 'C', 'Dt', 'Df']
+FOCO = {'BR_CVM_004448': ['2025-06-30', '2025-09-30', '2026-06-30'], 'BR_CVM_008893': ['2023-06-30', '2023-09-30', '2023-12-31', '2024-03-31'],
+        'BR_CVM_020036': ['2022-03-31', '2022-06-30', '2022-09-30', '2022-12-31', '2023-03-31', '2023-06-30'],
+        'BR_CVM_003077': ['2022-09-30', '2022-12-31', '2023-09-30', '2023-12-31'], 'BR_CVM_019739': ['2024-06-30', '2025-06-30']}
+G = json.loads((OUT / 'i2_1_guard_true.json').read_text('utf8'))
+guard_ids = set(G['contradicted'])
+for e in G['contradicted'].values():
+    guard_ids |= {e['quarter_alone'], *e['same_year_to_date'], *e['same_quarter_alone']}
+
+
+def candidate(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('accepted_quarters_candidate'), dict):
+            return o['accepted_quarters_candidate']
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            f = candidate(v)
+            if f is not None:
+                return f
+    return None
+
+
+rows = []
+for view in ('pit', 'restated'):
+    contracts = {k: json.loads((OUT / f'contrato_{view}_{k}.json').read_text('utf8')) for k in KEYS}
+    for company, dates in FOCO.items():
+        frame0 = pl.read_parquet(R4 / view / f'regeneracao/integration_partitions/{company}.parquet')
+        for k in KEYS:
+            o, _ = apply_contract(frame0.clone(), contracts[k])
+            for r in o.filter(pl.col('variable').str.ends_with('_ttm') & pl.col('reference_date').str.slice(0, 10).is_in(dates)).iter_rows(named=True):
+                calc = json.loads(r['calculation_json'] or '{}')
+                sel = aq._ttm_selection(calc, r['reference_date'][:10]) or {}
+                a, q = (sel.get(x) if isinstance(sel.get(x), dict) else {} for x in ('accumulated_route', 'quarter_sum_route'))
+                c = candidate(calc) or {}
+                states = {}
+                for src in (a.get('contradicted_rows') or {}, q.get('contradicted_rows') or {}, c.get('contradicted_rows') or {}):
+                    for oid, ev in src.items():
+                        states[oid] = ev.get('state')
+                rows.append({'visao': view, 'contrato': k, 'company_id': company, 'reference_date': r['reference_date'][:10], 'knowledge_date': (r['knowledge_date'] or '')[:10],
+                             'variable': r['variable'], 'valor': r['value_decimal'], 'formula': r['formula'], 'motivos': ';'.join(sorted(r['reasons'] or [])),
+                             'rota_acumulado': a.get('value'), 'rota_acumulado_motivos': ';'.join(a.get('reasons') or []),
+                             'rota_acumulado_le_trava': ';'.join(sorted(x[:10] for x in set(a.get('origins') or []) & guard_ids)),
+                             'rota_soma_motor': q.get('value'), 'rota_soma_motor_motivos': ';'.join(q.get('reasons') or []),
+                             'rota_soma_motor_le_trava': ';'.join(sorted(x[:10] for x in set(q.get('origins') or []) & guard_ids)),
+                             'candidato_valor': c.get('value_decimal'), 'candidato_decisao': c.get('decision'), 'candidato_bloqueios': ';'.join(c.get('blockers') or []),
+                             'estado_no_corte': ';'.join(sorted(set(states.values()))), 'linhas_barradas_lidas': ';'.join(f'{x[:10]}={s}' for x, s in sorted(states.items()))})
+        print(view, company, flush=True)
+R = pl.DataFrame(rows, infer_schema_length=None)
+# só as células em que algo muda entre contratos ou que leem a trava
+sig = R.group_by('visao', 'company_id', 'reference_date', 'variable').agg(
+    pl.struct('valor', 'formula', 'rota_acumulado_motivos', 'rota_soma_motor_motivos', 'candidato_bloqueios').n_unique().alias('n'),
+    ((pl.col('rota_acumulado_le_trava') != '') | (pl.col('rota_soma_motor_le_trava') != '')).any().alias('le'))
+keep = sig.filter((pl.col('n') > 1) | pl.col('le')).select('visao', 'company_id', 'reference_date', 'variable')
+F = R.join(keep, on=['visao', 'company_id', 'reference_date', 'variable']).sort('visao', 'company_id', 'reference_date', 'variable')
+F.write_csv(OUT / 'i2_5_celulas_foco.csv')
+W = F.pivot(on='contrato', index=['visao', 'company_id', 'reference_date', 'knowledge_date', 'variable'], values='valor', aggregate_function='first')
+W.write_csv(OUT / 'i2_5_celulas_foco_largo.csv')
+pl.Config.set_tbl_rows(400); pl.Config.set_tbl_width_chars(400); pl.Config.set_fmt_str_lengths(30); pl.Config.set_tbl_cols(30)
+print(W)

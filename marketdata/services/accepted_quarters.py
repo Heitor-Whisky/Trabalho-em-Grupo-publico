@@ -390,6 +390,13 @@ def accept_key(company, end, group, part, settings):
         statuses = HARD_STATUSES | BASIS_HARD_STATUSES if settings.get('basis_status_evidence') else HARD_STATUSES
         if target['value'] is None and (hard_reasons or _hard_evidence(original_calc, start, end, statuses)):
             blockers.append('existing_ttm_scope_or_conflict_requires_resolution')
+        # the evidence inside a route the guard barred is that route's (008893 in 2023-09: the rejected derivation of the wrong quarter alone, in
+        # the engine's sum); the accumulated route answers only for what is outside it (conference of 09/12/2026, part I2)
+        other_hard = bool(hard_reasons)
+        if not other_hard and confirmed is not None and target['value'] is None:
+            pruned = json.loads(json.dumps(original_calc))
+            (_ttm_selection(pruned, end) or {}).update({key: None for key in contradicted})
+            other_hard = _hard_evidence(pruned, start, end, statuses)
         alerts = []
         if complete:
             # The accepted series is authoritative under this explicit
@@ -487,8 +494,9 @@ def accept_key(company, end, group, part, settings):
                 'quarter_sum_value': str(conflict_quarter_sum)}], ensure_ascii=False)
             changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
                 'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
-        elif (confirmed is not None and proven is None and accumulated is None and set(blockers) <= {QUARTER_CONTRADICTED}
-              and 'existing_ttm_scope_or_conflict_requires_resolution' not in alerts and (blockers or 'quarter_sum_route' in contradicted)):
+        elif (confirmed is not None and proven is None and accumulated is None and not other_hard
+              and set(blockers) <= {QUARTER_CONTRADICTED, 'existing_ttm_scope_or_conflict_requires_resolution'}
+              and (QUARTER_CONTRADICTED in blockers or 'quarter_sum_route' in contradicted)):
             # second decision of 09/12/2026: the sums read a barred row (the quarter alone, where the next ITR confirmed the year to date, or
             # either row in a later cell) and the engine's accumulated route reads none: it is the next valid route
             candidate['decision'] = 'accumulated_route_quarter_sums_contradicted'

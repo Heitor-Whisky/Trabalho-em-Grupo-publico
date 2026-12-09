@@ -510,6 +510,17 @@ def test_the_same_wrong_number_in_another_row_is_barred_and_a_clean_accumulated_
         calculation = json.loads(r['calculation_json'])
         assert calculation['accepted_quarters_candidate']['decision'] == 'accumulated_route_quarter_sums_contradicted'
         assert 'confirmed_year_to_date' not in calculation['original_route']['accumulated_route']
+    # the hard evidence inside the barred sum (the rejected derivation of the wrong quarter) is not the accumulated route's; outside it, it holds
+    for mode in ('accepted_observation_quarters', 'accepted_series_complete'):
+        for where, value in (('quarter_sum_route', 75), ('reported_route', None), ('accumulated_route', None)):
+            rows, c = _contradicted_fixture(mode, value=60, origins=('a', 'b'), selected=QUARTER_SUM, quarter_alone='2023-06-30',
+                                            verdicts=[['2023-10-01', 'quarter_alone_wrong', 'N']])
+            _quarter_route(rows, origins=('2023-06-30', 'b'))
+            calculation = json.loads(rows[-3]['calculation_json'])
+            calculation[where]['rejected'] = {'continuity_not_applied': 'reported_period_reconciliation_conflict'}
+            rows[-3]['calculation_json'] = json.dumps(calculation)
+            out, _ = apply_contract(pl.DataFrame(rows), c)
+            assert last(out)['value'] == value, (mode, where)
     # nothing of the guard is read: the cell and its calculation are left as they are
     rows, c = _contradicted_fixture(origins=('a', 'b'))
     out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
