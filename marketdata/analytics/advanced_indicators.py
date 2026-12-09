@@ -9,6 +9,7 @@ from marketdata.analytics.knowledge_quarters import Cell, quarter_end
 from marketdata.services.quarterly_research import ratio as base_ratio
 from marketdata.analytics.account_labels import label_matches, scope_account_names
 from marketdata.analytics.accounting_basis import row_keys
+from marketdata.analytics import concession_works
 
 
 def ratio(numerator,denominator,formula):
@@ -137,7 +138,61 @@ class AdvancedIndicators:
                     'not_performed':['notes_review_of_unlabeled_or_aggregated_lines']}
         return Cell(Decimal(0),formula=policy['hypothesis'],calculation={'method':policy['hypothesis'],'scope_assumption':assumption})
 
+    def concession_works(self,end,ttm):
+        """A saída de caixa da obra de concessão lançada como ativo contratual (CPC 47), pela chave ``capex_concession_works`` do dicionário
+        (decisão do pesquisador de 09/12/2026; ver marketdata/analytics/concession_works.py). None quando a chave está desligada ou quando
+        nenhum documento conhecido traz, nesta data, uma linha de investimento que é só adição ao ativo contratual. Com a linha, a célula sai
+        com valor (positivo, como o resto do capex) ou vazia com a causa, pelas mesmas travas de janela e de definição das outras contas."""
+        policy=self.dictionary.get(concession_works.KEY) or {}
+        if not policy.get('enabled'):return None
+        members=self.engine.__dict__.get('_concession_works_members')
+        if members is None:
+            # guardados no motor: o cache de linhas do motor reconhece os localizadores pela identidade deles
+            members=self.engine.__dict__['_concession_works_members']=concession_works.members(self.catalog,policy)
+        published=row_keys(self.engine,'rows')
+        if not any((m['statement'],m['code'],m['description'],end) in published for m in members):return None
+        from marketdata.analytics.semantic_accounts import SemanticKnowledgeQuarters
+        if not isinstance(self.engine,SemanticKnowledgeQuarters):
+            raise ValueError('capex_concession_works pede o motor semântico (SemanticKnowledgeQuarters): a linha da obra muda de código entre documentos')
+        name=concession_works.KEY
+        mapping=dict(variable='semantic:'+name,concept=name,code='concept:'+name,names=['concept:'+name],kind='flow',sign=-1,
+                     semantic_members=members,description_normalization='nfd_lower_accent_whitespace_v2')
+        cell=self.engine.ttm(mapping,end) if ttm else self.engine.quarter(mapping,end)
+        return nonnegative(arithmetic([cell],[-1],'semantic:'+name),'unexpected_component_sign:'+name)
+
+    def add_concession_works(self,cell,works):
+        """``cell`` (capex, capex de intangível ou capex ampliado) mais a obra de concessão, com a marca. Sem linha de obra, ou com a célula
+        já vazia, nada muda. A linha sem prova (vazia, com sinal trocado, em outra unidade, ou que a célula já lê) não entra: o valor fica
+        como está e a linhagem guarda a causa."""
+        if works is None or cell.value is None:return cell
+        policy=self.dictionary[concession_works.KEY]
+        total=arithmetic([cell,works],[1,1],'capex_plus_concession_works_in_contract_asset')
+        reasons=[concession_works.ALREADY_IN_CAPEX] if works.origins & cell.origins else sorted(total.reasons)
+        if reasons:
+            cell.calculation[concession_works.NOT_COUNTED]={'version':policy['version'],'reasons':reasons,'origins':sorted(works.origins)}
+            return cell
+        total.calculation['scope_assumption']={'hypothesis':concession_works.HYPOTHESIS,'version':policy['version'],'source':policy['source'],
+            'concession_works':str(works.value),'origins':sorted(works.origins),
+            'not_performed':['notes_review_of_financial_asset_share_inside_contract_asset_line']}
+        return total
+
     def capex(self,end,ttm):
+        """Capex, capex de imobilizado e capex de intangível, com a obra de concessão em ativo contratual quando a chave está ligada."""
+        return self.capex_cells(end,ttm)[:3]
+
+    def capex_cells(self,end,ttm):
+        """Capex, capex de imobilizado, capex de intangível e capex ampliado (None quando o ampliado está desligado)."""
+        lines,ppe,intang=self.capex_lines(end,ttm)
+        works=self.concession_works(end,ttm)
+        cap=self.add_concession_works(lines,works);intang=self.add_concession_works(intang,works)
+        if not (self.dictionary.get('capex_extended') or {}).get('enabled'):return cap,ppe,intang,None
+        # O ampliado parte do capex sem a obra: o catálogo dele já lê algumas linhas de ativo de contrato, e a obra não pode entrar duas
+        # vezes. Onde o capex contou a obra e o ampliado não a lê, ela entra aqui também (o ampliado nunca fica menor que o capex).
+        extended=self.capex_extended(end,ttm,lines)
+        if cap is not lines and works.origins.isdisjoint(extended.origins):extended=self.add_concession_works(extended,works)
+        return cap,ppe,intang,extended
+
+    def capex_lines(self,end,ttm):
         ppe=self.component('capex_ppe',end,ttm);intang=self.component('capex_intangible',end,ttm)
         total=self.component('capex_combined',end,ttm)
         if not intang.origins and not total.origins:
@@ -214,10 +269,9 @@ class AdvancedIndicators:
         for suffix,ttm in [('quarter',False),('ttm',True)]:
             for name in ['ebit','revenue','cfo','profit_before_tax','income_tax','dda_dva','dda_dfc_candidate','dda_rou_candidate','discontinued_profit']:
                 out[name+'_'+suffix]=self.component(name,end,ttm)
-            cap,ppe,intang=self.capex(end,ttm)
+            cap,ppe,intang,extended=self.capex_cells(end,ttm)
             out['capex_'+suffix]=cap;out['capex_ppe_'+suffix]=ppe;out['capex_intangible_'+suffix]=intang
-            if (self.dictionary.get('capex_extended') or {}).get('enabled'):
-                out['capex_extended_'+suffix]=self.capex_extended(end,ttm,cap)
+            if extended is not None:out['capex_extended_'+suffix]=extended
             out['fcf_'+suffix]=arithmetic([out['cfo_'+suffix],cap],[1,-1],'FCF_after_cash_capex_not_FCFF_or_FCFE')
             dda=out['dda_dva_'+suffix];discontinued=out['discontinued_profit_'+suffix]
             dfc=out['dda_dfc_candidate_'+suffix];rou=out['dda_rou_candidate_'+suffix]
