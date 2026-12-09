@@ -1,0 +1,41 @@
+"""Parte C: compara as classes que passam ao preço da mais líquida (PR 17) nas formações com a medição L5 (08/12/2026)."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import liquidez_classe as lc
+c = pl.col
+OUT = Path('saida/parte_c')
+regra = lc.ler_regra(Path('data/live/capitalizacao'))
+cot = lc.ler_cotacoes('saida/cotahist_vista.parquet')
+ref = lc.ler_cotacoes('C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet')
+res = {'cotahist_lida_agora': cot.height, 'cotahist_parquet_existente': ref.height,
+       'diferenca_de_pregoes': cot.join(ref, on=['data', 'codneg'], how='anti').height + ref.join(cot, on=['data', 'codneg'], how='anti').height}
+v17p = 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/ff3_capitalizacao_v17_20261030/capitalizacao_documental_contemporanea.parquet'
+tab = pl.read_parquet(v17p)
+cls17, mapa17 = lc.medir(tab, cot, regra)
+fix17, casos17 = lc.decisoes(cls17, regra)
+cls17.write_parquet(OUT / 'classes_v17.parquet')
+res['v17'] = {'tabela': v17p, 'contagens': lc.contagens(cls17, fix17, casos17, mapa17)}
+l5 = pl.read_csv('saida/l5_classes_formacoes.csv', infer_schema_length=None)
+l5 = l5.with_columns(passa_l5=(~c('mais_liquida') & c('liquidez_medida') & ~c('sem_negocio_no_mes') & (c('meses_anteriores_com_negocio') < 9)))
+form = l5.select('company_id', 'am', 'classe', 'passa_l5', 'meses_anteriores_com_negocio', 'mais_liquida', 'liquidez_medida').unique(['company_id', 'am', 'classe'])
+res['l5'] = {'classes_formacao_linhas': l5.height, 'classes_passa_l5_linhas': l5.filter(c('passa_l5')).height,
+             'classes_passa_l5_unicas_companhia_mes_classe': form.filter(c('passa_l5')).height, 'companhias': form.filter(c('passa_l5'))['company_id'].n_unique()}
+for nome, cls in (('v17', cls17), ('v15_3', pl.read_parquet(OUT / 'classes_v15_3.parquet'))):
+    k = (cls.filter(c('finalidade') == 'mensal').select('company_id', c('ano_mes').alias('am'), 'classe', 'origem', c('meses_anteriores_com_negocio').alias('meses_pr17'),
+                                                     c('mais_liquida').alias('mais_liquida_pr17')))
+    j = form.join(k, on=['company_id', 'am', 'classe'], how='full', coalesce=True)
+    j = j.with_columns(passa_pr17=c('origem') == 'passa_a_preco_da_mais_liquida').with_columns(c('passa_l5').fill_null(False), c('passa_pr17').fill_null(False))
+    noform = j.filter(c('passa_l5').is_not_null() & c('meses_anteriores_com_negocio').is_not_null())
+    so_l5 = noform.filter(c('passa_l5') & ~c('passa_pr17'))
+    so_pr = noform.filter(~c('passa_l5') & c('passa_pr17'))
+    so_l5.write_csv(OUT / f'l5_so_na_medicao_{nome}.csv'); so_pr.write_csv(OUT / f'l5_so_no_pr17_{nome}.csv')
+    res[f'comparacao_{nome}'] = {'nas_formacoes_passa_pr17': noform.filter(c('passa_pr17')).height, 'ambos': noform.filter(c('passa_l5') & c('passa_pr17')).height,
+        'so_l5': so_l5.height, 'so_l5_por_origem_pr17': dict(so_l5.group_by('origem').len().iter_rows()),
+        'so_pr17': so_pr.height, 'so_pr17_meses_iguais': so_pr.filter(c('meses_pr17') == c('meses_anteriores_com_negocio')).height,
+        'so_pr17_mais_liquida_diferente': so_pr.filter(c('mais_liquida') != c('mais_liquida_pr17')).height,
+        'so_l5_mais_liquida_diferente': so_l5.filter(c('mais_liquida') != c('mais_liquida_pr17')).height,
+        'meses_diferentes_entre_as_medicoes': noform.filter(c('meses_pr17').is_not_null() & (c('meses_pr17') != c('meses_anteriores_com_negocio'))).height}
+(OUT / 'comparacao_l5.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

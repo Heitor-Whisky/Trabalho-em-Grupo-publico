@@ -1,0 +1,42 @@
+"""Parte C: liquidez da classe (PR 17) com a COTAHIST inteira, só leitura."""
+import json, sys, glob
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import liquidez_classe as lc
+
+OUT = Path('saida/parte_c'); OUT.mkdir(parents=True, exist_ok=True)
+cot_path = Path('saida/cotahist_vista.parquet')
+if not cot_path.exists():
+    zips = sorted(glob.glob('C:/motor_execucoes/cotahist_20261208/COTAHIST_A20*.ZIP'))
+    lc.ler_cotahist(zips).write_parquet(cot_path)
+cot = lc.ler_cotacoes(cot_path)
+regra = lc.ler_regra(Path('data/live/capitalizacao'))
+resumo = {'cotacoes': {'linhas': cot.height, 'de': str(cot['data'].min()), 'ate': str(cot['data'].max())}, 'regra': regra['version']}
+tabelas = {'v15_3': 'data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+           'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+for nome, p in tabelas.items():
+    tab = pl.read_parquet(p)
+    try:
+        cob = lc.conferir_cobertura(tab, cot, regra)
+    except SystemExit as e:
+        cob = {'erro': str(e)}
+    classes, mapa = lc.medir(tab, cot, regra)
+    fix, casos = lc.decisoes(classes, regra)
+    classes.write_parquet(OUT / f'classes_{nome}.parquet')
+    classes.write_csv(OUT / f'classes_{nome}.csv')
+    mapa.write_csv(OUT / f'mapa_{nome}.csv'); fix.write_csv(OUT / f'fix_{nome}.csv'); casos.write_csv(OUT / f'casos_{nome}.csv')
+    trava = casos.filter(pl.col('caso').is_in(['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']))
+    det = (trava.join(classes.filter(pl.col('origem').is_in(lc.MUDA) & (pl.col('preco_novo') != pl.col('p_hoje'))), on=lc.KEY, how='left', suffix='_c')
+           .group_by(lc.KEY + ['me_documental', 'caso'], maintain_order=True)
+           .agg(pl.concat_str([pl.col('classe'), pl.lit(' '), pl.col('origem'), pl.lit(' q='), pl.col('q').cast(pl.String), pl.lit(' '),
+                               pl.col('p_hoje').round(4).cast(pl.String), pl.lit('->'), pl.col('preco_novo').round(4).cast(pl.String),
+                               pl.lit(' meses='), pl.col('meses_anteriores_com_negocio').cast(pl.String)]).str.join('; ').alias('classes_que_mudam'),
+                ((pl.col('q') * (pl.col('preco_novo') - pl.col('p_hoje'))).sum()).alias('delta')))
+    det = det.with_columns((pl.col('delta') / pl.col('me_documental')).alias('variacao')).sort('variacao')
+    det.write_csv(OUT / f'trava_{nome}.csv')
+    resumo[nome] = {'tabela': p, 'linhas': tab.height, 'cobertura': cob, 'contagens': lc.contagens(classes, fix, casos, mapa),
+                    'trava': {'linhas': trava.height, 'companhias': trava['company_id'].n_unique(),
+                              'altas': trava.filter(pl.col('caso').str.contains('alta')).height, 'quedas': trava.filter(pl.col('caso').str.contains('queda')).height}}
+    print(nome, json.dumps(resumo[nome], ensure_ascii=False, default=str), flush=True)
+(OUT / 'resumo_parte_c.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1, default=str), encoding='utf8')

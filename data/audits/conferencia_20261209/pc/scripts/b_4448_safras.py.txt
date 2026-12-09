@@ -1,0 +1,20 @@
+"""004448 nos ITR 2025 de cada safra no disco: versões e LAIR (3.07), consolidado e individual."""
+import sys, io, zipfile
+import polars as pl
+out = sys.argv[1]; linhas = []
+for z in sys.argv[2:]:
+    with zipfile.ZipFile(z) as f:
+        def ler(n):
+            return pl.read_csv(io.BytesIO(f.read(n)), separator=';', encoding='latin1', infer_schema=False, quote_char=None)
+        cab = ler('itr_cia_aberta_2025.csv').filter(pl.col('CD_CVM').cast(pl.Int64) == 4448).select('DT_REFER', 'VERSAO', 'ID_DOC', 'DT_RECEB')
+        for esc in ('con', 'ind'):
+            d = ler(f'itr_cia_aberta_DRE_{esc}_2025.csv').filter((pl.col('CD_CVM').cast(pl.Int64) == 4448) & pl.col('CD_CONTA').is_in(['3.01', '3.05', '3.07', '3.11']) & (pl.col('ORDEM_EXERC') == 'ÚLTIMO'))
+            d = d.join(cab, on=['DT_REFER', 'VERSAO'], how='left').select(pl.lit(z.split('/data/')[-1] if '/data/' in z else z).alias('safra'), pl.lit(esc).alias('escopo'),
+                                                                        'DT_REFER', 'VERSAO', 'ID_DOC', 'DT_RECEB', 'CD_CONTA', 'DT_INI_EXERC', 'DT_FIM_EXERC', 'VL_CONTA')
+            linhas.append(d)
+t = pl.concat(linhas).sort('escopo', 'CD_CONTA', 'DT_REFER', 'DT_INI_EXERC', 'safra')
+t.write_csv(out)
+v = t.select('safra', 'DT_REFER', 'VERSAO', 'ID_DOC', 'DT_RECEB').unique().sort('DT_REFER', 'safra')
+pl.Config.set_tbl_rows(60); pl.Config.set_fmt_str_lengths(60); pl.Config.set_tbl_formatting('ASCII_MARKDOWN')
+print(v)
+print(t.filter((pl.col('CD_CONTA') == '3.07') & (pl.col('escopo') == 'con')).select('safra', 'DT_REFER', 'VERSAO', 'DT_INI_EXERC', 'VL_CONTA').unique().sort('DT_REFER', 'DT_INI_EXERC', 'safra'))

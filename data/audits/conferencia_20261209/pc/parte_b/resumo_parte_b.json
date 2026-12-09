@@ -1,0 +1,270 @@
+{
+ "zips": [
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2011.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2012.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2013.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2014.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2015.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2016.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2017.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2018.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round3/raw/itr_cia_aberta_2019.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr/itr_cia_aberta_2020.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr/itr_cia_aberta_2021.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr/itr_cia_aberta_2022.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr/itr_cia_aberta_2023.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr/itr_cia_aberta_2024.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr/itr_cia_aberta_2025.zip",
+  "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr/itr_cia_aberta_2026.zip"
+ ],
+ "comparacoes": 98243,
+ "incoerentes": 2706,
+ "documentos_incoerentes": 1245,
+ "companhias": 495,
+ "por_trimestre_conta_escopo": [
+  {
+   "trimestre": "2T",
+   "CD_CONTA": "3.01",
+   "escopo": "con",
+   "len": 192
+  },
+  {
+   "trimestre": "2T",
+   "CD_CONTA": "3.01",
+   "escopo": "ind",
+   "len": 231
+  },
+  {
+   "trimestre": "2T",
+   "CD_CONTA": "3.05",
+   "escopo": "con",
+   "len": 214
+  },
+  {
+   "trimestre": "2T",
+   "CD_CONTA": "3.05",
+   "escopo": "ind",
+   "len": 280
+  },
+  {
+   "trimestre": "2T",
+   "CD_CONTA": "3.11",
+   "escopo": "con",
+   "len": 168
+  },
+  {
+   "trimestre": "2T",
+   "CD_CONTA": "3.11",
+   "escopo": "ind",
+   "len": 224
+  },
+  {
+   "trimestre": "3T",
+   "CD_CONTA": "3.01",
+   "escopo": "con",
+   "len": 189
+  },
+  {
+   "trimestre": "3T",
+   "CD_CONTA": "3.01",
+   "escopo": "ind",
+   "len": 223
+  },
+  {
+   "trimestre": "3T",
+   "CD_CONTA": "3.05",
+   "escopo": "con",
+   "len": 207
+  },
+  {
+   "trimestre": "3T",
+   "CD_CONTA": "3.05",
+   "escopo": "ind",
+   "len": 319
+  },
+  {
+   "trimestre": "3T",
+   "CD_CONTA": "3.11",
+   "escopo": "con",
+   "len": 159
+  },
+  {
+   "trimestre": "3T",
+   "CD_CONTA": "3.11",
+   "escopo": "ind",
+   "len": 282
+  },
+  {
+   "trimestre": "outro",
+   "CD_CONTA": "3.01",
+   "escopo": "con",
+   "len": 1
+  },
+  {
+   "trimestre": "outro",
+   "CD_CONTA": "3.01",
+   "escopo": "ind",
+   "len": 3
+  },
+  {
+   "trimestre": "outro",
+   "CD_CONTA": "3.05",
+   "escopo": "con",
+   "len": 3
+  },
+  {
+   "trimestre": "outro",
+   "CD_CONTA": "3.05",
+   "escopo": "ind",
+   "len": 4
+  },
+  {
+   "trimestre": "outro",
+   "CD_CONTA": "3.11",
+   "escopo": "con",
+   "len": 3
+  },
+  {
+   "trimestre": "outro",
+   "CD_CONTA": "3.11",
+   "escopo": "ind",
+   "len": 4
+  }
+ ],
+ "por_ano": [
+  {
+   "ano": 2011,
+   "len": 183
+  },
+  {
+   "ano": 2012,
+   "len": 141
+  },
+  {
+   "ano": 2013,
+   "len": 153
+  },
+  {
+   "ano": 2014,
+   "len": 200
+  },
+  {
+   "ano": 2015,
+   "len": 158
+  },
+  {
+   "ano": 2016,
+   "len": 187
+  },
+  {
+   "ano": 2017,
+   "len": 105
+  },
+  {
+   "ano": 2018,
+   "len": 146
+  },
+  {
+   "ano": 2019,
+   "len": 170
+  },
+  {
+   "ano": 2020,
+   "len": 207
+  },
+  {
+   "ano": 2021,
+   "len": 209
+  },
+  {
+   "ano": 2022,
+   "len": 229
+  },
+  {
+   "ano": 2023,
+   "len": 171
+  },
+  {
+   "ano": 2024,
+   "len": 177
+  },
+  {
+   "ano": 2025,
+   "len": 153
+  },
+  {
+   "ano": 2026,
+   "len": 117
+  }
+ ],
+ "comparacoes_por_trimestre": [
+  {
+   "trimestre": "2T",
+   "len": 49273
+  },
+  {
+   "trimestre": "3T",
+   "len": 48753
+  },
+  {
+   "trimestre": "outro",
+   "len": 217
+  }
+ ],
+ "separacao": {
+  "algum_valor_zero": 674,
+  "todos_nao_zero": 2032,
+  "todos_nao_zero_documentos": 1016,
+  "todos_nao_zero_companhias": 457,
+  "todos_nao_zero_ambos_v1": 1485,
+  "todos_nao_zero_por_trimestre_conta": [
+   {
+    "trimestre": "2T",
+    "CD_CONTA": 3.01,
+    "len": 295
+   },
+   {
+    "trimestre": "2T",
+    "CD_CONTA": 3.05,
+    "len": 377
+   },
+   {
+    "trimestre": "2T",
+    "CD_CONTA": 3.11,
+    "len": 272
+   },
+   {
+    "trimestre": "3T",
+    "CD_CONTA": 3.01,
+    "len": 321
+   },
+   {
+    "trimestre": "3T",
+    "CD_CONTA": 3.05,
+    "len": 425
+   },
+   {
+    "trimestre": "3T",
+    "CD_CONTA": 3.11,
+    "len": 328
+   },
+   {
+    "trimestre": "outro",
+    "CD_CONTA": 3.01,
+    "len": 2
+   },
+   {
+    "trimestre": "outro",
+    "CD_CONTA": 3.05,
+    "len": 6
+   },
+   {
+    "trimestre": "outro",
+    "CD_CONTA": 3.11,
+    "len": 6
+   }
+  ],
+  "todos_nao_zero_fator_1000": 5,
+  "todos_nao_zero_sinal_trocado": 1
+ }
+}

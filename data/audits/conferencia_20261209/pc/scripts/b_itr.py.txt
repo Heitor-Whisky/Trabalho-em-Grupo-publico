@@ -1,0 +1,62 @@
+"""Parte B: ITR incoerente (acumulado no ano x acumulado anterior + trimestre isolado). Lê zips da CVM (dados não confiáveis) só como CSV."""
+import sys, io, zipfile, json
+from pathlib import Path
+import polars as pl
+
+OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
+zips = sys.argv[2:]
+CONTAS = ['3.01', '3.03', '3.05', '3.07', '3.09', '3.11']
+
+def ler(z, nome):
+    with zipfile.ZipFile(z) as f:
+        alvo = [n for n in f.namelist() if n.lower() == nome.lower()]
+        if not alvo:
+            return None
+        return pl.read_csv(io.BytesIO(f.read(alvo[0])), separator=';', encoding='latin1', infer_schema=False, quote_char=None, truncate_ragged_lines=False)
+
+frames, cab = [], []
+for z in zips:
+    ano = Path(z).stem.rsplit('_', 1)[-1]
+    c = ler(z, f'itr_cia_aberta_{ano}.csv')
+    if c is not None:
+        cab.append(c.select('CD_CVM', 'DT_REFER', 'VERSAO', 'ID_DOC', 'DT_RECEB').with_columns(pl.lit(z).alias('zip')))
+    for esc in ('con', 'ind'):
+        d = ler(z, f'itr_cia_aberta_DRE_{esc}_{ano}.csv')
+        if d is None:
+            continue
+        frames.append(d.filter(pl.col('CD_CONTA').is_in(CONTAS)).select('CD_CVM', 'DENOM_CIA', 'DT_REFER', 'VERSAO', 'ORDEM_EXERC', 'DT_INI_EXERC', 'DT_FIM_EXERC',
+                      'CD_CONTA', 'DS_CONTA', 'VL_CONTA', 'ESCALA_MOEDA').with_columns(pl.lit(esc).alias('escopo'), pl.lit(Path(z).parent.name + '/' + Path(z).name).alias('zip')))
+    print('lido', z, flush=True)
+dre = pl.concat(frames).with_columns(pl.col('CD_CVM').cast(pl.Int64), pl.col('VERSAO').cast(pl.Int64),
+       (pl.col('VL_CONTA').cast(pl.Float64) * pl.when(pl.col('ESCALA_MOEDA') == 'MIL').then(1000.0).otherwise(1.0)).alias('valor_reais'))
+cab = pl.concat(cab).with_columns(pl.col('CD_CVM').cast(pl.Int64), pl.col('VERSAO').cast(pl.Int64)).unique(['CD_CVM', 'DT_REFER', 'VERSAO'])
+
+# 1) 004448 em 2025: todas as versões
+c4448 = dre.filter((pl.col('CD_CVM') == 4448) & pl.col('DT_REFER').is_in(['2025-03-31', '2025-06-30', '2025-09-30'])).join(
+    cab.select('CD_CVM', 'DT_REFER', 'VERSAO', 'ID_DOC', 'DT_RECEB'), on=['CD_CVM', 'DT_REFER', 'VERSAO'], how='left').sort('escopo', 'CD_CONTA', 'DT_REFER', 'VERSAO', 'ORDEM_EXERC', 'DT_INI_EXERC')
+c4448.write_csv(OUT / 'cvm004448_itr2025_dre.csv')
+
+# 2) contagem geral: primeira versão presente, ORDEM ÚLTIMO, contas 3.01, 3.05, 3.11
+g = dre.filter(pl.col('CD_CONTA').is_in(['3.01', '3.05', '3.11']) & (pl.col('ORDEM_EXERC') == 'ÚLTIMO'))
+primeira = g.group_by('CD_CVM', 'DT_REFER').agg(pl.col('VERSAO').min().alias('v1'))
+g = g.join(primeira, on=['CD_CVM', 'DT_REFER']).filter(pl.col('VERSAO') == pl.col('v1')).drop('v1').unique(['CD_CVM', 'DT_REFER', 'escopo', 'CD_CONTA', 'DT_INI_EXERC', 'DT_FIM_EXERC'])
+g = g.with_columns(pl.col('DT_INI_EXERC').str.to_date(), pl.col('DT_FIM_EXERC').str.to_date(), pl.col('DT_REFER').str.to_date())
+g = g.filter(pl.col('DT_FIM_EXERC') == pl.col('DT_REFER')).with_columns((pl.col('DT_FIM_EXERC') - pl.col('DT_INI_EXERC')).dt.total_days().alias('dias'))
+iso = g.filter(pl.col('dias').is_between(85, 95)).select('CD_CVM', 'DT_REFER', 'escopo', 'CD_CONTA', pl.col('valor_reais').alias('isolado'), pl.col('VERSAO').alias('versao'), 'DENOM_CIA')
+acc = g.filter(pl.col('dias') > 95).select('CD_CVM', 'DT_REFER', 'escopo', 'CD_CONTA', 'DT_INI_EXERC', pl.col('dias').alias('dias_acc'), pl.col('valor_reais').alias('acumulado'))
+anterior = g.select('CD_CVM', 'escopo', 'CD_CONTA', 'DT_INI_EXERC', pl.col('DT_FIM_EXERC').alias('fim_anterior'), pl.col('valor_reais').alias('acumulado_anterior'), pl.col('VERSAO').alias('versao_anterior'))
+t = acc.join(iso, on=['CD_CVM', 'DT_REFER', 'escopo', 'CD_CONTA'])
+t = t.with_columns(pl.col('DT_REFER').dt.offset_by('-3mo').dt.month_end().alias('fim_anterior')).join(anterior, on=['CD_CVM', 'escopo', 'CD_CONTA', 'DT_INI_EXERC', 'fim_anterior'])
+t = t.with_columns((pl.col('acumulado') - pl.col('acumulado_anterior') - pl.col('isolado')).alias('diferenca')).with_columns(
+    (pl.col('diferenca').abs() / pl.col('acumulado').abs()).alias('dif_relativa'))
+t = t.with_columns(pl.when(pl.col('dias_acc').is_between(175, 190)).then(pl.lit('2T')).when(pl.col('dias_acc').is_between(265, 280)).then(pl.lit('3T')).otherwise(pl.lit('outro')).alias('trimestre'), ((pl.col('versao') == 1) & (pl.col('versao_anterior') == 1)).alias('ambos_v1'))
+inc = t.filter((pl.col('diferenca').abs() > 0.005 * pl.col('acumulado').abs()) & (pl.col('diferenca').abs() > 1e6))
+resumo = {'zips': zips, 'comparacoes': t.height, 'incoerentes': inc.height, 'documentos_incoerentes': inc.select('CD_CVM', 'DT_REFER').unique().height,
+          'companhias': inc['CD_CVM'].n_unique(),
+          'por_trimestre_conta_escopo': inc.group_by('trimestre', 'CD_CONTA', 'escopo').len().sort('trimestre', 'CD_CONTA', 'escopo').to_dicts(),
+          'por_ano': inc.group_by(pl.col('DT_REFER').dt.year().alias('ano')).len().sort('ano').to_dicts(),
+          'comparacoes_por_trimestre': t.group_by('trimestre').len().sort('trimestre').to_dicts()}
+inc.sort('dif_relativa', descending=True, nulls_last=True).write_csv(OUT / 'itr_incoerentes_todos.csv')
+inc.sort('dif_relativa', descending=True, nulls_last=True).head(50).write_csv(OUT / 'itr_incoerentes_top50.csv')
+(OUT / 'resumo_parte_b.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(resumo, ensure_ascii=False, indent=1, default=str))
