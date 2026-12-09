@@ -5,21 +5,27 @@ isolado. Em alguns documentos o acumulado vem com o sinal trocado (004448, 2T25 
 trimestre em -1.106.905 mil e o segundo em -861.663 mil) ou em outra escala (mil vezes maior ou menor). A rota do motor que usa o acumulado
 (anual anterior + acumulado corrente - acumulado do ano anterior) herda o erro.
 
-Decisão do pesquisador de 09/12/2026 (cartão "Barrar sinal trocado e fator 1.000"), igual para todas as companhias: o acumulado com sinal
-contrário ou cerca de mil vezes diferente do acumulado anterior mais o trimestre isolado do próprio documento não vale como rota; vale a soma
-dos trimestres. Nas demais diferenças segue a regra de preferir o acumulado. As constantes ficam em data/live/acumulado_contraditado.json:
+Decisões do pesquisador de 09/12/2026, iguais para todas as companhias. Cartão "Barrar sinal trocado e fator 1.000": a regra pega o
+acumulado com sinal contrário ou cerca de mil vezes diferente do acumulado anterior mais o trimestre isolado do próprio documento; nas demais
+diferenças segue a regra de preferir o acumulado. Cartão "ITR seguinte desempata; sem ele, vazio": a contradição não diz qual dos dois números
+está errado (na conferência da rodada4, o acumulado na 004448 e na 020036, o trimestre isolado na 008893). O ITR seguinte prova: o acumulado
+dele menos o trimestre isolado dele é o acumulado da data anterior. Até o ITR seguinte ser entregue, nem a rota do acumulado nem a soma dos
+trimestres valem; depois, vale a rota que ele confirma e a outra fica barrada; se ele não confirma nenhuma, as duas seguem barradas.
+As constantes ficam em data/live/acumulado_contraditado.json:
 
 - ``statements``: as demonstrações conferidas (a DRE: é a única em que o ITR traz o trimestre isolado ao lado do acumulado);
 - ``mirror_tolerance``: sinal trocado quando acumulado + esperado fica dentro dessa fração do esperado;
 - ``factor`` e ``factor_tolerance``: outra escala quando acumulado / esperado fica dentro dessa fração de ``factor`` ou de 1 / ``factor``;
-- ``floor``: a diferença entre o acumulado e o esperado tem de passar desse valor (R$), para não pegar conta pequena.
+- ``floor``: a diferença entre o acumulado e o esperado tem de passar desse valor (R$), para não pegar conta pequena;
+- ``confirm_tolerance``: o ITR seguinte confirma um dos dois números quando o acumulado que ele implica fica dentro dessa fração dele.
 
 O esperado usa o acumulado de cada versão do ITR anterior: a linha só entra quando todas as versões dele dão o mesmo caso (uma versão do ITR
 anterior que reconcilia o acumulado livra a linha). A lista vai para a chave ``accumulated_contradiction_guard`` dos trimestres aceitos
 (marketdata/services/accepted_quarters.py), pelo ``canonical_id`` da linha do acumulado.
 
-Limites: o primeiro trimestre não tem acumulado anterior; a regra não diz qual dos dois números está errado (se o errado for o trimestre isolado,
-a soma dos trimestres também herda o erro: cada caso listado deve ser lido no documento); o DFC do ITR só traz o acumulado e fica fora.
+Limites: o primeiro trimestre não tem acumulado anterior; o DFC do ITR só traz o acumulado e fica fora; o ITR do terceiro trimestre não tem
+ITR seguinte no mesmo exercício (a DFP não traz o quarto trimestre isolado), então a contradição nele nunca é desempatada e as duas rotas
+ficam barradas.
 """
 import hashlib
 import json
@@ -29,11 +35,13 @@ from typing import Optional
 import polars as pl
 
 RULE = Path("data/live/acumulado_contraditado.json")
-KEYS = {"version", "decisao", "statements", "mirror_tolerance", "factor", "factor_tolerance", "floor"}
+KEYS = {"version", "decisao", "statements", "mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance"}
 MIRROR, FACTOR = "sinal_trocado", "outra_escala"
+ACCUMULATED_WRONG, ALONE_WRONG, INCONCLUSIVE = "accumulated_wrong", "quarter_alone_wrong", "inconclusive"
 COLUMNS = {"canonical_id": pl.String, "document_key": pl.String, "company_id": pl.String, "consolidated": pl.Boolean, "statement_type": pl.String,
            "account_code": pl.String, "start_date": pl.String, "end_date": pl.String, "acumulado": pl.Float64, "isolado": pl.Float64,
-           "acumulado_anterior": pl.Float64, "versoes_do_anterior": pl.Int64, "esperado": pl.Float64, "razao": pl.Float64, "caso": pl.String}
+           "acumulado_anterior": pl.Float64, "versoes_do_anterior": pl.Int64, "esperado": pl.Float64, "razao": pl.Float64, "caso": pl.String,
+           "isolado_canonical_id": pl.String, "desempates": pl.String}
 
 
 def validate(rule: dict) -> dict:
@@ -41,10 +49,11 @@ def validate(rule: dict) -> dict:
         raise ValueError(f"{RULE}: as chaves são {sorted(KEYS)}, com version")
     if not isinstance(rule["statements"], list) or not rule["statements"] or any(not isinstance(s, str) for s in rule["statements"]):
         raise ValueError(f"{RULE}: statements é a lista das demonstrações conferidas")
-    numbers = [rule[k] for k in ("mirror_tolerance", "factor", "factor_tolerance", "floor")]
+    numbers = [rule[k] for k in ("mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance")]
     if any(isinstance(n, bool) or not isinstance(n, (int, float)) for n in numbers):
         raise ValueError(f"{RULE}: mirror_tolerance, factor, factor_tolerance e floor são números")
-    if not 0 < rule["mirror_tolerance"] < 0.5 or not 0 < rule["factor_tolerance"] < 0.5 or rule["factor"] <= 1 or rule["floor"] < 0:
+    if (not 0 < rule["mirror_tolerance"] < 0.5 or not 0 < rule["factor_tolerance"] < 0.5 or not 0 < rule["confirm_tolerance"] < 0.5
+            or rule["factor"] <= 1 or rule["floor"] < 0):
         raise ValueError(f"{RULE}: tolerâncias entre 0 e 0,5, factor acima de 1 e floor não negativo")
     return rule
 
@@ -86,8 +95,13 @@ def contradicted(accounts: pl.DataFrame, documents: pl.DataFrame, rule: dict) ->
     """One row per year-to-date row of an ITR (any version) that its own quarter alone and the prior ITR's year to date contradict.
 
     ``accounts``: canonical_id, document_key, company_id, statement_type, consolidated, account_code, start_date, end_date, exercise_order,
-    analytic_value; ``documents``: document_key, document_type, reference_date."""
-    docs = (documents.filter(pl.col("document_type") == "ITR").select("document_key", pl.col("reference_date").cast(pl.String).str.slice(0, 10).alias("ref"))
+    analytic_value; ``documents``: document_key, document_type, reference_date, filing_date.
+
+    ``desempates``: JSON list of [filing date, verdict, document_key], one per version of the next ITR that has a filing date and both its year
+    to date and its quarter alone, by date: ``accumulated_wrong`` when its year to date minus its quarter alone confirms the expected value,
+    ``quarter_alone_wrong`` when it confirms the year to date, ``inconclusive`` otherwise."""
+    docs = (documents.filter(pl.col("document_type") == "ITR").select("document_key", pl.col("reference_date").cast(pl.String).str.slice(0, 10).alias("ref"),
+                                                                    pl.col("filing_date").cast(pl.String).str.slice(0, 10).alias("entrega"))
             .unique("document_key"))
     rows = (accounts.filter(pl.col("statement_type").is_in(rule["statements"]) & (pl.col("exercise_order") == "ÚLTIMO") & pl.col("analytic_value").is_not_null())
             .select("canonical_id", "document_key", "company_id", "consolidated", "statement_type", "account_code",
@@ -100,25 +114,37 @@ def contradicted(accounts: pl.DataFrame, documents: pl.DataFrame, rule: dict) ->
                              end.dt.offset_by("-3mo").dt.month_end().cast(pl.String).alias("fim_anterior"))
     same = ["document_key", "consolidated", "statement_type", "account_code"]
     alone = (rows.filter(pl.col("start_date") == pl.col("inicio_trimestre")).unique(same, keep="first", maintain_order=True)
-             .select(*same, pl.col("valor").alias("isolado")))
+             .select(*same, pl.col("valor").alias("isolado"), pl.col("canonical_id").alias("isolado_canonical_id")))
     year = rows.filter(pl.col("start_date") < pl.col("inicio_trimestre")).rename({"valor": "acumulado"})
     link = ["company_id", "consolidated", "statement_type", "account_code", "start_date"]
     prior = (rows.select(*link, pl.col("end_date").alias("fim_anterior"), pl.col("document_key").alias("documento_anterior"), "valor")
              .unique([*link, "fim_anterior", "documento_anterior"], keep="first", maintain_order=True)
              .group_by([*link, "fim_anterior"], maintain_order=True).agg(pl.col("valor").alias("anteriores")))
+    # the next ITR, every version with a filing date: its year to date (same start) minus its quarter alone is the year to date of this date
+    after = (year.join(alone, on=same).filter(pl.col("entrega").is_not_null())
+             .select(*link, pl.col("fim_anterior").alias("end_date"), "entrega", pl.col("document_key").alias("documento_seguinte"),
+                     (pl.col("acumulado") - pl.col("isolado")).alias("implicado"))
+             .sort("entrega", "documento_seguinte").group_by([*link, "end_date"], maintain_order=True)
+             .agg(pl.struct("entrega", "documento_seguinte", "implicado").alias("seguintes")))
     out = []
-    for r in year.join(alone, on=same).join(prior, on=[*link, "fim_anterior"]).iter_rows(named=True):
+    for r in year.join(alone, on=same).join(prior, on=[*link, "fim_anterior"]).join(after, on=[*link, "end_date"], how="left").iter_rows(named=True):
         cases = {case(r["acumulado"], before + r["isolado"], rule) for before in r["anteriores"]}
         if len(cases) != 1 or None in cases:
             continue  # a version of the prior ITR reconciles the year to date, or the versions disagree on what is wrong
         before = r["anteriores"][0]
-        out.append({**{k: r[k] for k in COLUMNS if k in r}, "acumulado_anterior": before, "versoes_do_anterior": len(r["anteriores"]),
+        near = lambda a, b: abs(a - b) <= rule["confirm_tolerance"] * abs(b)
+        verdicts = [[n["entrega"], ACCUMULATED_WRONG if near(n["implicado"], before + r["isolado"]) else ALONE_WRONG if near(n["implicado"], r["acumulado"])
+                     else INCONCLUSIVE, n["documento_seguinte"]] for n in r["seguintes"] or []]
+        out.append({**{k: r[k] for k in COLUMNS if k in r}, "desempates": json.dumps(verdicts),
+                    "acumulado_anterior": before, "versoes_do_anterior": len(r["anteriores"]),
                     "esperado": before + r["isolado"], "razao": r["acumulado"] / (before + r["isolado"]), "caso": cases.pop()})
     return pl.DataFrame(out, schema=COLUMNS).sort("document_key", "consolidated", "statement_type", "account_code", "canonical_id")
 
 
 def guard(found: pl.DataFrame, rule: dict) -> dict:
-    """The accepted-quarter key: canonical_id of the contradicted year-to-date row -> its case and document. The version follows the rule and the list."""
-    listed = {r["canonical_id"]: {"case": r["caso"], "document_key": r["document_key"]} for r in found.iter_rows(named=True)}
+    """The accepted-quarter key: canonical_id of the contradicted year-to-date row -> its case, its document, the canonical_id of the quarter alone
+    that contradicts it and the verdicts of the next ITR by filing date. The version follows the rule and the list."""
+    listed = {r["canonical_id"]: {"case": r["caso"], "document_key": r["document_key"], "quarter_alone": r["isolado_canonical_id"],
+                                  "verdicts": json.loads(r["desempates"])} for r in found.iter_rows(named=True)}
     digest = hashlib.sha256(json.dumps(listed, sort_keys=True).encode()).hexdigest()[:12]
     return {"version": f"{rule['version']}-{digest}", "rule_version": rule["version"], "contradicted": listed}

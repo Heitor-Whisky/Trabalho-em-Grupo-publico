@@ -51,6 +51,7 @@ DVA and the DFC D&A and by the last resort inside ebitda_* (marketdata/live/ebit
 the dictionary, key disclosed_ebitda_judge of the configuration). It changes no value.
 """
 import hashlib
+from collections import Counter
 import json
 import os
 import shutil
@@ -453,7 +454,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
     superseded_rule = superseded.settings(run.root)
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
-                                + (["document_key", "filing_date"] if superseded_rule is not None else ["document_key"] if accumulated_rule is not None else []))
+                                + (["document_key", "filing_date"] if superseded_rule is not None or accumulated_rule is not None else []))
     found = breaks.presentation_breaks(accounts, documents)
     found.write_csv(inputs / "quebras_receita.csv")
     superseded_guard = None
@@ -485,7 +486,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                "excecoes": len(exceptions), "versoes_substituidas": replaced_receipt,
                "acumulados_contraditados": None if accumulated_guard is None else {
                    "linhas": contradicted.height, "documentos": contradicted["document_key"].n_unique(), "companhias": contradicted["company_id"].n_unique(),
-                   "por_caso": dict(sorted(contradicted.group_by("caso").len().iter_rows()))},
+                   "por_caso": dict(sorted(contradicted.group_by("caso").len().iter_rows())),
+                   # the verdict of the last version of the next ITR; each cell follows the one filed on or before its own cutoff
+                   "por_desempate": dict(sorted(Counter((json.loads(d) or [[None, "sem_itr_seguinte"]])[-1][1] for d in contradicted["desempates"]).items()))},
                "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):

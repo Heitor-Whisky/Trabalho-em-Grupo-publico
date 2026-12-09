@@ -6,7 +6,8 @@ import pytest
 
 from marketdata.live import accumulated as acc
 
-RULE = {"version": "r", "decisao": "teste", "statements": ["DRE"], "mirror_tolerance": 0.05, "factor": 1000, "factor_tolerance": 0.05, "floor": 1_000_000.0}
+RULE = {"version": "r", "decisao": "teste", "statements": ["DRE"], "mirror_tolerance": 0.05, "factor": 1000, "factor_tolerance": 0.05, "floor": 1_000_000.0,
+        "confirm_tolerance": 0.05}
 
 
 def _key(ref, version, number, doc_type="ITR"):
@@ -34,8 +35,8 @@ FIRST = [_row(Q1, "2025-01-01", -1_106_905_000.0)]
 SECOND = [_row(Q2, "2025-04-01", -861_663_000.0), _row(Q2, "2025-01-01", 1_937_029_000.0)]
 
 
-def _found(rows, rule=RULE, extra=()):
-    docs = pl.DataFrame([_doc(k) for k in sorted({r["document_key"] for r in rows} | set(extra))])
+def _found(rows, rule=RULE, extra=(), filed=None):
+    docs = pl.DataFrame([_doc(k) | ({"filing_date": filed[k]} if k in (filed or {}) else {}) for k in sorted({r["document_key"] for r in rows} | set(extra))])
     return acc.contradicted(pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}), docs, rule)
 
 
@@ -46,7 +47,7 @@ def test_a_year_to_date_with_the_sign_flipped_is_listed_with_its_row_and_documen
     assert r["canonical_id"] == SECOND[1]["canonical_id"] and r["document_key"] == Q2 and r["caso"] == acc.MIRROR
     assert r["esperado"] == -1_968_568_000.0 and r["acumulado_anterior"] == -1_106_905_000.0 and round(r["razao"], 3) == -0.984
     guard = acc.guard(found, RULE)
-    assert guard["contradicted"] == {SECOND[1]["canonical_id"]: {"case": acc.MIRROR, "document_key": Q2}}
+    assert guard["contradicted"] == {SECOND[1]["canonical_id"]: {"case": acc.MIRROR, "document_key": Q2, "quarter_alone": SECOND[0]["canonical_id"], "verdicts": []}}
     assert guard["version"].startswith("r-") and guard["rule_version"] == "r" and acc.guard(_found(FIRST), RULE)["version"] != guard["version"]
 
 
@@ -102,9 +103,35 @@ def test_the_rule_file_is_registered_and_a_malformed_one_is_refused(tmp_path):
     rule = acc.settings(Path(__file__).resolve().parents[1])
     assert rule["statements"] == ["DRE"] and rule["factor"] == 1000 and rule["mirror_tolerance"] == 0.05 and rule["floor"] == 1_000_000.0
     assert update.ACCUMULATED == acc.RULE and update.ACCUMULATED in update.CONTRACT_RULES and acc.settings(tmp_path) is None
-    for bad in ({"version": ""}, {"statements": []}, {"factor": 1}, {"mirror_tolerance": 0.6}, {"floor": "1"}, {"factor_tolerance": True}, {"extra": 1}):
+    for bad in ({"version": ""}, {"statements": []}, {"factor": 1}, {"mirror_tolerance": 0.6}, {"floor": "1"}, {"factor_tolerance": True}, {"extra": 1},
+                {"confirm_tolerance": 0.5}):
         with pytest.raises(ValueError):
             acc.validate(RULE | bad)
+    with pytest.raises(ValueError):  # the rule file before the tie-break
+        acc.validate({k: v for k, v in RULE.items() if k != "confirm_tolerance"})
+
+
+def test_the_next_itr_says_which_of_the_two_rows_is_wrong_by_filing_date():
+    # researcher's second decision of 09/12/2026: the year to date of the next ITR minus its quarter alone is the year to date of this date
+    third = lambda key, alone, nine: [_row(key, "2025-07-01", alone), _row(key, "2025-01-01", nine)]
+    verdicts = lambda rows, **k: json.loads(_found(FIRST + SECOND + rows, **k).row(0, named=True)["desempates"])
+    # 004448: the ITR of the third quarter implies -1,952,629 thousand for the six months, 0.8% from first quarter plus quarter alone
+    assert verdicts(third(Q3, -500_000_000.0, -2_452_629_000.0)) == [["2025-09-30", acc.ACCUMULATED_WRONG, Q3]]
+    # 008893's pattern: the next ITR repeats the year to date, so the quarter alone is the wrong row
+    assert verdicts(third(Q3, -500_000_000.0, 1_437_029_000.0)) == [["2025-09-30", acc.ALONE_WRONG, Q3]]
+    assert verdicts(third(Q3, -500_000_000.0, -900_000_000.0)) == [["2025-09-30", acc.INCONCLUSIVE, Q3]]
+    assert verdicts([]) == [] and verdicts([_row(Q3, "2025-01-01", -2_452_629_000.0)]) == []  # no next ITR, or one without its quarter alone
+    # every version of the next ITR, by filing date; one without a date is not a proof
+    v2 = _key("2025-09-30", 2, 4)
+    both = third(Q3, -500_000_000.0, -900_000_000.0) + third(v2, -500_000_000.0, -2_452_629_000.0)
+    assert verdicts(both, filed={Q3: "2025-11-14", v2: "2026-01-20"}) == [["2025-11-14", acc.INCONCLUSIVE, Q3], ["2026-01-20", acc.ACCUMULATED_WRONG, v2]]
+    assert verdicts(both, filed={Q3: "2025-11-14", v2: None}) == [["2025-11-14", acc.INCONCLUSIVE, Q3]]
+    found = _found(FIRST + SECOND + both, filed={Q3: "2025-11-14", v2: "2026-01-20"})
+    assert found.height == 1 and acc.guard(found, RULE)["contradicted"][SECOND[1]["canonical_id"]]["verdicts"][-1] == ["2026-01-20", acc.ACCUMULATED_WRONG, v2]
+    # the ITR of the third quarter has no next ITR in the year: its contradiction is never decided
+    late = [_row(Q2, "2025-01-01", -145_470_000.0, code="3.05"), _row(Q3, "2025-07-01", -35_467_000.0, code="3.05"), _row(Q3, "2025-01-01", -180_937.0, code="3.05"),
+            _row(_key("2025-12-31", 1, 5, "DFP"), "2025-01-01", -200_000_000.0, code="3.05")]
+    assert json.loads(_found(late).row(0, named=True)["desempates"]) == []
 
 
 def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
@@ -134,7 +161,8 @@ def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
             pl.DataFrame(rows + owners if stage == "basic" else rows, schema_overrides={"equity_column": pl.String}).write_parquet(
                 run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
     receipt = update._revenue_breaks(run, {}, [], inputs)
-    assert receipt["acumulados_contraditados"] == {"linhas": 2, "documentos": 1, "companhias": 1, "por_caso": {acc.MIRROR: 2}}
+    assert receipt["acumulados_contraditados"] == {"linhas": 2, "documentos": 1, "companhias": 1, "por_caso": {acc.MIRROR: 2},
+                                                   "por_desempate": {"sem_itr_seguinte": 2}}
     assert pl.read_csv(inputs / "acumulados_contraditados.csv").height == 2
     for name in update.CONTRACTS:
         for target in (inputs / name, inputs / update._restated_name(name)):
