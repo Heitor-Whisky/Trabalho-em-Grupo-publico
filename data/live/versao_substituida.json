@@ -1,0 +1,6 @@
+{
+ "version": "versao_substituida_20261209",
+ "decisao": "Achado da conferência da rota única da DRE (08/12/2026, 014346 em 2024-09) e decisão do pesquisador de 08/12/2026 de que o documento reapresentado vale pela versão 1 só até a reapresentação: a soma dos trimestres aceitos não entra quando um documento dela foi substituído, até o corte da linha, por versão que muda algum número das demonstrações de fluxo. A linha fica sem valor por essa rota, com causa. Forma da regra (só quando muda, ou sempre) a confirmar com o pesquisador por cartão.",
+ "statements": ["DRE", "DFC_MI", "DFC_MD", "DVA"],
+ "only_when_changed": true
+}

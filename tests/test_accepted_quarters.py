@@ -303,3 +303,40 @@ def test_without_the_rule_a_conflict_or_an_invalid_accumulated_route_keeps_the_e
     out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
     rows,c=_conflict_fixture(comparison='no_valid_route')
     out,_=apply_contract(pl.DataFrame(rows),c);assert last(out)['value']==60
+
+
+SUPERSEDED = 'accepted_quarter_document_superseded_before_final_cutoff'
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+def test_a_quarter_read_from_a_document_superseded_by_the_cutoff_blocks_the_sum_in_both_modes(mode):
+    # 014346 in 2024-09 (09/12/2026): the sum took the fourth quarter of a first version replaced eight days later, seven months before the cutoff
+    rows, c = fixture()
+    c['accepted_quarters']['mode'] = mode
+    c['accepted_quarters']['superseded_version_guard'] = {'version': 'g', 'superseded': {'2022-12-31': '2023-03-09'}}
+    out, changes = apply_contract(pl.DataFrame(rows), c)
+    r = last(out)
+    assert r['value'] is None and SUPERSEDED in r['reasons'] and last(out, 'margin')['value'] is None
+    candidate = json.loads(r['calculation_json'])['accepted_quarters_candidate']
+    assert candidate['decision'] == 'candidate_restricted' and SUPERSEDED in candidate['blockers']
+    assert candidate['superseded_documents'] == {'2022-12-31': '2023-03-09'} and candidate['superseded_version_guard'] == 'g'
+    # a version filed after the cutoff of the line (2023-11-01) was not known at it, and a document outside the sum does not count
+    c['accepted_quarters']['superseded_version_guard']['superseded'] = {'2022-12-31': '2023-11-02', '2022-09-30': '2023-01-01'}
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] == 60
+    c['accepted_quarters']['superseded_version_guard']['superseded'] = {'2023-06-30': '2023-11-01'}  # filed on the cutoff day: known at it
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] is None
+
+
+def test_the_superseded_guard_does_not_touch_a_line_with_a_valid_route_and_a_malformed_one_is_refused():
+    rows, c = fixture()
+    rows[-3].update(value=65, value_decimal='65', reasons=[])
+    c['accepted_quarters']['superseded_version_guard'] = {'version': 'g', 'superseded': {'2022-12-31': '2023-03-09'}}
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] == 65 and SUPERSEDED not in (last(out)['reasons'] or [])
+    for bad in ({'superseded': {}}, {'version': 'g'}, {'version': 'g', 'superseded': {'d': '2023'}}, {'version': 'g', 'superseded': ['d']}):
+        rows, c = fixture()
+        c['accepted_quarters']['superseded_version_guard'] = bad
+        with pytest.raises(ValueError):
+            apply_contract(pl.DataFrame(rows), c)
