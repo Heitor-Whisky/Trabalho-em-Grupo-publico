@@ -1,0 +1,117 @@
+"""Version superseded by the cutoff (marketdata/live/superseded.py, 09/12/2026): the list the preparation writes for the accepted quarters."""
+import json
+
+import polars as pl
+import pytest
+
+from marketdata.live import superseded as sup
+
+RULE = {"version": "r", "decisao": "teste", "statements": ["DRE", "DFC_MI"], "only_when_changed": True}
+
+
+def _key(doc_type, ref, version, number):
+    return f"C|{doc_type}|{ref}|{version}|{number}"
+
+
+def _doc(doc_type, ref, version, number, filed):
+    return {"document_key": _key(doc_type, ref, version, number), "document_id": str(number), "company_id": "C", "document_type": doc_type,
+            "reference_date": ref, "filing_version": version, "filing_date": filed}
+
+
+def _acc(key, value, statement="DRE", code="3.11", order="ÚLTIMO", start="2023-01-01"):
+    doc_type, ref, number = key.split("|")[1], key.split("|")[2], key.split("|")[4]
+    return {"company_id": "C", "document_id": number, "document_key": key, "document_type": doc_type, "reference_date": ref, "statement_type": statement,
+            "consolidated": True, "currency": "REAL", "scale": "MIL", "account_code": code, "start_date": start, "end_date": ref,
+            "exercise_order": order, "equity_column": None, "quality_status": "available", "analytic_value": value}
+
+
+D1, D2, D3 = _key("DFP", "2023-12-31", 1, 135157), _key("DFP", "2023-12-31", 2, 135900), _key("DFP", "2023-12-31", 3, 140000)
+I1, I2 = _key("ITR", "2023-09-30", 1, 130000), _key("ITR", "2023-09-30", 2, 131000)
+DOCS = pl.DataFrame([_doc("DFP", "2023-12-31", 1, 135157, "2024-03-26"), _doc("DFP", "2023-12-31", 2, 135900, "2024-04-03"),
+                     _doc("DFP", "2023-12-31", 3, 140000, "2024-08-01"), _doc("ITR", "2023-09-30", 1, 130000, "2023-11-10"),
+                     _doc("ITR", "2023-09-30", 2, 131000, "2023-12-01"), _doc("ITR", "2024-03-31", 1, 137000, "2024-05-10")])
+
+
+def _accounts(rows):
+    return pl.DataFrame(rows, schema_overrides={"equity_column": pl.String})
+
+
+def _found(rows, rule=RULE, docs=DOCS):
+    return {r["document_key"]: r for r in sup.superseded(docs, _accounts(rows), rule).iter_rows(named=True)}
+
+
+def test_the_first_later_version_that_changes_a_flow_number_supersedes_and_an_equal_one_does_not():
+    rows = [_acc(D1, -175.3), _acc(D2, -175.3), _acc(D3, 217.4),  # the second version repeats the tax, the third changes it
+            _acc(I1, 10.0), _acc(I2, 10.0)]  # the ITR was refiled with the same numbers
+    found = _found(rows)
+    assert set(found) == {D1, D2, I1}  # the last version of each document and the single-version ITR are not listed
+    assert (found[D1]["next_document_key"], found[D1]["next_filing_date"], found[D1]["later_versions"], found[D1]["later_versions_equal"]) == (D3, "2024-08-01", 2, 1)
+    assert found[D2]["next_filing_date"] == "2024-08-01" and found[I1]["next_filing_date"] is None and found[I1]["later_versions_equal"] == 1
+    guard = sup.guard(sup.superseded(DOCS, _accounts(rows), RULE), RULE)
+    assert guard["superseded"] == {D1: "2024-08-01", D2: "2024-08-01"} and guard["version"].startswith("r-") and guard["rule_version"] == "r"
+    # the version follows the list
+    assert sup.guard(sup.superseded(DOCS, _accounts(rows[:2] + [_acc(D3, -175.3)] + rows[3:]), RULE), RULE)["version"] != guard["version"]
+
+
+def test_only_the_compared_statements_of_the_current_exercise_count():
+    same = [_acc(D1, 5.0), _acc(D2, 5.0), _acc(D3, 5.0)]
+    assert _found(same + [_acc(D1, 1.0, statement="BPA", code="1"), _acc(D2, 2.0, statement="BPA", code="1")])[D1]["next_filing_date"] is None
+    assert _found(same + [_acc(D1, 1.0, order="PENÚLTIMO"), _acc(D2, 2.0, order="PENÚLTIMO")])[D1]["next_filing_date"] is None
+    assert _found(same + [_acc(D1, 1.0, statement="DFC_MI", code="6.01"), _acc(D2, 2.0, statement="DFC_MI", code="6.01")])[D1]["next_filing_date"] == "2024-04-03"
+    assert _found(same + [_acc(D2, 2.0, code="3.99")])[D1]["next_filing_date"] == "2024-04-03"  # a line only the later version has
+
+
+def test_a_later_version_without_accounts_counts_and_one_without_a_filing_date_is_not_dated():
+    found = _found([_acc(D1, 5.0), _acc(D3, 5.0)])  # the second version was not read: no proof that its numbers are the same
+    assert found[D1]["next_document_key"] == D2 and found[D1]["next_filing_date"] == "2024-04-03" and found[D1]["later_versions_equal"] == 1
+    undated = DOCS.with_columns(pl.when(pl.col("document_key") == D2).then(None).otherwise(pl.col("filing_date")).alias("filing_date"))
+    found = _found([_acc(D1, 5.0), _acc(D2, 6.0), _acc(D3, 7.0)], docs=undated)
+    assert found[D1]["next_filing_date"] == "2024-08-01" and found[D1]["later_versions_without_date"] == 1
+
+
+def test_without_only_when_changed_any_later_version_supersedes():
+    rule = RULE | {"only_when_changed": False}
+    found = _found([_acc(D1, 5.0), _acc(D2, 5.0), _acc(I1, 1.0), _acc(I2, 1.0)], rule)
+    assert found[D1]["next_filing_date"] == "2024-04-03" and found[I1]["next_filing_date"] == "2023-12-01"
+    assert sup.guard(sup.superseded(DOCS, _accounts([_acc(D1, 5.0)]), rule), rule)["superseded"] == {D1: "2024-04-03", D2: "2024-08-01", I1: "2023-12-01"}
+
+
+def test_the_registered_rule_is_valid_and_a_malformed_one_is_refused(tmp_path):
+    from pathlib import Path
+
+    from marketdata.live import update
+    root = Path(__file__).resolve().parents[1]
+    rule = sup.settings(root)
+    assert rule["only_when_changed"] is True and set(rule["statements"]) == {"DRE", "DFC_MI", "DFC_MD", "DVA"}
+    assert update.SUPERSEDED == sup.RULE and update.SUPERSEDED in update.CONTRACT_RULES and sup.settings(tmp_path) is None
+    for bad in ({"version": ""}, {"only_when_changed": "sim"}, {"statements": []}, {"extra": 1}):
+        with pytest.raises(ValueError):
+            sup.validate(RULE | bad)
+
+
+def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
+    from marketdata.live import update
+
+    run = update.Run("x", tmp_path)
+    run.base.mkdir(parents=True)
+    (tmp_path / update.DOCUMENTS).parent.mkdir(parents=True)
+    rows = [_acc(D1, -175.3), _acc(D2, 217.4), _acc(I1, 10.0), _acc(I2, 10.0)]
+    _accounts(rows).write_parquet(run.base / "current_candidate_accounts_v17.parquet")
+    DOCS.write_parquet(tmp_path / update.DOCUMENTS)
+    flows = [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]
+    for name in update.CONTRACTS:
+        (run.base / name).write_text(json.dumps({"accepted_quarters": {"version": "a", "flows": flows}}), encoding="utf8")
+    inputs = tmp_path / "insumos"
+    inputs.mkdir()
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert receipt["versoes_substituidas"] is None and not (inputs / "versoes_substituidas.csv").exists()  # without the rule file nothing is written
+    (tmp_path / update.SUPERSEDED).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / update.SUPERSEDED).write_text(json.dumps(RULE), encoding="utf8")
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert receipt["versoes_substituidas"] == {"documentos_com_versao_posterior": 3, "na_trava": 2, "so_com_versoes_posteriores_iguais": 1,
+                                               "versao_posterior_sem_data_de_entrega": 0}
+    assert pl.read_csv(inputs / "versoes_substituidas.csv").height == 3
+    for name in update.CONTRACTS:
+        for target in (inputs / name, inputs / update._restated_name(name)):
+            guard = json.loads(target.read_text("utf8"))["accepted_quarters"]["superseded_version_guard"]
+            assert guard["superseded"] == {D1: "2024-04-03", D2: "2024-08-01"} and guard["version"] == receipt["contratos"][name]["versao_substituida"]

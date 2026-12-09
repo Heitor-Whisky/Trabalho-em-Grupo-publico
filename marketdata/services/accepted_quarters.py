@@ -22,6 +22,9 @@ BASIS_HARD_STATUSES = {'conflicting_overlapping_periods', 'incompatible_dimensio
 PRESENTATION_BREAK = 'accepted_quarters_presentation_break'
 BREAK_ROUTE = 'accumulated_route_across_presentation_break'
 _BREAKS = {}
+# a quarter read from a document that a later version superseded on or before the cell's cutoff (marketdata/live/superseded.py, 09/12/2026):
+# a hard blocker, also in the complete mode. The known number at the cutoff is the later version's, which this sum does not have.
+SUPERSEDED = 'accepted_quarter_document_superseded_before_final_cutoff'
 
 
 def quarter_ends(end, fiscal_calendar=None):
@@ -156,9 +159,13 @@ def validate_accepted_settings(settings):
     rules = settings['flows']
     if any(r.get('kind') != 'additive_flow' or r['quarter'] == r['ttm'] for r in rules):
         raise ValueError('Accepted-quarter recipes require explicitly declared additive flows')
-    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard', 'route_conflict_accumulated'):
+    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard', 'route_conflict_accumulated', 'superseded_version_guard'):
         if name in settings and (not isinstance(settings[name], dict) or not settings[name].get('version')):
             raise ValueError(name + ' requires a version')
+    superseded = settings.get('superseded_version_guard')
+    if superseded and (not isinstance(superseded.get('superseded'), dict)
+                       or any(not isinstance(k, str) or not isinstance(v, str) or len(v) != 10 for k, v in superseded['superseded'].items())):
+        raise ValueError('superseded_version_guard requires superseded (document key to the filing date of the version that supersedes it)')
     guard = settings.get('dfc_method_guard')
     if guard and (not isinstance(guard.get('exclude'), list) or not isinstance(guard.get('origin_methods'), dict)
                   or set(guard['origin_methods'].values()) - {'DFC_MI', 'DFC_MD'}):
@@ -250,6 +257,12 @@ def accept_key(company, end, group, part, settings):
             blockers.append('accepted_quarter_not_available_at_final_cutoff')
         if any(not p.get('canonical_components') or not p.get('component_documents') for p in parts):
             blockers.append('accepted_quarter_source_metadata_missing')
+        superseded_documents = {}
+        if settings.get('superseded_version_guard') and cutoff:
+            later = settings['superseded_version_guard']['superseded']
+            superseded_documents = {d: later[d] for p in parts for d in p.get('component_documents') or [] if d in later and later[d] <= str(cutoff)[:10]}
+            if superseded_documents:
+                blockers.append(SUPERSEDED)
         original_calc = json.loads(target.get('calculation_json') or '{}')
         hard_reasons = set(target.get('reasons') or []) - SOFT_REASONS
         if rule['quarter'] == 'dda_income_quarter':
@@ -283,6 +296,9 @@ def accept_key(company, end, group, part, settings):
                               'lineage_sha256': p['__lineage_sha256'] if '__lineage_sha256' in p else
                               hashlib.sha256((p.get('calculation_json') or '{}').encode()).hexdigest()}
                           for p in parts]}
+        if superseded_documents:
+            candidate['superseded_documents'] = dict(sorted(superseded_documents.items()))
+            candidate['superseded_version_guard'] = settings['superseded_version_guard']['version']
         if proven is not None and (not cutoff or str(proven['known_at'])[:10] > cutoff):
             blockers.append(OVERRIDE_LATE)  # point in time: a value proven by documents filed after the cell's cutoff is not known at it
         accumulated, accumulated_cause = (_accumulated_route(original_calc, end) if PRESENTATION_BREAK in blockers and target['value'] is None
@@ -355,6 +371,8 @@ def accept_key(company, end, group, part, settings):
                 'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
         elif blockers:
             candidate['decision'] = 'candidate_restricted'
+            if SUPERSEDED in blockers and target['value'] is None:
+                target['reasons'] = sorted(set(target.get('reasons') or []) | {SUPERSEDED})
             if PRESENTATION_BREAK in blockers and target['value'] is None:
                 target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK} | ({accumulated_cause} if accumulated_cause else set())
                                            | ({OVERRIDE_EMPTY} if OVERRIDE_EMPTY in blockers else set()) | ({OVERRIDE_LATE} if OVERRIDE_LATE in blockers else set()))
