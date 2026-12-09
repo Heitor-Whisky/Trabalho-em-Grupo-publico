@@ -13,7 +13,7 @@
     python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <linha-base nova> --anterior <tabela vigente> --regras <pasta> --saida <pasta> [--ultimo-mes-congelado AAAA-MM]
         (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c)
     python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capitalizacao <linha-base nova> --regras <pasta> --saida <pasta> --mes-cobertura AAAA-MM
-        (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) [--comparar <tabela vigente>]
+        (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) (--cotahist <parquet> | --sem-liquidez-classe) [--comparar <tabela vigente>]
     python -m marketdata atualizar fre-capital <rotulo> --saida <pasta nova>
     python -m marketdata atualizar ebitda-divulgado <rotulo> --coleta <csv> --documentos <csv> --pdfs <pasta> --revisado-em AAAA-MM-DD --saida <pasta nova>
         [--exercicio-nao-civil <csv>]
@@ -865,7 +865,8 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
 CAPITALIZATION_FLAGS = {"base_capitalizacao": "--base-capitalizacao", "regras": "--regras", "esperado": "--esperado", "saida": "--saida", "revisao": "--revisao",
                         "fre": "--fre", "eventos": "--eventos", "extremos": "--extremos", "log_auditoria": "--log-auditoria", "log_anterior": "--log-anterior",
                         "mes_cobertura": "--mes-cobertura", "ultimo_mes_congelado": "--ultimo-mes-congelado", "fre_capital": "--fre-capital",
-                        "patrimonio": "--patrimonio", "sem_teste_c": "--sem-teste-c", "base_inteira": "--base-inteira", "comparar": "--comparar"}
+                        "patrimonio": "--patrimonio", "sem_teste_c": "--sem-teste-c", "base_inteira": "--base-inteira", "comparar": "--comparar",
+                        "cotahist": "--cotahist", "sem_liquidez_classe": "--sem-liquidez-classe"}
 # sem padrão o mês da cobertura: o último mês da própria tabela sempre tem linha; --esperado só na reprodução (sem --anterior)
 CAPITALIZATION_REQUIRED = ("base_capitalizacao", "regras", "saida", "mes_cobertura")
 
@@ -887,9 +888,12 @@ def capitalization(args) -> dict:
         return capitalizacao.executar_base_inteira(args.rotulo, args.base_capitalizacao, args.regras, args.saida, meses_cobertura=args.mes_cobertura,
                                                    fre=args.fre, eventos=args.eventos, fre_capital=getattr(args, "fre_capital", None),
                                                    patrimonio=getattr(args, "patrimonio", None), sem_teste_c=bool(getattr(args, "sem_teste_c", None)),
-                                                   comparar=getattr(args, "comparar", None))
+                                                   comparar=getattr(args, "comparar", None), cotahist=getattr(args, "cotahist", None),
+                                                   sem_liquidez_classe=bool(getattr(args, "sem_liquidez_classe", None)))
     if getattr(args, "comparar", None) is not None:
         raise SystemExit("--comparar só vale com --base-inteira")
+    if getattr(args, "cotahist", None) is not None or getattr(args, "sem_liquidez_classe", None):
+        raise SystemExit("--cotahist e --sem-liquidez-classe só valem com --base-inteira")
     required = CAPITALIZATION_REQUIRED + (() if anterior is not None else ("esperado",))
     missing = [CAPITALIZATION_FLAGS[k] for k in required if getattr(args, k, None) is None]
     if missing:

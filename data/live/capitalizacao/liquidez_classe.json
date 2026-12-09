@@ -1,0 +1,12 @@
+{
+ "version": "liquidez_classe_20261208",
+ "decisao": "Pesquisador, 08/12/2026, cartões: a classe só vale pelo próprio preço se teve negócio em pelo menos 9 dos 11 meses anteriores ao mês; abaixo disso vale pelo preço da classe mais líquida, ou da unit quando a unit negocia, mesmo com negócio no mês. Um mês conta quando a classe teve pelo menos um negócio nele. A classe sem série da B3 identificada fica como está. Trava (pesquisador, 09/12/2026, cartão): a linha cujo valor de mercado subiria mais de 20% ou cairia mais de 50% pela regra fica como está e só muda depois de conferida com documento (liquidez_conferida.json).",
+ "MESES_ANTERIORES": 11,
+ "MESES_MINIMOS": 9,
+ "CASAMENTO_MESES_MIN": 2,
+ "CASAMENTO_DENSIDADE_MIN": 0.5,
+ "TOLERANCIA_SOMA": 0.01,
+ "TOLERANCIA_QUANTIDADE": 0.01,
+ "ALTA_MAXIMA": 0.2,
+ "QUEDA_MAXIMA": 0.5
+}
