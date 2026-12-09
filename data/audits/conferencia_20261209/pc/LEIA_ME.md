@@ -824,3 +824,19 @@ O relatório completo está em `parte_j/LEIA_ME.md`, e os scripts em `scripts/j*
   - `of` tem 37.850 linhas, em 28.607 listas.
   - O preparo leva 4,2 s, com pico de 2,1 GB.
   - Na execução, o custo por linha sobe no máximo 7%.
+
+## Parte I3: checagem final do PR 20 (138b270)
+
+O relatório completo está em `parte_i3/LEIA_ME.md`, e os scripts em `scripts/i3_*.py.txt`.
+
+- **D2' resolvido.** A 008893 recebe pela rota do acumulado −274.311 (reapresentada 2023-06), −260.120 (2023-09) e −276.408 (2024-03), nas duas
+  visões, e os valores batem com o documento. O PIT 2023-06 fica vazio pela regra.
+- **A cascata da DRE não perde mais nada.** As 44 células da parte I (PIT) e as 24 TTM da 008893 (reapresentada) ficam iguais ao C.
+- **Regressão.** As outras seis companhias dão o mesmo resultado da I2. Só a 010472, na reapresentada, muda: o LAIR de 2015-09 e 2016-03 é
+  preenchido pela rota do acumulado (−64.335 e −184.764, iguais ao C) com veredito `inconclusive`. Nenhum é provado errado, mas os dois entram sem prova;
+  isso fica como decisão de regra.
+- **A→Bt, células marcadas.** No PIT são 10 retiradas (6 certas, 1 errada, 3 sem prova) e 4 trocadas, todas de errado para certo, que são as 4
+  preenchidas pela rota do acumulado. Na reapresentada são 1 retirada (sem prova) e 5 trocadas (3 de errado para certo, 2 sem prova), que são as 5
+  preenchidas.
+- **Controles.** O A bate com a trilha, A e C não mudam entre os commits, e o e0a065e refeito reproduz a I2 linha a linha. O pico de memória foi de
+  2,6 GB.

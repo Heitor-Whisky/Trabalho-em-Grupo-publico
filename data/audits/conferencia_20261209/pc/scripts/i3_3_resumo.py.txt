@@ -1,0 +1,78 @@
+"""Parte I3 passo 3: contagens a partir das saídas do passo 2 (138b270), nas mesmas bases da I2.
+  resumo_i3_contagens.json  por visão e par (A->Bt, A->Bf, C->Dt, C->Df): igual ao resumo_i2_6 da I2, com a I2 ao lado;
+  i3_celulas_marcadas_resultado.csv  células marcadas com valor ou fórmula diferentes entre antes e depois (base da contagem A->B);
+  i3_cascata_dre_44.csv / resumo_i3_cascata.json  as 44 linhas da parte I (PIT, C->D) e as TTM da 008893 que a reapresentada perdia em C->Dt na I2
+  (eram 24), em três grupos: ainda vazias, voltam iguais ao C, voltam com outro valor.
+Só leitura; não importa o motor."""
+import json
+from pathlib import Path
+import polars as pl
+
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i3')
+I2 = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i2')
+PI = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i')
+CONF = 'accumulated_route_where_quarter_sums_read_contradicted_row'
+M = pl.read_csv(OUT / 'i3_celulas_marcadas.csv', infer_schema_length=0)
+D = pl.read_csv(OUT / 'i3_mudancas.csv', infer_schema_length=0)
+I26 = json.loads((I2 / 'resumo_i2_6.json').read_text('utf8'))
+res = {}
+for (view, var), g in M.group_by('visao', 'variante', maintain_order=True):
+    d = D.filter((pl.col('visao') == view) & (pl.col('variante') == var))
+    t = lambda c: int((g[c] == 'true').sum())
+    dt = d.filter(pl.col('variable').str.ends_with('_ttm'))
+    res[f'{view} {var}'] = r = {
+        'celulas_ttm_com_marca_da_trava': g.height,
+        'rota_do_acumulado_barrada': t('rota_acumulado_barrada'), 'soma_do_motor_barrada': t('rota_soma_motor_barrada'),
+        'soma_dos_trimestres_aceitos_barrada': t('soma_aceitos_barrada'),
+        'marcadas_valores_ttm_retirados': int((g['valor_antes'].is_not_null() & g['valor_depois'].is_null()).sum()),
+        'marcadas_valores_ttm_trocados': int((g['valor_antes'].is_not_null() & g['valor_depois'].is_not_null()
+                                              & (g['valor_antes'].cast(pl.Float64) != g['valor_depois'].cast(pl.Float64))).sum()),
+        'marcadas_valores_ttm_novos': int((g['valor_antes'].is_null() & g['valor_depois'].is_not_null()).sum()),
+        'preenchidas_por_' + CONF: int((g['formula_depois'] == CONF).sum()),
+        'por_estado_no_corte': dict(g.group_by('estado_veredito_no_corte').len().sort('estado_veredito_no_corte').iter_rows()),
+        'linhas_que_mudam_todas_as_variaveis': d.height, 'linhas_ttm_que_mudam': dt.height,
+        'ttm_retirados': int((dt['valor_antes'].is_not_null() & dt['valor_depois'].is_null()).sum()),
+        'ttm_retirados_nao_nulos': int((dt['valor_antes'].is_not_null() & dt['valor_depois'].is_null() & (dt['valor_antes'].cast(pl.Float64) != 0)).sum()),
+        'ttm_trocados': int((dt['valor_antes'].is_not_null() & dt['valor_depois'].is_not_null()).sum()),
+        'ttm_novos': int((dt['valor_antes'].is_null() & dt['valor_depois'].is_not_null()).sum()),
+        'mudancas_por_companhia': dict(d.group_by('company_id').len().sort('company_id').iter_rows())}
+    old = I26.get(f'{view} {var}', {})
+    r['na_i2'] = {k: old.get(k) for k in r if k in old and old.get(k) != r[k]}
+X = M.filter(pl.col('valor_antes').ne_missing(pl.col('valor_depois')) | pl.col('formula_antes').ne_missing(pl.col('formula_depois')))
+X.select('visao', 'variante', 'company_id', 'reference_date', 'knowledge_date', 'variable', 'valor_antes', 'formula_antes', 'valor_depois', 'formula_depois',
+         'rota_acumulado_valor', 'rota_acumulado_barrada', 'rota_acumulado_le_trava', 'rota_soma_motor_valor', 'rota_soma_motor_barrada', 'candidato_valor',
+         'estado_veredito_no_corte').sort('visao', 'variante', 'company_id', 'reference_date', 'variable').write_csv(OUT / 'i3_celulas_marcadas_resultado.csv')
+
+# cascata da rota única da DRE
+keys = [('BR_CVM_008893', '2023-09-30'), ('BR_CVM_008893', '2024-03-31'), ('BR_CVM_020036', '2022-09-30'), ('BR_CVM_020036', '2022-12-31')]
+sel = pl.any_horizontal([(pl.col('company_id') == c) & (pl.col('reference_date').str.slice(0, 10) == d) for c, d in keys])
+base44 = (pl.read_csv(PI / 'i3_mudancas_pit.csv', infer_schema_length=0).filter((pl.col('variante') == 'C->D') & sel & pl.col('variable').str.ends_with('_ttm')
+          & (pl.col('variable') != 'income_tax_ttm')).select('company_id', pl.col('reference_date').str.slice(0, 10), 'variable', pl.col('valor_antes').alias('C')))
+i2_24 = (pl.read_csv(I2 / 'i3_mudancas.csv', infer_schema_length=0)
+         .filter((pl.col('visao') == 'restated') & (pl.col('variante') == 'C->Dt') & (pl.col('company_id') == 'BR_CVM_008893') & pl.col('variable').str.ends_with('_ttm')
+                 & pl.col('valor_antes').is_not_null() & pl.col('valor_depois').is_null())
+         .select('company_id', pl.col('reference_date').str.slice(0, 10), 'variable', pl.col('valor_antes').alias('C')))
+casc = {}
+for name, base, view in (('pit_44', base44, 'pit'), ('reapresentada_008893_24', i2_24, 'restated')):
+    rows = base
+    for v in ('C->Dt', 'C->Df'):
+        n = D.filter((pl.col('visao') == view) & (pl.col('variante') == v)).select('company_id', pl.col('reference_date').str.slice(0, 10), 'variable',
+                                                                                  pl.col('valor_depois').alias('D' + v[-1]), pl.lit(True).alias('muda_' + v[-1]))
+        rows = rows.join(n, on=['company_id', 'reference_date', 'variable'], how='left').with_columns(pl.col('muda_' + v[-1]).fill_null(False))
+        rows = rows.with_columns(pl.when(pl.col('muda_' + v[-1])).then(pl.col('D' + v[-1])).otherwise(pl.col('C')).alias('D' + v[-1]))
+        grp = (pl.when(pl.col('C').is_not_null() & pl.col('D' + v[-1]).is_null()).then(pl.lit('ainda_vazia'))
+               .when(pl.col('C').cast(pl.Float64).eq_missing(pl.col('D' + v[-1]).cast(pl.Float64))).then(pl.lit('igual_ao_C')).otherwise(pl.lit('outro_valor')))
+        rows = rows.with_columns(grp.alias('grupo_' + v[-1]))
+        lost = rows.filter(pl.col('grupo_' + v[-1]) == 'ainda_vazia')
+        casc[f'{name} {v}'] = {'linhas': rows.height, 'ainda_mudam': int(rows['muda_' + v[-1]].sum()),
+                               'grupos': dict(rows.group_by('grupo_' + v[-1]).len().sort('grupo_' + v[-1]).iter_rows()),
+                               'ainda_perdem_valor_nao_nulo': lost.filter(pl.col('C').cast(pl.Float64) != 0).height,
+                               'perdem_por_data': dict(lost.group_by('company_id', 'reference_date').len()
+                                                       .select(pl.concat_str('company_id', 'reference_date', separator=' '), 'len').iter_rows())}
+    rows.with_columns(pl.lit(name).alias('base')).sort('company_id', 'reference_date', 'variable').write_csv(OUT / f'i3_cascata_{name}.csv')
+(OUT / 'resumo_i3_contagens.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+(OUT / 'resumo_i3_cascata.json').write_text(json.dumps(casc, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(casc, ensure_ascii=False, indent=1))
+print(json.dumps({k: {x: v[x] for x in ('celulas_ttm_com_marca_da_trava', 'marcadas_valores_ttm_retirados', 'marcadas_valores_ttm_trocados', 'marcadas_valores_ttm_novos',
+                                       'preenchidas_por_' + CONF, 'ttm_retirados', 'ttm_trocados', 'ttm_novos', 'linhas_que_mudam_todas_as_variaveis', 'na_i2')}
+                  for k, v in res.items()}, ensure_ascii=False, indent=1))

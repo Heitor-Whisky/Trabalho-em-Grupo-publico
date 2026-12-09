@@ -1,0 +1,38 @@
+{
+ "pit_44 C->Dt": {
+  "linhas": 44,
+  "ainda_mudam": 0,
+  "grupos": {
+   "igual_ao_C": 44
+  },
+  "ainda_perdem_valor_nao_nulo": 0,
+  "perdem_por_data": {}
+ },
+ "pit_44 C->Df": {
+  "linhas": 44,
+  "ainda_mudam": 0,
+  "grupos": {
+   "igual_ao_C": 44
+  },
+  "ainda_perdem_valor_nao_nulo": 0,
+  "perdem_por_data": {}
+ },
+ "reapresentada_008893_24 C->Dt": {
+  "linhas": 24,
+  "ainda_mudam": 3,
+  "grupos": {
+   "igual_ao_C": 24
+  },
+  "ainda_perdem_valor_nao_nulo": 0,
+  "perdem_por_data": {}
+ },
+ "reapresentada_008893_24 C->Df": {
+  "linhas": 24,
+  "ainda_mudam": 3,
+  "grupos": {
+   "igual_ao_C": 24
+  },
+  "ainda_perdem_valor_nao_nulo": 0,
+  "perdem_por_data": {}
+ }
+}

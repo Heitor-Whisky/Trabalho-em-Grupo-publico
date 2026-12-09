@@ -669,6 +669,13 @@ def test_the_same_wrong_number_in_another_row_is_barred_and_a_clean_accumulated_
             rows[-3]['calculation_json'] = json.dumps(calculation)
             out, _ = apply_contract(pl.DataFrame(rows), c)
             assert last(out)['value'] == value, (mode, where)
+    # 010472 in 2015-09: the next ITR closed with neither row, so its own year to date, which the accumulated route reads, proves nothing; where
+    # there is no next ITR at all (the third quarter of the exercise: 020036 in 2022-09) the accumulated route reads other documents and stands
+    for verdicts, value in (([['2023-10-01', 'inconclusive', 'N']], None), ([], 75)):
+        rows, c = _contradicted_fixture(value=60, origins=('a', 'b'), selected=QUARTER_SUM, quarter_alone='2023-06-30', verdicts=verdicts)
+        _quarter_route(rows, origins=('2023-06-30', 'b'))
+        out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+        assert r['value'] == value and (value is not None or r['reasons'] == [QUARTER_CONTRADICTED])
     # nothing of the guard is read: the cell and its calculation are left as they are
     rows, c = _contradicted_fixture(origins=('a', 'b'))
     out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)

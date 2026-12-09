@@ -1,0 +1,171 @@
+"""Parte I3 passo 2: compara as saídas do passo 1 (e0a065e e 138b270, seis contratos, duas visões, 8 companhias). Lê uma companhia e um contrato
+por vez. Grava:
+  i3_controles.json           A(138b270) x trilha reintegrada; A e C iguais entre os commits; e0a065e refaz o i3_mudancas.csv da I2 (t e f);
+  i3_regressao.csv            toda linha que muda entre e0a065e e 138b270 em qualquer contrato (com as marcas da trava nas _ttm);
+  i3_mudancas.csv             A->Bt, A->Bf, C->Dt, C->Df com 138b270 (mesmas colunas do i3_mudancas da I2);
+  i3_celulas_marcadas.csv     células _ttm com marca da trava, 138b270 (mesmas colunas da I2);
+  i3_rota_do_acumulado.csv    toda célula com fórmula CONFIRMED_ROUTE nos dois commits, com as origens da rota e a interseção com a trava;
+  i3_foco_008893.csv          toda _ttm da 008893 em 2023-06, 2023-09, 2023-12 e 2024-03, seis contratos, dois commits, com rotas e estado.
+cwd = worktree em 138b270 (para aq._ttm_selection). Só leitura."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.services import accepted_quarters as aq
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+I2 = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i2')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i3')
+S = OUT / 'saidas'
+OLD, NEW = 'e0a065e', '138b270'
+KEYS = ['A', 'Bt', 'Bf', 'C', 'Dt', 'Df']
+PAIRS = [('A', 'Bt'), ('A', 'Bf'), ('C', 'Dt'), ('C', 'Df')]
+CMP = ['value_decimal', 'value', 'status', 'formula', 'reasons']
+K3 = ['company_id', 'reference_date', 'variable']
+COMP = sorted(pl.read_csv(I2 / 'i2_1_lista_true.csv', infer_schema_length=0)['company_id'].unique().to_list())
+GUARD = {}
+for n in ('true', 'false'):
+    g = json.loads((I2 / f'i2_1_guard_{n}.json').read_text('utf8'))
+    ids = set(g['contradicted'])
+    for e in g['contradicted'].values():
+        ids |= {e['quarter_alone'], *e['same_year_to_date'], *e['same_quarter_alone']}
+    GUARD[n[0]] = (g['version'], ids)
+GV = {v for v, _ in GUARD.values()}
+FOCO_DATAS = ['2023-06-30', '2023-09-30', '2023-12-31', '2024-03-31']
+
+
+def load(tag, view, company, k):
+    f = pl.read_parquet(S / tag / view / f'{company}_{k}.parquet')
+    return f.with_columns(pl.col('reasons').cast(pl.List(pl.String)).list.sort().list.join(';').alias('reasons'), pl.col('value').cast(pl.Float64),
+                          pl.col('value_decimal').cast(pl.String), pl.col('reference_date').str.slice(0, 10), pl.col('knowledge_date').str.slice(0, 10))
+
+
+def candidate(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('accepted_quarters_candidate'), dict):
+            return o['accepted_quarters_candidate']
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            f = candidate(v)
+            if f is not None:
+                return f
+    return None
+
+
+def marks(calc_json, ref, ids):
+    calc = json.loads(calc_json or '{}')
+    sel = aq._ttm_selection(calc, ref) or {}
+    a, q, rep = (sel.get(k) if isinstance(sel.get(k), dict) else {} for k in ('accumulated_route', 'quarter_sum_route', 'reported_route'))
+    c = candidate(calc) or {}
+    states = {}
+    for src in (a.get('contradicted_rows') or {}, q.get('contradicted_rows') or {}, c.get('contradicted_rows') or {}):
+        for o, ev in src.items():
+            states[o] = ev.get('state')
+    conf = a.get('confirmed_year_to_date') or {}
+    return {'rota_acumulado_valor': a.get('value'), 'rota_acumulado_barrada': aq.CONTRADICTED in (a.get('reasons') or []),
+            'rota_acumulado_motivos': ';'.join(a.get('reasons') or []),
+            'rota_acumulado_origens': ';'.join(sorted(x[:60] for x in (a.get('origins') or []))),
+            'rota_acumulado_le_trava': ';'.join(sorted(x for x in set(a.get('origins') or []) & ids)),
+            'rota_soma_motor_valor': q.get('value'), 'rota_soma_motor_barrada': aq.QUARTER_CONTRADICTED in (q.get('reasons') or []),
+            'rota_soma_motor_motivos': ';'.join(q.get('reasons') or []),
+            'rota_soma_motor_le_trava': ';'.join(sorted(x for x in set(q.get('origins') or []) & ids)),
+            'rota_reportada_valor': rep.get('value'), 'selected_route': sel.get('selected_route'),
+            'candidato_decisao': c.get('decision'), 'candidato_valor': c.get('value_decimal'), 'candidato_bloqueios': ';'.join(c.get('blockers') or []),
+            'soma_aceitos_barrada': aq.QUARTER_CONTRADICTED in (c.get('blockers') or []),
+            'linhas_barradas_lidas': ';'.join(f'{o[:10]}={s}' for o, s in sorted(states.items())),
+            'estado_veredito_no_corte': ';'.join(sorted(set(states.values()))) or ('quarter_alone_wrong' if conf else None),
+            'acumulado_confirmado': ';'.join(sorted(conf)) if conf else None}
+
+
+def val(r, suf=''):
+    return r['value_decimal' + suf] if r['value_decimal' + suf] is not None else r['value' + suf]
+
+
+def diff(x, y):
+    j = x.join(y, on=K3, how='full', coalesce=True, suffix='_depois')
+    return j, j.filter(pl.any_horizontal([~pl.col(c).eq_missing(pl.col(c + '_depois')) for c in CMP]))
+
+
+control = {'trilha': [], 'A_C_entre_commits': [], 'refaz_i2': {}}
+regress, changes, marked, confirmed, foco = [], [], [], [], []
+for view in ('pit', 'restated'):
+    trail = (pl.scan_parquet(R4 / view / 'reintegrado/analytical_long.parquet').filter(pl.col('company_id').is_in(COMP))
+             .select('company_id', 'reference_date', 'variable', *CMP).collect()
+             .with_columns(pl.col('reasons').cast(pl.List(pl.String)).list.sort().list.join(';').alias('reasons'), pl.col('value').cast(pl.Float64),
+                           pl.col('value_decimal').cast(pl.String), pl.col('reference_date').str.slice(0, 10)))
+    old_changes = []
+    for company in COMP:
+        new = {k: load(NEW, view, company, k) for k in KEYS}
+        # controle 1: A(138b270) x trilha
+        _, bad = diff(new['A'].select(*K3, *CMP), trail.filter(pl.col('company_id') == company).select(*K3, *CMP))
+        control['trilha'].append({'visao': view, 'company_id': company, 'diferencas': bad.height})
+        for k in KEYS:
+            old = load(OLD, view, company, k)
+            _, ch = diff(old.select(*K3, 'knowledge_date', *CMP), new[k].select(*K3, *CMP, 'calculation_json'))
+            if k in ('A', 'C'):
+                control['A_C_entre_commits'].append({'visao': view, 'company_id': company, 'contrato': k, 'diferencas': ch.height})
+            ids = GUARD[k[-1]][1] if k[0] in 'BD' else GUARD['t'][1]
+            for r in ch.iter_rows(named=True):
+                m = marks(r['calculation_json'], r['reference_date'], ids) if r['variable'].endswith('_ttm') else {}
+                regress.append({'visao': view, 'contrato': k, **{c: r[c] for c in (*K3, 'knowledge_date')}, 'valor_e0a065e': val(r), 'valor_138b270': val(r, '_depois'),
+                                'formula_e0a065e': r['formula'], 'formula_138b270': r['formula_depois'], 'motivos_e0a065e': r['reasons'],
+                                'motivos_138b270': r['reasons_depois'], **m})
+            # fórmula da rota do acumulado, nos dois commits
+            for tag, f in ((OLD, old), (NEW, new[k])):
+                for r in f.filter(pl.col('formula') == aq.CONFIRMED_ROUTE).iter_rows(named=True):
+                    confirmed.append({'commit': tag, 'visao': view, 'contrato': k, **{c: r[c] for c in (*K3, 'knowledge_date')}, 'valor': val(r),
+                                      **marks(r['calculation_json'], r['reference_date'], ids)})
+            if company == 'BR_CVM_008893':
+                for tag, f in ((OLD, old), (NEW, new[k])):
+                    for r in f.filter(pl.col('variable').str.ends_with('_ttm') & pl.col('reference_date').is_in(FOCO_DATAS)).iter_rows(named=True):
+                        foco.append({'commit': tag, 'visao': view, 'contrato': k, **{c: r[c] for c in (*K3, 'knowledge_date')}, 'valor': val(r),
+                                     'formula': r['formula'], 'motivos': r['reasons'], **marks(r['calculation_json'], r['reference_date'], ids)})
+            del old
+        # mudanças entre contratos: 138b270 (e e0a065e, para o controle 3)
+        for before, after in PAIRS:
+            for tag in (OLD, NEW):
+                x = new[before] if tag == NEW else load(OLD, view, company, before)
+                y = new[after] if tag == NEW else load(OLD, view, company, after)
+                j, ch = diff(x.select(*K3, 'knowledge_date', 'consolidated', *CMP), y.select(*K3, *CMP, 'calculation_json'))
+                recs = [{'visao': view, 'variante': f'{before}->{after}', **{c: r[c] for c in ('company_id', 'reference_date', 'knowledge_date', 'variable', 'consolidated')},
+                         'valor_antes': val(r), 'valor_depois': val(r, '_depois'), 'status_antes': r['status'], 'status_depois': r['status_depois'],
+                         'formula_antes': r['formula'], 'formula_depois': r['formula_depois'], 'motivos_antes': r['reasons'], 'motivos_depois': r['reasons_depois']}
+                        for r in ch.drop('calculation_json').iter_rows(named=True)]
+                if tag == OLD:
+                    old_changes += recs
+                    continue
+                changes += recs
+                ids = GUARD[after[-1]][1]
+                chg = set(ch.filter(pl.col('variable').str.ends_with('_ttm')).select('reference_date', 'variable').rows())
+                ttm = j.filter(pl.col('variable').str.ends_with('_ttm') & pl.any_horizontal([pl.col('calculation_json').str.contains(v, literal=True) for v in GV]))
+                for r in ttm.iter_rows(named=True):
+                    marked.append({'visao': view, 'variante': f'{before}->{after}', 'company_id': company, 'reference_date': r['reference_date'],
+                                   'knowledge_date': r['knowledge_date'], 'variable': r['variable'], 'consolidated': r['consolidated'],
+                                   'valor_antes': val(r), 'formula_antes': r['formula'], 'valor_depois': val(r, '_depois'), 'formula_depois': r['formula_depois'],
+                                   'motivos_depois': r['reasons_depois'], 'mudou': (r['reference_date'], r['variable']) in chg,
+                                   **marks(r['calculation_json'], r['reference_date'], ids)})
+        del new
+        print(view, company, flush=True)
+    # controle 3: o e0a065e refeito dá o mesmo i3_mudancas da I2
+    i2 = pl.read_csv(I2 / 'i3_mudancas.csv', infer_schema_length=0).filter(pl.col('visao') == view)
+    mine = pl.DataFrame(old_changes, infer_schema_length=None)
+    for v in [f'{a}->{b}' for a, b in PAIRS]:
+        a = i2.filter(pl.col('variante') == v).select(pl.col('company_id'), pl.col('reference_date').str.slice(0, 10), 'variable', pl.col('valor_antes').cast(pl.Float64),
+                                                      pl.col('valor_depois').cast(pl.Float64), 'formula_depois')
+        b = mine.filter(pl.col('variante') == v).select('company_id', 'reference_date', 'variable', pl.col('valor_antes').cast(pl.Float64),
+                                                        pl.col('valor_depois').cast(pl.Float64), 'formula_depois')
+        control['refaz_i2'][f'{view} {v}'] = {'linhas_i2': a.height, 'linhas_refeitas': b.height,
+                                              'so_na_i2': a.join(b, on=a.columns, how='anti', nulls_equal=True).height,
+                                              'so_na_refeita': b.join(a, on=b.columns, how='anti', nulls_equal=True).height}
+
+pl.DataFrame(regress, infer_schema_length=None).write_csv(OUT / 'i3_regressao.csv')
+pl.DataFrame(changes, infer_schema_length=None).write_csv(OUT / 'i3_mudancas.csv')
+pl.DataFrame(marked, infer_schema_length=None).write_csv(OUT / 'i3_celulas_marcadas.csv')
+pl.DataFrame(confirmed, infer_schema_length=None).write_csv(OUT / 'i3_rota_do_acumulado.csv')
+pl.DataFrame(foco, infer_schema_length=None).write_csv(OUT / 'i3_foco_008893.csv')
+control['resumo'] = {'trilha_diferencas': sum(c['diferencas'] for c in control['trilha']),
+                     'A_C_entre_commits_diferencas': sum(c['diferencas'] for c in control['A_C_entre_commits'])}
+(OUT / 'i3_controles.json').write_text(json.dumps(control, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps({'resumo': control['resumo'], 'refaz_i2': control['refaz_i2']}, ensure_ascii=False, indent=1))
+print('regressão: linhas', len(regress))

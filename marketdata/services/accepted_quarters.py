@@ -428,6 +428,11 @@ def accept_key(company, end, group, part, settings):
         # the evidence inside a route the guard barred is that route's (008893 in 2023-09: the rejected derivation of the wrong quarter alone, in
         # the engine's sum); the accumulated route answers only for what is outside it (conference of 09/12/2026, part I2)
         other_hard = bool(hard_reasons)
+        if confirmed is not None and target['value'] is None:
+            # an inconclusive next ITR closes with neither row, and the accumulated route of the later cells reads that ITR's own year to date:
+            # nothing proves it either (010472 in 2015-09; conference of 09/12/2026, part I3). Without a next ITR the route reads other documents
+            read = ((_ttm_selection(original_calc, end) or {}).get('quarter_sum_route') or {}).get('contradicted_rows') or {}
+            other_hard = other_hard or any(e.get('state') == 'inconclusive' for e in [*read.values(), *contradicted_parts.values()])
         if not other_hard and confirmed is not None and target['value'] is None:
             pruned = json.loads(json.dumps(original_calc))
             (_ttm_selection(pruned, end) or {}).update({key: None for key in contradicted})
