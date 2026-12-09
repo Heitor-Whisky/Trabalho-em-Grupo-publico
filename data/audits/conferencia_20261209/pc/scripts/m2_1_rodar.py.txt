@@ -1,0 +1,131 @@
+"""Parte M2, passo 1: refaz a cadeia PIT da rodada4 para as companhias com linha de obra (classe WORKS), com o código do PR 25 (06efa11),
+em duas variantes: 'controle' (dicionário da rodada4, sem a chave) e 'regra' (o mesmo dicionário com capex_concession_works, de
+marketdata.live.concession.with_rule sobre data/live/capex_obra_concessao.json). Para cada companhia e variante:
+  1. estágio current (ResearchConventions, config ativa da rodada4 pit/regeneracao/current_config.json, preservação pela partição legacy da
+     companhia, como derived_regeneration com workers>1);
+  2. integração (analytical_export._integrate_company_from_parts, com o round7 = partição basic da rodada4 e o contrato de integração);
+  3. reintegração (apply_contract_to_parquet com o contrato de reintegração, como reintegrate_panel._one).
+Saída só em scratch. Controle x trilha da rodada4 em cada passo (valor, status, fórmula, motivos). Uma companhia por vez, um processo.
+Uso: python -X utf8 m2_1_rodar.py [companhias...]; código do worktree m2 (06efa11) por sys.path; cwd = clone principal (só leitura), onde estão as evidências relativas do dicionário."""
+import gc, json, subprocess, sys, time
+from pathlib import Path
+import os
+import polars as pl, psutil
+M2 = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/m2')
+sys.path.insert(0, str(M2))
+from marketdata.services.research_conventions import ResearchConventions
+from marketdata.services.derived_regeneration import _save_partition
+from marketdata.services.analytical_export import _integrate_company_from_parts
+from marketdata.services.analytical_contract import apply_contract_to_parquet
+from marketdata.live import concession
+from marketdata.utils.files import replace_file
+
+head = subprocess.run(['git', '-C', str(M2), 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(M2.resolve()), marketdata.__file__
+assert head.startswith('06efa11'), head
+REPO = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+os.chdir(REPO)  # caminhos relativos do dicionário (evidências de layout) resolvem no clone principal, só leitura; o código vem de M2
+R4 = Path('C:/motor_execucoes/vivo_rodada4/pit/regeneracao')
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_m2')
+COMP = sys.argv[1:] or sorted(pl.read_csv(OUT / 'm2_0_rotulos_classificados.csv').filter(pl.col('cls') == 'obra')['company_id'].unique().to_list())
+CMP = ['value_decimal', 'value', 'status', 'formula', 'reasons']
+KEYS = ['company_id', 'reference_date', 'variable']
+
+# configurações: a ativa da rodada4, com caminhos relativos resolvidos no clone principal (só leitura) e saída/dicionário em scratch
+base = json.loads((R4 / 'current_config.json').read_text('utf8'))
+for k, v in list(base.items()):
+    if isinstance(v, str) and k not in ('output',) and not Path(v).is_absolute() and (REPO / v).exists():
+        base[k] = str(REPO / v)
+dic = json.loads(Path(base['dictionary']).read_text('utf8'))
+rule = concession.validate(json.loads((M2 / 'data/live/capex_obra_concessao.json').read_text('utf8')))
+(OUT / 'dicionario_regra.json').write_text(json.dumps(concession.with_rule(dic, rule), ensure_ascii=False, indent=1), 'utf8')
+CFG = {}
+for var in ('controle', 'regra'):
+    c = dict(base, output=str(OUT / var / 'current_root'))
+    if var == 'regra':
+        c['dictionary'] = str(OUT / 'dicionario_regra.json')
+    (OUT / var).mkdir(parents=True, exist_ok=True)
+    CFG[var] = OUT / var / 'current_config.json'
+    CFG[var].write_text(json.dumps(c, ensure_ascii=False, indent=1), 'utf8')
+
+# integração: renomes e esquema como integrate_analytical (sobre os arquivos da rodada4)
+main = pl.scan_parquet(R4 / 'current/full_fundamentals.parquet')
+occupied = set(main.select('variable').unique().collect()['variable'])
+old = pl.scan_parquet(R4 / 'basic/full_fundamentals.parquet')
+oldvars = set(old.select('variable').unique().collect()['variable'])
+renames = {'round7': {v: ('round7__' + v if v in occupied else v) for v in oldvars}}
+old = old.with_columns(pl.col('variable').alias('original_variable'), pl.col('variable').replace_strict(renames['round7']).alias('variable'),
+                       pl.lit('round7').alias('integration_source'), pl.lit('preserved_legacy').alias('definition_kind'),
+                       pl.concat_str(pl.lit('round7:'), pl.col('variable')).alias('definition_id'))
+schema = dict(pl.concat([main.with_columns(pl.lit('current').alias('integration_source')), old], how='diagonal_relaxed').collect_schema())
+del main, old
+INTEG = str(INS / 'dependency_contract_integracao_v17.json')
+REINT = str(INS / 'dependency_contract_reintegracao_v17.json')
+ACC = INS / 'current_candidate_accounts_v17.parquet'
+DOCS = Path(base['documents'])
+
+
+def norm(f):
+    f = f.select([c for c in KEYS + CMP if c in f.columns])
+    return f.with_columns(pl.col('reasons').cast(pl.List(pl.String)).list.sort().list.join(';'), pl.col('value').cast(pl.Float64),
+                          pl.col('value_decimal').cast(pl.String))
+
+
+def compare(a, b):
+    a, b = norm(a), norm(b)
+    j = a.join(b, on=KEYS, how='full', coalesce=True, suffix='_b')
+    bad = j.filter(pl.any_horizontal([~pl.col(c).eq_missing(pl.col(c + '_b')) for c in CMP]))
+    return {'linhas_a': a.height, 'linhas_b': b.height, 'diferencas': bad.height,
+            'variaveis': bad['variable'].value_counts().sort('count', descending=True).head(8).rows() if bad.height else []}
+
+
+proc = psutil.Process()
+t0 = time.perf_counter()
+log_path = OUT / 'm2_1_log.json'
+log = json.loads(log_path.read_text('utf8')) if log_path.exists() else {}
+log['commit'] = head
+for company in COMP:
+    for var in ('controle', 'regra'):
+        key = f'{company}|{var}'
+        reint = OUT / var / 'reintegrado' / f'{company}.parquet'
+        if key in log.get('passos', {}) and reint.exists():
+            continue
+        step = {}
+        svc = ResearchConventions(CFG[var], preserve_source=R4 / 'legacy/companies' / f'{company}.parquet')
+        docs = pl.scan_parquet(DOCS).filter(pl.col('company_id') == company).collect().to_dicts()
+        rows = pl.scan_parquet(ACC).filter(pl.col('company_id') == company).collect().to_dicts()
+        result = []
+        for obs in getattr(svc, 'select_observations', svc.observations)(docs):
+            result.extend(svc.transform(rows, docs, obs))
+        cur = OUT / var / 'current' / f'{company}.parquet'
+        step['linhas_current'] = _save_partition(cur, result, company)
+        del result, rows, docs, svc
+        gc.collect()
+        step['rss_current_mb'] = proc.memory_info().rss // 2**20
+        integ = OUT / var / 'integration' / f'{company}.parquet'
+        integ.parent.mkdir(parents=True, exist_ok=True)
+        _integrate_company_from_parts({'current': str(OUT / var / 'current'), 'round7': str(R4 / 'basic/companies')}, company, renames, schema, INTEG, str(integ))
+        gc.collect()
+        reint.parent.mkdir(parents=True, exist_ok=True)
+        tmp = reint.with_suffix('.partial.parquet')
+        apply_contract_to_parquet(pl.read_parquet(integ), REINT, tmp)
+        replace_file(tmp, reint)
+        gc.collect()
+        if var == 'controle':
+            step['controle_x_trilha'] = {
+                'current': compare(pl.read_parquet(cur), pl.read_parquet(R4 / 'current/companies' / f'{company}.parquet')),
+                'integration': compare(pl.read_parquet(integ), pl.read_parquet(R4 / 'integration_partitions' / f'{company}.parquet')),
+                'reintegrado': compare(pl.read_parquet(reint), pl.read_parquet(Path('C:/motor_execucoes/vivo_rodada4/pit/reintegrado/partitions') / f'{company}.parquet'))}
+        step['segundos'] = round(time.perf_counter() - t0, 1)
+        step['rss_mb'] = proc.memory_info().rss // 2**20
+        log.setdefault('passos', {})[key] = step
+        log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1, default=str), 'utf8')
+        gc.collect()
+        print(company, var, json.dumps({k: v for k, v in step.items() if k != 'controle_x_trilha'}),
+              json.dumps({k: v['diferencas'] for k, v in step.get('controle_x_trilha', {}).items()}), flush=True)
+mem = proc.memory_info()
+log['pico_working_set_mb'] = max(log.get('pico_working_set_mb', 0), getattr(mem, 'peak_wset', 0) // 2**20)
+log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1, default=str), 'utf8')
+print('fim', f'{time.perf_counter() - t0:.0f}s', 'pico', log['pico_working_set_mb'], 'MB')

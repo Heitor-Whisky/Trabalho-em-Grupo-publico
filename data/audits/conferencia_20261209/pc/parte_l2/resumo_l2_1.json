@@ -1,0 +1,41 @@
+{
+ "regra": {
+  "version": "versao_substituida_20261209",
+  "statements": [
+   "DRE",
+   "DFC_MI",
+   "DFC_MD",
+   "DVA"
+  ],
+  "only_when_changed": true,
+  "reread_in_force": true,
+  "block_both_sides_when_later_differs": true
+ },
+ "segundos": 4.7,
+ "trava_ligada": {
+  "version": "versao_substituida_20261209-a320af96e36d",
+  "bytes_json_sort_keys": 11801838,
+  "bytes_indent1": 14826259,
+  "marca": true
+ },
+ "trava_desligada": {
+  "version": "versao_substituida_20261209-00d748186459",
+  "bytes_json_sort_keys": 11801793,
+  "bytes_indent1": 14826212,
+  "marca": null
+ },
+ "controle_J": {
+  "superseded_igual": true,
+  "versions_igual": true,
+  "rows_igual": true,
+  "undated_igual": true,
+  "proofs_igual": true,
+  "chaves_novas": [
+   "block_both_sides_when_later_differs"
+  ],
+  "version_J": "versao_substituida_20261209-00d748186459",
+  "bytes_J": 11801793,
+  "desligada_igual_a_J_menos_version": true
+ },
+ "pico_MB": 2146
+}

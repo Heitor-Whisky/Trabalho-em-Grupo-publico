@@ -1,0 +1,62 @@
+"""Parte L2, passo 3: o contrato de reintegração da rodada4 com a trava do PR 24 (chave ligada e desligada) passa por
+validate_accepted_settings (a mudança do PR em accepted_quarters.py) e por apply_contract, de ponta a ponta, nas companhias das 18 células
+barradas pela chave (011312, 015423, 020010, 021300) e na 022187. Compara as células _ttm entre ligada e desligada. Só leitura; cwd = worktree
+em 1160ee0."""
+import copy, json, sys
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.services.analytical_contract import apply_contract
+from marketdata.services.accepted_quarters import validate_accepted_settings
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+S = Path('C:/motor_execucoes/conferencia_20261209_n2l2/saida/parte_l2')
+PC = Path(sys.argv[1])
+A = json.loads((R4 / 'insumos/dependency_contract_reintegracao_v17.json').read_text('utf8'))
+res = {'validacao': {}}
+C = {}
+for nome in ('ligada', 'desligada'):
+    G = json.loads((S / f'guard_l2_{nome}.json').read_text('utf8'))
+    B = copy.deepcopy(A); B['accepted_quarters']['superseded_version_guard'] = G
+    try:
+        validate_accepted_settings(B['accepted_quarters']); res['validacao'][nome] = 'ok'
+    except Exception as e:
+        res['validacao'][nome] = f'{type(e).__name__}: {e}'
+    C[nome] = B
+# a marca com valor inválido tem de ser recusada
+B = copy.deepcopy(C['ligada']); B['accepted_quarters']['superseded_version_guard']['reread_in_force']['block_both_sides_when_later_differs'] = 'sim'
+try:
+    validate_accepted_settings(json.loads(json.dumps(B['accepted_quarters']))); res['validacao']['marca_invalida'] = 'aceita (ERRO)'
+except ValueError:
+    res['validacao']['marca_invalida'] = 'recusada'
+bar = pl.read_csv(PC / 'l2_celulas_barradas_pela_chave.csv', infer_schema_length=0)['k'].to_list()
+alvo = set(bar) | {'BR_CVM_022187|2020-09-30|income_tax_ttm|true'}
+rows = []
+for co in ('BR_CVM_011312', 'BR_CVM_015423', 'BR_CVM_020010', 'BR_CVM_021300', 'BR_CVM_022187'):
+    f0 = pl.read_parquet(R4 / 'pit/regeneracao/integration_partitions' / f'{co}.parquet')
+    out = {}
+    for nome in ('ligada', 'desligada'):
+        o, _ = apply_contract(f0.clone(), C[nome])
+        out[nome] = o
+    cols = [x for x in ('reference_date', 'variable', 'consolidated') if x in out['ligada'].columns]
+    a = out['ligada'].select(*cols, pl.col('value_decimal').alias('v_ligada'), pl.col('formula').alias('f_ligada'))
+    b = out['desligada'].select(*cols, pl.col('value_decimal').alias('v_desligada'), pl.col('formula').alias('f_desligada'))
+    j = a.join(b, on=cols, how='full', coalesce=True).with_columns(
+        k=pl.lit(co) + '|' + pl.col('reference_date').cast(pl.String).str.slice(0, 10) + '|' + pl.col('variable') + '|'
+          + (pl.col('consolidated').cast(pl.String).str.to_lowercase() if 'consolidated' in cols else pl.lit('true')))
+    d = j.filter(pl.col('v_ligada').ne_missing(pl.col('v_desligada')) | pl.col('k').is_in(list(alvo)))
+    for r in d.iter_rows(named=True):
+        rows.append({'company_id': co, 'k': r['k'], 'nas_18': r['k'] in bar, 'v_ligada': str(r['v_ligada']), 'v_desligada': str(r['v_desligada']),
+                     'f_ligada': (r['f_ligada'] or '')[:200], 'mudou': r['v_ligada'] != r['v_desligada']})
+D = pl.DataFrame(rows, infer_schema_length=None)
+D.write_csv(PC / 'l2_3_ponta_a_ponta.csv')
+mud = D.filter(pl.col('mudou'))
+res['ponta_a_ponta'] = {'celulas_que_mudam_ligada_x_desligada': mud.height,
+                        'mudam_e_estao_nas_18': mud.filter(pl.col('nas_18')).height,
+                        'mudam_fora_das_18': mud.filter(~pl.col('nas_18'))['k'].to_list(),
+                        'das_18_nao_achadas_ou_sem_mudanca': sorted(set(bar) - set(mud.filter(pl.col('nas_18'))['k'].to_list())),
+                        'das_18_ficam_sem_valor_na_ligada': mud.filter(pl.col('nas_18') & (pl.col('v_ligada') == 'None')).height,
+                        '022187': D.filter(pl.col('k') == 'BR_CVM_022187|2020-09-30|income_tax_ttm|true').to_dicts()}
+res['pico_MB'] = psutil.Process().memory_info().peak_wset // 2**20
+(PC / 'resumo_l2_3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

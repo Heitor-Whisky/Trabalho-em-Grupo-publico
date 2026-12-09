@@ -1,0 +1,12 @@
+{
+ "version": "capex_obra_concessao_20261209b",
+ "decisao": "Medição M de 09/12/2026 (data/audits/conferencia_20261209/pc/parte_m, branch claude/project-thread-aig0k0) e decisão do pesquisador de 09/12/2026 (cartão M, \"Contar como capex, com marca\"), igual para todas as companhias: a linha de investimento da DFC (6.02) cujo nome é só adição ao ativo contratual da concessão (CPC 47) conta no capex e no capex de intangível, com a marca capex_includes_concession_works_in_contract_asset. Ficam fora, pelo nome da linha: a linha mista (ativo contratual junto com intangível, imobilizado ou ativo financeiro/indenizável), a linha de transmissão (na transmissora o ativo contratual é recebível, não obra), o ativo de contrato que não é de concessão (direito de uso) e a entrada de caixa. A linha sem prova (duas linhas de obra, soma negativa, unidade incompatível, janela que falta) não entra: o capex da célula fica como está, com o rótulo obra_de_concessao_sem_prova e a causa na linhagem (decisão do pesquisador de 09/12/2026, 16:28 UTC, cartão \"Fica como hoje, com aviso\"). No ano em que a obra troca de linha, a linha ausente na janela que termina antes da primeira aparição dela (data de referência do primeiro documento da companhia que a traz), em documento que publicou a janela sem a linha, vale zero: a obra soma só os períodos em que a linha existe, e a célula leva também a hipótese própria da linha ausente antes da primeira aparição, com a janela e o documento (decisão do pesquisador de 09/12/2026, 16:27 UTC, cartão \"Linha ausente antes vale zero\"). A linha que some depois de ter aparecido não vale zero: continua sem prova.",
+ "statements": ["DFC_MI", "DFC_MD"],
+ "prefix": "6.02.",
+ "pattern": "ativos? (de |do |da |em )?contrat|contratua(l|is)",
+ "not_contract_pattern": "retenc|parcela contratual|descumpriment|obrigac\\w* contratua|clausulas|exclusividade",
+ "inflow_pattern": "recebiment|recebid|baixa|alienac|venda|resgate|reembolso|liquidac|amortizac|realizac|reduc|devoluc|juros|rendiment|aporte publico|participacao financeira|caixa (liquido|adquirido|oriundo)|transferenc",
+ "mixed_pattern": "intang|software|licenc|imobiliz|financeir|indeniz",
+ "transmission_pattern": "transmiss",
+ "not_concession_pattern": "direito de uso"
+}

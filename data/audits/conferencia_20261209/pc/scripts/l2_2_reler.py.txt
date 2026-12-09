@@ -1,0 +1,165 @@
+"""Parte L2, passo 2: PR 24 (1160ee0). Relê os 1.180 trimestres substituídos das 742 células barradas da F2 com version_in_force.reread do
+branch, com a trava de chave ligada e desligada (passo 1), e compara trimestre a trimestre com a J (PR 21) e célula a célula com a medição L
+(regra c2 e regra a). A instrumentação registra, em cada lado conferido por _later_differs, as listas de prova, a linha posterior mais recente
+de cada lista e o valor vigente (não muda o resultado). Só leitura; cwd = worktree em 1160ee0."""
+import json, sys, time
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.services import version_in_force as vif
+
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+F2, J = S / 'parte_f2', S / 'parte_j'
+OUT = Path('C:/motor_execucoes/conferencia_20261209_n2l2/saida/parte_l2')
+PC = Path(sys.argv[1]); PC.mkdir(parents=True, exist_ok=True)
+L = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_l')
+Q = pl.read_csv(F2 / 'f2_2_trimestres_substituidos.csv', infer_schema_length=0)
+CELLS = pl.read_csv(F2 / 'f2_2_celulas_com_documento_na_trava.csv', infer_schema_length=0).filter((pl.col('decision') == 'selected') & (pl.col('barrada_408') == 'true'))
+CALC = {k: json.loads(c) for k, c in pl.read_parquet(F2 / 'celulas_barradas_408.parquet').iter_rows()}
+TR = pl.read_parquet(F2 / 'trimestres_trilha_408.parquet')
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+JQ = {(r['k'], r['quarter']): r for r in pl.read_csv(J / 'j2_trimestres.csv', infer_schema_length=0).iter_rows(named=True)}
+JC = {r['k']: r for r in pl.read_csv(J / 'j2_celulas.csv', infer_schema_length=0).iter_rows(named=True)}
+L4 = pl.read_csv(L / 'l4_celulas_por_regra.csv', infer_schema_length=0)
+LC2 = {r['k']: r['liberada'] == 'true' for r in L4.filter(pl.col('regra') == 'c2').iter_rows(named=True)}
+LA = {r['k']: r['liberada'] == 'true' for r in L4.filter(pl.col('regra') == 'a').iter_rows(named=True)}
+
+PROBE = []
+LD = vif._later_differs
+
+
+def later_differs(side, guard, after, cutoff):
+    info = {'after': after, 'cutoff': cutoff}
+    if len(side['leaves']) != 1 or side['leaves'][0][1] is None:
+        info['nota'] = 'lado sem uma linha com valor aceito: não conferido'
+    else:
+        cands, known, change = side['leaves'][0]
+        idx = sorted({guard['proofs']['of'][c] for c in cands if c in guard['proofs']['of']})
+        info.update(candidatos=len(cands), candidatos_em_of=sum(1 for c in cands if c in guard['proofs']['of']), listas=len(idx), vigente=str(known + change))
+        ult = []
+        for i in idx:
+            dated = [r for r in guard['proofs']['lists'][i] if after < r[0] <= cutoff]
+            if dated:
+                best = max(dated, key=lambda r: r[0])
+                ties = [r for r in dated if r[0] == best[0]]
+                ult.append({'lista': i, 'data': best[0], 'valor': best[1], 'cid': best[2], 'empates_na_data': len(ties)})
+            else:
+                ult.append({'lista': i, 'data': None})
+        info['ultimas'] = ult
+    try:
+        LD(side, guard, after, cutoff)
+        info['resultado'] = 'passa'
+    except vif.NotReread as e:
+        info['resultado'] = e.args[0]
+        raise
+    finally:
+        PROBE[-1]['lados'].append(info)
+
+
+vif._later_differs = later_differs
+proc = psutil.Process()
+
+
+def rodar(nome):
+    G = json.loads((OUT / f'guard_l2_{nome}.json').read_text('utf8'))
+    RR = G['reread_in_force']
+    rows, t0 = [], time.perf_counter()
+    for r in Q.iter_rows(named=True):
+        k, q, cutoff = r['k'], r['quarter'], r['cutoff']
+        comp = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == q][0]
+        text = TEXT.get((comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256']))
+        PROBE.append({'chave': nome, 'k': k, 'quarter': q, 'lados': []})
+        rec = {'k': k, 'quarter': q, 'cutoff': cutoff, 'variable': comp['variable']}
+        try:
+            val, origins, docs, changed, proofs = vif.reread(comp, text, RR, cutoff)
+            rec.update(relido=str(val), causa=None)
+        except vif.NotReread as e:
+            rec.update(relido=None, causa=e.args[0])
+        j = JQ.get((k, q)) or {}
+        rec.update(resultado_J=j.get('resultado_motor'), relido_J=j.get('relido'), classe_H=j.get('classe_H'), lados_conferidos=len(PROBE[-1]['lados']))
+        rows.append(rec)
+    T = pl.DataFrame(rows, infer_schema_length=None).with_columns(
+        pl.when(pl.col('relido').is_not_null()).then(pl.lit('relido')).otherwise(pl.col('causa')).alias('resultado'))
+    T = T.with_columns((pl.col('resultado') == pl.col('resultado_J')).alias('igual_J'),
+                       (pl.col('relido').is_not_null() & pl.col('relido_J').is_not_null()
+                        & (pl.col('relido').cast(pl.Decimal(38, 10)) == pl.col('relido_J').cast(pl.Decimal(38, 10)))).alias('valor_igual_J'))
+    by = {}
+    for x in T.iter_rows(named=True):
+        by.setdefault(x['k'], {})[x['quarter']] = x
+    crow = []
+    for k in CELLS['k']:
+        cand = CALC[k]['accepted_quarters_candidate']
+        qs = by.get(k, {})
+        total, ok, causes = Decimal(0), True, []
+        for cc in cand['components']:
+            qq = cc['reference_date'][:10]
+            if qq in qs:
+                if qs[qq]['relido'] is None:
+                    ok = False; causes.append(qs[qq]['causa']); continue
+                total += Decimal(qs[qq]['relido'])
+            else:
+                total += Decimal(cc['value_decimal'])
+        jc = JC.get(k) or {}
+        crow.append({'k': k, 'na_base': jc.get('na_base'), 'liberada': ok, 'liberada_J': jc.get('liberada_motor') == 'true',
+                     'liberada_L_c2': LC2.get(k, jc.get('liberada_motor') == 'true'), 'tem_trimestre_dois_lados_L': k in LC2,
+                     'causas': ';'.join(sorted(set(causes))), 'soma_relida': str(total) if ok else None, 'soma_relida_J': jc.get('soma_relida_motor'),
+                     'soma_barrada': jc.get('soma_barrada')})
+    C = pl.DataFrame(crow, infer_schema_length=None)
+    return T, C, time.perf_counter() - t0
+
+
+res = {}
+for nome in ('ligada', 'desligada'):
+    T, C, sec = rodar(nome)
+    T.write_csv(OUT / f'l2_trimestres_{nome}.csv'); C.write_csv(OUT / f'l2_celulas_{nome}.csv')
+    lib = C.filter(pl.col('liberada'))
+    res[nome] = {'segundos': round(sec, 2), 'trimestres': T.height, 'resultado': dict(Counter(T['resultado']).most_common()),
+                 'trimestres_diferentes_da_J': T.filter(~pl.col('igual_J')).height,
+                 'trimestres_diferentes_da_J_por_transicao': dict(Counter(f"{a} -> {b}" for a, b in T.filter(~pl.col('igual_J')).select('resultado_J', 'resultado').iter_rows())),
+                 'relidos_valor_diferente_da_J': T.filter(pl.col('relido').is_not_null() & pl.col('relido_J').is_not_null() & ~pl.col('valor_igual_J')).height,
+                 'celulas': C.height, 'liberadas': lib.height, 'liberadas_na_base': lib.filter(pl.col('na_base') == 'true').height,
+                 'barradas': C.height - lib.height, 'barradas_na_base': C.filter(~pl.col('liberada') & (pl.col('na_base') == 'true')).height,
+                 'diferentes_da_J': C.filter(pl.col('liberada') != pl.col('liberada_J')).height,
+                 'diferentes_da_L_c2': C.filter(pl.col('liberada') != pl.col('liberada_L_c2')).height,
+                 'liberadas_soma_diferente_da_J': lib.filter(pl.col('soma_relida_J').is_not_null() & (pl.col('soma_relida').cast(pl.Decimal(38, 10)) != pl.col('soma_relida_J').cast(pl.Decimal(38, 10)))).height,
+                 'causas_das_barradas': dict(Counter(C.filter(~pl.col('liberada'))['causas']).most_common())}
+    if nome == 'ligada':
+        Ton, Con = T, C
+P = [p for p in PROBE if p['chave'] == 'ligada' and p['lados']]
+(OUT / 'l2_sonda_lados.json').write_text(json.dumps(P, ensure_ascii=False, indent=1), encoding='utf8')
+# as células que a chave barra a mais, contra a L
+off = pl.read_csv(OUT / 'l2_celulas_desligada.csv', infer_schema_length=0).select('k', pl.col('liberada').alias('liberada_desligada'))
+d = (Con.with_columns(pl.col('liberada').cast(pl.String)).join(off, on='k')
+     .filter((pl.col('liberada') == 'false') & (pl.col('liberada_desligada') == 'true')))
+d = d.with_columns(pl.col('k').is_in([k for k, v in LC2.items() if not v and LA.get(k)]).alias('esta_nas_18_da_L'))
+d.write_csv(PC / 'l2_celulas_barradas_pela_chave.csv')
+res['barradas_pela_chave'] = {'celulas': d.height, 'na_base': d.filter(pl.col('na_base') == 'true').height, 'todas_nas_18_da_L': bool(d['esta_nas_18_da_L'].all()),
+                              'causas': dict(Counter(d['causas']).most_common()), 'k': d['k'].to_list()}
+# os trimestres barrados pela causa nova, com a sonda
+nova = Ton.filter(pl.col('causa') == 'both_sides_restated_later_document_differs')
+pq = {(p['k'], p['quarter']): p['lados'] for p in P}
+rows = []
+for r in nova.iter_rows(named=True):
+    for i, lado in enumerate(pq.get((r['k'], r['quarter']), [])):
+        rows.append({'k': r['k'], 'quarter': r['quarter'], 'cutoff': r['cutoff'], 'lado': i, 'resultado_lado': lado.get('resultado'), 'after': lado.get('after'),
+                     'vigente': lado.get('vigente'), 'listas': lado.get('listas'), 'candidatos': lado.get('candidatos'),
+                     'ultimas': json.dumps(lado.get('ultimas'), ensure_ascii=False)})
+pl.DataFrame(rows, infer_schema_length=None).write_csv(PC / 'l2_trimestres_causa_nova_lados.csv')
+# lados conferidos: quantos com mais de uma lista, com empate de data, com listas que discordam entre si
+lados = [l for p in P for l in p['lados']]
+multi = [l for l in lados if (l.get('listas') or 0) > 1]
+disc = [l for l in multi if len({u.get('valor') for u in l['ultimas'] if u.get('data')}) > 1]
+res['sonda'] = {'trimestres_com_lado_conferido': len(P), 'lados_conferidos': len(lados), 'lados_sem_linha_com_valor': sum(1 for l in lados if 'nota' in l),
+                'lados_com_mais_de_uma_lista': len(multi), 'lados_com_listas_que_discordam': len(disc),
+                'lados_com_empate_de_data_na_ultima_linha': sum(1 for l in lados for u in l.get('ultimas', []) if (u.get('empates_na_data') or 1) > 1),
+                'lados_com_ultima_linha_ambigua_None': sum(1 for l in lados for u in l.get('ultimas', []) if u.get('data') and u.get('valor') is None),
+                'lados_candidatos_fora_de_of': sum(1 for l in lados if l.get('candidatos') and l.get('candidatos_em_of', 0) < l['candidatos']),
+                'resultado_por_lado': dict(Counter(l['resultado'] for l in lados))}
+# caso 022187 2020-09 income_tax_ttm
+k022 = [k for k in Con['k'] if k.startswith('BR_CVM_022187|2020-09-30|income_tax_ttm')]
+res['caso_022187'] = [dict(r) for r in Con.filter(pl.col('k').is_in(k022)).iter_rows(named=True)]
+res['pico_MB'] = proc.memory_info().peak_wset // 2**20
+(PC / 'resumo_l2.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

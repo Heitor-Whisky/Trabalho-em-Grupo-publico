@@ -23,7 +23,14 @@ fourth quarter of -2,148,915 thousand of intangible capex. The researcher's rule
 company: such a quarter is only read again when a document filed after the version in force of the side that changed, and on or before the
 cutoff, repeats the value of the side that did not change (``proofs`` of the guard: the rows of the same account, by section of the code and
 name, and window, by filing date; the latest one counts). Without that row, or when it brings another value, the quarter stays blocked. When
-both sides change, or none does, there is nothing to prove.
+no side changes there is nothing to prove.
+When both sides change (the annual and the third-quarter ITR were both refiled) the two versions in force can still be of two presentations,
+because each document is refiled on its own date. The researcher's rule ("Barrar se houver linha diferente", 09/12/2026, measurement L of the
+conference), equal for every company and on when the guard carries ``block_both_sides_when_later_differs``: the quarter is read again, unless
+the latest row of the same account and window (the same ``proofs``) filed after the later of the two versions in force, and on or before the
+cutoff, brings a value that differs from the value in force of one of the sides; then it stays blocked. Without a later row, with one that
+repeats the value or with an ambiguous one, the quarter is read again (022187 in 2020-09: 301,344 - 136,680 = 164,664 thousand of income tax,
+the nine months repeated by the ITR of the next year).
 
 A row that changes must have its accepted value recorded in the calculation and equal to the accounts table's, so a value the controls
 rewrote is never mixed with a raw one. Anything else (a node this module does not know, a row that the version in force does not have, rows
@@ -75,7 +82,7 @@ def _proof(side, guard, after, cutoff, proofs):
     in force of the side that changed) and on or before the cutoff. Raises when there is no such row or it brings another value."""
     if len(side['leaves']) != 1 or side['leaves'][0][1] is None:
         raise NotReread('unchanged_side_of_difference_is_not_one_recorded_row')
-    candidates, known = side['leaves'][0]
+    candidates, known, _ = side['leaves'][0]
     listed = [guard['proofs']['lists'][guard['proofs']['of'][c]] for c in candidates if c in guard['proofs']['of']]
     if not listed:
         raise NotReread('unchanged_side_of_difference_without_later_row_at_cutoff')
@@ -89,6 +96,21 @@ def _proof(side, guard, after, cutoff, proofs):
         if _number(value) != known:
             raise NotReread('unchanged_side_of_difference_differs_in_later_document')
         proofs.append({'rows': sorted(candidates), 'proven_by': row, 'filed': filed, 'after': after})
+
+
+def _later_differs(side, guard, after, cutoff):
+    """Both sides of a difference changed: raises when the latest row of the same account and window as ``side``, filed after ``after`` (the
+    later of the two versions in force) and on or before the cutoff, brings another value than the side's value in force. No such row, an
+    ambiguous one or a side that is not one row: nothing contradicts the side. When the equivalent rows of the side have more than one list,
+    one list that differs is enough to block."""
+    if len(side['leaves']) != 1 or side['leaves'][0][1] is None:
+        return
+    candidates, known, change = side['leaves'][0]
+    for i in sorted({guard['proofs']['of'][c] for c in candidates if c in guard['proofs']['of']}):
+        dated = [r for r in guard['proofs']['lists'][i] if after < r[0] <= cutoff]
+        value = max(dated, key=lambda r: r[0])[1] if dated else None
+        if value is not None and _number(value) != known + change:
+            raise NotReread('both_sides_restated_later_document_differs')
 
 
 def _walk(node, known, guard, cutoff, used, origins, trace):
@@ -105,7 +127,7 @@ def _walk(node, known, guard, cutoff, used, origins, trace):
             origins.add(new)
         if len(changes) != 1:
             raise NotReread('rows_of_one_window_disagree_in_version_in_force')
-        trace['leaves'].append((list(node['equivalent_candidates']), known))
+        trace['leaves'].append((list(node['equivalent_candidates']), known, next(iter(changes))))
         return changes.pop()
     if isinstance(node.get('weights'), list) and isinstance(node.get('inputs'), list):
         weights, inputs, status = node['weights'], node['inputs'], node.get('operand_status')
@@ -129,6 +151,9 @@ def _walk(node, known, guard, cutoff, used, origins, trace):
             for side in sides:
                 if not side['changed']:
                     _proof(side, guard, max(moved), cutoff, trace['proofs'])
+        elif node.get('method') in DIFFERENCES and moved and guard.get('block_both_sides_when_later_differs'):
+            for side in sides:
+                _later_differs(side, guard, max(moved), cutoff)
         trace['changed'] += moved
         for side in sides:
             trace['leaves'] += side['leaves']
