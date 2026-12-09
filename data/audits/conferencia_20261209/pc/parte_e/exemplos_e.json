@@ -1,0 +1,612 @@
+[
+ {
+  "celula": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+  "nota": "4T23 por E1: DFP 2023 v2 (vigente) menos 9M do ITR 3T23; a camada 2 da parte D usou o comparativo do ITR 3T24",
+  "corte": "2024-11-13",
+  "na_base": "true",
+  "soma_barrada": "2111077000.0",
+  "soma_E": "1034388000.0000000000",
+  "camada_D": "2_suboperandos_do_motor",
+  "soma_D": "1191191000.0000000000",
+  "componentes": [
+   {
+    "trimestre": "2023-12-31",
+    "componente_aceito": "1411102000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_014346|DFP|2023-12-31|1|135157",
+     "BR_CVM_014346|ITR|2023-09-30|2|132797"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_014346|DFP|2023-12-31|1|135157",
+    "tipo": "E1",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_014346|DFP|2023-12-31|1|135157",
+      "conta": "DRE:3.05",
+      "consolidado": true,
+      "inicio": "2023-01-01",
+      "fim": "2023-12-31",
+      "valor": "2153378000.0000000000"
+     },
+     {
+      "doc": "BR_CVM_014346|ITR|2023-09-30|2|132797",
+      "conta": "DRE:3.05",
+      "consolidado": true,
+      "inicio": "2023-01-01",
+      "fim": "2023-09-30",
+      "valor": "742276000.0000000000"
+     }
+    ],
+    "contas": "+DRE:3.05:C",
+    "linhas_E": [
+     {
+      "conta": "DRE:3.05",
+      "peso": 1,
+      "forma": "E1_anual_menos_9m",
+      "linhas": [
+       {
+        "doc": "BR_CVM_014346|DFP|2023-12-31|2|135467",
+        "inicio": "2023-01-01",
+        "fim": "2023-12-31",
+        "valor": "1076689000.0000000000",
+        "nome": "Resultado Antes do Resultado Financeiro e dos Tributos"
+       },
+       {
+        "doc": "BR_CVM_014346|ITR|2023-09-30|2|132797",
+        "inicio": "2023-01-01",
+        "fim": "2023-09-30",
+        "valor": "742276000.0000000000",
+        "nome": "Resultado Antes do Resultado Financeiro e dos Tributos"
+       }
+      ]
+     }
+    ],
+    "valor_E": "334413000.0000000000",
+    "motivo_sem_fonte": null,
+    "fonte_D": "2_suboperandos_do_motor",
+    "valor_D": "491216000.0000000000",
+    "documentos_D": "BR_CVM_014346|DFP|2023-12-31|2|135467;BR_CVM_014346|ITR|2024-09-30|1|143159",
+    "E_vs_D": "D_usa_comparativo_de_documento_posterior"
+   },
+   {
+    "trimestre": "2024-03-31",
+    "componente_aceito": "369687000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_014346|ITR|2024-03-31|1|137374"
+    ],
+    "substituido": false
+   },
+   {
+    "trimestre": "2024-06-30",
+    "componente_aceito": "261538000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_014346|ITR|2024-06-30|1|141175"
+    ],
+    "substituido": false
+   },
+   {
+    "trimestre": "2024-09-30",
+    "componente_aceito": "68750000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_014346|ITR|2024-09-30|1|143159"
+    ],
+    "substituido": false
+   }
+  ]
+ },
+ {
+  "celula": "BR_CVM_006505|2019-06-30|ebit_ttm|true",
+  "nota": "trimestre de ITR (E2, isolado da DRE)",
+  "corte": "2019-08-14",
+  "na_base": "true",
+  "soma_barrada": "145000000.0",
+  "soma_E": "156000000.0000000000",
+  "camada_D": "1_operando_do_motor",
+  "soma_D": "156000000.0000000000",
+  "componentes": [
+   {
+    "trimestre": "2018-09-30",
+    "componente_aceito": "53000000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_006505|ITR|2018-09-30|1|78262"
+    ],
+    "substituido": false
+   },
+   {
+    "trimestre": "2018-12-31",
+    "componente_aceito": "-246000000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_006505|DFP|2018-12-31|1|80761",
+     "BR_CVM_006505|ITR|2018-09-30|1|78262"
+    ],
+    "substituido": false
+   },
+   {
+    "trimestre": "2019-03-31",
+    "componente_aceito": "228000000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_006505|ITR|2019-03-31|2|82338"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_006505|ITR|2019-03-31|2|82338",
+    "tipo": "E2",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_006505|ITR|2019-03-31|2|82338",
+      "conta": "DRE:3.05",
+      "consolidado": true,
+      "inicio": "2019-01-01",
+      "fim": "2019-03-31",
+      "valor": "228000000.0000000000"
+     }
+    ],
+    "contas": "+DRE:3.05:C",
+    "linhas_E": [
+     {
+      "conta": "DRE:3.05",
+      "peso": 1,
+      "forma": "E2_isolado",
+      "linhas": [
+       {
+        "doc": "BR_CVM_006505|ITR|2019-03-31|3|86693",
+        "inicio": "2019-01-01",
+        "fim": "2019-03-31",
+        "valor": "239000000.0000000000",
+        "nome": "Resultado Antes do Resultado Financeiro e dos Tributos"
+       }
+      ]
+     }
+    ],
+    "valor_E": "239000000.0000000000",
+    "motivo_sem_fonte": null,
+    "fonte_D": "1_operando_do_motor",
+    "valor_D": "239000000.0000000000",
+    "documentos_D": "BR_CVM_006505|ITR|2019-03-31|3|86693",
+    "E_vs_D": "igual"
+   },
+   {
+    "trimestre": "2019-06-30",
+    "componente_aceito": "110000000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_006505|ITR|2019-06-30|1|86706"
+    ],
+    "substituido": false
+   }
+  ]
+ },
+ {
+  "celula": "BR_CVM_002453|2017-03-31|cfo_ttm|true",
+  "nota": "DFC (acumulado menos acumulado anterior ou anual menos 9M)",
+  "corte": "2017-05-15",
+  "na_base": "true",
+  "soma_barrada": "1141730000.0",
+  "soma_E": "2589048000.0000000000",
+  "camada_D": "2_suboperandos_do_motor",
+  "soma_D": "2589048000.0000000000",
+  "componentes": [
+   {
+    "trimestre": "2016-06-30",
+    "componente_aceito": "985135000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_002453|ITR|2016-03-31|1|56512",
+     "BR_CVM_002453|ITR|2016-06-30|1|59109"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_002453|ITR|2016-03-31|1|56512;BR_CVM_002453|ITR|2016-06-30|1|59109",
+    "tipo": "E2",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_002453|ITR|2016-03-31|1|56512",
+      "conta": "DFC_MI:6.01",
+      "consolidado": true,
+      "inicio": "2016-01-01",
+      "fim": "2016-03-31",
+      "valor": "599737000.0000000000"
+     },
+     {
+      "doc": "BR_CVM_002453|ITR|2016-06-30|1|59109",
+      "conta": "DFC_MI:6.01",
+      "consolidado": true,
+      "inicio": "2016-01-01",
+      "fim": "2016-06-30",
+      "valor": "1584872000.0000000000"
+     }
+    ],
+    "contas": "+DFC_MI:6.01:C",
+    "linhas_E": [
+     {
+      "conta": "DFC_MI:6.01",
+      "peso": 1,
+      "forma": "E2_acumulado_menos_anterior",
+      "linhas": [
+       {
+        "doc": "BR_CVM_002453|ITR|2016-06-30|3|64533",
+        "inicio": "2016-01-01",
+        "fim": "2016-06-30",
+        "valor": "112608000.0000000000",
+        "nome": "Caixa Líquido Atividades Operacionais"
+       },
+       {
+        "doc": "BR_CVM_002453|ITR|2016-03-31|3|64532",
+        "inicio": "2016-01-01",
+        "fim": "2016-03-31",
+        "valor": "-847581000.0000000000",
+        "nome": "Caixa Líquido Atividades Operacionais"
+       }
+      ]
+     }
+    ],
+    "valor_E": "960189000.0000000000",
+    "motivo_sem_fonte": null,
+    "fonte_D": "1_operando_do_motor",
+    "valor_D": "960189000.0000000000",
+    "documentos_D": "BR_CVM_002453|ITR|2016-06-30|3|64533;BR_CVM_002453|ITR|2017-03-31|1|65747",
+    "E_vs_D": "igual"
+   },
+   {
+    "trimestre": "2016-09-30",
+    "componente_aceito": "935788000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_002453|ITR|2016-06-30|2|60911",
+     "BR_CVM_002453|ITR|2016-09-30|1|60909"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_002453|ITR|2016-06-30|2|60911;BR_CVM_002453|ITR|2016-09-30|1|60909",
+    "tipo": "E2",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_002453|ITR|2016-09-30|1|60909",
+      "conta": "DFC_MI:6.01",
+      "consolidado": true,
+      "inicio": "2016-01-01",
+      "fim": "2016-09-30",
+      "valor": "2520660000.0000000000"
+     },
+     {
+      "doc": "BR_CVM_002453|ITR|2016-06-30|2|60911",
+      "conta": "DFC_MI:6.01",
+      "consolidado": true,
+      "inicio": "2016-01-01",
+      "fim": "2016-06-30",
+      "valor": "1584872000.0000000000"
+     }
+    ],
+    "contas": "+DFC_MI:6.01:C",
+    "linhas_E": [
+     {
+      "conta": "DFC_MI:6.01",
+      "peso": 1,
+      "forma": "E2_acumulado_menos_anterior",
+      "linhas": [
+       {
+        "doc": "BR_CVM_002453|ITR|2016-09-30|2|64534",
+        "inicio": "2016-01-01",
+        "fim": "2016-09-30",
+        "valor": "228694000.0000000000",
+        "nome": "Caixa Líquido Atividades Operacionais"
+       },
+       {
+        "doc": "BR_CVM_002453|ITR|2016-06-30|3|64533",
+        "inicio": "2016-01-01",
+        "fim": "2016-06-30",
+        "valor": "112608000.0000000000",
+        "nome": "Caixa Líquido Atividades Operacionais"
+       }
+      ]
+     }
+    ],
+    "valor_E": "116086000.0000000000",
+    "motivo_sem_fonte": null,
+    "fonte_D": "2_suboperandos_do_motor",
+    "valor_D": "116086000.0000000000",
+    "documentos_D": "BR_CVM_002453|ITR|2016-06-30|3|64533;BR_CVM_002453|ITR|2016-09-30|2|64534",
+    "E_vs_D": "igual"
+   },
+   {
+    "trimestre": "2016-12-31",
+    "componente_aceito": "-1307277000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_002453|DFP|2016-12-31|1|64232",
+     "BR_CVM_002453|ITR|2016-09-30|1|60909"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_002453|ITR|2016-09-30|1|60909",
+    "tipo": "E1",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_002453|ITR|2016-09-30|1|60909",
+      "conta": "DFC_MI:6.01",
+      "consolidado": true,
+      "inicio": "2016-01-01",
+      "fim": "2016-09-30",
+      "valor": "2520660000.0000000000"
+     },
+     {
+      "doc": "BR_CVM_002453|DFP|2016-12-31|1|64232",
+      "conta": "DFC_MI:6.01",
+      "consolidado": true,
+      "inicio": "2016-01-01",
+      "fim": "2016-12-31",
+      "valor": "1213383000.0000000000"
+     }
+    ],
+    "contas": "+DFC_MI:6.01:C",
+    "linhas_E": [
+     {
+      "conta": "DFC_MI:6.01",
+      "peso": 1,
+      "forma": "E1_anual_menos_9m",
+      "linhas": [
+       {
+        "doc": "BR_CVM_002453|DFP|2016-12-31|1|64232",
+        "inicio": "2016-01-01",
+        "fim": "2016-12-31",
+        "valor": "1213383000.0000000000",
+        "nome": "Caixa Líquido Atividades Operacionais"
+       },
+       {
+        "doc": "BR_CVM_002453|ITR|2016-09-30|2|64534",
+        "inicio": "2016-01-01",
+        "fim": "2016-09-30",
+        "valor": "228694000.0000000000",
+        "nome": "Caixa Líquido Atividades Operacionais"
+       }
+      ]
+     }
+    ],
+    "valor_E": "984689000.0000000000",
+    "motivo_sem_fonte": null,
+    "fonte_D": "2_suboperandos_do_motor",
+    "valor_D": "984689000.0000000000",
+    "documentos_D": "BR_CVM_002453|DFP|2016-12-31|1|64232;BR_CVM_002453|ITR|2016-09-30|2|64534",
+    "E_vs_D": "igual"
+   },
+   {
+    "trimestre": "2017-03-31",
+    "componente_aceito": "528084000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_002453|ITR|2017-03-31|1|65747"
+    ],
+    "substituido": false
+   }
+  ]
+ },
+ {
+  "celula": "BR_CVM_004030|2017-03-31|discontinued_profit_ttm|true",
+  "nota": "E difere da camada 1 da parte D",
+  "corte": "2017-12-26",
+  "na_base": "false",
+  "soma_barrada": "-9759000.0",
+  "soma_E": "-9759000.0000000000",
+  "camada_D": "1_operando_do_motor",
+  "soma_D": "-9894000.0000000000",
+  "componentes": [
+   {
+    "trimestre": "2016-06-30",
+    "componente_aceito": "0E-10",
+    "documentos_do_componente": [
+     "BR_CVM_004030|ITR|2016-06-30|1|59179"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_004030|ITR|2016-06-30|1|59179",
+    "tipo": "E2",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_004030|ITR|2016-06-30|1|59179",
+      "conta": "DRE:3.10",
+      "consolidado": true,
+      "inicio": "2016-04-01",
+      "fim": "2016-06-30",
+      "valor": "0E-10"
+     }
+    ],
+    "contas": "+DRE:3.10:C",
+    "linhas_E": [
+     {
+      "conta": "DRE:3.10",
+      "peso": 1,
+      "forma": "E2_isolado",
+      "linhas": [
+       {
+        "doc": "BR_CVM_004030|ITR|2016-06-30|3|69334",
+        "inicio": "2016-04-01",
+        "fim": "2016-06-30",
+        "valor": "0E-10",
+        "nome": "Resultado Líquido de Operações Descontinuadas"
+       }
+      ]
+     }
+    ],
+    "valor_E": "0E-10",
+    "motivo_sem_fonte": null,
+    "fonte_D": "1_operando_do_motor",
+    "valor_D": "-135000.0000000000",
+    "documentos_D": "BR_CVM_004030|ITR|2017-06-30|1|70662",
+    "E_vs_D": "D_usa_comparativo_de_documento_posterior"
+   },
+   {
+    "trimestre": "2016-09-30",
+    "componente_aceito": "-6984000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_004030|ITR|2016-09-30|1|60926"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_004030|ITR|2016-09-30|1|60926",
+    "tipo": "E2",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_004030|ITR|2016-09-30|1|60926",
+      "conta": "DRE:3.10",
+      "consolidado": true,
+      "inicio": "2016-07-01",
+      "fim": "2016-09-30",
+      "valor": "-6984000.0000000000"
+     }
+    ],
+    "contas": "+DRE:3.10:C",
+    "linhas_E": [
+     {
+      "conta": "DRE:3.10",
+      "peso": 1,
+      "forma": "E2_isolado",
+      "linhas": [
+       {
+        "doc": "BR_CVM_004030|ITR|2016-09-30|2|69335",
+        "inicio": "2016-07-01",
+        "fim": "2016-09-30",
+        "valor": "-6984000.0000000000",
+        "nome": "Resultado Líquido de Operações Descontinuadas"
+       }
+      ]
+     }
+    ],
+    "valor_E": "-6984000.0000000000",
+    "motivo_sem_fonte": null,
+    "fonte_D": "1_operando_do_motor",
+    "valor_D": "-6984000.0000000000",
+    "documentos_D": "BR_CVM_004030|ITR|2017-09-30|1|70663",
+    "E_vs_D": "igual"
+   },
+   {
+    "trimestre": "2016-12-31",
+    "componente_aceito": "-2775000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_004030|DFP|2016-12-31|1|69331",
+     "BR_CVM_004030|ITR|2016-09-30|1|60926"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_004030|ITR|2016-09-30|1|60926",
+    "tipo": "E1",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_004030|DFP|2016-12-31|1|69331",
+      "conta": "DRE:3.10",
+      "consolidado": true,
+      "inicio": "2016-01-01",
+      "fim": "2016-12-31",
+      "valor": "-9561000.0000000000"
+     },
+     {
+      "doc": "BR_CVM_004030|ITR|2016-09-30|1|60926",
+      "conta": "DRE:3.10",
+      "consolidado": true,
+      "inicio": "2016-01-01",
+      "fim": "2016-09-30",
+      "valor": "-6786000.0000000000"
+     }
+    ],
+    "contas": "+DRE:3.10:C",
+    "linhas_E": [
+     {
+      "conta": "DRE:3.10",
+      "peso": 1,
+      "forma": "E1_anual_menos_9m",
+      "linhas": [
+       {
+        "doc": "BR_CVM_004030|DFP|2016-12-31|1|69331",
+        "inicio": "2016-01-01",
+        "fim": "2016-12-31",
+        "valor": "-9561000.0000000000",
+        "nome": "Resultado Líquido de Operações Descontinuadas"
+       },
+       {
+        "doc": "BR_CVM_004030|ITR|2016-09-30|2|69335",
+        "inicio": "2016-01-01",
+        "fim": "2016-09-30",
+        "valor": "-6786000.0000000000",
+        "nome": "Resultado Líquido de Operações Descontinuadas"
+       }
+      ]
+     }
+    ],
+    "valor_E": "-2775000.0000000000",
+    "motivo_sem_fonte": null,
+    "fonte_D": "1_operando_do_motor",
+    "valor_D": "-2775000.0000000000",
+    "documentos_D": "BR_CVM_004030|DFP|2016-12-31|1|69331;BR_CVM_004030|ITR|2017-09-30|1|70663",
+    "E_vs_D": "igual"
+   },
+   {
+    "trimestre": "2017-03-31",
+    "componente_aceito": "0E-10",
+    "documentos_do_componente": [
+     "BR_CVM_004030|ITR|2017-03-31|1|70661"
+    ],
+    "substituido": false
+   }
+  ]
+ },
+ {
+  "celula": "BR_CVM_008427|2022-09-30|net_income_owners_ttm|true",
+  "nota": "sem fonte",
+  "corte": "2022-11-11",
+  "na_base": "false",
+  "soma_barrada": "-37999000.0",
+  "soma_E": null,
+  "camada_D": null,
+  "soma_D": null,
+  "componentes": [
+   {
+    "trimestre": "2021-12-31",
+    "componente_aceito": "-17223000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_008427|DFP|2021-12-31|1|113050",
+     "BR_CVM_008427|ITR|2021-09-30|2|109752"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_008427|DFP|2021-12-31|1|113050",
+    "tipo": "E1",
+    "linhas_origem": [
+     {
+      "doc": "BR_CVM_008427|DFP|2021-12-31|1|113050",
+      "conta": "DRE:3.11.01",
+      "consolidado": true,
+      "inicio": "2021-01-01",
+      "fim": "2021-12-31",
+      "valor": "0E-10"
+     },
+     {
+      "doc": "BR_CVM_008427|ITR|2021-09-30|2|109752",
+      "conta": "DRE:3.11.01",
+      "consolidado": true,
+      "inicio": "2021-01-01",
+      "fim": "2021-09-30",
+      "valor": "-11226000.0000000000"
+     }
+    ],
+    "contas": null,
+    "linhas_E": null,
+    "valor_E": null,
+    "motivo_sem_fonte": "composicao_nao_reproduzida",
+    "fonte_D": null,
+    "valor_D": null,
+    "documentos_D": "?4e91f0e3;?ac71861e",
+    "E_vs_D": null
+   },
+   {
+    "trimestre": "2022-03-31",
+    "componente_aceito": "-14735000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_008427|ITR|2022-03-31|1|115331"
+    ],
+    "substituido": false
+   },
+   {
+    "trimestre": "2022-06-30",
+    "componente_aceito": "905000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_008427|ITR|2022-06-30|1|119707"
+    ],
+    "substituido": false
+   },
+   {
+    "trimestre": "2022-09-30",
+    "componente_aceito": "-6946000.0000000000",
+    "documentos_do_componente": [
+     "BR_CVM_008427|ITR|2022-09-30|1|121992"
+    ],
+    "substituido": false
+   }
+  ]
+ }
+]

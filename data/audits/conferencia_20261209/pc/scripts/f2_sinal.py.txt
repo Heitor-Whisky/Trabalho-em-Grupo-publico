@@ -1,0 +1,96 @@
+"""Parte F2.3 (complemento): exposição à mistura de bases na releitura. A E e a conferência de folhas não veem o caso 015539 (mesma conta e
+mesmo nome, conteúdo reclassificado). Aqui: (1) trimestres relidos com sinal oposto ao aceito; (2) células com soma relida de sinal oposto à
+barrada e variáveis de sinal fixo que ficam negativas; (3) trimestres relidos por uma diferença de dois documentos (annual_minus_nine_months em
+qualquer nível) em que todas as linhas mudadas estão de um lado só e o documento do outro lado não tem versão posterior até o corte.
+Só leitura."""
+import json, sys
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f2')
+G = json.loads((OUT / 'guard_6tabelas.json').read_text('utf8'))
+RR, LATER = G['reread_in_force'], G['superseded']
+T = pl.read_csv(OUT / 'f2_3_trimestres.csv', infer_schema_length=0).filter(pl.col('relido').is_not_null())
+C = pl.read_csv(OUT / 'f2_3_celulas.csv', infer_schema_length=0)
+TR = pl.read_parquet(OUT / 'trimestres_trilha_408.parquet')
+CALC = {k: json.loads(c) for k, c in pl.read_parquet(OUT / 'celulas_barradas_408.parquet').iter_rows()}
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+DOC = {cid: e['document_key'] for cid, e in RR['rows'].items()}
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+need = sorted({x for f in T['folhas'] for x in (f.split(';') if f else [])})
+lk = {}
+for t in ('current', 'basic', 'legacy'):
+    for cid, dk in pl.scan_parquet(INS / f'{t}_candidate_accounts_v17.parquet').filter(pl.col('canonical_id').is_in(need)).select('canonical_id', 'document_key').collect().iter_rows():
+        lk.setdefault(cid, dk)
+sgn = lambda x: (x > 0) - (x < 0)
+res = {}
+flip = T.filter(pl.struct('relido', 'comp_value').map_elements(lambda s: sgn(Decimal(s['relido'])) * sgn(Decimal(s['comp_value'])) < 0, return_dtype=pl.Boolean))
+res['trimestres_sinal_oposto'] = {'n': flip.height, 'variaveis': dict(Counter(flip['variable'])),
+                                  'lista': flip.select('k', 'quarter', 'comp_value', 'relido', 'valor_E').to_dicts()}
+ok = C.filter(pl.col('todos_relidos') == 'true')
+cf = ok.filter(pl.struct('soma_relida', 'soma_barrada').map_elements(lambda s: sgn(Decimal(s['soma_relida'])) * sgn(Decimal(s['soma_barrada'])) < 0, return_dtype=pl.Boolean))
+res['celulas_sinal_oposto'] = {'n': cf.height, 'na_base': cf.filter(pl.col('na_base') == 'true').height,
+                               'lista': cf.select('k', 'na_base', 'soma_barrada', 'soma_relida', 'soma_E').to_dicts()}
+fixed = ok.filter(pl.col('k').str.contains(r'\|(round7__)?(capex|dda|revenue|net_revenue)[a-z_]*\|') &
+                  pl.struct('soma_relida', 'soma_barrada').map_elements(lambda s: Decimal(s['soma_relida']) < 0 <= Decimal(s['soma_barrada']), return_dtype=pl.Boolean))
+res['sinal_fixo_que_fica_negativo'] = {'n': fixed.height, 'na_base': fixed.filter(pl.col('na_base') == 'true').height,
+                                       'lista': fixed.select('k', 'na_base', 'soma_barrada', 'soma_relida').to_dicts()}
+
+
+def diffs(node, out):
+    if isinstance(node, dict):
+        if node.get('method') == 'annual_minus_nine_months' and isinstance(node.get('inputs'), list):
+            out.append(node)
+        for v in node.values():
+            diffs(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            diffs(v, out)
+    return out
+
+
+def leaves(node, acc):
+    if isinstance(node, dict):
+        if node.get('method') == 'reported' and isinstance(node.get('equivalent_candidates'), list):
+            acc.update(node['equivalent_candidates'])
+        for v in node.values():
+            leaves(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            leaves(v, acc)
+    return acc
+
+
+rows = []
+for r in T.iter_rows(named=True):
+    changed = set(r['linhas_mudadas'].split(';')) if r['linhas_mudadas'] else set()
+    if not changed:
+        continue
+    comp = [x for x in CALC[r['k']]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == r['quarter']][0]
+    root = json.loads(TEXT[(comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256'])])
+    for d in diffs(root, []):
+        a, n = (leaves(d['inputs'][0], set()), leaves(d['inputs'][1], set())) if len(d['inputs']) == 2 else (set(), set())
+        ca, cn = a & changed, n & changed
+        if not (ca or cn) or (ca and cn):
+            continue
+        other = n if ca else a
+        odocs = {lk.get(x) for x in other}
+        restated = any(dk in LATER and LATER[dk] <= r['cutoff'] for dk in odocs)
+        rows.append({'k': r['k'], 'quarter': r['quarter'], 'variable': r['variable'], 'lado_mudado': 'anual' if ca else 'nove_meses',
+                     'outro_lado_reapresentado_ate_corte': restated, 'outro_documento': ';'.join(sorted(x for x in odocs if x)),
+                     'comp_value': r['comp_value'], 'relido': r['relido'], 'valor_E': r['valor_E']})
+D = pl.DataFrame(rows, infer_schema_length=None)
+D.write_csv(OUT / 'f2_3_diferencas_um_lado.csv')
+exp = D.filter(~pl.col('outro_lado_reapresentado_ate_corte'))
+res['diferenca_com_um_lado_mudado'] = {'trimestres': D.select('k', 'quarter').unique().height,
+                                       'outro_lado_sem_versao_posterior_ate_corte': {'trimestres': exp.select('k', 'quarter').unique().height,
+                                           'celulas': exp['k'].n_unique(), 'por_variavel': dict(Counter(exp['variable'])),
+                                           'por_lado': dict(Counter(exp['lado_mudado']))}}
+celx = set(exp['k'])
+res['diferenca_com_um_lado_mudado']['outro_lado_sem_versao_posterior_ate_corte']['celulas_na_base'] = C.filter(pl.col('k').is_in(list(celx)) & (pl.col('na_base') == 'true')).height
+(OUT / 'resumo_f2_3_sinal.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps({k: ({x: y for x, y in v.items() if x != 'lista'} if isinstance(v, dict) else v) for k, v in res.items()}, ensure_ascii=False, indent=1))
+for x in res['trimestres_sinal_oposto']['lista']: print(x)
+for x in res['celulas_sinal_oposto']['lista']: print(x)

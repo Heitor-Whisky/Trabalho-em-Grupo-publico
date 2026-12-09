@@ -1,0 +1,67 @@
+"""Parte I4: contagens do passo 3 e as células-foco. Lê as saídas da I3 e, para a visão reapresentada (onde a trava não marca nada), a trilha
+restated/reintegrado da rodada4 (igual ao contrato A, controle da I3 com 0 diferenças) nas células que leem os gêmeos. Só leitura."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.services import accepted_quarters as aq
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i')
+res = {}
+M = pl.concat([pl.read_csv(OUT / f'i3_celulas_marcadas_{v}.csv', infer_schema_length=0) for v in ('pit', 'restated')], how='diagonal_relaxed')
+D = pl.read_csv(OUT / 'i3_mudancas_pit.csv', infer_schema_length=0)
+for (view, var), g in M.group_by('visao', 'variante', maintain_order=True):
+    d = D.filter((pl.col('visao') == view) & (pl.col('variante') == var)) if view == 'pit' else D.clear()
+    t = lambda c: int((g[c] == 'true').sum())
+    res[f'{view} {var}'] = {
+        'celulas_ttm_com_marca_da_trava': g.height,
+        'rota_do_acumulado_barrada': t('rota_acumulado_barrada'), 'soma_do_motor_barrada': t('rota_soma_motor_barrada'),
+        'soma_dos_trimestres_aceitos_barrada': t('soma_aceitos_barrada'),
+        'valores_ttm_retirados': int(((g['valor_antes'].is_not_null()) & (g['valor_depois'].is_null())).sum()),
+        'valores_ttm_trocados': int(((g['valor_antes'].is_not_null()) & (g['valor_depois'].is_not_null()) & (g['valor_antes'] != g['valor_depois'])).sum()),
+        'valores_ttm_novos': int(((g['valor_antes'].is_null()) & (g['valor_depois'].is_not_null())).sum()),
+        'preenchidas_por_accumulated_route_confirmed_by_next_quarterly_document': int((g['formula_depois'] == aq.CONFIRMED_ROUTE).sum()),
+        'por_estado_no_corte': dict(g.group_by('estado_veredito_no_corte').len().iter_rows()),
+        'linhas_que_mudam_todas_as_variaveis': d.height, 'variaveis_ttm_que_mudam': int(d['variable'].str.ends_with('_ttm').sum()) if d.height else 0,
+        'valores_retirados_todas_as_variaveis': int((d['valor_antes'].is_not_null() & d['valor_depois'].is_null()).sum()) if d.height else 0,
+        'valores_trocados_todas_as_variaveis': int((d['valor_antes'].is_not_null() & d['valor_depois'].is_not_null()).sum()) if d.height else 0,
+        'mudancas_por_companhia': dict(d.group_by('company_id').len().sort('company_id').iter_rows()) if d.height else {}}
+# células-foco nas duas variantes (pit)
+foco = M.filter(pl.col('visao') == 'pit').filter(
+    ((pl.col('company_id') == 'BR_CVM_004448') & (pl.col('reference_date') == '2025-06-30'))
+    | ((pl.col('company_id') == 'BR_CVM_008893') & pl.col('reference_date').is_in(['2023-06-30', '2023-09-30', '2023-12-31', '2024-03-31'])))
+foco.write_csv(OUT / 'i4_celulas_foco_pit.csv')
+# visão reapresentada: células que leem gêmeos, valor e rota na trilha
+H = pl.read_csv(OUT / 'i3_celulas_que_leem_listadas_ou_gemeos_restated.csv', infer_schema_length=0)
+keys = H.select('company_id', 'reference_date', 'variable').unique()
+tr = (pl.scan_parquet(R4 / 'restated/reintegrado/analytical_long.parquet').filter(pl.col('company_id').is_in(keys['company_id'].unique().to_list())
+      & pl.col('variable').is_in(keys['variable'].unique().to_list()))
+      .select('company_id', pl.col('reference_date').str.slice(0, 10), 'knowledge_date', 'variable', 'value_decimal', 'formula', 'calculation_json').collect()
+      .join(keys, on=['company_id', 'reference_date', 'variable']))
+rows = []
+for r in tr.iter_rows(named=True):
+    calc = json.loads(r['calculation_json'] or '{}')
+    sel = aq._ttm_selection(calc, r['reference_date']) or {}
+    hits = H.filter((pl.col('company_id') == r['company_id']) & (pl.col('reference_date') == r['reference_date']) & (pl.col('variable') == r['variable']))
+    where = []
+    for key in ('accumulated_route', 'quarter_sum_route', 'reported_route'):
+        o = set((sel.get(key) or {}).get('origins') or []) if isinstance(sel.get(key), dict) else set()
+        if o & set(hits['canonical_id']):
+            where.append(key)
+    rows.append({'company_id': r['company_id'], 'reference_date': r['reference_date'], 'knowledge_date': r['knowledge_date'][:10], 'variable': r['variable'],
+                 'valor': r['value_decimal'], 'formula': r['formula'], 'selected_route': sel.get('selected_route'),
+                 'rota_acumulado': (sel.get('accumulated_route') or {}).get('value') if isinstance(sel.get('accumulated_route'), dict) else None,
+                 'rota_soma_motor': (sel.get('quarter_sum_route') or {}).get('value') if isinstance(sel.get('quarter_sum_route'), dict) else None,
+                 'rotas_que_leem_o_gemeo': ';'.join(where), 'gemeos': ';'.join(sorted(hits['documento_do_gemeo'].drop_nulls().unique().to_list())),
+                 'listadas': ';'.join(sorted(hits.filter(pl.col('tipo') == 'listada')['canonical_id'].str.slice(0, 10).to_list()))})
+RS = pl.DataFrame(rows, infer_schema_length=None).sort('company_id', 'reference_date', 'variable')
+RS.write_csv(OUT / 'i4_reapresentada_celulas_que_leem_gemeos.csv')
+res['reapresentada_celulas_ttm_que_leem_gemeos'] = RS.filter(pl.col('gemeos') != '').height
+res['reapresentada_celulas_ttm_com_gemeo_numa_rota'] = RS.filter(pl.col('rotas_que_leem_o_gemeo') != '').height
+(OUT / 'resumo_i4.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))
+pl.Config.set_tbl_rows(100); pl.Config.set_tbl_width_chars(400); pl.Config.set_fmt_str_lengths(45); pl.Config.set_tbl_cols(30); pl.Config.set_tbl_formatting('ASCII_MARKDOWN')
+print(foco.select('variante', 'company_id', 'reference_date', 'knowledge_date', 'variable', 'valor_antes', 'formula_antes', 'valor_depois', 'formula_depois',
+                  'rota_acumulado_valor', 'rota_soma_motor_valor', 'candidato_valor', 'estado_veredito_no_corte'))
+print(RS.filter(pl.col('rotas_que_leem_o_gemeo') != '').select('company_id', 'reference_date', 'variable', 'valor', 'formula', 'rota_acumulado', 'rota_soma_motor', 'rotas_que_leem_o_gemeo', 'gemeos'))

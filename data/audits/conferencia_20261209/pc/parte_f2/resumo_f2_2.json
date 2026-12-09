@@ -1,0 +1,126 @@
+{
+ "guard": "versao_substituida_20261209-844b6a3c7fe8",
+ "selected_barradas_408": {
+  "celulas": 742,
+  "sem_round7": 578,
+  "linhas_companhia_data": 164,
+  "companhias": 67,
+  "na_base_celulas": 489,
+  "na_base_linhas": 97,
+  "na_base_companhias": 43
+ },
+ "selected_barradas_401_controle": {
+  "celulas": 731,
+  "sem_round7": 569,
+  "linhas_companhia_data": 159,
+  "companhias": 64,
+  "na_base_celulas": 483,
+  "na_base_linhas": 94,
+  "na_base_companhias": 41
+ },
+ "entram": {
+  "celulas": 11,
+  "sem_round7": 9,
+  "linhas_companhia_data": 5,
+  "companhias": 3,
+  "na_base_celulas": 6,
+  "na_base_linhas": 3,
+  "na_base_companhias": 2
+ },
+ "saem": {
+  "celulas": 0,
+  "sem_round7": 0,
+  "linhas_companhia_data": 0,
+  "companhias": 0,
+  "na_base_celulas": 0,
+  "na_base_linhas": 0,
+  "na_base_companhias": 0
+ },
+ "entram_lista": [
+  {
+   "k": "BR_CVM_008192|2013-09-30|net_income_owners_ttm|true",
+   "na_base": false,
+   "sum_value": "2800000.0000000000",
+   "docs_408": "{\"BR_CVM_008192|DFP|2012-12-31|1|25663\": \"2013-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_012572|2026-03-31|ebit_ttm|true",
+   "na_base": true,
+   "sum_value": "-9987000.0000000000",
+   "docs_408": "{\"BR_CVM_012572|DFP|2025-12-31|1|155947\": \"2026-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_012572|2026-03-31|profit_before_tax_ttm|true",
+   "na_base": true,
+   "sum_value": "-17565000.0000000000",
+   "docs_408": "{\"BR_CVM_012572|DFP|2025-12-31|1|155947\": \"2026-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_012572|2026-06-30|ebit_ttm|true",
+   "na_base": false,
+   "sum_value": "-7632000.0000000000",
+   "docs_408": "{\"BR_CVM_012572|DFP|2025-12-31|1|155947\": \"2026-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_012572|2026-06-30|profit_before_tax_ttm|true",
+   "na_base": false,
+   "sum_value": "-15874000.0000000000",
+   "docs_408": "{\"BR_CVM_012572|DFP|2025-12-31|1|155947\": \"2026-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_012572|2026-03-31|round7__ebit_ttm|true",
+   "na_base": true,
+   "sum_value": "-9987000.0000000000",
+   "docs_408": "{\"BR_CVM_012572|DFP|2025-12-31|1|155947\": \"2026-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_012572|2026-03-31|net_income_total_ttm|true",
+   "na_base": true,
+   "sum_value": "-17565000.0000000000",
+   "docs_408": "{\"BR_CVM_012572|DFP|2025-12-31|1|155947\": \"2026-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_012572|2026-06-30|round7__ebit_ttm|true",
+   "na_base": false,
+   "sum_value": "-7632000.0000000000",
+   "docs_408": "{\"BR_CVM_012572|DFP|2025-12-31|1|155947\": \"2026-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_012572|2026-06-30|net_income_total_ttm|true",
+   "na_base": false,
+   "sum_value": "-15874000.0000000000",
+   "docs_408": "{\"BR_CVM_012572|DFP|2025-12-31|1|155947\": \"2026-04-01\"}"
+  },
+  {
+   "k": "BR_CVM_025534|2022-03-31|net_income_owners_ttm|true",
+   "na_base": true,
+   "sum_value": "-54856000.0000000000",
+   "docs_408": "{\"BR_CVM_025534|ITR|2021-09-30|1|110194\": \"2022-01-19\"}"
+  },
+  {
+   "k": "BR_CVM_025534|2022-06-30|net_income_owners_ttm|true",
+   "na_base": true,
+   "sum_value": "-54856000.0000000000",
+   "docs_408": "{\"BR_CVM_025534|ITR|2021-09-30|1|110194\": \"2022-01-19\"}"
+  }
+ ],
+ "saem_lista": [],
+ "todas_decisoes_408": {
+  "existing_valid_route_preserved": 5055,
+  "selected": 742,
+  "presentation_break_accumulated_route": 8,
+  "candidate_restricted": 16,
+  "presentation_break_proven_value": 6
+ },
+ "trimestres_substituidos_408": 1180,
+ "trimestres_401_parte_D": 1169,
+ "trimestres_novos": 11,
+ "trimestres_que_saem": 0,
+ "trimestres_com_documento_novo_da_trava": 11,
+ "celulas_antigas_com_trimestre_a_mais": 0,
+ "trilha": {
+  "linhas_na_chave": 769,
+  "chaves_distintas": 769,
+  "trimestres_achados_pelo_sha": 1180
+ }
+}

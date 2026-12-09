@@ -1,0 +1,383 @@
+"""Parte H: a regra "só com prova do lado que não mudou" medida nos 1.180 trimestres substituídos da F2 (742 células).
+
+Definição (igual para todas as companhias). Num trimestre relido que é uma diferença de dois períodos (annual_minus_nine_months,
+compatible_ytd_difference, compatible_fiscal_ytd_difference; pesos [1, -1], cada lado uma folha 'reported'), quando as linhas de um lado
+mudam na versão vigente no corte e as do outro não mudam, a releitura só vale com PROVA: uma linha da mesma companhia, demonstração,
+escopo (consolidado), conta (seção do código, 6.02, e nome normalizado; o código das subcontas da DFC muda entre documentos)
+e janela (início e fim), num documento entregue DEPOIS da versão vigente do lado
+que mudou e até o corte da célula, com valor disponível e única no documento. Vale a mais recente.
+  H-igual: valor igual ao do lado que não mudou -> vale.  H-difere: diferente -> barrado.  H-sem-prova: não há linha -> barrado.
+Linha "mudada": está nas linhas_mudadas da F2.3 e o valor na versão vigente no corte é diferente do aceito.
+Só o caminho ativo da linhagem é percorrido, como em version_in_force._walk (pesos diferentes de zero, 'reported'/'selected').
+Precedência no trimestre: nao_relido > H-difere > H-sem-prova > dois lados > H-igual > nao_e_diferenca > nada_muda.
+H' (variante): em H-difere, relido + peso do caminho x peso do lado x (linha posterior - lado que não mudou).
+Só leitura; nada é baixado. Rodar com cwd em C:/motor_execucoes/conferencia_20261209."""
+import json, statistics, unicodedata, re
+from collections import Counter, defaultdict
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+F2 = S / 'parte_f2'
+OUT = S / 'parte_h'
+OUT.mkdir(exist_ok=True)
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+G = json.loads((F2 / 'guard_6tabelas.json').read_text('utf8'))
+RR, LATER, STATEMENTS = G['reread_in_force'], G['superseded'], G['statements']
+T = pl.read_csv(F2 / 'f2_3_trimestres.csv', infer_schema_length=0)
+C = pl.read_csv(F2 / 'f2_3_celulas.csv', infer_schema_length=0)
+SINAL = json.loads((F2 / 'resumo_f2_3_sinal.json').read_text('utf8'))
+TR = pl.read_parquet(F2 / 'trimestres_trilha_408.parquet')
+CALC = {k: json.loads(c) for k, c in pl.read_parquet(F2 / 'celulas_barradas_408.parquet').iter_rows()}
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+DIFF = {'annual_minus_nine_months', 'compatible_ytd_difference', 'compatible_fiscal_ytd_difference'}
+TOL = Decimal(4000)  # research_source_scale_allowance:research-scale4 (a tolerância que a linhagem registra)
+
+# ---- linhas das seis tabelas, só das companhias das células ----
+COMPANIES = sorted({k.split('|')[0] for k in C['k']})
+DOCS = pl.read_parquet(INS / 'documents_v16.parquet').select('document_key', 'company_id', 'document_type', 'reference_date', 'filing_version', 'filing_date')
+FILED = dict(DOCS.select('document_key', 'filing_date').iter_rows())
+cols = ['canonical_id', 'company_id', 'document_key', 'statement_type', 'consolidated', 'account_code', 'account_name', 'start_date', 'end_date',
+        'exercise_order', 'quality_status', 'analytic_value', 'filing_date']
+parts = []
+for suffix in ('', '_reapresentado'):
+    for stage in ('basic', 'legacy', 'current'):
+        parts.append(pl.scan_parquet(INS / f'{stage}_candidate_accounts_v17{suffix}.parquet')
+                     .filter(pl.col('company_id').is_in(COMPANIES) & pl.col('statement_type').is_in(STATEMENTS)).select(cols)
+                     .with_columns(pl.col('start_date').str.slice(0, 10), pl.col('end_date').str.slice(0, 10)).collect())
+A = pl.concat(parts, how='vertical_relaxed').unique('canonical_id', keep='first', maintain_order=True)
+del parts
+A = A.with_columns(pl.col('document_key').replace_strict(FILED, default=None).alias('filed_doc'), pl.col('filing_date').str.slice(0, 10).alias('filed_row'))
+DIVERGE = A.filter(pl.col('filed_doc').is_not_null() & pl.col('filed_row').is_not_null() & (pl.col('filed_doc') != pl.col('filed_row'))).select('document_key').unique().height
+A = A.with_columns(pl.coalesce('filed_doc', 'filed_row').alias('filed'))
+print('linhas', A.height, 'sem data em documents_v16', A['filed_doc'].null_count(), 'sem data nenhuma', A['filed'].null_count(), 'documentos com data divergente', DIVERGE)
+for dk, f in A.filter(pl.col('filed_doc').is_null()).select('document_key', 'filed').unique().iter_rows():
+    FILED.setdefault(dk, f)
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', s or '')
+    return re.sub(r'\s+', ' ', ''.join(c for c in s if not unicodedata.combining(c))).strip().lower()
+
+
+ROWS = {}   # canonical_id -> info
+WIN = defaultdict(list)       # (companhia, demonstração, consolidado, seção, nome, início, fim) -> linhas
+WIN_CODE = defaultdict(list)  # (companhia, demonstração, consolidado, código, início, fim) -> linhas (só para contar)
+sec = lambda code: '.'.join((code or '').split('.')[:2])
+for r in A.iter_rows(named=True):
+    r['nome'] = norm(r['account_name'])
+    ROWS[r['canonical_id']] = r
+    WIN[(r['company_id'], r['statement_type'], r['consolidated'], sec(r['account_code']), r['nome'], r['start_date'], r['end_date'])].append(r)
+    WIN_CODE[(r['company_id'], r['statement_type'], r['consolidated'], r['account_code'], r['start_date'], r['end_date'])].append(r)
+del A
+
+
+def in_force_filed(origin, cutoff):
+    """Data de entrega da versão vigente no corte do documento de uma linha mudada."""
+    e = RR['rows'][origin]
+    filed = FILED.get(e['document_key'])
+    for f, _ in RR['versions'][e['document_key']]:
+        if f <= cutoff:
+            filed = f
+    cur = e['document_key']
+    for f, later in RR['versions'][e['document_key']]:
+        if f <= cutoff:
+            cur = later
+    return filed, cur
+
+
+def proof(leaf_ids, after, cutoff, strict=True):
+    """A linha mais recente da mesma conta e janela entregue depois de ``after`` e até ``cutoff``.
+    Mesma conta = mesma demonstração, escopo, seção (os dois primeiros níveis do código, 6.02) e nome normalizado; o código das subcontas
+    da DFC muda de um documento para outro (015539: intangível é 6.02.04 no ITR 3T18 e 6.02.06 no ITR 3T19). O nome tem de ser único na
+    janela do documento."""
+    info = [ROWS.get(c) for c in leaf_ids]
+    if any(i is None for i in info):
+        return {'estado': 'folha_fora_das_tabelas'}
+    i0 = info[0]
+    ok = lambda r: r['filed'] is not None and (r['filed'] > after if strict else r['filed'] >= after) and r['filed'] <= cutoff
+    cand = [r for r in WIN[(i0['company_id'], i0['statement_type'], i0['consolidated'], sec(i0['account_code']), i0['nome'], i0['start_date'], i0['end_date'])] if ok(r)]
+    code_only = [r for r in WIN_CODE[(i0['company_id'], i0['statement_type'], i0['consolidated'], i0['account_code'], i0['start_date'], i0['end_date'])]
+                 if ok(r) and r['nome'] != i0['nome']]
+    usable = [r for r in cand if r['quality_status'] == 'available' and r['analytic_value'] is not None]
+    out = {'mesmo_codigo_outro_nome': len({r['document_key'] for r in code_only}), 'candidatos': len(cand)}
+    if not usable:
+        out['estado'] = 'sem_prova'
+        return out
+    last = max(r['filed'] for r in usable)
+    top = [r for r in usable if r['filed'] == last]
+    docs = {r['document_key'] for r in top}
+    if len(docs) > 1:  # mesma data: a versão maior
+        dk = max(docs, key=lambda d: (int(d.split('|')[3]), d))
+        top = [r for r in top if r['document_key'] == dk]
+    # a mesma linha pode vir de tabelas diferentes (PIT e reapresentado); códigos diferentes com o mesmo nome no documento = ambíguo
+    if len({Decimal(str(r['analytic_value'])) for r in top}) != 1 or len({r['account_code'] for r in top}) != 1:
+        out['estado'] = 'sem_prova_nome_ambiguo'
+        return out
+    p = top[0]
+    out.update(estado='prova', doc=p['document_key'], filed=p['filed'], valor=Decimal(str(p['analytic_value'])), canonical_id=p['canonical_id'],
+               proprio_documento=p['document_key'] == i0['document_key'], codigo_prova=p['account_code'], codigo_mudou=p['account_code'] != i0['account_code'])
+    return out
+
+
+def really_changed(origin, cutoff):
+    e = RR['rows'][origin]
+    cur = None
+    for (f, _), later in zip(RR['versions'][e['document_key']], e['later']):
+        if f <= cutoff:
+            cur = later
+    return not (cur is not None and cur[0] is not None and Decimal(cur[0]) == Decimal(e['value']))
+
+
+def nodes(node, mult, acc):
+    """Nós ativos: ('diff', nó, mult) e ('leaf', candidatos, mult)."""
+    if not isinstance(node, dict):
+        return acc
+    if node.get('method') == 'reported' and isinstance(node.get('equivalent_candidates'), list):
+        acc.append(('leaf', node, mult)); return acc
+    if isinstance(node.get('weights'), list) and isinstance(node.get('inputs'), list):
+        if node.get('method') in DIFF:
+            acc.append(('diff', node, mult)); return acc
+        for w, i in zip(node['weights'], node['inputs']):
+            if w != 0:
+                nodes(i, mult * Decimal(str(w)), acc)
+        return acc
+    for sel in ('reported', 'selected'):
+        if isinstance(node.get(sel), dict) and 'method' not in node and 'inputs' not in node:
+            return nodes(node[sel], mult, acc)
+    return acc
+
+
+def all_diffs(node, out):  # controle F2 (todos os nós, ativos ou não)
+    if isinstance(node, dict):
+        if node.get('method') == 'annual_minus_nine_months' and isinstance(node.get('inputs'), list):
+            out.append(node)
+        for v in node.values():
+            all_diffs(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            all_diffs(v, out)
+    return out
+
+
+def leaves_all(node, acc):
+    if isinstance(node, dict):
+        if node.get('method') == 'reported' and isinstance(node.get('equivalent_candidates'), list):
+            acc.update(node['equivalent_candidates'])
+        for v in node.values():
+            leaves_all(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            leaves_all(v, acc)
+    return acc
+
+
+ORDER = ['nao_relido', 'H_difere', 'H_sem_prova', 'dois_lados', 'H_igual', 'nao_e_diferenca', 'nada_muda']
+node_rows, qrows, f2ctl = [], [], set()
+for r in T.iter_rows(named=True):
+    k, q, cutoff = r['k'], r['quarter'], r['cutoff']
+    comp = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == q][0]
+    root = json.loads(TEXT[(comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256'])])
+    changed = set(r['linhas_mudadas'].split(';')) if r['linhas_mudadas'] else set()
+    changed = {c for c in changed if really_changed(c, cutoff)}  # 'used' de _row inclui linha cuja versão vigente tem o mesmo valor
+    # controle F2: annual_minus_nine_months em qualquer nível, um lado só, outro documento sem versão posterior até o corte
+    for d in all_diffs(root, []):
+        if len(d['inputs']) != 2:
+            continue
+        a, n = leaves_all(d['inputs'][0], set()), leaves_all(d['inputs'][1], set())
+        ca, cn = a & changed, n & changed
+        if (ca or cn) and not (ca and cn):
+            odocs = {ROWS[x]['document_key'] for x in (n if ca else a) if x in ROWS}
+            if not any(dk in LATER and LATER[dk] <= cutoff for dk in odocs):
+                f2ctl.add((k, q))
+    cats, delta_h, notes, leaf_changed = [], Decimal(0), [], False
+    if r['relido'] is None:
+        cats = ['nao_relido']
+    for kind, nd, mult in nodes(root, Decimal(1), []):
+        if kind == 'leaf':
+            if set(nd['equivalent_candidates']) & changed:
+                leaf_changed = True
+            continue
+        sides = [set(i.get('equivalent_candidates') or []) for i in nd['inputs']]
+        ch = [bool(s & changed) for s in sides]
+        rec = {'k': k, 'quarter': q, 'cutoff': cutoff, 'variable': r['variable'], 'metodo': nd['method'], 'mult': str(mult)}
+        if not any(ch):
+            continue
+        if all(ch):
+            rec['classe'] = 'dois_lados'; cats.append('dois_lados'); node_rows.append(rec); continue
+        i_ch = 0 if ch[0] else 1
+        i_un = 1 - i_ch
+        lado = ('anual' if i_ch == 0 else 'nove_meses') if nd['method'] == 'annual_minus_nine_months' else ('acumulado' if i_ch == 0 else 'anterior')
+        news = [in_force_filed(o, cutoff) for o in sides[i_ch] & changed]
+        after = max(f for f, _ in news)
+        un_ids = sorted(sides[i_un])
+        st = (nd.get('operand_status') or [None, None])[i_un]
+        old = Decimal(str(st['value'])) if st and st.get('value') is not None else Decimal(str(ROWS[un_ids[0]]['analytic_value']))
+        un_doc = ROWS[un_ids[0]]['document_key'] if un_ids[0] in ROWS else None
+        un_later = [f for f, _ in RR['versions'].get(un_doc, []) if f <= cutoff] if un_doc else []
+        pr = proof(un_ids, after, cutoff)
+        pr_ge = proof(un_ids, after, cutoff, strict=False)
+        rec.update(lado_mudado=lado, doc_mudado_vigente=';'.join(sorted({c for _, c in news})), entregue_mudado=after,
+                   doc_nao_mudou=un_doc, cid_nao_mudou=';'.join(un_ids), entregue_nao_mudou=FILED.get(un_doc), nao_mudou_reapresentado_ate_corte=bool(un_later),
+                   valor_nao_mudou=str(old), prova_estado=pr['estado'], prova_doc=pr.get('doc'), prova_entregue=pr.get('filed'),
+                   prova_valor=str(pr['valor']) if 'valor' in pr else None, prova_proprio_documento=pr.get('proprio_documento'),
+                   conta=(ROWS[un_ids[0]]['account_code'] if un_ids[0] in ROWS else None), conta_prova=pr.get('codigo_prova'), codigo_mudou=pr.get('codigo_mudou'),
+                   nome=(ROWS[un_ids[0]]['account_name'] if un_ids[0] in ROWS else None),
+                   janela=(f"{ROWS[un_ids[0]]['start_date']}..{ROWS[un_ids[0]]['end_date']}" if un_ids[0] in ROWS else None),
+                   mesmo_codigo_outro_nome=pr.get('mesmo_codigo_outro_nome'),
+                   prova_com_mesmo_dia=pr_ge['estado'] if pr_ge.get('doc') != pr.get('doc') else None,
+                   classe_com_mesmo_dia=(('H_igual' if pr_ge['valor'] == old else 'H_difere') if pr_ge['estado'] == 'prova' else 'H_sem_prova'),
+                   prova_doc_com_mesmo_dia=pr_ge.get('doc'))
+        if pr['estado'] != 'prova':
+            rec['classe'] = 'H_sem_prova'
+        elif pr['valor'] == old:
+            rec['classe'] = 'H_igual'
+        else:
+            rec['classe'] = 'H_difere'
+            w_un = Decimal(str(nd['weights'][i_un]))
+            d = mult * w_un * (pr['valor'] - old)
+            rec['delta_Hlinha'] = str(d)
+            rec['dentro_tolerancia'] = abs(pr['valor'] - old) <= TOL
+            delta_h += d
+        cats.append(rec['classe'])
+        node_rows.append(rec)
+    if not cats:
+        cats = ['nao_e_diferenca'] if (changed and leaf_changed) or changed else ['nada_muda']
+    cls = min(cats, key=ORDER.index)
+    qrows.append({'k': k, 'quarter': q, 'cutoff': cutoff, 'variable': r['variable'], 'classe': cls, 'classes_dos_nos': ';'.join(sorted(cats)),
+                  'folha_isolada_mudou': leaf_changed, 'comp_value': r['comp_value'], 'relido': r['relido'],
+                  'relido_Hlinha': (str(Decimal(r['relido']) + delta_h) if r['relido'] is not None and cls != 'H_sem_prova' and 'H_sem_prova' not in cats else None),
+                  'documentos_vigentes': r['documentos'], 'linhas_mudadas': r['linhas_mudadas']})
+
+N = pl.DataFrame(node_rows, infer_schema_length=None)
+Q = pl.DataFrame(qrows, infer_schema_length=None)
+N.write_csv(OUT / 'h1_nos.csv')
+Q.write_csv(OUT / 'h1_trimestres.csv')
+assert Q.height == 1180, Q.height
+res = {'trimestres': Q.height, 'controle_f2_462': len(f2ctl)}
+res['H1_por_classe'] = dict(Counter(Q['classe']).most_common())
+oneside = N.filter(pl.col('classe').is_in(['H_igual', 'H_difere', 'H_sem_prova']))
+res['H1_nos'] = {'total': N.height, 'por_classe': dict(Counter(N['classe']).most_common()),
+                 'um_lado_por_metodo_e_lado': {f'{m}|{l}': dict(Counter(g['classe'])) for (m, l), g in oneside.group_by('metodo', 'lado_mudado')},
+                 'prova_por_tipo_de_documento': dict(Counter((d or '').split('|')[1] if d else None for d in oneside['prova_doc'])),
+                 'prova_e_o_proprio_documento': int(oneside['prova_proprio_documento'].fill_null(False).sum()),
+                 'nao_mudou_reapresentado_ate_corte': int(oneside['nao_mudou_reapresentado_ate_corte'].sum()),
+                 'H_difere_dentro_da_tolerancia_4000': int(oneside['dentro_tolerancia'].fill_null(False).sum()),
+                 'prova_com_codigo_diferente': int(oneside['codigo_mudou'].fill_null(False).sum()),
+                 'sem_prova_com_linha_de_mesmo_codigo_e_outro_nome': int((oneside.filter(pl.col('classe') == 'H_sem_prova')['mesmo_codigo_outro_nome'].fill_null(0) > 0).sum()),
+                 'sem_prova_por_estado': dict(Counter(oneside.filter(pl.col('classe') == 'H_sem_prova')['prova_estado'])),
+                 'muda_com_mesmo_dia_permitido': dict(Counter(x for x in oneside['prova_com_mesmo_dia'] if x)),
+                 'classe_se_mesmo_dia_valesse': dict(Counter(f'{a}->{b}' for a, b in oneside.select('classe', 'classe_com_mesmo_dia').iter_rows() if a != b))}
+res['H1_trimestres_com_mais_de_uma_classe'] = int((Q['classes_dos_nos'].str.contains(';')).sum())
+
+# documentos de prova (de que documento veio)
+def provtipo(row):
+    if row['prova_doc'] is None:
+        return None
+    dk, un = row['prova_doc'], row['doc_nao_mudou'] or ''
+    same = dk.split('|')[:3] == un.split('|')[:3]
+    return f"{'versao_posterior_do_proprio' if same else 'outro_documento'}:{dk.split('|')[1]}"
+res['H1_nos']['origem_da_prova'] = dict(Counter(provtipo(x) for x in oneside.iter_rows(named=True)))
+
+# ---- H2: células ----
+by = defaultdict(list)
+for x in Q.iter_rows(named=True):
+    by[x['k']].append(x)
+VALID_LIB = {'H_igual', 'dois_lados', 'nao_e_diferenca', 'nada_muda'}
+VALID_STRICT = {'H_igual', 'nada_muda'}
+crow = []
+for c in C.iter_rows(named=True):
+    qs = by[c['k']]
+    cl = [x['classe'] for x in qs]
+    barr = Decimal(c['soma_barrada'])
+    lib = all(x in VALID_LIB for x in cl)
+    strict = all(x in VALID_STRICT for x in cl)
+    hl = all(x in VALID_LIB | {'H_difere'} for x in cl) and all(x['relido_Hlinha'] is not None for x in qs)
+    total_h = None
+    if hl:
+        total_h = barr
+        for comp in CALC[c['k']]['accepted_quarters_candidate']['components']:
+            pass
+        total_h = Decimal(c['soma_relida']) + sum((Decimal(x['relido_Hlinha']) - Decimal(x['relido']) for x in qs), Decimal(0))
+    crow.append({'k': c['k'], 'na_base': c['na_base'] == 'true', 'classes': ';'.join(sorted(set(cl))), 'liberada_H': lib, 'liberada_H_estrita': strict,
+                 'liberada_Hlinha': hl, 'soma_barrada': str(barr), 'soma_relida': c['soma_relida'], 'soma_Hlinha': str(total_h) if total_h is not None else None})
+CC = pl.DataFrame(crow, infer_schema_length=None)
+CC.write_csv(OUT / 'h2_celulas.csv')
+sgn = lambda x: (x > 0) - (x < 0)
+
+
+def cnt(df):
+    return {'celulas': df.height, 'na_base': df.filter(pl.col('na_base')).height}
+
+
+flip_keys = [x['k'] for x in SINAL['celulas_sinal_oposto']['lista']]
+neg_keys = [x['k'] for x in SINAL['sinal_fixo_que_fica_negativo']['lista']]
+lib = CC.filter(pl.col('liberada_H'))
+res['H2'] = {'total': cnt(CC), 'liberadas_H_nao_testados_liberados': cnt(lib), 'barradas_H': cnt(CC.filter(~pl.col('liberada_H'))),
+             'liberadas_H_estrita_so_H_igual_ou_nada_muda': cnt(CC.filter(pl.col('liberada_H_estrita'))),
+             'motivo_das_barradas': dict(Counter(CC.filter(~pl.col('liberada_H'))['classes']).most_common()),
+             'das_43_sinal_oposto_F2': {'liberadas': lib.filter(pl.col('k').is_in(flip_keys)).height,
+                                       'lista_liberadas': lib.filter(pl.col('k').is_in(flip_keys)).select('k', 'na_base', 'classes', 'soma_barrada', 'soma_relida').to_dicts()},
+             'das_8_sinal_fixo_negativas_F2': {'liberadas': lib.filter(pl.col('k').is_in(neg_keys)).height,
+                                              'lista': CC.filter(pl.col('k').is_in(neg_keys)).select('k', 'liberada_H', 'classes').to_dicts()}}
+
+# ---- H3: âncoras ----
+def anchor(pat_k, quarter):
+    qq = Q.filter(pl.col('k').str.contains(pat_k) & (pl.col('quarter') == quarter))
+    nn = N.filter(pl.col('k').str.contains(pat_k) & (pl.col('quarter') == quarter))
+    return {'trimestres': qq.select('k', 'cutoff', 'classe', 'comp_value', 'relido', 'relido_Hlinha').to_dicts(),
+            'nos': nn.select('k', 'metodo', 'lado_mudado', 'doc_mudado_vigente', 'entregue_mudado', 'doc_nao_mudou', 'entregue_nao_mudou',
+                             'valor_nao_mudou', 'conta', 'nome', 'janela', 'classe', 'prova_doc', 'prova_entregue', 'prova_valor',
+                             'conta_prova', 'mesmo_codigo_outro_nome').to_dicts() if nn.height else []}
+res['H3'] = {'015539_capex_4T18': anchor(r'015539\|.*capex', '2018-12-31'),
+             '024392_dda_dva_4T23': anchor(r'024392\|.*dda_dva', '2023-12-31'),
+             '014346_ebit_4T23_2024-09': anchor(r'014346\|2024-09-30\|(round7__)?ebit_ttm', '2023-12-31'),
+             '004030_net_income_owners_2T16': anchor(r'004030\|.*net_income_owners', '2016-06-30'),
+             '002453_round7_ebit': {q: anchor(r'002453\|2017-03-31\|round7__ebit_ttm', q) for q in sorted(set(Q.filter(pl.col('k').str.contains(r'002453\|2017-03-31\|round7__ebit_ttm'))['quarter']))}}
+for key in ('015539', '024392', '014346', '004030', '002453'):
+    res['H3'].setdefault('celulas_' + key, CC.filter(pl.col('k').str.contains(key) & pl.col('k').str.contains('capex|dda_dva|ebit|net_income_owners')).select('k', 'liberada_H', 'liberada_Hlinha', 'classes', 'soma_barrada', 'soma_relida', 'soma_Hlinha').to_dicts())
+
+
+def dist(xs):
+    xs = sorted(xs)
+    if not xs:
+        return {'n': 0}
+    return {'n': len(xs), 'mediana': statistics.median(xs), 'p90': xs[int(0.9 * (len(xs) - 1))], 'max': xs[-1],
+            'acima_5pct': sum(x > 0.05 for x in xs), 'iguais': sum(x == 0 for x in xs)}
+
+
+def explain(k):
+    qs = sorted(by[k], key=lambda x: -abs(Decimal(x['relido'] or 0) - Decimal(x['comp_value'])))
+    x = qs[0]
+    nn = N.filter((pl.col('k') == k) & (pl.col('quarter') == x['quarter']))
+    return {'trimestre': x['quarter'], 'classe': x['classe'], 'aceito': x['comp_value'], 'relido': x['relido'], 'documentos_vigentes': x['documentos_vigentes'],
+            'prova': nn.select('prova_doc', 'prova_valor', 'valor_nao_mudou').to_dicts() if nn.height else []}
+
+
+# ---- H4: H' ----
+hl = CC.filter(pl.col('liberada_Hlinha') & ~pl.col('liberada_H'))
+rel = lambda a, b: float(abs(Decimal(a) - Decimal(b)) / abs(Decimal(b))) if Decimal(b) != 0 else None
+res['H4'] = {'voltam_com_Hlinha': cnt(hl), 'total_liberadas_com_Hlinha': cnt(CC.filter(pl.col('liberada_Hlinha'))),
+             'dif_rel_vs_barrada': dist([x for x in (rel(a, b) for a, b in hl.select('soma_Hlinha', 'soma_barrada').iter_rows()) if x is not None]),
+             'trocam_de_sinal': [dict(x, explica=explain(x['k'])) for x in hl.filter(pl.struct('soma_Hlinha', 'soma_barrada').map_elements(
+                 lambda s: sgn(Decimal(s['soma_Hlinha'])) * sgn(Decimal(s['soma_barrada'])) < 0, return_dtype=pl.Boolean)).select('k', 'na_base', 'soma_barrada', 'soma_relida', 'soma_Hlinha').to_dicts()],
+             'lista': hl.select('k', 'na_base', 'soma_barrada', 'soma_relida', 'soma_Hlinha').to_dicts()}
+
+# ---- H5: liberadas pela regra H ----
+lr = lib.filter(pl.col('soma_relida').is_not_null())
+d = [rel(a, b) for a, b in lr.select('soma_relida', 'soma_barrada').iter_rows()]
+fl = lr.filter(pl.struct('soma_relida', 'soma_barrada').map_elements(lambda s: sgn(Decimal(s['soma_relida'])) * sgn(Decimal(s['soma_barrada'])) < 0, return_dtype=pl.Boolean))
+fl = fl.with_columns(pl.struct('soma_relida', 'soma_barrada').map_elements(lambda s: float(abs(Decimal(s['soma_relida']) - Decimal(s['soma_barrada']))), return_dtype=pl.Float64).alias('abs_dif')).sort('abs_dif', descending=True)
+res['H5'] = {'liberadas': cnt(lib), 'dif_rel_vs_barrada': dist([x for x in d if x is not None]), 'barrada_zero': sum(x is None for x in d),
+             'trocam_de_sinal': cnt(fl),
+             'top10_troca_de_sinal': [dict(x, explica=explain(x['k'])) for x in fl.head(10).select('k', 'na_base', 'classes', 'soma_barrada', 'soma_relida').to_dicts()],
+             'na_base': {'dif_rel_vs_barrada': dist([x for x in (rel(a, b) for a, b in lr.filter(pl.col('na_base')).select('soma_relida', 'soma_barrada').iter_rows()) if x is not None])}}
+(OUT / 'resumo_h.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: v for k, v in res.items() if k not in ('H3', 'H4', 'H5')}, ensure_ascii=False, indent=1, default=str))
+print(json.dumps(res['H3'], ensure_ascii=False, indent=1, default=str)[:12000])
+print(json.dumps({k: v for k, v in res['H4'].items() if k != 'lista'}, ensure_ascii=False, indent=1, default=str)[:5000])
+print(json.dumps(res['H5'], ensure_ascii=False, indent=1, default=str)[:6000])
+
+import psutil, os
+print("pico_MB", psutil.Process(os.getpid()).memory_info().peak_wset // 2**20)

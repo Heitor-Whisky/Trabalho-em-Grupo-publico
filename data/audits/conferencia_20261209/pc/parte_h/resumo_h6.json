@@ -1,0 +1,35 @@
+{
+ "minimo": {
+  "linhas_do_lado_que_nao_mudou": 209,
+  "com_linha_posterior": 209,
+  "linhas_posteriores": 376,
+  "documentos": 64,
+  "bytes_json_compacto_todas": 49772,
+  "bytes_json_compacto_so_com_linha_posterior": 49772,
+  "nos_de_um_lado_so": 521
+ },
+ "geral": {
+  "linhas_do_lado_que_nao_mudou": 47396,
+  "com_linha_posterior": 43890,
+  "linhas_posteriores": 85180,
+  "documentos": 1289,
+  "bytes_json_compacto_todas": 11135534,
+  "bytes_json_compacto_so_com_linha_posterior": 10890114,
+  "documentos_da_trava": 408
+ },
+ "intermediario_conta_que_muda": {
+  "linhas_do_lado_que_nao_mudou": 18496,
+  "com_linha_posterior": 17017,
+  "linhas_posteriores": 35031,
+  "documentos": 1191,
+  "bytes_json_compacto_todas": 4548031,
+  "bytes_json_compacto_so_com_linha_posterior": 4444501,
+  "linhas_que_mudam_no_guard": 7728
+ },
+ "minimo_contido": {
+  "no_geral": 209,
+  "no_intermediario": 209,
+  "minimo": 209
+ },
+ "tamanho_do_guard_F2_1_bytes": 2006257
+}

@@ -1,0 +1,28 @@
+import json
+from collections import Counter
+from pathlib import Path
+import polars as pl
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f2')
+T = pl.read_csv(OUT / 'f2_3_trimestres.csv', infer_schema_length=0)
+TR = pl.read_parquet(OUT / 'trimestres_trilha_408.parquet')
+print(TR.columns, TR.height)
+CALC = {k: json.loads(c) for k, c in pl.read_parquet(OUT / 'celulas_barradas_408.parquet').iter_rows()}
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+print(T.columns)
+meth = Counter(); shapes = Counter(); ex = {}
+def walk(n, path):
+    if isinstance(n, dict):
+        m = n.get('method'); meth[m] += 1
+        sh = (m, tuple(sorted(n.keys())))
+        shapes[sh] += 1
+        ex.setdefault(sh, {k: (v if not isinstance(v, (dict, list)) else type(v).__name__) for k, v in n.items()})
+        for v in n.values(): walk(v, path)
+    elif isinstance(n, list):
+        for v in n: walk(v, path)
+for r in T.iter_rows(named=True):
+    comp = [x for x in CALC[r['k']]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == r['quarter']][0]
+    t = TEXT.get((comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256']))
+    walk(json.loads(t), [])
+print(meth.most_common())
+for sh, n in shapes.most_common(40):
+    print(n, sh[0], json.dumps(ex[sh], ensure_ascii=False, default=str)[:600])

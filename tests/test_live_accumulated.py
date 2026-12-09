@@ -7,7 +7,7 @@ import pytest
 from marketdata.live import accumulated as acc
 
 RULE = {"version": "r", "decisao": "teste", "statements": ["DRE"], "mirror_tolerance": 0.05, "factor": 1000, "factor_tolerance": 0.05, "floor": 1_000_000.0,
-        "confirm_tolerance": 0.05}
+        "confirm_tolerance": 0.05, "restated_row_decides": True}
 
 
 def _key(ref, version, number, doc_type="ITR"):
@@ -47,7 +47,8 @@ def test_a_year_to_date_with_the_sign_flipped_is_listed_with_its_row_and_documen
     assert r["canonical_id"] == SECOND[1]["canonical_id"] and r["document_key"] == Q2 and r["caso"] == acc.MIRROR
     assert r["esperado"] == -1_968_568_000.0 and r["acumulado_anterior"] == -1_106_905_000.0 and round(r["razao"], 3) == -0.984
     guard = acc.guard(found, RULE)
-    assert guard["contradicted"] == {SECOND[1]["canonical_id"]: {"case": acc.MIRROR, "document_key": Q2, "quarter_alone": SECOND[0]["canonical_id"], "verdicts": []}}
+    assert guard["contradicted"] == {SECOND[1]["canonical_id"]: {"case": acc.MIRROR, "document_key": Q2, "quarter_alone": SECOND[0]["canonical_id"], "verdicts": [],
+                                                                     "same_year_to_date": [], "same_quarter_alone": []}}
     assert guard["version"].startswith("r-") and guard["rule_version"] == "r" and acc.guard(_found(FIRST), RULE)["version"] != guard["version"]
 
 
@@ -104,7 +105,7 @@ def test_the_rule_file_is_registered_and_a_malformed_one_is_refused(tmp_path):
     assert rule["statements"] == ["DRE"] and rule["factor"] == 1000 and rule["mirror_tolerance"] == 0.05 and rule["floor"] == 1_000_000.0
     assert update.ACCUMULATED == acc.RULE and update.ACCUMULATED in update.CONTRACT_RULES and acc.settings(tmp_path) is None
     for bad in ({"version": ""}, {"statements": []}, {"factor": 1}, {"mirror_tolerance": 0.6}, {"floor": "1"}, {"factor_tolerance": True}, {"extra": 1},
-                {"confirm_tolerance": 0.5}):
+                {"confirm_tolerance": 0.5}, {"restated_row_decides": "sim"}):
         with pytest.raises(ValueError):
             acc.validate(RULE | bad)
     with pytest.raises(ValueError):  # the rule file before the tie-break
@@ -161,10 +162,47 @@ def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
             pl.DataFrame(rows + owners if stage == "basic" else rows, schema_overrides={"equity_column": pl.String}).write_parquet(
                 run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
     receipt = update._revenue_breaks(run, {}, [], inputs)
-    assert receipt["acumulados_contraditados"] == {"linhas": 2, "documentos": 1, "companhias": 1, "por_caso": {acc.MIRROR: 2},
+    assert receipt["acumulados_contraditados"] == {"linhas": 2, "documentos": 1, "companhias": 1, "por_caso": {acc.MIRROR: 2}, "linhas_repetidas": 0,
                                                    "por_desempate": {"sem_itr_seguinte": 2}}
     assert pl.read_csv(inputs / "acumulados_contraditados.csv").height == 2
     for name in update.CONTRACTS:
         for target in (inputs / name, inputs / update._restated_name(name)):
             guard = json.loads(target.read_text("utf8"))["accepted_quarters"]["accumulated_contradiction_guard"]
             assert set(guard["contradicted"]) == {SECOND[1]["canonical_id"], owners[2]["canonical_id"]} and guard["version"] == receipt["contratos"][name]["acumulado_contraditado"]
+
+
+def test_the_same_wrong_number_in_another_row_is_listed_and_a_restated_row_decides():
+    # conference of 09/12/2026, part I. 004448: the ITR of the second quarter of 2026 repeats the six months of 2025 with the sign flipped
+    # (+1,937,473 thousand) in its comparative column, another canonical_id, and the accumulated route of 2026-06 read it
+    n2 = _key("2026-06-30", 1, 9)
+    docs = pl.DataFrame([_doc(k) for k in (Q1, Q2, Q3, n2)])
+    twin = _row(n2, "2025-01-01", 1_937_473_000.0, order="PENÚLTIMO", end="2025-06-30")
+    alone_twin = _row(n2, "2025-04-01", -861_663_000.0, order="PENÚLTIMO", end="2025-06-30")
+    other = [_row(n2, "2026-01-01", 5.0), _row(n2, "2025-01-01", 1_937_473_000.0, code="3.05", order="PENÚLTIMO", end="2025-06-30")]
+    found = _found(FIRST + SECOND)
+    extended = acc.extend(found, pl.DataFrame(FIRST + SECOND + [twin, alone_twin] + other, schema_overrides={"equity_column": pl.String}), docs, RULE)
+    r = extended.row(0, named=True)
+    assert json.loads(r["mesmo_acumulado"]) == [twin["canonical_id"]] and json.loads(r["mesmo_isolado"]) == [alone_twin["canonical_id"]]
+    assert json.loads(r["desempates"]) == []  # a row that repeats the number proves nothing: the error is copied forward
+    entry = acc.guard(extended, RULE)["contradicted"][SECOND[1]["canonical_id"]]
+    assert entry["same_year_to_date"] == [twin["canonical_id"]] and entry["same_quarter_alone"] == [alone_twin["canonical_id"]]
+    # the comparative of the next year brings the six months restated to what the quarters give: the year to date was the wrong row
+    fixed = _row(n2, "2025-01-01", -1_968_000_000.0, order="PENÚLTIMO", end="2025-06-30")
+    rows = pl.DataFrame(FIRST + SECOND + [fixed, alone_twin], schema_overrides={"equity_column": pl.String})
+    r = acc.extend(found, rows, docs, RULE).row(0, named=True)
+    assert json.loads(r["desempates"]) == [["2026-06-30", acc.ACCUMULATED_WRONG, n2]] and json.loads(r["mesmo_acumulado"]) == []
+    assert json.loads(acc.extend(found, rows, docs, RULE | {"restated_row_decides": False}).row(0, named=True)["desempates"]) == []
+    # the quarter alone restated so that it closes with the year to date: the quarter alone was the wrong row
+    fixed_alone = _row(n2, "2025-04-01", 3_043_934_000.0, order="PENÚLTIMO", end="2025-06-30")
+    r = acc.extend(found, pl.DataFrame(FIRST + SECOND + [twin, fixed_alone], schema_overrides={"equity_column": pl.String}), docs, RULE).row(0, named=True)
+    assert json.loads(r["desempates"]) == [["2026-06-30", acc.ALONE_WRONG, n2]] and json.loads(r["mesmo_isolado"]) == []
+    # both restated in the same document: nothing is proven on that date; a document filed before the ITR does not count
+    r = acc.extend(found, pl.DataFrame(FIRST + SECOND + [fixed, fixed_alone], schema_overrides={"equity_column": pl.String}), docs, RULE).row(0, named=True)
+    assert [v[1] for v in json.loads(r["desempates"])] == [acc.INCONCLUSIVE, acc.INCONCLUSIVE]
+    early = docs.with_columns(pl.when(pl.col("document_key") == n2).then(pl.lit("2025-06-30")).otherwise(pl.col("filing_date")).alias("filing_date"))
+    assert json.loads(acc.extend(found, rows, early, RULE).row(0, named=True)["desempates"]) == []
+    # the verdicts of the next ITR and of the restated row come by date
+    third = [_row(Q3, "2025-07-01", -500_000_000.0), _row(Q3, "2025-01-01", -900_000_000.0)]
+    r = acc.extend(_found(FIRST + SECOND + third), rows, docs, RULE).row(0, named=True)
+    assert json.loads(r["desempates"]) == [["2025-09-30", acc.INCONCLUSIVE, Q3], ["2026-06-30", acc.ACCUMULATED_WRONG, n2]]
+

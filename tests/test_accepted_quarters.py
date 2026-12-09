@@ -347,7 +347,7 @@ ACCUMULATED = 'prior_annual_plus_current_ytd_minus_prior_ytd'
 
 
 QUARTER_CONTRADICTED = 'quarter_sum_reads_row_contradicted_by_own_document'
-CONFIRMED = 'accumulated_route_confirmed_by_next_quarterly_document'
+CONFIRMED = 'accumulated_route_where_quarter_sums_read_contradicted_row'
 QUARTER_SUM = 'sum_four_consecutive_quarters_at_current_cutoff'
 ENTRY = {'case': 'sinal_trocado', 'document_key': 'D', 'quarter_alone': 'alone', 'verdicts': [['2023-10-01', 'accumulated_wrong', 'N']]}
 EVIDENCE = {'year_to_date': 'ytd', 'case': 'sinal_trocado', 'document_key': 'D', 'state': 'accumulated_wrong', 'next_document': 'N'}
@@ -461,7 +461,7 @@ def test_a_year_to_date_the_next_itr_confirms_is_read_and_the_sums_with_the_quar
     assert r['value'] == 75 and r['formula'] == CONFIRMED and r['canonical_components'] == ['a', 'ytd'] and r['hypothesis_dependent']
     assert CONFIRMED in r['calculation_warnings'] and QUARTER_CONTRADICTED in r['calculation_warnings'] and last(out, 'margin')['value'] == .75
     calculation = json.loads(r['calculation_json'])
-    assert calculation['accepted_quarters_candidate']['decision'] == 'accumulated_route_confirmed_by_next_document'
+    assert calculation['accepted_quarters_candidate']['decision'] == 'accumulated_route_quarter_sums_contradicted'
     route = calculation['original_route']
     assert route['accumulated_route']['reasons'] == [] and route['accumulated_route']['confirmed_year_to_date']['ytd']['next_document'] == 'N'
     assert route['quarter_sum_route']['reasons'] == [QUARTER_CONTRADICTED]
@@ -493,4 +493,29 @@ def test_a_later_cell_that_only_reads_the_quarter_alone_follows_the_same_verdict
         calculation['comparison'] = 'no_valid_route'; rows[-3]['calculation_json'] = json.dumps(calculation)
         out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
         assert r['value'] == value and (value is not None or r['reasons'] == [QUARTER_CONTRADICTED])
+
+
+def test_the_same_wrong_number_in_another_row_is_barred_and_a_clean_accumulated_route_takes_the_cell():
+    # conference of 09/12/2026, part I: the accumulated route of the next year read the comparative column that repeats the wrong year to date
+    rows, c = _contradicted_fixture(origins=('a', 'ytd-comparative'), same_year_to_date=['ytd-comparative'])
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 60 and r['formula'] == 'sum_four_accepted_observation_quarters' and CONTRADICTED in r['calculation_warnings']
+    # 008893 in 2023-09: the sums hold the wrong quarter alone (or a row that repeats it), the accumulated route reads other rows and is valid
+    for alone, same in (('2023-06-30', []), ('alone', ['2023-06-30'])):
+        rows, c = _contradicted_fixture(value=60, origins=('a', 'b'), selected=QUARTER_SUM, quarter_alone=alone, same_quarter_alone=same,
+                                        verdicts=[['2023-10-01', 'quarter_alone_wrong', 'N']])
+        _quarter_route(rows, origins=('2023-06-30', 'b'))
+        out, changes = apply_contract(pl.DataFrame(rows), c); r = last(out)
+        assert r['value'] == 75 and r['formula'] == CONFIRMED and r['canonical_components'] == ['a', 'b'] and last(out, 'margin')['value'] == .75
+        calculation = json.loads(r['calculation_json'])
+        assert calculation['accepted_quarters_candidate']['decision'] == 'accumulated_route_quarter_sums_contradicted'
+        assert 'confirmed_year_to_date' not in calculation['original_route']['accumulated_route']
+    # nothing of the guard is read: the cell and its calculation are left as they are
+    rows, c = _contradicted_fixture(origins=('a', 'b'))
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 75 and r['formula'] == ACCUMULATED and not {CONTRADICTED, QUARTER_CONTRADICTED} & set(r['calculation_warnings'] or [])
+    for bad in ({'same_year_to_date': 'x'}, {'same_quarter_alone': [1]}):
+        rows, c = _contradicted_fixture(**bad)
+        with pytest.raises(ValueError):
+            apply_contract(pl.DataFrame(rows), c)
 

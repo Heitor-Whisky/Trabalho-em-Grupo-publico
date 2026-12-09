@@ -1,0 +1,98 @@
+"""Parte I2: para cada linha da lista da I1, os números da regra e os do documento.
+Lê as seis tabelas de contas da rodada4 (todas as ordens de exercício: ÚLTIMO e PENÚLTIMO), mesma companhia, escopo e conta, e mostra:
+  - acumulado, isolado, acumulado anterior (cada versão do ITR anterior), esperado (o que a regra usa);
+  - ITR seguinte, cada versão com data de entrega: acumulado dele, isolado dele, acumulado implicado (= acumulado - isolado), e o veredito
+    pela mesma conta da função (tolerância confirm_tolerance) e o veredito gravado na lista;
+  - leitura documental independente da regra: o comparativo (PENÚLTIMO) do ITR do mesmo trimestre do ano seguinte, acumulado e isolado,
+    e as outras versões do mesmo ITR. Veredito documental: acumulado_errado quando o comparativo do acumulado dá o esperado,
+    isolado_errado quando o comparativo dá o acumulado e o isolado comparativo difere do isolado, etc.
+Só leitura; cwd = clone em e67009f."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import accumulated as acc
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i')
+rule = acc.settings(Path('.'))
+L = pl.read_csv(OUT / 'i1_lista_contraditados.csv', infer_schema_length=0)
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_key', 'document_type', 'reference_date', 'filing_date', 'filing_version']).with_columns(
+    pl.col('filing_date').cast(pl.String).str.slice(0, 10).alias('entrega'), pl.col('reference_date').cast(pl.String).str.slice(0, 10).alias('ref'))
+cols = ['canonical_id', 'company_id', 'document_key', 'statement_type', 'consolidated', 'account_code', 'account_name', 'exercise_order', 'start_date', 'end_date',
+        'analytic_value']
+parts = []
+for suffix in ('', '_reapresentado'):
+    for stage in ('basic', 'legacy', 'current'):
+        parts.append(pl.scan_parquet(INS / f'{stage}_candidate_accounts_v17{suffix}.parquet')
+                     .filter(pl.col('company_id').is_in(L['company_id'].unique().to_list()) & (pl.col('statement_type') == 'DRE')).select(cols).collect()
+                     .with_columns(pl.lit(f'{stage}{suffix}').alias('tabela')))
+A = (pl.concat(parts, how='vertical_relaxed').group_by('canonical_id', maintain_order=True)
+     .agg(pl.exclude('tabela').first(), pl.col('tabela').unique().sort().str.join('+'))
+     .with_columns(pl.col('start_date').cast(pl.String).str.slice(0, 10), pl.col('end_date').cast(pl.String).str.slice(0, 10), pl.col('analytic_value').cast(pl.Float64))
+     .join(docs.select('document_key', 'document_type', 'entrega', 'ref', 'filing_version'), on='document_key', how='left'))
+del parts
+
+
+def me(d, m):
+    return pl.Series([d]).str.to_date().dt.offset_by(f'{m}mo').dt.month_end().cast(pl.String)[0]
+
+
+def ms(d, m):
+    return pl.Series([d]).str.to_date().dt.offset_by(f'-{m}mo').dt.month_start().cast(pl.String)[0]
+
+
+near = lambda a, b: abs(a - b) <= rule['confirm_tolerance'] * abs(b)
+out, flat = [], []
+for r in L.iter_rows(named=True):
+    a, i, ant, esp = float(r['acumulado']), float(r['isolado']), float(r['acumulado_anterior']), float(r['esperado'])
+    end, start = r['end_date'], r['start_date']
+    qstart = ms(end, 2)
+    S = A.filter((pl.col('company_id') == r['company_id']) & (pl.col('consolidated') == (r['consolidated'] == 'true')) & (pl.col('account_code') == r['account_code']))
+    nome = S.filter(pl.col('canonical_id') == r['canonical_id'])['account_name'][0]
+    tab = S.filter(pl.col('canonical_id') == r['canonical_id'])['tabela'][0]
+    prior = S.filter((pl.col('document_type') == 'ITR') & (pl.col('exercise_order') == 'ÚLTIMO') & (pl.col('end_date') == me(end, -3)) & (pl.col('ref') == me(end, -3))
+                     & (pl.col('start_date') == start)).sort('entrega', 'document_key')
+    nend = me(end, 3)
+    nxt = S.filter((pl.col('document_type') == 'ITR') & (pl.col('exercise_order') == 'ÚLTIMO') & (pl.col('end_date') == nend) & (pl.col('ref') == nend))
+    nacc = nxt.filter(pl.col('start_date') == start).select('document_key', 'entrega', 'filing_version', pl.col('analytic_value').alias('acum_seguinte'))
+    niso = nxt.filter(pl.col('start_date') == ms(nend, 2)).select('document_key', pl.col('analytic_value').alias('iso_seguinte'))
+    seg = []
+    for x in nacc.join(niso, on='document_key', how='full', coalesce=True).sort('entrega', 'document_key').iter_rows(named=True):
+        imp = None if x['acum_seguinte'] is None or x['iso_seguinte'] is None else x['acum_seguinte'] - x['iso_seguinte']
+        v = None if imp is None else ('accumulated_wrong' if near(imp, esp) else 'quarter_alone_wrong' if near(imp, a) else 'inconclusive')
+        seg.append({'document_key': x['document_key'], 'versao': x['filing_version'], 'entrega': x['entrega'], 'acumulado_seguinte': x['acum_seguinte'],
+                    'isolado_seguinte': x['iso_seguinte'], 'acumulado_implicado': imp, 'veredito_recalculado': v})
+    # comparativo: mesmo período em qualquer outro documento (PENÚLTIMO do ITR do ano seguinte, outras versões)
+    same_acc = S.filter((pl.col('start_date') == start) & (pl.col('end_date') == end)).sort('entrega', 'document_key').select(
+        'document_key', 'exercise_order', 'entrega', 'analytic_value').to_dicts()
+    same_iso = S.filter((pl.col('start_date') == qstart) & (pl.col('end_date') == end)).sort('entrega', 'document_key').select(
+        'document_key', 'exercise_order', 'entrega', 'analytic_value').to_dicts()
+    comp_acc = [x['analytic_value'] for x in same_acc if x['exercise_order'] != 'ÚLTIMO']
+    comp_iso = [x['analytic_value'] for x in same_iso if x['exercise_order'] != 'ÚLTIMO']
+    if comp_acc:
+        ca = comp_acc[-1]
+        ci = comp_iso[-1] if comp_iso else None
+        doc_v = ('acumulado_errado' if near(ca, esp) and not near(ca, a) else
+                 'isolado_ou_anterior_errado' if near(ca, a) and ci is not None and not near(ci, i) else
+                 'comparativo_repete_os_dois' if near(ca, a) and (ci is None or near(ci, i)) else 'comparativo_da_terceiro_valor')
+    else:
+        doc_v = 'sem_comparativo'
+    gravado = json.loads(r['desempates'])
+    rec = {'company_id': r['company_id'], 'document_key': r['document_key'], 'conta': r['account_code'], 'nome': nome, 'tabelas': tab, 'periodo': f'{start}..{end}',
+           'caso': r['caso'], 'acumulado': a, 'isolado': i, 'acumulado_anterior_versoes': prior.select('document_key', 'entrega', 'analytic_value').to_dicts(),
+           'esperado': esp, 'canonical_id': r['canonical_id'], 'isolado_canonical_id': r['isolado_canonical_id'],
+           'itr_seguinte': seg, 'desempates_gravados': gravado,
+           'veredito_em_vigor_no_fim': gravado[-1][1] if gravado else 'sem_itr_seguinte (as duas rotas barradas para sempre)',
+           'mesmo_periodo_em_todos_os_documentos': {'acumulado': same_acc, 'isolado': same_iso}, 'veredito_documental_pelo_comparativo': doc_v}
+    out.append(rec)
+    flat.append({k: rec[k] for k in ('company_id', 'document_key', 'conta', 'tabelas', 'caso', 'acumulado', 'isolado', 'esperado')}
+                | {'acumulado_anterior': ant, 'itr_seguinte': ';'.join(f"{s['document_key']}@{s['entrega']}" for s in seg),
+                   'acumulado_implicado': ';'.join(str(s['acumulado_implicado']) for s in seg),
+                   'veredito_rec': ';'.join(str(s['veredito_recalculado']) for s in seg), 'desempates_gravados': r['desempates'],
+                   'veredito_em_vigor_no_fim': rec['veredito_em_vigor_no_fim'], 'comparativo_acumulado': ';'.join(str(x) for x in comp_acc),
+                   'comparativo_isolado': ';'.join(str(x) for x in comp_iso), 'veredito_documental': doc_v})
+(OUT / 'i2_desempates.json').write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+pl.DataFrame(flat, infer_schema_length=None).write_csv(OUT / 'i2_desempates.csv')
+for x in flat:
+    print(json.dumps(x, ensure_ascii=False, default=str))

@@ -472,6 +472,8 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         if missing:
             raise ValueError(f"acumulado contraditado: faltam tabelas de contas da rodada: {missing}")
         contradicted = accumulated.contradicted(accumulated.itr_rows(tables, documents, accumulated_rule), documents, accumulated_rule)
+        # the same wrong number in other rows (the comparative column of the next year), and a restated row that decides
+        contradicted = accumulated.extend(contradicted, accumulated.company_rows(tables, contradicted, accumulated_rule), documents, accumulated_rule)
         contradicted.write_csv(inputs / "acumulados_contraditados.csv")
         accumulated_guard = accumulated.guard(contradicted, accumulated_rule)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
@@ -487,6 +489,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                "acumulados_contraditados": None if accumulated_guard is None else {
                    "linhas": contradicted.height, "documentos": contradicted["document_key"].n_unique(), "companhias": contradicted["company_id"].n_unique(),
                    "por_caso": dict(sorted(contradicted.group_by("caso").len().iter_rows())),
+                   "linhas_repetidas": sum(len(json.loads(x)) for c in ("mesmo_acumulado", "mesmo_isolado") for x in contradicted[c]),
                    # the verdict of the last version of the next ITR; each cell follows the one filed on or before its own cutoff
                    "por_desempate": dict(sorted(Counter((json.loads(d) or [[None, "sem_itr_seguinte"]])[-1][1] for d in contradicted["desempates"]).items()))},
                "contratos": {}}

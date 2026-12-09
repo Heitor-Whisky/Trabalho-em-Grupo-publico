@@ -1,0 +1,69 @@
+{
+ "arquivo_da_regra_na_branch": null,
+ "regra_usada": {
+  "version": "acumulado_contraditado_20261209_reconstruido",
+  "decisao": "constantes do teste da branch (arquivo ausente do commit)",
+  "statements": [
+   "DRE"
+  ],
+  "mirror_tolerance": 0.05,
+  "factor": 1000,
+  "factor_tolerance": 0.05,
+  "floor": 1000000.0
+ },
+ "guard_version": "acumulado_contraditado_20261209_reconstruido-1024c1e35193",
+ "guard_bytes_json": 1065,
+ "linhas": 6,
+ "documentos": 4,
+ "companhias": 4,
+ "por_caso": {
+  "sinal_trocado": 6
+ },
+ "por_conta": {
+  "3.07": 2,
+  "3.08": 2,
+  "3.11": 1,
+  "3.09": 1
+ },
+ "por_caso_e_conta": {
+  "sinal_trocado|3.07": 2,
+  "sinal_trocado|3.08": 2,
+  "sinal_trocado|3.09": 1,
+  "sinal_trocado|3.11": 1
+ },
+ "por_versao": {
+  "1": 5,
+  "2": 1
+ },
+ "por_escopo": {
+  "true": 6
+ },
+ "parte_b_graves": {
+  "linhas": 4,
+  "documentos": 4,
+  "entram": 1
+ },
+ "parte_b_graves_que_nao_entram_linhas_da_tabela": [
+  {
+   "CD_CVM": "14168",
+   "DT_REFER": "2015-09-30",
+   "escopo": "ind",
+   "CD_CONTA": "3.11",
+   "linhas_na_tabela": []
+  },
+  {
+   "CD_CVM": "21520",
+   "DT_REFER": "2016-09-30",
+   "escopo": "ind",
+   "CD_CONTA": "3.05",
+   "linhas_na_tabela": []
+  },
+  {
+   "CD_CVM": "26590",
+   "DT_REFER": "2023-06-30",
+   "escopo": "ind",
+   "CD_CONTA": "3.11",
+   "linhas_na_tabela": []
+  }
+ ]
+}

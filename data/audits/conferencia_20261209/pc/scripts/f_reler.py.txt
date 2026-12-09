@@ -1,0 +1,225 @@
+"""Parte F2-F4: PR 21. Relê os 1.169 trimestres substituídos das 731 células barradas (parte D) com
+marketdata.services.version_in_force.reread(part, calculation_json, guard['reread_in_force'], corte_da_celula), com o guard da parte F1.
+Duas medições:
+  - 'como_esta': o calculation_json da linha trimestral da trilha, sem adaptação (o que o motor da branch faria);
+  - 'desembrulha': variante desta conferência, NÃO do PR: um nó com weights e inputs de UM operando e sem operand_status (os nós mapped:*,
+    estimated_*, DVA_result_*, cash_ppe_*, semantic:*) é percorrido como peso × filho, com o valor conhecido do filho = valor/peso.
+    Nós de mais de um operando sem operand_status continuam falhando.
+Também confere se as folhas (canonical_id) do trimestre estão na tabela de contas usada pelo guard (current_candidate_accounts_v17):
+folha de outra tabela não entra em rows e o reread a trata como 'mesmo valor em todas as versões'.
+Rodar com cwd no worktree da branch (C:/motor_execucoes/conf_f_pr21). Só leitura."""
+import json, statistics, sys
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.services import version_in_force as vif
+
+BASE = Path('C:/motor_execucoes/conferencia_20261209')
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = BASE / 'saida/parte_f'
+G = json.loads((OUT / 'guard.json').read_text('utf8'))
+RR = G['reread_in_force']
+LATER = G['superseded']
+
+Q = pl.read_csv(BASE / 'saida/parte_d/d1_trimestres_substituidos.csv', infer_schema_length=0)
+R = pl.read_csv(BASE / 'saida/parte_d/d1_celulas.csv', infer_schema_length=0)
+E = pl.read_csv(BASE / 'saida/parte_e/e_trimestres.csv', infer_schema_length=0)
+EC = pl.read_csv(BASE / 'saida/parte_e/e_celulas.csv', infer_schema_length=0)
+cells = pl.read_parquet(BASE / 'saida/parte_d/celulas_731.parquet', columns=['k', 'calculation_json'])
+CALC = {k: json.loads(c) for k, c in cells.iter_rows()}
+TR = pl.read_parquet(OUT / 'trimestres_trilha.parquet')
+TEXT = {}
+for r in TR.iter_rows(named=True):
+    TEXT[(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha'])] = r['calculation_json']
+EV = {(k, q): (v, f, ve) for k, q, v, f, ve in E.select('k', 'quarter', 'valor_E', 'formas_E', 'E_vs_D').iter_rows()}
+NA_BASE = dict(R.join(EC.select('k', 'na_base'), on='k', how='left').select('k', 'na_base').iter_rows())
+
+
+# instrumentação simples: substitui o _walk do módulo por um que registra o último nó antes de chamar o original (recursão passa por vif._walk)
+TRACE = []
+SAVED = vif._walk
+
+
+def traced_orig(node, known, guard, cutoff, used, origins):
+    TRACE.append({'method': node.get('method') if isinstance(node, dict) else None,
+                  'chaves': sorted(node.keys()) if isinstance(node, dict) else type(node).__name__})
+    return SAVED(node, known, guard, cutoff, used, origins)
+
+
+def traced_unwrap(node, known, guard, cutoff, used, origins):
+    TRACE.append({'method': node.get('method') if isinstance(node, dict) else None,
+                  'chaves': sorted(node.keys()) if isinstance(node, dict) else type(node).__name__})
+    if (isinstance(node, dict) and isinstance(node.get('weights'), list) and isinstance(node.get('inputs'), list)
+            and 'operand_status' not in node and node.get('method') != 'reported' and len(node['weights']) == 1 == len(node['inputs'])
+            and node['weights'][0] != 0):
+        w = Decimal(str(node['weights'][0]))
+        return w * vif._walk(node['inputs'][0], None if known is None else known / w, guard, cutoff, used, origins)
+    return SAVED(node, known, guard, cutoff, used, origins)
+
+
+def reread_traced(variant, part, text, cutoff):
+    TRACE.clear()
+    vif._walk = traced_unwrap if variant == 'desembrulha' else traced_orig
+    try:
+        return vif.reread(part, text, RR, cutoff), None, list(TRACE)
+    except vif.NotReread as e:
+        return None, e.args[0], list(TRACE)
+    finally:
+        vif._walk = SAVED
+
+
+def leaves(node, acc):
+    if isinstance(node, dict):
+        if node.get('method') == 'reported' and isinstance(node.get('equivalent_candidates'), list):
+            acc.update(node['equivalent_candidates'])
+        for v in node.values():
+            leaves(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            leaves(v, acc)
+    return acc
+
+
+rows, sem_texto = [], 0
+for k, q in Q.select('k', 'quarter').iter_rows():
+    cand = CALC[k]['accepted_quarters_candidate']
+    cutoff = str(cand['cutoff'])[:10]
+    comp = [x for x in cand['components'] if x['reference_date'][:10] == q][0]
+    key = (comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256'])
+    text = TEXT.get(key)
+    sup = {d: LATER[d] for d in comp.get('component_documents') or [] if d in LATER and LATER[d] <= cutoff}
+    root = json.loads(text) if text else {}
+    rec = {'k': k, 'quarter': q, 'cutoff': cutoff, 'variable': comp['variable'], 'comp_value': comp['value_decimal'],
+           'comp_documents': ';'.join(comp.get('component_documents') or []), 'docs_na_trava_ate_corte': json.dumps(sup),
+           'na_trava_ate_corte': bool(sup), 'texto_da_trilha': text is not None,
+           'raiz_method': root.get('method'), 'raiz_chaves': ','.join(sorted(root.keys())), 'folhas': ';'.join(sorted(leaves(root, set())))}
+    if text is None:
+        sem_texto += 1
+    for variant in ('como_esta', 'desembrulha'):
+        res, cause, trace = reread_traced(variant, comp, text, cutoff) if text is not None else (None, 'sem_linha_na_trilha', [])
+        rec[f'{variant}_valor'] = None if res is None else str(res[0])
+        rec[f'{variant}_causa'] = cause
+        rec[f'{variant}_no_que_falhou'] = json.dumps(trace[-1], ensure_ascii=False) if cause and trace else None
+        rec[f'{variant}_linhas_mudadas'] = None if res is None else ';'.join(res[3])
+        rec[f'{variant}_origens'] = None if res is None else ';'.join(res[1])
+        rec[f'{variant}_documentos'] = None if res is None else ';'.join(res[2])
+    e = EV.get((k, q))
+    rec['valor_E'], rec['formas_E'], rec['E_vs_D'] = (e if e else (None, None, None))
+    rows.append(rec)
+T = pl.DataFrame(rows, infer_schema_length=None)
+
+# folhas na tabela do guard?
+need = sorted({x for f in T['folhas'] for x in (f.split(';') if f else [])})
+where = {}
+for t in ('current_candidate_accounts_v17', 'basic_candidate_accounts_v17', 'legacy_candidate_accounts_v17'):
+    d = pl.scan_parquet(INS / f'{t}.parquet').select('canonical_id', 'document_key').filter(pl.col('canonical_id').is_in(need)).collect()
+    for cid, dk in d.iter_rows():
+        where.setdefault(cid, (t, dk))
+guard_docs = set(RR['versions'])
+
+
+def leaf_check(f):
+    out = Counter()
+    for x in (f.split(';') if f else []):
+        t, dk = where.get(x, ('nenhuma', None))
+        out[('na_trava' if dk in guard_docs else 'fora_da_trava') + ':' + t] += 1
+    return json.dumps(dict(sorted(out.items())))
+
+
+T = T.with_columns(pl.col('folhas').map_elements(leaf_check, return_dtype=pl.String).alias('folhas_por_tabela'))
+T = T.with_columns(pl.col('folhas_por_tabela').str.contains('na_trava:basic|na_trava:legacy').alias('folha_da_trava_fora_da_tabela_do_guard'))
+
+
+def dif(a, b):
+    if a is None or b is None:
+        return None
+    a, b = Decimal(a), Decimal(b)
+    return str(a - b)
+
+
+for v in ('como_esta', 'desembrulha'):
+    T = T.with_columns(pl.struct(f'{v}_valor', 'valor_E').map_elements(lambda s, v=v: dif(s[f'{v}_valor'], s['valor_E']), return_dtype=pl.String).alias(f'{v}_menos_E'))
+T.write_csv(OUT / 'f2_trimestres.csv')
+
+
+# ---------- células ----------
+def cell_rows(variant):
+    out = []
+    by = {}
+    for r in T.iter_rows(named=True):
+        by.setdefault(r['k'], []).append(r)
+    for k in R['k']:
+        cand = CALC[k]['accepted_quarters_candidate']
+        qs = {r['quarter']: r for r in by.get(k, [])}
+        total, ok, causes = Decimal(0), True, []
+        for c in cand['components']:
+            q = c['reference_date'][:10]
+            if q in qs:
+                val = qs[q][f'{variant}_valor']
+                if val is None:
+                    ok = False; causes.append(qs[q][f'{variant}_causa'])
+                    continue
+                total += Decimal(val)
+            else:
+                total += Decimal(c['value_decimal'])
+        barr = Decimal(cand['value_decimal'])
+        e = EC.filter(pl.col('k') == k)
+        soma_E = e['soma_E'][0] if e.height else None
+        out.append({'k': k, 'variante': variant, 'na_base': NA_BASE.get(k), 'n_substituidos': len(qs), 'todos_relidos': ok,
+                    'causas': ';'.join(sorted(set(causes))), 'soma_barrada': str(barr), 'soma_relida': str(total) if ok else None,
+                    'dif_rel_relida_vs_barrada': float(abs(total - barr) / abs(barr)) if ok and barr != 0 else None,
+                    'soma_E': soma_E, 'relida_menos_E': str(total - Decimal(soma_E)) if ok and soma_E else None})
+    return out
+
+
+C = pl.DataFrame(cell_rows('como_esta') + cell_rows('desembrulha'), infer_schema_length=None)
+C.write_csv(OUT / 'f3_celulas.csv')
+
+
+def dist(xs):
+    xs = sorted(x for x in xs if x is not None)
+    if not xs:
+        return {'n': 0}
+    return {'n': len(xs), 'mediana': statistics.median(xs), 'p90': xs[int(0.9 * (len(xs) - 1))], 'max': xs[-1],
+            'acima_5pct': sum(x > 0.05 for x in xs), 'zero': sum(x == 0 for x in xs)}
+
+
+res = {'entradas': {'guard': G['version'], 'trimestres': T.height, 'linhas_da_trilha_distintas': TR.height, 'sem_linha_na_trilha': sem_texto,
+                    'trimestres_com_doc_na_trava_ate_o_corte': int(T['na_trava_ate_corte'].sum())},
+       'formas_da_raiz': dict(Counter(f"{m} | {c}" for m, c in T.select('raiz_method', 'raiz_chaves').iter_rows()).most_common()),
+       'folhas': {'folha_de_doc_da_trava_fora_da_tabela_do_guard (trimestres)': int(T['folha_da_trava_fora_da_tabela_do_guard'].sum()),
+                  'por_tabela': dict(Counter(x for f in T['folhas_por_tabela'] for x in json.loads(f).keys()))}}
+for v in ('como_esta', 'desembrulha'):
+    tv = T.filter(pl.col(f'{v}_valor').is_not_null())
+    causes = T.filter(pl.col(f'{v}_causa').is_not_null())
+    ex = {}
+    for c, g in causes.group_by(f'{v}_causa'):
+        ex[c[0]] = {'n': g.height, 'nos_que_falharam': dict(Counter(g[f'{v}_no_que_falhou']).most_common(5)),
+                    'exemplos': g.head(3).select('k', 'quarter', 'raiz_method', f'{v}_no_que_falhou').to_dicts()}
+    cmp = Counter()
+    for val, e in tv.select(f'{v}_valor', 'valor_E').iter_rows():
+        if e is None:
+            cmp['sem_E'] += 1
+        elif Decimal(val) == Decimal(e):
+            cmp['igual_E'] += 1
+        elif Decimal(val) == -Decimal(e):
+            cmp['sinal_oposto_ao_E'] += 1
+        else:
+            cmp['diferente_de_E'] += 1
+    cv = C.filter(pl.col('variante') == v)
+    allok = cv.filter(pl.col('todos_relidos'))
+    res[v] = {'trimestres_relidos_com_valor': tv.height, 'relido_igual_ao_componente_aceito': int((tv[f'{v}_valor'].cast(pl.Decimal(38, 10)) == tv['comp_value'].cast(pl.Decimal(38, 10))).sum()),
+              'relidos_com_linha_mudada': int((tv[f'{v}_linhas_mudadas'] != '').sum()),
+              'relidos_com_folha_da_trava_fora_da_tabela_do_guard': int(tv['folha_da_trava_fora_da_tabela_do_guard'].sum()),
+              'NotReread_por_causa': {c: x['n'] for c, x in ex.items()}, 'NotReread_detalhe': ex,
+              'relido_vs_E': dict(cmp),
+              'celulas': {'total': cv.height, 'todos_os_trimestres_relidos': allok.height,
+                          'todos_relidos_na_base': allok.filter(pl.col('na_base') == 'true').height, 'na_base_total': cv.filter(pl.col('na_base') == 'true').height,
+                          'soma_relida_igual_soma_E': int((allok['relida_menos_E'].cast(pl.Float64) == 0).sum()),
+                          'soma_relida_diferente_soma_E': int((allok['relida_menos_E'].cast(pl.Float64) != 0).sum()),
+                          'dif_rel_relida_vs_barrada': dist(allok['dif_rel_relida_vs_barrada'].to_list())}}
+(OUT / 'resumo_f2_f3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: (v if k not in ('como_esta', 'desembrulha') else {x: y for x, y in v.items() if x != 'NotReread_detalhe'}) for k, v in res.items()},
+                 ensure_ascii=False, indent=1, default=str))

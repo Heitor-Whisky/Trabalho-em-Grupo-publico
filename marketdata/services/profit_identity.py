@@ -31,10 +31,10 @@ ROUTE_NAMES = {'R': 'reported_exact_twelve_months', 'A': 'prior_annual_plus_curr
 ENGINE_KEYS = {'R': 'reported_route', 'A': 'accumulated_route', 'Q': 'quarter_sum_route'}
 DEFAULT = {'terms': ['net_income_total_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'discontinued_profit_ttm'],
            'followers': ['net_income_owners_ttm'], 'routes': ['R', 'A', 'Q', 'S'], 'tolerance_units': 4000, 'tolerance_relative': 0.005}
-# a value of the accumulated route written by the accepted-quarter pass (conflict rule of 08/12/2026, presentation break of 29/11/2026, year to
-# date confirmed by the next ITR over the quarter alone that contradicts it of 09/12/2026)
+# a value of the accumulated route written by the accepted-quarter pass (conflict rule of 08/12/2026, presentation break of 29/11/2026, accumulated
+# route where the quarter sums read a row contradicted by its own document of 09/12/2026)
 ACCUMULATED_FORMULAS = ('accumulated_route_preferred_over_disagreeing_quarter_sum', 'accumulated_route_across_presentation_break',
-                        'accumulated_route_confirmed_by_next_quarterly_document')
+                        'accumulated_route_where_quarter_sums_read_contradicted_row')
 # metadata a changed variable copies from its sibling on the chosen route
 COPIED = ('component_documents', 'evidence_class', 'hypothesis_dependent', 'hypotheses_json', 'pending_checks', 'result_available_from',
           'result_known_at_observation_cutoff', 'accepted_series_source_scopes', 'unit')

@@ -1,0 +1,92 @@
+"""Parte F2 (complemento): o guard do PR 21 é montado só com current_candidate_accounts_v17 (como no update.py da branch). As folhas dos
+84 trimestres de net_income_owners_quarter estão em basic_candidate_accounts_v17: o reread as trata como 'mesmo valor em todas as versões'.
+Aqui: (1) unicidade do canonical_id entre as três tabelas; (2) in_force() rodado em cada tabela, separado, e os rows unidos (variante desta
+conferência, NÃO do PR); (3) os 1.169 trimestres relidos de novo com esse guard ampliado, nas duas formas (como_esta e desembrulha).
+Rodar com cwd no worktree da branch (C:/motor_execucoes/conf_f_pr21). Só leitura."""
+import json, sys
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import superseded, curation
+from marketdata.services import version_in_force as vif
+
+BASE = Path('C:/motor_execucoes/conferencia_20261209')
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = BASE / 'saida/parte_f'
+rule = superseded.settings(Path('.'))
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+TABS = ['current_candidate_accounts_v17', 'basic_candidate_accounts_v17', 'legacy_candidate_accounts_v17']
+ids, res = {}, {'tabelas': {}}
+G = json.loads((OUT / 'guard.json').read_text('utf8'))
+found = pl.read_csv(OUT / 'versoes_substituidas.csv', infer_schema_length=0, schema_overrides=superseded.COLUMNS)
+rows_all = {}
+for t in TABS:
+    acc = pl.read_parquet(INS / f'{t}.parquet', columns=curation.ACCOUNT_COLUMNS + ['canonical_id', 'account_name'])
+    ids[t] = set(acc['canonical_id'].unique().to_list())
+    inf = superseded.in_force(docs, acc, found, rule)  # a mesma lista de documentos da trava (a da tabela current)
+    res['tabelas'][t] = {'linhas': acc.height, 'canonical_ids': len(ids[t]), 'linhas_em_rows': len(inf['rows']),
+                         'documentos_com_linhas_em_rows': len({e['document_key'] for e in inf['rows'].values()})}
+    for cid, e in inf['rows'].items():
+        rows_all.setdefault(cid, (t, e))
+    del acc
+res['canonical_id_em_mais_de_uma_tabela'] = {f'{a}&{b}': len(ids[a] & ids[b]) for i, a in enumerate(TABS) for b in TABS[i + 1:]}
+RR = dict(G['reread_in_force'], rows={cid: e for cid, (t, e) in sorted(rows_all.items())})
+res['guard_ampliado_bytes_json'] = len(json.dumps(dict(G, reread_in_force=RR), sort_keys=True).encode())
+print(json.dumps(res, indent=1), flush=True)
+
+# releitura com o guard ampliado
+T = pl.read_csv(OUT / 'f2_trimestres.csv', infer_schema_length=0)
+TR = pl.read_parquet(OUT / 'trimestres_trilha.parquet')
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+cells = pl.read_parquet(BASE / 'saida/parte_d/celulas_731.parquet', columns=['k', 'calculation_json'])
+CALC = {k: json.loads(c) for k, c in cells.iter_rows()}
+SAVED = vif._walk
+
+
+def unwrap(node, known, guard, cutoff, used, origins):
+    if (isinstance(node, dict) and isinstance(node.get('weights'), list) and isinstance(node.get('inputs'), list)
+            and 'operand_status' not in node and node.get('method') != 'reported' and len(node['weights']) == 1 == len(node['inputs'])
+            and node['weights'][0] != 0):
+        w = Decimal(str(node['weights'][0]))
+        return w * vif._walk(node['inputs'][0], None if known is None else known / w, guard, cutoff, used, origins)
+    return SAVED(node, known, guard, cutoff, used, origins)
+
+
+out = []
+for r in T.iter_rows(named=True):
+    cand = CALC[r['k']]['accepted_quarters_candidate']
+    comp = [x for x in cand['components'] if x['reference_date'][:10] == r['quarter']][0]
+    text = TEXT[(comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256'])]
+    rec = {'k': r['k'], 'quarter': r['quarter'], 'variable': r['variable'], 'valor_E': r['valor_E'], 'comp_value': r['comp_value'],
+           'folha_basic': r['folha_da_trava_fora_da_tabela_do_guard']}
+    for v in ('como_esta', 'desembrulha'):
+        vif._walk = unwrap if v == 'desembrulha' else SAVED
+        try:
+            val = vif.reread(comp, text, RR, r['cutoff'])[0]
+            rec[f'{v}_ampliado'] = str(val); rec[f'{v}_ampliado_causa'] = None
+        except vif.NotReread as e:
+            rec[f'{v}_ampliado'] = None; rec[f'{v}_ampliado_causa'] = e.args[0]
+        finally:
+            vif._walk = SAVED
+    out.append(rec)
+A = pl.DataFrame(out, infer_schema_length=None)
+A.write_csv(OUT / 'f2_trimestres_guard_ampliado.csv')
+b = A.filter(pl.col('folha_basic') == 'true')
+cmp = Counter()
+for val, e, c, cause in b.select('desembrulha_ampliado', 'valor_E', 'comp_value', 'desembrulha_ampliado_causa').iter_rows():
+    if val is None:
+        cmp['NotReread:' + cause] += 1
+    elif e is None:
+        cmp['sem_E'] += 1
+    else:
+        cmp[('igual_E' if Decimal(val) == Decimal(e) else 'diferente_de_E') + ('|igual_componente' if Decimal(val) == Decimal(c) else '|muda')] += 1
+res['84_folhas_basic_com_guard_ampliado_desembrulha'] = dict(cmp)
+allv = Counter()
+for val, e in A.filter(pl.col('desembrulha_ampliado').is_not_null()).select('desembrulha_ampliado', 'valor_E').iter_rows():
+    allv['sem_E' if e is None else ('igual_E' if Decimal(val) == Decimal(e) else 'diferente_de_E')] += 1
+res['todos_desembrulha_ampliado_vs_E'] = dict(allv)
+res['todos_como_esta_ampliado_com_valor'] = A.filter(pl.col('como_esta_ampliado').is_not_null()).height
+(OUT / 'resumo_f2_guard_ampliado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, indent=1))

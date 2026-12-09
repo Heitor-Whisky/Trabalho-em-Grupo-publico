@@ -1,0 +1,10 @@
+document_key,movimento,next_document_key,next_filing_date,tabelas_que_mudam,tabelas_com_um_lado_so,na_trava_3_pit
+BR_CVM_004057|ITR|2011-03-31|1|7282,entra,BR_CVM_004057|ITR|2011-03-31|2|10865,2011-08-12,"basic,basic_reapresentado","",true
+BR_CVM_008117|DFP|2013-12-31|1|35912,sai,,,"","basic:so_v_antiga,legacy:so_v_antiga,current:so_v_antiga,basic_reapresentado:so_v_antiga,legacy_reapresentado:so_v_antiga,current_reapresentado:so_v_antiga",false
+BR_CVM_008192|DFP|2012-12-31|1|25663,entra,BR_CVM_008192|DFP|2012-12-31|2|25823,2013-04-01,"basic,basic_reapresentado","",true
+BR_CVM_008192|ITR|2013-06-30|3|31013,entra,BR_CVM_008192|ITR|2013-06-30|4|41373,2014-09-22,"basic,basic_reapresentado","",true
+BR_CVM_012572|DFP|2025-12-31|1|155947,entra,BR_CVM_012572|DFP|2025-12-31|2|155977,2026-04-01,"basic,basic_reapresentado","",true
+BR_CVM_020141|ITR|2011-06-30|1|10538,entra,BR_CVM_020141|ITR|2011-06-30|2|13464,2011-12-23,"basic,basic_reapresentado","",true
+BR_CVM_020974|ITR|2011-03-31|3|8383,entra,BR_CVM_020974|ITR|2011-03-31|4|11284,2011-08-18,"basic,basic_reapresentado","",true
+BR_CVM_023035|DFP|2012-12-31|1|24579,entra,BR_CVM_023035|DFP|2012-12-31|2|26223,2013-04-22,"basic,basic_reapresentado","",true
+BR_CVM_025534|ITR|2021-09-30|1|110194,entra,BR_CVM_025534|ITR|2021-09-30|2|111301,2022-01-19,"basic,basic_reapresentado","",true

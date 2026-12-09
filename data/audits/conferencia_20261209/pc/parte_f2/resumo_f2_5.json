@@ -1,0 +1,11 @@
+{
+ "sem_guard_ms_por_chamada": 0.1435,
+ "linhas_em_rows": 7728,
+ "primeira_chamada_ms": 1.525,
+ "mesmo_objeto_ms_por_chamada": 0.1729,
+ "objeto_novo_ms_por_chamada": 1.588,
+ "sem_cache_como_22a3bc18_ms_por_chamada": 1.551,
+ "mesmo_objeto_s_em_19537_chaves": 3.38,
+ "sem_cache_como_22a3bc18_s_em_19537_chaves": 30.3,
+ "alternando_dois_objetos_ms_por_chamada": 1.559
+}

@@ -1,0 +1,141 @@
+{
+ "pit_A": {
+  "chaves": [
+   "authorization",
+   "basis_status_evidence",
+   "dfc_method_guard",
+   "fiscal_calendar",
+   "flows",
+   "mode",
+   "presentation_break_guard",
+   "schema_version",
+   "version"
+  ],
+  "bytes": 346648
+ },
+ "pit_B": {
+  "chaves": [
+   "accumulated_contradiction_guard",
+   "authorization",
+   "basis_status_evidence",
+   "dfc_method_guard",
+   "fiscal_calendar",
+   "flows",
+   "mode",
+   "presentation_break_guard",
+   "schema_version",
+   "version"
+  ],
+  "bytes": 350596
+ },
+ "pit_C": {
+  "chaves": [
+   "authorization",
+   "basis_status_evidence",
+   "dfc_method_guard",
+   "dre_single_route",
+   "fiscal_calendar",
+   "flows",
+   "mode",
+   "presentation_break_guard",
+   "profit_identity_family",
+   "route_conflict_accumulated",
+   "schema_version",
+   "superseded_version_guard",
+   "version"
+  ],
+  "bytes": 373588
+ },
+ "pit_D": {
+  "chaves": [
+   "accumulated_contradiction_guard",
+   "authorization",
+   "basis_status_evidence",
+   "dfc_method_guard",
+   "dre_single_route",
+   "fiscal_calendar",
+   "flows",
+   "mode",
+   "presentation_break_guard",
+   "profit_identity_family",
+   "route_conflict_accumulated",
+   "schema_version",
+   "superseded_version_guard",
+   "version"
+  ],
+  "bytes": 377536
+ },
+ "restated_A": {
+  "chaves": [
+   "authorization",
+   "basis_status_evidence",
+   "dfc_method_guard",
+   "fiscal_calendar",
+   "flows",
+   "mode",
+   "presentation_break_guard",
+   "schema_version",
+   "version"
+  ],
+  "bytes": 346099
+ },
+ "restated_B": {
+  "chaves": [
+   "accumulated_contradiction_guard",
+   "authorization",
+   "basis_status_evidence",
+   "dfc_method_guard",
+   "fiscal_calendar",
+   "flows",
+   "mode",
+   "presentation_break_guard",
+   "schema_version",
+   "version"
+  ],
+  "bytes": 350047
+ },
+ "restated_C": {
+  "chaves": [
+   "authorization",
+   "basis_status_evidence",
+   "dfc_method_guard",
+   "dre_single_route",
+   "fiscal_calendar",
+   "flows",
+   "mode",
+   "presentation_break_guard",
+   "profit_identity_family",
+   "route_conflict_accumulated",
+   "schema_version",
+   "superseded_version_guard",
+   "version"
+  ],
+  "bytes": 373039
+ },
+ "restated_D": {
+  "chaves": [
+   "accumulated_contradiction_guard",
+   "authorization",
+   "basis_status_evidence",
+   "dfc_method_guard",
+   "dre_single_route",
+   "fiscal_calendar",
+   "flows",
+   "mode",
+   "presentation_break_guard",
+   "profit_identity_family",
+   "route_conflict_accumulated",
+   "schema_version",
+   "superseded_version_guard",
+   "version"
+  ],
+  "bytes": 376987
+ },
+ "versoes": {
+  "profit_identity_family": "identidade_lucro_20261208",
+  "route_conflict_accumulated": "conflito_rotas_20261208",
+  "dre_single_route": "rota_dre_20261208",
+  "superseded_version_guard": "versao_substituida_20261209-2043c65f6a01"
+ },
+ "bytes_da_trava_no_contrato_indent1": 3948
+}

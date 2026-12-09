@@ -1,0 +1,47 @@
+"""Parte F2.5: tempo de validate_accepted_settings da branch (e1999dd5) com o contrato da reintegração da rodada4 e o guard da F2.1.
+Casos: primeira chamada; o mesmo objeto repetido (como em _contract_parts: um contrato carregado, o mesmo dict em todas as chaves);
+um objeto novo (cópia) a cada chamada; e o comportamento de 22a3bc18 (conferência a cada chamada), emulado limpando o cache antes de cada uma.
+Só leitura. Rodar com cwd no worktree da branch."""
+import copy, json, sys, time
+from pathlib import Path
+sys.path.insert(0, '.')
+from marketdata.services import accepted_quarters as aq
+
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f2')
+contract = json.loads(Path('C:/motor_execucoes/vivo_rodada4/insumos/dependency_contract_reintegracao_v17.json').read_text('utf8'))
+settings = contract['accepted_quarters']
+base = copy.deepcopy(settings)
+t = time.perf_counter()
+for _ in range(20000):
+    aq.validate_accepted_settings(base)
+SEM_GUARD = round((time.perf_counter() - t) * 1e3 / 20000, 4)
+settings['superseded_version_guard'] = json.loads((OUT / 'guard_6tabelas.json').read_text('utf8'))
+KEYS = 19537
+res = {'sem_guard_ms_por_chamada': SEM_GUARD, 'linhas_em_rows': len(settings['superseded_version_guard']['reread_in_force']['rows'])}
+aq._REREAD_CHECKED.clear()
+t = time.perf_counter(); aq.validate_accepted_settings(settings); res['primeira_chamada_ms'] = round((time.perf_counter() - t) * 1e3, 3)
+n = 20000
+t = time.perf_counter()
+for _ in range(n):
+    aq.validate_accepted_settings(settings)
+res['mesmo_objeto_ms_por_chamada'] = round((time.perf_counter() - t) * 1e3 / n, 4)
+copies = [copy.deepcopy(settings) for _ in range(20)]
+t = time.perf_counter()
+for c in copies:
+    aq.validate_accepted_settings(c)
+res['objeto_novo_ms_por_chamada'] = round((time.perf_counter() - t) * 1e3 / len(copies), 3)
+n2 = 300
+t = time.perf_counter()
+for _ in range(n2):
+    aq._REREAD_CHECKED.clear(); aq.validate_accepted_settings(settings)
+res['sem_cache_como_22a3bc18_ms_por_chamada'] = round((time.perf_counter() - t) * 1e3 / n2, 3)
+for k in ('mesmo_objeto_ms_por_chamada', 'sem_cache_como_22a3bc18_ms_por_chamada'):
+    res[k.replace('_ms_por_chamada', '') + f'_s_em_{KEYS}_chaves'] = round(res[k] * KEYS / 1e3, 2)
+# alternância entre dois contratos no mesmo processo (pit e reapresentado): o cache tem uma posição só
+other = copy.deepcopy(settings)
+t = time.perf_counter()
+for i in range(200):
+    aq.validate_accepted_settings(settings if i % 2 else other)
+res['alternando_dois_objetos_ms_por_chamada'] = round((time.perf_counter() - t) * 1e3 / 200, 3)
+(OUT / 'resumo_f2_5.json').write_text(json.dumps(res, indent=1), encoding='utf8')
+print(json.dumps(res, indent=1))

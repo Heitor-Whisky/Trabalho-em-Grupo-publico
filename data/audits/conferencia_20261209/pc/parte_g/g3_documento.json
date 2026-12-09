@@ -1,0 +1,283 @@
+[
+ {
+  "canonical_id": "de86f5fc0bbfe7c3f90cd66411a7acdc2b684e65af5998a36b772f795db7ac34",
+  "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+  "conta": "3.07",
+  "nome": "Resultado Antes dos Tributos sobre o Lucro",
+  "periodo": "2025-01-01..2025-06-30",
+  "acumulado": 1937029000.0,
+  "isolado": -861883000.0,
+  "acumulado_anterior": -1107123000.0,
+  "esperado": -1969006000.0,
+  "acumulado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2025-08-15",
+    "analytic_value": 1937029000.0
+   },
+   {
+    "document_key": "BR_CVM_004448|ITR|2026-06-30|1|160871",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2026-08-14",
+    "analytic_value": 1937029000.0
+   }
+  ],
+  "isolado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2025-08-15",
+    "analytic_value": -861883000.0
+   },
+   {
+    "document_key": "BR_CVM_004448|ITR|2026-06-30|1|160871",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2026-08-14",
+    "analytic_value": -861883000.0
+   }
+  ],
+  "acumulado_implicito_pelo_itr_seguinte": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-09-30|1|153398",
+    "acumulado_seguinte": -3070654000.0,
+    "isolado_seguinte": -1118025000.0,
+    "acumulado_implicito": -1952629000.0
+   }
+  ],
+  "veredito": "acumulado_errado (itr_seguinte dá acumulado_anterior + isolado)"
+ },
+ {
+  "canonical_id": "4c93e9247f461f67cd2591116267f8a1c9fa05441c7a44fae4e6b78cb6d06079",
+  "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+  "conta": "3.09",
+  "nome": "Resultado Líquido das Operações Continuadas",
+  "periodo": "2025-01-01..2025-06-30",
+  "acumulado": 1937473000.0,
+  "isolado": -861661000.0,
+  "acumulado_anterior": -1106901000.0,
+  "esperado": -1968562000.0,
+  "acumulado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2025-08-15",
+    "analytic_value": 1937473000.0
+   },
+   {
+    "document_key": "BR_CVM_004448|ITR|2026-06-30|1|160871",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2026-08-14",
+    "analytic_value": 1937473000.0
+   }
+  ],
+  "isolado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2025-08-15",
+    "analytic_value": -861661000.0
+   },
+   {
+    "document_key": "BR_CVM_004448|ITR|2026-06-30|1|160871",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2026-08-14",
+    "analytic_value": -861661000.0
+   }
+  ],
+  "acumulado_implicito_pelo_itr_seguinte": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-09-30|1|153398",
+    "acumulado_seguinte": -3070432000.0,
+    "isolado_seguinte": -1117803000.0,
+    "acumulado_implicito": -1952629000.0
+   }
+  ],
+  "veredito": "acumulado_errado (itr_seguinte dá acumulado_anterior + isolado)"
+ },
+ {
+  "canonical_id": "d38eda85e28aa015a998c7b7c583f312b288214451221a49d8c3f9dd54b17755",
+  "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+  "conta": "3.11",
+  "nome": "Lucro/Prejuízo Consolidado do Período",
+  "periodo": "2025-01-01..2025-06-30",
+  "acumulado": 1937473000.0,
+  "isolado": -861661000.0,
+  "acumulado_anterior": -1106901000.0,
+  "esperado": -1968562000.0,
+  "acumulado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2025-08-15",
+    "analytic_value": 1937473000.0
+   },
+   {
+    "document_key": "BR_CVM_004448|ITR|2026-06-30|1|160871",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2026-08-14",
+    "analytic_value": 1937473000.0
+   }
+  ],
+  "isolado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-06-30|1|151454",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2025-08-15",
+    "analytic_value": -861661000.0
+   },
+   {
+    "document_key": "BR_CVM_004448|ITR|2026-06-30|1|160871",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2026-08-14",
+    "analytic_value": -861661000.0
+   }
+  ],
+  "acumulado_implicito_pelo_itr_seguinte": [
+   {
+    "document_key": "BR_CVM_004448|ITR|2025-09-30|1|153398",
+    "acumulado_seguinte": -3070432000.0,
+    "isolado_seguinte": -1117803000.0,
+    "acumulado_implicito": -1952629000.0
+   }
+  ],
+  "veredito": "acumulado_errado (itr_seguinte dá acumulado_anterior + isolado)"
+ },
+ {
+  "canonical_id": "190f56421034a3091803f4a371091a2e811555565c8c57eae17a91f4c376b640",
+  "document_key": "BR_CVM_008893|ITR|2023-06-30|1|130433",
+  "conta": "3.08",
+  "nome": "Imposto de Renda e Contribuição Social sobre o Lucro",
+  "periodo": "2023-01-01..2023-06-30",
+  "acumulado": -248588000.0,
+  "isolado": 249133000.0,
+  "acumulado_anterior": -7383000.0,
+  "esperado": 241750000.0,
+  "acumulado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_008893|ITR|2023-06-30|1|130433",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2023-08-14",
+    "analytic_value": -248588000.0
+   },
+   {
+    "document_key": "BR_CVM_008893|ITR|2024-06-30|1|141196",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2024-08-14",
+    "analytic_value": -248588000.0
+   }
+  ],
+  "isolado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_008893|ITR|2023-06-30|1|130433",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2023-08-14",
+    "analytic_value": 249133000.0
+   },
+   {
+    "document_key": "BR_CVM_008893|ITR|2024-06-30|1|141196",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2024-08-14",
+    "analytic_value": 249133000.0
+   }
+  ],
+  "acumulado_implicito_pelo_itr_seguinte": [
+   {
+    "document_key": "BR_CVM_008893|ITR|2023-09-30|1|132667",
+    "acumulado_seguinte": -235185000.0,
+    "isolado_seguinte": 13403000.0,
+    "acumulado_implicito": -248588000.0
+   }
+  ],
+  "veredito": "isolado_ou_anterior_errado (itr_seguinte confirma o acumulado)"
+ },
+ {
+  "canonical_id": "ac92fa1bfd20cb8759a4f2385e5b80d18f0c210a96e3ccc373933885fa11c3b7",
+  "document_key": "BR_CVM_010472|ITR|2015-06-30|1|49985",
+  "conta": "3.07",
+  "nome": "Resultado Antes dos Tributos sobre o Lucro",
+  "periodo": "2015-01-01..2015-06-30",
+  "acumulado": -11605000.0,
+  "isolado": -25690000.0,
+  "acumulado_anterior": 36987000.0,
+  "esperado": 11297000.0,
+  "acumulado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_010472|ITR|2015-06-30|1|49985",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2015-08-14",
+    "analytic_value": -11605000.0
+   },
+   {
+    "document_key": "BR_CVM_010472|ITR|2016-06-30|1|59060",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2016-08-12",
+    "analytic_value": -11605000.0
+   }
+  ],
+  "isolado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_010472|ITR|2015-06-30|1|49985",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2015-08-14",
+    "analytic_value": -25690000.0
+   },
+   {
+    "document_key": "BR_CVM_010472|ITR|2016-06-30|1|59060",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2016-08-12",
+    "analytic_value": -25690000.0
+   }
+  ],
+  "acumulado_implicito_pelo_itr_seguinte": [
+   {
+    "document_key": "BR_CVM_010472|ITR|2015-09-30|1|51691",
+    "acumulado_seguinte": -56275000.0,
+    "isolado_seguinte": -33137000.0,
+    "acumulado_implicito": -23138000.0
+   }
+  ],
+  "veredito": "inconclusivo (itr_seguinte dá terceiro valor)"
+ },
+ {
+  "canonical_id": "7065dc7a76ae2891538017c5eff2168cd4b3ad5a6d251a52bca8871b8c536ce3",
+  "document_key": "BR_CVM_020036|ITR|2022-03-31|2|115809",
+  "conta": "3.08",
+  "nome": "Imposto de Renda e Contribuição Social sobre o Lucro",
+  "periodo": "2021-07-01..2022-03-31",
+  "acumulado": 126403000.0,
+  "isolado": -64346000.0,
+  "acumulado_anterior": -62057000.0,
+  "esperado": -126403000.0,
+  "acumulado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_020036|ITR|2022-03-31|2|115809",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2022-05-27",
+    "analytic_value": 126403000.0
+   },
+   {
+    "document_key": "BR_CVM_020036|ITR|2023-03-31|1|126049",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2023-05-09",
+    "analytic_value": -126403000.0
+   }
+  ],
+  "isolado_em_todos_os_documentos": [
+   {
+    "document_key": "BR_CVM_020036|ITR|2022-03-31|2|115809",
+    "exercise_order": "ÚLTIMO",
+    "filing_date": "2022-05-27",
+    "analytic_value": -64346000.0
+   },
+   {
+    "document_key": "BR_CVM_020036|ITR|2023-03-31|1|126049",
+    "exercise_order": "PENÚLTIMO",
+    "filing_date": "2023-05-09",
+    "analytic_value": -64346000.0
+   }
+  ],
+  "acumulado_implicito_pelo_itr_seguinte": [],
+  "veredito": "acumulado_errado (comparativo_do_ano_seguinte dá acumulado_anterior + isolado)"
+ }
+]

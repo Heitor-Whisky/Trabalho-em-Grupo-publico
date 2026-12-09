@@ -1,0 +1,2613 @@
+[
+ {
+  "celula": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "2111077000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2023-12-31",
+     "variable": "ebit_quarter",
+     "value": 1411102000.0,
+     "value_decimal": "1411102000.0000000000",
+     "knowledge_date": "2024-03-26",
+     "observation_document": "BR_CVM_014346|DFP|2023-12-31|1|135157",
+     "component_documents": [
+      "BR_CVM_014346|DFP|2023-12-31|1|135157",
+      "BR_CVM_014346|ITR|2023-09-30|2|132797"
+     ],
+     "canonical_components": [
+      "0fb1fc5e431cbb61baefc9343c87a785880f4d22a688b458c3e1f0141b88ee93",
+      "43c9561487c1051df5dd0942313e7acf957776fa76d723a0f7966a208fa55c74"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "415efaf600ae8f6bbd9725fa6a79013c227861ef486a80e0a94ca145d24955e4"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-03-31",
+     "variable": "ebit_quarter",
+     "value": 369687000.0,
+     "value_decimal": "369687000.0000000000",
+     "knowledge_date": "2024-05-14",
+     "observation_document": "BR_CVM_014346|ITR|2024-03-31|1|137374",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-03-31|1|137374"
+     ],
+     "canonical_components": [
+      "6fac37c8f8a299b364c73f50a0a9974bc0de3b8634fd1802b9a1aff18e3e9303"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "4d06b11204351d741f444b9bdf6f2dd987a1d14af5959889d79301256ee8cf82"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-06-30",
+     "variable": "ebit_quarter",
+     "value": 261538000.0,
+     "value_decimal": "261538000.0000000000",
+     "knowledge_date": "2024-08-14",
+     "observation_document": "BR_CVM_014346|ITR|2024-06-30|1|141175",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-06-30|1|141175"
+     ],
+     "canonical_components": [
+      "f8ec08d37d2d62da44581ad818bcd5514ca6f5119db5d18424dc224adc3a0165"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "7cebd2f275299ca68937fb008f28673425e1f7f8d6f5e00491f89d99ec8dee63"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-09-30",
+     "variable": "ebit_quarter",
+     "value": 68750000.0,
+     "value_decimal": "68750000.0000000000",
+     "knowledge_date": "2024-11-13",
+     "observation_document": "BR_CVM_014346|ITR|2024-09-30|1|143159",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-09-30|1|143159"
+     ],
+     "canonical_components": [
+      "d7db8a629455b8bd70a424accb6487c6d54ae3a1ced3abb2b4c7e2ed93b3fb6b"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "f4d74c1f395c03e36302fb468ea2ad47ff65b10e0845c52f4f42de79b99f511b"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "1034388000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "1034388000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_014346|DFP|2023-12-31|1|135157": "2024-04-03"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2023-12-31",
+     "accepted_value_decimal": "1411102000.0000000000",
+     "value_decimal": "334413000.0000000000",
+     "canonical_components": [
+      "43c9561487c1051df5dd0942313e7acf957776fa76d723a0f7966a208fa55c74",
+      "9cbd1ae6f58d697845f201de201bd0c3310c7b34dde1fbe24aabb2b960da1dde"
+     ],
+     "component_documents": [
+      "BR_CVM_014346|DFP|2023-12-31|2|135467",
+      "BR_CVM_014346|ITR|2023-09-30|2|132797"
+     ],
+     "rows_changed": [
+      "0fb1fc5e431cbb61baefc9343c87a785880f4d22a688b458c3e1f0141b88ee93"
+     ]
+    }
+   ],
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2023-12-31",
+     "variable": "ebit_quarter",
+     "value": 1411102000.0,
+     "value_decimal": "1411102000.0000000000",
+     "knowledge_date": "2024-03-26",
+     "observation_document": "BR_CVM_014346|DFP|2023-12-31|1|135157",
+     "component_documents": [
+      "BR_CVM_014346|DFP|2023-12-31|1|135157",
+      "BR_CVM_014346|ITR|2023-09-30|2|132797"
+     ],
+     "canonical_components": [
+      "0fb1fc5e431cbb61baefc9343c87a785880f4d22a688b458c3e1f0141b88ee93",
+      "43c9561487c1051df5dd0942313e7acf957776fa76d723a0f7966a208fa55c74"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "415efaf600ae8f6bbd9725fa6a79013c227861ef486a80e0a94ca145d24955e4"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-03-31",
+     "variable": "ebit_quarter",
+     "value": 369687000.0,
+     "value_decimal": "369687000.0000000000",
+     "knowledge_date": "2024-05-14",
+     "observation_document": "BR_CVM_014346|ITR|2024-03-31|1|137374",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-03-31|1|137374"
+     ],
+     "canonical_components": [
+      "6fac37c8f8a299b364c73f50a0a9974bc0de3b8634fd1802b9a1aff18e3e9303"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "4d06b11204351d741f444b9bdf6f2dd987a1d14af5959889d79301256ee8cf82"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-06-30",
+     "variable": "ebit_quarter",
+     "value": 261538000.0,
+     "value_decimal": "261538000.0000000000",
+     "knowledge_date": "2024-08-14",
+     "observation_document": "BR_CVM_014346|ITR|2024-06-30|1|141175",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-06-30|1|141175"
+     ],
+     "canonical_components": [
+      "f8ec08d37d2d62da44581ad818bcd5514ca6f5119db5d18424dc224adc3a0165"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "7cebd2f275299ca68937fb008f28673425e1f7f8d6f5e00491f89d99ec8dee63"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-09-30",
+     "variable": "ebit_quarter",
+     "value": 68750000.0,
+     "value_decimal": "68750000.0000000000",
+     "knowledge_date": "2024-11-13",
+     "observation_document": "BR_CVM_014346|ITR|2024-09-30|1|143159",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-09-30|1|143159"
+     ],
+     "canonical_components": [
+      "d7db8a629455b8bd70a424accb6487c6d54ae3a1ced3abb2b4c7e2ed93b3fb6b"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "f4d74c1f395c03e36302fb468ea2ad47ff65b10e0845c52f4f42de79b99f511b"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "mapped:ebit",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_014346|DFP|2023-12-31|1|135157": "2024-04-03"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2023-12-31",
+     "variable": "ebit_quarter",
+     "value": 1411102000.0,
+     "value_decimal": "1411102000.0000000000",
+     "knowledge_date": "2024-03-26",
+     "observation_document": "BR_CVM_014346|DFP|2023-12-31|1|135157",
+     "component_documents": [
+      "BR_CVM_014346|DFP|2023-12-31|1|135157",
+      "BR_CVM_014346|ITR|2023-09-30|2|132797"
+     ],
+     "canonical_components": [
+      "0fb1fc5e431cbb61baefc9343c87a785880f4d22a688b458c3e1f0141b88ee93",
+      "43c9561487c1051df5dd0942313e7acf957776fa76d723a0f7966a208fa55c74"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "415efaf600ae8f6bbd9725fa6a79013c227861ef486a80e0a94ca145d24955e4"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-03-31",
+     "variable": "ebit_quarter",
+     "value": 369687000.0,
+     "value_decimal": "369687000.0000000000",
+     "knowledge_date": "2024-05-14",
+     "observation_document": "BR_CVM_014346|ITR|2024-03-31|1|137374",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-03-31|1|137374"
+     ],
+     "canonical_components": [
+      "6fac37c8f8a299b364c73f50a0a9974bc0de3b8634fd1802b9a1aff18e3e9303"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "4d06b11204351d741f444b9bdf6f2dd987a1d14af5959889d79301256ee8cf82"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-06-30",
+     "variable": "ebit_quarter",
+     "value": 261538000.0,
+     "value_decimal": "261538000.0000000000",
+     "knowledge_date": "2024-08-14",
+     "observation_document": "BR_CVM_014346|ITR|2024-06-30|1|141175",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-06-30|1|141175"
+     ],
+     "canonical_components": [
+      "f8ec08d37d2d62da44581ad818bcd5514ca6f5119db5d18424dc224adc3a0165"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "7cebd2f275299ca68937fb008f28673425e1f7f8d6f5e00491f89d99ec8dee63"
+    },
+    {
+     "company_id": "BR_CVM_014346",
+     "reference_date": "2024-09-30",
+     "variable": "ebit_quarter",
+     "value": 68750000.0,
+     "value_decimal": "68750000.0000000000",
+     "knowledge_date": "2024-11-13",
+     "observation_document": "BR_CVM_014346|ITR|2024-09-30|1|143159",
+     "component_documents": [
+      "BR_CVM_014346|ITR|2024-09-30|1|143159"
+     ],
+     "canonical_components": [
+      "d7db8a629455b8bd70a424accb6487c6d54ae3a1ced3abb2b4c7e2ed93b3fb6b"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "mapped:ebit",
+     "lineage_sha256": "f4d74c1f395c03e36302fb468ea2ad47ff65b10e0845c52f4f42de79b99f511b"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "2259689000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-06-30",
+     "variable": "round7__ebit_quarter",
+     "value": 476986000.0,
+     "value_decimal": "476986000.0000000000",
+     "knowledge_date": "2016-08-12",
+     "observation_document": "BR_CVM_002453|ITR|2016-06-30|1|59109",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-06-30|1|59109"
+     ],
+     "canonical_components": [
+      "235bceb19e0e72150f9f1462762a3908a8335db8c9ccf1bbca4afa251c4a7910"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "bde082a3ba604d0705bbcbddbbac442a4086b3a2108fa925e1a52bfab2197c15"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-09-30",
+     "variable": "round7__ebit_quarter",
+     "value": 990135000.0,
+     "value_decimal": "990135000.0000000000",
+     "knowledge_date": "2016-11-12",
+     "observation_document": "BR_CVM_002453|ITR|2016-09-30|1|60909",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-09-30|1|60909"
+     ],
+     "canonical_components": [
+      "c04923242d3defe328a6acb0fd4e350b3b6da2f9c4aa44d1d6dbef79dff28e29"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "1ab34348a387f1edd100d6f4cb977adcd6cc41ef12eb02f5d56f7c6b75c57f09"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-12-31",
+     "variable": "round7__ebit_quarter",
+     "value": -106301000.0,
+     "value_decimal": "-106301000.0000000000",
+     "knowledge_date": "2017-04-11",
+     "observation_document": "BR_CVM_002453|DFP|2016-12-31|1|64232",
+     "component_documents": [
+      "BR_CVM_002453|DFP|2016-12-31|1|64232",
+      "BR_CVM_002453|ITR|2016-09-30|1|60909"
+     ],
+     "canonical_components": [
+      "6588f16649c7bc53477de0c440811d030b6e2f57222c668f8004c7ee064f5bef",
+      "e43006bcc354c0f20feaa7ba0550f71caaa8f9fb47d634e54dae93a5b0d5ab93"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "02ccfa10c71d64eaf6a722ea4b53160877dfe87495b8f03a8777c22a3499f7b0"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2017-03-31",
+     "variable": "round7__ebit_quarter",
+     "value": 898869000.0,
+     "value_decimal": "898869000.0000000000",
+     "knowledge_date": "2017-05-15",
+     "observation_document": "BR_CVM_002453|ITR|2017-03-31|1|65747",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2017-03-31|1|65747"
+     ],
+     "canonical_components": [
+      "45327fa29a4d52c756751789fd765a859bee6db1770d0788e4816bab9085a757"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "ccd20324813671bf511c082b0892f902ed7f6c8f57cafe3a63b24244755d3567"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "2257843000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "2257843000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_002453|ITR|2016-06-30|1|59109": "2017-04-29",
+    "BR_CVM_002453|ITR|2016-09-30|1|60909": "2017-04-29"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2016-06-30",
+     "accepted_value_decimal": "476986000.0000000000",
+     "value_decimal": "480465000.0000000000",
+     "canonical_components": [
+      "562cd344ba0ab2a352b610c27056c15d4dbe9aab5f945c93ea9b05c6bfda6694"
+     ],
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-06-30|3|64533"
+     ],
+     "rows_changed": [
+      "235bceb19e0e72150f9f1462762a3908a8335db8c9ccf1bbca4afa251c4a7910"
+     ]
+    },
+    {
+     "reference_date": "2016-09-30",
+     "accepted_value_decimal": "990135000.0000000000",
+     "value_decimal": "991448000.0000000000",
+     "canonical_components": [
+      "9ee6d83fbf85f96b21a55083e907e624cd26cd3f44aa5ae0977c34d0a7af94c6"
+     ],
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-09-30|2|64534"
+     ],
+     "rows_changed": [
+      "c04923242d3defe328a6acb0fd4e350b3b6da2f9c4aa44d1d6dbef79dff28e29"
+     ]
+    },
+    {
+     "reference_date": "2016-12-31",
+     "accepted_value_decimal": "-106301000.0000000000",
+     "value_decimal": "-112939000.0000000000",
+     "canonical_components": [
+      "10a8bf01e57c971e9201a82b67f13fe90e92f99498eb9f97f0a76fa8b0dfebee",
+      "6588f16649c7bc53477de0c440811d030b6e2f57222c668f8004c7ee064f5bef"
+     ],
+     "component_documents": [
+      "BR_CVM_002453|DFP|2016-12-31|1|64232",
+      "BR_CVM_002453|ITR|2016-09-30|2|64534"
+     ],
+     "rows_changed": [
+      "e43006bcc354c0f20feaa7ba0550f71caaa8f9fb47d634e54dae93a5b0d5ab93"
+     ]
+    }
+   ],
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-06-30",
+     "variable": "round7__ebit_quarter",
+     "value": 476986000.0,
+     "value_decimal": "476986000.0000000000",
+     "knowledge_date": "2016-08-12",
+     "observation_document": "BR_CVM_002453|ITR|2016-06-30|1|59109",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-06-30|1|59109"
+     ],
+     "canonical_components": [
+      "235bceb19e0e72150f9f1462762a3908a8335db8c9ccf1bbca4afa251c4a7910"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "bde082a3ba604d0705bbcbddbbac442a4086b3a2108fa925e1a52bfab2197c15"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-09-30",
+     "variable": "round7__ebit_quarter",
+     "value": 990135000.0,
+     "value_decimal": "990135000.0000000000",
+     "knowledge_date": "2016-11-12",
+     "observation_document": "BR_CVM_002453|ITR|2016-09-30|1|60909",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-09-30|1|60909"
+     ],
+     "canonical_components": [
+      "c04923242d3defe328a6acb0fd4e350b3b6da2f9c4aa44d1d6dbef79dff28e29"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "1ab34348a387f1edd100d6f4cb977adcd6cc41ef12eb02f5d56f7c6b75c57f09"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-12-31",
+     "variable": "round7__ebit_quarter",
+     "value": -106301000.0,
+     "value_decimal": "-106301000.0000000000",
+     "knowledge_date": "2017-04-11",
+     "observation_document": "BR_CVM_002453|DFP|2016-12-31|1|64232",
+     "component_documents": [
+      "BR_CVM_002453|DFP|2016-12-31|1|64232",
+      "BR_CVM_002453|ITR|2016-09-30|1|60909"
+     ],
+     "canonical_components": [
+      "6588f16649c7bc53477de0c440811d030b6e2f57222c668f8004c7ee064f5bef",
+      "e43006bcc354c0f20feaa7ba0550f71caaa8f9fb47d634e54dae93a5b0d5ab93"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "02ccfa10c71d64eaf6a722ea4b53160877dfe87495b8f03a8777c22a3499f7b0"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2017-03-31",
+     "variable": "round7__ebit_quarter",
+     "value": 898869000.0,
+     "value_decimal": "898869000.0000000000",
+     "knowledge_date": "2017-05-15",
+     "observation_document": "BR_CVM_002453|ITR|2017-03-31|1|65747",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2017-03-31|1|65747"
+     ],
+     "canonical_components": [
+      "45327fa29a4d52c756751789fd765a859bee6db1770d0788e4816bab9085a757"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "ccd20324813671bf511c082b0892f902ed7f6c8f57cafe3a63b24244755d3567"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "sum_four_consecutive_quarters_at_current_cutoff",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_002453|ITR|2016-06-30|1|59109": "2017-04-29",
+    "BR_CVM_002453|ITR|2016-09-30|1|60909": "2017-04-29"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-06-30",
+     "variable": "round7__ebit_quarter",
+     "value": 476986000.0,
+     "value_decimal": "476986000.0000000000",
+     "knowledge_date": "2016-08-12",
+     "observation_document": "BR_CVM_002453|ITR|2016-06-30|1|59109",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-06-30|1|59109"
+     ],
+     "canonical_components": [
+      "235bceb19e0e72150f9f1462762a3908a8335db8c9ccf1bbca4afa251c4a7910"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "bde082a3ba604d0705bbcbddbbac442a4086b3a2108fa925e1a52bfab2197c15"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-09-30",
+     "variable": "round7__ebit_quarter",
+     "value": 990135000.0,
+     "value_decimal": "990135000.0000000000",
+     "knowledge_date": "2016-11-12",
+     "observation_document": "BR_CVM_002453|ITR|2016-09-30|1|60909",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-09-30|1|60909"
+     ],
+     "canonical_components": [
+      "c04923242d3defe328a6acb0fd4e350b3b6da2f9c4aa44d1d6dbef79dff28e29"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "1ab34348a387f1edd100d6f4cb977adcd6cc41ef12eb02f5d56f7c6b75c57f09"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2016-12-31",
+     "variable": "round7__ebit_quarter",
+     "value": -106301000.0,
+     "value_decimal": "-106301000.0000000000",
+     "knowledge_date": "2017-04-11",
+     "observation_document": "BR_CVM_002453|DFP|2016-12-31|1|64232",
+     "component_documents": [
+      "BR_CVM_002453|DFP|2016-12-31|1|64232",
+      "BR_CVM_002453|ITR|2016-09-30|1|60909"
+     ],
+     "canonical_components": [
+      "6588f16649c7bc53477de0c440811d030b6e2f57222c668f8004c7ee064f5bef",
+      "e43006bcc354c0f20feaa7ba0550f71caaa8f9fb47d634e54dae93a5b0d5ab93"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "02ccfa10c71d64eaf6a722ea4b53160877dfe87495b8f03a8777c22a3499f7b0"
+    },
+    {
+     "company_id": "BR_CVM_002453",
+     "reference_date": "2017-03-31",
+     "variable": "round7__ebit_quarter",
+     "value": 898869000.0,
+     "value_decimal": "898869000.0000000000",
+     "knowledge_date": "2017-05-15",
+     "observation_document": "BR_CVM_002453|ITR|2017-03-31|1|65747",
+     "component_documents": [
+      "BR_CVM_002453|ITR|2017-03-31|1|65747"
+     ],
+     "canonical_components": [
+      "45327fa29a4d52c756751789fd765a859bee6db1770d0788e4816bab9085a757"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "ccd20324813671bf511c082b0892f902ed7f6c8f57cafe3a63b24244755d3567"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "-12427000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-06-30",
+     "variable": "net_income_owners_quarter",
+     "value": -57237000.0,
+     "value_decimal": "-57237000.0000000000",
+     "knowledge_date": "2016-08-15",
+     "observation_document": "BR_CVM_004030|ITR|2016-06-30|1|59179",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-06-30|1|59179"
+     ],
+     "canonical_components": [
+      "eeb83b917c2297adfd55e80034ef3517f8519865154dc4468da9556d70fbb895"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "9c12e166dfbbdb4a6f871bde605543074e55fae78e3904649a4873af77ffe4e4"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-09-30",
+     "variable": "net_income_owners_quarter",
+     "value": -137195000.0,
+     "value_decimal": "-137195000.0000000000",
+     "knowledge_date": "2016-11-14",
+     "observation_document": "BR_CVM_004030|ITR|2016-09-30|1|60926",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-09-30|1|60926"
+     ],
+     "canonical_components": [
+      "ba872e6aef90467fe15733bc6eb1f02c8d8848b3296e05b8338463454d2963b2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "b549d941b29c999477f5c1a210e91d133920c9977c7b01d84606d0e84cc4c9bf"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-12-31",
+     "variable": "net_income_owners_quarter",
+     "value": 96375000.0,
+     "value_decimal": "96375000.0000000000",
+     "knowledge_date": "2017-10-28",
+     "observation_document": "BR_CVM_004030|DFP|2016-12-31|1|69331",
+     "component_documents": [
+      "BR_CVM_004030|DFP|2016-12-31|1|69331",
+      "BR_CVM_004030|ITR|2016-09-30|1|60926"
+     ],
+     "canonical_components": [
+      "6a48dbcb766f3e1378bcb4aad46337506dc4c1fd9ec63a468244f549419956fa",
+      "bcfe28beec2c178731e736e994a0fb8051188f251bc9afba295ec7c63f4391f6"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "57209a20f1018423bb48a9d034c44abf686cb1e87b013fdefa88cc12544ea1f7"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2017-03-31",
+     "variable": "net_income_owners_quarter",
+     "value": 85630000.0,
+     "value_decimal": "85630000.0000000000",
+     "knowledge_date": "2017-12-26",
+     "observation_document": "BR_CVM_004030|ITR|2017-03-31|1|70661",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2017-03-31|1|70661"
+     ],
+     "canonical_components": [
+      "f30f4e3558e6b8a61220163b345f832d6b8af977aba7b4cfb8c98c308e335267"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "ef8176a4e1df561a7ee4f7eb4d8bc41a5516b34cab22179fec40882effaed21b"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "-63926000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "-63926000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_004030|ITR|2016-06-30|1|59179": "2017-10-30",
+    "BR_CVM_004030|ITR|2016-09-30|1|60926": "2017-10-30"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2016-06-30",
+     "accepted_value_decimal": "-57237000.0000000000",
+     "value_decimal": "30853000.0000000000",
+     "canonical_components": [
+      "03f32bb5306ec95b023c909a0f88e4d695c82b5b070a993f815246b20c2b56df"
+     ],
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-06-30|3|69334"
+     ],
+     "rows_changed": [
+      "eeb83b917c2297adfd55e80034ef3517f8519865154dc4468da9556d70fbb895"
+     ]
+    },
+    {
+     "reference_date": "2016-09-30",
+     "accepted_value_decimal": "-137195000.0000000000",
+     "value_decimal": "-98245000.0000000000",
+     "canonical_components": [
+      "b22a8109f8044304f491645bdb40ffedce70822e39e342527bf7996afb88a96b"
+     ],
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-09-30|2|69335"
+     ],
+     "rows_changed": [
+      "ba872e6aef90467fe15733bc6eb1f02c8d8848b3296e05b8338463454d2963b2"
+     ]
+    },
+    {
+     "reference_date": "2016-12-31",
+     "accepted_value_decimal": "96375000.0000000000",
+     "value_decimal": "-82164000.0000000000",
+     "canonical_components": [
+      "6a48dbcb766f3e1378bcb4aad46337506dc4c1fd9ec63a468244f549419956fa",
+      "758d6b945f351587e525286d451dfdc9fdba3aa89604c275ed480dfe648dba40"
+     ],
+     "component_documents": [
+      "BR_CVM_004030|DFP|2016-12-31|1|69331",
+      "BR_CVM_004030|ITR|2016-09-30|2|69335"
+     ],
+     "rows_changed": [
+      "bcfe28beec2c178731e736e994a0fb8051188f251bc9afba295ec7c63f4391f6"
+     ]
+    }
+   ],
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-06-30",
+     "variable": "net_income_owners_quarter",
+     "value": -57237000.0,
+     "value_decimal": "-57237000.0000000000",
+     "knowledge_date": "2016-08-15",
+     "observation_document": "BR_CVM_004030|ITR|2016-06-30|1|59179",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-06-30|1|59179"
+     ],
+     "canonical_components": [
+      "eeb83b917c2297adfd55e80034ef3517f8519865154dc4468da9556d70fbb895"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "9c12e166dfbbdb4a6f871bde605543074e55fae78e3904649a4873af77ffe4e4"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-09-30",
+     "variable": "net_income_owners_quarter",
+     "value": -137195000.0,
+     "value_decimal": "-137195000.0000000000",
+     "knowledge_date": "2016-11-14",
+     "observation_document": "BR_CVM_004030|ITR|2016-09-30|1|60926",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-09-30|1|60926"
+     ],
+     "canonical_components": [
+      "ba872e6aef90467fe15733bc6eb1f02c8d8848b3296e05b8338463454d2963b2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "b549d941b29c999477f5c1a210e91d133920c9977c7b01d84606d0e84cc4c9bf"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-12-31",
+     "variable": "net_income_owners_quarter",
+     "value": 96375000.0,
+     "value_decimal": "96375000.0000000000",
+     "knowledge_date": "2017-10-28",
+     "observation_document": "BR_CVM_004030|DFP|2016-12-31|1|69331",
+     "component_documents": [
+      "BR_CVM_004030|DFP|2016-12-31|1|69331",
+      "BR_CVM_004030|ITR|2016-09-30|1|60926"
+     ],
+     "canonical_components": [
+      "6a48dbcb766f3e1378bcb4aad46337506dc4c1fd9ec63a468244f549419956fa",
+      "bcfe28beec2c178731e736e994a0fb8051188f251bc9afba295ec7c63f4391f6"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "57209a20f1018423bb48a9d034c44abf686cb1e87b013fdefa88cc12544ea1f7"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2017-03-31",
+     "variable": "net_income_owners_quarter",
+     "value": 85630000.0,
+     "value_decimal": "85630000.0000000000",
+     "knowledge_date": "2017-12-26",
+     "observation_document": "BR_CVM_004030|ITR|2017-03-31|1|70661",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2017-03-31|1|70661"
+     ],
+     "canonical_components": [
+      "f30f4e3558e6b8a61220163b345f832d6b8af977aba7b4cfb8c98c308e335267"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "ef8176a4e1df561a7ee4f7eb4d8bc41a5516b34cab22179fec40882effaed21b"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "sum_four_consecutive_quarters_at_current_cutoff",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_004030|ITR|2016-06-30|1|59179": "2017-10-30",
+    "BR_CVM_004030|ITR|2016-09-30|1|60926": "2017-10-30"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-06-30",
+     "variable": "net_income_owners_quarter",
+     "value": -57237000.0,
+     "value_decimal": "-57237000.0000000000",
+     "knowledge_date": "2016-08-15",
+     "observation_document": "BR_CVM_004030|ITR|2016-06-30|1|59179",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-06-30|1|59179"
+     ],
+     "canonical_components": [
+      "eeb83b917c2297adfd55e80034ef3517f8519865154dc4468da9556d70fbb895"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "9c12e166dfbbdb4a6f871bde605543074e55fae78e3904649a4873af77ffe4e4"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-09-30",
+     "variable": "net_income_owners_quarter",
+     "value": -137195000.0,
+     "value_decimal": "-137195000.0000000000",
+     "knowledge_date": "2016-11-14",
+     "observation_document": "BR_CVM_004030|ITR|2016-09-30|1|60926",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-09-30|1|60926"
+     ],
+     "canonical_components": [
+      "ba872e6aef90467fe15733bc6eb1f02c8d8848b3296e05b8338463454d2963b2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_checked_against_difference",
+     "lineage_sha256": "b549d941b29c999477f5c1a210e91d133920c9977c7b01d84606d0e84cc4c9bf"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2016-12-31",
+     "variable": "net_income_owners_quarter",
+     "value": 96375000.0,
+     "value_decimal": "96375000.0000000000",
+     "knowledge_date": "2017-10-28",
+     "observation_document": "BR_CVM_004030|DFP|2016-12-31|1|69331",
+     "component_documents": [
+      "BR_CVM_004030|DFP|2016-12-31|1|69331",
+      "BR_CVM_004030|ITR|2016-09-30|1|60926"
+     ],
+     "canonical_components": [
+      "6a48dbcb766f3e1378bcb4aad46337506dc4c1fd9ec63a468244f549419956fa",
+      "bcfe28beec2c178731e736e994a0fb8051188f251bc9afba295ec7c63f4391f6"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "57209a20f1018423bb48a9d034c44abf686cb1e87b013fdefa88cc12544ea1f7"
+    },
+    {
+     "company_id": "BR_CVM_004030",
+     "reference_date": "2017-03-31",
+     "variable": "net_income_owners_quarter",
+     "value": 85630000.0,
+     "value_decimal": "85630000.0000000000",
+     "knowledge_date": "2017-12-26",
+     "observation_document": "BR_CVM_004030|ITR|2017-03-31|1|70661",
+     "component_documents": [
+      "BR_CVM_004030|ITR|2017-03-31|1|70661"
+     ],
+     "canonical_components": [
+      "f30f4e3558e6b8a61220163b345f832d6b8af977aba7b4cfb8c98c308e335267"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "ef8176a4e1df561a7ee4f7eb4d8bc41a5516b34cab22179fec40882effaed21b"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "3027532000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "3027532000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-06-30",
+     "variable": "capex_intangible_quarter",
+     "value": 630863000.0,
+     "value_decimal": "630863000.0000000000",
+     "knowledge_date": "2018-07-31",
+     "observation_document": "BR_CVM_015539|ITR|2018-06-30|2|76597",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2018-03-31|1|73452",
+      "BR_CVM_015539|ITR|2018-06-30|2|76597"
+     ],
+     "canonical_components": [
+      "3bd6141a5a7c788da5d462108f59ea99e5d93269fabbc7fac8b94db175f3226f",
+      "7208b2de51428340e79ccdd1b242deb8da012056c9e70f10ec8be7f1e2e0bb8b"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "d4eb7f937af307e7decb5f5a62fc1fdcca179b14491ef8f2dd357696f04b522a"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-09-30",
+     "variable": "capex_intangible_quarter",
+     "value": 958398000.0,
+     "value_decimal": "958398000.0000000000",
+     "knowledge_date": "2018-10-22",
+     "observation_document": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2018-06-30|2|76597",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "7208b2de51428340e79ccdd1b242deb8da012056c9e70f10ec8be7f1e2e0bb8b",
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "721ddac086e8b5876cfd5a9a09f7d110b8096ed84e6f7aa730ba5746f33610b7"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_intangible_quarter",
+     "value": 1437825000.0,
+     "value_decimal": "1437825000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "fa2d025612a8f1d51c74dbee2e6e9c88d40f06dcbcf2f17e5471042f6fba9fae"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_intangible_quarter",
+     "value": 446000.0,
+     "value_decimal": "446000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "3a9864df7ba8b14697185ea274f5b1c2c316282e35d8643d2bc8a1d70885f988"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "3027532000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "-559208000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "-559208000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_015539|DFP|2018-12-31|1|80689": "2019-04-23"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2018-12-31",
+     "accepted_value_decimal": "1437825000.0000000000",
+     "value_decimal": "-2148915000.0000000000",
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "cc4bd850b4a2e35af83f0a219de82bb8b71f7bb142f46aa201cee0be43c67d32"
+     ],
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|2|82332",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "rows_changed": [
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ]
+    }
+   ],
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-06-30",
+     "variable": "capex_intangible_quarter",
+     "value": 630863000.0,
+     "value_decimal": "630863000.0000000000",
+     "knowledge_date": "2018-07-31",
+     "observation_document": "BR_CVM_015539|ITR|2018-06-30|2|76597",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2018-03-31|1|73452",
+      "BR_CVM_015539|ITR|2018-06-30|2|76597"
+     ],
+     "canonical_components": [
+      "3bd6141a5a7c788da5d462108f59ea99e5d93269fabbc7fac8b94db175f3226f",
+      "7208b2de51428340e79ccdd1b242deb8da012056c9e70f10ec8be7f1e2e0bb8b"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "d4eb7f937af307e7decb5f5a62fc1fdcca179b14491ef8f2dd357696f04b522a"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-09-30",
+     "variable": "capex_intangible_quarter",
+     "value": 958398000.0,
+     "value_decimal": "958398000.0000000000",
+     "knowledge_date": "2018-10-22",
+     "observation_document": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2018-06-30|2|76597",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "7208b2de51428340e79ccdd1b242deb8da012056c9e70f10ec8be7f1e2e0bb8b",
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "721ddac086e8b5876cfd5a9a09f7d110b8096ed84e6f7aa730ba5746f33610b7"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_intangible_quarter",
+     "value": 1437825000.0,
+     "value_decimal": "1437825000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "fa2d025612a8f1d51c74dbee2e6e9c88d40f06dcbcf2f17e5471042f6fba9fae"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_intangible_quarter",
+     "value": 446000.0,
+     "value_decimal": "446000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "3a9864df7ba8b14697185ea274f5b1c2c316282e35d8643d2bc8a1d70885f988"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "3027532000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "semantic:capex_intangible",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "3027532000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_015539|DFP|2018-12-31|1|80689": "2019-04-23"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-06-30",
+     "variable": "capex_intangible_quarter",
+     "value": 630863000.0,
+     "value_decimal": "630863000.0000000000",
+     "knowledge_date": "2018-07-31",
+     "observation_document": "BR_CVM_015539|ITR|2018-06-30|2|76597",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2018-03-31|1|73452",
+      "BR_CVM_015539|ITR|2018-06-30|2|76597"
+     ],
+     "canonical_components": [
+      "3bd6141a5a7c788da5d462108f59ea99e5d93269fabbc7fac8b94db175f3226f",
+      "7208b2de51428340e79ccdd1b242deb8da012056c9e70f10ec8be7f1e2e0bb8b"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "d4eb7f937af307e7decb5f5a62fc1fdcca179b14491ef8f2dd357696f04b522a"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-09-30",
+     "variable": "capex_intangible_quarter",
+     "value": 958398000.0,
+     "value_decimal": "958398000.0000000000",
+     "knowledge_date": "2018-10-22",
+     "observation_document": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2018-06-30|2|76597",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "7208b2de51428340e79ccdd1b242deb8da012056c9e70f10ec8be7f1e2e0bb8b",
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "721ddac086e8b5876cfd5a9a09f7d110b8096ed84e6f7aa730ba5746f33610b7"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_intangible_quarter",
+     "value": 1437825000.0,
+     "value_decimal": "1437825000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "fa2d025612a8f1d51c74dbee2e6e9c88d40f06dcbcf2f17e5471042f6fba9fae"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_intangible_quarter",
+     "value": 446000.0,
+     "value_decimal": "446000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "3a9864df7ba8b14697185ea274f5b1c2c316282e35d8643d2bc8a1d70885f988"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "3027532000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "1439957000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "1439957000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_intangible_quarter",
+     "value": 1437825000.0,
+     "value_decimal": "1437825000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "fa2d025612a8f1d51c74dbee2e6e9c88d40f06dcbcf2f17e5471042f6fba9fae"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_intangible_quarter",
+     "value": 446000.0,
+     "value_decimal": "446000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "3a9864df7ba8b14697185ea274f5b1c2c316282e35d8643d2bc8a1d70885f988"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-06-30",
+     "variable": "capex_intangible_quarter",
+     "value": 457000.0,
+     "value_decimal": "457000.0000000000",
+     "knowledge_date": "2019-07-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-06-30|1|85539",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336",
+      "BR_CVM_015539|ITR|2019-06-30|1|85539"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "9f4678061bf353c06df4ba3b33c0562e0f391b981a8d7ef30713ddddf548703e"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-09-30",
+     "variable": "capex_intangible_quarter",
+     "value": 1229000.0,
+     "value_decimal": "1229000.0000000000",
+     "knowledge_date": "2019-10-21",
+     "observation_document": "BR_CVM_015539|ITR|2019-09-30|2|88731",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-06-30|1|85539",
+      "BR_CVM_015539|ITR|2019-09-30|2|88731"
+     ],
+     "canonical_components": [
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2",
+      "87426ab16ccbe52b959f456128ca181ddc90ebfe971eef98741057945e836170"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "5a0b81e70c304c91c44e10ea4bb419ef3fb294e4dbe1b42fba7754f1c1dc1177"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "1439957000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "-2146783000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "-2146783000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_015539|DFP|2018-12-31|1|80689": "2019-04-23"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2018-12-31",
+     "accepted_value_decimal": "1437825000.0000000000",
+     "value_decimal": "-2148915000.0000000000",
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "cc4bd850b4a2e35af83f0a219de82bb8b71f7bb142f46aa201cee0be43c67d32"
+     ],
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|2|82332",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "rows_changed": [
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ]
+    }
+   ],
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_intangible_quarter",
+     "value": 1437825000.0,
+     "value_decimal": "1437825000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "fa2d025612a8f1d51c74dbee2e6e9c88d40f06dcbcf2f17e5471042f6fba9fae"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_intangible_quarter",
+     "value": 446000.0,
+     "value_decimal": "446000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "3a9864df7ba8b14697185ea274f5b1c2c316282e35d8643d2bc8a1d70885f988"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-06-30",
+     "variable": "capex_intangible_quarter",
+     "value": 457000.0,
+     "value_decimal": "457000.0000000000",
+     "knowledge_date": "2019-07-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-06-30|1|85539",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336",
+      "BR_CVM_015539|ITR|2019-06-30|1|85539"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "9f4678061bf353c06df4ba3b33c0562e0f391b981a8d7ef30713ddddf548703e"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-09-30",
+     "variable": "capex_intangible_quarter",
+     "value": 1229000.0,
+     "value_decimal": "1229000.0000000000",
+     "knowledge_date": "2019-10-21",
+     "observation_document": "BR_CVM_015539|ITR|2019-09-30|2|88731",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-06-30|1|85539",
+      "BR_CVM_015539|ITR|2019-09-30|2|88731"
+     ],
+     "canonical_components": [
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2",
+      "87426ab16ccbe52b959f456128ca181ddc90ebfe971eef98741057945e836170"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "5a0b81e70c304c91c44e10ea4bb419ef3fb294e4dbe1b42fba7754f1c1dc1177"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "1439957000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "semantic:capex_intangible",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "1439957000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_015539|DFP|2018-12-31|1|80689": "2019-04-23"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_intangible_quarter",
+     "value": 1437825000.0,
+     "value_decimal": "1437825000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "fa2d025612a8f1d51c74dbee2e6e9c88d40f06dcbcf2f17e5471042f6fba9fae"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_intangible_quarter",
+     "value": 446000.0,
+     "value_decimal": "446000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "3a9864df7ba8b14697185ea274f5b1c2c316282e35d8643d2bc8a1d70885f988"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-06-30",
+     "variable": "capex_intangible_quarter",
+     "value": 457000.0,
+     "value_decimal": "457000.0000000000",
+     "knowledge_date": "2019-07-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-06-30|1|85539",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336",
+      "BR_CVM_015539|ITR|2019-06-30|1|85539"
+     ],
+     "canonical_components": [
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "9f4678061bf353c06df4ba3b33c0562e0f391b981a8d7ef30713ddddf548703e"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-09-30",
+     "variable": "capex_intangible_quarter",
+     "value": 1229000.0,
+     "value_decimal": "1229000.0000000000",
+     "knowledge_date": "2019-10-21",
+     "observation_document": "BR_CVM_015539|ITR|2019-09-30|2|88731",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-06-30|1|85539",
+      "BR_CVM_015539|ITR|2019-09-30|2|88731"
+     ],
+     "canonical_components": [
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2",
+      "87426ab16ccbe52b959f456128ca181ddc90ebfe971eef98741057945e836170"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "semantic:capex_intangible",
+     "lineage_sha256": "5a0b81e70c304c91c44e10ea4bb419ef3fb294e4dbe1b42fba7754f1c1dc1177"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "1439957000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "1769828000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "1769828000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_quarter",
+     "value": 1516072000.0,
+     "value_decimal": "1516072000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "cdb053074da4cb55ab7309645ad41e2c5834b57d8f76240068bf5de6d701f470",
+      "ee7360593a6510eb7729d10e005b7727599858f2ce80bbfd2df2e7fa6e1e269e",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "32cd7e05967507e5d03bd98fbad336911da6ed75c766a193b2af0690b1b57a77"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_quarter",
+     "value": 60626000.0,
+     "value_decimal": "60626000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "3bcf1817b9aeb97d1d683347d9d51ed8cde84f6c8079552390417e49e758c270",
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "4698b46fd2ae4fc94cd9a597e08edc8a1244d5ae1f7d49178339b5e362194b83"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-06-30",
+     "variable": "capex_quarter",
+     "value": 103077000.0,
+     "value_decimal": "103077000.0000000000",
+     "knowledge_date": "2019-07-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-06-30|1|85539",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336",
+      "BR_CVM_015539|ITR|2019-06-30|1|85539"
+     ],
+     "canonical_components": [
+      "0fa5fc1c8ab817594d707080a1a39203b35d9169f4067fbf002fdaa2eb9c3d82",
+      "3bcf1817b9aeb97d1d683347d9d51ed8cde84f6c8079552390417e49e758c270",
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "52908215a302f7c9018bd408b56a965ec16183a1d4e1b802f051fa2b7eb49069"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-09-30",
+     "variable": "capex_quarter",
+     "value": 90053000.0,
+     "value_decimal": "90053000.0000000000",
+     "knowledge_date": "2019-10-21",
+     "observation_document": "BR_CVM_015539|ITR|2019-09-30|2|88731",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-06-30|1|85539",
+      "BR_CVM_015539|ITR|2019-09-30|2|88731"
+     ],
+     "canonical_components": [
+      "0fa5fc1c8ab817594d707080a1a39203b35d9169f4067fbf002fdaa2eb9c3d82",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2",
+      "87426ab16ccbe52b959f456128ca181ddc90ebfe971eef98741057945e836170",
+      "9713370cdc21830f82576072db55c18a4acb646e2de175860c95c53b2fa4c7f6"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "f1219d8020f949b2bf1b5efc9d299e86e8f04371d3323e7ed83bc820c83daf36"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "1769828000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "-1816912000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "-1816912000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_015539|DFP|2018-12-31|1|80689": "2019-04-23"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2018-12-31",
+     "accepted_value_decimal": "1516072000.0000000000",
+     "value_decimal": "-2070668000.0000000000",
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "cc4bd850b4a2e35af83f0a219de82bb8b71f7bb142f46aa201cee0be43c67d32",
+      "cdb053074da4cb55ab7309645ad41e2c5834b57d8f76240068bf5de6d701f470",
+      "ee7360593a6510eb7729d10e005b7727599858f2ce80bbfd2df2e7fa6e1e269e"
+     ],
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|2|82332",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "rows_changed": [
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ]
+    }
+   ],
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_quarter",
+     "value": 1516072000.0,
+     "value_decimal": "1516072000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "cdb053074da4cb55ab7309645ad41e2c5834b57d8f76240068bf5de6d701f470",
+      "ee7360593a6510eb7729d10e005b7727599858f2ce80bbfd2df2e7fa6e1e269e",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "32cd7e05967507e5d03bd98fbad336911da6ed75c766a193b2af0690b1b57a77"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_quarter",
+     "value": 60626000.0,
+     "value_decimal": "60626000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "3bcf1817b9aeb97d1d683347d9d51ed8cde84f6c8079552390417e49e758c270",
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "4698b46fd2ae4fc94cd9a597e08edc8a1244d5ae1f7d49178339b5e362194b83"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-06-30",
+     "variable": "capex_quarter",
+     "value": 103077000.0,
+     "value_decimal": "103077000.0000000000",
+     "knowledge_date": "2019-07-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-06-30|1|85539",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336",
+      "BR_CVM_015539|ITR|2019-06-30|1|85539"
+     ],
+     "canonical_components": [
+      "0fa5fc1c8ab817594d707080a1a39203b35d9169f4067fbf002fdaa2eb9c3d82",
+      "3bcf1817b9aeb97d1d683347d9d51ed8cde84f6c8079552390417e49e758c270",
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "52908215a302f7c9018bd408b56a965ec16183a1d4e1b802f051fa2b7eb49069"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-09-30",
+     "variable": "capex_quarter",
+     "value": 90053000.0,
+     "value_decimal": "90053000.0000000000",
+     "knowledge_date": "2019-10-21",
+     "observation_document": "BR_CVM_015539|ITR|2019-09-30|2|88731",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-06-30|1|85539",
+      "BR_CVM_015539|ITR|2019-09-30|2|88731"
+     ],
+     "canonical_components": [
+      "0fa5fc1c8ab817594d707080a1a39203b35d9169f4067fbf002fdaa2eb9c3d82",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2",
+      "87426ab16ccbe52b959f456128ca181ddc90ebfe971eef98741057945e836170",
+      "9713370cdc21830f82576072db55c18a4acb646e2de175860c95c53b2fa4c7f6"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "f1219d8020f949b2bf1b5efc9d299e86e8f04371d3323e7ed83bc820c83daf36"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "1769828000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "cash_ppe_plus_intangibles",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "1769828000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_015539|DFP|2018-12-31|1|80689": "2019-04-23"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2018-12-31",
+     "variable": "capex_quarter",
+     "value": 1516072000.0,
+     "value_decimal": "1516072000.0000000000",
+     "knowledge_date": "2019-02-14",
+     "observation_document": "BR_CVM_015539|DFP|2018-12-31|1|80689",
+     "component_documents": [
+      "BR_CVM_015539|DFP|2018-12-31|1|80689",
+      "BR_CVM_015539|ITR|2018-09-30|1|78227"
+     ],
+     "canonical_components": [
+      "b52ea12cf1dc20ea3f633dd7cb8b1b38f9d9f9f71490f013604a8c559f121787",
+      "cdb053074da4cb55ab7309645ad41e2c5834b57d8f76240068bf5de6d701f470",
+      "ee7360593a6510eb7729d10e005b7727599858f2ce80bbfd2df2e7fa6e1e269e",
+      "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "32cd7e05967507e5d03bd98fbad336911da6ed75c766a193b2af0690b1b57a77"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-03-31",
+     "variable": "capex_quarter",
+     "value": 60626000.0,
+     "value_decimal": "60626000.0000000000",
+     "knowledge_date": "2019-04-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-03-31|2|82336",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336"
+     ],
+     "canonical_components": [
+      "3bcf1817b9aeb97d1d683347d9d51ed8cde84f6c8079552390417e49e758c270",
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "derived_with_component_evidence",
+     "hypothesis_dependent": false,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "4698b46fd2ae4fc94cd9a597e08edc8a1244d5ae1f7d49178339b5e362194b83"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-06-30",
+     "variable": "capex_quarter",
+     "value": 103077000.0,
+     "value_decimal": "103077000.0000000000",
+     "knowledge_date": "2019-07-24",
+     "observation_document": "BR_CVM_015539|ITR|2019-06-30|1|85539",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-03-31|2|82336",
+      "BR_CVM_015539|ITR|2019-06-30|1|85539"
+     ],
+     "canonical_components": [
+      "0fa5fc1c8ab817594d707080a1a39203b35d9169f4067fbf002fdaa2eb9c3d82",
+      "3bcf1817b9aeb97d1d683347d9d51ed8cde84f6c8079552390417e49e758c270",
+      "63387bfae5b1bde23b91d0f5bf9e290ce3326f53d32b1c0a2552766c0777ab70",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "52908215a302f7c9018bd408b56a965ec16183a1d4e1b802f051fa2b7eb49069"
+    },
+    {
+     "company_id": "BR_CVM_015539",
+     "reference_date": "2019-09-30",
+     "variable": "capex_quarter",
+     "value": 90053000.0,
+     "value_decimal": "90053000.0000000000",
+     "knowledge_date": "2019-10-21",
+     "observation_document": "BR_CVM_015539|ITR|2019-09-30|2|88731",
+     "component_documents": [
+      "BR_CVM_015539|ITR|2019-06-30|1|85539",
+      "BR_CVM_015539|ITR|2019-09-30|2|88731"
+     ],
+     "canonical_components": [
+      "0fa5fc1c8ab817594d707080a1a39203b35d9169f4067fbf002fdaa2eb9c3d82",
+      "63e18097579618755c217bfc80dbfaf6b54631b8b8613195776a5a41186764d2",
+      "87426ab16ccbe52b959f456128ca181ddc90ebfe971eef98741057945e836170",
+      "9713370cdc21830f82576072db55c18a4acb646e2de175860c95c53b2fa4c7f6"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "cash_ppe_plus_intangibles",
+     "lineage_sha256": "f1219d8020f949b2bf1b5efc9d299e86e8f04371d3323e7ed83bc820c83daf36"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "1769828000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_008192|2013-09-30|net_income_owners_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "2800000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "2800000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2012-12-31",
+     "variable": "net_income_owners_quarter",
+     "value": 0.0,
+     "value_decimal": "0E-10",
+     "knowledge_date": "2013-03-28",
+     "observation_document": "BR_CVM_008192|DFP|2012-12-31|1|25663",
+     "component_documents": [
+      "BR_CVM_008192|DFP|2012-12-31|1|25663",
+      "BR_CVM_008192|ITR|2012-09-30|1|22558"
+     ],
+     "canonical_components": [
+      "866dd9e2a57e90b931f1f197b9fcba0541c85576266d3964991b37f9d46bf06b",
+      "f22d6cfa0ba82d5b9b8e6343e30c21a169fc9719614a1f20c5d7d4f184e0182a"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "01b68e8853e17c8f71c06d20f6935311cc128ffb580f03a6b30f5e5a487e770e"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-03-31",
+     "variable": "net_income_owners_quarter",
+     "value": 192000.0,
+     "value_decimal": "192000.0000000000",
+     "knowledge_date": "2013-05-15",
+     "observation_document": "BR_CVM_008192|ITR|2013-03-31|1|27523",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-03-31|1|27523"
+     ],
+     "canonical_components": [
+      "993c97daaedcdcc4d9e9a06ee9ef9f06a7a24978476d7d5b0f77e7a864c47aca"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "27590061f290d22a410e774a78ec109efa94347915af647bd1eb378a98995c88"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-06-30",
+     "variable": "net_income_owners_quarter",
+     "value": 0.0,
+     "value_decimal": "0E-10",
+     "knowledge_date": "2013-08-19",
+     "observation_document": "BR_CVM_008192|ITR|2013-06-30|3|31013",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-06-30|3|31013"
+     ],
+     "canonical_components": [
+      "0c7e496247feb19cba4e59a06af59fc4629998ad5e39b099a19291ad5fe00452"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_with_incompatible_derivation_rejected",
+     "lineage_sha256": "510a2427fa436e777382a94455e206ddb63a93c0540532c32250f1ba58917897"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-09-30",
+     "variable": "net_income_owners_quarter",
+     "value": 2608000.0,
+     "value_decimal": "2608000.0000000000",
+     "knowledge_date": "2013-11-13",
+     "observation_document": "BR_CVM_008192|ITR|2013-09-30|1|32689",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-09-30|1|32689"
+     ],
+     "canonical_components": [
+      "b83af701b5c76681f9094617571cbfec6cbae46f90d092fd818d81d8091a5f24"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_with_incompatible_derivation_rejected",
+     "lineage_sha256": "b71c3de0e2605b73577284ec112f323a5b2acba0e0fdeeea15deffe3afdb1a80"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2800000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_008192|2013-09-30|net_income_owners_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "7281000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "7281000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_008192|DFP|2012-12-31|1|25663": "2013-04-01"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2012-12-31",
+     "accepted_value_decimal": "0E-10",
+     "value_decimal": "4481000.0000000000",
+     "canonical_components": [
+      "131b43c733bb1d75dd689a01607ba0c963ed321b7f078bb80ce4c067c7aa7abb",
+      "f22d6cfa0ba82d5b9b8e6343e30c21a169fc9719614a1f20c5d7d4f184e0182a"
+     ],
+     "component_documents": [
+      "BR_CVM_008192|DFP|2012-12-31|2|25823",
+      "BR_CVM_008192|ITR|2012-09-30|1|22558"
+     ],
+     "rows_changed": [
+      "866dd9e2a57e90b931f1f197b9fcba0541c85576266d3964991b37f9d46bf06b"
+     ]
+    }
+   ],
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2012-12-31",
+     "variable": "net_income_owners_quarter",
+     "value": 0.0,
+     "value_decimal": "0E-10",
+     "knowledge_date": "2013-03-28",
+     "observation_document": "BR_CVM_008192|DFP|2012-12-31|1|25663",
+     "component_documents": [
+      "BR_CVM_008192|DFP|2012-12-31|1|25663",
+      "BR_CVM_008192|ITR|2012-09-30|1|22558"
+     ],
+     "canonical_components": [
+      "866dd9e2a57e90b931f1f197b9fcba0541c85576266d3964991b37f9d46bf06b",
+      "f22d6cfa0ba82d5b9b8e6343e30c21a169fc9719614a1f20c5d7d4f184e0182a"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "01b68e8853e17c8f71c06d20f6935311cc128ffb580f03a6b30f5e5a487e770e"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-03-31",
+     "variable": "net_income_owners_quarter",
+     "value": 192000.0,
+     "value_decimal": "192000.0000000000",
+     "knowledge_date": "2013-05-15",
+     "observation_document": "BR_CVM_008192|ITR|2013-03-31|1|27523",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-03-31|1|27523"
+     ],
+     "canonical_components": [
+      "993c97daaedcdcc4d9e9a06ee9ef9f06a7a24978476d7d5b0f77e7a864c47aca"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "27590061f290d22a410e774a78ec109efa94347915af647bd1eb378a98995c88"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-06-30",
+     "variable": "net_income_owners_quarter",
+     "value": 0.0,
+     "value_decimal": "0E-10",
+     "knowledge_date": "2013-08-19",
+     "observation_document": "BR_CVM_008192|ITR|2013-06-30|3|31013",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-06-30|3|31013"
+     ],
+     "canonical_components": [
+      "0c7e496247feb19cba4e59a06af59fc4629998ad5e39b099a19291ad5fe00452"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_with_incompatible_derivation_rejected",
+     "lineage_sha256": "510a2427fa436e777382a94455e206ddb63a93c0540532c32250f1ba58917897"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-09-30",
+     "variable": "net_income_owners_quarter",
+     "value": 2608000.0,
+     "value_decimal": "2608000.0000000000",
+     "knowledge_date": "2013-11-13",
+     "observation_document": "BR_CVM_008192|ITR|2013-09-30|1|32689",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-09-30|1|32689"
+     ],
+     "canonical_components": [
+      "b83af701b5c76681f9094617571cbfec6cbae46f90d092fd818d81d8091a5f24"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_with_incompatible_derivation_rejected",
+     "lineage_sha256": "b71c3de0e2605b73577284ec112f323a5b2acba0e0fdeeea15deffe3afdb1a80"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2800000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_008192|2013-09-30|net_income_owners_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "sum_four_consecutive_quarters_at_current_cutoff",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "2800000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_008192|DFP|2012-12-31|1|25663": "2013-04-01"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null,
+   "components": [
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2012-12-31",
+     "variable": "net_income_owners_quarter",
+     "value": 0.0,
+     "value_decimal": "0E-10",
+     "knowledge_date": "2013-03-28",
+     "observation_document": "BR_CVM_008192|DFP|2012-12-31|1|25663",
+     "component_documents": [
+      "BR_CVM_008192|DFP|2012-12-31|1|25663",
+      "BR_CVM_008192|ITR|2012-09-30|1|22558"
+     ],
+     "canonical_components": [
+      "866dd9e2a57e90b931f1f197b9fcba0541c85576266d3964991b37f9d46bf06b",
+      "f22d6cfa0ba82d5b9b8e6343e30c21a169fc9719614a1f20c5d7d4f184e0182a"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "continuity_hypothesis",
+     "hypothesis_dependent": true,
+     "calculation_route": "annual_minus_nine_months",
+     "lineage_sha256": "01b68e8853e17c8f71c06d20f6935311cc128ffb580f03a6b30f5e5a487e770e"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-03-31",
+     "variable": "net_income_owners_quarter",
+     "value": 192000.0,
+     "value_decimal": "192000.0000000000",
+     "knowledge_date": "2013-05-15",
+     "observation_document": "BR_CVM_008192|ITR|2013-03-31|1|27523",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-03-31|1|27523"
+     ],
+     "canonical_components": [
+      "993c97daaedcdcc4d9e9a06ee9ef9f06a7a24978476d7d5b0f77e7a864c47aca"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported",
+     "lineage_sha256": "27590061f290d22a410e774a78ec109efa94347915af647bd1eb378a98995c88"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-06-30",
+     "variable": "net_income_owners_quarter",
+     "value": 0.0,
+     "value_decimal": "0E-10",
+     "knowledge_date": "2013-08-19",
+     "observation_document": "BR_CVM_008192|ITR|2013-06-30|3|31013",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-06-30|3|31013"
+     ],
+     "canonical_components": [
+      "0c7e496247feb19cba4e59a06af59fc4629998ad5e39b099a19291ad5fe00452"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_with_incompatible_derivation_rejected",
+     "lineage_sha256": "510a2427fa436e777382a94455e206ddb63a93c0540532c32250f1ba58917897"
+    },
+    {
+     "company_id": "BR_CVM_008192",
+     "reference_date": "2013-09-30",
+     "variable": "net_income_owners_quarter",
+     "value": 2608000.0,
+     "value_decimal": "2608000.0000000000",
+     "knowledge_date": "2013-11-13",
+     "observation_document": "BR_CVM_008192|ITR|2013-09-30|1|32689",
+     "component_documents": [
+      "BR_CVM_008192|ITR|2013-09-30|1|32689"
+     ],
+     "canonical_components": [
+      "b83af701b5c76681f9094617571cbfec6cbae46f90d092fd818d81d8091a5f24"
+     ],
+     "consolidated": true,
+     "unit": "BRL",
+     "evidence_class": "reported",
+     "hypothesis_dependent": false,
+     "calculation_route": "reported_with_incompatible_derivation_rejected",
+     "lineage_sha256": "b71c3de0e2605b73577284ec112f323a5b2acba0e0fdeeea15deffe3afdb1a80"
+    }
+   ]
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2800000.0000000000",
+   "blockers": []
+  }
+ }
+]

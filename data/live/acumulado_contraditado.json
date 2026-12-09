@@ -6,5 +6,6 @@
  "factor": 1000,
  "factor_tolerance": 0.05,
  "floor": 1000000.0,
- "confirm_tolerance": 0.05
+ "confirm_tolerance": 0.05,
+ "restated_row_decides": true
 }
