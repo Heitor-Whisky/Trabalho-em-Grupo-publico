@@ -1230,7 +1230,7 @@ def base_inteira(tmp_path_factory, regras_copiadas):
     pasta = tmp_path_factory.mktemp("base_inteira")
     with _sem_controle_tesouraria():
         m = cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras_copiadas, pasta / "saida", meses_cobertura=["2026-09"], sem_teste_c=True,
-                                      comparar=VIGENTE, raiz=ROOT)
+                                      comparar=VIGENTE, raiz=ROOT, sem_liquidez_classe=True)
     return pasta, m
 
 
@@ -1267,7 +1267,7 @@ def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tm
     painel = _painel(tmp_path / "pl", [("BR_CVM_015369", "2016-03-30", "2015-12-31", 1_000_000.0)])
     with _sem_controle_tesouraria():
         m = cap.executar_base_inteira("bi_c", LINHA_BASE_V15_3, regras_copiadas, tmp_path / "s", meses_cobertura=["2026-09"], fre_capital=fre,
-                                      patrimonio=painel, comparar=VIGENTE, raiz=ROOT)
+                                      patrimonio=painel, comparar=VIGENTE, raiz=ROOT, sem_liquidez_classe=True)
     assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 112}
     c = pl.read_csv(tmp_path / "s" / cap.SAIDA_CORRECOES_BASE_INTEIRA, infer_schema_length=0)
     hit = c.filter(pl.col("correcao") == "C:NA:escala_contradiz_capital")
@@ -1278,7 +1278,8 @@ def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tm
 def test_base_inteira_grava_a_lista_da_divergencia_e_para_sem_a_pasta_de_saida(tmp_path):
     regras = _regras_ate(tmp_path / "regras", (*CAMADAS_COPIADAS, CURADORIA_MES_NOVO))  # 2026-10 da curadoria: o antes é o da rodada 2.24
     with _sem_controle_tesouraria(), pytest.raises(SystemExit, match="3 linhas do registro não batem"):
-        cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras, tmp_path / "s", meses_cobertura=["2026-09"], sem_teste_c=True, raiz=ROOT)
+        cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras, tmp_path / "s", meses_cobertura=["2026-09"], sem_teste_c=True, raiz=ROOT,
+                                  sem_liquidez_classe=True)
     lista = pl.read_csv(tmp_path / "s.erro_provado_divergente.csv")
     assert lista["ano_mes"].unique().to_list() == ["2026-10"] and lista.height == 3
     assert not (tmp_path / "s").exists() and not (tmp_path / "s.parcial").exists()
@@ -1294,15 +1295,19 @@ def test_o_subcomando_liga_a_base_inteira_e_recusa_o_que_nao_se_aplica(tmp_path)
         update.run(_args(**kw))
     with pytest.raises(SystemExit, match="--comparar só vale com --base-inteira"):
         update.run(_args(comparar=VIGENTE, saida=tmp_path / "s", mes_cobertura=["2026-10"]))
-    with pytest.raises(SystemExit, match="a parte C pede as duas fontes"):
+    with pytest.raises(SystemExit, match="a liquidez da classe pede as cotações diárias da B3"):
         update.run(_args(**(kw | {"saida": tmp_path / "s"})))
+    with pytest.raises(SystemExit, match="a parte C pede as duas fontes"):
+        update.run(_args(**(kw | {"saida": tmp_path / "s", "sem_liquidez_classe": True})))
+    with pytest.raises(SystemExit, match="--cotahist e --sem-liquidez-classe só valem com --base-inteira"):
+        update.run(_args(sem_liquidez_classe=True, saida=tmp_path / "s", mes_cobertura=["2026-10"]))
     from marketdata.fundamentals.command import update_arguments
 
     parser = argparse.ArgumentParser()
     update_arguments(parser)
     a = parser.parse_args(["capitalizacao", "r", "--base-inteira", "--base-capitalizacao", "b.parquet", "--regras", "p", "--saida", "s",
-                           "--mes-cobertura", "2026-11", "--sem-teste-c", "--comparar", "v.parquet"])
-    assert a.base_inteira and a.comparar == Path("v.parquet")
+                           "--mes-cobertura", "2026-11", "--sem-teste-c", "--comparar", "v.parquet", "--cotahist", "c.parquet"])
+    assert a.base_inteira and a.comparar == Path("v.parquet") and a.cotahist == Path("c.parquet") and a.sem_liquidez_classe is None
 
 
 def test_base_inteira_compoe_as_camadas_da_mesma_linha_em_cadeia():
@@ -1449,7 +1454,8 @@ def test_controle_da_tesouraria_so_resolve_com_linha_do_registro_sobre_a_tesoura
 def test_controle_da_tesouraria_grava_a_lista_e_a_base_inteira_para_sem_a_pasta_de_saida(tmp_path):
     regras = _regras_ate(tmp_path / "regras", (*CAMADAS_COPIADAS, TRIAGEM_20A50))
     with pytest.raises(SystemExit, match="tesouraria em escala trocada"):
-        cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras, tmp_path / "s", meses_cobertura=["2026-09"], sem_teste_c=True, raiz=ROOT)
+        cap.executar_base_inteira("bi", LINHA_BASE_V15_3, regras, tmp_path / "s", meses_cobertura=["2026-09"], sem_teste_c=True, raiz=ROOT,
+                                  sem_liquidez_classe=True)
     lista = pl.read_csv(tmp_path / "s.tesouraria_escala_suspeita.csv", infer_schema_length=0)
     assert list(lista.columns) == list(cap.TESOURARIA_ESCALA_SCHEMA) and lista.height > 0
     assert not lista["company_id"].is_in(["BR_CVM_006505", "BR_CVM_016101"]).any()

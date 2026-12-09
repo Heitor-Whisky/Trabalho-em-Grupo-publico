@@ -260,6 +260,8 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--sem-teste-c` | não |  | em capitalizacao, com --anterior, roda sem a parte C nas linhas novas; o manifest registra |
 | `--base-inteira` | não |  | em capitalizacao, sem --anterior, aplica o erro provado, a estrutura, B e C a todos os meses da linha-base nova do FF3 (--base-capitalizacao), sem congelar nada (decisão de 07/12/2026); C pede --fre-capital e --patrimonio, ou --sem-teste-c |
 | `--comparar` | não |  | em capitalizacao, com --base-inteira, a tabela vigente: diferencas_vigente.csv lista o que a base inteira muda |
+| `--cotahist` | não |  | em capitalizacao, com --base-inteira, o parquet das cotações diárias do mercado à vista da B3 (COTAHIST) que cobre todos os meses da tabela: a liquidez da classe (data/live/capitalizacao/liquidez_classe.json, decisão de 08/12/2026) |
+| `--sem-liquidez-classe` | não |  | em capitalizacao, com --base-inteira, roda sem a regra da liquidez da classe; o manifest registra |
 | `--coleta` | não |  | em ebitda-divulgado, a coleta no contrato de FORMATO_COLETA.md da 6a, como coleta_final/coleta.csv (obrigatório) |
 | `--documentos` | não |  | em ebitda-divulgado, documentos_candidatos.csv, com a data de entrega de cada documento no RAD (obrigatório) |
 | `--pdfs` | não |  | em ebitda-divulgado, a pasta dos PDFs baixados, procurados pelo sha256 da coleta (obrigatório; dados não confiáveis, só lidos como bytes) |

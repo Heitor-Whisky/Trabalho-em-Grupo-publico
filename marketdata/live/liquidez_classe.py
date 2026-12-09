@@ -1,0 +1,309 @@
+"""A liquidez da classe na capitalização (decisões do pesquisador de 08/12/2026): o preço que vale para cada classe de ação.
+
+O mecanismo, em português simples: o valor de mercado é a soma, classe por classe, de ações vezes preço no fim do mês. Uma classe que quase não
+negocia tem um preço que pode ficar muito longe do da classe líquida (006629 em 2021-09: a ON negociou pela última vez a R$ 96 e a PN estava a
+R$ 7,95). Até aqui a classe sem negócio no mês valia pelo preço da mais líquida, e a com qualquer negócio no mês, pelo próprio.
+
+A regra, igual para todas as companhias (liquidez_classe.json na pasta das regras):
+- olham-se os MESES_ANTERIORES (11) meses antes do mês da linha; um mês conta quando a classe teve pelo menos um negócio nele;
+- a classe com negócio em pelo menos MESES_MINIMOS (9) desses meses vale pelo próprio preço: o do mês, ou, sem negócio no mês, o último
+  preço próprio da janela, desde que a quantidade da classe não tenha mudado mais de 1% desde esse negócio (grupamento, desdobramento);
+- abaixo disso, vale pelo preço da classe mais líquida (preco_mais_liquida da linha, que já é o da unit quando a unit negocia), mesmo que
+  tenha tido negócio no mês;
+- a classe mais líquida da linha (maior volume nos doze meses até o mês) fica com o próprio preço.
+- a linha cujos meses anteriores as cotações não cobrem (os primeiros meses da série) fica como está.
+
+Como a classe é achada na B3: a série é o ISIN da ação sem o dígito. O ticker e o ISIN mudam com a troca de nome (ELET3 para AXIA3) e o rótulo
+da classe nem sempre é o da B3 (Petrobras PNA contra PETR4), então a série de cada companhia-classe é casada pelo preço: o último preço do mês
+da série igual, ao centavo, ao p_* da linha em pelo menos CASAMENTO_MESES_MIN meses e em pelo menos CASAMENTO_DENSIDADE_MIN dos meses em que as
+duas negociam. A classe sem série aceita não é medida e fica como está ("valor sem documento não entra").
+
+Só me_documental muda, pela diferença das classes que trocam de preço. A linha em que a soma de ações vezes preço de hoje não fecha com
+me_documental (TOLERANCIA_SOMA) não é tocada e vai à lista de casos: a quantidade por classe e a do valor de mercado não são a mesma.
+Também não é tocada, e vai à lista, a linha cujo valor subiria mais que ALTA_MAXIMA ou cairia mais que QUEDA_MAXIMA (decisão do pesquisador de
+09/12/2026): o preço da mais líquida pode estar em outra base por ação, depois de grupamento, desdobramento ou conversão de uma classe com a
+quantidade da outra ainda antiga. A linha conferida por uma pessoa é liberada em liquidez_conferida.json, com documento e sha256.
+Portado de data/audits/medicoes_dre_liquidez_20261208/scripts/medir_liquidez_classe.py (limite L5).
+"""
+import io
+import json
+import zipfile
+from pathlib import Path
+
+import polars as pl
+
+REGRA = "liquidez_classe.json"
+REGRA_CHAVES = {"version", "decisao", "MESES_ANTERIORES", "MESES_MINIMOS", "CASAMENTO_MESES_MIN", "CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA",
+                "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"}
+REGRA_OPCIONAIS = set()
+CONFERIDAS = "liquidez_conferida.json"  # as linhas da trava liberadas uma a uma, com documento
+CLASSES = ("ON", "PN", "PNA", "PNB", "PNC", "PND")
+PN_DIVIDIDA = ("PNA", "PNB", "PNC", "PND")
+KEY = ["company_id", "ano_mes", "finalidade"]
+COTACOES = {"data": pl.Date, "codneg": pl.String, "codisi": pl.String, "preult": pl.Float64, "totneg": pl.Int64, "voltot": pl.Float64}
+CORRECAO = "liquidez_classe"
+c = pl.col
+
+
+def validar_regra(regra: dict) -> dict:
+    if not isinstance(regra, dict) or set(regra) - REGRA_CHAVES or REGRA_CHAVES - REGRA_OPCIONAIS - set(regra) or not regra["version"]:
+        raise SystemExit(f"{REGRA}: chaves esperadas {sorted(REGRA_CHAVES)}")
+    if not 0 < int(regra["MESES_MINIMOS"]) <= int(regra["MESES_ANTERIORES"]) or int(regra["CASAMENTO_MESES_MIN"]) < 1:
+        raise SystemExit(f"{REGRA}: MESES_MINIMOS entre 1 e MESES_ANTERIORES, e CASAMENTO_MESES_MIN pelo menos 1")
+    for k in ("CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA", "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"):
+        if not 0 < float(regra[k]) <= 1:
+            raise SystemExit(f"{REGRA}: {k} entre 0 e 1")
+    return regra
+
+
+def ler_regra(pasta) -> dict | None:
+    """A regra da pasta das regras, ou None quando o arquivo não existe (a pasta de uma reprodução antiga)."""
+    caminho = Path(pasta) / REGRA
+    return validar_regra(json.loads(caminho.read_text("utf8"))) if caminho.is_file() else None
+
+
+def ler_conferidas(pasta) -> dict:
+    """{(companhia, mês): entrada} das linhas que a trava segurou e uma pessoa liberou, cada uma com documento, sha256 e motivo
+    (liquidez_conferida.json na pasta das regras; vazio quando o arquivo não existe). A linha liberada segue a regra como as outras."""
+    caminho = Path(pasta) / CONFERIDAS
+    if not caminho.is_file():
+        return {}
+    out = {}
+    for e in json.loads(caminho.read_text("utf8")).get("conferidas") or []:
+        falta = [k for k in ("company_id", "ano_mes", "documento", "sha256", "motivo") if not e.get(k)]
+        if falta or len(str(e.get("sha256"))) != 64 or (e["company_id"], e["ano_mes"]) in out:
+            raise SystemExit(f"{CONFERIDAS}: {e.get('company_id')} {e.get('ano_mes')}: faltam {falta}, sha256 inválido ou linha repetida")
+        out[(e["company_id"], e["ano_mes"])] = e
+    return out
+
+
+def ler_cotahist(zips) -> pl.DataFrame:
+    """O mercado à vista (TPMERC 010) dos COTAHIST anuais da B3, um pregão por linha. Dados não confiáveis: só zipfile e fatias de texto do
+    layout de registro tipo 01 (DATA 3-10, CODNEG 13-24, TPMERC 25-27, PREULT 109-121, TOTNEG 148-152, VOLTOT 171-188, CODISI 231-242)."""
+    partes = []
+    for zp in zips:
+        z = zipfile.ZipFile(zp)
+        nomes = [n for n in z.namelist() if n.upper().startswith("COTAHIST")]
+        if len(nomes) != 1:
+            raise SystemExit(f"{zp}: esperado um arquivo COTAHIST, achei {z.namelist()}")
+        cols = {k: [] for k in COTACOES}
+        with z.open(nomes[0]) as f:
+            for linha in io.TextIOWrapper(f, encoding="latin1"):
+                if linha[:2] != "01" or linha[24:27] != "010":
+                    continue
+                cols["data"].append(linha[2:10])
+                cols["codneg"].append(linha[12:24].strip())
+                cols["codisi"].append(linha[230:242].strip())
+                cols["preult"].append(int(linha[108:121]) / 100)
+                cols["totneg"].append(int(linha[147:152]))
+                cols["voltot"].append(int(linha[170:188]) / 100)
+        partes.append(pl.DataFrame(cols).with_columns(c("data").str.strptime(pl.Date, "%Y%m%d")).cast(COTACOES))
+    return pl.concat(partes) if partes else pl.DataFrame(schema=COTACOES)
+
+
+def ler_cotacoes(caminho) -> pl.DataFrame:
+    """As cotações diárias do mercado à vista de um parquet: o de ler_cotahist (data, codneg, codisi, preult, totneg, voltot) ou o de
+    data/research/cotahist_b3_20261002 (date, ticker, isin, close_raw, trades_count, volume, market_type_code). Um pregão repetido para."""
+    nomes = pl.read_parquet_schema(caminho).names()
+    if set(COTACOES) <= set(nomes):
+        d = pl.read_parquet(caminho, columns=list(COTACOES))
+    elif {"date", "ticker", "isin", "close_raw", "trades_count", "volume", "market_type_code"} <= set(nomes):
+        d = (pl.read_parquet(caminho, columns=["date", "ticker", "isin", "close_raw", "trades_count", "volume", "market_type_code"])
+             .filter(c("market_type_code") == "010")
+             .select(data=c("date").cast(pl.String).str.slice(0, 10).str.to_date("%Y-%m-%d"), codneg=c("ticker"), codisi=c("isin"),
+                     preult=c("close_raw"), totneg=c("trades_count"), voltot=c("volume")))
+    else:
+        raise SystemExit(f"{caminho}: não é o parquet de cotações à vista (colunas {sorted(COTACOES)})")
+    d = d.cast(COTACOES)
+    if d.select("data", "codneg").is_duplicated().any():
+        raise SystemExit(f"{caminho}: pregão repetido de um mesmo código")
+    return d
+
+
+def _series(cot: pl.DataFrame) -> pl.DataFrame:
+    """As cotações das ações (ISIN de ação, ACN), com a série (o ISIN sem os dois caracteres do país e sem o dígito) e o mês."""
+    return (cot.filter(c("codisi").str.slice(6, 3) == "ACN", c("totneg") > 0)
+            .with_columns(serie=c("codisi").str.slice(2, 9), mes=c("data").dt.strftime("%Y-%m")))
+
+
+def _mensal(tabela: pl.DataFrame) -> pl.DataFrame:
+    return tabela.filter(c("finalidade") == "mensal")
+
+
+def _negociadas(mensal: pl.DataFrame) -> pl.DataFrame:
+    """Uma linha por companhia, mês e classe que a linha diz ter negociado no mês, com o preço em centavos."""
+    return pl.concat([mensal.filter((c("q_" + k) > 0) & ~c("estimada_" + k).fill_null(False) & c("p_" + k).is_not_null())
+                      .select("company_id", mes=c("ano_mes"), classe=pl.lit(k), centavos=(c("p_" + k) * 100).round(0).cast(pl.Int64))
+                      for k in CLASSES if "estimada_" + k in mensal.columns and "p_" + k in mensal.columns])
+
+
+def mapa_series(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> pl.DataFrame:
+    """A série (ou as séries, na troca de nome) da B3 de cada companhia-classe, casada pelo preço de fim de mês. Coluna aceita: a regra do
+    casamento. As rejeitadas ficam na tabela, para a conferência."""
+    s = _series(cot)
+    fim = s.sort("data").group_by("serie", "mes").agg(centavos=(c("preult").last() * 100).round(0).cast(pl.Int64))
+    neg = _negociadas(_mensal(tabela))
+    mapa = (neg.join(fim, on=["mes", "centavos"], how="inner").group_by("company_id", "classe", "serie")
+            .agg(meses_casados=pl.len(), de=c("mes").min(), ate=c("mes").max()))
+    juntos = (mapa.select("company_id", "classe", "serie").join(neg.select("company_id", "classe", "mes"), on=["company_id", "classe"])
+              .join(fim.select("serie", "mes"), on=["serie", "mes"], how="semi").group_by("company_id", "classe", "serie").agg(meses_juntos=pl.len()))
+    return (mapa.join(juntos, on=["company_id", "classe", "serie"], how="left")
+            .with_columns(densidade=c("meses_casados") / c("meses_juntos"))
+            .with_columns(aceita=(c("meses_casados") >= int(regra["CASAMENTO_MESES_MIN"])) & (c("densidade") >= float(regra["CASAMENTO_DENSIDADE_MIN"])))
+            .sort("company_id", "classe", "de", "serie"))
+
+
+def _mes(ano_mes: str, delta: int) -> str:
+    n = int(ano_mes[:4]) * 12 + int(ano_mes[5:7]) - 1 + delta
+    return f"{n // 12:04d}-{n % 12 + 1:02d}"
+
+
+def classes_da_linha(r: dict) -> list:
+    """As classes com quantidade da linha; a PN genérica fica fora quando há PNA, PNB..., que a detalham."""
+    dividida = any((r.get("q_" + k) or 0) > 0 for k in PN_DIVIDIDA)
+    return [k for k in CLASSES if (r.get("q_" + k) or 0) > 0 and not (k == "PN" and dividida)]
+
+
+def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """(classes, mapa): uma linha por linha mensal com duas classes ou mais e por classe, com a liquidez medida, a origem do preço que a regra
+    dá e o preço novo; e o mapa das séries."""
+    mapa = mapa_series(tabela, cot, regra)
+    aceitas = mapa.filter(c("aceita")).select("company_id", "classe", "serie")
+    s = _series(cot)
+    por_mes = (s.sort("data").group_by("serie", "mes").agg(dias=c("data").n_unique(), volume=c("voltot").sum(), ultimo_preco=c("preult").last(),
+                                                           ultima_data=c("data").last()))
+    serie_mes = {}
+    for cid, classe, serie in aceitas.iter_rows():
+        serie_mes.setdefault((cid, classe), []).append(serie)
+    meses = {}
+    for serie, mes, dias, volume, preco, data in por_mes.iter_rows():
+        meses.setdefault(serie, {})[mes] = (dias, volume, preco, data)
+    mensal = _mensal(tabela)
+    quantidade = {(r["company_id"], r["ano_mes"]): r for r in mensal.select("company_id", "ano_mes", *[f"q_{k}" for k in CLASSES if f"q_{k}" in mensal.columns])
+                  .iter_rows(named=True)}
+    anteriores, minimos = int(regra["MESES_ANTERIORES"]), int(regra["MESES_MINIMOS"])
+    inicio = cot["data"].min().strftime("%Y-%m") if cot.height else "9999-12"
+    linhas = []
+    for r in mensal.iter_rows(named=True):
+        classes = classes_da_linha(r)
+        if len(classes) < 2:
+            continue
+        am = r["ano_mes"]
+        janela = [_mes(am, -i) for i in range(anteriores, -1, -1)]  # os meses anteriores e o da linha
+        medidas = []
+        for k in classes:
+            series = serie_mes.get((r["company_id"], k), [])
+            por = {}
+            for serie in series:
+                for mes in janela:
+                    if mes in meses.get(serie, {}):
+                        dias, volume, preco, data = meses[serie][mes]
+                        antes = por.get(mes)
+                        por[mes] = (dias + (antes[0] if antes else 0), volume + (antes[1] if antes else 0),
+                                    *((preco, data) if antes is None or data > antes[3] else antes[2:]))
+            ultimo = max(por.items(), key=lambda kv: kv[1][3]) if por else None
+            q = r["q_" + k]
+            q_ultimo = (quantidade.get((r["company_id"], ultimo[0])) or {}).get("q_" + k) if ultimo else None
+            p_atual = r.get("p_" + k)
+            medidas.append({**{x: r[x] for x in KEY}, "classe": k, "q": q, "p_atual": p_atual, "sem_negocio_no_mes": bool(r.get("estimada_" + k)),
+                            "p_hoje": p_atual if p_atual is not None else (r["me_" + k] / q if r.get("me_" + k) is not None else None),
+                            "medida": bool(series), "series": ",".join(sorted(series)),
+                            "meses_anteriores_com_negocio": sum(1 for mes in por if mes < am), "volume_janela": sum(v[1] for v in por.values()),
+                            "dias_no_mes": por[am][0] if am in por else 0,
+                            "ultimo_preco": ultimo[1][2] if ultimo else None, "ultima_data": ultimo[1][3] if ultimo else None,
+                            "q_mudou_desde_ultimo": (q_ultimo is not None and abs(q_ultimo / q - 1) > float(regra["TOLERANCIA_QUANTIDADE"])),
+                            "preco_mais_liquida": r.get("preco_mais_liquida"), "me_documental": r.get("me_documental")})
+        maior = max((m for m in medidas if m["volume_janela"] > 0), key=lambda m: m["volume_janela"], default=None)
+        referencia = r.get("preco_mais_liquida") if r.get("preco_mais_liquida") is not None else (maior or {}).get("p_atual")
+        for m in medidas:
+            atinge = m["meses_anteriores_com_negocio"] >= minimos
+            if janela[0] < inicio:
+                origem = "janela_sem_cotacao"  # as cotações não cobrem os meses anteriores: a liquidez não foi medida e a linha fica como está
+            elif m is maior:
+                origem = "mais_liquida"
+            elif not m["medida"]:
+                origem = "nao_medida"
+            elif m["sem_negocio_no_mes"] and atinge and m["ultimo_preco"] is not None:
+                origem = "preco_proprio_antes_de_evento_de_quantidade" if m["q_mudou_desde_ultimo"] else "passa_a_preco_proprio"
+            elif not m["sem_negocio_no_mes"] and not atinge:
+                origem = "passa_a_preco_da_mais_liquida" if referencia is not None else "abaixo_do_limite_sem_preco_de_referencia"
+            else:
+                origem = "igual"
+            novo = m["ultimo_preco"] if origem == "passa_a_preco_proprio" else referencia if origem == "passa_a_preco_da_mais_liquida" else m["p_hoje"]
+            linhas.append({**m, "mais_liquida": m is maior, "atinge_limite": atinge, "origem": origem, "preco_novo": novo})
+    esquema = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "classe": pl.String, "q": pl.Float64, "p_atual": pl.Float64,
+               "sem_negocio_no_mes": pl.Boolean, "p_hoje": pl.Float64, "medida": pl.Boolean, "series": pl.String,
+               "meses_anteriores_com_negocio": pl.Int64, "volume_janela": pl.Float64, "dias_no_mes": pl.Int64, "ultimo_preco": pl.Float64,
+               "ultima_data": pl.Date, "q_mudou_desde_ultimo": pl.Boolean, "preco_mais_liquida": pl.Float64, "me_documental": pl.Float64,
+               "mais_liquida": pl.Boolean, "atinge_limite": pl.Boolean, "origem": pl.String, "preco_novo": pl.Float64}
+    return pl.DataFrame(linhas, schema=esquema), mapa
+
+
+MUDA = ("passa_a_preco_proprio", "passa_a_preco_da_mais_liquida")
+
+
+def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset(), conferidas: dict | None = None) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """(fix, casos): as linhas cujo me_documental a regra muda (@antes, @depois, @correcao, @documento) e as que ela mudaria mas não toca: a
+    linha já decidida pelo erro provado ou pela estrutura, a sem valor, e aquela em que ações vezes preço de hoje não fecha com me_documental."""
+    fix, casos = [], []
+    tolerancia = float(regra["TOLERANCIA_SOMA"])
+    for (cid, am, fin), g in classes.group_by(KEY, maintain_order=True):
+        mudam = g.filter(c("origem").is_in(MUDA) & (c("preco_novo") != c("p_hoje")))
+        if not mudam.height:
+            continue
+        me = g["me_documental"][0]
+        chave = {"company_id": cid, "ano_mes": am, "finalidade": fin, "me_documental": me}
+        if (cid, am) in decididas:
+            casos.append(chave | {"caso": "liquidez_classe_linha_ja_decidida"})
+            continue
+        if me is None:
+            casos.append(chave | {"caso": "liquidez_classe_linha_sem_valor"})
+            continue
+        if g["p_hoje"].null_count():
+            casos.append(chave | {"caso": "liquidez_classe_classe_sem_preco"})
+            continue
+        soma = float((g["q"] * g["p_hoje"]).sum())
+        if me <= 0 or abs(soma / me - 1) > tolerancia:
+            casos.append(chave | {"caso": "liquidez_classe_soma_nao_fecha"})
+            continue
+        depois = me + float((mudam["q"] * (mudam["preco_novo"] - mudam["p_hoje"])).sum())
+        # a trava (decisão de 09/12/2026): o preço da mais líquida pode estar em outra base por ação (grupamento, desdobramento ou conversão de
+        # uma classe com a quantidade da outra ainda antiga); a linha fica como está até uma pessoa conferir e liberar, com documento
+        liberada = (conferidas or {}).get((cid, am))
+        variacao = depois / me - 1
+        if liberada is None and (variacao > float(regra["ALTA_MAXIMA"]) or variacao < -float(regra["QUEDA_MAXIMA"])):
+            casos.append(chave | {"caso": "liquidez_classe_alta_acima_do_limite" if variacao > 0 else "liquidez_classe_queda_acima_do_limite"})
+            continue
+        detalhe = "; ".join(f"{k} {o} ({n} de {regra['MESES_ANTERIORES']} meses, {a:.2f} -> {p:.2f}, série {s or '-'})" for k, o, n, a, p, s in
+                            mudam.select("classe", "origem", "meses_anteriores_com_negocio", "p_hoje", "preco_novo", "series").iter_rows())
+        fix.append({"company_id": cid, "ano_mes": am, "finalidade": fin, "@antes": me, "@depois": depois, "@correcao": CORRECAO,
+                    "@documento": f"COTAHIST B3 | regra {regra['version']} | {detalhe}"
+                                  + (f" | trava liberada: {liberada['documento']} sha256 {liberada['sha256']}" if liberada else "")})
+    esquema_fix = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "@antes": pl.Float64, "@depois": pl.Float64,
+                   "@correcao": pl.String, "@documento": pl.String}
+    esquema_casos = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "me_documental": pl.Float64, "caso": pl.String}
+    return pl.DataFrame(fix, schema=esquema_fix), pl.DataFrame(casos, schema=esquema_casos)
+
+
+def conferir_cobertura(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> dict:
+    """As cotações têm de ir até o mês da última linha mensal (para, se não forem). Os meses do começo da tabela cuja janela as cotações não cobrem
+    ficam como estão (origem janela_sem_cotacao) e são listados aqui."""
+    meses = _mensal(tabela)["ano_mes"]
+    if not meses.len() or not cot.height:
+        raise SystemExit("liquidez da classe: tabela sem linha mensal ou cotações vazias")
+    primeiro, ultimo = _mes(meses.min(), -int(regra["MESES_ANTERIORES"])), meses.max()
+    de, ate = cot["data"].min().strftime("%Y-%m"), cot["data"].max().strftime("%Y-%m")
+    if ate < ultimo:
+        raise SystemExit(f"liquidez da classe: as cotações vão até {ate} e a tabela até {ultimo}")
+    return {"cotacoes_de": de, "cotacoes_ate": ate, "janela_de": primeiro, "janela_ate": ultimo,
+            "meses_da_tabela_com_janela_incompleta": sorted(m for m in set(meses) if _mes(m, -int(regra["MESES_ANTERIORES"])) < de)}
+
+
+def contagens(classes: pl.DataFrame, fix: pl.DataFrame, casos: pl.DataFrame, mapa: pl.DataFrame) -> dict:
+    return {"linhas_com_duas_classes_ou_mais": classes.select(KEY).unique().height, "classes": classes.height,
+            "classes_por_origem": {k: n for k, n in classes.group_by("origem").len().sort("origem").iter_rows()},
+            "classes_nao_medidas": classes.filter(~c("medida")).height,
+            "linhas_mudadas": fix.height, "companhias_mudadas": fix["company_id"].n_unique(),
+            "linhas_mudam_mais_de_20_por_cento": fix.filter(((c("@depois") / c("@antes")) - 1).abs() > 0.20).height,
+            "casos": {k: n for k, n in casos.group_by("caso").len().sort("caso").iter_rows()},
+            "series_aceitas": mapa.filter(c("aceita")).height, "series_rejeitadas": mapa.filter(~c("aceita")).height}
