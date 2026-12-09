@@ -170,8 +170,14 @@ def validate_accepted_settings(settings):
     reread = (superseded or {}).get('reread_in_force')
     if reread is not None and _REREAD_CHECKED.get(id(reread)) is not reread and (not isinstance(reread, dict) or any(not isinstance(reread.get(k), t) for k, t in (('versions', dict), ('rows', dict), ('undated', list)))
                                or any(not isinstance(e, dict) or e.get('document_key') not in reread['versions']
-                                      or len(e.get('later') or []) != len(reread['versions'][e['document_key']]) for e in reread['rows'].values())):
-        raise ValueError('superseded_version_guard reread_in_force requires versions, rows (one later entry per version of the document) and undated')
+                                      or len(e.get('later') or []) != len(reread['versions'][e['document_key']]) for e in reread['rows'].values())
+                               or not isinstance(reread.get('proofs'), dict) or not isinstance(reread['proofs'].get('of'), dict)
+                               or not isinstance(reread['proofs'].get('lists'), list)
+                               or any(not isinstance(i, int) or not 0 <= i < len(reread['proofs']['lists']) for i in reread['proofs']['of'].values())
+                               or any(not isinstance(r, list) or len(r) != 3 or not isinstance(r[0], str) or len(r[0]) != 10
+                                      for rows in reread['proofs']['lists'] for r in rows)):
+        raise ValueError('superseded_version_guard reread_in_force requires versions, rows (one later entry per version of the document), undated '
+                         'and proofs (of: canonical_id to the index of its list; lists: [filing date, value, canonical_id] of the rows of the same account and window)')
     if reread is not None:
         _REREAD_CHECKED.clear()  # checked once per list, not on every observation (7,290 rows in the conference of 09/12/2026)
         _REREAD_CHECKED[id(reread)] = reread
@@ -280,9 +286,10 @@ def accept_key(company, end, group, part, settings):
                     for i, p in enumerate(parts):
                         if any(d in superseded_documents for d in p.get('component_documents') or []):
                             text = p['__calculation_json'] if '__calculation_json' in p else p.get('calculation_json')
-                            value, origins, documents, changed = version_in_force.reread(p, text, settings['superseded_version_guard']['reread_in_force'], cutoff)
+                            value, origins, documents, changed, proofs = version_in_force.reread(p, text, settings['superseded_version_guard']['reread_in_force'], cutoff)
                             reread.append({'reference_date': p.get('reference_date'), 'accepted_value_decimal': str(values[i]), 'value_decimal': str(value),
-                                           'canonical_components': origins, 'component_documents': documents, 'rows_changed': changed})
+                                           'canonical_components': origins, 'component_documents': documents, 'rows_changed': changed,
+                                           **({'unchanged_side_proven': proofs} if proofs else {})})
                             values[i] = value
                             parts[i] = {**p, 'canonical_components': origins, 'component_documents': documents}
                 except version_in_force.NotReread as failure:

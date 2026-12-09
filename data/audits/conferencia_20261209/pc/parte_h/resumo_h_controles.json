@@ -1,0 +1,125 @@
+{
+ "linhas_mudadas_com_valor_igual_no_corte": {
+  "n": 4,
+  "trimestres": 4,
+  "lista": [
+   {
+    "k": "BR_CVM_015423|2019-03-31|cfo_ttm|true",
+    "quarter": "2018-12-31",
+    "canonical_id": "d89778cf5eb3df1ecce9b65274f196021d9e39e221e82309aed37f594c5eaa54"
+   },
+   {
+    "k": "BR_CVM_015423|2019-03-31|profit_before_tax_ttm|true",
+    "quarter": "2018-12-31",
+    "canonical_id": "290448728884502544dcc5fd028a35fe085288d103e3d3750486b5b5bfd948a6"
+   },
+   {
+    "k": "BR_CVM_015423|2019-03-31|income_tax_ttm|true",
+    "quarter": "2018-12-31",
+    "canonical_id": "3d3276634348ca2a1474f9011b0d0dd6f6d2e4f1ae6ecdc7790c6739d4988002"
+   },
+   {
+    "k": "BR_CVM_015423|2019-03-31|round7__cfo_ttm|true",
+    "quarter": "2018-12-31",
+    "canonical_id": "d89778cf5eb3df1ecce9b65274f196021d9e39e221e82309aed37f594c5eaa54"
+   }
+  ]
+ },
+ "lado_que_nao_mudou_linhagem_vs_tabela": {
+  "nos": 521,
+  "diferentes": 0,
+  "lista": []
+ },
+ "sem_prova_por_tempo": {
+  "nos": {
+   "depois_do_corte": 372,
+   "mesmo_dia_da_versao_nova": 37
+  },
+  "exemplos": {
+   "depois_do_corte": [
+    {
+     "k": "BR_CVM_002453|2017-03-31|ebit_ttm|true",
+     "quarter": "2016-12-31",
+     "cutoff": "2017-05-15",
+     "prova_mais_recente": "BR_CVM_002453|DFP|2017-12-31|1|72887",
+     "entregue": "2018-03-29"
+    },
+    {
+     "k": "BR_CVM_002453|2017-03-31|revenue_ttm|true",
+     "quarter": "2016-12-31",
+     "cutoff": "2017-05-15",
+     "prova_mais_recente": "BR_CVM_002453|DFP|2017-12-31|1|72887",
+     "entregue": "2018-03-29"
+    },
+    {
+     "k": "BR_CVM_002453|2017-03-31|cfo_ttm|true",
+     "quarter": "2016-12-31",
+     "cutoff": "2017-05-15",
+     "prova_mais_recente": "BR_CVM_002453|DFP|2017-12-31|1|72887",
+     "entregue": "2018-03-29"
+    },
+    {
+     "k": "BR_CVM_002453|2017-06-30|ebit_ttm|true",
+     "quarter": "2016-12-31",
+     "cutoff": "2017-08-11",
+     "prova_mais_recente": "BR_CVM_002453|DFP|2017-12-31|1|72887",
+     "entregue": "2018-03-29"
+    },
+    {
+     "k": "BR_CVM_002453|2017-06-30|revenue_ttm|true",
+     "quarter": "2016-12-31",
+     "cutoff": "2017-08-11",
+     "prova_mais_recente": "BR_CVM_002453|DFP|2017-12-31|1|72887",
+     "entregue": "2018-03-29"
+    }
+   ],
+   "mesmo_dia_da_versao_nova": [
+    {
+     "k": "BR_CVM_014826|2020-09-30|ebit_ttm|true",
+     "quarter": "2019-12-31",
+     "cutoff": "2020-10-28",
+     "prova_mais_recente": null,
+     "entregue": null
+    },
+    {
+     "k": "BR_CVM_014826|2020-09-30|profit_before_tax_ttm|true",
+     "quarter": "2019-12-31",
+     "cutoff": "2020-10-28",
+     "prova_mais_recente": null,
+     "entregue": null
+    },
+    {
+     "k": "BR_CVM_014826|2020-09-30|income_tax_ttm|true",
+     "quarter": "2019-12-31",
+     "cutoff": "2020-10-28",
+     "prova_mais_recente": null,
+     "entregue": null
+    },
+    {
+     "k": "BR_CVM_014826|2020-09-30|round7__ebit_ttm|true",
+     "quarter": "2019-12-31",
+     "cutoff": "2020-10-28",
+     "prova_mais_recente": null,
+     "entregue": null
+    },
+    {
+     "k": "BR_CVM_015423|2019-03-31|cfo_ttm|true",
+     "quarter": "2018-12-31",
+     "cutoff": "2019-05-15",
+     "prova_mais_recente": "BR_CVM_015423|DFP|2018-12-31|3|93376",
+     "entregue": "2020-05-22"
+    }
+   ]
+  }
+ },
+ "prova_por_documento_e_coluna": {
+  "ITR 09-30 outro": 103,
+  "ITR 06-30 outro": 4,
+  "ITR 09-30 proprio": 1,
+  "ITR 03-31 outro": 4
+ },
+ "prova_coluna": {
+  "ITR PENÚLTIMO ano_seguinte=True": 111,
+  "ITR ÚLTIMO ano_seguinte=False": 1
+ }
+}

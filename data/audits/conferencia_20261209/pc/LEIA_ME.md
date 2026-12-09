@@ -451,3 +451,319 @@ Código da branch num worktree separado (`C:/motor_execucoes/conf_g_pr20`). Scri
     daria −274 mi. Este é o limite que o próprio PR declara.
 - 010472 2T15 3.07: **inconclusivo.** O ITR 3T15 dá −23.138.000 para o semestre, que não é nem o acumulado (−11,6 mi) nem o esperado
   (+11,3 mi).
+
+## Parte F2: PR 21 corrigido (`claude/versao-vigente-20261209`, e1999dd5)
+
+O mesmo worktree da parte F (`C:/motor_execucoes/conf_f_pr21`), agora em e1999dd5. As entradas são as da rodada4. Os scripts estão em
+`scripts/f2_*.py.txt` e as saídas em `parte_f2/`. O guard (2 MB) e os parquets ficaram no PC, em `C:/motor_execucoes/conferencia_20261209/saida/parte_f2`.
+
+**F2.1: guard com `flow_rows`** (`f2_guard`, `resumo_f2_1.json`, `f2_1_documentos_novos_na_trava.csv`)
+- Montei o guard como faz o `update.py` da branch: `flow_rows` sobre as seis tabelas, na ordem basic, legacy e current, com os sufixos `""` e
+  `_reapresentado`. Depois, `superseded`, `in_force` e `guard`.
+- `flow_rows` não parou: nenhum `canonical_id` tem valor ou `quality_status` diferente entre as tabelas. Ele devolve 142.170 linhas.
+  - Nos documentos com mais de uma versão, as tabelas reapresentadas têm as mesmas linhas das PIT (43.092 na basic, 76.414 na legacy e
+    137.394 na current).
+  - Nenhuma linha (mesma identidade de `in_force`) aparece com dois `canonical_id` na união.
+- Tempo de `flow_rows`: 0,7 s. Pico do processo: 686 MB, lido logo depois dele; antes eram 134 MB.
+- Documentos com versão posterior: 1.079. Na trava ficam 408, contra 401 só com a current (o controle reproduz os 401 da F1).
+  - **Entram 8**, todos por mudança que só aparece na basic (e no seu reapresentado). O reapresentado não traz nenhum documento além dos
+    das tabelas PIT. São eles: 004057 ITR 1T11 v1, 008192 DFP 2012 v1, 008192 ITR 2T13 v3, 012572 DFP 2025 v1, 020141 ITR 2T11 v1,
+    020974 ITR 1T11 v3, 023035 DFP 2012 v1 e 025534 ITR 3T21 v1.
+  - **Sai 1**: 008117 DFP 2013 v1. Na current, a v1 não tinha a linha 3.01 (o nome da conta era outro) e a v2 tinha, e por isso a
+    assinatura mudava. Na basic, a v1 tem a 3.01 com o mesmo valor da v2. Só o nome mudou, não o número, então a saída é certa pela regra.
+- `in_force`:
+  - 408 documentos em `versions`;
+  - **7.728 linhas em `rows`** (eram 7.290). As 7.290 antigas estão todas lá, com o mesmo conteúdo;
+  - 376 documentos com linha em `rows`;
+  - 423 linhas que somem em alguma versão posterior;
+  - `undated` = 0.
+- Tamanho do guard: **2.006.257 bytes** (F1: 1.894.621; sem a releitura: 22.278).
+
+**F2.2: células barradas com esse guard** (`f2_celulas`, `resumo_f2_2.json`)
+- Contagem refeita do zero sobre `ttm_candidatos.parquet`, como na parte A (decisão `selected`, candidato no topo).
+- **742 células barradas** (eram 731; sem as `round7__`, 578):
+  - 164 linhas (companhia, data) de 67 companhias;
+  - na base, 489 células, 97 linhas e 43 companhias.
+- Entram 11 células de 3 companhias (6 delas na base), e não sai nenhuma. As 11:
+  - 008192 2013-09 `net_income_owners_ttm`;
+  - 012572 2026-03 e 2026-06 (`ebit`, `round7__ebit`, `profit_before_tax` e `net_income_total`);
+  - 025534 2022-03 e 2022-06 `net_income_owners_ttm`.
+- **1.180 trimestres substituídos** (eram 1.169): os 11 novos, cada um com um documento novo da trava, e nenhum dos antigos sai.
+- As 769 linhas trimestrais foram todas achadas na trilha e conferidas pelo `lineage_sha256`.
+- Daqui em diante o conjunto é este: 742 células e 1.180 trimestres.
+
+**F2.3: releitura com o `reread` da branch, sem adaptação** (`f2_reler`, `f2_3_trimestres.csv`, `f2_3_celulas.csv`, `resumo_f2_3.json`)
+- **1.178 trimestres relidos com valor e 2 `NotReread`**, os dois por `calculation_node_unknown`. São 2 `capex_quarter` da 017450
+  (3T13 e 4T13, célula 2014-03 `capex_ttm`). O nó é `no_intangible_capex_line_in_document_window_assumed_zero`, que fica embaixo de
+  `cash_ppe_plus_intangibles`. Só existem esses 2 casos. Nos dois a E é igual ao valor aceito, então a célula fica barrada sem que nada
+  mude.
+- Contra a E: **1.156 relidos iguais à E, nenhum diferente e 22 sem E.** A E é montada do mesmo jeito (as linhas na versão vigente), então
+  essa igualdade não prova que não há mistura de bases. Ver o complemento abaixo.
+- **Releitura falsa** (valor igual ao aceito, documento trocado e E diferente): **zero**.
+- Conferência que não depende da E: cada folha de documento da trava substituído até o corte, nos 1.178 relidos.
+  - 1.694 folhas estão em `rows`. Outras 698 têm o mesmo valor na versão vigente, achadas direto nas seis tabelas pela identidade da linha.
+  - Nenhuma folha fica fora das tabelas, fora das demonstrações ou sem par na vigente.
+  - Os 84 trimestres de `net_income_owners` com folha na basic, que davam releitura falsa na parte F, agora batem com a E (os que
+    têm E).
+- Os 22 relidos sem E:
+  - 14 repetem o valor aceito: 4 `net_income_owners` (008427, 016705, 020036 e 022365), 2 da 025534 e 8 da 012572. A linha mudada do
+    documento é outra.
+  - 008192 4T12 `net_income_owners`: 0 → 4.481.000. A conta 3.11.01 da DFP 2012 valia 0 na v1 e 4.481.000 na v2; ela está só na basic.
+  - 025135 3T22 `dda_estimated`: 44.967.000 → 40.785.000. A DVA 7.04.01 do semestre muda de −87.606.000 (ITR 2T22 v2) para
+    −91.788.000 (v4).
+  - 015539 4T18 capex, em 6 trimestres de 6 células: **errado**, ver F2.4.
+- Células com todos os trimestres relidos: **741 de 742** (488 de 489 na base). A que falta é a 017450 2014-03 `capex_ttm`.
+  - Das 719 que têm soma E, a soma relida é igual em todas as 719.
+  - Soma relida contra a barrada (740 com barrada ≠ 0): mediana 5,9%, p90 126%, 387 acima de 5% e 138 iguais.
+  - As maiores diferenças estão em células cuja soma barrada é quase zero, como 019330 2013 (de +0,3 mi para +506,6 mi, igual à E).
+- "Todos os trimestres relidos" quer dizer só isso: `accept_key` foi simulado em 7 células (F2.4), não nas 741.
+
+**F2.3, complemento: mistura de bases** (`f2_sinal`, `resumo_f2_3_sinal.json`, `f2_3_diferencas_um_lado.csv`)
+- O defeito do 015539 (F2.4) não aparece na E nem na conferência de folhas. A linha muda de conteúdo sem mudar de código nem de nome.
+- **Exposição.** Contei os trimestres relidos por uma diferença de dois documentos (`annual_minus_nine_months`, em qualquer nível) em que
+  todas as linhas mudadas estão de um lado só e o documento do outro lado não tem versão posterior até o corte.
+  - São **462 trimestres em 462 células, 306 delas na base**.
+  - O lado mudado é o anual em 340 diferenças e os nove meses em 125.
+  - Nem todos estão errados: uma correção só do ano é legítima. Mas nesses casos nada no guard separa correção de reclassificação.
+- **Sinal.**
+  - 83 trimestres relidos têm sinal oposto ao aceito, todos iguais à E menos os 6 do 015539.
+  - 43 células têm soma relida de sinal oposto à barrada (34 na base).
+  - Em variável de sinal fixo, 8 células ficam negativas (4 na base): as 6 do 015539 e 024392 2024-06 e 2024-09 `dda_dva_ttm`
+    (−333,8 mi e −222,3 mi).
+- **024392 4T23 `dda_dva`: o mesmo mecanismo.**
+  - A DFP 2023 v2 (137197) muda a DVA 7.04.01 do ano de −2.128.516 mil para −483.365 mil. O exercício anterior também muda, de
+    −2.187.283 para −683.991.
+  - O ITR 3T23 vigente no corte é a v1 (131946), com nove meses de −1.576.238. A v2 (143595), com −358.526, chegou depois do corte.
+  - A releitura dá −1.092.873 mil, e a E repete esse valor.
+  - Na mesma base: v1, 552.278 (o valor aceito); v2, 124.839, mas só com o ITR v2, que é posterior ao corte.
+- **O que cada regra barraria:**
+  - (a) não reler a diferença com um lado só mudado e o outro documento sem versão posterior: 462 trimestres;
+  - (b) barrar a troca de sinal em fluxo de sinal fixo: pega as 8 células, mas não a mistura que não troca o sinal;
+  - (c) conferir o total da seção: não medido;
+  - uma variante de (a), barrar só quando o comparativo do ano anterior também muda na versão nova, pegaria o 024392, mas não o 015539,
+    cujo ano anterior não muda.
+
+**F2.4: `accept_key` simulado** (`f2_simular`, `f2_4_simulacao.json`). A entrada é a exata da reintegração, como na F5. O controle sem a
+trava reproduz a trilha em todas as células.
+- 014346 2024-09 `ebit_ttm`: `selected`, **1.034.388.000**. O 4T23 é relido de 1.411.102.000 para 334.413.000, com DFP 2023 v2 (135467)
+  e ITR 3T23 v2 (132797).
+- 004030 2017-03 `net_income_owners_ttm`: `selected`, **−63.926.000** (não −12.427.000).
+  - 2T16: −57.237.000 → 30.853.000.
+  - 3T16: −137.195.000 → −98.245.000.
+  - 4T16: 96.375.000 → −82.164.000.
+- 002453 2017-03 `round7__ebit_ttm`: `selected`, **2.257.843.000**.
+- 008192 2013-09 `net_income_owners_ttm` (nova na trava): `selected`, 7.281.000. Sem a trava eram 2.800.000.
+- **015539, capex de intangível do 4T18: a releitura dá um número errado.**
+  - A simulação entrega `selected` com 4T18 = −2.148.915.000, contra +1.437.825.000 aceito. Nas células:
+    - 2019-03 `capex_intangible_ttm`: −559.208.000;
+    - 2019-09 `capex_intangible_ttm`: −2.146.783.000 (na base);
+    - 2019-09 `capex_ttm`: −1.816.912.000 (na base).
+  - O que dizem os documentos (DFC consolidada, R$ mil):
+    - DFP 2018 v1 (80689, pacote RAD de 24/10, lido em memória com `f2_rad_80689`): 6.02.06 "Aquisição de intangível" = −3.587.854;
+      6.02.04 imobilizado = −402.615; 6.02.05 "Concessão serviço público (Ativo financeiro)" = −152.616. A soma das linhas fecha com o
+      total 6.02 (−4.372.826).
+    - DFP 2018 v2 (82332, dados abertos): 6.02.06 "Aquisição de intangível" = **−1.114**. O exercício anterior (−2.984.641) e o
+      imobilizado não mudam.
+    - ITR 3T18 v1 (78227): 6.02.04 "Aquisição de intangível", nove meses = −2.150.029.
+    - ITR 3T19 v2 (88731), coluna de 2018: intangível 9M18 = −874 e uma linha nova, 6.02.11 "Concessão serviço público (Ativo
+      contratual)" = −2.215.760.
+    - DFP 2019 (91020), coluna de 2018: intangível = −1.114 e ativo contratual = −3.739.356.
+  - A v2 reclassificou a obra da concessão: ela saiu de "intangível" e foi para "ativo contratual" (CPC 47). O código e o nome da linha
+    6.02.06 ficaram iguais, e o conteúdo mudou. A prova vem só de documentos que estão no PC: intangível mais ativo financeiro da v1
+    (3.587.854 + 152.616 = 3.740.470) é igual a intangível mais ativo contratual na coluna de 2018 da DFP 2019 (1.114 + 3.739.356 =
+    3.740.470). O total que a companhia investiu na concessão em 2018 não muda; só muda a linha onde ele aparece.
+  - O ITR 3T18 vigente no corte não foi reapresentado. A releitura subtrai, então, um nove meses na base antiga de um anual na base nova:
+    −1.114 − (−2.150.029) dá uma aquisição negativa. **O valor relido (−2.148.915.000) está errado.**
+  - Na mesma base:
+    - a antiga dá 4T18 = +1.437.825 mil, o valor aceito, com DFP v1 e ITR 3T18 v1;
+    - a nova dá intangível = 1.114 − 874 = 240 mil, mais ativo contratual = 3.739.356 − 2.215.760 = 1.523.596 mil, só com documentos de 2019.
+  - Qual dos dois vale depende de o ativo contratual da concessão contar como capex de intangível. Essa decisão é do pesquisador.
+  - Os dados abertos da DFP e do ITR de 2018 não estão no PC, então não li a linha de ativo contratual da DFP 2018 v2. Ler essa linha
+    exige baixar `dfp_cia_aberta_2018.zip` da CVM, o que não fiz.
+  - Os controles de folha não pegam o caso: a linha existe na v2 com o mesmo nome. É preciso uma regra para a mistura de bases, igual para
+    todas as companhias, por exemplo uma destas:
+    - (a) não reler `annual_minus_nine_months` quando só um dos dois lados muda e o outro documento não foi reapresentado até o corte;
+    - (b) barrar o trimestre relido que troca de sinal numa conta de fluxo de sinal fixo (aquisição, depreciação);
+    - (c) exigir que o total da seção (6.02) da versão nova seja compatível com a soma das linhas lidas.
+
+**F2.5: tempo de `validate_accepted_settings`** (`f2_tempo`, `resumo_f2_5.json`), com o contrato da reintegração mais o guard da F2.1.
+- Primeira chamada: 1,5 ms. Com o mesmo objeto repetido: **0,17 ms**. Sem o guard são 0,14 ms, então a lista é conferida uma vez só.
+  - O objeto é um só porque `_contract_parts` recebe um contrato já carregado (`_load_contract`, uma vez por chamada de `apply_contract`) e
+    passa o mesmo `contract['accepted_quarters']` a todas as chaves.
+- Em 19.537 chaves são 3,4 s, contra 30,3 s com a conferência a cada chamada (o comportamento de 22a3bc18, emulado limpando o cache).
+- O cache tem uma posição só. Com um objeto novo a cada chamada, ou alternando dois contratos no mesmo processo, volta a 1,6 ms.
+
+## Parte H: regra "só com prova do lado que não mudou"
+
+A medição usa os mesmos 1.180 trimestres e as mesmas 742 células da F2, com o guard da F2.1 e as entradas da rodada4. Nada foi baixado.
+- Scripts: `scripts/h_regra.py.txt` (H1 a H5), `scripts/h_trava.py.txt` (H6) e `scripts/h_controles.py.txt`. Os perfis da linhagem estão em
+  `h_perfil*.py.txt`.
+- Saídas: `parte_h/`. Pico de memória: 1,8 GB.
+
+**Regra medida**, igual para todas as companhias.
+- **Diferença de dois períodos:** um nó ativo da linhagem `annual_minus_nine_months`, `compatible_ytd_difference` ou
+  `compatible_fiscal_ytd_difference`. Todos têm pesos [1, −1], e cada lado é uma folha `reported`.
+- **Só conta o caminho ativo**, como em `_walk`: pesos diferentes de zero e as seleções `reported`/`selected`. Os 151
+  `reported_checked_against_difference` [1, 0] contam como folha isolada.
+- **Um lado muda** quando uma linha dele está nas linhas mudadas da releitura F2.3 e o seu valor na versão vigente no corte é diferente do
+  aceito.
+  - O `used` de `_row` também inclui a linha cuja versão vigente repete o valor aceito (a mudança vem numa versão posterior ao corte).
+  - São 4 linhas, todas do 4T18 da 015423 (`cfo`, `round7__cfo`, `profit_before_tax` e `income_tax`, célula 2019-03). Elas não contam como
+    mudadas: os 4 trimestres passam de "dois lados" para "um lado só, nove meses".
+- **Prova:** uma linha da mesma companhia, demonstração, consolidado, janela (início e fim) e conta, em qualquer documento: outro documento
+  ou versão posterior do próprio.
+  - Ela tem de estar disponível e ter sido entregue **depois** da versão vigente do lado que mudou e **até o corte, inclusive**.
+  - Vale a mais recente.
+- **"Mesma conta" é a seção do código (os dois primeiros níveis, como 6.02) mais o nome normalizado, não o código.**
+  - O código das subcontas da DFC muda de um documento para outro. Na 015539, a aquisição de intangível é a 6.02.04 no ITR 3T18 e a 6.02.06
+    no ITR 3T19, e no ITR 3T19 a 6.02.04 passou a ser imobilizado. Pelo código, a prova seria a linha errada.
+  - O nome tem de ser único no documento.
+  - Em 2 nós a prova tem código diferente do lado que não mudou: os dois do 015539.
+
+**Controles** (`resumo_h_controles.json`)
+- Com a definição da F2 (`annual_minus_nine_months` em qualquer nível, um lado só, outro documento sem versão posterior até o corte), a
+  contagem reproduz os **462** trimestres.
+- O valor do lado que não mudou na linhagem (`operand_status`) é igual ao `analytic_value` da tabela nos 521 nós de um lado só. Nenhum
+  valor foi reescrito por controle.
+
+**H1: os 1.180 trimestres** (`h1_trimestres.csv`; os nós estão em `h1_nos.csv`)
+- Quando um trimestre tem mais de uma classe, vale a primeira desta ordem: não relido > H-difere > H-sem-prova > dois lados > H-igual > não
+  é diferença > nada muda.
+- Só 7 trimestres têm dois nós, todos de capex, e nos 7 os dois nós têm a mesma classe.
+
+| Classe | Trimestres |
+|---|---|
+| Não é diferença (folha relida direto: DRE isolada do ITR, `reported_checked`) | 302 |
+| Nada muda (nenhuma linha usada muda) | 223 |
+| Os dois lados mudam | 136 |
+| Um lado só: **H-igual** | **4** |
+| Um lado só: **H-difere** | **107** |
+| Um lado só: **H-sem-prova** | **406** |
+| Não relido (017450, F2.3) | 2 |
+
+Os 517 trimestres de um lado só têm 521 nós. Por lado que mudou, em nós:
+
+| Lado que mudou | H-igual | H-difere | H-sem-prova |
+|---|---|---|---|
+| Anual (DFP nova − nove meses) | 4 | 100 | 242 |
+| Nove meses (ITR 3T novo) | 0 | 0 | 142 |
+| Acumulado (ITR k novo − ITR k−1) | 0 | 8 | 8 |
+| Anterior (ITR k−1 novo) | 0 | 0 | 17 |
+
+- **De onde vem a prova** (112 nós):
+  - 111 vêm da coluna PENÚLTIMO de um ITR do ano seguinte: 103 do 3T, 4 do 2T e 4 do 1T.
+  - 1 vem de uma versão posterior do próprio documento (014826, ITR 3T15 v2, coluna ÚLTIMO).
+  - Nenhuma prova vem de DFP.
+  - Por isso a prova da janela anual (lado dos nove meses mudado) só poderia vir da DFP do ano seguinte, e a da janela de um acumulado
+    (lado anterior mudado) só do ITR do ano seguinte. Em nenhum dos 159 casos esse documento foi entregue até o corte.
+- **Sem prova, por data** (409 nós):
+  - 372: a linha posterior existe nas tabelas, mas foi entregue depois do corte.
+  - 37: a linha foi entregue **no mesmo dia** da versão nova do lado que mudou. Se valesse "no mesmo dia ou depois", 27 desses passariam a
+    H-difere e 10 a H-igual.
+    - Padrão: a versão nova da DFP do ano anterior entregue junto com o ITR 3T. Exemplos: 014826, DFP 2019 v3, em 2020-10-28; 021490, DFP
+      2011 v2, em 2012-11-13. Os 4 da 015423 também estão aqui.
+  - Nenhum nó fica sem linha posterior.
+- **H-difere não é arredondamento.**
+  - Nenhum dos 108 nós fica dentro da tolerância de 4.000 da linhagem.
+  - A diferença relativa do lado tem mediana de 24%; 14 nós ficam abaixo de 1%.
+
+**H2: células**
+
+| | Células | Na base |
+|---|---|---|
+| Barradas na F2 | 742 | 489 |
+| Liberadas pela regra H (os trimestres fora do teste, isto é, não é diferença, nada muda e dois lados, liberados como na F2) | **235** | **164** |
+| Liberadas só com H-igual ou nada muda | 125 | 85 |
+| Barradas pela regra H | **507** | **325** |
+
+- Das 741 células que a F2 relia por inteiro, **506 voltam a ficar barradas**. A 507ª é a 017450.
+- Motivos das barradas: sem prova, 181; sem prova e folha isolada, 133; difere, 63; difere e folha isolada, 37. As outras combinações estão
+  em `resumo_h.json` (`H2.motivo_das_barradas`).
+- **Das 43 células que trocavam de sinal na F2, fica liberada 1:** 022187 2020-09 `income_tax_ttm`, na base.
+  - Ali os dois lados mudam: DFP 2019 v3 e ITR 3T19 v2.
+  - O 4T19 vai de −14,3 mi para +164,7 mi.
+  - As duas da 015423 (`cfo_ttm` e `round7__cfo_ttm` 2019-03), que pareciam de dois lados, ficam barradas depois da correção das 4 linhas.
+- **Das 8 de sinal fixo que ficavam negativas, nenhuma fica liberada:**
+  - 015539, as seis: sem prova em 2019-03 e 2019-06, difere em 2019-09;
+  - 024392 2024-06: sem prova;
+  - 024392 2024-09: difere.
+
+**H3: casos-âncora** (`resumo_h.json`, `H3`)
+
+- **015539, capex de intangível do 4T18. Barrado nas 6 células.**
+  - Mudou o lado anual: DFP 2018 v2 (82332), entregue em 2019-04-23.
+  - Lado que não mudou: nove meses do ITR 3T18 v1 (78227), 6.02.04 "Aquisição de intangível", −2.150.029 mil.
+  - Células 2019-03 (corte 2019-04-24) e 2019-06 (corte 2019-07-24): sem prova.
+  - Células 2019-09 (corte 2019-10-21): **difere**. O ITR 3T19 v2 (88731), entregue no dia do corte, traz o 9M18 de "Aquisição de
+    intangível" na **6.02.06: −874 mil**.
+  - Em H', o 4T18 dá:
+    - `capex_intangible`: **240 mil** (1.114 − 874, o valor da F2.4 "na base nova" só com intangível);
+    - `capex`: 78,5 mi.
+  - O ativo contratual (6.02.11) não entra, porque H' só troca a linha do lado que não mudou.
+
+- **024392, `dda_dva` do 4T23. Barrado.**
+  - Mudou o lado anual: DFP 2023 v2 (137197), entregue em 2024-05-13.
+  - Lado que não mudou: ITR 3T23 v1 (131946), DVA 7.04.01 dos nove meses, −1.576.238 mil.
+  - Células 2024-03 e 2024-06: sem prova.
+  - Célula 2024-09 (corte 2024-11-12): **difere**. O ITR 3T24 v1 (142969), entregue em 2024-11-12, traz −358.526 mil.
+  - Em H', o 4T23 dá 124.839 mil (o "v2" da F2.3), e a soma de 2024-09 fica em 995,4 mi. A barrada era 1.422,8 mi e a relida, −222,3 mi.
+
+- **014346, `ebit` do 4T23, célula 2024-09 (corte 2024-11-13). Barrado, H-difere: confirmado.**
+  - **Mudou o lado anual**: DFP 2023 v1 → v2 (135467), entregue em 2024-04-03.
+  - Lado que não mudou: ITR 3T23 **v2** (132797), nove meses, conta 3.05, 742.276 mil. Foi entregue em 2023-11-24, **antes** da DFP v2.
+  - Prova: ITR 3T24 v1 (143159), entregue em 2024-11-13, o dia do corte. O 9M23 dele é **585.473 mil**, diferente.
+  - Em H', o 4T23 dá 491.216 mil (igual à camada 2 da D), e a soma fica em 1.191.191 mil. A relida era 1.034.388 mil.
+  - O mesmo vale para o `round7__ebit_ttm`.
+
+- **004030, `net_income_owners` do 2T16: o trimestre vale**, porque é a DRE isolada do ITR 2T16 v3 (não é diferença).
+  - **A célula 2017-03 fica barrada mesmo assim**, pelo 4T16. Nele mudou o lado dos nove meses: ITR 3T16 v2, entregue em 2017-10-30.
+  - A DFP 2016 v1 não tem prova até o corte (2017-12-26).
+  - A célula 2017-06 fica barrada pelo mesmo motivo.
+
+- **002453, `round7__ebit_ttm` 2017-03. Barrada.**
+  - 2T16 e 3T16 valem: são isolados da DRE.
+  - 4T16: mudou o lado dos nove meses (ITR 3T16 v2, entregue em 2017-04-29), e a DFP 2016 v1 não tem prova até o corte (2017-05-15).
+  - A F2.4 simulava essa célula como `selected`, com 2.257.843.000. Pela regra H, ela não sai.
+
+**H4: variante H'.** Em H-difere, o trimestre fica relido + peso do caminho × peso do lado × (linha posterior − lado que não mudou). Assim os
+dois lados ficam na apresentação nova. H-sem-prova continua barrado.
+- **Voltam 104 células (65 na base)**: as que tinham, entre os barrados, só H-difere. Com H', o total liberado é 339 (229 na base).
+- Diferença contra a soma barrada nessas 104: mediana 10,9%, p90 290%, 70 acima de 5% e nenhuma igual.
+- Trocam de sinal 7 (5 na base):
+
+| Célula | Barrada | H' | Prova |
+|---|---|---|---|
+| 006815 2015-09 `net_income_total` e `net_income_owners` | 4,9 mi | −20,7 mi | ITR 3T15 (52608): 9M14 = −47.591 mil, contra −47.663 |
+| 015369 2021-09 `income_tax` (fora da base) | 3,1 mi | −3,6 mi | ITR 3T21 v2 (110099): 9M20 = 56.207 mil, contra 31.088 |
+| 019330 2013-09 `profit_before_tax` | −37,5 mi | 491,0 mi | ITR 3T13 (32441): 9M12 = −27.181 mil, contra −5.023 |
+| 019330 2013-09 `net_income_total` | −6,9 mi | 513,2 mi | ITR 3T13 (32441): 9M12 = −12.943 mil, contra 828 |
+| 020907 2013-09 `cfo` e `round7__cfo` | −1,4 mi | 50,8 mi | ITR 3T13 (32618): 9M12 = −2.273 mil, contra 43.434 |
+
+- A lista inteira, com a soma relida e a H', está em `resumo_h.json` (`H4.lista`).
+
+**H5: células liberadas pela regra H (235; 164 na base)**
+- Diferença contra a soma barrada (234 com barrada ≠ 0): mediana 0%, p90 44,5%, máximo 4,9 vezes, 71 acima de 5% e 123 iguais.
+- Na base: mediana 0%, p90 36,9%, 50 acima de 5% e 87 iguais.
+- Troca de sinal **1**: 022187 2020-09 `income_tax`, na base. Os documentos são a DFP 2019 v3 (96590) e o ITR 3T19 v2 (98011).
+  - É de dois lados mudados, que a regra H não testa. Para barrá-la seria preciso outra regra, por exemplo exigir prova dos dois lados.
+
+**H6: o que a trava precisaria gravar** (`resumo_h6.json`)
+- O preparo não conhece os cortes. Para cada linha que pode ser o lado que não mudou, ele teria de gravar a lista datada das linhas
+  posteriores da mesma conta (seção e nome) e janela: `canonical_id -> [[data de entrega, valor, canonical_id], ...]`.
+- O motor filtra na hora: depois da versão vigente do lado que mudou e até o corte.
+- O preparo tem de aplicar a regra de "mesma conta" (seção e nome, nome único no documento).
+
+| Conjunto | Linhas do lado que não mudou | Linhas posteriores | Documentos | JSON compacto |
+|---|---|---|---|---|
+| Mínimo: as linhas destes 521 nós (o que as 742 células usam) | 209 | 376 | 64 | 49.772 bytes |
+| Intermediário: linhas ÚLTIMO dos documentos parceiros (mesma companhia e exercício de um dos 408 documentos da trava), só nas contas que mudam no guard | 18.496 | 35.031 | 1.191 | 4.548.031 bytes |
+| Geral: todas as linhas de fluxo ÚLTIMO dos documentos parceiros | 47.396 | 85.180 | 1.289 | 11.135.534 bytes |
+
+- As 209 linhas do mínimo estão nos dois conjuntos maiores.
+- O guard da F2.1 tem 2.006.257 bytes. Com o intermediário, ficaria com cerca de 6,5 MB.
+- O mínimo exige que o preparo receba a trilha, isto é, as linhagens dos trimestres aceitos.
+
+**Escolhas que a definição deixou abertas**, que tomei e que mudam os números:
+1. "Mesma conta" = seção do código mais nome, e não o código.
+2. "Depois" é estrito: os 37 nós do mesmo dia ficam sem prova.
+3. Os trimestres fora do teste (não é diferença, nada muda, dois lados) ficam liberados. Daí a distância entre 235 e 125.

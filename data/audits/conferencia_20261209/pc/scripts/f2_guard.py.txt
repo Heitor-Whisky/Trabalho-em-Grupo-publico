@@ -1,0 +1,122 @@
+"""Parte F2.1: PR 21 corrigido (claude/versao-vigente-20261209, e1999dd5). Monta o guard como o update.py da branch: flow_rows() sobre as seis
+tabelas de contas da rodada4 (basic, legacy, current x "" e "_reapresentado", na ordem de update.py), superseded(), in_force() e guard().
+Controles: guard só com a current (tem de dar os 401 da parte F1) e guard com as três tabelas PIT, para atribuir cada documento novo da trava
+à basic/legacy ou ao reapresentado. Mede tempo e pico de memória do flow_rows (peak_wset do processo, lido logo depois dele).
+Só leitura. Rodar com cwd no worktree da branch (C:/motor_execucoes/conf_f_pr21)."""
+import json, sys, time
+from collections import Counter
+from pathlib import Path
+import psutil
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import superseded
+from marketdata.live.update import STAGES, VARIANTS
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f2'); OUT.mkdir(parents=True, exist_ok=True)
+proc = psutil.Process()
+rule = superseded.settings(Path('.'))
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+TABLES = [INS / f'{stage}_candidate_accounts_v17{suffix}.parquet' for suffix in VARIANTS.values() for stage in STAGES]
+res = {'tabelas_na_ordem': [t.name for t in TABLES], 'regra': rule}
+mem0 = proc.memory_info()
+res['memoria_antes_MB'] = {'rss': round(mem0.rss / 2**20), 'peak_wset': round(mem0.peak_wset / 2**20)}
+t0 = time.time()
+try:
+    flows = superseded.flow_rows(TABLES, docs, rule)
+    erro = None
+except ValueError as e:
+    flows, erro = None, str(e)
+dt = time.time() - t0
+mem1 = proc.memory_info()
+res['flow_rows'] = {'tempo_s': round(dt, 1), 'pico_processo_MB': round(mem1.peak_wset / 2**20), 'rss_depois_MB': round(mem1.rss / 2**20),
+                    'erro': erro, 'linhas': None if flows is None else flows.height}
+print(json.dumps(res, ensure_ascii=False, default=str), flush=True)
+
+# por tabela, com rótulo: conflitos de canonical_id entre tabelas, linhas de cada uma
+SAME = superseded.SAME
+d = docs.select('document_key', *SAME).with_columns(pl.col('reference_date').cast(pl.String).str.slice(0, 10)).unique('document_key')
+several = d.join(d.group_by(SAME).len().filter(pl.col('len') > 1), on=SAME)['document_key'].to_list()
+cols = ['canonical_id', 'document_key', 'statement_type', 'consolidated', 'account_code', 'account_name', 'start_date', 'end_date', 'exercise_order',
+        'equity_column', 'quality_status', 'analytic_value']
+per = {}
+for t in TABLES:
+    per[t.name] = (pl.scan_parquet(t).filter(pl.col('document_key').is_in(several) & pl.col('statement_type').is_in(rule['statements']))
+                   .select(cols).collect().with_columns(pl.lit(t.name.replace('_candidate_accounts_v17', '').replace('.parquet', '')).alias('tabela')))
+lab = pl.concat(list(per.values()), how='vertical_relaxed')
+res['linhas_por_tabela'] = {k: v.height for k, v in per.items()}
+res['dtypes_analytic_value'] = {k: str(v.schema['analytic_value']) for k, v in per.items()}
+g = lab.group_by('canonical_id').agg(pl.col('analytic_value').n_unique().alias('nv'), pl.col('quality_status').n_unique().alias('nq'),
+                                     pl.col('tabela').unique().sort().str.join(',').alias('tabelas'), pl.len().alias('n'))
+conf = g.filter((pl.col('nv') > 1) | (pl.col('nq') > 1))
+res['canonical_id_distintos'] = g.height
+res['canonical_id_em_mais_de_uma_tabela'] = g.filter(pl.col('n') > 1).height
+res['conflitos'] = {'canonical_ids': conf.height, 'por_conjunto_de_tabelas': dict(Counter(conf['tabelas'].to_list()).most_common())}
+if conf.height:
+    ex = lab.join(conf.select('canonical_id'), on='canonical_id').sort('canonical_id', 'tabela')
+    ex.write_csv(OUT / 'f2_1_conflitos_canonical_id.csv')
+    res['conflitos']['exemplos'] = ex.head(30).with_columns(pl.col('analytic_value').cast(pl.String)).to_dicts()
+# a mesma linha (identidade de in_force) com mais de um canonical_id na união
+ROW = superseded.ROW
+uni = lab.unique('canonical_id', keep='first', maintain_order=True)
+ident = (uni.with_columns([pl.col(c).cast(pl.String).str.slice(0, 10) if c in ('start_date', 'end_date') else pl.col(c).cast(pl.String) for c in ROW])
+         .group_by('document_key', *ROW).agg(pl.col('canonical_id').n_unique().alias('ids'), pl.col('tabela').unique().sort().str.join(',').alias('tabelas')))
+dup = ident.filter(pl.col('ids') > 1)
+res['identidade_com_mais_de_um_canonical_id_na_uniao'] = {'identidades': dup.height, 'documentos': dup['document_key'].n_unique(),
+                                                          'por_conjunto_de_tabelas': dict(Counter(dup['tabelas'].to_list()).most_common(10))}
+if flows is None:
+    (OUT / 'resumo_f2_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+    print(json.dumps(res, ensure_ascii=False, indent=1, default=str)); sys.exit(0)
+
+# guards: current só (controle), 3 PIT, 6 tabelas (o do update.py)
+def build(fr):
+    rep = superseded.superseded(docs, fr, rule)
+    return rep, set(rep.filter(pl.col('next_filing_date').is_not_null())['document_key'].to_list())
+pit3 = lab.filter(~pl.col('tabela').str.ends_with('_reapresentado')).drop('tabela').unique('canonical_id', keep='first', maintain_order=True)
+cur = per['current_candidate_accounts_v17.parquet'].drop('tabela')
+rep_c, s_c = build(cur)
+rep_3, s_3 = build(pit3)
+rep_6, s_6 = build(flows)
+rep_6.write_csv(OUT / 'versoes_substituidas_6tabelas.csv')
+old = json.loads(Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f/guard.json').read_text('utf8'))
+s_old = set(old['superseded'])
+res['trava'] = {'documentos_com_versao_posterior': rep_6.height, 'na_trava_current_so': len(s_c), 'current_so_igual_F1': s_c == s_old,
+                'na_trava_3_pit': len(s_3), 'na_trava_6_tabelas': len(s_6),
+                'entram_vs_401': len(s_6 - s_old), 'saem_vs_401': len(s_old - s_6),
+                'entram_pela_basic_legacy_pit': len((s_3 - s_old) & s_6), 'entram_so_pelo_reapresentado': len(s_6 - s_3 - s_old),
+                'saem_com_3_pit': len(s_old - s_3)}
+# atribuição: assinatura por tabela de cada documento novo contra a versão seguinte que conta
+sigs = {k: superseded._signatures(v.drop('tabela'), rule['statements']) for k, v in per.items()}
+nxt = dict(rep_6.select('document_key', 'next_document_key').iter_rows())
+att = []
+for dk in sorted((s_6 - s_old) | (s_old - s_6)):
+    n = nxt.get(dk)
+    diff = [k.replace('_candidate_accounts_v17', '').replace('.parquet', '') for k, s in sigs.items() if dk in s and n in s and s[dk] != s[n]]
+    only = [k.replace('_candidate_accounts_v17', '').replace('.parquet', '') + (':so_v_antiga' if dk in s else ':so_v_nova') for k, s in sigs.items() if (dk in s) != (n in s)]
+    r = rep_6.filter(pl.col('document_key') == dk).to_dicts()[0] if dk in nxt else {}
+    att.append({'document_key': dk, 'movimento': 'entra' if dk in s_6 else 'sai', 'next_document_key': n, 'next_filing_date': r.get('next_filing_date'),
+                'tabelas_que_mudam': ','.join(diff), 'tabelas_com_um_lado_so': ','.join(only), 'na_trava_3_pit': dk in s_3})
+A = pl.DataFrame(att, infer_schema_length=None)
+A.write_csv(OUT / 'f2_1_documentos_novos_na_trava.csv')
+res['trava']['entram_por_tabela_que_muda'] = dict(Counter(x for x in A.filter(pl.col('movimento') == 'entra')['tabelas_que_mudam'].to_list()).most_common())
+res['trava']['tipos_dos_que_entram'] = dict(Counter(k.split('|')[1] if '|' in k else k for k in A.filter(pl.col('movimento') == 'entra')['document_key'].to_list()).most_common())
+
+t1 = time.time()
+inf = superseded.in_force(docs, flows, rep_6, rule)
+G = superseded.guard(rep_6, rule, inf)
+res['in_force'] = {'tempo_s': round(time.time() - t1, 1), 'documentos_em_versions': len(inf['versions']), 'linhas_em_rows': len(inf['rows']),
+                   'undated': len(inf['undated']), 'undated_lista': inf['undated'],
+                   'documentos_com_linhas_em_rows': len({e['document_key'] for e in inf['rows'].values()}),
+                   'linhas_com_versao_sem_a_linha': sum(1 for e in inf['rows'].values() if any(v is None for v, _ in e['later'])),
+                   'rows_F1_7290_contidos': None}
+oldrows = old['reread_in_force']['rows']
+res['in_force']['rows_F1_contidos'] = sum(1 for k in oldrows if k in inf['rows'])
+res['in_force']['rows_F1_com_mesmo_conteudo'] = sum(1 for k, v in oldrows.items() if inf['rows'].get(k) == v)
+del res['in_force']['rows_F1_7290_contidos']
+text = json.dumps(G, sort_keys=True)
+(OUT / 'guard_6tabelas.json').write_text(text, encoding='utf8')
+res['guard'] = {'version': G['version'], 'bytes_json': len(text.encode()), 'bytes_F1': len(json.dumps(old, sort_keys=True).encode()),
+                'bytes_sem_releitura': len(json.dumps(superseded.guard(rep_6, dict(rule, reread_in_force=False)), sort_keys=True).encode())}
+res['pico_final_MB'] = round(proc.memory_info().peak_wset / 2**20)
+(OUT / 'resumo_f2_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: v for k, v in res.items() if k != 'regra'}, ensure_ascii=False, indent=1, default=str))

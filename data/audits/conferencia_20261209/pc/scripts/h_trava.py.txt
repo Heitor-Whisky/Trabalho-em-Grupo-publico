@@ -1,0 +1,95 @@
+"""Parte H6: o que o preparo teria de gravar na trava para o motor aplicar a regra H, e quanto pesa.
+Para cada linha do lado que não mudou, a lista datada das linhas posteriores da mesma conta (demonstração, escopo, seção do código, nome
+normalizado) e janela (início, fim): [data de entrega, valor, canonical_id]. O motor filtra "depois da versão vigente do lado que mudou e até o
+corte" na hora. Dois conjuntos:
+  - mínimo: as linhas do lado que não mudou nos nós de um lado só dos 1.180 trimestres (o que estas células usam);
+  - geral: toda linha de fluxo (DRE, DFC, DVA; coluna ÚLTIMO) de todo documento parceiro de um documento da trava (mesma companhia, mesmo
+    exercício, outro documento), que é o que o preparo sabe sem a trilha.
+  - intermediário: do geral, só as contas que mudam (rows do guard) num documento da trava da mesma companhia e exercício.
+Só leitura."""
+import json, re, unicodedata
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+OUT = S / 'parte_h'
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+G = json.loads((S / 'parte_f2' / 'guard_6tabelas.json').read_text('utf8'))
+TRAVA = sorted(G['superseded'])
+COMP = sorted({k.split('|')[0] for k in TRAVA})
+cols = ['canonical_id', 'company_id', 'document_key', 'statement_type', 'consolidated', 'account_code', 'account_name', 'start_date', 'end_date',
+        'exercise_order', 'quality_status', 'analytic_value', 'filing_date']
+parts = []
+for suffix in ('', '_reapresentado'):
+    for stage in ('basic', 'legacy', 'current'):
+        parts.append(pl.scan_parquet(INS / f'{stage}_candidate_accounts_v17{suffix}.parquet')
+                     .filter(pl.col('company_id').is_in(COMP) & pl.col('statement_type').is_in(G['statements'])).select(cols).collect())
+A = pl.concat(parts, how='vertical_relaxed').unique('canonical_id', keep='first')
+del parts
+DOCS = pl.read_parquet(INS / 'documents_v16.parquet').select('document_key', pl.col('filing_date').str.slice(0, 10).alias('filed_doc'))
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', s or '')
+    return re.sub(r'\s+', ' ', ''.join(c for c in s if not unicodedata.combining(c))).strip().lower()
+
+
+names = {n: norm(n) for n in A['account_name'].unique().to_list()}
+A = (A.join(DOCS, on='document_key', how='left')
+     .with_columns(pl.coalesce('filed_doc', pl.col('filing_date').str.slice(0, 10)).alias('filed'),
+                   pl.col('account_name').replace_strict(names, default=None).alias('nome'),
+                   pl.col('account_code').str.split('.').list.slice(0, 2).list.join('.').alias('secao'),
+                   pl.col('start_date').str.slice(0, 10), pl.col('end_date').str.slice(0, 10),
+                   pl.col('document_key').str.split('|').list.get(1).alias('tipo'),
+                   pl.col('document_key').str.split('|').list.get(2).alias('ref'))
+     .with_columns(pl.col('ref').str.slice(0, 4).alias('ano')))
+print('linhas', A.height, 'companhias', len(COMP), 'sem data', A['filed'].null_count())
+KEY = ['company_id', 'statement_type', 'consolidated', 'secao', 'nome', 'start_date', 'end_date']
+LATER = (A.filter((pl.col('quality_status') == 'available') & pl.col('analytic_value').is_not_null() & pl.col('filed').is_not_null())
+         .select(*KEY, pl.col('filed').alias('l_filed'), pl.col('canonical_id').alias('l_cid'), pl.col('document_key').alias('l_doc'),
+                 pl.col('analytic_value').cast(pl.String).alias('l_val')))
+
+
+def lines(partner):
+    j = (partner.select('canonical_id', 'filed', 'document_key', *KEY).join(LATER, on=KEY, how='inner')
+         .filter((pl.col('l_filed') > pl.col('filed')) & (pl.col('l_doc') != pl.col('document_key'))))
+    d = {}
+    for cid, f, v, lc in j.sort('canonical_id', 'l_filed', 'l_cid').select('canonical_id', 'l_filed', 'l_val', 'l_cid').iter_rows():
+        d.setdefault(cid, []).append([f, format(Decimal(v).normalize(), 'f'), lc])
+    full = {cid: d.get(cid, []) for cid in partner['canonical_id'].to_list()}
+    b_full = len(json.dumps(full, sort_keys=True, separators=(',', ':')).encode())
+    b_nonempty = len(json.dumps(d, sort_keys=True, separators=(',', ':')).encode())
+    return {'linhas_do_lado_que_nao_mudou': partner.height, 'com_linha_posterior': len(d), 'linhas_posteriores': sum(map(len, d.values())),
+            'documentos': partner['document_key'].n_unique(), 'bytes_json_compacto_todas': b_full, 'bytes_json_compacto_so_com_linha_posterior': b_nonempty}
+
+
+res = {}
+# mínimo
+N = pl.read_csv(OUT / 'h1_nos.csv', infer_schema_length=0).filter(pl.col('classe').is_in(['H_igual', 'H_difere', 'H_sem_prova']))
+need = sorted({c for x in N['cid_nao_mudou'] for c in x.split(';')})
+res['minimo'] = lines(A.filter(pl.col('canonical_id').is_in(need)))
+res['minimo']['nos_de_um_lado_so'] = N.height
+# geral
+tv = pl.DataFrame({'document_key': TRAVA}).with_columns(pl.col('document_key').str.split('|').list.get(0).alias('company_id'),
+                                                        pl.col('document_key').str.split('|').list.get(1).alias('t_tipo'),
+                                                        pl.col('document_key').str.split('|').list.get(2).alias('t_ref'),
+                                                        pl.col('document_key').str.split('|').list.get(2).str.slice(0, 4).alias('ano')).drop('document_key').unique()
+pdocs = (A.select('document_key', 'company_id', 'tipo', 'ref', 'ano').unique().join(tv, on=['company_id', 'ano'], how='inner')
+         .filter(~((pl.col('tipo') == pl.col('t_tipo')) & (pl.col('ref') == pl.col('t_ref')))).select('document_key').unique())
+partner = A.filter(pl.col('document_key').is_in(pdocs['document_key'].implode()) & (pl.col('exercise_order') == 'ÚLTIMO'))
+res['geral'] = lines(partner)
+res['geral']['documentos_da_trava'] = len(TRAVA)
+# intermediário: só as linhas parceiras cuja conta (demonstração, escopo, seção, nome) é a de uma linha que muda (rows do guard) num documento da
+# trava da mesma companhia e exercício
+ch = (A.filter(pl.col('canonical_id').is_in(list(G['reread_in_force']['rows'])))
+      .select('company_id', 'ano', 'statement_type', 'consolidated', 'secao', 'nome').unique())
+part2 = partner.join(ch, on=['company_id', 'ano', 'statement_type', 'consolidated', 'secao', 'nome'], how='semi')
+res['intermediario_conta_que_muda'] = lines(part2)
+res['intermediario_conta_que_muda']['linhas_que_mudam_no_guard'] = len(G['reread_in_force']['rows'])
+res['minimo_contido'] = {'no_geral': len(set(need) & set(partner['canonical_id'])), 'no_intermediario': len(set(need) & set(part2['canonical_id'])), 'minimo': len(need)}
+res['tamanho_do_guard_F2_1_bytes'] = (S / 'parte_f2' / 'guard_6tabelas.json').stat().st_size
+(OUT / 'resumo_h6.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))
+import psutil, os
+print('pico_MB', psutil.Process(os.getpid()).memory_info().peak_wset // 2**20)

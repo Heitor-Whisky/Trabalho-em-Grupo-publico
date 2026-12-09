@@ -1,0 +1,65 @@
+"""Parte H, controles: (1) linha em linhas_mudadas cujo valor vigente no corte é igual ao aceito; (2) lado que não mudou: valor da linhagem
+(operand_status) contra analytic_value da tabela; (3) nós sem prova: a linha chega depois do corte, no mesmo dia da versão nova, ou nunca.
+Só leitura."""
+import json, sys
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+sys.argv = ['x']
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+G = json.loads((S / 'parte_f2' / 'guard_6tabelas.json').read_text('utf8'))
+RR = G['reread_in_force']
+T = pl.read_csv(S / 'parte_f2' / 'f2_3_trimestres.csv', infer_schema_length=0)
+res = {}
+same = []
+for k, q, cut, ch in T.select('k', 'quarter', 'cutoff', 'linhas_mudadas').iter_rows():
+    for cid in (ch.split(';') if ch else []):
+        e = RR['rows'][cid]
+        cur = None
+        for (f, _), later in zip(RR['versions'][e['document_key']], e['later']):
+            if f <= cut:
+                cur = later
+        if cur is not None and cur[0] is not None and Decimal(cur[0]) == Decimal(e['value']):
+            same.append({'k': k, 'quarter': q, 'canonical_id': cid})
+res['linhas_mudadas_com_valor_igual_no_corte'] = {'n': len(same), 'trimestres': len({(x['k'], x['quarter']) for x in same}), 'lista': same[:50]}
+# (2) e (3) com as funções do h_regra (importa sem rodar o resto: executa só até as definições)
+src = (Path(__file__).parent / 'h_regra.py').read_text('utf8')
+ns = {}
+exec(compile(src[:src.index("ORDER = [")], 'h_regra', 'exec'), ns)
+ROWS, proof = ns['ROWS'], ns['proof']
+N = pl.read_csv(S / 'parte_h' / 'h1_nos.csv', infer_schema_length=0).filter(pl.col('classe').is_in(['H_igual', 'H_difere', 'H_sem_prova']))
+dif = []
+tempo = Counter(); ex = {}
+for r in N.iter_rows(named=True):
+    ids = r['cid_nao_mudou'].split(';')
+    tab = {Decimal(str(ROWS[c]['analytic_value'])) for c in ids if c in ROWS and ROWS[c]['analytic_value'] is not None}
+    if tab != {Decimal(r['valor_nao_mudou'])}:
+        dif.append({'k': r['k'], 'quarter': r['quarter'], 'linhagem': r['valor_nao_mudou'], 'tabela': [str(x) for x in tab]})
+    if r['classe'] == 'H_sem_prova':
+        p = proof(ids, r['entregue_mudado'], '9999-12-31')
+        p_eq = proof(ids, r['entregue_mudado'], r['cutoff'], strict=False)
+        if p_eq['estado'] == 'prova':
+            c = 'mesmo_dia_da_versao_nova'
+        elif p['estado'] == 'prova':
+            c = 'depois_do_corte'
+        else:
+            c = 'nunca_nas_tabelas'
+        tempo[c] += 1
+        ex.setdefault(c, []).append({'k': r['k'], 'quarter': r['quarter'], 'cutoff': r['cutoff'], 'prova_mais_recente': p.get('doc'), 'entregue': p.get('filed')})
+res['lado_que_nao_mudou_linhagem_vs_tabela'] = {'nos': N.height, 'diferentes': len(dif), 'lista': dif[:30]}
+res['sem_prova_por_tempo'] = {'nos': dict(tempo), 'exemplos': {c: v[:5] for c, v in ex.items()}}
+# (4) a coluna da prova
+P = N.filter(pl.col('prova_doc').is_not_null())
+res['prova_por_documento_e_coluna'] = dict(Counter(
+    f"{d.split('|')[1]} {d.split('|')[2][5:]} {'proprio' if d.split('|')[:3] == (u or '').split('|')[:3] else 'outro'} {ns['ROWS'][ns['WIN']  and r] if False else ''}".strip()
+    for d, u, r in P.select('prova_doc', 'doc_nao_mudou', 'k').iter_rows()))
+cols = Counter()
+for r in P.iter_rows(named=True):
+    i0 = ROWS[r['cid_nao_mudou'].split(';')[0]]
+    key = (i0['company_id'], i0['statement_type'], i0['consolidated'], ns['sec'](i0['account_code']), i0['nome'], i0['start_date'], i0['end_date'])
+    ex_o = {x['exercise_order'] for x in ns['WIN'][key] if x['document_key'] == r['prova_doc']}
+    cols[(r['prova_doc'].split('|')[1], ';'.join(sorted(ex_o)), r['prova_doc'].split('|')[2][:4] > r['quarter'][:4])] += 1
+res['prova_coluna'] = {f'{a} {b} ano_seguinte={c}': n for (a, b, c), n in cols.items()}
+(S / 'parte_h' / 'resumo_h_controles.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: ({x: y for x, y in v.items() if x not in ('lista', 'exemplos')} if isinstance(v, dict) else v) for k, v in res.items()}, ensure_ascii=False, indent=1))

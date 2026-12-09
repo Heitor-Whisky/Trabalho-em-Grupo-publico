@@ -1,0 +1,234 @@
+"""Parte F2.3: PR 21 corrigido (e1999dd5). Relê os trimestres substituídos das células barradas da F2.2 com
+marketdata.services.version_in_force.reread da branch, SEM adaptação (o 'desembrulha' da parte F agora é do PR), e o guard da F2.1.
+A instrumentação só registra o último nó e a última linha visitados (não muda o resultado).
+Conferências:
+  - NotReread por causa, com variáveis e exemplos;
+  - releitura contra a medição E (saida/parte_e), onde existe;
+  - releitura falsa: valor relido = aceito, documento trocado e E diferente (tem de ser zero);
+  - releitura falsa sem precisar da E: cada folha (canonical_id) de documento da trava substituído até o corte tem de estar em rows ou ter o
+    mesmo valor na versão vigente, procurada direto nas seis tabelas pela identidade da linha (a de in_force).
+Rodar com cwd no worktree da branch (C:/motor_execucoes/conf_f_pr21). Só leitura."""
+import json, statistics, sys
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import superseded
+from marketdata.live.update import STAGES, VARIANTS
+from marketdata.services import version_in_force as vif
+
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+OUT = S / 'parte_f2'
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+G = json.loads((OUT / 'guard_6tabelas.json').read_text('utf8'))
+RR, LATER = G['reread_in_force'], G['superseded']
+Q = pl.read_csv(OUT / 'f2_2_trimestres_substituidos.csv', infer_schema_length=0)
+CELLS = pl.read_csv(OUT / 'f2_2_celulas_com_documento_na_trava.csv', infer_schema_length=0).filter((pl.col('decision') == 'selected') & (pl.col('barrada_408') == 'true'))
+CALC = {k: json.loads(c) for k, c in pl.read_parquet(OUT / 'celulas_barradas_408.parquet').iter_rows()}
+TR = pl.read_parquet(OUT / 'trimestres_trilha_408.parquet')
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+E = pl.read_csv(S / 'parte_e/e_trimestres.csv', infer_schema_length=0)
+EV = {(k, q): (v, f) for k, q, v, f in E.select('k', 'quarter', 'valor_E', 'formas_E').iter_rows()}
+EC = pl.read_csv(S / 'parte_e/e_celulas.csv', infer_schema_length=0)
+ESUM = dict(EC.select('k', 'soma_E').iter_rows())
+
+TRACE = {'node': None, 'row': None}
+W, R0 = vif._walk, vif._row
+
+
+def walk(node, known, guard, cutoff, used, origins):
+    TRACE['node'] = {'method': node.get('method') if isinstance(node, dict) else None,
+                     'chaves': sorted(node.keys()) if isinstance(node, dict) else type(node).__name__,
+                     'n_inputs': len(node['inputs']) if isinstance(node, dict) and isinstance(node.get('inputs'), list) else None,
+                     'weights': node.get('weights') if isinstance(node, dict) else None}
+    return W(node, known, guard, cutoff, used, origins)
+
+
+def row(origin, known, guard, cutoff, used):
+    TRACE['row'] = origin
+    return R0(origin, known, guard, cutoff, used)
+
+
+vif._walk, vif._row = walk, row
+
+
+def leaves(node, acc):
+    if isinstance(node, dict):
+        if node.get('method') == 'reported' and isinstance(node.get('equivalent_candidates'), list):
+            acc.update(node['equivalent_candidates'])
+        for v in node.values():
+            leaves(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            leaves(v, acc)
+    return acc
+
+
+rows = []
+for r in Q.iter_rows(named=True):
+    k, q, cutoff = r['k'], r['quarter'], r['cutoff']
+    comp = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == q][0]
+    text = TEXT.get((comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256']))
+    root = json.loads(text) if text else {}
+    rec = {'k': k, 'quarter': q, 'cutoff': cutoff, 'variable': comp['variable'], 'comp_value': comp['value_decimal'],
+           'comp_documents': ';'.join(comp.get('component_documents') or []), 'docs_na_trava_ate_corte': r['docs_na_trava_ate_corte'],
+           'docs_novos_da_trava': r['docs_novos_da_trava'], 'raiz_method': root.get('method'), 'raiz_chaves': ','.join(sorted(root.keys())),
+           'folhas': ';'.join(sorted(leaves(root, set())))}
+    TRACE['node'] = TRACE['row'] = None
+    try:
+        val, origins, docs, changed = vif.reread(comp, text, RR, cutoff)
+        rec.update(relido=str(val), causa=None, no=None, linha=None, linhas_mudadas=';'.join(changed), origens=';'.join(origins), documentos=';'.join(docs))
+    except vif.NotReread as e:
+        rec.update(relido=None, causa=e.args[0], no=json.dumps(TRACE['node'], ensure_ascii=False), linha=TRACE['row'], linhas_mudadas=None, origens=None, documentos=None)
+    e = EV.get((k, q))
+    rec['valor_E'], rec['formas_E'] = e if e else (None, None)
+    rows.append(rec)
+vif._walk, vif._row = W, R0
+T = pl.DataFrame(rows, infer_schema_length=None)
+
+# ---- releitura falsa sem a E: cada folha de documento da trava substituído até o corte, na versão vigente ----
+TABLES = [INS / f'{stage}_candidate_accounts_v17{suffix}.parquet' for suffix in VARIANTS.values() for stage in STAGES]
+need = sorted({x for f in T['folhas'] for x in (f.split(';') if f else [])})
+cols = ['canonical_id', 'document_key', 'quality_status', 'analytic_value', 'account_name'] + superseded.ROW
+found = []
+for t in TABLES:
+    found.append(pl.scan_parquet(t).filter(pl.col('canonical_id').is_in(need)).select(cols).collect()
+                 .with_columns(pl.lit(t.stem.replace('_candidate_accounts_v17', '')).alias('tabela')))
+LEAF = pl.concat(found, how='vertical_relaxed')
+leaf_tables = LEAF.group_by('canonical_id').agg(pl.col('tabela').unique().sort().str.join(',')).rows()
+LEAF_T = dict(leaf_tables)
+LEAF = LEAF.unique('canonical_id', keep='first', maintain_order=True)
+STR = [pl.col(c).cast(pl.String).str.slice(0, 10) if c in ('start_date', 'end_date') else pl.col(c).cast(pl.String) for c in superseded.ROW]
+LEAF = LEAF.with_columns(STR)
+LINFO = {r['canonical_id']: r for r in LEAF.iter_rows(named=True)}
+docs_needed = sorted({v for d in RR['versions'].values() for _, v in d})
+lat = []
+for t in TABLES:
+    lat.append(pl.scan_parquet(t).filter(pl.col('document_key').is_in(docs_needed)).select(cols).collect())
+LAT = pl.concat(lat, how='vertical_relaxed').unique('canonical_id', keep='first', maintain_order=True).with_columns(STR)
+IDX = {}
+for r in LAT.iter_rows(named=True):
+    IDX.setdefault((r['document_key'],) + tuple(r[c] for c in superseded.ROW), []).append(r)
+
+
+def leaf_check(rec):
+    """Para cada folha de documento substituído até o corte: em_rows | igual_na_vigente | DIFERE_na_vigente | ausente_na_vigente | fora_das_tabelas |
+    fora_das_demonstracoes."""
+    out = Counter(); bad = []
+    for cid in (rec['folhas'].split(';') if rec['folhas'] else []):
+        info = LINFO.get(cid)
+        if info is None:
+            out['fora_das_tabelas'] += 1; bad.append(cid); continue
+        dk = info['document_key']
+        if dk not in LATER or LATER[dk] > rec['cutoff']:
+            out['documento_nao_substituido_ate_o_corte'] += 1; continue
+        if info['statement_type'] not in G['statements']:
+            out['fora_das_demonstracoes'] += 1; bad.append(cid); continue
+        if cid in RR['rows']:
+            out['em_rows'] += 1; continue
+        current = None
+        for filed, later in RR['versions'].get(dk, []):
+            if filed <= rec['cutoff']:
+                current = later
+        same = IDX.get((current,) + tuple(info[c] for c in superseded.ROW)) or []
+        if len(same) != 1:
+            out['ausente_ou_duplicada_na_vigente'] += 1; bad.append(cid)
+        elif Decimal(str(same[0]['analytic_value'])) == Decimal(str(info['analytic_value'])):
+            out['igual_na_vigente'] += 1
+        else:
+            out['DIFERE_na_vigente'] += 1; bad.append(cid)
+    return json.dumps(dict(sorted(out.items()))), ';'.join(bad)
+
+
+chk = [leaf_check(r) for r in T.iter_rows(named=True)]
+T = T.with_columns(pl.Series('folhas_conferidas', [a for a, _ in chk]), pl.Series('folhas_problema', [b for _, b in chk]),
+                   pl.col('folhas').map_elements(lambda f: json.dumps(dict(Counter(LEAF_T.get(x, 'nenhuma') for x in f.split(';'))) if f else '{}'), return_dtype=pl.String).alias('folhas_por_tabelas'))
+
+
+def dif(a, b):
+    return None if a is None or b is None else str(Decimal(a) - Decimal(b))
+
+
+T = T.with_columns(pl.struct('relido', 'valor_E').map_elements(lambda s: dif(s['relido'], s['valor_E']), return_dtype=pl.String).alias('relido_menos_E'))
+T.write_csv(OUT / 'f2_3_trimestres.csv')
+
+# ---- células ----
+NA_BASE = dict(CELLS.select('k', 'na_base').iter_rows())
+by = {}
+for r in T.iter_rows(named=True):
+    by.setdefault(r['k'], {})[r['quarter']] = r
+crow = []
+for k in CELLS['k']:
+    cand = CALC[k]['accepted_quarters_candidate']
+    qs = by.get(k, {})
+    total, ok, causes = Decimal(0), True, []
+    for c in cand['components']:
+        q = c['reference_date'][:10]
+        if q in qs:
+            if qs[q]['relido'] is None:
+                ok = False; causes.append(qs[q]['causa']); continue
+            total += Decimal(qs[q]['relido'])
+        else:
+            total += Decimal(c['value_decimal'])
+    barr = Decimal(cand['value_decimal'])
+    se = ESUM.get(k)
+    crow.append({'k': k, 'na_base': NA_BASE.get(k), 'n_substituidos': len(qs), 'todos_relidos': ok, 'causas': ';'.join(sorted(set(causes))),
+                 'soma_barrada': str(barr), 'soma_relida': str(total) if ok else None,
+                 'dif_rel_relida_vs_barrada': float(abs(total - barr) / abs(barr)) if ok and barr != 0 else None,
+                 'soma_E': se, 'relida_menos_E': str(total - Decimal(se)) if ok and se else None})
+C = pl.DataFrame(crow, infer_schema_length=None)
+C.write_csv(OUT / 'f2_3_celulas.csv')
+
+
+def dist(xs):
+    xs = sorted(x for x in xs if x is not None)
+    if not xs:
+        return {'n': 0}
+    return {'n': len(xs), 'mediana': statistics.median(xs), 'p90': xs[int(0.9 * (len(xs) - 1))], 'max': xs[-1],
+            'acima_5pct': sum(x > 0.05 for x in xs), 'iguais': sum(x == 0 for x in xs)}
+
+
+tv = T.filter(pl.col('relido').is_not_null())
+nr = T.filter(pl.col('causa').is_not_null())
+det = {}
+for (c,), g in nr.group_by('causa'):
+    det[c] = {'n': g.height, 'variaveis': dict(Counter(g['variable']).most_common()), 'nos': dict(Counter(g['no']).most_common(6)),
+              'exemplos': g.head(3).select('k', 'quarter', 'variable', 'raiz_method', 'no', 'linha', 'comp_value', 'valor_E').to_dicts()}
+cmpE = Counter()
+for val, e, cv, cd, dd in tv.select('relido', 'valor_E', 'comp_value', 'comp_documents', 'documentos').iter_rows():
+    if e is None:
+        cmpE['sem_E'] += 1
+    else:
+        cmpE['igual_E' if Decimal(val) == Decimal(e) else 'diferente_de_E'] += 1
+falsa = tv.filter(pl.col('valor_E').is_not_null()).filter(
+    pl.struct('relido', 'comp_value', 'valor_E', 'comp_documents', 'documentos').map_elements(
+        lambda s: Decimal(s['relido']) == Decimal(s['comp_value']) and set(s['comp_documents'].split(';')) != set(s['documentos'].split(';')) and Decimal(s['valor_E']) != Decimal(s['relido']),
+        return_dtype=pl.Boolean))
+fol = Counter()
+for f in tv['folhas_conferidas']:
+    fol.update(json.loads(f))
+problem = tv.filter(pl.col('folhas_problema') != '')
+allok = C.filter(pl.col('todos_relidos'))
+res = {'guard': G['version'], 'trimestres': T.height, 'linhas_da_trilha': TR.height,
+       'formas_da_raiz': dict(Counter(f"{m} | {c}" for m, c in T.select('raiz_method', 'raiz_chaves').iter_rows()).most_common()),
+       'relidos_com_valor': tv.height, 'relido_igual_ao_aceito': int(sum(Decimal(a) == Decimal(b) for a, b in tv.select('relido', 'comp_value').iter_rows())),
+       'NotReread': {c: v['n'] for c, v in det.items()}, 'NotReread_detalhe': det,
+       'relido_vs_E': dict(cmpE),
+       'relido_diferente_de_E_lista': tv.filter(pl.col('valor_E').is_not_null() & (pl.col('relido_menos_E').cast(pl.Decimal(38, 10)) != 0))
+                                      .select('k', 'quarter', 'relido', 'valor_E', 'comp_value', 'formas_E', 'linhas_mudadas', 'folhas_conferidas').to_dicts(),
+       'relido_sem_E_lista': tv.filter(pl.col('valor_E').is_null()).select('k', 'quarter', 'relido', 'comp_value', 'documentos', 'linhas_mudadas').to_dicts(),
+       'NotReread_com_E': nr.filter(pl.col('valor_E').is_not_null()).height,
+       'releitura_falsa_com_E': falsa.height, 'releitura_falsa_com_E_lista': falsa.select('k', 'quarter').to_dicts(),
+       'folhas_dos_relidos': dict(fol), 'relidos_com_folha_problema': problem.height,
+       'relidos_com_folha_problema_lista': problem.select('k', 'quarter', 'relido', 'comp_value', 'valor_E', 'folhas_problema', 'folhas_conferidas').to_dicts(),
+       'celulas': {'total': C.height, 'na_base_total': C.filter(pl.col('na_base') == 'true').height,
+                   'todos_relidos': allok.height, 'todos_relidos_na_base': allok.filter(pl.col('na_base') == 'true').height,
+                   'com_soma_E': allok.filter(pl.col('soma_E').is_not_null()).height,
+                   'soma_relida_igual_E': int((allok['relida_menos_E'].cast(pl.Float64) == 0).sum()),
+                   'soma_relida_diferente_E': int((allok['relida_menos_E'].cast(pl.Float64) != 0).sum()),
+                   'causas_das_nao_relidas': dict(Counter(C.filter(~pl.col('todos_relidos'))['causas']).most_common()),
+                   'dif_rel_relida_vs_barrada': dist(allok['dif_rel_relida_vs_barrada'].to_list())}}
+(OUT / 'resumo_f2_3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: v for k, v in res.items() if k not in ('NotReread_detalhe', 'formas_da_raiz') and not k.endswith('_lista')}, ensure_ascii=False, indent=1, default=str))
+print(json.dumps({c: {x: y for x, y in v.items() if x != 'exemplos'} for c, v in det.items()}, ensure_ascii=False, indent=1))

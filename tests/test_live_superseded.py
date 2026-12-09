@@ -162,7 +162,7 @@ def test_the_preparation_writes_the_rows_to_read_again_when_the_rule_asks(tmp_pa
     (tmp_path / update.DOCUMENTS).parent.mkdir(parents=True)
     current = [_with_id(r) for r in [_acc(D1, -175.3), _acc(D2, 217.4), _acc(I1, 10.0), _acc(I2, 10.0)]]
     # the income of the owners is only in the basic table, and there the ITR changes: with the current table alone it would look refiled with the same numbers
-    basic = current[:2] + [_with_id(r) for r in [_acc(I1, 8.0, code="3.11.01"), _acc(I2, 9.0, code="3.11.01")]]
+    basic = current[:2] + [_with_id(r) for r in [_acc(I1, 8.0, code="3.11.01") | {"account_name": "Atribuído a Sócios da Controladora"}, _acc(I2, 9.0, code="3.11.01") | {"account_name": "Atribuído a Sócios da Controladora"}]]
     _accounts(current).write_parquet(run.base / "current_candidate_accounts_v17.parquet")
     DOCS.write_parquet(tmp_path / update.DOCUMENTS)
     for name in update.CONTRACTS:
@@ -177,11 +177,17 @@ def test_the_preparation_writes_the_rows_to_read_again_when_the_rule_asks(tmp_pa
         for stage in update.STAGES:
             _accounts(basic if stage == "basic" else current).write_parquet(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
     receipt = update._revenue_breaks(run, {}, [], inputs)
-    assert receipt["versoes_substituidas"]["releitura"] == {"documentos": 3, "linhas_que_mudam": 3, "sem_data": 0}  # the third version of the DFP has no rows read
+    # the third version of the DFP has no rows read; each row of the accounts that change has the list of its account and window
+    assert receipt["versoes_substituidas"]["releitura"] == {"documentos": 3, "linhas_que_mudam": 3, "sem_data": 0, "linhas_com_lista_de_prova": 6, "listas_de_prova": 3}
     assert receipt["versoes_substituidas"]["na_trava"] == 3
     guard = json.loads((inputs / update.CONTRACTS[0]).read_text("utf8"))["accepted_quarters"]["superseded_version_guard"]
     assert list(guard["reread_in_force"]["versions"]) == [D1, D2, I1] and len(guard["reread_in_force"]["rows"]) == 3
     assert guard["superseded"][I1] == "2023-12-01"
+    proofs = guard["reread_in_force"]["proofs"]
+    # the DFP's list has the two versions with rows; the ITR's income of the owners, which is only in the basic table, has its two versions
+    assert sorted([r[:2] for r in rows] for rows in proofs["lists"]) == [[["2023-11-10", "10"], ["2023-12-01", "10"]], [["2023-11-10", "8"], ["2023-12-01", "9"]],
+                                                                         [["2024-03-26", "-175.3"], ["2024-04-03", "217.4"]]]
+    assert len(proofs["of"]) == 6  # the nine months of the account that changes in the DFP have their list too: they can be the side that did not change
 
 
 def test_the_rows_of_every_table_are_joined_and_a_value_that_differs_between_tables_is_refused(tmp_path):
@@ -195,3 +201,43 @@ def test_the_rows_of_every_table_are_joined_and_a_value_that_differs_between_tab
     _accounts([b[0] | {"analytic_value": 5.0}]).write_parquet(tmp_path / "c.parquet")
     with pytest.raises(ValueError, match="valores diferentes"):
         sup.flow_rows([tmp_path / "a.parquet", tmp_path / "c.parquet"], DOCS, rule)
+
+
+
+def test_the_proof_lists_follow_the_account_by_section_and_name_and_not_by_code(tmp_path):
+    # 015539 (conference of 09/12/2026, part H): the annual of 2018 was refiled, the nine months of the ITR were not; the ITR of the third
+    # quarter of 2019 brings the nine months of 2018 again, with the acquisition of intangibles in another code
+    rule = RULE | {"reread_in_force": True}
+    docs = pl.DataFrame([_doc("DFP", "2018-12-31", 1, 80000, "2019-03-01"), _doc("DFP", "2018-12-31", 2, 82332, "2019-04-23"),
+                         _doc("ITR", "2018-09-30", 1, 78227, "2018-11-10"), _doc("ITR", "2019-09-30", 1, 88000, "2019-10-21"),
+                         _doc("ITR", "2019-09-30", 2, 88731, "2019-10-21"), _doc("ITR", "2021-09-30", 1, 99000, "2021-11-10")])
+    a1, a2, nine = _key("DFP", "2018-12-31", 1, 80000), _key("DFP", "2018-12-31", 2, 82332), _key("ITR", "2018-09-30", 1, 78227)
+    n1, n2, far = _key("ITR", "2019-09-30", 1, 88000), _key("ITR", "2019-09-30", 2, 88731), _key("ITR", "2021-09-30", 1, 99000)
+    dfc = lambda key, value, code, name, order="ÚLTIMO", start="2018-01-01", end=None: _with_id(
+        _acc(key, value, statement="DFC_MI", code=code, order=order, start=start) | {"account_name": name} | ({"end_date": end} if end else {}))
+    rows = [dfc(a1, -1_437.0, "6.02.04", "Aquisição de Intangível"), dfc(a2, -1.0, "6.02.04", "Aquisição de Intangível"),
+            dfc(a1, -500.0, "6.02.01", "Aquisição de Imobilizado"), dfc(a2, -500.0, "6.02.01", "Aquisição de Imobilizado"),  # does not change: no list
+            dfc(nine, -2_150.0, "6.02.04", "Aquisição de intangível"),
+            # the comparative column of the next year's ITR: the same name in another code, and the old code with another account
+            dfc(n1, -9.0, "6.02.06", "AQUISIÇÃO  DE INTANGIVEL", order="PENÚLTIMO", end="2018-09-30"),
+            dfc(n2, -0.874, "6.02.06", "AQUISIÇÃO  DE INTANGIVEL", order="PENÚLTIMO", end="2018-09-30"),  # filed on the same day: the higher version counts
+            dfc(n2, -700.0, "6.02.04", "Aquisição de imobilizado", order="PENÚLTIMO", end="2018-09-30"),
+            dfc(n2, -3.0, "6.02.06", "Aquisição de intangível", start="2019-01-01"),
+            dfc(n2, -4.0, "6.03.01", "Aquisição de intangível", order="PENÚLTIMO", end="2018-09-30"),  # another section
+            dfc(far, -5.0, "6.02.04", "Aquisição de intangível", start="2021-01-01")]
+    _accounts(rows).write_parquet(tmp_path / "a.parquet")
+    flows = sup.flow_rows([tmp_path / "a.parquet"], docs, rule)
+    reread = sup.in_force(docs, flows, sup.superseded(docs, flows, rule), rule)
+    proofs = sup.proofs([tmp_path / "a.parquet"], docs, flows, reread, rule)
+    of = lambda row: proofs["lists"][proofs["of"][row["canonical_id"]]]
+    assert of(rows[4]) == [["2018-11-10", "-2150", rows[4]["canonical_id"]], ["2019-10-21", "-0.874", rows[6]["canonical_id"]]]
+    assert of(rows[0]) == of(rows[1]) == [["2019-03-01", "-1437", rows[0]["canonical_id"]], ["2019-04-23", "-1", rows[1]["canonical_id"]]]
+    assert of(rows[8]) == [["2019-10-21", "-3", rows[8]["canonical_id"]]]  # a partner document: less than a year from the annual of the guard
+    # an account that does not change, a comparative column and a document far from the guard have no list of their own
+    assert set(proofs["of"]) == {rows[i]["canonical_id"] for i in (0, 1, 4, 8)}
+    # the name twice in the section of the document that counts, with two codes: nothing proves which one is the account
+    _accounts(rows + [dfc(n2, -8.0, "6.02.09", "Aquisição de Intangível", order="PENÚLTIMO", end="2018-09-30")]).write_parquet(tmp_path / "b.parquet")
+    flows = sup.flow_rows([tmp_path / "b.parquet"], docs, rule)
+    proofs = sup.proofs([tmp_path / "b.parquet"], docs, flows, sup.in_force(docs, flows, sup.superseded(docs, flows, rule), rule), rule)
+    assert proofs["lists"][proofs["of"][rows[4]["canonical_id"]]][-1] == ["2019-10-21", None, None]
+

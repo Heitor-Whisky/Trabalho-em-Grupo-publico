@@ -469,6 +469,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         replaced = superseded.superseded(documents, flows, superseded_rule)
         replaced.write_csv(inputs / "versoes_substituidas.csv")
         in_force = superseded.in_force(documents, flows, replaced, superseded_rule) if reread else None
+        if reread:
+            # what proves the side of a difference that the version in force did not change (decision of 09/12/2026)
+            in_force["proofs"] = superseded.proofs(tables, documents, flows, in_force, superseded_rule)
         superseded_guard = superseded.guard(replaced, superseded_rule, in_force)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
     exceptions = breaks.overrides(run.root)
@@ -478,7 +481,8 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         "documentos_com_versao_posterior": replaced.height, "na_trava": len(superseded_guard["superseded"]),
         "so_com_versoes_posteriores_iguais": replaced.filter(pl.col("later_versions_equal") == pl.col("later_versions")).height,
         "versao_posterior_sem_data_de_entrega": replaced.filter(pl.col("later_versions_without_date") > 0).height,
-        **({"releitura": {"documentos": len(in_force["versions"]), "linhas_que_mudam": len(in_force["rows"]), "sem_data": len(in_force["undated"])}} if reread else {})}
+        **({"releitura": {"documentos": len(in_force["versions"]), "linhas_que_mudam": len(in_force["rows"]), "sem_data": len(in_force["undated"]),
+                          "linhas_com_lista_de_prova": len(in_force["proofs"]["of"]), "listas_de_prova": len(in_force["proofs"]["lists"])}} if reread else {})}
     receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height,
                "excecoes": len(exceptions), "versoes_substituidas": replaced_receipt, "contratos": {}}
     for name in CONTRACTS:
