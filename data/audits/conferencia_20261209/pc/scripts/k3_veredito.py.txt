@@ -1,0 +1,142 @@
+"""Parte K3: por par (ITR 1T, versão do ITR 2T) e conta, qual número está errado, pelo documento: primeiro_errado, seguinte_errado, inconclusivo.
+
+Provas aceitas (nenhuma é a perna P2, que só cria a contradição, nem a P3, que reusa o 2T isolado; a P3 fica como indício):
+  1T errado:      V  = versão posterior do ITR 1T com a linha refeita para o implicado;
+                  C1 = comparativo do ano seguinte refeito para o implicado (não gêmeo);
+                  D1 = (contas 3.11 e 3.11.01) o próprio ITR 1T contradiz a linha noutro quadro: DRA 4.01, DMPL 5.05.01 (lucro do período),
+                       DRE individual 3.11 (para o lucro dos controladores) e 3.11 - 3.11.02.
+  seguinte errado: V2 = versão posterior do ITR 2T cujo implicado fecha com o 1T;
+                  C2 = comparativo do ITR 2T do ano seguinte refeito de modo que 6M - 2T fecha com o 1T;
+                  D2 = (3.11 e 3.11.01) o próprio ITR 2T contradiz o 6M ou o 2T isolado noutro quadro.
+Provas dos dois lados, ou nenhuma: inconclusivo. Das pernas D só vale o "contradiz" (sinal trocado ou fator 1.000 contra outro quadro do mesmo documento);
+o "confirma" não é prova (o documento inteiro pode estar na mesma escala errada).
+Leitura manual (coluna veredito_leitura, com o motivo): três linhas da 004448 e uma da 025453, em que a regra das provas fica em inconclusivo e o documento
+lido diz mais. As opções são julgadas pelo veredito final (regra + leitura).
+Os quadros D vêm dos dados abertos (k2_zip_linhas.csv, só a versão sobrevivente): valem quando a versão do zip é a do documento do par.
+Depois, as três opções de regra, cada uma julgada pelo veredito."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, 'C:/motor_execucoes/publico_klmn')
+from marketdata.live import accumulated as acc
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_k')
+RULE = acc.settings(Path('C:/motor_execucoes/publico_klmn'))
+near = lambda a, b: a is not None and b is not None and b != 0 and abs(a - b) <= RULE['confirm_tolerance'] * abs(b)
+R = pl.read_csv(OUT / 'k1_pares.csv', infer_schema_length=None, schema_overrides={'account_code': pl.String, 'V': pl.String, 'V2': pl.String, 'C1': pl.String, 'C2': pl.String,
+                                                                                 'P3_sobre_6M': pl.String, 'P3_sobre_1T': pl.String})
+Z = pl.read_csv(OUT / 'k2_zip_linhas.csv', infer_schema_length=0).with_columns(pl.col('VL_CONTA').cast(pl.Float64) * pl.when(pl.col('ESCALA_MOEDA') == 'MIL').then(1000.0).otherwise(1.0),
+                                                                              pl.col('CD_CVM').str.zfill(6), pl.col('VERSAO').cast(pl.Int64))
+Z = Z.filter(pl.col('ORDEM_EXERC') == 'ÚLTIMO')
+zidx = {}
+for r in Z.iter_rows(named=True):
+    kind = r['arquivo'].replace('itr_cia_aberta_', '')[:8].rstrip('_')  # DRE_con, DRE_ind, DRA_con, DRA_ind, DMPL_con, DMPL_ind
+    zidx.setdefault((r['CD_CVM'], r['DT_REFER'], r['VERSAO'], r['DT_INI_EXERC'], r['DT_FIM_EXERC'], kind, r['CD_CONTA'], r['COLUNA_DF'] or ''), r['VL_CONTA'])
+zver = {(r[0], r[1]): r[2] for r in Z.select('CD_CVM', 'DT_REFER', 'VERSAO').unique().iter_rows()}
+
+
+def refs(doc, cons, account, start, endd):
+    """Os números do mesmo documento, noutros quadros, que têm de ser iguais à linha (None se a versão do zip não é a do documento)."""
+    cd, _, ref, ver, _ = doc.replace('BR_CVM_', '').split('|')
+    if zver.get((cd, ref)) != int(ver):
+        return None
+    g = lambda kind, code, col='': zidx.get((cd, ref, int(ver), start, endd, kind, code, col))
+    out = {}
+    if account == '3.11.01' and cons:
+        out = {'DMPL_con 5.05.01 Patrimônio Líquido': g('DMPL_con', '5.05.01', 'Patrimônio Líquido'), 'DRE_ind 3.11': g('DRE_ind', '3.11'), 'DRA_ind 4.01': g('DRA_ind', '4.01')}
+        t, m = g('DRE_con', '3.11'), g('DRE_con', '3.11.02')
+        if t is not None and m is not None and m != 0:
+            out['DRE_con 3.11 - 3.11.02'] = t - m
+    elif account == '3.11' and cons:
+        out = {'DRA_con 4.01': g('DRA_con', '4.01'), 'DMPL_con 5.05.01 Patrimônio Líquido Consolidado': g('DMPL_con', '5.05.01', 'Patrimônio Líquido Consolidado')}
+    elif account == '3.11' and not cons:
+        out = {'DRA_ind 4.01': g('DRA_ind', '4.01'), 'DMPL_ind 5.05.01 Patrimônio Líquido': g('DMPL_ind', '5.05.01', 'Patrimônio Líquido')}
+    return {k: v for k, v in out.items() if v is not None and v != 0}
+
+
+def judge(x, rf):
+    if rf is None:
+        return 'versao_fora_do_zip', {}
+    if not rf:
+        return 'sem_quadro', {}
+    conf = [k for k, v in rf.items() if abs(v - x) <= 4000 or near(x, v)]
+    contra = [k for k, v in rf.items() if acc.case(x, v, RULE)]
+    return ('contradiz' if contra and not conf else 'confirma' if conf and not contra else 'misto' if conf and contra else 'outro'), rf
+
+
+MANUAL = {('BR_CVM_004448', '2026-03-31', True, '3.09'): ('primeiro_errado', 'mesmo número da 3.11 (+1.403.811 mil) na mesma coluna; a 3.11 é contradita pela DRA e pela DMPL do próprio ITR; o ITR 3T confirma o 6M'),
+          ('BR_CVM_004448', '2026-03-31', True, '3.07'): ('primeiro_errado', 'LAIR da mesma coluna (+1.403.589 mil; imposto de 222 mil) com o lucro provado errado pela DRA e pela DMPL; o ITR 3T confirma o 6M'),
+          ('BR_CVM_025453', '2026-03-31', True, '3.11.01'): ('seguinte_errado', 'o 1T (153.527 mil) é igual à DMPL e à DRE individual do próprio ITR; no ITR 2T o 6M vem 151 mil contra 311.544 mil na DMPL e não há 2T isolado')}
+nextday = lambda d: pl.Series([d]).str.to_date().dt.offset_by('1d').cast(pl.String)[0]
+rows = []
+for r in R.iter_rows(named=True):
+    later = lambda items, key, than: [x for x in items if x.get(key) and than and x[key] > than]
+    v1, imp, mirror = r['valor_1T'], r['implicado_P2'], r['caso'] == 'sinal_trocado'
+    # V e V2: só versões entregues depois
+    V = later(json.loads(r['V_json']), 'entrega', r['entrega_1T'])
+    v_ok = [x for x in V if near(x['valor'], imp)]
+    V2 = later(json.loads(r['V2_json']), 'entrega2', r['entrega_2T'])
+    v2_ok = [x for x in V2 if near(x['implicado'], v1) or abs(x['implicado'] - v1) <= RULE['floor']]
+    C1 = json.loads(r['C1_json']); c1_ok = [x for x in C1 if near(x['valor'], imp)]
+    C2 = json.loads(r['C2_json']); c2_ok = [x for x in C2 if not (abs(x['acum6c'] - r['acum_6M']) <= 4000 and abs(x['iso2c'] - r['isolado_2T']) <= 4000) and near(x['acum6c'] - x['iso2c'], v1)]
+    S, E1, S2 = r['inicio_exercicio'], r['fim_1T'], nextday(r['fim_1T'])
+    E2 = r['doc_2T'].split('|')[2]
+    d1, rf1 = judge(v1, refs(r['doc_1T'], r['consolidated'], r['account_code'], S, E1))
+    d2y, rf2y = judge(r['acum_6M'], refs(r['doc_2T'], r['consolidated'], r['account_code'], S, E2))
+    d2i, rf2i = judge(r['isolado_2T'], refs(r['doc_2T'], r['consolidated'], r['account_code'], S2, E2))
+    pe = [n for n, ok in (('V', v_ok), ('C1', c1_ok), ('D1', d1 == 'contradiz')) if ok]
+    se = [n for n, ok in (('V2', v2_ok), ('C2', c2_ok), ('D2_6M', d2y == 'contradiz'), ('D2_2T', d2i == 'contradiz')) if ok]
+    verdict_rule = 'primeiro_errado' if pe and not se else 'seguinte_errado' if se and not pe else 'inconclusivo'
+    manual = MANUAL.get((r['company_id'], r['fim_1T'], r['consolidated'], r['account_code']))
+    verdict = manual[0] if manual and verdict_rule == 'inconclusivo' else verdict_rule
+    # datas das provas (a primeira de cada lado)
+    when_pe = min([x['entrega'] for x in v_ok + c1_ok if x.get('entrega')] + ([r['entrega_1T']] if d1 == 'contradiz' and r['entrega_1T'] else []), default=None)
+    when_se = min([x['entrega2'] for x in v2_ok] + [x['entrega'] for x in c2_ok if x.get('entrega')] + ([r['entrega_2T']] if 'D2_6M' in se or 'D2_2T' in se else []), default=None)
+    # opções de regra
+    p3 = (r['P3_sobre_6M'] or '').split(';')
+    a = 'preenche_implicado'
+    p3_says = 'preenche_implicado' if p3 == ['confirma_6M'] else 'mantem_1T' if p3 == ['confirma_1T_mais_2T'] else None
+    row_says = 'preenche_implicado' if (v_ok or c1_ok) and not (v2_ok or c2_ok) else 'mantem_1T' if (v2_ok or c2_ok) and not (v_ok or c1_ok) else None
+    b = p3_says if p3_says and (row_says in (None, p3_says)) else row_says if row_says and not p3_says else 'barrado'
+    b2 = row_says or 'barrado'
+    score = lambda act: ('barrado_sem_valor' if act == 'barrado' else 'sem_prova' if verdict == 'inconclusivo' else
+                         'acerta' if (act == 'preenche_implicado') == (verdict == 'primeiro_errado') else 'erra')
+    rows.append({**{k: r[k] for k in ('company_id', 'consolidated', 'account_code', 'inicio_exercicio', 'fim_1T', 'doc_1T', 'versao_1T', 'entrega_1T', 'valor_1T', 'doc_2T', 'versao_2T',
+                                      'entrega_2T', 'acum_6M', 'isolado_2T', 'implicado_P2', 'caso', 'na_pit', 'na_reapresentada', 'P3_sobre_6M', 'P3_sobre_1T', 'C1', 'C2', 'V', 'V2')},
+                 'D1_quadros_do_ITR_1T': d1, 'D1_valores': json.dumps(rf1, ensure_ascii=False), 'D2_quadros_do_ITR_2T_6M': d2y, 'D2_6M_valores': json.dumps(rf2y, ensure_ascii=False),
+                 'D2_quadros_do_ITR_2T_isolado': d2i, 'D2_isolado_valores': json.dumps(rf2i, ensure_ascii=False),
+                 'provas_1T_errado': ';'.join(pe), 'provas_seguinte_errado': ';'.join(se), 'veredito_pelas_provas': verdict_rule,
+                 'veredito_leitura': manual[0] if manual and verdict_rule == 'inconclusivo' else '', 'motivo_leitura': manual[1] if manual and verdict_rule == 'inconclusivo' else '', 'veredito': verdict, 'data_prova_1T_errado': when_pe, 'data_prova_seguinte_errado': when_se,
+                 'indicio_P3': 'aponta_1T' if p3 == ['confirma_6M'] and (r['P3_sobre_1T'] or '') == 'confirma_implicado' else 'aponta_6M' if p3 == ['confirma_1T_mais_2T'] else 'nada',
+                 'opcao_a': a, 'opcao_a_resultado': score(a), 'opcao_b': b, 'opcao_b_resultado': score(b), 'opcao_b_so_linha_refeita': b2, 'opcao_b_so_linha_refeita_resultado': score(b2),
+                 'opcao_b_decidido_por': 'ITR_3T' if p3_says and b == p3_says and not row_says else 'ITR_3T+linha_refeita' if p3_says and b == p3_says else 'linha_refeita' if b != 'barrado' else '',
+                 'opcao_c': 'barrado', 'opcao_c_resultado': 'barrado_sem_valor'})
+V = pl.DataFrame(rows, infer_schema_length=None)
+V.write_csv(OUT / 'k3_vereditos_pares.csv')
+W = ['company_id', 'consolidated', 'account_code', 'fim_1T']
+# por janela (companhia, escopo, conta, 1T): junta os pares
+J = (V.group_by(W + ['caso'], maintain_order=True)
+     .agg(pl.len().alias('pares'), pl.col('veredito').unique().sort().str.join('|').alias('vereditos'), pl.col('na_pit').any(), pl.col('na_reapresentada').any(),
+          pl.col('valor_1T').first(), pl.col('implicado_P2').first(), pl.col('doc_1T').unique().sort().str.join(' ; ').alias('docs_1T'),
+          *[pl.col(f'opcao_{o}_resultado').unique().sort().str.join('|').alias(f'opcao_{o}') for o in ('a', 'b', 'b_so_linha_refeita', 'c')]))
+J.write_csv(OUT / 'k3_vereditos_janelas.csv')
+# por documento (par de documentos)
+D = (V.group_by('company_id', 'fim_1T', 'doc_1T', 'doc_2T', 'entrega_1T', 'entrega_2T', 'consolidated', 'caso', maintain_order=True)
+     .agg(pl.len().alias('linhas'), pl.col('account_code').sort().str.join(',').alias('contas'), pl.col('veredito').unique().sort().str.join('|').alias('veredito'),
+          pl.col('provas_1T_errado').unique().sort().str.join('|'), pl.col('provas_seguinte_errado').unique().sort().str.join('|'), pl.col('indicio_P3').unique().sort().str.join('|'),
+          pl.col('na_pit').any(), pl.col('na_reapresentada').any()))
+D.write_csv(OUT / 'k3_vereditos_documentos.csv')
+cnt = lambda f, c: dict(f.group_by(c).len().sort(c).iter_rows())
+def opt(f):
+    return {o: cnt(f, f'opcao_{o}_resultado') for o in ('a', 'b', 'b_so_linha_refeita', 'c')}
+res = {'pares_veredito_so_pelas_provas': cnt(V, 'veredito_pelas_provas'), 'pares_com_leitura_manual': int((V['veredito_leitura'] != '').sum()), 'pares': {'todos': cnt(V, 'veredito'), 'pit': cnt(V.filter('na_pit'), 'veredito'), 'por_caso': {c: cnt(V.filter(pl.col('caso') == c), 'veredito') for c in ('sinal_trocado', 'outra_escala')}},
+       'janelas': {'todas': cnt(J, 'vereditos'), 'pit': cnt(J.filter('na_pit'), 'vereditos')},
+       'pares_de_documentos_por_escopo': cnt(D, 'veredito'),
+       'documentos_1T': {v: V.filter(pl.col('veredito') == v)['doc_1T'].n_unique() for v in ('primeiro_errado', 'seguinte_errado', 'inconclusivo')},
+       'opcoes_pares_todos': opt(V), 'opcoes_pares_pit': opt(V.filter('na_pit')),
+       'opcao_b_decidido_por': cnt(V, 'opcao_b_decidido_por'),
+       'opcao_b_so_ITR_3T_contra_veredito': cnt(V.filter(pl.col('opcao_b_decidido_por') == 'ITR_3T'), 'opcao_b_resultado'),
+       'indicio_P3_nos_inconclusivos': cnt(V.filter(pl.col('veredito') == 'inconclusivo'), 'indicio_P3')}
+(OUT / 'resumo_k3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))
+pl.Config.set_tbl_rows(300); pl.Config.set_tbl_cols(40); pl.Config.set_tbl_width_chars(300); pl.Config.set_fmt_str_lengths(34); pl.Config.set_tbl_formatting('ASCII_MARKDOWN'); pl.Config.set_tbl_hide_dataframe_shape(True); pl.Config.set_tbl_hide_column_data_types(True)
+print(D.select(pl.col('doc_1T').str.slice(7), pl.col('doc_2T').str.slice(29), pl.col('consolidated').alias('con'), 'caso', 'linhas', pl.col('contas').str.slice(0, 22), 'veredito', 'provas_1T_errado', 'provas_seguinte_errado', 'indicio_P3', 'na_pit'))

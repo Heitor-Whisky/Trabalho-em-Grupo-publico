@@ -1,0 +1,16 @@
+import json,re,sys
+d=json.load(open(r'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/contas_20261130/current_dictionary_20261130.json',encoding='utf8'))
+pat=re.compile(r'contrat|concess|financeiro|infraestr|constru',re.I)
+for k,v in d['components'].items():
+    if 'capex' in k:
+        names=v.get('names',[])
+        print('##',k,{x:(y if x!='names' else len(y)) for x,y in v.items()})
+        hits=[n for n in names if pat.search(n)]
+        print('   nomes com contrat/concess/financeiro/infraestr/constru:',len(hits))
+        for n in hits: print('     ',n)
+for k in ['capex_intangible_absence','capex_extended','features','policy']:
+    print('##',k,json.dumps(d[k],ensure_ascii=False)[:2500])
+sm=d['semantic_mappings']
+print(type(sm), (list(sm.keys())[:20] if isinstance(sm,dict) else len(sm)))
+s=json.dumps(sm,ensure_ascii=False)
+print(len(s)); 

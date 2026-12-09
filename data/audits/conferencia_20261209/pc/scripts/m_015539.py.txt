@@ -1,0 +1,8 @@
+import polars as pl,sys
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/'
+cd=sys.argv[1]; refs=sys.argv[2].split(','); esc=sys.argv[3] if len(sys.argv)>3 else 'con'
+lf=pl.scan_parquet(O+'dfc_602_linhas.parquet').filter(pl.col('cd_cvm')==cd,pl.col('escopo')==esc)
+d=lf.filter(pl.col('dt_refer').is_in(refs),pl.col('vl')!=0).select('doc_type','dt_refer','versao','metodo','ordem','dt_ini','dt_fim','cd_conta','ds_conta','vl').sort('dt_refer','doc_type','ordem','dt_ini','cd_conta').collect()
+for r in d.iter_rows():
+    print(r[0],r[1],'v%d'%r[2],r[3],r[4][:3],r[5],r[6],r[7].ljust(11),r[8][:60].ljust(60),f'{r[9]:>14,.0f}')
+print(pl.scan_parquet(O+'documentos_zip.parquet').filter(pl.col('cd_cvm')==cd,pl.col('dt_refer').is_in(refs)).collect().to_dicts())

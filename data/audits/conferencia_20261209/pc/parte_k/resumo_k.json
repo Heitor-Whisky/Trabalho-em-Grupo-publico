@@ -1,0 +1,433 @@
+{
+ "medida": {
+  "regra": {
+   "version": "acumulado_contraditado_20261209",
+   "mirror_tolerance": 0.05,
+   "factor": 1000,
+   "factor_tolerance": 0.05,
+   "floor": 1000000.0,
+   "confirm_tolerance": 0.05
+  },
+  "janelas_com_dois_valores_no_mesmo_documento": 0,
+  "linhas_DRE_ITR_lidas_sem_repeticao": 786202,
+  "controle_PR20_linhas": 11,
+  "controle_PR20_documentos": [
+   "BR_CVM_003077|ITR|2022-09-30|1|122016",
+   "BR_CVM_004448|ITR|2025-06-30|1|151454",
+   "BR_CVM_008893|ITR|2023-06-30|1|130433",
+   "BR_CVM_010472|ITR|2015-06-30|1|49985",
+   "BR_CVM_019739|ITR|2024-06-30|1|140953",
+   "BR_CVM_020036|ITR|2022-03-31|1|114676",
+   "BR_CVM_020036|ITR|2022-03-31|2|115809",
+   "BR_CVM_024848|ITR|2023-06-30|1|130052",
+   "BR_CVM_025453|ITR|2026-06-30|1|159769"
+  ],
+  "pares_1T_x_versao_do_ITR_seguinte": 95990,
+  "linhas_de_1T": 79638,
+  "documentos_de_1T": 5762,
+  "companhias_com_exercicio_fora_de_janeiro": 10,
+  "pares_que_fecham_no_piso": 92129,
+  "pares_com_caso": 156,
+  "por_caso_pares": {
+   "outra_escala": 87,
+   "sinal_trocado": 69
+  },
+  "janelas_com_caso": 104,
+  "por_caso_janelas": {
+   "outra_escala": 81,
+   "sinal_trocado": 23
+  },
+  "documentos_1T_com_caso": 28,
+  "companhias": 22,
+  "pares_na_pit": 116,
+  "pares_na_reapresentada": 156,
+  "janelas_na_pit": 103,
+  "janelas_na_reapresentada": 104,
+  "por_conta_janelas": {
+   "3.01": 10,
+   "3.05": 16,
+   "3.07": 17,
+   "3.08": 14,
+   "3.09": 17,
+   "3.11": 17,
+   "3.11.01": 13
+  },
+  "pares_tambem_na_regra_do_PR20": 1,
+  "pico_MB": 1131,
+  "segundos": 3.2
+ },
+ "vereditos": {
+  "pares_veredito_so_pelas_provas": {
+   "inconclusivo": 12,
+   "primeiro_errado": 108,
+   "seguinte_errado": 36
+  },
+  "pares_com_leitura_manual": 3,
+  "pares": {
+   "todos": {
+    "inconclusivo": 9,
+    "primeiro_errado": 110,
+    "seguinte_errado": 37
+   },
+   "pit": {
+    "inconclusivo": 5,
+    "primeiro_errado": 77,
+    "seguinte_errado": 34
+   },
+   "por_caso": {
+    "sinal_trocado": {
+     "inconclusivo": 7,
+     "primeiro_errado": 48,
+     "seguinte_errado": 14
+    },
+    "outra_escala": {
+     "inconclusivo": 2,
+     "primeiro_errado": 62,
+     "seguinte_errado": 23
+    }
+   }
+  },
+  "janelas": {
+   "todas": {
+    "inconclusivo": 4,
+    "primeiro_errado": 66,
+    "primeiro_errado|seguinte_errado": 3,
+    "seguinte_errado": 31
+   },
+   "pit": {
+    "inconclusivo": 4,
+    "primeiro_errado": 65,
+    "primeiro_errado|seguinte_errado": 3,
+    "seguinte_errado": 31
+   }
+  },
+  "pares_de_documentos_por_escopo": {
+   "inconclusivo": 6,
+   "inconclusivo|primeiro_errado": 1,
+   "inconclusivo|seguinte_errado": 1,
+   "primeiro_errado": 44,
+   "seguinte_errado": 11
+  },
+  "documentos_1T": {
+   "primeiro_errado": 18,
+   "seguinte_errado": 8,
+   "inconclusivo": 4
+  },
+  "opcoes_pares_todos": {
+   "a": {
+    "acerta": 110,
+    "erra": 37,
+    "sem_prova": 9
+   },
+   "b": {
+    "acerta": 143,
+    "barrado_sem_valor": 13
+   },
+   "b_so_linha_refeita": {
+    "acerta": 138,
+    "barrado_sem_valor": 18
+   },
+   "c": {
+    "barrado_sem_valor": 156
+   }
+  },
+  "opcoes_pares_pit": {
+   "a": {
+    "acerta": 77,
+    "erra": 34,
+    "sem_prova": 5
+   },
+   "b": {
+    "acerta": 107,
+    "barrado_sem_valor": 9
+   },
+   "b_so_linha_refeita": {
+    "acerta": 102,
+    "barrado_sem_valor": 14
+   },
+   "c": {
+    "barrado_sem_valor": 116
+   }
+  },
+  "opcao_b_decidido_por": {
+   "": 13,
+   "ITR_3T": 6,
+   "ITR_3T+linha_refeita": 103,
+   "linha_refeita": 34
+  },
+  "opcao_b_so_ITR_3T_contra_veredito": {
+   "acerta": 6
+  },
+  "indicio_P3_nos_inconclusivos": {
+   "nada": 9
+  }
+ },
+ "ITR_3T_sozinho_contra_o_veredito (P3_sobre_6M|veredito)": {
+  "|seguinte_errado": 1,
+  "confirma_6M|primeiro_errado": 109,
+  "confirma_6M|seguinte_errado": 1,
+  "outro|inconclusivo": 9,
+  "outro|primeiro_errado": 1,
+  "outro|seguinte_errado": 35
+ },
+ "celulas": {
+  "pit": {
+   "todas": {
+    "celulas": 2894,
+    "com_valor": 1857,
+    "ttm": 744,
+    "ttm_com_valor_da_rota_que_le_a_linha": 119,
+    "trimestrais": 446,
+    "painel": 2894,
+    "base": 77
+   },
+   "antes_do_ITR_2T": {
+    "celulas": 537,
+    "com_valor": 401,
+    "ttm": 135,
+    "ttm_com_valor_da_rota_que_le_a_linha": 42,
+    "trimestrais": 192,
+    "painel": 537,
+    "base": 14
+   },
+   "depois_do_ITR_2T": {
+    "celulas": 2357,
+    "com_valor": 1456,
+    "ttm": 609,
+    "ttm_com_valor_da_rota_que_le_a_linha": 77,
+    "trimestrais": 254,
+    "painel": 2357,
+    "base": 63
+   },
+   "depois_por_veredito": {
+    "inconclusivo": {
+     "celulas": 110,
+     "com_valor": 81,
+     "ttm": 36,
+     "ttm_com_valor_da_rota_que_le_a_linha": 8,
+     "trimestrais": 8,
+     "painel": 110,
+     "base": 6
+    },
+    "misto": {
+     "celulas": 86,
+     "com_valor": 77,
+     "ttm": 30,
+     "ttm_com_valor_da_rota_que_le_a_linha": 0,
+     "trimestrais": 20,
+     "painel": 86,
+     "base": 0
+    },
+    "primeiro_errado": {
+     "celulas": 1467,
+     "com_valor": 813,
+     "ttm": 328,
+     "ttm_com_valor_da_rota_que_le_a_linha": 41,
+     "trimestrais": 130,
+     "painel": 1467,
+     "base": 3
+    },
+    "seguinte_errado": {
+     "celulas": 694,
+     "com_valor": 485,
+     "ttm": 215,
+     "ttm_com_valor_da_rota_que_le_a_linha": 28,
+     "trimestrais": 96,
+     "painel": 694,
+     "base": 54
+    }
+   },
+   "depois_por_decisao_da_opcao_b": {
+    "barrado": {
+     "celulas": 176,
+     "com_valor": 120,
+     "ttm": 64,
+     "ttm_com_valor_da_rota_que_le_a_linha": 15,
+     "trimestrais": 25,
+     "painel": 176,
+     "base": 11
+    },
+    "mantem_1T": {
+     "celulas": 616,
+     "com_valor": 443,
+     "ttm": 181,
+     "ttm_com_valor_da_rota_que_le_a_linha": 21,
+     "trimestrais": 79,
+     "painel": 616,
+     "base": 49
+    },
+    "misto": {
+     "celulas": 98,
+     "com_valor": 80,
+     "ttm": 36,
+     "ttm_com_valor_da_rota_que_le_a_linha": 0,
+     "trimestrais": 20,
+     "painel": 98,
+     "base": 0
+    },
+    "preenche_implicado": {
+     "celulas": 1467,
+     "com_valor": 813,
+     "ttm": 328,
+     "ttm_com_valor_da_rota_que_le_a_linha": 41,
+     "trimestrais": 130,
+     "painel": 1467,
+     "base": 3
+    }
+   },
+   "valor_vem_da_linha": {
+    "celulas": 672,
+    "por_momento_e_veredito": {
+     "antes_do_ITR_2T|inconclusivo": 30,
+     "antes_do_ITR_2T|primeiro_errado": 218,
+     "antes_do_ITR_2T|seguinte_errado": 73,
+     "depois_do_ITR_2T|inconclusivo": 39,
+     "depois_do_ITR_2T|misto": 1,
+     "depois_do_ITR_2T|primeiro_errado": 152,
+     "depois_do_ITR_2T|seguinte_errado": 159
+    },
+    "ttm_por_momento_e_veredito": {
+     "antes_do_ITR_2T|inconclusivo": 5,
+     "antes_do_ITR_2T|primeiro_errado": 25,
+     "antes_do_ITR_2T|seguinte_errado": 9,
+     "depois_do_ITR_2T|inconclusivo": 8,
+     "depois_do_ITR_2T|primeiro_errado": 40,
+     "depois_do_ITR_2T|seguinte_errado": 18
+    },
+    "na_base_por_momento_e_veredito": {
+     "antes_do_ITR_2T|inconclusivo": 1,
+     "antes_do_ITR_2T|seguinte_errado": 7,
+     "depois_do_ITR_2T|inconclusivo": 2,
+     "depois_do_ITR_2T|seguinte_errado": 16
+    }
+   }
+  },
+  "restated": {
+   "todas": {
+    "celulas": 1926,
+    "com_valor": 1150,
+    "ttm": 429,
+    "ttm_com_valor_da_rota_que_le_a_linha": 59,
+    "trimestrais": 204,
+    "painel": 1926,
+    "base": 0
+   },
+   "antes_do_ITR_2T": {
+    "celulas": 0,
+    "com_valor": 0,
+    "ttm": 0,
+    "ttm_com_valor_da_rota_que_le_a_linha": 0,
+    "trimestrais": 0,
+    "painel": 0,
+    "base": 0
+   },
+   "depois_do_ITR_2T": {
+    "celulas": 1926,
+    "com_valor": 1150,
+    "ttm": 429,
+    "ttm_com_valor_da_rota_que_le_a_linha": 59,
+    "trimestrais": 204,
+    "painel": 1926,
+    "base": 0
+   },
+   "depois_por_veredito": {
+    "inconclusivo": {
+     "celulas": 119,
+     "com_valor": 77,
+     "ttm": 40,
+     "ttm_com_valor_da_rota_que_le_a_linha": 12,
+     "trimestrais": 10,
+     "painel": 119,
+     "base": 0
+    },
+    "misto": {
+     "celulas": 106,
+     "com_valor": 84,
+     "ttm": 34,
+     "ttm_com_valor_da_rota_que_le_a_linha": 3,
+     "trimestrais": 23,
+     "painel": 106,
+     "base": 0
+    },
+    "primeiro_errado": {
+     "celulas": 1141,
+     "com_valor": 585,
+     "ttm": 182,
+     "ttm_com_valor_da_rota_que_le_a_linha": 10,
+     "trimestrais": 116,
+     "painel": 1141,
+     "base": 0
+    },
+    "seguinte_errado": {
+     "celulas": 560,
+     "com_valor": 404,
+     "ttm": 173,
+     "ttm_com_valor_da_rota_que_le_a_linha": 34,
+     "trimestrais": 55,
+     "painel": 560,
+     "base": 0
+    }
+   },
+   "depois_por_decisao_da_opcao_b": {
+    "barrado": {
+     "celulas": 171,
+     "com_valor": 110,
+     "ttm": 63,
+     "ttm_com_valor_da_rota_que_le_a_linha": 22,
+     "trimestrais": 20,
+     "painel": 171,
+     "base": 0
+    },
+    "mantem_1T": {
+     "celulas": 496,
+     "com_valor": 363,
+     "ttm": 144,
+     "ttm_com_valor_da_rota_que_le_a_linha": 24,
+     "trimestrais": 45,
+     "painel": 496,
+     "base": 0
+    },
+    "misto": {
+     "celulas": 118,
+     "com_valor": 92,
+     "ttm": 40,
+     "ttm_com_valor_da_rota_que_le_a_linha": 3,
+     "trimestrais": 23,
+     "painel": 118,
+     "base": 0
+    },
+    "preenche_implicado": {
+     "celulas": 1141,
+     "com_valor": 585,
+     "ttm": 182,
+     "ttm_com_valor_da_rota_que_le_a_linha": 10,
+     "trimestrais": 116,
+     "painel": 1141,
+     "base": 0
+    }
+   },
+   "valor_vem_da_linha": {
+    "celulas": 254,
+    "por_momento_e_veredito": {
+     "depois_do_ITR_2T|inconclusivo": 41,
+     "depois_do_ITR_2T|misto": 6,
+     "depois_do_ITR_2T|primeiro_errado": 8,
+     "depois_do_ITR_2T|seguinte_errado": 199
+    },
+    "ttm_por_momento_e_veredito": {
+     "depois_do_ITR_2T|inconclusivo": 12,
+     "depois_do_ITR_2T|misto": 3,
+     "depois_do_ITR_2T|primeiro_errado": 6,
+     "depois_do_ITR_2T|seguinte_errado": 30
+    },
+    "na_base_por_momento_e_veredito": {}
+   }
+  }
+ },
+ "pico_de_memoria_MB": {
+  "k1_medir": 1131,
+  "k4_celulas_pit": 980,
+  "k4_celulas_restated": 1053,
+  "nota": "duas rodadas descartadas passaram do orçamento: a primeira k1 (1.233 MB) e a primeira k4, que leu o analytical_long.parquet inteiro (4.704 MB no PIT por 40 s e 5.717 MB na reapresentada por 57 s); as versões finais leem a trilha por companhia e dão os mesmos csv"
+ }
+}

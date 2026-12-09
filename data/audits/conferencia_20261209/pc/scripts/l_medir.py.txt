@@ -1,0 +1,280 @@
+"""Parte L, medição: os trimestres relidos com os DOIS lados da diferença reapresentados (136 da H1).
+
+Mesma definição de prova da H (h_regra.py): linha da mesma companhia, demonstração, consolidado, janela (início e fim) e conta
+(seção do código, dois primeiros níveis, + nome normalizado, único no documento), disponível, entregue estritamente DEPOIS de uma
+âncora e até o corte, inclusive; vale a mais recente (na mesma data, o documento de maior versão).
+Com os dois lados mudados, a extensão literal do código da H é âncora = a mais tardia das duas versões vigentes (âncora A, principal).
+Âncora B (mostrada à parte) = a versão vigente do OUTRO lado: nela o lado entregue por último prova a si mesmo.
+O valor de cada lado é o da versão vigente no corte (o que a releitura usa), não o aceito antigo.
+Comparação com a última apresentação: para cada lado, a linha mais recente de OUTRO documento (outro tipo ou outra data de referência),
+de qualquer data, inclusive depois do corte. Mede se o relido é igual ao número final, não se há mistura de bases.
+Só leitura. Só carrega das seis tabelas as companhias dos trimestres de dois lados (memória)."""
+import json, unicodedata, re, os, statistics
+from collections import Counter, defaultdict
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+import psutil
+
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+F2 = S / 'parte_f2'
+PC = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc')
+OUT = PC / 'parte_l'
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+G = json.loads((F2 / 'guard_6tabelas.json').read_text('utf8'))
+RR, STATEMENTS = G['reread_in_force'], G['statements']
+T = pl.read_csv(F2 / 'f2_3_trimestres.csv', infer_schema_length=0)
+C = pl.read_csv(F2 / 'f2_3_celulas.csv', infer_schema_length=0)
+TR = pl.read_parquet(F2 / 'trimestres_trilha_408.parquet')
+CALC = {k: json.loads(c) for k, c in pl.read_parquet(F2 / 'celulas_barradas_408.parquet').iter_rows()}
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+H_Q = pl.read_csv(PC / 'parte_h' / 'h1_trimestres.csv', infer_schema_length=0)
+H_N = pl.read_csv(PC / 'parte_h' / 'h1_nos.csv', infer_schema_length=0)
+H_C = pl.read_csv(PC / 'parte_h' / 'h2_celulas.csv', infer_schema_length=0)
+DIFF = {'annual_minus_nine_months', 'compatible_ytd_difference', 'compatible_fiscal_ytd_difference'}
+TOL = Decimal(4000)
+D = lambda x: Decimal(str(x))
+
+
+def really_changed(origin, cutoff):
+    e = RR['rows'][origin]
+    cur = None
+    for (f, _), later in zip(RR['versions'][e['document_key']], e['later']):
+        if f <= cutoff:
+            cur = later
+    return not (cur is not None and cur[0] is not None and Decimal(cur[0]) == Decimal(e['value']))
+
+
+def nodes(node, mult, acc):
+    if not isinstance(node, dict):
+        return acc
+    if node.get('method') == 'reported' and isinstance(node.get('equivalent_candidates'), list):
+        acc.append(('leaf', node, mult)); return acc
+    if isinstance(node.get('weights'), list) and isinstance(node.get('inputs'), list):
+        if node.get('method') in DIFF:
+            acc.append(('diff', node, mult)); return acc
+        for w, i in zip(node['weights'], node['inputs']):
+            if w != 0:
+                nodes(i, mult * Decimal(str(w)), acc)
+        return acc
+    for sel in ('reported', 'selected'):
+        if isinstance(node.get(sel), dict) and 'method' not in node and 'inputs' not in node:
+            return nodes(node[sel], mult, acc)
+    return acc
+
+
+# ---- 1. controle: os nós de dois lados, só com a linhagem e a trava (sem as seis tabelas) ----
+two = []
+for r in T.iter_rows(named=True):
+    k, q, cutoff = r['k'], r['quarter'], r['cutoff']
+    comp = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == q][0]
+    root = json.loads(TEXT[(comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256'])])
+    changed = {c for c in (r['linhas_mudadas'].split(';') if r['linhas_mudadas'] else []) if really_changed(c, cutoff)}
+    for kind, nd, mult in nodes(root, Decimal(1), []):
+        if kind != 'diff':
+            continue
+        sides = [set(i.get('equivalent_candidates') or []) for i in nd['inputs']]
+        if all(s & changed for s in sides):
+            two.append({'k': k, 'quarter': q, 'cutoff': cutoff, 'variable': r['variable'], 'metodo': nd['method'], 'mult': mult, 'sides': sides,
+                        'changed': changed, 'weights': nd['weights'], 'status': nd.get('operand_status'), 'comp_value': r['comp_value'], 'relido': r['relido']})
+two_q = {(x['k'], x['quarter']) for x in two}
+h_two_q = {(k, q) for k, q in H_Q.filter(pl.col('classe') == 'dois_lados').select('k', 'quarter').iter_rows()}
+h_two_n = H_N.filter(pl.col('classe') == 'dois_lados').height
+h_any_two = {(k, q) for k, q in H_Q.filter(pl.col('classes_dos_nos').str.contains('dois_lados')).select('k', 'quarter').iter_rows()}
+res = {'controle': {'nos_dois_lados': len(two), 'nos_dois_lados_H': h_two_n, 'trimestres_com_no_de_dois_lados': len(two_q),
+                    'trimestres_classe_dois_lados_H': len(h_two_q), 'iguais_aos_da_H': two_q == h_any_two,
+                    'trimestres_com_no_dois_lados_e_outra_classe_H': len(h_any_two - h_two_q)}}
+print(res['controle'])
+assert len(h_two_q) == 136 and two_q == h_any_two and len(two) == h_two_n
+
+# ---- linhas das seis tabelas, só das companhias desses trimestres ----
+COMPANIES = sorted({x['k'].split('|')[0] for x in two})
+DOCS = pl.read_parquet(INS / 'documents_v16.parquet').select('document_key', 'company_id', 'filing_date').filter(pl.col('company_id').is_in(COMPANIES))
+FILED = dict(DOCS.select('document_key', 'filing_date').iter_rows())
+cols = ['canonical_id', 'company_id', 'document_key', 'statement_type', 'consolidated', 'account_code', 'account_name', 'start_date', 'end_date',
+        'exercise_order', 'quality_status', 'analytic_value', 'filing_date']
+parts = []
+for suffix in ('', '_reapresentado'):
+    for stage in ('basic', 'legacy', 'current'):
+        parts.append(pl.scan_parquet(INS / f'{stage}_candidate_accounts_v17{suffix}.parquet')
+                     .filter(pl.col('company_id').is_in(COMPANIES) & pl.col('statement_type').is_in(STATEMENTS)).select(cols)
+                     .with_columns(pl.col('start_date').str.slice(0, 10), pl.col('end_date').str.slice(0, 10)).collect())
+A = pl.concat(parts, how='vertical_relaxed').unique('canonical_id', keep='first', maintain_order=True)
+del parts
+A = A.with_columns(pl.col('document_key').replace_strict(FILED, default=None).alias('filed_doc'), pl.col('filing_date').str.slice(0, 10).alias('filed_row'))
+A = A.with_columns(pl.coalesce('filed_doc', 'filed_row').alias('filed'))
+for dk, f in A.filter(pl.col('filed_doc').is_null()).select('document_key', 'filed').unique().iter_rows():
+    FILED.setdefault(dk, f)
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', s or '')
+    return re.sub(r'\s+', ' ', ''.join(c for c in s if not unicodedata.combining(c))).strip().lower()
+
+
+sec = lambda code: '.'.join((code or '').split('.')[:2])
+ROWS, WIN = {}, defaultdict(list)
+for r in A.iter_rows(named=True):
+    r['nome'] = norm(r['account_name'])
+    ROWS[r['canonical_id']] = r
+    WIN[(r['company_id'], r['statement_type'], r['consolidated'], sec(r['account_code']), r['nome'], r['start_date'], r['end_date'])].append(r)
+print('linhas', A.height, 'companhias', len(COMPANIES))
+del A
+
+
+def in_force(origin, cutoff):
+    """(data de entrega, documento, valor, canonical_id) da versão vigente no corte de uma linha mudada."""
+    e = RR['rows'][origin]
+    out = None
+    for (f, later_doc), later in zip(RR['versions'][e['document_key']], e['later']):
+        if f <= cutoff:
+            out = (f, later_doc, later[0], later[1])
+    return out
+
+
+def pick(key, i0, lo, hi, strict=True, exclude_doc=None):
+    """A linha mais recente da conta/janela entregue depois de lo (estrito ou não) e até hi. Como h_regra.proof."""
+    ok = lambda r: r['filed'] is not None and (lo is None or (r['filed'] > lo if strict else r['filed'] >= lo)) and (hi is None or r['filed'] <= hi) \
+        and r['document_key'] != exclude_doc
+    usable = [r for r in WIN[key] if ok(r) and r['quality_status'] == 'available' and r['analytic_value'] is not None]
+    if not usable:
+        return None
+    last = max(r['filed'] for r in usable)
+    top = [r for r in usable if r['filed'] == last]
+    docs = {r['document_key'] for r in top}
+    if len(docs) > 1:
+        dk = max(docs, key=lambda d: (int(d.split('|')[3]), d))
+        top = [r for r in top if r['document_key'] == dk]
+    if len({D(r['analytic_value']) for r in top}) != 1 or len({r['account_code'] for r in top}) != 1:
+        return {'ambiguo': True}
+    p = top[0]
+    return {'doc': p['document_key'], 'filed': p['filed'], 'valor': D(p['analytic_value']), 'col': p['exercise_order'], 'codigo': p['account_code']}
+
+
+def lado_nome(metodo, i):
+    return (('anual', 'nove_meses') if metodo == 'annual_minus_nine_months' else ('acumulado', 'anterior'))[i]
+
+
+days = lambda a, b: (date.fromisoformat(a) - date.fromisoformat(b)).days
+side_rows, node_rows = [], []
+for x in two:
+    cutoff = x['cutoff']
+    S_ = []
+    for i, ids in enumerate(x['sides']):
+        ch = sorted(ids & x['changed'])
+        inf = [in_force(c, cutoff) for c in ch]
+        vals = {D(v[2]) for v in inf if v[2] is not None}
+        gone = any(v[2] is None for v in inf)
+        filed = max(v[0] for v in inf)
+        doc = sorted({v[1] for v in inf})
+        i0 = ROWS[sorted(ids)[0]]
+        key = (i0['company_id'], i0['statement_type'], i0['consolidated'], sec(i0['account_code']), i0['nome'], i0['start_date'], i0['end_date'])
+        new_ids = [v[3] for v in inf if v[3]]
+        nome_vig = {ROWS[c]['nome'] for c in new_ids if c in ROWS}
+        st = (x['status'] or [None, None])[i]
+        S_.append({'i': i, 'lado': lado_nome(x['metodo'], i), 'ids': sorted(ids), 'doc_aceito': i0['document_key'], 'entregue_aceito': FILED.get(i0['document_key']),
+                   'valor_aceito': D(st['value']) if st and st.get('value') is not None else D(i0['analytic_value']),
+                   'doc_vigente': ';'.join(doc), 'entregue_vigente': filed, 'valor_vigente': (vals.pop() if len(vals) == 1 and not gone else None),
+                   'key': key, 'i0': i0, 'nome_muda_na_vigente': bool(nome_vig and nome_vig != {i0['nome']}),
+                   'conta': i0['account_code'], 'nome': i0['account_name'], 'janela': f"{i0['start_date']}..{i0['end_date']}"})
+    anchorA = max(s['entregue_vigente'] for s in S_)
+    for s in S_:
+        o = S_[1 - s['i']]
+        v = s['valor_vigente']
+        own = s['doc_vigente']
+
+        def cls(p):
+            if p is None:
+                return 'sem_prova'
+            if p.get('ambiguo'):
+                return 'sem_prova_nome_ambiguo'
+            return 'igual' if p['valor'] == v else 'difere'
+        pA = pick(s['key'], s['i0'], anchorA, cutoff)
+        pB = pick(s['key'], s['i0'], o['entregue_vigente'], cutoff)                       # âncora B: depois da versão vigente do outro lado
+        pB_other = pick(s['key'], s['i0'], o['entregue_vigente'], cutoff, exclude_doc=own)  # idem, sem contar a própria versão vigente
+        p_same = pick(s['key'], s['i0'], anchorA, cutoff, strict=False, exclude_doc=own)  # no mesmo dia da âncora A ou depois, outro documento
+        p_ever = pick(s['key'], s['i0'], anchorA, None)                                   # depois da âncora A, em qualquer data
+        p_last = pick(s['key'], s['i0'], None, None)                                      # gabarito: a linha mais recente de todas
+        if cls(pA) in ('igual', 'difere'):
+            tempo = 'ate_o_corte'
+        elif p_same is not None and not p_same.get('ambiguo'):
+            tempo = 'so_no_mesmo_dia'
+        elif p_ever is not None and not p_ever.get('ambiguo'):
+            tempo = 'so_depois_do_corte'
+        else:
+            tempo = 'nunca'
+        s.update(provaA=cls(pA), pA=pA, provaB=cls(pB), pB=pB, provaB_outro_doc=cls(pB_other), tempo=tempo, p_same=p_same, p_ever=p_ever, p_last=p_last,
+                 mesmo_dia_classe=(cls(p_same) if tempo == 'so_no_mesmo_dia' else None))
+        g = lambda p, f: (str(p[f]) if p and not p.get('ambiguo') else None)
+        side_rows.append({'k': x['k'], 'quarter': x['quarter'], 'cutoff': cutoff, 'variable': x['variable'], 'metodo': x['metodo'], 'lado': s['lado'],
+                          'conta': s['conta'], 'nome': s['nome'], 'janela': s['janela'], 'doc_aceito': s['doc_aceito'], 'entregue_aceito': s['entregue_aceito'],
+                          'valor_aceito': str(s['valor_aceito']), 'doc_vigente': s['doc_vigente'], 'entregue_vigente': s['entregue_vigente'],
+                          'valor_vigente': str(v) if v is not None else None, 'nome_muda_na_vigente': s['nome_muda_na_vigente'],
+                          'ancora_A': anchorA, 'prova_A': s['provaA'], 'prova_A_doc': g(pA, 'doc'), 'prova_A_entregue': g(pA, 'filed'), 'prova_A_valor': g(pA, 'valor'),
+                          'prova_A_coluna': g(pA, 'col'), 'tempo': tempo, 'mesmo_dia_doc': g(p_same, 'doc') if tempo == 'so_no_mesmo_dia' else None,
+                          'mesmo_dia_classe': s['mesmo_dia_classe'],
+                          'depois_do_corte_doc': g(p_ever, 'doc') if tempo == 'so_depois_do_corte' else None,
+                          'depois_do_corte_entregue': g(p_ever, 'filed') if tempo == 'so_depois_do_corte' else None,
+                          'depois_do_corte_classe': (cls(p_ever) if tempo == 'so_depois_do_corte' else None),
+                          'prova_B': s['provaB'], 'prova_B_doc': g(pB, 'doc'), 'prova_B_entregue': g(pB, 'filed'), 'prova_B_valor': g(pB, 'valor'),
+                          'prova_B_sem_a_propria_versao': s['provaB_outro_doc'],
+                          'ultima_doc': g(p_last, 'doc'), 'ultima_entregue': g(p_last, 'filed'), 'ultima_valor': g(p_last, 'valor'), 'ultima_coluna': g(p_last, 'col')})
+    a, n = S_
+    dist = days(n['entregue_vigente'], a['entregue_vigente'])  # > 0: o lado subtraído (nove meses / anterior) saiu depois
+    w = [D(z) for z in x['weights']]
+    ok_vals = a['valor_vigente'] is not None and n['valor_vigente'] is not None
+    relido_no = x['mult'] * (w[0] * a['valor_vigente'] + w[1] * n['valor_vigente']) if ok_vals else None
+    aceito_no = x['mult'] * (w[0] * a['valor_aceito'] + w[1] * n['valor_aceito'])
+    # gabarito: para cada lado, a linha mais recente de OUTRO documento (outro tipo ou outra data de referência), de qualquer data,
+    # inclusive depois do corte; se não houver, a mais recente do próprio documento.
+    fin = []
+    for s in S_:
+        base = s['i0']['document_key'].split('|')[:3]
+        others = [r for r in WIN[s['key']] if r['document_key'].split('|')[:3] != base and r['quality_status'] == 'available' and r['analytic_value'] is not None
+                  and r['filed'] is not None and r['filed'] >= s['entregue_vigente']]
+        if others:
+            last = max(r['filed'] for r in others)
+            top = [r for r in others if r['filed'] == last]
+            dk = max({r['document_key'] for r in top}, key=lambda d: (int(d.split('|')[3]), d))
+            top = [r for r in top if r['document_key'] == dk]
+            fin.append({'doc': dk, 'filed': last, 'valor': D(top[0]['analytic_value']), 'outro': True} if len({D(r['analytic_value']) for r in top}) == 1 else None)
+        else:
+            p = s['p_last']
+            fin.append(dict(p, outro=False) if p and not p.get('ambiguo') else None)
+    last_ok = all(fin)
+    final_no = x['mult'] * (w[0] * fin[0]['valor'] + w[1] * fin[1]['valor']) if last_ok else None
+
+    def gab(f, r):
+        if f is None or r is None:
+            return None
+        if f == r:
+            return 'igual'
+        if abs(f - r) <= 2 * TOL:
+            return 'dentro_da_tolerancia'
+        return 'difere_ate_1pct' if r != 0 and abs(f - r) / abs(r) <= Decimal('0.01') else 'difere_mais_de_1pct'
+    node_rows.append({'k': x['k'], 'quarter': x['quarter'], 'cutoff': cutoff, 'variable': x['variable'], 'metodo': x['metodo'], 'mult': str(x['mult']),
+                      'doc_vigente_a': a['doc_vigente'], 'entregue_a': a['entregue_vigente'], 'doc_vigente_n': n['doc_vigente'], 'entregue_n': n['entregue_vigente'],
+                      'dias_n_menos_a': dist, 'dias_abs': abs(dist), 'ordem': 'mesmo_dia' if dist == 0 else ('subtraido_depois' if dist > 0 else 'principal_depois'),
+                      'prova_A_a': a['provaA'], 'prova_A_n': n['provaA'], 'tempo_a': a['tempo'], 'tempo_n': n['tempo'],
+                      'prova_B_a': a['provaB'], 'prova_B_n': n['provaB'],
+                      'aceito_no': str(aceito_no), 'relido_no': str(relido_no) if relido_no is not None else None,
+                      'final_no': str(final_no) if final_no is not None else None,
+                      'gabarito': gab(final_no, relido_no),
+                      'final_a_doc': fin[0]['doc'] if fin[0] else None, 'final_a_entregue': fin[0]['filed'] if fin[0] else None,
+                      'final_a_valor': str(fin[0]['valor']) if fin[0] else None, 'final_a_outro_documento': fin[0]['outro'] if fin[0] else None,
+                      'final_a_igual_vigente': (fin[0]['valor'] == a['valor_vigente']) if fin[0] else None,
+                      'final_n_doc': fin[1]['doc'] if fin[1] else None, 'final_n_entregue': fin[1]['filed'] if fin[1] else None,
+                      'final_n_valor': str(fin[1]['valor']) if fin[1] else None, 'final_n_outro_documento': fin[1]['outro'] if fin[1] else None,
+                      'final_n_igual_vigente': (fin[1]['valor'] == n['valor_vigente']) if fin[1] else None,
+                      'valor_vigente_a': str(a['valor_vigente']), 'valor_vigente_n': str(n['valor_vigente']),
+                      'valor_aceito_a': str(a['valor_aceito']), 'valor_aceito_n': str(n['valor_aceito']),
+                      'comp_value_trimestre': x['comp_value'], 'relido_trimestre': x['relido']})
+
+SD = pl.DataFrame(side_rows, infer_schema_length=None)
+ND = pl.DataFrame(node_rows, infer_schema_length=None)
+SD.write_csv(OUT / 'l1_lados.csv')
+ND.write_csv(OUT / 'l1_nos.csv')
+res['pico_MB'] = psutil.Process(os.getpid()).memory_info().peak_wset // 2**20
+(OUT / 'resumo_l1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print('nos', ND.height, 'lados', SD.height, 'pico_MB', res['pico_MB'])

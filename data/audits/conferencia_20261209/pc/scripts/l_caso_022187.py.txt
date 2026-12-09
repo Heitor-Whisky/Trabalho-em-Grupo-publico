@@ -1,0 +1,41 @@
+"""Parte L, caso 022187: linhas de IR/CS da DRE consolidada (3.07, 3.08*, 3.09) nos documentos, lidas só em memória.
+(1) dados abertos da CVM (versão sobrevivente): DFP 2019, ITR 2019, ITR 2020, DFP 2020; (2) pacotes RAD já baixados (versões antigas):
+88950 (ITR 3T19 v1), 91102 (DFP 2019 v1), 91182 (DFP 2019 v2), 98011 (ITR 3T19 v2). Rodar com python -I -X utf8.
+Uso: l_caso_022187.py <pasta round3/raw> <pasta safras/20261207> <pasta rad_versoes_20261024/pacotes> <saida.json>"""
+import csv, io, json, re, sys, zipfile
+from pathlib import Path
+R3, SAF, RAD, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
+CODES = ('3.05', '3.06', '3.07', '3.08', '3.08.01', '3.08.02', '3.09', '3.11')
+out = {'dados_abertos': [], 'rad': []}
+for path, member in ((R3 / 'dfp_cia_aberta_2019.zip', 'dfp_cia_aberta_DRE_con_2019.csv'), (R3 / 'itr_cia_aberta_2019.zip', 'itr_cia_aberta_DRE_con_2019.csv'),
+                     (SAF / 'itr' / 'itr_cia_aberta_2020.zip', 'itr_cia_aberta_DRE_con_2020.csv'), (SAF / 'dfp' / 'dfp_cia_aberta_2020.zip', 'dfp_cia_aberta_DRE_con_2020.csv')):
+    with zipfile.ZipFile(path) as z:
+        text = z.read(member).decode('latin-1')
+    for r in csv.DictReader(io.StringIO(text), delimiter=';'):
+        if r['CD_CVM'].lstrip('0') == '22187' and r['CD_CONTA'] in CODES:
+            if member.startswith('itr') and r['DT_REFER'][5:7] != '09':
+                continue
+            out['dados_abertos'].append({'arquivo': member, 'DT_REFER': r['DT_REFER'], 'VERSAO': r['VERSAO'], 'ORDEM_EXERC': r['ORDEM_EXERC'],
+                                         'DT_INI_EXERC': r['DT_INI_EXERC'], 'DT_FIM_EXERC': r['DT_FIM_EXERC'], 'CD_CONTA': r['CD_CONTA'], 'DS_CONTA': r['DS_CONTA'],
+                                         'VL_CONTA': r['VL_CONTA'], 'ESCALA_MOEDA': r['ESCALA_MOEDA']})
+leaf = re.compile(r'<(\w+)>([^<>]*)</\1>')
+for num in ('88950', '91102', '91182', '98011'):
+    p = RAD / f'{num}.zip'
+    if not p.exists():
+        out['rad'].append({'pacote': num, 'erro': 'não está no PC'}); continue
+    with zipfile.ZipFile(p) as z:
+        names = z.namelist()
+        x = z.read('InfoFinaDFin.xml').decode('utf-8', 'replace')
+        head = z.read('FormularioDemonstracaoFinanceiraDFP.xml' if 'FormularioDemonstracaoFinanceiraDFP.xml' in names else names[0]).decode('utf-8', 'replace')[:0]
+    for b in re.findall(r'<InfoFinaDFin>(.*?)</InfoFinaDFin>', x, re.S):
+        f = dict(leaf.findall(b))
+        code = f.get('NumeroConta') or f.get('CodigoConta')
+        if code in CODES:
+            out['rad'].append({'pacote': num, **{k: v for k, v in f.items() if k in ('NumeroConta', 'DescricaoConta1', 'CodigoTipoInformacaoFinanceira',
+                               'CodigoTipoDemonstracaoFinanceira', 'DescricaoTipoDemonstracaoFinanceira') or k.startswith('ValorConta')}})
+    out.setdefault('rad_arquivos', {})[num] = names
+OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
+for r in out['dados_abertos']:
+    print(r['arquivo'][:3], r['DT_REFER'], 'v' + r['VERSAO'], r['ORDEM_EXERC'][:3], r['DT_INI_EXERC'], r['DT_FIM_EXERC'], r['CD_CONTA'], r['VL_CONTA'], r['DS_CONTA'][:50])
+for r in out['rad']:
+    print(r)

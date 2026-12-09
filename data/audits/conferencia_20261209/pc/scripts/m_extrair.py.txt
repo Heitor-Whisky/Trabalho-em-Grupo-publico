@@ -1,0 +1,42 @@
+"""Parte M, passo 1: lê os zips DFP/ITR 2011-2026 (dados abertos da CVM, versão sobrevivente) só como CSV em memória
+e guarda todas as linhas 6.02.* da DFC (MD e MI, consolidado e individual, ÚLTIMO e PENÚLTIMO) e as linhas 6.01.* cujo
+nome fala de ativo de contrato/contratual/concessão/infraestrutura. Nada é extraído para disco nem executado.
+Uso: python -I -X utf8 m_extrair.py"""
+import zipfile,csv,io,os,re,unicodedata,psutil
+import pyarrow as pa,pyarrow.parquet as pq
+B='C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/'
+OUT='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/'
+def norm(s):
+    s=unicodedata.normalize('NFD',s.lower());s=''.join(c for c in s if unicodedata.category(c)!='Mn')
+    return re.sub(r'\s+',' ',s).strip()
+P601=re.compile(r'contrat|concess|infraestrutura')
+zips=[]
+for y in range(2011,2027):
+    for t in ['dfp','itr']:
+        p=(B+f'research/round3/raw/{t}_cia_aberta_{y}.zip') if y<=2019 else (B+f'raw/safras/20261207/{t}/{t}_cia_aberta_{y}.zip')
+        if os.path.exists(p): zips.append((t.upper(),y,p))
+        else: print('FALTA',p)
+cols=['doc_type','zip_year','metodo','escopo','cd_cvm','denom','dt_refer','versao','ordem','dt_ini','dt_fim','cd_conta','ds_conta','ds_norm','vl','escala']
+rows={c:[] for c in cols};docs=[]
+for t,y,p in zips:
+    with zipfile.ZipFile(p) as z:
+        for n in z.namelist():
+            m=re.search(r'_DFC_(MD|MI)_(con|ind)_\d{4}\.csv$',n)
+            if m:
+                with z.open(n) as f:
+                    rd=csv.DictReader(io.TextIOWrapper(f,encoding='latin-1',newline=''),delimiter=';',quoting=csv.QUOTE_NONE)
+                    for r in rd:
+                        cd=r['CD_CONTA']
+                        if not (cd.startswith('6.02') or cd.startswith('6.01')):continue
+                        dn=norm(r['DS_CONTA'])
+                        if cd.startswith('6.01') and not P601.search(dn):continue
+                        vals=[t,y,m.group(1),m.group(2),r['CD_CVM'].zfill(6),r['DENOM_CIA'],r['DT_REFER'],int(r['VERSAO']),r['ORDEM_EXERC'],r.get('DT_INI_EXERC',''),r['DT_FIM_EXERC'],cd,r['DS_CONTA'],dn,float(r['VL_CONTA'] or 0),r['ESCALA_MOEDA']]
+                        for c,v in zip(cols,vals):rows[c].append(v)
+            elif re.search(r'(dfp|itr)_cia_aberta_\d{4}\.csv$',n):
+                with z.open(n) as f:
+                    for r in csv.DictReader(io.TextIOWrapper(f,encoding='latin-1',newline=''),delimiter=';',quoting=csv.QUOTE_NONE):
+                        docs.append(dict(doc_type=t,cd_cvm=r['CD_CVM'].zfill(6),dt_refer=r['DT_REFER'],versao=int(r['VERSAO']),id_doc=r['ID_DOC'],dt_receb=r['DT_RECEB'],denom=r['DENOM_CIA']))
+    print(t,y,len(rows['cd_cvm']),psutil.Process().memory_info().peak_wset>>20,flush=True)
+pq.write_table(pa.table(rows),OUT+'dfc_602_linhas.parquet',compression='zstd')
+pq.write_table(pa.Table.from_pylist(docs),OUT+'documentos_zip.parquet',compression='zstd')
+print('linhas',len(rows['cd_cvm']),'docs',len(docs),'pico MB',psutil.Process().memory_info().peak_wset>>20)

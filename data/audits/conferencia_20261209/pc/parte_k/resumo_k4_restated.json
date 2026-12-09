@@ -1,0 +1,71 @@
+{
+ "visao": "restated",
+ "celulas_lidas_das_companhias": 211896,
+ "celulas_que_leem": 1926,
+ "ttm": 429,
+ "nao_ttm": 1497,
+ "por_momento": {
+  "depois_do_ITR_2T": 1926
+ },
+ "por_veredito": {
+  "inconclusivo": 119,
+  "inconclusivo|primeiro_errado": 22,
+  "inconclusivo|seguinte_errado": 3,
+  "primeiro_errado": 1141,
+  "primeiro_errado|seguinte_errado": 81,
+  "seguinte_errado": 560
+ },
+ "por_momento_e_veredito": {
+  "depois_do_ITR_2T|inconclusivo": 119,
+  "depois_do_ITR_2T|inconclusivo|primeiro_errado": 22,
+  "depois_do_ITR_2T|inconclusivo|seguinte_errado": 3,
+  "depois_do_ITR_2T|primeiro_errado": 1141,
+  "depois_do_ITR_2T|primeiro_errado|seguinte_errado": 81,
+  "depois_do_ITR_2T|seguinte_errado": 560
+ },
+ "ttm_por_rotas": {
+  "": 274,
+  "accumulated_route": 27,
+  "accumulated_route;quarter_sum_route": 34,
+  "quarter_sum_route": 94
+ },
+ "ttm_valor_vem_de_rota_com_a_linha": 59,
+ "ttm_valor_vem_por_momento_e_veredito": {
+  "depois_do_ITR_2T|inconclusivo": 12,
+  "depois_do_ITR_2T|primeiro_errado": 10,
+  "depois_do_ITR_2T|primeiro_errado|seguinte_errado": 3,
+  "depois_do_ITR_2T|seguinte_errado": 34
+ },
+ "componente_direto": 536,
+ "componente_direto_por_momento_e_veredito": {
+  "depois_do_ITR_2T|inconclusivo": 84,
+  "depois_do_ITR_2T|inconclusivo|primeiro_errado": 12,
+  "depois_do_ITR_2T|inconclusivo|seguinte_errado": 3,
+  "depois_do_ITR_2T|primeiro_errado": 36,
+  "depois_do_ITR_2T|primeiro_errado|seguinte_errado": 6,
+  "depois_do_ITR_2T|seguinte_errado": 395
+ },
+ "com_valor_nao_nulo": 1150,
+ "no_painel_linha": 1926,
+ "no_painel_com_coluna": 1926,
+ "no_painel_com_coluna_por_momento_e_veredito": {
+  "depois_do_ITR_2T|inconclusivo": 119,
+  "depois_do_ITR_2T|inconclusivo|primeiro_errado": 22,
+  "depois_do_ITR_2T|inconclusivo|seguinte_errado": 3,
+  "depois_do_ITR_2T|primeiro_errado": 1141,
+  "depois_do_ITR_2T|primeiro_errado|seguinte_errado": 81,
+  "depois_do_ITR_2T|seguinte_errado": 560
+ },
+ "na_base_linha": 0,
+ "na_base_com_coluna": 0,
+ "na_base_com_coluna_por_momento_e_veredito": {},
+ "na_base_com_coluna_por_variavel": {},
+ "companhias": 15,
+ "por_tipo": {
+  "gemeo": 617,
+  "gemeo;listada": 81,
+  "listada": 1228
+ },
+ "pico_MB": 1053,
+ "segundos": 21.9
+}

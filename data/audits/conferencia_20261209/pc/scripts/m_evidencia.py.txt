@@ -1,0 +1,13 @@
+"""Parte M, passo 5: arquivos pequenos de prova (015539 nos zips; série por documento das companhias do painel com obra; censo de rótulos classificados)."""
+import polars as pl,psutil
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/';P='C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_m/'
+z=pl.scan_parquet(O+'dfc_602_linhas.parquet').filter(pl.col('cd_cvm')=='015539',pl.col('escopo')=='con',pl.col('cd_conta').str.starts_with('6.02'),pl.col('vl')!=0,
+   pl.col('dt_refer').is_in(['2017-12-31','2018-09-30','2018-12-31','2019-03-31','2019-06-30','2019-09-30','2019-12-31'])).select('doc_type','dt_refer','versao','metodo','ordem','dt_ini','dt_fim','cd_conta','ds_conta','vl','escala').sort('dt_refer','doc_type','ordem','cd_conta').collect()
+dz=pl.read_parquet(O+'documentos_zip.parquet').filter(pl.col('cd_cvm')=='015539').select('doc_type','dt_refer','versao','id_doc','dt_receb')
+z.join(dz,on=['doc_type','dt_refer','versao'],how='left').write_csv(P+'m0_015539_dfc_602_zip.csv')
+s=pl.read_parquet(O+'m4_serie_dfp.parquet').filter(pl.col('no_painel'))
+cias=s.filter(pl.sum_horizontal(['contr','contr_mista','finc','finc_mista','infra','infra_mista'])>0)['cd_cvm'].unique()
+s.filter(pl.col('cd_cvm').is_in(cias.to_list())).write_csv(P+'m4_serie_dfp_documentos.csv')
+r=pl.read_csv(O+'rotulos_602_censo.csv').filter(pl.col('classe').is_not_null()&(pl.col('classe')!=''))
+r.write_csv(P+'m1_rotulos_classificados.csv')
+print(z.height,r.height,psutil.Process().memory_info().peak_wset>>20)

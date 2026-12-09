@@ -1,0 +1,104 @@
+{
+ "visao": "pit",
+ "celulas_lidas_das_companhias": 197640,
+ "celulas_que_leem": 2894,
+ "ttm": 744,
+ "nao_ttm": 2150,
+ "por_momento": {
+  "antes_do_ITR_2T": 537,
+  "depois_do_ITR_2T": 2357
+ },
+ "por_veredito": {
+  "inconclusivo": 177,
+  "inconclusivo|primeiro_errado": 12,
+  "inconclusivo|seguinte_errado": 3,
+  "primeiro_errado": 1822,
+  "primeiro_errado|seguinte_errado": 76,
+  "seguinte_errado": 804
+ },
+ "por_momento_e_veredito": {
+  "antes_do_ITR_2T|inconclusivo": 67,
+  "antes_do_ITR_2T|inconclusivo|primeiro_errado": 4,
+  "antes_do_ITR_2T|inconclusivo|seguinte_errado": 1,
+  "antes_do_ITR_2T|primeiro_errado": 355,
+  "antes_do_ITR_2T|seguinte_errado": 110,
+  "depois_do_ITR_2T|inconclusivo": 110,
+  "depois_do_ITR_2T|inconclusivo|primeiro_errado": 8,
+  "depois_do_ITR_2T|inconclusivo|seguinte_errado": 2,
+  "depois_do_ITR_2T|primeiro_errado": 1467,
+  "depois_do_ITR_2T|primeiro_errado|seguinte_errado": 76,
+  "depois_do_ITR_2T|seguinte_errado": 694
+ },
+ "ttm_por_rotas": {
+  "": 416,
+  "accumulated_route": 27,
+  "accumulated_route;quarter_sum_route": 80,
+  "quarter_sum_route": 221
+ },
+ "ttm_valor_vem_de_rota_com_a_linha": 119,
+ "ttm_valor_vem_por_momento_e_veredito": {
+  "antes_do_ITR_2T|inconclusivo": 5,
+  "antes_do_ITR_2T|primeiro_errado": 28,
+  "antes_do_ITR_2T|seguinte_errado": 9,
+  "depois_do_ITR_2T|inconclusivo": 8,
+  "depois_do_ITR_2T|primeiro_errado": 41,
+  "depois_do_ITR_2T|seguinte_errado": 28
+ },
+ "componente_direto": 1320,
+ "componente_direto_por_momento_e_veredito": {
+  "antes_do_ITR_2T|inconclusivo": 67,
+  "antes_do_ITR_2T|inconclusivo|primeiro_errado": 4,
+  "antes_do_ITR_2T|inconclusivo|seguinte_errado": 1,
+  "antes_do_ITR_2T|primeiro_errado": 353,
+  "antes_do_ITR_2T|seguinte_errado": 110,
+  "depois_do_ITR_2T|inconclusivo": 78,
+  "depois_do_ITR_2T|inconclusivo|primeiro_errado": 8,
+  "depois_do_ITR_2T|inconclusivo|seguinte_errado": 2,
+  "depois_do_ITR_2T|primeiro_errado": 351,
+  "depois_do_ITR_2T|primeiro_errado|seguinte_errado": 2,
+  "depois_do_ITR_2T|seguinte_errado": 344
+ },
+ "com_valor_nao_nulo": 1857,
+ "no_painel_linha": 2894,
+ "no_painel_com_coluna": 2894,
+ "no_painel_com_coluna_por_momento_e_veredito": {
+  "antes_do_ITR_2T|inconclusivo": 67,
+  "antes_do_ITR_2T|inconclusivo|primeiro_errado": 4,
+  "antes_do_ITR_2T|inconclusivo|seguinte_errado": 1,
+  "antes_do_ITR_2T|primeiro_errado": 355,
+  "antes_do_ITR_2T|seguinte_errado": 110,
+  "depois_do_ITR_2T|inconclusivo": 110,
+  "depois_do_ITR_2T|inconclusivo|primeiro_errado": 8,
+  "depois_do_ITR_2T|inconclusivo|seguinte_errado": 2,
+  "depois_do_ITR_2T|primeiro_errado": 1467,
+  "depois_do_ITR_2T|primeiro_errado|seguinte_errado": 76,
+  "depois_do_ITR_2T|seguinte_errado": 694
+ },
+ "na_base_linha": 1335,
+ "na_base_com_coluna": 77,
+ "na_base_com_coluna_por_momento_e_veredito": {
+  "antes_do_ITR_2T|inconclusivo": 2,
+  "antes_do_ITR_2T|seguinte_errado": 12,
+  "depois_do_ITR_2T|inconclusivo": 6,
+  "depois_do_ITR_2T|primeiro_errado": 3,
+  "depois_do_ITR_2T|seguinte_errado": 54
+ },
+ "na_base_com_coluna_por_variavel": {
+  "asset_turnover_ttm": 6,
+  "net_income_total_ttm": 16,
+  "revenue_ttm": 19,
+  "revenue_ttm_yoy": 22,
+  "revenue_ytd_same_doc": 2,
+  "revenue_ytd_same_doc_prior_year": 2,
+  "revenue_ytd_yoy_same_doc": 4,
+  "roa_ttm": 6
+ },
+ "companhias": 21,
+ "por_tipo": {
+  "gemeo": 348,
+  "gemeo;listada": 74,
+  "listada": 2472
+ },
+ "pico_MB": 980,
+ "segundos": 18.3
+}

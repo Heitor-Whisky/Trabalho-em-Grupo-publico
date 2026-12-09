@@ -1,0 +1,11 @@
+import polars as pl,psutil,sys
+sys.path.insert(0,'.')
+from m_classes import classe
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/'
+lf=pl.scan_parquet(O+'dfc_602_linhas.parquet').filter(pl.col('cd_conta').str.starts_with('6.02.'),pl.col('ordem')=='ÚLTIMO')
+g=lf.group_by('ds_norm').agg(pl.len().alias('linhas'),pl.col('cd_cvm').n_unique().alias('cias'),pl.col('vl').filter(pl.col('vl')<0).len().alias('neg'),pl.col('vl').filter(pl.col('vl')>0).len().alias('pos'),pl.col('ds_conta').first(),pl.col('dt_refer').min().alias('de'),pl.col('dt_refer').max().alias('ate'),pl.col('denom').unique().head(3).str.join(' | ').alias('ex')).collect()
+ks=[classe(x) for x in g['ds_norm']]
+g=g.with_columns(pl.Series('classe',[k[0] for k in ks]),pl.Series('mista',[k[1] for k in ks]),pl.Series('entrada_nome',[k[2] for k in ks])).sort('classe','linhas',descending=[False,True])
+g.write_csv(O+'rotulos_602_censo.csv')
+print(g.group_by('classe','mista','entrada_nome').agg(pl.len(),pl.col('linhas').sum(),pl.col('cias').sum()).sort('classe','mista','entrada_nome'))
+print(psutil.Process().memory_info().peak_wset>>20)

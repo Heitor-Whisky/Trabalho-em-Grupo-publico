@@ -1,0 +1,83 @@
+"""Parte N, passo 2: a evidência linha a linha da união das duas listas da trava (COTAHIST com FATCOT e ESPECI, e as quantidades da tabela)."""
+import polars as pl
+from pathlib import Path
+c = pl.col
+O = Path('C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_n')
+SAIDA_C = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_c')
+TAB = {'v15_3': 'C:/motor_execucoes/privado_klmn/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+CLASSES = ('ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND')
+u = pl.read_parquet(O / 'uniao_trava.parquet').with_columns(c('lista_v15_3').fill_null(False), c('lista_v2_24').fill_null(False))
+cias = u['company_id'].unique().to_list()
+d = pl.read_parquet(O / 'cotahist_emissores_trava.parquet').with_columns(mes=c('data').dt.strftime('%Y-%m'), serie=c('codisi').str.slice(2, 9), em=c('codisi').str.slice(2, 4))
+dn = d.filter(c('totneg') > 0)
+mens = (dn.sort('data').group_by('em', 'codisi', 'serie', 'codneg', 'mes')
+        .agg(dias=c('data').n_unique(), negocios=c('totneg').sum(), qtd=c('quatot').sum(), volume=c('voltot').sum(), pmin=c('preult').min(), pmax=c('preult').max(),
+             ult=c('preult').last(), ult_data=c('data').last(), fatcot=c('fatcot').unique().sort().cast(pl.String).str.join('/'),
+             especi=c('especi').unique().sort().str.join('|')))
+mens.write_parquet(O / 'cotahist_mensal_emissores.parquet')
+def mes(am, k):
+    n = int(am[:4]) * 12 + int(am[5:7]) - 1 + k
+    return f'{n // 12:04d}-{n % 12 + 1:02d}'
+linhas = []
+for nome in ('v15_3', 'v2_24_bruta'):
+    cl = pl.read_parquet(SAIDA_C / f'classes_{nome}.parquet').filter(c('company_id').is_in(cias))
+    qcols = ['company_id', 'ano_mes'] + [f'q_{k}' for k in CLASSES]
+    tab = pl.scan_parquet(TAB[nome]).filter(c('company_id').is_in(cias) & (c('finalidade') == 'mensal')).select(qcols).collect()
+    qd = {(r['company_id'], r['ano_mes']): r for r in tab.iter_rows(named=True)}
+    flag = 'lista_v15_3' if nome == 'v15_3' else 'lista_v2_24'
+    for r in u.filter(c(flag)).iter_rows(named=True):
+        cid, am = r['company_id'], r['ano_mes']
+        if any(x['company_id'] == cid and x['ano_mes'] == am for x in linhas):
+            continue
+        g = cl.filter((c('company_id') == cid) & (c('ano_mes') == am))
+        me = g['me_documental'][0]
+        liq = g.filter(c('mais_liquida'))
+        mud = g.filter(c('origem').is_in(['passa_a_preco_proprio', 'passa_a_preco_da_mais_liquida']) & (c('preco_novo') != c('p_hoje')))
+        ref = g['preco_mais_liquida'][0]
+        ems = {s[:4] for x in g['series'].to_list() for s in (x or '').split(',') if s}
+        # o papel cujo último preço do mês é o preço de referência (pode ser a unit)
+        cand = mens.filter(c('em').is_in(list(ems)) & (c('mes') == am) & ((c('ult') * 100).round(0) == round((ref or -1) * 100)))
+        ref_papeis = ';'.join(f"{a} {b[6:9]} fatcot {f} especi {e} ult_data {dt}" for a, b, f, e, dt in cand.select('codneg', 'codisi', 'fatcot', 'especi', 'ult_data').iter_rows())
+        unit_no_mes = mens.filter(c('em').is_in(list(ems)) & (c('mes') == am) & (c('codisi').str.slice(6, 3) == 'CDA'))
+        jan = [mes(am, -i) for i in range(11, -1, -1)]
+        def hist(series):
+            h = mens.filter(c('serie').is_in(series) & c('mes').is_in(jan)).sort('mes')
+            return h
+        det = []
+        for m in mud.iter_rows(named=True):
+            ser = (m['series'] or '').split(',')
+            h = hist(ser)
+            hm = h.filter(c('mes') == am)
+            det.append({'classe': m['classe'], 'origem': m['origem'], 'q': m['q'], 'p_hoje': m['p_hoje'], 'preco_novo': m['preco_novo'], 'series': m['series'],
+                        'meses_ant': m['meses_anteriores_com_negocio'],
+                        'codneg': '/'.join(h['codneg'].unique().to_list()), 'fatcot': '/'.join(h['fatcot'].unique().to_list()),
+                        'especi_janela': '|'.join(sorted(set('|'.join(h['especi'].to_list()).split('|')))),
+                        'dias_mes': int(hm['dias'].sum()), 'negocios_mes': int(hm['negocios'].sum()), 'qtd_mes': int(hm['qtd'].sum()), 'volume_mes': float(hm['volume'].sum()),
+                        'pmin_mes': hm['pmin'].min(), 'pmax_mes': hm['pmax'].max(), 'ult_data': str(hm['ult_data'].max()),
+                        'pmin_janela': h['pmin'].min(), 'pmax_janela': h['pmax'].max(),
+                        'q_11m': (qd.get((cid, jan[0])) or {}).get('q_' + m['classe'])})
+        lser = [s for x in liq['series'].to_list() for s in (x or '').split(',') if s]
+        hl = hist(lser)
+        hlm = hl.filter(c('mes') == am)
+        lq = liq.row(0, named=True) if liq.height else {}
+        q_hoje = {k: qd[(cid, am)].get('q_' + k) for k in CLASSES if qd[(cid, am)].get('q_' + k)}
+        q_ant = {k: (qd.get((cid, jan[0])) or {}).get('q_' + k) for k in q_hoje}
+        base = {'company_id': cid, 'ano_mes': am, 'lista_v15_3': r['lista_v15_3'], 'lista_v2_24': r['lista_v2_24'], 'tabela_medida': nome, 'me_documental': me,
+                'caso': r['caso'] or r.get('caso_b'), 'preco_mais_liquida': ref, 'papel_do_preco_de_referencia': ref_papeis,
+                'unit_negocia_no_mes': ';'.join(f"{a} {p}" for a, p in unit_no_mes.select('codneg', 'ult').iter_rows()),
+                'liq_classe': lq.get('classe'), 'liq_series': ','.join(lser), 'liq_codneg': '/'.join(hl['codneg'].unique().to_list()), 'liq_p': lq.get('p_hoje'),
+                'liq_fatcot': '/'.join(hl['fatcot'].unique().to_list()), 'liq_especi_janela': '|'.join(sorted(set('|'.join(hl['especi'].to_list()).split('|')))),
+                'liq_dias_mes': int(hlm['dias'].sum()), 'liq_pmin_janela': hl['pmin'].min(), 'liq_pmax_janela': hl['pmax'].max(),
+                'q_hoje': str(q_hoje), 'q_11m_antes': str(q_ant),
+                'q_mudou_na_janela': any(q_ant.get(k) and abs(q_ant[k] / q_hoje[k] - 1) > 0.01 for k in q_hoje),
+                'n_classes_que_mudam': len(det)}
+        delta = sum(x['q'] * (x['preco_novo'] - x['p_hoje']) for x in det)
+        base['variacao'] = delta / me
+        for i, x in enumerate(det[:2]):
+            base |= {f'm{i+1}_{k}': v for k, v in x.items()}
+        linhas.append(base)
+ev = pl.DataFrame(linhas, infer_schema_length=None).sort('company_id', 'ano_mes')
+ev.write_csv(O / 'evidencia_bruta.csv'); ev.write_parquet(O / 'evidencia_bruta.parquet')
+print(ev.height, ev['company_id'].n_unique(), ev.group_by('lista_v15_3', 'lista_v2_24').len())
+import psutil; print('pico MB', psutil.Process().memory_info().peak_wset / 2**20)

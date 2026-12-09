@@ -1,0 +1,51 @@
+"""Parte K7: três contas pedidas na revisão final, só com os csv da parte K.
+1) opção (b) por data de entrega: pares em que o primeiro veredito (ITR 3T, pelo entrega3) difere do final (linha refeita chega depois);
+2) células por opção nas duas bases de contagem ("cita a linha" e "valor vem da linha");
+3) painel: células cuja data de conhecimento é a da linha do painel (o painel PIT guarda uma data de conhecimento por companhia e data)."""
+import json
+from pathlib import Path
+import polars as pl
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_k')
+V = pl.read_csv(OUT / 'k3_vereditos_pares.csv', infer_schema_length=None, schema_overrides={'account_code': pl.String})
+K1 = pl.read_csv(OUT / 'k1_pares.csv', infer_schema_length=None, schema_overrides={'account_code': pl.String}).select('doc_1T', 'doc_2T', 'consolidated', 'account_code', 'P3_json')
+V = V.join(K1, on=['doc_1T', 'doc_2T', 'consolidated', 'account_code'])
+rows = []
+for r in V.iter_rows(named=True):
+    p3 = json.loads(r['P3_json'])
+    d3 = min((x['entrega3'] for x in p3 if x.get('entrega3')), default=None)
+    says3 = 'preenche_implicado' if r['P3_sobre_6M'] == 'confirma_6M' else 'mantem_1T' if r['P3_sobre_6M'] == 'confirma_1T_mais_2T' else None
+    drow = min([d for d in (r['data_prova_1T_errado'], r['data_prova_seguinte_errado']) if d], default=None)
+    first = says3 if says3 and d3 and (drow is None or d3 < drow) else None  # o ITR 3T fala antes da linha refeita
+    wrong = first is not None and r['veredito'] != 'inconclusivo' and (first == 'preenche_implicado') != (r['veredito'] == 'primeiro_errado')
+    rows.append({'company_id': r['company_id'], 'consolidated': r['consolidated'], 'account_code': r['account_code'], 'doc_1T': r['doc_1T'], 'doc_2T': r['doc_2T'], 'na_pit': r['na_pit'],
+                 'veredito': r['veredito'], 'veredito_leitura': r['veredito_leitura'], 'entrega_2T': r['entrega_2T'], 'entrega_ITR_3T': d3, 'ITR_3T_diz': says3,
+                 'data_linha_refeita_ou_quadro': drow, 'primeiro_veredito_por_data': first, 'opcao_b_final': r['opcao_b'], 'erra_ate_a_linha_refeita': wrong,
+                 'dias_errado': (pl.Series([drow]).str.to_date()[0] - pl.Series([d3]).str.to_date()[0]).days if wrong and drow else None})
+B = pl.DataFrame(rows, infer_schema_length=None)
+B.write_csv(OUT / 'k7_opcao_b_por_data.csv')
+ind = V.filter((pl.col('P3_sobre_6M') == 'confirma_6M'))
+res = {'opcao_b_por_data': {'pares_em_que_o_ITR_3T_fala_primeiro': int(B['primeiro_veredito_por_data'].is_not_null().sum()),
+                            'erra_ate_a_linha_refeita': int(B['erra_ate_a_linha_refeita'].sum()), 'erra_ate_a_linha_refeita_pit': int(B.filter('na_pit')['erra_ate_a_linha_refeita'].sum()),
+                            'casos': B.filter('erra_ate_a_linha_refeita').select('company_id', 'account_code', 'consolidated', 'entrega_ITR_3T', 'data_linha_refeita_ou_quadro', 'dias_errado', 'opcao_b_final').to_dicts()},
+       'ITR_3T_confirma_6M': {'pares': ind.height, 'certos_com_veredito_independente': ind.filter((pl.col('veredito') == 'primeiro_errado') & (pl.col('veredito_leitura').fill_null('') == '')).height,
+                              'certos_com_leitura_manual_que_cita_o_ITR_3T': ind.filter((pl.col('veredito') == 'primeiro_errado') & (pl.col('veredito_leitura').fill_null('') != '')).height,
+                              'errados': ind.filter(pl.col('veredito') == 'seguinte_errado').height}}
+simp = lambda v: v if '|' not in v else 'misto'
+for visao in ('pit', 'restated'):
+    C = pl.read_csv(OUT / f'k4_celulas_{visao}.csv', infer_schema_length=None, schema_overrides={'valor_no_painel': pl.String, 'valor_na_base': pl.String, 'valor': pl.String})
+    C = C.with_columns(pl.col('veredito').map_elements(simp, return_dtype=pl.String).alias('v'), pl.col('opcao_b').map_elements(simp, return_dtype=pl.String).alias('b'),
+                       (pl.col('valor').is_not_null() & (pl.col('valor_vem_de_rota_com_a_linha').fill_null(False) | (~pl.col('variable').str.ends_with('_ttm') & pl.col('e_componente_direto')))).alias('vem'),
+                       (pl.col('na_base') & (pl.col('valor_na_base') != 'coluna_ausente')).fill_null(False).alias('base'),
+                       (pl.col('no_painel') & (pl.col('valor_no_painel') != 'coluna_ausente')).alias('painel_col'))
+    kd = C['painel_mesma_data_de_conhecimento'] if C['painel_mesma_data_de_conhecimento'].dtype == pl.Boolean else pl.Series([None] * C.height, dtype=pl.Boolean)
+    C = C.with_columns((pl.col('painel_col') & (kd if visao == 'pit' else pl.lit(True))).fill_null(False).alias('painel'))
+    A = C.filter(pl.col('momento') == 'depois_do_ITR_2T')
+    cell = lambda f: {'cita': f.height, 'cita_painel': int(f['painel'].sum()), 'cita_base': int(f['base'].sum()), 'vem': int(f['vem'].sum()),
+                      'vem_painel': int((f['vem'] & f['painel']).sum()), 'vem_base': int((f['vem'] & f['base']).sum())}
+    res[visao] = {'chaves_companhia_data_variavel': C.select(pl.struct('company_id', 'reference_date', 'variable').alias('k'))['k'].n_unique(), 'celulas': C.height,
+                  'todas': cell(C), 'antes_do_ITR_2T': cell(C.filter(pl.col('momento') == 'antes_do_ITR_2T')), 'depois_do_ITR_2T': cell(A),
+                  'depois_por_veredito': {k: cell(A.filter(pl.col('v') == k)) for k in sorted(A['v'].unique())},
+                  'depois_por_decisao_da_opcao_b': {k: cell(A.filter(pl.col('b') == k)) for k in sorted(A['b'].unique())},
+                  'vem_por_momento_e_veredito_no_painel': {f'{m}|{v}': n for m, v, n in C.filter(pl.col('vem') & pl.col('painel')).group_by('momento', 'v').len().sort('momento', 'v').iter_rows()}}
+(OUT / 'resumo_k7.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, default=str))

@@ -1,0 +1,42 @@
+"""Parte N, passo 3: os documentos do PC sobre os direitos de cada classe (FRE dos dados abertos, tabela direito_acao, lida em memória do zip)
+e os eventos da B3 (grupamento, desdobramento, bonificação) dos emissores da trava."""
+import csv, io, json, sys, zipfile, hashlib, glob
+from pathlib import Path
+import polars as pl
+O = Path('C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_n')
+FRE = Path('C:/motor_execucoes/fre_capital_20261207')
+u = pl.read_parquet(O / 'uniao_trava.parquet')
+cvm = {int(x[-6:]): x for x in u['company_id'].unique().to_list()}
+reg = json.loads((FRE / 'fre_baixados.json').read_text('utf8'))['anos']
+linhas, docs, shas, tem = [], [], {}, {}
+for zp in sorted(glob.glob(str(FRE / 'fre_cia_aberta_20*.zip'))):
+    ano = zp[-8:-4]
+    h = hashlib.sha256(Path(zp).read_bytes()).hexdigest()
+    shas[ano] = {'arquivo': Path(zp).name, 'sha256': h, 'confere_com_fre_baixados': h == reg.get(ano, {}).get('sha256')}
+    z = zipfile.ZipFile(zp)
+    idx = {}
+    with z.open(f'fre_cia_aberta_{ano}.csv') as f:
+        for r in csv.DictReader(io.TextIOWrapper(f, encoding='latin1'), delimiter=';'):
+            if int(r['CD_CVM']) in cvm:
+                idx[r['ID_DOC']] = r
+                docs.append({'company_id': cvm[int(r['CD_CVM'])], 'ano_zip': ano, **{k: r[k] for k in ('DENOM_CIA', 'DT_REFER', 'VERSAO', 'ID_DOC', 'DT_RECEB')}})
+    nome = f'fre_cia_aberta_direito_acao_{ano}.csv'
+    tem[ano] = nome in z.namelist()
+    if not tem[ano]:
+        continue
+    with z.open(nome) as f:
+        for r in csv.DictReader(io.TextIOWrapper(f, encoding='latin1'), delimiter=';'):
+            d = idx.get(r['ID_Documento'])
+            if d is None:
+                continue
+            linhas.append({'company_id': cvm[int(d['CD_CVM'])], 'ano_zip': ano, 'id_doc': r['ID_Documento'], 'versao': r['Versao'], 'dt_receb': d['DT_RECEB'],
+                           'especie': r['Especie_Acao'], 'classe': r['Classe_Acao_Preferencial'], 'dividendo': r['Direito_Dividendo'], 'voto': r['Direito_Voto'],
+                           'conversibilidade': r['Conversibilidade'], 'condicao_conversibilidade': r['Condicao_Conversibilidade_Efeito_Capital_Social'],
+                           'reembolso': r['Caracteristicas_Reembolso_Capital'], 'outras': r['Outras_Caracteristicas_Relevantes']})
+pl.DataFrame(linhas).write_csv(O / 'fre_direito_acao.csv')
+pl.DataFrame(docs).write_csv(O / 'fre_documentos.csv')
+(O / 'fre_zips_sha256.json').write_text(json.dumps({'zips': shas, 'tem_direito_acao': tem}, indent=1), 'utf8')
+print(len(linhas), len(docs), tem, all(v['confere_com_fre_baixados'] for v in shas.values()))
+ev = pl.read_parquet('C:/motor_execucoes/ff3_v2_24_insumos_20261207/eventos_b3_20261207_corte/eventos_acoes.parquet')
+print(ev.schema); print(ev.head(3))
+import psutil; print('pico MB', psutil.Process().memory_info().peak_wset / 2**20)

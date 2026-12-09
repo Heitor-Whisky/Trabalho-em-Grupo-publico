@@ -1,0 +1,259 @@
+cd_cvm,denom,setor_cvm,reference_date,knowledge_date,capex_intangible_ttm,capex_intangible_ttm_status,capex_ttm,capex_ttm_status,capex_extended_ttm,fcf_ttm,contr_bruto_ttm,contr_mista_ttm,finc_ttm,intang_zero_por_ausencia
+002437,CENTRAIS ELET BRAS S.A. - ELETROBRAS,Emp. Adm. Part. - Energia Elétrica,2015-12-31,2016-03-31,384307000.0,principal,4524198000.0,principal,4524198000.0,2456277000.0,0.0,0.0,0.0,false
+002437,CENTRAIS ELET BRAS S.A. - ELETROBRAS,Emp. Adm. Part. - Energia Elétrica,2016-12-31,2017-03-27,79076000.0,principal,1770165000.0,principal,1770165000.0,118573000.0,0.0,0.0,0.0,false
+002437,CENTRAIS ELET BRAS S.A. - ELETROBRAS,Emp. Adm. Part. - Energia Elétrica,2017-12-31,2018-03-27,70317000.0,principal,1300498000.0,principal,1300498000.0,1085071000.0,0.0,0.0,0.0,false
+002437,CENTRAIS ELET BRAS S.A. - ELETROBRAS,Emp. Adm. Part. - Energia Elétrica,2018-12-31,2019-03-27,129039000.0,principal,1261045000.0,principal,1261045000.0,1149116000.0,0.0,0.0,0.0,false
+002437,CENTRAIS ELET BRAS S.A. - ELETROBRAS,Emp. Adm. Part. - Energia Elétrica,2019-12-31,2020-03-27,65550000.0,principal,2020202000.0,principal,2020202000.0,-2106531000.0,0.0,0.0,0.0,false
+002437,CENTRAIS ELET BRAS S.A. - ELETROBRAS,Emp. Adm. Part. - Energia Elétrica,2020-12-31,2021-03-19,142003000.0,principal,2396789000.0,principal,2396789000.0,1801930000.0,0.0,0.0,0.0,false
+002437,CENTRAIS ELET BRAS S.A. - ELETROBRAS,Emp. Adm. Part. - Energia Elétrica,2021-12-31,2022-03-18,118805000.0,principal,2692244000.0,principal,2692244000.0,5538361000.0,0.0,0.0,0.0,false
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,Energia Elétrica,2015-12-31,2016-03-30,956798000.0,principal,1082506000.0,principal,1082506000.0,1924730000.0,0.0,0.0,,false
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,Energia Elétrica,2016-12-31,2017-04-11,1020864000.0,principal,1140707000.0,principal,1140707000.0,72676000.0,0.0,0.0,0.0,false
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,Energia Elétrica,2017-12-31,2018-03-29,1033935000.0,principal,1117001000.0,principal,1117001000.0,-537426000.0,0.0,0.0,0.0,false
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,Energia Elétrica,2018-12-31,2019-04-01,29818000.0,principal,106816000.0,principal,,900996000.0,770577000.0,0.0,0.0,false
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,Energia Elétrica,2019-12-31,2020-03-19,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,1856308000.0,,false
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,Energia Elétrica,2020-12-31,2021-03-30,40980000.0,principal,174025000.0,principal,,8435082000.0,1363564000.0,0.0,0.0,false
+002453,CIA ENERGETICA DE MINAS GERAIS - CEMIG,Energia Elétrica,2021-12-31,2022-03-29,50849000.0,principal,233367000.0,principal,,3449990000.0,1798296000.0,0.0,0.0,false
+002461,CENTRAIS ELET DE SANTA CATARINA S.A.,Energia Elétrica,2015-12-31,2016-03-29,,unavailable_mapping_or_source,339808000.0,principal,339808000.0,304178000.0,0.0,0.0,0.0,false
+002461,CENTRAIS ELET DE SANTA CATARINA S.A.,Energia Elétrica,2016-12-31,2017-03-28,,unavailable_mapping_or_source,375155000.0,principal,375155000.0,374994000.0,0.0,0.0,,false
+002461,CENTRAIS ELET DE SANTA CATARINA S.A.,Energia Elétrica,2017-12-31,2018-03-29,,unavailable_mapping_or_source,,restricted_quality_or_temporal,,,0.0,0.0,,false
+002461,CENTRAIS ELET DE SANTA CATARINA S.A.,Energia Elétrica,2018-12-31,2019-03-29,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,,false
+002461,CENTRAIS ELET DE SANTA CATARINA S.A.,Energia Elétrica,2019-12-31,2020-03-27,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+002461,CENTRAIS ELET DE SANTA CATARINA S.A.,Energia Elétrica,2020-12-31,2021-03-12,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+002461,CENTRAIS ELET DE SANTA CATARINA S.A.,Energia Elétrica,2021-12-31,2022-03-11,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+002577,CESP - CIA ENERGETICA DE SAO PAULO,Energia Elétrica,2015-12-31,2016-03-24,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+002577,CESP - CIA ENERGETICA DE SAO PAULO,Energia Elétrica,2016-12-31,2017-03-24,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+002577,CESP - CIA ENERGETICA DE SAO PAULO,Energia Elétrica,2017-12-31,2018-03-21,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+002577,CESP - CIA ENERGETICA DE SAO PAULO,Energia Elétrica,2018-12-31,2019-03-22,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+002577,CESP - CIA ENERGETICA DE SAO PAULO,Energia Elétrica,2019-12-31,2020-02-17,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+002577,CESP - CIA ENERGETICA DE SAO PAULO,Energia Elétrica,2020-12-31,2021-03-29,2842000.0,principal,13321000.0,principal,13321000.0,629810000.0,0.0,0.0,0.0,false
+002577,CESP - CIA ENERGETICA DE SAO PAULO,Energia Elétrica,2021-12-31,2022-03-28,790000.0,principal,7801000.0,principal,7801000.0,617596000.0,0.0,0.0,0.0,false
+003050,AMPLA ENERGIA E SERVICOS S.A.,Energia Elétrica,2015-12-31,2016-02-11,,unavailable_mapping_or_source,780829000.0,principal,780829000.0,-470021000.0,0.0,0.0,0.0,false
+003050,AMPLA ENERGIA E SERVICOS S.A.,Energia Elétrica,2016-12-31,2017-02-22,,unavailable_mapping_or_source,888633000.0,principal,888633000.0,-219339000.0,0.0,0.0,0.0,false
+003050,AMPLA ENERGIA E SERVICOS S.A.,Energia Elétrica,2017-12-31,2018-02-27,,unavailable_mapping_or_source,1083534000.0,principal,1083534000.0,-572718000.0,0.0,0.0,0.0,false
+003050,AMPLA ENERGIA E SERVICOS S.A.,Energia Elétrica,2018-12-31,2019-02-26,,unavailable_mapping_or_source,678560000.0,principal,678560000.0,-177547000.0,0.0,0.0,0.0,false
+003050,AMPLA ENERGIA E SERVICOS S.A.,Energia Elétrica,2019-12-31,2020-02-21,,unavailable_mapping_or_source,,unavailable_mapping_or_source,729248000.0,,0.0,729248000.0,0.0,false
+003050,AMPLA ENERGIA E SERVICOS S.A.,Energia Elétrica,2020-12-31,2021-02-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,846639000.0,,0.0,846639000.0,0.0,false
+003050,AMPLA ENERGIA E SERVICOS S.A.,Energia Elétrica,2021-12-31,2022-02-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,1132486000.0,,0.0,1132486000.0,0.0,false
+003190,REDE ENERGIA PARTICIPAÇÕES S.A.,Energia Elétrica,2015-12-31,2016-03-22,,unavailable_mapping_or_source,929972000.0,principal,929972000.0,-286151000.0,0.0,0.0,0.0,false
+003190,REDE ENERGIA PARTICIPAÇÕES S.A.,Energia Elétrica,2016-12-31,2017-03-23,,unavailable_mapping_or_source,1059190000.0,principal,1059190000.0,41889000.0,0.0,0.0,0.0,false
+003190,REDE ENERGIA PARTICIPAÇÕES S.A.,Energia Elétrica,2017-12-31,2018-03-15,,unavailable_mapping_or_source,937266000.0,principal,937266000.0,-258684000.0,0.0,0.0,0.0,false
+003190,REDE ENERGIA PARTICIPAÇÕES S.A.,Energia Elétrica,2018-12-31,2019-03-21,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,1192907000.0,0.0,false
+003190,REDE ENERGIA PARTICIPAÇÕES S.A.,Energia Elétrica,2019-12-31,2020-03-12,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,1457096000.0,0.0,false
+003190,REDE ENERGIA PARTICIPAÇÕES S.A.,Energia Elétrica,2020-12-31,2021-03-11,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,879870000.0,0.0,false
+003190,REDE ENERGIA PARTICIPAÇÕES S.A.,Energia Elétrica,2021-12-31,2022-03-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,1366474000.0,0.0,false
+003204,CPFL TRANSMISSÃO S.A.,Energia Elétrica,2015-12-31,2016-03-29,1138000.0,principal,434986000.0,principal,434986000.0,182603000.0,0.0,0.0,,false
+003204,CPFL TRANSMISSÃO S.A.,Energia Elétrica,2016-12-31,2017-03-28,1017000.0,principal,214532000.0,principal,214532000.0,-60121000.0,0.0,0.0,,false
+003204,CPFL TRANSMISSÃO S.A.,Energia Elétrica,2017-12-31,2018-03-27,26475000.0,principal,343131000.0,principal,343131000.0,166858000.0,0.0,0.0,,false
+003204,CPFL TRANSMISSÃO S.A.,Energia Elétrica,2018-12-31,2019-03-26,17616000.0,principal,58433000.0,principal,58433000.0,-218918000.0,0.0,0.0,0.0,false
+003204,CPFL TRANSMISSÃO S.A.,Energia Elétrica,2019-12-31,2020-03-30,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+003204,CPFL TRANSMISSÃO S.A.,Energia Elétrica,2020-12-31,2021-04-09,819000.0,principal,5643000.0,principal,72677000.0,400345000.0,67034000.0,0.0,0.0,false
+003204,CPFL TRANSMISSÃO S.A.,Energia Elétrica,2021-12-31,2022-03-17,974000.0,principal,,restricted_quality_or_temporal,,,179748000.0,0.0,0.0,false
+008192,TREVISA INVESTIMENTOS S.A.,Emp. Adm. Part. - Sem Setor Principal,2015-12-31,2016-03-21,92000.0,principal,32041000.0,principal,32810000.0,-11778000.0,0.0,0.0,0.0,false
+008192,TREVISA INVESTIMENTOS S.A.,Emp. Adm. Part. - Sem Setor Principal,2016-12-31,2017-03-22,82000.0,principal,20953000.0,principal,21819000.0,-371000.0,0.0,0.0,0.0,false
+008192,TREVISA INVESTIMENTOS S.A.,Emp. Adm. Part. - Sem Setor Principal,2017-12-31,2018-03-22,27000.0,principal,14467000.0,principal,15311000.0,12551000.0,0.0,0.0,0.0,false
+008192,TREVISA INVESTIMENTOS S.A.,Emp. Adm. Part. - Sem Setor Principal,2018-12-31,2019-03-26,24000.0,principal,13009000.0,principal,13939000.0,16722000.0,0.0,0.0,0.0,false
+008192,TREVISA INVESTIMENTOS S.A.,Emp. Adm. Part. - Sem Setor Principal,2019-12-31,2020-03-25,119000.0,principal,20833000.0,principal,21606000.0,18106000.0,0.0,0.0,0.0,false
+008192,TREVISA INVESTIMENTOS S.A.,Emp. Adm. Part. - Sem Setor Principal,2020-12-31,2021-03-22,22000.0,principal,5262000.0,principal,5262000.0,-5715000.0,0.0,0.0,0.0,false
+008192,TREVISA INVESTIMENTOS S.A.,Emp. Adm. Part. - Sem Setor Principal,2021-12-31,2022-03-25,28000.0,principal,33720000.0,principal,,3838000.0,1354000.0,0.0,0.0,false
+009512,PETROLEO BRASILEIRO S.A. PETROBRAS,Petróleo e Gás,2015-12-31,2016-03-21,,unavailable_mapping_or_source,71311000000.0,principal,71311000000.0,15096000000.0,0.0,0.0,0.0,false
+009512,PETROLEO BRASILEIRO S.A. PETROBRAS,Petróleo e Gás,2016-12-31,2017-03-24,,unavailable_mapping_or_source,49289000000.0,principal,49289000000.0,40420000000.0,0.0,0.0,0.0,false
+009512,PETROLEO BRASILEIRO S.A. PETROBRAS,Petróleo e Gás,2017-12-31,2018-03-16,,unavailable_mapping_or_source,43614000000.0,principal,43614000000.0,42853000000.0,0.0,0.0,0.0,false
+009512,PETROLEO BRASILEIRO S.A. PETROBRAS,Petróleo e Gás,2018-12-31,2019-02-27,,unavailable_mapping_or_source,43987000000.0,principal,43987000000.0,51859000000.0,0.0,0.0,0.0,false
+009512,PETROLEO BRASILEIRO S.A. PETROBRAS,Petróleo e Gás,2019-12-31,2020-02-19,,unavailable_mapping_or_source,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+009512,PETROLEO BRASILEIRO S.A. PETROBRAS,Petróleo e Gás,2020-12-31,2021-03-22,,unavailable_mapping_or_source,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+009512,PETROLEO BRASILEIRO S.A. PETROBRAS,Petróleo e Gás,2021-12-31,2022-02-23,,unavailable_mapping_or_source,34134000000.0,principal,34134000000.0,168992000000.0,0.0,0.0,0.0,false
+014176,ELETROPAULO METROP. ELET. SAO PAULO S.A.,Energia Elétrica,2015-12-31,2016-02-25,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014176,ELETROPAULO METROP. ELET. SAO PAULO S.A.,Energia Elétrica,2016-12-31,2017-02-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014176,ELETROPAULO METROP. ELET. SAO PAULO S.A.,Energia Elétrica,2017-12-31,2018-03-26,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014176,ELETROPAULO METROP. ELET. SAO PAULO S.A.,Energia Elétrica,2018-12-31,2019-02-26,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014176,ELETROPAULO METROP. ELET. SAO PAULO S.A.,Energia Elétrica,2019-12-31,2020-02-20,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014176,ELETROPAULO METROP. ELET. SAO PAULO S.A.,Energia Elétrica,2020-12-31,2021-02-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,958999000.0,,0.0,958999000.0,0.0,false
+014176,ELETROPAULO METROP. ELET. SAO PAULO S.A.,Energia Elétrica,2021-12-31,2022-02-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,1547203000.0,,0.0,1547203000.0,0.0,false
+014311,CIA PARANAENSE DE ENERGIA - COPEL,Energia Elétrica,2015-12-31,2016-03-17,968802000.0,principal,1721331000.0,principal,1721331000.0,-400603000.0,0.0,0.0,0.0,false
+014311,CIA PARANAENSE DE ENERGIA - COPEL,Energia Elétrica,2016-12-31,2017-03-28,928727000.0,principal,2213163000.0,principal,2213163000.0,-736345000.0,0.0,0.0,0.0,false
+014311,CIA PARANAENSE DE ENERGIA - COPEL,Energia Elétrica,2017-12-31,2018-05-14,806240000.0,principal,2011748000.0,principal,2011748000.0,-1022542000.0,0.0,0.0,0.0,false
+014311,CIA PARANAENSE DE ENERGIA - COPEL,Energia Elétrica,2018-12-31,2019-03-28,7589000.0,principal,1496656000.0,principal,2289491000.0,274315000.0,792835000.0,0.0,0.0,false
+014311,CIA PARANAENSE DE ENERGIA - COPEL,Energia Elétrica,2019-12-31,2020-03-25,5032000.0,principal,548162000.0,principal,1590255000.0,2396844000.0,1042093000.0,0.0,0.0,false
+014311,CIA PARANAENSE DE ENERGIA - COPEL,Energia Elétrica,2020-12-31,2021-03-17,10225000.0,principal,236550000.0,principal,1586238000.0,3704294000.0,1349688000.0,0.0,,false
+014311,CIA PARANAENSE DE ENERGIA - COPEL,Energia Elétrica,2021-12-31,2022-03-22,4546000.0,principal,342683000.0,principal,1825468000.0,3044149000.0,1482785000.0,0.0,0.0,false
+014362,CIA ENERGETICA DE PERNAMBUCO - CELPE,Energia Elétrica,2015-12-31,2016-02-22,516082000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+014362,CIA ENERGETICA DE PERNAMBUCO - CELPE,Energia Elétrica,2016-12-31,2017-02-22,796212000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+014362,CIA ENERGETICA DE PERNAMBUCO - CELPE,Energia Elétrica,2017-12-31,2018-02-19,716156000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014362,CIA ENERGETICA DE PERNAMBUCO - CELPE,Energia Elétrica,2018-12-31,2019-02-14,746689000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014362,CIA ENERGETICA DE PERNAMBUCO - CELPE,Energia Elétrica,2019-12-31,2020-02-17,0.0,principal,0.0,principal,,568359000.0,739603.0,0.0,0.0,true
+014362,CIA ENERGETICA DE PERNAMBUCO - CELPE,Energia Elétrica,2020-12-31,2021-02-09,0.0,principal,0.0,principal,,833000000.0,730000000.0,0.0,0.0,true
+014362,CIA ENERGETICA DE PERNAMBUCO - CELPE,Energia Elétrica,2021-12-31,2022-02-17,0.0,principal,0.0,principal,,-376000000.0,750000000.0,0.0,0.0,true
+014443,CIA SANEAMENTO BASICO EST SAO PAULO,"Saneamento, Serv. Água e Gás",2015-12-31,2016-03-25,2397352000.0,principal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+014443,CIA SANEAMENTO BASICO EST SAO PAULO,"Saneamento, Serv. Água e Gás",2016-12-31,2017-03-27,2108167000.0,principal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+014443,CIA SANEAMENTO BASICO EST SAO PAULO,"Saneamento, Serv. Água e Gás",2017-12-31,2018-03-27,1957780000.0,principal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+014443,CIA SANEAMENTO BASICO EST SAO PAULO,"Saneamento, Serv. Água e Gás",2018-12-31,2019-03-28,,unavailable_mapping_or_source,,unavailable_mapping_or_source,2132559000.0,,0.0,2132559000.0,0.0,false
+014443,CIA SANEAMENTO BASICO EST SAO PAULO,"Saneamento, Serv. Água e Gás",2019-12-31,2020-03-27,,unavailable_mapping_or_source,,unavailable_mapping_or_source,3195247000.0,,0.0,3195247000.0,0.0,false
+014443,CIA SANEAMENTO BASICO EST SAO PAULO,"Saneamento, Serv. Água e Gás",2020-12-31,2021-03-25,,unavailable_mapping_or_source,,unavailable_mapping_or_source,3299657000.0,,0.0,3299657000.0,0.0,false
+014443,CIA SANEAMENTO BASICO EST SAO PAULO,"Saneamento, Serv. Água e Gás",2021-12-31,2022-03-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,3696669000.0,,0.0,3696669000.0,0.0,false
+014451,COMPANHIA ENERGÉTICA DE BRASÍLIA - CEB,Energia Elétrica,2015-12-31,2016-03-30,,unavailable_mapping_or_source,,unavailable_mapping_or_source,19212000.0,,0.0,0.0,0.0,false
+014451,COMPANHIA ENERGÉTICA DE BRASÍLIA - CEB,Energia Elétrica,2016-12-31,2017-03-28,,unavailable_mapping_or_source,,unavailable_mapping_or_source,39617000.0,,0.0,0.0,0.0,false
+014451,COMPANHIA ENERGÉTICA DE BRASÍLIA - CEB,Energia Elétrica,2017-12-31,2018-03-29,,unavailable_mapping_or_source,,unavailable_mapping_or_source,59847000.0,,0.0,0.0,0.0,false
+014451,COMPANHIA ENERGÉTICA DE BRASÍLIA - CEB,Energia Elétrica,2018-12-31,2019-03-29,,unavailable_mapping_or_source,,unavailable_mapping_or_source,63288000.0,,0.0,0.0,0.0,false
+014451,COMPANHIA ENERGÉTICA DE BRASÍLIA - CEB,Energia Elétrica,2019-12-31,2020-03-26,,unavailable_mapping_or_source,,unavailable_mapping_or_source,39373000.0,,0.0,0.0,0.0,false
+014451,COMPANHIA ENERGÉTICA DE BRASÍLIA - CEB,Energia Elétrica,2020-12-31,2021-03-26,,unavailable_mapping_or_source,,unavailable_mapping_or_source,4090000.0,,0.0,0.0,0.0,false
+014451,COMPANHIA ENERGÉTICA DE BRASÍLIA - CEB,Energia Elétrica,2021-12-31,2022-03-25,,unavailable_mapping_or_source,,unavailable_mapping_or_source,4328000.0,,0.0,0.0,,false
+014524,CIA ELETRICIDADE EST. DA BAHIA - COELBA,Energia Elétrica,2015-12-31,2016-02-22,914967000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+014524,CIA ELETRICIDADE EST. DA BAHIA - COELBA,Energia Elétrica,2016-12-31,2017-02-22,1188697000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+014524,CIA ELETRICIDADE EST. DA BAHIA - COELBA,Energia Elétrica,2017-12-31,2018-02-19,1793701000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014524,CIA ELETRICIDADE EST. DA BAHIA - COELBA,Energia Elétrica,2018-12-31,2019-02-14,1758675000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+014524,CIA ELETRICIDADE EST. DA BAHIA - COELBA,Energia Elétrica,2019-12-31,2020-02-17,0.0,principal,0.0,principal,,1454272000.0,2140982000.0,0.0,0.0,true
+014524,CIA ELETRICIDADE EST. DA BAHIA - COELBA,Energia Elétrica,2020-12-31,2021-02-09,0.0,principal,0.0,principal,,1678000000.0,1961000000.0,0.0,0.0,true
+014524,CIA ELETRICIDADE EST. DA BAHIA - COELBA,Energia Elétrica,2021-12-31,2022-02-17,0.0,principal,0.0,principal,,752000000.0,2448000000.0,0.0,0.0,true
+014605,ENERGISA MATO GROSSO-DISTRIBUIDORA DE ENERGIA S/A,Energia Elétrica,2015-12-31,2016-03-22,,unavailable_mapping_or_source,361173000.0,principal,361173000.0,-106062000.0,0.0,0.0,0.0,false
+014605,ENERGISA MATO GROSSO-DISTRIBUIDORA DE ENERGIA S/A,Energia Elétrica,2016-12-31,2017-03-23,,unavailable_mapping_or_source,532848000.0,principal,532848000.0,-25804000.0,0.0,0.0,0.0,false
+014605,ENERGISA MATO GROSSO-DISTRIBUIDORA DE ENERGIA S/A,Energia Elétrica,2017-12-31,2018-03-14,,unavailable_mapping_or_source,437743000.0,principal,437743000.0,-256429000.0,0.0,0.0,0.0,false
+014605,ENERGISA MATO GROSSO-DISTRIBUIDORA DE ENERGIA S/A,Energia Elétrica,2018-12-31,2019-03-19,,unavailable_mapping_or_source,,unavailable_mapping_or_source,521379000.0,,0.0,521379000.0,0.0,false
+014605,ENERGISA MATO GROSSO-DISTRIBUIDORA DE ENERGIA S/A,Energia Elétrica,2019-12-31,2020-03-12,,unavailable_mapping_or_source,,unavailable_mapping_or_source,732481000.0,,0.0,732481000.0,0.0,false
+014605,ENERGISA MATO GROSSO-DISTRIBUIDORA DE ENERGIA S/A,Energia Elétrica,2020-12-31,2021-03-11,,unavailable_mapping_or_source,,unavailable_mapping_or_source,363572000.0,,0.0,363572000.0,0.0,false
+014605,ENERGISA MATO GROSSO-DISTRIBUIDORA DE ENERGIA S/A,Energia Elétrica,2021-12-31,2022-03-17,,unavailable_mapping_or_source,,unavailable_mapping_or_source,535889000.0,,0.0,535889000.0,,false
+014869,CIA ENERGETICA DO CEARA - COELCE,Energia Elétrica,2015-12-31,2016-02-04,,unavailable_mapping_or_source,426880000.0,principal,426880000.0,47414000.0,0.0,0.0,0.0,false
+014869,CIA ENERGETICA DO CEARA - COELCE,Energia Elétrica,2016-12-31,2017-02-22,,unavailable_mapping_or_source,512641000.0,principal,512641000.0,548953000.0,0.0,0.0,0.0,false
+014869,CIA ENERGETICA DO CEARA - COELCE,Energia Elétrica,2017-12-31,2018-02-27,,unavailable_mapping_or_source,714817000.0,principal,714817000.0,31984000.0,0.0,0.0,0.0,false
+014869,CIA ENERGETICA DO CEARA - COELCE,Energia Elétrica,2018-12-31,2019-02-26,,unavailable_mapping_or_source,891473000.0,principal,891473000.0,-459558000.0,0.0,0.0,0.0,false
+014869,CIA ENERGETICA DO CEARA - COELCE,Energia Elétrica,2019-12-31,2020-02-20,,unavailable_mapping_or_source,,unavailable_mapping_or_source,735906000.0,,0.0,735906000.0,0.0,false
+014869,CIA ENERGETICA DO CEARA - COELCE,Energia Elétrica,2020-12-31,2021-02-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,974132000.0,,0.0,974132000.0,0.0,false
+014869,CIA ENERGETICA DO CEARA - COELCE,Energia Elétrica,2021-12-31,2022-02-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,1167941000.0,,0.0,1167941000.0,0.0,false
+015253,ENERGISA S.A.,Emp. Adm. Part. - Energia Elétrica,2015-12-31,2016-03-22,0.0,principal,1255827000.0,principal,1255827000.0,-197175000.0,0.0,0.0,0.0,false
+015253,ENERGISA S.A.,Emp. Adm. Part. - Energia Elétrica,2016-12-31,2017-03-23,0.0,principal,1321267000.0,principal,1321267000.0,443784000.0,0.0,0.0,0.0,false
+015253,ENERGISA S.A.,Emp. Adm. Part. - Energia Elétrica,2017-12-31,2018-03-14,,unavailable_mapping_or_source,1303492000.0,principal,1303492000.0,-54211000.0,0.0,0.0,0.0,false
+015253,ENERGISA S.A.,Emp. Adm. Part. - Energia Elétrica,2018-12-31,2019-03-21,188862000.0,principal,,restricted_quality_or_temporal,,,0.0,1526338000.0,0.0,false
+015253,ENERGISA S.A.,Emp. Adm. Part. - Energia Elétrica,2019-12-31,2020-03-18,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,2507098000.0,0.0,false
+015253,ENERGISA S.A.,Emp. Adm. Part. - Energia Elétrica,2020-12-31,2021-03-11,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,2132968000.0,,false
+015253,ENERGISA S.A.,Emp. Adm. Part. - Energia Elétrica,2021-12-31,2022-03-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,2619244000.0,,false
+015539,NEOENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2015-12-31,2016-02-22,1707901000.0,principal,1996270000.0,principal,1996270000.0,412820000.0,0.0,0.0,,false
+015539,NEOENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2016-12-31,2017-02-22,2234687000.0,principal,2675913000.0,principal,2675913000.0,-1199629000.0,0.0,0.0,,false
+015539,NEOENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2017-12-31,2018-02-26,2984642000.0,principal,3802648000.0,principal,3802648000.0,-3187116000.0,0.0,0.0,,false
+015539,NEOENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2018-12-31,2019-02-14,3587854000.0,principal,3990469000.0,principal,3990469000.0,-2662024000.0,0.0,0.0,,false
+015539,NEOENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2019-12-31,2020-02-17,6619000.0,principal,427061000.0,principal,,2982587000.0,3881449000.0,0.0,0.0,false
+015539,NEOENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2020-12-31,2021-02-09,,restricted_quality_or_temporal,994000000.0,principal,,2549000000.0,3738000000.0,0.0,0.0,false
+015539,NEOENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2021-12-31,2022-02-17,,restricted_quality_or_temporal,2998000000.0,principal,,-2866000000.0,4637000000.0,0.0,0.0,false
+015636,CIA GAS DE SAO PAULO - COMGAS,"Emp. Adm. Part. - Saneamento, Serv. Água e Gás",2015-12-31,2016-02-18,521313000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+015636,CIA GAS DE SAO PAULO - COMGAS,"Emp. Adm. Part. - Saneamento, Serv. Água e Gás",2016-12-31,2017-02-15,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+015636,CIA GAS DE SAO PAULO - COMGAS,"Emp. Adm. Part. - Saneamento, Serv. Água e Gás",2017-12-31,2018-02-22,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+015636,CIA GAS DE SAO PAULO - COMGAS,"Emp. Adm. Part. - Saneamento, Serv. Água e Gás",2018-12-31,2019-02-13,531739000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+015636,CIA GAS DE SAO PAULO - COMGAS,"Emp. Adm. Part. - Saneamento, Serv. Água e Gás",2019-12-31,2020-02-14,775769000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+015636,CIA GAS DE SAO PAULO - COMGAS,"Emp. Adm. Part. - Saneamento, Serv. Água e Gás",2020-12-31,2021-02-10,991715000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+015636,CIA GAS DE SAO PAULO - COMGAS,"Emp. Adm. Part. - Saneamento, Serv. Água e Gás",2021-12-31,2022-02-17,1027003000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+016993,EMAE - EMPRESA METROP. DE AGUAS E ENERGIA S.A.,Energia Elétrica,2015-12-31,2016-03-24,0.0,principal,3035000.0,principal,3035000.0,-33862000.0,0.0,0.0,11917000.0,false
+016993,EMAE - EMPRESA METROP. DE AGUAS E ENERGIA S.A.,Energia Elétrica,2016-12-31,2017-03-24,594000.0,principal,1474000.0,principal,1474000.0,-42015000.0,0.0,0.0,3473000.0,false
+016993,EMAE - EMPRESA METROP. DE AGUAS E ENERGIA S.A.,Energia Elétrica,2017-12-31,2018-03-22,1356000.0,principal,8106000.0,principal,8106000.0,-3995000.0,0.0,0.0,7620000.0,false
+016993,EMAE - EMPRESA METROP. DE AGUAS E ENERGIA S.A.,Energia Elétrica,2018-12-31,2019-03-22,786000.0,principal,2491000.0,principal,2491000.0,63651000.0,0.0,0.0,14541000.0,false
+016993,EMAE - EMPRESA METROP. DE AGUAS E ENERGIA S.A.,Energia Elétrica,2019-12-31,2020-03-20,3508000.0,principal,8553000.0,principal,8553000.0,140877000.0,0.0,0.0,20171000.0,false
+016993,EMAE - EMPRESA METROP. DE AGUAS E ENERGIA S.A.,Energia Elétrica,2020-12-31,2021-03-19,3146000.0,principal,13220000.0,principal,13220000.0,101834000.0,0.0,0.0,29128000.0,false
+016993,EMAE - EMPRESA METROP. DE AGUAS E ENERGIA S.A.,Energia Elétrica,2021-12-31,2022-03-23,3503000.0,principal,7491000.0,principal,7491000.0,92182000.0,0.0,0.0,99667000.0,false
+017329,ENGIE BRASIL ENERGIA S.A.,Energia Elétrica,2015-12-31,2016-02-23,29509000.0,principal,752731000.0,principal,752731000.0,1825881000.0,0.0,0.0,0.0,false
+017329,ENGIE BRASIL ENERGIA S.A.,Energia Elétrica,2016-12-31,2017-02-23,9000000.0,principal,1175583000.0,principal,1175583000.0,1349211000.0,0.0,0.0,0.0,false
+017329,ENGIE BRASIL ENERGIA S.A.,Energia Elétrica,2017-12-31,2018-02-22,1051482000.0,principal,2956348000.0,principal,2956348000.0,-2624546000.0,0.0,0.0,0.0,false
+017329,ENGIE BRASIL ENERGIA S.A.,Energia Elétrica,2018-12-31,2019-02-19,,unavailable_mapping_or_source,3305514000.0,principal,3305514000.0,-158808000.0,0.0,0.0,0.0,false
+017329,ENGIE BRASIL ENERGIA S.A.,Energia Elétrica,2019-12-31,2020-02-20,,unavailable_mapping_or_source,1165832000.0,principal,,2455434000.0,0.0,0.0,0.0,false
+017329,ENGIE BRASIL ENERGIA S.A.,Energia Elétrica,2020-12-31,2021-02-11,,unavailable_mapping_or_source,1020131000.0,principal,,322120000.0,0.0,0.0,,false
+017329,ENGIE BRASIL ENERGIA S.A.,Energia Elétrica,2021-12-31,2022-02-14,,unavailable_mapping_or_source,1229753000.0,principal,,759408000.0,0.0,0.0,0.0,false
+017485,ELEKTRO REDES S.A.,Energia Elétrica,2015-12-31,2016-02-19,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+017485,ELEKTRO REDES S.A.,Energia Elétrica,2016-12-31,2017-02-17,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+017485,ELEKTRO REDES S.A.,Energia Elétrica,2017-12-31,2018-02-19,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,,false
+017485,ELEKTRO REDES S.A.,Energia Elétrica,2018-12-31,2019-02-14,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,479000.0,false
+017485,ELEKTRO REDES S.A.,Energia Elétrica,2019-12-31,2020-02-17,0.0,principal,0.0,principal,,900775000.0,666599000.0,0.0,0.0,true
+017485,ELEKTRO REDES S.A.,Energia Elétrica,2020-12-31,2021-02-09,0.0,principal,0.0,principal,,1101000000.0,683000000.0,0.0,0.0,true
+017485,ELEKTRO REDES S.A.,Energia Elétrica,2021-12-31,2022-02-17,0.0,principal,0.0,principal,,-8000000.0,747000000.0,0.0,0.0,true
+018139,CIA ENERGETICA DO RIO GDE NORTE - COSERN,Energia Elétrica,2015-12-31,2016-02-22,196188000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+018139,CIA ENERGETICA DO RIO GDE NORTE - COSERN,Energia Elétrica,2016-12-31,2017-02-08,245924000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+018139,CIA ENERGETICA DO RIO GDE NORTE - COSERN,Energia Elétrica,2017-12-31,2018-02-19,296601000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+018139,CIA ENERGETICA DO RIO GDE NORTE - COSERN,Energia Elétrica,2018-12-31,2019-02-14,340251000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+018139,CIA ENERGETICA DO RIO GDE NORTE - COSERN,Energia Elétrica,2019-12-31,2020-02-17,0.0,principal,0.0,principal,,477659000.0,330798000.0,0.0,0.0,true
+018139,CIA ENERGETICA DO RIO GDE NORTE - COSERN,Energia Elétrica,2020-12-31,2021-02-11,0.0,principal,0.0,principal,,479000000.0,364000000.0,0.0,0.0,true
+018139,CIA ENERGETICA DO RIO GDE NORTE - COSERN,Energia Elétrica,2021-12-31,2022-02-17,0.0,principal,0.0,principal,,364000000.0,385000000.0,0.0,0.0,true
+018309,EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.,Energia Elétrica,2015-12-31,2016-03-10,486556000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+018309,EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.,Energia Elétrica,2016-12-31,2017-03-10,580840000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+018309,EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.,Energia Elétrica,2017-12-31,2018-03-09,707191000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+018309,EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.,Energia Elétrica,2018-12-31,2019-03-29,530460000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+018309,EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.,Energia Elétrica,2019-12-31,2020-04-27,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,612501000.0,0.0,0.0,false
+018309,EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.,Energia Elétrica,2020-12-31,2021-03-25,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,377031000.0,0.0,0.0,false
+018309,EQUATORIAL PARÁ DISTRIBUIDORA DE ENERGIA S.A.,Energia Elétrica,2021-12-31,2022-03-31,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,1110719000.0,0.0,0.0,false
+018627,CIA SANEAMENTO DO PARANA - SANEPAR,"Saneamento, Serv. Água e Gás",2015-12-31,2016-03-22,,unavailable_mapping_or_source,795089000.0,principal,795089000.0,77161000.0,0.0,0.0,0.0,false
+018627,CIA SANEAMENTO DO PARANA - SANEPAR,"Saneamento, Serv. Água e Gás",2016-12-31,2017-02-21,,unavailable_mapping_or_source,701293000.0,principal,701293000.0,395424000.0,0.0,0.0,0.0,false
+018627,CIA SANEAMENTO DO PARANA - SANEPAR,"Saneamento, Serv. Água e Gás",2017-12-31,2018-02-06,,unavailable_mapping_or_source,777807000.0,principal,777807000.0,576041000.0,0.0,0.0,0.0,false
+018627,CIA SANEAMENTO DO PARANA - SANEPAR,"Saneamento, Serv. Água e Gás",2018-12-31,2019-02-21,,unavailable_mapping_or_source,974554000.0,principal,974554000.0,387452000.0,0.0,0.0,0.0,false
+018627,CIA SANEAMENTO DO PARANA - SANEPAR,"Saneamento, Serv. Água e Gás",2019-12-31,2020-02-06,,unavailable_mapping_or_source,1027079000.0,principal,1027079000.0,433472000.0,0.0,0.0,0.0,false
+018627,CIA SANEAMENTO DO PARANA - SANEPAR,"Saneamento, Serv. Água e Gás",2020-12-31,2021-02-11,,unavailable_mapping_or_source,968931000.0,principal,968931000.0,626613000.0,0.0,0.0,0.0,false
+018627,CIA SANEAMENTO DO PARANA - SANEPAR,"Saneamento, Serv. Água e Gás",2021-12-31,2022-02-24,,unavailable_mapping_or_source,1320162000.0,principal,1320162000.0,381374000.0,0.0,0.0,0.0,false
+018660,CPFL ENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2015-12-31,2016-03-21,877793000.0,principal,1427796000.0,principal,,1130178000.0,0.0,0.0,0.0,false
+018660,CPFL ENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2016-12-31,2017-03-23,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+018660,CPFL ENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2017-12-31,2018-03-27,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+018660,CPFL ENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2018-12-31,2019-03-28,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,1769573000.0,0.0,0.0,false
+018660,CPFL ENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2019-12-31,2020-03-09,19147000.0,principal,208141000.0,principal,2262447000.0,5580391000.0,2054306000.0,0.0,0.0,false
+018660,CPFL ENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2020-12-31,2021-03-31,30731000.0,principal,357068000.0,principal,2670933000.0,6004366000.0,2313865000.0,0.0,0.0,false
+018660,CPFL ENERGIA S.A.,Emp. Adm. Part. - Energia Elétrica,2021-12-31,2022-03-17,37917000.0,principal,575479000.0,principal,3603211000.0,3286112000.0,3027732000.0,0.0,0.0,false
+018970,AES TIETE ENERGIA SA,Emp. Adm. Part. - Energia Elétrica,2015-12-31,2016-02-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+018970,AES TIETE ENERGIA SA,Emp. Adm. Part. - Energia Elétrica,2016-12-31,2017-02-24,,unavailable_mapping_or_source,100996000.0,principal,100996000.0,529444000.0,0.0,0.0,0.0,false
+018970,AES TIETE ENERGIA SA,Emp. Adm. Part. - Energia Elétrica,2017-12-31,2018-02-27,,unavailable_mapping_or_source,104524000.0,principal,104524000.0,716659000.0,0.0,0.0,0.0,false
+018970,AES TIETE ENERGIA SA,Emp. Adm. Part. - Energia Elétrica,2018-12-31,2019-02-26,,unavailable_mapping_or_source,478962000.0,principal,478962000.0,212697000.0,0.0,0.0,0.0,false
+018970,AES TIETE ENERGIA SA,Emp. Adm. Part. - Energia Elétrica,2019-12-31,2020-02-29,,unavailable_mapping_or_source,281603000.0,principal,281603000.0,583068000.0,0.0,0.0,0.0,false
+018970,AES TIETE ENERGIA SA,Emp. Adm. Part. - Energia Elétrica,2020-12-31,2021-03-11,,unavailable_mapping_or_source,236172000.0,principal,236172000.0,756568000.0,0.0,0.0,0.0,false
+019313,AES ELPA S.A.,Emp. Adm. Part. - Energia Elétrica,2015-12-31,2016-02-25,,unavailable_mapping_or_source,618373000.0,principal,618373000.0,-934528000.0,0.0,0.0,0.0,false
+019313,AES ELPA S.A.,Emp. Adm. Part. - Energia Elétrica,2016-12-31,2017-03-07,,unavailable_mapping_or_source,0.0,principal,0.0,1702442000.0,0.0,0.0,0.0,false
+019313,AES ELPA S.A.,Emp. Adm. Part. - Energia Elétrica,2017-12-31,2018-03-28,,unavailable_mapping_or_source,0.0,principal,0.0,37000.0,0.0,0.0,0.0,false
+019445,CIA SANEAMENTO DE MINAS GERAIS-COPASA MG,"Saneamento, Serv. Água e Gás",2015-12-31,2016-03-11,,restricted_quality_or_temporal,579373000.0,principal,579373000.0,154108000.0,0.0,0.0,0.0,false
+019445,CIA SANEAMENTO DE MINAS GERAIS-COPASA MG,"Saneamento, Serv. Água e Gás",2016-12-31,2017-03-09,,restricted_quality_or_temporal,409436000.0,principal,409436000.0,371000000.0,0.0,0.0,0.0,false
+019445,CIA SANEAMENTO DE MINAS GERAIS-COPASA MG,"Saneamento, Serv. Água e Gás",2017-12-31,2018-02-23,,restricted_quality_or_temporal,506184000.0,principal,506184000.0,508527000.0,0.0,0.0,0.0,false
+019445,CIA SANEAMENTO DE MINAS GERAIS-COPASA MG,"Saneamento, Serv. Água e Gás",2018-12-31,2019-02-28,,restricted_quality_or_temporal,694136000.0,principal,694136000.0,219328000.0,0.0,0.0,0.0,false
+019445,CIA SANEAMENTO DE MINAS GERAIS-COPASA MG,"Saneamento, Serv. Água e Gás",2019-12-31,2020-03-19,216060000.0,principal,,restricted_quality_or_temporal,,,468413000.0,0.0,0.0,false
+019445,CIA SANEAMENTO DE MINAS GERAIS-COPASA MG,"Saneamento, Serv. Água e Gás",2020-12-31,2021-03-01,144052000.0,principal,,restricted_quality_or_temporal,,,477488000.0,0.0,,false
+019445,CIA SANEAMENTO DE MINAS GERAIS-COPASA MG,"Saneamento, Serv. Água e Gás",2021-12-31,2022-03-29,156151000.0,principal,,restricted_quality_or_temporal,,,829787000.0,0.0,,false
+019763,EDP - ENERGIAS DO BRASIL S.A.,Energia Elétrica,2015-12-31,2016-03-02,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019763,EDP - ENERGIAS DO BRASIL S.A.,Energia Elétrica,2016-12-31,2017-02-22,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019763,EDP - ENERGIAS DO BRASIL S.A.,Energia Elétrica,2017-12-31,2018-03-09,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019763,EDP - ENERGIAS DO BRASIL S.A.,Energia Elétrica,2018-12-31,2019-03-08,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019763,EDP - ENERGIAS DO BRASIL S.A.,Energia Elétrica,2019-12-31,2020-02-18,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019763,EDP - ENERGIAS DO BRASIL S.A.,Energia Elétrica,2020-12-31,2021-02-19,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,,false
+019763,EDP - ENERGIAS DO BRASIL S.A.,Energia Elétrica,2021-12-31,2022-02-16,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019836,COSAN S.A.,"Agricultura (Açúcar, Álcool e Cana)",2015-12-31,2016-02-18,,unavailable_mapping_or_source,608667000.0,principal,608667000.0,1254516000.0,0.0,0.0,0.0,false
+019836,COSAN S.A.,"Agricultura (Açúcar, Álcool e Cana)",2016-12-31,2017-02-16,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019836,COSAN S.A.,"Agricultura (Açúcar, Álcool e Cana)",2017-12-31,2018-03-26,,unavailable_mapping_or_source,408489000.0,principal,408489000.0,1384420000.0,0.0,0.0,0.0,false
+019836,COSAN S.A.,"Agricultura (Açúcar, Álcool e Cana)",2018-12-31,2019-02-14,,unavailable_mapping_or_source,631560000.0,principal,631560000.0,2062254000.0,0.0,0.0,0.0,false
+019836,COSAN S.A.,"Agricultura (Açúcar, Álcool e Cana)",2019-12-31,2020-02-14,,unavailable_mapping_or_source,819748000.0,principal,819748000.0,1988251000.0,0.0,0.0,0.0,false
+019836,COSAN S.A.,"Agricultura (Açúcar, Álcool e Cana)",2020-12-31,2021-02-11,,unavailable_mapping_or_source,1052502000.0,principal,1052502000.0,1090313000.0,0.0,0.0,0.0,false
+019836,COSAN S.A.,"Agricultura (Açúcar, Álcool e Cana)",2021-12-31,2022-02-24,,unavailable_mapping_or_source,4066728000.0,principal,4066728000.0,1155254000.0,0.0,0.0,0.0,false
+019879,LIGHT S.A.,Emp. Adm. Part. - Energia Elétrica,2015-12-31,2016-03-30,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,,false
+019879,LIGHT S.A.,Emp. Adm. Part. - Energia Elétrica,2016-12-31,2017-03-23,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019879,LIGHT S.A.,Emp. Adm. Part. - Energia Elétrica,2017-12-31,2018-03-28,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019879,LIGHT S.A.,Emp. Adm. Part. - Energia Elétrica,2018-12-31,2019-03-28,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019879,LIGHT S.A.,Emp. Adm. Part. - Energia Elétrica,2019-12-31,2020-03-12,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019879,LIGHT S.A.,Emp. Adm. Part. - Energia Elétrica,2020-12-31,2021-03-19,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+019879,LIGHT S.A.,Emp. Adm. Part. - Energia Elétrica,2021-12-31,2022-03-24,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+020010,EQUATORIAL S.A.,Energia Elétrica,2015-12-31,2016-03-10,783006000.0,principal,783487000.0,principal,783487000.0,386017000.0,0.0,0.0,,false
+020010,EQUATORIAL S.A.,Energia Elétrica,2016-12-31,2017-03-10,908083000.0,principal,908083000.0,principal,908083000.0,-295801000.0,0.0,0.0,,false
+020010,EQUATORIAL S.A.,Energia Elétrica,2017-12-31,2018-03-09,,restricted_quality_or_temporal,1109365000.0,principal,,-52254000.0,0.0,0.0,151077000.0,false
+020010,EQUATORIAL S.A.,Energia Elétrica,2018-12-31,2019-03-29,,restricted_quality_or_temporal,192925000.0,principal,192925000.0,1646084000.0,1793812000.0,0.0,,false
+020010,EQUATORIAL S.A.,Energia Elétrica,2019-12-31,2020-05-23,,restricted_quality_or_temporal,433369000.0,principal,,-1084524000.0,1553189000.0,0.0,0.0,false
+020010,EQUATORIAL S.A.,Energia Elétrica,2020-12-31,2021-03-24,,restricted_quality_or_temporal,6629000.0,principal,6629000.0,3474111000.0,1657699000.0,0.0,0.0,false
+020010,EQUATORIAL S.A.,Energia Elétrica,2021-12-31,2022-03-31,,restricted_quality_or_temporal,974100000.0,principal,,330161000.0,2477267000.0,0.0,0.0,false
+020150,AFLUENTE G&T DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2015-12-31,2016-02-23,1477000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,743000.0,false
+020150,AFLUENTE G&T DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2016-12-31,2017-02-22,710000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+020648,CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D,Energia Elétrica,2015-12-31,2016-03-29,15759000.0,principal,148086000.0,principal,148086000.0,45349000.0,0.0,0.0,0.0,false
+020648,CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D,Energia Elétrica,2016-12-31,2017-03-28,501648000.0,principal,712421000.0,principal,712421000.0,-110561000.0,0.0,0.0,,false
+020648,CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D,Energia Elétrica,2017-12-31,2018-05-11,50571000.0,principal,103174000.0,principal,103174000.0,-115335000.0,0.0,0.0,0.0,false
+020648,CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D,Energia Elétrica,2018-12-31,2019-03-26,31350000.0,principal,47269000.0,principal,47269000.0,-190389000.0,0.0,0.0,0.0,false
+020648,CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D,Energia Elétrica,2019-12-31,2020-03-30,,restricted_quality_or_temporal,,restricted_quality_or_temporal,,,0.0,0.0,0.0,false
+020648,CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D,Energia Elétrica,2020-12-31,2021-03-31,1346000.0,principal,5249000.0,principal,5249000.0,31465000.0,0.0,0.0,0.0,false
+020648,CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D,Energia Elétrica,2021-12-31,2022-03-31,4820000.0,principal,16705000.0,principal,445824000.0,-433369000.0,429119000.0,0.0,0.0,false
+021393,CIA CELG DE PARTICIPACOES - CELGPAR,Emp. Adm. Part. - Energia Elétrica,2015-12-31,2016-03-28,,restricted_quality_or_temporal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+021393,CIA CELG DE PARTICIPACOES - CELGPAR,Emp. Adm. Part. - Energia Elétrica,2016-12-31,2017-03-28,,restricted_quality_or_temporal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+021393,CIA CELG DE PARTICIPACOES - CELGPAR,Emp. Adm. Part. - Energia Elétrica,2017-12-31,2018-03-27,,restricted_quality_or_temporal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+021393,CIA CELG DE PARTICIPACOES - CELGPAR,Emp. Adm. Part. - Energia Elétrica,2018-12-31,2019-03-29,,restricted_quality_or_temporal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+021393,CIA CELG DE PARTICIPACOES - CELGPAR,Emp. Adm. Part. - Energia Elétrica,2019-12-31,2020-03-30,,restricted_quality_or_temporal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+021393,CIA CELG DE PARTICIPACOES - CELGPAR,Emp. Adm. Part. - Energia Elétrica,2020-12-31,2021-03-31,,restricted_quality_or_temporal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+021393,CIA CELG DE PARTICIPACOES - CELGPAR,Emp. Adm. Part. - Energia Elétrica,2021-12-31,2022-03-31,,restricted_quality_or_temporal,,unavailable_mapping_or_source,,,0.0,0.0,,false
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2015-12-31,2016-02-22,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,6606000.0,false
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2016-12-31,2017-02-23,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,-21754000.0,false
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2017-12-31,2018-02-19,,unavailable_mapping_or_source,,unavailable_mapping_or_source,,,0.0,0.0,512000.0,false
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2018-12-31,2019-02-14,14000.0,principal,,unavailable_mapping_or_source,,,0.0,0.0,0.0,false
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2019-12-31,2020-02-17,349000.0,principal,442000.0,principal,442000.0,27919000.0,0.0,0.0,0.0,false
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2020-12-31,2021-02-09,,unavailable_mapping_or_source,1100000.0,principal,1100000.0,25448000.0,0.0,0.0,0.0,false
+022179,AFLUENTE TRANSMISSÃO DE ENERGIA ELÉTRICA S/A,Energia Elétrica,2021-12-31,2022-02-17,,unavailable_mapping_or_source,1248000.0,principal,1248000.0,26279000.0,0.0,0.0,0.0,false
+025690,HOSPITAL MATER DEI S.A.,Serviços médicos,2020-12-31,2021-03-22,942000.0,principal,24057000.0,principal,24057000.0,56005000.0,0.0,0.0,0.0,false
+025690,HOSPITAL MATER DEI S.A.,Serviços médicos,2021-12-31,2022-03-29,10041000.0,principal,123931000.0,principal,123931000.0,29276000.0,0.0,0.0,0.0,false
