@@ -1,0 +1,118 @@
+{
+ "ligada": {
+  "segundos": 0.06,
+  "trimestres": 1180,
+  "resultado": {
+   "relido": 641,
+   "unchanged_side_of_difference_without_later_row_at_cutoff": 406,
+   "unchanged_side_of_difference_differs_in_later_document": 107,
+   "both_sides_restated_later_document_differs": 24,
+   "calculation_node_unknown": 2
+  },
+  "trimestres_diferentes_da_J": 24,
+  "trimestres_diferentes_da_J_por_transicao": {
+   "relido -> both_sides_restated_later_document_differs": 24
+  },
+  "relidos_valor_diferente_da_J": 0,
+  "celulas": 742,
+  "liberadas": 217,
+  "liberadas_na_base": 146,
+  "barradas": 525,
+  "barradas_na_base": 343,
+  "diferentes_da_J": 18,
+  "diferentes_da_L_c2": 0,
+  "liberadas_soma_diferente_da_J": 0,
+  "causas_das_barradas": {
+   "unchanged_side_of_difference_without_later_row_at_cutoff": 393,
+   "unchanged_side_of_difference_differs_in_later_document": 104,
+   "both_sides_restated_later_document_differs": 18,
+   "both_sides_restated_later_document_differs;unchanged_side_of_difference_without_later_row_at_cutoff": 6,
+   "unchanged_side_of_difference_differs_in_later_document;unchanged_side_of_difference_without_later_row_at_cutoff": 3,
+   "calculation_node_unknown": 1
+  }
+ },
+ "desligada": {
+  "segundos": 0.06,
+  "trimestres": 1180,
+  "resultado": {
+   "relido": 665,
+   "unchanged_side_of_difference_without_later_row_at_cutoff": 406,
+   "unchanged_side_of_difference_differs_in_later_document": 107,
+   "calculation_node_unknown": 2
+  },
+  "trimestres_diferentes_da_J": 0,
+  "trimestres_diferentes_da_J_por_transicao": {},
+  "relidos_valor_diferente_da_J": 0,
+  "celulas": 742,
+  "liberadas": 235,
+  "liberadas_na_base": 164,
+  "barradas": 507,
+  "barradas_na_base": 325,
+  "diferentes_da_J": 0,
+  "diferentes_da_L_c2": 18,
+  "liberadas_soma_diferente_da_J": 0,
+  "causas_das_barradas": {
+   "unchanged_side_of_difference_without_later_row_at_cutoff": 399,
+   "unchanged_side_of_difference_differs_in_later_document": 104,
+   "unchanged_side_of_difference_differs_in_later_document;unchanged_side_of_difference_without_later_row_at_cutoff": 3,
+   "calculation_node_unknown": 1
+  }
+ },
+ "barradas_pela_chave": {
+  "celulas": 18,
+  "na_base": 18,
+  "todas_nas_18_da_L": true,
+  "causas": {
+   "both_sides_restated_later_document_differs": 18
+  },
+  "k": [
+   "BR_CVM_011312|2013-06-30|dda_dva_ttm|true",
+   "BR_CVM_011312|2013-06-30|dda_dfc_candidate_ttm|true",
+   "BR_CVM_011312|2013-06-30|dda_income_ttm|true",
+   "BR_CVM_011312|2013-06-30|dda_estimated_ttm|true",
+   "BR_CVM_011312|2013-09-30|ebit_ttm|true",
+   "BR_CVM_011312|2013-09-30|profit_before_tax_ttm|true",
+   "BR_CVM_011312|2013-09-30|income_tax_ttm|true",
+   "BR_CVM_011312|2013-09-30|dda_dva_ttm|true",
+   "BR_CVM_011312|2013-09-30|dda_dfc_candidate_ttm|true",
+   "BR_CVM_011312|2013-09-30|dda_income_ttm|true",
+   "BR_CVM_011312|2013-09-30|dda_estimated_ttm|true",
+   "BR_CVM_011312|2013-09-30|round7__ebit_ttm|true",
+   "BR_CVM_015423|2020-09-30|ebit_ttm|true",
+   "BR_CVM_015423|2020-09-30|round7__ebit_ttm|true",
+   "BR_CVM_020010|2013-03-31|cfo_ttm|true",
+   "BR_CVM_020010|2013-03-31|round7__cfo_ttm|true",
+   "BR_CVM_021300|2013-03-31|cfo_ttm|true",
+   "BR_CVM_021300|2013-03-31|round7__cfo_ttm|true"
+  ]
+ },
+ "sonda": {
+  "trimestres_com_lado_conferido": 136,
+  "lados_conferidos": 278,
+  "lados_sem_linha_com_valor": 0,
+  "lados_com_mais_de_uma_lista": 0,
+  "lados_com_listas_que_discordam": 0,
+  "lados_com_empate_de_data_na_ultima_linha": 0,
+  "lados_com_ultima_linha_ambigua_None": 0,
+  "lados_candidatos_fora_de_of": 0,
+  "resultado_por_lado": {
+   "passa": 254,
+   "both_sides_restated_later_document_differs": 24
+  }
+ },
+ "caso_022187": [
+  {
+   "k": "BR_CVM_022187|2020-09-30|income_tax_ttm|true",
+   "na_base": "true",
+   "liberada": true,
+   "liberada_J": true,
+   "liberada_L_c2": true,
+   "tem_trimestre_dois_lados_L": true,
+   "causas": "",
+   "soma_relida": "142285000.0000000000",
+   "soma_relida_J": "142285000.0000000000",
+   "soma_barrada": "-36647000.0000000000"
+  }
+ ],
+ "pico_MB": 445
+}

@@ -418,6 +418,46 @@ def test_the_version_in_force_follows_the_cutoff_and_a_malformed_list_is_refused
             apply_contract(pl.DataFrame(rows), c)
 
 
+BOTH_DIFFER = 'both_sides_restated_later_document_differs'
+
+
+@pytest.mark.parametrize('nine,annual,on,cause', [
+    ((), (), True, None),  # no later document: neither proof nor counterproof
+    ((['2023-08-10', '33', 'nine-next-year'],), (), True, None),  # the later document repeats the nine months in force
+    ((['2023-08-10', '35', 'nine-next-year'],), (), True, BOTH_DIFFER),  # it brings another value (here the one the ITR left)
+    ((), (['2023-08-10', '21', 'annual-next-year'],), True, BOTH_DIFFER),  # the same for the annual side
+    ((['2023-08-10', '33', 'nine-next-year'],), (['2023-08-10', '21', 'annual-next-year'],), True, BOTH_DIFFER),  # one side contradicted is enough
+    ((['2023-04-01', '35', 'same-day'],), (), True, None),  # filed with the later of the two versions in force: not after it
+    ((['2023-03-20', '35', 'between'],), (), True, None),  # after the new annual and before the new ITR: not after the later of the two
+    ((['2023-11-02', '35', 'after-cutoff'],), (), True, None),
+    ((['2023-08-10', None, None],), (), True, None),  # ambiguous in the later document: it does not contradict
+    ((['2023-05-01', '35', 'first'], ['2023-08-10', '33', 'next-year']), (), True, None),  # the latest counts
+    ((['2023-05-01', '33', 'first'], ['2023-08-10', '35', 'next-year']), (), True, BOTH_DIFFER),
+    ((['2023-08-10', '35', 'nine-next-year'],), (), False, None),  # the rule off, and a guard prepared before it: as before
+    ((['2023-08-10', '35', 'nine-next-year'],), (), None, None)])
+def test_a_difference_with_both_sides_changed_is_blocked_only_when_a_later_document_differs(nine, annual, on, cause):
+    # researcher's decision of 09/12/2026 ("Barrar se houver linha diferente", measurement L): the annual refiled on 2023-03-09 and the ITR of
+    # the third quarter on 2023-04-01; 022187 in 2020-09 keeps its value because the ITR of the next year repeats the nine months in force
+    rows, c = _reread_fixture()
+    guard = c['accepted_quarters']['superseded_version_guard']['reread_in_force']
+    guard['versions']['ITR'] = [['2023-04-01', 'ITR-v2']]; guard['rows']['nine'] = {'document_key': 'ITR', 'value': '35', 'later': [['33', 'nine-v2']]}
+    guard['proofs'] = {'of': {'nine': 0, 'annual': 1}, 'lists': [list(nine), list(annual)]}
+    if on is not None:
+        guard['block_both_sides_when_later_differs'] = on
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    candidate = json.loads(r['calculation_json'])['accepted_quarters_candidate']
+    if cause:
+        assert r['value'] is None and SUPERSEDED in r['reasons']
+        assert candidate['not_reread_in_version_in_force'] == {'reference_date': '2022-12-31', 'cause': cause}
+    else:
+        assert r['value'] == 57 and REREAD in r['calculation_warnings']  # 20 - 33 in place of 25 - 35
+        assert 'unchanged_side_proven' not in candidate['reread_in_version_in_force'][0]
+    guard['block_both_sides_when_later_differs'] = 'sim'
+    c['accepted_quarters']['superseded_version_guard']['reread_in_force'] = dict(guard)  # another list: checked again
+    with pytest.raises(ValueError):
+        apply_contract(pl.DataFrame(rows), c)
+
+
 def _annual_minus_nine():
     leaf = lambda *ids: {'method': 'reported', 'equivalent_candidates': list(ids)}
     return {'method': 'annual_minus_nine_months', 'weights': [1, -1], 'inputs': [leaf('annual'), leaf('nine')],
