@@ -13,7 +13,7 @@ dele menos o trimestre isolado dele é o acumulado da data anterior. Até o ITR 
 trimestres valem; depois, vale a rota que ele confirma e a outra fica barrada; se ele não confirma nenhuma, as duas seguem barradas.
 Conferência do PC de 09/12/2026 (parte I), duas extensões: (1) o mesmo número errado volta em outras linhas (o ITR do ano seguinte repete o
 acumulado errado como comparativo, com outro ``canonical_id``; na 004448 a rota do acumulado de 2026-06 lia esse comparativo), então a trava
-leva também toda linha da mesma companhia, conta e janela em que a contradição continua (``extend``); (2) com ``restated_row_decides``, o
+leva também toda linha da mesma companhia, conta e janela em que a contradição continua (``extend``); (2) com ``restated_row_decides`` (decisão do pesquisador de 09/12/2026, cartão "Linha refeita também desempata"), o
 documento posterior que traz uma das duas linhas refeita de modo que a contradição some também desempata, na data de entrega dele: a linha
 refeita era a errada. É o único desempate do ITR do terceiro trimestre (020036, 003077). A linha repetida igual não prova nada, porque o
 erro costuma ser copiado adiante.
