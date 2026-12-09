@@ -1,0 +1,266 @@
+{
+ "regra": "liquidez_classe_20261209",
+ "conferidas": 81,
+ "cotacoes": 3159673,
+ "tabelas": {
+  "v15_3": {
+   "linhas": 64391,
+   "completa_com_lista": {
+    "contagens": {
+     "linhas_com_duas_classes_ou_mais": 20441,
+     "classes": 45088,
+     "classes_por_origem": {
+      "abaixo_do_limite_com_unit_mais_liquida": 74,
+      "abaixo_do_limite_sem_preco_de_referencia": 1018,
+      "igual": 16222,
+      "janela_sem_cotacao": 243,
+      "mais_liquida": 19500,
+      "nao_medida": 4038,
+      "passa_a_preco_da_mais_liquida": 3485,
+      "passa_a_preco_proprio": 491,
+      "preco_proprio_antes_de_evento_de_quantidade": 16,
+      "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+     },
+     "classes_nao_medidas": 4085,
+     "classes_com_preco_carregado_sem_marca": 3132,
+     "linhas_mudadas": 3136,
+     "companhias_mudadas": 89,
+     "linhas_mudam_mais_de_20_por_cento": 517,
+     "casos": {
+      "liquidez_classe_alta_acima_do_limite": 35,
+      "liquidez_classe_queda_acima_do_limite": 68,
+      "liquidez_classe_soma_nao_fecha": 1,
+      "liquidez_classe_unit_e_o_papel_liquido": 74
+     },
+     "series_aceitas": 696,
+     "series_rejeitadas": 14139
+    },
+    "segundos": 8.1
+   },
+   "completa_sem_lista": {
+    "contagens": {
+     "linhas_com_duas_classes_ou_mais": 20441,
+     "classes": 45088,
+     "classes_por_origem": {
+      "abaixo_do_limite_com_unit_mais_liquida": 74,
+      "abaixo_do_limite_sem_preco_de_referencia": 1018,
+      "igual": 16222,
+      "janela_sem_cotacao": 243,
+      "mais_liquida": 19500,
+      "nao_medida": 4038,
+      "passa_a_preco_da_mais_liquida": 3485,
+      "passa_a_preco_proprio": 491,
+      "preco_proprio_antes_de_evento_de_quantidade": 16,
+      "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+     },
+     "classes_nao_medidas": 4085,
+     "classes_com_preco_carregado_sem_marca": 3132,
+     "linhas_mudadas": 3065,
+     "companhias_mudadas": 87,
+     "linhas_mudam_mais_de_20_por_cento": 446,
+     "casos": {
+      "liquidez_classe_alta_acima_do_limite": 60,
+      "liquidez_classe_queda_acima_do_limite": 114,
+      "liquidez_classe_soma_nao_fecha": 1,
+      "liquidez_classe_unit_e_o_papel_liquido": 74
+     },
+     "series_aceitas": 696,
+     "series_rejeitadas": 14139
+    },
+    "segundos": 13.7
+   },
+   "sem_ref_exata_com_lista": {
+    "contagens": {
+     "linhas_com_duas_classes_ou_mais": 20441,
+     "classes": 45088,
+     "classes_por_origem": {
+      "abaixo_do_limite_com_unit_mais_liquida": 74,
+      "abaixo_do_limite_sem_preco_de_referencia": 1008,
+      "igual": 16222,
+      "janela_sem_cotacao": 243,
+      "mais_liquida": 19500,
+      "nao_medida": 4038,
+      "passa_a_preco_da_mais_liquida": 3495,
+      "passa_a_preco_proprio": 491,
+      "preco_proprio_antes_de_evento_de_quantidade": 16,
+      "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+     },
+     "classes_nao_medidas": 4085,
+     "classes_com_preco_carregado_sem_marca": 3132,
+     "linhas_mudadas": 3145,
+     "companhias_mudadas": 89,
+     "linhas_mudam_mais_de_20_por_cento": 517,
+     "casos": {
+      "liquidez_classe_alta_acima_do_limite": 36,
+      "liquidez_classe_queda_acima_do_limite": 68,
+      "liquidez_classe_soma_nao_fecha": 1,
+      "liquidez_classe_unit_e_o_papel_liquido": 74
+     },
+     "series_aceitas": 696,
+     "series_rejeitadas": 14139
+    },
+    "segundos": 8.2
+   },
+   "ex_sem_salto_com_lista": {
+    "contagens": {
+     "linhas_com_duas_classes_ou_mais": 20441,
+     "classes": 45088,
+     "classes_por_origem": {
+      "abaixo_do_limite_com_unit_mais_liquida": 74,
+      "abaixo_do_limite_sem_preco_de_referencia": 1018,
+      "igual": 16222,
+      "janela_sem_cotacao": 243,
+      "mais_liquida": 19500,
+      "nao_medida": 4038,
+      "passa_a_preco_da_mais_liquida": 3485,
+      "passa_a_preco_proprio": 491,
+      "preco_proprio_antes_de_evento_de_quantidade": 16,
+      "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+     },
+     "classes_nao_medidas": 4085,
+     "classes_com_preco_carregado_sem_marca": 3132,
+     "linhas_mudadas": 3136,
+     "companhias_mudadas": 89,
+     "linhas_mudam_mais_de_20_por_cento": 517,
+     "casos": {
+      "liquidez_classe_alta_acima_do_limite": 35,
+      "liquidez_classe_queda_acima_do_limite": 68,
+      "liquidez_classe_soma_nao_fecha": 1,
+      "liquidez_classe_unit_e_o_papel_liquido": 74
+     },
+     "series_aceitas": 696,
+     "series_rejeitadas": 14139
+    },
+    "segundos": 8.8
+   }
+  },
+  "v2_24_bruta": {
+   "linhas": 64715,
+   "completa_com_lista": {
+    "contagens": {
+     "linhas_com_duas_classes_ou_mais": 20566,
+     "classes": 45364,
+     "classes_por_origem": {
+      "abaixo_do_limite_com_unit_mais_liquida": 74,
+      "abaixo_do_limite_sem_preco_de_referencia": 1014,
+      "igual": 16360,
+      "janela_sem_cotacao": 243,
+      "mais_liquida": 19594,
+      "nao_medida": 4063,
+      "passa_a_preco_da_mais_liquida": 3506,
+      "passa_a_preco_proprio": 494,
+      "preco_proprio_antes_de_evento_de_quantidade": 16
+     },
+     "classes_nao_medidas": 4110,
+     "classes_com_preco_carregado_sem_marca": 3141,
+     "linhas_mudadas": 3153,
+     "companhias_mudadas": 89,
+     "linhas_mudam_mais_de_20_por_cento": 521,
+     "casos": {
+      "liquidez_classe_alta_acima_do_limite": 35,
+      "liquidez_classe_queda_acima_do_limite": 71,
+      "liquidez_classe_soma_nao_fecha": 1,
+      "liquidez_classe_unit_e_o_papel_liquido": 74
+     },
+     "series_aceitas": 696,
+     "series_rejeitadas": 14172
+    },
+    "segundos": 8.5
+   },
+   "completa_sem_lista": {
+    "contagens": {
+     "linhas_com_duas_classes_ou_mais": 20566,
+     "classes": 45364,
+     "classes_por_origem": {
+      "abaixo_do_limite_com_unit_mais_liquida": 74,
+      "abaixo_do_limite_sem_preco_de_referencia": 1014,
+      "igual": 16360,
+      "janela_sem_cotacao": 243,
+      "mais_liquida": 19594,
+      "nao_medida": 4063,
+      "passa_a_preco_da_mais_liquida": 3506,
+      "passa_a_preco_proprio": 494,
+      "preco_proprio_antes_de_evento_de_quantidade": 16
+     },
+     "classes_nao_medidas": 4110,
+     "classes_com_preco_carregado_sem_marca": 3141,
+     "linhas_mudadas": 3082,
+     "companhias_mudadas": 87,
+     "linhas_mudam_mais_de_20_por_cento": 450,
+     "casos": {
+      "liquidez_classe_alta_acima_do_limite": 60,
+      "liquidez_classe_queda_acima_do_limite": 117,
+      "liquidez_classe_soma_nao_fecha": 1,
+      "liquidez_classe_unit_e_o_papel_liquido": 74
+     },
+     "series_aceitas": 696,
+     "series_rejeitadas": 14172
+    },
+    "segundos": 14.1
+   },
+   "sem_ref_exata_com_lista": {
+    "contagens": {
+     "linhas_com_duas_classes_ou_mais": 20566,
+     "classes": 45364,
+     "classes_por_origem": {
+      "abaixo_do_limite_com_unit_mais_liquida": 74,
+      "abaixo_do_limite_sem_preco_de_referencia": 1004,
+      "igual": 16360,
+      "janela_sem_cotacao": 243,
+      "mais_liquida": 19594,
+      "nao_medida": 4063,
+      "passa_a_preco_da_mais_liquida": 3516,
+      "passa_a_preco_proprio": 494,
+      "preco_proprio_antes_de_evento_de_quantidade": 16
+     },
+     "classes_nao_medidas": 4110,
+     "classes_com_preco_carregado_sem_marca": 3141,
+     "linhas_mudadas": 3162,
+     "companhias_mudadas": 89,
+     "linhas_mudam_mais_de_20_por_cento": 521,
+     "casos": {
+      "liquidez_classe_alta_acima_do_limite": 36,
+      "liquidez_classe_queda_acima_do_limite": 71,
+      "liquidez_classe_soma_nao_fecha": 1,
+      "liquidez_classe_unit_e_o_papel_liquido": 74
+     },
+     "series_aceitas": 696,
+     "series_rejeitadas": 14172
+    },
+    "segundos": 8.3
+   },
+   "ex_sem_salto_com_lista": {
+    "contagens": {
+     "linhas_com_duas_classes_ou_mais": 20566,
+     "classes": 45364,
+     "classes_por_origem": {
+      "abaixo_do_limite_com_unit_mais_liquida": 74,
+      "abaixo_do_limite_sem_preco_de_referencia": 1014,
+      "igual": 16360,
+      "janela_sem_cotacao": 243,
+      "mais_liquida": 19594,
+      "nao_medida": 4063,
+      "passa_a_preco_da_mais_liquida": 3506,
+      "passa_a_preco_proprio": 494,
+      "preco_proprio_antes_de_evento_de_quantidade": 16
+     },
+     "classes_nao_medidas": 4110,
+     "classes_com_preco_carregado_sem_marca": 3141,
+     "linhas_mudadas": 3153,
+     "companhias_mudadas": 89,
+     "linhas_mudam_mais_de_20_por_cento": 521,
+     "casos": {
+      "liquidez_classe_alta_acima_do_limite": 35,
+      "liquidez_classe_queda_acima_do_limite": 71,
+      "liquidez_classe_soma_nao_fecha": 1,
+      "liquidez_classe_unit_e_o_papel_liquido": 74
+     },
+     "series_aceitas": 696,
+     "series_rejeitadas": 14172
+    },
+    "segundos": 8.6
+   }
+  }
+ },
+ "pico_memoria_mb": 1188.7
+}

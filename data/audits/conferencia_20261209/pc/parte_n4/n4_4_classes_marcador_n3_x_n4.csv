@@ -1,0 +1,15 @@
+mov,company_id,ano_mes,finalidade,classe,origem,ultima_data,series,tabela
+sai_do_marcador,BR_CVM_018627,2014-01,mensal,ON,igual,2013-10-09,SAPRACNOR,v15_3
+sai_do_marcador,BR_CVM_018627,2014-02,mensal,ON,igual,2013-10-09,SAPRACNOR,v15_3
+sai_do_marcador,BR_CVM_018627,2014-03,mensal,ON,igual,2013-10-09,SAPRACNOR,v15_3
+sai_do_marcador,BR_CVM_018627,2014-04,mensal,ON,igual,2013-10-09,SAPRACNOR,v15_3
+sai_do_marcador,BR_CVM_018627,2014-05,mensal,ON,igual,2013-10-09,SAPRACNOR,v15_3
+sai_do_marcador,BR_CVM_018627,2014-06,mensal,ON,igual,2013-10-09,SAPRACNOR,v15_3
+sai_do_marcador,BR_CVM_018627,2014-07,mensal,ON,igual,2013-10-09,SAPRACNOR,v15_3
+sai_do_marcador,BR_CVM_018627,2014-01,mensal,ON,igual,2013-10-09,SAPRACNOR,v2_24_bruta
+sai_do_marcador,BR_CVM_018627,2014-02,mensal,ON,igual,2013-10-09,SAPRACNOR,v2_24_bruta
+sai_do_marcador,BR_CVM_018627,2014-03,mensal,ON,igual,2013-10-09,SAPRACNOR,v2_24_bruta
+sai_do_marcador,BR_CVM_018627,2014-04,mensal,ON,igual,2013-10-09,SAPRACNOR,v2_24_bruta
+sai_do_marcador,BR_CVM_018627,2014-05,mensal,ON,igual,2013-10-09,SAPRACNOR,v2_24_bruta
+sai_do_marcador,BR_CVM_018627,2014-06,mensal,ON,igual,2013-10-09,SAPRACNOR,v2_24_bruta
+sai_do_marcador,BR_CVM_018627,2014-07,mensal,ON,igual,2013-10-09,SAPRACNOR,v2_24_bruta
