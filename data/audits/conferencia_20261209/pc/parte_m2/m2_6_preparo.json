@@ -1,0 +1,57 @@
+{
+ "com_regra": {
+  "recibo_obra_concessao": {
+   "regra": "capex_obra_concessao_20261209b",
+   "dicionario_de_origem": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10d_20261001\\current_dictionary_v10d.json",
+   "dicionario": "C:\\motor_execucoes\\conferencia_20261209_n3m2k2\\saida\\parte_m2\\preparo\\motor\\vivo_m2_com_regra\\insumos\\dicionario_obra_concessao.json",
+   "versao": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-capex_obra_concessao_20261209b",
+   "sha256": "709ed948f38a7a4dfa4df027b645ce6ccf331aebda18904dc639fc38c77f5c33"
+  },
+  "regras_de_contrato": {
+   "ligadas": [],
+   "desligadas": [],
+   "motivo": "contratos da v17 (--contratos-v17)"
+  },
+  "configs_que_leem_um_dicionario_corrente": {
+   "current_config_v17.json": "C:\\motor_execucoes\\conferencia_20261209_n3m2k2\\saida\\parte_m2\\preparo\\motor\\vivo_m2_com_regra\\insumos\\dicionario_obra_concessao.json",
+   "current_config_v17_reapresentado.json": "C:\\motor_execucoes\\conferencia_20261209_n3m2k2\\saida\\parte_m2\\preparo\\motor\\vivo_m2_com_regra\\insumos\\dicionario_obra_concessao.json"
+  },
+  "dicionario_gravado": {
+   "versao": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2-capex_obra_concessao_20261209b",
+   "versao_de_origem": "round10-v1-orthography-v1-cash-acquisition-locators-v2-scale4-accents-estimated-v1-v10d-catalog-v2",
+   "chave": {
+    "enabled": true,
+    "version": "capex_obra_concessao_20261209b",
+    "hypothesis": "capex_includes_concession_works_in_contract_asset",
+    "source": "Medição M de 09/12/2026 (data/audits/conferencia_20261209/pc/parte_m, branch claude/project-thread-aig0k0) e decisão do pesquisador de 09/12/2026 (cartão M, \"Contar como capex, com marca\"), igual para todas as companhias: a linha de investimento da DFC (6.02) cujo nome é só adição ao ativo contratual da concessão (CPC 47) conta no capex e no capex de intangível, com a marca capex_includes_concession_works_in_contract_asset. Ficam fora, pelo nome da linha: a linha mista (ativo contratual junto com intangível, imobilizado ou ativo financeiro/indenizável), a linha de transmissão (na transmissora o ativo contratual é recebível, não obra), o ativo de contrato que não é de concessão (direito de uso) e a entrada de caixa. A linha sem prova (duas linhas de obra, soma negativa, unidade incompatível, janela que falta) não entra: o capex da célula fica como está, com o rótulo obra_de_concessao_sem_prova e a causa na linhagem (decisão do pesquisador de 09/12/2026, 16:28 UTC, cartão \"Fica como hoje, com aviso\"). No ano em que a obra troca de linha, a linha ausente na janela que termina antes da primeira aparição dela (data de referência do primeiro documento da companhia que a traz), em documento que publicou a janela sem a linha, vale zero: a obra soma só os períodos em que a linha existe, e a célula leva também a hipótese própria da linha ausente antes da primeira aparição, com a janela e o documento (decisão do pesquisador de 09/12/2026, 16:27 UTC, cartão \"Linha ausente antes vale zero\"). A linha que some depois de ter aparecido não vale zero: continua sem prova.",
+    "statements": [
+     "DFC_MI",
+     "DFC_MD"
+    ],
+    "prefix": "6.02.",
+    "pattern": "ativos? (de |do |da |em )?contrat|contratua(l|is)",
+    "not_contract_pattern": "retenc|parcela contratual|descumpriment|obrigac\\w* contratua|clausulas|exclusividade",
+    "inflow_pattern": "recebiment|recebid|baixa|alienac|venda|resgate|reembolso|liquidac|amortizac|realizac|reduc|devoluc|juros|rendiment|aporte publico|participacao financeira|caixa (liquido|adquirido|oriundo)|transferenc",
+    "mixed_pattern": "intang|software|licenc|imobiliz|financeir|indeniz",
+    "transmission_pattern": "transmiss",
+    "not_concession_pattern": "direito de uso"
+   },
+   "chave_igual_a_policy": true,
+   "resto_igual_ao_de_origem": true,
+   "sha256_confere_com_recibo": true
+  }
+ },
+ "contratos_v17": {
+  "recibo_obra_concessao": null,
+  "regras_de_contrato": {
+   "ligadas": [],
+   "desligadas": [],
+   "motivo": "contratos da v17 (--contratos-v17)"
+  },
+  "configs_que_leem_um_dicionario_corrente": {
+   "current_config_v17.json": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10d_20261001\\current_dictionary_v10d.json",
+   "current_config_v17_reapresentado.json": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\v10d_20261001\\current_dictionary_v10d.json"
+  },
+  "dicionario_gravado": null
+ }
+}

@@ -270,7 +270,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
         table[works_old] = str(target)
         if works_old not in cut:
             cut.append(works_old)
-        receipt["obra_concessao"] = {"regra": works["version"], "dicionario_de_origem": str(dictionary or works_old), "dicionario": str(target),
+        receipt["obra_concessao"] = {"regra": works["version"], "dicionario_de_origem": str(dictionary or works_old), "origem_dada_por_dicionario": dictionary is not None,
+                                     "dicionario": str(target),
                                      "versao": works_dictionary["version"], "sha256": compute_file_sha256(target)}
     if out:
         receipt["versoes_fora"] = out
@@ -308,7 +309,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     if disclosed_judge is not None:
         receipt["juiz_ebitda"] = _disclosed_judge(run, inputs, Path(disclosed_judge))
     receipt["regras_de_contrato"] = ({"ligadas": registered} if revenue_breaks else
-                                     {"ligadas": [], "desligadas": registered, "motivo": "contratos da v17 (--contratos-v17)"})
+                                     {"ligadas": [], "desligadas": registered,
+                                      "motivo": "contratos da v17 (--contratos-v17)" if v17_contracts else "sem --quebras-receita e sem regra de contrato registrada"})
     receipt["trocas"] = {k.rsplit("\\", 1)[-1]: v for k, v in used.items()}
     if not used.get(BASE_RUN):
         raise ValueError("nenhuma configuração apontava para a saída da v17")

@@ -1,0 +1,164 @@
+"""Parte M2, passo 2: compara as saídas reintegradas 'controle' e 'regra' (m2_1_rodar) e cruza com a medição M (m5_celulas.parquet).
+Itens 1 a 5 do pedido. Só leitura; saída em scratch e CSVs pequenos em pc/parte_m2."""
+import json, sys
+from pathlib import Path
+import polars as pl
+M2 = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/m2')
+sys.path.insert(0, str(M2))
+from marketdata.analytics import concession_works as cw
+from marketdata.live import concession
+
+OUT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_m2')
+PC = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / 'pc'
+PC.mkdir(parents=True, exist_ok=True)
+MDIR = Path('C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m')
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+K = ['company_id', 'reference_date', 'variable']
+CMP = ['value_decimal', 'value', 'status', 'formula', 'reasons']
+FAM = ['capex_ttm', 'capex_intangible_ttm', 'capex_quarter', 'capex_intangible_quarter']
+log = json.loads((OUT / 'm2_1_log.json').read_text('utf8'))
+COMP = sorted({k.split('|')[0] for k in log['passos'] if k.endswith('|regra')})
+res = {'companhias_rodadas': len(COMP), 'controle_x_trilha': {}}
+for k, v in log['passos'].items():
+    if 'controle_x_trilha' in v:
+        res['controle_x_trilha'][k.split('|')[0]] = {s: x['diferencas'] for s, x in v['controle_x_trilha'].items()}
+res['controle_reproduz_trilha'] = all(all(x == 0 for x in v.values()) for v in res['controle_x_trilha'].values())
+
+
+def walk(o, found):
+    if isinstance(o, dict):
+        if cw.NOT_COUNTED in o and 'not_counted' not in found:
+            found['not_counted'] = o[cw.NOT_COUNTED]
+        if o.get('method') == cw.ABSENT_BEFORE or (isinstance(o.get('scope_assumption'), dict) and o['scope_assumption'].get('hypothesis') == cw.ABSENT_BEFORE):
+            found['absent_before'] = True
+        sa = o.get('scope_assumption')
+        if isinstance(sa, dict) and sa.get('hypothesis') == cw.HYPOTHESIS and 'counted' not in found:
+            found['counted'] = sa
+        for v in o.values():
+            walk(v, found)
+    elif isinstance(o, list):
+        for v in o:
+            walk(v, found)
+
+
+def norm(f):
+    return f.with_columns(pl.col('reasons').cast(pl.List(pl.String)).list.sort().list.join(';'), pl.col('value').cast(pl.Float64),
+                          pl.col('value_decimal').cast(pl.String), pl.col('reference_date').cast(pl.String).str.slice(0, 10))
+
+
+changes, cells = [], []
+for c in COMP:
+    a = norm(pl.read_parquet(OUT / 'controle/reintegrado' / f'{c}.parquet', columns=K + CMP))
+    b = norm(pl.read_parquet(OUT / 'regra/reintegrado' / f'{c}.parquet', columns=K + CMP + ['knowledge_date', 'hypotheses_json', 'calculation_json', 'canonical_components']))
+    j = a.join(b.drop('calculation_json', 'canonical_components', 'hypotheses_json'), on=K, how='full', coalesce=True, suffix='_regra')
+    ch = j.filter(pl.any_horizontal([~pl.col(x).eq_missing(pl.col(x + '_regra')) for x in CMP]))
+    changes.append(ch.select(*K, 'knowledge_date', pl.col('value').alias('valor_controle'), pl.col('value_regra').alias('valor_regra'),
+                             pl.col('status').alias('status_controle'), pl.col('status_regra'), pl.col('formula').alias('formula_controle'),
+                             pl.col('formula_regra')))
+    fam = b.filter(pl.col('variable').is_in(FAM)).join(a.select(*K, pl.col('value').alias('valor_controle'), pl.col('status').alias('status_controle')), on=K, how='left')
+    for r in fam.iter_rows(named=True):
+        f = {}
+        walk(json.loads(r['calculation_json'] or '{}'), f)
+        nc = f.get('not_counted') or {}
+        hyp = r['hypotheses_json'] or ''
+        estado = 'conta' if ('counted' in f or cw.HYPOTHESIS in hyp) else ('sem_prova' if nc else 'sem_linha')
+        via = 'na_propria_celula' if 'counted' in f else ('pela_soma_dos_trimestres_aceitos' if cw.HYPOTHESIS in hyp else None)
+        rotulo_pr = ('inclui_obra_de_concessao' if cw.HYPOTHESIS in hyp else 'obra_de_concessao_sem_prova' if cw.NOT_COUNTED in (r['calculation_json'] or '')
+                     else 'sem_linha_de_obra') if r['value'] is not None else None
+        cells.append({**{x: r[x] for x in K}, 'knowledge_date': str(r['knowledge_date'])[:10], 'valor_controle': r['valor_controle'], 'valor_regra': r['value'],
+                      'status_controle': r['status_controle'], 'status_regra': r['status'], 'formula_regra': r['formula'], 'estado': estado,
+                      'obra': float(f['counted']['concession_works']) if 'counted' in f else None,
+                      'origens_obra': ';'.join((f.get('counted') or nc).get('origins') or []),
+                      'causa_sem_prova': ';'.join(nc.get('reasons') or []), 'conta_via': via, 'formula_controle': None, 'ausente_antes_vale_zero': bool(f.get('absent_before')),
+                      'rotulo_painel_pr': rotulo_pr, 'componentes': ';'.join(r['canonical_components'] or [])})
+    print(c, ch.height, flush=True)
+changes = pl.concat(changes, how='diagonal_relaxed')
+cells = pl.DataFrame(cells, infer_schema_length=None)
+cells.write_parquet(OUT / 'm2_celulas_familia.parquet')
+changes.write_csv(OUT / 'm2_mudancas_todas.csv')
+
+# ---- item 4: o que muda fora das células com obra
+res['mudancas_por_variavel'] = dict(changes['variable'].value_counts().sort('variable').iter_rows())
+own = cells.select(*K, 'estado')
+ch_fam = changes.filter(pl.col('variable').is_in(FAM)).join(own, on=K, how='left')
+res['mudancas_familia_por_estado'] = dict(ch_fam['estado'].value_counts().iter_rows())
+# fcf e apelidos: cada mudança tem de acompanhar uma mudança de capex na mesma data e corte
+mates = {'capex': 'capex_ttm', 'fcf': 'capex_ttm', 'fcf_ttm': 'capex_ttm', 'fcf_quarter': 'capex_quarter', 'capex_extended_ttm': 'capex_ttm',
+         'capex_extended_quarter': 'capex_quarter'}
+cap = cells.filter(pl.col('estado') == 'conta', pl.col('variable').is_in(['capex_ttm', 'capex_quarter']))
+orf = []
+for v, m in mates.items():
+    x = changes.filter(pl.col('variable') == v).join(cap.filter(pl.col('variable') == m).select('company_id', 'reference_date'), on=['company_id', 'reference_date'], how='anti')
+    orf.append(x)
+orf = pl.concat(orf)
+other = changes.filter(~pl.col('variable').is_in(FAM + list(mates)))
+res['mudancas_sem_celula_com_obra'] = {'familia_sem_marca': ch_fam.filter(pl.col('estado') != 'conta').height,
+                                       'fcf_e_apelidos_sem_capex_que_conta': orf.height, 'outras_variaveis': other.height,
+                                       'outras_variaveis_lista': sorted(other['variable'].unique().to_list())}
+pl.concat([ch_fam.filter(pl.col('estado') != 'conta').drop('estado'), orf, other], how='diagonal_relaxed').write_csv(PC / 'm2_4_mudancas_fora_da_obra.csv')
+# fcf muda exatamente o contrário do capex
+f = changes.filter(pl.col('variable').is_in(['fcf_ttm', 'fcf_quarter'])).with_columns(pl.col('variable').str.replace('fcf', 'capex').alias('v2'))
+f = f.join(cells.select('company_id', 'reference_date', pl.col('variable').alias('v2'), 'valor_controle', 'valor_regra'), on=['company_id', 'reference_date', 'v2'], suffix='_capex')
+res['fcf_igual_menos_capex'] = {'celulas': f.height, 'divergem_mais_de_1_real': f.filter(((pl.col('valor_regra') - pl.col('valor_controle')) + (pl.col('valor_regra_capex') - pl.col('valor_controle_capex'))).abs() > 1).height}
+# dupla contagem: a obra lida pelo capex (ALREADY_IN_CAPEX) e origem da obra repetida entre os componentes do intangível
+res['ja_lida_pelo_capex'] = cells.filter(pl.col('causa_sem_prova').str.contains(cw.ALREADY_IN_CAPEX)).height
+
+# ---- estados (item 3)
+st = cells.group_by('variable', 'estado', 'causa_sem_prova', 'ausente_antes_vale_zero', (pl.col('valor_regra').is_not_null()).alias('com_valor')).agg(
+    pl.len().alias('celulas'), pl.col('company_id').n_unique().alias('cias'), pl.col('company_id').unique().sort().str.join(',').alias('lista')).sort('variable', 'estado', 'causa_sem_prova')
+st.write_csv(PC / 'm2_3_estados.csv')
+res['rotulo_pr_x_estado'] = {f'{a}|{b}': n for a, b, n in cells.filter(pl.col('valor_regra').is_not_null()).group_by('rotulo_painel_pr', 'estado').len().iter_rows()}
+
+# ---- itens 1, 2, 5: as 408 da medição M
+m = pl.read_parquet(MDIR / 'm5_celulas.parquet').with_columns(('BR_CVM_' + pl.col('cd_cvm')).alias('company_id'))
+ok = m.filter(pl.col('ancora_causa') == '')
+a408 = ok.filter(pl.col('contr_bruto_ttm').fill_null(0) != 0, pl.col('causa_obra') == '', pl.col('contr_ttm') > 0)
+assert a408.height == 408, a408.height
+pol = concession.policy(concession.validate(json.loads((M2 / 'data/live/capex_obra_concessao.json').read_text('utf8'))))
+ttm = cells.filter(pl.col('variable') == 'capex_ttm').drop('variable')
+it = cells.filter(pl.col('variable') == 'capex_intangible_ttm').select('company_id', 'reference_date', pl.col('valor_controle').alias('intang_controle'),
+                                                                     pl.col('valor_regra').alias('intang_regra'), pl.col('estado').alias('estado_intang'),
+                                                                     pl.col('causa_sem_prova').alias('causa_intang'))
+x = a408.select('company_id', 'cd_cvm', 'reference_date', 'knowledge_date', 'capex_ttm', 'capex_intangible_ttm', 'contr_ttm', 'rotulos_obra', 'docs_ancora') \
+    .join(ttm.rename({'knowledge_date': 'knowledge_date_m2'}), on=['company_id', 'reference_date'], how='left').join(it, on=['company_id', 'reference_date'], how='left')
+x = x.with_columns(pl.col('rotulos_obra').map_elements(lambda s: ' | '.join(sorted({cw.classify(t.strip(), pol) or 'sem_classe' for t in (s or '').split(' || ') if t.strip()})),
+                                                       return_dtype=pl.String).alias('classe_pr_dos_rotulos'),
+                   (pl.col('valor_regra') - pl.col('valor_controle')).alias('acrescimo_m2'))
+
+
+def causa(r):
+    if r['estado'] is None:
+        return 'companhia_sem_linha_de_obra_pela_regra:' + (r['classe_pr_dos_rotulos'] or '')
+    if r['valor_controle'] is None and r['valor_regra'] is None:
+        return 'na_antes_e_depois'
+    if r['estado'] == 'conta':
+        return 'conta_igual_a_m' if abs((r['acrescimo_m2'] or 0) - r['contr_ttm']) <= 1 else 'conta_valor_diferente_de_m'
+    if r['estado'] == 'sem_prova':
+        return 'sem_prova:' + r['causa_sem_prova']
+    return 'sem_linha_na_celula:' + (r['classe_pr_dos_rotulos'] or '')
+
+
+x = x.with_columns(pl.struct(pl.all()).map_elements(causa, return_dtype=pl.String).alias('resultado'))
+x.drop('componentes').sort('company_id', 'reference_date').write_csv(PC / 'm2_1_408_celulas.csv')
+res['item1_408'] = {r: n for r, n in x['resultado'].value_counts().sort('count', descending=True).iter_rows()}
+res['item1_408_por_companhia'] = {f'{c}|{r}': n for c, r, n in x.group_by('cd_cvm', 'resultado').len().sort('cd_cvm', 'resultado').iter_rows()}
+# item 2: 015539 2019
+y = x.filter(pl.col('cd_cvm') == '015539', pl.col('reference_date').is_in(['2019-03-31', '2019-06-30', '2019-09-30', '2019-12-31']))
+res['item2_015539'] = y.select('reference_date', 'capex_ttm', 'valor_controle', 'valor_regra', 'acrescimo_m2', 'contr_ttm', 'intang_controle', 'intang_regra',
+                                'estado', 'causa_sem_prova', 'ausente_antes_vale_zero', 'origens_obra').to_dicts()
+# item 5: as 110 de capex 0,0
+tem = (pl.col('contr_bruto_ttm').fill_null(0) != 0) | (pl.col('contr_mista_ttm').fill_null(0) != 0)
+z = ok.filter(pl.col('intang_zero_por_ausencia'), tem, pl.col('capex_ttm') == 0).select('company_id', 'cd_cvm', 'reference_date')
+z = z.join(ttm, on=['company_id', 'reference_date'], how='left')
+res['item5_110'] = {'celulas': z.height, 'deixam_de_ser_zero': z.filter(pl.col('valor_regra').fill_null(0) != 0).height,
+                    'por_estado': {f'{a}|{b}': n for a, b, n in z.group_by('estado', 'causa_sem_prova').len().iter_rows()},
+                    'ficam_zero_por_companhia': dict(z.filter(pl.col('valor_regra').fill_null(0) == 0).group_by('cd_cvm').len().iter_rows())}
+z.drop('componentes').write_csv(PC / 'm2_5_110_zeros.csv')
+# fora das 408: células em que a regra conta e M não tinha acréscimo positivo
+extra = ttm.filter(pl.col('estado') == 'conta').join(a408.select('company_id', 'reference_date'), on=['company_id', 'reference_date'], how='anti') \
+    .join(m.select('company_id', 'reference_date', 'ancora_causa', 'causa_obra', 'contr_ttm', 'contr_bruto_ttm', 'contr_mista_ttm'), on=['company_id', 'reference_date'], how='left')
+extra.drop('componentes').write_csv(PC / 'm2_1_conta_fora_das_408.csv')
+res['conta_fora_das_408'] = extra.height
+(OUT / 'm2_2_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+(PC / 'm2_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:6000])
