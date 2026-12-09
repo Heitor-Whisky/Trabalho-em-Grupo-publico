@@ -1,0 +1,266 @@
+"""Parte N3, passo 2: itens 1 a 6 sobre as saídas do passo 1 (PR 23 em 94d615e, variantes) contra a parte N2 (PR 23 em e52bff2) e o código
+anterior (a3e28fd), cujas saídas estão em conferencia_20261209_n2l2/saida/parte_n2. Só leitura.
+Uso: python -I -X utf8 n3_2_analisar.py <pc/parte_n3>"""
+import datetime as dt, importlib.util, json, sys
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2'); S = B / 'saida/parte_n3'
+S2 = Path('C:/motor_execucoes/conferencia_20261209_n2l2/saida/parte_n2')
+N = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_n')
+PC = Path(sys.argv[1]); PC.mkdir(parents=True, exist_ok=True)
+K = ['company_id', 'ano_mes', 'finalidade']; KC = K + ['classe']
+TABS = ('v15_3', 'v2_24_bruta')
+spec = importlib.util.spec_from_file_location('lc', B / 'n3/marketdata/live/liquidez_classe.py'); lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+MUDA = lc.MUDA
+res = {}
+
+
+def status(fix, casos):
+    f = fix.select(*K, pl.lit('mudada').alias('st'), c('@antes'), c('@depois'))
+    k = casos.group_by(K).agg(c('caso').sort().str.join('+').alias('caso'))
+    return f.join(k, on=K, how='full', coalesce=True).with_columns(
+        pl.when(c('st').is_not_null() & c('caso').is_not_null()).then(pl.lit('mudada+') + c('caso'))
+        .when(c('st').is_not_null()).then(c('st')).otherwise(c('caso')).alias('status')).drop('st', 'caso')
+
+
+def depois_livre(cl):
+    m = cl.filter(c('origem').is_in(MUDA) & (c('preco_novo') != c('p_hoje')))
+    d = m.group_by(K).agg((c('q') * (c('preco_novo') - c('p_hoje'))).sum().alias('delta'))
+    me = cl.group_by(K).agg(c('me_documental').first())
+    return me.join(d, on=K, how='left').with_columns(c('delta').fill_null(0.0)).with_columns((c('me_documental') + c('delta')).alias('depois_livre'))
+
+
+def detalhe(cl, chaves, nome):
+    return (cl.join(chaves, on=K, how='semi').sort('classe').group_by(K, maintain_order=True)
+            .agg(pl.concat_str([c('classe'), pl.lit(' '), c('origem'), pl.lit(' '), c('p_hoje').round(4).cast(pl.String), pl.lit('->'), c('preco_novo').round(4).cast(pl.String),
+                                pl.lit(' ref='), c('preco_de_referencia').round(4).cast(pl.String), pl.lit(' meses='), c('meses_anteriores_com_negocio').cast(pl.String),
+                                pl.lit(' dias_mes='), c('dias_no_mes').cast(pl.String), pl.lit(' series='), c('series'),
+                                pl.when(c('mais_liquida')).then(pl.lit(' [mais líquida]')).otherwise(pl.lit(''))], ignore_nulls=True).str.join('; ').alias(nome)))
+
+
+VN3 = ['completa_com_lista', 'completa_sem_lista', 'sem_marcador_com_lista', 'sem_minimo_ref_com_lista', 'sem_dona_com_lista', 'rigida_com_lista']
+D = {}
+for t in TABS:
+    d = D[t] = {'cl_antigo': pl.read_parquet(S2 / f'classes_antigo_{t}.parquet'), 'cl_n2': pl.read_parquet(S2 / f'classes_novo_{t}.parquet')}
+    d['antigo_sem_lista'] = status(pl.read_parquet(S2 / f'fix_antigo_sem_lista_{t}.parquet'), pl.read_parquet(S2 / f'casos_antigo_sem_lista_{t}.parquet'))
+    for v in ('sem_lista', 'com_lista'):
+        d[f'n2_{v}'] = status(pl.read_parquet(S2 / f'fix_novo_{v}_{t}.parquet'), pl.read_parquet(S2 / f'casos_novo_{v}_{t}.parquet'))
+    for v in VN3:
+        d[v] = status(pl.read_parquet(S / f'fix_{v}_{t}.parquet'), pl.read_parquet(S / f'casos_{v}_{t}.parquet'))
+    for v in ('completa', 'sem_marcador', 'sem_minimo_ref', 'sem_dona', 'rigida'):
+        d[f'cl_{v}'] = pl.read_parquet(S / f'classes_{v}_{t}.parquet')
+    d['mapa'] = pl.read_parquet(S / f'mapa_completa_{t}.parquet')
+
+
+def st_de(t, v, chaves):
+    return chaves.join(D[t][v].select(*K, c('status').alias(f'st_{v}'), c('@depois').alias(f'dep_{v}'), c('@antes').alias(f'antes_{v}')), on=K, how='left').with_columns(c(f'st_{v}').fill_null('intocada'))
+
+
+# ---------- item 1: contagens ----------
+linhas1, trans_l, trans_o = [], [], []
+ORDEM = ['antigo_sem_lista', 'n2_sem_lista', 'n2_com_lista'] + VN3
+for t in TABS:
+    for v in ORDEM:
+        st = D[t][v]
+        cl = D[t]['cl_antigo'] if v.startswith('antigo') else D[t]['cl_n2'] if v.startswith('n2') else D[t]['cl_' + v.rsplit('_', 2)[0]]
+        mud = st.filter(c('status').str.starts_with('mudada'))
+        sp = cl.filter(c('origem') == 'abaixo_do_limite_sem_preco_de_referencia')
+        linhas1.append({'tabela': t, 'variante': v, 'linhas_mudadas': mud.height, 'companhias_mudadas': mud['company_id'].n_unique(),
+                        'trava_alta': st.filter(c('status').str.contains('alta_acima')).height, 'trava_queda': st.filter(c('status').str.contains('queda_acima')).height,
+                        'trava_companhias': st.filter(c('status').str.contains('acima_do_limite'))['company_id'].n_unique(),
+                        'unit_linhas': st.filter(c('status').str.contains('unit_e_o_papel')).height,
+                        'soma_nao_fecha': st.filter(c('status').str.contains('soma_nao_fecha')).height,
+                        'sem_preco_ref_classes': sp.height, 'sem_preco_ref_linhas': sp.select(K).unique().height, 'sem_preco_ref_companhias': sp['company_id'].n_unique(),
+                        **{f'origem:{o}': n for o, n in cl.group_by('origem').len().iter_rows()}})
+    a = D[t]['n2_com_lista'].select(*K, c('status').alias('n2_com_lista'))
+    x = a.join(D[t]['completa_com_lista'].select(*K, c('status').alias('n3_com_lista')), on=K, how='full', coalesce=True).with_columns(c('n2_com_lista').fill_null('intocada'), c('n3_com_lista').fill_null('intocada'))
+    trans_l.append(x.group_by('n2_com_lista', 'n3_com_lista').len().with_columns(pl.lit(t).alias('tabela')))
+    j = D[t]['cl_n2'].select(*KC, c('origem').alias('origem_n2')).join(D[t]['cl_completa'].select(*KC, c('origem').alias('origem_n3')), on=KC, how='full', coalesce=True)
+    trans_o.append(j.group_by('origem_n2', 'origem_n3').len().with_columns(pl.lit(t).alias('tabela')))
+    # atribuição: a linha muda de status ou de valor entre a N3 completa e a variante sem a correção
+    atr = {}
+    comp = D[t]['completa_com_lista'].select(*K, c('status').alias('a'), c('@depois').alias('da'))
+    for v, nome in (('sem_dona_com_lista', 'correcao_6_serie_da_companhia'), ('sem_marcador_com_lista', 'correcao_7_marcador'), ('sem_minimo_ref_com_lista', 'correcao_8_liquidez_da_referencia')):
+        y = comp.join(D[t][v].select(*K, c('status').alias('b'), c('@depois').alias('db')), on=K, how='full', coalesce=True).with_columns(c('a').fill_null('intocada'), c('b').fill_null('intocada'))
+        y = y.filter((c('a') != c('b')) | ((c('da') - c('db')).abs() > 0.5))
+        atr[nome] = {'linhas_afetadas': y.height, 'companhias': y['company_id'].n_unique(),
+                     'transicoes (sem a correção -> com)': {f'{p} -> {q}': n for p, q, n in y.group_by('b', 'a').len().sort('len', descending=True).iter_rows()},
+                     'por_companhia': dict(y.group_by('company_id').len().sort('len', descending=True).head(15).iter_rows())}
+    res.setdefault('item1_atribuicao', {})[t] = atr
+c1 = pl.DataFrame(linhas1, infer_schema_length=None)
+c1.write_csv(PC / 'n3_1_contagens.csv')
+pl.concat(trans_l).sort('tabela', 'len', descending=[False, True]).select('tabela', 'n2_com_lista', 'n3_com_lista', 'len').write_csv(PC / 'n3_1_linhas_n2_para_n3.csv')
+pl.concat(trans_o).sort('tabela', 'len', descending=[False, True]).select('tabela', 'origem_n2', 'origem_n3', 'len').write_csv(PC / 'n3_1_origem_n2_para_n3.csv')
+res['item1'] = c1.select('tabela', 'variante', 'linhas_mudadas', 'companhias_mudadas', 'trava_alta', 'trava_queda', 'trava_companhias', 'unit_linhas', 'soma_nao_fecha',
+                         'sem_preco_ref_classes', 'sem_preco_ref_linhas', 'sem_preco_ref_companhias').to_dicts()
+
+
+# ---------- item 2: série da companhia dona ----------
+rows2s = []
+for t in TABS:
+    m = D[t]['mapa']
+    so = m.filter(~c('aceita') & (c('meses_casados') >= 2) & (c('densidade') >= 0.5) & c('tipo_da_classe') & ~c('da_companhia'))
+    for r in so.iter_rows(named=True):
+        outras = m.filter((c('serie') == r['serie']) & (c('company_id') != r['company_id'])).sort('meses_casados', descending=True)
+        rows2s.append({'tabela': t, 'companhia_que_perdeu': r['company_id'], 'classe': r['classe'], 'serie': r['serie'], 'meses_casados': r['meses_casados'],
+                       'de': r['de'], 'ate': r['ate'], 'densidade': round(r['densidade'], 3),
+                       'outras_companhias': '; '.join(f"{o['company_id']} {o['classe']} {o['meses_casados']} meses {o['de']} a {o['ate']} aceita={o['aceita']}" for o in outras.iter_rows(named=True))})
+    # sucessão: a mesma série casada com 2 meses ou mais em duas companhias, aceita ou não por outro motivo
+    boa = (c('meses_casados') >= 2) & (c('densidade') >= 0.5) & c('tipo_da_classe')  # passaria nas outras regras do casamento
+    duas = m.filter(boa).group_by('serie').agg(c('company_id').n_unique().alias('n')).filter(c('n') > 1)['serie']
+    res.setdefault('item2_series', {})[t] = {'rejeitadas_so_pela_companhia_dona': so.height, 'com_6_meses_ou_mais': so.filter(c('meses_casados') >= 6).height,
+        'series_que_passam_nas_outras_regras_em_duas_companhias': m.filter(c('serie').is_in(duas.implode()) & boa)
+            .select('serie', 'company_id', 'classe', 'meses_casados', 'de', 'ate', 'densidade', 'tipo_da_classe', 'da_companhia', 'aceita').sort('serie', 'meses_casados').to_dicts(),
+        'empates_aceitos_em_duas_companhias': m.filter(c('aceita')).group_by('serie').agg(c('company_id').n_unique().alias('n')).filter(c('n') > 1)['serie'].to_list()}
+pl.DataFrame(rows2s).write_csv(PC / 'n3_2_series_rejeitadas_pela_companhia_dona.csv')
+
+rows2 = []
+for t in TABS:
+    for cid in ('BR_CVM_018309', 'BR_CVM_027219', 'BR_CVM_010880'):
+        alvo = MUDA + ('abaixo_do_limite_sem_preco_de_referencia',)
+        ch = pl.concat([D[t][v].filter(c('company_id') == cid).select(K) for v in ('antigo_sem_lista', 'n2_com_lista', 'completa_com_lista')]
+                       + [D[t][x].filter((c('company_id') == cid) & c('origem').is_in(alvo)).select(K) for x in ('cl_completa', 'cl_n2')]).unique()
+        x = ch
+        for v in ('antigo_sem_lista', 'n2_com_lista', 'completa_com_lista'):
+            x = st_de(t, v, x)
+        x = x.join(detalhe(D[t]['cl_n2'], ch, 'classes_n2'), on=K, how='left').join(detalhe(D[t]['cl_completa'], ch, 'classes_n3'), on=K, how='left')
+        rows2.append(x.with_columns(pl.lit(t).alias('tabela')))
+r2 = pl.concat(rows2, how='diagonal_relaxed').sort('tabela', 'company_id', 'ano_mes')
+r2.write_csv(PC / 'n3_2_018309_027219_010880.csv')
+res['item2_casos'] = {t: {cid: {f'{a} | {b} | {cc}': n for a, b, cc, n in r2.filter((c('tabela') == t) & (c('company_id') == cid)).group_by('st_antigo_sem_lista', 'st_n2_com_lista', 'st_completa_com_lista').len().iter_rows()}
+                          for cid in ('BR_CVM_018309', 'BR_CVM_027219', 'BR_CVM_010880')} for t in TABS}
+for t in TABS:
+    cl = D[t]['cl_completa'].filter(c('company_id') == 'BR_CVM_018309')
+    cn = D[t]['cl_n2'].filter(c('company_id') == 'BR_CVM_018309')
+    res.setdefault('item2_018309', {})[t] = {'classes_com_serie_MLFT_n3': cl.filter(c('series').str.contains('MLFT')).height,
+        'classes_com_serie_MLFT_n2': cn.filter(c('series').str.contains('MLFT')).height,
+        'linhas_em_que_a_mais_liquida_tem_serie_MLFT_n3': cl.filter(c('mais_liquida') & c('series').str.contains('MLFT')).height,
+        'linhas_em_que_a_mais_liquida_tem_serie_MLFT_n2': cn.filter(c('mais_liquida') & c('series').str.contains('MLFT')).height,
+        'classes_com_preco_novo_da_MLFT4_n2': cn.filter(c('origem').is_in(MUDA) & (c('preco_novo') != c('p_hoje'))).join(
+            cn.filter(c('mais_liquida') & c('series').str.contains('MLFT')).select(K), on=K, how='semi').height
+            + cn.filter((c('origem') == 'passa_a_preco_proprio') & c('series').str.contains('MLFT') & (c('preco_novo') != c('p_hoje'))).height,
+        'classes_que_mudam_de_preco_n3': cl.filter(c('origem').is_in(MUDA) & (c('preco_novo') != c('p_hoje'))).height,
+        'mais_liquida_n3_por_classe': dict(cl.filter(c('mais_liquida')).group_by('classe').len().iter_rows())}
+
+
+# ---------- item 3: marcador de evento ----------
+cot = pl.read_parquet(S / 'cotahist_vista_especi.parquet')
+acoes = cot.filter(c('codisi').str.slice(6, 3).is_in(['ACN', 'CDA'])).with_columns(emissor=c('codisi').str.slice(2, 4))
+ev = acoes.filter(c('especi').map_elements(lc.marcador_de_evento, return_dtype=pl.Boolean))
+rows3, rows3m = [], []
+
+
+def eventos(r):
+    em = {s[:4] for s in (r['series'] or '').split(',') if s}
+    y, mm = int(r['ano_mes'][:4]), int(r['ano_mes'][5:7])
+    fim = dt.date(y + (mm == 12), mm % 12 + 1, 1)
+    e = ev.filter(c('emissor').is_in(list(em)) & (c('data') > r['ultima_data']) & (c('data') < fim))
+    return '; '.join(f"{d} {cn} {es}" for d, cn, es in e.sort('data').unique(['codneg', 'especi'], keep='first', maintain_order=True).select('data', 'codneg', 'especi').iter_rows())
+
+
+for t in TABS:
+    a, b = D[t]['cl_completa'], D[t]['cl_sem_marcador']
+    j = a.join(b.select(*KC, c('origem').alias('origem_sem_marcador'), c('preco_novo').alias('preco_novo_sem_marcador'), c('preco_de_referencia').alias('ref_sem_marcador')), on=KC)
+    mudou = j.filter((c('origem') != c('origem_sem_marcador')) | ((c('preco_novo') - c('preco_novo_sem_marcador')).abs() > 1e-9)
+                     | (c('preco_novo').is_null() != c('preco_novo_sem_marcador').is_null()) | ((c('preco_de_referencia') - c('ref_sem_marcador')).abs() > 1e-9)
+                     | (c('preco_de_referencia').is_null() != c('ref_sem_marcador').is_null()))
+    flag = a.filter(c('marcador_de_evento_depois_do_ultimo'))
+    for r in flag.iter_rows(named=True):
+        rows3m.append({'tabela': t, **{k: r[k] for k in KC}, 'origem': r['origem'], 'mais_liquida': r['mais_liquida'], 'ultima_data': r['ultima_data'], 'ultimo_preco': r['ultimo_preco'],
+                       'p_hoje': r['p_hoje'], 'dias_no_mes': r['dias_no_mes'], 'meses': r['meses_anteriores_com_negocio'], 'eventos_depois_do_ultimo': eventos(r)})
+    for r in mudou.iter_rows(named=True):
+        rows3.append({'tabela': t, **{k: r[k] for k in KC}, 'origem_sem_marcador': r['origem_sem_marcador'], 'origem': r['origem'], 'p_hoje': r['p_hoje'],
+                      'preco_novo_sem_marcador': r['preco_novo_sem_marcador'], 'preco_novo': r['preco_novo'], 'ultima_data': r['ultima_data'], 'ultimo_preco': r['ultimo_preco'],
+                      'eventos_depois_do_ultimo': eventos(r)})
+    fl = pl.DataFrame([x for x in rows3m if x['tabela'] == t])
+    res.setdefault('item3', {})[t] = {'classes_com_marcador_depois_do_ultimo': flag.height, 'por_origem': dict(flag.group_by('origem').len().iter_rows()),
+                                      'mais_liquidas_com_marcador': flag.filter(c('mais_liquida')).height,
+                                      'classes_em_que_o_marcador_muda_a_decisao': mudou.height,
+                                      'linhas_com_status_ou_valor_diferente': res['item1_atribuicao'][t]['correcao_7_marcador']['linhas_afetadas']}
+pl.DataFrame(rows3).write_csv(PC / 'n3_3_marcador_muda_a_decisao.csv')
+pl.DataFrame(rows3m).write_csv(PC / 'n3_3_classes_com_marcador.csv')
+for t in TABS:
+    k3 = pl.DataFrame({'company_id': ['BR_CVM_011223'] * 3, 'ano_mes': ['2016-02', '2016-03', '2016-04'], 'finalidade': ['mensal'] * 3})
+    y = st_de(t, 'completa_com_lista', st_de(t, 'n2_com_lista', st_de(t, 'antigo_sem_lista', k3)))
+    res['item3'][t]['011223_2016'] = y.join(detalhe(D[t]['cl_completa'], k3, 'classes_n3'), on=K, how='left').to_dicts()
+# o salto de preço no primeiro pregão com marcador de cada sequência, por token (lê se o marcador muda a base por ação)
+acoes_s = acoes.with_columns(serie=c('codisi').str.slice(2, 9)).sort('serie', 'data').with_columns(ant=c('preult').shift(1).over('serie'), esp_ant=c('especi').shift(1).over('serie'),
+                                                                                                    data_ant=c('data').shift(1).over('serie'))
+prim = acoes_s.filter(c('especi').map_elements(lc.marcador_de_evento, return_dtype=pl.Boolean) & (c('especi') != c('esp_ant'))).with_columns(
+    token=c('especi').str.split(' ').list.slice(1).list.eval(pl.element().filter(pl.element().str.starts_with('E'))).list.join('+'), razao=c('preult') / c('ant'))
+tok = (prim.group_by('token').agg(n=pl.len(), razao_mediana=c('razao').median(), fracao_fora_de_0_8_a_1_25=((c('razao') < 0.8) | (c('razao') > 1.25)).mean()).sort('n', descending=True))
+tok.write_csv(PC / 'n3_3_salto_no_primeiro_pregao_com_marcador.csv')
+prim.filter(c('token').is_in(['EX', 'EC'])).select('data', 'data_ant', 'codneg', 'codisi', 'especi', 'ant', 'preult', 'razao').sort('data').write_csv(PC / 'n3_3_pregoes_EX_EC.csv')
+res['item3_tokens'] = tok.to_dicts()
+
+
+# ---------- item 4: liquidez mínima da referência e variante rígida ----------
+conf = lc.ler_conferidas(B / 'n3/data/live/capitalizacao')
+L81 = pl.DataFrame([{'company_id': a, 'ano_mes': b, 'finalidade': 'mensal'} for a, b in conf])
+rows4, rows4r = [], []
+for t in TABS:
+    comp, sm, rg = D[t]['completa_com_lista'], D[t]['sem_minimo_ref_com_lista'], D[t]['rigida_com_lista']
+    mud = lambda s: s.filter(c('status').str.starts_with('mudada')).select(K)
+    deixam = mud(sm).join(mud(comp), on=K, how='anti')
+    passam = mud(comp).join(mud(sm), on=K, how='anti')
+    deixam_r = mud(comp).join(mud(rg), on=K, how='anti')
+    x = st_de(t, 'completa_com_lista', st_de(t, 'sem_minimo_ref_com_lista', st_de(t, 'n2_com_lista', L81)))
+    x = x.join(detalhe(D[t]['cl_completa'], L81, 'classes_n3'), on=K, how='left').with_columns(pl.lit(t).alias('tabela'))
+    rows4.append(x)
+    dr = st_de(t, 'rigida_com_lista', st_de(t, 'completa_com_lista', deixam_r)).join(detalhe(D[t]['cl_completa'], deixam_r, 'classes_n3'), on=K, how='left').with_columns(pl.lit(t).alias('tabela'))
+    rows4r.append(dr)
+    res.setdefault('item4', {})[t] = {
+        'linhas_que_deixam_de_mudar_pela_liquidez_minima_da_referencia': deixam.height, 'companhias': deixam['company_id'].n_unique(),
+        'linhas_que_passam_a_mudar_pela_correcao_8': passam.height,
+        'deixam_de_mudar_status_na_completa': dict(deixam.join(comp, on=K, how='left').with_columns(c('status').fill_null('intocada')).group_by('status').len().iter_rows()),
+        'das_81_liberadas_mudam_n3': x.filter(c('st_completa_com_lista').str.starts_with('mudada')).height,
+        'das_81_status_n3': dict(x.group_by('st_completa_com_lista').len().iter_rows()),
+        'das_81_deixam_de_mudar': x.filter(~c('st_completa_com_lista').str.starts_with('mudada')).select('company_id', 'ano_mes', 'st_completa_com_lista').sort('company_id', 'ano_mes').to_dicts(),
+        'rigida_linhas_a_mais_que_ficam_como_estao': deixam_r.height, 'rigida_companhias': deixam_r['company_id'].n_unique(),
+        'rigida_status': dict(dr.group_by('st_rigida_com_lista').len().iter_rows())}
+    cl = D[t]['cl_completa']
+    g = cl.group_by(K).agg((c('mais_liquida') & ~c('atinge_limite')).any().alias('ml_abaixo'), (~c('mais_liquida') & c('atinge_limite') & (c('dias_no_mes') > 0)).any().alias('outra_atinge'),
+                           (c('origem') == 'abaixo_do_limite_sem_preco_de_referencia').any().alias('sem_ref'))
+    res['item4'][t]['linhas_sem_referencia_em_que_outra_classe_atinge_9_meses_e_negociou_no_mes'] = g.filter(c('sem_ref') & c('ml_abaixo') & c('outra_atinge')).height
+    ct = pl.read_csv(N / 'classificacao_trava.csv', infer_schema_length=0).filter(c('company_id') == 'BR_CVM_017949').select('company_id', 'ano_mes').with_columns(pl.lit('mensal').alias('finalidade'))
+    y = st_de(t, 'completa_com_lista', st_de(t, 'sem_minimo_ref_com_lista', st_de(t, 'n2_com_lista', ct)))
+    res['item4'][t]['017949'] = y.join(detalhe(D[t]['cl_completa'], ct, 'classes_n3'), on=K, how='left').to_dicts()
+pl.concat(rows4, how='diagonal_relaxed').write_csv(PC / 'n3_4_81_liberadas.csv')
+pl.concat(rows4r, how='diagonal_relaxed').write_csv(PC / 'n3_4_rigida_linhas_a_mais_como_estao.csv')
+
+
+# ---------- item 5: as 19 linhas e as formações ----------
+ct = pl.read_csv(N / 'classificacao_trava.csv', infer_schema_length=0)
+g19 = ct.filter(c('grupo').is_in(['1', '1b'])).select('company_id', 'ano_mes', 'grupo', 'subgrupo').with_columns(pl.lit('mensal').alias('finalidade'))
+rows5 = []
+for t in TABS:
+    x = g19
+    for v in ('antigo_sem_lista', 'n2_com_lista', 'completa_com_lista'):
+        x = st_de(t, v, x)
+    x = x.join(detalhe(D[t]['cl_completa'], g19, 'classes_n3'), on=K, how='left').join(depois_livre(D[t]['cl_completa']).select(*K, 'depois_livre'), on=K, how='left').with_columns(pl.lit(t).alias('tabela'))
+    rows5.append(x)
+r5 = pl.concat(rows5, how='diagonal_relaxed').sort('tabela', 'company_id', 'ano_mes')
+r5.write_csv(PC / 'n3_5_19_linhas.csv')
+res['item5_19'] = {t: [dict(r) for r in r5.filter(c('tabela') == t).group_by('company_id', 'st_n2_com_lista', 'st_completa_com_lista').len().sort('company_id').iter_rows(named=True)] for t in TABS}
+l5 = pl.read_csv('C:/motor_execucoes/conferencia_20261209/saida/l5_classes_formacoes.csv', infer_schema_length=None)
+F = l5.select('company_id', c('am').alias('ano_mes')).unique().with_columns(pl.lit('mensal').alias('finalidade'))
+rows6 = []
+for t in TABS:
+    x = F
+    for v in ('antigo_sem_lista', 'n2_com_lista', 'completa_com_lista'):
+        x = st_de(t, v, x)
+    dif = lambda p, q: x.filter((c(f'st_{p}') != c(f'st_{q}')) | ((c(f'dep_{p}') - c(f'dep_{q}')).abs() > 0.5) | (c(f'dep_{p}').is_null() != c(f'dep_{q}').is_null()))
+    res.setdefault('item5_formacoes', {})[t] = {'formacoes': F.height,
+        'mudam_antigo_para_n3': dif('antigo_sem_lista', 'completa_com_lista').height, 'mudam_antigo_para_n2 (N2: 120/119)': dif('antigo_sem_lista', 'n2_com_lista').height,
+        'mudam_n2_para_n3': dif('n2_com_lista', 'completa_com_lista').height,
+        'transicoes_n2_para_n3': {f'{a} -> {b}': n for a, b, n in dif('n2_com_lista', 'completa_com_lista').group_by('st_n2_com_lista', 'st_completa_com_lista').len().sort('len', descending=True).iter_rows()},
+        'transicoes_antigo_para_n3': {f'{a} -> {b}': n for a, b, n in dif('antigo_sem_lista', 'completa_com_lista').group_by('st_antigo_sem_lista', 'st_completa_com_lista').len().sort('len', descending=True).iter_rows()},
+        'trava_n3': x.filter(c('st_completa_com_lista').str.contains('acima')).height}
+    y = dif('n2_com_lista', 'completa_com_lista')
+    rows6.append(y.join(detalhe(D[t]['cl_completa'], y.select(K), 'classes_n3'), on=K, how='left').with_columns(pl.lit(t).alias('tabela')))
+pl.concat(rows6, how='diagonal_relaxed').sort('tabela', 'company_id', 'ano_mes').write_csv(PC / 'n3_5_formacoes_que_mudam_n2_para_n3.csv')
+
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(PC / 'resumo_n3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: v for k, v in res.items() if k not in ('item1', 'item3_tokens')}, ensure_ascii=False, indent=1, default=str)[:25000])

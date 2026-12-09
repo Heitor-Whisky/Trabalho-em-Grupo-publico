@@ -1,0 +1,22 @@
+"""Parte N3, passo 0: refaz o parquet das cotações com o ler_cotahist do PR 23 em 94d615e (agora com a coluna especi), numa pasta de scratch.
+Roda com python -I (os zips são dados baixados): o módulo é carregado pelo caminho, sem o repositório no sys.path.
+Confere que, tirando a coluna nova, é o mesmo parquet da parte C (cotahist_vista.parquet).
+Uso: python -I n3_0_cotahist.py"""
+import glob, importlib.util, json
+from pathlib import Path
+import polars as pl, psutil
+B = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2')
+spec = importlib.util.spec_from_file_location('lc_n3', B / 'n3/marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+zips = sorted(glob.glob('C:/motor_execucoes/cotahist_20261208/COTAHIST_A20*.ZIP'))
+cot = lc.ler_cotahist(zips)
+out = B / 'saida/parte_n3/cotahist_vista_especi.parquet'
+cot.write_parquet(out)
+velho = pl.read_parquet('C:/motor_execucoes/conferencia_20261209/saida/cotahist_vista.parquet')
+k = sorted(set(velho.columns) & set(cot.columns))
+igual = cot.select(k).sort(k).equals(velho.select(k).sort(k))
+res = {'zips': len(zips), 'pregoes': cot.height, 'colunas': cot.columns, 'igual_ao_da_parte_c_sem_especi': igual, 'colunas_comparadas': k,
+       'pregoes_parte_c': velho.height, 'especi_vazio': cot.filter(pl.col('especi') == '').height,
+       'pico_memoria_mb': round(psutil.Process().memory_info().peak_wset / 2**20, 1)}
+(B / 'saida/parte_n3/n3_0_cotahist.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(res)

@@ -1,0 +1,11 @@
+tabela,company_id,ano_mes,finalidade,classe,origem_sem_marcador,origem,p_hoje,preco_novo_sem_marcador,preco_novo,ultima_data,ultimo_preco,eventos_depois_do_ultimo
+v15_3,BR_CVM_006343,2013-03,mensal,PN,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,48.21,48.21,48.21,2013-02-08,48.21,2013-02-13 TUPY3 ON  EB
+v15_3,BR_CVM_006343,2013-04,mensal,PN,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,48.21,48.21,48.21,2013-02-08,48.21,2013-02-13 TUPY3 ON  EB
+v15_3,BR_CVM_011223,2016-02,mensal,ON,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,11.0,0.11,11.0,2016-01-18,0.11,2016-01-28 TEKA4 PN  EG
+v15_3,BR_CVM_011223,2016-03,mensal,ON,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,11.0,0.11,11.0,2016-01-18,0.11,2016-01-28 TEKA4 PN  EG
+v15_3,BR_CVM_011223,2016-04,mensal,ON,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,6.99,0.11,6.99,2016-01-18,0.11,2016-01-28 TEKA4 PN  EG
+v2_24_bruta,BR_CVM_006343,2013-03,mensal,PN,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,48.21,48.21,48.21,2013-02-08,48.21,2013-02-13 TUPY3 ON  EB
+v2_24_bruta,BR_CVM_006343,2013-04,mensal,PN,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,48.21,48.21,48.21,2013-02-08,48.21,2013-02-13 TUPY3 ON  EB
+v2_24_bruta,BR_CVM_011223,2016-02,mensal,ON,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,11.0,0.11,11.0,2016-01-18,0.11,2016-01-28 TEKA4 PN  EG
+v2_24_bruta,BR_CVM_011223,2016-03,mensal,ON,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,11.0,0.11,11.0,2016-01-18,0.11,2016-01-28 TEKA4 PN  EG
+v2_24_bruta,BR_CVM_011223,2016-04,mensal,ON,passa_a_preco_proprio,preco_proprio_antes_de_evento_de_quantidade,6.99,0.11,6.99,2016-01-18,0.11,2016-01-28 TEKA4 PN  EG

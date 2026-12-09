@@ -208,14 +208,14 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     liq = m["liquidez_classe"]
     assert liq["regra"] == REGRA["version"] and liq["cobertura"]["meses_da_tabela_com_janela_incompleta"] == [f"2010-{k:02d}" for k in range(1, 12)]
     # o extrato do repositório só traz as séries das formações: a maior parte das classes fica sem medida, e como está
-    assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 2705 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 329
+    assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 2697 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 329
     assert liq["classes_por_origem"]["janela_sem_cotacao"] == 243 and liq["classes_nao_medidas"] == 14604
     # a referência medida na B3 e com liquidez mínima, a unit, o tipo do ISIN, a série de outra companhia e o preço carregado (09/12/2026):
-    # 56 classes ficam com a unit e 694 sem referência (em 641 delas a mais líquida não atinge os 9 meses)
-    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 56 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 694
+    # 56 classes ficam com a unit e 702 sem referência (em 641 delas a mais líquida não atinge os 9 meses)
+    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 56 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 702
     assert liq["classes_com_preco_carregado_sem_marca"] == 2294
-    assert liq["linhas_mudadas"] == 2437 and liq["companhias_mudadas"] == 54
-    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 44, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 64,
+    assert liq["linhas_mudadas"] == 2430 and liq["companhias_mudadas"] == 54
+    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 43, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 64,
                             "liquidez_classe_unit_e_o_papel_liquido": 56}
     tab, ref = pl.read_parquet(tmp_path / "s" / cap.SAIDA_TABELA), pl.read_parquet(tmp_path / "s2" / cap.SAIDA_TABELA)
     chave = ["company_id", "ano_mes", "finalidade"]
@@ -223,17 +223,17 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     assert j.height == tab.height == ref.height
     difere = j.filter(pl.col("me_documental").ne_missing(pl.col("me_documental_sem")))
     # só as linhas da regra mudam, e nelas só me_documental e o registro; o erro provado, a estrutura e B dão o mesmo com e sem a regra
-    assert difere.height == 2437 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2437
+    assert difere.height == 2430 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2430
     assert difere["ano_mes"].min() >= "2010-12"
     assert {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith(lq.CORRECAO)} == sem["correcoes_por_tipo_e_mudanca"]
     assert m["causas_B"] == sem["causas_B"]
     fora = [x for x in tab.columns if x not in ("me_documental", *cap.REGISTRO_BASE_INTEIRA)]
     assert tab.select(fora).equals(ref.select(fora))
     lista = pl.read_csv(tmp_path / "s" / cap.SAIDA_LIQUIDEZ, infer_schema_length=0)
-    assert lista.height == 3034 and set(lista["origem"]) == set(lq.MUDA)
+    assert lista.height == 3026 and set(lista["origem"]) == set(lq.MUDA)
     assert (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_SERIES).is_file() and lq.REGRA in m["regras"] and "cotahist" in m["insumos"]
     casos = pl.read_csv(tmp_path / "s" / cap.SAIDA_CASOS, infer_schema_length=0)
-    assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 44
+    assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 43
     assert casos.filter(pl.col("caso") == "liquidez_classe_queda_acima_do_limite").height == 64
     assert "base_inteira:liquidez_classe" in (tmp_path / "s" / cap.SAIDA_LOG).read_text("utf8")
 
@@ -360,7 +360,7 @@ def test_a_mais_liquida_so_serve_de_referencia_se_atinge_o_limite():
 
 def test_preco_anterior_a_marcador_de_grupamento_do_emissor_nao_e_usado():
     """011223: a ON a 0,11 de antes do grupamento; a tabela já traz a quantidade ajustada e o teste de quantidade não vê o evento."""
-    assert lq.marcador_de_evento("ON EG NM") and lq.marcador_de_evento("PN EDB") and lq.marcador_de_evento("PNA EX") and lq.marcador_de_evento("ON EC")
+    assert lq.marcador_de_evento("ON EG NM") == "EG" and lq.marcador_de_evento("PN EDB") == "EDB" and lq.marcador_de_evento("PNA EX") == "EX" and lq.marcador_de_evento("ON EC")
     assert not any(lq.marcador_de_evento(x) for x in ("ON ED NM", "PN EJ N1", "ON NM", "UNT N2", "", None, "ON ES", "PN EDJ"))
     ate_nov = {m: 9.0 for m in MESES[:-1]}
     tabela = _tabela({**ate_nov, "2020-12": None})
@@ -377,3 +377,19 @@ def test_preco_anterior_a_marcador_de_grupamento_do_emissor_nao_e_usado():
     depois = cot.with_columns(especi=pl.when(pl.col("data") == date(2019, 1, 20)).then(pl.lit("ON EG")).otherwise(pl.lit("ON")))
     assert lq.medir(tabela, depois, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["passa_a_preco_proprio"]
     assert lq.medir(tabela, cot, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["passa_a_preco_proprio"]
+    # o EX (ex-direitos) só conta com salto de preço de mais de 20% contra o pregão anterior do papel
+    ex = cot.with_columns(especi=pl.when((pl.col("codneg") == "XPTO3") & (pl.col("data") == date(2020, 12, 20))).then(pl.lit("ON EX NM")).otherwise(pl.lit("ON NM")))
+    assert lq.medir(tabela, ex, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["passa_a_preco_proprio"]
+    salto = ex.with_columns(preult=pl.when((pl.col("codneg") == "XPTO3") & (pl.col("data") == date(2020, 12, 20))).then(2.0).otherwise(pl.col("preult")))
+    tabela_salto = tabela.with_columns(p_ON=pl.when(pl.col("ano_mes") == "2020-12").then(2.0).otherwise(pl.col("p_ON")))
+    assert lq.medir(tabela_salto, salto, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == [
+        "preco_proprio_antes_de_evento_de_quantidade"]
+
+
+def test_a_mais_liquida_sem_negocio_no_mes_so_e_referencia_se_a_linha_a_traz_ao_ultimo_preco_dela():
+    """009415 em 2022-04: a linha estimava a mais líquida por outro preço e as outras classes iam ao último preço dela na B3."""
+    poucos = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
+    sem_dez = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES[:-1]}, PN: poucos})
+    outro = _tabela(poucos).with_columns(p_ON=pl.when(pl.col("ano_mes") == "2020-12").then(12.0).otherwise(pl.col("p_ON")))
+    classes, _ = lq.medir(outro, sem_dez, REGRA)
+    assert classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["abaixo_do_limite_sem_preco_de_referencia"]

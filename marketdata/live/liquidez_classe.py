@@ -20,7 +20,7 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
 - a classe mais líquida só serve de referência se ela mesma teve negócio em pelo menos MESES_MINIMOS dos meses anteriores: trocar um preço
   pouco negociado por outro pouco negociado não melhora o valor (744 linhas na conferência N2), e a classe fica como está;
 - o último preço próprio, ou o da mais líquida, anterior a um pregão do emissor com marcador de grupamento, bonificação, desdobramento ou
-  cisão (ESPECI com EG, EB, EX ou EC, sozinho ou composto) não é usado: a tabela já traz a quantidade ajustada e o teste de quantidade não
+  cisão (ESPECI com EG, EB ou EC, sozinho ou composto, ou EX com salto de preço de mais de 20%) não é usado: a tabela já traz a quantidade ajustada e o teste de quantidade não
   vê o evento (011223: a ON a 0,11 de 18/01/2016 e a PN ex-grupamento desde 28/01/2016). Só com cotações que tragam o ESPECI;
 - "negócio no mês" é o da B3. A linha que traz preço próprio sem negócio no mês (carregado, sem a marca de estimada) é lida como sem
   negócio; a classe sem preço na linha e sem a marca de estimada (valor por razão entre as classes: 024112) não é trocada;
@@ -154,18 +154,30 @@ def _units(cot: pl.DataFrame) -> dict:
     return out
 
 
-def marcador_de_evento(especi) -> bool:
-    """A especificação do pregão traz marcador de evento que muda a base por ação: EG (ex-grupamento), EB (ex-bonificação ou desdobramento),
-    EX (ex-direitos) ou EC (ex-cisão), sozinho ou composto (EDB, EBG). ED, EJ, ES e ER (dividendo, juros, subscrição, rendimento) não mudam."""
-    return any(t == "EX" or (len(t) > 1 and t[0] == "E" and set(t[1:]) & set("GBC") and set(t[1:]) <= set("DJSRGBC")) for t in str(especi or "").split()[1:])
+SALTO_DO_EX = 0.2  # o EX (ex-direitos) só conta como evento com salto de preço maior que isso contra o pregão anterior do papel
+
+
+def marcador_de_evento(especi) -> str | None:
+    """O marcador de evento que muda a base por ação na especificação do pregão: EG (ex-grupamento), EB (ex-bonificação ou desdobramento) ou
+    EC (ex-cisão), sozinho ou composto (EDB, EBG), ou EX (ex-direitos). ED, EJ, ES e ER (dividendo, juros, subscrição, rendimento) não
+    mudam. O EX quase nunca muda a base (na conferência N3, 5 de 86 eram desdobramento), e quem chama só o conta com salto de preço."""
+    for t in str(especi or "").split()[1:]:
+        if t == "EX":
+            return "EX"
+        if len(t) > 1 and t[0] == "E" and set(t[1:]) & set("GBC") and set(t[1:]) <= set("DJSRGBC"):
+            return t
+    return None
 
 
 def _eventos(cot: pl.DataFrame) -> dict | None:
     """{emissor: datas dos pregões de ação ou unit com marcador de evento}, ou None quando as cotações não trazem o ESPECI."""
     if ESPECI not in cot.columns:
         return None
-    u = (cot.filter(c("codisi").str.slice(6, 3).is_in(["ACN", "CDA"])).select("data", ESPECI, emissor=c("codisi").str.slice(2, 4))
-         .filter(c(ESPECI).map_elements(marcador_de_evento, return_dtype=pl.Boolean)).select("emissor", "data").unique())
+    u = (cot.filter(c("codisi").str.slice(6, 3).is_in(["ACN", "CDA"]), c("totneg") > 0).sort("data")
+         .with_columns(salto=(c("preult") / c("preult").shift(1).over("codneg") - 1).abs(),
+                       marcador=c(ESPECI).map_elements(marcador_de_evento, return_dtype=pl.String))
+         .filter(c("marcador").is_not_null() & ((c("marcador") != "EX") | (c("salto") > SALTO_DO_EX)))
+         .select(emissor=c("codisi").str.slice(2, 4), data=c("data")).unique())
     out = {}
     for emissor, data in u.iter_rows():
         out.setdefault(emissor, []).append(data)
@@ -287,7 +299,9 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
             if maior["dias_no_mes"]:  # negociou no mês: o preço da linha tem de ser o da B3, ao centavo; se não for, a série não prova o preço
                 if maior["p_atual"] is not None and round(maior["p_atual"] * 100) == round(maior["ultimo_preco"] * 100):
                     referencia = maior["p_atual"]
-            elif not maior["q_mudou_desde_ultimo"]:
+            elif not maior["q_mudou_desde_ultimo"] and maior["p_hoje"] is not None and round(maior["p_hoje"] * 100) == round(maior["ultimo_preco"] * 100):
+                # sem negócio no mês: o preço que a linha dá à mais líquida tem de ser o último dela na B3; se a linha a estima por outro
+                # preço, as outras classes iriam a um preço que a própria mais líquida não tem na linha (009415 em 2022-04, conferência N3)
                 referencia = maior["ultimo_preco"]
         emissores = {serie[:4] for k in classes for serie in serie_mes.get((r["company_id"], k), [])}
         volume_unit = sum(units.get(e, {}).get(mes, 0.0) for e in emissores for mes in janela)
