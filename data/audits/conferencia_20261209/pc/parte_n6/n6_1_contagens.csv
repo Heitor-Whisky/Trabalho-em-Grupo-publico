@@ -1,0 +1,17 @@
+tabela,variante,lista,linhas_mais_liquida_muda,companhias_mais_liquida_muda,linhas_status_ou_valor_muda_vs_V0,companhias_status_ou_valor_muda_vs_V0,linhas_mudadas,companhias_mudadas,trava_alta,trava_queda,trava_companhias,unit_linhas,soma_nao_fecha,sem_ref_classes,sem_ref_linhas,sem_ref_companhias
+v15_3,V0,com_lista,0,0,0,0,3793,95,61,77,29,74,1,144,137,34
+v15_3,V0,sem_lista,0,0,0,0,3712,93,92,127,37,74,1,144,137,34
+v15_3,V1,com_lista,745,47,294,24,3861,95,83,77,29,74,1,113,110,33
+v15_3,V1,sem_lista,745,47,294,24,3781,93,113,127,36,74,1,113,110,33
+v15_3,V2,com_lista,273,37,110,20,3822,95,56,77,30,74,1,127,122,34
+v15_3,V2,sem_lista,273,37,110,20,3743,93,85,127,38,74,1,127,122,34
+v15_3,V3,com_lista,457,36,261,24,3888,95,81,77,31,75,1,108,106,32
+v15_3,V3,sem_lista,457,36,261,24,3809,93,110,127,38,75,1,108,106,32
+v2_24_bruta,V0,com_lista,0,0,0,0,3816,95,61,80,29,74,1,134,127,25
+v2_24_bruta,V0,sem_lista,0,0,0,0,3735,93,92,130,37,74,1,134,127,25
+v2_24_bruta,V1,com_lista,747,47,295,24,3885,95,83,80,29,74,1,101,98,23
+v2_24_bruta,V1,sem_lista,747,47,295,24,3805,93,113,130,36,74,1,101,98,23
+v2_24_bruta,V2,com_lista,275,38,112,21,3844,95,56,80,30,74,1,117,112,25
+v2_24_bruta,V2,sem_lista,275,38,112,21,3765,93,85,130,38,74,1,117,112,25
+v2_24_bruta,V3,com_lista,460,36,263,25,3911,95,81,80,31,75,1,98,96,22
+v2_24_bruta,V3,sem_lista,460,36,263,25,3832,93,110,130,38,75,1,98,96,22

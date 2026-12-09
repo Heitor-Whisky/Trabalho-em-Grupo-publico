@@ -1,0 +1,195 @@
+"""Parte N6, passo 2: as variantes V1, V2 e V3 da escolha da mais líquida contra V0 (o PR 23 em 2377b81), sobre as saídas de n6_1_medir. Só leitura.
+Uso: python -I -X utf8 n6_2_analisar.py <pc/parte_n6>"""
+import json, sys
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/conferencia_20261209_k3n4'); S = B / 'saida/parte_n6'
+P5 = Path('C:/motor_execucoes/privado_k3n4/data/audits/conferencia_20261209/pc/parte_n5')
+PC = Path(sys.argv[1]); PC.mkdir(parents=True, exist_ok=True)
+K = ['company_id', 'ano_mes', 'finalidade']
+TABS = ('v15_3', 'v2_24_bruta'); VS = ('V0', 'V1', 'V2', 'V3')
+res = {}
+
+
+def status(fix, casos):
+    f = fix.select(*K, pl.lit('mudada').alias('st'), c('@antes'), c('@depois'))
+    k = casos.group_by(K).agg(c('caso').sort().str.join('+').alias('caso'))
+    return f.join(k, on=K, how='full', coalesce=True).with_columns(
+        pl.when(c('st').is_not_null() & c('caso').is_not_null()).then(pl.lit('mudada+') + c('caso'))
+        .when(c('st').is_not_null()).then(c('st')).otherwise(c('caso')).alias('status')).drop('st', 'caso')
+
+
+D = {t: {} for t in TABS}
+for t in TABS:
+    for v in VS:
+        D[t][f'cl_{v}'] = pl.read_parquet(S / f'classes_{v if v != "V0" else "V0c"}_{t}.parquet')  # V0c = V0 com as colunas novas (controle: idêntico)
+        for lista in ('com_lista', 'sem_lista'):
+            D[t][f'{v}_{lista}'] = status(pl.read_parquet(S / f'fix_{v}_{lista}_{t}.parquet'), pl.read_parquet(S / f'casos_{v}_{lista}_{t}.parquet'))
+
+
+def refs(cl):
+    """Uma linha por linha mensal: a classe mais líquida, as medidas dela e a referência."""
+    return cl.filter(c('mais_liquida')).select(*K, c('classe').alias('ref'), c('volume_janela').alias('ref_vol'), c('dias_janela').alias('ref_dias'),
+                                               c('meses_anteriores_com_negocio').alias('ref_meses'), c('dias_no_mes').alias('ref_dias_mes'),
+                                               c('maior_pregao_janela').alias('ref_maior_pregao'), c('preco_de_referencia').alias('ref_preco'),
+                                               c('ultima_data').alias('ref_ultima_data'), c('volume_unit_janela').alias('vol_unit'))
+
+
+def valor(st):
+    return st.select(*K, 'status', c('@depois').alias('dep'), c('@antes').alias('antes'))
+
+
+TODAS = {t: D[t]['cl_V0'].select(K).unique() for t in TABS}
+
+
+def junto(t, v, lista='com_lista'):
+    """Linhas com duas classes ou mais: referência e valor em V0 e na variante."""
+    a = refs(D[t]['cl_V0']); b = refs(D[t][f'cl_{v}'])
+    x = TODAS[t].join(a, on=K, how='left').join(b, on=K, how='left', suffix='_v')
+    for nome, vv in (('0', 'V0'), ('v', v)):
+        x = x.join(valor(D[t][f'{vv}_{lista}']).rename({'status': f'st_{nome}', 'dep': f'dep_{nome}', 'antes': f'antes_{nome}'}), on=K, how='left')
+    me = D[t]['cl_V0'].group_by(K).agg(c('me_documental').first())
+    return x.join(me, on=K, how='left').with_columns(
+        c('st_0').fill_null('intocada'), c('st_v').fill_null('intocada'),
+        val_0=pl.coalesce(c('dep_0'), c('me_documental')), val_v=pl.coalesce(c('dep_v'), c('me_documental')),
+        ref_muda=~c('ref').eq_missing(c('ref_v')))
+
+
+# as 153 linhas da N5 (v15.3, com a lista)
+p5 = pl.read_csv(P5 / 'n5_4_referencia_por_um_pregao.csv', infer_schema_length=None)
+L153 = p5.group_by(K).agg(c('perde_sem_o_maior_pregao').any()).filter(c('perde_sem_o_maior_pregao')).select(K)
+assert L153.height == 153
+# conferência do maior pregão calculado no código contra o da N5 (a referência das 657 linhas)
+chk = p5.select(*K, c('ref_maior_pregao').alias('n5_mp'), c('ref_volume').alias('n5_vol')).unique(K).join(refs(D['v15_3']['cl_V0']), on=K)
+res['maior_pregao_igual_ao_da_n5'] = {'linhas': chk.height, 'maior_pregao_igual': chk.filter((c('ref_maior_pregao') - c('n5_mp')).abs() < 0.5).height,
+                                      'volume_igual': chk.filter((c('ref_vol') - c('n5_vol')).abs() < 0.5).height}
+
+# ---------- 1. contagens ----------
+cont = []
+for t in TABS:
+    for v in VS:
+        for lista in ('com_lista', 'sem_lista'):
+            st = D[t][f'{v}_{lista}']; cl = D[t][f'cl_{v}']
+            m = st.filter(c('status').str.starts_with('mudada'))
+            sp = cl.filter(c('origem') == 'abaixo_do_limite_sem_preco_de_referencia')
+            j = junto(t, v, lista)
+            ch = j.filter(c('ref_muda'))
+            valor_muda = j.filter(~c('val_0').eq_missing(c('val_v')) | (c('st_0') != c('st_v')))
+            cont.append({'tabela': t, 'variante': v, 'lista': lista,
+                         'linhas_mais_liquida_muda': ch.height, 'companhias_mais_liquida_muda': ch['company_id'].n_unique(),
+                         'linhas_status_ou_valor_muda_vs_V0': valor_muda.height, 'companhias_status_ou_valor_muda_vs_V0': valor_muda['company_id'].n_unique(),
+                         'linhas_mudadas': m.height, 'companhias_mudadas': m['company_id'].n_unique(),
+                         'trava_alta': st.filter(c('status').str.contains('alta_acima')).height, 'trava_queda': st.filter(c('status').str.contains('queda_acima')).height,
+                         'trava_companhias': st.filter(c('status').str.contains('acima_do_limite'))['company_id'].n_unique(),
+                         'unit_linhas': st.filter(c('status').str.contains('unit_e_o_papel')).height,
+                         'soma_nao_fecha': st.filter(c('status').str.contains('soma_nao_fecha')).height,
+                         'sem_ref_classes': sp.height, 'sem_ref_linhas': sp.select(K).unique().height, 'sem_ref_companhias': sp['company_id'].n_unique()})
+C1 = pl.DataFrame(cont)
+C1.write_csv(PC / 'n6_1_contagens.csv')
+res['contagens'] = C1.to_dicts()
+
+# ---------- unit: a escolha nova muda a comparação de volume com a unit? ----------
+for t in TABS:
+    for v in VS[1:]:
+        j = junto(t, v)
+        u0 = j.filter(c('vol_unit') > c('ref_vol')); uv = j.filter(c('vol_unit') > c('ref_vol_v'))
+        # a regra da unit só tem efeito em linha com classe abaixo do limite; conta as linhas em que o caso da unit aparece ou some
+        cu0 = j.filter(c('st_0').str.contains('unit_e_o_papel')); cuv = j.filter(c('st_v').str.contains('unit_e_o_papel'))
+        res.setdefault('unit', {}).setdefault(t, {})[v] = {
+            'linhas_unit_mais_que_a_mais_liquida_V0': u0.height, 'na_variante': uv.height,
+            'entram': uv.join(u0, on=K, how='anti').select('company_id', 'ano_mes').to_dicts(),
+            'caso_unit_V0': cu0.height, 'caso_unit_variante': cuv.height,
+            'caso_unit_entra': cuv.join(cu0, on=K, how='anti').select('company_id', 'ano_mes', 'ref', 'ref_v').to_dicts(),
+            'caso_unit_sai': cu0.join(cuv, on=K, how='anti').select('company_id', 'ano_mes', 'ref', 'ref_v').to_dicts()}
+
+# ---------- 2. as 153 linhas e os três casos ----------
+CASOS3 = [('BR_CVM_002909', '2013-12'), ('BR_CVM_002909', '2014-03'), ('BR_CVM_020648', '2015-10')]
+rows153, rows3 = [], []
+for v in VS[1:]:
+    j = junto('v15_3', v)
+    x = j.join(L153, on=K, how='semi')
+    res.setdefault('linhas_153', {})[v] = {
+        'resolvidas_referencia_deixa_a_classe_do_pregao_unico': x.filter(c('ref_muda')).height,
+        'companhias_resolvidas': x.filter(c('ref_muda'))['company_id'].n_unique(),
+        'nao_resolvidas': x.filter(~c('ref_muda')).height,
+        'status_na_variante_das_resolvidas': dict(x.filter(c('ref_muda')).group_by('st_v').len().sort('len', descending=True).iter_rows()),
+        'valor_volta_ao_de_antes_da_regra': x.filter(c('ref_muda') & (c('val_v') == c('me_documental'))).height}
+    rows153.append(x.with_columns(variante=pl.lit(v), var_v0_pct=(c('val_0') / c('me_documental') - 1) * 100, var_v_pct=(c('val_v') / c('me_documental') - 1) * 100))
+    for cid, am in CASOS3:
+        r = j.filter((c('company_id') == cid) & (c('ano_mes') == am)).to_dicts()[0]
+        cl = D['v15_3'][f'cl_{v}'].filter((c('company_id') == cid) & (c('ano_mes') == am))
+        rows3.append({'variante': v, 'company_id': cid, 'ano_mes': am, 'ref_V0': r['ref'], 'ref_preco_V0': r['ref_preco'], 'st_V0': r['st_0'],
+                      'ref_variante': r['ref_v'], 'ref_preco_variante': r['ref_preco_v'], 'st_variante': r['st_v'],
+                      'me_documental': r['me_documental'], 'valor_V0': r['val_0'], 'valor_variante': r['val_v'],
+                      'classes_variante': '; '.join(f"{z['classe']} {z['origem']} p={z['p_hoje']} novo={z['preco_novo']} vol={z['volume_janela']:.0f} dias={z['dias_janela']} "
+                                                    f"meses={z['meses_anteriores_com_negocio']} maior_pregao={z['maior_pregao_janela']:.0f}" for z in cl.sort('classe').iter_rows(named=True))})
+pl.concat(rows153, how='diagonal_relaxed').sort('variante', 'company_id', 'ano_mes').write_csv(PC / 'n6_2_153_linhas.csv')
+pl.DataFrame(rows3).write_csv(PC / 'n6_2_tres_casos.csv')
+
+# ---------- 3. efeito colateral: a mais líquida muda fora das 153 ----------
+cols, top = [], []
+for v in VS[1:]:
+    j = junto('v15_3', v)
+    fora = j.filter(c('ref_muda')).join(L153, on=K, how='anti').with_columns(
+        razao_vol_antiga_nova=c('ref_vol') / c('ref_vol_v'),
+        delta_pct=(c('val_v') / c('val_0') - 1) * 100,
+        fatia_maior_pregao_antiga=c('ref_maior_pregao') / c('ref_vol'), fatia_maior_pregao_nova=c('ref_maior_pregao_v') / c('ref_vol_v'),
+        vol_por_dia_antiga=c('ref_vol') / c('ref_dias'), vol_por_dia_nova=c('ref_vol_v') / c('ref_dias_v'))
+    valor_muda = fora.filter(~c('val_0').eq_missing(c('val_v')) | (c('st_0') != c('st_v')))
+    res.setdefault('colateral', {})[v] = {
+        'linhas_mais_liquida_muda_fora_das_153': fora.height, 'companhias': fora['company_id'].n_unique(),
+        'das_quais_status_ou_valor_muda': valor_muda.height, 'companhias_valor_muda': valor_muda['company_id'].n_unique(),
+        'volume_antiga_mais_de_10x_a_nova': fora.filter(c('razao_vol_antiga_nova') > 10).height,
+        'volume_antiga_mais_de_10x_a_nova_e_valor_muda': valor_muda.filter(c('razao_vol_antiga_nova') > 10).height,
+        'volume_antiga_mais_de_100x_a_nova': fora.filter(c('razao_vol_antiga_nova') > 100).height,
+        'nova_com_volume_por_dia_abaixo_de_10_mil': fora.filter(c('vol_por_dia_nova') < 1e4).height,
+        'antiga_negociou_no_mes_nova_nao': fora.filter((c('ref_dias_mes') > 0) & (c('ref_dias_mes_v') == 0)).height,
+        'nova_negociou_no_mes_antiga_nao': fora.filter((c('ref_dias_mes') == 0) & (c('ref_dias_mes_v') > 0)).height,
+        'razao_vol_quantis': fora.select([c('razao_vol_antiga_nova').quantile(q).alias(str(q)) for q in (0.25, 0.5, 0.75, 0.9, 1.0)]).to_dicts()[0],
+        'status_V0_para_variante': {f'{a} -> {b}': n for a, b, n in valor_muda.group_by('st_0', 'st_v').len().sort('len', descending=True).head(12).iter_rows()}}
+    cols.append(fora.with_columns(variante=pl.lit(v)))
+    top.append(valor_muda.sort(c('delta_pct').abs(), descending=True, nulls_last=True).head(10).with_columns(variante=pl.lit(v)))
+SEL = [*K, 'variante', 'ref', 'ref_v', 'ref_vol', 'ref_vol_v', 'razao_vol_antiga_nova', 'ref_dias', 'ref_dias_v', 'ref_meses', 'ref_meses_v', 'ref_dias_mes', 'ref_dias_mes_v',
+       'ref_maior_pregao', 'ref_maior_pregao_v', 'fatia_maior_pregao_antiga', 'fatia_maior_pregao_nova', 'vol_por_dia_antiga', 'vol_por_dia_nova',
+       'ref_preco', 'ref_preco_v', 'ref_ultima_data', 'ref_ultima_data_v', 'vol_unit', 'st_0', 'st_v', 'me_documental', 'val_0', 'val_v', 'delta_pct']
+pl.concat(cols).select(SEL).sort('variante', 'company_id', 'ano_mes').write_csv(PC / 'n6_3_colateral_fora_das_153.csv')
+T = pl.concat(top).select(SEL)
+# as classes da linha na variante, para ler
+det = []
+for r in T.iter_rows(named=True):
+    cl = D['v15_3'][f'cl_{r["variante"]}'].filter((c('company_id') == r['company_id']) & (c('ano_mes') == r['ano_mes']))
+    det.append('; '.join(f"{z['classe']} {z['origem']} p={z['p_hoje']} novo={z['preco_novo']} vol={z['volume_janela']:.0f} dias={z['dias_janela']} meses={z['meses_anteriores_com_negocio']} "
+                         f"dias_mes={z['dias_no_mes']} maior_pregao={z['maior_pregao_janela']:.0f}" for z in cl.sort('classe').iter_rows(named=True)))
+T = T.with_columns(pl.Series('classes', det))
+T.write_csv(PC / 'n6_3_top10_colateral.csv')
+
+# ---------- 4. formações da base viva e as 81 liberadas ----------
+l5 = pl.read_csv('C:/motor_execucoes/conferencia_20261209/saida/l5_classes_formacoes.csv', infer_schema_length=None)
+F = l5.select('company_id', c('am').alias('ano_mes')).unique().with_columns(pl.lit('mensal').alias('finalidade'))
+import importlib.util
+spec = importlib.util.spec_from_file_location('lc', B / 'n4/marketdata/live/liquidez_classe.py'); lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+conf = lc.ler_conferidas(B / 'n4/data/live/capitalizacao')
+L81 = pl.DataFrame([{'company_id': a, 'ano_mes': b, 'finalidade': 'mensal'} for a, b in conf])
+r4 = []
+for t in TABS:
+    for v in VS[1:]:
+        j = junto(t, v)
+        for nome, chaves in (('formacoes', F), ('liberadas_81', L81)):
+            x = chaves.join(j, on=K, how='left').with_columns(c('st_0').fill_null('intocada'), c('st_v').fill_null('intocada'), c('ref_muda').fill_null(False))
+            dif = x.filter((c('st_0') != c('st_v')) | ~c('val_0').eq_missing(c('val_v')))
+            res.setdefault(nome, {}).setdefault(t, {})[v] = {
+                'linhas': chaves.height, 'mais_liquida_muda': x.filter(c('ref_muda')).height, 'status_ou_valor_muda': dif.height,
+                'companhias': dif['company_id'].n_unique(),
+                'mudadas_V0': x.filter(c('st_0').str.starts_with('mudada')).height, 'mudadas_variante': x.filter(c('st_v').str.starts_with('mudada')).height,
+                'trava_V0': x.filter(c('st_0').str.contains('acima')).height, 'trava_variante': x.filter(c('st_v').str.contains('acima')).height,
+                'transicoes': {f'{a} -> {b}': n for a, b, n in dif.group_by('st_0', 'st_v').len().sort('len', descending=True).iter_rows()}}
+            if t == 'v15_3':
+                r4.append(dif.with_columns(variante=pl.lit(v), conjunto=pl.lit(nome), delta_pct=(c('val_v') / c('val_0') - 1) * 100,
+                                           na_153=pl.struct(K).is_in(L153.to_struct())))
+pl.concat(r4, how='diagonal_relaxed').select('conjunto', 'variante', *K, 'ref', 'ref_v', 'ref_preco', 'ref_preco_v', 'st_0', 'st_v', 'me_documental', 'val_0', 'val_v',
+                                             'delta_pct', 'na_153').sort('conjunto', 'variante', 'company_id', 'ano_mes').write_csv(PC / 'n6_4_formacoes_e_81.csv')
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(PC / 'resumo_n6.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: v for k, v in res.items() if k not in ('contagens',)}, ensure_ascii=False, indent=1, default=str)[:30000])
+print(C1.filter(c('lista') == 'com_lista'))

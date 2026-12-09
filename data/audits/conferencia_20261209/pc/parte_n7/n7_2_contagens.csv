@@ -1,0 +1,13 @@
+tabela,rodada,lista,linhas_mais_liquida_muda_vs_N5,companhias_mais_liquida_muda_vs_N5,linhas_status_ou_valor_muda_vs_N5,linhas_mudadas,companhias_mudadas,trava_alta,trava_queda,trava_companhias,unit_linhas,sem_ref_classes,sem_ref_linhas,sem_ref_companhias
+v15_3,N5,com_lista,0,0,0,3793,95,61,77,29,74,144,137,34
+v15_3,N5,sem_lista,0,0,0,3712,93,92,127,37,74,144,137,34
+v15_3,PR,com_lista,273,37,110,3822,95,56,77,30,74,127,122,34
+v15_3,PR,sem_lista,273,37,110,3743,93,85,127,38,74,127,122,34
+v15_3,DIAS,com_lista,745,47,294,3861,95,83,77,29,74,113,110,33
+v15_3,DIAS,sem_lista,745,47,294,3781,93,113,127,36,74,113,110,33
+v2_24_bruta,N5,com_lista,0,0,0,3816,95,61,80,29,74,134,127,25
+v2_24_bruta,N5,sem_lista,0,0,0,3735,93,92,130,37,74,134,127,25
+v2_24_bruta,PR,com_lista,275,38,112,3844,95,56,80,30,74,117,112,25
+v2_24_bruta,PR,sem_lista,275,38,112,3765,93,85,130,38,74,117,112,25
+v2_24_bruta,DIAS,com_lista,747,47,295,3885,95,83,80,29,74,101,98,23
+v2_24_bruta,DIAS,sem_lista,747,47,295,3805,93,113,130,36,74,101,98,23

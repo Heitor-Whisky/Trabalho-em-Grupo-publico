@@ -1,0 +1,106 @@
+"""Parte N6, passo 1: três variantes da escolha da classe mais líquida no código do PR 23 em 2377b81 (regra liquidez_classe_20261209b), nas
+duas tabelas de sempre (v15.3 e FF3 2.24 bruta), com a COTAHIST com especi da N3. Só muda a chave do max em medir(); o resto do código é o do PR:
+  V0   o código como está (maior volume financeiro na janela). Controle: igual à N5 (2f61e77) nas classes, no mapa e nos casos;
+  V0c  V0 com as duas colunas novas calculadas (dias na janela e maior pregão da classe na janela), a chave igual. Controle: igual a V0;
+  V1   maior número de dias com negócio na janela; empate pelo volume;
+  V2   maior volume na janela sem o maior pregão de cada classe (pregão = soma das séries da classe no dia); empate pelo volume;
+  V3   maior número de meses com negócio nos meses anteriores (a medida do limite dos 9 meses); empate pelo volume.
+A regra da unit (unit negocia mais que a mais líquida) continua comparando com o volume da classe escolhida, como está no código.
+Só leitura: saídas em C:/motor_execucoes/conferencia_20261209_k3n4/saida/parte_n6."""
+import json, sys, time, types
+from pathlib import Path
+import polars as pl, psutil
+
+B = Path('C:/motor_execucoes/conferencia_20261209_k3n4')
+OUT = B / 'saida' / 'parte_n6'; OUT.mkdir(parents=True, exist_ok=True)
+S5 = B / 'saida' / 'parte_n5'
+COT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+FONTE = (B / 'n4/marketdata/live/liquidez_classe.py').read_text(encoding='utf8')
+assert 'Na conferência N5' in FONTE, 'o worktree n4 não está em 2377b81'
+
+CHAVE = 'maior = max((m for m in medidas if m["volume_janela"] > 0), key=lambda m: m["volume_janela"], default=None)'
+CAMPOS = [  # as duas medidas novas: dias com negócio na janela e o maior pregão da classe na janela (soma das séries da classe no dia)
+    ('    units = _units(cot)\n',
+     '    _d = (s.join(aceitas.unique(), on="serie").group_by("company_id", "classe", "mes", "data").agg(v=c("voltot").sum())\n'
+     '          .group_by("company_id", "classe", "mes").agg(v=c("v").max()))\n'
+     '    maior_pregao_mes = {(a, b, m): v for a, b, m, v in _d.iter_rows()}\n'
+     '    units = _units(cot)\n'),
+    ('"meses_anteriores_com_negocio": sum(1 for mes in por if mes < am), "volume_janela": sum(v[1] for v in por.values()),',
+     '"meses_anteriores_com_negocio": sum(1 for mes in por if mes < am), "volume_janela": sum(v[1] for v in por.values()),\n'
+     '                            "dias_janela": sum(v[0] for v in por.values()),\n'
+     '                            "maior_pregao_janela": max((maior_pregao_mes.get((r["company_id"], k, mes), 0.0) for mes in janela), default=0.0) if series else 0.0,'),
+    ('"preco_de_referencia": pl.Float64, "volume_unit_janela": pl.Float64}',
+     '"preco_de_referencia": pl.Float64, "volume_unit_janela": pl.Float64, "dias_janela": pl.Int64, "maior_pregao_janela": pl.Float64}'),
+]
+CHAVES = {'V0c': 'lambda m: m["volume_janela"]',
+          'V1': 'lambda m: (m["dias_janela"], m["volume_janela"])',
+          'V2': 'lambda m: (m["volume_janela"] - m["maior_pregao_janela"], m["volume_janela"])',
+          'V3': 'lambda m: (m["meses_anteriores_com_negocio"], m["volume_janela"])'}
+
+
+def trocas(v):
+    if v == 'V0':
+        return []
+    return CAMPOS + [(CHAVE, CHAVE.replace('key=lambda m: m["volume_janela"]', 'key=' + CHAVES[v]))]
+
+
+def carregar(nome, tr):
+    src = FONTE
+    for a, b in tr:
+        assert src.count(a) == 1, (nome, a)
+        src = src.replace(a, b)
+    m = types.ModuleType('lc_' + nome); m.__file__ = str(B / 'n4/marketdata/live/liquidez_classe.py')
+    sys.modules[m.__name__] = m
+    exec(compile(src, m.__file__, 'exec'), m.__dict__)
+    return m
+
+
+VAR = {v: carregar(v, trocas(v)) for v in ('V0', 'V0c', 'V1', 'V2', 'V3')}
+lc = VAR['V0']
+cot = lc.ler_cotacoes(COT)
+assert 'especi' in cot.columns
+regra = lc.ler_regra(B / 'n4/data/live/capitalizacao')
+assert regra['version'] == 'liquidez_classe_20261209b'
+conf = lc.ler_conferidas(B / 'n4/data/live/capitalizacao')
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+res = {'regra': regra['version'], 'conferidas': len(conf), 'cotacoes': cot.height, 'tabelas': {}, 'controles': {}}
+
+
+def igual(a, b):
+    a = a.select([x for x in a.columns if x in b.columns]); b = b.select(a.columns)
+    return a.height == b.height and a.sort(a.columns).equals(b.sort(b.columns))
+
+
+for nome, p in TAB.items():
+    tab = pl.read_parquet(p)
+    res['tabelas'][nome] = {'linhas': tab.height}
+    base = {}
+    for v, mod in VAR.items():
+        t0 = time.perf_counter()
+        classes, mapa = mod.medir(tab, cot, regra)
+        classes.write_parquet(OUT / f'classes_{v}_{nome}.parquet')
+        if v == 'V0':
+            mapa.write_parquet(OUT / f'mapa_{v}_{nome}.parquet')
+        for lista, cf in (('com_lista', conf), ('sem_lista', None)):
+            fix, casos = mod.decisoes(classes, regra, conferidas=cf)
+            fix.write_parquet(OUT / f'fix_{v}_{lista}_{nome}.parquet'); casos.write_parquet(OUT / f'casos_{v}_{lista}_{nome}.parquet')
+            res['tabelas'][nome][f'{v}_{lista}'] = {'contagens': mod.contagens(classes, fix, casos, mapa), 'segundos': round(time.perf_counter() - t0, 1)}
+            if v == 'V0':
+                base[lista] = (fix, casos)
+                # o fix cita a versão da regra no @documento: a N5 cita liquidez_classe_20261209, a V0 a 20261209b; compara sem essa coluna
+                f5 = pl.read_parquet(S5 / f'fix_completa_{lista}_{nome}.parquet')
+                res['controles'][f'V0_igual_N5_{nome}_{lista}'] = {
+                    'classes': igual(classes, pl.read_parquet(S5 / f'classes_completa_{nome}.parquet')),
+                    'mapa': igual(mapa, pl.read_parquet(S5 / f'mapa_completa_{nome}.parquet')),
+                    'fix_sem_documento': igual(fix.drop('@documento'), f5.drop('@documento')),
+                    'casos': igual(casos, pl.read_parquet(S5 / f'casos_completa_{lista}_{nome}.parquet'))}
+            if v == 'V0c':
+                res['controles'][f'V0c_igual_V0_{nome}_{lista}'] = {
+                    'classes': igual(classes, pl.read_parquet(OUT / f'classes_V0_{nome}.parquet')),
+                    'fix': igual(fix, base[lista][0]), 'casos': igual(casos, base[lista][1])}
+        print(nome, v, round(psutil.Process().memory_info().rss / 2**20), 'MB', round(time.perf_counter() - t0, 1), 's', flush=True)
+        del classes, mapa
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(OUT / 'resumo_n6_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res['controles'], indent=1), res['pico_memoria_mb'])
