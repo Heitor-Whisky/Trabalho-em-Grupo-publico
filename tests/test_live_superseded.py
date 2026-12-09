@@ -115,3 +115,60 @@ def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
         for target in (inputs / name, inputs / update._restated_name(name)):
             guard = json.loads(target.read_text("utf8"))["accepted_quarters"]["superseded_version_guard"]
             assert guard["superseded"] == {D1: "2024-04-03", D2: "2024-08-01"} and guard["version"] == receipt["contratos"][name]["versao_substituida"]
+
+
+def _with_id(row):
+    return row | {"account_name": row.get("account_name", "Conta"), "canonical_id": "|".join([row["document_key"], row["statement_type"], row["account_code"], row["start_date"], row["exercise_order"]])}
+
+
+def test_the_rows_to_read_again_list_each_later_version_only_where_a_value_changes_or_goes_missing():
+    reread_rule = RULE | {"reread_in_force": True}
+    rows = [_with_id(r) for r in [
+        _acc(D1, 100.0, code="3.05"), _acc(D2, 100.0, code="3.05"), _acc(D3, 80.0, code="3.05"),  # changes in the third version only
+        _acc(D1, 7.0), _acc(D2, 7.0), _acc(D3, 7.0),  # the same in every version: not listed
+        _acc(D1, 5.0, code="3.08"), _acc(D2, 6.0, code="3.08"),  # gone from the third version
+        _acc(D1, 9.0, order="PENÚLTIMO", start="2022-01-01"), _acc(D2, 9.5, order="PENÚLTIMO", start="2022-01-01"), _acc(D3, 9.5, order="PENÚLTIMO", start="2022-01-01"),
+        _acc(D1, 1.0, statement="BPA", code="1"), _acc(D3, 2.0, statement="BPA", code="1"),  # not a compared statement
+        _acc(I1, 10.0), _acc(I2, 10.0)]]
+    rows += [_with_id(_acc(D1, 3.0, code="3.09")), _with_id(_acc(D2, 4.0, code="3.09") | {"account_name": "Outra"})]  # the name of the account changed
+    accounts = _accounts(rows)
+    found = sup.superseded(DOCS, accounts, reread_rule)
+    reread = sup.in_force(DOCS, accounts, found, reread_rule)
+    assert reread["versions"] == {D1: [["2024-04-03", D2], ["2024-08-01", D3]], D2: [["2024-08-01", D3]]} and reread["undated"] == []
+    ident = lambda key, code, start="2023-01-01", order="ÚLTIMO": "|".join([key, "DRE", code, start, order])
+    assert reread["rows"][ident(D1, "3.05")] == {"document_key": D1, "value": "100", "later": [["100", ident(D2, "3.05")], ["80", ident(D3, "3.05")]]}
+    assert reread["rows"][ident(D1, "3.08")]["later"] == [["6", ident(D2, "3.08")], [None, None]]
+    assert reread["rows"][ident(D2, "3.08")]["later"] == [[None, None]]
+    assert reread["rows"][ident(D1, "3.11", "2022-01-01", "PENÚLTIMO")]["later"][0][0] == "9.5"  # the comparative column counts: a quarter may read it
+    assert reread["rows"][ident(D1, "3.09")]["later"] == [[None, None], [None, None]]
+    assert set(reread["rows"]) == {ident(D1, "3.05"), ident(D2, "3.05"), ident(D1, "3.08"), ident(D2, "3.08"), ident(D1, "3.09"), ident(D2, "3.09"),
+                                   ident(D1, "3.11", "2022-01-01", "PENÚLTIMO")}
+    guard = sup.guard(found, reread_rule, reread)
+    assert guard["reread_in_force"] == reread and guard["version"] != sup.guard(found, reread_rule)["version"]
+    assert "reread_in_force" not in sup.guard(found, RULE)
+    # a later version without a filing date: nothing proves which version was in force
+    undated = DOCS.with_columns(pl.when(pl.col("document_key") == D2).then(None).otherwise(pl.col("filing_date")).alias("filing_date"))
+    reread = sup.in_force(undated, accounts, sup.superseded(undated, accounts, reread_rule), reread_rule)
+    assert reread["undated"] == [D1] and D1 not in reread["versions"]
+    with pytest.raises(ValueError):
+        sup.validate(RULE | {"reread_in_force": "sim"})
+
+
+def test_the_preparation_writes_the_rows_to_read_again_when_the_rule_asks(tmp_path):
+    from marketdata.live import update
+
+    run = update.Run("x", tmp_path)
+    run.base.mkdir(parents=True)
+    (tmp_path / update.DOCUMENTS).parent.mkdir(parents=True)
+    _accounts([_with_id(r) for r in [_acc(D1, -175.3), _acc(D2, 217.4), _acc(I1, 10.0), _acc(I2, 10.0)]]).write_parquet(run.base / "current_candidate_accounts_v17.parquet")
+    DOCS.write_parquet(tmp_path / update.DOCUMENTS)
+    for name in update.CONTRACTS:
+        (run.base / name).write_text(json.dumps({"accepted_quarters": {"version": "a", "flows": [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]}}), encoding="utf8")
+    inputs = tmp_path / "insumos"
+    inputs.mkdir()
+    (tmp_path / update.SUPERSEDED).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / update.SUPERSEDED).write_text(json.dumps(RULE | {"reread_in_force": True}), encoding="utf8")
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert receipt["versoes_substituidas"]["releitura"] == {"documentos": 2, "linhas_que_mudam": 2, "sem_data": 0}  # the third version has no rows read
+    guard = json.loads((inputs / update.CONTRACTS[0]).read_text("utf8"))["accepted_quarters"]["superseded_version_guard"]
+    assert list(guard["reread_in_force"]["versions"]) == [D1, D2] and len(guard["reread_in_force"]["rows"]) == 2

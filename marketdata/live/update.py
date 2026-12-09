@@ -448,8 +448,10 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     def source(path: Path) -> Path:
         return Path(table.get(str(path), str(path)))
 
-    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
     superseded_rule = superseded.settings(run.root)
+    reread = bool(superseded_rule and superseded_rule.get("reread_in_force"))  # the rows of each version, by canonical_id
+    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"),
+                               columns=curation.ACCOUNT_COLUMNS + (["canonical_id", "account_name"] if reread else []))
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
                                 + (["document_key", "filing_date"] if superseded_rule is not None else []))
     found = breaks.presentation_breaks(accounts, documents)
@@ -459,7 +461,8 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         # the documents of the point-in-time list, with every version: the same guard for both views (the restated one reads the last version)
         replaced = superseded.superseded(documents, accounts, superseded_rule)
         replaced.write_csv(inputs / "versoes_substituidas.csv")
-        superseded_guard = superseded.guard(replaced, superseded_rule)
+        in_force = superseded.in_force(documents, accounts, replaced, superseded_rule) if reread else None
+        superseded_guard = superseded.guard(replaced, superseded_rule, in_force)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
     exceptions = breaks.overrides(run.root)
     version = "quebras-receita-" + hashlib.sha256((found.select("company_id", "consolidated", "reference_date").write_csv()
@@ -467,7 +470,8 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     replaced_receipt = None if superseded_guard is None else {
         "documentos_com_versao_posterior": replaced.height, "na_trava": len(superseded_guard["superseded"]),
         "so_com_versoes_posteriores_iguais": replaced.filter(pl.col("later_versions_equal") == pl.col("later_versions")).height,
-        "versao_posterior_sem_data_de_entrega": replaced.filter(pl.col("later_versions_without_date") > 0).height}
+        "versao_posterior_sem_data_de_entrega": replaced.filter(pl.col("later_versions_without_date") > 0).height,
+        **({"releitura": {"documentos": len(in_force["versions"]), "linhas_que_mudam": len(in_force["rows"]), "sem_data": len(in_force["undated"])}} if reread else {})}
     receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height,
                "excecoes": len(exceptions), "versoes_substituidas": replaced_receipt, "contratos": {}}
     for name in CONTRACTS:

@@ -166,6 +166,11 @@ def validate_accepted_settings(settings):
     if superseded and (not isinstance(superseded.get('superseded'), dict)
                        or any(not isinstance(k, str) or not isinstance(v, str) or len(v) != 10 for k, v in superseded['superseded'].items())):
         raise ValueError('superseded_version_guard requires superseded (document key to the filing date of the version that supersedes it)')
+    reread = (superseded or {}).get('reread_in_force')
+    if reread is not None and (not isinstance(reread, dict) or any(not isinstance(reread.get(k), t) for k, t in (('versions', dict), ('rows', dict), ('undated', list)))
+                               or any(not isinstance(e, dict) or e.get('document_key') not in reread['versions']
+                                      or len(e.get('later') or []) != len(reread['versions'][e['document_key']]) for e in reread['rows'].values())):
+        raise ValueError('superseded_version_guard reread_in_force requires versions, rows (one later entry per version of the document) and undated')
     guard = settings.get('dfc_method_guard')
     if guard and (not isinstance(guard.get('exclude'), list) or not isinstance(guard.get('origin_methods'), dict)
                   or set(guard['origin_methods'].values()) - {'DFC_MI', 'DFC_MD'}):
@@ -224,6 +229,7 @@ def accept_key(company, end, group, part, settings):
         if any(p is None or p.get('value') is None or p.get('reasons') for p in parts):
             continue
         values = [Decimal(str(p.get('value_decimal') or p['value'])) for p in parts]
+        original_parts = list(parts)
         if not all(v.is_finite() for v in values):
             continue
         blockers, proven = [], None
@@ -257,11 +263,29 @@ def accept_key(company, end, group, part, settings):
             blockers.append('accepted_quarter_not_available_at_final_cutoff')
         if any(not p.get('canonical_components') or not p.get('component_documents') for p in parts):
             blockers.append('accepted_quarter_source_metadata_missing')
-        superseded_documents = {}
+        superseded_documents, reread, reread_failure = {}, None, None
         if settings.get('superseded_version_guard') and cutoff:
             later = settings['superseded_version_guard']['superseded']
             superseded_documents = {d: later[d] for p in parts for d in p.get('component_documents') or [] if d in later and later[d] <= str(cutoff)[:10]}
-            if superseded_documents:
+            if superseded_documents and settings['superseded_version_guard'].get('reread_in_force'):
+                # decision of 09/12/2026: each quarter of a superseded document is computed again, by its own calculation, from the same rows read in
+                # the version in force at the cell's cutoff (marketdata/services/version_in_force.py); where that is not possible the sum stays blocked
+                from marketdata.services import version_in_force
+                reread = []
+                try:
+                    for i, p in enumerate(parts):
+                        if any(d in superseded_documents for d in p.get('component_documents') or []):
+                            text = p['__calculation_json'] if '__calculation_json' in p else p.get('calculation_json')
+                            value, origins, documents, changed = version_in_force.reread(p, text, settings['superseded_version_guard']['reread_in_force'], cutoff)
+                            reread.append({'reference_date': p.get('reference_date'), 'accepted_value_decimal': str(values[i]), 'value_decimal': str(value),
+                                           'canonical_components': origins, 'component_documents': documents, 'rows_changed': changed})
+                            values[i] = value
+                            parts[i] = {**p, 'canonical_components': origins, 'component_documents': documents}
+                except version_in_force.NotReread as failure:
+                    reread, reread_failure = None, {'reference_date': p.get('reference_date'), 'cause': failure.args[0]}
+                    values = [Decimal(str(q.get('value_decimal') or q['value'])) for q in original_parts]
+                    parts = list(original_parts)
+            if superseded_documents and reread is None:
                 blockers.append(SUPERSEDED)
         original_calc = json.loads(target.get('calculation_json') or '{}')
         hard_reasons = set(target.get('reasons') or []) - SOFT_REASONS
@@ -295,10 +319,14 @@ def accept_key(company, end, group, part, settings):
                           'hypothesis_dependent', 'calculation_route']} | {
                               'lineage_sha256': p['__lineage_sha256'] if '__lineage_sha256' in p else
                               hashlib.sha256((p.get('calculation_json') or '{}').encode()).hexdigest()}
-                          for p in parts]}
+                          for p in original_parts]}
         if superseded_documents:
             candidate['superseded_documents'] = dict(sorted(superseded_documents.items()))
             candidate['superseded_version_guard'] = settings['superseded_version_guard']['version']
+            if reread is not None:
+                candidate['reread_in_version_in_force'] = reread
+            elif reread_failure is not None:
+                candidate['not_reread_in_version_in_force'] = reread_failure
         if proven is not None and (not cutoff or str(proven['known_at'])[:10] > cutoff):
             blockers.append(OVERRIDE_LATE)  # point in time: a value proven by documents filed after the cell's cutoff is not known at it
         accumulated, accumulated_cause = (_accumulated_route(original_calc, end) if PRESENTATION_BREAK in blockers and target['value'] is None
@@ -385,6 +413,9 @@ def accept_key(company, end, group, part, settings):
                 canonical_components=sorted({x for p in parts for x in p['canonical_components']}),
                 component_documents=sorted({x for p in parts for x in p['component_documents']}))
             assumptions = [h for p in parts for h in json.loads(p.get('hypotheses_json') or '[]')]
+            if reread:
+                from marketdata.services.version_in_force import WARNING as REREAD
+                target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | {REREAD})
             assumptions.append({'hypothesis': 'accepted_quarters_comparable_across_observation_vintages',
                 'contract_version': settings['version'], 'cutoff': cutoff,
                 'not_performed': ['new_documentary_review_of_cross_vintage_continuity']})
