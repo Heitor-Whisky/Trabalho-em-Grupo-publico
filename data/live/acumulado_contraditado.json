@@ -1,0 +1,9 @@
+{
+ "version": "acumulado_contraditado_20261209",
+ "decisao": "Conferência de 09/12/2026 nos arquivos da CVM (004448, ITR do 2T25 consolidado: lucro de seis meses com o sinal trocado) e decisão do pesquisador de 09/12/2026 (cartão \"Barrar sinal trocado e fator 1.000\"): o acumulado do ITR com sinal contrário ou cerca de mil vezes diferente do acumulado do ITR anterior mais o trimestre isolado do próprio documento não vale como rota de doze meses; vale a soma dos trimestres. Nas demais diferenças segue a regra de preferir o acumulado.",
+ "statements": ["DRE"],
+ "mirror_tolerance": 0.05,
+ "factor": 1000,
+ "factor_tolerance": 0.05,
+ "floor": 1000000.0
+}
