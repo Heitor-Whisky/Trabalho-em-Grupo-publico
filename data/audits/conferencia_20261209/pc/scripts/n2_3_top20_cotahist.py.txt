@@ -1,0 +1,94 @@
+"""Parte N2, passo 3: as 20 maiores mudanças de valor por causa do preço de referência medido (v15.3; as da 2.24 são as mesmas linhas), lidas
+na COTAHIST com FATCOT, ESPECI e CODBDI. Roda com python -I (os zips são dados baixados): só zipfile e fatias de texto do layout tipo 01.
+Para cada linha: todas as séries à vista dos emissores das classes da linha (não só as aceitas pelo casamento), o volume de 12 meses de cada
+série, a série de maior volume, o último preço do mês, o fator de cotação e os marcadores de evento na janela.
+Uso: python -I n2_3_top20_cotahist.py <saida/parte_n2> <pc/parte_n2> [csv de entrada] [prefixo da saída]"""
+import io, sys, zipfile, csv, json
+from collections import defaultdict
+from pathlib import Path
+
+S, PC = Path(sys.argv[1]), Path(sys.argv[2])
+Z = Path('C:/motor_execucoes/cotahist_20261208')
+import polars as pl
+c = pl.col
+top = pl.read_csv(S / (sys.argv[3] if len(sys.argv) > 3 else 'n2_4_top20_sem_leitura.csv'), infer_schema_length=0).filter(c('tabela') == 'v15_3')
+cl = pl.read_parquet(S / 'classes_novo_v15_3.parquet').join(top.select('company_id', 'ano_mes'), on=['company_id', 'ano_mes'], how='semi')
+
+
+def mes(am, d):
+    y, m = int(am[:4]), int(am[5:7]) - 1 + d
+    return f'{y + m // 12:04d}-{m % 12 + 1:02d}'
+
+
+linhas = []
+emissores, anos = set(), set()
+for r in top.iter_rows(named=True):
+    g = cl.filter((c('company_id') == r['company_id']) & (c('ano_mes') == r['ano_mes']))
+    em = {s[:4] for x in g['series'].to_list() if x for s in x.split(',')}
+    janela = [mes(r['ano_mes'], -i) for i in range(11, -1, -1)]
+    emissores |= em; anos |= {int(m[:4]) for m in janela}
+    linhas.append((r, g, em, janela))
+reg = []  # pregões dos emissores
+for ano in sorted(anos):
+    zp = Z / f'COTAHIST_A{ano}.ZIP'
+    if not zp.exists():
+        continue
+    z = zipfile.ZipFile(zp)
+    nome = [n for n in z.namelist() if n.upper().startswith('COTAHIST')][0]
+    with z.open(nome) as f:
+        for l in io.TextIOWrapper(f, encoding='latin1'):
+            if l[:2] != '01' or l[24:27] != '010':
+                continue
+            isin = l[230:242].strip()
+            if isin[2:6] not in emissores:
+                continue
+            reg.append({'data': l[2:10], 'codbdi': l[10:12], 'codneg': l[12:24].strip(), 'especi': l[39:49].strip(), 'preult': int(l[108:121]) / 100,
+                        'totneg': int(l[147:152]), 'voltot': int(l[170:188]) / 100, 'fatcot': int(l[210:217]), 'codisi': isin})
+P = pl.DataFrame(reg).with_columns(mes=c('data').str.slice(0, 4) + '-' + c('data').str.slice(4, 2), serie=c('codisi').str.slice(2, 9), tipo=c('codisi').str.slice(6, 3))
+P.write_parquet(S / ((sys.argv[4] if len(sys.argv) > 4 else 'n2_4_top20') + '_pregoes.parquet'))
+out = []
+for r, g, em, janela in linhas:
+    am = r['ano_mes']
+    w = P.filter(c('codisi').str.slice(2, 4).is_in(list(em)) & c('mes').is_in(janela) & (c('totneg') > 0))
+    vol = (w.group_by('serie', 'tipo').agg(volume_12m=c('voltot').sum(), meses=c('mes').n_unique(), codnegs=c('codneg').unique().sort().str.join('/'),
+                                            fatcot=c('fatcot').unique().sort().cast(pl.String).str.join('/'))
+           .sort('volume_12m', descending=True))
+    acoes = vol.filter(c('tipo') == 'ACN')
+    maior_b3 = acoes.row(0, named=True) if acoes.height else {}
+    unit = vol.filter(c('tipo') == 'CDA')
+    ml = g.filter(c('mais_liquida')).row(0, named=True)
+    s_ml = ml['series'].split(',')
+    noMes = w.filter(c('serie').is_in(s_ml)).sort('data')
+    ult_mes = noMes.filter(c('mes') == am)
+    ult_jan = noMes.tail(1)
+    # qual série tem o preço da coluna preco_mais_liquida no mês (ou o último da janela)
+    pml = float(r['preco_mais_liquida']) if r['preco_mais_liquida'] else None
+    lastpx = w.sort('data').group_by('serie').agg(c('preult').last(), c('data').last(), c('codneg').last())
+    com_pml = lastpx.filter((c('preult') - (pml or -1)).abs() < 0.005) if pml else lastpx.head(0)
+    marc = w.filter(c('especi').str.contains(r'\bE[GBXC]|\bEDB|\bEBG|\bEBS'))
+    classes = '; '.join(f"{x['classe']} {x['origem']} p_hoje={x['p_hoje']} novo={x['preco_novo']} meses={x['meses_anteriores_com_negocio']} vol={x['volume_janela']:.0f} series={x['series']}"
+                        for x in g.sort('classe').iter_rows(named=True))
+    ver = []
+    if maior_b3 and maior_b3['serie'] not in s_ml:
+        ver.append(f"maior volume na B3 é {maior_b3['serie']} ({maior_b3['codnegs']}), não a série da mais líquida medida")
+    if unit.height and unit['volume_12m'][0] > (maior_b3.get('volume_12m') or 0):
+        ver.append(f"unit {unit['codnegs'][0]} negocia mais ({unit['volume_12m'][0]:.0f})")
+    if any(f != '1' for f in vol['fatcot'].to_list()):
+        ver.append('FATCOT diferente de 1 na janela: ' + ','.join(f"{a}:{b}" for a, b in vol.select('codnegs', 'fatcot').iter_rows() if b != '1'))
+    if marc.height:
+        ver.append('marcadores: ' + ','.join(sorted({f"{a} {b} {d}" for a, b, d in marc.select('codneg', 'especi', 'data').iter_rows()}))[:300])
+    ref = float(r['preco_de_referencia'])
+    px_b3 = ult_mes['preult'][-1] if ult_mes.height else (ult_jan['preult'][-1] if ult_jan.height else None)
+    if px_b3 is None or abs(px_b3 - ref) > 0.005:
+        ver.append(f'preço de referência {ref} difere do último preço da série na B3 {px_b3}')
+    out.append({'company_id': r['company_id'], 'ano_mes': am, 'mudanca_valor_rel': float(r['mud']), 'status_novo_sem_lista': r['status_novo_sem_lista'],
+                'mais_liquida_medida': ml['classe'], 'serie_medida': ml['series'], 'meses_da_mais_liquida': ml['meses_anteriores_com_negocio'], 'dias_no_mes_da_mais_liquida': ml['dias_no_mes'],
+                'preco_de_referencia': ref, 'preco_mais_liquida_tabela': pml,
+                'ultimo_negocio_da_serie_medida': f"{ult_jan['codneg'][-1]} {ult_jan['data'][-1]} {ult_jan['preult'][-1]} ({ult_jan['totneg'][-1]} negócios)" if ult_jan.height else None,
+                'series_com_o_preco_da_tabela': ';'.join(f"{a} {b} {d}" for a, b, d in com_pml.select('codneg', 'data', 'preult').iter_rows()),
+                'volume_12m_por_serie': '; '.join(f"{a}({b}) {v:.0f} em {m} meses fatcot {f}" for a, b, v, m, f in vol.select('serie', 'codnegs', 'volume_12m', 'meses', 'fatcot').iter_rows()),
+                'classes': classes, 'achados': ' | '.join(ver) or 'ok: série da mais líquida medida é a de maior volume na B3, FATCOT 1, preço = último da série'})
+pl.DataFrame(out, infer_schema_length=None).write_csv(PC / ((sys.argv[4] if len(sys.argv) > 4 else 'n2_4_top20') + '_lidas_na_cotahist.csv'))
+for o in out:
+    print(o['company_id'], o['ano_mes'], round(o['mudanca_valor_rel'], 3), o['mais_liquida_medida'], o['preco_de_referencia'], o['preco_mais_liquida_tabela'], '|', o['ultimo_negocio_da_serie_medida'])
+    print('   ', o['volume_12m_por_serie'][:400]); print('   pml em:', o['series_com_o_preco_da_tabela']); print('   ', o['achados'])

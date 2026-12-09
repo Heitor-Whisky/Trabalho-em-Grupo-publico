@@ -12,11 +12,16 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
   de mês anterior;
 - a classe mais líquida da linha (maior volume nos doze meses até o mês) fica com o próprio preço. O preço dela é o que a regra mede na
   B3: o do mês, quando é igual ao centavo ao da linha, ou, sem negócio no mês, o último da janela (sem mudança de quantidade desde então). Não é a coluna preco_mais_liquida da
-  linha, que em 861 das 3.506 trocas da v15.3 era o de outra classe (014451: a linha trazia o da PNA, 28,50, e a mais líquida era a PNB, a
+  linha, que em 1.128 linhas da v15.3 (COTAHIST inteira, conferência N2) era o de outra classe (014451: a linha trazia o da PNA, 28,50, e a mais líquida era a PNB, a
   18,00); sem preço medido da mais líquida, a classe fica como está;
 - quando a unit do emissor negocia na janela mais que a classe mais líquida, a unit é o papel líquido e o preço de uma ação não é o de
   referência (006505 em 2015-10: unit a 4,25, ON a 2,90, PN a 1,07; trocar a PN pela ON poria a soma acima da unit). Sem documento da
   composição da unit não há preço por ação: a classe fica como está e a linha vai à lista de casos;
+- a classe mais líquida só serve de referência se ela mesma teve negócio em pelo menos MESES_MINIMOS dos meses anteriores: trocar um preço
+  pouco negociado por outro pouco negociado não melhora o valor (744 linhas na conferência N2), e a classe fica como está;
+- o último preço próprio, ou o da mais líquida, anterior a um pregão do emissor com marcador de grupamento, bonificação, desdobramento ou
+  cisão (ESPECI com EG, EB, EX ou EC, sozinho ou composto) não é usado: a tabela já traz a quantidade ajustada e o teste de quantidade não
+  vê o evento (011223: a ON a 0,11 de 18/01/2016 e a PN ex-grupamento desde 28/01/2016). Só com cotações que tragam o ESPECI;
 - "negócio no mês" é o da B3. A linha que traz preço próprio sem negócio no mês (carregado, sem a marca de estimada) é lida como sem
   negócio; a classe sem preço na linha e sem a marca de estimada (valor por razão entre as classes: 024112) não é trocada;
 - a linha cujos meses anteriores as cotações não cobrem (os primeiros meses da série) fica como está.
@@ -25,7 +30,8 @@ Como a classe é achada na B3: a série é o ISIN da ação sem o dígito. O tic
 da classe nem sempre é o da B3 (Petrobras PNA contra PETR4), então a série de cada companhia-classe é casada pelo preço: o último preço do mês
 da série igual, ao centavo, ao p_* da linha em pelo menos CASAMENTO_MESES_MIN meses e em pelo menos CASAMENTO_DENSIDADE_MIN dos meses em que as
 duas negociam. O tipo do ISIN da série tem de ser o da classe (OR para a ON, P* para as preferenciais): o preço igual por acaso pôs a série
-da ON da 016861 dentro da PN. A classe sem série aceita não é medida e fica como está ("valor sem documento não entra").
+da ON da 016861 dentro da PN. A série aceita para outra companhia com mais meses casados é dessa outra, e não vale para esta (018309: a
+série da PN da 008672, com 69 meses lá, casou 2 meses aqui). A classe sem série aceita não é medida e fica como está ("valor sem documento não entra").
 
 Só me_documental muda, pela diferença das classes que trocam de preço. A linha em que a soma de ações vezes preço de hoje não fecha com
 me_documental (TOLERANCIA_SOMA) não é tocada e vai à lista de casos: a quantidade por classe e a do valor de mercado não são a mesma.
@@ -37,6 +43,7 @@ Portado de data/audits/medicoes_dre_liquidez_20261208/scripts/medir_liquidez_cla
 import io
 import json
 import zipfile
+from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -50,6 +57,7 @@ CLASSES = ("ON", "PN", "PNA", "PNB", "PNC", "PND")
 PN_DIVIDIDA = ("PNA", "PNB", "PNC", "PND")
 KEY = ["company_id", "ano_mes", "finalidade"]
 COTACOES = {"data": pl.Date, "codneg": pl.String, "codisi": pl.String, "preult": pl.Float64, "totneg": pl.Int64, "voltot": pl.Float64}
+ESPECI = "especi"  # coluna opcional das cotações: a especificação do papel no pregão, com os marcadores de evento (ler_cotahist a traz)
 CORRECAO = "liquidez_classe"
 c = pl.col
 
@@ -88,14 +96,14 @@ def ler_conferidas(pasta) -> dict:
 
 def ler_cotahist(zips) -> pl.DataFrame:
     """O mercado à vista (TPMERC 010) dos COTAHIST anuais da B3, um pregão por linha. Dados não confiáveis: só zipfile e fatias de texto do
-    layout de registro tipo 01 (DATA 3-10, CODNEG 13-24, TPMERC 25-27, PREULT 109-121, TOTNEG 148-152, VOLTOT 171-188, CODISI 231-242)."""
+    layout de registro tipo 01 (DATA 3-10, CODNEG 13-24, TPMERC 25-27, ESPECI 40-49, PREULT 109-121, TOTNEG 148-152, VOLTOT 171-188, CODISI 231-242)."""
     partes = []
     for zp in zips:
         z = zipfile.ZipFile(zp)
         nomes = [n for n in z.namelist() if n.upper().startswith("COTAHIST")]
         if len(nomes) != 1:
             raise SystemExit(f"{zp}: esperado um arquivo COTAHIST, achei {z.namelist()}")
-        cols = {k: [] for k in COTACOES}
+        cols = {k: [] for k in (*COTACOES, ESPECI)}
         with z.open(nomes[0]) as f:
             for linha in io.TextIOWrapper(f, encoding="latin1"):
                 if linha[:2] != "01" or linha[24:27] != "010":
@@ -103,11 +111,12 @@ def ler_cotahist(zips) -> pl.DataFrame:
                 cols["data"].append(linha[2:10])
                 cols["codneg"].append(linha[12:24].strip())
                 cols["codisi"].append(linha[230:242].strip())
+                cols[ESPECI].append(linha[39:49].strip())
                 cols["preult"].append(int(linha[108:121]) / 100)
                 cols["totneg"].append(int(linha[147:152]))
                 cols["voltot"].append(int(linha[170:188]) / 100)
-        partes.append(pl.DataFrame(cols).with_columns(c("data").str.strptime(pl.Date, "%Y%m%d")).cast(COTACOES))
-    return pl.concat(partes) if partes else pl.DataFrame(schema=COTACOES)
+        partes.append(pl.DataFrame(cols).with_columns(c("data").str.strptime(pl.Date, "%Y%m%d")).cast(COTACOES | {ESPECI: pl.String}))
+    return pl.concat(partes) if partes else pl.DataFrame(schema=COTACOES | {ESPECI: pl.String})
 
 
 def ler_cotacoes(caminho) -> pl.DataFrame:
@@ -115,7 +124,7 @@ def ler_cotacoes(caminho) -> pl.DataFrame:
     data/research/cotahist_b3_20261002 (date, ticker, isin, close_raw, trades_count, volume, market_type_code). Um pregão repetido para."""
     nomes = pl.read_parquet_schema(caminho).names()
     if set(COTACOES) <= set(nomes):
-        d = pl.read_parquet(caminho, columns=list(COTACOES))
+        d = pl.read_parquet(caminho, columns=[*COTACOES, *([ESPECI] if ESPECI in nomes else [])])
     elif {"date", "ticker", "isin", "close_raw", "trades_count", "volume", "market_type_code"} <= set(nomes):
         d = (pl.read_parquet(caminho, columns=["date", "ticker", "isin", "close_raw", "trades_count", "volume", "market_type_code"])
              .filter(c("market_type_code") == "010")
@@ -142,6 +151,24 @@ def _units(cot: pl.DataFrame) -> dict:
     out = {}
     for emissor, mes, volume in u.iter_rows():
         out.setdefault(emissor, {})[mes] = volume
+    return out
+
+
+def marcador_de_evento(especi) -> bool:
+    """A especificação do pregão traz marcador de evento que muda a base por ação: EG (ex-grupamento), EB (ex-bonificação ou desdobramento),
+    EX (ex-direitos) ou EC (ex-cisão), sozinho ou composto (EDB, EBG). ED, EJ, ES e ER (dividendo, juros, subscrição, rendimento) não mudam."""
+    return any(t == "EX" or (len(t) > 1 and t[0] == "E" and set(t[1:]) & set("GBC") and set(t[1:]) <= set("DJSRGBC")) for t in str(especi or "").split()[1:])
+
+
+def _eventos(cot: pl.DataFrame) -> dict | None:
+    """{emissor: datas dos pregões de ação ou unit com marcador de evento}, ou None quando as cotações não trazem o ESPECI."""
+    if ESPECI not in cot.columns:
+        return None
+    u = (cot.filter(c("codisi").str.slice(6, 3).is_in(["ACN", "CDA"])).select("data", ESPECI, emissor=c("codisi").str.slice(2, 4))
+         .filter(c(ESPECI).map_elements(marcador_de_evento, return_dtype=pl.Boolean)).select("emissor", "data").unique())
+    out = {}
+    for emissor, data in u.iter_rows():
+        out.setdefault(emissor, []).append(data)
     return out
 
 
@@ -172,11 +199,14 @@ def mapa_series(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> pl.Data
             .agg(meses_casados=pl.len(), de=c("mes").min(), ate=c("mes").max()))
     juntos = (mapa.select("company_id", "classe", "serie").join(neg.select("company_id", "classe", "mes"), on=["company_id", "classe"])
               .join(fim.select("serie", "mes"), on=["serie", "mes"], how="semi").group_by("company_id", "classe", "serie").agg(meses_juntos=pl.len()))
-    return (mapa.join(juntos, on=["company_id", "classe", "serie"], how="left")
+    # a série é da companhia em que mais meses casam: a aceita lá não vale para outra companhia com menos meses
+    dona = mapa.group_by("serie").agg(meses_da_dona=c("meses_casados").max())
+    return (mapa.join(juntos, on=["company_id", "classe", "serie"], how="left").join(dona, on="serie", how="left")
+            .with_columns(da_companhia=c("meses_casados").max().over("company_id", "serie") == c("meses_da_dona")).drop("meses_da_dona")
             .with_columns(densidade=c("meses_casados") / c("meses_juntos"),
                           tipo_da_classe=pl.struct("classe", "serie").map_elements(lambda x: tipo_da_classe(x["classe"], x["serie"]), return_dtype=pl.Boolean))
             .with_columns(aceita=(c("meses_casados") >= int(regra["CASAMENTO_MESES_MIN"])) & (c("densidade") >= float(regra["CASAMENTO_DENSIDADE_MIN"]))
-                          & c("tipo_da_classe"))
+                          & c("tipo_da_classe") & c("da_companhia"))
             .sort("company_id", "classe", "de", "serie"))
 
 
@@ -206,6 +236,8 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
     for serie, mes, dias, volume, preco, data in por_mes.iter_rows():
         meses.setdefault(serie, {})[mes] = (dias, volume, preco, data)
     units = _units(cot)
+    eventos = _eventos(cot)
+    fim_do_mes = lambda am: date(int(am[:4]) + (am[5:7] == "12"), int(am[5:7]) % 12 + 1, 1)  # noqa: E731  (o primeiro dia do mês seguinte)
     mensal = _mensal(tabela)
     quantidade = {(r["company_id"], r["ano_mes"]): r for r in mensal.select("company_id", "ano_mes", *[f"q_{k}" for k in CLASSES if f"q_{k}" in mensal.columns])
                   .iter_rows(named=True)}
@@ -232,6 +264,8 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
             ultimo = max(por.items(), key=lambda kv: kv[1][3]) if por else None
             q = r["q_" + k]
             q_ultimo = (quantidade.get((r["company_id"], ultimo[0])) or {}).get("q_" + k) if ultimo else None
+            # pregão do emissor com marcador de evento depois do último negócio da classe e até o fim do mês: o preço é de antes do evento
+            evento = bool(ultimo) and eventos is not None and any(ultimo[1][3] < d < fim_do_mes(am) for e in {x[:4] for x in series} for d in eventos.get(e, ()))
             p_atual = r.get("p_" + k)
             estimada = bool(r.get("estimada_" + k))
             # negócio no mês é o da B3: a linha que traz preço próprio sem negócio no mês (carregado, sem a marca) é lida como sem negócio
@@ -243,12 +277,13 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
                             "meses_anteriores_com_negocio": sum(1 for mes in por if mes < am), "volume_janela": sum(v[1] for v in por.values()),
                             "dias_no_mes": por[am][0] if am in por else 0,
                             "ultimo_preco": ultimo[1][2] if ultimo else None, "ultima_data": ultimo[1][3] if ultimo else None,
-                            "q_mudou_desde_ultimo": (q_ultimo is not None and abs(q_ultimo / q - 1) > float(regra["TOLERANCIA_QUANTIDADE"])),
+                            "q_mudou_desde_ultimo": (q_ultimo is not None and abs(q_ultimo / q - 1) > float(regra["TOLERANCIA_QUANTIDADE"])) or evento,
+                            "marcador_de_evento_depois_do_ultimo": evento,
                             "preco_mais_liquida": r.get("preco_mais_liquida"), "me_documental": r.get("me_documental")})
         maior = max((m for m in medidas if m["volume_janela"] > 0), key=lambda m: m["volume_janela"], default=None)
         # o preço de referência é o da classe que a regra mede como mais líquida: o do mês, ou, sem negócio no mês, o último da janela
         referencia = None
-        if maior is not None and maior["ultimo_preco"] is not None:
+        if maior is not None and maior["ultimo_preco"] is not None and maior["meses_anteriores_com_negocio"] >= minimos:
             if maior["dias_no_mes"]:  # negociou no mês: o preço da linha tem de ser o da B3, ao centavo; se não for, a série não prova o preço
                 if maior["p_atual"] is not None and round(maior["p_atual"] * 100) == round(maior["ultimo_preco"] * 100):
                     referencia = maior["p_atual"]
@@ -280,7 +315,7 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
     esquema = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "classe": pl.String, "q": pl.Float64, "p_atual": pl.Float64,
                "sem_negocio_no_mes": pl.Boolean, "estimada_na_linha": pl.Boolean, "preco_carregado_sem_marca": pl.Boolean, "p_hoje": pl.Float64, "medida": pl.Boolean, "series": pl.String,
                "meses_anteriores_com_negocio": pl.Int64, "volume_janela": pl.Float64, "dias_no_mes": pl.Int64, "ultimo_preco": pl.Float64,
-               "ultima_data": pl.Date, "q_mudou_desde_ultimo": pl.Boolean, "preco_mais_liquida": pl.Float64, "me_documental": pl.Float64,
+               "ultima_data": pl.Date, "q_mudou_desde_ultimo": pl.Boolean, "marcador_de_evento_depois_do_ultimo": pl.Boolean, "preco_mais_liquida": pl.Float64, "me_documental": pl.Float64,
                "mais_liquida": pl.Boolean, "atinge_limite": pl.Boolean, "origem": pl.String, "preco_novo": pl.Float64,
                "preco_de_referencia": pl.Float64, "volume_unit_janela": pl.Float64}
     return pl.DataFrame(linhas, schema=esquema), mapa

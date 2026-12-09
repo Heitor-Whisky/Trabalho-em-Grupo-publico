@@ -1,0 +1,18 @@
+"""Parte N2, passo 6: extrai dos 17 zips da COTAHIST os pregões à vista com marcador de evento de base no ESPECI (EG, EB, EX, EC e compostos) e
+o FATCOT de cada pregão diferente de 1. Roda com python -I (dados baixados): só zipfile e fatias do layout tipo 01.
+Uso: python -I n2_6_marcadores.py <saida.csv>"""
+import csv, glob, io, re, sys, zipfile
+M = re.compile(r'\bE(G|B|X|C|DB|BG|BS)\b')
+with open(sys.argv[1], 'w', newline='', encoding='utf8') as out:
+    w = csv.writer(out); w.writerow(['data', 'codneg', 'codisi', 'especi', 'fatcot', 'preult', 'motivo'])
+    for zp in sorted(glob.glob('C:/motor_execucoes/cotahist_20261208/COTAHIST_A20*.ZIP')):
+        z = zipfile.ZipFile(zp)
+        n = [x for x in z.namelist() if x.upper().startswith('COTAHIST')][0]
+        with z.open(n) as f:
+            for l in io.TextIOWrapper(f, encoding='latin1'):
+                if l[:2] != '01' or l[24:27] != '010':
+                    continue
+                esp, fat = l[39:49].strip(), int(l[210:217])
+                m = bool(M.search(esp))
+                if m or fat != 1:
+                    w.writerow([l[2:10], l[12:24].strip(), l[230:242].strip(), esp, fat, int(l[108:121]) / 100, ('marcador' if m else '') + (' fatcot' if fat != 1 else '')])

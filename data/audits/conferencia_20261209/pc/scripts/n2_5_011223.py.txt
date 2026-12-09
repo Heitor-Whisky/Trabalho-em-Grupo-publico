@@ -1,0 +1,10 @@
+"""Parte N2: 011223 em 2016-02 (ON passa ao preço próprio 11,00 -> 0,11) lida na COTAHIST com FATCOT e ESPECI. python -I."""
+import io, sys, zipfile
+em = sys.argv[1]
+for ano in (2015, 2016):
+    z = zipfile.ZipFile(f'C:/motor_execucoes/cotahist_20261208/COTAHIST_A{ano}.ZIP')
+    n = [x for x in z.namelist() if x.upper().startswith('COTAHIST')][0]
+    with z.open(n) as f:
+        for l in io.TextIOWrapper(f, encoding='latin1'):
+            if l[:2] == '01' and l[24:27] == '010' and l[232:236] == em:
+                print(l[2:10], l[12:24].strip(), l[39:49].strip(), int(l[108:121]) / 100, 'neg', int(l[147:152]), 'fatcot', int(l[210:217]), l[230:242])

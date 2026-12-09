@@ -1,0 +1,79 @@
+"""Parte N2, passo 4: item 5 (classes abaixo do limite sem preço de referência e com a unit: 10 exemplos de cada, lidos na COTAHIST) e a idade
+do preço de referência nas linhas que o código novo de fato muda. Só leitura (cotahist_vista.parquet já extraído na parte C)."""
+import json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+S = Path('C:/motor_execucoes/conferencia_20261209_n2l2/saida/parte_n2'); PC = Path(sys.argv[1])
+K = ['company_id', 'ano_mes', 'finalidade']
+cot = pl.read_parquet('C:/motor_execucoes/conferencia_20261209/saida/cotahist_vista.parquet').with_columns(mes=c('data').dt.strftime('%Y-%m'))
+x5 = pl.read_parquet(S / 'n2_5_classes.parquet').filter(c('tabela') == 'v15_3')
+res = {}
+
+
+def b3_mes(series, am):
+    """último negócio do mês de cada série (ou None)"""
+    out = []
+    for s in (series or '').split(','):
+        w = cot.filter((c('codisi').str.slice(2, 9) == s) & (c('mes') == am) & (c('totneg') > 0)).sort('data')
+        if w.height:
+            out.append(f"{w['codneg'][-1]} {w['data'][-1]} {w['preult'][-1]}")
+    return '; '.join(out) or 'sem negócio no mês'
+
+
+def unit_mes(emissor, am):
+    w = cot.filter((c('codisi').str.slice(2, 4) == emissor) & (c('codisi').str.slice(6, 3) == 'CDA') & (c('mes') == am) & (c('totneg') > 0)).sort('data')
+    return f"{w['codneg'][-1]} {w['data'][-1]} {w['preult'][-1]} vol_mes {w['voltot'].sum():.0f}" if w.height else 'unit sem negócio no mês'
+
+
+ex = []
+for o in ('abaixo_do_limite_sem_preco_de_referencia', 'abaixo_do_limite_com_unit_mais_liquida'):
+    g = x5.filter(c('origem') == o).sort('company_id', 'ano_mes')
+    # 10 exemplos espalhados pelas companhias: a primeira linha de cada companhia, depois as seguintes
+    pick = g.with_columns(r=pl.int_range(pl.len()).over('company_id')).sort('r', 'company_id', 'ano_mes').head(10)
+    for r in pick.iter_rows(named=True):
+        b3 = b3_mes(r['serie_mais_liquida'], r['ano_mes'])
+        if o == 'abaixo_do_limite_sem_preco_de_referencia':
+            if r['dias_mais_liquida'] and r['p_mais_liquida_linha'] is not None and r['ultimo_preco_b3_mais_liquida'] is not None:
+                why = f"a mais líquida negociou no mês e o preço da linha ({r['p_mais_liquida_linha']}) não é o último da B3 ({r['ultimo_preco_b3_mais_liquida']})"
+            elif r['dias_mais_liquida'] and r['p_mais_liquida_linha'] is None:
+                why = 'a mais líquida negociou no mês e a linha não traz o preço dela'
+            elif not r['dias_mais_liquida'] and r['q_mudou_mais_liquida']:
+                why = 'a mais líquida não negociou no mês e a quantidade mudou mais de 1% desde o último negócio'
+            else:
+                why = 'outro'
+        else:
+            why = f"unit: {'; '.join(unit_mes(e, r['ano_mes']) for e in sorted({s[:4] for s in (r['series'] + ',' + r['serie_mais_liquida']).split(',') if s}))}; volume 12m unit {r['volume_unit_janela']:.0f} contra {r['volume_mais_liquida']:.0f} da mais líquida"
+        ex.append({'origem': o, 'company_id': r['company_id'], 'ano_mes': r['ano_mes'], 'classe': r['classe'], 'series_da_classe': r['series'], 'p_da_classe': r['p_hoje'],
+                   'meses': r['meses_anteriores_com_negocio'], 'mais_liquida': r['mais_liquida_medida'], 'serie_mais_liquida': r['serie_mais_liquida'],
+                   'p_mais_liquida_na_linha': r['p_mais_liquida_linha'], 'ultimo_preco_b3_janela_mais_liquida': r['ultimo_preco_b3_mais_liquida'],
+                   'preco_mais_liquida_coluna': r['preco_mais_liquida'], 'b3_no_mes_mais_liquida': b3, 'leitura': why})
+    if o == 'abaixo_do_limite_sem_preco_de_referencia':
+        gg = g.with_columns(pl.when(c('dias_mais_liquida') > 0).then(pl.lit('mais líquida negociou no mês, preço da linha difere do da B3'))
+                            .when(c('q_mudou_mais_liquida')).then(pl.lit('mais líquida sem negócio no mês e quantidade mudou')).otherwise(pl.lit('outro')).alias('motivo'))
+        res['sem_preco_de_referencia_por_motivo'] = dict(gg.group_by('motivo').len().iter_rows())
+        d = gg.filter(c('dias_mais_liquida') > 0).with_columns(((c('p_mais_liquida_linha') / c('ultimo_preco_b3_mais_liquida')) - 1).abs().alias('dif'))
+        res['sem_preco_diferenca_preco_linha_b3'] = {'ate_1pct': d.filter(c('dif') <= 0.01).height, 'acima_1pct': d.filter(c('dif') > 0.01).height, 'nulo': d.filter(c('dif').is_null()).height}
+pl.DataFrame(ex, infer_schema_length=None).write_csv(PC / 'n2_5_exemplos_lidos.csv')
+
+# idade e liquidez do preço de referência nas linhas que o código novo muda (com a lista)
+for t in ('v15_3', 'v2_24_bruta'):
+    cn = pl.read_parquet(S / f'classes_novo_{t}.parquet')
+    fix = pl.read_parquet(S / f'fix_novo_com_lista_{t}.parquet').select(K)
+    mais = cn.filter(c('mais_liquida')).select(*K, m_ml=c('meses_anteriores_com_negocio'), d_ml=c('dias_no_mes'), u_ml=c('ultima_data'))
+    tr = (cn.filter((c('origem') == 'passa_a_preco_da_mais_liquida') & (c('preco_novo') != c('p_hoje'))).join(fix, on=K, how='semi').join(mais, on=K)
+          .with_columns(idade=(c('ano_mes').str.to_date('%Y-%m').dt.month_end() - c('u_ml')).dt.total_days()))
+    lin = lambda f: tr.filter(f).select(K).unique().height
+    res[f'referencia_nas_linhas_mudadas_{t}'] = {
+        'trocas': tr.height, 'linhas': lin(pl.lit(True)),
+        'mais_liquida_sem_negocio_no_mes (ref carregada)': {'trocas': tr.filter(c('d_ml') == 0).height, 'linhas': lin(c('d_ml') == 0),
+                                                            'linhas_ref_com_mais_de_90_dias': lin((c('d_ml') == 0) & (c('idade') > 90)),
+                                                            'linhas_ref_com_mais_de_180_dias': lin((c('d_ml') == 0) & (c('idade') > 180))},
+        'mais_liquida_abaixo_do_limite (menos de 9 dos 11 meses)': {'trocas': tr.filter(c('m_ml') < 9).height, 'linhas': lin(c('m_ml') < 9)},
+        'as_duas': lin((c('d_ml') == 0) & (c('m_ml') < 9))}
+    tr.filter((c('d_ml') == 0) & (c('idade') > 180)).select(*K, 'classe', 'p_hoje', 'preco_novo', 'series', 'm_ml', 'u_ml', 'idade').sort('idade', descending=True) \
+        .write_csv(PC / f'n2_4_referencia_carregada_mais_de_180_dias_{t}.csv')
+(PC / 'resumo_n2_4_5.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+for e in ex:
+    print(e['origem'][:20], e['company_id'], e['ano_mes'], e['classe'], e['mais_liquida'], '|', e['leitura'], '|', e['b3_no_mes_mais_liquida'])
