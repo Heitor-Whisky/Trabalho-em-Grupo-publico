@@ -1,0 +1,444 @@
+{
+ "pit": {
+  "companhias": 33,
+  "controle_A_x_trilha": 0,
+  "controle_A_x_trilha_por_cia": {},
+  "regressao_B_k2_x_B2": {},
+  "regressao_total": 0,
+  "cias_sem_saida_k2": [
+   "BR_CVM_013439"
+  ],
+  "controles_A_x_C3": {
+   "BR_CVM_000094": 0,
+   "BR_CVM_009989": 0,
+   "BR_CVM_017892": 0,
+   "BR_CVM_021008": 0,
+   "BR_CVM_025100": 0
+  },
+  "B2_B3_secao_antiga": {
+   "celulas_que_mudam": 0,
+   "companhias": {},
+   "ttm_barradas": 0,
+   "ttm_pela_rota_do_acumulado": 0,
+   "ttm_acumulado_por_cia": {},
+   "trimestres_trocados_pelo_implicito": [],
+   "deixam_de_ser_implicito": 0,
+   "tipos": {},
+   "mudancas_antes_do_desde": 0,
+   "mudancas_em_controle": 0
+  },
+  "B3_C3_primeiro_trimestre": {
+   "celulas_que_mudam": 765,
+   "companhias": {
+    "BR_CVM_003190": 21,
+    "BR_CVM_004448": 45,
+    "BR_CVM_011215": 22,
+    "BR_CVM_013439": 7,
+    "BR_CVM_019100": 12,
+    "BR_CVM_019771": 50,
+    "BR_CVM_020125": 111,
+    "BR_CVM_020990": 1,
+    "BR_CVM_021148": 1,
+    "BR_CVM_022187": 9,
+    "BR_CVM_022519": 68,
+    "BR_CVM_022608": 52,
+    "BR_CVM_023426": 74,
+    "BR_CVM_025399": 111,
+    "BR_CVM_025704": 113,
+    "BR_CVM_026247": 68
+   },
+   "ttm_barradas": 229,
+   "ttm_pela_rota_do_acumulado": 0,
+   "ttm_acumulado_por_cia": {},
+   "trimestres_trocados_pelo_implicito": [
+    {
+     "company_id": "BR_CVM_025704",
+     "reference_date": "2020-03-31",
+     "variable": "revenue_quarter",
+     "valor_antes": 1213000.0,
+     "valor_depois": -1213000.0,
+     "knowledge_date": "2020-10-21"
+    },
+    {
+     "company_id": "BR_CVM_025704",
+     "reference_date": "2020-03-31",
+     "variable": "round7__revenue_quarter",
+     "valor_antes": 1213000.0,
+     "valor_depois": -1213000.0,
+     "knowledge_date": "2020-10-21"
+    }
+   ],
+   "deixam_de_ser_implicito": 0,
+   "tipos": {
+    "barrada|outra": 245,
+    "barrada|ttm": 229,
+    "passa_a_ter_valor|outra": 1,
+    "so_status_formula_ou_motivo|outra": 172,
+    "so_status_formula_ou_motivo|ttm": 79,
+    "trimestre_trocado_pelo_implicito|trimestral": 2,
+    "valor_muda|outra": 22,
+    "valor_muda|ttm": 15
+   },
+   "mudancas_antes_do_desde": 0,
+   "mudancas_em_controle": 0
+  },
+  "C_K2_C3_total": {
+   "celulas_que_mudam": 0,
+   "companhias": {},
+   "ttm_barradas": 0,
+   "ttm_pela_rota_do_acumulado": 0,
+   "ttm_acumulado_por_cia": {},
+   "trimestres_trocados_pelo_implicito": [],
+   "deixam_de_ser_implicito": 0,
+   "tipos": {},
+   "mudancas_antes_do_desde": 0,
+   "mudancas_em_controle": 0
+  },
+  "B2_C3_total_cia_nova": {
+   "celulas_que_mudam": 7,
+   "companhias": {
+    "BR_CVM_013439": 7
+   },
+   "ttm_barradas": 1,
+   "ttm_pela_rota_do_acumulado": 0,
+   "ttm_acumulado_por_cia": {},
+   "trimestres_trocados_pelo_implicito": [],
+   "deixam_de_ser_implicito": 0,
+   "tipos": {
+    "barrada|outra": 5,
+    "barrada|ttm": 1,
+    "so_status_formula_ou_motivo|outra": 1
+   },
+   "mudancas_antes_do_desde": 0,
+   "mudancas_em_controle": 0
+  },
+  "avisos_nao_implicado_C3": {}
+ },
+ "restated": {
+  "companhias": 33,
+  "controle_A_x_trilha": 0,
+  "controle_A_x_trilha_por_cia": {},
+  "regressao_B_k2_x_B2": {},
+  "regressao_total": 0,
+  "cias_sem_saida_k2": [
+   "BR_CVM_013439"
+  ],
+  "controles_A_x_C3": {
+   "BR_CVM_000094": 0,
+   "BR_CVM_009989": 0,
+   "BR_CVM_017892": 0,
+   "BR_CVM_021008": 0,
+   "BR_CVM_025100": 0
+  },
+  "B2_B3_secao_antiga": {
+   "celulas_que_mudam": 0,
+   "companhias": {},
+   "ttm_barradas": 0,
+   "ttm_pela_rota_do_acumulado": 0,
+   "ttm_acumulado_por_cia": {},
+   "trimestres_trocados_pelo_implicito": [],
+   "deixam_de_ser_implicito": 0,
+   "tipos": {},
+   "mudancas_antes_do_desde": 0,
+   "mudancas_em_controle": 0
+  },
+  "B3_C3_primeiro_trimestre": {
+   "celulas_que_mudam": 174,
+   "companhias": {
+    "BR_CVM_004448": 71,
+    "BR_CVM_015458": 1,
+    "BR_CVM_020125": 27,
+    "BR_CVM_022691": 1,
+    "BR_CVM_025399": 46,
+    "BR_CVM_025453": 1,
+    "BR_CVM_025704": 27
+   },
+   "ttm_barradas": 78,
+   "ttm_pela_rota_do_acumulado": 0,
+   "ttm_acumulado_por_cia": {},
+   "trimestres_trocados_pelo_implicito": [
+    {
+     "company_id": "BR_CVM_004448",
+     "reference_date": "2026-03-31",
+     "variable": "profit_before_tax_quarter",
+     "valor_antes": 1403589000.0,
+     "valor_depois": -1403589000.0,
+     "knowledge_date": "2026-11-24"
+    },
+    {
+     "company_id": "BR_CVM_004448",
+     "reference_date": "2026-03-31",
+     "variable": "net_income_total_quarter",
+     "valor_antes": 1403811000.0,
+     "valor_depois": -1403367000.0,
+     "knowledge_date": "2026-11-24"
+    }
+   ],
+   "deixam_de_ser_implicito": 0,
+   "tipos": {
+    "barrada|outra": 41,
+    "barrada|ttm": 78,
+    "so_status_formula_ou_motivo|outra": 41,
+    "so_status_formula_ou_motivo|ttm": 8,
+    "trimestre_trocado_pelo_implicito|trimestral": 2,
+    "valor_muda|ttm": 4
+   },
+   "mudancas_antes_do_desde": 0,
+   "mudancas_em_controle": 0
+  },
+  "C_K2_C3_total": {
+   "celulas_que_mudam": 0,
+   "companhias": {},
+   "ttm_barradas": 0,
+   "ttm_pela_rota_do_acumulado": 0,
+   "ttm_acumulado_por_cia": {},
+   "trimestres_trocados_pelo_implicito": [],
+   "deixam_de_ser_implicito": 0,
+   "tipos": {},
+   "mudancas_antes_do_desde": 0,
+   "mudancas_em_controle": 0
+  },
+  "B2_C3_total_cia_nova": {
+   "celulas_que_mudam": 0,
+   "companhias": {},
+   "ttm_barradas": 0,
+   "ttm_pela_rota_do_acumulado": 0,
+   "ttm_acumulado_por_cia": {},
+   "trimestres_trocados_pelo_implicito": [],
+   "deixam_de_ser_implicito": 0,
+   "tipos": {},
+   "mudancas_antes_do_desde": 0,
+   "mudancas_em_controle": 0
+  },
+  "avisos_nao_implicado_C3": {}
+ },
+ "estado_por_data": {
+  "BR_CVM_004820|ITR|2019-03-31|1|82951>BR_CVM_004820|ITR|2019-06-30|1|86147|627b3b795d": {
+   "since": "2019-08-07",
+   "verdicts": [
+    [
+     "2019-08-07",
+     "first_quarter_wrong",
+     "BR_CVM_004820|ITR|2019-03-31|2|86146"
+    ],
+    [
+     "2019-11-14",
+     "inconclusive",
+     "BR_CVM_004820|ITR|2019-09-30|1|89690"
+    ]
+   ],
+   "implied": "159361000",
+   "estado_por_data": {
+    "2019-08-07": "first_quarter_wrong",
+    "2019-11-14": "first_quarter_wrong",
+    "2019-12-31": "first_quarter_wrong",
+    "2020-12-31": "first_quarter_wrong",
+    "2021-06-01": "first_quarter_wrong"
+   }
+  },
+  "BR_CVM_025704|ITR|2020-03-31|1|97786>BR_CVM_025704|ITR|2020-06-30|1|97787|0d7f543ab8": {
+   "since": "2020-10-21",
+   "verdicts": [
+    [
+     "2020-10-21",
+     "first_quarter_wrong",
+     "BR_CVM_025704|ITR|2020-09-30|1|97788"
+    ],
+    [
+     "2021-06-02",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2020-06-30|2|105748"
+    ],
+    [
+     "2021-08-13",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|1|107828"
+    ],
+    [
+     "2021-08-14",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|2|107931"
+    ]
+   ],
+   "implied": "-1213000",
+   "estado_por_data": {
+    "2020-10-21": "first_quarter_wrong",
+    "2020-12-31": "first_quarter_wrong",
+    "2021-06-01": "first_quarter_wrong",
+    "2021-06-02": "inconclusive",
+    "2021-08-13": "inconclusive",
+    "2021-08-14": "inconclusive"
+   }
+  },
+  "BR_CVM_025704|ITR|2020-03-31|1|97786>BR_CVM_025704|ITR|2020-06-30|1|97787|bd04d8b6ee": {
+   "since": "2020-10-21",
+   "verdicts": [
+    [
+     "2020-10-21",
+     "inconclusive",
+     "BR_CVM_025704|ITR|2020-09-30|1|97788"
+    ],
+    [
+     "2021-06-02",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2020-06-30|2|105748"
+    ],
+    [
+     "2021-08-13",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|1|107828"
+    ],
+    [
+     "2021-08-14",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|2|107931"
+    ]
+   ],
+   "implied": "-7508000",
+   "estado_por_data": {
+    "2020-10-21": "inconclusive",
+    "2020-12-31": "inconclusive",
+    "2021-06-01": "inconclusive",
+    "2021-06-02": "next_document_wrong",
+    "2021-08-13": "next_document_wrong",
+    "2021-08-14": "next_document_wrong"
+   }
+  },
+  "BR_CVM_025704|ITR|2020-03-31|1|97786>BR_CVM_025704|ITR|2020-06-30|1|97787|8193cf97da": {
+   "since": "2020-10-21",
+   "verdicts": [
+    [
+     "2020-10-21",
+     "inconclusive",
+     "BR_CVM_025704|ITR|2020-09-30|1|97788"
+    ],
+    [
+     "2021-06-02",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2020-06-30|2|105748"
+    ],
+    [
+     "2021-08-13",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|1|107828"
+    ],
+    [
+     "2021-08-14",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|2|107931"
+    ]
+   ],
+   "implied": "-5132000",
+   "estado_por_data": {
+    "2020-10-21": "inconclusive",
+    "2020-12-31": "inconclusive",
+    "2021-06-01": "inconclusive",
+    "2021-06-02": "next_document_wrong",
+    "2021-08-13": "next_document_wrong",
+    "2021-08-14": "next_document_wrong"
+   }
+  },
+  "BR_CVM_025704|ITR|2020-03-31|1|97786>BR_CVM_025704|ITR|2020-06-30|1|97787|c6d940df5d": {
+   "since": "2020-10-21",
+   "verdicts": [
+    [
+     "2020-10-21",
+     "inconclusive",
+     "BR_CVM_025704|ITR|2020-09-30|1|97788"
+    ],
+    [
+     "2021-06-02",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2020-06-30|2|105748"
+    ],
+    [
+     "2021-08-13",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|1|107828"
+    ],
+    [
+     "2021-08-14",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|2|107931"
+    ]
+   ],
+   "implied": "3320000",
+   "estado_por_data": {
+    "2020-10-21": "inconclusive",
+    "2020-12-31": "inconclusive",
+    "2021-06-01": "inconclusive",
+    "2021-06-02": "next_document_wrong",
+    "2021-08-13": "next_document_wrong",
+    "2021-08-14": "next_document_wrong"
+   }
+  },
+  "BR_CVM_025704|ITR|2020-03-31|1|97786>BR_CVM_025704|ITR|2020-06-30|1|97787|cdf7b9be9a": {
+   "since": "2020-10-21",
+   "verdicts": [
+    [
+     "2020-10-21",
+     "inconclusive",
+     "BR_CVM_025704|ITR|2020-09-30|1|97788"
+    ],
+    [
+     "2021-06-02",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2020-06-30|2|105748"
+    ],
+    [
+     "2021-08-13",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|1|107828"
+    ],
+    [
+     "2021-08-14",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|2|107931"
+    ]
+   ],
+   "implied": "-1812000",
+   "estado_por_data": {
+    "2020-10-21": "inconclusive",
+    "2020-12-31": "inconclusive",
+    "2021-06-01": "inconclusive",
+    "2021-06-02": "next_document_wrong",
+    "2021-08-13": "next_document_wrong",
+    "2021-08-14": "next_document_wrong"
+   }
+  },
+  "BR_CVM_025704|ITR|2020-03-31|1|97786>BR_CVM_025704|ITR|2020-06-30|1|97787|978743bdd7": {
+   "since": "2020-10-21",
+   "verdicts": [
+    [
+     "2020-10-21",
+     "inconclusive",
+     "BR_CVM_025704|ITR|2020-09-30|1|97788"
+    ],
+    [
+     "2021-06-02",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2020-06-30|2|105748"
+    ],
+    [
+     "2021-08-13",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|1|107828"
+    ],
+    [
+     "2021-08-14",
+     "next_document_wrong",
+     "BR_CVM_025704|ITR|2021-06-30|2|107931"
+    ]
+   ],
+   "implied": "-1812000",
+   "estado_por_data": {
+    "2020-10-21": "inconclusive",
+    "2020-12-31": "inconclusive",
+    "2021-06-01": "inconclusive",
+    "2021-06-02": "next_document_wrong",
+    "2021-08-13": "next_document_wrong",
+    "2021-08-14": "next_document_wrong"
+   }
+  }
+ }
+}

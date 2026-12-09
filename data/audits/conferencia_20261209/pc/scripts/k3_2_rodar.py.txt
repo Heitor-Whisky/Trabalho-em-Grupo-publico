@@ -1,0 +1,63 @@
+"""Parte K3, passo 2: aplica o contrato de reintegração da rodada4 (apply_contract, o passo de reintegrate_panel) sobre
+<visão>/regeneracao/integration_partitions/<cia>.parquet, com o código do PR 26 em 619b2e4, uma companhia por processo (teto de memória).
+Contratos: A = o da rodada4 (controle: tem de reproduzir a trilha); B2 = A + trava da K2 sem a seção first_quarter (a seção antiga lida só de
+documents_v16, igual à I3); B3 = A + trava nova sem a seção first_quarter (seção antiga com a correção (b)); C3 = A + trava nova com a seção.
+Uso: python k3_2_rodar.py <visão> <cia> [<cia> ...]. Saída enxuta em scratch. Só leitura."""
+import gc, json, subprocess, sys, time
+from pathlib import Path
+import polars as pl, psutil
+view, comps = sys.argv[1], sys.argv[2:]
+ROOT = Path('C:/motor_execucoes/conferencia_20261209_k3n4')
+W = ROOT / 'k3'
+sys.path.insert(0, str(W))
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(W.resolve())
+head = subprocess.run(['git', '-C', str(W), 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
+assert head.startswith('619b2e4'), head
+from marketdata.services.analytical_contract import apply_contract
+from marketdata.services.accepted_quarters import validate_accepted_settings
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = ROOT / 'saida/parte_k3'
+K2 = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_k2')
+g2 = json.loads((K2 / 'trava_sem_primeiro.json').read_text('utf8'))
+g0 = json.loads((OUT / 'trava_sem_primeiro.json').read_text('utf8'))
+g1 = json.loads((OUT / 'trava_com_primeiro.json').read_text('utf8'))
+name = 'dependency_contract_reintegracao_v17' + ('' if view == 'pit' else '_reapresentado') + '.json'
+A = json.loads((R4 / 'insumos' / name).read_text('utf8'))
+contracts = {'A': A}
+for k, g in (('B2', g2), ('B3', g0), ('C3', g1)):
+    c = json.loads(json.dumps(A))
+    c['accepted_quarters']['accumulated_contradiction_guard'] = g
+    contracts[k] = c
+for c in contracts.values():
+    validate_accepted_settings(c['accepted_quarters'])
+CMP = ['value_decimal', 'value', 'status', 'formula', 'reasons']
+dest = OUT / 'saidas' / view
+dest.mkdir(parents=True, exist_ok=True)
+proc = psutil.Process()
+t0 = time.perf_counter()
+for company in comps:
+    src = R4 / view / f'regeneracao/integration_partitions/{company}.parquet'
+    if not src.exists():
+        print('fora_da_visao', view, company)
+        continue
+    frame0 = pl.read_parquet(src)
+    for k, contract in contracts.items():
+        target = dest / f'{company}_{k}.parquet'
+        if target.exists():
+            continue
+        o, _ = apply_contract(frame0.clone(), contract)
+        keep = pl.col('variable').str.ends_with('_ttm') | pl.col('variable').str.ends_with('_quarter')
+        (o.select('company_id', 'reference_date', 'knowledge_date', 'variable', 'consolidated', *CMP, 'calculation_warnings', 'hypotheses_json',
+                  pl.when(keep).then(pl.col('calculation_json')).alias('calculation_json'))
+         .write_parquet(target))
+        del o
+        gc.collect()
+    del frame0
+    gc.collect()
+    mem = proc.memory_info()
+    line = {'visao': view, 'company_id': company, 'segundos': round(time.perf_counter() - t0, 1), 'pico_mb': getattr(mem, 'peak_wset', 0) // 2**20}
+    with open(OUT / 'log_rodar.jsonl', 'a', encoding='utf8') as f:
+        f.write(json.dumps(line) + '\n')
+    print(line, flush=True)

@@ -1,0 +1,110 @@
+"""Parte K3, passo 1: refaz a trava do PR 26 em 619b2e4 sobre os insumos da rodada4, exatamente como update._revenue_breaks depois da correção (b):
+a lista de documentos da rodada (documents_v16.parquet) mais as versões que só documents_v16_reapresentado.parquet guarda (unique por document_key,
+a primeira fica). Grava em scratch a trava com e sem a seção first_quarter e as duas listas. Compara: (1) pares e casos com a medição K (k1_pares.csv);
+(2) estado de cada par (nova first_quarter_state, correção (a)) com a opção (b) de K (k7_opcao_b_por_data.csv); (3) a seção antiga (contradicted)
+com a da K2 (documents_v16 só, igual à I3). Só leitura; código do worktree k3 por sys.path."""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+K3 = Path('C:/motor_execucoes/conferencia_20261209_k3n4/k3')
+sys.path.insert(0, str(K3))
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(K3.resolve())
+from marketdata.live import accumulated as acc
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209_k3n4/saida/parte_k3')
+PC = OUT / 'pc'
+PC.mkdir(parents=True, exist_ok=True)
+PK = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_k')
+K2 = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_k2')
+rule = acc.validate(json.loads((K3 / acc.RULE).read_text('utf8')))
+tables = [INS / f'{s}_candidate_accounts_v17{x}.parquet' for x in ('', '_reapresentado') for s in ('basic', 'legacy', 'current')]
+cols = ['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date']
+t0 = time.perf_counter()
+res = {}
+documents = pl.read_parquet(INS / 'documents_v16.parquet', columns=cols)
+more = pl.read_parquet(INS / 'documents_v16_reapresentado.parquet', columns=documents.columns).filter(~pl.col('document_key').is_in(documents['document_key']))
+res['versoes_acrescentadas_da_lista_reapresentada'] = more.height
+res['companhias_das_versoes_acrescentadas'] = more['company_id'].n_unique()
+documents = pl.concat([documents, more.cast(documents.schema)], how='vertical').unique('document_key', keep='first', maintain_order=True)
+itr = acc.itr_rows(tables, documents, rule)
+contradicted = acc.contradicted(itr, documents, rule)
+contradicted = acc.extend(contradicted, acc.company_rows(tables, contradicted, rule), documents, rule)
+first = acc.first_quarter(itr, documents, rule)
+first = acc.extend_first(first, acc.company_rows(tables, first, rule), documents, rule)
+del itr
+contradicted.write_csv(OUT / 'acumulados_contraditados.csv')
+first.write_csv(OUT / 'primeiros_trimestres_contraditados.csv')
+g0 = acc.guard(contradicted, rule)
+g1 = acc.guard(contradicted, rule, first)
+(OUT / 'trava_sem_primeiro.json').write_text(json.dumps(g0, ensure_ascii=False), 'utf8')
+(OUT / 'trava_com_primeiro.json').write_text(json.dumps(g1, ensure_ascii=False), 'utf8')
+gk2 = json.loads((K2 / 'trava_com_primeiro.json').read_text('utf8'))
+res['trava'] = {'versao_sem_primeiro': g0['version'], 'versao_com_primeiro': g1['version'], 'versao_k2': gk2['version'],
+                'entradas_contradicted': len(g1['contradicted']), 'entradas_contradicted_k2': len(gk2['contradicted']),
+                'entradas_first_quarter': len(g1['first_quarter']), 'entradas_first_quarter_k2': len(gk2['first_quarter']),
+                'bytes_indent1_sem': len(json.dumps(g0, ensure_ascii=False, indent=1).encode()),
+                'bytes_indent1_com': len(json.dumps(g1, ensure_ascii=False, indent=1).encode()),
+                'bytes_indent1_com_k2': len(json.dumps(gk2, ensure_ascii=False, indent=1).encode()),
+                'bytes_secao_first_quarter_indent1': len(json.dumps(g1['first_quarter'], ensure_ascii=False, indent=1).encode()),
+                'bytes_compacto_com': len(json.dumps(g1, ensure_ascii=False).encode())}
+for name in ('dependency_contract_reintegracao_v17.json', 'dependency_contract_reintegracao_v17_reapresentado.json'):
+    A = json.loads((INS / name).read_text('utf8'))
+    A['accepted_quarters']['accumulated_contradiction_guard'] = g1
+    res['trava'][f'contrato_{name}_indent1_bytes'] = len(json.dumps(A, ensure_ascii=False, indent=1).encode())
+first = first.with_columns(pl.col('desempates').map_elements(lambda d: acc.first_quarter_state(json.loads(d)), return_dtype=pl.String).alias('estado'))
+res['lista'] = {'pares': first.height, 'janelas': first.select('company_id', 'consolidated', 'account_code', 'end_date').unique().height,
+                'documentos': first['document_key'].n_unique(), 'companhias': first['company_id'].n_unique(),
+                'por_caso': dict(first.group_by('caso').len().sort('caso').iter_rows()),
+                'por_estado': dict(first.group_by('estado').len().sort('estado').iter_rows())}
+print(json.dumps(res, ensure_ascii=False), f'{time.perf_counter() - t0:.0f}s', psutil.Process().memory_info().rss // 2**20, 'MB', flush=True)
+
+# --- (1) e (2): pares e estados contra a medição K
+k1 = pl.read_csv(PK / 'k1_pares.csv', infer_schema_length=0)
+k7 = pl.read_csv(PK / 'k7_opcao_b_por_data.csv', infer_schema_length=0)
+key = ['company_id', 'consolidated', 'account_code', 'doc_1T', 'doc_2T']
+pr = first.select(pl.col('company_id'), pl.col('consolidated').cast(pl.String).str.to_lowercase(), 'account_code', pl.col('document_key').alias('doc_1T'),
+                  pl.col('documento_seguinte').alias('doc_2T'), 'caso', 'desde', 'estado', 'desempates', 'implicado', 'primeiro', pl.lit(True).alias('no_pr'))
+km = k1.select(key + [pl.col('caso').alias('caso_k')]).join(k7.select(*key, 'veredito', 'veredito_leitura', 'opcao_b_final'), on=key, how='left')
+j = km.join(pr, on=key, how='full', coalesce=True)
+MAP = {'first_quarter_wrong': 'preenche_implicado', 'next_document_wrong': 'mantem_1T', 'inconclusive': 'barrado', 'sem_desempate': 'barrado'}
+j = j.with_columns(pl.col('estado').replace_strict(MAP, default=None).alias('estado_pr_como_k'))
+k2p = pl.read_csv(K2 / 'k2_1_pares_pr_x_k.csv', infer_schema_length=0).select(*key, pl.col('estado').alias('estado_k2'))
+j = j.join(k2p, on=key, how='left')
+j = j.with_columns(pl.when(pl.col('no_pr').is_null()).then(pl.lit('so_na_medicao_k')).when(pl.col('caso_k').is_null()).then(pl.lit('so_no_pr'))
+                   .when(pl.col('caso_k') != pl.col('caso')).then(pl.lit('caso_diferente'))
+                   .when(pl.col('estado_pr_como_k') == pl.col('opcao_b_final')).then(pl.lit('igual')).otherwise(pl.lit('estado_diferente')).alias('comparacao'),
+                   pl.when(pl.col('estado_k2').is_null()).then(pl.lit('par_novo')).when(pl.col('estado_k2') != pl.col('estado')).then(pl.lit('estado_mudou'))
+                   .otherwise(pl.lit('igual')).alias('contra_k2'))
+j.drop('desempates').sort(key).write_csv(PC / 'k3_1_pares_pr_x_k.csv')
+res['comparacao_com_k'] = dict(j['comparacao'].value_counts().sort('comparacao').iter_rows())
+res['opcao_b_k'] = dict(k7['opcao_b_final'].value_counts().sort('opcao_b_final').iter_rows())
+res['estado_pr_como_k'] = dict(j.filter(pl.col('no_pr').is_not_null())['estado_pr_como_k'].value_counts().sort('estado_pr_como_k').iter_rows())
+res['divergencias_com_k'] = j.filter(pl.col('comparacao') != 'igual').select(key + ['caso_k', 'caso', 'veredito', 'veredito_leitura', 'opcao_b_final', 'estado', 'desempates']).to_dicts()
+res['contra_k2'] = dict(j['contra_k2'].value_counts().sort('contra_k2').iter_rows())
+res['estado_mudou_desde_k2'] = j.filter(pl.col('contra_k2') == 'estado_mudou').select(key + ['estado_k2', 'estado', 'desempates']).to_dicts()
+res['pares_novos_por_companhia'] = dict(j.filter(pl.col('contra_k2') == 'par_novo').group_by('company_id').len().sort('company_id').iter_rows())
+res['pares_novos_por_estado'] = dict(j.filter(pl.col('contra_k2') == 'par_novo').group_by('estado').len().sort('estado').iter_rows())
+for c in ('BR_CVM_004820', 'BR_CVM_025704'):
+    res[f'caso_{c}'] = j.filter(pl.col('company_id') == c).select(key + ['caso', 'desde', 'estado', 'estado_k2', 'opcao_b_final', 'desempates']).to_dicts()
+
+# --- (3) a seção antiga (PR 20) contra a K2 / I3
+old = pl.read_csv(K2 / 'acumulados_contraditados.csv', infer_schema_length=0)
+new = pl.read_csv(OUT / 'acumulados_contraditados.csv', infer_schema_length=0)
+k = ['canonical_id']
+cmp = ['document_key', 'company_id', 'account_code', 'end_date', 'acumulado', 'esperado', 'caso', 'desempates', 'mesmo_acumulado', 'mesmo_isolado']
+jj = old.select(k + cmp).join(new.select(k + cmp), on=k, how='full', coalesce=True, suffix='_k3')
+jj = jj.with_columns(pl.when(pl.col('document_key').is_null()).then(pl.lit('nova')).when(pl.col('document_key_k3').is_null()).then(pl.lit('saiu'))
+                     .when(pl.all_horizontal([pl.col(c).eq_missing(pl.col(c + '_k3')) for c in cmp])).then(pl.lit('igual'))
+                     .otherwise(pl.lit('mudou')).alias('comparacao'))
+jj.sort('comparacao', 'document_key', 'document_key_k3').write_csv(PC / 'k3_3_acumulados_k2_x_k3.csv')
+res['secao_antiga'] = {'k2': old.height, 'k3': new.height, 'comparacao': dict(jj['comparacao'].value_counts().sort('comparacao').iter_rows()),
+                       'diferentes': jj.filter(pl.col('comparacao') != 'igual').to_dicts(),
+                       'chaves_guard_iguais_k2': sorted(gk2['contradicted']) == sorted(g1['contradicted']),
+                       'guard_entries_iguais_k2': gk2['contradicted'] == g1['contradicted']}
+res['pico_mb'] = getattr(psutil.Process().memory_info(), 'peak_wset', 0) // 2**20
+res['segundos'] = round(time.perf_counter() - t0, 1)
+(PC / 'k3_1_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps({k: v for k, v in res.items() if k not in ('divergencias_com_k',)}, ensure_ascii=False, indent=1, default=str)[:12000])
+print('DIVERGENCIAS', json.dumps(res['divergencias_com_k'], ensure_ascii=False, default=str)[:6000])
