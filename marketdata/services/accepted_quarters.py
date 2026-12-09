@@ -22,6 +22,7 @@ BASIS_HARD_STATUSES = {'conflicting_overlapping_periods', 'incompatible_dimensio
 PRESENTATION_BREAK = 'accepted_quarters_presentation_break'
 BREAK_ROUTE = 'accumulated_route_across_presentation_break'
 _BREAKS = {}
+_REREAD_CHECKED = {}
 # a quarter read from a document that a later version superseded on or before the cell's cutoff (marketdata/live/superseded.py, 09/12/2026):
 # a hard blocker, also in the complete mode. The known number at the cutoff is the later version's, which this sum does not have.
 SUPERSEDED = 'accepted_quarter_document_superseded_before_final_cutoff'
@@ -167,10 +168,13 @@ def validate_accepted_settings(settings):
                        or any(not isinstance(k, str) or not isinstance(v, str) or len(v) != 10 for k, v in superseded['superseded'].items())):
         raise ValueError('superseded_version_guard requires superseded (document key to the filing date of the version that supersedes it)')
     reread = (superseded or {}).get('reread_in_force')
-    if reread is not None and (not isinstance(reread, dict) or any(not isinstance(reread.get(k), t) for k, t in (('versions', dict), ('rows', dict), ('undated', list)))
+    if reread is not None and _REREAD_CHECKED.get(id(reread)) is not reread and (not isinstance(reread, dict) or any(not isinstance(reread.get(k), t) for k, t in (('versions', dict), ('rows', dict), ('undated', list)))
                                or any(not isinstance(e, dict) or e.get('document_key') not in reread['versions']
                                       or len(e.get('later') or []) != len(reread['versions'][e['document_key']]) for e in reread['rows'].values())):
         raise ValueError('superseded_version_guard reread_in_force requires versions, rows (one later entry per version of the document) and undated')
+    if reread is not None:
+        _REREAD_CHECKED.clear()  # checked once per list, not on every observation (7,290 rows in the conference of 09/12/2026)
+        _REREAD_CHECKED[id(reread)] = reread
     guard = settings.get('dfc_method_guard')
     if guard and (not isinstance(guard.get('exclude'), list) or not isinstance(guard.get('origin_methods'), dict)
                   or set(guard['origin_methods'].values()) - {'DFC_MI', 'DFC_MD'}):

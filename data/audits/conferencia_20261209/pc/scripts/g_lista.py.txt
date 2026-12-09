@@ -1,0 +1,77 @@
+"""Parte G1: PR 20 (claude/acumulado-contraditado-20261209, fe286fa5). Roda marketdata.live.accumulated da branch com as entradas da rodada4
+(as mesmas da parte A: current_candidate_accounts_v17 e documents_v16, como no update.py da branch).
+
+ACHADO: o data/live/acumulado_contraditado.json NÃO está no commit da branch (data/ é ignorado pelo git; faltou git add -f), então
+settings() devolve None e a trava fica desligada. Aqui as constantes são as que o teste da branch exige do arquivo
+(tests/test_live_accumulated.py: statements ['DRE'], factor 1000, mirror_tolerance 0.05, floor 1.000.000) e factor_tolerance 0.05 (o RULE do teste).
+Rodar com cwd no worktree da branch (C:/motor_execucoes/conf_g_pr20). Só leitura."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import accumulated as acc, curation
+
+BASE = Path('C:/motor_execucoes/conferencia_20261209')
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = BASE / 'saida/parte_g'; OUT.mkdir(parents=True, exist_ok=True)
+arquivo = acc.settings(Path('.'))
+RULE = acc.validate({'version': 'acumulado_contraditado_20261209_reconstruido', 'decisao': 'constantes do teste da branch (arquivo ausente do commit)',
+                     'statements': ['DRE'], 'mirror_tolerance': 0.05, 'factor': 1000, 'factor_tolerance': 0.05, 'floor': 1_000_000.0})
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key'])
+accounts = pl.read_parquet(INS / 'current_candidate_accounts_v17.parquet', columns=curation.ACCOUNT_COLUMNS + ['canonical_id'])
+found = acc.contradicted(accounts, docs, RULE)
+del accounts
+g = acc.guard(found, RULE)
+(OUT / 'guard_acumulado.json').write_text(json.dumps(g, sort_keys=True), encoding='utf8')
+found = found.join(docs.select('document_key', pl.col('reference_date').cast(pl.String).str.slice(0, 10).alias('reference_date'), 'filing_version'),
+                   on='document_key', how='left')
+found.write_csv(OUT / 'g1_lista_contraditados.csv')
+res = {'arquivo_da_regra_na_branch': arquivo, 'regra_usada': RULE, 'guard_version': g['version'], 'guard_bytes_json': len(json.dumps(g).encode()),
+       'linhas': found.height, 'documentos': found['document_key'].n_unique(), 'companhias': found['company_id'].n_unique(),
+       'por_caso': dict(found.group_by('caso').len().sort('caso').iter_rows()),
+       'por_conta': dict(found.group_by('account_code').len().sort('len', descending=True).iter_rows()),
+       'por_caso_e_conta': {f'{c}|{a}': n for c, a, n in found.group_by('caso', 'account_code').len().sort('len', descending=True).iter_rows()},
+       'por_versao': dict(found.group_by('filing_version').len().sort('filing_version').iter_rows()),
+       'por_escopo': dict(found.group_by('consolidated').len().iter_rows())}
+
+# comparação com a parte B: os casos graves (fator 1.000 e sinal trocado) entre as linhas sem zero, refeitos pela função case() do PR
+B = pl.read_csv(BASE / 'saida/parte_b/itr_incoerentes_todos.csv', infer_schema_length=0).with_columns(
+    [pl.col(c).cast(pl.Float64) for c in ('acumulado', 'isolado', 'acumulado_anterior')])
+B = B.filter((pl.col('acumulado') != 0) & (pl.col('isolado') != 0) & (pl.col('acumulado_anterior') != 0))
+rows = []
+for r in B.iter_rows(named=True):
+    c = acc.case(r['acumulado'], r['acumulado_anterior'] + r['isolado'], RULE)
+    if c is None:
+        continue
+    cid = 'BR_CVM_%06d' % int(r['CD_CVM'])
+    cons = r['escopo'] == 'con'
+    m = found.filter((pl.col('company_id') == cid) & (pl.col('reference_date') == r['DT_REFER'][:10]) & (pl.col('consolidated') == cons)
+                     & (pl.col('account_code') == r['CD_CONTA']) & (pl.col('start_date') == r['DT_INI_EXERC'][:10]))
+    rows.append({'CD_CVM': r['CD_CVM'], 'DT_REFER': r['DT_REFER'], 'escopo': r['escopo'], 'CD_CONTA': r['CD_CONTA'], 'versao_B': r['versao'],
+                 'versao_anterior_B': r['versao_anterior'], 'acumulado': r['acumulado'], 'isolado': r['isolado'], 'acumulado_anterior': r['acumulado_anterior'],
+                 'caso_B': c, 'na_lista_do_PR': m.height > 0, 'versoes_na_lista': ';'.join(str(v) for v in m['filing_version'].to_list()),
+                 'caso_PR': ';'.join(m['caso'].to_list())})
+BB = pl.DataFrame(rows, infer_schema_length=None)
+BB.write_csv(OUT / 'g1_parte_b_graves.csv')
+res['parte_b_graves'] = {'linhas': BB.height, 'documentos': BB.select('CD_CVM', 'DT_REFER', 'escopo').unique().height, 'entram': int(BB['na_lista_do_PR'].sum())}
+# por que não entram: refaz o caso com as linhas da tabela de contas
+diag = []
+if BB.height:
+    need = BB.filter(~pl.col('na_lista_do_PR'))
+    if need.height:
+        cids = ['BR_CVM_%06d' % int(x) for x in need['CD_CVM'].to_list()]
+        a = (pl.scan_parquet(INS / 'current_candidate_accounts_v17.parquet').filter(pl.col('company_id').is_in(cids) & (pl.col('statement_type') == 'DRE'))
+             .select('company_id', 'document_key', 'document_type', 'reference_date', 'consolidated', 'account_code', 'exercise_order', 'start_date', 'end_date',
+                     'analytic_value', 'quality_status').collect()
+             .with_columns(pl.col('reference_date').cast(pl.String).str.slice(0, 10), pl.col('start_date').cast(pl.String).str.slice(0, 10), pl.col('end_date').cast(pl.String).str.slice(0, 10)))
+        for r in need.iter_rows(named=True):
+            cid = 'BR_CVM_%06d' % int(r['CD_CVM'])
+            sub = a.filter((pl.col('company_id') == cid) & (pl.col('account_code') == r['CD_CONTA']) & (pl.col('consolidated') == (r['escopo'] == 'con'))
+                           & (pl.col('document_type') == 'ITR') & (pl.col('exercise_order') == 'ÚLTIMO')
+                           & pl.col('end_date').is_in([r['DT_REFER'][:10], (pl.Series([r['DT_REFER'][:10]]).str.to_date().dt.offset_by('-3mo').dt.month_end().cast(pl.String))[0]]))
+            diag.append({'CD_CVM': r['CD_CVM'], 'DT_REFER': r['DT_REFER'], 'escopo': r['escopo'], 'CD_CONTA': r['CD_CONTA'],
+                         'linhas_na_tabela': sub.sort('end_date', 'document_key', 'start_date').select('document_key', 'start_date', 'end_date', 'analytic_value', 'quality_status').to_dicts()})
+res['parte_b_graves_que_nao_entram_linhas_da_tabela'] = diag
+(OUT / 'resumo_g1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:9000])
+print(BB)

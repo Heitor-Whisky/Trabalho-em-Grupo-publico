@@ -450,8 +450,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
 
     superseded_rule = superseded.settings(run.root)
     reread = bool(superseded_rule and superseded_rule.get("reread_in_force"))  # the rows of each version, by canonical_id
-    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"),
-                               columns=curation.ACCOUNT_COLUMNS + (["canonical_id", "account_name"] if reread else []))
+    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
                                 + (["document_key", "filing_date"] if superseded_rule is not None else []))
     found = breaks.presentation_breaks(accounts, documents)
@@ -459,9 +458,17 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     superseded_guard = None
     if superseded_rule is not None:
         # the documents of the point-in-time list, with every version: the same guard for both views (the restated one reads the last version)
-        replaced = superseded.superseded(documents, accounts, superseded_rule)
+        flows = accounts
+        if reread:
+            # every account table the engine reads, in both views: a row that only one of them has must be seen (conference of 09/12/2026)
+            tables = [source(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet") for suffix in VARIANTS.values() for stage in STAGES]
+            missing = [str(t) for t in tables if not t.exists()]
+            if missing:
+                raise ValueError(f"versão substituída com releitura: faltam tabelas de contas da rodada: {missing}")
+            flows = superseded.flow_rows(tables, documents, superseded_rule)
+        replaced = superseded.superseded(documents, flows, superseded_rule)
         replaced.write_csv(inputs / "versoes_substituidas.csv")
-        in_force = superseded.in_force(documents, accounts, replaced, superseded_rule) if reread else None
+        in_force = superseded.in_force(documents, flows, replaced, superseded_rule) if reread else None
         superseded_guard = superseded.guard(replaced, superseded_rule, in_force)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
     exceptions = breaks.overrides(run.root)

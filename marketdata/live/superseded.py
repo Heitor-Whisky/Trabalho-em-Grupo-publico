@@ -50,6 +50,22 @@ def settings(root) -> Optional[dict]:
     return validate(json.loads(path.read_text("utf8"))) if path.exists() else None
 
 
+def flow_rows(tables: list, documents: pl.DataFrame, rule: dict) -> pl.DataFrame:
+    """The rows of the compared statements of every document that has another version, from every account table the engine reads (``tables``:
+    parquet paths), one per canonical_id. A document can have rows in one table that another does not have (the income of the owners, 3.11.01, is
+    only in the basic one: conference of 09/12/2026), so a list built from one table misses changes and reads a changed row as unchanged."""
+    docs = documents.select("document_key", *SAME).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).unique("document_key")
+    several = docs.join(docs.group_by(SAME).len().filter(pl.col("len") > 1), on=SAME)["document_key"].to_list()
+    columns = ["canonical_id", "document_key", "statement_type", "consolidated", "account_code", "account_name", "start_date", "end_date", "exercise_order",
+               "equity_column", "quality_status", "analytic_value"]
+    frames = [pl.scan_parquet(t).filter(pl.col("document_key").is_in(several) & pl.col("statement_type").is_in(rule["statements"])).select(columns).collect()
+              for t in tables]
+    rows = pl.concat(frames, how="vertical_relaxed") if frames else pl.DataFrame(schema=columns)
+    if rows.unique(["canonical_id", "analytic_value", "quality_status"]).height != rows["canonical_id"].n_unique():
+        raise ValueError("versão substituída: canonical_id com valores diferentes entre as tabelas de contas")
+    return rows.unique("canonical_id", keep="first", maintain_order=True).sort("document_key", "canonical_id")
+
+
 def _signatures(accounts: pl.DataFrame, statements: list) -> dict:
     """document_key -> sha256 of the current-exercise rows of the compared statements (scope, account, window and value)."""
     rows = (accounts.filter(pl.col("statement_type").is_in(statements) & (pl.col("exercise_order") == "ÚLTIMO"))

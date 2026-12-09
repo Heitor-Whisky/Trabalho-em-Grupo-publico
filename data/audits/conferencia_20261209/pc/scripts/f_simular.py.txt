@@ -1,0 +1,86 @@
+"""Parte F5: PR 21. Simula accept_key da branch em três células, com a entrada exata do passo de reintegração da rodada4
+(pit/regeneracao/integration_partitions/<companhia>.parquet, a mesma de configs/reintegrar_pit.json) e o contrato
+insumos/dependency_contract_reintegracao_v17.json, montando group e part como marketdata/services/analytical_contract._contract_parts da branch.
+  1. controle: contrato da rodada4 sem a trava -> o candidato tem de reproduzir o da trilha reintegrada (valor e decisão);
+  2. contrato + superseded_version_guard do PR (guard da F1, com reread_in_force) -> decisão e marcas;
+  3. contrato + guard sem reread_in_force (o comportamento do master: barrada).
+Só leitura. Rodar com cwd no worktree da branch (C:/motor_execucoes/conf_f_pr21)."""
+import copy, hashlib, json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.services import analytical_contract as ac
+from marketdata.services.accepted_quarters import accept_key, validate_accepted_settings
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f')
+CONTRACT = json.loads((R4 / 'insumos/dependency_contract_reintegracao_v17.json').read_text('utf8'))
+G = json.loads((OUT / 'guard.json').read_text('utf8'))
+CELLS = [('BR_CVM_014346', '2024-09-30', 'ebit_ttm'), ('BR_CVM_002453', '2017-03-31', 'round7__ebit_ttm'),
+         ('BR_CVM_004030', '2017-03-31', 'net_income_owners_ttm')]
+TRAIL = {k: json.loads(c) for k, c in pl.read_parquet('C:/motor_execucoes/conferencia_20261209/saida/parte_d/celulas_731.parquet', columns=['k', 'calculation_json']).iter_rows()}
+
+
+def build(company, contract):
+    frame = pl.read_parquet(R4 / f'pit/regeneracao/integration_partitions/{company}.parquet')
+    flows = validate_accepted_settings(contract.get('accepted_quarters'))
+    series_settings, complete_series, digest = ac._series_settings(contract)
+    quarterly = frame.filter(pl.col('variable').is_in(sorted({f['quarter'] for f in flows})))
+    listed = set(((contract['accepted_quarters'].get('superseded_version_guard') or {}).get('reread_in_force') or {}).get('versions') or ())
+    parts = {}
+    for r in quarterly.to_dicts():
+        text = r.pop('calculation_json', None)
+        if complete_series:
+            ac._complete_series_row(r, series_settings, digest)
+        r['__lineage_sha256'] = hashlib.sha256((text or '{}').encode()).hexdigest()
+        if listed and not listed.isdisjoint(r.get('component_documents') or ()):
+            r['__calculation_json'] = text
+        parts.setdefault((r['company_id'], r['reference_date']), {})[r['variable']] = r
+    return frame, parts, series_settings, complete_series, digest
+
+
+def run(company, end, contract):
+    frame, parts, series_settings, complete_series, digest = build(company, contract)
+    rows = frame.filter(pl.col('reference_date') == end).to_dicts()
+    group = {}
+    for r in rows:
+        if complete_series:
+            ac._complete_series_row(r, series_settings, digest)
+        group[r['variable']] = r
+    accept_key(company, end, group, lambda d, v: parts.get((company, d), {}).get(v), contract['accepted_quarters'])
+    return group
+
+
+def find(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('accepted_quarters_candidate'), dict):
+            return o['accepted_quarters_candidate']
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            f = find(v)
+            if f is not None:
+                return f
+    return None
+
+
+variants = {'controle_sem_trava': CONTRACT}
+c2 = copy.deepcopy(CONTRACT); c2['accepted_quarters']['superseded_version_guard'] = G; variants['pr21_com_releitura'] = c2
+g0 = {k: v for k, v in G.items() if k != 'reread_in_force'}
+c3 = copy.deepcopy(CONTRACT); c3['accepted_quarters']['superseded_version_guard'] = g0; variants['trava_sem_releitura'] = c3
+out = []
+for company, end, var in CELLS:
+    k = f'{company}|{end}|{var}|true'
+    trail = TRAIL[k]['accepted_quarters_candidate']
+    for name, contract in variants.items():
+        group = run(company, end, contract)
+        t = group[var]
+        cand = find(json.loads(t.get('calculation_json') or '{}'))
+        out.append({'celula': k, 'variante': name, 'valor_celula': t.get('value_decimal') or t.get('value'), 'formula': t.get('formula'),
+                    'warnings': [w for w in (t.get('calculation_warnings') or []) if 'reread' in w or 'superseded' in w],
+                    'reasons': t.get('reasons'),
+                    'candidato': None if cand is None else {x: cand.get(x) for x in ('decision', 'value_decimal', 'blockers', 'superseded_documents',
+                                                                                     'reread_in_version_in_force', 'not_reread_in_version_in_force')},
+                    'trilha_rodada4': {'decision': trail.get('decision'), 'value_decimal': trail.get('value_decimal'), 'blockers': trail.get('blockers')}})
+        print(json.dumps(out[-1], ensure_ascii=False, default=str)[:1500], flush=True)
+(OUT / 'f5_simulacao.json').write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding='utf8')

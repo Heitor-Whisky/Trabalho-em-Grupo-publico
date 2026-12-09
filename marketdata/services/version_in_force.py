@@ -7,14 +7,19 @@ quarter is computed again by the same calculation, from the same rows, each row 
 the cell's cutoff. A fourth quarter is the annual statement minus the nine months of the third-quarter ITR of the same year, both in the
 version in force (014346, 2024-09: 1,076,689 - 742,276 = 334,413 thousand, where the first version of the annual gave 1,411,102 thousand).
 
-``reread`` walks the quarter's own calculation (the engine's lineage) and never guesses a weight or a sign:
-- a ``reported`` leaf is the value of its rows; each row is replaced by its row in the version in force (``rows`` of the guard; a row that is
-  not listed has the same value in every later version);
-- a weighted combination is the sum of its operands by its recorded weights, and must reproduce the recorded value with the original rows;
+``reread`` walks the quarter's own calculation (the engine's lineage) and never guesses a weight or a sign. It adds to the accepted value the
+change of each row, by the weights the calculation records:
+- a ``reported`` leaf is the value of its rows; the change of a row is its value in the version in force minus its value in the accepted
+  version (``rows`` of the guard; a row that is not listed has the same value in every later version of its document, because the
+  preparation lists every row of every account table the engine reads that changes or goes missing);
+- a weighted node (``weights`` and ``inputs``: the engine's ``combine`` and the indicators' ``arithmetic``, such as ``mapped:ebit``) changes by
+  the sum of its operands' changes times their weights; where it records its operands' values (``operand_status``) they must reproduce the
+  recorded value;
 - a selection between a reported quarter and its difference keeps the route the engine selected.
-Anything else (a node this module does not know, a row that the version in force does not have, rows of one leaf that stop agreeing, a
-recorded value that the original rows do not reproduce, a document with an undated later version) raises ``NotReread`` with its cause, and
-the quarter stays blocked: "valor sem documento não entra".
+A row that changes must have its accepted value recorded in the calculation and equal to the accounts table's, so a value the controls
+rewrote is never mixed with a raw one. Anything else (a node this module does not know, a row that the version in force does not have, rows
+of one leaf that stop agreeing, a recorded value the operands do not reproduce, a document with an undated later version) raises
+``NotReread`` with its cause, and the quarter stays blocked: "valor sem documento não entra".
 """
 from decimal import Decimal
 import json
@@ -31,49 +36,57 @@ def _number(text):
 
 
 def _row(origin, known, guard, cutoff, used):
-    """The value of one row in the version in force at ``cutoff`` and the canonical_id it is read from."""
+    """The change of one row from its accepted version to the version in force at ``cutoff``, and the canonical_id it is then read from."""
     entry = guard['rows'].get(origin)
     if entry is None:
-        return known, origin  # same value in every later version, or a document that was not superseded
-    if _number(entry['value']) != known:
-        raise NotReread('row_value_differs_from_the_accounts_table')
-    versions = guard['versions'][entry['document_key']]
+        return Decimal(0), origin  # same value in every later version, or a document that was not superseded
     current = None
-    for (filed, _), later in zip(versions, entry['later']):
+    for (filed, _), later in zip(guard['versions'][entry['document_key']], entry['later']):
         if filed <= cutoff:
             current = later
     if current is None:
-        return known, origin  # no later version by the cutoff: the row's own version is in force
+        return Decimal(0), origin  # no later version by the cutoff: the row's own version is in force
     if current[0] is None:
         raise NotReread('row_absent_or_unavailable_in_version_in_force')
+    if known is None:
+        raise NotReread('accepted_value_of_changed_row_not_recorded')
+    if _number(entry['value']) != known:
+        raise NotReread('row_value_differs_from_the_accounts_table')
     used.add(origin)
-    return _number(current[0]), current[1]
+    return _number(current[0]) - known, current[1]
 
 
 def _walk(node, known, guard, cutoff, used, origins):
+    """The change of the value of ``node``; ``known`` is its accepted value where the calculation records it."""
     if not isinstance(node, dict):
         raise NotReread('calculation_node_unknown')
     if node.get('method') == 'reported' and isinstance(node.get('equivalent_candidates'), list):
-        if known is None or not node['equivalent_candidates']:
-            raise NotReread('reported_value_not_recorded')
-        values = set()
-        for origin in node['equivalent_candidates']:
-            value, new = _row(origin, known, guard, cutoff, used)
-            values.add(value)
-            origins.add(new)
-        if len(values) != 1:
-            raise NotReread('rows_of_one_window_disagree_in_version_in_force')
-        return values.pop()
-    if isinstance(node.get('weights'), list) and isinstance(node.get('inputs'), list) and isinstance(node.get('operand_status'), list):
-        weights, inputs, status = node['weights'], node['inputs'], node['operand_status']
-        if not len(weights) == len(inputs) == len(status):
+        if not node['equivalent_candidates']:
             raise NotReread('calculation_node_unknown')
-        active = [(Decimal(str(w)), i, s) for w, i, s in zip(weights, inputs, status) if w != 0]
-        if any(s.get('value') is None for _, _, s in active):
-            raise NotReread('operand_value_not_recorded')
-        if known is not None and sum((w * _number(s['value']) for w, _, s in active), Decimal(0)) != known:
-            raise NotReread('recorded_value_not_reproduced_by_its_operands')
-        return sum((w * _walk(i, _number(s['value']), guard, cutoff, used, origins) for w, i, s in active), Decimal(0))
+        changes = set()
+        for origin in node['equivalent_candidates']:
+            change, new = _row(origin, known, guard, cutoff, used)
+            changes.add(change)
+            origins.add(new)
+        if len(changes) != 1:
+            raise NotReread('rows_of_one_window_disagree_in_version_in_force')
+        return changes.pop()
+    if isinstance(node.get('weights'), list) and isinstance(node.get('inputs'), list):
+        weights, inputs, status = node['weights'], node['inputs'], node.get('operand_status')
+        if len(weights) != len(inputs) or (status is not None and (not isinstance(status, list) or len(status) != len(inputs))):
+            raise NotReread('calculation_node_unknown')
+        active = [(Decimal(str(w)), inputs[i], status[i] if status is not None else None) for i, w in enumerate(weights) if w != 0]
+        if status is not None:
+            if any(s.get('value') is None for _, _, s in active):
+                raise NotReread('operand_value_not_recorded')
+            values = [_number(s['value']) for _, _, s in active]
+            if known is not None and sum((w * v for (w, _, _), v in zip(active, values)), Decimal(0)) != known:
+                raise NotReread('recorded_value_not_reproduced_by_its_operands')
+        elif len(active) == 1 and known is not None and abs(active[0][0]) == 1:
+            values = [known * active[0][0]]  # one operand with weight 1 or -1: its value is the node's
+        else:
+            values = [None] * len(active)
+        return sum((w * _walk(i, v, guard, cutoff, used, origins) for (w, i, _), v in zip(active, values)), Decimal(0))
     for selected in ('reported', 'selected'):  # resolve_quarter: the reported quarter kept, the other route rejected
         if isinstance(node.get(selected), dict) and 'method' not in node and 'inputs' not in node:
             return _walk(node[selected], known, guard, cutoff, used, origins)
@@ -92,7 +105,9 @@ def reread(part, calculation_text, guard, cutoff):
         raise NotReread('calculation_not_available')
     known = _number(part.get('value_decimal') if part.get('value_decimal') is not None else part.get('value'))
     used, origins = set(), set()
-    value = _walk(json.loads(calculation_text), known, guard, cutoff, used, origins)
+    if known is None:
+        raise NotReread('accepted_value_not_recorded')
+    value = known + _walk(json.loads(calculation_text), known, guard, cutoff, used, origins)
     if not value.is_finite():
         raise NotReread('value_not_finite')
     in_force = []

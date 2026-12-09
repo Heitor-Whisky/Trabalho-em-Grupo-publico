@@ -277,3 +277,177 @@ Contra a parte D:
    −135.000, lido no comparativo do ITR 2T17. A soma E dá −9.759.000, igual à barrada; a soma D dá −9.894.000.
 5. **008427, 2022-09, `net_income_owners_ttm`** (sem fonte). O 4T21 aceito (−17.223.000) não sai das linhas de origem: a conta 3.11.01 dá
    0 na DFP v1 e −11.226.000 nos nove meses.
+
+## Parte F: releitura na versão vigente (PR 21, `claude/versao-vigente-20261209`, 22a3bc18)
+
+Código da branch num worktree separado (`C:/motor_execucoes/conf_f_pr21`). Entradas da rodada4, as mesmas da parte A. Scripts em
+`scripts/f_*.py.txt`, saída em `parte_f/`.
+
+**F1: guard** (`f_guard`, `resumo_f1.json`).
+- `superseded()`: 1.079 documentos com versão posterior e 401 na trava, igual à parte A.
+- `in_force()`:
+  - 401 documentos em `versions` (348 com uma versão posterior, 49 com duas e 4 com três).
+  - 7.290 linhas em `rows`, de 367 documentos. Os outros 34 têm, todos, linhas novas na versão posterior (conferido linha a linha), e a
+    releitura não usa linha nova.
+  - 418 linhas somem ou ficam indisponíveis em alguma versão posterior.
+  - `undated` = 0.
+- Tamanho do guard em JSON: 1.894.621 bytes, contra 21.900 sem a releitura (86 vezes mais).
+  - Ele vai inteiro em cada contrato, nas duas vistas. Cada contrato da rodada4 tem cerca de 353 KB, então o guard multiplica o contrato
+    por cerca de 6.
+  - A nova validação percorre as 7.290 linhas a cada chamada de `accept_key`, sem memória: 1,8 ms por chamada. Com as 19.537 chaves da
+    trilha PIT, são cerca de 35 s por passada e por vista.
+  - Não pesa na memória, mas pesa no tamanho do contrato.
+
+**F2: releitura dos 1.169 trimestres** (`f_extrair`, `f_reler`, `f2_trimestres.csv`).
+- Os 1.169 trimestres são 763 linhas distintas da trilha. Todas foram achadas pela chave e conferidas pelo `lineage_sha256`.
+- Todos os 1.169 têm documento na trava até o corte.
+- Formas da raiz do `calculation_json` (contagem completa em `resumo_f2_f3.json`):
+  - 258 `annual_minus_nine_months`.
+  - 594 `mapped:*`, com chaves `codes, inputs, mapping_source, method, weights`, **sem `operand_status`**.
+  - 59 `reported_checked_against_difference`, 78 `reported` e 25 seleções (`reported` com `rejected_derivation`).
+  - 50 `DVA_result_DDA_primary_*`, 37 `estimated_*`, 15 `cash_ppe_plus_intangibles`, 13 `semantic:*`, 30 `compatible_*` e 10
+    `reported_accepted_research_allowance`.
+- **Como está no PR:**
+  - 460 trimestres relidos com valor.
+  - 709 com `NotReread`, todos por `calculation_node_unknown`. O nó que falha é sempre a própria raiz: um nó com `weights` e `inputs` e
+    sem `operand_status`.
+    - 594 `mapped:*`: 127 ebit, 120 LAIR, 95 IR, 90 cfo, 48 receita, 45 `dda_dva`, 37 operação descontinuada, 22 `dda_dfc` e 10 capex.
+    - 50 `DVA_result_DDA_primary_*`, 31 `estimated_variant`, 15 `cash_ppe_plus_intangibles`, 13 `semantic:capex_*` e 6 `estimated_DDA`.
+    - A contagem por nó está em `f2_trimestres.csv`, coluna `como_esta_no_que_falhou`, e os exemplos em `resumo_f2_f3.json`, em
+      `NotReread_detalhe`.
+  - Os testes do PR montam a raiz `annual_minus_nine_months` direto, nunca o invólucro `mapped:*` que o motor grava.
+- **Variante desta conferência, que não está no PR** (`desembrulha`): um nó de um só operando, com `weights`, sem `operand_status`, é
+  lido como peso × filho.
+  - 1.073 relidos e 96 continuam falhando, todos sem `operand_status`:
+    - 81 `DVA_result_DDA_primary_*`, com 4 a 6 operandos e pesos `[1, 0, …]`: na prática um só operando ativo;
+    - 15 `cash_ppe_plus_intangibles`, com 2 operandos e pesos `[1, 1]`.
+- **Folha fora da tabela do guard.**
+  - O guard é montado só com `current_candidate_accounts_v17`, como no `update.py` da branch.
+  - Os 84 trimestres de `net_income_owners_quarter` têm folha de documento da trava em `basic_candidate_accounts_v17`.
+  - O `reread` trata essas folhas como "mesmo valor em todas as versões": devolve o valor antigo (84 de 84) e troca
+    `component_documents` para a versão nova. É releitura falsa.
+  - Prova (`f_tabelas`, `resumo_f2_guard_ampliado.json`): com `in_force()` rodado também nas tabelas basic e legacy e os `rows` unidos,
+    66 desses 84 passam a dar o valor da E, 14 já davam (a linha não mudou) e 4 não têm E.
+  - Os `canonical_id` são únicos dentro de cada tabela, mas se repetem entre elas: 537.093 entre current e basic, 1.612.904 entre
+    current e legacy (a legacy inteira) e 421.658 entre basic e legacy. A basic tem 132 mil ids que não estão na current. Por isso os
+    `rows` de cada tabela foram unidos pelo `canonical_id`, sem conflito.
+
+**F3: contagens.**
+
+| | como está | desembrulha | desembrulha + 3 tabelas |
+|---|---|---|---|
+| trimestres relidos com valor | 460 (84 falsos) | 1.073 (84 falsos) | 1.073 |
+| relido = E | 390 | 1.000 | **1.066 (todos os que têm E)** |
+| relido ≠ E | 66 (todos falsos) | 66 (todos falsos) | 0 |
+| sem E | 4 | 7 | 7 |
+| células com todos os trimestres relidos | 290 (193 na base) | 673 (446 na base) | 673 |
+| das quais liberadas com valor velho | 45 (31 na base) | 45 (31 na base) | 0 |
+
+- As 44 células cuja soma relida difere da soma E são todas desse grupo de 45. Na 45ª (007811, 2012-06, `net_income_owners_ttm`), as
+  diferenças dos trimestres se anulam e a soma relida é igual à soma E.
+- Soma relida contra a barrada, nas células com tudo relido:
+  - Como está: mediana 3,0%, p90 100%, 122 acima de 5% e 84 iguais.
+  - Desembrulha: mediana 4,6%, p90 116%, 332 acima de 5% e 150 iguais.
+  - Os "iguais" incluem as 45 células da releitura falsa, em que o valor não muda.
+- Os 7 relidos sem E (lista em `f2_trimestres.csv`):
+  - 4 de `net_income_owners` (008427, 016705, 020036 e 022365), com o valor aceito repetido.
+  - 015539 capex intangível 4T18 em três células: relido −2.148.915.000 contra +1.437.825.000 aceito. Muda o sinal e o valor, e a E não
+    tinha fonte (código da conta difere entre DFP e ITR). Precisa ser lido no documento antes de entrar.
+
+**F4: exemplo 014346, 2024-09, `ebit_ttm`.**
+- O 4T23 tem raiz `mapped:ebit`. Como está no PR: `NotReread` (`calculation_node_unknown`), e a célula continua barrada.
+- Desembrulhado: 334.413.000, lido de `DFP 2023 v2 (135467)` e `ITR 3T23 v2 (132797)`. Soma 1.034.388.000, igual à E.
+- Os 66 casos em que o relido difere da E são todos as folhas da tabela basic.
+  - Exemplo: 004030, 2017-03, `net_income_owners_ttm`. Relido = aceito, −12.427.000, com `rows_changed` vazio. A E dá −63.926.000: o 2T16
+    vigente é 30.853.000 contra −57.237.000 aceito.
+
+**F5: simulação de `accept_key`** (`f_simular`, `f5_simulacao.json`).
+- Entrada exata do passo de reintegração: `pit/regeneracao/integration_partitions/<companhia>.parquet` e o contrato
+  `dependency_contract_reintegracao_v17.json`. `group` e `part` foram montados como em `_contract_parts` da branch.
+- Controle sem a trava: reproduz valor e decisão da trilha nas três células.
+- Resultado:
+  - **014346 `ebit_ttm`**: com o PR, `candidate_restricted`, barrada, com `not_reread_in_version_in_force` =
+    `calculation_node_unknown`. A decisão `selected` esperada não acontece.
+  - **002453 2017-03 `round7__ebit_ttm`**: `selected` com a marca `accepted_quarter_reread_in_version_in_force_at_cutoff`. Valor
+    2.257.843.000, igual à E. Sem a releitura fica barrada.
+  - **004030 2017-03 `net_income_owners_ttm`**: `selected` com a marca e o valor velho −12.427.000 (a E dá −63.926.000). É a releitura
+    falsa da tabela basic, que chega à célula.
+
+## Parte G: acumulado do ITR contraditado (PR 20, `claude/acumulado-contraditado-20261209`, fe286fa5)
+
+Código da branch num worktree separado (`C:/motor_execucoes/conf_g_pr20`). Scripts em `scripts/g_*.py.txt`, saída em `parte_g/`.
+
+- **O arquivo da regra não está no commit.** `data/live/acumulado_contraditado.json` não existe na branch: `data/` é ignorado pelo git
+  e faltou `git add -f`.
+  - `settings()` devolve `None` e a trava fica desligada.
+  - Pela leitura do código, `test_the_rule_file_is_registered_and_a_malformed_one_is_refused` falha (`None["statements"]`). Não rodei a
+    suíte.
+  - Aqui usei as constantes que esse teste exige do arquivo (DRE, `factor` 1000, `mirror_tolerance` 0,05, `floor` R$ 1.000.000) e
+    `factor_tolerance` 0,05, que é o valor do `RULE` do teste.
+
+**G1: lista** (`g_lista`, `g1_lista_contraditados.csv`, `resumo_g1.json`).
+- 6 linhas, 4 documentos e 4 companhias, todas consolidadas.
+- Todas de sinal trocado. Nenhuma de outra escala na tabela da rodada4.
+- Por conta: 3.07 (2), 3.08 (2), 3.09 (1) e 3.11 (1). Cinco são da versão 1 e uma da versão 2 (020036).
+- O guard tem 1.065 bytes.
+
+| documento | conta | acumulado | anterior + isolado |
+|---|---|---|---|
+| 004448 ITR 2T25 v1 | 3.07, 3.09, 3.11 | +1.937 mi | −1.969 mi |
+| 008893 ITR 2T23 v1 | 3.08 | −248,6 mi | +241,8 mi |
+| 010472 ITR 2T15 v1 | 3.07 | −11,6 mi | +11,3 mi |
+| 020036 ITR 3T (mar/22) v2 | 3.08 | +126,4 mi | −126,4 mi |
+
+- **Documentos da parte B.** O pedido fala em 6 documentos graves, mas lista 5. A parte B separou 6 linhas (5 de fator 1.000 e 1 de sinal
+  trocado). Refeitas com a função `case()` do PR, ficam 4 linhas (`g1_parte_b_graves.csv`), e só a da 004448 entra.
+  - 004448 2T25 con 3.11: **entra**.
+  - 26590 2T23 ind, 14168 3T15 ind, 21520 3T16 ind e 27006 dez/22 con: **não entram, porque as companhias não estão na tabela de contas
+    da rodada4** (zero linhas). Não é efeito da regra.
+  - Pela regra, a 21520 3.11 também ficaria fora: a razão 0,000933 está a 6,7% de 1/1.000, acima da tolerância de 5%. A 27006 3.05 seria
+    outra escala, com isolado igual a zero.
+- **Casos novos** por a regra valer para todas as contas da DRE e todas as versões: 5 das 6 linhas. São 004448 3.07 e 3.09, 008893 3.08,
+  010472 3.07 e 020036 3.08 v2.
+- **Tabela basic.** O `update.py` do PR passa a `contradicted()` só a tabela current. Rodada sobre `basic_candidate_accounts_v17`, a
+  regra acha mais 5 linhas, todas da conta 3.11.01, que é o lucro dos controladores (`g1_lista_contraditados_basic.csv`):
+  - 004448 2T25, que é a mesma 3.11 da current;
+  - 4 novas: 003077 3T22, 019739 2T24 e 024848 2T23 de sinal trocado, e 025453 2T26 de outra escala.
+  - Essas linhas ficam fora da trava do PR. É o mesmo vão de tabela da parte F.
+- **Sensibilidade.** `factor_tolerance` é a única constante que o teste não fixa. Contagem por tolerância, na current:
+
+| `factor_tolerance` | `mirror_tolerance` | linhas | de outra escala |
+|---|---|---|---|
+| 0,05 | 0,05 | 6 | 0 |
+| 0,20 | 0,05 | 7 | 1 |
+| 0,45 | 0,05 | 8 | 2 |
+| 0,05 | 0,20 | 14 | 0 |
+
+  Na basic, com 0,05 e 0,05, são 5 linhas, uma delas de outra escala.
+
+**G2: efeito na trilha** (`g_efeito`, `g2_celulas.csv`).
+- PIT: das 7.722 células `*_ttm` das 4 companhias, 5 têm `accumulated_route` com origem na lista. Nenhuma tem valor que venha do
+  acumulado: `_contradicted_accumulated` não retiraria nada. Todas têm o candidato da soma aceita sem bloqueio e estão no painel; 2 estão
+  na base (010472 e 020036, sem a coluna).
+- Reapresentado: 0 células.
+- Variante com a lista da current unida à da basic (`g2_celulas_uniao.csv`): 9 células, 4 a mais, todas de `net_income_owners_ttm`.
+  Nenhuma tem valor que venha do acumulado, e a 025453 2026-06 já está vazia.
+- **004448, 2025-06.** O LAIR (−4.328.374.000) e o lucro (−4.327.487.000) **já são a soma** na rodada4. A rota do acumulado daria
+  −422.337.000 e −421.450.000.
+  - Os contratos da rodada4 não tinham `route_conflict_accumulated` nem `dre_single_route`.
+  - Hipótese, não simulada: o efeito do PR apareceria numa rodada com a regra de conflito (`conflito_rotas_20261208`), se ela preferir
+    o acumulado. Aí o PR seguraria os −4,33 bi.
+
+**G3: qual número está errado** (`g_documento`, `g3_documento.json`).
+- Critério, com tolerância de 1%: o acumulado implícito pelo ITR seguinte (acumulado seguinte − isolado seguinte). Sem ele, o comparativo
+  do ITR do ano seguinte.
+- 004448 2T25 (3.07, 3.09, 3.11): **o acumulado está errado.** No ITR 3T25, nove meses menos terceiro trimestre dá −1.952.629.000 para
+  o semestre nas três contas (3.07: −3.070.654.000 + 1.118.025.000; 3.09 e 3.11: −3.070.432.000 + 1.117.803.000). O esperado é
+  −1,969 bi (0,8% de diferença). O comparativo do ITR 2T26 copia o +1.937 mi errado.
+- 020036 mar/22 3.08: **o acumulado está errado.** O comparativo do ITR mar/23 dá −126.403.000.
+- 008893 2T23 3.08: **o isolado está errado, não o acumulado.**
+  - O ITR 3T23 e o comparativo 2T24 confirmam o acumulado de −248.588.000.
+  - O 1T23 (−7.383.000) é o mesmo no comparativo do ITR 1T24.
+  - O isolado de +249.133.000 não fecha: o implícito seria −241.205.000.
+  - A trava tira a rota certa e deixa a soma com o trimestre errado. O `income_tax_ttm` da rodada4 já é a soma (+216 mi), e o acumulado
+    daria −274 mi. Este é o limite que o próprio PR declara.
+- 010472 2T15 3.07: **inconclusivo.** O ITR 3T15 dá −23.138.000 para o semestre, que não é nem o acumulado (−11,6 mi) nem o esperado
+  (+11,3 mi).

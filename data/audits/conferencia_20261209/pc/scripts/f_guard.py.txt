@@ -1,0 +1,46 @@
+"""Parte F1: PR 21 (claude/versao-vigente-20261209, 22a3bc18). Roda marketdata.live.superseded da branch com as entradas da rodada4
+(as mesmas da parte A): settings() do data/live/versao_substituida.json da branch, superseded(), in_force() e guard(). Só leitura.
+Rodar com cwd no worktree da branch (C:/motor_execucoes/conf_f_pr21)."""
+import json, sys, time
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import superseded, curation
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f'); OUT.mkdir(parents=True, exist_ok=True)
+t0 = time.time()
+rule = superseded.settings(Path('.'))
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+accounts = pl.read_parquet(INS / 'current_candidate_accounts_v17.parquet', columns=curation.ACCOUNT_COLUMNS + ['canonical_id', 'account_name'])
+print('contas', accounts.height, 'documentos', docs.height, flush=True)
+rep = superseded.superseded(docs, accounts, rule)
+rep.write_csv(OUT / 'versoes_substituidas.csv')
+inf = superseded.in_force(docs, accounts, rep, rule)
+g = superseded.guard(rep, rule, inf)
+del accounts
+text = json.dumps(g, sort_keys=True)
+(OUT / 'guard.json').write_text(text, encoding='utf8')
+# o guard sem a releitura, para comparar tamanho
+g0 = superseded.guard(rep, dict(rule, reread_in_force=False))
+size0 = len(json.dumps(g0, sort_keys=True).encode())
+rows = inf['rows']
+by_doc = {}
+for cid, e in rows.items():
+    by_doc[e['document_key']] = by_doc.get(e['document_key'], 0) + 1
+n_later = [len(v) for v in inf['versions'].values()]
+absent = sum(1 for e in rows.values() if any(v is None for v, _ in e['later']))
+resumo = {
+    'regra': rule, 'guard_version': g['version'],
+    'documentos_com_versao_posterior': rep.height, 'na_trava': len(g['superseded']),
+    'releitura': {'documentos_em_versions': len(inf['versions']), 'linhas_em_rows': len(rows), 'undated': len(inf['undated']),
+                  'undated_lista': inf['undated'],
+                  'documentos_com_linhas_em_rows': len(by_doc), 'documentos_em_versions_sem_linha_em_rows': len(inf['versions']) - len(by_doc),
+                  'versoes_posteriores_por_documento': dict(sorted(pl.Series(n_later).value_counts().iter_rows())) if n_later else {},
+                  'linhas_com_alguma_versao_sem_a_linha': absent,
+                  'max_linhas_num_documento': max(by_doc.values()) if by_doc else 0},
+    'guard_bytes_json': len(text.encode()), 'guard_bytes_sem_releitura': size0,
+    'tempo_s': round(time.time() - t0, 1),
+}
+print(json.dumps(resumo, ensure_ascii=False, indent=1, default=str))
+(OUT / 'resumo_f1.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1, default=str), encoding='utf8')

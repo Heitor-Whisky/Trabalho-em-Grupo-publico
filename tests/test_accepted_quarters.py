@@ -379,6 +379,10 @@ def test_a_quarter_of_a_superseded_document_is_computed_again_from_the_version_i
     ({'later': (None, None)}, 'row_absent_or_unavailable_in_version_in_force'),
     ({'undated': ('2022-12-31',)}, 'later_version_without_filing_date'),
     ({'calculation': {'method': 'something_else', 'inputs': []}}, 'calculation_node_unknown'),
+    # two operands without their recorded values: the accepted value of the row that changes cannot be checked
+    ({'calculation': {'method': 'cash_ppe_plus_intangibles', 'weights': [1, 1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']},
+                                                                                              {'method': 'reported', 'equivalent_candidates': ['nine']}]}},
+     'accepted_value_of_changed_row_not_recorded'),
     ({'calculation': {'method': 'd', 'weights': [1, -1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']}, {'method': 'reported', 'equivalent_candidates': ['nine']}],
                       'operand_status': [{'value': '26'}, {'value': '35'}]}}, 'recorded_value_not_reproduced_by_its_operands'),
     ({'calculation': {'method': 'd', 'weights': [1, -1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']}, {'method': 'reported', 'equivalent_candidates': ['nine']}],
@@ -406,3 +410,23 @@ def test_the_version_in_force_follows_the_cutoff_and_a_malformed_list_is_refused
         c['accepted_quarters']['superseded_version_guard']['reread_in_force'] = bad
         with pytest.raises(ValueError):
             apply_contract(pl.DataFrame(rows), c)
+
+
+def _annual_minus_nine():
+    leaf = lambda *ids: {'method': 'reported', 'equivalent_candidates': list(ids)}
+    return {'method': 'annual_minus_nine_months', 'weights': [1, -1], 'inputs': [leaf('annual'), leaf('nine')],
+            'operand_status': [{'selected': True, 'reasons': [], 'origins': ['annual'], 'value': '25'}, {'selected': True, 'reasons': [], 'origins': ['nine'], 'value': '35'}]}
+
+
+@pytest.mark.parametrize('calculation,accepted,expected', [
+    # conference of 09/12/2026 on the trail: the engine wraps the quarter in the indicator's node, which records weights and no operand values
+    ({'method': 'mapped:ebit', 'weights': [1], 'inputs': [_annual_minus_nine()], 'mapping_source': 'x', 'codes': ['3.05']}, -10, 55),
+    ({'method': 'mapped:income_tax', 'weights': [-1], 'inputs': [_annual_minus_nine()], 'mapping_source': 'x'}, 10, 85),  # the sign of the mapping
+    ({'method': 'DVA_result_DDA_primary_with_statement_scope_checks', 'weights': [1, 0, 0], 'inputs': [_annual_minus_nine(), {'method': 'validator'}, {'x': 1}]}, -10, 55),
+    ({'method': 'cash_ppe_plus_intangibles', 'weights': [1, 1], 'inputs': [_annual_minus_nine(), {'method': 'reported', 'equivalent_candidates': ['other']}]}, -10, 55),
+    ({'method': 'mapped:ebit', 'weights': [1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']}]}, 25, 90)])
+def test_the_nodes_the_engine_writes_around_a_quarter_are_read_by_their_weights(calculation, accepted, expected):
+    rows, c = _reread_fixture(calculation=calculation)
+    rows[0].update(value=accepted, value_decimal=str(accepted))
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == expected and REREAD in r['calculation_warnings']

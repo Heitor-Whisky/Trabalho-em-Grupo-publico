@@ -1,0 +1,38 @@
+"""Parte F2(1): extrai da trilha pit/reintegrado/analytical_long.parquet as linhas trimestrais dos 1.169 trimestres substituídos das 731 células
+barradas (parte D), pela chave (companhia, data, variável, consolidado, knowledge_date) do componente aceito; confere o lineage_sha256 do
+componente contra o sha256 do calculation_json da linha. Só leitura, por lotes."""
+import hashlib, json
+import polars as pl, pyarrow as pa, pyarrow.compute as pc, pyarrow.parquet as pq
+
+TRILHA = 'C:/motor_execucoes/vivo_rodada4/pit/reintegrado/analytical_long.parquet'
+Q = pl.read_csv('saida/parte_d/d1_trimestres_substituidos.csv', infer_schema_length=0)
+cells = pl.read_parquet('saida/parte_d/celulas_731.parquet', columns=['k', 'calculation_json'])
+CALC = {k: json.loads(c) for k, c in cells.iter_rows()}
+want = {}
+for k, q in Q.select('k', 'quarter').iter_rows():
+    comp = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == q][0]
+    key = (comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10])
+    want.setdefault(key, set()).add(comp['lineage_sha256'])
+companies = pa.array(sorted({k[0] for k in want}))
+variables = pa.array(sorted({k[2] for k in want}))
+print('chaves', len(want), 'companhias', len(companies), flush=True)
+cols = ['company_id', 'reference_date', 'knowledge_date', 'variable', 'consolidated', 'value', 'value_decimal', 'status', 'calculation_json',
+        'component_documents', 'canonical_components', 'observation_document', 'calculation_route']
+f = pq.ParquetFile(TRILHA)
+out, lidas = [], 0
+for b in f.iter_batches(batch_size=20000, columns=cols):
+    lidas += b.num_rows
+    t = pa.Table.from_batches([b])
+    t = t.filter(pc.and_(pc.is_in(t['company_id'], companies), pc.is_in(t['variable'], variables)))
+    if not t.num_rows:
+        continue
+    d = pl.from_arrow(t)
+    d = d.with_columns(pl.col('reference_date').str.slice(0, 10), pl.col('knowledge_date').str.slice(0, 10))
+    keep = [i for i, r in enumerate(d.select('company_id', 'reference_date', 'variable', 'consolidated', 'knowledge_date').iter_rows())
+            if r in want]
+    if keep:
+        out.append(d[keep])
+r = pl.concat(out)
+r = r.with_columns(pl.col('calculation_json').map_elements(lambda s: hashlib.sha256((s or '{}').encode()).hexdigest(), return_dtype=pl.String).alias('sha'))
+print('linhas lidas', lidas, 'linhas na chave', r.height, flush=True)
+r.write_parquet('saida/parte_f/trimestres_trilha.parquet')

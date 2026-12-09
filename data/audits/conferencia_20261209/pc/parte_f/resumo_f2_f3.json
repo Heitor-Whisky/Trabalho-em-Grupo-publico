@@ -1,0 +1,171 @@
+{
+ "entradas": {
+  "guard": "versao_substituida_20261209-3e8c7d3b5a35",
+  "trimestres": 1169,
+  "linhas_da_trilha_distintas": 763,
+  "sem_linha_na_trilha": 0,
+  "trimestres_com_doc_na_trava_ate_o_corte": 1169
+ },
+ "formas_da_raiz": {
+  "annual_minus_nine_months | accounting_basis,inputs,method,operand_status,weights,window_end,window_start": 258,
+  "mapped:ebit | codes,inputs,mapping_source,method,weights": 127,
+  "mapped:profit_before_tax | codes,inputs,mapping_source,method,weights": 120,
+  "mapped:income_tax | codes,inputs,mapping_source,method,weights": 95,
+  "mapped:cfo | codes,inputs,mapping_source,method,weights": 90,
+  "reported_checked_against_difference | inputs,method,operand_status,weights": 59,
+  "mapped:revenue | codes,inputs,mapping_source,method,weights": 48,
+  "mapped:dda_dva | codes,inputs,mapping_source,method,weights": 45,
+  "mapped:discontinued_profit | codes,inputs,mapping_source,method,weights": 37,
+  "reported | description_equivalence,equivalent_candidates,method": 37,
+  "reported | account_controls,description_equivalence,equivalent_candidates,method": 36,
+  "DVA_result_DDA_primary_with_statement_scope_checks | capitalized_DDA,comparability,evidence,inputs,method,primary_source,reported_subperiod_checks,scope_route,scope_validation,weights": 35,
+  "estimated_variant_uses_validated_DDA | estimation_assumption,inputs,method,weights": 31,
+  "compatible_ytd_difference | accounting_basis,inputs,method,operand_status,weights,window_end,window_start": 28,
+  "None | rejected_derivation,reported": 25,
+  "mapped:dda_dfc_candidate | codes,inputs,mapping_source,method,weights": 22,
+  "cash_ppe_plus_intangibles | inputs,method,weights": 15,
+  "DVA_result_DDA_primary_with_statement_scope_checks | capitalized_DDA,comparability,evidence,inputs,method,primary_source,reported_subperiod_checks,scope_assumption,scope_route,scope_validation,weights": 12,
+  "reported_accepted_research_allowance | derived,difference,inputs,method,operand_status,precision_reason,precision_sources,reported,tolerance,weights": 10,
+  "semantic:capex_intangible | inputs,method,weights": 8,
+  "estimated_DDA_selected_single_source | candidate_diagnostics,estimation_assumption,inputs,method,secondary_source_checks,weights": 6,
+  "mapped:capex_ppe | codes,inputs,mapping_source,method,weights": 5,
+  "mapped:capex_intangible | codes,inputs,mapping_source,method,weights": 5,
+  "semantic:capex_ppe | inputs,method,weights": 5,
+  "reported | account_controls,control_assumption,description_equivalence,equivalent_candidates,method": 3,
+  "DVA_result_DDA_primary_with_statement_scope_checks | capitalized_DDA,comparability,dfc_alternative_reading,evidence,inputs,method,primary_source,reported_subperiod_checks,scope_route,scope_validation,weights": 3,
+  "reported | account_controls,description_equivalence,equivalent_candidates,method,normalized_dimension_evidence": 2,
+  "compatible_fiscal_ytd_difference | accounting_basis,component_periods,fiscal_route_diagnostics,fiscal_start,inputs,method,operand_status,rejected_january_route_json,weights,window_end,window_start": 2
+ },
+ "folhas": {
+  "folha_de_doc_da_trava_fora_da_tabela_do_guard (trimestres)": 84,
+  "por_tabela": {
+   "na_trava:current_candidate_accounts_v17": 1085,
+   "fora_da_trava:current_candidate_accounts_v17": 507,
+   "na_trava:basic_candidate_accounts_v17": 84,
+   "fora_da_trava:basic_candidate_accounts_v17": 41
+  }
+ },
+ "como_esta": {
+  "trimestres_relidos_com_valor": 460,
+  "relido_igual_ao_componente_aceito": 125,
+  "relidos_com_linha_mudada": 335,
+  "relidos_com_folha_da_trava_fora_da_tabela_do_guard": 84,
+  "NotReread_por_causa": {
+   "calculation_node_unknown": 709
+  },
+  "NotReread_detalhe": {
+   "calculation_node_unknown": {
+    "n": 709,
+    "nos_que_falharam": {
+     "{\"method\": \"mapped:ebit\", \"chaves\": [\"codes\", \"inputs\", \"mapping_source\", \"method\", \"weights\"]}": 127,
+     "{\"method\": \"mapped:profit_before_tax\", \"chaves\": [\"codes\", \"inputs\", \"mapping_source\", \"method\", \"weights\"]}": 120,
+     "{\"method\": \"mapped:income_tax\", \"chaves\": [\"codes\", \"inputs\", \"mapping_source\", \"method\", \"weights\"]}": 95,
+     "{\"method\": \"mapped:cfo\", \"chaves\": [\"codes\", \"inputs\", \"mapping_source\", \"method\", \"weights\"]}": 90,
+     "{\"method\": \"mapped:revenue\", \"chaves\": [\"codes\", \"inputs\", \"mapping_source\", \"method\", \"weights\"]}": 48
+    },
+    "exemplos": [
+     {
+      "k": "BR_CVM_002453|2017-03-31|ebit_ttm|true",
+      "quarter": "2016-06-30",
+      "raiz_method": "mapped:ebit",
+      "como_esta_no_que_falhou": "{\"method\": \"mapped:ebit\", \"chaves\": [\"codes\", \"inputs\", \"mapping_source\", \"method\", \"weights\"]}"
+     },
+     {
+      "k": "BR_CVM_002453|2017-03-31|ebit_ttm|true",
+      "quarter": "2016-09-30",
+      "raiz_method": "mapped:ebit",
+      "como_esta_no_que_falhou": "{\"method\": \"mapped:ebit\", \"chaves\": [\"codes\", \"inputs\", \"mapping_source\", \"method\", \"weights\"]}"
+     },
+     {
+      "k": "BR_CVM_002453|2017-03-31|ebit_ttm|true",
+      "quarter": "2016-12-31",
+      "raiz_method": "mapped:ebit",
+      "como_esta_no_que_falhou": "{\"method\": \"mapped:ebit\", \"chaves\": [\"codes\", \"inputs\", \"mapping_source\", \"method\", \"weights\"]}"
+     }
+    ]
+   }
+  },
+  "relido_vs_E": {
+   "igual_E": 390,
+   "diferente_de_E": 66,
+   "sem_E": 4
+  },
+  "celulas": {
+   "total": 731,
+   "todos_os_trimestres_relidos": 290,
+   "todos_relidos_na_base": 193,
+   "na_base_total": 483,
+   "soma_relida_igual_soma_E": 242,
+   "soma_relida_diferente_soma_E": 44,
+   "dif_rel_relida_vs_barrada": {
+    "n": 290,
+    "mediana": 0.029879404767548183,
+    "p90": 1.0008044241560619,
+    "max": 73.5558622693593,
+    "acima_5pct": 122,
+    "zero": 84
+   }
+  }
+ },
+ "desembrulha": {
+  "trimestres_relidos_com_valor": 1073,
+  "relido_igual_ao_componente_aceito": 235,
+  "relidos_com_linha_mudada": 841,
+  "relidos_com_folha_da_trava_fora_da_tabela_do_guard": 84,
+  "NotReread_por_causa": {
+   "calculation_node_unknown": 96
+  },
+  "NotReread_detalhe": {
+   "calculation_node_unknown": {
+    "n": 96,
+    "nos_que_falharam": {
+     "{\"method\": \"DVA_result_DDA_primary_with_statement_scope_checks\", \"chaves\": [\"capitalized_DDA\", \"comparability\", \"evidence\", \"inputs\", \"method\", \"primary_source\", \"reported_subperiod_checks\", \"scope_route\", \"scope_validation\", \"weights\"]}": 64,
+     "{\"method\": \"cash_ppe_plus_intangibles\", \"chaves\": [\"inputs\", \"method\", \"weights\"]}": 15,
+     "{\"method\": \"DVA_result_DDA_primary_with_statement_scope_checks\", \"chaves\": [\"capitalized_DDA\", \"comparability\", \"evidence\", \"inputs\", \"method\", \"primary_source\", \"reported_subperiod_checks\", \"scope_assumption\", \"scope_route\", \"scope_validation\", \"weights\"]}": 12,
+     "{\"method\": \"DVA_result_DDA_primary_with_statement_scope_checks\", \"chaves\": [\"capitalized_DDA\", \"comparability\", \"dfc_alternative_reading\", \"evidence\", \"inputs\", \"method\", \"primary_source\", \"reported_subperiod_checks\", \"scope_route\", \"scope_validation\", \"weights\"]}": 5
+    },
+    "exemplos": [
+     {
+      "k": "BR_CVM_003336|2012-12-31|dda_income_ttm|true",
+      "quarter": "2012-03-31",
+      "raiz_method": "DVA_result_DDA_primary_with_statement_scope_checks",
+      "desembrulha_no_que_falhou": "{\"method\": \"DVA_result_DDA_primary_with_statement_scope_checks\", \"chaves\": [\"capitalized_DDA\", \"comparability\", \"evidence\", \"inputs\", \"method\", \"primary_source\", \"reported_subperiod_checks\", \"scope_assumption\", \"scope_route\", \"scope_validation\", \"weights\"]}"
+     },
+     {
+      "k": "BR_CVM_003336|2012-12-31|dda_income_ttm|true",
+      "quarter": "2012-06-30",
+      "raiz_method": "DVA_result_DDA_primary_with_statement_scope_checks",
+      "desembrulha_no_que_falhou": "{\"method\": \"DVA_result_DDA_primary_with_statement_scope_checks\", \"chaves\": [\"capitalized_DDA\", \"comparability\", \"evidence\", \"inputs\", \"method\", \"primary_source\", \"reported_subperiod_checks\", \"scope_assumption\", \"scope_route\", \"scope_validation\", \"weights\"]}"
+     },
+     {
+      "k": "BR_CVM_003336|2012-12-31|dda_income_ttm|true",
+      "quarter": "2012-09-30",
+      "raiz_method": "DVA_result_DDA_primary_with_statement_scope_checks",
+      "desembrulha_no_que_falhou": "{\"method\": \"DVA_result_DDA_primary_with_statement_scope_checks\", \"chaves\": [\"capitalized_DDA\", \"comparability\", \"evidence\", \"inputs\", \"method\", \"primary_source\", \"reported_subperiod_checks\", \"scope_assumption\", \"scope_route\", \"scope_validation\", \"weights\"]}"
+     }
+    ]
+   }
+  },
+  "relido_vs_E": {
+   "igual_E": 1000,
+   "diferente_de_E": 66,
+   "sem_E": 7
+  },
+  "celulas": {
+   "total": 731,
+   "todos_os_trimestres_relidos": 673,
+   "todos_relidos_na_base": 446,
+   "na_base_total": 483,
+   "soma_relida_igual_soma_E": 622,
+   "soma_relida_diferente_soma_E": 44,
+   "dif_rel_relida_vs_barrada": {
+    "n": 673,
+    "mediana": 0.04626060138781804,
+    "p90": 1.1607068938067187,
+    "max": 241.54818702290078,
+    "acima_5pct": 332,
+    "zero": 150
+   }
+  }
+ }
+}

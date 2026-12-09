@@ -160,7 +160,10 @@ def test_the_preparation_writes_the_rows_to_read_again_when_the_rule_asks(tmp_pa
     run = update.Run("x", tmp_path)
     run.base.mkdir(parents=True)
     (tmp_path / update.DOCUMENTS).parent.mkdir(parents=True)
-    _accounts([_with_id(r) for r in [_acc(D1, -175.3), _acc(D2, 217.4), _acc(I1, 10.0), _acc(I2, 10.0)]]).write_parquet(run.base / "current_candidate_accounts_v17.parquet")
+    current = [_with_id(r) for r in [_acc(D1, -175.3), _acc(D2, 217.4), _acc(I1, 10.0), _acc(I2, 10.0)]]
+    # the income of the owners is only in the basic table, and there the ITR changes: with the current table alone it would look refiled with the same numbers
+    basic = current[:2] + [_with_id(r) for r in [_acc(I1, 8.0, code="3.11.01"), _acc(I2, 9.0, code="3.11.01")]]
+    _accounts(current).write_parquet(run.base / "current_candidate_accounts_v17.parquet")
     DOCS.write_parquet(tmp_path / update.DOCUMENTS)
     for name in update.CONTRACTS:
         (run.base / name).write_text(json.dumps({"accepted_quarters": {"version": "a", "flows": [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]}}), encoding="utf8")
@@ -168,7 +171,27 @@ def test_the_preparation_writes_the_rows_to_read_again_when_the_rule_asks(tmp_pa
     inputs.mkdir()
     (tmp_path / update.SUPERSEDED).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / update.SUPERSEDED).write_text(json.dumps(RULE | {"reread_in_force": True}), encoding="utf8")
+    with pytest.raises(ValueError, match="faltam tabelas"):  # every account table the engine reads, or nothing
+        update._revenue_breaks(run, {}, [], inputs)
+    for suffix in update.VARIANTS.values():
+        for stage in update.STAGES:
+            _accounts(basic if stage == "basic" else current).write_parquet(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
     receipt = update._revenue_breaks(run, {}, [], inputs)
-    assert receipt["versoes_substituidas"]["releitura"] == {"documentos": 2, "linhas_que_mudam": 2, "sem_data": 0}  # the third version has no rows read
+    assert receipt["versoes_substituidas"]["releitura"] == {"documentos": 3, "linhas_que_mudam": 3, "sem_data": 0}  # the third version of the DFP has no rows read
+    assert receipt["versoes_substituidas"]["na_trava"] == 3
     guard = json.loads((inputs / update.CONTRACTS[0]).read_text("utf8"))["accepted_quarters"]["superseded_version_guard"]
-    assert list(guard["reread_in_force"]["versions"]) == [D1, D2] and len(guard["reread_in_force"]["rows"]) == 2
+    assert list(guard["reread_in_force"]["versions"]) == [D1, D2, I1] and len(guard["reread_in_force"]["rows"]) == 3
+    assert guard["superseded"][I1] == "2023-12-01"
+
+
+def test_the_rows_of_every_table_are_joined_and_a_value_that_differs_between_tables_is_refused(tmp_path):
+    rule = RULE | {"reread_in_force": True}
+    a = [_with_id(r) for r in [_acc(D1, 1.0), _acc(I1, 10.0), _acc(_key("ITR", "2024-03-31", 1, 137000), 3.0), _acc(D1, 1.0, statement="BPA", code="1")]]
+    b = [_with_id(r) for r in [_acc(D1, 1.0), _acc(D2, 2.0, code="3.11.01")]]
+    _accounts(a).write_parquet(tmp_path / "a.parquet")
+    _accounts(b).write_parquet(tmp_path / "b.parquet")
+    rows = sup.flow_rows([tmp_path / "a.parquet", tmp_path / "b.parquet"], DOCS, rule)
+    assert sorted(rows["document_key"].to_list()) == [D1, D2, I1]  # one row per canonical_id; the single-version ITR and the balance sheet are left out
+    _accounts([b[0] | {"analytic_value": 5.0}]).write_parquet(tmp_path / "c.parquet")
+    with pytest.raises(ValueError, match="valores diferentes"):
+        sup.flow_rows([tmp_path / "a.parquet", tmp_path / "c.parquet"], DOCS, rule)

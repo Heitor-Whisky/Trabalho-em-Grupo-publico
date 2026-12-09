@@ -1,0 +1,38 @@
+{
+ "tabelas": {
+  "current_candidate_accounts_v17": {
+   "linhas": 2428621,
+   "canonical_ids": 2428621,
+   "linhas_em_rows": 7290,
+   "documentos_com_linhas_em_rows": 367
+  },
+  "basic_candidate_accounts_v17": {
+   "linhas": 669289,
+   "canonical_ids": 669289,
+   "linhas_em_rows": 3216,
+   "documentos_com_linhas_em_rows": 351
+  },
+  "legacy_candidate_accounts_v17": {
+   "linhas": 1612904,
+   "canonical_ids": 1612904,
+   "linhas_em_rows": 3875,
+   "documentos_com_linhas_em_rows": 355
+  }
+ },
+ "canonical_id_em_mais_de_uma_tabela": {
+  "current_candidate_accounts_v17&basic_candidate_accounts_v17": 537093,
+  "current_candidate_accounts_v17&legacy_candidate_accounts_v17": 1612904,
+  "basic_candidate_accounts_v17&legacy_candidate_accounts_v17": 421658
+ },
+ "guard_ampliado_bytes_json": 2000343,
+ "84_folhas_basic_com_guard_ampliado_desembrulha": {
+  "igual_E|muda": 66,
+  "igual_E|igual_componente": 14,
+  "sem_E": 4
+ },
+ "todos_desembrulha_ampliado_vs_E": {
+  "igual_E": 1066,
+  "sem_E": 7
+ },
+ "todos_como_esta_ampliado_com_valor": 460
+}
