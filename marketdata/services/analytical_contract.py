@@ -299,11 +299,15 @@ def _apply_contract_whole(frame, contract, predecessors=None):
         if r['variable'] in group:
             raise ValueError('Duplicate analytical key')
         group[r['variable']] = r
-    from marketdata.services.accepted_quarters import apply_accepted_quarters
+    from marketdata.services.accepted_quarters import apply_accepted_quarters, imply_first_quarters
     original_text = {key: {v: r.get('calculation_json') for v, r in group.items()} for key, group in index.items()}
     changes = apply_accepted_quarters(index, contract.get('accepted_quarters'))
     changed = {(r['company_id'], r['reference_date'], r['variable']) for r in changes}
     for key, group in index.items():
+        # after every accepted quarter was read as it was observed, and before the recipes that depend on the cell
+        implied = imply_first_quarters(*key, group, contract.get('accepted_quarters')) if contract.get('accepted_quarters') else []
+        changed |= {(r['company_id'], r['reference_date'], r['variable']) for r in implied}
+        changes += implied
         changes += _recipes_for_key(key, group, changed, contract, complete_series, original_text[key], vehicle_index, vehicle_flows)
     # Cross-row variables read the final (post-recipe, accepted-series) TTMs.
     from marketdata.services.panel_growth import apply_cross_row_ratios
@@ -451,7 +455,7 @@ def _contract_parts(box, contract, stage, predecessors=None):
     frame = box.pop()
     vehicle_index = _predecessor_index(contract, frame, predecessors)
     vehicle_flows = _vehicle_flow_keys(contract, frame)
-    from marketdata.services.accepted_quarters import accept_key, validate_accepted_settings
+    from marketdata.services.accepted_quarters import accept_key, imply_first_quarters, validate_accepted_settings
     from marketdata.services.panel_growth import _validate, cross_row_for_key, prior_key
     flows = validate_accepted_settings(contract.get('accepted_quarters'))
     cross_rules = _validate(contract.get('cross_row_ratios'))
@@ -510,7 +514,10 @@ def _contract_parts(box, contract, stage, predecessors=None):
         accepted[key] = (accept_key(company, end, group, lambda d, v: parts.get((company, d), {}).get(v),
                                     contract['accepted_quarters']) if flows else [])
         changed = {(r['company_id'], r['reference_date'], r['variable']) for r in accepted[key]}
-        recipes[key] = _recipes_for_key(key, group, changed, contract, complete_series, original_text, vehicle_index, vehicle_flows)
+        # the parts are a snapshot: the later observations still read this quarter as it was observed
+        implied = imply_first_quarters(company, end, group, contract['accepted_quarters']) if flows else []
+        changed |= {(r['company_id'], r['reference_date'], r['variable']) for r in implied}
+        recipes[key] = implied + _recipes_for_key(key, group, changed, contract, complete_series, original_text, vehicle_index, vehicle_flows)
         del original_text
         for rule, out in zip(cross_rules, cross):
             prior = prior_key(rule, company, end)

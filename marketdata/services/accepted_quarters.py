@@ -36,6 +36,19 @@ CONFIRMED_ROUTE = 'accumulated_route_where_quarter_sums_read_contradicted_row'
 ACCUMULATED_NAME = 'prior_annual_plus_current_ytd_minus_prior_ytd'
 QUARTER_SUM_NAME = 'sum_four_consecutive_quarters_at_current_cutoff'
 ACCUMULATED_WRONG, ALONE_WRONG, UNDECIDED = 'accumulated_wrong', 'quarter_alone_wrong', 'undecided'
+# section first_quarter of the same guard (decision of 09/12/2026, card K): the first quarter of the exercise has no prior year to date, so only
+# the next ITR checks it (its year to date minus its quarter alone). When that contradicts the first quarter filed, from the filing of the next
+# ITR on no route reads the first-quarter row nor the two rows of the next ITR, until the ITR of the third quarter says which side is wrong.
+FIRST_CONTRADICTED = 'accumulated_route_reads_row_of_first_quarter_contradicted_by_next_itr'
+FIRST_QUARTER_CONTRADICTED = 'quarter_sum_reads_row_of_first_quarter_contradicted_by_next_itr'
+FIRST_WRONG, NEXT_WRONG = 'first_quarter_wrong', 'next_document_wrong'
+ACCUMULATED_CAUSES, QUARTER_CAUSES = {CONTRADICTED, FIRST_CONTRADICTED}, {QUARTER_CONTRADICTED, FIRST_QUARTER_CONTRADICTED}
+# decision of 09/12/2026, 17:06 UTC (card "Trocar pelo implícito, com marca"): with the verdict first_quarter_wrong, the quarterly cell of the
+# first quarter itself, known on or after the filing of the document that gave the verdict, takes what the next ITR implies (its year to date
+# minus its quarter alone), with this mark; the cell that cannot be computed again keeps the number filed, with the warning and its cause
+FIRST_IMPLIED = 'first_quarter_implied_by_next_itr_after_contradiction'
+FIRST_NOT_IMPLIED = 'first_quarter_proven_wrong_by_next_itr_not_implied'
+_FIRST_ENDS = {}
 
 
 def quarter_ends(end, fiscal_calendar=None):
@@ -154,8 +167,25 @@ def _contradicted_rows(guard, cutoff):
 
     Each entry of the guard is a year-to-date row and the quarter alone of the same ITR that contradicts it, with the verdicts of the versions of
     the next ITR by filing date. The verdict in force is the last one filed on or before the cutoff: ``accumulated_wrong`` bars the year to
-    date, ``quarter_alone_wrong`` bars the quarter alone, and without a verdict, or with an inconclusive one, both are barred."""
+    date, ``quarter_alone_wrong`` bars the quarter alone, and without a verdict, or with an inconclusive one, both are barred.
+
+    Each entry of the section ``first_quarter`` is a first-quarter row and the two rows of one version of the next ITR (its year to date and its
+    quarter alone) that contradict it. Before ``since`` (the filing of the next ITR) nothing is barred: at that date nothing contradicted the
+    first quarter. From then on the three rows are barred until a verdict: ``first_quarter_wrong`` bars only the first-quarter row (the
+    cells then take the accumulated route, which reads the year to date of the next ITR), ``next_document_wrong`` bars only the two rows of the
+    next ITR. Verdicts that name both sides by the cutoff (the ITR of the third quarter and a restated row that disagree) prove nothing."""
     cutoff, out = str(cutoff or '')[:10], {}
+    for entry in guard.get('first_quarter') or []:
+        if not cutoff or cutoff < entry['since']:
+            continue
+        state, known = _first_quarter_state(entry, cutoff)
+        evidence = {'first_quarter': entry['first_quarter'], 'case': entry['case'], 'document_key': entry['document_key'], 'next_itr': entry['next_itr'],
+                    'since': entry['since'], 'state': state, 'next_document': known[-1][2] if known else None}
+        if state != NEXT_WRONG:
+            out.update({row: evidence for row in [entry['first_quarter'], *(entry.get('same_first_quarter') or [])]})
+        if state != FIRST_WRONG:
+            out.update({row: evidence for row in [entry['year_to_date'], entry['quarter_alone'], *(entry.get('same_year_to_date') or []),
+                                                  *(entry.get('same_quarter_alone') or [])]})
     for year_to_date, entry in guard['contradicted'].items():
         known = sorted(v for v in entry['verdicts'] if cutoff and v[0] <= cutoff)
         state = known[-1][1] if known else UNDECIDED
@@ -167,6 +197,107 @@ def _contradicted_rows(guard, cutoff):
         if state != ACCUMULATED_WRONG:
             out.update({row: evidence for row in [entry['quarter_alone'], *(entry.get('same_quarter_alone') or [])]})
     return out
+
+
+def _first_quarter_state(entry, cutoff):
+    """(state, verdicts known) of one pair of the section ``first_quarter`` at ``cutoff``, on or after its ``since``."""
+    known = sorted(v for v in entry['verdicts'] if v[0] <= cutoff)
+    sides = [v[1] for v in known if v[1] in (FIRST_WRONG, NEXT_WRONG)]  # an inconclusive verdict does not erase an earlier proof
+    return UNDECIDED if not known else 'inconclusive' if not sides or len(set(sides)) > 1 else sides[-1], known
+
+
+def _implied_row(origin, known, guard, cutoff, used, trace):
+    """The change of one row of a quarter's calculation (the ``row`` of version_in_force.reread): a row that brings the first quarter proven
+    wrong goes from its value to what the next ITR implies. Its value must be recorded in the calculation and equal to the accounts table's,
+    so a value the controls rewrote is never traded."""
+    from marketdata.services.version_in_force import NotReread
+    entry = guard['rows'].get(origin)
+    if entry is None:
+        return Decimal(0), origin
+    if known is None:
+        raise NotReread('accepted_value_of_changed_row_not_recorded')
+    if Decimal(entry['value']) != known:
+        raise NotReread('row_value_differs_from_the_accounts_table')
+    used.add(origin)
+    trace['changed'].append(entry['proven'][0])
+    return Decimal(entry['implied']) - known, origin
+
+
+def imply_first_quarters(company, end, group, settings):
+    """Settings key accumulated_contradiction_guard, section ``first_quarter``: the quarterly cells of one observation whose first quarter was
+    proven wrong take what the next ITR implies; returns the change records. ``group``: the rows of the observation, by variable.
+
+    The researcher's rule of 09/12/2026, 17:06 UTC (card "Trocar pelo implícito, com marca"), equal for every company. A declared quarterly
+    flow of the observation that ends with the first quarter and reads a row with its wrong number (the first-quarter row, or one that
+    repeats it) is computed again, by its own calculation (version_in_force.reread, so no weight or sign is guessed), with that row at the
+    year to date of the next ITR minus its quarter alone. Only where the verdict ``first_quarter_wrong`` was filed on or before the cell's
+    own knowledge date, for every version of the next ITR that contradicts the row by then: a cell known before keeps the number filed (no
+    information from the future). With ``next_document_wrong`` the first quarter filed stands; undecided or inconclusive, the cell is left
+    as the engine wrote it. The row stays among the cell's components, so the sums of quarters that read the cell still give way to the
+    accumulated route, which already holds the implied first quarter: the twelve months are not corrected twice.
+
+    Called after the accepted quarters read their parts and before the recipes, which then recompute what depends on the cell."""
+    guard = (settings or {}).get('accumulated_contradiction_guard') or {}
+    if not guard.get('first_quarter'):
+        return []
+    if id(guard) not in _FIRST_ENDS or _FIRST_ENDS[id(guard)][0] is not guard:
+        ends = {}
+        for entry in guard['first_quarter']:
+            if entry.get('implied') is not None:
+                ends.setdefault(entry['end_date'], []).append(entry)
+        _FIRST_ENDS.clear()
+        _FIRST_ENDS[id(guard)] = (guard, ends)
+    entries = _FIRST_ENDS[id(guard)][1].get(str(end)[:10])
+    if not entries:
+        return []
+    from marketdata.services import version_in_force
+    changes = []
+    for name in dict.fromkeys(r['quarter'] for r in settings['flows']):
+        cell = group.get(name)
+        cutoff = str((cell or {}).get('knowledge_date') or '')[:10]
+        if (cell is None or cell.get('value') is None or cell.get('reasons') or not cutoff
+                or cell.get('calculation_route') == 'integrated_explicit_dependency_recipe'):  # a recipe's cell follows its components
+            continue
+        pairs = {}
+        for entry in entries:
+            if cutoff >= entry['since']:
+                state, known = _first_quarter_state(entry, cutoff)
+                for row in entry['first_quarter_values']:
+                    pairs.setdefault(row, []).append((entry['since'], entry['next_itr'], state, known, entry))
+        # every version of the next ITR that contradicts the row by the cutoff must be proven right; the last one filed gives the number
+        rows = {}
+        for row, listed in pairs.items():
+            if all(p[2] == FIRST_WRONG for p in listed):
+                _, _, _, known, entry = max(listed, key=lambda p: p[:2])
+                rows[row] = {'value': entry['first_quarter_values'][row], 'implied': entry['implied'], 'proven': known[-1], 'entry': entry}
+        text = cell.get('calculation_json')
+        calculation = json.loads(text or '{}')
+        if not set(cell.get('canonical_components') or []) & set(rows) or calculation.get('method') == FIRST_IMPLIED:
+            continue  # nothing proven wrong is read, or an earlier pass of the contract already traded the number
+        try:
+            value, _, _, used, _ = version_in_force.reread(cell, text, {'rows': rows, 'undated': [], 'versions': {}, 'proofs': {'of': {}, 'lists': []}},
+                                                           cutoff, _implied_row)
+            if not used:
+                raise version_in_force.NotReread('first_quarter_row_not_read_by_the_calculation')
+        except version_in_force.NotReread as failure:
+            cell['calculation_warnings'] = sorted(set(cell.get('calculation_warnings') or []) | {FIRST_NOT_IMPLIED, FIRST_NOT_IMPLIED + ':' + failure.args[0]})
+            continue
+        proof = {row: {k: rows[row]['entry'][k] for k in ('first_quarter', 'case', 'document_key', 'next_itr', 'since', 'year_to_date', 'quarter_alone')}
+                 | {'filed_value_decimal': rows[row]['value'], 'implied_value_decimal': rows[row]['implied'], 'proven_by': rows[row]['proven']} for row in used}
+        previous, filed = cell['value'], str(cell.get('value_decimal') if cell.get('value_decimal') is not None else cell['value'])
+        cell.update(value=float(value), value_decimal=str(value), formula=FIRST_IMPLIED, calculation_route=FIRST_IMPLIED,
+                    evidence_class='first_quarter_implied_by_next_itr', hypothesis_dependent=True,
+                    canonical_components=sorted(set(cell['canonical_components']) | {p[k] for p in proof.values() for k in ('year_to_date', 'quarter_alone')}),
+                    component_documents=sorted(set(cell.get('component_documents') or []) | {p['next_itr'] for p in proof.values()}))
+        cell['calculation_warnings'] = sorted(set(cell.get('calculation_warnings') or []) | {FIRST_IMPLIED})
+        cell['hypotheses_json'] = json.dumps(json.loads(cell.get('hypotheses_json') or '[]') + [{
+            'hypothesis': FIRST_IMPLIED, 'contract_version': settings['version'], 'guard_version': guard['version'], 'cutoff': cutoff}], ensure_ascii=False)
+        cell['calculation_json'] = json.dumps({'method': FIRST_IMPLIED, 'formula': 'year_to_date_of_next_itr_minus_its_quarter_alone',
+            'accumulated_contradiction_guard': guard['version'], 'cutoff': cutoff, 'filed_value_decimal': filed, 'value_decimal': str(value),
+            'first_quarter_rows': proof, 'original_route': calculation}, ensure_ascii=False)
+        changes.append({'company_id': company, 'reference_date': end, 'variable': name, 'previous_value': previous, 'value': float(value),
+                        'contract_version': settings['version']})
+    return changes
 
 
 def _contradicted_routes(target, end, guard):
@@ -184,12 +315,13 @@ def _contradicted_routes(target, end, guard):
         return {}, None, None
     barred = _contradicted_rows(guard, target.get('knowledge_date'))
     marked = {}
-    for key, reason in (('accumulated_route', CONTRADICTED), ('quarter_sum_route', QUARTER_CONTRADICTED)):
+    for key, reason, first in (('accumulated_route', CONTRADICTED, FIRST_CONTRADICTED), ('quarter_sum_route', QUARTER_CONTRADICTED, FIRST_QUARTER_CONTRADICTED)):
         route = selection.get(key)
         hits = sorted(set(route.get('origins') or []) & set(barred)) if isinstance(route, dict) else []
         if not hits:
             continue
-        marked[key] = reason
+        # the cause says which contradiction bars the route: the one of the document itself, or the one of the first quarter with the next ITR
+        reason = marked[key] = reason if any('first_quarter' not in barred[o] for o in hits) else first
         route['reasons'] = sorted(set(route.get('reasons') or []) | {reason})
         route['contradicted_rows'] = {o: barred[o] for o in hits}
         route['accumulated_contradiction_guard'] = guard['version']
@@ -237,6 +369,18 @@ def _missing_scope_validator(calculation, reason):
     return False
 
 
+def _implied_ok(entry):
+    """A pair that carries what the next ITR implies also carries the end of the first quarter and the value of each row with the wrong number."""
+    values = entry.get('first_quarter_values')
+    if (not isinstance(entry.get('end_date'), str) or len(entry['end_date']) != 10 or not isinstance(values, dict) or entry['first_quarter'] not in values
+            or any(not isinstance(k, str) or not isinstance(v, str) for k, v in values.items())):
+        return False
+    try:
+        return isinstance(entry['implied'], str) and all(Decimal(v).is_finite() for v in [entry['implied'], *values.values()])
+    except ArithmeticError:
+        return False
+
+
 def validate_accepted_settings(settings):
     """Return the declared additive flows, or [] when the route is not configured."""
     if not settings:
@@ -266,6 +410,19 @@ def validate_accepted_settings(settings):
                                 for k, v in contradicted['contradicted'].items())):
         raise ValueError('accumulated_contradiction_guard requires contradicted (canonical_id of the year-to-date row to its case, document_key, '
                          'quarter_alone and verdicts [filing date, verdict, document_key] of the next ITR)')
+    first = (contradicted or {}).get('first_quarter')
+    if first is not None and (not isinstance(first, list) or any(
+            not isinstance(e, dict) or any(not isinstance(e.get(n), str) or not e[n] for n in ('case', 'first_quarter', 'document_key', 'next_itr',
+                                                                                              'year_to_date', 'quarter_alone'))
+            or not isinstance(e.get('since'), str) or len(e['since']) != 10 or not isinstance(e.get('verdicts'), list)
+            or any(not isinstance(e.get(n, []), list) or any(not isinstance(x, str) for x in e.get(n, []))
+                   for n in ('same_first_quarter', 'same_year_to_date', 'same_quarter_alone'))
+            or any(not isinstance(x, list) or len(x) != 3 or not isinstance(x[0], str) or len(x[0]) != 10
+                   or x[1] not in (FIRST_WRONG, NEXT_WRONG, 'inconclusive') for x in e['verdicts'])
+            or (e.get('implied') is not None and not _implied_ok(e)) for e in first)):
+        raise ValueError('accumulated_contradiction_guard first_quarter requires a list of pairs: case, first_quarter, document_key, next_itr, since '
+                         '(the filing date of the next ITR), year_to_date, quarter_alone and verdicts [filing date, verdict, document_key]; '
+                         'with implied, also end_date and first_quarter_values (canonical_id to value)')
     reread = (superseded or {}).get('reread_in_force')
     if reread is not None and _REREAD_CHECKED.get(id(reread)) is not reread and (not isinstance(reread, dict) or any(not isinstance(reread.get(k), t) for k, t in (('versions', dict), ('rows', dict), ('undated', list)))
                                or any(not isinstance(e, dict) or e.get('document_key') not in reread['versions']
@@ -411,12 +568,12 @@ def accept_key(company, end, group, part, settings):
             barred = _contradicted_rows(settings['accumulated_contradiction_guard'], cutoff)
             contradicted_parts = {o: barred[o] for p in parts for o in p.get('canonical_components') or [] if o in barred}
             if contradicted_parts:
-                blockers.append(QUARTER_CONTRADICTED)
+                blockers.append(QUARTER_CONTRADICTED if any('first_quarter' not in e for e in contradicted_parts.values()) else FIRST_QUARTER_CONTRADICTED)
         original_calc = json.loads(target.get('calculation_json') or '{}')
         hard_reasons = set(target.get('reasons') or []) - SOFT_REASONS
         if contradicted or contradicted_parts:
             # a route is out, so its disagreement with the other is not a conflict between two valid routes (09/12/2026)
-            hard_reasons -= {CONTRADICTED, QUARTER_CONTRADICTED, 'valid_ttm_routes_disagree'}
+            hard_reasons -= ACCUMULATED_CAUSES | QUARTER_CAUSES | {'valid_ttm_routes_disagree'}
         if rule['quarter'] == 'dda_income_quarter':
             for reason in ['DVA_structure_not_reconciled','DVA_other_retentions_or_scope_unknown',
                            'continuing_operations_scope_unresolved']:
@@ -541,10 +698,11 @@ def accept_key(company, end, group, part, settings):
             changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
                 'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
         elif (confirmed is not None and proven is None and accumulated is None and not other_hard
-              and set(blockers) <= {QUARTER_CONTRADICTED, 'existing_ttm_scope_or_conflict_requires_resolution'}
-              and (QUARTER_CONTRADICTED in blockers or 'quarter_sum_route' in contradicted)):
+              and set(blockers) <= QUARTER_CAUSES | {'existing_ttm_scope_or_conflict_requires_resolution'}
+              and (QUARTER_CAUSES & set(blockers) or 'quarter_sum_route' in contradicted)):
             # second decision of 09/12/2026: the sums read a barred row (the quarter alone, where the next ITR confirmed the year to date, or
-            # either row in a later cell) and the engine's accumulated route reads none: it is the next valid route
+            # either row in a later cell) and the engine's accumulated route reads none: it is the next valid route. The same for the first
+            # quarter the ITR of the third quarter proved wrong: the year to date of the next ITR holds the first quarter it implies
             candidate['decision'] = 'accumulated_route_quarter_sums_contradicted'
             value = Decimal(str(confirmed['value']))
             target.update(value=float(value), value_decimal=str(value), reasons=[], status='available', unit=next(iter(units)),
@@ -565,7 +723,7 @@ def accept_key(company, end, group, part, settings):
             if SUPERSEDED in blockers and target['value'] is None:
                 target['reasons'] = sorted(set(target.get('reasons') or []) | {SUPERSEDED})
             if target['value'] is None:
-                target['reasons'] = sorted(set(target.get('reasons') or []) | set(contradicted.values()) | ({QUARTER_CONTRADICTED} if contradicted_parts else set()))
+                target['reasons'] = sorted(set(target.get('reasons') or []) | set(contradicted.values()) | (QUARTER_CAUSES & set(blockers)))
             if PRESENTATION_BREAK in blockers and target['value'] is None:
                 target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK} | ({accumulated_cause} if accumulated_cause else set())
                                            | ({OVERRIDE_EMPTY} if OVERRIDE_EMPTY in blockers else set()) | ({OVERRIDE_LATE} if OVERRIDE_LATE in blockers else set()))

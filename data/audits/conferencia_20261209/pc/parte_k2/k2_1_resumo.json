@@ -1,0 +1,475 @@
+{
+ "trava": {
+  "versao_sem_primeiro": "acumulado_contraditado_20261209-fe36c61dc03b",
+  "versao_com_primeiro": "acumulado_contraditado_20261209-6cc1bfec7d6f",
+  "entradas_contradicted": 10,
+  "entradas_first_quarter": 116,
+  "bytes_indent1_sem": 5840,
+  "bytes_indent1_com": 147552,
+  "bytes_secao_first_quarter_indent1": 137578,
+  "bytes_compacto_com": 130512
+ },
+ "documents_v16": {
+  "pares": 116,
+  "janelas": 103,
+  "documentos": 24,
+  "companhias": 21,
+  "por_caso": {
+   "outra_escala": 81,
+   "sinal_trocado": 35
+  },
+  "por_estado": {
+   "first_quarter_wrong": 76,
+   "inconclusive": 9,
+   "next_document_wrong": 30,
+   "sem_desempate": 1
+  },
+  "contradicted_pr20": 10
+ },
+ "documents_v16_reapresentado": {
+  "pares": 156,
+  "janelas": 104,
+  "documentos": 28,
+  "companhias": 22,
+  "por_caso": {
+   "outra_escala": 87,
+   "sinal_trocado": 69
+  },
+  "por_estado": {
+   "first_quarter_wrong": 109,
+   "inconclusive": 13,
+   "next_document_wrong": 33,
+   "sem_desempate": 1
+  },
+  "contradicted_pr20": 11
+ },
+ "comparacao": {
+  "estado_diferente": 1,
+  "igual": 115,
+  "so_na_medicao_k": 40
+ },
+ "opcao_b_k": {
+  "barrado": 13,
+  "mantem_1T": 33,
+  "preenche_implicado": 110
+ },
+ "estado_pr_como_k": {
+  "barrado": 10,
+  "mantem_1T": 30,
+  "preenche_implicado": 76
+ },
+ "so_na_k_documentos": [
+  {
+   "company_id": "BR_CVM_003190",
+   "doc_1T": "BR_CVM_003190|ITR|2014-03-31|2|42819",
+   "doc_2T": "BR_CVM_003190|ITR|2014-06-30|1|40792",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_022187",
+   "doc_1T": "BR_CVM_022187|ITR|2020-03-31|1|93166",
+   "doc_2T": "BR_CVM_022187|ITR|2020-06-30|1|95623",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|5|90790",
+   "doc_1T_em_documents_v16": false,
+   "doc_2T_em_documents_v16": true,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_003190",
+   "doc_1T": "BR_CVM_003190|ITR|2014-03-31|2|42819",
+   "doc_2T": "BR_CVM_003190|ITR|2014-06-30|2|41042",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|3|90011",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|2|90006",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|1|83441",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|2|90006",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|3|90012",
+   "doc_1T_em_documents_v16": false,
+   "doc_2T_em_documents_v16": true,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|2|90006",
+   "doc_1T_em_documents_v16": false,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_003190",
+   "doc_1T": "BR_CVM_003190|ITR|2014-03-31|1|37940",
+   "doc_2T": "BR_CVM_003190|ITR|2014-06-30|2|41042",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|4|90515",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|1|86581",
+   "doc_1T_em_documents_v16": false,
+   "doc_2T_em_documents_v16": true,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "doc_1T": "BR_CVM_019100|ITR|2012-03-31|1|16456",
+   "doc_2T": "BR_CVM_019100|ITR|2012-06-30|1|19878",
+   "doc_1T_em_documents_v16": false,
+   "doc_2T_em_documents_v16": true,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|4|90516",
+   "doc_1T_em_documents_v16": false,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "doc_1T": "BR_CVM_022608|ITR|2014-03-31|1|37801",
+   "doc_2T": "BR_CVM_022608|ITR|2014-06-30|1|40627",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_013439",
+   "doc_1T": "BR_CVM_013439|ITR|2023-03-31|1|126256",
+   "doc_2T": "BR_CVM_013439|ITR|2023-06-30|1|130158",
+   "doc_1T_em_documents_v16": false,
+   "doc_2T_em_documents_v16": true,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|3|90011",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|4|90516",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_003190",
+   "doc_1T": "BR_CVM_003190|ITR|2014-03-31|1|37940",
+   "doc_2T": "BR_CVM_003190|ITR|2014-06-30|1|40792",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "doc_1T": "BR_CVM_021067|ITR|2019-03-31|1|83441",
+   "doc_2T": "BR_CVM_021067|ITR|2019-06-30|4|90516",
+   "doc_1T_em_documents_v16": true,
+   "doc_2T_em_documents_v16": false,
+   "doc_1T_no_reapresentado": true,
+   "doc_2T_no_reapresentado": true
+  }
+ ],
+ "so_no_pr": [],
+ "estado_diferente": [
+  {
+   "company_id": "BR_CVM_004820",
+   "consolidated": "true",
+   "account_code": "3.08",
+   "doc_1T": "BR_CVM_004820|ITR|2019-03-31|1|82951",
+   "doc_2T": "BR_CVM_004820|ITR|2019-06-30|1|86147",
+   "veredito": "primeiro_errado",
+   "veredito_leitura": "",
+   "opcao_b_final": "preenche_implicado",
+   "estado": "inconclusive",
+   "desempates": "[[\"2019-08-07\", \"first_quarter_wrong\", \"BR_CVM_004820|ITR|2019-03-31|2|86146\"], [\"2019-11-14\", \"inconclusive\", \"BR_CVM_004820|ITR|2019-09-30|1|89690\"]]"
+  }
+ ],
+ "pares_so_com_documents_reapresentado": [
+  {
+   "company_id": "BR_CVM_003190",
+   "account_code": "3.05",
+   "document_key": "BR_CVM_003190|ITR|2014-03-31|1|37940",
+   "documento_seguinte": "BR_CVM_003190|ITR|2014-06-30|1|40792"
+  },
+  {
+   "company_id": "BR_CVM_003190",
+   "account_code": "3.05",
+   "document_key": "BR_CVM_003190|ITR|2014-03-31|1|37940",
+   "documento_seguinte": "BR_CVM_003190|ITR|2014-06-30|2|41042"
+  },
+  {
+   "company_id": "BR_CVM_003190",
+   "account_code": "3.05",
+   "document_key": "BR_CVM_003190|ITR|2014-03-31|2|42819",
+   "documento_seguinte": "BR_CVM_003190|ITR|2014-06-30|1|40792"
+  },
+  {
+   "company_id": "BR_CVM_003190",
+   "account_code": "3.05",
+   "document_key": "BR_CVM_003190|ITR|2014-03-31|2|42819",
+   "documento_seguinte": "BR_CVM_003190|ITR|2014-06-30|2|41042"
+  },
+  {
+   "company_id": "BR_CVM_013439",
+   "account_code": "3.08",
+   "document_key": "BR_CVM_013439|ITR|2023-03-31|1|126256",
+   "documento_seguinte": "BR_CVM_013439|ITR|2023-06-30|1|130158"
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "account_code": "3.08",
+   "document_key": "BR_CVM_019100|ITR|2012-03-31|1|16456",
+   "documento_seguinte": "BR_CVM_019100|ITR|2012-06-30|1|19878"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|1|83441",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|1|83441",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|1|83441",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|1|83441",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|1|83441",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|1|83441",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|3|90012"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|5|90790"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|3|90012"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|5|90790"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|3|90012"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|2|89998",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|5|90790"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|3|90011",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|3|90011",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|3|90011",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|3|90011",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|3|90011",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|2|90006"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|3|90011",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|4|90516"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|4|90515",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|1|86581"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|4|90515",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|1|86581"
+  },
+  {
+   "company_id": "BR_CVM_021067",
+   "account_code": "3.11.01",
+   "document_key": "BR_CVM_021067|ITR|2019-03-31|4|90515",
+   "documento_seguinte": "BR_CVM_021067|ITR|2019-06-30|1|86581"
+  },
+  {
+   "company_id": "BR_CVM_022187",
+   "account_code": "3.07",
+   "document_key": "BR_CVM_022187|ITR|2020-03-31|1|93166",
+   "documento_seguinte": "BR_CVM_022187|ITR|2020-06-30|1|95623"
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "account_code": "3.01",
+   "document_key": "BR_CVM_022608|ITR|2014-03-31|1|37801",
+   "documento_seguinte": "BR_CVM_022608|ITR|2014-06-30|1|40627"
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "account_code": "3.05",
+   "document_key": "BR_CVM_022608|ITR|2014-03-31|1|37801",
+   "documento_seguinte": "BR_CVM_022608|ITR|2014-06-30|1|40627"
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "account_code": "3.07",
+   "document_key": "BR_CVM_022608|ITR|2014-03-31|1|37801",
+   "documento_seguinte": "BR_CVM_022608|ITR|2014-06-30|1|40627"
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "account_code": "3.08",
+   "document_key": "BR_CVM_022608|ITR|2014-03-31|1|37801",
+   "documento_seguinte": "BR_CVM_022608|ITR|2014-06-30|1|40627"
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "account_code": "3.09",
+   "document_key": "BR_CVM_022608|ITR|2014-03-31|1|37801",
+   "documento_seguinte": "BR_CVM_022608|ITR|2014-06-30|1|40627"
+  },
+  {
+   "company_id": "BR_CVM_022608",
+   "account_code": "3.11",
+   "document_key": "BR_CVM_022608|ITR|2014-03-31|1|37801",
+   "documento_seguinte": "BR_CVM_022608|ITR|2014-06-30|1|40627"
+  }
+ ],
+ "pico_mb": 1455,
+ "segundos": 8.2
+}

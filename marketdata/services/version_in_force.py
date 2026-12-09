@@ -113,8 +113,8 @@ def _later_differs(side, guard, after, cutoff):
             raise NotReread('both_sides_restated_later_document_differs')
 
 
-def _walk(node, known, guard, cutoff, used, origins, trace):
-    """The change of the value of ``node``; ``known`` is its accepted value where the calculation records it."""
+def _walk(node, known, guard, cutoff, used, origins, trace, row=_row):
+    """The change of the value of ``node``; ``known`` is its accepted value where the calculation records it. ``row`` gives the change of one row."""
     if not isinstance(node, dict):
         raise NotReread('calculation_node_unknown')
     if node.get('method') == 'reported' and isinstance(node.get('equivalent_candidates'), list):
@@ -122,7 +122,7 @@ def _walk(node, known, guard, cutoff, used, origins, trace):
             raise NotReread('calculation_node_unknown')
         changes = set()
         for origin in node['equivalent_candidates']:
-            change, new = _row(origin, known, guard, cutoff, used, trace)
+            change, new = row(origin, known, guard, cutoff, used, trace)
             changes.add(change)
             origins.add(new)
         if len(changes) != 1:
@@ -145,7 +145,7 @@ def _walk(node, known, guard, cutoff, used, origins, trace):
         else:
             values = [None] * len(active)
         sides = [{'changed': [], 'leaves': [], 'proofs': trace['proofs']} for _ in active]
-        total = sum((w * _walk(i, v, guard, cutoff, used, origins, side) for (w, i, _), v, side in zip(active, values, sides)), Decimal(0))
+        total = sum((w * _walk(i, v, guard, cutoff, used, origins, side, row) for (w, i, _), v, side in zip(active, values, sides)), Decimal(0))
         moved = [d for side in sides for d in side['changed']]
         if node.get('method') in DIFFERENCES and moved and any(not side['changed'] for side in sides):
             for side in sides:
@@ -160,15 +160,17 @@ def _walk(node, known, guard, cutoff, used, origins, trace):
         return total
     for selected in ('reported', 'selected'):  # resolve_quarter: the reported quarter kept, the other route rejected
         if isinstance(node.get(selected), dict) and 'method' not in node and 'inputs' not in node:
-            return _walk(node[selected], known, guard, cutoff, used, origins, trace)
+            return _walk(node[selected], known, guard, cutoff, used, origins, trace, row)
     raise NotReread('calculation_node_unknown')
 
 
-def reread(part, calculation_text, guard, cutoff):
+def reread(part, calculation_text, guard, cutoff, row=_row):
     """The quarter ``part`` computed again at ``cutoff``: (value, canonical components, component documents, rows that changed, proofs of the
     sides of a difference that did not change).
 
-    ``guard``: the ``reread_in_force`` of the superseded-version guard; ``calculation_text``: the quarter's calculation_json."""
+    ``guard``: the ``reread_in_force`` of the superseded-version guard; ``calculation_text``: the quarter's calculation_json. ``row``: what gives
+    the change of one row and the canonical_id it is then read from (the version in force; the accepted quarters pass their own for the first
+    quarter the next ITR implies, with a guard of the same shape)."""
     cutoff = str(cutoff)[:10]
     documents = list(part.get('component_documents') or [])
     if any(d in guard['undated'] for d in documents):
@@ -179,7 +181,7 @@ def reread(part, calculation_text, guard, cutoff):
     used, origins, trace = set(), set(), {'changed': [], 'leaves': [], 'proofs': []}
     if known is None:
         raise NotReread('accepted_value_not_recorded')
-    value = known + _walk(json.loads(calculation_text), known, guard, cutoff, used, origins, trace)
+    value = known + _walk(json.loads(calculation_text), known, guard, cutoff, used, origins, trace, row)
     if not value.is_finite():
         raise NotReread('value_not_finite')
     in_force = []
