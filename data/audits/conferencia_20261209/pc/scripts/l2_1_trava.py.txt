@@ -1,0 +1,43 @@
+"""Parte L2, passo 1: PR 24 (claude/dois-lados-reapresentados-20261209, 1160ee0). Monta a trava como a J1 (flow_rows sobre as seis tabelas da
+rodada4, superseded, in_force, proofs, guard), com a chave block_both_sides_when_later_differs ligada (a regra do branch) e desligada (a mesma
+regra sem a chave), e compara com a trava da J (guard_j.json, PR 21). Só leitura; cwd = worktree em 1160ee0; saídas fora do repositório."""
+import json, sys, time
+from pathlib import Path
+import psutil
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import superseded
+from marketdata.live.update import STAGES, VARIANTS
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4'); INS = R4 / 'insumos'
+OUT = Path('C:/motor_execucoes/conferencia_20261209_n2l2/saida/parte_l2'); OUT.mkdir(parents=True, exist_ok=True)
+J = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_j')
+proc = psutil.Process()
+res = {}
+rule = superseded.settings(Path('.'))
+res['regra'] = {k: v for k, v in rule.items() if k != 'decisao'}
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+TABLES = [INS / f'{stage}_candidate_accounts_v17{suffix}.parquet' for suffix in VARIANTS.values() for stage in STAGES]
+t0 = time.perf_counter()
+flows = superseded.flow_rows(TABLES, docs, rule)
+rep = superseded.superseded(docs, flows, rule)
+inf = superseded.in_force(docs, flows, rep, rule)
+inf['proofs'] = superseded.proofs(TABLES, docs, flows, inf, rule)
+G_on = superseded.guard(rep, rule, inf)
+rule_off = {**rule, 'block_both_sides_when_later_differs': False}
+G_off = superseded.guard(rep, superseded.validate(rule_off), inf)
+res['segundos'] = round(time.perf_counter() - t0, 1)
+for nome, G in (('ligada', G_on), ('desligada', G_off)):
+    text = json.dumps(G, sort_keys=True)
+    (OUT / f'guard_l2_{nome}.json').write_text(text, encoding='utf8')
+    res[f'trava_{nome}'] = {'version': G['version'], 'bytes_json_sort_keys': len(text.encode()), 'bytes_indent1': len(json.dumps(G, ensure_ascii=False, indent=1).encode()),
+                            'marca': G['reread_in_force'].get('block_both_sides_when_later_differs')}
+old = json.loads((J / 'guard_j.json').read_text('utf8'))
+RR, ORR = G_on['reread_in_force'], old['reread_in_force']
+res['controle_J'] = {'superseded_igual': G_on['superseded'] == old['superseded'], 'versions_igual': RR['versions'] == ORR['versions'], 'rows_igual': RR['rows'] == ORR['rows'],
+                     'undated_igual': RR['undated'] == ORR['undated'], 'proofs_igual': RR['proofs'] == ORR['proofs'], 'chaves_novas': sorted(set(RR) - set(ORR)),
+                     'version_J': old['version'], 'bytes_J': len(json.dumps(old, sort_keys=True).encode()),
+                     'desligada_igual_a_J_menos_version': {k: v for k, v in G_off.items() if k != 'version'} == {k: v for k, v in old.items() if k != 'version'}}
+res['pico_MB'] = proc.memory_info().peak_wset // 2**20
+(OUT / 'resumo_l2_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
