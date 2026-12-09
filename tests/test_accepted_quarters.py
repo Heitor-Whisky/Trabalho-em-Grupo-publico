@@ -342,6 +342,154 @@ def test_the_superseded_guard_does_not_touch_a_line_with_a_valid_route_and_a_mal
             apply_contract(pl.DataFrame(rows), c)
 
 
+REREAD = 'accepted_quarter_reread_in_version_in_force_at_cutoff'
+
+
+def _reread_fixture(mode='accepted_series_complete', later=('20', 'annual-v2'), filed='2023-03-09', calculation=None, undated=(),
+                    proof=(['2023-08-10', '35', 'nine-next-year'],)):
+    # 014346 in 2024-09 (09/12/2026): the fourth quarter is the annual minus the nine months; the annual was refiled before the cell's cutoff
+    rows, c = fixture(); c['accepted_quarters']['mode'] = mode
+    c['accepted_quarters']['superseded_version_guard'] = {'version': 'g', 'superseded': {'2022-12-31': filed}, 'reread_in_force': {
+        'versions': {'2022-12-31': [[filed, 'DFP-v2']]}, 'undated': list(undated),
+        # the nine months, which no version changed, are repeated by a document filed after the new annual and before the cell's cutoff
+        'proofs': {'of': {'nine': 0}, 'lists': [list(proof)]},
+        'rows': {'annual': {'document_key': '2022-12-31', 'value': '25', 'later': [list(later)]}}}}
+    leaf = lambda *ids: {'method': 'reported', 'equivalent_candidates': list(ids)}
+    rows[0]['calculation_json'] = json.dumps(calculation or {'method': 'annual_minus_nine_months', 'weights': [1, -1], 'inputs': [leaf('annual'), leaf('nine')],
+        'operand_status': [{'selected': True, 'reasons': [], 'origins': ['annual'], 'value': '25'}, {'selected': True, 'reasons': [], 'origins': ['nine'], 'value': '35'}]})
+    return rows, c
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+def test_a_quarter_of_a_superseded_document_is_computed_again_from_the_version_in_force(mode):
+    rows, c = _reread_fixture(mode)
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 55 and r['formula'] == 'sum_four_accepted_observation_quarters' and REREAD in r['calculation_warnings']  # 20 - 35 in place of 25 - 35
+    assert 'DFP-v2' in r['component_documents'] and '2022-12-31' not in r['component_documents']
+    assert 'annual-v2' in r['canonical_components'] and 'nine' in r['canonical_components'] and 'annual' not in r['canonical_components']
+    candidate = json.loads(r['calculation_json'])['accepted_quarters_candidate']
+    assert candidate['decision'] == 'selected' and candidate['blockers'] == [] and candidate['superseded_documents'] == {'2022-12-31': '2023-03-09'}
+    assert candidate['reread_in_version_in_force'] == [{'reference_date': '2022-12-31', 'accepted_value_decimal': '-10', 'value_decimal': '-15',
+        'canonical_components': ['annual-v2', 'nine'], 'component_documents': ['DFP-v2'], 'rows_changed': ['annual'],
+        'unchanged_side_proven': [{'rows': ['nine'], 'proven_by': 'nine-next-year', 'filed': '2023-08-10', 'after': '2023-03-09'}]}]
+    assert candidate['components'][0]['value'] == -10 and last(out, 'margin')['value'] == .55
+    # the reported quarter the engine kept against a rejected difference, and a row that no later version changes
+    rows, c = _reread_fixture(mode, calculation={'reported': {'method': 'reported', 'equivalent_candidates': ['other']}, 'rejected_derivation': {'method': 'x'}})
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 60 and REREAD in r['calculation_warnings'] and 'DFP-v2' in r['component_documents']
+
+
+@pytest.mark.parametrize('change,cause', [
+    ({'later': (None, None)}, 'row_absent_or_unavailable_in_version_in_force'),
+    ({'undated': ('2022-12-31',)}, 'later_version_without_filing_date'),
+    ({'calculation': {'method': 'something_else', 'inputs': []}}, 'calculation_node_unknown'),
+    # two operands without their recorded values: the accepted value of the row that changes cannot be checked
+    ({'calculation': {'method': 'cash_ppe_plus_intangibles', 'weights': [1, 1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']},
+                                                                                              {'method': 'reported', 'equivalent_candidates': ['nine']}]}},
+     'accepted_value_of_changed_row_not_recorded'),
+    ({'calculation': {'method': 'd', 'weights': [1, -1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']}, {'method': 'reported', 'equivalent_candidates': ['nine']}],
+                      'operand_status': [{'value': '26'}, {'value': '35'}]}}, 'recorded_value_not_reproduced_by_its_operands'),
+    ({'calculation': {'method': 'd', 'weights': [1, -1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']}, {'method': 'reported', 'equivalent_candidates': ['nine']}],
+                      'operand_status': [{'value': '24'}, {'value': '34'}]}}, 'row_value_differs_from_the_accounts_table'),
+    ({'calculation': {'method': 'd', 'weights': [1, -1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual', 'twin']}, {'method': 'reported', 'equivalent_candidates': ['nine']}],
+                      'operand_status': [{'value': '25'}, {'value': '35'}]}}, 'rows_of_one_window_disagree_in_version_in_force')])
+def test_a_quarter_that_cannot_be_computed_again_keeps_the_sum_blocked_with_its_cause(change, cause):
+    rows, c = _reread_fixture(**change)
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and SUPERSEDED in r['reasons']
+    candidate = json.loads(r['calculation_json'])['accepted_quarters_candidate']
+    assert SUPERSEDED in candidate['blockers'] and candidate['not_reread_in_version_in_force'] == {'reference_date': '2022-12-31', 'cause': cause}
+    assert candidate['value_decimal'] == '60'  # the blocked sum stays visible
+
+
+def test_the_version_in_force_follows_the_cutoff_and_a_malformed_list_is_refused():
+    rows, c = _reread_fixture(proof=(['2023-08-10', '99', 'old'], ['2023-10-15', '35', 'nine-next-year'], ['2023-12-05', '1', 'late']))
+    c['accepted_quarters']['superseded_version_guard']['reread_in_force']['versions']['2022-12-31'] = [['2023-03-09', 'DFP-v2'], ['2023-10-01', 'DFP-v3'], ['2023-12-01', 'DFP-v4']]
+    c['accepted_quarters']['superseded_version_guard']['reread_in_force']['rows']['annual']['later'] = [['20', 'annual-v2'], ['22', 'annual-v3'], ['99', 'annual-v4']]
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 57 and 'DFP-v3' in r['component_documents'] and 'annual-v3' in r['canonical_components']  # the third version, filed before 2023-11-01
+    good = {'versions': {}, 'rows': {}, 'undated': []}
+    for bad in ({'versions': {}, 'rows': {}}, {'versions': {}, 'rows': {'x': {'document_key': 'd', 'later': []}}, 'undated': []},
+                good, good | {'proofs': {'of': {'x': 0}, 'lists': []}}, good | {'proofs': {'of': {}, 'lists': [[['2023', '1', 'x']]]}},  # the guard before the proofs: prepare again
+                {'versions': {'d': [['2023-01-01', 'e']]}, 'rows': {'x': {'document_key': 'd', 'value': '1', 'later': []}}, 'undated': []}):
+        rows, c = _reread_fixture()
+        c['accepted_quarters']['superseded_version_guard']['reread_in_force'] = bad
+        with pytest.raises(ValueError):
+            apply_contract(pl.DataFrame(rows), c)
+
+
+def _annual_minus_nine():
+    leaf = lambda *ids: {'method': 'reported', 'equivalent_candidates': list(ids)}
+    return {'method': 'annual_minus_nine_months', 'weights': [1, -1], 'inputs': [leaf('annual'), leaf('nine')],
+            'operand_status': [{'selected': True, 'reasons': [], 'origins': ['annual'], 'value': '25'}, {'selected': True, 'reasons': [], 'origins': ['nine'], 'value': '35'}]}
+
+
+@pytest.mark.parametrize('calculation,accepted,expected', [
+    # conference of 09/12/2026 on the trail: the engine wraps the quarter in the indicator's node, which records weights and no operand values
+    ({'method': 'mapped:ebit', 'weights': [1], 'inputs': [_annual_minus_nine()], 'mapping_source': 'x', 'codes': ['3.05']}, -10, 55),
+    ({'method': 'mapped:income_tax', 'weights': [-1], 'inputs': [_annual_minus_nine()], 'mapping_source': 'x'}, 10, 85),  # the sign of the mapping
+    ({'method': 'DVA_result_DDA_primary_with_statement_scope_checks', 'weights': [1, 0, 0], 'inputs': [_annual_minus_nine(), {'method': 'validator'}, {'x': 1}]}, -10, 55),
+    ({'method': 'cash_ppe_plus_intangibles', 'weights': [1, 1], 'inputs': [_annual_minus_nine(), {'method': 'reported', 'equivalent_candidates': ['other']}]}, -10, 55),
+    ({'method': 'mapped:ebit', 'weights': [1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']}]}, 25, 90)])
+def test_the_nodes_the_engine_writes_around_a_quarter_are_read_by_their_weights(calculation, accepted, expected):
+    rows, c = _reread_fixture(calculation=calculation)
+    rows[0].update(value=accepted, value_decimal=str(accepted))
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == expected and REREAD in r['calculation_warnings']
+
+
+@pytest.mark.parametrize('proof,cause', [
+    ((), 'unchanged_side_of_difference_without_later_row_at_cutoff'),
+    ((['2023-03-09', '35', 'same-day'],), 'unchanged_side_of_difference_without_later_row_at_cutoff'),  # filed with the new annual: not after it
+    ((['2023-02-01', '35', 'before'], ['2023-11-02', '35', 'after-cutoff']), 'unchanged_side_of_difference_without_later_row_at_cutoff'),
+    ((['2023-05-01', '35', 'first'], ['2023-08-10', '12', 'next-year']), 'unchanged_side_of_difference_differs_in_later_document'),  # the latest counts
+    ((['2023-08-10', None, None],), 'unchanged_side_of_difference_later_row_ambiguous')])
+def test_a_difference_with_one_side_changed_is_read_again_only_with_proof_of_the_other_side(proof, cause):
+    # researcher's decision of 09/12/2026 ("Só com prova dos nove meses"): 015539, the annual refiled in another presentation minus the nine
+    # months of the ITR that was not refiled gave -2,148,915 thousand of intangible capex; 014346 2024-09: the ITR of the next year brings
+    # the nine months as 585,473 thousand, not the 742,276 of the accepted ITR
+    rows, c = _reread_fixture(proof=proof)
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and SUPERSEDED in r['reasons']
+    candidate = json.loads(r['calculation_json'])['accepted_quarters_candidate']
+    assert candidate['not_reread_in_version_in_force'] == {'reference_date': '2022-12-31', 'cause': cause}
+
+
+def test_the_proof_is_asked_only_of_a_difference_with_exactly_one_side_changed():
+    guard = lambda c: c['accepted_quarters']['superseded_version_guard']['reread_in_force']
+    # the row of the unchanged side has no list at all (a comparative column, an account far from the guard)
+    rows, c = _reread_fixture(); guard(c)['proofs'] = {'of': {}, 'lists': []}
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] is None
+    # both sides change: nothing to prove (the two documents were refiled)
+    rows, c = _reread_fixture(); guard(c)['proofs'] = {'of': {}, 'lists': []}
+    guard(c)['versions']['ITR'] = [['2023-04-01', 'ITR-v2']]; guard(c)['rows']['nine'] = {'document_key': 'ITR', 'value': '35', 'later': [['33', 'nine-v2']]}
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] == 57  # 20 - 33 in place of 25 - 35
+    # the other document was refiled with the same nine months before the new annual: it did not change, and its later version is not a proof
+    rows, c = _reread_fixture(proof=(['2023-02-01', '35', 'nine-v2'],))
+    guard(c)['versions']['ITR'] = [['2023-02-01', 'ITR-v2']]; guard(c)['rows']['nine'] = {'document_key': 'ITR', 'value': '35', 'later': [['35', 'nine-v2']]}
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] is None
+    # the new annual repeats the number of the row at this cutoff (it changes in a version after it): no side changes, nothing to prove
+    rows, c = _reread_fixture(later=('25', 'annual-v2')); guard(c)['proofs'] = {'of': {}, 'lists': []}
+    guard(c)['versions']['2022-12-31'].append(['2023-12-01', 'DFP-v3']); guard(c)['rows']['annual']['later'].append(['20', 'annual-v3'])
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] == 60
+    # a quarter that is not a difference (the quarter alone of the ITR) is read again without proof
+    rows, c = _reread_fixture(calculation={'method': 'mapped:ebit', 'weights': [1], 'inputs': [{'method': 'reported', 'equivalent_candidates': ['annual']}]})
+    guard(c)['proofs'] = {'of': {}, 'lists': []}; rows[0].update(value=25, value_decimal='25')
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] == 90
+    # a sum of two rows of the same period is not a difference of two periods
+    rows, c = _reread_fixture(calculation={'method': 'cash_ppe_plus_intangibles', 'weights': [1, 1], 'inputs': [
+        {'method': 'reported', 'equivalent_candidates': ['annual']}, {'method': 'reported', 'equivalent_candidates': ['nine']}],
+        'operand_status': [{'value': '25'}, {'value': '35'}]})
+    guard(c)['proofs'] = {'of': {}, 'lists': []}; rows[0].update(value=60, value_decimal='60')
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert last(out)['value'] == 125
+
+
 CONTRADICTED = 'accumulated_route_year_to_date_contradicted_by_own_document'
 ACCUMULATED = 'prior_annual_plus_current_ytd_minus_prior_ytd'
 

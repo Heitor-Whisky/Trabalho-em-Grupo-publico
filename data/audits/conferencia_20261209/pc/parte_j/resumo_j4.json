@@ -1,0 +1,41 @@
+{
+ "leitura_contrato_s": {
+  "A": 0.002,
+  "J": 0.057
+ },
+ "companhias": {
+  "BR_CVM_015539": {
+   "linhas": 9954,
+   "s_A": 3.802,
+   "s_J": 3.763,
+   "us_por_linha_A": 382.0,
+   "us_por_linha_J": 378.0,
+   "linhas_que_mudam_A_para_J": 78
+  },
+  "BR_CVM_024392": {
+   "linhas": 5688,
+   "s_A": 0.865,
+   "s_J": 0.924,
+   "us_por_linha_A": 152.1,
+   "us_por_linha_J": 162.5,
+   "linhas_que_mudam_A_para_J": 56
+  },
+  "BR_CVM_014346": {
+   "linhas": 9954,
+   "s_A": 1.598,
+   "s_J": 1.717,
+   "us_por_linha_A": 160.6,
+   "us_por_linha_J": 172.5,
+   "linhas_que_mudam_A_para_J": 9
+  },
+  "BR_CVM_022187": {
+   "linhas": 9954,
+   "s_A": 1.722,
+   "s_J": 1.727,
+   "us_por_linha_A": 173.0,
+   "us_por_linha_J": 173.5,
+   "linhas_que_mudam_A_para_J": 40
+  }
+ },
+ "pico_MB": 3897
+}

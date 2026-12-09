@@ -1,6 +1,7 @@
 {
  "version": "versao_substituida_20261209",
- "decisao": "Achado da conferência da rota única da DRE (08/12/2026, 014346 em 2024-09) e decisão do pesquisador de 08/12/2026 de que o documento reapresentado vale pela versão 1 só até a reapresentação: a soma dos trimestres aceitos não entra quando um documento dela foi substituído, até o corte da linha, por versão que muda algum número das demonstrações de fluxo. A linha fica sem valor por essa rota, com causa. Forma da regra confirmada pelo pesquisador em 09/12/2026 (cartão \"Só se a versão nova muda número\"): a versão que repete os números não barra.",
+ "decisao": "Achado da conferência da rota única da DRE (08/12/2026, 014346 em 2024-09) e decisão do pesquisador de 08/12/2026 de que o documento reapresentado vale pela versão 1 só até a reapresentação: a soma dos trimestres aceitos não entra quando um documento dela foi substituído, até o corte da linha, por versão que muda algum número das demonstrações de fluxo. A linha fica sem valor por essa rota, com causa. Forma da regra confirmada pelo pesquisador em 09/12/2026 (cartão \"Só se a versão nova muda número\"): a versão que repete os números não barra. Decisão de 09/12/2026 (cartão \"Recuperar com a versão nova\"): o trimestre de um documento substituído é refeito pela mesma conta, com as mesmas linhas lidas na última versão de cada documento entregue até o corte (reread_in_force); o que não pode ser refeito continua barrado. Decisão de 09/12/2026 (cartão \"Só com prova dos nove meses\"): o trimestre que é diferença de dois períodos, quando a versão vigente só muda um dos lados, só é relido se um documento entregue depois dela e até o corte repete o valor do lado que não mudou.",
  "statements": ["DRE", "DFC_MI", "DFC_MD", "DVA"],
- "only_when_changed": true
+ "only_when_changed": true,
+ "reread_in_force": true
 }

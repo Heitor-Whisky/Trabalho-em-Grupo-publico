@@ -1,0 +1,63 @@
+"""Parte J1: PR 21 (claude/versao-vigente-20261209, 1c605f8). Monta a trava como o update._revenue_breaks da branch: flow_rows() sobre as seis
+tabelas de contas da rodada4 (na ordem de update.py), superseded(), in_force(), proofs() e guard(). Mede tempo e memória de cada passo, os bytes da
+trava e do contrato de reintegração com ela (indent=1, como o update.py grava), e quantas linhas em ``of`` e quantas listas. Controle: versions,
+rows, undated e superseded iguais aos da trava da F2.1 (guard_6tabelas.json, e1999dd5). Só leitura; cwd = clone em 1c605f8."""
+import copy, json, sys, time
+from collections import Counter
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.live import superseded
+from marketdata.live.update import STAGES, VARIANTS
+from marketdata.services.accepted_quarters import validate_accepted_settings
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+INS = R4 / 'insumos'
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_j')
+F2 = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f2')
+proc = psutil.Process()
+mb = lambda: {'rss': proc.memory_info().rss // 2**20, 'pico': proc.memory_info().peak_wset // 2**20}
+res = {'memoria_inicio_MB': mb()}
+rule = superseded.settings(Path('.'))
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+TABLES = [INS / f'{stage}_candidate_accounts_v17{suffix}.parquet' for suffix in VARIANTS.values() for stage in STAGES]
+t = {}
+s = time.perf_counter(); flows = superseded.flow_rows(TABLES, docs, rule); t['flow_rows'] = time.perf_counter() - s; res['memoria_apos_flow_rows_MB'] = mb()
+s = time.perf_counter(); rep = superseded.superseded(docs, flows, rule); t['superseded'] = time.perf_counter() - s
+s = time.perf_counter(); inf = superseded.in_force(docs, flows, rep, rule); t['in_force'] = time.perf_counter() - s
+s = time.perf_counter(); pr = superseded.proofs(TABLES, docs, flows, inf, rule); t['proofs'] = time.perf_counter() - s; res['memoria_apos_proofs_MB'] = mb()
+inf['proofs'] = pr
+s = time.perf_counter(); G = superseded.guard(rep, rule, inf); t['guard'] = time.perf_counter() - s
+res['segundos'] = {k: round(v, 2) for k, v in t.items()}
+text = json.dumps(G, sort_keys=True)
+(OUT / 'guard_j.json').write_text(text, encoding='utf8')
+old = json.loads((F2 / 'guard_6tabelas.json').read_text('utf8'))
+RR, ORR = G['reread_in_force'], old['reread_in_force']
+res['controle_F2_1'] = {'superseded_igual': G['superseded'] == old['superseded'], 'versions_igual': RR['versions'] == ORR['versions'],
+                        'rows_igual': RR['rows'] == ORR['rows'], 'undated_igual': RR['undated'] == ORR['undated'],
+                        'chaves_novas': sorted(set(RR) - set(ORR)), 'version_antiga': old['version'], 'version_nova': G['version']}
+lens = [len(x) for x in pr['lists']]
+res['proofs'] = {'linhas_em_of': len(pr['of']), 'listas': len(pr['lists']), 'entradas_nas_listas': sum(lens),
+                 'tamanho_das_listas': dict(sorted(Counter(lens).items())), 'entradas_ambiguas': sum(1 for x in pr['lists'] for e in x if e[1] is None),
+                 'listas_com_ambigua': sum(1 for x in pr['lists'] if any(e[1] is None for e in x)),
+                 'linhas_por_lista_max': max(Counter(pr['of'].values()).values()) if pr['of'] else 0,
+                 'bytes_proofs_compacto': len(json.dumps(pr).encode()), 'bytes_proofs_sort_keys': len(json.dumps(pr, sort_keys=True).encode())}
+res['trava'] = {'bytes_json_sort_keys': len(text.encode()), 'bytes_F2_1': len(json.dumps(old, sort_keys=True).encode()),
+                'bytes_indent1': len(json.dumps(G, ensure_ascii=False, indent=1).encode())}
+# contrato de reintegração (pit) com a trava, como o update.py grava (indent=1), e o custo da validação
+A = json.loads((INS / 'dependency_contract_reintegracao_v17.json').read_text('utf8'))
+B = copy.deepcopy(A); B['accepted_quarters']['superseded_version_guard'] = G
+B0 = copy.deepcopy(A); B0['accepted_quarters']['superseded_version_guard'] = old
+for name, c in (('sem_trava', A), ('com_trava_F2_1', B0), ('com_trava_J', B)):
+    res.setdefault('contrato_bytes_indent1', {})[name] = len(json.dumps(c, ensure_ascii=False, indent=1).encode())
+s = time.perf_counter(); validate_accepted_settings(B['accepted_quarters']); first = time.perf_counter() - s
+s = time.perf_counter()
+for _ in range(100):
+    validate_accepted_settings(B['accepted_quarters'])
+again = (time.perf_counter() - s) / 100
+s = time.perf_counter(); C2 = json.loads(json.dumps(B['accepted_quarters'])); validate_accepted_settings(C2); fresh = time.perf_counter() - s
+res['validacao_s'] = {'primeira': round(first, 4), 'repetida_media': round(again, 6), 'copia_nova_com_json_loads': round(fresh, 4)}
+(OUT / 'contrato_pit_com_trava_j.json').write_text(json.dumps(B, ensure_ascii=False), encoding='utf8')
+res['memoria_fim_MB'] = mb()
+(OUT / 'resumo_j1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

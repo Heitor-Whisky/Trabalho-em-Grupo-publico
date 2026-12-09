@@ -1,0 +1,29 @@
+{
+ "nos": 521,
+ "em_of": 521,
+ "fora_de_of": 0,
+ "estado_trava": {
+  "sem_prova": 409,
+  "difere": 108,
+  "igual": 4
+ },
+ "estado_H": {
+  "sem_prova": 409,
+  "difere": 108,
+  "igual": 4
+ },
+ "estado_diverge": 0,
+ "prova_igual_a_da_H (data, valor, documento)": 112,
+ "prova_diferente_da_da_H": 0,
+ "sem_prova_por_motivo": {
+  "so_depois_do_corte": 389,
+  "so_no_mesmo_dia": 20
+ },
+ "nos_com_entrada_no_mesmo_dia_da_versao_nova": 40,
+ "tamanho_das_listas_destes_nos": {
+  "2": 394,
+  "3": 111,
+  "4": 4,
+  "5": 12
+ }
+}

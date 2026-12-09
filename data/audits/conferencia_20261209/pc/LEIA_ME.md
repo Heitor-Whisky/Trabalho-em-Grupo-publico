@@ -788,3 +788,39 @@ O relatório completo está em `parte_i/LEIA_ME.md`, e os scripts em `scripts/i*
      mais 44 linhas TTM, das quais 34 perdem o valor.
   3. **D3:** no 3º trimestre do exercício, a contradição nunca é desempatada.
   4. **D4:** fora da regra, o 1T26 da 004448 está com o sinal trocado.
+
+## Parte I2: reconferência do PR 20 depois da correção de D1 e D2 (e0a065e)
+
+O relatório completo está em `parte_i2/LEIA_ME.md`, e os scripts em `scripts/i2_*.py.txt`.
+
+- **D1 corrigido.** As 17 linhas repetidas que a trava passou a levar são exatamente os 17 gêmeos da parte I. Nenhuma linha entra sem dever.
+  - A 004448 em 2026-06 deixa de receber −9,5 bi. Fica com a soma, −2.806.451, que também está errada (D4).
+  - Na reapresentada, a 004448 em 2025-06 volta ao valor certo, −4.327.487.
+- **D2 corrigido só em parte.** A 020036 em 2022-09 e 2022-12 é preenchida pela rota nova, com o valor certo. A 008893 (2023-09 e 2024-03, e
+  2023-06 na reapresentada) continua vazia.
+  - Causa: `_hard_evidence` acha, dentro da soma barrada, a derivação rejeitada do trimestre, e isso vira o alerta
+    `existing_ttm_scope_or_conflict_requires_resolution`, que o ramo novo exige ausente.
+  - Das 44 linhas da cascata da DRE, 14 ainda perdem valor (6 não nulas) no PIT. Na reapresentada, que agora a trava alcança, a 008893
+    perde 24 TTM (12 não nulas) que estavam certas com as regras do branch.
+- **Linha refeita.** Três vereditos `accumulated_wrong`, todos de acordo com o documento: 020036 em 09/05/2023, 003077 em 14/11/2023 e 019739
+  em 11/08/2025. Nenhum vira o veredito do ITR seguinte.
+  - No PIT, `true` e `false` dão os mesmos valores. Na reapresentada, `false` derruba 3 valores certos da 003077 pela rota da DRE.
+- **Custo.** O preparo leva 2,2 s, com pico de 1,15 GB. A trava tem 5.119 bytes (6.245 a mais no contrato com `indent=1`).
+
+## Parte J: conferência do PR 21, "só com prova do lado que não mudou" (1c605f8)
+
+O relatório completo está em `parte_j/LEIA_ME.md`, e os scripts em `scripts/j*.py.txt`.
+
+- **O motor reproduz a medição H sem nenhuma divergência.**
+  - Trimestres: 4 H-igual, 107 H-difere e 406 H-sem-prova, um a um.
+  - Células: 235 liberadas (164 na base) e 507 barradas, célula a célula.
+  - As 112 provas são as mesmas da H em data, valor e documento.
+  - Nenhuma célula liberada usa trimestre que a regra H barra.
+  - A comparação de células é recomposta a partir do `reread`, como na H. De ponta a ponta (`apply_contract`) conferi as 63 células das 4
+    companhias dos casos-âncora, e todas batem.
+- **Os quatro casos-âncora dão o esperado.** 015539 e 024392 ficam barradas, 014346 fica barrada por diferir, e 022187 é liberada com 142.285 mil.
+- **Custo.**
+  - A trava vai de 2,0 MB para 11,8 MB, e o contrato com `indent=1` passa de 2,96 MB para 16,25 MB.
+  - `of` tem 37.850 linhas, em 28.607 listas.
+  - O preparo leva 4,2 s, com pico de 2,1 GB.
+  - Na execução, o custo por linha sobe no máximo 7%.

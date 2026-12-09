@@ -41,17 +41,30 @@ desempata, na data de entrega dele. Medi com `true` (a regra do commit) e com `f
    - **Efeito na reapresentada:** com `false`, a 003077 e a 020036 ficam `undecided` para sempre. Em `Bf` as somas são trocadas pela rota do
      acumulado com o mesmo valor; em `Df` a rota única da DRE derruba três valores certos da 003077 (`net_income_owners_ttm` 2022-09 −20.965,
      2023-03 9.405, 2023-06 48.007, motivo `dre_follower_without_value_on_leader_route`). Com `true` nada disso acontece. **`true` é melhor.**
-4. **Contagens (PIT).** 14 TTM retiradas e 2 trocadas por valor certo (A→B); 13 retiradas e 2 trocadas (C→D). Contra o documento, nas variáveis de
-   resultado:
-   - A→B: retirados 6 certos (003077 2022-09; 004448 2025-06 ×2; 019739 2024-06; 020036 2022-03; 024848 2023-06), 3 errados (008893 ×3), 3 sem
-     prova (010472); trocados 2 errados por certos (020036 2022-09 e 2022-12). Na parte I eram 6 certos, 5 errados e 3 sem prova retirados.
-   - C→D: retirados 3 errados (004448 2025-06 ×2, 020036 2022-03), 6 certos (008893 ×3, 003077, 019739, 024848), 4 sem prova (010472 ×4,
-     com a 2016-06 que vinha do gêmeo); trocados 2 errados por outros errados (004448 2026-06, D4).
-5. **Rota única da DRE.** Das 44 linhas TTM da cascata da parte I, 22 ainda mudam e 14 ainda perdem valor (6 não nulos), todas na 008893 em
-   2023-09 e 2024-03. As da 020036 voltaram, porque o income_tax foi preenchido.
-6. **Custo.** Passo 1: 2,2 s, pico 1,15 GB (company_rows 0,45 s; extend 0,04 s). A trava tem 5.119 bytes compacta (5.840 com `indent=1`) com `true`,
-   4.889 com `false`; dentro do contrato acrescenta 6.245 bytes com `indent=1` (eram 3.948). Passo 3: 173 s e pico de 4,6 GB para 8 companhias ×
-   2 visões × 6 contratos.
+4. **Contagens (PIT), na mesma base da parte I (células marcadas pela trava).**
+   - **A→B: 12 valores retirados e 2 trocados.** Retirados: 6 certos (003077 2022-09; 004448 2025-06 ×2; 019739 2024-06; 020036 2022-03;
+     024848 2023-06), 3 errados (008893 ×3) e 3 sem prova (010472). Trocados: 2 errados por certos (020036 2022-09 e 2022-12). Na parte I eram 14
+     retirados: 6 certos, 5 errados e 3 sem prova.
+   - **Correção do relato parcial:** os "14 retirados" que mandei antes contam todas as linhas TTM que mudam, não só as marcadas. Os 2 a mais
+     são `net_margin_ttm` e `roa_ttm` da 004448 em 2025-06, derivados do lucro certo que sai.
+   - **C→D: 13 retirados e 2 trocados** entre as marcadas (39 TTM retiradas contando a cascata). Retirados: 3 errados (004448 2025-06 ×2,
+     020036 2022-03), 6 certos (008893 ×3, 003077, 019739, 024848) e 4 sem prova (010472 ×4, incluída a 2016-06 que vinha do gêmeo). Trocados: 2
+     errados por outros errados (004448 2026-06, D4).
+5. **Rota única da DRE.**
+   - **PIT.** Das 44 linhas TTM da cascata da parte I, 22 ainda mudam e 14 ainda perdem valor (6 não nulos), todas na 008893 em 2023-09 e
+     2024-03. As da 020036 voltaram, porque o income_tax foi preenchido.
+   - **Visão reapresentada: aqui o D2' pesa mais.** Como agora a trava alcança a reapresentada (D1), C→Dt muda 164 linhas (na parte I eram 0).
+     São 58 TTM retiradas (46 não nulas):
+     - 008893: 24 TTM retiradas (12 não nulas), 8 em cada data (2023-06, 2023-09 e 2024-03), entre elas o income_tax que em C estava certo,
+       mais 12 trocadas. Pelo C, é uma perda de valores certos causada pelo D2'; em A o income_tax estava errado;
+     - 010472: 34 retiradas, sem prova;
+     - 004448: 8 trocadas, de errado para certo em 2025-06 e de errado para errado em 2026-06.
+6. **Custo.**
+   - **Passo 1:** 2,2 s, com pico de 1,15 GB (company_rows 0,45 s; extend 0,04 s).
+   - **Trava:** 5.119 bytes em JSON compacto (5.840 com `indent=1`) com `true`, e 4.889 com `false`. Dentro do contrato acrescenta 6.245 bytes
+     com `indent=1`; eram 3.948.
+   - **Passo 3:** 173 s para 8 companhias × 2 visões × 6 contratos, com **pico de 4,6 GB**. Passa dos ~4 GB porque o script segura as seis
+     saídas de uma companhia ao mesmo tempo. Havia cerca de 18 GB livres e nada mais pesado rodando.
 
 ## Passo 1: a lista e as linhas repetidas (`i2_1_*`, `i2_2_*`, `resumo_i2_1.json`, `resumo_i2_2.json`)
 
@@ -148,7 +161,7 @@ perdem o valor (6 não nulos), 7 em cada data da 008893. Na parte I eram 34 (24 
 
 - **D2' (novo nome do resto do D2).** A célula da 008893 com veredito `quarter_alone_wrong` e rota do acumulado limpa continua vazia, porque a
   derivação rejeitada dentro da soma barrada conta como prova dura (`_hard_evidence`) e vira o alerta que o ramo novo não aceita. São 3 células
-  de `income_tax_ttm` por visão (2 no PIT, 3 na reapresentada) e, pela rota da DRE, 14 TTM no PIT.
+  de `income_tax_ttm` (2 no PIT, 3 na reapresentada) e, pela rota da DRE, 14 TTM no PIT e 24 na reapresentada, todas da 008893.
 - **D3 resolvido para 020036 e 003077 com `true`**, na data do documento do ano seguinte. No PIT a célula do próprio trimestre continua vazia,
   porque o corte dela é anterior.
 - **D4 inalterado:** 004448 2026-06 fica com a soma −2.806.451 (errada pelo 1T26), agora sem a alternativa de −9,5 bi.

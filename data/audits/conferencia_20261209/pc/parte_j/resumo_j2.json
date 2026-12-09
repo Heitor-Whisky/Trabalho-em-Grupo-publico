@@ -1,0 +1,81 @@
+{
+ "guard": "versao_substituida_20261209-00d748186459",
+ "trimestres": 1180,
+ "segundos_reread": 0.06,
+ "ms_por_trimestre": 0.048,
+ "pico_MB": 430,
+ "resultado_motor": {
+  "relido": 665,
+  "unchanged_side_of_difference_without_later_row_at_cutoff": 406,
+  "unchanged_side_of_difference_differs_in_later_document": 107,
+  "calculation_node_unknown": 2
+ },
+ "classe_H": {
+  "H_sem_prova": 406,
+  "nao_e_diferenca": 302,
+  "nada_muda": 223,
+  "dois_lados": 136,
+  "H_difere": 107,
+  "H_igual": 4,
+  "nao_relido": 2
+ },
+ "cruzamento": [
+  {
+   "classe_H": "H_difere",
+   "resultado_motor": "unchanged_side_of_difference_differs_in_later_document",
+   "len": 107
+  },
+  {
+   "classe_H": "H_igual",
+   "resultado_motor": "relido",
+   "len": 4
+  },
+  {
+   "classe_H": "H_sem_prova",
+   "resultado_motor": "unchanged_side_of_difference_without_later_row_at_cutoff",
+   "len": 406
+  },
+  {
+   "classe_H": "dois_lados",
+   "resultado_motor": "relido",
+   "len": 136
+  },
+  {
+   "classe_H": "nada_muda",
+   "resultado_motor": "relido",
+   "len": 223
+  },
+  {
+   "classe_H": "nao_e_diferenca",
+   "resultado_motor": "relido",
+   "len": 302
+  },
+  {
+   "classe_H": "nao_relido",
+   "resultado_motor": "calculation_node_unknown",
+   "len": 2
+  }
+ ],
+ "trimestres_divergentes": 0,
+ "relidos_com_valor_diferente_da_F2": 0,
+ "provas_por_trimestre": {
+  "0": 1176,
+  "1": 4
+ },
+ "celulas": {
+  "total": 742,
+  "liberadas_motor": 235,
+  "liberadas_motor_na_base": 164,
+  "barradas_motor": 507,
+  "liberadas_H": 235,
+  "divergentes": 0,
+  "liberadas_que_usam_trimestre_que_H_barra": 0,
+  "liberadas_soma_diferente_de_H": 0,
+  "causas_das_barradas": {
+   "unchanged_side_of_difference_without_later_row_at_cutoff": 399,
+   "unchanged_side_of_difference_differs_in_later_document": 104,
+   "unchanged_side_of_difference_differs_in_later_document;unchanged_side_of_difference_without_later_row_at_cutoff": 3,
+   "calculation_node_unknown": 1
+  }
+ }
+}

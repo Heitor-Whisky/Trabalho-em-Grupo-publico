@@ -451,8 +451,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         return Path(table.get(str(path), str(path)))
 
     accumulated_rule = accumulated.settings(run.root)
-    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
     superseded_rule = superseded.settings(run.root)
+    reread = bool(superseded_rule and superseded_rule.get("reread_in_force"))  # the rows of each version, by canonical_id
+    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
                                 + (["document_key", "filing_date"] if superseded_rule is not None or accumulated_rule is not None else []))
     found = breaks.presentation_breaks(accounts, documents)
@@ -460,9 +461,21 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     superseded_guard = None
     if superseded_rule is not None:
         # the documents of the point-in-time list, with every version: the same guard for both views (the restated one reads the last version)
-        replaced = superseded.superseded(documents, accounts, superseded_rule)
+        flows = accounts
+        if reread:
+            # every account table the engine reads, in both views: a row that only one of them has must be seen (conference of 09/12/2026)
+            tables = [source(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet") for suffix in VARIANTS.values() for stage in STAGES]
+            missing = [str(t) for t in tables if not t.exists()]
+            if missing:
+                raise ValueError(f"versão substituída com releitura: faltam tabelas de contas da rodada: {missing}")
+            flows = superseded.flow_rows(tables, documents, superseded_rule)
+        replaced = superseded.superseded(documents, flows, superseded_rule)
         replaced.write_csv(inputs / "versoes_substituidas.csv")
-        superseded_guard = superseded.guard(replaced, superseded_rule)
+        in_force = superseded.in_force(documents, flows, replaced, superseded_rule) if reread else None
+        if reread:
+            # what proves the side of a difference that the version in force did not change (decision of 09/12/2026)
+            in_force["proofs"] = superseded.proofs(tables, documents, flows, in_force, superseded_rule)
+        superseded_guard = superseded.guard(replaced, superseded_rule, in_force)
     accumulated_guard = None
     if accumulated_rule is not None:
         # every version of every ITR, by the canonical_id of the year-to-date row: the same guard for both views
@@ -483,7 +496,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     replaced_receipt = None if superseded_guard is None else {
         "documentos_com_versao_posterior": replaced.height, "na_trava": len(superseded_guard["superseded"]),
         "so_com_versoes_posteriores_iguais": replaced.filter(pl.col("later_versions_equal") == pl.col("later_versions")).height,
-        "versao_posterior_sem_data_de_entrega": replaced.filter(pl.col("later_versions_without_date") > 0).height}
+        "versao_posterior_sem_data_de_entrega": replaced.filter(pl.col("later_versions_without_date") > 0).height,
+        **({"releitura": {"documentos": len(in_force["versions"]), "linhas_que_mudam": len(in_force["rows"]), "sem_data": len(in_force["undated"]),
+                          "linhas_com_lista_de_prova": len(in_force["proofs"]["of"]), "listas_de_prova": len(in_force["proofs"]["lists"])}} if reread else {})}
     receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height,
                "excecoes": len(exceptions), "versoes_substituidas": replaced_receipt,
                "acumulados_contraditados": None if accumulated_guard is None else {
