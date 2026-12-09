@@ -26,6 +26,16 @@ _REREAD_CHECKED = {}
 # a quarter read from a document that a later version superseded on or before the cell's cutoff (marketdata/live/superseded.py, 09/12/2026):
 # a hard blocker, also in the complete mode. The known number at the cutoff is the later version's, which this sum does not have.
 SUPERSEDED = 'accepted_quarter_document_superseded_before_final_cutoff'
+# settings key accumulated_contradiction_guard (marketdata/live/accumulated.py, decision of 09/12/2026): the year to date of an ITR with the
+# opposite sign, or about a thousand times apart, of the prior ITR's year to date plus its own quarter alone is contradicted by its own
+# document. The contradiction does not say which of the two rows is wrong (second decision of 09/12/2026): until the next ITR is filed neither
+# is read by a route; from then on the row the next ITR confirms (its year to date minus its quarter alone) is read and the other is not.
+CONTRADICTED = 'accumulated_route_year_to_date_contradicted_by_own_document'
+QUARTER_CONTRADICTED = 'quarter_sum_reads_row_contradicted_by_own_document'
+CONFIRMED_ROUTE = 'accumulated_route_where_quarter_sums_read_contradicted_row'
+ACCUMULATED_NAME = 'prior_annual_plus_current_ytd_minus_prior_ytd'
+QUARTER_SUM_NAME = 'sum_four_consecutive_quarters_at_current_cutoff'
+ACCUMULATED_WRONG, ALONE_WRONG, UNDECIDED = 'accumulated_wrong', 'quarter_alone_wrong', 'undecided'
 
 
 def quarter_ends(end, fiscal_calendar=None):
@@ -139,6 +149,83 @@ def _accumulated_route(calculation, end):
     return route, None
 
 
+def _contradicted_rows(guard, cutoff):
+    """Settings key accumulated_contradiction_guard: {canonical_id: evidence} of the rows no route may read at ``cutoff``.
+
+    Each entry of the guard is a year-to-date row and the quarter alone of the same ITR that contradicts it, with the verdicts of the versions of
+    the next ITR by filing date. The verdict in force is the last one filed on or before the cutoff: ``accumulated_wrong`` bars the year to
+    date, ``quarter_alone_wrong`` bars the quarter alone, and without a verdict, or with an inconclusive one, both are barred."""
+    cutoff, out = str(cutoff or '')[:10], {}
+    for year_to_date, entry in guard['contradicted'].items():
+        known = sorted(v for v in entry['verdicts'] if cutoff and v[0] <= cutoff)
+        state = known[-1][1] if known else UNDECIDED
+        evidence = {'year_to_date': year_to_date, 'case': entry['case'], 'document_key': entry['document_key'], 'state': state,
+                    'next_document': known[-1][2] if known else None}
+        # the same wrong number in other rows (the comparative column of the next year's ITR; conference of 09/12/2026, part I) follows the row
+        if state != ALONE_WRONG:
+            out.update({row: evidence for row in [year_to_date, *(entry.get('same_year_to_date') or [])]})
+        if state != ACCUMULATED_WRONG:
+            out.update({row: evidence for row in [entry['quarter_alone'], *(entry.get('same_quarter_alone') or [])]})
+    return out
+
+
+def _contradicted_routes(target, end, guard):
+    """Settings key accumulated_contradiction_guard: marks the engine's accumulated route and its sum of the four quarters of one TTM cell when
+    they read a row its own document contradicts and the next ITR has not confirmed at the cell's cutoff, so that no later rule takes them
+    (presentation break, route conflict, one route for the income statement), and withdraws the value that came from one of them.
+
+    Returns (reasons of the marked routes by route key, the value withdrawn or None, the accumulated route when it is valid and reads no barred
+    row, else None). The cell whose sums read a barred row takes that accumulated route, the engine's next one (the year to date the next ITR
+    confirmed, or a later cell whose accumulated route reads other rows); else the sum of the accepted quarters when nothing blocks it, else
+    empty with the cause."""
+    calculation = json.loads(target.get('calculation_json') or '{}')
+    selection = _ttm_selection(calculation, end)
+    if not selection:
+        return {}, None, None
+    barred = _contradicted_rows(guard, target.get('knowledge_date'))
+    marked = {}
+    for key, reason in (('accumulated_route', CONTRADICTED), ('quarter_sum_route', QUARTER_CONTRADICTED)):
+        route = selection.get(key)
+        hits = sorted(set(route.get('origins') or []) & set(barred)) if isinstance(route, dict) else []
+        if not hits:
+            continue
+        marked[key] = reason
+        route['reasons'] = sorted(set(route.get('reasons') or []) | {reason})
+        route['contradicted_rows'] = {o: barred[o] for o in hits}
+        route['accumulated_contradiction_guard'] = guard['version']
+    accumulated = selection.get('accumulated_route')
+    confirmed = None
+    if (isinstance(accumulated, dict) and 'accumulated_route' not in marked and accumulated.get('value') is not None and not accumulated.get('reasons')
+            and Decimal(str(accumulated['value'])).is_finite()):
+        proof = {o: {'case': guard['contradicted'][o]['case'], 'document_key': guard['contradicted'][o]['document_key'], 'state': ALONE_WRONG,
+                     'next_document': barred[guard['contradicted'][o]['quarter_alone']]['next_document']}
+                 for o in sorted(set(accumulated.get('origins') or []) & set(guard['contradicted']))}
+        confirmed = accumulated
+        if proof:  # every contradicted year to date it reads was confirmed, or the route would be marked
+            accumulated['confirmed_year_to_date'] = proof
+            accumulated['accumulated_contradiction_guard'] = guard['version']
+    if not marked:
+        if confirmed is not None and confirmed.get('confirmed_year_to_date'):
+            target['calculation_json'] = json.dumps(calculation, ensure_ascii=False)
+        return {}, None, confirmed
+    source = None
+    if target.get('formula') in (BREAK_ROUTE, CONFLICT_ROUTE, CONFIRMED_ROUTE):
+        source = 'accumulated_route'
+    elif target.get('formula') not in ('sum_four_accepted_observation_quarters', PROVEN_ROUTE):
+        source = {ACCUMULATED_NAME: 'accumulated_route', QUARTER_SUM_NAME: 'quarter_sum_route'}.get(selection.get('selected_route'))
+    withdrawn = None
+    if target.get('value') is not None and source in marked:
+        withdrawn = target['value']
+        selection[source]['withdrawn_value'] = str(target.get('value_decimal') or target['value'])
+        target.update(value=None, value_decimal=None, status='unavailable', reasons=[marked[source]])
+    elif target.get('value') is None:
+        target['reasons'] = sorted(set(target.get('reasons') or []) | {r for k, r in marked.items() if selection[k].get('value') is not None})
+    if marked:
+        target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(marked.values()))
+    target['calculation_json'] = json.dumps(calculation, ensure_ascii=False)
+    return marked, withdrawn, confirmed
+
+
 def _missing_scope_validator(calculation, reason):
     """A missing TTM validator is redundant when all four scoped quarters passed.
 
@@ -160,13 +247,25 @@ def validate_accepted_settings(settings):
     rules = settings['flows']
     if any(r.get('kind') != 'additive_flow' or r['quarter'] == r['ttm'] for r in rules):
         raise ValueError('Accepted-quarter recipes require explicitly declared additive flows')
-    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard', 'route_conflict_accumulated', 'superseded_version_guard'):
+    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard', 'route_conflict_accumulated', 'superseded_version_guard',
+                 'accumulated_contradiction_guard'):
         if name in settings and (not isinstance(settings[name], dict) or not settings[name].get('version')):
             raise ValueError(name + ' requires a version')
     superseded = settings.get('superseded_version_guard')
     if superseded and (not isinstance(superseded.get('superseded'), dict)
                        or any(not isinstance(k, str) or not isinstance(v, str) or len(v) != 10 for k, v in superseded['superseded'].items())):
         raise ValueError('superseded_version_guard requires superseded (document key to the filing date of the version that supersedes it)')
+    contradicted = settings.get('accumulated_contradiction_guard')
+    if contradicted and (not isinstance(contradicted.get('contradicted'), dict)
+                         or any(not isinstance(k, str) or not isinstance(v, dict) or not v.get('case') or not v.get('document_key')
+                                or not isinstance(v.get('quarter_alone'), str) or not v['quarter_alone'] or not isinstance(v.get('verdicts'), list)
+                                or any(not isinstance(v.get(n, []), list) or any(not isinstance(x, str) for x in v.get(n, []))
+                                       for n in ('same_year_to_date', 'same_quarter_alone'))
+                                or any(not isinstance(x, list) or len(x) != 3 or not isinstance(x[0], str) or len(x[0]) != 10
+                                       or x[1] not in (ACCUMULATED_WRONG, ALONE_WRONG, 'inconclusive') for x in v['verdicts'])
+                                for k, v in contradicted['contradicted'].items())):
+        raise ValueError('accumulated_contradiction_guard requires contradicted (canonical_id of the year-to-date row to its case, document_key, '
+                         'quarter_alone and verdicts [filing date, verdict, document_key] of the next ITR)')
     reread = (superseded or {}).get('reread_in_force')
     if reread is not None and _REREAD_CHECKED.get(id(reread)) is not reread and (not isinstance(reread, dict) or any(not isinstance(reread.get(k), t) for k, t in (('versions', dict), ('rows', dict), ('undated', list)))
                                or any(not isinstance(e, dict) or e.get('document_key') not in reread['versions']
@@ -235,6 +334,12 @@ def accept_key(company, end, group, part, settings):
         target = group.get(rule['ttm'])
         if target is None:
             raise ValueError('TTM output absent from schema: ' + rule['ttm'])
+        # before anything reads the engine's routes, and also where the accepted quarters are incomplete
+        contradicted, withdrawn, confirmed = (_contradicted_routes(target, end, settings['accumulated_contradiction_guard'])
+                                              if settings.get('accumulated_contradiction_guard') else ({}, None, None))
+        if withdrawn is not None:  # the dependents are recomputed even where the sum does not take the cell
+            changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
+                'previous_value': withdrawn, 'value': None, 'contract_version': settings['version']})
         parts = [part(d, rule['quarter']) for d in dates]
         if any(p is None or p.get('value') is None or p.get('reasons') for p in parts):
             continue
@@ -298,8 +403,18 @@ def accept_key(company, end, group, part, settings):
                     parts = list(original_parts)
             if superseded_documents and reread is None:
                 blockers.append(SUPERSEDED)
+        contradicted_parts = {}
+        if settings.get('accumulated_contradiction_guard'):
+            # the accepted quarters read the same rows: the quarter alone, or the year to date in a quarter derived from it
+            barred = _contradicted_rows(settings['accumulated_contradiction_guard'], cutoff)
+            contradicted_parts = {o: barred[o] for p in parts for o in p.get('canonical_components') or [] if o in barred}
+            if contradicted_parts:
+                blockers.append(QUARTER_CONTRADICTED)
         original_calc = json.loads(target.get('calculation_json') or '{}')
         hard_reasons = set(target.get('reasons') or []) - SOFT_REASONS
+        if contradicted or contradicted_parts:
+            # a route is out, so its disagreement with the other is not a conflict between two valid routes (09/12/2026)
+            hard_reasons -= {CONTRADICTED, QUARTER_CONTRADICTED, 'valid_ttm_routes_disagree'}
         if rule['quarter'] == 'dda_income_quarter':
             for reason in ['DVA_structure_not_reconciled','DVA_other_retentions_or_scope_unknown',
                            'continuing_operations_scope_unresolved']:
@@ -310,6 +425,18 @@ def accept_key(company, end, group, part, settings):
         statuses = HARD_STATUSES | BASIS_HARD_STATUSES if settings.get('basis_status_evidence') else HARD_STATUSES
         if target['value'] is None and (hard_reasons or _hard_evidence(original_calc, start, end, statuses)):
             blockers.append('existing_ttm_scope_or_conflict_requires_resolution')
+        # the evidence inside a route the guard barred is that route's (008893 in 2023-09: the rejected derivation of the wrong quarter alone, in
+        # the engine's sum); the accumulated route answers only for what is outside it (conference of 09/12/2026, part I2)
+        other_hard = bool(hard_reasons)
+        if confirmed is not None and target['value'] is None:
+            # an inconclusive next ITR closes with neither row, and the accumulated route of the later cells reads that ITR's own year to date:
+            # nothing proves it either (010472 in 2015-09; conference of 09/12/2026, part I3). Without a next ITR the route reads other documents
+            read = ((_ttm_selection(original_calc, end) or {}).get('quarter_sum_route') or {}).get('contradicted_rows') or {}
+            other_hard = other_hard or any(e.get('state') == 'inconclusive' for e in [*read.values(), *contradicted_parts.values()])
+        if not other_hard and confirmed is not None and target['value'] is None:
+            pruned = json.loads(json.dumps(original_calc))
+            (_ttm_selection(pruned, end) or {}).update({key: None for key in contradicted})
+            other_hard = _hard_evidence(pruned, start, end, statuses)
         alerts = []
         if complete:
             # The accepted series is authoritative under this explicit
@@ -331,6 +458,9 @@ def accept_key(company, end, group, part, settings):
                               'lineage_sha256': p['__lineage_sha256'] if '__lineage_sha256' in p else
                               hashlib.sha256((p.get('calculation_json') or '{}').encode()).hexdigest()}
                           for p in original_parts]}
+        if contradicted_parts:
+            candidate['contradicted_rows'] = dict(sorted(contradicted_parts.items()))
+            candidate['accumulated_contradiction_guard'] = settings['accumulated_contradiction_guard']['version']
         if superseded_documents:
             candidate['superseded_documents'] = dict(sorted(superseded_documents.items()))
             candidate['superseded_version_guard'] = settings['superseded_version_guard']['version']
@@ -408,10 +538,32 @@ def accept_key(company, end, group, part, settings):
                 'quarter_sum_value': str(conflict_quarter_sum)}], ensure_ascii=False)
             changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
                 'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
+        elif (confirmed is not None and proven is None and accumulated is None and not other_hard
+              and set(blockers) <= {QUARTER_CONTRADICTED, 'existing_ttm_scope_or_conflict_requires_resolution'}
+              and (QUARTER_CONTRADICTED in blockers or 'quarter_sum_route' in contradicted)):
+            # second decision of 09/12/2026: the sums read a barred row (the quarter alone, where the next ITR confirmed the year to date, or
+            # either row in a later cell) and the engine's accumulated route reads none: it is the next valid route
+            candidate['decision'] = 'accumulated_route_quarter_sums_contradicted'
+            value = Decimal(str(confirmed['value']))
+            target.update(value=float(value), value_decimal=str(value), reasons=[], status='available', unit=next(iter(units)),
+                formula=CONFIRMED_ROUTE, calculation_route=CONFIRMED_ROUTE, evidence_class='accumulated_route_continuity_hypothesis', hypothesis_dependent=True)
+            if confirmed.get('origins'):
+                target['canonical_components'] = sorted(confirmed['origins'])
+            if complete:
+                target.update(result_available_from=cutoff, result_known_at_observation_cutoff=bool(cutoff),
+                              accepted_series_source_scopes=sorted({str(target.get('consolidated'))}))
+            target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | set(alerts) | {CONFIRMED_ROUTE})
+            target['hypotheses_json'] = json.dumps(json.loads(target.get('hypotheses_json') or '[]') + [{
+                'hypothesis': 'accumulated_route_over_quarter_sums_that_read_row_contradicted_by_own_document', 'contract_version': settings['version'],
+                'guard_version': settings['accumulated_contradiction_guard']['version'], 'cutoff': cutoff}], ensure_ascii=False)
+            changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
+                'previous_value': None, 'value': float(value), 'contract_version': settings['version']})
         elif blockers:
             candidate['decision'] = 'candidate_restricted'
             if SUPERSEDED in blockers and target['value'] is None:
                 target['reasons'] = sorted(set(target.get('reasons') or []) | {SUPERSEDED})
+            if target['value'] is None:
+                target['reasons'] = sorted(set(target.get('reasons') or []) | set(contradicted.values()) | ({QUARTER_CONTRADICTED} if contradicted_parts else set()))
             if PRESENTATION_BREAK in blockers and target['value'] is None:
                 target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK} | ({accumulated_cause} if accumulated_cause else set())
                                            | ({OVERRIDE_EMPTY} if OVERRIDE_EMPTY in blockers else set()) | ({OVERRIDE_LATE} if OVERRIDE_LATE in blockers else set()))

@@ -51,6 +51,7 @@ DVA and the DFC D&A and by the last resort inside ebitda_* (marketdata/live/ebit
 the dictionary, key disclosed_ebitda_judge of the configuration). It changes no value.
 """
 import hashlib
+from collections import Counter
 import json
 import os
 import shutil
@@ -217,7 +218,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             versions_out: bool = False, revenue_breaks: bool = False, disclosed_judge: Optional[Path] = None, v17_contracts: bool = False) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole.
-    The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict, income statement route, superseded version) are written to the contracts together with the
+    The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict, income statement route, superseded version, contradicted year to date) are written to the contracts together with the
     revenue breaks. Without ``revenue_breaks`` the contracts are those of v17 and those rules are off: the preparation stops unless ``v17_contracts`` says so
     (the replay against v17), so a whole run never leaves them out in silence (audit of 08/12/2026, finding 2)."""
     run = Run(label, Path(root or project_root()))
@@ -405,6 +406,7 @@ def _route_conflict_settings(root: Path) -> Optional[dict]:
 
 DRE_ROUTE = Path("data/live/rota_dre.json")
 SUPERSEDED = Path("data/live/versao_substituida.json")  # marketdata/live/superseded.py: accepted quarters and a version superseded by the cutoff
+ACCUMULATED = Path("data/live/acumulado_contraditado.json")  # marketdata/live/accumulated.py: the ITR's year to date its own document contradicts
 
 
 def _dre_route_settings(root: Path) -> Optional[dict]:
@@ -420,7 +422,7 @@ def _dre_route_settings(root: Path) -> Optional[dict]:
 
 
 VEHICLE = Path("data/live/veiculo.json")
-CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT, DRE_ROUTE, SUPERSEDED)  # written to the contracts by _revenue_breaks, with the revenue breaks
+CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT, DRE_ROUTE, SUPERSEDED, ACCUMULATED)  # written to the contracts by _revenue_breaks, with the revenue breaks
 
 
 def _vehicle_settings(root: Path) -> Optional[dict]:
@@ -443,16 +445,17 @@ def _vehicle_settings(root: Path) -> Optional[dict]:
 def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Optional[Path] = None, documents: Optional[Path] = None,
                     register: bool = True) -> dict:
     """Step 5a: the revenue presentation breaks of the run's own first versions (marketdata/live/breaks.py) in the accepted quarters of both contracts."""
-    from marketdata.live import breaks, curation, superseded
+    from marketdata.live import accumulated, breaks, curation, superseded
 
     def source(path: Path) -> Path:
         return Path(table.get(str(path), str(path)))
 
+    accumulated_rule = accumulated.settings(run.root)
     superseded_rule = superseded.settings(run.root)
     reread = bool(superseded_rule and superseded_rule.get("reread_in_force"))  # the rows of each version, by canonical_id
     accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
-                                + (["document_key", "filing_date"] if superseded_rule is not None else []))
+                                + (["document_key", "filing_date"] if superseded_rule is not None or accumulated_rule is not None else []))
     found = breaks.presentation_breaks(accounts, documents)
     found.write_csv(inputs / "quebras_receita.csv")
     superseded_guard = None
@@ -473,6 +476,19 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             # what proves the side of a difference that the version in force did not change (decision of 09/12/2026)
             in_force["proofs"] = superseded.proofs(tables, documents, flows, in_force, superseded_rule)
         superseded_guard = superseded.guard(replaced, superseded_rule, in_force)
+    accumulated_guard = None
+    if accumulated_rule is not None:
+        # every version of every ITR, by the canonical_id of the year-to-date row: the same guard for both views
+        # every account table the engine reads, in both views: a row that only one of them has must be seen (conference of 09/12/2026)
+        tables = [source(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet") for suffix in VARIANTS.values() for stage in STAGES]
+        missing = [str(t) for t in tables if not t.exists()]
+        if missing:
+            raise ValueError(f"acumulado contraditado: faltam tabelas de contas da rodada: {missing}")
+        contradicted = accumulated.contradicted(accumulated.itr_rows(tables, documents, accumulated_rule), documents, accumulated_rule)
+        # the same wrong number in other rows (the comparative column of the next year), and a restated row that decides
+        contradicted = accumulated.extend(contradicted, accumulated.company_rows(tables, contradicted, accumulated_rule), documents, accumulated_rule)
+        contradicted.write_csv(inputs / "acumulados_contraditados.csv")
+        accumulated_guard = accumulated.guard(contradicted, accumulated_rule)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
     exceptions = breaks.overrides(run.root)
     version = "quebras-receita-" + hashlib.sha256((found.select("company_id", "consolidated", "reference_date").write_csv()
@@ -484,7 +500,14 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         **({"releitura": {"documentos": len(in_force["versions"]), "linhas_que_mudam": len(in_force["rows"]), "sem_data": len(in_force["undated"]),
                           "linhas_com_lista_de_prova": len(in_force["proofs"]["of"]), "listas_de_prova": len(in_force["proofs"]["lists"])}} if reread else {})}
     receipt = {"quebras": found.height, "companhias": found["company_id"].n_unique(), "consolidado": found.filter(pl.col("consolidated")).height,
-               "excecoes": len(exceptions), "versoes_substituidas": replaced_receipt, "contratos": {}}
+               "excecoes": len(exceptions), "versoes_substituidas": replaced_receipt,
+               "acumulados_contraditados": None if accumulated_guard is None else {
+                   "linhas": contradicted.height, "documentos": contradicted["document_key"].n_unique(), "companhias": contradicted["company_id"].n_unique(),
+                   "por_caso": dict(sorted(contradicted.group_by("caso").len().iter_rows())),
+                   "linhas_repetidas": sum(len(json.loads(x)) for c in ("mesmo_acumulado", "mesmo_isolado") for x in contradicted[c]),
+                   # the verdict of the last version of the next ITR; each cell follows the one filed on or before its own cutoff
+                   "por_desempate": dict(sorted(Counter((json.loads(d) or [[None, "sem_itr_seguinte"]])[-1][1] for d in contradicted["desempates"]).items()))},
+               "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):
             contract = json.loads((run.base / name).read_text("utf8"))
@@ -505,12 +528,15 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                 contract["accepted_quarters"]["dre_single_route"] = dre
             if superseded_guard is not None:
                 contract["accepted_quarters"]["superseded_version_guard"] = superseded_guard
+            if accumulated_guard is not None:
+                contract["accepted_quarters"]["accumulated_contradiction_guard"] = accumulated_guard
             target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
             receipt["contratos"][target.name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
                                                  "veiculo": (contract.get("vehicle_prior_year_stock") or {}).get("version"),
                                                  "identidade_lucro": (identity or {}).get("version"),
                                                  "conflito_rotas": (conflict or {}).get("version"), "rota_dre": (dre or {}).get("version"),
-                                                 "versao_substituida": (superseded_guard or {}).get("version"), "sha256": compute_file_sha256(target)}
+                                                 "versao_substituida": (superseded_guard or {}).get("version"),
+                                                 "acumulado_contraditado": (accumulated_guard or {}).get("version"), "sha256": compute_file_sha256(target)}
         if register:
             table[str(run.base / name)] = str(inputs / name)
             cut.append(str(run.base / name))

@@ -1,0 +1,308 @@
+{
+ "commit": "e0a065ec33f02e03ee1adbce2f2e1383e45be908",
+ "aq_file": "C:\\motor_execucoes\\conferencia_20261209_i3\\e0a065e\\marketdata\\services\\accepted_quarters.py",
+ "other_hard_no_codigo": false,
+ "visao": "pit",
+ "companhias": [
+  "BR_CVM_003077",
+  "BR_CVM_004448",
+  "BR_CVM_008893",
+  "BR_CVM_010472",
+  "BR_CVM_019739",
+  "BR_CVM_020036",
+  "BR_CVM_024848",
+  "BR_CVM_025453"
+ ],
+ "passos": [
+  {
+   "company_id": "BR_CVM_003077",
+   "contrato": "A",
+   "segundos": 1.8,
+   "rss_mb": 1030
+  },
+  {
+   "company_id": "BR_CVM_003077",
+   "contrato": "Bt",
+   "segundos": 3.7,
+   "rss_mb": 1049
+  },
+  {
+   "company_id": "BR_CVM_003077",
+   "contrato": "Bf",
+   "segundos": 5.6,
+   "rss_mb": 1050
+  },
+  {
+   "company_id": "BR_CVM_003077",
+   "contrato": "C",
+   "segundos": 7.4,
+   "rss_mb": 1079
+  },
+  {
+   "company_id": "BR_CVM_003077",
+   "contrato": "Dt",
+   "segundos": 9.3,
+   "rss_mb": 1111
+  },
+  {
+   "company_id": "BR_CVM_003077",
+   "contrato": "Df",
+   "segundos": 11.3,
+   "rss_mb": 1084
+  },
+  {
+   "company_id": "BR_CVM_004448",
+   "contrato": "A",
+   "segundos": 12.7,
+   "rss_mb": 1044
+  },
+  {
+   "company_id": "BR_CVM_004448",
+   "contrato": "Bt",
+   "segundos": 14.3,
+   "rss_mb": 978
+  },
+  {
+   "company_id": "BR_CVM_004448",
+   "contrato": "Bf",
+   "segundos": 15.9,
+   "rss_mb": 1114
+  },
+  {
+   "company_id": "BR_CVM_004448",
+   "contrato": "C",
+   "segundos": 17.4,
+   "rss_mb": 1039
+  },
+  {
+   "company_id": "BR_CVM_004448",
+   "contrato": "Dt",
+   "segundos": 19.2,
+   "rss_mb": 1065
+  },
+  {
+   "company_id": "BR_CVM_004448",
+   "contrato": "Df",
+   "segundos": 20.9,
+   "rss_mb": 1056
+  },
+  {
+   "company_id": "BR_CVM_008893",
+   "contrato": "A",
+   "segundos": 22.6,
+   "rss_mb": 1235
+  },
+  {
+   "company_id": "BR_CVM_008893",
+   "contrato": "Bt",
+   "segundos": 24.5,
+   "rss_mb": 1276
+  },
+  {
+   "company_id": "BR_CVM_008893",
+   "contrato": "Bf",
+   "segundos": 26.3,
+   "rss_mb": 1246
+  },
+  {
+   "company_id": "BR_CVM_008893",
+   "contrato": "C",
+   "segundos": 28.1,
+   "rss_mb": 1214
+  },
+  {
+   "company_id": "BR_CVM_008893",
+   "contrato": "Dt",
+   "segundos": 30.1,
+   "rss_mb": 1232
+  },
+  {
+   "company_id": "BR_CVM_008893",
+   "contrato": "Df",
+   "segundos": 32.0,
+   "rss_mb": 1243
+  },
+  {
+   "company_id": "BR_CVM_010472",
+   "contrato": "A",
+   "segundos": 33.4,
+   "rss_mb": 1107
+  },
+  {
+   "company_id": "BR_CVM_010472",
+   "contrato": "Bt",
+   "segundos": 34.9,
+   "rss_mb": 1103
+  },
+  {
+   "company_id": "BR_CVM_010472",
+   "contrato": "Bf",
+   "segundos": 36.4,
+   "rss_mb": 1141
+  },
+  {
+   "company_id": "BR_CVM_010472",
+   "contrato": "C",
+   "segundos": 37.9,
+   "rss_mb": 1077
+  },
+  {
+   "company_id": "BR_CVM_010472",
+   "contrato": "Dt",
+   "segundos": 39.5,
+   "rss_mb": 1105
+  },
+  {
+   "company_id": "BR_CVM_010472",
+   "contrato": "Df",
+   "segundos": 41.1,
+   "rss_mb": 1083
+  },
+  {
+   "company_id": "BR_CVM_019739",
+   "contrato": "A",
+   "segundos": 43.4,
+   "rss_mb": 1344
+  },
+  {
+   "company_id": "BR_CVM_019739",
+   "contrato": "Bt",
+   "segundos": 46.0,
+   "rss_mb": 1305
+  },
+  {
+   "company_id": "BR_CVM_019739",
+   "contrato": "Bf",
+   "segundos": 48.5,
+   "rss_mb": 1346
+  },
+  {
+   "company_id": "BR_CVM_019739",
+   "contrato": "C",
+   "segundos": 51.0,
+   "rss_mb": 1368
+  },
+  {
+   "company_id": "BR_CVM_019739",
+   "contrato": "Dt",
+   "segundos": 53.6,
+   "rss_mb": 1422
+  },
+  {
+   "company_id": "BR_CVM_019739",
+   "contrato": "Df",
+   "segundos": 56.4,
+   "rss_mb": 1330
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "contrato": "A",
+   "segundos": 58.8,
+   "rss_mb": 1831
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "contrato": "Bt",
+   "segundos": 61.4,
+   "rss_mb": 1875
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "contrato": "Bf",
+   "segundos": 64.1,
+   "rss_mb": 1905
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "contrato": "C",
+   "segundos": 66.5,
+   "rss_mb": 1850
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "contrato": "Dt",
+   "segundos": 69.3,
+   "rss_mb": 1887
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "contrato": "Df",
+   "segundos": 72.1,
+   "rss_mb": 1888
+  },
+  {
+   "company_id": "BR_CVM_024848",
+   "contrato": "A",
+   "segundos": 73.0,
+   "rss_mb": 1051
+  },
+  {
+   "company_id": "BR_CVM_024848",
+   "contrato": "Bt",
+   "segundos": 74.0,
+   "rss_mb": 831
+  },
+  {
+   "company_id": "BR_CVM_024848",
+   "contrato": "Bf",
+   "segundos": 74.9,
+   "rss_mb": 792
+  },
+  {
+   "company_id": "BR_CVM_024848",
+   "contrato": "C",
+   "segundos": 75.8,
+   "rss_mb": 797
+  },
+  {
+   "company_id": "BR_CVM_024848",
+   "contrato": "Dt",
+   "segundos": 76.8,
+   "rss_mb": 824
+  },
+  {
+   "company_id": "BR_CVM_024848",
+   "contrato": "Df",
+   "segundos": 77.8,
+   "rss_mb": 823
+  },
+  {
+   "company_id": "BR_CVM_025453",
+   "contrato": "A",
+   "segundos": 78.7,
+   "rss_mb": 834
+  },
+  {
+   "company_id": "BR_CVM_025453",
+   "contrato": "Bt",
+   "segundos": 79.8,
+   "rss_mb": 826
+  },
+  {
+   "company_id": "BR_CVM_025453",
+   "contrato": "Bf",
+   "segundos": 80.8,
+   "rss_mb": 781
+  },
+  {
+   "company_id": "BR_CVM_025453",
+   "contrato": "C",
+   "segundos": 81.7,
+   "rss_mb": 815
+  },
+  {
+   "company_id": "BR_CVM_025453",
+   "contrato": "Dt",
+   "segundos": 82.7,
+   "rss_mb": 813
+  },
+  {
+   "company_id": "BR_CVM_025453",
+   "contrato": "Df",
+   "segundos": 83.8,
+   "rss_mb": 816
+  }
+ ],
+ "segundos_total": 83.8,
+ "pico_working_set_mb": 1928
+}

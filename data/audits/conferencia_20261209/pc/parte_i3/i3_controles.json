@@ -1,0 +1,332 @@
+{
+ "trilha": [
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_003077",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_004448",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_008893",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_010472",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_019739",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_020036",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_024848",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_025453",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_003077",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_004448",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_008893",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_010472",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_019739",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_020036",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_024848",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_025453",
+   "diferencas": 0
+  }
+ ],
+ "A_C_entre_commits": [
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_003077",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_003077",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_004448",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_004448",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_008893",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_008893",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_010472",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_010472",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_019739",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_019739",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_020036",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_020036",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_024848",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_024848",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_025453",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "pit",
+   "company_id": "BR_CVM_025453",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_003077",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_003077",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_004448",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_004448",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_008893",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_008893",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_010472",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_010472",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_019739",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_019739",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_020036",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_020036",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_024848",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_024848",
+   "contrato": "C",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_025453",
+   "contrato": "A",
+   "diferencas": 0
+  },
+  {
+   "visao": "restated",
+   "company_id": "BR_CVM_025453",
+   "contrato": "C",
+   "diferencas": 0
+  }
+ ],
+ "refaz_i2": {
+  "pit A->Bt": {
+   "linhas_i2": 46,
+   "linhas_refeitas": 46,
+   "so_na_i2": 0,
+   "so_na_refeita": 0
+  },
+  "pit A->Bf": {
+   "linhas_i2": 46,
+   "linhas_refeitas": 46,
+   "so_na_i2": 0,
+   "so_na_refeita": 0
+  },
+  "pit C->Dt": {
+   "linhas_i2": 117,
+   "linhas_refeitas": 117,
+   "so_na_i2": 0,
+   "so_na_refeita": 0
+  },
+  "pit C->Df": {
+   "linhas_i2": 117,
+   "linhas_refeitas": 117,
+   "so_na_i2": 0,
+   "so_na_refeita": 0
+  },
+  "restated A->Bt": {
+   "linhas_i2": 15,
+   "linhas_refeitas": 15,
+   "so_na_i2": 0,
+   "so_na_refeita": 0
+  },
+  "restated A->Bf": {
+   "linhas_i2": 24,
+   "linhas_refeitas": 24,
+   "so_na_i2": 0,
+   "so_na_refeita": 0
+  },
+  "restated C->Dt": {
+   "linhas_i2": 164,
+   "linhas_refeitas": 164,
+   "so_na_i2": 0,
+   "so_na_refeita": 0
+  },
+  "restated C->Df": {
+   "linhas_i2": 173,
+   "linhas_refeitas": 173,
+   "so_na_i2": 0,
+   "so_na_refeita": 0
+  }
+ },
+ "resumo": {
+  "trilha_diferencas": 0,
+  "A_C_entre_commits_diferencas": 0
+ }
+}
