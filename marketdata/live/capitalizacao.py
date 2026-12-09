@@ -2223,7 +2223,7 @@ def diferencas_vigente(tabela: pl.DataFrame, vigente: pl.DataFrame) -> pl.DataFr
 def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estruturais: dict, regras: dict, conferidos: dict, fre_lido: list,
                           fre_documentos: list, eventos: pl.DataFrame, emissores: pl.DataFrame, capital=None, patrimonio=None,
                           precos_unit: Optional[dict] = None, liquidez=None) -> dict:
-    """Os passos 1 a 4 sobre a linha-base nova inteira, em memória. liquidez: (regra, cotações diárias) da liquidez da classe
+    """Os passos 1 a 4 sobre a linha-base nova inteira, em memória. liquidez: (regra, cotações diárias, linhas liberadas da trava) da liquidez da classe
     (marketdata/live/liquidez_classe.py), aplicada depois da estrutura e antes de B, só nas linhas ainda não decididas. Sem capital e patrimonio, C não roda (quem chama diz por quê). Para (SystemExit)
     na divergência do erro provado, com a lista em 'divergentes' da exceção (ErroProvadoDivergente)."""
     sobra = [c for c in base.columns if c in COLUNAS_DE_CORRECAO]
@@ -2246,10 +2246,10 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
     liquidez_saida = None
     if liquidez is not None:
         from marketdata.live import liquidez_classe
-        regra_l, cotacoes = liquidez
+        regra_l, cotacoes, conferidas_l = liquidez
         cobertura_l = liquidez_classe.conferir_cobertura(base, cotacoes, regra_l)
         classes_l, mapa_l = liquidez_classe.medir(base, cotacoes, regra_l)
-        fix_l, casos_l = liquidez_classe.decisoes(classes_l, regra_l, decididas)
+        fix_l, casos_l = liquidez_classe.decisoes(classes_l, regra_l, decididas, conferidas_l)
         decididas |= set(fix_l.select("company_id", "ano_mes").iter_rows())
         decisoes = pl.concat([decisoes, fix_l.cast(BI_SCHEMA)])
         liquidez_saida = {"classes": classes_l, "mapa": mapa_l, "casos": casos_l, "cobertura": cobertura_l,
@@ -2346,7 +2346,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
                                     [_ler_csv(arquivos[f"fre_{i}_documentos"], **texto) for i in range(1, len(fre_pastas) + 1)],
                                     pl.read_parquet(arquivos["eventos"]), pl.read_parquet(arquivos["emissores"]), capital, pat,
                                     ler_cotacoes_unit(arquivos["cotacoes_unit"], estruturais) if "cotacoes_unit" in arquivos else None,
-                                    (regra_liquidez, liquidez_classe.ler_cotacoes(arquivos["cotahist"])) if cotahist is not None else None)
+                                    (regra_liquidez, liquidez_classe.ler_cotacoes(arquivos["cotahist"]), liquidez_classe.ler_conferidas(regras_pasta))
+                                    if cotahist is not None else None)
     except ErroProvadoDivergente as e:
         lista = saida.with_name(saida.name + ".erro_provado_divergente.csv")
         lista.parent.mkdir(parents=True, exist_ok=True)
@@ -2389,6 +2390,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     saidas = sorted(p.name for p in parcial.iterdir())
     futuro = out["erro_provado_ainda_nao_aplicavel"]
     regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO) + ((liquidez_classe.REGRA,) if regra_liquidez is not None else ())
+    regras_arquivos += (liquidez_classe.CONFERIDAS,) if (regras_pasta / liquidez_classe.CONFERIDAS).is_file() else ()
     manifest = {"rotulo": rotulo, "modo": "base_inteira", "linhas": tabela.height,
                 "liquidez_classe": ({"regra": regra_liquidez["version"], "cobertura": liq["cobertura"]} | liq["contagens"] if liq is not None else
                                     {"nao_rodou": "sem_liquidez_classe dito por quem chamou" if regra_liquidez is not None else

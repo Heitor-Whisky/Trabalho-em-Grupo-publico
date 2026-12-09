@@ -20,8 +20,9 @@ duas negociam. A classe sem série aceita não é medida e fica como está ("val
 
 Só me_documental muda, pela diferença das classes que trocam de preço. A linha em que a soma de ações vezes preço de hoje não fecha com
 me_documental (TOLERANCIA_SOMA) não é tocada e vai à lista de casos: a quantidade por classe e a do valor de mercado não são a mesma.
-Também não é tocada, e vai à lista, a linha cujo valor subiria mais que ALTA_MAXIMA: a classe ilíquida passaria ao preço de uma classe que
-teve grupamento com a quantidade dela ainda antiga (017973 em 2012-12: PN de R$ 5,12 para R$ 46,25).
+Também não é tocada, e vai à lista, a linha cujo valor subiria mais que ALTA_MAXIMA ou cairia mais que QUEDA_MAXIMA (decisão do pesquisador de
+09/12/2026): o preço da mais líquida pode estar em outra base por ação, depois de grupamento, desdobramento ou conversão de uma classe com a
+quantidade da outra ainda antiga. A linha conferida por uma pessoa é liberada em liquidez_conferida.json, com documento e sha256.
 Portado de data/audits/medicoes_dre_liquidez_20261208/scripts/medir_liquidez_classe.py (limite L5).
 """
 import io
@@ -33,8 +34,9 @@ import polars as pl
 
 REGRA = "liquidez_classe.json"
 REGRA_CHAVES = {"version", "decisao", "MESES_ANTERIORES", "MESES_MINIMOS", "CASAMENTO_MESES_MIN", "CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA",
-                "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "ALTA_MAXIMA_nota"}
-REGRA_OPCIONAIS = {"ALTA_MAXIMA_nota"}
+                "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"}
+REGRA_OPCIONAIS = set()
+CONFERIDAS = "liquidez_conferida.json"  # as linhas da trava liberadas uma a uma, com documento
 CLASSES = ("ON", "PN", "PNA", "PNB", "PNC", "PND")
 PN_DIVIDIDA = ("PNA", "PNB", "PNC", "PND")
 KEY = ["company_id", "ano_mes", "finalidade"]
@@ -48,7 +50,7 @@ def validar_regra(regra: dict) -> dict:
         raise SystemExit(f"{REGRA}: chaves esperadas {sorted(REGRA_CHAVES)}")
     if not 0 < int(regra["MESES_MINIMOS"]) <= int(regra["MESES_ANTERIORES"]) or int(regra["CASAMENTO_MESES_MIN"]) < 1:
         raise SystemExit(f"{REGRA}: MESES_MINIMOS entre 1 e MESES_ANTERIORES, e CASAMENTO_MESES_MIN pelo menos 1")
-    for k in ("CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA", "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA"):
+    for k in ("CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA", "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"):
         if not 0 < float(regra[k]) <= 1:
             raise SystemExit(f"{REGRA}: {k} entre 0 e 1")
     return regra
@@ -58,6 +60,21 @@ def ler_regra(pasta) -> dict | None:
     """A regra da pasta das regras, ou None quando o arquivo não existe (a pasta de uma reprodução antiga)."""
     caminho = Path(pasta) / REGRA
     return validar_regra(json.loads(caminho.read_text("utf8"))) if caminho.is_file() else None
+
+
+def ler_conferidas(pasta) -> dict:
+    """{(companhia, mês): entrada} das linhas que a trava segurou e uma pessoa liberou, cada uma com documento, sha256 e motivo
+    (liquidez_conferida.json na pasta das regras; vazio quando o arquivo não existe). A linha liberada segue a regra como as outras."""
+    caminho = Path(pasta) / CONFERIDAS
+    if not caminho.is_file():
+        return {}
+    out = {}
+    for e in json.loads(caminho.read_text("utf8")).get("conferidas") or []:
+        falta = [k for k in ("company_id", "ano_mes", "documento", "sha256", "motivo") if not e.get(k)]
+        if falta or len(str(e.get("sha256"))) != 64 or (e["company_id"], e["ano_mes"]) in out:
+            raise SystemExit(f"{CONFERIDAS}: {e.get('company_id')} {e.get('ano_mes')}: faltam {falta}, sha256 inválido ou linha repetida")
+        out[(e["company_id"], e["ano_mes"])] = e
+    return out
 
 
 def ler_cotahist(zips) -> pl.DataFrame:
@@ -225,7 +242,7 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
 MUDA = ("passa_a_preco_proprio", "passa_a_preco_da_mais_liquida")
 
 
-def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset()) -> tuple[pl.DataFrame, pl.DataFrame]:
+def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset(), conferidas: dict | None = None) -> tuple[pl.DataFrame, pl.DataFrame]:
     """(fix, casos): as linhas cujo me_documental a regra muda (@antes, @depois, @correcao, @documento) e as que ela mudaria mas não toca: a
     linha já decidida pelo erro provado ou pela estrutura, a sem valor, e aquela em que ações vezes preço de hoje não fecha com me_documental."""
     fix, casos = [], []
@@ -250,13 +267,18 @@ def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset()) -
             casos.append(chave | {"caso": "liquidez_classe_soma_nao_fecha"})
             continue
         depois = me + float((mudam["q"] * (mudam["preco_novo"] - mudam["p_hoje"])).sum())
-        if depois / me - 1 > float(regra["ALTA_MAXIMA"]):
-            casos.append(chave | {"caso": "liquidez_classe_alta_acima_do_limite"})
+        # a trava (decisão de 09/12/2026): o preço da mais líquida pode estar em outra base por ação (grupamento, desdobramento ou conversão de
+        # uma classe com a quantidade da outra ainda antiga); a linha fica como está até uma pessoa conferir e liberar, com documento
+        liberada = (conferidas or {}).get((cid, am))
+        variacao = depois / me - 1
+        if liberada is None and (variacao > float(regra["ALTA_MAXIMA"]) or variacao < -float(regra["QUEDA_MAXIMA"])):
+            casos.append(chave | {"caso": "liquidez_classe_alta_acima_do_limite" if variacao > 0 else "liquidez_classe_queda_acima_do_limite"})
             continue
         detalhe = "; ".join(f"{k} {o} ({n} de {regra['MESES_ANTERIORES']} meses, {a:.2f} -> {p:.2f}, série {s or '-'})" for k, o, n, a, p, s in
                             mudam.select("classe", "origem", "meses_anteriores_com_negocio", "p_hoje", "preco_novo", "series").iter_rows())
         fix.append({"company_id": cid, "ano_mes": am, "finalidade": fin, "@antes": me, "@depois": depois, "@correcao": CORRECAO,
-                    "@documento": f"COTAHIST B3 | regra {regra['version']} | {detalhe}"})
+                    "@documento": f"COTAHIST B3 | regra {regra['version']} | {detalhe}"
+                                  + (f" | trava liberada: {liberada['documento']} sha256 {liberada['sha256']}" if liberada else "")})
     esquema_fix = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "@antes": pl.Float64, "@depois": pl.Float64,
                    "@correcao": pl.String, "@documento": pl.String}
     esquema_casos = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "me_documental": pl.Float64, "caso": pl.String}

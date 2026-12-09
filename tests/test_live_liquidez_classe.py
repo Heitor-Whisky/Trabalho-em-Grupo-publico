@@ -65,14 +65,36 @@ def test_classe_com_negocio_no_mes_mas_em_menos_de_9_dos_11_meses_vale_pelo_prec
     # a linha subiria de 1.400 para 2.000 (43%): acima de ALTA_MAXIMA, não muda e vai à curadoria
     assert fix.filter(pl.col("ano_mes") == "2020-12").height == 0
     assert casos.filter(pl.col("ano_mes") == "2020-12")["caso"].to_list() == ["liquidez_classe_alta_acima_do_limite"]
+    # liberada por uma pessoa, com documento, a linha segue a regra; a queda acima de QUEDA_MAXIMA também fica na trava
+    livre = {("BR_CVM_000001", "2020-12"): {"documento": "FRE 1", "sha256": "a" * 64}}
+    fix, casos = lq.decisoes(classes, REGRA, conferidas=livre)
+    linha = fix.filter(pl.col("ano_mes") == "2020-12").row(0, named=True)
+    assert (linha["@antes"], linha["@depois"]) == (1400.0, 2000.0) and "trava liberada: FRE 1" in linha["@documento"]
+    assert casos.filter(pl.col("ano_mes") == "2020-12").height == 0
+    caro = {m: 96.0 for m in ("2020-03", "2020-06", "2020-12")}  # 10.600 para 2.000: queda de 81%
+    _, classes, _, fix, casos = _rodar(caro, caro)
+    assert fix.filter(pl.col("ano_mes") == "2020-12").height == 0
+    assert casos.filter(pl.col("ano_mes") == "2020-12")["caso"].to_list() == ["liquidez_classe_queda_acima_do_limite"]
+
+
+def test_a_lista_de_liberacao_exige_documento_sha256_e_motivo(tmp_path):
+    import json
+    assert lq.ler_conferidas(tmp_path) == {}
+    e = {"company_id": "BR_CVM_000001", "ano_mes": "2020-12", "documento": "FRE 1", "sha256": "a" * 64, "motivo": "m"}
+    (tmp_path / lq.CONFERIDAS).write_text(json.dumps({"conferidas": [e]}), encoding="utf8")
+    assert set(lq.ler_conferidas(tmp_path)) == {("BR_CVM_000001", "2020-12")}
+    for ruim in ([e | {"sha256": "curto"}], [e | {"documento": ""}], [e, e]):
+        (tmp_path / lq.CONFERIDAS).write_text(json.dumps({"conferidas": ruim}), encoding="utf8")
+        with pytest.raises(SystemExit):
+            lq.ler_conferidas(tmp_path)
 
 
 def test_a_classe_iliquida_mais_cara_cai_para_o_preco_da_mais_liquida_e_so_me_documental_muda():
-    poucos = {m: 96.0 for m in ("2020-03", "2020-06", "2020-12")}
+    poucos = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
     tabela, classes, mapa, fix, casos = _rodar(poucos, poucos)
     linha = fix.filter(pl.col("ano_mes") == "2020-12").row(0, named=True)
-    assert linha["@antes"] == 100 * 10.0 + 100 * 96.0 and linha["@depois"] == 2000.0 and linha["@correcao"] == lq.CORRECAO
-    assert "PN passa_a_preco_da_mais_liquida (2 de 11 meses, 96.00 -> 10.00, série XPTOACNPR)" in linha["@documento"]
+    assert linha["@antes"] == 100 * 10.0 + 100 * 14.0 and linha["@depois"] == 2000.0 and linha["@correcao"] == lq.CORRECAO
+    assert "PN passa_a_preco_da_mais_liquida (2 de 11 meses, 14.00 -> 10.00, série XPTOACNPR)" in linha["@documento"]
     depois = cap.aplicar_base_inteira(tabela, fix.cast(cap.BI_SCHEMA))
     assert depois.filter(pl.col("ano_mes") == "2020-12")["me_documental"].to_list() == [2000.0]
     assert depois["p_PN"].to_list() == tabela["p_PN"].to_list()
@@ -188,15 +210,15 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     # o extrato do repositório só traz as séries das formações: a maior parte das classes fica sem medida, e como está
     assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 3506 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 7
     assert liq["classes_por_origem"]["janela_sem_cotacao"] == 243 and liq["classes_nao_medidas"] == 14466
-    assert liq["linhas_mudadas"] == 2558 and liq["companhias_mudadas"] == 64
-    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 54, "liquidez_classe_linha_ja_decidida": 4}
+    assert liq["linhas_mudadas"] == 2498 and liq["companhias_mudadas"] == 63
+    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 54, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 60}
     tab, ref = pl.read_parquet(tmp_path / "s" / cap.SAIDA_TABELA), pl.read_parquet(tmp_path / "s2" / cap.SAIDA_TABELA)
     chave = ["company_id", "ano_mes", "finalidade"]
     j = tab.join(ref, on=chave, suffix="_sem")
     assert j.height == tab.height == ref.height
     difere = j.filter(pl.col("me_documental").ne_missing(pl.col("me_documental_sem")))
     # só as linhas da regra mudam, e nelas só me_documental e o registro; o erro provado, a estrutura e B dão o mesmo com e sem a regra
-    assert difere.height == 2558 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2558
+    assert difere.height == 2498 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2498
     assert difere["ano_mes"].min() >= "2010-12"
     assert {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith(lq.CORRECAO)} == sem["correcoes_por_tipo_e_mudanca"]
     assert m["causas_B"] == sem["causas_B"]
@@ -207,4 +229,5 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     assert (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_SERIES).is_file() and lq.REGRA in m["regras"] and "cotahist" in m["insumos"]
     casos = pl.read_csv(tmp_path / "s" / cap.SAIDA_CASOS, infer_schema_length=0)
     assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 54
+    assert casos.filter(pl.col("caso") == "liquidez_classe_queda_acima_do_limite").height == 60
     assert "base_inteira:liquidez_classe" in (tmp_path / "s" / cap.SAIDA_LOG).read_text("utf8")
