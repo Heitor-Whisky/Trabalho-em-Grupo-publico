@@ -7,7 +7,7 @@ import pytest
 from marketdata.live import accumulated as acc
 
 RULE = {"version": "r", "decisao": "teste", "statements": ["DRE"], "mirror_tolerance": 0.05, "factor": 1000, "factor_tolerance": 0.05, "floor": 1_000_000.0,
-        "confirm_tolerance": 0.05, "restated_row_decides": True}
+        "confirm_tolerance": 0.05, "restated_row_decides": True, "first_quarter": True}
 
 
 def _key(ref, version, number, doc_type="ITR"):
@@ -105,11 +105,14 @@ def test_the_rule_file_is_registered_and_a_malformed_one_is_refused(tmp_path):
     assert rule["statements"] == ["DRE"] and rule["factor"] == 1000 and rule["mirror_tolerance"] == 0.05 and rule["floor"] == 1_000_000.0
     assert update.ACCUMULATED == acc.RULE and update.ACCUMULATED in update.CONTRACT_RULES and acc.settings(tmp_path) is None
     for bad in ({"version": ""}, {"statements": []}, {"factor": 1}, {"mirror_tolerance": 0.6}, {"floor": "1"}, {"factor_tolerance": True}, {"extra": 1},
-                {"confirm_tolerance": 0.5}, {"restated_row_decides": "sim"}):
+                {"confirm_tolerance": 0.5}, {"restated_row_decides": "sim"}, {"first_quarter": 1}):
         with pytest.raises(ValueError):
             acc.validate(RULE | bad)
     with pytest.raises(ValueError):  # the rule file before the tie-break
         acc.validate({k: v for k, v in RULE.items() if k != "confirm_tolerance"})
+    with pytest.raises(ValueError):  # the rule file before the first quarter
+        acc.validate({k: v for k, v in RULE.items() if k != "first_quarter"})
+    assert rule["first_quarter"] is True
 
 
 def test_the_next_itr_says_which_of_the_two_rows_is_wrong_by_filing_date():
@@ -163,7 +166,10 @@ def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
                 run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert receipt["acumulados_contraditados"] == {"linhas": 2, "documentos": 1, "companhias": 1, "por_caso": {acc.MIRROR: 2}, "linhas_repetidas": 0,
-                                                   "por_desempate": {"sem_itr_seguinte": 2}}
+                                                   "por_desempate": {"sem_itr_seguinte": 2},
+                                                   "primeiro_trimestre": {"pares": 0, "documentos": 0, "companhias": 0, "por_caso": {}, "linhas_repetidas": 0,
+                                                                          "por_desempate": {}}}
+    assert pl.read_csv(inputs / "primeiros_trimestres_contraditados.csv").height == 0
     assert pl.read_csv(inputs / "acumulados_contraditados.csv").height == 2
     for name in update.CONTRACTS:
         for target in (inputs / name, inputs / update._restated_name(name)):
@@ -206,3 +212,156 @@ def test_the_same_wrong_number_in_another_row_is_listed_and_a_restated_row_decid
     r = acc.extend(_found(FIRST + SECOND + third), rows, docs, RULE).row(0, named=True)
     assert json.loads(r["desempates"]) == [["2025-09-30", acc.INCONCLUSIVE, Q3], ["2026-06-30", acc.ACCUMULATED_WRONG, n2]]
 
+
+
+# 004448 in the first quarter of 2026, consolidated net income (R$; conference of 09/12/2026, part K): +1,403,811 thousand in the ITR of the
+# first quarter; the ITR of the second quarter brings six months of -3,222,887 thousand and a quarter alone of -1,819,520 thousand, which
+# imply -1,403,367 thousand. The rows of the third quarter and of the next year in these tests are made up to exercise each verdict.
+K1, K2, K3 = _key("2026-03-31", 1, 11), _key("2026-06-30", 1, 12), _key("2026-09-30", 1, 13)
+K_FIRST = [_row(K1, "2026-01-01", 1_403_811_000.0)]
+K_SECOND = [_row(K2, "2026-04-01", -1_819_520_000.0), _row(K2, "2026-01-01", -3_222_887_000.0)]
+
+
+def _first(rows, rule=RULE, extra=(), filed=None):
+    docs = pl.DataFrame([_doc(k) | ({"filing_date": filed[k]} if k in (filed or {}) else {}) for k in sorted({r["document_key"] for r in rows} | set(extra))])
+    return acc.first_quarter(pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}), docs, rule)
+
+
+def test_a_first_quarter_the_next_itr_contradicts_is_listed_from_the_filing_of_the_next_itr():
+    found = _first(K_FIRST + K_SECOND, filed={K1: "2026-05-14", K2: "2026-08-13"})
+    assert found.height == 1
+    r = found.row(0, named=True)
+    assert r["canonical_id"] == K_FIRST[0]["canonical_id"] and r["document_key"] == K1 and r["documento_seguinte"] == K2 and r["caso"] == acc.MIRROR
+    assert r["implicado"] == -1_403_367_000.0 and r["desde"] == "2026-08-13" and r["fim_seguinte"] == "2026-06-30" and json.loads(r["desempates"]) == []
+    assert r["acumulado_canonical_id"] == K_SECOND[1]["canonical_id"] and r["isolado_canonical_id"] == K_SECOND[0]["canonical_id"]
+    # the section of the guard; without the frame the guard is the one of before, with its version
+    guard = acc.guard(_found(K_FIRST + K_SECOND), RULE, found)
+    assert guard["contradicted"] == {} and guard["first_quarter"] == [{
+        "case": acc.MIRROR, "first_quarter": K_FIRST[0]["canonical_id"], "document_key": K1, "next_itr": K2, "since": "2026-08-13",
+        "year_to_date": K_SECOND[1]["canonical_id"], "quarter_alone": K_SECOND[0]["canonical_id"], "verdicts": [], "same_first_quarter": [],
+        "same_year_to_date": [], "same_quarter_alone": []}]
+    before = acc.guard(_found(K_FIRST + K_SECOND), RULE)
+    assert "first_quarter" not in before and before["version"] != guard["version"] != acc.guard(_found(K_FIRST + K_SECOND), RULE, found.clear())["version"]
+    # a first-quarter document filed after the next ITR (a later version): the contradiction starts when both are known
+    assert _first(K_FIRST + K_SECOND, filed={K1: "2026-09-01", K2: "2026-08-13"})["desde"].to_list() == ["2026-09-01"]
+    assert _first(K_FIRST + K_SECOND, filed={K2: None}).height == 0  # a next ITR without a filing date is not a proof
+    # every version of the next ITR is a pair of its own; the one that closes with the first quarter is not listed
+    v2 = _key("2026-06-30", 2, 14)
+    closes = [_row(v2, "2026-04-01", -1_819_520_000.0), _row(v2, "2026-01-01", -415_709_000.0)]
+    assert _first(K_FIRST + K_SECOND + closes)["documento_seguinte"].to_list() == [K2]
+    repeats = [_row(v2, "2026-04-01", -1_819_520_000.0), _row(v2, "2026-01-01", -3_222_887_000.0)]
+    assert _first(K_FIRST + K_SECOND + repeats)["documento_seguinte"].to_list() == [K2, v2]
+    # a thousand times apart, and a fiscal year that does not start in January: the first quarter is the window, not the calendar
+    a, b = _key("2022-09-30", 1, 1), _key("2022-12-31", 1, 2)
+    rows = [_row(a, "2022-07-01", -6_441_099_000.0, code="3.05"), _row(b, "2022-10-01", -3_000_000.0, code="3.05"), _row(b, "2022-07-01", -9_441_099.0, code="3.05")]
+    assert _first(rows)["caso"].to_list() == [acc.FACTOR]
+
+
+def test_a_first_quarter_that_closes_or_differs_otherwise_is_not_listed():
+    second = lambda six: [_row(K2, "2026-04-01", -1_819_520_000.0), _row(K2, "2026-01-01", six)]
+    assert _first(K_FIRST + second(-415_709_000.0)).height == 0  # coherent
+    assert _first(K_FIRST + second(-3_500_000_000.0)).height == 0  # opposite sign but 20% away from the mirror
+    assert _first(K_FIRST + second(-200_000_000.0)).height == 0  # same sign, 15% apart: an ordinary difference
+    assert _first(K_FIRST + second(12_218_590_000.0)).height == 0  # ten times is not the rule
+    small = [_row(K1, "2026-01-01", 400_000.0), _row(K2, "2026-04-01", -100_000.0), _row(K2, "2026-01-01", -500_000.0)]
+    assert _first(small).height == 0  # the difference does not pass the floor
+    assert _first(K_SECOND, extra=[K1]).height == 0 and _first(K_FIRST).height == 0  # without one of the two documents there is nothing to compare
+    assert _first([_row(K1, "2026-01-01", 1_403_811_000.0, consolidated=False)] + K_SECOND).height == 0  # the scopes are not mixed
+    # the second quarter is not a first quarter: its document has a longer year to date (the rule of the document itself answers for it)
+    assert _first(FIRST + SECOND).height == 0 and _found(FIRST + SECOND).height == 1
+    assert _found(K_FIRST + K_SECOND).height == 0  # and the first quarter of 004448 in 2026 is not seen by that rule
+
+
+def test_the_itr_of_the_third_quarter_says_which_side_is_wrong_by_filing_date():
+    third = lambda key, alone, nine: [_row(key, "2026-07-01", alone), _row(key, "2026-01-01", nine)]
+    verdicts = lambda rows, **k: json.loads(_first(K_FIRST + K_SECOND + rows, **k).row(0, named=True)["desempates"])
+    # nine months minus the third quarter alone give the six months of the next ITR: the first quarter was the wrong row
+    assert verdicts(third(K3, -500_000_000.0, -3_722_887_000.0)) == [["2026-09-30", acc.FIRST_WRONG, K3]]
+    # they give the first quarter filed plus the second quarter alone (-415,709 thousand): the next ITR was wrong
+    assert verdicts(third(K3, -500_000_000.0, -915_709_000.0)) == [["2026-09-30", acc.NEXT_WRONG, K3]]
+    assert verdicts(third(K3, -500_000_000.0, -2_000_000_000.0)) == [["2026-09-30", acc.INCONCLUSIVE, K3]]
+    assert verdicts([]) == [] and verdicts([_row(K3, "2026-01-01", -3_722_887_000.0)]) == []  # no ITR of the third quarter, or one without its quarter alone
+    v2 = _key("2026-09-30", 2, 15)
+    both = third(K3, -500_000_000.0, -2_000_000_000.0) + third(v2, -500_000_000.0, -3_722_887_000.0)
+    assert verdicts(both, filed={K3: "2026-11-13", v2: "2027-01-20"}) == [["2026-11-13", acc.INCONCLUSIVE, K3], ["2027-01-20", acc.FIRST_WRONG, v2]]
+    assert verdicts(both, filed={K3: "2026-11-13", v2: None}) == [["2026-11-13", acc.INCONCLUSIVE, K3]]
+
+
+def test_the_rows_that_repeat_the_first_quarter_are_listed_and_a_restated_row_decides():
+    n1, n2 = _key("2027-03-31", 1, 21), _key("2027-06-30", 1, 22)
+    docs = pl.DataFrame([_doc(k) for k in (K1, K2, K3, n1, n2)])
+    frame = lambda rows: pl.DataFrame(K_FIRST + K_SECOND + rows, schema_overrides={"equity_column": pl.String})
+    comparative = lambda key, start, value, end: _row(key, start, value, order="PENÚLTIMO", end=end)
+    found = _first(K_FIRST + K_SECOND)
+    # the ITR of the first quarter of the next year repeats the wrong first quarter in its comparative column, and the one of the second
+    # quarter repeats the two rows of the next ITR: other canonical_id, the same numbers
+    twin = comparative(n1, "2026-01-01", 1_403_811_000.0, "2026-03-31")
+    six, two = comparative(n2, "2026-01-01", -3_222_887_000.0, "2026-06-30"), comparative(n2, "2026-04-01", -1_819_520_000.0, "2026-06-30")
+    other = [_row(n1, "2027-01-01", 5.0), comparative(n1, "2026-01-01", 1_403_811_000.0, "2026-03-31") | {"account_code": "3.05", "canonical_id": "x"}]
+    r = acc.extend_first(found, frame([twin, six, two] + other), docs, RULE).row(0, named=True)
+    assert json.loads(r["mesmo_primeiro"]) == [twin["canonical_id"]] and json.loads(r["mesmo_acumulado"]) == [six["canonical_id"]]
+    assert json.loads(r["mesmo_isolado"]) == [two["canonical_id"]] and json.loads(r["desempates"]) == []  # a row that repeats the number proves nothing
+    entry = acc.guard(_found(K_FIRST + K_SECOND), RULE, acc.extend_first(found, frame([twin, six, two]), docs, RULE))["first_quarter"][0]
+    assert entry["same_first_quarter"] == [twin["canonical_id"]] and entry["same_year_to_date"] == [six["canonical_id"]] and entry["same_quarter_alone"] == [two["canonical_id"]]
+    # the comparative of the next year brings the first quarter restated to what the next ITR implies: the first quarter was the wrong row
+    fixed = comparative(n1, "2026-01-01", -1_403_000_000.0, "2026-03-31")
+    r = acc.extend_first(found, frame([fixed]), docs, RULE).row(0, named=True)
+    assert json.loads(r["desempates"]) == [["2027-03-31", acc.FIRST_WRONG, n1]] and json.loads(r["mesmo_primeiro"]) == []
+    assert json.loads(acc.extend_first(found, frame([fixed]), docs, RULE | {"restated_row_decides": False}).row(0, named=True)["desempates"]) == []
+    # the two rows of the next ITR restated in one later document so that they close with the first quarter: the next ITR was wrong. Each row
+    # alone, against the old one, would not close (a document in another scale is restated whole)
+    six_fixed, two_fixed = comparative(n2, "2026-01-01", 2_403_811_000.0, "2026-06-30"), comparative(n2, "2026-04-01", 1_000_000_000.0, "2026-06-30")
+    r = acc.extend_first(found, frame([six_fixed, two_fixed]), docs, RULE).row(0, named=True)
+    assert json.loads(r["desempates"]) == [["2027-06-30", acc.NEXT_WRONG, n2]] and json.loads(r["mesmo_acumulado"]) == [] == json.loads(r["mesmo_isolado"])
+    # only the six months restated, read with the quarter alone of the next ITR itself
+    r = acc.extend_first(found, frame([comparative(n2, "2026-01-01", -415_709_000.0, "2026-06-30"), two]), docs, RULE).row(0, named=True)
+    assert json.loads(r["desempates"]) == [["2027-06-30", acc.NEXT_WRONG, n2]]
+    # a document filed before does not count; the verdicts of the third quarter and of the restated rows come by date
+    early = docs.with_columns(pl.when(pl.col("document_key") == n1).then(pl.lit("2026-03-31")).otherwise(pl.col("filing_date")).alias("filing_date"))
+    assert json.loads(acc.extend_first(found, frame([fixed]), early, RULE).row(0, named=True)["desempates"]) == []
+    third = [_row(K3, "2026-07-01", -500_000_000.0), _row(K3, "2026-01-01", -3_722_887_000.0)]
+    r = acc.extend_first(_first(K_FIRST + K_SECOND + third), frame([six_fixed, two_fixed]), docs, RULE).row(0, named=True)
+    assert json.loads(r["desempates"]) == [["2026-09-30", acc.FIRST_WRONG, K3], ["2027-06-30", acc.NEXT_WRONG, n2]]
+    # the state of the receipt: the last verdict, but nothing is proven when the verdicts name both sides (025704 in 2020)
+    assert acc.first_quarter_state(json.loads(r["desempates"])) == acc.INCONCLUSIVE and acc.first_quarter_state([]) == "sem_desempate"
+    assert acc.first_quarter_state([["2026-11-13", acc.INCONCLUSIVE, K3], ["2027-01-20", acc.FIRST_WRONG, "v2"]]) == acc.FIRST_WRONG
+
+
+def test_the_preparation_writes_the_first_quarter_section_in_both_views(tmp_path):
+    from marketdata.live import update
+
+    run = update.Run("x", tmp_path)
+    run.base.mkdir(parents=True)
+    (tmp_path / update.DOCUMENTS).parent.mkdir(parents=True)
+    n1 = _key("2027-03-31", 1, 21)
+    rows = K_FIRST + K_SECOND + [_row(K3, "2026-07-01", -500_000_000.0), _row(K3, "2026-01-01", -3_722_887_000.0),
+                                 _row(n1, "2026-01-01", 1_403_811_000.0, order="PENÚLTIMO", end="2026-03-31")]
+    for suffix in update.VARIANTS.values():
+        for stage in update.STAGES:
+            pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}).write_parquet(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
+    pl.DataFrame([_doc(k) for k in (K1, K2, K3, n1)]).write_parquet(tmp_path / update.DOCUMENTS)
+    flows = [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]
+    for name in update.CONTRACTS:
+        (run.base / name).write_text(json.dumps({"accepted_quarters": {"version": "a", "flows": flows}}), encoding="utf8")
+    inputs = tmp_path / "insumos"
+    inputs.mkdir()
+    (tmp_path / update.ACCUMULATED).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE), encoding="utf8")
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert receipt["acumulados_contraditados"]["primeiro_trimestre"] == {"pares": 1, "documentos": 1, "companhias": 1, "por_caso": {acc.MIRROR: 1},
+                                                                         "linhas_repetidas": 1, "por_desempate": {acc.FIRST_WRONG: 1}}
+    assert pl.read_csv(inputs / "primeiros_trimestres_contraditados.csv").height == 1
+    from marketdata.services.accepted_quarters import validate_accepted_settings
+    for name in update.CONTRACTS:
+        for target in (inputs / name, inputs / update._restated_name(name)):
+            contract = json.loads(target.read_text("utf8"))["accepted_quarters"]
+            guard = contract["accumulated_contradiction_guard"]
+            assert [e["first_quarter"] for e in guard["first_quarter"]] == [K_FIRST[0]["canonical_id"]] and guard["first_quarter"][0]["verdicts"] == [["2026-09-30", acc.FIRST_WRONG, K3]]
+            assert guard["version"] == receipt["contratos"][name]["acumulado_contraditado"]
+            assert validate_accepted_settings({**contract, "schema_version": 1, "mode": "accepted_observation_quarters"})  # the engine accepts what the preparation writes
+    # with the key off the guard has no section and nothing is written
+    (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE | {"first_quarter": False}), encoding="utf8")
+    (inputs / "primeiros_trimestres_contraditados.csv").unlink()
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert "primeiro_trimestre" not in receipt["acumulados_contraditados"] and not (inputs / "primeiros_trimestres_contraditados.csv").exists()
+    assert "first_quarter" not in json.loads((inputs / update.CONTRACTS[0]).read_text("utf8"))["accepted_quarters"]["accumulated_contradiction_guard"]

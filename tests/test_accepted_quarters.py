@@ -685,3 +685,141 @@ def test_the_same_wrong_number_in_another_row_is_barred_and_a_clean_accumulated_
         with pytest.raises(ValueError):
             apply_contract(pl.DataFrame(rows), c)
 
+
+
+FIRST_CONTRADICTED = 'accumulated_route_reads_row_of_first_quarter_contradicted_by_next_itr'
+FIRST_QUARTER_CONTRADICTED = 'quarter_sum_reads_row_of_first_quarter_contradicted_by_next_itr'
+# the first quarter of the exercise (the row '2023-03-31', which the sum of the quarters reads) and the two rows of the ITR of the second quarter
+# that contradict it: its six months ('ytd', which the accumulated route reads) and its quarter alone; the ITR of the second quarter was filed on
+# 2023-08-10 and the cell's cutoff is 2023-11-01
+FIRST_ENTRY = {'case': 'sinal_trocado', 'first_quarter': '2023-03-31', 'document_key': 'D1', 'next_itr': 'D2', 'since': '2023-08-10', 'year_to_date': 'ytd',
+               'quarter_alone': 'alone', 'verdicts': []}
+
+
+def _first_quarter_fixture(mode='accepted_series_complete', conflict=False, **entry):
+    # by default the engine took its accumulated route (75), which reads the six months of the next ITR; with ``conflict`` its two routes had a
+    # value and disagreed (the sum, 60, reads the first quarter)
+    rows, c = (_contradicted_fixture(mode, value=None, selected=QUARTER_SUM, reasons=['valid_ttm_routes_disagree']) if conflict else _contradicted_fixture(mode))
+    if conflict:
+        _quarter_route(rows, origins=('2023-03-31', 'b'))
+    c['accepted_quarters']['accumulated_contradiction_guard'] = {'version': 'acumulado-teste', 'contradicted': {}, 'first_quarter': [FIRST_ENTRY | entry]}
+    return rows, c
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+def test_before_the_next_itr_is_filed_the_first_quarter_stands(mode):
+    # researcher's decision of 09/12/2026 (card K): the contradiction starts when the ITR of the second quarter is filed; a cell whose cutoff is
+    # before that date knew nothing against the first quarter
+    rows, c = _first_quarter_fixture(mode, since='2023-11-02')
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 75 and r['formula'] == ACCUMULATED and not {FIRST_CONTRADICTED, FIRST_QUARTER_CONTRADICTED} & set(r['calculation_warnings'] or [])
+    assert 'contradicted_rows' not in json.loads(r['calculation_json'])['accepted_quarters_candidate']
+    # the sum of the accepted quarters, which holds the first quarter, is taken as before
+    rows, c = _first_quarter_fixture(mode, since='2023-11-02')
+    calculation = json.loads(rows[-3]['calculation_json']); calculation['accumulated_route'].update(value=None, reasons=['missing_or_restricted_component'])
+    rows[-3].update(value=None, value_decimal=None, reasons=['missing_or_restricted_component'], calculation_json=json.dumps(calculation))
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 60 and r['formula'] == 'sum_four_accepted_observation_quarters' and '2023-03-31' in r['canonical_components']
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+@pytest.mark.parametrize('verdicts', [[], [['2023-11-02', 'first_quarter_wrong', 'D3']], [['2023-10-01', 'inconclusive', 'D3']],
+                                      [['2023-10-01', 'first_quarter_wrong', 'D3'], ['2023-10-20', 'next_document_wrong', 'N']]])
+def test_from_the_next_itr_until_a_verdict_neither_the_first_quarter_nor_the_next_itr_is_read(mode, verdicts):
+    # without the ITR of the third quarter at the cutoff, with an inconclusive one, or with verdicts that name both sides (025704 in 2020: the
+    # ITR of the third quarter and a restated row disagree), the two routes are barred and the cell is empty with the cause
+    rows, c = _first_quarter_fixture(mode, verdicts=verdicts)
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and r['reasons'] == [FIRST_CONTRADICTED, FIRST_QUARTER_CONTRADICTED] and last(out, 'margin')['value'] is None
+    assert any(x['variable'] == 'flow_ttm' and x['previous_value'] == 75 and x['value'] is None for x in changes.to_dicts())
+    calculation = json.loads(r['calculation_json'])
+    candidate = calculation['accepted_quarters_candidate']
+    assert candidate['decision'] == 'candidate_restricted' and candidate['blockers'] == [FIRST_QUARTER_CONTRADICTED]
+    state = 'inconclusive' if verdicts and verdicts[0][0] <= '2023-11-01' else 'undecided'
+    evidence = candidate['contradicted_rows']['2023-03-31']
+    assert evidence['state'] == state and evidence['first_quarter'] == '2023-03-31' and evidence['since'] == '2023-08-10' and evidence['next_itr'] == 'D2'
+    route = calculation['original_route']['accumulated_route']
+    assert route['reasons'] == [FIRST_CONTRADICTED] and route['withdrawn_value'] == '75' and route['contradicted_rows']['ytd']['state'] == state
+    from marketdata.services import profit_identity
+    from marketdata.services.gap_diagnostics import REASON_CAUSE
+    assert profit_identity.candidates(r, '2023-09-30') == {}
+    assert REASON_CAUSE[FIRST_CONTRADICTED] == REASON_CAUSE[FIRST_QUARTER_CONTRADICTED] == 'route_disagreement'
+    # the engine's two routes had a value: both are marked, each with its cause
+    rows, c = _first_quarter_fixture(mode, conflict=True, verdicts=verdicts)
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and r['reasons'] == [FIRST_CONTRADICTED, FIRST_QUARTER_CONTRADICTED, 'valid_ttm_routes_disagree']
+    assert json.loads(r['calculation_json'])['original_route']['quarter_sum_route']['reasons'] == [FIRST_QUARTER_CONTRADICTED]
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+def test_a_first_quarter_the_third_quarter_proves_wrong_is_barred_and_the_accumulated_route_holds_the_implied_one(mode):
+    # nine months minus the third quarter alone confirm the six months of the next ITR: the first quarter filed stays barred, and the accumulated
+    # route, which reads those six months (the first quarter they imply is inside them), gives the cell
+    verdicts = [['2023-10-01', 'first_quarter_wrong', 'D3']]
+    rows, c = _first_quarter_fixture(mode, conflict=True, verdicts=verdicts)
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 75 and r['formula'] == CONFIRMED and r['canonical_components'] == ['a', 'ytd'] and r['hypothesis_dependent']
+    assert {CONFIRMED, FIRST_QUARTER_CONTRADICTED} <= set(r['calculation_warnings']) and FIRST_CONTRADICTED not in r['calculation_warnings']
+    calculation = json.loads(r['calculation_json'])
+    assert calculation['accepted_quarters_candidate']['decision'] == 'accumulated_route_quarter_sums_contradicted'
+    assert calculation['accepted_quarters_candidate']['contradicted_rows']['2023-03-31']['next_document'] == 'D3'
+    assert calculation['original_route']['accumulated_route']['reasons'] == []
+    assert calculation['original_route']['quarter_sum_route']['reasons'] == [FIRST_QUARTER_CONTRADICTED]
+    # the value already was the accumulated route: it stays, unmarked
+    rows, c = _first_quarter_fixture(mode, verdicts=verdicts)
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 75 and r['formula'] == ACCUMULATED and FIRST_CONTRADICTED not in (r['calculation_warnings'] or [])
+    # without a valid accumulated route the cell is empty: the sums hold the first quarter proved wrong
+    rows, c = _first_quarter_fixture(mode, verdicts=verdicts)
+    calculation = json.loads(rows[-3]['calculation_json']); calculation['accumulated_route'].update(value=None, reasons=['missing_or_restricted_component'])
+    rows[-3].update(value=None, value_decimal=None, reasons=['missing_or_restricted_component'], calculation_json=json.dumps(calculation))
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and r['reasons'] == ['missing_or_restricted_component', FIRST_QUARTER_CONTRADICTED]
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+def test_a_next_itr_the_third_quarter_proves_wrong_is_barred_and_the_first_quarter_stands(mode):
+    # nine months minus the third quarter alone confirm the first quarter filed plus the second quarter alone: the first quarter is read again
+    # (the sum of the accepted quarters holds it) and the six months of the next ITR, which the accumulated route reads, stay barred
+    verdicts = [['2023-10-01', 'next_document_wrong', 'D3']]
+    rows, c = _first_quarter_fixture(mode, verdicts=verdicts)
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 60 and r['formula'] == 'sum_four_accepted_observation_quarters' and '2023-03-31' in r['canonical_components']
+    assert FIRST_CONTRADICTED in r['calculation_warnings'] and FIRST_QUARTER_CONTRADICTED not in r['calculation_warnings']
+    calculation = json.loads(r['calculation_json'])
+    assert calculation['original_route']['accumulated_route']['reasons'] == [FIRST_CONTRADICTED] and 'contradicted_rows' not in calculation['accepted_quarters_candidate']
+    # the quarter alone of the next ITR is barred with its six months: a sum that reads it is out too
+    rows, c = _first_quarter_fixture(mode, verdicts=verdicts, quarter_alone='2023-06-30')
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and r['reasons'] == [FIRST_CONTRADICTED, FIRST_QUARTER_CONTRADICTED]
+
+
+def test_a_row_that_repeats_the_first_quarter_is_barred_with_it_and_a_malformed_section_is_refused():
+    # the comparative column of the next year repeats the wrong first quarter with another canonical_id (the twin): the routes that read it
+    # follow the same entry, from the same date
+    for change, value in (({}, None), ({'verdicts': [['2023-10-01', 'first_quarter_wrong', 'D3']]}, 75), ({'since': '2023-11-02'}, 60)):  # before the date the sum that holds the twin stands
+        rows, c = _first_quarter_fixture(conflict=True, first_quarter='q1-of-the-itr', same_first_quarter=['2023-03-31'], **change)
+        out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+        assert r['value'] == value and (value is not None or {FIRST_CONTRADICTED, FIRST_QUARTER_CONTRADICTED} <= set(r['reasons']))
+    # the twins of the two rows of the next ITR (its comparative in the next year)
+    rows, c = _first_quarter_fixture(year_to_date='six', same_year_to_date=['ytd'], same_quarter_alone=['2023-06-30'])
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and r['reasons'] == [FIRST_CONTRADICTED, FIRST_QUARTER_CONTRADICTED]
+    # a row in both rules keeps the cause of the contradiction inside the document
+    rows, c = _first_quarter_fixture()
+    c['accepted_quarters']['accumulated_contradiction_guard']['contradicted'] = {'ytd': ENTRY | {'verdicts': []}}
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and r['reasons'] == [CONTRADICTED, FIRST_QUARTER_CONTRADICTED]
+    # nothing of the section is read: the cell is left as it is
+    rows, c = _first_quarter_fixture(first_quarter='x', year_to_date='y', quarter_alone='z')
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 75 and r['formula'] == ACCUMULATED and not {FIRST_CONTRADICTED, FIRST_QUARTER_CONTRADICTED} & set(r['calculation_warnings'] or [])
+    for bad in ({'since': None}, {'since': '2023-08'}, {'first_quarter': ''}, {'year_to_date': None}, {'next_itr': 1}, {'verdicts': 'x'},
+                {'verdicts': [['2023-10-01', 'accumulated_wrong', 'D3']]}, {'same_first_quarter': 'x'}, {'same_year_to_date': [1]}):
+        rows, c = _first_quarter_fixture(**bad)
+        with pytest.raises(ValueError):
+            apply_contract(pl.DataFrame(rows), c)
+    rows, c = _first_quarter_fixture()
+    c['accepted_quarters']['accumulated_contradiction_guard']['first_quarter'] = {'x': FIRST_ENTRY}
+    with pytest.raises(ValueError):
+        apply_contract(pl.DataFrame(rows), c)

@@ -76,6 +76,9 @@ REASON_CAUSE = {
     # accumulated contradiction guard (09/12/2026): the year to date of the ITR contradicted by its own quarter alone
     "accumulated_route_year_to_date_contradicted_by_own_document": "route_disagreement",
     "quarter_sum_reads_row_contradicted_by_own_document": "route_disagreement",
+    # the same guard, first quarter the next ITR contradicts (09/12/2026, card K)
+    "accumulated_route_reads_row_of_first_quarter_contradicted_by_next_itr": "route_disagreement",
+    "quarter_sum_reads_row_of_first_quarter_contradicted_by_next_itr": "route_disagreement",
     "disclosed_EBITDA_judge_unusable": "indicator_scope_unresolved", "disclosed_EBITDA_judge_ambiguous": "indicator_scope_unresolved",
     "disclosed_EBITDA_implied_DDA_outside_source_band": "indicator_scope_unresolved",
     "external_disclosure_not_validated": "indicator_scope_unresolved", "external_disclosure_proof_not_accepted": "indicator_scope_unresolved",
