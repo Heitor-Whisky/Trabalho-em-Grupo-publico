@@ -12,7 +12,8 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
   de mês anterior;
 - a classe mais líquida da linha é medida pela chave MAIS_LIQUIDA_POR da regra: "volume_sem_o_maior_pregao" (o volume em reais dos doze
   meses até o mês, sem o maior pregão da classe na janela; o pregão é a soma das séries da classe no dia) ou "dias_com_negocio" (os dias com
-  negócio na janela); nas duas o desempate é o volume inteiro. Pelo volume inteiro, um único pregão grande dava o título a uma classe que
+  negócio na janela); nas duas o desempate é o volume inteiro. Vale a primeira (decisão do pesquisador, 09/12/2026, cartão "Trocar: volume
+  sem o maior pregão", depois da medição N6). Pelo volume inteiro, um único pregão grande dava o título a uma classe que
   quase não negocia (002909 em 2013-12: a ON, por um pregão de R$ 13,4 milhões em maio; conferências N5 e N6). Ela fica com o próprio preço. O preço dela é o que a regra mede na
   B3: o do mês, quando é igual ao centavo ao da linha, ou, sem negócio no mês, o último da janela (sem mudança de quantidade desde então). Não é a coluna preco_mais_liquida da
   linha, que em 1.128 linhas da v15.3 (COTAHIST inteira, conferência N2) era o de outra classe (014451: a linha trazia o da PNA, 28,50, e a mais líquida era a PNB, a
