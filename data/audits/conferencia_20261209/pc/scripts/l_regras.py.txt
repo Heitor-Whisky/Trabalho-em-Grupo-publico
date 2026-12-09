@@ -1,0 +1,134 @@
+"""Parte L, regras: células liberadas/barradas e trocas de sinal quando o trimestre de dois lados reapresentados passa a ter condição.
+
+Conjunto: as 742 células / 1.180 trimestres da F2/H. Critério de célula da H2: liberada quando nenhum trimestre dela é barrado
+(classes da H que valem: H_igual, dois_lados, nao_e_diferenca, nada_muda). Aqui o trimestre 'dois_lados' só vale se TODOS os seus
+nós de dois lados passam na regra. Entradas: parte_h/h1_trimestres.csv, h2_celulas.csv e parte_l/l1_nos.csv (l_medir.py).
+Regras (iguais para todas as companhias), por nó de dois lados:
+  a      como hoje: passa sempre.
+  b_d    passa se as duas versões vigentes foram entregues a até d dias uma da outra OU se cada lado tem prova igual (âncora A).
+  c1     "safra": passa se a versão vigente do lado subtraído (nove meses / acumulado anterior) saiu no mesmo dia ou depois da do lado principal.
+  c2     "sem prova contrária": passa a menos que algum lado tenha, até o corte, linha posterior DIFERENTE.
+  c3     "prova do lado subtraído": passa só se o lado subtraído tem prova igual até o corte (o comparativo do ITR do ano seguinte).
+  c4_d   c2 + proximidade: passa se nenhum lado difere E (entregas a até d dias OU lado subtraído com prova igual).
+  d_d    c2 E proximidade: passa se nenhum lado difere E as entregas estão a até d dias.
+  *_m    a mesma regra contando também a linha entregue no MESMO dia da âncora (outro documento).
+Gabarito do trimestre: o relido contra a última apresentação conhecida (l_medir): ok (igual ou dentro da tolerância),
+ate_1pct, mais_de_1pct; vale o pior nó."""
+import json, os
+from collections import Counter, defaultdict
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+import psutil
+
+PC = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc')
+OUT = PC / 'parte_l'
+Q = pl.read_csv(PC / 'parte_h' / 'h1_trimestres.csv', infer_schema_length=0)
+CC = pl.read_csv(PC / 'parte_h' / 'h2_celulas.csv', infer_schema_length=0)
+N = pl.read_csv(OUT / 'l1_nos.csv', infer_schema_length=0)
+SD = pl.read_csv(OUT / 'l1_lados.csv', infer_schema_length=0)
+THR = [0, 7, 30, 90, 180]
+VALID = {'H_igual', 'dois_lados', 'nao_e_diferenca', 'nada_muda'}
+sgn = lambda x: (x > 0) - (x < 0)
+
+# classe "com o mesmo dia" por lado
+same = {}
+for r in SD.iter_rows(named=True):
+    c = r['prova_A']
+    if r['tempo'] == 'so_no_mesmo_dia':
+        c = r['mesmo_dia_classe']
+    same[(r['k'], r['quarter'], r['metodo'], r['lado'])] = c
+sub = lambda m: 'nove_meses' if m == 'annual_minus_nine_months' else 'anterior'
+pri = lambda m: 'anual' if m == 'annual_minus_nine_months' else 'acumulado'
+
+
+def passes(n, rule):
+    d = int(n['dias_abs'])
+    pa, pn = n['prova_A_a'], n['prova_A_n']
+    if rule.endswith('_m'):
+        rule = rule[:-2]
+        pa = same[(n['k'], n['quarter'], n['metodo'], pri(n['metodo']))]
+        pn = same[(n['k'], n['quarter'], n['metodo'], sub(n['metodo']))]
+    if rule == 'a':
+        return True
+    if rule.startswith('b_'):
+        return d <= int(rule[2:]) or (pa == 'igual' and pn == 'igual')
+    if rule == 'c1':
+        return int(n['dias_n_menos_a']) >= 0
+    if rule == 'c2':
+        return 'difere' not in (pa, pn)
+    if rule == 'c3':
+        return pn == 'igual' and pa != 'difere'
+    if rule.startswith('d_'):
+        return 'difere' not in (pa, pn) and d <= int(rule[2:])
+    if rule.startswith('c4_'):
+        return 'difere' not in (pa, pn) and (d <= int(rule[3:]) or pn == 'igual')
+    raise ValueError(rule)
+
+
+RULES = ['a'] + [f'b_{d}' for d in THR] + ['c1', 'c2', 'c2_m', 'c3', 'c3_m'] + [f'c4_{d}' for d in THR] + [f'c4_{d}_m' for d in THR] + [f'd_{d}' for d in THR]
+GRANK = {'igual': 0, 'dentro_da_tolerancia': 0, 'difere_ate_1pct': 1, 'difere_mais_de_1pct': 2}
+GNAME = ['ok', 'ate_1pct', 'mais_de_1pct']
+nodes_of = defaultdict(list)
+for n in N.iter_rows(named=True):
+    nodes_of[(n['k'], n['quarter'])].append(n)
+qgab = {kq: GNAME[max(GRANK[n['gabarito']] for n in ns)] for kq, ns in nodes_of.items()}
+by = defaultdict(list)
+for x in Q.iter_rows(named=True):
+    by[x['k']].append(x)
+cell = {c['k']: c for c in CC.iter_rows(named=True)}
+# quantos dos 136 estão em células já barradas por outro trimestre
+lib_today = {k for k, c in cell.items() if c['liberada_H'] == 'true'}
+two_q = list(nodes_of)
+res = {'trimestres_dois_lados': len(two_q), 'nos': N.height,
+       'em_celula_liberada_hoje': sum(k in lib_today for k, _ in two_q), 'em_celula_ja_barrada_por_outro_trimestre': sum(k not in lib_today for k, _ in two_q),
+       'celulas_com_trimestre_dois_lados': len({k for k, _ in two_q}),
+       'celulas_liberadas_hoje_com_trimestre_dois_lados': len({k for k, _ in two_q} & lib_today),
+       'celulas_liberadas_hoje_com_trimestre_dois_lados_na_base': sum(cell[k]['na_base'] == 'true' for k in {k for k, _ in two_q} & lib_today)}
+# gabarito da célula liberada hoje que tem trimestre de dois lados: o pior trimestre
+cgab = {}
+for k in {k for k, _ in two_q} & lib_today:
+    cgab[k] = GNAME[max(GNAME.index(qgab[(k, q)]) for (kk, q) in two_q if kk == k)]
+rows, table = [], []
+for rule in RULES:
+    qpass = {kq: all(passes(n, rule) for n in ns) for kq, ns in nodes_of.items()}
+    npass = sum(passes(n, rule) for n in N.iter_rows(named=True))
+    lib, flips = [], []
+    for k, c in cell.items():
+        ok = all((x['classe'] in VALID) and (x['classe'] != 'dois_lados' or qpass[(k, x['quarter'])]) for x in by[k])
+        if ok:
+            lib.append(k)
+            if c['soma_relida'] and sgn(Decimal(c['soma_relida'])) * sgn(Decimal(c['soma_barrada'])) < 0:
+                flips.append(k)
+        rows.append({'regra': rule, 'k': k, 'na_base': c['na_base'], 'liberada_hoje': c['liberada_H'], 'liberada': ok,
+                     'tem_trimestre_dois_lados': any(x['classe'] == 'dois_lados' for x in by[k]), 'gabarito_celula': cgab.get(k),
+                     'soma_barrada': c['soma_barrada'], 'soma_relida': c['soma_relida']})
+    libs = set(lib)
+    newly = lib_today - libs
+    gq = Counter((('passa' if p else 'barra'), qgab[kq]) for kq, p in qpass.items())
+    gc_keep = Counter(cgab[k] for k in cgab if k in libs)
+    gc_bar = Counter(cgab[k] for k in cgab if k not in libs)
+    table.append({'regra': rule, 'nos_que_passam': npass, 'trimestres_que_passam': sum(qpass.values()),
+                  'celulas_liberadas': len(lib), 'liberadas_na_base': sum(cell[k]['na_base'] == 'true' for k in lib),
+                  'celulas_barradas': len(cell) - len(lib), 'barradas_na_base': sum(c['na_base'] == 'true' for c in cell.values()) - sum(cell[k]['na_base'] == 'true' for k in lib),
+                  'voltam_a_barrar': len(newly), 'voltam_a_barrar_na_base': sum(cell[k]['na_base'] == 'true' for k in newly),
+                  'trocas_de_sinal': len(flips), 'trocas_de_sinal_na_base': sum(cell[k]['na_base'] == 'true' for k in flips), 'trocas_lista': ';'.join(flips),
+                  'trim_passa_ok': gq[('passa', 'ok')], 'trim_passa_ate_1pct': gq[('passa', 'ate_1pct')], 'trim_passa_mais_de_1pct': gq[('passa', 'mais_de_1pct')],
+                  'trim_barra_ok': gq[('barra', 'ok')], 'trim_barra_ate_1pct': gq[('barra', 'ate_1pct')], 'trim_barra_mais_de_1pct': gq[('barra', 'mais_de_1pct')],
+                  'cel_liberada_ok': gc_keep['ok'], 'cel_liberada_ate_1pct': gc_keep['ate_1pct'], 'cel_liberada_mais_de_1pct': gc_keep['mais_de_1pct'],
+                  'cel_barrada_ok': gc_bar['ok'], 'cel_barrada_ate_1pct': gc_bar['ate_1pct'], 'cel_barrada_mais_de_1pct': gc_bar['mais_de_1pct'],
+                  '022187_2020-09_income_tax_liberada': 'BR_CVM_022187|2020-09-30|income_tax_ttm|true' in libs})
+TB = pl.DataFrame(table)
+TB.write_csv(OUT / 'l4_regras.csv')
+pl.DataFrame(rows, infer_schema_length=None).filter(pl.col('tem_trimestre_dois_lados')).write_csv(OUT / 'l4_celulas_por_regra.csv')
+t0 = table[0]
+assert (t0['celulas_liberadas'], t0['liberadas_na_base'], t0['trocas_de_sinal']) == (235, 164, 1), t0
+res['controle_regra_a'] = {'liberadas': t0['celulas_liberadas'], 'na_base': t0['liberadas_na_base'], 'trocas_de_sinal': t0['trocas_de_sinal'], 'lista': t0['trocas_lista']}
+res['regras'] = table
+res['gabarito_trimestres'] = dict(Counter(qgab.values()))
+res['gabarito_celulas_liberadas_hoje_com_dois_lados'] = dict(Counter(cgab.values()))
+res['pico_MB'] = psutil.Process(os.getpid()).memory_info().peak_wset // 2**20
+(OUT / 'resumo_l4.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+pl.Config.set_tbl_rows(50); pl.Config.set_tbl_cols(40); pl.Config.set_tbl_width_chars(400)
+print({k: v for k, v in res.items() if k != 'regras'})
+print(TB.drop('trocas_lista'))

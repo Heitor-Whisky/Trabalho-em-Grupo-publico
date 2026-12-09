@@ -1,0 +1,127 @@
+"""Parte N, passo 5: a proposta de liquidez_conferida.json (só as linhas do grupo 2), a validação com o código do motor (ler_conferidas e decisoes
+sobre as duas tabelas) e os números das opções de regra. Nada é gravado no repositório público nem em data/live."""
+import hashlib, json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, 'C:/motor_execucoes/publico_klmn')
+from marketdata.live import liquidez_classe as lc
+c = pl.col
+PC = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc')
+O = Path('C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_n')
+SAIDA_C = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_c')
+OUT = PC / 'parte_n'
+ev = pl.read_parquet(O / 'classificacao_trava.parquet')
+# os sha256 conferidos de novo no arquivo que está no PC
+sha = {}
+def sha256(p):
+    if p not in sha:
+        h = hashlib.sha256()
+        with open(p, 'rb') as f:
+            for b in iter(lambda: f.read(1 << 20), b''):
+                h.update(b)
+        sha[p] = h.hexdigest()
+    return sha[p]
+conferidas = []
+for r in ev.filter(c('grupo') == '2').sort('company_id', 'ano_mes').iter_rows(named=True):
+    arq = r['fre_documento'].split('(')[1].rstrip(')')
+    p = f'C:/motor_execucoes/fre_capital_20261207/{arq}'
+    assert sha256(p) == r['fre_sha256'], p
+    cots = []
+    for a, h in zip(r['cotahist_arquivos'].split(';'), r['cotahist_sha256'].split(';')):
+        assert sha256(f'C:/motor_execucoes/cotahist_20261208/{a}') == h, a
+        cots.append({'arquivo': a, 'sha256': h})
+    conferidas.append({'company_id': r['company_id'], 'ano_mes': r['ano_mes'],
+                       'documento': f"{r['fre_documento'].split(' (')[0]}, tabela direito_acao de {arq} (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | "
+                                    + ' e '.join(x['arquivo'] for x in cots) + ' (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)',
+                       'sha256': r['fre_sha256'], 'motivo': r['motivo'], 'cotahist': cots, 'documento_da_quantidade': r['documento_da_quantidade'],
+                       'classes_que_mudam': r['classes_que_mudam'], 'variacao': round(r['variacao'], 6),
+                       'listas': [k for k, v in (('v15_3', r['lista_v15_3']), ('v2_24_bruta', r['lista_v2_24_bruta'])) if v]})
+proposta = {'id': 'liquidez_conferida_proposta_20261209', 'data': '2026-12-09',
+            'nota': ('PROPOSTA da parte N da conferência de 09/12/2026, não aplicada. Linhas da trava da liquidez da classe (liquidez_classe.json, ALTA_MAXIMA e QUEDA_MAXIMA) '
+                     'conferidas uma a uma: mesma base por ação provada (fator de cotação 1, referência é a série da classe mais líquida medida e negociada no mês, sem unit na '
+                     'janela, quantidades das classes inteiras, do mesmo documento e sem reconstrução, sem marcador EG/EB/EX/EC depois do documento, FRE com o direito das classes da troca '
+                     'e sem múltiplo de dividendo entre elas). '
+                     'O campo sha256 é o do zip do FRE citado em documento; os sha256 dos zips da COTAHIST estão em cotahist. Critérios e evidência: '
+                     'data/audits/conferencia_20261209/pc/parte_n/LEIA_ME.md e classificacao_trava.csv.'),
+            'conferidas': conferidas}
+(OUT / 'proposta_liquidez_conferida.json').write_text(json.dumps(proposta, ensure_ascii=False, indent=1), encoding='utf8')
+# validação com o código do motor: lida de uma pasta do scratchpad com o nome que o motor espera
+tmp = Path(sys.argv[1]); tmp.mkdir(parents=True, exist_ok=True)
+(tmp / lc.CONFERIDAS).write_text(json.dumps(proposta, ensure_ascii=False), encoding='utf8')
+lidas = lc.ler_conferidas(tmp)
+regra = lc.ler_regra(Path('C:/motor_execucoes/publico_klmn/data/live/capitalizacao'))
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+res = {'entradas': len(conferidas), 'lidas_por_ler_conferidas': len(lidas), 'regra': regra['version'], 'tabelas': {}}
+for nome in ('v15_3', 'v2_24_bruta'):
+    cl = pl.read_parquet(SAIDA_C / f'classes_{nome}.parquet')
+    fix0, casos0 = lc.decisoes(cl, regra)
+    fix1, casos1 = lc.decisoes(cl, regra, conferidas=lidas)
+    K = ['company_id', 'ano_mes']
+    saiu = casos0.join(casos1, on=K, how='anti')
+    entrou = fix1.join(fix0, on=K, how='anti')
+    prop = pl.DataFrame([{'company_id': a, 'ano_mes': b} for a, b in lidas])
+    esperado = casos0.filter(c('caso').is_in(TRAVA)).join(prop, on=K, how='semi')
+    mudou_fora = fix1.join(fix0, on=K, how='inner', suffix='_0').filter((c('@depois') != c('@depois_0')) | (c('@antes') != c('@antes_0'))).height
+    res['tabelas'][nome] = {'trava_antes': casos0.filter(c('caso').is_in(TRAVA)).height, 'trava_depois': casos1.filter(c('caso').is_in(TRAVA)).height,
+                            'linhas_mudadas_antes': fix0.height, 'linhas_mudadas_depois': fix1.height, 'saem_dos_casos': saiu.height, 'entram_nas_mudadas': entrou.height,
+                            'propostas_na_trava_desta_tabela': esperado.height,
+                            'so_as_propostas_mudam': saiu.height == entrou.height == esperado.height and saiu.join(esperado, on=K, how='anti').height == 0
+                                                     and entrou.join(esperado, on=K, how='anti').height == 0 and mudou_fora == 0,
+                            'com_trava_liberada_no_documento': fix1.filter(c('@documento').str.contains('trava liberada')).height,
+                            'soma_antes_das_liberadas': float(entrou['@antes'].sum()), 'soma_depois_das_liberadas': float(entrou['@depois'].sum())}
+# opções de regra, iguais para todas as companhias
+MEC = ['a_ok', 'b1_referencia_e_da_mais_liquida_medida', 'b2_mais_liquida_negociou_no_mes', 'c_tipo_do_isin_ok', 'd_sem_unit_na_janela', 'e_mesmo_documento_sem_reconstrucao',
+       'f_sem_marcador_depois_do_documento']
+mec = pl.all_horizontal([c(k) for k in MEC])
+queda = c('caso').str.contains('queda')
+def conta(f):
+    x = ev.filter(f)
+    return {'linhas': x.height, 'companhias': x['company_id'].n_unique(), 'formacoes_da_base_viva': int(x['formacao_da_base_viva'].sum()),
+            'na_lista_v15_3': int(x['lista_v15_3'].sum()), 'na_lista_v2_24_bruta': int(x['lista_v2_24_bruta'].sum()),
+            'altas': x.filter(~queda).height, 'quedas': x.filter(queda).height,
+            'por_grupo': {k: n for k, n in x.group_by('grupo').len().sort('grupo').iter_rows()},
+            'liberadas_que_o_documento_contradiz_grupo_1': x.filter(c('grupo') == '1').select(pl.concat_str(['company_id', pl.lit(' '), 'ano_mes'])).to_series().to_list(),
+            'liberadas_sem_documento_grupo_3': x.filter(c('grupo') == '3').height}
+res['uniao'] = conta(pl.lit(True))
+res['por_grupo'] = {f'{g} {s}': conta((c('grupo') == g) & (c('subgrupo') == s)) for g, s in ev.select('grupo', 'subgrupo').unique().sort('grupo', 'subgrupo').iter_rows()}
+res['opcoes'] = {
+    'A_linha_a_linha_com_FRE (a proposta: grupo 2)': conta(c('grupo') == '2'),
+    'A2_linha_a_linha_so_dividendo_igual_ou_10_por_cento': conta((c('grupo') == '2') & (c('h_fre_sub') == 'igual_ou_10_por_cento')),
+    'A3_linha_a_linha_so_com_FRE_recebido_ate_o_mes': conta((c('grupo') == '2') & ~c('fre_recebido_depois_do_mes')),
+    'B_regra_mecanica_no_motor_sem_FRE (testes a a f)': conta(mec),
+    'C_regra_mecanica_so_nas_quedas (altas ficam linha a linha)': conta(mec & queda)}
+res['padroes'] = {'fator_de_cotacao_diferente_de_1': ev.filter(~c('a_ok')).height,
+                  'unit_do_emissor_negocia_na_janela': ev.filter(c('unit_na_janela') != '').height,
+                  'unit_negocia_e_a_referencia_e_a_acao (1b)': ev.filter(~c('d_sem_unit_na_janela')).height,
+                  'grupamento_numa_classe_com_quantidade_antiga_da_outra': ev.filter(c('subgrupo').str.starts_with('grupamento')).height,
+                  'razao_economica_documentada_no_FRE': ev.filter(c('subgrupo') == 'razao_economica_documentada').height,
+                  'referencia_nao_e_a_classe_mais_liquida_medida': ev.filter(~c('b1_referencia_e_da_mais_liquida_medida')).height,
+                  'serie_casada_com_a_classe_errada': ev.filter(~c('c_tipo_do_isin_ok')).height,
+                  'mais_liquida_sem_negocio_no_mes': ev.filter(~c('b2_mais_liquida_negociou_no_mes')).height,
+                  'quantidade_reconstruida_ou_documentos_diferentes': ev.filter(~c('e_mesmo_documento_sem_reconstrucao')).height,
+                  'marcador_EG_EB_depois_do_documento': ev.filter(~c('f_sem_marcador_depois_do_documento')).height,
+                  'marcador_EG_EB_na_janela': ev.filter(c('marcadores_EG_EB_na_janela') != '').height,
+                  'preco_proprio_carregado_sem_marca_estimada': ev.filter(c('preco_proprio_carregado_sem_marca_estimada')).height,
+                  'fre_sem_tabela_de_direitos_no_ano': ev.filter(c('h_fre_categoria') == 'sem_fre').height,
+                  'fre_texto_nao_informa': ev.filter(c('h_fre_categoria') == 'EU').height}
+g3 = ev.filter(c('grupo') == '3')
+res['grupo_3_criterios_que_falham'] = {'b2_mais_liquida_sem_negocio_no_mes': g3.filter(~c('b2_mais_liquida_negociou_no_mes')).height,
+    'e_quantidade_reconstruida': g3.filter(c('n_reconstrucoes') > 0).height,
+    'e_quantidade_fracionaria_sem_reconstrucao': g3.filter((c('n_reconstrucoes') == 0) & (c('classes_com_quantidade_fracionaria') != '')).height,
+    'e_nao_comprovada_completa_so': g3.filter((c('n_reconstrucoes') == 0) & (c('classes_com_quantidade_fracionaria') == '') & ~c('quantidade_comprovada_completa')).height,
+    'f_marcador_depois_do_documento': g3.filter(~c('f_sem_marcador_depois_do_documento')).height,
+    'h_sem_fre': g3.filter(c('h_fre_categoria') == 'sem_fre').height, 'h_texto_nao_informa': g3.filter(c('h_fre_categoria') == 'EU').height,
+    'so_h_falha': g3.filter(c('b2_mais_liquida_negociou_no_mes') & c('e_mesmo_documento_sem_reconstrucao') & c('f_sem_marcador_depois_do_documento')).height}
+res['grupo_2'] = {'fre_recebido_ate_o_mes': ev.filter((c('grupo') == '2') & ~c('fre_recebido_depois_do_mes')).height,
+                  'fre_recebido_depois_do_mes': ev.filter((c('grupo') == '2') & c('fre_recebido_depois_do_mes')).height,
+                  'por_natureza_do_direito': {k: [n, m] for k, n, m in ev.filter(c('grupo') == '2').group_by('h_fre_sub').agg(pl.len(), c('company_id').n_unique()).iter_rows()},
+                  'preco_proprio_carregado': ev.filter((c('grupo') == '2') & c('preco_proprio_carregado_sem_marca_estimada')).height,
+                  'duas_classes_mudam': ev.filter((c('grupo') == '2') & (c('n_classes_que_mudam') > 1)).height}
+res['grupo_3_por_causa'] = {k: n for k, n in ev.filter(c('grupo') == '3').group_by('motivo').len().sort('len', descending=True).iter_rows()}
+res['controle_parte_c'] = {'uniao': ev.height, 'lista_v15_3': int(ev['lista_v15_3'].sum()), 'cias_v15_3': ev.filter(c('lista_v15_3'))['company_id'].n_unique(),
+                           'lista_v2_24_bruta': int(ev['lista_v2_24_bruta'].sum()), 'cias_v2_24': ev.filter(c('lista_v2_24_bruta'))['company_id'].n_unique(),
+                           'formacoes_v15_3': {k: n for k, n in ev.filter(c('lista_v15_3') & c('formacao_da_base_viva')).group_by('caso').len().iter_rows()}}
+import psutil
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(OUT / 'resumo_parte_n.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

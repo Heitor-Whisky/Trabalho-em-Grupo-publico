@@ -1,0 +1,78 @@
+"""Parte K6: resumo das células (k4) por visão, momento, veredito e opção de regra. Só lê os csv da parte K."""
+import json
+from pathlib import Path
+import polars as pl
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_k')
+simp = lambda v: v if '|' not in v else 'misto'
+res = {}
+for visao in ('pit', 'restated'):
+    C = pl.read_csv(OUT / f'k4_celulas_{visao}.csv', infer_schema_length=None, schema_overrides={'valor_no_painel': pl.String, 'valor_na_base': pl.String, 'valor': pl.String})
+    C = C.with_columns(pl.col('veredito').map_elements(simp, return_dtype=pl.String).alias('v'), pl.col('opcao_b').map_elements(simp, return_dtype=pl.String).alias('b'),
+                       pl.when(pl.col('variable').str.ends_with('_ttm')).then(pl.lit('ttm')).when(pl.col('variable').str.contains('quarter|ytd')).then(pl.lit('trimestral'))
+                       .otherwise(pl.lit('derivada')).alias('classe'),
+                       (pl.col('no_painel') & (pl.col('valor_no_painel') != 'coluna_ausente')).alias('painel'),
+                       (pl.col('no_painel') & (pl.col('valor_no_painel') != 'coluna_ausente') & pl.col('valor_no_painel').is_not_null() & (pl.col('valor_no_painel') != 'None')).alias('painel_com_valor'),
+                       (pl.col('na_base') & (pl.col('valor_na_base') != 'coluna_ausente')).fill_null(False).alias('base'),
+                       (pl.col('na_base') & (pl.col('valor_na_base') != 'coluna_ausente') & pl.col('valor_na_base').is_not_null() & (pl.col('valor_na_base') != 'None')).fill_null(False).alias('base_com_valor'),
+                       pl.col('valor_vem_de_rota_com_a_linha').fill_null(False).alias('ttm_da_rota'))
+    def block(f):
+        return {'celulas': f.height, 'com_valor': int(f['valor'].is_not_null().sum()), 'ttm': f.filter(pl.col('classe') == 'ttm').height, 'ttm_com_valor_da_rota_que_le_a_linha': int(f['ttm_da_rota'].sum()),
+                'trimestrais': f.filter(pl.col('classe') == 'trimestral').height, 'componente_direto': int(f['e_componente_direto'].sum()),
+                'painel': int(f['painel'].sum()), 'painel_com_valor': int(f['painel_com_valor'].sum()), 'base': int(f['base'].sum()), 'base_com_valor': int(f['base_com_valor'].sum()),
+                'linhas_do_painel': f.filter('no_painel').select('company_id', 'reference_date').unique().height, 'linhas_da_base': f.filter(pl.col('na_base').fill_null(False)).select('company_id', 'reference_date').unique().height,
+                'companhias': f['company_id'].n_unique()}
+    A = C.filter(pl.col('momento') == 'depois_do_ITR_2T')
+    r = {'todas': block(C), 'antes_do_ITR_2T (nenhuma opção alcança)': block(C.filter(pl.col('momento') == 'antes_do_ITR_2T')), 'depois_do_ITR_2T (as três opções barram)': block(A),
+         'depois_por_veredito (opção a: primeiro_errado = corrige; seguinte_errado = estraga; inconclusivo = sem prova)': {v: block(A.filter(pl.col('v') == v)) for v in sorted(A['v'].unique())},
+         'depois_por_decisao_da_opcao_b': {v: block(A.filter(pl.col('b') == v)) for v in sorted(A['b'].unique())},
+         'antes_por_veredito': {v: block(C.filter((pl.col('momento') == 'antes_do_ITR_2T') & (pl.col('v') == v))) for v in sorted(C['v'].unique())},
+         'base_por_variavel_depois': dict(A.filter('base').group_by('variable').len().sort('len', descending=True).iter_rows()),
+         'por_tipo_de_linha_lida': dict(C.group_by('tipos').len().iter_rows()),
+         'ancora_004448': C.filter((pl.col('company_id') == 'BR_CVM_004448') & pl.col('variable').is_in(['net_income_total_ttm', 'profit_before_tax_ttm', 'ebit_ttm', 'net_income_total_quarter']))
+                           .select('reference_date', 'knowledge_date', 'variable', 'valor', 'formula', 'rotas_ttm_que_leem', 'rota_acumulado_valor', 'rota_soma_motor_valor', 'momento', 'valor_na_base').to_dicts()}
+    res[visao] = r
+(OUT / 'resumo_k4_k6.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+for visao, r in res.items():
+    print('==', visao)
+    for k, v in r.items():
+        if k == 'ancora_004448':
+            for x in v: print('  ', x)
+        elif isinstance(next(iter(v.values()), None), dict):
+            for kk, vv in v.items(): print('  ', k[:28], '|', kk, '|', ' '.join(f'{a}={b}' for a, b in vv.items()))
+        else:
+            print('  ', k[:40], '|', ' '.join(f'{a}={b}' for a, b in v.items()))
+
+# células cujo valor vem da linha (TTM pela rota que a lê, ou trimestral/derivada com a linha como componente direto), por veredito
+extra = {}
+for visao in ('pit', 'restated'):
+    C = pl.read_csv(OUT / f'k4_celulas_{visao}.csv', infer_schema_length=None, schema_overrides={'valor_no_painel': pl.String, 'valor_na_base': pl.String, 'valor': pl.String})
+    C = C.with_columns(pl.col('veredito').map_elements(simp, return_dtype=pl.String).alias('v'),
+                       (pl.col('valor').is_not_null() & (pl.col('valor_vem_de_rota_com_a_linha').fill_null(False) | (~pl.col('variable').str.ends_with('_ttm') & pl.col('e_componente_direto')))).alias('vem'),
+                       (pl.col('na_base') & (pl.col('valor_na_base') != 'coluna_ausente')).fill_null(False).alias('base'))
+    F = C.filter('vem')
+    F.write_csv(OUT / f'k6_celulas_com_valor_que_vem_da_linha_{visao}.csv')
+    extra[visao] = {'celulas': F.height, 'por_momento_e_veredito': {f'{m}|{v}': n for m, v, n in F.group_by('momento', 'v').len().sort('momento', 'v').iter_rows()},
+                    'ttm_por_momento_e_veredito': {f'{m}|{v}': n for m, v, n in F.filter(pl.col('variable').str.ends_with('_ttm')).group_by('momento', 'v').len().sort('momento', 'v').iter_rows()},
+                    'na_base_por_momento_e_veredito': {f'{m}|{v}': n for m, v, n in F.filter('base').group_by('momento', 'v').len().sort('momento', 'v').iter_rows()},
+                    'na_base_lista': F.filter('base').select('company_id', 'reference_date', 'variable', 'valor', 'v', 'momento').to_dicts(),
+                    'companhias_primeiro_errado': sorted(F.filter(pl.col('v') == 'primeiro_errado')['company_id'].unique())}
+res['valor_vem_da_linha'] = extra
+(OUT / 'resumo_k4_k6.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(extra, ensure_ascii=False, default=str)[:6000])
+
+# resumo único da parte K
+k1 = json.loads((OUT / 'resumo_k1.json').read_text('utf8')); k3 = json.loads((OUT / 'resumo_k3.json').read_text('utf8'))
+V = pl.read_csv(OUT / 'k3_vereditos_pares.csv', infer_schema_length=None, schema_overrides={'account_code': pl.String})
+p3 = {f'{a}|{b}': n for a, b, n in V.group_by(pl.col('P3_sobre_6M').fill_null('sem_ITR_3T'), 'veredito').len().sort('P3_sobre_6M', 'veredito').iter_rows()}
+pick = lambda d, keys: {k: d[k] for k in keys}
+blk = ['celulas', 'com_valor', 'ttm', 'ttm_com_valor_da_rota_que_le_a_linha', 'trimestrais', 'painel', 'base']
+summary = {'medida': k1, 'vereditos': k3, 'ITR_3T_sozinho_contra_o_veredito (P3_sobre_6M|veredito)': p3,
+           'celulas': {v: {'todas': pick(res[v]['todas'], blk), 'antes_do_ITR_2T': pick(res[v]['antes_do_ITR_2T (nenhuma opção alcança)'], blk),
+                           'depois_do_ITR_2T': pick(res[v]['depois_do_ITR_2T (as três opções barram)'], blk),
+                           'depois_por_veredito': {k: pick(x, blk) for k, x in res[v]['depois_por_veredito (opção a: primeiro_errado = corrige; seguinte_errado = estraga; inconclusivo = sem prova)'].items()},
+                           'depois_por_decisao_da_opcao_b': {k: pick(x, blk) for k, x in res[v]['depois_por_decisao_da_opcao_b'].items()},
+                           'valor_vem_da_linha': {k: extra[v][k] for k in ('celulas', 'por_momento_e_veredito', 'ttm_por_momento_e_veredito', 'na_base_por_momento_e_veredito')}} for v in ('pit', 'restated')},
+           'pico_de_memoria_MB': {'k1_medir': k1['pico_MB'], 'k4_celulas_pit': json.loads((OUT / 'resumo_k4_pit.json').read_text('utf8'))['pico_MB'],
+                                  'k4_celulas_restated': json.loads((OUT / 'resumo_k4_restated.json').read_text('utf8'))['pico_MB'],
+                                  'nota': 'duas rodadas descartadas passaram do orçamento: a primeira k1 (1.233 MB) e a primeira k4, que leu o analytical_long.parquet inteiro (4.704 MB no PIT por 40 s e 5.717 MB na reapresentada por 57 s); as versões finais leem a trilha por companhia e dão os mesmos csv'}}
+(OUT / 'resumo_k.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding='utf8')

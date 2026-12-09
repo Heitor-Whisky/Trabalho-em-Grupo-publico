@@ -1,0 +1,48 @@
+"""Parte M: classes de rótulo da obra de concessão na DFC 6.02 (rótulo normalizado: minúsculas, sem acento).
+CONTRATUAL            ativo de contrato / ativo contratual / ativos da concessão (CPC 47)
+FINANCEIRO_CONCESSAO  ativo financeiro da concessão / indenizável / da transmissão (ICPC 01)
+INFRA_CONCESSAO       infraestrutura em construção, obras em andamento, linhas de transmissão, ativos de concessão
+OUTORGA               pagamento de outorga / uso do bem público (direito de concessão comprado, não é obra)
+FINANCEIRO_GENERICO   "ativo financeiro" sem dizer que é da concessão (fica fora das regras; só é contado)
+mista = o mesmo rótulo junta a obra com intangível e/ou imobilizado (ou contratual com financeiro)
+entrada = o nome fala de recebimento, baixa, venda, resgate etc. (não é investimento)"""
+import re,unicodedata
+def norm(s):
+    s=unicodedata.normalize('NFD',s.lower());s=''.join(c for c in s if unicodedata.category(c)!='Mn')
+    return re.sub(r'\s+',' ',s).strip()
+N_CONTR=re.compile(r'retenc|parcela contratual|descumpriment|obrigac\w* contratua|clausulas|exclusividade')
+CONTR=re.compile(r'ativos? (de |do |da |em )?contrat|contratua(l|is)|ativos? d[ae] concess')
+FIN=re.compile(r'ativos? financeiros?|ativos? indenizave')
+FIN_CTX=re.compile(r'concess|indeniz|transmiss|obra|servico publico|setoria')
+N_INFRA=re.compile(r'emprestim|mutuo|adiantament|credito|recurso|partes? relacionad|subconcess|capital|dividend|lucro|desconsolid|contraprest|direito de uso|caixa restrito|estoque')
+INFRA=re.compile(r'infra-?estrutura|obras? em andamento|obras a executar|ativos? de construcao|custos? (de )?construcao|linhas? de transmissao|ativo de transmissao|investimentos? (na|em|da) (concess|distribuicao|rodovia)|bens (para|da|de) concess|concessao de servico publico|ativos? (de|da) concess|intangivel em construcao|intangivel -? ?obras')
+N_OUT=re.compile(r'opc|acoes|subscri|bonus|mais valia|gerado na aquisicao')
+OUTORGA=re.compile(r'outorga|uso do bem publico|ubp|parcelas? (de|da) concess|direito de concess')
+INTANG=re.compile(r'intang|software|licenc')
+PPE=re.compile(r'imobiliz')
+ENTRADA=re.compile(r'recebiment|recebid|baixa|alienac|venda|resgate|reembolso|liquidac|amortizac|realizac|reduc|devoluc|juros|rendiment|aporte publico|participacao financeira|caixa (liquido|adquirido|oriundo)|transferenc')
+def classe(dn):
+    """(classe, mista, entrada_pelo_nome)"""
+    it=INTANG.search(dn) is not None;p=PPE.search(dn) is not None
+    c=CONTR.search(dn) is not None and N_CONTR.search(dn) is None
+    f=FIN.search(dn) is not None
+    fc=f and FIN_CTX.search(dn) is not None
+    o=OUTORGA.search(dn) is not None and N_OUT.search(dn) is None
+    i=INFRA.search(dn) is not None and N_INFRA.search(dn) is None
+    if c and re.search(r'ativos? d[ae] concess',dn) and not re.search(r'contrat',dn):
+        # "ativos da concessão" sem a palavra contrato: fica em INFRA_CONCESSAO
+        c=False;i=N_INFRA.search(dn) is None
+    if c:k='CONTRATUAL'
+    elif fc:k='FINANCEIRO_CONCESSAO'
+    elif o:k='OUTORGA'
+    elif i:k='INFRA_CONCESSAO'
+    elif f and not re.search(r'disponi|vencimento|valor justo|aplicac\w+ financeira',dn):k='FINANCEIRO_GENERICO'
+    else:k=''
+    mista=bool(k) and (it or p or (c and f))
+    return k,mista,ENTRADA.search(dn) is not None
+def capex_simples(dn):
+    """classe simples do capex pelo rótulo, só para medir tamanho relativo no mesmo documento: PPE, INTANG, COMBINADO ou ''."""
+    if not re.search(r'aquisi|adic|aplicac|compra|investiment|pagament|gastos|^imobilizado|^intangivel|^no |^em ',dn):return ''
+    if re.search(r'investimentos? (em )?(controlad|coligad|societ)|participac',dn):return ''
+    it=INTANG.search(dn) is not None;p=PPE.search(dn) is not None
+    return 'COMBINADO' if it and p else 'INTANG' if it else 'PPE' if p else ''

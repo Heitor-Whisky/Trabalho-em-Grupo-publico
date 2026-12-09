@@ -1,0 +1,16 @@
+import polars as pl
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/';P='C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_m/'
+d=pl.read_parquet(O+'m5_celulas.parquet').filter(pl.col('ancora_causa')=='')
+print('NEG',d.filter(pl.col('contr_ttm')<0).group_by('cd_cvm').agg(pl.len(),pl.col('reference_date').min(),pl.col('contr_ttm').min()/1e6,pl.col('rotulos_obra').first().str.slice(0,70)).to_dicts())
+print('MIX',d.filter(pl.col('causa_obra')!='').group_by('cd_cvm').agg(pl.len(),pl.col('reference_date').min(),pl.col('reference_date').max().alias('ate')).to_dicts())
+for c in ['infra_ttm','finc_ttm','contr_mista_ttm','contr_ttm','finc_mista_ttm','outorga_ttm']:
+    print(c,d.filter(pl.col(c).fill_null(0)!=0).group_by('cd_cvm').agg(pl.len(),(pl.col(c).sum()/1e9).round(1).alias('bi'),pl.col('reference_date').min().alias('de'),pl.col('capex_ttm').is_not_null().sum().alias('capex_val'),pl.col('capex_extended_ttm').is_not_null().sum().alias('ext_val')).sort('bi',descending=True).head(20).to_dicts())
+r=pl.read_csv(P+'m5_rotulos_contratuais_e_catalogo.csv')
+for x in r.filter(~pl.col('no_catalogo_do_ampliado')).head(14).iter_rows():print(x)
+print(r.group_by('no_catalogo_do_ampliado','mista').agg(pl.len(),pl.col('celulas').sum()))
+# status por ano da troca: cells com obra por ano
+t=d.filter((pl.col('contr_bruto_ttm').fill_null(0)!=0)|(pl.col('contr_mista_ttm').fill_null(0)!=0)).with_columns(pl.col('reference_date').str.slice(0,4).alias('ano'))
+print(t.group_by('ano').agg(pl.len(),pl.col('cd_cvm').n_unique(),pl.col('capex_ttm').is_not_null().sum().alias('capex_val'),pl.col('capex_extended_ttm').is_not_null().sum().alias('ext_val')).sort('ano'))
+# zero por ausência: capex_ttm == 0 principal com obra
+z=d.filter(pl.col('intang_zero_por_ausencia'),(pl.col('contr_bruto_ttm').fill_null(0)!=0))
+print('zero abs',z.group_by('cd_cvm').agg(pl.len(),(pl.col('capex_ttm')==0).sum().alias('capex_zero'),pl.col('capex_ttm').is_not_null().sum().alias('capex_val'),(pl.col('contr_bruto_ttm').sum()/1e9).round(1),pl.col('reference_date').min(),pl.col('reference_date').max().alias('ate')).to_dicts())

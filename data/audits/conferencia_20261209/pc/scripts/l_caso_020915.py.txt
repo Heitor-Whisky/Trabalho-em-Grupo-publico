@@ -1,0 +1,30 @@
+"""Parte L, caso 020915: DFC consolidada (totais 6.01, 6.02, 6.03, 6.05 e sublinhas da 6.01) de 2022 e dos nove meses de 2022 em todas as
+versões e documentos das seis tabelas da rodada4 (DFP 2022 v1/v2, ITR 3T22 v1/v2, ITR 3T23, DFP 2023). Só leitura."""
+import json, sys
+from pathlib import Path
+import polars as pl
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_l')
+CO = 'BR_CVM_020915'
+D = pl.read_parquet(INS / 'documents_v16.parquet').filter(pl.col('company_id') == CO)
+FILED = dict(D.select('document_key', 'filing_date').iter_rows())
+parts = []
+for suffix in ('', '_reapresentado'):
+    for stage in ('basic', 'legacy', 'current'):
+        parts.append(pl.scan_parquet(INS / f'{stage}_candidate_accounts_v17{suffix}.parquet')
+                     .filter((pl.col('company_id') == CO) & pl.col('statement_type').is_in(['DFC_MI', 'DFC_MD']) & pl.col('consolidated')
+                             & (pl.col('start_date').str.slice(0, 10) == '2022-01-01') & pl.col('end_date').str.slice(0, 10).is_in(['2022-09-30', '2022-12-31']))
+                     .select('document_key', 'statement_type', 'account_code', 'account_name', 'end_date', 'exercise_order', 'analytic_value', 'quality_status', 'filing_date').collect())
+A = pl.concat(parts, how='vertical_relaxed').with_columns(pl.col('end_date').str.slice(0, 10), (pl.col('analytic_value') / 1000).cast(pl.Int64).alias('mil'))
+A = A.unique(['document_key', 'account_code', 'account_name', 'end_date', 'mil'])
+A = A.with_columns(pl.col('document_key').replace_strict(FILED, default=None).alias('entregue'))
+A = A.filter(pl.col('account_code').str.len_chars() <= 7).sort('end_date', 'account_code', 'entregue', 'document_key')
+A.write_csv(OUT / 'l6_caso_020915_dfc.csv')
+pl.Config.set_tbl_rows(1000); pl.Config.set_fmt_str_lengths(60); pl.Config.set_tbl_width_chars(240)
+docs = sorted(set(A['document_key']), key=lambda d: (FILED.get(d) or '', d))
+print([(d.replace(CO + '|', ''), FILED.get(d)) for d in docs])
+for end in ('2022-12-31', '2022-09-30'):
+    x = A.filter(pl.col('end_date') == end)
+    w = x.with_columns((pl.col('account_code') + ' ' + pl.col('account_name').str.slice(0, 45)).alias('conta'), pl.col('document_key').str.replace(CO + r'\|', '').alias('doc'))
+    w = w.pivot(on='doc', index='conta', values='mil', aggregate_function='first').sort('conta')
+    print(end); print(w)

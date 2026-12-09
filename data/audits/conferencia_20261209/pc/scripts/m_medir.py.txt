@@ -1,0 +1,96 @@
+"""Parte M, passo 2: censo por documento das linhas de obra de concessão na DFC 6.02 (dados abertos, versão sobrevivente).
+Lê dfc_602_linhas.parquet (m_extrair). Regra da medida: só folhas (linha sem filha no mesmo documento e coluna), valor negativo
+(saída de caixa), nome sem palavra de entrada. Escopo: consolidado; individual só quando o documento não tem DFC consolidada."""
+import polars as pl,psutil,sys,os,json
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from m_classes import classe,capex_simples
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/'
+P='C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_m/'
+K=['doc_type','cd_cvm','dt_refer','versao','escopo','metodo','ordem','dt_ini','dt_fim']
+lf=pl.scan_parquet(O+'dfc_602_linhas.parquet')
+# rótulos -> classe
+rot=lf.select('ds_norm').unique().collect()
+ks=[classe(x) for x in rot['ds_norm']]
+rot=rot.with_columns(pl.Series('classe',[k[0] for k in ks]),pl.Series('mista',[k[1] for k in ks]),pl.Series('entrada',[k[2] for k in ks]),
+                     pl.Series('capex_s',[capex_simples(x) for x in rot['ds_norm']]))
+d=lf.collect()
+par=d.select(K+[pl.col('cd_conta').str.replace(r'\.[^.]+$','').alias('cd_conta')]).unique().with_columns(pl.lit(True).alias('tem_filha'))
+d=d.join(par,on=K+['cd_conta'],how='left').with_columns(pl.col('tem_filha').fill_null(False)).join(rot,on='ds_norm',how='left')
+d=d.with_columns((pl.col('vl')*pl.when(pl.col('escala').str.to_uppercase().str.starts_with('MIL')).then(1.0).otherwise(0.001)).alias('vl_mil'))
+# escopo do painel: con se existe, senão ind
+tem_con=d.filter(pl.col('escopo')=='con').select('doc_type','cd_cvm','dt_refer','versao').unique().with_columns(pl.lit(True).alias('tem_con'))
+d=d.join(tem_con,on=['doc_type','cd_cvm','dt_refer','versao'],how='left').filter((pl.col('escopo')=='con')|pl.col('tem_con').is_null()).drop('tem_con')
+s602=d.filter(pl.col('cd_conta').str.starts_with('6.02.'),~pl.col('tem_filha'))
+ok=(pl.col('vl_mil')<0)&~pl.col('entrada')
+def soma(c,m=None):
+    e=ok&(pl.col('classe')==c)
+    if m is not None:e=e&(pl.col('mista')==m)
+    return (-pl.col('vl_mil').filter(e).sum())
+doc=s602.group_by(K+['denom']).agg(
+    soma('CONTRATUAL',False).alias('contr'),soma('CONTRATUAL',True).alias('contr_mista'),
+    soma('FINANCEIRO_CONCESSAO',False).alias('finc'),soma('FINANCEIRO_CONCESSAO',True).alias('finc_mista'),
+    soma('INFRA_CONCESSAO',False).alias('infra'),soma('INFRA_CONCESSAO',True).alias('infra_mista'),
+    soma('OUTORGA').alias('outorga'),soma('FINANCEIRO_GENERICO').alias('fin_generico'),
+    (-pl.col('vl_mil').filter(ok&(pl.col('classe')=='')&(pl.col('capex_s')=='PPE')).sum()).alias('ppe'),
+    (-pl.col('vl_mil').filter(ok&(pl.col('classe')=='')&(pl.col('capex_s')=='INTANG')).sum()).alias('intang'),
+    (-pl.col('vl_mil').filter(ok&(pl.col('classe')=='')&(pl.col('capex_s')=='COMBINADO')).sum()).alias('ppe_intang_junto'),
+    pl.col('ds_conta').filter(ok&pl.col('classe').is_in(['CONTRATUAL','FINANCEIRO_CONCESSAO','INFRA_CONCESSAO','OUTORGA'])).unique().str.join(' || ').alias('rotulos'))
+# 6.01: obra de contrato dentro das atividades operacionais
+op=d.filter(pl.col('cd_conta').str.starts_with('6.01.'),~pl.col('tem_filha'),pl.col('classe')=='CONTRATUAL',~pl.col('entrada'),pl.col('vl_mil')<0)\
+    .group_by(K).agg((-pl.col('vl_mil').sum()).alias('contr_601'),pl.col('ds_conta').unique().str.join(' || ').alias('rotulos_601'))
+doc=doc.join(op,on=K,how='full',coalesce=True).with_columns(pl.col(pl.Float64).fill_null(0.0))
+doc=doc.with_columns((pl.col('ppe')+pl.col('intang')+pl.col('ppe_intang_junto')).alias('capex_simples'),pl.col('dt_refer').str.slice(0,4).cast(pl.Int32).alias('ano'))
+painel={f[7:13] for f in os.listdir('C:/motor_execucoes/vivo_rodada4/pit/reintegrado/partitions')}
+ref=pl.read_parquet('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/round20/companies_reference_20261103.parquet',columns=['codigo_cvm','setor_atividade_cvm']).unique('codigo_cvm').rename({'codigo_cvm':'cd_cvm','setor_atividade_cvm':'setor_cvm'})
+bs=pl.read_parquet('C:/motor_execucoes/vivo_rodada4_base/base/resultado/base_principal.parquet',columns=['cvm_code','sector']).unique('cvm_code').rename({'cvm_code':'cd_cvm','sector':'setor_base'})
+doc=doc.with_columns(pl.col('cd_cvm').is_in(list(painel)).alias('no_painel')).join(ref,on='cd_cvm',how='left').join(bs,on='cd_cvm',how='left')
+doc.write_parquet(O+'m1_documentos_todos.parquet')
+CL=['contr','contr_mista','finc','finc_mista','infra','infra_mista','outorga']
+com=doc.filter(pl.sum_horizontal(CL+['contr_601'])>0,pl.col('ordem')=='ÚLTIMO').sort('cd_cvm','dt_refer','doc_type')
+com.select(['doc_type','cd_cvm','denom','setor_cvm','no_painel','dt_refer','versao','escopo','metodo','dt_ini','dt_fim']+CL+['contr_601','fin_generico','ppe','intang','ppe_intang_junto','rotulos','rotulos_601']).write_csv(O+'m1_documentos_com_obra.csv')
+# por ano
+u=doc.filter(pl.col('ordem')=='ÚLTIMO')
+def por_ano(df,nome):
+    a=df.group_by('ano','doc_type').agg(pl.len().alias('docs_com_dfc'),pl.col('cd_cvm').n_unique().alias('cias_com_dfc'),
+        *[pl.col('cd_cvm').filter(pl.col(c)>0).n_unique().alias('cias_'+c) for c in CL+['contr_601']],
+        *[(pl.col(c)>0).sum().alias('docs_'+c) for c in CL+['contr_601']],
+        pl.col('cd_cvm').filter((pl.col('contr')+pl.col('contr_mista'))>0).n_unique().alias('cias_contr_qualquer'),
+        pl.col('cd_cvm').filter(pl.sum_horizontal(CL)>0).n_unique().alias('cias_qualquer_classe'),
+        *[pl.col(c).sum().round(0).alias('soma_mil_'+c) for c in CL]).sort('doc_type','ano')
+    a.write_csv(P+nome);return a
+a_all=por_ano(u,'m1_por_ano_todas.csv');a_p=por_ano(u.filter(pl.col('no_painel')),'m1_por_ano_painel.csv')
+# companhias
+dfp=u.filter(pl.col('doc_type')=='DFP')
+cia=u.filter(pl.sum_horizontal(CL+['contr_601'])>0).group_by('cd_cvm').agg(pl.col('denom').last(),pl.col('setor_cvm').first(),pl.col('setor_base').first(),pl.col('no_painel').first(),
+    pl.len().alias('docs'),*[pl.col('dt_refer').filter(pl.col(c)>0).min().alias('de_'+c) for c in ['contr','contr_mista','finc','finc_mista','infra','infra_mista','outorga','contr_601']],
+    *[pl.col('dt_refer').filter(pl.col(c)>0).max().alias('ate_'+c) for c in ['contr','contr_mista']],
+    pl.col('rotulos').filter(pl.col('rotulos')!='').unique().head(4).str.join(' ## ').alias('rotulos'))
+ult=dfp.filter(pl.col('ano')>=2019).group_by('cd_cvm').agg(*[pl.col(c).sum().round(0).alias('dfp2019_25_'+c) for c in ['contr','contr_mista','finc','infra','intang','ppe','ppe_intang_junto']])
+cia=cia.join(ult,on='cd_cvm',how='left').sort('dfp2019_25_contr',descending=True,nulls_last=True)
+cia.write_csv(P+'m1_companhias.csv')
+# tamanho relativo no mesmo documento (DFP anual)
+t=dfp.filter((pl.col('contr')+pl.col('finc')+pl.col('infra'))>0).with_columns((pl.col('contr')+pl.col('finc')+pl.col('infra')).alias('obra_pura'))\
+    .select('cd_cvm','denom','setor_cvm','no_painel','ano','versao','contr','finc','infra','obra_pura','contr_mista','intang','ppe','ppe_intang_junto','capex_simples',
+            (pl.col('contr')/pl.col('intang')).alias('contr_sobre_intang'),(pl.col('contr')/pl.col('capex_simples')).alias('contr_sobre_capex'),
+            (pl.col('contr')/(pl.col('contr')+pl.col('capex_simples'))).alias('contr_parte_do_total')).sort('cd_cvm','ano')
+t.write_csv(P+'m1_tamanho_dfp.csv')
+# série 2015-2021 pela DFP: coluna do ano e a coluna comparativa da DFP seguinte
+serie=doc.filter(pl.col('doc_type')=='DFP').with_columns(pl.col('dt_fim').str.slice(0,4).cast(pl.Int32).alias('ano_fluxo'))\
+    .filter(pl.col('ano_fluxo').is_between(2015,2021)).select('cd_cvm','denom','no_painel','setor_cvm','ano_fluxo','ordem','dt_refer','versao','intang','ppe','ppe_intang_junto','contr','contr_mista','finc','finc_mista','infra','infra_mista')
+serie.sort('cd_cvm','ano_fluxo','ordem').write_parquet(O+'m4_serie_dfp.parquet')
+res={'linhas_lidas':d.height,'docs_ultimo':u.height,'docs_com_obra':com.height,'cias_com_obra':cia.height,'cias_com_obra_painel':int(cia['no_painel'].sum()),
+     'pico_mb':psutil.Process().memory_info().peak_wset>>20}
+# controles 015539
+c=doc.filter(pl.col('cd_cvm')=='015539')
+def g(dt,tp,ordem,col,fim=None):
+    x=c.filter(pl.col('dt_refer')==dt,pl.col('doc_type')==tp,pl.col('ordem')==ordem)
+    if fim:x=x.filter(pl.col('dt_fim')==fim)
+    return x[col].to_list()
+res['controle_015539']={'DFP2019_col2018_contr':g('2019-12-31','DFP','PENÚLTIMO','contr'),'DFP2019_col2018_intang':g('2019-12-31','DFP','PENÚLTIMO','intang'),
+  'ITR3T19_col2018_contr':g('2019-09-30','ITR','PENÚLTIMO','contr'),'DFP2018v2_finc':g('2018-12-31','DFP','ÚLTIMO','finc'),'DFP2018v2_intang':g('2018-12-31','DFP','ÚLTIMO','intang'),
+  'DFP2018v2_contr':g('2018-12-31','DFP','ÚLTIMO','contr'),'DFP2018v2_versao':g('2018-12-31','DFP','ÚLTIMO','versao')}
+json.dump(res,open(P+'m1_resumo.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
+print(json.dumps(res,ensure_ascii=False,indent=1))
+pl.Config.set_tbl_rows(100);pl.Config.set_tbl_cols(30);pl.Config.set_tbl_width_chars(260)
+print(a_all.filter(pl.col('doc_type')=='DFP').select('ano','cias_com_dfc','cias_contr','cias_contr_mista','cias_finc','cias_finc_mista','cias_infra','cias_outorga','cias_contr_601','cias_contr_qualquer','cias_qualquer_classe','soma_mil_contr','soma_mil_contr_mista','soma_mil_finc'))
+print(a_p.filter(pl.col('doc_type')=='DFP').select('ano','cias_com_dfc','cias_contr','cias_contr_mista','cias_finc','cias_finc_mista','cias_infra','cias_outorga','cias_contr_601','cias_contr_qualquer','cias_qualquer_classe','soma_mil_contr','soma_mil_contr_mista','soma_mil_finc'))

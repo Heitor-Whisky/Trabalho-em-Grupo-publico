@@ -1,0 +1,231 @@
+{
+ "opcao_b_por_data": {
+  "pares_em_que_o_ITR_3T_fala_primeiro": 104,
+  "erra_ate_a_linha_refeita": 1,
+  "erra_ate_a_linha_refeita_pit": 1,
+  "casos": [
+   {
+    "company_id": "BR_CVM_025704",
+    "account_code": "3.01",
+    "consolidated": false,
+    "entrega_ITR_3T": "2020-10-21",
+    "data_linha_refeita_ou_quadro": "2021-06-02",
+    "dias_errado": 224,
+    "opcao_b_final": "barrado"
+   }
+  ]
+ },
+ "ITR_3T_confirma_6M": {
+  "pares": 110,
+  "certos_com_veredito_independente": 107,
+  "certos_com_leitura_manual_que_cita_o_ITR_3T": 2,
+  "errados": 1
+ },
+ "pit": {
+  "chaves_companhia_data_variavel": 2894,
+  "celulas": 2894,
+  "todas": {
+   "cita": 2894,
+   "cita_painel": 2894,
+   "cita_base": 77,
+   "vem": 672,
+   "vem_painel": 672,
+   "vem_base": 26
+  },
+  "antes_do_ITR_2T": {
+   "cita": 537,
+   "cita_painel": 537,
+   "cita_base": 14,
+   "vem": 321,
+   "vem_painel": 321,
+   "vem_base": 8
+  },
+  "depois_do_ITR_2T": {
+   "cita": 2357,
+   "cita_painel": 2357,
+   "cita_base": 63,
+   "vem": 351,
+   "vem_painel": 351,
+   "vem_base": 18
+  },
+  "depois_por_veredito": {
+   "inconclusivo": {
+    "cita": 110,
+    "cita_painel": 110,
+    "cita_base": 6,
+    "vem": 39,
+    "vem_painel": 39,
+    "vem_base": 2
+   },
+   "misto": {
+    "cita": 86,
+    "cita_painel": 86,
+    "cita_base": 0,
+    "vem": 1,
+    "vem_painel": 1,
+    "vem_base": 0
+   },
+   "primeiro_errado": {
+    "cita": 1467,
+    "cita_painel": 1467,
+    "cita_base": 3,
+    "vem": 152,
+    "vem_painel": 152,
+    "vem_base": 0
+   },
+   "seguinte_errado": {
+    "cita": 694,
+    "cita_painel": 694,
+    "cita_base": 54,
+    "vem": 159,
+    "vem_painel": 159,
+    "vem_base": 16
+   }
+  },
+  "depois_por_decisao_da_opcao_b": {
+   "barrado": {
+    "cita": 176,
+    "cita_painel": 176,
+    "cita_base": 11,
+    "vem": 51,
+    "vem_painel": 51,
+    "vem_base": 2
+   },
+   "mantem_1T": {
+    "cita": 616,
+    "cita_painel": 616,
+    "cita_base": 49,
+    "vem": 146,
+    "vem_painel": 146,
+    "vem_base": 16
+   },
+   "misto": {
+    "cita": 98,
+    "cita_painel": 98,
+    "cita_base": 0,
+    "vem": 2,
+    "vem_painel": 2,
+    "vem_base": 0
+   },
+   "preenche_implicado": {
+    "cita": 1467,
+    "cita_painel": 1467,
+    "cita_base": 3,
+    "vem": 152,
+    "vem_painel": 152,
+    "vem_base": 0
+   }
+  },
+  "vem_por_momento_e_veredito_no_painel": {
+   "antes_do_ITR_2T|inconclusivo": 30,
+   "antes_do_ITR_2T|primeiro_errado": 218,
+   "antes_do_ITR_2T|seguinte_errado": 73,
+   "depois_do_ITR_2T|inconclusivo": 39,
+   "depois_do_ITR_2T|misto": 1,
+   "depois_do_ITR_2T|primeiro_errado": 152,
+   "depois_do_ITR_2T|seguinte_errado": 159
+  }
+ },
+ "restated": {
+  "chaves_companhia_data_variavel": 1926,
+  "celulas": 1926,
+  "todas": {
+   "cita": 1926,
+   "cita_painel": 1926,
+   "cita_base": 0,
+   "vem": 254,
+   "vem_painel": 254,
+   "vem_base": 0
+  },
+  "antes_do_ITR_2T": {
+   "cita": 0,
+   "cita_painel": 0,
+   "cita_base": 0,
+   "vem": 0,
+   "vem_painel": 0,
+   "vem_base": 0
+  },
+  "depois_do_ITR_2T": {
+   "cita": 1926,
+   "cita_painel": 1926,
+   "cita_base": 0,
+   "vem": 254,
+   "vem_painel": 254,
+   "vem_base": 0
+  },
+  "depois_por_veredito": {
+   "inconclusivo": {
+    "cita": 119,
+    "cita_painel": 119,
+    "cita_base": 0,
+    "vem": 41,
+    "vem_painel": 41,
+    "vem_base": 0
+   },
+   "misto": {
+    "cita": 106,
+    "cita_painel": 106,
+    "cita_base": 0,
+    "vem": 6,
+    "vem_painel": 6,
+    "vem_base": 0
+   },
+   "primeiro_errado": {
+    "cita": 1141,
+    "cita_painel": 1141,
+    "cita_base": 0,
+    "vem": 8,
+    "vem_painel": 8,
+    "vem_base": 0
+   },
+   "seguinte_errado": {
+    "cita": 560,
+    "cita_painel": 560,
+    "cita_base": 0,
+    "vem": 199,
+    "vem_painel": 199,
+    "vem_base": 0
+   }
+  },
+  "depois_por_decisao_da_opcao_b": {
+   "barrado": {
+    "cita": 171,
+    "cita_painel": 171,
+    "cita_base": 0,
+    "vem": 59,
+    "vem_painel": 59,
+    "vem_base": 0
+   },
+   "mantem_1T": {
+    "cita": 496,
+    "cita_painel": 496,
+    "cita_base": 0,
+    "vem": 179,
+    "vem_painel": 179,
+    "vem_base": 0
+   },
+   "misto": {
+    "cita": 118,
+    "cita_painel": 118,
+    "cita_base": 0,
+    "vem": 8,
+    "vem_painel": 8,
+    "vem_base": 0
+   },
+   "preenche_implicado": {
+    "cita": 1141,
+    "cita_painel": 1141,
+    "cita_base": 0,
+    "vem": 8,
+    "vem_painel": 8,
+    "vem_base": 0
+   }
+  },
+  "vem_por_momento_e_veredito_no_painel": {
+   "depois_do_ITR_2T|inconclusivo": 41,
+   "depois_do_ITR_2T|misto": 6,
+   "depois_do_ITR_2T|primeiro_errado": 8,
+   "depois_do_ITR_2T|seguinte_errado": 199
+  }
+ }
+}

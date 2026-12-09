@@ -1,0 +1,21 @@
+"""Confere se a tabela de contas candidatas (current) traz as linhas de obra de concessão que estão nos zips (versão sobrevivente)."""
+import polars as pl,psutil,sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from m_classes import classe,norm
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/'
+z=pl.scan_parquet(O+'dfc_602_linhas.parquet').filter(pl.col('cd_conta').str.starts_with('6.02.'),pl.col('vl')!=0).collect()
+rot=z.select('ds_norm').unique();ks=[classe(x) for x in rot['ds_norm']]
+rot=rot.with_columns(pl.Series('classe',[k[0] for k in ks]),pl.Series('mista',[k[1] for k in ks]))
+z=z.join(rot,on='ds_norm').filter(pl.col('classe').is_in(['CONTRATUAL','FINANCEIRO_CONCESSAO','INFRA_CONCESSAO','OUTORGA']))
+c=pl.scan_parquet('C:/motor_execucoes/vivo_rodada4/insumos/current_candidate_accounts_v17.parquet').filter(pl.col('statement_type').str.starts_with('DFC'),pl.col('account_code').str.starts_with('6.02.'))\
+  .select('cd_cvm','document_type','reference_date','filing_version','statement_type','consolidated','account_code','start_date','end_date','account_name').collect()
+cias=c['cd_cvm'].unique()
+z=z.filter(pl.col('cd_cvm').is_in(cias.to_list())).with_columns(('DFC_'+pl.col('metodo')).alias('statement_type'),(pl.col('escopo')=='con').alias('consolidated'))
+j=z.join(c.with_columns(pl.lit(True).alias('na_tabela')),left_on=['cd_cvm','doc_type','dt_refer','versao','statement_type','consolidated','cd_conta','dt_ini','dt_fim'],right_on=['cd_cvm','document_type','reference_date','filing_version','statement_type','consolidated','account_code','start_date','end_date'],how='left')
+print(j.group_by('classe','mista','consolidated').agg(pl.len(),pl.col('na_tabela').is_not_null().sum().alias('na_tabela')).sort('classe','mista','consolidated'))
+f=j.filter(pl.col('na_tabela').is_null())
+# o documento/versão existe na tabela?
+dk=c.select('cd_cvm','document_type','reference_date','filing_version').unique().with_columns(pl.lit(True).alias('doc_na_tabela'))
+f=f.join(dk,left_on=['cd_cvm','doc_type','dt_refer','versao'],right_on=['cd_cvm','document_type','reference_date','filing_version'],how='left')
+print(f.group_by('classe','mista',pl.col('doc_na_tabela').is_not_null()).agg(pl.len(),pl.col('ds_conta').unique().head(6)).sort('classe','mista').to_dicts())
+print(c.height,psutil.Process().memory_info().peak_wset>>20)

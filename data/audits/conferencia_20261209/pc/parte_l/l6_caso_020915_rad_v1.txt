@@ -1,0 +1,118 @@
+020915ITR30-09-2022v1.xml
+  bloco 1
+    6.01     Caixa Líquido Atividades Operacionais            {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-161.203', 'AcumuladoExercicioAnterior': '-234.288'}
+    6.01.01  Caixa Gerado nas Operações                       {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '16.913', 'AcumuladoExercicioAnterior': '268.031'}
+    6.01.02  Variações nos Ativos e Passivos                  {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '330.483', 'AcumuladoExercicioAnterior': '-166.626'}
+    6.01.03  Outros                                           {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-508.599', 'AcumuladoExercicioAnterior': '-335.693'}
+    6.02     Caixa Líquido Atividades de Investimento         {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-601.511', 'AcumuladoExercicioAnterior': '195.103'}
+    6.03     Caixa Líquido Atividades de Financiamento        {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '577.571', 'AcumuladoExercicioAnterior': '-168.500'}
+    6.03.01  Recebimentos Líquidos pela Emissão de Ações      {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '237', 'AcumuladoExercicioAnterior': '5.747'}
+    6.03.02  Valores (Pagos) Recebidos de Financiamentos com  {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-5.627', 'AcumuladoExercicioAnterior': '-34.751'}
+    6.03.03  Ganho (Perda) em alienação parcial de Part. em C {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.04  Valores recebidos de Empréstimos, Financiamentos {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '1.768.955', 'AcumuladoExercicioAnterior': '727.398'}
+    6.03.05  Amortização de Empréstimos, Financiamentos e Deb {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-1.029.937', 'AcumuladoExercicioAnterior': '-660.768'}
+    6.03.06  Recebimento por Debêntures                       {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.07  Dividendos Pagos                                 {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-95.587', 'AcumuladoExercicioAnterior': '-230.658'}
+    6.03.08  Juros sobre Capital Próprio pagos                {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.09  Ações em Tesouraria                              {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.10  Recebimentos pelo Exercício de Opção de Ações    {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.11  Transação de Capital                             {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-21.782', 'AcumuladoExercicioAnterior': '2.311'}
+    6.03.12  Recebimentos (Pagamentos) de Instrumentos Financ {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-38.688', 'AcumuladoExercicioAnterior': '22.221'}
+    6.03.13                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.14                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.15                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.16                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.17                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.18                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.19                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.20                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.04     Variação Cambial s/ Caixa e Equivalentes         {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.05     Aumento (Redução) de Caixa e Equivalentes        {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-185.143', 'AcumuladoExercicioAnterior': '-207.685'}
+  bloco 2
+    6.01     Caixa Líquido Atividades Operacionais            {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-395.628', 'AcumuladoExercicioAnterior': '-107.621'}
+    6.01.01  Caixa Gerado nas Operações                       {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '232.290', 'AcumuladoExercicioAnterior': '790.220'}
+    6.01.02  Variações nos Ativos e Passivos                  {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '275.655', 'AcumuladoExercicioAnterior': '-357.633'}
+    6.01.03  Outros                                           {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-903.573', 'AcumuladoExercicioAnterior': '-540.208'}
+    6.02     Caixa Líquido Atividades de Investimento         {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-1.734.634', 'AcumuladoExercicioAnterior': '-342.850'}
+    6.03     Caixa Líquido Atividades de Financiamento        {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '1.865.962', 'AcumuladoExercicioAnterior': '559.972'}
+    6.03.01  Recebimentos Líquidos pela Emissão de Ações      {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '237', 'AcumuladoExercicioAnterior': '5.747'}
+    6.03.02  Recebimentos pelo Exercício de Opção de Ações    {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.03  Ganho (perda) em Alienação parcial de Participaç {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.04  Valores recebidos de Empréstimos, Financiamentos {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '4.223.403', 'AcumuladoExercicioAnterior': '2.123.251'}
+    6.03.05  Amortização de Empréstimos, Financiamentos e Deb {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-2.404.345', 'AcumuladoExercicioAnterior': '-1.341.258'}
+    6.03.06  Recebimento por Debêntures                       {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.07  Dividendos Pagos                                 {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-98.618', 'AcumuladoExercicioAnterior': '-231.986'}
+    6.03.08  Transação de Capital                             {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-5.369', 'AcumuladoExercicioAnterior': '9.577'}
+    6.03.09  Valores (Pagos) Recebidos de Financiamentos com  {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '10.354', 'AcumuladoExercicioAnterior': '38.063'}
+    6.03.10  Distribuições a Acionistas não Controladores     {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '178.988', 'AcumuladoExercicioAnterior': '-65.643'}
+    6.03.11  Ações em Tesouraria                              {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.12  Recebimentos (Pagamentos) de Instrumentos Financ {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-38.688', 'AcumuladoExercicioAnterior': '22.221'}
+    6.03.13                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.14                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.15                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.16                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.17                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.18                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.19                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.03.20                                                   {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '0', 'AcumuladoExercicioAnterior': '0'}
+    6.04     Variação Cambial s/ Caixa e Equivalentes         {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '24.075', 'AcumuladoExercicioAnterior': '17.119'}
+    6.05     Aumento (Redução) de Caixa e Equivalentes        {'Metodo': 'Indireto', 'AcumuladoAtualExercicio': '-240.225', 'AcumuladoExercicioAnterior': '126.620'}
+020915DFP31-12-2022v1.xml
+  bloco 1
+    6.01     Caixa Líquido Atividades Operacionais            {'Metodo': 'Indireto', 'UltimoExercicio': '-366.281', 'PenultimoExercicio': '-304.974', 'AntepenultimoExercicio': '237.969'}
+    6.01.01  Caixa Gerado nas Operações                       {'Metodo': 'Indireto', 'UltimoExercicio': '-53.363', 'PenultimoExercicio': '307.796', 'AntepenultimoExercicio': '503.752'}
+    6.01.02  Variações nos Ativos e Passivos                  {'Metodo': 'Indireto', 'UltimoExercicio': '341.834', 'PenultimoExercicio': '-162.186', 'AntepenultimoExercicio': '142.717'}
+    6.01.03  Outros                                           {'Metodo': 'Indireto', 'UltimoExercicio': '-654.752', 'PenultimoExercicio': '-450.584', 'AntepenultimoExercicio': '-408.500'}
+    6.02     Caixa Líquido Atividades de Investimento         {'Metodo': 'Indireto', 'UltimoExercicio': '-443.874', 'PenultimoExercicio': '271.789', 'AntepenultimoExercicio': '-262.182'}
+    6.03     Caixa Líquido Atividades de Financiamento        {'Metodo': 'Indireto', 'UltimoExercicio': '647.695', 'PenultimoExercicio': '-144.108', 'AntepenultimoExercicio': '105.683'}
+    6.03.01  Recebimentos Líquidos pela Emissão de Ações      {'Metodo': 'Indireto', 'UltimoExercicio': '237', 'PenultimoExercicio': '5.747', 'AntepenultimoExercicio': '956'}
+    6.03.02  Valores (Pagos) Recebidos de Financiamentos com  {'Metodo': 'Indireto', 'UltimoExercicio': '-14.824', 'PenultimoExercicio': '-31.231', 'AntepenultimoExercicio': '19.275'}
+    6.03.03  Ganho (Perda) em alienação parcial de Part. em C {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.04  Valores recebidos de Empréstimos, Financiamentos {'Metodo': 'Indireto', 'UltimoExercicio': '2.030.766', 'PenultimoExercicio': '949.915', 'AntepenultimoExercicio': '1.298.435'}
+    6.03.05  Amortização de Empréstimos, Financiamentos e Deb {'Metodo': 'Indireto', 'UltimoExercicio': '-1.288.403', 'PenultimoExercicio': '-782.213', 'AntepenultimoExercicio': '-1.056.175'}
+    6.03.06  Recebimento por Debêntures                       {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.07  Dividendos Pagos                                 {'Metodo': 'Indireto', 'UltimoExercicio': '-191.174', 'PenultimoExercicio': '-309.053', 'AntepenultimoExercicio': '-163.933'}
+    6.03.08  Juros sobre Capital Próprio pagos                {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.09  Ações em Tesouraria                              {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.10  Recebimentos pelo Exercício de Opção de Ações    {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '894'}
+    6.03.11  Transação de Capital                             {'Metodo': 'Indireto', 'UltimoExercicio': '-7.876', 'PenultimoExercicio': '1.410', 'AntepenultimoExercicio': '-811'}
+    6.03.12  Recebimentos (Pagamentos) de Instrumentos Financ {'Metodo': 'Indireto', 'UltimoExercicio': '-55.632', 'PenultimoExercicio': '21.317', 'AntepenultimoExercicio': '7.042'}
+    6.03.13  Valores pagos de passivo de cessão               {'Metodo': 'Indireto', 'UltimoExercicio': '-100.302', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.14  Valores recebidos de passivo de cessão (venda de {'Metodo': 'Indireto', 'UltimoExercicio': '274.903', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.15                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.16                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.17                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.18                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.19                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.20                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.04     Variação Cambial s/ Caixa e Equivalentes         {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.05     Aumento (Redução) de Caixa e Equivalentes        {'Metodo': 'Indireto', 'UltimoExercicio': '-162.460', 'PenultimoExercicio': '-177.293', 'AntepenultimoExercicio': '81.470'}
+  bloco 2
+    6.01     Caixa Líquido Atividades Operacionais            {'Metodo': 'Indireto', 'UltimoExercicio': '-1.008.422', 'PenultimoExercicio': '-280.777', 'AntepenultimoExercicio': '689.934'}
+    6.01.01  Caixa Gerado nas Operações                       {'Metodo': 'Indireto', 'UltimoExercicio': '264.444', 'PenultimoExercicio': '1.051.509', 'AntepenultimoExercicio': '1.237.168'}
+    6.01.02  Variações nos Ativos e Passivos                  {'Metodo': 'Indireto', 'UltimoExercicio': '-132.513', 'PenultimoExercicio': '-602.113', 'AntepenultimoExercicio': '94.650'}
+    6.01.03  Outros                                           {'Metodo': 'Indireto', 'UltimoExercicio': '-1.140.353', 'PenultimoExercicio': '-730.173', 'AntepenultimoExercicio': '-641.884'}
+    6.02     Caixa Líquido Atividades de Investimento         {'Metodo': 'Indireto', 'UltimoExercicio': '-1.538.737', 'PenultimoExercicio': '-354.726', 'AntepenultimoExercicio': '-794.716'}
+    6.03     Caixa Líquido Atividades de Financiamento        {'Metodo': 'Indireto', 'UltimoExercicio': '2.318.546', 'PenultimoExercicio': '494.986', 'AntepenultimoExercicio': '511.840'}
+    6.03.01  Recebimentos Líquidos pela Emissão de Ações      {'Metodo': 'Indireto', 'UltimoExercicio': '237', 'PenultimoExercicio': '5.747', 'AntepenultimoExercicio': '956'}
+    6.03.02  Recebimentos pelo Exercício de Opção de Ações    {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '894'}
+    6.03.03  Ganho (perda) em Alienação parcial de Participaç {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.04  Valores recebidos de Empréstimos, Financiamentos {'Metodo': 'Indireto', 'UltimoExercicio': '5.321.195', 'PenultimoExercicio': '2.937.078', 'AntepenultimoExercicio': '2.492.897'}
+    6.03.05  Amortização de Empréstimos, Financiamentos e Deb {'Metodo': 'Indireto', 'UltimoExercicio': '-3.301.708', 'PenultimoExercicio': '-2.170.057', 'AntepenultimoExercicio': '-1.802.740'}
+    6.03.06  Recebimento por Debêntures                       {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.07  Dividendos Pagos                                 {'Metodo': 'Indireto', 'UltimoExercicio': '-194.205', 'PenultimoExercicio': '-310.381', 'AntepenultimoExercicio': '-163.933'}
+    6.03.08  Transação de Capital                             {'Metodo': 'Indireto', 'UltimoExercicio': '1.933', 'PenultimoExercicio': '6.987', 'AntepenultimoExercicio': '3.305'}
+    6.03.09  Valores (Pagos) Recebidos de Financiamentos com  {'Metodo': 'Indireto', 'UltimoExercicio': '48.168', 'PenultimoExercicio': '43.274', 'AntepenultimoExercicio': '1.793'}
+    6.03.10  Aportes Líquidos de Acionistas não Controladores {'Metodo': 'Indireto', 'UltimoExercicio': '149.135', 'PenultimoExercicio': '-35.002', 'AntepenultimoExercicio': '-28.374'}
+    6.03.11  Ações em Tesouraria                              {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.12  Recebimentos (Pagamentos) de Instrumentos Financ {'Metodo': 'Indireto', 'UltimoExercicio': '-55.632', 'PenultimoExercicio': '17.340', 'AntepenultimoExercicio': '7.042'}
+    6.03.13  Valores pagos de passivo de cessão               {'Metodo': 'Indireto', 'UltimoExercicio': '-162.181', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.14  Valores recebidos de passivo de cessão (venda de {'Metodo': 'Indireto', 'UltimoExercicio': '454.267', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.15  Adição de outros passivos financeiros            {'Metodo': 'Indireto', 'UltimoExercicio': '57.337', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.16                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.17                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.18                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.19                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.03.20                                                   {'Metodo': 'Indireto', 'UltimoExercicio': '0', 'PenultimoExercicio': '0', 'AntepenultimoExercicio': '0'}
+    6.04     Variação Cambial s/ Caixa e Equivalentes         {'Metodo': 'Indireto', 'UltimoExercicio': '14.433', 'PenultimoExercicio': '7.740', 'AntepenultimoExercicio': '-1.272'}
+    6.05     Aumento (Redução) de Caixa e Equivalentes        {'Metodo': 'Indireto', 'UltimoExercicio': '-214.180', 'PenultimoExercicio': '-132.777', 'AntepenultimoExercicio': '405.786'}

@@ -1,0 +1,68 @@
+"""Parte L, resumo do item 3: por lado, prova até o corte (igual / difere / sem prova, e o porquê), nos 139 nós e nos 136 trimestres;
+distância em dias entre as entregas das duas versões vigentes; tabela dos 25 grupos (companhia, trimestre). Entradas: l1_lados.csv, l1_nos.csv."""
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+import polars as pl
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_l')
+S = pl.read_csv(OUT / 'l1_lados.csv', infer_schema_length=0)
+N = pl.read_csv(OUT / 'l1_nos.csv', infer_schema_length=0)
+res = {}
+
+
+def estado(r):
+    if r['prova_A'] in ('igual', 'difere'):
+        return 'prova_' + r['prova_A']
+    if r['tempo'] == 'so_no_mesmo_dia':
+        return 'sem_prova_linha_so_no_mesmo_dia(' + r['mesmo_dia_classe'] + ')'
+    if r['tempo'] == 'so_depois_do_corte':
+        return 'sem_prova_linha_so_depois_do_corte(' + r['depois_do_corte_classe'] + ')'
+    return 'sem_prova_nunca'
+
+
+S = S.with_columns(pl.struct(S.columns).map_elements(estado, return_dtype=pl.String).alias('estado'))
+res['nos_por_lado'] = {f'{m}|{l}': dict(Counter(g['estado']).most_common()) for (m, l), g in sorted(S.group_by('metodo', 'lado'), key=lambda x: x[0])}
+papel = lambda l: 'principal' if l in ('anual', 'acumulado') else 'subtraido'
+res['nos_por_papel'] = {p: dict(Counter(S.filter(pl.col('lado').is_in(['anual', 'acumulado'] if p == 'principal' else ['nove_meses', 'anterior']))['estado']).most_common()) for p in ('principal', 'subtraido')}
+# trimestres: o pior nó (difere > sem prova > igual)
+rank = lambda e: 0 if e == 'prova_difere' else (2 if e == 'prova_igual' else 1)
+q = defaultdict(dict)
+for r in S.iter_rows(named=True):
+    key = (r['k'], r['quarter'])
+    p = papel(r['lado'])
+    if p not in q[key] or rank(r['estado']) < rank(q[key][p]):
+        q[key][p] = r['estado']
+res['trimestres'] = len(q)
+res['trimestres_por_papel'] = {p: dict(Counter(v[p] for v in q.values()).most_common()) for p in ('principal', 'subtraido')}
+res['trimestres_par'] = dict(Counter(f"{v['principal'].split('(')[0]} + {v['subtraido'].split('(')[0]}" for v in q.values()).most_common())
+res['prova_ancora_B_por_lado'] = {f'{m}|{l}': dict(Counter(f"{a} (sem a própria versão: {b})" for a, b in g.select('prova_B', 'prova_B_sem_a_propria_versao').iter_rows()))
+                                  for (m, l), g in sorted(S.group_by('metodo', 'lado'), key=lambda x: x[0])}
+res['origem_da_prova_A'] = dict(Counter(f"{d.split('|')[1]} {d.split('|')[2][5:7]} coluna {c}" for d, c in S.filter(pl.col('prova_A_doc').is_not_null()).select('prova_A_doc', 'prova_A_coluna').iter_rows()))
+# distância
+qd = {}
+for r in N.iter_rows(named=True):
+    qd[(r['k'], r['quarter'])] = (r['metodo'], int(r['dias_abs']), r['ordem'])
+faixa = lambda d: '0' if d == 0 else ('1-7' if d <= 7 else ('8-30' if d <= 30 else ('31-90' if d <= 90 else ('91-180' if d <= 180 else '>180'))))
+res['distancia_dias'] = {'nos_por_valor': dict(sorted(Counter(int(x) for x in N['dias_abs']).items())),
+                         'trimestres_por_valor': dict(sorted(Counter(v[1] for v in qd.values()).items())),
+                         'trimestres_por_faixa': dict(Counter(faixa(v[1]) for v in qd.values())),
+                         'trimestres_por_metodo_e_faixa': dict(Counter(f'{v[0]}|{faixa(v[1])}' for v in qd.values())),
+                         'trimestres_por_ordem': dict(Counter(f'{v[0]}|{v[2]}' for v in qd.values()))}
+g = (N.with_columns(pl.col('k').str.slice(7, 6).alias('companhia'))
+     .group_by('companhia', 'quarter', 'metodo', 'doc_vigente_a', 'entregue_a', 'doc_vigente_n', 'entregue_n', 'dias_abs')
+     .agg(pl.len().alias('nos'), pl.struct('k', 'quarter').n_unique().alias('trimestres'), pl.col('k').n_unique().alias('celulas'),
+          pl.col('cutoff').min().alias('corte_min'), pl.col('cutoff').max().alias('corte_max'),
+          (pl.col('prova_A_n') == 'igual').sum().alias('subtraido_prova_igual'), (pl.col('prova_A_n') == 'difere').sum().alias('subtraido_prova_difere'),
+          (pl.col('prova_A_n') == 'sem_prova').sum().alias('subtraido_sem_prova'),
+          pl.col('gabarito').is_in(['igual', 'dentro_da_tolerancia']).sum().alias('gabarito_ok'), (pl.col('gabarito') == 'difere_ate_1pct').sum().alias('gabarito_ate_1pct'),
+          (pl.col('gabarito') == 'difere_mais_de_1pct').sum().alias('gabarito_mais_de_1pct'),
+          (pl.col('final_a_igual_vigente') == 'true').sum().alias('principal_final_igual_vigente'), (pl.col('final_n_igual_vigente') == 'true').sum().alias('subtraido_final_igual_vigente'),
+          pl.col('final_a_doc').unique().str.join(';'), pl.col('final_n_doc').unique().str.join(';'),
+          pl.col('variable').unique().sort().str.join(';').alias('variaveis')).sort('companhia', 'quarter'))
+g.write_csv(OUT / 'l3_grupos.csv')
+res['grupos'] = g.height
+res['companhias'] = g['companhia'].n_unique()
+res['gabarito_nos'] = dict(Counter(N['gabarito']))
+res['gabarito_por_faixa_de_dias_nos'] = {f: dict(Counter(x['gabarito'] for x in N.iter_rows(named=True) if faixa(int(x['dias_abs'])) == f)) for f in ('0', '8-30', '31-90', '91-180')}
+(OUT / 'resumo_l3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

@@ -1,0 +1,31 @@
+{
+ "linhas_lidas": 495423,
+ "docs_ultimo": 35046,
+ "docs_com_obra": 2999,
+ "cias_com_obra": 165,
+ "cias_com_obra_painel": 59,
+ "pico_mb": 632,
+ "controle_015539": {
+  "DFP2019_col2018_contr": [
+   3739356.0
+  ],
+  "DFP2019_col2018_intang": [
+   1114.0
+  ],
+  "ITR3T19_col2018_contr": [
+   2215760.0
+  ],
+  "DFP2018v2_finc": [
+   3739356.0
+  ],
+  "DFP2018v2_intang": [
+   1114.0
+  ],
+  "DFP2018v2_contr": [
+   -0.0
+  ],
+  "DFP2018v2_versao": [
+   2
+  ]
+ }
+}

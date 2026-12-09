@@ -1,0 +1,116 @@
+"""Parte K4: células da rodada4 (trilha PIT e reapresentada) que leem a linha do 1T dos casos da K3, ou um gêmeo dela (o mesmo número com outro
+canonical_id: comparativo do ano seguinte, outra versão). Como nas partes G/I (g_efeito, i5_gemeos): busca o canonical_id no calculation_json, e nas células
+de doze meses separa as rotas com accepted_quarters._ttm_selection (rota do acumulado, soma do motor). Marca: data de conhecimento antes ou depois da
+entrega do ITR 2T que cria a contradição; presença no painel e na base (mesma convenção da g_efeito: companhia e data no painel/base, coluna existente).
+Só leitura, em lotes de 1.000 linhas, uma companhia por vez. argv[1] = pit ou restated."""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil, pyarrow as pa, pyarrow.compute as pc, pyarrow.parquet as pq
+sys.path.insert(0, 'C:/motor_execucoes/publico_klmn')
+from marketdata.services import accepted_quarters as aq
+t0 = time.time()
+VISAO = sys.argv[1]
+R4 = Path('C:/motor_execucoes/vivo_rodada4'); INS = R4 / 'insumos'
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_k')
+peak = lambda: round(psutil.Process().memory_info().peak_wset / 2**20)
+V = pl.read_csv(OUT / 'k3_vereditos_pares.csv', infer_schema_length=None, schema_overrides={'account_code': pl.String})
+comp = sorted(V['company_id'].unique())
+# linhas: toda linha das seis tabelas na janela do 1T de um caso
+win = V.select('company_id', 'consolidated', 'account_code', pl.col('inicio_exercicio').alias('start_date'), pl.col('fim_1T').alias('end_date')).unique()
+parts = []
+for suf in ('', '_reapresentado'):
+    for stage in ('current', 'basic', 'legacy'):
+        parts.append(pl.scan_parquet(INS / f'{stage}_candidate_accounts_v17{suf}.parquet')
+                     .filter(pl.col('company_id').is_in(comp) & (pl.col('statement_type') == 'DRE') & pl.col('account_code').is_in(sorted(win['account_code'].unique())))
+                     .select('canonical_id', 'company_id', 'document_key', 'consolidated', 'account_code', 'exercise_order', pl.col('start_date').str.slice(0, 10),
+                             pl.col('end_date').str.slice(0, 10), pl.col('analytic_value').cast(pl.Float64).alias('valor')).collect().join(win, on=win.columns))
+L = pl.concat(parts).unique('canonical_id'); del parts
+# cada valor suspeito da janela (um por documento 1T do par) com o veredito e a primeira entrega do ITR 2T que o contradiz
+S = (V.group_by('company_id', 'consolidated', 'account_code', 'fim_1T', 'doc_1T', 'valor_1T', 'caso')
+     .agg(pl.col('veredito').unique().sort().str.join('|'), pl.col('opcao_b').unique().sort().str.join('|'), pl.col('entrega_2T').min().alias('primeira_entrega_2T'), pl.col('implicado_P2').first()))
+rows = []
+for r in L.iter_rows(named=True):
+    s = S.filter((pl.col('company_id') == r['company_id']) & (pl.col('consolidated') == r['consolidated']) & (pl.col('account_code') == r['account_code']) & (pl.col('fim_1T') == r['end_date']))
+    hit = s.filter(pl.col('doc_1T') == r['document_key'])
+    kind = 'listada'
+    if not hit.height or abs(hit['valor_1T'][0] - r['valor']) > 0.5:
+        hit = s.filter((pl.col('valor_1T') - r['valor']).abs() <= 4000); kind = 'gemeo'
+    if not hit.height:
+        rows.append({**r, 'tipo': 'refeita_ou_outro_valor', 'veredito': None, 'opcao_b': None, 'primeira_entrega_2T': None, 'caso': None}); continue
+    rows.append({**r, 'tipo': kind, 'veredito': '|'.join(sorted(set('|'.join(hit['veredito'].to_list()).split('|')))), 'opcao_b': '|'.join(sorted(set('|'.join(hit['opcao_b'].to_list()).split('|')))), 'primeira_entrega_2T': hit['primeira_entrega_2T'].min(), 'caso': hit['caso'][0]})
+L = pl.DataFrame(rows, infer_schema_length=None)
+if VISAO == 'pit':
+    L.write_csv(OUT / 'k4_linhas_do_1T_e_gemeos.csv')
+ids = {r['canonical_id']: r for r in L.filter(pl.col('tipo').is_in(['listada', 'gemeo'])).iter_rows(named=True)}
+print('linhas na janela:', L.height, dict(L.group_by('tipo').len().iter_rows()), 'pico', peak(), flush=True)
+
+# a trilha por companhia (reintegrado/partitions/<cia>.parquet: as mesmas linhas de analytical_long.parquet, que tem 2 GB e grupos grandes demais para o
+# orçamento de memória; a contagem de células lidas confere com a leitura do arquivo inteiro feita antes: 197.640 no PIT)
+cols = ['company_id', 'reference_date', 'knowledge_date', 'variable', 'consolidated', 'value', 'value_decimal', 'status', 'formula', 'calculation_json', 'canonical_components',
+        'observation_document']
+idl = sorted(ids)
+out, lidas = [], 0
+batches = (b for c in comp if (R4 / VISAO / f'reintegrado/partitions/{c}.parquet').exists()
+           for b in pq.ParquetFile(R4 / VISAO / f'reintegrado/partitions/{c}.parquet').iter_batches(batch_size=1000, columns=cols))
+for b in batches:
+    f = pl.from_arrow(pa.Table.from_batches([b]))
+    lidas += f.height
+    f = f.filter(pl.col('calculation_json').str.contains_any(idl))
+    for r in f.iter_rows(named=True):
+        js = r['calculation_json']
+        hits = [i for i in idl if i in js]
+        end = r['reference_date'][:10]
+        direct = sorted(set(r['canonical_components'] or []) & set(hits))
+        routes, from_route = '', None
+        if r['variable'].endswith('_ttm'):
+            sel = aq._ttm_selection(json.loads(js), end) or {}
+            rr = {k: sel.get(k) if isinstance(sel.get(k), dict) else {} for k in ('accumulated_route', 'quarter_sum_route')}
+            routes = ';'.join(k for k in rr if set(rr[k].get('origins') or []) & set(hits))
+            fm = r['formula'] or ''
+            from_route = bool((fm.startswith(('accumulated_route', 'prior_annual')) and set(rr['accumulated_route'].get('origins') or []) & set(hits))
+                              or (fm.startswith('sum_four') and set(rr['quarter_sum_route'].get('origins') or []) & set(hits)))
+            acc_v, sum_v = rr['accumulated_route'].get('value'), rr['quarter_sum_route'].get('value')
+        else:
+            acc_v = sum_v = None
+        e2 = min(ids[h]['primeira_entrega_2T'] for h in hits)
+        out.append({'visao': VISAO, 'company_id': r['company_id'], 'reference_date': end, 'knowledge_date': r['knowledge_date'][:10], 'variable': r['variable'],
+                    'consolidated': r['consolidated'], 'valor': r['value_decimal'], 'status': r['status'], 'formula': r['formula'],
+                    'linhas_lidas': ';'.join(h[:12] for h in hits), 'tipos': ';'.join(sorted({ids[h]['tipo'] for h in hits})), 'contas': ';'.join(sorted({ids[h]['account_code'] for h in hits})),
+                    'fim_1T': ';'.join(sorted({ids[h]['end_date'] for h in hits})), 'veredito': '|'.join(sorted({v for h in hits for v in ids[h]['veredito'].split('|')})),
+                    'caso': ';'.join(sorted({ids[h]['caso'] for h in hits})), 'opcao_b': '|'.join(sorted({v for h in hits for v in ids[h]['opcao_b'].split('|')})), 'e_componente_direto': bool(direct), 'rotas_ttm_que_leem': routes, 'valor_vem_de_rota_com_a_linha': from_route,
+                    'rota_acumulado_valor': acc_v, 'rota_soma_motor_valor': sum_v, 'primeira_entrega_2T': e2,
+                    'momento': 'antes_do_ITR_2T' if r['knowledge_date'][:10] < e2 else 'depois_do_ITR_2T'})
+C = pl.DataFrame(out, infer_schema_length=None)
+painel = pl.scan_parquet(R4 / 'publicacao/release' / ('painel_fundamentos.parquet' if VISAO == 'pit' else 'painel_reapresentado.parquet')).filter(pl.col('company_id').is_in(comp)).collect()
+painel = painel.with_columns(pl.col('reference_date').cast(pl.String).str.slice(0, 10))
+base = pl.scan_parquet('C:/motor_execucoes/vivo_rodada4_base/base/resultado/base_principal.parquet').filter(pl.col('company_id').is_in(comp)).collect()
+base = base.with_columns(pl.col('reference_date').cast(pl.String).str.slice(0, 10))
+def look(frame, c, d, var, kd=None):
+    f = frame.filter((pl.col('company_id') == c) & (pl.col('reference_date') == d))
+    if not f.height:
+        return False, None, None
+    same_k = None if kd is None or 'knowledge_date' not in f.columns else str(f['knowledge_date'][0])[:10] == kd
+    return True, (str(f[var][0]) if var in f.columns else 'coluna_ausente'), same_k
+extra = []
+for c, d, var, kd in C.select('company_id', 'reference_date', 'variable', 'knowledge_date').iter_rows():
+    p, pv, pk = look(painel, c, d, var, kd)
+    b, bv, _ = look(base, c, d, var) if VISAO == 'pit' else (False, None, None)
+    extra.append({'no_painel': p, 'valor_no_painel': pv, 'painel_mesma_data_de_conhecimento': pk, 'na_base': b, 'valor_na_base': bv})
+C = pl.concat([C, pl.DataFrame(extra, infer_schema_length=None)], how='horizontal').sort('company_id', 'reference_date', 'variable', 'knowledge_date')
+C.write_csv(OUT / f'k4_celulas_{VISAO}.csv')
+cnt = lambda f, *c: {'|'.join(str(x) for x in k[:-1]): k[-1] for k in f.group_by(*c).len().sort(*c).iter_rows()}
+ttm = C.filter(pl.col('variable').str.ends_with('_ttm'))
+col_base = lambda f: f.filter(pl.col('na_base') & (pl.col('valor_na_base') != 'coluna_ausente'))
+col_painel = lambda f: f.filter(pl.col('no_painel') & (pl.col('valor_no_painel') != 'coluna_ausente'))
+res = {'visao': VISAO, 'celulas_lidas_das_companhias': lidas, 'celulas_que_leem': C.height, 'ttm': ttm.height, 'nao_ttm': C.height - ttm.height,
+       'por_momento': cnt(C, 'momento'), 'por_veredito': cnt(C, 'veredito'), 'por_momento_e_veredito': cnt(C, 'momento', 'veredito'),
+       'ttm_por_rotas': cnt(ttm, 'rotas_ttm_que_leem'), 'ttm_valor_vem_de_rota_com_a_linha': int(ttm['valor_vem_de_rota_com_a_linha'].sum()),
+       'ttm_valor_vem_por_momento_e_veredito': cnt(ttm.filter('valor_vem_de_rota_com_a_linha'), 'momento', 'veredito'),
+       'componente_direto': int(C['e_componente_direto'].sum()), 'componente_direto_por_momento_e_veredito': cnt(C.filter('e_componente_direto'), 'momento', 'veredito'),
+       'com_valor_nao_nulo': int(C['valor'].is_not_null().sum()),
+       'no_painel_linha': int(C['no_painel'].sum()), 'no_painel_com_coluna': col_painel(C).height, 'no_painel_com_coluna_por_momento_e_veredito': cnt(col_painel(C), 'momento', 'veredito'),
+       'na_base_linha': int(C['na_base'].sum()), 'na_base_com_coluna': col_base(C).height, 'na_base_com_coluna_por_momento_e_veredito': cnt(col_base(C), 'momento', 'veredito'),
+       'na_base_com_coluna_por_variavel': cnt(col_base(C), 'variable'),
+       'companhias': C['company_id'].n_unique(), 'por_tipo': cnt(C, 'tipos'), 'pico_MB': peak(), 'segundos': round(time.time() - t0, 1)}
+(OUT / f'resumo_k4_{VISAO}.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

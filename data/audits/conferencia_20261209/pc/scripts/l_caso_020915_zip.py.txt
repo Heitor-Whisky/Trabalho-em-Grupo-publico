@@ -1,0 +1,31 @@
+"""Parte L, caso 020915: DFC consolidada nos dados abertos da CVM (versão sobrevivente), só em memória: DFP 2022 (v2), ITR 3T22 (v2),
+ITR 3T23 (coluna de 2022) e DFP 2023 (coluna de 2022). Totais e todas as sublinhas até o 3º nível. Rodar com python -I -X utf8.
+Uso: l_caso_020915_zip.py <pasta safras/20261207> <saida.csv>"""
+import csv, io, sys, zipfile
+from pathlib import Path
+SAF, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+rows = []
+for kind, year, ref, want in (('dfp', 2022, '2022-12-31', ('2022-01-01', '2022-12-31')), ('itr', 2022, '2022-09-30', ('2022-01-01', '2022-09-30')),
+                              ('itr', 2023, '2023-09-30', ('2022-01-01', '2022-09-30')), ('dfp', 2023, '2023-12-31', ('2022-01-01', '2022-12-31'))):
+    with zipfile.ZipFile(SAF / kind / f'{kind}_cia_aberta_{year}.zip') as z:
+        for m in ('DFC_MI_con', 'DFC_MD_con'):
+            text = z.read(f'{kind}_cia_aberta_{m}_{year}.csv').decode('latin-1')
+            for r in csv.DictReader(io.StringIO(text), delimiter=';'):
+                if r['CD_CVM'].lstrip('0') == '20915' and r['DT_REFER'] == ref and (r['DT_INI_EXERC'], r['DT_FIM_EXERC']) == want and r['CD_CONTA'].count('.') <= 2:
+                    rows.append({'doc': f"{kind.upper()} {ref} v{r['VERSAO']}", 'coluna': r['ORDEM_EXERC'], 'fim': r['DT_FIM_EXERC'], 'conta': r['CD_CONTA'], 'nome': r['DS_CONTA'],
+                                 'valor_mil': r['VL_CONTA'].split('.')[0], 'denom': r['DENOM_CIA']})
+with open(OUT, 'w', newline='', encoding='utf8') as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+docs = []
+for r in rows:
+    if r['doc'] not in docs:
+        docs.append(r['doc'])
+print(rows[0]['denom'], docs)
+for fim in ('2022-12-31', '2022-09-30'):
+    keys = []
+    for r in rows:
+        if r['fim'] == fim and (r['conta'], r['nome']) not in keys:
+            keys.append((r['conta'], r['nome']))
+    for c, n in sorted(keys):
+        vals = [next((r['valor_mil'] for r in rows if r['fim'] == fim and r['doc'] == d and r['conta'] == c and r['nome'] == n), '-') for d in docs if any(r['fim'] == fim and r['doc'] == d for r in rows)]
+        print(fim, c.ljust(8), n[:55].ljust(55), *[v.rjust(10) for v in vals])

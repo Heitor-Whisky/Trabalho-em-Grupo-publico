@@ -1,0 +1,175 @@
+"""Parte K1: primeiro trimestre do exercício com sinal trocado ou em outra escala (fator 1.000), medido nas seis tabelas de contas da rodada4.
+
+O 1T do exercício é a linha ÚLTIMO de um ITR cuja janela começa no início do trimestre do documento, num documento que não traz acumulado mais longo
+para a conta, e que é o começo do acumulado do ITR seguinte (mesma chave do PR 20: companhia, escopo, demonstração, conta, início; o fim do 1T é o
+"fim anterior" do ITR seguinte). É definido pela janela, não pelo calendário (exercício que não começa em janeiro entra igual).
+Testes: case() do PR (marketdata.live.accumulated) com as constantes de data/live/acumulado_contraditado.json (factor 1000, tolerâncias 0,05, piso R$ 1 mi).
+
+Pernas, uma coluna por perna:
+  P2  ITR seguinte (2T): implicado = acumulado 6M - isolado 2T. Cria a contradição; não diz quem errou.
+  P3  ITR do 3T: 9M - isolado 3T = 6M implícito (confirma ou derruba o 6M); menos o isolado 2T = 1T implícito (reusa o 2T isolado).
+  C1  comparativo (PENÚLTIMO) com a janela do 1T (ITR 1T do ano seguinte): igual ao suspeito = gêmeo (não prova); igual ao implicado = 1T refeito.
+  C2  comparativo do ITR 2T do ano seguinte: 6M e 2T isolado PENÚLTIMO (mostra se o 6M ou o 2T isolado foram refeitos).
+  V   outra versão do próprio ITR 1T com a linha refeita.
+  V2  outra versão do ITR 2T cujo implicado fecha com o 1T.
+  H   identidade da DRE na coluna do próprio documento (3.03=3.01+3.02 ... 3.11=3.09+3.10). Só descritiva: não separa o erro de documento inteiro.
+Controle: a regra do PR 20 refeita com a mesma carga (por janela) tem de dar as 10 linhas da parte I.
+Só leitura. Memória: tabela a tabela, chave numérica do documento, datas como Date, valor Float64."""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, 'C:/motor_execucoes/publico_klmn')
+from marketdata.live import accumulated as acc
+
+t0 = time.time()
+PUB = Path('C:/motor_execucoes/publico_klmn')
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_k'); OUT.mkdir(parents=True, exist_ok=True)
+RULE = acc.settings(PUB)
+peak = lambda: round(psutil.Process().memory_info().peak_wset / 2**20)
+
+docs = pl.concat([pl.read_parquet(INS / f'documents_v16{s}.parquet', columns=['document_key', 'company_id', 'document_type', 'reference_date', 'filing_version', 'filing_date'])
+                  for s in ('', '_reapresentado')]).unique('document_key')
+docs = (docs.filter(pl.col('document_type') == 'ITR').select('document_key', 'company_id', pl.col('reference_date').str.slice(0, 10).alias('ref'), 'filing_version',
+                                                             pl.col('filing_date').str.slice(0, 10).alias('entrega')).sort('document_key').with_row_index('di'))
+K0 = ['di', 'consolidated', 'account_code', 'start_date', 'end_date', 'ultimo']
+T = None
+for conj, suf in (('pit', ''), ('reap', '_reapresentado')):
+    for stage in ('current', 'basic', 'legacy'):
+        f = (pl.scan_parquet(INS / f'{stage}_candidate_accounts_v17{suf}.parquet')
+             .filter((pl.col('document_type') == 'ITR') & (pl.col('statement_type') == 'DRE') & pl.col('analytic_value').is_not_null()
+                     & pl.col('exercise_order').is_in(['ÚLTIMO', 'PENÚLTIMO']))
+             .select('document_key', 'consolidated', 'account_code', pl.col('start_date').str.slice(0, 10).str.to_date(), pl.col('end_date').str.slice(0, 10).str.to_date(),
+                     (pl.col('exercise_order') == 'ÚLTIMO').alias('ultimo'), pl.col('analytic_value').cast(pl.Float64).alias('valor'))
+             .join(docs.lazy().select('document_key', 'di'), on='document_key').drop('document_key')
+             .with_columns(pl.lit(conj == 'pit').alias('pit'), pl.lit(conj == 'reap').alias('reap')).collect(engine='streaming'))
+        n = f.height
+        T = f if T is None else pl.concat([T, f.select(T.columns)])
+        del f
+        T = T.group_by(K0 + ['valor']).agg(pl.col('pit').any(), pl.col('reap').any())
+        print(stage + suf, n, 'acumulado', T.height, 'pico MB', peak(), flush=True)
+dup = T.group_by(K0).len().filter(pl.col('len') > 1).height  # a mesma janela do mesmo documento com dois valores entre as tabelas
+T = (T.join(docs, on='di').drop('di').with_columns(pl.col('start_date').cast(pl.String), pl.col('end_date').cast(pl.String),
+                                                  pl.when(pl.col('ultimo')).then(pl.lit('ÚLTIMO')).otherwise(pl.lit('PENÚLTIMO')).alias('exercise_order')).drop('ultimo'))
+end = pl.col('end_date').str.to_date()
+T = T.with_columns(end.dt.offset_by('-2mo').dt.month_start().cast(pl.String).alias('ini_tri'), end.dt.offset_by('-3mo').dt.month_end().cast(pl.String).alias('fim_ant'))
+U = T.filter((pl.col('exercise_order') == 'ÚLTIMO') & (pl.col('end_date') == pl.col('ref')))
+P = T.filter(pl.col('exercise_order') == 'PENÚLTIMO')
+same = ['document_key', 'consolidated', 'account_code']
+link = ['company_id', 'consolidated', 'account_code', 'start_date']
+alone = U.filter(pl.col('start_date') == pl.col('ini_tri')).unique(same, keep='first', maintain_order=True)
+year = U.filter(pl.col('start_date') < pl.col('ini_tri'))
+
+# controle: a regra do PR 20 (acumulado contra acumulado anterior + isolado; todas as versões do anterior com o mesmo caso), pela janela
+prior = (U.select(*link, pl.col('end_date').alias('fim_ant'), pl.col('document_key').alias('doc_ant'), 'valor').unique([*link, 'fim_ant', 'doc_ant'])
+         .group_by([*link, 'fim_ant']).agg(pl.col('valor').alias('anteriores')))
+pr20 = []
+for r in year.join(alone.select(*same, pl.col('valor').alias('iso')), on=same).join(prior, on=[*link, 'fim_ant']).iter_rows(named=True):
+    cs = {acc.case(r['valor'], b + r['iso'], RULE) for b in r['anteriores']}
+    if len(cs) == 1 and None not in cs:
+        pr20.append({'document_key': r['document_key'], 'consolidated': r['consolidated'], 'account_code': r['account_code'], 'start_date': r['start_date'],
+                     'end_date': r['end_date'], 'acumulado': r['valor'], 'isolado': r['iso'], 'caso': cs.pop()})
+PR20 = pl.DataFrame(pr20)
+PR20.write_csv(OUT / 'k1_controle_pr20.csv')
+print('controle PR 20 (esperado 10 linhas):', PR20.height, sorted(set(PR20['document_key'].str.slice(7, 6))), flush=True)
+
+# P2: o ITR seguinte, cada versão
+nxt = (year.join(alone.select(*same, pl.col('valor').alias('iso2')), on=same)
+       .select(*link, pl.col('fim_ant').alias('end_date'), pl.col('document_key').alias('doc2'), pl.col('entrega').alias('entrega2'), pl.col('filing_version').alias('v2'),
+               pl.col('valor').alias('acum6'), 'iso2', (pl.col('valor') - pl.col('iso2')).alias('implicado'), pl.col('end_date').alias('fim2'),
+               pl.col('pit').alias('pit2'), pl.col('reap').alias('reap2')))
+q1 = alone.join(nxt, on=[*link, 'end_date'])
+tem_acum = year.select(*same).unique().with_columns(pl.lit(True).alias('tem_acum'))
+q1 = q1.join(tem_acum, on=same, how='left').filter(pl.col('tem_acum').is_null()).drop('tem_acum')
+n_pares = q1.height
+n_1t = q1.select(*same).unique().height
+n_docs = q1['document_key'].n_unique()
+fora_jan = q1.filter(pl.col('start_date').str.slice(5, 5) != '01-01').select('company_id').unique().height
+q1 = q1.with_columns(pl.struct('valor', 'implicado').map_elements(lambda s: acc.case(s['valor'], s['implicado'], RULE), return_dtype=pl.String).alias('caso'))
+fecha = q1.filter((pl.col('valor') - pl.col('implicado')).abs() <= RULE['floor']).height
+C = q1.filter(pl.col('caso').is_not_null())
+print('pares:', n_pares, 'linhas de 1T:', n_1t, 'fecham no piso:', fecha, 'com caso:', C.height, 'pico', peak(), flush=True)
+
+near = lambda a, b: a is not None and b is not None and b != 0 and abs(a - b) <= RULE['confirm_tolerance'] * abs(b)
+plus = lambda d, m: pl.Series([d]).str.to_date().dt.offset_by(f'{m}mo').dt.month_end().cast(pl.String)[0]
+nextday = lambda d: pl.Series([d]).str.to_date().dt.offset_by('1d').cast(pl.String)[0]
+comp = sorted(C['company_id'].unique())
+Tc = T.filter(pl.col('company_id').is_in(comp))
+Uc = Tc.filter((pl.col('exercise_order') == 'ÚLTIMO') & (pl.col('end_date') == pl.col('ref'))); Pc = Tc.filter(pl.col('exercise_order') == 'PENÚLTIMO')
+
+
+def pick(frame, company, cons, account, start, endd, ref=None):
+    f = frame.filter((pl.col('company_id') == company) & (pl.col('consolidated') == cons) & (pl.col('account_code') == account)
+                     & (pl.col('start_date') == start) & (pl.col('end_date') == endd))
+    if ref is not None:
+        f = f.filter(pl.col('ref') == ref)
+    return f.sort('entrega', 'document_key').select('document_key', 'filing_version', 'entrega', 'valor').to_dicts()
+
+
+HIER = {'3.03': ('3.01', '3.02'), '3.05': ('3.03', '3.04'), '3.07': ('3.05', '3.06'), '3.09': ('3.07', '3.08'), '3.11': ('3.09', '3.10')}
+PARENT = {c: p for p, cs in HIER.items() for c in cs}
+
+
+def hier(doc, cons, start, endd, account):
+    col = {r['account_code']: r['valor'] for r in Tc.filter((pl.col('document_key') == doc) & (pl.col('consolidated') == cons) & (pl.col('start_date') == start)
+                                                          & (pl.col('end_date') == endd) & (pl.col('exercise_order') == 'ÚLTIMO')).iter_rows(named=True)}
+    def test(total, a, b, target):
+        if any(k not in col for k in (total, a, b)):
+            return None
+        ok = lambda d: abs(d[total] - d[a] - d[b]) <= max(4000.0, 0.001 * abs(d[total]))
+        if ok(col):
+            return 'fecha'
+        if ok({**col, target: -col[target]}):
+            return 'fecha_com_sinal_trocado'
+        return 'fecha_em_outra_escala' if any(ok({**col, target: col[target] * f}) for f in (1000.0, 0.001)) else 'nao_fecha'
+    return (test(account, *HIER[account], account) if account in HIER else None, test(PARENT[account], *HIER[PARENT[account]], account) if account in PARENT else None)
+
+
+rows = []
+for r in C.sort('company_id', 'end_date', 'consolidated', 'account_code', 'document_key', 'doc2').iter_rows(named=True):
+    c, cons, a, S, E1, v1, imp = r['company_id'], r['consolidated'], r['account_code'], r['start_date'], r['end_date'], r['valor'], r['implicado']
+    E2, E3 = r['fim2'], plus(r['end_date'], 6)
+    S2, S3 = nextday(E1), nextday(E2)
+    y9 = pick(Uc, c, cons, a, S, E3, E3); i3 = pick(Uc, c, cons, a, S3, E3, E3)
+    p3 = [{'doc3': y['document_key'], 'entrega3': y['entrega'], 'acum9': y['valor'], 'iso3': i['valor'], 'impl6': y['valor'] - i['valor']}
+          for y in y9 for i in i3 if i['document_key'] == y['document_key']]
+    p3_6m = sorted({'confirma_6M' if near(x['impl6'], r['acum6']) else 'confirma_1T_mais_2T' if near(x['impl6'], v1 + r['iso2']) else 'outro' for x in p3})
+    p3_1t = sorted({'confirma_implicado' if near(x['impl6'] - r['iso2'], imp) else 'confirma_1T' if near(x['impl6'] - r['iso2'], v1) else 'outro' for x in p3})
+    c1 = pick(Pc, c, cons, a, S, E1)
+    c1k = sorted({'igual_ao_implicado' if near(x['valor'], imp) else 'gemeo' if near(x['valor'], v1) else 'terceiro_numero' for x in c1})
+    c2y = pick(Pc, c, cons, a, S, E2); c2i = pick(Pc, c, cons, a, S2, E2)
+    c2 = [{'doc': y['document_key'], 'entrega': y['entrega'], 'acum6c': y['valor'], 'iso2c': i['valor']} for y in c2y for i in c2i if i['document_key'] == y['document_key']]
+    rep = lambda x, y: abs(x - y) <= 4000
+    c2k = sorted({'repete_6M_e_2T' if rep(x['acum6c'], r['acum6']) and rep(x['iso2c'], r['iso2']) else 'refeito_fecha_com_1T' if near(x['acum6c'] - x['iso2c'], v1)
+                  else 'refeito_fecha_com_implicado' if near(x['acum6c'] - x['iso2c'], imp) else 'refeito_outro' for x in c2})
+    vs = [x for x in pick(Uc, c, cons, a, S, E1, E1) if x['document_key'] != r['document_key']]
+    vk = sorted({'igual' if rep(x['valor'], v1) else 'refeita_para_o_implicado' if near(x['valor'], imp) else 'refeita_outro' for x in vs})
+    v2s = [{'doc2': x['doc2'], 'entrega2': x['entrega2'], 'implicado': x['implicado']} for x in
+           nxt.filter((pl.col('company_id') == c) & (pl.col('consolidated') == cons) & (pl.col('account_code') == a) & (pl.col('start_date') == S) & (pl.col('end_date') == E1)
+                      & (pl.col('doc2') != r['doc2'])).sort('entrega2', 'doc2').iter_rows(named=True)]
+    v2k = sorted({'fecha_com_1T' if near(x['implicado'], v1) or abs(x['implicado'] - v1) <= RULE['floor'] else 'mesmo_implicado' if near(x['implicado'], imp) else 'outro' for x in v2s})
+    h1 = hier(r['document_key'], cons, S, E1, a); h2i = hier(r['doc2'], cons, S2, E2, a); h2y = hier(r['doc2'], cons, S, E2, a)
+    rows.append({'company_id': c, 'consolidated': cons, 'account_code': a, 'inicio_exercicio': S, 'fim_1T': E1, 'doc_1T': r['document_key'], 'versao_1T': r['filing_version'],
+                 'entrega_1T': r['entrega'], 'valor_1T': v1, 'doc_2T': r['doc2'], 'versao_2T': r['v2'], 'entrega_2T': r['entrega2'], 'acum_6M': r['acum6'], 'isolado_2T': r['iso2'],
+                 'implicado_P2': imp, 'razao_1T_sobre_implicado': v1 / imp, 'caso': r['caso'], 'na_pit': r['pit'] and r['pit2'], 'na_reapresentada': r['reap'] and r['reap2'],
+                 'P3_n': len(p3), 'P3_sobre_6M': ';'.join(p3_6m), 'P3_sobre_1T': ';'.join(p3_1t), 'P3_json': json.dumps(p3),
+                 'C1_n': len(c1), 'C1': ';'.join(c1k), 'C1_json': json.dumps(c1), 'C2_n': len(c2), 'C2': ';'.join(c2k), 'C2_json': json.dumps(c2),
+                 'V_n': len(vs), 'V': ';'.join(vk), 'V_json': json.dumps(vs), 'V2_n': len(v2s), 'V2': ';'.join(v2k), 'V2_json': json.dumps(v2s),
+                 'H_1T_total': h1[0], 'H_1T_parcela': h1[1], 'H_2T_isolado_total': h2i[0], 'H_2T_isolado_parcela': h2i[1], 'H_6M_total': h2y[0], 'H_6M_parcela': h2y[1],
+                 'no_controle_PR20': PR20.filter((pl.col('document_key') == r['doc2']) & (pl.col('consolidated') == cons) & (pl.col('account_code') == a)).height > 0})
+R = pl.DataFrame(rows, infer_schema_length=None)
+R.write_csv(OUT / 'k1_pares.csv')
+W = ['company_id', 'consolidated', 'account_code', 'fim_1T']
+res = {'regra': {k: RULE[k] for k in ('version', 'mirror_tolerance', 'factor', 'factor_tolerance', 'floor', 'confirm_tolerance')},
+       'janelas_com_dois_valores_no_mesmo_documento': dup, 'linhas_DRE_ITR_lidas_sem_repeticao': T.height,
+       'controle_PR20_linhas': PR20.height, 'controle_PR20_documentos': sorted(PR20['document_key'].unique()),
+       'pares_1T_x_versao_do_ITR_seguinte': n_pares, 'linhas_de_1T': n_1t, 'documentos_de_1T': n_docs, 'companhias_com_exercicio_fora_de_janeiro': fora_jan,
+       'pares_que_fecham_no_piso': fecha, 'pares_com_caso': R.height, 'por_caso_pares': dict(R.group_by('caso').len().sort('caso').iter_rows()),
+       'janelas_com_caso': R.select(W).unique().height, 'por_caso_janelas': dict(R.unique(W + ['caso']).group_by('caso').len().sort('caso').iter_rows()),
+       'documentos_1T_com_caso': R['doc_1T'].n_unique(), 'companhias': R['company_id'].n_unique(),
+       'pares_na_pit': int(R['na_pit'].sum()), 'pares_na_reapresentada': int(R['na_reapresentada'].sum()),
+       'janelas_na_pit': R.filter('na_pit').select(W).unique().height, 'janelas_na_reapresentada': R.filter('na_reapresentada').select(W).unique().height,
+       'por_conta_janelas': dict(R.unique(W).group_by('account_code').len().sort('account_code').iter_rows()),
+       'pares_tambem_na_regra_do_PR20': int(R['no_controle_PR20'].sum()), 'pico_MB': peak(), 'segundos': round(time.time() - t0, 1)}
+(OUT / 'resumo_k1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

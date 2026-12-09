@@ -1,0 +1,109 @@
+"""Parte M, passo 4: números das opções (a), (b), (c) a partir de m5_celulas.parquet, série 2017-2020 e base."""
+import polars as pl,json,sys,os,psutil
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/'
+P='C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_m/'
+d=pl.read_parquet(O+'m5_celulas.parquet')
+nomes=pl.read_csv(P+'m1_companhias.csv',schema_overrides={'cd_cvm':pl.String}).select('cd_cvm','denom','setor_cvm')
+d=d.join(nomes,on='cd_cvm',how='left')
+res={'celulas_lidas':d.height,'companhias':d['cd_cvm'].n_unique()}
+res['ancora']={f"{a or '-'}|{c or 'ok'}":n for a,c,n in d.group_by('ancora','ancora_causa').agg(pl.len()).iter_rows()}
+ok=d.filter(pl.col('ancora_causa')=='')
+# --- o que entra hoje
+def entra(col,val):
+    x=d.filter(pl.col(col)!='').group_by(col).agg(pl.len().alias('celulas'),pl.col(val).is_not_null().sum().alias('celulas_com_valor'),pl.col('cd_cvm').filter(pl.col(val).is_not_null()).n_unique().alias('cias_com_valor'),
+        pl.col('cd_cvm').filter(pl.col(val).is_not_null()).unique().sort().str.join(',').alias('cias')).sort(col)
+    return x.to_dicts()
+res['hoje_no_capex_ttm']=entra('classes_no_capex','capex_ttm');res['hoje_no_capex_intangible_ttm']=entra('classes_no_intang','capex_intangible_ttm');res['hoje_no_capex_extended_ttm']=entra('classes_no_ampliado','capex_extended_ttm')
+ja=ok.filter(pl.col('contr_ja_no_capex_ttm').fill_null(0)!=0)
+res['contratual_ja_dentro_do_capex']={'celulas':ja.height,'com_valor':ja.filter(pl.col('capex_ttm').is_not_null()).height,'cias':sorted(ja.filter(pl.col('capex_ttm').is_not_null())['cd_cvm'].unique().to_list())}
+ja.filter(pl.col('capex_ttm').is_not_null()).select('cd_cvm','denom','reference_date','knowledge_date','capex_ttm','capex_ttm_status','capex_intangible_ttm','contr_ja_no_capex_ttm','classes_no_capex','classes_no_intang','docs_ancora').write_csv(P+'m2_contratual_ja_no_capex.csv')
+# --- ausência virou zero
+tem=(pl.col('contr_bruto_ttm').fill_null(0)!=0)|(pl.col('contr_mista_ttm').fill_null(0)!=0)
+z=ok.filter(pl.col('intang_zero_por_ausencia'))
+res['intangivel_zero_por_ausencia']={'celulas':z.height,'com_linha_contratual_na_janela':z.filter(tem).height,'cias':sorted(z.filter(tem)['cd_cvm'].unique().to_list())}
+# --- opção (a)
+a=ok.filter(pl.col('contr_bruto_ttm').fill_null(0)!=0)
+res['a_puro']={'celulas_com_linha_contratual_pura':a.height,'cias':a['cd_cvm'].n_unique(),
+  'na_linha_pura_numa_janela_e_mista_em_outra':a.filter(pl.col('causa_obra')!='').height,
+  'valor_negativo':a.filter(pl.col('causa_obra')=='',pl.col('contr_ttm')<0).height}
+av=a.filter(pl.col('causa_obra')=='',pl.col('contr_ttm')>0)
+def bloco(x,dcol):
+    o={'celulas':x.height,'cias':x['cd_cvm'].n_unique()}
+    for v in ['capex_ttm','capex_intangible_ttm','fcf_ttm']:
+        y=x.filter(pl.col(v).is_not_null())
+        o[v]={'celulas_com_valor_hoje':y.height,'cias':y['cd_cvm'].n_unique(),'soma_hoje_mi':round(y[v].sum()/1e6,1),'soma_acrescimo_mi':round(y[dcol].sum()/1e6,1),
+              'mediana_acrescimo_sobre_valor':(round((y[dcol]/y[v].abs()).median(),2) if y.height else None)}
+        o[v]['celulas_sem_valor_hoje']=x.height-y.height
+    y=x.filter(pl.col('capex_intangible_ttm').is_not_null())
+    o['capex_intangible_ttm']['intangivel_hoje_menor_que_10pct_da_obra']=y.filter(pl.col('capex_intangible_ttm')<0.1*pl.col(dcol)).height
+    o['por_status_capex_ttm']={k or 'None':n for k,n in x.group_by('capex_ttm_status').agg(pl.len()).iter_rows()}
+    o['por_status_capex_intangible_ttm']={k or 'None':n for k,n in x.group_by('capex_intangible_ttm_status').agg(pl.len()).iter_rows()}
+    return o
+res['a_puro']['efeito']=bloco(av,'contr_ttm')
+m=ok.filter(pl.col('contr_mista_ttm').fill_null(0)!=0)
+res['a_mista']={'celulas_com_linha_mista':m.height,'cias':m['cd_cvm'].n_unique(),'capex_ttm_sem_valor':m.filter(pl.col('capex_ttm').is_null()).height,
+   'capex_extended_com_valor':m.filter(pl.col('capex_extended_ttm').is_not_null()).height,'soma_mista_mi':round(m['contr_mista_ttm'].sum()/1e6,1)}
+f=ok.filter((pl.col('finc_ttm').fill_null(0)!=0)|(pl.col('infra_ttm').fill_null(0)!=0))
+res['a2_financeiro_infra']={'celulas_financeiro':ok.filter(pl.col('finc_ttm').fill_null(0)!=0).height,'cias_financeiro':ok.filter(pl.col('finc_ttm').fill_null(0)!=0)['cd_cvm'].n_unique(),
+   'soma_financeiro_mi':round(ok['finc_ttm'].fill_null(0).sum()/1e6,1),'celulas_infra':ok.filter(pl.col('infra_ttm').fill_null(0)!=0).height,'cias_infra':ok.filter(pl.col('infra_ttm').fill_null(0)!=0)['cd_cvm'].n_unique(),
+   'soma_infra_mi':round(ok['infra_ttm'].fill_null(0).sum()/1e6,1),'celulas_sem_versao_nos_dados_abertos':ok.filter(~pl.col('zip_versao_ok')).height,
+   'financeiro_negativo':ok.filter(pl.col('finc_ttm')<0).height}
+# --- opção (c): capex ampliado hoje nas células com obra contratual
+c=ok.filter(tem)
+res['c_ampliado_hoje']={'celulas_com_obra_contratual':c.height,'ampliado_com_valor':c.filter(pl.col('capex_extended_ttm').is_not_null()).height,
+   'ampliado_com_valor_e_obra_dentro':c.filter(pl.col('capex_extended_ttm').is_not_null(),pl.col('classes_no_ampliado').str.contains('CONTRATUAL')).height,
+   'ampliado_na':c.filter(pl.col('capex_extended_ttm').is_null()).height,
+   'ampliado_na_por_rotulo_fora_do_catalogo':c.filter(pl.col('capex_extended_ttm').is_null(),pl.col('capex_extended_motivo').str.contains('capex_extended_items_unresolved')).height,
+   'ampliado_na_e_capex_com_valor':c.filter(pl.col('capex_extended_ttm').is_null(),pl.col('capex_ttm').is_not_null()).height,
+   'por_status':{k or 'None':n for k,n in c.group_by('capex_extended_ttm_status').agg(pl.len()).iter_rows()}}
+# rótulos fora do catálogo do motor
+dic=json.load(open('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/contas_20261130/current_dictionary_20261130.json',encoding='utf8'))
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from m_classes import norm,classe
+cat={norm(n) for k in ['capex_extended_items','capex_extended_combined'] for n in dic['components'][k]['names']}
+rot={}
+for r in c.iter_rows(named=True):
+    for n in (r['rotulos_obra'] or '').split(' || '):
+        if n and classe(norm(n))[0]=='CONTRATUAL':
+            e=rot.setdefault(n,{'rotulo':n,'no_catalogo_do_ampliado':norm(n) in cat,'mista':classe(norm(n))[1],'celulas':0,'cias':set()})
+            e['celulas']+=1;e['cias'].add(r['cd_cvm'])
+rl=sorted(rot.values(),key=lambda e:-e['celulas'])
+for e in rl:e['cias']=','.join(sorted(e['cias']))
+pl.DataFrame(rl).write_csv(P+'m5_rotulos_contratuais_e_catalogo.csv')
+res['c_ampliado_hoje']['rotulos_contratuais_nas_celulas']=len(rl);res['c_ampliado_hoje']['rotulos_fora_do_catalogo']=sum(1 for e in rl if not e['no_catalogo_do_ampliado'])
+res['c_ampliado_hoje']['celulas_de_rotulos_fora_do_catalogo']=sum(e['celulas'] for e in rl if not e['no_catalogo_do_ampliado'])
+# --- base
+b=pl.read_parquet('C:/motor_execucoes/vivo_rodada4_base/base/resultado/base_principal.parquet',columns=['company_id','reference_date','knowledge_date']).with_columns(pl.col('company_id').str.slice(7).alias('cd_cvm'))
+oa=pl.read_parquet('C:/motor_execucoes/vivo_rodada4_base/base/resultado/observacoes_auditadas.parquet',columns=['company_id','reference_date','knowledge_date','capex_ttm','capex_intangible_ttm','fcf_ttm']).with_columns(pl.col('company_id').str.slice(7).alias('cd_cvm'))
+k=['cd_cvm','reference_date','knowledge_date']
+res['base']={'linhas_base_principal':b.height,'colunas_capex_ou_fcf_na_base_principal':0,
+  'linhas_da_base_em_celula_com_obra_pura':b.join(av.select(k),on=k,how='inner').height,'cias':b.join(av.select(k),on=k,how='inner')['cd_cvm'].n_unique(),
+  'linhas_da_base_em_celula_com_obra_pura_e_capex_com_valor':b.join(av.filter(pl.col('capex_ttm').is_not_null()).select(k),on=k,how='inner').height,
+  'linhas_da_base_em_celula_com_linha_mista':b.join(m.select(k),on=k,how='inner').height,
+  'observacoes_auditadas_linhas':oa.height,'observacoes_auditadas_com_obra_pura':oa.join(av.select(k),on=k,how='inner').height,
+  'observacoes_auditadas_com_obra_pura_e_capex_ttm_com_valor':oa.join(av.select(k),on=k,how='inner').filter(pl.col('capex_ttm').is_not_null()).height}
+# --- arquivo de células afetadas (pequeno)
+cel=ok.filter(tem|(pl.col('finc_ttm').fill_null(0)!=0)|(pl.col('infra_ttm').fill_null(0)!=0)).with_columns((pl.col('capex_ttm')+pl.col('contr_ttm')).alias('capex_ttm_a'),(pl.col('capex_intangible_ttm')+pl.col('contr_ttm')).alias('capex_intangible_ttm_a'),(pl.col('fcf_ttm')-pl.col('contr_ttm')).alias('fcf_ttm_a'))\
+  .join(b.select(k).with_columns(pl.lit(True).alias('na_base')),on=k,how='left').with_columns(pl.col('na_base').fill_null(False))
+cel.select('cd_cvm','denom','setor_cvm','reference_date','knowledge_date','na_base','capex_ttm','capex_ttm_status','capex_intangible_ttm','capex_intangible_ttm_status','intang_zero_por_ausencia','capex_extended_ttm','capex_extended_ttm_status','fcf_ttm','ancora','janelas','janelas_contr_pura','janelas_contr_mista','contr_ttm','causa_obra','contr_bruto_ttm','contr_mista_ttm','finc_mista_ttm','finc_ttm','infra_ttm','zip_versao_ok','contr_ja_no_capex_ttm','capex_ttm_a','capex_intangible_ttm_a','fcf_ttm_a','rotulos_obra','docs_ancora').sort('cd_cvm','reference_date').write_csv(P+'m5_celulas_afetadas.csv')
+res['celulas_afetadas_arquivo']=cel.height
+# --- série: dezembro de cada ano no motor
+s=d.filter(pl.col('reference_date').str.ends_with('-12-31'),pl.col('reference_date').is_between(pl.lit('2015-12-31'),pl.lit('2021-12-31'))).select('cd_cvm','denom','setor_cvm','reference_date','knowledge_date','capex_intangible_ttm','capex_intangible_ttm_status','capex_ttm','capex_ttm_status','capex_extended_ttm','fcf_ttm','contr_bruto_ttm','contr_mista_ttm','finc_ttm','intang_zero_por_ausencia').sort('cd_cvm','reference_date')
+s.write_csv(P+'m4_serie_motor_dezembro.csv')
+# queda do intangível do motor no ano em que aparece a linha contratual (pura)
+q=[]
+for cd,g in s.group_by('cd_cvm',maintain_order=True):
+    g=g.to_dicts()
+    for i in range(1,len(g)):
+        p0,p1=g[i-1],g[i]
+        if (p1['contr_bruto_ttm'] or 0)>0 and not (p0['contr_bruto_ttm'] or 0)>0 and p0['capex_intangible_ttm'] is not None:
+            q.append({'cd_cvm':cd[0],'denom':p1['denom'],'ano_antes':p0['reference_date'][:4],'intang_antes_mi':round(p0['capex_intangible_ttm']/1e6,1),'ano_troca':p1['reference_date'][:4],
+                      'intang_troca_mi':None if p1['capex_intangible_ttm'] is None else round(p1['capex_intangible_ttm']/1e6,1),'status_troca':p1['capex_intangible_ttm_status'],'zero_por_ausencia':p1['intang_zero_por_ausencia'],
+                      'capex_antes_mi':None if p0['capex_ttm'] is None else round(p0['capex_ttm']/1e6,1),'capex_troca_mi':None if p1['capex_ttm'] is None else round(p1['capex_ttm']/1e6,1),
+                      'contratual_troca_mi':round(p1['contr_bruto_ttm']/1e6,1),'fcf_antes_mi':None if p0['fcf_ttm'] is None else round(p0['fcf_ttm']/1e6,1),'fcf_troca_mi':None if p1['fcf_ttm'] is None else round(p1['fcf_ttm']/1e6,1)})
+pl.DataFrame(q).write_csv(P+'m4_queda_na_troca.csv')
+res['queda_na_troca']={'casos':len(q),'intang_cai_mais_de_50pct':sum(1 for x in q if x['intang_troca_mi'] is not None and x['intang_troca_mi']<0.5*x['intang_antes_mi']),'intang_fica_na':sum(1 for x in q if x['intang_troca_mi'] is None)}
+res['pico_mb']=psutil.Process().memory_info().peak_wset>>20
+json.dump(res,open(P+'m5_resumo.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
+print(json.dumps(res,ensure_ascii=False,indent=1))
+for x in q:print(x)

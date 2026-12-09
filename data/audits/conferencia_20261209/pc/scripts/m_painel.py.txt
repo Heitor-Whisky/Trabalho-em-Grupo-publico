@@ -1,0 +1,139 @@
+"""Parte M, passo 3: efeito no painel PIT da rodada4 (só leitura), uma companhia por vez (partitions/).
+Para cada célula TTM (companhia, data de referência) a âncora são as origens do próprio motor: os canonical_components do capex_ttm
+(ou, se o capex não tem origem, os do cfo_ttm, que sai da mesma DFC). Das janelas (documento, início, fim) dessas origens saem os pesos
+(+1, 0, -1) que somam 12 meses e reproduzem o valor do motor. As linhas de obra de concessão entram com os mesmos pesos, lidas do mesmo
+documento e versão: ativo contratual/de contrato pela tabela de contas candidatas (todas as versões); ativo financeiro e infraestrutura
+pelos zips (só a versão sobrevivente; se a versão da âncora é outra, fica NA). Nada é reconstruído fora da âncora."""
+import polars as pl,psutil,sys,os,json,itertools,re,datetime as dt
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from m_classes import classe,norm
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/'
+P='C:/motor_execucoes/privado_klmn/data/audits/conferencia_20261209/pc/parte_m/'
+R='C:/motor_execucoes/vivo_rodada4/'
+CLS=['CONTRATUAL','FINANCEIRO_CONCESSAO','INFRA_CONCESSAO','OUTORGA']
+docs=pl.read_parquet(O+'m1_documentos_todos.parquet').filter(pl.col('no_painel'),pl.col('ordem')=='ÚLTIMO')
+cias=sorted(docs.filter(pl.sum_horizontal(['contr','contr_mista','finc','finc_mista','infra','infra_mista','outorga'])>0)['cd_cvm'].unique().to_list())
+# contas candidatas (current e basic), só DFC, só as companhias de interesse
+cand=[]
+for t in ['current','basic']:
+    cand.append(pl.scan_parquet(R+f'insumos/{t}_candidate_accounts_v17.parquet').filter(pl.col('statement_type').str.starts_with('DFC'),pl.col('cd_cvm').is_in(cias))
+        .select('canonical_id','cd_cvm','document_key','document_type','reference_date','filing_version','statement_type','consolidated','account_code','account_name','start_date','end_date','analytic_value').collect())
+cand=pl.concat(cand).unique('canonical_id').with_columns(pl.col('analytic_value').cast(pl.Float64))
+extra=sorted(set(cand.filter(pl.col('account_code').str.starts_with('6.02.'))['account_name'].unique().to_list()))
+kl={n:classe(norm(n)) for n in extra}
+cand=cand.with_columns(pl.col('account_name').replace_strict({n:k[0] for n,k in kl.items()},default='').alias('classe'),
+                       pl.col('account_name').replace_strict({n:k[1] for n,k in kl.items()},default=False).alias('mista'),
+                       pl.col('account_name').replace_strict({n:k[2] for n,k in kl.items()},default=False).alias('entrada'))
+by_id={r['canonical_id']:r for r in cand.iter_rows(named=True)}
+# linhas de obra por janela (tabela de candidatas): chave (document_key, statement_type, start, end)
+obra_c={}
+for r in cand.filter(pl.col('account_code').str.starts_with('6.02.'),pl.col('classe').is_in(CLS),~pl.col('entrada')).iter_rows(named=True):
+    obra_c.setdefault((r['document_key'],r['consolidated'],r['start_date'],r['end_date']),[]).append(r)
+# linhas puras de financeiro/infra/outorga pelos zips (versão sobrevivente)
+z=pl.scan_parquet(O+'dfc_602_linhas.parquet').filter(pl.col('cd_conta').str.starts_with('6.02.'),pl.col('cd_cvm').is_in(cias),pl.col('vl')!=0).collect()
+zr=z.select('ds_norm').unique();ks=[classe(x) for x in zr['ds_norm']]
+zr=zr.with_columns(pl.Series('classe',[k[0] for k in ks]),pl.Series('mista',[k[1] for k in ks]),pl.Series('entrada',[k[2] for k in ks]))
+z=z.join(zr,on='ds_norm').filter(pl.col('classe').is_in(['FINANCEIRO_CONCESSAO','INFRA_CONCESSAO','OUTORGA']),~pl.col('mista'),~pl.col('entrada'))
+obra_z={};zdocs=set()
+for r in z.iter_rows(named=True):
+    v=r['vl']*(1000.0 if r['escala'].upper().startswith('MIL') else 1.0)
+    obra_z.setdefault((r['cd_cvm'],r['doc_type'],r['dt_refer'],r['versao'],r['escopo']=='con',r['dt_ini'],r['dt_fim']),[]).append((r['classe'],r['cd_conta'],r['ds_conta'],v))
+for r in pl.scan_parquet(O+'dfc_602_linhas.parquet').filter(pl.col('cd_cvm').is_in(cias)).select('cd_cvm','doc_type','dt_refer','versao').unique().collect().iter_rows():zdocs.add(r)
+del z
+def meses(a,b):
+    a=dt.date.fromisoformat(a);b=dt.date.fromisoformat(b);return frozenset(range(a.year*12+a.month-1,b.year*12+b.month))
+def alvo(ref):
+    b=dt.date.fromisoformat(ref);e=b.year*12+b.month;return frozenset(range(e-12,e))
+cache={}
+def pesos(wins,ref):
+    """wins: lista de (doc,start,end). devolve lista de soluções (tuplas de pesos) que cobrem exatamente os 12 meses."""
+    key=(tuple(wins),ref)
+    if key in cache:return cache[key]
+    tg=alvo(ref);ms=[meses(w[1],w[2]) for w in wins];univ=sorted(set().union(tg,*ms));sols=[]
+    if len(wins)<=9:
+        for w in itertools.product((1,0,-1),repeat=len(wins)):
+            if all(sum(wi for wi,m in zip(w,ms) if x in m)==(1 if x in tg else 0) for x in univ):sols.append(w)
+    sols.sort(key=lambda w:sum(abs(x) for x in w));cache[key]=sols;return sols
+def folhas(rows):
+    cods={r['account_code'] for r in rows}
+    return [r for r in rows if not any(c.startswith(r['account_code']+'.') for c in cods)]
+out=[];VARS=['capex_ttm','capex_intangible_ttm','capex_ppe_ttm','capex_extended_ttm','fcf_ttm','cfo_ttm']
+for cd in cias:
+    p=R+f'pit/reintegrado/partitions/BR_CVM_{cd}.parquet'
+    d=pl.scan_parquet(p).filter(pl.col('variable').is_in(VARS)).select('reference_date','knowledge_date','variable','value','status','reasons','formula','canonical_components','hypotheses_json').collect()
+    cells={}
+    for r in d.iter_rows(named=True):cells.setdefault((r['reference_date'],r['knowledge_date']),{})[r['variable']]=r
+    for (ref,kd),c in sorted(cells.items()):
+        row={'cd_cvm':cd,'reference_date':ref,'knowledge_date':kd}
+        for v in VARS:
+            x=c.get(v) or {};row[v]=x.get('value');row[v+'_status']=x.get('status')
+        row['capex_extended_motivo']=';'.join((c.get('capex_extended_ttm') or {}).get('reasons') or [])
+        row['capex_motivo']=';'.join((c.get('capex_ttm') or {}).get('reasons') or [])
+        row['intang_motivo']=';'.join((c.get('capex_intangible_ttm') or {}).get('reasons') or [])
+        hy=((c.get('capex_ttm') or {}).get('hypotheses_json') or '')+((c.get('capex_intangible_ttm') or {}).get('hypotheses_json') or '')
+        row['intang_zero_por_ausencia']='no_intangible_capex_line' in hy or 'no_intangible_capex_line' in ((c.get('capex_intangible_ttm') or {}).get('formula') or '')
+        cap=(c.get('capex_ttm') or {}).get('canonical_components') or [];ext=(c.get('capex_extended_ttm') or {}).get('canonical_components') or []
+        itg=(c.get('capex_intangible_ttm') or {}).get('canonical_components') or []
+        # o que já entra hoje: classes dos componentes do capex e do capex ampliado
+        def cls(ids):
+            s=set()
+            for i in ids:
+                r=by_id.get(i)
+                if r and r['classe']:s.add(r['classe']+('_MISTA' if r['mista'] else ''))
+            return '+'.join(sorted(s))
+        row['classes_no_capex']=cls(cap);row['classes_no_intang']=cls(itg);row['classes_no_ampliado']=cls([i for i in ext if i not in cap])
+        # âncora
+        anc=None
+        for nome,sinal in [('capex_ttm',-1),('cfo_ttm',1)]:
+            x=c.get(nome) or {}
+            ids=[i for i in (x.get('canonical_components') or []) if i in by_id]
+            if ids and x.get('value') is not None and len(ids)==len(x.get('canonical_components') or []):anc=(nome,sinal,ids,x['value']);break
+        row.update(ancora='',ancora_causa='',janelas=None,janelas_contr_pura=None,janelas_contr_mista=None,contr_ja_no_capex_ttm=None,contr_bruto_ttm=None,causa_obra='',contr_ttm=None,contr_mista_ttm=None,finc_ttm=None,infra_ttm=None,outorga_ttm=None,finc_mista_ttm=None,rotulos_obra='',docs_ancora='',zip_versao_ok=None)
+        if anc is None:
+            row['ancora_causa']='sem_origem_no_capex_nem_no_cfo';out.append(row);continue
+        nome,sinal,ids,val=anc
+        wins=sorted({(by_id[i]['document_key'],by_id[i]['start_date'],by_id[i]['end_date']) for i in ids})
+        vw={w:sum(by_id[i]['analytic_value'] for i in ids if (by_id[i]['document_key'],by_id[i]['start_date'],by_id[i]['end_date'])==w) for w in wins}
+        if len({by_id[i]['consolidated'] for i in ids})>1:
+            row['ancora_causa']='ancora_mistura_escopos';row['ancora']=nome;out.append(row);continue
+        sol=None
+        for w in pesos(wins,ref):
+            if abs(sinal*sum(wi*vw[k] for wi,k in zip(w,wins))-val)<=1.0:sol=w;break
+        if sol is None:
+            row['ancora_causa']='pesos_nao_reproduzem_o_valor_do_motor';row['ancora']=nome;out.append(row);continue
+        row['ancora']=nome;row['docs_ancora']=' '.join(f"{k[0].split('|',1)[1]}[{k[1]}..{k[2]}]x{wi}" for wi,k in zip(sol,wins) if wi)
+        acc={'contr':0.0,'contr_mista':0.0,'finc_mista':0.0,'infra_mista':0.0,'outorga_mista':0.0,'finc':0.0,'infra':0.0,'outorga':0.0};rot=set();zok=True
+        scope=by_id[ids[0]]['consolidated'];nw=0;nw_pura=0;nw_mista=0;ja=0.0
+        for wi,k in zip(sol,wins):
+            if not wi:continue
+            nw+=1;tp_=False;tm_=False
+            for r in folhas(obra_c.get((k[0],scope,k[1],k[2]),[])):
+                if r['analytic_value']==0:continue
+                key={'CONTRATUAL':'contr','FINANCEIRO_CONCESSAO':'finc','INFRA_CONCESSAO':'infra','OUTORGA':'outorga'}[r['classe']]
+                if r['classe']=='CONTRATUAL':
+                    if r['mista']:tm_=True
+                    else:tp_=True
+                if r['canonical_id'] in cap:
+                    if r['classe']=='CONTRATUAL':ja+=-wi*r['analytic_value']
+                    continue
+                if r['mista']:key+='_mista'
+                elif r['classe']!='CONTRATUAL':continue   # puras não contratuais vêm dos zips
+                acc[key]+=-wi*r['analytic_value'];rot.add(r['account_name'])
+            nw_pura+=tp_;nw_mista+=tm_
+            _,tp,rf,ver,idd=k[0].split('|')
+            if (cd,tp,rf,int(ver)) not in zdocs:zok=False
+            for (kc,cod,nm,v) in obra_z.get((cd,tp,rf,int(ver),scope,k[1],k[2]),[]):
+                key={'FINANCEIRO_CONCESSAO':'finc','INFRA_CONCESSAO':'infra','OUTORGA':'outorga'}[kc]
+                acc[key]+=-wi*v;rot.add(nm)
+        row['janelas']=nw;row['janelas_contr_pura']=nw_pura;row['janelas_contr_mista']=nw_mista;row['contr_ja_no_capex_ttm']=ja
+        row['contr_bruto_ttm']=acc['contr'];row['contr_mista_ttm']=acc['contr_mista'];row['finc_mista_ttm']=acc['finc_mista']+acc['infra_mista']+acc['outorga_mista']
+        row['causa_obra']='' if not (nw_pura and nw_mista) else 'linha_pura_numa_janela_e_mista_em_outra'
+        row['contr_ttm']=acc['contr'] if not row['causa_obra'] else None
+        row['zip_versao_ok']=zok
+        for kk in ['finc','infra','outorga']:row[kk+'_ttm']=acc[kk] if zok else None
+        row['rotulos_obra']=' || '.join(sorted(rot));out.append(row)
+    print(cd,len(cells),psutil.Process().memory_info().peak_wset>>20,flush=True)
+df=pl.DataFrame(out,infer_schema_length=None)
+df.write_parquet(O+'m5_celulas.parquet');df.write_csv(O+'m5_celulas.csv')
+print(df.height,'pico MB',psutil.Process().memory_info().peak_wset>>20)
+json.dump({'companhias':len(cias),'celulas':df.height,'pico_mb':psutil.Process().memory_info().peak_wset>>20},open(O+'m5_painel_execucao.json','w'))

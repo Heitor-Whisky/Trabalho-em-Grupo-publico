@@ -1,0 +1,106 @@
+{
+ "pares_veredito_so_pelas_provas": {
+  "inconclusivo": 12,
+  "primeiro_errado": 108,
+  "seguinte_errado": 36
+ },
+ "pares_com_leitura_manual": 3,
+ "pares": {
+  "todos": {
+   "inconclusivo": 9,
+   "primeiro_errado": 110,
+   "seguinte_errado": 37
+  },
+  "pit": {
+   "inconclusivo": 5,
+   "primeiro_errado": 77,
+   "seguinte_errado": 34
+  },
+  "por_caso": {
+   "sinal_trocado": {
+    "inconclusivo": 7,
+    "primeiro_errado": 48,
+    "seguinte_errado": 14
+   },
+   "outra_escala": {
+    "inconclusivo": 2,
+    "primeiro_errado": 62,
+    "seguinte_errado": 23
+   }
+  }
+ },
+ "janelas": {
+  "todas": {
+   "inconclusivo": 4,
+   "primeiro_errado": 66,
+   "primeiro_errado|seguinte_errado": 3,
+   "seguinte_errado": 31
+  },
+  "pit": {
+   "inconclusivo": 4,
+   "primeiro_errado": 65,
+   "primeiro_errado|seguinte_errado": 3,
+   "seguinte_errado": 31
+  }
+ },
+ "pares_de_documentos_por_escopo": {
+  "inconclusivo": 6,
+  "inconclusivo|primeiro_errado": 1,
+  "inconclusivo|seguinte_errado": 1,
+  "primeiro_errado": 44,
+  "seguinte_errado": 11
+ },
+ "documentos_1T": {
+  "primeiro_errado": 18,
+  "seguinte_errado": 8,
+  "inconclusivo": 4
+ },
+ "opcoes_pares_todos": {
+  "a": {
+   "acerta": 110,
+   "erra": 37,
+   "sem_prova": 9
+  },
+  "b": {
+   "acerta": 143,
+   "barrado_sem_valor": 13
+  },
+  "b_so_linha_refeita": {
+   "acerta": 138,
+   "barrado_sem_valor": 18
+  },
+  "c": {
+   "barrado_sem_valor": 156
+  }
+ },
+ "opcoes_pares_pit": {
+  "a": {
+   "acerta": 77,
+   "erra": 34,
+   "sem_prova": 5
+  },
+  "b": {
+   "acerta": 107,
+   "barrado_sem_valor": 9
+  },
+  "b_so_linha_refeita": {
+   "acerta": 102,
+   "barrado_sem_valor": 14
+  },
+  "c": {
+   "barrado_sem_valor": 116
+  }
+ },
+ "opcao_b_decidido_por": {
+  "": 13,
+  "ITR_3T": 6,
+  "ITR_3T+linha_refeita": 103,
+  "linha_refeita": 34
+ },
+ "opcao_b_so_ITR_3T_contra_veredito": {
+  "acerta": 6
+ },
+ "indicio_P3_nos_inconclusivos": {
+  "nada": 9
+ }
+}

@@ -1,0 +1,21 @@
+"""Parte L, caso 020915: DFC (6.*, até o 3º nível) nos pacotes RAD já baixados das versões 1: 121557 (ITR 3T22 v1) e 123990 (DFP 2022 v1).
+Formato novo (um XML só, blocos <Conta>). O XML traz a DFC individual e depois a consolidada; imprime as duas, na ordem do arquivo.
+Só em memória. Rodar com python -I -X utf8. Uso: l_caso_020915_rad.py <pacote.zip> [...]"""
+import re, sys, zipfile
+leaf = re.compile(r'<(\w+)>([^<>]*)</\1>')
+for p in sys.argv[1:]:
+    z = zipfile.ZipFile(p)
+    name = [n for n in z.namelist() if n[:6].isdigit()][0]
+    x = z.read(name).decode('utf-8', 'replace')
+    print(name)
+    seen = 0
+    for b in re.findall(r'<Conta>(.*?)</Conta>', x, re.S):
+        f = dict(leaf.findall(b))
+        code = f.get('CodigoConta') or ''
+        if code == '6.01':
+            seen += 1
+            print('  bloco', seen)
+        if code.startswith('6.') and code.count('.') <= 2 and (code.count('.') == 1 or code[:4] in ('6.01', '6.03')):
+            vals = {k: v for k, v in f.items() if k not in ('ContaFixa', 'CodigoConta', 'DescricaoConta')}
+            if any(v not in ('0', '') for v in vals.values()):
+                print('   ', code.ljust(8), (f.get('DescricaoConta') or '')[:48].ljust(48), vals)

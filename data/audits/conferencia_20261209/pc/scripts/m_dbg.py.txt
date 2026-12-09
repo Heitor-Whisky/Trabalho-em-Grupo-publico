@@ -1,0 +1,15 @@
+import polars as pl,sys,re
+O='C:/motor_execucoes/conferencia_20261209_klmn/saida/parte_m/';R='C:/motor_execucoes/vivo_rodada4/'
+cd,ref=sys.argv[1],sys.argv[2]
+d=pl.read_parquet(O+'m5_celulas.parquet').filter(pl.col('cd_cvm')==cd,pl.col('reference_date')==ref).to_dicts()[0]
+for k in ['knowledge_date','capex_ttm','capex_ttm_status','capex_intangible_ttm','capex_intangible_ttm_status','capex_extended_ttm','capex_extended_motivo','capex_motivo','intang_motivo','classes_no_capex','classes_no_intang','classes_no_ampliado','ancora','contr_ttm','contr_mista_ttm','finc_ttm','docs_ancora']:print(k,'=',d[k])
+p=pl.scan_parquet(R+f'pit/reintegrado/partitions/BR_CVM_{cd}.parquet').filter(pl.col('reference_date')==ref,pl.col('variable').is_in(['capex_ttm','capex_intangible_ttm','capex_extended_ttm'])).select('variable','canonical_components').collect()
+ids={r[0]:r[1] for r in p.iter_rows()}
+c=pl.scan_parquet(R+'insumos/current_candidate_accounts_v17.parquet').filter(pl.col('cd_cvm')==cd,pl.col('statement_type').str.starts_with('DFC'),pl.col('account_code').str.starts_with('6.02.')).select('canonical_id','document_key','consolidated','account_code','account_name','start_date','end_date','analytic_value').collect()
+for v,l in ids.items():
+    print('--',v)
+    for r in c.filter(pl.col('canonical_id').is_in(l or [])).sort('end_date').iter_rows(): print('   ',r[1].split('|',1)[1],r[2],r[3],r[4][:55],r[5],r[6],f'{float(r[7])/1000:,.0f}')
+print('-- linhas candidatas 6.02 nas janelas da âncora')
+for m in re.finditer(r'(\S+)\[(\S+?)\.\.(\S+?)\]x(-?1)',d['docs_ancora']):
+    dk,s,e,w=m.groups()
+    for r in c.filter(pl.col('document_key').str.ends_with(dk),pl.col('start_date')==s,pl.col('end_date')==e).sort('account_code').iter_rows(): print('   w',w,dk,s,e,r[3],r[4][:60],f'{float(r[7])/1000:,.0f}')
