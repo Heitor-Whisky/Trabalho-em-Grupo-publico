@@ -1,0 +1,559 @@
+{
+ "regra": "liquidez_classe_20261209c",
+ "MAIS_LIQUIDA_POR": "volume_sem_o_maior_pregao",
+ "conferidas": 81,
+ "cotacoes": 3159673,
+ "tabelas": {
+  "v15_3": {
+   "linhas": 64391,
+   "PR_com_lista": {
+    "linhas_com_duas_classes_ou_mais": 20441,
+    "classes": 45088,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 127,
+     "igual": 16220,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19500,
+     "nao_medida": 4038,
+     "passa_a_preco_da_mais_liquida": 4385,
+     "passa_a_preco_proprio": 484,
+     "preco_proprio_antes_de_evento_de_quantidade": 16,
+     "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+    },
+    "classes_nao_medidas": 4085,
+    "classes_com_preco_carregado_sem_marca": 3132,
+    "linhas_mudadas": 3822,
+    "companhias_mudadas": 95,
+    "linhas_mudam_mais_de_20_por_cento": 572,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 56,
+     "liquidez_classe_queda_acima_do_limite": 77,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14139
+   },
+   "PR_sem_lista": {
+    "linhas_com_duas_classes_ou_mais": 20441,
+    "classes": 45088,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 127,
+     "igual": 16220,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19500,
+     "nao_medida": 4038,
+     "passa_a_preco_da_mais_liquida": 4385,
+     "passa_a_preco_proprio": 484,
+     "preco_proprio_antes_de_evento_de_quantidade": 16,
+     "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+    },
+    "classes_nao_medidas": 4085,
+    "classes_com_preco_carregado_sem_marca": 3132,
+    "linhas_mudadas": 3743,
+    "companhias_mudadas": 93,
+    "linhas_mudam_mais_de_20_por_cento": 493,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 85,
+     "liquidez_classe_queda_acima_do_limite": 127,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14139
+   },
+   "DIAS_com_lista": {
+    "linhas_com_duas_classes_ou_mais": 20441,
+    "classes": 45088,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 113,
+     "igual": 16159,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19500,
+     "nao_medida": 4038,
+     "passa_a_preco_da_mais_liquida": 4456,
+     "passa_a_preco_proprio": 485,
+     "preco_proprio_antes_de_evento_de_quantidade": 19,
+     "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+    },
+    "classes_nao_medidas": 4085,
+    "classes_com_preco_carregado_sem_marca": 3132,
+    "linhas_mudadas": 3861,
+    "companhias_mudadas": 95,
+    "linhas_mudam_mais_de_20_por_cento": 578,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 83,
+     "liquidez_classe_queda_acima_do_limite": 77,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14139
+   },
+   "DIAS_sem_lista": {
+    "linhas_com_duas_classes_ou_mais": 20441,
+    "classes": 45088,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 113,
+     "igual": 16159,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19500,
+     "nao_medida": 4038,
+     "passa_a_preco_da_mais_liquida": 4456,
+     "passa_a_preco_proprio": 485,
+     "preco_proprio_antes_de_evento_de_quantidade": 19,
+     "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+    },
+    "classes_nao_medidas": 4085,
+    "classes_com_preco_carregado_sem_marca": 3132,
+    "linhas_mudadas": 3781,
+    "companhias_mudadas": 93,
+    "linhas_mudam_mais_de_20_por_cento": 498,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 113,
+     "liquidez_classe_queda_acima_do_limite": 127,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14139
+   },
+   "SERIE_com_lista": {
+    "linhas_com_duas_classes_ou_mais": 20441,
+    "classes": 45088,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 127,
+     "igual": 16220,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19500,
+     "nao_medida": 4038,
+     "passa_a_preco_da_mais_liquida": 4385,
+     "passa_a_preco_proprio": 484,
+     "preco_proprio_antes_de_evento_de_quantidade": 16,
+     "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+    },
+    "classes_nao_medidas": 4085,
+    "classes_com_preco_carregado_sem_marca": 3132,
+    "linhas_mudadas": 3822,
+    "companhias_mudadas": 95,
+    "linhas_mudam_mais_de_20_por_cento": 572,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 56,
+     "liquidez_classe_queda_acima_do_limite": 77,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14139
+   },
+   "SERIE_sem_lista": {
+    "linhas_com_duas_classes_ou_mais": 20441,
+    "classes": 45088,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 127,
+     "igual": 16220,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19500,
+     "nao_medida": 4038,
+     "passa_a_preco_da_mais_liquida": 4385,
+     "passa_a_preco_proprio": 484,
+     "preco_proprio_antes_de_evento_de_quantidade": 16,
+     "sem_preco_na_linha_e_sem_marca_de_estimada": 1
+    },
+    "classes_nao_medidas": 4085,
+    "classes_com_preco_carregado_sem_marca": 3132,
+    "linhas_mudadas": 3743,
+    "companhias_mudadas": 93,
+    "linhas_mudam_mais_de_20_por_cento": 493,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 85,
+     "liquidez_classe_queda_acima_do_limite": 127,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14139
+   }
+  },
+  "v2_24_bruta": {
+   "linhas": 64715,
+   "PR_com_lista": {
+    "linhas_com_duas_classes_ou_mais": 20566,
+    "classes": 45364,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 117,
+     "igual": 16359,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19594,
+     "nao_medida": 4063,
+     "passa_a_preco_da_mais_liquida": 4412,
+     "passa_a_preco_proprio": 486,
+     "preco_proprio_antes_de_evento_de_quantidade": 16
+    },
+    "classes_nao_medidas": 4110,
+    "classes_com_preco_carregado_sem_marca": 3141,
+    "linhas_mudadas": 3844,
+    "companhias_mudadas": 95,
+    "linhas_mudam_mais_de_20_por_cento": 576,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 56,
+     "liquidez_classe_queda_acima_do_limite": 80,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14172
+   },
+   "PR_sem_lista": {
+    "linhas_com_duas_classes_ou_mais": 20566,
+    "classes": 45364,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 117,
+     "igual": 16359,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19594,
+     "nao_medida": 4063,
+     "passa_a_preco_da_mais_liquida": 4412,
+     "passa_a_preco_proprio": 486,
+     "preco_proprio_antes_de_evento_de_quantidade": 16
+    },
+    "classes_nao_medidas": 4110,
+    "classes_com_preco_carregado_sem_marca": 3141,
+    "linhas_mudadas": 3765,
+    "companhias_mudadas": 93,
+    "linhas_mudam_mais_de_20_por_cento": 497,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 85,
+     "liquidez_classe_queda_acima_do_limite": 130,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14172
+   },
+   "DIAS_com_lista": {
+    "linhas_com_duas_classes_ou_mais": 20566,
+    "classes": 45364,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 101,
+     "igual": 16298,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19594,
+     "nao_medida": 4063,
+     "passa_a_preco_da_mais_liquida": 4484,
+     "passa_a_preco_proprio": 488,
+     "preco_proprio_antes_de_evento_de_quantidade": 19
+    },
+    "classes_nao_medidas": 4110,
+    "classes_com_preco_carregado_sem_marca": 3141,
+    "linhas_mudadas": 3885,
+    "companhias_mudadas": 95,
+    "linhas_mudam_mais_de_20_por_cento": 582,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 83,
+     "liquidez_classe_queda_acima_do_limite": 80,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14172
+   },
+   "DIAS_sem_lista": {
+    "linhas_com_duas_classes_ou_mais": 20566,
+    "classes": 45364,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 101,
+     "igual": 16298,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19594,
+     "nao_medida": 4063,
+     "passa_a_preco_da_mais_liquida": 4484,
+     "passa_a_preco_proprio": 488,
+     "preco_proprio_antes_de_evento_de_quantidade": 19
+    },
+    "classes_nao_medidas": 4110,
+    "classes_com_preco_carregado_sem_marca": 3141,
+    "linhas_mudadas": 3805,
+    "companhias_mudadas": 93,
+    "linhas_mudam_mais_de_20_por_cento": 502,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 113,
+     "liquidez_classe_queda_acima_do_limite": 130,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14172
+   },
+   "SERIE_com_lista": {
+    "linhas_com_duas_classes_ou_mais": 20566,
+    "classes": 45364,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 117,
+     "igual": 16359,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19594,
+     "nao_medida": 4063,
+     "passa_a_preco_da_mais_liquida": 4412,
+     "passa_a_preco_proprio": 486,
+     "preco_proprio_antes_de_evento_de_quantidade": 16
+    },
+    "classes_nao_medidas": 4110,
+    "classes_com_preco_carregado_sem_marca": 3141,
+    "linhas_mudadas": 3844,
+    "companhias_mudadas": 95,
+    "linhas_mudam_mais_de_20_por_cento": 576,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 56,
+     "liquidez_classe_queda_acima_do_limite": 80,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14172
+   },
+   "SERIE_sem_lista": {
+    "linhas_com_duas_classes_ou_mais": 20566,
+    "classes": 45364,
+    "classes_por_origem": {
+     "abaixo_do_limite_com_unit_mais_liquida": 74,
+     "abaixo_do_limite_sem_preco_de_referencia": 117,
+     "igual": 16359,
+     "janela_sem_cotacao": 243,
+     "mais_liquida": 19594,
+     "nao_medida": 4063,
+     "passa_a_preco_da_mais_liquida": 4412,
+     "passa_a_preco_proprio": 486,
+     "preco_proprio_antes_de_evento_de_quantidade": 16
+    },
+    "classes_nao_medidas": 4110,
+    "classes_com_preco_carregado_sem_marca": 3141,
+    "linhas_mudadas": 3765,
+    "companhias_mudadas": 93,
+    "linhas_mudam_mais_de_20_por_cento": 497,
+    "casos": {
+     "liquidez_classe_alta_acima_do_limite": 85,
+     "liquidez_classe_queda_acima_do_limite": 130,
+     "liquidez_classe_soma_nao_fecha": 1,
+     "liquidez_classe_unit_e_o_papel_liquido": 74
+    },
+    "series_aceitas": 696,
+    "series_rejeitadas": 14172
+   }
+  }
+ },
+ "controles": {
+  "PR_igual_V2_N6_v15_3_com_lista": {
+   "classes": {
+    "igual": true
+   },
+   "colunas_classes_iguais": false,
+   "mapa_igual_V0_N6": {
+    "igual": true
+   },
+   "fix_sem_documento": {
+    "igual": true
+   },
+   "documento_pr": [
+    "COTAHIST B3 | regra liquidez_classe_20261209c | PNA passa_a_preco_da_mais_liquida (8 de 11 meses, 8.80 -> 13.45, série MENDACNPA)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 5.51 -> 3.94, série DOHLACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | PNA passa_a_preco_da_mais_liquida (3 de 11 meses, 18.00 -> 22.28, série AXIAACNPA,ELETACNPA)"
+   ],
+   "documento_n6": [
+    "COTAHIST B3 | regra liquidez_classe_20261209b | PNB passa_a_preco_da_mais_liquida (8 de 11 meses, 41.50 -> 40.00, série SONDACNPB)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | PNA passa_a_preco_da_mais_liquida (3 de 11 meses, 48.50 -> 47.00, série MSPAACNPR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (3 de 11 meses, 17.30 -> 17.80, série EKTRACNOR)"
+   ],
+   "casos": {
+    "igual": true
+   }
+  },
+  "PR_igual_V2_N6_v15_3_sem_lista": {
+   "classes": {
+    "igual": true
+   },
+   "colunas_classes_iguais": false,
+   "mapa_igual_V0_N6": {
+    "igual": true
+   },
+   "fix_sem_documento": {
+    "igual": true
+   },
+   "documento_pr": [
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 10.21 -> 7.59, série ELPLACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 3.76 -> 3.99, série CTNMACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (5 de 11 meses, 10.51 -> 11.56, série FESAACNOR)"
+   ],
+   "documento_n6": [
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (8 de 11 meses, 8.40 -> 7.50, série ELEKACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (1 de 11 meses, 30.00 -> 37.50, série DOHLACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (4 de 11 meses, 10.00 -> 4.01, série TXRXACNOR)"
+   ],
+   "casos": {
+    "igual": true
+   }
+  },
+  "DIAS_igual_V1_N6_v15_3_com_lista": {
+   "classes": {
+    "igual": true
+   },
+   "colunas_classes_iguais": false,
+   "mapa_igual_V0_N6": {
+    "igual": true
+   },
+   "fix_sem_documento": {
+    "igual": true
+   },
+   "documento_pr": [
+    "COTAHIST B3 | regra liquidez_classe_20261209c | PNA passa_a_preco_da_mais_liquida (2 de 11 meses, 13.10 -> 9.77, série AXIAACNPA,ELETACNPA)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 15.00 -> 19.99, série EKTRACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (3 de 11 meses, 49.50 -> 48.00, série NAFGACNOR)"
+   ],
+   "documento_n6": [
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (8 de 11 meses, 8.00 -> 4.12, série DOHLACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (5 de 11 meses, 62.50 -> 55.90, série CLSCACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (4 de 11 meses, 10.50 -> 11.30, série FESAACNOR)"
+   ],
+   "casos": {
+    "igual": true
+   }
+  },
+  "DIAS_igual_V1_N6_v15_3_sem_lista": {
+   "classes": {
+    "igual": true
+   },
+   "colunas_classes_iguais": false,
+   "mapa_igual_V0_N6": {
+    "igual": true
+   },
+   "fix_sem_documento": {
+    "igual": true
+   },
+   "documento_pr": [
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 26.10 -> 9.29, série TEKAACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (1 de 11 meses, 48.00 -> 53.50, série GEPAACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | PNA passa_a_preco_da_mais_liquida (4 de 11 meses, 45.43 -> 35.70, série MRSAACNPA); PNB passa_a_preco_da_mais_liquida (3 de 11 meses, 35.00 -> 35.70, série MRSAACNPB)"
+   ],
+   "documento_n6": [
+    "COTAHIST B3 | regra liquidez_classe_20261209b | PNA passa_a_preco_da_mais_liquida (2 de 11 meses, 39.14 -> 43.23, série CPLEACNPA)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (6 de 11 meses, 38.00 -> 37.09, série PEABACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 6.00 -> 5.70, série CIQUACNOR)"
+   ],
+   "casos": {
+    "igual": true
+   }
+  },
+  "PR_igual_V2_N6_v2_24_bruta_com_lista": {
+   "classes": {
+    "igual": true
+   },
+   "colunas_classes_iguais": false,
+   "mapa_igual_V0_N6": {
+    "igual": true
+   },
+   "fix_sem_documento": {
+    "igual": true
+   },
+   "documento_pr": [
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 14.10 -> 6.00, série SCLOACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 18.63 -> 18.90, série CRPGACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (2 de 11 meses, 9.95 -> 3.30, série EUCAACNOR)"
+   ],
+   "documento_n6": [
+    "COTAHIST B3 | regra liquidez_classe_20261209b | PNA passa_a_preco_da_mais_liquida (2 de 11 meses, 18.22 -> 19.00, série CSRNACNPA); PNB passa_a_preco_da_mais_liquida (2 de 11 meses, 16.52 -> 19.00, série CSRNACNPB)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | PNB passa_a_preco_da_mais_liquida (6 de 11 meses, 48.00 -> 58.44, série BRKMACNPB)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | PN passa_a_preco_da_mais_liquida (4 de 11 meses, 49.00 -> 42.00, série CEEDACNPR)"
+   ],
+   "casos": {
+    "igual": true
+   }
+  },
+  "PR_igual_V2_N6_v2_24_bruta_sem_lista": {
+   "classes": {
+    "igual": true
+   },
+   "colunas_classes_iguais": false,
+   "mapa_igual_V0_N6": {
+    "igual": true
+   },
+   "fix_sem_documento": {
+    "igual": true
+   },
+   "documento_pr": [
+    "COTAHIST B3 | regra liquidez_classe_20261209c | PNA passa_a_preco_da_mais_liquida (1 de 11 meses, 5.01 -> 4.64, série CASNACNPR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (8 de 11 meses, 17.00 -> 5.38, série SNSYACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | PNA passa_a_preco_da_mais_liquida (8 de 11 meses, 6.25 -> 5.58, série CELPACNPA,EQPAACNPA); PNC passa_a_preco_da_mais_liquida (5 de 11 meses, 6.85 -> 5.58, série CELPACNPC,EQPAACNPC)"
+   ],
+   "documento_n6": [
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (1 de 11 meses, 6.08 -> 6.90, série EUCAACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (1 de 11 meses, 40.00 -> 71.00, série ESTRACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (5 de 11 meses, 7.00 -> 4.55, série CNFBACNOR)"
+   ],
+   "casos": {
+    "igual": true
+   }
+  },
+  "DIAS_igual_V1_N6_v2_24_bruta_com_lista": {
+   "classes": {
+    "igual": true
+   },
+   "colunas_classes_iguais": false,
+   "mapa_igual_V0_N6": {
+    "igual": true
+   },
+   "fix_sem_documento": {
+    "igual": true
+   },
+   "documento_pr": [
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (4 de 11 meses, 17.21 -> 13.50, série MTSAACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (2 de 11 meses, 40.00 -> 48.30, série SONDACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (4 de 11 meses, 32.50 -> 31.51, série PEABACNOR)"
+   ],
+   "documento_n6": [
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (0 de 11 meses, 15.20 -> 14.20, série NAFGACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (6 de 11 meses, 3.50 -> 2.45, série HAGAACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (6 de 11 meses, 42.50 -> 34.00, série TEKAACNOR)"
+   ],
+   "casos": {
+    "igual": true
+   }
+  },
+  "DIAS_igual_V1_N6_v2_24_bruta_sem_lista": {
+   "classes": {
+    "igual": true
+   },
+   "colunas_classes_iguais": false,
+   "mapa_igual_V0_N6": {
+    "igual": true
+   },
+   "fix_sem_documento": {
+    "igual": true
+   },
+   "documento_pr": [
+    "COTAHIST B3 | regra liquidez_classe_20261209c | PNA passa_a_preco_da_mais_liquida (8 de 11 meses, 23.00 -> 24.69, série CSRNACNPA)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 11.50 -> 10.85, série ELPLACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209c | PNA passa_a_preco_da_mais_liquida (7 de 11 meses, 5.09 -> 7.50, série IGUAACNPA); PNB passa_a_preco_da_mais_liquida (6 de 11 meses, 6.17 -> 7.50, série IGUAACNPB)"
+   ],
+   "documento_n6": [
+    "COTAHIST B3 | regra liquidez_classe_20261209b | PNB passa_a_preco_da_mais_liquida (8 de 11 meses, 8.20 -> 8.94, série USIMACNPB)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (3 de 11 meses, 5.50 -> 5.88, série DOHLACNOR)",
+    "COTAHIST B3 | regra liquidez_classe_20261209b | ON passa_a_preco_da_mais_liquida (7 de 11 meses, 12.68 -> 6.93, série ELPLACNOR)"
+   ],
+   "casos": {
+    "igual": true
+   }
+  }
+ },
+ "pico_memoria_mb": 1348.8
+}

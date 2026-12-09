@@ -1,0 +1,71 @@
+"""Parte N7, passo 1: o código do PR 27 (1ec41ac, regra liquidez_classe_20261209c, MAIS_LIQUIDA_POR) sem remendo, nas duas tabelas (v15.3 e
+FF3 2.24 bruta), com a COTAHIST com especi da N3, com e sem a lista das 81. Rodadas:
+  PR     a regra como está no arquivo (volume_sem_o_maior_pregao). Controle: igual à V2 da N6.
+  DIAS   a mesma regra com MAIS_LIQUIDA_POR = dias_com_negocio, trocada só em memória. Controle: igual à V1 da N6.
+  SERIE  contrafactual da pergunta 3 (só em memória): o maior pregão é o da maior série no dia, não a soma das séries da classe.
+Só leitura: saídas em C:/motor_execucoes/conferencia_20261209_k3n4/saida/parte_n7."""
+import importlib.util, json, sys, time, types
+from pathlib import Path
+import polars as pl, psutil
+
+B = Path('C:/motor_execucoes/conferencia_20261209_k3n4')
+OUT = B / 'saida' / 'parte_n7'; OUT.mkdir(parents=True, exist_ok=True)
+S6 = B / 'saida' / 'parte_n6'
+COT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+ARQ = B / 'n4/marketdata/live/liquidez_classe.py'
+FONTE = ARQ.read_text(encoding='utf8')
+assert 'MAIS_LIQUIDA = {"volume_sem_o_maior_pregao"' in FONTE, 'o worktree n4 não está em 1ec41ac'
+
+spec = importlib.util.spec_from_file_location('lc_pr', ARQ); lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+SOMA = '.group_by("company_id", "classe", "mes", "data")\n                    .agg(v=c("voltot").sum())'
+assert FONTE.count(SOMA) == 1
+src = FONTE.replace(SOMA, '.group_by("company_id", "classe", "mes", "data", "serie")\n                    .agg(v=c("voltot").sum())')
+lc_serie = types.ModuleType('lc_serie'); lc_serie.__file__ = str(ARQ); sys.modules['lc_serie'] = lc_serie
+exec(compile(src, str(ARQ), 'exec'), lc_serie.__dict__)
+
+cot = lc.ler_cotacoes(COT)
+assert 'especi' in cot.columns
+regra = lc.ler_regra(B / 'n4/data/live/capitalizacao')
+assert regra['version'] == 'liquidez_classe_20261209c' and regra['MAIS_LIQUIDA_POR'] == 'volume_sem_o_maior_pregao'
+regra_dias = dict(regra, MAIS_LIQUIDA_POR='dias_com_negocio'); lc.validar_regra(regra_dias)
+conf = lc.ler_conferidas(B / 'n4/data/live/capitalizacao')
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+RODADAS = {'PR': (lc, regra, 'V2'), 'DIAS': (lc, regra_dias, 'V1'), 'SERIE': (lc_serie, regra, None)}
+res = {'regra': regra['version'], 'MAIS_LIQUIDA_POR': regra['MAIS_LIQUIDA_POR'], 'conferidas': len(conf), 'cotacoes': cot.height, 'tabelas': {}, 'controles': {}}
+
+
+def dif(a, b, chave):
+    """Igualdade de duas tabelas (colunas de a); se diferem, quantas linhas de cada lado não têm par."""
+    a = a.select([x for x in a.columns if x in b.columns]); b = b.select(a.columns)
+    if a.height == b.height and a.sort(a.columns).equals(b.sort(b.columns)):
+        return {'igual': True}
+    return {'igual': False, 'so_no_pr': a.join(b, on=a.columns, how='anti', nulls_equal=True).height,
+            'so_na_n6': b.join(a, on=a.columns, how='anti', nulls_equal=True).height, 'colunas_so_na_n6': []}
+
+
+for nome, p in TAB.items():
+    tab = pl.read_parquet(p)
+    res['tabelas'][nome] = {'linhas': tab.height}
+    for rd, (mod, rg, n6) in RODADAS.items():
+        t0 = time.perf_counter()
+        classes, mapa = mod.medir(tab, cot, rg)
+        classes.write_parquet(OUT / f'classes_{rd}_{nome}.parquet'); mapa.write_parquet(OUT / f'mapa_{rd}_{nome}.parquet')
+        for lista, cf in (('com_lista', conf), ('sem_lista', None)):
+            fix, casos = mod.decisoes(classes, rg, conferidas=cf)
+            fix.write_parquet(OUT / f'fix_{rd}_{lista}_{nome}.parquet'); casos.write_parquet(OUT / f'casos_{rd}_{lista}_{nome}.parquet')
+            res['tabelas'][nome][f'{rd}_{lista}'] = mod.contagens(classes, fix, casos, mapa)
+            if n6:
+                f6 = pl.read_parquet(S6 / f'fix_{n6}_{lista}_{nome}.parquet')
+                res['controles'][f'{rd}_igual_{n6}_N6_{nome}_{lista}'] = {
+                    'classes': dif(classes, pl.read_parquet(S6 / f'classes_{n6}_{nome}.parquet'), None),
+                    'colunas_classes_iguais': classes.columns == pl.read_parquet_schema(S6 / f'classes_{n6}_{nome}.parquet').names(),
+                    'mapa_igual_V0_N6': dif(mapa, pl.read_parquet(S6 / f'mapa_V0_{nome}.parquet'), None),
+                    'fix_sem_documento': dif(fix.drop('@documento'), f6.drop('@documento'), None),
+                    'documento_pr': fix['@documento'].unique().to_list()[:3], 'documento_n6': f6['@documento'].unique().to_list()[:3],
+                    'casos': dif(casos, pl.read_parquet(S6 / f'casos_{n6}_{lista}_{nome}.parquet'), None)}
+        print(nome, rd, round(psutil.Process().memory_info().rss / 2**20), 'MB', round(time.perf_counter() - t0, 1), 's', flush=True)
+        del classes, mapa
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(OUT / 'resumo_n7_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res['controles'], ensure_ascii=False, indent=1, default=str), res['pico_memoria_mb'])

@@ -12,7 +12,8 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
   de mês anterior;
 - a classe mais líquida da linha é medida pela chave MAIS_LIQUIDA_POR da regra: "volume_sem_o_maior_pregao" (o volume em reais dos doze
   meses até o mês, sem o maior pregão da classe na janela; o pregão é a soma das séries da classe no dia) ou "dias_com_negocio" (os dias com
-  negócio na janela); nas duas o desempate é o volume inteiro. Vale a primeira (decisão do pesquisador, 09/12/2026, cartão "Trocar: volume
+  negócio na janela); nas duas o desempate é o volume inteiro, e no empate exato vale a
+  ordem das classes da linha. Vale a primeira (decisão do pesquisador, 09/12/2026, cartão "Trocar: volume
   sem o maior pregão", depois da medição N6). Pelo volume inteiro, um único pregão grande dava o título a uma classe que
   quase não negocia (002909 em 2013-12: a ON, por um pregão de R$ 13,4 milhões em maio; conferências N5 e N6). Ela fica com o próprio preço. O preço dela é o que a regra mede na
   B3: o do mês, quando é igual ao centavo ao da linha, ou, sem negócio no mês, o último da janela (sem mudança de quantidade desde então). Não é a coluna preco_mais_liquida da
@@ -259,9 +260,11 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
     meses = {}
     for serie, mes, dias, volume, preco, data in por_mes.iter_rows():
         meses.setdefault(serie, {})[mes] = (dias, volume, preco, data)
-    # o maior pregão de cada classe em cada mês: a soma das séries da classe no dia
-    maior_pregao = {(cid, k, mes): v for cid, k, mes, v in s.join(aceitas.unique(), on="serie").group_by("company_id", "classe", "mes", "data")
-                    .agg(v=c("voltot").sum()).group_by("company_id", "classe", "mes").agg(v=c("v").max()).iter_rows()}
+    # o maior pregão e os dias com negócio de cada classe em cada mês: o pregão é a soma das séries da classe no dia, e o dia conta uma vez
+    maior_pregao, dias_classe = {}, {}
+    for cid, k, mes, v, n in (s.join(aceitas.unique(), on="serie").group_by("company_id", "classe", "mes", "data").agg(v=c("voltot").sum())
+                              .group_by("company_id", "classe", "mes").agg(c("v").max(), n=pl.len()).iter_rows()):
+        maior_pregao[cid, k, mes], dias_classe[cid, k, mes] = v, n
     chave = MAIS_LIQUIDA[regra["MAIS_LIQUIDA_POR"]]
     units = _units(cot)
     eventos = _eventos(cot)
@@ -303,7 +306,7 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
                             "p_hoje": p_atual if p_atual is not None else (r["me_" + k] / q if r.get("me_" + k) is not None else None),
                             "medida": bool(series), "series": ",".join(sorted(series)),
                             "meses_anteriores_com_negocio": sum(1 for mes in por if mes < am), "volume_janela": sum(v[1] for v in por.values()),
-                            "dias_janela": sum(v[0] for v in por.values()),
+                            "dias_janela": sum(dias_classe.get((r["company_id"], k, mes), 0) for mes in janela),
                             "maior_pregao_janela": max((maior_pregao.get((r["company_id"], k, mes), 0.0) for mes in janela), default=0.0),
                             "dias_no_mes": por[am][0] if am in por else 0,
                             "ultimo_preco": ultimo[1][2] if ultimo else None, "ultima_data": ultimo[1][3] if ultimo else None,

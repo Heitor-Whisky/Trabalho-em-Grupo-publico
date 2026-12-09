@@ -1,0 +1,15 @@
+company_id,ano_mes,finalidade,classe,mais_liquida,volume_janela,maior_pregao_janela,dias_janela,meses_anteriores_com_negocio,origem,p_hoje,preco_novo
+BR_CVM_012262,2015-10,mensal,ON,false,1000.0,1000.0,1,1,igual,0.66,0.66
+BR_CVM_012262,2015-10,mensal,PN,true,1320.0,1320.0,1,1,mais_liquida,0.66,0.66
+BR_CVM_016861,2012-03,mensal,ON,false,400.0,400.0,1,1,igual,4.51,4.51
+BR_CVM_016861,2012-03,mensal,PN,true,451.0,451.0,1,1,mais_liquida,4.51,4.51
+BR_CVM_016861,2012-04,mensal,ON,false,400.0,400.0,1,1,igual,4.51,4.51
+BR_CVM_016861,2012-04,mensal,PN,true,451.0,451.0,1,1,mais_liquida,4.51,4.51
+BR_CVM_016861,2017-08,mensal,ON,false,801.0,801.0,1,0,abaixo_do_limite_sem_preco_de_referencia,8.01,8.01
+BR_CVM_016861,2017-08,mensal,PN,true,1380.0,1380.0,1,1,mais_liquida,8.01,8.01
+BR_CVM_017949,2015-07,mensal,ON,true,11010.0,11010.0,1,1,mais_liquida,11.01,11.01
+BR_CVM_017949,2015-07,mensal,PNB,false,11010.0,11010.0,1,1,igual,11.01,11.01
+BR_CVM_017949,2015-08,mensal,ON,true,11010.0,11010.0,1,1,mais_liquida,11.01,11.01
+BR_CVM_017949,2015-08,mensal,PNB,false,11010.0,11010.0,1,1,igual,11.01,11.01
+BR_CVM_017949,2015-09,mensal,ON,true,11010.0,11010.0,1,1,mais_liquida,11.01,11.01
+BR_CVM_017949,2015-09,mensal,PNB,false,11010.0,11010.0,1,1,igual,11.01,11.01
