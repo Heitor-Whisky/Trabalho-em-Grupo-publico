@@ -1,0 +1,418 @@
+"""Parte E: trimestre da versão vigente no corte, na mesma base, para os 1.169 trimestres substituídos das 731 células barradas. Só leitura.
+
+Para cada (célula, trimestre substituído):
+  0. reprodução: refaz o componente aceito (value_decimal) a partir das próprias linhas canonical_components,
+     por conta (statement_type, account_code, consolidated): isolado, ou longo − curto de mesmo início
+     (anual DFP − 9M ITR, acumulado − acumulado). Os sinais por conta (+1/−1, depois 0) saem da reprodução exata;
+     sem reprodução exata, ou com soluções que dão valores E diferentes, o trimestre fica sem fonte. Desempates:
+     conta de valor original zero recebe o sinal aprendido nos componentes de solução única da mesma variável e conta;
+     com pesos zero, fica o menor número de contas e, nos dda_*, uma só demonstração (a da rota quando ela a nomeia).
+  E1. 4º trimestre (existe DFP para a data): anual da DFP vigente no corte − 9M do ITR do 3º trimestre do mesmo exercício
+     (ÚLTIMO, versão vigente no corte), mesma conta e mesmo início de exercício.
+  E2. 1º a 3º: isolado do ITR vigente quando a conta traz o isolado (três meses terminando no trimestre); senão
+     acumulado da versão vigente − acumulado do ITR anterior vigente (1º trimestre: o próprio acumulado).
+  Versão vigente: última versão (documents_v16) com filing_date ≤ corte da célula, como na parte D.
+  As linhas da versão vigente vêm da mesma tabela de contas em que estava a origem do componente.
+Entradas: saida/parte_d/*, saida/parte_a/celulas_selected_barradas.csv, insumos da vivo_rodada4. Saída: saida/parte_e.
+"""
+import calendar, itertools, json
+from collections import Counter
+from datetime import date, timedelta
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+TABS = ['current_candidate_accounts_v17', 'basic_candidate_accounts_v17', 'legacy_candidate_accounts_v17']
+OUT = Path('saida/parte_e'); OUT.mkdir(parents=True, exist_ok=True)
+COLS = ['canonical_id', 'company_id', 'document_key', 'document_type', 'reference_date', 'filing_version', 'statement_type', 'consolidated',
+        'account_code', 'account_name', 'exercise_order', 'start_date', 'end_date', 'period_days', 'analytic_value']
+
+Q = pl.read_csv('saida/parte_d/d1_trimestres_substituidos.csv', infer_schema_length=0)
+R = pl.read_csv('saida/parte_d/d1_celulas.csv', infer_schema_length=0)
+cel = pl.read_csv('saida/parte_a/celulas_selected_barradas.csv', infer_schema_length=0).filter(pl.col('barrada_so_quando_muda') == 'true')
+cel = cel.with_columns(pl.concat_str(['company_id', pl.col('reference_date').str.slice(0, 10), 'variable', pl.col('consolidated').str.to_lowercase()], separator='|').alias('k'))
+NA_BASE = dict(zip(cel['k'], cel['na_base']))
+cells = pl.read_parquet('saida/parte_d/celulas_731.parquet', columns=['k', 'calculation_json'])
+CALC = {k: json.loads(c) for k, c in cells.iter_rows()}
+assert Q.height == 1169 and R.height == 731
+
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_key', 'company_id', 'document_type', 'reference_date', 'filing_version', 'filing_date'])
+docs = docs.with_columns(pl.col('reference_date').cast(pl.String).str.slice(0, 10), pl.col('filing_date').cast(pl.String).str.slice(0, 10))
+VERS = {}
+for k, c, t, r, v, f in docs.select('document_key', 'company_id', 'document_type', 'reference_date', 'filing_version', 'filing_date').iter_rows():
+    VERS.setdefault((c, t, r), []).append((int(v), f, k))
+FILED = dict(zip(docs['document_key'], docs['filing_date']))
+
+
+def vigente(c, t, r, cutoff):
+    """(document_key vigente no corte ou None, lacuna de numeração abaixo da vigente)."""
+    ok = sorted((v, k) for v, f, k in VERS.get((c, t, r), []) if f and f <= cutoff)
+    if not ok:
+        return None, False
+    vs = [v for v, _ in ok]
+    return ok[-1][1], vs != list(range(1, vs[-1] + 1))
+
+
+def mend(d, months):
+    y, m = int(d[:4]), int(d[5:7]) - months
+    while m <= 0:
+        m += 12; y -= 1
+    return date(y, m, calendar.monthrange(y, m)[1]).isoformat()
+
+
+def nextday(d):
+    return (date.fromisoformat(d) + timedelta(days=1)).isoformat()
+
+
+# componentes dos trimestres substituídos
+COMP = {}
+for k, r in Q.select('k', 'quarter').iter_rows():
+    COMP[(k, r)] = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == r][0]
+need = {x for c in COMP.values() for x in (c.get('canonical_components') or [])}
+companies = sorted({k.split('|')[0] for k, _ in COMP})
+
+# linhas: origens (por canonical_id) e linhas ÚLTIMO das empresas envolvidas, por tabela
+ORIG, TAB_OF, LOOK = {}, {}, {}
+for t in TABS:
+    lf = pl.scan_parquet(INS / f'{t}.parquet').select(COLS)
+    o = lf.filter(pl.col('canonical_id').is_in(list(need))).collect()
+    for row in o.to_dicts():
+        if row['canonical_id'] not in ORIG:
+            ORIG[row['canonical_id']] = row; TAB_OF[row['canonical_id']] = t
+    u = lf.filter(pl.col('company_id').is_in(companies) & (pl.col('exercise_order') == 'ÚLTIMO')
+                  & pl.col('statement_type').is_in(['DRE', 'DFC_MI', 'DFC_MD', 'DVA'])).collect()
+    idx = {}
+    for row in u.select('document_key', 'statement_type', 'consolidated', 'account_code', 'start_date', 'end_date', 'analytic_value', 'account_name', 'canonical_id').iter_rows():
+        idx.setdefault((row[0], row[1], row[2], row[3], row[4][:10], row[5][:10]), []).append(row)
+    LOOK[t] = (idx, set(u['document_key']))
+    print(t, 'origens', o.height, 'linhas ultimo', u.height, flush=True)
+    del u, o
+
+
+def find(t, dk, st, cons, code, start, end):
+    idx, present = LOOK[t]
+    if dk not in present:
+        return None, 'versao_vigente_sem_linhas_na_tabela'
+    rows = idx.get((dk, st, cons, code, start, end), [])
+    vals = {r[6] for r in rows}
+    if not rows:
+        return None, 'conta_ausente_na_versao_vigente'
+    if len(vals) > 1:
+        return None, 'multiplas_linhas_com_valores_diferentes'
+    return rows[0], None
+
+
+def account_groups(rows):
+    g = {}
+    for r in rows:
+        g.setdefault((r['statement_type'], r['consolidated'], r['account_code']), []).append(r)
+    out = {}
+    for key, rs in g.items():
+        rs = sorted(rs, key=lambda r: (r['start_date'][:10], r['end_date'][:10]))
+        if len(rs) == 1 and rs[0]['period_days'] <= 100:
+            out[key] = ('isolado', Decimal(rs[0]['analytic_value']), rs)
+        elif len(rs) == 2 and rs[0]['start_date'][:10] == rs[1]['start_date'][:10] and rs[0]['end_date'] != rs[1]['end_date']:
+            L, S = (rs[0], rs[1]) if rs[0]['end_date'] > rs[1]['end_date'] else (rs[1], rs[0])
+            out[key] = ('anual_menos_9m' if L['document_type'] == 'DFP' else 'acumulado_menos_acumulado', Decimal(L['analytic_value']) - Decimal(S['analytic_value']), rs)
+        else:
+            return None
+    return out
+
+
+def e_account(t, comp_id, key, r, cutoff, orig_rows):
+    """valor E da conta no trimestre r: (valor, forma, docs, linhas, motivo)."""
+    st, cons, code = key
+    is_q4 = bool(VERS.get((comp_id, 'DFP', r)))
+    gaps = False
+    if is_q4:
+        start = min(x['start_date'][:10] for x in orig_rows)
+        dfp, g1 = vigente(comp_id, 'DFP', r, cutoff)
+        itr, g2 = vigente(comp_id, 'ITR', mend(r, 3), cutoff)
+        gaps = g1 or g2
+        if dfp is None:
+            return None, 'E1', [], [], 'dfp_vigente_ausente', gaps
+        if itr is None:
+            return None, 'E1', [dfp], [], 'itr_3t_ausente_ate_o_corte', gaps
+        a, m1 = find(t, dfp, st, cons, code, start, r)
+        n, m2 = find(t, itr, st, cons, code, start, mend(r, 3))
+        if a is None or n is None:
+            return None, 'E1', [dfp, itr], [x for x in (a, n) if x], (m1 or m2) + (':dfp' if m1 else ':itr_3t'), gaps
+        return Decimal(a[6]) - Decimal(n[6]), 'E1_anual_menos_9m', [dfp, itr], [a, n], None, gaps
+    itr, g1 = vigente(comp_id, 'ITR', r, cutoff); gaps = g1
+    if itr is None:
+        return None, 'E2', [], [], 'itr_vigente_ausente', gaps
+    qs = nextday(mend(r, 3))
+    iso, _ = find(t, itr, st, cons, code, qs, r)
+    if iso is not None:
+        return Decimal(iso[6]), 'E2_isolado', [itr], [iso], None, gaps
+    idx, present = LOOK[t]
+    if itr not in present:
+        return None, 'E2', [itr], [], 'versao_vigente_sem_linhas_na_tabela', gaps
+    cands = [v for kk, v in idx.items() if kk[0] == itr and kk[1:4] == (st, cons, code) and kk[5] == r]
+    if not cands:
+        return None, 'E2', [itr], [], 'conta_ausente_na_versao_vigente', gaps
+    start = min(v[0][4][:10] for v in cands)
+    acc, m = find(t, itr, st, cons, code, start, r)
+    if acc is None:
+        return None, 'E2', [itr], [], m, gaps
+    if start == qs:
+        return Decimal(acc[6]), 'E2_acumulado_1t', [itr], [acc], None, gaps
+    prev, g2 = vigente(comp_id, 'ITR', mend(r, 3), cutoff); gaps = gaps or g2
+    if prev is None:
+        return None, 'E2', [itr], [acc], 'itr_anterior_ausente_ate_o_corte', gaps
+    p, m = find(t, prev, st, cons, code, start, mend(r, 3))
+    if p is None:
+        return None, 'E2', [itr, prev], [acc], m + ':itr_anterior', gaps
+    return Decimal(acc[6]) - Decimal(p[6]), 'E2_acumulado_menos_anterior', [itr, prev], [acc, p], None, gaps
+
+
+def lacuna_acima(dk):
+    """há número de versão faltando entre a vigente escolhida e a próxima versão conhecida (entregue depois do corte)?"""
+    c, t, r, v = dk.split('|')[:4]
+    acima = sorted(x for x, _, _ in VERS.get((c, t, r), []) if x > int(v))
+    return bool(acima) and acima[0] > int(v) + 1
+
+
+def solve(groups, target):
+    keys = list(groups)
+    sols = []
+    for dom in ([1, -1], [1, -1, 0]):
+        for s in itertools.product(dom, repeat=len(keys)):
+            if all(x == 0 for x in s):
+                continue
+            if sum(Decimal(x) * groups[k][1] for x, k in zip(s, keys)) == target:
+                sols.append(dict(zip(keys, s)))
+        if sols:
+            return sols, dom == [1, -1, 0]
+    return sols, False
+
+
+def base_var(v):
+    return v.replace('round7__', '')
+
+
+def groups_of(c):
+    cc = c.get('canonical_components') or []
+    if not cc or any(x not in ORIG for x in cc) or len({TAB_OF[x] for x in cc}) > 1:
+        return None
+    return account_groups([ORIG[x] for x in cc])
+
+
+# sinal por (variável, demonstração, conta) aprendido nos componentes com solução única e sem peso zero
+SIGN = {}
+for (k, r), c in COMP.items():
+    g = groups_of(c)
+    if not g:
+        continue
+    s, wz = solve(g, Decimal(c['value_decimal']))
+    if len(s) == 1 and not wz:
+        for kk, w in s[0].items():
+            SIGN.setdefault((base_var(c['variable']), kk[0], kk[2]), set()).add(w)
+SIGN = {kk: next(iter(v)) for kk, v in SIGN.items() if len(v) == 1}
+ROUTE_ST = {'DVA_result': 'DVA', 'mapped:dda_dva': 'DVA', 'mapped:dda_dfc': 'DFC_MI'}
+
+
+def desempate(sols, groups, var, route, with_zero):
+    """Reduz soluções: (1) contas de valor original zero têm o sinal indeterminado: usa o sinal aprendido;
+    (2) com pesos zero: menor número de contas; dda_*: uma só demonstração, a da rota quando a rota a nomeia."""
+    regra = []
+    zero = {kk for kk, g in groups.items() if g[1] == 0}
+    if len(sols) > 1 and zero:
+        ss = [s for s in sols if all(s[kk] == 0 or SIGN.get((base_var(var), kk[0], kk[2])) in (None, s[kk]) for kk in zero)]
+        if ss and len(ss) < len(sols):
+            sols = ss; regra.append('sinal_aprendido_em_conta_de_valor_zero')
+    if with_zero and len(sols) > 1:
+        m = min(sum(1 for w in s.values() if w) for s in sols)
+        sols = [s for s in sols if sum(1 for w in s.values() if w) == m]; regra.append(f'menor_numero_de_contas={m}')
+        if var.startswith('dda_') or var.startswith('round7__dda'):
+            sols = [s for s in sols if len({kk[0] for kk, w in s.items() if w}) == 1]
+            st = next((v for p, v in ROUTE_ST.items() if (route or '').startswith(p)), None)
+            if st and any({kk[0] for kk, w in s.items() if w} == {st} for s in sols):
+                sols = [s for s in sols if {kk[0] for kk, w in s.items() if w} == {st}]; regra.append(f'demonstracao_da_rota={st}')
+    return sols, ';'.join(regra)
+
+
+out = []
+for (k, r), c in COMP.items():
+    comp_id = k.split('|')[0]
+    qrow = Q.filter((pl.col('k') == k) & (pl.col('quarter') == r)).to_dicts()[0]
+    cutoff = qrow['cutoff']
+    target = Decimal(c['value_decimal'])
+    rec = {'k': k, 'company_id': comp_id, 'cell_date': k.split('|')[1], 'variable': k.split('|')[2], 'cutoff': cutoff, 'quarter': r,
+           'quarter_variable': c['variable'], 'calculation_route': c.get('calculation_route'), 'comp_value': c['value_decimal'],
+           'comp_documents': ';'.join(c.get('component_documents') or []), 'comp_docs_na_trava': qrow['comp_docs_na_trava'],
+           'tipo': 'E1' if VERS.get((comp_id, 'DFP', r)) else 'E2'}
+    cc = c.get('canonical_components') or []
+    miss = [x for x in cc if x not in ORIG]
+    rows = [ORIG[x] for x in cc if x in ORIG]
+    tabs = {TAB_OF[x] for x in cc if x in ORIG}
+    rec.update(n_canonicos=len(cc), tabela_origem=';'.join(sorted(tabs)), statements=';'.join(sorted({x['statement_type'] for x in rows})),
+               linhas_origem=json.dumps([{'doc': x['document_key'], 'conta': f"{x['statement_type']}:{x['account_code']}", 'consolidado': x['consolidated'],
+                                          'inicio': x['start_date'][:10], 'fim': x['end_date'][:10], 'valor': str(x['analytic_value'])} for x in rows], ensure_ascii=False))
+    motivo, val, groups = None, None, None
+    if not cc:
+        motivo = 'componente_sem_canonical_components'
+    elif miss:
+        motivo = 'origem_fora_da_tabela'
+    elif len(tabs) > 1:
+        motivo = 'origens_em_tabelas_diferentes'
+    else:
+        groups = account_groups(rows)
+        if groups is None:
+            longs = {x['account_code'] for x in rows if x['document_type'] == 'DFP'}
+            shorts = {x['account_code'] for x in rows if x['document_type'] == 'ITR'}
+            motivo = ('codigo_da_conta_difere_entre_DFP_e_ITR' if longs and shorts and longs != shorts and len(longs) == len(shorts)
+                      else 'forma_da_origem_nao_reconhecida')
+    t = next(iter(tabs)) if tabs else None
+    if motivo is None:
+        rec['formas_origem'] = ';'.join(sorted({g[0] for g in groups.values()}))
+        sols, with_zero = solve(groups, target)
+        rec['pesos_com_zero'] = with_zero
+        rec['n_solucoes_reproducao'] = len(sols)
+        if sols:
+            sols, rec['desempate'] = desempate(sols, groups, c['variable'], c.get('calculation_route'), with_zero)
+        if not sols and rec['n_solucoes_reproducao']:
+            motivo = 'dda_sem_selecao_unica'
+        elif not sols:
+            motivo = 'composicao_nao_reproduzida'
+        else:
+            # valor E por conta (só contas com peso não nulo em alguma solução)
+            used = {kk for s in sols for kk, w in s.items() if w}
+            ev = {kk: e_account(t, comp_id, kk, r, cutoff, groups[kk][2]) for kk in used}
+            vals = set()
+            for s in sols:
+                if any(ev[kk][0] is None for kk, w in s.items() if w):
+                    vals.add(None)
+                else:
+                    vals.add(sum(Decimal(w) * ev[kk][0] for kk, w in s.items() if w))
+            rec['n_solucoes'] = len(sols)
+            bad = sorted({ev[kk][4] for kk in used if ev[kk][4]})
+            if motivo is None and len(vals) > 1:
+                motivo = (('dda_sem_selecao_unica' if 'dda' in c['variable'] else 'composicao_ambigua') if None not in vals
+                          else 'composicao_ambigua_e_' + ';'.join(bad))
+            elif motivo is None and None in vals:
+                motivo = ';'.join(bad)
+            elif motivo is None:
+                val = vals.pop()
+            s0 = sols[0]
+            rec.update(contas=';'.join(f"{'+' if w > 0 else '-'}{kk[0]}:{kk[2]}:{'C' if kk[1] else 'I'}" for kk, w in s0.items() if w),
+                       formas_E=';'.join(sorted({ev[kk][1] for kk, w in s0.items() if w})),
+                       docs_E=';'.join(sorted({d for kk, w in s0.items() if w for d in ev[kk][2]})),
+                       linhas_E=json.dumps([{'conta': f"{kk[0]}:{kk[2]}", 'peso': w, 'forma': ev[kk][1],
+                                             'linhas': [{'doc': x[0], 'inicio': x[4][:10], 'fim': x[5][:10], 'valor': str(x[6]), 'nome': x[7]} for x in ev[kk][3]]}
+                                            for kk, w in s0.items() if w], ensure_ascii=False),
+                       nome_mudou=any(x[7] != groups[kk][2][0]['account_name'] for kk, w in s0.items() if w for x in ev[kk][3]),
+                       lacuna_de_versao=any(ev[kk][5] for kk, w in s0.items() if w),
+                       lacuna_acima_da_vigente=any(lacuna_acima(d) for kk, w in s0.items() if w for d in ev[kk][2]),
+                       docs_E_entregues_ate_corte=all(FILED.get(d, '9999') <= cutoff for kk, w in s0.items() if w for d in ev[kk][2]))
+    rec.update(motivo_sem_fonte=motivo, valor_E=None if val is None else str(val),
+               dif_E_vs_componente=None if val is None else str(val - target))
+    # camadas da parte D no trimestre
+    rec.update(fonte_D=qrow['fonte'], valor_D=qrow['valor_recuperado'], op_documents_D=qrow['op_documents'])
+    if val is not None and qrow['fonte'] in ('1_operando_do_motor', '2_suboperandos_do_motor') and qrow['valor_recuperado']:
+        dv = Decimal(qrow['valor_recuperado'])
+        dE, dD = set((rec['docs_E'] or '').split(';')), {d for d in (qrow['op_documents'] or '').split(';') if d}
+        posterior = any(d.split('|')[2] > r for d in dD)  # D lê o trimestre num documento de data posterior (comparativo)
+        rec['E_vs_D'] = ('igual' if dv == val else 'sinal_oposto' if dv == -val
+                         else 'D_usa_comparativo_de_documento_posterior' if posterior
+                         else 'sinal_oposto_e_valor_diferente' if dv and val and (dv < 0) != (val < 0)
+                         else 'mesmos_documentos_valor_diferente' if dE == dD else 'documentos_diferentes_outros')
+        rec['dif_E_vs_D'] = str(val - dv)
+    out.append(rec)
+
+T = pl.DataFrame(out, infer_schema_length=None)
+T.write_csv(OUT / 'e_trimestres.csv')
+
+# E3: por célula
+cel_rows = []
+for k, cut, soma, cam, somaD in R.select('k', 'cutoff', 'soma_barrada', 'camada', 'soma_recuperada_camadas').iter_rows():
+    tq = T.filter(pl.col('k') == k)
+    ok = tq['valor_E'].is_not_null().all()
+    ev = dict(zip(tq['quarter'], tq['valor_E']))
+    rec = {'k': k, 'cutoff': cut, 'na_base': NA_BASE[k], 'n_substituidos': tq.height, 'n_E': int(tq['valor_E'].is_not_null().sum()),
+           'tipos': ';'.join(sorted(set(tq['tipo']))), 'soma_barrada': soma, 'camada_D': cam, 'soma_D': somaD,
+           'motivos': ';'.join(sorted({m for m in tq['motivo_sem_fonte'] if m})),
+           'E_vs_D_trimestres': ';'.join(sorted({m for m in tq['E_vs_D'] if m})),
+           'formas_E': ';'.join(sorted({m for x in tq['formas_E'] if x for m in x.split(';')}))}
+    if ok:
+        tot = sum((Decimal(ev[c['reference_date'][:10]]) if c['reference_date'][:10] in ev else Decimal(c['value_decimal']))
+                  for c in CALC[k]['accepted_quarters_candidate']['components'])
+        sb = Decimal(soma)
+        rec.update(soma_E=str(tot), dif_rel_E_vs_barrada=float(abs(tot - sb) / abs(sb)) if sb else None)
+        if somaD:
+            sd = Decimal(somaD)
+            rec.update(dif_E_vs_D=str(tot - sd), dif_rel_E_vs_D=float(abs(tot - sd) / abs(sd)) if sd else None)
+    cel_rows.append(rec)
+C = pl.DataFrame(cel_rows, infer_schema_length=None)
+C.write_csv(OUT / 'e_celulas.csv')
+
+
+def dist(s):
+    s = s.drop_nulls()
+    return {'n': s.len(), 'mediana': s.median(), 'p90': s.quantile(0.9, 'nearest'), 'max': s.max(), 'acima_5pct': int((s > 0.05).sum()), 'zero': int((s == 0).sum())} if s.len() else {}
+
+
+rec_ = C.filter(pl.col('soma_E').is_not_null())
+res = {
+    'regra': __doc__.split('\n\n')[1],
+    'trimestres': {'total': T.height, 'por_tipo': dict(T.group_by('tipo').len().iter_rows()),
+                   'com_valor_E': int(T['valor_E'].is_not_null().sum()),
+                   'com_valor_E_por_tipo': dict(T.filter(pl.col('valor_E').is_not_null()).group_by('tipo').len().iter_rows()),
+                   'formas_E': dict(T.group_by('formas_E').len().sort('len', descending=True).iter_rows()),
+                   'sem_fonte_por_motivo': dict(T.filter(pl.col('valor_E').is_null()).group_by('motivo_sem_fonte').len().sort('len', descending=True).iter_rows()),
+                   'sem_fonte_por_variavel': dict(T.filter(pl.col('valor_E').is_null()).group_by('quarter_variable').len().sort('len', descending=True).iter_rows()),
+                   'pesos_com_zero': int(T['pesos_com_zero'].fill_null(False).sum()),
+                   'desempate': dict(T.filter(pl.col('desempate').fill_null('') != '').group_by('desempate', 'motivo_sem_fonte').len().select(pl.concat_str([pl.col('desempate'), pl.col('motivo_sem_fonte').fill_null('com_valor')], separator=' -> '), 'len').iter_rows()),
+                   'docs_E_todos_entregues_ate_corte': int(T.filter(pl.col('valor_E').is_not_null())['docs_E_entregues_ate_corte'].fill_null(False).sum()),
+                   'lacuna_de_numeracao_acima_da_vigente': int(T.filter(pl.col('valor_E').is_not_null())['lacuna_acima_da_vigente'].fill_null(False).sum()),
+                   'nome_da_conta_mudou': int(T['nome_mudou'].fill_null(False).sum()),
+                   'lacuna_de_numeracao_de_versao': int(T['lacuna_de_versao'].fill_null(False).sum()),
+                   'E_igual_ao_componente_aceito': int((T['dif_E_vs_componente'] == '0E-10').sum() + (T['dif_E_vs_componente'] == '0').sum()),
+                   'E_vs_camadas_D': {f'{a}|{b}': n for a, b, n in T.group_by('fonte_D', 'E_vs_D').len().sort('len', descending=True).iter_rows()}},
+    'celulas': {'total': C.height, 'recuperaveis_E': rec_.height, 'recuperaveis_E_na_base': int((rec_['na_base'] == 'true').sum()),
+                'na_base_total': int((C['na_base'] == 'true').sum()),
+                'dif_rel_E_vs_soma_barrada': dist(rec_['dif_rel_E_vs_barrada']),
+                'vs_camada_D': {cam: {'celulas': rec_.filter(pl.col('camada_D') == cam).height, 'dif_rel': dist(rec_.filter(pl.col('camada_D') == cam)['dif_rel_E_vs_D'])}
+                                for cam in ['1_operando_do_motor', '2_suboperandos_do_motor', '3_reapresentada']},
+                'recuperaveis_E_sem_camada_D': rec_.filter(pl.col('camada_D').is_null()).height,
+                'camada_D_sem_E': dict(C.filter(pl.col('soma_E').is_null() & pl.col('camada_D').is_not_null()).group_by('camada_D').len().iter_rows()),
+                'sem_E_por_motivo': dict(C.filter(pl.col('soma_E').is_null()).group_by('motivos').len().sort('len', descending=True).iter_rows())},
+}
+res['celulas']['E_diferente_de_D_por_motivo'] = dict(
+    rec_.filter(pl.col('camada_D').is_in(['1_operando_do_motor', '2_suboperandos_do_motor']) & (pl.col('dif_E_vs_D').cast(pl.Float64) != 0))
+    .group_by('E_vs_D_trimestres').len().sort('len', descending=True).iter_rows())
+
+
+# E5: exemplos
+def exemplo(k, nota):
+    r = C.filter(pl.col('k') == k).to_dicts()[0]
+    tq = {x['quarter']: x for x in T.filter(pl.col('k') == k).to_dicts()}
+    comps = []
+    for c in CALC[k]['accepted_quarters_candidate']['components']:
+        rd = c['reference_date'][:10]; x = tq.get(rd)
+        d = {'trimestre': rd, 'componente_aceito': c['value_decimal'], 'documentos_do_componente': c.get('component_documents'), 'substituido': x is not None}
+        if x:
+            d.update(docs_na_trava=x['comp_docs_na_trava'], tipo=x['tipo'], linhas_origem=json.loads(x['linhas_origem']), contas=x['contas'],
+                     linhas_E=json.loads(x['linhas_E']) if x['linhas_E'] else None, valor_E=x['valor_E'], motivo_sem_fonte=x['motivo_sem_fonte'],
+                     fonte_D=x['fonte_D'], valor_D=x['valor_D'], documentos_D=x['op_documents_D'], E_vs_D=x['E_vs_D'])
+        comps.append(d)
+    return {'celula': k, 'nota': nota, 'corte': r['cutoff'], 'na_base': r['na_base'], 'soma_barrada': r['soma_barrada'], 'soma_E': r.get('soma_E'),
+            'camada_D': r['camada_D'], 'soma_D': r['soma_D'], 'componentes': comps}
+
+
+exs = [('BR_CVM_014346|2024-09-30|ebit_ttm|true', '4T23 por E1: DFP 2023 v2 (vigente) menos 9M do ITR 3T23; a camada 2 da parte D usou o comparativo do ITR 3T24')]
+okc = C.filter(pl.col('soma_E').is_not_null())
+cand = [
+    (okc.filter((pl.col('tipos') == 'E2') & pl.col('formas_E').str.contains('E2_isolado') & (pl.col('dif_rel_E_vs_barrada') > 0)), 'trimestre de ITR (E2, isolado da DRE)'),
+    (okc.join(T.filter(pl.col('statements') == 'DFC_MI').select('k').unique(), on='k').filter(pl.col('dif_rel_E_vs_barrada') > 0), 'DFC (acumulado menos acumulado anterior ou anual menos 9M)'),
+    (okc.filter((pl.col('camada_D') == '1_operando_do_motor') & (pl.col('dif_E_vs_D').cast(pl.Float64) != 0)), 'E difere da camada 1 da parte D'),
+    (C.filter(pl.col('soma_E').is_null() & ~pl.col('motivos').str.contains('dda')), 'sem fonte'),
+]
+for df, nota in cand:
+    df = df.filter(~pl.col('k').is_in([e[0] for e in exs])).sort('k')
+    if df.height:
+        exs.append((df['k'][0], nota))
+Path(OUT / 'exemplos_e.json').write_text(json.dumps([exemplo(k, n) for k, n in exs], ensure_ascii=False, indent=1, default=str), encoding='utf8')
+Path(OUT / 'resumo_parte_e.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

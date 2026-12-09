@@ -1,0 +1,32 @@
+"""Parte E (perfil): canonical_components dos componentes substituídos e onde estão. Só leitura."""
+import json, polars as pl
+from collections import Counter
+INS = 'C:/motor_execucoes/vivo_rodada4/insumos/'
+q = pl.read_csv('saida/parte_d/d1_trimestres_substituidos.csv', infer_schema_length=0)
+cells = pl.read_parquet('saida/parte_d/celulas_731.parquet', columns=['k', 'calculation_json'])
+CALC = {k: json.loads(c) for k, c in cells.iter_rows()}
+need = set(); comp = {}
+for k, r in q.select('k', 'quarter').iter_rows():
+    c = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == r][0]
+    comp[(k, r)] = c; need |= set(c.get('canonical_components') or [])
+print('canon necessarios', len(need))
+found = {}
+for t in ['current_candidate_accounts_v17', 'basic_candidate_accounts_v17', 'legacy_candidate_accounts_v17']:
+    s = pl.scan_parquet(INS + t + '.parquet').select('canonical_id').filter(pl.col('canonical_id').is_in(list(need))).unique().collect()
+    found[t] = set(s['canonical_id']); print(t, len(found[t]))
+cur = pl.scan_parquet(INS + 'current_candidate_accounts_v17.parquet').filter(pl.col('canonical_id').is_in(list(need))).select(
+    'canonical_id', 'document_type', 'statement_type', 'account_code', 'exercise_order', 'period_days', 'flow_basis').collect()
+CI = {r['canonical_id']: r for r in cur.to_dicts()}
+n = Counter(); st = Counter(); shape = Counter(); keys = Counter()
+for (k, r), c in comp.items():
+    cc = c.get('canonical_components') or []
+    n[len(cc)] += 1
+    rows = [CI.get(x) for x in cc]
+    keys[tuple(sorted(c.keys()))] += 1
+    if any(x is None for x in rows):
+        shape['fora_da_current'] += 1; continue
+    st[tuple(sorted({x['statement_type'] for x in rows}))] += 1
+    shape[tuple(sorted(f"{x['document_type']}:{x['exercise_order']}:{x['period_days']//30}" for x in rows))] += 1
+print('n canon', sorted(n.items())); print('statements', st.most_common()); print('formas', shape.most_common(25))
+print('chaves', keys.most_common(5))
+print(Counter((c['variable'], c.get('calculation_route')) for c in comp.values()).most_common(40))
