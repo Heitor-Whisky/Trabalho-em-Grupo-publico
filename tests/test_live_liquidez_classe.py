@@ -208,14 +208,14 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     liq = m["liquidez_classe"]
     assert liq["regra"] == REGRA["version"] and liq["cobertura"]["meses_da_tabela_com_janela_incompleta"] == [f"2010-{k:02d}" for k in range(1, 12)]
     # o extrato do repositório só traz as séries das formações: a maior parte das classes fica sem medida, e como está
-    assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 3301 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 329
+    assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 3307 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 325
     assert liq["classes_por_origem"]["janela_sem_cotacao"] == 243 and liq["classes_nao_medidas"] == 14604
     # a referência medida na B3, sem liquidez mínima (cartão "Aceitar como está"), a unit, o tipo do ISIN, a série de outra companhia e o
-    # preço carregado (09/12/2026): 56 classes ficam com a unit e 98 sem referência
-    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 56 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 98
+    # preço carregado (09/12/2026): 56 classes ficam com a unit e 83 sem referência; a mais líquida é medida sem o maior pregão
+    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 56 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 83
     assert liq["classes_com_preco_carregado_sem_marca"] == 2294
-    assert liq["linhas_mudadas"] == 2894 and liq["companhias_mudadas"] == 57
-    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 69, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 70,
+    assert liq["linhas_mudadas"] == 2909 and liq["companhias_mudadas"] == 57
+    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 60, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 70,
                             "liquidez_classe_unit_e_o_papel_liquido": 56}
     tab, ref = pl.read_parquet(tmp_path / "s" / cap.SAIDA_TABELA), pl.read_parquet(tmp_path / "s2" / cap.SAIDA_TABELA)
     chave = ["company_id", "ano_mes", "finalidade"]
@@ -223,17 +223,17 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     assert j.height == tab.height == ref.height
     difere = j.filter(pl.col("me_documental").ne_missing(pl.col("me_documental_sem")))
     # só as linhas da regra mudam, e nelas só me_documental e o registro; o erro provado, a estrutura e B dão o mesmo com e sem a regra
-    assert difere.height == 2894 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2894
+    assert difere.height == 2909 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2909
     assert difere["ano_mes"].min() >= "2010-12"
     assert {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith(lq.CORRECAO)} == sem["correcoes_por_tipo_e_mudanca"]
     assert m["causas_B"] == sem["causas_B"]
     fora = [x for x in tab.columns if x not in ("me_documental", *cap.REGISTRO_BASE_INTEIRA)]
     assert tab.select(fora).equals(ref.select(fora))
     lista = pl.read_csv(tmp_path / "s" / cap.SAIDA_LIQUIDEZ, infer_schema_length=0)
-    assert lista.height == 3630 and set(lista["origem"]) == set(lq.MUDA)
+    assert lista.height == 3632 and set(lista["origem"]) == set(lq.MUDA)
     assert (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_SERIES).is_file() and lq.REGRA in m["regras"] and "cotahist" in m["insumos"]
     casos = pl.read_csv(tmp_path / "s" / cap.SAIDA_CASOS, infer_schema_length=0)
-    assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 69
+    assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 60
     assert casos.filter(pl.col("caso") == "liquidez_classe_queda_acima_do_limite").height == 70
     assert "base_inteira:liquidez_classe" in (tmp_path / "s" / cap.SAIDA_LOG).read_text("utf8")
 
@@ -393,3 +393,23 @@ def test_a_mais_liquida_sem_negocio_no_mes_so_e_referencia_se_a_linha_a_traz_ao_
     outro = _tabela(poucos).with_columns(p_ON=pl.when(pl.col("ano_mes") == "2020-12").then(12.0).otherwise(pl.col("p_ON")))
     classes, _ = lq.medir(outro, sem_dez, REGRA)
     assert classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["abaixo_do_limite_sem_preco_de_referencia"]
+
+
+def test_um_pregao_grande_nao_faz_a_classe_mais_liquida():
+    """002909 em 2013-12: a ON só tinha o maior volume por um pregão; sem ele, ou pelos dias com negócio, a mais líquida é a PN."""
+    todos = [f"2020-{k:02d}" for k in range(1, 13)]
+    linhas = [{"data": date(2020, int(m[5:]), 20), "codneg": PN[0], "codisi": PN[1], "preult": 14.0, "totneg": 3, "voltot": 1000.0} for m in todos]
+    linhas += [{"data": date(2020, int(m[5:]), 21), "codneg": PN[0], "codisi": PN[1], "preult": 14.0, "totneg": 3, "voltot": 1000.0} for m in todos]
+    linhas += [{"data": date(2020, 5, 20), "codneg": ON[0], "codisi": ON[1], "preult": 10.0, "totneg": 1, "voltot": 1e7},
+               {"data": date(2020, 12, 20), "codneg": ON[0], "codisi": ON[1], "preult": 10.0, "totneg": 1, "voltot": 500.0}]
+    cot = pl.DataFrame(linhas, schema=lq.COTACOES)
+    tabela = _tabela({m: 14.0 for m in todos})
+    for por in lq.MAIS_LIQUIDA:
+        classes, _ = lq.medir(tabela, cot, {**REGRA, "MAIS_LIQUIDA_POR": por})
+        dez = classes.filter(pl.col("ano_mes") == "2020-12")
+        assert dez.filter(pl.col("mais_liquida"))["classe"].to_list() == ["PN"], por
+        on = dez.filter(pl.col("classe") == "ON").row(0, named=True)
+        assert on["volume_janela"] == 1e7 + 500.0 and on["maior_pregao_janela"] == 1e7 and on["dias_janela"] == 2
+        assert on["origem"] == "passa_a_preco_da_mais_liquida" and on["preco_novo"] == 14.0
+    with pytest.raises(SystemExit, match="MAIS_LIQUIDA_POR"):
+        lq.validar_regra({**REGRA, "MAIS_LIQUIDA_POR": "volume"})

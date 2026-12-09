@@ -1,0 +1,8 @@
+conjunto,variante,company_id,ano_mes,finalidade,ref,ref_v,ref_preco,ref_preco_v,st_0,st_v,me_documental,val_0,val_v,delta_pct,na_153
+formacoes,V2,BR_CVM_002437,2016-12,mensal,ON,PNB,22.81,25.89,mudada,mudada,31671745015.44,31671129420.64,31671581934.239998,0.0014287889578801227,false
+formacoes,V3,BR_CVM_021490,2017-06,mensal,ON,PN,6.5,5.5,intocada,liquidez_classe_unit_e_o_papel_liquido,5432067949.5,5432067949.5,5432067949.5,0.0,false
+liberadas_81,V1,BR_CVM_020648,2015-10,mensal,PN,ON,1.13,0.5,mudada,mudada,197748065.54,437569705.64,193614914.0,-55.75221238938053,true
+liberadas_81,V2,BR_CVM_020648,2014-03,mensal,PN,ON,1.59,1.0,mudada,mudada,391100557.22,615695426.5200001,387229828.0,-37.10691823899373,true
+liberadas_81,V2,BR_CVM_020648,2015-10,mensal,PN,ON,1.13,0.5,mudada,mudada,197748065.54,437569705.64,193614914.0,-55.75221238938053,true
+liberadas_81,V3,BR_CVM_003204,2021-06,mensal,PN,ON,699.0,560.0,mudada,mudada,5444015706.0,6766841454.0,5421217760.0,-19.885550786838337,true
+liberadas_81,V3,BR_CVM_020648,2015-10,mensal,PN,ON,1.13,0.5,mudada,mudada,197748065.54,437569705.64,193614914.0,-55.75221238938053,true

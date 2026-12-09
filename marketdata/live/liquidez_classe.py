@@ -10,7 +10,10 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
   preço próprio da janela, desde que a quantidade da classe não tenha mudado mais de 1% desde esse negócio (grupamento, desdobramento);
 - abaixo disso, vale pelo preço da classe mais líquida, mesmo que tenha tido negócio no mês ou que a linha traga um preço próprio carregado
   de mês anterior;
-- a classe mais líquida da linha (maior volume nos doze meses até o mês) fica com o próprio preço. O preço dela é o que a regra mede na
+- a classe mais líquida da linha é medida pela chave MAIS_LIQUIDA_POR da regra: "volume_sem_o_maior_pregao" (o volume em reais dos doze
+  meses até o mês, sem o maior pregão da classe na janela; o pregão é a soma das séries da classe no dia) ou "dias_com_negocio" (os dias com
+  negócio na janela); nas duas o desempate é o volume inteiro. Pelo volume inteiro, um único pregão grande dava o título a uma classe que
+  quase não negocia (002909 em 2013-12: a ON, por um pregão de R$ 13,4 milhões em maio; conferências N5 e N6). Ela fica com o próprio preço. O preço dela é o que a regra mede na
   B3: o do mês, quando é igual ao centavo ao da linha, ou, sem negócio no mês, o último da janela (sem mudança de quantidade desde então). Não é a coluna preco_mais_liquida da
   linha, que em 1.128 linhas da v15.3 (COTAHIST inteira, conferência N2) era o de outra classe (014451: a linha trazia o da PNA, 28,50, e a mais líquida era a PNB, a
   18,00); sem preço medido da mais líquida, a classe fica como está;
@@ -50,7 +53,7 @@ from pathlib import Path
 import polars as pl
 
 REGRA = "liquidez_classe.json"
-REGRA_CHAVES = {"version", "decisao", "MESES_ANTERIORES", "MESES_MINIMOS", "CASAMENTO_MESES_MIN", "CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA",
+REGRA_CHAVES = {"version", "decisao", "MAIS_LIQUIDA_POR", "MESES_ANTERIORES", "MESES_MINIMOS", "CASAMENTO_MESES_MIN", "CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA",
                 "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"}
 REGRA_OPCIONAIS = set()
 CONFERIDAS = "liquidez_conferida.json"  # as linhas da trava liberadas uma a uma, com documento
@@ -68,6 +71,8 @@ def validar_regra(regra: dict) -> dict:
         raise SystemExit(f"{REGRA}: chaves esperadas {sorted(REGRA_CHAVES)}")
     if not 0 < int(regra["MESES_MINIMOS"]) <= int(regra["MESES_ANTERIORES"]) or int(regra["CASAMENTO_MESES_MIN"]) < 1:
         raise SystemExit(f"{REGRA}: MESES_MINIMOS entre 1 e MESES_ANTERIORES, e CASAMENTO_MESES_MIN pelo menos 1")
+    if regra["MAIS_LIQUIDA_POR"] not in MAIS_LIQUIDA:
+        raise SystemExit(f"{REGRA}: MAIS_LIQUIDA_POR é um de {sorted(MAIS_LIQUIDA)}")
     for k in ("CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA", "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"):
         if not 0 < float(regra[k]) <= 1:
             raise SystemExit(f"{REGRA}: {k} entre 0 e 1")
@@ -228,6 +233,11 @@ def _mes(ano_mes: str, delta: int) -> str:
     return f"{n // 12:04d}-{n % 12 + 1:02d}"
 
 
+# como a regra mede a classe mais líquida da linha; o desempate é o volume inteiro da janela
+MAIS_LIQUIDA = {"volume_sem_o_maior_pregao": lambda m: (m["volume_janela"] - m["maior_pregao_janela"], m["volume_janela"]),
+                "dias_com_negocio": lambda m: (m["dias_janela"], m["volume_janela"])}
+
+
 def classes_da_linha(r: dict) -> list:
     """As classes com quantidade da linha; a PN genérica fica fora quando há PNA, PNB..., que a detalham."""
     dividida = any((r.get("q_" + k) or 0) > 0 for k in PN_DIVIDIDA)
@@ -248,6 +258,10 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
     meses = {}
     for serie, mes, dias, volume, preco, data in por_mes.iter_rows():
         meses.setdefault(serie, {})[mes] = (dias, volume, preco, data)
+    # o maior pregão de cada classe em cada mês: a soma das séries da classe no dia
+    maior_pregao = {(cid, k, mes): v for cid, k, mes, v in s.join(aceitas.unique(), on="serie").group_by("company_id", "classe", "mes", "data")
+                    .agg(v=c("voltot").sum()).group_by("company_id", "classe", "mes").agg(v=c("v").max()).iter_rows()}
+    chave = MAIS_LIQUIDA[regra["MAIS_LIQUIDA_POR"]]
     units = _units(cot)
     eventos = _eventos(cot)
     fim_do_mes = lambda am: date(int(am[:4]) + (am[5:7] == "12"), int(am[5:7]) % 12 + 1, 1)  # noqa: E731  (o primeiro dia do mês seguinte)
@@ -288,12 +302,14 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
                             "p_hoje": p_atual if p_atual is not None else (r["me_" + k] / q if r.get("me_" + k) is not None else None),
                             "medida": bool(series), "series": ",".join(sorted(series)),
                             "meses_anteriores_com_negocio": sum(1 for mes in por if mes < am), "volume_janela": sum(v[1] for v in por.values()),
+                            "dias_janela": sum(v[0] for v in por.values()),
+                            "maior_pregao_janela": max((maior_pregao.get((r["company_id"], k, mes), 0.0) for mes in janela), default=0.0),
                             "dias_no_mes": por[am][0] if am in por else 0,
                             "ultimo_preco": ultimo[1][2] if ultimo else None, "ultima_data": ultimo[1][3] if ultimo else None,
                             "q_mudou_desde_ultimo": (q_ultimo is not None and abs(q_ultimo / q - 1) > float(regra["TOLERANCIA_QUANTIDADE"])) or evento,
                             "marcador_de_evento_depois_do_ultimo": evento,
                             "preco_mais_liquida": r.get("preco_mais_liquida"), "me_documental": r.get("me_documental")})
-        maior = max((m for m in medidas if m["volume_janela"] > 0), key=lambda m: m["volume_janela"], default=None)
+        maior = max((m for m in medidas if m["volume_janela"] > 0), key=chave, default=None)
         # o preço de referência é o da classe que a regra mede como mais líquida: o do mês, ou, sem negócio no mês, o último da janela
         referencia = None
         if maior is not None and maior["ultimo_preco"] is not None:
@@ -329,7 +345,7 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
                            "preco_de_referencia": referencia, "volume_unit_janela": volume_unit})
     esquema = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "classe": pl.String, "q": pl.Float64, "p_atual": pl.Float64,
                "sem_negocio_no_mes": pl.Boolean, "estimada_na_linha": pl.Boolean, "preco_carregado_sem_marca": pl.Boolean, "p_hoje": pl.Float64, "medida": pl.Boolean, "series": pl.String,
-               "meses_anteriores_com_negocio": pl.Int64, "volume_janela": pl.Float64, "dias_no_mes": pl.Int64, "ultimo_preco": pl.Float64,
+               "meses_anteriores_com_negocio": pl.Int64, "volume_janela": pl.Float64, "dias_janela": pl.Int64, "maior_pregao_janela": pl.Float64, "dias_no_mes": pl.Int64, "ultimo_preco": pl.Float64,
                "ultima_data": pl.Date, "q_mudou_desde_ultimo": pl.Boolean, "marcador_de_evento_depois_do_ultimo": pl.Boolean, "preco_mais_liquida": pl.Float64, "me_documental": pl.Float64,
                "mais_liquida": pl.Boolean, "atinge_limite": pl.Boolean, "origem": pl.String, "preco_novo": pl.Float64,
                "preco_de_referencia": pl.Float64, "volume_unit_janela": pl.Float64}
