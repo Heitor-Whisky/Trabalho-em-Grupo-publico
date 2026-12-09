@@ -73,6 +73,8 @@ REASON_CAUSE = {
     "dre_follower_without_value_on_leader_route": "route_disagreement",
     # superseded version guard (09/12/2026): an accepted quarter read from a document superseded on or before the cutoff
     "accepted_quarter_document_superseded_before_final_cutoff": "basis_operand_restated",
+    # accumulated contradiction guard (09/12/2026): the year to date of the ITR contradicted by its own quarter alone
+    "accumulated_route_year_to_date_contradicted_by_own_document": "route_disagreement",
     "disclosed_EBITDA_judge_unusable": "indicator_scope_unresolved", "disclosed_EBITDA_judge_ambiguous": "indicator_scope_unresolved",
     "disclosed_EBITDA_implied_DDA_outside_source_band": "indicator_scope_unresolved",
     "external_disclosure_not_validated": "indicator_scope_unresolved", "external_disclosure_proof_not_accepted": "indicator_scope_unresolved",

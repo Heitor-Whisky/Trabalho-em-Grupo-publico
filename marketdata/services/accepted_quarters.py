@@ -25,6 +25,10 @@ _BREAKS = {}
 # a quarter read from a document that a later version superseded on or before the cell's cutoff (marketdata/live/superseded.py, 09/12/2026):
 # a hard blocker, also in the complete mode. The known number at the cutoff is the later version's, which this sum does not have.
 SUPERSEDED = 'accepted_quarter_document_superseded_before_final_cutoff'
+# settings key accumulated_contradiction_guard (marketdata/live/accumulated.py, decision of 09/12/2026): the year to date of an ITR with the
+# opposite sign, or about a thousand times apart, of the prior ITR's year to date plus its own quarter alone is not a route; the sum stands
+CONTRADICTED = 'accumulated_route_year_to_date_contradicted_by_own_document'
+ACCUMULATED_NAME = 'prior_annual_plus_current_ytd_minus_prior_ytd'
 
 
 def quarter_ends(end, fiscal_calendar=None):
@@ -138,6 +142,39 @@ def _accumulated_route(calculation, end):
     return route, None
 
 
+def _contradicted_accumulated(target, end, guard):
+    """Settings key accumulated_contradiction_guard: marks the engine's accumulated route of one TTM cell when it reads a year to date that its
+    own document contradicts, so that no later rule takes it (presentation break, route conflict, one route for the income statement), and
+    withdraws the value that came from it. Returns (whether the route was marked, the value withdrawn or None).
+
+    The cell then follows the usual order: the sum of the accepted quarters when nothing blocks it, else empty with this cause. The engine's own
+    sum of the four quarters at the cutoff is still a candidate of the income statement route, which carries the documents of a row on it."""
+    calculation = json.loads(target.get('calculation_json') or '{}')
+    selection = _ttm_selection(calculation, end)
+    route = selection.get('accumulated_route') if selection else None
+    if not isinstance(route, dict):
+        return False, None
+    hits = sorted(set(route.get('origins') or []) & set(guard['contradicted']))
+    if not hits:
+        return False, None
+    withdrawn = None
+    if CONTRADICTED not in (route.get('reasons') or []):
+        route['reasons'] = sorted(set(route.get('reasons') or []) | {CONTRADICTED})
+        route['contradicted_year_to_date'] = {o: guard['contradicted'][o] for o in hits}
+        route['accumulated_contradiction_guard'] = guard['version']
+    from_accumulated = target.get('formula') in (BREAK_ROUTE, CONFLICT_ROUTE) or (
+        target.get('formula') not in ('sum_four_accepted_observation_quarters', PROVEN_ROUTE) and selection.get('selected_route') == ACCUMULATED_NAME)
+    if target.get('value') is not None and from_accumulated:
+        withdrawn = target['value']
+        route['withdrawn_value'] = str(target.get('value_decimal') or target['value'])
+        target.update(value=None, value_decimal=None, status='unavailable', reasons=[CONTRADICTED])
+    elif target.get('value') is None and route.get('value') is not None:
+        target['reasons'] = sorted(set(target.get('reasons') or []) | {CONTRADICTED})
+    target['calculation_warnings'] = sorted(set(target.get('calculation_warnings') or []) | {CONTRADICTED})
+    target['calculation_json'] = json.dumps(calculation, ensure_ascii=False)
+    return True, withdrawn
+
+
 def _missing_scope_validator(calculation, reason):
     """A missing TTM validator is redundant when all four scoped quarters passed.
 
@@ -159,13 +196,19 @@ def validate_accepted_settings(settings):
     rules = settings['flows']
     if any(r.get('kind') != 'additive_flow' or r['quarter'] == r['ttm'] for r in rules):
         raise ValueError('Accepted-quarter recipes require explicitly declared additive flows')
-    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard', 'route_conflict_accumulated', 'superseded_version_guard'):
+    for name in ('dfc_method_guard', 'basis_status_evidence', 'presentation_break_guard', 'route_conflict_accumulated', 'superseded_version_guard',
+                 'accumulated_contradiction_guard'):
         if name in settings and (not isinstance(settings[name], dict) or not settings[name].get('version')):
             raise ValueError(name + ' requires a version')
     superseded = settings.get('superseded_version_guard')
     if superseded and (not isinstance(superseded.get('superseded'), dict)
                        or any(not isinstance(k, str) or not isinstance(v, str) or len(v) != 10 for k, v in superseded['superseded'].items())):
         raise ValueError('superseded_version_guard requires superseded (document key to the filing date of the version that supersedes it)')
+    contradicted = settings.get('accumulated_contradiction_guard')
+    if contradicted and (not isinstance(contradicted.get('contradicted'), dict)
+                         or any(not isinstance(k, str) or not isinstance(v, dict) or not v.get('case') or not v.get('document_key')
+                                for k, v in contradicted['contradicted'].items())):
+        raise ValueError('accumulated_contradiction_guard requires contradicted (canonical_id of the year-to-date row to its case and document_key)')
     guard = settings.get('dfc_method_guard')
     if guard and (not isinstance(guard.get('exclude'), list) or not isinstance(guard.get('origin_methods'), dict)
                   or set(guard['origin_methods'].values()) - {'DFC_MI', 'DFC_MD'}):
@@ -220,6 +263,12 @@ def accept_key(company, end, group, part, settings):
         target = group.get(rule['ttm'])
         if target is None:
             raise ValueError('TTM output absent from schema: ' + rule['ttm'])
+        # before anything reads the engine's routes, and also where the accepted quarters are incomplete
+        contradicted, withdrawn = (_contradicted_accumulated(target, end, settings['accumulated_contradiction_guard'])
+                                   if settings.get('accumulated_contradiction_guard') else (False, None))
+        if withdrawn is not None:  # the dependents are recomputed even where the sum does not take the cell
+            changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
+                'previous_value': withdrawn, 'value': None, 'contract_version': settings['version']})
         parts = [part(d, rule['quarter']) for d in dates]
         if any(p is None or p.get('value') is None or p.get('reasons') for p in parts):
             continue
@@ -265,6 +314,9 @@ def accept_key(company, end, group, part, settings):
                 blockers.append(SUPERSEDED)
         original_calc = json.loads(target.get('calculation_json') or '{}')
         hard_reasons = set(target.get('reasons') or []) - SOFT_REASONS
+        if contradicted:
+            # the route is out, so its disagreement with the sum is not a conflict between two valid routes: the sum stands (09/12/2026)
+            hard_reasons -= {CONTRADICTED, 'valid_ttm_routes_disagree'}
         if rule['quarter'] == 'dda_income_quarter':
             for reason in ['DVA_structure_not_reconciled','DVA_other_retentions_or_scope_unknown',
                            'continuing_operations_scope_unresolved']:
@@ -373,6 +425,8 @@ def accept_key(company, end, group, part, settings):
             candidate['decision'] = 'candidate_restricted'
             if SUPERSEDED in blockers and target['value'] is None:
                 target['reasons'] = sorted(set(target.get('reasons') or []) | {SUPERSEDED})
+            if contradicted and target['value'] is None:
+                target['reasons'] = sorted(set(target.get('reasons') or []) | {CONTRADICTED})
             if PRESENTATION_BREAK in blockers and target['value'] is None:
                 target['reasons'] = sorted(set(target.get('reasons') or []) | {PRESENTATION_BREAK} | ({accumulated_cause} if accumulated_cause else set())
                                            | ({OVERRIDE_EMPTY} if OVERRIDE_EMPTY in blockers else set()) | ({OVERRIDE_LATE} if OVERRIDE_LATE in blockers else set()))

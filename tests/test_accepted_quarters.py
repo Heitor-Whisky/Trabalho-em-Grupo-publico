@@ -340,3 +340,69 @@ def test_the_superseded_guard_does_not_touch_a_line_with_a_valid_route_and_a_mal
         c['accepted_quarters']['superseded_version_guard'] = bad
         with pytest.raises(ValueError):
             apply_contract(pl.DataFrame(rows), c)
+
+
+CONTRADICTED = 'accumulated_route_year_to_date_contradicted_by_own_document'
+ACCUMULATED = 'prior_annual_plus_current_ytd_minus_prior_ytd'
+
+
+def _contradicted_fixture(mode='accepted_series_complete', value=75, origins=('a', 'ytd'), selected=ACCUMULATED, reasons=()):
+    # the engine took (or compared) its accumulated route, which reads the year-to-date row 'ytd' that its own ITR contradicts
+    rows, c = fixture(); c['accepted_quarters']['mode'] = mode
+    c['accepted_quarters']['accumulated_contradiction_guard'] = {'version': 'acumulado-teste', 'contradicted': {'ytd': {'case': 'sinal_trocado', 'document_key': 'D'}}}
+    rows[-3].update(value=value, value_decimal=str(value) if value is not None else None, reasons=list(reasons), formula=selected)
+    rows[-3]['calculation_json'] = json.dumps({'period_end': '2023-09-30', 'selected_route': selected, 'comparison': 'single_valid_route' if value is not None else 'conflict',
+        'reported_route': {'value': None, 'reasons': ['x']}, 'quarter_sum_route': {'value': '60' if value is None else None, 'reasons': [] if value is None else ['missing_or_restricted_component']},
+        'accumulated_route': {'value': '75', 'reasons': [], 'origins': list(origins), 'formula': ACCUMULATED}})
+    return rows, c
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+def test_a_contradicted_year_to_date_withdraws_the_accumulated_route_and_the_sum_stands(mode):
+    # 004448 in 2025-06 (09/12/2026): the six months of the ITR with the sign flipped; the researcher's rule: the route is out, the sum stands
+    rows, c = _contradicted_fixture(mode)
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 60 and r['formula'] == 'sum_four_accepted_observation_quarters' and CONTRADICTED in r['calculation_warnings']
+    calculation = json.loads(r['calculation_json'])
+    route = calculation['original_route']['accumulated_route']
+    assert CONTRADICTED in route['reasons'] and route['withdrawn_value'] == '75' and route['accumulated_contradiction_guard'] == 'acumulado-teste'
+    assert route['contradicted_year_to_date'] == {'ytd': {'case': 'sinal_trocado', 'document_key': 'D'}}
+    assert calculation['accepted_quarters_candidate']['decision'] == 'selected' and last(out, 'margin')['value'] == .6
+    from marketdata.services import profit_identity
+    assert 'A' not in profit_identity.candidates(r, '2023-09-30')  # no later rule takes the route back
+
+
+def test_a_contradicted_year_to_date_without_the_sum_leaves_the_cell_empty_with_its_cause():
+    rows, c = _contradicted_fixture()
+    rows[4].update(value=None, value_decimal=None, reasons=['missing_or_restricted_component'])  # a quarter of the sum is missing
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and r['reasons'] == [CONTRADICTED] and last(out, 'margin')['value'] is None
+    assert any(x['variable'] == 'flow_ttm' and x['previous_value'] == 75 and x['value'] is None for x in changes.to_dicts())
+    from marketdata.services.gap_diagnostics import REASON_CAUSE
+    assert REASON_CAUSE[CONTRADICTED] == 'route_disagreement'
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+def test_a_conflict_with_a_contradicted_year_to_date_is_not_a_conflict_and_the_conflict_rule_does_not_take_it(mode):
+    rows, c = _contradicted_fixture(mode, value=None, selected='sum_four_consecutive_quarters_at_current_cutoff', reasons=['valid_ttm_routes_disagree'])
+    c['accepted_quarters']['route_conflict_accumulated'] = {'version': 'conflito-teste'}
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 60 and r['formula'] == 'sum_four_accepted_observation_quarters' and CONTRADICTED in r['calculation_warnings']
+    # a presentation break does not take the contradicted route either
+    c['accepted_quarters']['presentation_break_guard'] = {'version': 'q', 'breaks': [{'quarter': 'flow_quarter', 'company_id': 'C', 'consolidated': True, 'reference_date': '2023-06-30'}]}
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] is None and CONTRADICTED in r['reasons'] and 'accepted_quarters_presentation_break' in r['reasons']
+
+
+def test_the_guard_touches_only_the_route_that_reads_the_contradicted_row_and_a_malformed_one_is_refused():
+    rows, c = _contradicted_fixture(origins=('a', 'b'))
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 75 and CONTRADICTED not in (r['calculation_warnings'] or [])
+    rows, c = _contradicted_fixture(selected='sum_four_consecutive_quarters_at_current_cutoff')  # the value is the engine's sum: it stays, the route is marked
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = last(out)
+    assert r['value'] == 75 and CONTRADICTED in json.loads(r['calculation_json'])['original_route']['accumulated_route']['reasons']
+    for bad in ({'contradicted': {}}, {'version': 'g'}, {'version': 'g', 'contradicted': {'x': 'sinal'}}, {'version': 'g', 'contradicted': {'x': {'case': 'c'}}}):
+        rows, c = _contradicted_fixture()
+        c['accepted_quarters']['accumulated_contradiction_guard'] = bad
+        with pytest.raises(ValueError):
+            apply_contract(pl.DataFrame(rows), c)
