@@ -1,0 +1,730 @@
+{
+ "a_serie_em_mais_de_uma_companhia_antigo": [
+  {
+   "serie": "AMBPACNOR",
+   "company_id": "BR_CVM_027219",
+   "classe": "ON",
+   "meses_casados": 2,
+   "de": "2026-05",
+   "ate": "2026-06"
+  },
+  {
+   "serie": "AMBPACNOR",
+   "company_id": "BR_CVM_024961",
+   "classe": "ON",
+   "meses_casados": 75,
+   "de": "2020-07",
+   "ate": "2026-09"
+  },
+  {
+   "serie": "LUXMACNOR",
+   "company_id": "BR_CVM_010880",
+   "classe": "ON",
+   "meses_casados": 2,
+   "de": "2012-01",
+   "ate": "2012-03"
+  },
+  {
+   "serie": "LUXMACNOR",
+   "company_id": "BR_CVM_008192",
+   "classe": "ON",
+   "meses_casados": 7,
+   "de": "2011-12",
+   "ate": "2015-05"
+  },
+  {
+   "serie": "MLFTACNPR",
+   "company_id": "BR_CVM_018309",
+   "classe": "PNB",
+   "meses_casados": 2,
+   "de": "2015-05",
+   "ate": "2015-06"
+  },
+  {
+   "serie": "MLFTACNPR",
+   "company_id": "BR_CVM_008672",
+   "classe": "PN",
+   "meses_casados": 69,
+   "de": "2012-05",
+   "ate": "2018-01"
+  }
+ ],
+ "a_serie_em_mais_de_uma_companhia_novo": [
+  {
+   "serie": "AMBPACNOR",
+   "company_id": "BR_CVM_027219",
+   "classe": "ON",
+   "meses_casados": 2,
+   "de": "2026-05",
+   "ate": "2026-06"
+  },
+  {
+   "serie": "AMBPACNOR",
+   "company_id": "BR_CVM_024961",
+   "classe": "ON",
+   "meses_casados": 75,
+   "de": "2020-07",
+   "ate": "2026-09"
+  },
+  {
+   "serie": "LUXMACNOR",
+   "company_id": "BR_CVM_010880",
+   "classe": "ON",
+   "meses_casados": 2,
+   "de": "2012-01",
+   "ate": "2012-03"
+  },
+  {
+   "serie": "LUXMACNOR",
+   "company_id": "BR_CVM_008192",
+   "classe": "ON",
+   "meses_casados": 7,
+   "de": "2011-12",
+   "ate": "2015-05"
+  },
+  {
+   "serie": "MLFTACNPR",
+   "company_id": "BR_CVM_018309",
+   "classe": "PNB",
+   "meses_casados": 2,
+   "de": "2015-05",
+   "ate": "2015-06"
+  },
+  {
+   "serie": "MLFTACNPR",
+   "company_id": "BR_CVM_008672",
+   "classe": "PN",
+   "meses_casados": 69,
+   "de": "2012-05",
+   "ate": "2018-01"
+  }
+ ],
+ "b_series_tiradas_pelo_tipo": [
+  {
+   "company_id": "BR_CVM_012220",
+   "classe": "PN",
+   "serie": "MERCACNOR",
+   "tipo_da_classe": false,
+   "aceita": false,
+   "meses_casados": 2
+  },
+  {
+   "company_id": "BR_CVM_014915",
+   "classe": "ON",
+   "serie": "GTDPACNPR",
+   "tipo_da_classe": false,
+   "aceita": false,
+   "meses_casados": 26
+  },
+  {
+   "company_id": "BR_CVM_014915",
+   "classe": "PNA",
+   "serie": "GTDPACNOR",
+   "tipo_da_classe": false,
+   "aceita": false,
+   "meses_casados": 12
+  },
+  {
+   "company_id": "BR_CVM_016861",
+   "classe": "PN",
+   "serie": "CASNACNOR",
+   "tipo_da_classe": false,
+   "aceita": false,
+   "meses_casados": 2
+  }
+ ],
+ "b_series_com_tipo_errado_ainda_aceitas": 0,
+ "b_efeito_nas_linhas": [
+  {
+   "company_id": "BR_CVM_012220",
+   "classe": "PN",
+   "serie": "MERCACNOR",
+   "linhas": 15,
+   "transicoes": {
+    "mais_liquida -> mais_liquida": 15
+   }
+  },
+  {
+   "company_id": "BR_CVM_014915",
+   "classe": "ON",
+   "serie": "GTDPACNPR",
+   "linhas": 51,
+   "transicoes": {
+    "mais_liquida -> igual": 25,
+    "mais_liquida -> mais_liquida": 24,
+    "mais_liquida -> passa_a_preco_proprio": 2
+   }
+  },
+  {
+   "company_id": "BR_CVM_014915",
+   "classe": "PNA",
+   "serie": "GTDPACNOR",
+   "linhas": 20,
+   "transicoes": {
+    "igual -> mais_liquida": 3,
+    "igual -> igual": 17
+   }
+  },
+  {
+   "company_id": "BR_CVM_016861",
+   "classe": "PN",
+   "serie": "CASNACNOR",
+   "linhas": 84,
+   "transicoes": {
+    "igual -> igual": 31,
+    "mais_liquida -> igual": 12,
+    "mais_liquida -> passa_a_preco_da_mais_liquida": 4,
+    "mais_liquida -> mais_liquida": 37
+   }
+  }
+ ],
+ "c_preco_anterior_com_marcador_depois_v15_3": {
+  "classes_que_mudam_com_preco_de_data_anterior": 466,
+  "linhas": 433,
+  "com_marcador_entre_o_preco_e_o_mes": 2,
+  "linhas_com_marcador": 2,
+  "companhias": 1,
+  "por_origem": {
+   "passa_a_preco_proprio": 2
+  },
+  "mudanca_da_classe_acima_de_50pct": 2
+ },
+ "c_preco_anterior_com_marcador_depois_v2_24_bruta": {
+  "classes_que_mudam_com_preco_de_data_anterior": 469,
+  "linhas": 436,
+  "com_marcador_entre_o_preco_e_o_mes": 2,
+  "linhas_com_marcador": 2,
+  "companhias": 1,
+  "por_origem": {
+   "passa_a_preco_proprio": 2
+  },
+  "mudanca_da_classe_acima_de_50pct": 2
+ },
+ "e_016861_mapa_antigo": [
+  {
+   "classe": "ON",
+   "serie": "AFLTACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CLANACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "REEMACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "AOREACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CASNACNOR",
+   "meses_casados": 19,
+   "aceita": true
+  },
+  {
+   "classe": "ON",
+   "serie": "HAGAACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "BRGEACNPD",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CTNMACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "BRKMACNPB",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CASNACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CEDOACNOR",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CEDOACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "PFRMACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CIQUACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "RPADACNOR",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CCPRACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "AMARACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CMIGACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CRDEACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CEPEACNPA",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "BRGEACNPB",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "CASNACNPR",
+   "meses_casados": 7,
+   "aceita": true
+  },
+  {
+   "classe": "PN",
+   "serie": "SULTACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "AFLUACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "BRKMACNPB",
+   "meses_casados": 3,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "CASNACNOR",
+   "meses_casados": 2,
+   "aceita": true
+  },
+  {
+   "classe": "PN",
+   "serie": "CEDOACNOR",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "CEDOACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "PFRMACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "BGIPACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "ABCBACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "ENMTACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PNA",
+   "serie": "CASNACNPR",
+   "meses_casados": 4,
+   "aceita": true
+  },
+  {
+   "classe": "PNA",
+   "serie": "GPCPACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PNA",
+   "serie": "PATIACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PNA",
+   "serie": "BALMACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PNA",
+   "serie": "TXRXACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  }
+ ],
+ "e_016861_2016_07_antigo": [
+  {
+   "classe": "ON",
+   "series": "CASNACNOR",
+   "origem": "passa_a_preco_da_mais_liquida",
+   "p_hoje": 10.2,
+   "preco_novo": 17.98,
+   "mais_liquida": false
+  },
+  {
+   "classe": "PN",
+   "series": "CASNACNOR,CASNACNPR",
+   "origem": "mais_liquida",
+   "p_hoje": 17.98,
+   "preco_novo": 17.98,
+   "mais_liquida": true
+  }
+ ],
+ "e_016861_mapa_novo": [
+  {
+   "classe": "ON",
+   "serie": "AFLTACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CLANACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "REEMACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "AOREACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CASNACNOR",
+   "meses_casados": 19,
+   "aceita": true
+  },
+  {
+   "classe": "ON",
+   "serie": "HAGAACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "BRGEACNPD",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CTNMACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "BRKMACNPB",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CASNACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CEDOACNOR",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CEDOACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "PFRMACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CIQUACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "RPADACNOR",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CCPRACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "AMARACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CMIGACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CRDEACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "CEPEACNPA",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "ON",
+   "serie": "BRGEACNPB",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "CASNACNPR",
+   "meses_casados": 7,
+   "aceita": true
+  },
+  {
+   "classe": "PN",
+   "serie": "SULTACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "AFLUACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "BRKMACNPB",
+   "meses_casados": 3,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "CASNACNOR",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "CEDOACNOR",
+   "meses_casados": 2,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "CEDOACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "PFRMACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "BGIPACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "ABCBACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PN",
+   "serie": "ENMTACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PNA",
+   "serie": "CASNACNPR",
+   "meses_casados": 4,
+   "aceita": true
+  },
+  {
+   "classe": "PNA",
+   "serie": "GPCPACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PNA",
+   "serie": "PATIACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PNA",
+   "serie": "BALMACNPR",
+   "meses_casados": 1,
+   "aceita": false
+  },
+  {
+   "classe": "PNA",
+   "serie": "TXRXACNOR",
+   "meses_casados": 1,
+   "aceita": false
+  }
+ ],
+ "e_016861_2016_07_novo": [
+  {
+   "classe": "ON",
+   "series": "CASNACNOR",
+   "origem": "passa_a_preco_da_mais_liquida",
+   "p_hoje": 10.2,
+   "preco_novo": 17.98,
+   "mais_liquida": false
+  },
+  {
+   "classe": "PN",
+   "series": "CASNACNPR",
+   "origem": "mais_liquida",
+   "p_hoje": 17.98,
+   "preco_novo": 17.98,
+   "mais_liquida": true
+  }
+ ],
+ "e_018309_na_2_24": {
+  "linhas_com_PNB_MLFT_mais_liquida": 31,
+  "trocas_com_essa_referencia": 9,
+  "mudadas": 9,
+  "meses": [
+   "2018-02",
+   "2018-03",
+   "2018-04",
+   "2018-05",
+   "2018-06",
+   "2018-07",
+   "2018-08",
+   "2018-09",
+   "2018-10"
+  ],
+  "precos": [
+   {
+    "classe": "PNC",
+    "p_hoje": 1.81,
+    "preco_novo": 22.85
+   },
+   {
+    "classe": "PNC",
+    "p_hoje": 2.5,
+    "preco_novo": 22.85
+   },
+   {
+    "classe": "PNC",
+    "p_hoje": 10.1,
+    "preco_novo": 30.0
+   },
+   {
+    "classe": "PNC",
+    "p_hoje": 2.45,
+    "preco_novo": 22.85
+   },
+   {
+    "classe": "PNC",
+    "p_hoje": 1.8,
+    "preco_novo": 22.85
+   }
+  ]
+ }
+}

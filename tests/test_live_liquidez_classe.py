@@ -173,7 +173,7 @@ def test_le_o_layout_do_cotahist(tmp_path):
     with zipfile.ZipFile(tmp_path / "COTAHIST_A2020.ZIP", "w") as z:
         z.writestr("COTAHIST_A2020.TXT", "00COTAHIST.2020\n" + "".join(linha) + "\n" + "".join(opcao) + "\n99COTAHIST.2020\n")
     lido = lq.ler_cotahist([tmp_path / "COTAHIST_A2020.ZIP"])
-    assert lido.to_dicts() == [{"data": date(2020, 11, 20), "codneg": "XPTO4", "codisi": "BRXPTOACNPR9", "preult": 9.6, "totneg": 3, "voltot": 960.0}]
+    assert lido.to_dicts() == [{"data": date(2020, 11, 20), "codneg": "XPTO4", "codisi": "BRXPTOACNPR9", "preult": 9.6, "totneg": 3, "voltot": 960.0, "especi": ""}]
 
 
 def test_base_inteira_pede_as_cotacoes_ou_a_dispensa_dita(tmp_path):
@@ -208,26 +208,188 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     liq = m["liquidez_classe"]
     assert liq["regra"] == REGRA["version"] and liq["cobertura"]["meses_da_tabela_com_janela_incompleta"] == [f"2010-{k:02d}" for k in range(1, 12)]
     # o extrato do repositório só traz as séries das formações: a maior parte das classes fica sem medida, e como está
-    assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 3506 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 7
-    assert liq["classes_por_origem"]["janela_sem_cotacao"] == 243 and liq["classes_nao_medidas"] == 14466
-    assert liq["linhas_mudadas"] == 2498 and liq["companhias_mudadas"] == 63
-    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 54, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 60}
+    assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 3301 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 329
+    assert liq["classes_por_origem"]["janela_sem_cotacao"] == 243 and liq["classes_nao_medidas"] == 14604
+    # a referência medida na B3, sem liquidez mínima (cartão "Aceitar como está"), a unit, o tipo do ISIN, a série de outra companhia e o
+    # preço carregado (09/12/2026): 56 classes ficam com a unit e 98 sem referência
+    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 56 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 98
+    assert liq["classes_com_preco_carregado_sem_marca"] == 2294
+    assert liq["linhas_mudadas"] == 2894 and liq["companhias_mudadas"] == 57
+    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 69, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 70,
+                            "liquidez_classe_unit_e_o_papel_liquido": 56}
     tab, ref = pl.read_parquet(tmp_path / "s" / cap.SAIDA_TABELA), pl.read_parquet(tmp_path / "s2" / cap.SAIDA_TABELA)
     chave = ["company_id", "ano_mes", "finalidade"]
     j = tab.join(ref, on=chave, suffix="_sem")
     assert j.height == tab.height == ref.height
     difere = j.filter(pl.col("me_documental").ne_missing(pl.col("me_documental_sem")))
     # só as linhas da regra mudam, e nelas só me_documental e o registro; o erro provado, a estrutura e B dão o mesmo com e sem a regra
-    assert difere.height == 2498 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2498
+    assert difere.height == 2894 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2894
     assert difere["ano_mes"].min() >= "2010-12"
     assert {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith(lq.CORRECAO)} == sem["correcoes_por_tipo_e_mudanca"]
     assert m["causas_B"] == sem["causas_B"]
     fora = [x for x in tab.columns if x not in ("me_documental", *cap.REGISTRO_BASE_INTEIRA)]
     assert tab.select(fora).equals(ref.select(fora))
     lista = pl.read_csv(tmp_path / "s" / cap.SAIDA_LIQUIDEZ, infer_schema_length=0)
-    assert lista.height == 3513 and set(lista["origem"]) == set(lq.MUDA)
+    assert lista.height == 3630 and set(lista["origem"]) == set(lq.MUDA)
     assert (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_SERIES).is_file() and lq.REGRA in m["regras"] and "cotahist" in m["insumos"]
     casos = pl.read_csv(tmp_path / "s" / cap.SAIDA_CASOS, infer_schema_length=0)
-    assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 54
-    assert casos.filter(pl.col("caso") == "liquidez_classe_queda_acima_do_limite").height == 60
+    assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 69
+    assert casos.filter(pl.col("caso") == "liquidez_classe_queda_acima_do_limite").height == 70
     assert "base_inteira:liquidez_classe" in (tmp_path / "s" / cap.SAIDA_LOG).read_text("utf8")
+
+
+def test_a_referencia_e_o_preco_da_classe_mais_liquida_medida_e_nao_a_coluna_da_linha():
+    """014451: a linha trazia em preco_mais_liquida o preço de outra classe (28,50) e a mais líquida medida estava a 18,00."""
+    poucos = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
+    tabela = _tabela(poucos).with_columns(preco_mais_liquida=pl.lit(28.5))
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: poucos})
+    classes, _ = lq.medir(tabela, cot, REGRA)
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == "passa_a_preco_da_mais_liquida" and dez["preco_novo"] == 10.0 == dez["preco_de_referencia"] and dez["preco_mais_liquida"] == 28.5
+    # a mais líquida sem negócio no mês: vale o último preço dela na janela; com a quantidade mudada desde então, não há referência
+    sem_dez = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES[:-1]}, PN: poucos})
+    classes, _ = lq.medir(tabela, sem_dez, REGRA)
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == "passa_a_preco_da_mais_liquida" and dez["preco_novo"] == 10.0
+    mudou = tabela.with_columns(q_ON=pl.when(pl.col("ano_mes") == "2020-12").then(50.0).otherwise(pl.col("q_ON")))
+    classes, _ = lq.medir(mudou, sem_dez, REGRA)
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == "abaixo_do_limite_sem_preco_de_referencia" and dez["preco_novo"] == 14.0
+    # a mais líquida negociou no mês e o preço da linha não é o da B3: a série não prova o preço, e não há referência
+    outro = tabela.with_columns(p_ON=pl.when(pl.col("ano_mes") == "2020-12").then(11.0).otherwise(pl.col("p_ON")))
+    classes, _ = lq.medir(outro, cot, REGRA)
+    assert classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["abaixo_do_limite_sem_preco_de_referencia"]
+
+
+def test_unit_mais_liquida_que_a_classe_segura_a_troca_e_a_linha_vai_aos_casos():
+    """006505 em 2015-10: a unit é o papel líquido e o preço de uma ação não é o de referência."""
+    poucos = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
+    tabela = _tabela(poucos)
+    unit = ("XPTO11", "BRXPTOCDAM18")
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: poucos, unit: {m: 30.0 for m in ANTES + MESES}})
+    liquida = cot.with_columns(voltot=pl.when(pl.col("codneg") == "XPTO11").then(1e9).otherwise(pl.col("voltot")))
+    classes, mapa = lq.medir(tabela, liquida, REGRA)
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == lq.UNIT and dez["preco_novo"] == 14.0 and dez["volume_unit_janela"] == 12e9
+    fix, casos = lq.decisoes(classes, REGRA)
+    assert fix.filter(pl.col("ano_mes") == "2020-12").height == 0
+    assert casos.filter(pl.col("ano_mes") == "2020-12")["caso"].to_list() == ["liquidez_classe_unit_e_o_papel_liquido"]
+    assert not mapa["serie"].str.contains("CDA").any()  # a unit não é série de classe
+    # a unit que negocia menos que a classe mais líquida não segura
+    classes, _ = lq.medir(tabela, cot, REGRA)
+    assert classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["passa_a_preco_da_mais_liquida"]
+
+
+def test_a_serie_so_e_aceita_com_o_tipo_do_isin_da_classe():
+    """016861: o preço igual por acaso pôs a série da ON dentro da PN."""
+    assert lq.tipo_da_classe("ON", "XPTOACNOR") and not lq.tipo_da_classe("ON", "XPTOACNPR")
+    assert lq.tipo_da_classe("PNA", "PETRACNPR") and lq.tipo_da_classe("PN", "XPTOACNPB") and not lq.tipo_da_classe("PN", "XPTOACNOR")
+    todos = {m: 9.0 for m in MESES}
+    outra_on = ("YYYY3", "BRYYYYACNOR5")
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, outra_on: {m: 9.0 for m in ANTES + MESES}})
+    classes, mapa = lq.medir(_tabela(todos), cot, REGRA)
+    errada = mapa.filter(pl.col("classe") == "PN", pl.col("serie") == "YYYYACNOR").row(0, named=True)
+    assert errada["meses_casados"] == 12 and not errada["tipo_da_classe"] and not errada["aceita"]
+    assert set(classes.filter(pl.col("classe") == "PN")["origem"]) == {"nao_medida"}
+
+
+def test_preco_proprio_carregado_sem_marca_e_lido_como_sem_negocio_no_mes():
+    """A linha traz preço próprio num mês sem negócio na B3 e não marca a classe como estimada: negócio no mês é o da B3."""
+    # abaixo do limite: vale pelo preço da mais líquida, como a classe com negócio no mês
+    b3 = {m: 14.0 for m in ("2020-03", "2020-06")}
+    tabela = _tabela({**b3, "2020-12": 14.0})
+    classes, _ = lq.medir(tabela, _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: b3}), REGRA)
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["preco_carregado_sem_marca"] and dez["sem_negocio_no_mes"] and not dez["estimada_na_linha"] and dez["dias_no_mes"] == 0
+    assert dez["origem"] == "passa_a_preco_da_mais_liquida" and dez["preco_novo"] == 10.0
+    # atinge o limite: vale pelo último preço próprio da janela (o carregado é esse mesmo preço, e nada muda)
+    ate_nov = {m: 9.0 for m in MESES[:-1]}
+    tabela = _tabela({**ate_nov, "2020-12": 9.0})
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: {**{m: 9.0 for m in ANTES}, **ate_nov}})
+    classes, mapa = lq.medir(tabela, cot, REGRA)
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["preco_carregado_sem_marca"] and dez["origem"] == "passa_a_preco_proprio" and dez["preco_novo"] == 9.0
+    fix, casos = lq.decisoes(classes, REGRA)
+    assert fix.filter(pl.col("ano_mes") == "2020-12").height == 0
+    assert lq.contagens(classes, fix, casos, mapa)["classes_com_preco_carregado_sem_marca"] == 1
+
+
+def test_classe_sem_preco_na_linha_e_sem_marca_de_estimada_nao_e_trocada():
+    """024112: a ON vale por uma razão do preço da PN (me_ON sem p_ON) e a linha não a marca como estimada."""
+    poucos = {m: 4.0 for m in ("2020-03", "2020-06", "2020-12")}
+    tabela = _tabela({**poucos, "2020-09": 4.0})
+    b3 = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: {**poucos, "2020-09": 4.0}})
+    set_ = pl.col("ano_mes") == "2020-09"
+    razao = tabela.with_columns(p_PN=pl.when(set_).then(None).otherwise(pl.col("p_PN")), me_PN=pl.when(set_).then(50.0).otherwise(pl.col("me_PN")),
+                                me_documental=pl.when(set_).then(1050.0).otherwise(pl.col("me_documental")))
+    classes, _ = lq.medir(razao, b3, REGRA)
+    setembro = classes.filter(set_, pl.col("classe") == "PN").row(0, named=True)
+    assert setembro["origem"] == "sem_preco_na_linha_e_sem_marca_de_estimada" and setembro["preco_novo"] == 0.5
+    assert lq.decisoes(classes, REGRA)[0].filter(set_).height == 0
+
+
+def test_as_linhas_liberadas_com_o_fre_sao_as_81_da_conferencia_de_09_12():
+    """Decisão do pesquisador de 09/12/2026 (cartão "FRE de qualquer data"): as linhas da trava com a mesma base por ação provada pelo FRE."""
+    livres = lq.ler_conferidas(ROOT / "data/live/capitalizacao")
+    assert len(livres) == 81 and len({cid for cid, _ in livres}) == 22
+    assert all("FRE" in e["documento"] and len(e["sha256"]) == 64 for e in livres.values())
+
+
+def test_a_serie_aceita_para_outra_companhia_com_mais_meses_casados_nao_vale_para_esta():
+    """018309: a série da PN da 008672 (69 meses casados lá) casou 2 meses aqui e levou a classe ao preço da outra companhia."""
+    dona = _tabela({m: 9.0 for m in MESES})
+    outra = _tabela({m: 9.0 for m in MESES[:3]}, on_preco=20.0, cid="BR_CVM_000002")
+    on2 = ("ZZZZ3", "BRZZZZACNOR1")
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: {m: 9.0 for m in ANTES + MESES}, on2: {m: 20.0 for m in ANTES + MESES}})
+    classes, mapa = lq.medir(pl.concat([dona, outra]), cot, REGRA)
+    da_outra = mapa.filter(pl.col("company_id") == "BR_CVM_000002", pl.col("serie") == "XPTOACNPR").row(0, named=True)
+    assert da_outra["meses_casados"] == 3 and not da_outra["da_companhia"] and not da_outra["aceita"]
+    assert mapa.filter(pl.col("company_id") == "BR_CVM_000001", pl.col("serie") == "XPTOACNPR")["aceita"].to_list() == [True]
+    assert set(classes.filter(pl.col("company_id") == "BR_CVM_000002", pl.col("classe") == "PN")["origem"]) == {"nao_medida"}
+
+
+def test_a_mais_liquida_serve_de_referencia_mesmo_sem_atingir_o_limite():
+    """Decisão do pesquisador (09/12/2026, cartão "Aceitar como está"): não se exige liquidez mínima da classe de referência."""
+    poucos = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
+    on_rala = {m: 10.0 for m in ("2019-01", "2020-02", "2020-05", "2020-08", "2020-12")}
+    classes, _ = lq.medir(_tabela(poucos), _cotacoes({ON: on_rala, PN: poucos}), REGRA)
+    dez = classes.filter(pl.col("ano_mes") == "2020-12")
+    assert dez.filter(pl.col("classe") == "ON")["origem"].to_list() == ["mais_liquida"]
+    assert dez.filter(pl.col("classe") == "PN").select("origem", "preco_novo").rows() == [("passa_a_preco_da_mais_liquida", 10.0)]
+
+
+def test_preco_anterior_a_marcador_de_grupamento_do_emissor_nao_e_usado():
+    """011223: a ON a 0,11 de antes do grupamento; a tabela já traz a quantidade ajustada e o teste de quantidade não vê o evento."""
+    assert lq.marcador_de_evento("ON EG NM") == "EG" and lq.marcador_de_evento("PN EDB") == "EDB" and lq.marcador_de_evento("PNA EX") == "EX" and lq.marcador_de_evento("ON EC")
+    assert not any(lq.marcador_de_evento(x) for x in ("ON ED NM", "PN EJ N1", "ON NM", "UNT N2", "", None, "ON ES", "PN EDJ"))
+    ate_nov = {m: 9.0 for m in MESES[:-1]}
+    tabela = _tabela({**ate_nov, "2020-12": None})
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: {**{m: 9.0 for m in ANTES}, **ate_nov}})
+    sem = cot.with_columns(especi=pl.lit("ON NM"))
+    classes, _ = lq.medir(tabela, sem, REGRA)
+    assert classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["passa_a_preco_proprio"]
+    # a ON negocia ex-grupamento em 20/12, depois do último negócio da PN (20/11): o preço da PN é de antes do evento
+    com = cot.with_columns(especi=pl.when((pl.col("codneg") == "XPTO3") & (pl.col("data") == date(2020, 12, 20))).then(pl.lit("ON EG NM")).otherwise(pl.lit("ON NM")))
+    classes, _ = lq.medir(tabela, com, REGRA)
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == "preco_proprio_antes_de_evento_de_quantidade" and dez["marcador_de_evento_depois_do_ultimo"] and dez["preco_novo"] == 10.0
+    # o marcador de janeiro do ano seguinte não conta em dezembro, e as cotações sem o ESPECI não são conferidas
+    depois = cot.with_columns(especi=pl.when(pl.col("data") == date(2019, 1, 20)).then(pl.lit("ON EG")).otherwise(pl.lit("ON")))
+    assert lq.medir(tabela, depois, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["passa_a_preco_proprio"]
+    assert lq.medir(tabela, cot, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["passa_a_preco_proprio"]
+    # o EX (ex-direitos) só conta com salto de preço de mais de 20% contra o pregão anterior do papel
+    ex = cot.with_columns(especi=pl.when((pl.col("codneg") == "XPTO3") & (pl.col("data") == date(2020, 12, 20))).then(pl.lit("ON EX NM")).otherwise(pl.lit("ON NM")))
+    assert lq.medir(tabela, ex, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["passa_a_preco_proprio"]
+    salto = ex.with_columns(preult=pl.when((pl.col("codneg") == "XPTO3") & (pl.col("data") == date(2020, 12, 20))).then(2.0).otherwise(pl.col("preult")))
+    tabela_salto = tabela.with_columns(p_ON=pl.when(pl.col("ano_mes") == "2020-12").then(2.0).otherwise(pl.col("p_ON")))
+    assert lq.medir(tabela_salto, salto, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == [
+        "preco_proprio_antes_de_evento_de_quantidade"]
+
+
+def test_a_mais_liquida_sem_negocio_no_mes_so_e_referencia_se_a_linha_a_traz_ao_ultimo_preco_dela():
+    """009415 em 2022-04: a linha estimava a mais líquida por outro preço e as outras classes iam ao último preço dela na B3."""
+    poucos = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
+    sem_dez = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES[:-1]}, PN: poucos})
+    outro = _tabela(poucos).with_columns(p_ON=pl.when(pl.col("ano_mes") == "2020-12").then(12.0).otherwise(pl.col("p_ON")))
+    classes, _ = lq.medir(outro, sem_dez, REGRA)
+    assert classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == ["abaixo_do_limite_sem_preco_de_referencia"]

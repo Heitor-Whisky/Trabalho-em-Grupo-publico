@@ -1,0 +1,1253 @@
+{
+ "item1_atribuicao": {
+  "v15_3": {
+   "correcao_6_serie_da_companhia": {
+    "linhas_afetadas": 40,
+    "companhias": 1,
+    "transicoes (sem a correção -> com)": {
+     "intocada -> mudada": 26,
+     "mudada -> mudada": 12,
+     "mudada -> intocada": 2
+    },
+    "por_companhia": {
+     "BR_CVM_018309": 40
+    }
+   },
+   "correcao_7_marcador": {
+    "linhas_afetadas": 3,
+    "companhias": 1,
+    "transicoes (sem a correção -> com)": {
+     "mudada -> intocada": 2,
+     "liquidez_classe_queda_acima_do_limite -> intocada": 1
+    },
+    "por_companhia": {
+     "BR_CVM_011223": 3
+    }
+   },
+   "correcao_8_liquidez_da_referencia": {
+    "linhas_afetadas": 796,
+    "companhias": 40,
+    "transicoes (sem a correção -> com)": {
+     "mudada -> intocada": 738,
+     "liquidez_classe_alta_acima_do_limite -> intocada": 49,
+     "liquidez_classe_queda_acima_do_limite -> intocada": 9
+    },
+    "por_companhia": {
+     "BR_CVM_003654": 97,
+     "BR_CVM_017949": 60,
+     "BR_CVM_020648": 59,
+     "BR_CVM_016497": 50,
+     "BR_CVM_004782": 45,
+     "BR_CVM_010880": 37,
+     "BR_CVM_014451": 35,
+     "BR_CVM_009415": 34,
+     "BR_CVM_012262": 29,
+     "BR_CVM_013285": 29,
+     "BR_CVM_009040": 27,
+     "BR_CVM_003336": 21,
+     "BR_CVM_018139": 20,
+     "BR_CVM_013854": 19,
+     "BR_CVM_016861": 18
+    }
+   }
+  },
+  "v2_24_bruta": {
+   "correcao_6_serie_da_companhia": {
+    "linhas_afetadas": 40,
+    "companhias": 1,
+    "transicoes (sem a correção -> com)": {
+     "intocada -> mudada": 26,
+     "mudada -> mudada": 12,
+     "mudada -> intocada": 2
+    },
+    "por_companhia": {
+     "BR_CVM_018309": 40
+    }
+   },
+   "correcao_7_marcador": {
+    "linhas_afetadas": 3,
+    "companhias": 1,
+    "transicoes (sem a correção -> com)": {
+     "mudada -> intocada": 2,
+     "liquidez_classe_queda_acima_do_limite -> intocada": 1
+    },
+    "por_companhia": {
+     "BR_CVM_011223": 3
+    }
+   },
+   "correcao_8_liquidez_da_referencia": {
+    "linhas_afetadas": 803,
+    "companhias": 40,
+    "transicoes (sem a correção -> com)": {
+     "mudada -> intocada": 745,
+     "liquidez_classe_alta_acima_do_limite -> intocada": 49,
+     "liquidez_classe_queda_acima_do_limite -> intocada": 9
+    },
+    "por_companhia": {
+     "BR_CVM_003654": 98,
+     "BR_CVM_017949": 60,
+     "BR_CVM_020648": 59,
+     "BR_CVM_016497": 50,
+     "BR_CVM_004782": 45,
+     "BR_CVM_010880": 37,
+     "BR_CVM_014451": 35,
+     "BR_CVM_009415": 34,
+     "BR_CVM_013285": 31,
+     "BR_CVM_012262": 29,
+     "BR_CVM_009040": 27,
+     "BR_CVM_003336": 21,
+     "BR_CVM_013854": 21,
+     "BR_CVM_016861": 20,
+     "BR_CVM_018139": 20
+    }
+   }
+  }
+ },
+ "item1": [
+  {
+   "tabela": "v15_3",
+   "variante": "antigo_sem_lista",
+   "linhas_mudadas": 3127,
+   "companhias_mudadas": 98,
+   "trava_alta": 72,
+   "trava_queda": 106,
+   "trava_companhias": 37,
+   "unit_linhas": 0,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 0,
+   "sem_preco_ref_linhas": 0,
+   "sem_preco_ref_companhias": 0
+  },
+  {
+   "tabela": "v15_3",
+   "variante": "n2_sem_lista",
+   "linhas_mudadas": 3786,
+   "companhias_mudadas": 93,
+   "trava_alta": 116,
+   "trava_queda": 128,
+   "trava_companhias": 38,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 52,
+   "sem_preco_ref_linhas": 43,
+   "sem_preco_ref_companhias": 17
+  },
+  {
+   "tabela": "v15_3",
+   "variante": "n2_com_lista",
+   "linhas_mudadas": 3867,
+   "companhias_mudadas": 95,
+   "trava_alta": 85,
+   "trava_queda": 78,
+   "trava_companhias": 31,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 52,
+   "sem_preco_ref_linhas": 43,
+   "sem_preco_ref_companhias": 17
+  },
+  {
+   "tabela": "v15_3",
+   "variante": "completa_com_lista",
+   "linhas_mudadas": 3145,
+   "companhias_mudadas": 89,
+   "trava_alta": 36,
+   "trava_queda": 68,
+   "trava_companhias": 22,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1008,
+   "sem_preco_ref_linhas": 872,
+   "sem_preco_ref_companhias": 50
+  },
+  {
+   "tabela": "v15_3",
+   "variante": "completa_sem_lista",
+   "linhas_mudadas": 3074,
+   "companhias_mudadas": 87,
+   "trava_alta": 61,
+   "trava_queda": 114,
+   "trava_companhias": 28,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1008,
+   "sem_preco_ref_linhas": 872,
+   "sem_preco_ref_companhias": 50
+  },
+  {
+   "tabela": "v15_3",
+   "variante": "sem_marcador_com_lista",
+   "linhas_mudadas": 3147,
+   "companhias_mudadas": 89,
+   "trava_alta": 36,
+   "trava_queda": 69,
+   "trava_companhias": 22,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1008,
+   "sem_preco_ref_linhas": 872,
+   "sem_preco_ref_companhias": 50
+  },
+  {
+   "tabela": "v15_3",
+   "variante": "sem_minimo_ref_com_lista",
+   "linhas_mudadas": 3883,
+   "companhias_mudadas": 95,
+   "trava_alta": 85,
+   "trava_queda": 77,
+   "trava_companhias": 31,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 23,
+   "sem_preco_ref_linhas": 23,
+   "sem_preco_ref_companhias": 17
+  },
+  {
+   "tabela": "v15_3",
+   "variante": "sem_dona_com_lista",
+   "linhas_mudadas": 3121,
+   "companhias_mudadas": 89,
+   "trava_alta": 36,
+   "trava_queda": 68,
+   "trava_companhias": 22,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1043,
+   "sem_preco_ref_linhas": 898,
+   "sem_preco_ref_companhias": 50
+  },
+  {
+   "tabela": "v15_3",
+   "variante": "rigida_com_lista",
+   "linhas_mudadas": 3137,
+   "companhias_mudadas": 89,
+   "trava_alta": 35,
+   "trava_queda": 68,
+   "trava_companhias": 21,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1017,
+   "sem_preco_ref_linhas": 881,
+   "sem_preco_ref_companhias": 50
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "antigo_sem_lista",
+   "linhas_mudadas": 3139,
+   "companhias_mudadas": 98,
+   "trava_alta": 71,
+   "trava_queda": 107,
+   "trava_companhias": 36,
+   "unit_linhas": 0,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 0,
+   "sem_preco_ref_linhas": 0,
+   "sem_preco_ref_companhias": 0
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "n2_sem_lista",
+   "linhas_mudadas": 3810,
+   "companhias_mudadas": 93,
+   "trava_alta": 116,
+   "trava_queda": 131,
+   "trava_companhias": 38,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 41,
+   "sem_preco_ref_linhas": 32,
+   "sem_preco_ref_companhias": 7
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "n2_com_lista",
+   "linhas_mudadas": 3891,
+   "companhias_mudadas": 95,
+   "trava_alta": 85,
+   "trava_queda": 81,
+   "trava_companhias": 31,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 41,
+   "sem_preco_ref_linhas": 32,
+   "sem_preco_ref_companhias": 7
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "completa_com_lista",
+   "linhas_mudadas": 3162,
+   "companhias_mudadas": 89,
+   "trava_alta": 36,
+   "trava_queda": 71,
+   "trava_companhias": 22,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1004,
+   "sem_preco_ref_linhas": 868,
+   "sem_preco_ref_companhias": 41
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "completa_sem_lista",
+   "linhas_mudadas": 3091,
+   "companhias_mudadas": 87,
+   "trava_alta": 61,
+   "trava_queda": 117,
+   "trava_companhias": 28,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1004,
+   "sem_preco_ref_linhas": 868,
+   "sem_preco_ref_companhias": 41
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "sem_marcador_com_lista",
+   "linhas_mudadas": 3164,
+   "companhias_mudadas": 89,
+   "trava_alta": 36,
+   "trava_queda": 72,
+   "trava_companhias": 22,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1004,
+   "sem_preco_ref_linhas": 868,
+   "sem_preco_ref_companhias": 41
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "sem_minimo_ref_com_lista",
+   "linhas_mudadas": 3907,
+   "companhias_mudadas": 95,
+   "trava_alta": 85,
+   "trava_queda": 80,
+   "trava_companhias": 31,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 12,
+   "sem_preco_ref_linhas": 12,
+   "sem_preco_ref_companhias": 6
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "sem_dona_com_lista",
+   "linhas_mudadas": 3138,
+   "companhias_mudadas": 89,
+   "trava_alta": 36,
+   "trava_queda": 71,
+   "trava_companhias": 22,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1039,
+   "sem_preco_ref_linhas": 894,
+   "sem_preco_ref_companhias": 42
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "variante": "rigida_com_lista",
+   "linhas_mudadas": 3154,
+   "companhias_mudadas": 89,
+   "trava_alta": 35,
+   "trava_queda": 71,
+   "trava_companhias": 21,
+   "unit_linhas": 74,
+   "soma_nao_fecha": 1,
+   "sem_preco_ref_classes": 1013,
+   "sem_preco_ref_linhas": 877,
+   "sem_preco_ref_companhias": 41
+  }
+ ],
+ "item2_series": {
+  "v15_3": {
+   "rejeitadas_so_pela_companhia_dona": 3,
+   "com_6_meses_ou_mais": 0,
+   "series_que_passam_nas_outras_regras_em_duas_companhias": [
+    {
+     "serie": "AMBPACNOR",
+     "company_id": "BR_CVM_027219",
+     "classe": "ON",
+     "meses_casados": 2,
+     "de": "2026-05",
+     "ate": "2026-06",
+     "densidade": 0.6666666666666666,
+     "tipo_da_classe": true,
+     "da_companhia": false,
+     "aceita": false
+    },
+    {
+     "serie": "AMBPACNOR",
+     "company_id": "BR_CVM_024961",
+     "classe": "ON",
+     "meses_casados": 75,
+     "de": "2020-07",
+     "ate": "2026-09",
+     "densidade": 0.9868421052631579,
+     "tipo_da_classe": true,
+     "da_companhia": true,
+     "aceita": true
+    },
+    {
+     "serie": "LUXMACNOR",
+     "company_id": "BR_CVM_010880",
+     "classe": "ON",
+     "meses_casados": 2,
+     "de": "2012-01",
+     "ate": "2012-03",
+     "densidade": 0.6666666666666666,
+     "tipo_da_classe": true,
+     "da_companhia": false,
+     "aceita": false
+    },
+    {
+     "serie": "LUXMACNOR",
+     "company_id": "BR_CVM_008192",
+     "classe": "ON",
+     "meses_casados": 7,
+     "de": "2011-12",
+     "ate": "2015-05",
+     "densidade": 1.0,
+     "tipo_da_classe": true,
+     "da_companhia": true,
+     "aceita": true
+    },
+    {
+     "serie": "MLFTACNPR",
+     "company_id": "BR_CVM_018309",
+     "classe": "PNB",
+     "meses_casados": 2,
+     "de": "2015-05",
+     "ate": "2015-06",
+     "densidade": 1.0,
+     "tipo_da_classe": true,
+     "da_companhia": false,
+     "aceita": false
+    },
+    {
+     "serie": "MLFTACNPR",
+     "company_id": "BR_CVM_008672",
+     "classe": "PN",
+     "meses_casados": 69,
+     "de": "2012-05",
+     "ate": "2018-01",
+     "densidade": 1.0,
+     "tipo_da_classe": true,
+     "da_companhia": true,
+     "aceita": true
+    }
+   ],
+   "empates_aceitos_em_duas_companhias": []
+  },
+  "v2_24_bruta": {
+   "rejeitadas_so_pela_companhia_dona": 3,
+   "com_6_meses_ou_mais": 0,
+   "series_que_passam_nas_outras_regras_em_duas_companhias": [
+    {
+     "serie": "AMBPACNOR",
+     "company_id": "BR_CVM_027219",
+     "classe": "ON",
+     "meses_casados": 2,
+     "de": "2026-05",
+     "ate": "2026-06",
+     "densidade": 0.6666666666666666,
+     "tipo_da_classe": true,
+     "da_companhia": false,
+     "aceita": false
+    },
+    {
+     "serie": "AMBPACNOR",
+     "company_id": "BR_CVM_024961",
+     "classe": "ON",
+     "meses_casados": 77,
+     "de": "2020-07",
+     "ate": "2026-11",
+     "densidade": 1.0,
+     "tipo_da_classe": true,
+     "da_companhia": true,
+     "aceita": true
+    },
+    {
+     "serie": "LUXMACNOR",
+     "company_id": "BR_CVM_010880",
+     "classe": "ON",
+     "meses_casados": 2,
+     "de": "2012-01",
+     "ate": "2012-03",
+     "densidade": 0.6666666666666666,
+     "tipo_da_classe": true,
+     "da_companhia": false,
+     "aceita": false
+    },
+    {
+     "serie": "LUXMACNOR",
+     "company_id": "BR_CVM_008192",
+     "classe": "ON",
+     "meses_casados": 7,
+     "de": "2011-12",
+     "ate": "2015-05",
+     "densidade": 1.0,
+     "tipo_da_classe": true,
+     "da_companhia": true,
+     "aceita": true
+    },
+    {
+     "serie": "MLFTACNPR",
+     "company_id": "BR_CVM_018309",
+     "classe": "PNB",
+     "meses_casados": 2,
+     "de": "2015-05",
+     "ate": "2015-06",
+     "densidade": 1.0,
+     "tipo_da_classe": true,
+     "da_companhia": false,
+     "aceita": false
+    },
+    {
+     "serie": "MLFTACNPR",
+     "company_id": "BR_CVM_008672",
+     "classe": "PN",
+     "meses_casados": 69,
+     "de": "2012-05",
+     "ate": "2018-01",
+     "densidade": 1.0,
+     "tipo_da_classe": true,
+     "da_companhia": true,
+     "aceita": true
+    }
+   ],
+   "empates_aceitos_em_duas_companhias": []
+  }
+ },
+ "item2_casos": {
+  "v15_3": {
+   "BR_CVM_018309": {
+    "intocada | intocada | intocada": 5,
+    "mudada | mudada | intocada": 2,
+    "mudada | intocada | intocada": 1,
+    "mudada | mudada | mudada": 85,
+    "mudada | intocada | mudada": 20
+   },
+   "BR_CVM_027219": {},
+   "BR_CVM_010880": {
+    "intocada | mudada | intocada": 7,
+    "liquidez_classe_alta_acima_do_limite | liquidez_classe_alta_acima_do_limite | liquidez_classe_alta_acima_do_limite": 1,
+    "mudada | mudada | intocada": 30,
+    "intocada | intocada | intocada": 17,
+    "intocada | mudada | mudada": 26,
+    "mudada | mudada | mudada": 71
+   }
+  },
+  "v2_24_bruta": {
+   "BR_CVM_018309": {
+    "mudada | intocada | mudada": 20,
+    "mudada | mudada | intocada": 2,
+    "intocada | intocada | intocada": 5,
+    "mudada | mudada | mudada": 87
+   },
+   "BR_CVM_027219": {},
+   "BR_CVM_010880": {
+    "liquidez_classe_alta_acima_do_limite | liquidez_classe_alta_acima_do_limite | liquidez_classe_alta_acima_do_limite": 1,
+    "mudada | mudada | mudada": 71,
+    "mudada | mudada | intocada": 30,
+    "intocada | intocada | intocada": 17,
+    "intocada | mudada | intocada": 7,
+    "intocada | mudada | mudada": 26
+   }
+  }
+ },
+ "item2_018309": {
+  "v15_3": {
+   "classes_com_serie_MLFT_n3": 0,
+   "classes_com_serie_MLFT_n2": 138,
+   "linhas_em_que_a_mais_liquida_tem_serie_MLFT_n3": 0,
+   "linhas_em_que_a_mais_liquida_tem_serie_MLFT_n2": 31,
+   "classes_com_preco_novo_da_MLFT4_n2": 18,
+   "classes_que_mudam_de_preco_n3": 173,
+   "mais_liquida_n3_por_classe": {
+    "ON": 138
+   }
+  },
+  "v2_24_bruta": {
+   "classes_com_serie_MLFT_n3": 0,
+   "classes_com_serie_MLFT_n2": 139,
+   "linhas_em_que_a_mais_liquida_tem_serie_MLFT_n3": 0,
+   "linhas_em_que_a_mais_liquida_tem_serie_MLFT_n2": 31,
+   "classes_com_preco_novo_da_MLFT4_n2": 18,
+   "classes_que_mudam_de_preco_n3": 177,
+   "mais_liquida_n3_por_classe": {
+    "ON": 139
+   }
+  }
+ },
+ "item3": {
+  "v15_3": {
+   "classes_com_marcador_depois_do_ultimo": 98,
+   "por_origem": {
+    "abaixo_do_limite_com_unit_mais_liquida": 3,
+    "passa_a_preco_da_mais_liquida": 22,
+    "igual": 58,
+    "preco_proprio_antes_de_evento_de_quantidade": 11,
+    "mais_liquida": 4
+   },
+   "mais_liquidas_com_marcador": 4,
+   "classes_em_que_o_marcador_muda_a_decisao": 5,
+   "linhas_com_status_ou_valor_diferente": 3,
+   "011223_2016": [
+    {
+     "company_id": "BR_CVM_011223",
+     "ano_mes": "2016-02",
+     "finalidade": "mensal",
+     "st_antigo_sem_lista": "intocada",
+     "dep_antigo_sem_lista": null,
+     "antes_antigo_sem_lista": null,
+     "st_n2_com_lista": "liquidez_classe_queda_acima_do_limite",
+     "dep_n2_com_lista": null,
+     "antes_n2_com_lista": null,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON preco_proprio_antes_de_evento_de_quantidade 11.0->11.0 ref=3.96 meses=11 dias_mes=0 series=TEKAACNOR; PNA mais_liquida 3.96->3.96 ref=3.96 meses=11 dias_mes=15 series=TEKAACNPR [mais líquida]"
+    },
+    {
+     "company_id": "BR_CVM_011223",
+     "ano_mes": "2016-03",
+     "finalidade": "mensal",
+     "st_antigo_sem_lista": "intocada",
+     "dep_antigo_sem_lista": null,
+     "antes_antigo_sem_lista": null,
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 2009798.9175,
+     "antes_n2_com_lista": 3838392.723,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON preco_proprio_antes_de_evento_de_quantidade 11.0->11.0 ref=5.94 meses=10 dias_mes=0 series=TEKAACNOR; PNA mais_liquida 5.94->5.94 ref=5.94 meses=11 dias_mes=12 series=TEKAACNPR [mais líquida]"
+    },
+    {
+     "company_id": "BR_CVM_011223",
+     "ano_mes": "2016-04",
+     "finalidade": "mensal",
+     "st_antigo_sem_lista": "mudada",
+     "dep_antigo_sem_lista": 2361801.39,
+     "antes_antigo_sem_lista": 3517056.2460000003,
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 2361801.39,
+     "antes_n2_com_lista": 3517056.2460000003,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON preco_proprio_antes_de_evento_de_quantidade 6.99->6.99 ref=6.99 meses=9 dias_mes=0 series=TEKAACNOR; PNA mais_liquida 6.99->6.99 ref=6.99 meses=11 dias_mes=12 series=TEKAACNPR [mais líquida]"
+    }
+   ]
+  },
+  "v2_24_bruta": {
+   "classes_com_marcador_depois_do_ultimo": 98,
+   "por_origem": {
+    "abaixo_do_limite_com_unit_mais_liquida": 3,
+    "preco_proprio_antes_de_evento_de_quantidade": 11,
+    "mais_liquida": 4,
+    "passa_a_preco_da_mais_liquida": 22,
+    "igual": 58
+   },
+   "mais_liquidas_com_marcador": 4,
+   "classes_em_que_o_marcador_muda_a_decisao": 5,
+   "linhas_com_status_ou_valor_diferente": 3,
+   "011223_2016": [
+    {
+     "company_id": "BR_CVM_011223",
+     "ano_mes": "2016-02",
+     "finalidade": "mensal",
+     "st_antigo_sem_lista": "intocada",
+     "dep_antigo_sem_lista": null,
+     "antes_antigo_sem_lista": null,
+     "st_n2_com_lista": "liquidez_classe_queda_acima_do_limite",
+     "dep_n2_com_lista": null,
+     "antes_n2_com_lista": null,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON preco_proprio_antes_de_evento_de_quantidade 11.0->11.0 ref=3.96 meses=11 dias_mes=0 series=TEKAACNOR; PNA mais_liquida 3.96->3.96 ref=3.96 meses=11 dias_mes=15 series=TEKAACNPR [mais líquida]"
+    },
+    {
+     "company_id": "BR_CVM_011223",
+     "ano_mes": "2016-03",
+     "finalidade": "mensal",
+     "st_antigo_sem_lista": "intocada",
+     "dep_antigo_sem_lista": null,
+     "antes_antigo_sem_lista": null,
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 2009798.9175,
+     "antes_n2_com_lista": 3838392.723,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON preco_proprio_antes_de_evento_de_quantidade 11.0->11.0 ref=5.94 meses=10 dias_mes=0 series=TEKAACNOR; PNA mais_liquida 5.94->5.94 ref=5.94 meses=11 dias_mes=12 series=TEKAACNPR [mais líquida]"
+    },
+    {
+     "company_id": "BR_CVM_011223",
+     "ano_mes": "2016-04",
+     "finalidade": "mensal",
+     "st_antigo_sem_lista": "mudada",
+     "dep_antigo_sem_lista": 2361801.39,
+     "antes_antigo_sem_lista": 3517056.2460000003,
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 2361801.39,
+     "antes_n2_com_lista": 3517056.2460000003,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON preco_proprio_antes_de_evento_de_quantidade 6.99->6.99 ref=6.99 meses=9 dias_mes=0 series=TEKAACNOR; PNA mais_liquida 6.99->6.99 ref=6.99 meses=11 dias_mes=12 series=TEKAACNPR [mais líquida]"
+    }
+   ]
+  }
+ },
+ "item3_tokens": [
+  {
+   "token": "EB",
+   "n": 331,
+   "razao_mediana": 0.816140350877193,
+   "fracao_fora_de_0_8_a_1_25": 0.4773413897280967
+  },
+  {
+   "token": "EG",
+   "n": 195,
+   "razao_mediana": 9.745222929936306,
+   "fracao_fora_de_0_8_a_1_25": 0.9641025641025641
+  },
+  {
+   "token": "EDB",
+   "n": 138,
+   "razao_mediana": 0.8850707264444977,
+   "fracao_fora_de_0_8_a_1_25": 0.32608695652173914
+  },
+  {
+   "token": "EX",
+   "n": 86,
+   "razao_mediana": 0.9764786748927039,
+   "fracao_fora_de_0_8_a_1_25": 0.05813953488372093
+  },
+  {
+   "token": "EJB",
+   "n": 49,
+   "razao_mediana": 0.9850427350427351,
+   "fracao_fora_de_0_8_a_1_25": 0.14285714285714285
+  },
+  {
+   "token": "EC",
+   "n": 35,
+   "razao_mediana": 0.8813397129186604,
+   "fracao_fora_de_0_8_a_1_25": 0.5142857142857142
+  },
+  {
+   "token": "EBG",
+   "n": 24,
+   "razao_mediana": 0.9800714811310838,
+   "fracao_fora_de_0_8_a_1_25": 0.625
+  },
+  {
+   "token": "EBS",
+   "n": 13,
+   "razao_mediana": 0.9210526315789473,
+   "fracao_fora_de_0_8_a_1_25": 0.23076923076923078
+  },
+  {
+   "token": "EDC",
+   "n": 7,
+   "razao_mediana": 0.9630606860158312,
+   "fracao_fora_de_0_8_a_1_25": 0.42857142857142855
+  },
+  {
+   "token": "EGS",
+   "n": 3,
+   "razao_mediana": 13.495098039215687,
+   "fracao_fora_de_0_8_a_1_25": 0.6666666666666666
+  },
+  {
+   "token": "EJG",
+   "n": 2,
+   "razao_mediana": 57.43176214648295,
+   "fracao_fora_de_0_8_a_1_25": 0.5
+  },
+  {
+   "token": "ERC",
+   "n": 2,
+   "razao_mediana": 0.6413734313513926,
+   "fracao_fora_de_0_8_a_1_25": 0.5
+  },
+  {
+   "token": "EDG",
+   "n": 2,
+   "razao_mediana": 2.045819875776398,
+   "fracao_fora_de_0_8_a_1_25": 1.0
+  },
+  {
+   "token": "ECS",
+   "n": 2,
+   "razao_mediana": 0.8315519834788694,
+   "fracao_fora_de_0_8_a_1_25": 0.5
+  },
+  {
+   "token": "EBJ",
+   "n": 2,
+   "razao_mediana": 1.079289131920711,
+   "fracao_fora_de_0_8_a_1_25": 0.0
+  },
+  {
+   "token": "ERG",
+   "n": 1,
+   "razao_mediana": 4.7095761381475665,
+   "fracao_fora_de_0_8_a_1_25": 1.0
+  }
+ ],
+ "item4": {
+  "v15_3": {
+   "linhas_que_deixam_de_mudar_pela_liquidez_minima_da_referencia": 738,
+   "companhias": 40,
+   "linhas_que_passam_a_mudar_pela_correcao_8": 0,
+   "deixam_de_mudar_status_na_completa": {
+    "intocada": 738
+   },
+   "das_81_liberadas_mudam_n3": 71,
+   "das_81_status_n3": {
+    "mudada": 71,
+    "intocada": 10
+   },
+   "das_81_deixam_de_mudar": [
+    {
+     "company_id": "BR_CVM_003182",
+     "ano_mes": "2014-03",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_003204",
+     "ano_mes": "2021-06",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_005150",
+     "ano_mes": "2014-07",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_005150",
+     "ano_mes": "2014-08",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_005150",
+     "ano_mes": "2014-09",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-05",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-06",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_020648",
+     "ano_mes": "2012-06",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_020648",
+     "ano_mes": "2014-03",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_020648",
+     "ano_mes": "2015-10",
+     "st_completa_com_lista": "intocada"
+    }
+   ],
+   "rigida_linhas_a_mais_que_ficam_como_estao": 8,
+   "rigida_companhias": 5,
+   "rigida_status": {
+    "intocada": 8
+   },
+   "linhas_sem_referencia_em_que_outra_classe_atinge_9_meses_e_negociou_no_mes": 11,
+   "017949": [
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2018-03",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 2040000000.0,
+     "antes_n2_com_lista": 2144182809.98,
+     "st_sem_minimo_ref_com_lista": "mudada",
+     "dep_sem_minimo_ref_com_lista": 2040000000.0,
+     "antes_sem_minimo_ref_com_lista": 2144182809.98,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 6.0->6.0 ref= meses=1 dias_mes=0 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 4.2->4.2 ref= meses=1 dias_mes=0 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 9.62->9.62 ref= meses=0 dias_mes=1 series=MRSAACNPB"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-05",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 13226000000.0,
+     "antes_n2_com_lista": 10359487784.3,
+     "st_sem_minimo_ref_com_lista": "mudada",
+     "dep_sem_minimo_ref_com_lista": 13226000000.0,
+     "antes_sem_minimo_ref_com_lista": 10359487784.3,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 38.9->38.9 ref= meses=5 dias_mes=7 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=9 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=3 series=MRSAACNPB"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-06",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 11390000000.0,
+     "antes_n2_com_lista": 9342491274.5,
+     "st_sem_minimo_ref_com_lista": "mudada",
+     "dep_sem_minimo_ref_com_lista": 11390000000.0,
+     "antes_sem_minimo_ref_com_lista": 9342491274.5,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 33.5->33.5 ref= meses=5 dias_mes=8 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=0 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=3 dias_mes=0 series=MRSAACNPB"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-08",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "liquidez_classe_alta_acima_do_limite",
+     "dep_n2_com_lista": null,
+     "antes_n2_com_lista": null,
+     "st_sem_minimo_ref_com_lista": "liquidez_classe_alta_acima_do_limite",
+     "dep_sem_minimo_ref_com_lista": null,
+     "antes_sem_minimo_ref_com_lista": null,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 32.16->32.16 ref= meses=6 dias_mes=4 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=0 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=3 dias_mes=0 series=MRSAACNPB"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-09",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "liquidez_classe_alta_acima_do_limite",
+     "dep_n2_com_lista": null,
+     "antes_n2_com_lista": null,
+     "st_sem_minimo_ref_com_lista": "liquidez_classe_alta_acima_do_limite",
+     "dep_sem_minimo_ref_com_lista": null,
+     "antes_sem_minimo_ref_com_lista": null,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 34.0->34.0 ref= meses=7 dias_mes=5 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=0 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=3 dias_mes=0 series=MRSAACNPB"
+    }
+   ]
+  },
+  "v2_24_bruta": {
+   "linhas_que_deixam_de_mudar_pela_liquidez_minima_da_referencia": 745,
+   "companhias": 40,
+   "linhas_que_passam_a_mudar_pela_correcao_8": 0,
+   "deixam_de_mudar_status_na_completa": {
+    "intocada": 745
+   },
+   "das_81_liberadas_mudam_n3": 71,
+   "das_81_status_n3": {
+    "intocada": 10,
+    "mudada": 71
+   },
+   "das_81_deixam_de_mudar": [
+    {
+     "company_id": "BR_CVM_003182",
+     "ano_mes": "2014-03",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_003204",
+     "ano_mes": "2021-06",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_005150",
+     "ano_mes": "2014-07",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_005150",
+     "ano_mes": "2014-08",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_005150",
+     "ano_mes": "2014-09",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-05",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-06",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_020648",
+     "ano_mes": "2012-06",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_020648",
+     "ano_mes": "2014-03",
+     "st_completa_com_lista": "intocada"
+    },
+    {
+     "company_id": "BR_CVM_020648",
+     "ano_mes": "2015-10",
+     "st_completa_com_lista": "intocada"
+    }
+   ],
+   "rigida_linhas_a_mais_que_ficam_como_estao": 8,
+   "rigida_companhias": 5,
+   "rigida_status": {
+    "intocada": 8
+   },
+   "linhas_sem_referencia_em_que_outra_classe_atinge_9_meses_e_negociou_no_mes": 11,
+   "017949": [
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2018-03",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 2040000000.0,
+     "antes_n2_com_lista": 2144182809.98,
+     "st_sem_minimo_ref_com_lista": "mudada",
+     "dep_sem_minimo_ref_com_lista": 2040000000.0,
+     "antes_sem_minimo_ref_com_lista": 2144182809.98,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 6.0->6.0 ref= meses=1 dias_mes=0 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 4.2->4.2 ref= meses=1 dias_mes=0 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 9.62->9.62 ref= meses=0 dias_mes=1 series=MRSAACNPB"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-05",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 13226000000.0,
+     "antes_n2_com_lista": 10359487784.3,
+     "st_sem_minimo_ref_com_lista": "mudada",
+     "dep_sem_minimo_ref_com_lista": 13226000000.0,
+     "antes_sem_minimo_ref_com_lista": 10359487784.3,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 38.9->38.9 ref= meses=5 dias_mes=7 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=9 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=3 series=MRSAACNPB"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-06",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "mudada",
+     "dep_n2_com_lista": 11390000000.0,
+     "antes_n2_com_lista": 9342491274.5,
+     "st_sem_minimo_ref_com_lista": "mudada",
+     "dep_sem_minimo_ref_com_lista": 11390000000.0,
+     "antes_sem_minimo_ref_com_lista": 9342491274.5,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 33.5->33.5 ref= meses=5 dias_mes=8 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=0 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=3 dias_mes=0 series=MRSAACNPB"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-08",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "liquidez_classe_alta_acima_do_limite",
+     "dep_n2_com_lista": null,
+     "antes_n2_com_lista": null,
+     "st_sem_minimo_ref_com_lista": "liquidez_classe_alta_acima_do_limite",
+     "dep_sem_minimo_ref_com_lista": null,
+     "antes_sem_minimo_ref_com_lista": null,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 32.16->32.16 ref= meses=6 dias_mes=4 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=0 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=3 dias_mes=0 series=MRSAACNPB"
+    },
+    {
+     "company_id": "BR_CVM_017949",
+     "ano_mes": "2020-09",
+     "finalidade": "mensal",
+     "st_n2_com_lista": "liquidez_classe_alta_acima_do_limite",
+     "dep_n2_com_lista": null,
+     "antes_n2_com_lista": null,
+     "st_sem_minimo_ref_com_lista": "liquidez_classe_alta_acima_do_limite",
+     "dep_sem_minimo_ref_com_lista": null,
+     "antes_sem_minimo_ref_com_lista": null,
+     "st_completa_com_lista": "intocada",
+     "dep_completa_com_lista": null,
+     "antes_completa_com_lista": null,
+     "classes_n3": "ON mais_liquida 34.0->34.0 ref= meses=7 dias_mes=5 series=MRSAACNOR [mais líquida]; PNA abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=2 dias_mes=0 series=MRSAACNPA; PNB abaixo_do_limite_sem_preco_de_referencia 20.0->20.0 ref= meses=3 dias_mes=0 series=MRSAACNPB"
+    }
+   ]
+  }
+ },
+ "item5_19": {
+  "v15_3": [
+   {
+    "company_id": "BR_CVM_006505",
+    "st_n2_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "st_completa_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "len": 5
+   },
+   {
+    "company_id": "BR_CVM_008672",
+    "st_n2_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "st_completa_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "len": 1
+   },
+   {
+    "company_id": "BR_CVM_014362",
+    "st_n2_com_lista": "liquidez_classe_alta_acima_do_limite",
+    "st_completa_com_lista": "liquidez_classe_alta_acima_do_limite",
+    "len": 1
+   },
+   {
+    "company_id": "BR_CVM_014451",
+    "st_n2_com_lista": "mudada",
+    "st_completa_com_lista": "mudada",
+    "len": 4
+   },
+   {
+    "company_id": "BR_CVM_014451",
+    "st_n2_com_lista": "mudada",
+    "st_completa_com_lista": "intocada",
+    "len": 2
+   },
+   {
+    "company_id": "BR_CVM_016861",
+    "st_n2_com_lista": "liquidez_classe_alta_acima_do_limite",
+    "st_completa_com_lista": "intocada",
+    "len": 1
+   },
+   {
+    "company_id": "BR_CVM_017949",
+    "st_n2_com_lista": "mudada",
+    "st_completa_com_lista": "intocada",
+    "len": 1
+   },
+   {
+    "company_id": "BR_CVM_017973",
+    "st_n2_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "st_completa_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "len": 3
+   },
+   {
+    "company_id": "BR_CVM_024112",
+    "st_n2_com_lista": "intocada",
+    "st_completa_com_lista": "intocada",
+    "len": 1
+   }
+  ],
+  "v2_24_bruta": [
+   {
+    "company_id": "BR_CVM_006505",
+    "st_n2_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "st_completa_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "len": 5
+   },
+   {
+    "company_id": "BR_CVM_008672",
+    "st_n2_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "st_completa_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "len": 1
+   },
+   {
+    "company_id": "BR_CVM_014362",
+    "st_n2_com_lista": "liquidez_classe_alta_acima_do_limite",
+    "st_completa_com_lista": "liquidez_classe_alta_acima_do_limite",
+    "len": 1
+   },
+   {
+    "company_id": "BR_CVM_014451",
+    "st_n2_com_lista": "mudada",
+    "st_completa_com_lista": "intocada",
+    "len": 2
+   },
+   {
+    "company_id": "BR_CVM_014451",
+    "st_n2_com_lista": "mudada",
+    "st_completa_com_lista": "mudada",
+    "len": 4
+   },
+   {
+    "company_id": "BR_CVM_016861",
+    "st_n2_com_lista": "liquidez_classe_alta_acima_do_limite",
+    "st_completa_com_lista": "intocada",
+    "len": 1
+   },
+   {
+    "company_id": "BR_CVM_017949",
+    "st_n2_com_lista": "mudada",
+    "st_completa_com_lista": "intocada",
+    "len": 1
+   },
+   {
+    "company_id": "BR_CVM_017973",
+    "st_n2_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "st_completa_com_lista": "liquidez_classe_unit_e_o_papel_liquido",
+    "len": 3
+   },
+   {
+    "company_id": "BR_CVM_024112",
+    "st_n2_com_lista": "intocada",
+    "st_completa_com_lista": "intocada",
+    "len": 1
+   }
+  ]
+ },
+ "item5_formacoes": {
+  "v15_3": {
+   "formacoes": 3094,
+   "mudam_antigo_para_n3": 120,
+   "mudam_antigo_para_n2 (N2: 120/119)": 120,
+   "mudam_n2_para_n3": 0,
+   "transicoes_n2_para_n3": {},
+   "transicoes_antigo_para_n3": {
+    "mudada -> mudada": 62,
+    "intocada -> mudada": 29,
+    "intocada -> liquidez_classe_unit_e_o_papel_liquido": 10,
+    "mudada -> liquidez_classe_unit_e_o_papel_liquido": 9,
+    "liquidez_classe_queda_acima_do_limite -> mudada": 6,
+    "intocada -> liquidez_classe_alta_acima_do_limite": 1,
+    "liquidez_classe_alta_acima_do_limite -> liquidez_classe_unit_e_o_papel_liquido": 1,
+    "liquidez_classe_alta_acima_do_limite -> intocada": 1,
+    "mudada -> intocada": 1
+   },
+   "trava_n3": 5
+  },
+  "v2_24_bruta": {
+   "formacoes": 3094,
+   "mudam_antigo_para_n3": 119,
+   "mudam_antigo_para_n2 (N2: 120/119)": 119,
+   "mudam_n2_para_n3": 0,
+   "transicoes_n2_para_n3": {},
+   "transicoes_antigo_para_n3": {
+    "mudada -> mudada": 62,
+    "intocada -> mudada": 29,
+    "intocada -> liquidez_classe_unit_e_o_papel_liquido": 10,
+    "mudada -> liquidez_classe_unit_e_o_papel_liquido": 9,
+    "liquidez_classe_queda_acima_do_limite -> mudada": 6,
+    "mudada -> intocada": 1,
+    "intocada -> liquidez_classe_alta_acima_do_limite": 1,
+    "liquidez_classe_alta_acima_do_limite -> liquidez_classe_unit_e_o_papel_liquido": 1
+   },
+   "trava_n3": 5
+  }
+ },
+ "pico_memoria_mb": 1010.1
+}

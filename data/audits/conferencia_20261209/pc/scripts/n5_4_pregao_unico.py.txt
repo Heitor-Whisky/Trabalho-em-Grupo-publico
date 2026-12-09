@@ -1,0 +1,42 @@
+"""Parte N5, passo 4: nas linhas que voltam a mudar (v15.3, com a lista), a mais líquida é mais líquida só por um pregão? Para cada linha, o volume
+da referência na janela (11 meses anteriores e o da linha) sem o seu maior pregão, contra o volume da classe que muda. Só leitura.
+Uso: python -I -X utf8 n5_4_pregao_unico.py <pc/parte_n5>"""
+import json, sys
+from datetime import date
+from pathlib import Path
+import polars as pl
+c = pl.col
+PC = Path(sys.argv[1])
+K = ['company_id', 'ano_mes', 'finalidade']
+COT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+L = pl.read_csv(PC / 'n5_3_linhas_novas_mudadas_v15_3.csv', infer_schema_length=None)
+D = pl.read_csv(PC / 'n5_2_classes_que_passam_a_referencia.csv', infer_schema_length=None).filter(c('tabela') == 'v15_3').join(L.select(K), on=K, how='semi')
+acn = (pl.read_parquet(COT, columns=['data', 'codisi', 'totneg', 'voltot']).filter(c('codisi').str.slice(6, 3) == 'ACN', c('totneg') > 0)
+       .with_columns(serie=c('codisi').str.slice(2, 9)))
+
+
+def janela(am):
+    y, m = int(am[:4]), int(am[5:7])
+    m0 = (y * 12 + m - 1) - 11
+    return date(m0 // 12, m0 % 12 + 1, 1), date(y + (m == 12), m % 12 + 1, 1)
+
+
+out = []
+for r in D.iter_rows(named=True):
+    ini, fim = janela(r['ano_mes'])
+    x = acn.filter(c('serie').is_in(r['ref_series'].split(',')), c('data') >= ini, c('data') < fim).group_by('data').agg(v=c('voltot').sum())
+    tot, mx = x['v'].sum(), x['v'].max()
+    out.append({**{k: r[k] for k in K}, 'classe': r['classe'], 'ref_volume': tot, 'ref_maior_pregao': mx, 'ref_sem_maior_pregao': tot - mx,
+                'cl_volume': r['cl_volume'], 'var_pct': r['var_pct']})
+P = pl.DataFrame(out).with_columns(fatia_maior_pregao=c('ref_maior_pregao') / c('ref_volume'),
+                                   perde_sem_o_maior_pregao=c('ref_sem_maior_pregao') < c('cl_volume'))
+P.write_csv(PC / 'n5_4_referencia_por_um_pregao.csv')
+Lp = P.group_by(K).agg(c('perde_sem_o_maior_pregao').any(), c('fatia_maior_pregao').first(), c('var_pct').first())
+faixa = pl.when(c('var_pct').abs() <= 5).then(pl.lit('ate_5')).when(c('var_pct').abs() <= 20).then(pl.lit('5_a_20')).otherwise(pl.lit('acima_de_20'))
+s = Lp.filter(c('perde_sem_o_maior_pregao')).with_columns(faixa=faixa)
+res = {'linhas': Lp.height, 'linhas_em_que_a_referencia_perde_sem_o_maior_pregao': s.height, 'companhias': s['company_id'].n_unique(),
+       'por_faixa': dict(s.group_by('faixa').len().sort('faixa').iter_rows()),
+       'por_companhia': dict(s.group_by('company_id').len().sort('len', descending=True).iter_rows()),
+       'linhas_com_maior_pregao_acima_de_50pct_do_volume': Lp.filter(c('fatia_maior_pregao') > 0.5).height}
+(PC / 'resumo_n5_4.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

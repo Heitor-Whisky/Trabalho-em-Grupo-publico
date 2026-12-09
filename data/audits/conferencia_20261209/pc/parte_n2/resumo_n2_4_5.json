@@ -1,0 +1,41 @@
+{
+ "sem_preco_de_referencia_por_motivo": {
+  "mais líquida sem negócio no mês e quantidade mudou": 8,
+  "mais líquida negociou no mês, preço da linha difere do da B3": 44
+ },
+ "sem_preco_diferenca_preco_linha_b3": {
+  "ate_1pct": 3,
+  "acima_1pct": 11,
+  "nulo": 30
+ },
+ "referencia_nas_linhas_mudadas_v15_3": {
+  "trocas": 4119,
+  "linhas": 3850,
+  "mais_liquida_sem_negocio_no_mes (ref carregada)": {
+   "trocas": 439,
+   "linhas": 407,
+   "linhas_ref_com_mais_de_90_dias": 94,
+   "linhas_ref_com_mais_de_180_dias": 17
+  },
+  "mais_liquida_abaixo_do_limite (menos de 9 dos 11 meses)": {
+   "trocas": 840,
+   "linhas": 744
+  },
+  "as_duas": 250
+ },
+ "referencia_nas_linhas_mudadas_v2_24_bruta": {
+  "trocas": 4144,
+  "linhas": 3872,
+  "mais_liquida_sem_negocio_no_mes (ref carregada)": {
+   "trocas": 440,
+   "linhas": 408,
+   "linhas_ref_com_mais_de_90_dias": 95,
+   "linhas_ref_com_mais_de_180_dias": 17
+  },
+  "mais_liquida_abaixo_do_limite (menos de 9 dos 11 meses)": {
+   "trocas": 847,
+   "linhas": 751
+  },
+  "as_duas": 251
+ }
+}

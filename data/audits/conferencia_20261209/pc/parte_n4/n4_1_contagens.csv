@@ -1,0 +1,13 @@
+tabela,variante,linhas_mudadas,companhias_mudadas,trava_alta,trava_queda,trava_companhias,unit_linhas,soma_nao_fecha,sem_preco_ref_classes,sem_preco_ref_linhas,sem_preco_ref_companhias,classes_com_marcador,origem:janela_sem_cotacao,origem:igual,origem:mais_liquida,origem:passa_a_preco_proprio,origem:passa_a_preco_da_mais_liquida,origem:abaixo_do_limite_sem_preco_de_referencia,origem:nao_medida,origem:preco_proprio_antes_de_evento_de_quantidade,origem:abaixo_do_limite_com_unit_mais_liquida,origem:sem_preco_na_linha_e_sem_marca_de_estimada
+v15_3,n3_com_lista,3145,89,36,68,22,74,1,1008,872,50,98,243,16222,19500,491,3495,1008,4038,16,74,1
+v15_3,n3_sem_lista,3074,87,61,114,28,74,1,1008,872,50,98,243,16222,19500,491,3495,1008,4038,16,74,1
+v15_3,completa_com_lista,3136,89,35,68,21,74,1,1018,882,51,91,243,16222,19500,491,3485,1018,4038,16,74,1
+v15_3,completa_sem_lista,3065,87,60,114,28,74,1,1018,882,51,91,243,16222,19500,491,3485,1018,4038,16,74,1
+v15_3,sem_ref_exata_com_lista,3145,89,36,68,22,74,1,1008,872,50,91,243,16222,19500,491,3495,1008,4038,16,74,1
+v15_3,ex_sem_salto_com_lista,3136,89,35,68,21,74,1,1018,882,51,98,243,16222,19500,491,3485,1018,4038,16,74,1
+v2_24_bruta,n3_com_lista,3162,89,36,71,22,74,1,1004,868,41,98,243,16360,19594,494,3516,1004,4063,16,74,
+v2_24_bruta,n3_sem_lista,3091,87,61,117,28,74,1,1004,868,41,98,243,16360,19594,494,3516,1004,4063,16,74,
+v2_24_bruta,completa_com_lista,3153,89,35,71,21,74,1,1014,878,42,91,243,16360,19594,494,3506,1014,4063,16,74,
+v2_24_bruta,completa_sem_lista,3082,87,60,117,28,74,1,1014,878,42,91,243,16360,19594,494,3506,1014,4063,16,74,
+v2_24_bruta,sem_ref_exata_com_lista,3162,89,36,71,22,74,1,1004,868,41,91,243,16360,19594,494,3516,1004,4063,16,74,
+v2_24_bruta,ex_sem_salto_com_lista,3153,89,35,71,21,74,1,1014,878,42,98,243,16360,19594,494,3506,1014,4063,16,74,

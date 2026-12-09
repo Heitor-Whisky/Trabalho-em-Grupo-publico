@@ -1,0 +1,42 @@
+"""Parte N2, passo 1: medir e decisoes com o código antigo (master a3e28fd) e o novo (PR 23, e52bff2), nas duas tabelas da parte C/N
+(v15.3 e FF3 2.24 bruta), com a COTAHIST inteira; no novo, também com a lista de liberação (ler_conferidas). Só leitura: as saídas vão para
+C:/motor_execucoes/conferencia_20261209_n2l2/saida/parte_n2."""
+import importlib.util, json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+
+B = Path('C:/motor_execucoes/conferencia_20261209_n2l2')
+OUT = B / 'saida' / 'parte_n2'; OUT.mkdir(parents=True, exist_ok=True)
+
+
+def carregar(nome, raiz):
+    spec = importlib.util.spec_from_file_location(nome, raiz / 'marketdata/live/liquidez_classe.py')
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+mods = {'antigo': carregar('lc_antigo', B / 'antigo'), 'novo': carregar('lc_novo', B / 'novo')}
+cot = mods['novo'].ler_cotacoes('C:/motor_execucoes/conferencia_20261209/saida/cotahist_vista.parquet')
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+res = {'cotacoes': cot.height, 'de': str(cot['data'].min()), 'ate': str(cot['data'].max()), 'tabelas': {}}
+for nome, p in TAB.items():
+    tab = pl.read_parquet(p)
+    res['tabelas'][nome] = {'arquivo': p, 'linhas': tab.height}
+    for cod, lc in mods.items():
+        regra = lc.ler_regra(B / cod / 'data/live/capitalizacao')
+        t0 = time.perf_counter()
+        classes, mapa = lc.medir(tab, cot, regra)
+        classes.write_parquet(OUT / f'classes_{cod}_{nome}.parquet'); mapa.write_parquet(OUT / f'mapa_{cod}_{nome}.parquet')
+        variantes = [('sem_lista', None)]
+        if cod == 'novo':
+            variantes.append(('com_lista', lc.ler_conferidas(B / cod / 'data/live/capitalizacao')))
+        for v, conf in variantes:
+            fix, casos = lc.decisoes(classes, regra, conferidas=conf)
+            fix.write_parquet(OUT / f'fix_{cod}_{v}_{nome}.parquet'); casos.write_parquet(OUT / f'casos_{cod}_{v}_{nome}.parquet')
+            res['tabelas'][nome][f'{cod}_{v}'] = {'regra': regra['version'], 'conferidas': len(conf or {}),
+                                                 'contagens': lc.contagens(classes, fix, casos, mapa), 'segundos': round(time.perf_counter() - t0, 1)}
+        print(nome, cod, flush=True)
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(OUT / 'resumo_n2_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

@@ -1,0 +1,62 @@
+"""Parte N4, passo 1: medir e decisoes com o código do PR 23 em 702af00, nas duas tabelas de sempre (v15.3 e FF3 2.24 bruta), com a COTAHIST
+inteira com especi da N3 (o ler_cotahist não mudou de 94d615e para 702af00). Variantes, para isolar cada correção (todas com a lista de
+liberação, e a completa também sem):
+  completa          o código como está;
+  sem_ref_exata     sem a correção (a): a mais líquida sem negócio no mês volta a ser referência sem conferir o preço que a linha dá a ela;
+  ex_sem_salto      sem a correção (b): todo EX conta como marcador de evento, com ou sem salto de preço.
+As variantes são o mesmo arquivo com uma troca de texto, conferida (a troca tem de acontecer uma vez). Só leitura: saídas em
+C:/motor_execucoes/conferencia_20261209_k3n4/saida/parte_n4."""
+import json, sys, time, types
+from pathlib import Path
+import polars as pl, psutil
+
+B = Path('C:/motor_execucoes/conferencia_20261209_k3n4')
+OUT = B / 'saida' / 'parte_n4'
+COT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+FONTE = (B / 'n4/marketdata/live/liquidez_classe.py').read_text(encoding='utf8')
+TROCAS = {
+    'sem_ref_exata': [('elif not maior["q_mudou_desde_ultimo"] and maior["p_hoje"] is not None and round(maior["p_hoje"] * 100) == round(maior["ultimo_preco"] * 100):',
+                       'elif not maior["q_mudou_desde_ultimo"]:')],
+    'ex_sem_salto': [('((c("marcador") != "EX") | (c("salto") > SALTO_DO_EX))', 'pl.lit(True)')],
+}
+
+
+def carregar(nome, trocas=()):
+    src = FONTE
+    for a, b in trocas:
+        assert src.count(a) == 1, (nome, a)
+        src = src.replace(a, b)
+    m = types.ModuleType('lc_' + nome); m.__file__ = str(B / 'n4/marketdata/live/liquidez_classe.py')
+    sys.modules[m.__name__] = m
+    exec(compile(src, m.__file__, 'exec'), m.__dict__)
+    return m
+
+
+lc = carregar('completa')
+cot = lc.ler_cotacoes(COT)
+assert 'especi' in cot.columns
+regra = lc.ler_regra(B / 'n4/data/live/capitalizacao')
+conf = lc.ler_conferidas(B / 'n4/data/live/capitalizacao')
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+VAR = {'completa': lc, 'sem_ref_exata': carregar('sem_ref_exata', TROCAS['sem_ref_exata']), 'ex_sem_salto': carregar('ex_sem_salto', TROCAS['ex_sem_salto'])}
+res = {'regra': regra['version'], 'conferidas': len(conf), 'cotacoes': cot.height, 'tabelas': {}}
+# os pregões que cada variante marca como evento (o dicionário que medir usa)
+for v, mod in VAR.items():
+    ev = mod._eventos(cot)
+    pl.DataFrame([{'emissor': e, 'data': d} for e, ds in ev.items() for d in ds]).sort('emissor', 'data').write_parquet(OUT / f'eventos_{v}.parquet')
+for nome, p in TAB.items():
+    tab = pl.read_parquet(p)
+    res['tabelas'][nome] = {'linhas': tab.height}
+    for v, mod in VAR.items():
+        t0 = time.perf_counter()
+        classes, mapa = mod.medir(tab, cot, regra)
+        classes.write_parquet(OUT / f'classes_{v}_{nome}.parquet'); mapa.write_parquet(OUT / f'mapa_{v}_{nome}.parquet')
+        for lista, cf in ([('com_lista', conf), ('sem_lista', None)] if v == 'completa' else [('com_lista', conf)]):
+            fix, casos = mod.decisoes(classes, regra, conferidas=cf)
+            fix.write_parquet(OUT / f'fix_{v}_{lista}_{nome}.parquet'); casos.write_parquet(OUT / f'casos_{v}_{lista}_{nome}.parquet')
+            res['tabelas'][nome][f'{v}_{lista}'] = {'contagens': mod.contagens(classes, fix, casos, mapa), 'segundos': round(time.perf_counter() - t0, 1)}
+        print(nome, v, round(psutil.Process().memory_info().rss / 2**20), 'MB', flush=True)
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(OUT / 'resumo_n4_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(res['pico_memoria_mb'])

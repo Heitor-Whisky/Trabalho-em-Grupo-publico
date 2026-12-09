@@ -1,0 +1,61 @@
+"""Parte N3, passo 1: medir e decisoes com o código do PR 23 em 94d615e, nas duas tabelas da parte C/N (v15.3 e FF3 2.24 bruta), com a
+COTAHIST inteira refeita com o ler_cotahist novo (coluna especi). Variantes, para isolar cada correção (todas com a lista de liberação, e a
+completa também sem):
+  completa         o código como está;
+  sem_marcador     as cotações sem a coluna especi (o código desliga a correção 7);
+  sem_minimo_ref   sem a exigência de 9 meses da referência (correção 8 desligada);
+  sem_dona         sem a coluna da_companhia na aceitação da série (correção 6 desligada);
+  rigida           correção 8 e, além dela, a referência carregada (sem negócio no mês) com no máximo 90 dias até o fim do mês.
+As variantes são o mesmo arquivo com uma troca de texto, conferida (a troca tem de acontecer uma vez). Só leitura: saídas em
+C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3."""
+import json, sys, time, types
+from pathlib import Path
+import polars as pl, psutil
+
+B = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2')
+OUT = B / 'saida' / 'parte_n3'
+FONTE = (B / 'n3/marketdata/live/liquidez_classe.py').read_text(encoding='utf8')
+TROCAS = {
+    'sem_minimo_ref': [('maior["ultimo_preco"] is not None and maior["meses_anteriores_com_negocio"] >= minimos:', 'maior["ultimo_preco"] is not None:')],
+    'sem_dona': [('& c("tipo_da_classe") & c("da_companhia"))', '& c("tipo_da_classe"))')],
+    'rigida': [('            elif not maior["q_mudou_desde_ultimo"]:\n                referencia = maior["ultimo_preco"]',
+                '            elif not maior["q_mudou_desde_ultimo"] and (fim_do_mes(am) - maior["ultima_data"]).days - 1 <= 90:\n                referencia = maior["ultimo_preco"]')],
+}
+
+
+def carregar(nome, trocas=()):
+    src = FONTE
+    for a, b in trocas:
+        assert src.count(a) == 1, (nome, a)
+        src = src.replace(a, b)
+    m = types.ModuleType('lc_' + nome); m.__file__ = str(B / 'n3/marketdata/live/liquidez_classe.py')
+    sys.modules[m.__name__] = m
+    exec(compile(src, m.__file__, 'exec'), m.__dict__)
+    return m
+
+
+lc = carregar('completa')
+cot = lc.ler_cotacoes(OUT / 'cotahist_vista_especi.parquet')
+assert 'especi' in cot.columns
+regra = lc.ler_regra(B / 'n3/data/live/capitalizacao')
+conf = lc.ler_conferidas(B / 'n3/data/live/capitalizacao')
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+VAR = {'completa': (lc, cot), 'sem_marcador': (lc, cot.drop('especi')), 'sem_minimo_ref': (carregar('sem_minimo_ref', TROCAS['sem_minimo_ref']), cot),
+       'sem_dona': (carregar('sem_dona', TROCAS['sem_dona']), cot), 'rigida': (carregar('rigida', TROCAS['rigida']), cot)}
+res = {'regra': regra['version'], 'conferidas': len(conf), 'cotacoes': cot.height, 'tabelas': {}}
+for nome, p in TAB.items():
+    tab = pl.read_parquet(p)
+    res['tabelas'][nome] = {'linhas': tab.height}
+    for v, (mod, ct) in VAR.items():
+        t0 = time.perf_counter()
+        classes, mapa = mod.medir(tab, ct, regra)
+        classes.write_parquet(OUT / f'classes_{v}_{nome}.parquet'); mapa.write_parquet(OUT / f'mapa_{v}_{nome}.parquet')
+        for lista, cf in ([('com_lista', conf), ('sem_lista', None)] if v == 'completa' else [('com_lista', conf)]):
+            fix, casos = mod.decisoes(classes, regra, conferidas=cf)
+            fix.write_parquet(OUT / f'fix_{v}_{lista}_{nome}.parquet'); casos.write_parquet(OUT / f'casos_{v}_{lista}_{nome}.parquet')
+            res['tabelas'][nome][f'{v}_{lista}'] = {'contagens': mod.contagens(classes, fix, casos, mapa), 'segundos': round(time.perf_counter() - t0, 1)}
+        print(nome, v, flush=True)
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(OUT / 'resumo_n3_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(res['pico_memoria_mb'])

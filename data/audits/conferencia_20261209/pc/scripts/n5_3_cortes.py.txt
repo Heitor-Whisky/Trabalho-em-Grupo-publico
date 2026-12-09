@@ -1,0 +1,58 @@
+"""Parte N5, passo 3: cortes das linhas que voltam a mudar (v15.3, com a lista): fora das 81 liberadas, as 10 maiores contra a COTAHIST crua; e as
+linhas em que a classe mudada negocia em mais meses que a referência. Só leitura. Uso: python -I -X utf8 n5_3_cortes.py <pc/parte_n5>"""
+import json, sys
+from datetime import date
+from pathlib import Path
+import polars as pl
+c = pl.col
+PC = Path(sys.argv[1])
+K = ['company_id', 'ano_mes', 'finalidade']
+COT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+import importlib.util
+spec = importlib.util.spec_from_file_location('lc', 'C:/motor_execucoes/conferencia_20261209_k3n4/n4/marketdata/live/liquidez_classe.py'); lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+lib = set(lc.ler_conferidas(Path('C:/motor_execucoes/conferencia_20261209_k3n4/n4/data/live/capitalizacao')))
+assert len(lib) == 81
+D = pl.read_csv(PC / 'n5_2_classes_que_passam_a_referencia.csv', infer_schema_length=None, try_parse_dates=True).filter(c('tabela') == 'v15_3')
+D = D.with_columns(liberada=pl.struct('company_id', 'ano_mes').map_elements(lambda s: (s['company_id'], s['ano_mes']) in lib, return_dtype=pl.Boolean))
+nov = D.filter(c('st_n5_com_lista').str.starts_with('mudada') & ~c('st_n4_com_lista').str.starts_with('mudada'))
+L = nov.group_by(K).agg(c('var_pct').first(), c('liberada').first(), c('ref_meses').first(), c('idade_ref_meses').first(), c('cl_mais_meses_que_ref').any(),
+                        c('cl_negociou_no_mes').any(), c('ref_classe').first(), c('ref_series').first(), c('ref_ultimo').first(), c('ref_ultima_data').first(),
+                        c('classe').str.join(','), c('cl_p_hoje').first(), c('cl_meses').first(), c('cl_dias_no_mes').first(), c('cl_series').first())
+faixa = pl.when(c('var_pct').abs() <= 5).then(pl.lit('ate_5')).when(c('var_pct').abs() <= 20).then(pl.lit('5_a_20')).otherwise(pl.lit('acima_de_20'))
+L = L.with_columns(faixa=faixa)
+res = {'novas_mudadas': L.height, 'liberadas': L.filter(c('liberada')).height,
+       'por_faixa_fora_das_liberadas': dict(L.filter(~c('liberada')).group_by('faixa').len().sort('faixa').iter_rows()),
+       'por_faixa_liberadas': dict(L.filter(c('liberada')).group_by('faixa').len().sort('faixa').iter_rows()),
+       'classe_com_mais_meses_que_ref': {'linhas': L.filter(c('cl_mais_meses_que_ref')).height,
+                                         'por_faixa': dict(L.filter(c('cl_mais_meses_que_ref')).group_by('faixa').len().sort('faixa').iter_rows()),
+                                         'companhias': dict(L.filter(c('cl_mais_meses_que_ref')).group_by('company_id').len().sort('len', descending=True).iter_rows())},
+       'referencia_com_ate_2_meses': {'linhas': L.filter(c('ref_meses') <= 2).height,
+                                      'por_faixa': dict(L.filter(c('ref_meses') <= 2).group_by('faixa').len().sort('faixa').iter_rows())}}
+cot = pl.read_parquet(COT, columns=['data', 'codneg', 'codisi', 'especi', 'preult', 'totneg'])
+acn = cot.filter(c('codisi').str.slice(6, 3) == 'ACN', c('totneg') > 0).with_columns(serie=c('codisi').str.slice(2, 9))
+top = L.filter(~c('liberada')).sort(c('var_pct').abs(), descending=True).head(10)
+out = []
+for r in top.iter_rows(named=True):
+    am = r['ano_mes']; fim = date(int(am[:4]) + (am[5:7] == '12'), int(am[5:7]) % 12 + 1, 1)
+    rs = r['ref_series'].split(','); cs = (r['cl_series'] or '').split(',')
+    ult = acn.filter(c('serie').is_in(rs), c('data') < fim).sort('data').tail(1)
+    ini = date(fim.year - 3, fim.month, 1)
+    rm = acn.filter(c('serie').is_in(rs), c('data') >= ini, c('data') < fim).group_by(m=c('data').dt.strftime('%Y-%m')).agg(pr=c('preult').last())
+    cm = acn.filter(c('serie').is_in(cs), c('data') >= ini, c('data') < fim).group_by(m=c('data').dt.strftime('%Y-%m')).agg(pc=c('preult').last())
+    rz = rm.join(cm, on='m').with_columns(r=c('pr') / c('pc'))
+    em = list({s[:4] for s in rs + cs if s})
+    marc = cot.filter(c('codisi').str.slice(2, 4).is_in(em), c('data') >= ini, c('data') < fim, c('especi').str.contains(r'E[GBCX]')).select('data', 'codneg', 'especi').unique().sort('data')
+    out.append({**{k: r[k] for k in K}, 'var_pct': round(r['var_pct'], 2), 'ref': f"{r['ref_classe']} {r['ref_ultimo']} em {r['ref_ultima_data']}",
+                'b3_cru': f"{ult['codneg'][0]} {ult['preult'][0]} em {ult['data'][0]} ({ult['totneg'][0]} negócios)" if ult.height else None,
+                'centavo_igual': ult.height > 0 and round(ult['preult'][0] * 100) == round(r['ref_ultimo'] * 100),
+                'idade_ref_meses': r['idade_ref_meses'], 'ref_meses': r['ref_meses'], 'classes': r['classe'], 'cl_preco': r['cl_p_hoje'], 'cl_meses': r['cl_meses'],
+                'cl_dias_no_mes': r['cl_dias_no_mes'], 'razao_ref_cl_36m_n': rz.height, 'razao_mediana': rz['r'].median() if rz.height else None,
+                'razao_min': rz['r'].min() if rz.height else None, 'razao_max': rz['r'].max() if rz.height else None,
+                'razao_hoje': r['ref_ultimo'] / r['cl_p_hoje'] if r['cl_p_hoje'] else None,
+                'marcadores_36m': ';'.join(f'{d} {n} {e}' for d, n, e in marc.iter_rows())})
+T = pl.DataFrame(out, infer_schema_length=None)
+T.write_csv(PC / 'n5_3_top10_fora_das_liberadas.csv')
+L.sort('company_id', 'ano_mes').write_csv(PC / 'n5_3_linhas_novas_mudadas_v15_3.csv')
+res['top10_fora_das_liberadas'] = T.to_dicts()
+(PC / 'resumo_n5_3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

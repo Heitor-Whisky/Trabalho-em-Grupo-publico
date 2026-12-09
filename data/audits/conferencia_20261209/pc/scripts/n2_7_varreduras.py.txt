@@ -1,0 +1,85 @@
+"""Parte N2, passo 7: varreduras pedidas na revisão. Só leitura.
+(a) série aceita para mais de uma companhia (mapa do código novo e do anterior);
+(b) as séries que o teste do tipo do ISIN tirou (703 -> 699) e o que acontece com as linhas delas;
+(c) preço de outra base: classes que o código novo muda (com a lista) usando um preço de data anterior ao mês (preço próprio da janela ou
+    referência carregada da mais líquida) com marcador EG/EB/EX/EC/EDB/EBG/EBS em qualquer série dos emissores da companhia entre a data do
+    preço e o fim do mês da linha;
+(d) as 20 maiores mudanças entre as linhas que de fato mudam (com a lista) e cuja referência medida difere da coluna, para leitura;
+(e) os casos citados: mapa antigo e novo da 016861; as 9 linhas novas da 018309 na 2.24."""
+import json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+S = Path('C:/motor_execucoes/conferencia_20261209_n2l2/saida/parte_n2'); PC = Path(sys.argv[1])
+K = ['company_id', 'ano_mes', 'finalidade']
+res = {}
+# (a)
+for cod in ('antigo', 'novo'):
+    m = pl.read_parquet(S / f'mapa_{cod}_v15_3.parquet').filter(c('aceita'))
+    dup = m.join(m.group_by('serie').agg(c('company_id').n_unique().alias('n')).filter(c('n') > 1), on='serie', how='semi').sort('serie', 'meses_casados')
+    res[f'a_serie_em_mais_de_uma_companhia_{cod}'] = [dict(r) for r in dup.select('serie', 'company_id', 'classe', 'meses_casados', 'de', 'ate').iter_rows(named=True)]
+# (b)
+ma = pl.read_parquet(S / 'mapa_antigo_v15_3.parquet').filter(c('aceita')).select('company_id', 'classe', 'serie')
+mn = pl.read_parquet(S / 'mapa_novo_v15_3.parquet').select('company_id', 'classe', 'serie', 'tipo_da_classe', 'aceita', 'meses_casados')
+tiradas = ma.join(mn, on=['company_id', 'classe', 'serie'], how='left').filter(~c('aceita'))
+res['b_series_tiradas_pelo_tipo'] = [dict(r) for r in tiradas.iter_rows(named=True)]
+res['b_series_com_tipo_errado_ainda_aceitas'] = mn.filter(c('aceita') & ~c('tipo_da_classe')).height
+mud = {}
+for t in ('v15_3', 'v2_24_bruta'):
+    ca, cn = pl.read_parquet(S / f'classes_antigo_{t}.parquet'), pl.read_parquet(S / f'classes_novo_{t}.parquet')
+    fa = pl.read_parquet(S / f'fix_antigo_sem_lista_{t}.parquet').select(*K, c('@depois').alias('dep_a'))
+    fn = pl.read_parquet(S / f'fix_novo_com_lista_{t}.parquet').select(*K, c('@antes').alias('antes'), c('@depois').alias('dep_n'))
+    if t == 'v15_3':
+        efe = []
+        for r in tiradas.iter_rows(named=True):
+            x = (ca.filter((c('company_id') == r['company_id']) & (c('classe') == r['classe']) & c('series').str.contains(r['serie']))
+                 .select(*K, 'classe', c('origem').alias('origem_antiga'), 'series')
+                 .join(cn.select(*K, 'classe', c('origem').alias('origem_nova'), c('series').alias('series_novas')), on=K + ['classe'], how='left'))
+            efe.append({'company_id': r['company_id'], 'classe': r['classe'], 'serie': r['serie'], 'linhas': x.height,
+                        'transicoes': {f'{a} -> {b}': n for a, b, n in x.group_by('origem_antiga', 'origem_nova').len().iter_rows()}})
+        res['b_efeito_nas_linhas'] = efe
+    # (c)
+    mk = pl.read_csv(S / 'marcadores_cotahist.csv', infer_schema_length=0).filter(c('motivo').str.contains('marcador')) \
+        .select(em=c('codisi').str.slice(2, 4), data=c('data').str.to_date('%Y%m%d'), codneg='codneg', especi='especi')
+    mais = cn.filter(c('mais_liquida')).select(*K, ml_series=c('series'), ml_data=c('ultima_data'), ml_dias=c('dias_no_mes'))
+    em = cn.group_by(K).agg(c('series').str.join(',').alias('todas'))
+    ch = cn.filter(c('origem').is_in(['passa_a_preco_proprio', 'passa_a_preco_da_mais_liquida']) & (c('preco_novo') != c('p_hoje'))).join(fn.select(K), on=K, how='semi') \
+        .join(mais, on=K, how='left').join(em, on=K, how='left')
+    ch = ch.with_columns(data_preco=pl.when(c('origem') == 'passa_a_preco_proprio').then(c('ultima_data')).when(c('ml_dias') == 0).then(c('ml_data')).otherwise(None),
+                         fim=c('ano_mes').str.to_date('%Y-%m').dt.month_end()).filter(c('data_preco').is_not_null())
+    ch = ch.with_columns(ems=c('todas').str.split(',').list.eval(pl.element().str.slice(0, 4)).list.unique())
+    ex = ch.explode('ems').join(mk, left_on='ems', right_on='em').filter((c('data') > c('data_preco')) & (c('data') <= c('fim')))
+    hit = ex.group_by(K + ['classe', 'origem', 'p_hoje', 'preco_novo', 'data_preco']).agg(
+        pl.concat_str([c('codneg'), pl.lit(' '), c('especi'), pl.lit(' '), c('data').cast(pl.String)]).unique().sort().str.join('; ').str.slice(0, 300).alias('marcadores'))
+    hit = hit.join(fn, on=K, how='left').with_columns(((c('preco_novo') / c('p_hoje')) - 1).alias('mudanca_classe'), ((c('dep_n') / c('antes')) - 1).alias('mudanca_linha'), pl.lit(t).alias('tabela'))
+    mud[t] = hit
+    res[f'c_preco_anterior_com_marcador_depois_{t}'] = {'classes_que_mudam_com_preco_de_data_anterior': ch.height, 'linhas': ch.select(K).unique().height,
+                                                         'com_marcador_entre_o_preco_e_o_mes': hit.height, 'linhas_com_marcador': hit.select(K).unique().height,
+                                                         'companhias': hit['company_id'].n_unique(),
+                                                         'por_origem': dict(hit.group_by('origem').len().iter_rows()),
+                                                         'mudanca_da_classe_acima_de_50pct': hit.filter(c('mudanca_classe').abs() > 0.5).height}
+    # (d)
+    if t == 'v15_3':
+        dif = cn.filter((c('origem') == 'passa_a_preco_da_mais_liquida') & ((c('preco_de_referencia') - c('preco_mais_liquida')).abs() > 0.005)).select(K).unique()
+        top = fn.join(dif, on=K, how='semi').join(fa, on=K, how='left').with_columns(
+            mud=((c('dep_n') - c('dep_a').fill_null(c('antes'))).abs() / c('antes'))).sort('mud', descending=True).head(20)
+        top = top.join(cn.select(*K, 'preco_de_referencia', 'preco_mais_liquida').unique(K), on=K, how='left') \
+                 .join(cn.filter(c('mais_liquida')).select(*K, c('classe').alias('mais_liquida_medida'), c('series').alias('serie_mais_liquida'),
+                                                           c('p_atual').alias('p_da_mais_liquida_na_linha'), c('dias_no_mes').alias('dias_mais_liquida_no_mes')), on=K, how='left') \
+                 .with_columns(pl.lit('v15_3').alias('tabela'), pl.lit('mudada').alias('status_novo_sem_lista'))
+        top.write_csv(S / 'n2_7_top20_mudadas_sem_leitura.csv')
+pl.concat(list(mud.values()), how='diagonal_relaxed').sort('tabela', 'company_id', 'ano_mes').write_csv(PC / 'n2_7_preco_anterior_com_marcador.csv')
+# (e)
+for cod in ('antigo', 'novo'):
+    res[f'e_016861_mapa_{cod}'] = [dict(r) for r in pl.read_parquet(S / f'mapa_{cod}_v15_3.parquet').filter(c('company_id') == 'BR_CVM_016861')
+                                   .select('classe', 'serie', 'meses_casados', 'aceita').iter_rows(named=True)]
+    res[f'e_016861_2016_07_{cod}'] = [dict(r) for r in pl.read_parquet(S / f'classes_{cod}_v15_3.parquet')
+                                      .filter((c('company_id') == 'BR_CVM_016861') & (c('ano_mes') == '2016-07')).select('classe', 'series', 'origem', 'p_hoje', 'preco_novo', 'mais_liquida').iter_rows(named=True)]
+cn24 = pl.read_parquet(S / 'classes_novo_v2_24_bruta.parquet').filter(c('company_id') == 'BR_CVM_018309')
+ml = cn24.filter(c('mais_liquida') & c('series').str.contains('MLFT')).select(K)
+tr = cn24.filter((c('origem') == 'passa_a_preco_da_mais_liquida') & (c('preco_novo') != c('p_hoje'))).join(ml, on=K, how='semi')
+f24 = pl.read_parquet(S / 'fix_novo_com_lista_v2_24_bruta.parquet').join(tr.select(K).unique(), on=K, how='semi')
+res['e_018309_na_2_24'] = {'linhas_com_PNB_MLFT_mais_liquida': ml.height, 'trocas_com_essa_referencia': tr.height, 'mudadas': f24.height,
+                           'meses': f24['ano_mes'].sort().to_list(), 'precos': tr.select('classe', 'p_hoje', 'preco_novo').unique().to_dicts()}
+(PC / 'resumo_n2_7.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
