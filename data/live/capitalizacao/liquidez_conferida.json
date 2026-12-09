@@ -1,0 +1,1936 @@
+{
+ "id": "liquidez_conferida_20261209",
+ "data": "2026-12-09",
+ "decisao": "Pesquisador, 09/12/2026, cartão \"FRE de qualquer data\": sai da trava a linha em que o FRE dos dados abertos da CVM, de qualquer data de recebimento, mostra que não há múltiplo entre as classes da troca, e que passa nos demais testes da conferência (fator de cotação 1, referência é a classe mais líquida medida e negociada no mês, tipo do ISIN, nenhuma unit na janela, quantidades do mesmo documento sem reconstrução, nenhum marcador de grupamento, bonificação, desdobramento ou cisão depois do documento).",
+ "origem": "data/audits/conferencia_20261209/pc/parte_n/proposta_liquidez_conferida.json (81 linhas de 22 companhias; conferência N, só leitura, no PC)",
+ "conferidas": [
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-05",
+   "documento": "FRE 55330 v6 ref 2015 recebido 2016-04-28, tabela direito_acao de fre_cia_aberta_2015.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries PATIACNOR, PATIACNPR em toda a janela (COTAHIST 2015-06 a 2016-05); o preço de referência (14.61) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 55330 v6, de 2016-04-28), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 55330 v6 (referência 2015, recebido em 2016-04-28) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 11.01 contra 14.61, 2 negócios e 500 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55330 v6 2016-04-28 | PN FRE 55330 v6 2016-04-28",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=15802606 11.0100->14.6100, 2 de 11 meses, 2 negócios no mês, último negócio 2016-05-02",
+   "variacao": 0.308644,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-07",
+   "documento": "FRE 55330 v6 ref 2015 recebido 2016-04-28, tabela direito_acao de fre_cia_aberta_2015.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries PATIACNOR, PATIACNPR em toda a janela (COTAHIST 2015-08 a 2016-07); o preço de referência (15.5) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 55330 v6, de 2016-04-28), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 55330 v6 (referência 2015, recebido em 2016-04-28) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 10.90 contra 15.50, preço carregado do último negócio, em 2016-06-10.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55330 v6 2016-04-28 | PN FRE 55330 v6 2016-04-28",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=15802606 10.9000->15.5000, 4 de 11 meses, 0 negócios no mês, último negócio 2016-06-10",
+   "variacao": 0.396765,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2017-08",
+   "documento": "FRE 64708 v5 ref 2016 recebido 2017-05-05, tabela direito_acao de fre_cia_aberta_2016.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries PATIACNOR, PATIACNPR em toda a janela (COTAHIST 2016-09 a 2017-08); o preço de referência (17.98) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 64708 v5, de 2017-05-05), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 64708 v5 (referência 2016, recebido em 2017-05-05) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 11.20 contra 17.98, 8 negócios e 900 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 64708 v5 2017-05-05 | PN FRE 64708 v5 2017-05-05",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=16703586 11.2000->17.9800, 8 de 11 meses, 8 negócios no mês, último negócio 2017-08-23",
+   "variacao": 0.564776,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_001520",
+   "ano_mes": "2019-10",
+   "documento": "FRE 84048 v8 ref 2018 recebido 2019-05-25, tabela direito_acao de fre_cia_aberta_2018.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2018.ZIP e COTAHIST_A2019.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries BDLLACNOR, BDLLACNPR em toda a janela (COTAHIST 2018-11 a 2019-10); o preço de referência (6.6) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 84048 v8, de 2019-05-25), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 84048 v8 (referência 2018, recebido em 2019-05-25) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 24.01 contra 6.60, 5 negócios e 500 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    },
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 84048 v8 2019-05-25 | PN FRE 84048 v8 2019-05-25",
+   "classes_que_mudam": "ON (BDLL3) passa_a_preco_da_mais_liquida q=607192 24.0100->6.6000, 0 de 11 meses, 5 negócios no mês, último negócio 2019-10-17",
+   "variacao": -0.500265,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_001520",
+   "ano_mes": "2019-11",
+   "documento": "FRE 84048 v8 ref 2018 recebido 2019-05-25, tabela direito_acao de fre_cia_aberta_2018.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2018.ZIP e COTAHIST_A2019.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries BDLLACNOR, BDLLACNPR em toda a janela (COTAHIST 2018-12 a 2019-11); o preço de referência (6.22) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 84048 v8, de 2019-05-25), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 84048 v8 (referência 2018, recebido em 2019-05-25) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 24.01 contra 6.22, preço carregado do último negócio, em 2019-10-17.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    },
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 84048 v8 2019-05-25 | PN FRE 84048 v8 2019-05-25",
+   "classes_que_mudam": "ON (BDLL3) passa_a_preco_da_mais_liquida q=607192 24.0100->6.2200, 1 de 11 meses, 0 negócios no mês, último negócio 2019-10-17",
+   "variacao": -0.520477,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_003182",
+   "ano_mes": "2014-03",
+   "documento": "FRE 38289 v3 ref 2013 recebido 2014-05-27, tabela direito_acao de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DOCAACNOR, DOCAACNPR em toda a janela (COTAHIST 2013-04 a 2014-03); o preço de referência (5.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 26875 v3, de 2013-05-08), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 38289 v3 (referência 2013, recebido em 2014-05-27) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 11.00 contra 5.00, preço carregado do último negócio, em 2014-01-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 26875 v3 2013-05-08 | PN FRE 26875 v3 2013-05-08",
+   "classes_que_mudam": "ON (DOCA3) passa_a_preco_da_mais_liquida q=1100656 11.0000->5.0000, 1 de 11 meses, 0 negócios no mês, último negócio 2014-01-31",
+   "variacao": -0.532612,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_003204",
+   "ano_mes": "2021-06",
+   "documento": "FRE 104598 v16 ref 2020 recebido 2021-05-19, tabela direito_acao de fre_cia_aberta_2020.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries EEELACNOR, EEELACNPR em toda a janela (COTAHIST 2020-07 a 2021-06); o preço de referência (699.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 104598 v16, de 2021-05-19), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 104598 v16 (referência 2020, recebido em 2021-05-19) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 560.00 contra 699.00, 1 negócios e 100 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 104598 v16 2021-05-19 | PN FRE 104598 v16 2021-05-19",
+   "classes_que_mudam": "ON (EEEL3) passa_a_preco_da_mais_liquida q=9516732 560.0000->699.0000, 8 de 11 meses, 1 negócios no mês, último negócio 2021-06-08",
+   "variacao": 0.242987,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_004146",
+   "ano_mes": "2014-01",
+   "documento": "FRE 46660 v11 ref 2014 recebido 2015-05-08, tabela direito_acao de fre_cia_aberta_2014.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CTKAACNOR, CTKAACNPR em toda a janela (COTAHIST 2013-02 a 2014-01); o preço de referência (0.64) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 24268 v5, de 2013-02-15), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 46660 v11 (referência 2014, recebido em 2015-05-08) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 2.20 contra 0.64, 2 negócios e 200 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 24268 v5 2013-02-15 | PN FRE 24268 v5 2013-02-15",
+   "classes_que_mudam": "ON (CTKA3) passa_a_preco_da_mais_liquida q=6120851 2.2000->0.6400, 4 de 11 meses, 2 negócios no mês, último negócio 2014-01-14",
+   "variacao": -0.508754,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005150",
+   "ano_mes": "2014-07",
+   "documento": "FRE 34031 v4 ref 2013 recebido 2014-01-17, tabela direito_acao de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DHBIACNOR, DHBIACNPR em toda a janela (COTAHIST 2013-08 a 2014-07); o preço de referência (1.8) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 34031 v4, de 2014-01-17), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 34031 v4 (referência 2013, recebido em 2014-01-17) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 19.00 contra 1.80, 3 negócios e 600 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 34031 v4 2014-01-17 | PN FRE 34031 v4 2014-01-17",
+   "classes_que_mudam": "ON (DHBI3) passa_a_preco_da_mais_liquida q=1448007 19.0000->1.8000, 0 de 11 meses, 3 negócios no mês, último negócio 2014-07-24",
+   "variacao": -0.767277,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005150",
+   "ano_mes": "2014-08",
+   "documento": "FRE 34031 v4 ref 2013 recebido 2014-01-17, tabela direito_acao de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DHBIACNOR, DHBIACNPR em toda a janela (COTAHIST 2013-09 a 2014-08); o preço de referência (1.8) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 34031 v4, de 2014-01-17), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 34031 v4 (referência 2013, recebido em 2014-01-17) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 19.00 contra 1.80, preço carregado do último negócio, em 2014-07-24.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 34031 v4 2014-01-17 | PN FRE 34031 v4 2014-01-17",
+   "classes_que_mudam": "ON (DHBI3) passa_a_preco_da_mais_liquida q=1448007 19.0000->1.8000, 1 de 11 meses, 0 negócios no mês, último negócio 2014-07-24",
+   "variacao": -0.767277,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005150",
+   "ano_mes": "2014-09",
+   "documento": "FRE 34031 v4 ref 2013 recebido 2014-01-17, tabela direito_acao de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DHBIACNOR, DHBIACNPR em toda a janela (COTAHIST 2013-10 a 2014-09); o preço de referência (1.6) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 34031 v4, de 2014-01-17), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 34031 v4 (referência 2013, recebido em 2014-01-17) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 19.00 contra 1.60, preço carregado do último negócio, em 2014-07-24.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 34031 v4 2014-01-17 | PN FRE 34031 v4 2014-01-17",
+   "classes_que_mudam": "ON (DHBI3) passa_a_preco_da_mais_liquida q=1448007 19.0000->1.6000, 1 de 11 meses, 0 negócios no mês, último negócio 2014-07-24",
+   "variacao": -0.789571,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2012-05",
+   "documento": "FRE 17093 v5 ref 2011 recebido 2012-05-09, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DOHLACNOR, DOHLACNPR em toda a janela (COTAHIST 2011-06 a 2012-05); o preço de referência (3.2) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 17093 v5, de 2012-05-09), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 17093 v5 (referência 2011, recebido em 2012-05-09) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 2.01 contra 3.20, 1 negócios e 100 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 17093 v5 2012-05-09 | PN FRE 17093 v5 2012-05-09",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=36311880 2.0100->3.2000, 2 de 11 meses, 1 negócios no mês, último negócio 2012-05-15",
+   "variacao": 0.365683,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2013-08",
+   "documento": "FRE 26773 v3 ref 2012 recebido 2013-05-07, tabela direito_acao de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2012.ZIP e COTAHIST_A2013.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DOHLACNOR, DOHLACNPR em toda a janela (COTAHIST 2012-09 a 2013-08); o preço de referência (4.24) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 26773 v3, de 2013-05-07), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 26773 v3 (referência 2012, recebido em 2013-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 3.04 contra 4.24, preço carregado do último negócio, em 2013-07-12.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    },
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 26773 v3 2013-05-07 | PN FRE 26773 v3 2013-05-07",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=36311880 3.0400->4.2400, 1 de 11 meses, 0 negócios no mês, último negócio 2013-07-12",
+   "variacao": 0.255943,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2013-09",
+   "documento": "FRE 26773 v3 ref 2012 recebido 2013-05-07, tabela direito_acao de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2012.ZIP e COTAHIST_A2013.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DOHLACNOR, DOHLACNPR em toda a janela (COTAHIST 2012-10 a 2013-09); o preço de referência (5.03) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 26773 v3, de 2013-05-07), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 26773 v3 (referência 2012, recebido em 2013-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 3.04 contra 5.03, preço carregado do último negócio, em 2013-07-12.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    },
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 26773 v3 2013-05-07 | PN FRE 26773 v3 2013-05-07",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=36311880 3.0400->5.0300, 1 de 11 meses, 0 negócios no mês, último negócio 2013-07-12",
+   "variacao": 0.398343,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2014-05",
+   "documento": "FRE 36850 v2 ref 2013 recebido 2014-05-07, tabela direito_acao de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DOHLACNOR, DOHLACNPR em toda a janela (COTAHIST 2013-06 a 2014-05); o preço de referência (6.05) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 36850 v2, de 2014-05-07), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 36850 v2 (referência 2013, recebido em 2014-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 4.26 contra 6.05, preço carregado do último negócio, em 2014-04-03.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 36850 v2 2014-05-07 | PN FRE 36850 v2 2014-05-07",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=43574256 4.2583->6.0500, 3 de 11 meses, 0 negócios no mês, último negócio 2014-04-03",
+   "variacao": 0.271029,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2020-12",
+   "documento": "FRE 86842 v4 ref 2019 recebido 2019-08-16, tabela direito_acao de fre_cia_aberta_2019.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DOHLACNOR, DOHLACNPR em toda a janela (COTAHIST 2020-01 a 2020-12); o preço de referência (5.29) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 98312 v1, de 2020-09-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 86842 v4 (referência 2019, recebido em 2019-08-16) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 20.00 contra 5.29, 205 negócios e 24100 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98312 v1 2020-09-30 | PN ITR 98312 v1 2020-09-30",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 20.0000->5.2900, 6 de 11 meses, 205 negócios no mês, último negócio 2020-12-29",
+   "variacao": -0.666915,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2021-03",
+   "documento": "FRE 109025 v2 ref 2021 recebido 2021-10-14, tabela direito_acao de fre_cia_aberta_2021.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DOHLACNOR, DOHLACNPR em toda a janela (COTAHIST 2020-04 a 2021-03); o preço de referência (5.56) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (DFP 102343 v1, de 2020-12-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 109025 v2 (referência 2021, recebido em 2021-10-14) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 27.67 contra 5.56, 60 negócios e 6000 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON DFP 102343 v1 2020-12-31 | PN DFP 102343 v1 2020-12-31",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 27.6700->5.5600, 8 de 11 meses, 60 negócios no mês, último negócio 2021-03-30",
+   "variacao": -0.741156,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2022-05",
+   "documento": "FRE 109025 v2 ref 2021 recebido 2021-10-14, tabela direito_acao de fre_cia_aberta_2021.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries DOHLACNOR, DOHLACNPR em toda a janela (COTAHIST 2021-06 a 2022-05); o preço de referência (5.75) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 115031 v1, de 2022-03-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 109025 v2 (referência 2021, recebido em 2021-10-14) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 19.00 contra 5.75, preço carregado do último negócio, em 2022-03-03.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 115031 v1 2022-03-31 | PN ITR 115031 v1 2022-03-31",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 19.0000->5.7500, 8 de 11 meses, 0 negócios no mês, último negócio 2022-03-03",
+   "variacao": -0.623951,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006211",
+   "ano_mes": "2012-03",
+   "documento": "FRE 26373 v13 ref 2012 recebido 2013-04-29, tabela direito_acao de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries FRASACNOR, FRASACNPR em toda a janela (COTAHIST 2011-04 a 2012-03); o preço de referência (3.54) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (DFP 14527 v1, de 2011-12-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 26373 v13 (referência 2012, recebido em 2013-04-29) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 17.00 contra 3.54, 8 negócios e 800 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON DFP 14527 v1 2011-12-31 | PN DFP 14527 v1 2011-12-31",
+   "classes_que_mudam": "ON (FRAS3) passa_a_preco_da_mais_liquida q=66174000 17.0000->3.5400, 1 de 11 meses, 8 negócios no mês, último negócio 2012-03-07",
+   "variacao": -0.715633,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006211",
+   "ano_mes": "2012-04",
+   "documento": "FRE 16001 v9 ref 2011 recebido 2012-04-04, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries FRASACNOR, FRASACNPR em toda a janela (COTAHIST 2011-05 a 2012-04); o preço de referência (3.58) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 16001 v9, de 2012-04-04), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 16001 v9 (referência 2011, recebido em 2012-04-04) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 16.99 contra 3.58, 9 negócios e 1000 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16001 v9 2012-04-04 | PN FRE 16001 v9 2012-04-04",
+   "classes_que_mudam": "ON (FRAS3) passa_a_preco_da_mais_liquida q=66174350 16.9900->3.5800, 2 de 11 meses, 9 negócios no mês, último negócio 2012-04-10",
+   "variacao": -0.712581,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006211",
+   "ano_mes": "2012-05",
+   "documento": "FRE 16001 v9 ref 2011 recebido 2012-04-04, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries FRASACNOR, FRASACNPR em toda a janela (COTAHIST 2011-06 a 2012-05); o preço de referência (3.53) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 16001 v9, de 2012-04-04), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 16001 v9 (referência 2011, recebido em 2012-04-04) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 12.10 contra 3.53, 15 negócios e 1700 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16001 v9 2012-04-04 | PN FRE 16001 v9 2012-04-04",
+   "classes_que_mudam": "ON (FRAS3) passa_a_preco_da_mais_liquida q=66174350 12.1000->3.5300, 3 de 11 meses, 15 negócios no mês, último negócio 2012-05-17",
+   "variacao": -0.616397,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006211",
+   "ano_mes": "2012-06",
+   "documento": "FRE 16001 v9 ref 2011 recebido 2012-04-04, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries FRASACNOR, FRASACNPR em toda a janela (COTAHIST 2011-07 a 2012-06); o preço de referência (3.8) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 16001 v9, de 2012-04-04), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 16001 v9 (referência 2011, recebido em 2012-04-04) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 12.10 contra 3.80, preço carregado do último negócio, em 2012-05-17.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16001 v9 2012-04-04 | PN FRE 16001 v9 2012-04-04",
+   "classes_que_mudam": "ON (FRAS3) passa_a_preco_da_mais_liquida q=66174350 12.1000->3.8000, 4 de 11 meses, 0 negócios no mês, último negócio 2012-05-17",
+   "variacao": -0.591113,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006211",
+   "ano_mes": "2012-07",
+   "documento": "FRE 16001 v9 ref 2011 recebido 2012-04-04, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries FRASACNOR, FRASACNPR em toda a janela (COTAHIST 2011-08 a 2012-07); o preço de referência (3.84) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 16001 v9, de 2012-04-04), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 16001 v9 (referência 2011, recebido em 2012-04-04) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 12.10 contra 3.84, preço carregado do último negócio, em 2012-05-17.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16001 v9 2012-04-04 | PN FRE 16001 v9 2012-04-04",
+   "classes_que_mudam": "ON (FRAS3) passa_a_preco_da_mais_liquida q=66174350 12.1000->3.8400, 4 de 11 meses, 0 negócios no mês, último negócio 2012-05-17",
+   "variacao": -0.587409,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2010-12",
+   "documento": "FRE 1598 v1 ref 2010 recebido 2010-07-09, tabela direito_acao de fre_cia_aberta_2010.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2010.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2010-01 a 2010-12); o preço de referência (0.45) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 1598 v1, de 2010-07-09), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 1598 v1 (referência 2010, recebido em 2010-07-09) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 8.00 contra 0.45, preço carregado do último negócio, em 2010-11-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 1598 v1 2010-07-09 | PN FRE 1598 v1 2010-07-09",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 8.0000->0.4500, 4 de 11 meses, 0 negócios no mês, último negócio 2010-11-30",
+   "variacao": -0.849216,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2011-01",
+   "documento": "FRE 1598 v1 ref 2010 recebido 2010-07-09, tabela direito_acao de fre_cia_aberta_2010.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2010-02 a 2011-01); o preço de referência (0.45) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 1598 v1, de 2010-07-09), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 1598 v1 (referência 2010, recebido em 2010-07-09) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 8.00 contra 0.45, preço carregado do último negócio, em 2010-11-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 1598 v1 2010-07-09 | PN FRE 1598 v1 2010-07-09",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 8.0000->0.4500, 4 de 11 meses, 0 negócios no mês, último negócio 2010-11-30",
+   "variacao": -0.849216,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2011-02",
+   "documento": "FRE 1598 v1 ref 2010 recebido 2010-07-09, tabela direito_acao de fre_cia_aberta_2010.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2010-03 a 2011-02); o preço de referência (0.47) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 1598 v1, de 2010-07-09), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 1598 v1 (referência 2010, recebido em 2010-07-09) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 8.00 contra 0.47, preço carregado do último negócio, em 2010-11-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 1598 v1 2010-07-09 | PN FRE 1598 v1 2010-07-09",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 8.0000->0.4700, 4 de 11 meses, 0 negócios no mês, último negócio 2010-11-30",
+   "variacao": -0.843213,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2011-06",
+   "documento": "FRE 9764 v1 ref 2011 recebido 2011-06-17, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2010-07 a 2011-06); o preço de referência (1.24) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 9764 v1, de 2011-06-17), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 9764 v1 (referência 2011, recebido em 2011-06-17) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 7.99 contra 1.24, 1 negócios e 1000 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 9764 v1 2011-06-17 | PN FRE 9764 v1 2011-06-17",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 7.9900->1.2400, 3 de 11 meses, 1 negócios no mês, último negócio 2011-06-28",
+   "variacao": -0.646306,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2011-07",
+   "documento": "FRE 9764 v1 ref 2011 recebido 2011-06-17, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2010-08 a 2011-07); o preço de referência (0.85) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 9764 v1, de 2011-06-17), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 9764 v1 (referência 2011, recebido em 2011-06-17) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 6.99 contra 0.85, 8 negócios e 10000 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 9764 v1 2011-06-17 | PN FRE 9764 v1 2011-06-17",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 6.9900->0.8500, 4 de 11 meses, 8 negócios no mês, último negócio 2011-07-25",
+   "variacao": -0.708014,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2012-08",
+   "documento": "FRE 20299 v1 ref 2012 recebido 2012-08-10, tabela direito_acao de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2011-09 a 2012-08); o preço de referência (0.23) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 20299 v1, de 2012-08-10), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 20299 v1 (referência 2012, recebido em 2012-08-10) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 1.06 contra 0.23, 1 negócios e 1000 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 20299 v1 2012-08-10 | PN FRE 20299 v1 2012-08-10",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 1.0600->0.2300, 6 de 11 meses, 1 negócios no mês, último negócio 2012-08-29",
+   "variacao": -0.547793,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2012-09",
+   "documento": "FRE 20299 v1 ref 2012 recebido 2012-08-10, tabela direito_acao de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2011-10 a 2012-09); o preço de referência (0.23) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 20299 v1, de 2012-08-10), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 20299 v1 (referência 2012, recebido em 2012-08-10) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 1.01 contra 0.23, 1 negócios e 1000 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 20299 v1 2012-08-10 | PN FRE 20299 v1 2012-08-10",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 1.0100->0.2300, 6 de 11 meses, 1 negócios no mês, último negócio 2012-09-17",
+   "variacao": -0.532361,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2012-10",
+   "documento": "FRE 20299 v1 ref 2012 recebido 2012-08-10, tabela direito_acao de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2011-11 a 2012-10); o preço de referência (0.2) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 20299 v1, de 2012-08-10), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 20299 v1 (referência 2012, recebido em 2012-08-10) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 1.01 contra 0.20, preço carregado do último negócio, em 2012-09-17.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 20299 v1 2012-08-10 | PN FRE 20299 v1 2012-08-10",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 1.0100->0.2000, 6 de 11 meses, 0 negócios no mês, último negócio 2012-09-17",
+   "variacao": -0.576184,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2012-11",
+   "documento": "FRE 20299 v1 ref 2012 recebido 2012-08-10, tabela direito_acao de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2011-12 a 2012-11); o preço de referência (0.17) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 20299 v1, de 2012-08-10), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 20299 v1 (referência 2012, recebido em 2012-08-10) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 1.01 contra 0.17, preço carregado do último negócio, em 2012-09-17.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 20299 v1 2012-08-10 | PN FRE 20299 v1 2012-08-10",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=5135950 1.0100->0.1700, 6 de 11 meses, 0 negócios no mês, último negócio 2012-09-17",
+   "variacao": -0.623872,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2019-08",
+   "documento": "FRE 82773 v2 ref 2018 recebido 2019-05-07, tabela direito_acao de fre_cia_aberta_2018.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2018.ZIP e COTAHIST_A2019.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2018-09 a 2019-08); o preço de referência (9.59) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 82773 v2, de 2019-05-07), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 82773 v2 (referência 2018, recebido em 2019-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 4.01 contra 9.59, 1 negócios e 1600 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    },
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 82773 v2 2019-05-07 | PN FRE 82773 v2 2019-05-07",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 4.0100->9.5900, 0 de 11 meses, 1 negócios no mês, último negócio 2019-08-29",
+   "variacao": 0.242729,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2021-06",
+   "documento": "FRE 103575 v2 ref 2020 recebido 2021-05-07, tabela direito_acao de fre_cia_aberta_2020.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2020-07 a 2021-06); o preço de referência (12.83) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 103575 v2, de 2021-05-07), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 103575 v2 (referência 2020, recebido em 2021-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 120.00 contra 12.83, 47 negócios e 5200 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 103575 v2 2021-05-07 | PN FRE 103575 v2 2021-05-07",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 120.0000->12.8300, 0 de 11 meses, 47 negócios no mês, último negócio 2021-06-29",
+   "variacao": -0.737118,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2021-07",
+   "documento": "FRE 103575 v2 ref 2020 recebido 2021-05-07, tabela direito_acao de fre_cia_aberta_2020.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2020-08 a 2021-07); o preço de referência (15.06) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 103575 v2, de 2021-05-07), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 103575 v2 (referência 2020, recebido em 2021-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 120.00 contra 15.06, preço carregado do último negócio, em 2021-06-29.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 103575 v2 2021-05-07 | PN FRE 103575 v2 2021-05-07",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 120.0000->15.0600, 1 de 11 meses, 0 negócios no mês, último negócio 2021-06-29",
+   "variacao": -0.700516,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2021-08",
+   "documento": "FRE 103575 v2 ref 2020 recebido 2021-05-07, tabela direito_acao de fre_cia_aberta_2020.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2020-09 a 2021-08); o preço de referência (14.39) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 107872 v1, de 2021-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 103575 v2 (referência 2020, recebido em 2021-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 120.00 contra 14.39, preço carregado do último negócio, em 2021-06-29.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 107872 v1 2021-06-30 | PN ITR 107872 v1 2021-06-30",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 120.0000->14.3900, 1 de 11 meses, 0 negócios no mês, último negócio 2021-06-29",
+   "variacao": -0.711285,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2021-09",
+   "documento": "FRE 103575 v2 ref 2020 recebido 2021-05-07, tabela direito_acao de fre_cia_aberta_2020.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2020-10 a 2021-09); o preço de referência (12.72) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 107872 v1, de 2021-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 103575 v2 (referência 2020, recebido em 2021-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 96.00 contra 12.72, 4 negócios e 400 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 107872 v1 2021-06-30 | PN ITR 107872 v1 2021-06-30",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 96.0000->12.7200, 1 de 11 meses, 4 negócios no mês, último negócio 2021-09-14",
+   "variacao": -0.687282,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2021-10",
+   "documento": "FRE 103575 v2 ref 2020 recebido 2021-05-07, tabela direito_acao de fre_cia_aberta_2020.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2020-11 a 2021-10); o preço de referência (12.1) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 107872 v1, de 2021-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 103575 v2 (referência 2020, recebido em 2021-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 96.00 contra 12.10, preço carregado do último negócio, em 2021-09-14.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 107872 v1 2021-06-30 | PN ITR 107872 v1 2021-06-30",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 96.0000->12.1000, 2 de 11 meses, 0 negócios no mês, último negócio 2021-09-14",
+   "variacao": -0.699482,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2021-11",
+   "documento": "FRE 103575 v2 ref 2020 recebido 2021-05-07, tabela direito_acao de fre_cia_aberta_2020.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2020-12 a 2021-11); o preço de referência (14.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 109979 v1, de 2021-09-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 103575 v2 (referência 2020, recebido em 2021-05-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 96.00 contra 14.00, preço carregado do último negócio, em 2021-09-14.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 109979 v1 2021-09-30 | PN ITR 109979 v1 2021-09-30",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 96.0000->14.0000, 2 de 11 meses, 0 negócios no mês, último negócio 2021-09-14",
+   "variacao": -0.662862,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2022-08",
+   "documento": "FRE 114501 v5 ref 2021 recebido 2022-05-06, tabela direito_acao de fre_cia_aberta_2021.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2021-09 a 2022-08); o preço de referência (4.87) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 119813 v1, de 2022-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 114501 v5 (referência 2021, recebido em 2022-05-06) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 96.00 contra 4.87, 4 negócios e 400 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 119813 v1 2022-06-30 | PN ITR 119813 v1 2022-06-30",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 96.0000->4.8700, 1 de 11 meses, 4 negócios no mês, último negócio 2022-08-12",
+   "variacao": -0.862665,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2022-09",
+   "documento": "FRE 114501 v5 ref 2021 recebido 2022-05-06, tabela direito_acao de fre_cia_aberta_2021.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2021-10 a 2022-09); o preço de referência (4.55) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 119813 v1, de 2022-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 114501 v5 (referência 2021, recebido em 2022-05-06) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 96.00 contra 4.55, preço carregado do último negócio, em 2022-08-12.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 119813 v1 2022-06-30 | PN ITR 119813 v1 2022-06-30",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 96.0000->4.5500, 1 de 11 meses, 0 negócios no mês, último negócio 2022-08-12",
+   "variacao": -0.870915,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2022-10",
+   "documento": "FRE 114501 v5 ref 2021 recebido 2022-05-06, tabela direito_acao de fre_cia_aberta_2021.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries HETAACNOR, HETAACNPR em toda a janela (COTAHIST 2021-11 a 2022-10); o preço de referência (4.18) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 119813 v1, de 2022-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 114501 v5 (referência 2021, recebido em 2022-05-06) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 96.00 contra 4.18, preço carregado do último negócio, em 2022-08-12.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 119813 v1 2022-06-30 | PN ITR 119813 v1 2022-06-30",
+   "classes_que_mudam": "ON (HETA3) passa_a_preco_da_mais_liquida q=171198 96.0000->4.1800, 1 de 11 meses, 0 negócios no mês, último negócio 2022-08-12",
+   "variacao": -0.88058,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2020-06",
+   "documento": "FRE 103299 v2 ref 2020 recebido 2021-05-03, tabela direito_acao de fre_cia_aberta_2020.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries TXRXACNOR, TXRXACNPR em toda a janela (COTAHIST 2019-07 a 2020-06); o preço de referência (11.5) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 83818 v5, de 2019-05-16), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 103299 v2 (referência 2020, recebido em 2021-05-03) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 159.89 contra 11.50, 435 negócios e 51300 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 83818 v5 2019-05-16 | PN FRE 83818 v5 2019-05-16",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456603 159.8900->11.5000, 8 de 11 meses, 435 negócios no mês, último negócio 2020-06-19",
+   "variacao": -0.815252,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2022-05",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31, tabela direito_acao de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries TXRXACNOR, TXRXACNPR em toda a janela (COTAHIST 2021-06 a 2022-05); o preço de referência (6.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 116205 v1, de 2022-05-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 116205 v1 (referência 2022, recebido em 2022-05-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 27.29 contra 6.00, 5 negócios e 500 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 116205 v1 2022-05-31 | PN FRE 116205 v1 2022-05-31",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456603 27.2900->6.0000, 8 de 11 meses, 5 negócios no mês, último negócio 2022-05-23",
+   "variacao": -0.548221,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2022-07",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31, tabela direito_acao de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries TXRXACNOR, TXRXACNPR em toda a janela (COTAHIST 2021-08 a 2022-07); o preço de referência (4.32) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 116205 v1, de 2022-05-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 116205 v1 (referência 2022, recebido em 2022-05-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 22.96 contra 4.32, 3 negócios e 300 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 116205 v1 2022-05-31 | PN FRE 116205 v1 2022-05-31",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456603 22.9600->4.3200, 8 de 11 meses, 3 negócios no mês, último negócio 2022-07-28",
+   "variacao": -0.596057,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2022-08",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31, tabela direito_acao de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries TXRXACNOR, TXRXACNPR em toda a janela (COTAHIST 2021-09 a 2022-08); o preço de referência (5.09) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 119886 v1, de 2022-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 116205 v1 (referência 2022, recebido em 2022-05-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 22.99 contra 5.09, 3 negócios e 300 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 119886 v1 2022-06-30 | PN ITR 119886 v1 2022-06-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 22.9900->5.0900, 8 de 11 meses, 3 negócios no mês, último negócio 2022-08-23",
+   "variacao": -0.545916,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2022-09",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31, tabela direito_acao de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries TXRXACNOR, TXRXACNPR em toda a janela (COTAHIST 2021-10 a 2022-09); o preço de referência (4.4) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 119886 v1, de 2022-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 116205 v1 (referência 2022, recebido em 2022-05-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 19.00 contra 4.40, 3 negócios e 300 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 119886 v1 2022-06-30 | PN ITR 119886 v1 2022-06-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 19.0000->4.4000, 8 de 11 meses, 3 negócios no mês, último negócio 2022-09-29",
+   "variacao": -0.531477,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2022-10",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31, tabela direito_acao de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries TXRXACNOR, TXRXACNPR em toda a janela (COTAHIST 2021-11 a 2022-10); o preço de referência (3.99) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 119886 v1, de 2022-06-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 116205 v1 (referência 2022, recebido em 2022-05-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 16.21 contra 3.99, 3 negócios e 300 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 119886 v1 2022-06-30 | PN ITR 119886 v1 2022-06-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 16.2100->3.9900, 8 de 11 meses, 3 negócios no mês, último negócio 2022-10-05",
+   "variacao": -0.511483,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2022-12",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31, tabela direito_acao de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries TXRXACNOR, TXRXACNPR em toda a janela (COTAHIST 2022-01 a 2022-12); o preço de referência (3.24) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (ITR 122296 v2, de 2022-09-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 116205 v1 (referência 2022, recebido em 2022-05-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 16.21 contra 3.24, preço carregado do último negócio, em 2022-10-05.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 122296 v2 2022-09-30 | PN ITR 122296 v2 2022-09-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 16.2100->3.2400, 8 de 11 meses, 0 negócios no mês, último negócio 2022-10-05",
+   "variacao": -0.577794,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_008605",
+   "ano_mes": "2016-02",
+   "documento": "FRE 52289 v3 ref 2015 recebido 2015-12-02, tabela direito_acao de fre_cia_aberta_2015.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MTIGACNOR, MTIGACNPR em toda a janela (COTAHIST 2015-03 a 2016-02); o preço de referência (0.83) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 52289 v3, de 2015-12-02), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 52289 v3 (referência 2015, recebido em 2015-12-02) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 4.20 contra 0.83, 2 negócios e 200 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 52289 v3 2015-12-02 | PN FRE 52289 v3 2015-12-02",
+   "classes_que_mudam": "ON (MTIG3) passa_a_preco_da_mais_liquida q=2083440 4.2000->0.8300, 6 de 11 meses, 2 negócios no mês, último negócio 2016-02-17",
+   "variacao": -0.575085,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_008605",
+   "ano_mes": "2016-04",
+   "documento": "FRE 52289 v3 ref 2015 recebido 2015-12-02, tabela direito_acao de fre_cia_aberta_2015.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MTIGACNOR, MTIGACNPR em toda a janela (COTAHIST 2015-05 a 2016-04); o preço de referência (0.98) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 52289 v3, de 2015-12-02), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 52289 v3 (referência 2015, recebido em 2015-12-02) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 5.21 contra 0.98, 3 negócios e 400 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 52289 v3 2015-12-02 | PN FRE 52289 v3 2015-12-02",
+   "classes_que_mudam": "ON (MTIG3) passa_a_preco_da_mais_liquida q=2083440 5.2100->0.9800, 6 de 11 meses, 3 negócios no mês, último negócio 2016-04-01",
+   "variacao": -0.589958,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011070",
+   "ano_mes": "2013-03",
+   "documento": "FRE 37094 v8 ref 2013 recebido 2014-05-09, tabela direito_acao de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2012.ZIP e COTAHIST_A2013.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries SGASACNOR, SGASACNPR, WLMMACNOR, WLMMACNPR em toda a janela (COTAHIST 2012-04 a 2013-03); o preço de referência (89.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 18035 v3, de 2012-05-18), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 37094 v8 (referência 2013, recebido em 2014-05-09) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 56.00 contra 89.00, preço carregado do último negócio, em 2013-01-03.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    },
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 18035 v3 2012-05-18 | PN FRE 18035 v3 2012-05-18",
+   "classes_que_mudam": "ON (SGAS3) passa_a_preco_da_mais_liquida q=3314244 56.0000->89.0000, 5 de 11 meses, 0 negócios no mês, último negócio 2013-01-03",
+   "variacao": 0.202984,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011975",
+   "ano_mes": "2018-11",
+   "documento": "FRE 74445 v4 ref 2017 recebido 2018-05-14, tabela direito_acao de fre_cia_aberta_2017.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2017.ZIP e COTAHIST_A2018.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries AZEVACNOR, AZEVACNPR em toda a janela (COTAHIST 2017-12 a 2018-11); o preço de referência (1.43) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 55528 v2, de 2016-05-04), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 74445 v4 (referência 2017, recebido em 2018-05-14) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 9.00 contra 1.43, 16 negócios e 3100 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    },
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55528 v2 2016-05-04 | PN FRE 55528 v2 2016-05-04",
+   "classes_que_mudam": "ON (AZEV3) passa_a_preco_da_mais_liquida q=9000000 9.0000->1.4300, 3 de 11 meses, 16 negócios no mês, último negócio 2018-11-06",
+   "variacao": -0.63828,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011975",
+   "ano_mes": "2018-12",
+   "documento": "FRE 74445 v4 ref 2017 recebido 2018-05-14, tabela direito_acao de fre_cia_aberta_2017.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2018.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries AZEVACNOR, AZEVACNPR em toda a janela (COTAHIST 2018-01 a 2018-12); o preço de referência (0.97) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 55528 v2, de 2016-05-04), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 74445 v4 (referência 2017, recebido em 2018-05-14) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 9.00 contra 0.97, 1 negócios e 100 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55528 v2 2016-05-04 | PN FRE 55528 v2 2016-05-04",
+   "classes_que_mudam": "ON (AZEV3) passa_a_preco_da_mais_liquida q=9000000 9.0000->0.9700, 4 de 11 meses, 1 negócios no mês, último negócio 2018-12-26",
+   "variacao": -0.734004,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011975",
+   "ano_mes": "2019-01",
+   "documento": "FRE 95776 v4 ref 2019 recebido 2020-08-07, tabela direito_acao de fre_cia_aberta_2019.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2018.ZIP e COTAHIST_A2019.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries AZEVACNOR, AZEVACNPR em toda a janela (COTAHIST 2018-02 a 2019-01); o preço de referência (1.19) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 55528 v2, de 2016-05-04), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 95776 v4 (referência 2019, recebido em 2020-08-07) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 6.50 contra 1.19, 26 negócios e 3500 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    },
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55528 v2 2016-05-04 | PN FRE 55528 v2 2016-05-04",
+   "classes_que_mudam": "ON (AZEV3) passa_a_preco_da_mais_liquida q=9000000 6.5000->1.1900, 5 de 11 meses, 26 negócios no mês, último negócio 2019-01-18",
+   "variacao": -0.597973,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-04",
+   "documento": "FRE 53319 v5 ref 2015 recebido 2016-02-11, tabela direito_acao de fre_cia_aberta_2015.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MWETACNOR, MWETACNPR em toda a janela (COTAHIST 2014-05 a 2015-04); o preço de referência (0.44) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 36822 v5, de 2014-05-07), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 53319 v5 (referência 2015, recebido em 2016-02-11) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 2.00 contra 0.44, 2 negócios e 700 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 36822 v5 2014-05-07 | PN FRE 36822 v5 2014-05-07",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=6860012 2.0000->0.4400, 0 de 11 meses, 2 negócios no mês, último negócio 2015-04-28",
+   "variacao": -0.541667,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-05",
+   "documento": "FRE 46812 v5 ref 2014 recebido 2015-05-11, tabela direito_acao de fre_cia_aberta_2014.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MWETACNOR, MWETACNPR em toda a janela (COTAHIST 2014-06 a 2015-05); o preço de referência (0.39) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 46812 v5, de 2015-05-11), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 46812 v5 (referência 2014, recebido em 2015-05-11) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 2.00 contra 0.39, preço carregado do último negócio, em 2015-04-28.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 46812 v5 2015-05-11 | PN FRE 46812 v5 2015-05-11",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=6860012 2.0000->0.3900, 1 de 11 meses, 0 negócios no mês, último negócio 2015-04-28",
+   "variacao": -0.579137,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-06",
+   "documento": "FRE 46812 v5 ref 2014 recebido 2015-05-11, tabela direito_acao de fre_cia_aberta_2014.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MWETACNOR, MWETACNPR em toda a janela (COTAHIST 2014-07 a 2015-06); o preço de referência (0.42) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 46812 v5, de 2015-05-11), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 46812 v5 (referência 2014, recebido em 2015-05-11) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 2.00 contra 0.42, 1 negócios e 100 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 46812 v5 2015-05-11 | PN FRE 46812 v5 2015-05-11",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=6860012 2.0000->0.4200, 1 de 11 meses, 1 negócios no mês, último negócio 2015-06-05",
+   "variacao": -0.556338,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-07",
+   "documento": "FRE 46812 v5 ref 2014 recebido 2015-05-11, tabela direito_acao de fre_cia_aberta_2014.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MWETACNOR, MWETACNPR em toda a janela (COTAHIST 2014-08 a 2015-07); o preço de referência (0.42) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 46812 v5, de 2015-05-11), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 46812 v5 (referência 2014, recebido em 2015-05-11) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 2.00 contra 0.42, preço carregado do último negócio, em 2015-06-05.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 46812 v5 2015-05-11 | PN FRE 46812 v5 2015-05-11",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=6860012 2.0000->0.4200, 2 de 11 meses, 0 negócios no mês, último negócio 2015-06-05",
+   "variacao": -0.556338,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-08",
+   "documento": "FRE 46812 v5 ref 2014 recebido 2015-05-11, tabela direito_acao de fre_cia_aberta_2014.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MWETACNOR, MWETACNPR em toda a janela (COTAHIST 2014-09 a 2015-08); o preço de referência (0.3) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 46812 v5, de 2015-05-11), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 46812 v5 (referência 2014, recebido em 2015-05-11) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 2.00 contra 0.30, preço carregado do último negócio, em 2015-06-05.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 46812 v5 2015-05-11 | PN FRE 46812 v5 2015-05-11",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=6860012 2.0000->0.3000, 2 de 11 meses, 0 negócios no mês, último negócio 2015-06-05",
+   "variacao": -0.653846,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_013285",
+   "ano_mes": "2014-08",
+   "documento": "FRE 37080 v6 ref 2013 recebido 2014-05-09, tabela direito_acao de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries JOPAACNOR, JOPAACNPR em toda a janela (COTAHIST 2013-09 a 2014-08); o preço de referência (20.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 37080 v6, de 2014-05-09), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 37080 v6 (referência 2013, recebido em 2014-05-09) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 16.50 contra 20.00, preço carregado do último negócio, em 2014-06-03.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 37080 v6 2014-05-09 | PN FRE 37080 v6 2014-05-09",
+   "classes_que_mudam": "ON (JOPA3) passa_a_preco_da_mais_liquida q=10450993 16.5000->20.0000, 7 de 11 meses, 0 negócios no mês, último negócio 2014-06-03",
+   "variacao": 0.208938,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2011-09",
+   "documento": "FRE 7660 v9 ref 2010 recebido 2011-05-12, tabela direito_acao de fre_cia_aberta_2010.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CEPEACNOR, CEPEACNPA em toda a janela (COTAHIST 2010-10 a 2011-09); o preço de referência (43.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 7660 v9, de 2011-05-12), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 7660 v9 (referência 2010, recebido em 2011-05-12) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 21.50 contra 43.00, preço carregado do último negócio, em 2011-08-08.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 7660 v9 2011-05-12 | PN FRE 7660 v9 2011-05-12",
+   "classes_que_mudam": "ON (CEPE3) passa_a_preco_da_mais_liquida q=66302693 21.5000->43.0000, 1 de 11 meses, 0 negócios no mês, último negócio 2011-08-08",
+   "variacao": 0.800575,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2011-10",
+   "documento": "FRE 7660 v9 ref 2010 recebido 2011-05-12, tabela direito_acao de fre_cia_aberta_2010.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CEPEACNOR, CEPEACNPA em toda a janela (COTAHIST 2010-11 a 2011-10); o preço de referência (43.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 7660 v9, de 2011-05-12), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 7660 v9 (referência 2010, recebido em 2011-05-12) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 21.50 contra 43.00, preço carregado do último negócio, em 2011-08-08.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 7660 v9 2011-05-12 | PN FRE 7660 v9 2011-05-12",
+   "classes_que_mudam": "ON (CEPE3) passa_a_preco_da_mais_liquida q=66302693 21.5000->43.0000, 1 de 11 meses, 0 negócios no mês, último negócio 2011-08-08",
+   "variacao": 0.800745,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2012-06",
+   "documento": "FRE 16399 v10 ref 2011 recebido 2012-04-24, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CEPEACNOR, CEPEACNPA em toda a janela (COTAHIST 2011-07 a 2012-06); o preço de referência (51.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 16399 v10, de 2012-04-24), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 16399 v10 (referência 2011, recebido em 2012-04-24) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 20.00 contra 51.00, preço carregado do último negócio, em 2012-05-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16399 v10 2012-04-24 | PN FRE 16399 v10 2012-04-24",
+   "classes_que_mudam": "ON (CEPE3) passa_a_preco_da_mais_liquida q=66302693 20.0000->51.0000, 2 de 11 meses, 0 negócios no mês, último negócio 2012-05-31",
+   "variacao": 1.178607,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2012-07",
+   "documento": "FRE 16399 v10 ref 2011 recebido 2012-04-24, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CEPEACNOR, CEPEACNPA, CEPEACNPB em toda a janela (COTAHIST 2011-08 a 2012-07); o preço de referência (48.6) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 16399 v10, de 2012-04-24), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 16399 v10 (referência 2011, recebido em 2012-04-24) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 20.00 contra 48.60, preço carregado do último negócio, em 2012-05-31; PNB 43.00 contra 48.60, preço carregado do último negócio, em 2012-05-23.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16399 v10 2012-04-24 | PN FRE 16399 v10 2012-04-24",
+   "classes_que_mudam": "ON (CEPE3) passa_a_preco_da_mais_liquida q=66302693 20.0000->48.6000, 2 de 11 meses, 0 negócios no mês, último negócio 2012-05-31; PNB (CEPE6) passa_a_preco_da_mais_liquida q=742441 43.0000->48.6000, 8 de 11 meses, 0 negócios no mês, último negócio 2012-05-23",
+   "variacao": 1.101213,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2012-10",
+   "documento": "FRE 16399 v10 ref 2011 recebido 2012-04-24, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CEPEACNOR, CEPEACNPA em toda a janela (COTAHIST 2011-11 a 2012-10); o preço de referência (30.21) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 16399 v10, de 2012-04-24), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 16399 v10 (referência 2011, recebido em 2012-04-24) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 24.53 contra 30.21, preço carregado do último negócio, em 2012-09-21.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16399 v10 2012-04-24 | PN FRE 16399 v10 2012-04-24",
+   "classes_que_mudam": "ON (CEPE3) passa_a_preco_da_mais_liquida q=66302693 24.5300->30.2100, 2 de 11 meses, 0 negócios no mês, último negócio 2012-09-21",
+   "variacao": 0.200592,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014605",
+   "ano_mes": "2017-03",
+   "documento": "FRE 63965 v8 ref 2016 recebido 2017-03-31, tabela direito_acao de fre_cia_aberta_2016.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CMGRACNOR, CMGRACNPR, ENMTACNOR, ENMTACNPR em toda a janela (COTAHIST 2016-04 a 2017-03); o preço de referência (14.5) é o da ON, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 63965 v8, de 2017-03-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 63965 v8 (referência 2016, recebido em 2017-03-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: PN 8.65 contra 14.50, 4 negócios e 2600 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 63965 v8 2017-03-31 | PN FRE 63965 v8 2017-03-31",
+   "classes_que_mudam": "PN (ENMT4) passa_a_preco_da_mais_liquida q=111546028 8.6500->14.5000, 7 de 11 meses, 4 negócios no mês, último negócio 2017-03-08",
+   "variacao": 0.359089,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014605",
+   "ano_mes": "2017-04",
+   "documento": "FRE 63965 v8 ref 2016 recebido 2017-03-31, tabela direito_acao de fre_cia_aberta_2016.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CMGRACNOR, CMGRACNPR, ENMTACNOR, ENMTACNPR em toda a janela (COTAHIST 2016-05 a 2017-04); o preço de referência (15.0) é o da ON, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 63965 v8, de 2017-03-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 63965 v8 (referência 2016, recebido em 2017-03-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: PN 8.65 contra 15.00, preço carregado do último negócio, em 2017-03-08.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 63965 v8 2017-03-31 | PN FRE 63965 v8 2017-03-31",
+   "classes_que_mudam": "PN (ENMT4) passa_a_preco_da_mais_liquida q=111546028 8.6500->15.0000, 7 de 11 meses, 0 negócios no mês, último negócio 2017-03-08",
+   "variacao": 0.383577,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014605",
+   "ano_mes": "2017-05",
+   "documento": "FRE 63965 v8 ref 2016 recebido 2017-03-31, tabela direito_acao de fre_cia_aberta_2016.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CMGRACNOR, CMGRACNPR, ENMTACNOR, ENMTACNPR em toda a janela (COTAHIST 2016-06 a 2017-05); o preço de referência (15.8) é o da ON, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 63965 v8, de 2017-03-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 63965 v8 (referência 2016, recebido em 2017-03-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: PN 8.50 contra 15.80, 2 negócios e 200 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 63965 v8 2017-03-31 | PN FRE 63965 v8 2017-03-31",
+   "classes_que_mudam": "PN (ENMT4) passa_a_preco_da_mais_liquida q=111546028 8.5000->15.8000, 6 de 11 meses, 2 negócios no mês, último negócio 2017-05-09",
+   "variacao": 0.433845,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014605",
+   "ano_mes": "2017-08",
+   "documento": "FRE 63965 v8 ref 2016 recebido 2017-03-31, tabela direito_acao de fre_cia_aberta_2016.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CMGRACNOR, CMGRACNPR, ENMTACNOR, ENMTACNPR em toda a janela (COTAHIST 2016-09 a 2017-08); o preço de referência (15.96) é o da ON, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 63965 v8, de 2017-03-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 63965 v8 (referência 2016, recebido em 2017-03-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: PN 8.51 contra 15.96, 1 negócios e 300 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 63965 v8 2017-03-31 | PN FRE 63965 v8 2017-03-31",
+   "classes_que_mudam": "PN (ENMT4) passa_a_preco_da_mais_liquida q=111546028 8.5100->15.9600, 6 de 11 meses, 1 negócios no mês, último negócio 2017-08-10",
+   "variacao": 0.440292,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014605",
+   "ano_mes": "2017-09",
+   "documento": "FRE 63965 v8 ref 2016 recebido 2017-03-31, tabela direito_acao de fre_cia_aberta_2016.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CMGRACNOR, CMGRACNPR, ENMTACNOR, ENMTACNPR em toda a janela (COTAHIST 2016-10 a 2017-09); o preço de referência (17.0) é o da ON, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 63965 v8, de 2017-03-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 63965 v8 (referência 2016, recebido em 2017-03-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: PN 8.51 contra 17.00, preço carregado do último negócio, em 2017-08-10.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 63965 v8 2017-03-31 | PN FRE 63965 v8 2017-03-31",
+   "classes_que_mudam": "PN (ENMT4) passa_a_preco_da_mais_liquida q=111546028 8.5100->17.0000, 7 de 11 meses, 0 negócios no mês, último negócio 2017-08-10",
+   "variacao": 0.486013,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014605",
+   "ano_mes": "2017-10",
+   "documento": "FRE 63965 v8 ref 2016 recebido 2017-03-31, tabela direito_acao de fre_cia_aberta_2016.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CMGRACNOR, CMGRACNPR, ENMTACNOR, ENMTACNPR em toda a janela (COTAHIST 2016-11 a 2017-10); o preço de referência (18.0) é o da ON, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 63965 v8, de 2017-03-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 63965 v8 (referência 2016, recebido em 2017-03-31) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: PN 8.51 contra 18.00, preço carregado do último negócio, em 2017-08-10.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 63965 v8 2017-03-31 | PN FRE 63965 v8 2017-03-31",
+   "classes_que_mudam": "PN (ENMT4) passa_a_preco_da_mais_liquida q=111546028 8.5100->18.0000, 7 de 11 meses, 0 negócios no mês, último negócio 2017-08-10",
+   "variacao": 0.52735,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_014621",
+   "ano_mes": "2014-06",
+   "documento": "FRE 39222 v2 ref 2014 recebido 2014-06-06, tabela direito_acao de fre_cia_aberta_2014.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries NETCACNOR, NETCACNPR em toda a janela (COTAHIST 2013-07 a 2014-06); o preço de referência (63.84) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 39222 v2, de 2014-06-06), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 39222 v2 (referência 2014, recebido em 2014-06-06) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 29.55 contra 63.84, preço carregado do último negócio, em 2014-04-22.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 39222 v2 2014-06-06 | PN FRE 39222 v2 2014-06-06",
+   "classes_que_mudam": "ON (NETC3) passa_a_preco_da_mais_liquida q=125058714 29.5500->63.8400, 3 de 11 meses, 0 negócios no mês, último negócio 2014-04-22",
+   "variacao": 0.21841,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_016497",
+   "ano_mes": "2013-04",
+   "documento": "FRE 37367 v3 ref 2013 recebido 2014-05-12, tabela direito_acao de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2012.ZIP e COTAHIST_A2013.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries ECPRACNOR, ECPRACNPR em toda a janela (COTAHIST 2012-05 a 2013-04); o preço de referência (49.99) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 8929 v1, de 2011-05-31), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 37367 v3 (referência 2013, recebido em 2014-05-12) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 31.86 contra 49.99, preço carregado do último negócio, em 2013-03-05.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    },
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 8929 v1 2011-05-31 | PN FRE 8929 v1 2011-05-31",
+   "classes_que_mudam": "ON (ECPR3) passa_a_preco_da_mais_liquida q=1026245 31.8600->49.9900, 4 de 11 meses, 0 negócios no mês, último negócio 2013-03-05",
+   "variacao": 0.243601,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_016497",
+   "ano_mes": "2013-05",
+   "documento": "FRE 27984 v4 ref 2012 recebido 2013-05-17, tabela direito_acao de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2012.ZIP e COTAHIST_A2013.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries ECPRACNOR, ECPRACNPR em toda a janela (COTAHIST 2012-06 a 2013-05); o preço de referência (50.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 27984 v4, de 2013-05-17), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 27984 v4 (referência 2012, recebido em 2013-05-17) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: ON 31.86 contra 50.00, preço carregado do último negócio, em 2013-03-05.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    },
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 27984 v4 2013-05-17 | PN FRE 27984 v4 2013-05-17",
+   "classes_que_mudam": "ON (ECPR3) passa_a_preco_da_mais_liquida q=1026245 31.8600->50.0000, 3 de 11 meses, 0 negócios no mês, último negócio 2013-03-05",
+   "variacao": 0.243707,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_017949",
+   "ano_mes": "2020-05",
+   "documento": "FRE 92205 v7 ref 2019 recebido 2020-04-03, tabela direito_acao de fre_cia_aberta_2019.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MRSAACNOR, MRSAACNPA, MRSAACNPB em toda a janela (COTAHIST 2019-06 a 2020-05); o preço de referência (38.9) é o da ON, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 92205 v7, de 2020-04-03), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 92205 v7 (referência 2019, recebido em 2020-04-03) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: PNA 20.00 contra 38.90, 19 negócios e 2300 ações no mês; PNB 20.00 contra 38.90, 7 negócios e 700 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 92205 v7 2020-04-03 | PN FRE 92205 v7 2020-04-03",
+   "classes_que_mudam": "PNA (MRSA5B) passa_a_preco_da_mais_liquida q=82076174 20.0000->38.9000, 2 de 11 meses, 19 negócios no mês, último negócio 2020-05-27; PNB (MRSA6B) passa_a_preco_da_mais_liquida q=69591139 20.0000->38.9000, 2 de 11 meses, 7 negócios no mês, último negócio 2020-05-25",
+   "variacao": 0.276704,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_017949",
+   "ano_mes": "2020-06",
+   "documento": "FRE 92205 v7 ref 2019 recebido 2020-04-03, tabela direito_acao de fre_cia_aberta_2019.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries MRSAACNOR, MRSAACNPA, MRSAACNPB em toda a janela (COTAHIST 2019-07 a 2020-06); o preço de referência (33.5) é o da ON, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 92205 v7, de 2020-04-03), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 92205 v7 (referência 2019, recebido em 2020-04-03) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; dividendo igual ou PN 10% maior). A diferença de preço é de mercado: PNA 20.00 contra 33.50, preço carregado do último negócio, em 2020-05-27; PNB 20.00 contra 33.50, preço carregado do último negócio, em 2020-05-25.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 92205 v7 2020-04-03 | PN FRE 92205 v7 2020-04-03",
+   "classes_que_mudam": "PNA (MRSA5B) passa_a_preco_da_mais_liquida q=82076174 20.0000->33.5000, 2 de 11 meses, 0 negócios no mês, último negócio 2020-05-27; PNB (MRSA6B) passa_a_preco_da_mais_liquida q=69591139 20.0000->33.5000, 3 de 11 meses, 0 negócios no mês, último negócio 2020-05-25",
+   "variacao": 0.219161,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "ano_mes": "2015-01",
+   "documento": "FRE 55349 v19 ref 2015 recebido 2016-04-28, tabela direito_acao de fre_cia_aberta_2015.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries ATMPACNOR, CTAXACNOR, CTAXACNPR, LIQOACNOR em toda a janela (COTAHIST 2014-02 a 2015-01); o preço novo é o último preço próprio da classe (3.99). As quantidades das classes vêm do mesmo documento (ITR 42465 v1, de 2014-09-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 55349 v19 (referência 2015, recebido em 2016-04-28) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 1.77 contra 3.99, preço carregado do último negócio, em 2014-10-07.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 42465 v1 2014-09-30 | PN ITR 42465 v1 2014-09-30",
+   "classes_que_mudam": "ON (CTAX3) passa_a_preco_proprio q=119373696 1.7700->3.9900, 9 de 11 meses, 0 negócios no mês, último negócio 2014-10-07",
+   "variacao": 0.435231,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_020648",
+   "ano_mes": "2012-06",
+   "documento": "FRE 16698 v5 ref 2011 recebido 2012-05-03, tabela direito_acao de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CEEDACNOR, CEEDACNPR em toda a janela (COTAHIST 2011-07 a 2012-06); o preço de referência (3.29) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 16698 v5, de 2012-05-03), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 16698 v5 (referência 2011, recebido em 2012-05-03) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 2.19 contra 3.29, preço carregado do último negócio, em 2012-04-26.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16698 v5 2012-05-03 | PN FRE 16698 v5 2012-05-03",
+   "classes_que_mudam": "ON (CEED3) passa_a_preco_da_mais_liquida q=380669270 2.1900->3.2900, 4 de 11 meses, 0 negócios no mês, último negócio 2012-04-26",
+   "variacao": 0.489607,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_020648",
+   "ano_mes": "2014-03",
+   "documento": "FRE 46675 v6 ref 2014 recebido 2015-05-08, tabela direito_acao de fre_cia_aberta_2014.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CEEDACNOR, CEEDACNPR em toda a janela (COTAHIST 2013-04 a 2014-03); o preço de referência (1.59) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 26432 v5, de 2013-04-30), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 46675 v6 (referência 2014, recebido em 2015-05-08) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 1.00 contra 1.59, 1 negócios e 7000 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 26432 v5 2013-04-30 | PN FRE 26432 v5 2013-04-30",
+   "classes_que_mudam": "ON (CEED3) passa_a_preco_da_mais_liquida q=380669270 1.0000->1.5900, 3 de 11 meses, 1 negócios no mês, último negócio 2014-03-13",
+   "variacao": 0.574264,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  },
+  {
+   "company_id": "BR_CVM_020648",
+   "ano_mes": "2015-10",
+   "documento": "FRE 46675 v6 ref 2014 recebido 2015-05-08, tabela direito_acao de fre_cia_aberta_2014.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 nas séries CEEDACNOR, CEEDACNPR em toda a janela (COTAHIST 2014-11 a 2015-10); o preço de referência (1.13) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. As quantidades das classes vêm do mesmo documento (FRE 46675 v6, de 2015-05-08), sem reconstrução, e não há marcador de grupamento, bonificação, desdobramento ou cisão (EG/EB/EX/EC) depois dele. O FRE 46675 v6 (referência 2014, recebido em 2015-05-08) não traz múltiplo de dividendo entre as classes (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital). A diferença de preço é de mercado: ON 0.50 contra 1.13, 2 negócios e 7100 ações no mês.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 46675 v6 2015-05-08 | PN FRE 46675 v6 2015-05-08",
+   "classes_que_mudam": "ON (CEED3) passa_a_preco_da_mais_liquida q=380669270 0.5000->1.1300, 6 de 11 meses, 2 negócios no mês, último negócio 2015-10-05",
+   "variacao": 1.212764,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ]
+  }
+ ]
+}
