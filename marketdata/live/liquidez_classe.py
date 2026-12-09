@@ -17,8 +17,8 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
 - quando a unit do emissor negocia na janela mais que a classe mais líquida, a unit é o papel líquido e o preço de uma ação não é o de
   referência (006505 em 2015-10: unit a 4,25, ON a 2,90, PN a 1,07; trocar a PN pela ON poria a soma acima da unit). Sem documento da
   composição da unit não há preço por ação: a classe fica como está e a linha vai à lista de casos;
-- a classe mais líquida só serve de referência se ela mesma teve negócio em pelo menos MESES_MINIMOS dos meses anteriores: trocar um preço
-  pouco negociado por outro pouco negociado não melhora o valor (744 linhas na conferência N2), e a classe fica como está;
+- a classe mais líquida serve de referência mesmo sem atingir MESES_MINIMOS (decisão do pesquisador, 09/12/2026, cartão "Aceitar como
+  está"): não se exige liquidez mínima da referência. Na conferência N3 isso vale para 738 linhas, 301 delas mudando mais de 5%;
 - o último preço próprio, ou o da mais líquida, anterior a um pregão do emissor com marcador de grupamento, bonificação, desdobramento ou
   cisão (ESPECI com EG, EB ou EC, sozinho ou composto, ou EX com salto de preço de mais de 20%) não é usado: a tabela já traz a quantidade ajustada e o teste de quantidade não
   vê o evento (011223: a ON a 0,11 de 18/01/2016 e a PN ex-grupamento desde 28/01/2016). Só com cotações que tragam o ESPECI;
@@ -295,7 +295,7 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
         maior = max((m for m in medidas if m["volume_janela"] > 0), key=lambda m: m["volume_janela"], default=None)
         # o preço de referência é o da classe que a regra mede como mais líquida: o do mês, ou, sem negócio no mês, o último da janela
         referencia = None
-        if maior is not None and maior["ultimo_preco"] is not None and maior["meses_anteriores_com_negocio"] >= minimos:
+        if maior is not None and maior["ultimo_preco"] is not None:
             if maior["dias_no_mes"]:  # negociou no mês: o preço da linha tem de ser o da B3, ao centavo; se não for, a série não prova o preço
                 if maior["p_atual"] is not None and round(maior["p_atual"] * 100) == round(maior["ultimo_preco"] * 100):
                     referencia = maior["p_atual"]
