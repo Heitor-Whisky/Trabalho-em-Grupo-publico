@@ -1,0 +1,16 @@
+"""Lê, só em memória, o pacote RAD 80689 (DFP 2018 versão 1 da 015539, baixado em 24/10/2026) e lista as linhas 6.02* da DFC (conta, descrição,
+valores, tipo de informe). Só leitura; rodar com python -I."""
+import re, sys, zipfile
+x = zipfile.ZipFile(sys.argv[1]).read('InfoFinaDFin.xml').decode('utf-8', 'replace')
+blocks = re.findall(r'<InfoFinaDFin>(.*?)</InfoFinaDFin>', x, re.S)
+leaf = re.compile(r'<(\w+)>([^<>]*)</\1>')
+if len(sys.argv) > 2:
+    b = [b for b in blocks if '<NumeroConta>6.02' in b or '6.02.06' in b][0]
+    print(sorted({t for t, _ in leaf.findall(b)})); sys.exit()
+for b in blocks:
+    f = dict(leaf.findall(b))
+    code = f.get('NumeroConta') or f.get('CodigoConta')
+    if code and code.startswith('6.02'):
+        print({k: v for k, v in f.items() if k in ('NumeroConta', 'DescricaoConta1', 'ValorConta1', 'ValorConta2', 'ValorConta3', 'ValorConta4',
+                                                       'CodigoTipoInformacaoFinanceira', 'CodigoTipoDemonstracaoFinanceira', 'DescricaoTipoDemonstracaoFinanceira',
+                                                       'NumeroIdentificadorInfoFinaDFin')})

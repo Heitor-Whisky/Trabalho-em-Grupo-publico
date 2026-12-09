@@ -1,0 +1,69 @@
+{
+ "memoria_inicio_MB": {
+  "rss": 131,
+  "pico": 131
+ },
+ "memoria_apos_flow_rows_MB": {
+  "rss": 695,
+  "pico": 695
+ },
+ "memoria_apos_proofs_MB": {
+  "rss": 1636,
+  "pico": 2096
+ },
+ "segundos": {
+  "flow_rows": 0.63,
+  "superseded": 0.26,
+  "in_force": 0.35,
+  "proofs": 2.93,
+  "guard": 0.07
+ },
+ "controle_F2_1": {
+  "superseded_igual": true,
+  "versions_igual": true,
+  "rows_igual": true,
+  "undated_igual": true,
+  "chaves_novas": [
+   "proofs"
+  ],
+  "version_antiga": "versao_substituida_20261209-844b6a3c7fe8",
+  "version_nova": "versao_substituida_20261209-00d748186459"
+ },
+ "proofs": {
+  "linhas_em_of": 37850,
+  "listas": 28607,
+  "entradas_nas_listas": 71834,
+  "tamanho_das_listas": {
+   "1": 817,
+   "2": 15536,
+   "3": 9650,
+   "4": 2079,
+   "5": 471,
+   "6": 54
+  },
+  "entradas_ambiguas": 0,
+  "listas_com_ambigua": 0,
+  "linhas_por_lista_max": 4,
+  "bytes_proofs_compacto": 9795524,
+  "bytes_proofs_sort_keys": 9795524
+ },
+ "trava": {
+  "bytes_json_sort_keys": 11801793,
+  "bytes_F2_1": 2006257,
+  "bytes_indent1": 14826212
+ },
+ "contrato_bytes_indent1": {
+  "sem_trava": 346648,
+  "com_trava_F2_1": 2956306,
+  "com_trava_J": 16252834
+ },
+ "validacao_s": {
+  "primeira": 0.0159,
+  "repetida_media": 0.000181,
+  "copia_nova_com_json_loads": 0.0969
+ },
+ "memoria_fim_MB": {
+  "rss": 1649,
+  "pico": 2096
+ }
+}

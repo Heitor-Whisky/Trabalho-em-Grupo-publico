@@ -1,0 +1,118 @@
+"""Parte G2: PR 20. Células de doze meses (*_ttm) da trilha pit/reintegrado/analytical_long.parquet cuja accumulated_route (achada por
+accepted_quarters._ttm_selection da branch) tem origins na lista da G1. Para cada uma: valor atual, formula/selected_route, se o valor vem do
+acumulado (a mesma regra de _contradicted_accumulated: formula de quebra/conflito, ou selected_route = acumulado fora da soma aceita e da prova),
+o que _contradicted_accumulated retiraria (rodado numa cópia), o candidato da soma dos trimestres aceitos (accepted_quarters_candidate:
+decisão, bloqueios, valor), e presença no painel e na base da rodada4. A trilha é pós-contrato (reintegrado): é o estado que o PR encontraria
+se a trava rodasse sobre ele; não é a simulação do passo inteiro. Só leitura, por lotes. Rodar com cwd no worktree da branch (conf_g_pr20)."""
+import copy, json, sys
+from pathlib import Path
+import polars as pl, pyarrow as pa, pyarrow.compute as pc, pyarrow.parquet as pq
+sys.path.insert(0, '.')
+from marketdata.services import accepted_quarters as aq
+
+BASE = Path('C:/motor_execucoes/conferencia_20261209')
+OUT = BASE / 'saida/parte_g'
+VISAO = sys.argv[1] if len(sys.argv) > 1 else 'pit'  # pit ou restated (trilha reapresentada, painel_reapresentado)
+TRILHA = f'C:/motor_execucoes/vivo_rodada4/{VISAO}/reintegrado/analytical_long.parquet'
+SUF = ('' if VISAO == 'pit' else '_' + VISAO) + ('_uniao' if len(sys.argv) > 2 and sys.argv[2] == 'uniao' else '')
+# variante 'uniao' (argv[2]): a lista da tabela current mais a da tabela basic (g1_lista_contraditados_basic.csv), num guard só
+UNIAO = len(sys.argv) > 2 and sys.argv[2] == 'uniao'
+G = json.loads((OUT / 'guard_acumulado.json').read_text('utf8'))
+lista = pl.read_csv(OUT / 'g1_lista_contraditados.csv', infer_schema_length=0)
+if UNIAO:
+    extra = pl.read_csv(OUT / 'g1_lista_contraditados_basic.csv', infer_schema_length=0)
+    lista = pl.concat([lista.select(extra.columns), extra]).unique('canonical_id')
+    G = dict(G, version=G['version'] + '+basic', contradicted={r['canonical_id']: {'case': r['caso'], 'document_key': r['document_key']} for r in lista.iter_rows(named=True)})
+    SUF_U = '_uniao'
+else:
+    SUF_U = ''
+L = set(G['contradicted'])
+companies = pa.array(sorted(set(lista['company_id'])))
+cols = ['company_id', 'reference_date', 'knowledge_date', 'variable', 'consolidated', 'value', 'value_decimal', 'status', 'reasons', 'formula',
+        'calculation_json', 'calculation_route', 'observation_document']
+
+
+def find_candidate(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('accepted_quarters_candidate'), dict):
+            return o['accepted_quarters_candidate']
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            f = find_candidate(v)
+            if f is not None:
+                return f
+    return None
+
+
+rows, ttm = [], 0
+for b in pq.ParquetFile(TRILHA).iter_batches(batch_size=20000, columns=cols):
+    t = pa.Table.from_batches([b])
+    t = t.filter(pc.and_(pc.is_in(t['company_id'], companies), pc.ends_with(t['variable'], '_ttm')))
+    if not t.num_rows:
+        continue
+    for r in pl.from_arrow(t).iter_rows(named=True):
+        ttm += 1
+        end = r['reference_date'][:10]
+        calc = json.loads(r['calculation_json'] or '{}')
+        sel = aq._ttm_selection(calc, end)
+        route = sel.get('accumulated_route') if sel else None
+        if not isinstance(route, dict):
+            continue
+        hits = sorted(set(route.get('origins') or []) & L)
+        if not hits:
+            continue
+        target = {k: r[k] for k in ('value', 'value_decimal', 'status', 'reasons', 'formula', 'calculation_json')}
+        target['reasons'] = list(target['reasons'] or [])
+        marked, withdrawn = aq._contradicted_accumulated(copy.deepcopy(target), end, G)
+        cand = find_candidate(calc)
+        from_acc = r['formula'] in (aq.BREAK_ROUTE, aq.CONFLICT_ROUTE) or (
+            r['formula'] not in ('sum_four_accepted_observation_quarters', aq.PROVEN_ROUTE) and sel.get('selected_route') == aq.ACCUMULATED_NAME)
+        rows.append({'company_id': r['company_id'], 'reference_date': end, 'knowledge_date': r['knowledge_date'][:10], 'variable': r['variable'],
+                     'consolidated': r['consolidated'], 'valor_atual': r['value_decimal'] or (None if r['value'] is None else str(r['value'])),
+                     'status': r['status'], 'reasons': ';'.join(r['reasons'] or []), 'formula': r['formula'], 'calculation_route': r['calculation_route'],
+                     'selected_route': sel.get('selected_route'), 'accumulated_route_valor': route.get('value'),
+                     'accumulated_route_reasons': ';'.join(route.get('reasons') or []), 'quarter_sum_route_valor': (sel.get('quarter_sum_route') or {}).get('value'),
+                     'reported_route_valor': (sel.get('reported_route') or {}).get('value'), 'origens_na_lista': ';'.join(hits),
+                     'contas_na_lista': ';'.join(sorted({lista.filter(pl.col('canonical_id') == h)['account_code'][0] for h in hits})),
+                     'valor_vem_do_acumulado': from_acc, 'pr_marca_rota': marked, 'pr_retira_valor': withdrawn,
+                     'candidato_decisao': None if cand is None else cand.get('decision'),
+                     'candidato_bloqueios': None if cand is None else ';'.join(cand.get('blockers') or []),
+                     'candidato_valor': None if cand is None else cand.get('value_decimal'),
+                     'candidato_sem_bloqueio': None if cand is None else not (cand.get('blockers') or [])})
+R = pl.DataFrame(rows, infer_schema_length=None)
+if not R.height:
+    res = {'visao': VISAO, 'celulas_ttm_lidas_das_companhias': ttm, 'celulas_com_acumulado_da_lista': 0}
+    (OUT / f'resumo_g2{SUF}.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+    print(res); sys.exit(0)
+
+# painel e base
+painel = pl.read_parquet('C:/motor_execucoes/vivo_rodada4/publicacao/release/' + ('painel_fundamentos.parquet' if VISAO == 'pit' else 'painel_reapresentado.parquet'))
+base = pl.read_parquet('C:/motor_execucoes/vivo_rodada4_base/base/resultado/base_principal.parquet')
+
+
+def look(frame, c, d, var):
+    f = frame.filter((pl.col('company_id') == c) & (pl.col('reference_date').cast(pl.String).str.slice(0, 10) == d))
+    if not f.height:
+        return False, None
+    return True, (str(f[var][0]) if var in f.columns else 'coluna_ausente')
+
+
+extra = []
+for c, d, var in R.select('company_id', 'reference_date', 'variable').iter_rows():
+    p, pv = look(painel, c, d, var)
+    b, bv = look(base, c, d, var)
+    extra.append({'no_painel': p, 'valor_no_painel': pv, 'na_base': b, 'valor_na_base': bv})
+R = pl.concat([R, pl.DataFrame(extra, infer_schema_length=None)], how='horizontal').sort('company_id', 'reference_date', 'variable', 'consolidated')
+R.write_csv(OUT / f'g2_celulas{SUF}.csv')
+res = {'celulas_ttm_lidas_das_4_companhias': ttm, 'celulas_com_acumulado_da_lista': R.height,
+       'por_companhia_data': {f'{c}|{d}': n for c, d, n in R.group_by('company_id', 'reference_date').len().sort('company_id', 'reference_date').iter_rows()},
+       'valor_vem_do_acumulado': int(R['valor_vem_do_acumulado'].sum()), 'pr_retira_valor': int(R['pr_retira_valor'].is_not_null().sum()),
+       'com_candidato_sem_bloqueio': int(R['candidato_sem_bloqueio'].fill_null(False).sum()),
+       'por_formula': dict(R.group_by('formula').len().iter_rows()), 'por_selected_route': dict(R.group_by('selected_route').len().iter_rows()),
+       'no_painel': int(R['no_painel'].sum()), 'na_base': int(R['na_base'].sum())}
+(OUT / f'resumo_g2{SUF}.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+pl.Config.set_tbl_cols(30); pl.Config.set_tbl_width_chars(400); pl.Config.set_fmt_str_lengths(60)
+print(R.select('company_id', 'reference_date', 'variable', 'consolidated', 'valor_atual', 'formula', 'selected_route', 'accumulated_route_valor',
+               'valor_vem_do_acumulado', 'pr_retira_valor', 'candidato_decisao', 'candidato_bloqueios', 'candidato_valor', 'no_painel', 'na_base'))

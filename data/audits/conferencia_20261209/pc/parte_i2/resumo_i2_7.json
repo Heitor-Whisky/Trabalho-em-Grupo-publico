@@ -1,0 +1,23 @@
+{
+ "linhas_parte_i": 44,
+ "perdiam_valor_parte_i": 34,
+ "perdiam_valor_nao_nulo_parte_i": 24,
+ "C->Dt": {
+  "ainda_mudam": 22,
+  "ainda_perdem_valor": 14,
+  "ainda_perdem_valor_nao_nulo": 6,
+  "perdem_por_data": {
+   "BR_CVM_008893 2024-03-31": 7,
+   "BR_CVM_008893 2023-09-30": 7
+  }
+ },
+ "C->Df": {
+  "ainda_mudam": 22,
+  "ainda_perdem_valor": 14,
+  "ainda_perdem_valor_nao_nulo": 6,
+  "perdem_por_data": {
+   "BR_CVM_008893 2023-09-30": 7,
+   "BR_CVM_008893 2024-03-31": 7
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "regra": "Para cada (célula, trimestre substituído):\n  0. reprodução: refaz o componente aceito (value_decimal) a partir das próprias linhas canonical_components,\n     por conta (statement_type, account_code, consolidated): isolado, ou longo − curto de mesmo início\n     (anual DFP − 9M ITR, acumulado − acumulado). Os sinais por conta (+1/−1, depois 0) saem da reprodução exata;\n     sem reprodução exata, ou com soluções que dão valores E diferentes, o trimestre fica sem fonte. Desempates:\n     conta de valor original zero recebe o sinal aprendido nos componentes de solução única da mesma variável e conta;\n     com pesos zero, fica o menor número de contas e, nos dda_*, uma só demonstração (a da rota quando ela a nomeia).\n  E1. 4º trimestre (existe DFP para a data): anual da DFP vigente no corte − 9M do ITR do 3º trimestre do mesmo exercício\n     (ÚLTIMO, versão vigente no corte), mesma conta e mesmo início de exercício.\n  E2. 1º a 3º: isolado do ITR vigente quando a conta traz o isolado (três meses terminando no trimestre); senão\n     acumulado da versão vigente − acumulado do ITR anterior vigente (1º trimestre: o próprio acumulado).\n  Versão vigente: última versão (documents_v16) com filing_date ≤ corte da célula, como na parte D.\n  As linhas da versão vigente vêm da mesma tabela de contas em que estava a origem do componente.\nEntradas: saida/parte_d/*, saida/parte_a/celulas_selected_barradas.csv, insumos da vivo_rodada4. Saída: saida/parte_e.\n",
+ "trimestres": {
+  "total": 1169,
+  "por_tipo": {
+   "E2": 526,
+   "E1": 643
+  },
+  "com_valor_E": 1158,
+  "com_valor_E_por_tipo": {
+   "E2": 523,
+   "E1": 635
+  },
+  "formas_E": {
+   "E1_anual_menos_9m": 635,
+   "E2_isolado": 394,
+   "E2_acumulado_menos_anterior": 110,
+   "E2_acumulado_menos_anterior;E2_isolado": 20,
+   "null": 10
+  },
+  "sem_fonte_por_motivo": {
+   "codigo_da_conta_difere_entre_DFP_e_ITR": 6,
+   "composicao_nao_reproduzida": 4,
+   "dda_sem_selecao_unica": 1
+  },
+  "sem_fonte_por_variavel": {
+   "net_income_owners_quarter": 4,
+   "capex_intangible_quarter": 3,
+   "capex_quarter": 3,
+   "dda_estimated_quarter": 1
+  },
+  "pesos_com_zero": 28,
+  "desempate": {
+   "menor_numero_de_contas=1 -> dda_sem_selecao_unica": 1,
+   "menor_numero_de_contas=1 -> com_valor": 5,
+   "menor_numero_de_contas=1;demonstracao_da_rota=DVA -> com_valor": 22,
+   "sinal_aprendido_em_conta_de_valor_zero -> com_valor": 30
+  },
+  "docs_E_todos_entregues_ate_corte": 1158,
+  "lacuna_de_numeracao_acima_da_vigente": 14,
+  "nome_da_conta_mudou": 9,
+  "lacuna_de_numeracao_de_versao": 359,
+  "E_igual_ao_componente_aceito": 216,
+  "E_vs_camadas_D": {
+   "1_operando_do_motor|igual": 391,
+   "2_suboperandos_do_motor|igual": 340,
+   "2_suboperandos_do_motor|D_usa_comparativo_de_documento_posterior": 183,
+   "None|None": 170,
+   "2_suboperandos_do_motor|sinal_oposto": 29,
+   "1_operando_do_motor|D_usa_comparativo_de_documento_posterior": 21,
+   "1_operando_do_motor|sinal_oposto": 20,
+   "3_reapresentada|None": 5,
+   "2_suboperandos_do_motor|sinal_oposto_e_valor_diferente": 4,
+   "1_operando_do_motor|None": 3,
+   "2_suboperandos_do_motor|None": 3
+  }
+ },
+ "celulas": {
+  "total": 731,
+  "recuperaveis_E": 720,
+  "recuperaveis_E_na_base": 479,
+  "na_base_total": 483,
+  "dif_rel_E_vs_soma_barrada": {
+   "n": 719,
+   "mediana": 0.06025067446585682,
+   "p90": 1.2438417117314564,
+   "max": 1665.4111842105262,
+   "acima_5pct": 380,
+   "zero": 125
+  },
+  "vs_camada_D": {
+   "1_operando_do_motor": {
+    "celulas": 90,
+    "dif_rel": {
+     "n": 90,
+     "mediana": 0.0,
+     "p90": 0.0005254860746190226,
+     "max": 8.586671550294945,
+     "acima_5pct": 1,
+     "zero": 80
+    }
+   },
+   "2_suboperandos_do_motor": {
+    "celulas": 520,
+    "dif_rel": {
+     "n": 518,
+     "mediana": 0.0,
+     "p90": 0.7754648903691368,
+     "max": 1124.0,
+     "acima_5pct": 114,
+     "zero": 312
+    }
+   },
+   "3_reapresentada": {
+    "celulas": 2,
+    "dif_rel": {
+     "n": 2,
+     "mediana": 0.018129876707342164,
+     "p90": 0.03625975341468433,
+     "max": 0.03625975341468433,
+     "acima_5pct": 0,
+     "zero": 1
+    }
+   }
+  },
+  "recuperaveis_E_sem_camada_D": 108,
+  "camada_D_sem_E": {
+   "2_suboperandos_do_motor": 3,
+   "1_operando_do_motor": 3
+  },
+  "sem_E_por_motivo": {
+   "codigo_da_conta_difere_entre_DFP_e_ITR": 6,
+   "composicao_nao_reproduzida": 4,
+   "dda_sem_selecao_unica": 1
+  },
+  "E_diferente_de_D_por_motivo": {
+   "D_usa_comparativo_de_documento_posterior": 117,
+   "D_usa_comparativo_de_documento_posterior;igual": 68,
+   "sinal_oposto": 21,
+   "D_usa_comparativo_de_documento_posterior;sinal_oposto": 7,
+   "D_usa_comparativo_de_documento_posterior;sinal_oposto_e_valor_diferente": 3,
+   "D_usa_comparativo_de_documento_posterior;igual;sinal_oposto": 2
+  }
+ }
+}

@@ -1,0 +1,77 @@
+"""Parte G3: para cada linha da lista da G1 (as 6 são de sinal trocado; não há outra_escala na tabela da rodada4), qual número está errado:
+o acumulado do ano ou o trimestre isolado. Lê na tabela de contas da rodada4 (current_candidate_accounts_v17), mesma companhia, escopo e conta:
+  (a) toda linha de qualquer documento com fim = data do ITR e início = início do exercício (acumulado) ou do trimestre (isolado): as outras
+      versões do mesmo ITR e o comparativo (PENÚLTIMO) do ITR do mesmo trimestre do ano seguinte;
+  (b) acumulado implícito pelo ITR seguinte: acumulado do ITR seguinte (mesmo início) − isolado do trimestre seguinte;
+  (c) isolado implícito: acumulado − acumulado do ITR anterior (o que a regra usa).
+Só leitura."""
+import json
+from pathlib import Path
+import polars as pl
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_g')
+L = pl.read_csv(OUT / 'g1_lista_contraditados.csv', infer_schema_length=0)
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_key', 'filing_date']).with_columns(pl.col('filing_date').cast(pl.String).str.slice(0, 10))
+acc = (pl.scan_parquet(INS / 'current_candidate_accounts_v17.parquet').filter(pl.col('company_id').is_in(L['company_id'].unique().to_list()) & (pl.col('statement_type') == 'DRE'))
+       .select('company_id', 'document_key', 'document_type', 'consolidated', 'account_code', 'account_name', 'exercise_order', 'start_date', 'end_date', 'analytic_value')
+       .collect().with_columns(pl.col('start_date').cast(pl.String).str.slice(0, 10), pl.col('end_date').cast(pl.String).str.slice(0, 10),
+                               pl.col('analytic_value').cast(pl.Float64)).join(docs, on='document_key', how='left'))
+
+
+def month_end_after(d, months):
+    return pl.Series([d]).str.to_date().dt.offset_by(f'{months}mo').dt.month_end().cast(pl.String)[0]
+
+
+def month_start(d, back):
+    return pl.Series([d]).str.to_date().dt.offset_by(f'-{back}mo').dt.month_start().cast(pl.String)[0]
+
+
+out = []
+for r in L.iter_rows(named=True):
+    c, cons, code, ref, start = r['company_id'], r['consolidated'] == 'true', r['account_code'], r['end_date'], r['start_date']
+    qstart = month_start(ref, 2)
+    sub = acc.filter((pl.col('company_id') == c) & (pl.col('consolidated') == cons) & (pl.col('account_code') == code))
+    same = sub.filter(pl.col('end_date') == ref).sort('filing_date', 'document_key', 'start_date')
+    a = same.filter(pl.col('start_date') == start).select('document_key', 'exercise_order', 'filing_date', 'analytic_value').to_dicts()
+    i = same.filter(pl.col('start_date') == qstart).select('document_key', 'exercise_order', 'filing_date', 'analytic_value').to_dicts()
+    nxt = month_end_after(ref, 3)
+    nq = month_start(nxt, 2)
+    n_acc = sub.filter((pl.col('end_date') == nxt) & (pl.col('start_date') == start) & (pl.col('exercise_order') == 'ÚLTIMO') & (pl.col('document_type') == 'ITR'))
+    n_iso = sub.filter((pl.col('end_date') == nxt) & (pl.col('start_date') == nq) & (pl.col('exercise_order') == 'ÚLTIMO') & (pl.col('document_type') == 'ITR'))
+    implied = []
+    for x in n_acc.iter_rows(named=True):
+        y = n_iso.filter(pl.col('document_key') == x['document_key'])
+        if y.height:
+            implied.append({'document_key': x['document_key'], 'acumulado_seguinte': x['analytic_value'], 'isolado_seguinte': y['analytic_value'][0],
+                            'acumulado_implicito': x['analytic_value'] - y['analytic_value'][0]})
+    acum, iso, ant = float(r['acumulado']), float(r['isolado']), float(r['acumulado_anterior'])
+    # veredito, tolerância de 1%: primeiro o acumulado implícito pelo ITR seguinte (independente do número listado); sem ele, o comparativo
+    # do ano seguinte (que pode só copiar o número). Perto do esperado: o acumulado é o errado; perto do acumulado: o isolado (ou o anterior) é o errado.
+    def near(x, y):
+        return abs(x - y) <= 0.01 * abs(y)
+    exp = ant + iso
+    indep = [v['acumulado_implicito'] for v in implied]
+    comp = [v['analytic_value'] for v in a if v['document_key'] != r['document_key']]
+    verdict = 'sem_outro_documento'
+    for fonte, vals in (('itr_seguinte', indep), ('comparativo_do_ano_seguinte', comp)):
+        if not vals:
+            continue
+        if all(near(o, exp) for o in vals):
+            verdict = f'acumulado_errado ({fonte} dá acumulado_anterior + isolado)'
+        elif all(near(o, acum) for o in vals):
+            verdict = f'isolado_ou_anterior_errado ({fonte} confirma o acumulado)'
+        else:
+            verdict = f'inconclusivo ({fonte} dá terceiro valor)'
+        break
+    out.append({'canonical_id': r['canonical_id'], 'document_key': r['document_key'], 'conta': code, 'nome': (same['account_name'][0] if same.height else None),
+                'periodo': f'{start}..{ref}', 'acumulado': acum, 'isolado': iso, 'acumulado_anterior': ant, 'esperado': ant + iso,
+                'acumulado_em_todos_os_documentos': a, 'isolado_em_todos_os_documentos': i, 'acumulado_implicito_pelo_itr_seguinte': implied,
+                'veredito': verdict})
+(OUT / 'g3_documento.json').write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+for o in out:
+    print(o['document_key'], o['conta'], o['nome'], o['periodo'], 'acum', o['acumulado'], 'iso', o['isolado'], 'ant', o['acumulado_anterior'])
+    print('   acumulado em docs:', [(d['document_key'].split('|', 2)[2], d['exercise_order'], d['analytic_value']) for d in o['acumulado_em_todos_os_documentos']])
+    print('   isolado em docs:  ', [(d['document_key'].split('|', 2)[2], d['exercise_order'], d['analytic_value']) for d in o['isolado_em_todos_os_documentos']])
+    print('   implícito seguinte:', [(d['document_key'].split('|', 2)[2], d['acumulado_implicito']) for d in o['acumulado_implicito_pelo_itr_seguinte']])
+    print('   ->', o['veredito'])

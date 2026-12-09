@@ -463,13 +463,18 @@ def _contract_parts(box, contract, stage, predecessors=None):
         quarterly = frame.filter(pl.col('variable').is_in(sorted({f['quarter'] for f in flows})))
         hashes = ([hashlib.sha256((text or '{}').encode()).hexdigest() for text in quarterly.get_column('calculation_json')]
                   if 'calculation_json' in quarterly.columns else None)
+        # the superseded-version guard reads a quarter again by its own calculation: only the quarters of a listed document keep that text
+        listed = set(((contract['accepted_quarters'].get('superseded_version_guard') or {}).get('reread_in_force') or {}).get('versions') or ())
+        texts = quarterly.get_column('calculation_json').to_list() if listed and 'calculation_json' in quarterly.columns else None
         for i, r in enumerate(quarterly.drop('calculation_json', strict=False).to_dicts()):
             if complete_series:
                 _complete_series_row(r, series_settings, digest)
             if hashes is not None:
                 r['__lineage_sha256'] = hashes[i]
+            if texts is not None and not listed.isdisjoint(r.get('component_documents') or ()):
+                r['__calculation_json'] = texts[i]
             parts.setdefault((r['company_id'], r['reference_date']), {})[r['variable']] = r
-        del quarterly, hashes
+        del quarterly, hashes, texts
     first_seen = frame.select(KEYS).unique(maintain_order=True).rows()
     every_key = set(first_seen)
     run = pl.any_horizontal([pl.col(k).ne_missing(pl.col(k).shift()) for k in KEYS]).fill_null(True)

@@ -1,0 +1,96 @@
+{
+ "pit A->B": {
+  "celulas_ttm_com_marca_da_trava": 23,
+  "rota_do_acumulado_barrada": 9,
+  "soma_do_motor_barrada": 22,
+  "soma_dos_trimestres_aceitos_barrada": 18,
+  "valores_ttm_retirados": 14,
+  "valores_ttm_trocados": 0,
+  "valores_ttm_novos": 0,
+  "preenchidas_por_accumulated_route_confirmed_by_next_quarterly_document": 0,
+  "por_estado_no_corte": {
+   "inconclusive": 4,
+   "quarter_alone_wrong": 3,
+   "undecided": 16
+  },
+  "linhas_que_mudam_todas_as_variaveis": 41,
+  "variaveis_ttm_que_mudam": 17,
+  "valores_retirados_todas_as_variaveis": 28,
+  "valores_trocados_todas_as_variaveis": 0,
+  "mudancas_por_companhia": {
+   "BR_CVM_003077": 1,
+   "BR_CVM_004448": 9,
+   "BR_CVM_008893": 6,
+   "BR_CVM_010472": 7,
+   "BR_CVM_019739": 1,
+   "BR_CVM_020036": 16,
+   "BR_CVM_024848": 1
+  }
+ },
+ "pit C->D": {
+  "celulas_ttm_com_marca_da_trava": 23,
+  "rota_do_acumulado_barrada": 9,
+  "soma_do_motor_barrada": 22,
+  "soma_dos_trimestres_aceitos_barrada": 18,
+  "valores_ttm_retirados": 14,
+  "valores_ttm_trocados": 0,
+  "valores_ttm_novos": 0,
+  "preenchidas_por_accumulated_route_confirmed_by_next_quarterly_document": 0,
+  "por_estado_no_corte": {
+   "quarter_alone_wrong": 3,
+   "inconclusive": 4,
+   "undecided": 16
+  },
+  "linhas_que_mudam_todas_as_variaveis": 156,
+  "variaveis_ttm_que_mudam": 61,
+  "valores_retirados_todas_as_variaveis": 103,
+  "valores_trocados_todas_as_variaveis": 0,
+  "mudancas_por_companhia": {
+   "BR_CVM_003077": 1,
+   "BR_CVM_004448": 9,
+   "BR_CVM_008893": 71,
+   "BR_CVM_010472": 7,
+   "BR_CVM_019739": 1,
+   "BR_CVM_020036": 66,
+   "BR_CVM_024848": 1
+  }
+ },
+ "restated A->B": {
+  "celulas_ttm_com_marca_da_trava": 2,
+  "rota_do_acumulado_barrada": 1,
+  "soma_do_motor_barrada": 2,
+  "soma_dos_trimestres_aceitos_barrada": 0,
+  "valores_ttm_retirados": 0,
+  "valores_ttm_trocados": 0,
+  "valores_ttm_novos": 0,
+  "preenchidas_por_accumulated_route_confirmed_by_next_quarterly_document": 0,
+  "por_estado_no_corte": {
+   "inconclusive": 2
+  },
+  "linhas_que_mudam_todas_as_variaveis": 0,
+  "variaveis_ttm_que_mudam": 0,
+  "valores_retirados_todas_as_variaveis": 0,
+  "valores_trocados_todas_as_variaveis": 0,
+  "mudancas_por_companhia": {}
+ },
+ "restated C->D": {
+  "celulas_ttm_com_marca_da_trava": 2,
+  "rota_do_acumulado_barrada": 1,
+  "soma_do_motor_barrada": 2,
+  "soma_dos_trimestres_aceitos_barrada": 0,
+  "valores_ttm_retirados": 0,
+  "valores_ttm_trocados": 0,
+  "valores_ttm_novos": 0,
+  "preenchidas_por_accumulated_route_confirmed_by_next_quarterly_document": 0,
+  "por_estado_no_corte": {
+   "inconclusive": 2
+  },
+  "linhas_que_mudam_todas_as_variaveis": 0,
+  "variaveis_ttm_que_mudam": 0,
+  "valores_retirados_todas_as_variaveis": 0,
+  "valores_trocados_todas_as_variaveis": 0,
+  "mudancas_por_companhia": {}
+ },
+ "reapresentada_celulas_ttm_que_leem_gemeos": 49,
+ "reapresentada_celulas_ttm_com_gemeo_numa_rota": 39
+}

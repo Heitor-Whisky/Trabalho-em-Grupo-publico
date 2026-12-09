@@ -1,0 +1,35 @@
+{
+ "regra": {
+  "version": "versao_substituida_20261209",
+  "decisao": "Achado da conferência da rota única da DRE (08/12/2026, 014346 em 2024-09) e decisão do pesquisador de 08/12/2026 de que o documento reapresentado vale pela versão 1 só até a reapresentação: a soma dos trimestres aceitos não entra quando um documento dela foi substituído, até o corte da linha, por versão que muda algum número das demonstrações de fluxo. A linha fica sem valor por essa rota, com causa. Forma da regra confirmada pelo pesquisador em 09/12/2026 (cartão \"Só se a versão nova muda número\"): a versão que repete os números não barra. Decisão de 09/12/2026 (cartão \"Recuperar com a versão nova\"): o trimestre de um documento substituído é refeito pela mesma conta, com as mesmas linhas lidas na última versão de cada documento entregue até o corte (reread_in_force); o que não pode ser refeito continua barrado.",
+  "statements": [
+   "DRE",
+   "DFC_MI",
+   "DFC_MD",
+   "DVA"
+  ],
+  "only_when_changed": true,
+  "reread_in_force": true
+ },
+ "guard_version": "versao_substituida_20261209-3e8c7d3b5a35",
+ "documentos_com_versao_posterior": 1079,
+ "na_trava": 401,
+ "releitura": {
+  "documentos_em_versions": 401,
+  "linhas_em_rows": 7290,
+  "undated": 0,
+  "undated_lista": [],
+  "documentos_com_linhas_em_rows": 367,
+  "documentos_em_versions_sem_linha_em_rows": 34,
+  "versoes_posteriores_por_documento": {
+   "1": 348,
+   "2": 49,
+   "3": 4
+  },
+  "linhas_com_alguma_versao_sem_a_linha": 418,
+  "max_linhas_num_documento": 92
+ },
+ "guard_bytes_json": 1894621,
+ "guard_bytes_sem_releitura": 21900,
+ "tempo_s": 1.9
+}

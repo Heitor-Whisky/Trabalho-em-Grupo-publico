@@ -1,0 +1,210 @@
+{
+ "entrada": {
+  "celulas": 731,
+  "trilha_pit": "C:/motor_execucoes/vivo_rodada4/pit/reintegrado/analytical_long.parquet (via saida/ttm_candidatos.parquet)",
+  "visao_reapresentada": "C:/motor_execucoes/vivo_rodada4/restated/reintegrado/analytical_long.parquet",
+  "trava": "parte_a versoes_substituidas_so_quando_muda (next_filing_date)",
+  "documentos": "C:\\motor_execucoes\\vivo_rodada4\\insumos\\documents_v16.parquet"
+ },
+ "estrutura": {
+  "por_estrutura": {
+   "sem_selecao_do_motor": 53,
+   "ok": 678
+  },
+  "selecoes_por_celula": {
+   "0": 53,
+   "2": 7,
+   "1": 671
+  },
+  "trimestres_substituidos_por_celula": {
+   "1": 392,
+   "2": 240,
+   "3": 99
+  },
+  "trimestres_substituidos": 1169,
+  "indice_do_operando": {
+   "3": 422,
+   "2": 404,
+   "1": 256,
+   "null": 87
+  },
+  "window_end_confere": {
+   "true": 694,
+   "null": 475
+  }
+ },
+ "D1": {
+  "celulas_por_classe": {
+   "c": 625,
+   "a": 106
+  },
+  "trimestres_por_situacao": {
+   "valor_sem_reasons": 474,
+   "sem_valor": 608,
+   "sem_selecao_do_motor": 87
+  },
+  "operando_vs_componente": {
+   "diferente": 362,
+   "ausente": 608,
+   "null": 87,
+   "igual": 112
+  },
+  "metodo_do_operando_substituido": {
+   "annual_minus_nine_months": 603,
+   "null": 198,
+   "reported": 174,
+   "compatible_ytd_difference": 91,
+   "reported_checked_against_difference": 81,
+   "reported_accepted_research_allowance": 22
+  },
+  "a": {
+   "celulas": 106,
+   "por_variavel": {
+    "income_tax_ttm": 15,
+    "discontinued_profit_ttm": 15,
+    "net_income_total_ttm": 13,
+    "profit_before_tax_ttm": 13,
+    "net_income_owners_ttm": 13,
+    "ebit_ttm": 11,
+    "round7__ebit_ttm": 11,
+    "capex_ttm": 4,
+    "revenue_ttm": 4,
+    "round7__revenue_ttm": 4,
+    "round7__cfo_ttm": 1,
+    "dda_dfc_candidate_ttm": 1,
+    "cfo_ttm": 1
+   },
+   "operando_igual_componente_trimestres": 66,
+   "trimestres": 125,
+   "celulas_com_documento_do_operando_na_trava": 0,
+   "celulas_com_todos_documentos_do_operando_vigentes_no_corte": 93,
+   "metodo": {
+    "reported": 15,
+    "annual_minus_nine_months": 47,
+    "reported_accepted_research_allowance": 5,
+    "null": 34,
+    "compatible_ytd_difference": 6,
+    "reported_checked_against_difference": 18
+   },
+   "razoes_internas_top": {
+    "continuity_not_applied:reported_period_reconciliation_conflict": 18,
+    "continuity_not_applied:operand_period_restated": 16
+   },
+   "soma_recuperada_vs_barrada": {
+    "n": 106,
+    "mediana": 0.0028044937612976685,
+    "p90": 0.6351913258592558,
+    "max": 1.015562097799861,
+    "acima_5pct": 34,
+    "zero": 50
+   },
+   "utilizavel_operando_limpo_e_documentos_vigentes": 93
+  },
+  "b": {
+   "celulas": 0,
+   "razoes": {}
+  },
+  "c": {
+   "celulas": 625,
+   "trimestres_sem_valor": 695,
+   "razoes_top10": {
+    "accounting_basis_unproven_after_restatement": 606,
+    "accounting_basis_context_insufficient": 6,
+    "missing_or_restricted_component": 5,
+    "account_period_not_available_at_cutoff": 4,
+    "null_analytical_value": 1,
+    "accounting_reconciliation_divergence": 1
+   },
+   "razoes_internas_top10": {
+    "continuity_not_applied:operand_period_restated": 602,
+    "continuity_not_applied:restricted_overlapping_context": 1
+   },
+   "continuity_not_applied": {
+    "null": 441,
+    "operand_period_restated": 602,
+    "restricted_overlapping_context": 1
+   },
+   "sem_valor_mas_suboperandos_com_valor": 603
+  }
+ },
+ "D2": {
+  "trimestres_consultados": 1044,
+  "com_linha_reapresentada": 1044,
+  "com_valor": 1003,
+  "docs_entregues_ate_corte": 22,
+  "docs_vigentes_no_corte": 22,
+  "disponivel_ate_corte": 22,
+  "utilizaveis": 22,
+  "vintage": {
+   "as_restated": 1044
+  },
+  "celulas_c_recuperaveis": 3,
+  "celulas_c_recuperaveis_usando_reapresentada": 3,
+  "celulas_c": 625
+ },
+ "recuperacao_por_camada": {
+  "regra": "cada trimestre substituído: 1 operando do motor com valor, sem reasons e documentos vigentes no corte; senão 2 aritmética dos suboperandos do motor (annual-9M etc.) com documentos vigentes no corte, recusada pelo motor por base contábil; senão 3 linha da visão reapresentada com documentos vigentes e disponível até o corte. A camada da célula é a pior de seus trimestres.",
+  "trimestres_por_fonte": {
+   "1_operando_do_motor": 435,
+   "2_suboperandos_do_motor": 559,
+   "null": 170,
+   "3_reapresentada": 5
+  },
+  "celulas_por_camada": {
+   "2_suboperandos_do_motor": 523,
+   "1_operando_do_motor": 93,
+   "3_reapresentada": 2,
+   "null": 113
+  },
+  "camadas": {
+   "1_operando_do_motor": {
+    "celulas": 93,
+    "linhas_da_base": 52,
+    "dif_rel_vs_soma_barrada": {
+     "n": 93,
+     "mediana": 0.005083777438561724,
+     "p90": 0.6351913258592558,
+     "max": 1.015562097799861,
+     "acima_5pct": 31,
+     "zero": 43
+    }
+   },
+   "2_suboperandos_do_motor": {
+    "celulas": 523,
+    "linhas_da_base": 354,
+    "dif_rel_vs_soma_barrada": {
+     "n": 523,
+     "mediana": 0.11107842486010812,
+     "p90": 1.4680959487496814,
+     "max": 241.54818702290078,
+     "acima_5pct": 325,
+     "zero": 14
+    }
+   },
+   "3_reapresentada": {
+    "celulas": 2,
+    "linhas_da_base": 0,
+    "dif_rel_vs_soma_barrada": {
+     "n": 2,
+     "mediana": 0.027554286056110548,
+     "p90": 0.055108572112221095,
+     "max": 0.055108572112221095,
+     "acima_5pct": 1,
+     "zero": 1
+    }
+   }
+  },
+  "celulas_sem_recuperacao_por_estrutura": {
+   "sem_selecao_do_motor": 51,
+   "ok": 62
+  },
+  "trimestres_sem_fonte_por_motivo": {
+   "sem_selecao_do_motor::origem_fora_da_tabela=false": 85,
+   "sem_valor:accounting_basis_unproven_after_restatement:origem_fora_da_tabela=true": 43,
+   "valor_sem_reasons::origem_fora_da_tabela=true": 36,
+   "sem_valor:account_period_not_available_at_cutoff;accounting_basis_context_insufficient;accounting_basis_unproven_after_restatement;missing_or_restricted_component:origem_fora_da_tabela=false": 4,
+   "sem_valor:accounting_basis_context_insufficient;accounting_reconciliation_divergence;missing_or_restricted_component;null_analytical_value:origem_fora_da_tabela=true": 1,
+   "sem_valor:accounting_basis_context_insufficient:origem_fora_da_tabela=true": 1
+  }
+ }
+}

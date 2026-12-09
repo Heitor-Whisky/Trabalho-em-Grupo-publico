@@ -1,0 +1,476 @@
+[
+ {
+  "celula": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+  "corte": "2024-11-13",
+  "classe": "c",
+  "estrutura": "ok",
+  "soma_barrada": "2111077000.0",
+  "camada": "2_suboperandos_do_motor",
+  "soma_recuperada": "1191191000.0000000000",
+  "Q_motor": null,
+  "Q_reasons": "accounting_basis_unproven_after_restatement;missing_or_restricted_component",
+  "componentes": [
+   {
+    "trimestre": "2023-12-31",
+    "componente_aceito": "1411102000.0000000000",
+    "observation_document": "BR_CVM_014346|DFP|2023-12-31|1|135157",
+    "component_documents": [
+     "BR_CVM_014346|DFP|2023-12-31|1|135157",
+     "BR_CVM_014346|ITR|2023-09-30|2|132797"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_014346|DFP|2023-12-31|1|135157",
+    "operando_motor": null,
+    "operando_reasons": "accounting_basis_unproven_after_restatement",
+    "operando_metodo": "annual_minus_nine_months",
+    "continuity_not_applied": "operand_period_restated",
+    "suboperandos": "491216000.0000000000",
+    "documentos_do_operando": "BR_CVM_014346|DFP|2023-12-31|2|135467;BR_CVM_014346|ITR|2024-09-30|1|143159",
+    "reapresentada_valor": "217900000.0000000000",
+    "reapresentada_disponivel": "2025-03-25",
+    "reapresentada_docs": "BR_CVM_014346|DFP|2024-12-31|1|145773;BR_CVM_014346|ITR|2024-09-30|1|143159",
+    "fonte": "2_suboperandos_do_motor"
+   },
+   {
+    "trimestre": "2024-03-31",
+    "componente_aceito": "369687000.0000000000",
+    "observation_document": "BR_CVM_014346|ITR|2024-03-31|1|137374",
+    "component_documents": [
+     "BR_CVM_014346|ITR|2024-03-31|1|137374"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   },
+   {
+    "trimestre": "2024-06-30",
+    "componente_aceito": "261538000.0000000000",
+    "observation_document": "BR_CVM_014346|ITR|2024-06-30|1|141175",
+    "component_documents": [
+     "BR_CVM_014346|ITR|2024-06-30|1|141175"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   },
+   {
+    "trimestre": "2024-09-30",
+    "componente_aceito": "68750000.0000000000",
+    "observation_document": "BR_CVM_014346|ITR|2024-09-30|1|143159",
+    "component_documents": [
+     "BR_CVM_014346|ITR|2024-09-30|1|143159"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   }
+  ]
+ },
+ {
+  "celula": "BR_CVM_003654|2013-03-31|revenue_ttm|true",
+  "corte": "2013-05-14",
+  "classe": "a",
+  "estrutura": "ok",
+  "soma_barrada": "103444000.0",
+  "camada": "1_operando_do_motor",
+  "soma_recuperada": "103444000.0000000000",
+  "Q_motor": "103444000.0000000000",
+  "Q_reasons": "",
+  "componentes": [
+   {
+    "trimestre": "2012-06-30",
+    "componente_aceito": "21339000.0000000000",
+    "observation_document": "BR_CVM_003654|ITR|2012-06-30|1|20296",
+    "component_documents": [
+     "BR_CVM_003654|ITR|2012-06-30|1|20296"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_003654|ITR|2012-06-30|1|20296",
+    "operando_motor": "21339000.0000000000",
+    "operando_reasons": "",
+    "operando_metodo": "reported_checked_against_difference",
+    "continuity_not_applied": null,
+    "suboperandos": "21339000.0000000000",
+    "documentos_do_operando": "BR_CVM_003654|ITR|2012-06-30|2|25242",
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": "1_operando_do_motor"
+   },
+   {
+    "trimestre": "2012-09-30",
+    "componente_aceito": "23867000.0000000000",
+    "observation_document": "BR_CVM_003654|ITR|2012-09-30|1|22319",
+    "component_documents": [
+     "BR_CVM_003654|ITR|2012-09-30|1|22319"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_003654|ITR|2012-09-30|1|22319",
+    "operando_motor": "23867000.0000000000",
+    "operando_reasons": "",
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": "BR_CVM_003654|ITR|2012-09-30|2|25244",
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": "1_operando_do_motor"
+   },
+   {
+    "trimestre": "2012-12-31",
+    "componente_aceito": "29169000.0000000000",
+    "observation_document": "BR_CVM_003654|DFP|2012-12-31|1|25247",
+    "component_documents": [
+     "BR_CVM_003654|DFP|2012-12-31|1|25247",
+     "BR_CVM_003654|ITR|2012-09-30|2|25244"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   },
+   {
+    "trimestre": "2013-03-31",
+    "componente_aceito": "29069000.0000000000",
+    "observation_document": "BR_CVM_003654|ITR|2013-03-31|1|27327",
+    "component_documents": [
+     "BR_CVM_003654|ITR|2013-03-31|1|27327"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   }
+  ]
+ },
+ {
+  "celula": "BR_CVM_006505|2019-06-30|ebit_ttm|true",
+  "corte": "2019-08-14",
+  "classe": "a",
+  "estrutura": "ok",
+  "soma_barrada": "145000000.0",
+  "camada": "1_operando_do_motor",
+  "soma_recuperada": "156000000.0000000000",
+  "Q_motor": null,
+  "Q_reasons": "accounting_basis_unproven_after_restatement",
+  "componentes": [
+   {
+    "trimestre": "2018-09-30",
+    "componente_aceito": "53000000.0000000000",
+    "observation_document": "BR_CVM_006505|ITR|2018-09-30|1|78262",
+    "component_documents": [
+     "BR_CVM_006505|ITR|2018-09-30|1|78262"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   },
+   {
+    "trimestre": "2018-12-31",
+    "componente_aceito": "-246000000.0000000000",
+    "observation_document": "BR_CVM_006505|DFP|2018-12-31|1|80761",
+    "component_documents": [
+     "BR_CVM_006505|DFP|2018-12-31|1|80761",
+     "BR_CVM_006505|ITR|2018-09-30|1|78262"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   },
+   {
+    "trimestre": "2019-03-31",
+    "componente_aceito": "228000000.0000000000",
+    "observation_document": "BR_CVM_006505|ITR|2019-03-31|2|82338",
+    "component_documents": [
+     "BR_CVM_006505|ITR|2019-03-31|2|82338"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_006505|ITR|2019-03-31|2|82338",
+    "operando_motor": "239000000.0000000000",
+    "operando_reasons": "",
+    "operando_metodo": "reported",
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": "BR_CVM_006505|ITR|2019-03-31|3|86693",
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": "1_operando_do_motor"
+   },
+   {
+    "trimestre": "2019-06-30",
+    "componente_aceito": "110000000.0000000000",
+    "observation_document": "BR_CVM_006505|ITR|2019-06-30|1|86706",
+    "component_documents": [
+     "BR_CVM_006505|ITR|2019-06-30|1|86706"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   }
+  ]
+ },
+ {
+  "celula": "BR_CVM_025135|2023-06-30|dda_income_ttm|true",
+  "corte": "2023-08-14",
+  "classe": "c",
+  "estrutura": "sem_selecao_do_motor",
+  "soma_barrada": "200604000.0",
+  "camada": "3_reapresentada",
+  "soma_recuperada": "189549000.0000000000",
+  "Q_motor": null,
+  "Q_reasons": "",
+  "componentes": [
+   {
+    "trimestre": "2022-09-30",
+    "componente_aceito": "44967000.0000000000",
+    "observation_document": "BR_CVM_025135|ITR|2022-09-30|1|121575",
+    "component_documents": [
+     "BR_CVM_025135|ITR|2022-06-30|2|120106",
+     "BR_CVM_025135|ITR|2022-09-30|1|121575"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_025135|ITR|2022-06-30|2|120106;BR_CVM_025135|ITR|2022-09-30|1|121575",
+    "operando_motor": null,
+    "operando_reasons": "",
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": "",
+    "reapresentada_valor": "33912000.0000000000",
+    "reapresentada_disponivel": "2023-08-14",
+    "reapresentada_docs": "BR_CVM_025135|ITR|2022-09-30|3|124030;BR_CVM_025135|ITR|2023-06-30|1|130322",
+    "fonte": "3_reapresentada"
+   },
+   {
+    "trimestre": "2022-12-31",
+    "componente_aceito": "63010000.0000000000",
+    "observation_document": "BR_CVM_025135|DFP|2022-12-31|1|124727",
+    "component_documents": [
+     "BR_CVM_025135|DFP|2022-12-31|1|124727",
+     "BR_CVM_025135|ITR|2022-09-30|3|124030"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   },
+   {
+    "trimestre": "2023-03-31",
+    "componente_aceito": "45588000.0000000000",
+    "observation_document": "BR_CVM_025135|ITR|2023-03-31|1|126135",
+    "component_documents": [
+     "BR_CVM_025135|ITR|2023-03-31|1|126135"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   },
+   {
+    "trimestre": "2023-06-30",
+    "componente_aceito": "47039000.0000000000",
+    "observation_document": "BR_CVM_025135|ITR|2023-06-30|1|130322",
+    "component_documents": [
+     "BR_CVM_025135|ITR|2023-03-31|1|126135",
+     "BR_CVM_025135|ITR|2023-06-30|1|130322"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   }
+  ]
+ },
+ {
+  "celula": "BR_CVM_002453|2018-12-31|dda_estimated_ttm|true",
+  "corte": "2019-04-01",
+  "classe": "c",
+  "estrutura": "sem_selecao_do_motor",
+  "soma_barrada": "834593000.0",
+  "camada": null,
+  "soma_recuperada": null,
+  "Q_motor": null,
+  "Q_reasons": "",
+  "componentes": [
+   {
+    "trimestre": "2018-03-31",
+    "componente_aceito": "212991000.0000000000",
+    "observation_document": "BR_CVM_002453|ITR|2018-03-31|1|74836",
+    "component_documents": [
+     "BR_CVM_002453|ITR|2018-03-31|1|74836"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   },
+   {
+    "trimestre": "2018-06-30",
+    "componente_aceito": "198309000.0000000000",
+    "observation_document": "BR_CVM_002453|ITR|2018-06-30|1|77366",
+    "component_documents": [
+     "BR_CVM_002453|ITR|2018-03-31|1|74836",
+     "BR_CVM_002453|ITR|2018-06-30|1|77366"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_002453|ITR|2018-06-30|1|77366",
+    "operando_motor": null,
+    "operando_reasons": "",
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": "",
+    "reapresentada_valor": "198309000.0000000000",
+    "reapresentada_disponivel": "2019-08-15",
+    "reapresentada_docs": "BR_CVM_002453|ITR|2019-03-31|1|83796;BR_CVM_002453|ITR|2019-06-30|1|86823",
+    "fonte": null
+   },
+   {
+    "trimestre": "2018-09-30",
+    "componente_aceito": "207804000.0000000000",
+    "observation_document": "BR_CVM_002453|ITR|2018-09-30|2|79541",
+    "component_documents": [
+     "BR_CVM_002453|ITR|2018-06-30|1|77366",
+     "BR_CVM_002453|ITR|2018-09-30|2|79541"
+    ],
+    "substituido": true,
+    "docs_na_trava": "BR_CVM_002453|ITR|2018-06-30|1|77366",
+    "operando_motor": null,
+    "operando_reasons": "",
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": "",
+    "reapresentada_valor": "207804000.0000000000",
+    "reapresentada_disponivel": "2019-11-14",
+    "reapresentada_docs": "BR_CVM_002453|ITR|2019-06-30|1|86823;BR_CVM_002453|ITR|2019-09-30|1|89621",
+    "fonte": null
+   },
+   {
+    "trimestre": "2018-12-31",
+    "componente_aceito": "215489000.0000000000",
+    "observation_document": "BR_CVM_002453|DFP|2018-12-31|1|81934",
+    "component_documents": [
+     "BR_CVM_002453|DFP|2018-12-31|1|81934",
+     "BR_CVM_002453|ITR|2018-09-30|2|79541"
+    ],
+    "substituido": false,
+    "docs_na_trava": null,
+    "operando_motor": null,
+    "operando_reasons": null,
+    "operando_metodo": null,
+    "continuity_not_applied": null,
+    "suboperandos": null,
+    "documentos_do_operando": null,
+    "reapresentada_valor": null,
+    "reapresentada_disponivel": null,
+    "reapresentada_docs": null,
+    "fonte": null
+   }
+  ]
+ }
+]

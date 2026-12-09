@@ -1,0 +1,5 @@
+CD_CVM,DT_REFER,escopo,CD_CONTA,versao_B,versao_anterior_B,acumulado,isolado,acumulado_anterior,caso_B,na_lista_do_PR,versoes_na_lista,caso_PR
+14168,2015-09-30,ind,3.11,1,1,-2369.0,-3672.0,-2395000.0,outra_escala,false,"",""
+21520,2016-09-30,ind,3.05,1,2,-146177.0,-35467.0,-145471000.0,outra_escala,false,"",""
+26590,2023-06-30,ind,3.11,1,1,-2471000.0,3430000.0,-844000.0,sinal_trocado,false,"",""
+4448,2025-06-30,con,3.11,1,1,1937473000.0,-861661000.0,-1106901000.0,sinal_trocado,true,1,sinal_trocado

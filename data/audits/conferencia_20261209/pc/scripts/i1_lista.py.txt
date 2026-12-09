@@ -1,0 +1,42 @@
+"""Parte I1: PR 20 (claude/acumulado-contraditado-20261209, e67009f). Roda marketdata.live.accumulated.itr_rows + contradicted + guard
+da branch como o update.py da branch: as seis tabelas de contas da rodada4 (basic/legacy/current, pit e reapresentado), os documentos
+da rodada (insumos/documents_v16.parquet, com filing_date, o DOCUMENTS do update.py) e a regra data/live/acumulado_contraditado.json do
+commit. Grava a lista (com isolado_canonical_id e desempates), o guard, o tamanho dele e tempo/memória. Só leitura; cwd = clone em e67009f."""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.live import accumulated as acc
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i'); OUT.mkdir(parents=True, exist_ok=True)
+proc = psutil.Process()
+t0 = time.perf_counter(); rss0 = proc.memory_info().rss
+rule = acc.settings(Path('.'))
+tables = [INS / f'{stage}_candidate_accounts_v17{suffix}.parquet' for suffix in ('', '_reapresentado') for stage in ('basic', 'legacy', 'current')]
+documents = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version',
+                                                                      'document_key', 'filing_date'])
+t1 = time.perf_counter()
+rows = acc.itr_rows(tables, documents, rule)
+t2 = time.perf_counter(); rss_rows = proc.memory_info().rss
+found = acc.contradicted(rows, documents, rule)
+t3 = time.perf_counter()
+g = acc.guard(found, rule)
+t4 = time.perf_counter()
+mem = proc.memory_info()
+found.write_csv(OUT / 'i1_lista_contraditados.csv')
+(OUT / 'i1_guard.json').write_text(json.dumps(g, sort_keys=True, ensure_ascii=False), encoding='utf8')
+compact = json.dumps(g).encode(); indented = json.dumps(g, ensure_ascii=False, indent=1).encode()
+res = {'regra': rule, 'tabelas': [str(t) for t in tables], 'linhas_itr_lidas': rows.height,
+       'segundos': {'documentos': round(t1 - t0, 1), 'itr_rows': round(t2 - t1, 1), 'contradicted': round(t3 - t2, 1), 'guard': round(t4 - t3, 2),
+                    'total': round(t4 - t0, 1)},
+       'memoria_mb': {'rss_inicio': rss0 // 2**20, 'rss_apos_itr_rows': rss_rows // 2**20, 'rss_fim': mem.rss // 2**20,
+                      'pico_working_set': getattr(mem, 'peak_wset', 0) // 2**20},
+       'guard_version': g['version'], 'guard_bytes_json_compacto': len(compact), 'guard_bytes_json_indent1': len(indented),
+       'linhas': found.height, 'documentos': found['document_key'].n_unique(), 'companhias': found['company_id'].n_unique(),
+       'por_caso': dict(found.group_by('caso').len().sort('caso').iter_rows()),
+       'ultimo_desempate': dict(pl.Series([(json.loads(d) or [[None, 'sem_itr_seguinte']])[-1][1] for d in found['desempates']]).value_counts().iter_rows())}
+(OUT / 'resumo_i1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+pl.Config.set_tbl_cols(30); pl.Config.set_tbl_width_chars(400); pl.Config.set_fmt_str_lengths(200)
+print(found.select('document_key', 'consolidated', 'account_code', 'start_date', 'acumulado', 'isolado', 'acumulado_anterior', 'esperado', 'caso', 'desempates'))

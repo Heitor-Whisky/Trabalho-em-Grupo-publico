@@ -1,0 +1,115 @@
+"""Parte J2: PR 21 (1c605f8). Relê os 1.180 trimestres substituídos das 742 células barradas da F2 com marketdata.services.version_in_force.reread
+da branch e a trava da J1 (com proofs), e compara trimestre a trimestre com a classe da medição H (parte_h/h1_trimestres.csv) e célula a célula
+com a liberação H (parte_h/h2_celulas.csv). A instrumentação só registra o último nó e a última linha visitados (não muda o resultado).
+Só leitura; cwd = clone em 1c605f8."""
+import json, sys, time
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.services import version_in_force as vif
+
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+F2, H, OUT = S / 'parte_f2', S / 'parte_h', S / 'parte_j'
+G = json.loads((OUT / 'guard_j.json').read_text('utf8'))
+RR = G['reread_in_force']
+Q = pl.read_csv(F2 / 'f2_2_trimestres_substituidos.csv', infer_schema_length=0)
+CELLS = pl.read_csv(F2 / 'f2_2_celulas_com_documento_na_trava.csv', infer_schema_length=0).filter((pl.col('decision') == 'selected') & (pl.col('barrada_408') == 'true'))
+CALC = {k: json.loads(c) for k, c in pl.read_parquet(F2 / 'celulas_barradas_408.parquet').iter_rows()}
+TR = pl.read_parquet(F2 / 'trimestres_trilha_408.parquet')
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+HQ = {(r['k'], r['quarter']): r for r in pl.read_csv(H / 'h1_trimestres.csv', infer_schema_length=0).iter_rows(named=True)}
+HC = {r['k']: r for r in pl.read_csv(H / 'h2_celulas.csv', infer_schema_length=0).iter_rows(named=True)}
+
+TRACE = {'node': None, 'row': None}
+W, R0 = vif._walk, vif._row
+
+
+def walk(node, *a):
+    TRACE['node'] = node.get('method') if isinstance(node, dict) else None
+    return W(node, *a)
+
+
+def row(origin, *a):
+    TRACE['row'] = origin
+    return R0(origin, *a)
+
+
+vif._walk, vif._row = walk, row
+proc = psutil.Process()
+rows, t0 = [], time.perf_counter()
+for r in Q.iter_rows(named=True):
+    k, q, cutoff = r['k'], r['quarter'], r['cutoff']
+    comp = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == q][0]
+    text = TEXT.get((comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256']))
+    rec = {'k': k, 'quarter': q, 'cutoff': cutoff, 'variable': comp['variable'], 'comp_value': comp['value_decimal']}
+    TRACE['node'] = TRACE['row'] = None
+    try:
+        val, origins, docs, changed, proofs = vif.reread(comp, text, RR, cutoff)
+        rec.update(relido=str(val), causa=None, no=None, linha=None, provas=json.dumps(proofs, ensure_ascii=False) if proofs else None, n_provas=len(proofs))
+    except vif.NotReread as e:
+        rec.update(relido=None, causa=e.args[0], no=TRACE['node'], linha=TRACE['row'], provas=None, n_provas=0)
+    h = HQ.get((k, q)) or {}
+    rec.update(classe_H=h.get('classe'), classes_dos_nos_H=h.get('classes_dos_nos'), relido_F2=h.get('relido'), relido_Hlinha=h.get('relido_Hlinha'))
+    rows.append(rec)
+elapsed = time.perf_counter() - t0
+vif._walk, vif._row = W, R0
+T = pl.DataFrame(rows, infer_schema_length=None)
+RELEASED_H = {'nao_e_diferenca', 'nada_muda', 'dois_lados', 'H_igual'}
+
+
+def expected(c):
+    return 'relido' if c in RELEASED_H else c
+
+
+T = T.with_columns(pl.when(pl.col('relido').is_not_null()).then(pl.lit('relido')).otherwise(pl.col('causa')).alias('resultado_motor'),
+                   pl.col('classe_H').map_elements(expected, return_dtype=pl.String).alias('esperado_H'))
+T = T.with_columns(((pl.col('resultado_motor') == 'relido') == (pl.col('esperado_H') == 'relido')).alias('concorda'),
+                   (pl.col('relido').is_not_null() & pl.col('relido_F2').is_not_null()
+                    & (pl.col('relido').cast(pl.Decimal(38, 10)) == pl.col('relido_F2').cast(pl.Decimal(38, 10)))).alias('valor_igual_F2'))
+T.write_csv(OUT / 'j2_trimestres.csv')
+cross = T.group_by('classe_H', 'resultado_motor').len().sort('classe_H', 'resultado_motor')
+
+# células
+by = {}
+for r in T.iter_rows(named=True):
+    by.setdefault(r['k'], {})[r['quarter']] = r
+crow = []
+for k in CELLS['k']:
+    cand = CALC[k]['accepted_quarters_candidate']
+    qs = by.get(k, {})
+    total, ok, causes, classes = Decimal(0), True, [], []
+    for c in cand['components']:
+        q = c['reference_date'][:10]
+        if q in qs:
+            classes.append(qs[q]['classe_H'])
+            if qs[q]['relido'] is None:
+                ok = False; causes.append(qs[q]['causa']); continue
+            total += Decimal(qs[q]['relido'])
+        else:
+            total += Decimal(c['value_decimal'])
+    h = HC.get(k) or {}
+    crow.append({'k': k, 'na_base': h.get('na_base'), 'liberada_motor': ok, 'liberada_H': h.get('liberada_H') == 'true', 'causas_motor': ';'.join(sorted(set(causes))),
+                 'classes_H': h.get('classes'), 'classes_H_dos_trimestres': ';'.join(sorted({c for c in classes if c})),
+                 'usa_trimestre_que_H_barra': any(c not in RELEASED_H for c in classes if c),
+                 'soma_barrada': h.get('soma_barrada'), 'soma_relida_motor': str(total) if ok else None, 'soma_relida_H': h.get('soma_relida')})
+C = pl.DataFrame(crow, infer_schema_length=None)
+C = C.with_columns((pl.col('liberada_motor') == pl.col('liberada_H')).alias('concorda'))
+C.write_csv(OUT / 'j2_celulas.csv')
+lib = C.filter(pl.col('liberada_motor'))
+res = {'guard': G['version'], 'trimestres': T.height, 'segundos_reread': round(elapsed, 2), 'ms_por_trimestre': round(1000 * elapsed / T.height, 3),
+       'pico_MB': proc.memory_info().peak_wset // 2**20,
+       'resultado_motor': dict(Counter(T['resultado_motor']).most_common()), 'classe_H': dict(Counter(T['classe_H']).most_common()),
+       'cruzamento': [dict(r) for r in cross.iter_rows(named=True)],
+       'trimestres_divergentes': T.filter(~pl.col('concorda')).height,
+       'relidos_com_valor_diferente_da_F2': T.filter(pl.col('relido').is_not_null() & ~pl.col('valor_igual_F2')).height,
+       'provas_por_trimestre': dict(Counter(T['n_provas']).most_common()),
+       'celulas': {'total': C.height, 'liberadas_motor': lib.height, 'liberadas_motor_na_base': lib.filter(pl.col('na_base') == 'true').height,
+                   'barradas_motor': C.height - lib.height, 'liberadas_H': int(C['liberada_H'].sum()),
+                   'divergentes': C.filter(~pl.col('concorda')).height,
+                   'liberadas_que_usam_trimestre_que_H_barra': lib.filter(pl.col('usa_trimestre_que_H_barra')).height,
+                   'liberadas_soma_diferente_de_H': lib.filter(pl.col('soma_relida_H').is_not_null() & (pl.col('soma_relida_motor').cast(pl.Decimal(38, 10)) != pl.col('soma_relida_H').cast(pl.Decimal(38, 10)))).height,
+                   'causas_das_barradas': dict(Counter(C.filter(~pl.col('liberada_motor'))['causas_motor']).most_common())}}
+(OUT / 'resumo_j2.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

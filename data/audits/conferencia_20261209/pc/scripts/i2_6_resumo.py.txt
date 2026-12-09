@@ -1,0 +1,45 @@
+"""Parte I2 passo 3c: contagens por visão e par de contratos (A->Bt, A->Bf, C->Dt, C->Df) a partir de i3_celulas_marcadas e i3_mudancas da I2;
+as células _ttm retiradas, trocadas ou preenchidas, com a fórmula e o valor antes e depois, para a conferência contra o documento. Só leitura."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.services import accepted_quarters as aq
+
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i2')
+M = pl.read_csv(OUT / 'i3_celulas_marcadas.csv', infer_schema_length=0)
+D = pl.read_csv(OUT / 'i3_mudancas.csv', infer_schema_length=0)
+res = {}
+for (view, var), g in M.group_by('visao', 'variante', maintain_order=True):
+    d = D.filter((pl.col('visao') == view) & (pl.col('variante') == var))
+    t = lambda c: int((g[c] == 'true').sum())
+    dt = d.filter(pl.col('variable').str.ends_with('_ttm'))
+    res[f'{view} {var}'] = {
+        'celulas_ttm_com_marca_da_trava': g.height,
+        'rota_do_acumulado_barrada': t('rota_acumulado_barrada'), 'soma_do_motor_barrada': t('rota_soma_motor_barrada'),
+        'soma_dos_trimestres_aceitos_barrada': t('soma_aceitos_barrada'),
+        'marcadas_valores_ttm_retirados': int(((g['valor_antes'].is_not_null()) & (g['valor_depois'].is_null())).sum()),
+        'marcadas_valores_ttm_trocados': int(((g['valor_antes'].is_not_null()) & (g['valor_depois'].is_not_null()) & (g['valor_antes'] != g['valor_depois'])).sum()),
+        'marcadas_valores_ttm_novos': int(((g['valor_antes'].is_null()) & (g['valor_depois'].is_not_null())).sum()),
+        'preenchidas_por_' + aq.CONFIRMED_ROUTE: int((g['formula_depois'] == aq.CONFIRMED_ROUTE).sum()),
+        'por_estado_no_corte': dict(g.group_by('estado_veredito_no_corte').len().sort('estado_veredito_no_corte').iter_rows()),
+        'linhas_que_mudam_todas_as_variaveis': d.height, 'linhas_ttm_que_mudam': dt.height,
+        'ttm_retirados': int((dt['valor_antes'].is_not_null() & dt['valor_depois'].is_null()).sum()),
+        'ttm_retirados_nao_nulos': int((dt['valor_antes'].is_not_null() & dt['valor_depois'].is_null() & (dt['valor_antes'].cast(pl.Float64) != 0)).sum()),
+        'ttm_trocados': int((dt['valor_antes'].is_not_null() & dt['valor_depois'].is_not_null()).sum()),
+        'ttm_novos': int((dt['valor_antes'].is_null() & dt['valor_depois'].is_not_null()).sum()),
+        'valores_retirados_todas_as_variaveis': int((d['valor_antes'].is_not_null() & d['valor_depois'].is_null()).sum()),
+        'mudancas_por_companhia': dict(d.group_by('company_id').len().sort('company_id').iter_rows())}
+# células das variáveis de resultado da DRE lidas pela trava (as que a trava toca diretamente): marcadas e com mudança de valor ou fórmula
+V = ['net_income_total_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'net_income_owners_ttm', 'discontinued_profit_ttm']
+X = M.filter(pl.col('variable').is_in(V) & (pl.col('valor_antes').ne_missing(pl.col('valor_depois')) | pl.col('formula_antes').ne_missing(pl.col('formula_depois'))))
+X = X.select('visao', 'variante', 'company_id', 'reference_date', 'knowledge_date', 'variable', 'valor_antes', 'formula_antes', 'valor_depois', 'formula_depois',
+             'rota_acumulado_valor', 'rota_acumulado_barrada', 'rota_soma_motor_valor', 'rota_soma_motor_barrada', 'candidato_valor', 'estado_veredito_no_corte')
+X.write_csv(OUT / 'i2_6_celulas_resultado_que_mudam.csv')
+(OUT / 'resumo_i2_6.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))
+pl.Config.set_tbl_rows(300); pl.Config.set_tbl_width_chars(300); pl.Config.set_fmt_str_lengths(26); pl.Config.set_tbl_cols(30); pl.Config.set_tbl_hide_dataframe_shape(True); pl.Config.set_tbl_formatting('ASCII_MARKDOWN'); pl.Config.set_tbl_hide_column_data_types(True)
+print(X.with_columns(*[pl.col(c).cast(pl.Float64).truediv(1000).round(0) for c in ('valor_antes', 'valor_depois', 'rota_acumulado_valor', 'rota_soma_motor_valor')])
+      .select(pl.col('visao').str.slice(0, 3), 'variante', pl.col('company_id').str.slice(7), pl.col('reference_date').str.slice(0, 7), pl.col('variable').str.replace('_ttm', ''),
+              'valor_antes', 'valor_depois', pl.col('formula_depois').str.slice(0, 26), 'rota_acumulado_valor', 'rota_soma_motor_valor', 'estado_veredito_no_corte')
+      .sort('visao', 'company_id', 'reference_date', 'variable', 'variante'))

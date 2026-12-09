@@ -1,0 +1,65 @@
+"""Parte J3: nó a nó. Para cada um dos 521 nós de um lado só da medição H (parte_h/h1_nos.csv), refaz com a trava da J1 o que version_in_force._proof
+faz (lista de ``of`` da linha do lado que não mudou; linhas entregues depois da versão vigente do lado que mudou e até o corte; vale a mais recente)
+e compara com a prova da H: estado (igual, difere, sem prova), data, valor e documento da prova. Na mesma passada: a linha do lado que não mudou
+está em ``of``? A lista tem a linha que a H usou? Linhas da lista entregues no mesmo dia (empate de data). Só leitura; cwd = clone em 1c605f8."""
+import json, sys
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live.update import STAGES, VARIANTS
+
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+OUT = S / 'parte_j'
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+G = json.loads((OUT / 'guard_j.json').read_text('utf8'))
+PR = G['reread_in_force']['proofs']
+N = pl.read_csv(S / 'parte_h/h1_nos.csv', infer_schema_length=0).filter(pl.col('classe') != 'dois_lados')
+ids = sorted({e[2] for lst in PR['lists'] for e in lst if e[2]})
+TABLES = [INS / f'{stage}_candidate_accounts_v17{suffix}.parquet' for suffix in VARIANTS.values() for stage in STAGES]
+DOC = {}
+for t in TABLES:
+    DOC.update(dict(pl.scan_parquet(t).filter(pl.col('canonical_id').is_in(ids)).select('canonical_id', 'document_key').collect().iter_rows()))
+num = lambda x: None if x is None else Decimal(str(x))
+rows = []
+for r in N.iter_rows(named=True):
+    cid, after, cutoff = r['cid_nao_mudou'], r['entregue_mudado'], r['cutoff']
+    rec = {k: r[k] for k in ('k', 'quarter', 'cutoff', 'variable', 'metodo', 'lado_mudado', 'entregue_mudado', 'cid_nao_mudou', 'valor_nao_mudou', 'conta', 'nome',
+                             'classe', 'prova_estado', 'prova_doc', 'prova_entregue', 'prova_valor')}
+    if cid not in PR['of']:
+        rec.update(em_of=False, estado_trava='fora_de_of')
+    else:
+        lst = PR['lists'][PR['of'][cid]]
+        dated = [e for e in lst if after < e[0] <= cutoff]
+        same_day = [e for e in lst if e[0] == after]
+        rec.update(em_of=True, lista=json.dumps(lst), entradas_mesmo_dia_da_versao_nova=len(same_day),
+                   lista_tem_a_prova_da_H=bool(r['prova_entregue']) and any(e[0] == r['prova_entregue'] and num(e[1]) == num(r['prova_valor']) for e in lst))
+        if not dated:
+            later = [e for e in lst if e[0] > cutoff]
+            rec.update(estado_trava='sem_prova', motivo_sem_prova='so_depois_do_corte' if later else ('so_no_mesmo_dia' if same_day else 'nenhuma_linha_posterior'))
+        else:
+            filed, value, row = max(dated, key=lambda e: e[0])
+            rec.update(prova_trava_entregue=filed, prova_trava_valor=value, prova_trava_doc=DOC.get(row),
+                       estado_trava='ambigua' if value is None else ('igual' if num(value) == num(r['valor_nao_mudou']) else 'difere'))
+    rows.append(rec)
+T = pl.DataFrame(rows, infer_schema_length=None)
+HMAP = {'H_igual': 'igual', 'H_difere': 'difere', 'H_sem_prova': 'sem_prova'}
+T = T.with_columns(pl.col('classe').replace_strict(HMAP, default=None).alias('estado_H'))
+T = T.with_columns((pl.col('estado_H') == pl.col('estado_trava')).alias('estado_concorda'),
+                   pl.when(pl.col('estado_trava').is_in(['igual', 'difere']))
+                   .then((pl.col('prova_trava_entregue') == pl.col('prova_entregue')) & (pl.col('prova_trava_valor').cast(pl.Decimal(38, 10)) == pl.col('prova_valor').cast(pl.Decimal(38, 10)))
+                         & (pl.col('prova_trava_doc') == pl.col('prova_doc'))).otherwise(None).alias('prova_concorda'))
+T.write_csv(OUT / 'j3_nos.csv')
+res = {'nos': T.height, 'em_of': int(T['em_of'].sum()), 'fora_de_of': T.filter(~pl.col('em_of')).height,
+       'estado_trava': dict(Counter(T['estado_trava']).most_common()), 'estado_H': dict(Counter(T['estado_H']).most_common()),
+       'estado_diverge': T.filter(~pl.col('estado_concorda')).height,
+       'prova_igual_a_da_H (data, valor, documento)': int(T['prova_concorda'].fill_null(False).sum()),
+       'prova_diferente_da_da_H': T.filter(pl.col('prova_concorda') == False).height,
+       'sem_prova_por_motivo': dict(Counter(T.filter(pl.col('estado_trava') == 'sem_prova')['motivo_sem_prova']).most_common()),
+       'nos_com_entrada_no_mesmo_dia_da_versao_nova': T.filter(pl.col('entradas_mesmo_dia_da_versao_nova').cast(pl.Int64) > 0).height,
+       'tamanho_das_listas_destes_nos': dict(sorted(Counter(len(json.loads(x)) for x in T['lista'].drop_nulls()).items()))}
+(OUT / 'resumo_j3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+if T.filter(~pl.col('estado_concorda') | (pl.col('prova_concorda') == False)).height:
+    print(T.filter(~pl.col('estado_concorda') | (pl.col('prova_concorda') == False)).select('k', 'quarter', 'classe', 'estado_trava', 'prova_entregue', 'prova_trava_entregue', 'prova_valor', 'prova_trava_valor'))

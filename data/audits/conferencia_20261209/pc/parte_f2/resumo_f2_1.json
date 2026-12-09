@@ -1,0 +1,97 @@
+{
+ "tabelas_na_ordem": [
+  "basic_candidate_accounts_v17.parquet",
+  "legacy_candidate_accounts_v17.parquet",
+  "current_candidate_accounts_v17.parquet",
+  "basic_candidate_accounts_v17_reapresentado.parquet",
+  "legacy_candidate_accounts_v17_reapresentado.parquet",
+  "current_candidate_accounts_v17_reapresentado.parquet"
+ ],
+ "regra": {
+  "version": "versao_substituida_20261209",
+  "decisao": "Achado da conferência da rota única da DRE (08/12/2026, 014346 em 2024-09) e decisão do pesquisador de 08/12/2026 de que o documento reapresentado vale pela versão 1 só até a reapresentação: a soma dos trimestres aceitos não entra quando um documento dela foi substituído, até o corte da linha, por versão que muda algum número das demonstrações de fluxo. A linha fica sem valor por essa rota, com causa. Forma da regra confirmada pelo pesquisador em 09/12/2026 (cartão \"Só se a versão nova muda número\"): a versão que repete os números não barra. Decisão de 09/12/2026 (cartão \"Recuperar com a versão nova\"): o trimestre de um documento substituído é refeito pela mesma conta, com as mesmas linhas lidas na última versão de cada documento entregue até o corte (reread_in_force); o que não pode ser refeito continua barrado.",
+  "statements": [
+   "DRE",
+   "DFC_MI",
+   "DFC_MD",
+   "DVA"
+  ],
+  "only_when_changed": true,
+  "reread_in_force": true
+ },
+ "memoria_antes_MB": {
+  "rss": 134,
+  "peak_wset": 134
+ },
+ "flow_rows": {
+  "tempo_s": 0.7,
+  "pico_processo_MB": 686,
+  "rss_depois_MB": 686,
+  "erro": null,
+  "linhas": 142170
+ },
+ "linhas_por_tabela": {
+  "basic_candidate_accounts_v17.parquet": 43092,
+  "legacy_candidate_accounts_v17.parquet": 76414,
+  "current_candidate_accounts_v17.parquet": 137394,
+  "basic_candidate_accounts_v17_reapresentado.parquet": 43092,
+  "legacy_candidate_accounts_v17_reapresentado.parquet": 76414,
+  "current_candidate_accounts_v17_reapresentado.parquet": 137394
+ },
+ "dtypes_analytic_value": {
+  "basic_candidate_accounts_v17.parquet": "Decimal(precision=38, scale=10)",
+  "legacy_candidate_accounts_v17.parquet": "Decimal(precision=38, scale=10)",
+  "current_candidate_accounts_v17.parquet": "Decimal(precision=38, scale=10)",
+  "basic_candidate_accounts_v17_reapresentado.parquet": "Decimal(precision=38, scale=10)",
+  "legacy_candidate_accounts_v17_reapresentado.parquet": "Decimal(precision=38, scale=10)",
+  "current_candidate_accounts_v17_reapresentado.parquet": "Decimal(precision=38, scale=10)"
+ },
+ "canonical_id_distintos": 142170,
+ "canonical_id_em_mais_de_uma_tabela": 142170,
+ "conflitos": {
+  "canonical_ids": 0,
+  "por_conjunto_de_tabelas": {}
+ },
+ "identidade_com_mais_de_um_canonical_id_na_uniao": {
+  "identidades": 0,
+  "documentos": 0,
+  "por_conjunto_de_tabelas": {}
+ },
+ "trava": {
+  "documentos_com_versao_posterior": 1079,
+  "na_trava_current_so": 401,
+  "current_so_igual_F1": true,
+  "na_trava_3_pit": 408,
+  "na_trava_6_tabelas": 408,
+  "entram_vs_401": 8,
+  "saem_vs_401": 1,
+  "entram_pela_basic_legacy_pit": 8,
+  "entram_so_pelo_reapresentado": 0,
+  "saem_com_3_pit": 1,
+  "entram_por_tabela_que_muda": {
+   "basic,basic_reapresentado": 8
+  },
+  "tipos_dos_que_entram": {
+   "ITR": 5,
+   "DFP": 3
+  }
+ },
+ "in_force": {
+  "tempo_s": 0.4,
+  "documentos_em_versions": 408,
+  "linhas_em_rows": 7728,
+  "undated": 0,
+  "undated_lista": [],
+  "documentos_com_linhas_em_rows": 376,
+  "linhas_com_versao_sem_a_linha": 423,
+  "rows_F1_contidos": 7290,
+  "rows_F1_com_mesmo_conteudo": 7290
+ },
+ "guard": {
+  "version": "versao_substituida_20261209-844b6a3c7fe8",
+  "bytes_json": 2006257,
+  "bytes_F1": 1894621,
+  "bytes_sem_releitura": 22278
+ },
+ "pico_final_MB": 1090
+}

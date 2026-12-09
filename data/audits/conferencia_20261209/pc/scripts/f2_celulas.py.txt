@@ -1,0 +1,100 @@
+"""Parte F2.2: com o guard da F2.1 (flow_rows nas seis tabelas, 408 documentos), conta de novo as células 'selected' barradas na trilha, como a
+parte A (saida/ttm_candidatos.parquet, candidato no topo do calculation_json, documento de componente na trava com data de entrega da versão
+seguinte até o corte da célula). Recalcula os trimestres substituídos de todas as células (as 731 antigas também). Depois extrai da trilha
+pit/reintegrado/analytical_long.parquet a linha trimestral de cada trimestre substituído, pela chave do componente, e confere o lineage_sha256.
+Só leitura, por lotes."""
+import hashlib, json
+from pathlib import Path
+import polars as pl, pyarrow as pa, pyarrow.compute as pc, pyarrow.parquet as pq
+
+S = Path('C:/motor_execucoes/conferencia_20261209/saida')
+OUT = S / 'parte_f2'
+NEW = json.loads((OUT / 'guard_6tabelas.json').read_text('utf8'))['superseded']
+OLD = json.loads((S / 'parte_f/guard.json').read_text('utf8'))['superseded']
+base = pl.read_parquet('C:/motor_execucoes/vivo_rodada4_base/base/resultado/base_principal.parquet', columns=['company_id', 'reference_date'])
+BASE = {(c, str(d)[:10]) for c, d in base.iter_rows()}
+
+cells, calc_keep, quarters = [], {}, []
+f = pq.ParquetFile(S / 'ttm_candidatos.parquet')
+for b in f.iter_batches(batch_size=20000, columns=['company_id', 'reference_date', 'variable', 'consolidated', 'value_decimal', 'calculation_json']):
+    for c, ref, var, cons, val, cj in zip(*[b.column(i).to_pylist() for i in range(b.num_columns)]):
+        calc = json.loads(cj)
+        cand = calc.get('accepted_quarters_candidate')
+        if not isinstance(cand, dict):
+            continue
+        cutoff = str(cand.get('cutoff') or '')[:10]
+        comps = [d for p in cand.get('components') or [] for d in p.get('component_documents') or []]
+        hn = {d: NEW[d] for d in comps if d in NEW and cutoff and NEW[d] <= cutoff}
+        ho = {d: OLD[d] for d in comps if d in OLD and cutoff and OLD[d] <= cutoff}
+        if not (hn or ho):
+            continue
+        k = f'{c}|{ref[:10]}|{var}|{str(cons).lower()}'
+        sel = cand.get('decision') == 'selected'
+        cells.append({'k': k, 'company_id': c, 'reference_date': ref[:10], 'variable': var, 'consolidated': cons, 'cutoff': cutoff,
+                      'decision': cand.get('decision'), 'na_base': (c, ref[:10]) in BASE, 'value_cell': val, 'sum_value': cand.get('value_decimal'),
+                      'barrada_408': bool(hn), 'barrada_401': bool(ho), 'docs_408': json.dumps(hn), 'docs_401': json.dumps(ho)})
+        if sel and hn:
+            calc_keep[k] = cj
+            for p in cand['components']:
+                hit = {d: NEW[d] for d in p.get('component_documents') or [] if d in NEW and NEW[d] <= cutoff}
+                if hit:
+                    quarters.append({'k': k, 'quarter': p['reference_date'][:10], 'cutoff': cutoff, 'variable': p['variable'],
+                                     'comp_value': p.get('value_decimal'), 'comp_documents': ';'.join(p.get('component_documents') or []),
+                                     'docs_na_trava_ate_corte': json.dumps(hit), 'docs_novos_da_trava': ';'.join(sorted(set(hit) - set(OLD))),
+                                     'company_id': p['company_id'], 'q_reference_date': p['reference_date'][:10], 'q_consolidated': bool(p['consolidated']),
+                                     'q_knowledge_date': str(p['knowledge_date'])[:10], 'lineage_sha256': p['lineage_sha256']})
+C = pl.DataFrame(cells, infer_schema_length=None)
+C.write_csv(OUT / 'f2_2_celulas_com_documento_na_trava.csv')
+pl.DataFrame({'k': list(calc_keep), 'calculation_json': list(calc_keep.values())}).write_parquet(OUT / 'celulas_barradas_408.parquet')
+Q = pl.DataFrame(quarters, infer_schema_length=None)
+Q.write_csv(OUT / 'f2_2_trimestres_substituidos.csv')
+
+s = C.filter(pl.col('decision') == 'selected')
+def conta(df):
+    return {'celulas': df.height, 'sem_round7': df.filter(~pl.col('variable').str.starts_with('round7__')).height,
+            'linhas_companhia_data': df.select('company_id', 'reference_date').unique().height, 'companhias': df['company_id'].n_unique(),
+            'na_base_celulas': df.filter(pl.col('na_base')).height,
+            'na_base_linhas': df.filter(pl.col('na_base')).select('company_id', 'reference_date').unique().height,
+            'na_base_companhias': df.filter(pl.col('na_base'))['company_id'].n_unique()}
+n408, n401 = s.filter(pl.col('barrada_408')), s.filter(pl.col('barrada_401'))
+entram = s.filter(pl.col('barrada_408') & ~pl.col('barrada_401'))
+saem = s.filter(~pl.col('barrada_408') & pl.col('barrada_401'))
+old_q = pl.read_csv(S / 'parte_d/d1_trimestres_substituidos.csv', infer_schema_length=0).select('k', 'quarter')
+newq = Q.select('k', 'quarter')
+res = {'guard': json.loads((OUT / 'guard_6tabelas.json').read_text('utf8'))['version'],
+       'selected_barradas_408': conta(n408), 'selected_barradas_401_controle': conta(n401),
+       'entram': conta(entram), 'saem': conta(saem),
+       'entram_lista': entram.select('k', 'na_base', 'sum_value', 'docs_408').to_dicts(),
+       'saem_lista': saem.select('k', 'na_base', 'sum_value', 'docs_401').to_dicts(),
+       'todas_decisoes_408': dict(C.filter(pl.col('barrada_408')).group_by('decision').len().iter_rows()),
+       'trimestres_substituidos_408': Q.height, 'trimestres_401_parte_D': old_q.height,
+       'trimestres_novos': newq.join(old_q, on=['k', 'quarter'], how='anti').height,
+       'trimestres_que_saem': old_q.join(newq, on=['k', 'quarter'], how='anti').height,
+       'trimestres_com_documento_novo_da_trava': Q.filter(pl.col('docs_novos_da_trava') != '').height,
+       'celulas_antigas_com_trimestre_a_mais': newq.join(old_q, on=['k', 'quarter'], how='anti').join(n401.select('k'), on='k')['k'].n_unique()}
+print(json.dumps({k: v for k, v in res.items() if not k.endswith('_lista')}, ensure_ascii=False, indent=1), flush=True)
+
+# linhas trimestrais da trilha
+want = {}
+for r in Q.iter_rows(named=True):
+    want.setdefault((r['company_id'], r['q_reference_date'], r['variable'], r['q_consolidated'], r['q_knowledge_date']), set()).add(r['lineage_sha256'])
+companies = pa.array(sorted({k[0] for k in want})); variables = pa.array(sorted({k[2] for k in want}))
+cols = ['company_id', 'reference_date', 'knowledge_date', 'variable', 'consolidated', 'value', 'value_decimal', 'status', 'calculation_json',
+        'component_documents', 'canonical_components', 'observation_document', 'calculation_route']
+out = []
+for b in pq.ParquetFile('C:/motor_execucoes/vivo_rodada4/pit/reintegrado/analytical_long.parquet').iter_batches(batch_size=20000, columns=cols):
+    t = pa.Table.from_batches([b])
+    t = t.filter(pc.and_(pc.is_in(t['company_id'], companies), pc.is_in(t['variable'], variables)))
+    if not t.num_rows:
+        continue
+    d = pl.from_arrow(t).with_columns(pl.col('reference_date').str.slice(0, 10), pl.col('knowledge_date').str.slice(0, 10))
+    keep = [i for i, r in enumerate(d.select('company_id', 'reference_date', 'variable', 'consolidated', 'knowledge_date').iter_rows()) if r in want]
+    if keep:
+        out.append(d[keep])
+TR = pl.concat(out).with_columns(pl.col('calculation_json').map_elements(lambda s: hashlib.sha256((s or '{}').encode()).hexdigest(), return_dtype=pl.String).alias('sha'))
+TR.write_parquet(OUT / 'trimestres_trilha_408.parquet')
+shas = {(a, b, c, d, e, f) for a, b, c, d, e, f in TR.select('company_id', 'reference_date', 'variable', 'consolidated', 'knowledge_date', 'sha').iter_rows()}
+achados = sum(1 for r in Q.iter_rows(named=True) if (r['company_id'], r['q_reference_date'], r['variable'], r['q_consolidated'], r['q_knowledge_date'], r['lineage_sha256']) in shas)
+res['trilha'] = {'linhas_na_chave': TR.height, 'chaves_distintas': len(want), 'trimestres_achados_pelo_sha': achados}
+(OUT / 'resumo_f2_2.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res['trilha']))

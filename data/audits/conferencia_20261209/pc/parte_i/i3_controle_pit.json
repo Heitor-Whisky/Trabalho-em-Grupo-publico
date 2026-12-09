@@ -1,0 +1,66 @@
+[
+ {
+  "visao": "pit",
+  "company_id": "BR_CVM_003077",
+  "linhas_A": 10206,
+  "linhas_trilha": 10206,
+  "diferencas": 0,
+  "exemplos": []
+ },
+ {
+  "visao": "pit",
+  "company_id": "BR_CVM_004448",
+  "linhas_A": 10206,
+  "linhas_trilha": 10206,
+  "diferencas": 0,
+  "exemplos": []
+ },
+ {
+  "visao": "pit",
+  "company_id": "BR_CVM_008893",
+  "linhas_A": 9558,
+  "linhas_trilha": 9558,
+  "diferencas": 0,
+  "exemplos": []
+ },
+ {
+  "visao": "pit",
+  "company_id": "BR_CVM_010472",
+  "linhas_A": 8100,
+  "linhas_trilha": 8100,
+  "diferencas": 0,
+  "exemplos": []
+ },
+ {
+  "visao": "pit",
+  "company_id": "BR_CVM_019739",
+  "linhas_A": 10206,
+  "linhas_trilha": 10206,
+  "diferencas": 0,
+  "exemplos": []
+ },
+ {
+  "visao": "pit",
+  "company_id": "BR_CVM_020036",
+  "linhas_A": 10044,
+  "linhas_trilha": 10044,
+  "diferencas": 0,
+  "exemplos": []
+ },
+ {
+  "visao": "pit",
+  "company_id": "BR_CVM_024848",
+  "linhas_A": 5184,
+  "linhas_trilha": 5184,
+  "diferencas": 0,
+  "exemplos": []
+ },
+ {
+  "visao": "pit",
+  "company_id": "BR_CVM_025453",
+  "linhas_A": 4536,
+  "linhas_trilha": 4536,
+  "diferencas": 0,
+  "exemplos": []
+ }
+]

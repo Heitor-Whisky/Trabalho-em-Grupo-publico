@@ -1,0 +1,322 @@
+[
+ {
+  "celula": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "2111077000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": null,
+  "formula": "mapped:ebit",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_014346|DFP|2023-12-31|1|135157": "2024-04-03"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": {
+    "reference_date": "2023-12-31",
+    "cause": "calculation_node_unknown"
+   }
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "mapped:ebit",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_014346|DFP|2023-12-31|1|135157": "2024-04-03"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2111077000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "2259689000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "2257843000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "2257843000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_002453|ITR|2016-06-30|1|59109": "2017-04-29",
+    "BR_CVM_002453|ITR|2016-09-30|1|60909": "2017-04-29"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2016-06-30",
+     "accepted_value_decimal": "476986000.0000000000",
+     "value_decimal": "480465000",
+     "canonical_components": [
+      "562cd344ba0ab2a352b610c27056c15d4dbe9aab5f945c93ea9b05c6bfda6694"
+     ],
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-06-30|3|64533"
+     ],
+     "rows_changed": [
+      "235bceb19e0e72150f9f1462762a3908a8335db8c9ccf1bbca4afa251c4a7910"
+     ]
+    },
+    {
+     "reference_date": "2016-09-30",
+     "accepted_value_decimal": "990135000.0000000000",
+     "value_decimal": "991448000",
+     "canonical_components": [
+      "9ee6d83fbf85f96b21a55083e907e624cd26cd3f44aa5ae0977c34d0a7af94c6"
+     ],
+     "component_documents": [
+      "BR_CVM_002453|ITR|2016-09-30|2|64534"
+     ],
+     "rows_changed": [
+      "c04923242d3defe328a6acb0fd4e350b3b6da2f9c4aa44d1d6dbef79dff28e29"
+     ]
+    },
+    {
+     "reference_date": "2016-12-31",
+     "accepted_value_decimal": "-106301000.0000000000",
+     "value_decimal": "-112939000.0000000000",
+     "canonical_components": [
+      "10a8bf01e57c971e9201a82b67f13fe90e92f99498eb9f97f0a76fa8b0dfebee",
+      "6588f16649c7bc53477de0c440811d030b6e2f57222c668f8004c7ee064f5bef"
+     ],
+     "component_documents": [
+      "BR_CVM_002453|DFP|2016-12-31|1|64232",
+      "BR_CVM_002453|ITR|2016-09-30|2|64534"
+     ],
+     "rows_changed": [
+      "e43006bcc354c0f20feaa7ba0550f71caaa8f9fb47d634e54dae93a5b0d5ab93"
+     ]
+    }
+   ],
+   "not_reread_in_version_in_force": null
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "sum_four_consecutive_quarters_at_current_cutoff",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_002453|ITR|2016-06-30|1|59109": "2017-04-29",
+    "BR_CVM_002453|ITR|2016-09-30|1|60909": "2017-04-29"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "2259689000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+  "variante": "controle_sem_trava",
+  "valor_celula": "-12427000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": [],
+   "superseded_documents": null,
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+  "variante": "pr21_com_releitura",
+  "valor_celula": "-12427000.0000000000",
+  "formula": "sum_four_accepted_observation_quarters",
+  "warnings": [
+   "accepted_quarter_reread_in_version_in_force_at_cutoff"
+  ],
+  "reasons": [],
+  "candidato": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": [],
+   "superseded_documents": {
+    "BR_CVM_004030|ITR|2016-06-30|1|59179": "2017-10-30",
+    "BR_CVM_004030|ITR|2016-09-30|1|60926": "2017-10-30"
+   },
+   "reread_in_version_in_force": [
+    {
+     "reference_date": "2016-06-30",
+     "accepted_value_decimal": "-57237000.0000000000",
+     "value_decimal": "-57237000.0000000000",
+     "canonical_components": [
+      "eeb83b917c2297adfd55e80034ef3517f8519865154dc4468da9556d70fbb895"
+     ],
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-06-30|3|69334"
+     ],
+     "rows_changed": []
+    },
+    {
+     "reference_date": "2016-09-30",
+     "accepted_value_decimal": "-137195000.0000000000",
+     "value_decimal": "-137195000.0000000000",
+     "canonical_components": [
+      "ba872e6aef90467fe15733bc6eb1f02c8d8848b3296e05b8338463454d2963b2"
+     ],
+     "component_documents": [
+      "BR_CVM_004030|ITR|2016-09-30|2|69335"
+     ],
+     "rows_changed": []
+    },
+    {
+     "reference_date": "2016-12-31",
+     "accepted_value_decimal": "96375000.0000000000",
+     "value_decimal": "96375000.0000000000",
+     "canonical_components": [
+      "6a48dbcb766f3e1378bcb4aad46337506dc4c1fd9ec63a468244f549419956fa",
+      "bcfe28beec2c178731e736e994a0fb8051188f251bc9afba295ec7c63f4391f6"
+     ],
+     "component_documents": [
+      "BR_CVM_004030|DFP|2016-12-31|1|69331",
+      "BR_CVM_004030|ITR|2016-09-30|2|69335"
+     ],
+     "rows_changed": []
+    }
+   ],
+   "not_reread_in_version_in_force": null
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": []
+  }
+ },
+ {
+  "celula": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+  "variante": "trava_sem_releitura",
+  "valor_celula": null,
+  "formula": "sum_four_consecutive_quarters_at_current_cutoff",
+  "warnings": [],
+  "reasons": [
+   "accepted_quarter_document_superseded_before_final_cutoff",
+   "accounting_basis_unproven_after_restatement",
+   "missing_or_restricted_component"
+  ],
+  "candidato": {
+   "decision": "candidate_restricted",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": [
+    "accepted_quarter_document_superseded_before_final_cutoff"
+   ],
+   "superseded_documents": {
+    "BR_CVM_004030|ITR|2016-06-30|1|59179": "2017-10-30",
+    "BR_CVM_004030|ITR|2016-09-30|1|60926": "2017-10-30"
+   },
+   "reread_in_version_in_force": null,
+   "not_reread_in_version_in_force": null
+  },
+  "trilha_rodada4": {
+   "decision": "selected",
+   "value_decimal": "-12427000.0000000000",
+   "blockers": []
+  }
+ }
+]

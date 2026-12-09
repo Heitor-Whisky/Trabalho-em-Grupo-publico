@@ -1,0 +1,318 @@
+"""Parte D: de onde tirar o trimestre da versão vigente no corte para as 731 células 'selected' barradas (regra só-quando-muda). Só leitura.
+
+D1: operandos do motor (quarter_sum_route da seleção TTM da própria célula) nos trimestres cujo componente aceito tem documento substituído.
+D2: para as células sem operando com valor, a linha trimestral da visão reapresentada (restated/reintegrado), com a prova de data.
+D3: exemplos.
+Entrada: saida/parte_d/celulas_731.parquet (d_extrair.py), saida/parte_a/*.csv, insumos da vivo_rodada4. Saída: saida/parte_d.
+"""
+import calendar, json, sys
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.services.accepted_quarters import _ttm_selection
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+RESTATED = 'C:/motor_execucoes/vivo_rodada4/restated/reintegrado/analytical_long.parquet'
+OUT = Path('saida/parte_d'); OUT.mkdir(parents=True, exist_ok=True)
+
+cel = pl.read_csv('saida/parte_a/celulas_selected_barradas.csv', infer_schema_length=0).filter(pl.col('barrada_so_quando_muda') == 'true')
+meta = {(a, b[:10], c, d.lower()): r for a, b, c, d, r in zip(cel['company_id'], cel['reference_date'], cel['variable'], cel['consolidated'], cel.to_dicts())}
+cells = pl.read_parquet('saida/parte_d/celulas_731.parquet', columns=['k', 'company_id', 'reference_date', 'variable', 'consolidated', 'value_decimal', 'calculation_json'])
+assert cells.height == 731 == len(meta)
+
+# trava (regra só-quando-muda), como a parte A: documento -> data de entrega da versão que o substitui
+sub = pl.read_csv('saida/parte_a/versoes_substituidas_so_quando_muda.csv', infer_schema_length=0)
+GUARD = {k: d for k, d in sub.filter(pl.col('next_filing_date').is_not_null()).select('document_key', 'next_filing_date').iter_rows()}
+
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_key', 'company_id', 'document_type', 'reference_date', 'filing_version', 'filing_date'])
+docs = docs.with_columns(pl.col('reference_date').cast(pl.String).str.slice(0, 10), pl.col('filing_date').cast(pl.String).str.slice(0, 10))
+FILED = dict(zip(docs['document_key'], docs['filing_date']))
+VERS = {}
+for k, c, t, r, v, f in docs.select('document_key', 'company_id', 'document_type', 'reference_date', 'filing_version', 'filing_date').iter_rows():
+    VERS.setdefault((c, t, r), []).append((int(v), f, k))
+
+
+def vigente(key, cutoff):
+    """(entregue até o corte, é a última versão entregue até o corte do mesmo tipo e data)."""
+    f = FILED.get(key)
+    if f is None:
+        return None, None
+    c, t, r = key.split('|')[:3]
+    ok = [(v, k) for v, fd, k in VERS[(c, t, r)] if fd and fd <= cutoff]
+    return f <= cutoff, bool(ok) and max(ok)[1] == key
+
+
+def qend(end, i):
+    y, m = int(end[:4]), int(end[5:7]) - 3 * i
+    while m <= 0:
+        m += 12; y -= 1
+    return date(y, m, calendar.monthrange(y, m)[1]).isoformat()
+
+
+def all_selections(calc, end):
+    found, stack = [], [calc]
+    while stack:
+        n = stack.pop(0)
+        if not isinstance(n, dict):
+            continue
+        if 'accumulated_route' in n and str(n.get('period_end') or '')[:10] == end:
+            found.append(n)
+        stack += [n.get('original_route')] + list(n.get('inputs') or [])
+    return found
+
+
+def origins(node, acc):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == 'origins' and isinstance(v, list):
+                acc.update(x for x in v if isinstance(x, str))
+            else:
+                origins(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            origins(v, acc)
+    return acc
+
+
+def inner_reasons(node, acc):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == 'reasons' and isinstance(v, list):
+                acc.update(v)
+            elif k == 'continuity_not_applied' and v:
+                acc.add('continuity_not_applied:' + str(v))
+            else:
+                inner_reasons(v, acc)
+    elif isinstance(node, list):
+        for v in node:
+            inner_reasons(v, acc)
+    return acc
+
+
+def D(x):
+    return None if x is None else Decimal(str(x))
+
+
+quarters, rows, needed_origins = [], [], set()
+for k, comp_id, ref, var, cons, vd, cj in cells.iter_rows():
+    end = ref[:10]; m = meta[(comp_id, end, var, str(cons).lower())]; cutoff = m['cutoff'][:10]
+    calc = json.loads(cj); cand = calc['accepted_quarters_candidate']
+    trava = json.loads(m['trava_so_quando_muda'])
+    comps = {c['reference_date'][:10]: c for c in cand['components']}
+    subst = {r: c for r, c in comps.items() if set(c.get('component_documents') or []) & set(trava)}
+    sels = all_selections(calc, end); sel = _ttm_selection(calc, end)
+    qs = (sel or {}).get('quarter_sum_route') or {}
+    qc = qs.get('calculation') if isinstance(qs, dict) else None
+    estrutura = 'ok'
+    if sel is None:
+        estrutura = 'sem_selecao_do_motor'
+    elif not isinstance(qc, dict) or not qc.get('operand_status'):
+        estrutura = 'quarter_sum_sem_calculation'
+    elif len(qc['operand_status']) != 4:
+        estrutura = f"operandos_{len(qc['operand_status'])}"
+    row = {'k': k, 'company_id': comp_id, 'reference_date': end, 'variable': var, 'consolidated': cons, 'cutoff': cutoff,
+           'soma_barrada': m['sum_value'], 'n_selecoes': len(sels), 'estrutura': estrutura, 'Q_value': qs.get('value') if isinstance(qs, dict) else None,
+           'Q_reasons': ';'.join(qs.get('reasons') or []) if isinstance(qs, dict) else '', 'Q_formula': qs.get('formula') if isinstance(qs, dict) else None,
+           'comparison': (sel or {}).get('selected_route'), 'trimestres_substituidos': ';'.join(sorted(subst)), 'n_substituidos': len(subst)}
+    for r, c in comps.items():
+        if r not in subst:
+            continue
+        i = None; q = {'k': k, 'company_id': comp_id, 'cell_date': end, 'variable': var, 'consolidated': cons, 'cutoff': cutoff, 'quarter': r,
+                       'quarter_variable': c['variable'], 'comp_value': c.get('value_decimal'), 'comp_observation_document': c.get('observation_document'),
+                       'comp_documents': ';'.join(c.get('component_documents') or []), 'comp_docs_na_trava': ';'.join(d for d in c.get('component_documents') or [] if d in trava),
+                       'estrutura': estrutura}
+        if estrutura == 'ok':
+            idx = [j for j in range(4) if qend(end, j) == r]
+            i = idx[0] if idx else None
+        if i is None:
+            q.update(op_index=None, op_value=None, op_reasons='', op_situacao='sem_operando' if estrutura == 'ok' else estrutura)
+        else:
+            st, inp = qc['operand_status'][i], (qc.get('inputs') or [None] * 4)[i] or {}
+            ab = inp.get('accounting_basis') or {}
+            we = inp.get('window_end')
+            sub_ops = inp.get('operand_status') or []
+            sub_val = None
+            if sub_ops and inp.get('weights') and all(s.get('value') is not None for s in sub_ops) and len(sub_ops) == len(inp['weights']):
+                sub_val = sum(Decimal(str(w)) * Decimal(str(s['value'])) for w, s in zip(inp['weights'], sub_ops))
+            orig = {x for x in st.get('origins') or [] if isinstance(x, str)}  # só a trilha escolhida do operando (os origins de accounting_basis são comparações de outros períodos)
+            needed_origins |= orig
+            v, cv = D(st.get('value')), D(c.get('value_decimal'))
+            q.update(op_index=i, op_window_end_confere=(None if not we else we[:10] == r), op_value=None if v is None else str(v),
+                     op_reasons=';'.join(st.get('reasons') or []), op_method=inp.get('method'), op_formula=inp.get('formula'),
+                     op_basis_status=ab.get('status'), op_continuity_not_applied=ab.get('continuity_not_applied'),
+                     op_inner_reasons=';'.join(sorted(inner_reasons(inp, set()) - set(st.get('reasons') or []))),
+                     op_sub_aritmetica=None if sub_val is None else str(sub_val), op_origins=';'.join(sorted(orig)),
+                     op_vs_comp=('ausente' if v is None else 'igual' if cv is not None and v == cv else 'diferente'),
+                     op_situacao=('valor_sem_reasons' if v is not None and not st.get('reasons') else 'valor_com_reasons' if v is not None else 'sem_valor'))
+        quarters.append(q)
+    rows.append(row)
+
+Q = pl.DataFrame(quarters, infer_schema_length=None)
+# origens -> documento (canonical_id da tabela de contas), só as necessárias
+acc = (pl.scan_parquet(INS / 'current_candidate_accounts_v17.parquet').select('canonical_id', 'document_key')
+       .filter(pl.col('canonical_id').is_in(list(needed_origins))).unique().collect())
+O2D = {}
+for cid, dk in acc.iter_rows():
+    O2D.setdefault(cid, set()).add(dk)
+op_docs, op_doc_na_trava, op_doc_vigente = [], [], []
+for o, cut in zip(Q['op_origins'], Q['cutoff']):
+    ds = sorted({d for x in (o or '').split(';') if x for d in O2D.get(x, {'?' + x[:8]})})
+    op_docs.append(';'.join(ds))
+    op_doc_na_trava.append(any(d in GUARD and GUARD[d] <= cut for d in ds))
+    vs = [vigente(d, cut) for d in ds if not d.startswith('?')]
+    op_doc_vigente.append(None if not ds else (all(a and b for a, b in vs) and not any(d.startswith('?') for d in ds)))
+Q = Q.with_columns(pl.Series('op_documents', op_docs), pl.Series('op_doc_na_trava_no_corte', op_doc_na_trava), pl.Series('op_docs_todos_vigentes_no_corte', op_doc_vigente))
+R = pl.DataFrame(rows, infer_schema_length=None)
+
+# classificação por célula
+cls = (Q.group_by('k').agg(pl.col('op_situacao').alias('sit'), pl.col('op_doc_na_trava_no_corte').any().alias('alguma_op_doc_na_trava'),
+                           pl.col('op_docs_todos_vigentes_no_corte').fill_null(False).all().alias('op_docs_vigentes')))
+cls = cls.with_columns(pl.when(pl.col('sit').list.eval(pl.element() == 'valor_sem_reasons').list.all()).then(pl.lit('a'))
+                       .when(pl.col('sit').list.eval(pl.element().is_in(['valor_sem_reasons', 'valor_com_reasons'])).list.all()).then(pl.lit('b'))
+                       .otherwise(pl.lit('c')).alias('classe')).drop('sit')
+R = R.join(cls, on='k', how='left')
+
+# soma recuperada para (a)
+recs = []
+for k, end, cut, soma in R.filter(pl.col('classe') == 'a').select('k', 'reference_date', 'cutoff', 'soma_barrada').iter_rows():
+    calc = json.loads(cells.filter(pl.col('k') == k)['calculation_json'][0])
+    qq = {r['quarter']: r for r in Q.filter(pl.col('k') == k).to_dicts()}
+    tot = Decimal(0)
+    for c in calc['accepted_quarters_candidate']['components']:
+        r = c['reference_date'][:10]
+        tot += Decimal(qq[r]['op_value']) if r in qq else Decimal(c['value_decimal'])
+    sb = Decimal(soma)
+    recs.append({'k': k, 'soma_recuperada': str(tot), 'dif_rel': float(abs(tot - sb) / abs(sb)) if sb != 0 else None})
+REC = pl.DataFrame(recs, schema={'k': pl.String, 'soma_recuperada': pl.String, 'dif_rel': pl.Float64})
+R = R.join(REC, on='k', how='left')
+
+# D2: visão reapresentada para os trimestres sem valor do motor nas células (c)
+qc_ = Q.join(R.select('k', 'classe'), on='k').filter(pl.col('classe') == 'c')
+want = qc_.select('company_id', pl.col('quarter').alias('reference_date'), pl.col('quarter_variable').alias('variable'), 'consolidated').unique()
+rest = (pl.scan_parquet(RESTATED).select('company_id', 'reference_date', 'variable', 'consolidated', 'value', 'value_decimal', 'status', 'reasons', 'knowledge_date',
+                                          'pit_knowledge_date', 'result_available_from', 'observation_document', 'component_documents', 'vintage', 'evidence_class')
+        .filter(pl.col('company_id').is_in(want['company_id'].unique().to_list()) & pl.col('variable').is_in(want['variable'].unique().to_list()))
+        .with_columns(pl.col('reference_date').str.slice(0, 10)).collect(engine='streaming'))
+rest = rest.join(want, on=['company_id', 'reference_date', 'variable', 'consolidated'], how='semi')
+d2 = qc_.join(rest.rename({'reference_date': 'quarter', 'variable': 'quarter_variable'}).select(
+    'company_id', 'quarter', 'quarter_variable', 'consolidated', pl.col('value_decimal').alias('rest_value'), pl.col('reasons').list.join(';').alias('rest_reasons'),
+    pl.col('knowledge_date').alias('rest_knowledge_date'), pl.col('result_available_from').alias('rest_available_from'), pl.col('vintage').alias('rest_vintage'),
+    pl.col('observation_document').alias('rest_observation_document'), pl.col('component_documents').list.join(';').alias('rest_documents')),
+    on=['company_id', 'quarter', 'quarter_variable', 'consolidated'], how='left')
+ok_rows = []
+for r in d2.iter_rows(named=True):
+    cut = r['cutoff']; ds = [d for d in (r['rest_documents'] or '').split(';') if d]
+    vs = [vigente(d, cut) for d in ds]
+    entregues = bool(ds) and all(a for a, _ in vs); vig = bool(ds) and all(b for _, b in vs)
+    avail = r['rest_available_from'] is not None and r['rest_available_from'][:10] <= cut
+    ok_rows.append({'rest_tem_valor': r['rest_value'] is not None, 'rest_docs_entregues_ate_corte': entregues, 'rest_docs_vigentes_no_corte': vig,
+                    'rest_disponivel_ate_corte': avail, 'rest_utilizavel': r['rest_value'] is not None and entregues and vig and avail})
+d2 = pl.concat([d2, pl.DataFrame(ok_rows)], how='horizontal')
+# célula recuperável: todo trimestre substituído tem operando limpo do motor ou linha reapresentada utilizável
+uq = Q.join(d2.select('k', 'quarter', 'rest_utilizavel'), on=['k', 'quarter'], how='left').with_columns(
+    ((pl.col('op_situacao') == 'valor_sem_reasons') | pl.col('rest_utilizavel').fill_null(False)).alias('trimestre_ok'))
+rec_c = uq.join(R.select('k', 'classe'), on='k').filter(pl.col('classe') == 'c').group_by('k').agg(pl.col('trimestre_ok').all().alias('ok'),
+                                                                                                      pl.col('rest_utilizavel').fill_null(False).any().alias('usa_rest'))
+
+# resumo
+def dist(s):
+    s = s.drop_nulls()
+    return {'n': s.len(), 'mediana': s.median(), 'p90': s.quantile(0.9, 'nearest'), 'max': s.max(), 'acima_5pct': int((s > 0.05).sum()), 'zero': int((s == 0).sum())} if s.len() else {}
+def top(df, col, n=10):
+    return dict(df.filter(pl.col(col).is_not_null() & (pl.col(col) != '')).with_columns(pl.col(col).str.split(';')).explode(col).group_by(col).len().sort('len', descending=True).head(n).iter_rows())
+a = R.filter(pl.col('classe') == 'a'); qa = Q.join(a.select('k'), on='k'); qb = Q.join(R.filter(pl.col('classe') == 'b').select('k'), on='k')
+qcc = Q.join(R.filter(pl.col('classe') == 'c').select('k'), on='k')
+res = {
+    'entrada': {'celulas': R.height, 'trilha_pit': 'C:/motor_execucoes/vivo_rodada4/pit/reintegrado/analytical_long.parquet (via saida/ttm_candidatos.parquet)',
+                'visao_reapresentada': RESTATED, 'trava': 'parte_a versoes_substituidas_so_quando_muda (next_filing_date)', 'documentos': str(INS / 'documents_v16.parquet')},
+    'estrutura': {'por_estrutura': dict(R.group_by('estrutura').len().iter_rows()), 'selecoes_por_celula': dict(R.group_by('n_selecoes').len().iter_rows()),
+                  'trimestres_substituidos_por_celula': dict(R.group_by('n_substituidos').len().iter_rows()), 'trimestres_substituidos': Q.height,
+                  'indice_do_operando': dict(Q.group_by('op_index').len().iter_rows()),
+                  'window_end_confere': dict(Q.group_by('op_window_end_confere').len().iter_rows())},
+    'D1': {
+        'celulas_por_classe': dict(R.group_by('classe').len().iter_rows()),
+        'trimestres_por_situacao': dict(Q.group_by('op_situacao').len().iter_rows()),
+        'operando_vs_componente': dict(Q.group_by('op_vs_comp').len().iter_rows()),
+        'metodo_do_operando_substituido': dict(Q.group_by('op_method').len().sort('len', descending=True).iter_rows()),
+        'a': {'celulas': a.height, 'por_variavel': dict(a.group_by('variable').len().sort('len', descending=True).iter_rows()),
+              'operando_igual_componente_trimestres': int((qa['op_vs_comp'] == 'igual').sum()), 'trimestres': qa.height,
+              'celulas_com_documento_do_operando_na_trava': int(a['alguma_op_doc_na_trava'].sum()),
+              'celulas_com_todos_documentos_do_operando_vigentes_no_corte': int(a['op_docs_vigentes'].sum()),
+              'metodo': dict(qa.group_by('op_method').len().iter_rows()), 'razoes_internas_top': top(qa, 'op_inner_reasons'),
+              'soma_recuperada_vs_barrada': dist(a['dif_rel']),
+              'utilizavel_operando_limpo_e_documentos_vigentes': int((a['op_docs_vigentes'] & ~a['alguma_op_doc_na_trava']).sum())},
+        'b': {'celulas': R.filter(pl.col('classe') == 'b').height, 'razoes': top(qb.filter(pl.col('op_situacao') == 'valor_com_reasons'), 'op_reasons')},
+        'c': {'celulas': R.filter(pl.col('classe') == 'c').height, 'trimestres_sem_valor': qcc.filter(pl.col('op_situacao') != 'valor_sem_reasons').height,
+              'razoes_top10': top(qcc.filter(pl.col('op_situacao') == 'sem_valor'), 'op_reasons'),
+              'razoes_internas_top10': top(qcc.filter(pl.col('op_situacao') == 'sem_valor'), 'op_inner_reasons'),
+              'continuity_not_applied': dict(qcc.group_by('op_continuity_not_applied').len().iter_rows()),
+              'sem_valor_mas_suboperandos_com_valor': int((qcc['op_situacao'].eq('sem_valor') & qcc['op_sub_aritmetica'].is_not_null()).sum())},
+    },
+    'D2': {'trimestres_consultados': d2.height, 'com_linha_reapresentada': int(d2['rest_observation_document'].is_not_null().sum()),
+           'com_valor': int(d2['rest_tem_valor'].sum()), 'docs_entregues_ate_corte': int(d2['rest_docs_entregues_ate_corte'].sum()),
+           'docs_vigentes_no_corte': int(d2['rest_docs_vigentes_no_corte'].sum()), 'disponivel_ate_corte': int(d2['rest_disponivel_ate_corte'].sum()),
+           'utilizaveis': int(d2['rest_utilizavel'].sum()), 'vintage': dict(d2.group_by('rest_vintage').len().iter_rows()),
+           'celulas_c_recuperaveis': int(rec_c['ok'].sum()), 'celulas_c_recuperaveis_usando_reapresentada': int((rec_c['ok'] & rec_c['usa_rest']).sum()),
+           'celulas_c': rec_c.height},
+}
+R.write_csv(OUT / 'd1_celulas.csv'); Q.write_csv(OUT / 'd1_trimestres_substituidos.csv'); d2.write_csv(OUT / 'd2_reapresentado.csv')
+Path(OUT / 'resumo_parte_d.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+
+# ---- camadas de recuperação e exemplos (acrescentado depois da primeira leitura do resumo) ----
+Q2 = Q.join(d2.select('k', 'quarter', 'rest_value', 'rest_available_from', 'rest_documents', 'rest_utilizavel'), on=['k', 'quarter'], how='left')
+Q2 = Q2.with_columns(
+    pl.when((pl.col('op_situacao') == 'valor_sem_reasons') & pl.col('op_docs_todos_vigentes_no_corte').fill_null(False)).then(pl.lit('1_operando_do_motor'))
+    .when((pl.col('op_situacao') == 'sem_valor') & pl.col('op_sub_aritmetica').is_not_null() & pl.col('op_docs_todos_vigentes_no_corte').fill_null(False)).then(pl.lit('2_suboperandos_do_motor'))
+    .when(pl.col('rest_utilizavel').fill_null(False)).then(pl.lit('3_reapresentada')).otherwise(None).alias('fonte'),
+    pl.when((pl.col('op_situacao') == 'valor_sem_reasons') & pl.col('op_docs_todos_vigentes_no_corte').fill_null(False)).then(pl.col('op_value'))
+    .when((pl.col('op_situacao') == 'sem_valor') & pl.col('op_sub_aritmetica').is_not_null() & pl.col('op_docs_todos_vigentes_no_corte').fill_null(False)).then(pl.col('op_sub_aritmetica'))
+    .when(pl.col('rest_utilizavel').fill_null(False)).then(pl.col('rest_value')).otherwise(None).alias('valor_recuperado'))
+CALC = {k: json.loads(cj) for k, cj in cells.select('k', 'calculation_json').iter_rows()}
+camadas = {}
+cel_rec = []
+for k, g in Q2.group_by('k'):
+    k = k[0]; fontes = g['fonte'].to_list()
+    if any(f is None for f in fontes):
+        cel_rec.append({'k': k, 'camada': None, 'soma_recuperada_camadas': None}); continue
+    rv = dict(zip(g['quarter'], g['valor_recuperado']))
+    tot = sum((Decimal(rv[c['reference_date'][:10]]) if c['reference_date'][:10] in rv else Decimal(c['value_decimal'])) for c in CALC[k]['accepted_quarters_candidate']['components'])
+    cel_rec.append({'k': k, 'camada': max(fontes), 'soma_recuperada_camadas': str(tot)})
+CR = pl.DataFrame(cel_rec, schema={'k': pl.String, 'camada': pl.String, 'soma_recuperada_camadas': pl.String})
+R2 = R.join(CR, on='k', how='left').with_columns(
+    ((pl.col('soma_recuperada_camadas').cast(pl.Float64) - pl.col('soma_barrada').cast(pl.Float64)).abs() / pl.col('soma_barrada').cast(pl.Float64).abs()).alias('dif_rel_camadas'))
+camadas = {}
+for cam in ['1_operando_do_motor', '2_suboperandos_do_motor', '3_reapresentada']:
+    s = R2.filter(pl.col('camada') == cam)
+    camadas[cam] = {'celulas': s.height, 'linhas_da_base': int((s.join(cel.select(pl.concat_str(['company_id', pl.col('reference_date').str.slice(0, 10), 'variable', pl.col('consolidated').str.to_lowercase()], separator='|').alias('k'), 'na_base'), on='k')['na_base'] == 'true').sum()),
+                    'dif_rel_vs_soma_barrada': dist(s['dif_rel_camadas'])}
+res['recuperacao_por_camada'] = {'regra': 'cada trimestre substituído: 1 operando do motor com valor, sem reasons e documentos vigentes no corte; senão 2 aritmética dos suboperandos do motor (annual-9M etc.) com documentos vigentes no corte, recusada pelo motor por base contábil; senão 3 linha da visão reapresentada com documentos vigentes e disponível até o corte. A camada da célula é a pior de seus trimestres.',
+    'trimestres_por_fonte': dict(Q2.group_by('fonte').len().iter_rows()), 'celulas_por_camada': dict(R2.group_by('camada').len().iter_rows()), 'camadas': camadas,
+    'celulas_sem_recuperacao_por_estrutura': dict(R2.filter(pl.col('camada').is_null()).group_by('estrutura').len().iter_rows()),
+    'trimestres_sem_fonte_por_motivo': dict(Q2.filter(pl.col('fonte').is_null()).with_columns(pl.concat_str([pl.col('op_situacao'), pl.lit(':'), pl.col('op_reasons').fill_null(''), pl.lit(':origem_fora_da_tabela=') , pl.col('op_documents').fill_null('').str.contains(r'\?').cast(pl.String)]).alias('m')).group_by('m').len().sort('len', descending=True).iter_rows())}
+R2.write_csv(OUT / 'd1_celulas.csv'); Q2.write_csv(OUT / 'd1_trimestres_substituidos.csv')
+
+# D3: exemplos
+def exemplo(k):
+    calc = CALC[k]; r = R2.filter(pl.col('k') == k).to_dicts()[0]
+    q = {x['quarter']: x for x in Q2.filter(pl.col('k') == k).to_dicts()}
+    comps = []
+    for c in calc['accepted_quarters_candidate']['components']:
+        rd = c['reference_date'][:10]; x = q.get(rd, {})
+        comps.append({'trimestre': rd, 'componente_aceito': c['value_decimal'], 'observation_document': c['observation_document'], 'component_documents': c['component_documents'],
+                      'substituido': rd in q, 'docs_na_trava': x.get('comp_docs_na_trava'), 'operando_motor': x.get('op_value'), 'operando_reasons': x.get('op_reasons'),
+                      'operando_metodo': x.get('op_method'), 'continuity_not_applied': x.get('op_continuity_not_applied'), 'suboperandos': x.get('op_sub_aritmetica'),
+                      'documentos_do_operando': x.get('op_documents'), 'reapresentada_valor': x.get('rest_value'), 'reapresentada_disponivel': x.get('rest_available_from'),
+                      'reapresentada_docs': x.get('rest_documents'), 'fonte': x.get('fonte')})
+    return {'celula': k, 'corte': r['cutoff'], 'classe': r['classe'], 'estrutura': r['estrutura'], 'soma_barrada': r['soma_barrada'], 'camada': r['camada'],
+            'soma_recuperada': r['soma_recuperada_camadas'], 'Q_motor': r['Q_value'], 'Q_reasons': r['Q_reasons'], 'componentes': comps}
+ex = ['BR_CVM_014346|2024-09-30|ebit_ttm|true']
+for cond in [(pl.col('camada') == '1_operando_do_motor') & (pl.col('dif_rel_camadas') == 0), (pl.col('camada') == '1_operando_do_motor') & (pl.col('dif_rel_camadas') > 0.05),
+             (pl.col('camada') == '3_reapresentada'), pl.col('estrutura') == 'sem_selecao_do_motor']:
+    s = R2.filter(cond & ~pl.col('k').is_in(ex)).sort('k')
+    if s.height: ex.append(s['k'][0])
+Path(OUT / 'exemplos_d3.json').write_text(json.dumps([exemplo(k) for k in ex], ensure_ascii=False, indent=1, default=str), encoding='utf8')
+Path(OUT / 'resumo_parte_d.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res['recuperacao_por_camada'], ensure_ascii=False, indent=1, default=str))

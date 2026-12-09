@@ -1,0 +1,148 @@
+"""Parte I3: efeito da trava nova na trilha. Para cada companhia da lista e cada visão (pit, restated), roda
+marketdata.services.analytical_contract.apply_contract da branch (o mesmo passo da reintegração: reintegrate_panel chama
+apply_contract_to_parquet sem predecessores) sobre <visão>/regeneracao/integration_partitions/<cia>.parquet da rodada4 com os contratos da I3a:
+  A = contrato da rodada4 (controle: tem de reproduzir <visão>/reintegrado/analytical_long.parquet), B = A + trava,
+  C = A + regras do branch (identidade do lucro, conflito de rotas, rota da DRE, versão substituída), D = C + trava.
+Grava: controle A x trilha; toda linha que muda de B para A e de D para C (valor, status, fórmula, motivos); toda célula _ttm de B e D com marca da trava
+(rotas barradas, linhas lidas, estado do veredito no corte, rota confirmada, candidato da soma dos aceitos); e a busca dos "gêmeos" (mesmo número da linha
+listada com outro canonical_id: outras versões, comparativo PENÚLTIMO) nas origens das células e nos componentes dos trimestres.
+Só leitura; cwd = clone em e67009f. Um processo, POLARS_MAX_THREADS=2."""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.services import accepted_quarters as aq
+from marketdata.services.analytical_contract import apply_contract
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+INS = R4 / 'insumos'
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i')
+G = json.loads((OUT / 'i1_guard.json').read_text('utf8'))
+L = pl.read_csv(OUT / 'i1_lista_contraditados.csv', infer_schema_length=0)
+COMP = sorted(L['company_id'].unique().to_list())
+VIEWS = sys.argv[1:] or ['pit', 'restated']
+CMP = ['value_decimal', 'value', 'status', 'formula', 'reasons']
+
+# gêmeos: toda linha das seis tabelas com a mesma companhia, escopo, conta, início, fim e valor de uma linha listada (acumulado ou isolado)
+listed = {}
+for r in L.iter_rows(named=True):
+    listed[r['canonical_id']] = ('acumulado', r)
+    listed[r['isolado_canonical_id']] = ('isolado', r)
+parts = []
+for suffix in ('', '_reapresentado'):
+    for stage in ('basic', 'legacy', 'current'):
+        parts.append(pl.scan_parquet(INS / f'{stage}_candidate_accounts_v17{suffix}.parquet').filter(pl.col('company_id').is_in(COMP) & (pl.col('statement_type') == 'DRE'))
+                     .select('canonical_id', 'company_id', 'document_key', 'consolidated', 'account_code', 'exercise_order', pl.col('start_date').cast(pl.String).str.slice(0, 10),
+                             pl.col('end_date').cast(pl.String).str.slice(0, 10), pl.col('analytic_value').cast(pl.Float64)).collect())
+T = pl.concat(parts, how='vertical_relaxed').unique('canonical_id')
+del parts
+base = T.filter(pl.col('canonical_id').is_in(list(listed)))
+twins = (base.select('company_id', 'consolidated', 'account_code', 'start_date', 'end_date', 'analytic_value', pl.col('canonical_id').alias('listada'))
+         .join(T, on=['company_id', 'consolidated', 'account_code', 'start_date', 'end_date', 'analytic_value']).filter(pl.col('canonical_id') != pl.col('listada')))
+twins.write_csv(OUT / 'i3_gemeos.csv')
+TW = {r['canonical_id']: r for r in twins.iter_rows(named=True)}
+print('linhas listadas (acumulado+isolado):', len(listed), 'achadas:', base.height, 'gêmeos:', twins.height, flush=True)
+
+
+def candidate(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('accepted_quarters_candidate'), dict):
+            return o['accepted_quarters_candidate']
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            f = candidate(v)
+            if f is not None:
+                return f
+    return None
+
+
+def marks(r):
+    calc = json.loads(r['calculation_json'] or '{}')
+    sel = aq._ttm_selection(calc, r['reference_date'][:10]) or {}
+    a, q, rep = (sel.get(k) if isinstance(sel.get(k), dict) else {} for k in ('accumulated_route', 'quarter_sum_route', 'reported_route'))
+    c = candidate(calc) or {}
+    states = {}
+    for src in (a.get('contradicted_rows') or {}, q.get('contradicted_rows') or {}, c.get('contradicted_rows') or {}):
+        for o, ev in src.items():
+            states[o] = ev.get('state')
+    conf = a.get('confirmed_year_to_date') or {}
+    return {'rota_acumulado_valor': a.get('value'), 'rota_acumulado_barrada': aq.CONTRADICTED in (a.get('reasons') or []),
+            'rota_acumulado_motivos': ';'.join(a.get('reasons') or []), 'rota_soma_motor_valor': q.get('value'),
+            'rota_soma_motor_barrada': aq.QUARTER_CONTRADICTED in (q.get('reasons') or []), 'rota_soma_motor_motivos': ';'.join(q.get('reasons') or []),
+            'rota_reportada_valor': rep.get('value'), 'selected_route': sel.get('selected_route'),
+            'candidato_decisao': c.get('decision'), 'candidato_valor': c.get('value_decimal'), 'candidato_bloqueios': ';'.join(c.get('blockers') or []),
+            'soma_aceitos_barrada': aq.QUARTER_CONTRADICTED in (c.get('blockers') or []),
+            'linhas_barradas_lidas': ';'.join(f'{o[:10]}={s}' for o, s in sorted(states.items())),
+            'estado_veredito_no_corte': ';'.join(sorted(set(states.values()))) or (';'.join(sorted({aq.ALONE_WRONG for _ in conf})) if conf else None),
+            'acumulado_confirmado': ';'.join(sorted(conf)) if conf else None, 'trava_no_json': G['version'] in (r['calculation_json'] or '')}
+
+
+def norm(f):
+    return f.with_columns(pl.col('reasons').cast(pl.List(pl.String)).list.sort().list.join(';').alias('reasons'),
+                          pl.col('value').cast(pl.Float64), pl.col('value_decimal').cast(pl.String))
+
+
+proc = psutil.Process()
+t0 = time.perf_counter()
+diffs, ttm_marks, control, twin_hits, qtr_hits = [], [], [], [], []
+for view in VIEWS:
+    trail = norm(pl.scan_parquet(R4 / view / 'reintegrado/analytical_long.parquet').filter(pl.col('company_id').is_in(COMP))
+                 .select('company_id', 'reference_date', 'variable', 'consolidated', *CMP).collect())
+    contracts = {k: json.loads((OUT / f'contrato_{view}_{k}.json').read_text('utf8')) for k in 'ABCD'}
+    for company in COMP:
+        frame0 = pl.read_parquet(R4 / view / f'regeneracao/integration_partitions/{company}.parquet')
+        out = {}
+        for k in 'ABCD':
+            o, ch = apply_contract(frame0.clone(), contracts[k])
+            out[k] = o
+        # controle
+        a = norm(out['A'].select('company_id', 'reference_date', 'variable', 'consolidated', *CMP))
+        t = trail.filter(pl.col('company_id') == company)
+        j = a.join(t, on=['company_id', 'reference_date', 'variable'], how='full', coalesce=True, suffix='_trilha')
+        bad = j.filter(pl.any_horizontal([~pl.col(c).eq_missing(pl.col(c + '_trilha')) for c in CMP]))
+        control.append({'visao': view, 'company_id': company, 'linhas_A': a.height, 'linhas_trilha': t.height, 'diferencas': bad.height,
+                        'exemplos': bad.head(3).to_dicts()})
+        # gêmeos e linhas listadas nos dados do contrato A (origens das células e componentes dos trimestres)
+        ids = set(TW) | set(listed)
+        for r in out['A'].select('reference_date', 'knowledge_date', 'variable', 'canonical_components', 'calculation_json').iter_rows(named=True):
+            text = r['calculation_json'] or ''
+            hit = sorted(i for i in ids if i in text) if r['variable'].endswith('_ttm') else sorted(set(r['canonical_components'] or []) & ids)
+            for i in hit:
+                rec = {'visao': view, 'company_id': company, 'reference_date': r['reference_date'][:10], 'knowledge_date': (r['knowledge_date'] or '')[:10],
+                       'variable': r['variable'], 'canonical_id': i, 'tipo': 'listada' if i in listed else 'gemeo',
+                       'listada': i if i in listed else TW[i]['listada'], 'documento_do_gemeo': None if i in listed else TW[i]['document_key'],
+                       'ordem_do_gemeo': None if i in listed else TW[i]['exercise_order']}
+                (twin_hits if r['variable'].endswith('_ttm') else qtr_hits).append(rec)
+        for before, after in (('A', 'B'), ('C', 'D')):
+            x = norm(out[before].select('company_id', 'reference_date', 'knowledge_date', 'variable', 'consolidated', *CMP))
+            y = norm(out[after].select('company_id', 'reference_date', 'variable', *CMP, 'calculation_json'))
+            j = x.join(y, on=['company_id', 'reference_date', 'variable'], how='full', coalesce=True, suffix='_depois')
+            changed = j.filter(pl.any_horizontal([~pl.col(c).eq_missing(pl.col(c + '_depois')) for c in CMP]))
+            for r in changed.drop('calculation_json').iter_rows(named=True):
+                diffs.append({'visao': view, 'variante': f'{before}->{after}', **{k: r[k] for k in ('company_id', 'reference_date', 'knowledge_date', 'variable', 'consolidated')},
+                              'valor_antes': r['value_decimal'] if r['value_decimal'] is not None else r['value'],
+                              'valor_depois': r['value_decimal_depois'] if r['value_decimal_depois'] is not None else r['value_depois'],
+                              'status_antes': r['status'], 'status_depois': r['status_depois'], 'formula_antes': r['formula'], 'formula_depois': r['formula_depois'],
+                              'motivos_antes': r['reasons'], 'motivos_depois': r['reasons_depois']})
+            ttm = j.filter(pl.col('variable').str.ends_with('_ttm') & pl.col('calculation_json').str.contains(G['version'], literal=True))
+            chg = set(changed.filter(pl.col('variable').str.ends_with('_ttm')).select('reference_date', 'variable').rows())
+            for r in ttm.iter_rows(named=True):
+                ttm_marks.append({'visao': view, 'variante': f'{before}->{after}', 'company_id': company, 'reference_date': r['reference_date'][:10],
+                                  'knowledge_date': (r['knowledge_date'] or '')[:10], 'variable': r['variable'], 'consolidated': r['consolidated'],
+                                  'valor_antes': r['value_decimal'] if r['value_decimal'] is not None else r['value'], 'formula_antes': r['formula'],
+                                  'valor_depois': r['value_decimal_depois'] if r['value_decimal_depois'] is not None else r['value_depois'],
+                                  'formula_depois': r['formula_depois'], 'motivos_depois': r['reasons_depois'], 'mudou': (r['reference_date'], r['variable']) in chg,
+                                  **marks({'calculation_json': r['calculation_json'], 'reference_date': r['reference_date']})})
+        print(view, company, 'A:', control[-1]['diferencas'], 'dif', sum(1 for d in diffs if d['visao'] == view and d['company_id'] == company),
+              'marcas', sum(1 for d in ttm_marks if d['visao'] == view and d['company_id'] == company), f'{time.perf_counter() - t0:.0f}s',
+              f'{proc.memory_info().rss // 2**20}MB', flush=True)
+        del out, frame0
+suf = '' if VIEWS == ['pit', 'restated'] else '_' + '_'.join(VIEWS)
+pl.DataFrame(diffs, infer_schema_length=None).write_csv(OUT / f'i3_mudancas{suf}.csv')
+pl.DataFrame(ttm_marks, infer_schema_length=None).write_csv(OUT / f'i3_celulas_marcadas{suf}.csv')
+pl.DataFrame(twin_hits, infer_schema_length=None).write_csv(OUT / f'i3_celulas_que_leem_listadas_ou_gemeos{suf}.csv')
+pl.DataFrame(qtr_hits, infer_schema_length=None).write_csv(OUT / f'i3_trimestres_que_leem_listadas_ou_gemeos{suf}.csv')
+(OUT / f'i3_controle{suf}.json').write_text(json.dumps(control, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+mem = proc.memory_info()
+print('fim', f'{time.perf_counter() - t0:.0f}s', 'pico', getattr(mem, 'peak_wset', 0) // 2**20, 'MB')

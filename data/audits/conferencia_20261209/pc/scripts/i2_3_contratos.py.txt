@@ -1,0 +1,38 @@
+"""Parte I2 passo 3a: contratos. A = reintegração da rodada4. Bt/Bf = A + trava estendida (restated_row_decides verdadeiro / falso).
+C = A + regras do branch em data/live (identidade do lucro, conflito de rotas, rota da DRE, versão substituída como no update.py). Dt/Df = C + trava.
+Igual à I3a da parte I, com o código e as regras de e0a065e. Só leitura; cwd = clone em e0a065e."""
+import copy, json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import curation, superseded, update
+from marketdata.services.accepted_quarters import validate_accepted_settings
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i2')
+G = {k: json.loads((OUT / f'i2_1_guard_{n}.json').read_text('utf8')) for k, n in (('t', 'true'), ('f', 'false'))}
+root = Path('.')
+rule = superseded.settings(root)
+docs = pl.read_parquet(R4 / 'insumos/documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+acc = pl.read_parquet(R4 / 'insumos/current_candidate_accounts_v17.parquet', columns=curation.ACCOUNT_COLUMNS)
+sup = superseded.guard(superseded.superseded(docs, acc, rule), rule)
+del acc
+extra = {'profit_identity_family': update._profit_identity_settings(root), 'route_conflict_accumulated': update._route_conflict_settings(root),
+         'dre_single_route': update._dre_route_settings(root), 'superseded_version_guard': sup}
+res = {}
+for view, name in (('pit', 'dependency_contract_reintegracao_v17.json'), ('restated', 'dependency_contract_reintegracao_v17_reapresentado.json')):
+    A = json.loads((R4 / 'insumos' / name).read_text('utf8'))
+    C = copy.deepcopy(A); C['accepted_quarters'].update({k: v for k, v in extra.items() if v is not None})
+    cs = {'A': A, 'C': C}
+    for s in 'tf':
+        cs['B' + s] = copy.deepcopy(A); cs['B' + s]['accepted_quarters']['accumulated_contradiction_guard'] = G[s]
+        cs['D' + s] = copy.deepcopy(C); cs['D' + s]['accepted_quarters']['accumulated_contradiction_guard'] = G[s]
+    for k, c in cs.items():
+        validate_accepted_settings(c['accepted_quarters'])
+        (OUT / f'contrato_{view}_{k}.json').write_text(json.dumps(c, ensure_ascii=False), encoding='utf8')
+        res[f'{view}_{k}'] = {'bytes_indent1': len(json.dumps(c, ensure_ascii=False, indent=1).encode()), 'bytes_compacto': len(json.dumps(c, ensure_ascii=False).encode())}
+res['versoes'] = {k: (v or {}).get('version') for k, v in extra.items()}
+res['bytes_da_trava_no_contrato_indent1'] = {s: res[f'pit_B{s}']['bytes_indent1'] - res['pit_A']['bytes_indent1'] for s in 'tf'}
+res['bytes_da_trava_no_contrato_compacto'] = {s: res[f'pit_B{s}']['bytes_compacto'] - res['pit_A']['bytes_compacto'] for s in 'tf'}
+(OUT / 'resumo_i2_3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

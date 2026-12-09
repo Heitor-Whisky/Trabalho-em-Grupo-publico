@@ -1,0 +1,64 @@
+{
+ "pit_A": {
+  "bytes_indent1": 346648,
+  "bytes_compacto": 316225
+ },
+ "pit_C": {
+  "bytes_indent1": 373588,
+  "bytes_compacto": 341322
+ },
+ "pit_Bt": {
+  "bytes_indent1": 352893,
+  "bytes_compacto": 321381
+ },
+ "pit_Dt": {
+  "bytes_indent1": 379833,
+  "bytes_compacto": 346478
+ },
+ "pit_Bf": {
+  "bytes_indent1": 352544,
+  "bytes_compacto": 321151
+ },
+ "pit_Df": {
+  "bytes_indent1": 379484,
+  "bytes_compacto": 346248
+ },
+ "restated_A": {
+  "bytes_indent1": 346099,
+  "bytes_compacto": 315856
+ },
+ "restated_C": {
+  "bytes_indent1": 373039,
+  "bytes_compacto": 340953
+ },
+ "restated_Bt": {
+  "bytes_indent1": 352344,
+  "bytes_compacto": 321012
+ },
+ "restated_Dt": {
+  "bytes_indent1": 379284,
+  "bytes_compacto": 346109
+ },
+ "restated_Bf": {
+  "bytes_indent1": 351995,
+  "bytes_compacto": 320782
+ },
+ "restated_Df": {
+  "bytes_indent1": 378935,
+  "bytes_compacto": 345879
+ },
+ "versoes": {
+  "profit_identity_family": "identidade_lucro_20261208",
+  "route_conflict_accumulated": "conflito_rotas_20261208",
+  "dre_single_route": "rota_dre_20261208",
+  "superseded_version_guard": "versao_substituida_20261209-2043c65f6a01"
+ },
+ "bytes_da_trava_no_contrato_indent1": {
+  "t": 6245,
+  "f": 5896
+ },
+ "bytes_da_trava_no_contrato_compacto": {
+  "t": 5156,
+  "f": 4926
+ }
+}

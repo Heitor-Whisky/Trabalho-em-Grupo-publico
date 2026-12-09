@@ -1,0 +1,286 @@
+{
+ "guard": "versao_substituida_20261209-844b6a3c7fe8",
+ "trimestres": 1180,
+ "linhas_da_trilha": 769,
+ "formas_da_raiz": {
+  "annual_minus_nine_months | accounting_basis,inputs,method,operand_status,weights,window_end,window_start": 263,
+  "mapped:ebit | codes,inputs,mapping_source,method,weights": 129,
+  "mapped:profit_before_tax | codes,inputs,mapping_source,method,weights": 122,
+  "mapped:income_tax | codes,inputs,mapping_source,method,weights": 95,
+  "mapped:cfo | codes,inputs,mapping_source,method,weights": 90,
+  "reported_checked_against_difference | inputs,method,operand_status,weights": 59,
+  "mapped:revenue | codes,inputs,mapping_source,method,weights": 48,
+  "mapped:dda_dva | codes,inputs,mapping_source,method,weights": 45,
+  "mapped:discontinued_profit | codes,inputs,mapping_source,method,weights": 37,
+  "reported | description_equivalence,equivalent_candidates,method": 37,
+  "reported | account_controls,description_equivalence,equivalent_candidates,method": 36,
+  "DVA_result_DDA_primary_with_statement_scope_checks | capitalized_DDA,comparability,evidence,inputs,method,primary_source,reported_subperiod_checks,scope_route,scope_validation,weights": 35,
+  "estimated_variant_uses_validated_DDA | estimation_assumption,inputs,method,weights": 31,
+  "compatible_ytd_difference | accounting_basis,inputs,method,operand_status,weights,window_end,window_start": 28,
+  "None | rejected_derivation,reported": 27,
+  "mapped:dda_dfc_candidate | codes,inputs,mapping_source,method,weights": 22,
+  "cash_ppe_plus_intangibles | inputs,method,weights": 15,
+  "DVA_result_DDA_primary_with_statement_scope_checks | capitalized_DDA,comparability,evidence,inputs,method,primary_source,reported_subperiod_checks,scope_assumption,scope_route,scope_validation,weights": 12,
+  "reported_accepted_research_allowance | derived,difference,inputs,method,operand_status,precision_reason,precision_sources,reported,tolerance,weights": 10,
+  "semantic:capex_intangible | inputs,method,weights": 8,
+  "estimated_DDA_selected_single_source | candidate_diagnostics,estimation_assumption,inputs,method,secondary_source_checks,weights": 6,
+  "mapped:capex_ppe | codes,inputs,mapping_source,method,weights": 5,
+  "mapped:capex_intangible | codes,inputs,mapping_source,method,weights": 5,
+  "semantic:capex_ppe | inputs,method,weights": 5,
+  "reported | account_controls,control_assumption,description_equivalence,equivalent_candidates,method": 3,
+  "DVA_result_DDA_primary_with_statement_scope_checks | capitalized_DDA,comparability,dfc_alternative_reading,evidence,inputs,method,primary_source,reported_subperiod_checks,scope_route,scope_validation,weights": 3,
+  "reported | account_controls,description_equivalence,equivalent_candidates,method,normalized_dimension_evidence": 2,
+  "compatible_fiscal_ytd_difference | accounting_basis,component_periods,fiscal_route_diagnostics,fiscal_start,inputs,method,operand_status,rejected_january_route_json,weights,window_end,window_start": 2
+ },
+ "relidos_com_valor": 1178,
+ "relido_igual_ao_aceito": 228,
+ "NotReread": {
+  "calculation_node_unknown": 2
+ },
+ "NotReread_detalhe": {
+  "calculation_node_unknown": {
+   "n": 2,
+   "variaveis": {
+    "capex_quarter": 2
+   },
+   "nos": {
+    "{\"method\": \"no_intangible_capex_line_in_document_window_assumed_zero\", \"chaves\": [\"method\", \"scope_assumption\"], \"n_inputs\": null, \"weights\": null}": 2
+   },
+   "exemplos": [
+    {
+     "k": "BR_CVM_017450|2014-03-31|capex_ttm|true",
+     "quarter": "2013-09-30",
+     "variable": "capex_quarter",
+     "raiz_method": "cash_ppe_plus_intangibles",
+     "no": "{\"method\": \"no_intangible_capex_line_in_document_window_assumed_zero\", \"chaves\": [\"method\", \"scope_assumption\"], \"n_inputs\": null, \"weights\": null}",
+     "linha": "beb705d90112ff30c259e45e7a5bef8d407c72f80adba8b81c28b6244f036b85",
+     "comp_value": "218644000.0000000000",
+     "valor_E": "218644000.0000000000"
+    },
+    {
+     "k": "BR_CVM_017450|2014-03-31|capex_ttm|true",
+     "quarter": "2013-12-31",
+     "variable": "capex_quarter",
+     "raiz_method": "cash_ppe_plus_intangibles",
+     "no": "{\"method\": \"no_intangible_capex_line_in_document_window_assumed_zero\", \"chaves\": [\"method\", \"scope_assumption\"], \"n_inputs\": null, \"weights\": null}",
+     "linha": "b653200df96b31a5e900f5468e5014bda927aee70ffba9d0f791e4f07eca7dbd",
+     "comp_value": "226781000.0000000000",
+     "valor_E": "226781000.0000000000"
+    }
+   ]
+  }
+ },
+ "relido_vs_E": {
+  "igual_E": 1156,
+  "sem_E": 22
+ },
+ "relido_diferente_de_E_lista": [],
+ "relido_sem_E_lista": [
+  {
+   "k": "BR_CVM_008192|2013-09-30|net_income_owners_ttm|true",
+   "quarter": "2012-12-31",
+   "relido": "4481000.0000000000",
+   "comp_value": "0E-10",
+   "documentos": "BR_CVM_008192|DFP|2012-12-31|2|25823;BR_CVM_008192|ITR|2012-09-30|1|22558",
+   "linhas_mudadas": "866dd9e2a57e90b931f1f197b9fcba0541c85576266d3964991b37f9d46bf06b"
+  },
+  {
+   "k": "BR_CVM_008427|2022-09-30|net_income_owners_ttm|true",
+   "quarter": "2021-12-31",
+   "relido": "-17223000.0000000000",
+   "comp_value": "-17223000.0000000000",
+   "documentos": "BR_CVM_008427|DFP|2021-12-31|2|113598;BR_CVM_008427|ITR|2021-09-30|2|109752",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_012572|2026-03-31|ebit_ttm|true",
+   "quarter": "2025-12-31",
+   "relido": "-2401000.0000000000",
+   "comp_value": "-2401000.0000000000",
+   "documentos": "BR_CVM_012572|DFP|2025-12-31|2|155977;BR_CVM_012572|ITR|2025-09-30|1|153374",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_012572|2026-03-31|profit_before_tax_ttm|true",
+   "quarter": "2025-12-31",
+   "relido": "-5277000.0000000000",
+   "comp_value": "-5277000.0000000000",
+   "documentos": "BR_CVM_012572|DFP|2025-12-31|2|155977;BR_CVM_012572|ITR|2025-09-30|1|153374",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_012572|2026-06-30|ebit_ttm|true",
+   "quarter": "2025-12-31",
+   "relido": "-2401000.0000000000",
+   "comp_value": "-2401000.0000000000",
+   "documentos": "BR_CVM_012572|DFP|2025-12-31|2|155977;BR_CVM_012572|ITR|2025-09-30|1|153374",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_012572|2026-06-30|profit_before_tax_ttm|true",
+   "quarter": "2025-12-31",
+   "relido": "-5277000.0000000000",
+   "comp_value": "-5277000.0000000000",
+   "documentos": "BR_CVM_012572|DFP|2025-12-31|2|155977;BR_CVM_012572|ITR|2025-09-30|1|153374",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_012572|2026-03-31|round7__ebit_ttm|true",
+   "quarter": "2025-12-31",
+   "relido": "-2401000.0000000000",
+   "comp_value": "-2401000.0000000000",
+   "documentos": "BR_CVM_012572|DFP|2025-12-31|2|155977;BR_CVM_012572|ITR|2025-09-30|1|153374",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_012572|2026-03-31|net_income_total_ttm|true",
+   "quarter": "2025-12-31",
+   "relido": "-5277000.0000000000",
+   "comp_value": "-5277000.0000000000",
+   "documentos": "BR_CVM_012572|DFP|2025-12-31|2|155977;BR_CVM_012572|ITR|2025-09-30|1|153374",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_012572|2026-06-30|round7__ebit_ttm|true",
+   "quarter": "2025-12-31",
+   "relido": "-2401000.0000000000",
+   "comp_value": "-2401000.0000000000",
+   "documentos": "BR_CVM_012572|DFP|2025-12-31|2|155977;BR_CVM_012572|ITR|2025-09-30|1|153374",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_012572|2026-06-30|net_income_total_ttm|true",
+   "quarter": "2025-12-31",
+   "relido": "-5277000.0000000000",
+   "comp_value": "-5277000.0000000000",
+   "documentos": "BR_CVM_012572|DFP|2025-12-31|2|155977;BR_CVM_012572|ITR|2025-09-30|1|153374",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_015539|2019-03-31|capex_ttm|true",
+   "quarter": "2018-12-31",
+   "relido": "-2070668000.0000000000",
+   "comp_value": "1516072000.0000000000",
+   "documentos": "BR_CVM_015539|DFP|2018-12-31|2|82332;BR_CVM_015539|ITR|2018-09-30|1|78227",
+   "linhas_mudadas": "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+  },
+  {
+   "k": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+   "quarter": "2018-12-31",
+   "relido": "-2148915000.0000000000",
+   "comp_value": "1437825000.0000000000",
+   "documentos": "BR_CVM_015539|DFP|2018-12-31|2|82332;BR_CVM_015539|ITR|2018-09-30|1|78227",
+   "linhas_mudadas": "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+  },
+  {
+   "k": "BR_CVM_015539|2019-06-30|capex_ttm|true",
+   "quarter": "2018-12-31",
+   "relido": "-2070668000.0000000000",
+   "comp_value": "1516072000.0000000000",
+   "documentos": "BR_CVM_015539|DFP|2018-12-31|2|82332;BR_CVM_015539|ITR|2018-09-30|1|78227",
+   "linhas_mudadas": "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+  },
+  {
+   "k": "BR_CVM_015539|2019-06-30|capex_intangible_ttm|true",
+   "quarter": "2018-12-31",
+   "relido": "-2148915000.0000000000",
+   "comp_value": "1437825000.0000000000",
+   "documentos": "BR_CVM_015539|DFP|2018-12-31|2|82332;BR_CVM_015539|ITR|2018-09-30|1|78227",
+   "linhas_mudadas": "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+  },
+  {
+   "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+   "quarter": "2018-12-31",
+   "relido": "-2070668000.0000000000",
+   "comp_value": "1516072000.0000000000",
+   "documentos": "BR_CVM_015539|DFP|2018-12-31|2|82332;BR_CVM_015539|ITR|2018-09-30|1|78227",
+   "linhas_mudadas": "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+  },
+  {
+   "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+   "quarter": "2018-12-31",
+   "relido": "-2148915000.0000000000",
+   "comp_value": "1437825000.0000000000",
+   "documentos": "BR_CVM_015539|DFP|2018-12-31|2|82332;BR_CVM_015539|ITR|2018-09-30|1|78227",
+   "linhas_mudadas": "f30568bd6ed02233b843fc008848013a1be755f2cedb98090149ed2647e96a64"
+  },
+  {
+   "k": "BR_CVM_016705|2024-09-30|net_income_owners_ttm|true",
+   "quarter": "2024-06-30",
+   "relido": "-34362.0000000000",
+   "comp_value": "-34362.0000000000",
+   "documentos": "BR_CVM_016705|ITR|2024-06-30|3|142239",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_020036|2022-03-31|net_income_owners_ttm|true",
+   "quarter": "2021-09-30",
+   "relido": "125401000.0000000000",
+   "comp_value": "125401000.0000000000",
+   "documentos": "BR_CVM_020036|ITR|2021-09-30|2|111220",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_022365|2022-09-30|net_income_owners_ttm|true",
+   "quarter": "2021-12-31",
+   "relido": "690692000.0000000000",
+   "comp_value": "690692000.0000000000",
+   "documentos": "BR_CVM_022365|DFP|2021-12-31|2|117048;BR_CVM_022365|ITR|2021-09-30|1|109658",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_025135|2023-03-31|dda_estimated_ttm|true",
+   "quarter": "2022-09-30",
+   "relido": "40785000.0000000000",
+   "comp_value": "44967000.0000000000",
+   "documentos": "BR_CVM_025135|ITR|2022-06-30|4|124027;BR_CVM_025135|ITR|2022-09-30|3|124030",
+   "linhas_mudadas": "731af2910f6cc77d4dd7243b0c1002903f222b034cf392a943cc75ba2bf12dcc"
+  },
+  {
+   "k": "BR_CVM_025534|2022-03-31|net_income_owners_ttm|true",
+   "quarter": "2021-09-30",
+   "relido": "-31126000.0000000000",
+   "comp_value": "-31126000.0000000000",
+   "documentos": "BR_CVM_025534|ITR|2021-09-30|2|111301",
+   "linhas_mudadas": ""
+  },
+  {
+   "k": "BR_CVM_025534|2022-06-30|net_income_owners_ttm|true",
+   "quarter": "2021-09-30",
+   "relido": "-31126000.0000000000",
+   "comp_value": "-31126000.0000000000",
+   "documentos": "BR_CVM_025534|ITR|2021-09-30|2|111301",
+   "linhas_mudadas": ""
+  }
+ ],
+ "NotReread_com_E": 2,
+ "releitura_falsa_com_E": 0,
+ "releitura_falsa_com_E_lista": [],
+ "folhas_dos_relidos": {
+  "em_rows": 1694,
+  "documento_nao_substituido_ate_o_corte": 832,
+  "igual_na_vigente": 698
+ },
+ "relidos_com_folha_problema": 0,
+ "relidos_com_folha_problema_lista": [],
+ "celulas": {
+  "total": 742,
+  "na_base_total": 489,
+  "todos_relidos": 741,
+  "todos_relidos_na_base": 488,
+  "com_soma_E": 719,
+  "soma_relida_igual_E": 719,
+  "soma_relida_diferente_E": 0,
+  "causas_das_nao_relidas": {
+   "calculation_node_unknown": 1
+  },
+  "dif_rel_relida_vs_barrada": {
+   "n": 740,
+   "mediana": 0.05884103481792147,
+   "p90": 1.2556340856049693,
+   "max": 1665.4111842105262,
+   "acima_5pct": 387,
+   "iguais": 138
+  }
+ }
+}

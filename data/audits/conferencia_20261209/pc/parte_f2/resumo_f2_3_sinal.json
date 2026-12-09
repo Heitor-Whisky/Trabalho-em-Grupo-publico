@@ -1,0 +1,995 @@
+{
+ "trimestres_sinal_oposto": {
+  "n": 83,
+  "variaveis": {
+   "cfo_quarter": 9,
+   "round7__cfo_quarter": 9,
+   "profit_before_tax_quarter": 13,
+   "income_tax_quarter": 9,
+   "net_income_total_quarter": 11,
+   "net_income_owners_quarter": 13,
+   "ebit_quarter": 3,
+   "round7__ebit_quarter": 3,
+   "discontinued_profit_quarter": 4,
+   "capex_quarter": 3,
+   "capex_intangible_quarter": 3,
+   "dda_dva_quarter": 3
+  },
+  "lista": [
+   {
+    "k": "BR_CVM_002453|2017-03-31|cfo_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "-1307277000.0000000000",
+    "relido": "984689000.0000000000",
+    "valor_E": "984689000.0000000000"
+   },
+   {
+    "k": "BR_CVM_002453|2017-06-30|cfo_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "-1307277000.0000000000",
+    "relido": "984689000.0000000000",
+    "valor_E": "984689000.0000000000"
+   },
+   {
+    "k": "BR_CVM_002453|2017-03-31|round7__cfo_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "-1307277000.0000000000",
+    "relido": "984689000.0000000000",
+    "valor_E": "984689000.0000000000"
+   },
+   {
+    "k": "BR_CVM_002453|2017-06-30|round7__cfo_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "-1307277000.0000000000",
+    "relido": "984689000.0000000000",
+    "valor_E": "984689000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|profit_before_tax_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "12232000.0000000000",
+    "relido": "-51029000.0000000000",
+    "valor_E": "-51029000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|income_tax_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "118136000.0000000000",
+    "relido": "-1929000.0000000000",
+    "valor_E": "-1929000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-06-30|profit_before_tax_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "12232000.0000000000",
+    "relido": "-51029000.0000000000",
+    "valor_E": "-51029000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-06-30|income_tax_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "118136000.0000000000",
+    "relido": "-1929000.0000000000",
+    "valor_E": "-1929000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|net_income_total_ttm|true",
+    "quarter": "2016-06-30",
+    "comp_value": "-42715000.0000000000",
+    "relido": "46123000.0000000000",
+    "valor_E": "46123000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|net_income_total_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "127593000.0000000000",
+    "relido": "-55733000.0000000000",
+    "valor_E": "-55733000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+    "quarter": "2016-06-30",
+    "comp_value": "-57237000.0000000000",
+    "relido": "30853000.0000000000",
+    "valor_E": "30853000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "96375000.0000000000",
+    "relido": "-82164000.0000000000",
+    "valor_E": "-82164000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-06-30|net_income_total_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "127593000.0000000000",
+    "relido": "-55733000.0000000000",
+    "valor_E": "-55733000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-06-30|net_income_owners_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "96375000.0000000000",
+    "relido": "-82164000.0000000000",
+    "valor_E": "-82164000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-06-30|income_tax_ttm|true",
+    "quarter": "2014-12-31",
+    "comp_value": "9800000.0000000000",
+    "relido": "-22104000.0000000000",
+    "valor_E": "-22104000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|income_tax_ttm|true",
+    "quarter": "2014-12-31",
+    "comp_value": "9800000.0000000000",
+    "relido": "-22104000.0000000000",
+    "valor_E": "-22104000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-06-30|net_income_total_ttm|true",
+    "quarter": "2014-12-31",
+    "comp_value": "18003000.0000000000",
+    "relido": "-7548000.0000000000",
+    "valor_E": "-7548000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-06-30|net_income_owners_ttm|true",
+    "quarter": "2014-12-31",
+    "comp_value": "18003000.0000000000",
+    "relido": "-7548000.0000000000",
+    "valor_E": "-7548000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|net_income_total_ttm|true",
+    "quarter": "2014-12-31",
+    "comp_value": "18003000.0000000000",
+    "relido": "-7548000.0000000000",
+    "valor_E": "-7548000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|net_income_owners_ttm|true",
+    "quarter": "2014-12-31",
+    "comp_value": "18003000.0000000000",
+    "relido": "-7548000.0000000000",
+    "valor_E": "-7548000.0000000000"
+   },
+   {
+    "k": "BR_CVM_007811|2012-06-30|profit_before_tax_ttm|true",
+    "quarter": "2011-09-30",
+    "comp_value": "1105000.0000000000",
+    "relido": "-2511000.0000000000",
+    "valor_E": "-2511000.0000000000"
+   },
+   {
+    "k": "BR_CVM_008427|2022-09-30|net_income_total_ttm|true",
+    "quarter": "2021-12-31",
+    "comp_value": "-17222000.0000000000",
+    "relido": "6914000.0000000000",
+    "valor_E": "6914000.0000000000"
+   },
+   {
+    "k": "BR_CVM_008605|2021-06-30|income_tax_ttm|false",
+    "quarter": "2020-12-31",
+    "comp_value": "3658166.0000000000",
+    "relido": "-10334498.0000000000",
+    "valor_E": "-10334498.0000000000"
+   },
+   {
+    "k": "BR_CVM_008605|2021-09-30|income_tax_ttm|false",
+    "quarter": "2020-12-31",
+    "comp_value": "3658166.0000000000",
+    "relido": "-10334498.0000000000",
+    "valor_E": "-10334498.0000000000"
+   },
+   {
+    "k": "BR_CVM_010596|2012-06-30|ebit_ttm|false",
+    "quarter": "2011-09-30",
+    "comp_value": "304216.0000000000",
+    "relido": "-3306948.0000000000",
+    "valor_E": "-3306948.0000000000"
+   },
+   {
+    "k": "BR_CVM_010596|2012-06-30|profit_before_tax_ttm|false",
+    "quarter": "2011-09-30",
+    "comp_value": "219776.0000000000",
+    "relido": "-30898327.0000000000",
+    "valor_E": "-30898327.0000000000"
+   },
+   {
+    "k": "BR_CVM_010596|2012-06-30|round7__ebit_ttm|false",
+    "quarter": "2011-09-30",
+    "comp_value": "304216.0000000000",
+    "relido": "-3306948.0000000000",
+    "valor_E": "-3306948.0000000000"
+   },
+   {
+    "k": "BR_CVM_010596|2012-06-30|net_income_total_ttm|false",
+    "quarter": "2011-09-30",
+    "comp_value": "219776.0000000000",
+    "relido": "-30898327.0000000000",
+    "valor_E": "-30898327.0000000000"
+   },
+   {
+    "k": "BR_CVM_011312|2013-06-30|income_tax_ttm|true",
+    "quarter": "2012-09-30",
+    "comp_value": "8418000.0000000000",
+    "relido": "-131889000.0000000000",
+    "valor_E": "-131889000.0000000000"
+   },
+   {
+    "k": "BR_CVM_011312|2021-06-30|discontinued_profit_ttm|true",
+    "quarter": "2021-03-31",
+    "comp_value": "-70404000.0000000000",
+    "relido": "396097000.0000000000",
+    "valor_E": "396097000.0000000000"
+   },
+   {
+    "k": "BR_CVM_011312|2021-09-30|discontinued_profit_ttm|true",
+    "quarter": "2021-03-31",
+    "comp_value": "-70404000.0000000000",
+    "relido": "396097000.0000000000",
+    "valor_E": "396097000.0000000000"
+   },
+   {
+    "k": "BR_CVM_012262|2012-03-31|net_income_owners_ttm|true",
+    "quarter": "2011-09-30",
+    "comp_value": "-3703000.0000000000",
+    "relido": "3910000.0000000000",
+    "valor_E": "3910000.0000000000"
+   },
+   {
+    "k": "BR_CVM_012262|2012-06-30|net_income_owners_ttm|true",
+    "quarter": "2011-09-30",
+    "comp_value": "-3703000.0000000000",
+    "relido": "3910000.0000000000",
+    "valor_E": "3910000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014826|2016-09-30|income_tax_ttm|true",
+    "quarter": "2016-03-31",
+    "comp_value": "3000000.0000000000",
+    "relido": "-17000000.0000000000",
+    "valor_E": "-17000000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015423|2019-03-31|cfo_ttm|true",
+    "quarter": "2018-06-30",
+    "comp_value": "129000.0000000000",
+    "relido": "-2071000.0000000000",
+    "valor_E": "-2071000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015423|2019-03-31|round7__cfo_ttm|true",
+    "quarter": "2018-06-30",
+    "comp_value": "129000.0000000000",
+    "relido": "-2071000.0000000000",
+    "valor_E": "-2071000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-03-31|capex_ttm|true",
+    "quarter": "2018-12-31",
+    "comp_value": "1516072000.0000000000",
+    "relido": "-2070668000.0000000000",
+    "valor_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+    "quarter": "2018-12-31",
+    "comp_value": "1437825000.0000000000",
+    "relido": "-2148915000.0000000000",
+    "valor_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-06-30|capex_ttm|true",
+    "quarter": "2018-12-31",
+    "comp_value": "1516072000.0000000000",
+    "relido": "-2070668000.0000000000",
+    "valor_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-06-30|capex_intangible_ttm|true",
+    "quarter": "2018-12-31",
+    "comp_value": "1437825000.0000000000",
+    "relido": "-2148915000.0000000000",
+    "valor_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+    "quarter": "2018-12-31",
+    "comp_value": "1516072000.0000000000",
+    "relido": "-2070668000.0000000000",
+    "valor_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+    "quarter": "2018-12-31",
+    "comp_value": "1437825000.0000000000",
+    "relido": "-2148915000.0000000000",
+    "valor_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2017-06-30|net_income_owners_ttm|true",
+    "quarter": "2016-12-31",
+    "comp_value": "67323000.0000000000",
+    "relido": "-13348000.0000000000",
+    "valor_E": "-13348000.0000000000"
+   },
+   {
+    "k": "BR_CVM_016306|2012-09-30|net_income_total_ttm|true",
+    "quarter": "2011-12-31",
+    "comp_value": "91519000.0000000000",
+    "relido": "-7095000.0000000000",
+    "valor_E": "-7095000.0000000000"
+   },
+   {
+    "k": "BR_CVM_016306|2012-09-30|net_income_owners_ttm|true",
+    "quarter": "2011-12-31",
+    "comp_value": "91519000.0000000000",
+    "relido": "-7095000.0000000000",
+    "valor_E": "-7095000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-03-31|profit_before_tax_ttm|true",
+    "quarter": "2017-12-31",
+    "comp_value": "3428000.0000000000",
+    "relido": "-8551000.0000000000",
+    "valor_E": "-8551000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-06-30|profit_before_tax_ttm|true",
+    "quarter": "2017-12-31",
+    "comp_value": "3428000.0000000000",
+    "relido": "-8551000.0000000000",
+    "valor_E": "-8551000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|profit_before_tax_ttm|true",
+    "quarter": "2017-12-31",
+    "comp_value": "3428000.0000000000",
+    "relido": "-8551000.0000000000",
+    "valor_E": "-8551000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020010|2012-09-30|discontinued_profit_ttm|true",
+    "quarter": "2011-12-31",
+    "comp_value": "-16680000.0000000000",
+    "relido": "69493000.0000000000",
+    "valor_E": "69493000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-06-30|cfo_ttm|true",
+    "quarter": "2015-12-31",
+    "comp_value": "3578272000.0000000000",
+    "relido": "-11623992000.0000000000",
+    "valor_E": "-11623992000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-09-30|cfo_ttm|true",
+    "quarter": "2015-12-31",
+    "comp_value": "3578272000.0000000000",
+    "relido": "-11623992000.0000000000",
+    "valor_E": "-11623992000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-06-30|round7__cfo_ttm|true",
+    "quarter": "2015-12-31",
+    "comp_value": "3578272000.0000000000",
+    "relido": "-11623992000.0000000000",
+    "valor_E": "-11623992000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-09-30|round7__cfo_ttm|true",
+    "quarter": "2015-12-31",
+    "comp_value": "3578272000.0000000000",
+    "relido": "-11623992000.0000000000",
+    "valor_E": "-11623992000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020788|2013-09-30|discontinued_profit_ttm|true",
+    "quarter": "2013-06-30",
+    "comp_value": "-254640000.0000000000",
+    "relido": "64151000.0000000000",
+    "valor_E": "64151000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020931|2012-09-30|cfo_ttm|true",
+    "quarter": "2012-06-30",
+    "comp_value": "-199413000.0000000000",
+    "relido": "122693000.0000000000",
+    "valor_E": "122693000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020931|2012-09-30|round7__cfo_ttm|true",
+    "quarter": "2012-06-30",
+    "comp_value": "-199413000.0000000000",
+    "relido": "122693000.0000000000",
+    "valor_E": "122693000.0000000000"
+   },
+   {
+    "k": "BR_CVM_021342|2017-06-30|net_income_owners_ttm|true",
+    "quarter": "2016-09-30",
+    "comp_value": "-278193000.0000000000",
+    "relido": "865130000.0000000000",
+    "valor_E": "865130000.0000000000"
+   },
+   {
+    "k": "BR_CVM_021490|2012-09-30|cfo_ttm|true",
+    "quarter": "2011-12-31",
+    "comp_value": "126979000.0000000000",
+    "relido": "-5227000.0000000000",
+    "valor_E": "-5227000.0000000000"
+   },
+   {
+    "k": "BR_CVM_021490|2012-09-30|round7__cfo_ttm|true",
+    "quarter": "2011-12-31",
+    "comp_value": "126979000.0000000000",
+    "relido": "-5227000.0000000000",
+    "valor_E": "-5227000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-03-31|profit_before_tax_ttm|true",
+    "quarter": "2023-12-31",
+    "comp_value": "-161521000.0000000000",
+    "relido": "996000.0000000000",
+    "valor_E": "996000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-06-30|profit_before_tax_ttm|true",
+    "quarter": "2023-12-31",
+    "comp_value": "-161521000.0000000000",
+    "relido": "996000.0000000000",
+    "valor_E": "996000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|profit_before_tax_ttm|true",
+    "quarter": "2023-12-31",
+    "comp_value": "-161521000.0000000000",
+    "relido": "996000.0000000000",
+    "valor_E": "996000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022187|2020-09-30|profit_before_tax_ttm|true",
+    "quarter": "2020-03-31",
+    "comp_value": "53433000.0000000000",
+    "relido": "-52571000.0000000000",
+    "valor_E": "-52571000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022187|2020-09-30|income_tax_ttm|true",
+    "quarter": "2019-12-31",
+    "comp_value": "-14268000.0000000000",
+    "relido": "164664000.0000000000",
+    "valor_E": "164664000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022187|2020-09-30|net_income_total_ttm|true",
+    "quarter": "2020-03-31",
+    "comp_value": "44543000.0000000000",
+    "relido": "-61461000.0000000000",
+    "valor_E": "-61461000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022187|2020-09-30|net_income_owners_ttm|true",
+    "quarter": "2020-03-31",
+    "comp_value": "44543000.0000000000",
+    "relido": "-61461000.0000000000",
+    "valor_E": "-61461000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-03-31|ebit_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "41294000.0000000000",
+    "relido": "-5404000.0000000000",
+    "valor_E": "-5404000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-03-31|cfo_ttm|true",
+    "quarter": "2020-06-30",
+    "comp_value": "-34438000.0000000000",
+    "relido": "273093000.0000000000",
+    "valor_E": "273093000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-03-31|profit_before_tax_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "-201857000.0000000000",
+    "relido": "34833000.0000000000",
+    "valor_E": "34833000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-06-30|ebit_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "41294000.0000000000",
+    "relido": "-5404000.0000000000",
+    "valor_E": "-5404000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-06-30|profit_before_tax_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "-201857000.0000000000",
+    "relido": "34833000.0000000000",
+    "valor_E": "34833000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-03-31|round7__ebit_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "41294000.0000000000",
+    "relido": "-5404000.0000000000",
+    "valor_E": "-5404000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-03-31|net_income_total_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "-120037000.0000000000",
+    "relido": "38060000.0000000000",
+    "valor_E": "38060000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-03-31|net_income_owners_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "-120037000.0000000000",
+    "relido": "38060000.0000000000",
+    "valor_E": "38060000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-03-31|round7__cfo_ttm|true",
+    "quarter": "2020-06-30",
+    "comp_value": "-34438000.0000000000",
+    "relido": "273093000.0000000000",
+    "valor_E": "273093000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-06-30|round7__ebit_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "41294000.0000000000",
+    "relido": "-5404000.0000000000",
+    "valor_E": "-5404000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-06-30|net_income_total_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "-120037000.0000000000",
+    "relido": "38060000.0000000000",
+    "valor_E": "38060000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-06-30|net_income_owners_ttm|true",
+    "quarter": "2020-12-31",
+    "comp_value": "-120037000.0000000000",
+    "relido": "38060000.0000000000",
+    "valor_E": "38060000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-03-31|dda_dva_ttm|true",
+    "quarter": "2023-12-31",
+    "comp_value": "552278000.0000000000",
+    "relido": "-1092873000.0000000000",
+    "valor_E": "-1092873000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-06-30|dda_dva_ttm|true",
+    "quarter": "2023-12-31",
+    "comp_value": "552278000.0000000000",
+    "relido": "-1092873000.0000000000",
+    "valor_E": "-1092873000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|dda_dva_ttm|true",
+    "quarter": "2023-12-31",
+    "comp_value": "552278000.0000000000",
+    "relido": "-1092873000.0000000000",
+    "valor_E": "-1092873000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024821|2024-03-31|cfo_ttm|true",
+    "quarter": "2023-06-30",
+    "comp_value": "246402000.0000000000",
+    "relido": "-402266000.0000000000",
+    "valor_E": "-402266000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024821|2024-03-31|round7__cfo_ttm|true",
+    "quarter": "2023-06-30",
+    "comp_value": "246402000.0000000000",
+    "relido": "-402266000.0000000000",
+    "valor_E": "-402266000.0000000000"
+   }
+  ]
+ },
+ "celulas_sinal_oposto": {
+  "n": 43,
+  "na_base": 34,
+  "lista": [
+   {
+    "k": "BR_CVM_006815|2015-06-30|income_tax_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "19394000.0000000000",
+    "soma_relida": "-12510000.0000000000",
+    "soma_E": "-12510000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|profit_before_tax_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-4897000.0000000000",
+    "soma_relida": "1456000.0000000000",
+    "soma_E": "1456000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|income_tax_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "9800000.0000000000",
+    "soma_relida": "-22104000.0000000000",
+    "soma_E": "-22104000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|net_income_total_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "4903000.0000000000",
+    "soma_relida": "-20648000.0000000000",
+    "soma_E": "-20648000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|net_income_owners_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "4903000.0000000000",
+    "soma_relida": "-20648000.0000000000",
+    "soma_E": "-20648000.0000000000"
+   },
+   {
+    "k": "BR_CVM_008605|2021-06-30|net_income_total_ttm|false",
+    "na_base": "false",
+    "soma_barrada": "2161162.0000000000",
+    "soma_relida": "-9611603.0000000000",
+    "soma_E": "-9611603.0000000000"
+   },
+   {
+    "k": "BR_CVM_008672|2012-03-31|net_income_owners_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "10390000.0000000000",
+    "soma_relida": "-9456000.0000000000",
+    "soma_E": "-9456000.0000000000"
+   },
+   {
+    "k": "BR_CVM_008672|2012-06-30|net_income_owners_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "10036000.0000000000",
+    "soma_relida": "-9781000.0000000000",
+    "soma_E": "-9781000.0000000000"
+   },
+   {
+    "k": "BR_CVM_011312|2021-03-31|discontinued_profit_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "448968000.0000000000",
+    "soma_relida": "-63164000.0000000000",
+    "soma_E": "-63164000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015369|2021-06-30|income_tax_ttm|false",
+    "na_base": "false",
+    "soma_barrada": "-6876000.0000000000",
+    "soma_relida": "11587000.0000000000",
+    "soma_E": "11587000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015423|2019-03-31|cfo_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "2078000.0000000000",
+    "soma_relida": "-123000.0000000000",
+    "soma_E": "-123000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015423|2019-03-31|round7__cfo_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "2078000.0000000000",
+    "soma_relida": "-123000.0000000000",
+    "soma_E": "-123000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-03-31|capex_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "3429937000.0000000000",
+    "soma_relida": "-156803000.0000000000",
+    "soma_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "3027532000.0000000000",
+    "soma_relida": "-559208000.0000000000",
+    "soma_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-06-30|capex_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "2786528000.0000000000",
+    "soma_relida": "-800212000.0000000000",
+    "soma_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-06-30|capex_intangible_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "2397126000.0000000000",
+    "soma_relida": "-1189614000.0000000000",
+    "soma_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1769828000.0000000000",
+    "soma_relida": "-1816912000.0000000000",
+    "soma_E": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1439957000.0000000000",
+    "soma_relida": "-2146783000.0000000000",
+    "soma_E": null
+   },
+   {
+    "k": "BR_CVM_017892|2018-03-31|ebit_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-12409000.0000000000",
+    "soma_relida": "27924000.0000000000",
+    "soma_E": "27924000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|profit_before_tax_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "4631000.0000000000",
+    "soma_relida": "-7348000.0000000000",
+    "soma_E": "-7348000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-03-31|round7__ebit_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-12409000.0000000000",
+    "soma_relida": "27924000.0000000000",
+    "soma_E": "27924000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-03-31|profit_before_tax_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-2096000.0000000000",
+    "soma_relida": "504189000.0000000000",
+    "soma_E": "504189000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-06-30|profit_before_tax_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-26562000.0000000000",
+    "soma_relida": "479723000.0000000000",
+    "soma_E": "479723000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-09-30|profit_before_tax_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-37454000.0000000000",
+    "soma_relida": "468831000.0000000000",
+    "soma_E": "468831000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-06-30|net_income_total_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-11364000.0000000000",
+    "soma_relida": "494921000.0000000000",
+    "soma_E": "494921000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-09-30|net_income_total_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-6883000.0000000000",
+    "soma_relida": "499402000.0000000000",
+    "soma_E": "499402000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020010|2012-09-30|discontinued_profit_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-44269000.0000000000",
+    "soma_relida": "69493000.0000000000",
+    "soma_E": "69493000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020036|2013-09-30|cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "35905000.0000000000",
+    "soma_relida": "-46030000.0000000000",
+    "soma_E": "-46030000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020036|2013-09-30|round7__cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "35905000.0000000000",
+    "soma_relida": "-46030000.0000000000",
+    "soma_E": "-46030000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-06-30|cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "10988406000.0000000000",
+    "soma_relida": "-859049000.0000000000",
+    "soma_E": "-859049000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-09-30|cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "405510000.0000000000",
+    "soma_relida": "-11441945000.0000000000",
+    "soma_E": "-11441945000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-06-30|round7__cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "10988406000.0000000000",
+    "soma_relida": "-859049000.0000000000",
+    "soma_E": "-859049000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-09-30|round7__cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "405510000.0000000000",
+    "soma_relida": "-11441945000.0000000000",
+    "soma_E": "-11441945000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020907|2013-09-30|cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-1414000.0000000000",
+    "soma_relida": "5138000.0000000000",
+    "soma_E": "5138000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020907|2013-09-30|round7__cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-1414000.0000000000",
+    "soma_relida": "5138000.0000000000",
+    "soma_E": "5138000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020931|2012-09-30|cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-55388000.0000000000",
+    "soma_relida": "378055000.0000000000",
+    "soma_E": "378055000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020931|2012-09-30|round7__cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-55388000.0000000000",
+    "soma_relida": "378055000.0000000000",
+    "soma_E": "378055000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022020|2017-03-31|cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1446275000.0000000000",
+    "soma_relida": "-290527000.0000000000",
+    "soma_E": "-290527000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022020|2017-03-31|round7__cfo_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1446275000.0000000000",
+    "soma_relida": "-290527000.0000000000",
+    "soma_E": "-290527000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022187|2020-09-30|income_tax_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "-36647000.0000000000",
+    "soma_relida": "142285000.0000000000",
+    "soma_E": "142285000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022365|2021-03-31|income_tax_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "20632000.0000000000",
+    "soma_relida": "-44986000.0000000000",
+    "soma_E": "-44986000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-06-30|dda_dva_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1311350000.0000000000",
+    "soma_relida": "-333801000.0000000000",
+    "soma_E": "-333801000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|dda_dva_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1422844000.0000000000",
+    "soma_relida": "-222307000.0000000000",
+    "soma_E": "-222307000.0000000000"
+   }
+  ]
+ },
+ "sinal_fixo_que_fica_negativo": {
+  "n": 8,
+  "na_base": 4,
+  "lista": [
+   {
+    "k": "BR_CVM_015539|2019-03-31|capex_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "3429937000.0000000000",
+    "soma_relida": "-156803000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "3027532000.0000000000",
+    "soma_relida": "-559208000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-06-30|capex_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "2786528000.0000000000",
+    "soma_relida": "-800212000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-06-30|capex_intangible_ttm|true",
+    "na_base": "false",
+    "soma_barrada": "2397126000.0000000000",
+    "soma_relida": "-1189614000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1769828000.0000000000",
+    "soma_relida": "-1816912000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1439957000.0000000000",
+    "soma_relida": "-2146783000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-06-30|dda_dva_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1311350000.0000000000",
+    "soma_relida": "-333801000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|dda_dva_ttm|true",
+    "na_base": "true",
+    "soma_barrada": "1422844000.0000000000",
+    "soma_relida": "-222307000.0000000000"
+   }
+  ]
+ },
+ "diferenca_com_um_lado_mudado": {
+  "trimestres": 480,
+  "outro_lado_sem_versao_posterior_ate_corte": {
+   "trimestres": 462,
+   "celulas": 462,
+   "por_variavel": {
+    "ebit_quarter": 52,
+    "revenue_quarter": 21,
+    "cfo_quarter": 39,
+    "round7__revenue_quarter": 21,
+    "round7__ebit_quarter": 52,
+    "round7__cfo_quarter": 39,
+    "profit_before_tax_quarter": 54,
+    "income_tax_quarter": 35,
+    "net_income_total_quarter": 50,
+    "net_income_owners_quarter": 34,
+    "dda_dva_quarter": 18,
+    "dda_dfc_candidate_quarter": 10,
+    "dda_income_quarter": 7,
+    "dda_estimated_quarter": 8,
+    "discontinued_profit_quarter": 7,
+    "capex_quarter": 9,
+    "capex_intangible_quarter": 6,
+    "capex_ppe_quarter": 3
+   },
+   "por_lado": {
+    "nove_meses": 125,
+    "anual": 340
+   },
+   "celulas_na_base": 306
+  }
+ }
+}

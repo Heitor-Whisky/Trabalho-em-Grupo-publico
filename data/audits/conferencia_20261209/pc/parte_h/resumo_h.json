@@ -1,0 +1,1858 @@
+{
+ "trimestres": 1180,
+ "controle_f2_462": 462,
+ "H1_por_classe": {
+  "H_sem_prova": 406,
+  "nao_e_diferenca": 302,
+  "nada_muda": 223,
+  "dois_lados": 136,
+  "H_difere": 107,
+  "H_igual": 4,
+  "nao_relido": 2
+ },
+ "H1_nos": {
+  "total": 660,
+  "por_classe": {
+   "H_sem_prova": 409,
+   "dois_lados": 139,
+   "H_difere": 108,
+   "H_igual": 4
+  },
+  "um_lado_por_metodo_e_lado": {
+   "compatible_ytd_difference|anterior": {
+    "H_sem_prova": 17
+   },
+   "annual_minus_nine_months|nove_meses": {
+    "H_sem_prova": 142
+   },
+   "annual_minus_nine_months|anual": {
+    "H_sem_prova": 242,
+    "H_difere": 100,
+    "H_igual": 4
+   },
+   "compatible_fiscal_ytd_difference|acumulado": {
+    "H_sem_prova": 2,
+    "H_difere": 2
+   },
+   "compatible_ytd_difference|acumulado": {
+    "H_difere": 6,
+    "H_sem_prova": 6
+   }
+  },
+  "prova_por_tipo_de_documento": {
+   "null": 409,
+   "ITR": 112
+  },
+  "prova_e_o_proprio_documento": 0,
+  "nao_mudou_reapresentado_ate_corte": 32,
+  "H_difere_dentro_da_tolerancia_4000": 0,
+  "prova_com_codigo_diferente": 2,
+  "sem_prova_com_linha_de_mesmo_codigo_e_outro_nome": 0,
+  "sem_prova_por_estado": {
+   "sem_prova": 409
+  },
+  "muda_com_mesmo_dia_permitido": {
+   "prova": 37
+  },
+  "classe_se_mesmo_dia_valesse": {
+   "H_sem_prova->H_difere": 27,
+   "H_sem_prova->H_igual": 10
+  },
+  "origem_da_prova": {
+   "null": 409,
+   "outro_documento:ITR": 111,
+   "versao_posterior_do_proprio:ITR": 1
+  }
+ },
+ "H1_trimestres_com_mais_de_uma_classe": 7,
+ "H2": {
+  "total": {
+   "celulas": 742,
+   "na_base": 489
+  },
+  "liberadas_H_nao_testados_liberados": {
+   "celulas": 235,
+   "na_base": 164
+  },
+  "barradas_H": {
+   "celulas": 507,
+   "na_base": 325
+  },
+  "liberadas_H_estrita_so_H_igual_ou_nada_muda": {
+   "celulas": 125,
+   "na_base": 85
+  },
+  "motivo_das_barradas": {
+   "H_sem_prova": 181,
+   "H_sem_prova;nao_e_diferenca": 133,
+   "H_difere": 63,
+   "H_difere;nao_e_diferenca": 37,
+   "H_sem_prova;dois_lados": 35,
+   "H_sem_prova;nada_muda": 24,
+   "H_sem_prova;nada_muda;nao_e_diferenca": 12,
+   "H_sem_prova;dois_lados;nao_e_diferenca": 9,
+   "H_sem_prova;dois_lados;nada_muda": 5,
+   "H_difere;nada_muda": 4,
+   "H_difere;H_sem_prova": 3,
+   "nao_relido": 1
+  },
+  "das_43_sinal_oposto_F2": {
+   "liberadas": 1,
+   "lista_liberadas": [
+    {
+     "k": "BR_CVM_022187|2020-09-30|income_tax_ttm|true",
+     "na_base": true,
+     "classes": "dois_lados;nada_muda",
+     "soma_barrada": "-36647000.0000000000",
+     "soma_relida": "142285000.0000000000"
+    }
+   ]
+  },
+  "das_8_sinal_fixo_negativas_F2": {
+   "liberadas": 0,
+   "lista": [
+    {
+     "k": "BR_CVM_015539|2019-03-31|capex_ttm|true",
+     "liberada_H": false,
+     "classes": "H_sem_prova"
+    },
+    {
+     "k": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+     "liberada_H": false,
+     "classes": "H_sem_prova"
+    },
+    {
+     "k": "BR_CVM_015539|2019-06-30|capex_ttm|true",
+     "liberada_H": false,
+     "classes": "H_sem_prova"
+    },
+    {
+     "k": "BR_CVM_015539|2019-06-30|capex_intangible_ttm|true",
+     "liberada_H": false,
+     "classes": "H_sem_prova"
+    },
+    {
+     "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+     "liberada_H": false,
+     "classes": "H_difere"
+    },
+    {
+     "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+     "liberada_H": false,
+     "classes": "H_difere"
+    },
+    {
+     "k": "BR_CVM_024392|2024-06-30|dda_dva_ttm|true",
+     "liberada_H": false,
+     "classes": "H_sem_prova"
+    },
+    {
+     "k": "BR_CVM_024392|2024-09-30|dda_dva_ttm|true",
+     "liberada_H": false,
+     "classes": "H_difere"
+    }
+   ]
+  }
+ },
+ "H3": {
+  "015539_capex_4T18": {
+   "trimestres": [
+    {
+     "k": "BR_CVM_015539|2019-03-31|capex_ttm|true",
+     "cutoff": "2019-04-24",
+     "classe": "H_sem_prova",
+     "comp_value": "1516072000.0000000000",
+     "relido": "-2070668000.0000000000",
+     "relido_Hlinha": null
+    },
+    {
+     "k": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+     "cutoff": "2019-04-24",
+     "classe": "H_sem_prova",
+     "comp_value": "1437825000.0000000000",
+     "relido": "-2148915000.0000000000",
+     "relido_Hlinha": null
+    },
+    {
+     "k": "BR_CVM_015539|2019-06-30|capex_ttm|true",
+     "cutoff": "2019-07-24",
+     "classe": "H_sem_prova",
+     "comp_value": "1516072000.0000000000",
+     "relido": "-2070668000.0000000000",
+     "relido_Hlinha": null
+    },
+    {
+     "k": "BR_CVM_015539|2019-06-30|capex_intangible_ttm|true",
+     "cutoff": "2019-07-24",
+     "classe": "H_sem_prova",
+     "comp_value": "1437825000.0000000000",
+     "relido": "-2148915000.0000000000",
+     "relido_Hlinha": null
+    },
+    {
+     "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+     "cutoff": "2019-10-21",
+     "classe": "H_difere",
+     "comp_value": "1516072000.0000000000",
+     "relido": "-2070668000.0000000000",
+     "relido_Hlinha": "78487000.0000000000"
+    },
+    {
+     "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+     "cutoff": "2019-10-21",
+     "classe": "H_difere",
+     "comp_value": "1437825000.0000000000",
+     "relido": "-2148915000.0000000000",
+     "relido_Hlinha": "240000.0000000000"
+    }
+   ],
+   "nos": [
+    {
+     "k": "BR_CVM_015539|2019-03-31|capex_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_015539|DFP|2018-12-31|2|82332",
+     "entregue_mudado": "2019-04-23",
+     "doc_nao_mudou": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "entregue_nao_mudou": "2018-10-22",
+     "valor_nao_mudou": "-2150029000.0000000000",
+     "conta": "6.02.04",
+     "nome": "Aquisição de intangível",
+     "janela": "2018-01-01..2018-09-30",
+     "classe": "H_sem_prova",
+     "prova_doc": null,
+     "prova_entregue": null,
+     "prova_valor": null,
+     "conta_prova": null,
+     "mesmo_codigo_outro_nome": 0
+    },
+    {
+     "k": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_015539|DFP|2018-12-31|2|82332",
+     "entregue_mudado": "2019-04-23",
+     "doc_nao_mudou": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "entregue_nao_mudou": "2018-10-22",
+     "valor_nao_mudou": "-2150029000.0000000000",
+     "conta": "6.02.04",
+     "nome": "Aquisição de intangível",
+     "janela": "2018-01-01..2018-09-30",
+     "classe": "H_sem_prova",
+     "prova_doc": null,
+     "prova_entregue": null,
+     "prova_valor": null,
+     "conta_prova": null,
+     "mesmo_codigo_outro_nome": 0
+    },
+    {
+     "k": "BR_CVM_015539|2019-06-30|capex_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_015539|DFP|2018-12-31|2|82332",
+     "entregue_mudado": "2019-04-23",
+     "doc_nao_mudou": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "entregue_nao_mudou": "2018-10-22",
+     "valor_nao_mudou": "-2150029000.0000000000",
+     "conta": "6.02.04",
+     "nome": "Aquisição de intangível",
+     "janela": "2018-01-01..2018-09-30",
+     "classe": "H_sem_prova",
+     "prova_doc": null,
+     "prova_entregue": null,
+     "prova_valor": null,
+     "conta_prova": null,
+     "mesmo_codigo_outro_nome": 0
+    },
+    {
+     "k": "BR_CVM_015539|2019-06-30|capex_intangible_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_015539|DFP|2018-12-31|2|82332",
+     "entregue_mudado": "2019-04-23",
+     "doc_nao_mudou": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "entregue_nao_mudou": "2018-10-22",
+     "valor_nao_mudou": "-2150029000.0000000000",
+     "conta": "6.02.04",
+     "nome": "Aquisição de intangível",
+     "janela": "2018-01-01..2018-09-30",
+     "classe": "H_sem_prova",
+     "prova_doc": null,
+     "prova_entregue": null,
+     "prova_valor": null,
+     "conta_prova": null,
+     "mesmo_codigo_outro_nome": 0
+    },
+    {
+     "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_015539|DFP|2018-12-31|2|82332",
+     "entregue_mudado": "2019-04-23",
+     "doc_nao_mudou": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "entregue_nao_mudou": "2018-10-22",
+     "valor_nao_mudou": "-2150029000.0000000000",
+     "conta": "6.02.04",
+     "nome": "Aquisição de intangível",
+     "janela": "2018-01-01..2018-09-30",
+     "classe": "H_difere",
+     "prova_doc": "BR_CVM_015539|ITR|2019-09-30|2|88731",
+     "prova_entregue": "2019-10-21",
+     "prova_valor": "-874000.0000000000",
+     "conta_prova": "6.02.06",
+     "mesmo_codigo_outro_nome": 2
+    },
+    {
+     "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_015539|DFP|2018-12-31|2|82332",
+     "entregue_mudado": "2019-04-23",
+     "doc_nao_mudou": "BR_CVM_015539|ITR|2018-09-30|1|78227",
+     "entregue_nao_mudou": "2018-10-22",
+     "valor_nao_mudou": "-2150029000.0000000000",
+     "conta": "6.02.04",
+     "nome": "Aquisição de intangível",
+     "janela": "2018-01-01..2018-09-30",
+     "classe": "H_difere",
+     "prova_doc": "BR_CVM_015539|ITR|2019-09-30|2|88731",
+     "prova_entregue": "2019-10-21",
+     "prova_valor": "-874000.0000000000",
+     "conta_prova": "6.02.06",
+     "mesmo_codigo_outro_nome": 2
+    }
+   ]
+  },
+  "024392_dda_dva_4T23": {
+   "trimestres": [
+    {
+     "k": "BR_CVM_024392|2024-03-31|dda_dva_ttm|true",
+     "cutoff": "2024-05-21",
+     "classe": "H_sem_prova",
+     "comp_value": "552278000.0000000000",
+     "relido": "-1092873000.0000000000",
+     "relido_Hlinha": null
+    },
+    {
+     "k": "BR_CVM_024392|2024-06-30|dda_dva_ttm|true",
+     "cutoff": "2024-08-19",
+     "classe": "H_sem_prova",
+     "comp_value": "552278000.0000000000",
+     "relido": "-1092873000.0000000000",
+     "relido_Hlinha": null
+    },
+    {
+     "k": "BR_CVM_024392|2024-09-30|dda_dva_ttm|true",
+     "cutoff": "2024-11-12",
+     "classe": "H_difere",
+     "comp_value": "552278000.0000000000",
+     "relido": "-1092873000.0000000000",
+     "relido_Hlinha": "124839000.0000000000"
+    }
+   ],
+   "nos": [
+    {
+     "k": "BR_CVM_024392|2024-03-31|dda_dva_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_024392|DFP|2023-12-31|2|137197",
+     "entregue_mudado": "2024-05-13",
+     "doc_nao_mudou": "BR_CVM_024392|ITR|2023-09-30|1|131946",
+     "entregue_nao_mudou": "2023-11-08",
+     "valor_nao_mudou": "-1576238000.0000000000",
+     "conta": "7.04.01",
+     "nome": "Depreciação, Amortização e Exaustão",
+     "janela": "2023-01-01..2023-09-30",
+     "classe": "H_sem_prova",
+     "prova_doc": null,
+     "prova_entregue": null,
+     "prova_valor": null,
+     "conta_prova": null,
+     "mesmo_codigo_outro_nome": 0
+    },
+    {
+     "k": "BR_CVM_024392|2024-06-30|dda_dva_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_024392|DFP|2023-12-31|2|137197",
+     "entregue_mudado": "2024-05-13",
+     "doc_nao_mudou": "BR_CVM_024392|ITR|2023-09-30|1|131946",
+     "entregue_nao_mudou": "2023-11-08",
+     "valor_nao_mudou": "-1576238000.0000000000",
+     "conta": "7.04.01",
+     "nome": "Depreciação, Amortização e Exaustão",
+     "janela": "2023-01-01..2023-09-30",
+     "classe": "H_sem_prova",
+     "prova_doc": null,
+     "prova_entregue": null,
+     "prova_valor": null,
+     "conta_prova": null,
+     "mesmo_codigo_outro_nome": 0
+    },
+    {
+     "k": "BR_CVM_024392|2024-09-30|dda_dva_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_024392|DFP|2023-12-31|2|137197",
+     "entregue_mudado": "2024-05-13",
+     "doc_nao_mudou": "BR_CVM_024392|ITR|2023-09-30|1|131946",
+     "entregue_nao_mudou": "2023-11-08",
+     "valor_nao_mudou": "-1576238000.0000000000",
+     "conta": "7.04.01",
+     "nome": "Depreciação, Amortização e Exaustão",
+     "janela": "2023-01-01..2023-09-30",
+     "classe": "H_difere",
+     "prova_doc": "BR_CVM_024392|ITR|2024-09-30|1|142969",
+     "prova_entregue": "2024-11-12",
+     "prova_valor": "-358526000.0000000000",
+     "conta_prova": "7.04.01",
+     "mesmo_codigo_outro_nome": 0
+    }
+   ]
+  },
+  "014346_ebit_4T23_2024-09": {
+   "trimestres": [
+    {
+     "k": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+     "cutoff": "2024-11-13",
+     "classe": "H_difere",
+     "comp_value": "1411102000.0000000000",
+     "relido": "334413000.0000000000",
+     "relido_Hlinha": "491216000.0000000000"
+    },
+    {
+     "k": "BR_CVM_014346|2024-09-30|round7__ebit_ttm|true",
+     "cutoff": "2024-11-13",
+     "classe": "H_difere",
+     "comp_value": "1411102000.0000000000",
+     "relido": "334413000.0000000000",
+     "relido_Hlinha": "491216000.0000000000"
+    }
+   ],
+   "nos": [
+    {
+     "k": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_014346|DFP|2023-12-31|2|135467",
+     "entregue_mudado": "2024-04-03",
+     "doc_nao_mudou": "BR_CVM_014346|ITR|2023-09-30|2|132797",
+     "entregue_nao_mudou": "2023-11-24",
+     "valor_nao_mudou": "742276000.0000000000",
+     "conta": "3.05",
+     "nome": "Resultado Antes do Resultado Financeiro e dos Tributos",
+     "janela": "2023-01-01..2023-09-30",
+     "classe": "H_difere",
+     "prova_doc": "BR_CVM_014346|ITR|2024-09-30|1|143159",
+     "prova_entregue": "2024-11-13",
+     "prova_valor": "585473000.0000000000",
+     "conta_prova": "3.05",
+     "mesmo_codigo_outro_nome": 0
+    },
+    {
+     "k": "BR_CVM_014346|2024-09-30|round7__ebit_ttm|true",
+     "metodo": "annual_minus_nine_months",
+     "lado_mudado": "anual",
+     "doc_mudado_vigente": "BR_CVM_014346|DFP|2023-12-31|2|135467",
+     "entregue_mudado": "2024-04-03",
+     "doc_nao_mudou": "BR_CVM_014346|ITR|2023-09-30|2|132797",
+     "entregue_nao_mudou": "2023-11-24",
+     "valor_nao_mudou": "742276000.0000000000",
+     "conta": "3.05",
+     "nome": "Resultado Antes do Resultado Financeiro e dos Tributos",
+     "janela": "2023-01-01..2023-09-30",
+     "classe": "H_difere",
+     "prova_doc": "BR_CVM_014346|ITR|2024-09-30|1|143159",
+     "prova_entregue": "2024-11-13",
+     "prova_valor": "585473000.0000000000",
+     "conta_prova": "3.05",
+     "mesmo_codigo_outro_nome": 0
+    }
+   ]
+  },
+  "004030_net_income_owners_2T16": {
+   "trimestres": [
+    {
+     "k": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+     "cutoff": "2017-12-26",
+     "classe": "nao_e_diferenca",
+     "comp_value": "-57237000.0000000000",
+     "relido": "30853000.0000000000",
+     "relido_Hlinha": "30853000.0000000000"
+    }
+   ],
+   "nos": []
+  },
+  "002453_round7_ebit": {
+   "2016-06-30": {
+    "trimestres": [
+     {
+      "k": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+      "cutoff": "2017-05-15",
+      "classe": "nao_e_diferenca",
+      "comp_value": "476986000.0000000000",
+      "relido": "480465000.0000000000",
+      "relido_Hlinha": "480465000.0000000000"
+     }
+    ],
+    "nos": []
+   },
+   "2016-09-30": {
+    "trimestres": [
+     {
+      "k": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+      "cutoff": "2017-05-15",
+      "classe": "nao_e_diferenca",
+      "comp_value": "990135000.0000000000",
+      "relido": "991448000.0000000000",
+      "relido_Hlinha": "991448000.0000000000"
+     }
+    ],
+    "nos": []
+   },
+   "2016-12-31": {
+    "trimestres": [
+     {
+      "k": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+      "cutoff": "2017-05-15",
+      "classe": "H_sem_prova",
+      "comp_value": "-106301000.0000000000",
+      "relido": "-112939000.0000000000",
+      "relido_Hlinha": null
+     }
+    ],
+    "nos": [
+     {
+      "k": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+      "metodo": "annual_minus_nine_months",
+      "lado_mudado": "nove_meses",
+      "doc_mudado_vigente": "BR_CVM_002453|ITR|2016-09-30|2|64534",
+      "entregue_mudado": "2017-04-29",
+      "doc_nao_mudou": "BR_CVM_002453|DFP|2016-12-31|1|64232",
+      "entregue_nao_mudou": "2017-04-11",
+      "valor_nao_mudou": "1805118000.0000000000",
+      "conta": "3.05",
+      "nome": "Resultado Antes do Resultado Financeiro e dos Tributos",
+      "janela": "2016-01-01..2016-12-31",
+      "classe": "H_sem_prova",
+      "prova_doc": null,
+      "prova_entregue": null,
+      "prova_valor": null,
+      "conta_prova": null,
+      "mesmo_codigo_outro_nome": 0
+     }
+    ]
+   }
+  },
+  "celulas_015539": [
+   {
+    "k": "BR_CVM_015539|2016-09-30|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "2164464000.0000000000",
+    "soma_relida": "2146164000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2017-06-30|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "1918183000.0000000000",
+    "soma_relida": "1883233000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2017-06-30|dda_dva_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "866268000.0000000000",
+    "soma_relida": "867490000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2017-09-30|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "1958602000.0000000000",
+    "soma_relida": "1923652000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-03-31|capex_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "3429937000.0000000000",
+    "soma_relida": "-156803000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-03-31|capex_intangible_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "3027532000.0000000000",
+    "soma_relida": "-559208000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-06-30|capex_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "2786528000.0000000000",
+    "soma_relida": "-800212000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-06-30|capex_intangible_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "2397126000.0000000000",
+    "soma_relida": "-1189614000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": true,
+    "classes": "H_difere",
+    "soma_barrada": "1769828000.0000000000",
+    "soma_relida": "-1816912000.0000000000",
+    "soma_Hlinha": "332243000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": true,
+    "classes": "H_difere",
+    "soma_barrada": "1439957000.0000000000",
+    "soma_relida": "-2146783000.0000000000",
+    "soma_Hlinha": "2372000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2016-09-30|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "2164464000.0000000000",
+    "soma_relida": "2146164000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2016-09-30|net_income_owners_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "560752000.0000000000",
+    "soma_relida": "542452000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2017-06-30|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "1918183000.0000000000",
+    "soma_relida": "1883233000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2017-06-30|net_income_owners_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "306013000.0000000000",
+    "soma_relida": "254041000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_015539|2017-09-30|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "1958602000.0000000000",
+    "soma_relida": "1923652000.0000000000",
+    "soma_Hlinha": null
+   }
+  ],
+  "celulas_024392": [
+   {
+    "k": "BR_CVM_024392|2024-03-31|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "1086787000.0000000000",
+    "soma_relida": "1577292000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_024392|2024-03-31|dda_dva_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "1731423000.0000000000",
+    "soma_relida": "86272000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_024392|2024-06-30|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "709409000.0000000000",
+    "soma_relida": "1199914000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_024392|2024-06-30|dda_dva_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "1311350000.0000000000",
+    "soma_relida": "-333801000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": true,
+    "classes": "H_difere",
+    "soma_barrada": "859582000.0000000000",
+    "soma_relida": "1350087000.0000000000",
+    "soma_Hlinha": "1108440000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|dda_dva_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": true,
+    "classes": "H_difere",
+    "soma_barrada": "1422844000.0000000000",
+    "soma_relida": "-222307000.0000000000",
+    "soma_Hlinha": "995405000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-03-31|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "1086787000.0000000000",
+    "soma_relida": "1577292000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_024392|2024-06-30|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova",
+    "soma_barrada": "709409000.0000000000",
+    "soma_relida": "1199914000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": true,
+    "classes": "H_difere",
+    "soma_barrada": "859582000.0000000000",
+    "soma_relida": "1350087000.0000000000",
+    "soma_Hlinha": "1108440000.0000000000"
+   }
+  ],
+  "celulas_014346": [
+   {
+    "k": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": true,
+    "classes": "H_difere",
+    "soma_barrada": "2111077000.0000000000",
+    "soma_relida": "1034388000.0000000000",
+    "soma_Hlinha": "1191191000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014346|2024-09-30|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": true,
+    "classes": "H_difere",
+    "soma_barrada": "2111077000.0000000000",
+    "soma_relida": "1034388000.0000000000",
+    "soma_Hlinha": "1191191000.0000000000"
+   }
+  ],
+  "celulas_004030": [
+   {
+    "k": "BR_CVM_004030|2016-09-30|ebit_ttm|true",
+    "liberada_H": true,
+    "liberada_Hlinha": true,
+    "classes": "nada_muda",
+    "soma_barrada": "4399587000.0000000000",
+    "soma_relida": "4399587000.0000000000",
+    "soma_Hlinha": "4399587000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|ebit_ttm|true",
+    "liberada_H": true,
+    "liberada_Hlinha": true,
+    "classes": "nada_muda;nao_e_diferenca",
+    "soma_barrada": "2462524000.0000000000",
+    "soma_relida": "2462523000.0000000000",
+    "soma_Hlinha": "2462523000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|dda_dva_ttm|true",
+    "liberada_H": true,
+    "liberada_Hlinha": true,
+    "classes": "nada_muda",
+    "soma_barrada": "1401829000.0000000000",
+    "soma_relida": "1401829000.0000000000",
+    "soma_Hlinha": "1401829000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-06-30|ebit_ttm|true",
+    "liberada_H": true,
+    "liberada_Hlinha": true,
+    "classes": "nada_muda;nao_e_diferenca",
+    "soma_barrada": "2524642000.0000000000",
+    "soma_relida": "2524641000.0000000000",
+    "soma_Hlinha": "2524641000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2016-09-30|round7__ebit_ttm|true",
+    "liberada_H": true,
+    "liberada_Hlinha": true,
+    "classes": "nada_muda",
+    "soma_barrada": "4399587000.0000000000",
+    "soma_relida": "4399587000.0000000000",
+    "soma_Hlinha": "4399587000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|round7__ebit_ttm|true",
+    "liberada_H": true,
+    "liberada_Hlinha": true,
+    "classes": "nada_muda;nao_e_diferenca",
+    "soma_barrada": "2462524000.0000000000",
+    "soma_relida": "2462523000.0000000000",
+    "soma_Hlinha": "2462523000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-03-31|net_income_owners_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "-12427000.0000000000",
+    "soma_relida": "-63926000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_004030|2017-06-30|round7__ebit_ttm|true",
+    "liberada_H": true,
+    "liberada_Hlinha": true,
+    "classes": "nada_muda;nao_e_diferenca",
+    "soma_barrada": "2524642000.0000000000",
+    "soma_relida": "2524641000.0000000000",
+    "soma_Hlinha": "2524641000.0000000000"
+   },
+   {
+    "k": "BR_CVM_004030|2017-06-30|net_income_owners_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "-614584000.0000000000",
+    "soma_relida": "-754173000.0000000000",
+    "soma_Hlinha": null
+   }
+  ],
+  "celulas_002453": [
+   {
+    "k": "BR_CVM_002453|2017-03-31|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "2259689000.0000000000",
+    "soma_relida": "2257843000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_002453|2017-06-30|ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "2312910000.0000000000",
+    "soma_relida": "2307585000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_002453|2017-03-31|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "2259689000.0000000000",
+    "soma_relida": "2257843000.0000000000",
+    "soma_Hlinha": null
+   },
+   {
+    "k": "BR_CVM_002453|2017-06-30|round7__ebit_ttm|true",
+    "liberada_H": false,
+    "liberada_Hlinha": false,
+    "classes": "H_sem_prova;nao_e_diferenca",
+    "soma_barrada": "2312910000.0000000000",
+    "soma_relida": "2307585000.0000000000",
+    "soma_Hlinha": null
+   }
+  ]
+ },
+ "H4": {
+  "voltam_com_Hlinha": {
+   "celulas": 104,
+   "na_base": 65
+  },
+  "total_liberadas_com_Hlinha": {
+   "celulas": 339,
+   "na_base": 229
+  },
+  "dif_rel_vs_barrada": {
+   "n": 104,
+   "mediana": 0.10907398401617147,
+   "p90": 2.8978552990277677,
+   "max": 75.55658869678919,
+   "acima_5pct": 70,
+   "iguais": 0
+  },
+  "trocam_de_sinal": [
+   {
+    "k": "BR_CVM_006815|2015-09-30|net_income_total_ttm|true",
+    "na_base": true,
+    "soma_barrada": "4903000.0000000000",
+    "soma_relida": "-20648000.0000000000",
+    "soma_Hlinha": "-20720000.0000000000",
+    "explica": {
+     "trimestre": "2014-12-31",
+     "classe": "H_difere",
+     "aceito": "18003000.0000000000",
+     "relido": "-7548000.0000000000",
+     "documentos_vigentes": "BR_CVM_006815|DFP|2014-12-31|2|52126;BR_CVM_006815|ITR|2014-09-30|1|43079",
+     "prova": [
+      {
+       "prova_doc": "BR_CVM_006815|ITR|2015-09-30|1|52608",
+       "prova_valor": "-47591000.0000000000",
+       "valor_nao_mudou": "-47663000.0000000000"
+      }
+     ]
+    }
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|net_income_owners_ttm|true",
+    "na_base": true,
+    "soma_barrada": "4903000.0000000000",
+    "soma_relida": "-20648000.0000000000",
+    "soma_Hlinha": "-20720000.0000000000",
+    "explica": {
+     "trimestre": "2014-12-31",
+     "classe": "H_difere",
+     "aceito": "18003000.0000000000",
+     "relido": "-7548000.0000000000",
+     "documentos_vigentes": "BR_CVM_006815|DFP|2014-12-31|2|52126;BR_CVM_006815|ITR|2014-09-30|1|43079",
+     "prova": [
+      {
+       "prova_doc": "BR_CVM_006815|ITR|2015-09-30|1|52608",
+       "prova_valor": "-47591000.0000000000",
+       "valor_nao_mudou": "-47663000.0000000000"
+      }
+     ]
+    }
+   },
+   {
+    "k": "BR_CVM_015369|2021-09-30|income_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "3073000.0000000000",
+    "soma_relida": "21536000.0000000000",
+    "soma_Hlinha": "-3583000.0000000000",
+    "explica": {
+     "trimestre": "2020-12-31",
+     "classe": "H_difere",
+     "aceito": "15350000.0000000000",
+     "relido": "62235000.0000000000",
+     "documentos_vigentes": "BR_CVM_015369|DFP|2020-12-31|3|109537;BR_CVM_015369|ITR|2020-09-30|1|98090",
+     "prova": [
+      {
+       "prova_doc": "BR_CVM_015369|ITR|2021-09-30|2|110099",
+       "prova_valor": "56207000.0000000000",
+       "valor_nao_mudou": "31088000.0000000000"
+      }
+     ]
+    }
+   },
+   {
+    "k": "BR_CVM_019330|2013-09-30|profit_before_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-37454000.0000000000",
+    "soma_relida": "468831000.0000000000",
+    "soma_Hlinha": "490989000.0000000000",
+    "explica": {
+     "trimestre": "2012-12-31",
+     "classe": "H_difere",
+     "aceito": "6331000.0000000000",
+     "relido": "512616000.0000000000",
+     "documentos_vigentes": "BR_CVM_019330|DFP|2012-12-31|3|27792;BR_CVM_019330|ITR|2012-09-30|1|22241",
+     "prova": [
+      {
+       "prova_doc": "BR_CVM_019330|ITR|2013-09-30|1|32441",
+       "prova_valor": "-27181000.0000000000",
+       "valor_nao_mudou": "-5023000.0000000000"
+      }
+     ]
+    }
+   },
+   {
+    "k": "BR_CVM_019330|2013-09-30|net_income_total_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-6883000.0000000000",
+    "soma_relida": "499402000.0000000000",
+    "soma_Hlinha": "513173000.0000000000",
+    "explica": {
+     "trimestre": "2012-12-31",
+     "classe": "H_difere",
+     "aceito": "8510000.0000000000",
+     "relido": "514795000.0000000000",
+     "documentos_vigentes": "BR_CVM_019330|DFP|2012-12-31|3|27792;BR_CVM_019330|ITR|2012-09-30|1|22241",
+     "prova": [
+      {
+       "prova_doc": "BR_CVM_019330|ITR|2013-09-30|1|32441",
+       "prova_valor": "-12943000.0000000000",
+       "valor_nao_mudou": "828000.0000000000"
+      }
+     ]
+    }
+   },
+   {
+    "k": "BR_CVM_020907|2013-09-30|cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-1414000.0000000000",
+    "soma_relida": "5138000.0000000000",
+    "soma_Hlinha": "50845000.0000000000",
+    "explica": {
+     "trimestre": "2012-12-31",
+     "classe": "H_difere",
+     "aceito": "-30593000.0000000000",
+     "relido": "-24041000.0000000000",
+     "documentos_vigentes": "BR_CVM_020907|DFP|2012-12-31|3|25973;BR_CVM_020907|ITR|2012-09-30|1|22454",
+     "prova": [
+      {
+       "prova_doc": "BR_CVM_020907|ITR|2013-09-30|1|32618",
+       "prova_valor": "-2273000.0000000000",
+       "valor_nao_mudou": "43434000.0000000000"
+      }
+     ]
+    }
+   },
+   {
+    "k": "BR_CVM_020907|2013-09-30|round7__cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-1414000.0000000000",
+    "soma_relida": "5138000.0000000000",
+    "soma_Hlinha": "50845000.0000000000",
+    "explica": {
+     "trimestre": "2012-12-31",
+     "classe": "H_difere",
+     "aceito": "-30593000.0000000000",
+     "relido": "-24041000.0000000000",
+     "documentos_vigentes": "BR_CVM_020907|DFP|2012-12-31|3|25973;BR_CVM_020907|ITR|2012-09-30|1|22454",
+     "prova": [
+      {
+       "prova_doc": "BR_CVM_020907|ITR|2013-09-30|1|32618",
+       "prova_valor": "-2273000.0000000000",
+       "valor_nao_mudou": "43434000.0000000000"
+      }
+     ]
+    }
+   }
+  ],
+  "lista": [
+   {
+    "k": "BR_CVM_006815|2015-09-30|profit_before_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-4897000.0000000000",
+    "soma_relida": "1456000.0000000000",
+    "soma_Hlinha": "-20720000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|income_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "9800000.0000000000",
+    "soma_relida": "-22104000.0000000000",
+    "soma_Hlinha": "0E-10"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|net_income_total_ttm|true",
+    "na_base": true,
+    "soma_barrada": "4903000.0000000000",
+    "soma_relida": "-20648000.0000000000",
+    "soma_Hlinha": "-20720000.0000000000"
+   },
+   {
+    "k": "BR_CVM_006815|2015-09-30|net_income_owners_ttm|true",
+    "na_base": true,
+    "soma_barrada": "4903000.0000000000",
+    "soma_relida": "-20648000.0000000000",
+    "soma_Hlinha": "-20720000.0000000000"
+   },
+   {
+    "k": "BR_CVM_008192|2013-09-30|net_income_owners_ttm|true",
+    "na_base": false,
+    "soma_barrada": "2800000.0000000000",
+    "soma_relida": "7281000.0000000000",
+    "soma_Hlinha": "4629000.0000000000"
+   },
+   {
+    "k": "BR_CVM_008605|2021-09-30|income_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "-3708410.0000000000",
+    "soma_relida": "-15481175.0000000000",
+    "soma_Hlinha": "-5172730.0000000000"
+   },
+   {
+    "k": "BR_CVM_008605|2021-09-30|net_income_total_ttm|false",
+    "na_base": false,
+    "soma_barrada": "-4090678.0000000000",
+    "soma_relida": "-15863443.0000000000",
+    "soma_Hlinha": "-5554998.0000000000"
+   },
+   {
+    "k": "BR_CVM_010880|2013-09-30|cfo_ttm|true",
+    "na_base": false,
+    "soma_barrada": "68872000.0000000000",
+    "soma_relida": "68939000.0000000000",
+    "soma_Hlinha": "68928000.0000000000"
+   },
+   {
+    "k": "BR_CVM_010880|2013-09-30|net_income_owners_ttm|true",
+    "na_base": false,
+    "soma_barrada": "118957000.0000000000",
+    "soma_relida": "122457000.0000000000",
+    "soma_Hlinha": "122893000.0000000000"
+   },
+   {
+    "k": "BR_CVM_010880|2013-09-30|round7__cfo_ttm|true",
+    "na_base": false,
+    "soma_barrada": "68872000.0000000000",
+    "soma_relida": "68939000.0000000000",
+    "soma_Hlinha": "68928000.0000000000"
+   },
+   {
+    "k": "BR_CVM_011312|2021-09-30|profit_before_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-9374351000.0000000000",
+    "soma_relida": "-8862219000.0000000000",
+    "soma_Hlinha": "-9336620000.0000000000"
+   },
+   {
+    "k": "BR_CVM_011312|2021-09-30|discontinued_profit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "486192000.0000000000",
+    "soma_relida": "440561000.0000000000",
+    "soma_Hlinha": "915637000.0000000000"
+   },
+   {
+    "k": "BR_CVM_011932|2014-09-30|cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "246469000.0000000000",
+    "soma_relida": "280213000.0000000000",
+    "soma_Hlinha": "264798000.0000000000"
+   },
+   {
+    "k": "BR_CVM_011932|2014-09-30|round7__cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "246469000.0000000000",
+    "soma_relida": "280213000.0000000000",
+    "soma_Hlinha": "264798000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014346|2024-09-30|ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "2111077000.0000000000",
+    "soma_relida": "1034388000.0000000000",
+    "soma_Hlinha": "1191191000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014346|2024-09-30|round7__ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "2111077000.0000000000",
+    "soma_relida": "1034388000.0000000000",
+    "soma_Hlinha": "1191191000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|ebit_ttm|false",
+    "na_base": false,
+    "soma_barrada": "338848000.0000000000",
+    "soma_relida": "353449000.0000000000",
+    "soma_Hlinha": "337607000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|revenue_ttm|false",
+    "na_base": false,
+    "soma_barrada": "5211080000.0000000000",
+    "soma_relida": "5248980000.0000000000",
+    "soma_Hlinha": "5210094000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|cfo_ttm|false",
+    "na_base": false,
+    "soma_barrada": "411849000.0000000000",
+    "soma_relida": "402577000.0000000000",
+    "soma_Hlinha": "386342000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|profit_before_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "48608000.0000000000",
+    "soma_relida": "55096000.0000000000",
+    "soma_Hlinha": "42262000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|income_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "-24953000.0000000000",
+    "soma_relida": "-27159000.0000000000",
+    "soma_Hlinha": "-22805000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|round7__revenue_ttm|false",
+    "na_base": false,
+    "soma_barrada": "5211080000.0000000000",
+    "soma_relida": "5248980000.0000000000",
+    "soma_Hlinha": "5210094000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|round7__ebit_ttm|false",
+    "na_base": false,
+    "soma_barrada": "338848000.0000000000",
+    "soma_relida": "353449000.0000000000",
+    "soma_Hlinha": "337607000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|net_income_total_ttm|false",
+    "na_base": false,
+    "soma_barrada": "23655000.0000000000",
+    "soma_relida": "27937000.0000000000",
+    "soma_Hlinha": "19457000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014362|2017-09-30|round7__cfo_ttm|false",
+    "na_base": false,
+    "soma_barrada": "411849000.0000000000",
+    "soma_relida": "402577000.0000000000",
+    "soma_Hlinha": "386342000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|ebit_ttm|false",
+    "na_base": false,
+    "soma_barrada": "695281000.0000000000",
+    "soma_relida": "676889000.0000000000",
+    "soma_Hlinha": "683224000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|revenue_ttm|false",
+    "na_base": false,
+    "soma_barrada": "8042587000.0000000000",
+    "soma_relida": "8025548000.0000000000",
+    "soma_Hlinha": "8021643000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|cfo_ttm|false",
+    "na_base": false,
+    "soma_barrada": "1749049000.0000000000",
+    "soma_relida": "1699281000.0000000000",
+    "soma_Hlinha": "1739503000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|profit_before_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "206421000.0000000000",
+    "soma_relida": "165638000.0000000000",
+    "soma_Hlinha": "190369000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|income_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "2369000.0000000000",
+    "soma_relida": "20402000.0000000000",
+    "soma_Hlinha": "16562000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|round7__revenue_ttm|false",
+    "na_base": false,
+    "soma_barrada": "8042587000.0000000000",
+    "soma_relida": "8025548000.0000000000",
+    "soma_Hlinha": "8021643000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|round7__ebit_ttm|false",
+    "na_base": false,
+    "soma_barrada": "695281000.0000000000",
+    "soma_relida": "676889000.0000000000",
+    "soma_Hlinha": "683224000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|net_income_total_ttm|false",
+    "na_base": false,
+    "soma_barrada": "208790000.0000000000",
+    "soma_relida": "186040000.0000000000",
+    "soma_Hlinha": "206931000.0000000000"
+   },
+   {
+    "k": "BR_CVM_014524|2017-09-30|round7__cfo_ttm|false",
+    "na_base": false,
+    "soma_barrada": "1749049000.0000000000",
+    "soma_relida": "1699281000.0000000000",
+    "soma_Hlinha": "1739503000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015253|2015-06-30|dda_dva_ttm|true",
+    "na_base": false,
+    "soma_barrada": "642018000.0000000000",
+    "soma_relida": "791890000.0000000000",
+    "soma_Hlinha": "805016000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015369|2021-09-30|ebit_ttm|false",
+    "na_base": false,
+    "soma_barrada": "-93757000.0000000000",
+    "soma_relida": "-135271000.0000000000",
+    "soma_Hlinha": "-96025000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015369|2021-09-30|profit_before_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "-285401000.0000000000",
+    "soma_relida": "-339705000.0000000000",
+    "soma_Hlinha": "-265823000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015369|2021-09-30|income_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "3073000.0000000000",
+    "soma_relida": "21536000.0000000000",
+    "soma_Hlinha": "-3583000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015369|2021-09-30|round7__ebit_ttm|false",
+    "na_base": false,
+    "soma_barrada": "-93757000.0000000000",
+    "soma_relida": "-135271000.0000000000",
+    "soma_Hlinha": "-96025000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015369|2021-09-30|net_income_total_ttm|false",
+    "na_base": false,
+    "soma_barrada": "-282328000.0000000000",
+    "soma_relida": "-318169000.0000000000",
+    "soma_Hlinha": "-269406000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_ttm|true",
+    "na_base": true,
+    "soma_barrada": "1769828000.0000000000",
+    "soma_relida": "-1816912000.0000000000",
+    "soma_Hlinha": "332243000.0000000000"
+   },
+   {
+    "k": "BR_CVM_015539|2019-09-30|capex_intangible_ttm|true",
+    "na_base": true,
+    "soma_barrada": "1439957000.0000000000",
+    "soma_relida": "-2146783000.0000000000",
+    "soma_Hlinha": "2372000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "51887000.0000000000",
+    "soma_relida": "92220000.0000000000",
+    "soma_Hlinha": "61945000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|profit_before_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "4631000.0000000000",
+    "soma_relida": "-7348000.0000000000",
+    "soma_Hlinha": "1651000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|income_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "14983000.0000000000",
+    "soma_relida": "19055000.0000000000",
+    "soma_Hlinha": "15995000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|dda_dva_ttm|true",
+    "na_base": true,
+    "soma_barrada": "114667000.0000000000",
+    "soma_relida": "155083000.0000000000",
+    "soma_Hlinha": "124831000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|dda_dfc_candidate_ttm|true",
+    "na_base": true,
+    "soma_barrada": "114667000.0000000000",
+    "soma_relida": "155083000.0000000000",
+    "soma_Hlinha": "124831000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|dda_income_ttm|true",
+    "na_base": true,
+    "soma_barrada": "114667000.0000000000",
+    "soma_relida": "155083000.0000000000",
+    "soma_Hlinha": "124831000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|dda_estimated_ttm|true",
+    "na_base": true,
+    "soma_barrada": "114667000.0000000000",
+    "soma_relida": "155083000.0000000000",
+    "soma_Hlinha": "124831000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|round7__ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "51887000.0000000000",
+    "soma_relida": "92220000.0000000000",
+    "soma_Hlinha": "61945000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|net_income_total_ttm|true",
+    "na_base": true,
+    "soma_barrada": "19614000.0000000000",
+    "soma_relida": "11707000.0000000000",
+    "soma_Hlinha": "17646000.0000000000"
+   },
+   {
+    "k": "BR_CVM_017892|2018-09-30|net_income_owners_ttm|true",
+    "na_base": true,
+    "soma_barrada": "19614000.0000000000",
+    "soma_relida": "11707000.0000000000",
+    "soma_Hlinha": "17646000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|ebit_ttm|false",
+    "na_base": false,
+    "soma_barrada": "257789000.0000000000",
+    "soma_relida": "254603000.0000000000",
+    "soma_Hlinha": "256318000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|revenue_ttm|false",
+    "na_base": false,
+    "soma_barrada": "2099262000.0000000000",
+    "soma_relida": "2098085000.0000000000",
+    "soma_Hlinha": "2097363000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|cfo_ttm|false",
+    "na_base": false,
+    "soma_barrada": "293413000.0000000000",
+    "soma_relida": "258195000.0000000000",
+    "soma_Hlinha": "257491000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|profit_before_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "197759000.0000000000",
+    "soma_relida": "190060000.0000000000",
+    "soma_Hlinha": "192657000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|income_tax_ttm|false",
+    "na_base": false,
+    "soma_barrada": "-14311000.0000000000",
+    "soma_relida": "-12197000.0000000000",
+    "soma_Hlinha": "-12625000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|round7__revenue_ttm|false",
+    "na_base": false,
+    "soma_barrada": "2099262000.0000000000",
+    "soma_relida": "2098085000.0000000000",
+    "soma_Hlinha": "2097363000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|round7__ebit_ttm|false",
+    "na_base": false,
+    "soma_barrada": "257789000.0000000000",
+    "soma_relida": "254603000.0000000000",
+    "soma_Hlinha": "256318000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|net_income_total_ttm|false",
+    "na_base": false,
+    "soma_barrada": "183448000.0000000000",
+    "soma_relida": "177863000.0000000000",
+    "soma_Hlinha": "180032000.0000000000"
+   },
+   {
+    "k": "BR_CVM_018139|2017-09-30|round7__cfo_ttm|false",
+    "na_base": false,
+    "soma_barrada": "293413000.0000000000",
+    "soma_relida": "258195000.0000000000",
+    "soma_Hlinha": "257491000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-09-30|ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "173203000.0000000000",
+    "soma_relida": "679488000.0000000000",
+    "soma_Hlinha": "705576000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-09-30|profit_before_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-37454000.0000000000",
+    "soma_relida": "468831000.0000000000",
+    "soma_Hlinha": "490989000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-09-30|round7__ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "173203000.0000000000",
+    "soma_relida": "679488000.0000000000",
+    "soma_Hlinha": "705576000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019330|2013-09-30|net_income_total_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-6883000.0000000000",
+    "soma_relida": "499402000.0000000000",
+    "soma_Hlinha": "513173000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019909|2013-03-31|cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "738700000.0000000000",
+    "soma_relida": "727795000.0000000000",
+    "soma_Hlinha": "751804000.0000000000"
+   },
+   {
+    "k": "BR_CVM_019909|2013-03-31|round7__cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "738700000.0000000000",
+    "soma_relida": "727795000.0000000000",
+    "soma_Hlinha": "751804000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020010|2017-09-30|ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "1213717000.0000000000",
+    "soma_relida": "1340297000.0000000000",
+    "soma_Hlinha": "1234471000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020010|2017-09-30|revenue_ttm|true",
+    "na_base": true,
+    "soma_barrada": "8684467000.0000000000",
+    "soma_relida": "8811047000.0000000000",
+    "soma_Hlinha": "8705221000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020010|2017-09-30|round7__revenue_ttm|true",
+    "na_base": true,
+    "soma_barrada": "8684467000.0000000000",
+    "soma_relida": "8811047000.0000000000",
+    "soma_Hlinha": "8705221000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020010|2017-09-30|round7__ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "1213717000.0000000000",
+    "soma_relida": "1340297000.0000000000",
+    "soma_Hlinha": "1234471000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020036|2014-03-31|cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-29754000.0000000000",
+    "soma_relida": "-111689000.0000000000",
+    "soma_Hlinha": "-39689000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020036|2014-03-31|round7__cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-29754000.0000000000",
+    "soma_relida": "-111689000.0000000000",
+    "soma_Hlinha": "-39689000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-09-30|cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "405510000.0000000000",
+    "soma_relida": "-11441945000.0000000000",
+    "soma_Hlinha": "307491000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020575|2016-09-30|round7__cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "405510000.0000000000",
+    "soma_relida": "-11441945000.0000000000",
+    "soma_Hlinha": "307491000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020745|2024-09-30|revenue_ttm|true",
+    "na_base": true,
+    "soma_barrada": "7575513000.0000000000",
+    "soma_relida": "7575603000.0000000000",
+    "soma_Hlinha": "7671247000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020745|2024-09-30|round7__revenue_ttm|true",
+    "na_base": true,
+    "soma_barrada": "7575513000.0000000000",
+    "soma_relida": "7575603000.0000000000",
+    "soma_Hlinha": "7671247000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020907|2013-09-30|cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-1414000.0000000000",
+    "soma_relida": "5138000.0000000000",
+    "soma_Hlinha": "50845000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020907|2013-09-30|round7__cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-1414000.0000000000",
+    "soma_relida": "5138000.0000000000",
+    "soma_Hlinha": "50845000.0000000000"
+   },
+   {
+    "k": "BR_CVM_020915|2023-09-30|net_income_owners_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-258301000.0000000000",
+    "soma_relida": "-232429000.0000000000",
+    "soma_Hlinha": "-237744000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2023-09-30|ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-366031000.0000000000",
+    "soma_relida": "-419533000.0000000000",
+    "soma_Hlinha": "-398510000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2023-09-30|cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "474226000.0000000000",
+    "soma_relida": "717006000.0000000000",
+    "soma_Hlinha": "576277000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2023-09-30|profit_before_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-619792000.0000000000",
+    "soma_relida": "-673294000.0000000000",
+    "soma_Hlinha": "-648109000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-271759000.0000000000",
+    "soma_relida": "-156890000.0000000000",
+    "soma_Hlinha": "-227691000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|revenue_ttm|true",
+    "na_base": true,
+    "soma_barrada": "1158954000.0000000000",
+    "soma_relida": "1148300000.0000000000",
+    "soma_Hlinha": "1337708000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|profit_before_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-426679000.0000000000",
+    "soma_relida": "-264162000.0000000000",
+    "soma_Hlinha": "-339733000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|income_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "52139000.0000000000",
+    "soma_relida": "41825000.0000000000",
+    "soma_Hlinha": "67750000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|dda_dva_ttm|true",
+    "na_base": true,
+    "soma_barrada": "172708000.0000000000",
+    "soma_relida": "173359000.0000000000",
+    "soma_Hlinha": "174646000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|discontinued_profit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-41451000.0000000000",
+    "soma_relida": "-211216000.0000000000",
+    "soma_Hlinha": "-161570000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2023-09-30|round7__ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-366031000.0000000000",
+    "soma_relida": "-419533000.0000000000",
+    "soma_Hlinha": "-398510000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2023-09-30|net_income_total_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-597327000.0000000000",
+    "soma_relida": "-725746000.0000000000",
+    "soma_Hlinha": "-700561000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2023-09-30|net_income_owners_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-597327000.0000000000",
+    "soma_relida": "-725746000.0000000000",
+    "soma_Hlinha": "-700561000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2023-09-30|round7__cfo_ttm|true",
+    "na_base": true,
+    "soma_barrada": "474226000.0000000000",
+    "soma_relida": "717006000.0000000000",
+    "soma_Hlinha": "576277000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|round7__revenue_ttm|true",
+    "na_base": true,
+    "soma_barrada": "1158954000.0000000000",
+    "soma_relida": "1148300000.0000000000",
+    "soma_Hlinha": "1337708000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022055|2024-09-30|round7__ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-271759000.0000000000",
+    "soma_relida": "-156890000.0000000000",
+    "soma_Hlinha": "-227691000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022187|2020-09-30|capex_ttm|true",
+    "na_base": true,
+    "soma_barrada": "427101000.0000000000",
+    "soma_relida": "425308000.0000000000",
+    "soma_Hlinha": "363635000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022187|2020-09-30|capex_ppe_ttm|true",
+    "na_base": true,
+    "soma_barrada": "248614000.0000000000",
+    "soma_relida": "314898000.0000000000",
+    "soma_Hlinha": "262687000.0000000000"
+   },
+   {
+    "k": "BR_CVM_022187|2020-09-30|capex_intangible_ttm|true",
+    "na_base": true,
+    "soma_barrada": "178487000.0000000000",
+    "soma_relida": "110410000.0000000000",
+    "soma_Hlinha": "100948000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "859582000.0000000000",
+    "soma_relida": "1350087000.0000000000",
+    "soma_Hlinha": "1108440000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|profit_before_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-433409000.0000000000",
+    "soma_relida": "-460928000.0000000000",
+    "soma_Hlinha": "-592411000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|income_tax_ttm|true",
+    "na_base": true,
+    "soma_barrada": "3587000.0000000000",
+    "soma_relida": "12944000.0000000000",
+    "soma_Hlinha": "57648000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|dda_dva_ttm|true",
+    "na_base": true,
+    "soma_barrada": "1422844000.0000000000",
+    "soma_relida": "-222307000.0000000000",
+    "soma_Hlinha": "995405000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|round7__ebit_ttm|true",
+    "na_base": true,
+    "soma_barrada": "859582000.0000000000",
+    "soma_relida": "1350087000.0000000000",
+    "soma_Hlinha": "1108440000.0000000000"
+   },
+   {
+    "k": "BR_CVM_024392|2024-09-30|net_income_total_ttm|true",
+    "na_base": true,
+    "soma_barrada": "-432850000.0000000000",
+    "soma_relida": "-451012000.0000000000",
+    "soma_Hlinha": "-537791000.0000000000"
+   }
+  ]
+ },
+ "H5": {
+  "liberadas": {
+   "celulas": 235,
+   "na_base": 164
+  },
+  "dif_rel_vs_barrada": {
+   "n": 234,
+   "mediana": 0.0,
+   "p90": 0.4451524806554392,
+   "max": 4.8825824760553385,
+   "acima_5pct": 71,
+   "iguais": 123
+  },
+  "barrada_zero": 1,
+  "trocam_de_sinal": {
+   "celulas": 1,
+   "na_base": 1
+  },
+  "top10_troca_de_sinal": [
+   {
+    "k": "BR_CVM_022187|2020-09-30|income_tax_ttm|true",
+    "na_base": true,
+    "classes": "dois_lados;nada_muda",
+    "soma_barrada": "-36647000.0000000000",
+    "soma_relida": "142285000.0000000000",
+    "explica": {
+     "trimestre": "2019-12-31",
+     "classe": "dois_lados",
+     "aceito": "-14268000.0000000000",
+     "relido": "164664000.0000000000",
+     "documentos_vigentes": "BR_CVM_022187|DFP|2019-12-31|3|96590;BR_CVM_022187|ITR|2019-09-30|2|98011",
+     "prova": [
+      {
+       "prova_doc": null,
+       "prova_valor": null,
+       "valor_nao_mudou": null
+      }
+     ]
+    }
+   }
+  ],
+  "na_base": {
+   "dif_rel_vs_barrada": {
+    "n": 164,
+    "mediana": 0.0,
+    "p90": 0.3692849808750752,
+    "max": 4.8825824760553385,
+    "acima_5pct": 50,
+    "iguais": 87
+   }
+  }
+ }
+}
