@@ -1,0 +1,95 @@
+"""Parte A: versão substituída nos trimestres aceitos (PR 18), só leitura. Usa o código do master público."""
+import json, sys
+from pathlib import Path
+from decimal import Decimal
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.live import superseded, curation
+
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+OUT = Path('saida/parte_a'); OUT.mkdir(parents=True, exist_ok=True)
+rule = superseded.settings(Path('.'))
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+accounts = pl.read_parquet(INS / 'current_candidate_accounts_v17.parquet', columns=curation.ACCOUNT_COLUMNS)
+resumo = {'documentos': str(INS / 'documents_v16.parquet'), 'contas': str(INS / 'current_candidate_accounts_v17.parquet'), 'regra': rule['version'], 'formas': {}}
+guards = {}
+for nome, owc in (('so_quando_muda', True), ('qualquer_versao', False)):
+    r = dict(rule, only_when_changed=owc)
+    rep = superseded.superseded(docs, accounts, r)
+    rep.write_csv(OUT / f'versoes_substituidas_{nome}.csv')
+    g = superseded.guard(rep, r); guards[nome] = g['superseded']
+    resumo['formas'][nome] = {'documentos_com_versao_posterior': rep.height, 'na_trava': len(g['superseded']),
+        'so_com_versoes_posteriores_iguais': rep.filter(pl.col('later_versions_equal') == pl.col('later_versions')).height,
+        'versao_posterior_sem_data_de_entrega': rep.filter(pl.col('later_versions_without_date') > 0).height,
+        'guard_version': g['version']}
+    print(nome, resumo['formas'][nome], flush=True)
+del accounts
+
+base = pl.read_parquet('C:/motor_execucoes/vivo_rodada4_base/base/resultado/base_principal.parquet', columns=['company_id', 'reference_date'])
+base_keys = {(c, str(d)[:10]) for c, d in base.iter_rows()}
+
+cells = pl.read_parquet('saida/ttm_candidatos.parquet', columns=['company_id', 'reference_date', 'knowledge_date', 'variable', 'value', 'consolidated', 'calculation_json'])
+rows = []
+aninhados = 0
+def find(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('accepted_quarters_candidate'), dict):
+            return o['accepted_quarters_candidate']
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            f = find(v)
+            if f is not None:
+                return f
+    return None
+for c, ref, kd, var, val, cons, cj in cells.iter_rows():
+    calc = json.loads(cj); cand = calc.get('accepted_quarters_candidate')
+    nested = not isinstance(cand, dict)
+    if nested:
+        cand = find(calc); aninhados += 1
+        if cand is None:
+            continue
+    cutoff = cand.get('cutoff'); dec = cand.get('decision')
+    comps = [d for p in cand.get('components') or [] for d in p.get('component_documents') or []]
+    hit = {}
+    for nome, lst in guards.items():
+        h = {d: lst[d] for d in comps if d in lst and cutoff and lst[d] <= str(cutoff)[:10]}
+        hit[nome] = h
+    if not (hit['so_quando_muda'] or hit['qualquer_versao']) and not (c == 'BR_CVM_014346' and ref.startswith('2024-09')):
+        continue
+    routes = {}
+    for inp in (calc.get('original_route') or {}).get('inputs') or []:
+        for k, v in inp.items():
+            if k.endswith('_route') and isinstance(v, dict):
+                routes[k] = v.get('value'); routes[k + '_reasons'] = ';'.join(v.get('reasons') or [])
+    sel = (calc.get('original_route') or {}).get('inputs') or []
+    rows.append({'company_id': c, 'reference_date': ref, 'cutoff': cutoff, 'variable': var, 'consolidated': cons, 'value_cell': val,
+                 'decision': dec, 'candidato_aninhado': nested, 'sum_value': float(Decimal(cand['value_decimal'])) if cand.get('value_decimal') else None,
+                 'blockers_antes': ';'.join(cand.get('blockers') or []), 'na_base': (c, ref[:10]) in base_keys,
+                 'trava_so_quando_muda': json.dumps(hit['so_quando_muda']), 'trava_qualquer_versao': json.dumps(hit['qualquer_versao']),
+                 'barrada_so_quando_muda': bool(hit['so_quando_muda']), 'barrada_qualquer_versao': bool(hit['qualquer_versao']),
+                 'R_reported': routes.get('reported_route'), 'Q_quarter_sum': routes.get('quarter_sum_route'),
+                 'A_accumulated': routes.get('accumulated_route'), 'Q_reasons': routes.get('quarter_sum_route_reasons'),
+                 'R_reasons': routes.get('reported_route_reasons'), 'A_reasons': routes.get('accumulated_route_reasons'),
+                 'outras_rotas': json.dumps({k: v for k, v in routes.items() if k not in ('reported_route', 'quarter_sum_route', 'accumulated_route') and not k.endswith('_reasons')})})
+del cells
+hits = pl.DataFrame(rows, infer_schema_length=None)
+hits.write_csv(OUT / 'celulas_com_documento_substituido.csv')
+
+def conta(df):
+    return {'celulas': df.height, 'linhas_companhia_data': df.select('company_id', 'reference_date').unique().height, 'companhias': df['company_id'].n_unique(),
+            'por_variavel': dict(df.group_by('variable').len().sort('len', descending=True).iter_rows())}
+resumo['celulas_ttm_com_candidato'] = 289557
+resumo['candidato_aninhado_fora_do_topo'] = aninhados
+for nome in guards:
+    b = hits.filter(pl.col(f'barrada_{nome}'))
+    s = b.filter((pl.col('decision') == 'selected') & ~pl.col('candidato_aninhado'))
+    resumo['formas'][nome]['selected_barradas'] = {'painel': conta(s), 'linhas_da_base': conta(s.filter(pl.col('na_base')))}
+    resumo['formas'][nome]['todas_decisoes_com_documento_substituido'] = {'por_decisao': dict(b.group_by('decision').len().iter_rows()), 'celulas': b.height}
+caso = hits.filter((pl.col('company_id') == 'BR_CVM_014346') & pl.col('reference_date').str.starts_with('2024-09'))
+resumo['caso_014346_2024_09'] = caso.select('variable', 'consolidated', 'decision', 'value_cell', 'sum_value', 'barrada_so_quando_muda', 'barrada_qualquer_versao', 'trava_so_quando_muda').to_dicts()
+sel = hits.filter((pl.col('decision') == 'selected') & ~pl.col('candidato_aninhado') & pl.col('barrada_qualquer_versao'))
+top = sel.with_columns(pl.col('sum_value').abs().alias('abs')).sort('abs', descending=True).head(30).drop('abs')
+top.write_csv(OUT / 'top30_selected_barradas.csv')
+Path(OUT / 'resumo_parte_a.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(resumo, ensure_ascii=False, indent=1, default=str))

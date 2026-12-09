@@ -1,0 +1,25 @@
+{
+ "derivadas_com_candidato_aninhado": 32298,
+ "so_quando_muda": {
+  "celulas": 137,
+  "linhas": 85,
+  "companhias": 38,
+  "por_variavel": {
+   "fcf_ttm": 20,
+   "capex_partial_ppe_ttm": 4,
+   "ebitda_ttm": 52,
+   "ebitda_estimated_ttm": 61
+  }
+ },
+ "qualquer_versao": {
+  "celulas": 276,
+  "linhas": 181,
+  "companhias": 81,
+  "por_variavel": {
+   "capex_partial_ppe_ttm": 4,
+   "fcf_ttm": 25,
+   "ebitda_ttm": 112,
+   "ebitda_estimated_ttm": 135
+  }
+ }
+}

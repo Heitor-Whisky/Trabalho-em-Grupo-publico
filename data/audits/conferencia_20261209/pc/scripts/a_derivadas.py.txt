@@ -1,0 +1,28 @@
+"""Parte A, complemento: células derivadas (fcf, ebitda, capex parcial) cujo componente é uma célula TTM selecionada pela soma e barrada."""
+import json, sys
+import polars as pl
+from pathlib import Path
+OUT = Path('saida/parte_a')
+h = pl.read_csv(OUT / 'celulas_com_documento_substituido.csv', infer_schema_length=None)
+res = {}
+for forma in ('so_quando_muda', 'qualquer_versao'):
+    b = h.filter((pl.col('decision') == 'selected') & ~pl.col('candidato_aninhado') & pl.col(f'barrada_{forma}'))
+    res[forma] = {(c, r, v, k) for c, r, v, k in b.select('company_id', 'reference_date', 'variable', 'consolidated').iter_rows()}
+d = (pl.scan_parquet('saida/ttm_candidatos.parquet').filter(~pl.col('calculation_json').str.starts_with('{"method": "accepted_quarters_route_selection"'))
+     .select('company_id', 'reference_date', 'variable', 'consolidated', 'value', 'calculation_json').collect())
+linhas = []
+for c, r, v, k, val, cj in d.iter_rows():
+    comps = [s.get('variable') for s in json.loads(cj).get('selected_components') or []]
+    linha = {'company_id': c, 'reference_date': r, 'variable': v, 'consolidated': k, 'value': val, 'componentes': ','.join(x for x in comps if x)}
+    for forma, s in res.items():
+        linha[f'componente_barrado_{forma}'] = ','.join(x for x in comps if x and (c, r, x, k) in s)
+    linhas.append(linha)
+t = pl.DataFrame(linhas)
+out = {'derivadas_com_candidato_aninhado': t.height}
+for forma in res:
+    x = t.filter(pl.col(f'componente_barrado_{forma}') != '')
+    x.write_csv(OUT / f'derivadas_com_componente_barrado_{forma}.csv')
+    out[forma] = {'celulas': x.height, 'linhas': x.select('company_id', 'reference_date').unique().height, 'companhias': x['company_id'].n_unique(),
+                  'por_variavel': dict(x.group_by('variable').len().iter_rows())}
+(OUT / 'resumo_derivadas.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(out, ensure_ascii=False, indent=1))

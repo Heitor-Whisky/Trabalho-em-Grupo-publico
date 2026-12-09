@@ -1,0 +1,67 @@
+{
+ "cotahist_lida_agora": 3159673,
+ "cotahist_parquet_existente": 3159673,
+ "diferenca_de_pregoes": 0,
+ "v17": {
+  "tabela": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/research/ff3_capitalizacao_v17_20261030/capitalizacao_documental_contemporanea.parquet",
+  "contagens": {
+   "linhas_com_duas_classes_ou_mais": 20441,
+   "classes": 45088,
+   "classes_por_origem": {
+    "igual": 16696,
+    "janela_sem_cotacao": 243,
+    "mais_liquida": 19500,
+    "nao_medida": 4038,
+    "passa_a_preco_da_mais_liquida": 4581,
+    "passa_a_preco_proprio": 29,
+    "preco_proprio_antes_de_evento_de_quantidade": 1
+   },
+   "classes_nao_medidas": 4085,
+   "linhas_mudadas": 3126,
+   "companhias_mudadas": 98,
+   "linhas_mudam_mais_de_20_por_cento": 454,
+   "casos": {
+    "liquidez_classe_alta_acima_do_limite": 72,
+    "liquidez_classe_queda_acima_do_limite": 106,
+    "liquidez_classe_soma_nao_fecha": 2
+   },
+   "series_aceitas": 703,
+   "series_rejeitadas": 14132
+  }
+ },
+ "l5": {
+  "classes_formacao_linhas": 6807,
+  "classes_passa_l5_linhas": 392,
+  "classes_passa_l5_unicas_companhia_mes_classe": 392,
+  "companhias": 43
+ },
+ "comparacao_v17": {
+  "nas_formacoes_passa_pr17": 392,
+  "ambos": 392,
+  "so_l5": 0,
+  "so_l5_por_origem_pr17": {},
+  "so_pr17": 0,
+  "so_pr17_meses_iguais": 0,
+  "so_pr17_mais_liquida_diferente": 0,
+  "so_l5_mais_liquida_diferente": 0,
+  "meses_diferentes_entre_as_medicoes": 0
+ },
+ "comparacao_v15_3": {
+  "nas_formacoes_passa_pr17": 392,
+  "ambos": 392,
+  "so_l5": 0,
+  "so_l5_por_origem_pr17": {},
+  "so_pr17": 0,
+  "so_pr17_meses_iguais": 0,
+  "so_pr17_mais_liquida_diferente": 0,
+  "so_l5_mais_liquida_diferente": 0,
+  "meses_diferentes_entre_as_medicoes": 0
+ },
+ "formacoes_v15_3_trava_e_mudancas": {
+  "formacoes_meses": 3094,
+  "na_trava_altas": 3,
+  "na_trava_quedas": 9,
+  "mudadas": 322,
+  "mudadas_mais_20": 58
+ }
+}

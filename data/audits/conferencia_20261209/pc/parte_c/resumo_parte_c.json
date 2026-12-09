@@ -1,0 +1,114 @@
+{
+ "cotacoes": {
+  "linhas": 3159673,
+  "de": "2010-01-04",
+  "ate": "2026-12-04"
+ },
+ "regra": "liquidez_classe_20261208",
+ "v15_3": {
+  "tabela": "data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet",
+  "linhas": 64391,
+  "cobertura": {
+   "cotacoes_de": "2010-01",
+   "cotacoes_ate": "2026-12",
+   "janela_de": "2009-02",
+   "janela_ate": "2026-10",
+   "meses_da_tabela_com_janela_incompleta": [
+    "2010-01",
+    "2010-02",
+    "2010-03",
+    "2010-04",
+    "2010-05",
+    "2010-06",
+    "2010-07",
+    "2010-08",
+    "2010-09",
+    "2010-10",
+    "2010-11"
+   ]
+  },
+  "contagens": {
+   "linhas_com_duas_classes_ou_mais": 20441,
+   "classes": 45088,
+   "classes_por_origem": {
+    "igual": 16696,
+    "janela_sem_cotacao": 243,
+    "mais_liquida": 19500,
+    "nao_medida": 4038,
+    "passa_a_preco_da_mais_liquida": 4581,
+    "passa_a_preco_proprio": 29,
+    "preco_proprio_antes_de_evento_de_quantidade": 1
+   },
+   "classes_nao_medidas": 4085,
+   "linhas_mudadas": 3127,
+   "companhias_mudadas": 98,
+   "linhas_mudam_mais_de_20_por_cento": 454,
+   "casos": {
+    "liquidez_classe_alta_acima_do_limite": 72,
+    "liquidez_classe_queda_acima_do_limite": 106,
+    "liquidez_classe_soma_nao_fecha": 1
+   },
+   "series_aceitas": 703,
+   "series_rejeitadas": 14132
+  },
+  "trava": {
+   "linhas": 178,
+   "companhias": 37,
+   "altas": 72,
+   "quedas": 106
+  }
+ },
+ "v2_24_bruta": {
+  "tabela": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet",
+  "linhas": 64715,
+  "cobertura": {
+   "cotacoes_de": "2010-01",
+   "cotacoes_ate": "2026-12",
+   "janela_de": "2009-02",
+   "janela_ate": "2026-11",
+   "meses_da_tabela_com_janela_incompleta": [
+    "2010-01",
+    "2010-02",
+    "2010-03",
+    "2010-04",
+    "2010-05",
+    "2010-06",
+    "2010-07",
+    "2010-08",
+    "2010-09",
+    "2010-10",
+    "2010-11"
+   ]
+  },
+  "contagens": {
+   "linhas_com_duas_classes_ou_mais": 20566,
+   "classes": 45364,
+   "classes_por_origem": {
+    "igual": 16835,
+    "janela_sem_cotacao": 243,
+    "mais_liquida": 19594,
+    "nao_medida": 4063,
+    "passa_a_preco_da_mais_liquida": 4597,
+    "passa_a_preco_proprio": 31,
+    "preco_proprio_antes_de_evento_de_quantidade": 1
+   },
+   "classes_nao_medidas": 4110,
+   "linhas_mudadas": 3139,
+   "companhias_mudadas": 98,
+   "linhas_mudam_mais_de_20_por_cento": 456,
+   "casos": {
+    "liquidez_classe_alta_acima_do_limite": 71,
+    "liquidez_classe_queda_acima_do_limite": 107,
+    "liquidez_classe_soma_nao_fecha": 1
+   },
+   "series_aceitas": 703,
+   "series_rejeitadas": 14165
+  },
+  "trava": {
+   "linhas": 178,
+   "companhias": 36,
+   "altas": 71,
+   "quedas": 107
+  }
+ }
+}

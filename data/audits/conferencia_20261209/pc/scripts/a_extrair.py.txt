@@ -1,0 +1,15 @@
+"""Parte A(2): extrai da trilha só as células com accepted_quarters_candidate (só leitura, por lotes)."""
+import sys, json
+import pyarrow.parquet as pq, pyarrow.compute as pc, pyarrow as pa
+src, out = sys.argv[1], sys.argv[2]
+cols = ['company_id','reference_date','knowledge_date','variable','value','value_decimal','status','consolidated','calculation_route','calculation_json','component_documents','observation_document']
+f = pq.ParquetFile(src)
+w = None; n = 0; tot = 0
+for b in f.iter_batches(batch_size=20000, columns=cols):
+    tot += b.num_rows
+    m = pc.match_substring(b.column('calculation_json'), 'accepted_quarters_candidate')
+    t = pa.Table.from_batches([b]).filter(pc.fill_null(m, False))
+    if t.num_rows:
+        if w is None: w = pq.ParquetWriter(out, t.schema, compression='zstd')
+        w.write_table(t); n += t.num_rows
+w.close(); print('linhas lidas', tot, 'com candidato', n)

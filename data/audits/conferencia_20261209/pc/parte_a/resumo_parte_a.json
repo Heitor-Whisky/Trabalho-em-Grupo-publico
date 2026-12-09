@@ -1,0 +1,279 @@
+{
+ "documentos": "C:\\motor_execucoes\\vivo_rodada4\\insumos\\documents_v16.parquet",
+ "contas": "C:\\motor_execucoes\\vivo_rodada4\\insumos\\current_candidate_accounts_v17.parquet",
+ "regra": "versao_substituida_20261209",
+ "formas": {
+  "so_quando_muda": {
+   "documentos_com_versao_posterior": 1079,
+   "na_trava": 401,
+   "so_com_versoes_posteriores_iguais": 678,
+   "versao_posterior_sem_data_de_entrega": 0,
+   "guard_version": "versao_substituida_20261209-2043c65f6a01",
+   "selected_barradas": {
+    "painel": {
+     "celulas": 731,
+     "linhas_companhia_data": 159,
+     "companhias": 64,
+     "por_variavel": {
+      "ebit_ttm": 81,
+      "round7__ebit_ttm": 81,
+      "profit_before_tax_ttm": 79,
+      "net_income_total_ttm": 70,
+      "income_tax_ttm": 60,
+      "net_income_owners_ttm": 58,
+      "cfo_ttm": 53,
+      "round7__cfo_ttm": 53,
+      "dda_income_ttm": 30,
+      "round7__revenue_ttm": 28,
+      "revenue_ttm": 28,
+      "dda_dva_ttm": 27,
+      "discontinued_profit_ttm": 26,
+      "dda_estimated_ttm": 23,
+      "dda_dfc_candidate_ttm": 15,
+      "capex_ttm": 8,
+      "capex_intangible_ttm": 7,
+      "capex_ppe_ttm": 4
+     }
+    },
+    "linhas_da_base": {
+     "celulas": 483,
+     "linhas_companhia_data": 94,
+     "companhias": 41,
+     "por_variavel": {
+      "round7__ebit_ttm": 56,
+      "ebit_ttm": 56,
+      "profit_before_tax_ttm": 55,
+      "net_income_total_ttm": 46,
+      "net_income_owners_ttm": 41,
+      "round7__cfo_ttm": 35,
+      "cfo_ttm": 35,
+      "income_tax_ttm": 34,
+      "discontinued_profit_ttm": 20,
+      "dda_dva_ttm": 18,
+      "dda_income_ttm": 18,
+      "round7__revenue_ttm": 15,
+      "revenue_ttm": 15,
+      "dda_estimated_ttm": 14,
+      "dda_dfc_candidate_ttm": 10,
+      "capex_ttm": 6,
+      "capex_intangible_ttm": 5,
+      "capex_ppe_ttm": 4
+     }
+    }
+   },
+   "todas_decisoes_com_documento_substituido": {
+    "por_decisao": {
+     "existing_valid_route_preserved": 4869,
+     "selected": 731,
+     "presentation_break_accumulated_route": 8,
+     "candidate_restricted": 16,
+     "presentation_break_proven_value": 6
+    },
+    "celulas": 5630
+   }
+  },
+  "qualquer_versao": {
+   "documentos_com_versao_posterior": 1079,
+   "na_trava": 1079,
+   "so_com_versoes_posteriores_iguais": 0,
+   "versao_posterior_sem_data_de_entrega": 0,
+   "guard_version": "versao_substituida_20261209-35e95e75cfdf",
+   "selected_barradas": {
+    "painel": {
+     "celulas": 1240,
+     "linhas_companhia_data": 345,
+     "companhias": 139,
+     "por_variavel": {
+      "ebit_ttm": 151,
+      "round7__ebit_ttm": 151,
+      "profit_before_tax_ttm": 143,
+      "net_income_total_ttm": 123,
+      "net_income_owners_ttm": 105,
+      "income_tax_ttm": 105,
+      "dda_income_ttm": 59,
+      "cfo_ttm": 58,
+      "round7__cfo_ttm": 58,
+      "discontinued_profit_ttm": 55,
+      "dda_estimated_ttm": 50,
+      "revenue_ttm": 49,
+      "round7__revenue_ttm": 49,
+      "dda_dva_ttm": 31,
+      "dda_dfc_candidate_ttm": 29,
+      "capex_ttm": 13,
+      "capex_intangible_ttm": 7,
+      "capex_ppe_ttm": 4
+     }
+    },
+    "linhas_da_base": {
+     "celulas": 785,
+     "linhas_companhia_data": 203,
+     "companhias": 90,
+     "por_variavel": {
+      "profit_before_tax_ttm": 93,
+      "round7__ebit_ttm": 91,
+      "ebit_ttm": 91,
+      "net_income_total_ttm": 76,
+      "net_income_owners_ttm": 68,
+      "income_tax_ttm": 59,
+      "discontinued_profit_ttm": 40,
+      "cfo_ttm": 39,
+      "round7__cfo_ttm": 39,
+      "dda_income_ttm": 38,
+      "dda_estimated_ttm": 34,
+      "revenue_ttm": 26,
+      "round7__revenue_ttm": 26,
+      "dda_dfc_candidate_ttm": 23,
+      "dda_dva_ttm": 22,
+      "capex_ttm": 11,
+      "capex_intangible_ttm": 5,
+      "capex_ppe_ttm": 4
+     }
+    }
+   },
+   "todas_decisoes_com_documento_substituido": {
+    "por_decisao": {
+     "existing_valid_route_preserved": 20828,
+     "selected": 1240,
+     "candidate_restricted": 32,
+     "presentation_break_accumulated_route": 34,
+     "presentation_break_proven_value": 6
+    },
+    "celulas": 22140
+   }
+  }
+ },
+ "celulas_ttm_com_candidato": 289557,
+ "candidato_aninhado_fora_do_topo": 32298,
+ "caso_014346_2024_09": [
+  {
+   "variable": "ebit_ttm",
+   "consolidated": true,
+   "decision": "selected",
+   "value_cell": 2111077000.0,
+   "sum_value": 2111077000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "revenue_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 12530711000.0,
+   "sum_value": 12530711000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "cfo_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 2229233000.0,
+   "sum_value": 2229233000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "profit_before_tax_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 602999000.0,
+   "sum_value": 810312000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "income_tax_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": -175300000.0,
+   "sum_value": 217398000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "dda_dva_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 206393000.0,
+   "sum_value": 206393000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "dda_dfc_candidate_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 169231000.0,
+   "sum_value": 169231000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "discontinued_profit_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 137523000.0,
+   "sum_value": 137523000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "capex_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 226952000.0,
+   "sum_value": 226952000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "round7__revenue_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 12530711000.0,
+   "sum_value": 12530711000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "round7__ebit_ttm",
+   "consolidated": true,
+   "decision": "selected",
+   "value_cell": 2111077000.0,
+   "sum_value": 2111077000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "net_income_total_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 565222000.0,
+   "sum_value": 1165233000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  },
+  {
+   "variable": "round7__cfo_ttm",
+   "consolidated": true,
+   "decision": "existing_valid_route_preserved",
+   "value_cell": 2229233000.0,
+   "sum_value": 2229233000.0,
+   "barrada_so_quando_muda": true,
+   "barrada_qualquer_versao": true,
+   "trava_so_quando_muda": "{\"BR_CVM_014346|DFP|2023-12-31|1|135157\": \"2024-04-03\"}"
+  }
+ ]
+}
