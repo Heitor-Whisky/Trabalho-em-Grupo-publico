@@ -239,7 +239,9 @@ def test_a_first_quarter_the_next_itr_contradicts_is_listed_from_the_filing_of_t
     assert guard["contradicted"] == {} and guard["first_quarter"] == [{
         "case": acc.MIRROR, "first_quarter": K_FIRST[0]["canonical_id"], "document_key": K1, "next_itr": K2, "since": "2026-08-13",
         "year_to_date": K_SECOND[1]["canonical_id"], "quarter_alone": K_SECOND[0]["canonical_id"], "verdicts": [], "same_first_quarter": [],
-        "same_year_to_date": [], "same_quarter_alone": []}]
+        "same_year_to_date": [], "same_quarter_alone": [],
+        # for the quarterly cell of the first quarter itself (decision of 09/12/2026, card "Trocar pelo implícito, com marca")
+        "end_date": "2026-03-31", "implied": "-1403367000", "first_quarter_values": {K_FIRST[0]["canonical_id"]: "1403811000"}}]
     before = acc.guard(_found(K_FIRST + K_SECOND), RULE)
     assert "first_quarter" not in before and before["version"] != guard["version"] != acc.guard(_found(K_FIRST + K_SECOND), RULE, found.clear())["version"]
     # a first-quarter document filed after the next ITR (a later version): the contradiction starts when both are known
@@ -303,6 +305,11 @@ def test_the_rows_that_repeat_the_first_quarter_are_listed_and_a_restated_row_de
     assert json.loads(r["mesmo_isolado"]) == [two["canonical_id"]] and json.loads(r["desempates"]) == []  # a row that repeats the number proves nothing
     entry = acc.guard(_found(K_FIRST + K_SECOND), RULE, acc.extend_first(found, frame([twin, six, two]), docs, RULE))["first_quarter"][0]
     assert entry["same_first_quarter"] == [twin["canonical_id"]] and entry["same_year_to_date"] == [six["canonical_id"]] and entry["same_quarter_alone"] == [two["canonical_id"]]
+    # each row that brings the wrong number, with its own value: the quarterly cell that reads it trades it for the implied one
+    assert entry["first_quarter_values"] == {K_FIRST[0]["canonical_id"]: "1403811000", twin["canonical_id"]: "1403811000"} and entry["implied"] == "-1403367000"
+    near = comparative(n1, "2026-01-01", 1_403_900_000.0, "2026-03-31")
+    entry = acc.guard(_found(K_FIRST + K_SECOND), RULE, acc.extend_first(found, frame([near]), docs, RULE))["first_quarter"][0]
+    assert entry["first_quarter_values"] == {K_FIRST[0]["canonical_id"]: "1403811000", near["canonical_id"]: "1403900000"}
     # the comparative of the next year brings the first quarter restated to what the next ITR implies: the first quarter was the wrong row
     fixed = comparative(n1, "2026-01-01", -1_403_000_000.0, "2026-03-31")
     r = acc.extend_first(found, frame([fixed]), docs, RULE).row(0, named=True)
@@ -357,6 +364,10 @@ def test_the_preparation_writes_the_first_quarter_section_in_both_views(tmp_path
             contract = json.loads(target.read_text("utf8"))["accepted_quarters"]
             guard = contract["accumulated_contradiction_guard"]
             assert [e["first_quarter"] for e in guard["first_quarter"]] == [K_FIRST[0]["canonical_id"]] and guard["first_quarter"][0]["verdicts"] == [["2026-09-30", acc.FIRST_WRONG, K3]]
+            # what the quarterly cell of the first quarter takes with that verdict, in the shape the accepted quarters check
+            assert guard["first_quarter"][0]["implied"] == "-1403367000" and guard["first_quarter"][0]["end_date"] == "2026-03-31"
+            from marketdata.services.accepted_quarters import _implied_ok
+            assert _implied_ok(guard["first_quarter"][0])
             assert guard["version"] == receipt["contratos"][name]["acumulado_contraditado"]
             assert validate_accepted_settings({**contract, "schema_version": 1, "mode": "accepted_observation_quarters"})  # the engine accepts what the preparation writes
     # with the key off the guard has no section and nothing is written

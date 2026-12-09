@@ -35,6 +35,13 @@ em documento posterior também desempata: o primeiro trimestre refeito para o im
 ou o par refeito de modo que feche com o primeiro trimestre entregue. As linhas que repetem um dos três números (gêmeos) seguem a linha.
 Cada par (linha do primeiro trimestre, versão do ITR seguinte) é uma entrada da seção ``first_quarter`` da trava.
 
+A célula trimestral do próprio primeiro trimestre (decisão do pesquisador de 09/12/2026, 17:06 UTC, cartão "Trocar pelo implícito, com marca"):
+com o veredito ``first_quarter_wrong``, a célula conhecida na data de entrega do documento que deu o veredito, ou depois, passa a valer o
+implícito (seis meses do ITR do segundo trimestre menos o segundo trimestre isolado do mesmo ITR), com a marca
+``first_quarter_implied_by_next_itr_after_contradiction``; a célula com data de conhecimento anterior não muda. Para isso cada entrada leva o
+fim do primeiro trimestre (``end_date``), o implícito (``implied``) e o valor de cada linha que traz o número errado, a do primeiro trimestre
+e as que o repetem (``first_quarter_values``); a troca é de marketdata/services/accepted_quarters.py (``imply_first_quarters``).
+
 As constantes ficam em data/live/acumulado_contraditado.json:
 
 - ``statements``: as demonstrações conferidas (a DRE: é a única em que o ITR traz o trimestre isolado ao lado do acumulado);
@@ -55,6 +62,7 @@ documento posterior; sem ela as duas rotas ficam barradas.
 """
 import hashlib
 from datetime import date, timedelta
+from decimal import Decimal
 import json
 from pathlib import Path
 from typing import Optional
@@ -75,7 +83,8 @@ FIRST_COLUMNS = {"canonical_id": pl.String, "document_key": pl.String, "company_
                  "account_code": pl.String, "start_date": pl.String, "end_date": pl.String, "primeiro": pl.Float64, "documento_seguinte": pl.String,
                  "fim_seguinte": pl.String, "desde": pl.String, "acumulado_canonical_id": pl.String, "acumulado": pl.Float64,
                  "isolado_canonical_id": pl.String, "isolado": pl.Float64, "implicado": pl.Float64, "razao": pl.Float64, "caso": pl.String,
-                 "desempates": pl.String, "mesmo_primeiro": pl.String, "mesmo_acumulado": pl.String, "mesmo_isolado": pl.String}
+                 "desempates": pl.String, "mesmo_primeiro": pl.String, "mesmo_acumulado": pl.String, "mesmo_isolado": pl.String,
+                 "valores_do_primeiro": pl.String}
 
 
 def validate(rule: dict) -> dict:
@@ -216,7 +225,7 @@ def first_quarter(accounts: pl.DataFrame, documents: pl.DataFrame, rule: dict) -
                      else INCONCLUSIVE, n["documento_seguinte"]] for n in r["seguintes"] or []]
         out.append({**{k: r[k] for k in FIRST_COLUMNS if k in r}, "desde": max(r["entrega_seguinte"], r["entrega"] or ""), "implicado": implied,
                     "razao": r["primeiro"] / implied, "caso": kind, "desempates": json.dumps(verdicts), "mesmo_primeiro": "[]", "mesmo_acumulado": "[]",
-                    "mesmo_isolado": "[]"})
+                    "mesmo_isolado": "[]", "valores_do_primeiro": json.dumps({r["canonical_id"]: _text(r["primeiro"])})})
     return pl.DataFrame(out, schema=FIRST_COLUMNS).sort("document_key", "consolidated", "statement_type", "account_code", "canonical_id", "documento_seguinte")
 
 
@@ -228,6 +237,11 @@ def company_rows(tables: list, found: pl.DataFrame, rule: dict) -> pl.DataFrame:
                                         & pl.col("analytic_value").is_not_null()).select(columns).collect() for t in tables]
     rows = pl.concat(frames, how="vertical_relaxed") if frames else pl.DataFrame(schema=columns)
     return rows.unique("canonical_id", keep="first", maintain_order=True).sort("canonical_id")
+
+
+def _text(value: float) -> str:
+    """A value as the text of its decimal number (as marketdata/live/superseded.py writes the rows of its guard)."""
+    return format(Decimal(str(value)).normalize(), "f")
 
 
 def _filed(documents: pl.DataFrame) -> dict:
@@ -291,7 +305,9 @@ def extend_first(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFram
       ITR implies, in a document filed after the first-quarter one (``first_quarter_wrong``); and the document filed after the next ITR whose
       six months minus its second quarter alone close with the first quarter (``next_document_wrong``). The two numbers are read from the same
       later document, because a document in another scale is restated whole (020125 and 025399 in 2021); the one it does not bring is the
-      next ITR's own."""
+      next ITR's own;
+    - ``valores_do_primeiro``: JSON object, canonical_id -> value, of the first-quarter row and of the rows of ``mesmo_primeiro``: the rows whose
+      number the quarterly cell of the first quarter trades for the implied one when the verdict is ``first_quarter_wrong``."""
     filed, by_window = _filed(documents), _by_window(rows)
     near = lambda a, b: abs(a - b) <= rule["confirm_tolerance"] * abs(b)
     after = lambda r, key: bool(filed.get(r["document_key"]) and filed.get(key) and filed[r["document_key"]] > filed[key])
@@ -312,8 +328,9 @@ def extend_first(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFram
                 if f["primeiro"] and any(near(y - a, f["primeiro"]) for y in six for a in two):
                     verdicts.append([filed[key], NEXT_WRONG, key])
             verdicts = _one_per_date(verdicts)
-        out.append({**f, "desempates": json.dumps(verdicts),
-                    "mesmo_primeiro": json.dumps(sorted(r["canonical_id"] for r in first if case(r["analytic_value"], f["implicado"], rule))),
+        twins = sorted((r["canonical_id"], r["analytic_value"]) for r in first if case(r["analytic_value"], f["implicado"], rule))
+        out.append({**f, "desempates": json.dumps(verdicts), "mesmo_primeiro": json.dumps([t[0] for t in twins]),
+                    "valores_do_primeiro": json.dumps({f["canonical_id"]: _text(f["primeiro"]), **{t[0]: _text(t[1]) for t in twins}}),
                     "mesmo_acumulado": json.dumps(sorted(r["canonical_id"] for r in year if case(f["primeiro"], r["analytic_value"] - f["isolado"], rule))),
                     "mesmo_isolado": json.dumps(sorted(r["canonical_id"] for r in alone if case(f["primeiro"], f["acumulado"] - r["analytic_value"], rule)))})
     return pl.DataFrame(out, schema=FIRST_COLUMNS)
@@ -334,7 +351,9 @@ def guard(found: pl.DataFrame, rule: dict, first: Optional[pl.DataFrame] = None)
 
     With ``first`` (``first_quarter``, extended), the section ``first_quarter``: one entry per pair, with the first-quarter row, its document,
     the next ITR, its two rows, the date the contradiction starts (``since``), the verdicts by filing date and the rows that repeat each of
-    the three numbers. Without it the guard is the one of before the rule of the first quarter, with the same version."""
+    the three numbers; and, for the quarterly cell of the first quarter itself, the end of the first quarter (``end_date``), what the next ITR
+    implies for it (``implied``: its year to date minus its quarter alone) and the value of each row that brings the wrong number
+    (``first_quarter_values``). Without it the guard is the one of before the rule of the first quarter, with the same version."""
     listed = {r["canonical_id"]: {"case": r["caso"], "document_key": r["document_key"], "quarter_alone": r["isolado_canonical_id"],
                                   "verdicts": json.loads(r["desempates"]), "same_year_to_date": json.loads(r["mesmo_acumulado"]),
                                   "same_quarter_alone": json.loads(r["mesmo_isolado"])} for r in found.iter_rows(named=True)}
@@ -344,6 +363,8 @@ def guard(found: pl.DataFrame, rule: dict, first: Optional[pl.DataFrame] = None)
     pairs = [{"case": r["caso"], "first_quarter": r["canonical_id"], "document_key": r["document_key"], "next_itr": r["documento_seguinte"],
               "since": r["desde"], "year_to_date": r["acumulado_canonical_id"], "quarter_alone": r["isolado_canonical_id"],
               "verdicts": json.loads(r["desempates"]), "same_first_quarter": json.loads(r["mesmo_primeiro"]),
-              "same_year_to_date": json.loads(r["mesmo_acumulado"]), "same_quarter_alone": json.loads(r["mesmo_isolado"])} for r in first.iter_rows(named=True)]
+              "same_year_to_date": json.loads(r["mesmo_acumulado"]), "same_quarter_alone": json.loads(r["mesmo_isolado"]), "end_date": r["end_date"],
+              "implied": format((Decimal(str(r["acumulado"])) - Decimal(str(r["isolado"]))).normalize(), "f"),
+              "first_quarter_values": json.loads(r["valores_do_primeiro"])} for r in first.iter_rows(named=True)]
     digest = hashlib.sha256(json.dumps([listed, pairs], sort_keys=True).encode()).hexdigest()[:12]
     return {"version": f"{rule['version']}-{digest}", "rule_version": rule["version"], "contradicted": listed, "first_quarter": pairs}

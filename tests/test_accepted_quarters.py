@@ -823,3 +823,143 @@ def test_a_row_that_repeats_the_first_quarter_is_barred_with_it_and_a_malformed_
     c['accepted_quarters']['accumulated_contradiction_guard']['first_quarter'] = {'x': FIRST_ENTRY}
     with pytest.raises(ValueError):
         apply_contract(pl.DataFrame(rows), c)
+
+
+FIRST_IMPLIED = 'first_quarter_implied_by_next_itr_after_contradiction'
+FIRST_NOT_IMPLIED = 'first_quarter_proven_wrong_by_next_itr_not_implied'
+PROVEN = [['2023-10-01', 'first_quarter_wrong', 'D3']]
+
+
+def _implied_fixture(mode='accepted_series_complete', known='2023-11-01', value='20', calculation=None, **entry):
+    # the quarterly cell of the first quarter (2023-03-31) reads the row '2023-03-31', filed with 20; the ITR of the second quarter, filed on
+    # 2023-08-10, implies -21 (its six months minus its quarter alone) and the ITR of the third quarter, filed on 2023-10-01, proves the first
+    # quarter wrong. ``known``: the knowledge date of the cell (2023-05-01 in the point-in-time panel; later in a view that knows more)
+    rows, c = _first_quarter_fixture(mode, conflict=True, **({'verdicts': PROVEN, 'end_date': '2023-03-31', 'implied': '-21',
+                                                               'first_quarter_values': {'2023-03-31': '20'}} | entry))
+    for r in rows[4:8]:
+        r['knowledge_date'] = known
+    rows[4].update(value=float(value), value_decimal=value,
+                   calculation_json=json.dumps(calculation or {'reported': {'method': 'reported', 'equivalent_candidates': ['2023-03-31']}, 'rejected_derivation': {}}))
+    c['recipes'].append({'variable': 'margin', 'components': ['flow_quarter', 'revenue_ttm'], 'operation': 'ratio', 'formula': 'quarter/revenue',
+                         'positive_components': False})
+    return rows, c
+
+
+def first(out, variable='flow_quarter'):
+    return out.filter((pl.col('reference_date') == '2023-03-31') & (pl.col('variable') == variable)).row(0, named=True)
+
+
+@pytest.mark.parametrize('mode', ['accepted_observation_quarters', 'accepted_series_complete'])
+def test_the_quarterly_cell_of_a_first_quarter_proven_wrong_takes_what_the_next_itr_implies_with_a_mark(mode):
+    # researcher's decision of 09/12/2026, 17:06 UTC (card "Trocar pelo implícito, com marca")
+    rows, c = _implied_fixture(mode)
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = first(out)
+    assert r['value'] == -21 and r['value_decimal'] == '-21' and r['formula'] == r['calculation_route'] == FIRST_IMPLIED and r['hypothesis_dependent']
+    assert r['reasons'] == [] and FIRST_IMPLIED in r['calculation_warnings'] and r['negative_value_flag']
+    # the row filed stays among the components, with the two rows of the next ITR and its document
+    assert r['canonical_components'] == ['2023-03-31', 'alone', 'ytd'] and r['component_documents'] == ['2023-03-31', 'D2']
+    assert [h['hypothesis'] for h in json.loads(r['hypotheses_json'])] == [FIRST_IMPLIED] and json.loads(r['hypotheses_json'])[0]['cutoff'] == '2023-11-01'
+    calculation = json.loads(r['calculation_json'])
+    assert calculation['method'] == FIRST_IMPLIED and calculation['filed_value_decimal'] == '20' and calculation['value_decimal'] == '-21'
+    assert calculation['first_quarter_rows'] == {'2023-03-31': {
+        'first_quarter': '2023-03-31', 'case': 'sinal_trocado', 'document_key': 'D1', 'next_itr': 'D2', 'since': '2023-08-10', 'year_to_date': 'ytd',
+        'quarter_alone': 'alone', 'filed_value_decimal': '20', 'implied_value_decimal': '-21', 'proven_by': PROVEN[0]}}
+    assert calculation['original_route']['reported']['equivalent_candidates'] == ['2023-03-31']
+    assert {'company_id': 'C', 'reference_date': '2023-03-31', 'variable': 'flow_quarter', 'previous_value': 20.0, 'value': -21.0,
+            'contract_version': 'accepted-v1'} in changes.to_dicts()
+    # what depends on the cell is computed again by its recipe
+    assert first(out, 'margin')['value'] == -0.21
+    # the twelve months are as they already were: the sums still hold the row proved wrong and give way to the accumulated route (75), which
+    # holds the implied first quarter inside the six months; nothing is corrected twice
+    without, _ = apply_contract(pl.DataFrame(_implied_fixture(mode, implied=None)[0]), _implied_fixture(mode, implied=None)[1])
+    assert first(without)['value'] == 20 and first(without)['formula'] == 'old'
+    assert last(out)['value'] == 75 and last(out)['formula'] == CONFIRMED
+    # (the digest of the settings is the only difference: the guard of ``without`` does not carry the implied value)
+    same = lambda frame: frame.filter(pl.col('reference_date') != '2023-03-31').drop('ttm_policy_sha256', strict=False)
+    assert same(out).equals(same(without))
+    # the whole-frame pass gives the same rows and change records, and a second pass of the contract leaves the cell as it is
+    from marketdata.services.analytical_contract import _apply_contract_whole
+    whole, whole_changes = _apply_contract_whole(pl.DataFrame(rows), c)
+    assert whole.equals(out) and whole_changes.equals(changes)
+    again, again_changes = apply_contract(out, c); r = first(again)
+    assert r['value'] == -21 and len(json.loads(r['hypotheses_json'])) == 1 and json.loads(r['calculation_json']) == calculation
+    assert not [x for x in again_changes.to_dicts() if x['variable'] == 'flow_quarter']
+
+
+@pytest.mark.parametrize('known, verdicts', [('2023-05-01', PROVEN),  # the point-in-time cell: known before the next ITR was filed
+                                             ('2023-09-30', PROVEN),  # after the contradiction, before the verdict
+                                             ('2023-11-01', [['2023-11-02', 'first_quarter_wrong', 'D3']]),  # the verdict comes after the cell
+                                             ('2023-11-01', [['2023-10-01', 'next_document_wrong', 'D3']]),  # the first quarter filed stands
+                                             ('2023-11-01', [['2023-10-01', 'inconclusive', 'D3']]), ('2023-11-01', []),
+                                             ('2023-11-01', PROVEN + [['2023-10-20', 'next_document_wrong', 'N']])])  # both sides named
+def test_a_cell_known_before_the_verdict_or_without_the_verdict_keeps_the_first_quarter_filed(known, verdicts):
+    # no information from the future: the verdict in force is the last one filed on or before the cell's own knowledge date. Undecided and
+    # inconclusive, the quarterly cell is what the engine wrote (the routes of twelve months are the ones barred)
+    rows, c = _implied_fixture(known=known, verdicts=verdicts)
+    text = rows[4]['calculation_json']
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = first(out)
+    assert r['value'] == 20 and r['formula'] == 'old' and r['canonical_components'] == ['2023-03-31'] and r['calculation_json'] == text
+    assert not r['hypothesis_dependent'] and not r.get('calculation_warnings') and r['hypotheses_json'] == '[]'
+    assert not [x for x in changes.to_dicts() if x['variable'] == 'flow_quarter'] and first(out, 'margin')['value'] == 0.2
+
+
+def test_only_the_cell_of_the_first_quarter_that_reads_the_wrong_row_is_traded():
+    # a company without a contradiction, a cell that reads other rows, a quarter of another date, a guard of before this decision: nothing changes
+    for change in ({'first_quarter': 'x', 'first_quarter_values': {'x': '20'}}, {'end_date': '2022-12-31'}, {'end_date': '2023-06-30'},
+                   {'implied': None, 'end_date': None, 'first_quarter_values': None}):
+        rows, c = _implied_fixture(**change)
+        out, changes = apply_contract(pl.DataFrame(rows), c)
+        assert [x for x in changes.to_dicts() if x['variable'] == 'flow_quarter'] == []
+        assert out.filter(pl.col('variable') == 'flow_quarter')['value'].to_list() == [-10, 20, 30, 40]
+        assert out.filter(pl.col('variable') == 'flow_quarter')['formula'].unique().to_list() == ['old']
+    rows, c = _implied_fixture()
+    del c['accepted_quarters']['accumulated_contradiction_guard']
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert first(out)['value'] == 20 and first(out)['formula'] == 'old'
+    # the row that repeats the wrong first quarter (the twin: the comparative column of the next year), read as the quarter, follows it, from
+    # its own value; another version of the next ITR that contradicts the row and is not proven right keeps the number filed
+    twin = {'first_quarter': 'q1-of-the-itr', 'same_first_quarter': ['2023-03-31'], 'first_quarter_values': {'q1-of-the-itr': '20', '2023-03-31': '20.5'}}
+    rows, c = _implied_fixture(value='20.5', **twin)
+    out, _ = apply_contract(pl.DataFrame(rows), c); r = first(out)
+    assert r['value'] == -21 and r['formula'] == FIRST_IMPLIED and json.loads(r['calculation_json'])['first_quarter_rows']['2023-03-31']['first_quarter'] == 'q1-of-the-itr'
+    rows, c = _implied_fixture()
+    pairs = c['accepted_quarters']['accumulated_contradiction_guard']['first_quarter']
+    pairs.append(pairs[0] | {'next_itr': 'D2-v2', 'since': '2023-09-01', 'verdicts': [], 'implied': '-22'})
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert first(out)['value'] == 20 and first(out)['formula'] == 'old'
+    # proven right too, the last version filed of the next ITR gives the number
+    pairs[1]['verdicts'] = PROVEN
+    out, _ = apply_contract(pl.DataFrame(rows), c)
+    assert first(out)['value'] == -22 and json.loads(first(out)['calculation_json'])['first_quarter_rows']['2023-03-31']['next_itr'] == 'D2-v2'
+
+
+LEAF = {'method': 'reported', 'equivalent_candidates': ['2023-03-31']}
+
+
+@pytest.mark.parametrize('value, calculation, expected, cause', [
+    ('-20', {'method': 'mapped:x', 'weights': [-1], 'inputs': [LEAF]}, 21, None),  # the weight the calculation records, never a guess
+    ('25', {'method': 'mapped:x', 'weights': [1, 1], 'inputs': [LEAF, {'method': 'reported', 'equivalent_candidates': ['other']}],
+            'operand_status': [{'value': '20'}, {'value': '5'}]}, -16, None),
+    ('20', {'method': 'a_node_this_module_does_not_know'}, 20, 'calculation_node_unknown'),
+    ('20', {'method': 'same_document_exact_window', 'reported': LEAF}, 20, 'calculation_node_unknown'),
+    ('19', LEAF, 19, 'row_value_differs_from_the_accounts_table'),  # a value the controls rewrote is not traded
+    ('20', {'method': 'reported', 'equivalent_candidates': ['2023-03-31', 'other']}, 20, 'rows_of_one_window_disagree_in_version_in_force'),
+    ('20', {'method': 'reported', 'equivalent_candidates': ['other']}, 20, 'first_quarter_row_not_read_by_the_calculation')])
+def test_the_implied_first_quarter_follows_the_cells_own_calculation_or_the_cell_keeps_the_number_filed_with_the_cause(value, calculation, expected, cause):
+    rows, c = _implied_fixture(value=value, calculation=calculation)
+    out, changes = apply_contract(pl.DataFrame(rows), c); r = first(out)
+    assert r['value'] == expected
+    if cause is None:
+        assert r['formula'] == FIRST_IMPLIED and json.loads(r['calculation_json'])['original_route'] == calculation
+    else:
+        assert r['formula'] == 'old' and json.loads(r['calculation_json']) == calculation and r['canonical_components'] == ['2023-03-31']
+        assert r['calculation_warnings'] == [FIRST_NOT_IMPLIED, FIRST_NOT_IMPLIED + ':' + cause]
+        assert not [x for x in changes.to_dicts() if x['variable'] == 'flow_quarter']
+
+
+def test_a_pair_with_the_implied_value_and_without_its_date_or_values_is_refused():
+    for bad in ({'end_date': None}, {'end_date': '2023-03'}, {'implied': 'x'}, {'implied': -21}, {'first_quarter_values': None},
+                {'first_quarter_values': {'other': '20'}}, {'first_quarter_values': {'2023-03-31': 20}}, {'first_quarter_values': {'2023-03-31': 'x'}}):
+        rows, c = _implied_fixture(**bad)
+        with pytest.raises(ValueError):
+            apply_contract(pl.DataFrame(rows), c)
