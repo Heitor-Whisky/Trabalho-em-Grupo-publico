@@ -95,6 +95,10 @@ def update_arguments(parser):
                         "estrutura, B e C a todos os meses da linha-base nova do FF3 (--base-capitalizacao), sem congelar nada (decisão de 07/12/2026); "
                         "C pede --fre-capital e --patrimonio, ou --sem-teste-c")
     parser.add_argument("--comparar", type=Path, help=cap + "com --base-inteira, a tabela vigente: diferencas_vigente.csv lista o que a base inteira muda")
+    parser.add_argument("--cotahist", type=Path, help=cap + "com --base-inteira, o parquet das cotações diárias do mercado à vista da B3 (COTAHIST) que cobre "
+                        "todos os meses da tabela: a liquidez da classe (data/live/capitalizacao/liquidez_classe.json, decisão de 08/12/2026)")
+    parser.add_argument("--sem-liquidez-classe", dest="sem_liquidez_classe", action="store_true", default=None, help=cap + "com --base-inteira, roda sem a "
+                        "regra da liquidez da classe; o manifest registra")
 
 
     ebitda = "em ebitda-divulgado, "

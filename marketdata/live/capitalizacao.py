@@ -45,10 +45,12 @@ As fontes de C para meses novos (etapa 5, decisões D7 e D8):
 A base inteira (decisão do pesquisador de 07/12/2026, refazer a base sem congelar nada; pendência 0o, etapa 7):
 
     python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capitalizacao <linha-base nova do FF3> --regras data/live/capitalizacao \
-        --saida <pasta> --mes-cobertura <AAAA-MM> (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) [--comparar <tabela vigente>]
+        --saida <pasta> --mes-cobertura <AAAA-MM> (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) \
+        (--cotahist <parquet> | --sem-liquidez-classe) [--comparar <tabela vigente>]
 
-- o erro provado, a estrutura (desde a entrega do documento que a prova), B (ESCOPO_B) e C (fontes do mês novo) em todos os meses, nessa ordem;
-  ver a seção "base inteira" abaixo.
+- o erro provado, a estrutura (desde a entrega do documento que a prova), a liquidez da classe (liquidez_classe.json, com as cotações diárias da
+  B3 de --cotahist; marketdata/live/liquidez_classe.py), B (ESCOPO_B) e C (fontes do mês novo) em todos os meses, nessa ordem; ver a seção
+  "base inteira" abaixo.
 """
 import csv
 import io
@@ -2053,6 +2055,8 @@ COLUNAS_DE_CORRECAO = [c for par in CAMADAS_TABELA for c in par] + RECORD + REGI
 SAIDA_CORRECOES_BASE_INTEIRA = "correcoes_base_inteira.csv"
 SAIDA_TESTE_C_BASE_INTEIRA = "teste_c_base_inteira.csv"
 SAIDA_DIFERENCAS_VIGENTE = "diferencas_vigente.csv"
+SAIDA_LIQUIDEZ = "liquidez_classe.csv"
+SAIDA_LIQUIDEZ_SERIES = "liquidez_classe_series.csv"
 SAIDA_ERRO_PROVADO_JA = "erro_provado_ja_na_base.csv"
 DIVERGENCIA_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "camada": pl.String, "antes": pl.Float64, "depois": pl.Float64,
                       "me_linha_base": pl.Float64, "caso": pl.String}
@@ -2218,8 +2222,9 @@ def diferencas_vigente(tabela: pl.DataFrame, vigente: pl.DataFrame) -> pl.DataFr
 
 def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estruturais: dict, regras: dict, conferidos: dict, fre_lido: list,
                           fre_documentos: list, eventos: pl.DataFrame, emissores: pl.DataFrame, capital=None, patrimonio=None,
-                          precos_unit: Optional[dict] = None) -> dict:
-    """Os passos 1 a 4 sobre a linha-base nova inteira, em memória. Sem capital e patrimonio, C não roda (quem chama diz por quê). Para (SystemExit)
+                          precos_unit: Optional[dict] = None, liquidez=None) -> dict:
+    """Os passos 1 a 4 sobre a linha-base nova inteira, em memória. liquidez: (regra, cotações diárias) da liquidez da classe
+    (marketdata/live/liquidez_classe.py), aplicada depois da estrutura e antes de B, só nas linhas ainda não decididas. Sem capital e patrimonio, C não roda (quem chama diz por quê). Para (SystemExit)
     na divergência do erro provado, com a lista em 'divergentes' da exceção (ErroProvadoDivergente)."""
     sobra = [c for c in base.columns if c in COLUNAS_DE_CORRECAO]
     if sobra:
@@ -2238,6 +2243,17 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
     fix_e, antes_da_prova = estruturais_base_inteira(base, estruturais, decididas, precos_unit)
     decididas |= set(fix_e.select("company_id", "ano_mes").iter_rows())
     decisoes = pl.concat([fix_a, fix_e])
+    liquidez_saida = None
+    if liquidez is not None:
+        from marketdata.live import liquidez_classe
+        regra_l, cotacoes = liquidez
+        cobertura_l = liquidez_classe.conferir_cobertura(base, cotacoes, regra_l)
+        classes_l, mapa_l = liquidez_classe.medir(base, cotacoes, regra_l)
+        fix_l, casos_l = liquidez_classe.decisoes(classes_l, regra_l, decididas)
+        decididas |= set(fix_l.select("company_id", "ano_mes").iter_rows())
+        decisoes = pl.concat([decisoes, fix_l.cast(BI_SCHEMA)])
+        liquidez_saida = {"classes": classes_l, "mapa": mapa_l, "casos": casos_l, "cobertura": cobertura_l,
+                          "contagens": liquidez_classe.contagens(classes_l, fix_l, casos_l, mapa_l)}
     cur = aplicar_base_inteira(base, decisoes)
     fix_b, contagens_b = parte_b_base_inteira(cur.drop(REGISTRO_BASE_INTEIRA), decididas, fre_lido, fre_documentos, eventos, emissores, regras, conferidos)
     decisoes = pl.concat([decisoes, fix_b])
@@ -2252,7 +2268,7 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
         decisoes = pl.concat([decisoes, fix_c])
         cur = aplicar_base_inteira(base, decisoes)
     return {"tabela": cur, "decisoes": decisoes, "erro_provado_ja_na_base": ja, "erro_provado_ainda_nao_aplicavel": futuro,
-            "estrutura_antes_da_prova": antes_da_prova, "contagens_b": contagens_b, "teste_c": teste_c, "tesouraria_escala_resolvida": tes_resolvida}
+            "estrutura_antes_da_prova": antes_da_prova, "contagens_b": contagens_b, "teste_c": teste_c, "tesouraria_escala_resolvida": tes_resolvida, "liquidez_classe": liquidez_saida}
 
 
 class ErroProvadoDivergente(SystemExit):
@@ -2265,7 +2281,7 @@ class ErroProvadoDivergente(SystemExit):
 
 
 def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertura=None, fre=None, eventos=None, fre_capital=None, patrimonio=None,
-                          sem_teste_c=False, comparar=None, raiz: Optional[Path] = None) -> dict:
+                          sem_teste_c=False, comparar=None, raiz: Optional[Path] = None, cotahist=None, sem_liquidez_classe=False) -> dict:
     """A base inteira (decisão de 07/12/2026): os passos 1 a 4 sobre a linha-base nova do FF3, todos os meses de uma vez. Insumos de B: os FREs
     lidos de 03/12/2026 (fre, padrão INSUMOS_PADRAO) e os eventos da B3 (eventos). Fontes de C: fre_capital (a pasta de baixar_fre, conferida até
     a última data a) e patrimonio (o release); sem elas, só com sem_teste_c dito. comparar: a tabela vigente, para diferencas_vigente.csv.
@@ -2273,13 +2289,20 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     Saídas: a tabela, correcoes_base_inteira.csv, erro_provado_ja_na_base.csv, casos_para_curadoria.csv (o detector em todos os meses e a
     estrutura antes da prova; só aponta), teste_c_base_inteira.csv (com as fontes de C), diferencas_vigente.csv (com comparar), log_marca.csv,
     cobertura.json e manifest.json. Na divergência do erro provado, grava <saida>.erro_provado_divergente.csv e para, sem a pasta de saída."""
+    from marketdata.live import liquidez_classe
     raiz = Path(raiz or _raiz())
     regras_pasta = _caminho(regras_pasta, raiz)
     regras, conferidos = ler_regras(regras_pasta)
     estruturais = ler_estruturais(regras_pasta)
     erro_provado = ler_erro_provado(regras_pasta)
+    regra_liquidez = liquidez_classe.ler_regra(regras_pasta)
     if not meses_cobertura:
         raise SystemExit("capitalizacao pede o mês da formação da trava de cobertura (--mes-cobertura AAAA-MM)")
+    if regra_liquidez is None and cotahist is not None:
+        raise SystemExit(f"--cotahist sem a regra {liquidez_classe.REGRA} na pasta das regras")
+    if regra_liquidez is not None and (cotahist is not None) == bool(sem_liquidez_classe):
+        raise SystemExit("base inteira: a liquidez da classe pede as cotações diárias da B3 (--cotahist); sem elas, diga --sem-liquidez-classe "
+                         "(o manifest registra)")
     com_c = fre_capital is not None or patrimonio is not None
     if com_c == bool(sem_teste_c) or (com_c and (fre_capital is None or patrimonio is None)):
         raise SystemExit("base inteira: a parte C pede as duas fontes (--fre-capital e --patrimonio); sem elas, diga --sem-teste-c (o manifest registra)")
@@ -2294,6 +2317,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
         arquivos["cotacoes_unit"] = _caminho(COTACOES_UNIT, raiz)
     if comparar is not None:
         arquivos["comparar"] = _caminho(comparar, raiz)
+    if cotahist is not None:
+        arquivos["cotahist"] = _caminho(cotahist, raiz)
     faltam = [f"{k}: {p}" for k, p in arquivos.items() if not p.is_file()]
     if faltam:
         raise SystemExit("insumo ausente: " + "; ".join(faltam))
@@ -2320,7 +2345,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
                                     [_ler_csv(arquivos[f"fre_{i}_lido"], **texto) for i in range(1, len(fre_pastas) + 1)],
                                     [_ler_csv(arquivos[f"fre_{i}_documentos"], **texto) for i in range(1, len(fre_pastas) + 1)],
                                     pl.read_parquet(arquivos["eventos"]), pl.read_parquet(arquivos["emissores"]), capital, pat,
-                                    ler_cotacoes_unit(arquivos["cotacoes_unit"], estruturais) if "cotacoes_unit" in arquivos else None)
+                                    ler_cotacoes_unit(arquivos["cotacoes_unit"], estruturais) if "cotacoes_unit" in arquivos else None,
+                                    (regra_liquidez, liquidez_classe.ler_cotacoes(arquivos["cotahist"])) if cotahist is not None else None)
     except ErroProvadoDivergente as e:
         lista = saida.with_name(saida.name + ".erro_provado_divergente.csv")
         lista.parent.mkdir(parents=True, exist_ok=True)
@@ -2336,7 +2362,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
         raise SystemExit(f"cobertura: o mês da formação {incompletos} não é mês completo na base inteira (o preço d não é do último pregão da B3)")
     antes_da_prova = out["estrutura_antes_da_prova"].select(*KEY, "me_documental", pl.lit(None, pl.Float64).alias("mktcap_serie_v2"),
                                                             pl.lit(None, pl.Float64).alias("classe_pn_fora_do_conjunto"), "caso")
-    casos = pl.concat([antes_da_prova, apontar(tabela, INICIO, estruturais, regras)], how="diagonal")
+    liq = out["liquidez_classe"]
+    casos = pl.concat([antes_da_prova, apontar(tabela, INICIO, estruturais, regras)] + ([liq["casos"]] if liq is not None else []), how="diagonal")
     casos = casos.select([pl.col(c) if c in casos.columns else pl.lit(None, t).alias(c) for c, t in CASOS_SCHEMA.items()]).cast(CASOS_SCHEMA).sort(
         "company_id", "ano_mes", "caso")
     correcoes = (tabela.filter(pl.col("correcao_base_inteira").is_not_null())
@@ -2354,12 +2381,18 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
         out["teste_c"].write_csv(parcial / SAIDA_TESTE_C_BASE_INTEIRA)
     if dif is not None:
         dif.write_csv(parcial / SAIDA_DIFERENCAS_VIGENTE)
+    if liq is not None:
+        liq["classes"].filter(pl.col("origem").is_in(liquidez_classe.MUDA)).sort("company_id", "ano_mes", "classe").write_csv(parcial / SAIDA_LIQUIDEZ)
+        liq["mapa"].write_csv(parcial / SAIDA_LIQUIDEZ_SERIES)
     (parcial / SAIDA_LOG).write_text(log_marca_base_inteira(tabela, regras).write_csv(), encoding="utf8", newline="")
     _json(parcial / "cobertura.json", cob)
     saidas = sorted(p.name for p in parcial.iterdir())
     futuro = out["erro_provado_ainda_nao_aplicavel"]
-    regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO)
+    regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO) + ((liquidez_classe.REGRA,) if regra_liquidez is not None else ())
     manifest = {"rotulo": rotulo, "modo": "base_inteira", "linhas": tabela.height,
+                "liquidez_classe": ({"regra": regra_liquidez["version"], "cobertura": liq["cobertura"]} | liq["contagens"] if liq is not None else
+                                    {"nao_rodou": "sem_liquidez_classe dito por quem chamou" if regra_liquidez is not None else
+                                     f"a pasta das regras não tem {liquidez_classe.REGRA}"}),
                 "insumos": {k: {"caminho": _rel(p, raiz), "sha256": sha[k]} | sha_dados.get(k, {}) for k, p in arquivos.items()},
                 "regras": {n: {"caminho": _rel(regras_pasta / n, raiz), "sha256": compute_file_sha256(regras_pasta / n)} for n in regras_arquivos},
                 "erro_provado_divergente": ERRO_PROVADO_DIVERGENTE,
