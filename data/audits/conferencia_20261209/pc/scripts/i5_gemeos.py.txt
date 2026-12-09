@@ -1,0 +1,41 @@
+"""Parte I5: células _ttm que leem um gêmeo (o mesmo número errado de uma linha listada, com outro canonical_id: o comparativo PENÚLTIMO do ITR do
+ano seguinte), por visão, nas quatro variantes de contrato (A, B = A + trava, C = regras do branch, D = C + trava): valor, fórmula, rotas e quais
+rotas leem o gêmeo. A trava não as alcança (o guard só tem o canonical_id da linha ÚLTIMO). Só leitura; cwd = clone em e67009f."""
+import json, sys
+from pathlib import Path
+import polars as pl
+sys.path.insert(0, '.')
+from marketdata.services import accepted_quarters as aq
+from marketdata.services.analytical_contract import apply_contract
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_i')
+rows = []
+for view in ('pit', 'restated'):
+    H = pl.read_csv(OUT / f'i3_celulas_que_leem_listadas_ou_gemeos_{view}.csv', infer_schema_length=0).filter(pl.col('tipo') == 'gemeo')
+    twin_ids = set(H['canonical_id'])
+    contracts = {k: json.loads((OUT / f'contrato_{view}_{k}.json').read_text('utf8')) for k in 'ABCD'}
+    for company in sorted(H['company_id'].unique()):
+        keys = set(H.filter(pl.col('company_id') == company).select('reference_date', 'variable').rows())
+        frame0 = pl.read_parquet(R4 / view / f'regeneracao/integration_partitions/{company}.parquet')
+        for k in 'ABCD':
+            o, _ = apply_contract(frame0.clone(), contracts[k])
+            for r in o.filter(pl.col('variable').str.ends_with('_ttm')).iter_rows(named=True):
+                if (r['reference_date'][:10], r['variable']) not in keys:
+                    continue
+                sel = aq._ttm_selection(json.loads(r['calculation_json'] or '{}'), r['reference_date'][:10]) or {}
+                rr = {key: sel.get(key) if isinstance(sel.get(key), dict) else {} for key in ('accumulated_route', 'quarter_sum_route')}
+                rows.append({'visao': view, 'variante': k, 'company_id': company, 'reference_date': r['reference_date'][:10], 'knowledge_date': r['knowledge_date'][:10],
+                             'variable': r['variable'], 'valor': r['value_decimal'], 'formula': r['formula'],
+                             'rota_acumulado': rr['accumulated_route'].get('value'), 'rota_soma_motor': rr['quarter_sum_route'].get('value'),
+                             'rotas_que_leem_gemeo': ';'.join(x for x in rr if set(rr[x].get('origins') or []) & twin_ids),
+                             'valor_vem_de_rota_com_gemeo': (r['formula'] or '').startswith(('accumulated_route', 'prior_annual')) and bool(set(rr['accumulated_route'].get('origins') or []) & twin_ids)
+                             or ((r['formula'] or '').startswith(('sum_four', 'sum_four_consecutive')) and bool(set(rr['quarter_sum_route'].get('origins') or []) & twin_ids))})
+        print(view, company, flush=True)
+R = pl.DataFrame(rows, infer_schema_length=None).sort('visao', 'company_id', 'reference_date', 'variable', 'variante')
+R.write_csv(OUT / 'i5_celulas_que_leem_gemeos.csv')
+W = R.pivot(on='variante', index=['visao', 'company_id', 'reference_date', 'variable', 'rotas_que_leem_gemeo'], values='valor', aggregate_function='first')
+W.write_csv(OUT / 'i5_celulas_que_leem_gemeos_largo.csv')
+pl.Config.set_tbl_rows(200); pl.Config.set_tbl_width_chars(400); pl.Config.set_fmt_str_lengths(40); pl.Config.set_tbl_cols(30); pl.Config.set_tbl_formatting('ASCII_MARKDOWN')
+print(W)
+print(R.filter(pl.col('variante').is_in(['B', 'D'])).select('visao', 'variante', 'company_id', 'reference_date', 'variable', 'valor', 'formula', 'rota_acumulado', 'rota_soma_motor', 'rotas_que_leem_gemeo', 'valor_vem_de_rota_com_gemeo'))

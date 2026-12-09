@@ -1,0 +1,35 @@
+"""Parte J4: custo por observação com a trava maior. apply_contract da branch (1c605f8) sobre pit/regeneracao/integration_partitions de quatro
+companhias dos casos-âncora (015539, 024392, 014346, 022187), com o contrato de reintegração da rodada4 (A) e com A + a trava da J1 (J). Tempo por
+companhia e por linha, e as células _ttm que mudam de A para J (valor, fórmula) com a decisão do candidato. Leitura do contrato (16 MB). Só leitura."""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.services.analytical_contract import apply_contract
+
+R4 = Path('C:/motor_execucoes/vivo_rodada4')
+OUT = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_j')
+proc = psutil.Process()
+s = time.perf_counter(); A = json.loads((R4 / 'insumos/dependency_contract_reintegracao_v17.json').read_text('utf8')); la = time.perf_counter() - s
+s = time.perf_counter(); J = json.loads((OUT / 'contrato_pit_com_trava_j.json').read_text('utf8')); lj = time.perf_counter() - s
+res = {'leitura_contrato_s': {'A': round(la, 3), 'J': round(lj, 3)}, 'companhias': {}}
+diffs = []
+for co in ('BR_CVM_015539', 'BR_CVM_024392', 'BR_CVM_014346', 'BR_CVM_022187'):
+    f0 = pl.read_parquet(R4 / 'pit/regeneracao/integration_partitions' / f'{co}.parquet')
+    out, tt = {}, {}
+    for name, c in (('A', A), ('J', J), ('A2', A), ('J2', J)):
+        s = time.perf_counter(); o, _ = apply_contract(f0.clone(), c); tt[name] = time.perf_counter() - s
+        out[name[0]] = o
+    a = out['A'].select('reference_date', 'variable', 'value_decimal', 'formula')
+    j = out['J'].select('reference_date', 'variable', pl.col('value_decimal').alias('v_J'), pl.col('formula').alias('f_J'))
+    d = a.join(j, on=['reference_date', 'variable']).filter(pl.col('value_decimal').ne_missing(pl.col('v_J')) | pl.col('formula').ne_missing(pl.col('f_J')))
+    for r in d.iter_rows(named=True):
+        diffs.append({'company_id': co, **r})
+    res['companhias'][co] = {'linhas': f0.height, 's_A': round(min(tt['A'], tt['A2']), 3), 's_J': round(min(tt['J'], tt['J2']), 3),
+                             'us_por_linha_A': round(1e6 * min(tt['A'], tt['A2']) / f0.height, 1), 'us_por_linha_J': round(1e6 * min(tt['J'], tt['J2']) / f0.height, 1),
+                             'linhas_que_mudam_A_para_J': d.height}
+    print(co, res['companhias'][co], flush=True)
+pl.DataFrame(diffs, infer_schema_length=None).write_csv(OUT / 'j4_mudancas_A_para_J_4_companhias.csv')
+res['pico_MB'] = proc.memory_info().peak_wset // 2**20
+(OUT / 'resumo_j4.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))
