@@ -1,0 +1,72 @@
+{
+ "caminho_das_quantidades": {
+  "2012-03-05 emitido (oferta pública)": [
+   355089922,
+   488231433
+  ],
+  "2012-09-28 aumento (incorporação das holdings da Unopar), emissão 2012-10-01": [
+   13877460,
+   83264760
+  ],
+  "2012-09-28 emitido": [
+   364549255,
+   575914320
+  ],
+  "ON convertidas em PN entre 2012-03-09 e 2012-09-28 (fecha a conta; data não está nos dados abertos)": [
+   -4418127,
+   4418127
+  ],
+  "2012-11-30 conversão das PN em ON e grupamento 7:1 (antes = emitido de 2012-09-28)": [
+   134351938,
+   0
+  ],
+  "2013-03-05 desdobramento 1:2": [
+   268703876,
+   0
+  ]
+ },
+ "conversao_on_em_pn": 4418127,
+ "tesouraria_fre": {
+  "2013": [
+   "Ações Ordinárias",
+   385999,
+   322944
+  ],
+  "2012": [
+   "Units",
+   1322536,
+   385999
+  ],
+  "2011": [
+   "Units",
+   1231236,
+   1322536
+  ]
+ },
+ "ex_desdobramento_krot3": "2013-03-06",
+ "tabelas_iguais": true,
+ "propostas": [
+  {
+   "ano_mes": "2012-10",
+   "antes": "4236640705.74",
+   "depois": "4732779158.849999"
+  },
+  {
+   "ano_mes": "2012-11",
+   "antes": "4236640705.74",
+   "depois": "4732779158.849999"
+  },
+  {
+   "ano_mes": "2013-03",
+   "antes": "15142459199.516796",
+   "depois": "6965598099.342712"
+  },
+  {
+   "ano_mes": "2013-04",
+   "antes": "16338684300.056658",
+   "depois": "7515866927.999844"
+  }
+ ],
+ "validado_com": "913989a",
+ "registro_master_linhas": 390
+}

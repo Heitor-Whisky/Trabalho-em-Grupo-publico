@@ -1,0 +1,133 @@
+"""Parte P3b: Kroton (017973), as linhas de 2012-06 a 2013-12 nas duas tabelas (v15.3 e 2.24 bruta). Para cada linha: quantidades por classe,
+preço e fonte; o que o FRE (dados abertos), o IPE e a COTAHIST dizem; o valor pelo documento e a diferença. Propõe em erro provado as linhas em que a
+quantidade emitida do documento difere da linha (esquema da parte O2: depois = antes + soma de (q_documento - q_linha) x preço da classe na linha;
+a tesouraria da linha fica como está, porque o FRE só traz a do começo e a do fim do ano). Valida com o leitor do master 913989a, sozinho e somado ao
+registro do master e às 4 linhas da P3. Só leitura; uso: python p3b_1_kroton.py"""
+import csv, hashlib, io, json, sys, zipfile
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p3b'; MOTOR = B / 'p3b/motor'
+sys.path.insert(0, str(MOTOR))
+import marketdata.live.capitalizacao as cp  # noqa: E402
+FRE = Path('C:/motor_execucoes/fre_capital_20261207'); IPE = B / 'baixados/ipe'; COT = Path('C:/motor_execucoes/cotahist_20261208')
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
+
+
+def fre(ano, nome, doc):
+    z = zipfile.ZipFile(FRE / f'fre_cia_aberta_{ano}.zip')
+    return [r for r in csv.DictReader(io.StringIO(z.read(f'fre_cia_aberta_{nome}_{ano}.csv').decode('latin-1')), delimiter=';') if r['ID_Documento'] == doc]
+
+
+def ipe(ano, data, palavra):
+    z = zipfile.ZipFile(IPE / f'ipe_cia_aberta_{ano}.zip')
+    return [r for r in csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode('latin-1')), delimiter=';')
+            if r['Codigo_CVM'].lstrip('0') == '17973' and r['Data_Referencia'] == data and palavra in r['Assunto']]
+
+
+# o caminho das quantidades, pelo FRE 27986 (ref 2012, v22) e 37087 (ref 2013, v9)
+emit = {r['Data_Autorizacao_Aprovacao']: (int(r['Quantidade_Acoes_Ordinarias']), int(r['Quantidade_Acoes_Preferenciais']))
+        for r in fre(2012, 'capital_social', '27986') if r['Tipo_Capital'] == 'Capital Emitido'}
+aum = {r['Data_Deliberacao']: r for r in fre(2012, 'capital_social_aumento', '27986')}
+ev = {r['Data_Aprovacao']: r for r in fre(2013, 'capital_social_desdobramento', '37087')}
+q = lambda r, k: int(r[k])  # noqa: E731
+caminho = {}
+caminho['2012-03-05 emitido (oferta pública)'] = emit['2012-03-05']
+u = aum['2012-09-28']; caminho['2012-09-28 aumento (incorporação das holdings da Unopar), emissão 2012-10-01'] = (q(u, 'Quantidade_Acoes_Ordinarias'), q(u, 'Quantidade_Acoes_Preferenciais'))
+caminho['2012-09-28 emitido'] = emit['2012-09-28']
+conv = emit['2012-03-05'][0] + caminho['2012-09-28 aumento (incorporação das holdings da Unopar), emissão 2012-10-01'][0] - emit['2012-09-28'][0]
+assert conv == emit['2012-09-28'][1] - emit['2012-03-05'][1] - caminho['2012-09-28 aumento (incorporação das holdings da Unopar), emissão 2012-10-01'][1] == 4418127
+caminho['ON convertidas em PN entre 2012-03-09 e 2012-09-28 (fecha a conta; data não está nos dados abertos)'] = (-conv, conv)
+g = ev['2012-11-30']
+assert (q(g, 'Quantidade_Acoes_Ordinarias_Antes_Aprovacao'), q(g, 'Quantidade_Acoes_Preferenciais_Antes_Aprovacao')) == emit['2012-09-28']  # nada muda de 28/09 a 30/11
+caminho['2012-11-30 conversão das PN em ON e grupamento 7:1 (antes = emitido de 2012-09-28)'] = (q(g, 'Quantidade_Acoes_Ordinarias_Depois_Aprovacao'), q(g, 'Quantidade_Acoes_Preferenciais_Depois_Aprovacao'))
+d = ev['2013-03-05']; assert d['Tipo_Evento'] == 'Desdobramento' and q(d, 'Quantidade_Acoes_Ordinarias_Antes_Aprovacao') == 134351938
+caminho['2013-03-05 desdobramento 1:2'] = (q(d, 'Quantidade_Acoes_Ordinarias_Depois_Aprovacao'), q(d, 'Quantidade_Acoes_Preferenciais_Depois_Aprovacao'))
+tes = {r['Data_Inicio_Exercicio_Social'][:4]: (r['Descricao_Valor_Mobiliario'], int(r['Quantidade_Inicial']), int(r['Quantidade_Final']))
+       for r in fre(2014, 'valor_mobiliario_tesouraria_movimentacao', '47644')}
+assert ipe(2012, '2012-09-28', 'Incorpora') and ipe(2012, '2012-11-30', 'convers') and ipe(2013, '2013-03-05', 'Desdobramento')
+cot = pl.read_parquet(B / 'saida_p1/cotahist_vista_especi_2009_2026.parquet')
+eb = cot.filter((c('codneg') == 'KROT3') & c('especi').str.contains('EB')).sort('data')['data'][0]
+assert str(eb) == '2013-03-06'
+# emitidas por documento, mês a mês (fim do mês); None = documentado só em parte
+def doc_emit(am):
+    if am <= '2012-09':
+        return None  # total 843.321.355 documentado; a divisão ON/PN depende da data da conversão de 4.418.127 ON em PN
+    if am <= '2012-11':
+        return emit['2012-09-28']
+    if am <= '2013-02':
+        return caminho['2012-11-30 conversão das PN em ON e grupamento 7:1 (antes = emitido de 2012-09-28)']
+    return caminho['2013-03-05 desdobramento 1:2']
+
+
+DOC = (f"FRE 27986 v22 ref 2012 (capital_social: emitido aprovado em 2012-09-28 com 364.549.255 ON e 575.914.320 PN; capital_social_aumento: "
+       f"incorporação das holdings da Unopar, AGE 2012-09-28, emissão 2012-10-01, 13.877.460 ON e 83.264.760 PN), fre_cia_aberta_2012.zip | FRE 37087 v9 "
+       f"ref 2013 (capital_social_desdobramento: em 2012-11-30 antes 364.549.255 ON e 575.914.320 PN, depois 134.351.938 ON; em 2013-03-05 desdobramento "
+       f"para 268.703.876 ON), fre_cia_aberta_2013.zip (C:/motor_execucoes/fre_capital_20261207) | IPE 2012: atas das AGE de 2012-09-28 (incorporação "
+       f"da Unopar) e 2012-11-30 (conversão e grupamento), ipe_cia_aberta_2012.zip | IPE 2013: ata da AGE de 2013-03-05 (desdobramento), "
+       f"ipe_cia_aberta_2013.zip | COTAHIST_A2013.ZIP (KROT3 ex-desdobramento desde 2013-03-06)")
+SHA = ' | '.join(sha(p) for p in (FRE / 'fre_cia_aberta_2012.zip', FRE / 'fre_cia_aberta_2013.zip', IPE / 'ipe_cia_aberta_2012.zip', IPE / 'ipe_cia_aberta_2013.zip',
+                                    COT / 'COTAHIST_A2013.ZIP'))
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+P3 = {'2012-12', '2013-01', '2013-02'}
+linhas, prop, iguais = {}, [], True
+for nome, cam in TAB.items():
+    t = pl.read_parquet(cam).filter((c('finalidade') == 'mensal') & (c('company_id') == 'BR_CVM_017973') & (c('ano_mes') >= '2012-06') & (c('ano_mes') <= '2013-12')).sort('ano_mes')
+    out = []
+    for r in t.iter_rows(named=True):
+        am, antes = r['ano_mes'], r['me_documental']
+        # o preço com que cada classe entra no valor: o próprio ou, sem ele, o que fecha a soma (a mais líquida)
+        p = {k: r[f'p_{k}'] for k in ('ON', 'PN')}
+        if r['q_PN'] and p['PN'] is None and antes is not None:
+            p['PN'] = (antes - r['q_ON'] * p['ON']) / r['q_PN']
+        e = doc_emit(am)
+        x = {'ano_mes': am, 'q_ON': r['q_ON'], 'q_PN': r['q_PN'], 'emitidas_ON': r['emitidas_ON'], 'emitidas_PN': r['emitidas_PN'], 'tes_ON': r['tes_ON'],
+             'tes_PN': r['tes_PN'], 'p_ON': r['p_ON'], 'p_PN': r['p_PN'], 'p_PN_no_valor': p['PN'], 'fonte': f"FRE {r['doc_ON']} (publicado {r['pub_ON']})",
+             'me_documental': antes, 'emitidas_doc_ON': e[0] if e else None, 'emitidas_doc_PN': e[1] if e else None}
+        if e and antes is not None:
+            qd = {'ON': e[0] - (r['tes_ON'] or 0), 'PN': (e[1] - (r['tes_PN'] or 0)) if e[1] else 0}
+            depois = antes + sum((qd[k] - (r[f'q_{k}'] or 0)) * p[k] for k in ('ON', 'PN') if p[k] is not None and qd[k] != (r[f'q_{k}'] or 0))
+            x.update(q_doc_ON=qd['ON'], q_doc_PN=qd['PN'], me_pelo_documento=depois, variacao_pct=round((depois / antes - 1) * 100, 4))
+        out.append(x)
+    linhas[nome] = out
+    pl.DataFrame(out, infer_schema_length=None).write_csv(S / f'kroton_2012_06_a_2013_12_{nome}.csv')
+v, w = (pl.DataFrame(linhas[n], infer_schema_length=None) for n in TAB)
+iguais = v.equals(w)
+for x in linhas['v2_24_bruta']:
+    if x.get('variacao_pct') is None or abs(x['variacao_pct']) < 0.01 or x['ano_mes'] in P3:
+        continue
+    am = x['ano_mes']
+    if am <= '2012-11':
+        mot = (f"quantidade_desmentida_pelo_documento (conferência P3b): a linha lê o FRE 18078 (2012-05-21) e não tem a emissão de 2012-10-01 "
+               f"(incorporação da Unopar) nem a conversão de 4.418.127 ON em PN; emitidas pelo documento 364.549.255 ON e 575.914.320 PN contra "
+               f"{x['emitidas_ON']:,.0f} e {x['emitidas_PN']:,.0f} na linha. A tesouraria da linha (980.200 units = 980.200 ON e 5.881.200 PN) fica como "
+               f"está: o FRE só dá 1.322.536 units no começo de 2012 e 385.999 no fim. Preços da linha (ON {x['p_ON']}, PN {x['p_PN']}); variação {x['variacao_pct']:+.4f}%.")
+    else:
+        mot = (f"quantidade_desmentida_pelo_documento (conferência P3b): depois da conversão das PN em ON e do grupamento 7:1 (2012-11-30) e do "
+               f"desdobramento 1:2 (2013-03-05) são 268.703.876 ON e nenhuma PN; a linha tem {x['emitidas_ON']:,.0f} ON emitidas e {x['q_PN']:,.0f} PN, "
+               f"estas ao preço da ON ({x['p_PN_no_valor']}). A tesouraria da linha ({x['tes_ON']:,.2f} ON) fica como está, a mesma das linhas de 2013-05 "
+               f"em diante. Variação {x['variacao_pct']:+.4f}%.")
+    prop.append({'company_id': 'BR_CVM_017973', 'ano_mes': am, 'antes': repr(float(x['me_documental'])), 'depois': repr(float(x['me_pelo_documento'])),
+                 'documento': DOC, 'sha256': SHA, 'motivo': mot, 'camada': 'conferencia_p3b_20261210'})
+ep = pl.DataFrame(prop)
+reg = pl.read_csv(MOTOR / 'data/live/capitalizacao/erro_provado.csv', infer_schema_length=0)
+p3 = pl.read_csv(B / 'saida_p3/erro_provado_proposto_p3.csv', infer_schema_length=0)
+cp.validar_erro_provado(ep); cp.validar_erro_provado(pl.concat([reg, p3, ep]))
+assert not ep.join(pl.concat([reg, p3]), on=['company_id', 'ano_mes'], how='semi').height
+ep.write_csv(S / 'erro_provado_proposto_p3b.csv')
+# a série com as 4 da P3 e as da P3b aplicadas
+serie = []
+for x in linhas['v2_24_bruta']:
+    p3v = {r['ano_mes']: float(r['depois']) for r in p3.iter_rows(named=True) if r['company_id'] == 'BR_CVM_017973'}
+    pbv = {r['ano_mes']: float(r['depois']) for r in ep.iter_rows(named=True)}
+    serie.append({'ano_mes': x['ano_mes'], 'antes': x['me_documental'], 'depois': p3v.get(x['ano_mes'], pbv.get(x['ano_mes'], x['me_documental'])),
+                  'fonte_do_depois': 'P3' if x['ano_mes'] in p3v else 'P3b' if x['ano_mes'] in pbv else 'linha'})
+pl.DataFrame(serie).write_csv(S / 'serie_kroton_com_p3_e_p3b.csv')
+res = {'caminho_das_quantidades': {k: list(v) for k, v in caminho.items()}, 'conversao_on_em_pn': conv, 'tesouraria_fre': tes,
+       'ex_desdobramento_krot3': str(eb), 'tabelas_iguais': iguais, 'propostas': [{k: r[k] for k in ('ano_mes', 'antes', 'depois')} for r in prop],
+       'validado_com': '913989a', 'registro_master_linhas': reg.height}
+(S / 'p3b_resultado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+for x in serie:
+    print(x['ano_mes'], f"{x['antes']:,.0f}" if x['antes'] else None, f"{x['depois']:,.0f}" if x['depois'] else None, x['fonte_do_depois'])
