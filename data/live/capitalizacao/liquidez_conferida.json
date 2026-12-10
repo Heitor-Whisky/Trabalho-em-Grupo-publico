@@ -3851,11 +3851,54 @@
    ],
    "tipo_de_prova": "criterios_a_h",
    "entregue_ate_o_mes": null
+  },
+  {
+   "company_id": "BR_CVM_014451",
+   "ano_mes": "2014-03",
+   "documento": "Estatuto Social 2013-04-30 (IPE 379888), entregue 2013-05-07, RAD (08_014451_aa013016.pdf) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (FATCOT e ESPECI)",
+   "sha256": "16252e2d9d6b9ae9c68f2c383cbf6787ff35f736a62c3e013d812011a0f28b0b",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (22.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 34109 v7 2014-01-22 | PN FRE 34109 v7 2014-01-22; o estatuto dá as mesmas. Direito das classes pelo Estatuto Social 2013-04-30 (IPE 379888), vigente no mês: PNA com prioridade num dividendo mínimo de 10% ao ano proporcional à sua parte do capital (art. 9º); PNB com dividendo 10% maior que o da ON (art. 38, § 1º); sem múltiplo; sem reforma do estatuto no IPE na janela 2013-04-30 a 2014-03-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 34109 v7 2014-01-22 | PN FRE 34109 v7 2014-01-22",
+   "classes_que_mudam": "ON (CEBR3) passa_a_preco_da_mais_liquida q=4576432 14.0000->22.0000, 8 de 11 meses, 4 negócios no mês, último negócio 2014-03-12",
+   "variacao": 0.230498,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto_vigente_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2013.zip",
+     "ipe_cia_aberta_2014.zip"
+    ],
+    "sha256": [
+     "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+     "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd"
+    ],
+    "janela": "2013-04-30 a 2014-03-31",
+    "entregas_que_contam": []
+   }
   }
  ],
  "acrescimo_20261210": {
   "decisao": "Pesquisador, 10/12/2026, cartão \"Liberar as 59\": sai também da trava a linha cuja mesma base por ação é provada por documento da CVM de qualquer data de entrega, como na decisão de 09/12/2026: (1) o direito das classes pelo FRE de outro ano quando o IPE dos dados abertos não mostra, entre esse FRE e o mês, entrega de Estatuto Social nem ata de AGE com assunto em branco ou de estatuto, classe, conversão, grupamento, desdobramento, bonificação, capital, resgate, incorporação, cisão, fusão ou unit; (2) a quantidade de cada classe confirmada, com diferença menor que uma ação, pelo capital do FRE ou pela composição do capital do ITR/DFP vigente no mês, sem marcador EG/EB/EX/EC nem estado de data desconhecida entre o documento e o mês.",
   "origem": "data/audits/conferencia_20261209/pc/parte_o/proposta_liquidez_conferida_o.json (59 linhas de 13 companhias; conferência O, só leitura, no PC, com o master 3d3fce3)",
   "linhas": 59
+ },
+ "acrescimo_20261210b": {
+  "decisao": "Mesma regra do acrescimo_20261210 (pesquisador, 10/12/2026, cartão \"Liberar as 59\"), com o direito das classes provado pelo Estatuto Social do RAD em vez do FRE: estatuto sem múltiplo entre as classes, quantidades iguais às da linha e janela do IPE limpa entre a assembleia que o aprovou e o mês.",
+  "origem": "data/audits/conferencia_20261209/pc/parte_o3/proposta_liquidez_conferida_o3.json (1 linha; conferência O3, no PC, com 21 documentos baixados do RAD em 10/12/2026)",
+  "linhas": 1
  }
 }

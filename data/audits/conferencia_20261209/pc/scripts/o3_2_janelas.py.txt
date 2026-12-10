@@ -1,0 +1,48 @@
+"""Parte O3, passo 2: para cada linha do grupo 3 com estatuto na lista da parte O, a janela do IPE entre a data do estatuto (Data_Referencia,
+a da assembleia que o aprovou) e o fim do mês da linha, com a mesma regra da parte O (o_5_direito, janela_ipe): conta como possível
+reforma toda entrega de Estatuto Social e toda AGE, AGO/E ou AGESP com assunto em branco ou sobre estatuto, ações, classes, conversão,
+capital, grupamento, desdobramento, bonificação, resgate, incorporação, cisão, fusão ou unit. Só leitura dos dados abertos (ipe_uniao)."""
+import json, re
+from datetime import date, timedelta
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'; S = B / 'saida_o3'
+S.mkdir(exist_ok=True)
+ipe = pl.read_parquet(O / 'ipe_uniao.parquet')
+REL = re.compile(r'(?i)estatut|reforma|altera|a[çc][õo]es|preferenc|ordin[áa]ri|convers|grupament|desdobr|bonific|direito|classe|capital|resgat|incorpora|cis[ãa]o|fus[ãa]o|unit')
+def fim_mes(am):
+    y, m = int(am[:4]), int(am[5:7])
+    return (date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)).isoformat()
+def janela_ipe(cid, de, ate, proprio):
+    j = ipe.filter((c('company_id') == cid) & (pl.coalesce(c('Data_Referencia').replace('', None), c('Data_Entrega')) > de)
+                   & (pl.coalesce(c('Data_Referencia').replace('', None), c('Data_Entrega')) <= ate))
+    out = []
+    for r in j.sort('Data_Referencia', 'Data_Entrega').iter_rows(named=True):
+        cat, tipo, assunto = r['Categoria'], r['Tipo'] or '', (r['Assunto'] or '').strip()
+        if r['Link_Download'] and proprio in r['Link_Download']:
+            continue
+        item = {'data_referencia': r['Data_Referencia'], 'data_entrega': r['Data_Entrega'], 'categoria': cat, 'tipo': tipo, 'especie': r['Especie'],
+                'assunto': assunto[:300], 'link': r['Link_Download']}
+        if cat == 'Estatuto Social':
+            out.append(item | {'por_que_conta': 'entrega de estatuto social'})
+        elif cat == 'Assembleia' and tipo in ('AGE', 'AGO/E', 'AGESP') and (not assunto or REL.search(assunto)):
+            out.append(item | {'por_que_conta': f'{tipo} com assunto ' + ('em branco' if not assunto else 'sobre estatuto, ações ou capital')})
+    return out
+lista = pl.read_csv(O / 'documentos_rad_que_resolveriam.csv', infer_schema_length=0)
+est = lista.filter(c('para').str.starts_with('direito') & (c('grupo') == '3') & (c('link') != ''))
+linhas = []
+for r in est.iter_rows(named=True):
+    m = re.search(r'Estatuto Social de (\d{4}-\d{2}-\d{2}) entregue (\d{4}-\d{2}-\d{2})', r['documento'])
+    ref, entrega = m.group(1), m.group(2)
+    prot = re.search(r'numProtocolo=(\d+)', r['link']).group(1)
+    fim = fim_mes(r['ano_mes'])
+    conta = janela_ipe(r['company_id'], ref, fim, f'numProtocolo={prot}&')
+    linhas.append({'company_id': r['company_id'], 'ano_mes': r['ano_mes'], 'estatuto': r['documento'], 'protocolo': prot, 'data_do_estatuto': ref,
+                   'entregue': entrega, 'janela': f'{ref} a {fim}', 'n_que_contam': len(conta), 'entregas_que_contam': json.dumps(conta, ensure_ascii=False)})
+d = pl.DataFrame(linhas)
+d.write_csv(S / 'janelas_estatuto.csv')
+pl.Config.set_tbl_rows(60); pl.Config.set_tbl_width_chars(200)
+print(d.select('company_id', 'ano_mes', 'protocolo', 'janela', 'n_que_contam'))
+for r in d.filter(c('n_que_contam') > 0).unique(['company_id', 'protocolo'], keep='first', maintain_order=True).iter_rows(named=True):
+    print(r['company_id'], r['ano_mes'], [(x['data_referencia'], x['tipo'], x['assunto'][:110]) for x in json.loads(r['entregas_que_contam'])])

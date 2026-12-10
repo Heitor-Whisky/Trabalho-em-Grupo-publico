@@ -1,0 +1,79 @@
+[
+ {
+  "documento": "ITR 65295 v1 ref 2017-03-31",
+  "company_id": "BR_CVM_008672",
+  "arquivo": "14_008672_706eec6d.zip",
+  "sha256": "b1a335222eb036e7f69e174bbd641caf3840edb9cc47b26bf7d1819e56fd9a4f",
+  "arquivos_no_pacote": [
+   "ComposicaoCapitalSocialDemonstracaoFinanceiraNegocios.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "codigo_cvm": "008672",
+  "data_ref": "2017-03-31",
+  "escala_declarada": "2",
+  "QuantidadeAcaoOrdinariaCapitalIntegralizado": 38577.0,
+  "QuantidadeAcaoPreferencialCapitalIntegralizado": 54794.0,
+  "QuantidadeAcaoOrdinariaTesouraria": 0.0,
+  "QuantidadeAcaoPreferencialTesouraria": 0.0
+ },
+ {
+  "documento": "ITR 67784 v1 ref 2017-06-30",
+  "company_id": "BR_CVM_008672",
+  "arquivo": "15_008672_47e46b59.zip",
+  "sha256": "c1e3d28a53de9a6d0872f1ef446342e5e145cb1a338d666e41c8320773a80813",
+  "arquivos_no_pacote": [
+   "ComposicaoCapitalSocialDemonstracaoFinanceiraNegocios.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "codigo_cvm": "008672",
+  "data_ref": "2017-06-30",
+  "escala_declarada": "2",
+  "QuantidadeAcaoOrdinariaCapitalIntegralizado": 38577.0,
+  "QuantidadeAcaoPreferencialCapitalIntegralizado": 54794.0,
+  "QuantidadeAcaoOrdinariaTesouraria": 0.0,
+  "QuantidadeAcaoPreferencialTesouraria": 0.0
+ },
+ {
+  "documento": "ITR 157585 v1 ref 2026-03-31",
+  "company_id": "BR_CVM_010880",
+  "arquivo": "16_010880_43b9d836.zip",
+  "sha256": "78b71ffb47a378bb00a2b5e0c86de48b816efbc1ed666404102d58da9a3e5d8a",
+  "arquivos_no_pacote": [
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "codigo_cvm": "010880",
+  "data_ref": "2026-03-31",
+  "escala_declarada": "2"
+ },
+ {
+  "documento": "ITR 41084 v2 ref 2014-06-30",
+  "company_id": "BR_CVM_014605",
+  "arquivo": "17_014605_fe4b61a3.zip",
+  "sha256": "7bb266065a4990999b1fb1e169904ee8a8f55e9d87773968f49a0fa02f1e7ec1",
+  "arquivos_no_pacote": [
+   "ComposicaoCapitalSocialDemonstracaoFinanceiraNegocios.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "codigo_cvm": "014605",
+  "data_ref": "2014-06-30",
+  "escala_declarada": "2",
+  "QuantidadeAcaoOrdinariaCapitalIntegralizado": 58782.0,
+  "QuantidadeAcaoPreferencialCapitalIntegralizado": 111546.0,
+  "QuantidadeAcaoOrdinariaTesouraria": 0.0,
+  "QuantidadeAcaoPreferencialTesouraria": 0.0
+ },
+ {
+  "documento": "ITR 153153 v1 ref 2025-09-30",
+  "company_id": "BR_CVM_016993",
+  "arquivo": "18_016993_1c116ba0.zip",
+  "sha256": "c0826ade8b023ce1d2f64a857599d7df88af82e057e3dc07c6ec203b7db4afe4",
+  "arquivos_no_pacote": [
+   "FormularioCadastral.xml",
+   "FormularioDemonstracaoFinanceiraITR.xml"
+  ],
+  "codigo_cvm": "016993",
+  "data_ref": "2025-09-30",
+  "escala_declarada": "2"
+ }
+]

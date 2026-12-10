@@ -1,0 +1,197 @@
+"""Parte O3, passo 4: reclassifica as 57 linhas do grupo 3 da parte O com os documentos baixados do RAD (rad/indice.csv), pelo mesmo critério:
+- grupo 2 só com a mesma base por ação provada por documento (de qualquer data de entrega), e com a janela do IPE limpa entre a data do
+  estatuto (assembleia que o aprovou) e o fim do mês (regra do o_5: entrega de estatuto, AGE, AGO/E ou AGESP com assunto em branco ou sobre
+  estatuto, ações ou capital); b2 nunca se libera;
+- grupo 1 quando um documento desmente a quantidade da linha (diferença de 1 ação ou mais na unidade, ou fora do arredondamento na escala de mil);
+- o resto fica no grupo 3, com o que falta.
+As leituras dos documentos estão em LEITURA (texto dos PDFs e .doc pelo pdftotext/antiword; o estatuto 011223 é imagem e foi lido na tela).
+O erro provado segue a regra da parte O2: depois = antes + soma, nas classes que mudam, de (quantidade do documento - quantidade da linha) vezes
+o preço da classe na linha (p_classe; sem ele, me_classe / q_classe). O antes é o me_documental mensal da FF3 2.24 bruta. Só leitura."""
+import csv, json
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'; S = B / 'saida_o3'; R = B / 'rad'
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+CAMADA = 'conferencia_o3_20261210'
+idx = {r['documento']: r for r in csv.DictReader(open(R / 'indice.csv', encoding='utf8'))}
+def doc(nome):
+    r = idx[nome]
+    assert r['status'] == 'ok' and len(r['sha256']) == 64, nome
+    return {'documento': f"{nome}, entregue {r['data_de_entrega']}, RAD ({r['arquivo']})", 'sha256': r['sha256'], 'entrega': r['data_de_entrega']}
+ipe_sha = json.loads((B / 'baixados/ipe_sha256.json').read_text('utf8'))
+janelas = {(r['company_id'], r['ano_mes']): r for r in csv.DictReader(open(S / 'janelas_estatuto.csv', encoding='utf8'))}
+
+# leitura do direito das classes em cada estatuto (texto do próprio documento)
+DIREITO = {
+    'Estatuto Social 2006-04-26 (IPE 539336)': 'uma só classe de PN: prioridade num dividendo mínimo de 6% sobre o capital por ação, participação integral e em igualdade com a ON (arts. 10 e 11); sem múltiplo',
+    'Estatuto Social 2014-09-05 (IPE 438190)': 'PNA com dividendo fixo e prioritário de 10% sobre o valor unitário, PNB com mínimo de 10% em segundo grau, cada PN com dividendo pelo menos 10% maior que o da ON; sem múltiplo',
+    'Estatuto Social 2011-04-29 (IPE 382932)': 'PNA, PNB e PNC com as mesmas vantagens (art. 5º, § 4º: dividendo mínimo de 25% do lucro e de 3% do capital, prioridade no reembolso, participação igual à da ON no excedente); a PNB e a PNC só diferem na transferência (incentivo fiscal, FINOR); sem múltiplo',
+    'Estatuto Social 2015-12-10 (IPE 1264250)': 'PN com dividendo 10% maior que o da ON e participação em igualdade nas bonificações (art. 5º, § 3º; documento digitalizado, lido na tela); sem múltiplo',
+    'Estatuto Social 2020-07-27 v2 (IPE 792306)': 'PNA com prioridade no dividendo e dividendo pelo menos igual ao da ON; PNB (FINOR) com 6% sobre o capital da classe; depois das prioridades, todas por ação em igualdade; sem múltiplo',
+    'Estatuto Social 2009-04-30 (IPE 342447)': 'uma só espécie de PN, com participação nos lucros e nas bonificações em igualdade com a ON (art. 9º); sem múltiplo',
+    'Estatuto Social 2013-04-30 (IPE 379888)': 'PNA com prioridade num dividendo mínimo de 10% ao ano proporcional à sua parte do capital (art. 9º); PNB com dividendo 10% maior que o da ON (art. 38, § 1º); sem múltiplo',
+    'Estatuto Social 2015-09-23 (IPE 485568)': 'o mesmo texto do estatuto de 2013 (arts. 9º e 38): sem múltiplo',
+    'Estatuto Social 2016-06-24 (IPE 525021)': 'o mesmo texto do estatuto de 2013 (arts. 9º e 38): sem múltiplo',
+    'Estatuto Social 2022-06-06 (IPE 988398)': 'uma só classe de PN, com dividendo 10% maior que o da ON; sem múltiplo',
+    'Estatuto Social 2025-04-30 (IPE 1380289)': 'uma só classe de PN, com dividendo 10% maior que o da ON (art. 4º, parágrafo único, III); sem múltiplo',
+    'Estatuto Social 2025-09-15 (IPE 1423749)': 'uma só classe de PN, com dividendo 10% maior que o da ON (art. 4º, parágrafo único, III); sem múltiplo',
+}
+ESTATUTO_DA_LINHA = {  # o estatuto vigente no mês (o último no IPE até o mês), da lista da parte O
+    ('BR_CVM_003549', '2011-02'): 'Estatuto Social 2006-04-26 (IPE 539336)', ('BR_CVM_003549', '2011-03'): 'Estatuto Social 2006-04-26 (IPE 539336)',
+    ('BR_CVM_010880', '2026-03'): 'Estatuto Social 2014-09-05 (IPE 438190)', ('BR_CVM_011215', '2011-04'): 'Estatuto Social 2011-04-29 (IPE 382932)',
+    ('BR_CVM_011223', '2024-02'): 'Estatuto Social 2015-12-10 (IPE 1264250)',
+    ('BR_CVM_012696', '2020-11'): 'Estatuto Social 2020-07-27 v2 (IPE 792306)', ('BR_CVM_012696', '2020-12'): 'Estatuto Social 2020-07-27 v2 (IPE 792306)',
+    **{('BR_CVM_013854', m): 'Estatuto Social 2009-04-30 (IPE 342447)' for m in ('2022-09', '2022-10', '2022-11', '2023-03', '2023-04', '2023-05', '2023-08', '2024-01', '2024-07')},
+    ('BR_CVM_014451', '2014-03'): 'Estatuto Social 2013-04-30 (IPE 379888)',
+    **{('BR_CVM_014451', m): 'Estatuto Social 2015-09-23 (IPE 485568)' for m in ('2015-10', '2015-11', '2015-12', '2016-01', '2016-03', '2016-04', '2016-05')},
+    ('BR_CVM_014451', '2017-09'): 'Estatuto Social 2016-06-24 (IPE 525021)',
+    ('BR_CVM_016993', '2024-03'): 'Estatuto Social 2022-06-06 (IPE 988398)',
+    ('BR_CVM_016993', '2025-07'): 'Estatuto Social 2025-04-30 (IPE 1380289)', ('BR_CVM_016993', '2025-08'): 'Estatuto Social 2025-04-30 (IPE 1380289)',
+    ('BR_CVM_016993', '2025-09'): 'Estatuto Social 2025-09-15 (IPE 1423749)', ('BR_CVM_016993', '2025-10'): 'Estatuto Social 2025-09-15 (IPE 1423749)',
+}
+# quantidades que os documentos desmentem: {linha: (classes -> quantidade do documento, documentos, explicação)}
+ATAS_008672 = ['Ata RCA 2016-11-10, cancelamento de ações em tesouraria (IPE 537798)', 'Ata RCA 2016-12-06, cancelamento de ações em tesouraria (IPE 540359)',
+               'Ata RCA 2017-03-10, cancelamento de ações em tesouraria (IPE 551607)']
+DESMENTE = {}
+for m, itr in (('2017-03', ['ITR 65295 v1 ref 2017-03-31']), ('2017-04', ['ITR 65295 v1 ref 2017-03-31', 'ITR 67784 v1 ref 2017-06-30']),
+               ('2017-05', ['ITR 65295 v1 ref 2017-03-31', 'ITR 67784 v1 ref 2017-06-30'])):
+    DESMENTE[('BR_CVM_008672', m)] = ({'ON': 38577343, 'PN': 54793994}, ATAS_008672 + itr,
+        'As atas do conselho cancelaram ações em tesouraria: em 10/11/2016, 4.948 ON e 624.090 PN (capital passa a 38.577.343 ON e 57.187.494 PN); '
+        'em 06/12/2016, 1.700.000 PN (passa a 55.487.494 PN); em 10/03/2017 o conselho propôs à assembleia cancelar as 693.500 PN restantes '
+        '(passa a 54.793.994 PN). Em circulação (integralizadas menos tesouraria), a PN é 54.793.994 desde 10/03/2017 com ou sem o cancelamento, e a ON '
+        'é 38.577.343. Os ITR do RAD (escala de mil, tesouraria zero) dão 38.577 mil ON e 54.794 mil PN em 31/03/2017' + (' e em 30/06/2017, '
+        'o mesmo estado dos dois lados do mês' if m != '2017-03' else '') + '. A linha tem ' + (
+        'a PN de 57.187.494, o estado de antes de 06/12/2016.' if m != '2017-05' else
+        '38.572.395 ON e 54.169.904 PN: as quantidades do FRE menos a tesouraria de 4.948 ON e 624.090 PN, que já tinha sido cancelada em 10/11/2016.'))
+for m in ('2015-10', '2015-11', '2015-12', '2016-01', '2016-03', '2016-04'):
+    DESMENTE[('BR_CVM_014451', m)] = ({'ON': 7184178, 'PNA': 1313002, 'PNB': 5919203}, ['Estatuto Social 2015-09-23 (IPE 485568)'],
+        'A AGE de 23/09/2015 homologou o aumento de capital privado aprovado na 82ª AGE (27/11/2014; fato relevante de 25/09/2015 no IPE) e reformou '
+        'o art. 5º: capital totalmente integralizado em 7.184.178 ON, 1.313.002 PNA e 5.919.203 PNB. A linha tem 4.576.432 ON e 3.294.024 PNB, '
+        'o estado de antes do aumento (FRE 46207 v15, de 29/04/2015).')
+DESMENTE[('BR_CVM_011215', '2011-04')] = ({'ON': 180894, 'PNA': 286075, 'PNB': 137, 'PNC': 739685}, ['Estatuto Social 2011-04-29 (IPE 382932)'],
+    'O estatuto aprovado na AGO/E de 29/04/2011 dá 180.894 ON, 286.075 PNA, 137 PNB e 739.685 PNC; a linha tem 739.683 PNC (FRE 5467 v1, de 23/03/2011).')
+for m, est in (('2025-07', 'Estatuto Social 2025-04-30 (IPE 1380289)'), ('2025-08', 'Estatuto Social 2025-04-30 (IPE 1380289)'),
+               ('2025-09', 'Estatuto Social 2025-09-15 (IPE 1423749)'), ('2025-10', 'Estatuto Social 2025-09-15 (IPE 1423749)')):
+    DESMENTE[('BR_CVM_016993', m)] = ({'ON': 14705350, 'PN': 22241700}, ['Estatuto Social 2025-04-30 (IPE 1380289)', 'Estatuto Social 2025-09-15 (IPE 1423749)'],
+        'Os estatutos de 30/04/2025 e de 15/09/2025 dão o mesmo capital, 14.705.350 ON e 22.241.700 PN (o mesmo estado dos dois lados do mês; o ITR '
+        '153153 do RAD, de 30/09/2025, dá 14.705 mil e 22.241 mil). A linha tem ' + ('14.705.370 ON e 22.241.714 PN, o estado de antes do evento de junho de 2025 (marcador EBG da EMAE4).'
+        if m == '2025-07' else '14.705.000 ON e 22.241.000 PN, a composição do ITR em milhares vezes mil.'))
+# o que continua sem prova, além do b2 e do que já faltava na parte O
+FICA = {
+    ('BR_CVM_014605', '2014-06'): 'quantidade: o ITR 41084 v2 do RAD, de 30/06/2014, dá 58.782 mil ON e 111.546 mil PN (escala de mil), já com o aumento aprovado em 11/06/2014, que o IPE só dá por concluído em 16/07/2014; a linha tem o estado de antes (41.017.775 ON e 77.835.530 PN). Os documentos não concordam sobre a data, e nenhum traz o estado de antes em unidades',
+    ('BR_CVM_010880', '2026-03'): 'quantidade: o ITR 157585 do RAD está em milhares (856 ON, 1.602 PN, tesouraria de 27 PN) e não divide a PN nem a tesouraria entre PNA e PNB',
+    ('BR_CVM_014451', '2016-05'): 'quantidade: os estatutos de 23/09/2015 e de 24/06/2016 dão 7.184.178 ON e 5.919.203 PNB, e o FRE 55888 v17 (10/05/2016), entre eles, dá 7.184.187 e 5.919.194, como a linha; os documentos não concordam',
+}
+SEM_ESTATUTO = {'BR_CVM_008427': 'nenhum Estatuto Social no IPE até o mês', 'BR_CVM_014397': 'nenhum Estatuto Social no IPE até o mês'}
+
+g3 = pl.read_csv(O / 'classificacao_trava_atual.csv', infer_schema_length=0).filter(c('grupo') == '3')
+assert g3.height == 57
+crit = {(r['company_id'], r['ano_mes']): r for r in pl.read_csv(O / 'criterios_uniao_atual.csv', infer_schema_length=0).iter_rows(named=True)}
+chaves = g3.select('company_id', 'ano_mes')
+tabs = {n: pl.read_parquet(p).filter(c('finalidade') == 'mensal').join(chaves, on=['company_id', 'ano_mes'], how='semi') for n, p in TAB.items()}
+linha_tab = {n: {(r['company_id'], r['ano_mes']): r for r in t.iter_rows(named=True)} for n, t in tabs.items()}
+fmt = lambda x: f'{x:,.0f}'.replace(',', '.')
+saida, proposta, erros = [], [], []
+for r in g3.iter_rows(named=True):
+    k = (r['company_id'], r['ano_mes'])
+    falhas = r['falhas_o3'].split(';')
+    b2 = 'b2_mais_liquida_sem_negocio_no_mes' in falhas
+    h_falha = any(f.startswith('h_') for f in falhas)
+    est = ESTATUTO_DA_LINHA.get(k)
+    j = janelas.get(k)
+    direito, leitura, docs = 'nao_era_preciso' if not h_falha else 'sem_prova', '', []
+    if h_falha:
+        if est is None:
+            leitura = SEM_ESTATUTO.get(r['company_id'], 'nenhum Estatuto Social vigente no mês no IPE')
+        else:
+            leitura = DIREITO[est]
+            docs.append(est)
+            limpa = j is not None and int(j['n_que_contam']) == 0
+            direito = 'provado_pelo_estatuto_sem_reforma_no_ipe' if limpa else 'estatuto_sem_multiplo_mas_possivel_reforma_na_janela'
+    if k in DESMENTE:
+        grupo = '1'
+        q_doc, dq, expl = DESMENTE[k]
+        sub = 'quantidade_desmentida_pelo_documento'
+        docs += [d for d in dq if d not in docs]
+    else:
+        resta = []
+        if b2:
+            resta.append('b2: a mais líquida não negociou no mês (o motor usa o último preço da janela; não se libera)')
+        if h_falha and direito != 'provado_pelo_estatuto_sem_reforma_no_ipe':
+            resta.append('direito: ' + (leitura if est is None else f'{direito} ({j["janela"] if j else ""}: {j["n_que_contam"] if j else "?"} entregas que contam)'))
+        if any(f.startswith('e_') or f.startswith('f_') for f in falhas):
+            resta.append(FICA.get(k, 'quantidade: ' + r['subgrupo']))
+        elif k in FICA:
+            resta.append(FICA[k])
+        grupo = '3' if resta else '2'
+        sub = '; '.join(resta) if resta else 'mesma_base_por_acao_provada (direito pelo estatuto vigente, sem reforma no IPE na janela)'
+        expl, q_doc = '', None
+    efeito, antes, depois, var = None, None, None, None
+    if grupo == '1':
+        t = linha_tab['v2_24_bruta'][k]
+        antes = t['me_documental']
+        muda = {}
+        for cl, qd in q_doc.items():
+            ql = t[f'q_{cl}'] or 0.0
+            if abs(qd - ql) >= 1:
+                p = t[f'p_{cl}'] if t.get(f'p_{cl}') is not None else (t[f'me_{cl}'] / ql if ql else None)
+                if p is None:  # a classe sem preço próprio é avaliada pelo preço que a linha usa para ela; sem nenhum, o da mais líquida
+                    p = t['preco_mais_liquida']
+                muda[cl] = (ql, qd, p)
+        depois = antes + sum((qd - ql) * p for ql, qd, p in muda.values())
+        var = depois / antes - 1
+        efeito = depois - antes
+        v15 = linha_tab['v15_3'].get(k)
+        shas = [doc(d)['sha256'] for d in docs if d in idx]
+        erros.append({'company_id': k[0], 'ano_mes': k[1], 'antes': antes, 'depois': depois,
+                      'documento': ' | '.join(doc(d)['documento'] for d in docs if d in idx), 'sha256': ' | '.join(shas),
+                      'motivo': ('quantidade_desmentida_pelo_documento (conferência O3, grupo 1): '
+                                 + '; '.join(f'{cl}: a linha tem {fmt(ql)}, o documento dá {fmt(qd)}' for cl, (ql, qd, p) in muda.items())
+                                 + f'. {expl} O depois troca a quantidade das classes corrigidas e mantém o preço de cada uma na linha; variação {var:+.4%}.'),
+                      'camada': CAMADA, '_v15_3_antes': v15['me_documental'] if v15 else None, '_classes': json.dumps({cl: [ql, qd, p] for cl, (ql, qd, p) in muda.items()})})
+    entregue = None
+    if grupo == '2':
+        entregue = all(doc(d)['entrega'] <= f"{k[1]}-31" for d in docs)
+        cr = crit[k]
+        d0 = doc(est)
+        cot = [{'arquivo': a, 'sha256': s} for a, s in zip(r_c.split(';'), s_c.split(';'))] if (r_c := cr.get('cotahist_arquivos')) and (s_c := cr.get('cotahist_sha256')) else None
+        if cot is None:
+            raise SystemExit(f'sem cotahist no critério: {k}')
+        e = {'company_id': k[0], 'ano_mes': k[1],
+             'documento': f"{d0['documento']} | {cr['cotahist_arquivos'].replace(';', ' e ')} (FATCOT e ESPECI)",
+             'sha256': d0['sha256'],
+             'motivo': (f"Mesma base por ação: fator de cotação {cr['a_fatcot']} na janela; o preço de referência ({cr['preco_de_referencia']}) é o da "
+                        f"{cr['mais_liquida'].split(' (')[0]}, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. "
+                        f"Quantidades das classes do mesmo documento, sem reconstrução: {cr['documento_da_quantidade']}; o estatuto dá as mesmas. "
+                        f"Direito das classes pelo {est}, vigente no mês: {DIREITO[est]}; sem reforma do estatuto no IPE na janela {j['janela']}."),
+             'cotahist': cot, 'documento_da_quantidade': cr['documento_da_quantidade'], 'classes_que_mudam': cr['classes_que_mudam'],
+             'variacao': round(float(cr['variacao']), 6), 'listas': r['listas'].split(';'),
+             'tipo_de_prova': 'criterios_a_h + direito: estatuto_vigente_sem_reforma_no_ipe', 'entregue_ate_o_mes': entregue,
+             'ipe': {'zips': sorted({f'ipe_cia_aberta_{y}.zip' for y in range(int(j['janela'][:4]), int(k[1][:4]) + 1)}),
+                     'sha256': [ipe_sha[str(y)]['sha256'] for y in range(int(j['janela'][:4]), int(k[1][:4]) + 1)],
+                     'janela': j['janela'], 'entregas_que_contam': []}}
+        proposta.append(e)
+    saida.append({'company_id': k[0], 'ano_mes': k[1], 'listas': r['listas'], 'grupo_o': '3', 'subgrupo_o': r['subgrupo'], 'falhas_o3': r['falhas_o3'],
+                  'grupo_o3': grupo, 'subgrupo_o3': sub, 'direito_o3': direito, 'leitura_do_estatuto': leitura,
+                  'estatuto_vigente': est or '', 'janela_ipe': j['janela'] if j else '', 'entregas_que_contam': int(j['n_que_contam']) if j else None,
+                  'documentos_o3': ' | '.join(doc(d)['documento'] for d in docs if d in idx), 'sha256_o3': ' | '.join(doc(d)['sha256'] for d in docs if d in idx),
+                  'explicacao_quantidade': expl, 'entregue_ate_o_mes': entregue, 'me_documental_v2_24_bruta': antes, 'me_com_o_documento': depois,
+                  'variacao_com_o_documento': var, 'mais_liquida': r['mais_liquida'], 'classes_que_mudam': r['classes_que_mudam'], 'variacao_da_trava': r['variacao']})
+t = pl.DataFrame(saida, infer_schema_length=None).sort('company_id', 'ano_mes')
+t.write_csv(S / 'classificacao_o3.csv')
+pl.DataFrame(erros, infer_schema_length=None).sort('company_id', 'ano_mes').write_csv(S / 'erro_provado_proposto_o3_com_controle.csv')
+pl.DataFrame(erros, infer_schema_length=None).sort('company_id', 'ano_mes').select('company_id', 'ano_mes', 'antes', 'depois', 'documento', 'sha256', 'motivo', 'camada').write_csv(S / 'erro_provado_proposto_o3.csv')
+(S / 'proposta_liquidez_conferida_o3.json').write_text(json.dumps({
+    'id': 'liquidez_conferida_proposta_o3_20261210', 'data': '2026-12-10',
+    'nota': ('PROPOSTA da parte O3 da conferência, não aplicada. Só as linhas do grupo 3 da parte O que ganharam prova da mesma base por ação com '
+             'documento baixado do RAD: o direito das classes pelo estatuto social vigente no mês, sem reforma do estatuto no IPE entre a assembleia '
+             'que o aprovou e o fim do mês (a mesma regra da parte O). O campo sha256 é o do estatuto citado em documento. Critérios e evidência: '
+             'data/audits/conferencia_20261209/pc/parte_o3/LEIA_ME.md e classificacao_o3.csv.'),
+    'conferidas': proposta}, ensure_ascii=False, indent=1), 'utf8')
+pl.Config.set_tbl_rows(80); pl.Config.set_tbl_width_chars(220); pl.Config.set_fmt_str_lengths(60)
+print(t.group_by('grupo_o3').len().sort('grupo_o3'))
+print(t.filter(c('grupo_o3') != '3').select('company_id', 'ano_mes', 'grupo_o3', 'variacao_com_o_documento', 'me_documental_v2_24_bruta', 'me_com_o_documento'))
+print(t.filter(c('grupo_o3') == '3').group_by('company_id').agg(pl.len(), c('subgrupo_o3').first().str.slice(0, 120)).sort('company_id'))
+print('pico MB', round(psutil.Process().memory_info().peak_wset / 2**20, 1))
