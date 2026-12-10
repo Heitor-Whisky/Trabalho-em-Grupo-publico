@@ -1,0 +1,1102 @@
+{
+ "commit_master": "76629e4ae9c6cf48a84ed6a6a815b49bec7fe2c9",
+ "commit_branch_pr30": "631ed00331379a12da968c39297d5fd02661820f",
+ "registro_master": 372,
+ "liberadas_da_trava": 140,
+ "regra_liquidez": "liquidez_classe_20261209c",
+ "tolerancia_antes": 1e-06,
+ "versoes": {
+  "material": {
+   "linhas_propostas": 9,
+   "registro_com_a_proposta": 381,
+   "leitor": "ok",
+   "tabelas": {
+    "v15_3": {
+     "fix_da_camada": 9,
+     "ja_na_base": 0,
+     "divergentes": [],
+     "ainda_nao_aplicavel": 0,
+     "divergentes_de_outras_camadas_nesta_tabela": 3,
+     "trava_sem_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 41,
+      "liquidez_classe_queda_acima_do_limite": 34
+     },
+     "trava_com_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 32,
+      "liquidez_classe_queda_acima_do_limite": 34
+     },
+     "linhas": [
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-03",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_008192",
+       "ano_mes": "2015-04",
+       "situacao_o2": "sem_erro_na_linha",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_011070",
+       "ano_mes": "2015-09",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-10",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "fora_da_trava",
+       "liquidez_com_o_registro": "fora_da_trava"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-11",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "fora_da_trava",
+       "liquidez_com_o_registro": "fora_da_trava"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-10",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-11",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-12",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-01",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-02",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014869",
+       "ano_mes": "2020-05",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-08",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-09",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      }
+     ]
+    },
+    "v2_24_bruta": {
+     "fix_da_camada": 9,
+     "ja_na_base": 0,
+     "divergentes": [],
+     "ainda_nao_aplicavel": 0,
+     "divergentes_de_outras_camadas_nesta_tabela": 4,
+     "trava_sem_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 41,
+      "liquidez_classe_queda_acima_do_limite": 36
+     },
+     "trava_com_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 32,
+      "liquidez_classe_queda_acima_do_limite": 36
+     },
+     "linhas": [
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-03",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_008192",
+       "ano_mes": "2015-04",
+       "situacao_o2": "sem_erro_na_linha",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_011070",
+       "ano_mes": "2015-09",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-10",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-11",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-10",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-11",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-12",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-01",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-02",
+       "situacao_o2": "corrige",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014869",
+       "ano_mes": "2020-05",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-08",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-09",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      }
+     ]
+    }
+   }
+  },
+  "com_minima": {
+   "linhas_propostas": 14,
+   "registro_com_a_proposta": 386,
+   "leitor": "ok",
+   "tabelas": {
+    "v15_3": {
+     "fix_da_camada": 14,
+     "ja_na_base": 0,
+     "divergentes": [],
+     "ainda_nao_aplicavel": 0,
+     "divergentes_de_outras_camadas_nesta_tabela": 3,
+     "trava_sem_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 41,
+      "liquidez_classe_queda_acima_do_limite": 34
+     },
+     "trava_com_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 30,
+      "liquidez_classe_queda_acima_do_limite": 31
+     },
+     "linhas": [
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-03",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_008192",
+       "ano_mes": "2015-04",
+       "situacao_o2": "sem_erro_na_linha",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_011070",
+       "ano_mes": "2015-09",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-10",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "fora_da_trava",
+       "liquidez_com_o_registro": "fora_da_trava"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-11",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "fora_da_trava",
+       "liquidez_com_o_registro": "fora_da_trava"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-10",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014869",
+       "ano_mes": "2020-05",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-08",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-09",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      }
+     ]
+    },
+    "v2_24_bruta": {
+     "fix_da_camada": 14,
+     "ja_na_base": 0,
+     "divergentes": [],
+     "ainda_nao_aplicavel": 0,
+     "divergentes_de_outras_camadas_nesta_tabela": 4,
+     "trava_sem_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 41,
+      "liquidez_classe_queda_acima_do_limite": 36
+     },
+     "trava_com_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 30,
+      "liquidez_classe_queda_acima_do_limite": 33
+     },
+     "linhas": [
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-03",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_008192",
+       "ano_mes": "2015-04",
+       "situacao_o2": "sem_erro_na_linha",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_011070",
+       "ano_mes": "2015-09",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-10",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-11",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_queda_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-10",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014869",
+       "ano_mes": "2020-05",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-08",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-09",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      }
+     ]
+    }
+   }
+  },
+  "com_sem_efeito": {
+   "linhas_propostas": 19,
+   "registro_com_a_proposta": 391,
+   "leitor": "ok",
+   "tabelas": {
+    "v15_3": {
+     "fix_da_camada": 17,
+     "ja_na_base": 0,
+     "divergentes": [
+      [
+       "BR_CVM_012696",
+       "2026-10",
+       "valor_da_base_nao_e_antes_nem_depois",
+       35648389.6,
+       37617824.0
+      ]
+     ],
+     "ainda_nao_aplicavel": 1,
+     "divergentes_de_outras_camadas_nesta_tabela": 3,
+     "trava_sem_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 41,
+      "liquidez_classe_queda_acima_do_limite": 34
+     },
+     "trava_com_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 27,
+      "liquidez_classe_queda_acima_do_limite": 31
+     },
+     "linhas": [
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-03",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_008192",
+       "ano_mes": "2015-04",
+       "situacao_o2": "sem_erro_na_linha",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_011070",
+       "ano_mes": "2015-09",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-10",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "divergente:valor_da_base_nao_e_antes_nem_depois",
+       "liquidez_sem_o_registro": "fora_da_trava",
+       "liquidez_com_o_registro": "fora_da_trava"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-11",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "ainda_nao_aplicavel",
+       "liquidez_sem_o_registro": "fora_da_trava",
+       "liquidez_com_o_registro": "fora_da_trava"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-10",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014869",
+       "ano_mes": "2020-05",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-08",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-09",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      }
+     ]
+    },
+    "v2_24_bruta": {
+     "fix_da_camada": 19,
+     "ja_na_base": 0,
+     "divergentes": [],
+     "ainda_nao_aplicavel": 0,
+     "divergentes_de_outras_camadas_nesta_tabela": 4,
+     "trava_sem_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 41,
+      "liquidez_classe_queda_acima_do_limite": 36
+     },
+     "trava_com_o_registro": {
+      "liquidez_classe_alta_acima_do_limite": 27,
+      "liquidez_classe_queda_acima_do_limite": 31
+     },
+     "linhas": [
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_000094",
+       "ano_mes": "2017-03",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_008192",
+       "ano_mes": "2015-04",
+       "situacao_o2": "sem_erro_na_linha",
+       "registro": "fora_da_proposta",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_alta_acima_do_limite"
+      },
+      {
+       "company_id": "BR_CVM_011070",
+       "ano_mes": "2015-09",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-10",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_012696",
+       "ano_mes": "2026-11",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-10",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2020-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014362",
+       "ano_mes": "2021-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_queda_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-11",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2016-12",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-01",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014605",
+       "ano_mes": "2017-02",
+       "situacao_o2": "corrige",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_014869",
+       "ano_mes": "2020-05",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-08",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      },
+      {
+       "company_id": "BR_CVM_017949",
+       "ano_mes": "2020-09",
+       "situacao_o2": "sem_efeito_no_valor",
+       "registro": "aplica",
+       "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+       "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "pico_MB": 367.3
+}
