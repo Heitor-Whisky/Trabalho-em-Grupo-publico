@@ -1,0 +1,59 @@
+"""Parte P2.3: relê os 1.180 trimestres substituídos das 742 células da F2 com marketdata.services.version_in_force.reread do cwd (master ou PR 35)
+e a trava da P2.1 da mesma árvore, como a J2; recompõe as células pelo mesmo método. Grava trimestres (valor, causa, provas com proven_by, filed e
+after) e células em <saida>. Uso: cd <árvore>; python p2_3_reler.py <saida>"""
+import json, sys, time
+from decimal import Decimal
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.services import version_in_force as vif
+OUT = Path(sys.argv[1])
+F2 = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_f2'); H = Path('C:/motor_execucoes/conferencia_20261209/saida/parte_h')
+RR = json.loads((OUT / 'trava.json').read_text('utf8'))['reread_in_force']
+Q = pl.read_csv(F2 / 'f2_2_trimestres_substituidos.csv', infer_schema_length=0)
+CELLS = pl.read_csv(F2 / 'f2_2_celulas_com_documento_na_trava.csv', infer_schema_length=0).filter((pl.col('decision') == 'selected') & (pl.col('barrada_408') == 'true'))
+CALC = {k: json.loads(c) for k, c in pl.read_parquet(F2 / 'celulas_barradas_408.parquet').iter_rows()}
+TR = pl.read_parquet(F2 / 'trimestres_trilha_408.parquet')
+TEXT = {(r['company_id'], r['reference_date'], r['variable'], r['consolidated'], r['knowledge_date'], r['sha']): r['calculation_json'] for r in TR.iter_rows(named=True)}
+HC = {r['k']: r for r in pl.read_csv(H / 'h2_celulas.csv', infer_schema_length=0).iter_rows(named=True)}
+rows, t0 = [], time.perf_counter()
+for r in Q.iter_rows(named=True):
+    k, q, cutoff = r['k'], r['quarter'], r['cutoff']
+    comp = [x for x in CALC[k]['accepted_quarters_candidate']['components'] if x['reference_date'][:10] == q][0]
+    text = TEXT.get((comp['company_id'], comp['reference_date'][:10], comp['variable'], bool(comp['consolidated']), str(comp['knowledge_date'])[:10], comp['lineage_sha256']))
+    rec = {'k': k, 'quarter': q, 'cutoff': cutoff}
+    try:
+        val, origins, docs, changed, proofs = vif.reread(comp, text, RR, cutoff)
+        rec.update(relido=str(val), causa=None, origens=json.dumps(origins), documentos=json.dumps(docs), linhas_mudadas=json.dumps(changed),
+                   provas=json.dumps(proofs, ensure_ascii=False, sort_keys=True), n_provas=len(proofs))
+    except vif.NotReread as e:
+        rec.update(relido=None, causa=e.args[0], origens=None, documentos=None, linhas_mudadas=None, provas=None, n_provas=0)
+    rows.append(rec)
+elapsed = time.perf_counter() - t0
+T = pl.DataFrame(rows, infer_schema_length=None)
+T.write_csv(OUT / 'p2_3_trimestres.csv')
+by = {}
+for r in rows:
+    by.setdefault(r['k'], {})[r['quarter']] = r
+crow = []
+for k in CELLS['k']:
+    total, ok, causes = Decimal(0), True, []
+    for c in CALC[k]['accepted_quarters_candidate']['components']:
+        q = c['reference_date'][:10]
+        if q in by.get(k, {}):
+            if by[k][q]['relido'] is None:
+                ok = False; causes.append(by[k][q]['causa']); continue
+            total += Decimal(by[k][q]['relido'])
+        else:
+            total += Decimal(c['value_decimal'])
+    h = HC.get(k) or {}
+    crow.append({'k': k, 'na_base': h.get('na_base'), 'liberada': ok, 'liberada_H': h.get('liberada_H') == 'true', 'causas': ';'.join(sorted(set(causes))),
+                 'soma_relida': str(total) if ok else None})
+C = pl.DataFrame(crow, infer_schema_length=None)
+C.write_csv(OUT / 'p2_3_celulas.csv')
+res = {'trimestres': T.height, 'relidos': T['relido'].is_not_null().sum(), 'causas': dict(T.group_by('causa').len().drop_nulls().iter_rows()),
+       'celulas': C.height, 'liberadas': int(C['liberada'].sum()), 'liberadas_na_base': C.filter(pl.col('liberada') & (pl.col('na_base') == 'true')).height,
+       'divergem_de_H': C.filter(pl.col('liberada') != pl.col('liberada_H')).height,
+       'ms_por_trimestre': round(1000 * elapsed / T.height, 3), 'pico_MB': psutil.Process().memory_info().peak_wset // 2**20}
+(OUT / 'resumo_p2_3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, default=str))

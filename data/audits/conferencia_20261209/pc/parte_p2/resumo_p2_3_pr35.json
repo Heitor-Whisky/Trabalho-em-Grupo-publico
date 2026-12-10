@@ -1,0 +1,16 @@
+{
+ "trimestres": 1180,
+ "relidos": 641,
+ "causas": {
+  "unchanged_side_of_difference_without_later_row_at_cutoff": 406,
+  "unchanged_side_of_difference_differs_in_later_document": 107,
+  "both_sides_restated_later_document_differs": 24,
+  "calculation_node_unknown": 2
+ },
+ "celulas": 742,
+ "liberadas": 217,
+ "liberadas_na_base": 146,
+ "divergem_de_H": 18,
+ "ms_por_trimestre": 0.053,
+ "pico_MB": 418
+}

@@ -1,0 +1,45 @@
+"""Parte P2.1: monta a trava como o update._revenue_breaks (flow_rows sobre as seis tabelas de contas da rodada4, superseded, in_force, proofs,
+guard), com o código do cwd (master 9e80466 ou PR 35 7330511), e o contrato de reintegração da rodada4 com ela. Mede o tempo de cada passo (melhor de
+3 para o preparo inteiro), a memória, os bytes da trava e do contrato (compacto e indent=1) e as listas e entradas. Grava a trava e o contrato em
+<saida>. Só leitura nas entradas. Uso: cd <árvore>; python p2_1_trava.py <saida>"""
+import copy, json, sys, time
+from collections import Counter
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.live import superseded
+from marketdata.live.update import STAGES, VARIANTS
+
+OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+proc = psutil.Process()
+rule = superseded.settings(Path('.'))
+docs = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+TABLES = [INS / f'{stage}_candidate_accounts_v17{suffix}.parquet' for suffix in VARIANTS.values() for stage in STAGES]
+voltas = []
+for _ in range(3):
+    t = {}
+    s = time.perf_counter(); flows = superseded.flow_rows(TABLES, docs, rule); t['flow_rows'] = time.perf_counter() - s
+    s = time.perf_counter(); rep = superseded.superseded(docs, flows, rule); t['superseded'] = time.perf_counter() - s
+    s = time.perf_counter(); inf = superseded.in_force(docs, flows, rep, rule); t['in_force'] = time.perf_counter() - s
+    s = time.perf_counter(); pr = superseded.proofs(TABLES, docs, flows, inf, rule); t['proofs'] = time.perf_counter() - s
+    inf['proofs'] = pr
+    s = time.perf_counter(); G = superseded.guard(rep, rule, inf); t['guard'] = time.perf_counter() - s
+    t['total'] = sum(t.values()); voltas.append(t)
+res = {'segundos_melhor_de_3': {k: round(min(v[k] for v in voltas), 3) for k in voltas[0]}, 'segundos_voltas_total': [round(v['total'], 3) for v in voltas],
+       'pico_MB': proc.memory_info().peak_wset // 2**20, 'version': G['version']}
+lens = [len(x) for x in pr['lists']]
+res['proofs'] = {'linhas_em_of': len(pr['of']), 'listas': len(pr['lists']), 'entradas_nas_listas': sum(lens), 'listas_vazias': lens.count(0),
+                 'tamanho_das_listas': dict(sorted(Counter(lens).items())), 'linhas_por_lista_max': max(Counter(pr['of'].values()).values()) if pr['of'] else 0,
+                 'listas_usadas_em_of': len(set(pr['of'].values())), 'entradas_ambiguas': sum(1 for x in pr['lists'] for e in x if e[1] is None),
+                 'bytes_proofs_compacto': len(json.dumps(pr).encode()), 'bytes_proofs_indent1': len(json.dumps(pr, ensure_ascii=False, indent=1).encode())}
+A = json.loads((INS / 'dependency_contract_reintegracao_v17.json').read_text('utf8'))
+B = copy.deepcopy(A); B['accepted_quarters']['superseded_version_guard'] = G
+res['bytes'] = {'trava_compacto': len(json.dumps(G).encode()), 'trava_indent1': len(json.dumps(G, ensure_ascii=False, indent=1).encode()),
+                'contrato_sem_trava_compacto': len(json.dumps(A, ensure_ascii=False).encode()), 'contrato_sem_trava_indent1': len(json.dumps(A, ensure_ascii=False, indent=1).encode()),
+                'contrato_compacto': len(json.dumps(B, ensure_ascii=False).encode()), 'contrato_indent1': len(json.dumps(B, ensure_ascii=False, indent=1).encode())}
+(OUT / 'trava.json').write_text(json.dumps(G, sort_keys=True), encoding='utf8')
+(OUT / 'contrato_pit_com_trava.json').write_text(json.dumps(B, ensure_ascii=False), encoding='utf8')
+res['pico_MB_fim'] = proc.memory_info().peak_wset // 2**20
+(OUT / 'resumo_p2_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

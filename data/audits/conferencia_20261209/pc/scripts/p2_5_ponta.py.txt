@@ -1,0 +1,25 @@
+"""Parte P2.5: de ponta a ponta. apply_contract do cwd (master ou PR 35) sobre pit/regeneracao/integration_partitions das quatro companhias da J4
+(015539, 024392, 014346, 022187), com o contrato da rodada4 mais a trava da mesma árvore (P2.1). Grava a saída inteira por companhia e mede a
+leitura do contrato (melhor de 3) e o tempo por linha (melhor de 3). Uso: cd <árvore>; python p2_5_ponta.py <saida>"""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+sys.path.insert(0, '.')
+from marketdata.services.analytical_contract import apply_contract
+from marketdata.services.accepted_quarters import validate_accepted_settings
+OUT = Path(sys.argv[1]); R4 = Path('C:/motor_execucoes/vivo_rodada4')
+lt = []
+for _ in range(3):
+    s = time.perf_counter(); C = json.loads((OUT / 'contrato_pit_com_trava.json').read_text('utf8')); lt.append(time.perf_counter() - s)
+s = time.perf_counter(); validate_accepted_settings(json.loads(json.dumps(C['accepted_quarters']))); val = time.perf_counter() - s
+res = {'leitura_contrato_s': round(min(lt), 3), 'validacao_copia_nova_s': round(val, 3), 'companhias': {}}
+for co in ('BR_CVM_015539', 'BR_CVM_024392', 'BR_CVM_014346', 'BR_CVM_022187'):
+    f0 = pl.read_parquet(R4 / 'pit/regeneracao/integration_partitions' / f'{co}.parquet')
+    tt = []
+    for _ in range(3):
+        s = time.perf_counter(); o, _ = apply_contract(f0.clone(), C); tt.append(time.perf_counter() - s)
+    o.write_parquet(OUT / f'p2_5_{co}.parquet')
+    res['companhias'][co] = {'linhas': f0.height, 'us_por_linha': round(1e6 * min(tt) / f0.height, 1)}
+res['pico_MB'] = psutil.Process().memory_info().peak_wset // 2**20
+(OUT / 'resumo_p2_5.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False))

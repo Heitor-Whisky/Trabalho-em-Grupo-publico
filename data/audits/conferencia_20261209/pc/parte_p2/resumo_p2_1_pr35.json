@@ -1,0 +1,46 @@
+{
+ "segundos_melhor_de_3": {
+  "flow_rows": 0.643,
+  "superseded": 0.238,
+  "in_force": 0.316,
+  "proofs": 3.153,
+  "guard": 0.052,
+  "total": 4.52
+ },
+ "segundos_voltas_total": [
+  4.592,
+  4.52,
+  4.565
+ ],
+ "pico_MB": 2474,
+ "version": "versao_substituida_20261209-63ba73074f98",
+ "proofs": {
+  "linhas_em_of": 37850,
+  "listas": 23999,
+  "entradas_nas_listas": 46721,
+  "listas_vazias": 1,
+  "tamanho_das_listas": {
+   "0": 1,
+   "1": 7044,
+   "2": 12420,
+   "3": 3620,
+   "4": 620,
+   "5": 267,
+   "6": 27
+  },
+  "linhas_por_lista_max": 5269,
+  "listas_usadas_em_of": 23999,
+  "entradas_ambiguas": 0,
+  "bytes_proofs_compacto": 7346976,
+  "bytes_proofs_indent1": 8501096
+ },
+ "bytes": {
+  "trava_compacto": 9353290,
+  "trava_indent1": 11578235,
+  "contrato_sem_trava_compacto": 316225,
+  "contrato_sem_trava_indent1": 346648,
+  "contrato_compacto": 9669545,
+  "contrato_indent1": 12735295
+ },
+ "pico_MB_fim": 2474
+}

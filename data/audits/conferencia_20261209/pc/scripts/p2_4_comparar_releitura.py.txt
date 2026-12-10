@@ -1,0 +1,25 @@
+"""Parte P2.4: a releitura do master e a do PR 35, trimestre a trimestre (valor, causa, origens, documentos, linhas que mudaram e provas com
+proven_by, filed e after) e célula a célula (liberada, causas, soma). Só leitura."""
+import json
+from pathlib import Path
+import polars as pl
+B = Path('C:/motor_execucoes/trava_provas_20261210/saida_p2')
+res = {}
+for nome, chave in (('p2_3_trimestres.csv', ['k', 'quarter']), ('p2_3_celulas.csv', ['k'])):
+    m, p = (pl.read_csv(B / t / nome, infer_schema_length=0).sort(chave) for t in ('master', 'pr35'))
+    j = m.join(p, on=chave, how='full', suffix='_pr', coalesce=True)
+    cols = [c for c in m.columns if c not in chave]
+    dif = {c: j.filter(pl.col(c).ne_missing(pl.col(c + '_pr'))).height for c in cols}
+    res[nome] = {'linhas': [m.height, p.height], 'identico': m.equals(p), 'diferencas_por_coluna': dif}
+T = pl.read_csv(B / 'master/p2_3_trimestres.csv', infer_schema_length=0)
+prov = [p for x in T['provas'].drop_nulls() for p in json.loads(x)]
+res['trilha_unchanged_side_proven'] = {'trimestres_com_prova': T.filter(pl.col('n_provas').cast(pl.Int64) > 0).height, 'provas': len(prov),
+                                       'proven_by_distintos': len({p['proven_by'] for p in prov})}
+C = pl.read_csv(B / 'master/p2_3_celulas.csv', infer_schema_length=0)
+res['celulas'] = {'total': C.height, 'liberadas': C.filter(pl.col('liberada') == 'true').height, 'barradas': C.filter(pl.col('liberada') == 'false').height,
+                  'causas_das_barradas': dict(C.filter(pl.col('liberada') == 'false').group_by('causas').len().sort('len', descending=True).iter_rows()),
+                  'liberadas_H_mas_barradas_aqui': C.filter((pl.col('liberada_H') == 'true') & (pl.col('liberada') == 'false')).height,
+                  'causas_dessas': dict(C.filter((pl.col('liberada_H') == 'true') & (pl.col('liberada') == 'false')).group_by('causas').len().iter_rows()),
+                  'barradas_H_mas_liberadas_aqui': C.filter((pl.col('liberada_H') == 'false') & (pl.col('liberada') == 'true')).height}
+(B / 'resumo_p2_4.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

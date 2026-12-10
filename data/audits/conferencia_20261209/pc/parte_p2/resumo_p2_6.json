@@ -1,0 +1,106 @@
+{
+ "versao_master": "versao_substituida_20261209-a320af96e36d",
+ "versao_pr": "versao_substituida_20261209-63ba73074f98",
+ "companhias": {
+  "BR_CVM_015539": {
+   "linhas": [
+    10206,
+    10206
+   ],
+   "colunas_iguais": true,
+   "diferencas_brutas": {
+    "calculation_json": 263,
+    "ttm_policy_sha256": 10206
+   },
+   "ttm_policy_sha256": [
+    [
+     "49603fabd26e9ef0109377867d4af6ecb9d0661d5e0802daf0368546e0452bd3"
+    ],
+    [
+     "706fd1e09b131fe608ddfcfa5c1e4f153bf6280a0731bc11486a60b93f25c176"
+    ]
+   ],
+   "calculation_json_com_a_versao_do_master_trocada": 154,
+   "calculation_json_normalizado_diferente": 0,
+   "linhas_com_versao_da_trava_no_calculation_json": 126,
+   "outras_colunas_diferentes": {},
+   "value_decimal_igual": true,
+   "formula_igual": true
+  },
+  "BR_CVM_024392": {
+   "linhas": [
+    5832,
+    5832
+   ],
+   "colunas_iguais": true,
+   "diferencas_brutas": {
+    "calculation_json": 96,
+    "ttm_policy_sha256": 5832
+   },
+   "ttm_policy_sha256": [
+    [
+     "49603fabd26e9ef0109377867d4af6ecb9d0661d5e0802daf0368546e0452bd3"
+    ],
+    [
+     "706fd1e09b131fe608ddfcfa5c1e4f153bf6280a0731bc11486a60b93f25c176"
+    ]
+   ],
+   "calculation_json_com_a_versao_do_master_trocada": 60,
+   "calculation_json_normalizado_diferente": 0,
+   "linhas_com_versao_da_trava_no_calculation_json": 36,
+   "outras_colunas_diferentes": {},
+   "value_decimal_igual": true,
+   "formula_igual": true
+  },
+  "BR_CVM_014346": {
+   "linhas": [
+    10206,
+    10206
+   ],
+   "colunas_iguais": true,
+   "diferencas_brutas": {
+    "calculation_json": 103,
+    "ttm_policy_sha256": 10206
+   },
+   "ttm_policy_sha256": [
+    [
+     "49603fabd26e9ef0109377867d4af6ecb9d0661d5e0802daf0368546e0452bd3"
+    ],
+    [
+     "706fd1e09b131fe608ddfcfa5c1e4f153bf6280a0731bc11486a60b93f25c176"
+    ]
+   ],
+   "calculation_json_com_a_versao_do_master_trocada": 63,
+   "calculation_json_normalizado_diferente": 0,
+   "linhas_com_versao_da_trava_no_calculation_json": 44,
+   "outras_colunas_diferentes": {},
+   "value_decimal_igual": true,
+   "formula_igual": true
+  },
+  "BR_CVM_022187": {
+   "linhas": [
+    10206,
+    10206
+   ],
+   "colunas_iguais": true,
+   "diferencas_brutas": {
+    "calculation_json": 116,
+    "ttm_policy_sha256": 10206
+   },
+   "ttm_policy_sha256": [
+    [
+     "49603fabd26e9ef0109377867d4af6ecb9d0661d5e0802daf0368546e0452bd3"
+    ],
+    [
+     "706fd1e09b131fe608ddfcfa5c1e4f153bf6280a0731bc11486a60b93f25c176"
+    ]
+   ],
+   "calculation_json_com_a_versao_do_master_trocada": 69,
+   "calculation_json_normalizado_diferente": 0,
+   "linhas_com_versao_da_trava_no_calculation_json": 51,
+   "outras_colunas_diferentes": {},
+   "value_decimal_igual": true,
+   "formula_igual": true
+  }
+ }
+}
