@@ -4,6 +4,8 @@ Esta pasta guarda o EBITDA que 90 companhias e exercícios da base de estudo div
 
 ## O que usar
 
+O contrato e a medição também estão no pacote, em `marketdata/live/ebitda_coleta` (10/12/2026), sem mudar regra; o `atualizar ebitda-divulgado` confere cada linha por ele. Para uma coleta nova, use o do pacote: as cópias de `ferramentas/` ficam como registro da 6a.
+
 | Arquivo | O que é |
 |---|---|
 | `coleta_final/coleta.csv` | A coleta final, uma linha por companhia e exercício (133: 100 titulares e 33 reservas). As faltas trazem o motivo. |

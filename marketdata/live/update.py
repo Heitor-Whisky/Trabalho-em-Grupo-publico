@@ -47,7 +47,8 @@ Part C on the new lines reads the share capital of the CVM open-data FRE of ever
 only read) and the equity of a release known up to the date (decisions D7 and D8).
 
 ebitda-divulgado turns a collection in the contract of the 6a calibration into the catalog of disclosed EBITDA read by the engine's judge between the
-DVA and the DFC D&A and by the last resort inside ebitda_* (marketdata/live/ebitda_divulgado.py; keys disclosed_ebitda_judge and disclosed_ebitda_last_resort of
+DVA and the DFC D&A and by the last resort inside ebitda_* (marketdata/live/ebitda_divulgado.py; every line of the collection must pass the contract of
+marketdata/live/ebitda_coleta first; keys disclosed_ebitda_judge and disclosed_ebitda_last_resort of
 the dictionary, key disclosed_ebitda_judge of the configuration). It changes no value.
 """
 import hashlib
