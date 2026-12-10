@@ -1,0 +1,173 @@
+{
+ "id": "liquidez_conferida_proposta_o4b_20261210",
+ "data": "2026-12-10",
+ "nota": "PROPOSTA da parte O4b da conferência (só as linhas novas além das 7 da O4, já no master eac7b28; IPE desde 2006), não aplicada. Só as linhas que a O3 deixou no grupo 3 e que ganharam prova da mesma base por ação com as duas regras decididas pelo pesquisador em 10/12/2026: (1) o estatuto seguinte no IPE com o mesmo texto de direitos das classes que o vigente faz a janela entre os dois não barrar; (2) a assembleia da janela que só trata de capital ou grupamento não barra se a ata mostra o artigo das vantagens das classes intacto. O campo sha256 é o do estatuto vigente citado em documento; os outros documentos do direito estão em sha256_dos_documentos_do_direito. Critérios e evidência: data/audits/conferencia_20261209/pc/parte_o4b/LEIA_ME.md.",
+ "conferidas": [
+  {
+   "company_id": "BR_CVM_003549",
+   "ano_mes": "2011-02",
+   "documento": "Estatuto Social 2006-04-26 (IPE 539336), entregue 2016-11-25, RAD (01_003549_24a0a23c.pdf) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (FATCOT e ESPECI)",
+   "sha256": "bec0d701f5a3df2ebd5cda1a0216c0dedc38619ee8ec557949e01d845e413091",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (3.2) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 3764 v5 2010-12-10 | PN FRE 3764 v5 2010-12-10; o estatuto vigente dá as mesmas. Direito das classes pelo Estatuto Social 2006-04-26 (IPE 539336): uma só classe de PN: prioridade num dividendo mínimo de 6% sobre o capital por ação, participação integral e em igualdade com a ON (arts. 10 e 11); sem múltiplo. A janela 2006-04-26 a 2011-02-28 tem entregas no IPE que podiam ser reforma; não barram pela regra 2 (assembleia só de capital ou grupamento, artigo das vantagens intacto na ata), decididas pelo pesquisador em 10/12/2026: as assembleias da janela só tratam de capital ou grupamento e a ata mostra o artigo das vantagens intacto: Ata AGE 2010-03-26, aumento do capital (IPE 236297): ordem do dia: autorização para aumento do capital e alteração do art. 5º (capital); a assembleia não foi instalada por falta de quórum, nada foi deliberado.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 3764 v5 2010-12-10 | PN FRE 3764 v5 2010-12-10",
+   "classes_que_mudam": "ON (SCLO3) passa_a_preco_da_mais_liquida q=480000 11.0000->3.2000, 6 de 11 meses, 0 negócios no mês, último negócio 2011-01-07",
+   "variacao": -0.549296,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 2",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2006-04-26 (IPE 539336), entregue 2016-11-25, RAD (01_003549_24a0a23c.pdf)": "bec0d701f5a3df2ebd5cda1a0216c0dedc38619ee8ec557949e01d845e413091",
+    "Ata AGE 2010-03-26, aumento do capital (IPE 236297), entregue 2010-03-26, RAD (26_003549_ff453818.doc)": "6086ac1e20fe39de0937f203fd1ac251731eb8414192cf135d4ca885c8151891"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2006.zip",
+     "ipe_cia_aberta_2007.zip",
+     "ipe_cia_aberta_2008.zip",
+     "ipe_cia_aberta_2009.zip",
+     "ipe_cia_aberta_2010.zip",
+     "ipe_cia_aberta_2011.zip"
+    ],
+    "sha256": [
+     "fffd6ba50043bd398c0cd2b8cccbf30b0a7e87aa38035869460ccd0948dadc82",
+     "6e16eda661621f0239e2bebf5019a6543283d7730ee5d17454ad7d9fdffffe0b",
+     "4cee1decdbadec1666d4d5ed63ae32ea37976de09924bb09e2162adda3869bd6",
+     "d66358c86301f41b1643eacd771e54d920eff1e318512fe8bfb3a82c142c6696",
+     "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+     "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d"
+    ],
+    "janela": "2006-04-26 a 2011-02-28",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2010-03-26",
+      "data_entrega": "2010-03-08",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Edital de Convocação",
+      "assunto": "Aumento do Capital Social (inciso I, art. 166 da Lei 6404)",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=233088&numSequencia=0&numVersao=0",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2010-03-26",
+      "data_entrega": "2010-03-19",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Proposta da Administração",
+      "assunto": "Aumento do Capital Social (inciso I, art. 166 da Lei 6404)",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=235297&numSequencia=0&numVersao=0",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2010-03-26",
+      "data_entrega": "2010-03-26",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Ata",
+      "assunto": "Aumento do Capital Social (inciso I, art. 166 da Lei 6404)",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=236297&numSequencia=0&numVersao=0",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     }
+    ],
+    "por_que_nao_barram": "regra_2",
+    "ipe_visto_desde": "2006-01-02"
+   }
+  },
+  {
+   "company_id": "BR_CVM_003549",
+   "ano_mes": "2011-03",
+   "documento": "Estatuto Social 2006-04-26 (IPE 539336), entregue 2016-11-25, RAD (01_003549_24a0a23c.pdf) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (FATCOT e ESPECI)",
+   "sha256": "bec0d701f5a3df2ebd5cda1a0216c0dedc38619ee8ec557949e01d845e413091",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (4.04) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 3764 v5 2010-12-10 | PN FRE 3764 v5 2010-12-10; o estatuto vigente dá as mesmas. Direito das classes pelo Estatuto Social 2006-04-26 (IPE 539336): uma só classe de PN: prioridade num dividendo mínimo de 6% sobre o capital por ação, participação integral e em igualdade com a ON (arts. 10 e 11); sem múltiplo. A janela 2006-04-26 a 2011-03-31 tem entregas no IPE que podiam ser reforma; não barram pela regra 2 (assembleia só de capital ou grupamento, artigo das vantagens intacto na ata), decididas pelo pesquisador em 10/12/2026: as assembleias da janela só tratam de capital ou grupamento e a ata mostra o artigo das vantagens intacto: Ata AGE 2010-03-26, aumento do capital (IPE 236297): ordem do dia: autorização para aumento do capital e alteração do art. 5º (capital); a assembleia não foi instalada por falta de quórum, nada foi deliberado.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 3764 v5 2010-12-10 | PN FRE 3764 v5 2010-12-10",
+   "classes_que_mudam": "ON (SCLO3) passa_a_preco_da_mais_liquida q=480000 14.0000->4.0400, 5 de 11 meses, 2 negócios no mês, último negócio 2011-03-04",
+   "variacao": -0.552106,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 2",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2006-04-26 (IPE 539336), entregue 2016-11-25, RAD (01_003549_24a0a23c.pdf)": "bec0d701f5a3df2ebd5cda1a0216c0dedc38619ee8ec557949e01d845e413091",
+    "Ata AGE 2010-03-26, aumento do capital (IPE 236297), entregue 2010-03-26, RAD (26_003549_ff453818.doc)": "6086ac1e20fe39de0937f203fd1ac251731eb8414192cf135d4ca885c8151891"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2006.zip",
+     "ipe_cia_aberta_2007.zip",
+     "ipe_cia_aberta_2008.zip",
+     "ipe_cia_aberta_2009.zip",
+     "ipe_cia_aberta_2010.zip",
+     "ipe_cia_aberta_2011.zip"
+    ],
+    "sha256": [
+     "fffd6ba50043bd398c0cd2b8cccbf30b0a7e87aa38035869460ccd0948dadc82",
+     "6e16eda661621f0239e2bebf5019a6543283d7730ee5d17454ad7d9fdffffe0b",
+     "4cee1decdbadec1666d4d5ed63ae32ea37976de09924bb09e2162adda3869bd6",
+     "d66358c86301f41b1643eacd771e54d920eff1e318512fe8bfb3a82c142c6696",
+     "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+     "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d"
+    ],
+    "janela": "2006-04-26 a 2011-03-31",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2010-03-26",
+      "data_entrega": "2010-03-08",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Edital de Convocação",
+      "assunto": "Aumento do Capital Social (inciso I, art. 166 da Lei 6404)",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=233088&numSequencia=0&numVersao=0",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2010-03-26",
+      "data_entrega": "2010-03-19",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Proposta da Administração",
+      "assunto": "Aumento do Capital Social (inciso I, art. 166 da Lei 6404)",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=235297&numSequencia=0&numVersao=0",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2010-03-26",
+      "data_entrega": "2010-03-26",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Ata",
+      "assunto": "Aumento do Capital Social (inciso I, art. 166 da Lei 6404)",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=236297&numSequencia=0&numVersao=0",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     }
+    ],
+    "por_que_nao_barram": "regra_2",
+    "ipe_visto_desde": "2006-01-02"
+   }
+  }
+ ]
+}

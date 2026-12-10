@@ -1,0 +1,58 @@
+{
+ "master": "eac7b28f",
+ "conferidas_no_master": 148,
+ "novas": 2,
+ "tabelas": {
+  "v15_3": {
+   "trava_antes": {
+    "liquidez_classe_alta_acima_do_limite": 39,
+    "liquidez_classe_queda_acima_do_limite": 28
+   },
+   "trava_depois": {
+    "liquidez_classe_alta_acima_do_limite": 39,
+    "liquidez_classe_queda_acima_do_limite": 26
+   },
+   "linhas_da_proposta_na_trava": 2,
+   "sairam_da_trava": 2,
+   "grupo_3_da_o3_ainda_na_trava_com_o_master": 35,
+   "grupo_3_da_o3_fora_da_trava_com_o_master": [
+    "BR_CVM_012696 2020-11",
+    "BR_CVM_012696 2020-12",
+    "BR_CVM_013854 2022-09",
+    "BR_CVM_013854 2022-10",
+    "BR_CVM_013854 2023-03",
+    "BR_CVM_013854 2024-01",
+    "BR_CVM_013854 2024-07"
+   ]
+  },
+  "v2_24_bruta": {
+   "trava_antes": {
+    "liquidez_classe_alta_acima_do_limite": 39,
+    "liquidez_classe_queda_acima_do_limite": 30
+   },
+   "trava_depois": {
+    "liquidez_classe_alta_acima_do_limite": 39,
+    "liquidez_classe_queda_acima_do_limite": 28
+   },
+   "linhas_da_proposta_na_trava": 2,
+   "sairam_da_trava": 2,
+   "grupo_3_da_o3_ainda_na_trava_com_o_master": 35,
+   "grupo_3_da_o3_fora_da_trava_com_o_master": [
+    "BR_CVM_012696 2020-11",
+    "BR_CVM_012696 2020-12",
+    "BR_CVM_013854 2022-09",
+    "BR_CVM_013854 2022-10",
+    "BR_CVM_013854 2023-03",
+    "BR_CVM_013854 2024-01",
+    "BR_CVM_013854 2024-07"
+   ]
+  }
+ },
+ "pico_MB": 1171.9,
+ "erro_provado_proposto_o4b.csv": {
+  "linhas": 0
+ },
+ "erro_provado_menor_que_0_01_o4b.csv": {
+  "linhas": 0
+ }
+}

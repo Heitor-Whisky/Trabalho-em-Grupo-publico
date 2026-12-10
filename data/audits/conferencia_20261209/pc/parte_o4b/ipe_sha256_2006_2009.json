@@ -1,0 +1,26 @@
+{
+ "2006": {
+  "arquivo": "ipe_cia_aberta_2006.zip",
+  "sha256": "fffd6ba50043bd398c0cd2b8cccbf30b0a7e87aa38035869460ccd0948dadc82",
+  "bytes": 456142,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2006.zip"
+ },
+ "2007": {
+  "arquivo": "ipe_cia_aberta_2007.zip",
+  "sha256": "6e16eda661621f0239e2bebf5019a6543283d7730ee5d17454ad7d9fdffffe0b",
+  "bytes": 652369,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2007.zip"
+ },
+ "2008": {
+  "arquivo": "ipe_cia_aberta_2008.zip",
+  "sha256": "4cee1decdbadec1666d4d5ed63ae32ea37976de09924bb09e2162adda3869bd6",
+  "bytes": 688872,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2008.zip"
+ },
+ "2009": {
+  "arquivo": "ipe_cia_aberta_2009.zip",
+  "sha256": "d66358c86301f41b1643eacd771e54d920eff1e318512fe8bfb3a82c142c6696",
+  "bytes": 735557,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2009.zip"
+ }
+}
