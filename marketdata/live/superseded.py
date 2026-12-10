@@ -196,8 +196,10 @@ PARTNER_DAYS = 366
 def proofs(tables: list, documents: pl.DataFrame, accounts: pl.DataFrame, reread: dict, rule: dict) -> dict:
     """What proves the side of a difference of two periods that a later version did not change (marketdata/services/version_in_force.py):
     - ``lists``: one list per account and window, [[filing date, value, canonical_id], ...] by date, of the rows of that account and window in
-      every document of the company (the row's own document too), available and with a filing date. On one date the document with the highest
-      version counts; when it has the name more than once in the section, with different codes or values, the entry is [date, None, None];
+      every document of the company (the row's own document too), available and with a filing date after the first later version of a document
+      of the guard of the company (an earlier row cannot prove: the proof is filed after the version in force of the side that changed). On one
+      date the document with the highest version counts; when it has the name more than once in the section, with different codes or values,
+      the entry is [date, None, None]. Equal lists are kept once (rows whose list is empty share one);
     - ``of``: canonical_id -> index of its list, for the current-exercise rows of the documents of the company with a reference date less than a
       year from a document of the guard, in the accounts that change in the guard.
     The same account is the statement, the scope, the section of the code (its two first levels) and the name without accents or case, not the
@@ -230,7 +232,13 @@ def proofs(tables: list, documents: pl.DataFrame, accounts: pl.DataFrame, reread
     by_window = {}
     for r in rows.filter((pl.col("quality_status") == "available") & pl.col("analytic_value").is_not_null() & pl.col("filing_date").is_not_null()).iter_rows(named=True):
         by_window.setdefault(tuple(r[c] for c in window), {}).setdefault(r["filing_date"], []).append(r)
-    lists, index, of = [], {}, {}
+    # the side that did not change is proven only by a row filed after the version in force of the side that changed, a later version of a
+    # document of the guard of the same company (version_in_force: "depois" estrito); a row filed on or before the first of them proves nothing
+    first = {}
+    for key, later in reread["versions"].items():
+        for filed, _ in later:
+            first[company[key]] = min(first.get(company[key], filed), filed)
+    lists, index, of, same = [], {}, {}, {}
     for r in rows.filter(pl.col("exercise_order") == "ÚLTIMO").iter_rows(named=True):
         near = any(abs((date.fromisoformat(r["reference_date"]) - date.fromisoformat(d)).days) < PARTNER_DAYS for d in listed[r["company_id"]])
         key = tuple(r[c] for c in window)
@@ -238,13 +246,19 @@ def proofs(tables: list, documents: pl.DataFrame, accounts: pl.DataFrame, reread
             continue
         if key not in index:
             entries = []
-            for filed, same in sorted(by_window[key].items()):
-                last = max((x["filing_version"] if x["filing_version"] is not None else -1, x["document_key"]) for x in same)[1]
-                top = [x for x in same if x["document_key"] == last]
+            for filed, dated in sorted(by_window[key].items()):
+                if filed <= first.get(r["company_id"], ""):
+                    continue
+                last = max((x["filing_version"] if x["filing_version"] is not None else -1, x["document_key"]) for x in dated)[1]
+                top = [x for x in dated if x["document_key"] == last]
                 one = len({_text(x["analytic_value"]) for x in top}) == 1 and len({x["account_code"] for x in top}) == 1
                 entries.append([filed, _text(top[0]["analytic_value"]), top[0]["canonical_id"]] if one else [filed, None, None])
-            index[key] = len(lists)
-            lists.append(entries)
+            # equal lists are kept once (an empty one too: the row keeps its place in ``of``, and with it its "no later row")
+            text = json.dumps(entries)
+            if text not in same:
+                same[text] = len(lists)
+                lists.append(entries)
+            index[key] = same[text]
         of[r["canonical_id"]] = index[key]
     return {"of": dict(sorted(of.items())), "lists": lists}
 
