@@ -1,0 +1,46 @@
+"""Parte P2.2: as duas travas (master e PR 35) lado a lado. Iguais: superseded, versions, rows, undated, as chaves de ``of`` e o resto de
+reread_in_force. E entrada a entrada: a lista do PR de cada linha de ``of`` é a do master sem as entradas entregues até a primeira versão posterior
+de um documento da trava da companhia (o recorte que o PR promete), na mesma ordem. Só leitura."""
+import json
+from pathlib import Path
+import polars as pl
+B = Path('C:/motor_execucoes/trava_provas_20261210/saida_p2')
+M, P = (json.loads((B / n / 'trava.json').read_text('utf8')) for n in ('master', 'pr35'))
+docs = pl.read_parquet('C:/motor_execucoes/vivo_rodada4/insumos/documents_v16.parquet', columns=['document_key', 'company_id'])
+company = dict(docs.unique('document_key').iter_rows())
+RM, RP = M['reread_in_force'], P['reread_in_force']
+res = {'chaves_da_trava': [sorted(M), sorted(P)], 'chaves_reread': [sorted(RM), sorted(RP)], 'version': [M['version'], P['version']]}
+for k in sorted(set(M) - {'reread_in_force', 'version'}):
+    res[f'{k}_igual'] = M[k] == P[k]
+for k in sorted(set(RM) - {'proofs'}):
+    res[f'reread.{k}_igual'] = RM[k] == RP[k]
+res['contagens'] = {'superseded': len(M['superseded']), 'versions': len(RM['versions']), 'rows': len(RM['rows']), 'undated': len(RM['undated'])}
+om, op = RM['proofs']['of'], RP['proofs']['of']
+res['of_mesmas_chaves'] = list(om) == list(op)
+first = {}
+for key, later in RM['versions'].items():
+    for filed, _ in later:
+        first[company[key]] = min(first.get(company[key], filed), filed)
+# a companhia de cada linha de of, pelas seis tabelas de contas que o preparo lê
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+tabs = [INS / f'{a}_candidate_accounts_v17{b}.parquet' for b in ('', '_reapresentado') for a in ('basic', 'current')]
+tabs += sorted(set(INS.glob('*_candidate_accounts_v17*.parquet')) - set(tabs))
+res['tabelas_de_contas'] = [t.name for t in tabs]
+co_of = dict(pl.concat([pl.scan_parquet(t).select('canonical_id', 'company_id') for t in tabs]).unique().filter(pl.col('canonical_id').is_in(list(om))).collect().iter_rows())
+res['of_sem_companhia'] = sum(1 for c in om if c not in co_of)
+bad, vazias, cortadas, iguais = [], 0, 0, 0
+for cid, i in om.items():
+    lm, lp = RM['proofs']['lists'][i], RP['proofs']['lists'][op[cid]]
+    f = first.get(co_of[cid], '')
+    esperado = [e for e in lm if e[0] > f]
+    if esperado != lp:
+        bad.append(cid)
+    vazias += not lp; cortadas += len(lm) - len(lp); iguais += lm == lp
+res['entrada_a_entrada'] = {'linhas_de_of': len(om), 'lista_do_pr_igual_ao_master_recortado': len(om) - len(bad), 'divergentes': len(bad), 'exemplos': bad[:5],
+                            'linhas_com_lista_vazia_no_pr': vazias, 'linhas_com_lista_igual_a_do_master': iguais, 'entradas_cortadas_somadas_por_linha': cortadas,
+                            'companhias_com_primeira_versao': len(first)}
+# o recorte nunca corta uma entrada que o motor poderia usar: o "after" é a data de uma versão posterior de um documento da companhia, >= first
+datas = {co: sorted({f for key, later in RM['versions'].items() if company[key] == co for f, _ in later}) for co in first}
+res['menor_after_possivel_igual_a_primeira'] = all(datas[co][0] == first[co] for co in first)
+(B / 'resumo_p2_2.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))

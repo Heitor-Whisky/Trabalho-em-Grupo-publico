@@ -1,0 +1,75 @@
+{
+ "chaves_da_trava": [
+  [
+   "only_when_changed",
+   "reread_in_force",
+   "rule_version",
+   "statements",
+   "superseded",
+   "version"
+  ],
+  [
+   "only_when_changed",
+   "reread_in_force",
+   "rule_version",
+   "statements",
+   "superseded",
+   "version"
+  ]
+ ],
+ "chaves_reread": [
+  [
+   "block_both_sides_when_later_differs",
+   "proofs",
+   "rows",
+   "undated",
+   "versions"
+  ],
+  [
+   "block_both_sides_when_later_differs",
+   "proofs",
+   "rows",
+   "undated",
+   "versions"
+  ]
+ ],
+ "version": [
+  "versao_substituida_20261209-a320af96e36d",
+  "versao_substituida_20261209-63ba73074f98"
+ ],
+ "only_when_changed_igual": true,
+ "rule_version_igual": true,
+ "statements_igual": true,
+ "superseded_igual": true,
+ "reread.block_both_sides_when_later_differs_igual": true,
+ "reread.rows_igual": true,
+ "reread.undated_igual": true,
+ "reread.versions_igual": true,
+ "contagens": {
+  "superseded": 408,
+  "versions": 408,
+  "rows": 7728,
+  "undated": 0
+ },
+ "of_mesmas_chaves": true,
+ "tabelas_de_contas": [
+  "basic_candidate_accounts_v17.parquet",
+  "current_candidate_accounts_v17.parquet",
+  "basic_candidate_accounts_v17_reapresentado.parquet",
+  "current_candidate_accounts_v17_reapresentado.parquet",
+  "legacy_candidate_accounts_v17.parquet",
+  "legacy_candidate_accounts_v17_reapresentado.parquet"
+ ],
+ "of_sem_companhia": 0,
+ "entrada_a_entrada": {
+  "linhas_de_of": 37850,
+  "lista_do_pr_igual_ao_master_recortado": 37850,
+  "divergentes": 0,
+  "exemplos": [],
+  "linhas_com_lista_vazia_no_pr": 5269,
+  "linhas_com_lista_igual_a_do_master": 18118,
+  "entradas_cortadas_somadas_por_linha": 35791,
+  "companhias_com_primeira_versao": 144
+ },
+ "menor_after_possivel_igual_a_primeira": true
+}

@@ -1,0 +1,44 @@
+"""Parte P2.6: a saída de apply_contract do master e a do PR 35 nas 4 companhias, coluna a coluna. Duas colunas carregam a identidade do contrato:
+ttm_policy_sha256 (o sha256 do contrato, que inclui a trava) e, no calculation_json dos trimestres aceitos, a versão da trava. Elas são comparadas
+depois de trocar a versão do master pela do PR e de tirar os calculation_json_sha256 aninhados (o sha256 de um texto que contém a versão);
+o resto tem de ser idêntico. Só leitura."""
+import json
+
+
+def _norm(text, vm, vp):
+    if text is None:
+        return None
+    def tira(x):
+        if isinstance(x, dict):
+            return {k: tira(v) for k, v in x.items() if k != 'calculation_json_sha256'}
+        if isinstance(x, list):
+            return [tira(v) for v in x]
+        if isinstance(x, str) and x.lstrip().startswith(('{', '[')):
+            try:
+                return tira(json.loads(x))
+            except ValueError:
+                return x
+        return x
+    return json.dumps(tira(json.loads(text.replace(vm, vp))), sort_keys=True)
+from pathlib import Path
+import polars as pl
+B = Path('C:/motor_execucoes/trava_provas_20261210/saida_p2')
+VM, VP = (json.loads((B / t / 'trava.json').read_text('utf8'))['version'] for t in ('master', 'pr35'))
+res = {'versao_master': VM, 'versao_pr': VP, 'companhias': {}}
+for co in ('BR_CVM_015539', 'BR_CVM_024392', 'BR_CVM_014346', 'BR_CVM_022187'):
+    a, b = pl.read_parquet(B / f'master/p2_5_{co}.parquet'), pl.read_parquet(B / f'pr35/p2_5_{co}.parquet')
+    sm, sp = a['ttm_policy_sha256'].unique().to_list(), b['ttm_policy_sha256'].unique().to_list()
+    dif = {c: int((~(a[c] == b[c]).fill_null(False) & ~(a[c].is_null() & b[c].is_null())).sum()) if a[c].dtype != pl.List(pl.String) and not isinstance(a[c].dtype, pl.List)
+           else sum(x != y for x, y in zip(a[c].to_list(), b[c].to_list())) for c in a.columns}
+    cj = a['calculation_json'].str.replace_all(VM, VP, literal=True)
+    for x, y in zip(sm, sp):
+        cj = cj.str.replace_all(x, y, literal=True)
+    restante = {c: n for c, n in dif.items() if n and c not in ('ttm_policy_sha256', 'calculation_json')}
+    res['companhias'][co] = {'linhas': [a.height, b.height], 'colunas_iguais': a.columns == b.columns, 'diferencas_brutas': {c: n for c, n in dif.items() if n},
+                             'ttm_policy_sha256': [sm, sp], 'calculation_json_com_a_versao_do_master_trocada': int((cj != b['calculation_json']).fill_null(False).sum()),
+                             'calculation_json_normalizado_diferente': sum(_norm(x, VM, VP) != _norm(y, VM, VP) for x, y in zip(a['calculation_json'].to_list(), b['calculation_json'].to_list())),
+                             'linhas_com_versao_da_trava_no_calculation_json': int(a['calculation_json'].str.contains(VM, literal=True).fill_null(False).sum()),
+                             'outras_colunas_diferentes': restante,
+                             'value_decimal_igual': a['value_decimal'].equals(b['value_decimal']), 'formula_igual': a['formula'].equals(b['formula'])}
+    print(co, json.dumps(res['companhias'][co], ensure_ascii=False), flush=True)
+(B / 'resumo_p2_6.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf8')

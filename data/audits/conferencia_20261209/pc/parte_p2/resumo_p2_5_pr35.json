@@ -1,0 +1,23 @@
+{
+ "leitura_contrato_s": 0.049,
+ "validacao_copia_nova_s": 0.082,
+ "companhias": {
+  "BR_CVM_015539": {
+   "linhas": 9954,
+   "us_por_linha": 414.8
+  },
+  "BR_CVM_024392": {
+   "linhas": 5688,
+   "us_por_linha": 185.2
+  },
+  "BR_CVM_014346": {
+   "linhas": 9954,
+   "us_por_linha": 177.3
+  },
+  "BR_CVM_022187": {
+   "linhas": 9954,
+   "us_por_linha": 191.0
+  }
+ },
+ "pico_MB": 3388
+}

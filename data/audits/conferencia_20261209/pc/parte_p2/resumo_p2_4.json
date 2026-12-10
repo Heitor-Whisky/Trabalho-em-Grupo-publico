@@ -1,0 +1,56 @@
+{
+ "p2_3_trimestres.csv": {
+  "linhas": [
+   1180,
+   1180
+  ],
+  "identico": true,
+  "diferencas_por_coluna": {
+   "cutoff": 0,
+   "relido": 0,
+   "causa": 0,
+   "origens": 0,
+   "documentos": 0,
+   "linhas_mudadas": 0,
+   "provas": 0,
+   "n_provas": 0
+  }
+ },
+ "p2_3_celulas.csv": {
+  "linhas": [
+   742,
+   742
+  ],
+  "identico": true,
+  "diferencas_por_coluna": {
+   "na_base": 0,
+   "liberada": 0,
+   "liberada_H": 0,
+   "causas": 0,
+   "soma_relida": 0
+  }
+ },
+ "trilha_unchanged_side_proven": {
+  "trimestres_com_prova": 4,
+  "provas": 4,
+  "proven_by_distintos": 4
+ },
+ "celulas": {
+  "total": 742,
+  "liberadas": 217,
+  "barradas": 525,
+  "causas_das_barradas": {
+   "unchanged_side_of_difference_without_later_row_at_cutoff": 393,
+   "unchanged_side_of_difference_differs_in_later_document": 104,
+   "both_sides_restated_later_document_differs": 18,
+   "both_sides_restated_later_document_differs;unchanged_side_of_difference_without_later_row_at_cutoff": 6,
+   "unchanged_side_of_difference_differs_in_later_document;unchanged_side_of_difference_without_later_row_at_cutoff": 3,
+   "calculation_node_unknown": 1
+  },
+  "liberadas_H_mas_barradas_aqui": 18,
+  "causas_dessas": {
+   "both_sides_restated_later_document_differs": 18
+  },
+  "barradas_H_mas_liberadas_aqui": 0
+ }
+}
