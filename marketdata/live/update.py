@@ -135,7 +135,10 @@ def replace_paths(value, table: dict, used: dict):
 
 
 def held_documents(run: Run, until: str) -> list:
-    documents = pl.read_parquet(run.root / DOCUMENTS, columns=["document_id", "filing_date"])
+    """The documents filed after ``until``, in both lists: the restated one keeps versions the point-in-time list left out (the version
+    selection of v15.1 takes out a version superseded before its first formation, 2,825 of them in v16), and a version filed after the cut must
+    leave the restated inputs too, or the restated view of a cut run reads it (10/12/2026)."""
+    documents = pl.concat([pl.read_parquet(run.root / source, columns=["document_id", "filing_date"]) for source in (DOCUMENTS, DOCUMENTS_RESTATED)])
     return documents.filter(pl.col("filing_date").cast(pl.String).str.slice(0, 10) > until)["document_id"].cast(pl.String).unique().sort().to_list()
 
 
@@ -362,12 +365,24 @@ def _point_restated(run: Run, inputs: Path) -> int:
     return sum(used.values())
 
 
+def with_restated_versions(documents: pl.DataFrame, restated: Path) -> pl.DataFrame:
+    """The point-in-time list of documents with the versions that only the restated list has, after its own rows, in its columns. The point-in-time
+    rows stay as they are: a version in both lists is the point-in-time row."""
+    more = pl.read_parquet(restated, columns=documents.columns).filter(~pl.col("document_key").is_in(documents["document_key"].implode()))
+    return pl.concat([documents, more.cast(documents.schema)], how="vertical").unique("document_key", keep="first", maintain_order=True)
+
+
 def _vintage_breaks(run: Run, inputs: Path) -> dict:
     """Step 5a in a vintage: the breaks found again with the new documents, in contracts written to the new inputs. The configurations already written
     are pointed at them, whether they read the v17 contracts or those of the earlier run."""
     config = json.loads(run.config("run_pit").read_text("utf8"))
     accounts = Path(next(s["accounts"] for s in config["stages"] if s["name"] == "current"))
-    receipt = _revenue_breaks(run, {}, [], inputs, accounts=accounts, documents=Path(config["documents"]), register=False)
+    restated = json.loads(run.config("run_restated").read_text("utf8"))
+    # the guards read the vintage's own inputs, the files its configurations point at: the account tables of both views, with the new documents,
+    # and the restated list, which keeps the versions the point-in-time list leaves out (10/12/2026; before, the v17 tables and no restated list)
+    tables = [Path(stage["accounts"]) for c in (config, restated) for stage in c["stages"]]
+    receipt = _revenue_breaks(run, {}, [], inputs, accounts=accounts, documents=Path(config["documents"]), register=False, tables=tables,
+                              restated_documents=Path(restated["documents"]))
     used = {}
     for path in sorted(run.configs.glob("*.json")):
         text = json.loads(path.read_text("utf8"))
@@ -463,64 +478,72 @@ def _vehicle_settings(root: Path) -> Optional[dict]:
 
 
 def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Optional[Path] = None, documents: Optional[Path] = None,
-                    register: bool = True) -> dict:
-    """Step 5a: the revenue presentation breaks of the run's own first versions (marketdata/live/breaks.py) in the accepted quarters of both contracts."""
+                    register: bool = True, tables: Optional[list] = None, restated_documents: Optional[Path] = None) -> dict:
+    """Step 5a: the revenue presentation breaks of the run's own first versions (marketdata/live/breaks.py) in the accepted quarters of both contracts.
+
+    ``tables`` are the account tables the engine reads, in both views, and ``restated_documents`` the restated list of documents; by default those
+    of the run (v17 base tables and v16 lists, through ``table``). A vintage gives its own."""
     from marketdata.live import accumulated, breaks, curation, superseded
 
     def source(path: Path) -> Path:
         return Path(table.get(str(path), str(path)))
 
+    def account_tables(label: str) -> list:
+        # every account table the engine reads, in both views: a row that only one of them has must be seen (conference of 09/12/2026)
+        found = [Path(t) for t in tables] if tables is not None else [
+            source(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet") for suffix in VARIANTS.values() for stage in STAGES]
+        missing = [str(t) for t in found if not t.exists()]
+        if missing or len(found) != len(VARIANTS) * len(STAGES):
+            raise ValueError(f"{label}: faltam tabelas de contas da rodada: {missing or found}")
+        return found
+
     accumulated_rule = accumulated.settings(run.root)
     superseded_rule = superseded.settings(run.root)
     reread = bool(superseded_rule and superseded_rule.get("reread_in_force"))  # the rows of each version, by canonical_id
     accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
-    own_list = documents is None  # the run's own list of documents, not one given by who calls
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
                                 + (["document_key", "filing_date"] if superseded_rule is not None or accumulated_rule is not None else []))
     found = breaks.presentation_breaks(accounts, documents)
     found.write_csv(inputs / "quebras_receita.csv")
     superseded_guard = None
     if superseded_rule is not None:
-        # the documents of the point-in-time list, with every version: the same guard for both views (the restated one reads the last version)
+        # the documents of the point-in-time list, with every version the engine may read: the same guard for both views (the restated one reads the
+        # last version, which the point-in-time list always has). The versions only the restated list has stay out on purpose: the version selection
+        # took them out because no formation saw them as the latest (a later version came before the first formation after them, so their date
+        # decides no cutoff) or because their own quarter is proven wrong, and neither may bar or reread a sum (10/12/2026)
         flows = accounts
         if reread:
-            # every account table the engine reads, in both views: a row that only one of them has must be seen (conference of 09/12/2026)
-            tables = [source(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet") for suffix in VARIANTS.values() for stage in STAGES]
-            missing = [str(t) for t in tables if not t.exists()]
-            if missing:
-                raise ValueError(f"versão substituída com releitura: faltam tabelas de contas da rodada: {missing}")
-            flows = superseded.flow_rows(tables, documents, superseded_rule)
+            reread_tables = account_tables("versão substituída com releitura")
+            flows = superseded.flow_rows(reread_tables, documents, superseded_rule)
         replaced = superseded.superseded(documents, flows, superseded_rule)
         replaced.write_csv(inputs / "versoes_substituidas.csv")
         in_force = superseded.in_force(documents, flows, replaced, superseded_rule) if reread else None
         if reread:
             # what proves the side of a difference that the version in force did not change (decision of 09/12/2026)
-            in_force["proofs"] = superseded.proofs(tables, documents, flows, in_force, superseded_rule)
+            in_force["proofs"] = superseded.proofs(reread_tables, documents, flows, in_force, superseded_rule)
         superseded_guard = superseded.guard(replaced, superseded_rule, in_force)
     accumulated_guard = None
     if accumulated_rule is not None:
         # every version of every ITR, by the canonical_id of the year-to-date row: the same guard for both views
-        # every account table the engine reads, in both views: a row that only one of them has must be seen (conference of 09/12/2026)
-        tables = [source(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet") for suffix in VARIANTS.values() for stage in STAGES]
-        missing = [str(t) for t in tables if not t.exists()]
-        if missing:
-            raise ValueError(f"acumulado contraditado: faltam tabelas de contas da rodada: {missing}")
-        # the versions that only the restated list has (a first version superseded before the point-in-time list was cut): without them 40 of
-        # the 156 pairs of the first quarter were not listed (conference K2 of 09/12/2026)
-        restated_list = source(run.root / DOCUMENTS_RESTATED)
-        if own_list and restated_list.exists():
-            more = pl.read_parquet(restated_list, columns=documents.columns).filter(~pl.col("document_key").is_in(documents["document_key"]))
-            documents = pl.concat([documents, more.cast(documents.schema)], how="vertical").unique("document_key", keep="first", maintain_order=True)
-        itr = accumulated.itr_rows(tables, documents, accumulated_rule)
+        itr_tables = account_tables("acumulado contraditado")
+        # the versions that only the restated list has (the version selection of v15.1 takes out of the point-in-time list a version superseded
+        # before its first formation: 2,825 in v16, among them the first version of 020036's ITR of March 2022): without them 40 of the 156 pairs of
+        # the first quarter were not listed (conference K2 of 09/12/2026), and a restated row could not decide, for want of its filing date. In a
+        # vintage too, from the vintage's own restated list (10/12/2026)
+        restated_list = Path(restated_documents) if restated_documents is not None else source(run.root / DOCUMENTS_RESTATED)
+        if not restated_list.exists():
+            raise ValueError(f"acumulado contraditado: falta a lista reapresentada de documentos: {restated_list}")
+        documents = with_restated_versions(documents, restated_list)
+        itr = accumulated.itr_rows(itr_tables, documents, accumulated_rule)
         contradicted = accumulated.contradicted(itr, documents, accumulated_rule)
         # the same wrong number in other rows (the comparative column of the next year), and a restated row that decides
-        contradicted = accumulated.extend(contradicted, accumulated.company_rows(tables, contradicted, accumulated_rule), documents, accumulated_rule)
+        contradicted = accumulated.extend(contradicted, accumulated.company_rows(itr_tables, contradicted, accumulated_rule), documents, accumulated_rule)
         contradicted.write_csv(inputs / "acumulados_contraditados.csv")
         first_quarter = None
         if accumulated_rule["first_quarter"]:
             # the first quarter the next ITR contradicts (decision of 09/12/2026, card K): one row per pair, with the rows that repeat its numbers
             first_quarter = accumulated.first_quarter(itr, documents, accumulated_rule)
-            first_quarter = accumulated.extend_first(first_quarter, accumulated.company_rows(tables, first_quarter, accumulated_rule), documents, accumulated_rule)
+            first_quarter = accumulated.extend_first(first_quarter, accumulated.company_rows(itr_tables, first_quarter, accumulated_rule), documents, accumulated_rule)
             first_quarter.write_csv(inputs / "primeiros_trimestres_contraditados.csv")
         accumulated_guard = accumulated.guard(contradicted, accumulated_rule, first_quarter)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts

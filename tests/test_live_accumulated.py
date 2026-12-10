@@ -149,6 +149,7 @@ def test_the_preparation_writes_the_guard_in_both_views(tmp_path):
     owners = [_row(Q1, "2025-01-01", -1_000_000_000.0, code="3.11.01"), _row(Q2, "2025-04-01", -800_000_000.0, code="3.11.01"), _row(Q2, "2025-01-01", 1_800_000_000.0, code="3.11.01")]
     pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}).write_parquet(run.base / "current_candidate_accounts_v17.parquet")
     pl.DataFrame([_doc(Q1), _doc(Q2)]).write_parquet(tmp_path / update.DOCUMENTS)
+    pl.DataFrame([_doc(Q1), _doc(Q2)]).write_parquet(tmp_path / update.DOCUMENTS_RESTATED)
     flows = [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]
     for name in update.CONTRACTS:
         (run.base / name).write_text(json.dumps({"accepted_quarters": {"version": "a", "flows": flows}}), encoding="utf8")
@@ -347,6 +348,7 @@ def test_the_preparation_writes_the_first_quarter_section_in_both_views(tmp_path
         for stage in update.STAGES:
             pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}).write_parquet(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
     pl.DataFrame([_doc(k) for k in (K1, K2, K3, n1)]).write_parquet(tmp_path / update.DOCUMENTS)
+    pl.DataFrame([_doc(k) for k in (K1, K2, K3, n1)]).write_parquet(tmp_path / update.DOCUMENTS_RESTATED)
     flows = [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]
     for name in update.CONTRACTS:
         (run.base / name).write_text(json.dumps({"accepted_quarters": {"version": "a", "flows": flows}}), encoding="utf8")
@@ -389,3 +391,66 @@ def test_veredito_inconclusivo_nao_apaga_a_prova_anterior():
     assert aq._first_quarter_state(entry, "2019-12-31")[0] == "first_quarter_wrong"
     assert aq._first_quarter_state(entry, "2020-12-31")[0] == "inconclusive"
     assert aq._first_quarter_state({"verdicts": [nada]}, "2020-12-31")[0] == "inconclusive"
+
+
+def _run_with_tables(tmp_path, rows):
+    from marketdata.live import update
+
+    run = update.Run("x", tmp_path)
+    run.base.mkdir(parents=True)
+    (tmp_path / update.DOCUMENTS).parent.mkdir(parents=True)
+    for suffix in update.VARIANTS.values():
+        for stage in update.STAGES:
+            pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}).write_parquet(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet")
+    flows = [{"quarter": "revenue_quarter", "ttm": "revenue_ttm", "kind": "additive_flow"}]
+    for name in update.CONTRACTS:
+        (run.base / name).write_text(json.dumps({"accepted_quarters": {"version": "a", "flows": flows}}), encoding="utf8")
+    (tmp_path / update.ACCUMULATED).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE), encoding="utf8")
+    inputs = tmp_path / "insumos"
+    inputs.mkdir()
+    return run, inputs
+
+
+def test_a_version_only_the_restated_list_has_is_read_by_the_guard(tmp_path):
+    """020036, ITR of March 2022 (conferences K and I2 of 09/12/2026): the first version (114676, 10/05/2022) was replaced on 27/05/2022, before the
+    first formation, so the version selection left it out of the point-in-time list; only the restated list has it, with its filing date."""
+    from marketdata.live import update
+
+    run, inputs = _run_with_tables(tmp_path, FIRST + SECOND)
+    pl.DataFrame([_doc(Q1)]).write_parquet(tmp_path / update.DOCUMENTS)  # the point-in-time list without the second quarter
+    with pytest.raises(ValueError, match="lista reapresentada"):  # without the restated list the guard would not see the version: refused
+        update._revenue_breaks(run, {}, [], inputs)
+    pl.DataFrame([_doc(Q1), _doc(Q2) | {"filing_date": "2025-08-14"}]).write_parquet(tmp_path / update.DOCUMENTS_RESTATED)
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert receipt["acumulados_contraditados"]["linhas"] == 1 and receipt["acumulados_contraditados"]["documentos"] == 1
+    assert set(pl.read_csv(inputs / "acumulados_contraditados.csv")["document_key"]) == {Q2}
+    # a version in both lists is the point-in-time row
+    both = update.with_restated_versions(pl.DataFrame([_doc(Q1) | {"filing_date": "pit"}]), tmp_path / update.DOCUMENTS_RESTATED)
+    assert both["document_key"].to_list() == [Q1, Q2] and both["filing_date"].to_list() == ["pit", "2025-08-14"]
+
+
+def test_a_vintage_guard_reads_its_own_tables_and_restated_list(tmp_path, monkeypatch):
+    """A vintage (rodada 2) used the v17 tables, without the new documents, and no restated list: now the files its configurations read (10/12/2026)."""
+    from marketdata.live import update
+
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    run, inputs = _run_with_tables(tmp_path, FIRST)  # the base tables of v17 do not have the second quarter
+    run.configs.mkdir(parents=True)
+    own = tmp_path / "safra"
+    own.mkdir()
+    stages = []
+    for variant in update.VARIANTS:
+        for stage in update.STAGES:
+            path = own / f"{variant}_{stage}.parquet"
+            pl.DataFrame(FIRST + SECOND, schema_overrides={"equity_column": pl.String}).write_parquet(path)
+            stages.append((variant, {"name": stage, "accounts": str(path)}))
+    pl.DataFrame([_doc(Q1)]).write_parquet(own / "documentos.parquet")
+    pl.DataFrame([_doc(Q1), _doc(Q2)]).write_parquet(own / "documentos_reapresentado.parquet")
+    for variant, name, documents in (("pit", "run_pit", "documentos.parquet"), ("restated", "run_restated", "documentos_reapresentado.parquet")):
+        run.config(name).write_text(json.dumps({"documents": str(own / documents), "stages": [s for v, s in stages if v == variant],
+                                                "contract": str(inputs / update.CONTRACTS[0 if variant == "pit" else 1])}),
+                                    encoding="utf8")
+    receipt = update._vintage_breaks(run, inputs)
+    assert receipt["acumulados_contraditados"]["linhas"] == 1
+    assert set(pl.read_csv(inputs / "acumulados_contraditados.csv")["document_key"]) == {Q2}
