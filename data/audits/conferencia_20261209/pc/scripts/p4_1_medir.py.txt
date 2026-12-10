@@ -1,0 +1,116 @@
+"""Parte P4, passo 1: as linhas da trava da liquidez em que a classe mais líquida não negociou no mês da linha (caso b2), e três regras iguais para
+todas, medidas com o código do master público b0479c48 (exportado só marketdata/ e data/live/capitalizacao em motor_p4/).
+
+Para cada tabela (v15.3 e FF3 2.24 bruta): mede as classes com o medir do master, sobre as cotações de 2009 a 2026 com especi (o parquet da P1,
+lido pelo ler_cotacoes do master; o medir e o ler_cotahist não mudaram desde a P1, e o passo confere que as classes saem idênticas às da P1), roda
+decisoes com as 150 linhas conferidas do master e separa da trava as linhas b2: a classe que a regra mede como mais líquida tem zero dias com
+negócio no mês. Para cada linha b2 e classe: preço próprio e data do último negócio, preço de referência e data do último negócio da mais
+líquida, meses entre esse negócio e o mês da linha, os pregões do emissor com marcador de evento (ESPECI: EG, EB, EC, compostos, ou EX) entre a
+primeira das duas datas e o fim do mês, e o valor que cada regra dá:
+  (a) como hoje: a linha fica na trava até documento, com o valor de hoje;
+  (b) a referência carregada vale se o último negócio da mais líquida é do mês anterior ou do próprio mês e não houve pregão com marcador de
+      evento (pela definição do master: EG/EB/EC, ou EX com salto de mais de 20%) entre a primeira das duas datas e o fim do mês; vale, a linha
+      sai da trava com o valor da troca; não vale, fica na trava;
+  (c) sem negócio da mais líquida no mês, nenhuma classe troca: a linha sai da trava com o preço próprio de cada classe (o valor de hoje).
+Nada é gravado no motor nem em data/live. Rodar por python -m marketdata conferir --esperar."""
+import importlib.util, json, sys
+from datetime import date
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p4'; MOTOR = B / 'motor_p4'; P1 = B / 'saida_p1'
+S.mkdir(exist_ok=True)
+sys.path.insert(0, str(MOTOR))
+spec = importlib.util.spec_from_file_location('lc_master', MOTOR / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+REGRAS = MOTOR / 'data/live/capitalizacao'
+regra, conf, units = lc.ler_regra(REGRAS), lc.ler_conferidas(REGRAS), lc.ler_units(REGRAS)
+cot = lc.ler_cotacoes(P1 / 'cotahist_vista_especi_2009_2026.parquet')
+assert lc.ESPECI in cot.columns and cot['data'].min() == date(2009, 1, 2), cot['data'].min()
+TAB = {'v15_3': 'C:/motor_execucoes/trava_provas_20261210/privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+K = ['company_id', 'ano_mes']
+
+# os pregões de ação ou unit com marcador de evento, com o marcador e o salto (a mesma conta do _eventos do master, sem o filtro do EX)
+ev = (cot.filter(c('codisi').str.slice(6, 3).is_in(['ACN', 'CDA']), c('totneg') > 0).sort('data')
+      .with_columns(salto=(c('preult') / c('preult').shift(1).over('codneg') - 1).abs(),
+                    marcador=c(lc.ESPECI).map_elements(lc.marcador_de_evento, return_dtype=pl.String))
+      .filter(c('marcador').is_not_null()).select('data', 'codneg', 'marcador', 'salto', 'preult', emissor=c('codisi').str.slice(2, 4)))
+ev = ev.with_columns(conta=(c('marcador') != 'EX') | (c('salto') > lc.SALTO_DO_EX))
+oficiais = lc._eventos(cot)
+
+
+def fim_do_mes(am):
+    return date(int(am[:4]) + (am[5:7] == '12'), int(am[5:7]) % 12 + 1, 1)
+
+
+def meses_entre(d, am):
+    return (int(am[:4]) * 12 + int(am[5:7])) - (d.year * 12 + d.month)
+
+
+res = {'master': 'b0479c48', 'conferidas_no_master': len(conf), 'regra': regra['version'], 'tabelas': {}}
+linhas_saida = []
+for nome, cam in TAB.items():
+    classes, _ = lc.medir(pl.read_parquet(cam), cot, regra, units)
+    p1 = pl.read_parquet(P1 / f'classes_{nome}_com_2009.parquet')
+    igual_p1 = classes.sort(classes.columns).equals(p1.sort(p1.columns))
+    classes.write_parquet(S / f'classes_{nome}.parquet')
+    fix, casos = lc.decisoes(classes, regra, conferidas=conf)
+    trava = casos.filter(c('caso').is_in(TRAVA))
+    ml = classes.filter(c('mais_liquida')).select(*K, ml_classe='classe', ml_dias_no_mes='dias_no_mes')
+    tk = trava.join(ml, on=K, how='left')
+    b2 = tk.filter(c('ml_dias_no_mes') == 0)
+    res['tabelas'][nome] = {'classes_iguais_as_da_p1': igual_p1, 'trava': {k: n for k, n in trava.group_by('caso').len().sort('caso').iter_rows()},
+                            'trava_linhas': trava.height, 'b2_linhas': b2.height,
+                            'b2': sorted(f'{a} {b}' for a, b in b2.select(K).iter_rows())}
+    print(nome, json.dumps(res['tabelas'][nome], ensure_ascii=False), flush=True)
+    for r in b2.sort(K).iter_rows(named=True):
+        g = classes.filter((c('company_id') == r['company_id']) & (c('ano_mes') == r['ano_mes']))
+        m = g.filter(c('mais_liquida')).row(0, named=True)
+        am = r['ano_mes']
+        emissores = sorted({s[:4] for s in ','.join(x for x in g['series'] if x).split(',') if s})
+        mudam = g.filter(c('origem').is_in(lc.MUDA) & (c('preco_novo') != c('p_hoje')))
+        me = r['me_documental']
+        depois = me + float((mudam['q'] * (mudam['preco_novo'] - mudam['p_hoje'])).sum())
+        datas = [d for d in [m['ultima_data'], *mudam['ultima_data'].to_list()] if d is not None]
+        de = min(datas)
+        e = ev.filter(c('emissor').is_in(emissores) & (c('data') > de) & (c('data') < fim_do_mes(am))).sort('data')
+        e_conta = e.filter(c('conta'))
+        # o mesmo conjunto do _eventos do master
+        assert {d for x in emissores for d in oficiais.get(x, ()) if de < d < fim_do_mes(am)} == set(e_conta['data'].to_list())
+        recente = m['ultima_data'] is not None and meses_entre(m['ultima_data'], am) <= 1
+        b_vale = recente and e_conta.height == 0
+        for k in mudam.iter_rows(named=True):
+            linhas_saida.append({
+                'tabela': nome, 'company_id': r['company_id'], 'ano_mes': am, 'caso': r['caso'], 'me_documental': me,
+                'classe': k['classe'], 'q': k['q'], 'preco_proprio': k['p_hoje'], 'ultimo_negocio_proprio': k['ultima_data'],
+                'preco_proprio_no_ultimo_negocio': k['ultimo_preco'], 'dias_com_negocio_no_mes_proprio': k['dias_no_mes'],
+                'meses_com_negocio_proprio': k['meses_anteriores_com_negocio'],
+                'mais_liquida': m['classe'], 'series_mais_liquida': m['series'], 'preco_referencia': m['ultimo_preco'],
+                'ultimo_negocio_mais_liquida': m['ultima_data'], 'meses_desde_o_negocio_da_mais_liquida': meses_entre(m['ultima_data'], am),
+                'meses_com_negocio_mais_liquida': m['meses_anteriores_com_negocio'],
+                'eventos_entre_as_datas': '; '.join(f"{d} {cn} {mk} salto {s:.1%}" + ('' if ct else ' (EX sem salto: não conta)')
+                                                    for d, cn, mk, s, ct in e.select('data', 'codneg', 'marcador', 'salto', 'conta').iter_rows()) or '',
+                'evento_que_conta': e_conta.height > 0,
+                'me_com_a_troca': depois, 'variacao_com_a_troca': depois / me - 1,
+                'regra_a': 'fica na trava (valor de hoje)',
+                'regra_b': 'sai com a troca' if b_vale else ('fica na trava: referência de mais de um mês' if not recente else 'fica na trava: evento entre as datas'),
+                'me_regra_b': depois if b_vale else me,
+                'regra_c': 'sai sem troca (preço próprio)', 'me_regra_c': me})
+out = pl.DataFrame(linhas_saida)
+out.write_csv(S / 'linhas_b2_detalhe.csv')
+# as linhas que estão nas duas tabelas com os mesmos números
+um = out.drop('tabela').unique(maintain_order=True)
+res['linhas_b2_distintas'] = um.select(K).unique().height
+res['linhas_b2_iguais_nas_duas_tabelas'] = all(
+    out.filter(c('tabela') == 'v15_3').drop('tabela').sort(K + ['classe']).equals(out.filter(c('tabela') == 'v2_24_bruta').drop('tabela').sort(K + ['classe']))
+    for _ in [0])
+for nome in TAB:
+    o = out.filter(c('tabela') == nome).unique(K)
+    res['tabelas'][nome]['regra_b_libera'] = o.filter(c('regra_b') == 'sai com a troca').height
+    res['tabelas'][nome]['regra_b_fica'] = {k: n for k, n in o.filter(c('regra_b') != 'sai com a troca').group_by('regra_b').len().iter_rows()}
+    res['tabelas'][nome]['regra_c_libera'] = o.height
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'p4_1_resultado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

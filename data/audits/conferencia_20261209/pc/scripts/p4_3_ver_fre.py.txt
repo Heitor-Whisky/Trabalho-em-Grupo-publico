@@ -1,0 +1,30 @@
+"""Parte P4, passo 3 (leitura): para cada linha b2, o FRE com detalhe nos dados abertos mais próximo do mês (o último entregue até o fim do mês com
+as tabelas de capital; sem ele, o primeiro depois), com o capital integralizado por espécie e por classe, e os direitos (18.1). Os dados abertos
+só trazem o detalhe da última versão de cada FRE. Uso: python -I p4_3_ver_fre.py"""
+import json
+from pathlib import Path
+import polars as pl
+S = Path('C:/motor_execucoes/trava_provas_20261210/saida_p4')
+D = json.loads((S / 'documentos_b2.json').read_text('utf8'))['companhias']
+det = pl.read_csv(S / 'linhas_b2_detalhe.csv').filter(pl.col('tabela') == 'v2_24_bruta')
+saida = []
+for (cid, am), g in det.group_by(['company_id', 'ano_mes'], maintain_order=True):
+    o = D[cid]; fim = am + '-31'
+    com = {r['ID_Documento'] for r in o['capital_social']} & {r['ID_Documento'] for r in o['direito_acao']}
+    fres = sorted([r for r in o['fre'] if r['id_doc'] in com], key=lambda r: r['dt_receb'])
+    antes = [r for r in fres if r['dt_receb'] <= fim]
+    depois = [r for r in fres if r['dt_receb'] > fim]
+    for qual, f in (('ate_o_mes', antes[-1] if antes else None), ('depois_do_mes', depois[0] if depois else None)):
+        if f is None:
+            continue
+        cap = [r for r in o['capital_social'] if r['ID_Documento'] == f['id_doc'] and r['Tipo_Capital'] == 'Capital Integralizado']
+        cl = [r for r in o['capital_social_classe_acao'] if r['ID_Documento'] == f['id_doc']]
+        dr = [r for r in o['direito_acao'] if r['ID_Documento'] == f['id_doc']]
+        reg = {'company_id': cid, 'ano_mes': am, 'qual': qual, 'id_doc': f['id_doc'], 'versao': f['versao'], 'dt_receb': f['dt_receb'], 'link': f['link'],
+               'linha': [(r['classe'], r['q'], r['mais_liquida']) for r in g.iter_rows(named=True)],
+               'capital_integralizado': [(r['Data_Autorizacao_Aprovacao'], r['Quantidade_Acoes_Ordinarias'], r['Quantidade_Acoes_Preferenciais'],
+                                          [(x['Tipo_Classe_Acao_Preferencial'], x['Quantidade_Acoes']) for x in cl if x['ID_Capital_Social'] == r['ID_Capital_Social']]) for r in cap],
+               'direitos': [(r['Especie_Acao'], r['Classe_Acao_Preferencial'], r['Direito_Dividendo']) for r in dr]}
+        saida.append(reg)
+        print(json.dumps(reg, ensure_ascii=False)[:1800]); print()
+(S / 'fre_por_linha_b2.json').write_text(json.dumps(saida, ensure_ascii=False, indent=1), 'utf8')

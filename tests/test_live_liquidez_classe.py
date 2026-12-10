@@ -356,12 +356,16 @@ def test_as_linhas_liberadas_sao_as_da_conferencia_n_e_as_das_conferencias_o_e_o
     Conferência O (10/12/2026): mais 59 linhas de 13 companhias, com o direito pelo FRE de outro ano sem reforma no IPE ou a quantidade
     confirmada pelo FRE ou pelo ITR/DFP."""
     livres = lq.ler_conferidas(ROOT / "data/live/capitalizacao")
-    assert len(livres) == 150 and len({cid for cid, _ in livres}) == 29
+    assert len(livres) == 158 and len({cid for cid, _ in livres}) == 30
+    # conferência P4c (cartão "Referência do mês anterior", 10/12/2026): a mais líquida sem negócio no mês, com o último do mês anterior e sem evento
+    assert {k for k, e in livres.items() if "Referência do mês anterior" in e["motivo"]} == {
+        ("BR_CVM_000094", "2017-05"), ("BR_CVM_003182", "2014-02"), ("BR_CVM_003182", "2014-04"), ("BR_CVM_007544", "2026-07"),
+        ("BR_CVM_012262", "2010-11"), ("BR_CVM_013854", "2022-11"), ("BR_CVM_013854", "2023-04"), ("BR_CVM_014362", "2012-11")}
     assert all(("FRE" in e["documento"] or "Estatuto Social" in e["documento"]) and len(e["sha256"]) == 64 for e in livres.values())
     # conferência O3: o direito pelo Estatuto Social do RAD (014451 em 2014-03)
     assert "Estatuto Social" in livres[("BR_CVM_014451", "2014-03")]["documento"]
     # conferência O4: o estatuto seguinte com o mesmo texto de direitos (012696 em 2020-11 e 2020-12, 013854 de 2022 a 2024)
-    assert {k for k in livres if k[0] in ("BR_CVM_012696", "BR_CVM_013854")} == {
+    assert {k for k in livres if k[0] in ("BR_CVM_012696", "BR_CVM_013854") and "Referência do mês anterior" not in livres[k]["motivo"]} == {
         ("BR_CVM_012696", "2020-11"), ("BR_CVM_012696", "2020-12"), *(("BR_CVM_013854", m) for m in ("2022-09", "2022-10", "2023-03", "2024-01", "2024-07"))}
     # conferência O4b: a AGE da janela só de capital, com a ata (003549 em 2011-02 e 2011-03)
     assert {k for k in livres if k[0] == "BR_CVM_003549"} == {("BR_CVM_003549", "2011-02"), ("BR_CVM_003549", "2011-03")}

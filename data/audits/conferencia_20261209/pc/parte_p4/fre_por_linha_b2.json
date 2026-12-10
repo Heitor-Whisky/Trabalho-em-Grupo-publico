@@ -1,0 +1,1500 @@
+[
+ {
+  "company_id": "BR_CVM_000094",
+  "ano_mes": "2016-12",
+  "qual": "ate_o_mes",
+  "id_doc": "55330",
+  "versao": "6",
+  "dt_receb": "2016-04-28",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=55330",
+  "linha": [
+   [
+    "ON",
+    16572487.51970958,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2015-11-18",
+    "15802606",
+    "707300",
+    []
+   ],
+   [
+    "2014-12-09",
+    "15614113",
+    "698863",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Dividendo normal conforme o Estatuto Social."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Prioridade no recebimento do dividendo anual mínimo, conforme consta no Estatuto Social."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_000094",
+  "ano_mes": "2016-12",
+  "qual": "depois_do_mes",
+  "id_doc": "64708",
+  "versao": "5",
+  "dt_receb": "2017-05-05",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=64708",
+  "linha": [
+   [
+    "ON",
+    16572487.51970958,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2016-12-13",
+    "16703586",
+    "747626",
+    []
+   ],
+   [
+    "2016-08-17",
+    "16572488",
+    "741759",
+    []
+   ],
+   [
+    "2015-11-18",
+    "15802606",
+    "707300",
+    []
+   ],
+   [
+    "2014-12-09",
+    "15614113",
+    "698863",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Dividendo normal conforme o Estatuto Social."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Prioridade no recebimento do dividendo anual mínimo, conforme consta no Estatuto Social."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_000094",
+  "ano_mes": "2017-05",
+  "qual": "ate_o_mes",
+  "id_doc": "64708",
+  "versao": "5",
+  "dt_receb": "2017-05-05",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=64708",
+  "linha": [
+   [
+    "ON",
+    16703586.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2016-12-13",
+    "16703586",
+    "747626",
+    []
+   ],
+   [
+    "2016-08-17",
+    "16572488",
+    "741759",
+    []
+   ],
+   [
+    "2015-11-18",
+    "15802606",
+    "707300",
+    []
+   ],
+   [
+    "2014-12-09",
+    "15614113",
+    "698863",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Dividendo normal conforme o Estatuto Social."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Prioridade no recebimento do dividendo anual mínimo, conforme consta no Estatuto Social."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_000094",
+  "ano_mes": "2017-05",
+  "qual": "depois_do_mes",
+  "id_doc": "73806",
+  "versao": "5",
+  "dt_receb": "2018-05-07",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=73806",
+  "linha": [
+   [
+    "ON",
+    16703586.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2017-12-06",
+    "16879980",
+    "755522",
+    []
+   ],
+   [
+    "2016-12-13",
+    "16703586",
+    "747626",
+    []
+   ],
+   [
+    "2016-08-17",
+    "16572488",
+    "741759",
+    []
+   ],
+   [
+    "2015-11-18",
+    "15802606",
+    "707300",
+    []
+   ],
+   [
+    "2014-12-09",
+    "15614113",
+    "698863",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Dividendo normal conforme o Estatuto Social."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Prioridade no recebimento do dividendo anual mínimo, conforme consta no Estatuto Social."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_003182",
+  "ano_mes": "2014-02",
+  "qual": "ate_o_mes",
+  "id_doc": "26875",
+  "versao": "3",
+  "dt_receb": "2013-05-08",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=26875",
+  "linha": [
+   [
+    "ON",
+    1100656.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "1999-12-31",
+    "1100656",
+    "58388",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Sim"
+   ],
+   [
+    "Preferencial",
+    "",
+    "10% (dez por cento) maior do que o atribuído às ações ordinárias. prioridade no recebimento de dividendo igual ao atribuído às ações ordinárias."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_003182",
+  "ano_mes": "2014-02",
+  "qual": "depois_do_mes",
+  "id_doc": "38289",
+  "versao": "3",
+  "dt_receb": "2014-05-27",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=38289",
+  "linha": [
+   [
+    "ON",
+    1100656.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "1999-12-31",
+    "1100656",
+    "58388",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Sim"
+   ],
+   [
+    "Preferencial",
+    "",
+    "10% (dez por cento) maior do que o atribuído às ações ordinárias. prioridade no recebimento de dividendo igual ao atribuído às ações ordinárias."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_003182",
+  "ano_mes": "2014-04",
+  "qual": "ate_o_mes",
+  "id_doc": "26875",
+  "versao": "3",
+  "dt_receb": "2013-05-08",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=26875",
+  "linha": [
+   [
+    "ON",
+    1100656.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "1999-12-31",
+    "1100656",
+    "58388",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Sim"
+   ],
+   [
+    "Preferencial",
+    "",
+    "10% (dez por cento) maior do que o atribuído às ações ordinárias. prioridade no recebimento de dividendo igual ao atribuído às ações ordinárias."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_003182",
+  "ano_mes": "2014-04",
+  "qual": "depois_do_mes",
+  "id_doc": "38289",
+  "versao": "3",
+  "dt_receb": "2014-05-27",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=38289",
+  "linha": [
+   [
+    "ON",
+    1100656.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "1999-12-31",
+    "1100656",
+    "58388",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Sim"
+   ],
+   [
+    "Preferencial",
+    "",
+    "10% (dez por cento) maior do que o atribuído às ações ordinárias. prioridade no recebimento de dividendo igual ao atribuído às ações ordinárias."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_007544",
+  "ano_mes": "2026-07",
+  "qual": "ate_o_mes",
+  "id_doc": "116205",
+  "versao": "1",
+  "dt_receb": "2022-05-31",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=116205",
+  "linha": [
+   [
+    "ON",
+    1456603.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2009-03-30",
+    "1456603",
+    "2802677",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Dividendos míminos de 25% do LL"
+   ],
+   [
+    "Preferencial",
+    "",
+    "Dividendos mínimos de 25% do LL"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_007544",
+  "ano_mes": "2026-08",
+  "qual": "ate_o_mes",
+  "id_doc": "116205",
+  "versao": "1",
+  "dt_receb": "2022-05-31",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=116205",
+  "linha": [
+   [
+    "ON",
+    1456000.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2009-03-30",
+    "1456603",
+    "2802677",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Dividendos míminos de 25% do LL"
+   ],
+   [
+    "Preferencial",
+    "",
+    "Dividendos mínimos de 25% do LL"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_008605",
+  "ano_mes": "2016-05",
+  "qual": "ate_o_mes",
+  "id_doc": "52289",
+  "versao": "3",
+  "dt_receb": "2015-12-02",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=52289",
+  "linha": [
+   [
+    "ON",
+    2083440.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2015-04-29",
+    "2083440",
+    "4166880",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Ordinária",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Preferencial",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Preferencial",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_008605",
+  "ano_mes": "2016-05",
+  "qual": "depois_do_mes",
+  "id_doc": "62235",
+  "versao": "4",
+  "dt_receb": "2017-02-01",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=62235",
+  "linha": [
+   [
+    "ON",
+    2083440.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2016-12-21",
+    "80448",
+    "160896",
+    []
+   ],
+   [
+    "2016-10-14",
+    "80448",
+    "160896",
+    []
+   ],
+   [
+    "2016-04-27",
+    "69448",
+    "138896",
+    []
+   ],
+   [
+    "2015-04-29",
+    "2083440",
+    "4166880",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Ordinária",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Preferencial",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Preferencial",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_008605",
+  "ano_mes": "2016-06",
+  "qual": "ate_o_mes",
+  "id_doc": "52289",
+  "versao": "3",
+  "dt_receb": "2015-12-02",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=52289",
+  "linha": [
+   [
+    "ON",
+    2083440.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2015-04-29",
+    "2083440",
+    "4166880",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Ordinária",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Preferencial",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Preferencial",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_008605",
+  "ano_mes": "2016-06",
+  "qual": "depois_do_mes",
+  "id_doc": "62235",
+  "versao": "4",
+  "dt_receb": "2017-02-01",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=62235",
+  "linha": [
+   [
+    "ON",
+    2083440.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2016-12-21",
+    "80448",
+    "160896",
+    []
+   ],
+   [
+    "2016-10-14",
+    "80448",
+    "160896",
+    []
+   ],
+   [
+    "2016-04-27",
+    "69448",
+    "138896",
+    []
+   ],
+   [
+    "2015-04-29",
+    "2083440",
+    "4166880",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Ordinária",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Preferencial",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ],
+   [
+    "Preferencial",
+    "",
+    "25% (vinte cinco por cento) do Lucro Líquido"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_012262",
+  "ano_mes": "2010-11",
+  "qual": "ate_o_mes",
+  "id_doc": "2803",
+  "versao": "1",
+  "dt_receb": "2010-09-01",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=2803",
+  "linha": [
+   [
+    "ON",
+    336676262.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2006-03-07",
+    "336676262",
+    "207125185",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Direito ao recebimento de dividendo mínimo obrigatório - 25% (vinte e cinco por cento) do lucro serão distribuídos aos acionistas como dividendo mínimo obrigatório."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Recebimento de dividendo mínimo obrigatório, pelo menos 10% (dez por cento) maior do que o atribuído a cada ação ordinária."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_012262",
+  "ano_mes": "2010-11",
+  "qual": "depois_do_mes",
+  "id_doc": "16758",
+  "versao": "3",
+  "dt_receb": "2012-05-04",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=16758",
+  "linha": [
+   [
+    "ON",
+    336676262.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2006-03-07",
+    "336676262",
+    "207125185",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Direito ao recebimento de dividendo mínimo obrigatório - 25% (vinte e cinco por cento) do lucro serão distribuídos aos acionistas como dividendo mínimo obrigatório."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Recebimento de dividendo mínimo obrigatório, pelo menos 10% (dez por cento) maior do que o atribuído a cada ação ordinária."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_013854",
+  "ano_mes": "2022-11",
+  "qual": "ate_o_mes",
+  "id_doc": "115505",
+  "versao": "1",
+  "dt_receb": "2022-05-18",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=115505",
+  "linha": [
+   [
+    "ON",
+    454455.0,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2015-11-16",
+    "454455",
+    "464440",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Sim."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Sim."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_013854",
+  "ano_mes": "2023-04",
+  "qual": "ate_o_mes",
+  "id_doc": "115505",
+  "versao": "1",
+  "dt_receb": "2022-05-18",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=115505",
+  "linha": [
+   [
+    "ON",
+    454455.0,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2015-11-16",
+    "454455",
+    "464440",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Sim."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Sim."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_013854",
+  "ano_mes": "2023-05",
+  "qual": "ate_o_mes",
+  "id_doc": "115505",
+  "versao": "1",
+  "dt_receb": "2022-05-18",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=115505",
+  "linha": [
+   [
+    "ON",
+    454455.0,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2015-11-16",
+    "454455",
+    "464440",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Sim."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Sim."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_013854",
+  "ano_mes": "2023-08",
+  "qual": "ate_o_mes",
+  "id_doc": "115505",
+  "versao": "1",
+  "dt_receb": "2022-05-18",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=115505",
+  "linha": [
+   [
+    "PNA",
+    464440.0,
+    "ON"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2015-11-16",
+    "454455",
+    "464440",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Sim."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Sim."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014362",
+  "ano_mes": "2012-11",
+  "qual": "ate_o_mes",
+  "id_doc": "16399",
+  "versao": "10",
+  "dt_receb": "2012-04-24",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=16399",
+  "linha": [
+   [
+    "ON",
+    66302693.0,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2005-07-08",
+    "66302693",
+    "8309695",
+    [
+     [
+      "Preferencial Classe B",
+      "742441"
+     ],
+     [
+      "Preferencial Classe A",
+      "7567254"
+     ]
+    ]
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Em conformidade com a Lei das Sociedades por Ações (Lei nº 6404/76) e com o Estatuto Social da Companhia, todas as espécies de ações de emissão da CELPE (ações ordinárias e preferenciais (classes A e B)) têm direito a receberem na forma de dividendos e outras distribuições, no mínimo, 25% do lucro líquido do exercício ajustado na forma da lei, compensando-se os dividendos intermediários.Nos termos do artigo 39 do Estatuto Social, os dividendos não reclamados no prazo de 3 (três) anos, a contar da data de início do pagamento, reverterão em benefício da Companhia."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Em conformidade com a Lei das Sociedades por Ações (Lei nº 6404/76) e com o Estatuto Social da Companhia, todas as espécies de ações de emissão da CELPE (ações ordinárias e preferenciais (classes A e B)) têm direito a receberem na forma de dividendos e outras distribuições, no mínimo, 25% do lucro líquido do exercício ajustado na forma da lei, compensando-se os dividendos intermediários.De acordo com o § 7º, artigo 5º do Estatuto Social da Companhia: a)As ações preferenciais classe \"A\" terão direito ao recebimento de um dividendo mínimo, não cumulativo, de 10% ao ano de lucro líquido, e no reembolso do capital, sem prêmio.Nos termos do artigo 39 do Estatuto Social, os dividendos não reclamados no prazo de 3 (três) anos, a contar da data de início do pagamento, reverterão em benefício da Companhia."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "Em conformidade com a Lei das Sociedades por Ações (Lei nº 6404/76) e com o Estatuto Social da Companhia, todas as espécies de ações de emissão da CELPE (ações ordinárias e preferenciais (classes A e B)) têm direito a receberem na forma de dividendos e outras distribuições, no mínimo, 25% do lucro líquido do exercício ajustado na forma da lei, compensando-se os dividendos intermediários.De acordo com o § 7º, artigo 5º do Estatuto Social da Companhia:b)As ações preferenciais classe \"B\" terão prioridade na distribuição de dividendos e reembolso do capital, somente após a distribuição de dividendos e reembolso de capital das preferenciais classe \"A\", e terão direito a dividendos no mínimo 10% maiores aos atribuídos às ações ordinárias.Nos termos do artigo 39 do Estatuto Social, os dividendos não reclamados no prazo de 3 (três) anos, a contar da data de início do pagamento, reverterão em benefício da Companhia."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014362",
+  "ano_mes": "2012-11",
+  "qual": "depois_do_mes",
+  "id_doc": "26625",
+  "versao": "7",
+  "dt_receb": "2013-05-06",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=26625",
+  "linha": [
+   [
+    "ON",
+    66302693.0,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2005-07-08",
+    "66302693",
+    "8309695",
+    [
+     [
+      "Preferencial Classe B",
+      "742441"
+     ],
+     [
+      "Preferencial Classe A",
+      "7567254"
+     ]
+    ]
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Em conformidade com a Lei das Sociedades por Ações (Lei nº 6404/76) e com o Estatuto Social da Companhia, todas as espécies de ações de emissão da CELPE (ações ordinárias e preferenciais (classes A e B)) têm direito a receberem na forma de dividendos e outras distribuições, no mínimo, 25% do lucro líquido do exercício ajustado na forma da lei, compensando-se os dividendos intermediários.Nos termos do artigo 39 do Estatuto Social, os dividendos não reclamados no prazo de 3 (três) anos, a contar da data de início do pagamento, reverterão em benefício da Companhia."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Em conformidade com a Lei das Sociedades por Ações (Lei nº 6404/76) e com o Estatuto Social da Companhia, todas as espécies de ações de emissão da CELPE (ações ordinárias e preferenciais (classes A e B)) têm direito a receberem na forma de dividendos e outras distribuições, no mínimo, 25% do lucro líquido do exercício ajustado na forma da lei, compensando-se os dividendos intermediários.De acordo com o § 7º, artigo 5º do Estatuto Social da Companhia: a)As ações preferenciais classe \"A\" terão direito ao recebimento de um dividendo mínimo, não cumulativo, de 10% ao ano de lucro líquido, e no reembolso do capital, sem prêmio.Nos termos do artigo 39 do Estatuto Social, os dividendos não reclamados no prazo de 3 (três) anos, a contar da data de início do pagamento, reverterão em benefício da Companhia."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "Em conformidade com a Lei das Sociedades por Ações (Lei nº 6404/76) e com o Estatuto Social da Companhia, todas as espécies de ações de emissão da CELPE (ações ordinárias e preferenciais (classes A e B)) têm direito a receberem na forma de dividendos e outras distribuições, no mínimo, 25% do lucro líquido do exercício ajustado na forma da lei, compensando-se os dividendos intermediários.De acordo com o § 7º, artigo 5º do Estatuto Social da Companhia:b)As ações preferenciais classe \"B\" terão prioridade na distribuição de dividendos e reembolso do capital, somente após a distribuição de dividendos e reembolso de capital das preferenciais classe \"A\", e terão direito a dividendos no mínimo 10% maiores aos atribuídos às ações ordinárias.Nos termos do artigo 39 do Estatuto Social, os dividendos não reclamados no prazo de 3 (três) anos, a contar da data de início do pagamento, reverterão em benefício da Companhia."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014451",
+  "ano_mes": "2015-12",
+  "qual": "ate_o_mes",
+  "id_doc": "46207",
+  "versao": "15",
+  "dt_receb": "2015-04-29",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=46207",
+  "linha": [
+   [
+    "ON",
+    4576432.0,
+    "PNA"
+   ],
+   [
+    "PNB",
+    3294024.0000000005,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2005-02-15",
+    "4576432",
+    "4607026",
+    [
+     [
+      "Preferencial Classe A",
+      "1313002"
+     ],
+     [
+      "Preferencial Classe B",
+      "3294024"
+     ]
+    ]
+   ]
+  ],
+  "direitos": [
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Prioridade no recebimento de dividendos de 10% ao ano, proporcional ao capital social integralizado até encerramento do exercício correspondente."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "10% superiores aos das ações ordinárias"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014451",
+  "ano_mes": "2015-12",
+  "qual": "depois_do_mes",
+  "id_doc": "55888",
+  "versao": "17",
+  "dt_receb": "2016-05-10",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=55888",
+  "linha": [
+   [
+    "ON",
+    4576432.0,
+    "PNA"
+   ],
+   [
+    "PNB",
+    3294024.0000000005,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [],
+  "direitos": [
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Prioridade no recebimento de dividendos de 10% ao ano, proporcional ao capital social integralizado até encerramento do exercício correspondente."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "10% superiores aos das ações ordinárias"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014451",
+  "ano_mes": "2016-01",
+  "qual": "ate_o_mes",
+  "id_doc": "46207",
+  "versao": "15",
+  "dt_receb": "2015-04-29",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=46207",
+  "linha": [
+   [
+    "ON",
+    4576432.0,
+    "PNA"
+   ],
+   [
+    "PNB",
+    3294024.0000000005,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2005-02-15",
+    "4576432",
+    "4607026",
+    [
+     [
+      "Preferencial Classe A",
+      "1313002"
+     ],
+     [
+      "Preferencial Classe B",
+      "3294024"
+     ]
+    ]
+   ]
+  ],
+  "direitos": [
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Prioridade no recebimento de dividendos de 10% ao ano, proporcional ao capital social integralizado até encerramento do exercício correspondente."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "10% superiores aos das ações ordinárias"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014451",
+  "ano_mes": "2016-01",
+  "qual": "depois_do_mes",
+  "id_doc": "55888",
+  "versao": "17",
+  "dt_receb": "2016-05-10",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=55888",
+  "linha": [
+   [
+    "ON",
+    4576432.0,
+    "PNA"
+   ],
+   [
+    "PNB",
+    3294024.0000000005,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [],
+  "direitos": [
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Prioridade no recebimento de dividendos de 10% ao ano, proporcional ao capital social integralizado até encerramento do exercício correspondente."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "10% superiores aos das ações ordinárias"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014451",
+  "ano_mes": "2016-04",
+  "qual": "ate_o_mes",
+  "id_doc": "46207",
+  "versao": "15",
+  "dt_receb": "2015-04-29",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=46207",
+  "linha": [
+   [
+    "ON",
+    4576432.0,
+    "PNA"
+   ],
+   [
+    "PNB",
+    3294024.0000000005,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2005-02-15",
+    "4576432",
+    "4607026",
+    [
+     [
+      "Preferencial Classe A",
+      "1313002"
+     ],
+     [
+      "Preferencial Classe B",
+      "3294024"
+     ]
+    ]
+   ]
+  ],
+  "direitos": [
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Prioridade no recebimento de dividendos de 10% ao ano, proporcional ao capital social integralizado até encerramento do exercício correspondente."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "10% superiores aos das ações ordinárias"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014451",
+  "ano_mes": "2016-04",
+  "qual": "depois_do_mes",
+  "id_doc": "55888",
+  "versao": "17",
+  "dt_receb": "2016-05-10",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=55888",
+  "linha": [
+   [
+    "ON",
+    4576432.0,
+    "PNA"
+   ],
+   [
+    "PNB",
+    3294024.0000000005,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [],
+  "direitos": [
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Prioridade no recebimento de dividendos de 10% ao ano, proporcional ao capital social integralizado até encerramento do exercício correspondente."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "10% superiores aos das ações ordinárias"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014451",
+  "ano_mes": "2016-05",
+  "qual": "ate_o_mes",
+  "id_doc": "55888",
+  "versao": "17",
+  "dt_receb": "2016-05-10",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=55888",
+  "linha": [
+   [
+    "ON",
+    7184187.0,
+    "PNA"
+   ],
+   [
+    "PNB",
+    5919194.0,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [],
+  "direitos": [
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Prioridade no recebimento de dividendos de 10% ao ano, proporcional ao capital social integralizado até encerramento do exercício correspondente."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "10% superiores aos das ações ordinárias"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014451",
+  "ano_mes": "2016-05",
+  "qual": "depois_do_mes",
+  "id_doc": "65116",
+  "versao": "4",
+  "dt_receb": "2017-05-10",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=65116",
+  "linha": [
+   [
+    "ON",
+    7184187.0,
+    "PNA"
+   ],
+   [
+    "PNB",
+    5919194.0,
+    "PNA"
+   ]
+  ],
+  "capital_integralizado": [],
+  "direitos": [
+   [
+    "Preferencial",
+    "Preferencial Classe A",
+    "Prioridade no recebimento de dividendos de 10% ao ano, proporcional ao capital social integralizado até encerramento do exercício correspondente."
+   ],
+   [
+    "Preferencial",
+    "Preferencial Classe B",
+    "10% superiores aos das ações ordinárias"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014605",
+  "ano_mes": "2017-06",
+  "qual": "ate_o_mes",
+  "id_doc": "63965",
+  "versao": "8",
+  "dt_receb": "2017-03-31",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=63965",
+  "linha": [
+   [
+    "PN",
+    111546028.0,
+    "ON"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2014-06-11",
+    "58782489",
+    "111546028",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Nos termos do artigo 34 do Estatuto Social, os acionistas terão o direito de receber como dividendo obrigatório, em cada exercício, 25% do lucro líquido do exercício, nos termos do artigo 202, inciso III da Lei nº 6.404/76. O pagamento do dividendo obrigatório poderá ser limitado ao montante do lucro líquido que tiver sido realizado, nos termos da lei."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Nos termos do Artigo 8º do Estatuto Social, as ações preferenciais terão direito ao recebimento de dividendos mínimos de 25% do lucro líquido de cada exercício e no mínimo 10% (dez por cento) maiores do que os atribuídos às ações ordinárias. Os dividendos obrigatórios atribuídos às ações ordinárias serão 25% do lucro líquido, nos termos do artigo 202, inciso III da Lei nº 6.404/76."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014605",
+  "ano_mes": "2017-06",
+  "qual": "depois_do_mes",
+  "id_doc": "74949",
+  "versao": "13",
+  "dt_receb": "2018-05-21",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=74949",
+  "linha": [
+   [
+    "PN",
+    111546028.0,
+    "ON"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2016-11-24",
+    "73478111",
+    "139432535",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Nos termos do artigo 34 do Estatuto Social, os acionistas terão o direito de receber como dividendo obrigatório, em cada exercício, 25% do lucro líquido do exercício, nos termos do artigo 202, inciso III da Lei nº 6.404/76. O pagamento do dividendo obrigatório poderá ser limitado ao montante do lucro líquido que tiver sido realizado, nos termos da lei."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Nos termos do Artigo 8º do Estatuto Social, as ações preferenciais terão direito ao recebimento de dividendos mínimos de 25% do lucro líquido de cada exercício e no mínimo 10% (dez por cento) maiores do que os atribuídos às ações ordinárias. Os dividendos obrigatórios atribuídos às ações ordinárias serão 25% do lucro líquido, nos termos do artigo 202, inciso III da Lei nº 6.404/76."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014605",
+  "ano_mes": "2017-07",
+  "qual": "ate_o_mes",
+  "id_doc": "63965",
+  "versao": "8",
+  "dt_receb": "2017-03-31",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=63965",
+  "linha": [
+   [
+    "PN",
+    111546028.0,
+    "ON"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2014-06-11",
+    "58782489",
+    "111546028",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Nos termos do artigo 34 do Estatuto Social, os acionistas terão o direito de receber como dividendo obrigatório, em cada exercício, 25% do lucro líquido do exercício, nos termos do artigo 202, inciso III da Lei nº 6.404/76. O pagamento do dividendo obrigatório poderá ser limitado ao montante do lucro líquido que tiver sido realizado, nos termos da lei."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Nos termos do Artigo 8º do Estatuto Social, as ações preferenciais terão direito ao recebimento de dividendos mínimos de 25% do lucro líquido de cada exercício e no mínimo 10% (dez por cento) maiores do que os atribuídos às ações ordinárias. Os dividendos obrigatórios atribuídos às ações ordinárias serão 25% do lucro líquido, nos termos do artigo 202, inciso III da Lei nº 6.404/76."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_014605",
+  "ano_mes": "2017-07",
+  "qual": "depois_do_mes",
+  "id_doc": "74949",
+  "versao": "13",
+  "dt_receb": "2018-05-21",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=74949",
+  "linha": [
+   [
+    "PN",
+    111546028.0,
+    "ON"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2016-11-24",
+    "73478111",
+    "139432535",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Nos termos do artigo 34 do Estatuto Social, os acionistas terão o direito de receber como dividendo obrigatório, em cada exercício, 25% do lucro líquido do exercício, nos termos do artigo 202, inciso III da Lei nº 6.404/76. O pagamento do dividendo obrigatório poderá ser limitado ao montante do lucro líquido que tiver sido realizado, nos termos da lei."
+   ],
+   [
+    "Preferencial",
+    "",
+    "Nos termos do Artigo 8º do Estatuto Social, as ações preferenciais terão direito ao recebimento de dividendos mínimos de 25% do lucro líquido de cada exercício e no mínimo 10% (dez por cento) maiores do que os atribuídos às ações ordinárias. Os dividendos obrigatórios atribuídos às ações ordinárias serão 25% do lucro líquido, nos termos do artigo 202, inciso III da Lei nº 6.404/76."
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_020648",
+  "ano_mes": "2012-08",
+  "qual": "ate_o_mes",
+  "id_doc": "16698",
+  "versao": "5",
+  "dt_receb": "2012-05-03",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=16698",
+  "linha": [
+   [
+    "ON",
+    380669270.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2006-11-28",
+    "380669270",
+    "6560558",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Se houver saldo, após a distribuição aos preferencialistas."
+   ],
+   [
+    "Preferencial",
+    "",
+    "10%"
+   ]
+  ]
+ },
+ {
+  "company_id": "BR_CVM_020648",
+  "ano_mes": "2012-08",
+  "qual": "depois_do_mes",
+  "id_doc": "26432",
+  "versao": "5",
+  "dt_receb": "2013-04-30",
+  "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=26432",
+  "linha": [
+   [
+    "ON",
+    380669270.0,
+    "PN"
+   ]
+  ],
+  "capital_integralizado": [
+   [
+    "2006-11-28",
+    "380669270",
+    "6560558",
+    []
+   ]
+  ],
+  "direitos": [
+   [
+    "Ordinária",
+    "",
+    "Se houver saldo, após a distribuição aos preferencialistas."
+   ],
+   [
+    "Preferencial",
+    "",
+    "10%"
+   ]
+  ]
+ }
+]
