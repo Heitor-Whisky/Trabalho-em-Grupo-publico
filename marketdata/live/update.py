@@ -767,7 +767,18 @@ def launch(label: str, pilot: bool = False, root: Optional[Path] = None, after: 
 
 
 def execute(label: str, pilot: bool = False, root: Optional[Path] = None, after: Optional[str] = None) -> None:
-    """The steps in order. A step interrupted by the memory watchdog is run again and resumes from the checkpoints; any other failure stops the run. A full run stores its signatures for the next incremental."""
+    """The steps in order. A step interrupted by the memory watchdog is run again and resumes from the checkpoints; any other failure stops the run. A full run stores its signatures for the next incremental.
+    The run holds the heavy-work lock of the PC (marketdata/live/conferencia.py) from start to end: it does not start while a conference runs, and a conference does not start while it runs."""
+    from marketdata.live import conferencia
+
+    try:
+        with conferencia.uma_por_vez(f"atualizar rodar {label}{' --piloto' if pilot else ''}"):
+            _execute(label, pilot, root, after)
+    except conferencia.Ocupado as e:
+        raise RuntimeError(f"a rodada não começou: {e}") from None
+
+
+def _execute(label: str, pilot: bool, root: Optional[Path], after: Optional[str]) -> None:
     run = Run(label, Path(root or project_root()))
     earlier = Run(after, run.root) if after else None
     if earlier and pilot:

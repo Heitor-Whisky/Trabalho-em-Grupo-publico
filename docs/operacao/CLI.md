@@ -174,6 +174,20 @@ Estima uma base congelada em um comando: `grade`, `mesma_amostra` e `analises`, 
 | `<config>` | sim |  |  |
 | `--output` | não |  | Output folder in place of the configuration output |
 
+### `conferir`
+
+Run a conference script on the PC: one at a time (not during a run), under a memory ceiling
+
+Roda o script de uma conferência no PC com a trava de trabalho pesado (uma conferência por vez, e nunca durante `atualizar rodar`, que pega a mesma trava) e com teto de memória na árvore de processos do script: acima do teto, encerra e sai com código 4; ocupado, sai com código 3, ou espera a vez com `--esperar`. Cada execução vai a `conferencias.jsonl`, com o pico. Nos scripts, `aplicar_contrato`, `tarefa` e `comparar_celulas` de `marketdata/live/conferencia.py` chamam o motor como a rodada, um processo por companhia ([ORGANIZACAO.md](ORGANIZACAO.md)).
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<script>` | sim |  | o script da conferência |
+| `<argumentos>` | sim |  | os argumentos do script |
+| `--teto` | não |  | teto de memória da árvore do script, em GB (padrão 4.0, ou MARKETDATA_TETO_CONFERENCIA_GB) |
+| `--esperar` | não |  | esperar a vez quando outra conferência ou rodada tem a trava, em vez de recusar |
+| `--log` | não |  | arquivo jsonl do registro (padrão: conferencias.jsonl ao lado da trava) |
+
 ## Extrator
 
 ### `consulta`
