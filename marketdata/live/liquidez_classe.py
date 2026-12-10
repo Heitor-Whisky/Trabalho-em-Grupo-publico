@@ -411,7 +411,7 @@ def precos_pela_unit(r: dict, medidas: list, minimos: int, units: dict | None, u
         causa = "sem_classe_da_composicao_acima_do_limite"
     if preco is None and modo != "implicito":
         # sem implícito, o único preço do pacote é a unit: todas as classes da composição valem o preço por ação, também a que atinge o
-        # limite, para o pacote fechar com a unit (006505 em 2015-08: a ON parada a 7,70 com a VVAR11 a 6,81; decisão de 10/12/2026, a registrar)
+        # limite, para o pacote fechar com a unit (006505 em 2015-08: a ON parada a 7,70 com a VVAR11 a 6,81; decisão do pesquisador de 10/12/2026, cartão "Todo o pacote pelo preço por ação")
         preco, origem, alvos = por_acao, POR_ACAO, list(comp)
     return {k: base | {"origem": origem, "preco": preco, "preco_unit": preco_unit, "pregao_unit": pregao, "causa_unit": causa} for k in alvos}
 
