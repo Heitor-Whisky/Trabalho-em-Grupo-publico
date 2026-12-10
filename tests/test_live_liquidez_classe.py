@@ -10,6 +10,7 @@ from marketdata.live import liquidez_classe as lq
 
 ROOT = Path(__file__).resolve().parents[1]
 COTAHIST_REPO = ROOT / "data/research/cotahist_b3_20261002/cotacoes.parquet"  # extrato: só as séries das formações (452 de ações)
+COTAHIST_2009 = ROOT / "data/research/cotahist_b3_2009_20261210/cotacoes.parquet"  # o mesmo recorte em 2009, para a janela de 2010 (10/12/2026)
 REGRA = lq.ler_regra(ROOT / "data/live/capitalizacao")
 MESES = [f"2020-{m:02d}" for m in range(1, 13)]
 ANTES = [f"2019-{m:02d}" for m in range(1, 13)]  # as cotações começam um ano antes da tabela, para a janela das primeiras linhas
@@ -158,6 +159,18 @@ def test_as_cotacoes_tem_de_cobrir_o_ultimo_mes_e_aceitam_os_dois_formatos(tmp_p
     pl.concat([cot, cot]).write_parquet(tmp_path / "c.parquet")
     with pytest.raises(SystemExit, match="repetido"):
         lq.ler_cotacoes(tmp_path / "c.parquet")
+    # a base inteira pede a janela da primeira linha inteira (decisão de 10/12/2026: sem 2009, as linhas de 2010-01 a 2010-11 ficavam sem medida)
+    with pytest.raises(SystemExit, match="começam em 2020-01 e a janela da primeira linha em 2019-02"):
+        lq.conferir_cobertura(tabela, _cotacoes({ON: {m: 10.0 for m in MESES}}), REGRA, completa=True)
+    antes, depois = _cotacoes({ON: {m: 10.0 for m in ANTES}}), _cotacoes({ON: {m: 10.0 for m in MESES}})
+    antes.write_parquet(tmp_path / "d.parquet")
+    depois.select(date=pl.col("data").cast(pl.String), ticker="codneg", isin="codisi", close_raw="preult", trades_count="totneg", volume="voltot",
+                  market_type_code=pl.lit("010")).write_parquet(tmp_path / "e.parquet")
+    juntas = lq.ler_cotacoes([tmp_path / "e.parquet", tmp_path / "d.parquet"])  # os dois formatos, um arquivo por safra de anos
+    assert juntas.sort("data").equals(pl.concat([antes, depois]).sort("data"))
+    assert lq.conferir_cobertura(tabela, juntas, REGRA, completa=True)["meses_da_tabela_com_janela_incompleta"] == []
+    with pytest.raises(SystemExit, match="entre os arquivos"):
+        lq.ler_cotacoes([tmp_path / "a.parquet", tmp_path / "e.parquet"])
 
 
 def test_le_o_layout_do_cotahist(tmp_path):
@@ -203,11 +216,13 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     with pytest.raises(SystemExit, match="pede as cotações diárias da B3"):
         cap.executar_base_inteira("bi", t.LINHA_BASE_V15_3, regras, tmp_path / "s0", **kw)
     with t._sem_controle_tesouraria():
-        m = cap.executar_base_inteira("bi", t.LINHA_BASE_V15_3, regras, tmp_path / "s", cotahist=COTAHIST_REPO, **kw)
+        with pytest.raises(SystemExit, match="começam em 2010-01 e a janela da primeira linha em 2009-02"):  # sem 2009 (decisão de 10/12/2026)
+            cap.executar_base_inteira("bi", t.LINHA_BASE_V15_3, regras, tmp_path / "s1", cotahist=COTAHIST_REPO, **kw)
+        m = cap.executar_base_inteira("bi", t.LINHA_BASE_V15_3, regras, tmp_path / "s", cotahist=[COTAHIST_REPO, COTAHIST_2009], **kw)
         sem = cap.executar_base_inteira("bi", t.LINHA_BASE_V15_3, regras, tmp_path / "s2", sem_liquidez_classe=True, **kw)
     assert "nao_rodou" in sem["liquidez_classe"] and lq.REGRA in sem["regras"]
     liq = m["liquidez_classe"]
-    assert liq["regra"] == REGRA["version"] and liq["cobertura"]["meses_da_tabela_com_janela_incompleta"] == [f"2010-{k:02d}" for k in range(1, 12)]
+    assert liq["regra"] == REGRA["version"] and liq["cobertura"]["meses_da_tabela_com_janela_incompleta"] == []
     # o extrato do repositório só traz as séries das formações: a maior parte das classes fica sem medida, e como está
     assert liq["classes_por_origem"]["passa_a_preco_da_mais_liquida"] == 3307 and liq["classes_por_origem"]["passa_a_preco_proprio"] == 325
     assert liq["classes_por_origem"]["janela_sem_cotacao"] == 243 and liq["classes_nao_medidas"] == 14604

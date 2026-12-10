@@ -46,7 +46,7 @@ A base inteira (decisão do pesquisador de 07/12/2026, refazer a base sem congel
 
     python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capitalizacao <linha-base nova do FF3> --regras data/live/capitalizacao \
         --saida <pasta> --mes-cobertura <AAAA-MM> (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) \
-        (--cotahist <parquet> | --sem-liquidez-classe) [--comparar <tabela vigente>]
+        (--cotahist <parquet> [<parquet> ...] | --sem-liquidez-classe) [--comparar <tabela vigente>]
 
 - o erro provado, a estrutura (desde a entrega do documento que a prova), a liquidez da classe (liquidez_classe.json, com as cotações diárias da
   B3 de --cotahist; marketdata/live/liquidez_classe.py), B (ESCOPO_B) e C (fontes do mês novo) em todos os meses, nessa ordem; ver a seção
@@ -2248,7 +2248,7 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
         from marketdata.live import liquidez_classe
         regra_l, cotacoes, conferidas_l, *resto = liquidez
         units_l = resto[0] if resto else None
-        cobertura_l = liquidez_classe.conferir_cobertura(base, cotacoes, regra_l)
+        cobertura_l = liquidez_classe.conferir_cobertura(base, cotacoes, regra_l, completa=True)
         classes_l, mapa_l = liquidez_classe.medir(base, cotacoes, regra_l, units_l)
         fix_l, casos_l = liquidez_classe.decisoes(classes_l, regra_l, decididas, conferidas_l)
         decididas |= set(fix_l.select("company_id", "ano_mes").iter_rows())
@@ -2319,8 +2319,10 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
         arquivos["cotacoes_unit"] = _caminho(COTACOES_UNIT, raiz)
     if comparar is not None:
         arquivos["comparar"] = _caminho(comparar, raiz)
-    if cotahist is not None:
-        arquivos["cotahist"] = _caminho(cotahist, raiz)
+    # um parquet ou vários (o extrato de 2010 em diante e o de 2009, decisão de 10/12/2026): um insumo por arquivo, cada um com seu sha256
+    cotahist = None if cotahist is None else [cotahist] if isinstance(cotahist, (str, Path)) else list(cotahist)
+    for i, p in enumerate(cotahist or []):
+        arquivos["cotahist" if i == 0 else f"cotahist_{i + 1}"] = _caminho(p, raiz)
     faltam = [f"{k}: {p}" for k, p in arquivos.items() if not p.is_file()]
     if faltam:
         raise SystemExit("insumo ausente: " + "; ".join(faltam))
@@ -2348,7 +2350,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
                                     [_ler_csv(arquivos[f"fre_{i}_documentos"], **texto) for i in range(1, len(fre_pastas) + 1)],
                                     pl.read_parquet(arquivos["eventos"]), pl.read_parquet(arquivos["emissores"]), capital, pat,
                                     ler_cotacoes_unit(arquivos["cotacoes_unit"], estruturais) if "cotacoes_unit" in arquivos else None,
-                                    (regra_liquidez, liquidez_classe.ler_cotacoes(arquivos["cotahist"]), liquidez_classe.ler_conferidas(regras_pasta),
+                                    (regra_liquidez, liquidez_classe.ler_cotacoes([arquivos["cotahist" if i == 0 else f"cotahist_{i + 1}"] for i in range(len(cotahist))]), liquidez_classe.ler_conferidas(regras_pasta),
                                      liquidez_classe.ler_units(regras_pasta))
                                     if cotahist is not None else None)
     except ErroProvadoDivergente as e:
