@@ -1,0 +1,13 @@
+tabela,rodada,lista,linhas_mudadas,companhias_mudadas,trava_alta,trava_queda,caso_unit_sem_documento,caso_unit_sem_preco_pela_composicao,classes_preco_implicito,classes_preco_por_acao
+v15_3,a,com_lista,3822,95,56,77,74,0,0,0
+v15_3,a,sem_lista,3743,93,85,127,74,0,0,0
+v15_3,b,com_lista,3827,96,56,77,69,0,0,10
+v15_3,b,sem_lista,3748,94,85,127,69,0,0,10
+v15_3,c,com_lista,3879,99,57,77,34,0,38,52
+v15_3,c,sem_lista,3800,97,86,127,34,0,38,52
+v2_24_bruta,a,com_lista,3844,95,56,80,74,0,0,0
+v2_24_bruta,a,sem_lista,3765,93,85,130,74,0,0,0
+v2_24_bruta,b,com_lista,3849,96,56,80,69,0,0,10
+v2_24_bruta,b,sem_lista,3770,94,85,130,69,0,0,10
+v2_24_bruta,c,com_lista,3901,99,65,80,34,0,38,52
+v2_24_bruta,c,sem_lista,3822,97,94,130,34,0,38,52

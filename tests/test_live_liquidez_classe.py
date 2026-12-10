@@ -492,6 +492,9 @@ def test_implicito_fora_da_faixa_ou_sem_classe_liquida_vale_o_preco_por_acao_da_
     classes, _ = lq.medir(tabela, cot, REGRA, _units())
     dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
     assert dez["origem"] == lq.POR_ACAO and dez["preco_novo"] == 4.0 and dez["causa_unit"] == "implicito_fora_da_faixa"
+    # sem implícito, a ON que atinge o limite também vale o preço por ação: o pacote fecha com a unit (1 × 4 + 2 × 4 = 12)
+    on = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "ON").row(0, named=True)
+    assert on["origem"] == lq.POR_ACAO and on["preco_novo"] == 4.0
     # no modo só implícito, a classe fica como está e a linha vai aos casos, com a causa própria
     classes, _ = lq.medir(tabela, cot, REGRA, _units(modo="implicito"))
     dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)

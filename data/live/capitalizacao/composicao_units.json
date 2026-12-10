@@ -91,6 +91,16 @@
    "company_id": "BR_CVM_022551",
    "unit": "ABRE11",
    "causa": "3 ações por unit pela unificação de 09/2014 (regras_a_documentar.csv de 08/12/2026); sem série da PN para conferir pelos preços; pede o FRE em PDF ou o estatuto, do RAD, e o documento do fim (unificação)"
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "unit": "CTAX11",
+   "causa": "Contax: a unit é o papel líquido em linhas da conferência U1 (COTAHIST inteira); composição a medir pelos preços e a provar pelo FRE em PDF ou pelo estatuto, do RAD"
+  },
+  {
+   "company_id": "BR_CVM_021636",
+   "unit": "RNEW11",
+   "causa": "Renova: a unit é o papel líquido em linhas da conferência U1 (COTAHIST inteira); composição a medir pelos preços e a provar pelo FRE em PDF ou pelo estatuto, do RAD"
   }
  ]
 }

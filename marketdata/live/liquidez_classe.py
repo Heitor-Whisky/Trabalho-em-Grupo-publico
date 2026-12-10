@@ -365,7 +365,8 @@ def precos_pela_unit(r: dict, medidas: list, minimos: int, units: dict | None, u
     - Preço implícito: com as outras classes da composição acima do limite, no último pregão do mês em que a unit e todas elas negociam,
       (unit − Σ ações × preço das outras) / ações das classes abaixo do limite. Vale se fica dentro de FAIXA_IMPLICITO vezes o preço por ação
       da unit; um negócio solto da outra classe o distorce (006505 em 2015-11: a ON a 2,90 num negócio de R$ 598 daria a PN a 0,30).
-    - Preço por ação: a unit dividida pelas ações do pacote, quando não há classe da composição acima do limite, ou o implícito não serve.
+    - Preço por ação: a unit dividida pelas ações do pacote, quando não há classe da composição acima do limite, ou o implícito não serve;
+      aí todas as classes da composição valem o preço por ação, também a que atinge o limite, e o pacote fecha com a unit.
     PRECO_PELA_UNIT escolhe: implicito_senao_por_acao, por_acao (sempre o por ação) ou implicito (sem implícito, a classe fica como está).
 
     Devolve {classe: {origem, preco, unit, preco_unit, pregao_unit, causa_unit, documento_unit}}; a chave None leva a causa da linha quando
@@ -409,7 +410,9 @@ def precos_pela_unit(r: dict, medidas: list, minimos: int, units: dict | None, u
     elif modo == "implicito":
         causa = "sem_classe_da_composicao_acima_do_limite"
     if preco is None and modo != "implicito":
-        preco, origem = por_acao, POR_ACAO
+        # sem implícito, o único preço do pacote é a unit: todas as classes da composição valem o preço por ação, também a que atinge o
+        # limite, para o pacote fechar com a unit (006505 em 2015-08: a ON parada a 7,70 com a VVAR11 a 6,81; decisão de 10/12/2026, a registrar)
+        preco, origem, alvos = por_acao, POR_ACAO, list(comp)
     return {k: base | {"origem": origem, "preco": preco, "preco_unit": preco_unit, "pregao_unit": pregao, "causa_unit": causa} for k in alvos}
 
 
