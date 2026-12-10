@@ -42,6 +42,17 @@ python -m marketdata atualizar preparar <rotulo> --dicionario <dicionário com o
 
 No dicionário: `"disclosed_ebitda_judge": {"enabled": true, "version": "...", "tolerance_relative": "0.01", "no_match": "use_disclosed", "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"]}`. `accepted_proofs` diz quais provas da definição da CVM (`cvm_fundamento` da coleta) podem decidir. Uma é exigida sem a outra: o `preparar` recusa o dicionário com o juiz ligado sem `--juiz-ebitda`, e o contrário. Carregar o catálogo confere o sha256 de cada PDF. O juiz só age na janela exata do valor divulgado (hoje, o exercício civil) e só na divergência direta; a divergência só no acumulado do ano (`known_YTD_DVA_DFC_scope_divergence`) não passa por ele.
 
+### A coleta do EBITDA divulgado: contrato e medição
+
+O contrato da coleta e a medição do erro da 6a moram no pacote, em `marketdata/live/ebitda_coleta` (vieram de `ferramentas/medir_erro.py`, `rotulos.py` e `ponderar.py` da 6a, sem mudar regra). O `atualizar ebitda-divulgado` passa cada linha da coleta pelo contrato (`medicao.validar`) antes de montar o catálogo: o valor em reais tem de ser o impresso vezes a unidade provada pelo texto, o rótulo do campo sem ajuste não pode ter ajuste, a prova tem de combinar com a nota e com a conta, a linha tem de ter leitor e conferência, e a chave não se repete. Uma linha reprovada para o comando inteiro, com a lista dos problemas, e nenhum valor da coleta entra. A coleta da 6a passa inteira. Uma coleta nova (a 6b) é medida com o mesmo programa:
+
+```
+python -I -X utf8 -m marketdata.live.ebitda_coleta chaves <amostra.csv> <chaves.csv>       # só as chaves, para a leitura cega
+python -I -X utf8 -m marketdata.live.ebitda_coleta medir <coleta.csv> <amostra.csv> --saida <pasta> [--ponderar <pasta dos pesos> --insumos <pasta das populações>]
+```
+
+Com a coleta e a amostra versionadas da 6a, a medição do pacote refaz `medicao/` de 06/12/2026 (`tests/test_ebitda_coleta.py`): os arquivos sem pesos saem iguais, e o resumo ponderado muda só no último dígito entre o numpy do Windows e o do Linux.
+
 ### EBITDA divulgado como coluna e como último recurso
 
 A chave `disclosed_ebitda_last_resort` do dicionário põe em código a decisão do pesquisador de 28/11/2026: o divulgado sem ajuste é valor de último recurso, com a origem marcada. A D9 foi revista em 08/12/2026, e o pesquisador escolheu que o divulgado entre no próprio `ebitda_ttm`, com a ordem calculado, divulgado, estimado. A chave usa o mesmo catálogo do juiz e faz três coisas:

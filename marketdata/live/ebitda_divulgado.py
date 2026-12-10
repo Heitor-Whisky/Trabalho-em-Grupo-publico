@@ -21,7 +21,11 @@ Este módulo monta esse catálogo a partir de uma coleta no contrato de FORMATO_
   consolidado (fica listado);
 - a prova da definição da CVM (cvm_fundamento: declarado, conciliacao ou rotulo_sem_qualificador) vai para o campo proof; o dicionário diz
   quais provas o juiz aceita (accepted_proofs);
-- cada linha cita o PDF pelo sha256 da coleta; o arquivo é procurado em --pdfs pelo sha256, e a linha sem arquivo sai com a causa.
+- cada linha cita o PDF pelo sha256 da coleta; o arquivo é procurado em --pdfs pelo sha256, e a linha sem arquivo sai com a causa;
+- antes de tudo, cada linha da coleta passa pelo contrato (marketdata.live.ebitda_coleta.medicao.validar, o mesmo da medição da 6a): o valor
+  em reais tem de ser o impresso vezes a unidade provada pelo texto, o rótulo tem de ser EBITDA/LAJIDA em valor e sem ajuste, a prova tem de
+  combinar com a conta e a nota, e assim por diante. Uma linha que reprova para o comando inteiro, com a lista: a coleta não está fechada,
+  e nenhum valor dela entra pela metade. Só o estrato e o papel não são conferidos, porque o catálogo não lê a amostra.
 O PDF é dado não confiável: só é lido como bytes para o sha256, nunca aberto por outro programa.
 """
 import csv
@@ -32,6 +36,7 @@ from pathlib import Path
 from typing import Iterable, Optional
 
 from marketdata.analytics.disclosed_values import PROOFS, DisclosedValues
+from marketdata.live.ebitda_coleta import medicao
 
 MEASURE = "ebitda_disclosed"
 CATALOG = "catalogo_ebitda_divulgado.json"
@@ -107,6 +112,19 @@ def registro(linha: dict, entrega: tuple, arquivo: Optional[Path], revisado_em: 
     }
 
 
+def contrato(coleta: Path) -> list[dict]:
+    """As linhas da coleta, depois do contrato da 6a (FORMATO_COLETA.md): colunas completas, uma linha por companhia e exercício e nenhuma
+    linha reprovada por medicao.validar. Qualquer problema para, com a lista inteira."""
+    linhas = medicao.ler_tabela(coleta, medicao.COLUNAS)
+    chaves = [(r["company_id"], r["exercicio"]) for r in linhas]
+    repetidas = sorted({k for k in chaves if chaves.count(k) > 1})
+    problemas = [f"{k[0]}/{k[1]}: chave repetida" for k in repetidas]
+    problemas += [f"{r['company_id']}/{r['exercicio']}: {m}" for r in linhas for m in medicao.validar(r)]
+    if problemas:
+        raise ValueError(f"a coleta não passa no contrato da 6a ({len(problemas)} problemas): " + " | ".join(problemas))
+    return linhas
+
+
 def montar(coleta: Path, documentos: Path, pdfs: Optional[Path], revisado_em: str, nao_civil: Iterable[str] = (),
            verificar: bool = True) -> tuple[dict, list[dict]]:
     """O catálogo e as linhas que ficam fora, cada uma com a causa. Com ``verificar``, o catálogo passa por DisclosedValues, que confere o
@@ -114,8 +132,9 @@ def montar(coleta: Path, documentos: Path, pdfs: Optional[Path], revisado_em: st
     datas = entregas(_rows(documentos))
     arquivos = pdfs_por_sha256(pdfs) if verificar else {}
     nao_civil = set(nao_civil)
+    linhas = contrato(coleta)
     records, fora = [], []
-    for linha in _rows(coleta):
+    for linha in linhas:
         chave = {"company_id": linha["company_id"], "exercicio": linha["exercicio"], "papel": linha.get("papel", "")}
         if linha["situacao"] != "lido":
             fora.append(chave | {"causa": "falta_na_coleta:" + (linha.get("motivo_falta") or "")})
