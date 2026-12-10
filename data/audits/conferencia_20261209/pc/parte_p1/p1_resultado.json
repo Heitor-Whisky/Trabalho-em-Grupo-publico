@@ -1,0 +1,105 @@
+{
+ "master": "9e804666",
+ "conferidas_no_master": 150,
+ "pregoes": {
+  "sem_2009": 3159673,
+  "com_2009": 3248883
+ },
+ "pregoes_2009": 89210,
+ "sem_2009_igual_ao_da_n3": true,
+ "tabelas": {
+  "v15_3": {
+   "linhas_com_2_classes_ate_2010_11": 117,
+   "origem_ate_2010_11_sem_2009": {
+    "janela_sem_cotacao": 243
+   },
+   "origem_ate_2010_11_com_2009": {
+    "igual": 67,
+    "mais_liquida": 102,
+    "nao_medida": 47,
+    "passa_a_preco_da_mais_liquida": 25,
+    "passa_a_preco_proprio": 2
+   },
+   "casos_ate_2010_11_sem_2009": {},
+   "casos_ate_2010_11_com_2009": {
+    "liquidez_classe_alta_acima_do_limite": 5,
+    "liquidez_classe_queda_acima_do_limite": 1
+   },
+   "fix_ate_2010_11": {
+    "sem_2009": 0,
+    "com_2009": 18
+   },
+   "trava_ate_2010_11_com_2009": {
+    "liquidez_classe_alta_acima_do_limite": 5,
+    "liquidez_classe_queda_acima_do_limite": 1
+   },
+   "linhas_na_trava_ate_2010_11": [
+    "BR_CVM_005207 2010-09",
+    "BR_CVM_005207 2010-10",
+    "BR_CVM_005207 2010-11",
+    "BR_CVM_006629 2010-11",
+    "BR_CVM_012262 2010-10",
+    "BR_CVM_012262 2010-11"
+   ],
+   "trava_total": {
+    "sem_2009": {
+     "liquidez_classe_alta_acima_do_limite": 39,
+     "liquidez_classe_queda_acima_do_limite": 26
+    },
+    "com_2009": {
+     "liquidez_classe_alta_acima_do_limite": 44,
+     "liquidez_classe_queda_acima_do_limite": 27
+    }
+   },
+   "algo_mudou_de_2010_12_em_diante": false,
+   "mapa_igual": true
+  },
+  "v2_24_bruta": {
+   "linhas_com_2_classes_ate_2010_11": 117,
+   "origem_ate_2010_11_sem_2009": {
+    "janela_sem_cotacao": 243
+   },
+   "origem_ate_2010_11_com_2009": {
+    "igual": 67,
+    "mais_liquida": 102,
+    "nao_medida": 47,
+    "passa_a_preco_da_mais_liquida": 25,
+    "passa_a_preco_proprio": 2
+   },
+   "casos_ate_2010_11_sem_2009": {},
+   "casos_ate_2010_11_com_2009": {
+    "liquidez_classe_alta_acima_do_limite": 5,
+    "liquidez_classe_queda_acima_do_limite": 1
+   },
+   "fix_ate_2010_11": {
+    "sem_2009": 0,
+    "com_2009": 18
+   },
+   "trava_ate_2010_11_com_2009": {
+    "liquidez_classe_alta_acima_do_limite": 5,
+    "liquidez_classe_queda_acima_do_limite": 1
+   },
+   "linhas_na_trava_ate_2010_11": [
+    "BR_CVM_005207 2010-09",
+    "BR_CVM_005207 2010-10",
+    "BR_CVM_005207 2010-11",
+    "BR_CVM_006629 2010-11",
+    "BR_CVM_012262 2010-10",
+    "BR_CVM_012262 2010-11"
+   ],
+   "trava_total": {
+    "sem_2009": {
+     "liquidez_classe_alta_acima_do_limite": 39,
+     "liquidez_classe_queda_acima_do_limite": 28
+    },
+    "com_2009": {
+     "liquidez_classe_alta_acima_do_limite": 44,
+     "liquidez_classe_queda_acima_do_limite": 29
+    }
+   },
+   "algo_mudou_de_2010_12_em_diante": false,
+   "mapa_igual": true
+  }
+ },
+ "pico_MB": 1826.5
+}

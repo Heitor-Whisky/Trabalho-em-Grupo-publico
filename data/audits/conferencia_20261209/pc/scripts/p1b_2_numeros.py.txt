@@ -1,0 +1,87 @@
+"""Parte P1b: (b) a base inteira do teste test_live_liquidez_classe com o extrato do repositório (2010-2026) e o de 2009 gerado aqui, contra os
+números que o teste da branch claude/cotahist-2009-20261210 (bcd2214) ainda traz; (c) a regra com a COTAHIST inteira (2009 + 2010..2026), pelo
+código da branch e com os dois arquivos (ler_cotacoes de vários parquets), contra a P1 (código do master 9e804666, um arquivo só).
+Rodar da raiz do clone por python -m marketdata conferir --esperar. Nada é gravado fora de saida_p1b."""
+import json, sys, tempfile
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+ROOT = Path.cwd(); sys.path.insert(0, str(ROOT))
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p1b'; S.mkdir(exist_ok=True); P1 = B / 'saida_p1'
+from marketdata.live import capitalizacao as cap, liquidez_classe as lq  # noqa: E402
+from tests import test_live_capitalizacao as t  # noqa: E402
+res = {}
+# (b)
+VELHOS = {'classes_por_origem': {'passa_a_preco_da_mais_liquida': 3307, 'passa_a_preco_proprio': 325, 'janela_sem_cotacao': 243,
+                                 'abaixo_do_limite_com_unit_mais_liquida': 51, 'abaixo_do_limite_sem_preco_de_referencia': 83, lq.POR_ACAO: 10},
+          'classes_nao_medidas': 14604, 'classes_com_preco_carregado_sem_marca': 2294, 'linhas_mudadas': 2914, 'companhias_mudadas': 58,
+          'casos': {'liquidez_classe_alta_acima_do_limite': 60, 'liquidez_classe_linha_ja_decidida': 4, 'liquidez_classe_queda_acima_do_limite': 70,
+                    'liquidez_classe_unit_e_o_papel_liquido': 51},
+          'difere_linhas': 2914, 'difere_primeiro_mes': '2010-12', 'lista_liquidez_linhas': 3642}
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    regras = t._regras_ate(tmp / 'regras', t.CAMADAS_COPIADAS)
+    (regras / lq.REGRA).write_bytes((t.REGRAS / lq.REGRA).read_bytes()); (regras / lq.UNITS).write_bytes((t.REGRAS / lq.UNITS).read_bytes())
+    kw = dict(meses_cobertura=['2026-09'], sem_teste_c=True, raiz=t.ROOT)
+    cots = [ROOT / 'data/research/cotahist_b3_20261002/cotacoes.parquet', ROOT / 'data/research/cotahist_b3_2009_20261210/cotacoes.parquet']
+    with t._sem_controle_tesouraria():
+        m = cap.executar_base_inteira('bi', t.LINHA_BASE_V15_3, regras, tmp / 's', cotahist=cots, **kw)
+        sem = cap.executar_base_inteira('bi', t.LINHA_BASE_V15_3, regras, tmp / 's2', sem_liquidez_classe=True, **kw)
+    liq = m['liquidez_classe']
+    tab, ref = pl.read_parquet(tmp / 's' / cap.SAIDA_TABELA), pl.read_parquet(tmp / 's2' / cap.SAIDA_TABELA)
+    j = tab.join(ref, on=['company_id', 'ano_mes', 'finalidade'], suffix='_sem')
+    difere = j.filter(c('me_documental').ne_missing(c('me_documental_sem')))
+    lista = pl.read_csv(tmp / 's' / cap.SAIDA_LIQUIDEZ, infer_schema_length=0)
+    casos = pl.read_csv(tmp / 's' / cap.SAIDA_CASOS, infer_schema_length=0)
+    fora = [x for x in tab.columns if x not in ('me_documental', *cap.REGISTRO_BASE_INTEIRA)]
+    novos = {'classes_por_origem': {k: liq['classes_por_origem'].get(k, 0) for k in liq['classes_por_origem']},
+             'classes_nao_medidas': liq['classes_nao_medidas'], 'classes_com_preco_carregado_sem_marca': liq['classes_com_preco_carregado_sem_marca'],
+             'linhas_mudadas': liq['linhas_mudadas'], 'companhias_mudadas': liq['companhias_mudadas'], 'casos': liq['casos'],
+             'difere_linhas': difere.height, 'difere_primeiro_mes': difere['ano_mes'].min(), 'lista_liquidez_linhas': lista.height}
+    difere.select('company_id', 'ano_mes', 'me_documental_sem', 'me_documental').filter(c('ano_mes') <= '2010-11').sort('company_id', 'ano_mes') \
+        .write_csv(S / 'b_linhas_2010_mudadas_no_teste.csv')
+    res['b'] = {'cobertura': liq['cobertura'], 'units': liq['units'], 'velhos_no_teste': VELHOS, 'novos': novos,
+                'mudou': {k: [VELHOS[k], novos[k]] for k in VELHOS if VELHOS[k] != novos[k]},
+                'so_me_documental_e_registro_mudam': tab.select(fora).equals(ref.select(fora)),
+                'correcao_so_da_regra': set(difere['correcao_base_inteira']) == {lq.CORRECAO} and difere['correcao_base_inteira_sem'].null_count() == difere.height,
+                'resto_igual_ao_sem_regra': {k: n for k, n in m['correcoes_por_tipo_e_mudanca'].items() if not k.startswith(lq.CORRECAO)} == sem['correcoes_por_tipo_e_mudanca'] and m['causas_B'] == sem['causas_B'],
+                'difere_ate_2010_11': difere.filter(c('ano_mes') <= '2010-11').height,
+                'casos_trava_ate_2010_11': sorted(f"{a} {b} {k}" for a, b, k in casos.filter((c('ano_mes') <= '2010-11') & c('caso').is_in(['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite'])).select('company_id', 'ano_mes', 'caso').unique().iter_rows()),
+                'insumos_cotahist': {k: v for k, v in m['insumos'].items() if k.startswith('cotahist')}}
+    print(json.dumps(res['b'], ensure_ascii=False, default=str)[:4000], flush=True)
+# (c)
+inteira = pl.read_parquet(P1 / 'cotahist_vista_especi_2009_2026.parquet')
+with tempfile.TemporaryDirectory() as tmp:
+    a, b = Path(tmp) / 'de_2010.parquet', Path(tmp) / 'so_2009.parquet'
+    inteira.filter(c('data').dt.year() >= 2010).write_parquet(a); inteira.filter(c('data').dt.year() == 2009).write_parquet(b)
+    cot = lq.ler_cotacoes([a, b])
+assert cot.sort('data', 'codneg').equals(inteira.select(cot.columns).sort('data', 'codneg'))
+REGRAS = ROOT / 'data/live/capitalizacao'
+regra, conf, units = lq.ler_regra(REGRAS), lq.ler_conferidas(REGRAS), lq.ler_units(REGRAS)
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+p1 = json.loads((P1 / 'p1_resultado.json').read_text('utf8'))
+res['c'] = {'conferidas_branch': len(conf), 'conferidas_p1': p1['conferidas_no_master'], 'tabelas': {}}
+for nome, cam in TAB.items():
+    tab = pl.read_parquet(cam)
+    cob = lq.conferir_cobertura(tab, cot, regra, completa=True)
+    classes, mapa = lq.medir(tab, cot, regra, units)
+    fix, casos = lq.decisoes(classes, regra, conferidas=conf)
+    c1, k1 = pl.read_parquet(P1 / f'classes_{nome}_com_2009.parquet'), pl.read_parquet(P1 / f'casos_{nome}_com_2009.parquet')
+    f1 = pl.read_csv(P1 / f'fix_2010_{nome}.csv')
+    cedo = lambda d: d.filter(c('ano_mes') <= '2010-11')
+    t = casos.filter(c('caso').is_in(TRAVA))
+    r = {'cobertura_completa': cob['meses_da_tabela_com_janela_incompleta'] == [],
+         'classes_iguais_a_p1': classes.sort(classes.columns).equals(c1.select(classes.columns).sort(classes.columns)) if set(classes.columns) == set(c1.columns) else f'colunas diferentes: {set(classes.columns) ^ set(c1.columns)}',
+         'casos_iguais_a_p1': casos.sort(casos.columns).equals(k1.select(casos.columns).sort(casos.columns)) if set(casos.columns) == set(k1.columns) else f'colunas diferentes: {set(casos.columns) ^ set(k1.columns)}',
+         'linhas_mudadas_ate_2010_11': cedo(fix).height, 'linhas_mudadas_ate_2010_11_p1': f1.height,
+         'mesmas_linhas_mudadas_que_p1': sorted(cedo(fix).select('company_id', 'ano_mes').iter_rows()) == sorted(f1.select('company_id', 'ano_mes').iter_rows()),
+         'trava_ate_2010_11': sorted(f'{a} {b}' for a, b in cedo(t).select('company_id', 'ano_mes').unique().iter_rows()),
+         'trava_ate_2010_11_p1': p1['tabelas'][nome]['linhas_na_trava_ate_2010_11'],
+         'trava_total': {a: n for a, n in t.group_by('caso').len().sort('caso').iter_rows()}, 'trava_total_p1': p1['tabelas'][nome]['trava_total']['com_2009']}
+    res['c']['tabelas'][nome] = r
+    print(nome, json.dumps(r, ensure_ascii=False, default=str), flush=True)
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'p1b_resultado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(res['pico_MB'], 'MB')

@@ -1,0 +1,26 @@
+"""Parte P1, passo 2: detalha as linhas de 2010-01 a 2010-11 que a regra muda (fix) ou trava com a COTAHIST de 2009, a partir das classes do
+passo 1 e do decisoes do master 9e804666. Só leitura."""
+import importlib.util, json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p1'; MOTOR = B / 'motor_p1'
+sys.path.insert(0, str(MOTOR))
+spec = importlib.util.spec_from_file_location('lc_master', MOTOR / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+REGRAS = MOTOR / 'data/live/capitalizacao'
+regra, conf = lc.ler_regra(REGRAS), lc.ler_conferidas(REGRAS)
+for t in ('v15_3', 'v2_24_bruta'):
+    cl = pl.read_parquet(S / f'classes_{t}_com_2009.parquet')
+    fix, casos = lc.decisoes(cl, regra, conferidas=conf)
+    fix = fix.filter(c('ano_mes') <= '2010-11'); casos = casos.filter(c('ano_mes') <= '2010-11')
+    print(t, fix.columns)
+    a, d = [x for x in fix.columns if 'antes' in x][0], [x for x in fix.columns if 'depois' in x][0]
+    fix = fix.with_columns(variacao_pct=((c(d) / c(a) - 1) * 100).round(4))
+    det = cl.filter(c('ano_mes') <= '2010-11').select('company_id', 'ano_mes', 'classe', 'q', 'p_atual', 'mais_liquida', 'origem', 'preco_novo', 'meses_anteriores_com_negocio')
+    fix.write_csv(S / f'fix_2010_{t}.csv'); casos.write_csv(S / f'trava_2010_{t}.csv')
+    det.join(fix.select('company_id', 'ano_mes').unique().vstack(casos.select('company_id', 'ano_mes').unique()), on=['company_id', 'ano_mes'], how='semi').sort('company_id', 'ano_mes', 'classe').write_csv(S / f'classes_das_linhas_2010_{t}.csv')
+    pl.Config.set_tbl_rows(40); pl.Config.set_tbl_width_chars(250)
+    print(fix.select('company_id', 'ano_mes', a, d, 'variacao_pct').sort('company_id', 'ano_mes'))
+    print('|var| > 1%:', fix.filter(c('variacao_pct').abs() > 1).height, ' mediana |var| %:', fix['variacao_pct'].abs().median())
+    print(casos)

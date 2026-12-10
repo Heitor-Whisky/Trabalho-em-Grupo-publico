@@ -1310,8 +1310,9 @@ def test_o_subcomando_liga_a_base_inteira_e_recusa_o_que_nao_se_aplica(tmp_path)
     parser = argparse.ArgumentParser()
     update_arguments(parser)
     a = parser.parse_args(["capitalizacao", "r", "--base-inteira", "--base-capitalizacao", "b.parquet", "--regras", "p", "--saida", "s",
-                           "--mes-cobertura", "2026-11", "--sem-teste-c", "--comparar", "v.parquet", "--cotahist", "c.parquet"])
-    assert a.base_inteira and a.comparar == Path("v.parquet") and a.cotahist == Path("c.parquet") and a.sem_liquidez_classe is None
+                           "--mes-cobertura", "2026-11", "--sem-teste-c", "--comparar", "v.parquet", "--cotahist", "c.parquet", "c2009.parquet"])
+    # vários parquets de cotações (o extrato de 2010 em diante e o de 2009; decisão de 10/12/2026)
+    assert a.base_inteira and a.comparar == Path("v.parquet") and a.cotahist == [Path("c.parquet"), Path("c2009.parquet")] and a.sem_liquidez_classe is None
 
 
 def test_base_inteira_compoe_as_camadas_da_mesma_linha_em_cadeia():
