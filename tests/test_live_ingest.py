@@ -143,7 +143,10 @@ def test_a_whole_run_does_not_leave_the_registered_contract_rules_out_in_silence
 def test_documents_after_the_cut_are_the_ones_held(tmp_path):
     (tmp_path / update.DOCUMENTS.parent).mkdir(parents=True)
     pl.DataFrame({"document_id": ["1", "2", "3"], "filing_date": ["2026-07-31", "2026-08-01", "2026-08-02 10:00:00"]}).write_parquet(tmp_path / update.DOCUMENTS)
-    assert update.held_documents(update.Run("x", tmp_path), "2026-07-31") == ["2", "3"]
+    # the restated list keeps the versions the version selection took out of the point-in-time one (10/12/2026): one filed after the cut leaves too
+    pl.DataFrame({"document_id": ["1", "2", "3", "4", "5"], "filing_date": ["2026-07-31", "2026-08-01", "2026-08-02 10:00:00", "2026-07-30", "2026-08-01"]}).write_parquet(
+        tmp_path / update.DOCUMENTS_RESTATED)
+    assert update.held_documents(update.Run("x", tmp_path), "2026-07-31") == ["2", "3", "5"]
 
 
 def test_a_failed_step_stops_the_run_and_a_memory_stop_is_retried(tmp_path, monkeypatch):
