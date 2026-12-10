@@ -1,0 +1,90 @@
+"""Parte P3c: Kroton (017973) em 2012-03 e 2012-04, que usam as quantidades de 2011. Procura o primeiro documento público, já no PC, com a quantidade
+emitida depois da oferta homologada em 05/03/2012: o índice do IPE 2012 (só metadados; o conteúdo das atas e avisos não está no PC), o ITR 2012 dos
+dados abertos (sem composição do capital), o FRE dos dados abertos (só a última versão, 18078, de 21/05/2012) e as versões anteriores do FRE ref 2011
+coletadas do RAD em 07/12/2026 (C:/motor_execucoes/fre_versoes_rad_20261207: trechos e índice com o sha256 de cada pacote). Lê os XML como dado
+(python -I, ElementTree, nada executado). Propõe em erro provado se houver documento público até o fim do mês (esquema O2: tesouraria e preços da
+linha mantidos). Uso: python p3c_1_kroton_2012_03.py"""
+import csv, glob, hashlib, io, json, sys, zipfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p3c'; MOTOR = B / 'p3b/motor'
+sys.path.insert(0, str(MOTOR))
+import marketdata.live.capitalizacao as cp  # noqa: E402
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207')
+sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
+idx = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'indice.csv', encoding='utf8'))}
+tre = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf8'))}
+z = zipfile.ZipFile('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2011.zip')
+versoes = [(r['ID_DOC'], int(r['VERSAO']), r['DT_RECEB']) for r in csv.DictReader(io.StringIO(z.read('fre_cia_aberta_2011.csv').decode('latin-1')), delimiter=';')
+           if r['CD_CVM'].lstrip('0') == '17973']
+res = {'versoes_fre_ref_2011': []}
+achados = {}
+for doc, v, receb in sorted(versoes, key=lambda x: x[1]):
+    if not '2012-01-01' <= receb <= '2012-05-31':
+        continue
+    e = {'id': doc, 'versao': v, 'entregue': receb, 'coletado': doc in idx and idx[doc]['status'] == 'ok', 'pacote_sha256': idx.get(doc, {}).get('sha256')}
+    arqs = glob.glob(str(RAD / 'trechos' / doc / '*CapitalSocial.xml'))
+    if arqs:
+        b = Path(arqs[0]).read_bytes()
+        assert json.loads(tre[doc]['trechos_sha256'])[Path(arqs[0]).name] == sha(b)  # o trecho é o do pacote coletado
+        emit = []
+        for el in ET.fromstring(b).iter():
+            t = {x.tag: (x.text or '').strip() for x in el}
+            if t.get('CodigoTipoCapital') == '1':  # capital emitido
+                emit.append((t['DataAutorizacaoCapital'][:10], int(t['QuantidadeAcoesOrdinarias']), int(t['QuantidadeAcoesPreferenciais'])))
+        e.update(trecho=Path(arqs[0]).name, trecho_sha256=sha(b), capital_emitido=emit)
+        achados[doc] = e
+    res['versoes_fre_ref_2011'].append(e)
+z = zipfile.ZipFile(B / 'baixados/ipe/ipe_cia_aberta_2012.zip')
+res['ipe_2012_ate_2012_04'] = [{k: r[k] for k in ('Data_Referencia', 'Data_Entrega', 'Categoria', 'Tipo', 'Assunto')}
+                               for r in csv.DictReader(io.StringIO(z.read(z.namelist()[0]).decode('latin-1')), delimiter=';')
+                               if r['Codigo_CVM'].lstrip('0') == '17973' and '2012-03-01' <= r['Data_Entrega'] <= '2012-04-30']
+res['itr_2012_tem_composicao_do_capital'] = any('composicao' in n.lower() for n in zipfile.ZipFile(B / 'baixados/itr/itr_cia_aberta_2012.zip').namelist())
+# o primeiro FRE público com o emitido de 2012-03-05
+prim = min((e for e in achados.values() if any(x[0] == '2012-03-05' for x in e['capital_emitido'])), key=lambda e: e['entregue'])
+ON, PN = next((x[1], x[2]) for x in prim['capital_emitido'] if x[0] == '2012-03-05')
+assert (ON, PN) == (355089922, 488231433)
+res['primeiro_documento'] = prim
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+DOC = (f"FRE ref 2011 versão {prim['versao']} (ID {prim['id']}), entregue em {prim['entregue']}, tabela de capital social: emitido aprovado em 2012-03-05, "
+       f"depois da oferta pública homologada pelo conselho em 05/03/2012 (ata e aviso no IPE 2012), 355.089.922 ON e 488.231.433 PN; pacote do RAD coletado "
+       f"em 07/12/2026 (C:/motor_execucoes/fre_versoes_rad_20261207, índice e trechos), trecho {prim['trecho']} | a última versão (18078, de 2012-05-21) "
+       f"repete os números, fre_cia_aberta_2011.zip")
+SHA = ' | '.join([prim['pacote_sha256'], prim['trecho_sha256'], hashlib.sha256(Path('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2011.zip').read_bytes()).hexdigest()])
+casos = {n: pl.read_parquet(B / f'saida_p1/casos_{n}_com_2009.parquet').filter((c('company_id') == 'BR_CVM_017973') & c('ano_mes').is_in(['2012-03', '2012-04']))['caso'].to_list()
+         for n in TAB}
+res['casos_da_liquidez'] = casos
+linhas, prop = {}, []
+for nome, cam in TAB.items():
+    t = pl.read_parquet(cam).filter((c('finalidade') == 'mensal') & (c('company_id') == 'BR_CVM_017973') & c('ano_mes').is_in(['2012-03', '2012-04'])).sort('ano_mes')
+    out = []
+    for r in t.iter_rows(named=True):
+        qd = {'ON': ON - r['tes_ON'], 'PN': PN - r['tes_PN']}
+        assert abs(r['q_ON'] * r['p_ON'] + r['q_PN'] * r['p_PN'] - r['me_documental']) < 1
+        depois = r['me_documental'] + sum((qd[k] - r[f'q_{k}']) * r[f'p_{k}'] for k in ('ON', 'PN'))
+        out.append({'ano_mes': r['ano_mes'], 'doc_da_linha': r['doc_ON'], 'pub_da_linha': str(r['pub_ON']), 'emitidas_ON': r['emitidas_ON'], 'emitidas_PN': r['emitidas_PN'],
+                    'tes_ON': r['tes_ON'], 'tes_PN': r['tes_PN'], 'p_ON': r['p_ON'], 'p_PN': r['p_PN'], 'antes': r['me_documental'],
+                    'documento_publico_no_fim_do_mes': f"{prim['id']} ({prim['entregue']})", 'emitidas_doc': [ON, PN], 'q_doc': [qd['ON'], qd['PN']],
+                    'depois': depois, 'variacao_pct': round((depois / r['me_documental'] - 1) * 100, 4)})
+        if nome == 'v2_24_bruta':
+            prop.append({'company_id': 'BR_CVM_017973', 'ano_mes': r['ano_mes'], 'antes': repr(float(r['me_documental'])), 'depois': repr(float(depois)),
+                         'documento': DOC, 'sha256': SHA, 'camada': 'conferencia_p3c_20261210',
+                         'motivo': (f"quantidade_desmentida_pelo_documento (conferência P3c): a linha usa o FRE {r['doc_ON']} (publicado {r['pub_ON']}), com "
+                                    f"{r['emitidas_ON']:,.0f} ON e {r['emitidas_PN']:,.0f} PN emitidas, de antes da oferta pública homologada em 05/03/2012; o FRE "
+                                    f"versão {prim['versao']}, público desde {prim['entregue']}, dá 355.089.922 ON e 488.231.433 PN. Tesouraria da linha (980.200 "
+                                    f"units) e preços da linha (ON {r['p_ON']}, PN {r['p_PN']}) mantidos; variação {(depois / r['me_documental'] - 1) * 100:+.4f}%.")})
+    linhas[nome] = out
+pl.DataFrame(linhas['v2_24_bruta'], infer_schema_length=None).write_json(S / 'kroton_2012_03_04.json')
+res['linhas'] = linhas
+res['tabelas_iguais'] = json.dumps(linhas['v15_3'], default=str) == json.dumps(linhas['v2_24_bruta'], default=str)
+ep = pl.DataFrame(prop).select(cp.ERRO_PROVADO_COLUNAS)
+reg = pl.read_csv(MOTOR / 'data/live/capitalizacao/erro_provado.csv', infer_schema_length=0)
+outros = pl.concat([pl.read_csv(B / f'saida_{p}/erro_provado_proposto_{p}.csv', infer_schema_length=0).select(cp.ERRO_PROVADO_COLUNAS) for p in ('p3', 'p3b')])
+cp.validar_erro_provado(ep); cp.validar_erro_provado(pl.concat([reg, outros, ep]))
+assert not ep.join(pl.concat([reg, outros]), on=['company_id', 'ano_mes'], how='semi').height
+ep.write_csv(S / 'erro_provado_proposto_p3c.csv')
+(S / 'p3c_resultado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps({k: v for k, v in res.items() if k != 'ipe_2012_ate_2012_04'}, ensure_ascii=False, indent=1, default=str))

@@ -1,0 +1,341 @@
+{
+ "versoes_fre_ref_2011": [
+  {
+   "id": "13799",
+   "versao": 17,
+   "entregue": "2012-01-13",
+   "coletado": false,
+   "pacote_sha256": null
+  },
+  {
+   "id": "13980",
+   "versao": 18,
+   "entregue": "2012-01-27",
+   "coletado": false,
+   "pacote_sha256": null
+  },
+  {
+   "id": "13982",
+   "versao": 19,
+   "entregue": "2012-01-27",
+   "coletado": true,
+   "pacote_sha256": "c1ac150e1dfd732c994dd68e9855d60720a6d5d583f62a4647d6d71dc5b7335d",
+   "trecho": "017973201101010219.fre__CapitalSocial.xml",
+   "trecho_sha256": "f957ef4edee367b04facbdcfeaa14da177b516ef71b745c96ed4708a7ea63aef",
+   "capital_emitido": [
+    [
+     "2010-09-24",
+     234113715,
+     232125907
+    ]
+   ]
+  },
+  {
+   "id": "14816",
+   "versao": 20,
+   "entregue": "2012-03-08",
+   "coletado": false,
+   "pacote_sha256": null
+  },
+  {
+   "id": "14922",
+   "versao": 21,
+   "entregue": "2012-03-12",
+   "coletado": true,
+   "pacote_sha256": "70cde35a119a4cf57c332ad50246c000fe97f0ab74039d119508ecd3d21f1ada",
+   "trecho": "017973201101010221.fre__CapitalSocial.xml",
+   "trecho_sha256": "f49865837fd1e9bef3e4b14fe3a6aeef74f175abaaf396afed62f80235401290",
+   "capital_emitido": [
+    [
+     "2012-03-05",
+     355089922,
+     488231433
+    ]
+   ]
+  },
+  {
+   "id": "15939",
+   "versao": 22,
+   "entregue": "2012-04-03",
+   "coletado": true,
+   "pacote_sha256": "e32360f83245dbb32f09bc3fbb15baabc74b94a232a72a3a6c429ef471b2ebc1",
+   "trecho": "017973201101010222.fre__CapitalSocial.xml",
+   "trecho_sha256": "9f79e83f9882ad7caad730d5d63bb637d8db7a2910c71655ada8d0fc9f0dbac9",
+   "capital_emitido": [
+    [
+     "2012-03-05",
+     355089922,
+     488231433
+    ]
+   ]
+  },
+  {
+   "id": "16625",
+   "versao": 23,
+   "entregue": "2012-05-02",
+   "coletado": false,
+   "pacote_sha256": null
+  },
+  {
+   "id": "18078",
+   "versao": 24,
+   "entregue": "2012-05-21",
+   "coletado": false,
+   "pacote_sha256": null
+  }
+ ],
+ "ipe_2012_ate_2012_04": [
+  {
+   "Data_Referencia": "2012-04-30",
+   "Data_Entrega": "2012-04-12",
+   "Categoria": "Assembleia",
+   "Tipo": "AGE",
+   "Assunto": "(i) Fixar a remuneração anual global dos membros da Administração da Companhia e do Conselho Fiscal, se houver requerimento de instalação||(ii) Alteração do veículo de divulgação utilizado para as publicações legais"
+  },
+  {
+   "Data_Referencia": "2011-04-30",
+   "Data_Entrega": "2012-03-30",
+   "Categoria": "Assembleia",
+   "Tipo": "AGO",
+   "Assunto": "Comentário dos administradores sobre a situação financeira da companhia||Destinação dos Resultados||Remuneração dos Administradores e Conselheiros"
+  },
+  {
+   "Data_Referencia": "2012-04-30",
+   "Data_Entrega": "2012-04-30",
+   "Categoria": "Assembleia",
+   "Tipo": "AGO/E",
+   "Assunto": "Deliberar sobre a proposta de alteração do veículo de divulgação utilizado para as publicações legais da Companhia||Destinação dos Resultados||Examinar, discutir e votar as demonstrações financeiras, o relatório da administração e o parecer dos auditores independentes referentes ao exercício social findo em 31 de dezembro de 2011||Remuneração dos Administradores e Conselheiros"
+  },
+  {
+   "Data_Referencia": "2012-04-30",
+   "Data_Entrega": "2012-04-12",
+   "Categoria": "Assembleia",
+   "Tipo": "AGO/E",
+   "Assunto": "(i) examinar, discutir e votar as demonstrações financeiras, o relatório da administração e o parecer dos auditores independentes referentes ao exercício social findo em 31.12.2011||(ii)deliberar sobre a destinação do lucro líquido do exercício social findo em 31.12.2011||(iii) fixar a remuneração anual global dos membros da administração da Companhia para o exercício de 2012 e individual dos membros do Conselho Fiscal, se houver instalação||(iv) Deliberar sobre a proposta de alteração do veículo de divulgação utilizado para as publicações legais da Companhia"
+  },
+  {
+   "Data_Referencia": "2012-04-02",
+   "Data_Entrega": "2012-04-02",
+   "Categoria": "Aviso aos Acionistas",
+   "Tipo": "Comunicado art.133 da Lei nº6.404/76",
+   "Assunto": ""
+  },
+  {
+   "Data_Referencia": "2012-03-05",
+   "Data_Entrega": "2012-03-05",
+   "Categoria": "Aviso aos Acionistas",
+   "Tipo": "Outros avisos",
+   "Assunto": "Homologação do aumento do capital social da Companhia"
+  },
+  {
+   "Data_Referencia": "2012-03-07",
+   "Data_Entrega": "2012-03-07",
+   "Categoria": "Comunicado ao Mercado",
+   "Tipo": "Aquisição/Alienação de Participação Acionária (art. 12 da Instr. CVM nº 358)",
+   "Assunto": ""
+  },
+  {
+   "Data_Referencia": "2012-04-25",
+   "Data_Entrega": "2012-04-25",
+   "Categoria": "Comunicado ao Mercado",
+   "Tipo": "Esclarecimentos Sobre Consultas CVM/BOVESPA",
+   "Assunto": ""
+  },
+  {
+   "Data_Referencia": "2012-04-27",
+   "Data_Entrega": "2012-04-27",
+   "Categoria": "Comunicado ao Mercado",
+   "Tipo": "Esclarecimentos Sobre Consultas CVM/BOVESPA",
+   "Assunto": ""
+  },
+  {
+   "Data_Referencia": "2012-03-28",
+   "Data_Entrega": "2012-03-28",
+   "Categoria": "Comunicado ao Mercado",
+   "Tipo": "Outros Comunicados Não Considerados Fatos Relevantes",
+   "Assunto": "Eleição de Diretor"
+  },
+  {
+   "Data_Referencia": "2011-12-31",
+   "Data_Entrega": "2012-03-28",
+   "Categoria": "Dados Econômico-Financeiros",
+   "Tipo": "Demonstrações Financeiras Anuais Completas",
+   "Assunto": ""
+  },
+  {
+   "Data_Referencia": "2011-12-31",
+   "Data_Entrega": "2012-04-12",
+   "Categoria": "Dados Econômico-Financeiros",
+   "Tipo": "Demonstrações Financeiras em Padrões Internacionais",
+   "Assunto": "Demonstrações Financeiras em BR GAAP (versão em inglês)"
+  },
+  {
+   "Data_Referencia": "2011-12-31",
+   "Data_Entrega": "2012-03-28",
+   "Categoria": "Dados Econômico-Financeiros",
+   "Tipo": "Press-release",
+   "Assunto": "Release de Resultados Financeiro 4T11"
+  },
+  {
+   "Data_Referencia": "2012-04-27",
+   "Data_Entrega": "2012-04-27",
+   "Categoria": "Fato Relevante",
+   "Tipo": "",
+   "Assunto": "Aquisição de Unidade"
+  },
+  {
+   "Data_Referencia": "2012-03-05",
+   "Data_Entrega": "2012-03-05",
+   "Categoria": "Reunião da Administração",
+   "Tipo": "Conselho de Administração",
+   "Assunto": "Homologação do aumento do capital social da Companhia"
+  },
+  {
+   "Data_Referencia": "2012-03-28",
+   "Data_Entrega": "2012-03-28",
+   "Categoria": "Reunião da Administração",
+   "Tipo": "Conselho de Administração",
+   "Assunto": "Contratação de fiança bancária por subsidiária da Companhia||Convocação da Assembléia Geral Ordinária da Companhia||Deliberar sobre (i) Relatório da Administração, Parecer dos Auditores Independentes e Informações Anuais referentes ao exercício social findo em 31 de dezembro de 2011||Estudo de viabilidade da recuperação do Ativo Fiscal Diferido||Nomeação de Diretor Estatutário||Nova estrutura organizacional da Diretoria Executiva da Companhia"
+  },
+  {
+   "Data_Referencia": "2012-03-26",
+   "Data_Entrega": "2012-03-28",
+   "Categoria": "Reunião da Administração",
+   "Tipo": "Conselho Fiscal",
+   "Assunto": "Parecer acerca das Demonstrações Financeiras"
+  },
+  {
+   "Data_Referencia": "2012-02-29",
+   "Data_Entrega": "2012-03-09",
+   "Categoria": "Valores Mobiliários negociados e detidos (art. 11 da Instr. CVM nº 358)",
+   "Tipo": "Posição Consolidada",
+   "Assunto": ""
+  }
+ ],
+ "itr_2012_tem_composicao_do_capital": false,
+ "primeiro_documento": {
+  "id": "14922",
+  "versao": 21,
+  "entregue": "2012-03-12",
+  "coletado": true,
+  "pacote_sha256": "70cde35a119a4cf57c332ad50246c000fe97f0ab74039d119508ecd3d21f1ada",
+  "trecho": "017973201101010221.fre__CapitalSocial.xml",
+  "trecho_sha256": "f49865837fd1e9bef3e4b14fe3a6aeef74f175abaaf396afed62f80235401290",
+  "capital_emitido": [
+   [
+    "2012-03-05",
+    355089922,
+    488231433
+   ]
+  ]
+ },
+ "casos_da_liquidez": {
+  "v15_3": [
+   "liquidez_classe_unit_e_o_papel_liquido",
+   "liquidez_classe_unit_e_o_papel_liquido"
+  ],
+  "v2_24_bruta": [
+   "liquidez_classe_unit_e_o_papel_liquido",
+   "liquidez_classe_unit_e_o_papel_liquido"
+  ]
+ },
+ "linhas": {
+  "v15_3": [
+   {
+    "ano_mes": "2012-03",
+    "doc_da_linha": "7407",
+    "pub_da_linha": "2011-05-09",
+    "emitidas_ON": 229913715.0,
+    "emitidas_PN": 206925907.0,
+    "tes_ON": 980200.0,
+    "tes_PN": 5881200.0,
+    "p_ON": 3.25,
+    "p_PN": 3.25,
+    "antes": 1397429221.5,
+    "documento_publico_no_fim_do_mes": "14922 (2012-03-12)",
+    "emitidas_doc": [
+     355089922,
+     488231433
+    ],
+    "q_doc": [
+     354109722.0,
+     482350233.0
+    ],
+    "depois": 2718494853.75,
+    "variacao_pct": 94.5354
+   },
+   {
+    "ano_mes": "2012-04",
+    "doc_da_linha": "7407",
+    "pub_da_linha": "2011-05-09",
+    "emitidas_ON": 229913715.0,
+    "emitidas_PN": 206925907.0,
+    "tes_ON": 980200.0,
+    "tes_PN": 5881200.0,
+    "p_ON": 3.25,
+    "p_PN": 3.25,
+    "antes": 1397429221.5,
+    "documento_publico_no_fim_do_mes": "14922 (2012-03-12)",
+    "emitidas_doc": [
+     355089922,
+     488231433
+    ],
+    "q_doc": [
+     354109722.0,
+     482350233.0
+    ],
+    "depois": 2718494853.75,
+    "variacao_pct": 94.5354
+   }
+  ],
+  "v2_24_bruta": [
+   {
+    "ano_mes": "2012-03",
+    "doc_da_linha": "7407",
+    "pub_da_linha": "2011-05-09",
+    "emitidas_ON": 229913715.0,
+    "emitidas_PN": 206925907.0,
+    "tes_ON": 980200.0,
+    "tes_PN": 5881200.0,
+    "p_ON": 3.25,
+    "p_PN": 3.25,
+    "antes": 1397429221.5,
+    "documento_publico_no_fim_do_mes": "14922 (2012-03-12)",
+    "emitidas_doc": [
+     355089922,
+     488231433
+    ],
+    "q_doc": [
+     354109722.0,
+     482350233.0
+    ],
+    "depois": 2718494853.75,
+    "variacao_pct": 94.5354
+   },
+   {
+    "ano_mes": "2012-04",
+    "doc_da_linha": "7407",
+    "pub_da_linha": "2011-05-09",
+    "emitidas_ON": 229913715.0,
+    "emitidas_PN": 206925907.0,
+    "tes_ON": 980200.0,
+    "tes_PN": 5881200.0,
+    "p_ON": 3.25,
+    "p_PN": 3.25,
+    "antes": 1397429221.5,
+    "documento_publico_no_fim_do_mes": "14922 (2012-03-12)",
+    "emitidas_doc": [
+     355089922,
+     488231433
+    ],
+    "q_doc": [
+     354109722.0,
+     482350233.0
+    ],
+    "depois": 2718494853.75,
+    "variacao_pct": 94.5354
+   }
+  ]
+ },
+ "tabelas_iguais": true
+}
