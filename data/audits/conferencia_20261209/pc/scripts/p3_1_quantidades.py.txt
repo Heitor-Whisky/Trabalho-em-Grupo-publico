@@ -1,0 +1,97 @@
+"""Parte P3: a quantidade de cada classe na Kroton (017973) de 2012-12 a 2013-02 e na 008672 em 2018-02, com os dados abertos já no PC (FRE da
+CVM em C:/motor_execucoes/fre_capital_20261207, IPE de 2018 baixado na O3, COTAHIST da B3). Lê os zips em memória (python -I, só csv e zipfile)
+e confere cada número usado contra o documento antes de calcular. O erro provado segue o esquema da parte O2:
+depois = antes + soma, nas classes corrigidas, de (q_documento - q_linha) x p_classe_da_linha; antes = me_documental (mensal) da tabela.
+Nada é gravado no motor nem em data/live. Só leitura."""
+import csv, hashlib, io, json, sys, zipfile
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p3'; MOTOR = B / 'motor_p1'
+sys.path.insert(0, str(MOTOR))
+import marketdata.live.capitalizacao as cp  # noqa: E402  (o validador do master 9e804666)
+FRE = Path('C:/motor_execucoes/fre_capital_20261207')
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
+
+
+def tabela(ano, nome, doc):
+    z = zipfile.ZipFile(FRE / f'fre_cia_aberta_{ano}.zip')
+    return [r for r in csv.DictReader(io.StringIO(z.read(f'fre_cia_aberta_{nome}_{ano}.csv').decode('latin-1')), delimiter=';') if r['ID_Documento'] == doc]
+
+
+# Kroton: FRE 2013 (ID 37087, v9, recebido 2014-05-09) e FRE 2012 (ID 27986, v22)
+k_cap = tabela(2013, 'capital_social', '37087')
+k_ev = tabela(2013, 'capital_social_desdobramento', '37087')
+grup = [r for r in k_ev if r['Data_Aprovacao'] == '2012-11-30'][0]
+assert grup['Tipo_Evento'] == 'Grupamento' and grup['Quantidade_Acoes_Ordinarias_Antes_Aprovacao'] == '364549255' \
+    and grup['Quantidade_Acoes_Preferenciais_Antes_Aprovacao'] == '575914320' and grup['Quantidade_Acoes_Ordinarias_Depois_Aprovacao'] == '134351938' \
+    and grup['Quantidade_Acoes_Preferenciais_Depois_Aprovacao'] == '0'
+assert any(r['Tipo_Capital'] == 'Capital Emitido' and r['Data_Autorizacao_Aprovacao'] == '2012-11-30' and r['Quantidade_Acoes_Ordinarias'] == '134351938'
+           and r['Quantidade_Acoes_Preferenciais'] == '0' for r in k_cap)
+assert any(r['Tipo_Evento'] == 'Desdobramento' and r['Data_Aprovacao'] == '2013-03-05' for r in k_ev)  # o seguinte, fora do período
+assert all(r['ID_Documento'] == '27986' for r in tabela(2012, 'capital_social_desdobramento', '27986'))
+t14 = [r for r in tabela(2014, 'valor_mobiliario_tesouraria_movimentacao', '47644') if r['Data_Inicio_Exercicio_Social'] == '2013-01-01']
+t13 = [r for r in tabela(2013, 'valor_mobiliario_tesouraria_movimentacao', '37087') if r['Data_Inicio_Exercicio_Social'] == '2012-01-01']
+assert t13[0]['Quantidade_Final'] == '385999' and t14[0]['Quantidade_Inicial'] == '385999' and t14[0]['Descricao_Valor_Mobiliario'] == 'Ações Ordinárias'
+K_ON, K_TES = 134351938, 385999
+# 008672: FRE 2018 (ID 83422, v7, recebido 2019-05-14): capital emitido aprovado em 2018-01-18 só em ON
+j_cap = tabela(2018, 'capital_social', '83422')
+assert any(r['Tipo_Capital'] == 'Capital Emitido' and r['Data_Autorizacao_Aprovacao'] == '2018-01-18' and r['Quantidade_Acoes_Ordinarias'] == '87889174'
+           and r['Quantidade_Acoes_Preferenciais'] == '0' for r in j_cap)
+j_tes = [r for r in tabela(2018, 'valor_mobiliario_tesouraria_movimentacao', '83422') if r['Data_Inicio_Exercicio_Social'] == '2017-01-01']
+assert all(r['Quantidade_Final'] == '0' for r in j_tes)
+ipe = zipfile.ZipFile(B / 'baixados/ipe/ipe_cia_aberta_2018.zip')
+fr = [r for r in csv.DictReader(io.StringIO(ipe.read(ipe.namelist()[0]).decode('latin-1')), delimiter=';')
+      if r['Codigo_CVM'].lstrip('0') == '8672' and r['Categoria'] == 'Fato Relevante' and r['Data_Entrega'] == '2018-01-18']
+assert fr and '0,9 ação ordinária' in fr[0]['Assunto']
+J_ON = 87889174
+cot = pl.read_parquet(B / 'saida_p1/cotahist_vista_especi_2009_2026.parquet')
+ult = lambda cod, de, ate: cot.filter((c('codneg') == cod) & (c('data') >= pl.date(*de)) & (c('data') <= pl.date(*ate))).sort('data')  # noqa: E731
+mlft4 = ult('MLFT4', (2018, 1, 1), (2018, 3, 31)); krot4 = ult('KROT4', (2012, 11, 1), (2013, 2, 28))
+assert str(mlft4['data'].max()) == '2018-01-31' and str(krot4['data'].max()) == '2012-11-30'
+DOC_K = (f"FRE 37087 v9 ref 2013 recebido 2014-05-09, tabelas capital_social e capital_social_desdobramento (AGE de 2012-11-30: conversão das PN em ON "
+         f"e grupamento, 364.549.255 ON + 575.914.320 PN = 134.351.938 ON, 0 PN) e valor_mobiliario_tesouraria_movimentacao (385.999 em tesouraria em "
+         f"31/12/2012), fre_cia_aberta_2013.zip; FRE 47644 v28 ref 2014 (tesouraria de 2013 começa em 385.999 ON), fre_cia_aberta_2014.zip "
+         f"(C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2012.ZIP e COTAHIST_A2013.ZIP (KROT4 sem negócio depois de 2012-11-30)")
+SHA_K = ' | '.join(sha(p) for p in (FRE / 'fre_cia_aberta_2013.zip', FRE / 'fre_cia_aberta_2014.zip', 'C:/motor_execucoes/cotahist_20261208/COTAHIST_A2012.ZIP',
+                                    'C:/motor_execucoes/cotahist_20261208/COTAHIST_A2013.ZIP'))
+DOC_J = ("FRE 83422 v7 ref 2018 recebido 2019-05-14, tabela capital_social (capital emitido aprovado em 2018-01-18: 87.889.174 ON, 0 PN) e "
+         "valor_mobiliario_tesouraria_movimentacao (tesouraria zero no fim de 2017), fre_cia_aberta_2018.zip (C:/motor_execucoes/fre_capital_20261207) | "
+         "IPE 2018: Fato Relevante e atas da AGE e da AGESP de 2018-01-18 (conversão de todas as PN em ON, 1 PN para 0,9 ON), ipe_cia_aberta_2018.zip | "
+         "COTAHIST_A2018.ZIP (MLFT4 sem negócio depois de 2018-01-31)")
+SHA_J = ' | '.join(sha(p) for p in (FRE / 'fre_cia_aberta_2018.zip', B / 'baixados/ipe/ipe_cia_aberta_2018.zip', 'C:/motor_execucoes/cotahist_20261208/COTAHIST_A2018.ZIP'))
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+CASOS = [('BR_CVM_017973', m, {'ON': K_ON - K_TES, 'PN': 0}, DOC_K, SHA_K) for m in ('2012-12', '2013-01', '2013-02')] + \
+        [('BR_CVM_008672', '2018-02', {'ON': J_ON, 'PN': 0}, DOC_J, SHA_J)]
+res, linhas = {}, []
+for nome, cam in TAB.items():
+    t = pl.read_parquet(cam).filter(c('finalidade') == 'mensal')
+    for cid, am, qdoc, doc, sh in CASOS:
+        r = t.filter((c('company_id') == cid) & (c('ano_mes') == am)).row(0, named=True)
+        antes = r['me_documental']
+        soma = sum(r[f'q_{k}'] * r[f'p_{k}'] for k in ('ON', 'PN') if r[f'q_{k}'])
+        assert abs(soma - antes) <= 1e-6 * antes, (cid, am, soma, antes)
+        partes = {k: (q - r[f'q_{k}']) * r[f'p_{k}'] for k, q in qdoc.items() if r[f'p_{k}'] is not None and q != r[f'q_{k}']}
+        depois = antes + sum(partes.values())
+        var = (depois / antes - 1) * 100
+        motivo = (f"quantidade_desmentida_pelo_documento (conferência P3): " +
+                  ('; '.join(f"{k}: linha {r[f'q_{k}']:,.0f} a {r[f'p_{k}']}, documento {q:,.0f}" for k, q in qdoc.items())) +
+                  ('. A tesouraria é a de 31/12/2012 (385.999 ON); as compras e vendas de 2013 só têm total anual (FRE 2014: +987.342, -1.050.397).'
+                   if cid == 'BR_CVM_017973' and am != '2012-12' else '') +
+                  f". O depois troca a quantidade das classes corrigidas e mantém o preço de cada uma na linha; variação {var:+.4f}%.")
+        res.setdefault(nome, []).append({'company_id': cid, 'ano_mes': am, 'antes': antes, 'depois': depois, 'variacao_pct': round(var, 4),
+                                         'q_linha': {k: r[f'q_{k}'] for k in qdoc}, 'p_linha': {k: r[f'p_{k}'] for k in qdoc}, 'q_documento': qdoc})
+        if nome == 'v2_24_bruta':
+            linhas.append({'company_id': cid, 'ano_mes': am, 'antes': repr(float(antes)), 'depois': repr(float(depois)), 'documento': doc, 'sha256': sh,
+                           'motivo': motivo, 'camada': 'conferencia_p3_20261210'})
+ep = pl.DataFrame(linhas)
+reg = pl.read_csv(MOTOR / 'data/live/capitalizacao/erro_provado.csv', infer_schema_length=0)
+cp.validar_erro_provado(ep); cp.validar_erro_provado(pl.concat([reg, ep]))
+assert not ep.join(reg, on=['company_id', 'ano_mes'], how='semi').height
+ep.write_csv(S / 'erro_provado_proposto_p3.csv')
+(S / 'p3_resultado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
+for nome, v in res.items():
+    print(nome)
+    for x in v:
+        print(' ', x['company_id'], x['ano_mes'], f"{x['antes']:,.0f} -> {x['depois']:,.0f} ({x['variacao_pct']:+.2f}%)", x['q_linha'], x['p_linha'])

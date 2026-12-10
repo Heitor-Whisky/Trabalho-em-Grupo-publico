@@ -1,0 +1,21 @@
+"""Parte P3, achado fora do pedido: as linhas vizinhas da Kroton (2012-10/11 e 2013-03/04) que leem o mesmo FRE 18078. Só mede; não propõe erro provado,
+porque a tesouraria do mês não tem documento (o FRE só traz o total do ano). Faixa: tesouraria zero e tesouraria do fim de 2012 (385.999, dobrada depois
+do desdobramento de 2013-03-05)."""
+import json
+import polars as pl
+c = pl.col
+T = 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet'
+t = pl.read_parquet(T).filter((c('finalidade') == 'mensal') & (c('company_id') == 'BR_CVM_017973'))
+DOC = {'2012-10': ({'ON': 364549255, 'PN': 575914320}, 1322536 * 0), '2012-11': ({'ON': 364549255, 'PN': 575914320}, 0),
+       '2013-03': ({'ON': 268703876, 'PN': 0}, 2 * 385999), '2013-04': ({'ON': 268703876, 'PN': 0}, 2 * 385999)}
+out = []
+for am, (q, tes) in DOC.items():
+    r = t.filter(c('ano_mes') == am).row(0, named=True)
+    p_on = r['p_ON']; p_pn = r['p_PN'] if r['p_PN'] is not None else None
+    sem = q['ON'] * p_on + (q['PN'] * p_pn if q['PN'] else 0)
+    com = (q['ON'] - tes) * p_on + (q['PN'] * p_pn if q['PN'] else 0)
+    out.append({'ano_mes': am, 'me_documental': r['me_documental'], 'q_linha': [r['q_ON'], r['q_PN']], 'p_linha': [p_on, r['p_PN']], 'q_documento': q,
+                'me_doc_sem_tesouraria': sem, 'me_doc_com_tesouraria': com,
+                'variacao_pct': [round((com / r['me_documental'] - 1) * 100, 2), round((sem / r['me_documental'] - 1) * 100, 2)]})
+    print(out[-1])
+open('C:/motor_execucoes/trava_provas_20261210/saida_p3/vizinhas_kroton.json', 'w', encoding='utf8').write(json.dumps(out, ensure_ascii=False, indent=1))
