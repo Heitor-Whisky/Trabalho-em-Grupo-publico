@@ -198,6 +198,7 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     from tests import test_live_capitalizacao as t
     regras = t._regras_ate(tmp_path / "regras", t.CAMADAS_COPIADAS)
     (regras / lq.REGRA).write_bytes((t.REGRAS / lq.REGRA).read_bytes())
+    (regras / lq.UNITS).write_bytes((t.REGRAS / lq.UNITS).read_bytes())
     kw = dict(meses_cobertura=["2026-09"], sem_teste_c=True, raiz=t.ROOT)
     with pytest.raises(SystemExit, match="pede as cotações diárias da B3"):
         cap.executar_base_inteira("bi", t.LINHA_BASE_V15_3, regras, tmp_path / "s0", **kw)
@@ -212,25 +213,30 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     assert liq["classes_por_origem"]["janela_sem_cotacao"] == 243 and liq["classes_nao_medidas"] == 14604
     # a referência medida na B3, sem liquidez mínima (cartão "Aceitar como está"), a unit, o tipo do ISIN, a série de outra companhia e o
     # preço carregado (09/12/2026): 56 classes ficam com a unit e 83 sem referência; a mais líquida é medida sem o maior pregão
-    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 56 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 83
+    # e a composição das units com documento (10/12/2026): a AES Tietê (TIET11 = 1 ON + 4 PN, FRE entregue em 23/05/2016) sai da unit em 5
+    # linhas de 2016 pelo preço por ação; as 4 anteriores à entrega do FRE e as das units sem documento ficam como estão, nos casos
+    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 51 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 83
+    assert liq["classes_por_origem"][lq.POR_ACAO] == 10 and lq.IMPLICITO not in liq["classes_por_origem"]
+    assert [(u["unit"], u["conferida"]) for u in m["liquidez_classe"]["units"]] == [("KLBN11", True), ("SAPR11", True), ("TIET11", True)]
+    assert lq.UNITS in m["regras"]
     assert liq["classes_com_preco_carregado_sem_marca"] == 2294
-    assert liq["linhas_mudadas"] == 2909 and liq["companhias_mudadas"] == 57
+    assert liq["linhas_mudadas"] == 2914 and liq["companhias_mudadas"] == 58
     assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 60, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 70,
-                            "liquidez_classe_unit_e_o_papel_liquido": 56}
+                            "liquidez_classe_unit_e_o_papel_liquido": 51}
     tab, ref = pl.read_parquet(tmp_path / "s" / cap.SAIDA_TABELA), pl.read_parquet(tmp_path / "s2" / cap.SAIDA_TABELA)
     chave = ["company_id", "ano_mes", "finalidade"]
     j = tab.join(ref, on=chave, suffix="_sem")
     assert j.height == tab.height == ref.height
     difere = j.filter(pl.col("me_documental").ne_missing(pl.col("me_documental_sem")))
     # só as linhas da regra mudam, e nelas só me_documental e o registro; o erro provado, a estrutura e B dão o mesmo com e sem a regra
-    assert difere.height == 2909 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2909
+    assert difere.height == 2914 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2914
     assert difere["ano_mes"].min() >= "2010-12"
     assert {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith(lq.CORRECAO)} == sem["correcoes_por_tipo_e_mudanca"]
     assert m["causas_B"] == sem["causas_B"]
     fora = [x for x in tab.columns if x not in ("me_documental", *cap.REGISTRO_BASE_INTEIRA)]
     assert tab.select(fora).equals(ref.select(fora))
     lista = pl.read_csv(tmp_path / "s" / cap.SAIDA_LIQUIDEZ, infer_schema_length=0)
-    assert lista.height == 3632 and set(lista["origem"]) == set(lq.MUDA)
+    assert lista.height == 3642 and set(lista["origem"]) == {"passa_a_preco_proprio", "passa_a_preco_da_mais_liquida", lq.POR_ACAO}
     assert (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_SERIES).is_file() and lq.REGRA in m["regras"] and "cotahist" in m["insumos"]
     casos = pl.read_csv(tmp_path / "s" / cap.SAIDA_CASOS, infer_schema_length=0)
     assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 60
@@ -415,3 +421,122 @@ def test_um_pregao_grande_nao_faz_a_classe_mais_liquida():
         assert on["origem"] == "passa_a_preco_da_mais_liquida" and on["preco_novo"] == 14.0
     with pytest.raises(SystemExit, match="MAIS_LIQUIDA_POR"):
         lq.validar_regra({**REGRA, "MAIS_LIQUIDA_POR": "volume"})
+
+
+# --- a composição das units (10/12/2026) ---------------------------------------------------------------------------------------------------------
+
+UNIT = ("XPTO11", "BRXPTOCDAM18")
+ZERO = "0" * 64
+
+
+def _units(composicao=None, entrega="2019-01-01", modo="implicito_senao_por_acao", dias_min=20, **kw) -> dict:
+    """Com menos de dias_min pregões em que a unit e as classes negociam juntas, a composição não é conferida pelos preços."""
+    return lq.validar_units({"version": "teste", "decisao": "teste", "PRECO_PELA_UNIT": modo, "FAIXA_IMPLICITO": [0.5, 2.0], "TOLERANCIA_PRECOS": 0.02,
+                             "DIAS_MIN_CONFERENCIA": dias_min, "pendentes": [],
+                             "units": [{"company_id": "BR_CVM_000001", "unit": "XPTO11", "composicao": composicao or {"ON": 1, "PN": 2},
+                                        "entrega": entrega, "documento": "FRE teste", "sha256": ZERO, "motivo": "teste"} | kw]})
+
+
+def _com_a(tabela: pl.DataFrame) -> pl.DataFrame:
+    """A data de conhecimento a: o último dia do mês da linha."""
+    return tabela.with_columns(a=pl.col("ano_mes").str.to_date("%Y-%m").dt.month_end())
+
+
+def _unit_liquida(on: dict, pn: dict, unit: dict) -> pl.DataFrame:
+    cot = _cotacoes({ON: on, PN: pn, UNIT: unit})
+    return cot.with_columns(voltot=pl.when(pl.col("codneg") == "XPTO11").then(1e9).otherwise(pl.col("voltot")))
+
+
+def test_o_registro_das_units_pede_documento_composicao_e_periodos_sem_sobreposicao():
+    registrado = lq.ler_units(ROOT / "data/live/capitalizacao")
+    assert registrado["PRECO_PELA_UNIT"] in lq.PRECO_PELA_UNIT and {e["unit"] for e in registrado["units"]} >= {"TIET11"}
+    assert lq.ler_units(ROOT / "tests") is None
+    base = _units()
+    for ruim in ({"sha256": "x"}, {"composicao": {"ON": 1, "XX": 2}}, {"composicao": {"ON": 0}}, {"entrega": "2019-13-01"},
+                 {"fim": "2018-01-01"}, {"outra": 1}):
+        with pytest.raises((SystemExit, ValueError)):
+            _units(**({"composicao": ruim.pop("composicao")} if "composicao" in ruim else {}), **ruim)
+    dois = {**base, "units": base["units"] + [{**base["units"][0], "unit": "XPTO12", "entrega": "2020-01-01"}]}
+    with pytest.raises(SystemExit, match="mesmo período"):
+        lq.validar_units(dois)
+    with pytest.raises(SystemExit, match="PRECO_PELA_UNIT"):
+        lq.validar_units({**base, "PRECO_PELA_UNIT": "outro"})
+
+
+def test_com_a_outra_classe_liquida_a_classe_vale_o_preco_implicito_da_unit():
+    """TAEE11 = 1 ON + 2 PN: com a ON líquida a 10 e a unit a 34 no mesmo pregão, a PN vale (34 − 10) / 2 = 12."""
+    poucos = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
+    tabela = _com_a(_tabela(poucos))
+    cot = _unit_liquida({m: 10.0 for m in ANTES + MESES}, poucos, {m: 34.0 for m in ANTES + MESES})
+    classes, mapa = lq.medir(tabela, cot, REGRA, _units())
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == lq.IMPLICITO and dez["preco_novo"] == 12.0 and dez["unit"] == "XPTO11" and dez["preco_unit"] == 34.0
+    assert dez["pregao_unit"] == date(2020, 12, 20) and dez["causa_unit"] is None
+    on = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "ON").row(0, named=True)
+    assert on["origem"] == "mais_liquida" and on["unit"] is None  # a ON líquida fica com o próprio preço
+    fix, casos = lq.decisoes(classes, REGRA)
+    linha = fix.filter(pl.col("ano_mes") == "2020-12").row(0, named=True)
+    assert linha["@depois"] == 100 * 10.0 + 100 * 12.0 and "unit XPTO11 a 34.00 em 2020-12-20, composição: FRE teste" in linha["@documento"]
+    assert casos.filter(pl.col("ano_mes") == "2020-12").height == 0
+    # sem a composição registrada, ou com documento entregue depois da linha, a classe fica como está e a linha vai aos casos
+    for units in (None, _units(entrega="2021-01-01")):
+        classes, _ = lq.medir(tabela, cot, REGRA, units)
+        dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+        assert dez["origem"] == lq.UNIT and dez["preco_novo"] == 14.0
+        assert lq.decisoes(classes, REGRA)[1].filter(pl.col("ano_mes") == "2020-12")["caso"].to_list() == ["liquidez_classe_unit_e_o_papel_liquido"]
+
+
+def test_implicito_fora_da_faixa_ou_sem_classe_liquida_vale_o_preco_por_acao_da_unit():
+    """Um negócio solto da outra classe distorce o implícito (006505 em 2015-11): fora de metade a dobro do preço por ação, vale o por ação."""
+    poucos = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
+    tabela = _com_a(_tabela(poucos))
+    cot = _unit_liquida({m: 10.0 for m in ANTES + MESES}, poucos, {m: 12.0 for m in ANTES + MESES})  # implícito (12 − 10) / 2 = 1, por ação 4
+    classes, _ = lq.medir(tabela, cot, REGRA, _units())
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == lq.POR_ACAO and dez["preco_novo"] == 4.0 and dez["causa_unit"] == "implicito_fora_da_faixa"
+    # sem implícito, a ON que atinge o limite também vale o preço por ação: o pacote fecha com a unit (1 × 4 + 2 × 4 = 12)
+    on = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "ON").row(0, named=True)
+    assert on["origem"] == lq.POR_ACAO and on["preco_novo"] == 4.0
+    # no modo só implícito, a classe fica como está e a linha vai aos casos, com a causa própria
+    classes, _ = lq.medir(tabela, cot, REGRA, _units(modo="implicito"))
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == lq.UNIT and dez["preco_novo"] == 14.0
+    assert lq.decisoes(classes, REGRA)[1].filter(pl.col("ano_mes") == "2020-12")["caso"].to_list() == ["liquidez_classe_unit_sem_preco_pela_composicao"]
+    # no modo por ação, o por ação vale mesmo com o implícito dentro da faixa
+    cot = _unit_liquida({m: 10.0 for m in ANTES + MESES}, poucos, {m: 34.0 for m in ANTES + MESES})
+    classes, _ = lq.medir(tabela, cot, REGRA, _units(modo="por_acao"))
+    dez = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert dez["origem"] == lq.POR_ACAO and dez["preco_novo"] == pytest.approx(34.0 / 3)
+
+
+def test_sem_classe_liquida_na_composicao_todas_valem_o_preco_por_acao_e_sem_unit_no_mes_ficam_como_estao():
+    """Taesa em 2017-05: ON e PN começam a negociar soltas e nenhuma atinge o limite; as duas valem a unit dividida pelas três ações."""
+    poucos_pn = {m: 14.0 for m in ("2020-03", "2020-06", "2020-12")}
+    poucos_on = {m: 9.0 for m in ("2020-02", "2020-07", "2020-12")}
+    tabela = _com_a(_tabela(poucos_pn, on_preco=9.0))
+    cot = _unit_liquida(poucos_on, poucos_pn, {m: 30.0 for m in ANTES + MESES})
+    classes, _ = lq.medir(tabela, cot, REGRA, _units())
+    dez = classes.filter(pl.col("ano_mes") == "2020-12").sort("classe")
+    assert dez["origem"].to_list() == [lq.POR_ACAO, lq.POR_ACAO] and dez["preco_novo"].to_list() == [10.0, 10.0]
+    # a unit sem pregão no mês (acabou, como a STBP11 em 08/2016): fica como está, com a causa
+    cot = _unit_liquida(poucos_on, poucos_pn, {m: 30.0 for m in ANTES + MESES[:-1]})
+    classes, _ = lq.medir(tabela, cot, REGRA, _units())
+    pn = classes.filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN").row(0, named=True)
+    assert pn["origem"] == lq.UNIT and pn["causa_unit"] == "unit_sem_negocio_no_mes" and pn["preco_novo"] == 14.0
+
+
+def test_a_composicao_que_nao_reproduz_a_unit_nos_precos_da_b3_para():
+    on = {m: 10.0 for m in ANTES + MESES}
+    pn = {m: 12.0 for m in ANTES + MESES}
+    tabela = _com_a(_tabela(pn))
+    cot = _unit_liquida(on, pn, {m: 34.0 for m in ANTES + MESES})  # 1 ON + 2 PN = 34
+    classes, mapa = lq.medir(tabela, cot, REGRA, _units(dias_min=2))
+    conf = lq.conferir_units(_units(dias_min=2), mapa, cot).row(0, named=True)
+    assert conf["conferida"] and conf["desvio_mediano"] == 0.0 and conf["pregoes"] == 24
+    with pytest.raises(SystemExit, match="não reproduz a unit"):
+        lq.medir(tabela, cot, REGRA, _units({"ON": 1, "PN": 3}, dias_min=2))
+    # com menos pregões que DIAS_MIN_CONFERENCIA, a entrada fica listada sem conferência e não para
+    assert not lq.conferir_units(_units({"ON": 1, "PN": 3}, dias_min=25), mapa, cot)["conferida"][0]
+    # com o fim da composição antes dos pregões, não há o que conferir e a entrada fica listada sem conferência
+    curta = lq.conferir_units(_units({"ON": 1, "PN": 3}, entrega="2010-01-01", fim="2011-01-01", dias_min=2), mapa, cot).row(0, named=True)
+    assert not curta["conferida"] and curta["pregoes"] == 0

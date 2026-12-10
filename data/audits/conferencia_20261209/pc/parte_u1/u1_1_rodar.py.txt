@@ -1,0 +1,120 @@
+"""Parte U1, passo 1: o PR 28 (cd1d0f4, composição das units na liquidez da classe) nas duas tabelas (v15.3 e FF3 2.24 bruta), com a
+COTAHIST inteira com especi da N3, com e sem a lista liquidez_conferida.json. Rodadas:
+  a  units=None: tem de reproduzir a N7 (rodada PR) exatamente.
+  b  o registro do PR (ler_units da pasta data/live/capitalizacao do worktree: Klabin, Sanepar e AES Tietê).
+  c  registro de teste, só em memória: o do PR mais as 6 pendentes com composição pelos preços (VVAR11, IGTI11, TAEE11, ALUP11 1 ON + 2 PN;
+     ENGI11 1 ON + 4 PN; CPLE11 1 ON + 4 PNB), entrega 2000-01-01 e sha256 de zeros. KROT11, STBP11 e ABRE11 ficam fora.
+Antes das rodadas, a conferência pelos preços (conferir_units) de cada unit, com a tolerância relaxada para listar o desvio sem parar.
+Só leitura: saídas em C:/motor_execucoes/conferencia_20261209_k3n4/saida/parte_u1."""
+import copy, importlib.util, json, time
+from datetime import date
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+
+B = Path('C:/motor_execucoes/conferencia_20261209_k3n4')
+OUT = B / 'saida' / 'parte_u1'; OUT.mkdir(parents=True, exist_ok=True)
+S7 = B / 'saida' / 'parte_n7'
+COT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+ARQ = B / 'n4/marketdata/live/liquidez_classe.py'
+FONTE = ARQ.read_text(encoding='utf8')
+assert 'def precos_pela_unit' in FONTE and 'UNITS = "composicao_units.json"' in FONTE, 'o worktree n4 não está em cd1d0f4'
+spec = importlib.util.spec_from_file_location('lc_u1', ARQ); lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+
+PASTA = B / 'n4/data/live/capitalizacao'
+regra = lc.ler_regra(PASTA)
+assert regra['version'] == 'liquidez_classe_20261209c' and regra['MAIS_LIQUIDA_POR'] == 'volume_sem_o_maior_pregao'
+conf = lc.ler_conferidas(PASTA)
+units_pr = lc.ler_units(PASTA)
+assert units_pr['version'] == 'composicao_units_20261210' and [e['unit'] for e in units_pr['units']] == ['KLBN11', 'SAPR11', 'TIET11']
+TESTE = [('BR_CVM_006505', 'VVAR11', {'ON': 1, 'PN': 2}), ('BR_CVM_008672', 'IGTI11', {'ON': 1, 'PN': 2}), ('BR_CVM_020257', 'TAEE11', {'ON': 1, 'PN': 2}),
+         ('BR_CVM_021490', 'ALUP11', {'ON': 1, 'PN': 2}), ('BR_CVM_015253', 'ENGI11', {'ON': 1, 'PN': 4}), ('BR_CVM_014311', 'CPLE11', {'ON': 1, 'PNB': 4})]
+units_teste = copy.deepcopy(units_pr)
+units_teste['version'] = 'teste_u1_so_em_memoria'
+for cid, u, comp in TESTE:
+    units_teste['units'].append({'company_id': cid, 'unit': u, 'composicao': comp, 'entrega': '2000-01-01', 'documento': f'TESTE U1 (composição pelos preços, sem documento) {u}',
+                                 'sha256': '0' * 64, 'motivo': 'conferência U1, só em memória'})
+units_teste['pendentes'] = [p for p in units_teste['pendentes'] if p['unit'] in ('KROT11', 'STBP11', 'ABRE11')]
+lc.validar_units(units_teste)
+
+cot = lc.ler_cotacoes(COT)
+assert 'especi' in cot.columns
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+res = {'regra': regra['version'], 'units_pr': units_pr['version'], 'cotacoes': cot.height, 'conferidas': len(conf), 'tabelas': {}, 'controles_a_vs_N7': {},
+       'conferir_units': {}, 'parada_conferir_units': {}}
+
+
+def dif(a, b):
+    """Igualdade de duas tabelas nas colunas comuns; se diferem, quantas linhas de cada lado não têm par."""
+    cols = [x for x in a.columns if x in b.columns]
+    a = a.select(cols); b = b.select(cols)
+    if a.height == b.height and a.sort(cols).equals(b.sort(cols)):
+        return {'igual': True}
+    return {'igual': False, 'so_na_u1': a.join(b, on=cols, how='anti', nulls_equal=True).height,
+            'so_na_n7': b.join(a, on=cols, how='anti', nulls_equal=True).height}
+
+
+def conferencia_por_ano(units, mapa):
+    """O mesmo cálculo de conferir_units, por entrada e por ano, sem parar: pregões em que a unit e todas as classes da composição negociam."""
+    neg = cot.filter(c('totneg') > 0)
+    aceitas = mapa.filter(c('aceita'))
+    out = []
+    for e in units['units']:
+        u = neg.filter(c('codneg') == e['unit'], c('codisi').str.slice(6, 3) == 'CDA').select('data', pu=c('preult'))
+        if 'fim' in e:
+            u = u.filter(c('data') < date.fromisoformat(e['fim']))
+        soma = u.with_columns(soma=pl.lit(0.0))
+        for k, n in e['composicao'].items():
+            series = aceitas.filter(c('company_id') == e['company_id'], c('classe') == k)['serie'].to_list()
+            pk = (neg.filter(c('codisi').str.slice(2, 9).is_in(series), c('codisi').str.slice(6, 3) == 'ACN').group_by('data').agg(pk=c('preult').last()))
+            soma = soma.join(pk, on='data').with_columns(soma=c('soma') + n * c('pk')).drop('pk')
+        g = (soma.with_columns(ano=c('data').dt.year(), d=(c('soma') / c('pu') - 1).abs())
+             .group_by('ano').agg(pregoes=pl.len(), desvio_mediano=c('d').median(), desvio_p90=c('d').quantile(0.9), primeiro=c('data').min(), ultimo=c('data').max()))
+        dias_unit = u.group_by(ano=c('data').dt.year()).agg(pregoes_unit=pl.len())
+        out.append(dias_unit.join(g, on='ano', how='left').with_columns(company_id=pl.lit(e['company_id']), unit=pl.lit(e['unit']),
+                                                                       composicao=pl.lit(json.dumps(e['composicao'])), entrega=pl.lit(e['entrega'])))
+    return pl.concat(out, how='diagonal').sort('unit', 'ano')
+
+
+RODADAS = {'a': None, 'b': units_pr, 'c': units_teste}
+for nome, p in TAB.items():
+    tab = pl.read_parquet(p)
+    res['tabelas'][nome] = {'linhas': tab.height}
+    mapa0 = lc.mapa_series(tab, cot, regra)
+    frouxo = dict(units_teste, TOLERANCIA_PRECOS=0.999)
+    cu = lc.conferir_units(frouxo, mapa0, cot)
+    cu.write_csv(OUT / f'conferir_units_{nome}.csv')
+    res['conferir_units'][nome] = cu.to_dicts()
+    conferencia_por_ano(units_teste, mapa0).write_csv(OUT / f'conferir_units_por_ano_{nome}.csv')
+    for rd, units in RODADAS.items():
+        t0 = time.perf_counter()
+        try:
+            classes, mapa = lc.medir(tab, cot, regra, units)
+        except SystemExit as e:  # a conferência pelos preços parou: registra e segue sem a rodada
+            res['parada_conferir_units'][f'{nome}_{rd}'] = str(e)
+            print(nome, rd, 'PAROU:', e, flush=True)
+            continue
+        classes.write_parquet(OUT / f'classes_{rd}_{nome}.parquet'); mapa.write_parquet(OUT / f'mapa_{rd}_{nome}.parquet')
+        for lista, cf in (('com_lista', conf), ('sem_lista', None)):
+            fix, casos = lc.decisoes(classes, regra, conferidas=cf)
+            fix.write_parquet(OUT / f'fix_{rd}_{lista}_{nome}.parquet'); casos.write_parquet(OUT / f'casos_{rd}_{lista}_{nome}.parquet')
+            res['tabelas'][nome][f'{rd}_{lista}'] = lc.contagens(classes, fix, casos, mapa)
+            if rd == 'a':
+                c7 = pl.read_parquet(S7 / f'classes_PR_{nome}.parquet')
+                novas = [x for x in classes.columns if x not in c7.columns]
+                res['controles_a_vs_N7'][f'{nome}_{lista}'] = {
+                    'fix_com_documento': dif(fix, pl.read_parquet(S7 / f'fix_PR_{lista}_{nome}.parquet')),
+                    'casos': dif(casos, pl.read_parquet(S7 / f'casos_PR_{lista}_{nome}.parquet')),
+                    'mapa': dif(mapa, pl.read_parquet(S7 / f'mapa_PR_{nome}.parquet')),
+                    'classes_sem_dias_janela': dif(classes.drop('dias_janela'), c7.drop('dias_janela')),
+                    'classes_dias_janela_diferente': classes.join(c7.select(*lc.KEY, 'classe', c('dias_janela').alias('d7')), on=[*lc.KEY, 'classe'])
+                    .filter(c('dias_janela') != c('d7')).height,
+                    'colunas_novas': novas,
+                    'causa_unit_nas_classes': dict(classes.group_by('causa_unit').len().iter_rows())}
+        print(nome, rd, round(psutil.Process().memory_info().rss / 2**20), 'MB', round(time.perf_counter() - t0, 1), 's', flush=True)
+        del classes, mapa
+    del tab
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(OUT / 'resumo_u1_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: res[k] for k in ('controles_a_vs_N7', 'conferir_units', 'parada_conferir_units', 'pico_memoria_mb')}, ensure_ascii=False, indent=1, default=str))

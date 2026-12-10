@@ -1,0 +1,196 @@
+"""Parte U1, passo 2: as 74 linhas do caso unit da N7 nas rodadas b (registro do PR) e c (registro de teste), as linhas fora das 74 que
+passam a mudar e por quê, causa_unit, as 81 liberadas, as formações da base viva e as 10 maiores variações relidas na COTAHIST.
+Só leitura. Uso: python -I -X utf8 u1_2_analisar.py <pc/parte_u1>"""
+import copy, importlib.util, json, sys
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/conferencia_20261209_k3n4'); S = B / 'saida/parte_u1'
+PC = Path(sys.argv[1]); PC.mkdir(parents=True, exist_ok=True)
+COT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+spec = importlib.util.spec_from_file_location('lc', B / 'n4/marketdata/live/liquidez_classe.py'); lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+K = ['company_id', 'ano_mes', 'finalidade']; TABS = ('v15_3', 'v2_24_bruta'); RDS = ('a', 'b', 'c')
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+PASTA = B / 'n4/data/live/capitalizacao'
+regra = lc.ler_regra(PASTA); conf = lc.ler_conferidas(PASTA); units_pr = lc.ler_units(PASTA)
+ENTREGA_B = {e['company_id']: e['entrega'] for e in units_pr['units']}
+UNIT_DA_CIA = {e['company_id']: e['unit'] for e in units_pr['units']} | {'BR_CVM_006505': 'VVAR11', 'BR_CVM_008672': 'IGTI11', 'BR_CVM_020257': 'TAEE11',
+                                                                       'BR_CVM_021490': 'ALUP11', 'BR_CVM_015253': 'ENGI11', 'BR_CVM_014311': 'CPLE11'}
+COMP = {e['company_id']: e['composicao'] for e in units_pr['units']} | {'BR_CVM_006505': {'ON': 1, 'PN': 2}, 'BR_CVM_008672': {'ON': 1, 'PN': 2},
+                                                                     'BR_CVM_020257': {'ON': 1, 'PN': 2}, 'BR_CVM_021490': {'ON': 1, 'PN': 2},
+                                                                     'BR_CVM_015253': {'ON': 1, 'PN': 4}, 'BR_CVM_014311': {'ON': 1, 'PNB': 4}}
+SEM_TRAVA = dict(regra, ALTA_MAXIMA=1e9, QUEDA_MAXIMA=1e9)  # só em memória: a variação inteira, sem a trava cortar a cauda
+UNIT_ORIG = (lc.IMPLICITO, lc.POR_ACAO)
+res = {}
+
+
+def status(fix, casos):
+    f = fix.select(*K, pl.lit('mudada').alias('st'), c('@antes'), c('@depois'))
+    k = casos.group_by(K).agg(c('caso').sort().str.join('+').alias('caso'))
+    return f.join(k, on=K, how='full', coalesce=True).with_columns(
+        pl.when(c('st').is_not_null() & c('caso').is_not_null()).then(pl.lit('mudada+') + c('caso'))
+        .when(c('st').is_not_null()).then(c('st')).otherwise(c('caso')).alias('status')).drop('st', 'caso')
+
+
+def ler(rd, t, lista='com_lista'):
+    return pl.read_parquet(S / f'classes_{rd}_{t}.parquet'), status(pl.read_parquet(S / f'fix_{rd}_{lista}_{t}.parquet'), pl.read_parquet(S / f'casos_{rd}_{lista}_{t}.parquet'))
+
+
+def curto(s):
+    return s.str.replace('liquidez_classe_', '')
+
+
+def linhas(t, rd, lista='com_lista'):
+    """Uma linha por linha da tabela com duas classes ou mais: status e valor em a e em rd, valor sem a trava em rd, e a data a."""
+    cla, sta = ler('a', t, lista); clr, strd = ler(rd, t, lista)
+    fx, _ = lc.decisoes(clr, SEM_TRAVA, conferidas=conf if lista == 'com_lista' else None)
+    me = cla.group_by(K).agg(c('me_documental').first())
+    x = (me.join(sta.select(*K, st_a=c('status'), dep_a=c('@depois')), on=K, how='left')
+         .join(strd.select(*K, st_r=c('status'), dep_r=c('@depois')), on=K, how='left')
+         .join(fx.select(*K, livre_r=c('@depois')), on=K, how='left')
+         .with_columns(c('st_a').fill_null('intocada'), c('st_r').fill_null('intocada'))
+         .with_columns(val_a=pl.coalesce('dep_a', 'me_documental'), val_r=pl.coalesce('dep_r', 'me_documental'), livre_r=pl.coalesce('livre_r', 'me_documental')))
+    aa = pl.read_parquet(TAB[t], columns=['company_id', 'ano_mes', 'finalidade', 'a']).filter(c('finalidade') == 'mensal')
+    x = x.join(aa, on=K, how='left')
+    un = clr.filter(c('origem').is_in(UNIT_ORIG)).group_by(K).agg(classes_pela_unit=c('classe').sort().str.join('+'),
+                                                                   origem_unit=c('origem').unique().sort().str.join('+'))
+    return x.join(un, on=K, how='left').with_columns(
+        var_livre_vs_a_pct=(c('livre_r') / c('val_a') - 1) * 100, var_livre_vs_doc_pct=(c('livre_r') / c('me_documental') - 1) * 100,
+        muda=(c('st_a') != c('st_r')) | ~c('val_a').eq_missing(c('val_r')))
+
+
+def resumo_var(d, col):
+    v = d.filter(c(col).abs() > 1e-9)[col]
+    return {'n': d.height, 'muda_valor_livre': v.len(), 'mediana_pct': None if v.is_empty() else round(v.median(), 3),
+            'max_abs_pct': None if v.is_empty() else round(v.abs().max(), 3), 'acima_de_20pct': int((v.abs() > 20).sum())}
+
+
+# ---------- contagens por rodada ----------
+cont = []
+for t in TABS:
+    for rd in RDS:
+        for lista in ('com_lista', 'sem_lista'):
+            cl, st = ler(rd, t, lista)
+            m = st.filter(c('status').str.starts_with('mudada'))
+            cont.append({'tabela': t, 'rodada': rd, 'lista': lista, 'linhas_mudadas': m.height, 'companhias_mudadas': m['company_id'].n_unique(),
+                         'trava_alta': st.filter(c('status').str.contains('alta_acima')).height, 'trava_queda': st.filter(c('status').str.contains('queda_acima')).height,
+                         'caso_unit_sem_documento': st.filter(c('status').str.contains('unit_e_o_papel')).height,
+                         'caso_unit_sem_preco_pela_composicao': st.filter(c('status').str.contains('unit_sem_preco')).height,
+                         'classes_preco_implicito': cl.filter(c('origem') == lc.IMPLICITO).height, 'classes_preco_por_acao': cl.filter(c('origem') == lc.POR_ACAO).height})
+C = pl.DataFrame(cont); C.write_csv(PC / 'u1_2_contagens.csv'); res['contagens'] = C.to_dicts()
+
+# ---------- as 74 da N7 ----------
+r74, rfora, rtrans, rcausa = [], [], [], []
+for t in TABS:
+    _, st_a = ler('a', t)
+    l74 = st_a.filter(c('status').str.contains('unit_e_o_papel')).select(K)
+    res.setdefault('as_74', {})[t] = {'linhas': l74.height, 'companhias': dict(l74.group_by('company_id').len().sort('company_id').iter_rows())}
+    for rd in ('b', 'c'):
+        x = linhas(t, rd)
+        cl_a = pl.read_parquet(S / f'classes_a_{t}.parquet'); cl_r = pl.read_parquet(S / f'classes_{rd}_{t}.parquet')
+        y = x.join(l74, on=K, how='semi').with_columns(
+            antes_da_entrega=pl.when(c('company_id').is_in(list(ENTREGA_B)))  # as três do PR têm a mesma entrega em b e em c
+            .then(c('a').cast(pl.String) < c('company_id').replace_strict(ENTREGA_B, default=None)).otherwise(None),
+            st_r_curto=curto(c('st_r')), tabela=pl.lit(t), rodada=pl.lit(rd))
+        r74.append(y)
+        por = []
+        for cid, g in y.group_by('company_id', maintain_order=True):
+            por.append({'company_id': cid[0], 'unit': UNIT_DA_CIA.get(cid[0]), **{f'st_{k}': v for k, v in g.group_by('st_r_curto').len().iter_rows()},
+                        'antes_da_entrega': int(g['antes_da_entrega'].fill_null(False).sum()),
+                        **{f'vs_a_{k}': v for k, v in resumo_var(g, 'var_livre_vs_a_pct').items()},
+                        **{f'vs_doc_{k}': v for k, v in resumo_var(g, 'var_livre_vs_doc_pct').items() if k != 'n'}})
+        res['as_74'][t][rd] = {'status': dict(y.group_by('st_r_curto').len().sort('len', descending=True).iter_rows()),
+                               'mudadas': y.filter(c('st_r') == 'mudada').height, 'trava': y.filter(c('st_r').str.contains('acima')).height,
+                               'vs_a': resumo_var(y, 'var_livre_vs_a_pct'), 'vs_documento': resumo_var(y, 'var_livre_vs_doc_pct'),
+                               'por_companhia': por}
+        # fora das 74: linhas cujo status ou valor muda contra a
+        f = x.filter(c('muda')).join(l74, on=K, how='anti')
+        rfora.append(f.with_columns(tabela=pl.lit(t), rodada=pl.lit(rd)))
+        # transições por classe (origem em a -> origem em rd), nas classes em que a origem ou o preço novo mudam
+        j = cl_a.select(*K, 'classe', o_a=c('origem'), p_a=c('preco_novo')).join(
+            cl_r.select(*K, 'classe', 'mais_liquida', 'estimada_na_linha', 'medida', 'meses_anteriores_com_negocio', o_r=c('origem'), p_r=c('preco_novo'), cu=c('causa_unit')),
+            on=[*K, 'classe'])
+        tr = (j.filter((c('o_a') != c('o_r')) | ~c('p_a').eq_missing(c('p_r'))).join(l74.with_columns(nas_74=pl.lit(True)), on=K, how='left')
+              .with_columns(c('nas_74').fill_null(False)))
+        rtrans.append(tr.group_by('o_a', 'o_r', 'cu', 'mais_liquida', 'estimada_na_linha', 'medida', 'nas_74').agg(classes=pl.len(), linhas=pl.struct(K).n_unique(),
+                                                                                                               companhias=c('company_id').n_unique())
+                      .with_columns(tabela=pl.lit(t), rodada=pl.lit(rd)))
+        rcausa.append(cl_r.filter(c('causa_unit').is_not_null()).group_by('causa_unit', 'origem').agg(classes=pl.len(), linhas=pl.struct(K).n_unique(),
+                                                                                                         companhias=c('company_id').n_unique(),
+                                                                                                         lista=c('company_id').unique().sort().str.join(' '))
+                      .with_columns(tabela=pl.lit(t), rodada=pl.lit(rd)))
+        res.setdefault('fora_das_74', {}).setdefault(t, {})[rd] = {
+            'linhas': f.height, 'companhias': f['company_id'].n_unique(),
+            'transicao_status': {f'{a} -> {b}': n for a, b, n in f.group_by(curto(c('st_a')).alias('a'), curto(c('st_r')).alias('b')).len().sort('len', descending=True).iter_rows()},
+            'por_companhia': dict(f.group_by('company_id').len().sort('company_id').iter_rows())}
+COLS = ['tabela', 'rodada', *K, 'a', 'antes_da_entrega', 'classes_pela_unit', 'origem_unit', 'st_a', 'st_r', 'me_documental', 'val_a', 'val_r', 'livre_r',
+        'var_livre_vs_a_pct', 'var_livre_vs_doc_pct']
+pl.concat(r74).select(COLS).sort('tabela', 'rodada', *K).write_csv(PC / 'u1_3_as_74.csv')
+pl.concat(rfora).select([x for x in COLS if x != 'antes_da_entrega']).sort('tabela', 'rodada', *K).write_csv(PC / 'u1_3_fora_das_74.csv')
+pl.concat(rtrans).sort('tabela', 'rodada', 'classes', descending=[False, False, True]).write_csv(PC / 'u1_3_transicoes_por_classe.csv')
+pl.concat(rcausa).sort('tabela', 'rodada', 'classes', descending=[False, False, True]).write_csv(PC / 'u1_3_causa_unit.csv')
+
+# ---------- 81 liberadas e formações da base viva ----------
+l5 = pl.read_csv('C:/motor_execucoes/conferencia_20261209/saida/l5_classes_formacoes.csv', infer_schema_length=None)
+F = l5.select('company_id', c('am').alias('ano_mes')).unique().with_columns(pl.lit('mensal').alias('finalidade'))
+L81 = pl.DataFrame([{'company_id': a, 'ano_mes': b, 'finalidade': 'mensal'} for a, b in conf])
+r6 = []
+for t in TABS:
+    for rd in ('b', 'c'):
+        x = linhas(t, rd)
+        for nome, ch in (('formacoes', F), ('liberadas_81', L81)):
+            d = ch.join(x, on=K, how='inner').filter(c('muda'))
+            res.setdefault(nome, {}).setdefault(t, {})[rd] = {'linhas': ch.height, 'status_ou_valor_muda': d.height,
+                                                              'detalhe': d.select(*K, 'st_a', 'st_r', 'val_a', 'val_r').to_dicts()}
+            r6.append(d.with_columns(tabela=pl.lit(t), rodada=pl.lit(rd), conjunto=pl.lit(nome)))
+pl.concat(r6, how='diagonal').select('tabela', 'rodada', 'conjunto', *K, 'classes_pela_unit', 'st_a', 'st_r', 'me_documental', 'val_a', 'val_r',
+                                     'var_livre_vs_a_pct').write_csv(PC / 'u1_4_formacoes_e_81.csv')
+
+# ---------- 10 maiores variações, relidas na COTAHIST ----------
+r7 = []
+for t in TABS:
+    for rd in ('b', 'c'):
+        x = linhas(t, rd).filter(c('classes_pela_unit').is_not_null(), c('var_livre_vs_a_pct').abs() > 1e-9)
+        top = x.sort(c('var_livre_vs_a_pct').abs(), descending=True).head(10)
+        cl = pl.read_parquet(S / f'classes_{rd}_{t}.parquet').join(top.select(K), on=K, how='semi')
+        mapa = pl.read_parquet(S / f'mapa_{rd}_{t}.parquet').filter(c('aceita'))
+        for r in top.iter_rows(named=True):
+            g = cl.filter((c('company_id') == r['company_id']) & (c('ano_mes') == r['ano_mes']))
+            u = g.filter(c('unit').is_not_null()).row(0, named=True)
+            comp = COMP[r['company_id']]
+            dia = u['pregao_unit']
+            q = (pl.scan_parquet(COT).filter(c('data') == dia, c('totneg') > 0).select('data', 'codneg', 'codisi', 'preult', 'voltot', 'totneg').collect())
+            pu = q.filter(c('codneg') == u['unit'], c('codisi').str.slice(6, 3) == 'CDA')['preult'].to_list()
+            precos = {}
+            for k in comp:
+                ser = mapa.filter(c('company_id') == r['company_id'], c('classe') == k)['serie'].to_list()
+                z = q.filter(c('codisi').str.slice(2, 9).is_in(ser), c('codisi').str.slice(6, 3) == 'ACN')
+                precos[k] = (z['preult'].to_list(), z['codneg'].to_list(), z['voltot'].to_list())
+            alvos = g.filter(c('origem').is_in(UNIT_ORIG))['classe'].to_list()
+            outras = [k for k in comp if k not in alvos]
+            pu0 = pu[-1] if pu else None
+            por_acao = pu0 / sum(comp.values()) if pu0 else None
+            impl = ((pu0 - sum(comp[k] * precos[k][0][-1] for k in outras)) / sum(comp[k] for k in alvos)
+                    if pu0 and outras and all(precos[k][0] for k in outras) else None)
+            orig = g.filter(c('origem').is_in(UNIT_ORIG))['origem'][0]
+            novo = g.filter(c('origem').is_in(UNIT_ORIG))['preco_novo'][0]
+            refeito = impl if orig == lc.IMPLICITO else por_acao
+            r7.append({'tabela': t, 'rodada': rd, 'company_id': r['company_id'], 'ano_mes': r['ano_mes'], 'unit': u['unit'], 'pregao_unit': dia,
+                       'preco_unit_cotahist': pu0, 'preco_unit_classes': u['preco_unit'],
+                       'classes_cotahist': '; '.join(f"{k} {','.join(precos[k][1])} {precos[k][0]} vol {[round(v) for v in precos[k][2]]}" for k in comp),
+                       'classes_pela_unit': '+'.join(alvos), 'origem': orig.replace('passa_a_preco_', ''), 'p_hoje': ';'.join(f"{a:.4f}" for a in g.filter(c('origem').is_in(UNIT_ORIG))['p_hoje']),
+                       'preco_novo': novo, 'refeito_a_mao': refeito, 'confere': refeito is not None and abs(refeito - novo) < 1e-9,
+                       'por_acao': por_acao, 'implicito': impl, 'mais_liquida': '+'.join(g.filter(c('mais_liquida'))['classe'].to_list()),
+                       'st_a': r['st_a'], 'st_r': r['st_r'], 'val_a': r['val_a'], 'livre_r': r['livre_r'], 'var_vs_a_pct': r['var_livre_vs_a_pct'],
+                       'var_vs_doc_pct': r['var_livre_vs_doc_pct']})
+T7 = pl.DataFrame(r7); T7.write_csv(PC / 'u1_5_maiores_variacoes.csv')
+res['top10_confere_a_mao'] = {f"{t}_{rd}": int(T7.filter(c('tabela') == t, c('rodada') == rd)['confere'].sum()) for t in TABS for rd in ('b', 'c')}
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(PC / 'resumo_u1_2.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: v for k, v in res.items() if k not in ('contagens', 'formacoes', 'liberadas_81')}, ensure_ascii=False, indent=1, default=str)[:20000])
+print(C.filter(c('lista') == 'com_lista'))
+for nome in ('formacoes', 'liberadas_81'):
+    print(nome, {t: {rd: v['status_ou_valor_muda'] for rd, v in d.items()} for t, d in res[nome].items()})
+with pl.Config(tbl_cols=-1, tbl_width_chars=400, fmt_str_lengths=200, tbl_rows=40):
+    print(T7.filter(c('tabela') == 'v15_3'))
