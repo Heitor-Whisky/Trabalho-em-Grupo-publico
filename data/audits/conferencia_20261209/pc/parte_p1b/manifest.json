@@ -1,0 +1,23 @@
+{
+  "source_files_sha256": {
+    "COTAHIST_A2009.ZIP": "bb9421050bfd98a91b6023c1df540e43f421734c6fa0834ab2891c30af581adc"
+  },
+  "policy_sha256": "01155135b8414b6bf4474d4cabbaecbb2b0d9d31da3ef9f30a74c62be30db760",
+  "tickers_requested": 465,
+  "tickers_found": 264,
+  "rows": 41534,
+  "first": "2009-01-02",
+  "last": "2009-12-30",
+  "markets": [
+    "010"
+  ],
+  "allowed_bdi": [
+    "02",
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "ticker_days_with_more_than_one_record": 0,
+  "anos_COTAHIST_2009_parquet_bytes": 1635454
+}

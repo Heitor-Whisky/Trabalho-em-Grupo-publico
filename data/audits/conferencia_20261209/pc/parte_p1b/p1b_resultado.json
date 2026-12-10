@@ -1,0 +1,234 @@
+{
+ "b": {
+  "cobertura": {
+   "cotacoes_de": "2009-01",
+   "cotacoes_ate": "2026-10",
+   "janela_de": "2009-02",
+   "janela_ate": "2026-10",
+   "meses_da_tabela_com_janela_incompleta": []
+  },
+  "units": [
+   {
+    "company_id": "BR_CVM_012653",
+    "unit": "KLBN11",
+    "entrega": "2014-04-02",
+    "pregoes": 2841,
+    "desvio_mediano": 0.003346346904629094,
+    "conferida": true
+   },
+   {
+    "company_id": "BR_CVM_018627",
+    "unit": "SAPR11",
+    "entrega": "2018-05-07",
+    "pregoes": 2202,
+    "desvio_mediano": 0.004732317928637764,
+    "conferida": true
+   },
+   {
+    "company_id": "BR_CVM_018970",
+    "unit": "TIET11",
+    "entrega": "2016-05-23",
+    "pregoes": 1177,
+    "desvio_mediano": 0.004363001745200545,
+    "conferida": true
+   }
+  ],
+  "velhos_no_teste": {
+   "classes_por_origem": {
+    "passa_a_preco_da_mais_liquida": 3307,
+    "passa_a_preco_proprio": 325,
+    "janela_sem_cotacao": 243,
+    "abaixo_do_limite_com_unit_mais_liquida": 51,
+    "abaixo_do_limite_sem_preco_de_referencia": 83,
+    "passa_a_preco_por_acao_da_unit": 10
+   },
+   "classes_nao_medidas": 14604,
+   "classes_com_preco_carregado_sem_marca": 2294,
+   "linhas_mudadas": 2914,
+   "companhias_mudadas": 58,
+   "casos": {
+    "liquidez_classe_alta_acima_do_limite": 60,
+    "liquidez_classe_linha_ja_decidida": 4,
+    "liquidez_classe_queda_acima_do_limite": 70,
+    "liquidez_classe_unit_e_o_papel_liquido": 51
+   },
+   "difere_linhas": 2914,
+   "difere_primeiro_mes": "2010-12",
+   "lista_liquidez_linhas": 3642
+  },
+  "novos": {
+   "classes_por_origem": {
+    "abaixo_do_limite_com_unit_mais_liquida": 51,
+    "abaixo_do_limite_sem_preco_de_referencia": 83,
+    "igual": 12484,
+    "mais_liquida": 14194,
+    "nao_medida": 14604,
+    "passa_a_preco_da_mais_liquida": 3328,
+    "passa_a_preco_por_acao_da_unit": 10,
+    "passa_a_preco_proprio": 326,
+    "preco_proprio_antes_de_evento_de_quantidade": 8
+   },
+   "classes_nao_medidas": 14604,
+   "classes_com_preco_carregado_sem_marca": 2294,
+   "linhas_mudadas": 2928,
+   "companhias_mudadas": 58,
+   "casos": {
+    "liquidez_classe_alta_acima_do_limite": 65,
+    "liquidez_classe_linha_ja_decidida": 4,
+    "liquidez_classe_queda_acima_do_limite": 71,
+    "liquidez_classe_unit_e_o_papel_liquido": 51
+   },
+   "difere_linhas": 2928,
+   "difere_primeiro_mes": "2010-07",
+   "lista_liquidez_linhas": 3664
+  },
+  "mudou": {
+   "classes_por_origem": [
+    {
+     "passa_a_preco_da_mais_liquida": 3307,
+     "passa_a_preco_proprio": 325,
+     "janela_sem_cotacao": 243,
+     "abaixo_do_limite_com_unit_mais_liquida": 51,
+     "abaixo_do_limite_sem_preco_de_referencia": 83,
+     "passa_a_preco_por_acao_da_unit": 10
+    },
+    {
+     "abaixo_do_limite_com_unit_mais_liquida": 51,
+     "abaixo_do_limite_sem_preco_de_referencia": 83,
+     "igual": 12484,
+     "mais_liquida": 14194,
+     "nao_medida": 14604,
+     "passa_a_preco_da_mais_liquida": 3328,
+     "passa_a_preco_por_acao_da_unit": 10,
+     "passa_a_preco_proprio": 326,
+     "preco_proprio_antes_de_evento_de_quantidade": 8
+    }
+   ],
+   "linhas_mudadas": [
+    2914,
+    2928
+   ],
+   "casos": [
+    {
+     "liquidez_classe_alta_acima_do_limite": 60,
+     "liquidez_classe_linha_ja_decidida": 4,
+     "liquidez_classe_queda_acima_do_limite": 70,
+     "liquidez_classe_unit_e_o_papel_liquido": 51
+    },
+    {
+     "liquidez_classe_alta_acima_do_limite": 65,
+     "liquidez_classe_linha_ja_decidida": 4,
+     "liquidez_classe_queda_acima_do_limite": 71,
+     "liquidez_classe_unit_e_o_papel_liquido": 51
+    }
+   ],
+   "difere_linhas": [
+    2914,
+    2928
+   ],
+   "difere_primeiro_mes": [
+    "2010-12",
+    "2010-07"
+   ],
+   "lista_liquidez_linhas": [
+    3642,
+    3664
+   ]
+  },
+  "so_me_documental_e_registro_mudam": true,
+  "correcao_so_da_regra": true,
+  "resto_igual_ao_sem_regra": true,
+  "difere_ate_2010_11": 14,
+  "casos_trava_ate_2010_11": [
+   "BR_CVM_005207 2010-09 liquidez_classe_alta_acima_do_limite",
+   "BR_CVM_005207 2010-10 liquidez_classe_alta_acima_do_limite",
+   "BR_CVM_005207 2010-11 liquidez_classe_alta_acima_do_limite",
+   "BR_CVM_006629 2010-11 liquidez_classe_queda_acima_do_limite",
+   "BR_CVM_012262 2010-10 liquidez_classe_alta_acima_do_limite",
+   "BR_CVM_012262 2010-11 liquidez_classe_alta_acima_do_limite"
+  ],
+  "insumos_cotahist": {
+   "cotahist": {
+    "caminho": "data/research/cotahist_b3_20261002/cotacoes.parquet",
+    "sha256": "b7c141167259b255b23eabb3b195d34c7db8efee9fcb5aa116bfbd43a63c25d0",
+    "sha256_dados": "e28d2db2dc7e04a9e4e1f166eebf5b256ce40a1eff2f0ef54bb1d7dc2429354f"
+   },
+   "cotahist_2": {
+    "caminho": "data/research/cotahist_b3_2009_20261210/cotacoes.parquet",
+    "sha256": "553e4f3ef65a3ba5a7513f5803fa48a4d023863d17978385efd33277a1dd1176",
+    "sha256_dados": "cdc2d64a560e84a2d10ec7c3af9c749ec7b64467e4728affc370fe0721aa7787"
+   }
+  }
+ },
+ "c": {
+  "conferidas_branch": 150,
+  "conferidas_p1": 150,
+  "tabelas": {
+   "v15_3": {
+    "cobertura_completa": true,
+    "classes_iguais_a_p1": true,
+    "casos_iguais_a_p1": true,
+    "linhas_mudadas_ate_2010_11": 18,
+    "linhas_mudadas_ate_2010_11_p1": 18,
+    "mesmas_linhas_mudadas_que_p1": true,
+    "trava_ate_2010_11": [
+     "BR_CVM_005207 2010-09",
+     "BR_CVM_005207 2010-10",
+     "BR_CVM_005207 2010-11",
+     "BR_CVM_006629 2010-11",
+     "BR_CVM_012262 2010-10",
+     "BR_CVM_012262 2010-11"
+    ],
+    "trava_ate_2010_11_p1": [
+     "BR_CVM_005207 2010-09",
+     "BR_CVM_005207 2010-10",
+     "BR_CVM_005207 2010-11",
+     "BR_CVM_006629 2010-11",
+     "BR_CVM_012262 2010-10",
+     "BR_CVM_012262 2010-11"
+    ],
+    "trava_total": {
+     "liquidez_classe_alta_acima_do_limite": 44,
+     "liquidez_classe_queda_acima_do_limite": 27
+    },
+    "trava_total_p1": {
+     "liquidez_classe_alta_acima_do_limite": 44,
+     "liquidez_classe_queda_acima_do_limite": 27
+    }
+   },
+   "v2_24_bruta": {
+    "cobertura_completa": true,
+    "classes_iguais_a_p1": true,
+    "casos_iguais_a_p1": true,
+    "linhas_mudadas_ate_2010_11": 18,
+    "linhas_mudadas_ate_2010_11_p1": 18,
+    "mesmas_linhas_mudadas_que_p1": true,
+    "trava_ate_2010_11": [
+     "BR_CVM_005207 2010-09",
+     "BR_CVM_005207 2010-10",
+     "BR_CVM_005207 2010-11",
+     "BR_CVM_006629 2010-11",
+     "BR_CVM_012262 2010-10",
+     "BR_CVM_012262 2010-11"
+    ],
+    "trava_ate_2010_11_p1": [
+     "BR_CVM_005207 2010-09",
+     "BR_CVM_005207 2010-10",
+     "BR_CVM_005207 2010-11",
+     "BR_CVM_006629 2010-11",
+     "BR_CVM_012262 2010-10",
+     "BR_CVM_012262 2010-11"
+    ],
+    "trava_total": {
+     "liquidez_classe_alta_acima_do_limite": 44,
+     "liquidez_classe_queda_acima_do_limite": 29
+    },
+    "trava_total_p1": {
+     "liquidez_classe_alta_acima_do_limite": 44,
+     "liquidez_classe_queda_acima_do_limite": 29
+    }
+   }
+  }
+ },
+ "pico_MB": 1962.7
+}

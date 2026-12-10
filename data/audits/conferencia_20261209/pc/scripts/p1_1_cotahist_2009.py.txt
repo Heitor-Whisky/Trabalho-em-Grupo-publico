@@ -1,0 +1,64 @@
+"""Parte P1: a regra da liquidez da classe com a COTAHIST de 2009 incluída. Até aqui as cotações começavam em 2010-01, e as linhas de 2010-01 a
+2010-11 tinham a janela de 11 meses anteriores sem cobertura ("janela_sem_cotacao": a linha fica como está). Com COTAHIST_A2009.ZIP (baixado da
+B3 em 10/12/2026, sha256 no indice.csv de C:/motor_execucoes/cotahist_20261208), essas linhas passam a ser medidas.
+Código: o do master público 9e804666 (depois do PR 34), exportado em motor_p1/ (marketdata e data/live/capitalizacao). Lê os zips com o
+ler_cotahist do master (com especi, como na N3), mede as duas tabelas (v15.3 e FF3 2.24 bruta) com e sem 2009, roda decisoes com as conferidas do
+master e compara. Nada é gravado no motor nem em data/live. Rodar por python -m marketdata conferir --esperar."""
+import glob, importlib.util, json, sys
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p1'; MOTOR = B / 'motor_p1'
+sys.path.insert(0, str(MOTOR))
+spec = importlib.util.spec_from_file_location('lc_master', MOTOR / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+REGRAS = MOTOR / 'data/live/capitalizacao'
+regra, conf, units = lc.ler_regra(REGRAS), lc.ler_conferidas(REGRAS), lc.ler_units(REGRAS)
+Z = 'C:/motor_execucoes/cotahist_20261208/COTAHIST_A{}.ZIP'
+com = sorted(glob.glob(Z.format('20*')))
+sem = [z for z in com if not z.endswith('A2009.ZIP')]
+assert len(com) == len(sem) + 1 == 18
+cot = {'sem_2009': lc.ler_cotahist(sem), 'com_2009': lc.ler_cotahist(com)}
+cot['com_2009'].write_parquet(S / 'cotahist_vista_especi_2009_2026.parquet')
+n3 = pl.read_parquet('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+k = sorted(set(n3.columns) & set(cot['sem_2009'].columns))
+res = {'master': '9e804666', 'conferidas_no_master': len(conf),
+       'pregoes': {n: d.height for n, d in cot.items()}, 'pregoes_2009': cot['com_2009'].filter(c('data').dt.year() == 2009).height,
+       'sem_2009_igual_ao_da_n3': cot['sem_2009'].select(k).sort(k).equals(n3.select(k).sort(k)), 'tabelas': {}}
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+K = ['company_id', 'ano_mes']
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+for nome, cam in TAB.items():
+    tab = pl.read_parquet(cam)
+    out = {}
+    for v, ct in cot.items():
+        classes, mapa = lc.medir(tab, ct, regra, units)
+        fix, casos = lc.decisoes(classes, regra, conferidas=conf)
+        classes.write_parquet(S / f'classes_{nome}_{v}.parquet'); casos.write_parquet(S / f'casos_{nome}_{v}.parquet')
+        out[v] = (classes, fix, casos, mapa)
+    (c0, f0, k0, m0), (c1, f1, k1, m1) = out['sem_2009'], out['com_2009']
+    cedo = lambda d: d.filter(c('ano_mes') <= '2010-11')
+    tarde = lambda d: d.filter(c('ano_mes') > '2010-11')
+    linhas = lambda d: set(d.select(K).unique().iter_rows())
+    origem = lambda d: {str(o): n for o, n in d.group_by('origem').len().sort('origem').iter_rows()}  # contagem por classe
+    t0, t1 = k0.filter(c('caso').is_in(TRAVA)), k1.filter(c('caso').is_in(TRAVA))
+    mudou_tarde = not (tarde(f0).sort(f0.columns).equals(tarde(f1).sort(f1.columns)) and tarde(k0).sort(k0.columns).equals(tarde(k1).sort(k1.columns)))
+    r = {'linhas_com_2_classes_ate_2010_11': len(linhas(cedo(c0))),
+         'origem_ate_2010_11_sem_2009': origem(cedo(c0)), 'origem_ate_2010_11_com_2009': origem(cedo(c1)),
+         'casos_ate_2010_11_sem_2009': {a: n for a, n in cedo(k0).group_by('caso').len().sort('caso').iter_rows()},
+         'casos_ate_2010_11_com_2009': {a: n for a, n in cedo(k1).group_by('caso').len().sort('caso').iter_rows()},
+         'fix_ate_2010_11': {'sem_2009': cedo(f0).height, 'com_2009': cedo(f1).height},
+         'trava_ate_2010_11_com_2009': {a: n for a, n in cedo(t1).group_by('caso').len().sort('caso').iter_rows()},
+         'linhas_na_trava_ate_2010_11': sorted(f'{a} {b}' for a, b in linhas(cedo(t1))),
+         'trava_total': {'sem_2009': {a: n for a, n in t0.group_by('caso').len().sort('caso').iter_rows()},
+                         'com_2009': {a: n for a, n in t1.group_by('caso').len().sort('caso').iter_rows()}},
+         'algo_mudou_de_2010_12_em_diante': mudou_tarde,
+         'mapa_igual': m0.sort(m0.columns).equals(m1.sort(m1.columns))}
+    if mudou_tarde:
+        r['linhas_que_mudaram_de_2010_12_em_diante'] = sorted(f'{a} {b}' for a, b in linhas(tarde(k0)) ^ linhas(tarde(k1)))[:50]
+    res['tabelas'][nome] = r
+    print(nome, json.dumps(r, ensure_ascii=False, default=str)[:3000], flush=True)
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'p1_resultado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(res['pico_MB'], 'MB')

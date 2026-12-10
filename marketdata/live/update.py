@@ -13,7 +13,7 @@
     python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <linha-base nova> --anterior <tabela vigente> --regras <pasta> --saida <pasta> [--ultimo-mes-congelado AAAA-MM]
         (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c)
     python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capitalizacao <linha-base nova> --regras <pasta> --saida <pasta> --mes-cobertura AAAA-MM
-        (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) (--cotahist <parquet> | --sem-liquidez-classe) [--comparar <tabela vigente>]
+        (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) (--cotahist <parquet> [<parquet> ...] | --sem-liquidez-classe) [--comparar <tabela vigente>]
     python -m marketdata atualizar fre-capital <rotulo> --saida <pasta nova>
     python -m marketdata atualizar ebitda-divulgado <rotulo> --coleta <csv> --documentos <csv> --pdfs <pasta> --revisado-em AAAA-MM-DD --saida <pasta nova>
         [--exercicio-nao-civil <csv>]

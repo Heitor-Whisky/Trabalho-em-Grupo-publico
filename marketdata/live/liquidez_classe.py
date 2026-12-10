@@ -215,8 +215,15 @@ def ler_cotahist(zips) -> pl.DataFrame:
 
 
 def ler_cotacoes(caminho) -> pl.DataFrame:
-    """As cotações diárias do mercado à vista de um parquet: o de ler_cotahist (data, codneg, codisi, preult, totneg, voltot) ou o de
-    data/research/cotahist_b3_20261002 (date, ticker, isin, close_raw, trades_count, volume, market_type_code). Um pregão repetido para."""
+    """As cotações diárias do mercado à vista de um parquet, ou de vários (uma lista, por exemplo um por safra de anos): o de ler_cotahist (data,
+    codneg, codisi, preult, totneg, voltot) ou o de data/research/cotahist_b3_20261002 (date, ticker, isin, close_raw, trades_count, volume,
+    market_type_code). Um pregão repetido para, também entre dois arquivos."""
+    if isinstance(caminho, (list, tuple)):
+        partes = [ler_cotacoes(p) for p in caminho]
+        d = pl.concat([p.select(list(COTACOES)) for p in partes] if any(ESPECI not in p.columns for p in partes) else partes)
+        if d.select("data", "codneg").is_duplicated().any():
+            raise SystemExit(f"{[str(p) for p in caminho]}: pregão repetido de um mesmo código entre os arquivos")
+        return d
     nomes = pl.read_parquet_schema(caminho).names()
     if set(COTACOES) <= set(nomes):
         d = pl.read_parquet(caminho, columns=[*COTACOES, *([ESPECI] if ESPECI in nomes else [])])
@@ -593,9 +600,11 @@ def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset(), c
     return pl.DataFrame(fix, schema=esquema_fix), pl.DataFrame(casos, schema=esquema_casos)
 
 
-def conferir_cobertura(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> dict:
+def conferir_cobertura(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict, completa: bool = False) -> dict:
     """As cotações têm de ir até o mês da última linha mensal (para, se não forem). Os meses do começo da tabela cuja janela as cotações não cobrem
-    ficam como estão (origem janela_sem_cotacao) e são listados aqui."""
+    ficam como estão (origem janela_sem_cotacao) e são listados aqui; com ``completa`` (a base inteira), as cotações têm de cobrir também a
+    janela da primeira linha, e para se não cobrirem: sem a COTAHIST de 2009 as linhas de 2010-01 a 2010-11 ficavam sem medida, em silêncio
+    (decisão de 10/12/2026, conferência P1: 117 linhas, 18 mudam, 6 vão à trava)."""
     meses = _mensal(tabela)["ano_mes"]
     if not meses.len() or not cot.height:
         raise SystemExit("liquidez da classe: tabela sem linha mensal ou cotações vazias")
@@ -603,8 +612,11 @@ def conferir_cobertura(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> 
     de, ate = cot["data"].min().strftime("%Y-%m"), cot["data"].max().strftime("%Y-%m")
     if ate < ultimo:
         raise SystemExit(f"liquidez da classe: as cotações vão até {ate} e a tabela até {ultimo}")
-    return {"cotacoes_de": de, "cotacoes_ate": ate, "janela_de": primeiro, "janela_ate": ultimo,
-            "meses_da_tabela_com_janela_incompleta": sorted(m for m in set(meses) if _mes(m, -int(regra["MESES_ANTERIORES"])) < de)}
+    incompletos = sorted(m for m in set(meses) if _mes(m, -int(regra["MESES_ANTERIORES"])) < de)
+    if completa and incompletos:
+        raise SystemExit(f"liquidez da classe: as cotações começam em {de} e a janela da primeira linha em {primeiro} "
+                         f"({len(incompletos)} meses da tabela sem a janela inteira); acrescente o COTAHIST dos anos anteriores")
+    return {"cotacoes_de": de, "cotacoes_ate": ate, "janela_de": primeiro, "janela_ate": ultimo, "meses_da_tabela_com_janela_incompleta": incompletos}
 
 
 def contagens(classes: pl.DataFrame, fix: pl.DataFrame, casos: pl.DataFrame, mapa: pl.DataFrame) -> dict:
