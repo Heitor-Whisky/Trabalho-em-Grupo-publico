@@ -1,0 +1,104 @@
+{
+ "2010": {
+  "arquivo": "ipe_cia_aberta_2010.zip",
+  "sha256": "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+  "bytes": 861086,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2010.zip"
+ },
+ "2011": {
+  "arquivo": "ipe_cia_aberta_2011.zip",
+  "sha256": "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d",
+  "bytes": 872355,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2011.zip"
+ },
+ "2012": {
+  "arquivo": "ipe_cia_aberta_2012.zip",
+  "sha256": "0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80",
+  "bytes": 933518,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2012.zip"
+ },
+ "2013": {
+  "arquivo": "ipe_cia_aberta_2013.zip",
+  "sha256": "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+  "bytes": 924455,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2013.zip"
+ },
+ "2014": {
+  "arquivo": "ipe_cia_aberta_2014.zip",
+  "sha256": "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+  "bytes": 957778,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2014.zip"
+ },
+ "2015": {
+  "arquivo": "ipe_cia_aberta_2015.zip",
+  "sha256": "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+  "bytes": 1322946,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2015.zip"
+ },
+ "2016": {
+  "arquivo": "ipe_cia_aberta_2016.zip",
+  "sha256": "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
+  "bytes": 1468371,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2016.zip"
+ },
+ "2017": {
+  "arquivo": "ipe_cia_aberta_2017.zip",
+  "sha256": "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+  "bytes": 1597274,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2017.zip"
+ },
+ "2018": {
+  "arquivo": "ipe_cia_aberta_2018.zip",
+  "sha256": "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+  "bytes": 1738051,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2018.zip"
+ },
+ "2019": {
+  "arquivo": "ipe_cia_aberta_2019.zip",
+  "sha256": "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+  "bytes": 1847419,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2019.zip"
+ },
+ "2020": {
+  "arquivo": "ipe_cia_aberta_2020.zip",
+  "sha256": "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+  "bytes": 1873161,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2020.zip"
+ },
+ "2021": {
+  "arquivo": "ipe_cia_aberta_2021.zip",
+  "sha256": "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+  "bytes": 2258012,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2021.zip"
+ },
+ "2022": {
+  "arquivo": "ipe_cia_aberta_2022.zip",
+  "sha256": "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+  "bytes": 2132181,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2022.zip"
+ },
+ "2023": {
+  "arquivo": "ipe_cia_aberta_2023.zip",
+  "sha256": "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+  "bytes": 2152474,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2023.zip"
+ },
+ "2024": {
+  "arquivo": "ipe_cia_aberta_2024.zip",
+  "sha256": "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+  "bytes": 2179005,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2024.zip"
+ },
+ "2025": {
+  "arquivo": "ipe_cia_aberta_2025.zip",
+  "sha256": "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7",
+  "bytes": 2268059,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2025.zip"
+ },
+ "2026": {
+  "arquivo": "ipe_cia_aberta_2026.zip",
+  "sha256": "049877a08e9e536f74925016a8b6198f83950d5fffd60da176bc19e95a5bc2f6",
+  "bytes": 1993591,
+  "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_2026.zip"
+ }
+}

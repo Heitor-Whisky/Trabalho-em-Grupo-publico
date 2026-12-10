@@ -1,0 +1,309 @@
+"""Parte O, passo 6 (critérios e e f, quantidade das classes): para cada linha da união que falha o critério e ou o f, procura a quantidade de
+cada classe da troca em documentos da CVM dos dados abertos. Três fontes de "estado do capital", cada uma com uma data:
+  A. composição do capital do ITR e da DFP (só existe nos dados abertos de 2020 em diante): ON e PN integralizadas e em tesouraria, na data
+     de referência. Data de entrega e versão do arquivo principal (os dados abertos guardam só a última versão). Algumas companhias informam em
+     milhares: a quantidade igual só na escala de mil NÃO prova a quantidade inteira (fica registrada como "só em escala de mil");
+  B. capital social integralizado do FRE (capital_social, Tipo_Capital "Capital Integralizado", e capital_social_classe_acao por classe de
+     PN), na Data_Autorizacao_Aprovacao da linha;
+  C. grupamento, desdobramento e bonificação do FRE (capital_social_desdobramento e _classe_acao): a quantidade depois do evento, na
+     Data_Aprovacao.
+Regra, igual para todas as companhias. Para cada classe da troca, vale o estado mais recente com data até o fim do mês da linha (o do ITR/DFP
+pode ser o do fim do trimestre da linha). Não pode haver marcador EG/EB/EX/EC na COTAHIST entre a data do estado e o fim do mês, salvo o do
+próprio evento do FRE já contado no estado (marcador até 90 dias depois da aprovação de um evento com aprovação até a data do estado).
+Prova: a quantidade do estado igual à da linha nas duas tabelas (diferença menor que 1 ação). Casar só descontando a tesouraria da tabela,
+ ou uma diferença que cabe nela, não prova (a tesouraria por classe não tem documento antes de 2020).
+Quando a linha traz a quantidade de antes de um evento do FRE cujo marcador de ex já passou no fim do mês, o documento mostra outra base por
+ação: grupo 1. Diferença de outro tipo: o documento mostra a quantidade certa e o efeito no valor da linha é calculado."""
+import csv, hashlib, io, json, zipfile
+from datetime import date, timedelta
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'
+D = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data')
+ev = pl.read_parquet(O / 'criterios_uniao_atual.parquet')
+alvo = ev.filter(~c('e_mesmo_documento_sem_reconstrucao') | ~c('f_sem_marcador_depois_do_documento'))
+cvm = {x[-6:]: x for x in alvo['company_id'].unique().to_list()}
+fre_sha = json.loads((O / 'fre_zips_sha256.json').read_text('utf8'))['zips']
+# A. composição do capital (2020 em diante: safra de 07/12/2026 no PC)
+shas, comp = {}, []
+for tipo in ('itr', 'dfp'):
+    for a in range(2020, 2027):
+        p = D / f'raw/safras/20261207/{tipo}/{tipo}_cia_aberta_{a}.zip'
+        h = hashlib.sha256(p.read_bytes()).hexdigest()
+        shas[f'{tipo}_{a}'] = {'arquivo': p.name, 'caminho': str(p), 'sha256': h}
+        z = zipfile.ZipFile(p)
+        princ = {}
+        for r in csv.DictReader(io.TextIOWrapper(z.open(f'{tipo}_cia_aberta_{a}.csv'), encoding='latin1'), delimiter=';'):
+            if r['CD_CVM'].zfill(6) in cvm:
+                princ[(r['CNPJ_CIA'], r['DT_REFER'], r['VERSAO'])] = r
+        for r in csv.DictReader(io.TextIOWrapper(z.open(f'{tipo}_cia_aberta_composicao_capital_{a}.csv'), encoding='latin1'), delimiter=';'):
+            m = princ.get((r['CNPJ_CIA'], r['DT_REFER'], r['VERSAO']))
+            if m is None:
+                continue
+            base = {'company_id': cvm[m['CD_CVM'].zfill(6)], 'fonte': 'A', 'data': r['DT_REFER'], 'doc': f"{tipo.upper()} {m['ID_DOC']} v{r['VERSAO']} ref {r['DT_REFER']}",
+                    'versao': int(r['VERSAO']), 'dt_receb': m['DT_RECEB'], 'arquivo': p.name, 'sha256': h, 'link': m.get('LINK_DOC', ''), 'evento_aprovado_em': None, 'antes': None, 'ref': r['DT_REFER']}
+            for k, ci, ct in (('ON', 'QT_ACAO_ORDIN_CAP_INTEGR', 'QT_ACAO_ORDIN_TESOURO'), ('PN', 'QT_ACAO_PREF_CAP_INTEGR', 'QT_ACAO_PREF_TESOURO')):
+                comp.append(base | {'classe': k, 'integralizadas': float(r[ci] or 0), 'tesouraria': float(r[ct] or 0)})
+# B. capital integralizado do FRE
+cap = pl.read_csv(O / 'fre_capital_social.csv', infer_schema_length=0).filter(c('company_id').is_in(list(cvm.values())))
+mae = cap.filter((c('tabela') == 'capital_social') & c('Tipo_Capital').str.contains('Integraliz'))
+filhas = cap.filter(c('Tipo_Classe_Acao_Preferencial').is_not_null()).join(mae.select('company_id', 'ano_zip', 'ID_Capital_Social', c('Data_Autorizacao_Aprovacao').alias('aprov')),
+                                                                          on=['company_id', 'ano_zip', 'ID_Capital_Social'], how='inner')
+def fre_base(r, data, fonte):
+    return {'company_id': r['company_id'], 'fonte': fonte, 'data': data, 'doc': f"FRE {r['ID_Documento']} v{r['Versao']}", 'versao': int(r['Versao']), 'dt_receb': r['dt_receb'],
+            'arquivo': fre_sha[r['ano_zip']]['arquivo'], 'sha256': fre_sha[r['ano_zip']]['sha256'], 'link': '', 'tesouraria': None, 'ref': r['Data_Referencia']}
+for r in mae.iter_rows(named=True):
+    if r['Data_Autorizacao_Aprovacao']:
+        comp.append(fre_base(r, r['Data_Autorizacao_Aprovacao'], 'B') | {'classe': 'ON', 'integralizadas': float(r['Quantidade_Acoes_Ordinarias'] or 0), 'evento_aprovado_em': None, 'antes': None})
+        comp.append(fre_base(r, r['Data_Autorizacao_Aprovacao'], 'B') | {'classe': 'PN', 'integralizadas': float(r['Quantidade_Acoes_Preferenciais'] or 0), 'evento_aprovado_em': None, 'antes': None})
+for r in filhas.iter_rows(named=True):
+    k = 'PN' + r['Tipo_Classe_Acao_Preferencial'][-1]
+    comp.append(fre_base(r, r['aprov'], 'B') | {'classe': k, 'integralizadas': float(r['Quantidade_Acoes'] or 0), 'evento_aprovado_em': None, 'antes': None})
+# C. eventos do FRE (quantidade depois, na data de aprovação)
+evf = pl.read_parquet(O / 'fre_eventos_capital.parquet').filter(c('company_id').is_in(list(cvm.values())) & c('tabela').str.starts_with('capital_social_desdobramento'))
+docs_fre = pl.read_csv(O / 'fre_documentos.csv', infer_schema_length=0)
+eventos_fre = []
+filhos_ev = {}
+for r in evf.iter_rows(named=True):
+    f = json.loads(r['campos'])
+    if r['tabela'] == 'capital_social_desdobramento_classe_acao':
+        filhos_ev.setdefault((r['ano_zip'], f['ID_Capital_Social_Desdobramento']), []).append(f)
+for r in evf.filter(c('tabela') == 'capital_social_desdobramento').iter_rows(named=True):
+    f = json.loads(r['campos'])
+    data = f.get('Data_Aprovacao')
+    if not data:
+        continue
+    eventos_fre.append({'company_id': r['company_id'], 'aprovacao': data, 'tipo': f.get('Tipo_Evento')})
+    base = {'company_id': r['company_id'], 'fonte': 'C', 'data': data, 'doc': f"FRE {r['id_doc']} v{f.get('Versao')} ({f.get('Tipo_Evento')} aprovado em {data})", 'versao': int(f.get('Versao') or 0),
+            'dt_receb': r['dt_receb'], 'arquivo': fre_sha[r['ano_zip']]['arquivo'], 'sha256': fre_sha[r['ano_zip']]['sha256'], 'link': '', 'tesouraria': None, 'evento_aprovado_em': data, 'ref': f.get('Data_Referencia')}
+    comp.append(base | {'classe': 'ON', 'integralizadas': float(f.get('Quantidade_Acoes_Ordinarias_Depois_Aprovacao') or 0), 'antes': float(f.get('Quantidade_Acoes_Ordinarias_Antes_Aprovacao') or 0)})
+    comp.append(base | {'classe': 'PN', 'integralizadas': float(f.get('Quantidade_Acoes_Preferenciais_Depois_Aprovacao') or 0), 'antes': float(f.get('Quantidade_Acoes_Preferenciais_Antes_Aprovacao') or 0)})
+    for g in filhos_ev.get((r['ano_zip'], f.get('ID_Capital_Social_Desdobramento')), []):
+        comp.append(base | {'classe': 'PN' + g['Tipo_Classe_Acao_Preferencial'][-1], 'integralizadas': float(g.get('Quantidade_Acoes_Depois_Aprovacao') or 0),
+                            'antes': float(g.get('Quantidade_Acoes_Antes_Aprovacao') or 0)})
+estados = (pl.DataFrame(comp, infer_schema_length=None).sort(['company_id', 'classe', 'data', 'fonte', 'dt_receb', 'doc'])
+           .unique(subset=['company_id', 'fonte', 'data', 'classe', 'integralizadas', 'doc'], keep='first', maintain_order=True))
+estados.write_parquet(O / 'estados_do_capital.parquet')
+(O / 'composicao_zips_sha256.json').write_text(json.dumps(shas, indent=1), 'utf8')
+# marcadores da COTAHIST por emissor
+mapas = pl.concat([pl.read_parquet(O / f'mapa_{n}.parquet').filter(c('aceita')).select('company_id', 'serie') for n in ('v15_3', 'v2_24_bruta')]).unique()
+emissores = {cid: sorted({s[:4] for s in g['serie'].to_list()}) for (cid,), g in mapas.group_by('company_id')}
+d = (pl.read_parquet(O / 'cotahist_emissores_trava_atual.parquet').filter(c('totneg') > 0)
+     .with_columns(em=c('codisi').str.slice(2, 4), marca=c('especi').str.slice(3, 4).str.strip_chars()))
+marc = d.filter(c('marca').str.contains('^E.*[GBXC]')).select('em', 'codneg', 'marca', 'data').unique()
+def fim_mes(am):
+    y, m = int(am[:4]), int(am[5:7])
+    return date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)
+def trimestre_fim(am):
+    y, m = int(am[:4]), int(am[5:7]); q = (m - 1) // 3 * 3 + 3
+    return date(y + (q == 12), q % 12 + 1, 1) - timedelta(days=1)
+def explicado(cid, data_marcador, data_estado):
+    """O marcador é o ex do próprio evento do FRE já contado no estado (aprovação até a data do estado, marcador até 90 dias depois)."""
+    return any(date.fromisoformat(e['aprovacao']) <= data_estado and date.fromisoformat(e['aprovacao']) <= data_marcador <= date.fromisoformat(e['aprovacao']) + timedelta(days=90)
+               for e in eventos_fre if e['company_id'] == cid)
+# Data efetiva do capital do FRE (fonte B): a aprovação de um aumento por subscrição não é a emissão. Quando a data do estado é a deliberação
+# ou a emissão de um aumento com subscrição (capital_social_aumento), vale a data do primeiro documento do IPE de homologação ou conclusão do
+# aumento a partir dela (até 180 dias); sem esse documento, a data efetiva fica desconhecida.
+aumentos = {}
+for r in pl.read_parquet(O / 'fre_eventos_capital.parquet').filter(c('tabela') == 'capital_social_aumento').iter_rows(named=True):
+    f = json.loads(r['campos'])
+    if 'Subscri' in (f.get('Tipo_Subscricao') or ''):
+        aumentos.setdefault(r['company_id'], set()).update(x for x in (f.get('Data_Deliberacao'), f.get('Data_Emissao')) if x)
+homolog = {}
+for x in (pl.read_parquet(O / 'ipe_uniao.parquet').filter(c('Assunto').str.to_lowercase().str.contains('homolog|conclus'))
+          .select('company_id', 'Data_Referencia', 'Data_Entrega', 'Categoria', 'Assunto', 'Link_Download').unique().sort('company_id', 'Data_Referencia', 'Data_Entrega').iter_rows(named=True)):
+    homolog.setdefault(x['company_id'], []).append(x)
+def data_efetiva(cid, s):
+    d0 = date.fromisoformat(s['data'])
+    if s['fonte'] != 'B' or s['data'] not in aumentos.get(cid, set()):
+        return d0, None
+    # o capital da mesma data que é a quantidade depois de um evento do FRE (bonificação, desdobramento) aprovado nela é o do evento
+    if estados.filter((c('company_id') == cid) & (c('fonte') == 'C') & (c('data') == s['data']) & (c('classe') == s['classe'])
+                      & ((c('integralizadas') - s['integralizadas']).abs() < 1)).height:
+        return d0, None
+    hs = [h for h in homolog.get(cid, []) if d0 <= date.fromisoformat(h['Data_Referencia']) <= d0 + timedelta(days=180)]
+    return (date.fromisoformat(hs[0]['Data_Referencia']), hs[0]) if hs else (None, None)
+# Capital do FRE com data antiga: quando FREs diferentes dão quantidades diferentes para a mesma Data_Autorizacao_Aprovacao (cancelamento de
+# ações, por exemplo, sem data própria), a quantidade nova vale com certeza só a partir da entrega do FRE que a traz; entre a entrega anterior
+# (com a outra quantidade) e essa, a data efetiva é desconhecida.
+antiga = {}
+for (cid_, cl_, dt_), g in estados.filter(c('fonte') == 'B').group_by('company_id', 'classe', 'data'):
+    g = g.to_dicts()
+    for x in g:
+        outras = [y['dt_receb'] for y in g if y['dt_receb'] < x['dt_receb'] and abs(y['integralizadas'] - x['integralizadas']) >= 1]
+        if outras:
+            antiga[(cid_, cl_, dt_, x['doc'])] = (date.fromisoformat(max(outras)), date.fromisoformat(x['dt_receb']))
+SUFIXO_ISIN = {'ACNOR': '3', 'ACNPR': '4', 'ACNPA': '5', 'ACNPB': '6', 'ACNPC': '7', 'ACNPD': '8'}
+def codigos(mais_liquida):
+    isins = [x.strip() for x in mais_liquida.split('(')[-1].rstrip(')').split(',')]
+    return [i[:4] + SUFIXO_ISIN[i[4:9]] for i in isins if i[4:9] in SUFIXO_ISIN]
+def ultimo_negocio_ref(mais_liquida, am, fim):
+    """Data do último negócio da mais líquida no mês: a data do preço de referência que a troca usa."""
+    x = d.filter(c('codneg').is_in(codigos(mais_liquida)) & (c('data') >= date(int(am[:4]), int(am[5:7]), 1)) & (c('data') <= fim))
+    return x['data'].max() if x.height else None
+def ex_da_referencia(mk, mais_liquida, aprov):
+    """Depois da troca, toda classe da troca passa ao preço da mais líquida (que negociou no mês, critério b2). A base desse preço muda no ex
+    da mais líquida: primeiro marcador EG/EB/EX/EC do código dela até 90 dias depois da aprovação do evento. Sem marcador dela, o primeiro
+    marcador de outra classe do emissor na mesma janela (fica registrado)."""
+    cods = codigos(mais_liquida)
+    jan = mk.filter((c('data') >= aprov) & (c('data') <= aprov + timedelta(days=90))).sort('data', 'codneg')
+    x = jan.filter(c('codneg').is_in(cods))
+    if x.height:
+        return x['data'][0], f"{x['codneg'][0]} {x['marca'][0]} (mais líquida)"
+    if jan.height:
+        return jan['data'][0], f"{jan['codneg'][0]} {jan['marca'][0]} (outra classe do emissor)"
+    return None, None
+linhas = []
+for r in alvo.iter_rows(named=True):
+    cid, am = r['company_id'], r['ano_mes']
+    fim, tfim = fim_mes(am), trimestre_fim(am)
+    ems = emissores.get(cid, [])
+    mk = marc.filter(c('em').is_in(ems))
+    troca = [k for k in r['classes_da_troca'].split(',') if k]
+    pn_classes = [k for k in ('PNA', 'PNB', 'PNC', 'PND') if (r['q_' + k] or 0) > 0]
+    tes_tab = {'ON': r['tes_ON'] or 0, 'PN': r['tes_PN'] or 0}
+    props = {x['classe']: x for x in json.loads(r['props_json'])}
+    comparacoes, tipos, docs, efeito = [], [], {}, 0.0
+    for k in troca:
+        # a PN única dividida na linha (PNA sozinha) é a PN total do documento
+        k_doc = 'PN' if (k != 'ON' and (k == 'PN' or len(pn_classes) <= 1)) else k
+        todos = estados.filter((c('company_id') == cid) & (c('classe') == k_doc)).to_dicts()
+        cand, pendentes = [], []
+        for x in todos:
+            ef, hdoc = data_efetiva(cid, x)
+            x['dt'], x['homologacao'], x['pend_desde'] = ef, hdoc, date.fromisoformat(x['data'])
+            jan_antiga = antiga.get((cid, k_doc, x['data'], x['doc']))
+            if jan_antiga:
+                # a quantidade nova é a de depois de um evento do FRE com data (grupamento, desdobramento, bonificação): o evento já está
+                # nos estados com a data dele, e o capital com data antiga não acrescenta nada
+                if any(y['fonte'] == 'C' and abs(y['integralizadas'] - x['integralizadas']) < 1 and date.fromisoformat(y['data']) <= jan_antiga[1] for y in todos):
+                    continue
+                x['pend_desde'] = jan_antiga[0]
+                if fim >= jan_antiga[1]:
+                    x['dt'] = jan_antiga[1]  # vale com certeza a partir da entrega do FRE que a traz
+                    cand.append(x)
+                elif fim > jan_antiga[0]:
+                    pendentes.append(x)
+                continue
+            if ef is None:
+                if date.fromisoformat(x['data']) <= fim:
+                    pendentes.append(x)
+            elif ef <= fim or (x['fonte'] == 'A' and ef <= tfim):
+                cand.append(x)
+        if not cand:
+            comparacoes.append({'classe': k, 'resultado': 'sem_documento', 'q_linha': r['q_' + k]}); tipos.append('sem_documento'); continue
+        # o estado mais recente; na mesma data, a composição do ITR/DFP antes do FRE, e o evento antes do capital;
+        # na mesma data e fonte, o documento entregue primeiro (ordem determinística)
+        cand.sort(key=lambda x: (-x['dt'].toordinal(), -date.fromisoformat(x['data']).toordinal(), {'A': 0, 'C': 1, 'B': 2}[x['fonte']], x['dt_receb'] or '', x['doc']))
+        ql = r['q_' + k]
+        s, milhar = cand[0], None
+        # composição em milhares (integralizadas x 1000 a menos de 1000 da linha) não prova a unidade: vale o estado anterior em unidades,
+        # se ele bater com a composição na escala de mil (a composição em milhares só corrobora que nada mudou)
+        if s['fonte'] == 'A' and ql is not None and abs(s['integralizadas'] - (s['tesouraria'] or 0) - ql) >= 1 and abs((s['integralizadas'] - (s['tesouraria'] or 0)) * 1000 - ql) < 1000:
+            prox = next((x for x in cand[1:] if not (x['fonte'] == 'A' and x['integralizadas'] < ql / 100)), None)
+            if prox is not None and abs(prox['integralizadas'] / 1000 - s['integralizadas']) <= 1:
+                milhar, s = s['doc'], prox
+        dt = s['dt']
+        lo, hi = min(dt, fim), max(dt, fim)
+        nao_expl = [f"{a} {m} {x}" for a, m, x in mk.filter((c('data') > lo) & (c('data') <= hi)).sort('data').select('codneg', 'marca', 'data').iter_rows() if not explicado(cid, x, dt)]
+        qo = r['q_' + k + '_outra_tabela']
+        tes_mae = tes_tab['ON' if k == 'ON' else 'PN']
+        # Estado de evento do FRE em que a quantidade da classe muda: a base certa no fim do mês depende do ex da classe mais líquida, cujo preço a
+        # troca usa (quantidade nova a partir do ex, antiga antes dele). Sem marcador no emissor, a base fica desconhecida.
+        ex_data, ex_marca, base, ult_ref = None, None, 'depois', None
+        if s['fonte'] == 'C' and s['antes'] is not None and abs(s['antes'] - s['integralizadas']) >= 1:
+            # a base do preço de referência: depois do ex só se o último negócio da mais líquida no mês é do ex em diante
+            ex_data, ex_marca = ex_da_referencia(mk, r['mais_liquida'], dt)
+            ult_ref = ultimo_negocio_ref(r['mais_liquida'], am, fim)
+            base = 'desconhecida' if (ex_data is None or ult_ref is None) else ('depois' if ult_ref >= ex_data else 'antes')
+        q_depois = s['integralizadas'] - (s['tesouraria'] or 0)
+        q_doc = s['antes'] if base == 'antes' else q_depois
+        q_errada = (s['antes'] if base == 'depois' else q_depois) if ex_data is not None else None
+
+        def bate(q):
+            """igual; ou só casa descontando a tesouraria da tabela; ou a diferença cabe nela (a tesouraria da tabela não tem documento antes
+            de 2020 e é rateada entre as PN: nos dois últimos casos a quantidade não fica provada nem desmentida)."""
+            if q is None or ql is None:
+                return None
+            if abs(q - ql) < 1:
+                return 'igual'
+            if s['fonte'] != 'A' and tes_mae and abs(q - tes_mae - ql) < 1:
+                return 'so_com_tes'
+            if s['fonte'] != 'A' and tes_mae and 0 < q - ql <= tes_mae + 1:
+                return 'cabe_na_tes'
+            return None
+        b = bate(q_doc)
+        igual_outra = qo is None or abs(q_doc - qo) < 1  # linha que só existe numa tabela
+        escala_mil = s['fonte'] == 'A' and b is None and ql is not None and abs(q_doc * 1000 - ql) < 1000
+        pend = [p for p in pendentes if p['pend_desde'] >= dt]
+        modo = 'integralizadas menos tesouraria do documento' if s['fonte'] == 'A' else ('quantidade antes do evento (ex da classe depois do mês)' if base == 'antes' else 'integralizadas')
+        if nao_expl:
+            res = 'evento_entre_o_documento_e_a_linha'
+        elif pend:
+            res = 'estado_do_capital_sem_data_efetiva'
+        elif base == 'desconhecida' and (bate(q_depois) or bate(s['antes'])):
+            res = 'sem_ex_na_cotahist'
+        elif b == 'igual' and igual_outra:
+            res = 'confirma'
+        elif q_errada is not None and bate(q_errada) is not None:
+            res = 'quantidade_antiga_depois_do_ex' if base == 'depois' else 'quantidade_nova_antes_do_ex'
+        elif b == 'so_com_tes':
+            res = 'confirma_so_com_a_tesouraria_da_tabela'
+        elif b == 'cabe_na_tes':
+            res = 'diferenca_cabe_na_tesouraria_da_tabela'
+        elif escala_mil:
+            res = 'so_em_escala_de_mil'
+        elif b == 'igual':
+            res = 'confirma_so_numa_tabela'
+        else:
+            res = 'outra_quantidade'
+        # efeito no valor da linha depois da troca, em que toda classe da troca vale o preço da mais líquida
+        if res in ('outra_quantidade', 'quantidade_antiga_depois_do_ex', 'quantidade_nova_antes_do_ex') and ql is not None:
+            efeito += (q_doc - ql) * r['preco_de_referencia']
+        tipos.append(res)
+        docs[s['doc']] = {'arquivo': s['arquivo'], 'sha256': s['sha256'], 'dt_receb': s['dt_receb'], 'versao': s['versao'], 'link': s['link'], 'ref': s['ref']}
+        comparacoes.append({'classe': k, 'classe_no_documento': k_doc, 'resultado': res, 'q_linha': ql, 'q_outra_tabela': qo, 'q_documento': q_doc, 'modo': modo,
+                            'quantidade_antes_do_evento': s['antes'], 'quantidade_depois_do_evento': q_depois if s['fonte'] == 'C' else None,
+                            'ex_do_evento': f'{ex_marca} {ex_data}' if ex_data else None, 'ultimo_negocio_da_mais_liquida_no_mes': str(ult_ref) if ex_data else None, 'fonte': s['fonte'], 'documento': s['doc'], 'data_do_estado': s['data'],
+                            'data_efetiva': str(dt), 'homologacao_ipe': s['homologacao'], 'recebido': s['dt_receb'], 'arquivo': s['arquivo'], 'sha256': s['sha256'],
+                            'ref_documento': s['ref'], 'composicao_em_milhares_que_corrobora': milhar,
+                            'aumentos_sem_data_efetiva': '; '.join(f"{p['doc']} ({p['data']}, data efetiva desconhecida desde {p['pend_desde']})" for p in pend),
+                            'marcadores_nao_explicados': '; '.join(nao_expl)})
+    ordem_tipos = [  # o primeiro que aparece decide (contradição antes de falta de prova)
+        ('quantidade_antiga_depois_do_ex', 'documento_mostra_quantidade_antiga_depois_do_ex'),
+        ('quantidade_nova_antes_do_ex', 'documento_mostra_quantidade_nova_antes_do_ex'),
+        ('evento_entre_o_documento_e_a_linha', 'sem_prova_evento_entre_o_documento_e_a_linha'),
+        ('estado_do_capital_sem_data_efetiva', 'sem_prova_estado_do_capital_sem_data_efetiva'),
+        ('sem_ex_na_cotahist', 'sem_prova_sem_ex_na_cotahist'),
+        ('sem_documento', 'sem_prova_sem_documento_com_a_classe'),
+        ('outra_quantidade', 'documento_mostra_outra_quantidade'),
+        ('confirma_so_com_a_tesouraria_da_tabela', 'sem_prova_tesouraria_por_classe_sem_documento'),
+        ('diferenca_cabe_na_tesouraria_da_tabela', 'sem_prova_tesouraria_por_classe_sem_documento'),
+        ('so_em_escala_de_mil', 'sem_prova_so_em_escala_de_mil'),
+        ('confirma_so_numa_tabela', 'sem_prova_confirma_so_numa_tabela')]
+    if all(t == 'confirma' for t in tipos):
+        tipo = 'documento_confirma_a_quantidade'
+    else:
+        tipo = next(v for t, v in ordem_tipos if t in tipos)
+    # entregue até o mês: a data de recebimento (da última versão) até o fim do mês prova; depois dele, com versão maior que 1, não se sabe
+    receb = [v['dt_receb'] for v in docs.values()]
+    if receb and all(x <= fim.isoformat() for x in receb):
+        ate = True
+    elif receb and all(v['versao'] == 1 or (v['ref'] or '') > fim.isoformat() for v in docs.values() if v['dt_receb'] > fim.isoformat()):
+        # entregue depois: versão 1 recebida depois do mês, ou documento cuja data de referência é posterior ao mês (não podia existir nele)
+        ate = False
+    else:
+        ate = None
+    linhas.append({'company_id': cid, 'ano_mes': am, 'falhas_o3': r['falhas'], 'classes_da_troca': r['classes_da_troca'], 'tipo_de_prova_e': tipo,
+                   'documentos': json.dumps(docs, ensure_ascii=False), 'comparacao': json.dumps(comparacoes, ensure_ascii=False, default=str),
+                   'entregue_ate_o_mes': ate, 'efeito_no_valor_com_a_quantidade_do_documento': efeito, 'me_documental': r['me_documental']})
+q = pl.DataFrame(linhas, infer_schema_length=None)
+q.write_parquet(O / 'quantidade_e.parquet')
+pl.Config.set_tbl_rows(80); pl.Config.set_tbl_width_chars(250); pl.Config.set_fmt_str_lengths(70)
+print(q.group_by('tipo_de_prova_e').len())
+for r in q.iter_rows(named=True):
+    for x in json.loads(r['comparacao']):
+        print(r['company_id'][-6:], r['ano_mes'], x['classe'], x['resultado'], x.get('q_linha'), x.get('q_outra_tabela'), x.get('q_documento'), x.get('fonte'), x.get('documento'),
+              x.get('data_do_estado'), x.get('recebido'), x.get('marcadores_nao_explicados', ''), '|', r['entregue_ate_o_mes'])
+print('pico MB', round(psutil.Process().memory_info().peak_wset / 2**20, 1))

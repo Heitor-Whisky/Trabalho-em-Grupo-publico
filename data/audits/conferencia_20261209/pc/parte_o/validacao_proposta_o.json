@@ -1,0 +1,34 @@
+{
+ "novas": 59,
+ "tabelas": {
+  "v15_3": {
+   "trava_antes": {
+    "liquidez_classe_alta_acima_do_limite": 56,
+    "liquidez_classe_queda_acima_do_limite": 77
+   },
+   "trava_depois": {
+    "liquidez_classe_alta_acima_do_limite": 41,
+    "liquidez_classe_queda_acima_do_limite": 34
+   },
+   "linhas_da_proposta_na_tabela": 58,
+   "sairam_da_trava": 58,
+   "linhas_mudadas_antes": 3822,
+   "linhas_mudadas_depois": 3880
+  },
+  "v2_24_bruta": {
+   "trava_antes": {
+    "liquidez_classe_alta_acima_do_limite": 56,
+    "liquidez_classe_queda_acima_do_limite": 80
+   },
+   "trava_depois": {
+    "liquidez_classe_alta_acima_do_limite": 41,
+    "liquidez_classe_queda_acima_do_limite": 36
+   },
+   "linhas_da_proposta_na_tabela": 59,
+   "sairam_da_trava": 59,
+   "linhas_mudadas_antes": 3844,
+   "linhas_mudadas_depois": 3903
+  }
+ },
+ "pico_MB": 109.7
+}

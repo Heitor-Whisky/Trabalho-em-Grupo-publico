@@ -1,0 +1,32 @@
+"""Parte O, passo 7: as tabelas de eventos de capital do FRE dos dados abertos (desdobramento/grupamento/bonificação, aumento, redução, com as
+quantidades por espécie antes e depois, e as por classe) das companhias da união, de 2010 a 2023 (de 2024 em diante a CVM não as publica).
+Servem aos critérios e e f: o fator e a data do evento, e a quantidade depois dele. Só leitura, em memória dos zips já no PC."""
+import csv, glob, io, json, zipfile
+from pathlib import Path
+import polars as pl, psutil
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'
+FRE = Path('C:/motor_execucoes/fre_capital_20261207')
+u = pl.read_parquet(O / 'uniao_trava_atual.parquet')
+cvm = {int(x[-6:]): x for x in u['company_id'].unique().to_list()}
+TABS = ('capital_social_desdobramento', 'capital_social_desdobramento_classe_acao', 'capital_social_aumento', 'capital_social_aumento_classe_acao',
+        'capital_social_reducao', 'capital_social_reducao_classe_acao')
+linhas = []
+for zp in sorted(glob.glob(str(FRE / 'fre_cia_aberta_20*.zip'))):
+    ano = zp[-8:-4]
+    z = zipfile.ZipFile(zp)
+    idx = {}
+    for r in csv.DictReader(io.TextIOWrapper(z.open(f'fre_cia_aberta_{ano}.csv'), encoding='latin1'), delimiter=';'):
+        if int(r['CD_CVM']) in cvm:
+            idx[r['ID_DOC']] = r
+    for t in TABS:
+        n = f'fre_cia_aberta_{t}_{ano}.csv'
+        if n not in z.namelist():
+            continue
+        for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin1'), delimiter=';'):
+            d = idx.get(r.get('ID_Documento'))
+            if d is not None:
+                linhas.append({'company_id': cvm[int(d['CD_CVM'])], 'ano_zip': ano, 'tabela': t, 'dt_receb': d['DT_RECEB'], 'id_doc': d['ID_DOC'], 'versao_doc': d['VERSAO'],
+                               'campos': json.dumps({k: v for k, v in r.items() if v and k not in ('CNPJ_Companhia', 'Nome_Companhia')}, ensure_ascii=False)})
+pl.DataFrame(linhas, schema={k: pl.String for k in linhas[0]}).write_parquet(O / 'fre_eventos_capital.parquet')
+print(len(linhas)); print(pl.DataFrame(linhas).group_by('tabela').len())
+print('pico MB', round(psutil.Process().memory_info().peak_wset / 2**20, 1))

@@ -1,0 +1,21 @@
+company_id,ano_mes,grupo_n,subgrupo_n,destino_v15_3,destino_v2_24_bruta
+BR_CVM_006505,2015-10,1b,unit_negocia_e_a_referencia_e_a_acao,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_006505,2015-11,1b,unit_negocia_e_a_referencia_e_a_acao,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_006505,2016-02,1b,unit_negocia_e_a_referencia_e_a_acao,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_006505,2016-03,1b,unit_negocia_e_a_referencia_e_a_acao,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_006505,2016-04,1b,unit_negocia_e_a_referencia_e_a_acao,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_007544,2026-10,3,falta_prova,intocada,intocada
+BR_CVM_008672,2023-05,1,razao_economica_documentada,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_014451,2012-08,1b,referencia_nao_e_a_classe_mais_liquida_medida,mudada 176800549 -> 179088765 (+1.3%),mudada 176800549 -> 179088765 (+1.3%)
+BR_CVM_014451,2013-11,1b,referencia_nao_e_a_classe_mais_liquida_medida,mudada 161110750 -> 161522629 (+0.3%),mudada 161110750 -> 161522629 (+0.3%)
+BR_CVM_014451,2014-01,1b,referencia_nao_e_a_classe_mais_liquida_medida,mudada 161128190 -> 166070737 (+3.1%),mudada 161128190 -> 166070737 (+3.1%)
+BR_CVM_014451,2015-04,1b,referencia_nao_e_a_classe_mais_liquida_medida,mudada 146229764 -> 147118997 (+0.6%),mudada 146229764 -> 147118997 (+0.6%)
+BR_CVM_014451,2015-06,1b,referencia_nao_e_a_classe_mais_liquida_medida,mudada 149431003 -> 151067884 (+1.1%),mudada 149431003 -> 151067884 (+1.1%)
+BR_CVM_014451,2015-09,3,falta_prova,mudada 147292191 -> 146935328 (-0.2%),mudada 147292191 -> 146935328 (-0.2%)
+BR_CVM_014451,2019-05,1b,referencia_nao_e_a_classe_mais_liquida_medida,mudada 440312773 -> 411432341 (-6.6%),mudada 440312773 -> 411432341 (-6.6%)
+BR_CVM_017949,2018-03,1b,referencia_nao_e_a_classe_mais_liquida_medida,mudada 2144182810 -> 2040000000 (-4.9%),mudada 2144182810 -> 2040000000 (-4.9%)
+BR_CVM_017973,2012-12,1,grupamento_numa_classe_com_quantidade_antiga_da_outra,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_017973,2013-01,1,grupamento_numa_classe_com_quantidade_antiga_da_outra,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_017973,2013-02,1,grupamento_numa_classe_com_quantidade_antiga_da_outra,caso liquidez_classe_unit_e_o_papel_liquido,caso liquidez_classe_unit_e_o_papel_liquido
+BR_CVM_020648,2024-11,3,falta_prova,mudada 955872195 -> 954886471 (-0.1%),mudada 955872195 -> 954886471 (-0.1%)
+BR_CVM_024112,2018-03,1,razao_economica_documentada,intocada,intocada

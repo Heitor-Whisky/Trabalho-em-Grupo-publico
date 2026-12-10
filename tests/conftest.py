@@ -4,6 +4,9 @@ import os
 
 os.environ.setdefault("MKL_THREADING_LAYER", "sequential")  # before numpy loads (see marketdata/__init__.py)
 os.environ.setdefault("MKL_CBWR", "COMPATIBLE")
+# the heavy-work lock of the PC (marketdata/live/conferencia.py): tests never take the real one in C:/motor_execucoes
+import tempfile as _tempfile
+os.environ["MARKETDATA_TRAVA_PESADA"] = os.path.join(_tempfile.mkdtemp(prefix="trava_testes_"), "pesado.lock")
 
 import io
 from pathlib import Path

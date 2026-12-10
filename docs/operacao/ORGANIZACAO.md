@@ -46,6 +46,18 @@ Regras:
   - fixa `PYTHONHASHSEED=0`, para a trilha de cálculo não depender da ordem de conjuntos entre execuções. Para `audit-gaps` e outros comandos rodados fora dele, exporte também `PYTHONHASHSEED=0`.
 - **Retomada:** apague só os `*.partial.parquet` gerados pela própria execução interrompida e rode de novo; o checkpoint reaproveita o que foi concluído.
 
+## Conferências no PC
+
+Uma conferência roda o motor sobre partições de uma rodada para medir uma regra nova. Em 09/12/2026 três passaram do teto de ~4 GB (M2 4,1 GB; K2 5,3 GB; K3 5,2 GB na 021067 reapresentada) e duas rodaram juntas. A causa estava nos scripts, não no motor: chamavam `apply_contract`, que monta a saída inteira em memória, segurando a partição de entrada e vários contratos no mesmo processo, e liam a linhagem inteira para comparar quatro colunas. Numa partição sintética de 0,78 GB, esse jeito chega a 2,8 GB; o caminho da rodada (`apply_contract_to_parquet`, sem referência à entrada) chega a 1,2 GB, com a mesma saída.
+
+- **Sempre pelo comando:** `python -m marketdata conferir [--esperar] [--teto 4] script.py [argumentos]`. Ele pega a trava de trabalho pesado (`C:\motor_execucoes\pesado.lock`), a mesma de `atualizar rodar`: uma conferência por vez, nunca durante uma rodada, e a rodada não começa durante uma conferência. Ocupado, recusa (código 3); com `--esperar`, espera a vez, e duas conferências pedidas em sequência rodam uma depois da outra.
+- **Teto:** a memória da árvore de processos do script é lida 4 vezes por segundo; acima do teto (4 GB, ou `MARKETDATA_TETO_CONFERENCIA_GB`), a árvore é encerrada (código 4) e o pico vai a `C:\motor_execucoes\conferencias.jsonl`. Grave as saídas a cada companhia, para recomeçar de onde parou.
+- **O motor como a rodada:** nos scripts, use `marketdata.live.conferencia`:
+  - `aplicar_contrato(origem, contrato, destino)` aplica o contrato num processo novo e grava em disco, como `reintegrate_panel`; mesmo resultado que `apply_contract`;
+  - `tarefa(modulo, funcao, argumentos)` roda qualquer função importável num processo novo (uma companhia por processo, para a memória voltar ao sistema);
+  - `comparar_celulas(a, b)` compara duas saídas lendo só as chaves e as colunas comparadas, nunca `calculation_json`.
+- **Não faça:** `apply_contract(frame.clone(), ...)` com a partição guardada numa variável, vários contratos ou companhias no mesmo processo, `pl.read_parquet` de uma partição inteira para comparar poucas colunas.
+
 ## Por que os dados assinados não são movidos
 
 Manifestos, configurações, exportações e checkpoints contêm caminhos e hashes. Movê-los indiscriminadamente poderia invalidar a retomada ou quebrar a linhagem. A organização desses dados é feita por catálogos e entradas claras; não por cópias, links simbólicos ou reescrita de manifestos.

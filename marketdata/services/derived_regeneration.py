@@ -35,12 +35,48 @@ def _service(engine, config, preserve_source=None):
     return service
 
 
+class _Records:
+    """A company's records gathered as they come out of the engine, in frames of up to ``chunk`` rows or
+    ``chunk_bytes`` of lineage text, so that a company's records are never all held as Python dicts at once.
+    The frames, concatenated diagonally (``frame``) or aligned to that schema and written in turn
+    (``_save_parts``), give the frame of ``pl.DataFrame(records, infer_schema_length=None)``, as the
+    chunks of ``_frame_from_rows`` do. In the round of 09/12/2026 (rodada4) the current stage of the
+    largest companies reached 4.2 to 4.9 GB per process (conference of memory, 10/12/2026)."""
+    def __init__(self, chunk=4096, chunk_bytes=64 * 2**20):
+        self.chunk, self.chunk_bytes, self.parts, self.rows, self.bytes = chunk, chunk_bytes, [], [], 0
+
+    def extend(self, records):
+        for r in records:
+            self.rows.append(r)
+            # the lineage text is most of a record: a large company holds about 100 KB of it per record
+            self.bytes += len(r.get('calculation_json') or '')
+            if len(self.rows) >= self.chunk or self.bytes >= self.chunk_bytes:
+                self.parts.append(pl.DataFrame(self.rows, infer_schema_length=None))
+                self.rows, self.bytes = [], 0
+
+    def take(self):
+        """The frames (the last one with the records still pending), handed over and released here."""
+        if self.rows:
+            self.parts.append(pl.DataFrame(self.rows, infer_schema_length=None))
+            self.rows, self.bytes = [], 0
+        parts, self.parts = self.parts, []
+        return parts
+
+    def frame(self):
+        parts = self.take()
+        if not parts:
+            return pl.DataFrame([], infer_schema_length=None)
+        return parts[0] if len(parts) == 1 else pl.concat(parts, how='diagonal_relaxed')
+
+
 def _save_partition(destination, result, company):
-    """The company's records as a parquet file, with bounded memory: the frame is built in
+    """The company's records (a list, or ``_Records``) as a parquet file, with bounded memory: the frame is built in
     chunks that release their Python records (same frame as ``pl.DataFrame(result,
     infer_schema_length=None)``) and written in row-group slices instead of by the polars
     writer, which holds several copies of a large lineage frame. Same rows, columns and dtypes."""
     from marketdata.services.analytical_contract import _frame_from_rows, _write_frames
+    if isinstance(result, _Records):
+        return _save_parts(destination, result.take(), company)
     frame = _frame_from_rows(result)
     if not frame.height or frame.select(KEYS).is_duplicated().any():
         raise ValueError('Invalid analytical partition: ' + company)
@@ -48,6 +84,35 @@ def _save_partition(destination, result, company):
     temporary = dest.with_suffix('.partial.parquet')
     rows = _write_frames([frame], temporary)
     del frame
+    replace_file(temporary, dest)
+    return rows
+
+
+def _save_parts(destination, parts, company):
+    """``_save_partition`` of the frames of ``_Records`` without concatenating them: each frame is aligned to the
+    schema ``pl.concat(parts, how='diagonal_relaxed')`` would have (missing columns as nulls, the same order and
+    dtypes) and written in turn, so the whole frame never exists next to its parts (the copy of the concat held
+    one more partition at the write: memory conference of 10/12/2026). Same rows, columns and dtypes; the row
+    groups follow the frames (``_write_frames`` gathers small ones up to 2,048 rows)."""
+    from marketdata.services.analytical_contract import _write_frames
+    if not parts:
+        raise ValueError('Invalid analytical partition: ' + company)
+    schema = (pl.concat([p.head(0) for p in parts], how='diagonal_relaxed') if len(parts) > 1 else parts[0]).schema
+    keys = pl.concat([p.select(KEYS) for p in parts], how='vertical_relaxed')
+    if keys.is_duplicated().any():
+        raise ValueError('Invalid analytical partition: ' + company)
+    del keys
+
+    def aligned():
+        for i in range(len(parts)):
+            part, parts[i] = parts[i], None
+            if part.schema != schema:
+                missing = [pl.lit(None, dtype=dtype).alias(name) for name, dtype in schema.items() if name not in part.columns]
+                part = part.with_columns(missing).select(list(schema)).cast(dict(schema))
+            yield part
+    dest = Path(destination); dest.parent.mkdir(parents=True, exist_ok=True)
+    temporary = dest.with_suffix('.partial.parquet')
+    rows = _write_frames(aligned(), temporary)
     replace_file(temporary, dest)
     return rows
 
@@ -101,7 +166,7 @@ def _company_partition(engine, config, accounts, documents, company, destination
         docs=pl.scan_parquet(documents).filter(pl.col('company_id')==company).collect().to_dicts()
         if not docs:raise ValueError('No document metadata for selected company '+company)
         rows=pl.scan_parquet(accounts).filter(pl.col('company_id')==company).collect().to_dicts()
-        result=[]
+        result=_Records()
         for obs in getattr(service, "select_observations", service.observations)(docs):result.extend(service.transform(rows,docs,obs))
         count=_save_partition(destination,result,company)
         del result,rows
@@ -244,7 +309,7 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
             rows = accounts.get((company,), pl.DataFrame()).to_dicts()
             if scoped_preservation:
                 service=_service(stage['engine'],active_config,root/stage['preserve_stage']/'companies'/(company+'.parquet'))
-            result = []
+            result = _Records()
             for obs in getattr(service, "select_observations", service.observations)(docs):
                 result.extend(service.transform(rows, docs, obs))
             count = _save_partition(dest, result, company)

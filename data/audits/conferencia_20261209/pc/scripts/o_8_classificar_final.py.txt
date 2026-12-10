@@ -1,0 +1,181 @@
+"""Parte O, passo 8: a classificação final das 136 linhas da trava (união da v15.3 e da FF3 2.24 bruta), juntando os critérios a-h (o_3),
+a prova do direito das classes (o_5) e a da quantidade e dos eventos (o_6). Regra, igual para todas as companhias:
+  - grupo 1, o documento desmente a linha: a quantidade de uma classe da troca não é a do documento na base do preço (quantidade antiga depois
+    do ex, nova antes do ex, ou outra quantidade). O efeito no valor fica registrado, com a parte do valor de mercado da linha;
+  - grupo 2, a troca é legítima: cada critério que falhou no o_3 foi provado por documento (e/f pela quantidade confirmada em documento da CVM
+    nas duas tabelas, sem evento não explicado entre o documento e o mês; h pelo FRE de outro ano sem reforma do estatuto no IPE). Nunca com
+    falha b2 (a mais líquida sem negócio no mês: o motor usa o último preço da janela, e isso não se libera);
+  - grupo 3, falta prova: qualquer outro caso, com o que falta e os documentos do RAD que resolveriam (só os links: o RAD não foi acessado).
+Entregue até o mês: todos os documentos da prova recebidos até o fim do mês (True); algum recebido depois na versão 1, ou com data de referência
+posterior ao mês (False); recebido depois numa versão maior que 1 de documento que já podia existir no mês (None, não se sabe).
+Saídas: saida/classificacao_trava_atual.{csv,parquet}, saida/proposta_liquidez_conferida_o.json, saida/documentos_rad_que_resolveriam.csv."""
+import csv, hashlib, io, json, re, zipfile
+from datetime import date, timedelta
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'
+D = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data')
+ev = pl.read_parquet(O / 'criterios_uniao_atual.parquet')
+dh = {(r['company_id'], r['ano_mes']): r for r in pl.read_parquet(O / 'direito_h.parquet').iter_rows(named=True)}
+dq = {(r['company_id'], r['ano_mes']): r for r in pl.read_parquet(O / 'quantidade_e.parquet').iter_rows(named=True)}
+ipe = pl.read_parquet(O / 'ipe_uniao.parquet')
+conf81 = {(e['company_id'], e['ano_mes']) for e in json.loads((B / 'motor/data/live/capitalizacao/liquidez_conferida.json').read_text('utf8'))['conferidas']}
+assert len(conf81) == 81
+cids = set(ev['company_id'].to_list())
+
+# links do ITR/DFP (arquivo principal) para a lista do RAD: 2010-2019 baixados dos dados abertos em 09/12, 2020+ da safra de 07/12
+links, zsha = {}, {}
+for tipo in ('itr', 'dfp'):
+    for a in range(2010, 2027):
+        p = (B / f'baixados/{tipo}/{tipo}_cia_aberta_{a}.zip') if a < 2020 else (D / f'raw/safras/20261207/{tipo}/{tipo}_cia_aberta_{a}.zip')
+        if not p.exists():
+            continue
+        zsha[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+        for r in csv.DictReader(io.TextIOWrapper(zipfile.ZipFile(p).open(f'{tipo}_cia_aberta_{a}.csv'), encoding='latin1'), delimiter=';'):
+            cid = 'BR_CVM_' + r['CD_CVM'].zfill(6)
+            if cid in cids:
+                links[(cid, r['DT_REFER'])] = {'documento': f"{tipo.upper()} {r['ID_DOC']} v{r['VERSAO']} ref {r['DT_REFER']} recebido {r['DT_RECEB']}",
+                                               'link': r['LINK_DOC'], 'arquivo': p.name, 'sha256': zsha[p.name]}
+
+def fim_mes(am):
+    y, m = int(am[:4]), int(am[5:7])
+    return date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)
+def trimestre_fim(am):
+    y, m = int(am[:4]), int(am[5:7]); q = (m - 1) // 3 * 3 + 3
+    return date(y + (q == 12), q % 12 + 1, 1) - timedelta(days=1)
+def fre_entregue(texto, fim):
+    """'FRE 3764 v5 ref 2010 recebido 2010-12-10 (...)' -> True / False / None pela regra do cabeçalho."""
+    m = re.search(r'v(\d+) ref (\d{4}) recebido (\d{4}-\d{2}-\d{2})', texto or '')
+    if not m:
+        return None
+    v, ref, rec = int(m.group(1)), m.group(2) + '-01-01', m.group(3)
+    if rec <= fim.isoformat():
+        return True
+    return False if (v == 1 or ref > fim.isoformat()) else None
+def juntar(vals):
+    vals = list(vals)
+    if any(v is False for v in vals):
+        return False
+    if vals and all(v is True for v in vals):
+        return True
+    return None
+def estatuto_vigente(cid, fim):
+    x = ipe.filter((c('company_id') == cid) & (c('Categoria') == 'Estatuto Social') & (c('Data_Referencia') <= fim.isoformat())).sort('Data_Referencia', 'Data_Entrega')
+    if not x.height:
+        return None
+    r = x.row(-1, named=True)
+    return {'documento': f"Estatuto Social de {r['Data_Referencia']} entregue {r['Data_Entrega']} (IPE)", 'link': r['Link_Download']}
+
+CONTRADICAO = ('documento_mostra_quantidade_antiga_depois_do_ex', 'documento_mostra_quantidade_nova_antes_do_ex', 'documento_mostra_outra_quantidade')
+linhas, proposta, rad = [], [], []
+for r in ev.sort('company_id', 'ano_mes').iter_rows(named=True):
+    k = (r['company_id'], r['ano_mes'])
+    assert k not in conf81
+    fim = fim_mes(r['ano_mes'])
+    falhas = [f for f in (r['falhas'] or '').split(';') if f]
+    q, h = dq.get(k), dh.get(k)
+    falta, provas, docs_rad = [], [], []
+    tipo_e = q['tipo_de_prova_e'] if q else None
+    tipo_h = h['tipo_de_prova_h'] if h else None
+    precisa_e = any(f.startswith(('e_', 'f_')) for f in falhas)
+    precisa_h = any(f.startswith('h_') for f in falhas)
+    b2 = any(f.startswith('b2_') for f in falhas)
+    assert (q is not None) == precisa_e and (h is not None) == precisa_h, k
+    # documento do direito (h): o do o_3 quando passa; o FRE de outro ano do o_5 quando prova
+    if precisa_h and tipo_h == 'fre_de_outro_ano_sem_reforma_no_ipe':
+        fre_doc, fre_sha, ent_h = h['fre_documento'], h['fre_sha256'], fre_entregue(h['fre_documento'], fim)
+        provas.append('direito: ' + tipo_h)
+    elif not precisa_h:
+        fre_doc, fre_sha, ent_h = r['fre_documento'], r['fre_sha256'], fre_entregue(r['fre_documento'], fim)
+    else:
+        fre_doc, fre_sha, ent_h = (h['fre_documento'] or None), (h['fre_sha256'] or None), None
+        falta.append('direito: ' + tipo_h)
+        e = estatuto_vigente(r['company_id'], fim)
+        docs_rad.append({'para': 'direito das classes (estatuto vigente no mês)', **(e or {'documento': 'nenhum Estatuto Social no IPE até o mês', 'link': ''})})
+    # quantidade (e/f)
+    if precisa_e and tipo_e == 'documento_confirma_a_quantidade':
+        provas.append('quantidade: ' + tipo_e)
+        qdocs = json.loads(q['documentos'])
+        doc_q = ' | '.join(f"{d} recebido {v['dt_receb']} ({v['arquivo']})" for d, v in qdocs.items())
+        sha_q = {d: v['sha256'] for d, v in qdocs.items()}
+        ent_q = q['entregue_ate_o_mes']
+    elif not precisa_e:
+        doc_q, sha_q = r['documento_da_quantidade'], {}
+        pubs = [r[x] for x in ('pub_ON', 'pub_PN') if r.get(x)]
+        ent_q = True if pubs and all(p <= fim for p in pubs) else (None if not pubs else None)
+        if pubs and not all(p <= fim for p in pubs):
+            ent_q = None  # o o_3 só guarda a publicação da versão usada pela tabela
+    else:
+        doc_q, sha_q, ent_q = None, {}, None
+        if tipo_e not in CONTRADICAO:
+            falta.append('quantidade: ' + tipo_e)
+            t = trimestre_fim(r['ano_mes']).isoformat()
+            l = links.get((r['company_id'], t))
+            docs_rad.append({'para': 'quantidade inteira de cada classe (composição do capital do ITR/DFP do trimestre)',
+                             **(l or {'documento': f'ITR/DFP de referência {t} não está nos dados abertos', 'link': ''})})
+            for x in json.loads(q['comparacao']):
+                if x.get('aumentos_sem_data_efetiva'):
+                    docs_rad.append({'para': 'data efetiva do estado do capital (homologação do aumento ou data da mudança)', 'documento': x['aumentos_sem_data_efetiva'], 'link': ''})
+    if b2:
+        falta.append('b2: a mais líquida não negociou no mês (o motor usa o último preço da janela; não se libera)')
+    # grupo
+    if tipo_e in CONTRADICAO:
+        grupo, sub = '1', tipo_e
+    elif not falta and not b2:
+        grupo, sub = '2', 'mesma_base_por_acao_provada' + ('' if not provas else ' (' + '; '.join(provas) + ')')
+    else:
+        grupo, sub = '3', '; '.join(falta)
+    efeito = q['efeito_no_valor_com_a_quantidade_do_documento'] if q else 0.0
+    entregue = juntar([ent_h, ent_q]) if grupo == '2' else None
+    linha = {'company_id': r['company_id'], 'ano_mes': r['ano_mes'], 'caso': r['caso'],
+             'listas': ';'.join(n for n, f in (('v15_3', r['lista_v15_3']), ('v2_24_bruta', r['lista_v2_24_bruta'])) if f),
+             'origem_na_n': r['origem_na_n'], 'grupo_n': r['grupo_n'], 'grupo': grupo, 'subgrupo': sub, 'falhas_o3': r['falhas'],
+             'tipo_de_prova_quantidade': tipo_e, 'tipo_de_prova_direito': tipo_h,
+             'documento_direito': fre_doc, 'sha256_direito': fre_sha, 'documento_quantidade': doc_q, 'sha256_quantidade': json.dumps(sha_q) if sha_q else None,
+             'entregue_ate_o_mes': entregue, 'entregue_direito': ent_h, 'entregue_quantidade': ent_q,
+             'efeito_no_valor': efeito, 'efeito_sobre_o_valor_da_linha': (efeito / r['me_documental']) if r['me_documental'] else None,
+             'mais_liquida': r['mais_liquida'], 'classes_que_mudam': r['classes_que_mudam'], 'variacao': r['variacao'],
+             'formacao_da_base_viva': r['formacao_da_base_viva'], 'ja_decidida_erro_provado': r['ja_decidida_erro_provado'],
+             'comparacao_quantidade': q['comparacao'] if q else None, 'documentos_rad': json.dumps(docs_rad, ensure_ascii=False) if docs_rad else None}
+    linhas.append(linha)
+    for d in docs_rad:
+        rad.append({'company_id': r['company_id'], 'ano_mes': r['ano_mes'], 'grupo': grupo, **d})
+    if grupo == '2':
+        cot = [{'arquivo': a, 'sha256': s} for a, s in zip(r['cotahist_arquivos'].split(';'), r['cotahist_sha256'].split(';'))]
+        assert re.fullmatch(r'[0-9a-f]{64}', fre_sha or ''), k
+        prova_q = ('quantidade confirmada por ' + doc_q) if precisa_e else ('quantidades das classes do mesmo documento, sem reconstrução: ' + doc_q)
+        prova_h = (f"direito das classes pelo {fre_doc} ({h['h_fre_sub'] or 'sem múltiplo'}), sem reforma do estatuto no IPE na janela {h['janela']}"
+                   if precisa_h else f"direito das classes pelo {fre_doc} ({r['h_fre_nota']})")
+        e = {'company_id': r['company_id'], 'ano_mes': r['ano_mes'],
+             'documento': f"{fre_doc}, tabela direito_acao (dados abertos da CVM) | {r['cotahist_arquivos'].replace(';', ' e ')} (FATCOT e ESPECI)",
+             'sha256': fre_sha,
+             'motivo': (f"Mesma base por ação: fator de cotação {r['a_fatcot']} na janela; o preço de referência ({r['preco_de_referencia']}) é o da "
+                        f"{r['mais_liquida'].split(' (')[0]}, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. "
+                        f"{prova_q[0].upper() + prova_q[1:]}. {prova_h[0].upper() + prova_h[1:]}."),
+             'cotahist': cot, 'documento_da_quantidade': doc_q, 'classes_que_mudam': r['classes_que_mudam'], 'variacao': round(r['variacao'], 6),
+             'listas': linha['listas'].split(';'), 'tipo_de_prova': 'criterios_a_h' + ('' if not provas else ' + ' + ' + '.join(provas)),
+             'entregue_ate_o_mes': entregue}
+        if sha_q:
+            e['sha256_da_quantidade'] = sha_q
+        if precisa_h:
+            e['ipe'] = {'zips': h['ipe_zips'].split(';'), 'sha256': h['ipe_sha256'].split(';'), 'janela': h['janela'], 'entregas_que_contam': json.loads(h['entregas_que_contam'])}
+        proposta.append(e)
+
+t = pl.DataFrame(linhas, infer_schema_length=None)
+t.write_parquet(O / 'classificacao_trava_atual.parquet'); t.write_csv(O / 'classificacao_trava_atual.csv')
+pl.DataFrame(rad, infer_schema_length=None).write_csv(O / 'documentos_rad_que_resolveriam.csv')
+(O / 'proposta_liquidez_conferida_o.json').write_text(json.dumps({
+    'id': 'liquidez_conferida_proposta_o_20261209', 'data': '2026-12-09',
+    'nota': ('PROPOSTA da parte O da conferência, não aplicada. Só as linhas NOVAS (fora das 81 da N) da trava da liquidez da classe com a mesma '
+             'base por ação provada por documento: critérios a-h da N; quantidade e eventos pelo ITR/DFP (composição do capital) ou pelo FRE '
+             '(capital e desdobramento/grupamento/bonificação, com o ex da mais líquida na COTAHIST); direito das classes pelo FRE, de outro ano '
+             'quando o IPE não mostra reforma do estatuto entre ele e o mês. O campo sha256 é o do zip do FRE citado em documento. Critérios e '
+             'evidência: data/audits/conferencia_20261209/pc/parte_o/LEIA_ME.md e classificacao_trava_atual.csv.'),
+    'conferidas': proposta}, ensure_ascii=False, indent=1), 'utf8')
+pl.Config.set_tbl_rows(60); pl.Config.set_fmt_str_lengths(120); pl.Config.set_tbl_width_chars(250)
+print(t.group_by('grupo').agg(pl.len(), c('company_id').n_unique().alias('cias')).sort('grupo'))
+print(t.group_by('grupo', 'subgrupo').len().sort('grupo', 'len', descending=[False, True]))
+print(t.filter(c('grupo') == '2').group_by('entregue_ate_o_mes').len())
+print('proposta', len(proposta), 'rad', len(rad))
+print('pico MB', round(psutil.Process().memory_info().peak_wset / 2**20, 1))
