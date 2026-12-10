@@ -1,0 +1,133 @@
+"""Parte P4b: as 12 linhas da 014605 de 2017-03 a 2018-02 que o FRE 74949 v13 desmente (a quantidade nova, de 24/11/2016, só entra na linha em
+2018-03), no esquema do erro_provado.csv, com a mesma base das linhas de 2016-11 a 2017-02 da camada conferencia_o_20261210:
+- a quantidade de cada classe passa à do FRE 74949 v13 (73.478.111 ON e 139.432.535 PN, capital integralizado desde a homologação de 24/11/2016,
+  IPE 014605IPE241120160104269810-63); o FRE 83130 v7 (2018) traz as mesmas quantidades num estado de 28/04/2017, e nenhum FRE traz grupamento,
+  desdobramento ou bonificação nesse intervalo, nem a B3 tem evento da companhia;
+- o depois é o antes mais a soma, nas classes, de (quantidade do documento - quantidade da linha) vezes o preço da classe na linha (p_classe;
+  sem ele, me_classe / q_classe, o preço que a linha usou);
+- o antes é o me_documental mensal da v15.3 (pedido da P4b); a FF3 2.24 bruta é comparada.
+Valida com o código do master público b0479c48 (motor_p4): o leitor (validar_erro_provado) com a proposta sozinha e somada ao registro do master;
+o passo 1 da base inteira e a aplicação nas duas tabelas; a trava da liquidez (decisoes com as 150 conferidas) sem e com as linhas como decididas.
+Só leitura do motor; saídas em saida_p4b."""
+import hashlib, json, sys
+from pathlib import Path
+import polars as pl, psutil
+
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p4b'; S.mkdir(exist_ok=True); R = S / 'rascunho'; R.mkdir(exist_ok=True)
+MOTOR = B / 'motor_p4'
+sys.path.insert(0, str(MOTOR))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(MOTOR.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+CAMADA = 'conferencia_p4b_20261210'
+CIA = 'BR_CVM_014605'
+MESES = [f'2017-{m:02d}' for m in range(3, 13)] + ['2018-01', '2018-02']
+Q_DOC = {'ON': 73478111.0, 'PN': 139432535.0}
+DOCS = {  # (descrição, arquivo, sha256 esperado: o da parte O e de estados_do_capital.csv)
+    'FRE 74949 v13': (Path('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2017.zip'), 'cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab'),
+    'IPE 014605IPE241120160104269810-63': (B / 'baixados/ipe/ipe_cia_aberta_2016.zip', 'b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7'),
+    'FRE 83130 v7': (Path('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2018.zip'), '7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082')}
+for nome, (p, s) in DOCS.items():
+    got = hashlib.sha256(p.read_bytes()).hexdigest()
+    if got != s:
+        raise SystemExit(f'{nome}: sha256 {got} diferente de {s}')
+documento = ' | '.join(f'{n} ({p.as_posix()})' for n, (p, _) in DOCS.items())
+shas = ' | '.join(s for _, s in DOCS.values())
+
+tabs = {n: pl.read_parquet(p) for n, p in TAB.items()}
+linha = {n: {r['ano_mes']: r for r in t.filter((c('company_id') == CIA) & (c('finalidade') == 'mensal')).iter_rows(named=True)} for n, t in tabs.items()}
+
+def qtd(v) -> str:
+    return f'{round(v):,}'.replace(',', '.')
+
+prop, quadro = [], []
+for am in MESES:
+    l = linha['v15_3'][am]
+    l24 = linha['v2_24_bruta'][am]
+    antes = l['me_documental']
+    delta, partes, classes = 0.0, [], []
+    for k, qn in Q_DOC.items():
+        ql = l['q_' + k]
+        if l.get('p_' + k) is not None:
+            preco, origem = l['p_' + k], f'p_{k}'
+        else:
+            preco, origem = l['me_' + k] / ql, f'me_{k}/q_{k} (a linha não traz preço próprio da {k})'
+        if abs(qn - ql) >= 1:
+            delta += (qn - ql) * preco
+            partes.append(f'{k}: a linha tem {qtd(ql)}, o FRE 74949 v13 dá {qtd(qn)}')
+            classes.append({'classe': k, 'q_linha': ql, 'q_documento': qn, 'preco': preco, 'origem_preco': origem})
+    depois = antes + delta
+    rel = delta / antes
+    mot = ('quantidade_desmentida_pelo_documento (conferência P4b, a mesma base da conferência O, grupo 1): ' + '; '.join(partes)
+           + '; data efetiva: ata da reunião do conselho de 24/11/2016 que homologou o aumento de capital (IPE 014605IPE241120160104269810-63, '
+           'entregue em 2016-11-24); o FRE 83130 v7 (2018) traz as mesmas quantidades em 28/04/2017, sem grupamento, desdobramento ou bonificação '
+           f'no intervalo. O depois troca a quantidade das classes e mantém o preço de cada uma na linha; variação {rel:+.4%}.')
+    prop.append({'company_id': CIA, 'ano_mes': am, 'antes': repr(antes), 'depois': repr(depois), 'documento': documento, 'sha256': shas,
+                 'motivo': mot, 'camada': CAMADA})
+    quadro.append({'company_id': CIA, 'ano_mes': am, 'antes_v15_3': antes, 'antes_2_24': l24['me_documental'],
+                   'antes_igual_nas_tabelas': abs(l24['me_documental'] / antes - 1) <= cap.TOL, 'depois': depois, 'variacao': rel,
+                   'classes_corrigidas': json.dumps(classes, ensure_ascii=False)})
+p = pl.DataFrame(prop)
+p.write_csv(S / 'erro_provado_proposto_p4b.csv')
+q = pl.DataFrame(quadro)
+
+# --- validação com o master
+res = {'master': 'b0479c48 (motor_p4)', 'camada': CAMADA, 'linhas': p.height, 'documentos_sha256_conferidos': list(DOCS)}
+mestre = cap.ler_erro_provado(MOTOR / 'data/live/capitalizacao')
+res['registro_master'] = mestre.height
+(R / 'sozinha').mkdir(exist_ok=True); (R / 'somada').mkdir(exist_ok=True)
+p.write_csv(R / 'sozinha' / cap.ERRO_PROVADO)
+pl.concat([mestre, p]).write_csv(R / 'somada' / cap.ERRO_PROVADO)
+res['leitor_sozinha'] = cap.ler_erro_provado(R / 'sozinha').height
+reg = cap.ler_erro_provado(R / 'somada')
+res['leitor_somada'] = reg.height
+ja_014605 = mestre.filter(c('company_id') == CIA).select('ano_mes', 'camada').rows()
+res['registro_master_014605'] = ja_014605
+res['sobreposicao_com_o_registro'] = sorted(set(m for m, _ in ja_014605) & set(MESES))
+regra, conf = lc.ler_regra(MOTOR / 'data/live/capitalizacao'), lc.ler_conferidas(MOTOR / 'data/live/capitalizacao')
+nossas = set((CIA, m) for m in MESES)
+TRAVA = ('liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite')
+res['tabelas'] = {}
+for n, tab in tabs.items():
+    fix, ja, div, futuro = cap.erro_provado_base_inteira(tab, reg)
+    em = lambda f: f.filter(c('company_id') == CIA).filter(c('ano_mes').is_in(MESES))  # noqa: E731
+    f_n, j_n, d_n, u_n = em(fix), em(ja), em(div), em(futuro)
+    if f_n.filter(~c('@correcao').str.ends_with(CAMADA)).height:
+        raise SystemExit(f'{n}: linha da camada nova em cadeia com camada antiga')
+    cur = cap.aplicar_base_inteira(tab, f_n)
+    dep = dict(p.select('ano_mes', c('depois').cast(pl.Float64)).iter_rows())
+    aplicadas = cur.filter((c('company_id') == CIA) & c('correcao_base_inteira').is_not_null())
+    erro = [r['ano_mes'] for r in aplicadas.iter_rows(named=True) if r['ano_mes'] in dep and cap._igual(r['me_documental'], dep[r['ano_mes']], cap.TOL) is False]
+    if erro:
+        raise SystemExit(f'{n}: me_documental aplicado diferente do depois em {erro}')
+    classes = pl.read_parquet(B / f'saida_p4/classes_{n}.parquet')
+    decididas = set(f_n.select('company_id', 'ano_mes').iter_rows())
+    fix0, casos0 = lc.decisoes(classes, regra, frozenset(), conf)
+    hoje = dict(fix0.filter(c('company_id') == CIA).select('ano_mes', '@depois').iter_rows())
+    _, casos1 = lc.decisoes(classes, regra, decididas, conf)
+    caso = lambda cs, am: ','.join(cs.filter((c('company_id') == CIA) & (c('ano_mes') == am))['caso'].to_list()) or 'fora_da_trava'  # noqa: E731
+    por_linha = []
+    for am in MESES:
+        st = ('aplica' if (CIA, am) in decididas else 'ja_na_base' if am in j_n['ano_mes'].to_list() else 'ainda_nao_aplicavel' if am in u_n['ano_mes'].to_list()
+              else 'divergente' if am in d_n['ano_mes'].to_list() else 'fora')
+        v_hoje = hoje.get(am, linha[n][am]['me_documental'])
+        por_linha.append({'ano_mes': am, 'registro': st, 'valor_no_motor_hoje': v_hoje, 'troca_da_liquidez_hoje': am in hoje,
+                          'depois_contra_hoje': float(p.filter(c('ano_mes') == am)['depois'][0]) / v_hoje - 1, 'liquidez_sem_o_registro': caso(casos0, am), 'liquidez_com_o_registro': caso(casos1, am)})
+    t0 = dict(casos0.filter(c('caso').is_in(TRAVA)).group_by('caso').len().sort('caso').rows())
+    t1 = dict(casos1.filter(c('caso').is_in(TRAVA)).group_by('caso').len().sort('caso').rows())
+    res['tabelas'][n] = {'aplica': f_n.height, 'ja_na_base': j_n.height, 'divergentes': d_n.select('ano_mes', 'caso').rows(), 'ainda_nao_aplicavel': u_n.height,
+                         'trava_sem': t0, 'trava_com': t1, 'linhas': por_linha}
+    q = q.join(pl.DataFrame(por_linha).rename({k: f'{k}_{n}' for k in ('registro', 'valor_no_motor_hoje', 'troca_da_liquidez_hoje', 'depois_contra_hoje', 'liquidez_sem_o_registro', 'liquidez_com_o_registro')}), on='ano_mes')
+q.write_csv(S / 'quadro_p4b.csv')
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'validacao_p4b.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+pl.Config.set_tbl_width_chars(250); pl.Config.set_tbl_rows(20)
+print(q.drop('classes_corrigidas'))
+print(json.dumps({k: v for k, v in res.items() if k != 'tabelas'}, ensure_ascii=False, default=str))
+for n, t in res['tabelas'].items():
+    print(n, {k: v for k, v in t.items() if k != 'linhas'})
