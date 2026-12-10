@@ -1,0 +1,59 @@
+"""Parte O4b, passo 2: refaz as janelas do IPE da 003549 e da 013854 com os zips de 2006 a 2009 (baixados no passo 1) somados ao ipe_uniao
+(2010 a 2026), com a mesma regra da O3 (o3_2_janelas, janela_ipe): conta como possível reforma toda entrega de Estatuto Social e toda AGE,
+AGO/E ou AGESP com assunto em branco ou sobre estatuto, ações, classes, conversão, capital etc. Lê os zips com python -I, sem extrair em disco.
+Só leitura. Grava saida_o4b/janelas_desde_2006.csv e saida_o4b/ipe_2006_2009_das_duas.csv (todas as entregas das duas companhias)."""
+import csv, io, json, re, sys, zipfile
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'; S = B / 'saida_o4b'; S.mkdir(exist_ok=True)
+CIAS = {'BR_CVM_003549': '3549', 'BR_CVM_013854': '13854'}
+reg = json.loads((B / 'baixados/ipe_sha256.json').read_text('utf8'))
+linhas = []
+for ano in (2006, 2007, 2008, 2009):
+    z = zipfile.ZipFile(B / 'baixados/ipe' / reg[str(ano)]['arquivo'])
+    txt = z.read(f'ipe_cia_aberta_{ano}.csv').decode('cp1252')
+    for r in csv.DictReader(io.StringIO(txt), delimiter=';'):
+        cod = r['Codigo_CVM'].lstrip('0')
+        for cid, cc in CIAS.items():
+            if cod == cc:
+                linhas.append({'company_id': cid, 'ano_zip': str(ano), **{k: r[k] for k in ('CNPJ_Companhia', 'Nome_Companhia', 'Codigo_CVM', 'Data_Referencia', 'Categoria', 'Tipo', 'Especie', 'Assunto', 'Data_Entrega', 'Tipo_Apresentacao', 'Protocolo_Entrega', 'Versao', 'Link_Download')}})
+antigo = pl.DataFrame(linhas, infer_schema_length=None)
+antigo.sort('company_id', 'Data_Entrega').write_csv(S / 'ipe_2006_2009_das_duas.csv')
+print('entregas 2006-2009:', antigo.group_by('company_id').len().rows())
+novo = pl.read_parquet(O / 'ipe_uniao.parquet').filter(c('company_id').is_in(list(CIAS)))
+ipe = pl.concat([antigo.select(novo.columns), novo]).unique(maintain_order=True)
+sys.path.insert(0, str(B / 'scripts_o3'))
+# a função de janela da O3, aplicada a este ipe
+REL = re.compile(r'(?i)estatut|reforma|altera|a[çc][õo]es|preferenc|ordin[áa]ri|convers|grupament|desdobr|bonific|direito|classe|capital|resgat|incorpora|cis[ãa]o|fus[ãa]o|unit')
+def janela_ipe(cid, de, ate, proprio):
+    data = pl.coalesce(c('Data_Referencia').replace('', None), c('Data_Entrega'))
+    j = ipe.filter((c('company_id') == cid) & (data > de) & (data <= ate))
+    out = []
+    for r in j.sort('Data_Referencia', 'Data_Entrega').iter_rows(named=True):
+        cat, tipo, assunto = r['Categoria'], r['Tipo'] or '', (r['Assunto'] or '').strip()
+        if r['Link_Download'] and proprio in r['Link_Download']:
+            continue
+        item = {'data_referencia': r['Data_Referencia'], 'data_entrega': r['Data_Entrega'], 'categoria': cat, 'tipo': tipo, 'especie': r['Especie'],
+                'assunto': assunto[:300], 'link': r['Link_Download']}
+        if cat == 'Estatuto Social':
+            out.append(item | {'por_que_conta': 'entrega de estatuto social'})
+        elif cat == 'Assembleia' and tipo in ('AGE', 'AGO/E', 'AGESP') and (not assunto or REL.search(assunto)):
+            out.append(item | {'por_que_conta': f'{tipo} com assunto ' + ('em branco' if not assunto else 'sobre estatuto, ações ou capital')})
+    return out
+j3 = pl.read_csv(B / 'saida_o3/janelas_estatuto.csv', infer_schema_length=0).filter(c('company_id').is_in(list(CIAS)))
+saida = []
+for r in j3.iter_rows(named=True):
+    de, ate = r['janela'][:10], r['janela'][-10:]
+    conta = janela_ipe(r['company_id'], de, ate, f"numProtocolo={r['protocolo']}&")
+    saida.append({**{k: r[k] for k in ('company_id', 'ano_mes', 'estatuto', 'protocolo', 'data_do_estatuto', 'janela')},
+                  'n_que_contam_o3': int(r['n_que_contam']), 'n_que_contam_desde_2006': len(conta),
+                  'novas_de_2006_a_2009': json.dumps([x for x in conta if x['data_entrega'] < '2010-01-04'], ensure_ascii=False),
+                  'entregas_que_contam': json.dumps(conta, ensure_ascii=False)})
+d = pl.DataFrame(saida)
+d.write_csv(S / 'janelas_desde_2006.csv')
+pl.Config.set_tbl_rows(30); pl.Config.set_fmt_str_lengths(400); pl.Config.set_tbl_width_chars(400)
+print(d.select('company_id', 'ano_mes', 'janela', 'n_que_contam_o3', 'n_que_contam_desde_2006'))
+for r in d.unique('company_id', keep='first').iter_rows(named=True):
+    print(r['company_id'], [(x['data_referencia'], x['data_entrega'], x['tipo'], x['especie'], x['assunto'][:100]) for x in json.loads(r['novas_de_2006_a_2009'])])
+print(antigo.select('company_id', 'Data_Referencia', 'Data_Entrega', 'Categoria', 'Tipo', 'Especie', c('Assunto').str.slice(0, 90)).sort('company_id', 'Data_Entrega'))

@@ -1,0 +1,22 @@
+"""Parte O4b, passo 1 (preparado, só roda com a autorização escrita do pesquisador no tópico): baixa dos dados abertos da CVM os zips do IPE de
+2006 a 2009, um por vez com pausa, para baixados/ipe (a mesma pasta dos de 2010 a 2026), e acrescenta nome, url, bytes e sha256 em
+baixados/ipe_sha256.json. Aceita o corpo só se começa por PK (zip); nada é extraído aqui nem executado. Rodar com python -I."""
+import hashlib, json, time, urllib.request
+from pathlib import Path
+B = Path('C:/motor_execucoes/trava_provas_20261210/baixados'); P = B / 'ipe'
+URL = 'https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_{}.zip'
+reg = json.loads((B / 'ipe_sha256.json').read_text('utf8'))
+for ano in (2006, 2007, 2008, 2009):
+    if str(ano) in reg:
+        continue
+    url = URL.format(ano)
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; pesquisa-academica)'})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        body = r.read()
+    assert body[:4] == b'PK\x03\x04', (ano, body[:80])
+    nome = f'ipe_cia_aberta_{ano}.zip'
+    (P / nome).write_bytes(body)
+    reg[str(ano)] = {'arquivo': nome, 'sha256': hashlib.sha256(body).hexdigest(), 'bytes': len(body), 'url': url}
+    (B / 'ipe_sha256.json').write_text(json.dumps(dict(sorted(reg.items())), ensure_ascii=False, indent=1), 'utf8')
+    print(ano, len(body), reg[str(ano)]['sha256'], flush=True)
+    time.sleep(5)
