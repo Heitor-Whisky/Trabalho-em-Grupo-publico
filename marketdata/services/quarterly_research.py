@@ -123,6 +123,24 @@ def mapping_source_paths(dictionary):
     return sorted(paths)
 
 
+class ControlIndex:
+    """The reviewed account controls keyed by canonical_id, kept as a frame: ``for_ids`` gives the dict
+    ``{canonical_id: row}`` of the asked ids, the same entries (the last row of a repeated id) that a dict of
+    every row would give for them."""
+    def __init__(self, frame):
+        self.frame = frame
+
+    def __bool__(self):
+        return self.frame.height > 0
+
+    def for_ids(self, ids):
+        ids = set(ids)
+        wanted = pl.col('canonical_id').is_in(sorted(i for i in ids if i is not None))
+        if None in ids:
+            wanted = wanted | pl.col('canonical_id').is_null()
+        return {r['canonical_id']: r for r in self.frame.filter(wanted).to_dicts()}
+
+
 class QuarterlyResearch:
     def __init__(self, config):
         self.path = Path(config)
@@ -181,7 +199,9 @@ class QuarterlyResearch:
             self.code['account_controls_service']=compute_file_sha256(Path(__file__).with_name('accounting_controls.py'))
             columns=['canonical_id','raw_analytic_value','raw_quality_status','treatment_timeline']
             controlled=pl.read_parquet(path,columns=columns)
-            self.control_index={r['canonical_id']:r for r in controlled.to_dicts()}
+            # The rows of every company as a frame; a company's are turned into dicts only when its rows are controlled
+            # (the whole index as dicts held 1.6 GB in each process of the current stage: memory conference of 10/12/2026).
+            self.control_index=ControlIndex(controlled) if controlled.height else {}
 
     def check_scope_versions(self):
         """Warn at the load of the scope policy about equivalence entries on a version the observations do not fix (D12). Changes no value."""
@@ -203,7 +223,8 @@ class QuarterlyResearch:
         # and each call gets fresh copies of them, as each call got fresh rows before (callers may modify their rows).
         cached=self.__dict__.get('_controlled_rows')
         if cached is None or cached[0] is not rows:
-            built=[r|self.control_index.get(r['canonical_id'],{}) for r in rows] if self.control_index else rows
+            index=self.control_index.for_ids(r['canonical_id'] for r in rows) if isinstance(self.control_index,ControlIndex) else self.control_index
+            built=[r|index.get(r['canonical_id'],{}) for r in rows] if self.control_index else rows
             cached=self._controlled_rows=(rows,self.documentary_metadata.attach(self.documentary_accounts.augment(built)))
         return [r.copy() for r in cached[1]]
 

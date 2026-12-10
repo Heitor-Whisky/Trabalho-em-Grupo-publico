@@ -308,6 +308,9 @@ def main() -> None:
     p_update = subparsers.add_parser('atualizar', help='The accounting run as one command: prepare, run, compare against v17')
     from marketdata.fundamentals.command import update_arguments
     update_arguments(p_update)
+    p_check = subparsers.add_parser('conferir', help='Run a conference script on the PC: one at a time (not during a run), under a memory ceiling')
+    from marketdata.live.conferencia import adicionar_argumentos as check_arguments
+    check_arguments(p_check)
     p_sources = subparsers.add_parser('fontes', help='Keep a dated vintage of an outside series: NEFIN factors or the BCB CDI')
     from marketdata.fundamentals.command import source_arguments
     source_arguments(p_sources)
@@ -533,6 +536,9 @@ def main() -> None:
         from marketdata.live.update import run as update_run
         update_run(args)
         return 0
+    if args.command == 'conferir':
+        from marketdata.live.conferencia import executar as check_run
+        raise SystemExit(check_run(args))
     if args.command == 'fontes':
         from marketdata.live.sources import run as sources_run
         sources_run(args)
