@@ -18,11 +18,14 @@ from marketdata.live import conferencia as cf
 
 R4 = Path("C:/motor_execucoes/vivo_rodada4")
 AQUI = Path(__file__).resolve().parent
-OUT, ANTIGO, NOVO, REPO = (Path(a) for a in sys.argv[1:5])
+VISOES = {"pit": "run_pit", "restated": "run_restated"}
+if __name__ == "__main__":
+    OUT, ANTIGO, NOVO, REPO = (Path(a) for a in sys.argv[1:5])
+else:  # importado por perfil_current.py: só as funções, com a pasta de saída e o clone dele
+    OUT, REPO = Path(sys.argv[1]), Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
 res_path = OUT / "resumo_regeneracao.json"
 res = json.loads(res_path.read_text("utf8")) if res_path.exists() else {}
-VISOES = {"pit": "run_pit", "restated": "run_restated"}
 
 
 def salvar():
@@ -70,22 +73,32 @@ def picos(visao):
     return sorted(((c, r.get("task_peak_gb")) for c, r in dados.items() if r.get("task_peak_gb")), key=lambda x: -x[1])
 
 
-res.setdefault("novo", {})
-for visao in VISOES:
-    for company, pico_r4 in picos(visao)[:3]:
-        chave = f"{visao}|{company}"
-        if chave in res["novo"]:
-            continue
-        destino = OUT / f"novo_{visao}_{company}.parquet"
-        recibo, raiz = rodar(NOVO, visao, company, destino)
-        recibo["pico_na_rodada4_gb"] = pico_r4
-        recibo["contra_a_rodada4"] = cf.comparar_celulas(destino, raiz / "current" / "companies" / f"{company}.parquet")
-        destino.unlink()
-        res["novo"][chave] = recibo
-        salvar()
-        print(chave, recibo, flush=True)
+def medir_novo():
+    for visao in VISOES:
+        for company, pico_r4 in picos(visao)[:3]:
+            chave = f"{visao}|{company}"
+            if chave in res["novo"]:
+                continue
+            # ajuste de 10/12 no PC: companhia que passou do teto numa execução anterior fica registrada e é pulada (lista em <saída>/pular.json)
+            pular = json.loads((OUT / "pular.json").read_text("utf8")) if (OUT / "pular.json").exists() else {}
+            if chave in pular:
+                res["novo"][chave] = {"pulada": pular[chave], "pico_na_rodada4_gb": pico_r4}
+                salvar()
+                print(chave, "pulada:", pular[chave], flush=True)
+                continue
+            destino = OUT / f"novo_{visao}_{company}.parquet"
+            recibo, raiz = rodar(NOVO, visao, company, destino)
+            recibo["pico_na_rodada4_gb"] = pico_r4
+            recibo["contra_a_rodada4"] = cf.comparar_celulas(destino, raiz / "current" / "companies" / f"{company}.parquet")
+            destino.unlink()
+            res["novo"][chave] = recibo
+            salvar()
+            print(chave, recibo, flush=True)
 
-if "antigo_x_novo" not in res:
+
+def medir_antigo_x_novo():
+    if "antigo_x_novo" in res:
+        return
     company, pico_r4 = min(picos("pit"), key=lambda x: abs(x[1] - 2.5))
     a, _ = rodar(ANTIGO, "pit", company, OUT / "antigo.parquet")
     n, _ = rodar(NOVO, "pit", company, OUT / "novo.parquet")
@@ -98,3 +111,9 @@ if "antigo_x_novo" not in res:
     (OUT / "novo.parquet").unlink()
     salvar()
     print(res["antigo_x_novo"], flush=True)
+
+
+if __name__ == "__main__":
+    res.setdefault("novo", {})
+    medir_novo()
+    medir_antigo_x_novo()
