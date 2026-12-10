@@ -840,3 +840,12 @@ O relatório completo está em `parte_i3/LEIA_ME.md`, e os scripts em `scripts/i
   preenchidas.
 - **Controles.** O A bate com a trilha, A e C não mudam entre os commits, e o e0a065e refeito reproduz a I2 linha a linha. O pico de memória foi de
   2,6 GB.
+
+## Parte O: as linhas que a trava da liquidez ainda segura (master 3d3fce3)
+
+O relatório completo está em `parte_o/LEIA_ME.md`, e os scripts em `scripts/o_*.py.txt`. Feito no PC em 09/12/2026, só leitura.
+
+- Com o motor atual a trava segura 136 linhas de 30 companhias (56 altas e 80 quedas na 2.24 bruta; 56 e 77 na v15.3).
+- 20 linhas o documento desmente (quantidade errada), 59 têm a mesma base por ação provada (proposta em `parte_o/proposta_liquidez_conferida_o.json`)
+  e 57 continuam sem prova; 54 documentos do RAD resolveriam a maior parte delas.
+- Com as 59, a trava fica com 41 altas e 34 quedas na v15.3 (41 e 36 na 2.24 bruta). Pico de memória: 1,36 GB.

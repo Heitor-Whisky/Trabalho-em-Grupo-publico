@@ -1931,6 +1931,1931 @@
     "v15_3",
     "v2_24_bruta"
    ]
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-06",
+   "documento": "FRE 55330 v6 ref 2015 recebido 2016-04-28 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (14.61) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 55330 v6 2016-04-28 | PN FRE 55330 v6 2016-04-28. Direito das classes pelo FRE 55330 v6 ref 2015 recebido 2016-04-28 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55330 v6 2016-04-28 | PN FRE 55330 v6 2016-04-28",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=15802606 10.9000->14.6100, 3 de 11 meses, 2 negócios no mês, último negócio 2016-06-10",
+   "variacao": 0.321103,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-08",
+   "documento": "FRE 55330 v6 ref 2015 recebido 2016-04-28 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (18.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 64708 v5 (Bonificação aprovado em 2016-08-17) recebido 2017-05-05 (fre_cia_aberta_2016.zip). Direito das classes pelo FRE 55330 v6 ref 2015 recebido 2016-04-28 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17) recebido 2017-05-05 (fre_cia_aberta_2016.zip)",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=16572488 10.3936->18.0000, 4 de 11 meses, 0 negócios no mês, último negócio 2016-06-10",
+   "variacao": 0.679183,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": null,
+   "sha256_da_quantidade": {
+    "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc"
+   }
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-10",
+   "documento": "FRE 55330 v6 ref 2015 recebido 2016-04-28 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (17.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 64708 v5 (Bonificação aprovado em 2016-08-17) recebido 2017-05-05 (fre_cia_aberta_2016.zip). Direito das classes pelo FRE 55330 v6 ref 2015 recebido 2016-04-28 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17) recebido 2017-05-05 (fre_cia_aberta_2016.zip)",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=16572488 10.4000->17.0000, 3 de 11 meses, 1 negócios no mês, último negócio 2016-10-19",
+   "variacao": 0.591351,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": null,
+   "sha256_da_quantidade": {
+    "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc"
+   }
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-11",
+   "documento": "FRE 55330 v6 ref 2015 recebido 2016-04-28 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (16.5) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 64708 v5 (Bonificação aprovado em 2016-08-17) recebido 2017-05-05 (fre_cia_aberta_2016.zip). Direito das classes pelo FRE 55330 v6 ref 2015 recebido 2016-04-28 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17) recebido 2017-05-05 (fre_cia_aberta_2016.zip)",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=16572488 10.4000->16.5000, 4 de 11 meses, 0 negócios no mês, último negócio 2016-10-19",
+   "variacao": 0.547649,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": null,
+   "sha256_da_quantidade": {
+    "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc"
+   }
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2017-06",
+   "documento": "FRE 64708 v5 ref 2016 recebido 2017-05-05 (fre_cia_aberta_2016.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (17.5) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 64708 v5 2017-05-05 | PN FRE 64708 v5 2017-05-05. Direito das classes pelo FRE 64708 v5 ref 2016 recebido 2017-05-05 (fre_cia_aberta_2016.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 64708 v5 2017-05-05 | PN FRE 64708 v5 2017-05-05",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=16703586 10.5400->17.5000, 6 de 11 meses, 4 negócios no mês, último negócio 2017-06-29",
+   "variacao": 0.614663,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2017-07",
+   "documento": "FRE 64708 v5 ref 2016 recebido 2017-05-05 (fre_cia_aberta_2016.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (16.0) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 64708 v5 2017-05-05 | PN FRE 64708 v5 2017-05-05. Direito das classes pelo FRE 64708 v5 ref 2016 recebido 2017-05-05 (fre_cia_aberta_2016.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 64708 v5 2017-05-05 | PN FRE 64708 v5 2017-05-05",
+   "classes_que_mudam": "ON (PATI3) passa_a_preco_da_mais_liquida q=16703586 10.5000->16.0000, 7 de 11 meses, 6 negócios no mês, último negócio 2017-07-24",
+   "variacao": 0.490365,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_002909",
+   "ano_mes": "2013-12",
+   "documento": "FRE 28132 v4 ref 2012 recebido 2013-05-22 (fre_cia_aberta_2012.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2013.ZIP (FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (15.09) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 28132 v4 2013-05-22 | PN FRE 28132 v4 2013-05-22. Direito das classes pelo FRE 28132 v4 ref 2012 recebido 2013-05-22 (fre_cia_aberta_2012.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 28132 v4 2013-05-22 | PN FRE 28132 v4 2013-05-22",
+   "classes_que_mudam": "ON (CIQU3) passa_a_preco_da_mais_liquida q=8316000 7.0800->15.0900, 4 de 11 meses, 0 negócios no mês, último negócio 2013-11-27",
+   "variacao": 0.214976,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_002909",
+   "ano_mes": "2014-03",
+   "documento": "FRE 38687 v1 ref 2014 recebido 2014-05-30 (fre_cia_aberta_2014.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (14.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 28132 v4 2013-05-22 | PN FRE 28132 v4 2013-05-22. Direito das classes pelo FRE 38687 v1 ref 2014 recebido 2014-05-30 (fre_cia_aberta_2014.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 28132 v4 2013-05-22 | PN FRE 28132 v4 2013-05-22",
+   "classes_que_mudam": "ON (CIQU3) passa_a_preco_da_mais_liquida q=8316000 6.6400->14.0000, 4 de 11 meses, 1 negócios no mês, último negócio 2014-03-27",
+   "variacao": 0.212471,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": false
+  },
+  {
+   "company_id": "BR_CVM_003182",
+   "ano_mes": "2014-01",
+   "documento": "FRE 38289 v3 ref 2013 recebido 2014-05-27 (fre_cia_aberta_2013.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (FATCOT e ESPECI)",
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (5.01) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 26875 v3 2013-05-08 | PN FRE 26875 v3 2013-05-08. Direito das classes pelo FRE 38289 v3 ref 2013 recebido 2014-05-27 (fre_cia_aberta_2013.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 26875 v3 2013-05-08 | PN FRE 26875 v3 2013-05-08",
+   "classes_que_mudam": "ON (DOCA3) passa_a_preco_da_mais_liquida q=1100656 11.0000->5.0100, 1 de 11 meses, 1 negócios no mês, último negócio 2014-01-31",
+   "variacao": -0.531699,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": null
+  },
+  {
+   "company_id": "BR_CVM_003654",
+   "ano_mes": "2017-05",
+   "documento": "FRE 65259 v3 ref 2016 recebido 2017-05-11 (fre_cia_aberta_2016.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (FATCOT e ESPECI)",
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (47.9) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 65259 v3 2017-05-11 | PN FRE 65259 v3 2017-05-11. Direito das classes pelo FRE 65259 v3 ref 2016 recebido 2017-05-11 (fre_cia_aberta_2016.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 65259 v3 2017-05-11 | PN FRE 65259 v3 2017-05-11",
+   "classes_que_mudam": "ON (MSPA3) passa_a_preco_da_mais_liquida q=5631445 33.0100->47.9000, 4 de 11 meses, 22 negócios no mês, último negócio 2017-05-22",
+   "variacao": 0.376112,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_004146",
+   "ano_mes": "2016-06",
+   "documento": "FRE 55773 v2 ref 2015 recebido 2016-05-09 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.89) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 55773 v2 (Grupamento aprovado em 2016-04-28) recebido 2016-05-09 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 55773 v2 ref 2015 recebido 2016-05-09 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 55773 v2 (Grupamento aprovado em 2016-04-28) recebido 2016-05-09 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (CTKA3) passa_a_preco_da_mais_liquida q=2878404 7.0000->1.8900, 7 de 11 meses, 0 negócios no mês, último negócio 2016-04-15",
+   "variacao": -0.55637,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": true,
+   "sha256_da_quantidade": {
+    "FRE 55773 v2 (Grupamento aprovado em 2016-04-28)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_004146",
+   "ano_mes": "2016-12",
+   "documento": "FRE 55773 v2 ref 2015 recebido 2016-05-09 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.76) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 55773 v2 (Grupamento aprovado em 2016-04-28) recebido 2016-05-09 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 55773 v2 ref 2015 recebido 2016-05-09 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 55773 v2 (Grupamento aprovado em 2016-04-28) recebido 2016-05-09 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (CTKA3) passa_a_preco_da_mais_liquida q=2878404 10.0000->1.7600, 4 de 11 meses, 2 negócios no mês, último negócio 2016-12-14",
+   "variacao": -0.684711,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": true,
+   "sha256_da_quantidade": {
+    "FRE 55773 v2 (Grupamento aprovado em 2016-04-28)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2011-08",
+   "documento": "FRE 1340 v1 ref 2010 recebido 2010-06-30 (fre_cia_aberta_2010.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (3.47) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 17093 v5 (Desdobramento aprovado em 2011-04-29) recebido 2012-05-09 (fre_cia_aberta_2011.zip). Direito das classes pelo FRE 1340 v1 ref 2010 recebido 2010-06-30 (fre_cia_aberta_2010.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "FRE 17093 v5 (Desdobramento aprovado em 2011-04-29) recebido 2012-05-09 (fre_cia_aberta_2011.zip)",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=36311880 15.0000->3.4700, 2 de 11 meses, 1 negócios no mês, último negócio 2011-08-09",
+   "variacao": -0.705235,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": null,
+   "sha256_da_quantidade": {
+    "FRE 17093 v5 (Desdobramento aprovado em 2011-04-29)": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8"
+   }
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2020-08",
+   "documento": "FRE 86842 v4 ref 2019 recebido 2019-08-16 (fre_cia_aberta_2019.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (5.07) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por ITR 98312 v1 ref 2020-09-30 recebido 2020-11-12 (itr_cia_aberta_2020.zip). Direito das classes pelo FRE 86842 v4 ref 2019 recebido 2019-08-16 (fre_cia_aberta_2019.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ITR 98312 v1 ref 2020-09-30 recebido 2020-11-12 (itr_cia_aberta_2020.zip)",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 13.5500->5.0700, 3 de 11 meses, 193 negócios no mês, último negócio 2020-08-31",
+   "variacao": -0.546348,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": false,
+   "sha256_da_quantidade": {
+    "ITR 98312 v1 ref 2020-09-30": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+   }
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2020-09",
+   "documento": "FRE 86842 v4 ref 2019 recebido 2019-08-16 (fre_cia_aberta_2019.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (5.06) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por ITR 98312 v1 ref 2020-09-30 recebido 2020-11-12 (itr_cia_aberta_2020.zip). Direito das classes pelo FRE 86842 v4 ref 2019 recebido 2019-08-16 (fre_cia_aberta_2019.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ITR 98312 v1 ref 2020-09-30 recebido 2020-11-12 (itr_cia_aberta_2020.zip)",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 28.1600->5.0600, 4 de 11 meses, 240 negócios no mês, último negócio 2020-09-30",
+   "variacao": -0.766745,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": false,
+   "sha256_da_quantidade": {
+    "ITR 98312 v1 ref 2020-09-30": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+   }
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2020-10",
+   "documento": "FRE 86842 v4 ref 2019 recebido 2019-08-16 (fre_cia_aberta_2019.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (4.7) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por DFP 102343 v1 ref 2020-12-31 recebido 2021-03-29 (dfp_cia_aberta_2020.zip). Direito das classes pelo FRE 86842 v4 ref 2019 recebido 2019-08-16 (fre_cia_aberta_2019.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "DFP 102343 v1 ref 2020-12-31 recebido 2021-03-29 (dfp_cia_aberta_2020.zip)",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 16.1100->4.7000, 5 de 11 meses, 439 negócios no mês, último negócio 2020-10-30",
+   "variacao": -0.636101,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": false,
+   "sha256_da_quantidade": {
+    "DFP 102343 v1 ref 2020-12-31": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e"
+   }
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2020-11",
+   "documento": "FRE 86842 v4 ref 2019 recebido 2019-08-16 (fre_cia_aberta_2019.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (5.7) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98312 v1 2020-09-30 | PN ITR 98312 v1 2020-09-30. Direito das classes pelo FRE 86842 v4 ref 2019 recebido 2019-08-16 (fre_cia_aberta_2019.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98312 v1 2020-09-30 | PN ITR 98312 v1 2020-09-30",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 24.6700->5.7000, 6 de 11 meses, 492 negócios no mês, último negócio 2020-11-30",
+   "variacao": -0.705566,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2021-01",
+   "documento": "FRE 109025 v2 ref 2021 recebido 2021-10-14 (fre_cia_aberta_2021.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (FATCOT e ESPECI)",
+   "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (5.5) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98312 v1 2020-09-30 | PN ITR 98312 v1 2020-09-30. Direito das classes pelo FRE 109025 v2 ref 2021 recebido 2021-10-14 (fre_cia_aberta_2021.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98312 v1 2020-09-30 | PN ITR 98312 v1 2020-09-30",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 32.0000->5.5000, 6 de 11 meses, 687 negócios no mês, último negócio 2021-01-29",
+   "variacao": -0.776251,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": null
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2021-02",
+   "documento": "FRE 109025 v2 ref 2021 recebido 2021-10-14 (fre_cia_aberta_2021.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (FATCOT e ESPECI)",
+   "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (5.04) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98312 v1 2020-09-30 | PN ITR 98312 v1 2020-09-30. Direito das classes pelo FRE 109025 v2 ref 2021 recebido 2021-10-14 (fre_cia_aberta_2021.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98312 v1 2020-09-30 | PN ITR 98312 v1 2020-09-30",
+   "classes_que_mudam": "ON (DOHL3) passa_a_preco_da_mais_liquida q=54467820 28.9000->5.0400, 7 de 11 meses, 76 negócios no mês, último negócio 2021-02-26",
+   "variacao": -0.77318,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": null
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2022-06",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (4.06) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 116205 v1 2022-05-31 | PN FRE 116205 v1 2022-05-31. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 116205 v1 2022-05-31 | PN FRE 116205 v1 2022-05-31",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456603 27.0100->4.0600, 8 de 11 meses, 8 negócios no mês, último negócio 2022-06-30",
+   "variacao": -0.659068,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2024-04",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2023.ZIP e COTAHIST_A2024.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (2.23) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON DFP 135296 v1 2023-12-31 | PN DFP 135296 v1 2023-12-31. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2024-04-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2023.ZIP",
+     "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e"
+    },
+    {
+     "arquivo": "COTAHIST_A2024.ZIP",
+     "sha256": "96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+    }
+   ],
+   "documento_da_quantidade": "ON DFP 135296 v1 2023-12-31 | PN DFP 135296 v1 2023-12-31",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.0000->2.2300, 6 de 11 meses, 12 negócios no mês, último negócio 2024-04-17",
+   "variacao": -0.509288,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2"
+    ],
+    "janela": "2022-05-31 a 2024-04-30",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2024-05",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2023.ZIP e COTAHIST_A2024.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (2.4) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 137529 v1 2024-03-31 | PN ITR 137529 v1 2024-03-31. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2024-05-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2023.ZIP",
+     "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e"
+    },
+    {
+     "arquivo": "COTAHIST_A2024.ZIP",
+     "sha256": "96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 137529 v1 2024-03-31 | PN ITR 137529 v1 2024-03-31",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.5000->2.4000, 6 de 11 meses, 2 negócios no mês, último negócio 2024-05-20",
+   "variacao": -0.502821,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2"
+    ],
+    "janela": "2022-05-31 a 2024-05-31",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2024-06",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2023.ZIP e COTAHIST_A2024.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (2.25) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 137529 v1 2024-03-31 | PN ITR 137529 v1 2024-03-31. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2024-06-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2023.ZIP",
+     "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e"
+    },
+    {
+     "arquivo": "COTAHIST_A2024.ZIP",
+     "sha256": "96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 137529 v1 2024-03-31 | PN ITR 137529 v1 2024-03-31",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.0000->2.2500, 7 de 11 meses, 2 negócios no mês, último negócio 2024-06-21",
+   "variacao": -0.506317,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2"
+    ],
+    "janela": "2022-05-31 a 2024-06-30",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2024-07",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2023.ZIP e COTAHIST_A2024.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (2.25) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 137529 v1 2024-03-31 | PN ITR 137529 v1 2024-03-31. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2024-07-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2023.ZIP",
+     "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e"
+    },
+    {
+     "arquivo": "COTAHIST_A2024.ZIP",
+     "sha256": "96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 137529 v1 2024-03-31 | PN ITR 137529 v1 2024-03-31",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.5000->2.2500, 8 de 11 meses, 2 negócios no mês, último negócio 2024-07-04",
+   "variacao": -0.524164,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2"
+    ],
+    "janela": "2022-05-31 a 2024-07-31",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2025-08",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2024.ZIP e COTAHIST_A2025.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.57) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 151423 v1 2025-06-30 | PN ITR 151423 v1 2025-06-30. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2025-08-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2024.ZIP",
+     "sha256": "96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+    },
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 151423 v1 2025-06-30 | PN ITR 151423 v1 2025-06-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.9800->1.5700, 8 de 11 meses, 0 negócios no mês, último negócio 2025-06-20",
+   "variacao": -0.6468,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7"
+    ],
+    "janela": "2022-05-31 a 2025-08-31",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2025-12",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2025.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.57) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 153372 v1 2025-09-30 | PN ITR 153372 v1 2025-09-30. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2025-12-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 153372 v1 2025-09-30 | PN ITR 153372 v1 2025-09-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.9700->1.5700, 5 de 11 meses, 3 negócios no mês, último negócio 2025-12-19",
+   "variacao": -0.646529,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7"
+    ],
+    "janela": "2022-05-31 a 2025-12-31",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2026-01",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.87) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 153372 v1 2025-09-30 | PN ITR 153372 v1 2025-09-30. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2026-01-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 153372 v1 2025-09-30 | PN ITR 153372 v1 2025-09-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.9700->1.8700, 6 de 11 meses, 0 negócios no mês, último negócio 2025-12-19",
+   "variacao": -0.596905,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip",
+     "ipe_cia_aberta_2026.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7",
+     "049877a08e9e536f74925016a8b6198f83950d5fffd60da176bc19e95a5bc2f6"
+    ],
+    "janela": "2022-05-31 a 2026-01-31",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2026-02",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.57) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 153372 v1 2025-09-30 | PN ITR 153372 v1 2025-09-30. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2026-02-28.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 153372 v1 2025-09-30 | PN ITR 153372 v1 2025-09-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.9700->1.5700, 5 de 11 meses, 0 negócios no mês, último negócio 2025-12-19",
+   "variacao": -0.646529,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip",
+     "ipe_cia_aberta_2026.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7",
+     "049877a08e9e536f74925016a8b6198f83950d5fffd60da176bc19e95a5bc2f6"
+    ],
+    "janela": "2022-05-31 a 2026-02-28",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2026-04",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.57) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 156506 v2 2026-04-30 | PN FRE 156506 v2 2026-04-30. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2026-04-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 156506 v2 2026-04-30 | PN FRE 156506 v2 2026-04-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456603 9.9800->1.5700, 3 de 11 meses, 1 negócios no mês, último negócio 2026-04-08",
+   "variacao": -0.64688,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip",
+     "ipe_cia_aberta_2026.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7",
+     "049877a08e9e536f74925016a8b6198f83950d5fffd60da176bc19e95a5bc2f6"
+    ],
+    "janela": "2022-05-31 a 2026-04-30",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2026-05",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.6) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 157549 v1 2026-05-15 | PN FRE 157549 v1 2026-05-15. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2026-05-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 157549 v1 2026-05-15 | PN FRE 157549 v1 2026-05-15",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456603 9.9800->1.6000, 3 de 11 meses, 0 negócios no mês, último negócio 2026-04-08",
+   "variacao": -0.641723,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip",
+     "ipe_cia_aberta_2026.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7",
+     "049877a08e9e536f74925016a8b6198f83950d5fffd60da176bc19e95a5bc2f6"
+    ],
+    "janela": "2022-05-31 a 2026-05-31",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2026-06",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.65) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 157549 v1 2026-05-15 | PN FRE 157549 v1 2026-05-15. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2026-06-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 157549 v1 2026-05-15 | PN FRE 157549 v1 2026-05-15",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456603 9.0000->1.6500, 2 de 11 meses, 2 negócios no mês, último negócio 2026-06-30",
+   "variacao": -0.603706,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip",
+     "ipe_cia_aberta_2026.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7",
+     "049877a08e9e536f74925016a8b6198f83950d5fffd60da176bc19e95a5bc2f6"
+    ],
+    "janela": "2022-05-31 a 2026-06-30",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2026-09",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.96) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 160768 v1 2026-06-30 | PN ITR 160768 v1 2026-06-30. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2026-09-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 160768 v1 2026-06-30 | PN ITR 160768 v1 2026-06-30",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456000 9.0000->1.9600, 4 de 11 meses, 0 negócios no mês, último negócio 2026-07-24",
+   "variacao": -0.551151,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip",
+     "ipe_cia_aberta_2026.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7",
+     "049877a08e9e536f74925016a8b6198f83950d5fffd60da176bc19e95a5bc2f6"
+    ],
+    "janela": "2022-05-31 a 2026-09-30",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2026-11",
+   "documento": "FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.6) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 162750 v2 2026-11-17 | PN FRE 162750 v2 2026-11-17. Direito das classes pelo FRE 116205 v1 ref 2022 recebido 2022-05-31 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2022-05-31 a 2026-11-30.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 162750 v2 2026-11-17 | PN FRE 162750 v2 2026-11-17",
+   "classes_que_mudam": "ON (TXRX3) passa_a_preco_da_mais_liquida q=1456603 6.5000->1.6000, 4 de 11 meses, 5 negócios no mês, último negócio 2026-11-23",
+   "variacao": -0.511558,
+   "listas": [
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip",
+     "ipe_cia_aberta_2025.zip",
+     "ipe_cia_aberta_2026.zip"
+    ],
+    "sha256": [
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+     "6a52c8b107a54ee6f96b58656667f659158d37461bdea392167b3ccc82975cf7",
+     "049877a08e9e536f74925016a8b6198f83950d5fffd60da176bc19e95a5bc2f6"
+    ],
+    "janela": "2022-05-31 a 2026-11-30",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_008605",
+   "ano_mes": "2016-03",
+   "documento": "FRE 52289 v3 ref 2015 recebido 2015-12-02 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (0.92) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 52289 v3 2015-12-02 | PN FRE 52289 v3 2015-12-02. Direito das classes pelo FRE 52289 v3 ref 2015 recebido 2015-12-02 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 52289 v3 2015-12-02 | PN FRE 52289 v3 2015-12-02",
+   "classes_que_mudam": "ON (MTIG3) passa_a_preco_da_mais_liquida q=2083440 4.0200->0.9200, 6 de 11 meses, 4 negócios no mês, último negócio 2016-03-31",
+   "variacao": -0.52901,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_011975",
+   "ano_mes": "2019-03",
+   "documento": "FRE 95776 v4 ref 2019 recebido 2020-08-07 (fre_cia_aberta_2019.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2018.ZIP e COTAHIST_A2019.ZIP (FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (0.99) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 55528 v2 2016-05-04 | PN FRE 55528 v2 2016-05-04. Direito das classes pelo FRE 95776 v4 ref 2019 recebido 2020-08-07 (fre_cia_aberta_2019.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    },
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55528 v2 2016-05-04 | PN FRE 55528 v2 2016-05-04",
+   "classes_que_mudam": "ON (AZEV3) passa_a_preco_da_mais_liquida q=9000000 6.0000->0.9900, 6 de 11 meses, 1327 negócios no mês, último negócio 2019-03-29",
+   "variacao": -0.62782,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": null
+  },
+  {
+   "company_id": "BR_CVM_011975",
+   "ano_mes": "2019-04",
+   "documento": "FRE 95776 v4 ref 2019 recebido 2020-08-07 (fre_cia_aberta_2019.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2018.ZIP e COTAHIST_A2019.ZIP (FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (0.57) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 55528 v2 2016-05-04 | PN FRE 55528 v2 2016-05-04. Direito das classes pelo FRE 95776 v4 ref 2019 recebido 2020-08-07 (fre_cia_aberta_2019.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    },
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55528 v2 2016-05-04 | PN FRE 55528 v2 2016-05-04",
+   "classes_que_mudam": "ON (AZEV3) passa_a_preco_da_mais_liquida q=9000000 3.2300->0.5700, 6 de 11 meses, 714 negócios no mês, último negócio 2019-04-30",
+   "variacao": -0.608696,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": null
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-10",
+   "documento": "FRE 46812 v5 ref 2014 recebido 2015-05-11 (fre_cia_aberta_2014.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.7) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 46812 v5 ref 2014 recebido 2015-05-11 (fre_cia_aberta_2014.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=686001 10.0000->1.7000, 3 de 11 meses, 0 negócios no mês, último negócio 2015-09-04",
+   "variacao": -0.619403,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": null,
+   "sha256_da_quantidade": {
+    "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-11",
+   "documento": "FRE 46812 v5 ref 2014 recebido 2015-05-11 (fre_cia_aberta_2014.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2014.ZIP e COTAHIST_A2015.ZIP (FATCOT e ESPECI)",
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.4) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 46812 v5 ref 2014 recebido 2015-05-11 (fre_cia_aberta_2014.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    },
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    }
+   ],
+   "documento_da_quantidade": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=686001 10.0000->1.4000, 3 de 11 meses, 0 negócios no mês, último negócio 2015-09-04",
+   "variacao": -0.671875,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": null,
+   "sha256_da_quantidade": {
+    "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-01",
+   "documento": "FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.48) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=686001 9.7000->1.4800, 3 de 11 meses, 1 negócios no mês, último negócio 2016-01-29",
+   "variacao": -0.649289,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": null,
+   "sha256_da_quantidade": {
+    "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-02",
+   "documento": "FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.4) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=686001 9.7000->1.4000, 4 de 11 meses, 0 negócios no mês, último negócio 2016-01-29",
+   "variacao": -0.664,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": true,
+   "sha256_da_quantidade": {
+    "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-03",
+   "documento": "FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (1.9) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=686001 9.7000->1.9000, 4 de 11 meses, 0 negócios no mês, último negócio 2016-01-29",
+   "variacao": -0.577778,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": true,
+   "sha256_da_quantidade": {
+    "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-09",
+   "documento": "FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (2.35) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=686001 19.5200->2.3500, 1 de 11 meses, 5 negócios no mês, último negócio 2016-09-27",
+   "variacao": -0.708918,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": true,
+   "sha256_da_quantidade": {
+    "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-10",
+   "documento": "FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (2.19) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=686001 19.5200->2.1900, 2 de 11 meses, 0 negócios no mês, último negócio 2016-09-27",
+   "variacao": -0.725105,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": true,
+   "sha256_da_quantidade": {
+    "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-11",
+   "documento": "FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (2.19) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidade confirmada por FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip). Direito das classes pelo FRE 53319 v5 ref 2015 recebido 2016-02-11 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10) recebido 2016-02-11 (fre_cia_aberta_2015.zip)",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=686001 19.5200->2.1900, 2 de 11 meses, 0 negócios no mês, último negócio 2016-09-27",
+   "variacao": -0.725105,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + quantidade: documento_confirma_a_quantidade",
+   "entregue_ate_o_mes": true,
+   "sha256_da_quantidade": {
+    "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2020-07",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.5) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 94067 v1 2020-03-31 | PN ITR 94067 v1 2020-03-31. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2020-07-31 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 94067 v1 2020-03-31 | PN ITR 94067 v1 2020-03-31",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 65.7500->6.5000, 3 de 11 meses, 399 negócios no mês, último negócio 2020-07-31",
+   "variacao": -0.752703,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2020-07-31 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2020-08",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.8) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 96545 v1 2020-06-30 | PN ITR 96545 v1 2020-06-30. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2020-08-31 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 96545 v1 2020-06-30 | PN ITR 96545 v1 2020-06-30",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 61.5000->6.8000, 4 de 11 meses, 225 negócios no mês, último negócio 2020-08-31",
+   "variacao": -0.728704,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2020-08-31 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2020-09",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (7.2) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 96545 v1 2020-06-30 | PN ITR 96545 v1 2020-06-30. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2020-09-30 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 96545 v1 2020-06-30 | PN ITR 96545 v1 2020-06-30",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 63.9500->7.2000, 4 de 11 meses, 198 negócios no mês, último negócio 2020-09-30",
+   "variacao": -0.724659,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2020-09-30 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2020-10",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 96545 v1 2020-06-30 | PN ITR 96545 v1 2020-06-30. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2020-10-31 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 96545 v1 2020-06-30 | PN ITR 96545 v1 2020-06-30",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 45.0000->6.0000, 4 de 11 meses, 24 negócios no mês, último negócio 2020-10-21",
+   "variacao": -0.684584,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2020-10-31 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2020-11",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.33) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98614 v1 2020-09-30 | PN ITR 98614 v1 2020-09-30. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2020-11-30 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98614 v1 2020-09-30 | PN ITR 98614 v1 2020-09-30",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 43.0000->6.3300, 5 de 11 meses, 14 negócios no mês, último negócio 2020-11-30",
+   "variacao": -0.65921,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2020-11-30 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2020-12",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.5) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98614 v1 2020-09-30 | PN ITR 98614 v1 2020-09-30. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2020-12-31 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98614 v1 2020-09-30 | PN ITR 98614 v1 2020-09-30",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 58.1800->6.5000, 5 de 11 meses, 72 negócios no mês, último negócio 2020-12-29",
+   "variacao": -0.72639,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2020-12-31 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2021-01",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.4) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98614 v1 2020-09-30 | PN ITR 98614 v1 2020-09-30. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2021-01-31 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98614 v1 2020-09-30 | PN ITR 98614 v1 2020-09-30",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 45.0100->6.4000, 6 de 11 meses, 14 negócios no mês, último negócio 2021-01-22",
+   "variacao": -0.668261,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2021-01-31 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2021-02",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.31) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98614 v1 2020-09-30 | PN ITR 98614 v1 2020-09-30. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2021-02-28 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98614 v1 2020-09-30 | PN ITR 98614 v1 2020-09-30",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 51.6100->6.3100, 7 de 11 meses, 94 negócios no mês, último negócio 2021-02-26",
+   "variacao": -0.705637,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2021-02-28 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2021-03",
+   "documento": "FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2020.ZIP e COTAHIST_A2021.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.2) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON DFP 101036 v1 2020-12-31 | PN DFP 101036 v1 2020-12-31. Direito das classes pelo FRE 125344 v3 ref 2022 recebido 2023-04-20 (fre_cia_aberta_2022.zip) (igual_ou_10_por_cento), sem reforma do estatuto no IPE na janela 2021-03-31 a 2023-04-20.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    },
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    }
+   ],
+   "documento_da_quantidade": "ON DFP 101036 v1 2020-12-31 | PN DFP 101036 v1 2020-12-31",
+   "classes_que_mudam": "ON (MWET3) passa_a_preco_da_mais_liquida q=579000 39.7900->6.2000, 8 de 11 meses, 29 negócios no mês, último negócio 2021-03-30",
+   "variacao": -0.644006,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: fre_de_outro_ano_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": false,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2021-03-31 a 2023-04-20",
+    "entregas_que_contam": []
+   }
+  },
+  {
+   "company_id": "BR_CVM_013285",
+   "ano_mes": "2013-06",
+   "documento": "FRE 26523 v6 ref 2012 recebido 2013-05-03 (fre_cia_aberta_2012.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2012.ZIP e COTAHIST_A2013.ZIP (FATCOT e ESPECI)",
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (19.2) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 26523 v6 2013-05-03 | PN FRE 26523 v6 2013-05-03. Direito das classes pelo FRE 26523 v6 ref 2012 recebido 2013-05-03 (fre_cia_aberta_2012.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    },
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 26523 v6 2013-05-03 | PN FRE 26523 v6 2013-05-03",
+   "classes_que_mudam": "ON (JOPA3) passa_a_preco_da_mais_liquida q=10450993 13.0000->19.2000, 6 de 11 meses, 11 negócios no mês, último negócio 2013-06-28",
+   "variacao": 0.46823,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2011-08",
+   "documento": "FRE 7660 v9 ref 2010 recebido 2011-05-12 (fre_cia_aberta_2010.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (42.5) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 7660 v9 2011-05-12 | PN FRE 7660 v9 2011-05-12. Direito das classes pelo FRE 7660 v9 ref 2010 recebido 2011-05-12 (fre_cia_aberta_2010.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 7660 v9 2011-05-12 | PN FRE 7660 v9 2011-05-12",
+   "classes_que_mudam": "ON (CEPE3) passa_a_preco_da_mais_liquida q=66302693 21.5000->42.5000, 0 de 11 meses, 3 negócios no mês, último negócio 2011-08-08",
+   "variacao": 0.784934,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2012-05",
+   "documento": "FRE 16399 v10 ref 2011 recebido 2012-04-24 (fre_cia_aberta_2011.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (42.5) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 16399 v10 2012-04-24 | PN FRE 16399 v10 2012-04-24. Direito das classes pelo FRE 16399 v10 ref 2011 recebido 2012-04-24 (fre_cia_aberta_2011.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16399 v10 2012-04-24 | PN FRE 16399 v10 2012-04-24",
+   "classes_que_mudam": "ON (CEPE3) passa_a_preco_da_mais_liquida q=66302693 20.0000->42.5000, 1 de 11 meses, 1 negócios no mês, último negócio 2012-05-31",
+   "variacao": 0.888201,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2012-09",
+   "documento": "FRE 16399 v10 ref 2011 recebido 2012-04-24 (fre_cia_aberta_2011.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (FATCOT e ESPECI)",
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (31.75) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 16399 v10 2012-04-24 | PN FRE 16399 v10 2012-04-24. Direito das classes pelo FRE 16399 v10 ref 2011 recebido 2012-04-24 (fre_cia_aberta_2011.zip) (sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 16399 v10 2012-04-24 | PN FRE 16399 v10 2012-04-24",
+   "classes_que_mudam": "ON (CEPE3) passa_a_preco_da_mais_liquida q=66302693 24.5300->31.7500, 1 de 11 meses, 1 negócios no mês, último negócio 2012-09-21",
+   "variacao": 0.253972,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_016861",
+   "ano_mes": "2016-07",
+   "documento": "FRE 55189 v7 ref 2015 recebido 2016-04-20 (fre_cia_aberta_2015.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2015.ZIP e COTAHIST_A2016.ZIP (FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (17.98) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 55189 v7 2016-04-20 | PN FRE 55189 v7 2016-04-20. Direito das classes pelo FRE 55189 v7 ref 2015 recebido 2016-04-20 (fre_cia_aberta_2015.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2015.ZIP",
+     "sha256": "593f8740ec1aa87c80c54c623f1759530b6b32cdadd34a64f0fc66a529f34e35"
+    },
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 55189 v7 2016-04-20 | PN FRE 55189 v7 2016-04-20",
+   "classes_que_mudam": "ON (CASN3) passa_a_preco_da_mais_liquida q=357547216 10.2000->17.9800, 1 de 11 meses, 0 negócios no mês, último negócio 2016-05-11",
+   "variacao": 0.276082,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_016861",
+   "ano_mes": "2019-03",
+   "documento": "FRE 94883 v6 ref 2019 recebido 2020-07-22 (fre_cia_aberta_2019.zip), tabela direito_acao (dados abertos da CVM) | COTAHIST_A2018.ZIP e COTAHIST_A2019.ZIP (FATCOT e ESPECI)",
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (12.02) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 74865 v5 2018-05-16 | PN FRE 74865 v5 2018-05-16. Direito das classes pelo FRE 94883 v6 ref 2019 recebido 2020-07-22 (fre_cia_aberta_2019.zip) (sem múltiplo entre as classes; dividendo igual ou PN 10% maior).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2018.ZIP",
+     "sha256": "9d66136179d9822476c6035000167aecf2665f4396619e4d74c0011745a0c507"
+    },
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 74865 v5 2018-05-16 | PN FRE 74865 v5 2018-05-16",
+   "classes_que_mudam": "ON (CASN3) passa_a_preco_da_mais_liquida q=357547216 8.0100->12.0200, 0 de 11 meses, 1 negócios no mês, último negócio 2019-03-26",
+   "variacao": 0.2002,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h",
+   "entregue_ate_o_mes": null
   }
- ]
+ ],
+ "acrescimo_20261210": {
+  "decisao": "A DECIDIR pelo pesquisador (cartão de 10/12/2026). Proposta: sai também da trava a linha cuja mesma base por ação é provada por documento da CVM de qualquer data de entrega, como na decisão de 09/12/2026: (1) o direito das classes pelo FRE de outro ano quando o IPE dos dados abertos não mostra, entre esse FRE e o mês, entrega de Estatuto Social nem ata de AGE com assunto em branco ou de estatuto, classe, conversão, grupamento, desdobramento, bonificação, capital, resgate, incorporação, cisão, fusão ou unit; (2) a quantidade de cada classe confirmada, com diferença menor que uma ação, pelo capital do FRE ou pela composição do capital do ITR/DFP vigente no mês, sem marcador EG/EB/EX/EC nem estado de data desconhecida entre o documento e o mês.",
+  "origem": "data/audits/conferencia_20261209/pc/parte_o/proposta_liquidez_conferida_o.json (59 linhas de 13 companhias; conferência O, só leitura, no PC, com o master 3d3fce3)",
+  "linhas": 59
+ }
 }

@@ -1,0 +1,100 @@
+{
+ "nota": "ITR 2011-2019 e DFP 2010-2019 baixados dos dados abertos da CVM em 09/12/2026 (n\u00e3o t\u00eam a tabela de composi\u00e7\u00e3o do capital; usados s\u00f3 para o LINK_DOC da lista do RAD)",
+ "zips": {
+  "dfp_cia_aberta_2010.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2010.zip",
+   "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "bytes": 8900829
+  },
+  "dfp_cia_aberta_2011.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2011.zip",
+   "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+   "bytes": 9225478
+  },
+  "dfp_cia_aberta_2012.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2012.zip",
+   "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+   "bytes": 9201737
+  },
+  "dfp_cia_aberta_2013.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2013.zip",
+   "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+   "bytes": 9171449
+  },
+  "dfp_cia_aberta_2014.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2014.zip",
+   "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+   "bytes": 9079931
+  },
+  "dfp_cia_aberta_2015.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2015.zip",
+   "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+   "bytes": 8987623
+  },
+  "dfp_cia_aberta_2016.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2016.zip",
+   "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+   "bytes": 9832691
+  },
+  "dfp_cia_aberta_2017.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2017.zip",
+   "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+   "bytes": 10150935
+  },
+  "dfp_cia_aberta_2018.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2018.zip",
+   "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+   "bytes": 10237924
+  },
+  "dfp_cia_aberta_2019.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip",
+   "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+   "bytes": 11185526
+  },
+  "itr_cia_aberta_2011.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2011.zip",
+   "sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+   "bytes": 24581120
+  },
+  "itr_cia_aberta_2012.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2012.zip",
+   "sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+   "bytes": 24650791
+  },
+  "itr_cia_aberta_2013.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2013.zip",
+   "sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+   "bytes": 24514311
+  },
+  "itr_cia_aberta_2014.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2014.zip",
+   "sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+   "bytes": 24468760
+  },
+  "itr_cia_aberta_2015.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2015.zip",
+   "sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+   "bytes": 24295580
+  },
+  "itr_cia_aberta_2016.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2016.zip",
+   "sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+   "bytes": 23803768
+  },
+  "itr_cia_aberta_2017.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2017.zip",
+   "sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+   "bytes": 24127956
+  },
+  "itr_cia_aberta_2018.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2018.zip",
+   "sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
+   "bytes": 23460448
+  },
+  "itr_cia_aberta_2019.zip": {
+   "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2019.zip",
+   "sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
+   "bytes": 24435666
+  }
+ }
+}

@@ -1,0 +1,190 @@
+"""Parte O, passo 3: os critérios a até h da parte N (n_4_classificar) refeitos para a união atual da trava, com as classes medidas pelo motor
+do master (3d3fce38): a referência agora é preco_de_referencia, o preço que a regra mede para a classe mais líquida (não a coluna
+preco_mais_liquida da linha). Critérios iguais aos da N; a leitura do texto do FRE é a da N para as suas 37 companhias, mais as 4 novas
+(002909, 003654, 008192: sem múltiplo, PN 10% maior; 014397: o FRE só traz a ON). Só leitura."""
+import json
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+CLASSES = ('ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND')
+MUDA = ('passa_a_preco_proprio', 'passa_a_preco_da_mais_liquida')
+# leitura do texto do FRE (direito_acao), companhia a companhia: os conjuntos da N (n_4_classificar.py.txt) e as 4 novas
+E1 = {'000094', '001520', '003182', '003204', '004146', '005150', '005207', '006211', '006505', '006629', '007544', '008605', '010880', '011070', '011215',
+      '011223', '011975', '011991', '013285', '014362', '014451', '014605', '014621', '014869', '016497', '016861', '016993', '017949', '017973', '019100', '020648',
+      '002909', '003654', '008192'}
+EU = {'003549', '008427', '013854', '012696'}
+E1B = {'000094', '001520', '003204', '020648', '010880', '011215', '014362', '014451', '014869', '019100'}
+def categoria_fre(cod, ano_doc):
+    assert cod not in ('024112', '017973'), cod  # os ramos fixos da N (Azul, Kroton) não valem para linhas novas
+    if cod == '008672':
+        return ('EM', 'a PN recebe 3 vezes o valor pago a cada ON') if int(ano_doc) >= 2021 else ('E1', 'sem múltiplo entre as classes; a PN tem prioridade em dividendo mínimo sobre o capital')
+    if cod in EU:
+        return 'EU', 'o texto não informa a relação entre as classes'
+    if cod in E1:
+        return 'E1', 'sem múltiplo entre as classes' + ('; a PN tem prioridade em dividendo mínimo ou fixo sobre o capital' if cod in E1B else '; dividendo igual ou PN 10% maior')
+    return 'EU', 'companhia sem leitura'
+def mes(am, k):
+    n = int(am[:4]) * 12 + int(am[5:7]) - 1 + k
+    return f'{n // 12:04d}-{n % 12 + 1:02d}'
+def tipo_ok(classe, series):
+    tipos = {s[7:9] for s in series}
+    return bool(tipos) and (tipos == {'OR'} if classe == 'ON' else all(t[0] == 'P' for t in tipos))
+u = pl.read_parquet(O / 'uniao_trava_atual.parquet')
+cias = u['company_id'].unique().to_list()
+d = (pl.read_parquet(O / 'cotahist_emissores_trava_atual.parquet').filter(c('totneg') > 0)
+     .with_columns(mes=c('data').dt.strftime('%Y-%m'), serie=c('codisi').str.slice(2, 9), em=c('codisi').str.slice(2, 4), marca=c('especi').str.slice(3, 4).str.strip_chars()))
+fre = pl.read_csv(O / 'fre_direito_acao.csv', infer_schema_length=0)
+fre_sha = json.loads((O / 'fre_zips_sha256.json').read_text('utf8'))['zips']
+cot_idx = {r['ano']: r for r in pl.read_csv('C:/motor_execucoes/cotahist_20261208/indice.csv', infer_schema_length=0).iter_rows(named=True)}
+REG = B / 'motor/data/live/capitalizacao'
+ep = pl.read_csv(REG / 'erro_provado.csv', infer_schema_length=0)
+erro_provado = set(ep.select('company_id', 'ano_mes').iter_rows())
+estr = {r['company_id']: r['entrega'] for r in json.loads((REG / 'estruturais.json').read_text('utf8'))['regras']}
+form = set(pl.read_csv('C:/motor_execucoes/conferencia_20261209/saida/l5_classes_formacoes.csv', infer_schema_length=None).select('company_id', 'am').unique().iter_rows())
+cls, qd = {}, {}
+dcols = (['doc_ON', 'doc_PN', 'tipo_doc_ON', 'tipo_doc_PN', 'versao_ON', 'versao_PN', 'ref_ON', 'ref_PN', 'ref_efetiva_ON', 'ref_efetiva_PN', 'pub_ON', 'pub_PN',
+          'n_eventos_ON', 'n_eventos_PN', 'n_fluxos_ON', 'n_fluxos_PN', 'n_conversoes_ON', 'n_conversoes_PN', 'd', 'quantidade_comprovada_completa', 'pn_sem_divisao_publicada',
+          'emitidas_ON', 'emitidas_PN', 'tes_ON', 'tes_PN', 'circ_ON', 'circ_PN', 'escala_x1000_ON', 'escala_x1000_PN', 'recon_categoria_ON', 'recon_categoria_PN', 'q_PN_total']
+         + [f'estimada_{k}' for k in CLASSES] + [f'q_{k}' for k in CLASSES])
+for nome in TAB:
+    cls[nome] = pl.read_parquet(O / f'classes_{nome}.parquet').filter(c('company_id').is_in(cias) & (c('finalidade') == 'mensal'))
+    t = pl.scan_parquet(TAB[nome]).filter(c('company_id').is_in(cias) & (c('finalidade') == 'mensal')).select(['company_id', 'ano_mes'] + dcols).collect()
+    qd[nome] = {(r['company_id'], r['ano_mes']): r for r in t.iter_rows(named=True)}
+def detalhe(nome, cid, am):
+    g = cls[nome].filter((c('company_id') == cid) & (c('ano_mes') == am))
+    m = g.filter(c('origem').is_in(MUDA) & (c('preco_novo') != c('p_hoje')))
+    return g, m, sorted((r['classe'], r['origem'], round(r['p_hoje'], 4), round(r['preco_novo'], 4)) for r in m.iter_rows(named=True))
+linhas = []
+for r in u.sort('company_id', 'ano_mes').iter_rows(named=True):
+    cid, am, cod = r['company_id'], r['ano_mes'], r['company_id'][-6:]
+    nome = 'v15_3' if r['lista_v15_3'] else 'v2_24_bruta'
+    g, mud, det = detalhe(nome, cid, am)
+    outra = 'v2_24_bruta' if nome == 'v15_3' else 'v15_3'
+    det_outra = detalhe(outra, cid, am)[2] if (r['lista_v15_3'] and r['lista_v2_24_bruta']) else None
+    t = qd[nome][(cid, am)]
+    t2 = qd[outra].get((cid, am)) or {}
+    me = g['me_documental'][0]
+    liq_rows = g.filter(c('mais_liquida'))
+    liq = liq_rows.row(0, named=True) if liq_rows.height else {'classe': None, 'series': '', 'p_atual': None, 'ultimo_preco': None, 'dias_no_mes': 0}
+    ref = g['preco_de_referencia'][0]
+    jan = [mes(am, -i) for i in range(11, -1, -1)]
+    fim = t['d']
+    ems = sorted({s[:4] for x in g['series'].to_list() for s in (x or '').split(',') if s})
+    dj = d.filter(c('em').is_in(ems) & c('mes').is_in(jan))
+    liq_series = [s for s in (liq['series'] or '').split(',') if s]
+    proprio = all(o == 'passa_a_preco_proprio' for _, o, _, _ in det)
+    usadas = set(liq_series) | {s for x in mud['series'].to_list() for s in (x or '').split(',') if s}
+    fat = sorted(set(dj.filter(c('serie').is_in(list(usadas)))['fatcot'].to_list()))
+    a_ok = fat == [1]
+    # (b) a referência é o preço que a regra mede para a classe mais líquida (do mês, ou o último da janela)
+    b1 = proprio or (ref is not None and any(x is not None and abs(ref - x) < 0.005 for x in (liq['p_atual'], liq['ultimo_preco'])))
+    liq_neg_mes = (liq['dias_no_mes'] or 0) > 0
+    b2 = proprio or liq_neg_mes
+    c_ok = all(tipo_ok(x['classe'], [s for s in (x['series'] or '').split(',') if s]) for x in mud.iter_rows(named=True)) and (proprio or tipo_ok(liq['classe'] or '', liq_series))
+    units = dj.filter(c('codisi').str.slice(6, 3) == 'CDA')
+    unit_txt = ';'.join(f"{a} {n} pregões" for a, n in units.group_by('codneg').len().sort('codneg').iter_rows())
+    d_ok = proprio or units.height == 0
+    mesmo_doc = t['doc_ON'] is not None and t['doc_ON'] == t['doc_PN'] and t['ref_efetiva_ON'] == t['ref_efetiva_PN']
+    recon = sum((t[k] or 0) for k in ('n_eventos_ON', 'n_eventos_PN', 'n_fluxos_ON', 'n_fluxos_PN', 'n_conversoes_ON', 'n_conversoes_PN'))
+    usam = [x['classe'] for x in mud.iter_rows(named=True)] + ([] if proprio else [liq['classe']])
+    fracionaria = sorted(k for k in set(usam) if abs((t.get('q_' + k) or 0) - round(t.get('q_' + k) or 0)) > 1e-6)
+    comprovada = t['quantidade_comprovada_completa'] is True
+    e_ok = bool(mesmo_doc and recon == 0 and comprovada and not fracionaria)
+    ref_doc = min(x for x in (t['ref_efetiva_ON'], t['ref_efetiva_PN']) if x is not None) if (t['ref_efetiva_ON'] or t['ref_efetiva_PN']) else None
+    marc = dj.filter(c('em').is_in(ems) & c('marca').str.contains('^E.*[GBXC]') & (c('data') <= fim))
+    marc_jan = sorted({f"{a} {m} {x}" for a, m, x in marc.group_by('codneg', 'marca').agg(c('data').min()).iter_rows()})
+    depois = marc.filter(c('data') > ref_doc) if ref_doc is not None else marc
+    marc_depois = sorted({f"{a} {m} {x}" for a, m, x in depois.group_by('codneg', 'marca').agg(c('data').min()).iter_rows()})
+    f_ok = ref_doc is not None and depois.height == 0
+    ano = int(am[:4])
+    npn = sum(1 for k in CLASSES[2:] if (t.get('q_' + k) or 0) > 0)
+    def tem_linha(fy, k):
+        if k == 'ON':
+            return fy.filter(c('especie').str.starts_with('Ordin')).height > 0
+        pref = fy.filter(c('especie').str.starts_with('Prefer'))
+        if not pref.height:
+            return False
+        if k == 'PN' or npn <= 1 and pref.filter(c('classe').fill_null('') != '').height == 0:
+            return True
+        return pref.filter(c('classe').fill_null('').str.ends_with('Classe ' + k[-1])).height > 0
+    precisa = sorted(set(k for k in usam if k) | ({'ON'} if proprio else set()) | ({'PN'} if proprio and not any(k.startswith('PN') for k in usam) else set()))
+    cand = []
+    for y in (str(ano), str(ano - 1)):
+        fy = fre.filter((c('company_id') == cid) & (c('ano_zip') == y))
+        if fy.height and all(tem_linha(fy, k) for k in precisa):
+            f0 = fy.sort(c('versao').cast(pl.Int64), descending=True).row(0, named=True)
+            cand.append({'ano': y, 'id_doc': f0['id_doc'], 'versao': f0['versao'], 'dt_receb': f0['dt_receb'], 'arquivo': fre_sha[y]['arquivo'], 'sha256': fre_sha[y]['sha256']})
+    ate_o_mes = [x for x in cand if x['dt_receb'][:7] <= am]
+    fre_doc = (ate_o_mes or cand or [None])[0]
+    if fre_doc is None:
+        h_cat, h_nota = 'sem_fre', f"sem FRE de {ano} ou {ano - 1} com o direito das classes da troca ({', '.join(precisa)}) na tabela direito_acao"
+    else:
+        h_cat, h_nota = categoria_fre(cod, fre_doc['ano'])
+    props = []
+    for x in mud.iter_rows(named=True):
+        ser = [s for s in (x['series'] or '').split(',') if s]
+        dm = dj.filter(c('serie').is_in(ser))
+        no_mes = dm.filter(c('mes') == am)
+        props.append({'classe': x['classe'], 'origem': x['origem'], 'q': x['q'], 'p_hoje': x['p_hoje'], 'preco_novo': x['preco_novo'], 'meses': x['meses_anteriores_com_negocio'],
+                      'codneg': '/'.join(sorted(set(dm['codneg'].to_list()))), 'negocios_mes': int(no_mes['totneg'].sum()), 'acoes_mes': int(no_mes['quatot'].sum()),
+                      'ultimo_negocio': str(dm['data'].max()) if dm.height else '', 'estimada': t.get('estimada_' + x['classe']),
+                      'preco_e_negocio_da_janela': bool(dm.filter((c('preult') * 100).round(0) == round(x['p_hoje'] * 100)).height)})
+    delta = sum(x['q'] * (x['preco_novo'] - x['p_hoje']) for x in props)
+    carregado = any(x['negocios_mes'] == 0 and x['origem'] == 'passa_a_preco_da_mais_liquida' for x in props)
+    falhas = []
+    if cod == '008672' and h_cat == 'EM':
+        grupo, sub = '1', 'razao_economica_documentada'
+        motivo = f"O FRE {fre_doc['id_doc']} diz que a PN recebe 3 vezes o valor pago a cada ON. A linha fica como está."
+    elif not b1 or not c_ok or not d_ok:
+        grupo = '1b'
+        sub = 'serie_da_b3_casada_com_a_classe_errada' if not c_ok else 'unit_negocia_e_a_referencia_e_a_acao' if not d_ok else 'referencia_nao_e_a_classe_mais_liquida_medida'
+        motivo = {'serie_da_b3_casada_com_a_classe_errada': f"A série da B3 casada pelo preço não é do tipo da classe (mais líquida {liq['classe']}: {liq['series']}). A medida de liquidez não vale.",
+                  'unit_negocia_e_a_referencia_e_a_acao': f"A unit do emissor negocia na janela ({unit_txt}); o preço de referência da linha ({ref}) é o de uma ação. "
+                                                          "Sem documento da composição da unit, a troca não é a da regra.",
+                  'referencia_nao_e_a_classe_mais_liquida_medida': f"O preço de referência ({ref}) não é o da classe que o motor mediu como mais líquida ({liq['classe']})."}[sub] + " A linha fica como está."
+    else:
+        if not a_ok: falhas.append('a_fator_de_cotacao')
+        if not b2: falhas.append('b2_mais_liquida_sem_negocio_no_mes')
+        if not e_ok: falhas.append('e_documentos_diferentes' if not mesmo_doc else 'e_quantidade_reconstruida' if recon else 'e_quantidade_fracionaria' if fracionaria else 'e_nao_comprovada_completa')
+        if not f_ok: falhas.append('f_marcador_depois_do_documento')
+        if h_cat != 'E1': falhas.append('h_sem_fre' if h_cat == 'sem_fre' else 'h_texto_nao_informa' if h_cat == 'EU' else 'h_multiplo')
+        grupo, sub = ('3', 'falta_prova') if falhas else ('2', 'mesma_base_por_acao_provada')
+        motivo = ''
+    anos_cot = sorted({m[:4] for m in jan})
+    linhas.append({
+        'company_id': cid, 'ano_mes': am, 'lista_v15_3': r['lista_v15_3'], 'lista_v2_24_bruta': r['lista_v2_24_bruta'], 'origem_na_n': r['origem_na_n'], 'grupo_n': r['grupo_n'],
+        'tabela_medida': nome, 'detalhe_igual_nas_duas_tabelas': None if det_outra is None else det == det_outra,
+        'caso': 'liquidez_classe_alta_acima_do_limite' if delta > 0 else 'liquidez_classe_queda_acima_do_limite',
+        'me_documental': me, 'variacao': delta / me, 'grupo_criterios': grupo, 'subgrupo_criterios': sub, 'falhas': ';'.join(falhas), 'motivo_1b': motivo,
+        'classes_que_mudam': '; '.join(f"{x['classe']} ({x['codneg']}) {x['origem']} q={x['q']:.0f} {x['p_hoje']:.4f}->{x['preco_novo']:.4f}, {x['meses']} de 11 meses, "
+                                       f"{x['negocios_mes']} negócios no mês, último negócio {x['ultimo_negocio']}" for x in props),
+        'classes_da_troca': ','.join(sorted(set(k for k in usam if k))), 'n_classes_que_mudam': len(props),
+        'mais_liquida': f"{liq['classe']} ({liq['series']}) {liq['p_atual']}", 'preco_de_referencia': ref,
+        'a_fatcot': '/'.join(str(x) for x in fat), 'a_ok': a_ok, 'b1_referencia_e_da_mais_liquida_medida': b1, 'b2_mais_liquida_negociou_no_mes': b2,
+        'c_tipo_do_isin_ok': c_ok, 'd_sem_unit_na_janela': d_ok, 'unit_na_janela': unit_txt,
+        'e_mesmo_documento_sem_reconstrucao': e_ok, 'documento_da_quantidade': f"ON {t['tipo_doc_ON']} {t['doc_ON']} v{t['versao_ON']} {t['ref_efetiva_ON']} | PN {t['tipo_doc_PN']} {t['doc_PN']} v{t['versao_PN']} {t['ref_efetiva_PN']}",
+        'doc_ON': t['doc_ON'], 'doc_PN': t['doc_PN'], 'tipo_doc_ON': t['tipo_doc_ON'], 'tipo_doc_PN': t['tipo_doc_PN'], 'ref_ON': t['ref_ON'], 'ref_PN': t['ref_PN'],
+        'ref_efetiva_ON': t['ref_efetiva_ON'], 'ref_efetiva_PN': t['ref_efetiva_PN'], 'pub_ON': t['pub_ON'], 'pub_PN': t['pub_PN'],
+        'n_reconstrucoes': recon, 'recon_detalhe': ' '.join(f"{k}={t[k]}" for k in ('n_eventos_ON', 'n_eventos_PN', 'n_fluxos_ON', 'n_fluxos_PN', 'n_conversoes_ON', 'n_conversoes_PN') if t[k]),
+        'quantidade_comprovada_completa': comprovada, 'classes_com_quantidade_fracionaria': ','.join(fracionaria),
+        **{f'q_{k}': t.get('q_' + k) for k in CLASSES}, **{f'q_{k}_outra_tabela': t2.get('q_' + k) for k in CLASSES},
+        **{f'{x}_{k}': t.get(f'{x}_{k}') for x in ('emitidas', 'tes', 'circ', 'escala_x1000', 'recon_categoria') for k in ('ON', 'PN')},
+        'f_sem_marcador_depois_do_documento': f_ok, 'marcadores_na_janela': '; '.join(marc_jan), 'marcadores_depois_do_documento': '; '.join(marc_depois),
+        'h_fre_categoria': h_cat, 'h_fre_sub': '' if h_cat != 'E1' else 'prioridade_ou_minimo_sobre_o_capital' if 'prioridade' in h_nota else 'igual_ou_10_por_cento', 'h_fre_nota': h_nota,
+        'fre_documento': '' if fre_doc is None else f"FRE {fre_doc['id_doc']} v{fre_doc['versao']} ref {fre_doc['ano']} recebido {fre_doc['dt_receb']} ({fre_doc['arquivo']})",
+        'fre_sha256': '' if fre_doc is None else fre_doc['sha256'], 'fre_recebido_depois_do_mes': None if fre_doc is None else fre_doc['dt_receb'][:7] > am,
+        'cotahist_arquivos': ';'.join(cot_idx[a]['arquivo'] for a in anos_cot), 'cotahist_sha256': ';'.join(cot_idx[a]['sha256'] for a in anos_cot),
+        'preco_proprio_carregado_sem_marca_estimada': carregado, 'preco_proprio_e_negocio_da_janela': all(x['preco_e_negocio_da_janela'] for x in props),
+        'ja_decidida_erro_provado': (cid, am) in erro_provado, 'companhia_com_regra_estrutural_desde': estr.get(cid, ''), 'formacao_da_base_viva': (cid, am) in form,
+        'props_json': json.dumps(props, ensure_ascii=False, default=str), 'fim_do_mes': str(fim)})
+ev = pl.DataFrame(linhas, infer_schema_length=None)
+ev.write_parquet(O / 'criterios_uniao_atual.parquet'); ev.drop('props_json').write_csv(O / 'criterios_uniao_atual.csv')
+pl.Config.set_tbl_rows(80); pl.Config.set_fmt_str_lengths(80); pl.Config.set_tbl_width_chars(220)
+print(ev.group_by('grupo_criterios', 'subgrupo_criterios').agg(pl.len().alias('linhas'), c('company_id').n_unique().alias('cias'), c('formacao_da_base_viva').sum().alias('form')).sort('grupo_criterios'))
+print(ev.filter(c('grupo_criterios') == '3').group_by('falhas').len().sort('len', descending=True))
+print(ev.group_by('origem_na_n', 'grupo_criterios').len().sort('origem_na_n', 'grupo_criterios'))
+print('detalhe igual nas duas', dict(ev.group_by('detalhe_igual_nas_duas_tabelas').len().iter_rows()))
+print('pico MB', round(psutil.Process().memory_info().peak_wset / 2**20, 1))

@@ -1,0 +1,106 @@
+"""Parte O, passo 1: a lista atual da trava da liquidez da classe, com o código do master público (3d3fce38, regra liquidez_classe_20261209c,
+liquidez_conferida.json com as 81 da N), nas duas tabelas (v15.3 e FF3 2.24 bruta), com a COTAHIST com especi da N3.
+Controle: os casos têm de ser iguais aos da N7 (PR 27 em 1ec41ac; o master só muda dias_janela, que a regra em vigor não usa).
+Depois: a união das duas listas, de onde veio cada linha na N (grupo 3, outro grupo, nova), o destino das linhas da N que saíram da trava,
+e a extração da COTAHIST (FATCOT, ESPECI, QUATOT) de todos os papéis dos emissores da união.
+Só leitura: saídas em C:/motor_execucoes/trava_provas_20261210/saida."""
+import glob, importlib.util, io, json, subprocess, zipfile
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210')
+OUT = B / 'saida'; OUT.mkdir(exist_ok=True)
+MOTOR = B / 'motor'
+N7 = Path('C:/motor_execucoes/conferencia_20261209_k3n4/saida/parte_n7')
+PC = B / 'repo/data/audits/conferencia_20261209/pc'
+COT = Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet')
+commit = subprocess.run(['git', '-C', str(MOTOR), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+assert commit.startswith('3d3fce38'), commit
+spec = importlib.util.spec_from_file_location('lc_master', MOTOR / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+REGRAS = MOTOR / 'data/live/capitalizacao'
+regra = lc.ler_regra(REGRAS)
+assert regra['version'] == 'liquidez_classe_20261209c' and regra['MAIS_LIQUIDA_POR'] == 'volume_sem_o_maior_pregao', regra
+conf = lc.ler_conferidas(REGRAS)
+prop_n = {(e['company_id'], e['ano_mes']) for e in json.loads((PC / 'parte_n/proposta_liquidez_conferida.json').read_text('utf8'))['conferidas']}
+assert set(conf) == prop_n and len(conf) == 81, 'liquidez_conferida.json do master não é a lista das 81 da N'
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+K = ['company_id', 'ano_mes']
+cot = lc.ler_cotacoes(COT)
+res = {'commit_motor': commit, 'regra': regra['version'], 'MAIS_LIQUIDA_POR': regra['MAIS_LIQUIDA_POR'], 'conferidas': len(conf), 'tabelas': {}, 'controle_n7': {}}
+listas = {}
+for nome, p in TAB.items():
+    tab = pl.read_parquet(p)
+    classes, mapa = lc.medir(tab, cot, regra)
+    classes.write_parquet(OUT / f'classes_{nome}.parquet'); mapa.write_parquet(OUT / f'mapa_{nome}.parquet')
+    for lista, cf in (('com_lista', conf), ('sem_lista', None)):
+        fix, casos = lc.decisoes(classes, regra, conferidas=cf)
+        fix.write_parquet(OUT / f'fix_{lista}_{nome}.parquet'); casos.write_parquet(OUT / f'casos_{lista}_{nome}.parquet')
+        res['tabelas'][f'{nome}_{lista}'] = lc.contagens(classes, fix, casos, mapa)
+        c7 = pl.read_parquet(N7 / f'casos_PR_{lista}_{nome}.parquet')
+        f7 = pl.read_parquet(N7 / f'fix_PR_{lista}_{nome}.parquet')
+        res['controle_n7'][f'{nome}_{lista}'] = {'casos_iguais': casos.sort(casos.columns).equals(c7.sort(c7.columns)),
+                                                  'fix_iguais': fix.sort(fix.columns).equals(f7.sort(f7.columns))}
+    casos = pl.read_parquet(OUT / f'casos_com_lista_{nome}.parquet').filter(c('caso').is_in(TRAVA))
+    listas[nome] = casos.select(*K, c('caso').alias(f'caso_{nome}'), c('me_documental').alias(f'me_{nome}'))
+    res['tabelas'][nome + '_trava'] = {k: n for k, n in casos.group_by('caso').len().sort('caso').iter_rows()}
+    print(nome, res['tabelas'][nome + '_trava'], round(psutil.Process().memory_info().rss / 2**20), 'MB', flush=True)
+    del tab, classes, mapa
+assert all(v['casos_iguais'] for v in res['controle_n7'].values()), res['controle_n7']
+u = (listas['v15_3'].join(listas['v2_24_bruta'], on=K, how='full', coalesce=True)
+     .with_columns(lista_v15_3=c('caso_v15_3').is_not_null(), lista_v2_24_bruta=c('caso_v2_24_bruta').is_not_null()).sort(K))
+# de onde veio cada linha na N
+n = pl.read_csv(PC / 'parte_n/classificacao_trava.csv', infer_schema_length=0).select(*K, c('grupo').alias('grupo_n'), c('subgrupo').alias('subgrupo_n'))
+u = u.join(n, on=K, how='left').with_columns(
+    origem_na_n=pl.when(c('grupo_n').is_null()).then(pl.lit('nova')).when(c('grupo_n') == '3').then(pl.lit('grupo_3_da_n'))
+    .otherwise(pl.lit('outro_grupo_da_n')))
+assert u.filter(pl.concat_str(K, separator='|').is_in([f'{a}|{b}' for a, b in prop_n])).height == 0, 'linha das 81 de volta na trava'
+u.write_parquet(OUT / 'uniao_trava_atual.parquet')
+res['uniao'] = {'linhas': u.height, 'companhias': u['company_id'].n_unique(), 'nas_duas': u.filter(c('lista_v15_3') & c('lista_v2_24_bruta')).height,
+                'so_v15_3': u.filter(c('lista_v15_3') & ~c('lista_v2_24_bruta')).select(K).rows(),
+                'so_v2_24': u.filter(~c('lista_v15_3') & c('lista_v2_24_bruta')).select(K).rows(),
+                'por_origem_na_n': {f'{a} {b or ""}'.strip(): x for a, b, x in u.group_by('origem_na_n', 'grupo_n').len().sort('origem_na_n', 'grupo_n').iter_rows()}}
+# as linhas da N que não estão mais na trava: o que viraram (fora das 81)
+fixes = {nome: pl.read_parquet(OUT / f'fix_com_lista_{nome}.parquet').select(*K, '@antes', '@depois') for nome in TAB}
+casos_all = {nome: pl.read_parquet(OUT / f'casos_com_lista_{nome}.parquet').select(*K, 'caso') for nome in TAB}
+sairam = n.join(u, on=K, how='anti').filter(~pl.concat_str(K, separator='|').is_in([f'{a}|{b}' for a, b in prop_n]))
+dest = []
+for r in sairam.iter_rows(named=True):
+    d = {**r}
+    for nome in TAB:
+        f = fixes[nome].filter((c('company_id') == r['company_id']) & (c('ano_mes') == r['ano_mes']))
+        cs = casos_all[nome].filter((c('company_id') == r['company_id']) & (c('ano_mes') == r['ano_mes']))['caso'].to_list()
+        d[f'destino_{nome}'] = (f"mudada {f['@antes'][0]:.0f} -> {f['@depois'][0]:.0f} ({f['@depois'][0] / f['@antes'][0] - 1:+.1%})" if f.height
+                                else ('caso ' + ','.join(cs)) if cs else 'intocada')
+    dest.append(d)
+dest = pl.DataFrame(dest, infer_schema_length=None)
+dest.write_csv(OUT / 'o_1_linhas_da_n_que_sairam_da_trava.csv')
+res['linhas_da_n_fora_das_81_que_sairam_da_trava'] = {'linhas': dest.height, 'por_grupo_n': {k: x for k, x in dest.group_by('grupo_n').len().sort('grupo_n').iter_rows()},
+                                                      'destino_v15_3': {k: x for k, x in dest.with_columns(c('destino_v15_3').str.split(' ').list.first()).group_by('destino_v15_3').len().iter_rows()}}
+# COTAHIST (FATCOT, ESPECI, QUATOT) de todos os papéis dos emissores da união
+cias = u['company_id'].unique().to_list()
+emissores = set()
+for nome in TAB:
+    m = pl.read_parquet(OUT / f'mapa_{nome}.parquet').filter(c('company_id').is_in(cias) & c('aceita'))
+    emissores |= {s[:4] for s in m['serie'].to_list()}
+cols = {k: [] for k in ('data', 'codbdi', 'codneg', 'tpmerc', 'nomres', 'especi', 'preult', 'totneg', 'quatot', 'voltot', 'fatcot', 'codisi', 'dismes')}
+for zp in sorted(glob.glob('C:/motor_execucoes/cotahist_20261208/COTAHIST_A20*.ZIP')):
+    z = zipfile.ZipFile(zp)
+    nomes = [x for x in z.namelist() if x.upper().startswith('COTAHIST')]
+    assert len(nomes) == 1, nomes
+    with z.open(nomes[0]) as f:
+        for l in io.TextIOWrapper(f, encoding='latin1'):
+            if l[:2] != '01' or l[24:27] != '010' or l[232:236] not in emissores:
+                continue
+            cols['data'].append(l[2:10]); cols['codbdi'].append(l[10:12]); cols['codneg'].append(l[12:24].strip()); cols['tpmerc'].append(l[24:27])
+            cols['nomres'].append(l[27:39].strip()); cols['especi'].append(l[39:49].strip()); cols['preult'].append(int(l[108:121]) / 100)
+            cols['totneg'].append(int(l[147:152])); cols['quatot'].append(int(l[152:170])); cols['voltot'].append(int(l[170:188]) / 100)
+            cols['fatcot'].append(int(l[210:217])); cols['codisi'].append(l[230:242].strip()); cols['dismes'].append(int(l[242:245]))
+d = pl.DataFrame(cols).with_columns(c('data').str.strptime(pl.Date, '%Y%m%d'))
+d.write_parquet(OUT / 'cotahist_emissores_trava_atual.parquet')
+res['cotahist'] = {'emissores': sorted(emissores), 'pregoes': d.height}
+res['pico_memoria_mb'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(OUT / 'resumo_o_1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps({k: res[k] for k in ('controle_n7', 'uniao', 'linhas_da_n_fora_das_81_que_sairam_da_trava', 'pico_memoria_mb')}, ensure_ascii=False, indent=1, default=str))

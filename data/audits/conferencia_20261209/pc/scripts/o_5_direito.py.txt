@@ -1,0 +1,115 @@
+"""Parte O, passo 5 (critério h, direito entre as classes): para cada linha da união cujo FRE do ano ou do anterior não traz o direito das
+classes da troca (ou cujo texto não informa), procura o FRE de outro ano que traga o direito de cada classe da troca, sem múltiplo, e lista,
+pelo IPE dos dados abertos, toda assembleia e entrega de estatuto entre a data de recebimento desse FRE e o fim do mês da linha (ou entre o
+fim do mês e o FRE, quando ele é posterior).
+
+Regra, igual para todas as companhias:
+- Pela Lei 6.404 (arts. 132 e 135), só a assembleia geral extraordinária reforma o estatuto (a AGO não). Contam como possível mudança de
+  estatuto, na janela: (1) toda entrega da categoria Estatuto Social; (2) toda AGE, AGO/E ou assembleia especial de preferencialistas (AGESP)
+  com reunião (Data_Referencia) na janela, cujo assunto esteja em branco ou fale de estatuto, ações, espécies e classes, direitos, conversão,
+  capital, grupamento, desdobramento, bonificação, resgate, incorporação, cisão ou fusão. AGE com assunto só de outra matéria (eleição,
+  remuneração, contratos, debêntures) não conta.
+- Janela sem nenhuma entrada dessas: o direito do FRE vale para a linha (tipo_de_prova_h = fre_de_outro_ano_sem_reforma_no_ipe).
+- Com alguma: a linha fica sem prova, e os links do RAD dessas entregas vão à lista (não são abertos: o download do RAD está em curso).
+- Fato relevante não reforma estatuto; os da janela são listados só para leitura.
+Leitura do texto: a da N (n_4) e da O (o_3). 012696 (Sansuy): a N a pôs em "não informa" porque o FRE que ela usava não existia; o FRE 2021 e
+o 2022 escrevem o direito da PNA (dividendo mínimo prioritário de 25% do lucro) e da PNB (6% ao ano sobre o capital da classe), sem múltiplo
+por ação: entra como "sem múltiplo, prioridade em dividendo mínimo", como as outras companhias assim."""
+import json, re
+from datetime import date, timedelta
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'
+import importlib.util
+spec = importlib.util.spec_from_file_location('o3', B / 'scripts/o_3_classificar.py')  # só os conjuntos de leitura (o_3 não roda: só as constantes)
+src = (B / 'scripts/o_3_classificar.py').read_text('utf8')
+E1 = eval(re.search(r"^E1 = (\{.*?\})\n", src, re.S | re.M).group(1)); EU = eval(re.search(r"^EU = (\{.*?\})\n", src, re.M).group(1))
+E1B = eval(re.search(r"^E1B = (\{.*?\})\n", src, re.M).group(1))
+E1 = E1 | {'012696'}; EU = EU - {'012696'}; E1B = E1B | {'012696'}
+ev = pl.read_parquet(O / 'criterios_uniao_atual.parquet')
+fre = pl.read_csv(O / 'fre_direito_acao.csv', infer_schema_length=0)
+fre_sha = json.loads((O / 'fre_zips_sha256.json').read_text('utf8'))['zips']
+ipe = pl.read_parquet(O / 'ipe_uniao.parquet')
+ipe_sha = json.loads((B / 'baixados/ipe_sha256.json').read_text('utf8'))
+REL = re.compile(r'(?i)estatut|reforma|altera|a[çc][õo]es|preferenc|ordin[áa]ri|convers|grupament|desdobr|bonific|direito|classe|capital|resgat|incorpora|cis[ãa]o|fus[ãa]o|unit')
+CLASSES = ('ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND')
+def fim_mes(am):
+    y, m = int(am[:4]), int(am[5:7])
+    return (date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)).isoformat()
+def tem_linha(fy, k, npn):
+    if k == 'ON':
+        return fy.filter(c('especie').str.starts_with('Ordin')).height > 0
+    pref = fy.filter(c('especie').str.starts_with('Prefer'))
+    if not pref.height:
+        return False
+    if k == 'PN' or npn <= 1 and pref.filter(c('classe').fill_null('') != '').height == 0:
+        return True
+    return pref.filter(c('classe').fill_null('').str.ends_with('Classe ' + k[-1])).height > 0
+def janela_ipe(cid, de, ate):
+    """Entregas do IPE que podem reformar o estatuto com data em (de, ate], e os fatos relevantes da janela."""
+    j = ipe.filter((c('company_id') == cid) & (pl.coalesce(c('Data_Referencia').replace('', None), c('Data_Entrega')) > de)
+                   & (pl.coalesce(c('Data_Referencia').replace('', None), c('Data_Entrega')) <= ate))
+    out, fatos = [], []
+    for r in j.sort('Data_Referencia', 'Data_Entrega').iter_rows(named=True):
+        cat, tipo, assunto = r['Categoria'], r['Tipo'] or '', (r['Assunto'] or '').strip()
+        item = {'data_referencia': r['Data_Referencia'], 'data_entrega': r['Data_Entrega'], 'categoria': cat, 'tipo': tipo, 'especie': r['Especie'],
+                'assunto': assunto, 'protocolo': r['Protocolo_Entrega'], 'versao': r['Versao'], 'link': r['Link_Download'], 'ipe_zip': f"ipe_cia_aberta_{r['ano_zip']}.zip"}
+        if cat == 'Estatuto Social':
+            out.append(item | {'por_que_conta': 'entrega de estatuto social'})
+        elif cat == 'Assembleia' and tipo in ('AGE', 'AGO/E', 'AGESP'):
+            if not assunto or REL.search(assunto):
+                out.append(item | {'por_que_conta': f'{tipo} com assunto ' + ('em branco' if not assunto else 'sobre estatuto, ações ou capital')})
+        elif cat == 'Fato Relevante':
+            fatos.append(item)
+    return out, fatos
+linhas = []
+for r in ev.filter(c('h_fre_categoria') != 'E1').iter_rows(named=True):
+    cid, am, cod = r['company_id'], r['ano_mes'], r['company_id'][-6:]
+    fim = fim_mes(am)
+    usam = [k for k in r['classes_da_troca'].split(',') if k]
+    npn = sum(1 for k in CLASSES[2:] if (r.get('q_' + k) or 0) > 0)
+    precisa = sorted(set(usam))
+    cands = []
+    for y in sorted(fre.filter(c('company_id') == cid)['ano_zip'].unique().to_list()):
+        fy = fre.filter((c('company_id') == cid) & (c('ano_zip') == y))
+        if all(tem_linha(fy, k, npn) for k in precisa):
+            f0 = fy.sort(c('versao').cast(pl.Int64), descending=True).row(0, named=True)
+            cands.append({'ano': y, 'id_doc': f0['id_doc'], 'versao': f0['versao'], 'dt_receb': f0['dt_receb'], 'arquivo': fre_sha[y]['arquivo'], 'sha256': fre_sha[y]['sha256']})
+    cat = 'E1' if cod in E1 else 'EU' if cod in EU else 'EU'
+    antes = [x for x in cands if x['dt_receb'] <= fim]
+    depois = [x for x in cands if x['dt_receb'] > fim]
+    doc = antes[-1] if antes else (depois[0] if depois else None)
+    base = {'company_id': cid, 'ano_mes': am, 'falhas_o3': r['falhas'], 'classes_da_troca': r['classes_da_troca'], 'leitura_do_texto': cat,
+            'anos_fre_com_as_classes': ','.join(x['ano'] for x in cands)}
+    if doc is None:
+        linhas.append(base | {'tipo_de_prova_h': 'sem_prova_nenhum_fre_traz_as_classes', 'fre_documento': '', 'fre_sha256': '', 'janela': '', 'n_entregas_que_contam': None,
+                              'entregas_que_contam': '[]', 'fatos_relevantes_na_janela': '[]'})
+        continue
+    de, ate = (doc['dt_receb'], fim) if doc['dt_receb'] <= fim else (fim, doc['dt_receb'])
+    conta, fatos = janela_ipe(cid, de, ate)
+    if conta and antes and depois:
+        # a janela até o FRE anterior tem possível reforma: vale o FRE posterior mais próximo, se a janela até ele estiver limpa (mesma regra)
+        de2, ate2 = fim, depois[0]['dt_receb']
+        conta2, fatos2 = janela_ipe(cid, de2, ate2)
+        if not conta2:
+            doc, de, ate, conta, fatos = depois[0], de2, ate2, conta2, fatos2
+    if cat != 'E1':
+        tipo = 'sem_prova_texto_nao_informa'
+    elif conta:
+        tipo = 'sem_prova_possivel_reforma_do_estatuto_na_janela'
+    else:
+        tipo = 'fre_de_outro_ano_sem_reforma_no_ipe'
+    linhas.append(base | {'tipo_de_prova_h': tipo, 'fre_documento': f"FRE {doc['id_doc']} v{doc['versao']} ref {doc['ano']} recebido {doc['dt_receb']} ({doc['arquivo']})",
+                          'fre_sha256': doc['sha256'], 'fre_recebido_depois_do_mes': doc['dt_receb'] > fim, 'janela': f'{de} a {ate}',
+                          'h_fre_sub': '' if cat != 'E1' else 'prioridade_ou_minimo_sobre_o_capital' if cod in E1B else 'igual_ou_10_por_cento',
+                          'n_entregas_que_contam': len(conta), 'entregas_que_contam': json.dumps(conta, ensure_ascii=False),
+                          'fatos_relevantes_na_janela': json.dumps(fatos, ensure_ascii=False),
+                          'ipe_zips': ';'.join(sorted({f"ipe_cia_aberta_{y}.zip" for y in range(int(de[:4]), int(ate[:4]) + 1)})),
+                          'ipe_sha256': ';'.join(ipe_sha[str(y)]['sha256'] for y in range(int(de[:4]), int(ate[:4]) + 1))})
+h = pl.DataFrame(linhas, infer_schema_length=None)
+h.write_parquet(O / 'direito_h.parquet')
+pl.Config.set_tbl_rows(80); pl.Config.set_tbl_width_chars(240); pl.Config.set_fmt_str_lengths(70)
+print(h.group_by('company_id', 'tipo_de_prova_h', 'fre_documento', 'n_entregas_que_contam').agg(pl.len(), c('ano_mes').str.join(' ')).sort('company_id'))
+print(h.group_by('tipo_de_prova_h').len())
+print('pico MB', round(psutil.Process().memory_info().peak_wset / 2**20, 1))

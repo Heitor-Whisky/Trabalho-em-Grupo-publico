@@ -328,10 +328,12 @@ def test_classe_sem_preco_na_linha_e_sem_marca_de_estimada_nao_e_trocada():
     assert lq.decisoes(classes, REGRA)[0].filter(set_).height == 0
 
 
-def test_as_linhas_liberadas_com_o_fre_sao_as_81_da_conferencia_de_09_12():
-    """Decisão do pesquisador de 09/12/2026 (cartão "FRE de qualquer data"): as linhas da trava com a mesma base por ação provada pelo FRE."""
+def test_as_linhas_liberadas_sao_as_81_da_conferencia_n_e_as_59_da_conferencia_o():
+    """Decisão do pesquisador de 09/12/2026 (cartão "FRE de qualquer data"): as linhas da trava com a mesma base por ação provada pelo FRE.
+    Conferência O (10/12/2026): mais 59 linhas de 13 companhias, com o direito pelo FRE de outro ano sem reforma no IPE ou a quantidade
+    confirmada pelo FRE ou pelo ITR/DFP."""
     livres = lq.ler_conferidas(ROOT / "data/live/capitalizacao")
-    assert len(livres) == 81 and len({cid for cid, _ in livres}) == 22
+    assert len(livres) == 140 and len({cid for cid, _ in livres}) == 25
     assert all("FRE" in e["documento"] and len(e["sha256"]) == 64 for e in livres.values())
 
 
