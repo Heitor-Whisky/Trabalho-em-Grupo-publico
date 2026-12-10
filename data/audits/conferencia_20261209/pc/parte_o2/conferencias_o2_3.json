@@ -1,0 +1,331 @@
+{
+ "mes_novo_material": {
+  "linhas": 9,
+  "congeladas_nao_aplicadas": 9,
+  "congeladas_sem_linha": 0,
+  "meses_novos": 0
+ },
+ "mes_novo_com_minima": {
+  "linhas": 14,
+  "congeladas_nao_aplicadas": 14,
+  "congeladas_sem_linha": 0,
+  "meses_novos": 0
+ },
+ "mes_novo_com_sem_efeito": {
+  "linhas": 19,
+  "congeladas_nao_aplicadas": 14,
+  "congeladas_sem_linha": 0,
+  "meses_novos": 2
+ },
+ "falhas_o3_grupo_1": [
+  [
+   "BR_CVM_000094",
+   "b2_mais_liquida_sem_negocio_no_mes;e_quantidade_reconstruida;f_marcador_depois_do_documento / e_quantidade_reconstruida;f_marcador_depois_do_documento"
+  ],
+  [
+   "BR_CVM_008192",
+   "e_quantidade_reconstruida;f_marcador_depois_do_documento"
+  ],
+  [
+   "BR_CVM_011070",
+   "e_quantidade_reconstruida;f_marcador_depois_do_documento"
+  ],
+  [
+   "BR_CVM_012696",
+   "e_quantidade_fracionaria;h_sem_fre"
+  ],
+  [
+   "BR_CVM_014362",
+   "e_quantidade_fracionaria"
+  ],
+  [
+   "BR_CVM_014605",
+   "e_nao_comprovada_completa"
+  ],
+  [
+   "BR_CVM_014869",
+   "e_quantidade_fracionaria"
+  ],
+  [
+   "BR_CVM_017949",
+   "e_quantidade_fracionaria"
+  ]
+ ],
+ "luxm3_2015_03_a_05": [
+  [
+   "2015-04-30",
+   "ON  EDB",
+   10.0
+  ],
+  [
+   "2015-05-13",
+   "ON",
+   11.5
+  ],
+  [
+   "2015-05-14",
+   "ON",
+   9.26
+  ],
+  [
+   "2015-05-25",
+   "ON",
+   10.0
+  ]
+ ],
+ "grupo_2_com_evento": [
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-08",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "PATI4 EBS (mais líquida) 2016-08-23",
+   "ultimo_negocio_mais_liquida": "2016-08-25",
+   "documento": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)"
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-08",
+   "classe": "PN",
+   "resultado": "confirma",
+   "ex": "PATI4 EBS (mais líquida) 2016-08-23",
+   "ultimo_negocio_mais_liquida": "2016-08-25",
+   "documento": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)"
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-10",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "PATI4 EBS (mais líquida) 2016-08-23",
+   "ultimo_negocio_mais_liquida": "2016-10-31",
+   "documento": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)"
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-10",
+   "classe": "PN",
+   "resultado": "confirma",
+   "ex": "PATI4 EBS (mais líquida) 2016-08-23",
+   "ultimo_negocio_mais_liquida": "2016-10-31",
+   "documento": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)"
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-11",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "PATI4 EBS (mais líquida) 2016-08-23",
+   "ultimo_negocio_mais_liquida": "2016-11-22",
+   "documento": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)"
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2016-11",
+   "classe": "PN",
+   "resultado": "confirma",
+   "ex": "PATI4 EBS (mais líquida) 2016-08-23",
+   "ultimo_negocio_mais_liquida": "2016-11-22",
+   "documento": "FRE 64708 v5 (Bonificação aprovado em 2016-08-17)"
+  },
+  {
+   "company_id": "BR_CVM_004146",
+   "ano_mes": "2016-06",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "CTKA4 EG (mais líquida) 2016-04-29",
+   "ultimo_negocio_mais_liquida": "2016-06-30",
+   "documento": "FRE 55773 v2 (Grupamento aprovado em 2016-04-28)"
+  },
+  {
+   "company_id": "BR_CVM_004146",
+   "ano_mes": "2016-06",
+   "classe": "PN",
+   "resultado": "confirma",
+   "ex": "CTKA4 EG (mais líquida) 2016-04-29",
+   "ultimo_negocio_mais_liquida": "2016-06-30",
+   "documento": "FRE 55773 v2 (Grupamento aprovado em 2016-04-28)"
+  },
+  {
+   "company_id": "BR_CVM_004146",
+   "ano_mes": "2016-12",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "CTKA4 EG (mais líquida) 2016-04-29",
+   "ultimo_negocio_mais_liquida": "2016-12-29",
+   "documento": "FRE 55773 v2 (Grupamento aprovado em 2016-04-28)"
+  },
+  {
+   "company_id": "BR_CVM_004146",
+   "ano_mes": "2016-12",
+   "classe": "PN",
+   "resultado": "confirma",
+   "ex": "CTKA4 EG (mais líquida) 2016-04-29",
+   "ultimo_negocio_mais_liquida": "2016-12-29",
+   "documento": "FRE 55773 v2 (Grupamento aprovado em 2016-04-28)"
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2011-08",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "DOHL4 EB (mais líquida) 2011-05-02",
+   "ultimo_negocio_mais_liquida": "2011-08-29",
+   "documento": "FRE 17093 v5 (Desdobramento aprovado em 2011-04-29)"
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2011-08",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "DOHL4 EB (mais líquida) 2011-05-02",
+   "ultimo_negocio_mais_liquida": "2011-08-29",
+   "documento": "FRE 17093 v5 (Desdobramento aprovado em 2011-04-29)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-10",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2015-10-30",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-10",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2015-10-30",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-11",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2015-11-25",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2015-11",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2015-11-25",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-01",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-01-29",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-01",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-01-29",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-02",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-02-25",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-02",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-02-25",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-03",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-03-29",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-03",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-03-29",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-09",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-09-23",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-09",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-09-23",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-10",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-10-26",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-10",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-10-26",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-11",
+   "classe": "ON",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-11-22",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "ano_mes": "2016-11",
+   "classe": "PNA",
+   "resultado": "confirma",
+   "ex": "MWET4 EG (mais líquida) 2015-09-11",
+   "ultimo_negocio_mais_liquida": "2016-11-22",
+   "documento": "FRE 53319 v5 (Grupamento aprovado em 2015-09-10)"
+  }
+ ],
+ "pico_MB": 296.7
+}
