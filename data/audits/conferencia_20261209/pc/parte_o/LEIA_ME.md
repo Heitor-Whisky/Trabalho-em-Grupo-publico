@@ -135,6 +135,16 @@ O motor usa o último preço da janela. Só confirmei esse tratamento; nunca lib
 
 ### Grupo 1 (20 linhas)
 
+> **Errata (parte O2, 09/12/2026):** os efeitos desta tabela estão errados em quatro companhias. A base de cada classe tem de seguir a data
+> do preço dela, e as classes de PN de um mesmo documento valem juntas. Com isso:
+>
+> - 011070: −69%;
+> - 008192: sem erro, e a trava a protege;
+> - 012696 e 014869: efeito zero.
+>
+> Na 014605 e na 000094, o efeito aqui é medido ao preço da classe mais líquida; com o preço de cada classe ele é de +25% e +0,79%.
+> Ver [../parte_o2/LEIA_ME.md](../parte_o2/LEIA_ME.md).
+
 O efeito é a mudança no valor da linha com a quantidade do documento, ao preço da mais líquida, em parte do valor da linha.
 
 | Companhia | Meses | Efeito | O que os documentos mostram |

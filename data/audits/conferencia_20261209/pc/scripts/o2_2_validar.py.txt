@@ -1,0 +1,79 @@
+"""Parte O2, passo 2: valida a proposta com o código do motor, sem gravar nada no motor nem em data/live.
+
+1. O registro do master (data/live/capitalizacao/erro_provado.csv, 372 linhas) mais a proposta, lido por capitalizacao.validar_erro_provado,
+   numa cópia de rascunho (saida_o2/rascunho).
+2. capitalizacao.erro_provado_base_inteira (o passo 1 da base inteira: cadeias, antes igual à linha-base, ainda não aplicável, divergência) nas
+   duas tabelas (v15.3 e FF3 2.24 bruta), e capitalizacao.aplicar_base_inteira com as linhas da camada nova que se aplicam.
+3. A liquidez da classe (liquidez_classe.decisoes, regra em vigor, com as 140 liberadas da branch do PR 30) sobre as classes medidas pelo o_1, com
+   as linhas da camada nova como já decididas, como a base inteira faz (calcular_base_inteira: a liquidez só roda nas linhas não decididas).
+Feito para as três versões da proposta: as linhas com correção material, mais as de correção mínima (014362), e mais as sem efeito."""
+import importlib.util, json, shutil, subprocess, sys
+from pathlib import Path
+import polars as pl, psutil
+
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'; S = B / 'saida_o2'; R = S / 'rascunho'; R.mkdir(exist_ok=True)
+MASTER, TRAVA = B / 'motor_master', B / 'motor_trava'
+sys.path.insert(0, str(MASTER))
+from marketdata.live import capitalizacao as cap  # noqa: E402
+spec = importlib.util.spec_from_file_location('lc_trava', TRAVA / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+CAMADA = 'conferencia_o_20261210'
+TRAVA_CASOS = ('liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite')
+commit = lambda p: subprocess.run(['git', '-C', str(p), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()  # noqa: E731
+
+g1 = pl.read_parquet(S / 'grupo_1_decisao.parquet').select('company_id', 'ano_mes', 'situacao')
+mestre = cap.ler_erro_provado(MASTER / 'data/live/capitalizacao')
+regra = lc.ler_regra(TRAVA / 'data/live/capitalizacao')
+conferidas = lc.ler_conferidas(TRAVA / 'data/live/capitalizacao')
+res = {'commit_master': commit(MASTER), 'commit_branch_pr30': commit(TRAVA), 'registro_master': mestre.height, 'liberadas_da_trava': len(conferidas),
+       'regra_liquidez': regra['version'], 'tolerancia_antes': cap.TOL, 'versoes': {}}
+
+classes = {n: pl.read_parquet(O / f'classes_{n}.parquet') for n in TAB}
+tabelas = {n: pl.read_parquet(p) for n, p in TAB.items()}
+for versao, arq in (('material', 'erro_provado_proposto.csv'), ('com_minima', 'erro_provado_proposto_com_minima.csv'), ('com_sem_efeito', 'erro_provado_proposto_com_sem_efeito.csv')):
+    prop = pl.read_csv(S / arq, infer_schema_length=0)
+    pasta = R / versao; pasta.mkdir(exist_ok=True)
+    pl.concat([mestre, prop]).write_csv(pasta / cap.ERRO_PROVADO)
+    reg = cap.ler_erro_provado(pasta)  # o leitor do motor: colunas, formato, sha256, uma linha por companhia, mês e camada
+    nossas = set(prop.select('company_id', 'ano_mes').iter_rows())
+    rv = {'linhas_propostas': prop.height, 'registro_com_a_proposta': reg.height, 'leitor': 'ok', 'tabelas': {}}
+    for n, tab in tabelas.items():
+        fix, ja, div, futuro = cap.erro_provado_base_inteira(tab, reg)
+        em = lambda f: f.filter(pl.struct('company_id', 'ano_mes').map_elements(lambda s: (s['company_id'], s['ano_mes']) in nossas, return_dtype=pl.Boolean))  # noqa: E731
+        f_n, j_n, d_n, u_n = em(fix), em(ja), em(div), em(futuro)
+        # a camada nova sozinha na linha (nenhuma camada antiga na mesma companhia e mês): o fix é só dela
+        if f_n.filter(~c('@correcao').str.ends_with(CAMADA)).height:
+            raise SystemExit(f'{n}: linha da camada nova em cadeia com camada antiga')
+        cur = cap.aplicar_base_inteira(tab, f_n)
+        dep = dict(((a, b), v) for a, b, v in prop.select('company_id', 'ano_mes', c('depois').cast(pl.Float64)).iter_rows())
+        aplicadas = cur.filter(c('correcao_base_inteira').is_not_null())
+        erro_dep = [(r['company_id'], r['ano_mes']) for r in aplicadas.iter_rows(named=True) if cap._igual(r['me_documental'], dep[(r['company_id'], r['ano_mes'])], cap.TOL) is False]
+        if erro_dep:
+            raise SystemExit(f'{n}: me_documental aplicado diferente do depois em {erro_dep}')
+        decididas = set(f_n.select('company_id', 'ano_mes').iter_rows())
+        _, casos0 = lc.decisoes(classes[n], regra, frozenset(), conferidas)
+        _, casos1 = lc.decisoes(classes[n], regra, decididas, conferidas)
+        caso = lambda cs, k: ','.join(cs.filter((c('company_id') == k[0]) & (c('ano_mes') == k[1]))['caso'].to_list()) or 'fora_da_trava'  # noqa: E731
+        linhas = []
+        for k in sorted(set(g1.select('company_id', 'ano_mes').iter_rows())):
+            status = ('aplica' if k in decididas else 'ja_na_base' if k in set(j_n.select('company_id', 'ano_mes').iter_rows())
+                      else 'ainda_nao_aplicavel' if k in set(u_n.select('company_id', 'ano_mes').iter_rows())
+                      else 'divergente:' + d_n.filter((c('company_id') == k[0]) & (c('ano_mes') == k[1]))['caso'][0] if k in set(d_n.select('company_id', 'ano_mes').iter_rows())
+                      else 'fora_da_proposta')
+            linhas.append({'company_id': k[0], 'ano_mes': k[1], 'situacao_o2': g1.filter((c('company_id') == k[0]) & (c('ano_mes') == k[1]))['situacao'][0],
+                           'registro': status, 'liquidez_sem_o_registro': caso(casos0, k), 'liquidez_com_o_registro': caso(casos1, k)})
+        t0 = casos0.filter(c('caso').is_in(TRAVA_CASOS)).group_by('caso').len().sort('caso').rows()
+        t1 = casos1.filter(c('caso').is_in(TRAVA_CASOS)).group_by('caso').len().sort('caso').rows()
+        rv['tabelas'][n] = {'fix_da_camada': f_n.height, 'ja_na_base': j_n.height, 'divergentes': d_n.select('company_id', 'ano_mes', 'caso', 'me_linha_base', 'antes').rows(),
+                            'ainda_nao_aplicavel': u_n.height, 'divergentes_de_outras_camadas_nesta_tabela': div.height - d_n.height,
+                            'trava_sem_o_registro': dict(t0), 'trava_com_o_registro': dict(t1), 'linhas': linhas}
+        print(versao, n, 'fix', f_n.height, 'div', d_n.height, 'futuro', u_n.height, 'trava', dict(t0), '->', dict(t1))
+    res['versoes'][versao] = rv
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'validacao.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+pl.DataFrame(res['versoes']['com_sem_efeito']['tabelas']['v2_24_bruta']['linhas']).write_csv(S / 'linhas_validacao_2_24.csv')
+pl.DataFrame(res['versoes']['com_sem_efeito']['tabelas']['v15_3']['linhas']).write_csv(S / 'linhas_validacao_v15_3.csv')
+print('pico MB', res['pico_MB'])

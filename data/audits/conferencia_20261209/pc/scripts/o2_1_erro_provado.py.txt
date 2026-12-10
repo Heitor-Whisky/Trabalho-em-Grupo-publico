@@ -1,0 +1,168 @@
+"""Parte O2, passo 1: as 20 linhas do grupo 1 da parte O no esquema do erro_provado.csv (data/live/capitalizacao), sem gravar nada no motor.
+
+Regra, igual para todas as linhas:
+- a quantidade de cada classe da linha só muda quando a parte O provou outra quantidade no documento (resultado outra_quantidade ou
+  quantidade_nova_antes_do_ex); confirma, só com a tesouraria da tabela ou cabe na tesouraria ficam como estão;
+- num grupamento, desdobramento ou bonificação, a base de cada classe é a do preço dela: se o último negócio da classe no mês é anterior ao ex
+  (o primeiro pregão do emissor com marcador B ou G no especi da COTAHIST, a partir da aprovação), vale a quantidade de antes do evento; se é do
+  ex em diante, a de depois (que a linha já tem);
+- o depois é o antes mais a soma, nas classes que mudam, de (quantidade do documento - quantidade da linha) vezes o preço da própria classe na
+  linha (p_classe; sem ele, me_classe / q_classe, o preço que a linha usou);
+- o antes é o me_documental da FF3 2.24 bruta; a v15.3 é comparada e a diferença registrada.
+Saídas em C:/motor_execucoes/trava_provas_20261210/saida_o2."""
+import hashlib, json, re
+from datetime import date
+from pathlib import Path
+import polars as pl, psutil
+
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'; S = B / 'saida_o2'; S.mkdir(exist_ok=True)
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+FRE = Path('C:/motor_execucoes/fre_capital_20261207')
+IPE = B / 'baixados/ipe'
+COTAHIST = Path('C:/motor_execucoes/cotahist_20261208')
+TOL = 1e-6  # o TOL de marketdata/live/capitalizacao.py
+CAMADA = 'conferencia_o_20261210'
+SUFIXO = {'ON': '3', 'PN': '4', 'PNA': '5', 'PNB': '6', 'PNC': '7', 'PND': '8'}
+# o documento do IPE que dá a data efetiva do aumento por subscrição (parte O, data_efetiva): homologação no IPE dos dados abertos
+HOMOLOGACAO = {'BR_CVM_000094': ('2016', '000094IPE131220160304270206-22', 'ata da AGE de 13/12/2016 que homologou o aumento de capital'),
+               'BR_CVM_014605': ('2016', '014605IPE241120160104269810-63', 'ata da reunião do conselho de 24/11/2016 que homologou o aumento de capital')}
+
+sha_cache = {}
+def sha(p: Path) -> str:
+    if p not in sha_cache:
+        sha_cache[p] = hashlib.sha256(p.read_bytes()).hexdigest()
+    return sha_cache[p]
+
+g1 = pl.read_parquet(O / 'classificacao_trava_atual.parquet').filter(c('grupo') == '1').select('company_id', 'ano_mes', 'caso', 'efeito_sobre_o_valor_da_linha')
+qe = pl.read_parquet(O / 'quantidade_e.parquet').join(g1.select('company_id', 'ano_mes'), on=['company_id', 'ano_mes'], how='semi')
+tabs = {n: pl.read_parquet(p).filter(c('finalidade') == 'mensal').join(g1.select('company_id', 'ano_mes'), on=['company_id', 'ano_mes'], how='semi')
+        for n, p in TAB.items()}
+linha = {n: {(r['company_id'], r['ano_mes']): r for r in t.iter_rows(named=True)} for n, t in tabs.items()}
+d = pl.read_parquet(O / 'cotahist_emissores_trava_atual.parquet').filter(c('totneg') > 0)
+ipe = pl.read_parquet(O / 'ipe_uniao.parquet')
+est = pl.read_parquet(O / 'estados_do_capital.parquet')
+
+def ultimo_negocio(emissor: str, classe: str, am: str):
+    x = d.filter((c('codneg') == emissor + SUFIXO[classe]) & (c('data').dt.strftime('%Y-%m') == am))
+    return x['data'].max() if x.height else None
+
+def ex_do_evento(emissor: str, aprovacao: str):
+    """O primeiro pregão do emissor, a partir da aprovação, com marcador de bonificação, desdobramento (B) ou grupamento (G) no especi."""
+    x = d.filter(c('codneg').str.starts_with(emissor) & (c('data') >= date.fromisoformat(aprovacao))
+                 & c('especi').str.split(' ').list.eval(pl.element().str.contains(r'^E[A-Z]*[BG][A-Z]*$')).list.any())
+    if not x.height:
+        return None, None
+    r = x.sort('data').row(0, named=True)
+    return r['data'], f"{r['codneg']} {r['especi'].split()[-1]} {r['data']}"
+
+def qtd(v) -> str:
+    return f'{round(v):,}'.replace(',', '.')
+
+out, prop = [], []
+for r in qe.sort('company_id', 'ano_mes').iter_rows(named=True):
+    cid, am = r['company_id'], r['ano_mes']
+    l24, l153 = linha['v2_24_bruta'].get((cid, am)), linha['v15_3'].get((cid, am))
+    antes = l24['me_documental']
+    comp = json.loads(r['comparacao'])
+    # as quantidades de um documento valem juntas: quando o documento corrige uma classe, as outras classes da linha que o mesmo estado do
+    # capital traz (a PNB, quando a troca só comparou a PNA) entram com a quantidade dele
+    vistas = {x['classe'] for x in comp}
+    for x in [x for x in comp if x['resultado'] == 'outra_quantidade']:
+        mesmo = est.filter((c('company_id') == cid) & (c('doc') == x['documento']) & (c('data') == x['data_do_estado']) & (c('fonte') == x['fonte']))
+        for e in mesmo.iter_rows(named=True):
+            k = e['classe']
+            if k not in vistas and ('q_' + k) in l24 and (l24['q_' + k] or 0) > 0:
+                vistas.add(k)
+                comp.append(x | {'classe': k, 'q_documento': e['integralizadas'],
+                                 'resultado': 'outra_quantidade' if abs(e['integralizadas'] - l24['q_' + k]) >= 1 else 'confirma'})
+    emissor = None
+    delta, classes, docs, explica, pendentes_ex = 0.0, [], {}, [], []
+    for x in comp:
+        k = x['classe']
+        ql = l24['q_' + k]
+        preco = l24.get('p_' + k)
+        if preco is None:
+            preco = l24['me_' + k] / ql if ql else None
+            origem_preco = f'me_{k}/q_{k} (a linha não traz preço próprio da {k})'
+        else:
+            origem_preco = f'p_{k}'
+        res, qn = x['resultado'], None
+        if res == 'outra_quantidade':
+            qn = x['q_documento']
+            explica.append(f"{k}: a linha tem {qtd(ql)}, o {x['documento']} dá {qtd(qn)}")
+        elif res == 'quantidade_nova_antes_do_ex':
+            m =re.match(r'^(.*)\(.*aprovado em (\d{4}-\d{2}-\d{2})\)', x['documento'])
+            aprov = m.group(2)
+            # o emissor (quatro letras) pela série da mais líquida que a parte O usou
+            emissor = x['ex_do_evento'].split()[0][:4]
+            ex, marca = ex_do_evento(emissor, aprov)
+            un = ultimo_negocio(emissor, k, am)
+            if ex is None or un is None:
+                pendentes_ex.append(k)
+            elif un < ex:
+                qn = x['quantidade_antes_do_evento']
+                explica.append(f"{k}: o último negócio da {emissor}{SUFIXO[k]} no mês foi em {un}, antes do ex ({marca}); a linha tem a quantidade de "
+                               f"depois do evento ({qtd(ql)}), e no preço dela vale a de antes ({qtd(qn)}, {x['documento']})")
+            else:
+                explica.append(f"{k}: o último negócio da {emissor}{SUFIXO[k]} no mês foi em {un}, do ex em diante ({marca}); a quantidade de depois "
+                               f"do evento ({qtd(ql)}) já está na base do preço")
+        else:
+            explica.append(f"{k}: {res} ({x['documento']}), fica como está")
+        if qn is not None and abs(qn - ql) >= 1:
+            delta += (qn - ql) * preco
+            classes.append({'classe': k, 'q_linha': ql, 'q_documento': qn, 'preco': preco, 'origem_preco': origem_preco})
+            fre_zip = FRE / x['arquivo']
+            if sha(fre_zip) != x['sha256']:
+                raise SystemExit(f'{cid} {am}: sha256 do {fre_zip} diferente do da parte O')
+            docs[f"FRE {x['documento'].split(' (')[0].replace('FRE ', '')} ({fre_zip.as_posix()})"] = x['sha256']
+    if cid in HOMOLOGACAO and classes:
+        ano, prot, o_que = HOMOLOGACAO[cid]
+        reg = ipe.filter(c('Protocolo_Entrega') == prot)
+        if reg.height != 1:
+            raise SystemExit(f'{prot} não está uma vez no IPE')
+        z = IPE / f'ipe_cia_aberta_{ano}.zip'
+        docs[f'IPE {prot} ({z.as_posix()})'] = sha(z)
+        explica.append(f"data efetiva: {o_que} (IPE {prot}, entregue em {reg['Data_Entrega'][0]})")
+    if emissor and classes:
+        ano = am[:4]
+        z = COTAHIST / f'COTAHIST_A{ano}.ZIP'
+        docs[f'COTAHIST {ano} ({z.as_posix()})'] = sha(z)
+    depois = antes + delta
+    rel = delta / antes
+    if not classes:
+        situacao = 'sem_erro_na_linha' if any(x['resultado'] == 'quantidade_nova_antes_do_ex' for x in comp) else 'sem_classe_a_corrigir'
+    elif abs(rel) <= TOL:
+        situacao = 'sem_efeito_no_valor'
+    else:
+        situacao = 'corrige'
+    out.append({'company_id': cid, 'ano_mes': am, 'situacao': situacao, 'antes_2_24': antes, 'antes_v15_3': l153['me_documental'] if l153 else None,
+                'antes_igual_nas_tabelas': (l153 is not None and abs(l153['me_documental'] / antes - 1) <= TOL),
+                'depois': depois, 'variacao': rel, 'efeito_na_parte_o': r['efeito_no_valor_com_a_quantidade_do_documento'] / antes
+                if r['efeito_no_valor_com_a_quantidade_do_documento'] is not None else None,
+                'classes_corrigidas': json.dumps(classes, ensure_ascii=False), 'explicacao': '; '.join(explica),
+                'pendente_ex': ','.join(pendentes_ex) or None, 'caso_na_trava': g1.filter((c('company_id') == cid) & (c('ano_mes') == am))['caso'][0],
+                'documento': ' | '.join(docs) or None, 'sha256': ' | '.join(docs.values()) or None})
+    if classes:
+        mot = ('quantidade_desmentida_pelo_documento (conferência O, grupo 1): ' + '; '.join(explica)
+               + f'. O depois troca a quantidade das classes corrigidas e mantém o preço de cada uma na linha; variação {rel:+.4%}.')
+        prop.append({'company_id': cid, 'ano_mes': am, 'antes': repr(antes), 'depois': repr(depois), 'documento': ' | '.join(docs),
+                     'sha256': ' | '.join(docs.values()), 'motivo': mot, 'camada': CAMADA, '@situacao': situacao})
+
+t = pl.DataFrame(out).sort('company_id', 'ano_mes')
+t.write_csv(S / 'grupo_1_decisao.csv'); t.write_parquet(S / 'grupo_1_decisao.parquet')
+p = pl.DataFrame(prop).sort('company_id', 'ano_mes')
+cols = ['company_id', 'ano_mes', 'antes', 'depois', 'documento', 'sha256', 'motivo', 'camada']
+# a correção mínima (abaixo de 0,01%) vai num arquivo à parte: registrá-la tira a linha da trava sem prova da mesma base (decisão do pesquisador)
+MINIMA = 1e-4
+corr = p.filter(c('@situacao') == 'corrige').with_columns(((c('depois').cast(pl.Float64) / c('antes').cast(pl.Float64) - 1).abs() < MINIMA).alias('@minima'))
+corr.filter(~c('@minima')).select(cols).write_csv(S / 'erro_provado_proposto.csv')
+corr.filter(c('@minima')).select(cols).write_csv(S / 'erro_provado_proposto_correcao_minima.csv')
+corr.select(cols).write_csv(S / 'erro_provado_proposto_com_minima.csv')
+p.select(cols).write_csv(S / 'erro_provado_proposto_com_sem_efeito.csv')
+pl.Config.set_tbl_width_chars(250); pl.Config.set_tbl_rows(30); pl.Config.set_fmt_str_lengths(40)
+print(t.select('company_id', 'ano_mes', 'situacao', 'antes_2_24', 'antes_v15_3', 'antes_igual_nas_tabelas', 'depois', 'variacao', 'efeito_na_parte_o', 'pendente_ex'))
+print(t.group_by('situacao').len())
+print('proposta', p.filter(c('@situacao') == 'corrige').height, 'com sem efeito', p.height)
+print('pico MB', round(psutil.Process().memory_info().peak_wset / 2**20, 1))

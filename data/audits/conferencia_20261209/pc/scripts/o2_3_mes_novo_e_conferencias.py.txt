@@ -1,0 +1,44 @@
+"""Parte O2, passo 3: o outro leitor do registro e três conferências, sem gravar nada no motor.
+
+1. O comando do mês novo (capitalizacao.erro_provado_no_passado): com o mês congelado 2026-09 (o da tabela vigente de 03/12/2026), as linhas da
+   proposta de meses congelados não se aplicam e vão para casos_para_curadoria (erro_provado_congelado_nao_aplicado) a cada execução. Rodado
+   com a 2.24 bruta no papel da tabela vigente.
+2. Os critérios que cada linha do grupo 1 falhou na parte O (falhas_o3): quais falham só na quantidade.
+3. A LUXM3 antes de 28/04/2015 (o 10,00 de 30/04 é de depois da bonificação?).
+4. As linhas liberadas pela parte O (grupo 2) com evento de quantidade: o ex de cada classe da troca x a data do preço dela."""
+import json, sys
+from datetime import date
+from pathlib import Path
+import polars as pl, psutil
+
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'; S = B / 'saida_o2'
+sys.path.insert(0, str(B / 'motor_master'))
+from marketdata.live import capitalizacao as cap  # noqa: E402
+T24 = 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'
+res = {}
+tab = pl.read_parquet(T24)
+for versao, arq in (('material', 'erro_provado_proposto.csv'), ('com_minima', 'erro_provado_proposto_com_minima.csv'), ('com_sem_efeito', 'erro_provado_proposto_com_sem_efeito.csv')):
+    prop = pl.read_csv(S / arq, infer_schema_length=0)
+    p = cap.erro_provado_no_passado(tab, '2026-09', prop)
+    res[f'mes_novo_{versao}'] = {'linhas': prop.height, 'congeladas_nao_aplicadas': p.filter(c('caso') == 'erro_provado_congelado_nao_aplicado').height,
+                                 'congeladas_sem_linha': p.filter(c('caso') == 'erro_provado_congelado_sem_linha').height,
+                                 'meses_novos': prop.filter(c('ano_mes') > '2026-09').height}
+g = pl.read_parquet(O / 'classificacao_trava_atual.parquet')
+dec = pl.read_parquet(S / 'grupo_1_decisao.parquet').join(g.select('company_id', 'ano_mes', 'falhas_o3'), on=['company_id', 'ano_mes'], how='left')
+dec.write_csv(S / 'grupo_1_decisao.csv'); dec.write_parquet(S / 'grupo_1_decisao.parquet')
+res['falhas_o3_grupo_1'] = dec.group_by('company_id').agg(c('falhas_o3').unique().str.join(' / ')).sort('company_id').rows()
+d = pl.read_parquet(O / 'cotahist_emissores_trava_atual.parquet').filter(c('totneg') > 0)
+res['luxm3_2015_03_a_05'] = d.filter((c('codneg') == 'LUXM3') & (c('data') >= date(2015, 3, 1)) & (c('data') <= date(2015, 5, 31))).sort('data').select(
+    c('data').cast(pl.String), 'especi', 'preult').rows()
+q = pl.read_parquet(O / 'quantidade_e.parquet').join(g.filter(c('grupo') == '2').select('company_id', 'ano_mes'), on=['company_id', 'ano_mes'], how='semi')
+ev = []
+for r in q.iter_rows(named=True):
+    for x in json.loads(r['comparacao']):
+        if x.get('ex_do_evento'):
+            ev.append({'company_id': r['company_id'], 'ano_mes': r['ano_mes'], 'classe': x['classe'], 'resultado': x['resultado'], 'ex': x['ex_do_evento'],
+                       'ultimo_negocio_mais_liquida': x.get('ultimo_negocio_da_mais_liquida_no_mes'), 'documento': x['documento']})
+res['grupo_2_com_evento'] = ev
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'conferencias_o2_3.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
