@@ -47,3 +47,14 @@ def test_records_build_the_frame_of_the_whole_list(tmp_path, n):
 
 def test_empty_records_are_the_empty_frame():
     assert _Records().frame().equals(_frame_from_rows([]))
+
+
+def test_control_index_gives_the_entries_of_the_whole_dict():
+    from marketdata.services.quarterly_research import ControlIndex
+    frame = pl.DataFrame({"canonical_id": ["a", "b", "a", None, "c"], "raw_analytic_value": [1.0, 2.0, 3.0, 4.0, None],
+                          "raw_quality_status": ["x", "y", "z", "w", "v"], "treatment_timeline": ['[{"k": 1}]', None, "[]", "[]", '[{"ç": 2}]']})
+    whole = {r["canonical_id"]: r for r in frame.to_dicts()}
+    index = ControlIndex(frame)
+    assert index and not ControlIndex(frame.head(0))
+    for ids in (["a", "b"], ["c", "zz"], [None, "a"], [], ["a", "a", "b", None, "c"]):
+        assert index.for_ids(iter(ids)) == {i: whole[i] for i in ids if i in whole}

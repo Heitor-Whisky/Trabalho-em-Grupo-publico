@@ -89,7 +89,12 @@ def medir_novo():
             destino = OUT / f"novo_{visao}_{company}.parquet"
             recibo, raiz = rodar(NOVO, visao, company, destino)
             recibo["pico_na_rodada4_gb"] = pico_r4
-            recibo["contra_a_rodada4"] = cf.comparar_celulas(destino, raiz / "current" / "companies" / f"{company}.parquet")
+            trilha = raiz / "current" / "companies" / f"{company}.parquet"
+            recibo["contra_a_rodada4"] = cf.comparar_celulas(destino, trilha)
+            import polars as pl
+            x, y = pl.read_parquet(destino), pl.read_parquet(trilha)
+            recibo["frame_igual_a_rodada4"] = x.schema == y.schema and x.equals(y)
+            del x, y
             destino.unlink()
             res["novo"][chave] = recibo
             salvar()
