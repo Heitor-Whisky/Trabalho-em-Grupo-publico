@@ -1,0 +1,90 @@
+[
+ {
+  "ano_mes": "2012-10",
+  "me_documental": 4236640705.74,
+  "q_linha": [
+   354109722.0,
+   482350233.0
+  ],
+  "p_linha": [
+   4.99,
+   5.12
+  ],
+  "q_documento": {
+   "ON": 364549255,
+   "PN": 575914320
+  },
+  "me_doc_sem_tesouraria": 4767782100.85,
+  "me_doc_com_tesouraria": 4767782100.85,
+  "variacao_pct": [
+   12.54,
+   12.54
+  ]
+ },
+ {
+  "ano_mes": "2012-11",
+  "me_documental": 4236640705.74,
+  "q_linha": [
+   354109722.0,
+   482350233.0
+  ],
+  "p_linha": [
+   4.99,
+   5.12
+  ],
+  "q_documento": {
+   "ON": 364549255,
+   "PN": 575914320
+  },
+  "me_doc_sem_tesouraria": 4767782100.85,
+  "me_doc_com_tesouraria": 4767782100.85,
+  "variacao_pct": [
+   12.54,
+   12.54
+  ]
+ },
+ {
+  "ano_mes": "2013-03",
+  "me_documental": 15142459199.516796,
+  "q_linha": [
+   101174206.28773779,
+   482350233.0
+  ],
+  "p_linha": [
+   25.95,
+   null
+  ],
+  "q_documento": {
+   "ON": 268703876,
+   "PN": 0
+  },
+  "me_doc_sem_tesouraria": 6972865582.2,
+  "me_doc_com_tesouraria": 6952832234.099999,
+  "variacao_pct": [
+   -54.08,
+   -53.95
+  ]
+ },
+ {
+  "ano_mes": "2013-04",
+  "me_documental": 16338684300.056658,
+  "q_linha": [
+   101174206.28773779,
+   482350233.0
+  ],
+  "p_linha": [
+   28.0,
+   null
+  ],
+  "q_documento": {
+   "ON": 268703876,
+   "PN": 0
+  },
+  "me_doc_sem_tesouraria": 7523708528.0,
+  "me_doc_com_tesouraria": 7502092584.0,
+  "variacao_pct": [
+   -54.08,
+   -53.95
+  ]
+ }
+]
