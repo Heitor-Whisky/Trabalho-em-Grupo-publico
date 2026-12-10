@@ -548,6 +548,8 @@ CONFERENCIA_P3B = "conferencia_p3b_20261210"
 CONFERENCIA_P3B_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p3b"
 CONFERENCIA_P3C = "conferencia_p3c_20261210"
 CONFERENCIA_P3C_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p3c"
+CONFERENCIA_P4B = "conferencia_p4b_20261210"
+CONFERENCIA_P4B_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p4b"
 
 
 def _regras_ate(pasta: Path, camadas) -> Path:
@@ -573,7 +575,7 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
     # depois das camadas copiadas, só camadas próprias de revisão nova
     assert gravado.slice(reg.height)["camada"].unique(maintain_order=True).to_list() == [CURADORIA_MES_NOVO, TRIAGEM_20A50, CONFERENCIA_O, CONFERENCIA_O3,
                                                                                    CONFERENCIA_P3, CONFERENCIA_P3B,
-                                                                                   CONFERENCIA_P3C]
+                                                                                   CONFERENCIA_P3C, CONFERENCIA_P4B]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -668,7 +670,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 400
+    assert cur.height == 6 and reg.height == 412
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -1475,6 +1477,21 @@ def test_as_linhas_da_conferencia_p3c_sao_as_do_pc_e_batem_com_a_v15_3():
     j = p.with_columns(pl.col("antes", "depois").cast(pl.Float64)).join(m, on=["company_id", "ano_mes"], how="left")
     assert j.filter((pl.col("me_documental") - pl.col("antes")).abs() > 0.01).height == 0
     assert (((j["depois"] / j["antes"]) - 1).abs() > 0.5).all()
+
+
+def test_as_linhas_da_conferencia_p4b_sao_as_do_pc_e_batem_com_a_v15_3():
+    """Conferência P4b (10/12/2026, cartão "Registrar as 12, preço da linha"): 014605 de 2017-03 a 2018-02 sem o aumento homologado em
+    24/11/2016 (FRE 74949 v13: 73.478.111 ON e 139.432.535 PN), +25,00%; a mesma base das linhas de 2016-11 a 2017-02 da camada O."""
+    reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
+    p = reg.filter(pl.col("camada") == CONFERENCIA_P4B)
+    fonte = pl.read_csv(CONFERENCIA_P4B_PASTA / "erro_provado_proposto_p4b.csv", infer_schema_length=0)
+    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 12
+    assert set(p["company_id"]) == {"BR_CVM_014605"} and p["ano_mes"].min() == "2017-03" and p["ano_mes"].max() == "2018-02"
+    cap.validar_erro_provado(p)
+    m = pl.read_parquet(LINHA_BASE_V15_3).filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes", "me_documental")
+    j = p.with_columns(pl.col("antes", "depois").cast(pl.Float64)).join(m, on=["company_id", "ano_mes"], how="left")
+    assert j.filter((pl.col("me_documental") - pl.col("antes")).abs() > 0.01).height == 0
+    assert (((j["depois"] / j["antes"]) - 1.25).abs() < 0.001).all()
 
 
 def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_conferidos(tmp_path):
