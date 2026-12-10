@@ -1,0 +1,283 @@
+{
+ "master": "b0479c48 (motor_p4)",
+ "camada": "conferencia_p4b_20261210",
+ "linhas": 12,
+ "documentos_sha256_conferidos": [
+  "FRE 74949 v13",
+  "IPE 014605IPE241120160104269810-63",
+  "FRE 83130 v7"
+ ],
+ "registro_master": 400,
+ "leitor_sozinha": 12,
+ "leitor_somada": 412,
+ "registro_master_014605": [
+  [
+   "2016-11",
+   "conferencia_o_20261210"
+  ],
+  [
+   "2016-12",
+   "conferencia_o_20261210"
+  ],
+  [
+   "2017-01",
+   "conferencia_o_20261210"
+  ],
+  [
+   "2017-02",
+   "conferencia_o_20261210"
+  ]
+ ],
+ "sobreposicao_com_o_registro": [],
+ "tabelas": {
+  "v15_3": {
+   "aplica": 12,
+   "ja_na_base": 0,
+   "divergentes": [],
+   "ainda_nao_aplicavel": 0,
+   "trava_sem": {
+    "liquidez_classe_alta_acima_do_limite": 44,
+    "liquidez_classe_queda_acima_do_limite": 27
+   },
+   "trava_com": {
+    "liquidez_classe_alta_acima_do_limite": 42,
+    "liquidez_classe_queda_acima_do_limite": 27
+   },
+   "linhas": [
+    {
+     "ano_mes": "2017-03",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2469763496.5,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.08026657594175834,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-04",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2554927755.0,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.09654467206255701,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-05",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2691190568.6000004,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.12821829539909013,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-06",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 1876904564.2,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.249999997895471,
+     "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-07",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 1876904564.2,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.249999997895471,
+     "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-08",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2718443131.32,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.13212033121899502,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-09",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2895584789.0,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.15882319554138258,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-10",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 3065913306.0,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.18158909909829002,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-11",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 3065913306.0,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.24999999853224808,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "fora_da_trava"
+    },
+    {
+     "ano_mes": "2017-12",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 3065913306.0,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.24999999853224808,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "fora_da_trava"
+    },
+    {
+     "ano_mes": "2018-01",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 3065913306.0,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.24999999853224808,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "fora_da_trava"
+    },
+    {
+     "ano_mes": "2018-02",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 1703285170.0,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.24999999853224808,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "fora_da_trava"
+    }
+   ]
+  },
+  "v2_24_bruta": {
+   "aplica": 12,
+   "ja_na_base": 0,
+   "divergentes": [],
+   "ainda_nao_aplicavel": 0,
+   "trava_sem": {
+    "liquidez_classe_alta_acima_do_limite": 44,
+    "liquidez_classe_queda_acima_do_limite": 29
+   },
+   "trava_com": {
+    "liquidez_classe_alta_acima_do_limite": 42,
+    "liquidez_classe_queda_acima_do_limite": 29
+   },
+   "linhas": [
+    {
+     "ano_mes": "2017-03",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2469763496.5,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.08026657594175834,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-04",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2554927755.0,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.09654467206255701,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-05",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2691190568.6000004,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.12821829539909013,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-06",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 1876904564.2,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.249999997895471,
+     "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-07",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 1876904564.2,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.249999997895471,
+     "liquidez_sem_o_registro": "liquidez_classe_alta_acima_do_limite",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-08",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2718443131.32,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.13212033121899502,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-09",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 2895584789.0,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.15882319554138258,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-10",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 3065913306.0,
+     "troca_da_liquidez_hoje": true,
+     "depois_contra_hoje": -0.18158909909829002,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "liquidez_classe_linha_ja_decidida"
+    },
+    {
+     "ano_mes": "2017-11",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 3065913306.0,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.24999999853224808,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "fora_da_trava"
+    },
+    {
+     "ano_mes": "2017-12",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 3065913306.0,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.24999999853224808,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "fora_da_trava"
+    },
+    {
+     "ano_mes": "2018-01",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 3065913306.0,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.24999999853224808,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "fora_da_trava"
+    },
+    {
+     "ano_mes": "2018-02",
+     "registro": "aplica",
+     "valor_no_motor_hoje": 1703285170.0,
+     "troca_da_liquidez_hoje": false,
+     "depois_contra_hoje": 0.24999999853224808,
+     "liquidez_sem_o_registro": "fora_da_trava",
+     "liquidez_com_o_registro": "fora_da_trava"
+    }
+   ]
+  }
+ },
+ "pico_MB": 369.6
+}

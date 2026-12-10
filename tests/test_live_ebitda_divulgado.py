@@ -46,10 +46,15 @@ def _write(path, rows):
 
 def _line(company, pdf_bytes, **kw):
     base = {c: "" for c in next(csv.reader((CALIBRACAO / "coleta_final/coleta.csv").open(encoding="utf-8-sig")))}
-    return base | {"company_id": company, "exercicio": "2022", "papel": "titular", "situacao": "lido", "tipo_documento": "Press-release",
+    return base | {"company_id": company, "exercicio": "2022", "estrato": "x", "papel": "titular", "situacao": "lido",
+                   "lido_por": "a", "lido_em": "2026-12-01", "conferido_por": "b", "conferencia": "imagem_da_pagina",
+                   "ajustado_presenca": "nao", "conciliacao_fecha": "nao_apresentada", "tipo_documento": "Press-release",
                    "protocolo": f"{company}IPE1", "sha256": hashlib.sha256(pdf_bytes).hexdigest(), "pagina": "3", "escopo": "consolidado",
                    "periodo": "exercicio", "coluna_literal": "2022", "unidade_literal": "R$ mil", "unidade": "mil", "cvm_rotulo_literal": "EBITDA",
                    "cvm_valor_impresso": "105", "cvm_valor_reais": "105000", "cvm_fundamento": "rotulo_sem_qualificador"} | kw
+
+
+SEM_CVM = {"cvm_rotulo_literal": "", "cvm_valor_impresso": "", "cvm_valor_reais": "", "cvm_fundamento": "", "pagina": ""}
 
 
 def _inputs(tmp_path):
@@ -58,9 +63,10 @@ def _inputs(tmp_path):
     (pdfs / "a.pdf").write_bytes(b"A")
     (pdfs / "b.pdf").write_bytes(b"B")
     coleta = _write(tmp_path / "coleta.csv", [
-        _line("C1", b"A"), _line("C2", b"B", cvm_fundamento="declarado"), _line("C3", b"sem arquivo"),
-        _line("C4", b"A"), _line("C5", b"A", situacao="falta", motivo_falta="sem_ebitda", cvm_valor_reais=""),
-        _line("C6", b"A", cvm_valor_reais=""), _line("C7", b"A")])
+        _line("C1", b"A"), _line("C2", b"B", cvm_fundamento="declarado", cvm_rotulo_literal="EBITDA (Instrução CVM 527)"), _line("C3", b"sem arquivo"),
+        _line("C4", b"A"), _line("C5", b"A", situacao="falta", motivo_falta="sem_ebitda", **SEM_CVM),
+        _line("C6", b"A", **SEM_CVM, ajustado_presenca="sim", ajustado_pagina="3", ajustado_rotulo_literal="EBITDA Ajustado",
+              ajustado_valor_impresso="120", ajustado_valor_reais="120000"), _line("C7", b"A")])
     docs = _write(tmp_path / "documentos.csv", [
         {"company_id": c, "protocolo": f"{c}IPE1", "entrega": "2023-03-01", "link": f"https://rad/x?numProtocolo={i}"}
         for i, c in enumerate(["C1", "C2", "C3", "C4", "C5", "C6"])])
