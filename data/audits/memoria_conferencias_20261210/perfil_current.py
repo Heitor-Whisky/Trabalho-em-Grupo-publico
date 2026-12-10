@@ -51,6 +51,8 @@ stage, raiz, ativa, documentos = mr.etapa(VISAO)
 preservar = (str(raiz / stage["preserve_stage"] / "companies" / f"{CIA}.parquet")
              if stage.get("preserve_stage") and json.loads(ativa.read_text("utf8")).get("preserve_variables") else None)
 from marketdata.services import derived_regeneration as dr  # noqa: E402
+import os  # noqa: E402
+os.chdir(REPO)  # os caminhos relativos do dicionário (evidências de layout) resolvem no clone principal, como em medir_regeneracao (ajuste do PC, parte 3)
 service = dr._service(stage["engine"], str(ativa), preservar)
 marca("servico", preservados=len(getattr(service, "preserved", {}) or {}))
 docs = pl.scan_parquet(documentos).filter(pl.col("company_id") == CIA).collect().to_dicts()

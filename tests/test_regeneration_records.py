@@ -27,10 +27,11 @@ def records(n, seed):
     return out
 
 
+@pytest.mark.parametrize("chunk_bytes", [64 * 2**20, 20_000])  # the second cuts the frames by the lineage text, every ~600 rows
 @pytest.mark.parametrize("n", [1, 5, 4095, 4096, 4097, 8192, 9001])
-def test_records_build_the_frame_of_the_whole_list(tmp_path, n):
+def test_records_build_the_frame_of_the_whole_list(tmp_path, n, chunk_bytes):
     expected = _frame_from_rows(records(n, n))
-    gathered = _Records()
+    gathered = _Records(chunk_bytes=chunk_bytes)
     rng, rest = random.Random(n), records(n, n)
     while rest:
         k = rng.randint(1, 700)  # one observation at a time, of any size
@@ -38,11 +39,13 @@ def test_records_build_the_frame_of_the_whole_list(tmp_path, n):
         del rest[:k]
     got = gathered.frame()
     assert got.schema == expected.schema and got.equals(expected)
-    full = _Records()
+    full = _Records(chunk_bytes=chunk_bytes)
     full.extend(records(n, n))
     assert _save_partition(tmp_path / "a.parquet", records(n, n), "X") == _save_partition(tmp_path / "b.parquet", full, "X") == n
     a, b = pl.read_parquet(tmp_path / "a.parquet"), pl.read_parquet(tmp_path / "b.parquet")
     assert a.schema == b.schema and a.equals(b)
+    import pyarrow.parquet as pq
+    assert pq.read_schema(tmp_path / "a.parquet") == pq.read_schema(tmp_path / "b.parquet")
 
 
 def test_empty_records_are_the_empty_frame():
