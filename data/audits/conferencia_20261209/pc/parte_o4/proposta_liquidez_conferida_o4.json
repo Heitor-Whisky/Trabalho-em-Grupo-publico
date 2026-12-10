@@ -1,0 +1,604 @@
+{
+ "id": "liquidez_conferida_proposta_o4_20261210",
+ "data": "2026-12-10",
+ "nota": "PROPOSTA da parte O4 da conferência, não aplicada. Só as linhas que a O3 deixou no grupo 3 e que ganharam prova da mesma base por ação com as duas regras decididas pelo pesquisador em 10/12/2026: (1) o estatuto seguinte no IPE com o mesmo texto de direitos das classes que o vigente faz a janela entre os dois não barrar; (2) a assembleia da janela que só trata de capital ou grupamento não barra se a ata mostra o artigo das vantagens das classes intacto. O campo sha256 é o do estatuto vigente citado em documento; os outros documentos do direito estão em sha256_dos_documentos_do_direito. Critérios e evidência: data/audits/conferencia_20261209/pc/parte_o4/LEIA_ME.md.",
+ "conferidas": [
+  {
+   "company_id": "BR_CVM_012696",
+   "ano_mes": "2020-11",
+   "documento": "Estatuto Social 2020-07-27 v2 (IPE 792306), entregue 2020-09-10, RAD (05_012696_07a9f5ff.pdf) | COTAHIST_A2019.ZIP e COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "40805f0834bcbe38e940fe6d7309826d69c8bdd4df1c52c686c93bfe0bf362e9",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.15) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98287 v1 2020-09-30 | PN ITR 98287 v1 2020-09-30; os estatutos dos dois lados do mês dão as mesmas (ON 2.657.920, PNA 5.052.280, PNB 6.200). Direito das classes pelo Estatuto Social 2020-07-27 v2 (IPE 792306): PNA com prioridade no dividendo e dividendo pelo menos igual ao da ON; PNB (FINOR) com 6% sobre o capital da classe; depois das prioridades, todas por ação em igualdade; sem múltiplo. A janela 2020-07-27 a 2020-11-30 tem entregas no IPE que podiam ser reforma; não barram pela regra 1 (estatuto seguinte com o mesmo texto de direitos), decididas pelo pesquisador em 10/12/2026: o estatuto seguinte no IPE, Estatuto Social 2021-04-26 (IPE 859571), tem o mesmo texto de direitos das classes que o vigente, Estatuto Social 2020-07-27 v2 (IPE 792306) (PARÁGRAFO 1º - Às ações preferenciais Classe...).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2019.ZIP",
+     "sha256": "5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9"
+    },
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98287 v1 2020-09-30 | PN ITR 98287 v1 2020-09-30",
+   "classes_que_mudam": "ON (SNSY3) passa_a_preco_da_mais_liquida q=2657920 31.5000->6.1500, 3 de 11 meses, 45 negócios no mês, último negócio 2020-11-24",
+   "variacao": -0.586744,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 1",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2020-07-27 v2 (IPE 792306), entregue 2020-09-10, RAD (05_012696_07a9f5ff.pdf)": "40805f0834bcbe38e940fe6d7309826d69c8bdd4df1c52c686c93bfe0bf362e9",
+    "Estatuto Social 2021-04-26 (IPE 859571), entregue 2021-04-29, RAD (06_012696_ba188405.pdf)": "780f68c7b756a8a12ab953e82d73b29a01f1d1da8452049b63ba9b764e11127e"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2020.zip"
+    ],
+    "sha256": [
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910"
+    ],
+    "janela": "2020-07-27 a 2020-11-30",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2020-11-23",
+      "data_entrega": "2020-10-21",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Boletim de voto a distância",
+      "assunto": "",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=802060&numSequencia=326798&numVersao=1",
+      "por_que_conta": "AGE com assunto em branco"
+     }
+    ],
+    "por_que_nao_barram": "regra_1",
+    "ipe_visto_desde": "2010-01-04"
+   }
+  },
+  {
+   "company_id": "BR_CVM_012696",
+   "ano_mes": "2020-12",
+   "documento": "Estatuto Social 2020-07-27 v2 (IPE 792306), entregue 2020-09-10, RAD (05_012696_07a9f5ff.pdf) | COTAHIST_A2020.ZIP (FATCOT e ESPECI)",
+   "sha256": "40805f0834bcbe38e940fe6d7309826d69c8bdd4df1c52c686c93bfe0bf362e9",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.28) é o da PN, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 98287 v1 2020-09-30 | PN ITR 98287 v1 2020-09-30; os estatutos dos dois lados do mês dão as mesmas (ON 2.657.920, PNA 5.052.280, PNB 6.200). Direito das classes pelo Estatuto Social 2020-07-27 v2 (IPE 792306): PNA com prioridade no dividendo e dividendo pelo menos igual ao da ON; PNB (FINOR) com 6% sobre o capital da classe; depois das prioridades, todas por ação em igualdade; sem múltiplo. A janela 2020-07-27 a 2020-12-31 tem entregas no IPE que podiam ser reforma; não barram pela regra 1 (estatuto seguinte com o mesmo texto de direitos), decididas pelo pesquisador em 10/12/2026: o estatuto seguinte no IPE, Estatuto Social 2021-04-26 (IPE 859571), tem o mesmo texto de direitos das classes que o vigente, Estatuto Social 2020-07-27 v2 (IPE 792306) (PARÁGRAFO 1º - Às ações preferenciais Classe...).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2020.ZIP",
+     "sha256": "86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 98287 v1 2020-09-30 | PN ITR 98287 v1 2020-09-30",
+   "classes_que_mudam": "ON (SNSY3) passa_a_preco_da_mais_liquida q=2657920 28.3600->6.2800, 4 de 11 meses, 263 negócios no mês, último negócio 2020-12-28",
+   "variacao": -0.547729,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 1",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2020-07-27 v2 (IPE 792306), entregue 2020-09-10, RAD (05_012696_07a9f5ff.pdf)": "40805f0834bcbe38e940fe6d7309826d69c8bdd4df1c52c686c93bfe0bf362e9",
+    "Estatuto Social 2021-04-26 (IPE 859571), entregue 2021-04-29, RAD (06_012696_ba188405.pdf)": "780f68c7b756a8a12ab953e82d73b29a01f1d1da8452049b63ba9b764e11127e"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2020.zip"
+    ],
+    "sha256": [
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910"
+    ],
+    "janela": "2020-07-27 a 2020-12-31",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2020-11-23",
+      "data_entrega": "2020-10-21",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Boletim de voto a distância",
+      "assunto": "",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=802060&numSequencia=326798&numVersao=1",
+      "por_que_conta": "AGE com assunto em branco"
+     }
+    ],
+    "por_que_nao_barram": "regra_1",
+    "ipe_visto_desde": "2010-01-04"
+   }
+  },
+  {
+   "company_id": "BR_CVM_013854",
+   "ano_mes": "2022-09",
+   "documento": "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (FATCOT e ESPECI)",
+   "sha256": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (11.12) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 119507 v1 2022-06-30 | PN ITR 119507 v1 2022-06-30; os estatutos dos dois lados do mês dão as mesmas (ON 454.455, PN 464.440). Direito das classes pelo Estatuto Social 2009-04-30 (IPE 342447): uma só espécie de PN, com participação nos lucros e nas bonificações em igualdade com a ON (art. 9º); sem múltiplo. A janela 2009-04-30 a 2022-09-30 tem entregas no IPE que podiam ser reforma; não barram pela regra 1 (estatuto seguinte com o mesmo texto de direitos), decididas pelo pesquisador em 10/12/2026: o estatuto seguinte no IPE, Estatuto Social 2026-04-30 (IPE 1544303), tem o mesmo texto de direitos das classes que o vigente, Estatuto Social 2009-04-30 (IPE 342447) (Artigo 9º- Às ações preferenciais...).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 119507 v1 2022-06-30 | PN ITR 119507 v1 2022-06-30",
+   "classes_que_mudam": "ON (MAPT3) passa_a_preco_da_mais_liquida q=454455 37.5000->11.1200, 0 de 11 meses, 3 negócios no mês, último negócio 2022-09-05",
+   "variacao": -0.539862,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 1",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf)": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+    "Estatuto Social 2026-04-30 (IPE 1544303), entregue 2026-07-13, RAD (23_013854_230cd308.pdf)": "6aacfb57df1ed82105df592687a45b92f6e86c269a306d546763161c20c25150"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2010.zip",
+     "ipe_cia_aberta_2011.zip",
+     "ipe_cia_aberta_2012.zip",
+     "ipe_cia_aberta_2013.zip",
+     "ipe_cia_aberta_2014.zip",
+     "ipe_cia_aberta_2015.zip",
+     "ipe_cia_aberta_2016.zip",
+     "ipe_cia_aberta_2017.zip",
+     "ipe_cia_aberta_2018.zip",
+     "ipe_cia_aberta_2019.zip",
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip"
+    ],
+    "sha256": [
+     "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+     "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d",
+     "0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80",
+     "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+     "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+     "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+     "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
+     "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+     "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+     "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d"
+    ],
+    "janela": "2009-04-30 a 2022-09-30",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Proposta da Administração",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488922&numSequencia=31669&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Edital de Convocação",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488916&numSequencia=31663&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-12-08",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Ata",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=493999&numSequencia=36747&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     }
+    ],
+    "por_que_nao_barram": "regra_1",
+    "ipe_visto_desde": "2010-01-04"
+   }
+  },
+  {
+   "company_id": "BR_CVM_013854",
+   "ano_mes": "2022-10",
+   "documento": "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (FATCOT e ESPECI)",
+   "sha256": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (10.21) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 119507 v1 2022-06-30 | PN ITR 119507 v1 2022-06-30; os estatutos dos dois lados do mês dão as mesmas (ON 454.455, PN 464.440). Direito das classes pelo Estatuto Social 2009-04-30 (IPE 342447): uma só espécie de PN, com participação nos lucros e nas bonificações em igualdade com a ON (art. 9º); sem múltiplo. A janela 2009-04-30 a 2022-10-31 tem entregas no IPE que podiam ser reforma; não barram pela regra 1 (estatuto seguinte com o mesmo texto de direitos), decididas pelo pesquisador em 10/12/2026: o estatuto seguinte no IPE, Estatuto Social 2026-04-30 (IPE 1544303), tem o mesmo texto de direitos das classes que o vigente, Estatuto Social 2009-04-30 (IPE 342447) (Artigo 9º- Às ações preferenciais...).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 119507 v1 2022-06-30 | PN ITR 119507 v1 2022-06-30",
+   "classes_que_mudam": "ON (MAPT3) passa_a_preco_da_mais_liquida q=454455 37.5000->10.2100, 1 de 11 meses, 0 negócios no mês, último negócio 2022-09-05",
+   "variacao": -0.569321,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 1",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf)": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+    "Estatuto Social 2026-04-30 (IPE 1544303), entregue 2026-07-13, RAD (23_013854_230cd308.pdf)": "6aacfb57df1ed82105df592687a45b92f6e86c269a306d546763161c20c25150"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2010.zip",
+     "ipe_cia_aberta_2011.zip",
+     "ipe_cia_aberta_2012.zip",
+     "ipe_cia_aberta_2013.zip",
+     "ipe_cia_aberta_2014.zip",
+     "ipe_cia_aberta_2015.zip",
+     "ipe_cia_aberta_2016.zip",
+     "ipe_cia_aberta_2017.zip",
+     "ipe_cia_aberta_2018.zip",
+     "ipe_cia_aberta_2019.zip",
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip"
+    ],
+    "sha256": [
+     "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+     "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d",
+     "0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80",
+     "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+     "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+     "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+     "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
+     "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+     "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+     "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d"
+    ],
+    "janela": "2009-04-30 a 2022-10-31",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Proposta da Administração",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488922&numSequencia=31669&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Edital de Convocação",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488916&numSequencia=31663&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-12-08",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Ata",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=493999&numSequencia=36747&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     }
+    ],
+    "por_que_nao_barram": "regra_1",
+    "ipe_visto_desde": "2010-01-04"
+   }
+  },
+  {
+   "company_id": "BR_CVM_013854",
+   "ano_mes": "2023-03",
+   "documento": "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf) | COTAHIST_A2022.ZIP e COTAHIST_A2023.ZIP (FATCOT e ESPECI)",
+   "sha256": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.82) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON DFP 124746 v2 2022-12-31 | PN DFP 124746 v2 2022-12-31; os estatutos dos dois lados do mês dão as mesmas (ON 454.455, PN 464.440). Direito das classes pelo Estatuto Social 2009-04-30 (IPE 342447): uma só espécie de PN, com participação nos lucros e nas bonificações em igualdade com a ON (art. 9º); sem múltiplo. A janela 2009-04-30 a 2023-03-31 tem entregas no IPE que podiam ser reforma; não barram pela regra 1 (estatuto seguinte com o mesmo texto de direitos), decididas pelo pesquisador em 10/12/2026: o estatuto seguinte no IPE, Estatuto Social 2026-04-30 (IPE 1544303), tem o mesmo texto de direitos das classes que o vigente, Estatuto Social 2009-04-30 (IPE 342447) (Artigo 9º- Às ações preferenciais...).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    },
+    {
+     "arquivo": "COTAHIST_A2023.ZIP",
+     "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e"
+    }
+   ],
+   "documento_da_quantidade": "ON DFP 124746 v2 2022-12-31 | PN DFP 124746 v2 2022-12-31",
+   "classes_que_mudam": "ON (MAPT3) passa_a_preco_da_mais_liquida q=454455 30.0500->6.8200, 1 de 11 meses, 1 negócios no mês, último negócio 2023-03-07",
+   "variacao": -0.627501,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 1",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf)": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+    "Estatuto Social 2026-04-30 (IPE 1544303), entregue 2026-07-13, RAD (23_013854_230cd308.pdf)": "6aacfb57df1ed82105df592687a45b92f6e86c269a306d546763161c20c25150"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2010.zip",
+     "ipe_cia_aberta_2011.zip",
+     "ipe_cia_aberta_2012.zip",
+     "ipe_cia_aberta_2013.zip",
+     "ipe_cia_aberta_2014.zip",
+     "ipe_cia_aberta_2015.zip",
+     "ipe_cia_aberta_2016.zip",
+     "ipe_cia_aberta_2017.zip",
+     "ipe_cia_aberta_2018.zip",
+     "ipe_cia_aberta_2019.zip",
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip"
+    ],
+    "sha256": [
+     "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+     "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d",
+     "0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80",
+     "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+     "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+     "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+     "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
+     "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+     "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+     "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0"
+    ],
+    "janela": "2009-04-30 a 2023-03-31",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Proposta da Administração",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488922&numSequencia=31669&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Edital de Convocação",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488916&numSequencia=31663&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-12-08",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Ata",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=493999&numSequencia=36747&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     }
+    ],
+    "por_que_nao_barram": "regra_1",
+    "ipe_visto_desde": "2010-01-04"
+   }
+  },
+  {
+   "company_id": "BR_CVM_013854",
+   "ano_mes": "2024-01",
+   "documento": "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf) | COTAHIST_A2023.ZIP e COTAHIST_A2024.ZIP (FATCOT e ESPECI)",
+   "sha256": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (10.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON ITR 131767 v1 2023-09-30 | PN ITR 131767 v1 2023-09-30; os estatutos dos dois lados do mês dão as mesmas (ON 454.455, PN 464.440). Direito das classes pelo Estatuto Social 2009-04-30 (IPE 342447): uma só espécie de PN, com participação nos lucros e nas bonificações em igualdade com a ON (art. 9º); sem múltiplo. A janela 2009-04-30 a 2024-01-31 tem entregas no IPE que podiam ser reforma; não barram pela regra 1 (estatuto seguinte com o mesmo texto de direitos), decididas pelo pesquisador em 10/12/2026: o estatuto seguinte no IPE, Estatuto Social 2026-04-30 (IPE 1544303), tem o mesmo texto de direitos das classes que o vigente, Estatuto Social 2009-04-30 (IPE 342447) (Artigo 9º- Às ações preferenciais...).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2023.ZIP",
+     "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e"
+    },
+    {
+     "arquivo": "COTAHIST_A2024.ZIP",
+     "sha256": "96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+    }
+   ],
+   "documento_da_quantidade": "ON ITR 131767 v1 2023-09-30 | PN ITR 131767 v1 2023-09-30",
+   "classes_que_mudam": "ON (MAPT3) passa_a_preco_da_mais_liquida q=454455 37.5000->10.0000, 2 de 11 meses, 4 negócios no mês, último negócio 2024-01-12",
+   "variacao": -0.576282,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 1",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf)": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+    "Estatuto Social 2026-04-30 (IPE 1544303), entregue 2026-07-13, RAD (23_013854_230cd308.pdf)": "6aacfb57df1ed82105df592687a45b92f6e86c269a306d546763161c20c25150"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2010.zip",
+     "ipe_cia_aberta_2011.zip",
+     "ipe_cia_aberta_2012.zip",
+     "ipe_cia_aberta_2013.zip",
+     "ipe_cia_aberta_2014.zip",
+     "ipe_cia_aberta_2015.zip",
+     "ipe_cia_aberta_2016.zip",
+     "ipe_cia_aberta_2017.zip",
+     "ipe_cia_aberta_2018.zip",
+     "ipe_cia_aberta_2019.zip",
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip"
+    ],
+    "sha256": [
+     "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+     "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d",
+     "0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80",
+     "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+     "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+     "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+     "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
+     "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+     "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+     "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2"
+    ],
+    "janela": "2009-04-30 a 2024-01-31",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Edital de Convocação",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488916&numSequencia=31663&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Proposta da Administração",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488922&numSequencia=31669&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-12-08",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Ata",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=493999&numSequencia=36747&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     }
+    ],
+    "por_que_nao_barram": "regra_1",
+    "ipe_visto_desde": "2010-01-04"
+   }
+  },
+  {
+   "company_id": "BR_CVM_013854",
+   "ano_mes": "2024-07",
+   "documento": "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf) | COTAHIST_A2023.ZIP e COTAHIST_A2024.ZIP (FATCOT e ESPECI)",
+   "sha256": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (6.45) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 137868 v1 2024-05-24 | PN FRE 137868 v1 2024-05-24; os estatutos dos dois lados do mês dão as mesmas (ON 454.455, PN 464.440). Direito das classes pelo Estatuto Social 2009-04-30 (IPE 342447): uma só espécie de PN, com participação nos lucros e nas bonificações em igualdade com a ON (art. 9º); sem múltiplo. A janela 2009-04-30 a 2024-07-31 tem entregas no IPE que podiam ser reforma; não barram pela regra 1 (estatuto seguinte com o mesmo texto de direitos), decididas pelo pesquisador em 10/12/2026: o estatuto seguinte no IPE, Estatuto Social 2026-04-30 (IPE 1544303), tem o mesmo texto de direitos das classes que o vigente, Estatuto Social 2009-04-30 (IPE 342447) (Artigo 9º- Às ações preferenciais...).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2023.ZIP",
+     "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e"
+    },
+    {
+     "arquivo": "COTAHIST_A2024.ZIP",
+     "sha256": "96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 137868 v1 2024-05-24 | PN FRE 137868 v1 2024-05-24",
+   "classes_que_mudam": "ON (MAPT3) passa_a_preco_da_mais_liquida q=454455 4.2000->6.4500, 6 de 11 meses, 11 negócios no mês, último negócio 2024-07-31",
+   "variacao": 0.208493,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto vigente + regra 1",
+   "entregue_ate_o_mes": false,
+   "sha256_dos_documentos_do_direito": {
+    "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf)": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+    "Estatuto Social 2026-04-30 (IPE 1544303), entregue 2026-07-13, RAD (23_013854_230cd308.pdf)": "6aacfb57df1ed82105df592687a45b92f6e86c269a306d546763161c20c25150"
+   },
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2010.zip",
+     "ipe_cia_aberta_2011.zip",
+     "ipe_cia_aberta_2012.zip",
+     "ipe_cia_aberta_2013.zip",
+     "ipe_cia_aberta_2014.zip",
+     "ipe_cia_aberta_2015.zip",
+     "ipe_cia_aberta_2016.zip",
+     "ipe_cia_aberta_2017.zip",
+     "ipe_cia_aberta_2018.zip",
+     "ipe_cia_aberta_2019.zip",
+     "ipe_cia_aberta_2020.zip",
+     "ipe_cia_aberta_2021.zip",
+     "ipe_cia_aberta_2022.zip",
+     "ipe_cia_aberta_2023.zip",
+     "ipe_cia_aberta_2024.zip"
+    ],
+    "sha256": [
+     "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+     "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d",
+     "0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80",
+     "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+     "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+     "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+     "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
+     "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+     "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+     "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+     "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+     "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+     "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+     "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+     "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2"
+    ],
+    "janela": "2009-04-30 a 2024-07-31",
+    "entregas_que_contam": [
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Edital de Convocação",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488916&numSequencia=31663&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-10-28",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Proposta da Administração",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=488922&numSequencia=31669&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     },
+     {
+      "data_referencia": "2015-11-16",
+      "data_entrega": "2015-12-08",
+      "categoria": "Assembleia",
+      "tipo": "AGE",
+      "especie": "Ata",
+      "assunto": "Grupamento de Ações",
+      "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=493999&numSequencia=36747&numVersao=1",
+      "por_que_conta": "AGE com assunto sobre estatuto, ações ou capital"
+     }
+    ],
+    "por_que_nao_barram": "regra_1",
+    "ipe_visto_desde": "2010-01-04"
+   }
+  }
+ ]
+}

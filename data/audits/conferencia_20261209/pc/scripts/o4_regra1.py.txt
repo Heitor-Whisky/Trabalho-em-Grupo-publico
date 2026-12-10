@@ -1,0 +1,43 @@
+"""Parte O4: a regra 1 (o estatuto seguinte no IPE tem o mesmo texto de direitos das classes que o vigente no mês). Extrai dos dois textos
+(pdftotext/antiword, em rad_texto/) os mesmos trechos de direitos das classes, normaliza espaços, aspas e o rodapé de página que o pdftotext
+intercala, e compara. Importado pelo o4_2_classificar; rodado sozinho, imprime cada trecho e o resultado."""
+import re
+from pathlib import Path
+T = Path('C:/motor_execucoes/trava_provas_20261210/rad_texto')
+def texto(nome):
+    b = (T / nome).read_bytes()
+    try:
+        s = b.decode('utf8')
+    except UnicodeDecodeError:
+        s = b.decode('cp1252')
+    s = re.sub(r'\s+\d{1,2}\s+_{10,}\s+', ' ', s)          # rodapé "3 ______" do pdftotext no meio do parágrafo
+    s = s.replace('“', '"').replace('”', '"').replace('’', "'").replace('liqüidação', 'liquidação')
+    return re.sub(r'\s+', ' ', s)
+def trecho(nome, inicio, fim):
+    s = texto(nome)
+    i = s.index(inicio); j = s.index(fim, i + len(inicio))
+    return s[i:j].strip()
+# (companhia, estatuto vigente, estatuto seguinte, [(início, fim)])
+PARES = {
+    'BR_CVM_010880': ('02_010880.txt', '22_010880_fd89f9e2.txt', [('Parágrafo terceiro: As ações preferenciais', 'CAPÍTULO III')]),
+    'BR_CVM_012696': ('05_012696_07a9f5ff.txt', '06_012696_ba188405.txt', [('PARÁGRAFO 1º - Às ações preferenciais Classe', 'convertidas em ações preferenciais Classe "A"')]),
+    'BR_CVM_013854': ('07_013854.txt', '23_013854_230cd308.txt', [('Artigo 9º- Às ações preferenciais', 'Artigo 10')]),
+    'BR_CVM_014451': ('10_014451_f15000d2.txt', '24_014451_e78377f6.txt', [('Art. 9º Os titulares de ações preferenciais', 'Art. 11.'),
+                                                                          ('§ 1º Será sempre assegurado às ações preferenciais classe "B"', 'ações ordinárias.')]),
+    'BR_CVM_016993': ('11_016993_cb074216.txt', '25_016993_343e4676.txt', [('As ações preferenciais não terão direito de voto, mas farão jus a:', 'CAPÍTULO III'),
+                                                                          ('assegurando às ações preferenciais a vantagem', 'ações ordinárias')]),
+}
+def comparar(cid):
+    a, b, cortes = PARES[cid]
+    out = []
+    for ini, fim in cortes:
+        ta, tb = trecho(a, ini, fim), trecho(b, ini, fim)
+        norm = lambda x: re.sub(r'\s*\.\s*', '.', re.sub(r'\s*-\s*', '-', x)).replace('PARÁGRAFO ÚNICO -', 'PARÁGRAFO ÚNICO').replace('PARÁGRAFO ÚNICO –', 'PARÁGRAFO ÚNICO')
+        out.append({'inicio': ini, 'igual': norm(ta) == norm(tb), 'vigente': ta, 'seguinte': tb})
+    return out
+if __name__ == '__main__':
+    for cid in PARES:
+        for r in comparar(cid):
+            print(cid, r['igual'], len(r['vigente']), len(r['seguinte']))
+            if not r['igual']:
+                print('  A:', r['vigente'][:900]); print('  B:', r['seguinte'][:900])

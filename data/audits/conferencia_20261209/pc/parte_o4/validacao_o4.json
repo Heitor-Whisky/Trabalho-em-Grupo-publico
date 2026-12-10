@@ -1,0 +1,44 @@
+{
+ "master": "e6996e50",
+ "conferidas_no_master": 141,
+ "novas": 7,
+ "tabelas": {
+  "v15_3": {
+   "trava_antes": {
+    "liquidez_classe_alta_acima_do_limite": 40,
+    "liquidez_classe_queda_acima_do_limite": 34
+   },
+   "trava_depois": {
+    "liquidez_classe_alta_acima_do_limite": 39,
+    "liquidez_classe_queda_acima_do_limite": 28
+   },
+   "linhas_da_proposta_na_trava": 7,
+   "sairam_da_trava": 7,
+   "grupo_3_da_o3_ainda_na_trava_com_o_master": 42,
+   "grupo_3_da_o3_fora_da_trava_com_o_master": []
+  },
+  "v2_24_bruta": {
+   "trava_antes": {
+    "liquidez_classe_alta_acima_do_limite": 40,
+    "liquidez_classe_queda_acima_do_limite": 36
+   },
+   "trava_depois": {
+    "liquidez_classe_alta_acima_do_limite": 39,
+    "liquidez_classe_queda_acima_do_limite": 30
+   },
+   "linhas_da_proposta_na_trava": 7,
+   "sairam_da_trava": 7,
+   "grupo_3_da_o3_ainda_na_trava_com_o_master": 42,
+   "grupo_3_da_o3_fora_da_trava_com_o_master": []
+  }
+ },
+ "pico_MB": 1209.3,
+ "erro_provado_proposto_o4.csv": {
+  "linhas": 0,
+  "valida_no_master": true
+ },
+ "erro_provado_menor_que_0_01_o4.csv": {
+  "linhas": 1,
+  "valida_no_master": true
+ }
+}

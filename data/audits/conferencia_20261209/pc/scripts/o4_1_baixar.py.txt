@@ -1,0 +1,68 @@
+"""Parte O4, passo 1 (cópia do o3_1 com outra lista): baixa do RAD os estatutos seguintes e as atas das assembleias das janelas da O3, um por vez, com pausa, para rad/ (pasta nova).
+Rodar com python -I, de fora da pasta rad/. Nada baixado é executado: o corpo é aceito só pelos bytes iniciais (%PDF ou PK) e gravado.
+A resposta curta com HTTP 200 é a queda conhecida do serviço DownloadDocumento do RAD: espera e tenta de novo; se persistir, a linha fica
+'pendente' (nunca 'sem prova'). Grava rad/indice.csv a cada documento (documento, link, data de entrega, arquivo, sha256 e o resto)."""
+import csv, datetime, hashlib, sys, time, urllib.request
+from pathlib import Path
+B = Path('C:/motor_execucoes/trava_provas_20261210'); R = B / 'rad'
+R.mkdir(exist_ok=True)
+IPE = 'https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo={}&numSequencia={}&numVersao={}'
+ENET = 'https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}'
+# (documento, companhia, data de entrega, link)
+DOCS = [
+    ('Estatuto Social 2026-07-10 (IPE 1546806)', '010880', '2026-07-22', IPE.format(1546806, 1071512, 1)),
+    ('Estatuto Social 2026-04-30 (IPE 1544303)', '013854', '2026-07-13', IPE.format(1544303, 1069009, 1)),
+    ('Estatuto Social 2018-06-20 (IPE 629873)', '014451', '2018-06-21', IPE.format(629873, 164143, 1)),
+    ('Estatuto Social 2024-04-08 (IPE 1222217)', '016993', '2024-04-16', IPE.format(1222217, 746943, 1)),
+    ('Ata AGE 2010-03-26, aumento do capital (IPE 236297)', '003549', '2010-03-26', IPE.format(236297, 0, 0)),
+    ('Ata AGE 2015-11-16, grupamento de ações (IPE 493999)', '013854', '2015-12-08', IPE.format(493999, 36747, 1)),
+    ('Ata AGO/E 2017-04-28 (IPE 560892)', '011223', '2017-04-28', IPE.format(560892, 103640, 1)),
+    ('Ata AGO/E 2017-12-14 (IPE 590366)', '011223', '2017-12-14', IPE.format(590366, 133162, 1)),
+    ('Ata AGE 2019-05-27, reforma do art. 8º (IPE 692529)', '011223', '2019-05-27', IPE.format(692529, 219195, 1)),
+    ('Ata AGE 2019-06-06, reforma do art. 8º (IPE 694456)', '011223', '2019-06-06', IPE.format(694456, 220856, 1)),
+    ('Ata AGE 2020-11-23 v2 (IPE 815410)', '012696', '2020-12-11', IPE.format(815410, 340148, 2)),
+    ('Ata AGE 2017-09-19 v2 (IPE 584577)', '014451', '2017-11-06', IPE.format(584577, 127373, 2)),
+    ('Ata AGO/E 2024-04-30, consolidação do estatuto (IPE 1229286)', '010880', '2024-04-30', IPE.format(1229286, 754012, 1)),
+]
+OLE = bytes.fromhex('d0cf11e0a1b11ae1')  # documento Word antigo (OLE2): só gravado, nunca aberto por programa que execute macro
+COLS = ['documento', 'company_id', 'link', 'data_de_entrega', 'arquivo', 'sha256', 'bytes', 'tipo', 'status', 'tentativas', 'baixado_em', 'resposta_curta']
+idx = R / 'indice.csv'
+feitos = {r['link']: r for r in csv.DictReader(open(idx, encoding='utf8'))} if idx.exists() else {}
+somente = set(sys.argv[1:])  # opcional: só estes números de ordem (1..N), para o teste de um arquivo
+falhas = 0
+for n, (doc, cid, entrega, link) in enumerate(DOCS, 22):  # continua a numeração da O3 (1..21)
+    if somente and str(n) not in somente:
+        continue
+    if feitos.get(link, {}).get('status') == 'ok':
+        continue
+    req = urllib.request.Request(link, headers={'User-Agent': 'Mozilla/5.0 (compatible; pesquisa-academica)'})
+    body, curta, t = b'', '', 0
+    for t in range(1, 6):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                body = r.read()
+        except Exception as e:
+            body, curta = b'', repr(e)[:150]
+        if body[:4] in (b'%PDF', b'PK\x03\x04') or body[:8] == OLE:
+            break
+        curta = curta or body[:200].decode('utf8', 'replace').replace('\n', ' ')
+        print(n, 'resposta sem documento', len(body), curta[:100], flush=True)
+        body = b''
+        time.sleep(20 * t)
+    tipo = 'pdf' if body[:4] == b'%PDF' else 'zip' if body[:4] == b'PK\x03\x04' else 'doc' if body[:8] == OLE else ''
+    linha = {'documento': doc, 'company_id': 'BR_CVM_' + cid, 'link': link, 'data_de_entrega': entrega, 'tentativas': t,
+             'baixado_em': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'resposta_curta': '' if tipo else curta}
+    if tipo:
+        arq = f'{n:02d}_{cid}_{hashlib.sha256(link.encode()).hexdigest()[:8]}.{tipo}'
+        (R / arq).write_bytes(body)
+        linha |= {'arquivo': arq, 'sha256': hashlib.sha256(body).hexdigest(), 'bytes': len(body), 'tipo': tipo, 'status': 'ok'}
+    else:
+        linha |= {'arquivo': '', 'sha256': '', 'bytes': 0, 'tipo': '', 'status': 'pendente'}
+        falhas += 1
+    feitos[link] = linha
+    with open(idx, 'w', encoding='utf8', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS); w.writeheader(); w.writerows(feitos.values())
+    print(n, linha['status'], linha.get('arquivo'), linha.get('bytes'), flush=True)
+    time.sleep(5)
+print('pendentes:', falhas)
+sys.exit(1 if falhas else 0)
