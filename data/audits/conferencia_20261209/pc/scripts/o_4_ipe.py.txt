@@ -1,0 +1,29 @@
+"""Parte O, passo 4: o IPE dos dados abertos (só metadados: categoria, tipo, espécie, assunto, datas, protocolo e link) das companhias da união,
+de 2010 a 2026, baixado de dados.cvm.gov.br para C:/motor_execucoes/trava_provas_20261210/baixados/ipe. Lido em memória do zip, com python -I;
+os links (rad.cvm.gov.br) só são listados, nunca abertos. Grava o sha256 de cada zip."""
+import csv, glob, hashlib, io, json, zipfile
+from pathlib import Path
+import polars as pl, psutil
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'
+u = pl.read_parquet(O / 'uniao_trava_atual.parquet')
+cvm = {int(x[-6:]): x for x in u['company_id'].unique().to_list()}
+shas, linhas, colunas = {}, [], {}
+for zp in sorted(glob.glob(str(B / 'baixados/ipe/ipe_cia_aberta_20*.zip'))):
+    ano = zp[-8:-4]
+    shas[ano] = {'arquivo': Path(zp).name, 'sha256': hashlib.sha256(Path(zp).read_bytes()).hexdigest(), 'bytes': Path(zp).stat().st_size,
+                 'url': f'https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_{ano}.zip'}
+    z = zipfile.ZipFile(zp)
+    nomes = [n for n in z.namelist() if n.lower().endswith('.csv')]
+    assert len(nomes) == 1, nomes
+    with z.open(nomes[0]) as f:
+        rd = csv.DictReader(io.TextIOWrapper(f, encoding='latin1'), delimiter=';')
+        colunas[ano] = rd.fieldnames
+        for r in rd:
+            if int(r['Codigo_CVM'] or 0) in cvm:
+                linhas.append({'company_id': cvm[int(r['Codigo_CVM'])], 'ano_zip': ano, **r})
+ipe = pl.DataFrame(linhas, schema={k: pl.String for k in linhas[0]})
+ipe.write_parquet(O / 'ipe_uniao.parquet'); ipe.write_csv(O / 'ipe_uniao.csv')
+(B / 'baixados/ipe_sha256.json').write_text(json.dumps(shas, indent=1), 'utf8')
+print(ipe.height, colunas['2026'])
+print(ipe.group_by('Categoria').len().sort('len', descending=True).head(40))
+print('pico MB', round(psutil.Process().memory_info().peak_wset / 2**20, 1))
