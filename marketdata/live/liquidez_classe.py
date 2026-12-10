@@ -20,8 +20,9 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
   linha, que em 1.128 linhas da v15.3 (COTAHIST inteira, conferência N2) era o de outra classe (014451: a linha trazia o da PNA, 28,50, e a mais líquida era a PNB, a
   18,00); sem preço medido da mais líquida, a classe fica como está;
 - quando a unit do emissor negocia na janela mais que a classe mais líquida, a unit é o papel líquido e o preço de uma ação não é o de
-  referência (006505 em 2015-10: unit a 4,25, ON a 2,90, PN a 1,07; trocar a PN pela ON poria a soma acima da unit). Sem documento da
-  composição da unit não há preço por ação: a classe fica como está e a linha vai à lista de casos;
+  referência (006505 em 2015-10: unit a 4,25, ON a 2,90, PN a 1,07; trocar a PN pela ON poria a soma acima da unit). O preço sai da unit
+  pela composição registrada com documento em composicao_units.json (ver precos_pela_unit); sem composição provada até a data da linha,
+  a classe fica como está e a linha vai à lista de casos;
 - a classe mais líquida serve de referência mesmo sem atingir MESES_MINIMOS (decisão do pesquisador, 09/12/2026, cartão "Aceitar como
   está"): não se exige liquidez mínima da referência. Na conferência N5
   (COTAHIST inteira, v15.3) são 745 linhas: 657 passam a mudar (255 em mais de 5%), 35 vão à trava e 53 ficam com o mesmo valor;
@@ -59,6 +60,9 @@ REGRA_CHAVES = {"version", "decisao", "MAIS_LIQUIDA_POR", "MESES_ANTERIORES", "M
                 "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"}
 REGRA_OPCIONAIS = set()
 CONFERIDAS = "liquidez_conferida.json"  # as linhas da trava liberadas uma a uma, com documento
+UNITS = "composicao_units.json"  # a composição de cada unit (ações de cada classe por certificado), com documento, entrega e sha256
+UNITS_CHAVES = {"version", "decisao", "PRECO_PELA_UNIT", "FAIXA_IMPLICITO", "TOLERANCIA_PRECOS", "DIAS_MIN_CONFERENCIA", "units", "pendentes"}
+PRECO_PELA_UNIT = ("implicito_senao_por_acao", "por_acao", "implicito")
 CLASSES = ("ON", "PN", "PNA", "PNB", "PNC", "PND")
 PN_DIVIDIDA = ("PNA", "PNB", "PNC", "PND")
 KEY = ["company_id", "ano_mes", "finalidade"]
@@ -100,6 +104,89 @@ def ler_conferidas(pasta) -> dict:
             raise SystemExit(f"{CONFERIDAS}: {e.get('company_id')} {e.get('ano_mes')}: faltam {falta}, sha256 inválido ou linha repetida")
         out[(e["company_id"], e["ano_mes"])] = e
     return out
+
+
+def validar_units(units: dict) -> dict:
+    """composicao_units.json: units (company_id, unit = o código de negociação da unit, composicao = {classe: ações por unit}, entrega =
+    AAAA-MM-DD do documento mais antigo que prova a composição, fim opcional = entrega do documento que a encerra, documento, sha256, motivo)
+    e pendentes (company_id, unit, causa: a unit conhecida pelos preços cuja composição ainda não tem documento). Duas entradas da mesma
+    companhia não se sobrepõem no tempo."""
+    if not isinstance(units, dict) or set(units) != UNITS_CHAVES or not units["version"]:
+        raise SystemExit(f"{UNITS}: chaves esperadas {sorted(UNITS_CHAVES)}")
+    if units["PRECO_PELA_UNIT"] not in PRECO_PELA_UNIT:
+        raise SystemExit(f"{UNITS}: PRECO_PELA_UNIT é um de {PRECO_PELA_UNIT}")
+    faixa = units["FAIXA_IMPLICITO"]
+    if not (isinstance(faixa, list) and len(faixa) == 2 and 0 < float(faixa[0]) < 1 < float(faixa[1])):
+        raise SystemExit(f"{UNITS}: FAIXA_IMPLICITO é [mínimo abaixo de 1, máximo acima de 1] do preço por ação da unit")
+    if not 0 < float(units["TOLERANCIA_PRECOS"]) < 1 or int(units["DIAS_MIN_CONFERENCIA"]) < 1:
+        raise SystemExit(f"{UNITS}: TOLERANCIA_PRECOS entre 0 e 1 e DIAS_MIN_CONFERENCIA pelo menos 1")
+    por_cia = {}
+    for e in units["units"]:
+        cid = e.get("company_id")
+        falta = [k for k in ("company_id", "unit", "composicao", "entrega", "documento", "sha256", "motivo") if not e.get(k)]
+        shas = [x.strip() for x in str(e.get("sha256") or "").split("|")]
+        if falta or set(e) - {"company_id", "unit", "composicao", "entrega", "fim", "documento", "sha256", "motivo"} or any(len(x) != 64 for x in shas):
+            raise SystemExit(f"{UNITS}: {cid} {e.get('unit')}: faltam {falta}, campo a mais ou sha256 inválido")
+        comp = e["composicao"]
+        if not isinstance(comp, dict) or not comp or set(comp) - set(CLASSES) or any(not isinstance(n, int) or n < 1 for n in comp.values()):
+            raise SystemExit(f"{UNITS}: {cid} {e['unit']}: composicao é {{classe: ações por unit}}, classes de {CLASSES}, inteiros positivos")
+        for campo in ("entrega", "fim"):
+            if campo in e:
+                date.fromisoformat(e[campo])
+        if "fim" in e and e["fim"] <= e["entrega"]:
+            raise SystemExit(f"{UNITS}: {cid} {e['unit']}: fim não posterior à entrega")
+        for outra in por_cia.get(cid, []):
+            if e["entrega"] < outra.get("fim", "9999-12-31") and outra["entrega"] < e.get("fim", "9999-12-31"):
+                raise SystemExit(f"{UNITS}: {cid}: duas composições no mesmo período ({outra['unit']} e {e['unit']})")
+        por_cia.setdefault(cid, []).append(e)
+    for e in units["pendentes"]:
+        if not (e.get("company_id") and e.get("unit") and e.get("causa")):
+            raise SystemExit(f"{UNITS}, pendentes: {e.get('company_id')} sem unit ou causa")
+    return units
+
+
+def ler_units(pasta) -> dict | None:
+    """A composição das units da pasta das regras, ou None quando o arquivo não existe (a unit líquida fica como hoje: classe como está e caso)."""
+    caminho = Path(pasta) / UNITS
+    return validar_units(json.loads(caminho.read_text("utf8"))) if caminho.is_file() else None
+
+
+def composicao_na_data(units: dict | None, cid: str, a: date):
+    """A entrada de composição da companhia em vigor na data de conhecimento a (entrega <= a < fim), ou None."""
+    for e in (units or {}).get("units", []):
+        if e["company_id"] == cid and date.fromisoformat(e["entrega"]) <= a and ("fim" not in e or a < date.fromisoformat(e["fim"])):
+            return e
+    return None
+
+
+def conferir_units(units: dict | None, mapa: pl.DataFrame, cot: pl.DataFrame) -> pl.DataFrame:
+    """O controle da composição pelos preços: nos pregões em que a unit e todas as classes da composição negociam (no período da entrada, até
+    o fim), a soma das ações vezes o preço tem de dar a unit. Para (SystemExit) se o desvio mediano passa de TOLERANCIA_PRECOS com pelo menos
+    DIAS_MIN_CONFERENCIA pregões: a composição lida no documento não é a negociada. Com menos pregões, a entrada fica listada sem conferência."""
+    esquema = {"company_id": pl.String, "unit": pl.String, "entrega": pl.String, "pregoes": pl.Int64, "desvio_mediano": pl.Float64, "conferida": pl.Boolean}
+    if not units or not units["units"]:
+        return pl.DataFrame(schema=esquema)
+    neg = cot.filter(c("totneg") > 0)
+    aceitas = mapa.filter(c("aceita"))
+    out = []
+    for e in units["units"]:
+        u = neg.filter(c("codneg") == e["unit"], c("codisi").str.slice(6, 3) == "CDA").select("data", pu=c("preult"))
+        if "fim" in e:
+            u = u.filter(c("data") < date.fromisoformat(e["fim"]))
+        soma = u.with_columns(soma=pl.lit(0.0))
+        for k, n in e["composicao"].items():
+            series = aceitas.filter(c("company_id") == e["company_id"], c("classe") == k)["serie"].to_list()
+            pk = (neg.filter(c("codisi").str.slice(2, 9).is_in(series), c("codisi").str.slice(6, 3) == "ACN").group_by("data")
+                  .agg(pk=c("preult").last()))
+            soma = soma.join(pk, on="data").with_columns(soma=c("soma") + n * c("pk")).drop("pk")
+        desvio = (soma["soma"] / soma["pu"] - 1).abs().median() if soma.height else None
+        conferida = soma.height >= int(units["DIAS_MIN_CONFERENCIA"])
+        if conferida and desvio > float(units["TOLERANCIA_PRECOS"]):
+            raise SystemExit(f"{UNITS}: {e['company_id']} {e['unit']} {e['composicao']}: a composição não reproduz a unit nos preços da B3 (desvio "
+                             f"mediano {desvio:.1%} em {soma.height} pregões); a leitura do documento vai à curadoria")
+        out.append({"company_id": e["company_id"], "unit": e["unit"], "entrega": e["entrega"], "pregoes": soma.height, "desvio_mediano": desvio,
+                    "conferida": conferida})
+    return pl.DataFrame(out, schema=esquema)
 
 
 def ler_cotahist(zips) -> pl.DataFrame:
@@ -246,10 +333,91 @@ def classes_da_linha(r: dict) -> list:
     return [k for k in CLASSES if (r.get("q_" + k) or 0) > 0 and not (k == "PN" and dividida)]
 
 
-def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.DataFrame, pl.DataFrame]:
+def _precos_diarios_das_units(units: dict | None, aceitas: pl.DataFrame, cot: pl.DataFrame) -> tuple[dict, dict]:
+    """({unit: [(data, preço)] em ordem}, {(companhia, classe): {data: preço}}): só as units registradas e as classes das companhias delas,
+    para não carregar as cotações inteiras na memória."""
+    if not units or not units["units"]:
+        return {}, {}
+    neg = cot.filter(c("totneg") > 0)
+    unit_dia = {}
+    for t, d, p in (neg.filter(c("codneg").is_in([e["unit"] for e in units["units"]]), c("codisi").str.slice(6, 3) == "CDA").sort("data")
+                    .select("codneg", "data", "preult").iter_rows()):
+        unit_dia.setdefault(t, []).append((d, p))
+    cias = {e["company_id"] for e in units["units"]}
+    classe_dia = {}
+    for cid, k, d, p in (neg.filter(c("codisi").str.slice(6, 3) == "ACN").with_columns(serie=c("codisi").str.slice(2, 9))
+                         .join(aceitas.filter(c("company_id").is_in(cias)), on="serie").sort("data")
+                         .group_by("company_id", "classe", "data", maintain_order=True).agg(c("preult").last()).iter_rows()):
+        classe_dia.setdefault((cid, k), {})[d] = p
+    return unit_dia, classe_dia
+
+
+def precos_pela_unit(r: dict, medidas: list, minimos: int, units: dict | None, unit_dia: dict, classe_dia: dict, eventos: dict | None,
+                     janela: list, fim: date) -> dict:
+    """O preço pela unit das classes da composição abaixo do limite, na linha em que a unit é o papel líquido (decisão do pesquisador de
+    10/12/2026, a registrar). O mecanismo: a unit é um pacote fixo de ações (TAEE11 = 1 ON + 2 PN), e quem a negocia negocia as ações do pacote.
+
+    - A composição é a de composicao_units.json em vigor na data de conhecimento a da linha (documento entregue até ela); sem ela, nada muda
+      e a linha vai aos casos (causa sem_composicao_documentada).
+    - O preço da unit é o do último pregão dela no mês. Sem pregão da unit no mês, a classe fica como está (causa unit_sem_negocio_no_mes):
+      a unit pode ter acabado (Santos Brasil em 08/2016 e Abril Educação em 09/2014 trocaram as units por ON, e o último preço da unit
+      seguiria valendo meses depois).
+    - Preço implícito: com as outras classes da composição acima do limite, no último pregão do mês em que a unit e todas elas negociam,
+      (unit − Σ ações × preço das outras) / ações das classes abaixo do limite. Vale se fica dentro de FAIXA_IMPLICITO vezes o preço por ação
+      da unit; um negócio solto da outra classe o distorce (006505 em 2015-11: a ON a 2,90 num negócio de R$ 598 daria a PN a 0,30).
+    - Preço por ação: a unit dividida pelas ações do pacote, quando não há classe da composição acima do limite, ou o implícito não serve.
+    PRECO_PELA_UNIT escolhe: implicito_senao_por_acao, por_acao (sempre o por ação) ou implicito (sem implícito, a classe fica como está).
+
+    Devolve {classe: {origem, preco, unit, preco_unit, pregao_unit, causa_unit, documento_unit}}; a chave None leva a causa da linha quando
+    nenhuma classe recebe preço."""
+    e = composicao_na_data(units, r["company_id"], r["a"]) if r.get("a") is not None else None
+    if e is None:
+        return {None: {"causa_unit": "sem_composicao_documentada"}}
+    base = {"unit": e["unit"], "documento_unit": f"{e['documento']} sha256 {e['sha256']}"}
+    comp = e["composicao"]
+    por_classe = {m["classe"]: m for m in medidas}
+    if set(comp) - set(por_classe):
+        return {None: base | {"causa_unit": "composicao_nao_casa_com_as_classes_da_linha"}}
+    no_mes = [(d, p) for d, p in unit_dia.get(e["unit"], []) if d.strftime("%Y-%m") == janela[-1] and ("fim" not in e or d < date.fromisoformat(e["fim"]))]
+    ultimo = no_mes[-1] if no_mes else None
+    alvos = [k for k in comp if por_classe[k]["meses_anteriores_com_negocio"] < minimos
+             and (por_classe[k]["p_atual"] is not None or por_classe[k]["estimada_na_linha"])]
+    if not alvos:
+        return {}
+    if any(k not in alvos and por_classe[k]["meses_anteriores_com_negocio"] < minimos for k in comp):
+        return {k: base | {"causa_unit": "classe_da_composicao_sem_preco_na_linha"} for k in alvos}
+    if ultimo is None:
+        return {k: base | {"causa_unit": "unit_sem_negocio_no_mes"} for k in alvos}
+    preco_unit, pregao = ultimo[1], ultimo[0]
+    por_acao = preco_unit / sum(comp.values())
+    outras = [k for k in comp if k not in alvos]
+    modo = units["PRECO_PELA_UNIT"]
+    preco, origem, causa = None, None, None
+    if outras and modo != "por_acao":
+        comuns = [d for d, _ in no_mes if all(d in classe_dia.get((r["company_id"], k), {}) for k in outras)]
+        if comuns:
+            d = comuns[-1]
+            pu_d = dict(no_mes)[d]
+            implicito = (pu_d - sum(comp[k] * classe_dia[(r["company_id"], k)][d] for k in outras)) / sum(comp[k] for k in alvos)
+            faixa = units["FAIXA_IMPLICITO"]
+            if float(faixa[0]) * por_acao <= implicito <= float(faixa[1]) * por_acao:
+                preco, origem, preco_unit, pregao = implicito, IMPLICITO, pu_d, d
+            else:
+                causa = "implicito_fora_da_faixa"
+        else:
+            causa = "sem_pregao_comum_com_a_outra_classe"
+    elif modo == "implicito":
+        causa = "sem_classe_da_composicao_acima_do_limite"
+    if preco is None and modo != "implicito":
+        preco, origem = por_acao, POR_ACAO
+    return {k: base | {"origem": origem, "preco": preco, "preco_unit": preco_unit, "pregao_unit": pregao, "causa_unit": causa} for k in alvos}
+
+
+def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict, units: dict | None = None) -> tuple[pl.DataFrame, pl.DataFrame]:
     """(classes, mapa): uma linha por linha mensal com duas classes ou mais e por classe, com a liquidez medida, a origem do preço que a regra
-    dá e o preço novo; e o mapa das séries."""
+    dá e o preço novo; e o mapa das séries. units: a composição das units (ler_units); sem ela, a unit líquida deixa a classe como está."""
     mapa = mapa_series(tabela, cot, regra)
+    conferir_units(units, mapa, cot)  # para se a composição registrada não reproduz a unit
     aceitas = mapa.filter(c("aceita")).select("company_id", "classe", "serie")
     s = _series(cot)
     por_mes = (s.sort("data").group_by("serie", "mes").agg(dias=c("data").n_unique(), volume=c("voltot").sum(), ultimo_preco=c("preult").last(),
@@ -266,8 +434,9 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
                               .group_by("company_id", "classe", "mes").agg(c("v").max(), n=pl.len()).iter_rows()):
         maior_pregao[cid, k, mes], dias_classe[cid, k, mes] = v, n
     chave = MAIS_LIQUIDA[regra["MAIS_LIQUIDA_POR"]]
-    units = _units(cot)
+    units_volume = _units(cot)
     eventos = _eventos(cot)
+    unit_dia, classe_dia = _precos_diarios_das_units(units, aceitas, cot)
     fim_do_mes = lambda am: date(int(am[:4]) + (am[5:7] == "12"), int(am[5:7]) % 12 + 1, 1)  # noqa: E731  (o primeiro dia do mês seguinte)
     mensal = _mensal(tabela)
     quantidade = {(r["company_id"], r["ano_mes"]): r for r in mensal.select("company_id", "ano_mes", *[f"q_{k}" for k in CLASSES if f"q_{k}" in mensal.columns])
@@ -325,8 +494,11 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
                 # preço, as outras classes iriam a um preço que a própria mais líquida não tem na linha (009415 em 2022-04, conferência N3)
                 referencia = maior["ultimo_preco"]
         emissores = {serie[:4] for k in classes for serie in serie_mes.get((r["company_id"], k), [])}
-        volume_unit = sum(units.get(e, {}).get(mes, 0.0) for e in emissores for mes in janela)
+        volume_unit = sum(units_volume.get(e, {}).get(mes, 0.0) for e in emissores for mes in janela)
         unit_liquida = maior is not None and volume_unit > maior["volume_janela"]
+        pela_unit = {}
+        if unit_liquida and janela[0] >= inicio:
+            pela_unit = precos_pela_unit(r, medidas, minimos, units, unit_dia, classe_dia, eventos, janela, fim_do_mes(am))
         for m in medidas:
             atinge = m["meses_anteriores_com_negocio"] >= minimos
             proprio = m["sem_negocio_no_mes"] and m["ultimo_preco"] is not None
@@ -345,18 +517,25 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict) -> tuple[pl.Data
             else:
                 origem = "igual"
             novo = m["ultimo_preco"] if origem == "passa_a_preco_proprio" else referencia if origem == "passa_a_preco_da_mais_liquida" else m["p_hoje"]
+            # a unit é o papel líquido: as classes da composição abaixo do limite valem pela unit; sem preço pela unit, ficam como estão (caso)
+            pu = pela_unit.get(m["classe"]) or (pela_unit.get(None) if origem == UNIT else None)
+            if pu is not None:
+                origem, novo = (pu["origem"], pu["preco"]) if pu.get("preco") is not None else (UNIT, m["p_hoje"])
             linhas.append({**m, "mais_liquida": m is maior, "atinge_limite": atinge, "origem": origem, "preco_novo": novo,
-                           "preco_de_referencia": referencia, "volume_unit_janela": volume_unit})
+                           "preco_de_referencia": referencia, "volume_unit_janela": volume_unit,
+                           **{k: (pu or {}).get(k) for k in ("unit", "preco_unit", "pregao_unit", "causa_unit", "documento_unit")}})
     esquema = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "classe": pl.String, "q": pl.Float64, "p_atual": pl.Float64,
                "sem_negocio_no_mes": pl.Boolean, "estimada_na_linha": pl.Boolean, "preco_carregado_sem_marca": pl.Boolean, "p_hoje": pl.Float64, "medida": pl.Boolean, "series": pl.String,
                "meses_anteriores_com_negocio": pl.Int64, "volume_janela": pl.Float64, "dias_janela": pl.Int64, "maior_pregao_janela": pl.Float64, "dias_no_mes": pl.Int64, "ultimo_preco": pl.Float64,
                "ultima_data": pl.Date, "q_mudou_desde_ultimo": pl.Boolean, "marcador_de_evento_depois_do_ultimo": pl.Boolean, "preco_mais_liquida": pl.Float64, "me_documental": pl.Float64,
                "mais_liquida": pl.Boolean, "atinge_limite": pl.Boolean, "origem": pl.String, "preco_novo": pl.Float64,
-               "preco_de_referencia": pl.Float64, "volume_unit_janela": pl.Float64}
+               "preco_de_referencia": pl.Float64, "volume_unit_janela": pl.Float64, "unit": pl.String, "preco_unit": pl.Float64, "pregao_unit": pl.Date,
+               "causa_unit": pl.String, "documento_unit": pl.String}
     return pl.DataFrame(linhas, schema=esquema), mapa
 
 
-MUDA = ("passa_a_preco_proprio", "passa_a_preco_da_mais_liquida")
+IMPLICITO, POR_ACAO = "passa_a_preco_implicito_da_unit", "passa_a_preco_por_acao_da_unit"
+MUDA = ("passa_a_preco_proprio", "passa_a_preco_da_mais_liquida", IMPLICITO, POR_ACAO)
 UNIT = "abaixo_do_limite_com_unit_mais_liquida"
 
 
@@ -369,9 +548,12 @@ def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset(), c
         mudam = g.filter(c("origem").is_in(MUDA) & (c("preco_novo") != c("p_hoje")))
         me = g["me_documental"][0]
         chave = {"company_id": cid, "ano_mes": am, "finalidade": fin, "me_documental": me}
-        if g.filter(c("origem") == UNIT).height:
-            # a unit é o papel líquido: a classe abaixo do limite fica como está até haver o documento da composição da unit; as outras seguem
-            casos.append(chave | {"caso": "liquidez_classe_unit_e_o_papel_liquido"})
+        sem_unit = g.filter(c("origem") == UNIT)
+        if sem_unit.height:
+            # a unit é o papel líquido e a classe não recebeu preço por ela: sem composição com documento até a data, ou sem preço pela
+            # composição (unit sem pregão, implícito fora da faixa no modo implicito); a classe fica como está e as outras seguem
+            sem_doc = sem_unit["causa_unit"].is_null().any() or (sem_unit["causa_unit"] == "sem_composicao_documentada").any()
+            casos.append(chave | {"caso": "liquidez_classe_unit_e_o_papel_liquido" if sem_doc else "liquidez_classe_unit_sem_preco_pela_composicao"})
         if not mudam.height:
             continue
         if (cid, am) in decididas:
@@ -395,8 +577,10 @@ def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset(), c
         if liberada is None and (variacao > float(regra["ALTA_MAXIMA"]) or variacao < -float(regra["QUEDA_MAXIMA"])):
             casos.append(chave | {"caso": "liquidez_classe_alta_acima_do_limite" if variacao > 0 else "liquidez_classe_queda_acima_do_limite"})
             continue
-        detalhe = "; ".join(f"{k} {o} ({n} de {regra['MESES_ANTERIORES']} meses, {a:.2f} -> {p:.2f}, série {s or '-'})" for k, o, n, a, p, s in
-                            mudam.select("classe", "origem", "meses_anteriores_com_negocio", "p_hoje", "preco_novo", "series").iter_rows())
+        detalhe = "; ".join(f"{k} {o} ({n} de {regra['MESES_ANTERIORES']} meses, {a:.2f} -> {p:.2f}, série {s or '-'}"
+                            + (f", unit {u} a {pu:.2f} em {d}, composição: {doc}" if u else "") + ")" for k, o, n, a, p, s, u, pu, d, doc in
+                            mudam.select("classe", "origem", "meses_anteriores_com_negocio", "p_hoje", "preco_novo", "series", "unit", "preco_unit",
+                                         "pregao_unit", "documento_unit").iter_rows())
         fix.append({"company_id": cid, "ano_mes": am, "finalidade": fin, "@antes": me, "@depois": depois, "@correcao": CORRECAO,
                     "@documento": f"COTAHIST B3 | regra {regra['version']} | {detalhe}"
                                   + (f" | trava liberada: {liberada['documento']} sha256 {liberada['sha256']}" if liberada else "")})
