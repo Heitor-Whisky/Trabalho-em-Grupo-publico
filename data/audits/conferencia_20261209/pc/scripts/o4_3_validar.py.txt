@@ -1,0 +1,71 @@
+"""Parte O4, passo 3 (cópia do o3_5 apontada para o master atual): valida a proposta com o código do master público (e6996e50, depois do PR 32, exportado só marketdata/ e data/live/capitalizacao em
+motor_o4/). Numa pasta de rascunho (validacao_o4/), junta as 141 linhas do liquidez_conferida.json do master com as linhas novas da proposta
+O4, lê com ler_conferidas e roda decisoes nas classes medidas de novo pelo medir do master (com as units registradas), nas duas tabelas, com a
+COTAHIST com especi da N3 (a mesma da parte O). Confere: a trava antes e
+depois; que só as linhas propostas saem; que fora delas o fix e os outros casos não mudam; e quais das 57 linhas do grupo 3 da parte O ainda
+estão presas com as 141 do master. Nada é gravado no motor nem em data/live. Rodar por python -m marketdata conferir --esperar."""
+import importlib.util, json, shutil, sys
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida'; S = B / 'saida_o4'; V = B / 'validacao_o4'
+MOTOR = B / 'motor_o4'
+sys.path.insert(0, str(MOTOR))
+spec = importlib.util.spec_from_file_location('lc_master', MOTOR / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+REGRAS = MOTOR / 'data/live/capitalizacao'
+V.mkdir(exist_ok=True)
+shutil.copyfile(REGRAS / lc.REGRA, V / lc.REGRA)
+base = json.loads((REGRAS / lc.CONFERIDAS).read_text('utf8'))
+prop = json.loads((S / 'proposta_liquidez_conferida_o4.json').read_text('utf8'))
+novas = {(e['company_id'], e['ano_mes']) for e in prop['conferidas']}
+assert not novas & {(e['company_id'], e['ano_mes']) for e in base['conferidas']}
+junto = dict(base); junto['conferidas'] = base['conferidas'] + prop['conferidas']
+(V / lc.CONFERIDAS).write_text(json.dumps(junto, ensure_ascii=False, indent=1), 'utf8')
+regra = lc.ler_regra(V)
+assert regra == lc.ler_regra(REGRAS)
+antes, depois = lc.ler_conferidas(REGRAS), lc.ler_conferidas(V)
+assert len(antes) == len(base['conferidas']) and len(depois) == len(antes) + len(novas) and set(depois) - set(antes) == novas
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+K = ['company_id', 'ano_mes']
+g3 = pl.read_csv(S / 'classificacao_o4.csv', infer_schema_length=0)  # as 42 que a O3 deixou no grupo 3
+g3k = set(g3.select(K).iter_rows())
+res = {'master': 'e6996e50', 'conferidas_no_master': len(antes), 'novas': len(novas), 'tabelas': {}}
+TAB = {'v15_3': 'C:/motor_execucoes/conferencia_20261209/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+cot = lc.ler_cotacoes(Path('C:/motor_execucoes/conferencia_20261209_n3m2k2/saida/parte_n3/cotahist_vista_especi.parquet'))
+units = lc.ler_units(REGRAS)
+for nome in ('v15_3', 'v2_24_bruta'):
+    classes, _ = lc.medir(pl.read_parquet(TAB[nome]), cot, regra, units)
+    classes.write_parquet(S / f'classes_master_o4_{nome}.parquet')
+    f0, c0 = lc.decisoes(classes, regra, conferidas=antes)
+    f1, c1 = lc.decisoes(classes, regra, conferidas=depois)
+    t0 = c0.filter(c('caso').is_in(TRAVA)); t1 = c1.filter(c('caso').is_in(TRAVA))
+    k0 = set(t0.select(K).iter_rows()); k1 = set(t1.select(K).iter_rows())
+    sairam = k0 - k1
+    assert not (k1 - k0), 'linha entrou na trava'
+    assert sairam <= novas, f'saiu da trava linha fora da proposta: {sorted(sairam - novas)[:5]}'
+    fora = lambda d: d.join(pl.DataFrame(sorted(novas), schema=K, orient='row'), on=K, how='anti')
+    assert fora(c0).sort(c0.columns).equals(fora(c1).sort(c1.columns)), 'casos mudaram fora da proposta'
+    assert fora(f0).sort(f0.columns).equals(fora(f1).sort(f1.columns)), 'fix mudou fora da proposta'
+    res['tabelas'][nome] = {'trava_antes': {k: n for k, n in t0.group_by('caso').len().sort('caso').iter_rows()},
+                            'trava_depois': {k: n for k, n in t1.group_by('caso').len().sort('caso').iter_rows()},
+                            'linhas_da_proposta_na_trava': len(novas & k0), 'sairam_da_trava': len(sairam),
+                            'grupo_3_da_o3_ainda_na_trava_com_o_master': len(g3k & k0),
+                            'grupo_3_da_o3_fora_da_trava_com_o_master': sorted(f'{a} {b}' for a, b in g3k - k0)}
+    print(nome, res['tabelas'][nome], flush=True)
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'validacao_o4.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
+print(res['pico_MB'], 'MB')
+
+# o erro provado proposto (material e menor) no validador do master, sozinho e junto do registro
+import marketdata.live.capitalizacao as cp
+reg = pl.read_csv(REGRAS / 'erro_provado.csv', infer_schema_length=0)
+for nome in ('erro_provado_proposto_o4.csv', 'erro_provado_menor_que_0_01_o4.csv'):
+    e = pl.read_csv(S / nome, infer_schema_length=0)
+    if e.height:
+        cp.validar_erro_provado(e); cp.validar_erro_provado(pl.concat([reg, e]))
+        assert not e.join(reg, on=['company_id', 'ano_mes'], how='semi').height
+    res[nome] = {'linhas': e.height, 'valida_no_master': True}
+(S / 'validacao_o4.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
+print(res)
