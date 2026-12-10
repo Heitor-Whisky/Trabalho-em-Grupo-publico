@@ -1,0 +1,49 @@
+"""Parte O3, passo 3: lê a composição do capital dos ITR baixados do RAD (rad/*.zip), só em memória, com zipfile e regex sobre os bytes:
+nada é extraído para o disco nem executado. A leitura é a do motor (_capital_de_xml da 2.24, copiada abaixo): quantidade integralizada e em
+tesouraria, ON e PN, e a escala declarada (CodigoEscalaQuantidade: 1 = unidade, 2 = mil). Rodar com python -I."""
+import csv, io, json, re, zipfile
+from pathlib import Path
+B = Path('C:/motor_execucoes/trava_provas_20261210'); R = B / 'rad'; S = B / 'saida_o3'
+S.mkdir(exist_ok=True)
+def capital(blobs):
+    out = {'codigo_cvm': None, 'data_ref': None, 'escala_declarada': None}
+    for n, b in blobs:
+        if not n.lower().endswith('.xml'):
+            continue
+        t = b.decode('utf-8', 'replace')
+        if n.startswith('FormularioDemonstracaoFinanceira'):
+            m = re.search(r'<DataReferenciaDocumento>(\d{4}-\d{2}-\d{2})', t)
+            if m and not m.group(1).startswith('0001'):
+                out['data_ref'] = m.group(1)
+            m = re.search(r'<CodigoEscalaQuantidade>(\d)</CodigoEscalaQuantidade>', t)
+            if m:
+                out['escala_declarada'] = m.group(1)
+            m = re.search(r'<CodigoCvm>([\d-]+)</CodigoCvm>', t)
+            if m:
+                out['codigo_cvm'] = m.group(1).replace('-', '')
+        if n.startswith('ComposicaoCapitalSocial'):
+            ids_ = [(int(m_.group(1)), m_.start()) for m_ in re.finditer(r'<NumeroIdentificacaoComposicaoCapitalSocial>(\d+)</NumeroIdentificacaoComposicaoCapitalSocial>', t)]
+            if len(ids_) > 1:
+                pos_ = sorted(ids_, key=lambda z_: z_[1])
+                k_ = max(range(len(pos_)), key=lambda j_: pos_[j_][0])
+                t = t[pos_[k_][1]: pos_[k_ + 1][1] if k_ + 1 < len(pos_) else len(t)]
+            for tag in ('QuantidadeAcaoOrdinariaCapitalIntegralizado', 'QuantidadeAcaoPreferencialCapitalIntegralizado', 'QuantidadeAcaoOrdinariaTesouraria',
+                        'QuantidadeAcaoPreferencialTesouraria'):
+                m = re.search(rf'<{tag}>([\d.]+)</{tag}>', t)
+                if m:
+                    out[tag] = float(m.group(1))
+    return out
+idx = {r['arquivo']: r for r in csv.DictReader(open(R / 'indice.csv', encoding='utf8'))}
+res = []
+for arq, r in sorted(idx.items()):
+    if not arq.endswith('.zip'):
+        continue
+    z = zipfile.ZipFile(R / arq)
+    nomes = z.namelist()
+    inner = [n for n in nomes if n.lower().endswith(('.itr', '.dfp'))]
+    zz = zipfile.ZipFile(io.BytesIO(z.read(inner[0]))) if inner else z
+    blobs = [(n, zz.read(n)) for n in zz.namelist() if n.startswith(('FormularioDemonstracaoFinanceira', 'ComposicaoCapital'))]
+    out = capital(blobs)
+    res.append({'documento': r['documento'], 'company_id': r['company_id'], 'arquivo': arq, 'sha256': r['sha256'], 'arquivos_no_pacote': [n for n in zz.namelist() if 'Capital' in n or 'Formulario' in n][:6], **out})
+    print(json.dumps(res[-1], ensure_ascii=False))
+(S / 'composicao_itr_rad.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')

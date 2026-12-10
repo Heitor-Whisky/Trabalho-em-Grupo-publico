@@ -1,0 +1,45 @@
+{
+ "id": "liquidez_conferida_proposta_o3_20261210",
+ "data": "2026-12-10",
+ "nota": "PROPOSTA da parte O3 da conferência, não aplicada. Só as linhas do grupo 3 da parte O que ganharam prova da mesma base por ação com documento baixado do RAD: o direito das classes pelo estatuto social vigente no mês, sem reforma do estatuto no IPE entre a assembleia que o aprovou e o fim do mês (a mesma regra da parte O). O campo sha256 é o do estatuto citado em documento. Critérios e evidência: data/audits/conferencia_20261209/pc/parte_o3/LEIA_ME.md e classificacao_o3.csv.",
+ "conferidas": [
+  {
+   "company_id": "BR_CVM_014451",
+   "ano_mes": "2014-03",
+   "documento": "Estatuto Social 2013-04-30 (IPE 379888), entregue 2013-05-07, RAD (08_014451_aa013016.pdf) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (FATCOT e ESPECI)",
+   "sha256": "16252e2d9d6b9ae9c68f2c383cbf6787ff35f736a62c3e013d812011a0f28b0b",
+   "motivo": "Mesma base por ação: fator de cotação 1 na janela; o preço de referência (22.0) é o da PNA, a mais líquida medida, negociada no mês; nenhuma unit do emissor negocia na janela. Quantidades das classes do mesmo documento, sem reconstrução: ON FRE 34109 v7 2014-01-22 | PN FRE 34109 v7 2014-01-22; o estatuto dá as mesmas. Direito das classes pelo Estatuto Social 2013-04-30 (IPE 379888), vigente no mês: PNA com prioridade num dividendo mínimo de 10% ao ano proporcional à sua parte do capital (art. 9º); PNB com dividendo 10% maior que o da ON (art. 38, § 1º); sem múltiplo; sem reforma do estatuto no IPE na janela 2013-04-30 a 2014-03-31.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 34109 v7 2014-01-22 | PN FRE 34109 v7 2014-01-22",
+   "classes_que_mudam": "ON (CEBR3) passa_a_preco_da_mais_liquida q=4576432 14.0000->22.0000, 8 de 11 meses, 4 negócios no mês, último negócio 2014-03-12",
+   "variacao": 0.230498,
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "tipo_de_prova": "criterios_a_h + direito: estatuto_vigente_sem_reforma_no_ipe",
+   "entregue_ate_o_mes": true,
+   "ipe": {
+    "zips": [
+     "ipe_cia_aberta_2013.zip",
+     "ipe_cia_aberta_2014.zip"
+    ],
+    "sha256": [
+     "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+     "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd"
+    ],
+    "janela": "2013-04-30 a 2014-03-31",
+    "entregas_que_contam": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+"""Parte O3, passo 0: no IPE dos dados abertos (ipe_uniao da parte O), as entregas da 008672 que podem datar a mudança do capital
+(2016-05-13 a 2017-05-31) e os estatutos sociais de cada companhia do grupo 3. Só leitura."""
+import polars as pl
+c = pl.col
+ipe = pl.read_parquet('C:/motor_execucoes/trava_provas_20261210/saida/ipe_uniao.parquet')
+pl.Config.set_tbl_rows(200); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(90)
+
+j = ipe.filter((c('company_id') == 'BR_CVM_008672') & (c('Data_Entrega') >= '2016-05-01') & (c('Data_Entrega') <= '2017-06-30'))
+for r in j.filter(~c('Categoria').str.starts_with('Valores')).sort('Data_Entrega').select('Data_Referencia','Data_Entrega','Categoria','Tipo','Especie','Assunto','Link_Download').rows(): print(r)
+for cid in ['003549', '008427', '010880', '011215', '011223', '012696', '013854', '014397', '014451', '016993', '008672', '014605']:
+    e = ipe.filter((c('company_id') == 'BR_CVM_' + cid) & (c('Categoria') == 'Estatuto Social'))
+    print(cid, e.select('Data_Referencia', 'Data_Entrega', 'Protocolo_Entrega', 'Versao', 'Assunto').sort('Data_Entrega').rows())
