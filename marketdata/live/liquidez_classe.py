@@ -355,7 +355,7 @@ def _precos_diarios_das_units(units: dict | None, aceitas: pl.DataFrame, cot: pl
 def precos_pela_unit(r: dict, medidas: list, minimos: int, units: dict | None, unit_dia: dict, classe_dia: dict, eventos: dict | None,
                      janela: list, fim: date) -> dict:
     """O preço pela unit das classes da composição abaixo do limite, na linha em que a unit é o papel líquido (decisão do pesquisador de
-    10/12/2026, a registrar). O mecanismo: a unit é um pacote fixo de ações (TAEE11 = 1 ON + 2 PN), e quem a negocia negocia as ações do pacote.
+    10/12/2026, cartão "Implícito, senão unit por ação"). O mecanismo: a unit é um pacote fixo de ações (TAEE11 = 1 ON + 2 PN), e quem a negocia negocia as ações do pacote.
 
     - A composição é a de composicao_units.json em vigor na data de conhecimento a da linha (documento entregue até ela); sem ela, nada muda
       e a linha vai aos casos (causa sem_composicao_documentada).
