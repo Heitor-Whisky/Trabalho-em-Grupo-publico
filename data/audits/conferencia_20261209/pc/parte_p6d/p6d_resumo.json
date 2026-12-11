@@ -1,0 +1,46 @@
+{
+ "motor": "C:\\motor_execucoes\\trava_provas_20261210\\motor_p6d",
+ "regras": 130744,
+ "pares": 71,
+ "recibo": {
+  "linhas_da_dva": 39,
+  "pares_sem_dva_na_fonte": 0,
+  "desempate_pela_dva": {
+   "first_quarter_wrong": 4,
+   "sem_dva": 67
+  }
+ },
+ "linhas_dva": {
+  "das_tabelas": 0,
+  "dos_liberados": 39,
+  "regras_curadas_na_dva": 1,
+  "aplicadas": 1
+ },
+ "trava": {
+  "versao": "acumulado_contraditado_20261209-a225662e5e7e",
+  "contradicted": 11,
+  "first_quarter": 71,
+  "com_dva_verdict": 4
+ },
+ "com_dva_verdict": {
+  "pares": 4,
+  "pela_dva": 1,
+  "por_extensao": 3,
+  "por_companhia": {
+   "BR_CVM_004448": 4
+  },
+  "por_veredito": {
+   "first_quarter_wrong": 4
+  },
+  "sem_lado_proprio": 4,
+  "sem_lado_proprio_por_conta": {
+   "3.05": 1,
+   "3.07": 1,
+   "3.09": 1,
+   "3.11": 1
+  },
+  "concorda_com_o_proprio": 0,
+  "contraria_o_proprio": []
+ },
+ "pico_mb": 1697
+}

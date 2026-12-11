@@ -1,0 +1,47 @@
+"""P6d, passo 2: células com o apply_contract do head 1f11cce (motor_p6d): a trava da P6c (head ee99fbc, saida_p6c/pr_trava.json) contra a do head
+1f11cce (passo 1, reexecutado por runpy), nas companhias que tinham ou têm dva_verdict: 004448 (rodada4 e P5c com as 16 regras), 021067 (só PIT: o
+restated passa de 4 GB) e 025704, nas duas visões."""
+import gc, json, runpy, time
+from pathlib import Path
+import polars as pl, psutil
+T = Path('C:/motor_execucoes/trava_provas_20261210'); O = T / 'saida_p6d'; P5C = T / 'regen_p5c'; INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+g1 = runpy.run_path(str(T / 'scripts_p6d/p6d_1_trava.py'))
+from marketdata.services.analytical_contract import apply_contract  # noqa: E402  (motor_p6d, pelo sys.path do passo 1)
+from marketdata.services.accepted_quarters import validate_accepted_settings  # noqa: E402
+import marketdata  # noqa: E402
+assert 'motor_p6d' in marketdata.__file__
+guards = {'p6c': json.loads((T / 'saida_p6c/pr_trava.json').read_text('utf8')), 'p6d': json.loads((O / 'pr_trava.json').read_text('utf8'))}
+CMP = ['value', 'status', 'formula', 'reasons']; K = ['reference_date', 'knowledge_date', 'variable', 'consolidated']
+JOBS = {'pit': [('BR_CVM_004448', 'rodada4'), ('BR_CVM_004448', 'p5c_com'), ('BR_CVM_021067', 'rodada4'), ('BR_CVM_025704', 'rodada4')],
+        'restated': [('BR_CVM_004448', 'rodada4'), ('BR_CVM_004448', 'p5c_com'), ('BR_CVM_025704', 'rodada4')]}
+todas, resumo, t0 = [], {}, time.perf_counter()
+for view, jobs in JOBS.items():
+    base = json.loads((INS / ('dependency_contract_reintegracao_v17' + ('' if view == 'pit' else '_reapresentado') + '.json')).read_text('utf8'))
+    ctr = {}
+    for n, g in guards.items():
+        c = json.loads(json.dumps(base)); c['accepted_quarters']['accumulated_contradiction_guard'] = g
+        validate_accepted_settings(c['accepted_quarters']); ctr[n] = c
+    for cia, fonte in jobs:
+        p = (Path(f'C:/motor_execucoes/vivo_rodada4/{view}/regeneracao/integration_partitions') if fonte == 'rodada4' else P5C / f'{view}_com' / 'integration_partitions') / f'{cia}.parquet'
+        frame = pl.read_parquet(p); outs = {}
+        for n in ctr:
+            o, _ = apply_contract(frame, json.loads(json.dumps(ctr[n])))
+            outs[n] = o.select(*K, *CMP).with_columns(pl.col(pl.List(pl.Utf8)).list.join(' | ')); del o; gc.collect()
+        del frame; gc.collect()
+        j = outs['p6c'].join(outs['p6d'], on=K, how='full', coalesce=True, suffix='_b')
+        m = j.filter(~pl.all_horizontal([pl.col(x).cast(pl.Utf8).eq_missing(pl.col(x + '_b').cast(pl.Utf8)) for x in CMP]))
+        resumo[f'{view}|{cia}|{fonte}'] = {'celulas': j.height, 'mudam': m.height}
+        if m.height:
+            todas.append(m.with_columns(pl.lit(view).alias('visao'), pl.lit(cia).alias('company_id'), pl.lit(fonte).alias('particao'),
+                                        pl.col('reference_date').cast(pl.Utf8).str.slice(0, 10), pl.col('knowledge_date').cast(pl.Utf8).str.slice(0, 10))
+                         .select('visao', 'company_id', 'particao', *K, 'value', 'value_b', 'status', 'status_b', 'reasons', 'reasons_b', 'formula', 'formula_b'))
+        print(view, cia, fonte, m.height, round(time.perf_counter() - t0), 's', flush=True)
+q = pl.concat(todas, how='diagonal_relaxed').sort('visao', 'company_id', 'particao', 'variable', 'reference_date', 'knowledge_date') if todas else pl.DataFrame()
+q.write_csv(O / 'celulas_p6c_contra_p6d.csv')
+resumo['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(O / 'celulas_p6d_resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps(resumo, ensure_ascii=False))
+pl.Config.set_tbl_rows(80); pl.Config.set_tbl_width_chars(250); pl.Config.set_fmt_str_lengths(50)
+if q.height:
+    print(q.group_by('visao', 'company_id', 'particao', 'reference_date', 'knowledge_date').len().sort('visao', 'company_id', 'particao', 'reference_date'))
+    print(q.filter(pl.col('variable').str.ends_with('_quarter')).select('visao', 'company_id', 'particao', 'reference_date', 'variable', 'value', 'value_b', 'formula_b'))
