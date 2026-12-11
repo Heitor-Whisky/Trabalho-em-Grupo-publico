@@ -244,9 +244,16 @@ def document_rows(values=(Decimal("5"), Decimal("7"))):
                         schema_overrides={"raw_analytic_value": pl.Decimal(38, 10)})
 
 
+FILE_COLUMNS = ["canonical_id", "company_id", "raw_analytic_value", "raw_quality_status", "treatment_timeline"]  # the five columns of a run's controls file (R1, 11/12/2026)
+
+
 def controls_with(rules, other=True):
     frame = fake_controls(document_rows(), {"rules": rules}, {}, {})
-    return pl.concat([frame, treated(canonical_id="z", account_code="3.01")]) if other else frame
+    return (pl.concat([frame, treated(canonical_id="z", account_code="3.01")]) if other else frame).select(FILE_COLUMNS)
+
+
+def rule_ids(frame, canonical_id):
+    return vintage._ids_in(frame.filter(pl.col("canonical_id") == canonical_id))
 
 
 KEY = ("162721", 1)
@@ -267,7 +274,7 @@ def test_a_new_rule_on_a_document_of_the_earlier_run_redoes_its_controls(monkeyp
     old, rule = controls_with([]), curated("N")
     out, receipt = vintage.refreshed_controls(old, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
     assert receipt == {"162721 v1": {"estado": "refeito", "linhas": {"antes": 2, "depois": 2}, "regras": ["N"]}}
-    assert out.filter(pl.col("canonical_id") == "r1")["applied_rule_ids"].to_list() == [["N"]]
+    assert rule_ids(out, "r1") == {"N"} and "applied_rule_ids" not in out.columns
     assert out.filter(pl.col("canonical_id") != "r1").equals(old.filter(pl.col("canonical_id") != "r1").sort("canonical_id"))
     again, receipt = vintage.refreshed_controls(out, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
     assert receipt["162721 v1"]["estado"] == "em_dia" and again.equals(out)
@@ -393,7 +400,7 @@ def test_a_vintage_with_no_new_document_applies_a_new_curated_rule_and_nothing_e
     assert receipt["novos"] == 0 and receipt["controles_refeitos"]["162721 v1"]["estado"] == "refeito"
     assert set(receipt["trocas"]) == {str(p) for p in (*accounts.values(), documents, controls)}
     assert all(pl.read_parquet(inputs / p.name).equals(pl.read_parquet(p)) for p in (*accounts.values(), documents))
-    assert pl.read_parquet(inputs / controls.name).filter(pl.col("canonical_id") == "r1")["applied_rule_ids"].to_list() == [["N"]]
+    assert rule_ids(pl.read_parquet(inputs / controls.name), "r1") == {"N"}
     assert vintage.applied_ledger(inputs / controls.name) == [rule]
     assert vintage.unapplied([rule], [rule], inputs / controls.name, [documents]) == []
     again = tmp_path / "insumos2"

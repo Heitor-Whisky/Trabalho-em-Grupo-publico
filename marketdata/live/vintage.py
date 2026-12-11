@@ -85,16 +85,25 @@ def unapplied(rules: list, ledger: Optional[list], controls: Path, documents: li
     if not reaching:
         return []
     ids = {r["match"]["canonical_id"] for r in reaching}
-    missing = set(unapplied_in(pl.scan_parquet(controls).select("canonical_id", "applied_rule_ids").filter(pl.col("canonical_id").is_in(ids)).collect(), reaching))
+    missing = set(unapplied_in(pl.scan_parquet(controls).select("canonical_id", "treatment_timeline").filter(pl.col("canonical_id").is_in(ids)).collect(), reaching))
     written = {r["rule_id"]: rule_digest(r) for r in ledger} if ledger is not None else None
     return sorted(r["rule_id"] for r in reaching if r["rule_id"] in missing or (written is not None and written.get(r["rule_id"]) != rule_digest(r)))
 
 
 def unapplied_in(controls: pl.DataFrame, rules: list) -> list:
-    """The rules whose id is not in applied_rule_ids of the row they select."""
+    """The rules whose id is not among the rules the row they select shows, at any date of its timeline."""
     found = controls.filter(pl.col("canonical_id").is_in([r["match"]["canonical_id"] for r in rules]))
-    present = {(row["canonical_id"], rule) for row in found.select("canonical_id", "applied_rule_ids").iter_rows(named=True) for rule in (row["applied_rule_ids"] or [])}
+    present = {(row["canonical_id"], rule) for row in found.iter_rows(named=True) for rule in _row_ids(row)}
     return sorted(r["rule_id"] for r in rules if (r["match"]["canonical_id"], r["rule_id"]) not in present)
+
+
+def _row_ids(row: dict) -> set:
+    """The rule ids of one controls row. The controls file of a run keeps five columns (canonical_id, company_id, raw_analytic_value, raw_quality_status and
+    treatment_timeline: conferência R1, 11/12/2026), so the ids come from the timeline; applied_rule_ids counts too when the frame has it."""
+    ids = set(row.get("applied_rule_ids") or [])
+    for step in json.loads(row.get("treatment_timeline") or "[]"):
+        ids |= set(step.get("applied_rule_ids") or [])
+    return ids
 
 
 def stale_documents(rules: list, ledger: Optional[list], known: set) -> list:
@@ -109,11 +118,7 @@ def stale_documents(rules: list, ledger: Optional[list], known: set) -> list:
 
 def _ids_in(frame: pl.DataFrame) -> set:
     """Every rule id a controls frame shows, at any date of its timelines."""
-    ids = {i for value in frame["applied_rule_ids"].to_list() for i in (value or [])}
-    for text in frame["treatment_timeline"].to_list():
-        for step in json.loads(text or "[]"):
-            ids |= set(step.get("applied_rule_ids") or [])
-    return ids
+    return {i for row in frame.iter_rows(named=True) for i in _row_ids(row)}
 
 
 def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list, ledger: Optional[list], basic_config: dict, allowance: dict) -> tuple:
