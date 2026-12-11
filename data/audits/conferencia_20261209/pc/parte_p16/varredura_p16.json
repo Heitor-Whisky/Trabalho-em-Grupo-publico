@@ -1,0 +1,70 @@
+{
+ "v15_3_com": {
+  "linhas": 215,
+  "por_grupo": {
+   "me_acima_de_1_tri": 4,
+   "pb_acima_de_50_liquida": 182,
+   "pb_acima_de_50_sem_giro": 29
+  },
+  "por_causa": {
+   "valor_alto_sem_salto": 62,
+   "quantidade_acima_da_mediana_da_companhia": 6,
+   "pl_pequeno_perto_da_linha": 89,
+   "linha_sem_quantidade_nas_classes_com_preco": 30,
+   "quantidade_abaixo_da_mediana_da_companhia": 14,
+   "preco_fora_da_mediana_da_companhia": 14
+  },
+  "companhias": 47
+ },
+ "v15_3_sem": {
+  "linhas": 216,
+  "por_grupo": {
+   "pb_acima_de_50_liquida": 183,
+   "pb_acima_de_50_sem_giro": 29,
+   "me_acima_de_1_tri": 4
+  },
+  "por_causa": {
+   "quantidade_acima_da_mediana_da_companhia": 6,
+   "preco_fora_da_mediana_da_companhia": 14,
+   "valor_alto_sem_salto": 62,
+   "linha_sem_quantidade_nas_classes_com_preco": 30,
+   "quantidade_abaixo_da_mediana_da_companhia": 14,
+   "pl_pequeno_perto_da_linha": 90
+  },
+  "companhias": 47
+ },
+ "v2_24_bruta_com": {
+  "linhas": 223,
+  "por_grupo": {
+   "me_acima_de_1_tri": 4,
+   "pb_acima_de_50_sem_giro": 29,
+   "pb_acima_de_50_liquida": 190
+  },
+  "por_causa": {
+   "quantidade_abaixo_da_mediana_da_companhia": 14,
+   "quantidade_acima_da_mediana_da_companhia": 6,
+   "pl_pequeno_perto_da_linha": 89,
+   "valor_alto_sem_salto": 69,
+   "preco_fora_da_mediana_da_companhia": 15,
+   "linha_sem_quantidade_nas_classes_com_preco": 30
+  },
+  "companhias": 47
+ },
+ "v2_24_bruta_sem": {
+  "linhas": 224,
+  "por_grupo": {
+   "pb_acima_de_50_sem_giro": 29,
+   "me_acima_de_1_tri": 4,
+   "pb_acima_de_50_liquida": 191
+  },
+  "por_causa": {
+   "preco_fora_da_mediana_da_companhia": 15,
+   "quantidade_abaixo_da_mediana_da_companhia": 14,
+   "pl_pequeno_perto_da_linha": 90,
+   "quantidade_acima_da_mediana_da_companhia": 6,
+   "valor_alto_sem_salto": 69,
+   "linha_sem_quantidade_nas_classes_com_preco": 30
+  },
+  "companhias": 47
+ }
+}

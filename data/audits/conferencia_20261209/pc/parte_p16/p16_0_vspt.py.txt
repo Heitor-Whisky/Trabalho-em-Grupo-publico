@@ -1,0 +1,8 @@
+import sys, zipfile
+for ano in range(2010, 2018):
+    with zipfile.ZipFile(f'C:/motor_execucoes/cotahist_20261208/COTAHIST_A{ano}.ZIP') as z:
+        for n in z.namelist():
+            for ln in z.open(n):
+                s = ln.decode('latin-1')
+                if s[12:24].strip().startswith('VSPT'):
+                    print(s[2:10], s[10:12], s[12:24].strip(), s[24:27], s[39:49], 'preult', int(s[108:121]) / 100, 'totneg', int(s[147:152]), 'quatot', int(s[152:170]), 'voltot', int(s[170:188]) / 100, 'fatcot', int(s[210:217]), s[230:242])

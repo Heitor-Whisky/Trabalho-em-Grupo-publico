@@ -1,0 +1,14 @@
+import csv, io, sys, zipfile
+alvo = set(sys.argv[2:]); anos = sys.argv[1].split(',')
+for ano in anos:
+    p = f'C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_{ano}.zip'
+    with zipfile.ZipFile(p) as z:
+        idx = {}
+        for r in csv.DictReader(io.TextIOWrapper(z.open(f'fre_cia_aberta_{ano}.csv'), encoding='latin-1'), delimiter=';'):
+            idx[r['ID_DOC']] = (r['CD_CVM'].zfill(6), r['VERSAO'], r['DT_RECEB'], r['DT_REFER'])
+        for n in z.namelist():
+            if 'capital_social' not in n or 'titulo' in n or 'classe' in n: continue
+            for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'):
+                i = idx.get(r.get('ID_Documento') or r.get('ID_DOC'))
+                if not i or i[0] not in alvo: continue
+                print(ano, n.replace(f'_{ano}.csv', '').replace('fre_cia_aberta_capital_social', 'cs'), i, {k: v for k, v in r.items() if v and k not in ('CNPJ_Companhia', 'Nome_Companhia', 'ID_Documento', 'Data_Referencia', 'Versao')})

@@ -1,0 +1,20 @@
+"""P16 passo 1: a base inteira (erro provado mensal e de dezembro, estrutura, liquidez da classe opcional, B e C) sobre a tabela pedida, numa pasta de
+rascunho de saida_p16. Uso: p16_1_base_inteira.py <v15_3|v2_24_bruta> <com|sem> (liquidez da classe)."""
+import sys
+from pathlib import Path
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p16'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+REL = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/rodada4_base')
+import os
+os.environ['MARKETDATA_ROOT'] = str(REL.parent.parent.parent)  # o release cita os arquivos relativos à raiz do projeto: só leitura
+n, liq = sys.argv[1], sys.argv[2]
+saida = B / f'saida_p16/bi_{n}_{liq}'
+kw = dict(cotahist=['C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet', str(M / 'data/research/cotahist_b3_2009_20261210/cotacoes.parquet')]) if liq == 'com' else dict(sem_liquidez_classe=True)
+m = cap.executar_base_inteira(f'p16_{n}_{liq}', str(TAB[n]), str(M / 'data/live/capitalizacao'), str(saida), meses_cobertura=['2026-06'],
+                              fre_capital='C:/motor_execucoes/fre_capital_20261207', patrimonio=str(REL), raiz=M, **kw)
+print('ok', saida, type(m))
