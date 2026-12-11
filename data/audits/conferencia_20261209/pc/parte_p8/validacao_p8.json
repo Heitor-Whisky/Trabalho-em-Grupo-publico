@@ -1,0 +1,75 @@
+{
+ "master": "c6e9c0c1 (motor_p6m)",
+ "camada": "conferencia_p8_20261211",
+ "linhas": 5,
+ "fre_versoes": {
+  "122188": {
+   "versao": 5,
+   "entrega": "2022-11-16",
+   "data_integralizado": "2022-10-27",
+   "q_ON": 848591865,
+   "zip_sha256": "f0ad8a4d3b1c55f4d524ced45820feddfbb42de0222328366554e0f7eedcdb9b",
+   "trecho": "021440202201010805.fre__CapitalSocial.xml",
+   "trecho_sha256": "e293855d542c6693e83f5c6f70fdb2fb6ccd6b3873f5a44e154917cdc3b851df"
+  },
+  "122716": {
+   "versao": 7,
+   "entrega": "2022-12-22",
+   "data_integralizado": "2022-10-27",
+   "q_ON": 848591865,
+   "zip_sha256": "98dcf48179d55e17c639d050ba979caaf13551f64b6d471e9d29d757dc5465f2",
+   "trecho": "021440202201010807.fre__CapitalSocial.xml",
+   "trecho_sha256": "5ec6bc93b9ef1f0a96419d8c5d37349994f6406bd8ed67c2264bcd035cd5ca9c"
+  },
+  "123264": {
+   "versao": 9,
+   "entrega": "2023-01-27",
+   "data_integralizado": "2022-10-27",
+   "q_ON": 848591865,
+   "zip_sha256": "fb6153a53faed38e83cf93f540d63a158650e3e1f09c4a4beb17e5de182d13cc",
+   "trecho": "021440202201010809.fre__CapitalSocial.xml",
+   "trecho_sha256": "3817b04124a08952ca935c4e13bbcef304ecd32024578886713dfacb95ee2a59"
+  },
+  "123756": {
+   "versao": 12,
+   "entrega": "2023-02-28",
+   "data_integralizado": "2023-02-08",
+   "q_ON": 113426924,
+   "zip_sha256": "3a009936dc7637a3f3fb2589060a71946b4976ddd9a75f64aafe6e83b6cded3f",
+   "trecho": "021440202201010812.fre__CapitalSocial.xml",
+   "trecho_sha256": "6ab58e33c6b6e6c9f5d4c85dd69c24dd03bcbae174a6fd083a38671025a264f4"
+  }
+ },
+ "leitor_sozinha": 5,
+ "leitor_somada": 417,
+ "leitor_com_p7": 424,
+ "registro_master": 412,
+ "tabelas": {
+  "v15_3": {
+   "aplica": 5,
+   "divergentes_master": 3,
+   "trava_master": 43,
+   "trava_com_p8": 43,
+   "saem": [],
+   "entram": [],
+   "021440_2023_03": {
+    "me_documental": null,
+    "q_ON": 68851000.0,
+    "p_ON": 16.0
+   }
+  },
+  "v2_24_bruta": {
+   "aplica": 5,
+   "divergentes_master": 4,
+   "trava_master": 45,
+   "trava_com_p8": 45,
+   "saem": [],
+   "entram": [],
+   "021440_2023_03": {
+    "me_documental": 1101616000.0,
+    "q_ON": 68851000.0,
+    "p_ON": 16.0
+   }
+  }
+ }
+}
