@@ -1,0 +1,18 @@
+"""P17, passo 0: o ano de 2009 da COTAHIST inteira (COTAHIST_A2009.ZIP de C:/motor_execucoes/cotahist_20261208, sha256 em indice.csv? conferido abaixo),
+lido por liquidez_classe.ler_cotahist do código do PR 58, no mesmo formato do parquet de 2010 a 2026 da pasta. Saída: saida_p17/cotahist_vista_2009.parquet."""
+import hashlib, sys
+from pathlib import Path
+import polars as pl
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p17'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+Z = Path('C:/motor_execucoes/cotahist_20261208/COTAHIST_A2009.ZIP')
+h = hashlib.sha256(Z.read_bytes()).hexdigest(); print('sha256 2009', h)
+v = pl.read_parquet_schema('C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet')
+t = lc.ler_cotahist([Z])
+print(t.schema, t.height)
+t = t.filter(pl.col('mercado') == lc.VISTA).select([c for c in v if c in t.columns])  # o mesmo recorte do parquet 2010-2026 (lote padrão; conferido em 2010 pelo p17_0b)
+t.write_parquet(B / 'saida_p17/cotahist_vista_2009.parquet')
+print('colunas', t.columns, t.height, t['data'].min(), t['data'].max())

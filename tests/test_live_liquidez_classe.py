@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 COTAHIST_REPO = ROOT / "data/research/cotahist_b3_20261002/cotacoes.parquet"  # extrato: só as séries das formações (452 de ações)
 COTAHIST_2009 = ROOT / "data/research/cotahist_b3_2009_20261210/cotacoes.parquet"  # o mesmo recorte em 2009, para a janela de 2010 (10/12/2026)
 REGRA = lq.ler_regra(ROOT / "data/live/capitalizacao")
-GIRO_EXTRATO = {"linhas_medidas": 57827, "linhas_julgadas": 35993, "linhas_na": 48, "companhias_na": 4, "linhas_na_dezembro": 5, "linhas_ja_decididas": 9,
-                "nao_julgadas_por_motivo": {"classe_sem_preco": 8461, "classe_sem_serie_na_janela": 12201, "outra_serie_do_emissor_negociada": 199,
-                                            "unit_negociada": 973}}
+GIRO_EXTRATO = {"linhas_medidas": 57827, "linhas_julgadas": 40414, "linhas_na": 108, "companhias_na": 6, "linhas_na_dezembro": 8, "linhas_ja_decididas": 9,
+                "nao_julgadas_por_motivo": {"classe_sem_serie_na_janela": 51, "nenhuma_classe_com_preco_proprio": 1513, "outra_serie_do_emissor_negociada": 276,
+                                            "sem_serie": 14550, "unit_negociada": 1023}}
 MESES = [f"2020-{m:02d}" for m in range(1, 13)]
 ANTES = [f"2019-{m:02d}" for m in range(1, 13)]  # as cotações começam um ano antes da tabela, para a janela das primeiras linhas
 
@@ -260,10 +260,11 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     assert j.height == tab.height == ref.height
     difere = j.filter(pl.col("me_documental").ne_missing(pl.col("me_documental_sem")))
     # só as linhas da regra mudam, e nelas só me_documental e o registro; o erro provado, a estrutura e B dão o mesmo com e sem a regra
-    # o giro mínimo (11/12/2026): no extrato, 48 linhas viram NA (CEG, CASAN, Celgpar e JPSP), as demais abaixo do mínimo já estavam decididas
-    assert difere.height == 2993 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO, lq.GIRO} and difere["correcao_base_inteira_sem"].null_count() == 2993
+    # o giro mínimo (11/12/2026), por último: no extrato, 108 linhas de 6 companhias viram NA (CASAN, CEG, JPSP, Celgpar, FCA, Ybyrá; com a classe
+    # estimada sem preço próprio, cartão depois da P17); 9 abaixo do mínimo já estavam decididas
     na = difere.filter(pl.col("correcao_base_inteira") == lq.GIRO)
-    assert na.height == 48 and na["me_documental"].null_count() == 48 and set(na["company_id"]) == {"BR_CVM_016616", "BR_CVM_016861", "BR_CVM_021393", "BR_CVM_012262"}
+    assert difere.height == 2945 + na.height and set(difere["correcao_base_inteira"]) == {lq.CORRECAO, lq.GIRO} and difere["correcao_base_inteira_sem"].null_count() == difere.height
+    assert na.height == 108 and na["me_documental"].null_count() == 108 and set(na["company_id"]) == {"BR_CVM_016616", "BR_CVM_016861", "BR_CVM_021393", "BR_CVM_012262", "BR_CVM_016705", "BR_CVM_015369"}
     assert liq["giro"] == GIRO_EXTRATO and (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_GIRO).is_file()
     # com 2009, 14 linhas de 2010-07 a 2010-11 mudam (as 18 da conferência P1 com a COTAHIST inteira, menos as 4 da 004650, cuja série o extrato
     # não traz); de 2010-12 em diante nada muda
@@ -662,3 +663,16 @@ def test_giro_nao_julga_a_linha_com_unit_ou_outra_serie_do_emissor_e_respeita_as
     assert all(x.height == 0 for x in _giro(regra=lq.validar_regra(sem)))
     with pytest.raises(SystemExit, match="GIRO_MINIMO"):
         lq.validar_regra({**REGRA, "GIRO_MINIMO": 0})
+
+
+def test_giro_a_classe_estimada_sem_preco_proprio_entra_se_nada_mais_do_emissor_negocia():
+    """Americel (conferência P17): a PN entra no valor pelo preço da ON, estimada, sem preço nem série próprios; a linha é julgada pela ON. Com a PN
+    negociando na B3 (série fora da linha), não é julgada."""
+    assert lq.ESTIMADA_SEM_PRECO_ENTRA
+    tabela = _tabela({}, q_pn=1e12, q_on=1e12)  # PN estimada pelo preço da ON em todos os meses
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}})
+    fix, _, med = lq.giro(tabela, cot, lq.mapa_series(tabela, cot, REGRA), REGRA)
+    assert fix.height == 12 and set(med["motivo"]) == {"abaixo_do_minimo"}
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: {m: 9.0 for m in ANTES + MESES}})
+    fix, _, med = lq.giro(tabela, cot, lq.mapa_series(tabela, cot, REGRA), REGRA)
+    assert fix.height == 0 and set(med["motivo"].str.split(" ").list.first()) == {"outra_serie_do_emissor_negociada"}

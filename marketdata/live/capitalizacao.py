@@ -2296,13 +2296,9 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
         fix_l, casos_l = liquidez_classe.decisoes(classes_l, regra_l, decididas, conferidas_l)
         decididas |= set(fix_l.select("company_id", "ano_mes").iter_rows())
         decisoes = pl.concat([decisoes, fix_l.cast(BI_SCHEMA)])
-        # o giro mínimo (decisão de 11/12/2026): NA com causa na linha cujo volume de 12 meses é menor que GIRO_MINIMO do valor; nas linhas ainda não decididas
-        fix_g, casos_g, giro_l = liquidez_classe.giro(base, cotacoes, mapa_l, regra_l, set(decisoes.select(KEY).iter_rows()))
-        decididas |= set(fix_g.filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes").iter_rows())
-        decisoes = pl.concat([decisoes, fix_g.cast(BI_SCHEMA)])
-        liquidez_saida = {"classes": classes_l, "mapa": mapa_l, "casos": pl.concat([casos_l, casos_g]), "cobertura": cobertura_l, "giro": giro_l,
+        liquidez_saida = {"classes": classes_l, "mapa": mapa_l, "casos": casos_l, "cobertura": cobertura_l,
                           "units": liquidez_classe.conferir_units(units_l, mapa_l, cotacoes),
-                          "contagens": liquidez_classe.contagens(classes_l, fix_l, casos_l, mapa_l) | liquidez_classe.contagens_giro(giro_l, fix_g, casos_g)}
+                          "contagens": liquidez_classe.contagens(classes_l, fix_l, casos_l, mapa_l)}
     cur = aplicar_base_inteira(base, decisoes)
     fix_b, contagens_b = parte_b_base_inteira(cur.drop(REGISTRO_BASE_INTEIRA), decididas, fre_lido, fre_documentos, eventos, emissores, regras, conferidos)
     decisoes = pl.concat([decisoes, fix_b])
@@ -2316,6 +2312,14 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
                              "vão à curadoria")
         decisoes = pl.concat([decisoes, fix_c])
         cur = aplicar_base_inteira(base, decisoes)
+    if liquidez is not None:
+        # o giro mínimo (decisão de 11/12/2026), por último: NA com causa na linha cujo volume de 12 meses é menor que GIRO_MINIMO do valor, só nas
+        # linhas que nenhum passo decidiu (a decidida vai aos casos); antes de B e C, a linha que B corrigiria ou C reprovaria pararia a rodada
+        fix_g, casos_g, giro_l = liquidez_classe.giro(base, cotacoes, mapa_l, regra_l, set(decisoes.select(KEY).iter_rows()))
+        decisoes = pl.concat([decisoes, fix_g.cast(BI_SCHEMA)])
+        cur = aplicar_base_inteira(base, decisoes)
+        liquidez_saida |= {"casos": pl.concat([casos_l, casos_g]), "giro": giro_l,
+                           "contagens": liquidez_saida["contagens"] | liquidez_classe.contagens_giro(giro_l, fix_g, casos_g)}
     return {"tabela": cur, "decisoes": decisoes, "erro_provado_ja_na_base": ja, "erro_provado_ainda_nao_aplicavel": futuro,
             "estrutura_antes_da_prova": antes_da_prova, "contagens_b": contagens_b, "teste_c": teste_c, "tesouraria_escala_resolvida": tes_resolvida, "liquidez_classe": liquidez_saida}
 

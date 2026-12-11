@@ -642,6 +642,7 @@ def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset(), c
 
 
 GIRO = "liquidez_giro"
+ESTIMADA_SEM_PRECO_ENTRA = True  # cartão de 11/12/2026 depois da conferência P17 (a Americel ficava fora pela PNA e PNB estimadas)
 TOLERANCIA_VOLUME = 1e-9  # a sobra de arredondamento entre o volume do emissor e o das séries da linha
 GIRO_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "me_documental": pl.Float64, "classes": pl.String,
                "volume_12m": pl.Float64, "giro_12m": pl.Float64, "julgada": pl.Boolean, "motivo": pl.String, "detalhe": pl.String}
@@ -681,16 +682,20 @@ def giro(tabela: pl.DataFrame, cot: pl.DataFrame, mapa: pl.DataFrame, regra: dic
         classes = classes_da_linha(r)
         med = {"company_id": cid, "ano_mes": am, "finalidade": fin, "me_documental": me, "classes": "+".join(classes), "volume_12m": None,
                "giro_12m": None, "julgada": False, "motivo": None, "detalhe": None}
-        sem_preco = [k for k in classes if r.get("p_" + k) is None]
+        # a classe estimada sem preço próprio (avaliada na linha pelo preço de outra, porque não negocia; PNA e PNB da Americel) não barra: o
+        # volume dela é zero se nenhuma outra série do emissor negocia, o que a salvaguarda da outra série confere abaixo (decisão de 11/12/2026)
+        estimadas = [k for k in classes if r.get("p_" + k) is None and r.get("estimada_" + k) and ESTIMADA_SEM_PRECO_ENTRA]
+        sem_preco = [k for k in classes if r.get("p_" + k) is None and k not in estimadas]
         series = {k: [se for se, de, ate in series_de.get((cid, k), []) if de <= janela[-1] and ate >= janela[0]] for k in classes}
-        sem_serie = [k for k in classes if not series[k]]
+        sem_serie = [k for k in classes if not series[k] and k not in estimadas]
         emissores = sorted({se[:4] for ss in series.values() for se in ss})
         com_unit = [e for e in emissores if any(units.get(e, {}).get(m) for m in janela)]
         por_classe = {k: sum(volume.get((se, m), 0.0) for se in series[k] for m in janela) for k in classes}
         vol = sum(por_classe.values())
         fora = sum(volume_emissor.get((e, m), 0.0) for e in emissores for m in janela) - vol
-        if not classes or sem_preco or sem_serie or com_unit or fora > TOLERANCIA_VOLUME * max(vol, 1.0):
-            med["motivo"] = ("sem_classe" if not classes else f"classe_sem_preco {'+'.join(sem_preco)}" if sem_preco
+        proprias = [k for k in classes if k not in estimadas]
+        if not classes or not proprias or not any(series[k] for k in proprias) or sem_preco or sem_serie or com_unit or fora > TOLERANCIA_VOLUME * max(vol, 1.0):
+            med["motivo"] = ("sem_classe" if not classes else "nenhuma_classe_com_preco_proprio" if not proprias else "sem_serie" if not any(series[k] for k in proprias) else f"classe_sem_preco {'+'.join(sem_preco)}" if sem_preco
                              else f"classe_sem_serie_na_janela {'+'.join(sem_serie)}" if sem_serie else f"unit_negociada {'+'.join(com_unit)}" if com_unit
                              else f"outra_serie_do_emissor_negociada {fora:.0f}")
             medidas.append(med)
