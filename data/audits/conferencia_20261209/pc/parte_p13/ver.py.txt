@@ -1,0 +1,25 @@
+import json, sys
+R = json.load(open('C:/motor_execucoes/trava_provas_20261210/saida_p13/coleta_p13.json', encoding='utf8'))
+sel = sys.argv[1:]
+CL = ['ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND']
+for e in R:
+    if sel and e['parte'] not in sel and f"{e['company_id'][-6:]} {e['ano_mes']}" not in sel: continue
+    print('=' * 8, e['parte'], e['company_id'], e['ano_mes'], e['lista'][0]['situacao'] if e['lista'] else '')
+    for n, rows in e['tabelas'].items():
+        for r in rows:
+            q = {k: (r[f'q_{k}'], r[f'p_{k}']) for k in CL if r.get(f'q_{k}')}
+            print(f"  {n:11s} {r['finalidade'][:8]:8s} me={r['me_documental']} q/p={q} docON={r['doc_ON']} v{r['versao_ON']} {r['tipo_doc_ON']} ref={r['ref_ON']} pub={r['pub_ON']} x1000={r['escala_x1000_ON']} | docPN={r['doc_PN']} {r['tipo_doc_PN']} ref={r['ref_PN']} pub={r['pub_PN']} x1000={r['escala_x1000_PN']} tesON={r['tes_ON']} emitON={r['emitidas_ON']}")
+    for g in e['registro'] + [dict(x, _dez=1) for x in e['registro_dezembro']]:
+        print('  REG', g.get('_dez', ''), g['camada'], g['antes'], '->', g['depois'], '|', g['motivo'][:260])
+    for k, v in e['abertos'].items():
+        for t, rows in v.items():
+            if t == 'docs': print('  ', k, 'docs', [(d['DT_REFER'], d['VERSAO'], d['ID_DOC'], d['DT_RECEB']) for d in rows if d['DT_REFER'][:4] == e['ano_mes'][:4] or k.startswith('fre')][:12]); continue
+            for r in rows:
+                if t == 'composicao_capital': print('  ', k, 'COMP', r.get('DT_REFER'), 'v' + r.get('VERSAO', ''), 'ON', r.get('QT_ACAO_ORDIN_CAP_INTEGR'), 'PN', r.get('QT_ACAO_PREF_CAP_INTEGR'), 'tesON', r.get('QT_ACAO_ORDIN_TESOURO'), 'tesPN', r.get('QT_ACAO_PREF_TESOURO'))
+                elif t == 'BPP_ind': print('  ', k, t, r.get('DT_REFER'), 'v' + r.get('VERSAO', ''), r.get('DS_CONTA'), r.get('ESCALA_MOEDA'), r.get('VL_CONTA'))
+                elif t == 'DMPL_ind' and r.get('CD_CONTA') not in ('5.01', '5.03'): print('  ', k, 'DMPL', r.get('DT_REFER'), 'v' + r.get('VERSAO', ''), r.get('CD_CONTA'), r.get('DS_CONTA'), r.get('ESCALA_MOEDA'), r.get('VL_CONTA'))
+                elif t == 'capital_social_2': print('  ', k, 'CAP', r.get('Versao'), r.get('Tipo_Capital'), r.get('Data_Autorizacao_Aprovacao'), 'ON', r.get('Quantidade_Acoes_Ordinarias'), 'PN', r.get('Quantidade_Acoes_Preferenciais'), r.get('Valor_Capital'))
+                elif t == 'capital_social_aumento' and (r.get('Data_Deliberacao') or '') >= str(int(e['ano_mes'][:4]) - 1): print('  ', k, 'AUM', r.get('Data_Deliberacao'), 'ON', r.get('Quantidade_Acoes_Ordinarias'), 'PN', r.get('Quantidade_Acoes_Preferenciais'), r.get('Preco_Emissao'), r.get('Tipo_Subscricao'))
+    for f in e['fre_rad'][-4:]:
+        cap = [b for b in f['capital'] if b['tipo'] in ('3', '2')]
+        print('   RAD', f['id_rad'], f['ano_fre'], 'v' + f['versao'], f['entrega'], f['conferencia'], [(b['tipo'], b['aprov'], b['ON'], b['PN']) for b in cap][:4])
