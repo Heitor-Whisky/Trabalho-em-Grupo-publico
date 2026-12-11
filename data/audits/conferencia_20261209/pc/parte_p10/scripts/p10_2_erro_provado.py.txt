@@ -1,0 +1,68 @@
+"""P10, passo 2: proposta de erro provado para as linhas sem prova cuja quantidade o FRE desmente (diferença de uma ação ou mais, a regra da
+quantidade do acrescimo_20261210). O FRE é o vigente no fim do mês; para a 008192 2015-04, cujo evento (bonificação aprovada em 28/04/2015) é do
+próprio mês, o FRE seguinte, que dá o estado depois da aprovação. O valor segue a regra da O2: depois = antes + soma, nas classes que mudam, de
+(quantidade do FRE - quantidade da linha) vezes o preço da classe na linha (p_<classe> da tabela, ou me_<classe>/q_<classe>). Antes: me_documental
+de cada tabela. A tesouraria que o FRE declara (ValorMobiliarioMantidoTesourariaNegocios) é lida e anotada: com tesouraria, a quantidade em
+circulação não é a do capital, e a linha não é proposta. Valida com validar_erro_provado do master (motor_p9m, 5cfa6883), sozinho e junto do registro."""
+import csv, json, re, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+T = Path('C:/motor_execucoes/trava_provas_20261210'); OUT = T / 'saida_p10'; M = T / 'motor_p9m'
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207')
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M)
+from marketdata.live import capitalizacao as cap  # noqa: E402
+csv.field_size_limit(10**9)
+tr = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+TAB = {'v15_3': str(T / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027') + '/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+L = pl.read_csv(OUT / 'linhas_p10.csv', infer_schema_length=0); C = pl.read_csv(OUT / 'classes_p10.csv', infer_schema_length=0)
+
+def tesouraria(i):
+    d = RAD / 'trechos' / i; out = {}
+    if not d.is_dir(): return None
+    for f in d.iterdir():
+        if 'Tesouraria' in f.name:
+            t = re.sub(r'<Documento>.*?</Documento>', '', f.read_bytes().decode('utf-8', 'replace'), flags=re.S)
+            for k, v in re.findall(r'<(Quantidade\w*)>([\d.]+)</\1>', t):
+                if float(v): out[k] = out.get(k, 0) + float(v)
+    return out
+
+def fre_id(txt): return txt.split(' ')[0] if txt else None
+props, quadro = [], []
+for r in L.iter_rows(named=True):
+    cid, ym = r['company_id'], r['ano_mes']
+    usa_seg = (cid, ym) == ('BR_CVM_008192', '2015-04')
+    leit = json.loads((r['fre_seguinte_leitura'] if usa_seg else r['fre_vigente_leitura']) or 'null')
+    fid = fre_id(r['fre_seguinte'] if usa_seg else r['fre_vigente'])
+    if not leit or not fid: continue
+    k = C.filter((c('company_id') == cid) & (c('ano_mes') == ym))
+    cls = {x['classe']: float(x['q_linha']) for x in k.iter_rows(named=True)}
+    doc = {}
+    for cl, q in cls.items():
+        v = leit.get(cl)
+        if v is None and cl.startswith('PN') and sum(1 for x in cls if x.startswith('PN')) == 1: v = leit.get('PN')
+        doc[cl] = v
+    if any(v is None for v in doc.values()): continue
+    muda = {cl: (cls[cl], doc[cl]) for cl in cls if abs(cls[cl] - doc[cl]) >= 1}
+    if not muda: continue
+    tes = tesouraria(fid)
+    for tab, path in TAB.items():
+        if tab not in r['tabela'].split(','): continue
+        l = pl.read_parquet(path).filter((c('company_id') == cid) & (c('ano_mes') == ym) & (c('finalidade') == 'mensal'))
+        if not l.height: continue
+        l = l.row(0, named=True); antes = l['me_documental']; delta = 0.0; det = []
+        for cl, (ql, qd) in muda.items():
+            p = l.get('p_' + cl); orig = f'p_{cl}'
+            if p is None and l.get('me_' + cl) and ql: p, orig = l['me_' + cl] / ql, f'me_{cl}/q_{cl}'
+            if p is None: delta = None; det.append(f'{cl}: sem preço na linha'); break
+            delta += (qd - ql) * p; det.append(f'{cl}: linha {ql:,.0f}, FRE {qd:,.0f}, preço {p:.4f} ({orig})')
+        t = tr[fid]
+        quadro.append({'company_id': cid, 'ano_mes': ym, 'tabela': tab, 'fre': r['fre_seguinte'] if usa_seg else r['fre_vigente'], 'zip_sha256': t['zip_sha256'],
+                       'tesouraria_no_fre': json.dumps(tes, ensure_ascii=False) if tes else '', 'antes': antes, 'depois': None if delta is None else antes + delta,
+                       'variacao': None if delta is None else delta / antes, 'classes': ' ; '.join(det)})
+q = pl.DataFrame(quadro); q.write_csv(OUT / 'quadro_erro_provado_p10.csv')
+pl.Config.set_tbl_rows(60); pl.Config.set_tbl_width_chars(250); pl.Config.set_fmt_str_lengths(120)
+print(q.select('company_id', 'ano_mes', 'tabela', 'tesouraria_no_fre', 'variacao', 'classes'))
