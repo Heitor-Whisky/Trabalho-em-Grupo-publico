@@ -609,15 +609,17 @@ def test_the_dva_verdict_of_the_result_extends_to_the_other_accounts_of_the_same
     sign flip as the result, and the DVA only brings the result (conference P6b)."""
     rule = RULE | {"dva_decides": {"3.11": "7.08.04"}, "dva_extends_to_pair": True}
     other = [_row(K1, "2026-01-01", 1_403_811_000.0, code="3.09"), _row(K2, "2026-04-01", -1_819_520_000.0, code="3.09"),
-             _row(K2, "2026-01-01", -3_222_887_000.0, code="3.09")]
+             _row(K2, "2026-01-01", -3_222_887_000.0, code="3.09"),
+             _row(K1, "2026-01-01", 1_403_811_000.0, code="3.07"), _row(K2, "2026-04-01", -1_819_520_000.0, code="3.07"),
+             _row(K2, "2026-01-01", -3_222_887_000.0, code="3.07")]
     rows = K_FIRST + K_SECOND + other
     docs = pl.DataFrame([_doc(k) | {"filing_date": {K1: "2026-05-14", K2: "2026-08-13"}[k]} for k in (K1, K2)])
     found = _first(rows, filed={K1: "2026-05-14", K2: "2026-08-13"})
-    assert sorted(found["account_code"].to_list()) == ["3.09", "3.11"]
+    assert sorted(found["account_code"].to_list()) == ["3.07", "3.09", "3.11"]
     table = _write(tmp_path, other + [_row(K1, "2026-01-01", -1_403_000_000.0, code="7.08.04", statement="DVA")])
     decided = acc.dva_decides(found, acc.dva_rows([table], found, rule), docs, rule)
     assert {r["account_code"]: json.loads(r["desempate_dva"]) for r in decided.iter_rows(named=True)} == {
-        "3.11": ["2026-08-13", acc.FIRST_WRONG, K1], "3.09": ["2026-08-13", acc.FIRST_WRONG, K1]}
+        "3.11": ["2026-08-13", acc.FIRST_WRONG, K1], "3.09": ["2026-08-13", acc.FIRST_WRONG, K1], "3.07": ["2026-08-13", acc.FIRST_WRONG, K1]}
     # without the key only the result; another case (a thousand times apart) does not follow
     assert {r["account_code"]: json.loads(r["desempate_dva"]) for r in acc.dva_decides(found, acc.dva_rows([table], found, rule), docs,
                                                                                          RULE | {"dva_decides": {"3.11": "7.08.04"}}).iter_rows(named=True)}["3.09"] is None

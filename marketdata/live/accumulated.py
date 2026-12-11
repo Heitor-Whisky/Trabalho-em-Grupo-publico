@@ -485,7 +485,7 @@ def dva_decides(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFrame
         for o in out:
             sides = given.get((o["document_key"], o["documento_seguinte"], o["consolidated"], o["caso"]), set())
             if o["account_code"] not in mapping and len(sides) == 1:
-                o["desempate_dva"] = json.dumps(list(sides.pop()))
+                o["desempate_dva"] = json.dumps(list(next(iter(sides))))  # every other account of the pair, not only the first (conference P6c)
     return pl.DataFrame(out, schema=FIRST_COLUMNS)
 
 

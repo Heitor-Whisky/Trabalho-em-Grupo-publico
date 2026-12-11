@@ -1,0 +1,68 @@
+"""P6c, passo 2. (i) Trava 'corrigida': a do head com a extensão refeita sem o defeito do set.pop() (no head, a primeira conta não mapeada de um par
+esvazia o conjunto compartilhado, e as demais ficam sem veredito: na 004448 só a 3.05 recebe, a 3.07 e a 3.09 não). Só neste script; o código do PR
+não é tocado. Reexecuta o passo 1 (runpy) para ter as mesmas listas. (ii) Células com o apply_contract do head (motor_p6c): P6b (= P6) contra o head,
+e o head contra a corrigida, nas companhias com dva_verdict: 004448 (rodada4 e P5c com as 16 regras), 021067 (só PIT: o restated passa de 4 GB)
+e 025704, nas duas visões."""
+import gc, json, runpy, time
+from pathlib import Path
+import polars as pl, psutil
+T = Path('C:/motor_execucoes/trava_provas_20261210'); O = T / 'saida_p6c'; P5C = T / 'regen_p5c'; INS = Path('C:/motor_execucoes/vivo_rodada4/insumos')
+g1 = runpy.run_path(str(T / 'scripts_p6c/p6c_1_trava.py'))
+acc, rule, con, fq = g1['acc'], g1['rule'], g1['con'], g1['fq']
+from marketdata.services.analytical_contract import apply_contract  # noqa: E402  (motor_p6c, pelo sys.path do passo 1)
+from marketdata.services.accepted_quarters import validate_accepted_settings  # noqa: E402
+mapping, out = rule['dva_decides'], fq.to_dicts()
+given = {}
+for o in out:
+    if o['account_code'] in mapping and json.loads(o['desempate_dva']) is not None:
+        given.setdefault((o['document_key'], o['documento_seguinte'], o['consolidated'], o['caso']), set()).add(tuple(json.loads(o['desempate_dva'])))
+mudou = []
+for o in out:
+    s = given.get((o['document_key'], o['documento_seguinte'], o['consolidated'], o['caso']), set())
+    if o['account_code'] not in mapping and len(s) == 1:
+        novo = json.dumps(list(next(iter(s))))
+        if novo != o['desempate_dva']:
+            mudou.append({'company_id': o['company_id'], 'document_key': o['document_key'], 'account_code': o['account_code'], 'documento_seguinte': o['documento_seguinte'],
+                          'estado_proprio': acc.first_quarter_state(json.loads(o['desempates'])), 'head': o['desempate_dva'], 'corrigida': novo})
+        o['desempate_dva'] = novo
+pl.DataFrame(mudou, infer_schema_length=None).write_csv(O / 'extensao_head_contra_corrigida.csv')
+gcor = acc.guard(con, rule, pl.DataFrame(out, schema=acc.FIRST_COLUMNS))
+(O / 'corrigida_trava.json').write_text(json.dumps(gcor, ensure_ascii=False, indent=1, default=str), 'utf8')
+print('extensão: entradas que mudam', len(mudou), 'versão corrigida', gcor['version'], flush=True)
+guards = {'p6b': json.loads((T / 'saida_p6b/pr_trava.json').read_text('utf8')), 'head': json.loads((O / 'pr_trava.json').read_text('utf8')), 'corrigida': gcor}
+PAIRS = [('p6b', 'head'), ('head', 'corrigida')]
+CMP = ['value', 'status', 'formula', 'reasons']; K = ['reference_date', 'knowledge_date', 'variable', 'consolidated']
+JOBS = {'pit': [('BR_CVM_004448', 'rodada4'), ('BR_CVM_004448', 'p5c_com'), ('BR_CVM_021067', 'rodada4'), ('BR_CVM_025704', 'rodada4')],
+        'restated': [('BR_CVM_004448', 'rodada4'), ('BR_CVM_004448', 'p5c_com'), ('BR_CVM_025704', 'rodada4')]}
+todas, resumo, t0 = [], {}, time.perf_counter()
+for view, jobs in JOBS.items():
+    base = json.loads((INS / ('dependency_contract_reintegracao_v17' + ('' if view == 'pit' else '_reapresentado') + '.json')).read_text('utf8'))
+    ctr = {}
+    for n, g in guards.items():
+        c = json.loads(json.dumps(base)); c['accepted_quarters']['accumulated_contradiction_guard'] = g
+        validate_accepted_settings(c['accepted_quarters']); ctr[n] = c
+    for cia, fonte in jobs:
+        p = (Path(f'C:/motor_execucoes/vivo_rodada4/{view}/regeneracao/integration_partitions') if fonte == 'rodada4' else P5C / f'{view}_com' / 'integration_partitions') / f'{cia}.parquet'
+        frame = pl.read_parquet(p); outs = {}
+        for n in ctr:
+            o, _ = apply_contract(frame, json.loads(json.dumps(ctr[n])))
+            outs[n] = o.select(*K, *CMP).with_columns(pl.col(pl.List(pl.Utf8)).list.join(' | ')); del o; gc.collect()
+        del frame; gc.collect()
+        for a, b in PAIRS:
+            j = outs[a].join(outs[b], on=K, how='full', coalesce=True, suffix='_b')
+            m = j.filter(~pl.all_horizontal([pl.col(x).cast(pl.Utf8).eq_missing(pl.col(x + '_b').cast(pl.Utf8)) for x in CMP]))
+            resumo.setdefault(f'{a}_contra_{b}', {})[f'{view}|{cia}|{fonte}'] = {'celulas': j.height, 'mudam': m.height}
+            if m.height:
+                todas.append(m.with_columns(pl.lit(f'{a}_contra_{b}').alias('comparacao'), pl.lit(view).alias('visao'), pl.lit(cia).alias('company_id'), pl.lit(fonte).alias('particao'),
+                                            pl.col('reference_date').cast(pl.Utf8).str.slice(0, 10), pl.col('knowledge_date').cast(pl.Utf8).str.slice(0, 10))
+                             .select('comparacao', 'visao', 'company_id', 'particao', *K, 'value', 'value_b', 'status', 'status_b', 'reasons', 'reasons_b', 'formula', 'formula_b'))
+        print(view, cia, fonte, round(time.perf_counter() - t0), 's', psutil.Process().memory_info().rss // 2**20, 'MB', flush=True)
+q = pl.concat(todas, how='diagonal_relaxed').sort('comparacao', 'visao', 'company_id', 'particao', 'variable', 'reference_date', 'knowledge_date') if todas else pl.DataFrame()
+q.write_csv(O / 'celulas_p6c.csv')
+resumo['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(O / 'celulas_p6c_resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps({k: (sum(x['mudam'] for x in v.values()) if isinstance(v, dict) else v) for k, v in resumo.items()}))
+pl.Config.set_tbl_rows(120); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(50)
+if q.height:
+    print(q.group_by('comparacao', 'visao', 'company_id', 'particao').len().sort('comparacao', 'visao', 'company_id'))
+    print(q.filter(pl.col('variable').str.ends_with('_quarter')).select('comparacao', 'visao', 'company_id', 'particao', 'reference_date', 'knowledge_date', 'variable', 'value', 'value_b', 'formula_b'))

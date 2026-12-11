@@ -1,0 +1,2 @@
+canonical_id,document_key,company_id,rule_id,action,evidence_available_date,filing_date,before,after,applies
+721f9b71881cff8f1a711719abd579ac96cf297da2dda35ef406d438de0fb24a,BR_CVM_010960|ITR|2020-03-31|1|94368,BR_CVM_010960,V17-SCALE-94368-721f9b71881cff8f1a71,correct,2020-06-29,2020-06-29,-4034.0,-4034000.0,true
