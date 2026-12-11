@@ -1,0 +1,64 @@
+"""P8, passo 3: métricas compactas de cada candidata para a classificação: razão de preço de cada classe entre a linha anterior e a do salto,
+a classe que deu o preço em cada linha (estimada, única preferencial), eventos do 17.3 e da B3 entre a data do preço anterior (menos 1 ano) e a do salto
+(mais 30 dias) com o fator, marcas do ESPECI entre as datas, negócios de cada lado. Grava metricas_p8.csv."""
+import json
+from datetime import date, timedelta
+from pathlib import Path
+import sys
+import polars as pl
+c = pl.col
+sys.path.insert(0, 'C:/motor_execucoes/trava_provas_20261210/motor_p6m')
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p8'; O = S / 'coleta'
+cand = pl.read_csv(S / 'candidatas_31.csv', infer_schema_length=0)
+lin = pl.read_parquet(O / 'linhas_v15_3.parquet').filter(c('finalidade') == 'mensal')
+fre = json.loads((O / 'fre.json').read_text('utf8'))
+desd = pl.DataFrame(fre['capital_social_desdobramento'], infer_schema_length=None).unique(['company_id', 'Data_Aprovacao', 'Tipo_Evento', 'Quantidade_Total_Acoes_Antes_Aprovacao'])
+evb3 = pl.read_csv(O / 'eventos_b3.csv', infer_schema_length=0)
+cot = pl.read_parquet(O / 'cotahist_emissores.parquet').filter((c('totneg') > 0) & c('tpmerc').is_in(['010', '020']))  # à vista e fracionário, sem opções
+cot = cot.with_columns(marcador=c('especi').map_elements(lc.marcador_de_evento, return_dtype=pl.String))
+em = pl.read_csv(O / 'emissores.csv')
+CL = ['ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND']
+def preco(l, k):
+    if l.get('q_' + k) in (None, 0): return None
+    if l.get('p_' + k) is not None: return l['p_' + k]
+    return l['me_' + k] / l['q_' + k] if l.get('me_' + k) is not None else None
+def dt(s):
+    d, m, a = s.split('/'); return date(int(a), int(m), int(d))
+rows = []
+for r in cand.iter_rows(named=True):
+    cid, am, prev = r['company_id'], r['ano_mes'], r['mes_prev']
+    t = lin.filter(c('company_id') == cid)
+    lp = t.filter(c('ano_mes') == prev).row(0, named=True); l1 = t.filter(c('ano_mes') == am).row(0, named=True)
+    d0, d1 = lp['d'], l1['d']
+    razoes = {}
+    for k in CL:
+        a, b = preco(lp, k), preco(l1, k)
+        if a and b: razoes[k] = round(b / a, 4)
+    qmud = {k: (lp.get('q_' + k), l1.get('q_' + k)) for k in CL if lp.get('q_' + k) != l1.get('q_' + k)}
+    est = {k: (lp.get('estimada_' + k), l1.get('estimada_' + k)) for k in CL if f'estimada_{k}' in l1 and (lp.get('estimada_' + k) or l1.get('estimada_' + k))}
+    codes = em.filter(c('company_id') == cid)['code'].to_list()
+    j = cot.filter(c('codneg').str.slice(0, 4).is_in(codes))
+    lote = j.filter(c('tpmerc') == '010')
+    ult = lote.filter(c('data') <= d0).sort('data').tail(1)
+    d_ult = ult['data'][0] if ult.height else d0  # o último negócio do lote padrão até a data do preço anterior: a janela do evento começa nele
+    entre = j.filter((c('data') > d_ult) & (c('data') <= d1))
+    ev17 = [f"{x['Data_Aprovacao']} {x['Tipo_Evento']} {x['Quantidade_Total_Acoes_Antes_Aprovacao']}->{x['Quantidade_Total_Acoes_Depois_Aprovacao']}"
+            for x in desd.filter(c('company_id') == cid).iter_rows(named=True)
+            if x['Data_Aprovacao'] and d_ult - timedelta(days=365) <= date.fromisoformat(x['Data_Aprovacao'][:10]) <= d1 + timedelta(days=30)]
+    eb = [f"{x['approvedOn']} {x['label']} {x['factor']} {x['code']}" for x in evb3.filter(c('company_id') == cid).iter_rows(named=True)
+          if x['approvedOn'] and d_ult - timedelta(days=365) <= dt(x['approvedOn']) <= d1 + timedelta(days=30) and x['label'] not in ('RESG TOTAL RV',)]
+    marcas = sorted(set(f"{x['codneg']}:{x['marcador']}" for x in entre.iter_rows(named=True) if x['marcador']))
+    fat = sorted(set(j.filter((c('data') >= d0 - timedelta(days=30)) & (c('data') <= d1))['fatcot'].to_list()))
+    pri = lote.filter((c('data') > d0) & (c('data') <= d1)).sort('data')
+    rows.append({'company_id': cid, 'mes_prev': prev, 'ano_mes': am, 'r': round(float(r['r']), 4), 'd_prev': str(d0), 'd': str(d1),
+                 'razao_preco_classes': json.dumps(razoes), 'quantidade_mudou': json.dumps(qmud), 'estimada': json.dumps(est, default=str),
+                 'pmais_prev': str(lp.get('preco_mais_liquida')), 'pmais': str(l1.get('preco_mais_liquida')),
+                 'ult_lote_antes': f"{ult['codneg'][0]} {ult['data'][0]} {ult['preult'][0]}" if ult.height else '',
+                 'pregoes_lote_entre': pri.height, 'ultimo_lote_entre': f"{pri['codneg'][-1]} {pri['data'][-1]} {pri['preult'][-1]}" if pri.height else '',
+                 'fatcot': ','.join(map(str, fat)), 'marcas_especi_entre': ';'.join(marcas), 'fre_17_3': ' | '.join(ev17), 'b3': ' | '.join(eb)})
+m = pl.DataFrame(rows); m.write_csv(S / 'metricas_p8.csv')
+for x in rows:
+    print(f"\n{x['company_id']} {x['mes_prev']}->{x['ano_mes']} r={x['r']} d {x['d_prev']}->{x['d']} razoes={x['razao_preco_classes']} qmud={x['quantidade_mudou']} est={x['estimada']} pmais {x['pmais_prev']}->{x['pmais']}")
+    print(f"   lote: antes {x['ult_lote_antes']} | entre {x['pregoes_lote_entre']} pregões, último {x['ultimo_lote_entre']} | fatcot {x['fatcot']} | marcas {x['marcas_especi_entre']}")
+    print(f"   17.3: {x['fre_17_3']}\n   B3: {x['b3']}")
