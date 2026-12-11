@@ -1,0 +1,111 @@
+"""P5c, passo 1: as regras restrict (regras_curadas) da DRE consolidada do ITR 3T26 da 004448 (doc 162721), 9M e 3T isolado, decisão do pesquisador
+de 10/12/2026 23:53 UTC ("Vazio com causa"); os controles do documento refeitos com o catálogo + regras do master atual (motor_p5c) com e sem as
+regras novas, e um arquivo de controles da rodada4 com as linhas do 162721 trocadas (para o passo 2). Nada é gravado em vivo_rodada4 nem em data/live
+do repositório: o patch vai para saida_p5c."""
+import hashlib, json, sys
+from decimal import Decimal
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+M = Path('C:/motor_execucoes/trava_provas_20261210/motor_p5c'); sys.path.insert(0, str(M))
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import ingest, vintage
+ROOT = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos'); CFG = Path('C:/motor_execucoes/vivo_rodada4/configs')
+OUT = Path('C:/motor_execucoes/trava_provas_20261210/saida_p5c'); OUT.mkdir(exist_ok=True)
+ZIP = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/cvm/itr/itr_cia_aberta_2026.zip')
+DOC, CIA = '162721', 'BR_CVM_004448'
+zsha = hashlib.sha256(ZIP.read_bytes()).hexdigest()
+assert zsha == '6209f0b8b48720bbbdf79256ce7cb77d0dcc08590b865ea5b31b21001430d351'
+tables = [INS / f'{s}_candidate_accounts_v17{x}.parquet' for x in ('', '_reapresentado') for s in ('basic', 'legacy', 'current')]
+frames = [pl.scan_parquet(t).filter((c('company_id') == CIA) & (c('document_id').cast(pl.Utf8) == DOC)).collect().with_columns(pl.lit(t.name).alias('_tabela')) for t in tables]
+doc_rows = pl.concat(frames, how='diagonal_relaxed')
+# as linhas que a regra alcança: DRE consolidada, exercício corrente, 9M (desde 2026-01-01) e 3T isolado (desde 2026-07-01), em qualquer tabela
+alvo = doc_rows.filter((c('statement_type') == 'DRE') & c('consolidated') & (c('exercise_order') == 'ÚLTIMO') & (c('end_date').cast(pl.Utf8).str.slice(0, 10) == '2026-09-30'))
+por_id = alvo.group_by('canonical_id').agg(c('analytic_value').cast(pl.Utf8).n_unique().alias('n'), c('_tabela').unique().sort().str.join(',').alias('tabelas'))
+assert por_id['n'].max() == 1
+alvo = alvo.unique('canonical_id', keep='first').join(por_id.select('canonical_id', 'tabelas'), on='canonical_id').sort('account_code', 'start_date')
+JAN = {'2026-01-01': '9M', '2026-07-01': '3T isolado'}
+regras = []
+for r in alvo.iter_rows(named=True):
+    s, e = str(r['start_date'])[:10], str(r['end_date'])[:10]
+    match = {k: r[k] for k in vintage_sel} if (vintage_sel := None) else None
+    match = {'company_id': CIA, 'document_id': DOC, 'filing_version': int(r['filing_version']), 'statement_type': 'DRE', 'account_code': r['account_code'],
+             'consolidated': True, 'start_date': s, 'end_date': e, 'currency': r['currency'], 'scale': r['scale'], 'equity_column': r['equity_column'],
+             'exercise_order': 'ÚLTIMO', 'canonical_id': r['canonical_id']}
+    regras.append({
+        'rule_id': f"DVA_CONTRADICTS_{DOC}_{r['canonical_id'][:20]}", 'match': match, 'action': 'restrict', 'review_status': 'approved',
+        'reason': 'income_statement_contradicted_by_same_document_dva',
+        'explanation': (f"DRE consolidada do ITR 3T26 ({JAN[s]}, conta {r['account_code']}) desmentida pela DVA consolidada do mesmo documento: no 9M a receita é 0 na DRE e 290 mil "
+                        "na DVA (7.01.01); a despesa geral é +290 mil na DRE e −268 mil na DVA (7.06.03); o resultado é −5.151.223 mil na DRE e −5.196.559 mil na DVA (7.08.04), "
+                        "com −5.079.483 mil dos controladores e −117.076 mil dos não controladores, que a DRE dá como 0. O 3T isolado repete o deslocamento (receita de 96 mil na 3.04.02, "
+                        "3.01 e 3.04.05 zeradas; resultado −1.955.988 mil contra −1.973.692 mil da DVA, 9M − 6M). O 6M do 2T26 + 3T isolado fecha na aritmética mas não com a DVA, "
+                        "então nenhum valor exato tem prova: a DRE consolidada do 9M e do 3T isolado do documento fica vazia (decisão do pesquisador, 10/12/2026, cartão \"Vazio com causa\"). "
+                        "Conferências P5b e P5c (data/audits/conferencia_20261209/pc/parte_p5b e parte_p5c do repositório privado)."),
+        'source_url': f'https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={DOC}',
+        'source_sha256': zsha,
+        'source_location': ('itr_cia_aberta_2026.zip dos dados abertos da CVM (itr_cia_aberta_DRE_con_2026.csv e itr_cia_aberta_DVA_con_2026.csv, CD_CVM 004448, '
+                            'DT_REFER 2026-09-30 e 2026-06-30, VERSAO 1); o sha256 é o do zip'),
+        'evidence_available_date': '2026-11-16', 'review_date': '2026-12-10', 'category': 'documentary_contradiction',
+        'expected_normalized_value': format(Decimal(str(r['analytic_value'])).normalize(), 'f')})
+quadro = alvo.select('canonical_id', 'account_code', 'account_name', c('start_date').cast(pl.Utf8).str.slice(0, 10).alias('inicio'), 'analytic_value', 'tabelas')
+quadro.write_csv(OUT / 'linhas_restritas_162721.csv')
+# o patch: regras_curadas.json do master atual com as regras novas no fim
+base = json.loads((M / vintage.LIVE_RULES).read_text('utf8'))
+assert not {r['rule_id'] for r in regras} & {r['rule_id'] for r in base['rules']}
+novo = dict(base); novo['rules'] = base['rules'] + regras
+(OUT / 'regras_curadas.json').write_text(json.dumps(novo, ensure_ascii=False, indent=1) + '\n', 'utf8')
+(OUT / 'regras_novas_p5c.json').write_text(json.dumps(regras, ensure_ascii=False, indent=1) + '\n', 'utf8')
+# os controles do documento, com o catálogo da v17 + regras do master, sem e com as novas (o mesmo caminho de vintage.appended_controls)
+catalog_v17 = json.loads((ROOT / vintage.CATALOG).read_text('utf8'))
+basic_config = json.loads((CFG / 'basic_config_v17.json').read_text('utf8'))
+allowance = json.loads(Path(json.loads((CFG / 'run_pit.json').read_text('utf8'))['comparability_policy']).read_text('utf8'))['comparison_allowance']
+frame = pl.read_parquet(tables[0]).filter((c('company_id') == CIA) & (c('document_id').cast(pl.Utf8) == DOC))
+extra = doc_rows.filter(~c('canonical_id').is_in(frame['canonical_id']))
+frame = pl.concat([frame, extra.select([x for x in frame.columns if x in extra.columns])], how='diagonal_relaxed').unique('canonical_id', keep='first')
+frame = frame.with_columns(c('document_id').cast(pl.String))
+res = {}
+ctl = {}
+for nome, cat in (('sem', catalog_v17 | {'rules': catalog_v17['rules'] + base['rules']}), ('com', catalog_v17 | {'rules': catalog_v17['rules'] + novo['rules']})):
+    acc = ingest.accounting_controls(frame, cat, basic_config, allowance)
+    ctl[nome] = acc.filter(vintage.kept_controls())
+    res[f'controles_{nome}'] = ctl[nome].height
+old = pl.read_parquet(INS / 'account_controls_reviewed_v12.parquet')
+old_doc = old.filter(c('canonical_id').is_in(frame['canonical_id']))
+# os controles de hoje do documento são os que o catálogo sem as regras novas dá?
+cmp = old_doc.join(ctl['sem'].select(old.columns), on='canonical_id', how='full', suffix='_novo')
+igual = cmp.filter(c('raw_analytic_value').cast(pl.Utf8).eq_missing(c('raw_analytic_value_novo').cast(pl.Utf8)) & c('treatment_timeline').eq_missing(c('treatment_timeline_novo')))
+res['controles_do_documento_hoje'] = old_doc.height
+res['iguais_ao_refeito_sem_as_regras'] = igual.height
+res['diferentes'] = cmp.filter(~c('canonical_id').is_in(igual['canonical_id'])).select('canonical_id').to_series().to_list()
+restritas = ctl['com'].filter(c('quality_status') == 'documentary_restriction')
+res['restritas_pelas_regras'] = restritas.height
+res['regras'] = len(regras)
+novo_ctl = pl.concat([old.filter(~c('canonical_id').is_in(frame['canonical_id'])), ctl['com'].select(old.columns).cast(old.schema)]).sort('canonical_id')
+assert not novo_ctl['canonical_id'].is_duplicated().any()
+novo_ctl.write_parquet(OUT / 'account_controls_reviewed_v12_p5c.parquet')
+fora = old.filter(~c('canonical_id').is_in(frame['canonical_id'])).sort('canonical_id').equals(novo_ctl.filter(~c('canonical_id').is_in(frame['canonical_id'])).sort('canonical_id'))
+res['fora_do_162721_igual'] = fora
+res['linhas_controles'] = {'antes': old.height, 'depois': novo_ctl.height}
+# alguma regra nova casa com linha fora da 004448? (o seletor tem canonical_id, conferido em todas as tabelas)
+ids = {r['match']['canonical_id'] for r in regras}
+res['linhas_casadas_fora_da_004448'] = sum(pl.scan_parquet(t).filter(c('canonical_id').is_in(ids) & (c('company_id') != CIA)).select(pl.len()).collect().item() for t in tables)
+res['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(OUT / 'passo1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+pl.Config.set_tbl_rows(40); print(quadro)
+# diagnóstico das diferenças entre os controles de hoje e o refeito sem as regras, e o arquivo final só com as 16 linhas restritas trocadas
+dif = cmp.filter(~c('canonical_id').is_in(igual['canonical_id']))
+dif = dif.join(doc_rows.unique('canonical_id').select('canonical_id', 'statement_type', 'account_code', c('start_date').cast(pl.Utf8).str.slice(0, 10).alias('inicio'), 'consolidated'), on='canonical_id', how='left')
+dif.select('canonical_id', 'statement_type', 'account_code', 'inicio', 'consolidated', 'raw_analytic_value', 'raw_analytic_value_novo',
+           c('treatment_timeline').str.slice(0, 160), c('treatment_timeline_novo').str.slice(0, 160)).write_csv(OUT / 'controles_hoje_contra_refeito.csv')
+alvo_ids = set(restritas['canonical_id'].to_list())
+final = pl.concat([old.filter(~c('canonical_id').is_in(alvo_ids)), restritas.select(old.columns).cast(old.schema)]).sort('canonical_id')
+assert not final['canonical_id'].is_duplicated().any()
+final.write_parquet(OUT / 'account_controls_reviewed_v12_p5c.parquet')
+res['arquivo_final'] = {'linhas': final.height, 'trocadas_ou_novas': len(alvo_ids), 'ja_existiam_hoje': old.filter(c('canonical_id').is_in(alvo_ids)).height,
+                        'fora_das_16_igual': old.filter(~c('canonical_id').is_in(alvo_ids)).sort('canonical_id').equals(final.filter(~c('canonical_id').is_in(alvo_ids)).sort('canonical_id'))}
+(OUT / 'passo1.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(res['arquivo_final']); pl.Config.set_fmt_str_lengths(160); pl.Config.set_tbl_width_chars(250)
+print(dif.select('statement_type', 'account_code', 'inicio', 'consolidated', c('treatment_timeline').str.slice(0, 120), c('treatment_timeline_novo').str.slice(0, 120)))

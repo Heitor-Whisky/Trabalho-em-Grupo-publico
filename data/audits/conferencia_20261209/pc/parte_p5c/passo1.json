@@ -1,0 +1,31 @@
+{
+ "controles_sem": 70,
+ "controles_com": 72,
+ "controles_do_documento_hoje": 70,
+ "iguais_ao_refeito_sem_as_regras": 62,
+ "diferentes": [
+  "6f4cae37953d2bcfa4f17055344b3fc6a6e40772a0645b879270cb5787acfa26",
+  "a1dc2ffea4e85d5bdb6627630d834e69d6465b57e2a03929005cf54ba685fadd",
+  "1c7e4d05adfd1c06c7c7c929f40071f42132adb4e536cb16176c125bb9bf72a6",
+  "db75517a83afbf795479a89e973bd5b7e131693c9231d6232aebe4af00293e0a",
+  "2e00d83e23d3c56fa803bf5ea426ee6c74eeba3ba271c1c65f9ef0d1fb5e0cd4",
+  "f4b54949a764f3bd25c623a1b5b905add750a0f6eb070fc208c271d240bf0c9c",
+  "54c5b55d7d1649c5be99f9152260a52e1b5bd5027f688f4e0074b8d104510e84",
+  "953d195bab5863ee22638e3199aa9217af2c36ac9cdd4dc1464d7f7c7a4dbe52"
+ ],
+ "restritas_pelas_regras": 16,
+ "regras": 16,
+ "fora_do_162721_igual": true,
+ "linhas_controles": {
+  "antes": 1358745,
+  "depois": 1358747
+ },
+ "linhas_casadas_fora_da_004448": 0,
+ "pico_mb": 1583,
+ "arquivo_final": {
+  "linhas": 1358747,
+  "trocadas_ou_novas": 16,
+  "ja_existiam_hoje": 14,
+  "fora_das_16_igual": true
+ }
+}
