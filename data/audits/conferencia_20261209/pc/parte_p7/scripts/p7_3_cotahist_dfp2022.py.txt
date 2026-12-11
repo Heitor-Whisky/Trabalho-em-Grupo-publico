@@ -1,0 +1,54 @@
+"""P7, passo 3: COTAHIST 2016 (todas as séries MTIG, todos os mercados, com FATCOT/ESPECI) e composição do capital do DFP 2022 e do FRE 2022/2023 da 008605.
+Só leitura; dados não confiáveis lidos como texto."""
+import csv, hashlib, io, json, zipfile
+from datetime import date
+from pathlib import Path
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida_p7'
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+out = {'sha256': {}}
+COT = Path('C:/motor_execucoes/cotahist_20261208/COTAHIST_A2016.ZIP'); out['sha256'][COT.name] = sha256(COT)
+regs = []
+z = zipfile.ZipFile(COT)
+for n in z.namelist():
+    for ln in io.TextIOWrapper(z.open(n), encoding='latin-1'):
+        if ln[:2] != '01' or ln[12:16] != 'MTIG': continue
+        regs.append({'data': f'{ln[2:6]}-{ln[6:8]}-{ln[8:10]}', 'codbdi': ln[10:12], 'codneg': ln[12:24].strip(), 'tpmerc': ln[24:27], 'especi': ln[39:49].strip(),
+                     'preabe': int(ln[56:69]) / 100, 'preult': int(ln[108:121]) / 100, 'totneg': int(ln[147:152]), 'quatot': int(ln[152:170]), 'fatcot': int(ln[210:217]), 'codisi': ln[230:242].strip()})
+with open(O / 'cotahist_2016_mtig.csv', 'w', encoding='utf-8', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=list(regs[0])); w.writeheader(); w.writerows(regs)
+for r in regs:
+    if '2016-03-15' <= r['data'] <= '2016-08-15': print(r)
+print('total MTIG 2016', len(regs), 'depois de 2016-04-27 até 2016-06-30:', [r['data'] + ' ' + r['codneg'] for r in regs if '2016-04-27' < r['data'] <= '2016-06-30'])
+# DFP 2022 composição do capital e cadastro
+DFP = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/cvm/dfp/dfp_cia_aberta_2022.zip'); out['sha256'][DFP.name] = sha256(DFP)
+zd = zipfile.ZipFile(DFP)
+for nome in ('dfp_cia_aberta_composicao_capital_2022.csv', 'dfp_cia_aberta_2022.csv'):
+    rs = [r for r in csv.DictReader(io.TextIOWrapper(zd.open(nome), encoding='latin-1'), delimiter=';') if r.get('CD_CVM', '').lstrip('0') == '8605']
+    out[nome] = rs
+    print(nome); [print(' ', r) for r in rs]
+# DFP 2021 e 2023 se houver (vizinhos)
+for ano in (2021, 2023):
+    p = DFP.with_name(f'dfp_cia_aberta_{ano}.zip')
+    if p.exists():
+        out['sha256'][p.name] = sha256(p)
+        z2 = zipfile.ZipFile(p)
+        nm = f'dfp_cia_aberta_composicao_capital_{ano}.csv'
+        if nm in z2.namelist():
+            rs = [r for r in csv.DictReader(io.TextIOWrapper(z2.open(nm), encoding='latin-1'), delimiter=';') if r.get('CD_CVM', '').lstrip('0') == '8605']
+            out[nm] = rs; print(nm); [print(' ', r) for r in rs]
+# FRE 2022 e 2023: capital social
+for ano in (2022, 2023):
+    p = Path(f'C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre/fre_cia_aberta_{ano}.zip'); out['sha256'][p.name] = sha256(p)
+    zf = zipfile.ZipFile(p)
+    cad = [r for r in csv.DictReader(io.TextIOWrapper(zf.open(f'fre_cia_aberta_{ano}.csv'), encoding='latin-1'), delimiter=';') if r['CD_CVM'].lstrip('0') == '8605']
+    ids = {r['ID_DOC'] for r in cad}
+    cap = [r for r in csv.DictReader(io.TextIOWrapper(zf.open(f'fre_cia_aberta_capital_social_{ano}.csv'), encoding='latin-1'), delimiter=';') if r['ID_Documento'] in ids]
+    out[f'fre_{ano}'] = {'documentos': cad, 'capital_social': cap}
+    print('FRE', ano, [(r['ID_DOC'], r['VERSAO'], r['DT_RECEB']) for r in cad])
+    for r in cap: print('  ', r['ID_Documento'], r['Versao'], r['Tipo_Capital'], r['Data_Autorizacao_Aprovacao'], r['Quantidade_Acoes_Ordinarias'], r['Quantidade_Acoes_Preferenciais'])
+(O / 'cotahist_dfp2022_p7.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps(out['sha256'], indent=1))

@@ -1,0 +1,3 @@
+CNPJ_Companhia,Data_Referencia,Versao,ID_Documento,Nome_Companhia,ID_Capital_Social_Desdobramento,Data_Aprovacao,Tipo_Evento,Quantidade_Acoes_Ordinarias_Antes_Aprovacao,Quantidade_Acoes_Preferenciais_Antes_Aprovacao,Quantidade_Total_Acoes_Antes_Aprovacao,Quantidade_Acoes_Ordinarias_Depois_Aprovacao,Quantidade_Acoes_Preferenciais_Depois_Aprovacao,Quantidade_Total_Acoes_Depois_Aprovacao
+80.227.184/0001-66,2016-01-01,4,62235,METALGRAFICA IGUACU S.A.,17297,2015-04-29,Grupamento,104172000,208344000,312516000,2083440,4166880,6250320
+80.227.184/0001-66,2016-01-01,4,62235,METALGRAFICA IGUACU S.A.,17298,2016-04-27,Grupamento,2083440,4166880,6250320,69448,138896,208344
