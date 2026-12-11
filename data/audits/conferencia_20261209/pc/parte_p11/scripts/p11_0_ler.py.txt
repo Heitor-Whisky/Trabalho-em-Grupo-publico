@@ -1,0 +1,24 @@
+"""P11, leitura: capital da 008605 (CNPJ 80.227.184/0001-66) nos FREs dos dados abertos de 2022 e 2023 (cópia local de C:/motor_execucoes/fre_capital_20261207)
+e a composição do capital do DFP 2022 (safra 20261124 e dados abertos já no PC). Só leitura em memória."""
+import hashlib, io, sys, zipfile, csv
+from pathlib import Path
+CNPJ = '80.227.184/0001-66'
+F = Path('C:/motor_execucoes/fre_capital_20261207')
+for ano in (2022, 2023):
+    z = F / f'fre_cia_aberta_{ano}.zip'
+    if not z.exists(): print('sem', z); continue
+    b = z.read_bytes(); print('==', z.name, hashlib.sha256(b).hexdigest())
+    with zipfile.ZipFile(io.BytesIO(b)) as zz:
+        for n in zz.namelist():
+            if not any(k in n for k in ('capital_social', 'fre_cia_aberta_20')): continue
+            if n.endswith(f'fre_cia_aberta_{ano}.csv') or 'capital_social' in n:
+                rows = [r for r in csv.DictReader(io.TextIOWrapper(zz.open(n), encoding='latin-1'), delimiter=';') if r.get('CNPJ_Companhia') == CNPJ]
+                for r in rows: print(n, {k: v for k, v in r.items() if v and k not in ('CNPJ_Companhia', 'Nome_Companhia')})
+D = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+for z in sorted(Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw').rglob('dfp_cia_aberta_202[23]*.zip')):
+    b = z.read_bytes(); print('==', z, hashlib.sha256(b).hexdigest())
+    with zipfile.ZipFile(io.BytesIO(b)) as zz:
+        for n in zz.namelist():
+            if 'composicao_capital' in n or n.endswith(f'dfp_cia_aberta_{z.stem[-4:]}.csv'):
+                for r in csv.DictReader(io.TextIOWrapper(zz.open(n), encoding='latin-1'), delimiter=';'):
+                    if r.get('CNPJ_CIA') == CNPJ: print(n, {k: v for k, v in r.items() if v and k not in ('CNPJ_CIA', 'DENOM_CIA')})
