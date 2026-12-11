@@ -569,6 +569,10 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             if accumulated_rule.get("dva_decides"):
                 # the value-added statement of the first-quarter document decides a pair left without a side (decision of 11/12/2026)
                 dva = accumulated.dva_rows(itr_tables, first_quarter, accumulated_rule)
+                dva_count = dva.height
+                if first_quarter.height and not dva_count:
+                    print("aviso: acumulado contraditado: dva_decides ligado, mas as tabelas de contas não trazem as contas da DVA "
+                          f"{sorted(set(accumulated_rule['dva_decides'].values()))}: nenhum par é desempatado pela DVA", file=sys.stderr)
                 first_quarter = accumulated.dva_decides(first_quarter, dva if curated_rows is None else accumulated.apply_curated(dva, accumulated.curated(
                     itr_tables, documents, _curated_rules(run.root), accumulated_rule | {"statements": ["DVA"]})), documents, accumulated_rule)
             first_quarter.write_csv(inputs / "primeiros_trimestres_contraditados.csv")
@@ -603,7 +607,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                        "linhas_repetidas": sum(len(json.loads(x)) for c in ("mesmo_primeiro", "mesmo_acumulado", "mesmo_isolado") for x in first_quarter[c]),
                        "por_desempate": dict(sorted(Counter(accumulated.first_quarter_state(json.loads(d)) for d in first_quarter["desempates"]).items())),
                        **({} if not accumulated_rule.get("dva_decides") else {"desempate_pela_dva": dict(sorted(Counter(
-                           (json.loads(d) or [None, "sem_dva"])[1] for d in first_quarter["desempate_dva"]).items()))})}})},
+                           (json.loads(d) or [None, "sem_dva"])[1] for d in first_quarter["desempate_dva"]).items())),
+                           # the account tables of the run may not bring the DVA accounts (rodada4: no 7.08, conference P6b of 11/12/2026): said, not silent
+                           "linhas_da_dva": dva_count})}})},
                "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):

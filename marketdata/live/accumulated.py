@@ -425,8 +425,8 @@ def dva_decides(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFrame
     ``dva_decides`` (decision of the researcher of 11/12/2026, card "DVA do mesmo ITR desempata"). The DVA is in the same document as the first
     quarter and brings the same result by another route (the net income is the remuneration of own capital, 7.08.04): when it is within
     ``confirm_tolerance`` of the first quarter filed, the next ITR was wrong (``next_document_wrong``); when it is within it of what the next ITR
-    implies, the first quarter was wrong (``first_quarter_wrong``); otherwise, or with two DVA rows that disagree, nothing. Dated by the filing of the
-    first-quarter document. It decides only a pair that the next ITRs and the restated rows leave without a side (marketdata/services/accepted_quarters.py,
+    implies, the first quarter was wrong (``first_quarter_wrong``); otherwise, or with two DVA rows that disagree, nothing. Dated by the start of the
+    pair (``desde``). It decides only a pair that the next ITRs and the restated rows leave without a side (marketdata/services/accepted_quarters.py,
     ``_first_quarter_state``): a document filed later that proves a side wins over it. ``rows``: ``dva_rows``, as the controls leave them."""
     mapping, filed = rule.get("dva_decides", {}), _filed(documents)
     near = lambda a, b: abs(a - b) <= rule["confirm_tolerance"] * abs(b)
@@ -441,7 +441,8 @@ def dva_decides(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFrame
         sides = {NEXT_WRONG if near(v, f["primeiro"]) else FIRST_WRONG if near(v, f["implicado"]) else None for v in values}
         verdict = None
         if len(sides) == 1 and None not in sides and filed.get(f["document_key"]):
-            verdict = [filed[f["document_key"]], sides.pop(), f["document_key"]]
+            # dated when the pair exists: the DVA was filed with the first quarter, but there is nothing to decide before the next ITR
+            verdict = [max(filed[f["document_key"]], f["desde"]), sides.pop(), f["document_key"]]
         out.append({**f, "desempate_dva": json.dumps(verdict)})
     return pl.DataFrame(out, schema=FIRST_COLUMNS)
 

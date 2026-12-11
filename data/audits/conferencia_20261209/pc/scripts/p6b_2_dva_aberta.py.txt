@@ -1,0 +1,89 @@
+"""P6b, passo 2: o que dva_decides daria se a DVA chegasse à trava. As tabelas de contas candidatas da rodada4 não trazem a 7.08.04 (o dicionário não a
+lê; DVA só 7.01-7.05 e poucas outras), então dva_rows lê 0 linhas. Aqui a 7.08.04 vem dos dados abertos da CVM já no PC (itr_cia_aberta_<ano>.zip,
+arquivos itr_cia_aberta_DVA_con/ind; nada baixado), na mesma janela e escopo do primeiro trimestre, em reais (VL_CONTA vezes a escala), ligada ao
+document_key pelo CD_CVM, DT_REFER e VERSAO; os dados abertos guardam só a última versão, então um par de versão anterior fica marcado. Com essas
+linhas, roda acc.dva_decides do PR e monta a trava 'pr_dva_aberta'. Mede também (item 4) a extensão: o veredito da DVA da 3.11 copiado para os pares
+sem lado do mesmo par de documentos (mesmo document_key, escopo e documento seguinte)."""
+import csv, hashlib, io, json, sys, zipfile
+from collections import Counter
+from pathlib import Path
+import polars as pl
+c = pl.col
+M = Path('C:/motor_execucoes/trava_provas_20261210/motor_p6b'); sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M)
+from marketdata.live import accumulated as acc, ingest, update, vintage  # noqa: E402
+from marketdata.services.accounting_controls import ZERO_WINDOW_RULE_PREFIX  # noqa: E402
+ROOT = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos'); OUT = Path('C:/motor_execucoes/trava_provas_20261210/saida_p6b')
+ZIPS = {**{a: ROOT / f'data/raw/safras/20261124/itr/itr_cia_aberta_{a}.zip' for a in range(2020, 2027)},
+        **{a: Path(f'C:/motor_execucoes/trava_provas_20261210/baixados/itr/itr_cia_aberta_{a}.zip') for a in (2012, 2014, 2019)}}
+rule = acc.settings(M)
+tables = [INS / f'{s}_candidate_accounts_v17{x}.parquet' for x in ('', '_reapresentado') for s in ('basic', 'legacy', 'current')]
+documents = pl.read_parquet(INS / 'documents_v16.parquet', columns=['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date'])
+documents = update.with_restated_versions(documents, INS / 'documents_v16_reapresentado.parquet')
+rules = json.loads((ROOT / vintage.CATALOG).read_text('utf8'))['rules'] + json.loads((M / vintage.LIVE_RULES).read_text('utf8'))['rules']
+if not ingest.CONTROL_RULES.get('mechanical_zero_windows'):
+    rules = [r for r in rules if not r['rule_id'].startswith(ZERO_WINDOW_RULE_PREFIX)]
+cur = acc.curated(tables, documents, rules, rule)
+itr = acc.apply_curated(acc.itr_rows(tables, documents, rule), cur)
+company = lambda f: acc.apply_curated(acc.company_rows(tables, f, rule), cur)
+con0 = acc.contradicted(itr, documents, rule); con = acc.extend(con0, company(con0), documents, rule)
+first = acc.extend_first(acc.first_quarter(itr, documents, rule), company(acc.first_quarter(itr, documents, rule)), documents, rule)
+# DVA 7.08.04 dos dados abertos para os documentos do primeiro trimestre dos pares
+alvo = {}
+for k in first['document_key'].unique().to_list():
+    cid, _, ref, ver, _id = k.split('|'); alvo.setdefault((cid[7:].lstrip('0'), ref), []).append((int(ver), k))
+codes = set(rule['dva_decides'].values()); linhas, versoes, shas = [], [], {}
+for ano in sorted({int(r[:4]) for _, r in alvo}):
+    z = ZIPS[ano]; shas[z.name] = hashlib.sha256(z.read_bytes()).hexdigest(); zf = zipfile.ZipFile(z)
+    for esc, cons in (('con', True), ('ind', False)):
+        nome = f'itr_cia_aberta_DVA_{esc}_{ano}.csv'
+        for r in csv.DictReader(io.TextIOWrapper(zf.open(nome), encoding='latin-1'), delimiter=';'):
+            key = (r['CD_CVM'].lstrip('0'), r['DT_REFER'])
+            if key not in alvo or r['CD_CONTA'] not in codes or r['ORDEM_EXERC'] != 'ÚLTIMO': continue
+            mult = {'MIL': 1000, 'UNIDADE': 1}[r['ESCALA_MOEDA']]
+            for ver, k in alvo[key]:
+                linhas.append({'canonical_id': f"aberta|{k}|{esc}|{r['CD_CONTA']}|{r['DT_INI_EXERC']}", 'document_key': k, 'company_id': k.split('|')[0], 'statement_type': 'DVA',
+                               'consolidated': cons, 'account_code': r['CD_CONTA'], 'start_date': r['DT_INI_EXERC'], 'end_date': r['DT_FIM_EXERC'],
+                               'analytic_value': float(r['VL_CONTA']) * mult})
+                versoes.append({'document_key': k, 'escopo': esc, 'versao_do_par': ver, 'versao_dados_abertos': int(r['VERSAO']), 'conta': r['CD_CONTA'],
+                                'nome': r['DS_CONTA'], 'inicio': r['DT_INI_EXERC'], 'fim': r['DT_FIM_EXERC'], 'valor_reais': float(r['VL_CONTA']) * mult, 'zip': z.name})
+dva = pl.DataFrame(linhas, schema={'canonical_id': pl.String, 'document_key': pl.String, 'company_id': pl.String, 'statement_type': pl.String, 'consolidated': pl.Boolean,
+                                   'account_code': pl.String, 'start_date': pl.String, 'end_date': pl.String, 'analytic_value': pl.Float64})
+pl.DataFrame(versoes).write_csv(OUT / 'dva_7_08_04_dados_abertos.csv')
+f2 = acc.dva_decides(first, dva, documents, rule)
+g = acc.guard(con, rule, f2)
+(OUT / 'pr_dva_aberta_trava.json').write_text(json.dumps(g, ensure_ascii=False, indent=1, default=str), 'utf8')
+q = []
+for f in f2.iter_rows(named=True):
+    v = json.loads(f['desempate_dva'] or 'null'); st = acc.first_quarter_state(json.loads(f['desempates']))
+    dv = [x['analytic_value'] for x in linhas if x['document_key'] == f['document_key'] and x['consolidated'] == f['consolidated']
+          and x['start_date'] == str(f['start_date'])[:10] and x['end_date'] == str(f['end_date'])[:10]]
+    q.append({'company_id': f['company_id'], 'document_key': f['document_key'], 'consolidated': f['consolidated'], 'account_code': f['account_code'],
+              'documento_seguinte': f['documento_seguinte'], 'estado_sem_dva': st, 'dva_verdict': None if v is None else v[1], 'dva_data': None if v is None else v[0],
+              'primeiro': f['primeiro'], 'implicado': f['implicado'], 'dva_7_08_04': json.dumps(dv)})
+q = pl.DataFrame(q, infer_schema_length=None); q.write_csv(OUT / 'pares_quadro_dva_aberta.csv')
+sem_lado = ~c('estado_sem_dva').is_in(['first_quarter_wrong', 'next_document_wrong'])
+gq = q.filter(c('dva_verdict').is_not_null())
+# extensão (item 4): o veredito da 3.11 para os pares sem lado do mesmo par de documentos e escopo
+fonte = gq.filter(c('account_code') == '3.11').select('document_key', 'consolidated', 'documento_seguinte', c('dva_verdict').alias('veredito_3_11'))
+ext = q.filter(sem_lado & (c('account_code') != '3.11')).join(fonte, on=['document_key', 'consolidated', 'documento_seguinte'])
+ext = ext.with_columns(implicito_bate_com_veredito=pl.when(c('veredito_3_11') == 'first_quarter_wrong').then(pl.lit('vale o implícito')).otherwise(pl.lit('vale o entregue')))
+ext.write_csv(OUT / 'extensao_item4.csv')
+res = {'zips': shas, 'linhas_dva_dados_abertos': dva.height,
+       'versao_diferente_do_par': sum(v['versao_do_par'] != v['versao_dados_abertos'] for v in versoes),
+       'pares': q.height, 'pares_3_11': q.filter(c('account_code') == '3.11').height,
+       'pares_3_11_com_dva': q.filter((c('account_code') == '3.11') & (c('dva_7_08_04') != '[]')).height,
+       'ganham_dva_verdict': {'pares': gq.height, 'por_veredito': dict(Counter(gq['dva_verdict'].to_list())), 'companhias': sorted(set(gq['company_id'])),
+                              'so_pela_dva': gq.filter(sem_lado).height, 'so_pela_dva_companhias': sorted(set(gq.filter(sem_lado)['company_id'])),
+                              'concordam': gq.filter(~sem_lado & (c('dva_verdict') == c('estado_sem_dva'))).height,
+                              'discordam': gq.filter(~sem_lado & (c('dva_verdict') != c('estado_sem_dva'))).height},
+       'pares_3_11_com_dva_sem_veredito': q.filter((c('account_code') == '3.11') & (c('dva_7_08_04') != '[]') & c('dva_verdict').is_null())
+                                           .select('company_id', 'document_key', 'consolidated', 'primeiro', 'implicado', 'dva_7_08_04').to_dicts(),
+       'trava': {'versao': g['version'], 'first_quarter': len(g['first_quarter']), 'com_dva_verdict': sum('dva_verdict' in e for e in g['first_quarter'])},
+       'extensao_item4': {'pares': ext.height, 'companhias': sorted(set(ext['company_id'])), 'por_conta': dict(Counter(ext['account_code'].to_list()))}}
+(OUT / 'p6b_dva_aberta_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str)); pl.Config.set_tbl_rows(80); pl.Config.set_tbl_width_chars(250)
+print(q.filter(c('account_code') == '3.11').drop('documento_seguinte', 'dva_data'))
+print(ext.select('company_id', 'document_key', 'consolidated', 'account_code', 'estado_sem_dva', 'veredito_3_11', 'primeiro', 'implicado'))

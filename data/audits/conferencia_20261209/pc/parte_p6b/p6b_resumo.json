@@ -1,0 +1,61 @@
+{
+ "motor": "C:\\motor_execucoes\\trava_provas_20261210\\motor_p6b",
+ "regras": 130744,
+ "pares_primeiro_trimestre": 71,
+ "linhas_dva_lidas": 0,
+ "regras_curadas_na_dva": {
+  "linhas": 1665,
+  "aplicadas": 1645
+ },
+ "pr": {
+  "versao": "acumulado_contraditado_20261209-5822d7f7bf26",
+  "contradicted": 11,
+  "first_quarter": 71,
+  "com_dva_verdict": 0
+ },
+ "pr_sem_dva": {
+  "versao": "acumulado_contraditado_20261209-5822d7f7bf26",
+  "contradicted": 11,
+  "first_quarter": 71,
+  "com_dva_verdict": 0
+ },
+ "pares_por_conta": {
+  "3.11.01": 20,
+  "3.09": 16,
+  "3.11": 16,
+  "3.05": 9,
+  "3.08": 5,
+  "3.07": 4,
+  "3.01": 1
+ },
+ "pares_3_11": 16,
+ "pares_3_11_sem_lado": 1,
+ "estado_sem_dva": {
+  "first_quarter_wrong": 45,
+  "inconclusive": 9,
+  "sem_desempate": 6,
+  "next_document_wrong": 11
+ },
+ "ganham_dva_verdict": {
+  "pares": 0,
+  "por_veredito": {},
+  "companhias": [],
+  "so_pela_dva": 0,
+  "so_pela_dva_companhias": [],
+  "concordam_com_outro_veredito": 0,
+  "discordam_de_outro_veredito": 0
+ },
+ "cobertura_3_11": {
+  "pares": 16,
+  "com_linha_dva": 0,
+  "sem_linha_dva": 7
+ },
+ "dva_capitais_proprios": {
+  "por_codigo": {},
+  "documentos_com_7_08_04": 0,
+  "documentos_dos_pares": 21,
+  "documentos_dos_pares_3_11": 7,
+  "documentos_3_11_sem_dva_7_08_04_nas_tabelas": 7
+ },
+ "pico_mb": 1908
+}

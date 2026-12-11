@@ -1,0 +1,5 @@
+company_id,document_key,consolidated,account_code,documento_seguinte,estado_sem_dva,dva_verdict,dva_data,primeiro,implicado,dva_7_08_04,veredito_3_11,implicito_bate_com_veredito
+BR_CVM_004448,BR_CVM_004448|ITR|2026-03-31|1|157567,true,3.05,BR_CVM_004448|ITR|2026-06-30|1|160871,sem_desempate,,,14131000.0,-14103000.0,[-1403356000.0],first_quarter_wrong,vale o implícito
+BR_CVM_004448,BR_CVM_004448|ITR|2026-03-31|1|157567,true,3.07,BR_CVM_004448|ITR|2026-06-30|1|160871,sem_desempate,,,1403589000.0,-1403589000.0,[-1403356000.0],first_quarter_wrong,vale o implícito
+BR_CVM_004448,BR_CVM_004448|ITR|2026-03-31|1|157567,true,3.09,BR_CVM_004448|ITR|2026-06-30|1|160871,sem_desempate,,,1403811000.0,-1403367000.0,[-1403356000.0],first_quarter_wrong,vale o implícito
+BR_CVM_025704,BR_CVM_025704|ITR|2020-03-31|1|97786,false,3.01,BR_CVM_025704|ITR|2020-06-30|1|97787,inconclusive,,,1213000.0,-1213000.0,[1812000.0],next_document_wrong,vale o entregue

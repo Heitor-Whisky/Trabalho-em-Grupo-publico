@@ -548,11 +548,11 @@ def test_the_dva_of_the_first_quarter_document_decides_a_pair_left_without_a_sid
     rows = acc.dva_rows([table], found, rule)
     assert rows["account_code"].to_list() == ["7.08.04"]
     decided = acc.dva_decides(found, rows, docs, rule)
-    assert json.loads(decided["desempate_dva"][0]) == ["2026-05-14", acc.FIRST_WRONG, K1]  # the DVA brings what the next ITR implies
+    assert json.loads(decided["desempate_dva"][0]) == ["2026-08-13", acc.FIRST_WRONG, K1]  # the DVA brings what the next ITR implies; dated at since
     guard = acc.guard(_found(K_FIRST + K_SECOND), rule, decided)
     entry = guard["first_quarter"][0]
-    assert entry["dva_verdict"] == ["2026-05-14", acc.FIRST_WRONG, K1]
-    assert aq._first_quarter_state(entry, "2026-08-13") == (acc.FIRST_WRONG, [["2026-05-14", acc.FIRST_WRONG, K1]])
+    assert entry["dva_verdict"] == ["2026-08-13", acc.FIRST_WRONG, K1]
+    assert aq._first_quarter_state(entry, "2026-08-13") == (acc.FIRST_WRONG, [["2026-08-13", acc.FIRST_WRONG, K1]])
     # a later document that proves a side wins over the DVA
     later = entry | {"verdicts": [["2026-11-13", acc.NEXT_WRONG, K3]]}
     assert aq._first_quarter_state(later, "2026-11-13")[0] == acc.NEXT_WRONG and aq._first_quarter_state(later, "2026-10-01")[0] == acc.FIRST_WRONG
@@ -585,8 +585,9 @@ def test_the_preparation_writes_the_dva_verdict_with_the_rows_as_the_controls_le
     (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE | {"dva_decides": {"3.11": "7.08.04"}}), encoding="utf8")
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["desempate_pela_dva"] == {acc.FIRST_WRONG: 1}
+    assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["linhas_da_dva"] == 1
     guard = json.loads((inputs / update.CONTRACTS[0]).read_text("utf8"))["accepted_quarters"]["accumulated_contradiction_guard"]
-    assert guard["first_quarter"][0]["dva_verdict"] == ["2026-05-14", acc.FIRST_WRONG, K1]
+    assert guard["first_quarter"][0]["dva_verdict"] == ["2026-08-13", acc.FIRST_WRONG, K1]
     # a curated rule that empties the DVA row takes the verdict away
     (tmp_path / vintage.CATALOG).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": [_curated_rule(dva, "x", evidence="2026-05-14")]}), encoding="utf8")

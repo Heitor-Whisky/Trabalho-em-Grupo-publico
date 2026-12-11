@@ -1,0 +1,53 @@
+"""P6b, passo 3: células. A trava do PR no head 4b51bad é idêntica byte a byte à da P6 (saida_p6/pr_pr_trava.json), porque nenhum par ganha
+dva_verdict; então, contra a P6, nenhuma célula pode mudar, e contra o master vale a tabela da P6. Aqui, com o apply_contract do head (motor_p6b):
+(i) a trava real do PR contra a da P6, para confirmar que o código novo de accepted_quarters não muda nada sem dva_verdict; (ii) a trava hipotética
+'pr_dva_aberta' (DVA 7.08.04 dos dados abertos, passo 2) contra a real e contra a do master, nas companhias que ganhariam dva_verdict: 004448
+(partições da rodada4 e da P5c com as 16 regras), 025704 e 021067 (021067 só no PIT: o restated dela passa de 4 GB, como na P6)."""
+import gc, json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+M = Path('C:/motor_execucoes/trava_provas_20261210/motor_p6b'); sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M)
+from marketdata.services.analytical_contract import apply_contract  # noqa: E402
+from marketdata.services.accepted_quarters import validate_accepted_settings  # noqa: E402
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos'); T = Path('C:/motor_execucoes/trava_provas_20261210')
+O = T / 'saida_p6b'; P5C = T / 'regen_p5c'
+guards = {'master': T / 'saida_p6/master_master_trava.json', 'p6': T / 'saida_p6/pr_pr_trava.json', 'pr': O / 'pr_trava.json', 'dva': O / 'pr_dva_aberta_trava.json'}
+guards = {k: json.loads(v.read_text('utf8')) for k, v in guards.items()}
+PAIRS = [('p6', 'pr'), ('pr', 'dva'), ('master', 'dva')]
+CMP = ['value', 'status', 'formula', 'reasons']; K = ['reference_date', 'knowledge_date', 'variable', 'consolidated']
+JOBS = {'pit': [('BR_CVM_004448', 'rodada4'), ('BR_CVM_004448', 'p5c_com'), ('BR_CVM_025704', 'rodada4'), ('BR_CVM_021067', 'rodada4')],
+        'restated': [('BR_CVM_004448', 'rodada4'), ('BR_CVM_004448', 'p5c_com'), ('BR_CVM_025704', 'rodada4')]}
+todas, resumo, t0 = [], {}, time.perf_counter()
+for view, jobs in JOBS.items():
+    base = json.loads((INS / ('dependency_contract_reintegracao_v17' + ('' if view == 'pit' else '_reapresentado') + '.json')).read_text('utf8'))
+    ctr = {}
+    for n, g in guards.items():
+        c = json.loads(json.dumps(base)); c['accepted_quarters']['accumulated_contradiction_guard'] = g
+        validate_accepted_settings(c['accepted_quarters']); ctr[n] = c
+    for cia, fonte in jobs:
+        p = (Path(f'C:/motor_execucoes/vivo_rodada4/{view}/regeneracao/integration_partitions') if fonte == 'rodada4' else P5C / f'{view}_com' / 'integration_partitions') / f'{cia}.parquet'
+        frame = pl.read_parquet(p); outs = {}
+        for n in ctr:
+            o, _ = apply_contract(frame, json.loads(json.dumps(ctr[n])))
+            outs[n] = o.select(*K, *CMP).with_columns(pl.col(pl.List(pl.Utf8)).list.join(' | ')); del o; gc.collect()
+        del frame; gc.collect()
+        for a, b in PAIRS:
+            j = outs[a].join(outs[b], on=K, how='full', coalesce=True, suffix='_b')
+            m = j.filter(~pl.all_horizontal([pl.col(x).cast(pl.Utf8).eq_missing(pl.col(x + '_b').cast(pl.Utf8)) for x in CMP]))
+            resumo.setdefault(f'{a}_contra_{b}', {})[f'{view}|{cia}|{fonte}'] = {'celulas': j.height, 'mudam': m.height}
+            if m.height:
+                todas.append(m.with_columns(pl.lit(f'{a}_contra_{b}').alias('comparacao'), pl.lit(view).alias('visao'), pl.lit(cia).alias('company_id'), pl.lit(fonte).alias('particao'),
+                                            pl.col('reference_date').cast(pl.Utf8).str.slice(0, 10), pl.col('knowledge_date').cast(pl.Utf8).str.slice(0, 10))
+                             .select('comparacao', 'visao', 'company_id', 'particao', *K, 'value', 'value_b', 'status', 'status_b', 'reasons', 'reasons_b', 'formula', 'formula_b'))
+        print(view, cia, fonte, round(time.perf_counter() - t0), 's', psutil.Process().memory_info().rss // 2**20, 'MB', flush=True)
+q = pl.concat(todas, how='diagonal_relaxed').sort('comparacao', 'visao', 'company_id', 'particao', 'variable', 'reference_date', 'knowledge_date') if todas else pl.DataFrame()
+q.write_csv(O / 'celulas_p6b.csv')
+resumo['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(O / 'celulas_p6b_resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps(resumo, ensure_ascii=False, indent=1))
+pl.Config.set_tbl_rows(100); pl.Config.set_tbl_width_chars(260); pl.Config.set_fmt_str_lengths(60)
+if q.height:
+    print(q.group_by('comparacao', 'visao', 'company_id', 'particao').len().sort('comparacao', 'visao', 'company_id'))
+    print(q.filter(pl.col('company_id') == 'BR_CVM_004448').select('comparacao', 'visao', 'particao', 'reference_date', 'knowledge_date', 'variable', 'consolidated', 'value', 'value_b', 'reasons_b'))
