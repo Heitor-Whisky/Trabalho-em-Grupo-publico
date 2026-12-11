@@ -266,3 +266,31 @@ A decisão de 11/12/2026 vale para o caso inverso também: a linha que não cont
 - 000094 2016-12..2017-03 fica de fora porque o aumento, de 136.965 ações, é 0,79% da quantidade, abaixo do piso de 1%.
 
 **É grande demais para ler sem decisão.** Seriam centenas de downloads. A triagem está pronta, e a leitura espera o pesquisador decidir o escopo.
+
+### 5f. 008605, de 2022-09 a 2022-12, pelas decisões do pesquisador (`q1_5f_008605.py`)
+
+Decisões de 11/12/2026: vale a data do ato (23:18 UTC) e "New quantity x 23.00" (23:20 UTC).
+- **Quantidade.** Desde a ata do CA de 06/09/2022 (IPE 1020734), a companhia tem 122.190.540 ON e 160.896 PN, num total de 122.351.436 ações.
+- **Preço.** É o da própria linha: o último negócio da MTIG4 até o fim do mês, que a linha já dá às duas classes.
+  - 2022-09: 25,00, de 29/09.
+  - 2022-10 a 2022-12: 23,00, de 20/10, o último negócio.
+  - Em setembro não usei 23,00. Esse preço é de 20/10, e usá-lo daria à linha um preço posterior ao fim do mês.
+
+| linha | antes (R$) | depois (R$) |
+|---|---:|---:|
+| 2022-09 mensal | 6.033.600 | 3.058.785.900 |
+| 2022-10, 2022-11 e 2022-12 mensal | 5.550.912 | 2.814.083.028 |
+| 2022-12 dezembro | NA (camada P11) | 2.814.083.028 |
+
+- **Camadas.** As mensais vão em `erro_provado_008605_proposto.csv`, camada `conferencia_q1_20261211`. A dezembro vai em `erro_provado_dezembro_008605_proposto.csv`, na mesma camada. Ela encadeia com `conferencia_p11_20261211`: o "antes" vazio é o NA da P11.
+- **Validação.** Os leitores do master aceitam as 5 sozinhas. Também aceitam todas as propostas Q1 somadas ao registro: mensal 458, contra 444; dezembro 18, contra 13.
+
+**Base inteira com o registro somado** (`passo5/bi_diferencas_q1.*`). Rodei o `q1_4b_base_inteira.py` com uma cópia do motor do master (`motor_q1m_q1`), cujo registro tem tudo da Q1, e comparei com o master:
+- **Nas duas tabelas mudam exatamente 19 linhas** (14 mensais e 5 dezembro), e nenhuma outra:
+  - Renova: 7;
+  - regra A: 7;
+  - 008605: 5.
+- As divergentes do registro são as mesmas do master (3 na v15.3 e 4 na 2.24).
+- O pico de memória foi de 1,43 GB.
+
+`q2_ler_inverso.py` é a leitura do caso inverso, que vem a seguir, por lotes.

@@ -1,0 +1,50 @@
+{
+ "v15_3": {
+  "linhas_a": 64391,
+  "linhas_b": 64391,
+  "mudam": 19,
+  "por_finalidade": [
+   [
+    "dezembro_formacao",
+    5
+   ],
+   [
+    "mensal",
+    14
+   ]
+  ],
+  "companhias": [
+   "BR_CVM_008605",
+   "BR_CVM_019305",
+   "BR_CVM_019623",
+   "BR_CVM_020354",
+   "BR_CVM_020478",
+   "BR_CVM_021342",
+   "BR_CVM_021636"
+  ]
+ },
+ "v2_24_bruta": {
+  "linhas_a": 64715,
+  "linhas_b": 64715,
+  "mudam": 19,
+  "por_finalidade": [
+   [
+    "dezembro_formacao",
+    5
+   ],
+   [
+    "mensal",
+    14
+   ]
+  ],
+  "companhias": [
+   "BR_CVM_008605",
+   "BR_CVM_019305",
+   "BR_CVM_019623",
+   "BR_CVM_020354",
+   "BR_CVM_020478",
+   "BR_CVM_021342",
+   "BR_CVM_021636"
+  ]
+ }
+}
