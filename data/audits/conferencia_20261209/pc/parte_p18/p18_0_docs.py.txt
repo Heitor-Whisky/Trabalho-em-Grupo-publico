@@ -1,0 +1,18 @@
+"""P18, passo 0 (dados abertos já baixados, só leitura): os documentos da Sequoia (025160) em 2020: o índice do ITR 2020 e do FRE 2020 (versões e datas
+de entrega) e o IPE 2020 (atas, fatos relevantes, anúncios da oferta), com o sha256 de cada zip. Uso: python -I p18_0_docs.py"""
+import csv, hashlib, io, zipfile
+CD = '025160'
+G = 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261124'
+ZS = {'itr 2020': f'{G}/itr/itr_cia_aberta_2020.zip', 'itr 2021': f'{G}/itr/itr_cia_aberta_2021.zip', 'dfp 2020': f'{G}/dfp/dfp_cia_aberta_2020.zip',
+      'fre 2020': 'C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2020.zip', 'ipe 2020': 'C:/motor_execucoes/trava_provas_20261210/baixados/ipe/ipe_cia_aberta_2020.zip'}
+for k, p in ZS.items():
+    h = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    print('##', k, h)
+    with zipfile.ZipFile(p) as z:
+        n = [x for x in z.namelist() if x.count('_') <= 3 and x.endswith('.csv')][0]
+        for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'):
+            if r.get('CD_CVM', '').zfill(6) != CD and r.get('Codigo_CVM', '').zfill(6) != CD: continue
+            if k.startswith('ipe'):
+                print(r.get('Data_Referencia'), r.get('Data_Entrega'), r.get('Categoria'), '|', r.get('Tipo'), '|', r.get('Especie'), '|', (r.get('Assunto') or '')[:150], '|', r.get('Protocolo_Entrega'), r.get('Versao'))
+            else:
+                print(r.get('DT_REFER'), 'v' + r.get('VERSAO', ''), 'ID', r.get('ID_DOC'), 'entregue', r.get('DT_RECEB'))
