@@ -50,7 +50,9 @@ As constantes ficam em data/live/acumulado_contraditado.json:
 - ``floor``: a diferença entre o acumulado e o esperado tem de passar desse valor (R$), para não pegar conta pequena;
 - ``confirm_tolerance``: o ITR seguinte confirma um dos dois números quando o acumulado que ele implica fica dentro dessa fração dele;
 - ``restated_row_decides``: verdadeiro, a linha refeita em documento posterior também desempata;
-- ``first_quarter``: verdadeiro, a regra do primeiro trimestre contraditado pelo ITR seguinte também vale.
+- ``first_quarter``: verdadeiro, a regra do primeiro trimestre contraditado pelo ITR seguinte também vale;
+- ``curated_rules_first`` (opcional): verdadeiro, a trava lê as linhas como os controles as deixam (decisão do pesquisador de 11/12/2026): a linha que
+  uma regra curada aprovada esvazia não contradiz nem desempata, e a corrigida entra com o valor corrigido (``curated``, ``apply_curated``).
 
 O esperado usa o acumulado de cada versão do ITR anterior: a linha só entra quando todas as versões dele dão o mesmo caso (uma versão do ITR
 anterior que reconcilia o acumulado livra a linha). A lista vai para a chave ``accumulated_contradiction_guard`` dos trimestres aceitos
@@ -71,6 +73,12 @@ import polars as pl
 
 RULE = Path("data/live/acumulado_contraditado.json")
 KEYS = {"version", "decisao", "statements", "mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance", "restated_row_decides", "first_quarter"}
+OPTIONAL = {"curated_rules_first"}  # verdadeiro: as regras curadas valem antes da trava (decisão do pesquisador de 11/12/2026)
+SELECTORS = ["company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale",
+             "equity_column", "exercise_order"]  # those of marketdata/services/accounting_controls.py, where the curated rules are applied
+EMPTIED = {"restrict", "mark_not_reported_window"}  # the actions that leave the row empty
+CURATED_COLUMNS = {"canonical_id": pl.String, "document_key": pl.String, "company_id": pl.String, "rule_id": pl.String, "action": pl.String,
+                   "evidence_available_date": pl.String, "filing_date": pl.String, "before": pl.Float64, "after": pl.Float64, "applies": pl.Boolean}
 MIRROR, FACTOR = "sinal_trocado", "outra_escala"
 ACCUMULATED_WRONG, ALONE_WRONG, INCONCLUSIVE = "accumulated_wrong", "quarter_alone_wrong", "inconclusive"
 FIRST_WRONG, NEXT_WRONG = "first_quarter_wrong", "next_document_wrong"
@@ -88,8 +96,10 @@ FIRST_COLUMNS = {"canonical_id": pl.String, "document_key": pl.String, "company_
 
 
 def validate(rule: dict) -> dict:
-    if set(rule) != KEYS or not rule.get("version"):
-        raise ValueError(f"{RULE}: as chaves são {sorted(KEYS)}, com version")
+    if not KEYS <= set(rule) <= KEYS | OPTIONAL or not rule.get("version"):
+        raise ValueError(f"{RULE}: as chaves são {sorted(KEYS)}, com version, e podem ter {sorted(OPTIONAL)}")
+    if not isinstance(rule.get("curated_rules_first", False), bool):
+        raise ValueError(f"{RULE}: curated_rules_first é verdadeiro ou falso")
     if not isinstance(rule["statements"], list) or not rule["statements"] or any(not isinstance(s, str) for s in rule["statements"]):
         raise ValueError(f"{RULE}: statements é a lista das demonstrações conferidas")
     numbers = [rule[k] for k in ("mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance")]
@@ -122,6 +132,61 @@ def itr_rows(tables: list, documents: pl.DataFrame, rule: dict) -> pl.DataFrame:
     if rows.unique(["canonical_id", "analytic_value"]).height != rows["canonical_id"].n_unique():
         raise ValueError("acumulado contraditado: canonical_id com valores diferentes entre as tabelas de contas")
     return rows.unique("canonical_id", keep="first", maintain_order=True).sort("document_key", "canonical_id")
+
+
+def curated(tables: list, documents: pl.DataFrame, rules: list, rule: dict) -> pl.DataFrame:
+    """The rows of the checked statements that an approved curated rule reaches (``rules``: those of the v17 catalog and of data/live/regras_curadas.json,
+    as the preparation reads them; marketdata/services/accounting_controls.py applies them after the guard is built). One row per (canonical_id, rule):
+    ``after`` is the value the controls give it (None when the rule leaves it empty, or when two rules reach it), and ``applies`` is true when the rule's
+    evidence date is on or before the filing date of the row's document: then the guard reads the row as the controls leave it. A rule whose evidence
+    came later is not applied (the guard keeps one verdict per filing date, and the row was read as filed until the evidence; it is listed, for the
+    conference). Decision of the researcher of 11/12/2026 ("Pode corrigir a trava"), after conference P5c: the restricted ITR 3T26 of 004448 (document
+    162721) still decided its first quarter."""
+    approved = [r for r in rules if r.get("review_status") == "approved" and r["match"].get("statement_type") in rule["statements"]]
+    if not approved:
+        return pl.DataFrame(schema=CURATED_COLUMNS)
+    companies = sorted({r["match"]["company_id"] for r in approved})
+    columns = ["canonical_id", "document_key", *[c for c in SELECTORS if c != "filing_version"], "analytic_value"]
+    frames = [pl.scan_parquet(t).filter(pl.col("company_id").is_in(companies) & pl.col("statement_type").is_in(rule["statements"])).select(columns).collect()
+              for t in tables]
+    docs = documents.select("document_key", pl.col("filing_version").cast(pl.Int64), pl.col("filing_date").cast(pl.String).str.slice(0, 10)).unique("document_key")
+    rows = (pl.concat(frames, how="vertical_relaxed").unique("canonical_id", keep="first", maintain_order=True) if frames else pl.DataFrame(schema=columns))
+    rows = rows.with_columns(pl.col("document_id").cast(pl.String), pl.col("start_date").cast(pl.String).str.slice(0, 10),
+                             pl.col("end_date").cast(pl.String).str.slice(0, 10), pl.col("equity_column").cast(pl.String),
+                             pl.col("analytic_value").cast(pl.Float64)).join(docs, on="document_key", how="left")
+    by_key = {}
+    for r in rows.iter_rows(named=True):
+        by_key.setdefault(tuple(r[k] for k in SELECTORS), []).append(r)
+    out = []
+    for c in approved:
+        match = {**c["match"], "document_id": str(c["match"]["document_id"])}
+        for r in by_key.get(tuple(match.get(k) for k in SELECTORS), []):
+            if any(r.get(k) != v for k, v in match.items() if k in r):
+                continue
+            action = c.get("action", "correct")
+            if action in EMPTIED or Decimal(str(c["expected_normalized_value"])) != Decimal(str(r["analytic_value"])):
+                after = None  # the controls leave it empty, as they do when the value is not the one the rule expects
+            else:
+                after = float(Decimal(str(c["corrected_value"]))) if "corrected_value" in c else r["analytic_value"] * float(Decimal(str(c["factor"])))
+            out.append({"canonical_id": r["canonical_id"], "document_key": r["document_key"], "company_id": r["company_id"], "rule_id": c["rule_id"],
+                        "action": action, "evidence_available_date": c["evidence_available_date"], "filing_date": r["filing_date"],
+                        "before": r["analytic_value"], "after": after,
+                        "applies": bool(r["filing_date"]) and c["evidence_available_date"] <= r["filing_date"]})
+    found = pl.DataFrame(out, schema=CURATED_COLUMNS).sort("canonical_id", "rule_id")
+    twice = found.filter(pl.col("applies")).group_by("canonical_id").len().filter(pl.col("len") > 1)["canonical_id"]
+    return found.with_columns(pl.when(pl.col("canonical_id").is_in(twice.implode())).then(None).otherwise(pl.col("after")).alias("after"))
+
+
+def apply_curated(rows: pl.DataFrame, found: pl.DataFrame) -> pl.DataFrame:
+    """``rows`` (``itr_rows`` or ``company_rows``) as the controls leave them: a row a rule empties goes out, a corrected one takes the corrected value. Only
+    the rules that apply (``curated``)."""
+    applied = found.filter(pl.col("applies")).unique("canonical_id", keep="first", maintain_order=True).select("canonical_id", "after")
+    if applied.is_empty():
+        return rows
+    kind = rows.schema["analytic_value"]
+    return (rows.join(applied, on="canonical_id", how="left", maintain_order="left")
+            .filter(~pl.col("canonical_id").is_in(applied["canonical_id"].implode()) | pl.col("after").is_not_null())
+            .with_columns(pl.coalesce("after", pl.col("analytic_value").cast(pl.Float64)).cast(kind).alias("analytic_value")).drop("after"))
 
 
 def case(accumulated: float, expected: float, rule: dict) -> Optional[str]:
