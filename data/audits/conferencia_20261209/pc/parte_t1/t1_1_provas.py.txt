@@ -1,0 +1,433 @@
+"""T1 passo 1: três provas independentes por documento de tesouraria suspeito (docs_pendentes.csv do passo 0) e, para o erro contrário, pelos
+documentos vizinhos (tesouraria mil vezes menor). Regra igual para todos. A fração da tesouraria é tes/emitidas da tabela (unidades);
+a pergunta é se a tesouraria vale como está ou dividida por 1000 (nos vizinhos do erro contrário, multiplicada por 1000).
+
+(1) Composição do capital nos CSVs da CVM (ITR/DFP de 2010-2019 de trava_provas_20261210/baixados, 2020-2026 da safra 20261207): a fração
+    QT_*_TESOURO/QT_*_CAP_INTEGR (sem unidade, a da mesma linha) de cada ITR/DFP da companhia com DT_REFER a até 366 dias da referência, fora o próprio.
+    mesma: entre 0,2 e 5 vezes a fração da tabela; alternativa: entre 0,2 e 5 vezes a fração alternativa. Sustenta como está: alguma mesma e
+    nenhuma alternativa; sustenta a alternativa: alguma alternativa e nenhuma mesma, ou a fração passa de 1 (no erro direto), ou a própria
+    linha do documento no CSV (lida sem fator) dá a fração alternativa. As duas: conflito.
+(2) Balanço (BPP, individual e, sem ele, consolidado), ÚLTIMO exercício, mesma companhia e DT_REFER (preferindo a versão do documento): as contas
+    2.03* com "tesouraria" no nome (as de nível mais alto, somadas), em R$ pela ESCALA_MOEDA. Custo médio = valor / quantidade em tesouraria (todas as
+    classes do documento, como está e com as classes suspeitas na alternativa) contra a faixa de preço por ação (PREULT/FATCOT da COTAHIST bruta)
+    das séries da B3 das classes com tesouraria, nos 5 anos até a referência: do mínimo / 3 ao máximo x 3. Só um dos dois dentro: sustenta.
+    No documento FRE: o balanço do ITR/DFP com DT_REFER mais próxima da entrega, a até 183 dias.
+(3) FRE: (a) posição acionária dos dados abertos (fre_capital_20261207, a versão que sobrevive de cada ano), linha "Ações Tesouraria" do topo,
+    percentual da classe; (b) a movimentação dos valores mantidos em tesouraria das versões coletadas no RAD (fre_versoes_rad_20261207/trechos),
+    saldo final no fim de cada exercício, dividido pelo capital da classe lido no mesmo trecho. Só as versões entregues a até 366 dias da
+    referência e posições a até 366 dias dela, fora o próprio documento. Vale a observação decisiva (mesma ou alternativa) de data mais próxima;
+    duas na mesma distância que discordam: conflito.
+
+Veredito: outra_causa (tesouraria igual às emitidas, até 0,5%); certa (alguma prova sustenta como está e nenhuma a alternativa); escala_trocada (o
+contrário); sem_prova:conflito (as duas); sem_prova:sem_evidencia (nenhuma)."""
+import csv, hashlib, io, json, re, sys, unicodedata, zipfile
+from datetime import date, timedelta
+from pathlib import Path
+B = Path('C:/motor_execucoes/conferencia_t1_20261211'); M = B / 'codigo'; S = B / 'saida'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve()), marketdata.__file__
+import polars as pl  # noqa: E402
+from marketdata.live import liquidez_classe as lq  # noqa: E402
+c = pl.col
+csv.field_size_limit(10**9)
+TP = Path('C:/motor_execucoes/trava_provas_20261210/baixados')
+SAF = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207')
+FC = Path('C:/motor_execucoes/fre_capital_20261207')
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207')
+CH = Path('C:/motor_execucoes/cotahist_20261208')
+TAB = {'v15_3': Path('C:/motor_execucoes/trava_provas_20261210/privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet'),
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+FAIXA = (0.2, 5.0)
+JANELA = 366
+ZIPS = {('ITR', y): (TP / f'itr/itr_cia_aberta_{y}.zip' if y <= 2019 else SAF / f'itr/itr_cia_aberta_{y}.zip') for y in range(2011, 2027)}
+ZIPS |= {('DFP', y): (TP / f'dfp/dfp_cia_aberta_{y}.zip' if y <= 2019 else SAF / f'dfp/dfp_cia_aberta_{y}.zip') for y in range(2010, 2027)}
+ZIPS |= {('FRE', y): FC / f'fre_cia_aberta_{y}.zip' for y in range(2010, 2027)}
+_SHA = {}
+
+
+def sha(p):
+    p = Path(p)
+    if p not in _SHA:
+        h = hashlib.sha256()
+        with open(p, 'rb') as f:
+            for b in iter(lambda: f.read(1 << 20), b''):
+                h.update(b)
+        _SHA[p] = h.hexdigest()
+    return _SHA[p]
+
+
+def norm(s):
+    return ''.join(ch for ch in unicodedata.normalize('NFKD', s or '') if not unicodedata.combining(ch)).lower().strip()
+
+
+def membro(z, sufixo):
+    n = [x for x in z.namelist() if x.lower().endswith(sufixo.lower())]
+    return n[0] if len(n) == 1 else None
+
+
+def linhas(zp, sufixo, filtro=None):
+    """As linhas (dict) de um CSV ; de um zip da CVM, lidas como texto latin1; filtro recebe a linha crua (lista) e o cabeçalho."""
+    z = zipfile.ZipFile(zp)
+    n = membro(z, sufixo)
+    if n is None:
+        return []
+    out = []
+    with z.open(n) as f:
+        r = csv.reader(io.TextIOWrapper(f, encoding='latin1', newline=''), delimiter=';')
+        cab = next(r)
+        ix = {k: i for i, k in enumerate(cab)}
+        for x in r:
+            if filtro is None or filtro(x, ix):
+                out.append(dict(zip(cab, x)))
+    return out
+
+
+def num(s):
+    try:
+        return float(str(s).replace(',', '.')) if str(s).strip() != '' else None
+    except ValueError:
+        return None
+
+
+def d(s):
+    return date.fromisoformat(str(s)[:10])
+
+
+def no_faixa(a, b):
+    return b is not None and b > 0 and a is not None and FAIXA[0] <= a / b <= FAIXA[1]
+
+
+# --- entrada ----------------------------------------------------------------------------------------------------------------------------------
+docs = pl.read_csv(S / 'docs_pendentes.csv', infer_schema_length=0)
+todos = {n: pl.read_csv(S / f'docs_todos_{n}.csv', infer_schema_length=0) for n in TAB}
+listas = {n: pl.read_csv(S / f'lista_{n}.csv', infer_schema_length=0) for n in TAB}
+tes_doc = {}  # (cid, doc, classe) -> (emitidas, tesouraria) na tabela
+for n in TAB:
+    for r in todos[n].iter_rows(named=True):
+        tes_doc.setdefault((r['company_id'], r['documento'], r['classe']), (num(r['emitidas']), num(r['tesouraria'])))
+suspeitas_doc = {}  # (cid, doc) -> classes suspeitas (de qualquer tabela)
+for n in TAB:
+    for r in listas[n].select('company_id', 'documento', 'classe').unique().iter_rows(named=True):
+        suspeitas_doc.setdefault((r['company_id'], r['documento']), set()).add(r['classe'])
+alvos = []  # (cid, doc, classe, t, e, alt, papel)
+for r in docs.iter_rows(named=True):
+    alvos.append((r['company_id'], r['documento'], r['classe'], num(r['tesouraria']), num(r['emitidas']), 1 / 1000, 'suspeito'))
+viz = set()
+for r in docs.iter_rows(named=True):
+    if r['documento_vizinho'] and (r['company_id'], r['documento_vizinho'], r['classe']) not in viz:
+        viz.add((r['company_id'], r['documento_vizinho'], r['classe']))
+        e, t = tes_doc.get((r['company_id'], r['documento_vizinho'], r['classe']), (None, num(r['tesouraria_vizinho'])))
+        alvos.append((r['company_id'], r['documento_vizinho'], r['classe'], t, e, 1000.0, 'vizinho'))
+cvms = {int(a[0][-6:]) for a in alvos}
+print('alvos', len(alvos), 'companhias', len(cvms))
+
+# --- índices (todas as versões) -------------------------------------------------------------------------------------------------------------
+idx, cnpj_de = {}, {}
+for (tipo, y), zp in ZIPS.items():
+    if not zp.is_file():
+        print('ausente', zp)
+        continue
+    for r in linhas(zp, f'_cia_aberta_{y}.csv'):
+        if not r.get('ID_DOC') or not r.get('CD_CVM'):
+            continue
+        cv = int(r['CD_CVM'])
+        cnpj_de.setdefault(cv, r['CNPJ_CIA'])
+        idx[r['ID_DOC']] = {'tipo': tipo, 'ano': y, 'cnpj': r['CNPJ_CIA'], 'cd_cvm': cv, 'dt_refer': r['DT_REFER'], 'versao': r['VERSAO'],
+                            'dt_receb': r['DT_RECEB'], 'categ': r['CATEG_DOC'], 'zip': str(zp)}
+cnpjs = {cnpj_de[cv] for cv in cvms if cv in cnpj_de}
+print('documentos no índice', len(idx), 'cnpjs', len(cnpjs))
+
+# --- composição do capital ------------------------------------------------------------------------------------------------------------------
+comp = {}  # cnpj -> lista
+for (tipo, y), zp in ZIPS.items():
+    if tipo == 'FRE' or not zp.is_file():
+        continue
+    for r in linhas(zp, f'composicao_capital_{y}.csv', lambda x, ix: x[ix['CNPJ_CIA']] in cnpjs):
+        comp.setdefault(r['CNPJ_CIA'], []).append({'tipo': tipo, 'ano': y, 'dt_refer': r['DT_REFER'], 'versao': r['VERSAO'],
+                                                   'ON_cap': num(r['QT_ACAO_ORDIN_CAP_INTEGR']), 'PN_cap': num(r['QT_ACAO_PREF_CAP_INTEGR']),
+                                                   'ON_tes': num(r['QT_ACAO_ORDIN_TESOURO']), 'PN_tes': num(r['QT_ACAO_PREF_TESOURO']), 'zip': str(zp)})
+
+
+def frac_comp(x, k):
+    return None if not x[f'{k}_cap'] else (x[f'{k}_tes'] or 0) / x[f'{k}_cap']
+
+
+# --- balanço: as linhas de tesouraria do patrimônio líquido ----------------------------------------------------------------------------------
+bpp = {}  # (cnpj, tipo, dt_refer) -> lista
+for (tipo, y), zp in ZIPS.items():
+    if tipo == 'FRE' or not zp.is_file():
+        continue
+    for cons in ('ind', 'con'):
+        for r in linhas(zp, f'BPP_{cons}_{y}.csv', lambda x, ix: x[ix['CNPJ_CIA']] in cnpjs and x[ix['CD_CONTA']].startswith('2.03')
+                        and x[ix['ORDEM_EXERC']].upper().startswith('\u00daLT') and 'tesour' in norm(x[ix['DS_CONTA']])):
+            bpp.setdefault((r['CNPJ_CIA'], tipo, r['DT_REFER']), []).append(
+                {'cons': cons, 'versao': r['VERSAO'], 'cd': r['CD_CONTA'], 'ds': r['DS_CONTA'], 'vl': num(r['VL_CONTA']), 'escala': r['ESCALA_MOEDA'], 'zip': str(zp)})
+
+
+def valor_tesouraria(cnpj, tipo, dt_refer, versao):
+    """(valor em R$, linhas usadas, versão usada, demonstração) da tesouraria no PL; individual antes do consolidado; a versão do documento antes."""
+    ls = bpp.get((cnpj, tipo, dt_refer), [])
+    for cons in ('ind', 'con'):
+        x = [r for r in ls if r['cons'] == cons]
+        if not x:
+            continue
+        vs = {r['versao'] for r in x}
+        v = versao if versao in vs else max(vs, key=int)
+        x = [r for r in x if r['versao'] == v]
+        cds = [r['cd'] for r in x]
+        topo = [r for r in x if not any(r['cd'] != o and r['cd'].startswith(o + '.') for o in cds)]
+        val = abs(sum((r['vl'] or 0) * (1000 if norm(r['escala']) == 'mil' else 1) for r in topo))
+        if val > 0:
+            return val, topo, v, cons
+    return None, [], None, None
+
+
+# --- séries da B3 e faixa de preço -------------------------------------------------------------------------------------------------------------
+regra = lq.ler_regra(M / 'data/live/capitalizacao')
+cache_mapa = S / 'cache_mapa.parquet'
+if cache_mapa.is_file():
+    mapa = pl.read_parquet(cache_mapa)
+else:
+    cot = lq.ler_cotacoes([str(CH / 'cotahist_vista_2010_2026.parquet'), str(M / 'data/research/cotahist_b3_2009_20261210/cotacoes.parquet')])
+    ms = []
+    for n, p in TAB.items():
+        nomes = pl.read_parquet_schema(p).names()
+        cols = ['company_id', 'ano_mes', 'finalidade'] + [x for x in nomes if re.match(r'^(q|p|estimada)_(ON|PN[A-D]?)$', x)]
+        t = pl.read_parquet(p, columns=cols).filter(c('company_id').is_in([f'BR_CVM_{x:06d}' for x in cvms]))
+        ms.append(lq.mapa_series(t, cot, regra).with_columns(pl.lit(n).alias('tabela')))
+    del cot
+    mapa = pl.concat(ms)
+    mapa.write_parquet(cache_mapa)
+aceitas = mapa.filter(c('aceita'))
+series_de = {}
+for r in aceitas.select('company_id', 'classe', 'serie').unique().iter_rows(named=True):
+    series_de.setdefault((r['company_id'], 'ON' if r['classe'] == 'ON' else 'PN'), set()).add(r['serie'])
+todas_series = set().union(*series_de.values()) if series_de else set()
+cache_px = S / 'cache_precos.parquet'
+if cache_px.is_file():
+    px = pl.read_parquet(cache_px)
+else:
+    rows = {k: [] for k in ('data', 'serie', 'codneg', 'preult', 'fatcot', 'totneg', 'zip')}
+    for zp in sorted(CH.glob('COTAHIST_A*.ZIP')):
+        z = zipfile.ZipFile(zp)
+        (nome,) = [n for n in z.namelist() if n.upper().startswith('COTAHIST')]
+        with z.open(nome) as f:
+            for ln in io.TextIOWrapper(f, encoding='latin1'):
+                if ln[:2] != '01' or ln[24:27] != '010' or ln[232:241] not in todas_series:
+                    continue
+                if int(ln[147:152]) <= 0:
+                    continue
+                rows['data'].append(ln[2:10]); rows['serie'].append(ln[232:241]); rows['codneg'].append(ln[12:24].strip())
+                rows['preult'].append(int(ln[108:121]) / 100); rows['fatcot'].append(int(ln[210:217])); rows['totneg'].append(int(ln[147:152]))
+                rows['zip'].append(zp.name)
+    px = pl.DataFrame(rows).with_columns(c('data').str.strptime(pl.Date, '%Y%m%d'), (c('preult') / c('fatcot')).alias('preco_acao'))
+    px.write_parquet(cache_px)
+print('séries', len(todas_series), 'pregões', px.height, 'fatcot != 1:', px.filter(c('fatcot') != 1).select('serie', 'fatcot').unique().rows())
+zip_sha_ch = {zp.name: sha(zp) for zp in sorted(CH.glob('COTAHIST_A*.ZIP'))}
+
+
+def faixa_preco(cid, classes, ref):
+    ss = set().union(*[series_de.get((cid, k), set()) for k in classes]) if classes else set()
+    if not ss:
+        return None
+    x = px.filter(c('serie').is_in(list(ss)) & (c('data') <= ref) & (c('data') > ref - timedelta(days=5 * 365 + 1)))
+    if not x.height:
+        return None
+    return {'min': x['preco_acao'].min(), 'max': x['preco_acao'].max(), 'series': sorted(ss), 'pregoes': x.height, 'de': str(x['data'].min()),
+            'fatcot': sorted(set(x['fatcot'].to_list())), 'zips': sorted(set(x['zip'].to_list()))}
+
+
+# --- FRE: posição acionária (dados abertos) e movimentação da tesouraria (RAD) ----------------------------------------------------------------
+fre_obs = {}  # cd_cvm -> lista de observações
+for y in range(2010, 2027):
+    zp = ZIPS[('FRE', y)]
+    for r in linhas(zp, f'posicao_acionaria_{y}.csv', lambda x, ix: x[ix['CNPJ_Companhia']] in cnpjs and norm(x[ix['Acionista']]) in
+                    ('acoes tesouraria', 'acoes em tesouraria') and (x[ix['ID_Acionista_Relacionado']].strip() if 'ID_Acionista_Relacionado' in ix else '') == ''):
+        i = idx.get(r['ID_Documento'])
+        if i is None:
+            continue
+        for k, col in (('ON', 'Percentual_Acao_Ordinaria_Circulacao'), ('PN', 'Percentual_Acao_Preferencial_Circulacao')):
+            q = num(r[col.replace('Percentual', 'Quantidade')])
+            fr = num(r[col])
+            fre_obs.setdefault(i['cd_cvm'], []).append({'fonte': 'posicao_acionaria_dados_abertos', 'id': r['ID_Documento'], 'versao': r['Versao'],
+                                                        'classe': k, 'data_posicao': i['dt_receb'], 'entregue': i['dt_receb'], 'quantidade': q,
+                                                        'fracao': None if fr is None else fr / 100, 'arquivo': zp.name, 'sha256': sha(zp)})
+TAG = re.compile(r'<(CodigoValorMobiliario|CodigoEspecieAcao|DataFimExercicioSocial|QuantidadeFisicaSaldoFinal)>([^<]*)<')
+for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline='')):
+    if r['tipo_doc'] != 'FRE' or r['conferencia'] != 'ok':
+        continue
+    nomes = json.loads(r['trechos_sha256'] or '{}')
+    cds = {int(k[:6]) for k in nomes if re.match(r'^\d{18}\.', k)}
+    if len(cds) != 1 or not (cds & cvms):
+        continue
+    (cv,) = cds
+    cap = json.loads(r['leitura_trecho'] or '{}')
+    for nome, h in nomes.items():
+        if 'MovimentacaoValoresMobiliariosMantidosTesouraria' not in nome:
+            continue
+        txt = (RAD / 'trechos' / r['id_rad'] / nome).read_text('utf8', errors='replace')
+        for bloco in re.split(r'<MovimentacaoValoresMobiliariosMantidosTesouraria\w*>', txt)[1:]:
+            v = dict(TAG.findall(bloco))
+            if v.get('CodigoValorMobiliario') != '1' or v.get('CodigoEspecieAcao') not in ('1', '2'):
+                continue
+            k = 'ON' if v['CodigoEspecieAcao'] == '1' else 'PN'
+            q = num(v.get('QuantidadeFisicaSaldoFinal'))
+            capk = cap.get(k)
+            fre_obs.setdefault(cv, []).append({'fonte': 'movimentacao_tesouraria_rad', 'id': r['id_rad'], 'versao': r['versao_lista'], 'classe': k,
+                                               'data_posicao': (v.get('DataFimExercicioSocial') or '')[:10], 'entregue': r['data_entrega_lista'],
+                                               'quantidade': q, 'fracao': (q / capk) if (q is not None and capk) else None,
+                                               'arquivo': f'RAD {r["id_rad"]} {nome}', 'sha256': r['zip_sha256'] + ' | ' + h})
+print('observações do FRE', sum(len(v) for v in fre_obs.values()))
+
+
+# --- as provas ----------------------------------------------------------------------------------------------------------------------------
+def prova1(cid, i, k, fr, alt, cnpj):
+    ref = d(i['dt_refer']) if i['tipo'] != 'FRE' else d(i['dt_receb'])
+    mesma, altn, obs = [], [], []
+    proprio = None
+    for x in comp.get(cnpj, []):
+        dt = d(x['dt_refer'])
+        if i['tipo'] != 'FRE' and x['tipo'] == i['tipo'] and x['dt_refer'] == i['dt_refer']:
+            if proprio is None or x['versao'] == i['versao']:
+                proprio = x
+            continue
+        f = frac_comp(x, k)
+        if abs((dt - ref).days) > JANELA or not f:
+            continue
+        o = {'tipo': x['tipo'], 'dt_refer': x['dt_refer'], 'versao': x['versao'], 'fracao': f, 'zip': x['zip']}
+        if no_faixa(fr, f):
+            mesma.append(o)
+        elif no_faixa(fr * alt, f):
+            altn.append(o)
+        obs.append(o)
+    leitura = None
+    if proprio is not None:
+        fp = frac_comp(proprio, k)
+        leitura = {'versao_csv': proprio['versao'], 'fracao_csv': fp, 'zip': proprio['zip'],
+                   'cap_csv': proprio[f'{k}_cap'], 'tes_csv': proprio[f'{k}_tes']}
+    leitura_alt = leitura is not None and leitura['fracao_csv'] is not None and no_faixa(fr * alt, leitura['fracao_csv']) and not no_faixa(fr, leitura['fracao_csv'])
+    impossivel = alt < 1 and fr > 1
+    a, b = bool(mesma), bool(altn) or leitura_alt or impossivel
+    res = 'conflito' if a and b else 'como_esta' if a else 'alternativa' if b else 'sem_vizinho'
+    return {'p1': res, 'p1_mesma': len(mesma), 'p1_alternativa': len(altn), 'p1_vizinhos': len(obs), 'p1_leitura_propria_alternativa': leitura_alt,
+            'p1_fracao_maior_que_1': impossivel, 'p1_leitura': leitura, 'p1_obs': obs}
+
+
+def prova2(cid, doc, i, k_alvo, alt, cnpj):
+    if i['tipo'] == 'FRE':
+        ref0 = d(i['dt_receb'])
+        cands = sorted({(x['tipo'], x['dt_refer']) for x in comp.get(cnpj, [])}, key=lambda tx: abs((d(tx[1]) - ref0).days))
+        cands = [tx for tx in cands if abs((d(tx[1]) - ref0).days) <= 183]
+        if not cands:
+            return {'p2': 'sem_balanco'}
+        tipo, dtr, ver = cands[0][0], cands[0][1], None
+    else:
+        tipo, dtr, ver = i['tipo'], i['dt_refer'], i['versao']
+    val, topo, vusada, cons = valor_tesouraria(cnpj, tipo, dtr, ver)
+    base = {'p2_tipo': tipo, 'p2_dt_refer': dtr, 'p2_versao': vusada, 'p2_demonstracao': cons, 'p2_valor': val,
+            'p2_contas': ' | '.join(f"{r['cd']} {r['ds']} {r['vl']} {r['escala']}" for r in topo), 'p2_zip': topo[0]['zip'] if topo else None}
+    if not val:
+        return base | {'p2': 'sem_conta'}
+    sus = suspeitas_doc.get((cid, doc), {k_alvo}) if alt < 1 else {k_alvo}
+    q_as = q_alt = 0.0
+    classes = []
+    for k in ('ON', 'PN'):
+        t = tes_doc.get((cid, doc, k), (None, None))[1]
+        if t is None and k != k_alvo:
+            pr = next((x for x in comp.get(cnpj, []) if x['tipo'] == tipo and x['dt_refer'] == dtr), None)
+            ta = tes_doc.get((cid, doc, k_alvo), (None, None))[1]
+            if pr is not None and pr[f'{k_alvo}_tes'] and ta:
+                t = (pr[f'{k}_tes'] or 0) * ta / pr[f'{k_alvo}_tes']
+        t = t or 0.0
+        if t > 0:
+            classes.append(k)
+        q_as += t
+        q_alt += t * alt if k in sus else t
+    fx = faixa_preco(cid, classes, d(dtr))
+    base |= {'p2_q_como_esta': q_as, 'p2_q_alternativa': q_alt, 'p2_custo_como_esta': val / q_as if q_as else None,
+             'p2_custo_alternativa': val / q_alt if q_alt else None, 'p2_faixa': fx}
+    if not fx or not q_as or not q_alt:
+        return base | {'p2': 'sem_preco' if not fx else 'sem_quantidade'}
+    lo, hi = fx['min'] / 3, fx['max'] * 3
+    a, b = lo <= val / q_as <= hi, lo <= val / q_alt <= hi
+    return base | {'p2': 'ambos' if a and b else 'como_esta' if a else 'alternativa' if b else 'nenhum', 'p2_lo': lo, 'p2_hi': hi}
+
+
+def prova3(cid, doc, i, k, fr, alt):
+    ref = d(i['dt_refer']) if i['tipo'] != 'FRE' else d(i['dt_receb'])
+    obs = []
+    for o in fre_obs.get(i['cd_cvm'], []):
+        if o['classe'] != k or o['id'] == doc or not o['data_posicao'] or not o['entregue']:
+            continue
+        dp, de = d(o['data_posicao']), d(o['entregue'])
+        if abs((dp - ref).days) > JANELA or abs((de - ref).days) > JANELA:
+            continue
+        f = o['fracao']
+        r = ('mesma' if no_faixa(fr, f) else 'alternativa' if no_faixa(fr * alt, f) else 'zero' if f == 0 else 'outra') if f is not None else 'sem_fracao'
+        obs.append(o | {'distancia': abs((dp - ref).days), 'resultado': r})
+    dec = [o for o in obs if o['resultado'] in ('mesma', 'alternativa')]
+    if not dec:
+        return {'p3': 'sem_fre' if not obs else 'sem_observacao_decisiva', 'p3_obs': obs}
+    m = min(o['distancia'] for o in dec)
+    rs = {o['resultado'] for o in dec if o['distancia'] == m}
+    res = 'conflito' if len(rs) > 1 else ('como_esta' if rs == {'mesma'} else 'alternativa')
+    perto = [o for o in dec if o['distancia'] == m]
+    return {'p3': res, 'p3_distancia': m, 'p3_decisiva': '; '.join(f"{o['fonte']} {o['id']} v{o['versao']} posição {o['data_posicao']} entregue {o['entregue']} "
+                                                                 f"fração {o['fracao']:.6g}" for o in perto),
+            'p3_sha256': ' | '.join(sorted({s.strip() for o in perto for s in o['sha256'].split('|')})), 'p3_obs': obs}
+
+
+out, det1, det3 = [], [], []
+for cid, doc, k, t, e, alt, papel in alvos:
+    i = idx.get(doc)
+    base = {'papel': papel, 'company_id': cid, 'documento': doc, 'classe': k, 'tesouraria': t, 'emitidas': e,
+            'alternativa': 'dividir_por_1000' if alt < 1 else 'multiplicar_por_1000'}
+    if i is None or t is None or not e:
+        out.append(base | {'veredito': 'sem_prova', 'causa': 'documento_fora_do_indice' if i is None else 'sem_tesouraria_ou_emitidas'})
+        continue
+    cnpj = i['cnpj']
+    fr = t / e
+    base |= {'tipo': i['tipo'], 'categ': i['categ'], 'dt_refer': i['dt_refer'], 'versao_doc': i['versao'], 'dt_receb': i['dt_receb'], 'fracao': fr,
+             'zip_doc': Path(i['zip']).name, 'sha256_zip_doc': sha(i['zip'])}
+    if alt < 1 and abs(fr - 1) <= 0.005:
+        out.append(base | {'veredito': 'outra_causa', 'causa': 'tesouraria_igual_as_emitidas'})
+        continue
+    p1 = prova1(cid, i, k, fr, alt, cnpj)
+    p2 = prova2(cid, doc, i, k, alt, cnpj)
+    p3 = prova3(cid, doc, i, k, fr, alt)
+    for o in p1.pop('p1_obs'):
+        det1.append({'company_id': cid, 'documento': doc, 'classe': k, 'papel': papel} | o)
+    for o in p3.pop('p3_obs'):
+        det3.append({'company_id': cid, 'documento': doc, 'classe': k, 'papel': papel} | o)
+    lei = p1.pop('p1_leitura')
+    if lei:
+        p1 |= {'p1_versao_csv': lei['versao_csv'], 'p1_fracao_csv': lei['fracao_csv'], 'p1_cap_csv': lei['cap_csv'], 'p1_tes_csv': lei['tes_csv'],
+               'p1_mesma_versao': lei['versao_csv'] == i['versao']}
+    fx = p2.pop('p2_faixa', None)
+    if fx:
+        p2 |= {'p2_preco_min': fx['min'], 'p2_preco_max': fx['max'], 'p2_series': '|'.join(fx['series']), 'p2_pregoes': fx['pregoes'],
+               'p2_precos_desde': fx['de'], 'p2_fatcot': '|'.join(map(str, fx['fatcot'])),
+               'p2_sha256_cotahist': ' | '.join(zip_sha_ch[z] for z in fx['zips'])}
+    if p2.get('p2_zip'):
+        p2['p2_sha256_zip'] = sha(p2['p2_zip'])
+        p2['p2_zip'] = Path(p2['p2_zip']).name
+    como = [n for n, r in (('composicao', p1['p1']), ('balanco', p2['p2']), ('fre', p3['p3'])) if r == 'como_esta']
+    alts = [n for n, r in (('composicao', p1['p1']), ('balanco', p2['p2']), ('fre', p3['p3'])) if r == 'alternativa']
+    falta = '; '.join(f'{n}: {r}' for n, r in (('composicao', p1['p1']), ('balanco', p2['p2']), ('fre', p3['p3'])) if r not in ('como_esta', 'alternativa'))
+    if como and not alts:
+        v, causa = 'certa', 'sustentam: ' + '+'.join(como)
+    elif alts and not como:
+        v, causa = ('escala_trocada' if alt < 1 else 'escala_trocada_contraria'), 'sustentam: ' + '+'.join(alts)
+    elif como and alts:
+        v, causa = 'sem_prova', f"conflito: como está por {'+'.join(como)}, alternativa por {'+'.join(alts)}"
+    else:
+        v, causa = 'sem_prova', 'sem_evidencia'
+    out.append(base | p1 | p2 | p3 | {'veredito': v, 'causa': causa, 'falta': falta})
+pl.DataFrame(out, infer_schema_length=None).write_csv(S / 'provas_documentos.csv')
+pl.DataFrame(det1, infer_schema_length=None).write_csv(S / 'prova1_vizinhos.csv')
+pl.DataFrame(det3, infer_schema_length=None).write_csv(S / 'prova3_fre_observacoes.csv')
+json.dump({'zips': {str(k): {'arquivo': str(v), 'sha256': sha(v)} for k, v in ZIPS.items() if Path(v).is_file()},
+           'cotahist': zip_sha_ch, 'trechos_csv': sha(RAD / 'trechos.csv')}, open(S / 'fontes_t1.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+o = pl.DataFrame(out, infer_schema_length=None)
+print(o.group_by('papel', 'veredito').len().sort('papel', 'veredito'))

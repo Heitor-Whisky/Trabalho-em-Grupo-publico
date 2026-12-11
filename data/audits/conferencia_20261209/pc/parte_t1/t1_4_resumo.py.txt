@@ -1,0 +1,24 @@
+"""T1 passo 4: contagens por veredito nas duas tabelas, lista do erro contrário e o que ainda para."""
+import polars as pl; c = pl.col
+p = pl.read_csv('provas_documentos.csv', infer_schema_length=0)
+s = p.filter(c('papel') == 'suspeito')
+cont = []
+for n in ['v15_3', 'v2_24_bruta']:
+    l = pl.read_csv(f'lista_{n}.csv', infer_schema_length=0).filter(c('pendente') == 'true')
+    j = l.join(s.select('company_id', 'documento', 'classe', 'veredito', 'causa'), on=['company_id', 'documento', 'classe'], how='left')
+    cont.append(j.group_by('veredito', 'causa').agg(pl.len().alias('linhas'), pl.struct('company_id', 'documento').n_unique().alias('documentos'),
+                c('company_id').n_unique().alias('companhias')).with_columns(pl.lit(n).alias('tabela')))
+cont = pl.concat(cont).select('tabela', 'veredito', 'causa', 'linhas', 'documentos', 'companhias').sort('tabela', 'veredito', 'causa')
+cont.write_csv('contagem_vereditos_t1.csv')
+print(cont.group_by('tabela', 'veredito').agg(c('linhas').sum()).sort('tabela', 'veredito'))
+v = p.filter(c('papel') == 'vizinho').select('company_id', 'documento', 'classe', 'tipo', 'dt_refer', 'versao_doc', 'tesouraria', 'emitidas', 'fracao',
+                                              'p1', 'p2', 'p2_custo_como_esta', 'p2_custo_alternativa', 'p2_lo', 'p2_hi', 'p3', 'p3_decisiva', 'veredito', 'causa')
+v.sort('veredito', 'company_id').write_csv('erro_contrario_t1.csv')
+print(v.filter(c('veredito') == 'escala_trocada_contraria').select('company_id', 'documento', 'classe', 'tipo', 'dt_refer', 'tesouraria', 'causa'))
+for n in ['v15_3', 'v2_24_bruta']:
+    t = pl.read_csv(f'trava_restante_{n}.csv', infer_schema_length=0)
+    t = t.group_by('company_id', 'documento', 'classe').agg(pl.len().alias('linhas'), c('ano_mes').min().alias('de'), c('ano_mes').max().alias('ate'))
+    t = t.join(s.select('company_id', 'documento', 'classe', 'veredito', 'causa'), on=['company_id', 'documento', 'classe'], how='left').sort('company_id', 'documento')
+    t.write_csv(f'ainda_para_{n}.csv'); print(n, t)
+e = pl.read_csv('erro_provado_proposto_t1.csv', infer_schema_length=0)
+print(e.select('company_id', 'ano_mes', 'antes', 'depois'))

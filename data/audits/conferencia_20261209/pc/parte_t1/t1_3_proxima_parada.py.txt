@@ -1,0 +1,37 @@
+"""T1 passo 3: só para achar a próxima parada da base inteira. Numa cópia descartável das regras (master + propostas T1), os 12 documentos que
+ainda param entram em tesouraria_conferida com o motivo TESTE (não é proposta) e a base inteira roda nas duas tabelas."""
+import json, shutil, sys
+from pathlib import Path
+B = Path('C:/motor_execucoes/conferencia_t1_20261211'); M = B / 'codigo'; S = B / 'saida'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+import os
+import polars as pl  # noqa: E402
+from marketdata.live import capitalizacao as cap  # noqa: E402
+REL = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/rodada4_base')
+os.environ['MARKETDATA_ROOT'] = str(REL.parent.parent.parent)
+TAB = {'v15_3': 'C:/motor_execucoes/trava_provas_20261210/privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+out = {}
+for n, p in TAB.items():
+    teste = S / f'regras_teste_{n}'
+    if teste.exists():
+        shutil.rmtree(teste)
+    shutil.copytree(S / 'regras_t1', teste)
+    resto = pl.read_csv(S / f'trava_restante_{n}.csv', infer_schema_length=0).select('company_id', 'documento').unique()
+    cj = json.loads((teste / 'conferidos.json').read_text('utf8'))
+    cj['tesouraria_conferida'] += [{'company_id': a, 'documento': b, 'motivo': 'TESTE: só para achar a próxima parada'} for a, b in resto.rows()]
+    (teste / 'conferidos.json').write_text(json.dumps(cj, ensure_ascii=False), 'utf8')
+    saida = S / f'bi_teste_{n}'
+    if saida.exists():
+        shutil.rmtree(saida)
+    try:
+        cap.executar_base_inteira(f't1_teste_{n}', p, str(teste), str(saida), meses_cobertura=['2026-06'], fre_capital='C:/motor_execucoes/fre_capital_20261207',
+                                  patrimonio=str(REL), raiz=M, cotahist=['C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet',
+                                                                          str(M / 'data/research/cotahist_b3_2009_20261210/cotacoes.parquet')])
+        out[n] = {'completa': True}
+    except SystemExit as ex:
+        out[n] = {'completa': False, 'parada': str(ex.code)[:1500]}
+    print(n, out[n])
+json.dump(out, open(S / 'proxima_parada_t1.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)

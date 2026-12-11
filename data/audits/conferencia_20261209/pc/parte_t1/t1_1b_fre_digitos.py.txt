@@ -1,0 +1,201 @@
+"""T1 passo 1b: a prova do FRE sem as observações que repetem os dígitos de um ITR/DFP lido em milhares (achado da revisão do passo 1).
+Na posição acionária do FRE, várias companhias digitam a tesouraria com os mesmos dígitos da composição do capital do ITR, que está em milhares
+(016616: ITR 12.206 de 259.638 mil, FRE 12.206 ações; Wetzel 011991: 107 de 686 mil, FRE 107). O FRE não é então uma leitura independente: os
+mesmos dígitos podem ser milhares (concorda com a tabela) ou unidades (concorda com a divisão). Regra igual para todas: a observação do FRE cuja
+quantidade é igual (até 0,5%) à tesouraria crua da mesma classe num ITR/DFP da companhia a até 400 dias da posição, numa linha da composição cujo
+capital cru vezes 1000 está entre 0,2 e 5 vezes as emitidas da tabela (a linha está em milhares), fica 'digitos_de_itr_em_mil' e não decide.
+Refaz p3 e o veredito a partir de provas_documentos.csv e prova3_fre_observacoes.csv do passo 1 (guardados como *_passo1.csv)."""
+import csv, io, shutil, sys, zipfile
+from datetime import date
+from pathlib import Path
+B = Path('C:/motor_execucoes/conferencia_t1_20261211'); S = B / 'saida'
+import polars as pl  # noqa: E402
+c = pl.col
+TP = Path('C:/motor_execucoes/trava_provas_20261210/baixados')
+SAF = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207')
+ZIPS = {('ITR', y): (TP / f'itr/itr_cia_aberta_{y}.zip' if y <= 2019 else SAF / f'itr/itr_cia_aberta_{y}.zip') for y in range(2011, 2027)}
+ZIPS |= {('DFP', y): (TP / f'dfp/dfp_cia_aberta_{y}.zip' if y <= 2019 else SAF / f'dfp/dfp_cia_aberta_{y}.zip') for y in range(2010, 2027)}
+FAIXA = (0.2, 5.0)
+for nome in ('provas_documentos', 'prova3_fre_observacoes'):
+    if not (S / f'{nome}_passo1.csv').is_file():
+        shutil.copy(S / f'{nome}.csv', S / f'{nome}_passo1.csv')
+pv = pl.read_csv(S / 'provas_documentos_passo1.csv', infer_schema_length=0)
+ob = pl.read_csv(S / 'prova3_fre_observacoes_passo1.csv', infer_schema_length=0)
+cvms = {int(x[-6:]) for x in pv['company_id'].unique()}
+
+
+def rows(zp, suf, filtro=None):
+    z = zipfile.ZipFile(zp)
+    ns = [x for x in z.namelist() if x.lower().endswith(suf.lower())]
+    if len(ns) != 1:
+        return
+    n = ns[0]
+    with z.open(n) as f:
+        r = csv.reader(io.TextIOWrapper(f, encoding='latin1', newline=''), delimiter=';')
+        cab = next(r)
+        ix = {k: i for i, k in enumerate(cab)}
+        for x in r:
+            if filtro is None or filtro(x, ix):
+                yield dict(zip(cab, x))
+
+
+cnpj_cid = {}
+for (t, y), zp in ZIPS.items():
+    for r in rows(zp, f'_cia_aberta_{y}.csv', lambda x, ix: x[ix['CD_CVM']].strip().isdigit() and int(x[ix['CD_CVM']]) in cvms):
+        cnpj_cid[r['CNPJ_CIA']] = f"BR_CVM_{int(r['CD_CVM']):06d}"
+comp = {}
+for (t, y), zp in ZIPS.items():
+    for r in rows(zp, f'composicao_capital_{y}.csv', lambda x, ix: x[ix['CNPJ_CIA']] in cnpj_cid):
+        cid = cnpj_cid[r['CNPJ_CIA']]
+        for k, a, b in (('ON', 'QT_ACAO_ORDIN_TESOURO', 'QT_ACAO_ORDIN_CAP_INTEGR'), ('PN', 'QT_ACAO_PREF_TESOURO', 'QT_ACAO_PREF_CAP_INTEGR')):
+            comp.setdefault((cid, k), []).append((date.fromisoformat(r['DT_REFER']), float(r[a] or 0), float(r[b] or 0), t, r['DT_REFER']))
+emit = {(r['company_id'], r['documento'], r['classe']): float(r['emitidas']) for r in pv.filter(c('emitidas').is_not_null()).iter_rows(named=True)}
+
+
+def digitos(r):
+    q = float(r['quantidade']) if r['quantidade'] else None
+    e = emit.get((r['company_id'], r['documento'], r['classe']))
+    if not q or not e or not r['data_posicao']:
+        return None
+    dp = date.fromisoformat(r['data_posicao'][:10])
+    for dt, tes, cap, t, s in comp.get((r['company_id'], r['classe']), []):
+        if tes > 0 and abs(dt - dp).days <= 400 and abs(q - tes) <= 0.005 * tes and cap > 0 and FAIXA[0] <= cap * 1000 / e <= FAIXA[1]:
+            return f'{t} {s}: tesouraria crua {tes:.0f} de {cap:.0f} (milhares)'
+    return None
+
+
+# Documento FRE: a referência da posição é a data da tesouraria que a tabela usa (tes_ref), não a entrega. Com a entrega, o passo 1 deixava fora
+# a posição da mesma data (008753, FRE 7355 entregue em 2011-05-09 com a tesouraria de 2009-12-31: o RAD 8318, entregue em 2011-05-19, dá
+# 235.517 PN em 2009-12-31, compradas a R$ 23,96, e o cancelamento em 2010). Regra: versões entregues a até 366 dias da entrega do documento,
+# posições a até 366 dias da tes_ref. Refaz as observações da movimentação do RAD só dos documentos FRE.
+import json, re  # noqa: E402
+tes_ref = {}
+for n in ('v15_3', 'v2_24_bruta'):
+    for r in pl.read_parquet(S / f'linhas_{n}.parquet').iter_rows(named=True):
+        for k in ('ON', 'PN'):
+            if r.get(f'tes_doc_{k}') and r.get(f'tes_ref_{k}'):
+                tes_ref.setdefault((r['company_id'], str(r[f'tes_doc_{k}']), k), r[f'tes_ref_{k}'])
+for n in ('v15_3', 'v2_24_bruta'):  # os vizinhos não estão nas linhas suspeitas: a tes_ref da tabela inteira
+    t = pl.read_parquet({'v15_3': 'C:/motor_execucoes/trava_provas_20261210/privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+                         'v2_24_bruta': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}[n],
+                        columns=['company_id', 'finalidade', 'tes_doc_ON', 'tes_ref_ON', 'tes_doc_PN', 'tes_ref_PN']).filter(c('finalidade') == 'mensal')
+    for k in ('ON', 'PN'):
+        for a, b, d0 in t.select('company_id', c(f'tes_doc_{k}').cast(pl.String), f'tes_ref_{k}').drop_nulls().unique().iter_rows():
+            tes_ref.setdefault((a, b, k), d0)
+fre_docs = pv.filter(c('tipo') == 'FRE')
+TAG = re.compile(r'<(CodigoValorMobiliario|CodigoEspecieAcao|DataFimExercicioSocial|QuantidadeFisicaSaldoFinal)>([^<]*)<')
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207')
+cv_fre = {int(x[-6:]) for x in fre_docs['company_id'].unique()}
+mov = {}
+for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline='')):
+    if r['tipo_doc'] != 'FRE' or r['conferencia'] != 'ok':
+        continue
+    nomes = json.loads(r['trechos_sha256'] or '{}')
+    cds = {int(k[:6]) for k in nomes if re.match(r'^\d{18}\.', k)}
+    if len(cds) != 1 or not (cds & cv_fre):
+        continue
+    (cv,) = cds
+    capt = json.loads(r['leitura_trecho'] or '{}')
+    for nome, h in nomes.items():
+        if 'MovimentacaoValoresMobiliariosMantidosTesouraria' not in nome:
+            continue
+        txt = (RAD / 'trechos' / r['id_rad'] / nome).read_text('utf8', errors='replace')
+        for bloco in re.split(r'<MovimentacaoValoresMobiliariosMantidosTesouraria\w*>', txt)[1:]:
+            v = dict(TAG.findall(bloco))
+            if v.get('CodigoValorMobiliario') != '1' or v.get('CodigoEspecieAcao') not in ('1', '2'):
+                continue
+            k = 'ON' if v['CodigoEspecieAcao'] == '1' else 'PN'
+            q = float(v['QuantidadeFisicaSaldoFinal']) if v.get('QuantidadeFisicaSaldoFinal') else None
+            mov.setdefault(cv, []).append({'fonte': 'movimentacao_tesouraria_rad', 'id': r['id_rad'], 'versao': r['versao_lista'], 'classe': k,
+                                           'data_posicao': (v.get('DataFimExercicioSocial') or '')[:10], 'entregue': r['data_entrega_lista'],
+                                           'quantidade': q, 'fracao': (q / capt[k]) if (q is not None and capt.get(k)) else None,
+                                           'sha256': r['zip_sha256'] + ' | ' + h})
+novas = []
+for r in fre_docs.iter_rows(named=True):
+    tr = tes_ref.get((r['company_id'], r['documento'], r['classe']))
+    if tr is None or not r['dt_receb'] or not r['fracao']:
+        continue
+    fr = float(r['fracao']); alt = 1 / 1000 if r['alternativa'] == 'dividir_por_1000' else 1000.0
+    de = date.fromisoformat(r['dt_receb'])
+    for o in mov.get(int(r['company_id'][-6:]), []):
+        if o['classe'] != r['classe'] or o['id'] == r['documento'] or not o['data_posicao']:
+            continue
+        dp, dd = date.fromisoformat(o['data_posicao']), date.fromisoformat(o['entregue'])
+        if abs((dp - tr).days) > 366 or abs((dd - de).days) > 366:
+            continue
+        f = o['fracao']
+        if f is None:
+            res = 'sem_fracao'
+        elif f == 0:
+            res = 'zero'
+        elif FAIXA[0] <= fr / f <= FAIXA[1]:
+            res = 'mesma'
+        elif FAIXA[0] <= fr * alt / f <= FAIXA[1]:
+            res = 'alternativa'
+        else:
+            res = 'outra'
+        novas.append({'company_id': r['company_id'], 'documento': r['documento'], 'classe': r['classe'], 'papel': r['papel']} | o
+                     | {'arquivo': f"RAD {o['id']}", 'distancia': str(abs((dp - tr).days)), 'resultado': res, 'referencia_posicao': str(tr)})
+chave_fre = fre_docs.select('company_id', 'documento', 'classe', 'papel')
+ob = pl.concat([ob.join(chave_fre, on=['company_id', 'documento', 'classe', 'papel'], how='anti')
+                .vstack(ob.join(chave_fre, on=['company_id', 'documento', 'classe', 'papel'], how='semi').filter(c('fonte') != 'movimentacao_tesouraria_rad')),
+                pl.DataFrame(novas, infer_schema_length=None).select([x for x in ob.columns if x in novas[0]]).cast(pl.String)
+                if novas else ob.head(0)], how='diagonal')
+print('documentos FRE refeitos', fre_docs.height, 'observações novas', len(novas))
+ob = ob.with_columns(pl.Series('digitos_de_itr', [digitos(r) for r in ob.iter_rows(named=True)], dtype=pl.String))
+ob = ob.with_columns(pl.when(c('digitos_de_itr').is_not_null() & c('resultado').is_in(['mesma', 'alternativa'])).then(pl.lit('digitos_de_itr_em_mil'))
+                     .otherwise(c('resultado')).alias('resultado'))
+# A posição acionária dos dados abertos não tem data de posição (a entrega é só um teto: Petrobras 009512, FRE 2024 v26 com 72.909 PN em
+# tesouraria contra 134.986.509 no ITR 1T24, durante o programa de recompra; Eletrobras 002437, FRE 2023 v28 com 4.361 PNB antes da recompra):
+# fica complementar e não decide. Decide só a movimentação da tesouraria das versões do RAD, com o saldo no fim de cada exercício.
+ob = ob.with_columns(pl.when((c('fonte') == 'posicao_acionaria_dados_abertos') & c('resultado').is_in(['mesma', 'alternativa', 'digitos_de_itr_em_mil']))
+                     .then(pl.lit('complementar_') + c('resultado')).otherwise(c('resultado')).alias('resultado'))
+ob.write_csv(S / 'prova3_fre_observacoes.csv')
+novo = []
+for r in pv.iter_rows(named=True):
+    if r['veredito'] == 'outra_causa' or r['p1'] is None:
+        novo.append(r)
+        continue
+    o = [x for x in ob.filter((c('company_id') == r['company_id']) & (c('documento') == r['documento']) & (c('classe') == r['classe'])
+                              & (c('papel') == r['papel'])).iter_rows(named=True)]
+    dec = [x for x in o if x['resultado'] in ('mesma', 'alternativa')]
+    sha = None
+    if not dec:
+        p3 = 'sem_fre' if not o else ('so_digitos_de_itr_em_mil' if any(x['resultado'] == 'digitos_de_itr_em_mil' for x in o) else 'sem_observacao_decisiva')
+        txt = None
+    else:
+        m = min(int(x['distancia']) for x in dec)
+        perto = [x for x in dec if int(x['distancia']) == m]
+        rs = {x['resultado'] for x in perto}
+        p3 = 'conflito' if len(rs) > 1 else ('como_esta' if rs == {'mesma'} else 'alternativa')
+        txt = '; '.join(f"{x['fonte']} {x['id']} v{x['versao']} posição {x['data_posicao']} entregue {x['entregue']} quantidade {x['quantidade']} "
+                        f"fração {float(x['fracao']):.6g}" for x in perto)
+        sha = ' | '.join(sorted({s.strip() for x in perto for s in x['sha256'].split('|')}))
+    r = r | {'p3': p3, 'p3_decisiva': txt, 'p3_sha256': sha, 'p3_distancia': None if not dec else str(m)}
+    alt = r['alternativa'] == 'dividir_por_1000'
+    ps = (('composicao', r['p1']), ('balanco', r['p2']), ('fre', p3))
+    como = [n for n, x in ps if x == 'como_esta']
+    alts = [n for n, x in ps if x == 'alternativa']
+    if como and not alts:
+        v, causa = 'certa', 'sustentam: ' + '+'.join(como)
+    elif alts and not como:
+        v, causa = ('escala_trocada' if alt else 'escala_trocada_contraria'), 'sustentam: ' + '+'.join(alts)
+    elif como and alts:
+        v, causa = 'sem_prova', f"conflito: como está por {'+'.join(como)}, alternativa por {'+'.join(alts)}"
+    else:
+        v, causa = 'sem_prova', 'sem_evidencia'
+    # a escala está certa, mas uma posição datada posterior (movimentação do RAD) já está na outra grandeza: a tesouraria foi cancelada ou
+    # vendida depois; a quantidade não é escala trocada, é posição superada (outra causa, fora da tesouraria_conferida)
+    refpos = tes_ref.get((r['company_id'], r['documento'], r['classe'])) if r['tipo'] == 'FRE' else date.fromisoformat(r['dt_refer'])
+    sup = [x for x in o if v == 'certa' and alt and refpos and x['fonte'] == 'movimentacao_tesouraria_rad' and x['resultado'] == 'alternativa'
+           and date.fromisoformat(x['data_posicao']) > refpos]
+    if sup:
+        x = min(sup, key=lambda x: x['data_posicao'])
+        v, causa = 'outra_causa', (f"posicao_superada: escala certa ({causa}), mas o RAD {x['id']} v{x['versao']} (entregue {x['entregue']}) dá "
+                                   f"{x['quantidade']} em {x['data_posicao']}")
+    novo.append(r | {'veredito': v, 'causa': causa, 'falta': '; '.join(f'{n}: {x}' for n, x in ps if x not in ('como_esta', 'alternativa'))})
+out = pl.DataFrame(novo, schema=pv.schema)
+out.write_csv(S / 'provas_documentos.csv')
+mud = out.join(pv.select('papel', 'company_id', 'documento', 'classe', c('veredito').alias('veredito_passo1')), on=['papel', 'company_id', 'documento', 'classe'])
+print('observações marcadas', ob.filter(c('resultado') == 'digitos_de_itr_em_mil').height)
+print(mud.group_by('papel', 'veredito_passo1', 'veredito').len().sort('papel', 'veredito_passo1', 'veredito'))

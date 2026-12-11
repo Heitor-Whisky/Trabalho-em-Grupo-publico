@@ -1,0 +1,50 @@
+{
+ "conferidas_propostas": 136,
+ "erro_provado_proposto": 17,
+ "leitor_somado": {
+  "linhas": 461,
+  "master": 444
+ },
+ "efeito": {
+  "v15_3": {
+   "registro": {
+    "fix_master": 309,
+    "fix_somado": 326,
+    "fix_das_propostas": 17,
+    "divergentes_master": 3,
+    "divergentes_somado": 3,
+    "divergentes_novas": 0
+   },
+   "trava": {
+    "para": true,
+    "linhas": 188,
+    "documentos": 12,
+    "companhias": 6
+   },
+   "base_inteira": {
+    "completa": false,
+    "parada": "tesouraria em escala trocada: 188 linhas mensais (12 documentos) usam tesouraria suspeita sem erro provado nem tesouraria_conferida, por exemplo [('BR_CVM_002437', '129797'), ('BR_CVM_002437', '131880'), ('BR_CVM_002437', '134729'), ('BR_CVM_002437', '136783'), ('BR_CVM_002437', '140307')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t1_20261211\\saida\\bi_v15_3.tesouraria_escala_suspeita.csv)"
+   }
+  },
+  "v2_24_bruta": {
+   "registro": {
+    "fix_master": 434,
+    "fix_somado": 451,
+    "fix_das_propostas": 17,
+    "divergentes_master": 4,
+    "divergentes_somado": 4,
+    "divergentes_novas": 0
+   },
+   "trava": {
+    "para": true,
+    "linhas": 188,
+    "documentos": 12,
+    "companhias": 6
+   },
+   "base_inteira": {
+    "completa": false,
+    "parada": "tesouraria em escala trocada: 188 linhas mensais (12 documentos) usam tesouraria suspeita sem erro provado nem tesouraria_conferida, por exemplo [('BR_CVM_002437', '129797'), ('BR_CVM_002437', '131880'), ('BR_CVM_002437', '134729'), ('BR_CVM_002437', '136783'), ('BR_CVM_002437', '140307')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t1_20261211\\saida\\bi_v2_24_bruta.tesouraria_escala_suspeita.csv)"
+   }
+  }
+ }
+}

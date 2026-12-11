@@ -1,0 +1,203 @@
+"""T1 passo 2: as propostas (fora de data/live) e o efeito.
+- tesouraria_conferida_proposta.json: os documentos cujas classes suspeitas são todas certa (entrada company_id, documento, motivo com as provas e sha256).
+- erro_provado_proposto_t1.csv (camada conferencia_t1_20261211): as linhas mensais pendentes cujas classes suspeitas são escala_trocada (as demais
+  classes suspeitas da linha, se houver, certa), com depois = antes + preço da classe x (tesouraria - tesouraria/1000), só onde a linha reconcilia
+  (q = emitidas - tesouraria e me = soma de q x p) e as duas tabelas trazem a mesma linha (mesmo documento e mesmo antes). Mês já no registro do
+  master: o antes é o último depois da cadeia.
+- Validação: validar_erro_provado sozinha, ler_erro_provado e ler_regras numa cópia das regras com o master mais as propostas, e
+  erro_provado_base_inteira nas duas tabelas.
+- Efeito: conferir_tesouraria_escala com o master mais as propostas (o que ainda para) e executar_base_inteira na cópia, nas duas tabelas."""
+import json, math, os, shutil, sys
+from pathlib import Path
+B = Path('C:/motor_execucoes/conferencia_t1_20261211'); M = B / 'codigo'; S = B / 'saida'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve()), marketdata.__file__
+import polars as pl  # noqa: E402
+from marketdata.live import capitalizacao as cap  # noqa: E402
+c = pl.col
+REG = M / 'data/live/capitalizacao'
+CAMADA = 'conferencia_t1_20261211'
+TAB = {'v15_3': Path('C:/motor_execucoes/trava_provas_20261210/privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet'),
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+REL = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/rodada4_base')
+CLASSES_ME = ('ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND')
+pv = pl.read_csv(S / 'provas_documentos.csv', infer_schema_length=0)
+sus = pv.filter(c('papel') == 'suspeito')
+ver = {(r['company_id'], r['documento'], r['classe']): r for r in sus.iter_rows(named=True)}
+listas = {n: pl.read_csv(S / f'lista_{n}.csv', infer_schema_length=0) for n in TAB}
+linhas = {n: pl.read_parquet(S / f'linhas_{n}.parquet') for n in TAB}
+
+
+def f(x):
+    return None if x in (None, '') else float(x)
+
+
+def br(x, casas=0):
+    return f'{x:,.{casas}f}'.replace(',', '#').replace('.', ',').replace('#', '.')
+
+
+def provas_txt(r):
+    p = [f"classe {r['classe']}: tesouraria {br(f(r['tesouraria']))} de {br(f(r['emitidas']))} emitidas ({100 * f(r['fracao']):.4g}%), "
+         f"{r['tipo']} {r['documento']} v{r['versao_doc']} ref {r['dt_refer']} entregue {r['dt_receb']}"]
+    p.append(f"(1) composição ({r['p1']}): {r['p1_mesma']} ITR/DFP vizinhos a até 366 dias na mesma grandeza, {r['p1_alternativa']} na alternativa"
+             + (f"; a linha do próprio documento no CSV (v{r['p1_versao_csv']}) dá {r['p1_tes_csv']} de {r['p1_cap_csv']}" if r.get('p1_versao_csv') else ''))
+    if r['p2'] in ('como_esta', 'alternativa', 'ambos', 'nenhum'):
+        p.append(f"(2) balanço ({r['p2']}): {r['p2_tipo']} ref {r['p2_dt_refer']} v{r['p2_versao']} {r['p2_demonstracao']}, {r['p2_contas']}; R$ "
+                 f"{br(f(r['p2_valor']), 2)}, custo médio R$ {f(r['p2_custo_como_esta']):.4g} por ação como está e R$ {f(r['p2_custo_alternativa']):.4g} "
+                 f"na alternativa, faixa de R$ {f(r['p2_lo']):.4g} a {f(r['p2_hi']):.4g} (séries {r['p2_series']}, COTAHIST desde {r['p2_precos_desde']}, "
+                 f"FATCOT {r['p2_fatcot']})")
+    else:
+        p.append(f"(2) balanço: {r['p2']}")
+    p.append(f"(3) FRE ({r['p3']})" + (f": {r['p3_decisiva']}" if r.get('p3_decisiva') else ''))
+    return '; '.join(p)
+
+
+def shas(r):
+    s = [r.get('sha256_zip_doc'), r.get('p2_sha256_zip')]
+    for k in ('p2_sha256_cotahist', 'p3_sha256'):
+        s += [x.strip() for x in (r.get(k) or '').split('|')]
+    vistos = []
+    for x in s:
+        if x and len(x) == 64 and x not in vistos:
+            vistos.append(x)
+    return vistos
+
+
+# --- documentos por veredito ---------------------------------------------------------------------------------------------------------------
+cls_doc = {}
+for n in TAB:
+    for r in listas[n].select('company_id', 'documento', 'classe').unique().iter_rows(named=True):
+        cls_doc.setdefault((r['company_id'], r['documento']), set()).add(r['classe'])
+conf_prop = []
+for (cid, doc), ks in sorted(cls_doc.items()):
+    rs = [ver.get((cid, doc, k)) for k in sorted(ks)]
+    if any(r is None for r in rs) or any(r['veredito'] != 'certa' for r in rs):
+        continue
+    conf_prop.append({'company_id': cid, 'documento': doc,
+                      'motivo': 'tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; '
+                                + ' || '.join(provas_txt(r) for r in rs) + '. sha256: ' + ' | '.join(dict.fromkeys(s for r in rs for s in shas(r)))})
+json.dump({'id': CAMADA, 'data': '2026-12-11', 'nota': 'Proposta da conferência T1 para conferidos.json, lista tesouraria_conferida; fora de data/live.',
+           cap.TESOURARIA_CONFERIDA: conf_prop}, open(S / 'tesouraria_conferida_proposta.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+
+# --- linhas mensais com escala trocada ---------------------------------------------------------------------------------------------------------
+mestre = cap.ler_erro_provado(REG)
+ordem = {x: i for i, x in enumerate(cap.CAMADAS_ORDEM)}
+cadeia = {}
+for i, r in enumerate(mestre.iter_rows(named=True)):
+    cadeia.setdefault((r['company_id'], r['ano_mes']), []).append((ordem.get(r['camada'], len(ordem)), i, r))
+calc = {}  # (cid, mes) -> {tabela: dict}
+for n in TAB:
+    pend = listas[n].filter(c('pendente') == 'true')
+    lin = {(r['company_id'], r['ano_mes']): r for r in linhas[n].iter_rows(named=True)}
+    for (cid, mes), g in pend.group_by('company_id', 'ano_mes'):
+        susp_linha = listas[n].filter((c('company_id') == cid) & (c('ano_mes') == mes))
+        vs = {(r['classe'], r['documento']): ver.get((cid, r['documento'], r['classe']), {}).get('veredito') for r in susp_linha.iter_rows(named=True)}
+        x = {'classes': vs, 'docs': sorted({d for _, d in vs})}
+        if not any(v == 'escala_trocada' for v in vs.values()):
+            calc.setdefault((cid, mes), {})[n] = x | {'situacao': 'sem_escala_trocada'}
+            continue
+        if any(v not in ('escala_trocada', 'certa') for v in vs.values()):
+            calc.setdefault((cid, mes), {})[n] = x | {'situacao': 'outra_classe_sem_veredito_de_escala'}
+            continue
+        r = lin.get((cid, mes))
+        me = r['me_documental']
+        soma = sum((r.get(f'q_{k}') or 0) * (r.get(f'p_{k}') or 0) for k in CLASSES_ME if r.get(f'q_{k}') and r.get(f'p_{k}'))
+        delta, ok, nota = 0.0, me is not None and soma > 0 and abs(soma - me) <= 1e-6 * abs(me) + 0.01, []
+        for (k, d), v in vs.items():
+            if v != 'escala_trocada':
+                continue
+            q, e, t, p = r.get(f'q_{k}'), r.get(f'emitidas_{k}'), r.get(f'tes_{k}'), r.get(f'p_{k}')
+            if None in (q, e, t, p) or abs(q - (e - t)) > 0.5:
+                ok = False
+                nota.append(f'{k}: q {q} != emitidas {e} - tesouraria {t} ou sem preço {p}')
+                continue
+            delta += p * (t - t / 1000)
+            nota.append(f'{k}: tesouraria {br(t)} para {br(t / 1000, 3)}, preço R$ {p}')
+        if not ok:
+            calc.setdefault((cid, mes), {})[n] = x | {'situacao': 'nao_reconcilia', 'me': me, 'soma': soma, 'nota': '; '.join(nota)}
+            continue
+        calc.setdefault((cid, mes), {})[n] = x | {'situacao': 'proposta', 'me': me, 'delta': delta, 'nota': '; '.join(nota)}
+rows, fora = [], []
+for (cid, mes), por in sorted(calc.items()):
+    a = por.get('v15_3'); b = por.get('v2_24_bruta')
+    ss = {n: x['situacao'] for n, x in por.items()}
+    if not all(x['situacao'] == 'proposta' for x in por.values()):
+        fora.append({'company_id': cid, 'ano_mes': mes, 'motivo': json.dumps(ss, ensure_ascii=False),
+                     'classes': json.dumps({n: {f'{k} {d}': v for (k, d), v in x['classes'].items()} for n, x in por.items()}, ensure_ascii=False)})
+        continue
+    if a is None or b is None or not math.isclose(a['me'], b['me'], rel_tol=1e-9) or not math.isclose(a['delta'], b['delta'], rel_tol=1e-9) or a['docs'] != b['docs']:
+        fora.append({'company_id': cid, 'ano_mes': mes, 'motivo': 'so_numa_tabela' if (a is None or b is None) else 'tabelas_diferem',
+                     'classes': json.dumps({n: {f'{k} {d}': v for (k, d), v in x['classes'].items()} for n, x in por.items()}, ensure_ascii=False)})
+        continue
+    antes = a['me']
+    cad = sorted(cadeia.get((cid, mes), []), key=lambda z: z[:2])
+    if cad:
+        ult = cad[-1][2]['depois']
+        if ult is None or ult == '':
+            fora.append({'company_id': cid, 'ano_mes': mes, 'motivo': 'mes_ja_NA_no_registro', 'classes': ''})
+            continue
+        if not math.isclose(float(cad[0][2]['antes']), antes, rel_tol=1e-9):
+            fora.append({'company_id': cid, 'ano_mes': mes, 'motivo': 'cadeia_do_master_nao_parte_da_tabela', 'classes': ''})
+            continue
+        antes = float(ult)
+    depois = antes + a['delta']
+    rs = [ver[(cid, d, k)] for (k, d), v in a['classes'].items() if v == 'escala_trocada']
+    rows.append({'company_id': cid, 'ano_mes': mes, 'antes': repr(antes), 'depois': repr(round(depois, 2)),
+                 'documento': ' || '.join(dict.fromkeys(f"{r['tipo']} {r['documento']} v{r['versao_doc']} ref {r['dt_refer']} ({r['zip_doc']})" for r in rs)),
+                 'sha256': ' | '.join(dict.fromkeys(s for r in rs for s in shas(r))),
+                 'motivo': 'tesouraria em escala trocada (conferência T1): ' + a['nota'] + '. Provas: ' + ' || '.join(provas_txt(r) for r in rs)
+                           + f'. depois = antes + preço x (tesouraria - tesouraria/1000); variação {100 * a["delta"] / antes:+.4f}%'
+                           + ('; mês já no registro do master: o antes é o último depois da cadeia' if cad else ''),
+                 'camada': CAMADA})
+pm = pl.DataFrame(rows, schema={k: pl.String for k in cap.ERRO_PROVADO_COLUNAS})
+pm.write_csv(S / 'erro_provado_proposto_t1.csv')
+pl.DataFrame(fora, schema={'company_id': pl.String, 'ano_mes': pl.String, 'motivo': pl.String, 'classes': pl.String}).write_csv(S / 'linhas_sem_proposta_t1.csv')
+print('conferidas', len(conf_prop), 'linhas propostas', pm.height, 'fora', len(fora))
+
+# --- validação ---------------------------------------------------------------------------------------------------------------------------
+val = {'conferidas_propostas': len(conf_prop), 'erro_provado_proposto': pm.height}
+cap.validar_erro_provado(pm)
+copia = S / 'regras_t1'
+if copia.exists():
+    shutil.rmtree(copia)
+shutil.copytree(REG, copia)
+pl.concat([mestre.cast(pl.String), pm]).write_csv(copia / cap.ERRO_PROVADO)
+cj = json.loads((REG / 'conferidos.json').read_text('utf8'))
+cj[cap.TESOURARIA_CONFERIDA] = cj.get(cap.TESOURARIA_CONFERIDA, []) + conf_prop
+(copia / 'conferidos.json').write_text(json.dumps(cj, ensure_ascii=False, indent=1), 'utf8')
+ep2 = cap.ler_erro_provado(copia)
+_, conf2 = cap.ler_regras(copia)
+val['leitor_somado'] = {'linhas': ep2.height, 'master': mestre.height}
+os.environ['MARKETDATA_ROOT'] = str(REL.parent.parent.parent)
+efeito = {}
+for n, p in TAB.items():
+    t = pl.read_parquet(p)
+    fx0, ja0, dv0, _ = cap.erro_provado_base_inteira(t, mestre)
+    fx1, ja1, dv1, _ = cap.erro_provado_base_inteira(t, ep2)
+    nossas = fx1.join(pm.select('company_id', 'ano_mes'), on=['company_id', 'ano_mes'], how='semi')
+    e = {'registro': {'fix_master': fx0.height, 'fix_somado': fx1.height, 'fix_das_propostas': nossas.height, 'divergentes_master': dv0.height,
+                      'divergentes_somado': dv1.height, 'divergentes_novas': dv1.join(dv0.select('company_id', 'ano_mes'), on=['company_id', 'ano_mes'], how='anti').height}}
+    dv1.write_csv(S / f'divergentes_registro_somado_{n}.csv')
+    try:
+        res = cap.conferir_tesouraria_escala(t, ep2, conf2)
+        e['trava'] = {'para': False, 'resolvidas': cap._contagem_tesouraria(res)}
+    except cap.TesourariaEscalaSuspeita as ex:
+        ex.lista.write_csv(S / f'trava_restante_{n}.csv')
+        e['trava'] = {'para': True, 'linhas': ex.lista.height, 'documentos': ex.lista.select('company_id', 'documento').unique().height,
+                      'companhias': ex.lista['company_id'].n_unique()}
+    del t
+    saida = S / f'bi_{n}'
+    if saida.exists():
+        shutil.rmtree(saida)
+    try:
+        cap.executar_base_inteira(f't1_{n}', str(p), str(copia), str(saida), meses_cobertura=['2026-06'], fre_capital='C:/motor_execucoes/fre_capital_20261207',
+                                  patrimonio=str(REL), raiz=M, cotahist=['C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet',
+                                                                          str(M / 'data/research/cotahist_b3_2009_20261210/cotacoes.parquet')])
+        e['base_inteira'] = {'completa': True}
+    except SystemExit as ex:
+        e['base_inteira'] = {'completa': False, 'parada': str(ex.code)[:2000]}
+    efeito[n] = e
+    print(n, json.dumps(e, ensure_ascii=False)[:1500])
+val['efeito'] = efeito
+json.dump(val, open(S / 'validacao_t1.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
