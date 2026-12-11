@@ -230,16 +230,24 @@ Para o `detalhe` não mudar entre duas execuções das mesmas entradas, cada det
 
 ### Da fila à regra
 
-Uma regra que o pesquisador aprova ao ler a fila vai para `data/live/regras_curadas.json`, nunca para o catálogo da v17 (`documentary_control_rules_v8.json`), que não muda. O preparo de uma safra soma as duas listas (`vintage.release_catalog`) e para se um id se repetir: a regra curada acrescenta, não substitui. Como toda regra do catálogo aqui, ela só alcança as linhas de documentos novos. Cada regra leva a prova, com o pacote do RAD guardado em `data/audits/<pasta>/fontes`, baixado com `python -I`.
+Uma regra que o pesquisador aprova ao ler a fila vai para `data/live/regras_curadas.json`, nunca para o catálogo da v17 (`documentary_control_rules_v8.json`), que não muda. O preparo de uma safra soma as duas listas (`vintage.release_catalog`) e para se um id se repetir: a regra curada acrescenta, não substitui. Cada regra leva a prova, com o pacote do RAD guardado em `data/audits/<pasta>/fontes`, baixado com `python -I`.
 
-As regras de controle valem por companhia, então aplicar uma regra nova não pede a rodada completa:
+**Regra nova em documento que a rodada já tem (11/12/2026).** Os controles são escritos no preparo, um documento por vez. Até 11/12/2026 o preparo de uma safra só aplicava o catálogo aos documentos novos, e uma regra curada para um documento já processado (as 16 da 004448 no ITR 3T26, doc 162721) ficava de fora em silêncio. Agora:
+
+- O preparo grava, ao lado dos controles da rodada, as regras curadas com que eles foram escritos (`insumos/regras_curadas_aplicadas.json`).
+- Na safra seguinte, todo documento da rodada anterior que uma regra nova, mudada ou retirada alcança tem os controles refeitos com as linhas da safra (`vintage.refreshed_controls`). Antes de trocar, a prova: os controles refeitos com as regras de antes têm de devolver, coluna por coluna, as linhas que estão no arquivo. Só então as linhas da safra são as mesmas de que o arquivo saiu, e só a regra muda. Documento que a safra não traz, ou que não devolve as linhas, para o preparo. Numa rodada de antes do registro, o documento que já mostra a regra na linha que ela seleciona e não está na safra conta como em dia (`em_dia_pela_marca`).
+- Uma safra sem documento novo é aceita quando alguma regra curada mudou: as contas e os documentos são os da rodada anterior, e só os controles mudam. O recibo traz `controles_refeitos` e `regras_curadas`.
+- O `preparar` e o `rodar` (inteiro, piloto ou `--a-partir`) param se uma regra curada alcança documento da rodada e não está na linha que ela seleciona, ou se difere do que o registro diz (`update.curated_rules_guard`). Uma regra aprovada depois do preparo não passa em silêncio: prepare de novo.
+- A safra leva para os insumos novos os arquivos da rodada anterior que as configurações leem e ela não reescreveu (cópia do dicionário, catálogo do EBITDA divulgado), em `herdados`. Antes, as configurações apontariam para um arquivo ausente.
+
+As regras de controle valem por documento, então aplicar uma regra nova não pede a rodada completa:
 
 ```bash
-python -m marketdata atualizar preparar <rotulo>_1 --safra <a mesma safra> --a-partir <a base do preparo anterior>
+python -m marketdata atualizar preparar <rotulo>_1 --safra <a mesma safra> --a-partir <rotulo> [--quebras-receita] [--versoes-fora]   # as mesmas opções da rodada
 python -m marketdata atualizar rodar <rotulo>_1 --a-partir <rotulo> --destacado   # só a companhia da regra é recalculada
 ```
 
-O preparo a partir da base pede o disco da rodada completa quando a seleção mudou. Para o incremental, chame `update.prepare_vintage(..., minimum_gb=update.MIN_FREE_INCREMENTAL_GB)`.
+O preparo a partir da base pede o disco da rodada completa quando a seleção mudou. Para o incremental, chame `update.prepare_vintage(..., minimum_gb=update.MIN_FREE_INCREMENTAL_GB)`. A troca de caminhos nas configurações é feita numa passada só, o caminho mais longo primeiro: `vivo_<rotulo>_1` a partir de `vivo_<rotulo>` não vira mais `vivo_<rotulo>_1_1`.
 
 **Primeiro caso, Bloco 7:** a Celgpar (021393) adotou em 2026 o pronunciamento para entidades em liquidação. Ela envia os quadros padrão do ITR com a coluna do período zerada, com a justificativa do item 35, e publica as demonstrações de liquidação nas notas. A v17 marcou o 1T26 e o 2T26 como janela não reportada (D4/D11: extinção real fica, modelo zerado sai). O ITR 3T26 (162684) chegou na safra sem regra, e a linha dela no painel saiu com 54 células em zero, o ativo entre elas, até o detector `escala_suspeita` apontar o caso. `data/audits/bloco7_20261125/regras_celgpar.py` gera as 31 regras pelo critério da v17. O mesmo critério aplicado ao 2T26 devolve as 31 regras do catálogo v8. Enquanto a Celgpar estiver em liquidação, cada ITR novo dela pede o mesmo passo.
 

@@ -55,6 +55,7 @@ import hashlib
 from collections import Counter
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -127,10 +128,17 @@ def replace_paths(value, table: dict, used: dict):
     if isinstance(value, list):
         return [replace_paths(v, table, used) for v in value]
     if isinstance(value, str):
-        for old, new in table.items():
-            if old in value:
-                used[old] = used.get(old, 0) + 1
-                value = value.replace(old, new)
+        # one pass, the longest key first: a replaced path is never replaced again. Before, vivo_rodada4_1/insumos (a file of the new run) still held the
+        # folder of the earlier run vivo_rodada4 and became vivo_rodada4_1_1/insumos (11/12/2026)
+        keys = sorted((k for k in table if k in value), key=len, reverse=True)
+        if not keys:
+            return value
+
+        def swap(found):
+            used[found.group(0)] = used.get(found.group(0), 0) + 1
+            return table[found.group(0)]
+
+        value = re.sub("|".join(map(re.escape, keys)), swap, value)
     return value
 
 
@@ -177,6 +185,32 @@ def _new_folders(run: Run, minimum_gb: float) -> Path:
     return inputs
 
 
+def _strings(value) -> list:
+    if isinstance(value, dict):
+        return [s for v in value.values() for s in _strings(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in _strings(v)]
+    return [value] if isinstance(value, str) else []
+
+
+def _carry_inputs(earlier: Run, inputs: Path) -> list:
+    """The files of the earlier run's inputs that its configurations read and the vintage did not write (a dictionary copy, the catalog of disclosed EBITDA, a
+    contract), copied to the new inputs. The configurations of the new run take the earlier run's folder for its own, so without the copy they would point at
+    a file that is not there (11/12/2026)."""
+    prefix = str(earlier.work / "insumos").replace("\\", "/") + "/"
+    carried = []
+    for path in sorted(earlier.configs.glob("*.json")):
+        for text in _strings(json.loads(path.read_text("utf8"))):
+            text = text.replace("\\", "/")
+            if text.startswith(prefix):
+                target = Path(inputs) / text[len(prefix):]
+                if not target.exists() and Path(text).is_file():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(text, target)
+                    carried.append(text[len(prefix):])
+    return sorted(set(carried))
+
+
 def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None, versions_out: bool = False,
                     revenue_breaks: bool = False) -> dict:
     """Inputs and configurations of a run from a dated vintage: those of the earlier run plus the new documents of the vintage, with the restated cutoff at the day of the download. The earlier run is not touched.
@@ -195,6 +229,7 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     inputs = _new_folders(run, minimum_gb if minimum_gb is not None else MIN_FREE_GB if whole else MIN_FREE_INCREMENTAL_GB)
     allowance = json.loads(Path(configs["pit"]["comparability_policy"]).read_text("utf8"))["comparison_allowance"]
     receipt = vintage.build(run.root, Path(folder), configs, _controls(earlier), allowance, inputs, run.work / "trabalho")
+    receipt["herdados"] = _carry_inputs(earlier, inputs)
     if versions_out:
         receipt["versoes_fora"] = _versions_out(run.root, inputs)
     table = {**receipt.pop("trocas"), str(earlier.work): str(run.work)}
@@ -213,7 +248,7 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     shutil.rmtree(run.work / "trabalho")
     if revenue_breaks:
         receipt["quebras_receita"] = _vintage_breaks(run, inputs)
-    receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded}
+    receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded, "trava_regras_curadas": curated_rules_guard(run)}
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
 
@@ -321,6 +356,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     unread = [path for path in cut if not used.get(path)]
     if unread:
         raise ValueError(f"arquivo trocado que nenhuma configuração lê: {unread}")
+    receipt["trava_regras_curadas"] = curated_rules_guard(run)
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
 
@@ -649,6 +685,26 @@ def _controls(run: Run) -> Path:
     return Path(json.loads((run.configs / "basic_config_v17.json").read_text("utf8"))["account_controls"])
 
 
+def curated_rules_guard(run: Run) -> dict:
+    """Stops when a curated rule of data/live/regras_curadas.json reaches a document of the run and is not in its controls, or differs from what the controls were
+    written with (vintage.unapplied). The controls are written by the preparation, so a rule added or changed after it would be left out in silence: before 11/12/2026
+    an incremental vintage applied curated rules only to new documents (16 rules of the 004448, ITR 3T26). The way out is to prepare again: a vintage from this
+    run (--safra, the same vintage is enough) does the controls of the reached documents again, with proof."""
+    from marketdata.live import vintage
+
+    rules = vintage.curated_rules(run.root)
+    if not rules:
+        return {"regras_curadas": 0}
+    controls = _controls(run)
+    ledger = vintage.applied_ledger(controls)
+    documents = [json.loads(run.config(name).read_text("utf8"))["documents"] for name in ("run_pit", "run_restated")]
+    missing = vintage.unapplied(rules, ledger, controls, documents)
+    if missing:
+        raise RuntimeError(f"{len(missing)} regras curadas alcançam documentos da rodada {run.label} e não estão nos controles dela ({missing[:5]}): "
+                           f"prepare de novo com --safra --a-partir {run.label} (a mesma safra basta), que refaz os controles desses documentos")
+    return {"regras_curadas": len(rules), "com_registro": ledger is not None}
+
+
 def signatures(run: Run) -> dict:
     """What decides reuse, stored with the run: the signature of each company and the shared one."""
     from marketdata.live import incremental
@@ -807,6 +863,7 @@ def _execute(label: str, pilot: bool, root: Optional[Path], after: Optional[str]
     earlier = Run(after, run.root) if after else None
     if earlier and pilot:
         raise ValueError("o piloto não tem rodada anterior: use --a-partir só na rodada inteira")
+    curated_rules_guard(run)
     whole_restated = False
     if earlier:
         plan = plan_reuse(run, earlier)
