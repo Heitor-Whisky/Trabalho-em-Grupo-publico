@@ -1,0 +1,19 @@
+{
+ "pit": {
+  "particoes": 11,
+  "celulas": 93474,
+  "mudam_por_particao": {
+   "BR_CVM_004448|rodada4": 17,
+   "BR_CVM_010960|rodada4": 17,
+   "BR_CVM_011215|rodada4": 22,
+   "BR_CVM_019771|rodada4": 50,
+   "BR_CVM_020125|rodada4": 111,
+   "BR_CVM_022519|rodada4": 68,
+   "BR_CVM_022608|rodada4": 52,
+   "BR_CVM_023426|rodada4": 74,
+   "BR_CVM_025399|rodada4": 111,
+   "BR_CVM_026247|rodada4": 68
+  }
+ },
+ "pico_mb": 1320
+}

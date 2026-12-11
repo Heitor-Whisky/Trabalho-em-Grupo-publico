@@ -1,0 +1,42 @@
+"""P6, passo 2: diferença entre as travas (master, PR, PR com todas as regras aplicadas): entradas de contradicted e first_quarter que entram, saem ou
+mudam veredito, com a regra curada que alcança cada linha do par."""
+import json
+from pathlib import Path
+import polars as pl
+O = Path('C:/motor_execucoes/trava_provas_20261210/saida_p6')
+g = {n: json.loads((O / f).read_text('utf8')) for n, f in (('master', 'master_master_trava.json'), ('pr', 'pr_pr_trava.json'),
+                                                           ('sem_chave', 'pr_pr_sem_chave_trava.json'), ('todas', 'pr_pr_todas_aplicadas_trava.json'))}
+assert g['master'] == g['sem_chave']
+cur = pl.read_csv(O / 'pr_linhas_com_regra_curada.csv', infer_schema_length=0)
+by_id = {r['canonical_id']: r for r in cur.iter_rows(named=True)}
+def last(v): return v[-1][1] if v else 'sem_veredito'
+def regras(ids):
+    out = [f"{i[:10]}:{by_id[i]['rule_id']}:{by_id[i]['action']}:{'aplica' if by_id[i]['applies'] == 'true' else 'prova_depois'}:{by_id[i]['before']}->{by_id[i]['after']}" for i in ids if i in by_id]
+    return ' ; '.join(out)
+linhas = []
+for a, b in (('master', 'pr'), ('pr', 'todas')):
+    A, B = g[a]['contradicted'], g[b]['contradicted']
+    for k in sorted(set(A) | set(B)):
+        x, y = A.get(k), B.get(k)
+        if x == y: continue
+        e = x or y
+        ids = [k, e['quarter_alone']] + e['same_year_to_date'] + e['same_quarter_alone'] + [v[2] for v in e['verdicts'] if len(v) > 2]
+        linhas.append({'comparacao': f'{a}->{b}', 'secao': 'contradicted', 'chave': k, 'document_key': e['document_key'], 'next_itr': '',
+                       'estado': 'sai' if y is None else 'entra' if x is None else 'muda', 'antes': last(x['verdicts']) if x else '', 'depois': last(y['verdicts']) if y else '',
+                       'regras': regras(ids)})
+    key = lambda p: (p['first_quarter'], p['next_itr'])
+    A = {key(p): p for p in g[a]['first_quarter']}; B = {key(p): p for p in g[b]['first_quarter']}
+    for k in sorted(set(A) | set(B)):
+        x, y = A.get(k), B.get(k)
+        if x == y: continue
+        e = x or y
+        ids = [e['first_quarter'], e['year_to_date'], e['quarter_alone']] + e['same_first_quarter'] + e['same_year_to_date'] + e['same_quarter_alone']
+        linhas.append({'comparacao': f'{a}->{b}', 'secao': 'first_quarter', 'chave': k[0], 'document_key': e['document_key'], 'next_itr': k[1],
+                       'estado': 'sai' if y is None else 'entra' if x is None else 'muda', 'antes': last(x['verdicts']) if x else '', 'depois': last(y['verdicts']) if y else '',
+                       'regras': regras(ids)})
+d = pl.DataFrame(linhas)
+d.write_csv(O / 'diferenca_das_travas.csv')
+pl.Config.set_tbl_rows(200); pl.Config.set_fmt_str_lengths(200); pl.Config.set_tbl_width_chars(300)
+print(d.group_by('comparacao', 'secao', 'estado', 'antes', 'depois').len().sort('comparacao', 'secao', 'estado'))
+print(d.filter(pl.col('regras') == '').select('comparacao', 'secao', 'document_key', 'estado'))
+print(d.with_columns(pl.col('document_key').str.slice(0, 13).alias('cia')).group_by('comparacao', 'secao', 'cia').len().sort('len', descending=True).head(40))

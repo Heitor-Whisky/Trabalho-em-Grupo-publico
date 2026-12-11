@@ -1,0 +1,44 @@
+"""P6, passo 3: o 'after' do PR contra os controles (rodada4 + as 16 da P5c): para cada linha que uma regra curada alcança, o estado da linha nos
+controles na data de entrega do documento (a entrada da treatment_timeline com available_date <= filing_date, a última), e as regras que os controles
+aplicam nas linhas da DRE do ITR que o PR não acha. Também: as regras de janela zero aparecem nos controles?"""
+import json
+from pathlib import Path
+import polars as pl, psutil
+O = Path('C:/motor_execucoes/trava_provas_20261210/saida_p6')
+cur = pl.read_csv(O / 'pr_linhas_com_regra_curada.csv', infer_schema_length=0)
+ctl = pl.read_parquet('C:/motor_execucoes/trava_provas_20261210/saida_p5c/account_controls_reviewed_v12_p5c.parquet', columns=['canonical_id', 'company_id', 'treatment_timeline'])
+sub = ctl.filter(pl.col('canonical_id').is_in(cur['canonical_id'].implode()))
+tl = {r['canonical_id']: json.loads(r['treatment_timeline']) for r in sub.iter_rows(named=True)}
+out = []
+for r in cur.iter_rows(named=True):
+    t = tl.get(r['canonical_id'])
+    e = None
+    if t:
+        cands = [x for x in t if x['available_date'] <= (r['filing_date'] or '')]
+        e = cands[-1] if cands else None
+        last = t[-1]
+    v = None if e is None or e['analytic_value'] is None else float(e['analytic_value'])
+    after = None if r['after'] in (None, '') else float(r['after'])
+    if t is None: estado = 'sem_controle'
+    elif e is None: estado = 'sem_entrada_na_entrega'
+    elif r['applies'] == 'true':
+        if after is None and v is None: estado = 'igual_vazia'
+        elif after is not None and v is not None and abs(after - v) <= 1e-6 * max(1, abs(v)): estado = 'igual_valor'
+        elif after is not None and v is None: estado = 'pr_valor_controle_vazio:' + e['quality_status']
+        else: estado = 'diferente'
+    else:
+        estado = 'prova_depois:' + ('regra_na_ultima' if r['rule_id'] in (last.get('applied_rule_ids') or []) else 'regra_ausente')
+    out.append({**r, 'controle_na_entrega': v, 'status_controle': e['quality_status'] if e else None,
+                'regras_controle_na_entrega': ','.join(e.get('applied_rule_ids') or []) if e else None, 'estado': estado})
+d = pl.DataFrame(out, infer_schema_length=None)
+d.write_csv(O / 'pr_contra_controles.csv')
+res = {'por_estado': dict(sorted(d.group_by('estado').len().rows())),
+       'regra_do_pr_ausente_nos_controles_na_entrega': d.filter((pl.col('applies') == 'true') & ~pl.col('regras_controle_na_entrega').fill_null('').str.contains(pl.col('rule_id'), literal=True)).height}
+# regras de janela zero nos controles
+zw = ctl.filter(pl.col('treatment_timeline').str.contains('MECHANICAL_ZERO_WINDOW_', literal=True))
+res['linhas_de_controle_com_regra_de_janela_zero'] = zw.height
+res['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(O / 'pr_contra_controles_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1))
+pl.Config.set_tbl_rows(50); pl.Config.set_fmt_str_lengths(80); pl.Config.set_tbl_width_chars(300)
+print(d.filter(~pl.col('estado').is_in(['igual_vazia', 'igual_valor'])).select('company_id', 'rule_id', 'action', 'applies', 'filing_date', 'evidence_available_date', 'before', 'after', 'controle_na_entrega', 'estado').head(50))

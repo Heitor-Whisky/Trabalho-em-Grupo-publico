@@ -1,0 +1,7 @@
+company_id,document_key,account_code,documento_seguinte,estado_proprio,head,corrigida
+BR_CVM_004448,BR_CVM_004448|ITR|2026-03-31|1|157567,3.07,BR_CVM_004448|ITR|2026-06-30|1|160871,sem_desempate,null,"[""2026-08-14"", ""first_quarter_wrong"", ""BR_CVM_004448|ITR|2026-03-31|1|157567""]"
+BR_CVM_004448,BR_CVM_004448|ITR|2026-03-31|1|157567,3.09,BR_CVM_004448|ITR|2026-06-30|1|160871,sem_desempate,null,"[""2026-08-14"", ""first_quarter_wrong"", ""BR_CVM_004448|ITR|2026-03-31|1|157567""]"
+BR_CVM_025704,BR_CVM_025704|ITR|2020-03-31|1|97786,3.05,BR_CVM_025704|ITR|2020-06-30|1|97787,next_document_wrong,null,"[""2020-10-21"", ""next_document_wrong"", ""BR_CVM_025704|ITR|2020-03-31|1|97786""]"
+BR_CVM_025704,BR_CVM_025704|ITR|2020-03-31|1|97786,3.07,BR_CVM_025704|ITR|2020-06-30|1|97787,next_document_wrong,null,"[""2020-10-21"", ""next_document_wrong"", ""BR_CVM_025704|ITR|2020-03-31|1|97786""]"
+BR_CVM_025704,BR_CVM_025704|ITR|2020-03-31|1|97786,3.08,BR_CVM_025704|ITR|2020-06-30|1|97787,next_document_wrong,null,"[""2020-10-21"", ""next_document_wrong"", ""BR_CVM_025704|ITR|2020-03-31|1|97786""]"
+BR_CVM_025704,BR_CVM_025704|ITR|2020-03-31|1|97786,3.09,BR_CVM_025704|ITR|2020-06-30|1|97787,next_document_wrong,null,"[""2020-10-21"", ""next_document_wrong"", ""BR_CVM_025704|ITR|2020-03-31|1|97786""]"

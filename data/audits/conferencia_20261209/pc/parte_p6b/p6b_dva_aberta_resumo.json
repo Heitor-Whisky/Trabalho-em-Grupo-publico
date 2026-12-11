@@ -1,0 +1,54 @@
+{
+ "zips": {
+  "itr_cia_aberta_2012.zip": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+  "itr_cia_aberta_2014.zip": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+  "itr_cia_aberta_2019.zip": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
+  "itr_cia_aberta_2020.zip": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
+  "itr_cia_aberta_2022.zip": "7c6311c2a0a832e97e089843600cf4972b4ebe9a21efddc450705547f8c74f73",
+  "itr_cia_aberta_2023.zip": "8edfee11a299f60cf9cf900f03ee4a0b263a3b64893c85d63cbc50a6665bb18b",
+  "itr_cia_aberta_2025.zip": "133fd24d15a60e19a4ada78499148370d561d8506a6daea851f292010f18a5b2",
+  "itr_cia_aberta_2026.zip": "bc09a9809f77bb66966d0ceff22dda1abde87e2f84bfdb668adc44146cf8da14"
+ },
+ "linhas_dva_dados_abertos": 40,
+ "versao_diferente_do_par": 18,
+ "pares": 71,
+ "pares_3_11": 16,
+ "pares_3_11_com_dva": 16,
+ "ganham_dva_verdict": {
+  "pares": 16,
+  "por_veredito": {
+   "first_quarter_wrong": 13,
+   "next_document_wrong": 3
+  },
+  "companhias": [
+   "BR_CVM_004448",
+   "BR_CVM_021067",
+   "BR_CVM_025704"
+  ],
+  "so_pela_dva": 1,
+  "so_pela_dva_companhias": [
+   "BR_CVM_004448"
+  ],
+  "concordam": 15,
+  "discordam": 0
+ },
+ "pares_3_11_com_dva_sem_veredito": [],
+ "trava": {
+  "versao": "acumulado_contraditado_20261209-070cd6dfc6b7",
+  "first_quarter": 71,
+  "com_dva_verdict": 16
+ },
+ "extensao_item4": {
+  "pares": 4,
+  "companhias": [
+   "BR_CVM_004448",
+   "BR_CVM_025704"
+  ],
+  "por_conta": {
+   "3.05": 1,
+   "3.07": 1,
+   "3.09": 1,
+   "3.01": 1
+  }
+ }
+}

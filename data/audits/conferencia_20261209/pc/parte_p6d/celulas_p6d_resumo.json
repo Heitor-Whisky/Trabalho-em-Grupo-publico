@@ -1,0 +1,31 @@
+{
+ "pit|BR_CVM_004448|rodada4": {
+  "celulas": 10206,
+  "mudam": 0
+ },
+ "pit|BR_CVM_004448|p5c_com": {
+  "celulas": 10206,
+  "mudam": 0
+ },
+ "pit|BR_CVM_021067|rodada4": {
+  "celulas": 10206,
+  "mudam": 0
+ },
+ "pit|BR_CVM_025704|rodada4": {
+  "celulas": 4536,
+  "mudam": 14
+ },
+ "restated|BR_CVM_004448|rodada4": {
+  "celulas": 10854,
+  "mudam": 1
+ },
+ "restated|BR_CVM_004448|p5c_com": {
+  "celulas": 10854,
+  "mudam": 1
+ },
+ "restated|BR_CVM_025704|rodada4": {
+  "celulas": 5184,
+  "mudam": 27
+ },
+ "pico_mb": 2887
+}

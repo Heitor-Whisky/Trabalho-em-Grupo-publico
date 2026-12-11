@@ -1,0 +1,53 @@
+"""P6, passo 4: as células com a trava do master e com a do PR, em todas as partições de integração da rodada4 (as duas visões) e, para a 004448,
+também nas partições da P5c com as 16 regras (regen_p5c/<visao>_com). Contrato de reintegração da rodada4 com a chave accumulated_contradiction_guard
+trocada; apply_contract do PR (o PR não muda analytical_contract)."""
+import gc, json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+M = Path('C:/motor_execucoes/trava_provas_20261210/motor_p6'); sys.path.insert(0, str(M))
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(M)
+from marketdata.services.analytical_contract import apply_contract
+from marketdata.services.accepted_quarters import validate_accepted_settings
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos'); O = Path('C:/motor_execucoes/trava_provas_20261210/saida_p6')
+P5C = Path('C:/motor_execucoes/trava_provas_20261210/regen_p5c')
+guards = {'master': json.loads((O / 'master_master_trava.json').read_text('utf8')), 'pr': json.loads((O / 'pr_pr_trava.json').read_text('utf8'))}
+CMP = ['value', 'status', 'formula', 'reasons']; K = ['reference_date', 'knowledge_date', 'variable', 'consolidated']
+todas, resumo = [], {}
+t0 = time.perf_counter()
+VIEWS = sys.argv[1].split(','); ARG = sys.argv[2] if len(sys.argv) > 2 else ''
+LOTE = tuple(map(int, ARG[5:].split('/'))) if ARG.startswith('LOTE=') else None
+SO = set(ARG.split(',')) if ARG and LOTE is None else None
+TAG = '_'.join(VIEWS) + (f'_lote{LOTE[0]}' if LOTE else '')
+for view in VIEWS:
+    base = json.loads((INS / ('dependency_contract_reintegracao_v17' + ('' if view == 'pit' else '_reapresentado') + '.json')).read_text('utf8'))
+    ctr = {}
+    for n, g in guards.items():
+        c = json.loads(json.dumps(base)); c['accepted_quarters']['accumulated_contradiction_guard'] = g
+        validate_accepted_settings(c['accepted_quarters']); ctr[n] = c
+    parts = sorted(Path(f'C:/motor_execucoes/vivo_rodada4/{view}/regeneracao/integration_partitions').glob('*.parquet'))
+    parts = parts[LOTE[0]::LOTE[1]] if LOTE else parts
+    jobs = [(p.stem, 'rodada4', p) for p in parts if SO is None or p.stem in SO] + [('BR_CVM_004448', 'p5c_com', P5C / f'{view}_com' / 'integration_partitions' / 'BR_CVM_004448.parquet')]
+    n_cells = 0; mudam = {}
+    for cia, fonte, p in jobs:
+        frame = pl.read_parquet(p)
+        outs = {}
+        for n in ctr:
+            o, _ = apply_contract(frame, json.loads(json.dumps(ctr[n])))
+            outs[n] = o.select(*K, *CMP).with_columns(pl.col(pl.List(pl.Utf8)).list.join(' | '))
+        del frame, o; gc.collect()
+        j = outs['master'].join(outs['pr'], on=K, how='full', coalesce=True, suffix='_pr')
+        n_cells += j.height
+        m = j.filter(~pl.all_horizontal([pl.col(x).cast(pl.Utf8).eq_missing(pl.col(x + '_pr').cast(pl.Utf8)) for x in CMP]))
+        if m.height:
+            mudam[f'{cia}|{fonte}'] = m.height
+            todas.append(m.with_columns(pl.lit(view).alias('visao'), pl.lit(cia).alias('company_id'), pl.lit(fonte).alias('particao'),
+                                        pl.col('reference_date').cast(pl.Utf8).str.slice(0, 10), pl.col('knowledge_date').cast(pl.Utf8).str.slice(0, 10))
+                         .select('visao', 'company_id', 'particao', *K, 'value', 'value_pr', 'status', 'status_pr', 'reasons', 'reasons_pr', 'formula', 'formula_pr'))
+    resumo[view] = {'particoes': len(jobs), 'celulas': n_cells, 'mudam_por_particao': mudam}
+    print(view, round(time.perf_counter() - t0), 's', mudam, flush=True)
+q = pl.concat(todas, how='diagonal_relaxed').sort('visao', 'company_id', 'particao', 'variable', 'reference_date', 'knowledge_date') if todas else pl.DataFrame()
+q.write_csv(O / f'celulas_master_contra_pr_{TAG}.csv')
+resumo['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(O / f'celulas_resumo_{TAG}.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps(resumo, ensure_ascii=False, indent=1))

@@ -481,6 +481,20 @@ SUPERSEDED = Path("data/live/versao_substituida.json")  # marketdata/live/supers
 ACCUMULATED = Path("data/live/acumulado_contraditado.json")  # marketdata/live/accumulated.py: the ITR's year to date its own document contradicts
 
 
+def _curated_rules(root: Path) -> list:
+    """The curated rules the controls of the preparation apply (marketdata/live/vintage.py, ``release_catalog``; marketdata/live/ingest.py,
+    ``CONTROL_RULES``): those of the v17 catalog and those of the live updates; the mechanical zero windows (D4, D11) only with their key in the policy, as
+    marketdata/services/accounting_controls.py does. Without the catalog it stops: the live rules alone would bring back, without warning, the rows the
+    catalog corrects (86 pairs of the first quarter in a different scale, conference P6 of 11/12/2026)."""
+    from marketdata.live import ingest, vintage
+    from marketdata.services.accounting_controls import ZERO_WINDOW_RULE_PREFIX
+
+    if not (Path(root) / vintage.CATALOG).exists():
+        raise ValueError(f"acumulado contraditado: curated_rules_first pede o catálogo da v17 ({vintage.CATALOG})")
+    rules = vintage.release_catalog(root)["rules"]
+    return rules if ingest.CONTROL_RULES.get("mechanical_zero_windows") else [r for r in rules if not r["rule_id"].startswith(ZERO_WINDOW_RULE_PREFIX)]
+
+
 def _dre_route_settings(root: Path) -> Optional[dict]:
     """The rule of one twelve-month route for the whole income statement (data/live/rota_dre.json, decisions of 08/12/2026;
     marketdata/services/dre_route.py), for the accepted-quarter key dre_single_route of both contracts. None when the file does not exist."""
@@ -572,15 +586,43 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             raise ValueError(f"acumulado contraditado: falta a lista reapresentada de documentos: {restated_list}")
         documents = with_restated_versions(documents, restated_list)
         itr = accumulated.itr_rows(itr_tables, documents, accumulated_rule)
+        curated_rows = None
+        if accumulated_rule.get("curated_rules_first"):
+            # the rows as the controls leave them: a row a curated rule empties neither contradicts nor decides (decision of 11/12/2026)
+            curated_rows = accumulated.curated(itr_tables, documents, _curated_rules(run.root), accumulated_rule)
+            curated_rows.write_csv(inputs / "acumulado_linhas_com_regra_curada.csv")
+            itr = accumulated.apply_curated(itr, curated_rows)
+        company = lambda found: (accumulated.company_rows(itr_tables, found, accumulated_rule) if curated_rows is None
+                                 else accumulated.apply_curated(accumulated.company_rows(itr_tables, found, accumulated_rule), curated_rows))
         contradicted = accumulated.contradicted(itr, documents, accumulated_rule)
         # the same wrong number in other rows (the comparative column of the next year), and a restated row that decides
-        contradicted = accumulated.extend(contradicted, accumulated.company_rows(itr_tables, contradicted, accumulated_rule), documents, accumulated_rule)
+        contradicted = accumulated.extend(contradicted, company(contradicted), documents, accumulated_rule)
         contradicted.write_csv(inputs / "acumulados_contraditados.csv")
         first_quarter = None
         if accumulated_rule["first_quarter"]:
             # the first quarter the next ITR contradicts (decision of 09/12/2026, card K): one row per pair, with the rows that repeat its numbers
             first_quarter = accumulated.first_quarter(itr, documents, accumulated_rule)
-            first_quarter = accumulated.extend_first(first_quarter, accumulated.company_rows(itr_tables, first_quarter, accumulated_rule), documents, accumulated_rule)
+            first_quarter = accumulated.extend_first(first_quarter, company(first_quarter), documents, accumulated_rule)
+            if accumulated_rule.get("dva_decides"):
+                # the value-added statement of the first-quarter document decides a pair left without a side (decision of 11/12/2026)
+                # from the account tables and from the released rows of every version, which keep 7.08.04 (decision of 11/12/2026)
+                released = sorted(run.root.glob(RELEASED))
+                if len(released) != RELEASED_FILES:
+                    raise ValueError(f"acumulado contraditado: accounting_released com {len(released)} arquivos, esperados {RELEASED_FILES}")
+                dva = pl.concat([accumulated.dva_rows(itr_tables, first_quarter, accumulated_rule),
+                                 accumulated.released_dva(released, first_quarter, accumulated_rule)], how="vertical_relaxed")
+                dva = dva.unique("canonical_id", keep="first", maintain_order=True)
+                dva_count = dva.height
+                if first_quarter.height and not dva_count:
+                    print("aviso: acumulado contraditado: dva_decides ligado, mas as tabelas de contas não trazem as contas da DVA "
+                          f"{sorted(set(accumulated_rule['dva_decides'].values()))}: nenhum par é desempatado pela DVA", file=sys.stderr)
+                if curated_rows is not None:
+                    approved = [r for r in _curated_rules(run.root) if r.get("review_status") == "approved" and r["match"].get("statement_type") == "DVA"]
+                    dva = accumulated.apply_curated(dva, accumulated.curated_rows(dva, documents, approved))
+                first_quarter = accumulated.dva_decides(first_quarter, dva, documents, accumulated_rule)
+                # the pairs of the accounts the DVA brings whose first-quarter document has no DVA row in the sources (a document of a vintage, today)
+                dva_missing = first_quarter.filter(pl.col("account_code").is_in(list(accumulated_rule["dva_decides"]))
+                                                   & ~pl.col("document_key").is_in(dva["document_key"].implode())).height
             first_quarter.write_csv(inputs / "primeiros_trimestres_contraditados.csv")
         accumulated_guard = accumulated.guard(contradicted, accumulated_rule, first_quarter)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
@@ -601,12 +643,21 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                    "linhas_repetidas": sum(len(json.loads(x)) for c in ("mesmo_acumulado", "mesmo_isolado") for x in contradicted[c]),
                    # the verdict of the last version of the next ITR; each cell follows the one filed on or before its own cutoff
                    "por_desempate": dict(sorted(Counter((json.loads(d) or [[None, "sem_itr_seguinte"]])[-1][1] for d in contradicted["desempates"]).items())),
+                   # the rows a curated rule reaches: those it applies to (read as the controls leave them) and those whose evidence came after the filing
+                   **({} if curated_rows is None else {"regras_curadas": {
+                       "linhas": curated_rows["canonical_id"].n_unique(), "aplicadas": curated_rows.filter(pl.col("applies"))["canonical_id"].n_unique(),
+                       "vazias": curated_rows.filter(pl.col("applies") & pl.col("after").is_null())["canonical_id"].n_unique(),
+                       "prova_depois_da_entrega": curated_rows.filter(~pl.col("applies"))["canonical_id"].n_unique()}}),
                    # the pairs (first-quarter row, version of the next ITR), by the state all their verdicts give
                    **({} if first_quarter is None else {"primeiro_trimestre": {
                        "pares": first_quarter.height, "documentos": first_quarter["document_key"].n_unique(), "companhias": first_quarter["company_id"].n_unique(),
                        "por_caso": dict(sorted(first_quarter.group_by("caso").len().iter_rows())),
                        "linhas_repetidas": sum(len(json.loads(x)) for c in ("mesmo_primeiro", "mesmo_acumulado", "mesmo_isolado") for x in first_quarter[c]),
-                       "por_desempate": dict(sorted(Counter(accumulated.first_quarter_state(json.loads(d)) for d in first_quarter["desempates"]).items()))}})},
+                       "por_desempate": dict(sorted(Counter(accumulated.first_quarter_state(json.loads(d)) for d in first_quarter["desempates"]).items())),
+                       **({} if not accumulated_rule.get("dva_decides") else {"desempate_pela_dva": dict(sorted(Counter(
+                           (json.loads(d) or [None, "sem_dva"])[1] for d in first_quarter["desempate_dva"]).items())),
+                           # the account tables of the run may not bring the DVA accounts (rodada4: no 7.08, conference P6b of 11/12/2026): said, not silent
+                           "linhas_da_dva": dva_count, "pares_sem_dva_na_fonte": dva_missing})}})},
                "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):

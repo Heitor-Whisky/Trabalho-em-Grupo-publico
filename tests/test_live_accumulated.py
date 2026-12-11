@@ -454,3 +454,174 @@ def test_a_vintage_guard_reads_its_own_tables_and_restated_list(tmp_path, monkey
     receipt = update._vintage_breaks(run, inputs)
     assert receipt["acumulados_contraditados"]["linhas"] == 1
     assert set(pl.read_csv(inputs / "acumulados_contraditados.csv")["document_key"]) == {Q2}
+
+
+def _curated_rule(row, rule_id, action="restrict", evidence="2026-11-13", **more):
+    """A curated rule (data/live/regras_curadas.json) for one row of ``_row``, with the selectors of marketdata/services/accounting_controls.py."""
+    _, _, _, version, _ = row["document_key"].split("|")
+    match = {k: row[k] for k in acc.SELECTORS if k != "filing_version"} | {"filing_version": int(version), "canonical_id": row["canonical_id"]}
+    return {"rule_id": rule_id, "match": match, "action": action, "review_status": "approved", "reason": "r", "source_url": "u", "source_sha256": "s",
+            "source_location": "l", "evidence_available_date": evidence, "review_date": "2026-12-10", "category": "c",
+            "expected_normalized_value": str(row["analytic_value"])} | more
+
+
+def test_a_row_a_curated_rule_empties_neither_contradicts_nor_decides(tmp_path):
+    """004448, ITR 3T26 (document 162721; conference P5c of 10/12/2026): the consolidated income statement of the nine months and of the third
+    quarter, restricted because the DVA of the same document contradicts it, still decided the first quarter in the guard, which read the rows
+    before the controls. Decision of the researcher of 11/12/2026 ("Pode corrigir a trava"): the guard reads the rows as the controls leave them."""
+    third = [_row(K3, "2026-07-01", -500_000_000.0), _row(K3, "2026-01-01", -3_722_887_000.0)]
+    rows = K_FIRST + K_SECOND + third
+    tables = []
+    for i in range(2):
+        tables.append(tmp_path / f"t{i}.parquet")
+        pl.DataFrame(rows, schema_overrides={"equity_column": pl.String}).write_parquet(tables[-1])
+    docs = pl.DataFrame([_doc(k) | {"filing_date": {K1: "2026-05-14", K2: "2026-08-13", K3: "2026-11-13"}[k]} for k in (K1, K2, K3)])
+    rules = [_curated_rule(third[0], "a"), _curated_rule(third[1], "b")]
+    found = acc.curated(tables, docs, rules, RULE)
+    assert found["canonical_id"].to_list() == sorted(r["canonical_id"] for r in third) and found["applies"].all() and found["after"].is_null().all()
+    frame = pl.DataFrame(rows, schema_overrides={"equity_column": pl.String})
+    verdicts = lambda f: json.loads(acc.first_quarter(f, docs, RULE).row(0, named=True)["desempates"])
+    assert verdicts(frame) == [["2026-11-13", acc.FIRST_WRONG, K3]]  # before: the restricted document decided
+    assert verdicts(acc.apply_curated(frame, found)) == []  # now the pair waits for another proof
+    # a rule whose evidence came after the filing is listed and not applied: the row was read as filed until then
+    late = acc.curated(tables, docs, [_curated_rule(third[1], "b", evidence="2026-12-01")], RULE)
+    assert late["applies"].to_list() == [False] and acc.apply_curated(frame, late).height == frame.height
+    # a rule that corrects gives the corrected value; one whose expected value is not the row's empties it, as the controls do
+    fixed = acc.curated(tables, docs, [_curated_rule(third[1], "c", action="correct", corrected_value="-3722887000.5")], RULE)
+    assert acc.apply_curated(frame, fixed).filter(pl.col("canonical_id") == third[1]["canonical_id"])["analytic_value"].to_list() == [-3_722_887_000.5]
+    wrong = acc.curated(tables, docs, [_curated_rule(third[1], "d", action="correct", corrected_value="1", expected_normalized_value="7")], RULE)
+    assert wrong["after"].to_list() == [None]
+    # two rules on one row empty it; a rule of another statement, a pending one, or another row's selectors reach nothing
+    assert acc.curated(tables, docs, [_curated_rule(third[1], "e", action="correct", factor="2"), _curated_rule(third[1], "f", action="correct", factor="3")],
+                       RULE)["after"].to_list() == [None, None]
+    other = _curated_rule(third[1], "g") | {"review_status": "pending"}
+    moved = _curated_rule(third[1], "h")
+    moved["match"] = moved["match"] | {"filing_version": 2}
+    assert acc.curated(tables, docs, [other, moved], RULE).height == 0
+    # a row without a value is left empty, as the controls do
+    empty = [dict(third[1], analytic_value=None)]
+    pl.DataFrame(K_FIRST + K_SECOND + [third[0]] + empty, schema_overrides={"equity_column": pl.String, "analytic_value": pl.Float64}).write_parquet(tables[0])
+    assert acc.curated(tables[:1], docs, [_curated_rule(third[1], "i", action="correct", factor="2")], RULE)["after"].to_list() == [None]
+
+
+def test_the_preparation_reads_the_curated_rules_first_only_with_the_key(tmp_path):
+    from marketdata.live import update, vintage
+
+    third = [_row(K3, "2026-07-01", -500_000_000.0), _row(K3, "2026-01-01", -3_722_887_000.0)]
+    run, inputs = _run_with_tables(tmp_path, K_FIRST + K_SECOND + third)
+    docs = pl.DataFrame([_doc(k) | {"filing_date": {K1: "2026-05-14", K2: "2026-08-13", K3: "2026-11-13"}[k]} for k in (K1, K2, K3)])
+    docs.write_parquet(tmp_path / update.DOCUMENTS)
+    docs.write_parquet(tmp_path / update.DOCUMENTS_RESTATED)
+    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [_curated_rule(third[0], "a"), _curated_rule(third[1], "b")]}), encoding="utf8")
+    (tmp_path / vintage.CATALOG).parent.mkdir(parents=True, exist_ok=True)
+    state = lambda receipt: receipt["acumulados_contraditados"]["primeiro_trimestre"]["por_desempate"]
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert state(receipt) == {acc.FIRST_WRONG: 1} and "regras_curadas" not in receipt["acumulados_contraditados"]
+    assert not (inputs / "acumulado_linhas_com_regra_curada.csv").exists()
+    (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE | {"curated_rules_first": True}), encoding="utf8")
+    with pytest.raises(ValueError, match="catálogo da v17"):  # the live rules alone would bring back what the catalog corrects
+        update._revenue_breaks(run, {}, [], inputs)
+    zero = _curated_rule(K_FIRST[0], "MECHANICAL_ZERO_WINDOW_x", action="mark_not_reported_window", evidence="2026-05-14")
+    (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": [zero]}), encoding="utf8")
+    assert [r["rule_id"] for r in update._curated_rules(tmp_path)] == ["MECHANICAL_ZERO_WINDOW_x", "a", "b"]  # the policy of the controls has the key
+    (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": []}), encoding="utf8")
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert state(receipt) == {"sem_desempate": 1}
+    assert receipt["acumulados_contraditados"]["regras_curadas"] == {"linhas": 2, "aplicadas": 2, "vazias": 2, "prova_depois_da_entrega": 0}
+    assert pl.read_csv(inputs / "acumulado_linhas_com_regra_curada.csv").height == 2
+    with pytest.raises(ValueError, match="curated_rules_first"):
+        acc.validate(RULE | {"curated_rules_first": "sim"})
+
+
+def test_the_dva_of_the_first_quarter_document_decides_a_pair_left_without_a_side(tmp_path):
+    """004448 in 1T26 (conferences P5b and P6): without the ITR of the third quarter (restricted), the pair had no verdict and the restated cell went
+    back to the first quarter filed (+1,403.8 million). Decision of the researcher of 11/12/2026 (card "DVA do mesmo ITR desempata")."""
+    from marketdata.services import accepted_quarters as aq
+
+    rule = RULE | {"dva_decides": {"3.11": "7.08.04"}}
+    docs = pl.DataFrame([_doc(k) | {"filing_date": {K1: "2026-05-14", K2: "2026-08-13"}[k]} for k in (K1, K2)])
+    found = acc.extend_first(_first(K_FIRST + K_SECOND, filed={K1: "2026-05-14", K2: "2026-08-13"}), pl.DataFrame(schema={"canonical_id": pl.String}).pipe(
+        lambda _: acc.company_rows([], _first(K_FIRST + K_SECOND), rule)), docs, rule)
+    dva = lambda value, code="7.08.04", consolidated=True: _row(K1, "2026-01-01", value, code=code, statement="DVA", consolidated=consolidated)
+    table = tmp_path / "t.parquet"
+    pl.DataFrame(K_FIRST + K_SECOND + [dva(-1_403_000_000.0), dva(5.0, code="7.08.01")], schema_overrides={"equity_column": pl.String}).write_parquet(table)
+    rows = acc.dva_rows([table], found, rule)
+    assert rows["account_code"].to_list() == ["7.08.04"]
+    decided = acc.dva_decides(found, rows, docs, rule)
+    assert json.loads(decided["desempate_dva"][0]) == ["2026-08-13", acc.FIRST_WRONG, K1]  # the DVA brings what the next ITR implies; dated at since
+    guard = acc.guard(_found(K_FIRST + K_SECOND), rule, decided)
+    entry = guard["first_quarter"][0]
+    assert entry["dva_verdict"] == ["2026-08-13", acc.FIRST_WRONG, K1]
+    assert aq._first_quarter_state(entry, "2026-08-13") == (acc.FIRST_WRONG, [["2026-08-13", acc.FIRST_WRONG, K1]])
+    # a later document that proves a side wins over the DVA
+    later = entry | {"verdicts": [["2026-11-13", acc.NEXT_WRONG, K3]]}
+    assert aq._first_quarter_state(later, "2026-11-13")[0] == acc.NEXT_WRONG and aq._first_quarter_state(later, "2026-10-01")[0] == acc.FIRST_WRONG
+    # the DVA with the first quarter filed may repeat the error of its document (021067 v1-v3, P6c): nothing; far from both, or two rows that disagree: nothing
+    assert acc.dva_decides(found, acc.dva_rows([_write(tmp_path, [dva(1_403_811_000.0)])], found, rule), docs, rule)["desempate_dva"].to_list() == ["null"]
+    assert acc.dva_decides(found, acc.dva_rows([_write(tmp_path, [dva(100.0e6)])], found, rule), docs, rule)["desempate_dva"].to_list() == ["null"]
+    two = [dva(1_403_811_000.0), dict(dva(-1_403_000_000.0), canonical_id="outra")]
+    assert acc.dva_decides(found, acc.dva_rows([_write(tmp_path, two)], found, rule), docs, rule)["desempate_dva"].to_list() == ["null"]
+    # the individual DVA does not decide a consolidated pair; without the key the guard is the one of before
+    assert acc.dva_decides(found, acc.dva_rows([_write(tmp_path, [dva(-1_403_000_000.0, consolidated=False)])], found, rule), docs, rule)["desempate_dva"].to_list() == ["null"]
+    assert "dva_verdict" not in acc.guard(_found(K_FIRST + K_SECOND), RULE, found)["first_quarter"][0]
+    with pytest.raises(ValueError, match="dva_decides"):
+        acc.validate(RULE | {"dva_decides": ["3.11"]})
+
+
+def _write(tmp_path, rows):
+    path = tmp_path / f"w{len(list(tmp_path.glob('w*.parquet')))}.parquet"
+    pl.DataFrame(K_FIRST + K_SECOND + rows, schema_overrides={"equity_column": pl.String}).write_parquet(path)
+    return path
+
+
+def test_the_preparation_writes_the_dva_verdict_with_the_rows_as_the_controls_leave_them(tmp_path, monkeypatch):
+    """The account tables do not keep 7.08.04 (conference P6b): the guard reads it from the released rows of every version (decision of 11/12/2026,
+    card "Trava lê dos documentos liberados")."""
+    from marketdata.live import update, vintage
+
+    dva = _row(K1, "2026-01-01", -1_403_000_000.0, code="7.08.04", statement="DVA")
+    run, inputs = _run_with_tables(tmp_path, K_FIRST + K_SECOND)
+    released = tmp_path / "data/research/round9/x/accounting_released"
+    released.mkdir(parents=True)
+    pl.DataFrame([{k: v for k, v in dva.items() if k != "document_key"} | {"filing_version": 1, "document_type": "ITR"}],
+                 schema_overrides={"equity_column": pl.String}).write_parquet(released / "a.parquet")
+    monkeypatch.setattr(update, "RELEASED_FILES", 1)
+    docs = pl.DataFrame([_doc(k) | {"filing_date": {K1: "2026-05-14", K2: "2026-08-13"}[k]} for k in (K1, K2)])
+    docs.write_parquet(tmp_path / update.DOCUMENTS)
+    docs.write_parquet(tmp_path / update.DOCUMENTS_RESTATED)
+    (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE | {"dva_decides": {"3.11": "7.08.04"}}), encoding="utf8")
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["desempate_pela_dva"] == {acc.FIRST_WRONG: 1}
+    assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["linhas_da_dva"] == 1
+    assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["pares_sem_dva_na_fonte"] == 0
+    guard = json.loads((inputs / update.CONTRACTS[0]).read_text("utf8"))["accepted_quarters"]["accumulated_contradiction_guard"]
+    assert guard["first_quarter"][0]["dva_verdict"] == ["2026-08-13", acc.FIRST_WRONG, K1]
+    # a curated rule that empties the DVA row takes the verdict away
+    (tmp_path / vintage.CATALOG).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": [_curated_rule(dva, "x", evidence="2026-05-14")]}), encoding="utf8")
+    (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE | {"dva_decides": {"3.11": "7.08.04"}, "curated_rules_first": True}), encoding="utf8")
+    receipt = update._revenue_breaks(run, {}, [], inputs)
+    assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["desempate_pela_dva"] == {"sem_dva": 1}
+
+
+def test_the_dva_verdict_of_the_result_extends_to_the_other_accounts_of_the_same_pair(tmp_path):
+    """Decision of 11/12/2026 (card "Estender o veredito do lucro"): in 004448 1T26 the income before taxes and the operating result had the same
+    sign flip as the result, and the DVA only brings the result (conference P6b)."""
+    rule = RULE | {"dva_decides": {"3.11": "7.08.04"}, "dva_extends_to_pair": True}
+    other = [_row(K1, "2026-01-01", 1_403_811_000.0, code="3.09"), _row(K2, "2026-04-01", -1_819_520_000.0, code="3.09"),
+             _row(K2, "2026-01-01", -3_222_887_000.0, code="3.09"),
+             _row(K1, "2026-01-01", 1_403_811_000.0, code="3.07"), _row(K2, "2026-04-01", -1_819_520_000.0, code="3.07"),
+             _row(K2, "2026-01-01", -3_222_887_000.0, code="3.07")]
+    rows = K_FIRST + K_SECOND + other
+    docs = pl.DataFrame([_doc(k) | {"filing_date": {K1: "2026-05-14", K2: "2026-08-13"}[k]} for k in (K1, K2)])
+    found = _first(rows, filed={K1: "2026-05-14", K2: "2026-08-13"})
+    assert sorted(found["account_code"].to_list()) == ["3.07", "3.09", "3.11"]
+    table = _write(tmp_path, other + [_row(K1, "2026-01-01", -1_403_000_000.0, code="7.08.04", statement="DVA")])
+    decided = acc.dva_decides(found, acc.dva_rows([table], found, rule), docs, rule)
+    assert {r["account_code"]: json.loads(r["desempate_dva"]) for r in decided.iter_rows(named=True)} == {
+        "3.11": ["2026-08-13", acc.FIRST_WRONG, K1], "3.09": ["2026-08-13", acc.FIRST_WRONG, K1], "3.07": ["2026-08-13", acc.FIRST_WRONG, K1]}
+    # without the key only the result; another case (a thousand times apart) does not follow
+    assert {r["account_code"]: json.loads(r["desempate_dva"]) for r in acc.dva_decides(found, acc.dva_rows([table], found, rule), docs,
+                                                                                         RULE | {"dva_decides": {"3.11": "7.08.04"}}).iter_rows(named=True)}["3.09"] is None
+    assert acc.dva_decides(found.with_columns(pl.when(pl.col("account_code") == "3.09").then(pl.lit(acc.FACTOR)).otherwise(pl.col("caso")).alias("caso")),
+                           acc.dva_rows([table], found, rule), docs, rule).filter(pl.col("account_code") == "3.09")["desempate_dva"].to_list() == ["null"]
