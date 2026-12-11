@@ -1,0 +1,50 @@
+"""P5c, passo 3: aplica à partição de integração da 004448 (regeneração do passo 2, sem e com as regras) o contrato de reintegração da rodada4 com a trava
+do acumulado do master atual (accumulated_contradiction_guard, refeita sobre as candidatas, como update.py faz), nas duas visões, e compara as células."""
+import json, sys
+from pathlib import Path
+import polars as pl, psutil
+M = Path('C:/motor_execucoes/trava_provas_20261210/motor_p5c'); sys.path.insert(0, str(M))
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import accumulated as acc
+from marketdata.services.analytical_contract import apply_contract
+from marketdata.services.accepted_quarters import validate_accepted_settings
+INS = Path('C:/motor_execucoes/vivo_rodada4/insumos'); W = Path('C:/motor_execucoes/trava_provas_20261210/regen_p5c'); OUT = Path('C:/motor_execucoes/trava_provas_20261210/saida_p5c')
+CIA = 'BR_CVM_004448'
+rule = acc.validate(json.loads((M / acc.RULE).read_text('utf8')))
+tables = [INS / f'{s}_candidate_accounts_v17{x}.parquet' for x in ('', '_reapresentado') for s in ('basic', 'legacy', 'current')]
+cols = ['document_id', 'company_id', 'document_type', 'reference_date', 'filing_version', 'document_key', 'filing_date']
+documents = pl.read_parquet(INS / 'documents_v16.parquet', columns=cols)
+more = pl.read_parquet(INS / 'documents_v16_reapresentado.parquet', columns=documents.columns).filter(~pl.col('document_key').is_in(documents['document_key']))
+documents = pl.concat([documents, more.cast(documents.schema)], how='vertical').unique('document_key', keep='first', maintain_order=True)
+itr = acc.itr_rows(tables, documents, rule)
+con = acc.contradicted(itr, documents, rule)
+contradicted = acc.extend(con, acc.company_rows(tables, con, rule), documents, rule)
+first = acc.first_quarter(itr, documents, rule)
+first = acc.extend_first(first, acc.company_rows(tables, first, rule), documents, rule)
+guard = acc.guard(contradicted, rule, first)
+res = {'trava': guard['version'], 'first_quarter_004448': [{k: v for k, v in e.items() if k != 'first_quarter_values'} for e in guard['first_quarter'] if e.get('document_key', '').startswith(CIA)]}
+CMP = ['value', 'status', 'formula', 'reasons']
+K = ['reference_date', 'knowledge_date', 'variable', 'consolidated']
+todas = []
+for view in ('pit', 'restated'):
+    ctr = json.loads((INS / ('dependency_contract_reintegracao_v17' + ('' if view == 'pit' else '_reapresentado') + '.json')).read_text('utf8'))
+    ctr['accepted_quarters']['accumulated_contradiction_guard'] = guard
+    validate_accepted_settings(ctr['accepted_quarters'])
+    outs = {}
+    for estado in ('base', 'com'):
+        part = W / f'{view}_{estado}' / 'integration_partitions' / f'{CIA}.parquet'
+        o, _ = apply_contract(pl.read_parquet(part), json.loads(json.dumps(ctr)))
+        outs[estado] = o.select(*K, *CMP, 'calculation_warnings').with_columns(pl.col(pl.List(pl.Utf8)).list.join(' | '))
+    j = outs['base'].join(outs['com'], on=K, how='full', coalesce=True, suffix='_com')
+    muda = j.filter(~pl.all_horizontal([pl.col(x).cast(pl.Utf8).eq_missing(pl.col(x + '_com').cast(pl.Utf8)) for x in CMP]))
+    muda = muda.with_columns(pl.lit(view).alias('visao'), pl.col('reference_date').cast(pl.Utf8).str.slice(0, 10), pl.col('knowledge_date').cast(pl.Utf8).str.slice(0, 10))
+    todas.append(muda.select('visao', *K, 'value', 'value_com', 'status', 'status_com', 'reasons_com', 'formula', 'formula_com'))
+    res[view] = {'celulas': j.height, 'mudam': muda.height, 'datas_de_referencia': sorted(set(muda['reference_date'].to_list())),
+                 'primeira_data_de_conhecimento': min(muda['knowledge_date'].to_list()) if muda.height else None,
+                 'por_variavel': dict(sorted(muda.group_by('variable').len().rows()))}
+q = pl.concat(todas, how='diagonal_relaxed').sort('visao', 'variable', 'reference_date', 'knowledge_date')
+q.write_csv(OUT / 'celulas_que_mudam.csv')
+res['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(OUT / 'celulas_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:5000])

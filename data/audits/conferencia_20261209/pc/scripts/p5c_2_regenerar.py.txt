@@ -1,0 +1,33 @@
+"""P5c, passo 2: a regeneração do master atual (motor_p5c) só para a 004448, numa visão (pit ou restated) e com os controles de hoje (base) ou com as
+16 linhas restritas (com). Uso: p5c_2_regenerar.py <pit|restated> <base|com>. Configurações copiadas das da rodada4, com saída, seleção e controles trocados."""
+import json, sys, time
+from pathlib import Path
+import polars as pl, psutil
+M = Path('C:/motor_execucoes/trava_provas_20261210/motor_p5c'); sys.path.insert(0, str(M))
+import marketdata
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.services.derived_regeneration import regenerate
+view, estado = sys.argv[1], sys.argv[2]
+CFG = Path('C:/motor_execucoes/vivo_rodada4/configs'); W = Path('C:/motor_execucoes/trava_provas_20261210/regen_p5c'); W.mkdir(exist_ok=True)
+ROOT = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+sel = W / 'selecao_004448.parquet'
+if not sel.exists():
+    s = pl.read_parquet(ROOT / 'data/research/round20/selecao_20261103.parquet').filter(pl.col('company_id') == 'BR_CVM_004448')
+    assert s.height == 1; s.write_parquet(sel)
+ctl = {'base': 'C:/motor_execucoes/vivo_rodada4/insumos/account_controls_reviewed_v12.parquet',
+       'com': 'C:/motor_execucoes/trava_provas_20261210/saida_p5c/account_controls_reviewed_v12_p5c.parquet'}[estado]
+run = json.loads((CFG / f'run_{view}.json').read_text('utf8'))
+run['output'] = str(W / f'{view}_{estado}'); run['selection'] = str(sel)
+for st in run['stages']:
+    c = json.loads(Path(st['config']).read_text('utf8'))
+    c['account_controls'] = ctl
+    p = W / f'{view}_{estado}_{Path(st["config"]).name}'
+    p.write_text(json.dumps(c, ensure_ascii=False), 'utf8'); st['config'] = str(p)
+run['workers'] = 1
+run['integration']['workers'] = 1; run['integration']['memory_budget_gb'] = 3
+cp = W / f'run_{view}_{estado}.json'; cp.write_text(json.dumps(run, ensure_ascii=False, indent=1), 'utf8')
+import os; os.chdir(ROOT)  # os caminhos relativos das configurações são da raiz do repositório
+t = time.perf_counter()
+out = regenerate(cp)
+print(view, estado, round(time.perf_counter() - t, 1), 's', psutil.Process().memory_info().peak_wset // 2**20, 'MB')
+print(str(out)[:800])
