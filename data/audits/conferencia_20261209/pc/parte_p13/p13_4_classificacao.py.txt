@@ -1,0 +1,48 @@
+"""P13, passo 4: a classificação das 54 linhas (A, B e C), com a causa, escrita à mão a partir de ver.py, p13_2 e p13_3."""
+import csv, json
+from pathlib import Path
+S = Path('C:/motor_execucoes/trava_provas_20261210/saida_p13')
+X = {
+ ('014133', '2017-12'): ('dezembro_errada', 'proposta', 'quantidade do aumento aprovado em 2018-02-23; em 31/12/2017, 2.738.293 ON e 2.548.997 PNA'),
+ ('021334', '2011-12'): ('dezembro_errada', 'proposta', 'quantidade do aumento aprovado em 2012-04-30; em 31/12/2011, 5.217.268 ON'),
+ ('020141', '2015-12'): ('dezembro_errada_sem_valor_provado', 'fora_do_csv', '59.505.663 = 29.478.000 (FRE v10, aprovação 2014-10-21) + 30.027.663 (posição derivada): base e fluxo somados. Nenhum documento dá a quantidade de 31/12/2015: o FRE fica 1,9% abaixo (exercícios de opção em 2015, balanço 107.370 -> 118.402 mil) e 30.027.663 só sai por subtração dos aumentos de 2016. Candidatos: 515.865.000 (29.478.000 x 17,50) ou 525.484.102,5 (30.027.663 x 17,50)'),
+ ('015458', '2016-12'): ('dezembro_certa', 'nada', 'aumento de 24/11/2016 integralizado em 2016 (DMPL +99.900 mil, balanço 251.456 mil); o FRE o data na homologação, 02/02/2017; a mensal é que está atrasada'),
+ ('016195', '2011-12'): ('dezembro_certa_quantidade', 'nada', 'DMPL 2011 +2.268.821 mil, AUM de 27/12/2011 integralizado em 2011. Atenção ao preço: 20,00 por ação em 56 bilhões de ações (me de 1,13 trilhão) sugere cotação por lote de mil, nas duas linhas'),
+ ('011207', '2018-12'): ('dezembro_errada', 'proposta', 'ON do FRE antes do grupamento de 15 para 1; a prova mensal vale'),
+ ('014664', '2017-12'): ('dezembro_errada', 'proposta', 'PN de código 21 fora da soma; tesouraria PN de 31/12/2017 = 275.194'),
+ ('014664', '2022-12'): ('dezembro_errada', 'proposta', 'PN de código 21 fora da soma; DFP 2022: 204.453.616 PN em circulação'),
+ ('016101', '2024-12'): ('dezembro_errada', 'proposta', 'tesouraria em unidades lida como milhares, a mesma da mensal'),
+ ('017973', '2012-12'): ('dezembro_errada', 'proposta', 'tesouraria fracionária 140.028,57; em 31/12/2012, 385.999'),
+ ('020451', '2016-12'): ('dezembro_errada', 'proposta', '16.020 mil do ITR é o custo da tesouraria em reais, não a quantidade; tesouraria de 31/12/2016 = 1.580.963'),
+ ('020931', '2016-12'): ('dezembro_errada', 'proposta', 'quantidade de 2017-03-20; em 31/12/2016, 239.844.659 - 4.313.300. Difere da mensal só na tesouraria (ITR 3T16 2.740.200, -0,66% no valor)'),
+ ('020931', '2019-12'): ('dezembro_errada', 'proposta', 'ITR 1T20 com a oferta de 2020-01-23; o depois mensal vale, mesma tesouraria 3.150.000'),
+ ('025259', '2020-12'): ('dezembro_certa_mensal_suspeita', 'nada', 'em 31/12/2020, 195.468.382 ON (IPO de 2020-11-05, FRE v5 99056 entregue em 2020-12-07); dezembro usa 195.468 mil da DFP (382 ações de arredondamento). O depois mensal (149.533.000) é anterior ao IPO: a prova mensal não vale para dezembro, e o próprio registro mensal de 2020-12 parece errado'),
+ ('026620', '2024-12'): ('dezembro_certa_pela_posicao', 'nada', 'incorporação da AES Brasil em 2024-10-31 (FRE: 1.050.377.974 ON); DFP de 31/12 com 5.400 mil em tesouraria. O registro mensal segue a regra do último documento entregue (ITR 3T24): diferença de regra, não de prova'),
+ ('027693', '2024-12'): ('dezembro_certa_pela_posicao', 'nada', 'incorporação de 2024-12-05; a DFP 2024 (entregue em 2025-03-24, antes de 30/06) dá 438.007.537 ON em 31/12. A causa do NA mensal (nenhum documento entregue até 31/12) não vale para dezembro'),
+ ('020346', '2013-12'): ('dezembro_certa_pela_posicao', 'nada', 'DFP 2013: 639 mil em tesouraria em 31/12/2013, contra 519.200 derivados no registro mensal (-0,37%)'),
+ ('025330', '2021-12'): ('dezembro_certa_pela_posicao', 'nada', 'DFP 2021: 93.221 mil ON em 31/12/2021, contra 93.204 mil do ITR 3T21 na mensal (+0,02%)'),
+ ('021636', '2019-12'): ('sem_prova', 'nada', 'total igual (41.719.724), divisão ON/PN diferente: ITR 3T19 32.980.224/8.739.500 contra ITR 1T20, DFP 2020 e FRE 2020 (capital emitido de 2016-12-23) 31.352.518/10.367.206. Documentos em conflito, sem a composição da DFP 2019 nos dados abertos; efeito -1,2%'),
+ ('005380', '2019-12'): ('sem_prova_imaterial', 'nada', 'ITR 1T20 9.755/12.745 mil contra ITR 3T19 e DFP 2020 9.750/12.750 mil, sem conversão documentada; +0,02%'),
+ ('009989', '2019-12'): ('arredondamento', 'nada', 'mesma quantidade em milhares (ITR 1T20); 0,001%'),
+ ('020346', '2012-12'): ('arredondamento', 'nada', 'mesma quantidade em milhares (DFP 2012); 0,001%'),
+ ('020478', '2012-12'): ('igual_na_quantidade', 'nada', '1.333.647.923 ON nas duas; o depois mensal usa preço 3,306, a linha 3,31 (+0,12%)'),
+ ('020478', '2023-12'): ('igual_na_quantidade', 'nada', 'DFP 2023 77.749 mil; diferença de preço/arredondamento, +0,12%'),
+ ('020478', '2025-12'): ('arredondamento', 'nada', 'grupamento de 200 para 1, 3.287 mil na DFP 2025; -0,01%'),
+ ('020702', '2015-12'): ('arredondamento', 'nada', '+0,006%'), ('020702', '2018-12'): ('igual_na_quantidade', 'nada', '444.507.746 ON; diferença de preço (0,47), -0,2%'),
+ ('020702', '2020-12'): ('arredondamento', 'nada', '0,000%'), ('020702', '2021-12'): ('arredondamento', 'nada', '0,000%'), ('020702', '2022-12'): ('arredondamento', 'nada', '0,000%'),
+ ('021636', '2012-12'): ('sem_valor', 'nada', 'sem preço nas duas linhas: o valor continua vazio'),
+}
+out = []
+for e in json.load(open(S / 'coleta_p13.json', encoding='utf8')):
+    l = e['lista'][0] if e['lista'] else {}
+    k = (e['company_id'][-6:], e['ano_mes'])
+    if e['parte'] == 'C':
+        cl = ('igual_ao_antes_conferida', 'nada', 'mesma quantidade e preço da mensal antes da correção' + (' (009083: compara com a mensal da 2.24 bruta; a v15_3 já traz o x1000)' if k[0] == '009083' else '') + (' (105 ações de tesouraria a mais, DFP 2024; diferença relativa 6,9e-7, dentro do TOL 1e-6)' if k == ('014664', '2024-12') else '') + ('; a PN de código 21 também falta em dezembro' if k[0] == '014664' else ''))
+    else:
+        cl = X[k]
+    out.append({'company_id': e['company_id'], 'ano_mes': e['ano_mes'], 'parte': e['parte'], 'camada_mensal': l.get('camada'), 'me_dezembro': l.get('me_dezembro'),
+                'antes_mensal': l.get('antes'), 'depois_mensal': l.get('depois'), 'classe': cl[0], 'acao': cl[1], 'causa': cl[2]})
+with open(S / 'classificacao_p13.csv', 'w', encoding='utf-8', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+from collections import Counter
+print(len(out), Counter((o['parte'], o['classe']) for o in out))

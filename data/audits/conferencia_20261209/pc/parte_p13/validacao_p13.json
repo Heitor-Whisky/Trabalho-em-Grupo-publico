@@ -1,0 +1,24 @@
+{
+ "codigo": "master 40b1275 (motor_p13)",
+ "camada": "conferencia_p13_20261211",
+ "linhas": 10,
+ "leitor_sozinha": 10,
+ "leitor_somada": 11,
+ "registro_dezembro_master": 1,
+ "tabelas": {
+  "v15_3": {
+   "divergentes_master": 0,
+   "divergentes_com_p13": 0,
+   "fix_master": 1,
+   "fix_com_p13": 11,
+   "linhas_que_mudam": 10
+  },
+  "v2_24_bruta": {
+   "divergentes_master": 0,
+   "divergentes_com_p13": 0,
+   "fix_master": 1,
+   "fix_com_p13": 11,
+   "linhas_que_mudam": 10
+  }
+ }
+}

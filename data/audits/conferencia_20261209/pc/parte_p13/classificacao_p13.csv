@@ -1,0 +1,55 @@
+company_id,ano_mes,parte,camada_mensal,me_dezembro,antes_mensal,depois_mensal,classe,acao,causa
+BR_CVM_014133,2017-12,A,,,,,dezembro_errada,proposta,"quantidade do aumento aprovado em 2018-02-23; em 31/12/2017, 2.738.293 ON e 2.548.997 PNA"
+BR_CVM_015458,2016-12,A,,,,,dezembro_certa,nada,"aumento de 24/11/2016 integralizado em 2016 (DMPL +99.900 mil, balanço 251.456 mil); o FRE o data na homologação, 02/02/2017; a mensal é que está atrasada"
+BR_CVM_016195,2011-12,A,,,,,dezembro_certa_quantidade,nada,"DMPL 2011 +2.268.821 mil, AUM de 27/12/2011 integralizado em 2011. Atenção ao preço: 20,00 por ação em 56 bilhões de ações (me de 1,13 trilhão) sugere cotação por lote de mil, nas duas linhas"
+BR_CVM_020141,2015-12,A,,,,,dezembro_errada_sem_valor_provado,fora_do_csv,"59.505.663 = 29.478.000 (FRE v10, aprovação 2014-10-21) + 30.027.663 (posição derivada): base e fluxo somados. Nenhum documento dá a quantidade de 31/12/2015: o FRE fica 1,9% abaixo (exercícios de opção em 2015, balanço 107.370 -> 118.402 mil) e 30.027.663 só sai por subtração dos aumentos de 2016. Candidatos: 515.865.000 (29.478.000 x 17,50) ou 525.484.102,5 (30.027.663 x 17,50)"
+BR_CVM_021334,2011-12,A,,,,,dezembro_errada,proposta,"quantidade do aumento aprovado em 2012-04-30; em 31/12/2011, 5.217.268 ON"
+BR_CVM_005380,2019-12,B,correcao_v17,220049750.0,2420137500.0,220012500.0,sem_prova_imaterial,nada,"ITR 1T20 9.755/12.745 mil contra ITR 3T19 e DFP 2020 9.750/12.750 mil, sem conversão documentada; +0,02%"
+BR_CVM_009989,2019-12,B,unica_A,346547200.0,1024720648.5673515,346543513.6,arredondamento,nada,"mesma quantidade em milhares (ITR 1T20); 0,001%"
+BR_CVM_011207,2018-12,B,correcao_v17,58500090.7670144,10069333.333836801,10390590.0,dezembro_errada,proposta,ON do FRE antes do grupamento de 15 para 1; a prova mensal vale
+BR_CVM_014664,2017-12,B,correcao_v17,187829426.85,187844584.85,437992649.25,dezembro_errada,proposta,PN de código 21 fora da soma; tesouraria PN de 31/12/2017 = 275.194
+BR_CVM_014664,2022-12,B,correcao_v17,719168618.88,719040017.04,1682016548.4,dezembro_errada,proposta,PN de código 21 fora da soma; DFP 2022: 204.453.616 PN em circulação
+BR_CVM_016101,2024-12,B,triagem_faixa_20a50_20261208,97967140.0,97967490.46,136765993.12,dezembro_errada,proposta,"tesouraria em unidades lida como milhares, a mesma da mensal"
+BR_CVM_017973,2012-12,B,conferencia_p3_20261210,6207300811.0713,4809286713.363936,6195924678.75,dezembro_errada,proposta,"tesouraria fracionária 140.028,57; em 31/12/2012, 385.999"
+BR_CVM_020346,2012-12,B,unica_A,471598000.0,485116944.5,471602944.5,arredondamento,nada,"mesma quantidade em milhares (DFP 2012); 0,001%"
+BR_CVM_020346,2013-12,B,unica_A,607086160.0,607943600.0,609325588.24,dezembro_certa_pela_posicao,nada,"DFP 2013: 639 mil em tesouraria em 31/12/2013, contra 519.200 derivados no registro mensal (-0,37%)"
+BR_CVM_020451,2016-12,B,correcao_v17,151236453.6,2705478100.0,231073503.6,dezembro_errada,proposta,"16.020 mil do ITR é o custo da tesouraria em reais, não a quantidade; tesouraria de 31/12/2016 = 1.580.963"
+BR_CVM_020478,2012-12,B,unica_A,4414374625.13,3755996020.0,4409078625.13,igual_na_quantidade,nada,"1.333.647.923 ON nas duas; o depois mensal usa preço 3,306, a linha 3,31 (+0,12%)"
+BR_CVM_020478,2023-12,B,unica_A,34987050.0,1448550.0,34945615.35,igual_na_quantidade,nada,"DFP 2023 77.749 mil; diferença de preço/arredondamento, +0,12%"
+BR_CVM_020478,2025-12,B,unica_A,4700410.0,212290.65,4701104.9799999995,arredondamento,nada,"grupamento de 200 para 1, 3.287 mil na DFP 2025; -0,01%"
+BR_CVM_020702,2015-12,B,unica_A,10174238.76,10059283.56,10173660.0,arredondamento,nada,"+0,006%"
+BR_CVM_020702,2018-12,B,unica_A,208918640.61999997,1604670.71,209335612.86999997,igual_na_quantidade,nada,"444.507.746 ON; diferença de preço (0,47), -0,2%"
+BR_CVM_020702,2020-12,B,unica_A,124197120.0,121815040.0,124196817.92,arredondamento,nada,"0,000%"
+BR_CVM_020702,2021-12,B,unica_A,178628750.0,175537500.0,178628391.25,arredondamento,nada,"0,000%"
+BR_CVM_020702,2022-12,B,unica_A,96198500.0,82204500.0,96198702.5,arredondamento,nada,"0,000%"
+BR_CVM_020931,2016-12,B,unica_A,2792802146.85,2914112606.85,2880819176.85,dezembro_errada,proposta,"quantidade de 2017-03-20; em 31/12/2016, 239.844.659 - 4.313.300. Difere da mensal só na tesouraria (ITR 3T16 2.740.200, -0,66% no valor)"
+BR_CVM_020931,2019-12,B,unica_A,6194403472.68,4791590060.64,5141734023.0,dezembro_errada,proposta,"ITR 1T20 com a oferta de 2020-01-23; o depois mensal vale, mesma tesouraria 3.150.000"
+BR_CVM_021636,2012-12,B,unica_A,,,,sem_valor,nada,sem preço nas duas linhas: o valor continua vazio
+BR_CVM_021636,2019-12,B,unica_A,199095916.48,172717008.35999998,201504921.35999998,sem_prova,nada,"total igual (41.719.724), divisão ON/PN diferente: ITR 3T19 32.980.224/8.739.500 contra ITR 1T20, DFP 2020 e FRE 2020 (capital emitido de 2016-12-23) 31.352.518/10.367.206. Documentos em conflito, sem a composição da DFP 2019 nos dados abertos; efeito -1,2%"
+BR_CVM_025259,2020-12,B,correcao_v15_3,2492217000.0,1906545.75,1906545750.0,dezembro_certa_mensal_suspeita,nada,"em 31/12/2020, 195.468.382 ON (IPO de 2020-11-05, FRE v5 99056 entregue em 2020-12-07); dezembro usa 195.468 mil da DFP (382 ações de arredondamento). O depois mensal (149.533.000) é anterior ao IPO: a prova mensal não vale para dezembro, e o próprio registro mensal de 2020-12 parece errado"
+BR_CVM_025330,2021-12,B,correcao_v15_3,1584757000.0,1584468.0,1584468000.0,dezembro_certa_pela_posicao,nada,"DFP 2021: 93.221 mil ON em 31/12/2021, contra 93.204 mil do ITR 3T21 na mensal (+0,02%)"
+BR_CVM_026620,2024-12,B,correcao_auditoria,9164457060.0,12345763008.306067,8770000000.0,dezembro_certa_pela_posicao,nada,"incorporação da AES Brasil em 2024-10-31 (FRE: 1.050.377.974 ON); DFP de 31/12 com 5.400 mil em tesouraria. O registro mensal segue a regra do último documento entregue (ITR 3T24): diferença de regra, não de prova"
+BR_CVM_027693,2024-12,B,correcao_bloco8,1130059445.46,3531346986.36,,dezembro_certa_pela_posicao,nada,"incorporação de 2024-12-05; a DFP 2024 (entregue em 2025-03-24, antes de 30/06) dá 438.007.537 ON em 31/12. A causa do NA mensal (nenhum documento entregue até 31/12) não vale para dezembro"
+BR_CVM_005380,2018-12,C,correcao_v17,1037107500.0,1037107500.0,94282500.0,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_009083,2010-12,C,correcao_v15_3,36418.178499999995,36418.178499999995,36418178.49999999,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção (009083: compara com a mensal da 2.24 bruta; a v15_3 já traz o x1000)
+BR_CVM_009083,2011-12,C,correcao_v15_3,29796.691499999997,29796.691499999997,29796691.499999996,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção (009083: compara com a mensal da 2.24 bruta; a v15_3 já traz o x1000)
+BR_CVM_009083,2012-12,C,correcao_v15_3,31120.9889,31120.9889,31120988.9,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção (009083: compara com a mensal da 2.24 bruta; a v15_3 já traz o x1000)
+BR_CVM_009083,2013-12,C,correcao_v15_3,49661.1525,49661.1525,49661152.5,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção (009083: compara com a mensal da 2.24 bruta; a v15_3 já traz o x1000)
+BR_CVM_009989,2015-12,C,unica_A,167637353.76,167637353.76,243665820.0,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_009989,2016-12,C,unica_A,1366695983.1238263,1366695983.1238263,488008850.0,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_011207,2016-12,C,correcao_v17,9301333.333798401,9301333.333798401,9644480.0,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_011207,2017-12,C,correcao_v17,18048000.0009024,18048000.0009024,18655230.0,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_014605,2016-12,C,conferencia_o_20261210,1685542548.28,1685542548.28,2106928182.1,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_014664,2013-12,C,correcao_v17,282208947.75,282208947.75,660505173.75,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção; a PN de código 21 também falta em dezembro
+BR_CVM_014664,2016-12,C,correcao_v17,115324033.95000002,115324033.95000002,268898244.75,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção; a PN de código 21 também falta em dezembro
+BR_CVM_014664,2018-12,C,correcao_v17,266777760.69,266777760.69,621766535.166,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção; a PN de código 21 também falta em dezembro
+BR_CVM_014664,2019-12,C,correcao_v17,386617842.03000003,386617842.03000003,901072246.2420001,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção; a PN de código 21 também falta em dezembro
+BR_CVM_014664,2020-12,C,correcao_v17,515236018.5,515236018.5,1204907724.0,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção; a PN de código 21 também falta em dezembro
+BR_CVM_014664,2021-12,C,correcao_v17,641945913.42,641945913.42,1501272867.6799998,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção; a PN de código 21 também falta em dezembro
+BR_CVM_014664,2023-12,C,correcao_v17,1076462582.3999999,1076462582.3999999,2517898645.2,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção; a PN de código 21 também falta em dezembro
+BR_CVM_014664,2024-12,C,correcao_v17,888653605.86,888654216.96,2078605690.0800002,igual_ao_antes_conferida,nada,"mesma quantidade e preço da mensal antes da correção (105 ações de tesouraria a mais, DFP 2024; diferença relativa 6,9e-7, dentro do TOL 1e-6); a PN de código 21 também falta em dezembro"
+BR_CVM_014664,2025-12,C,correcao_v17,771082596.15,771082596.15,1800598805.9499998,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção; a PN de código 21 também falta em dezembro
+BR_CVM_020478,2022-12,C,unica_A,6666840.0,6666840.0,36855353.16,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_020702,2016-12,C,unica_A,5326141.08,5326141.08,5431920.0,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_021636,2018-12,C,unica_A,250822172.57999998,250822172.57999998,305802496.08,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção
+BR_CVM_023485,2017-12,C,unica_A,4298720956.48,4298720956.48,4293907884.4799995,igual_ao_antes_conferida,nada,mesma quantidade e preço da mensal antes da correção

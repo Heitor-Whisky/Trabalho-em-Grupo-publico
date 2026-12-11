@@ -1,0 +1,145 @@
+"""P13, passo 3: erro_provado_dezembro proposto (camada conferencia_p13_20261211), só as linhas de dezembro com prova. Regra usada: a linha
+dezembro_formacao vale a posição de 31/12 (d = 30/12, a = 30/06 do ano seguinte); documento entregue até 30/06 que descreve 31/12 prova, evento
+datado depois de 31/12 fica fora. antes = me_documental da linha de dezembro (igual nas duas tabelas, conferido); depois = quantidade da posição
+de 31/12 x preço da própria linha de dezembro. Valida com validar_erro_provado sozinho e junto do registro de dezembro do master, com
+ler_erro_provado_dezembro, e na base inteira (finalidade dezembro_formacao): só as linhas propostas mudam, sem divergência nova."""
+import hashlib, json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p13'; S = B / 'saida_p13'; R = S / 'rascunho'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+REG = M / 'data/live/capitalizacao'; CAMADA = 'conferencia_p13_20261211'; K = ['company_id', 'ano_mes']
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+F = json.load(open(S / 'fontes_p13.json', encoding='utf8'))
+COL = {(e['company_id'], e['ano_mes']): e for e in json.load(open(S / 'coleta_p13.json', encoding='utf8'))}
+FREOPEN = Path('C:/motor_execucoes/fre_capital_20261207')
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+def rad(cid, am, i):
+    return next(f['zip_sha256'] for f in COL[(cid, am)]['fre_rad'] if f['id_rad'] == i)
+def aberto(k):  # 'dfp 2017', 'itr 2024' (safras) ou 'fre 2017' (fre_capital_20261207), sha recalculado
+    p = Path(F[k]['arquivo']) if not k.startswith('fre') else FREOPEN / f"fre_cia_aberta_{k[-4:]}.zip"
+    s = sha(p)
+    if k in F: assert s == F[k]['sha256'] or k.startswith('fre'), k
+    return s
+def regsha(cid, am):
+    return [s.strip() for g in COL[(cid, am)]['registro'] for s in g['sha256'].split('|') if s.strip()]
+tabs = {n: pl.read_parquet(p) for n, p in TAB.items()}
+def dez(cid, am):
+    v = [t.filter((c('company_id') == cid) & (c('ano_mes') == am) & (c('finalidade') == 'dezembro_formacao')).row(0, named=True) for t in tabs.values()]
+    assert all(cap._igual(x['me_documental'], v[0]['me_documental'], cap.TOL) for x in v), (cid, am)
+    return v[0]
+P = []
+def prop(cid, am, depois, docs, shas, motivo):
+    d = dez(cid, am)
+    P.append({'company_id': cid, 'ano_mes': am, 'antes': repr(float(d['me_documental'])), 'depois': repr(round(float(depois), 2)),
+              'documento': ' || '.join(docs), 'sha256': ' | '.join(dict.fromkeys(shas)), 'motivo': motivo, 'camada': CAMADA})
+    return d
+# ---- parte A
+cid, am = 'BR_CVM_014133', '2017-12'; d = dez(cid, am); assert (d['p_ON'], d['p_PNA']) == (2.59, 2.9)
+prop(cid, am, 2738293 * 2.59 + 2548997 * 2.90,
+     ['FRE ref 2017 v4 (RAD 70792, entregue 2018-01-03), CapitalSocial: 2.738.293 ON e 2.548.997 PNA integralizadas',
+      'FRE ref 2017 v7 (ID 72752, entregue 2018-03-27), fre_cia_aberta_2017.zip: o aumento para 15.570.168 ON e 14.493.815 PNA foi aprovado em 2018-02-23',
+      'DFP 2017 (ID 72751), dfp_cia_aberta_2017.zip: capital realizado 171.939 mil, sem aumento na DMPL de 2017', 'DFP 2018, dfp_cia_aberta_2018.zip: DMPL 2018 com aumento de 47.338 mil'],
+     [rad(cid, am, '70792'), aberto('fre 2017'), aberto('dfp 2017'), aberto('dfp 2018')],
+     'quantidade_posterior_a_31_12 (conferência P13): a linha de dezembro usa a quantidade do aumento aprovado em 2018-02-23 (FRE 72752); em 31/12/2017 '
+     'o capital era 2.738.293 ON e 2.548.997 PNA (FRE 70792; balanço sem aumento em 2017). depois = quantidade de 31/12 x preço da linha (ON 2,59; PNA 2,90)')
+cid, am = 'BR_CVM_021334', '2011-12'; d = dez(cid, am); assert d['p_ON'] == 3.7
+prop(cid, am, 5217268 * 3.7,
+     ['FRE ref 2011 v5 (RAD 16369, entregue 2012-04-23), CapitalSocial: 5.217.268 ON integralizadas',
+      'FRE ref 2011 v6 (ID 16974, entregue 2012-05-08): 12.414.678 ON por aprovação de 2012-04-30', 'DFP 2011 (ID 15588), dfp_cia_aberta_2011.zip: capital realizado 22.778 mil, sem aumento em 2011'],
+     [rad(cid, am, '16369'), aberto('fre 2011'), aberto('fre 2012'), aberto('dfp 2011')],
+     'quantidade_posterior_a_31_12 (conferência P13): a linha de dezembro usa 12.383.231,46 ON (fracionária, derivada do aumento aprovado em 2012-04-30); '
+     'em 31/12/2011 eram 5.217.268 ON (FRE 16369; balanço sem aumento em 2011). depois = 5.217.268 x 3,70')
+# ---- parte B
+cid, am = 'BR_CVM_011207', '2018-12'; d = dez(cid, am); assert (d['p_ON'], d['p_PN']) == (1.46, 1.63)
+prop(cid, am, 2353000 * 1.46 + 4267000 * 1.63,
+     ['ITR 2018-09-30 (RAD 79326), composição em milhares: 2.353 ON e 4.267 PN (data/audits/v17_20261030/curadoria/capitalizacao/fontes/tcno/79326.zip, a prova do registro mensal)',
+      'FRE ref 2019 v1 (RAD 85175, entregue 2019-06-28): 35.305.085 ON e 64.000.000 PN datadas de 1957, anteriores ao grupamento de 15 para 1',
+      'DFP 2018: capital realizado 14.922 mil em 31/12/2018, igual ao dos ITR de 2018'],
+     regsha(cid, am) + [rad(cid, am, '85175'), aberto('dfp 2018')],
+     'quantidade_anterior_ao_grupamento (conferência P13): a ON da linha de dezembro vem do FRE 85029 (35.305.085, a quantidade antes do grupamento de 15 '
+     'para 1; 35.305.085/15 = 2.353.672); a prova mensal vale para dezembro: 2.353 mil ON e 4.267 mil PN, sem evento até 31/12. depois = o do registro mensal')
+cid, am = 'BR_CVM_014664', '2017-12'; d = dez(cid, am); assert (d['p_PN'], d['tes_PN'], d['q_PN']) == (6.89, 275194.0, 0.0)
+prop(cid, am, d['me_documental'] + (36550360 - 275194) * 6.89,
+     ['FRE ref 2017 (RAD 72584, entregue 2018-03-23) e fre_cia_aberta_2017.zip: capital integralizado 27.266.565 ON e 36.550.360 PN (código 21) desde 2015-04-23, sem mudança até 2018-12-04',
+      'FRE ref 2018 v1 (RAD 75060, entregue 2018-05-25) e v3 (ID 82129, fre_cia_aberta_2018.zip): tesouraria em 31/12/2017 de 5.400 ON e 275.194 PN',
+      'FRE 55660 v5, a prova do registro mensal (data/audits/v17_20261030/curadoria/capitalizacao/fontes/schulz/55660.zip)'],
+     [rad(cid, am, '72584'), rad(cid, am, '75060'), aberto('fre 2017'), aberto('fre 2018')] + regsha(cid, am),
+     'classe_pn_fora_da_soma (conferência P13): a linha de dezembro tem só a ON; a PN de código 21 fica fora, como na mensal. Soma 36.275.166 PN em '
+     'circulação em 31/12/2017 (36.550.360 menos 275.194 em tesouraria) x p_PN 6,89 da própria linha')
+cid, am = 'BR_CVM_014664', '2022-12'; d = dez(cid, am); assert (d['p_PN'], d['tes_PN'], d['q_PN']) == (4.71, 228400.0, 0.0)
+prop(cid, am, d['me_documental'] + (204682016 - 228400) * 4.71,
+     ['DFP 2022 (ID 123555, entregue 2023-02-15), composição em dfp_cia_aberta_2022.zip: 152.692.764 ON e 204.682.016 PN, tesouraria 3.036 ON e 228.400 PN em 31/12/2022'],
+     [aberto('dfp 2022')] + regsha(cid, am),
+     'classe_pn_fora_da_soma (conferência P13): a linha de dezembro tem só a ON; soma 204.453.616 PN em circulação em 31/12/2022 x p_PN 4,71 da própria linha')
+cid, am = 'BR_CVM_016101', '2024-12'; d = dez(cid, am); assert (d['p_ON'], d['tes_ON']) == (1.18, 32913000.0)
+prop(cid, am, (115936297 - 32913) * 1.18,
+     ['DFP 2024 (ID 145879), composição em dfp_cia_aberta_2024.zip: 115.936 mil ON e tesouraria 32.913 (unidades; ITR 1T24 traz 33 mil)',
+      'FRE ref 2024, fre_cia_aberta_2024.zip: 115.936.297 ON integralizadas desde 2024-09-19, sem mudança até 2026', 'ITR 3T24 (143194), a prova do registro mensal'],
+     [aberto('dfp 2024'), aberto('fre 2024')] + regsha(cid, am),
+     'tesouraria_em_unidades_lida_como_milhares (conferência P13): a linha de dezembro tira 32.913.000 ações em vez de 32.913, como a mensal. '
+     'depois = (115.936.297 - 32.913) x 1,18, o do registro mensal')
+cid, am = 'BR_CVM_017973', '2012-12'; d = dez(cid, am); assert d['p_ON'] == 46.25
+prop(cid, am, 133965939 * 46.25,
+     ['FRE 37087 v9 ref 2013 (a prova do registro mensal): AGE de 2012-11-30, 134.351.938 ON e 0 PN; 385.999 ON em tesouraria em 31/12/2012',
+      'FRE ref 2012 v17 (RAD 24013, entregue 2013-01-31): 134.351.938 ON integralizadas em 2012-11-30'],
+     regsha(cid, am) + [rad(cid, am, '24013')],
+     'tesouraria_fracionaria (conferência P13): a linha de dezembro tira 140.028,57 ações (tesouraria antiga dividida pelo grupamento); em 31/12/2012 '
+     'eram 385.999 em tesouraria. depois = 133.965.939 x 46,25, o do registro mensal')
+cid, am = 'BR_CVM_020451', '2016-12'; d = dez(cid, am); assert (d['p_ON'], d['tes_ON']) == (5.45, 16020000.0)
+prop(cid, am, (43769808 - 1580963) * 5.45,
+     ['FRE ref 2016 e ref 2017 (RAD 63467 e 66090; fre_cia_aberta_2016/2017.zip): 43.769.808 ON integralizadas desde 2015-11-09, sem mudança em 2016',
+      'FRE ref 2017 v1 (RAD 66090, entregue 2017-05-30) e v12 (ID 74563): tesouraria em 31/12/2016 de 1.580.963 ON',
+      'FRE 56029 (a prova do registro mensal: o 16.020 do ITR não é quantidade)'],
+     [rad(cid, am, '63467'), rad(cid, am, '66090'), aberto('fre 2016'), aberto('fre 2017')] + regsha(cid, am),
+     'campo_do_formulario_errado (conferência P13): a linha de dezembro tira 16.020.000 ações de tesouraria, lidas do ITR 3T16, onde 16.020 mil é o '
+     'custo em reais da tesouraria (1.371.273 x 9,62 + 209.690 x 13,47 = 16,02 milhões). Em 31/12/2016: 43.769.808 - 1.580.963 = 42.188.845 ON x 5,45')
+cid, am = 'BR_CVM_020931', '2016-12'; d = dez(cid, am); assert d['p_ON'] == 12.15
+prop(cid, am, (239844659 - 4313300) * 12.15,
+     ['FRE ref 2016 v7 (RAD 61636, entregue 2016-12-28): 239.844.659 ON integralizadas em 2016-04-29',
+      'FRE ref 2017 v2 (RAD 66394, entregue 2017-05-31) e v19 (ID 74928, fre_cia_aberta_2017.zip): tesouraria em 31/12/2016 de 4.313.300 ON; o capital cai para 229.860.259 só em 2017-03-20'],
+     [rad(cid, am, '61636'), rad(cid, am, '66394'), aberto('fre 2017')],
+     'quantidade_posterior_a_31_12 (conferência P13): a linha de dezembro usa 229.860.259 ON, a posição de 2017-03-20 (FRE 63797). Em 31/12/2016: '
+     '239.844.659 menos 4.313.300 em tesouraria = 235.531.359 x 12,15. O registro mensal (unica_A) usa a tesouraria do ITR 3T16, 2.740.200')
+cid, am = 'BR_CVM_020931', '2019-12'; d = dez(cid, am); assert d['p_ON'] == 12.84
+assert 485580177 - (89965 + 80000000 + 1872379 + 21258) - 3150000 == 400446575
+prop(cid, am, 400446575 * 12.84,
+     ['FRE ref 2019 v8 (RAD 90085, entregue 2019-12-13): aumento de 2019-12-11 (25.457.250 ON)', 'FRE ref 2019 v14 (RAD 92061, entregue 2020-03-31): 485.580.177 ON em 2020-03-20, '
+      'depois das emissões de 2020 (89.965 + 80.000.000 + 1.872.379 + 21.258)', 'FRE ref 2020 v16 (ID 104710, fre_cia_aberta_2020.zip): tesouraria em 31/12/2019 de 3.150.000 ON'],
+     [rad(cid, am, '90085'), rad(cid, am, '92061'), aberto('fre 2020')] + regsha(cid, am),
+     'quantidade_posterior_a_31_12 (conferência P13): a linha de dezembro usa o ITR 1T20, com a oferta pública de 2020-01-23 (80 milhões de ON). Em '
+     '31/12/2019: 403.596.575 emitidas menos 3.150.000 em tesouraria = 400.446.575 x 12,84, o depois do registro mensal')
+p = pl.DataFrame(P, schema={k: pl.String for k in cap.ERRO_PROVADO_COLUNAS})
+p.write_csv(S / 'erro_provado_dezembro_proposto_p13.csv')
+mestre = cap.ler_erro_provado_dezembro(REG)
+for x in ('sozinha', 'somada'): (R / x).mkdir(parents=True, exist_ok=True)
+p.write_csv(R / 'sozinha' / cap.ERRO_PROVADO_DEZEMBRO); pl.concat([mestre, p]).write_csv(R / 'somada' / cap.ERRO_PROVADO_DEZEMBRO)
+cap.validar_erro_provado(pl.read_csv(S / 'erro_provado_dezembro_proposto_p13.csv', infer_schema_length=0))
+res = {'codigo': 'master 40b1275 (motor_p13)', 'camada': CAMADA, 'linhas': p.height, 'leitor_sozinha': cap.ler_erro_provado_dezembro(R / 'sozinha').height,
+       'leitor_somada': cap.ler_erro_provado_dezembro(R / 'somada').height, 'registro_dezembro_master': mestre.height, 'tabelas': {}}
+reg = cap.ler_erro_provado_dezembro(R / 'somada'); nossas = set(p.select(K).iter_rows())
+dep = {(a, b): float(v) for a, b, v in p.select('company_id', 'ano_mes', 'depois').iter_rows()}
+for n, tab in tabs.items():
+    fix_m, _, div_m, _ = cap.erro_provado_base_inteira(tab, mestre, 'dezembro_formacao')
+    fix, ja, div, _ = cap.erro_provado_base_inteira(tab, reg, 'dezembro_formacao')
+    assert div.height == div_m.height
+    novas = fix.join(fix_m.select(K), on=K, how='anti'); assert set(novas.select(K).iter_rows()) == nossas, novas
+    cur_m, cur = cap.aplicar_base_inteira(tab, fix_m), cap.aplicar_base_inteira(tab, fix)
+    j = cur_m.select(K + ['finalidade', 'me_documental']).join(cur.select(K + ['finalidade', 'me_documental']), on=K + ['finalidade'], suffix='_p')
+    mud = j.filter(~c('me_documental').eq_missing(c('me_documental_p')))
+    assert set(mud.select(K).iter_rows()) == nossas and set(mud['finalidade']) == {'dezembro_formacao'}
+    assert all(cap._igual(v, dep[(a, b)], cap.TOL) for a, b, v in mud.select('company_id', 'ano_mes', 'me_documental_p').iter_rows())
+    res['tabelas'][n] = {'divergentes_master': div_m.height, 'divergentes_com_p13': div.height, 'fix_master': fix_m.height, 'fix_com_p13': fix.height, 'linhas_que_mudam': mud.height}
+q = p.with_columns(c('antes', 'depois').cast(pl.Float64)).with_columns(efeito_pct=c('depois') / c('antes') - 1)
+q.select('company_id', 'ano_mes', 'antes', 'depois', 'efeito_pct').write_csv(S / 'efeito_p13.csv')
+(S / 'validacao_p13.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, default=str)); print(q.select('company_id', 'ano_mes', 'antes', 'depois', 'efeito_pct'))

@@ -1231,9 +1231,12 @@ def test_o_registro_de_dezembro_e_o_da_conferencia_p11():
     reg = cap.ler_erro_provado_dezembro(ROOT / "data/live/capitalizacao")
     p11 = cap.validar_erro_provado(pl.read_csv(ROOT / "data/audits/conferencia_20261209/pc/parte_p11/erro_provado_dezembro_proposto_p11.csv",
                                                infer_schema_length=0))
-    assert reg.rows() == p11.rows()
-    assert reg.select("company_id", "ano_mes", "antes", "depois", "camada").rows() == [
-        ("BR_CVM_008605", "2022-12", "2106325280.0", None, "conferencia_p11_20261211")]
+    p13 = cap.validar_erro_provado(pl.read_csv(ROOT / "data/audits/conferencia_20261209/pc/parte_p13/erro_provado_dezembro_proposto_p13.csv",
+                                               infer_schema_length=0))
+    assert reg.rows() == p11.rows() + p13.rows()  # P13 (11/12/2026): 10 linhas refeitas pela posição de 31/12, com documento entregue até 30/06
+    assert reg.select("company_id", "ano_mes", "antes", "depois", "camada").row(0) == (
+        "BR_CVM_008605", "2022-12", "2106325280.0", None, "conferencia_p11_20261211")
+    assert reg.group_by("camada").len().sort("camada").rows() == [("conferencia_p11_20261211", 1), ("conferencia_p13_20261211", 10)]
 
 
 def test_base_inteira_so_aplica_a_estrutura_depois_da_entrega_do_documento_que_a_prova():
