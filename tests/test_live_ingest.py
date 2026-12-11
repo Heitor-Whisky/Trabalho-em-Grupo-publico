@@ -312,3 +312,43 @@ def test_the_30_11_dictionary_only_adds_line_1_01_02_and_its_feature():
     assert sorted(k for k in new if old.get(k) != new[k]) == ["components", "features", "version"]
     assert new["features"] == old["features"] | {"cash_with_investments": True} and new["version"] != old["version"]
     assert list(ingest.changed_components(old, new)) == ["short_term_investments"]
+
+
+def test_an_equation_that_failed_with_the_document_values_keeps_restricting_what_no_rule_reaches():
+    """Decision of 11/12/2026 (004448, ITR 3T26): with 3.11 and 3.11.01 restricted by rules, 3.11.02 came out available at 0. With the live rule it stays
+    restricted by the attribution, from the date the rules take hold; the bridge that passed stays, and the engine is not touched."""
+    import json as _json
+    import polars as _pl
+    from test_accounting_controls import row, attribution, rule
+    from marketdata.live import ingest as live_ingest
+
+    bridge = [row("3.07", 100), row("3.08", -30), row("3.09", 70), row("3.10", 0)]
+    rows = attribution(70, 65, 0) + bridge
+    rules = []
+    for i, r in enumerate(rows[:2]):
+        x = rule(r, action="restrict")
+        x.pop("corrected_value")
+        x["rule_id"] = f"R{i}"
+        x["evidence_available_date"] = "2021-09-01"
+        rules.append(x)
+    frame = _pl.DataFrame(rows)
+    on = {"reconciliation_before_documentary_rules": live_ingest.RECONCILIATION_BEFORE_RULES}
+    off = live_ingest.accounting_controls(frame, {"rules": rules}, {}, {}, live={})
+    assert off.filter(_pl.col("account_code") == "3.11.02")["analytic_value"][0] == 0
+    out = live_ingest.accounting_controls(frame, {"rules": rules}, {}, {}, live=on)
+    minority = out.filter(_pl.col("account_code") == "3.11.02").row(0, named=True)
+    assert minority["analytic_value"] is None and minority["quality_status"] == "accounting_reconciliation_divergence"
+    assert minority["control_restrictions"] == ["income_attribution"] and minority["control_warnings"] == [live_ingest.JUDGED_BEFORE_RULES]
+    steps = _json.loads(minority["treatment_timeline"])
+    assert [(s["available_date"], s["quality_status"]) for s in steps] == [("2021-08-01", "accounting_reconciliation_divergence"), ("2021-09-01", "accounting_reconciliation_divergence")]
+    assert steps[0]["control_warnings"] == []  # before the rules the engine already restricted it, with no warning
+    assert out.filter(_pl.col("account_code") == "3.11")["quality_status"][0] == "documentary_restriction"
+    assert out.drop("treatment_timeline", "quality_status", "control_restrictions", "control_warnings", "analytic_value", "value_treated",
+                    "effective_normalization_factor").equals(off.drop("treatment_timeline", "quality_status", "control_restrictions", "control_warnings",
+                                                                     "analytic_value", "value_treated", "effective_normalization_factor"))
+    assert out.filter(_pl.col("account_code") != "3.11.02").equals(off.filter(_pl.col("account_code") != "3.11.02"))
+    passed = _pl.DataFrame(attribution(70, 70, 0) + bridge)
+    for x in rules:
+        x["expected_normalized_value"] = "70"
+    assert live_ingest.accounting_controls(passed, {"rules": rules}, {}, {}, live=on).equals(live_ingest.accounting_controls(passed, {"rules": rules}, {}, {}, live={}))
+    assert live_ingest.LIVE_CONTROL_RULES == {}  # off until the controls of every document are done again with it
