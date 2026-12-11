@@ -1,0 +1,102 @@
+"""P12b: erro provado das 10 linhas que a P12 deu como desmentidas pela quantidade (021636 2016-06 a 2017-02, 021490 2016-09), no código e nas
+regras do PR 53 (07be4e1, motor_p12b). Depois = soma, por classe, da quantidade do FRE vigente no fim do mês (capital integralizado, sem tesouraria
+declarada) vezes o preço por ação da unit que o PR 53 dá à classe (liquidez_classe.medir com o composicao_units.json do PR e a COTAHIST inteira):
+a linha registrada não recebe a troca da liquidez (calcular_base_inteira: o erro provado entra em decididas), então o depois já leva o preço da
+unit. Antes: me_documental (igual nas duas tabelas, conferido). Valida com validar_erro_provado sozinho e junto do registro do PR; na base inteira
+(passo 1 + liquidez) confere que só essas linhas mudam e que saem da trava. Saídas em saida_p12b."""
+import csv, hashlib, json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p12b'; S = B / 'saida_p12b'; R = S / 'rascunho'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+REG = M / 'data/live/capitalizacao'; CAMADA = 'conferencia_p12b_20261211'; K = ['company_id', 'ano_mes']
+TRAVA = ('liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite')
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207'); csv.field_size_limit(10**9)
+tr = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+zips = sorted(Path('C:/motor_execucoes/cotahist_20261208').glob('COTAHIST_A20*.ZIP')); zsha = {z.name: sha(z) for z in zips if z.name[-8:-4] in ('2016', '2017')}
+cot = lc.ler_cotahist(zips); regra, units, conf = lc.ler_regra(REG), lc.ler_units(REG), lc.ler_conferidas(REG)
+L = pl.read_csv(B / 'saida_p12/classificacao_p12.csv', infer_schema_length=0).filter(c('classe') == 'desmentida')
+assert L.height == 10
+tabs = {n: pl.read_parquet(p) for n, p in TAB.items()}; classes = {}
+mestre = cap.ler_erro_provado(REG)
+# 2016-06 e 2016-12 da 021636 já estão no registro (unica_A: o aumento de 21/06/2016 com o preço da ON da linha nas duas classes): a linha nova
+# encadeia, com antes = o depois da unica_A (a cadeia do registro vale o último depois); as outras 8 partem do me_documental
+ANT = {(a, b): float(d) for a, b, d in mestre.filter(c('company_id').is_in(['BR_CVM_021636', 'BR_CVM_021490']), c('ano_mes').is_in(['2016-06', '2016-12'])).select('company_id', 'ano_mes', 'depois').iter_rows()}
+for n, t in tabs.items():
+    classes[n], _ = lc.medir(t, cot, regra, units)
+prop, quadro = [], []
+for r in L.sort(K).iter_rows(named=True):
+    cid, am = r['company_id'], r['ano_mes']; fid = r['fre_vigente'].split(' ')[0]; capf = json.loads(r['fre_capital'])
+    shas = json.loads(tr[fid]['trechos_sha256']); nome = next(x for x in shas if x.endswith('.fre__CapitalSocial.xml'))
+    assert sha(RAD / 'trechos' / fid / nome) == shas[nome] and tr[fid]['zip_sha256'] == r['fre_zip_sha256']
+    antes = {n: t.filter((c('company_id') == cid) & (c('ano_mes') == am) & (c('finalidade') == 'mensal'))['me_documental'][0] for n, t in tabs.items()}
+    assert abs(antes['v15_3'] / antes['v2_24_bruta'] - 1) < cap.TOL, (cid, am, antes)
+    dep, det = {}, {}
+    for n in tabs:
+        k = classes[n].filter((c('company_id') == cid) & (c('ano_mes') == am))
+        tot, cl = 0.0, []
+        for x in k.sort('classe').iter_rows(named=True):
+            q = capf['ON'] if x['classe'] == 'ON' else capf['PN']
+            assert x['origem'] == 'passa_a_preco_por_acao_da_unit', x
+            tot += q * x['preco_novo']; cl.append({'classe': x['classe'], 'q_linha': x['q'], 'q_fre': q, 'preco': x['preco_novo'], 'unit': x.get('unit'), 'preco_unit': x['preco_unit'], 'pregao_unit': str(x['pregao_unit'])})
+        assert len(cl) == 2
+        dep[n], det[n] = tot, cl
+    assert abs(dep['v15_3'] / dep['v2_24_bruta'] - 1) < 1e-12
+    cadeia = (cid, am) in ANT
+    if cadeia: antes = {n: ANT[(cid, am)] for n in antes}
+    a, d, cl = antes['v2_24_bruta'], dep['v2_24_bruta'], det['v2_24_bruta']; unit = 'RNEW11' if cid == 'BR_CVM_021636' else 'ALUP11'
+    ano = am[:4]; zc = f'COTAHIST_A{ano}.ZIP'
+    precos = '; '.join(f"{x['classe']}: {x['q_fre']:,.0f} (linha {x['q_linha']:,.2f}) a {x['preco']:.6g}".replace(',', '.') for x in cl)
+    mot = (f"quantidade_desmentida_pelo_documento (conferência P12b, unit {unit} do PR 53): o FRE vigente no fim do mês ({r['fre_vigente']}) traz o capital integralizado "
+           f"aprovado em {capf['aprovacao']}: {capf['ON']:,.0f} ON e {capf['PN']:,.0f} PN, sem tesouraria declarada; ".replace(',', '.')
+           + f"a linha tem outra quantidade. Preço de cada classe: o preço por ação da unit {unit} (fechamento {cl[0]['preco_unit']} no pregão de {cl[0]['pregao_unit']} da COTAHIST, dividido pelas "
+           f"{'3' if unit == 'RNEW11' else '3'} ações da unit), o mesmo que a liquidez da classe do PR 53 dá à linha; a linha registrada não recebe a troca da liquidez. "
+           f"{precos}. Variação {d / a - 1:+.4%}."
+           + (" Encadeia a linha unica_A do mesmo mês, que já trocou a quantidade (aumento de 21/06/2016) mas manteve o preço velho da ON nas duas classes: o antes é o depois dela." if cadeia else ""))
+    prop.append({'company_id': cid, 'ano_mes': am, 'antes': repr(a), 'depois': repr(d),
+                 'documento': f"FRE RAD {r['fre_vigente']}, trecho {nome} (coleta local {RAD.as_posix()}/trechos/{fid}, sem pedido ao RAD) | {zc} (C:/motor_execucoes/cotahist_20261208), pregão da {unit} | sha256 na ordem: zip do RAD {fid}, trecho do capital, {zc}",
+                 'sha256': f"{tr[fid]['zip_sha256']} | {shas[nome]} | {zsha[zc]}", 'motivo': mot, 'camada': CAMADA})
+    quadro.append({'company_id': cid, 'ano_mes': am, 'encadeia_unica_A': cadeia, 'me_documental_tabela': a if not cadeia else tabs['v2_24_bruta'].filter((c('company_id') == cid) & (c('ano_mes') == am) & (c('finalidade') == 'mensal'))['me_documental'][0], 'fre_vigente': r['fre_vigente'], 'antes': a, 'depois': d, 'efeito_reais': d - a, 'efeito_pct': d / a - 1,
+                   'classes': json.dumps(cl, ensure_ascii=False), 'antes_v15_3': antes['v15_3'], 'depois_v15_3': dep['v15_3']})
+p = pl.DataFrame(prop); p.write_csv(S / 'erro_provado_proposto_p12b.csv'); q = pl.DataFrame(quadro); q.write_csv(S / 'quadro_p12b.csv')
+assert set(mestre.join(p.select(K), on=K, how='semi').select(K).iter_rows()) == set(ANT) & set(p.select(K).iter_rows())
+for x in ('sozinha', 'somada'): (R / x).mkdir(parents=True, exist_ok=True)
+p.write_csv(R / 'sozinha' / cap.ERRO_PROVADO); pl.concat([mestre, p]).write_csv(R / 'somada' / cap.ERRO_PROVADO)
+cap.validar_erro_provado(pl.read_csv(S / 'erro_provado_proposto_p12b.csv', infer_schema_length=0))
+res = {'codigo': 'PR 53 07be4e1 (motor_p12b)', 'camada': CAMADA, 'linhas': p.height, 'leitor_sozinha': cap.ler_erro_provado(R / 'sozinha').height,
+       'leitor_somada': cap.ler_erro_provado(R / 'somada').height, 'registro_pr': mestre.height, 'tabelas': {}}
+reg = cap.ler_erro_provado(R / 'somada'); nossas = set(p.select(K).iter_rows()); dep = dict(((a, b), float(v)) for a, b, v in p.select('company_id', 'ano_mes', 'depois').iter_rows())
+for n, tab in tabs.items():
+    fix_m, _, div_m, _ = cap.erro_provado_base_inteira(tab, mestre)
+    fix, ja, div, _ = cap.erro_provado_base_inteira(tab, reg)
+    assert div.height == div_m.height
+    novas = fix.join(fix_m.select(K), on=K, how='anti'); assert set(novas.select(K).iter_rows()) == nossas - set(ANT), novas
+    assert all(r['@correcao'].endswith('unica_A+' + CAMADA) for r in fix.filter(c('company_id') == 'BR_CVM_021636', c('ano_mes').is_in(['2016-06', '2016-12'])).iter_rows(named=True))
+    cur_m, cur = cap.aplicar_base_inteira(tab, fix_m), cap.aplicar_base_inteira(tab, fix)
+    vinte_e_uma = set(pl.read_csv(B / 'saida_p12/linhas_p12.csv', infer_schema_length=0).select(K).iter_rows())
+    j = cur_m.select(K + ['finalidade', 'me_documental']).join(cur.select(K + ['finalidade', 'me_documental']), on=K + ['finalidade'], suffix='_p')
+    mud = j.filter(~c('me_documental').eq_missing(c('me_documental_p')))
+    assert set(mud.select(K).iter_rows()) == nossas and all(cap._igual(v, dep[(a, b)], cap.TOL) for a, b, v in mud.select('company_id', 'ano_mes', 'me_documental_p').iter_rows())
+    t = {}
+    for nome, dd in (('pr', set(fix_m.select(K).iter_rows())), ('pr_e_p12b', set(fix.select(K).iter_rows()))):
+        _, cs = lc.decisoes(classes[n], regra, frozenset(dd), conf)
+        t[nome] = set(cs.filter(c('caso').is_in(TRAVA)).select(K).iter_rows())
+    res['tabelas'][n] = {'divergentes_pr': div_m.height, 'linhas_que_mudam': mud.height, 'trava_pr': len(t['pr']), 'trava_com_p12b': len(t['pr_e_p12b']),
+                         'saem_da_trava': sorted(t['pr'] - t['pr_e_p12b']), 'entram_na_trava': sorted(t['pr_e_p12b'] - t['pr']),
+                         'das_21_da_p12_na_trava_com_o_registro_do_pr': len(vinte_e_uma & t['pr']), 'das_21_ja_decididas_pelo_registro': sorted(vinte_e_uma - t['pr'])}
+    assert t['pr'] - t['pr_e_p12b'] == nossas - set(ANT) and not (t['pr_e_p12b'] - t['pr']) and not (set(ANT) & t['pr'])
+(S / 'validacao_p12b.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps({k: v for k, v in res.items()}, ensure_ascii=False, default=str)[:1500])
+print(q.select('company_id', 'ano_mes', 'antes', 'depois', 'efeito_reais', 'efeito_pct'))

@@ -64,3 +64,5 @@
 - só essa linha muda.
 
 **Não apliquei nada:** fica para a decisão.
+
+**Errata (P12b, 11/12/2026):** as contagens da trava acima foram medidas sem o registro do erro provado em `decididas`. Com o registro e as conferidas do PR 53 (07be4e1), das 21 linhas novas ficam 18 na trava: a 2016-05 sai pela conferida, e a 2016-06 e a 2016-12 pela `unica_A`. A trava é de 59 na v15.3 e 61 na 2.24 bruta. Ver `../parte_p12b/LEIA_ME.md`.

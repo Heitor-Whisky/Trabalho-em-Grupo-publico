@@ -1,0 +1,122 @@
+{
+ "codigo": "PR 53 07be4e1 (motor_p12b)",
+ "camada": "conferencia_p12b_20261211",
+ "linhas": 10,
+ "leitor_sozinha": 10,
+ "leitor_somada": 434,
+ "registro_pr": 424,
+ "tabelas": {
+  "v15_3": {
+   "divergentes_pr": 3,
+   "linhas_que_mudam": 10,
+   "trava_pr": 59,
+   "trava_com_p12b": 51,
+   "saem_da_trava": [
+    [
+     "BR_CVM_021490",
+     "2016-09"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-07"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-08"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-09"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-10"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-11"
+    ],
+    [
+     "BR_CVM_021636",
+     "2017-01"
+    ],
+    [
+     "BR_CVM_021636",
+     "2017-02"
+    ]
+   ],
+   "entram_na_trava": [],
+   "das_21_da_p12_na_trava_com_o_registro_do_pr": 18,
+   "das_21_ja_decididas_pelo_registro": [
+    [
+     "BR_CVM_021636",
+     "2016-05"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-06"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-12"
+    ]
+   ]
+  },
+  "v2_24_bruta": {
+   "divergentes_pr": 4,
+   "linhas_que_mudam": 10,
+   "trava_pr": 61,
+   "trava_com_p12b": 53,
+   "saem_da_trava": [
+    [
+     "BR_CVM_021490",
+     "2016-09"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-07"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-08"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-09"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-10"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-11"
+    ],
+    [
+     "BR_CVM_021636",
+     "2017-01"
+    ],
+    [
+     "BR_CVM_021636",
+     "2017-02"
+    ]
+   ],
+   "entram_na_trava": [],
+   "das_21_da_p12_na_trava_com_o_registro_do_pr": 18,
+   "das_21_ja_decididas_pelo_registro": [
+    [
+     "BR_CVM_021636",
+     "2016-05"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-06"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-12"
+    ]
+   ]
+  }
+ }
+}
