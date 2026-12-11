@@ -1,0 +1,10 @@
+{
+ "v15_3": {
+  "completa": false,
+  "parada": "erro_provado.csv: 3 linhas do registro não batem com a linha-base nova (nem o antes nem o depois, ou sem a linha na base), por exemplo [('BR_CVM_023574', '2026-10', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_025534', '2026-10', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_016101', '2026-10', 'valor_da_base_nao_e_antes_nem_depois')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t1_20261211\\saida\\bi_teste_v15_3.erro_provado_divergente.csv)"
+ },
+ "v2_24_bruta": {
+  "completa": false,
+  "parada": "erro_provado.csv: 4 linhas do registro não batem com a linha-base nova (nem o antes nem o depois, ou sem a linha na base), por exemplo [('BR_CVM_021148', '2026-09', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_014320', '2016-09', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_023485', '2017-06', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_023485', '2017-09', 'valor_da_base_nao_e_antes_nem_depois')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t1_20261211\\saida\\bi_teste_v2_24_bruta.erro_provado_divergente.csv)"
+ }
+}

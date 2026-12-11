@@ -1,0 +1,53 @@
+[conferir 15:34:32] trabalho pesado em curso: atualizar rodar rodada5 (pid 6624, desde 2026-12-11T15:23:47); uma conferência ou rodada por vez: esperando a vez
+registro do master: 444 linhas; 104 tratam da tesouraria; 0 tesouraria_conferida
+v15_3 suspeitas 682 pendentes 669 docs 146 cias 28 | P16: 669 146
+v2_24_bruta suspeitas 689 pendentes 676 docs 153 cias 28 | P16: 676 153
+união: documentos-classe 160 documentos 153 companhias 28
+[conferir] fim: código 0, pico 0.36 GB (teto 4.0 GB), 3.3 s
+alvos 189 companhias 28
+documentos no índice 124194 cnpjs 28
+séries 53 pregões 104024 fatcot != 1: [('CEGRACNOR', 1000)]
+observações do FRE 4617
+shape: (7, 3)
+┌──────────┬──────────────────────────┬─────┐
+│ papel    ┆ veredito                 ┆ len │
+│ ---      ┆ ---                      ┆ --- │
+│ str      ┆ str                      ┆ u32 │
+╞══════════╪══════════════════════════╪═════╡
+│ suspeito ┆ certa                    ┆ 111 │
+│ suspeito ┆ escala_trocada           ┆ 9   │
+│ suspeito ┆ outra_causa              ┆ 3   │
+│ suspeito ┆ sem_prova                ┆ 37  │
+│ vizinho  ┆ certa                    ┆ 15  │
+│ vizinho  ┆ escala_trocada_contraria ┆ 5   │
+│ vizinho  ┆ sem_prova                ┆ 9   │
+└──────────┴──────────────────────────┴─────┘
+[conferir] fim: código 0, pico 1.22 GB (teto 4.0 GB), 3750.6 s
+documentos FRE refeitos 15 observações novas 315
+observações marcadas 0
+shape: (14, 4)
+┌──────────┬──────────────────────────┬──────────────────────────┬─────┐
+│ papel    ┆ veredito_passo1          ┆ veredito                 ┆ len │
+│ ---      ┆ ---                      ┆ ---                      ┆ --- │
+│ str      ┆ str                      ┆ str                      ┆ u32 │
+╞══════════╪══════════════════════════╪══════════════════════════╪═════╡
+│ suspeito ┆ certa                    ┆ certa                    ┆ 107 │
+│ suspeito ┆ certa                    ┆ sem_prova                ┆ 4   │
+│ suspeito ┆ escala_trocada           ┆ escala_trocada           ┆ 5   │
+│ suspeito ┆ escala_trocada           ┆ outra_causa              ┆ 1   │
+│ suspeito ┆ escala_trocada           ┆ sem_prova                ┆ 3   │
+│ …        ┆ …                        ┆ …                        ┆ …   │
+│ vizinho  ┆ certa                    ┆ sem_prova                ┆ 1   │
+│ vizinho  ┆ escala_trocada_contraria ┆ escala_trocada_contraria ┆ 5   │
+│ vizinho  ┆ sem_prova                ┆ certa                    ┆ 3   │
+│ vizinho  ┆ sem_prova                ┆ escala_trocada_contraria ┆ 1   │
+│ vizinho  ┆ sem_prova                ┆ sem_prova                ┆ 5   │
+└──────────┴──────────────────────────┴──────────────────────────┴─────┘
+[conferir] fim: código 0, pico 0.11 GB (teto 4.0 GB), 4.1 s
+conferidas 136 linhas propostas 17 fora 638
+v15_3 {"registro": {"fix_master": 309, "fix_somado": 326, "fix_das_propostas": 17, "divergentes_master": 3, "divergentes_somado": 3, "divergentes_novas": 0}, "trava": {"para": true, "linhas": 188, "documentos": 12, "companhias": 6}, "base_inteira": {"completa": false, "parada": "tesouraria em escala trocada: 188 linhas mensais (12 documentos) usam tesouraria suspeita sem erro provado nem tesouraria_conferida, por exemplo [('BR_CVM_002437', '129797'), ('BR_CVM_002437', '131880'), ('BR_CVM_002437', '134729'), ('BR_CVM_002437', '136783'), ('BR_CVM_002437', '140307')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t1_20261211\\saida\\bi_v15_3.tesouraria_escala_suspeita.csv)"}}
+v2_24_bruta {"registro": {"fix_master": 434, "fix_somado": 451, "fix_das_propostas": 17, "divergentes_master": 4, "divergentes_somado": 4, "divergentes_novas": 0}, "trava": {"para": true, "linhas": 188, "documentos": 12, "companhias": 6}, "base_inteira": {"completa": false, "parada": "tesouraria em escala trocada: 188 linhas mensais (12 documentos) usam tesouraria suspeita sem erro provado nem tesouraria_conferida, por exemplo [('BR_CVM_002437', '129797'), ('BR_CVM_002437', '131880'), ('BR_CVM_002437', '134729'), ('BR_CVM_002437', '136783'), ('BR_CVM_002437', '140307')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t1_20261211\\saida\\bi_v2_24_bruta.tesouraria_escala_suspeita.csv)"}}
+[conferir] fim: código 0, pico 1.34 GB (teto 4.0 GB), 13.4 s
+v15_3 {'completa': False, 'parada': "erro_provado.csv: 3 linhas do registro não batem com a linha-base nova (nem o antes nem o depois, ou sem a linha na base), por exemplo [('BR_CVM_023574', '2026-10', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_025534', '2026-10', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_016101', '2026-10', 'valor_da_base_nao_e_antes_nem_depois')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t1_20261211\\saida\\bi_teste_v15_3.erro_provado_divergente.csv)"}
+v2_24_bruta {'completa': False, 'parada': "erro_provado.csv: 4 linhas do registro não batem com a linha-base nova (nem o antes nem o depois, ou sem a linha na base), por exemplo [('BR_CVM_021148', '2026-09', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_014320', '2016-09', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_023485', '2017-06', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_023485', '2017-09', 'valor_da_base_nao_e_antes_nem_depois')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t1_20261211\\saida\\bi_teste_v2_24_bruta.erro_provado_divergente.csv)"}
+[conferir] fim: código 0, pico 1.28 GB (teto 4.0 GB), 11.3 s

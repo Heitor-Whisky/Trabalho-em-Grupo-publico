@@ -1,0 +1,225 @@
+{
+ "nota": "Documentos certos na conferência T1 só pela composição do capital (vizinhos ITR/DFP na mesma grandeza), sem balanço nem FRE datado que separe as duas leituras: ficam fora de tesouraria_conferida até a leitura da nota explicativa (conferência T2).",
+ "documentos": [
+  {
+   "company_id": "BR_CVM_002437",
+   "documento": "141372",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 6.842.000 de 280.088.000 emitidas (2.443%), ITR 141372 v2 ref 2024-06-30 entregue 2024-08-22; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v2) dá 6842.0 de 280088.0; (2) balanço (ambos): ITR ref 2024-06-30 v2 ind, 2.03.02.05 Ações em Tesouraria -2110286.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 2.110.286.000,00, custo médio R$ 37.34 por ação como está e R$ 42.48 na alternativa, faixa de R$ 5.08 a 297 (séries AXIAACNOR|AXIAACNPA|AXIAACNPB|AXIAACNPC|ELETACNOR|ELETACNPA|ELETACNPB, COTAHIST desde 2019-07-02, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 49830b15019274f9b279a2e7b42c3e0e513df768f5766d2d15fcb908da811fd6 | 5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9 | 86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f | b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705 | a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8 | ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e | 96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+  },
+  {
+   "company_id": "BR_CVM_002437",
+   "documento": "142618",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 6.842.000 de 280.088.000 emitidas (2.443%), ITR 142618 v1 ref 2024-09-30 entregue 2024-11-06; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 6842.0 de 280088.0; (2) balanço (ambos): ITR ref 2024-09-30 v1 ind, 2.03.02.05 Ações em Tesouraria -2176507.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 2.176.507.000,00, custo médio R$ 37.38 por ação como está e R$ 42.36 na alternativa, faixa de R$ 5.08 a 297 (séries AXIAACNOR|AXIAACNPA|AXIAACNPB|AXIAACNPC|ELETACNOR|ELETACNPA|ELETACNPB, COTAHIST desde 2019-10-02, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 49830b15019274f9b279a2e7b42c3e0e513df768f5766d2d15fcb908da811fd6 | 5170d3f8f079c3306424b36c2fae9b467391f8fa37d16d389f487b4c5c28edb9 | 86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f | b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705 | a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8 | ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e | 96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+  },
+  {
+   "company_id": "BR_CVM_002437",
+   "documento": "145424",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 7.241.000 de 280.088.000 emitidas (2.585%), DFP 145424 v2 ref 2024-12-31 entregue 2025-03-16; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v2) dá 7241.0 de 280088.0; (2) balanço (ambos): DFP ref 2024-12-31 v2 ind, 2.03.02.05 Ações em Tesouraria -2223011.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 2.223.011.000,00, custo médio R$ 37.38 por ação como está e R$ 42.56 na alternativa, faixa de R$ 5.08 a 297 (séries AXIAACNOR|AXIAACNPA|AXIAACNPB|AXIAACNPC|ELETACNOR|ELETACNPA|ELETACNPB, COTAHIST desde 2020-01-02, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: ddf81280f2d6e9b1090121ba41b695cd2dd1f87ce5d1a28d58969fd36d2e8c76 | 86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f | b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705 | a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8 | ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e | 96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172"
+  },
+  {
+   "company_id": "BR_CVM_002437",
+   "documento": "147690",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 7.241.000 de 280.088.314 emitidas (2.585%), ITR 147690 v2 ref 2025-03-31 entregue 2025-05-14; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v2) dá 7241.0 de 280088.0; (2) balanço (ambos): ITR ref 2025-03-31 v2 ind, 2.03.02.05 Ações em Tesouraria -2223011.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 2.223.011.000,00, custo médio R$ 37.48 por ação como está e R$ 42.68 na alternativa, faixa de R$ 6.883 a 297 (séries AXIAACNOR|AXIAACNPA|AXIAACNPB|AXIAACNPC|ELETACNOR|ELETACNPA|ELETACNPB, COTAHIST desde 2020-04-01, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 6df2922b90783a5e65314c3e48f3acde34564854f050ea7dd0433bffb0a99f1b | 86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f | b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705 | a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8 | ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e | 96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+  },
+  {
+   "company_id": "BR_CVM_002437",
+   "documento": "150691",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 7.241.000 de 280.088.000 emitidas (2.585%), ITR 150691 v1 ref 2025-06-30 entregue 2025-08-06; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 7241.0 de 280088.0; (2) balanço (ambos): ITR ref 2025-06-30 v1 ind, 2.03.02.05 Ações em Tesouraria -2222635.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 2.222.635.000,00, custo médio R$ 37.38 por ação como está e R$ 42.56 na alternativa, faixa de R$ 9.103 a 297 (séries AXIAACNOR|AXIAACNPA|AXIAACNPB|AXIAACNPC|ELETACNOR|ELETACNPA|ELETACNPB, COTAHIST desde 2020-07-01, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 6df2922b90783a5e65314c3e48f3acde34564854f050ea7dd0433bffb0a99f1b | 86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f | b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705 | a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8 | ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e | 96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+  },
+  {
+   "company_id": "BR_CVM_002437",
+   "documento": "152697",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 7.367.000 de 280.088.000 emitidas (2.63%), ITR 152697 v1 ref 2025-09-30 entregue 2025-11-05; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 7367.0 de 280088.0; (2) balanço (ambos): ITR ref 2025-09-30 v1 ind, 2.03.02.05 Ações em Tesouraria -2252578.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 2.252.578.000,00, custo médio R$ 37.44 por ação como está e R$ 42.66 na alternativa, faixa de R$ 9.103 a 297 (séries AXIAACNOR|AXIAACNPA|AXIAACNPB|AXIAACNPC|ELETACNOR|ELETACNPA|ELETACNPB, COTAHIST desde 2020-10-01, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 6df2922b90783a5e65314c3e48f3acde34564854f050ea7dd0433bffb0a99f1b | 86442168939b9da7b3cc1ec1662c333ee5ab4c75f2be1865b5bf55ba4c52168f | b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705 | a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8 | ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e | 96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+  },
+  {
+   "company_id": "BR_CVM_002437",
+   "documento": "160191",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 15.799.000 de 606.231.000 emitidas (2.606%), ITR 160191 v1 ref 2026-06-30 entregue 2026-08-05; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 15799.0 de 606231.0; (2) balanço (ambos): ITR ref 2026-06-30 v1 ind, 2.03.02.05 Ações em Tesouraria -3003436.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 3.003.436.000,00, custo médio R$ 39.58 por ação como está e R$ 49.98 na alternativa, faixa de R$ 9.813 a 297 (séries AXIAACNOR|AXIAACNPA|AXIAACNPB|AXIAACNPC|ELETACNOR|ELETACNPA|ELETACNPB, COTAHIST desde 2021-07-01, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500 | b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705 | a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8 | ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e | 96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d | 3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+  },
+  {
+   "company_id": "BR_CVM_002437",
+   "documento": "161996",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 8.343.000 de 260.456.382 emitidas (3.203%), ITR 161996 v1 ref 2026-09-30 entregue 2026-11-04; (1) composição (como_esta): 4 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 8343.0 de 457522.0; (2) balanço (ambos): ITR ref 2026-09-30 v1 ind, 2.03.02.05 Ações em Tesouraria -2113510.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 2.113.510.000,00, custo médio R$ 40.11 por ação como está e R$ 47.65 na alternativa, faixa de R$ 9.813 a 297 (séries AXIAACNOR|AXIAACNPA|AXIAACNPB|AXIAACNPC|ELETACNOR|ELETACNPA|ELETACNPB, COTAHIST desde 2021-10-01, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500 | b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705 | a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8 | ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e | 96a003d10fab0fa2ace0c64cdc2b892b4c111adf9da8e538aa0b28437bd2a172 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d | 3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "documento": "101036",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 107.000 de 686.000 emitidas (15.6%), DFP 101036 v1 ref 2020-12-31 entregue 2021-03-18; (1) composição (como_esta): 6 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 107.0 de 686.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva) || classe PN: tesouraria 217.000 de 1.372.000 emitidas (15.82%), DFP 101036 v1 ref 2020-12-31 entregue 2021-03-18; (1) composição (como_esta): 6 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 217.0 de 1372.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "documento": "104051",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 107.000 de 686.000 emitidas (15.6%), ITR 104051 v1 ref 2021-03-31 entregue 2021-05-13; (1) composição (como_esta): 6 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 107.0 de 686.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva) || classe PN: tesouraria 217.000 de 1.372.000 emitidas (15.82%), ITR 104051 v1 ref 2021-03-31 entregue 2021-05-13; (1) composição (como_esta): 6 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 217.0 de 1372.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "documento": "107588",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 107.000 de 686.000 emitidas (15.6%), ITR 107588 v1 ref 2021-06-30 entregue 2021-08-12; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 107.0 de 686.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva) || classe PN: tesouraria 217.000 de 1.372.000 emitidas (15.82%), ITR 107588 v1 ref 2021-06-30 entregue 2021-08-12; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 217.0 de 1372.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "documento": "109735",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 107.000 de 686.000 emitidas (15.6%), ITR 109735 v1 ref 2021-09-30 entregue 2021-11-11; (1) composição (como_esta): 4 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 107.0 de 686.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva) || classe PN: tesouraria 217.000 de 1.372.000 emitidas (15.82%), ITR 109735 v1 ref 2021-09-30 entregue 2021-11-11; (1) composição (como_esta): 4 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 217.0 de 1372.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "documento": "94067",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 107.000 de 686.000 emitidas (15.6%), ITR 94067 v1 ref 2020-03-31 entregue 2020-06-17; (1) composição (como_esta): 4 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 107.0 de 686.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva) || classe PN: tesouraria 217.000 de 1.372.000 emitidas (15.82%), ITR 94067 v1 ref 2020-03-31 entregue 2020-06-17; (1) composição (como_esta): 4 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 217.0 de 1372.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "documento": "96545",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 107.000 de 686.000 emitidas (15.6%), ITR 96545 v1 ref 2020-06-30 entregue 2020-08-27; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 107.0 de 686.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva) || classe PN: tesouraria 217.000 de 1.372.000 emitidas (15.82%), ITR 96545 v1 ref 2020-06-30 entregue 2020-08-27; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 217.0 de 1372.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+  },
+  {
+   "company_id": "BR_CVM_011991",
+   "documento": "98614",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 107.000 de 686.000 emitidas (15.6%), ITR 98614 v1 ref 2020-09-30 entregue 2020-11-16; (1) composição (como_esta): 6 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 107.0 de 686.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva) || classe PN: tesouraria 217.000 de 1.372.000 emitidas (15.82%), ITR 98614 v1 ref 2020-09-30 entregue 2020-11-16; (1) composição (como_esta): 6 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 217.0 de 1372.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "102427",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), DFP 102427 v1 ref 2020-12-31 entregue 2021-03-30; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "104414",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.637.732 emitidas (4.701%), ITR 104414 v1 ref 2021-03-31 entregue 2021-05-17; (1) composição (como_esta): 6 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "107979",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 107979 v1 ref 2021-06-30 entregue 2021-08-16; (1) composição (como_esta): 7 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "110090",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 110090 v1 ref 2021-09-30 entregue 2021-11-13; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "111920",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), DFP 111920 v2 ref 2021-12-31 entregue 2022-02-22; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v2) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "115093",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.637.732 emitidas (4.701%), ITR 115093 v1 ref 2022-03-31 entregue 2022-05-13; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 0a929545062110edd1e94e4e887a898626bba76efa25cafb41e80b128eef5743"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "119710",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 119710 v1 ref 2022-06-30 entregue 2022-08-12; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 0a929545062110edd1e94e4e887a898626bba76efa25cafb41e80b128eef5743"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "121849",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 121849 v1 ref 2022-09-30 entregue 2022-11-11; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 0a929545062110edd1e94e4e887a898626bba76efa25cafb41e80b128eef5743"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "123872",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), DFP 123872 v1 ref 2022-12-31 entregue 2023-03-06; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "126621",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.637.732 emitidas (4.701%), ITR 126621 v1 ref 2023-03-31 entregue 2023-05-15; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 796960808c11cee1741a2a881a139777f13ce53f71710706cf6c31f8cd4b6b8a"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "130232",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 130232 v1 ref 2023-06-30 entregue 2023-08-12; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 796960808c11cee1741a2a881a139777f13ce53f71710706cf6c31f8cd4b6b8a"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "132492",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 132492 v1 ref 2023-09-30 entregue 2023-11-14; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 796960808c11cee1741a2a881a139777f13ce53f71710706cf6c31f8cd4b6b8a"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "134556",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), DFP 134556 v1 ref 2023-12-31 entregue 2024-03-08; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 8a1d3fcbe713bb6ea7dbb028605f9a83ee2a94e4157d3b198e04732ad22705ec"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "137494",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.637.732 emitidas (4.701%), ITR 137494 v1 ref 2024-03-31 entregue 2024-05-15; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 49830b15019274f9b279a2e7b42c3e0e513df768f5766d2d15fcb908da811fd6"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "140864",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 140864 v1 ref 2024-06-30 entregue 2024-08-13; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 49830b15019274f9b279a2e7b42c3e0e513df768f5766d2d15fcb908da811fd6"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "142800",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 142800 v1 ref 2024-09-30 entregue 2024-11-08; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 49830b15019274f9b279a2e7b42c3e0e513df768f5766d2d15fcb908da811fd6"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "145237",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), DFP 145237 v1 ref 2024-12-31 entregue 2025-03-10; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: ddf81280f2d6e9b1090121ba41b695cd2dd1f87ce5d1a28d58969fd36d2e8c76"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "147639",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.637.732 emitidas (4.701%), ITR 147639 v1 ref 2025-03-31 entregue 2025-05-14; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 6df2922b90783a5e65314c3e48f3acde34564854f050ea7dd0433bffb0a99f1b"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "151218",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 151218 v1 ref 2025-06-30 entregue 2025-08-14; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 6df2922b90783a5e65314c3e48f3acde34564854f050ea7dd0433bffb0a99f1b"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "153264",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 153264 v1 ref 2025-09-30 entregue 2025-11-14; (1) composição (como_esta): 8 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 6df2922b90783a5e65314c3e48f3acde34564854f050ea7dd0433bffb0a99f1b"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "155814",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), DFP 155814 v1 ref 2025-12-31 entregue 2026-03-30; (1) composição (como_esta): 7 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: d8624b54b2ab2f4963b3b3f3ddc8b159b4e5c9216d9788f711148c8570da31f8"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "157500",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.637.732 emitidas (4.701%), ITR 157500 v1 ref 2026-03-31 entregue 2026-05-15; (1) composição (como_esta): 6 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "160771",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.637.732 emitidas (4.701%), ITR 160771 v1 ref 2026-06-30 entregue 2026-08-14; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "162677",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 162677 v1 ref 2026-09-30 entregue 2026-11-16; (1) composição (como_esta): 4 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500"
+  },
+  {
+   "company_id": "BR_CVM_016616",
+   "documento": "98527",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe ON: tesouraria 12.206.000 de 259.638.000 emitidas (4.701%), ITR 98527 v1 ref 2020-09-30 entregue 2020-11-13; (1) composição (como_esta): 4 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 12206.0 de 259638.0; (2) balanço: sem_conta; (3) FRE (sem_observacao_decisiva). sha256: 4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+  },
+  {
+   "company_id": "BR_CVM_027910",
+   "documento": "155642",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 13.701.500 de 149.005.540 emitidas (9.195%), DFP 155642 v1 ref 2025-12-31 entregue 2026-03-24; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 13701500.0 de 149005540.0; (2) balanço (nenhum): DFP ref 2025-12-31 v1 ind, 2.03.02.05 Ações em Tesouraria -4247.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 4.247.000,00, custo médio R$ 0.1585 por ação como está e R$ 0.324 na alternativa, faixa de R$ 3.027 a 72 (séries OBTCACNOR, COTAHIST desde 2025-10-07, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: d8624b54b2ab2f4963b3b3f3ddc8b159b4e5c9216d9788f711148c8570da31f8 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+  },
+  {
+   "company_id": "BR_CVM_027910",
+   "documento": "157669",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 13.705.000 de 149.005.540 emitidas (9.198%), ITR 157669 v1 ref 2026-03-31 entregue 2026-05-15; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 13705000.0 de 149005540.0; (2) balanço (nenhum): ITR ref 2026-03-31 v1 ind, 2.03.02.05 Ações em Tesouraria -6429.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 6.429.000,00, custo médio R$ 0.2374 por ação como está e R$ 0.4803 na alternativa, faixa de R$ 2.05 a 72 (séries OBTCACNOR, COTAHIST desde 2025-10-07, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d | 3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+  },
+  {
+   "company_id": "BR_CVM_027910",
+   "documento": "160730",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 13.705.000 de 149.005.540 emitidas (9.198%), ITR 160730 v1 ref 2026-06-30 entregue 2026-08-14; (1) composição (como_esta): 5 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 13705000.0 de 149005540.0; (2) balanço (nenhum): ITR ref 2026-06-30 v1 ind, 2.03.02.05 Ações em Tesouraria -34377.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 34.377.000,00, custo médio R$ 1.088 por ação como está e R$ 1.919 na alternativa, faixa de R$ 1.95 a 72 (séries OBTCACNOR, COTAHIST desde 2025-10-07, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d | 3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+  },
+  {
+   "company_id": "BR_CVM_027910",
+   "documento": "162510",
+   "motivo": "tesouraria conferida (conferência T1, 11/12/2026): a quantidade em tesouraria está certa como está; classe PN: tesouraria 10.701.500 de 146.005.540 emitidas (7.33%), ITR 162510 v1 ref 2026-09-30 entregue 2026-11-13; (1) composição (como_esta): 3 ITR/DFP vizinhos a até 366 dias na mesma grandeza, 0 na alternativa; a linha do próprio documento no CSV (v1) dá 10701500.0 de 146005540.0; (2) balanço (ambos): ITR ref 2026-09-30 v1 ind, 2.03.02.05 Ações em Tesouraria -79978.0 MIL | 2.03.04.09 Ações em Tesouraria 0.0 MIL; R$ 79.978.000,00, custo médio R$ 4.996 por ação como está e R$ 15.04 na alternativa, faixa de R$ 1.95 a 72 (séries OBTCACNOR, COTAHIST desde 2025-10-07, FATCOT 1); (3) FRE (sem_observacao_decisiva). sha256: 0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500 | 6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d | 3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+  }
+ ]
+}

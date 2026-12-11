@@ -115,3 +115,154 @@ O efeito vem quase todo do preço. O antes usa o último negócio da ON, pouco n
   - 3 linhas de KROT ficam como já decididas.
 
 **A proposta final de units é `proposta_composicao_units_q1_6.json`:** VVAR11, CPLE11, TAEE11, KROT11, ABRE11 e STBP11, com `entrega` e `fim`. O fim é a entrega do documento que encerra a unit: comunicado ao mercado ou ata da AGE no IPE, ou o FRE da ABRE11. A TAEE11 segue negociando e fica sem fim.
+
+## Passo 4: Americel 2010-12 e o preço carregado (ramo 48d8db2 contra o master e1ca0abb)
+
+**Como rodei.** O código do ramo `claude/project-thread-4cfjjs` (48d8db2, regra `liquidez_classe_20261211b`) e o do master (e1ca0abb) foram extraídos por `git archive` em `motor_q1b` e `motor_q1m`. Usei a COTAHIST inteira de 2009 a 2026 e as duas tabelas, tudo pelo `conferir --teto 4`. Os scripts são cópias dos da P17b: `q1_4_giro.py`, `q1_4_comparar.py`, `q1_4b_base_inteira.py` e `q1_4c_comparar.py`. As saídas estão em `passo4/`. O pico de memória foi de 1,47 GB.
+
+**1. O giro sobre a linha-base, sem decididas** (`passo4/giro_ramo_vs_master.json`):
+
+| | v15.3 | 2.24 bruta |
+|---|---:|---:|
+| linhas julgadas no master | 53.735 | 54.014 |
+| linhas julgadas no ramo | 53.996 | 54.275 |
+| passam a ser julgadas | 261 | 261 |
+| motivo anterior "sem série" | 222 | 222 |
+| motivo anterior "classe sem série na janela" | 39 | 39 |
+| entre as novas: acima do mínimo | 259 | 259 |
+| entre as novas: viram NA | **2** | **2** |
+| deixam de ser julgadas | 0 | 0 |
+
+- **As duas NA novas são as esperadas:** Americel (016195) 2010-12, mensal e dezembro_formacao.
+  - A ON carrega 19,79, o último negócio da AMCE3, de 04/11/2010.
+  - A AMCE3 negociou R$ 264,7 mil em 2010, contra um valor de mercado da linha de R$ 422,8 bi. O giro é de 0,00006%, abaixo do mínimo de 0,001%.
+  - As classes PNA e PNB não têm série nem volume.
+  - É o mesmo quadro das 22 linhas da Americel de 2011-01 a 2012-09, que já ficavam NA na P17b.
+- **Nenhuma outra linha líquida vira NA.**
+- **Outras 30 linhas** continuam sem julgamento e só trocam o motivo: de "sem série" para "outra série do emissor negociada" ou "unit negociada". Com o preço carregado a série passa a casar, e a linha cai no filtro seguinte.
+
+**2. A base inteira, ramo contra master** (`passo4/diferencas_ramo_master.json`), como na P17b:
+- **Linhas que mudam:** só 2 em cada tabela, as duas da Americel em 2010-12. As duas passam a ser `liquidez_giro` com valor NA, e não tinham correção no master.
+- **Nada mais muda.** As linhas já decididas que o giro não toca são 24 na v15.3 e 26 na 2.24, as mesmas nos dois códigos.
+- **Duas paradas de controle,** iguais nos dois códigos. O comando oficial parou na tesouraria em escala trocada, com 669 linhas na v15.3 e 676 na 2.24, como na P17b. A base inteira rodou pelo `calcular_base_inteira` com essa parada e a divergência do registro anotadas, e não interrompidas.
+- **Pico de memória:** de 1,26 a 1,47 GB por execução.
+
+## Passo 5: regra A (ação emitida conta desde a homologação). Triagem e o caso 008605
+
+A regra é do pesquisador, de 11/12/2026, no cartão "Conta, desde a homologação". Toda ação emitida conta, paga ou não. Está errada a linha com data anterior à homologação que já conta as ações do aumento.
+
+### 5a. Triagem (`q1_5_regra_a.py`, pelo `conferir`, pico 0,23 GB)
+
+A triagem só seleciona. A prova é a ata no IPE, lida caso a caso. Ela segue três passos:
+
+1. **Saltos.** Em cada tabela e finalidade, procuro o mês em que a quantidade total da linha sobe em relação à linha anterior. Achei 6.151 saltos na v15.3 e 6.210 na 2.24.
+2. **Aumentos.** Caso o salto com um aumento do quadro 17.2 do FRE (dados abertos, todas as versões) que emite ações e foi deliberado até o fim do mês do salto, no máximo 13 meses antes. O salto não pode passar da quantidade do aumento. Deu 1.836 saltos casados por tabela.
+3. **Homologação.** No índice do IPE, pego o primeiro documento da companhia com "homolog" no assunto, entre a deliberação e 18 meses depois. Se ele é posterior ao fim do mês do salto, o salto é candidato.
+
+| classe (v15.3; a 2.24 é quase igual) | saltos |
+|---|---:|
+| homologação até o fim do mês | 620 |
+| homologação depois do mês | 216 (163 eventos) |
+| sem homologação no índice | 1.000 (570 eventos) |
+
+**O filtro é largo.** A maior parte dos aumentos "Subscrição particular" é exercício de opção ou incorporação, subscrito no próprio ato. Nesses casos, a ata que delibera já é a homologação. Além disso, a "primeira homologação" do índice pode ser de outro aumento, ou nem tratar de capital, como no Fato Relevante da Vale sobre o acordo com as autoridades.
+
+**Candidatos materiais** (`passo5/candidatos_materiais.csv`) são os que passam por três condições:
+- o salto vale pelo menos 1% da quantidade;
+- o documento de homologação fala de aumento ou de capital;
+- a homologação cai até 12 meses depois da deliberação.
+
+São **49 linhas, de 45 eventos em 33 companhias.** Sem homologação no índice e com salto material, sobram 246 eventos, a maioria provavelmente subscrita no ato.
+
+Cada candidato pede a ata no RAD e a leitura de qual aumento ela homologa e em que data. **Esta leitura não foi feita: espera o pesquisador decidir o escopo.**
+
+### 5b. 008605 (Metalgráfica Iguaçu), 2022-09 a 2022-12
+
+Documentos baixados do IPE e lidos:
+- ata do Conselho de 06/09/2022 (IPE 1020734, entregue em 07/10/2022);
+- ata da AGE de 06/09/2022;
+- avisos de 07/10 e 17/10/2022.
+
+O que dizem:
+- **AGE de 06/09/2022.** Aprova a incorporação das ações da companhia pela Prada, que passa a ser subsidiária integral dela.
+- **Conselho de 06/09/2022.** Aprova o aumento dentro do capital autorizado: 122.110.092 ON a R$ 1,09, "as quais, neste ato, são integralmente subscritas" pela Prada. A ata diz que o capital "passa" a 122.190.540 ON e 160.896 PN. Subscrição e aprovação no mesmo ato: a ata é a homologação.
+- **Aviso de 17/10.** MTIG3 e MTIG4 negociam na B3 até 21/10/2022. O reembolso do recesso (6 ações) é de R$ 1,09 por ação.
+
+**Pela regra A, o caso é o inverso do da triagem.** Desde 06/09/2022 contam 122.190.540 ON:
+- as linhas mensais de 2022-09 a 2022-12 têm 80.448 ON, e falta o aumento;
+- a linha dezembro_formacao de 2022-12 tem 91.418.464, só as integralizadas segundo o DFP, e faltam 30,77 mi.
+
+A composição do ITR 3T22 (122.190.540) fica certa, como o pesquisador disse.
+
+**Três pontos para o pesquisador, sem proposta minha por enquanto:**
+1. **O caso inverso entra na regra A?** É a linha que não conta ações já homologadas, e ela aparece em outras companhias também, como 014605 e 000094 na parte O. A triagem acima só procura o caso direto. Medir o inverso pede outra varredura.
+2. **Qual data vale: a da ata (06/09) ou a da entrega à CVM (07/10)?** A parte O usou a data do ato. Com ela, 2022-09 já conta o aumento; com a entrega, só a partir de 2022-10.
+3. **O preço.** Os negócios da MTIG4 de 06/10, 11/10 e 20/10/2022, a 23,00, são posteriores à homologação. Ainda assim, 122 mi de ON × 23,00 dá R$ 2,8 bi, para ações emitidas e reembolsadas a R$ 1,09, numa companhia que já era subsidiária integral da Prada desde 06/09.
+   - A justificativa da linha dezembro no registro, da P11, de que o negócio de 20/10 é "anterior à integralização", perde a base pela regra A.
+   - A NA se sustentaria por outro motivo: a ação deixou de ter mercado com a incorporação. A regra geral é do pesquisador.
+
+### 5c. As atas dos 45 eventos (`q1_5c_atas.py`, `passo5/regra_a_atas.json`)
+
+Baixei do IPE, um a um e em pasta própria, o documento de homologação de cada evento: 43 documentos, 40 em PDF e 3 em .doc antigo, de onde extraí só o texto. A data que vale é a do ato, decisão do pesquisador de 11/12/2026 às 23:18 UTC ("Date of the act", a mesma da parte O). Mesmo assim medi as duas variantes, ato e entrega.
+
+O teste, para cada evento:
+- **O documento é o ato?** Edital, proposta ou convocação não contam.
+- **É o mesmo aumento?** A data de deliberação e a quantidade citadas na ata têm de bater com as do FRE.
+- **A linha tem a quantidade de depois do ato?** Comparo com o "de N para M" da ata.
+
+**Resultado:**
+- **Provados, 6 eventos:** Biomm (019305), Diagnósticos da América (019623), Vanguarda Agro (020354, em 2012 e em 2014), PDG (020478) e OSX (021342). As frases de cada ata são conferidas no script.
+- **Sem prova, 37 documentos (39 eventos).** O motivo de cada um está em `ATAS_CLASSIFICACAO`:
+  - o documento homologa outro aumento;
+  - é edital ou proposta;
+  - a linha já tem a quantidade de antes do ato;
+  - ou o texto não traz a quantidade.
+
+  Nenhum deles foi desmentido. Só falta o documento certo.
+
+**Linhas provadas** (`passo5/regra_a_linhas_provadas.csv`). São as linhas entre a deliberação e o ato que já contam o aumento, iguais nas duas tabelas:
+
+| companhia | linha | antes (R$) | depois (R$) |
+|---|---|---:|---:|
+| 019305 Biomm | 2017-05 mensal | 264.815.820 | 231.204.908 |
+| 021342 OSX | 2013-05 mensal | 859.549.812 | 842.898.540 |
+| 021342 OSX | 2013-06 mensal | 437.588.995 | 429.111.984 |
+| 020478 PDG | 2015-05 mensal | 910.062.308 | 489.607.763 |
+| 019623 Dasa | 2019-12 dezembro | 27.741.460.100 | 18.175.467.063 |
+| 020354 Vanguarda | 2012-12 dezembro | 1.429.592.922 | 951.259.589 |
+| 020354 Vanguarda | 2014-12 dezembro | 548.172.480 | 395.172.480 |
+
+**Como calculei o "depois".** Quantidade certa = quantidade da linha − ações do aumento (número da ata), ao mesmo preço da linha. As seis companhias só têm ON. Na Biomm, na OSX e na Vanguarda de 2014, o resultado é exatamente o "antes" da ata.
+
+As propostas estão em `erro_provado_regra_a_proposto.csv` (4) e `erro_provado_dezembro_regra_a_proposto.csv` (3), na camada `conferencia_q1_20261211`.
+
+**As duas variantes de data:**
+- Concordam em todas as 7 propostas.
+- Divergem em 4 linhas (`regra_a_depende_da_data.csv`): OSX 2013-07 e PDG 2015-06, nas duas tabelas.
+  - Pela data do ato, a decidida, essas linhas estão certas: o ato veio antes do fim do mês.
+  - PDG 2015-06 já está no registro por outro motivo.
+
+**Fora da regra A:** Biomm 2016-12 dezembro já tem 35.308.776 ON antes da própria deliberação, de 23/03/2017 (`regra_a_conta_antes_da_deliberacao.csv`). É outro erro, sem proposta.
+
+**Validação com os leitores do master** (`q1_5e_validar.py`, `passo5/validacao_regra_a.json`, pico 0,36 GB):
+- os leitores aceitam as 7 sozinhas e também somadas ao registro e às propostas da Renova (mensal 454, contra 444 no master; dezembro 17, contra 13);
+- nenhuma já está no registro;
+- nas duas tabelas, as 7 se aplicam, com 0 divergentes.
+
+**008605 2022-09..12:** nenhuma proposta, como combinado. A decisão 3, sobre o preço, está com o pesquisador.
+
+### 5d. Varredura do caso inverso (`q1_5d_inverso.py`, `passo5/regra_a_inverso_triagem.*`)
+
+A decisão de 11/12/2026 vale para o caso inverso também: a linha que não conta ações já homologadas.
+
+**Como varri.** Para cada aumento do 17.2 que emite pelo menos 1% da quantidade de antes:
+- H é a data do primeiro documento do IPE com "homolog" no assunto em até 18 meses. Sem documento, H é a própria deliberação, como num aumento subscrito no ato.
+- Candidatas são as linhas de H até 12 meses depois que não chegam a "antes + metade do aumento".
+
+**Resultado na v15.3:** 2.490 linhas, de 514 eventos em 217 companhias. Em 318 eventos o aumento passa de 10%.
+
+**Controles:**
+- 008605 2022-09..12 e 014605 2016-11..2017-02 são recuperados inteiros.
+- 000094 2016-12..2017-03 fica de fora porque o aumento, de 136.965 ações, é 0,79% da quantidade, abaixo do piso de 1%.
+
+**É grande demais para ler sem decisão.** Seriam centenas de downloads. A triagem está pronta, e a leitura espera o pesquisador decidir o escopo.

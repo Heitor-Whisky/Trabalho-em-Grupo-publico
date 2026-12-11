@@ -1,0 +1,58 @@
+{
+ "v15_3": {
+  "linhas_master": 64391,
+  "linhas_pr": 64391,
+  "linhas_que_mudam": 2,
+  "todas_liquidez_giro": true,
+  "me_pr_vazio_em_todas": true,
+  "correcao_master_nessas_linhas": {
+   "nenhuma": 2
+  },
+  "por_finalidade": {
+   "mensal": 1,
+   "dezembro_formacao": 1
+  },
+  "companhias": 1,
+  "ja_decididas": 24,
+  "ja_decididas_correcao_master": {
+   "liquidez_classe": 21,
+   "C": 3
+  },
+  "por_companhia": [
+   [
+    "BR_CVM_016195",
+    2,
+    "2010-12",
+    "2010-12"
+   ]
+  ]
+ },
+ "v2_24_bruta": {
+  "linhas_master": 64715,
+  "linhas_pr": 64715,
+  "linhas_que_mudam": 2,
+  "todas_liquidez_giro": true,
+  "me_pr_vazio_em_todas": true,
+  "correcao_master_nessas_linhas": {
+   "nenhuma": 2
+  },
+  "por_finalidade": {
+   "mensal": 1,
+   "dezembro_formacao": 1
+  },
+  "companhias": 1,
+  "ja_decididas": 26,
+  "ja_decididas_correcao_master": {
+   "liquidez_classe": 23,
+   "C": 3
+  },
+  "por_companhia": [
+   [
+    "BR_CVM_016195",
+    2,
+    "2010-12",
+    "2010-12"
+   ]
+  ]
+ }
+}

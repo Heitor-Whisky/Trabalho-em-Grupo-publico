@@ -1,0 +1,18 @@
+{
+ "saltos": 12361,
+ "saltos_por_tabela": {
+  "v15_3": 6151,
+  "v2_24_bruta": 6210
+ },
+ "casados_com_aumento": 3669,
+ "por_classe": {
+  "v15_3 homologacao_ate_o_fim_do_mes": 620,
+  "v15_3 homologacao_depois_do_mes": 216,
+  "v15_3 sem_homologacao_no_indice": 1000,
+  "v2_24_bruta homologacao_ate_o_fim_do_mes": 617,
+  "v2_24_bruta homologacao_depois_do_mes": 216,
+  "v2_24_bruta sem_homologacao_no_indice": 1000
+ },
+ "eventos_homologacao_depois": 163,
+ "eventos_sem_homologacao": 570
+}
