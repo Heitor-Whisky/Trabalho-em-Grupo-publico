@@ -1,0 +1,13 @@
+company_id,documento,classe,linhas,de,ate,veredito,causa
+BR_CVM_002437,129797,PN,3,2023-08,2023-10,sem_prova,sem_evidencia
+BR_CVM_002437,131880,PN,4,2023-11,2024-02,sem_prova,sem_evidencia
+BR_CVM_002437,134729,PN,2,2024-03,2024-04,sem_prova,sem_evidencia
+BR_CVM_002437,136783,PN,2,2024-05,2024-06,sem_prova,sem_evidencia
+BR_CVM_002437,140307,PN,1,2024-07,2024-07,sem_prova,sem_evidencia
+BR_CVM_008753,7355,PN,11,2011-05,2012-03,outra_causa,"posicao_superada: escala certa (sustentam: fre), mas o RAD 8318 v1 (entregue 2011-05-19) dá 500.0 em 2010-12-31"
+BR_CVM_009512,137205,PN,3,2024-05,2024-07,sem_prova,sem_evidencia
+BR_CVM_011312,82968,ON,3,2019-05,2019-07,sem_prova,"conflito: como está por fre, alternativa por composicao"
+BR_CVM_019100,44808,PN,62,2015-03,2020-05,sem_prova,sem_evidencia
+BR_CVM_021393,16548,ON,5,2012-04,2012-08,outra_causa,tesouraria_igual_as_emitidas
+BR_CVM_021393,21435,ON,13,2012-09,2013-09,outra_causa,tesouraria_igual_as_emitidas
+BR_CVM_021393,31876,ON,79,2013-10,2020-04,outra_causa,tesouraria_igual_as_emitidas
