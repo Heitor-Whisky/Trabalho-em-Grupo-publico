@@ -1,0 +1,30 @@
+{
+ "v15_3": {
+  "trava": [
+   82,
+   81
+  ],
+  "mudam": [
+   [
+    "BR_CVM_021636",
+    "2016-05",
+    "liquidez_classe_queda_acima_do_limite",
+    null
+   ]
+  ]
+ },
+ "v2_24_bruta": {
+  "trava": [
+   84,
+   83
+  ],
+  "mudam": [
+   [
+    "BR_CVM_021636",
+    "2016-05",
+    "liquidez_classe_queda_acima_do_limite",
+    null
+   ]
+  ]
+ }
+}

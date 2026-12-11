@@ -1,0 +1,11 @@
+{
+ "conferidas": [
+  {
+   "company_id": "BR_CVM_021636",
+   "ano_mes": "2016-05",
+   "documento": "FRE RAD 57003 2016 v1 (2016-05-30), trechos CapitalSocial, DireitoClasseEspecieAcao e DesdobramentoGrupamentoBonificacao (coleta local C:/motor_execucoes/fre_versoes_rad_20261207, zip ab6041de2ab3c3c7ff367eb18e6ee90ff88e519fedade9c3f1149c845a7588e1) | FRE RAD 12046 v5 (2011-10-14), composição da unit RNEW11 (1 ON + 2 PNA) do composicao_units.json do PR 53 | COTAHIST_A2016.ZIP (C:/motor_execucoes/cotahist_20261208)",
+   "sha256": "ab6041de2ab3c3c7ff367eb18e6ee90ff88e519fedade9c3f1149c845a7588e1",
+   "motivo": "Unit com composição provada (PR 53): quantidade de cada classe igual à do FRE vigente (57003 2016 v1 (2016-05-30)); composição da unit 1 ON + 2 PNA (FRE 12046 e o 18.x do FRE vigente); PN com participação nos lucros em igualdade com as ON e nenhuma das classes negociada isoladamente (direitos do FRE vigente); unit negociada no mês; 17.3 vazio e nenhum marcador EG/EB/EX/EC entre o último negócio da ON e o fim do mês: o preço por ação da unit vale para as duas classes. Mesma regra do acrescimo_20261210 (pesquisador, 10/12/2026, cartão \"Liberar as 59\"): direito das classes e quantidade de cada classe pelo FRE vigente no mês, com diferença menor que uma ação."
+  }
+ ]
+}

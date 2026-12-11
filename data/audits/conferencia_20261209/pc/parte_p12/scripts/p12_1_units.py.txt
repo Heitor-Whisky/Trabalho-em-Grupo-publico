@@ -1,0 +1,45 @@
+"""P12, passo 1: o código e o registro do PR 53 (edd8ed7, motor_p12) com a COTAHIST inteira (18 zips de C:/motor_execucoes/cotahist_20261208,
+ler_cotahist do branch) na v15.3 e na 2.24 bruta: liquidez da classe com o composicao_units.json do PR (7 units) contra o mesmo registro sem as 4
+novas (rascunho), com as conferidas do PR. Saídas: p12_1_resultado.json, casos_mudam_<tabela>.csv, classes_<tabela>_<antes|depois>.parquet."""
+import hashlib, importlib.util, json, shutil, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p12'; S = B / 'saida_p12'; V = S / 'sem_as_4'
+sys.path.insert(0, str(M))
+spec = importlib.util.spec_from_file_location('lc_p12', M / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+assert Path(lc.__file__).resolve().is_relative_to(M.resolve())
+REG = M / 'data/live/capitalizacao'
+NOVAS = ['BR_CVM_021636', 'BR_CVM_021490', 'BR_CVM_015253', 'BR_CVM_008672']
+u1 = lc.ler_units(REG)
+base = json.loads((REG / lc.UNITS).read_text('utf8'))
+if V.exists(): shutil.rmtree(V)
+shutil.copytree(REG, V)
+sem = dict(base); sem['units'] = [u for u in base['units'] if u['company_id'] not in NOVAS]
+(V / lc.UNITS).write_text(json.dumps(sem, ensure_ascii=False, indent=1), 'utf8')
+u0 = lc.ler_units(V)
+regra, conf = lc.ler_regra(REG), lc.ler_conferidas(REG)
+zips = sorted(Path('C:/motor_execucoes/cotahist_20261208').glob('COTAHIST_A20*.ZIP'))
+cot = lc.ler_cotahist(zips)
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']; UN = 'liquidez_classe_unit_e_o_papel_liquido'
+K = ['company_id', 'ano_mes']
+res = {'codigo': 'PR 53 edd8ed7 (motor_p12)', 'zips': len(zips), 'pregoes': cot.height, 'units_pr': [u['unit'] for u in u1['units']], 'conferidas': len(conf['acrescimos']) if isinstance(conf, dict) and 'acrescimos' in conf else None, 'tabelas': {}}
+for n, p in TAB.items():
+    tab = pl.read_parquet(p)
+    k0, mapa = lc.medir(tab, cot, regra, u0); k1, _ = lc.medir(tab, cot, regra, u1)
+    f0, c0 = lc.decisoes(k0, regra, conferidas=conf); f1, c1 = lc.decisoes(k1, regra, conferidas=conf)
+    k0.write_parquet(S / f'classes_{n}_antes.parquet'); k1.write_parquet(S / f'classes_{n}_depois.parquet')
+    mud = c0.join(c1, on=K, how='full', coalesce=True, suffix='_d').filter(~c('caso').eq_missing(c('caso_d')))
+    mud.write_csv(S / f'casos_mudam_{n}.csv')
+    cf = lc.conferir_units(u1, mapa, cot)
+    res['tabelas'][n] = {'unit_e_o_papel_liquido': [c0.filter(c('caso') == UN).height, c1.filter(c('caso') == UN).height],
+                         'trava': [c0.filter(c('caso').is_in(TRAVA)).height, c1.filter(c('caso').is_in(TRAVA)).height],
+                         'casos_que_mudam': mud.height, 'fora_das_4': mud.filter(~c('company_id').is_in(NOVAS)).height,
+                         'por_companhia': {f'{a} {b} -> {d}': x for a, b, d, x in mud.group_by('company_id', 'caso', 'caso_d').len().sort('company_id').iter_rows()},
+                         'novas_na_trava': mud.filter(c('caso_d').is_in(TRAVA)).select(K + ['caso_d']).sort(K).rows(),
+                         'conferir_units': cf.to_dicts()}
+    print(n, json.dumps({k: v for k, v in res['tabelas'][n].items() if k != 'novas_na_trava'}, ensure_ascii=False, default=str), flush=True)
+(S / 'p12_1_resultado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
