@@ -1,0 +1,26 @@
+"""P11c, passo 2: capital social realizado (BPP 2.03.01) e DMPL da 008605 nos ITR 2022 e DFP 2022 (safra 20261124), e os pregões da MTIG3/MTIG4
+na COTAHIST 2022 e 2023 (lote padrão e fracionário, com ESPECI)."""
+import csv, io, zipfile, json
+from pathlib import Path
+PROJ = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo'); S = Path('C:/motor_execucoes/trava_provas_20261210/saida_p11c')
+CNPJ = None; out = {'contas': [], 'pregoes': []}
+for kind in ('itr', 'dfp'):
+    p = PROJ / f'data/raw/safras/20261124/{kind}/{kind}_cia_aberta_2022.zip'
+    with zipfile.ZipFile(p) as z:
+        for n in z.namelist():
+            if not any(s in n for s in ('BPP_ind', 'BPP_con', 'DMPL_ind', 'DMPL_con')): continue
+            for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'):
+                if r['CD_CVM'].zfill(6) != '008605': continue
+                cc = r['CD_CONTA']
+                if ('BPP' in n and cc.startswith('2.03') and cc.count('.') <= 2) or ('DMPL' in n and r.get('COLUNA_DF', '').lower().startswith('capital')):
+                    out['contas'].append({'arq': n, 'ref': r['DT_REFER'], 'versao': r['VERSAO'], 'ini': r.get('DT_INI_EXERC'), 'fim': r['DT_FIM_EXERC'], 'ordem': r['ORDEM_EXERC'], 'conta': cc, 'desc': r['DS_CONTA'], 'coluna': r.get('COLUNA_DF'), 'escala': r['ESCALA_MOEDA'], 'valor': r['VL_CONTA']})
+for c in out['contas']:
+    if c['ordem'] == 'ÚLTIMO' and (c['valor'] not in ('0', '0.0000000000')): print(c['arq'][:22], c['ref'], 'v' + c['versao'], c['fim'], c['conta'], c['desc'][:45], '|', (c['coluna'] or '')[:25], c['escala'], c['valor'])
+for a in (2022, 2023):
+    with zipfile.ZipFile(f'C:/motor_execucoes/cotahist_20261208/COTAHIST_A{a}.ZIP') as z:
+        for line in io.TextIOWrapper(z.open(z.namelist()[0]), encoding='latin-1'):
+            if line[:2] == '01' and line[12:16] == 'MTIG':
+                out['pregoes'].append({'data': line[2:10], 'codneg': line[12:24].strip(), 'tpmerc': line[24:27], 'especi': line[39:49].strip(), 'preult': int(line[108:121]) / 100, 'totneg': int(line[147:152]), 'quatot': int(line[152:170]), 'voltot': int(line[170:188]) / 100})
+for p in out['pregoes']:
+    if p['data'] >= '20220801': print(p)
+(S / 'capital_e_pregoes_p11c.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf8')

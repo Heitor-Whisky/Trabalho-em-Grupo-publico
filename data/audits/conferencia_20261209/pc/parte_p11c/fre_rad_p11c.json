@@ -1,0 +1,105 @@
+{
+ "120698": {
+  "AumentoCapitalEmissor": {
+   "sha256": "af99ae45af72c4ef4086a46e235383128157f136773e7f71bda6f9a77b842c15",
+   "blocos": []
+  },
+  "CapitalSocial": {
+   "sha256": "c0d03d0ff61e0954170655ce5e8ce0a3212929ff38a07532c1151d12e3064977",
+   "blocos": [
+    {
+     "NumeroSequencialCapitalSocial": "144",
+     "CodigoTipoCapital": "4",
+     "DataAutorizacaoCapital": "2022-09-06T00:00:00",
+     "ValorCapitalSocial": "150000000.00"
+    },
+    {
+     "NumeroSequencialCapitalSocial": "145",
+     "CodigoTipoCapital": "3",
+     "DataAutorizacaoCapital": "2022-05-24T00:00:00",
+     "ValorCapitalSocial": "22940727.62",
+     "QuantidadeAcoesOrdinarias": "80448",
+     "QuantidadeAcoesPreferenciais": "160896",
+     "QuantidadeTotalAcoes": "241344"
+    },
+    {
+     "NumeroSequencialCapitalSocial": "146",
+     "CodigoTipoCapital": "3",
+     "DataAutorizacaoCapital": "2021-04-29T00:00:00",
+     "ValorCapitalSocial": "22940727.62",
+     "QuantidadeAcoesOrdinarias": "80448",
+     "QuantidadeAcoesPreferenciais": "160896",
+     "QuantidadeTotalAcoes": "241344"
+    }
+   ]
+  },
+  "DesdobramentoGrupamentoBonificacao": {
+   "sha256": "55aec4f91eb8137a78ad6f2107c3a4bfddd16f5316a40bc3862a393d7783d084",
+   "blocos": []
+  },
+  "DistribuicaoCapitalSocial": {
+   "sha256": "4c3927741419c56f89bbc3f88f120dc62f8acb1b4fd9457d74b3ba301281f849",
+   "blocos": []
+  },
+  "ReducaoCapitalEmissor": {
+   "sha256": "9001830fad204772f0236e6303887bd4c71425e3ffcb90ebfba2c4318eef693f",
+   "blocos": []
+  }
+ },
+ "122271": {
+  "AumentoCapitalEmissor": {
+   "sha256": "1fa4d7c3c46f5520d35028ba4a01cba709b7db03108c5f758c79ae5ed772cc71",
+   "blocos": []
+  },
+  "CapitalSocial": {
+   "sha256": "49320f05965921ae1df8cd2f138d57bfd13065ac49c9437b9acf80454e240f49",
+   "blocos": [
+    {
+     "NumeroSequencialCapitalSocial": "193",
+     "CodigoTipoCapital": "2",
+     "DataAutorizacaoCapital": "2022-09-06T00:00:00",
+     "ValorCapitalSocial": "133100000.00",
+     "PrazoIntegralizado": "24 meses",
+     "QuantidadeAcoesOrdinarias": "122110092",
+     "QuantidadeTotalAcoes": "122110092"
+    },
+    {
+     "NumeroSequencialCapitalSocial": "194",
+     "CodigoTipoCapital": "4",
+     "DataAutorizacaoCapital": "2022-09-06T00:00:00",
+     "ValorCapitalSocial": "150000000.00"
+    },
+    {
+     "NumeroSequencialCapitalSocial": "195",
+     "CodigoTipoCapital": "3",
+     "DataAutorizacaoCapital": "2022-05-24T00:00:00",
+     "ValorCapitalSocial": "22940727.62",
+     "QuantidadeAcoesOrdinarias": "80448",
+     "QuantidadeAcoesPreferenciais": "160896",
+     "QuantidadeTotalAcoes": "241344"
+    },
+    {
+     "NumeroSequencialCapitalSocial": "196",
+     "CodigoTipoCapital": "3",
+     "DataAutorizacaoCapital": "2021-04-29T00:00:00",
+     "ValorCapitalSocial": "22940727.62",
+     "QuantidadeAcoesOrdinarias": "80448",
+     "QuantidadeAcoesPreferenciais": "160896",
+     "QuantidadeTotalAcoes": "241344"
+    }
+   ]
+  },
+  "DesdobramentoGrupamentoBonificacao": {
+   "sha256": "55aec4f91eb8137a78ad6f2107c3a4bfddd16f5316a40bc3862a393d7783d084",
+   "blocos": []
+  },
+  "DistribuicaoCapitalSocial": {
+   "sha256": "44cbe67579cf81b36ffad066c88e6a2b464a5c3b76692e3bf8f597792fd21d0e",
+   "blocos": []
+  },
+  "ReducaoCapitalEmissor": {
+   "sha256": "9001830fad204772f0236e6303887bd4c71425e3ffcb90ebfba2c4318eef693f",
+   "blocos": []
+  }
+ }
+}

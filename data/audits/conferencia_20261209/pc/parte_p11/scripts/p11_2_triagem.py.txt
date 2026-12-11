@@ -1,0 +1,137 @@
+"""P11 parte B: triagem das 104 linhas dezembro_formacao a mais de 2x da mensal (dezembro_x_mensal_fora_de_2x.csv, valores da v15.3: as 104 de
+dezembro e 88 das mensais batem com a v15.3; as outras 16 mensais da lista são as corrigidas pelo registro). Só leitura. Para cada linha:
+  - registro: a mensal do mesmo mês tem erro provado no erro_provado.csv do PR 50 e a dezembro está no antes -> dezembro_errada (o documento é o do registro);
+  - senão, a quantidade de cada classe da dezembro e da mensal (v15.3; o preço é o mesmo nas duas em todas) contra a composição do capital do DFP
+    do ano (integralizado menos tesouraria, posição 31/12, a última versão entregue até 30/06 do ano seguinte, que é a data de conhecimento da
+    linha de formação) e contra a do ITR do 3o trimestre (posição 30/09, a fonte típica da mensal de dezembro):
+      dezembro = DFP e mensal = ITR 3T, diferentes            -> ambas_certas (a posição mudou entre 30/09 e 31/12, cada linha pelo seu documento)
+      mensal = DFP e dezembro != DFP                         -> dezembro_errada
+      dezembro = DFP e mensal != ITR 3T e != DFP              -> mensal_errada
+      sem DFP com composição, ou nenhuma bate                -> sem_prova
+    marcando quando a razão é potência de 10 (escala) e quando a DFP não tem composição (DFP de antes de 2010 ou ausente).
+Fontes: DFP e ITR dos dados abertos já no PC (baixados/ para 2010-2019, safra 20261124 para 2020-2025), sha256 de cada zip."""
+import csv, hashlib, io, json, math, sys, zipfile
+from pathlib import Path
+import polars as pl
+c = pl.col
+T = Path('C:/motor_execucoes/trava_provas_20261210'); S = T / 'saida_p11'
+PROJ = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+L = pl.read_csv(S / 'dezembro_x_mensal_fora_de_2x.csv')
+t = pl.read_parquet(T / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet').join(L.select('company_id', 'ano_mes'), on=['company_id', 'ano_mes'], how='semi')
+CL = ['ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND']
+reg = pl.read_csv(T / 'motor_p11/data/live/capitalizacao/erro_provado.csv', infer_schema_length=0)
+def zipf(kind, ano):
+    for p in (T / f'baixados/{kind}/{kind}_cia_aberta_{ano}.zip', PROJ / f'data/raw/safras/20261124/{kind}/{kind}_cia_aberta_{ano}.zip'):
+        if p.exists(): return p
+fontes, comp = {}, {}
+def ler(kind, ano):
+    p = zipf(kind, ano)
+    if p is None: return
+    b = p.read_bytes(); fontes[f'{kind} {ano}'] = {'arquivo': str(p), 'sha256': hashlib.sha256(b).hexdigest()}
+    with zipfile.ZipFile(io.BytesIO(b)) as z:
+        idx = next((n for n in z.namelist() if n == f'{kind}_cia_aberta_{ano}.csv'), None)
+        cmp_ = next((n for n in z.namelist() if 'composicao_capital' in n), None)
+        if not idx or not cmp_: fontes[f'{kind} {ano}']['composicao'] = False; return
+        fontes[f'{kind} {ano}']['composicao'] = True
+        docs = {}
+        for r in csv.DictReader(io.TextIOWrapper(z.open(idx), encoding='latin-1'), delimiter=';'):
+            docs[(r['CNPJ_CIA'], r['DT_REFER'], r['VERSAO'])] = (r['CD_CVM'], r['DT_RECEB'], r['ID_DOC'])
+        for r in csv.DictReader(io.TextIOWrapper(z.open(cmp_), encoding='latin-1'), delimiter=';'):
+            d = docs.get((r['CNPJ_CIA'], r['DT_REFER'], r['VERSAO']))
+            if not d: continue
+            f = lambda k: float(r.get(k) or 0)
+            comp.setdefault((kind, 'BR_CVM_' + d[0].zfill(6), r['DT_REFER']), []).append({
+                'versao': int(r['VERSAO']), 'entrega': d[1], 'id': d[2],
+                'ON': f('QT_ACAO_ORDIN_CAP_INTEGR') - f('QT_ACAO_ORDIN_TESOURO'), 'PN': f('QT_ACAO_PREF_CAP_INTEGR') - f('QT_ACAO_PREF_TESOURO'),
+                'ON_bruta': f('QT_ACAO_ORDIN_CAP_INTEGR'), 'PN_bruta': f('QT_ACAO_PREF_CAP_INTEGR')})
+anos = sorted({int(x[:4]) for x in L['ano_mes']})
+for a in anos:
+    ler('dfp', a); ler('itr', a)
+def doc(kind, cid, ref, ate):
+    vs = [v for v in comp.get((kind, cid, ref), []) if v['entrega'] <= ate]
+    return max(vs, key=lambda v: (v['versao'], v['entrega'])) if vs else None
+ESC = [1]
+def igual(a, b):
+    # a composição dos dados abertos vem em unidades ou em milhares (escala do documento): vale a igualdade em uma das duas
+    if a is None or b is None: return False
+    for k in (1, 1000):
+        if abs(a - b * k) < max(1, k / 2) or (b and abs(a / (b * k) - 1) < 1e-4):
+            if k != 1: ESC[0] = k
+            return True
+    return False
+import re
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207'); csv.field_size_limit(10**9)
+TR = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+LISTA = [r for r in csv.DictReader(open('C:/motor_execucoes/coleta_fre_retomada_20261210/lista.csv', encoding='utf-8', newline='')) if r['tipo_doc'] == 'FRE']
+def fre_31_12(cid, ano, de=None, ate=None):
+    """O FRE entregue de 01/01 a 30/06 do ano seguinte (o último): o capital integralizado (tipo 3) de aprovação mais recente até 31/12 do ano."""
+    vs = sorted((r for r in LISTA if r['company_id'] == cid and (de or f'{ano + 1}-01-01') <= r['data_entrega'] <= (ate or f'{ano + 1}-06-30')), key=lambda r: (r['data_entrega'], int(r['id_rad'])))
+    for r in reversed(vs):
+        t = TR.get(r['id_rad'])
+        if not t or t['conferencia'] != 'ok': continue
+        f = next((x for x in (RAD / 'trechos' / r['id_rad']).glob('*CapitalSocial.xml')), None)
+        if f is None: continue
+        txt = f.read_text('utf-8', 'replace')
+        best = None
+        for b in txt.split('<CapitalSocial>')[1:]:
+            g = lambda k: (re.search(f'<{k}>([^<]*)</{k}>', b) or [None, None])[1]
+            if g('CodigoTipoCapital') != '3' or not g('DataAutorizacaoCapital') or g('DataAutorizacaoCapital')[:10] > f'{ano}-12-31': continue
+            if best is None or g('DataAutorizacaoCapital') > best[0]:
+                best = (g('DataAutorizacaoCapital')[:10], float(g('QuantidadeAcoesOrdinarias') or 0), float(g('QuantidadeAcoesPreferenciais') or 0))
+        if best:
+            return {'id': r['id_rad'], 'versao': r['versao'], 'entrega': r['data_entrega'], 'aprovacao': best[0], 'ON': best[1], 'PN': best[2], 'ON_bruta': best[1], 'PN_bruta': best[2], 'sha256': t['zip_sha256'], 'fonte': 'fre'}
+    return None
+def pot10(x):
+    return x is not None and x > 0 and abs(math.log10(x) - round(math.log10(x))) < 1e-3 and round(math.log10(x)) != 0
+out = []
+for r in L.sort('company_id', 'ano_mes').iter_rows(named=True):
+    cid, am = r['company_id'], r['ano_mes']; ano = int(am[:4])
+    g = t.filter((c('company_id') == cid) & (c('ano_mes') == am))
+    d = g.filter(c('finalidade') == 'dezembro_formacao').row(0, named=True); m = g.filter(c('finalidade') == 'mensal').row(0, named=True)
+    qd = {k: d['q_' + k] or 0 for k in CL}; qm = {k: m['q_' + k] or 0 for k in CL}
+    on_d, pn_d = qd['ON'], sum(qd[k] for k in CL[1:]); on_m, pn_m = qm['ON'], sum(qm[k] for k in CL[1:])
+    rg = reg.filter((c('company_id') == cid) & (c('ano_mes') == am))
+    ESC[0] = 1
+    dfp = doc('dfp', cid, f'{ano}-12-31', f'{ano + 1}-06-30') or fre_31_12(cid, ano); itr = doc('itr', cid, f'{ano}-09-30', f'{ano}-12-31')
+    x = {'company_id': cid, 'ano_mes': am, 'razao': r['razao'], 'me_dezembro': r['me_dezembro_formacao'], 'me_mensal_lista': r['me_mensal'],
+         'me_mensal_v15_3': m['me_documental'], 'ON_dez': on_d, 'PN_dez': pn_d, 'ON_mensal': on_m, 'PN_mensal': pn_m,
+         'dfp': (f"{'FRE RAD' if dfp.get('fonte') == 'fre' else 'DFP'} {dfp['id']} v{dfp['versao']} ({dfp['entrega']})" + (f", capital integralizado aprovado {dfp['aprovacao']}, zip sha256 {dfp['sha256']}" if dfp.get('fonte') == 'fre' else '')) if dfp else None, 'ON_dfp': dfp and dfp['ON'], 'PN_dfp': dfp and dfp['PN'],
+         'itr_3t': f"{itr['id']} v{itr['versao']} ({itr['entrega']})" if itr else None, 'ON_itr3t': itr and itr['ON'], 'PN_itr3t': itr and itr['PN'],
+         'registro_mensal': '+'.join(rg['camada'].to_list()) if rg.height else None}
+    dez_dfp = dfp is not None and igual(on_d, dfp['ON']) and igual(pn_d, dfp['PN'])
+    dez_dfp_bruta = dfp is not None and igual(on_d, dfp['ON_bruta']) and igual(pn_d, dfp['PN_bruta'])
+    men_dfp = dfp is not None and igual(on_m, dfp['ON']) and igual(pn_m, dfp['PN'])
+    men_itr = itr is not None and igual(on_m, itr['ON']) and igual(pn_m, itr['PN'])
+    # sem ITR com composição (antes de 2020): o documento vigente da mensal é o último FRE entregue até 31/12 do ano
+    fre_vig = fre_31_12(cid, ano, f'{ano - 1}-01-01', f'{ano}-12-31') if itr is None else None
+    if fre_vig is not None:
+        x['itr_3t'] = f"FRE RAD {fre_vig['id']} v{fre_vig['versao']} ({fre_vig['entrega']}), vigente em 31/12, zip sha256 {fre_vig['sha256']}"
+        x['ON_itr3t'], x['PN_itr3t'] = fre_vig['ON'], fre_vig['PN']
+        men_itr = igual(on_m, fre_vig['ON']) and igual(pn_m, fre_vig['PN'])
+    rq = (on_d + pn_d) / (on_m + pn_m) if (on_m + pn_m) else None
+    no_antes = bool(rg.height) and any(a not in (None, '') and d['me_documental'] and abs(float(a) / d['me_documental'] - 1) < 1e-6 for a in rg['antes'].to_list())
+    if no_antes:
+        cl, causa = 'dezembro_errada', 'a mensal do mesmo mês tem erro provado no registro (' + x['registro_mensal'] + ') e a dezembro está no antes: a mesma prova vale para ela'
+    elif rg.height:
+        cl, causa = 'sem_prova', f'a mensal tem erro provado no registro ({x["registro_mensal"]}), mas a dezembro não está no antes; conferir à mão'
+    elif dfp is None:
+        cl, causa = 'sem_prova', 'sem composição do capital no DFP do ano nos dados abertos (antes de 2020 não há) e sem FRE na coleta entregue até 30/06 do ano seguinte com o capital até 31/12'
+    elif (dez_dfp or dez_dfp_bruta) and men_itr and not men_dfp:
+        cl, causa = 'ambas_certas', 'a dezembro é o DFP (31/12) e a mensal o ITR do 3T (30/09): a quantidade mudou entre as duas posições'
+    elif (dez_dfp or dez_dfp_bruta) and men_dfp:
+        cl, causa = 'sem_prova', 'as duas batem com o DFP: a diferença não é de quantidade; conferir à mão'
+    elif men_dfp and not (dez_dfp or dez_dfp_bruta):
+        cl, causa = 'dezembro_errada', 'a mensal bate com o DFP de 31/12 e a dezembro não'
+    elif dez_dfp or dez_dfp_bruta:
+        cl, causa = 'mensal_errada', 'a dezembro bate com o DFP; a mensal não bate nem com o DFP nem com o ITR do 3T'
+    else:
+        cl, causa = 'sem_prova', 'nem a dezembro nem a mensal batem com o DFP' + (' nem com o ITR do 3T' if itr else '')
+    if dfp is not None and dfp.get('fonte') == 'fre': causa = causa.replace('e a mensal o ITR do 3T (30/09)', 'e a mensal o FRE vigente em 31/12').replace('nem com o ITR do 3T', 'nem com o FRE vigente em 31/12').replace('o DFP (31/12)', 'o FRE (capital integralizado até 31/12, entregue até 30/06)').replace('com o DFP', 'com o FRE')
+    if ESC[0] != 1: causa += '; o documento traz a quantidade em milhares'
+    if dez_dfp_bruta and not dez_dfp: causa += ' (a dezembro bate com o integralizado sem tirar a tesouraria)'
+    if pot10(rq): causa += f'; razão de quantidade {rq:g}, potência de 10 (escala)'
+    x.update({'razao_quantidade': rq, 'classe': cl, 'causa': causa}); out.append(x)
+o = pl.DataFrame(out, infer_schema_length=None); o.write_csv(S / 'triagem_dezembro_p11.csv')
+(S / 'triagem_fontes_p11.json').write_text(json.dumps(fontes, ensure_ascii=False, indent=1), 'utf8')
+print(o['classe'].value_counts().sort('count', descending=True)); print(o.group_by('classe').agg(c('company_id').n_unique()))
+print(o.filter(c('causa').str.contains('potência')).select('company_id', 'ano_mes', 'classe', 'razao_quantidade').to_dicts())

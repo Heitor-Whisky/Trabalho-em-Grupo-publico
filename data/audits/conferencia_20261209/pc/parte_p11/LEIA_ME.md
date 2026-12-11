@@ -87,3 +87,67 @@ Rodei o passo 1 da base inteira (`erro_provado_base_inteira(tabela, registro, "d
 | 2.24 bruta | 1 | 0 | só a 008605 2022-12 `dezembro_formacao` (2.106.325.280 → NA) | 64.715, iguais |
 
 A parte B, a triagem das 104 linhas, vem em commit à parte.
+
+# Parte B: triagem das 104 linhas `dezembro_formacao` a mais de 2x da mensal
+
+**Arquivo:** `triagem_dezembro_p11.csv`, uma linha por companhia e mês, com a classe e a causa. É só leitura e não propõe registro.
+
+**De onde vêm os valores da lista:** os 104 valores de dezembro são os da v15.3, iguais aos da 2.24 bruta.
+- 88 das mensais são as da v15.3;
+- as outras 16 já estão corrigidas pelo `erro_provado.csv`.
+
+**O que separa as duas linhas é a quantidade.** Nas 104, o preço por classe é o mesmo na linha de dezembro e na mensal, e a data do preço também.
+
+## Como classifiquei
+
+É uma triagem mecânica, por classe: ON e o total das PN.
+
+**Primeiro, o registro.** Se a mensal do mesmo mês tem erro provado e a dezembro está no "antes" desse erro, a mesma prova vale para ela: `dezembro_errada`.
+
+**Senão, comparo as quantidades com dois documentos:**
+- **Posição de 31/12**, o documento da linha de dezembro:
+  - composição do capital do DFP do ano (integralizado menos tesouraria), na última versão entregue até 30/06 do ano seguinte;
+  - antes de 2020 os dados abertos não têm essa composição; uso o capital integralizado do FRE da coleta, entregue de janeiro a junho do ano seguinte, com aprovação até 31/12.
+- **Documento da mensal:**
+  - composição do ITR do 3º trimestre;
+  - antes de 2020, o capital integralizado do FRE vigente em 31/12.
+
+**Escala.** A igualdade vale em unidades ou em milhares, porque a composição vem nas duas escalas, e a causa diz quando foi em milhares.
+
+**Destino:**
+- dezembro = documento de 31/12 e mensal = documento da mensal, os dois diferentes: `ambas_certas` (a posição mudou entre os documentos);
+- mensal = documento de 31/12 e dezembro não: `dezembro_errada`;
+- dezembro = documento de 31/12 e a mensal não bate com nenhum: `mensal_errada`;
+- nenhum documento, ou nada bate, ou as duas batem: `sem_prova`.
+
+## Resultado
+
+| classe | linhas | companhias |
+|---|---:|---:|
+| `ambas_certas` | 27 | |
+| `dezembro_errada` | 21 | 10 |
+| `mensal_errada` | 18 | |
+| `sem_prova` | 38 | |
+
+**`dezembro_errada` (21):**
+- 16 vêm do registro: camadas `correcao_v17`, `correcao_v15_3` e `unica_A`;
+- 5 vêm da mensal batendo com o FRE de 31/12;
+- as 4 da 009083 têm razão de 0,001: a linha de dezembro em milhares.
+
+**`sem_prova` (38):**
+- 15: nenhuma das duas bate com o FRE;
+- 12: sem documento;
+- 7: as duas batem com o DFP, e a diferença não é de quantidade;
+- 4: a mensal tem erro provado no registro, mas a dezembro não está no "antes".
+
+**Razão potência de 10:** 006815 2021-12, 009083 2010–2013, 012262 2015-12, 020630 2025-12 e 022179 2023-12. A causa da linha diz isso.
+
+## Cautela
+
+É uma triagem, não uma prova, e cada linha pede leitura antes de qualquer registro.
+
+**Exemplo, 008605 2022-12.** Aparece como `mensal_errada`, porque a composição do ITR do 3T22 dá 122.190.540 ON. Isso contradiz o FRE v6, entregue em 21/11/2022, que ainda dá 80.448 integralizadas (parte A). Entre os dois documentos há um conflito a resolver.
+
+**Fontes (`triagem_fontes_p11.json`):** os DFP e ITR dos dados abertos com o sha256 de cada zip; para o FRE, o zip do RAD aparece em cada linha.
+
+**Errata (P11c, 11/12/2026):** 008605 2022-12 é `ambas_certas`, não `mensal_errada`. A composição do capital do ITR 3T22 conta 122,19 mi de ações subscritas e não integralizadas; o BP e a DMPL do mesmo ITR dão o capital realizado de antes. Ver `../parte_p11c/LEIA_ME.md`.
