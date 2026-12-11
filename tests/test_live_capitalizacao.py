@@ -1214,11 +1214,24 @@ def test_registro_de_dezembro_corrige_so_a_linha_da_formacao_e_nao_bloqueia_a_me
                                                                   .otherwise(pl.col("me_documental")).alias("me_documental")), dez, "dezembro_formacao")
     assert ja_d["caso"].to_list() == ["dezembro_formacao:ja_na_base"]
     assert cap.ler_erro_provado_dezembro(tmp_path).height == 0
+    na = _bi_reg((CID, "2026-12", "2100", ""))  # o depois vazio entre aspas é o mesmo vazio (NA com causa), também na aplicação
+    fix_na, _, _, _ = cap.erro_provado_base_inteira(tab, na, "dezembro_formacao")
+    assert fix_na.select("@antes", "@depois").rows() == [(2100.0, None)]
     dez.write_csv(tmp_path / cap.ERRO_PROVADO_DEZEMBRO)
     assert cap.ler_erro_provado_dezembro(tmp_path).rows() == dez.rows()
     _bi_reg((CID, "2026-11", "100", "90")).write_csv(tmp_path / cap.ERRO_PROVADO_DEZEMBRO)
     with pytest.raises(SystemExit, match="só linhas de dezembro"):
         cap.ler_erro_provado_dezembro(tmp_path)
+
+
+def test_o_registro_de_dezembro_e_o_da_conferencia_p11():
+    """008605 em 2022-12 (conferência P11, 11/12/2026): a linha dezembro_formacao vira NA com causa; o arquivo é o proposto pelo PC."""
+    reg = cap.ler_erro_provado_dezembro(ROOT / "data/live/capitalizacao")
+    p11 = cap.validar_erro_provado(pl.read_csv(ROOT / "data/audits/conferencia_20261209/pc/parte_p11/erro_provado_dezembro_proposto_p11.csv",
+                                               infer_schema_length=0))
+    assert reg.rows() == p11.rows()
+    assert reg.select("company_id", "ano_mes", "antes", "depois", "camada").rows() == [
+        ("BR_CVM_008605", "2022-12", "2106325280.0", None, "conferencia_p11_20261211")]
 
 
 def test_base_inteira_so_aplica_a_estrutura_depois_da_entrega_do_documento_que_a_prova():

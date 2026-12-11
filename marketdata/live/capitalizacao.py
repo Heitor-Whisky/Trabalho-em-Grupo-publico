@@ -861,7 +861,8 @@ def validar_erro_provado(reg: pl.DataFrame) -> pl.DataFrame:
         erros.append("linha repetida (companhia, mês e camada)")
     if erros:
         raise SystemExit(f"{ERRO_PROVADO}: " + "; ".join(erros[:10]))
-    return reg
+    # antes ou depois escritos "" (vazio entre aspas) são o mesmo vazio: sem isso, o cast estrito para na aplicação (conferência P11, 11/12/2026)
+    return reg.with_columns(pl.when(pl.col(k).str.strip_chars() == "").then(None).otherwise(pl.col(k)).alias(k) for k in ("antes", "depois"))
 
 
 def ler_erro_provado(pasta) -> pl.DataFrame:
