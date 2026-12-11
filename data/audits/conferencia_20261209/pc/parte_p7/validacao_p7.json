@@ -1,0 +1,199 @@
+{
+ "master": "c6e9c0c1 (motor_p6m)",
+ "camada": "conferencia_p7_20261211",
+ "linhas": 7,
+ "fre_versoes": {
+  "56855": {
+   "versao": 1,
+   "entrega": "2016-05-25",
+   "zip_sha256": "920e8de7180a19fe2831f42a775eb2dd0bea34a65cb733e49a543e86744b60e3",
+   "trecho": "008605201601010801.fre__CapitalSocial.xml",
+   "trecho_sha256": "8ef7f0de276a728dcac730be11ece22a23d91c83a2cfd148e410fa5cad68940a",
+   "capital": [
+    [
+     "4",
+     "2016-04-27",
+     "69448",
+     "138896"
+    ],
+    [
+     "3",
+     "2015-04-29",
+     "2083440",
+     "4166880"
+    ]
+   ],
+   "grupamento_27_04_2016": true,
+   "trecho_17_3": "008605201601010801.fre__DesdobramentoGrupamentoBonificacao.xml",
+   "trecho_17_3_sha256": "43c4c3ec5b674e98e08a4080ed1ace8cbdc884512e3c2dee87529eab627029ad"
+  },
+  "60109": {
+   "versao": 2,
+   "entrega": "2016-10-20",
+   "zip_sha256": "cb5562a7d506e01a5e2d3af966c13873be04250dc4de27e0c8e7c60a7d3cb208",
+   "trecho": "008605201601010802.fre__CapitalSocial.xml",
+   "trecho_sha256": "e3d10197b87e5eccf0a04340f1482681f296a1fc49c818bb6d95905d1e7a6a97",
+   "capital": [
+    [
+     "3",
+     "2016-10-14",
+     "80448",
+     "160896"
+    ],
+    [
+     "3",
+     "2016-04-27",
+     "69448",
+     "138896"
+    ],
+    [
+     "3",
+     "2015-04-29",
+     "2083440",
+     "4166880"
+    ]
+   ],
+   "grupamento_27_04_2016": true,
+   "trecho_17_3": "008605201601010802.fre__DesdobramentoGrupamentoBonificacao.xml",
+   "trecho_17_3_sha256": "e630bdff086312bb8ffc3977629473181868c081781c839466a3e70c32ca764e"
+  },
+  "61611": {
+   "versao": 3,
+   "entrega": "2016-12-26",
+   "zip_sha256": "8711e755d6713f9a90c399c6e98d99b850392701003c99c7cf0e944770367532",
+   "trecho": "008605201601010803.fre__CapitalSocial.xml",
+   "trecho_sha256": "b80b8bdd3ff0e6d1c00f94556a60e87094b494b5008a1493c423aa653bf6da6d",
+   "capital": [
+    [
+     "3",
+     "2016-12-21",
+     "80448",
+     "160896"
+    ],
+    [
+     "3",
+     "2016-10-14",
+     "80448",
+     "160896"
+    ],
+    [
+     "3",
+     "2016-04-27",
+     "69448",
+     "138896"
+    ],
+    [
+     "3",
+     "2015-04-29",
+     "2083440",
+     "4166880"
+    ]
+   ],
+   "grupamento_27_04_2016": true,
+   "trecho_17_3": "008605201601010803.fre__DesdobramentoGrupamentoBonificacao.xml",
+   "trecho_17_3_sha256": "ba8cd9c20480e830e00b791342e34fbaa330da8c2acf85bd81dc4a0c2b1429b1"
+  }
+ },
+ "fre_cia_aberta_2016_sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+ "conferencias_cruzadas": {
+  "2016-07": 5937804.0,
+  "2016-12_mensal_corrigida": 8449453.439999998,
+  "2016-12_dezembro_formacao": {
+   "v15_3": 8449453.44,
+   "v2_24_bruta": 8449453.44
+  }
+ },
+ "registro_master": 412,
+ "leitor_sozinha": 7,
+ "leitor_somada": 419,
+ "conferidas_master": 158,
+ "tabelas": {
+  "v15_3": {
+   "sem_registro": {
+    "liquidez_classe_alta_acima_do_limite": 41,
+    "liquidez_classe_queda_acima_do_limite": 22,
+    "total": 63
+   },
+   "master": {
+    "liquidez_classe_alta_acima_do_limite": 21,
+    "liquidez_classe_queda_acima_do_limite": 22,
+    "total": 43
+   },
+   "master_e_p7": {
+    "liquidez_classe_alta_acima_do_limite": 21,
+    "liquidez_classe_queda_acima_do_limite": 22,
+    "total": 43
+   },
+   "p7_saem": [],
+   "p7_entram": [],
+   "linhas_008605_na_trava_master": [
+    "2016-05",
+    "2016-06"
+   ],
+   "divergentes_master": 3,
+   "aplica_p7": 7,
+   "ja_na_base": 0
+  },
+  "v2_24_bruta": {
+   "sem_registro": {
+    "liquidez_classe_alta_acima_do_limite": 41,
+    "liquidez_classe_queda_acima_do_limite": 24,
+    "total": 65
+   },
+   "master": {
+    "liquidez_classe_alta_acima_do_limite": 21,
+    "liquidez_classe_queda_acima_do_limite": 24,
+    "total": 45
+   },
+   "master_e_p7": {
+    "liquidez_classe_alta_acima_do_limite": 21,
+    "liquidez_classe_queda_acima_do_limite": 24,
+    "total": 45
+   },
+   "p7_saem": [],
+   "p7_entram": [],
+   "linhas_008605_na_trava_master": [
+    "2016-05",
+    "2016-06"
+   ],
+   "divergentes_master": 4,
+   "aplica_p7": 7,
+   "ja_na_base": 0
+  }
+ },
+ "variante_b2": [
+  {
+   "tabela": "v15_3",
+   "company_id": "BR_CVM_008605",
+   "ano_mes": "2016-05",
+   "i_mesmo_fator_nas_classes": true,
+   "ii_sem_negocio_depois_do_evento_lote_padrao": true,
+   "ii_sem_negocio_depois_do_evento_todos_os_mercados": false,
+   "negocios_depois_do_evento": "2016-04-28 MTIG4F PN  EG 21.0; 2016-04-29 MTIG4F PN  EG 22.0; 2016-05-03 MTIG4F PN  EG 22.0; 2016-05-06 MTIG4F PN  EG 24.98; 2016-05-10 MTIG4F PN 20.04; 2016-05-12 MTIG4F PN 17.01; 2016-05-16 MTIG4F PN 20.6; 2016-05-17 MTIG3F ON 144.0; 2016-05-18 MTIG4F PN 18.01; 2016-05-20 MTIG4F PN 17.21; 2016-05-23 MTIG4F PN 17.01",
+   "iii_quantidade_de_antes": true,
+   "outros_criterios_que_falham": "e_quantidade_do_documento",
+   "sai_lendo_so_lote_padrao": false,
+   "sai_lendo_todos_os_mercados": false,
+   "sai_se_iii_dispensa_e_lote_padrao": true,
+   "sai_se_iii_dispensa_e_todos_os_mercados": false,
+   "referencia_da_trava": "PN MTIGACNPR 0.98 em 2016-04-27 (preult do lote padrão, mercado 010; o fracionário de 27/04 fechou a 1,01)"
+  },
+  {
+   "tabela": "v2_24_bruta",
+   "company_id": "BR_CVM_008605",
+   "ano_mes": "2016-05",
+   "i_mesmo_fator_nas_classes": true,
+   "ii_sem_negocio_depois_do_evento_lote_padrao": true,
+   "ii_sem_negocio_depois_do_evento_todos_os_mercados": false,
+   "negocios_depois_do_evento": "2016-04-28 MTIG4F PN  EG 21.0; 2016-04-29 MTIG4F PN  EG 22.0; 2016-05-03 MTIG4F PN  EG 22.0; 2016-05-06 MTIG4F PN  EG 24.98; 2016-05-10 MTIG4F PN 20.04; 2016-05-12 MTIG4F PN 17.01; 2016-05-16 MTIG4F PN 20.6; 2016-05-17 MTIG3F ON 144.0; 2016-05-18 MTIG4F PN 18.01; 2016-05-20 MTIG4F PN 17.21; 2016-05-23 MTIG4F PN 17.01",
+   "iii_quantidade_de_antes": true,
+   "outros_criterios_que_falham": "e_quantidade_do_documento",
+   "sai_lendo_so_lote_padrao": false,
+   "sai_lendo_todos_os_mercados": false,
+   "sai_se_iii_dispensa_e_lote_padrao": true,
+   "sai_se_iii_dispensa_e_todos_os_mercados": false,
+   "referencia_da_trava": "PN MTIGACNPR 0.98 em 2016-04-27 (preult do lote padrão, mercado 010; o fracionário de 27/04 fechou a 1,01)"
+  }
+ ],
+ "pico_MB": 460.4
+}

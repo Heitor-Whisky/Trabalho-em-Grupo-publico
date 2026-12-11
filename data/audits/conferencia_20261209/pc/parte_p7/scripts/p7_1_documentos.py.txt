@@ -1,0 +1,48 @@
+"""P7, passo 1: a 008605 (Metalgráfica Iguaçu) nos dados abertos já baixados (só leitura; dados não confiáveis, só csv): FRE ref 2016 e 2017, todas as
+versões (cadastro do documento, capital social por classe, 17.3 desdobramento/grupamento/bonificação, aumentos), ITR e DFP 2016 (cadastro: versões
+e datas de entrega) e IPE 2016 (atas e comunicados). Grava saida_p7/docs_*.csv e documentos_p7.json com o sha256 de cada zip."""
+import csv, hashlib, io, json, zipfile
+from pathlib import Path
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida_p7'
+CNPJ_CD = '008605'
+ZIPS = {'fre_2016': Path('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2016.zip'), 'fre_2017': Path('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2017.zip'),
+        'itr_2016': B / 'baixados/itr/itr_cia_aberta_2016.zip', 'dfp_2016': B / 'baixados/dfp/dfp_cia_aberta_2016.zip', 'ipe_2016': B / 'baixados/ipe/ipe_cia_aberta_2016.zip',
+        'itr_2017': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/raw/safras/20261207/itr/itr_cia_aberta_2017.zip')}
+sha = {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in ZIPS.items() if p.exists()}
+def rows(zk, member):
+    z = zipfile.ZipFile(ZIPS[zk])
+    nome = next((n for n in z.namelist() if n == member), None)
+    if nome is None: return []
+    return list(csv.DictReader(io.TextIOWrapper(z.open(nome), encoding='latin-1'), delimiter=';'))
+def da_cia(rs):
+    return [r for r in rs if r.get('CD_CVM', '').lstrip('0') == CNPJ_CD.lstrip('0') or 'METALGRAFICA IGUA' in (r.get('DENOM_CIA', '') + r.get('Nome_Companhia', '')).upper()]
+out = {'zips_sha256': sha}
+for ano in ('2016', '2017'):
+    zk = f'fre_{ano}'
+    cad = da_cia(rows(zk, f'fre_cia_aberta_{ano}.csv'))
+    ids = {r['ID_DOC'] for r in cad}
+    out[zk] = {'documentos': cad}
+    for t in ('capital_social', 'capital_social_classe_acao', 'capital_social_desdobramento', 'capital_social_desdobramento_classe_acao',
+              'capital_social_aumento', 'capital_social_aumento_classe_acao', 'capital_social_reducao', 'distribuicao_capital', 'distribuicao_capital_classe_acao'):
+        rs = [r for r in rows(zk, f'fre_cia_aberta_{t}_{ano}.csv') if r.get('ID_Documento', r.get('ID_DOC')) in ids]
+        out[zk][t] = rs
+        if rs:
+            with open(O / f'docs_{zk}_{t}.csv', 'w', encoding='utf-8', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=list(rs[0])); w.writeheader(); w.writerows(rs)
+for zk in ('itr_2016', 'dfp_2016', 'itr_2017'):
+    if zk in sha:
+        out[zk] = da_cia(rows(zk, f'{zk[:3]}_cia_aberta_{zk[4:]}.csv'))
+ipe = da_cia(rows('ipe_2016', 'ipe_cia_aberta_2016.csv'))
+out['ipe_2016'] = ipe
+with open(O / 'docs_ipe_2016.csv', 'w', encoding='utf-8', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=list(ipe[0])); w.writeheader(); w.writerows(ipe)
+(O / 'documentos_p7.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps(sha, indent=1))
+for zk in ('fre_2016', 'fre_2017'):
+    print(zk, [(d['ID_DOC'], d['VERSAO'], d['DT_RECEB']) for d in out[zk]['documentos']])
+    for t in ('capital_social', 'capital_social_classe_acao', 'capital_social_desdobramento', 'capital_social_desdobramento_classe_acao', 'capital_social_aumento', 'capital_social_aumento_classe_acao'):
+        print(' ', t, len(out[zk][t]), list(out[zk][t][0].keys()) if out[zk][t] else '')
+for zk in ('itr_2016', 'dfp_2016', 'itr_2017'):
+    print(zk, [(d.get('DT_REFER'), d.get('VERSAO'), d.get('ID_DOC'), d.get('DT_RECEB')) for d in out.get(zk, [])])
+print('ipe', len(ipe), list(ipe[0].keys()))
+for r in ipe: print(' ', r.get('Data_Referencia'), r.get('Data_Entrega'), r.get('Categoria'), '|', r.get('Tipo'), '|', r.get('Especie'), '|', r.get('Assunto','')[:80], '|', r.get('Protocolo_Entrega'))

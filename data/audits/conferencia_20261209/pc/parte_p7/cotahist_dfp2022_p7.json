@@ -1,0 +1,243 @@
+{
+ "sha256": {
+  "COTAHIST_A2016.ZIP": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f",
+  "dfp_cia_aberta_2022.zip": "6c5ffb6a07089a9bef1d90720b080d94ba30d4435bfb4384f325e5b477856dc7",
+  "dfp_cia_aberta_2021.zip": "d8038ca5fb697c8427b55cd263f0b1cd91473d00ce7deb7e9d6024e13a138c0b",
+  "dfp_cia_aberta_2023.zip": "cb7671ef36ea9257fa6fe84fb30b6b2692e15a672171d116c971bd2f8cd02200",
+  "fre_cia_aberta_2022.zip": "ceb96d5b251dc952f0ed0fa59b7b45f5dd6a9678b1642a47fdac793b3ede02bb",
+  "fre_cia_aberta_2023.zip": "183874b2a2b405149f588b70ba16efb4c5744b403cf7c6d1233a04e4290da0b2"
+ },
+ "dfp_cia_aberta_composicao_capital_2022.csv": [],
+ "dfp_cia_aberta_2022.csv": [
+  {
+   "CNPJ_CIA": "80.227.184/0001-66",
+   "DT_REFER": "2022-12-31",
+   "VERSAO": "1",
+   "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+   "CD_CVM": "008605",
+   "CATEG_DOC": "DFP",
+   "ID_DOC": "125424",
+   "DT_RECEB": "2023-04-25",
+   "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=125424"
+  },
+  {
+   "CNPJ_CIA": "80.227.184/0001-66",
+   "DT_REFER": "2022-12-31",
+   "VERSAO": "2",
+   "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+   "CD_CVM": "008605",
+   "CATEG_DOC": "DFP",
+   "ID_DOC": "126106",
+   "DT_RECEB": "2023-05-10",
+   "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=126106"
+  }
+ ],
+ "dfp_cia_aberta_composicao_capital_2021.csv": [],
+ "dfp_cia_aberta_composicao_capital_2023.csv": [],
+ "fre_2022": {
+  "documentos": [
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "1",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "115030",
+    "DT_RECEB": "2022-05-13",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=115030"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "2",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "120627",
+    "DT_RECEB": "2022-09-16",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=120627"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "3",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "120657",
+    "DT_RECEB": "2022-09-20",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=120657"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "4",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "120698",
+    "DT_RECEB": "2022-09-22",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=120698"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "5",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "121278",
+    "DT_RECEB": "2022-11-01",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121278"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "6",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "122271",
+    "DT_RECEB": "2022-11-21",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=122271"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "7",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "124564",
+    "DT_RECEB": "2023-03-24",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=124564"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "8",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "124584",
+    "DT_RECEB": "2023-03-24",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=124584"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "9",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "125173",
+    "DT_RECEB": "2023-04-11",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=125173"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "10",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "125201",
+    "DT_RECEB": "2023-04-12",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=125201"
+   },
+   {
+    "CNPJ_CIA": "80.227.184/0001-66",
+    "DT_REFER": "2022-01-01",
+    "VERSAO": "11",
+    "DENOM_CIA": "METALGRAFICA IGUACU S.A.",
+    "CD_CVM": "008605",
+    "CATEG_DOC": "FRE NOVO",
+    "ID_DOC": "126159",
+    "DT_RECEB": "2023-05-10",
+    "LINK_DOC": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=126159"
+   }
+  ],
+  "capital_social": [
+   {
+    "CNPJ_Companhia": "80.227.184/0001-66",
+    "Data_Referencia": "2022-01-01",
+    "Versao": "11",
+    "ID_Documento": "126159",
+    "Nome_Companhia": "METALGRAFICA IGUACU S.A.",
+    "ID_Capital_Social": "291443",
+    "Tipo_Capital": "Capital Subscrito",
+    "Data_Autorizacao_Aprovacao": "2022-09-06",
+    "Valor_Capital": "133100000.00",
+    "Prazo_Integralizacao": "24 meses",
+    "Quantidade_Acoes_Ordinarias": "122110092",
+    "Quantidade_Acoes_Preferenciais": "0",
+    "Quantidade_Total_Acoes": "122110092"
+   },
+   {
+    "CNPJ_Companhia": "80.227.184/0001-66",
+    "Data_Referencia": "2022-01-01",
+    "Versao": "11",
+    "ID_Documento": "126159",
+    "Nome_Companhia": "METALGRAFICA IGUACU S.A.",
+    "ID_Capital_Social": "291444",
+    "Tipo_Capital": "Capital Integralizado",
+    "Data_Autorizacao_Aprovacao": "2022-09-06",
+    "Valor_Capital": "156040727.62",
+    "Prazo_Integralizacao": "",
+    "Quantidade_Acoes_Ordinarias": "122190540",
+    "Quantidade_Acoes_Preferenciais": "160896",
+    "Quantidade_Total_Acoes": "122351436"
+   },
+   {
+    "CNPJ_Companhia": "80.227.184/0001-66",
+    "Data_Referencia": "2022-01-01",
+    "Versao": "11",
+    "ID_Documento": "126159",
+    "Nome_Companhia": "METALGRAFICA IGUACU S.A.",
+    "ID_Capital_Social": "291445",
+    "Tipo_Capital": "Capital Autorizado",
+    "Data_Autorizacao_Aprovacao": "2022-09-06",
+    "Valor_Capital": "150000000.00",
+    "Prazo_Integralizacao": "",
+    "Quantidade_Acoes_Ordinarias": "0",
+    "Quantidade_Acoes_Preferenciais": "0",
+    "Quantidade_Total_Acoes": "0"
+   },
+   {
+    "CNPJ_Companhia": "80.227.184/0001-66",
+    "Data_Referencia": "2022-01-01",
+    "Versao": "11",
+    "ID_Documento": "126159",
+    "Nome_Companhia": "METALGRAFICA IGUACU S.A.",
+    "ID_Capital_Social": "291446",
+    "Tipo_Capital": "Capital Integralizado",
+    "Data_Autorizacao_Aprovacao": "2022-05-24",
+    "Valor_Capital": "22940727.62",
+    "Prazo_Integralizacao": "",
+    "Quantidade_Acoes_Ordinarias": "80448",
+    "Quantidade_Acoes_Preferenciais": "160896",
+    "Quantidade_Total_Acoes": "241344"
+   },
+   {
+    "CNPJ_Companhia": "80.227.184/0001-66",
+    "Data_Referencia": "2022-01-01",
+    "Versao": "11",
+    "ID_Documento": "126159",
+    "Nome_Companhia": "METALGRAFICA IGUACU S.A.",
+    "ID_Capital_Social": "291447",
+    "Tipo_Capital": "Capital Integralizado",
+    "Data_Autorizacao_Aprovacao": "2021-04-29",
+    "Valor_Capital": "22940727.62",
+    "Prazo_Integralizacao": "",
+    "Quantidade_Acoes_Ordinarias": "80448",
+    "Quantidade_Acoes_Preferenciais": "160896",
+    "Quantidade_Total_Acoes": "241344"
+   }
+  ]
+ },
+ "fre_2023": {
+  "documentos": [],
+  "capital_social": []
+ }
+}

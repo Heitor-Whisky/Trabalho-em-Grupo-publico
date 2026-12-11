@@ -1,0 +1,41 @@
+"""P7, passo 2: as linhas da 008605 nas duas tabelas (v15.3 e 2.24 bruta), 2016-03..2017-03 e 2022-12, e os trechos do FRE 2016 v1-v3 e 2017 v1
+da coleta (CapitalSocial e DesdobramentoGrupamentoBonificacao, lidos por regex; sha256 conferido contra trechos.csv)."""
+import csv, json, re, hashlib
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); O = B / 'saida_p7'
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+CIA = 'BR_CVM_008605'
+pl.Config.set_tbl_rows(60); pl.Config.set_tbl_width_chars(300); pl.Config.set_fmt_str_lengths(60)
+for n, p in TAB.items():
+    t = pl.read_parquet(p).filter(c('company_id') == CIA)
+    if n == 'v15_3': print(t.columns)
+    t = t.filter(c('ano_mes').is_between(pl.lit('2016-03'), pl.lit('2017-03')) | c('ano_mes').str.starts_with('2022-1') | c('ano_mes').str.starts_with('2023-0'))
+    t.write_csv(O / f'linhas_008605_{n}.csv')
+    cols = [x for x in ('finalidade', 'ano_mes', 'me_documental', 'q_ON', 'q_PN', 'p_ON', 'p_PN', 'me_ON', 'me_PN', 'documento', 'documento_quantidade', 'doc_quantidade', 'fonte_quantidade', 'id_doc', 'data_doc') if x in t.columns]
+    print(n); print(t.sort('finalidade', 'ano_mes').select(cols))
+R = Path('C:/motor_execucoes/fre_versoes_rad_20261207')
+tr = {r['id_rad']: r for r in csv.DictReader(open(R / 'trechos.csv', encoding='utf-8', newline=''))}
+out = {}
+for i in ('56855', '60109', '61611', '65349'):
+    shas = json.loads(tr[i]['trechos_sha256']); d = R / 'trechos' / i
+    est = {}
+    for nome, s in shas.items():
+        if not (nome.endswith('CapitalSocial.xml') and 'Distribuicao' not in nome) and not nome.endswith('DesdobramentoGrupamentoBonificacao.xml'):
+            continue
+        b = (d / nome).read_bytes(); assert hashlib.sha256(b).hexdigest() == s, nome
+        txt = b.decode('utf-8', 'replace')
+        if nome.endswith('CapitalSocial.xml'):
+            est['capital'] = [dict(zip(('tipo', 'data', 'valor', 'on', 'pn'), m)) for m in re.findall(
+                r'<CodigoTipoCapital>(\d+)</CodigoTipoCapital>.*?<DataAutorizacaoCapital>([^<]*)</DataAutorizacaoCapital>\s*<ValorCapitalSocial>([^<]*)</ValorCapitalSocial>.*?<QuantidadeAcoesOrdinarias>(\d*)</QuantidadeAcoesOrdinarias>\s*<QuantidadeAcoesPreferenciais>(\d*)</QuantidadeAcoesPreferenciais>', txt, re.S)]
+            est['sha_capital'] = s
+        else:
+            datas = re.findall(r'<DataAprovacao>([^<]*)</DataAprovacao>', txt)
+            q = re.findall(r'<Quantidade\w*>(\d+)</Quantidade\w*>', txt)
+            est['eventos_datas'] = datas; est['eventos_qtd'] = q[:24]; est['sha_eventos'] = s
+    out[i] = {'versao_lista': tr[i]['versao_lista'], 'versao_pacote': tr[i]['versao_pacote'], 'data_entrega': tr[i]['data_entrega_lista'], **est}
+(O / 'fre_versoes_008605.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf8')
+for i, e in out.items():
+    print(i, e['versao_pacote'], e['data_entrega'], [(x['data'][:10], x['on'], x['pn']) for x in e.get('capital', [])], e.get('eventos_datas'))
