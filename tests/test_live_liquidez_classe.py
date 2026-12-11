@@ -12,9 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 COTAHIST_REPO = ROOT / "data/research/cotahist_b3_20261002/cotacoes.parquet"  # extrato: só as séries das formações (452 de ações)
 COTAHIST_2009 = ROOT / "data/research/cotahist_b3_2009_20261210/cotacoes.parquet"  # o mesmo recorte em 2009, para a janela de 2010 (10/12/2026)
 REGRA = lq.ler_regra(ROOT / "data/live/capitalizacao")
-GIRO_EXTRATO = {"linhas_medidas": 57827, "linhas_julgadas": 40414, "linhas_na": 108, "companhias_na": 6, "linhas_na_dezembro": 8, "linhas_ja_decididas": 9,
-                "nao_julgadas_por_motivo": {"classe_sem_serie_na_janela": 51, "nenhuma_classe_com_preco_proprio": 1513, "outra_serie_do_emissor_negociada": 276,
-                                            "sem_serie": 14550, "unit_negociada": 1023}}
+# com o preço carregado (regra 20261211b) julgam-se 178 linhas a mais no extrato, todas acima do mínimo: as NA não mudam
+GIRO_EXTRATO = {"linhas_medidas": 57827, "linhas_julgadas": 40592, "linhas_na": 108, "companhias_na": 6, "linhas_na_dezembro": 8, "linhas_ja_decididas": 9,
+                "nao_julgadas_por_motivo": {"classe_sem_serie_na_janela": 27, "nenhuma_classe_com_preco_proprio": 1513, "outra_serie_do_emissor_negociada": 296,
+                                            "sem_serie": 14374, "unit_negociada": 1025}}
 MESES = [f"2020-{m:02d}" for m in range(1, 13)]
 ANTES = [f"2019-{m:02d}" for m in range(1, 13)]  # as cotações começam um ano antes da tabela, para a janela das primeiras linhas
 
@@ -676,3 +677,25 @@ def test_giro_a_classe_estimada_sem_preco_proprio_entra_se_nada_mais_do_emissor_
     cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}, PN: {m: 9.0 for m in ANTES + MESES}})
     fix, _, med = lq.giro(tabela, cot, lq.mapa_series(tabela, cot, REGRA), REGRA)
     assert fix.height == 0 and set(med["motivo"].str.split(" ").list.first()) == {"outra_serie_do_emissor_negociada"}
+
+
+def test_giro_a_linha_que_carrega_o_ultimo_preco_da_serie_e_julgada():
+    """Americel 2010-12 (conferência P17b): a linha é a primeira da companhia e carrega o 19,79 do último negócio da AMCE3, de 04/11/2010; o mapa
+    casa a série só a partir do primeiro mês com negócio e linha (2011-01), e a linha ficava sem série na janela. Com o preço carregado ao
+    centavo, a série vale na janela; com outro preço, ou com o último negócio fora da janela, não."""
+    tabela = _tabela({}, q_pn=0.0, q_on=1e12, on_preco=19.79)
+    negocios = {m: 19.79 for m in MESES[1:] if m != "2020-07"}  # sem negócio em 2020-01 (a linha carrega o de 2019-11) e em 2020-07
+    cot = _cotacoes({ON: {"2019-11": 19.79} | negocios})
+    mapa = lq.mapa_series(tabela, cot, REGRA)
+    assert mapa.filter("aceita")["de"].to_list() == ["2020-02"]
+    fix, _, med = lq.giro(tabela, cot, mapa, REGRA)
+    jan = med.filter(pl.col("ano_mes") == "2020-01").row(0, named=True)
+    assert jan["julgada"] and jan["motivo"] == "abaixo_do_minimo" and "(preço carregado)" in jan["detalhe"] and fix.height == 12
+    # o preço da linha difere do último da série: não se prova que a série é a da linha
+    outro = lq.giro(tabela.with_columns(p_ON=pl.when(pl.col("ano_mes") == "2020-01").then(19.80).otherwise(pl.col("p_ON"))), cot, mapa, REGRA)[2]
+    assert outro.filter(pl.col("ano_mes") == "2020-01")["motivo"].to_list() == ["sem_serie"]
+    # o último negócio antes da linha fica fora da janela de 12 meses
+    longe = _cotacoes({ON: {"2018-11": 19.79} | negocios})
+    velho = lq.giro(tabela, longe, lq.mapa_series(tabela, longe, REGRA), REGRA)[2]
+    assert velho.filter(pl.col("ano_mes") == "2020-01")["motivo"].to_list() == ["sem_serie"]
+    assert lq.preco_carregado([("S1", "", ""), ("S2", "", "")], {"S1": [("2020-01", 100)], "S2": [("2020-01", 100)]}, ["2020-01"], 100) is None

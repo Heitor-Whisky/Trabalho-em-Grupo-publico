@@ -648,12 +648,26 @@ GIRO_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.S
                "volume_12m": pl.Float64, "giro_12m": pl.Float64, "julgada": pl.Boolean, "motivo": pl.String, "detalhe": pl.String}
 
 
+def preco_carregado(aceitas: list, fim_serie: dict, janela: list, centavos: int) -> str | None:
+    """A série aceita da companhia-classe que dá o preço da linha sem ter casado no mês: a linha carrega o último preço da série, de um mês
+    anterior da janela sem negócio depois dele até o mês da linha (Americel 2010-12: a ON a 19,79, último negócio da AMCE3 em 04/11/2010; o mapa
+    casa a AMCE3 só de 2011-01, primeiro mês com negócio e linha). Vale a série cujo último mês com negócio até o fim da janela está dentro dela e
+    tem, ao centavo, o preço da linha; com duas ou mais séries assim, nenhuma (a escolha não se prova)."""
+    achadas = []
+    for se, _de, _ate in aceitas:
+        anteriores = [(m, v) for m, v in fim_serie.get(se, []) if m <= janela[-1]]
+        if anteriores and anteriores[-1][0] >= janela[0] and anteriores[-1][1] == centavos:
+            achadas.append(se)
+    return achadas[0] if len(achadas) == 1 else None
+
+
 def giro(tabela: pl.DataFrame, cot: pl.DataFrame, mapa: pl.DataFrame, regra: dict, decididas: set = frozenset()) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
     """(fix, casos, medidas): o giro mínimo (decisão de 11/12/2026, cartão "Giro mínimo de 0,001%"): a linha mensal ou dezembro_formacao cujo volume
     de 12 meses na B3 (o mês da linha e os 11 anteriores; VOLTOT das séries aceitas de mapa_series) é menor que GIRO_MINIMO do próprio me_documental
     vira NA com causa: o preço não sai de um mercado que negocia, e quantidade vezes esse preço não é valor de mercado.
 
-    Só julga a linha em que o giro se mede por inteiro: toda classe com quantidade tem preço e uma série aceita casada dentro da janela, e o emissor
+    Só julga a linha em que o giro se mede por inteiro: toda classe com quantidade tem preço e uma série aceita casada dentro da janela (ou cujo último preço até o mês a linha carrega,
+    preco_carregado), e o emissor
     não tem unit (CDA) negociada na janela, porque o volume da unit não entra na soma (Taesa, Alupar, Santos Brasil, Somos e Renova caíam por isso na
     medição P15), nem outra série de ação do emissor fora das da linha (a classe que negocia sem quantidade na linha, como a SHUL4 da Schulz em
     2022-10, ou um ISIN antigo não casado). A linha que não se julga fica como está, com o motivo em medidas. Linha já decidida (decididas: chaves company_id, ano_mes,
@@ -673,6 +687,11 @@ def giro(tabela: pl.DataFrame, cot: pl.DataFrame, mapa: pl.DataFrame, regra: dic
     series_de: dict = {}
     for cid, k, se, de, ate in mapa.filter(c("aceita")).select("company_id", "classe", "serie", "de", "ate").iter_rows():
         series_de.setdefault((cid, k), []).append((se, de, ate))
+    # o último preço de cada série em cada mês com negócio, para a linha que carrega o preço de um mês anterior (preco_carregado)
+    fim_serie: dict = {}
+    for se, m, centavos in (s.sort("data").group_by("serie", "mes").agg(centavos=(c("preult").last() * 100).round(0).cast(pl.Int64))
+                            .sort("serie", "mes").iter_rows()):
+        fim_serie.setdefault(se, []).append((m, centavos))
     fix, casos, medidas = [], [], []
     for r in tabela.filter(c("finalidade").is_in(["mensal", "dezembro_formacao"])).iter_rows(named=True):
         me, cid, am, fin = r["me_documental"], r["company_id"], r["ano_mes"], r["finalidade"]
@@ -687,6 +706,12 @@ def giro(tabela: pl.DataFrame, cot: pl.DataFrame, mapa: pl.DataFrame, regra: dic
         estimadas = [k for k in classes if r.get("p_" + k) is None and r.get("estimada_" + k) and ESTIMADA_SEM_PRECO_ENTRA]
         sem_preco = [k for k in classes if r.get("p_" + k) is None and k not in estimadas]
         series = {k: [se for se, de, ate in series_de.get((cid, k), []) if de <= janela[-1] and ate >= janela[0]] for k in classes}
+        carregadas = {}
+        for k in classes:
+            if not series[k] and k not in estimadas and r.get("p_" + k) is not None:
+                se = preco_carregado(series_de.get((cid, k), []), fim_serie, janela, round(r["p_" + k] * 100))
+                if se:
+                    series[k], carregadas[k] = [se], se
         sem_serie = [k for k in classes if not series[k] and k not in estimadas]
         emissores = sorted({se[:4] for ss in series.values() for se in ss})
         com_unit = [e for e in emissores if any(units.get(e, {}).get(m) for m in janela)]
@@ -701,7 +726,8 @@ def giro(tabela: pl.DataFrame, cot: pl.DataFrame, mapa: pl.DataFrame, regra: dic
             medidas.append(med)
             continue
         g = vol / me
-        detalhe = "; ".join(f"{k} séries {'+'.join(series[k])} volume {por_classe[k]:.0f}" for k in classes)
+        detalhe = "; ".join(f"{k} séries {'+'.join(series[k])} volume {por_classe[k]:.0f}" + (" (preço carregado)" if k in carregadas else "")
+                            for k in classes)
         med |= {"volume_12m": vol, "giro_12m": g, "julgada": True, "detalhe": detalhe, "motivo": "abaixo_do_minimo" if g < minimo else "acima_do_minimo"}
         medidas.append(med)
         if g >= minimo:
