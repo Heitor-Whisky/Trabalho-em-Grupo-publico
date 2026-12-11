@@ -1,0 +1,178 @@
+{
+ "v15_3": {
+  "linhas_master": 64391,
+  "linhas_pr": 64391,
+  "linhas_que_mudam": 147,
+  "todas_liquidez_giro": true,
+  "me_pr_vazio_em_todas": true,
+  "correcao_master_nessas_linhas": {
+   "nenhuma": 147
+  },
+  "por_finalidade": {
+   "dezembro_formacao": 10,
+   "mensal": 137
+  },
+  "companhias": 11,
+  "ja_decididas": 24,
+  "ja_decididas_correcao_master": {
+   "C": 3,
+   "liquidez_classe": 21
+  },
+  "por_companhia": [
+   [
+    "BR_CVM_012262",
+    3,
+    "2013-12",
+    "2015-11"
+   ],
+   [
+    "BR_CVM_015539",
+    1,
+    "2019-06",
+    "2019-06"
+   ],
+   [
+    "BR_CVM_016195",
+    22,
+    "2011-01",
+    "2012-09"
+   ],
+   [
+    "BR_CVM_016616",
+    40,
+    "2017-07",
+    "2026-03"
+   ],
+   [
+    "BR_CVM_016705",
+    1,
+    "2023-12",
+    "2023-12"
+   ],
+   [
+    "BR_CVM_016861",
+    56,
+    "2011-09",
+    "2023-06"
+   ],
+   [
+    "BR_CVM_017493",
+    3,
+    "2015-05",
+    "2015-07"
+   ],
+   [
+    "BR_CVM_017949",
+    12,
+    "2011-07",
+    "2020-04"
+   ],
+   [
+    "BR_CVM_018490",
+    2,
+    "2012-05",
+    "2012-06"
+   ],
+   [
+    "BR_CVM_019437",
+    3,
+    "2019-02",
+    "2019-04"
+   ],
+   [
+    "BR_CVM_021393",
+    4,
+    "2024-10",
+    "2024-12"
+   ]
+  ]
+ },
+ "v2_24_bruta": {
+  "linhas_master": 64715,
+  "linhas_pr": 64715,
+  "linhas_que_mudam": 147,
+  "todas_liquidez_giro": true,
+  "me_pr_vazio_em_todas": true,
+  "correcao_master_nessas_linhas": {
+   "nenhuma": 147
+  },
+  "por_finalidade": {
+   "mensal": 137,
+   "dezembro_formacao": 10
+  },
+  "companhias": 11,
+  "ja_decididas": 26,
+  "ja_decididas_correcao_master": {
+   "liquidez_classe": 23,
+   "C": 3
+  },
+  "por_companhia": [
+   [
+    "BR_CVM_012262",
+    3,
+    "2013-12",
+    "2015-11"
+   ],
+   [
+    "BR_CVM_015539",
+    1,
+    "2019-06",
+    "2019-06"
+   ],
+   [
+    "BR_CVM_016195",
+    22,
+    "2011-01",
+    "2012-09"
+   ],
+   [
+    "BR_CVM_016616",
+    40,
+    "2017-07",
+    "2026-03"
+   ],
+   [
+    "BR_CVM_016705",
+    1,
+    "2023-12",
+    "2023-12"
+   ],
+   [
+    "BR_CVM_016861",
+    56,
+    "2011-09",
+    "2023-06"
+   ],
+   [
+    "BR_CVM_017493",
+    3,
+    "2015-05",
+    "2015-07"
+   ],
+   [
+    "BR_CVM_017949",
+    12,
+    "2011-07",
+    "2020-04"
+   ],
+   [
+    "BR_CVM_018490",
+    2,
+    "2012-05",
+    "2012-06"
+   ],
+   [
+    "BR_CVM_019437",
+    3,
+    "2019-02",
+    "2019-04"
+   ],
+   [
+    "BR_CVM_021393",
+    4,
+    "2024-10",
+    "2024-12"
+   ]
+  ]
+ }
+}

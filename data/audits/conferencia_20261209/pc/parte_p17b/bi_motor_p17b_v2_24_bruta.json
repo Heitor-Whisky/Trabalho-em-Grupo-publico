@@ -1,0 +1,72 @@
+{
+ "motor": "motor_p17b",
+ "commit": "9c247b2082b03be4df589ab974afaf353032b430",
+ "tabela": "v2_24_bruta",
+ "oficial": "tesouraria em escala trocada: 676 linhas mensais (153 documentos) usam tesouraria suspeita sem erro provado nem tesouraria_conferida, por exemplo [('BR_CVM_002429', '112013'), ('BR_CVM_002429', '114053'), ('BR_CVM_002429', '114433'), ('BR_CVM_002429', '118824'), ('BR_CVM_002437', '129797')]; vão à curadoria (lista completa em C:\\motor_execucoes\\trava_provas_20261210\\saida_p17b\\oficial_motor_p17b_v2_24_bruta.tesouraria_escala_suspeita.csv)",
+ "paradas_registradas": {
+  "erro_provado_divergente": 4,
+  "tesouraria_escala": 676
+ },
+ "segundos": 20.5,
+ "contagens_liquidez": {
+  "linhas_com_duas_classes_ou_mais": 20566,
+  "classes": 45364,
+  "classes_por_origem": {
+   "abaixo_do_limite_com_unit_mais_liquida": 44,
+   "abaixo_do_limite_sem_preco_de_referencia": 117,
+   "igual": 16391,
+   "mais_liquida": 19638,
+   "nao_medida": 4110,
+   "passa_a_preco_da_mais_liquida": 4437,
+   "passa_a_preco_implicito_da_unit": 9,
+   "passa_a_preco_por_acao_da_unit": 114,
+   "passa_a_preco_proprio": 488,
+   "preco_proprio_antes_de_evento_de_quantidade": 16
+  },
+  "classes_nao_medidas": 4110,
+  "classes_com_preco_carregado_sem_marca": 3141,
+  "linhas_mudadas": 3975,
+  "companhias_mudadas": 98,
+  "linhas_mudam_mais_de_20_por_cento": 668,
+  "casos": {
+   "liquidez_classe_alta_acima_do_limite": 22,
+   "liquidez_classe_linha_ja_decidida": 42,
+   "liquidez_classe_queda_acima_do_limite": 31,
+   "liquidez_classe_soma_nao_fecha": 1,
+   "liquidez_classe_unit_e_o_papel_liquido": 44
+  },
+  "series_aceitas": 696,
+  "series_rejeitadas": 14172,
+  "giro": {
+   "linhas_medidas": 57983,
+   "linhas_julgadas": 54014,
+   "nao_julgadas_por_motivo": {
+    "classe_sem_serie_na_janela": 61,
+    "nenhuma_classe_com_preco_proprio": 1558,
+    "outra_serie_do_emissor_negociada": 403,
+    "sem_serie": 695,
+    "unit_negociada": 1252
+   },
+   "linhas_na": 147,
+   "companhias_na": 11,
+   "linhas_na_dezembro": 10,
+   "linhas_ja_decididas": 26
+  }
+ },
+ "casos_liquidez": {
+  "liquidez_classe_alta_acima_do_limite": 22,
+  "liquidez_classe_linha_ja_decidida": 42,
+  "liquidez_classe_queda_acima_do_limite": 31,
+  "liquidez_classe_soma_nao_fecha": 1,
+  "liquidez_classe_unit_e_o_papel_liquido": 44,
+  "liquidez_giro_linha_ja_decidida": 26
+ },
+ "correcoes": {
+  "A": 465,
+  "B": 235,
+  "C": 9,
+  "estrutural": 119,
+  "liquidez_classe": 3975,
+  "liquidez_giro": 147
+ }
+}
