@@ -1,0 +1,31 @@
+{
+ "codigo": "master 918c2e6 (motor_p17m)",
+ "camada": "conferencia_p18_20261211",
+ "leitor": {
+  "mensal_sozinha": 3,
+  "mensal_somada": 441,
+  "mensal_master": 438
+ },
+ "tabelas": {
+  "v15_3": {
+   "divergentes_master": 3,
+   "divergentes_com_p18": 3,
+   "fix_master": 303,
+   "fix_com_p18": 306,
+   "linhas_que_mudam": 3
+  },
+  "v2_24_bruta": {
+   "divergentes_master": 4,
+   "divergentes_com_p18": 4,
+   "fix_master": 428,
+   "fix_com_p18": 431,
+   "linhas_que_mudam": 3
+  }
+ },
+ "conferencia": {
+  "dezembro_formacao_2020_12": 2897748978.5899997,
+  "mensal_2020_12_proposta": 2892468877.44,
+  "razao": 0.9981778610952806,
+  "valor_na_oferta_126918336_x_12_40": 1573787366.4
+ }
+}

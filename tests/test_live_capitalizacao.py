@@ -560,6 +560,8 @@ CONFERENCIA_P14 = "conferencia_p14_20261211"
 CONFERENCIA_P14_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p14"
 CONFERENCIA_P16 = "conferencia_p16_20261211"
 CONFERENCIA_P16_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p16"
+CONFERENCIA_P18 = "conferencia_p18_20261211"
+CONFERENCIA_P18_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p18"
 
 
 def _regras_ate(pasta: Path, camadas) -> Path:
@@ -586,7 +588,7 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
     assert gravado.slice(reg.height)["camada"].unique(maintain_order=True).to_list() == [CURADORIA_MES_NOVO, TRIAGEM_20A50, CONFERENCIA_O, CONFERENCIA_O3,
                                                                                    CONFERENCIA_P3, CONFERENCIA_P3B,
                                                                                    CONFERENCIA_P3C, CONFERENCIA_P4B, CONFERENCIA_P7, CONFERENCIA_P8, CONFERENCIA_P12B,
-                                                                                   CONFERENCIA_P14, CONFERENCIA_P16]
+                                                                                   CONFERENCIA_P14, CONFERENCIA_P16, CONFERENCIA_P18]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -682,7 +684,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 441
+    assert cur.height == 6 and reg.height == 444
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -1638,6 +1640,18 @@ def test_as_linhas_da_conferencia_p16_sao_as_do_pc():
     assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 3
     assert p.select("company_id", "ano_mes").rows() == [("BR_CVM_025500", m) for m in ("2021-02", "2021-03", "2021-04")]
     assert all(abs(f / 90909092 * 18339103855 - 1) < 1e-6 for f in (p["depois"].cast(pl.Float64) / p["antes"].cast(pl.Float64)))
+    cap.validar_erro_provado(reg)
+
+
+def test_as_linhas_da_conferencia_p18_sao_as_do_pc():
+    """Conferência P18 (11/12/2026): Sequoia (025160) de 2020-10 a 2020-12 com 4.942.408.361 ON do ITR 2T20, de antes do grupamento 50:1 (AGE de
+    15/09/2020) e da oferta de 05/10/2020; o FRE entregue no mês (v3, v4, v5) dá 126.918.336 ON: depois = 126.918.336 x o preço da linha."""
+    reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
+    p = reg.filter(pl.col("camada") == CONFERENCIA_P18)
+    fonte = pl.read_csv(CONFERENCIA_P18_PASTA / "erro_provado_proposto_p18.csv", infer_schema_length=0)
+    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 3
+    assert p.select("company_id", "ano_mes").rows() == [("BR_CVM_025160", m) for m in ("2020-10", "2020-11", "2020-12")]
+    assert all(abs(f / 126918336 * 4942408361 - 1) < 1e-6 for f in (p["depois"].cast(pl.Float64) / p["antes"].cast(pl.Float64)))
     cap.validar_erro_provado(reg)
 
 

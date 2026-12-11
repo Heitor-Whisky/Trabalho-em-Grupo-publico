@@ -1,0 +1,91 @@
+"""P18, passo 1: proposta (camada conferencia_p18_20261211), com o motor e o registro do master 918c2e6 (motor_p17m).
+Mensal: 025160 (Sequoia) 2020-10 a 2020-12 com 126.918.336 ON, o capital do FRE ref 2020 entregue no mês (v3 RAD 97655 em 2020-10-15,
+v4 RAD 98747 em 2020-11-17, v5 RAD 99105 em 2020-12-09). A linha usava 4.942.408.361 ON do ITR 2T20 (ID 96000, posição de 30/06/2020),
+anterior ao grupamento de 2020-09-15 (50 para 1, para 98.848.161) e à oferta de 2020-10-05 (+28.070.175 a R$ 12,40).
+Valida com os leitores (sozinho e junto com o master) e com o passo do registro da base inteira nas duas tabelas: só as linhas propostas mudam."""
+import csv, hashlib, json, re, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p17m'; S = B / 'saida_p18'; R = S / 'rascunho'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+REG = M / 'data/live/capitalizacao'; CAMADA = 'conferencia_p18_20261211'; K = ['company_id', 'ano_mes']; CID = 'BR_CVM_025160'
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+FRE20 = sha('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2020.zip'); IPE20 = sha(B / 'baixados/ipe/ipe_cia_aberta_2020.zip')
+assert FRE20.startswith('17d2d911') and IPE20.startswith('757704')
+csv.field_size_limit(10**9)
+TR = {r['id_rad']: r for r in csv.DictReader(open('C:/motor_execucoes/fre_versoes_rad_20261207/trechos.csv', encoding='utf-8', newline=''))}
+T = Path('C:/motor_execucoes/fre_versoes_rad_20261207/trechos')
+V = {'2020-10': '97655', '2020-11': '98747', '2020-12': '99105'}
+FIM = {'2020-10': '2020-10-31', '2020-11': '2020-11-30', '2020-12': '2020-12-31'}
+for am, i in V.items():
+    r = TR[i]
+    assert json.loads(r['leitura_trecho']) == {'aprovacao': '2020-10-05', 'ON': 126918336.0, 'PN': 0.0} and r['conferencia'] == 'ok', i
+    assert r['data_entrega_lista'] <= FIM[am], (am, r['data_entrega_lista'])
+    x = {p.name.split('fre__')[-1]: p.read_text(encoding='utf-8') for p in (T / i).iterdir()}
+    assert re.findall(r'<QuantidadeAcoesOrdinarias>(\d+)', x['CapitalSocial.xml'])[:3] == ['126918336'] * 3
+    assert '<DataAprovacao>2020-09-15' in x['DesdobramentoGrupamentoBonificacao.xml'] and '4942408361' in x['DesdobramentoGrupamentoBonificacao.xml'] and '98848161' in x['DesdobramentoGrupamentoBonificacao.xml']
+    assert '<QuantidadeAcaoOrdinaria>28070175' in x['AumentoCapitalEmissor.xml'] and '<ValorPrecoEmissao>12.40000000' in x['AumentoCapitalEmissor.xml']
+    assert x['ValorMobiliarioMantidoTesourariaNegocios.xml'].rstrip().endswith('/>')  # tesouraria vazia
+assert 98848161 + 28070175 == 126918336
+mestre = cap.ler_erro_provado(REG); mestre_dez = cap.ler_erro_provado_dezembro(REG)
+assert mestre.filter(c('company_id') == CID).height == 0 and mestre_dez.filter(c('company_id') == CID).height == 0
+tabs = {n: pl.read_parquet(p) for n, p in TAB.items()}
+lin = {}
+for n, t in tabs.items():
+    for r in t.filter((c('company_id') == CID) & c('ano_mes').is_in(list(V)) & (c('finalidade') == 'mensal')).iter_rows(named=True):
+        assert r['q_ON'] == 4942408361.0 and r['doc_ON'] == '96000', r
+        lin.setdefault(r['ano_mes'], set()).add((r['me_documental'], r['p_ON'], r['q_PN'] or 0.0))
+assert sorted(lin) == sorted(V) and all(len(v) == 1 for v in lin.values()), lin
+rows = []
+for am, i in V.items():
+    (antes, p, qpn), = lin[am]; r = TR[i]
+    rows.append({'company_id': CID, 'ano_mes': am, 'antes': repr(antes), 'depois': repr(round(126918336 * p, 2)),
+                 'documento': f"FRE ref 2020 v{r['versao_lista']} (RAD {i}, entregue {r['data_entrega_lista']}), CapitalSocial: 126.918.336 ON, capital de "
+                              "R$ 437.542.909,14 aprovado em 2020-10-05; grupamento de 2020-09-15 (4.942.408.361 para 98.848.161 ON) e oferta de 2020-10-05 "
+                              "(28.070.175 ON a R$ 12,40); tesouraria vazia (coleta local C:/motor_execucoes/fre_versoes_rad_20261207) || FRE ref 2020 v7 "
+                              "(ID 99476), fre_cia_aberta_2020.zip: o mesmo grupamento e a mesma oferta || IPE 2020 (ipe_cia_aberta_2020.zip): ata da AGE de "
+                              "2020-09-15 (grupamento), ata do CA de 2020-10-05 (aumento e preço da oferta), anúncio de início de 2020-10-06 e de encerramento de 2020-11-10",
+                 'sha256': ' | '.join([r['zip_sha256'], FRE20, IPE20]),
+                 'motivo': "quantidade_anterior_ao_grupamento (conferência P18): a linha usa 4.942.408.361 ON do ITR 2T20 (ID 96000, posição de 30/06/2020"
+                           + (", com 900 PN" if qpn else "") + "), antes do grupamento de 2020-09-15 (50 para 1, para 98.848.161) e da oferta de 2020-10-05 "
+                           "(+28.070.175); o FRE entregue no mês dá 126.918.336 ON, nenhuma PN e tesouraria vazia. "
+                           f"depois = 126.918.336 x {p} (preço da linha)",
+                 'camada': CAMADA})
+pm = pl.DataFrame(rows, schema={k: pl.String for k in cap.ERRO_PROVADO_COLUNAS})
+S.mkdir(exist_ok=True); (R / 'sozinha').mkdir(parents=True, exist_ok=True); (R / 'somada').mkdir(parents=True, exist_ok=True)
+pm.write_csv(S / 'erro_provado_proposto_p18.csv')
+pm.write_csv(R / 'sozinha' / cap.ERRO_PROVADO); pl.concat([mestre.cast(pl.String), pm]).write_csv(R / 'somada' / cap.ERRO_PROVADO)
+res = {'codigo': 'master 918c2e6 (motor_p17m)', 'camada': CAMADA,
+       'leitor': {'mensal_sozinha': cap.ler_erro_provado(R / 'sozinha').height, 'mensal_somada': cap.ler_erro_provado(R / 'somada').height,
+                  'mensal_master': mestre.height}, 'tabelas': {}}
+assert res['leitor']['mensal_somada'] == mestre.height + 3 and res['leitor']['mensal_sozinha'] == 3
+dep = {(a, b): float(v) for a, b, v in pm.select('company_id', 'ano_mes', 'depois').iter_rows()}
+m1 = cap.ler_erro_provado(R / 'somada')
+for n, tab in tabs.items():
+    fix_m, _, div_m, _ = cap.erro_provado_base_inteira(tab, mestre, 'mensal')
+    fix, _, div, _ = cap.erro_provado_base_inteira(tab, m1, 'mensal')
+    cur_m, cur = cap.aplicar_base_inteira(tab, fix_m), cap.aplicar_base_inteira(tab, fix)
+    j = cur_m.select(K + ['finalidade', 'me_documental']).join(cur.select(K + ['finalidade', 'me_documental']), on=K + ['finalidade'], suffix='_p')
+    mud = j.filter(~c('me_documental').eq_missing(c('me_documental_p')))
+    assert div.height == div_m.height and set(mud.select(K).iter_rows()) == set(dep) and set(mud['finalidade']) == {'mensal'}, (n, mud)
+    for a, b, v in mud.select('company_id', 'ano_mes', 'me_documental_p').iter_rows():
+        assert cap._igual(v, dep[(a, b)], cap.TOL), (a, b, v)
+    res['tabelas'][n] = {'divergentes_master': div_m.height, 'divergentes_com_p18': div.height, 'fix_master': fix_m.height, 'fix_com_p18': fix.height,
+                         'linhas_que_mudam': mud.height}
+q = pm.select('company_id', 'ano_mes', c('antes').cast(pl.Float64), c('depois').cast(pl.Float64)).with_columns(efeito_pct=c('depois') / c('antes') - 1)
+# conferência de ordem de grandeza: a linha de dezembro_formacao (DFP 2020, 127.150.021 ON) e o preço da oferta
+dz = tabs['v15_3'].filter((c('company_id') == CID) & (c('ano_mes') == '2020-12') & (c('finalidade') == 'dezembro_formacao'))['me_documental'].item()
+res['conferencia'] = {'dezembro_formacao_2020_12': dz, 'mensal_2020_12_proposta': dep[(CID, '2020-12')], 'razao': dep[(CID, '2020-12')] / dz,
+                      'valor_na_oferta_126918336_x_12_40': 126918336 * 12.40}
+q.write_csv(S / 'efeito_p18.csv'); (S / 'validacao_p18.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, default=str)); print(q)
