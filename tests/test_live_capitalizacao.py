@@ -688,7 +688,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 467  # + 6 da Renova (conferência Q1, 11/12/2026)
+    assert cur.height == 6 and reg.height == 471  # + 6 da Renova e 4 da regra A (conferência Q1, 11/12/2026)
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -1263,13 +1263,15 @@ def test_o_registro_de_dezembro_e_o_da_conferencia_p11():
                                                infer_schema_length=0))
     p14 = cap.validar_erro_provado(pl.read_csv(CONFERENCIA_P14_PASTA / "erro_provado_dezembro_proposto_p14.csv", infer_schema_length=0))
     p16 = cap.validar_erro_provado(pl.read_csv(CONFERENCIA_P16_PASTA / "erro_provado_dezembro_proposto_p16.csv", infer_schema_length=0))
-    q1 = cap.validar_erro_provado(pl.read_csv(CONFERENCIA_Q1_PASTA / "erro_provado_dezembro_proposto_q1.csv", infer_schema_length=0))
+    q1 = cap.validar_erro_provado(pl.concat([pl.read_csv(CONFERENCIA_Q1_PASTA / "erro_provado_dezembro_proposto_q1.csv", infer_schema_length=0),
+                                             pl.read_csv(CONFERENCIA_Q1_PASTA.parent / "passo5/erro_provado_dezembro_regra_a_proposto.csv",
+                                                         infer_schema_length=0)]))
     assert reg.rows() == p11.rows() + p13.rows() + p14.rows() + p16.rows() + q1.rows()  # Q1: Renova 2015-12 (divisão das classes e preço pela unit)  # P16: FCA 015369 2015-12 NA (escala_contradiz_capital)  # P14: 020141 2015-12 pelo FRE ref 2015 v10 (posição de 31/12 que fecha com o balanço)  # P13 (11/12/2026): 10 linhas refeitas pela posição de 31/12, com documento entregue até 30/06
     assert reg.select("company_id", "ano_mes", "antes", "depois", "camada").row(0) == (
         "BR_CVM_008605", "2022-12", "2106325280.0", None, "conferencia_p11_20261211")
     assert reg.group_by("camada").len().sort("camada").rows() == [("conferencia_p11_20261211", 1), ("conferencia_p13_20261211", 10),
                                                                  ("conferencia_p14_20261211", 1), ("conferencia_p16_20261211", 1),
-                                                                 ("conferencia_q1_20261211", 1)]
+                                                                 ("conferencia_q1_20261211", 4)]
 
 
 def test_base_inteira_so_aplica_a_estrutura_depois_da_entrega_do_documento_que_a_prova():
@@ -1668,13 +1670,20 @@ def test_as_linhas_da_conferencia_q1_sao_as_do_pc():
     (unit / 3), como na P12b; a linha dezembro_formacao de 2015-12 vai ao registro de dezembro."""
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     p = reg.filter(pl.col("camada") == CONFERENCIA_Q1)
-    fonte = pl.read_csv(CONFERENCIA_Q1_PASTA / "erro_provado_proposto_q1.csv", infer_schema_length=0)
-    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 6
-    assert p.select("company_id", "ano_mes").rows() == [("BR_CVM_021636", m) for m in ("2013-08", "2015-12", "2016-01", "2016-02", "2016-03", "2016-04")]
+    fonte = pl.concat([pl.read_csv(CONFERENCIA_Q1_PASTA / "erro_provado_proposto_q1.csv", infer_schema_length=0),
+                       pl.read_csv(CONFERENCIA_Q1_PASTA.parent / "passo5/erro_provado_regra_a_proposto.csv", infer_schema_length=0)])
+    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 10
+    assert p.select("company_id", "ano_mes").rows()[:6] == [("BR_CVM_021636", m) for m in ("2013-08", "2015-12", "2016-01", "2016-02", "2016-03", "2016-04")]
+    # regra A (decisões de 11/12/2026, "Conta, desde a homologação" e "Date of the act"): a linha entre a deliberação e a ata que homologa já
+    # contava as ações do aumento; depois = (quantidade da linha - ações do aumento, pela ata) x o preço da linha
+    assert p.select("company_id", "ano_mes").rows()[6:] == [("BR_CVM_019305", "2017-05"), ("BR_CVM_021342", "2013-05"), ("BR_CVM_021342", "2013-06"),
+                                                            ("BR_CVM_020478", "2015-05")]
     cap.validar_erro_provado(reg)
     dez = pl.read_csv(REGRAS / cap.ERRO_PROVADO_DEZEMBRO, infer_schema_length=0).filter(pl.col("camada") == CONFERENCIA_Q1)
-    fonte = pl.read_csv(CONFERENCIA_Q1_PASTA / "erro_provado_dezembro_proposto_q1.csv", infer_schema_length=0)
-    assert dez.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and dez.select("company_id", "ano_mes").rows() == [("BR_CVM_021636", "2015-12")]
+    fonte = pl.concat([pl.read_csv(CONFERENCIA_Q1_PASTA / "erro_provado_dezembro_proposto_q1.csv", infer_schema_length=0),
+                       pl.read_csv(CONFERENCIA_Q1_PASTA.parent / "passo5/erro_provado_dezembro_regra_a_proposto.csv", infer_schema_length=0)])
+    assert dez.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and dez.select("company_id", "ano_mes").rows() == [
+        ("BR_CVM_021636", "2015-12"), ("BR_CVM_019623", "2019-12"), ("BR_CVM_020354", "2012-12"), ("BR_CVM_020354", "2014-12")]
 
 
 def test_as_linhas_e_os_documentos_da_conferencia_t1_sao_os_do_pc():
