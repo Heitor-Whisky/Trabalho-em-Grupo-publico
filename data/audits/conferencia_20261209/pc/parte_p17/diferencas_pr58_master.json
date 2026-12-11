@@ -1,0 +1,116 @@
+{
+ "v15_3": {
+  "linhas_master": 64391,
+  "linhas_pr": 64391,
+  "linhas_que_mudam": 51,
+  "todas_liquidez_giro": true,
+  "me_pr_vazio_em_todas": true,
+  "correcao_master_nessas_linhas": {
+   "nenhuma": 51
+  },
+  "por_finalidade": {
+   "mensal": 46,
+   "dezembro_formacao": 5
+  },
+  "companhias": 6,
+  "ja_decididas": 17,
+  "ja_decididas_correcao_master": {
+   "liquidez_classe": 17
+  },
+  "por_companhia": [
+   [
+    "BR_CVM_012262",
+    1,
+    "2013-12",
+    "2013-12"
+   ],
+   [
+    "BR_CVM_015539",
+    1,
+    "2019-06",
+    "2019-06"
+   ],
+   [
+    "BR_CVM_016616",
+    40,
+    "2017-07",
+    "2026-03"
+   ],
+   [
+    "BR_CVM_016861",
+    2,
+    "2012-05",
+    "2012-06"
+   ],
+   [
+    "BR_CVM_017493",
+    3,
+    "2015-05",
+    "2015-07"
+   ],
+   [
+    "BR_CVM_021393",
+    4,
+    "2024-10",
+    "2024-12"
+   ]
+  ]
+ },
+ "v2_24_bruta": {
+  "linhas_master": 64715,
+  "linhas_pr": 64715,
+  "linhas_que_mudam": 51,
+  "todas_liquidez_giro": true,
+  "me_pr_vazio_em_todas": true,
+  "correcao_master_nessas_linhas": {
+   "nenhuma": 51
+  },
+  "por_finalidade": {
+   "mensal": 46,
+   "dezembro_formacao": 5
+  },
+  "companhias": 6,
+  "ja_decididas": 19,
+  "ja_decididas_correcao_master": {
+   "liquidez_classe": 19
+  },
+  "por_companhia": [
+   [
+    "BR_CVM_012262",
+    1,
+    "2013-12",
+    "2013-12"
+   ],
+   [
+    "BR_CVM_015539",
+    1,
+    "2019-06",
+    "2019-06"
+   ],
+   [
+    "BR_CVM_016616",
+    40,
+    "2017-07",
+    "2026-03"
+   ],
+   [
+    "BR_CVM_016861",
+    2,
+    "2012-05",
+    "2012-06"
+   ],
+   [
+    "BR_CVM_017493",
+    3,
+    "2015-05",
+    "2015-07"
+   ],
+   [
+    "BR_CVM_021393",
+    4,
+    "2024-10",
+    "2024-12"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+v15_3 {"contagens": {"linhas_medidas": 57827, "linhas_julgadas": 53735, "nao_julgadas_por_motivo": {"classe_sem_preco": 1, "classe_sem_serie_na_janela": 70, "nenhuma_classe_com_preco_proprio": 1513, "outra_serie_do_emissor_negociada": 397, "sem_serie": 875, "unit_negociada": 1236}, "linhas_na": 171, "companhias_na": 12, "linhas_na_dezembro": 10, "linhas_ja_decididas": 0}, "companhias_na": 12, "p15_linhas": 396, "p15_saida": {"sem_serie": 193, "acima_do_minimo": 15, "continua_NA": 171, "unit_negociada": 13, "outra_serie_do_emissor_negociada": 4}, "americel_016195": {"linhas_tabela": 24, "na": 22, "motivos": {"abaixo_do_minimo": 22, "sem_serie": 2}}}
+shape: (12, 11)
+┌───────────────┬──────────────────────────────────────────┬─────────┬─────────┬───┬────────────┬──────────────────┬──────────────────────┬──────────────────────┐
+│ company_id    ┆ nome                                     ┆ de      ┆ ate     ┆ … ┆ giro_max   ┆ giro_emissor_max ┆ presenca_emissor_max ┆ negocios_emissor_max │
+│ ---           ┆ ---                                      ┆ ---     ┆ ---     ┆   ┆ ---        ┆ ---              ┆ ---                  ┆ ---                  │
+│ str           ┆ str                                      ┆ str     ┆ str     ┆   ┆ f64        ┆ f64              ┆ f64                  ┆ i64                  │
+╞═══════════════╪══════════════════════════════════════════╪═════════╪═════════╪═══╪════════════╪══════════════════╪══════════════════════╪══════════════════════╡
+│ BR_CVM_015369 ┆ FERROVIA CENTRO-ATLANTICA S.A.           ┆ 2016-08 ┆ 2016-10 ┆ … ┆ 6.5515e-10 ┆ 6.5515e-10       ┆ 0.032389             ┆ 56                   │
+│ BR_CVM_016195 ┆ AMERICEL SA                              ┆ 2011-01 ┆ 2012-09 ┆ … ┆ 5.3487e-7  ┆ 5.3487e-7        ┆ 0.108871             ┆ 94                   │
+│ BR_CVM_015539 ┆ NEOENERGIA S.A.                          ┆ 2019-06 ┆ 2019-06 ┆ … ┆ 0.000001   ┆ 0.000001         ┆ 0.004098             ┆ 3                    │
+│ BR_CVM_017949 ┆ MRS LOGISTICA S.A.                       ┆ 2011-07 ┆ 2020-04 ┆ … ┆ 0.00001    ┆ 0.00001          ┆ 0.040161             ┆ 62                   │
+│ BR_CVM_016616 ┆ CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG ┆ 2017-07 ┆ 2026-03 ┆ … ┆ 0.00001    ┆ 0.00001          ┆ 0.05668              ┆ 19                   │
+│ BR_CVM_019437 ┆ ANDRADE GUTIERREZ CONCESSOES S.A.        ┆ 2019-02 ┆ 2019-04 ┆ … ┆ 0.000002   ┆ 0.000002         ┆ 0.008163             ┆ 2                    │
+│ BR_CVM_016861 ┆ CIA CATARINENSE DE AGUAS E SANEAM.-CASAN ┆ 2011-08 ┆ 2023-06 ┆ … ┆ 0.00001    ┆ 0.00001          ┆ 0.040816             ┆ 13                   │
+│ BR_CVM_016705 ┆ YBYRÁ CAPITAL S.A.                       ┆ 2023-12 ┆ 2023-12 ┆ … ┆ 0.000006   ┆ 0.000006         ┆ 0.040323             ┆ 11                   │
+│ BR_CVM_021393 ┆ CIA CELG DE PARTICIPACOES - CELGPAR      ┆ 2024-10 ┆ 2024-12 ┆ … ┆ 0.000007   ┆ 0.000007         ┆ 0.015873             ┆ 6                    │
+│ BR_CVM_012262 ┆ JPSP INVESTIMENTOS E PARTICIPAÇÕES S/A   ┆ 2013-12 ┆ 2015-11 ┆ … ┆ 0.00001    ┆ 0.00001          ┆ 0.016129             ┆ 5                    │
+│ BR_CVM_018490 ┆ CLARION S/A AGROINDUSTRIAL               ┆ 2012-05 ┆ 2012-06 ┆ … ┆ 0.000006   ┆ 0.000006         ┆ 0.02                 ┆ 8                    │
+│ BR_CVM_017493 ┆ CAPITALPART PARTICIPACOES S.A.           ┆ 2015-05 ┆ 2015-07 ┆ … ┆ 0.000007   ┆ 0.000007         ┆ 0.004049             ┆ 1                    │
+└───────────────┴──────────────────────────────────────────┴─────────┴─────────┴───┴────────────┴──────────────────┴──────────────────────┴──────────────────────┘
+shape: (19, 4)
+┌───────────────┬───────────────────────────────────────────┬──────────────────────────────────┬────────┐
+│ company_id    ┆ nome                                      ┆ saida                            ┆ linhas │
+│ ---           ┆ ---                                       ┆ ---                              ┆ ---    │
+│ str           ┆ str                                       ┆ str                              ┆ u32    │
+╞═══════════════╪═══════════════════════════════════════════╪══════════════════════════════════╪════════╡
+│ BR_CVM_012262 ┆ JPSP INVESTIMENTOS E PARTICIPAÇÕES S/A    ┆ acima_do_minimo                  ┆ 4      │
+│ BR_CVM_014664 ┆ SCHULZ S.A.                               ┆ outra_serie_do_emissor_negociada ┆ 2      │
+│ BR_CVM_014826 ┆ CIA BRASILEIRA DE DISTRIBUICAO            ┆ sem_serie                        ┆ 1      │
+│ BR_CVM_016195 ┆ AMERICEL SA                               ┆ sem_serie                        ┆ 2      │
+│ BR_CVM_016616 ┆ CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG  ┆ sem_serie                        ┆ 6      │
+│ BR_CVM_016861 ┆ CIA CATARINENSE DE AGUAS E SANEAM.-CASAN  ┆ outra_serie_do_emissor_negociada ┆ 2      │
+│ BR_CVM_016861 ┆ CIA CATARINENSE DE AGUAS E SANEAM.-CASAN  ┆ sem_serie                        ┆ 2      │
+│ BR_CVM_017892 ┆ SANTOS BRASIL PARTICIPACOES S.A.          ┆ sem_serie                        ┆ 63     │
+│ BR_CVM_017949 ┆ MRS LOGISTICA S.A.                        ┆ acima_do_minimo                  ┆ 8      │
+│ BR_CVM_020257 ┆ TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA… ┆ sem_serie                        ┆ 60     │
+│ BR_CVM_020257 ┆ TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA… ┆ unit_negociada                   ┆ 1      │
+│ BR_CVM_020648 ┆ CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D  ┆ acima_do_minimo                  ┆ 3      │
+│ BR_CVM_020702 ┆ VIVER INCORPORADORA E CONSTRUTORA S.A.    ┆ sem_serie                        ┆ 1      │
+│ BR_CVM_021490 ┆ ALUPAR INVESTIMENTO S/A                   ┆ sem_serie                        ┆ 28     │
+│ BR_CVM_021490 ┆ ALUPAR INVESTIMENTO S/A                   ┆ unit_negociada                   ┆ 1      │
+│ BR_CVM_021636 ┆ RENOVA ENERGIA S.A.                       ┆ unit_negociada                   ┆ 11     │
+│ BR_CVM_021725 ┆ ADVANCED DIGITAL HEALTH MEDICINA PREVENT… ┆ sem_serie                        ┆ 1      │
+│ BR_CVM_022551 ┆ SOMOS EDUCAÇÃO S.A.                       ┆ sem_serie                        ┆ 28     │
+│ BR_CVM_024112 ┆ AZUL S.A.                                 ┆ sem_serie                        ┆ 1      │
+└───────────────┴───────────────────────────────────────────┴──────────────────────────────────┴────────┘
+v2_24_bruta {"contagens": {"linhas_medidas": 57983, "linhas_julgadas": 54014, "nao_julgadas_por_motivo": {"classe_sem_serie_na_janela": 61, "nenhuma_classe_com_preco_proprio": 1558, "outra_serie_do_emissor_negociada": 403, "sem_serie": 695, "unit_negociada": 1252}, "linhas_na": 173, "companhias_na": 12, "linhas_na_dezembro": 10, "linhas_ja_decididas": 0}, "companhias_na": 12, "p15_linhas": 221, "p15_saida": {"sem_serie": 13, "acima_do_minimo": 15, "continua_NA": 173, "outra_serie_do_emissor_negociada": 7, "unit_negociada": 13}, "americel_016195": {"linhas_tabela": 24, "na": 22, "motivos": {"sem_serie": 2, "abaixo_do_minimo": 22}}}
+shape: (12, 11)
+┌───────────────┬──────────────────────────────────────────┬─────────┬─────────┬───┬────────────┬──────────────────┬──────────────────────┬──────────────────────┐
+│ company_id    ┆ nome                                     ┆ de      ┆ ate     ┆ … ┆ giro_max   ┆ giro_emissor_max ┆ presenca_emissor_max ┆ negocios_emissor_max │
+│ ---           ┆ ---                                      ┆ ---     ┆ ---     ┆   ┆ ---        ┆ ---              ┆ ---                  ┆ ---                  │
+│ str           ┆ str                                      ┆ str     ┆ str     ┆   ┆ f64        ┆ f64              ┆ f64                  ┆ i64                  │
+╞═══════════════╪══════════════════════════════════════════╪═════════╪═════════╪═══╪════════════╪══════════════════╪══════════════════════╪══════════════════════╡
+│ BR_CVM_015369 ┆ FERROVIA CENTRO-ATLANTICA S.A.           ┆ 2016-08 ┆ 2016-10 ┆ … ┆ 6.5515e-10 ┆ 6.5515e-10       ┆ 0.032389             ┆ 56                   │
+│ BR_CVM_016195 ┆ AMERICEL SA                              ┆ 2011-01 ┆ 2012-09 ┆ … ┆ 5.3487e-7  ┆ 5.3487e-7        ┆ 0.108871             ┆ 94                   │
+│ BR_CVM_015539 ┆ NEOENERGIA S.A.                          ┆ 2019-06 ┆ 2019-06 ┆ … ┆ 0.000001   ┆ 0.000001         ┆ 0.004098             ┆ 3                    │
+│ BR_CVM_017949 ┆ MRS LOGISTICA S.A.                       ┆ 2011-07 ┆ 2020-04 ┆ … ┆ 0.00001    ┆ 0.00001          ┆ 0.040161             ┆ 62                   │
+│ BR_CVM_016616 ┆ CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG ┆ 2017-07 ┆ 2026-03 ┆ … ┆ 0.00001    ┆ 0.00001          ┆ 0.05668              ┆ 19                   │
+│ BR_CVM_019437 ┆ ANDRADE GUTIERREZ CONCESSOES S.A.        ┆ 2019-02 ┆ 2019-04 ┆ … ┆ 0.000002   ┆ 0.000002         ┆ 0.008163             ┆ 2                    │
+│ BR_CVM_016861 ┆ CIA CATARINENSE DE AGUAS E SANEAM.-CASAN ┆ 2011-08 ┆ 2026-11 ┆ … ┆ 0.00001    ┆ 0.00001          ┆ 0.040816             ┆ 19                   │
+│ BR_CVM_016705 ┆ YBYRÁ CAPITAL S.A.                       ┆ 2023-12 ┆ 2023-12 ┆ … ┆ 0.000006   ┆ 0.000006         ┆ 0.040323             ┆ 11                   │
+│ BR_CVM_021393 ┆ CIA CELG DE PARTICIPACOES - CELGPAR      ┆ 2024-10 ┆ 2024-12 ┆ … ┆ 0.000007   ┆ 0.000007         ┆ 0.015873             ┆ 6                    │
+│ BR_CVM_012262 ┆ JPSP INVESTIMENTOS E PARTICIPAÇÕES S/A   ┆ 2013-12 ┆ 2015-11 ┆ … ┆ 0.00001    ┆ 0.00001          ┆ 0.016129             ┆ 5                    │
+│ BR_CVM_018490 ┆ CLARION S/A AGROINDUSTRIAL               ┆ 2012-05 ┆ 2012-06 ┆ … ┆ 0.000006   ┆ 0.000006         ┆ 0.02                 ┆ 8                    │
+│ BR_CVM_017493 ┆ CAPITALPART PARTICIPACOES S.A.           ┆ 2015-05 ┆ 2015-07 ┆ … ┆ 0.000007   ┆ 0.000007         ┆ 0.004049             ┆ 1                    │
+└───────────────┴──────────────────────────────────────────┴─────────┴─────────┴───┴────────────┴──────────────────┴──────────────────────┴──────────────────────┘
+shape: (14, 4)
+┌───────────────┬───────────────────────────────────────────┬──────────────────────────────────┬────────┐
+│ company_id    ┆ nome                                      ┆ saida                            ┆ linhas │
+│ ---           ┆ ---                                       ┆ ---                              ┆ ---    │
+│ str           ┆ str                                       ┆ str                              ┆ u32    │
+╞═══════════════╪═══════════════════════════════════════════╪══════════════════════════════════╪════════╡
+│ BR_CVM_012262 ┆ JPSP INVESTIMENTOS E PARTICIPAÇÕES S/A    ┆ acima_do_minimo                  ┆ 4      │
+│ BR_CVM_014664 ┆ SCHULZ S.A.                               ┆ outra_serie_do_emissor_negociada ┆ 5      │
+│ BR_CVM_014826 ┆ CIA BRASILEIRA DE DISTRIBUICAO            ┆ sem_serie                        ┆ 1      │
+│ BR_CVM_016195 ┆ AMERICEL SA                               ┆ sem_serie                        ┆ 2      │
+│ BR_CVM_016616 ┆ CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG  ┆ sem_serie                        ┆ 6      │
+│ BR_CVM_016861 ┆ CIA CATARINENSE DE AGUAS E SANEAM.-CASAN  ┆ outra_serie_do_emissor_negociada ┆ 2      │
+│ BR_CVM_016861 ┆ CIA CATARINENSE DE AGUAS E SANEAM.-CASAN  ┆ sem_serie                        ┆ 2      │
+│ BR_CVM_017949 ┆ MRS LOGISTICA S.A.                        ┆ acima_do_minimo                  ┆ 8      │
+│ BR_CVM_020257 ┆ TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA… ┆ unit_negociada                   ┆ 1      │
+│ BR_CVM_020648 ┆ CIA ESTADUAL DE DISTRIB ENER ELET-CEEE-D  ┆ acima_do_minimo                  ┆ 3      │
+│ BR_CVM_020702 ┆ VIVER INCORPORADORA E CONSTRUTORA S.A.    ┆ sem_serie                        ┆ 1      │
+│ BR_CVM_021490 ┆ ALUPAR INVESTIMENTO S/A                   ┆ unit_negociada                   ┆ 1      │
+│ BR_CVM_021636 ┆ RENOVA ENERGIA S.A.                       ┆ unit_negociada                   ┆ 11     │
+│ BR_CVM_021725 ┆ ADVANCED DIGITAL HEALTH MEDICINA PREVENT… ┆ sem_serie                        ┆ 1      │
+└───────────────┴───────────────────────────────────────────┴──────────────────────────────────┴────────┘
+v15_3 mapa Americel
+shape: (1, 6)
+┌───────────────┬────────┬───────────┬─────────┬─────────┬────────┐
+│ company_id    ┆ classe ┆ serie     ┆ de      ┆ ate     ┆ aceita │
+│ ---           ┆ ---    ┆ ---       ┆ ---     ┆ ---     ┆ ---    │
+│ str           ┆ str    ┆ str       ┆ str     ┆ str     ┆ bool   │
+╞═══════════════╪════════╪═══════════╪═════════╪═════════╪════════╡
+│ BR_CVM_016195 ┆ ON     ┆ AMCEACNOR ┆ 2011-01 ┆ 2012-07 ┆ true   │
+└───────────────┴────────┴───────────┴─────────┴─────────┴────────┘
+shape: (1, 6)
+┌────────┬──────────────┬────────────┬────────────┬─────┬──────────┐
+│ codneg ┆ codisi       ┆ primeiro   ┆ ultimo     ┆ len ┆ voltot   │
+│ ---    ┆ ---          ┆ ---        ┆ ---        ┆ --- ┆ ---      │
+│ str    ┆ str          ┆ date       ┆ date       ┆ u32 ┆ f64      │
+╞════════╪══════════════╪════════════╪════════════╪═════╪══════════╡
+│ AMCE3  ┆ BRAMCEACNOR8 ┆ 2009-09-14 ┆ 2012-07-17 ┆ 60  ┆ 421755.0 │
+└────────┴──────────────┴────────────┴────────────┴─────┴──────────┘
+v2_24_bruta mapa Americel
+shape: (1, 6)
+┌───────────────┬────────┬───────────┬─────────┬─────────┬────────┐
+│ company_id    ┆ classe ┆ serie     ┆ de      ┆ ate     ┆ aceita │
+│ ---           ┆ ---    ┆ ---       ┆ ---     ┆ ---     ┆ ---    │
+│ str           ┆ str    ┆ str       ┆ str     ┆ str     ┆ bool   │
+╞═══════════════╪════════╪═══════════╪═════════╪═════════╪════════╡
+│ BR_CVM_016195 ┆ ON     ┆ AMCEACNOR ┆ 2011-01 ┆ 2012-07 ┆ true   │
+└───────────────┴────────┴───────────┴─────────┴─────────┴────────┘
+shape: (1, 6)
+┌────────┬──────────────┬────────────┬────────────┬─────┬──────────┐
+│ codneg ┆ codisi       ┆ primeiro   ┆ ultimo     ┆ len ┆ voltot   │
+│ ---    ┆ ---          ┆ ---        ┆ ---        ┆ --- ┆ ---      │
+│ str    ┆ str          ┆ date       ┆ date       ┆ u32 ┆ f64      │
+╞════════╪══════════════╪════════════╪════════════╪═════╪══════════╡
+│ AMCE3  ┆ BRAMCEACNOR8 ┆ 2009-09-14 ┆ 2012-07-17 ┆ 60  ┆ 421755.0 │
+└────────┴──────────────┴────────────┴────────────┴─────┴──────────┘
+[conferir] fim: código 0, pico 1.62 GB (teto 4.0 GB), 25.8 s

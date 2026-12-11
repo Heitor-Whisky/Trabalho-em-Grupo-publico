@@ -1,0 +1,18 @@
+"""P17, passo 0b: o leitor do PR 58 (ler_cotahist) sobre o zip de 2010 contra o parquet 2010-2026 da pasta, para saber se o 2009 lido assim tem o mesmo recorte."""
+import sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p17'
+sys.path.insert(0, str(M))
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+a = lc.ler_cotahist([Path('C:/motor_execucoes/cotahist_20261208/COTAHIST_A2010.ZIP')])
+v = pl.read_parquet('C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet').filter(c('data').dt.year() == 2010)
+print('ler_cotahist', a.height, a.group_by('mercado').agg(pl.len(), c('voltot').sum()).rows())
+print('vista', v.height, v['voltot'].sum(), v.group_by('codbdi').len().sort('codbdi').rows())
+k = ['data', 'codneg', 'codisi']
+a10 = a.filter(c('mercado') == '010')
+print('so em ler_cotahist(010):', a10.join(v, on=k, how='anti').height, ' so na vista:', v.join(a10, on=k, how='anti').height)
+print(v.join(a10, on=k, how='anti').group_by('codbdi').len().rows()[:10])
+j = a10.join(v, on=k)
+print('voltot diferente:', j.filter((c('voltot') - c('voltot_right')).abs() > 0.01).height, 'preult diferente:', j.filter((c('preult') - c('preult_right')).abs() > 1e-9).height)

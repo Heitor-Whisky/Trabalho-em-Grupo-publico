@@ -1,0 +1,66 @@
+{
+ "v15_3": {
+  "contagens": {
+   "linhas_medidas": 57827,
+   "linhas_julgadas": 47111,
+   "nao_julgadas_por_motivo": {
+    "classe_sem_preco": 8461,
+    "classe_sem_serie_na_janela": 859,
+    "outra_serie_do_emissor_negociada": 230,
+    "unit_negociada": 1166
+   },
+   "linhas_na": 68,
+   "companhias_na": 7,
+   "linhas_na_dezembro": 5,
+   "linhas_ja_decididas": 0
+  },
+  "companhias_na": 7,
+  "p15_linhas": 396,
+  "p15_saida": {
+   "unit_negociada": 1,
+   "classe_sem_serie_na_janela": 188,
+   "outra_serie_do_emissor_negociada": 2,
+   "continua_NA": 68,
+   "classe_sem_preco": 137
+  },
+  "americel_016195": {
+   "linhas_tabela": 24,
+   "na": 0,
+   "motivos": {
+    "classe_sem_preco": 24
+   }
+  }
+ },
+ "v2_24_bruta": {
+  "contagens": {
+   "linhas_medidas": 57983,
+   "linhas_julgadas": 47360,
+   "nao_julgadas_por_motivo": {
+    "classe_sem_preco": 8545,
+    "classe_sem_serie_na_janela": 670,
+    "outra_serie_do_emissor_negociada": 235,
+    "unit_negociada": 1173
+   },
+   "linhas_na": 70,
+   "companhias_na": 7,
+   "linhas_na_dezembro": 5,
+   "linhas_ja_decididas": 0
+  },
+  "companhias_na": 7,
+  "p15_linhas": 221,
+  "p15_saida": {
+   "classe_sem_preco": 137,
+   "continua_NA": 70,
+   "outra_serie_do_emissor_negociada": 5,
+   "classe_sem_serie_na_janela": 8,
+   "unit_negociada": 1
+  },
+  "americel_016195": {
+   "linhas_tabela": 24,
+   "na": 0,
+   "motivos": {
+    "classe_sem_preco": 24
+   }
+  }
+ }
+}

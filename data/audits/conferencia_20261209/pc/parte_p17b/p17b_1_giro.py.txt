@@ -1,0 +1,76 @@
+"""P17b, passo 1 (cópia da P17 com o head 9c247b2 do PR 58, motor_p17b): liquidez_classe.giro do PR 58 sobre a linha-base crua das duas tabelas, com o mapa de séries da própria regra
+(medir, como em calcular_base_inteira) e a COTAHIST inteira de 2009 a 2026 (o parquet 2010-2026 da pasta e o 2009 lido do zip pelo passo 0),
+sem decididas. Cruza com as linhas giro_12m_0 da P15 e mede, para cada companhia que fica NA, o volume do emissor inteiro na B3."""
+import json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p17b'; S = B / 'saida_p17b'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+P15 = B / 'privado_p4/data/audits/conferencia_20261209/pc/parte_p15'
+R = M / 'data/live/capitalizacao'
+regra = lc.ler_regra(R); assert regra['GIRO_MINIMO'] == 1e-05 and regra['version'] == 'liquidez_classe_20261211'
+cot = lc.ler_cotacoes(['C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet', S / 'cotahist_vista_2009.parquet'])
+units = lc.ler_units(R)
+# volume do emissor inteiro (toda série de ação e unit, casada ou não) e presença, por mês
+s = lc._vista(cot).filter(c('totneg') > 0).with_columns(emissor=c('codisi').str.slice(2, 4), mes=c('data').dt.strftime('%Y-%m'))
+em_mes = {(e, m): (v, d, n) for e, m, v, d, n in s.group_by('emissor', 'mes').agg(c('voltot').sum(), c('data').n_unique(), c('totneg').sum()).iter_rows()}
+pregoes_mes = dict(cot.group_by(mes=c('data').dt.strftime('%Y-%m')).agg(c('data').n_unique()).iter_rows())
+nomes = {}
+for f in P15.glob('linhas_que_caem_*.csv'):
+    for cid, nm in pl.read_csv(f, infer_schema_length=0).select('company_id', 'nome').unique().iter_rows(): nomes[cid] = nm
+res = {}
+for n, p in TAB.items():
+    base = pl.read_parquet(p)
+    classes, mapa = lc.medir(base, cot, regra, units)
+    fix, casos, med = lc.giro(base, cot, mapa, regra, set())
+    med = med.with_columns(motivo_curto=c('motivo').str.split(' ').list.first(), nome=c('company_id').replace_strict(nomes, default=None))
+    med.write_csv(S / f'giro_medidas_{n}.csv')
+    na = med.filter(c('motivo') == 'abaixo_do_minimo')
+    assert na.height == fix.height and casos.height == 0
+    # emissores da companhia (das séries aceitas) e volume do emissor inteiro nos 12 meses da linha
+    emi = {}
+    for cid, se in mapa.filter(c('aceita')).select('company_id', 'serie').iter_rows(): emi.setdefault(cid, set()).add(se[:4])
+    extra = []
+    for cid, am, fin, me in na.select('company_id', 'ano_mes', 'finalidade', 'me_documental').iter_rows():
+        jan = [lc._mes(am, -i) for i in range(11, -1, -1)]
+        es = sorted(emi.get(cid, ()))
+        v = sum(em_mes.get((e, m), (0, 0, 0))[0] for e in es for m in jan)
+        dias = sum(max([em_mes.get((e, m), (0, 0, 0))[1] for e in es] or [0]) for m in jan)
+        neg = sum(em_mes.get((e, m), (0, 0, 0))[2] for e in es for m in jan)
+        extra.append({'company_id': cid, 'ano_mes': am, 'finalidade': fin, 'emissores_b3': '+'.join(es), 'volume_emissor_12m': v, 'giro_emissor_12m': v / me,
+                      'presenca_emissor_12m': dias / max(sum(pregoes_mes.get(m, 0) for m in jan), 1), 'negocios_emissor_12m': neg})
+    na = na.join(pl.DataFrame(extra, infer_schema_length=None), on=['company_id', 'ano_mes', 'finalidade'], how='left')
+    na.write_csv(S / f'giro_na_{n}.csv')
+    por = (na.group_by('company_id', 'nome').agg(de=c('ano_mes').min(), ate=c('ano_mes').max(), linhas=pl.len(),
+                                                 dezembro=(c('finalidade') == 'dezembro_formacao').sum(), me_max=c('me_documental').max(),
+                                                 giro_max=c('giro_12m').max(), giro_emissor_max=c('giro_emissor_12m').max(),
+                                                 presenca_emissor_max=c('presenca_emissor_12m').max(), negocios_emissor_max=c('negocios_emissor_12m').max())
+           .sort('me_max', descending=True))
+    por.write_csv(S / f'giro_na_por_companhia_{n}.csv')
+    # cruzamento com a P15 (giro_12m_0: giro < 0,001%)
+    p15 = pl.read_csv(P15 / f'linhas_que_caem_{n}.csv', infer_schema_length=None).filter(c('giro_12m_0')).select('company_id', 'nome', 'ano_mes', 'finalidade', 'giro_12m')
+    x = p15.join(med.select('company_id', 'ano_mes', 'finalidade', 'motivo_curto', pl.col('giro_12m').alias('giro_pr58')), on=['company_id', 'ano_mes', 'finalidade'], how='left')
+    x = x.with_columns(saida=pl.when(c('motivo_curto') == 'abaixo_do_minimo').then(pl.lit('continua_NA')).otherwise(c('motivo_curto').fill_null('nao_medida')))
+    x.write_csv(S / f'cruzamento_p15_{n}.csv')
+    cruz = x.group_by('company_id', 'nome', 'saida').agg(linhas=pl.len()).sort('company_id', 'saida')
+    cruz.write_csv(S / f'cruzamento_p15_por_companhia_{n}.csv')
+    res[n] = {'contagens': lc.contagens_giro(med, fix, casos)['giro'], 'companhias_na': na['company_id'].n_unique(),
+              'p15_linhas': p15.height, 'p15_saida': dict(x.group_by('saida').len().iter_rows()),
+              'americel_016195': {'linhas_tabela': med.filter(c('company_id') == 'BR_CVM_016195').height,
+                                  'na': na.filter(c('company_id') == 'BR_CVM_016195').height,
+                                  'motivos': dict(med.filter(c('company_id') == 'BR_CVM_016195').group_by('motivo_curto').len().iter_rows())}}
+    with pl.Config(tbl_rows=80, tbl_width_chars=250, fmt_str_lengths=40):
+        print(n, json.dumps(res[n], ensure_ascii=False)); print(por); print(cruz.filter(c('saida') != 'continua_NA'))
+(S / 'giro_p17.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
+# a Americel no mapa de séries (por que 2010-12 não se julga)
+for n, p in TAB.items():
+    base = pl.read_parquet(p)
+    _, mapa = lc.medir(base.filter(c('company_id') == 'BR_CVM_016195'), cot, regra, units)
+    print(n, 'mapa Americel'); print(mapa.select('company_id', 'classe', 'serie', 'de', 'ate', 'aceita').filter(c('serie').str.starts_with('AMCE') | c('aceita')))
+    print(cot.filter(c('codneg').str.starts_with('AMCE')).group_by('codneg', 'codisi').agg(c('data').min().alias('primeiro'), c('data').max().alias('ultimo'), pl.len(), c('voltot').sum()).sort('codneg'))

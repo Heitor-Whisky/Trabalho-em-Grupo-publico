@@ -2074,6 +2074,7 @@ SAIDA_CORRECOES_BASE_INTEIRA = "correcoes_base_inteira.csv"
 SAIDA_TESTE_C_BASE_INTEIRA = "teste_c_base_inteira.csv"
 SAIDA_DIFERENCAS_VIGENTE = "diferencas_vigente.csv"
 SAIDA_LIQUIDEZ = "liquidez_classe.csv"
+SAIDA_LIQUIDEZ_GIRO = "liquidez_giro.csv"  # o giro de 12 meses de cada linha, julgada ou não, com o motivo
 SAIDA_LIQUIDEZ_SERIES = "liquidez_classe_series.csv"
 SAIDA_ERRO_PROVADO_JA = "erro_provado_ja_na_base.csv"
 DIVERGENCIA_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "camada": pl.String, "antes": pl.Float64, "depois": pl.Float64,
@@ -2311,6 +2312,14 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
                              "vão à curadoria")
         decisoes = pl.concat([decisoes, fix_c])
         cur = aplicar_base_inteira(base, decisoes)
+    if liquidez is not None:
+        # o giro mínimo (decisão de 11/12/2026), por último: NA com causa na linha cujo volume de 12 meses é menor que GIRO_MINIMO do valor, só nas
+        # linhas que nenhum passo decidiu (a decidida vai aos casos); antes de B e C, a linha que B corrigiria ou C reprovaria pararia a rodada
+        fix_g, casos_g, giro_l = liquidez_classe.giro(base, cotacoes, mapa_l, regra_l, set(decisoes.select(KEY).iter_rows()))
+        decisoes = pl.concat([decisoes, fix_g.cast(BI_SCHEMA)])
+        cur = aplicar_base_inteira(base, decisoes)
+        liquidez_saida |= {"casos": pl.concat([casos_l, casos_g]), "giro": giro_l,
+                           "contagens": liquidez_saida["contagens"] | liquidez_classe.contagens_giro(giro_l, fix_g, casos_g)}
     return {"tabela": cur, "decisoes": decisoes, "erro_provado_ja_na_base": ja, "erro_provado_ainda_nao_aplicavel": futuro,
             "estrutura_antes_da_prova": antes_da_prova, "contagens_b": contagens_b, "teste_c": teste_c, "tesouraria_escala_resolvida": tes_resolvida, "liquidez_classe": liquidez_saida}
 
@@ -2433,6 +2442,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     if liq is not None:
         liq["classes"].filter(pl.col("origem").is_in(liquidez_classe.MUDA)).sort("company_id", "ano_mes", "classe").write_csv(parcial / SAIDA_LIQUIDEZ)
         liq["mapa"].write_csv(parcial / SAIDA_LIQUIDEZ_SERIES)
+        if liq["giro"].height:
+            liq["giro"].write_csv(parcial / SAIDA_LIQUIDEZ_GIRO)
     (parcial / SAIDA_LOG).write_text(log_marca_base_inteira(tabela, regras).write_csv(), encoding="utf8", newline="")
     _json(parcial / "cobertura.json", cob)
     saidas = sorted(p.name for p in parcial.iterdir())

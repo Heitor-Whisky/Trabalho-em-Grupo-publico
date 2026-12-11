@@ -60,8 +60,8 @@ import polars as pl
 
 REGRA = "liquidez_classe.json"
 REGRA_CHAVES = {"version", "decisao", "MAIS_LIQUIDA_POR", "MESES_ANTERIORES", "MESES_MINIMOS", "CASAMENTO_MESES_MIN", "CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA",
-                "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"}
-REGRA_OPCIONAIS = set()
+                "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA", "GIRO_MINIMO"}
+REGRA_OPCIONAIS = {"GIRO_MINIMO"}  # sem ela (a regra de antes de 11/12/2026), o giro não roda
 CONFERIDAS = "liquidez_conferida.json"  # as linhas da trava liberadas uma a uma, com documento
 UNITS = "composicao_units.json"  # a composição de cada unit (ações de cada classe por certificado), com documento, entrega e sha256
 UNITS_CHAVES = {"version", "decisao", "PRECO_PELA_UNIT", "FAIXA_IMPLICITO", "TOLERANCIA_PRECOS", "DIAS_MIN_CONFERENCIA", "units", "pendentes"}
@@ -87,6 +87,8 @@ def validar_regra(regra: dict) -> dict:
     for k in ("CASAMENTO_DENSIDADE_MIN", "TOLERANCIA_SOMA", "TOLERANCIA_QUANTIDADE", "ALTA_MAXIMA", "QUEDA_MAXIMA"):
         if not 0 < float(regra[k]) <= 1:
             raise SystemExit(f"{REGRA}: {k} entre 0 e 1")
+    if "GIRO_MINIMO" in regra and not 0 < float(regra["GIRO_MINIMO"]) < 1:
+        raise SystemExit(f"{REGRA}: GIRO_MINIMO entre 0 e 1")
     return regra
 
 
@@ -639,6 +641,79 @@ def decisoes(classes: pl.DataFrame, regra: dict, decididas: set = frozenset(), c
     return pl.DataFrame(fix, schema=esquema_fix), pl.DataFrame(casos, schema=esquema_casos)
 
 
+GIRO = "liquidez_giro"
+ESTIMADA_SEM_PRECO_ENTRA = True  # cartão de 11/12/2026 depois da conferência P17 (a Americel ficava fora pela PNA e PNB estimadas)
+TOLERANCIA_VOLUME = 1e-9  # a sobra de arredondamento entre o volume do emissor e o das séries da linha
+GIRO_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "me_documental": pl.Float64, "classes": pl.String,
+               "volume_12m": pl.Float64, "giro_12m": pl.Float64, "julgada": pl.Boolean, "motivo": pl.String, "detalhe": pl.String}
+
+
+def giro(tabela: pl.DataFrame, cot: pl.DataFrame, mapa: pl.DataFrame, regra: dict, decididas: set = frozenset()) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
+    """(fix, casos, medidas): o giro mínimo (decisão de 11/12/2026, cartão "Giro mínimo de 0,001%"): a linha mensal ou dezembro_formacao cujo volume
+    de 12 meses na B3 (o mês da linha e os 11 anteriores; VOLTOT das séries aceitas de mapa_series) é menor que GIRO_MINIMO do próprio me_documental
+    vira NA com causa: o preço não sai de um mercado que negocia, e quantidade vezes esse preço não é valor de mercado.
+
+    Só julga a linha em que o giro se mede por inteiro: toda classe com quantidade tem preço e uma série aceita casada dentro da janela, e o emissor
+    não tem unit (CDA) negociada na janela, porque o volume da unit não entra na soma (Taesa, Alupar, Santos Brasil, Somos e Renova caíam por isso na
+    medição P15), nem outra série de ação do emissor fora das da linha (a classe que negocia sem quantidade na linha, como a SHUL4 da Schulz em
+    2022-10, ou um ISIN antigo não casado). A linha que não se julga fica como está, com o motivo em medidas. Linha já decidida (decididas: chaves company_id, ano_mes,
+    finalidade) vai aos casos. Sem GIRO_MINIMO na regra, nada roda."""
+    esquema_fix = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "@antes": pl.Float64, "@depois": pl.Float64,
+                   "@correcao": pl.String, "@documento": pl.String}
+    esquema_casos = {"company_id": pl.String, "ano_mes": pl.String, "finalidade": pl.String, "me_documental": pl.Float64, "caso": pl.String}
+    if "GIRO_MINIMO" not in regra:
+        return pl.DataFrame(schema=esquema_fix), pl.DataFrame(schema=esquema_casos), pl.DataFrame(schema=GIRO_SCHEMA)
+    minimo = float(regra["GIRO_MINIMO"])
+    s = _series(cot)
+    volume = {(se, m): v for se, m, v in s.group_by("serie", "mes").agg(v=c("voltot").sum()).iter_rows()}
+    volume_emissor: dict = {}
+    for (se, m), v in volume.items():
+        volume_emissor[(se[:4], m)] = volume_emissor.get((se[:4], m), 0.0) + v
+    units = _units(cot)
+    series_de: dict = {}
+    for cid, k, se, de, ate in mapa.filter(c("aceita")).select("company_id", "classe", "serie", "de", "ate").iter_rows():
+        series_de.setdefault((cid, k), []).append((se, de, ate))
+    fix, casos, medidas = [], [], []
+    for r in tabela.filter(c("finalidade").is_in(["mensal", "dezembro_formacao"])).iter_rows(named=True):
+        me, cid, am, fin = r["me_documental"], r["company_id"], r["ano_mes"], r["finalidade"]
+        if me is None or me != me or me <= 0:
+            continue
+        janela = [_mes(am, -i) for i in range(11, -1, -1)]
+        classes = classes_da_linha(r)
+        med = {"company_id": cid, "ano_mes": am, "finalidade": fin, "me_documental": me, "classes": "+".join(classes), "volume_12m": None,
+               "giro_12m": None, "julgada": False, "motivo": None, "detalhe": None}
+        # a classe estimada sem preço próprio (avaliada na linha pelo preço de outra, porque não negocia; PNA e PNB da Americel) não barra: o
+        # volume dela é zero se nenhuma outra série do emissor negocia, o que a salvaguarda da outra série confere abaixo (decisão de 11/12/2026)
+        estimadas = [k for k in classes if r.get("p_" + k) is None and r.get("estimada_" + k) and ESTIMADA_SEM_PRECO_ENTRA]
+        sem_preco = [k for k in classes if r.get("p_" + k) is None and k not in estimadas]
+        series = {k: [se for se, de, ate in series_de.get((cid, k), []) if de <= janela[-1] and ate >= janela[0]] for k in classes}
+        sem_serie = [k for k in classes if not series[k] and k not in estimadas]
+        emissores = sorted({se[:4] for ss in series.values() for se in ss})
+        com_unit = [e for e in emissores if any(units.get(e, {}).get(m) for m in janela)]
+        por_classe = {k: sum(volume.get((se, m), 0.0) for se in series[k] for m in janela) for k in classes}
+        vol = sum(por_classe.values())
+        fora = sum(volume_emissor.get((e, m), 0.0) for e in emissores for m in janela) - vol
+        proprias = [k for k in classes if k not in estimadas]
+        if not classes or not proprias or not any(series[k] for k in proprias) or sem_preco or sem_serie or com_unit or fora > TOLERANCIA_VOLUME * max(vol, 1.0):
+            med["motivo"] = ("sem_classe" if not classes else "nenhuma_classe_com_preco_proprio" if not proprias else "sem_serie" if not any(series[k] for k in proprias) else f"classe_sem_preco {'+'.join(sem_preco)}" if sem_preco
+                             else f"classe_sem_serie_na_janela {'+'.join(sem_serie)}" if sem_serie else f"unit_negociada {'+'.join(com_unit)}" if com_unit
+                             else f"outra_serie_do_emissor_negociada {fora:.0f}")
+            medidas.append(med)
+            continue
+        g = vol / me
+        detalhe = "; ".join(f"{k} séries {'+'.join(series[k])} volume {por_classe[k]:.0f}" for k in classes)
+        med |= {"volume_12m": vol, "giro_12m": g, "julgada": True, "detalhe": detalhe, "motivo": "abaixo_do_minimo" if g < minimo else "acima_do_minimo"}
+        medidas.append(med)
+        if g >= minimo:
+            continue
+        if (cid, am, fin) in decididas:
+            casos.append({"company_id": cid, "ano_mes": am, "finalidade": fin, "me_documental": me, "caso": "liquidez_giro_linha_ja_decidida"})
+            continue
+        fix.append({"company_id": cid, "ano_mes": am, "finalidade": fin, "@antes": me, "@depois": None, "@correcao": GIRO,
+                    "@documento": f"COTAHIST B3 | regra {regra['version']} | NA: giro de 12 meses {g:.2e} < {minimo:g} ({janela[0]} a {janela[-1]}; {detalhe})"})
+    return pl.DataFrame(fix, schema=esquema_fix), pl.DataFrame(casos, schema=esquema_casos), pl.DataFrame(medidas, schema=GIRO_SCHEMA)
+
+
 def conferir_cobertura(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict, completa: bool = False) -> dict:
     """As cotações têm de ir até o mês da última linha mensal (para, se não forem). Os meses do começo da tabela cuja janela as cotações não cobrem
     ficam como estão (origem janela_sem_cotacao) e são listados aqui; com ``completa`` (a base inteira), as cotações têm de cobrir também a
@@ -667,3 +742,13 @@ def contagens(classes: pl.DataFrame, fix: pl.DataFrame, casos: pl.DataFrame, map
             "linhas_mudam_mais_de_20_por_cento": fix.filter(((c("@depois") / c("@antes")) - 1).abs() > 0.20).height,
             "casos": {k: n for k, n in casos.group_by("caso").len().sort("caso").iter_rows()},
             "series_aceitas": mapa.filter(c("aceita")).height, "series_rejeitadas": mapa.filter(~c("aceita")).height}
+
+
+def contagens_giro(medidas: pl.DataFrame, fix: pl.DataFrame, casos: pl.DataFrame) -> dict:
+    if not medidas.height:
+        return {"giro": "sem GIRO_MINIMO na regra"}
+    nao = medidas.filter(~c("julgada"))
+    return {"giro": {"linhas_medidas": medidas.height, "linhas_julgadas": medidas.filter(c("julgada")).height,
+                     "nao_julgadas_por_motivo": {k: n for k, n in nao.group_by(c("motivo").str.split(" ").list.first()).len().sort("motivo").iter_rows()},
+                     "linhas_na": fix.height, "companhias_na": fix["company_id"].n_unique(),
+                     "linhas_na_dezembro": fix.filter(c("finalidade") == "dezembro_formacao").height, "linhas_ja_decididas": casos.height}}
