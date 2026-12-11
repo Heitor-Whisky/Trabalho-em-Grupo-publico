@@ -556,8 +556,8 @@ def test_the_dva_of_the_first_quarter_document_decides_a_pair_left_without_a_sid
     # a later document that proves a side wins over the DVA
     later = entry | {"verdicts": [["2026-11-13", acc.NEXT_WRONG, K3]]}
     assert aq._first_quarter_state(later, "2026-11-13")[0] == acc.NEXT_WRONG and aq._first_quarter_state(later, "2026-10-01")[0] == acc.FIRST_WRONG
-    # the DVA with the first quarter filed: the next ITR was wrong; far from both, or two rows that disagree: nothing
-    assert json.loads(acc.dva_decides(found, acc.dva_rows([_write(tmp_path, [dva(1_403_811_000.0)])], found, rule), docs, rule)["desempate_dva"][0])[1] == acc.NEXT_WRONG
+    # the DVA with the first quarter filed may repeat the error of its document (021067 v1-v3, P6c): nothing; far from both, or two rows that disagree: nothing
+    assert acc.dva_decides(found, acc.dva_rows([_write(tmp_path, [dva(1_403_811_000.0)])], found, rule), docs, rule)["desempate_dva"].to_list() == ["null"]
     assert acc.dva_decides(found, acc.dva_rows([_write(tmp_path, [dva(100.0e6)])], found, rule), docs, rule)["desempate_dva"].to_list() == ["null"]
     two = [dva(1_403_811_000.0), dict(dva(-1_403_000_000.0), canonical_id="outra")]
     assert acc.dva_decides(found, acc.dva_rows([_write(tmp_path, two)], found, rule), docs, rule)["desempate_dva"].to_list() == ["null"]

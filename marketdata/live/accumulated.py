@@ -455,8 +455,9 @@ def dva_decides(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFrame
     """``first_quarter`` with ``desempate_dva``: the verdict the value-added statement (DVA) of the first-quarter document gives, for the accounts of
     ``dva_decides`` (decision of the researcher of 11/12/2026, card "DVA do mesmo ITR desempata"). The DVA is in the same document as the first
     quarter and brings the same result by another route (the net income is the remuneration of own capital, 7.08.04): when it is within
-    ``confirm_tolerance`` of the first quarter filed, the next ITR was wrong (``next_document_wrong``); when it is within it of what the next ITR
-    implies, the first quarter was wrong (``first_quarter_wrong``); otherwise, or with two DVA rows that disagree, nothing. Dated by the start of the
+    ``confirm_tolerance`` of what the next ITR implies and not of the first quarter filed, the first quarter was wrong (``first_quarter_wrong``);
+    a DVA that agrees with the first quarter filed is the same document confirming itself and gives nothing (card "Só quando contradiz a DRE",
+    11/12/2026), and so do a DVA far from both and two DVA rows that disagree. Dated by the start of the
     pair (``desde``). It decides only a pair that the next ITRs and the restated rows leave without a side (marketdata/services/accepted_quarters.py,
     ``_first_quarter_state``): a document filed later that proves a side wins over it. ``rows``: ``dva_rows``, as the controls leave them."""
     mapping, filed = rule.get("dva_decides", {}), _filed(documents)
@@ -469,7 +470,9 @@ def dva_decides(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFrame
     out = []
     for f in found.iter_rows(named=True):
         values = by_window.get((f["document_key"], f["consolidated"], mapping.get(f["account_code"]), f["start_date"], f["end_date"]), [])
-        sides = {NEXT_WRONG if near(v, f["primeiro"]) else FIRST_WRONG if near(v, f["implicado"]) else None for v in values}
+        # decision of 11/12/2026 (card "Só quando contradiz a DRE"): only a DVA that contradicts the income statement of its own document proves
+        # something; one that agrees with the first quarter filed may repeat the same error (021067 v1-v3, conference P6c) and decides nothing
+        sides = {FIRST_WRONG if near(v, f["implicado"]) and not near(v, f["primeiro"]) else None for v in values}
         verdict = None
         if len(sides) == 1 and None not in sides and filed.get(f["document_key"]):
             # dated when the pair exists: the DVA was filed with the first quarter, but there is nothing to decide before the next ITR
