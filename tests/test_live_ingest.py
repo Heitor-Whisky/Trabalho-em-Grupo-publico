@@ -150,6 +150,7 @@ def test_documents_after_the_cut_are_the_ones_held(tmp_path):
 
 
 def test_a_failed_step_stops_the_run_and_a_memory_stop_is_retried(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "curated_rules_guard", lambda run: {})  # its own tests are in test_live_vintage.py
     monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
     monkeypatch.setattr(update, "PILOT_STEPS", [("etapa", "regenerar", "cfg", 2)])
     (tmp_path / "vivo_x").mkdir()
@@ -351,4 +352,4 @@ def test_an_equation_that_failed_with_the_document_values_keeps_restricting_what
     for x in rules:
         x["expected_normalized_value"] = "70"
     assert live_ingest.accounting_controls(passed, {"rules": rules}, {}, {}, live=on).equals(live_ingest.accounting_controls(passed, {"rules": rules}, {}, {}, live={}))
-    assert live_ingest.LIVE_CONTROL_RULES == {}  # off until the controls of every document are done again with it
+    assert live_ingest.LIVE_CONTROL_RULES == on  # on since 11/12/2026, with the proof of data/live/politica_controles_provas.json

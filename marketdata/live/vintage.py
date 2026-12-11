@@ -17,6 +17,7 @@ from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
 CATALOG = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
 LIVE_RULES = Path("data/live/regras_curadas.json")  # rules the researcher approved reading the curation queue of a live update; the v17 catalog never changes
 APPLIED_RULES = "regras_curadas_aplicadas.json"
+POLICY_PROOFS = Path("data/live/politica_controles_provas.json")  # documents a measurement showed unchanged by a change of the live control policy
 # ingest.control_policy() when the ledger began (11/12/2026): the policy of every controls file written before it
 POLICY_BEFORE_LEDGER = {"owners_total_without_nci": {"version": "owners-total-without-nci-v12-20261016"},
                         "equity_supported_by_subaccounts": {"version": "equity-supported-by-subaccounts-v15-20261024"},
@@ -71,6 +72,33 @@ def applied_ledger(controls: Path) -> Optional[list]:
     vintage prepared before 11/12/2026."""
     path = Path(controls).parent / APPLIED_RULES
     return json.loads(path.read_text("utf8"))["regras"] if path.exists() else None
+
+
+def documentary_keys(catalog: dict) -> set:
+    """(document_id, filing_version) of every document a rule that takes a row out without a value reaches: the documents a live control policy can change."""
+    return {rule_document(r) for r in catalog["rules"] if r.get("action", "correct") in ingest.DOCUMENTARY_ACTIONS}
+
+
+def proven_unchanged(root: Path, before: dict, after: dict) -> set:
+    """Documents POLICY_PROOFS shows unchanged when their controls go from the policy ``before`` to ``after``, done again whole from the released rows."""
+    path = Path(root) / POLICY_PROOFS
+    proofs = json.loads(path.read_text("utf8"))["provas"] if path.exists() else []
+    out = set()
+    for proof in proofs:
+        if proof["de"] == before and proof["para"] == after:
+            out |= {(d.rsplit(" v", 1)[0], int(d.rsplit(" v", 1)[1])) for d in proof["documentos_sem_mudanca"]}
+    return out
+
+
+def policy_stale(root: Path, catalog: dict, before: dict, known: set) -> list:
+    """Documents of a run whose controls the change of policy from ``before`` to the current one may change and no proof shows unchanged. A change in the
+    engine's keys (ingest.CONTROL_RULES) is not handled here: it stops."""
+    after = ingest.control_policy()
+    if before == after:
+        return []
+    if {k: v for k, v in before.items() if k not in ingest.LIVE_KEYS} != ingest.CONTROL_RULES:
+        raise RuntimeError(f"os controles foram escritos com outras chaves do motor ({before} contra {after}): refaça os controles de todos os documentos")
+    return sorted((documentary_keys(catalog) & known) - proven_unchanged(root, before, after))
 
 
 def ledger_policy(controls: Path) -> dict:
@@ -131,29 +159,40 @@ def _ids_in(frame: pl.DataFrame) -> set:
     return {i for row in frame.iter_rows(named=True) for i in _row_ids(row)}
 
 
-def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list, ledger: Optional[list], basic_config: dict, allowance: dict) -> tuple:
-    """The controls of documents of the earlier run done again with the current curated rules. ``rows`` holds the released rows of each document, from the vintage.
+def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list, ledger: Optional[list], basic_config: dict, allowance: dict,
+                       before_live: Optional[dict] = None) -> tuple:
+    """The controls of documents of the earlier run done again with the current curated rules and control policy. ``rows`` holds the released rows of each
+    document, from the vintage; ``before_live`` the live part of the policy the earlier controls were written with (ingest.LIVE_CONTROL_RULES then), None for
+    the current one.
 
-    Before a document is replaced, its controls done again with the rules the earlier run had (the ledger's, or, without one, the current rules whose ids its rows
-    show) must give back its rows in the file, column by column: only then do the rows of the vintage prove to be those the file was written from, and only the
-    rules change. A document already up to date stays. A document missing from the vintage, or one that does not give its rows back, stops the preparation:
-    only a preparation from the vintage that brought it applies the rule then. Returns the new frame and the receipt."""
+    Before a document is replaced, its controls done again as the earlier run did them (the ledger's rules, or, without one, the current rules whose ids its
+    rows show, and the earlier policy) must give back, column by column, every row the file has of it, and touch no row the file lacks: only then do the rows
+    of the vintage prove to be those the file was written from, and only the rules or the policy change. The file of a run keeps the rows a control touched
+    and the accounts of the equations; that of v17 keeps the sum of the rules since v12 (kept_controls), so the new rows are those the file had, done again,
+    plus those a control now touches. A document already up to date stays. A document missing from the vintage, or one that does not give its rows back,
+    stops the preparation. Returns the new frame and the receipt."""
     v17 = [r for r in catalog["rules"] if r["rule_id"] not in {x["rule_id"] for x in rules}]
     v17_ids = {r["rule_id"] for r in v17}
     receipt, replaced, problems = {}, {}, []
+
+    def shaped(frame: pl.DataFrame) -> pl.DataFrame:
+        return frame.select(old.columns).cast(old.schema).sort("canonical_id")
+
     for key, frame in sorted(rows.items()):
         name = f"{key[0]} v{key[1]}"
         if frame is None or not frame.height:
             mine = [r for r in rules if rule_document(r) == key]
-            if ledger is None and mine and not unapplied_in(old, mine):  # a file from before the ledger: the rules are in the rows they select, and nothing proves more
+            if ledger is None and before_live is None and mine and not unapplied_in(old, mine):  # a file from before the ledger: the rules are in the rows they select
                 receipt[name] = {"estado": "em_dia_pela_marca", "regras": sorted(r["rule_id"] for r in mine)}
                 continue
             problems.append(f"{name}: a safra não traz o documento")
             continue
         current = ingest.accounting_controls(frame, catalog | {"rules": v17 + rules}, basic_config, allowance)
         existing = old.filter(pl.col("canonical_id").is_in(current["canonical_id"].to_list())).sort("canonical_id")
-        kept = current.filter(kept_controls()).select(old.columns).cast(old.schema).sort("canonical_id")
-        if kept.equals(existing):
+        ids = existing["canonical_id"].to_list()
+        inside = pl.col("canonical_id").is_in(ids)
+        new = shaped(pl.concat([current.filter(inside), current.filter(touched() & ~inside)]))
+        if new.equals(existing):
             receipt[name] = {"estado": "em_dia", "linhas": existing.height}
             continue
         shown = _ids_in(existing) - v17_ids
@@ -165,19 +204,19 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
                 continue
         else:
             earlier = ledger
-        before = ingest.accounting_controls(frame, catalog | {"rules": v17 + earlier}, basic_config, allowance)
-        if not before.filter(kept_controls()).select(old.columns).cast(old.schema).sort("canonical_id").equals(existing):
+        before = ingest.accounting_controls(frame, catalog | {"rules": v17 + earlier}, basic_config, allowance, live=before_live)
+        if not shaped(before.filter(inside)).equals(existing) or before.filter(touched() & ~inside).height:
             problems.append(f"{name}: as linhas da safra não devolvem os controles da rodada anterior")
             continue
-        replaced[key] = (existing["canonical_id"], kept)
-        receipt[name] = {"estado": "refeito", "linhas": {"antes": existing.height, "depois": kept.height},
+        replaced[key] = (ids, new)
+        receipt[name] = {"estado": "refeito", "linhas": {"antes": existing.height, "depois": new.height},
                          "regras": sorted(r["rule_id"] for r in rules if rule_document(r) == key)}
     if problems:
-        raise RuntimeError("regra curada nova ou mudada em documento que a rodada anterior já tem, sem prova de que a safra o refaz; prepare a partir da rodada "
-                           "anterior à safra que trouxe o documento: " + "; ".join(problems))
+        raise RuntimeError("regra curada ou política dos controles nova ou mudada em documento que a rodada anterior já tem, sem prova de que a safra o refaz; "
+                           "prepare a partir da rodada anterior à safra que trouxe o documento: " + "; ".join(problems))
     if not replaced:
         return old, receipt
-    out = pl.concat([old.filter(~pl.col("canonical_id").is_in([i for ids, _ in replaced.values() for i in ids.to_list()])), *[kept for _, kept in replaced.values()]]).sort("canonical_id")
+    out = pl.concat([old.filter(~pl.col("canonical_id").is_in([i for ids, _ in replaced.values() for i in ids])), *[new for _, new in replaced.values()]]).sort("canonical_id")
     if out["canonical_id"].is_duplicated().any():
         raise ValueError("controles: linhas repetidas")
     return out, receipt
@@ -292,14 +331,18 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
     receipt = {"novos": len(wanted), "reversionados": detected["reversionados"].height, "sumidos": detected["sumidos"]["document_id"].to_list(), "linhas": {}, "trocas": {},
                "anos_cobertos": sorted(years), "companhias_novas_inteiras_na_safra": whole,
                "retirados_pela_curadoria": {d: ingest.CURATED_OUT[d] for d in curated_out}}
-    if ledger_policy(controls) != ingest.control_policy():  # a policy reaches every document, old ones too: only controls done again for all of them are right
-        raise RuntimeError(f"os controles da rodada anterior foram escritos com outra política (ingest.control_policy): {ledger_policy(controls)} contra "
-                           f"{ingest.control_policy()}; refaça os controles de todos os documentos, não por safra")
     rules = curated_rules(root)
     ledger = applied_ledger(controls)
-    stale = stale_documents(rules, ledger, known_documents([runs[v]["documents"] for v in runs]))
+    catalog = release_catalog(root)
+    run_documents = known_documents([runs[v]["documents"] for v in runs])
+    # a change of the live control policy reaches every document a documentary rule reaches, old ones too: those no proof shows unchanged are done again
+    policy = ledger_policy(controls)
+    by_policy = policy_stale(root, catalog, policy, run_documents)
+    before_live = None if policy == ingest.control_policy() else {k: v for k, v in policy.items() if k in ingest.LIVE_KEYS}
+    stale = sorted(set(stale_documents(rules, ledger, run_documents)) | set(by_policy))
+    receipt["politica_dos_controles"] = {"antes": policy, "depois": ingest.control_policy(), "documentos_refeitos_pela_politica": [f"{d} v{v}" for d, v in by_policy]}
     if not wanted and not stale:
-        raise RuntimeError("a safra não traz documento novo das companhias selecionadas, e nenhuma regra curada mudou em documento da rodada anterior")
+        raise RuntimeError("a safra não traz documento novo das companhias selecionadas, e nenhuma regra curada nem a política dos controles mudou em documento da rodada anterior")
     everything = released(found, sorted(set(wanted) | {d for d, _ in stale}), reference)
     frames = {name: part for name, frame in everything.items() if (part := frame.filter(pl.col("document_id").cast(pl.String).is_in(wanted))).height}
     arrived = {d for frame in frames.values() for d in frame["document_id"].cast(pl.String).unique().to_list()}
@@ -328,11 +371,10 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
             if str(source) not in receipt["trocas"]:
                 shutil.copyfile(source, inputs / source.name)
                 receipt["trocas"][str(source)] = str(inputs / source.name)
-    catalog = release_catalog(root)
     target = inputs / Path(controls).name
     rows = {key: pl.concat([f.filter((pl.col("document_id").cast(pl.String) == key[0]) & (pl.col("filing_version").cast(pl.Int64) == key[1])) for f in everything.values()],
                            how="diagonal_relaxed").with_columns(pl.col("document_id").cast(pl.String)) if everything else None for key in stale}
-    refreshed, receipt["controles_refeitos"] = refreshed_controls(pl.read_parquet(controls), rows, catalog, rules, ledger, basic_config, allowance)
+    refreshed, receipt["controles_refeitos"] = refreshed_controls(pl.read_parquet(controls), rows, catalog, rules, ledger, basic_config, allowance, before_live)
     atomic_write_parquet(target, refreshed)
     receipt["linhas"]["controles"] = (appended_controls(target, frames, catalog, basic_config, allowance, target) if wanted
                                       else {"antes": pl.read_parquet(controls).height, "depois": refreshed.height})
