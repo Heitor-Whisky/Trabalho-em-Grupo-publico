@@ -239,22 +239,25 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     # a referência medida na B3, sem liquidez mínima (cartão "Aceitar como está"), a unit, o tipo do ISIN, a série de outra companhia e o
     # preço carregado (09/12/2026): 56 classes ficam com a unit e 83 sem referência; a mais líquida é medida sem o maior pregão
     # e a composição das units com documento (10/12/2026): a AES Tietê (TIET11 = 1 ON + 4 PN, FRE entregue em 23/05/2016) sai da unit em 5
-    # linhas de 2016 pelo preço por ação; as 4 anteriores à entrega do FRE e as das units sem documento ficam como estão, nos casos
-    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 51 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 83
-    assert liq["classes_por_origem"][lq.POR_ACAO] == 10 and lq.IMPLICITO not in liq["classes_por_origem"]
-    assert [(u["unit"], u["conferida"]) for u in m["liquidez_classe"]["units"]] == [("KLBN11", True), ("SAPR11", True), ("TIET11", True)]
+    # linhas de 2016 pelo preço por ação; as 4 anteriores à entrega do FRE e as das units sem documento ficam como estão, nos casos; com as
+    # composições do FRE do RAD (11/12/2026, conferência P10: RNEW11, ALUP11, ENGI11, IGTI11) a unit fica em 35 classes, 28 pelo preço por ação e
+    # 9 pelo implícito (a IGTI11, cuja ON negocia); a RNEW11 não tem pregão no extrato e não é conferida aqui (no PC, desvio de 0,97%)
+    assert liq["classes_por_origem"]["abaixo_do_limite_com_unit_mais_liquida"] == 35 and liq["classes_por_origem"]["abaixo_do_limite_sem_preco_de_referencia"] == 83
+    assert liq["classes_por_origem"][lq.POR_ACAO] == 28 and liq["classes_por_origem"][lq.IMPLICITO] == 9
+    assert [(u["unit"], u["conferida"]) for u in m["liquidez_classe"]["units"]] == [("KLBN11", True), ("SAPR11", True), ("TIET11", True), ("RNEW11", False),
+                                                                                    ("ALUP11", True), ("ENGI11", True), ("IGTI11", True)]
     assert lq.UNITS in m["regras"]
     assert liq["classes_com_preco_carregado_sem_marca"] == 2294
-    assert liq["linhas_mudadas"] == 2928 and liq["companhias_mudadas"] == 58
-    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 65, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 71,
-                            "liquidez_classe_unit_e_o_papel_liquido": 51}
+    assert liq["linhas_mudadas"] == 2945 and liq["companhias_mudadas"] == 59
+    assert liq["casos"] == {"liquidez_classe_alta_acima_do_limite": 66, "liquidez_classe_linha_ja_decidida": 4, "liquidez_classe_queda_acima_do_limite": 71,
+                            "liquidez_classe_unit_e_o_papel_liquido": 35}
     tab, ref = pl.read_parquet(tmp_path / "s" / cap.SAIDA_TABELA), pl.read_parquet(tmp_path / "s2" / cap.SAIDA_TABELA)
     chave = ["company_id", "ano_mes", "finalidade"]
     j = tab.join(ref, on=chave, suffix="_sem")
     assert j.height == tab.height == ref.height
     difere = j.filter(pl.col("me_documental").ne_missing(pl.col("me_documental_sem")))
     # só as linhas da regra mudam, e nelas só me_documental e o registro; o erro provado, a estrutura e B dão o mesmo com e sem a regra
-    assert difere.height == 2928 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2928
+    assert difere.height == 2945 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2945
     # com 2009, 14 linhas de 2010-07 a 2010-11 mudam (as 18 da conferência P1 com a COTAHIST inteira, menos as 4 da 004650, cuja série o extrato
     # não traz); de 2010-12 em diante nada muda
     assert difere["ano_mes"].min() == "2010-07" and difere.filter(pl.col("ano_mes") < "2010-12").height == 14
@@ -263,10 +266,10 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     fora = [x for x in tab.columns if x not in ("me_documental", *cap.REGISTRO_BASE_INTEIRA)]
     assert tab.select(fora).equals(ref.select(fora))
     lista = pl.read_csv(tmp_path / "s" / cap.SAIDA_LIQUIDEZ, infer_schema_length=0)
-    assert lista.height == 3664 and set(lista["origem"]) == {"passa_a_preco_proprio", "passa_a_preco_da_mais_liquida", lq.POR_ACAO}
+    assert lista.height == 3691 and set(lista["origem"]) == {"passa_a_preco_proprio", "passa_a_preco_da_mais_liquida", lq.POR_ACAO, lq.IMPLICITO}
     assert (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_SERIES).is_file() and lq.REGRA in m["regras"] and "cotahist" in m["insumos"]
     casos = pl.read_csv(tmp_path / "s" / cap.SAIDA_CASOS, infer_schema_length=0)
-    assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 65
+    assert casos.filter(pl.col("caso") == "liquidez_classe_alta_acima_do_limite").height == 66
     assert casos.filter(pl.col("caso") == "liquidez_classe_queda_acima_do_limite").height == 71
     assert "base_inteira:liquidez_classe" in (tmp_path / "s" / cap.SAIDA_LOG).read_text("utf8")
 

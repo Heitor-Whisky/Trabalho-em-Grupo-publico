@@ -1,6 +1,6 @@
 {
  "version": "composicao_units_20261210",
- "decisao": "A unit é um pacote fixo de ações (TAEE11 = 1 ON + 2 PN). Quando a unit negocia mais que a classe mais líquida, as classes da composição abaixo do limite de liquidez valem pela unit (decisão do pesquisador de 08/12/2026: abaixo do limite, a classe vale pelo preço da mais líquida, ou da unit quando a unit negocia). A composição só vale com documento entregue até a data de conhecimento da linha; antes disso, e sem documento, a classe fica como está e a linha vai aos casos. Forma de tirar o preço (pesquisador, 10/12/2026, cartão \"Implícito, senão unit por ação\"): o preço implícito (unit menos as outras classes do pacote, no último pregão do mês em que todas negociam) quando as outras classes da composição atingem o limite e o implícito fica entre metade e o dobro do preço por ação da unit; senão, a unit dividida pelas ações do pacote. Sem implícito, todas as classes da composição valem o preço por ação, também a que atinge o limite, para o pacote fechar com a unit (pesquisador, 10/12/2026, cartão \"Todo o pacote pelo preço por ação\").",
+ "decisao": "A unit é um pacote fixo de ações (TAEE11 = 1 ON + 2 PN). Quando a unit negocia mais que a classe mais líquida, as classes da composição abaixo do limite de liquidez valem pela unit (decisão do pesquisador de 08/12/2026: abaixo do limite, a classe vale pelo preço da mais líquida, ou da unit quando a unit negocia). A composição só vale com documento entregue até a data de conhecimento da linha; antes disso, e sem documento, a classe fica como está e a linha vai aos casos. Forma de tirar o preço (pesquisador, 10/12/2026, cartão \"Implícito, senão unit por ação\"): o preço implícito (unit menos as outras classes do pacote, no último pregão do mês em que todas negociam) quando as outras classes da composição atingem o limite e o implícito fica entre metade e o dobro do preço por ação da unit; senão, a unit dividida pelas ações do pacote. Sem implícito, todas as classes da composição valem o preço por ação, também a que atinge o limite, para o pacote fechar com a unit (pesquisador, 10/12/2026, cartão \"Todo o pacote pelo preço por ação\"). Decisão de 11/12/2026 (cartão \"Registrar as 4\", conferência P10): RNEW11, ALUP11, ENGI11 e IGTI11 registradas com o FRE do RAD (trecho, entrega e sha256 do zip).",
  "PRECO_PELA_UNIT": "implicito_senao_por_acao",
  "FAIXA_IMPLICITO": [
   0.5,
@@ -44,6 +44,54 @@
    "documento": "FRE 56800 v12 ref 2015 recebido 2016-05-23, tabela direito_acao de fre_cia_aberta_2015.zip, FRE dos dados abertos da CVM (fre_cia_aberta_2015.zip, a cópia de data/audits/capital_2011_2019_20261129/fontes no PC, igual à de C:/motor_execucoes/fre_capital_20261207)",
    "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
    "motivo": "Item 18.1: \"Os Certificados de Depósito de Valores Mobiliários (Units) são compostos por 1 (uma) ação ordinária e 4 (quatro) ações preferenciais de emissão da Companhia\". A TIET11 negocia de 04/01/2016 a 26/03/2021 (migração ao Novo Mercado, que encerra a unit; o documento do fim falta e, sem pregão da unit no mês, a classe fica como está)."
+  },
+  {
+   "company_id": "BR_CVM_021636",
+   "unit": "RNEW11",
+   "composicao": {
+    "ON": 1,
+    "PNA": 2
+   },
+   "entrega": "2011-10-14",
+   "documento": "FRE 12046 v5 ref 2011 recebido 2011-10-14, trecho 021636201101010205.fre__DireitoClasseEspecieAcao.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "7b65a2304754ba76caa9fb088b135dfed4e819aac1b9f1e1ecbb0f26a3b760f6",
+   "motivo": "\"UNIT é o ativo mobiliário da Companhia negociado na BM&FBovespa composta por 1 ação ordinária e 2 ações preferenciais\" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão. A única classe preferencial tem o nome PNA na tabela (q_PN = 0) e no mapa das séries (RNEWACNPR); a chave da composição segue a tabela."
+  },
+  {
+   "company_id": "BR_CVM_021490",
+   "unit": "ALUP11",
+   "composicao": {
+    "ON": 1,
+    "PN": 2
+   },
+   "entrega": "2013-05-30",
+   "documento": "FRE 28831 v8 ref 2013 recebido 2013-05-30, trecho 021490201301010208.fre__Documento.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "66b029bea65c8a5e0083697179db6f36bcae7391afc57c485d849e7ad771c16f",
+   "motivo": "\"certificados de depósito de ações (“Units”), sendo que cada Unit representa 1 (uma) ação ordinária e 2 (duas) ações preferenciais\" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão."
+  },
+  {
+   "company_id": "BR_CVM_015253",
+   "unit": "ENGI11",
+   "composicao": {
+    "ON": 1,
+    "PN": 4
+   },
+   "entrega": "2022-08-19",
+   "documento": "FRE 120137 v5 ref 2022 recebido 2022-08-19, trecho 015253202201010805.fre__AumentoCapitalEmissor.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "dfeddc78d6fe29c6889c12df3218ca22504dcb36219703c9a1886d0ddf7a1df8",
+   "motivo": "\"Units (1 ação ordinária e 4 ações preferenciais\" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão."
+  },
+  {
+   "company_id": "BR_CVM_008672",
+   "unit": "IGTI11",
+   "composicao": {
+    "ON": 1,
+    "PN": 2
+   },
+   "entrega": "2022-10-03",
+   "documento": "FRE 120823 v6 ref 2022 recebido 2022-10-03, trecho 008672202201010806.fre__AumentoCapitalEmissor.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "204bae4f41966297b35818116130a27f782b2b14ce71ca71ad5efb9ab44eb511",
+   "motivo": "\"Unit é formada por 1 (uma) Ação Ordinária e por 2 (duas) Ações Preferenciais\" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão. Atenção: o mesmo trecho diz que as ações preferenciais conferem 3 vezes os direitos econômicos das ordinárias."
   }
  ],
  "pendentes": [
@@ -53,29 +101,14 @@
    "causa": "composição 1 ON + 2 PN pelos preços da B3 (desvio mediano 0,8%); o FRE dos dados abertos não a descreve: pede o FRE em PDF (item 18) ou o estatuto, do RAD"
   },
   {
-   "company_id": "BR_CVM_008672",
-   "unit": "IGTI11",
-   "causa": "composição 1 ON + 2 PN pelos preços da B3 (desvio mediano 0,7%); o FRE dos dados abertos não a descreve: pede o FRE em PDF (item 18) ou o estatuto, do RAD"
-  },
-  {
    "company_id": "BR_CVM_014311",
    "unit": "CPLE11",
    "causa": "composição 1 ON + 4 PNB pelos preços da B3 (desvio mediano 0,4%); o FRE dos dados abertos não a descreve: pede o FRE em PDF (item 18) ou o estatuto, do RAD"
   },
   {
-   "company_id": "BR_CVM_015253",
-   "unit": "ENGI11",
-   "causa": "composição 1 ON + 4 PN pelos preços da B3 (desvio mediano 0,6%); o FRE dos dados abertos não a descreve: pede o FRE em PDF (item 18) ou o estatuto, do RAD"
-  },
-  {
    "company_id": "BR_CVM_020257",
    "unit": "TAEE11",
    "causa": "composição 1 ON + 2 PN pelos preços da B3 (desvio mediano 0,3%); o FRE dos dados abertos não a descreve: pede o FRE em PDF (item 18) ou o estatuto, do RAD"
-  },
-  {
-   "company_id": "BR_CVM_021490",
-   "unit": "ALUP11",
-   "causa": "composição 1 ON + 2 PN pelos preços da B3 (desvio mediano 0,5%); o FRE dos dados abertos não a descreve: pede o FRE em PDF (item 18) ou o estatuto, do RAD"
   },
   {
    "company_id": "BR_CVM_017973",
@@ -96,11 +129,6 @@
    "company_id": "BR_CVM_019100",
    "unit": "CTAX11",
    "causa": "Contax: a unit é o papel líquido em linhas da conferência U1 (COTAHIST inteira); composição a medir pelos preços e a provar pelo FRE em PDF ou pelo estatuto, do RAD"
-  },
-  {
-   "company_id": "BR_CVM_021636",
-   "unit": "RNEW11",
-   "causa": "Renova: a unit é o papel líquido em linhas da conferência U1 (COTAHIST inteira); composição a medir pelos preços e a provar pelo FRE em PDF ou pelo estatuto, do RAD"
   }
  ]
 }
