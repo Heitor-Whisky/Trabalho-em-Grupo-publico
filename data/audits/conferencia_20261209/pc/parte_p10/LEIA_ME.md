@@ -92,3 +92,84 @@ As outras companhias da O3 não têm o trecho de direito nesses FREs.
 - `validacao_p10.json`;
 - `sem_prova_*.csv`;
 - os scripts em `scripts/`.
+
+# Segunda parte: as units pendentes de `composicao_units.json`
+
+**O que li:** os trechos da coleta dos FREs das 11 pendentes e das 3 documentadas, que servem de controle positivo. Li só o texto, sem extrair nem executar nada.
+
+**Cobertura (`units_cobertura_p10.csv`):**
+- todos os FREs da lista têm trecho conferido contra o zip, menos um da TAEE11;
+- dos zips, só um da KROT11 ainda está no disco (`zip_no_disco`);
+- o sha256 das propostas é o do zip do RAD; o trecho foi conferido contra esse zip quando ele foi baixado.
+
+**A busca.** A primeira busca olhava janelas curtas em volta da palavra "unit" e perdia frases. A segunda (`p10_6`) olha o trecho inteiro de cada FRE: "unit" ou "certificado", seguido de N ações ordinárias e M preferenciais, nos dois sentidos (`units_composicao_direta_p10.csv`).
+
+**Controle positivo:**
+- TIET11 (1+4) e SAPR11 (1+4) aparecem nos trechos;
+- a KLBN11 não aparece, porque o documento dela é a tabela `outro_valor_mobiliario` dos dados abertos, que não está nos trechos do RAD (os trechos têm direito, capital, tesouraria e aumentos).
+
+**O que isso significa:** quando a busca não acha nada, só se pode concluir que a frase não está nos trechos. O FRE inteiro (item 18) pode ter.
+
+## Resultado
+
+| unit | composição no FRE | primeira entrega achada (FRE, versão) | controle pelos preços (master) | proposta |
+|---|---|---|---|---|
+| RNEW11 | 1 ON + 2 PN | 14/10/2011 (12046 v5) | 2.096 pregões, desvio mediano 0,97% | sim, com a chave `PNA` (a única preferencial tem esse nome na tabela) |
+| ALUP11 | 1 ON + 2 PN | 30/05/2013 (28831 v8) | 2.227 pregões, 0,51% | sim |
+| ENGI11 | 1 ON + 4 PN | 19/08/2022 (120137 v5) | 2.684 pregões, 0,58% | sim |
+| IGTI11 | 1 ON + 2 PN | 03/10/2022 (120823 v6) | 614 pregões, 0,72% | sim |
+| CTAX11 | 1 ON + 4 PN | 29/05/2013 (28811 v1) | reprovada: 2,4% em 354 pregões | não; vai à curadoria |
+| VVAR11, CPLE11, KROT11, TAEE11, ABRE11, STBP11 | não achada | — | — | NA com causa: a frase não está nos trechos |
+
+**CTAX11 por ano:**
+
+| ano | desvio mediano |
+|---|---:|
+| 2013 | 1,7% |
+| 2014 | 1,8% |
+| 2015 | 5,8% |
+| 2016 | 6,1% |
+
+Em 2015 e 2016 a soma das classes passa a unit em cerca de 5%. Isso sugere que a composição mudou ou que a unit acabou em 2015, mas nenhum trecho diz isso.
+
+**Os seis sem composição.** Os trechos só mencionam a unit de passagem:
+- a conversão entre classes para formar units (VVAR11 e CPLE11);
+- o preço de recompra (TAEE11 e KROT11);
+- a oferta inicial (ABRE11);
+- na STBP11, nenhuma frase fala de unit.
+
+**Fim das units.** Nenhum trecho diz quando uma unit acabou. Todas as frases achadas sobre fim (`units_fim_p10.csv`) falam do cancelamento de units individuais a pedido do titular ou num grupamento. Fica NA para todas.
+
+**IGTI11.** O mesmo trecho diz que a PN tem 3 vezes o direito econômico da ON. Isso não afeta o preço: nos 8 meses, a ON negocia e a PN recebe o preço implícito (unit menos a ON, dividido por 2), perto do preço de mercado dela (9,50 contra 9,40 em 2022-10).
+
+## Efeito na liquidez da classe
+
+Medi com o código do master, as conferidas do master e as cotações da P1, numa cópia de rascunho do registro (`validacao_p10_units/`, fora do repositório).
+
+**Os casos `unit_e_o_papel_liquido`** caem de 69 para 44 nas duas tabelas. Nenhum caso muda fora das 4 companhias.
+
+**A trava cresce em 21 linhas:**
+
+| tabela | trava antes | trava depois |
+|---|---:|---:|
+| v15.3 | 63 | 84 |
+| 2.24 bruta | 65 | 86 |
+
+**De onde vêm as 21 linhas:**
+- **RNEW11, 20 linhas (2013-08, e 2015-08 a 2017-02).** Antes de 2017-03, a PN não tinha série na bolsa e a ON negociava pouco. A linha carregava o último preço da ON (21,00 de 23/07/2015) por meses, e a PN herdava esse preço. Com a composição, as duas classes passam ao preço por ação da unit (8,50 a 10,20). A queda passa do limite, e a trava segura a linha. É o caso que a trava foi feita para mostrar: o preço novo vem do papel que negocia.
+- **ALUP11, 1 linha (2016-09).** A PN negociou a 3,35 e a ON herdava esse preço. Com a unit a 16,17, as duas passam a 5,39 (+61%).
+
+**Decisão do pesquisador:** registrar as 4 composições, e com elas as 21 linhas, que vão à trava para conferência.
+
+## Arquivos da segunda parte
+
+- `units_cobertura_p10.csv`;
+- `units_composicao_direta_p10.csv`;
+- `units_fim_p10.csv`;
+- `units_quadro_p10.csv`;
+- `proposta_composicao_units_p10.json`, no esquema da entrada `units` do `composicao_units.json`;
+- `validacao_units_p10.json`;
+- `units_casos_mudam_<tabela>.csv`;
+- `units_diagnostico_p10.json`;
+- `units_diag_classes_p10.csv`;
+- os scripts `p10_4` a `p10_7`.
