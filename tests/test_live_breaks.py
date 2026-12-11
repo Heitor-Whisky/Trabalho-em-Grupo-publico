@@ -175,6 +175,9 @@ def proven_out(e):
 
 
 def test_a_vintage_finds_the_breaks_again_with_its_new_documents(tmp_path, monkeypatch):
+    from marketdata.live import update
+
+    monkeypatch.setattr(update, "curated_rules_guard", lambda run: {})  # its own tests are in test_live_vintage.py
     # rodada 2 (30/11/2026): a vintage prepared from a run with the guard rewrites the contracts from its own inputs, or is refused without the flag
     import json
 

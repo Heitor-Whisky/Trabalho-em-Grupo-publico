@@ -1,0 +1,27 @@
+"""R2, passo 3: o documento 115809 v2 refeito com o código do master público (motor_p6m, 5cfa6883), contra o arquivo da rodada4 e contra o head do PR 46."""
+import json, os, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+ROOT = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo'); T = Path('C:/motor_execucoes/trava_provas_20261210')
+M = T / 'motor_p6m'; V4 = Path('C:/motor_execucoes/vivo_rodada4'); OUT = T / 'saida_r2'
+sys.path.insert(0, str(M)); os.chdir(ROOT)
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M)
+from marketdata.live import ingest  # noqa: E402
+cat = json.loads((ROOT / 'data/audits/v17_20261030/documentary_control_rules_v8.json').read_text('utf8'))
+basic_config = json.loads((V4 / 'configs/basic_config_v17.json').read_text('utf8'))
+allowance = json.loads(Path(json.loads((V4 / 'configs/run_pit.json').read_text('utf8'))['comparability_policy']).read_text('utf8'))['comparison_allowance']
+f = pl.read_parquet(OUT / 'linhas_r2.parquet').filter((c('document_id') == '115809') & (c('filing_version').cast(pl.Int64) == 2))
+old = pl.read_parquet(Path(basic_config['account_controls'])).filter(c('canonical_id').is_in(f['canonical_id'].implode())).sort('canonical_id')
+rep = ingest.accounting_controls(f, cat, basic_config, allowance)
+r = rep.select(old.columns).cast(old.schema).filter(c('canonical_id').is_in(old['canonical_id'].implode())).sort('canonical_id')
+cols = [x for x in old.columns if x != 'canonical_id']
+j = old.join(r, on='canonical_id', suffix='_r')
+dif = j.filter(~pl.all_horizontal([c(x).cast(pl.String).eq_missing(c(x + '_r').cast(pl.String)) for x in cols]))
+dois = rep.filter(c('treatment_timeline').str.count_matches('"available_date"') > 1)
+res = {'codigo': 'master 5cfa6883', 'linhas_documento': f.height, 'arquivo': old.height, 'conteudo_difere_do_arquivo': dif.height,
+       'linhas_com_dois_passos_na_refeita': dois.height, 'linhas_com_dois_passos_no_arquivo': old.filter(c('treatment_timeline').str.count_matches('"available_date"') > 1).height,
+       'datas_dos_passos_no_arquivo': sorted({s['available_date'] for t in old['treatment_timeline'].to_list() for s in json.loads(t)})}
+print(json.dumps(res, ensure_ascii=False, indent=1))
+(OUT / 'r2_3_115809_master.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')

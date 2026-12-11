@@ -160,7 +160,8 @@ JUDGED_BEFORE_RULES = "reconciliation_judged_before_documentary_rule"
 # instead of the rule taking it out of judgement. A rule of the live controls, outside the engine, so that the engine's code identity does not move. Off until
 # the controls of every document are done again with it: a vintage stops when the policy differs from the earlier controls (vintage.ledger_policy).
 RECONCILIATION_BEFORE_RULES = {"version": "reconciliacao-antes-das-regras-20261211"}
-LIVE_CONTROL_RULES = {}  # with the rule on: {"reconciliation_before_documentary_rules": RECONCILIATION_BEFORE_RULES}
+LIVE_KEYS = ("reconciliation_before_documentary_rules",)  # the keys of LIVE_CONTROL_RULES, which the engine does not read
+LIVE_CONTROL_RULES = {"reconciliation_before_documentary_rules": RECONCILIATION_BEFORE_RULES}  # on since 11/12/2026 (decision on the card, proof in POLICY_PROOFS)
 
 
 def control_policy() -> dict:
