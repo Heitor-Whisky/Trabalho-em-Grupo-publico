@@ -1,0 +1,90 @@
+{
+ "tesouraria_escala": 669,
+ "tesouraria_escala_015369_025500": [
+  [
+   "BR_CVM_025500",
+   "2022-03"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-04"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-05"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-06"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-07"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-08"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-09"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-10"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-11"
+  ],
+  [
+   "BR_CVM_025500",
+   "2022-12"
+  ],
+  [
+   "BR_CVM_025500",
+   "2023-01"
+  ],
+  [
+   "BR_CVM_025500",
+   "2023-02"
+  ],
+  [
+   "BR_CVM_025500",
+   "2026-08"
+  ],
+  [
+   "BR_CVM_025500",
+   "2026-09"
+  ],
+  [
+   "BR_CVM_025500",
+   "2026-10"
+  ]
+ ],
+ "erro_provado_divergente": 3,
+ "erro_provado_divergente_linhas": [
+  [
+   "BR_CVM_023574",
+   "2026-10"
+  ],
+  [
+   "BR_CVM_025534",
+   "2026-10"
+  ],
+  [
+   "BR_CVM_016101",
+   "2026-10"
+  ]
+ ],
+ "c_reprova_ja_decidida": [],
+ "decisoes_por_tipo": {
+  "B:recuo_fre": 107,
+  "estrutural:classe_a_somar": 110,
+  "A:dezembro_formacao": 12,
+  "A:erro_provado": 303,
+  "estrutural:NA": 6,
+  "B:NA": 124,
+  "C:NA": 9
+ }
+}

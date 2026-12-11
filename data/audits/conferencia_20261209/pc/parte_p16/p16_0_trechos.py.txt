@@ -1,0 +1,9 @@
+import re, sys
+from pathlib import Path
+for i in sys.argv[1:]:
+    d = Path('C:/motor_execucoes/fre_versoes_rad_20261207/trechos') / i
+    for f in sorted(d.iterdir()):
+        if 'CapitalSocial' in f.name or 'Desdobramento' in f.name or 'AumentoCapital' in f.name:
+            s = f.read_bytes().decode('utf-8', 'replace')
+            print('==', i, f.name, len(s))
+            print(re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', '|', s))[:1500])
