@@ -1,0 +1,139 @@
+"""R2: mede a política "equação julgada antes das regras" do PR 46 (público, claude/project-thread-0i1cuk, head 876ca7f4, em motor_r2), nos controles do
+preparo (ingest.accounting_controls com live={"reconciliation_before_documentary_rules": ...}). Só leitura; nada é gravado na rodada4 nem em data/live.
+1. documentos que alguma regra documental alcança (catálogo v8 + data/live/regras_curadas.json do head; restrict e mark_not_reported_window);
+2. as linhas desses documentos: das liberadas da v17 (update.RELEASED, 205 arquivos) e, para os que não estão lá, das safras (20261124, depois 20261104 e
+   20261102), pelo vintage.released do head, como o build;
+3. reprodução: controles com a política desligada e as regras com que o arquivo da rodada4 foi escrito (v8 + as curadas cujos ids as linhas mostram,
+   como refreshed_controls sem livro), cortados por kept_controls, contra as linhas do arquivo de controles da rodada4, coluna a coluna, por documento;
+4. desligada contra ligada, com as regras de hoje (v8 + as 47 curadas): linhas que mudam, documentos, companhias, contas, equações, e quantas estão nas
+   tabelas de candidatas da rodada4."""
+import json, os, sys
+from collections import Counter
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+ROOT = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+M = Path('C:/motor_execucoes/trava_provas_20261210/motor_r2'); OUT = Path('C:/motor_execucoes/trava_provas_20261210/saida_r2'); OUT.mkdir(exist_ok=True)
+V4 = Path('C:/motor_execucoes/vivo_rodada4')
+os.environ['MARKETDATA_ROOT'] = str(ROOT); sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M)
+from marketdata.live import ingest, update, vintage  # noqa: E402
+os.chdir(ROOT)
+res = {'head': '876ca7f4', 'politica_ligada': ingest.RECONCILIATION_BEFORE_RULES, 'LIVE_CONTROL_RULES_no_head': ingest.LIVE_CONTROL_RULES}
+cat = json.loads((ROOT / vintage.CATALOG).read_text('utf8'))
+live = json.loads((M / vintage.LIVE_RULES).read_text('utf8'))['rules']
+DOCACT = set(ingest.DOCUMENTARY_ACTIONS)
+documental = [r for r in cat['rules'] + live if r.get('action', 'correct') in DOCACT]
+docs = sorted({vintage.rule_document(r) for r in documental})
+res['regras_documentais'] = {'v8': sum(r.get('action', 'correct') in DOCACT for r in cat['rules']), 'vivas': sum(r.get('action', 'correct') in DOCACT for r in live), 'documentos': len(docs)}
+ids = sorted({d for d, _ in docs})
+# 2. linhas
+rel = sorted(ROOT.glob(update.RELEASED)); assert len(rel) == update.RELEASED_FILES
+frames = [pl.scan_parquet(p).with_columns(c('document_id').cast(pl.String)).filter(c('document_id').is_in(ids)).collect() for p in rel]
+v17 = pl.concat([f for f in frames if f.height], how='diagonal_relaxed'); del frames
+v17 = v17.filter(pl.struct(c('document_id'), c('filing_version').cast(pl.Int64)).is_in([{'document_id': d, 'filing_version': v} for d, v in docs]))
+achados = {(d, int(v)) for d, v in v17.select('document_id', 'filing_version').unique().iter_rows()}
+faltam = [k for k in docs if k not in achados]
+res['linhas_v17'] = {'linhas': v17.height, 'documentos': len(achados), 'faltam': len(faltam)}
+print('v17', res['linhas_v17'], flush=True)
+safra_frames, de_safra = [], {}
+if faltam:
+    # só as companhias e os anos dos documentos que faltam: a seleção inteira passa de 4 GB no parse dos arquivos anuais
+    alvo = {r['match']['company_id'] for r in documental if vintage.rule_document(r) in faltam}
+    anos = {int(str(r['match']['end_date'])[:4]) for r in documental if vintage.rule_document(r) in faltam}
+    res['linhas_safra_alvo'] = {'companhias': sorted(alvo), 'anos': sorted(anos)}
+    reference = ingest.load_reference(ROOT, alvo)
+    for s in ('20261124', '20261104', '20261102'):
+        resto = [k for k in faltam if k not in de_safra]
+        if not resto:
+            break
+        found = [x for x in vintage.archives(ROOT / 'data/raw/safras' / s) if x[1] in anos]
+        got = vintage.released(found, sorted({d for d, _ in resto}), reference)
+        for f in got.values():
+            f = f.with_columns(c('document_id').cast(pl.String))
+            for (d, v) in resto:
+                part = f.filter((c('document_id') == d) & (c('filing_version').cast(pl.Int64) == v))
+                if part.height and (d, v) not in de_safra:
+                    de_safra[(d, v)] = s; safra_frames.append(part)
+                elif part.height:
+                    safra_frames.append(part)
+        print('safra', s, len(de_safra), flush=True)
+res['linhas_safra'] = {'documentos': len(de_safra), 'por_safra': dict(Counter(de_safra.values())), 'sem_linhas': sorted(f'{d} v{v}' for d, v in faltam if (d, v) not in de_safra)}
+frame = pl.concat([v17, *safra_frames], how='diagonal_relaxed').unique('canonical_id', keep='first', maintain_order=True) if safra_frames else v17
+res['linhas_total'] = frame.height
+# 3 e 4, documento a documento, como refreshed_controls do head (a base inteira de uma vez passa de 4 GB)
+import gc
+run_pit = json.loads((V4 / 'configs/run_pit.json').read_text('utf8'))
+allowance = json.loads(Path(run_pit['comparability_policy']).read_text('utf8'))['comparison_allowance']
+basic_config = json.loads((V4 / 'configs/basic_config_v17.json').read_text('utf8'))
+controls_path = Path(basic_config['account_controls']); assert controls_path == V4 / 'insumos/account_controls_reviewed_v12.parquet'
+old = pl.read_parquet(controls_path).filter(c('canonical_id').is_in(frame['canonical_id'].implode()))
+res['politica_da_rodada4'] = vintage.ledger_policy(controls_path); res['politica_do_head'] = ingest.control_policy()
+v8 = cat['rules']; live_ids = {r['rule_id'] for r in live}
+ON = {'reconciliation_before_documentary_rules': ingest.RECONCILIATION_BEFORE_RULES}
+OCOLS = [x for x in old.columns if x != 'canonical_id']
+def ctl(f, rules, pol):
+    return ingest.accounting_controls(f, cat | {'rules': v8 + rules}, basic_config, allowance, live=pol)
+def diff(a, b):
+    j = a.join(b, on='canonical_id', how='full', coalesce=True, suffix='_r')
+    return j.filter(~pl.all_horizontal([c(x).cast(pl.String).eq_missing(c(x + '_r').cast(pl.String)) for x in OCOLS]))
+tabs = [V4 / f'insumos/{s}_candidate_accounts_v17{x}.parquet' for s in ('basic', 'legacy', 'current') for x in ('', '_reapresentado')]
+rep_dif, hoje_dif, mud, recibo = [], [], [], {}
+keys = sorted({(d, int(v)) for d, v in frame.select('document_id', 'filing_version').unique().iter_rows()})
+for n, (d, v) in enumerate(keys):
+    f = frame.filter((c('document_id') == d) & (c('filing_version').cast(pl.Int64) == v))
+    ex = old.filter(c('canonical_id').is_in(f['canonical_id'].implode())).sort('canonical_id')
+    shown = vintage._ids_in(ex) & live_ids
+    rep = ctl(f, [r for r in live if r['rule_id'] in shown], {})
+    k = rep.filter(vintage.kept_controls()).select(old.columns).cast(old.schema).sort('canonical_id')
+    dr = diff(ex, k); del rep
+    off = ctl(f, live, {}); on = ctl(f, live, ON)
+    dh = diff(ex, off.filter(vintage.kept_controls()).select(old.columns).cast(old.schema).sort('canonical_id'))
+    cols = ['analytic_value', 'quality_status', 'treatment_timeline']
+    j = off.select('canonical_id', 'document_id', 'company_id', 'statement_type', 'account_code', 'consolidated', 'reference_date', *cols, 'control_restrictions') \
+           .join(on.select('canonical_id', *cols, 'control_restrictions', 'control_warnings'), on='canonical_id', suffix='_on')
+    m = j.filter(~pl.all_horizontal([c(x).cast(pl.String).eq_missing(c(x + '_on').cast(pl.String)) for x in cols]))
+    recibo[f'{d} v{v}'] = {'linhas': f.height, 'arquivo': ex.height, 'reproducao_difere': dr.height, 'hoje_difere': dh.height, 'mudam': m.height,
+                           'regras_vivas_nas_linhas': sorted(shown)}
+    if dr.height: rep_dif.append(dr.with_columns(pl.lit(f'{d} v{v}').alias('documento')))
+    if dh.height: hoje_dif.append(dh.with_columns(pl.lit(f'{d} v{v}').alias('documento')))
+    if m.height: mud.append(m)
+    del off, on, j, f; gc.collect()
+    if n % 20 == 0:
+        print(n, len(keys), psutil.Process().memory_info().rss // 2**20, 'MB', flush=True)
+rd = sum(x['reproducao_difere'] for x in recibo.values())
+res['reproducao'] = {'documentos': len(keys), 'linhas_arquivo': old.height, 'linhas_diferentes': rd,
+                     'documentos_com_diferenca': sorted(k for k, x in recibo.items() if x['reproducao_difere'])}
+(OUT / 'recibo_por_documento.json').write_text(json.dumps(recibo, ensure_ascii=False, indent=1), 'utf8')
+if rep_dif:
+    pl.concat(rep_dif, how='diagonal_relaxed').write_parquet(OUT / 'reproducao_diferencas.parquet')
+if hoje_dif:
+    pl.concat(hoje_dif, how='diagonal_relaxed').drop([x for x in ('treatment_timeline', 'treatment_timeline_r') if False]).write_parquet(OUT / 'desligada_hoje_contra_arquivo.parquet')
+res['desligada_hoje_contra_arquivo'] = {'linhas_diferentes': sum(x['hoje_difere'] for x in recibo.values()),
+                                       'documentos': sorted(k for k, x in recibo.items() if x['hoje_difere'])}
+print('reprodução', json.dumps(res['reproducao'], ensure_ascii=False)[:2000], flush=True)
+if rd:
+    res['PARADO'] = 'a versão desligada não devolve as linhas da rodada4'
+m = pl.concat(mud, how='diagonal_relaxed') if mud else None
+if m is not None:
+    cand = pl.concat([pl.scan_parquet(t).select('canonical_id').filter(c('canonical_id').is_in(m['canonical_id'].implode())).collect() for t in tabs]).unique()
+    m = m.with_columns(nas_candidatas=c('canonical_id').is_in(cand['canonical_id'].implode()),
+                       equacoes=c('control_restrictions_on').list.set_difference(c('control_restrictions')).list.join(' | '))
+    m.drop('treatment_timeline', 'treatment_timeline_on').with_columns(pl.col(pl.List(pl.String)).list.join(' | ')).write_csv(OUT / 'linhas_que_mudam.csv')
+    res['desligada_contra_ligada'] = {
+        'mudam': m.height, 'documentos': m['document_id'].n_unique(), 'companhias': m['company_id'].n_unique(),
+        'por_companhia': dict(Counter(m['company_id'].to_list()).most_common()),
+        'por_conta': dict(Counter(m['account_code'].to_list()).most_common(25)), 'por_demonstracao': dict(Counter(m['statement_type'].to_list())),
+        'equacoes': dict(Counter(e for x in m['equacoes'].to_list() for e in (x.split(' | ') if x else [])).most_common(25)),
+        'por_status': {f'{a} -> {b}': n for (a, b), n in Counter(zip(m['quality_status'].to_list(), m['quality_status_on'].to_list())).most_common()},
+        'valor_vira_na': m.filter(c('analytic_value').is_not_null() & c('analytic_value_on').is_null()).height,
+        'nas_candidatas_rodada4': m.filter(c('nas_candidatas')).height, 'documentos_nas_candidatas': m.filter(c('nas_candidatas'))['document_id'].n_unique(),
+        'esperadas_162721_3_11_02': m.filter(c('canonical_id').str.starts_with('cf9d18e1') | c('canonical_id').str.starts_with('f5e4c1e1'))
+                                     .select('canonical_id', 'account_code', 'quality_status', 'quality_status_on', 'analytic_value', 'analytic_value_on').to_dicts(),
+        'por_documento': dict(Counter(m['document_id'].to_list()).most_common(40))}
+else:
+    res['desligada_contra_ligada'] = {'mudam': 0}
+res['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(OUT / 'r2_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str))

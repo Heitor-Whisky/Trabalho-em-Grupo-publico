@@ -1,0 +1,60 @@
+"""P11c: 008605 (CNPJ da Metalgráfica Iguaçu pelo CD_CVM 8605), data da integralização da emissão privada de 06/09/2022 a 1,09. Só leitura,
+com zipfile e csv: todas as cópias no PC do ITR 2022/2023, do DFP 2022 e do FRE 2022 dos dados abertos (versões, data de entrega, composição
+do capital / capital social / aumento de capital), os trechos do FRE v4 e v6 do RAD (coleta local) e o IPE 2022 e 2023 dos dados abertos (baixados/)."""
+import csv, hashlib, io, json, re, sys, zipfile
+from pathlib import Path
+csv.field_size_limit(10**9)
+PROJ = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo'); T = Path('C:/motor_execucoes/trava_provas_20261210'); S = T / 'saida_p11c'
+CD = '008605'; out = {}
+def rd(z, n):
+    return list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'))
+zips = [p for p in [*Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207').rglob('*_cia_aberta_202[23].zip'), *Path('C:/motor_execucoes/fre_capital_20261207').glob('fre_cia_aberta_2022.zip'),
+        *(PROJ / 'data/raw').rglob('*_cia_aberta_202[23].zip')] if re.match(r'(itr|dfp|fre)_cia_aberta_(2022|2023)\.zip', p.name) and not (p.name.startswith(('dfp', 'fre')) and '2023' in p.name)]
+cnpj = None
+for p in sorted(zips, key=str):
+    b = p.read_bytes(); h = hashlib.sha256(b).hexdigest(); k = f'{p.name} {h[:8]}'
+    if k in out: out[k]['copias'].append(str(p)); continue
+    e = out[k] = {'copias': [str(p)], 'sha256': h}
+    with zipfile.ZipFile(io.BytesIO(b)) as z:
+        nm = z.namelist(); idx = next(n for n in nm if re.fullmatch(r'(itr|dfp|fre)_cia_aberta_20\d\d\.csv', n))
+        docs = [r for r in rd(z, idx) if r.get('CD_CVM', '').zfill(6) == CD]
+        if docs: cnpj = docs[0]['CNPJ_CIA']
+        e['documentos'] = [{k2: r.get(k2) for k2 in ('DT_REFER', 'VERSAO', 'ID_DOC', 'DT_RECEB', 'CATEG_DOC', 'LINK_DOC')} for r in docs]
+        for n in nm:
+            if any(s in n for s in ('composicao_capital', 'capital_social', 'aumento_capital')) and not n.endswith(('_classe_acao_preferencial.csv',)):
+                rows = [r for r in rd(z, n) if r.get('CNPJ_CIA') == cnpj or r.get('CNPJ_Companhia') == cnpj]
+                if rows: e[n] = rows
+(S / 'documentos_abertos_p11c.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf8')
+for k, e in out.items():
+    print('==', k, len(e['copias']), 'cópias')
+    for d in e['documentos']: print('   doc', d)
+    for n, rows in e.items():
+        if n in ('copias', 'sha256', 'documentos'): continue
+        for r in rows: print('   ', n.split('_cia_aberta_')[1], {a: v for a, v in r.items() if v and a not in ('CNPJ_CIA', 'DENOM_CIA', 'CNPJ_Companhia', 'Nome_Companhia')})
+# FRE do RAD, v4 e v6
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207/trechos'); fre = {}
+for i in ('120698', '122271'):
+    fre[i] = {}
+    for f in sorted((RAD / i).glob('*.fre__*.xml')):
+        nome = f.name.split('__')[1][:-4]
+        if nome not in ('CapitalSocial', 'AumentoCapitalEmissor', 'DistribuicaoCapitalSocial', 'DesdobramentoGrupamentoBonificacao', 'ReducaoCapitalEmissor'): continue
+        t = f.read_text('utf-8', 'replace')
+        bl = [{a: v[:400] for a, v in re.findall(r'<(\w+)>([^<]*)</\1>', b) if v and v not in ('0', '0.00', 'false') and not v.startswith('0001-01-01') and a not in ('ReleaseVersao', 'NumeroSequencialDocumento')} for b in re.split(fr'<{nome}>', t)[1:]]
+        fre[i][nome] = {'sha256': hashlib.sha256(f.read_bytes()).hexdigest(), 'blocos': bl}
+(S / 'fre_rad_p11c.json').write_text(json.dumps(fre, ensure_ascii=False, indent=1), 'utf8')
+for i, d in fre.items():
+    for n, v in d.items():
+        for b in v['blocos']: print('FRE', i, n, b)
+# IPE
+ipe = []
+for a in (2022, 2023):
+    p = T / f'baixados/ipe/ipe_cia_aberta_{a}.zip'
+    with zipfile.ZipFile(p) as z:
+        for n in z.namelist():
+            for r in rd(z, n):
+                if r.get('Codigo_CVM', '').zfill(6) == CD or r.get('CNPJ_Companhia') == cnpj:
+                    ipe.append({k2: r.get(k2) for k2 in ('Data_Referencia', 'Data_Entrega', 'Categoria', 'Tipo', 'Especie', 'Assunto', 'Tipo_Apresentacao', 'Protocolo_Entrega', 'Versao', 'Link_Download')} | {'zip': p.name, 'zip_sha256': hashlib.sha256(p.read_bytes()).hexdigest()})
+ipe.sort(key=lambda r: (r['Data_Entrega'] or '', r['Data_Referencia'] or ''))
+(S / 'ipe_p11c.json').write_text(json.dumps(ipe, ensure_ascii=False, indent=1), 'utf8')
+for r in ipe:
+    if '2022-06' <= (r['Data_Entrega'] or '') <= '2023-07': print('IPE', r['Data_Referencia'], r['Data_Entrega'], r['Categoria'], '|', r['Tipo'], '|', r['Especie'], '|', (r['Assunto'] or '')[:150], r['Versao'])

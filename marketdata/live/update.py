@@ -745,16 +745,22 @@ def curated_rules_guard(run: Run) -> dict:
     from marketdata.live import vintage
 
     rules = vintage.curated_rules(run.root)
-    if not rules:
+    if not rules and vintage.ingest.control_policy() == vintage.POLICY_BEFORE_LEDGER:  # nothing a preparation could have left out
         return {"regras_curadas": 0}
     controls = _controls(run)
+    policy = vintage.ledger_policy(controls)
     ledger = vintage.applied_ledger(controls)
     documents = [json.loads(run.config(name).read_text("utf8"))["documents"] for name in ("run_pit", "run_restated")]
     missing = vintage.unapplied(rules, ledger, controls, documents)
     if missing:
         raise RuntimeError(f"{len(missing)} regras curadas alcançam documentos da rodada {run.label} e não estão nos controles dela ({missing[:5]}): "
                            f"prepare de novo com --safra --a-partir {run.label} (a mesma safra basta), que refaz os controles desses documentos")
-    return {"regras_curadas": len(rules), "com_registro": ledger is not None}
+    if policy != vintage.ingest.control_policy():
+        open_ = vintage.policy_stale(run.root, vintage.release_catalog(run.root), policy, vintage.known_documents(documents))
+        if open_:
+            raise RuntimeError(f"a política dos controles mudou desde que os controles da rodada {run.label} foram escritos, e {len(open_)} documentos dela podem mudar "
+                               f"sem prova do contrário ({[f'{d} v{v}' for d, v in open_[:5]]}): prepare de novo com --safra --a-partir {run.label}")
+    return {"regras_curadas": len(rules), "com_registro": ledger is not None, "politica_igual": policy == vintage.ingest.control_policy()}
 
 
 def signatures(run: Run) -> dict:

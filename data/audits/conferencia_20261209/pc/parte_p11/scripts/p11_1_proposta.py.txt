@@ -1,0 +1,56 @@
+"""P11 parte A, passo 1: 008605 2022-12 dezembro_formacao. Proposta em erro_provado_dezembro_proposto_p11.csv (NA com causa: depois vazio, como as
+duas linhas da 021636 no erro_provado.csv), validada com ler_erro_provado_dezembro do PR 50 (004e7f6, motor_p11) numa pasta de rascunho, e
+erro_provado_base_inteira(tabela, registro, "dezembro_formacao") na v15.3 e na 2.24 bruta: só essa linha muda? Os documentos já estão no PC."""
+import csv, hashlib, json, shutil, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p11'; S = B / 'saida_p11'; R = S / 'rascunho'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+csv.field_size_limit(10**9)
+PROJ = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+DFP = PROJ / 'data/raw/safras/20261124/dfp/dfp_cia_aberta_2022.zip'
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+s_dfp = sha(DFP); assert s_dfp in (PROJ / 'data/raw/safras/20261124/manifest.json').read_text('utf8')
+tr = {r['id_rad']: r for r in csv.DictReader(open('C:/motor_execucoes/fre_versoes_rad_20261207/trechos.csv', encoding='utf-8', newline=''))}
+s_fre = tr['122271']['zip_sha256']; assert tr['122271']['conferencia'] == 'ok'
+FREA = Path('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2022.zip'); s_frea = sha(FREA)
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': PROJ.parent / 'Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+tabs = {n: pl.read_parquet(p) for n, p in TAB.items()}
+CIA, MES, CAMADA = 'BR_CVM_008605', '2022-12', 'conferencia_p11_20261211'
+lin = {n: t.filter((c('company_id') == CIA) & (c('ano_mes') == MES) & (c('finalidade') == 'dezembro_formacao')).row(0, named=True) for n, t in tabs.items()}
+antes = lin['v15_3']['me_documental']; assert abs(lin['v2_24_bruta']['me_documental'] / antes - 1) < 1e-9
+assert lin['v15_3']['q_ON'] == 91418464 and lin['v15_3']['q_PN'] == 160896 and lin['v15_3']['preco_mais_liquida'] == 23.0
+motivo = ('preco_anterior_ao_evento_de_quantidade (conferência P11): a linha dá às 91.418.464 ON integralizadas em 31/12/2022 (DFP 2022 v2, ID 126106, '
+          'entregue 10/05/2023) o preço da PN, 23,00, do único negócio de MTIG4 em 20/10/2022. Esse negócio é anterior à integralização da emissão '
+          'privada de 122.110.092 ON a R$ 1,09 aprovada em 06/09/2022 (FRE ref 2022 v6, RAD 122271, entregue 21/11/2022: integralizado ainda 80.448 ON e '
+          '160.896 PN; quadro 17 com o aumento a 1,09), que multiplicou a ON por 1.136. A ON (MTIG3) não negocia desde 01/04/2016, e nenhuma série '
+          'da companhia negocia de 21/10/2022 até a formação de 30/06/2023 (COTAHIST). Não há preço de mercado de depois do evento: o valor fica NA. '
+          'A quantidade da linha está certa (DFP; o FRE v11, ID 126159, entregue no mesmo dia, dá 122.190.540 ON integralizadas depois de 31/12).')
+prop = pl.DataFrame([{'company_id': CIA, 'ano_mes': MES, 'antes': repr(antes), 'depois': None, 'documento':
+                      (f'DFP 2022 v2 (ID 126106, entregue 2023-05-10), composicao_capital de dfp_cia_aberta_2022.zip (safra 20261124) || FRE ref 2022 v6 '
+                       f'(RAD 122271, entregue 2022-11-21), trechos CapitalSocial e AumentoCapitalEmissor (coleta local C:/motor_execucoes/fre_versoes_rad_20261207) '
+                       f'|| FRE ref 2022 v11 (ID 126159, entregue 2023-05-10), fre_cia_aberta_2022.zip dos dados abertos (C:/motor_execucoes/fre_capital_20261207)'),
+                      'sha256': f'{s_dfp} | {s_fre} | {s_frea}', 'motivo': motivo, 'camada': CAMADA}])
+S.mkdir(exist_ok=True); prop.write_csv(S / 'erro_provado_dezembro_proposto_p11.csv')
+if R.exists(): shutil.rmtree(R)
+R.mkdir(parents=True); prop.write_csv(R / cap.ERRO_PROVADO_DEZEMBRO)
+reg = cap.ler_erro_provado_dezembro(R)
+res = {'codigo': 'PR 50, 004e7f6 (motor_p11)', 'leitor': reg.height, 'sha256_dfp': s_dfp, 'sha256_fre_v6': s_fre, 'sha256_fre_aberto_2022': s_frea, 'tabelas': {}}
+mestre = cap.ler_erro_provado(M / 'data/live/capitalizacao')
+for n, t in tabs.items():
+    fix, ja, div, fut = cap.erro_provado_base_inteira(t, reg, 'dezembro_formacao')
+    fm, _, dm, _ = cap.erro_provado_base_inteira(t, mestre)
+    fm2, _, dm2, _ = cap.erro_provado_base_inteira(t, mestre)  # a mensal não muda com o arquivo de dezembro (registro separado)
+    novo = cap.aplicar_base_inteira(t, fix)
+    k = ['company_id', 'ano_mes', 'finalidade']
+    d = t.select(k + ['me_documental']).join(novo.select(k + ['me_documental']), on=k, suffix='_novo').filter(~c('me_documental').eq_missing(c('me_documental_novo')))
+    res['tabelas'][n] = {'fix': fix.select('company_id', 'ano_mes', 'finalidade', '@antes', '@depois', '@correcao').to_dicts(), 'ja_na_base': ja.height,
+                         'divergentes': div.to_dicts(), 'linhas_que_mudam': d.to_dicts(), 'linhas_tabela': [t.height, novo.height],
+                         'mensal_igual': fm.equals(fm2) and dm.equals(dm2)}
+(S / 'validacao_p11.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:4000])
