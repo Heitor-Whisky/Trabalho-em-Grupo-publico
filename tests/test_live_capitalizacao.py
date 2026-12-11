@@ -1194,6 +1194,31 @@ def test_base_inteira_para_quando_o_registro_nao_bate_com_a_base_nem_tem_a_linha
     assert e.value.divergentes.height == 2
 
 
+def test_registro_de_dezembro_corrige_so_a_linha_da_formacao_e_nao_bloqueia_a_mensal(tmp_path):
+    """Decisão de 11/12/2026 ("Estender o registro a dezembro"): erro_provado_dezembro.csv corrige a linha dezembro_formacao do mesmo mês, nunca a
+    mensal; a mensal do mesmo mês continua decidida pelos passos seguintes. Sem o arquivo, o registro de dezembro é vazio; mês fora de dezembro para."""
+    tab = _mt(_mn("2026-11", date(2026, 11, 30), 100.0), _mn("2026-12", date(2026, 12, 30), 110.0),
+              _mn("2026-12", date(2026, 12, 30), 2100.0, finalidade="dezembro_formacao")).drop("correcao_v17", "me_documental_antes_v17")
+    dez = _bi_reg((CID, "2026-12", "2100", "120"))
+    fix, ja, div, futuro = cap.erro_provado_base_inteira(tab, dez, "dezembro_formacao")
+    assert fix.select("ano_mes", "finalidade", "@antes", "@depois", "@correcao").rows() == [
+        ("2026-12", "dezembro_formacao", 2100.0, 120.0, "A:dezembro_formacao:erro_provado:curadoria_202612")]
+    assert ja.height == div.height == futuro.height == 0
+    assert cap.aplicar_base_inteira(tab, fix).select("finalidade", "me_documental").rows() == [("mensal", 100.0), ("mensal", 110.0),
+                                                                                              ("dezembro_formacao", 120.0)]
+    _, _, div_m, _ = cap.erro_provado_base_inteira(tab, dez)  # o mesmo registro lido como mensal não bate: a mensal tem 110
+    assert div_m["caso"].to_list() == ["valor_da_base_nao_e_antes_nem_depois"]
+    _, ja_d, _, _ = cap.erro_provado_base_inteira(tab.with_columns(pl.when(pl.col("finalidade") == "dezembro_formacao").then(120.0)
+                                                                  .otherwise(pl.col("me_documental")).alias("me_documental")), dez, "dezembro_formacao")
+    assert ja_d["caso"].to_list() == ["dezembro_formacao:ja_na_base"]
+    assert cap.ler_erro_provado_dezembro(tmp_path).height == 0
+    dez.write_csv(tmp_path / cap.ERRO_PROVADO_DEZEMBRO)
+    assert cap.ler_erro_provado_dezembro(tmp_path).rows() == dez.rows()
+    _bi_reg((CID, "2026-11", "100", "90")).write_csv(tmp_path / cap.ERRO_PROVADO_DEZEMBRO)
+    with pytest.raises(SystemExit, match="só linhas de dezembro"):
+        cap.ler_erro_provado_dezembro(tmp_path)
+
+
 def test_base_inteira_so_aplica_a_estrutura_depois_da_entrega_do_documento_que_a_prova():
     base = dict(classe_pn_fora_do_conjunto=200.0, q_PN=0.0, q_PNA=0.0, p_PN=2.0, doc_PN="9", tipo_doc_PN="ITR", pub_PN=date(2026, 8, 13))
     t = _mt(_mn("2026-08", date(2026, 8, 31), 100.0, **base), _mn("2026-09", date(2026, 9, 30), 100.0, **base),
