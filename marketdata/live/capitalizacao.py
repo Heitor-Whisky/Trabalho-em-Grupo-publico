@@ -2132,6 +2132,18 @@ def erro_provado_base_inteira(tabela: pl.DataFrame, erro_provado: pl.DataFrame, 
     return (pl.DataFrame(fix, schema=BI_SCHEMA), pl.DataFrame(ja, schema=DIVERGENCIA_SCHEMA), pl.DataFrame(div, schema=DIVERGENCIA_SCHEMA), futuro)
 
 
+DEZEMBRO_HERDA_MENSAL = True  # decisão do pesquisador de 11/12/2026, cartão "Herdar quando o valor é igual": a prova mensal vale para a dezembro igual ao antes
+
+
+def dezembro_herda_mensal(tabela: pl.DataFrame, erro_provado: pl.DataFrame, ja_decididas: set = frozenset()) -> pl.DataFrame:
+    """A prova do registro mensal (erro_provado.csv) aplicada à linha dezembro_formacao do mesmo mês, só quando ela tem exatamente um antes da
+    cadeia (a mesma quantidade e o mesmo preço errados, portanto o mesmo documento prova). A linha diferente do antes e do depois não herda: vai
+    ao registro de dezembro com prova própria. ja_decididas: as linhas de dezembro que erro_provado_dezembro.csv já decide, que vencem."""
+    fix, _, _, _ = erro_provado_base_inteira(tabela, erro_provado, "dezembro_formacao")
+    fix = fix.filter(~pl.struct("company_id", "ano_mes").map_elements(lambda s: (s["company_id"], s["ano_mes"]) in ja_decididas, return_dtype=pl.Boolean))
+    return fix.with_columns(pl.col("@correcao").str.replace("A:dezembro_formacao:", "A:dezembro_formacao:herdado_da_mensal:", literal=True))
+
+
 def estruturais_base_inteira(tabela: pl.DataFrame, estruturais: dict, decididas: set, precos: Optional[dict] = None):
     """As correções de estrutura e as pendentes (passo 2) em todos os meses: cada entrada só vale nas linhas mensais com a >= entrega (o documento
     que a prova já estava entregue). Devolve (fix, antes_da_prova): as decisões e as linhas de companhia com regra anteriores à entrega cuja linha
@@ -2265,6 +2277,8 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
         futuro = pl.concat([futuro, futuro_d.with_columns((pl.lit("dezembro_formacao:") + pl.col("camada")).alias("camada"))])
     else:
         fix_d = pl.DataFrame(schema=BI_SCHEMA)
+    if DEZEMBRO_HERDA_MENSAL:
+        fix_d = pl.concat([fix_d, dezembro_herda_mensal(base, erro_provado, set(fix_d.select("company_id", "ano_mes").iter_rows()))])
     if div.height and ERRO_PROVADO_DIVERGENTE == "parar":
         raise ErroProvadoDivergente(div)
     decididas = set(fix_a.select("company_id", "ano_mes").iter_rows())
