@@ -245,7 +245,8 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     unread = [path for path in table if not used.get(path)]
     if unread:
         raise ValueError(f"arquivo novo que nenhuma configuração lê: {unread}")
-    shutil.rmtree(run.work / "trabalho")
+    if (run.work / "trabalho").exists():  # a vintage with no new document writes no work folder (R1b, 11/12/2026)
+        shutil.rmtree(run.work / "trabalho")
     if revenue_breaks:
         receipt["quebras_receita"] = _vintage_breaks(run, inputs)
     receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded, "trava_regras_curadas": curated_rules_guard(run)}

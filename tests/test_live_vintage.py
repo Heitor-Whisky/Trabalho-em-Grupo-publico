@@ -407,3 +407,33 @@ def test_a_vintage_with_no_new_document_applies_a_new_curated_rule_and_nothing_e
     again.mkdir()
     with pytest.raises(RuntimeError, match="nenhuma regra curada mudou"):  # from the new inputs, with their ledger, nothing is left to do
         vintage.build(tmp_path, tmp_path, runs | {}, inputs / controls.name, {}, again, tmp_path / "trabalho2")
+
+
+def test_a_vintage_preparation_with_no_new_document_ends_with_its_receipt(tmp_path, monkeypatch):
+    """R1b, 11/12/2026: with no new document the build writes no work folder, and the preparation stopped removing it."""
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path / "motor")
+    earlier = update.Run("a", tmp_path)
+    (earlier.work / "insumos").mkdir(parents=True)
+    earlier.configs.mkdir()
+    selection = tmp_path / vintage.ingest.SELECTION
+    selection.parent.mkdir(parents=True)
+    pl.DataFrame({"company_id": ["A"]}).write_parquet(selection)
+    (tmp_path / "politica.json").write_text(json.dumps({"comparison_allowance": {}}))
+    controls = earlier.work / "insumos/controles.parquet"
+    controls.write_text("antes")
+    for name in ("run_pit", "run_restated"):
+        earlier.config(name).write_text(json.dumps({"selection": str(selection), "comparability_policy": str(tmp_path / "politica.json"),
+                                                    "snapshot_cutoff": "2026-11-24", "documents": str(earlier.work / "insumos/documentos.parquet"), "stages": []}))
+    (earlier.configs / "basic_config_v17.json").write_text(json.dumps({"account_controls": str(controls)}))
+    (tmp_path / "safra").mkdir()
+    (tmp_path / "safra/manifest.json").write_text(json.dumps({"baixada_em": "2026-11-24"}))
+
+    def build(root, folder, configs, controls, allowance, inputs, work):
+        (inputs / "controles.parquet").write_text("refeito")
+        return {"novos": 0, "trocas": {str(controls): str(inputs / "controles.parquet")}}
+
+    monkeypatch.setattr(vintage, "build", build)
+    receipt = update.prepare_vintage("b", tmp_path / "safra", "a", root=tmp_path, minimum_gb=0)
+    run = update.Run("b", tmp_path)
+    assert receipt["novos"] == 0 and receipt["trava_regras_curadas"] == {"regras_curadas": 0} and (run.work / "preparo.json").exists()
+    assert json.loads(run.config("basic_config_v17").read_text())["account_controls"] == str(run.work / "insumos/controles.parquet")
