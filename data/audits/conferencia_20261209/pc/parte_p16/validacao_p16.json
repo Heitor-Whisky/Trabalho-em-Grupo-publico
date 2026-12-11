@@ -1,0 +1,46 @@
+{
+ "codigo": "master 12891208 (motor_p16)",
+ "camada": "conferencia_p16_20261211",
+ "leitor": {
+  "mensal_sozinha": 3,
+  "mensal_somada": 441,
+  "mensal_master": 438,
+  "dezembro_sozinha": 1,
+  "dezembro_somada": 13,
+  "dezembro_master": 12
+ },
+ "tabelas": {
+  "v15_3": {
+   "mensal": {
+    "divergentes_master": 3,
+    "divergentes_com_p16": 3,
+    "fix_master": 303,
+    "fix_com_p16": 306,
+    "linhas_que_mudam": 3
+   },
+   "dezembro_formacao": {
+    "divergentes_master": 0,
+    "divergentes_com_p16": 0,
+    "fix_master": 12,
+    "fix_com_p16": 13,
+    "linhas_que_mudam": 1
+   }
+  },
+  "v2_24_bruta": {
+   "mensal": {
+    "divergentes_master": 4,
+    "divergentes_com_p16": 4,
+    "fix_master": 428,
+    "fix_com_p16": 431,
+    "linhas_que_mudam": 3
+   },
+   "dezembro_formacao": {
+    "divergentes_master": 0,
+    "divergentes_com_p16": 0,
+    "fix_master": 12,
+    "fix_com_p16": 13,
+    "linhas_que_mudam": 1
+   }
+  }
+ }
+}

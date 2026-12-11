@@ -1,0 +1,106 @@
+"""P16, passo 4: propostas (camada conferencia_p16_20261211), motor e registro do master 12891208 (motor_p16).
+Mensal: 025500 (Bemobi) 2021-02 a 2021-04 com 90.909.092 ON, o capital do FRE ref 2020 entregue no mês (v3 RAD 100221 em 2021-02-17, v5 RAD 102096 em
+2021-03-19, v6 RAD 102901 em 2021-04-15); a linha usava 18.339.103.855 ON do ITR 3T20 (posição de 30/09/2020, antes do grupamento de 2020-10-13 e da oferta).
+Dezembro: 015369 (FCA) 2015-12 vazia (NA com causa): a quantidade é a do documento, mas o preço da B3 (R$ 3,00, último negócio em 2013-11-06, FATCOT 1)
+não está na mesma base por ação; o mesmo teste que a parte C aplica às mensais de 2016-05 a 2016-10 (escala_contradiz_capital). Valida com os leitores,
+sozinho e com o master, e no passo do registro da base inteira nas duas tabelas: só as linhas propostas mudam."""
+import csv, hashlib, json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p16'; S = B / 'saida_p16'; R = S / 'rascunho'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+REG = M / 'data/live/capitalizacao'; CAMADA = 'conferencia_p16_20261211'; K = ['company_id', 'ano_mes']
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+F13 = json.load(open(B / 'saida_p13/fontes_p13.json', encoding='utf8'))
+def aberto(k): s = sha(F13[k]['arquivo']); assert s == F13[k]['sha256'], k; return s
+FRE = lambda a: sha(Path('C:/motor_execucoes/fre_capital_20261207') / f'fre_cia_aberta_{a}.zip')
+IPE = lambda a: sha(B / f'baixados/ipe/ipe_cia_aberta_{a}.zip')
+csv.field_size_limit(10**9)
+TR = {r['id_rad']: r for r in csv.DictReader(open('C:/motor_execucoes/fre_versoes_rad_20261207/trechos.csv', encoding='utf-8', newline=''))}
+V = {'2021-02': '100221', '2021-03': '102096', '2021-04': '102901'}
+for am, i in V.items():
+    r = TR[i]
+    assert json.loads(r['leitura_trecho']) == {'aprovacao': '2021-02-08', 'ON': 90909092.0, 'PN': 0.0} and r['conferencia'] == 'ok', i
+    assert r['data_entrega_lista'] <= f'{am}-28', (am, r['data_entrega_lista'])
+mestre, mestre_dez = cap.ler_erro_provado(REG), cap.ler_erro_provado_dezembro(REG)
+assert mestre.filter(c('company_id').is_in(['BR_CVM_025500', 'BR_CVM_015369'])).height == 0
+assert mestre_dez.filter(c('company_id').is_in(['BR_CVM_025500', 'BR_CVM_015369'])).height == 0
+tabs = {n: pl.read_parquet(p) for n, p in TAB.items()}
+lin = {}
+for n, t in tabs.items():
+    x = t.filter((c('company_id') == 'BR_CVM_025500') & c('ano_mes').is_in(list(V)) & (c('finalidade') == 'mensal'))
+    for r in x.iter_rows(named=True):
+        assert r['q_ON'] == 18339103855.0 and r['doc_ON'] == '97800' and (r['q_PN'] or 0) == 0, r
+        lin.setdefault(r['ano_mes'], set()).add((r['me_documental'], r['p_ON']))
+    y = t.filter((c('company_id') == 'BR_CVM_015369') & (c('ano_mes') == '2015-12') & (c('finalidade') == 'dezembro_formacao'))
+    lin.setdefault('fca', set()).add(y['me_documental'].item())
+assert all(len(v) == 1 for v in lin.values()), lin  # as duas tabelas trazem o mesmo valor
+ipe21, fre20, fre15, fre14 = IPE(2021), FRE(2020), FRE(2015), FRE(2014)
+rows = []
+for am, i in V.items():
+    (antes, p), = lin[am]; r = TR[i]
+    rows.append({'company_id': 'BR_CVM_025500', 'ano_mes': am, 'antes': repr(antes), 'depois': repr(round(90909092 * p, 2)),
+                 'documento': f"FRE ref 2020 v{r['versao_lista']} (RAD {i}, entregue {r['data_entrega_lista']}), CapitalSocial: 90.909.092 ON, capital de "
+                              f"R$ 1.277.508.722,55 aprovado em 2021-02-08; tesouraria vazia (coleta local C:/motor_execucoes/fre_versoes_rad_20261207) || "
+                              "FRE ref 2020 v7 (ID 104839), fre_cia_aberta_2020.zip: grupamento de 2020-10-13 (18.339.103.855 para 41.176.470 ON) e oferta "
+                              "de 2021-02-08 (49.732.622 ON a R$ 22,00) || IPE 2021 (ipe_cia_aberta_2021.zip): ata do CA de 2021-02-08 (preço por ação da "
+                              "oferta) e anúncio de início de 2021-02-09",
+                 'sha256': ' | '.join([r['zip_sha256'], fre20, ipe21]),
+                 'motivo': "quantidade_anterior_ao_grupamento (conferência P16): a linha usa 18.339.103.855 ON do ITR 3T20 (ID 97800, posição de 30/09/2020), "
+                           "antes do grupamento de 2020-10-13 (para 41.176.470) e da oferta de 2021-02-08 (+49.732.622); o FRE entregue no mês dá "
+                           f"90.909.092 ON e tesouraria vazia. depois = 90.909.092 x {p} (preço da linha)",
+                 'camada': CAMADA})
+pm = pl.DataFrame(rows, schema={k: pl.String for k in cap.ERRO_PROVADO_COLUNAS})
+(fca_antes,) = lin['fca']
+pd_ = pl.DataFrame([{'company_id': 'BR_CVM_015369', 'ano_mes': '2015-12', 'antes': repr(fca_antes), 'depois': '',
+    'documento': 'FRE ref 2015 v4 (ID 56253, entregue 2016-05-12), fre_cia_aberta_2015.zip: capital de R$ 1.722.965.684,34 com 210.197.577.031.248 ON e '
+                 '66.665.012 PN, sem mudança desde 2010-07-20 || FRE ref 2014 v4 (entregue 2014-09-25), fre_cia_aberta_2014.zip: aumento de 2010-04-29 de '
+                 'R$ 1.789.841.196,89 por 109.873.615.524.248 ON, preço de emissão 16,29 rotulado "R$ por Unidade" (R$ 0,0000163 por ação pela divisão) '
+                 '|| ITR 1T16 (entregue 2016-05-11), itr_cia_aberta_2016.zip: patrimônio líquido de R$ 1.564.068 mil em 31/03/2016',
+    'sha256': ' | '.join([fre15, fre14, aberto('itr 2016')]),
+    'motivo': 'escala_contradiz_capital (conferência P16): a linha multiplica a quantidade documentada (210,2 trilhões de ON) pelo preço da B3 de R$ 3,00 '
+              'por ação (último negócio em 2013-11-06, FATCOT 1), e dá R$ 630,6 trilhões, 403 mil vezes o PL de 31/03/2016. O capital por ação do próprio '
+              'FRE é de R$ 0,0000082 e a emissão de 2010 saiu a R$ 0,0000163 por ação: o preço da B3 não está na mesma base. A B3 passou o FATCOT a '
+              '1.000.000 em 2016-10-28, depois da data de conhecimento da linha (2016-06-30); nenhum documento entregue até ela dá o fator. A parte C '
+              'põe NA nas mensais de 2016-05 a 2016-10 pelo mesmo teste; a linha de dezembro, que C não trata, fica NA com a mesma causa',
+    'camada': CAMADA}], schema={k: pl.String for k in cap.ERRO_PROVADO_COLUNAS})
+S.mkdir(exist_ok=True)
+pm.write_csv(S / 'erro_provado_proposto_p16.csv'); pd_.write_csv(S / 'erro_provado_dezembro_proposto_p16.csv')
+for x in ('sozinha', 'somada'): (R / x).mkdir(parents=True, exist_ok=True)
+pm.write_csv(R / 'sozinha' / cap.ERRO_PROVADO); pl.concat([mestre.cast(pl.String), pm]).write_csv(R / 'somada' / cap.ERRO_PROVADO)
+pd_.write_csv(R / 'sozinha' / cap.ERRO_PROVADO_DEZEMBRO); pl.concat([mestre_dez.cast(pl.String), pd_]).write_csv(R / 'somada' / cap.ERRO_PROVADO_DEZEMBRO)
+res = {'codigo': 'master 12891208 (motor_p16)', 'camada': CAMADA,
+       'leitor': {'mensal_sozinha': cap.ler_erro_provado(R / 'sozinha').height, 'mensal_somada': cap.ler_erro_provado(R / 'somada').height,
+                  'mensal_master': mestre.height, 'dezembro_sozinha': cap.ler_erro_provado_dezembro(R / 'sozinha').height,
+                  'dezembro_somada': cap.ler_erro_provado_dezembro(R / 'somada').height, 'dezembro_master': mestre_dez.height}, 'tabelas': {}}
+regs = {'mensal': (mestre, cap.ler_erro_provado(R / 'somada'), pm), 'dezembro_formacao': (mestre_dez, cap.ler_erro_provado_dezembro(R / 'somada'), pd_)}
+for n, tab in tabs.items():
+    res['tabelas'][n] = {}
+    for fin, (m0, m1, pp) in regs.items():
+        fix_m, _, div_m, _ = cap.erro_provado_base_inteira(tab, m0, fin)
+        fix, _, div, _ = cap.erro_provado_base_inteira(tab, m1, fin)
+        nossas = set(pp.select(K).iter_rows())
+        dep = {(a, b): (float(v) if v not in (None, '') else None) for a, b, v in pp.select('company_id', 'ano_mes', 'depois').iter_rows()}
+        cur_m, cur = cap.aplicar_base_inteira(tab, fix_m), cap.aplicar_base_inteira(tab, fix)
+        j = cur_m.select(K + ['finalidade', 'me_documental']).join(cur.select(K + ['finalidade', 'me_documental']), on=K + ['finalidade'], suffix='_p')
+        mud = j.filter(~c('me_documental').eq_missing(c('me_documental_p')))
+        assert div.height == div_m.height and set(mud.select(K).iter_rows()) == nossas and set(mud['finalidade']) == {fin}, (n, fin, mud)
+        for a, b, v in mud.select('company_id', 'ano_mes', 'me_documental_p').iter_rows():
+            assert (v is None and dep[(a, b)] is None) or cap._igual(v, dep[(a, b)], cap.TOL), (a, b, v)
+        res['tabelas'][n][fin] = {'divergentes_master': div_m.height, 'divergentes_com_p16': div.height, 'fix_master': fix_m.height, 'fix_com_p16': fix.height,
+                                  'linhas_que_mudam': mud.height}
+q = pl.concat([pm.with_columns(pl.lit('mensal').alias('registro')), pd_.with_columns(pl.lit('dezembro').alias('registro'))])
+q = q.with_columns(c('antes').cast(pl.Float64), pl.when(c('depois') == '').then(None).otherwise(c('depois')).cast(pl.Float64).alias('depois'))
+q = q.with_columns(efeito_pct=c('depois') / c('antes') - 1).select('registro', 'company_id', 'ano_mes', 'antes', 'depois', 'efeito_pct')
+q.write_csv(S / 'efeito_p16.csv'); (S / 'validacao_p16.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, default=str)); print(q)

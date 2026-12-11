@@ -1,0 +1,83 @@
+"""P16, passo 3: varredura nas duas tabelas depois de A/B/C (passos_<tabela>_<com|sem>.parquet do passo 2, motor do master 12891208): linhas com
+me > R$ 1 trilhão, ou com me/PL > 50 e giro de 12 meses > 0,1% (líquidas, então não é liquidez), e à parte as de me/PL > 50 sem giro medido
+(sem série casada). Volume, giro e PL medidos como na P15 (séries aceitas de lc.mapa_series; PL da conta 2.03 do último DFP/ITR entregue até a).
+Causa provável por companhia, por regra igual para todas: linha sem quantidade nas classes com preço; quantidade da linha acima ou abaixo de 5 vezes a mediana da companhia, preço fora da mediana (x5), PL
+pequeno perto da linha (o me/PL cai abaixo de 50 com o PL máximo dos 2 anos anteriores), ou valor alto sem salto (cara de fato). Sem proposta."""
+import csv, io, json, sys, zipfile
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p16'; S = B / 'saida_p16'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+F13 = json.load(open(B / 'saida_p13/fontes_p13.json', encoding='utf8'))
+COT = 'C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet'
+pl_rows, NOME = [], {}
+for k, f in F13.items():
+    tipo, ano = k.split()
+    if tipo not in ('dfp', 'itr'): continue
+    with zipfile.ZipFile(f['arquivo']) as z:
+        idx = {}
+        for r in csv.DictReader(io.TextIOWrapper(z.open(f'{tipo}_cia_aberta_{ano}.csv'), encoding='latin-1'), delimiter=';'):
+            idx[(r['CD_CVM'].zfill(6), r['DT_REFER'], r['VERSAO'])] = r['DT_RECEB']; NOME['BR_CVM_' + r['CD_CVM'].zfill(6)] = r['DENOM_CIA']
+        for g in ('ind', 'con'):
+            n = f'{tipo}_cia_aberta_BPP_{g}_{ano}.csv'
+            if n not in z.namelist(): continue
+            for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'):
+                if r['CD_CONTA'] != '2.03' or r['ORDEM_EXERC'] != 'ÚLTIMO': continue
+                rc = idx.get((r['CD_CVM'].zfill(6), r['DT_REFER'], r['VERSAO']))
+                if rc: pl_rows.append(('BR_CVM_' + r['CD_CVM'].zfill(6), r['DT_REFER'], rc[:10], g, float(r['VL_CONTA']) * (1000.0 if r['ESCALA_MOEDA'].upper().startswith('MIL') else 1.0)))
+PLD = {}
+for cid, dr, rc, g, v in sorted(pl_rows, key=lambda x: (x[0], x[1], x[3] != 'ind', x[2])):
+    PLD.setdefault((cid, dr), (rc, v))  # o individual quando há; a última entrega do documento
+PLC = {}
+for (cid, dr), (rc, v) in PLD.items(): PLC.setdefault(cid, []).append((rc, dr, v))
+cot = lc.ler_cotacoes(COT); regra = lc.ler_regra(M / 'data/live/capitalizacao')
+s = lc._series(cot); vol = {(se, m): v for se, m, v in s.group_by('serie', 'mes').agg(c('voltot').sum()).iter_rows()}
+out_res = {}
+for n in ('v15_3', 'v2_24_bruta'):
+    for liq in ('com', 'sem'):
+        t = pl.read_parquet(S / f'passos_{n}_{liq}.parquet').filter(c('finalidade').is_in(['mensal', 'dezembro_formacao']) & (c('me_documental') > 0))
+        mapa = lc.mapa_series(t, cot, regra).filter(c('aceita'))
+        sd = {}
+        for cid, k, se in mapa.select('company_id', 'classe', 'serie').iter_rows(): sd.setdefault((cid, k), []).append(se)
+        rows = []
+        for r in t.iter_rows(named=True):
+            cid, am, me = r['company_id'], r['ano_mes'], r['me_documental']
+            janela = [lc._mes(am, -i) for i in range(11, -1, -1)]
+            ks = [k for k in lc.classes_da_linha(r) if r.get('p_' + k) is not None]
+            v, med = 0.0, False
+            for k in ks:
+                if sd.get((cid, k)): med = True; v += sum(vol.get((se, m), 0.0) for se in sd[(cid, k)] for m in janela)
+            cand = [x for x in PLC.get(cid, []) if x[0] <= str(r['a'])]
+            plv = max(cand, key=lambda x: (x[1], x[0]))[2] if cand else None
+            pl2 = max([x[2] for x in cand if x[1] >= f"{int(str(r['a'])[:4]) - 2}{str(r['a'])[4:]}"], default=None)
+            q = sum((r.get('q_' + k) or 0) for k in ks)
+            p = r.get('preco_mais_liquida') or next((r['p_' + k] for k in ks), None)
+            rows.append({'company_id': cid, 'nome': NOME.get(cid), 'ano_mes': am, 'finalidade': r['finalidade'], 'me': me, 'q': q, 'p': p,
+                         'doc_ON': r.get('doc_ON'), 'tipo_doc_ON': r.get('tipo_doc_ON'), 'correcao_base_inteira': r.get('correcao_base_inteira'),
+                         'giro_12m': v / me if med else None, 'pl': plv, 'pb': me / plv if plv and plv > 0 else None, 'pb_pl_max_2a': me / pl2 if pl2 and pl2 > 0 else None})
+        L = pl.DataFrame(rows, infer_schema_length=None)
+        L = L.with_columns(q_med=c('q').median().over('company_id'), p_med=c('p').median().over('company_id'))
+        alvo = L.filter((c('me') > 1e12) | ((c('pb') > 50) & (c('giro_12m') > 1e-3)) | ((c('pb') > 50) & c('giro_12m').is_null()))
+        alvo = alvo.with_columns(grupo=pl.when(c('me') > 1e12).then(pl.lit('me_acima_de_1_tri')).when(c('giro_12m').is_null()).then(pl.lit('pb_acima_de_50_sem_giro'))
+                                 .otherwise(pl.lit('pb_acima_de_50_liquida')),
+                                 causa=pl.when(c('q') == 0).then(pl.lit('linha_sem_quantidade_nas_classes_com_preco'))
+                                 .when(c('q') > 5 * c('q_med')).then(pl.lit('quantidade_acima_da_mediana_da_companhia'))
+                                 .when(c('q') < c('q_med') / 5).then(pl.lit('quantidade_abaixo_da_mediana_da_companhia'))
+                                 .when((c('p') > 5 * c('p_med')) | (c('p') < c('p_med') / 5)).then(pl.lit('preco_fora_da_mediana_da_companhia'))
+                                 .when(c('pb_pl_max_2a') < 50).then(pl.lit('pl_pequeno_perto_da_linha'))
+                                 .otherwise(pl.lit('valor_alto_sem_salto')))
+        alvo.sort('grupo', 'company_id', 'ano_mes').write_csv(S / f'varredura_{n}_{liq}.csv')
+        por = (alvo.group_by('grupo', 'company_id', 'nome', 'causa').agg(linhas=pl.len(), de=c('ano_mes').min(), ate=c('ano_mes').max(), me_max=c('me').max(),
+               pb_max=c('pb').max(), giro_min=c('giro_12m').min()).sort('grupo', 'me_max', descending=[False, True]))
+        por.write_csv(S / f'varredura_por_companhia_{n}_{liq}.csv')
+        out_res[f'{n}_{liq}'] = {'linhas': alvo.height, 'por_grupo': dict(alvo.group_by('grupo').len().iter_rows()),
+                                 'por_causa': dict(alvo.group_by('causa').len().iter_rows()), 'companhias': alvo['company_id'].n_unique()}
+        print(n, liq, out_res[f'{n}_{liq}'])
+        if liq == 'com':
+            with pl.Config(tbl_rows=80, tbl_width_chars=260, fmt_str_lengths=38):
+                print(por.drop('giro_min'))
+(S / 'varredura_p16.json').write_text(json.dumps(out_res, ensure_ascii=False, indent=1), 'utf8')

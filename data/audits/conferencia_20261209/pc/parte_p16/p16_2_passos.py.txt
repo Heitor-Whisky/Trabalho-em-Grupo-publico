@@ -1,0 +1,69 @@
+"""P16 passo 2: os passos da base inteira chamados um a um (a mesma ordem de calcular_base_inteira, motor do master 12891208), porque o comando
+oficial para na trava de tesouraria em escala trocada nas duas tabelas. Cada parada oficial é registrada em vez de parar; nada mais muda.
+Uso: p16_2_passos.py <v15_3|v2_24_bruta> <com|sem>. Saída: saida_p16/passos_<tabela>_<liq>.parquet (a tabela depois de A/B/C) e .json (as paradas)."""
+import json, os, sys
+from pathlib import Path
+import polars as pl
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p16'
+REL = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/live/rodada4_base')
+os.environ['MARKETDATA_ROOT'] = str(REL.parent.parent.parent)  # só para ler o release do patrimônio
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+n, liq = sys.argv[1], sys.argv[2]
+R = M / 'data/live/capitalizacao'
+regras, conferidos = cap.ler_regras(R); est = cap.ler_estruturais(R)
+ep, epd = cap.ler_erro_provado(R), cap.ler_erro_provado_dezembro(R)
+base = pl.read_parquet(TAB[n]); K = cap.KEY
+paradas = {}
+cap.conferir_data_de_conhecimento(base)
+try:
+    cap.conferir_tesouraria_escala(base, ep, conferidos)
+    paradas['tesouraria_escala'] = 0
+except cap.TesourariaEscalaSuspeita as e:
+    paradas['tesouraria_escala'] = e.lista.height
+    paradas['tesouraria_escala_015369_025500'] = e.lista.filter(pl.col('company_id').is_in(['BR_CVM_015369', 'BR_CVM_025500'])).select('company_id', 'ano_mes').unique().sort('ano_mes').rows()
+    e.lista.write_csv(B / f'saida_p16/passos_{n}_tesouraria_escala.csv')
+fa, ja, div, fut = cap.erro_provado_base_inteira(base, ep)
+fd, jad, divd, futd = cap.erro_provado_base_inteira(base, epd, 'dezembro_formacao')
+paradas['erro_provado_divergente'] = div.height + divd.height
+paradas['erro_provado_divergente_linhas'] = pl.concat([div.select('company_id', 'ano_mes'), divd.select('company_id', 'ano_mes')]).rows()
+dec = set(fa.select('company_id', 'ano_mes').iter_rows())
+pu = cap.ler_cotacoes_unit(M / cap.COTACOES_UNIT, est) if any(e['regra']['tipo'] in cap.TIPOS_COM_UNIT for e in est['regras']) else None
+fe, antes = cap.estruturais_base_inteira(base, est, dec, pu)
+dec |= set(fe.select('company_id', 'ano_mes').iter_rows())
+decisoes = pl.concat([fa, fd, fe])
+if liq == 'com':
+    cot = lc.ler_cotacoes(['C:/motor_execucoes/cotahist_20261208/cotahist_vista_2010_2026.parquet', M / 'data/research/cotahist_b3_2009_20261210/cotacoes.parquet'])
+    regra_l = lc.ler_regra(R)
+    cl, mapa = lc.medir(base, cot, regra_l, lc.ler_units(R))
+    fl, casos_l = lc.decisoes(cl, regra_l, dec, lc.ler_conferidas(R))
+    dec |= set(fl.select('company_id', 'ano_mes').iter_rows())
+    decisoes = pl.concat([decisoes, fl.cast(cap.BI_SCHEMA)])
+    paradas['liquidez_linhas_decididas'] = fl.height
+    del cot
+cur = cap.aplicar_base_inteira(base, decisoes)
+pad = cap.INSUMOS_PADRAO
+fre_p = [M / p for p in pad['fre']]
+ev = M / pad['eventos']
+fb, cb = cap.parte_b_base_inteira(cur.drop(cap.REGISTRO_BASE_INTEIRA), dec, [cap._ler_csv(p / cap.FRE_LIDO, infer_schema_length=0) for p in fre_p],
+                                  [cap._ler_csv(p / cap.FRE_DOCUMENTOS, infer_schema_length=0) for p in fre_p],
+                                  pl.read_parquet(ev / cap.EVENTOS_ARQUIVO), pl.read_parquet(ev / cap.EMISSORES_ARQUIVO), regras, conferidos)
+decisoes = pl.concat([decisoes, fb]); cur = cap.aplicar_base_inteira(base, decisoes)
+capital = cap.ler_capital_fre(Path('C:/motor_execucoes/fre_capital_20261207')); pat = cap.ler_patrimonio(str(REL))
+fc, teste_c = cap.parte_c_mes_novo(cur, cap.INICIO, capital, pat, regras, conferidos)
+ja_c = fc.join(decisoes.select(K), on=K, how='semi')
+paradas['c_reprova_ja_decidida'] = ja_c.select('company_id', 'ano_mes').rows()
+decisoes = pl.concat([decisoes, fc.join(decisoes.select(K), on=K, how='anti')]); cur = cap.aplicar_base_inteira(base, decisoes)
+cur.write_parquet(B / f'saida_p16/passos_{n}_{liq}.parquet')
+teste_c.write_csv(B / f'saida_p16/passos_{n}_{liq}_teste_c.csv')
+paradas['decisoes_por_tipo'] = dict(cur.filter(pl.col('correcao_base_inteira').is_not_null()).group_by(pl.col('correcao_base_inteira').str.split(':').list.slice(0, 2).list.join(':')).len().iter_rows())
+(B / f'saida_p16/passos_{n}_{liq}.json').write_text(json.dumps(paradas, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(n, liq, {k: (v if not isinstance(v, list) or len(v) < 12 else f'{len(v)} itens') for k, v in paradas.items()})
+x = cur.join(base.select(*K, pl.col('me_documental').alias('@cru')), on=K).filter(pl.col('company_id').is_in(['BR_CVM_015369', 'BR_CVM_025500']) & pl.col('finalidade').is_in(['mensal', 'dezembro_formacao']) & (pl.col('@cru') > 1e11))
+for r in x.sort('company_id', 'ano_mes').iter_rows(named=True):
+    print(r['company_id'][-6:], r['ano_mes'], r['finalidade'][:3], f"{r['@cru']:.4g}", None if r['me_documental'] is None else f"{r['me_documental']:.4g}", r['correcao_base_inteira'], (r['documento_base_inteira'] or '')[:60])
