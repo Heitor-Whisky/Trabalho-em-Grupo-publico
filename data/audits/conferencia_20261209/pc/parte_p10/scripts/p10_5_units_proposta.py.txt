@@ -1,0 +1,88 @@
+"""P10, parte 2, passo 2: proposta de composição para as units pendentes cujo FRE da coleta do RAD descreve a composição (frase lida a olho em
+units_frases_p10.csv), no esquema de composicao_units.json, com o primeiro FRE que a descreve (entrega, versão, sha256 do zip). Valida com o código
+do master (motor_p9m, 5cfa6883) numa pasta de rascunho (validacao_p10_units/): ler_units junto das 3 documentadas; e mede a liquidez da classe
+(medir + decisoes, conferidas do master, cotações antigas da P1, como o estado A da P9) nas duas tabelas antes e depois, com o controle pelos preços
+(conferir_units) das entradas novas."""
+import csv, importlib.util, json, shutil, sys
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+T = Path('C:/motor_execucoes/trava_provas_20261210'); OUT = T / 'saida_p10'; M = T / 'motor_p9m'; V = T / 'validacao_p10_units'
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207')
+csv.field_size_limit(10**9)
+tr = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+sys.path.insert(0, str(M))
+spec = importlib.util.spec_from_file_location('lc_master', M / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+REG = M / 'data/live/capitalizacao'
+base = json.loads((REG / lc.UNITS).read_text('utf8'))
+f = pl.read_csv(OUT / 'units_composicao_direta_p10.csv', infer_schema_length=0)  # busca direta (p10_6)
+# composição, FRE e trecho da frase, lidos a olho na saída de p10_4 (a primeira entrega que descreve a composição)
+ACHADOS = {
+    'BR_CVM_021636': ('RNEW11', {'ON': 1, 'PNA': 2}, '12046', 'composta por 1 ação ordinária e 2 ações preferenciais', ' A única classe preferencial tem o nome PNA na tabela (q_PN = 0) e no mapa das séries (RNEWACNPR); a chave da composição segue a tabela.'),
+    'BR_CVM_019100': ('CTAX11', {'ON': 1, 'PN': 4}, '28811', 'Cada Unit representa 1 (uma) ação ordinária e 4 (quatro) ações preferenciais', ''),
+    'BR_CVM_021490': ('ALUP11', {'ON': 1, 'PN': 2}, '28831', 'cada Unit representa 1 (uma) ação ordinária e 2 (duas) ações preferenciais', ''),
+    'BR_CVM_015253': ('ENGI11', {'ON': 1, 'PN': 4}, '120137', 'por Units (1 ação ordinária e 4 ações preferenciais)', ''),
+    'BR_CVM_008672': ('IGTI11', {'ON': 1, 'PN': 2}, '120823', 'cada Unit é formada por 1 (uma) Ação Ordinária e por 2 (duas) Ações Preferenciais',
+                      ' Atenção: o mesmo trecho diz que as ações preferenciais conferem 3 vezes os direitos econômicos das ordinárias.'),
+}
+novas, quadro = [], []
+for cid, (unit, comp, i, trecho, nota) in ACHADOS.items():
+    on, pn = comp['ON'], sum(v for k, v in comp.items() if k != 'ON')
+    g = f.filter((c('company_id') == cid) & (c('id_rad') == i) & (c('on') == str(on)) & (c('pn') == str(pn)))
+    assert g.height and f.filter((c('company_id') == cid) & (c('data_entrega') < g['data_entrega'][0])).height == 0, (cid, i, 'não é a primeira')
+    assert g.height, (cid, i, 'frase não achada')
+    r = g.row(0, named=True); t = tr[i]
+    assert t['conferencia'] == 'ok' and t['zip_sha256'] == r['zip_sha256']
+    novas.append({'company_id': cid, 'unit': unit, 'composicao': comp, 'entrega': r['data_entrega'],
+                  'documento': f"FRE {i} v{r['versao']} ref {r['ano_fre']} recebido {r['data_entrega']}, trecho {r['arquivo']} do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+                  'sha256': t['zip_sha256'],
+                  'motivo': f'"{r["frase"][:300]}" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão.' + nota})
+    quadro.append({'company_id': cid, 'unit': unit, 'composicao': json.dumps(comp), 'fre': i, 'versao': r['versao'], 'ano_fre': r['ano_fre'], 'entrega': r['data_entrega'],
+                   'arquivo': r['arquivo'], 'zip_sha256': t['zip_sha256'], 'frase': r['frase'][:600], 'nota': nota.strip()})
+# CTAX11: a primeira rodada reprovou no controle pelos preços do master (desvio mediano 2,4% em 354 pregões, acima de 2%); fica no quadro e
+# vai à curadoria, fora da proposta
+REPROVADAS = {'BR_CVM_019100': 'conferir_units do master: desvio mediano 2,4% em 354 pregões (tolerância 2%); a leitura vai à curadoria'}
+for q in quadro: q['controle_precos'] = REPROVADAS.get(q['company_id'], '')
+novas = [e for e in novas if e['company_id'] not in REPROVADAS]
+assert not {e['company_id'] for e in novas} & {e['company_id'] for e in base['units']}
+prop = {'units': novas}
+(OUT / 'proposta_composicao_units_p10.json').write_text(json.dumps(prop, ensure_ascii=False, indent=1), 'utf8')
+pl.DataFrame(quadro).write_csv(OUT / 'units_quadro_p10.csv')
+if V.exists(): shutil.rmtree(V)
+shutil.copytree(REG, V)
+junto = dict(base); junto['units'] = base['units'] + novas
+junto['pendentes'] = [p for p in base['pendentes'] if p['company_id'] not in {e['company_id'] for e in novas}]
+(V / lc.UNITS).write_text(json.dumps(junto, ensure_ascii=False, indent=1), 'utf8')
+u0, u1 = lc.ler_units(REG), lc.ler_units(V)
+regra, conf = lc.ler_regra(REG), lc.ler_conferidas(REG)
+cot = lc.ler_cotacoes(T / 'saida_p1/cotahist_vista_especi_2009_2026.parquet')
+TAB = {'v15_3': T / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+res = {'master': '5cfa6883', 'novas': [e['unit'] for e in novas], 'tabelas': {}}
+K = ['company_id', 'ano_mes']
+for nome, p in TAB.items():
+    tab = pl.read_parquet(p)
+    k0, _ = lc.medir(tab, cot, regra, u0)
+    try:
+        k1, _ = lc.medir(tab, cot, regra, u1)
+    except SystemExit as e:
+        res['tabelas'][nome] = {'medir_reprovou': str(e)}; print(nome, e); continue
+    f0, c0 = lc.decisoes(k0, regra, conferidas=conf); f1, c1 = lc.decisoes(k1, regra, conferidas=conf)
+    ids = [e['company_id'] for e in novas]
+    cont = lambda d, caso: d.filter(c('caso') == caso).height
+    mud = c0.join(c1, on=K, how='full', coalesce=True, suffix='_d').filter(~c('caso').eq_missing(c('caso_d')))
+    mud.write_csv(OUT / f'units_casos_mudam_{nome}.csv')
+    res['tabelas'][nome] = {'unit_e_o_papel_liquido': [cont(c0, 'liquidez_classe_unit_e_o_papel_liquido'), cont(c1, 'liquidez_classe_unit_e_o_papel_liquido')],
+                            'trava': [c0.filter(c('caso').is_in(TRAVA)).height, c1.filter(c('caso').is_in(TRAVA)).height],
+                            'casos_que_mudam': mud.height, 'fora_das_cinco': mud.filter(~c('company_id').is_in(ids)).height,
+                            'por_companhia': {f'{a} {b} -> {d}': n for a, b, d, n in mud.group_by('company_id', 'caso', 'caso_d').len().sort('company_id').iter_rows()}}
+    try:
+        cf = lc.conferir_units(u1, lc.mapa_series(tab, cot, regra), cot)
+        res['tabelas'][nome]['conferencia_pelos_precos'] = cf.filter(c('company_id').is_in(ids)).to_dicts()
+    except SystemExit as e:
+        res['tabelas'][nome]['conferencia_pelos_precos'] = f'reprovada: {e}'
+    print(nome, json.dumps(res['tabelas'][nome], ensure_ascii=False), flush=True)
+res['pico_mb'] = psutil.Process().memory_info().peak_wset // 2**20
+(OUT / 'validacao_units_p10.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')

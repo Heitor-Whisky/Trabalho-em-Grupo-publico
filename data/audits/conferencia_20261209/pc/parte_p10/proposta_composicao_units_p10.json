@@ -1,0 +1,52 @@
+{
+ "units": [
+  {
+   "company_id": "BR_CVM_021636",
+   "unit": "RNEW11",
+   "composicao": {
+    "ON": 1,
+    "PNA": 2
+   },
+   "entrega": "2011-10-14",
+   "documento": "FRE 12046 v5 ref 2011 recebido 2011-10-14, trecho 021636201101010205.fre__DireitoClasseEspecieAcao.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "7b65a2304754ba76caa9fb088b135dfed4e819aac1b9f1e1ecbb0f26a3b760f6",
+   "motivo": "\"UNIT é o ativo mobiliário da Companhia negociado na BM&FBovespa composta por 1 ação ordinária e 2 ações preferenciais\" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão. A única classe preferencial tem o nome PNA na tabela (q_PN = 0) e no mapa das séries (RNEWACNPR); a chave da composição segue a tabela."
+  },
+  {
+   "company_id": "BR_CVM_021490",
+   "unit": "ALUP11",
+   "composicao": {
+    "ON": 1,
+    "PN": 2
+   },
+   "entrega": "2013-05-30",
+   "documento": "FRE 28831 v8 ref 2013 recebido 2013-05-30, trecho 021490201301010208.fre__Documento.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "66b029bea65c8a5e0083697179db6f36bcae7391afc57c485d849e7ad771c16f",
+   "motivo": "\"certificados de depósito de ações (“Units”), sendo que cada Unit representa 1 (uma) ação ordinária e 2 (duas) ações preferenciais\" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão."
+  },
+  {
+   "company_id": "BR_CVM_015253",
+   "unit": "ENGI11",
+   "composicao": {
+    "ON": 1,
+    "PN": 4
+   },
+   "entrega": "2022-08-19",
+   "documento": "FRE 120137 v5 ref 2022 recebido 2022-08-19, trecho 015253202201010805.fre__AumentoCapitalEmissor.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "dfeddc78d6fe29c6889c12df3218ca22504dcb36219703c9a1886d0ddf7a1df8",
+   "motivo": "\"Units (1 ação ordinária e 4 ações preferenciais\" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão."
+  },
+  {
+   "company_id": "BR_CVM_008672",
+   "unit": "IGTI11",
+   "composicao": {
+    "ON": 1,
+    "PN": 2
+   },
+   "entrega": "2022-10-03",
+   "documento": "FRE 120823 v6 ref 2022 recebido 2022-10-03, trecho 008672202201010806.fre__AumentoCapitalEmissor.xml do pacote do RAD (coleta de 07-11/12/2026, C:/motor_execucoes/fre_versoes_rad_20261207)",
+   "sha256": "204bae4f41966297b35818116130a27f782b2b14ce71ca71ad5efb9ab44eb511",
+   "motivo": "\"Unit é formada por 1 (uma) Ação Ordinária e por 2 (duas) Ações Preferenciais\" (conferência P10: a primeira entrega da coleta em que a busca no trecho inteiro acha a composição). Os meses antes da entrega ficam como estão. Atenção: o mesmo trecho diz que as ações preferenciais conferem 3 vezes os direitos econômicos das ordinárias."
+  }
+ ]
+}

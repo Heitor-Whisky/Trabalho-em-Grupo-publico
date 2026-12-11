@@ -1,0 +1,53 @@
+"""P12, passo 2: as 21 linhas que as 4 composições põem na trava (RNEW11 2013-08 e 2015-08 a 2017-02; ALUP11 2016-09), na 2.24 bruta e na v15.3.
+Para cada linha: as classes antes e depois (preço, origem, último negócio de cada classe, preço e pregão da unit); o FRE vigente no fim do mês (lista
+da coleta, leitura do trecho conferida contra o zip) com a quantidade por classe e o 17.3; os marcadores de evento (EG/EB/EX/EC) da RNEW e da ALUP
+entre o último negócio da classe e o fim do mês; e a comparação da quantidade da linha com a do FRE. Saída: linhas_p12.csv."""
+import csv, importlib.util, json, re, sys
+from datetime import date
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p12'; S = B / 'saida_p12'
+spec = importlib.util.spec_from_file_location('lc_p12', M / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); sys.path.insert(0, str(M)); spec.loader.exec_module(lc)
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207'); csv.field_size_limit(10**9)
+TR = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+LISTA = [r for r in csv.DictReader(open('C:/motor_execucoes/coleta_fre_retomada_20261210/lista.csv', encoding='utf-8', newline='')) if r['tipo_doc'] == 'FRE']
+cot = lc.ler_cotahist(sorted(Path('C:/motor_execucoes/cotahist_20261208').glob('COTAHIST_A20*.ZIP')))
+K = ['company_id', 'ano_mes']; TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+mud = pl.read_csv(S / 'casos_mudam_v2_24_bruta.csv', infer_schema_length=0).filter(c('caso_d').is_in(TRAVA))
+k0 = pl.read_parquet(S / 'classes_v2_24_bruta_antes.parquet').join(mud.select(K), on=K, how='semi')
+k1 = pl.read_parquet(S / 'classes_v2_24_bruta_depois.parquet').join(mud.select(K), on=K, how='semi')
+mk = cot.filter(c('codneg').str.slice(0, 4).is_in(['RNEW', 'ALUP']) & c('especi').str.contains(r'\b(EG|EB|EX|EC|ED)\b|E[DGBXC][BJ ]?$|EDB|EDJ|EBG|EDR'))
+def fre_vig(cid, fim):
+    vs = [r for r in LISTA if r['company_id'] == cid and r['data_entrega'] < fim]
+    return max(vs, key=lambda r: (r['data_entrega'], int(r['id_rad']))) if vs else None
+def blocos(i, nome):
+    f = next((RAD / 'trechos' / i).glob(f'*{nome}.xml'), None)
+    if f is None: return []
+    t = f.read_text('utf-8', 'replace')
+    return [dict(re.findall(r'<(\w+)>([^<]*)</\1>', b)) for b in t.split(f'<{nome}>')[1:]]
+out = []
+for r in mud.sort(K).iter_rows(named=True):
+    cid, am = r['company_id'], r['ano_mes']; y, m = int(am[:4]), int(am[5:]); fim = date(y + (m == 12), m % 12 + 1, 1).isoformat()
+    a = k0.filter((c('company_id') == cid) & (c('ano_mes') == am)); d = k1.filter((c('company_id') == cid) & (c('ano_mes') == am))
+    f = fre_vig(cid, fim); cap = ev = None
+    if f:
+        cs = [b for b in blocos(f['id_rad'], 'CapitalSocial') if b.get('CodigoTipoCapital') == '3']
+        cs = max(cs, key=lambda b: b.get('DataAutorizacaoCapital', ''), default=None)
+        cap = cs and {'aprovacao': cs.get('DataAutorizacaoCapital', '')[:10], 'ON': float(cs.get('QuantidadeAcoesOrdinarias') or 0), 'PN': float(cs.get('QuantidadeAcoesPreferenciais') or 0)}
+        ev = [(b.get('DataAprovacao', b.get('DataDeliberacao', ''))[:10], b.get('CodigoTipoEvento', b.get('TipoEvento', ''))) for b in blocos(f['id_rad'], 'DesdobramentoGrupamentoBonificacao')]
+    ult = a.select(c('ultima_data').min()).item()
+    marc = mk.filter(c('codneg').str.slice(0, 4) == ('RNEW' if cid == 'BR_CVM_021636' else 'ALUP'), c('data') > (ult or date(1900, 1, 1)), c('data') < date.fromisoformat(fim)).select('data', 'codneg', 'especi').rows()
+    q_on = d.filter(c('classe') == 'ON')['q'].sum(); q_pn = d.filter(c('classe') != 'ON')['q'].sum()
+    out.append({'company_id': cid, 'ano_mes': am, 'caso': r['caso_d'],
+                'antes': json.dumps([(x['classe'], x['q'], x['p_hoje'], x['origem'], str(x['ultima_data']), x['ultimo_preco']) for x in a.iter_rows(named=True)], ensure_ascii=False, default=str),
+                'depois': json.dumps([(x['classe'], x['preco_novo'], x['origem'], x['preco_unit'], str(x['pregao_unit'])) for x in d.iter_rows(named=True)], ensure_ascii=False, default=str),
+                'me_antes': a['me_documental'][0], 'me_depois_aprox': sum((x['q'] or 0) * (x['preco_novo'] or 0) for x in d.iter_rows(named=True)),
+                'fre_vigente': f and f"{f['id_rad']} {f['ano_fre']} v{f['versao']} ({f['data_entrega']})", 'fre_zip_sha256': f and TR.get(f['id_rad'], {}).get('zip_sha256'),
+                'fre_conferido': f and TR.get(f['id_rad'], {}).get('conferencia'), 'fre_capital': json.dumps(cap), 'fre_17_3': json.dumps(ev),
+                'q_ON_linha': q_on, 'q_PN_linha': q_pn,
+                'q_igual_fre': bool(cap) and abs(cap['ON'] - q_on) < 1 and abs(cap['PN'] - q_pn) < 1,
+                'marcadores_depois_do_ultimo': json.dumps(marc, default=str)})
+pl.DataFrame(out, infer_schema_length=None).write_csv(S / 'linhas_p12.csv')
+for x in out: print(x['company_id'][-6:], x['ano_mes'], x['caso'][17:22], round(x['me_antes'] / 1e6), round(x['me_depois_aprox'] / 1e6), x['fre_vigente'], x['q_igual_fre'], x['fre_capital'], x['marcadores_depois_do_ultimo'][:80], x['antes'][:160])
