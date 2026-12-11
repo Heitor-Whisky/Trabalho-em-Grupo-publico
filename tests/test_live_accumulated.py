@@ -574,11 +574,18 @@ def _write(tmp_path, rows):
     return path
 
 
-def test_the_preparation_writes_the_dva_verdict_with_the_rows_as_the_controls_leave_them(tmp_path):
+def test_the_preparation_writes_the_dva_verdict_with_the_rows_as_the_controls_leave_them(tmp_path, monkeypatch):
+    """The account tables do not keep 7.08.04 (conference P6b): the guard reads it from the released rows of every version (decision of 11/12/2026,
+    card "Trava lê dos documentos liberados")."""
     from marketdata.live import update, vintage
 
     dva = _row(K1, "2026-01-01", -1_403_000_000.0, code="7.08.04", statement="DVA")
-    run, inputs = _run_with_tables(tmp_path, K_FIRST + K_SECOND + [dva])
+    run, inputs = _run_with_tables(tmp_path, K_FIRST + K_SECOND)
+    released = tmp_path / "data/research/round9/x/accounting_released"
+    released.mkdir(parents=True)
+    pl.DataFrame([{k: v for k, v in dva.items() if k != "document_key"} | {"filing_version": 1, "document_type": "ITR"}],
+                 schema_overrides={"equity_column": pl.String}).write_parquet(released / "a.parquet")
+    monkeypatch.setattr(update, "RELEASED_FILES", 1)
     docs = pl.DataFrame([_doc(k) | {"filing_date": {K1: "2026-05-14", K2: "2026-08-13"}[k]} for k in (K1, K2)])
     docs.write_parquet(tmp_path / update.DOCUMENTS)
     docs.write_parquet(tmp_path / update.DOCUMENTS_RESTATED)
@@ -586,6 +593,7 @@ def test_the_preparation_writes_the_dva_verdict_with_the_rows_as_the_controls_le
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["desempate_pela_dva"] == {acc.FIRST_WRONG: 1}
     assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["linhas_da_dva"] == 1
+    assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["pares_sem_dva_na_fonte"] == 0
     guard = json.loads((inputs / update.CONTRACTS[0]).read_text("utf8"))["accepted_quarters"]["accumulated_contradiction_guard"]
     assert guard["first_quarter"][0]["dva_verdict"] == ["2026-08-13", acc.FIRST_WRONG, K1]
     # a curated rule that empties the DVA row takes the verdict away
@@ -594,3 +602,24 @@ def test_the_preparation_writes_the_dva_verdict_with_the_rows_as_the_controls_le
     (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE | {"dva_decides": {"3.11": "7.08.04"}, "curated_rules_first": True}), encoding="utf8")
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert receipt["acumulados_contraditados"]["primeiro_trimestre"]["desempate_pela_dva"] == {"sem_dva": 1}
+
+
+def test_the_dva_verdict_of_the_result_extends_to_the_other_accounts_of_the_same_pair(tmp_path):
+    """Decision of 11/12/2026 (card "Estender o veredito do lucro"): in 004448 1T26 the income before taxes and the operating result had the same
+    sign flip as the result, and the DVA only brings the result (conference P6b)."""
+    rule = RULE | {"dva_decides": {"3.11": "7.08.04"}, "dva_extends_to_pair": True}
+    other = [_row(K1, "2026-01-01", 1_403_811_000.0, code="3.09"), _row(K2, "2026-04-01", -1_819_520_000.0, code="3.09"),
+             _row(K2, "2026-01-01", -3_222_887_000.0, code="3.09")]
+    rows = K_FIRST + K_SECOND + other
+    docs = pl.DataFrame([_doc(k) | {"filing_date": {K1: "2026-05-14", K2: "2026-08-13"}[k]} for k in (K1, K2)])
+    found = _first(rows, filed={K1: "2026-05-14", K2: "2026-08-13"})
+    assert sorted(found["account_code"].to_list()) == ["3.09", "3.11"]
+    table = _write(tmp_path, other + [_row(K1, "2026-01-01", -1_403_000_000.0, code="7.08.04", statement="DVA")])
+    decided = acc.dva_decides(found, acc.dva_rows([table], found, rule), docs, rule)
+    assert {r["account_code"]: json.loads(r["desempate_dva"]) for r in decided.iter_rows(named=True)} == {
+        "3.11": ["2026-08-13", acc.FIRST_WRONG, K1], "3.09": ["2026-08-13", acc.FIRST_WRONG, K1]}
+    # without the key only the result; another case (a thousand times apart) does not follow
+    assert {r["account_code"]: json.loads(r["desempate_dva"]) for r in acc.dva_decides(found, acc.dva_rows([table], found, rule), docs,
+                                                                                         RULE | {"dva_decides": {"3.11": "7.08.04"}}).iter_rows(named=True)}["3.09"] is None
+    assert acc.dva_decides(found.with_columns(pl.when(pl.col("account_code") == "3.09").then(pl.lit(acc.FACTOR)).otherwise(pl.col("caso")).alias("caso")),
+                           acc.dva_rows([table], found, rule), docs, rule).filter(pl.col("account_code") == "3.09")["desempate_dva"].to_list() == ["null"]

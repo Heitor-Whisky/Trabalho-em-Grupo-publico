@@ -568,13 +568,24 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             first_quarter = accumulated.extend_first(first_quarter, company(first_quarter), documents, accumulated_rule)
             if accumulated_rule.get("dva_decides"):
                 # the value-added statement of the first-quarter document decides a pair left without a side (decision of 11/12/2026)
-                dva = accumulated.dva_rows(itr_tables, first_quarter, accumulated_rule)
+                # from the account tables and from the released rows of every version, which keep 7.08.04 (decision of 11/12/2026)
+                released = sorted(run.root.glob(RELEASED))
+                if len(released) != RELEASED_FILES:
+                    raise ValueError(f"acumulado contraditado: accounting_released com {len(released)} arquivos, esperados {RELEASED_FILES}")
+                dva = pl.concat([accumulated.dva_rows(itr_tables, first_quarter, accumulated_rule),
+                                 accumulated.released_dva(released, first_quarter, accumulated_rule)], how="vertical_relaxed")
+                dva = dva.unique("canonical_id", keep="first", maintain_order=True)
                 dva_count = dva.height
                 if first_quarter.height and not dva_count:
                     print("aviso: acumulado contraditado: dva_decides ligado, mas as tabelas de contas não trazem as contas da DVA "
                           f"{sorted(set(accumulated_rule['dva_decides'].values()))}: nenhum par é desempatado pela DVA", file=sys.stderr)
-                first_quarter = accumulated.dva_decides(first_quarter, dva if curated_rows is None else accumulated.apply_curated(dva, accumulated.curated(
-                    itr_tables, documents, _curated_rules(run.root), accumulated_rule | {"statements": ["DVA"]})), documents, accumulated_rule)
+                if curated_rows is not None:
+                    approved = [r for r in _curated_rules(run.root) if r.get("review_status") == "approved" and r["match"].get("statement_type") == "DVA"]
+                    dva = accumulated.apply_curated(dva, accumulated.curated_rows(dva, documents, approved))
+                first_quarter = accumulated.dva_decides(first_quarter, dva, documents, accumulated_rule)
+                # the pairs of the accounts the DVA brings whose first-quarter document has no DVA row in the sources (a document of a vintage, today)
+                dva_missing = first_quarter.filter(pl.col("account_code").is_in(list(accumulated_rule["dva_decides"]))
+                                                   & ~pl.col("document_key").is_in(dva["document_key"].implode())).height
             first_quarter.write_csv(inputs / "primeiros_trimestres_contraditados.csv")
         accumulated_guard = accumulated.guard(contradicted, accumulated_rule, first_quarter)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
@@ -609,7 +620,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                        **({} if not accumulated_rule.get("dva_decides") else {"desempate_pela_dva": dict(sorted(Counter(
                            (json.loads(d) or [None, "sem_dva"])[1] for d in first_quarter["desempate_dva"]).items())),
                            # the account tables of the run may not bring the DVA accounts (rodada4: no 7.08, conference P6b of 11/12/2026): said, not silent
-                           "linhas_da_dva": dva_count})}})},
+                           "linhas_da_dva": dva_count, "pares_sem_dva_na_fonte": dva_missing})}})},
                "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):

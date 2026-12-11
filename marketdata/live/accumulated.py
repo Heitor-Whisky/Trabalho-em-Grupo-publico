@@ -53,6 +53,8 @@ As constantes ficam em data/live/acumulado_contraditado.json:
 - ``first_quarter``: verdadeiro, a regra do primeiro trimestre contraditado pelo ITR seguinte também vale;
 - ``dva_decides`` (opcional): conta da DRE -> conta da DVA com o mesmo número; a DVA do documento do primeiro trimestre desempata o par que os
   documentos seguintes deixam sem lado (decisão do pesquisador de 11/12/2026, cartão "DVA do mesmo ITR desempata"; ``dva_decides``);
+- ``dva_extends_to_pair`` (opcional): verdadeiro, as outras contas do mesmo par de documentos com a mesma contradição seguem o lado que a DVA deu ao
+  resultado (decisão do pesquisador de 11/12/2026, cartão "Estender o veredito do lucro");
 - ``curated_rules_first`` (opcional): verdadeiro, a trava lê as linhas como os controles as deixam (decisão do pesquisador de 11/12/2026): a linha que
   uma regra curada aprovada esvazia não contradiz nem desempata, e a corrigida entra com o valor corrigido (``curated``, ``apply_curated``).
 
@@ -75,10 +77,11 @@ import polars as pl
 
 RULE = Path("data/live/acumulado_contraditado.json")
 KEYS = {"version", "decisao", "statements", "mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance", "restated_row_decides", "first_quarter"}
-OPTIONAL = {"curated_rules_first", "dva_decides"}  # decisões do pesquisador de 11/12/2026: as regras curadas valem antes da trava; a DVA desempata
+OPTIONAL = {"curated_rules_first", "dva_decides", "dva_extends_to_pair"}  # decisões do pesquisador de 11/12/2026: as regras curadas valem antes da trava; a DVA desempata
 SELECTORS = ["company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale",
              "equity_column", "exercise_order"]  # those of marketdata/services/accounting_controls.py, where the curated rules are applied
 EMPTIED = {"restrict", "mark_not_reported_window"}  # the actions that leave the row empty
+DVA_COLUMNS = ["canonical_id", "document_key", *[c for c in SELECTORS if c != "filing_version"], "analytic_value"]
 CURATED_COLUMNS = {"canonical_id": pl.String, "document_key": pl.String, "company_id": pl.String, "rule_id": pl.String, "action": pl.String,
                    "evidence_available_date": pl.String, "filing_date": pl.String, "before": pl.Float64, "after": pl.Float64, "applies": pl.Boolean}
 MIRROR, FACTOR = "sinal_trocado", "outra_escala"
@@ -105,6 +108,8 @@ def validate(rule: dict) -> dict:
     dva = rule.get("dva_decides", {})
     if not isinstance(dva, dict) or any(not isinstance(k, str) or not isinstance(v, str) or not k or not v for k, v in dva.items()):
         raise ValueError(f"{RULE}: dva_decides liga cada conta da DRE à conta da DVA que traz o mesmo número")
+    if not isinstance(rule.get("dva_extends_to_pair", False), bool):
+        raise ValueError(f"{RULE}: dva_extends_to_pair é verdadeiro ou falso")
     if not isinstance(rule["statements"], list) or not rule["statements"] or any(not isinstance(s, str) for s in rule["statements"]):
         raise ValueError(f"{RULE}: statements é a lista das demonstrações conferidas")
     numbers = [rule[k] for k in ("mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance")]
@@ -156,8 +161,14 @@ def curated(tables: list, documents: pl.DataFrame, rules: list, rule: dict) -> p
     columns = ["canonical_id", "document_key", *[c for c in SELECTORS if c != "filing_version"], "analytic_value"]
     frames = [pl.scan_parquet(t).filter(pl.col("company_id").is_in(companies) & pl.col("statement_type").is_in(rule["statements"])).select(columns).collect()
               for t in tables]
-    docs = documents.select("document_key", pl.col("filing_version").cast(pl.Int64), pl.col("filing_date").cast(pl.String).str.slice(0, 10)).unique("document_key")
     rows = (pl.concat(frames, how="vertical_relaxed").unique("canonical_id", keep="first", maintain_order=True) if frames else pl.DataFrame(schema=columns))
+    return curated_rows(rows, documents, approved)
+
+
+def curated_rows(rows: pl.DataFrame, documents: pl.DataFrame, approved: list) -> pl.DataFrame:
+    """``curated`` over rows already read (the account tables, or the released rows of the DVA): ``rows`` has canonical_id, document_key, the selectors
+    but filing_version, and analytic_value; ``approved``, the approved curated rules."""
+    docs = documents.select("document_key", pl.col("filing_version").cast(pl.Int64), pl.col("filing_date").cast(pl.String).str.slice(0, 10)).unique("document_key")
     rows = rows.with_columns(pl.col("document_id").cast(pl.String), pl.col("start_date").cast(pl.String).str.slice(0, 10),
                              pl.col("end_date").cast(pl.String).str.slice(0, 10), pl.col("equity_column").cast(pl.String),
                              pl.col("analytic_value").cast(pl.Float64)).join(docs, on="document_key", how="left")
@@ -412,11 +423,31 @@ def extend_first(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFram
 def dva_rows(tables: list, found: pl.DataFrame, rule: dict) -> pl.DataFrame:
     """The rows of the value-added statement (DVA) of the first-quarter documents of ``found``, in the accounts of ``dva_decides``, one per canonical_id."""
     codes = sorted(set(rule.get("dva_decides", {}).values()))
-    columns = ["canonical_id", "document_key", "company_id", "statement_type", "consolidated", "account_code", "start_date", "end_date", "analytic_value"]
     keys = found["document_key"].unique().to_list()
     frames = [pl.scan_parquet(t).filter(pl.col("document_key").is_in(keys) & (pl.col("statement_type") == "DVA") & pl.col("account_code").is_in(codes)
-                                        & (pl.col("exercise_order") == "ÚLTIMO")).select(columns).collect() for t in tables]
-    rows = pl.concat(frames, how="vertical_relaxed") if frames else pl.DataFrame(schema=columns)
+                                        & (pl.col("exercise_order") == "ÚLTIMO")).select(DVA_COLUMNS).collect() for t in tables]
+    return _one_per_row(frames)
+
+
+def released_dva(paths: list, found: pl.DataFrame, rule: dict) -> pl.DataFrame:
+    """The same rows read from the released rows of every version of each document (``paths``: the accounting_released of v17, marketdata/live/update.py
+    ``RELEASED``), which keep every DVA account; the account tables keep only those of the dictionary, without 7.08.04 (conference P6b of 11/12/2026).
+    Decision of the researcher of 11/12/2026 (card "Trava lê dos documentos liberados")."""
+    from marketdata.services.quarterly_research import document_key_expr
+
+    codes = sorted(set(rule.get("dva_decides", {}).values()))
+    keys = found["document_key"].unique().to_list()
+    frames = [pl.scan_parquet(p).filter((pl.col("statement_type") == "DVA") & pl.col("account_code").is_in(codes) & (pl.col("exercise_order") == "ÚLTIMO")
+                                        & pl.col("equity_column").fill_null("").eq(""))
+              .with_columns(pl.col("document_id").cast(pl.String), document_key_expr()).filter(pl.col("document_key").is_in(keys))
+              .select(DVA_COLUMNS).collect() for p in paths]
+    return _one_per_row(frames)
+
+
+def _one_per_row(frames: list) -> pl.DataFrame:
+    rows = pl.concat(frames, how="vertical_relaxed") if frames else pl.DataFrame(schema=DVA_COLUMNS)
+    if rows.unique(["canonical_id", "analytic_value"]).height != rows["canonical_id"].n_unique():
+        raise ValueError("acumulado contraditado: linha da DVA com valores diferentes entre arquivos")
     return rows.unique("canonical_id", keep="first", maintain_order=True).sort("canonical_id")
 
 
@@ -444,6 +475,17 @@ def dva_decides(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFrame
             # dated when the pair exists: the DVA was filed with the first quarter, but there is nothing to decide before the next ITR
             verdict = [max(filed[f["document_key"]], f["desde"]), sides.pop(), f["document_key"]]
         out.append({**f, "desempate_dva": json.dumps(verdict)})
+    if rule.get("dva_extends_to_pair"):
+        # decision of 11/12/2026 (card "Estender o veredito do lucro"): the other accounts of the same pair of documents (first-quarter document,
+        # version of the next ITR, scope) with the same contradiction (case) follow the side the DVA gave to the result; two results that disagree give nothing
+        given = {}
+        for o in out:
+            if o["account_code"] in mapping and json.loads(o["desempate_dva"]) is not None:
+                given.setdefault((o["document_key"], o["documento_seguinte"], o["consolidated"], o["caso"]), set()).add(tuple(json.loads(o["desempate_dva"])))
+        for o in out:
+            sides = given.get((o["document_key"], o["documento_seguinte"], o["consolidated"], o["caso"]), set())
+            if o["account_code"] not in mapping and len(sides) == 1:
+                o["desempate_dva"] = json.dumps(list(sides.pop()))
     return pl.DataFrame(out, schema=FIRST_COLUMNS)
 
 
