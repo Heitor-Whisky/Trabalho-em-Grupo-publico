@@ -217,3 +217,244 @@ def test_a_new_selection_asks_for_the_free_disk_of_a_full_run(tmp_path, monkeypa
     with pytest.raises(RuntimeError, match=f"pede {update.MIN_FREE_GB} GB"):
         update.prepare_vintage("b", folder, "a", tmp_path)
     assert not update.Run("b", tmp_path).work.exists()
+
+
+# curated rules on documents the earlier run already has (brecha das PENDENCIAS, 11/12/2026: the 16 rules of the 004448 in the ITR 3T26)
+
+def curated(rule_id, canonical_id="r1", document_id="162721", version=1, **over):
+    return {"rule_id": rule_id, "match": {"document_id": document_id, "filing_version": version, "canonical_id": canonical_id}, "action": "restrict"} | over
+
+
+def fake_controls(frame, catalog, basic_config, allowance):
+    """The engine's controls in small: a rule of the catalog that selects a row restricts it, from the evidence date on."""
+    rules = {r["match"]["canonical_id"]: r for r in catalog["rules"] if "match" in r}
+    out = []
+    for row in frame.iter_rows(named=True):
+        rule = rules.get(row["canonical_id"])
+        value = None if rule else row["raw_analytic_value"]
+        steps = [{"available_date": "2026-11-16", "applied_rule_ids": [rule["rule_id"]] if rule else []}]
+        out.append(treated(canonical_id=row["canonical_id"], account_code="3.01", raw_analytic_value=row["raw_analytic_value"], analytic_value=value,
+                           quality_status="documentary_restriction" if rule else "available", applied_rule_ids=[rule["rule_id"]] if rule else [],
+                           control_restrictions=["documentary_restriction"] if rule else [], treatment_timeline=json.dumps(steps)))
+    return pl.concat(out)
+
+
+def document_rows(values=(Decimal("5"), Decimal("7"))):
+    return pl.DataFrame({"canonical_id": ["r1", "r2"], "document_id": ["162721", "162721"], "filing_version": [1, 1], "raw_analytic_value": list(values)},
+                        schema_overrides={"raw_analytic_value": pl.Decimal(38, 10)})
+
+
+FILE_COLUMNS = ["canonical_id", "company_id", "raw_analytic_value", "raw_quality_status", "treatment_timeline"]  # the five columns of a run's controls file (R1, 11/12/2026)
+
+
+def controls_with(rules, other=True):
+    frame = fake_controls(document_rows(), {"rules": rules}, {}, {})
+    return (pl.concat([frame, treated(canonical_id="z", account_code="3.01")]) if other else frame).select(FILE_COLUMNS)
+
+
+def rule_ids(frame, canonical_id):
+    return vintage._ids_in(frame.filter(pl.col("canonical_id") == canonical_id))
+
+
+KEY = ("162721", 1)
+
+
+def test_documents_of_the_earlier_run_are_examined_by_their_rules_and_the_ledger():
+    rule = curated("N")
+    known = {KEY, ("999", 1)}
+    assert vintage.stale_documents([rule], None, known) == [KEY]
+    assert vintage.stale_documents([rule], [rule], known) == []
+    assert vintage.stale_documents([rule | {"reason": "outra"}], [rule], known) == [KEY]
+    assert vintage.stale_documents([], [rule], known) == [KEY]  # a rule taken out undoes itself
+    assert vintage.stale_documents([curated("N", document_id="555")], None, known) == []  # a document that has not arrived waits for its vintage
+
+
+def test_a_new_rule_on_a_document_of_the_earlier_run_redoes_its_controls(monkeypatch):
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    old, rule = controls_with([]), curated("N")
+    out, receipt = vintage.refreshed_controls(old, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt == {"162721 v1": {"estado": "refeito", "linhas": {"antes": 2, "depois": 2}, "regras": ["N"]}}
+    assert rule_ids(out, "r1") == {"N"} and "applied_rule_ids" not in out.columns
+    assert out.filter(pl.col("canonical_id") != "r1").equals(old.filter(pl.col("canonical_id") != "r1").sort("canonical_id"))
+    again, receipt = vintage.refreshed_controls(out, {KEY: document_rows()}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["estado"] == "em_dia" and again.equals(out)
+
+
+def test_a_vintage_that_does_not_give_back_the_controls_stops(monkeypatch):
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    rule = curated("N")
+    with pytest.raises(RuntimeError, match="não devolvem"):
+        vintage.refreshed_controls(controls_with([]), {KEY: document_rows((Decimal("5"), Decimal("8")))}, {"rules": [rule]}, [rule], None, {}, {})
+
+
+def test_a_document_missing_from_the_vintage_stops_unless_its_rules_are_already_there(monkeypatch):
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    rule = curated("N")
+    with pytest.raises(RuntimeError, match="não traz o documento"):
+        vintage.refreshed_controls(controls_with([]), {KEY: None}, {"rules": [rule]}, [rule], None, {}, {})
+    old = controls_with([rule])
+    out, receipt = vintage.refreshed_controls(old, {KEY: None}, {"rules": [rule]}, [rule], None, {}, {})
+    assert receipt["162721 v1"]["estado"] == "em_dia_pela_marca" and out.equals(old)
+    with pytest.raises(RuntimeError, match="não traz o documento"):  # with a ledger the rules changed, and only the document proves what they do
+        vintage.refreshed_controls(old, {KEY: None}, {"rules": [rule]}, [rule], [], {}, {})
+
+
+def test_a_changed_or_removed_rule_is_undone_from_the_ledger(monkeypatch):
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    rule = curated("N")
+    old = controls_with([rule])
+    out, receipt = vintage.refreshed_controls(old, {KEY: document_rows()}, {"rules": []}, [], [rule], {}, {})
+    assert receipt["162721 v1"]["estado"] == "refeito" and out.equals(controls_with([]).sort("canonical_id"))
+    with pytest.raises(RuntimeError, match="não existe mais"):  # without a ledger a rule id the file shows and the rules lack cannot be undone
+        vintage.refreshed_controls(old, {KEY: document_rows()}, {"rules": []}, [], None, {}, {})
+
+
+def test_unapplied_finds_a_rule_missing_from_its_row_or_changed_since_the_ledger(tmp_path):
+    documents, controls = tmp_path / "documentos.parquet", tmp_path / "controles.parquet"
+    pl.DataFrame({"document_id": ["162721"], "filing_version": [1]}).write_parquet(documents)
+    rule, elsewhere = curated("N"), curated("F", canonical_id="q", document_id="555")
+    controls_with([]).write_parquet(controls)
+    assert vintage.unapplied([rule, elsewhere], None, controls, [documents]) == ["N"]
+    controls_with([rule]).write_parquet(controls)
+    assert vintage.unapplied([rule, elsewhere], None, controls, [documents]) == []
+    assert vintage.unapplied([rule], [rule | {"reason": "antes"}], controls, [documents]) == ["N"]
+    assert vintage.unapplied([], None, controls, [documents]) == []
+
+
+def test_the_run_stops_on_a_curated_rule_its_controls_lack(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    run = update.Run("b", tmp_path)
+    run.configs.mkdir(parents=True)
+    documents, controls = tmp_path / "documentos.parquet", tmp_path / "controles.parquet"
+    pl.DataFrame({"document_id": ["162721"], "filing_version": [1]}).write_parquet(documents)
+    controls_with([]).write_parquet(controls)
+    (run.configs / "basic_config_v17.json").write_text(json.dumps({"account_controls": str(controls)}))
+    for name in ("run_pit", "run_restated"):
+        run.config(name).write_text(json.dumps({"documents": str(documents)}))
+    assert update.curated_rules_guard(run) == {"regras_curadas": 0}
+    (tmp_path / vintage.LIVE_RULES).parent.mkdir(parents=True)
+    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [curated("N")]}))
+    with pytest.raises(RuntimeError, match="prepare de novo"):
+        update.curated_rules_guard(run)
+    controls_with([curated("N")]).write_parquet(controls)
+    assert update.curated_rules_guard(run) == {"regras_curadas": 1, "com_registro": False}
+    vintage.write_ledger(tmp_path, [curated("N", reason="outra")])
+    with pytest.raises(RuntimeError, match="prepare de novo"):
+        update.curated_rules_guard(run)
+
+
+def test_a_path_already_replaced_is_not_replaced_again():
+    used = {}
+    table = {r"C:\m\vivo_rodada4\insumos\a.parquet": r"C:\m\vivo_rodada4_1\insumos\a.parquet", r"C:\m\vivo_rodada4": r"C:\m\vivo_rodada4_1"}
+    value = {"a": r"C:\m\vivo_rodada4\insumos\a.parquet", "b": r"C:\m\vivo_rodada4\regeneracao"}
+    assert update.replace_paths(value, table, used) == {"a": r"C:\m\vivo_rodada4_1\insumos\a.parquet", "b": r"C:\m\vivo_rodada4_1\regeneracao"}
+    assert used == {r"C:\m\vivo_rodada4\insumos\a.parquet": 1, r"C:\m\vivo_rodada4": 1}
+
+
+def test_a_vintage_carries_the_inputs_of_the_earlier_run_it_did_not_write(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    earlier = update.Run("a", tmp_path)
+    (earlier.work / "insumos").mkdir(parents=True)
+    earlier.configs.mkdir()
+    (earlier.work / "insumos/dicionario_obra_concessao.json").write_text("{}")
+    (earlier.work / "insumos/contas.parquet").write_text("antes")
+    earlier.config("run_pit").write_text(json.dumps({"dictionary": str(earlier.work / "insumos/dicionario_obra_concessao.json"),
+                                                     "stages": [{"accounts": str(earlier.work / "insumos/contas.parquet")}], "workers": 2}))
+    inputs = tmp_path / "vivo_b/insumos"
+    inputs.mkdir(parents=True)
+    (inputs / "contas.parquet").write_text("com a safra")
+    assert update._carry_inputs(earlier, inputs) == ["dicionario_obra_concessao.json"]
+    assert (inputs / "dicionario_obra_concessao.json").read_text() == "{}" and (inputs / "contas.parquet").read_text() == "com a safra"
+
+
+def test_a_vintage_with_no_new_document_applies_a_new_curated_rule_and_nothing_else(tmp_path, monkeypatch):
+    rule = curated("N")
+    earlier = tmp_path / "anterior"
+    earlier.mkdir()
+    documents, controls = earlier / "documentos.parquet", earlier / "account_controls_reviewed_v12.parquet"
+    pl.DataFrame({"document_id": ["162721"], "filing_version": [1], "cd_cvm": ["004448"]}).write_parquet(documents)
+    controls_with([]).write_parquet(controls)
+    (earlier / "basic.json").write_text("{}")
+    accounts = {v: earlier / f"contas_{v}.parquet" for v in ("pit", "restated")}
+    for path in accounts.values():
+        pl.DataFrame({"canonical_id": ["r1"]}).write_parquet(path)
+    runs = {v: {"documents": str(documents), "stages": [{"name": "basic", "engine": "basic", "config": str(earlier / "basic.json"), "accounts": str(accounts[v])}]} for v in accounts}
+    monkeypatch.setattr(vintage, "archives", lambda folder: [("itr", 2026, tmp_path / "itr.zip")])
+    monkeypatch.setattr(vintage.download, "archive_index", lambda *a: pl.DataFrame({"document_id": ["162721"]}))
+    monkeypatch.setattr(vintage.ingest, "SELECTION", vintage.Path("selecao.parquet"))
+    pl.DataFrame({"company_id": ["BR_CVM_004448"]}).write_parquet(tmp_path / "selecao.parquet")
+    monkeypatch.setattr(vintage.ingest, "load_reference", lambda *a: {})
+    monkeypatch.setattr(vintage.ingest, "bindings", lambda reference: [{"codigo_cvm": "004448"}])
+    monkeypatch.setattr(vintage.download, "detect", lambda *a: {"novos": pl.DataFrame({"document_id": []}, schema={"document_id": pl.String}),
+                                                                 "reversionados": pl.DataFrame(), "sumidos": pl.DataFrame({"document_id": []})})
+    monkeypatch.setattr(vintage, "released", lambda found, wanted, reference: {"itr_2026": document_rows()} if wanted == ["162721"] else {})
+    monkeypatch.setattr(vintage, "release_catalog", lambda root: {"rules": vintage.curated_rules(root)})
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    inputs = tmp_path / "insumos"
+    inputs.mkdir()
+    with pytest.raises(RuntimeError, match="nenhuma regra curada mudou"):
+        vintage.build(tmp_path, tmp_path, runs, controls, {}, inputs, tmp_path / "trabalho")
+    (tmp_path / vintage.LIVE_RULES).parent.mkdir(parents=True)
+    (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [rule]}))
+    receipt = vintage.build(tmp_path, tmp_path, runs, controls, {}, inputs, tmp_path / "trabalho")
+    assert receipt["novos"] == 0 and receipt["controles_refeitos"]["162721 v1"]["estado"] == "refeito"
+    assert set(receipt["trocas"]) == {str(p) for p in (*accounts.values(), documents, controls)}
+    assert all(pl.read_parquet(inputs / p.name).equals(pl.read_parquet(p)) for p in (*accounts.values(), documents))
+    assert rule_ids(pl.read_parquet(inputs / controls.name), "r1") == {"N"}
+    assert vintage.applied_ledger(inputs / controls.name) == [rule]
+    assert vintage.unapplied([rule], [rule], inputs / controls.name, [documents]) == []
+    again = tmp_path / "insumos2"
+    again.mkdir()
+    with pytest.raises(RuntimeError, match="nenhuma regra curada mudou"):  # from the new inputs, with their ledger, nothing is left to do
+        vintage.build(tmp_path, tmp_path, runs | {}, inputs / controls.name, {}, again, tmp_path / "trabalho2")
+
+
+def test_a_vintage_preparation_with_no_new_document_ends_with_its_receipt(tmp_path, monkeypatch):
+    """R1b, 11/12/2026: with no new document the build writes no work folder, and the preparation stopped removing it."""
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path / "motor")
+    earlier = update.Run("a", tmp_path)
+    (earlier.work / "insumos").mkdir(parents=True)
+    earlier.configs.mkdir()
+    selection = tmp_path / vintage.ingest.SELECTION
+    selection.parent.mkdir(parents=True)
+    pl.DataFrame({"company_id": ["A"]}).write_parquet(selection)
+    (tmp_path / "politica.json").write_text(json.dumps({"comparison_allowance": {}}))
+    controls = earlier.work / "insumos/controles.parquet"
+    controls.write_text("antes")
+    for name in ("run_pit", "run_restated"):
+        earlier.config(name).write_text(json.dumps({"selection": str(selection), "comparability_policy": str(tmp_path / "politica.json"),
+                                                    "snapshot_cutoff": "2026-11-24", "documents": str(earlier.work / "insumos/documentos.parquet"), "stages": []}))
+    (earlier.configs / "basic_config_v17.json").write_text(json.dumps({"account_controls": str(controls)}))
+    (tmp_path / "safra").mkdir()
+    (tmp_path / "safra/manifest.json").write_text(json.dumps({"baixada_em": "2026-11-24"}))
+
+    def build(root, folder, configs, controls, allowance, inputs, work):
+        (inputs / "controles.parquet").write_text("refeito")
+        return {"novos": 0, "trocas": {str(controls): str(inputs / "controles.parquet")}}
+
+    monkeypatch.setattr(vintage, "build", build)
+    receipt = update.prepare_vintage("b", tmp_path / "safra", "a", root=tmp_path, minimum_gb=0)
+    run = update.Run("b", tmp_path)
+    assert receipt["novos"] == 0 and receipt["trava_regras_curadas"] == {"regras_curadas": 0} and (run.work / "preparo.json").exists()
+    assert json.loads(run.config("basic_config_v17").read_text())["account_controls"] == str(run.work / "insumos/controles.parquet")
+
+
+def test_a_vintage_stops_when_the_control_policy_changed_since_the_earlier_controls(tmp_path, monkeypatch):
+    assert vintage.POLICY_BEFORE_LEDGER == ingest.control_policy()  # until a whole rebuild of the controls turns a live key on
+    controls = tmp_path / "controles.parquet"
+    assert vintage.ledger_policy(controls) == vintage.POLICY_BEFORE_LEDGER
+    vintage.write_ledger(tmp_path, [])
+    assert vintage.ledger_policy(controls) == ingest.control_policy()
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", {"reconciliation_before_documentary_rules": ingest.RECONCILIATION_BEFORE_RULES})
+    monkeypatch.setattr(vintage, "archives", lambda folder: [])
+    monkeypatch.setattr(vintage.download, "archive_index", lambda *a: pl.DataFrame())
+    monkeypatch.setattr(pl, "concat", lambda *a, **k: pl.DataFrame({"cd_cvm": []}))
+    monkeypatch.setattr(vintage.ingest, "SELECTION", vintage.Path("selecao.parquet"))
+    pl.DataFrame({"company_id": ["A"]}).write_parquet(tmp_path / "selecao.parquet")
+    monkeypatch.setattr(vintage.ingest, "load_reference", lambda *a: {})
+    monkeypatch.setattr(vintage.ingest, "bindings", lambda reference: [])
+    monkeypatch.setattr(vintage, "whole_history", lambda *a: ([], []))
+    monkeypatch.setattr(vintage.download, "detect", lambda *a: {"novos": pl.DataFrame({"document_id": ["1"]}), "reversionados": pl.DataFrame(), "sumidos": pl.DataFrame({"document_id": []})})
+    pl.DataFrame({"cd_cvm": ["x"]}).write_parquet(tmp_path / "docs.parquet")
+    with pytest.raises(RuntimeError, match="outra política"):
+        vintage.build(tmp_path, tmp_path, {"pit": {"documents": str(tmp_path / "docs.parquet")}}, controls, {}, tmp_path, tmp_path / "w")
