@@ -1224,6 +1224,21 @@ def test_registro_de_dezembro_corrige_so_a_linha_da_formacao_e_nao_bloqueia_a_me
         cap.ler_erro_provado_dezembro(tmp_path)
 
 
+def test_dezembro_herda_a_prova_mensal_so_com_o_valor_igual_ao_antes():
+    """Proposta de 11/12/2026: a dezembro_formacao igual ao antes do registro mensal herda a prova; diferente dos dois, não; o registro de
+    dezembro vence. Desligada (DEZEMBRO_HERDA_MENSAL) até a decisão do pesquisador."""
+    assert cap.DEZEMBRO_HERDA_MENSAL is False
+    tab = _mt(_mn("2026-11", date(2026, 11, 30), 100.0), _mn("2026-12", date(2026, 12, 30), 110.0),
+              _mn("2026-12", date(2026, 12, 30), 110.0, finalidade="dezembro_formacao"),
+              _mn("2026-12", date(2026, 12, 30), 50.0, cid="BR_CVM_000002"),
+              _mn("2026-12", date(2026, 12, 30), 51.0, cid="BR_CVM_000002", finalidade="dezembro_formacao")).drop("correcao_v17", "me_documental_antes_v17")
+    reg = _bi_reg((CID, "2026-12", "110", "11"), ("BR_CVM_000002", "2026-12", "50", "5"))
+    h = cap.dezembro_herda_mensal(tab, reg)
+    assert h.select("company_id", "finalidade", "@antes", "@depois", "@correcao").rows() == [
+        (CID, "dezembro_formacao", 110.0, 11.0, "A:dezembro_formacao:herdado_da_mensal:erro_provado:curadoria_202612")]
+    assert cap.dezembro_herda_mensal(tab, reg, {(CID, "2026-12")}).height == 0
+
+
 def test_o_registro_de_dezembro_e_o_da_conferencia_p11():
     """008605 em 2022-12 (conferência P11, 11/12/2026): a linha dezembro_formacao vira NA com causa; o arquivo é o proposto pelo PC."""
     reg = cap.ler_erro_provado_dezembro(ROOT / "data/live/capitalizacao")
