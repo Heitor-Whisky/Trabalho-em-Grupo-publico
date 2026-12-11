@@ -1,0 +1,102 @@
+"""Parte P4, passo 4: o quadro final das linhas b2. Junta o detalhe medido (passo 1) com o que o FRE dos dados abertos diz da base por ação
+(passos 2 e 3: direitos do 18.1, capital do 17.1, eventos do 17.3) e com os eventos da B3, e diz, para cada regra, se o documento a desmente.
+A leitura dos documentos está escrita aqui linha por linha (DOC), com o FRE, a versão e o trecho; o passo confere que cada FRE citado está no
+documentos_b2.json e que a quantidade citada é a do capital desse FRE. Uso: python -I p4_4_quadro.py"""
+import json
+from pathlib import Path
+import polars as pl
+c = pl.col
+S = Path('C:/motor_execucoes/trava_provas_20261210/saida_p4')
+D = json.loads((S / 'documentos_b2.json').read_text('utf8'))
+MOTOR = Path('C:/motor_execucoes/trava_provas_20261210/motor_p4/data/live/capitalizacao')
+det = pl.read_csv(S / 'linhas_b2_detalhe.csv').filter(c('tabela') == 'v2_24_bruta').drop('tabela')
+ep = pl.read_csv(MOTOR / 'erro_provado.csv', infer_schema_length=0).select('company_id', 'ano_mes', 'camada')
+
+# direito: o 18.1 do FRE (dividendo de cada classe); "sem_multiplo" quando nenhuma classe recebe um múltiplo do dividendo da outra
+DIREITO = {
+    'BR_CVM_000094': ('sem_multiplo', 'FRE 64708 v5: ON "dividendo normal conforme o Estatuto"; PN "prioridade no recebimento do dividendo anual mínimo"'),
+    'BR_CVM_003182': ('sem_multiplo', 'FRE 26875 v3 e 38289 v3: PN com dividendo 10% maior que o da ON'),
+    'BR_CVM_007544': ('sem_multiplo', 'FRE 116205 v1: ON e PN com dividendo mínimo de 25% do lucro líquido'),
+    'BR_CVM_008605': ('sem_multiplo', 'FRE 52289 v3 e 62235 v4: ON e PN com 25% do lucro líquido'),
+    'BR_CVM_012262': ('sem_multiplo', 'FRE 2803 v1: PN com dividendo pelo menos 10% maior que o da ON'),
+    'BR_CVM_013854': ('sem_multiplo', 'FRE 115505 v1 só diz "Sim"; o estatuto de 30/04/2009 (conferência O4, regra 1) dá à PN participação igual à da ON'),
+    'BR_CVM_014362': ('sem_multiplo', 'FRE 16399 v10: todas as classes com no mínimo 25% do lucro; PNA com dividendo mínimo não cumulativo de 10% ao ano'),
+    'BR_CVM_014451': ('sem_multiplo', 'FRE 46207 v15 e 55888 v17: PNA com prioridade de 10% ao ano sobre o capital; PNB 10% acima da ON'),
+    'BR_CVM_014605': ('sem_multiplo', 'FRE 63965 v8: PN com 25% do lucro e pelo menos 10% acima da ON'),
+    'BR_CVM_020648': ('sem_multiplo', 'FRE 16698 v5: PN com prioridade de 10%; a ON recebe o saldo'),
+}
+# quantidade: o capital integralizado do FRE contra a linha; evento: 17.3 do FRE e eventos da B3 entre a primeira das duas datas e o fim do mês
+DOC = {
+    ('BR_CVM_000094', '2016-12'): ('desmentida', '64708', 'linha já no erro provado (conferência O): ON 16.572.488 contra 16.703.586 do FRE 64708 v5', 'nenhum'),
+    ('BR_CVM_000094', '2017-05'): ('confere', '64708', 'FRE 64708 v5: 16.703.586 ON e 747.626 PN (capital de 13/12/2016)', 'nenhum'),
+    ('BR_CVM_003182', '2014-02'): ('confere', '26875', 'FRE 26875 v3: 1.100.656 ON e 58.388 PN', 'nenhum'),
+    ('BR_CVM_003182', '2014-04'): ('confere', '38289', 'FRE 38289 v3 (entregue em 27/05/2014): 1.100.656 ON e 58.388 PN', 'nenhum'),
+    ('BR_CVM_007544', '2026-07'): ('confere', '116205', 'FRE 116205 v1 (2022, o último com detalhe): 1.456.603 ON e 2.802.677 PN', 'nenhum'),
+    ('BR_CVM_007544', '2026-08'): ('desmentida_menor', '116205', 'a linha tem 1.456.000 ON e 2.803.000 PN (ITR em milhares vezes mil); FRE 116205 v1: 1.456.603 e 2.802.677 (efeito < 0,01%)', 'nenhum'),
+    ('BR_CVM_008605', '2016-05'): ('desmentida_base_antiga', '62235', 'FRE 62235 v4, 17.3: grupamento de 30 para 1 aprovado em 27/04/2016 (2.083.440 ON e 4.166.880 PN para 69.448 e 138.896); a linha segue com a quantidade de antes, e os dois preços (ON 5,21 em 01/04, PN 0,98 em 27/04) também são de antes',
+                                   'grupamento 30:1 aprovado em 27/04/2016 (FRE 62235 v4); a B3 não negociou de 28/04 a 05/07/2016 e voltou a R$ 21 (0,70 x 30), sem marcador EG no ESPECI'),
+    ('BR_CVM_008605', '2016-06'): ('desmentida_base_antiga', '62235', 'como em 2016-05', 'grupamento 30:1 aprovado em 27/04/2016 (FRE 62235 v4), sem marcador no ESPECI'),
+    ('BR_CVM_012262', '2010-11'): ('confere', '2803', 'FRE 2803 v1: 336.676.262 ON e 207.125.185 PN', 'nenhum (o grupamento do FRE é de 27/04/2016)'),
+    ('BR_CVM_013854', '2022-11'): ('confere', '115505', 'FRE 115505 v1: 454.455 ON e 464.440 PN', 'nenhum'),
+    ('BR_CVM_013854', '2023-04'): ('confere', '115505', 'FRE 115505 v1: 454.455 ON e 464.440 PN', 'nenhum'),
+    ('BR_CVM_013854', '2023-05'): ('confere', '115505', 'FRE 115505 v1: 454.455 ON e 464.440 PN', 'nenhum'),
+    ('BR_CVM_013854', '2023-08'): ('confere', '115505', 'FRE 115505 v1: 454.455 ON e 464.440 PN', 'nenhum'),
+    ('BR_CVM_014362', '2012-11'): ('confere', '16399', 'FRE 16399 v10: 66.302.693 ON, 7.567.254 PNA e 742.441 PNB', 'nenhum'),
+    ('BR_CVM_014451', '2015-12'): ('desmentida', '46207', 'linha já no erro provado (conferência O3): o aumento homologado em 23/09/2015 não está na linha', 'nenhum'),
+    ('BR_CVM_014451', '2016-01'): ('desmentida', '46207', 'linha já no erro provado (conferência O3)', 'nenhum'),
+    ('BR_CVM_014451', '2016-04'): ('desmentida', '46207', 'linha já no erro provado (conferência O3)', 'nenhum'),
+    ('BR_CVM_014451', '2016-05'): ('discordante', '55888', 'estatutos de 2015, 2016 e 2018: 7.184.178 ON e 5.919.203 PNB; FRE de maio de 2017: 7.184.187 e 5.919.194 (a linha); 9 ações (conferência O4)', 'nenhum'),
+    ('BR_CVM_014605', '2017-06'): ('desmentida', '74949', 'FRE 74949 v13: 73.478.111 ON e 139.432.535 PN desde o aumento homologado em 24/11/2016; a linha segue com 58.782.489 e 111.546.028 (o mesmo documento do erro provado de 2016-11 a 2017-02)', 'nenhum'),
+    ('BR_CVM_014605', '2017-07'): ('desmentida', '74949', 'como em 2017-06', 'nenhum'),
+    ('BR_CVM_020648', '2012-08'): ('confere', '16698', 'FRE 16698 v5: 380.669.270 ON e 6.560.558 PN', 'nenhum (o grupamento do FRE é de 29/04/2016)'),
+}
+ids = {f['id_doc']: (cid, f) for cid, o in D['companhias'].items() if not cid.startswith('_') for f in o['fre']}
+for (cid, am), (_, doc, _, _) in DOC.items():
+    assert doc in ids and ids[doc][0] == cid, (cid, am, doc)
+linhas = det.select('company_id', 'ano_mes', 'caso', 'me_documental', 'me_com_a_troca', 'variacao_com_a_troca', 'regra_b', 'me_regra_b',
+                    'ultimo_negocio_mais_liquida', 'meses_desde_o_negocio_da_mais_liquida', 'evento_que_conta').unique(['company_id', 'ano_mes'], maintain_order=True)
+linhas = linhas.join(ep, on=['company_id', 'ano_mes'], how='left').rename({'camada': 'erro_provado_no_master'})
+rows = []
+for r in linhas.iter_rows(named=True):
+    k = (r['company_id'], r['ano_mes'])
+    q, doc, q_txt, ev_doc = DOC[k]
+    f = ids[doc][1]
+    direito, d_txt = DIREITO[r['company_id']]
+    ja = r['erro_provado_no_master'] is not None
+    evento_doc = not ev_doc.startswith('nenhum')
+    base_provada = direito == 'sem_multiplo' and q in ('confere', 'desmentida_menor') and not evento_doc
+    b_sai = r['regra_b'] == 'sai com a troca'
+    # o documento desmente a regra quando o valor que ela dá depende de algo que o documento nega
+    if ja:
+        b_doc = a_doc = c_doc = 'linha decidida pelo erro provado (o motor não aplica a liquidez)'
+    else:
+        q_errada = q == 'desmentida'
+        a_doc = 'quantidade desmentida pelo documento (vale para as três regras)' if q_errada else 'não desmentida'
+        if q_errada:
+            b_doc = c_doc = a_doc
+        else:
+            b_doc = ('errada: o FRE mostra evento entre as datas, que a regra (b) exige que não haja; o ESPECI não o mostra porque a B3 não negociou'
+                     if b_sai and evento_doc else 'não desmentida')
+            c_doc = 'não desmentida (mas contraria a regra aprovada: a base por ação está provada e a classe abaixo de 9 meses iria ao preço da mais líquida)' if base_provada else 'não desmentida'
+    rows.append({**r, 'direito_fre': direito, 'direito_trecho': d_txt, 'quantidade_documento': q, 'quantidade_trecho': q_txt,
+                 'fre_id': doc, 'fre_versao': f['versao'], 'fre_entrega': f['dt_receb'], 'fre_link': f['link'],
+                 'evento_no_documento': ev_doc, 'base_por_acao_provada': base_provada,
+                 'regra_a_documento': a_doc, 'regra_b_documento': b_doc, 'regra_c_documento': c_doc})
+q = pl.DataFrame(rows)
+q.write_csv(S / 'quadro_b2.csv')
+sub = q.filter(c('erro_provado_no_master').is_null())
+resumo = {'linhas_b2_na_trava': q.height, 'ja_no_erro_provado': q.height - sub.height, 'linhas_que_a_regra_alcanca': sub.height,
+          'regra_a': {'libera': 0, 'muda_valor': 0, 'desmentidas_pelo_documento': sub.filter(c('regra_a_documento') != 'não desmentida').height},
+          'regra_b': {'libera': sub.filter(c('regra_b') == 'sai com a troca').height,
+                      'muda_valor': sub.filter((c('regra_b') == 'sai com a troca') & ((c('me_regra_b') / c('me_documental') - 1).abs() > 1e-12)).height,
+                      'fica': sub.filter(c('regra_b') != 'sai com a troca').height,
+                      'desmentidas_pelo_documento': sorted(f"{a} {b}: {t}" for a, b, t in sub.filter(c('regra_b_documento') != 'não desmentida')
+                                                           .filter(c('regra_b') == 'sai com a troca').select('company_id', 'ano_mes', 'regra_b_documento').iter_rows())},
+          'regra_c': {'libera': sub.height, 'muda_valor': 0,
+                      'desmentidas_pelo_documento': sorted(f"{a} {b}" for a, b in sub.filter(c('regra_c_documento').str.starts_with('quantidade')).select('company_id', 'ano_mes').iter_rows()),
+                      'contrariam_a_regra_aprovada': sorted(f"{a} {b}" for a, b in sub.filter(c('base_por_acao_provada')).select('company_id', 'ano_mes').iter_rows())},
+          'base_por_acao_provada': sub.filter(c('base_por_acao_provada')).height}
+(S / 'p4_resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps(resumo, ensure_ascii=False, indent=1))
+pl.Config.set_tbl_rows(30); pl.Config.set_tbl_width_chars(250); pl.Config.set_fmt_str_lengths(45)
+print(q.select('company_id', 'ano_mes', 'variacao_com_a_troca', 'regra_b', 'quantidade_documento', 'base_por_acao_provada', 'erro_provado_no_master'))

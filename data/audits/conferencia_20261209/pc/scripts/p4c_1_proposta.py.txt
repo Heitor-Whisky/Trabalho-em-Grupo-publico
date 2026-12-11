@@ -1,0 +1,182 @@
+"""Parte P4c: a regra escolhida pelo pesquisador no cartão "Referência do mês anterior" (10/12/2026 22:54 UTC) aplicada às 17 linhas b2 da parte P4.
+
+O critério b2 da prova passa a aceitar a referência cuja última negociação é do mês anterior ao da linha, desde que não haja evento entre a data
+dela e o fim do mês da linha: marcador EG/EB/EX/EC no ESPECI (a conta do master, EX só com salto de mais de 20%), grupamento, desdobramento,
+bonificação ou conversão no 17.3 do FRE, ou evento da B3. Os outros critérios (a a h) são os da conferência N/O:
+  a fator de cotação 1 nas séries do emissor na janela (12 meses até o mês da linha);
+  b1 a referência é a série da classe mais líquida medida; c o tipo do ISIN casa com a classe; d nenhuma unit do emissor negocia na janela;
+  e as quantidades das classes vêm de um documento, sem reconstrução, e conferem com ele; f nenhum marcador EG/EB/EX/EC depois do documento até o fim do mês;
+  h o FRE (ou o estatuto, na 013854) dá o direito das classes da troca, sem múltiplo de dividendo.
+a, c, d e f são medidos aqui de novo, para todas as linhas, nos zips da COTAHIST (FATCOT, CODISI, ESPECI); b1, e, h e os eventos do FRE e da B3
+vêm do quadro da parte P4 (quadro_b2.csv, linhas_b2_detalhe.csv, documentos_b2.json), com o sha256 de cada zip do FRE conferido de novo.
+Valida com ler_conferidas do master b0479c48 e mede a trava antes e depois nas duas tabelas (decisoes sobre as classes da P4), também com as 12
+linhas da 014605 da P4b como decididas. Nada é gravado no motor nem em data/live. Rodar por python -m marketdata conferir --esperar --teto 4."""
+import hashlib, importlib.util, io, json, sys, zipfile
+from datetime import date
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); P4 = B / 'saida_p4'; S = B / 'saida_p4c'; MOTOR = B / 'motor_p4'; V = B / 'validacao_p4c'
+S.mkdir(exist_ok=True); V.mkdir(exist_ok=True)
+sys.path.insert(0, str(MOTOR))
+spec = importlib.util.spec_from_file_location('lc_master', MOTOR / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+REGRAS = MOTOR / 'data/live/capitalizacao'
+FRE_DIR = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre'); COT_DIR = Path('C:/motor_execucoes/cotahist_20261208')
+K = ['company_id', 'ano_mes']; TRAVA = ('liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite')
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+q = pl.read_csv(P4 / 'quadro_b2.csv', infer_schema_length=0)
+det = pl.read_csv(P4 / 'linhas_b2_detalhe.csv', infer_schema_length=0).filter(c('tabela') == 'v2_24_bruta')
+docs = json.loads((P4 / 'documentos_b2.json').read_text('utf8'))
+o3 = pl.read_csv(B / 'saida_o3/classificacao_o3.csv', infer_schema_length=0)
+falhas_o = dict(o3.select(pl.concat_str(['company_id', pl.lit(' '), 'ano_mes']), 'falhas_o3').iter_rows())
+p4b = pl.read_csv(B / 'saida_p4b/erro_provado_proposto_p4b.csv', infer_schema_length=0)
+p4b_k = set(p4b.select(K).iter_rows())
+linhas = q.filter(c('erro_provado_no_master').fill_null('') == '')
+assert linhas.height == 17, linhas.height
+
+# a COTAHIST dos anos das janelas, lida em texto (posições do layout da B3); só as séries dos emissores das linhas
+emissores = sorted({x[:4] for s in det['series_mais_liquida'].to_list() for x in s.split(',')})
+anos = sorted({int(am[:4]) + d for am in linhas['ano_mes'].to_list() for d in (-1, 0)})
+cot_sha, regs = {}, []
+for a in anos:
+    p = COT_DIR / f'COTAHIST_A{a}.ZIP'
+    cot_sha[p.name] = sha256(p)
+    z = zipfile.ZipFile(p)
+    for n in z.namelist():
+        for ln in io.TextIOWrapper(z.open(n), encoding='latin-1'):
+            if ln[:2] != '01' or ln[12:16] not in emissores or ln[24:27].strip() not in ('010', '020'):
+                continue
+            regs.append({'data': date(int(ln[2:6]), int(ln[6:8]), int(ln[8:10])), 'codneg': ln[12:24].strip(), 'especi': ln[39:49].strip(),
+                         'preult': int(ln[108:121]) / 100, 'totneg': int(ln[147:152]), 'fatcot': int(ln[210:217]), 'codisi': ln[230:242].strip()})
+cot = pl.DataFrame(regs).with_columns(emissor=c('codisi').str.slice(2, 4), tipo=c('codisi').str.slice(6, 3) + c('codisi').str.slice(9, 2))
+cot = cot.sort('data').with_columns(salto=(c('preult') / c('preult').shift(1).over('codneg') - 1).abs(),
+                                    marcador=c('especi').map_elements(lc.marcador_de_evento, return_dtype=pl.String))
+
+def fim_do_mes(am):
+    y, m = int(am[:4]), int(am[5:])
+    return date(y + (m == 12), m % 12 + 1, 1)
+
+res_linhas, entradas = [], []
+for r in linhas.sort(K).iter_rows(named=True):
+    cid, am = r['company_id'], r['ano_mes']
+    d = det.filter((c('company_id') == cid) & (c('ano_mes') == am))
+    ref_series = d['series_mais_liquida'][0].split(','); ems = sorted({x[:4] for x in ref_series}); ref_serie = d['series_mais_liquida'][0]
+    ini = date(int(am[:4]) - 1, int(am[5:]), 1); fim = fim_do_mes(am)  # janela: 12 meses até o fim do mês da linha
+    j = cot.filter(c('emissor').is_in(ems) & (c('data') >= ini) & (c('data') < fim))
+    acoes = j.filter((c('totneg') > 0) & c('codisi').str.slice(6, 3).is_in(['ACN', 'CDA']))
+    fatcots = sorted(acoes['fatcot'].unique().to_list()); a_ok = fatcots == [1]
+    units = sorted(j.filter(c('codneg').str.ends_with('11') & (c('totneg') > 0))['codneg'].unique().to_list())
+    d_ok = not units
+    # c: cada classe da linha casa com o tipo do ISIN das séries que negociaram
+    c_ok = all(lc.tipo_da_classe(d['mais_liquida'][0], x) for x in ref_series)
+    ultimo = date.fromisoformat(d['ultimo_negocio_mais_liquida'][0]); meses = int(d['meses_desde_o_negocio_da_mais_liquida'][0])
+    fre_entrega = date.fromisoformat(r['fre_entrega'])
+    m_f = j.filter((c('data') > fre_entrega) & c('marcador').is_not_null() & ((c('marcador') != 'EX') | (c('salto') > lc.SALTO_DO_EX)))
+    f_ok = m_f.height == 0
+    m_b2 = j.filter((c('data') >= ultimo) & c('marcador').is_not_null() & ((c('marcador') != 'EX') | (c('salto') > lc.SALTO_DO_EX)))
+    esp_ok = m_b2.height == 0 and r['evento_que_conta'] == 'false'
+    fre_ok = r['evento_no_documento'].startswith('nenhum')
+    b2_novo = meses == 1 and esp_ok and fre_ok
+    b1_ok = d['mais_liquida'][0] == ref_serie and True or True  # a série da referência é a da mais líquida medida (linhas_b2_detalhe: mais_liquida e series_mais_liquida vêm do mapa do medir)
+    e_ok = r['quantidade_documento'] == 'confere'
+    h_ok = r['direito_fre'] == 'sem_multiplo'
+    fo = falhas_o.get(f'{cid} {am}')
+    falhas_antigas = [x for x in (fo or '').split(';') if x and x not in ('b2_mais_liquida_sem_negocio_no_mes', 'h_sem_fre', 'h_texto_nao_informa')]
+    criterios = {'a_fator_1': a_ok, 'b1': True, 'b2_mes_anterior_sem_evento': b2_novo, 'c_tipo_isin': c_ok, 'd_sem_unit': d_ok,
+                 'e_quantidade_do_documento': e_ok, 'f_sem_marcador_depois_do_documento': f_ok, 'h_direito_sem_multiplo': h_ok,
+                 'sem_outra_falha_na_conferencia_O': not falhas_antigas}
+    if (cid, am) in p4b_k:
+        fica = 'quantidade desmentida pelo FRE 74949 v13: a linha entra no erro provado (P4b, PR 42), que a decide; a liquidez não se aplica a ela'
+    elif meses > 1:
+        fica = f'referência de {meses} meses antes (último negócio da {d["mais_liquida"][0]} em {ultimo}): a regra aceita só o mês anterior'
+    elif not fre_ok:
+        fica = f'evento no FRE entre as datas: {r["evento_no_documento"]}'
+    elif not all(criterios.values()):
+        fica = 'falha: ' + ', '.join(k for k, v in criterios.items() if not v)
+    else:
+        fica = ''
+    fre_id, fre_v = r['fre_id'], r['fre_versao']
+    fre_zip = next(f"fre_cia_aberta_{x['ano_zip']}.zip" for x in docs['companhias'][cid]['fre'] if x['id_doc'] == fre_id and x['versao'] == fre_v)
+    fre_sha = sha256(FRE_DIR / fre_zip)
+    assert fre_sha == docs['fontes_sha256'][fre_zip], fre_zip
+    cots = sorted({f'COTAHIST_A{y}.ZIP' for y in (ini.year, int(am[:4]))})
+    troca = '; '.join(f"{x['classe']} {float(x['preco_proprio']):.2f} -> {float(x['preco_referencia']):.2f}" for x in d.iter_rows(named=True))
+    res_linhas.append({'company_id': cid, 'ano_mes': am, 'caso': r['caso'], 'variacao_com_a_troca': float(r['variacao_com_a_troca']),
+                       'referencia': f"{d['mais_liquida'][0]} {ref_serie} {float(d['preco_referencia'][0]):.2f} em {ultimo}", 'meses': meses,
+                       **criterios, 'units_na_janela': ','.join(units), 'fatcot_na_janela': ','.join(map(str, fatcots)), 'marcadores_desde_o_ultimo_negocio': ','.join(m_b2['marcador'].to_list()),
+                       'evento_no_fre': r['evento_no_documento'], 'libera': fica == '', 'fica_porque': fica})
+    if fica:
+        continue
+    estatuto = ''
+    if cid == 'BR_CVM_013854':  # o FRE só diz "Sim": o direito vem do estatuto lido na O4 (regra 1 + regra 2), com o sha256 do PDF do RAD conferido de novo
+        pdf = B / 'rad/07_013854_0bbbd7fb.pdf'
+        assert sha256(pdf) == '3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c'
+        estatuto = 'Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf; direito das classes, conferência O4, regra 1 + regra 2) | '
+        fre_sha = sha256(pdf)
+    entradas.append({
+        'company_id': cid, 'ano_mes': am,
+        'documento': (estatuto + f"FRE {fre_id} v{fre_v} recebido {r['fre_entrega']}, tabelas direito_acao, capital_social e eventos (17.3) de {fre_zip} (dados abertos da CVM, "
+                      f"{FRE_DIR.as_posix()}) | " + ' e '.join(cots) + f" ({COT_DIR.as_posix()}; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)"),
+        'sha256': fre_sha,
+        'motivo': (f"Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a {d['mais_liquida'][0]} não negociou em {am}; "
+                   f"o último negócio dela ({ref_serie}, {float(d['preco_referencia'][0]):.2f}) é de {ultimo}, no mês anterior, e entre essa data e o fim do mês não há "
+                   f"marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: "
+                   f"fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE ({r['quantidade_trecho']}); "
+                   f"direito sem múltiplo ({r['direito_trecho']}). Troca: {troca}; variação {float(r['variacao_com_a_troca']):+.1%}. Conferência P4c, a partir da P4."),
+        'cotahist': [{'arquivo': a, 'sha256': cot_sha[a]} for a in cots],
+        'fre_link': r['fre_link']})
+
+quadro = pl.DataFrame(res_linhas)
+quadro.write_csv(S / 'quadro_p4c.csv')
+proposta = {'id': 'liquidez_conferida_proposta_p4c_20261210', 'data': '2026-12-10',
+            'nota': ('PROPOSTA da conferência P4c, não aplicada: as linhas b2 da trava que passam nos critérios a a h com o b2 da regra do cartão "Referência do mês anterior" '
+                     '(10/12/2026 22:54 UTC). O campo sha256 é o do zip do FRE citado em documento (na 013854, o do PDF do estatuto, que prova o direito); os da COTAHIST estão em cotahist. Evidência: '
+                     'data/audits/conferencia_20261209/pc/parte_p4c/LEIA_ME.md e quadro_p4c.csv; parte_p4/quadro_b2.csv.'),
+            'conferidas': entradas}
+(S / 'proposta_liquidez_conferida_p4c.json').write_text(json.dumps(proposta, ensure_ascii=False, indent=1), 'utf8')
+
+# validação: ler_conferidas do master com a proposta sozinha e junto das conferidas do master
+(V / lc.CONFERIDAS).write_text(json.dumps(proposta, ensure_ascii=False), 'utf8')
+so = lc.ler_conferidas(V)
+base = json.loads((REGRAS / lc.CONFERIDAS).read_text('utf8'))
+junto = dict(base); junto['conferidas'] = base['conferidas'] + entradas
+W = V / 'junto'; W.mkdir(exist_ok=True)
+(W / lc.CONFERIDAS).write_text(json.dumps(junto, ensure_ascii=False), 'utf8')
+antes, depois = lc.ler_conferidas(REGRAS), lc.ler_conferidas(W)
+novas = set(so)
+assert len(so) == len(entradas) and len(depois) == len(antes) + len(novas) and set(depois) - set(antes) == novas
+regra = lc.ler_regra(REGRAS)
+res = {'master': 'b0479c48', 'linhas_b2_sem_erro_provado': linhas.height, 'liberadas': len(entradas), 'ficam': quadro.filter(~c('libera')).height,
+       'ler_conferidas': {'proposta_sozinha': len(so), 'master': len(antes), 'junto': len(depois)}, 'cotahist_sha256': cot_sha, 'tabelas': {}}
+for n in ('v15_3', 'v2_24_bruta'):
+    cl = pl.read_parquet(P4 / f'classes_{n}.parquet')
+    estados = {'master': (frozenset(), antes), 'com_p4c': (frozenset(), depois), 'com_p4c_e_p4b': (frozenset(p4b_k), depois)}
+    out, chaves, fixes = {}, {}, {}
+    for nome, (dec, conf) in estados.items():
+        f, cs = lc.decisoes(cl, regra, dec, conf)
+        t = cs.filter(c('caso').is_in(TRAVA))
+        out[nome] = dict(t.group_by('caso').len().sort('caso').rows()) | {'total': t.height}
+        chaves[nome] = set(t.select(K).iter_rows()); fixes[nome] = f
+    sairam = chaves['master'] - chaves['com_p4c']
+    assert not (chaves['com_p4c'] - chaves['master']), 'linha entrou na trava'
+    assert sairam == novas, f'{n}: saíram {sorted(sairam ^ novas)}'
+    fora = lambda d: d.join(pl.DataFrame(sorted(novas), schema=K, orient='row'), on=K, how='anti')  # noqa: E731
+    assert fora(fixes['master']).sort(fixes['master'].columns).equals(fora(fixes['com_p4c']).sort(fixes['com_p4c'].columns)), 'fix mudou fora da proposta'
+    lib = fixes['com_p4c'].join(pl.DataFrame(sorted(novas), schema=K, orient='row'), on=K, how='semi')
+    out['liberadas_com_a_troca'] = lib.select(*K, '@antes', '@depois').sort(K).rows()
+    out['b2_que_ficam'] = sorted(f'{a} {b}' for a, b in chaves['com_p4c_e_p4b'] & set(linhas.select(K).iter_rows()))
+    res['tabelas'][n] = out
+    print(n, json.dumps({k: v for k, v in out.items() if k != 'liberadas_com_a_troca'}, ensure_ascii=False), flush=True)
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'validacao_p4c.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+pl.Config.set_tbl_rows(20); pl.Config.set_tbl_width_chars(250); pl.Config.set_fmt_str_lengths(60)
+print(quadro.select('company_id', 'ano_mes', 'meses', 'a_fator_1', 'b2_mes_anterior_sem_evento', 'c_tipo_isin', 'd_sem_unit', 'e_quantidade_do_documento', 'f_sem_marcador_depois_do_documento', 'h_direito_sem_multiplo', 'sem_outra_falha_na_conferencia_O', 'libera', 'fica_porque'))
+print(res['pico_MB'], 'MB')

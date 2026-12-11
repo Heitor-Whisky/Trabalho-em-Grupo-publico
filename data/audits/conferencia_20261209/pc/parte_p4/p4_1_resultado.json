@@ -1,0 +1,84 @@
+{
+ "master": "b0479c48",
+ "conferidas_no_master": 150,
+ "regra": "liquidez_classe_20261209c",
+ "tabelas": {
+  "v15_3": {
+   "classes_iguais_as_da_p1": true,
+   "trava": {
+    "liquidez_classe_alta_acima_do_limite": 44,
+    "liquidez_classe_queda_acima_do_limite": 27
+   },
+   "trava_linhas": 71,
+   "b2_linhas": 21,
+   "b2": [
+    "BR_CVM_000094 2016-12",
+    "BR_CVM_000094 2017-05",
+    "BR_CVM_003182 2014-02",
+    "BR_CVM_003182 2014-04",
+    "BR_CVM_007544 2026-07",
+    "BR_CVM_007544 2026-08",
+    "BR_CVM_008605 2016-05",
+    "BR_CVM_008605 2016-06",
+    "BR_CVM_012262 2010-11",
+    "BR_CVM_013854 2022-11",
+    "BR_CVM_013854 2023-04",
+    "BR_CVM_013854 2023-05",
+    "BR_CVM_013854 2023-08",
+    "BR_CVM_014362 2012-11",
+    "BR_CVM_014451 2015-12",
+    "BR_CVM_014451 2016-01",
+    "BR_CVM_014451 2016-04",
+    "BR_CVM_014451 2016-05",
+    "BR_CVM_014605 2017-06",
+    "BR_CVM_014605 2017-07",
+    "BR_CVM_020648 2012-08"
+   ],
+   "regra_b_libera": 13,
+   "regra_b_fica": {
+    "fica na trava: referência de mais de um mês": 8
+   },
+   "regra_c_libera": 21
+  },
+  "v2_24_bruta": {
+   "classes_iguais_as_da_p1": true,
+   "trava": {
+    "liquidez_classe_alta_acima_do_limite": 44,
+    "liquidez_classe_queda_acima_do_limite": 29
+   },
+   "trava_linhas": 73,
+   "b2_linhas": 21,
+   "b2": [
+    "BR_CVM_000094 2016-12",
+    "BR_CVM_000094 2017-05",
+    "BR_CVM_003182 2014-02",
+    "BR_CVM_003182 2014-04",
+    "BR_CVM_007544 2026-07",
+    "BR_CVM_007544 2026-08",
+    "BR_CVM_008605 2016-05",
+    "BR_CVM_008605 2016-06",
+    "BR_CVM_012262 2010-11",
+    "BR_CVM_013854 2022-11",
+    "BR_CVM_013854 2023-04",
+    "BR_CVM_013854 2023-05",
+    "BR_CVM_013854 2023-08",
+    "BR_CVM_014362 2012-11",
+    "BR_CVM_014451 2015-12",
+    "BR_CVM_014451 2016-01",
+    "BR_CVM_014451 2016-04",
+    "BR_CVM_014451 2016-05",
+    "BR_CVM_014605 2017-06",
+    "BR_CVM_014605 2017-07",
+    "BR_CVM_020648 2012-08"
+   ],
+   "regra_b_libera": 13,
+   "regra_b_fica": {
+    "fica na trava: referência de mais de um mês": 8
+   },
+   "regra_c_libera": 21
+  }
+ },
+ "linhas_b2_distintas": 21,
+ "linhas_b2_iguais_nas_duas_tabelas": true,
+ "pico_MB": 1266.1
+}

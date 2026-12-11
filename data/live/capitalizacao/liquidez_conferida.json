@@ -4652,6 +4652,150 @@
     "por_que_nao_barram": "regra_2",
     "ipe_visto_desde": "2006-01-02"
    }
+  },
+  {
+   "company_id": "BR_CVM_000094",
+   "ano_mes": "2017-05",
+   "documento": "FRE 64708 v5 recebido 2017-05-05, tabelas direito_acao, capital_social e eventos (17.3) de fre_cia_aberta_2016.zip (dados abertos da CVM, C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre) | COTAHIST_A2016.ZIP e COTAHIST_A2017.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)",
+   "sha256": "e0badb4ff3d4fb6558d049c6b4b921c87f473b803b90d15cebfa55a4ed3fe46c",
+   "motivo": "Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a PN não negociou em 2017-05; o último negócio dela (PATIACNPR, 15.90) é de 2017-04-20, no mês anterior, e entre essa data e o fim do mês não há marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE (FRE 64708 v5: 16.703.586 ON e 747.626 PN (capital de 13/12/2016)); direito sem múltiplo (FRE 64708 v5: ON \"dividendo normal conforme o Estatuto\"; PN \"prioridade no recebimento do dividendo anual mínimo\"). Troca: ON 13.00 -> 15.90; variação +21.1%. Conferência P4c, a partir da P4.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    },
+    {
+     "arquivo": "COTAHIST_A2017.ZIP",
+     "sha256": "af6aaa85187c1d58ec6565522644066da573a7dc5b579c1d4c906ae95a2dea86"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=64708"
+  },
+  {
+   "company_id": "BR_CVM_003182",
+   "ano_mes": "2014-02",
+   "documento": "FRE 26875 v3 recebido 2013-05-08, tabelas direito_acao, capital_social e eventos (17.3) de fre_cia_aberta_2012.zip (dados abertos da CVM, C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)",
+   "sha256": "527554e6f2946ecf9ca48e705695d3e5a2939a5d7f00dce78b4fb5fe82866f7b",
+   "motivo": "Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a PN não negociou em 2014-02; o último negócio dela (DOCAACNPR, 5.01) é de 2014-01-03, no mês anterior, e entre essa data e o fim do mês não há marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE (FRE 26875 v3: 1.100.656 ON e 58.388 PN); direito sem múltiplo (FRE 26875 v3 e 38289 v3: PN com dividendo 10% maior que o da ON). Troca: ON 11.00 -> 5.01; variação -53.2%. Conferência P4c, a partir da P4.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=26875"
+  },
+  {
+   "company_id": "BR_CVM_003182",
+   "ano_mes": "2014-04",
+   "documento": "FRE 38289 v3 recebido 2014-05-27, tabelas direito_acao, capital_social e eventos (17.3) de fre_cia_aberta_2013.zip (dados abertos da CVM, C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre) | COTAHIST_A2013.ZIP e COTAHIST_A2014.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)",
+   "sha256": "0b0c3c6259351ee10640cb2b4c05f4b50739180d051b5e5e4481f05708627650",
+   "motivo": "Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a PN não negociou em 2014-04; o último negócio dela (DOCAACNPR, 5.00) é de 2014-03-31, no mês anterior, e entre essa data e o fim do mês não há marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE (FRE 38289 v3 (entregue em 27/05/2014): 1.100.656 ON e 58.388 PN); direito sem múltiplo (FRE 26875 v3 e 38289 v3: PN com dividendo 10% maior que o da ON). Troca: ON 11.00 -> 5.00; variação -53.3%. Conferência P4c, a partir da P4.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2013.ZIP",
+     "sha256": "b6dfb0d73181a60cc65083c2b185a1cbb0c95b87b21f873cc151515c65e47636"
+    },
+    {
+     "arquivo": "COTAHIST_A2014.ZIP",
+     "sha256": "613d76f8a64c7ffba0406cb54c1fd187266f55ed8b6037cb85993b2071a5aae7"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=38289"
+  },
+  {
+   "company_id": "BR_CVM_007544",
+   "ano_mes": "2026-07",
+   "documento": "FRE 116205 v1 recebido 2022-05-31, tabelas direito_acao, capital_social e eventos (17.3) de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)",
+   "sha256": "ceb96d5b251dc952f0ed0fa59b7b45f5dd6a9678b1642a47fdac793b3ede02bb",
+   "motivo": "Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a PN não negociou em 2026-07; o último negócio dela (TXRXACNPR, 1.65) é de 2026-06-02, no mês anterior, e entre essa data e o fim do mês não há marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE (FRE 116205 v1 (2022, o último com detalhe): 1.456.603 ON e 2.802.677 PN); direito sem múltiplo (FRE 116205 v1: ON e PN com dividendo mínimo de 25% do lucro líquido). Troca: ON 9.00 -> 1.65; variação -60.4%. Conferência P4c, a partir da P4.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=116205"
+  },
+  {
+   "company_id": "BR_CVM_012262",
+   "ano_mes": "2010-11",
+   "documento": "FRE 2803 v1 recebido 2010-09-01, tabelas direito_acao, capital_social e eventos (17.3) de fre_cia_aberta_2010.zip (dados abertos da CVM, C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre) | COTAHIST_A2009.ZIP e COTAHIST_A2010.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)",
+   "sha256": "b5cd4afb846e2bc759ffa0785f82b3b19389b03c0406ad9bff6d1897a440a64f",
+   "motivo": "Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a PN não negociou em 2010-11; o último negócio dela (LFFEACNPR, 1.85) é de 2010-10-06, no mês anterior, e entre essa data e o fim do mês não há marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE (FRE 2803 v1: 336.676.262 ON e 207.125.185 PN); direito sem múltiplo (FRE 2803 v1: PN com dividendo pelo menos 10% maior que o da ON). Troca: ON 1.26 -> 1.85; variação +24.6%. Conferência P4c, a partir da P4.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2009.ZIP",
+     "sha256": "bb9421050bfd98a91b6023c1df540e43f421734c6fa0834ab2891c30af581adc"
+    },
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=2803"
+  },
+  {
+   "company_id": "BR_CVM_013854",
+   "ano_mes": "2022-11",
+   "documento": "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf; direito das classes, conferência O4, regra 1 + regra 2) | FRE 115505 v1 recebido 2022-05-18, tabelas direito_acao, capital_social e eventos (17.3) de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre) | COTAHIST_A2021.ZIP e COTAHIST_A2022.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)",
+   "sha256": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+   "motivo": "Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a PNA não negociou em 2022-11; o último negócio dela (MAPTACNPR, 10.21) é de 2022-10-10, no mês anterior, e entre essa data e o fim do mês não há marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE (FRE 115505 v1: 454.455 ON e 464.440 PN); direito sem múltiplo (FRE 115505 v1 só diz \"Sim\"; o estatuto de 30/04/2009 (conferência O4, regra 1) dá à PN participação igual à da ON). Troca: ON 37.50 -> 10.21; variação -56.9%. Conferência P4c, a partir da P4.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2021.ZIP",
+     "sha256": "b0d4aed17d609c7ba615a23320c2fd513b580a251ae7d884a5015ef8a3fe4705"
+    },
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=115505"
+  },
+  {
+   "company_id": "BR_CVM_013854",
+   "ano_mes": "2023-04",
+   "documento": "Estatuto Social 2009-04-30 (IPE 342447), entregue 2012-06-27, RAD (07_013854_0bbbd7fb.pdf; direito das classes, conferência O4, regra 1 + regra 2) | FRE 115505 v1 recebido 2022-05-18, tabelas direito_acao, capital_social e eventos (17.3) de fre_cia_aberta_2022.zip (dados abertos da CVM, C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre) | COTAHIST_A2022.ZIP e COTAHIST_A2023.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)",
+   "sha256": "3f8aa360b9439dc692b9f1068dc2803dc47ea939da6607d21d226e60c199e97c",
+   "motivo": "Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a PNA não negociou em 2023-04; o último negócio dela (MAPTACNPR, 6.82) é de 2023-03-31, no mês anterior, e entre essa data e o fim do mês não há marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE (FRE 115505 v1: 454.455 ON e 464.440 PN); direito sem múltiplo (FRE 115505 v1 só diz \"Sim\"; o estatuto de 30/04/2009 (conferência O4, regra 1) dá à PN participação igual à da ON). Troca: ON 30.05 -> 6.82; variação -62.8%. Conferência P4c, a partir da P4.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2022.ZIP",
+     "sha256": "a4f9015b755f797d9c08b0d13f19dbfab18a6c75f379c0271a1cf1b5f6323cd8"
+    },
+    {
+     "arquivo": "COTAHIST_A2023.ZIP",
+     "sha256": "ad1603788d78aaa1de806498572277f1d9443f88ae116452751b5800cb23523e"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=115505"
+  },
+  {
+   "company_id": "BR_CVM_014362",
+   "ano_mes": "2012-11",
+   "documento": "FRE 16399 v10 recebido 2012-04-24, tabelas direito_acao, capital_social e eventos (17.3) de fre_cia_aberta_2011.zip (dados abertos da CVM, C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre) | COTAHIST_A2011.ZIP e COTAHIST_A2012.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT, CODISI e ESPECI) | eventos da B3 (eventos_b3_20261207_cortado)",
+   "sha256": "fb8ab900170e610b5312d09859a97efa2468e20098624845ba468ec1b41c98be",
+   "motivo": "Referência do mês anterior (decisão do pesquisador, 10/12/2026, cartão \"Referência do mês anterior\"): a PNA não negociou em 2012-11; o último negócio dela (CEPEACNPA, 30.21) é de 2012-10-19, no mês anterior, e entre essa data e o fim do mês não há marcador EG/EB/EX/EC no ESPECI, nem grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, nem evento da B3. Mesma base por ação: fator de cotação 1 nas séries do emissor na janela; tipo do ISIN casa com a classe; nenhuma unit negocia; as quantidades conferem com o FRE (FRE 16399 v10: 66.302.693 ON, 7.567.254 PNA e 742.441 PNB); direito sem múltiplo (FRE 16399 v10: todas as classes com no mínimo 25% do lucro; PNA com dividendo mínimo não cumulativo de 10% ao ano). Troca: ON 24.53 -> 30.21; variação +20.1%. Conferência P4c, a partir da P4.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    },
+    {
+     "arquivo": "COTAHIST_A2012.ZIP",
+     "sha256": "98771b1248a3f19b547609ed4fd6c8da0eb396140afb6de91946db457c855465"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=16399"
   }
  ],
  "acrescimo_20261210": {
@@ -4673,5 +4817,10 @@
   "decisao": "Mesma decisão do acrescimo_20261210c (pesquisador, 10/12/2026, cartão \"Aceitar as duas, com documento\"), pela regra 2: a única assembleia da janela tratou só de aumento de capital e a ata mostra o artigo das vantagens das classes sem mudança; janela vista desde 2006 com o IPE dos dados abertos de 2006 a 2009.",
   "origem": "data/audits/conferencia_20261209/pc/parte_o4b/proposta_liquidez_conferida_o4b.json (2 linhas; conferência O4b, no PC)",
   "linhas": 2
+ },
+ "acrescimo_20261210e": {
+  "decisao": "Pesquisador, 10/12/2026, cartão \"Referência do mês anterior\": o critério b2 da prova aceita a referência cuja última negociação é do mês anterior ao da linha, desde que não haja evento entre a data dela e o fim do mês da linha (marcador EG/EB/EX/EC no ESPECI, grupamento, desdobramento, bonificação ou conversão no 17.3 do FRE, ou evento da B3); os outros critérios (a a h) valem como antes.",
+  "origem": "data/audits/conferencia_20261209/pc/parte_p4c/proposta_liquidez_conferida_p4c.json (8 linhas; conferências P4 e P4c, no PC)",
+  "linhas": 8
  }
 }

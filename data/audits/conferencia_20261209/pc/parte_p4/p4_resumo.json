@@ -1,0 +1,42 @@
+{
+ "linhas_b2_na_trava": 21,
+ "ja_no_erro_provado": 4,
+ "linhas_que_a_regra_alcanca": 17,
+ "regra_a": {
+  "libera": 0,
+  "muda_valor": 0,
+  "desmentidas_pelo_documento": 2
+ },
+ "regra_b": {
+  "libera": 10,
+  "muda_valor": 10,
+  "fica": 7,
+  "desmentidas_pelo_documento": [
+   "BR_CVM_008605 2016-05: errada: o FRE mostra evento entre as datas, que a regra (b) exige que não haja; o ESPECI não o mostra porque a B3 não negociou",
+   "BR_CVM_014605 2017-06: quantidade desmentida pelo documento (vale para as três regras)"
+  ]
+ },
+ "regra_c": {
+  "libera": 17,
+  "muda_valor": 0,
+  "desmentidas_pelo_documento": [
+   "BR_CVM_014605 2017-06",
+   "BR_CVM_014605 2017-07"
+  ],
+  "contrariam_a_regra_aprovada": [
+   "BR_CVM_000094 2017-05",
+   "BR_CVM_003182 2014-02",
+   "BR_CVM_003182 2014-04",
+   "BR_CVM_007544 2026-07",
+   "BR_CVM_007544 2026-08",
+   "BR_CVM_012262 2010-11",
+   "BR_CVM_013854 2022-11",
+   "BR_CVM_013854 2023-04",
+   "BR_CVM_013854 2023-05",
+   "BR_CVM_013854 2023-08",
+   "BR_CVM_014362 2012-11",
+   "BR_CVM_020648 2012-08"
+  ]
+ },
+ "base_por_acao_provada": 12
+}

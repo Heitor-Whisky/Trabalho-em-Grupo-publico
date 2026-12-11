@@ -1,0 +1,52 @@
+"""Parte P4, passo 2: o que os documentos dizem da base por ação nas companhias das linhas b2. Fontes, todas já na máquina e tratadas como dados
+não confiáveis (python -I, só zipfile e csv):
+- FRE dos dados abertos da CVM (fre_cia_aberta_2010.zip a 2026.zip em C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre, sha256 gravado aqui):
+  direito_acao (18.1: dividendo e voto de cada classe), capital_social (capital integralizado por espécie), capital_social_classe_acao (por
+  classe de preferencial), capital_social_desdobramento e _classe_acao (17.3: grupamento, desdobramento, bonificação, com a data de aprovação);
+- eventos da B3 (eventos_acoes.parquet em eventos_b3_20261207_cortado): grupamento, desdobramento, bonificação, conversão, com a data.
+Grava, por companhia, as versões do FRE, os direitos, as quantidades e os eventos. Uso: python -I p4_2_documentos.py"""
+import csv, hashlib, io, json, zipfile
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p4'
+FRE = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre')
+EVB3 = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/eventos_b3_20261207_cortado')
+det = pl.read_csv(S / 'linhas_b2_detalhe.csv')
+cias = sorted(set(det['company_id']))
+cvm = {cid: str(int(cid.split('_')[-1])).zfill(6) for cid in cias}
+TAB = ['direito_acao', 'capital_social', 'capital_social_classe_acao', 'capital_social_desdobramento', 'capital_social_desdobramento_classe_acao']
+out = {cid: {'fre': [], **{t: [] for t in TAB}} for cid in cias}
+sha = {}
+for ano in range(2010, 2027):
+    zp = FRE / f'fre_cia_aberta_{ano}.zip'
+    b = zp.read_bytes(); sha[zp.name] = hashlib.sha256(b).hexdigest()
+    z = zipfile.ZipFile(io.BytesIO(b))
+    ler = lambda n: list(csv.DictReader(io.StringIO(z.read(n).decode('latin1')), delimiter=';'))  # noqa: E731
+    docs = {}
+    for r in ler(f'fre_cia_aberta_{ano}.csv'):
+        for cid, cd in cvm.items():
+            if r['CD_CVM'].zfill(6) == cd:
+                docs[r['ID_DOC']] = cid
+                out[cid]['fre'].append({'ano_zip': ano, 'id_doc': r['ID_DOC'], 'versao': r['VERSAO'], 'dt_receb': r['DT_RECEB'], 'dt_refer': r['DT_REFER'],
+                                        'cnpj': r['CNPJ_CIA'], 'link': r['LINK_DOC']})
+    for t in TAB:
+        if f'fre_cia_aberta_{t}_{ano}.csv' not in z.namelist():
+            out.setdefault('_tabelas_ausentes', []).append(f'{t}_{ano}'); continue
+        for r in ler(f'fre_cia_aberta_{t}_{ano}.csv'):
+            cid = docs.get(r['ID_Documento'])
+            if cid:
+                out[cid][t].append({'ano_zip': ano, **{k: v for k, v in r.items() if k not in ('CNPJ_Companhia', 'Nome_Companhia')}})
+ev = pl.read_parquet(EVB3 / 'eventos_acoes.parquet')
+em = pl.read_parquet(EVB3 / 'emissores.parquet')
+for cid in cias:
+    codes = em.filter(c('company_id') == cid)['code'].to_list()
+    out[cid]['codigos_b3'] = codes
+    out[cid]['eventos_b3'] = ev.filter(c('code').is_in(codes)).to_dicts()
+res = {'fontes_sha256': sha, 'eventos_b3_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (EVB3 / 'eventos_acoes.parquet', EVB3 / 'emissores.parquet')},
+       'companhias': out}
+(S / 'documentos_b2.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
+print('tabelas ausentes:', out.get('_tabelas_ausentes'))
+for cid in cias:
+    o = out[cid]
+    print(cid, 'FRE', len(o['fre']), 'direito', len(o['direito_acao']), 'desdobr', len(o['capital_social_desdobramento']), 'b3', o['codigos_b3'], len(o['eventos_b3']))
