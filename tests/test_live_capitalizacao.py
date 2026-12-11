@@ -1227,9 +1227,9 @@ def test_registro_de_dezembro_corrige_so_a_linha_da_formacao_e_nao_bloqueia_a_me
 
 
 def test_dezembro_herda_a_prova_mensal_so_com_o_valor_igual_ao_antes():
-    """Proposta de 11/12/2026: a dezembro_formacao igual ao antes do registro mensal herda a prova; diferente dos dois, não; o registro de
-    dezembro vence. Desligada (DEZEMBRO_HERDA_MENSAL) até a decisão do pesquisador."""
-    assert cap.DEZEMBRO_HERDA_MENSAL is False
+    """Decisão do pesquisador de 11/12/2026 (cartão "Herdar quando o valor é igual"): a dezembro_formacao igual ao antes do registro mensal
+    herda a prova; diferente dos dois, não; o registro de dezembro vence. Conferido na P13 (parte C): as 23 batem com a mensal antes da correção."""
+    assert cap.DEZEMBRO_HERDA_MENSAL is True
     tab = _mt(_mn("2026-11", date(2026, 11, 30), 100.0), _mn("2026-12", date(2026, 12, 30), 110.0),
               _mn("2026-12", date(2026, 12, 30), 110.0, finalidade="dezembro_formacao"),
               _mn("2026-12", date(2026, 12, 30), 50.0, cid="BR_CVM_000002"),
@@ -1323,7 +1323,11 @@ def test_base_inteira_reproduz_a_tabela_de_03_12_menos_as_regras_que_passam_a_va
     por_causa = dict(dif.group_by(pl.col("correcao_base_inteira").fill_null("sem_C_aqui")).len().iter_rows())
     # Schulz: a classe U somada em todo mês desde a entrega do FRE 25917 (04/04/2013), e não só nos de formação (a errata da 0o);
     # Tenda: NA desde a entrega do ITR 2T26 (05/08/2026), fora 2026-09 (erro provado do Bloco 8); 015369: as 6 linhas de C, que aqui não roda
-    assert por_causa == {"estrutural:classe_a_somar": 110, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6}
+    # herança da prova mensal (cartão "Herdar quando o valor é igual", 11/12/2026): as dezembro_formacao iguais ao antes das camadas copiadas
+    herdadas = {"A:dezembro_formacao:herdado_da_mensal:erro_provado:correcao_v15_3": 4, "A:dezembro_formacao:herdado_da_mensal:erro_provado:correcao_v17": 12,
+                "A:dezembro_formacao:herdado_da_mensal:erro_provado:unica_A": 6}
+    assert por_causa == {"estrutural:classe_a_somar": 110, "estrutural:NA:pendente_triagem": 2, "sem_C_aqui": 6} | herdadas
+    assert set(dif.filter(pl.col("correcao_base_inteira").str.contains("herdado_da_mensal"))["finalidade"]) == {"dezembro_formacao"}
     assert set(dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")["company_id"]) == {"BR_CVM_014664"}
     assert dif.filter(pl.col("correcao_base_inteira") == "estrutural:classe_a_somar")["ano_mes"].min() == "2013-04"
     assert set(dif.filter(pl.col("correcao_base_inteira").is_null())["company_id"]) == {"BR_CVM_015369"}
@@ -1344,7 +1348,7 @@ def test_base_inteira_com_c_poe_na_as_linhas_de_escala_errada_em_qualquer_mes(tm
     with _sem_controle_tesouraria():
         m = cap.executar_base_inteira("bi_c", LINHA_BASE_V15_3, regras_copiadas, tmp_path / "s", meses_cobertura=["2026-09"], fre_capital=fre,
                                       patrimonio=painel, comparar=VIGENTE, raiz=ROOT, sem_liquidez_classe=True)
-    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 112}
+    assert m["teste_c"]["por_teste_e_hit"]["testada|True"] == 6 and m["diferencas_vigente_por_tipo"] == {"valor_diferente": 134}  # 112 + 22 dezembro herdadas
     c = pl.read_csv(tmp_path / "s" / cap.SAIDA_CORRECOES_BASE_INTEIRA, infer_schema_length=0)
     hit = c.filter(pl.col("correcao") == "C:NA:escala_contradiz_capital")
     assert hit["ano_mes"].to_list() == ["2016-05", "2016-06", "2016-07", "2016-08", "2016-09", "2016-10"]  # as mesmas de 03/12

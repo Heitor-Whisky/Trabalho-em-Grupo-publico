@@ -2132,7 +2132,7 @@ def erro_provado_base_inteira(tabela: pl.DataFrame, erro_provado: pl.DataFrame, 
     return (pl.DataFrame(fix, schema=BI_SCHEMA), pl.DataFrame(ja, schema=DIVERGENCIA_SCHEMA), pl.DataFrame(div, schema=DIVERGENCIA_SCHEMA), futuro)
 
 
-DEZEMBRO_HERDA_MENSAL = False  # proposta de 11/12/2026, à espera da decisão do pesquisador: a prova mensal vale para a dezembro_formacao igual ao antes
+DEZEMBRO_HERDA_MENSAL = True  # decisão do pesquisador de 11/12/2026, cartão "Herdar quando o valor é igual": a prova mensal vale para a dezembro igual ao antes
 
 
 def dezembro_herda_mensal(tabela: pl.DataFrame, erro_provado: pl.DataFrame, ja_decididas: set = frozenset()) -> pl.DataFrame:
