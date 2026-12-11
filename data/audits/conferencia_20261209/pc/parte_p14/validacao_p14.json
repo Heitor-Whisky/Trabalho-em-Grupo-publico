@@ -1,0 +1,64 @@
+{
+ "codigo": "master 40b1275 (motor_p13)",
+ "camada": "conferencia_p14_20261211",
+ "leitor": {
+  "mensal_sozinha": 4,
+  "mensal_somada": 428,
+  "dezembro_sozinha": 1,
+  "dezembro_somada": 2
+ },
+ "tabelas": {
+  "v15_3": {
+   "mensal": {
+    "divergentes_master": 3,
+    "divergentes_com_p14": 3,
+    "fix_master": 291,
+    "fix_com_p14": 295,
+    "linhas_que_mudam": 4,
+    "correcoes": {
+     "BR_CVM_025259 2020-11": "A:erro_provado:conferencia_p14_20261211",
+     "BR_CVM_025259 2020-12": "A:erro_provado:conferencia_p14_20261211",
+     "BR_CVM_025259 2021-01": "A:erro_provado:conferencia_p14_20261211",
+     "BR_CVM_025259 2021-02": "A:erro_provado:conferencia_p14_20261211"
+    }
+   },
+   "dezembro_formacao": {
+    "divergentes_master": 0,
+    "divergentes_com_p14": 0,
+    "fix_master": 1,
+    "fix_com_p14": 2,
+    "linhas_que_mudam": 1,
+    "correcoes": {
+     "BR_CVM_020141 2015-12": "A:dezembro_formacao:erro_provado:conferencia_p14_20261211"
+    }
+   }
+  },
+  "v2_24_bruta": {
+   "mensal": {
+    "divergentes_master": 4,
+    "divergentes_com_p14": 4,
+    "fix_master": 420,
+    "fix_com_p14": 420,
+    "linhas_que_mudam": 4,
+    "correcoes": {
+     "BR_CVM_025259 2020-11": "A:erro_provado:correcao_v15_3+conferencia_p14_20261211",
+     "BR_CVM_025259 2020-12": "A:erro_provado:correcao_v15_3+conferencia_p14_20261211",
+     "BR_CVM_025259 2021-01": "A:erro_provado:correcao_v15_3+conferencia_p14_20261211",
+     "BR_CVM_025259 2021-02": "A:erro_provado:correcao_v15_3+conferencia_p14_20261211",
+     "BR_CVM_025259 2021-03": "A:erro_provado:correcao_v15_3",
+     "BR_CVM_025259 2021-04": "A:erro_provado:correcao_v15_3"
+    }
+   },
+   "dezembro_formacao": {
+    "divergentes_master": 0,
+    "divergentes_com_p14": 0,
+    "fix_master": 1,
+    "fix_com_p14": 2,
+    "linhas_que_mudam": 1,
+    "correcoes": {
+     "BR_CVM_020141 2015-12": "A:dezembro_formacao:erro_provado:conferencia_p14_20261211"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+"""P14, passo 3: propostas. Mensal (erro_provado_proposto_p14.csv): 025259 2020-11 a 2021-02, camada nova sobre a correcao_v15_3 (antes = o depois
+dela), com a quantidade do FRE ref 2020 v4 (RAD 98935, entregue 2020-11-27): 195.468.382 ON integralizadas em 2020-11-10. Dezembro
+(erro_provado_dezembro_proposto_p14.csv): 020141 2015-12 com 30.027.663 ON (FRE ref 2015 v10: 29.952.038 em 2015-11-05 mais a emissão de 75.625 em
+2015-12-11; o capital em reais fecha com o balanço de 31/12/2015). Valida com os leitores, sozinho e com o master, e na base inteira (só os passos
+do registro) nas duas tabelas: só as linhas propostas mudam."""
+import hashlib, json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p13'; S = B / 'saida_p14'; R = S / 'rascunho'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+REG = M / 'data/live/capitalizacao'; CAMADA = 'conferencia_p14_20261211'; K = ['company_id', 'ano_mes']
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+F13 = json.load(open(B / 'saida_p13/fontes_p13.json', encoding='utf8'))
+def aberto(k): s = sha(F13[k]['arquivo']); assert s == F13[k]['sha256'], k; return s
+FRE = lambda a: sha(Path('C:/motor_execucoes/fre_capital_20261207') / f'fre_cia_aberta_{a}.zip')
+IPE = lambda a: sha(B / f'baixados/ipe/ipe_cia_aberta_{a}.zip')
+import csv; csv.field_size_limit(10**9)
+TR = {r['id_rad']: r for r in csv.DictReader(open('C:/motor_execucoes/fre_versoes_rad_20261207/trechos.csv', encoding='utf-8', newline=''))}
+assert json.loads(TR['98935']['leitura_trecho']) == {'aprovacao': '2020-11-10', 'ON': 195468382.0, 'PN': 0.0} and TR['98935']['data_entrega_lista'] == '2020-11-27'
+tabs = {n: pl.read_parquet(p) for n, p in TAB.items()}
+mestre = cap.ler_erro_provado(REG); mestre_dez = cap.ler_erro_provado_dezembro(REG)
+Q = 195468382
+P = []
+for am in ('2020-11', '2020-12', '2021-01', '2021-02'):
+    ant = mestre.filter((c('company_id') == 'BR_CVM_025259') & (c('ano_mes') == am))
+    assert ant.height == 1 and ant['camada'][0] == 'correcao_v15_3'
+    linha = tabs['v15_3'].filter((c('company_id') == 'BR_CVM_025259') & (c('ano_mes') == am) & (c('finalidade') == 'mensal')).row(0, named=True)
+    assert linha['q_ON'] == 149533000.0 and cap._igual(linha['me_documental'], float(ant['depois'][0]), cap.TOL)
+    p = linha['p_ON']
+    P.append({'company_id': 'BR_CVM_025259', 'ano_mes': am, 'antes': ant['depois'][0], 'depois': repr(round(Q * p, 2)),
+              'documento': 'FRE ref 2020 v4 (RAD 98935, entregue 2020-11-27), CapitalSocial: 195.468.382 ON integralizadas em 2020-11-10 (coleta local '
+                           'C:/motor_execucoes/fre_versoes_rad_20261207) || FRE ref 2020 v16 (ID 104942), fre_cia_aberta_2020.zip: o mesmo integralizado, sem '
+                           'mudança até 2021-05-13 || IPE 2020 (ipe_cia_aberta_2020.zip): ata do CA de 2020-11-05 (preço da oferta), anúncio de início de '
+                           '2020-11-06 e de encerramento de 2020-12-09',
+              'sha256': ' | '.join([TR['98935']['zip_sha256'], FRE(2020), IPE(2020)]),
+              'motivo': f'quantidade_anterior_ao_ipo (conferência P14): a correcao_v15_3 leva a linha a 149.533.000 ON (ITR 3T20, posição de 30/09), '
+                        f'antes da oferta de 2020-11-05 (45.935.000 ON primárias); desde o FRE v4 de 2020-11-27 o documento entregue dá 195.468.382 ON. '
+                        f'depois = 195.468.382 x {p} (preço da linha). O lote suplementar, se houve, foi secundário: o capital não muda até 2021-05-13',
+              'camada': CAMADA})
+pm = pl.DataFrame(P, schema={k: pl.String for k in cap.ERRO_PROVADO_COLUNAS})
+d = [t.filter((c('company_id') == 'BR_CVM_020141') & (c('ano_mes') == '2015-12') & (c('finalidade') == 'dezembro_formacao')).row(0, named=True) for t in tabs.values()]
+assert all(x['me_documental'] == d[0]['me_documental'] and x['p_ON'] == 17.5 and x['q_ON'] == 59505663.0 for x in d)
+assert 29952038 + 75625 == 30027663 and abs(116987176.44 + 75625 * 18.70586777 - 118402e3) < 1e3
+pd = pl.DataFrame([{'company_id': 'BR_CVM_020141', 'ano_mes': '2015-12', 'antes': repr(float(d[0]['me_documental'])), 'depois': repr(30027663 * 17.5),
+    'documento': 'FRE ref 2015 v10 (ID 55960, entregue 2016-05-10), fre_cia_aberta_2015.zip: capital de 2015-11-05 com 29.952.038 ON e R$ 116.987.176,44 '
+                 '(linha rotulada Capital Autorizado), emissão de 75.625 ON em 2015-12-11 a R$ 18,70586777 e de 77.500 em 2016-01-29 (30.105.163 na linha de '
+                 '2016-02-26) || DFP 2015 (ID 53227, entregue 2016-02-04), dfp_cia_aberta_2015.zip: capital realizado 118.402 mil em 31/12/2015, DMPL com '
+                 '11.032 mil de exercício de opções || IPE 2015 (ipe_cia_aberta_2015.zip): ata do CA de 2015-12-11, emissão de valores mobiliários',
+    'sha256': ' | '.join([FRE(2015), aberto('dfp 2015'), IPE(2015)]),
+    'motivo': 'base_e_fluxo_somados (conferência P14): a linha de dezembro soma 29.478.000 (FRE, 2014-10-21) e 30.027.663. Em 31/12/2015: 29.952.038 '
+              '(2015-11-05) + 75.625 (2015-12-11) = 30.027.663 ON; em reais, 116.987.176,44 + 75.625 x 18,70586777 = 118.401.807, o capital do balanço '
+              '(118.402 mil). Tesouraria sem posição publicada para 2015, zero como na linha. depois = 30.027.663 x 17,50',
+    'camada': CAMADA}], schema={k: pl.String for k in cap.ERRO_PROVADO_COLUNAS})
+pm.write_csv(S / 'erro_provado_proposto_p14.csv'); pd.write_csv(S / 'erro_provado_dezembro_proposto_p14.csv')
+for x in ('sozinha', 'somada'): (R / x).mkdir(parents=True, exist_ok=True)
+pm.write_csv(R / 'sozinha' / cap.ERRO_PROVADO); pl.concat([mestre, pm]).write_csv(R / 'somada' / cap.ERRO_PROVADO)
+pd.write_csv(R / 'sozinha' / cap.ERRO_PROVADO_DEZEMBRO); pl.concat([mestre_dez, pd]).write_csv(R / 'somada' / cap.ERRO_PROVADO_DEZEMBRO)
+res = {'codigo': 'master 40b1275 (motor_p13)', 'camada': CAMADA,
+       'leitor': {'mensal_sozinha': cap.ler_erro_provado(R / 'sozinha').height, 'mensal_somada': cap.ler_erro_provado(R / 'somada').height,
+                  'dezembro_sozinha': cap.ler_erro_provado_dezembro(R / 'sozinha').height, 'dezembro_somada': cap.ler_erro_provado_dezembro(R / 'somada').height},
+       'tabelas': {}}
+regs = {'mensal': (mestre, cap.ler_erro_provado(R / 'somada'), pm), 'dezembro_formacao': (mestre_dez, cap.ler_erro_provado_dezembro(R / 'somada'), pd)}
+for n, tab in tabs.items():
+    res['tabelas'][n] = {}
+    for fin, (m0, m1, pp) in regs.items():
+        fix_m, _, div_m, _ = cap.erro_provado_base_inteira(tab, m0, fin)
+        fix, _, div, _ = cap.erro_provado_base_inteira(tab, m1, fin)
+        nossas = set(pp.select(K).iter_rows()); dep = {(a, b): float(v) for a, b, v in pp.select('company_id', 'ano_mes', 'depois').iter_rows()}
+        cur_m, cur = cap.aplicar_base_inteira(tab, fix_m), cap.aplicar_base_inteira(tab, fix)
+        j = cur_m.select(K + ['finalidade', 'me_documental']).join(cur.select(K + ['finalidade', 'me_documental']), on=K + ['finalidade'], suffix='_p')
+        mud = j.filter(~c('me_documental').eq_missing(c('me_documental_p')))
+        assert div.height == div_m.height and set(mud.select(K).iter_rows()) == nossas and set(mud['finalidade']) == {fin}, (n, fin, mud)
+        assert all(cap._igual(v, dep[(a, b)], cap.TOL) for a, b, v in mud.select('company_id', 'ano_mes', 'me_documental_p').iter_rows())
+        cam = {(a, b): x for a, b, x in fix.filter(c('company_id').is_in(['BR_CVM_025259', 'BR_CVM_020141'])).select('company_id', 'ano_mes', '@correcao').iter_rows()}
+        res['tabelas'][n][fin] = {'divergentes_master': div_m.height, 'divergentes_com_p14': div.height, 'fix_master': fix_m.height, 'fix_com_p14': fix.height,
+                                  'linhas_que_mudam': mud.height, 'correcoes': {f'{a} {b}': v for (a, b), v in sorted(cam.items())}}
+q = pl.concat([pm.with_columns(pl.lit('mensal').alias('registro')), pd.with_columns(pl.lit('dezembro').alias('registro'))]).with_columns(c('antes', 'depois').cast(pl.Float64))
+q = q.with_columns(efeito_pct=c('depois') / c('antes') - 1).select('registro', 'company_id', 'ano_mes', 'antes', 'depois', 'efeito_pct')
+q.write_csv(S / 'efeito_p14.csv'); (S / 'validacao_p14.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps(res, ensure_ascii=False, default=str)); print(q)
