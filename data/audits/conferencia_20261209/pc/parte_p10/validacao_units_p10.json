@@ -1,0 +1,120 @@
+{
+ "master": "5cfa6883",
+ "novas": [
+  "RNEW11",
+  "ALUP11",
+  "ENGI11",
+  "IGTI11"
+ ],
+ "tabelas": {
+  "v15_3": {
+   "unit_e_o_papel_liquido": [
+    69,
+    44
+   ],
+   "trava": [
+    63,
+    84
+   ],
+   "casos_que_mudam": 46,
+   "fora_das_cinco": 0,
+   "por_companhia": {
+    "BR_CVM_008672 liquidez_classe_unit_e_o_papel_liquido -> None": 8,
+    "BR_CVM_021490 None -> liquidez_classe_alta_acima_do_limite": 1,
+    "BR_CVM_021490 liquidez_classe_unit_e_o_papel_liquido -> None": 8,
+    "BR_CVM_021636 None -> liquidez_classe_alta_acima_do_limite": 1,
+    "BR_CVM_021636 liquidez_classe_unit_e_o_papel_liquido -> None": 9,
+    "BR_CVM_021636 None -> liquidez_classe_queda_acima_do_limite": 19
+   },
+   "conferencia_pelos_precos": [
+    {
+     "company_id": "BR_CVM_021636",
+     "unit": "RNEW11",
+     "entrega": "2011-10-14",
+     "pregoes": 2096,
+     "desvio_mediano": 0.009702319571086915,
+     "conferida": true
+    },
+    {
+     "company_id": "BR_CVM_021490",
+     "unit": "ALUP11",
+     "entrega": "2013-05-30",
+     "pregoes": 2227,
+     "desvio_mediano": 0.005109489051094873,
+     "conferida": true
+    },
+    {
+     "company_id": "BR_CVM_015253",
+     "unit": "ENGI11",
+     "entrega": "2022-08-19",
+     "pregoes": 2684,
+     "desvio_mediano": 0.005779526229529153,
+     "conferida": true
+    },
+    {
+     "company_id": "BR_CVM_008672",
+     "unit": "IGTI11",
+     "entrega": "2022-10-03",
+     "pregoes": 614,
+     "desvio_mediano": 0.007243305335780881,
+     "conferida": true
+    }
+   ]
+  },
+  "v2_24_bruta": {
+   "unit_e_o_papel_liquido": [
+    69,
+    44
+   ],
+   "trava": [
+    65,
+    86
+   ],
+   "casos_que_mudam": 46,
+   "fora_das_cinco": 0,
+   "por_companhia": {
+    "BR_CVM_008672 liquidez_classe_unit_e_o_papel_liquido -> None": 8,
+    "BR_CVM_021490 liquidez_classe_unit_e_o_papel_liquido -> None": 8,
+    "BR_CVM_021490 None -> liquidez_classe_alta_acima_do_limite": 1,
+    "BR_CVM_021636 None -> liquidez_classe_alta_acima_do_limite": 1,
+    "BR_CVM_021636 None -> liquidez_classe_queda_acima_do_limite": 19,
+    "BR_CVM_021636 liquidez_classe_unit_e_o_papel_liquido -> None": 9
+   },
+   "conferencia_pelos_precos": [
+    {
+     "company_id": "BR_CVM_021636",
+     "unit": "RNEW11",
+     "entrega": "2011-10-14",
+     "pregoes": 2096,
+     "desvio_mediano": 0.009702319571086915,
+     "conferida": true
+    },
+    {
+     "company_id": "BR_CVM_021490",
+     "unit": "ALUP11",
+     "entrega": "2013-05-30",
+     "pregoes": 2227,
+     "desvio_mediano": 0.005109489051094873,
+     "conferida": true
+    },
+    {
+     "company_id": "BR_CVM_015253",
+     "unit": "ENGI11",
+     "entrega": "2022-08-19",
+     "pregoes": 2684,
+     "desvio_mediano": 0.005779526229529153,
+     "conferida": true
+    },
+    {
+     "company_id": "BR_CVM_008672",
+     "unit": "IGTI11",
+     "entrega": "2022-10-03",
+     "pregoes": 614,
+     "desvio_mediano": 0.007243305335780881,
+     "conferida": true
+    }
+   ]
+  }
+ },
+ "pico_mb": 1446
+}

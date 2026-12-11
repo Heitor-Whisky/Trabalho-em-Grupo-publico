@@ -1,0 +1,53 @@
+"""P10 parte 2, passo 3: busca direta no texto inteiro de cada trecho (sem janela), por companhia das 14 (11 pendentes + 3 documentadas), de toda
+frase com composição explícita da unit: 'unit' ... N ação ordinária ... M ações preferenciais dentro de 300 caracteres (nos dois sentidos), e de
+frases de fim (cancelamento/extinção/descontinuidade/encerramento do programa de units, migração ao Novo Mercado, unificação). Saída:
+units_composicao_direta_p10.csv (uma linha por FRE e frase distinta) e units_fim_p10.csv."""
+import csv, json, re
+from pathlib import Path
+T = Path('C:/motor_execucoes/trava_provas_20261210'); OUT = T / 'saida_p10'
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207'); LISTA = Path('C:/motor_execucoes/coleta_fre_retomada_20261210/lista.csv')
+csv.field_size_limit(10**9)
+CU = json.loads((T / 'motor_p9m/data/live/capitalizacao/composicao_units.json').read_text('utf8'))
+alvo = {p['company_id']: p['unit'] for p in CU['pendentes']} | {u['company_id']: u['unit'] for u in CU['units']}
+tr = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+lista = [r for r in csv.DictReader(open(LISTA, encoding='utf-8', newline='')) if r['company_id'] in alvo and r['tipo_doc'] == 'FRE']
+N = r'(\d{1,2}|uma?|duas|dois|tr[eê]s|quatro|cinco|seis|oito|dez)'
+QT = N + r'\s*(?:\([^)]{1,15}\)\s*)?(?:a[cç](?:[aã]o|[oõ]es)|ON|PN\w?)\s*(ordin\w*|prefer\w*|ON|PN\w?)?'
+COMP = re.compile(r'(unit|certificado)[^.;]{0,300}?' + QT + r'[^.;]{0,120}?' + QT, re.I)
+FIM = re.compile(r'[^.]{0,300}(cancelamento|extin[cç][aã]o|descontinu|encerramento|t[eé]rmino|unifica[cç][aã]o|migra[cç][aã]o)[^.]{0,80}(units?|certificados? de dep[oó]sito)[^.]{0,300}|[^.]{0,300}(units?|certificados? de dep[oó]sito)[^.]{0,80}(cancelad|extint|descontinuad|encerrad|deixar[aã]o de|unificad|convers[aã]o de todas)[^.]{0,300}', re.I)
+def texto(b):
+    t = b.decode('utf-8', 'replace')
+    for _ in range(2):
+        t = t.replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"').replace('&amp;', '&')
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]{1,200}>', ' ', t))
+NUMS = {'um': 1, 'uma': 1, 'dois': 2, 'duas': 2, 'tres': 3, 'três': 3, 'quatro': 4, 'cinco': 5, 'seis': 6, 'oito': 8, 'dez': 10}
+def num(x): return int(x) if x.isdigit() else NUMS.get(x.lower())
+comp, fim = [], []
+for r in sorted(lista, key=lambda r: (r['company_id'], r['data_entrega'], int(r['id_rad']))):
+    i = r['id_rad']; t = tr.get(i); d = RAD / 'trechos' / i
+    if not t or not d.is_dir(): continue
+    vistos = set()
+    for f in sorted(d.iterdir()):
+        if not f.is_file(): continue
+        s = texto(f.read_bytes())
+        for m in COMP.finditer(s):
+            g = m.groups(); a, ca, b, cb = num(g[1]), (g[2] or ''), num(g[3]), (g[4] or '')
+            if not (re.match(r'(ordin|ON)', ca, re.I) or re.match(r'(ordin|ON)', cb, re.I)): continue
+            if not (re.match(r'(prefer|PN)', ca, re.I) or re.match(r'(prefer|PN)', cb, re.I)): continue
+            on, pn = (a, b) if re.match(r'(ordin|ON)', ca, re.I) else (b, a)
+            k = (on, pn, m.group(0)[:200].lower())
+            if k in vistos: continue
+            vistos.add(k)
+            comp.append({'company_id': r['company_id'], 'unit': alvo[r['company_id']], 'id_rad': i, 'ano_fre': r['ano_fre'], 'versao': r['versao'],
+                         'data_entrega': r['data_entrega'], 'arquivo': f.name, 'zip_sha256': t['zip_sha256'], 'on': on, 'pn': pn, 'frase': m.group(0)[:500]})
+        for m in FIM.finditer(s):
+            fim.append({'company_id': r['company_id'], 'unit': alvo[r['company_id']], 'id_rad': i, 'ano_fre': r['ano_fre'], 'versao': r['versao'],
+                        'data_entrega': r['data_entrega'], 'arquivo': f.name, 'zip_sha256': t['zip_sha256'], 'frase': m.group(0)[:700]})
+for nome, rows in (('units_composicao_direta_p10.csv', comp), ('units_fim_p10.csv', fim)):
+    with open(OUT / nome, 'w', encoding='utf-8', newline='') as h:
+        w = csv.DictWriter(h, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+import collections
+for cid in sorted(alvo):
+    cs = [x for x in comp if x['company_id'] == cid]; fs = [x for x in fim if x['company_id'] == cid]
+    pares = collections.Counter((x['on'], x['pn']) for x in cs)
+    print(cid, alvo[cid], 'comp', dict(pares), 'primeira', min((x['data_entrega'] for x in cs), default=None), '| fim', len(fs), min((x['data_entrega'] for x in fs), default=None))
