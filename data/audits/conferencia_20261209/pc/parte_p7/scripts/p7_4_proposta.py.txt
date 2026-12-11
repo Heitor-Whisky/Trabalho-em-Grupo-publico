@@ -1,0 +1,198 @@
+"""P7, passo 4: as 7 linhas mensais da 008605 de 2016-07 a 2017-01 no esquema do erro_provado.csv (camada conferencia_p7_20261211), a validação com o
+código do master público c6e9c0c1 (motor_p6m), o efeito na trava da liquidez e a variante do critério b2 pedida (item 3), medida nas duas leituras da
+COTAHIST (só lote padrão e todos os mercados).
+- quantidade do documento: 69.448 ON / 138.896 PN (grupamento 30:1 de 27/04/2016) até 2016-09; 80.448 / 160.896 a partir de 2016-10 (aumento de 14/10/2016);
+- depois = antes + soma nas classes de (quantidade do documento - quantidade da linha) x preço da classe na linha (p_classe; sem ele, me_classe/q_classe);
+- antes = me_documental mensal da v15.3; a 2.24 bruta é comparada.
+Só leitura do motor; saídas em saida_p7."""
+import csv, hashlib, json, sys
+from datetime import date
+from pathlib import Path
+import polars as pl, psutil
+
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p7'; R = S / 'rascunho'; R.mkdir(exist_ok=True)
+MOTOR = B / 'motor_p6m'
+sys.path.insert(0, str(MOTOR))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(MOTOR.resolve())
+from marketdata.live import capitalizacao as cap  # noqa: E402
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+CAMADA = 'conferencia_p7_20261211'
+CIA = 'BR_CVM_008605'
+MESES = ['2016-07', '2016-08', '2016-09', '2016-10', '2016-11', '2016-12', '2017-01']
+GRUP = {'ON': 69448.0, 'PN': 138896.0}; AUM = {'ON': 80448.0, 'PN': 160896.0}
+K = ['company_id', 'ano_mes']; TRAVA = ('liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite')
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+
+# --- documentos: as versões do FRE ref 2016 entregues até cada mês (trechos da coleta local, sem pedido ao RAD) e o FRE 62235 v4 dos dados abertos
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207')
+tr = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+VERS = {}
+for i, v in (('56855', 1), ('60109', 2), ('61611', 3)):
+    shas = json.loads(tr[i]['trechos_sha256'])
+    nome = next(n for n in shas if n.endswith('.fre__CapitalSocial.xml'))
+    assert sha256(RAD / 'trechos' / i / nome) == shas[nome], nome
+    assert int(tr[i]['versao_pacote']) == v
+    VERS[i] = {'versao': v, 'entrega': tr[i]['data_entrega_lista'], 'zip_sha256': tr[i]['zip_sha256'], 'trecho': nome, 'trecho_sha256': shas[nome]}
+FRE16 = Path('C:/motor_execucoes/fre_capital_20261207/fre_cia_aberta_2016.zip'); FRE16_SHA = sha256(FRE16)
+fv = json.loads((S / 'fre_versoes_008605.json').read_text('utf8'))
+for i in VERS:  # a leitura do passo 2 (p7_2_linhas.py) conferida aqui: o que cada versão diz
+    VERS[i]['capital'] = [(x['tipo'], x['data'][:10], x['on'], x['pn']) for x in fv[i]['capital']]
+    ev = fv[i]['eventos_qtd']  # 17.3: antes e depois de cada evento, na ordem do trecho (2015-04-29, 2016-04-27)
+    VERS[i]['grupamento_27_04_2016'] = '2016-04-27T00:00:00' in fv[i]['eventos_datas'] and ev[6:12] == ['2083440', '4166880', '6250320', '69448', '138896', '208344']
+    ev_shas = json.loads(tr[i]['trechos_sha256']); ev_nome = next(n for n in ev_shas if n.endswith('DesdobramentoGrupamentoBonificacao.xml'))
+    assert sha256(RAD / 'trechos' / i / ev_nome) == ev_shas[ev_nome] == fv[i]['sha_eventos']
+    VERS[i]['trecho_17_3'] = ev_nome; VERS[i]['trecho_17_3_sha256'] = ev_shas[ev_nome]
+# v1 (25/05/2016): o 17.3 traz o grupamento com 69.448/138.896 depois; no quadro do capital, 69.448/138.896 em 27/04/2016 vêm com o código de tipo 4
+# e o integralizado (tipo 3) segue com 2.083.440/4.166.880 de 29/04/2015. v2 (20/10/2016) é a primeira com o integralizado novo.
+assert all(VERS[i]['grupamento_27_04_2016'] for i in VERS)
+assert ('4', '2016-04-27', '69448', '138896') in VERS['56855']['capital'] and ('3', '2015-04-29', '2083440', '4166880') in VERS['56855']['capital']
+assert ('3', '2016-04-27', '69448', '138896') in VERS['60109']['capital'] and ('3', '2016-10-14', '80448', '160896') in VERS['60109']['capital']
+assert VERS['56855']['entrega'] == '2016-05-25' and VERS['60109']['entrega'] == '2016-10-20'
+
+def doc_do_mes(am):
+    """O FRE ref 2016 mais recente entregue até o fim do mês e a quantidade que ele dá."""
+    y, m = int(am[:4]), int(am[5:]); fim = date(y + (m == 12), m % 12 + 1, 1)
+    ids = [i for i in VERS if date.fromisoformat(VERS[i]['entrega']) < fim]
+    i = max(ids, key=lambda x: VERS[x]['versao'])
+    q = AUM if am >= '2016-10' else GRUP
+    return i, q
+
+tabs = {n: pl.read_parquet(p) for n, p in TAB.items()}
+linha = {n: {r['ano_mes']: r for r in t.filter((c('company_id') == CIA) & (c('finalidade') == 'mensal')).iter_rows(named=True)} for n, t in tabs.items()}
+dez = {n: t.filter((c('company_id') == CIA) & (c('finalidade') == 'dezembro_formacao') & (c('ano_mes') == '2016-12'))['me_documental'][0] for n, t in tabs.items()}
+
+def qtd(v):
+    return f'{round(v):,}'.replace(',', '.')
+
+prop, quadro = [], []
+for am in MESES:
+    l, l24 = linha['v15_3'][am], linha['v2_24_bruta'][am]
+    i, Q = doc_do_mes(am)
+    antes = l['me_documental']; delta = 0.0; partes, classes = [], []
+    for k, qn in Q.items():
+        ql = l['q_' + k]
+        preco, origem = (l['p_' + k], f'p_{k}') if l.get('p_' + k) is not None else (l['me_' + k] / ql, f'me_{k}/q_{k} (a linha não traz preço próprio da {k})')
+        assert abs(qn - ql) >= 1
+        delta += (qn - ql) * preco
+        partes.append(f'{k}: a linha tem {qtd(ql)}, o documento dá {qtd(qn)}')
+        classes.append({'classe': k, 'q_linha': ql, 'q_documento': qn, 'preco': preco, 'origem_preco': origem})
+    depois = antes + delta; rel = delta / antes
+    v = VERS[i]
+    if am >= '2016-10':
+        efeito = ('aumento de capital por subscrição particular deliberado pelo conselho em 14/10/2016 (11.000 ON e 22.000 PN, R$ 758,57 por ação, integralizado '
+                  'com crédito da controladora), que o FRE dá como capital integralizado em 14/10/2016: 80.448 ON e 160.896 PN; a ata de homologação não foi lida '
+                  '(está no RAD); os avisos de subscrição e sobras de 21/11 e 30/11/2016 (IPE) não mudam o total emitido, e o capital social realizado do '
+                  'DFP 2016 (32.702.582 = 48.319.313 + 25.032.810 - 40.649.541 da redução de 21/12/2016) mostra o aumento até 31/12')
+    else:
+        efeito = ('grupamento de 30 ações em 1 aprovado na AGO/E de 27/04/2016 (FRE 17.3: 2.083.440 ON e 4.166.880 PN para 69.448 e 138.896, o mesmo fator nas '
+                  'duas classes); a B3 marca EG no ESPECI do fracionário a partir de 28/04/2016')
+    documento = (f"FRE ref 2016 v{v['versao']} (RAD {i}, entregue {v['entrega']}), trechos {v['trecho']} e {v['trecho_17_3']} (coleta local {RAD.as_posix()}/trechos/{i}, sem pedido ao RAD) | "
+                 f"FRE 62235 v4 (entregue 2017-02-01), tabelas capital_social e capital_social_desdobramento de {FRE16.as_posix()} (dados abertos da CVM) | "
+                 f"sha256 na ordem: zip do RAD {i}, trecho do capital, trecho do 17.3, fre_cia_aberta_2016.zip")
+    shas = f"{v['zip_sha256']} | {v['trecho_sha256']} | {v['trecho_17_3_sha256']} | {FRE16_SHA}"
+    onde = ('no 17.3 (grupamento de 27/04/2016 com 69.448 ON e 138.896 PN depois) e no quadro do capital (69.448/138.896 em 27/04/2016, com o código de tipo 4; '
+            'o integralizado do quadro segue com 2.083.440/4.166.880 de 29/04/2015 nessa versão)' if i == '56855' else
+            'no quadro do capital integralizado (69.448/138.896 em 27/04/2016 e 80.448/160.896 em 14/10/2016) e no 17.3')
+    mot = (f'quantidade_desmentida_pelo_documento (conferência P7): ' + '; '.join(partes) + f'. O FRE ref 2016 v{v["versao"]}, entregue em {v["entrega"]}, '
+           f'já trazia a quantidade nova no fim de {am}, {onde}; data efetiva: {efeito}. O FRE 62235 v4 traz as mesmas quantidades. A linha mantém a quantidade de antes '
+           f'do grupamento (2.083.440 ON e 4.166.880 PN) com o preço de depois. O depois troca a quantidade das classes e mantém o preço de cada uma na linha; '
+           f'variação {rel:+.4%}.')
+    prop.append({'company_id': CIA, 'ano_mes': am, 'antes': repr(antes), 'depois': repr(depois), 'documento': documento, 'sha256': shas, 'motivo': mot, 'camada': CAMADA})
+    quadro.append({'company_id': CIA, 'ano_mes': am, 'fre_do_mes': f"{i} v{v['versao']} ({v['entrega']})", 'antes_v15_3': antes, 'antes_2_24': l24['me_documental'],
+                   'antes_igual_nas_tabelas': abs(l24['me_documental'] / antes - 1) <= cap.TOL, 'depois': depois, 'variacao': rel,
+                   'classes_corrigidas': json.dumps(classes, ensure_ascii=False)})
+p = pl.DataFrame(prop); p.write_csv(S / 'erro_provado_proposto_p7.csv')
+q = pl.DataFrame(quadro)
+dep = dict(p.select('ano_mes', c('depois').cast(pl.Float64)).iter_rows())
+# conferências cruzadas: 2016-07 = 208.344 x 28,50; 2016-12 mensal corrigida = dezembro_formacao 2016-12 (já no FRE 62235)
+assert abs(dep['2016-07'] - 5937804.0) < 1e-6, dep['2016-07']
+assert all(cap._igual(dep['2016-12'], dez[n], cap.TOL) for n in tabs), (dep['2016-12'], dez)
+
+res = {'master': 'c6e9c0c1 (motor_p6m)', 'camada': CAMADA, 'linhas': p.height, 'fre_versoes': VERS, 'fre_cia_aberta_2016_sha256': FRE16_SHA,
+       'conferencias_cruzadas': {'2016-07': dep['2016-07'], '2016-12_mensal_corrigida': dep['2016-12'], '2016-12_dezembro_formacao': dez}}
+mestre = cap.ler_erro_provado(MOTOR / 'data/live/capitalizacao')
+res['registro_master'] = mestre.height
+assert mestre.filter(c('company_id') == CIA).height == 0
+(R / 'sozinha').mkdir(exist_ok=True); (R / 'somada').mkdir(exist_ok=True)
+p.write_csv(R / 'sozinha' / cap.ERRO_PROVADO); pl.concat([mestre, p]).write_csv(R / 'somada' / cap.ERRO_PROVADO)
+res['leitor_sozinha'] = cap.ler_erro_provado(R / 'sozinha').height
+reg = cap.ler_erro_provado(R / 'somada'); res['leitor_somada'] = reg.height
+assert res['leitor_sozinha'] == 7 and res['leitor_somada'] == mestre.height + 7
+regra, conf = lc.ler_regra(MOTOR / 'data/live/capitalizacao'), lc.ler_conferidas(MOTOR / 'data/live/capitalizacao')
+res['conferidas_master'] = len(conf)
+nossas = set((CIA, m) for m in MESES)
+res['tabelas'] = {}
+for n, tab in tabs.items():
+    fix_m, _, div_m, _ = cap.erro_provado_base_inteira(tab, mestre)
+    fix, ja, div, futuro = cap.erro_provado_base_inteira(tab, reg)
+    assert div.height == div_m.height, f'{n}: divergência nova {div.join(div_m, on=K, how="anti")}'
+    f_n = fix.filter((c('company_id') == CIA))
+    assert set(f_n.select(K).iter_rows()) == nossas and f_n['@correcao'].str.ends_with(CAMADA).all()
+    cur = cap.aplicar_base_inteira(tab, f_n)
+    erro = [r['ano_mes'] for r in cur.filter((c('company_id') == CIA) & c('correcao_base_inteira').is_not_null()).iter_rows(named=True)
+            if cap._igual(r['me_documental'], dep[r['ano_mes']], cap.TOL) is False]
+    assert not erro, erro
+    classes = pl.read_parquet(B / f'saida_p4/classes_{n}.parquet')
+    dec_m = set(fix_m.select(K).iter_rows()); dec_p7 = dec_m | nossas
+    out, chaves = {}, {}
+    for nome, dec in (('sem_registro', frozenset()), ('master', frozenset(dec_m)), ('master_e_p7', frozenset(dec_p7))):
+        _, cs = lc.decisoes(classes, regra, dec, conf)
+        t = cs.filter(c('caso').is_in(TRAVA))
+        out[nome] = dict(t.group_by('caso').len().sort('caso').rows()) | {'total': t.height}
+        chaves[nome] = set(t.select(K).iter_rows())
+    out['p7_saem'] = sorted(f'{a} {b}' for a, b in chaves['master'] - chaves['master_e_p7'])
+    out['p7_entram'] = sorted(f'{a} {b}' for a, b in chaves['master_e_p7'] - chaves['master'])
+    assert not out['p7_entram']
+    out['linhas_008605_na_trava_master'] = sorted(b for a, b in chaves['master'] if a == CIA)
+    out['divergentes_master'] = div_m.height; out['aplica_p7'] = f_n.height; out['ja_na_base'] = ja.filter(c('company_id') == CIA).height
+    res['tabelas'][n] = out
+    res['tabelas'][n]['_trava_master'] = sorted(chaves['master'])
+
+# --- item 3: a variante do b2 nas linhas b2 da trava de hoje; as linhas b2 vêm da P4/P4c (as conferidas só tiram linhas da trava, então as b2 de hoje são subconjunto)
+q4c = pl.read_csv(B / 'saida_p4c/quadro_p4c.csv', infer_schema_length=0)
+cot = pl.read_csv(S / 'cotahist_2016_mtig.csv', infer_schema_length=0).with_columns(c('totneg').cast(pl.Int64))
+var = []
+for n in tabs:
+    hoje = set(map(tuple, res['tabelas'][n]['_trava_master']))
+    cand = q4c.filter(pl.struct(K).map_elements(lambda s: (s['company_id'], s['ano_mes']) in hoje, return_dtype=pl.Boolean) & (c('meses') == '1')
+                      & c('fica_porque').str.starts_with('evento no FRE'))
+    assert cand.select(K).rows() == [(CIA, '2016-05')], cand.select(K).rows()
+    for r in cand.iter_rows(named=True):
+        ev = date(2016, 4, 27); fim = date(2016, 6, 1)
+        i_mesmo_fator = (2083440 / 69448 == 4166880 / 138896 == 30)
+        depois_ev = cot.filter((c('data') > str(ev)) & (c('data') < str(fim)) & (c('totneg') > 0))
+        lote = depois_ev.filter(c('tpmerc') == '010'); todos = depois_ev
+        iii = linha[n][r['ano_mes']]['q_ON'] == 2083440 and linha[n][r['ano_mes']]['q_PN'] == 4166880
+        outros = [k for k in ('a_fator_1', 'c_tipo_isin', 'd_sem_unit', 'e_quantidade_do_documento', 'f_sem_marcador_depois_do_documento', 'h_direito_sem_multiplo',
+                              'sem_outra_falha_na_conferencia_O') if r[k] != 'true']
+        var.append({'tabela': n, 'company_id': r['company_id'], 'ano_mes': r['ano_mes'], 'i_mesmo_fator_nas_classes': i_mesmo_fator,
+                    'ii_sem_negocio_depois_do_evento_lote_padrao': lote.height == 0, 'ii_sem_negocio_depois_do_evento_todos_os_mercados': todos.height == 0,
+                    'negocios_depois_do_evento': '; '.join(f"{x['data']} {x['codneg']} {x['especi']} {x['preult']}" for x in todos.iter_rows(named=True)),
+                    'iii_quantidade_de_antes': iii, 'outros_criterios_que_falham': ','.join(outros),
+                    'sai_lendo_so_lote_padrao': i_mesmo_fator and lote.height == 0 and iii and not outros,
+                    'sai_lendo_todos_os_mercados': i_mesmo_fator and todos.height == 0 and iii and not outros,
+                    # leitura larga: a quantidade de antes (iii) dispensa o critério e (a quantidade desmentida pelo FRE com o grupamento é a própria situação da variante)
+                    'sai_se_iii_dispensa_e_lote_padrao': i_mesmo_fator and lote.height == 0 and iii and set(outros) <= {'e_quantidade_do_documento'},
+                    'sai_se_iii_dispensa_e_todos_os_mercados': i_mesmo_fator and todos.height == 0 and iii and set(outros) <= {'e_quantidade_do_documento'},
+                    'referencia_da_trava': f"{r['referencia']} (preult do lote padrão, mercado 010; o fracionário de 27/04 fechou a 1,01)"})
+v = pl.DataFrame(var); v.write_csv(S / 'variante_b2_p7.csv')
+res['variante_b2'] = var
+for n in tabs: res['tabelas'][n].pop('_trava_master')
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+q.write_csv(S / 'quadro_p7.csv')
+(S / 'validacao_p7.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), encoding='utf8')
+pl.Config.set_tbl_width_chars(250); pl.Config.set_tbl_rows(20)
+print(q.drop('classes_corrigidas'))
+print(json.dumps({k: v for k, v in res.items() if k not in ('tabelas', 'fre_versoes', 'variante_b2')}, ensure_ascii=False, default=str))
+for n, t in res['tabelas'].items(): print(n, t)
+for x in var: print({k: y for k, y in x.items() if k != 'negocios_depois_do_evento'})

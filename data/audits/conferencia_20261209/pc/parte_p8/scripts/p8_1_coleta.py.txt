@@ -1,0 +1,74 @@
+"""P8, passo 1: junta o que é preciso para as 31 candidatas sem registro (saltos_persistentes_candidatos.csv, pedido P8), só leitura:
+- linhas mensais das companhias nas duas tabelas (v15.3 e 2.24 bruta), a série inteira;
+- FRE dos dados abertos 2010-2026 (última versão de cada ano): cadastro, capital_social, capital_social_desdobramento (17.3);
+- eventos da B3 (eventos_b3_20261207_cortado);
+- COTAHIST 2009-2026 lida em texto (layout da B3), todas as séries dos emissores, lote padrão e fracionário, com FATCOT e ESPECI.
+Grava em saida_p8/coleta. Dados não confiáveis: só zipfile/csv/texto."""
+import csv, hashlib, io, json, zipfile
+from datetime import date
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p8'; O = S / 'coleta'; O.mkdir(parents=True, exist_ok=True)
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+FRE = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre'); EVB3 = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/eventos_b3_20261207_cortado')
+COT = Path('C:/motor_execucoes/cotahist_20261208')
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
+    return h.hexdigest()
+cand = pl.read_csv(S / 'saltos_persistentes_candidatos.csv', infer_schema_length=0)
+c31 = cand.filter((c('mes_no_registro') == 'False') & (c('prev_no_registro') == 'False'))
+assert c31.height == 31
+c31.write_csv(S / 'candidatas_31.csv')
+cias = sorted(set(c31['company_id']))
+sha = {}
+for n, p in TAB.items():
+    pl.read_parquet(p).filter(c('company_id').is_in(cias)).write_parquet(O / f'linhas_{n}.parquet')
+cvm = {cid: cid.split('_')[-1] for cid in cias}
+fre = {'documentos': [], 'capital_social': [], 'capital_social_desdobramento': [], 'capital_social_desdobramento_classe_acao': []}
+for ano in range(2010, 2027):
+    zp = FRE / f'fre_cia_aberta_{ano}.zip'; sha[zp.name] = sha256(zp)
+    z = zipfile.ZipFile(zp)
+    ler = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';')  # noqa: E731
+    docs = {}
+    for r in ler(f'fre_cia_aberta_{ano}.csv'):
+        cd = r['CD_CVM'].zfill(6)
+        cid = next((k for k, v in cvm.items() if v == cd), None)
+        if cid:
+            docs[r['ID_DOC']] = cid
+            fre['documentos'].append({'company_id': cid, 'ano_zip': ano, 'id_doc': r['ID_DOC'], 'versao': r['VERSAO'], 'dt_receb': r['DT_RECEB']})
+    for t in list(fre)[1:]:
+        nm = f'fre_cia_aberta_{t}_{ano}.csv'
+        if nm not in z.namelist(): continue
+        for r in ler(nm):
+            if r['ID_Documento'] in docs:
+                fre[t].append({'company_id': docs[r['ID_Documento']], 'ano_zip': ano, **{k: v for k, v in r.items() if k not in ('CNPJ_Companhia', 'Nome_Companhia')}})
+(O / 'fre.json').write_text(json.dumps(fre, ensure_ascii=False, indent=1), 'utf8')
+ev = pl.read_parquet(EVB3 / 'eventos_acoes.parquet'); em = pl.read_parquet(EVB3 / 'emissores.parquet')
+for p in (EVB3 / 'eventos_acoes.parquet', EVB3 / 'emissores.parquet'): sha[p.name] = sha256(p)
+em_c = em.filter(c('company_id').is_in(cias)).select('company_id', 'code')
+# as três sem código na lista da B3: a raiz achada pelo nome curto da COTAHIST (cotahist_vista_2010_2026.parquet), conferida com o nome do FRE
+EXTRA = {'BR_CVM_005983': 'SJOS', 'BR_CVM_009857': 'QGNP', 'BR_CVM_017493': 'CPTP'}  # TECEL S JOSE (Fiação e Tecelagem São José), QGN PARTIC, CAPITALPART
+em_c = pl.concat([em_c, pl.DataFrame({'company_id': list(EXTRA), 'code': list(EXTRA.values())})])
+em_c.write_csv(O / 'emissores.csv')
+codes = set(em_c['code'].to_list())
+ev.filter(c('code').is_in(codes)).join(em_c, on='code').write_csv(O / 'eventos_b3.csv')
+# os emissores também pelas séries das tabelas (a raiz de 4 letras do ISIN do código), caso a B3 não liste
+regs = []
+for a in range(2009, 2027):
+    zp = COT / f'COTAHIST_A{a}.ZIP'; sha[zp.name] = sha256(zp)
+    z = zipfile.ZipFile(zp)
+    for n in z.namelist():
+        for ln in io.TextIOWrapper(z.open(n), encoding='latin-1'):
+            if ln[:2] != '01' or ln[12:16] not in codes: continue
+            regs.append({'data': date(int(ln[2:6]), int(ln[6:8]), int(ln[8:10])), 'codbdi': ln[10:12], 'codneg': ln[12:24].strip(), 'tpmerc': ln[24:27],
+                         'especi': ln[39:49].strip(), 'preult': int(ln[108:121]) / 100, 'totneg': int(ln[147:152]), 'quatot': int(ln[152:170]),
+                         'fatcot': int(ln[210:217]), 'codisi': ln[230:242].strip()})
+    print(a, len(regs), flush=True)
+pl.DataFrame(regs).write_parquet(O / 'cotahist_emissores.parquet')
+(O / 'sha256.json').write_text(json.dumps(sha, indent=1), 'utf8')
+print('cias', len(cias), 'codes', sorted(codes), 'sem code', sorted(set(cias) - set(em_c['company_id'])))
+print({t: len(v) for t, v in fre.items()})
