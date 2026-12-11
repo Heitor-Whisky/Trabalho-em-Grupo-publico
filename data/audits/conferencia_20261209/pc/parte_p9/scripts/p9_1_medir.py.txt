@@ -1,0 +1,90 @@
+"""P9 (tópico 008605): mede o PR 49 do público (claude/antes-com-antes-20261211, fb37a1bd, em motor_p9) contra o master (5cfa6883, em motor_p9m).
+Só leitura, sem RAD. Passos:
+1. cotações novas: ler_cotahist do branch sobre os 18 zips COTAHIST 2009-2026 de C:/motor_execucoes/cotahist_20261208 (lote padrão 010 e fracionário
+   020 só com marcador EG/EB/EC); confere que o lote padrão é igual às cotações antigas (o parquet da P1, lido do mesmo modo pelo master) e conta os
+   pregões do fracionário com marcador e os emissores.
+2. liquidez da classe (medir + decisoes) nas duas tabelas, em três estados: A = master, conferidas do master, cotações antigas; B = branch, conferidas
+   do branch, cotações antigas; C = branch, conferidas do branch, cotações novas. Dois estados de diagnóstico para separar as causas: C0 = C com as
+   conferidas do master (a 008605 2016-05 sem a entrada nova) e Cx = C com antes_com_antes desligada (só o marcador do fracionário).
+3. as linhas que mudam (valor, origem, caso) de A para B e de B para C, com a causa. Nada é gravado no motor nem em data/live."""
+import glob, hashlib, importlib.util, json, sys
+from pathlib import Path
+import polars as pl, psutil
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p9'; S.mkdir(exist_ok=True)
+
+
+def carregar(pasta, nome):
+    sys.path.insert(0, str(pasta))
+    spec = importlib.util.spec_from_file_location(nome, pasta / 'marketdata/live/liquidez_classe.py')
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); sys.path.pop(0)
+    r = pasta / 'data/live/capitalizacao'
+    return m, m.ler_regra(r), m.ler_conferidas(r), m.ler_units(r)
+
+
+lm, regra_m, conf_m, units_m = carregar(B / 'motor_p9m', 'lc_master')
+lb, regra_b, conf_b, units_b = carregar(B / 'motor_p9', 'lc_branch')
+assert regra_m == regra_b and units_m == units_b
+zips = sorted(glob.glob('C:/motor_execucoes/cotahist_20261208/COTAHIST_A20*.ZIP')); assert len(zips) == 18
+nova = lb.ler_cotahist(zips)
+nova.write_parquet(S / 'cotahist_2009_2026_com_fracionario.parquet')
+antiga = lm.ler_cotacoes(B / 'saida_p1/cotahist_vista_especi_2009_2026.parquet')
+k = list(antiga.columns)
+vista = nova.filter(c('mercado') == '010').select(k)
+frac = nova.filter(c('mercado') == '020')
+res = {'master': '5cfa6883', 'branch': 'fb37a1bd', 'zips': {Path(z).name: hashlib.sha256(Path(z).read_bytes()).hexdigest() for z in zips},
+       'conferidas': {'master': len(conf_m), 'branch': len(conf_b)},
+       'cotacoes': {'antigas': antiga.height, 'novas': nova.height, 'lote_padrao_igual_as_antigas': vista.sort(k).equals(antiga.sort(k)),
+                    'fracionario_com_marcador': frac.height, 'fracionario_emissores': frac['codisi'].str.slice(2, 4).n_unique(),
+                    'fracionario_por_marcador': dict(sorted(frac.with_columns(m=c('especi').map_elements(lb.marcador_de_evento, return_dtype=pl.String))
+                                                            .group_by('m').len().iter_rows())),
+                    'fracionario_por_ano': dict(sorted((str(a), n) for a, n in frac.group_by(c('data').dt.year()).len().iter_rows()))}}
+frac.write_csv(S / 'fracionario_com_marcador.csv')
+print(json.dumps(res['cotacoes'], ensure_ascii=False), flush=True)
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']
+K = ['company_id', 'ano_mes']; KC = K + ['classe']
+orig_aca = lb.antes_com_antes
+ESTADOS = {'A': (lm, conf_m, antiga, True), 'B': (lb, conf_b, antiga, True), 'C': (lb, conf_b, nova, True), 'C0': (lb, conf_m, nova, True), 'Cx': (lb, conf_b, nova, False)}
+res['tabelas'] = {}
+mud = []
+for nome, cam in TAB.items():
+    tab = pl.read_parquet(cam)
+    out = {}
+    for e, (mod, conf, cot, regra_nova) in ESTADOS.items():
+        lb.antes_com_antes = orig_aca if regra_nova else (lambda *a, **kw: False)
+        classes, _ = mod.medir(tab, cot, regra_m, units_m)
+        fix, casos = mod.decisoes(classes, regra_m, conferidas=conf)
+        out[e] = (classes, casos)
+        classes.write_parquet(S / f'classes_{nome}_{e}.parquet'); casos.write_parquet(S / f'casos_{nome}_{e}.parquet')
+    lb.antes_com_antes = orig_aca
+    r = {}
+    for e, (cl, ca) in out.items():
+        t = ca.filter(c('caso').is_in(TRAVA))
+        r[e] = {'trava': dict(sorted(t.group_by('caso').len().iter_rows())), 'trava_linhas': t.height,
+                'origem': dict(sorted((str(o), n) for o, n in cl.group_by('origem').len().iter_rows()))}
+    # mudanças por classe e por caso
+    def comp(a, b):
+        ca, cb = out[a][0].select(*KC, 'origem', 'preco_novo'), out[b][0].select(*KC, 'origem', 'preco_novo')
+        j = ca.join(cb, on=KC, how='full', coalesce=True, suffix='_b')
+        jc = j.filter(~(c('origem').eq_missing(c('origem_b')) & c('preco_novo').eq_missing(c('preco_novo_b'))))
+        ka, kb = out[a][1].select(*K, 'caso'), out[b][1].select(*K, 'caso')
+        jk = ka.join(kb, on=K, how='full', coalesce=True, suffix='_b').filter(~c('caso').eq_missing(c('caso_b')))
+        return jc, jk
+    for a, b in (('A', 'B'), ('B', 'C'), ('B', 'Cx'), ('Cx', 'C'), ('C0', 'C')):
+        jc, jk = comp(a, b)
+        r[f'{a}_para_{b}'] = {'classes_que_mudam': jc.height, 'linhas_classes': jc.select(K).unique().height, 'casos_que_mudam': jk.height,
+                              'casos': sorted(f"{x['company_id']} {x['ano_mes']}: {x['caso']} -> {x['caso_b']}" for x in jk.iter_rows(named=True))}
+        mud.append(jc.with_columns(pl.lit(nome).alias('tabela'), pl.lit(f'{a}_para_{b}').alias('comparacao'))
+                   .join(jk.select(*K, 'caso', 'caso_b'), on=K, how='left'))
+    for cia, am in (('BR_CVM_008605', '2016-05'), ('BR_CVM_011223', '2016-01'), ('BR_CVM_011223', '2016-02')):
+        r[f'{cia} {am}'] = {e: (out[e][1].filter((c('company_id') == cia) & (c('ano_mes') == am))['caso'].to_list(),
+                               out[e][0].filter((c('company_id') == cia) & (c('ano_mes') == am)).select('classe', 'origem', 'preco_novo').rows()) for e in out}
+    r['011223_2016_na_trava'] = {e: sorted(out[e][1].filter((c('company_id') == 'BR_CVM_011223') & c('ano_mes').str.starts_with('2016') & c('caso').is_in(TRAVA))['ano_mes'].to_list()) for e in out}
+    res['tabelas'][nome] = r
+    print(nome, json.dumps({k2: v for k2, v in r.items() if 'para' in k2}, ensure_ascii=False, default=str), flush=True)
+pl.concat(mud, how='diagonal_relaxed').write_csv(S / 'mudancas_p9.csv')
+res['pico_MB'] = round(psutil.Process().memory_info().peak_wset / 2**20, 1)
+(S / 'p9_1_resultado.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps({k2: v for k2, v in res.items() if k2 != 'zips'}, ensure_ascii=False, indent=1, default=str))
