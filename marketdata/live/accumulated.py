@@ -141,7 +141,9 @@ def curated(tables: list, documents: pl.DataFrame, rules: list, rule: dict) -> p
     evidence date is on or before the filing date of the row's document: then the guard reads the row as the controls leave it. A rule whose evidence
     came later is not applied (the guard keeps one verdict per filing date, and the row was read as filed until the evidence; it is listed, for the
     conference). Decision of the researcher of 11/12/2026 ("Pode corrigir a trava"), after conference P5c: the restricted ITR 3T26 of 004448 (document
-    162721) still decided its first quarter."""
+    162721) still decided its first quarter. A row without a value is left empty, as the controls do (precondition). Limits: what the controls do by
+    equation (assets = liabilities + equity) or by the owners equal to the total without non-controlling interest is not seen (conference P6: 25 and 29
+    rows), and the rows of a document of an earlier run are only as the controls leave them when the preparation redoes its controls."""
     approved = [r for r in rules if r.get("review_status") == "approved" and r["match"].get("statement_type") in rule["statements"]]
     if not approved:
         return pl.DataFrame(schema=CURATED_COLUMNS)
@@ -164,7 +166,8 @@ def curated(tables: list, documents: pl.DataFrame, rules: list, rule: dict) -> p
             if any(r.get(k) != v for k, v in match.items() if k in r):
                 continue
             action = c.get("action", "correct")
-            if action in EMPTIED or Decimal(str(c["expected_normalized_value"])) != Decimal(str(r["analytic_value"])):
+            if (action in EMPTIED or r["analytic_value"] is None
+                    or Decimal(str(c["expected_normalized_value"])) != Decimal(str(r["analytic_value"]))):
                 after = None  # the controls leave it empty, as they do when the value is not the one the rule expects
             else:
                 after = float(Decimal(str(c["corrected_value"]))) if "corrected_value" in c else r["analytic_value"] * float(Decimal(str(c["factor"])))

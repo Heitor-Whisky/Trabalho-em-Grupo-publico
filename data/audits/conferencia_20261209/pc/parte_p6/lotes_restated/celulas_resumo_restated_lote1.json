@@ -1,0 +1,11 @@
+{
+ "restated": {
+  "particoes": 19,
+  "celulas": 142884,
+  "mudam_por_particao": {
+   "BR_CVM_010960|rodada4": 34,
+   "BR_CVM_004448|p5c_com": 2
+  }
+ },
+ "pico_mb": 2850
+}

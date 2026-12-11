@@ -1,0 +1,52 @@
+{
+ "motor": "C:\\motor_execucoes\\trava_provas_20261210\\motor_p6",
+ "regra": {
+  "version": "acumulado_contraditado_20261209",
+  "statements": [
+   "DRE"
+  ],
+  "mirror_tolerance": 0.05,
+  "factor": 1000,
+  "factor_tolerance": 0.05,
+  "floor": 1000000.0,
+  "confirm_tolerance": 0.05,
+  "restated_row_decides": true,
+  "first_quarter": true,
+  "curated_rules_first": true
+ },
+ "regras_no_catalogo": 130697,
+ "regras_vivas": 47,
+ "linhas_itr": 393217,
+ "regras_curadas": {
+  "linhas": 4196,
+  "aplicadas": 4154,
+  "vazias": 1874,
+  "prova_depois_da_entrega": 42,
+  "por_acao": {
+   "correct|false": 40,
+   "correct|true": 2280,
+   "mark_not_reported_window|true": 1049,
+   "restrict|false": 2,
+   "restrict|true": 825
+  },
+  "regras_de_janela_zero": 283,
+  "linhas_com_mais_de_uma_regra": 0,
+  "companhias": 76
+ },
+ "pr": {
+  "versao": "acumulado_contraditado_20261209-5822d7f7bf26",
+  "contradicted": 11,
+  "first_quarter": 71
+ },
+ "pr_sem_chave": {
+  "versao": "acumulado_contraditado_20261209-e9cd37c7c7d4",
+  "contradicted": 11,
+  "first_quarter": 156
+ },
+ "pr_todas_aplicadas": {
+  "versao": "acumulado_contraditado_20261209-d5a30a3d322d",
+  "contradicted": 9,
+  "first_quarter": 71
+ },
+ "pico_mb": 1781
+}

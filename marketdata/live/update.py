@@ -445,14 +445,17 @@ ACCUMULATED = Path("data/live/acumulado_contraditado.json")  # marketdata/live/a
 
 
 def _curated_rules(root: Path) -> list:
-    """The curated rules the preparation reads (marketdata/live/vintage.py, ``release_catalog``): those of the v17 catalog and those of the live updates. A
-    catalog that is not in the folder (the public repository) leaves only the live ones."""
-    from marketdata.live import vintage
+    """The curated rules the controls of the preparation apply (marketdata/live/vintage.py, ``release_catalog``; marketdata/live/ingest.py,
+    ``CONTROL_RULES``): those of the v17 catalog and those of the live updates; the mechanical zero windows (D4, D11) only with their key in the policy, as
+    marketdata/services/accounting_controls.py does. Without the catalog it stops: the live rules alone would bring back, without warning, the rows the
+    catalog corrects (86 pairs of the first quarter in a different scale, conference P6 of 11/12/2026)."""
+    from marketdata.live import ingest, vintage
+    from marketdata.services.accounting_controls import ZERO_WINDOW_RULE_PREFIX
 
-    if (Path(root) / vintage.CATALOG).exists():
-        return vintage.release_catalog(root)["rules"]
-    path = Path(root) / vintage.LIVE_RULES
-    return json.loads(path.read_text("utf8"))["rules"] if path.exists() else []
+    if not (Path(root) / vintage.CATALOG).exists():
+        raise ValueError(f"acumulado contraditado: curated_rules_first pede o catálogo da v17 ({vintage.CATALOG})")
+    rules = vintage.release_catalog(root)["rules"]
+    return rules if ingest.CONTROL_RULES.get("mechanical_zero_windows") else [r for r in rules if not r["rule_id"].startswith(ZERO_WINDOW_RULE_PREFIX)]
 
 
 def _dre_route_settings(root: Path) -> Optional[dict]:

@@ -1,0 +1,12 @@
+{
+ "por_estado": {
+  "diferente": 29,
+  "igual_valor": 2226,
+  "igual_vazia": 1874,
+  "pr_valor_controle_vazio:accounting_reconciliation_divergence": 25,
+  "prova_depois:regra_na_ultima": 42
+ },
+ "regra_do_pr_ausente_nos_controles_na_entrega": 0,
+ "linhas_de_controle_com_regra_de_janela_zero": 997,
+ "pico_mb": 486
+}

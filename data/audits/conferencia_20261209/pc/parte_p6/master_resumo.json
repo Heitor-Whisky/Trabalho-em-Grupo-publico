@@ -1,0 +1,25 @@
+{
+ "motor": "C:\\motor_execucoes\\trava_provas_20261210\\motor_p6m",
+ "regra": {
+  "version": "acumulado_contraditado_20261209",
+  "statements": [
+   "DRE"
+  ],
+  "mirror_tolerance": 0.05,
+  "factor": 1000,
+  "factor_tolerance": 0.05,
+  "floor": 1000000.0,
+  "confirm_tolerance": 0.05,
+  "restated_row_decides": true,
+  "first_quarter": true
+ },
+ "regras_no_catalogo": 130697,
+ "regras_vivas": 47,
+ "linhas_itr": 393217,
+ "master": {
+  "versao": "acumulado_contraditado_20261209-e9cd37c7c7d4",
+  "contradicted": 11,
+  "first_quarter": 156
+ },
+ "pico_mb": 1611
+}

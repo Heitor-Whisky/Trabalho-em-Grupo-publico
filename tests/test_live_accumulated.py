@@ -498,6 +498,10 @@ def test_a_row_a_curated_rule_empties_neither_contradicts_nor_decides(tmp_path):
     moved = _curated_rule(third[1], "h")
     moved["match"] = moved["match"] | {"filing_version": 2}
     assert acc.curated(tables, docs, [other, moved], RULE).height == 0
+    # a row without a value is left empty, as the controls do
+    empty = [dict(third[1], analytic_value=None)]
+    pl.DataFrame(K_FIRST + K_SECOND + [third[0]] + empty, schema_overrides={"equity_column": pl.String, "analytic_value": pl.Float64}).write_parquet(tables[0])
+    assert acc.curated(tables[:1], docs, [_curated_rule(third[1], "i", action="correct", factor="2")], RULE)["after"].to_list() == [None]
 
 
 def test_the_preparation_reads_the_curated_rules_first_only_with_the_key(tmp_path):
@@ -509,11 +513,18 @@ def test_the_preparation_reads_the_curated_rules_first_only_with_the_key(tmp_pat
     docs.write_parquet(tmp_path / update.DOCUMENTS)
     docs.write_parquet(tmp_path / update.DOCUMENTS_RESTATED)
     (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [_curated_rule(third[0], "a"), _curated_rule(third[1], "b")]}), encoding="utf8")
+    (tmp_path / vintage.CATALOG).parent.mkdir(parents=True, exist_ok=True)
     state = lambda receipt: receipt["acumulados_contraditados"]["primeiro_trimestre"]["por_desempate"]
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert state(receipt) == {acc.FIRST_WRONG: 1} and "regras_curadas" not in receipt["acumulados_contraditados"]
     assert not (inputs / "acumulado_linhas_com_regra_curada.csv").exists()
     (tmp_path / update.ACCUMULATED).write_text(json.dumps(RULE | {"curated_rules_first": True}), encoding="utf8")
+    with pytest.raises(ValueError, match="catálogo da v17"):  # the live rules alone would bring back what the catalog corrects
+        update._revenue_breaks(run, {}, [], inputs)
+    zero = _curated_rule(K_FIRST[0], "MECHANICAL_ZERO_WINDOW_x", action="mark_not_reported_window", evidence="2026-05-14")
+    (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": [zero]}), encoding="utf8")
+    assert [r["rule_id"] for r in update._curated_rules(tmp_path)] == ["MECHANICAL_ZERO_WINDOW_x", "a", "b"]  # the policy of the controls has the key
+    (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": []}), encoding="utf8")
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert state(receipt) == {"sem_desempate": 1}
     assert receipt["acumulados_contraditados"]["regras_curadas"] == {"linhas": 2, "aplicadas": 2, "vazias": 2, "prova_depois_da_entrega": 0}
