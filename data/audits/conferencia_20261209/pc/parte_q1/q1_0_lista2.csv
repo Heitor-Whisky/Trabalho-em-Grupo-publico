@@ -1,0 +1,8 @@
+id_rad,company_id,cnpj14,tipo_doc,data_referencia,ano_fre,versao,data_entrega,motivo,linhas_materiais
+33822,BR_CVM_006505,,FRE,,2013,7,2014-01-06,VVAR11 primeira versão depois do início,1
+36229,BR_CVM_006505,,FRE,,2013,12,2014-04-11,VVAR11 2014-04,1
+38906,BR_CVM_006505,,FRE,,2014,1,2014-05-30,VVAR11 ref 2014 v1,1
+103292,BR_CVM_014311,,FRE,,2020,11,2021-05-03,CPLE11 primeira versão depois da homologação das units,1
+103665,BR_CVM_014311,,FRE,,2021,1,2021-05-10,CPLE11 ref 2021 v1,1
+28811,BR_CVM_019100,,FRE,,2013,1,2013-05-29,CTAX11 primeira versão que descreve a unit (P10),1
+59438,BR_CVM_017892,,FRE,,2016,2,2016-08-31,STBP11 depois da unificação,1

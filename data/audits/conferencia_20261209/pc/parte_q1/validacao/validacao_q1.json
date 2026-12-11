@@ -1,0 +1,386 @@
+{
+ "codigo": "master e1ca0abb (motor_q1m)",
+ "camada": "conferencia_q1_20261211",
+ "units": {
+  "novas": [
+   "VVAR11",
+   "CPLE11",
+   "TAEE11",
+   "KROT11",
+   "ABRE11",
+   "STBP11"
+  ],
+  "validar_units": "ok",
+  "controle_sozinha": {
+   "VVAR11 v15_3": [
+    {
+     "company_id": "BR_CVM_006505",
+     "unit": "VVAR11",
+     "entrega": "2013-10-15",
+     "pregoes": 673,
+     "desvio_mediano": 0.00837089504185451,
+     "conferida": true
+    }
+   ],
+   "VVAR11 v2_24_bruta": [
+    {
+     "company_id": "BR_CVM_006505",
+     "unit": "VVAR11",
+     "entrega": "2013-10-15",
+     "pregoes": 673,
+     "desvio_mediano": 0.00837089504185451,
+     "conferida": true
+    }
+   ],
+   "CPLE11 v15_3": [
+    {
+     "company_id": "BR_CVM_014311",
+     "unit": "CPLE11",
+     "entrega": "2021-05-10",
+     "pregoes": 662,
+     "desvio_mediano": 0.0036781616970615882,
+     "conferida": true
+    }
+   ],
+   "CPLE11 v2_24_bruta": [
+    {
+     "company_id": "BR_CVM_014311",
+     "unit": "CPLE11",
+     "entrega": "2021-05-10",
+     "pregoes": 662,
+     "desvio_mediano": 0.0036781616970615882,
+     "conferida": true
+    }
+   ],
+   "TAEE11 v15_3": [
+    {
+     "company_id": "BR_CVM_020257",
+     "unit": "TAEE11",
+     "entrega": "2012-05-28",
+     "pregoes": 2260,
+     "desvio_mediano": 0.003455652553668531,
+     "conferida": true
+    }
+   ],
+   "TAEE11 v2_24_bruta": [
+    {
+     "company_id": "BR_CVM_020257",
+     "unit": "TAEE11",
+     "entrega": "2012-05-28",
+     "pregoes": 2260,
+     "desvio_mediano": 0.003455652553668531,
+     "conferida": true
+    }
+   ],
+   "KROT11 v15_3": [
+    {
+     "company_id": "BR_CVM_017973",
+     "unit": "KROT11",
+     "entrega": "2010-08-23",
+     "pregoes": 9,
+     "desvio_mediano": 0.27062937062937065,
+     "conferida": false
+    }
+   ],
+   "KROT11 v2_24_bruta": [
+    {
+     "company_id": "BR_CVM_017973",
+     "unit": "KROT11",
+     "entrega": "2010-08-23",
+     "pregoes": 9,
+     "desvio_mediano": 0.27062937062937065,
+     "conferida": false
+    }
+   ],
+   "ABRE11 v15_3": [
+    {
+     "company_id": "BR_CVM_022551",
+     "unit": "ABRE11",
+     "entrega": "2011-07-25",
+     "pregoes": 0,
+     "desvio_mediano": null,
+     "conferida": false
+    }
+   ],
+   "ABRE11 v2_24_bruta": [
+    {
+     "company_id": "BR_CVM_022551",
+     "unit": "ABRE11",
+     "entrega": "2011-07-25",
+     "pregoes": 0,
+     "desvio_mediano": null,
+     "conferida": false
+    }
+   ],
+   "STBP11 v15_3": [
+    {
+     "company_id": "BR_CVM_017892",
+     "unit": "STBP11",
+     "entrega": "2010-08-05",
+     "pregoes": 0,
+     "desvio_mediano": null,
+     "conferida": false
+    }
+   ],
+   "STBP11 v2_24_bruta": [
+    {
+     "company_id": "BR_CVM_017892",
+     "unit": "STBP11",
+     "entrega": "2010-08-05",
+     "pregoes": 0,
+     "desvio_mediano": null,
+     "conferida": false
+    }
+   ],
+   "CTAX11 v15_3": "reprovada: composicao_units.json: BR_CVM_019100 CTAX11 {'ON': 1, 'PN': 4}: a composição não reproduz a unit nos preços da B3 (desvio mediano 2.5% em 353 pregões); a leitura do documento vai à curadoria",
+   "CTAX11 v2_24_bruta": "reprovada: composicao_units.json: BR_CVM_019100 CTAX11 {'ON': 1, 'PN': 4}: a composição não reproduz a unit nos preços da B3 (desvio mediano 2.5% em 353 pregões); a leitura do documento vai à curadoria"
+  },
+  "tabelas": {},
+  "ctax11_desvio_por_ano": {
+   "2013": {
+    "pregoes": 131,
+    "mediana": -0.010752688172043112,
+    "media": -0.015120912965177676
+   },
+   "2014": {
+    "pregoes": 80,
+    "mediana": -0.005013318590742222,
+    "media": -0.005920110464229501
+   },
+   "2015": {
+    "pregoes": 69,
+    "mediana": 0.043333333333333224,
+    "media": 0.05942793970016005
+   },
+   "2016": {
+    "pregoes": 74,
+    "mediana": 0.050000000000000044,
+    "media": 0.07742589739164418
+   }
+  }
+ },
+ "conferidas": {
+  "propostas": 13,
+  "leitor_sozinha": 13,
+  "leitor_somada": 174,
+  "registro_master": 161
+ },
+ "erro_provado": {
+  "mensal": 6,
+  "dezembro": 1,
+  "leitor_sozinha": [
+   6,
+   1
+  ],
+  "leitor_somada": [
+   450,
+   14
+  ],
+  "registro_master": [
+   444,
+   13
+  ],
+  "ja_no_registro": 0
+ },
+ "tabelas": {
+  "v15_3": {
+   "divergentes": [
+    3,
+    3
+   ],
+   "trava_master": 51,
+   "trava_com_q1": 32,
+   "saem_da_trava": [
+    [
+     "BR_CVM_008427",
+     "2014-01"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-02"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-03"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-10"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-11"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-12"
+    ],
+    [
+     "BR_CVM_008427",
+     "2015-10"
+    ],
+    [
+     "BR_CVM_008427",
+     "2015-11"
+    ],
+    [
+     "BR_CVM_008427",
+     "2015-12"
+    ],
+    [
+     "BR_CVM_021636",
+     "2013-08"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-08"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-09"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-10"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-11"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-12"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-01"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-02"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-03"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-04"
+    ]
+   ],
+   "entram_na_trava": [],
+   "conferidas_propostas_fora_da_trava_no_master": [],
+   "erro_provado_fora_da_trava_no_master": [],
+   "saem_e_nao_sao_nossas": [],
+   "units_casos_que_mudam": 29,
+   "units_fora_das_seis": 0,
+   "units_por_companhia": {
+    "BR_CVM_006505 liquidez_classe_unit_e_o_papel_liquido -> None": 9,
+    "BR_CVM_006505 None -> liquidez_classe_queda_acima_do_limite": 3,
+    "BR_CVM_017973 liquidez_classe_unit_e_o_papel_liquido -> liquidez_classe_alta_acima_do_limite": 5,
+    "BR_CVM_017973 liquidez_classe_unit_e_o_papel_liquido -> liquidez_classe_linha_ja_decidida": 3,
+    "BR_CVM_020257 liquidez_classe_unit_e_o_papel_liquido -> None": 9
+   }
+  },
+  "v2_24_bruta": {
+   "divergentes": [
+    4,
+    4
+   ],
+   "trava_master": 53,
+   "trava_com_q1": 34,
+   "saem_da_trava": [
+    [
+     "BR_CVM_008427",
+     "2014-01"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-02"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-03"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-10"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-11"
+    ],
+    [
+     "BR_CVM_008427",
+     "2014-12"
+    ],
+    [
+     "BR_CVM_008427",
+     "2015-10"
+    ],
+    [
+     "BR_CVM_008427",
+     "2015-11"
+    ],
+    [
+     "BR_CVM_008427",
+     "2015-12"
+    ],
+    [
+     "BR_CVM_021636",
+     "2013-08"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-08"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-09"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-10"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-11"
+    ],
+    [
+     "BR_CVM_021636",
+     "2015-12"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-01"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-02"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-03"
+    ],
+    [
+     "BR_CVM_021636",
+     "2016-04"
+    ]
+   ],
+   "entram_na_trava": [],
+   "conferidas_propostas_fora_da_trava_no_master": [],
+   "erro_provado_fora_da_trava_no_master": [],
+   "saem_e_nao_sao_nossas": [],
+   "units_casos_que_mudam": 29,
+   "units_fora_das_seis": 0,
+   "units_por_companhia": {
+    "BR_CVM_006505 liquidez_classe_unit_e_o_papel_liquido -> None": 9,
+    "BR_CVM_006505 None -> liquidez_classe_queda_acima_do_limite": 3,
+    "BR_CVM_017973 liquidez_classe_unit_e_o_papel_liquido -> liquidez_classe_alta_acima_do_limite": 5,
+    "BR_CVM_017973 liquidez_classe_unit_e_o_papel_liquido -> liquidez_classe_linha_ja_decidida": 3,
+    "BR_CVM_020257 liquidez_classe_unit_e_o_papel_liquido -> None": 9
+   }
+  }
+ },
+ "pico_mb": 1407
+}
