@@ -1,0 +1,36 @@
+{
+ "eventos": 916,
+ "anos_sem_tabela_17_3_nos_dados_abertos": [
+  2024,
+  2025,
+  2026
+ ],
+ "v15_3": {
+  "pares_mesma_quantidade_salto_maior_que_20pct": 5664,
+  "casam_com_evento_25pct": 1,
+  "casam_com_evento_50pct": 4,
+  "ja_no_registro": 0,
+  "entre_as_58": 1,
+  "companhias": 4,
+  "fora_do_registro": [
+   "BR_CVM_011070 2015-10",
+   "BR_CVM_021440 2023-02",
+   "BR_CVM_021636 2025-07",
+   "BR_CVM_022691 2020-03"
+  ]
+ },
+ "v2_24_bruta": {
+  "pares_mesma_quantidade_salto_maior_que_20pct": 5831,
+  "casam_com_evento_25pct": 1,
+  "casam_com_evento_50pct": 4,
+  "ja_no_registro": 0,
+  "entre_as_58": 1,
+  "companhias": 4,
+  "fora_do_registro": [
+   "BR_CVM_011070 2015-10",
+   "BR_CVM_021440 2023-02",
+   "BR_CVM_021636 2025-07",
+   "BR_CVM_022691 2020-03"
+  ]
+ }
+}

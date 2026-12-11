@@ -1,0 +1,43 @@
+"""P8, passo 2: dossiê de cada candidata (texto), para a classificação a-d: as linhas da v15.3 em volta do salto (e o me da 2.24), os negócios das
+séries do emissor entre a data do preço da linha anterior e a da linha do salto (lote 010 e fracionário 020, ESPECI, FATCOT), os eventos do 17.3 do FRE
+e da B3 entre as datas (com um ano de folga, marcados) e a razão de preço contra o fator. Só leitura."""
+import json
+from datetime import timedelta
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p8'; O = S / 'coleta'
+cand = pl.read_csv(S / 'candidatas_31.csv', infer_schema_length=0)
+lin = {n: pl.read_parquet(O / f'linhas_{n}.parquet').filter(c('finalidade') == 'mensal') for n in ('v15_3', 'v2_24_bruta')}
+fre = json.loads((O / 'fre.json').read_text('utf8'))
+desd = pl.DataFrame(fre['capital_social_desdobramento'], infer_schema_length=None)
+docs = pl.DataFrame(fre['documentos'])
+evb3 = pl.read_csv(O / 'eventos_b3.csv', infer_schema_length=0)
+cot = pl.read_parquet(O / 'cotahist_emissores.parquet')
+em = pl.read_csv(O / 'emissores.csv')
+COLS = ['ano_mes', 'd', 'me_documental', 'q_ON', 'q_PN', 'q_PN_total', 'p_ON', 'p_PN', 'p_PNA', 'p_PNB', 'me_ON', 'me_PN', 'preco_mais_liquida', 'estimada_ON', 'estimada_PN',
+        'preco_da_unica_preferencial_negociada', 'doc_ON', 'tipo_doc_ON', 'pub_ON', 'doc_PN', 'pub_PN', 'n_eventos_ON', 'escala_x1000_ON']
+pl.Config.set_tbl_width_chars(400); pl.Config.set_tbl_cols(40); pl.Config.set_tbl_rows(60); pl.Config.set_fmt_str_lengths(40)
+out = []
+for r in cand.iter_rows(named=True):
+    cid, am, prev = r['company_id'], r['ano_mes'], r['mes_prev']
+    t = lin['v15_3'].filter(c('company_id') == cid).sort('ano_mes')
+    meses = t['ano_mes'].to_list(); i = meses.index(am)
+    w = t.slice(max(i - 3, 0), 8)
+    t24 = dict(lin['v2_24_bruta'].filter(c('company_id') == cid).select('ano_mes', 'me_documental').iter_rows())
+    w = w.with_columns(me_2_24=c('ano_mes').replace_strict(t24, default=None, return_dtype=pl.Float64))
+    cols = [x for x in COLS if x in w.columns] + ['me_2_24']
+    lp = t.filter(c('ano_mes') == prev).row(0, named=True); lc_ = t.filter(c('ano_mes') == am).row(0, named=True)
+    d0, d1 = lp['d'], lc_['d']
+    codes = em.filter(c('company_id') == cid)['code'].to_list()
+    j = cot.filter(c('codneg').str.slice(0, 4).is_in(codes) & (c('totneg') > 0) & (c('data') >= d0 - timedelta(days=40)) & (c('data') <= d1 + timedelta(days=10))).sort('data', 'codneg')
+    resumo = (j.group_by('codneg', 'tpmerc').agg(c('data').min().alias('de'), c('data').max().alias('ate'), c('data').len().alias('pregoes'),
+                                                c('preult').first().alias('p_ini'), c('preult').last().alias('p_fim'),
+                                                c('especi').filter(c('especi').str.contains(r'\s')).unique().alias('marcas'), c('fatcot').unique().alias('fatcot')).sort('codneg', 'tpmerc'))
+    e17 = desd.filter(c('company_id') == cid).select('Data_Aprovacao', 'Tipo_Evento', 'Quantidade_Total_Acoes_Antes_Aprovacao', 'Quantidade_Total_Acoes_Depois_Aprovacao', 'ID_Documento', 'ano_zip').unique().sort('Data_Aprovacao')
+    eb = evb3.filter(c('company_id') == cid).select('code', 'label', 'factor', 'approvedOn', 'lastDatePrior', 'isinCode')
+    s = [f"\n===== {cid} {prev}->{am}  r={float(r['r']):.4f} r3={float(r['r3']):.4f}  qt={r['qt']}  doc_ON={r['doc_ON']} {r['tipo_doc_ON']} {r['pub_ON']}  d_prev={d0} d={d1}",
+         str(w.select(cols)), 'COTAHIST (de d_prev-40d a d+10d):', str(resumo), 'FRE 17.3 (todas as datas):', str(e17), 'B3:', str(eb)]
+    out.append('\n'.join(s))
+(S / 'dossie_p8.txt').write_text('\n'.join(out), 'utf8')
+print('ok', len(out))

@@ -1,0 +1,66 @@
+"""P8, passo 6 (item 3 do pedido): o padrão na base inteira, sem o filtro dos 3 meses. Regra igual para todas as companhias, nas duas tabelas
+(linhas mensais consecutivas da mesma companhia):
+  - a quantidade de todas as classes é igual nas duas linhas (diferença < 0,5%);
+  - existe evento de grupamento, desdobramento ou bonificação com fator f (ações depois / antes) e f >= 2 ou f <= 1/2:
+      17.3 do FRE (dados abertos 2010-2023; 2024 em diante não têm a tabela) ou evento da B3 (eventos_b3_20261207_cortado, último dia "com"),
+      com data depois da data de referência do documento da quantidade da linha (ref_ON: a quantidade é de antes do evento) e até a data do preço da linha;
+  - o salto do valor de mercado entre as duas linhas fica perto de 1/f: a menos de 25% (regra principal) ou de 50% (sensibilidade).
+Fator da B3: DESDOBRAMENTO e BONIFICACAO = 1 + fator/100; GRUPAMENTO = fator. Grava padrao_p8_*.csv e o resumo."""
+import csv, io, json, math, zipfile
+from datetime import date, timedelta
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p8'
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}
+FRE = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/fre'); EVB3 = Path('C:/motor_execucoes/ff3_v2_24_insumos_20261207/eventos_b3_20261207_cortado')
+ev, ausentes = [], []
+for ano in range(2010, 2027):
+    z = zipfile.ZipFile(FRE / f'fre_cia_aberta_{ano}.zip')
+    cad = {r['ID_DOC']: 'BR_CVM_' + r['CD_CVM'].zfill(6) for r in csv.DictReader(io.TextIOWrapper(z.open(f'fre_cia_aberta_{ano}.csv'), encoding='latin-1'), delimiter=';')}
+    nm = f'fre_cia_aberta_capital_social_desdobramento_{ano}.csv'
+    if nm not in z.namelist():  # a CVM não publica a tabela do 17.3 em todos os anos (2024 em diante)
+        ausentes.append(ano); continue
+    for r in csv.DictReader(io.TextIOWrapper(z.open(nm), encoding='latin-1'), delimiter=';'):
+        try:
+            a, d = float(r['Quantidade_Total_Acoes_Antes_Aprovacao']), float(r['Quantidade_Total_Acoes_Depois_Aprovacao']); dt = date.fromisoformat(r['Data_Aprovacao'][:10])
+        except (ValueError, TypeError):
+            continue
+        if a > 0 and d > 0 and r['ID_Documento'] in cad:
+            ev.append({'company_id': cad[r['ID_Documento']], 'fonte': f"FRE 17.3 (doc {r['ID_Documento']})", 'tipo': r['Tipo_Evento'], 'data': dt, 'fator': d / a})
+em = pl.read_parquet(EVB3 / 'emissores.parquet').select('code', 'company_id')
+for r in pl.read_parquet(EVB3 / 'eventos_acoes.parquet').join(em, on='code').iter_rows(named=True):
+    lab = (r['label'] or '').upper()
+    if lab not in ('DESDOBRAMENTO', 'BONIFICACAO', 'GRUPAMENTO') or not r['lastDatePrior']: continue
+    x = float(r['factor'].replace('.', '').replace(',', '.'))
+    f = x if lab == 'GRUPAMENTO' else 1 + x / 100
+    dd, mm, aa = r['lastDatePrior'].split('/')
+    ev.append({'company_id': r['company_id'], 'fonte': f"B3 {r['code']}", 'tipo': lab, 'data': date(int(aa), int(mm), int(dd)), 'fator': f})
+ev = pl.DataFrame(ev).unique(['company_id', 'tipo', 'data', 'fator']).filter((c('fator') >= 2) | (c('fator') <= 0.5))
+reg = pl.read_csv(B / 'motor_p6m/data/live/capitalizacao/erro_provado.csv', infer_schema_length=0).select('company_id', 'ano_mes').unique().with_columns(no_registro=pl.lit(True))
+cand = pl.read_csv(S / 'saltos_persistentes_candidatos.csv', infer_schema_length=0).select('company_id', 'ano_mes').with_columns(candidata_58=pl.lit(True))
+QC = ['q_ON', 'q_PN', 'q_PNA', 'q_PNB', 'q_PNC', 'q_PND']
+res = {'eventos': ev.height, 'anos_sem_tabela_17_3_nos_dados_abertos': ausentes}
+for n, p in TAB.items():
+    t = pl.read_parquet(p, columns=['company_id', 'ano_mes', 'finalidade', 'd', 'ref_ON', 'me_documental', *QC]).filter(c('finalidade') == 'mensal').sort('company_id', 'ano_mes')
+    t = t.with_columns([c(q).fill_null(0) for q in QC])
+    t = t.with_columns([c(x).shift(1).over('company_id').alias(x + '_ant') for x in ['ano_mes', 'd', 'me_documental', *QC]])
+    t = t.filter(c('me_documental').is_not_null() & (c('me_documental_ant') > 0) & (c('me_documental') > 0))
+    igual = pl.all_horizontal([((c(q) - c(q + '_ant')).abs() <= 0.005 * pl.max_horizontal(c(q), c(q + '_ant'))) for q in QC])
+    t = t.filter(igual).with_columns(r=c('me_documental') / c('me_documental_ant'))
+    t = t.filter(((c('r') - 1).abs() > 0.2))
+    j = t.join(ev, on='company_id')
+    j = j.filter((c('data') > c('ref_ON').fill_null(date(1900, 1, 1))) & (c('data') <= c('d')))
+    j = j.with_columns(dist=(c('r').log() + c('fator').log()).abs()).filter(c('dist') <= math.log(1.5))
+    j = j.with_columns(regra_principal=c('dist') <= math.log(1.25))
+    j = j.sort('dist').unique(['company_id', 'ano_mes'], keep='first').sort('company_id', 'ano_mes')
+    j = j.join(reg, on=['company_id', 'ano_mes'], how='left').join(cand, on=['company_id', 'ano_mes'], how='left').with_columns(c('no_registro', 'candidata_58').fill_null(False))
+    out = j.select('company_id', 'ano_mes_ant', 'ano_mes', 'd_ant', 'd', 'ref_ON', 'regra_principal', 'me_documental_ant', 'me_documental', 'r', 'fonte', 'tipo', 'data', 'fator', 'no_registro', 'candidata_58')
+    out.write_csv(S / f'padrao_p8_{n}.csv')
+    res[n] = {'pares_mesma_quantidade_salto_maior_que_20pct': t.height, 'casam_com_evento_25pct': int(out['regra_principal'].sum()), 'casam_com_evento_50pct': out.height, 'ja_no_registro': int(out['no_registro'].sum()),
+              'entre_as_58': int(out['candidata_58'].sum()), 'companhias': out['company_id'].n_unique(),
+              'fora_do_registro': out.filter(~c('no_registro')).select(pl.concat_str(['company_id', pl.lit(' '), 'ano_mes'])).to_series().to_list()}
+    pl.Config.set_tbl_rows(60); pl.Config.set_tbl_width_chars(250); print(n); print(out.drop('d_ant', 'me_documental_ant', 'ano_mes_ant'))
+(S / 'padrao_p8_resumo.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8')
+print(json.dumps({k: (v if not isinstance(v, dict) else {a: b for a, b in v.items() if a != 'fora_do_registro'}) for k, v in res.items()}, indent=1))

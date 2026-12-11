@@ -1,0 +1,31 @@
+"""P8, passo 4: detalhe das candidatas que pedem olhar de perto: os negócios diários (lote e fracionário, só ações) em volta do salto, com marcador
+e FATCOT, as linhas da v15.3 de 4 meses antes a 8 depois e o capital do FRE (todas as datas). Só leitura; imprime."""
+import json, sys
+from datetime import timedelta
+from pathlib import Path
+import polars as pl
+c = pl.col
+sys.path.insert(0, 'C:/motor_execucoes/trava_provas_20261210/motor_p6m')
+from marketdata.live import liquidez_classe as lc  # noqa: E402
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p8'; O = S / 'coleta'
+CASOS = sys.argv[1].split(',')
+cand = pl.read_csv(S / 'candidatas_31.csv', infer_schema_length=0)
+lin = pl.read_parquet(O / 'linhas_v15_3.parquet').filter(c('finalidade') == 'mensal')
+cot = pl.read_parquet(O / 'cotahist_emissores.parquet').filter((c('totneg') > 0) & c('tpmerc').is_in(['010', '020']) & c('codisi').str.slice(6, 3).is_in(['ACN', 'CDA']))
+cot = cot.with_columns(m=c('especi').map_elements(lc.marcador_de_evento, return_dtype=pl.String))
+em = pl.read_csv(O / 'emissores.csv'); fre = json.loads((O / 'fre.json').read_text('utf8'))
+capf = pl.DataFrame(fre['capital_social'], infer_schema_length=None)
+pl.Config.set_tbl_width_chars(260); pl.Config.set_tbl_rows(80); pl.Config.set_tbl_cols(20); pl.Config.set_fmt_str_lengths(30)
+for k in CASOS:
+    cid, am = k.split('@')
+    r = cand.filter((c('company_id') == cid) & (c('ano_mes') == am)).row(0, named=True)
+    t = lin.filter(c('company_id') == cid).sort('ano_mes')
+    ms = t['ano_mes'].to_list(); i = ms.index(am)
+    cols = [x for x in ('ano_mes', 'd', 'me_documental', 'q_ON', 'q_PN', 'q_PN_total', 'p_ON', 'p_PN', 'me_ON', 'me_PN', 'doc_ON', 'tipo_doc_ON', 'pub_ON', 'ref_ON') if x in t.columns]
+    print(f'\n######## {cid} {am}'); print(t.slice(max(i - 2, 0), 10).select([x for x in cols if x not in ('q_PN_total', 'me_PN', 'ref_ON', 'tipo_doc_ON')]))
+    codes = em.filter(c('company_id') == cid)['code'].to_list()
+    d0 = t.filter(c('ano_mes') == r['mes_prev'])['d'][0]; d1 = t.filter(c('ano_mes') == am)['d'][0]
+    j = cot.filter(c('codneg').str.slice(0, 4).is_in(codes) & (c('data') > d0 - timedelta(days=3)) & (c('data') <= d1) & (c('tpmerc') == '010'))
+    print(j.select('data', 'codneg', 'tpmerc', 'especi', 'm', 'preult', 'totneg', 'fatcot').sort('data', 'codneg').head(40))
+    cp = capf.filter((c('company_id') == cid) & (c('Tipo_Capital') == 'Capital Integralizado')).select('ano_zip', 'Versao', 'Data_Autorizacao_Aprovacao', 'Quantidade_Acoes_Ordinarias', 'Quantidade_Acoes_Preferenciais').unique().sort('Data_Autorizacao_Aprovacao')
+    print(cp.filter(c('Data_Autorizacao_Aprovacao') >= str(d0 - timedelta(days=900))))
