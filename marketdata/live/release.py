@@ -327,7 +327,8 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     old = pl.read_parquet(previous["entrega"] / "painel_fundamentos.parquet", columns=KEY).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
     new_keys = expected_new_keys(wide, old, changed)
     gate = update.rewrite_gate(previous["linhagem"], str(previous["documentos"]), run.work / "pit/reintegrado/analytical_long.parquet", rules=rules,
-                               allowed_out=work / "reescritas_por_regra.parquet", withdrawn=withdrawn, sources_out=work / "fontes_mudadas.parquet") | {"contra": f"release {previous['nome']}"}
+                               allowed_out=work / "reescritas_por_regra.parquet", withdrawn=withdrawn, sources_out=work / "fontes_mudadas.parquet",
+                               recipes=recipe_receipt(run)) | {"contra": f"release {previous['nome']}"}
     (work / "gate_pit_no_rewrite.json").write_text(json.dumps(gate, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     if not gate["ok"]:
         raise PublishError(f"pit_no_rewrite contra {previous['nome']}: {gate['reescritas']} células reescritas, por exemplo {gate['exemplos'][:3]}")
@@ -360,7 +361,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
         panels = [pl.read_parquet(path).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
                   for path in (previous["entrega"] / "painel_fundamentos.parquet", staging / "painel_fundamentos.parquet")]
         summary = rule_files.summary_changes(*panels, rules, KEY, changed_cells(work / "fontes_mudadas.parquet")).select("coluna", "company_id", pl.col("regra").alias("_resumo"))
-        changes = (rule_files.attach_columns(changes, rules, *panels, KEY).join(summary, on=["coluna", "company_id"], how="left")
+        changes = (rule_files.attach_columns(changes, rules, *panels, KEY, cells=changed_cells(work / "fontes_mudadas.parquet")).join(summary, on=["coluna", "company_id"], how="left")
                    .with_columns(pl.coalesce("regra", "_resumo").alias("regra")).drop("_resumo"))
         del panels
     stray = outside_restated(changes.filter(pl.col("regra").is_null()) if rules else changes, list(by_cutoff))
@@ -429,6 +430,13 @@ def rule_check(rules: list, changes: pl.DataFrame, gaps: Path, changed: list, by
     if any(problems.values()):
         raise PublishError(f"mudança fora das regras {[r['id'] for r in rules]}: {json.dumps(problems, ensure_ascii=False, default=str)[:3000]}")
     return rule_files.receipt(rules, rewrites, columns, unexplained)
+
+
+def recipe_receipt(run) -> Optional[Path]:
+    """The point-in-time integration receipt of a run (analytical_export: integration_recipe_changes.parquet beside the integrated lineage), where a rule's marks can be
+    when the final cell lost them (a cell a rule emptied and the accepted quarters filled again), or None."""
+    found = [run.work / "pit" / stage / "integration_recipe_changes.parquet" for stage in ("reintegrado", "regeneracao")]
+    return next((f for f in found if f.exists()), None)
 
 
 def changed_cells(path: Optional[Path]) -> pl.DataFrame:

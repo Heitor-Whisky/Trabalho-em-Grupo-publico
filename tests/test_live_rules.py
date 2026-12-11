@@ -359,3 +359,68 @@ def test_each_changed_row_of_a_derived_column_goes_to_the_rule_whose_source_move
     fixed = new.with_columns(pl.Series("ebitda_margin", [None, 0.0641, 0.1]))
     out = rules.attach_columns(changes.with_columns(pl.Series("linhas", [2, 1, 1], pl.UInt32)), ebitda + revenue, old, fixed, key).filter(pl.col("coluna") == "ebitda_margin")
     assert out["regra"].null_count() == 0 and out["linhas"].sum() == 2
+
+
+def _marked(tmp_path, name, **changes):
+    return _rule(tmp_path, name, **{"variaveis": ["*_ttm"], "colunas": ["*_ttm"], **changes})
+
+
+def test_a_rule_with_marks_is_tried_first_and_causes_need_marks(tmp_path):
+    loaded = rules.load([_marked(tmp_path, "amplo.json", id="amplo"), _marked(tmp_path, "conflito.json", id="conflito", marcas=["route_conflict_accumulated_route"])], tmp_path)
+    assert [r["id"] for r in loaded] == ["conflito", "amplo"]
+    # by name alone the rule with marks never covers a cell; with its marks it comes first
+    assert rules.rule_of("revenue_ttm", loaded, "variaveis") == "amplo"
+    assert rules.rule_of("revenue_ttm", loaded, "variaveis", {"conflito"}) == "conflito"
+    assert rules.rule_of("revenue_ttm", loaded, "variaveis", rules.ANY_MARK) == "conflito"
+    with pytest.raises(rules.RuleError, match="causas só valem"):
+        rules.load([_marked(tmp_path, "x.json", id="x", causas=["route_disagreement"])], tmp_path)
+    with pytest.raises(rules.RuleError, match="marcas tem de ser"):
+        rules.load([_marked(tmp_path, "y.json", id="y", marcas="route")], tmp_path)
+
+
+def test_the_rewrite_gate_counts_each_cell_under_the_rule_whose_marks_its_lineage_carries(tmp_path):
+    key = {"company_id": ["A", "B", "C", "D"], "reference_date": ["2026-03-31"] * 4, "variable": ["revenue_ttm", "revenue_ttm", "ebit_ttm", "net_debt"]}
+    old = pl.DataFrame({**key, "value": [1.0, 2.0, 3.0, 4.0], "result_available_from": [None] * 4, "component_documents": [["1"], ["2"], ["3"], ["4"]]},
+                       schema_overrides={"result_available_from": pl.String})
+    old.write_parquet(tmp_path / "old.parquet")
+    new = old.with_columns(pl.col("value") + 1, pl.Series("calculation_json", ['{"decision": "route_conflict_accumulated_route"}', "{}", "{}", "{}"]),
+                           pl.Series("component_documents", [["1"], ["2"], ["3"], ["162721"]]))
+    new.write_parquet(tmp_path / "new.parquet")
+    # C lost its mark in the final cell: the integration receipt keeps it
+    pl.DataFrame({"company_id": ["C"], "reference_date": ["2026-03-31"], "variable": ["ebit_ttm"], "reason": ["dre_follower_without_value_on_leader_route"]}).write_parquet(tmp_path / "recibo.parquet")
+    pl.DataFrame({"filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
+    loaded = rules.load([_marked(tmp_path, "amplo.json", id="amplo"),
+                         _marked(tmp_path, "conflito.json", id="conflito", marcas=["route_conflict_accumulated_route"]),
+                         _marked(tmp_path, "dre.json", id="dre", marcas=["dre_follower_without_value_on_leader_route"]),
+                         _rule(tmp_path, "doc.json", id="doc", variaveis=["net_debt"], colunas=["net_debt"], marcas=["162721"])], tmp_path)
+    gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded, allowed_out=tmp_path / "allowed.parquet",
+                               sources_out=tmp_path / "fontes.parquet", recipes=tmp_path / "recibo.parquet")
+    assert gate["ok"] and gate["reescritas_por_regra"] == {"amplo": 1, "conflito": 1, "doc": 1, "dre": 1}
+    allowed = pl.read_parquet(tmp_path / "allowed.parquet")
+    assert dict(zip(allowed["company_id"], allowed["regra"])) == {"A": "conflito", "B": "amplo", "C": "dre", "D": "doc"}
+    sources = pl.read_parquet(tmp_path / "fontes.parquet")
+    assert dict(zip(sources["company_id"], sources["_marcas"].to_list())) == {"A": ["conflito"], "B": [], "C": ["dre"], "D": ["doc"]}
+    # without the receipt, C falls to the broad rule
+    again = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded)
+    assert again["reescritas_por_regra"] == {"amplo": 2, "conflito": 1, "doc": 1}
+
+
+def test_a_gap_row_and_a_panel_row_follow_the_marks_of_their_lineage_cell(tmp_path):
+    loaded = rules.load([_marked(tmp_path, "dre.json", id="dre", marcas=["dre_single_route"], causas=["route_disagreement"],
+                                 derivadas={"ebit_margin_ttm": {"fontes": ["ebit_ttm"]}}, colunas_derivadas={"ebit_margin_ttm": {"fontes": ["ebit_ttm"]}}),
+                         _marked(tmp_path, "amplo.json", id="amplo", variaveis=["ebit_ttm"], colunas=["ebit_ttm"])], tmp_path)
+    sources = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2026-03-31"] * 2, "variable": ["ebit_ttm"] * 2, "mudou_valor": [True, True],
+                            "_marcas": [["dre"], []]})
+    gaps = pl.DataFrame({"company_id": ["A", "B", "B", None], "reference_date": ["2026-03-31", "2026-03-31", "2026-03-31", None],
+                         "variable": ["ebit_ttm", "ebit_ttm", "ebit_margin_ttm", "revenue_ttm"], "cause": [None, None, None, "route_disagreement"]})
+    # A carries the marks; B does not (the broad rule takes it, and its margin has no marked source); the count row of revenue_ttm has the rule's cause
+    assert rules.attach_cells(gaps, loaded, sources)["regra"].to_list() == ["dre", "amplo", None, "dre"]
+    key = ["company_id", "reference_date"]
+    old = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2026-03-31"] * 2, "ebit_ttm": [1.0, 1.0], "ebit_margin_ttm": [0.1, 0.1],
+                        "ebit_ttm__gap_cause": [None, None]}, schema_overrides={"ebit_ttm__gap_cause": pl.String})
+    new = old.with_columns(pl.col("ebit_ttm") + 1, pl.col("ebit_margin_ttm") + 1, pl.Series("ebit_ttm__gap_cause", ["x", None]))
+    changes = pl.DataFrame({"coluna": ["ebit_ttm", "ebit_ttm", "ebit_margin_ttm", "ebit_margin_ttm", "ebit_ttm__gap_cause"], "company_id": ["A", "B", "A", "B", "A"],
+                            "linhas": [1] * 5}, schema_overrides={"linhas": pl.UInt32})
+    out = rules.attach_columns(changes, loaded, old, new, key, cells=sources)
+    assert dict(zip(zip(out["coluna"], out["company_id"]), out["regra"])) == {
+        ("ebit_ttm", "A"): "dre", ("ebit_ttm", "B"): "amplo", ("ebit_margin_ttm", "A"): "dre", ("ebit_margin_ttm", "B"): None, ("ebit_ttm__gap_cause", "A"): "dre"}
