@@ -556,6 +556,8 @@ CONFERENCIA_P8 = "conferencia_p8_20261211"
 CONFERENCIA_P8_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p8"
 CONFERENCIA_P12B = "conferencia_p12b_20261211"
 CONFERENCIA_P12B_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p12b"
+CONFERENCIA_P14 = "conferencia_p14_20261211"
+CONFERENCIA_P14_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p14"
 
 
 def _regras_ate(pasta: Path, camadas) -> Path:
@@ -581,7 +583,8 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
     # depois das camadas copiadas, só camadas próprias de revisão nova
     assert gravado.slice(reg.height)["camada"].unique(maintain_order=True).to_list() == [CURADORIA_MES_NOVO, TRIAGEM_20A50, CONFERENCIA_O, CONFERENCIA_O3,
                                                                                    CONFERENCIA_P3, CONFERENCIA_P3B,
-                                                                                   CONFERENCIA_P3C, CONFERENCIA_P4B, CONFERENCIA_P7, CONFERENCIA_P8, CONFERENCIA_P12B]
+                                                                                   CONFERENCIA_P3C, CONFERENCIA_P4B, CONFERENCIA_P7, CONFERENCIA_P8, CONFERENCIA_P12B,
+                                                                                   CONFERENCIA_P14]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -634,7 +637,8 @@ def test_substituicao_com_atestado_csv_exige_documento_zip_e_sha256_numa_linha(t
     assert "pendente" not in s and s["atestado_em"] == "data/audits/enjoei_fre_104942_20261207/documento.csv"
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     assert not reg["motivo"].str.contains("Conferência pendente").any()
-    assert reg.filter(pl.col("company_id") == "BR_CVM_025259")["sha256"].unique().to_list() == ["17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab"]
+    enjoei = reg.filter((pl.col("company_id") == "BR_CVM_025259") & (pl.col("camada") == "correcao_v15_3"))  # a P14 encadeia outra camada
+    assert enjoei["sha256"].unique().to_list() == ["17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab"]
     # o atestado .csv: a linha que levantar_104942.py grava (formato de documentos.csv)
     docs = pl.read_csv(ROOT / "data/audits/escala_v15_3_documentos_20261207/documentos.csv", infer_schema_length=0)
     linha = docs.filter(pl.col("id_doc") == "105300").with_columns(
@@ -676,7 +680,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 434
+    assert cur.height == 6 and reg.height == 438
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -1248,10 +1252,12 @@ def test_o_registro_de_dezembro_e_o_da_conferencia_p11():
                                                infer_schema_length=0))
     p13 = cap.validar_erro_provado(pl.read_csv(ROOT / "data/audits/conferencia_20261209/pc/parte_p13/erro_provado_dezembro_proposto_p13.csv",
                                                infer_schema_length=0))
-    assert reg.rows() == p11.rows() + p13.rows()  # P13 (11/12/2026): 10 linhas refeitas pela posição de 31/12, com documento entregue até 30/06
+    p14 = cap.validar_erro_provado(pl.read_csv(CONFERENCIA_P14_PASTA / "erro_provado_dezembro_proposto_p14.csv", infer_schema_length=0))
+    assert reg.rows() == p11.rows() + p13.rows() + p14.rows()  # P14: 020141 2015-12 pelo FRE ref 2015 v10 (posição de 31/12 que fecha com o balanço)  # P13 (11/12/2026): 10 linhas refeitas pela posição de 31/12, com documento entregue até 30/06
     assert reg.select("company_id", "ano_mes", "antes", "depois", "camada").row(0) == (
         "BR_CVM_008605", "2022-12", "2106325280.0", None, "conferencia_p11_20261211")
-    assert reg.group_by("camada").len().sort("camada").rows() == [("conferencia_p11_20261211", 1), ("conferencia_p13_20261211", 10)]
+    assert reg.group_by("camada").len().sort("camada").rows() == [("conferencia_p11_20261211", 1), ("conferencia_p13_20261211", 10),
+                                                                 ("conferencia_p14_20261211", 1)]
 
 
 def test_base_inteira_so_aplica_a_estrutura_depois_da_entrega_do_documento_que_a_prova():
@@ -1603,6 +1609,20 @@ def test_as_linhas_da_conferencia_p12b_sao_as_do_pc():
     assert sorted(p.select("company_id", "ano_mes").rows()) == [("BR_CVM_021490", "2016-09")] + [
         ("BR_CVM_021636", m) for m in ("2016-06", "2016-07", "2016-08", "2016-09", "2016-10", "2016-11", "2016-12", "2017-01", "2017-02")]
     cap.validar_erro_provado(p)
+    cap.validar_erro_provado(reg)
+
+
+def test_as_linhas_da_conferencia_p14_sao_as_do_pc_e_encadeiam_a_v15_3():
+    """Conferência P14 (11/12/2026): 025259 de 2020-11 a 2021-02 com 195.468.382 ON depois do IPO de 05/11/2020 (FRE ref 2020 v4, entregue em
+    27/11/2020); a correcao_v15_3 tinha parado na posição de 30/09. Cada linha encadeia a correcao_v15_3 (o antes é o depois dela), +30,7%."""
+    reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
+    p = reg.filter(pl.col("camada") == CONFERENCIA_P14)
+    fonte = pl.read_csv(CONFERENCIA_P14_PASTA / "erro_provado_proposto_p14.csv", infer_schema_length=0)
+    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 4
+    assert p.select("company_id", "ano_mes").rows() == [("BR_CVM_025259", m) for m in ("2020-11", "2020-12", "2021-01", "2021-02")]
+    v15 = reg.filter(pl.col("camada") == "correcao_v15_3").select("company_id", "ano_mes", pl.col("depois").alias("d15"))
+    j = p.join(v15, on=["company_id", "ano_mes"]).with_columns(pl.col("antes", "depois", "d15").cast(pl.Float64))
+    assert j.height == 4 and (j["antes"] == j["d15"]).all() and all(abs(f - 195468382 / 149533000) < 1e-3 for f in (j["depois"] / j["antes"]))
     cap.validar_erro_provado(reg)
 
 
