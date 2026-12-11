@@ -1,0 +1,65 @@
+{
+ "codigo": "PR 50, 004e7f6 (motor_p11)",
+ "leitor": 1,
+ "sha256_dfp": "9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d",
+ "sha256_fre_v6": "bcae96e2fda3601fee1b416a7384ce70f57cabd406e259d98cc403924660df1f",
+ "sha256_fre_aberto_2022": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+ "tabelas": {
+  "v15_3": {
+   "fix": [
+    {
+     "company_id": "BR_CVM_008605",
+     "ano_mes": "2022-12",
+     "finalidade": "dezembro_formacao",
+     "@antes": 2106325280.0,
+     "@depois": null,
+     "@correcao": "A:dezembro_formacao:erro_provado:conferencia_p11_20261211"
+    }
+   ],
+   "ja_na_base": 0,
+   "divergentes": [],
+   "linhas_que_mudam": [
+    {
+     "company_id": "BR_CVM_008605",
+     "ano_mes": "2022-12",
+     "finalidade": "dezembro_formacao",
+     "me_documental": 2106325280.0,
+     "me_documental_novo": null
+    }
+   ],
+   "linhas_tabela": [
+    64391,
+    64391
+   ],
+   "mensal_igual": true
+  },
+  "v2_24_bruta": {
+   "fix": [
+    {
+     "company_id": "BR_CVM_008605",
+     "ano_mes": "2022-12",
+     "finalidade": "dezembro_formacao",
+     "@antes": 2106325280.0,
+     "@depois": null,
+     "@correcao": "A:dezembro_formacao:erro_provado:conferencia_p11_20261211"
+    }
+   ],
+   "ja_na_base": 0,
+   "divergentes": [],
+   "linhas_que_mudam": [
+    {
+     "company_id": "BR_CVM_008605",
+     "ano_mes": "2022-12",
+     "finalidade": "dezembro_formacao",
+     "me_documental": 2106325280.0,
+     "me_documental_novo": null
+    }
+   ],
+   "linhas_tabela": [
+    64715,
+    64715
+   ],
+   "mensal_igual": true
+  }
+ }
+}

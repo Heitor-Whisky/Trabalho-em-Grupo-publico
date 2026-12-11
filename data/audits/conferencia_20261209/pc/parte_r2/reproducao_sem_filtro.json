@@ -1,0 +1,17 @@
+{
+ "arquivo": 289433,
+ "ids_do_arquivo_sem_linha": 0,
+ "conteudo_difere": 7,
+ "tocadas_na_refeita": 31286,
+ "tocadas_fora_do_arquivo": 360,
+ "so_pelo_codigo_fora_do_arquivo": 2264,
+ "arquivo_sem_toque_na_refeita": 258507,
+ "documentos_conteudo_difere": [
+  "115809 v2"
+ ],
+ "documentos_tocadas_fora": [
+  "115809 v2"
+ ],
+ "documentos_sem_linha": [],
+ "pico_mb": 1897
+}

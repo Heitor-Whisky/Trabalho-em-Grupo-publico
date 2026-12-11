@@ -138,6 +138,7 @@ def test_the_same_cutoff_reuses_the_restated_steps_too(tmp_path, monkeypatch):
 
 
 def test_restated_steps_lose_the_earlier_run_only_when_the_cutoff_moved(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "curated_rules_guard", lambda run: {})  # its own tests are in test_live_vintage.py
     monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
     run, earlier = update.Run("b", tmp_path), update.Run("a", tmp_path)
     run.work.mkdir()
@@ -171,6 +172,7 @@ def earlier_for_vintage(tmp_path, monkeypatch, cutoff="2026-08-24"):
 
 
 def test_a_vintage_moves_the_cutoff_and_the_paths_and_leaves_the_earlier_run_alone(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "curated_rules_guard", lambda run: {})  # its own tests are in test_live_vintage.py
     earlier, folder, accounts = earlier_for_vintage(tmp_path, monkeypatch)
     before = earlier.config("run_restated").read_text("utf8")
     seen = {}
@@ -225,7 +227,7 @@ def curated(rule_id, canonical_id="r1", document_id="162721", version=1, **over)
     return {"rule_id": rule_id, "match": {"document_id": document_id, "filing_version": version, "canonical_id": canonical_id}, "action": "restrict"} | over
 
 
-def fake_controls(frame, catalog, basic_config, allowance):
+def fake_controls(frame, catalog, basic_config, allowance, live=None):
     """The engine's controls in small: a rule of the catalog that selects a row restricts it, from the evidence date on."""
     rules = {r["match"]["canonical_id"]: r for r in catalog["rules"] if "match" in r}
     out = []
@@ -322,6 +324,7 @@ def test_unapplied_finds_a_rule_missing_from_its_row_or_changed_since_the_ledger
 
 
 def test_the_run_stops_on_a_curated_rule_its_controls_lack(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", {})  # the control policy before the ledger: only the curated rules are checked here
     monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
     run = update.Run("b", tmp_path)
     run.configs.mkdir(parents=True)
@@ -337,7 +340,7 @@ def test_the_run_stops_on_a_curated_rule_its_controls_lack(tmp_path, monkeypatch
     with pytest.raises(RuntimeError, match="prepare de novo"):
         update.curated_rules_guard(run)
     controls_with([curated("N")]).write_parquet(controls)
-    assert update.curated_rules_guard(run) == {"regras_curadas": 1, "com_registro": False}
+    assert update.curated_rules_guard(run) == {"regras_curadas": 1, "com_registro": False, "politica_igual": True}
     vintage.write_ledger(tmp_path, [curated("N", reason="outra")])
     with pytest.raises(RuntimeError, match="prepare de novo"):
         update.curated_rules_guard(run)
@@ -392,7 +395,7 @@ def test_a_vintage_with_no_new_document_applies_a_new_curated_rule_and_nothing_e
     monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
     inputs = tmp_path / "insumos"
     inputs.mkdir()
-    with pytest.raises(RuntimeError, match="nenhuma regra curada mudou"):
+    with pytest.raises(RuntimeError, match="nenhuma regra curada nem a política"):
         vintage.build(tmp_path, tmp_path, runs, controls, {}, inputs, tmp_path / "trabalho")
     (tmp_path / vintage.LIVE_RULES).parent.mkdir(parents=True)
     (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": [rule]}))
@@ -405,12 +408,13 @@ def test_a_vintage_with_no_new_document_applies_a_new_curated_rule_and_nothing_e
     assert vintage.unapplied([rule], [rule], inputs / controls.name, [documents]) == []
     again = tmp_path / "insumos2"
     again.mkdir()
-    with pytest.raises(RuntimeError, match="nenhuma regra curada mudou"):  # from the new inputs, with their ledger, nothing is left to do
+    with pytest.raises(RuntimeError, match="nenhuma regra curada nem a política"):  # from the new inputs, with their ledger, nothing is left to do
         vintage.build(tmp_path, tmp_path, runs | {}, inputs / controls.name, {}, again, tmp_path / "trabalho2")
 
 
 def test_a_vintage_preparation_with_no_new_document_ends_with_its_receipt(tmp_path, monkeypatch):
     """R1b, 11/12/2026: with no new document the build writes no work folder, and the preparation stopped removing it."""
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", {})  # the control policy before the ledger: only the curated rules are checked here
     monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path / "motor")
     earlier = update.Run("a", tmp_path)
     (earlier.work / "insumos").mkdir(parents=True)
@@ -439,22 +443,71 @@ def test_a_vintage_preparation_with_no_new_document_ends_with_its_receipt(tmp_pa
     assert json.loads(run.config("basic_config_v17").read_text())["account_controls"] == str(run.work / "insumos/controles.parquet")
 
 
-def test_a_vintage_stops_when_the_control_policy_changed_since_the_earlier_controls(tmp_path, monkeypatch):
-    assert vintage.POLICY_BEFORE_LEDGER == ingest.control_policy()  # until a whole rebuild of the controls turns a live key on
+def test_a_change_of_the_control_policy_redoes_the_documents_no_proof_covers(tmp_path, monkeypatch):
+    on = {"reconciliation_before_documentary_rules": ingest.RECONCILIATION_BEFORE_RULES}
     controls = tmp_path / "controles.parquet"
-    assert vintage.ledger_policy(controls) == vintage.POLICY_BEFORE_LEDGER
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", {})
+    assert vintage.ledger_policy(controls) == vintage.POLICY_BEFORE_LEDGER == ingest.control_policy()
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", on)
     vintage.write_ledger(tmp_path, [])
-    assert vintage.ledger_policy(controls) == ingest.control_policy()
-    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", {"reconciliation_before_documentary_rules": ingest.RECONCILIATION_BEFORE_RULES})
-    monkeypatch.setattr(vintage, "archives", lambda folder: [])
-    monkeypatch.setattr(vintage.download, "archive_index", lambda *a: pl.DataFrame())
-    monkeypatch.setattr(pl, "concat", lambda *a, **k: pl.DataFrame({"cd_cvm": []}))
-    monkeypatch.setattr(vintage.ingest, "SELECTION", vintage.Path("selecao.parquet"))
-    pl.DataFrame({"company_id": ["A"]}).write_parquet(tmp_path / "selecao.parquet")
-    monkeypatch.setattr(vintage.ingest, "load_reference", lambda *a: {})
-    monkeypatch.setattr(vintage.ingest, "bindings", lambda reference: [])
-    monkeypatch.setattr(vintage, "whole_history", lambda *a: ([], []))
-    monkeypatch.setattr(vintage.download, "detect", lambda *a: {"novos": pl.DataFrame({"document_id": ["1"]}), "reversionados": pl.DataFrame(), "sumidos": pl.DataFrame({"document_id": []})})
-    pl.DataFrame({"cd_cvm": ["x"]}).write_parquet(tmp_path / "docs.parquet")
-    with pytest.raises(RuntimeError, match="outra política"):
-        vintage.build(tmp_path, tmp_path, {"pit": {"documents": str(tmp_path / "docs.parquet")}}, controls, {}, tmp_path, tmp_path / "w")
+    assert vintage.ledger_policy(controls) == ingest.CONTROL_RULES | on
+    catalog = {"rules": [curated("A", document_id="1"), curated("B", document_id="2"), curated("C", document_id="3", action="correct")]}
+    known = {("1", 1), ("2", 1), ("3", 1), ("4", 1)}
+    assert vintage.policy_stale(tmp_path, catalog, ingest.control_policy(), known) == []
+    assert vintage.policy_stale(tmp_path, catalog, vintage.POLICY_BEFORE_LEDGER, known) == [("1", 1), ("2", 1)]  # a correction is judged as corrected
+    (tmp_path / vintage.POLICY_PROOFS).parent.mkdir(parents=True)
+    (tmp_path / vintage.POLICY_PROOFS).write_text(json.dumps({"provas": [{"de": vintage.POLICY_BEFORE_LEDGER, "para": ingest.control_policy(), "documentos_sem_mudanca": ["1 v1"]}]}))
+    assert vintage.policy_stale(tmp_path, catalog, vintage.POLICY_BEFORE_LEDGER, known) == [("2", 1)]
+    with pytest.raises(RuntimeError, match="chaves do motor"):
+        vintage.policy_stale(tmp_path, catalog, {"owners_total_without_nci": {"version": "outra"}}, known)
+
+
+def test_a_document_is_done_again_with_the_new_policy_after_proving_the_old_one(monkeypatch):
+    on = {"reconciliation_before_documentary_rules": ingest.RECONCILIATION_BEFORE_RULES}
+
+    def policy_controls(frame, catalog, basic_config, allowance, live=None):
+        out = fake_controls(frame, catalog, basic_config, allowance)
+        live = ingest.LIVE_CONTROL_RULES if live is None else live
+        if not live:
+            return out
+        return out.with_columns(pl.when(pl.col("canonical_id") == "r2").then(pl.lit('[{"available_date": "2026-11-16", "applied_rule_ids": [], "x": 1}]'))
+                                .otherwise(pl.col("treatment_timeline")).alias("treatment_timeline"))
+
+    monkeypatch.setattr(ingest, "accounting_controls", policy_controls)
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", on)
+    rule = curated("N")
+    old = controls_with([rule])
+    out, receipt = vintage.refreshed_controls(old, {KEY: document_rows()}, {"rules": [rule]}, [rule], [rule], {}, {}, before_live={})
+    assert receipt["162721 v1"]["estado"] == "refeito" and "x" in out.filter(pl.col("canonical_id") == "r2")["treatment_timeline"][0]
+    assert out.filter(pl.col("canonical_id") != "r2").equals(old.filter(pl.col("canonical_id") != "r2").sort("canonical_id"))
+    with pytest.raises(RuntimeError, match="não devolvem"):  # the earlier controls were not written with the policy said to be theirs
+        vintage.refreshed_controls(old, {KEY: document_rows()}, {"rules": [rule]}, [rule], [rule], {}, {}, before_live=on)
+    with pytest.raises(RuntimeError, match="não traz o documento"):  # a policy change is never taken as applied by the marks
+        vintage.refreshed_controls(old, {KEY: None}, {"rules": [rule]}, [rule], None, {}, {}, before_live={})
+
+
+def test_the_run_stops_when_the_policy_changed_on_a_document_no_proof_covers(tmp_path, monkeypatch):
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
+    run = update.Run("b", tmp_path)
+    run.configs.mkdir(parents=True)
+    documents, controls = tmp_path / "documentos.parquet", tmp_path / "controles.parquet"
+    pl.DataFrame({"document_id": ["162721", "999"], "filing_version": [1, 1]}).write_parquet(documents)
+    controls_with([]).write_parquet(controls)
+    (run.configs / "basic_config_v17.json").write_text(json.dumps({"account_controls": str(controls)}))
+    for name in ("run_pit", "run_restated"):
+        run.config(name).write_text(json.dumps({"documents": str(documents)}))
+    (tmp_path / vintage.CATALOG).parent.mkdir(parents=True)
+    (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": [curated("V8", canonical_id="q", document_id="999")]}))
+    assert ingest.control_policy() != vintage.POLICY_BEFORE_LEDGER  # the rule is on: a run from before the ledger is checked by the proof
+    with pytest.raises(RuntimeError, match="política dos controles mudou"):
+        update.curated_rules_guard(run)
+    (tmp_path / vintage.POLICY_PROOFS).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / vintage.POLICY_PROOFS).write_text(json.dumps({"provas": [{"de": vintage.POLICY_BEFORE_LEDGER, "para": ingest.control_policy(), "documentos_sem_mudanca": ["999 v1"]}]}))
+    assert update.curated_rules_guard(run) == {"regras_curadas": 0, "com_registro": False, "politica_igual": False}
+
+
+def test_the_policy_proof_of_the_repository_covers_the_documents_of_v17():
+    root = vintage.Path(__file__).resolve().parents[1]
+    proof = json.loads((root / vintage.POLICY_PROOFS).read_text("utf8"))["provas"]
+    assert [p["para"] for p in proof] == [ingest.control_policy()] and proof[0]["de"] == vintage.POLICY_BEFORE_LEDGER
+    assert len(proof[0]["documentos_sem_mudanca"]) == 163 and "162721 v1" not in proof[0]["documentos_sem_mudanca"]  # the one that changes is done again
