@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 COTAHIST_REPO = ROOT / "data/research/cotahist_b3_20261002/cotacoes.parquet"  # extrato: só as séries das formações (452 de ações)
 COTAHIST_2009 = ROOT / "data/research/cotahist_b3_2009_20261210/cotacoes.parquet"  # o mesmo recorte em 2009, para a janela de 2010 (10/12/2026)
 REGRA = lq.ler_regra(ROOT / "data/live/capitalizacao")
+GIRO_EXTRATO = {"linhas_medidas": 57827, "linhas_julgadas": 35993, "linhas_na": 48, "companhias_na": 4, "linhas_na_dezembro": 5, "linhas_ja_decididas": 9,
+                "nao_julgadas_por_motivo": {"classe_sem_preco": 8461, "classe_sem_serie_na_janela": 12201, "outra_serie_do_emissor_negociada": 199,
+                                            "unit_negociada": 973}}
 MESES = [f"2020-{m:02d}" for m in range(1, 13)]
 ANTES = [f"2019-{m:02d}" for m in range(1, 13)]  # as cotações começam um ano antes da tabela, para a janela das primeiras linhas
 
@@ -257,11 +260,15 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     assert j.height == tab.height == ref.height
     difere = j.filter(pl.col("me_documental").ne_missing(pl.col("me_documental_sem")))
     # só as linhas da regra mudam, e nelas só me_documental e o registro; o erro provado, a estrutura e B dão o mesmo com e sem a regra
-    assert difere.height == 2945 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO} and difere["correcao_base_inteira_sem"].null_count() == 2945
+    # o giro mínimo (11/12/2026): no extrato, 48 linhas viram NA (CEG, CASAN, Celgpar e JPSP), as demais abaixo do mínimo já estavam decididas
+    assert difere.height == 2993 and set(difere["correcao_base_inteira"]) == {lq.CORRECAO, lq.GIRO} and difere["correcao_base_inteira_sem"].null_count() == 2993
+    na = difere.filter(pl.col("correcao_base_inteira") == lq.GIRO)
+    assert na.height == 48 and na["me_documental"].null_count() == 48 and set(na["company_id"]) == {"BR_CVM_016616", "BR_CVM_016861", "BR_CVM_021393", "BR_CVM_012262"}
+    assert liq["giro"] == GIRO_EXTRATO and (tmp_path / "s" / cap.SAIDA_LIQUIDEZ_GIRO).is_file()
     # com 2009, 14 linhas de 2010-07 a 2010-11 mudam (as 18 da conferência P1 com a COTAHIST inteira, menos as 4 da 004650, cuja série o extrato
     # não traz); de 2010-12 em diante nada muda
     assert difere["ano_mes"].min() == "2010-07" and difere.filter(pl.col("ano_mes") < "2010-12").height == 14
-    assert {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith(lq.CORRECAO)} == sem["correcoes_por_tipo_e_mudanca"]
+    assert {k: n for k, n in m["correcoes_por_tipo_e_mudanca"].items() if not k.startswith((lq.CORRECAO, lq.GIRO))} == sem["correcoes_por_tipo_e_mudanca"]
     assert m["causas_B"] == sem["causas_B"]
     fora = [x for x in tab.columns if x not in ("me_documental", *cap.REGISTRO_BASE_INTEIRA)]
     assert tab.select(fora).equals(ref.select(fora))
@@ -621,3 +628,37 @@ def test_a_composicao_que_nao_reproduz_a_unit_nos_precos_da_b3_para():
     # com o fim da composição antes dos pregões, não há o que conferir e a entrada fica listada sem conferência
     curta = lq.conferir_units(_units({"ON": 1, "PN": 3}, entrega="2010-01-01", fim="2011-01-01", dias_min=2), mapa, cot).row(0, named=True)
     assert not curta["conferida"] and curta["pregoes"] == 0
+
+
+# --- o giro mínimo (decisão de 11/12/2026, cartões "Giro mínimo de 0,001%" e "Giro com três salvaguardas") -------------------------------------
+
+def _giro(extra: dict | None = None, q_on=1e12, regra=REGRA, decididas=frozenset()):
+    """Só a ON na linha (1 milhão por mês na B3): com 1e12 ações a 10, o giro de 12 meses é 1,2e-6, abaixo do mínimo de 1e-5."""
+    tabela = _tabela({}, q_pn=0.0, q_on=q_on)
+    cot = _cotacoes({ON: {m: 10.0 for m in ANTES + MESES}} | (extra or {}))
+    mapa = lq.mapa_series(tabela, cot, regra)
+    return lq.giro(tabela, cot, mapa, regra, decididas)
+
+
+def test_giro_abaixo_do_minimo_vira_na_com_causa_e_acima_fica():
+    assert REGRA["GIRO_MINIMO"] == 0.00001
+    fix, casos, med = _giro()
+    assert fix.height == 12 and fix["@depois"].null_count() == 12 and set(fix["@correcao"]) == {lq.GIRO} and casos.height == 0
+    assert fix["@documento"][0].startswith(f"COTAHIST B3 | regra {REGRA['version']} | NA: giro de 12 meses")
+    assert med.filter(pl.col("ano_mes") == "2020-12")["giro_12m"].to_list() == [pytest.approx(1.2e7 / 1e13)]
+    fix, _, med = _giro(q_on=1e9)  # 1,2e7 / 1e10 = 1,2e-3
+    assert fix.height == 0 and set(med["motivo"]) == {"acima_do_minimo"}
+
+
+def test_giro_nao_julga_a_linha_com_unit_ou_outra_serie_do_emissor_e_respeita_as_decididas():
+    unit = ("XPTO11", "BRXPTOCDAM10")
+    fix, _, med = _giro({unit: {m: 30.0 for m in MESES}})  # Taesa, Alupar: o volume está na unit
+    assert fix.height == 0 and set(med["motivo"].str.split(" ").list.first()) == {"unit_negociada"}
+    fix, _, med = _giro({PN: {m: 9.0 for m in MESES}})  # Schulz 2022-10: a PN negocia e a linha não tem PN
+    assert fix.height == 0 and set(med["motivo"].str.split(" ").list.first()) == {"outra_serie_do_emissor_negociada"}
+    fix, casos, _ = _giro(decididas={("BR_CVM_000001", "2020-12", "mensal")})
+    assert fix.height == 11 and casos["caso"].to_list() == ["liquidez_giro_linha_ja_decidida"]
+    sem = {k: v for k, v in REGRA.items() if k != "GIRO_MINIMO"}  # a regra de antes de 11/12/2026: o giro não roda
+    assert all(x.height == 0 for x in _giro(regra=lq.validar_regra(sem)))
+    with pytest.raises(SystemExit, match="GIRO_MINIMO"):
+        lq.validar_regra({**REGRA, "GIRO_MINIMO": 0})

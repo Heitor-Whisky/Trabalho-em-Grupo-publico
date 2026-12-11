@@ -2074,6 +2074,7 @@ SAIDA_CORRECOES_BASE_INTEIRA = "correcoes_base_inteira.csv"
 SAIDA_TESTE_C_BASE_INTEIRA = "teste_c_base_inteira.csv"
 SAIDA_DIFERENCAS_VIGENTE = "diferencas_vigente.csv"
 SAIDA_LIQUIDEZ = "liquidez_classe.csv"
+SAIDA_LIQUIDEZ_GIRO = "liquidez_giro.csv"  # o giro de 12 meses de cada linha, julgada ou não, com o motivo
 SAIDA_LIQUIDEZ_SERIES = "liquidez_classe_series.csv"
 SAIDA_ERRO_PROVADO_JA = "erro_provado_ja_na_base.csv"
 DIVERGENCIA_SCHEMA = {"company_id": pl.String, "ano_mes": pl.String, "camada": pl.String, "antes": pl.Float64, "depois": pl.Float64,
@@ -2295,9 +2296,13 @@ def calcular_base_inteira(base: pl.DataFrame, erro_provado: pl.DataFrame, estrut
         fix_l, casos_l = liquidez_classe.decisoes(classes_l, regra_l, decididas, conferidas_l)
         decididas |= set(fix_l.select("company_id", "ano_mes").iter_rows())
         decisoes = pl.concat([decisoes, fix_l.cast(BI_SCHEMA)])
-        liquidez_saida = {"classes": classes_l, "mapa": mapa_l, "casos": casos_l, "cobertura": cobertura_l,
+        # o giro mínimo (decisão de 11/12/2026): NA com causa na linha cujo volume de 12 meses é menor que GIRO_MINIMO do valor; nas linhas ainda não decididas
+        fix_g, casos_g, giro_l = liquidez_classe.giro(base, cotacoes, mapa_l, regra_l, set(decisoes.select(KEY).iter_rows()))
+        decididas |= set(fix_g.filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes").iter_rows())
+        decisoes = pl.concat([decisoes, fix_g.cast(BI_SCHEMA)])
+        liquidez_saida = {"classes": classes_l, "mapa": mapa_l, "casos": pl.concat([casos_l, casos_g]), "cobertura": cobertura_l, "giro": giro_l,
                           "units": liquidez_classe.conferir_units(units_l, mapa_l, cotacoes),
-                          "contagens": liquidez_classe.contagens(classes_l, fix_l, casos_l, mapa_l)}
+                          "contagens": liquidez_classe.contagens(classes_l, fix_l, casos_l, mapa_l) | liquidez_classe.contagens_giro(giro_l, fix_g, casos_g)}
     cur = aplicar_base_inteira(base, decisoes)
     fix_b, contagens_b = parte_b_base_inteira(cur.drop(REGISTRO_BASE_INTEIRA), decididas, fre_lido, fre_documentos, eventos, emissores, regras, conferidos)
     decisoes = pl.concat([decisoes, fix_b])
@@ -2433,6 +2438,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     if liq is not None:
         liq["classes"].filter(pl.col("origem").is_in(liquidez_classe.MUDA)).sort("company_id", "ano_mes", "classe").write_csv(parcial / SAIDA_LIQUIDEZ)
         liq["mapa"].write_csv(parcial / SAIDA_LIQUIDEZ_SERIES)
+        if liq["giro"].height:
+            liq["giro"].write_csv(parcial / SAIDA_LIQUIDEZ_GIRO)
     (parcial / SAIDA_LOG).write_text(log_marca_base_inteira(tabela, regras).write_csv(), encoding="utf8", newline="")
     _json(parcial / "cobertura.json", cob)
     saidas = sorted(p.name for p in parcial.iterdir())
