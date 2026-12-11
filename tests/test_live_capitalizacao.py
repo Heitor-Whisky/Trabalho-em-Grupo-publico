@@ -637,7 +637,8 @@ def test_substituicao_com_atestado_csv_exige_documento_zip_e_sha256_numa_linha(t
     assert "pendente" not in s and s["atestado_em"] == "data/audits/enjoei_fre_104942_20261207/documento.csv"
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     assert not reg["motivo"].str.contains("Conferência pendente").any()
-    assert reg.filter(pl.col("company_id") == "BR_CVM_025259")["sha256"].unique().to_list() == ["17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab"]
+    enjoei = reg.filter((pl.col("company_id") == "BR_CVM_025259") & (pl.col("camada") == "correcao_v15_3"))  # a P14 encadeia outra camada
+    assert enjoei["sha256"].unique().to_list() == ["17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab"]
     # o atestado .csv: a linha que levantar_104942.py grava (formato de documentos.csv)
     docs = pl.read_csv(ROOT / "data/audits/escala_v15_3_documentos_20261207/documentos.csv", infer_schema_length=0)
     linha = docs.filter(pl.col("id_doc") == "105300").with_columns(
