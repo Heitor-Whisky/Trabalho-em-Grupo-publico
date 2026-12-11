@@ -51,6 +51,8 @@ As constantes ficam em data/live/acumulado_contraditado.json:
 - ``confirm_tolerance``: o ITR seguinte confirma um dos dois números quando o acumulado que ele implica fica dentro dessa fração dele;
 - ``restated_row_decides``: verdadeiro, a linha refeita em documento posterior também desempata;
 - ``first_quarter``: verdadeiro, a regra do primeiro trimestre contraditado pelo ITR seguinte também vale;
+- ``dva_decides`` (opcional): conta da DRE -> conta da DVA com o mesmo número; a DVA do documento do primeiro trimestre desempata o par que os
+  documentos seguintes deixam sem lado (decisão do pesquisador de 11/12/2026, cartão "DVA do mesmo ITR desempata"; ``dva_decides``);
 - ``curated_rules_first`` (opcional): verdadeiro, a trava lê as linhas como os controles as deixam (decisão do pesquisador de 11/12/2026): a linha que
   uma regra curada aprovada esvazia não contradiz nem desempata, e a corrigida entra com o valor corrigido (``curated``, ``apply_curated``).
 
@@ -73,7 +75,7 @@ import polars as pl
 
 RULE = Path("data/live/acumulado_contraditado.json")
 KEYS = {"version", "decisao", "statements", "mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance", "restated_row_decides", "first_quarter"}
-OPTIONAL = {"curated_rules_first"}  # verdadeiro: as regras curadas valem antes da trava (decisão do pesquisador de 11/12/2026)
+OPTIONAL = {"curated_rules_first", "dva_decides"}  # decisões do pesquisador de 11/12/2026: as regras curadas valem antes da trava; a DVA desempata
 SELECTORS = ["company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale",
              "equity_column", "exercise_order"]  # those of marketdata/services/accounting_controls.py, where the curated rules are applied
 EMPTIED = {"restrict", "mark_not_reported_window"}  # the actions that leave the row empty
@@ -92,7 +94,7 @@ FIRST_COLUMNS = {"canonical_id": pl.String, "document_key": pl.String, "company_
                  "fim_seguinte": pl.String, "desde": pl.String, "acumulado_canonical_id": pl.String, "acumulado": pl.Float64,
                  "isolado_canonical_id": pl.String, "isolado": pl.Float64, "implicado": pl.Float64, "razao": pl.Float64, "caso": pl.String,
                  "desempates": pl.String, "mesmo_primeiro": pl.String, "mesmo_acumulado": pl.String, "mesmo_isolado": pl.String,
-                 "valores_do_primeiro": pl.String}
+                 "valores_do_primeiro": pl.String, "desempate_dva": pl.String}
 
 
 def validate(rule: dict) -> dict:
@@ -100,6 +102,9 @@ def validate(rule: dict) -> dict:
         raise ValueError(f"{RULE}: as chaves são {sorted(KEYS)}, com version, e podem ter {sorted(OPTIONAL)}")
     if not isinstance(rule.get("curated_rules_first", False), bool):
         raise ValueError(f"{RULE}: curated_rules_first é verdadeiro ou falso")
+    dva = rule.get("dva_decides", {})
+    if not isinstance(dva, dict) or any(not isinstance(k, str) or not isinstance(v, str) or not k or not v for k, v in dva.items()):
+        raise ValueError(f"{RULE}: dva_decides liga cada conta da DRE à conta da DVA que traz o mesmo número")
     if not isinstance(rule["statements"], list) or not rule["statements"] or any(not isinstance(s, str) for s in rule["statements"]):
         raise ValueError(f"{RULE}: statements é a lista das demonstrações conferidas")
     numbers = [rule[k] for k in ("mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance")]
@@ -293,7 +298,7 @@ def first_quarter(accounts: pl.DataFrame, documents: pl.DataFrame, rule: dict) -
                      else INCONCLUSIVE, n["documento_seguinte"]] for n in r["seguintes"] or []]
         out.append({**{k: r[k] for k in FIRST_COLUMNS if k in r}, "desde": max(r["entrega_seguinte"], r["entrega"] or ""), "implicado": implied,
                     "razao": r["primeiro"] / implied, "caso": kind, "desempates": json.dumps(verdicts), "mesmo_primeiro": "[]", "mesmo_acumulado": "[]",
-                    "mesmo_isolado": "[]", "valores_do_primeiro": json.dumps({r["canonical_id"]: _text(r["primeiro"])})})
+                    "mesmo_isolado": "[]", "valores_do_primeiro": json.dumps({r["canonical_id"]: _text(r["primeiro"])}), "desempate_dva": "null"})
     return pl.DataFrame(out, schema=FIRST_COLUMNS).sort("document_key", "consolidated", "statement_type", "account_code", "canonical_id", "documento_seguinte")
 
 
@@ -404,6 +409,43 @@ def extend_first(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFram
     return pl.DataFrame(out, schema=FIRST_COLUMNS)
 
 
+def dva_rows(tables: list, found: pl.DataFrame, rule: dict) -> pl.DataFrame:
+    """The rows of the value-added statement (DVA) of the first-quarter documents of ``found``, in the accounts of ``dva_decides``, one per canonical_id."""
+    codes = sorted(set(rule.get("dva_decides", {}).values()))
+    columns = ["canonical_id", "document_key", "company_id", "statement_type", "consolidated", "account_code", "start_date", "end_date", "analytic_value"]
+    keys = found["document_key"].unique().to_list()
+    frames = [pl.scan_parquet(t).filter(pl.col("document_key").is_in(keys) & (pl.col("statement_type") == "DVA") & pl.col("account_code").is_in(codes)
+                                        & (pl.col("exercise_order") == "ÚLTIMO")).select(columns).collect() for t in tables]
+    rows = pl.concat(frames, how="vertical_relaxed") if frames else pl.DataFrame(schema=columns)
+    return rows.unique("canonical_id", keep="first", maintain_order=True).sort("canonical_id")
+
+
+def dva_decides(found: pl.DataFrame, rows: pl.DataFrame, documents: pl.DataFrame, rule: dict) -> pl.DataFrame:
+    """``first_quarter`` with ``desempate_dva``: the verdict the value-added statement (DVA) of the first-quarter document gives, for the accounts of
+    ``dva_decides`` (decision of the researcher of 11/12/2026, card "DVA do mesmo ITR desempata"). The DVA is in the same document as the first
+    quarter and brings the same result by another route (the net income is the remuneration of own capital, 7.08.04): when it is within
+    ``confirm_tolerance`` of the first quarter filed, the next ITR was wrong (``next_document_wrong``); when it is within it of what the next ITR
+    implies, the first quarter was wrong (``first_quarter_wrong``); otherwise, or with two DVA rows that disagree, nothing. Dated by the filing of the
+    first-quarter document. It decides only a pair that the next ITRs and the restated rows leave without a side (marketdata/services/accepted_quarters.py,
+    ``_first_quarter_state``): a document filed later that proves a side wins over it. ``rows``: ``dva_rows``, as the controls leave them."""
+    mapping, filed = rule.get("dva_decides", {}), _filed(documents)
+    near = lambda a, b: abs(a - b) <= rule["confirm_tolerance"] * abs(b)
+    by_window = {}
+    for r in rows.with_columns(pl.col("start_date").cast(pl.String).str.slice(0, 10), pl.col("end_date").cast(pl.String).str.slice(0, 10),
+                               pl.col("analytic_value").cast(pl.Float64)).iter_rows(named=True):
+        if r["analytic_value"] is not None:
+            by_window.setdefault((r["document_key"], r["consolidated"], r["account_code"], r["start_date"], r["end_date"]), []).append(r["analytic_value"])
+    out = []
+    for f in found.iter_rows(named=True):
+        values = by_window.get((f["document_key"], f["consolidated"], mapping.get(f["account_code"]), f["start_date"], f["end_date"]), [])
+        sides = {NEXT_WRONG if near(v, f["primeiro"]) else FIRST_WRONG if near(v, f["implicado"]) else None for v in values}
+        verdict = None
+        if len(sides) == 1 and None not in sides and filed.get(f["document_key"]):
+            verdict = [filed[f["document_key"]], sides.pop(), f["document_key"]]
+        out.append({**f, "desempate_dva": json.dumps(verdict)})
+    return pl.DataFrame(out, schema=FIRST_COLUMNS)
+
+
 def first_quarter_state(verdicts: list) -> str:
     """The state of one pair with all its verdicts, as the accepted quarters read it at a cutoff after the last of them: the last verdict filed,
     that proves a side (``decided``), but ``inconclusive`` when the verdicts name both sides (the ITR of the third quarter and a restated row that disagree prove nothing:
@@ -441,6 +483,7 @@ def guard(found: pl.DataFrame, rule: dict, first: Optional[pl.DataFrame] = None)
               "verdicts": json.loads(r["desempates"]), "same_first_quarter": json.loads(r["mesmo_primeiro"]),
               "same_year_to_date": json.loads(r["mesmo_acumulado"]), "same_quarter_alone": json.loads(r["mesmo_isolado"]), "end_date": r["end_date"],
               "implied": format((Decimal(str(r["acumulado"])) - Decimal(str(r["isolado"]))).normalize(), "f"),
-              "first_quarter_values": json.loads(r["valores_do_primeiro"])} for r in first.iter_rows(named=True)]
+              "first_quarter_values": json.loads(r["valores_do_primeiro"])}
+             | ({} if json.loads(r["desempate_dva"] or "null") is None else {"dva_verdict": json.loads(r["desempate_dva"])}) for r in first.iter_rows(named=True)]
     digest = hashlib.sha256(json.dumps([listed, pairs], sort_keys=True).encode()).hexdigest()[:12]
     return {"version": f"{rule['version']}-{digest}", "rule_version": rule["version"], "contradicted": listed, "first_quarter": pairs}

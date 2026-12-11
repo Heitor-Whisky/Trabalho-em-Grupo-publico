@@ -203,7 +203,13 @@ def _first_quarter_state(entry, cutoff):
     """(state, verdicts known) of one pair of the section ``first_quarter`` at ``cutoff``, on or after its ``since``."""
     known = sorted(v for v in entry['verdicts'] if v[0] <= cutoff)
     sides = [v[1] for v in known if v[1] in (FIRST_WRONG, NEXT_WRONG)]  # an inconclusive verdict does not erase an earlier proof
-    return UNDECIDED if not known else 'inconclusive' if not sides or len(set(sides)) > 1 else sides[-1], known
+    state = UNDECIDED if not known else 'inconclusive' if not sides or len(set(sides)) > 1 else sides[-1]
+    # decision of 11/12/2026 (card "DVA do mesmo ITR desempata"): the value-added statement of the first-quarter document decides a pair that the
+    # later documents leave without a side; a later document that proves a side wins over it
+    dva = entry.get('dva_verdict')
+    if state not in (FIRST_WRONG, NEXT_WRONG) and dva and dva[0] <= cutoff:
+        return dva[1], known + [dva]
+    return state, known
 
 
 def _implied_row(origin, known, guard, cutoff, used, trace):
@@ -419,6 +425,9 @@ def validate_accepted_settings(settings):
                    for n in ('same_first_quarter', 'same_year_to_date', 'same_quarter_alone'))
             or any(not isinstance(x, list) or len(x) != 3 or not isinstance(x[0], str) or len(x[0]) != 10
                    or x[1] not in (FIRST_WRONG, NEXT_WRONG, 'inconclusive') for x in e['verdicts'])
+            or (e.get('dva_verdict') is not None and (not isinstance(e['dva_verdict'], list) or len(e['dva_verdict']) != 3
+                                                       or not isinstance(e['dva_verdict'][0], str) or len(e['dva_verdict'][0]) != 10
+                                                       or e['dva_verdict'][1] not in (FIRST_WRONG, NEXT_WRONG)))
             or (e.get('implied') is not None and not _implied_ok(e)) for e in first)):
         raise ValueError('accumulated_contradiction_guard first_quarter requires a list of pairs: case, first_quarter, document_key, next_itr, since '
                          '(the filing date of the next ITR), year_to_date, quarter_alone and verdicts [filing date, verdict, document_key]; '

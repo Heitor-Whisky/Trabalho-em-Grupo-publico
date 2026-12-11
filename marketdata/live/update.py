@@ -566,6 +566,11 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             # the first quarter the next ITR contradicts (decision of 09/12/2026, card K): one row per pair, with the rows that repeat its numbers
             first_quarter = accumulated.first_quarter(itr, documents, accumulated_rule)
             first_quarter = accumulated.extend_first(first_quarter, company(first_quarter), documents, accumulated_rule)
+            if accumulated_rule.get("dva_decides"):
+                # the value-added statement of the first-quarter document decides a pair left without a side (decision of 11/12/2026)
+                dva = accumulated.dva_rows(itr_tables, first_quarter, accumulated_rule)
+                first_quarter = accumulated.dva_decides(first_quarter, dva if curated_rows is None else accumulated.apply_curated(dva, accumulated.curated(
+                    itr_tables, documents, _curated_rules(run.root), accumulated_rule | {"statements": ["DVA"]})), documents, accumulated_rule)
             first_quarter.write_csv(inputs / "primeiros_trimestres_contraditados.csv")
         accumulated_guard = accumulated.guard(contradicted, accumulated_rule, first_quarter)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
@@ -596,7 +601,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                        "pares": first_quarter.height, "documentos": first_quarter["document_key"].n_unique(), "companhias": first_quarter["company_id"].n_unique(),
                        "por_caso": dict(sorted(first_quarter.group_by("caso").len().iter_rows())),
                        "linhas_repetidas": sum(len(json.loads(x)) for c in ("mesmo_primeiro", "mesmo_acumulado", "mesmo_isolado") for x in first_quarter[c]),
-                       "por_desempate": dict(sorted(Counter(accumulated.first_quarter_state(json.loads(d)) for d in first_quarter["desempates"]).items()))}})},
+                       "por_desempate": dict(sorted(Counter(accumulated.first_quarter_state(json.loads(d)) for d in first_quarter["desempates"]).items())),
+                       **({} if not accumulated_rule.get("dva_decides") else {"desempate_pela_dva": dict(sorted(Counter(
+                           (json.loads(d) or [None, "sem_dva"])[1] for d in first_quarter["desempate_dva"]).items()))})}})},
                "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):
