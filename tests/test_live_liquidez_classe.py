@@ -366,9 +366,10 @@ def test_as_linhas_liberadas_sao_as_da_conferencia_n_e_as_das_conferencias_o_e_o
     Conferência O (10/12/2026): mais 59 linhas de 13 companhias, com o direito pelo FRE de outro ano sem reforma no IPE ou a quantidade
     confirmada pelo FRE ou pelo ITR/DFP."""
     livres = lq.ler_conferidas(ROOT / "data/live/capitalizacao")
-    assert len(livres) == 159 and len({cid for cid, _ in livres}) == 30  # a 008605 já tinha linhas liberadas
-    # conferência P7 (cartão "Antes com antes vale", 11/12/2026): a linha inteira de antes do grupamento com o lote padrão parado
-    assert {k for k, e in livres.items() if e.get("tipo_de_prova") == "antes_com_antes"} == {("BR_CVM_008605", "2016-05")}
+    assert len(livres) == 160 and len({cid for cid, _ in livres}) == 30  # a 008605 já tinha linhas liberadas
+    # conferência P7 (cartão "Antes com antes vale", 11/12/2026): a linha inteira de antes do grupamento com o lote padrão parado; 2016-06 pela
+    # conferência P9 (cartão "Antes com antes vale em qualquer idade", 11/12/2026: a referência de dois meses antes não barra essa linha)
+    assert {k for k, e in livres.items() if e.get("tipo_de_prova") == "antes_com_antes"} == {("BR_CVM_008605", "2016-05"), ("BR_CVM_008605", "2016-06")}
     # conferência P4c (cartão "Referência do mês anterior", 10/12/2026): a mais líquida sem negócio no mês, com o último do mês anterior e sem evento
     assert {k for k, e in livres.items() if "Referência do mês anterior" in e["motivo"]} == {
         ("BR_CVM_000094", "2017-05"), ("BR_CVM_003182", "2014-02"), ("BR_CVM_003182", "2014-04"), ("BR_CVM_007544", "2026-07"),

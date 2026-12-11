@@ -4812,6 +4812,22 @@
    "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=56855",
    "tipo_de_prova": "antes_com_antes",
    "entregue_ate_o_mes": true
+  },
+  {
+   "company_id": "BR_CVM_008605",
+   "ano_mes": "2016-06",
+   "documento": "FRE 52289 v3 ref 2015 recebido 2015-12-02, tabelas direito_acao e capital_social de fre_cia_aberta_2015.zip (dados abertos da CVM, C:/motor_execucoes/fre_capital_20261207) | FRE ref 2016 v1 (RAD 56855, entregue 2016-05-25), trechos 008605201601010801.fre__CapitalSocial.xml (sha256 8ef7f0de276a728dcac730be11ece22a23d91c83a2cfd148e410fa5cad68940a) e 008605201601010801.fre__DesdobramentoGrupamentoBonificacao.xml (sha256 43c4c3ec5b674e98e08a4080ed1ace8cbdc884512e3c2dee87529eab627029ad), zip 920e8de7180a19fe2831f42a775eb2dd0bea34a65cb733e49a543e86744b60e3 (coleta local C:/motor_execucoes/fre_versoes_rad_20261207) | COTAHIST_A2016.ZIP (C:/motor_execucoes/cotahist_20261208; lote padrão e fracionário, FATCOT e ESPECI)",
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+   "motivo": "Antes com antes em qualquer idade da referência (decisões do pesquisador, 11/12/2026, cartões \"Antes com antes vale\" e \"Antes com antes vale em qualquer idade\"): a mesma linha de 2016-05, com a referência (PN 0,98 em 27/04) a dois meses do mês, que não barra quando a linha é inteira de antes do evento; o grupamento de 30 para 1 aprovado em 27/04/2016 (17.3 do FRE ref 2016 v1: 2.083.440 ON e 4.166.880 PN para 69.448 e 138.896, o mesmo fator nas duas classes) caiu com o lote padrão parado de 28/04 a 05/07/2016; o EG só aparece no fracionário (MTIG4F desde 28/04). A linha é inteira de antes do evento: a quantidade é a do FRE 52289 v3 (posição de 2015, sem reconstrução) e os preços são os últimos do lote padrão antes dele (PN 0,98 em 27/04, a mais líquida; ON 5,21 em 01/04, 6 de 11 meses). Quantidade e preço de antes valem juntos: 6.250.320 ações a 0,98 dão 6,13 mi, coerente com 2016-07 já corrigido pelo erro provado (208.344 ações a 28,50, 5,94 mi). Direito sem múltiplo (FRE 52289 v3: 25% do lucro nas duas classes). Troca: ON 5,21 -> 0,98; variação -59,0%. Conferências P4, P4c, P7 e P9 (parte_p9, que mostra a mesma condição em 2016-06).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2016.ZIP",
+     "sha256": "ffc82a9b973cb5901e68dc11bea1bbc9bf0a2c46749e0efe5a7a89229bc0d81f"
+    }
+   ],
+   "fre_link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=56855",
+   "tipo_de_prova": "antes_com_antes",
+   "entregue_ate_o_mes": true
   }
  ],
  "acrescimo_20261210": {
@@ -4842,6 +4858,11 @@
  "acrescimo_20261211": {
   "decisao": "Pesquisador, 11/12/2026, cartão \"Antes com antes vale\": quando o lote padrão para logo depois de um grupamento ou desdobramento, quantidade e preço do lote padrão, ambos de antes do evento, valem juntos; o fracionário só marca o evento (não dá preço). A linha sai da trava quando a quantidade é de documento anterior ao evento, sem reconstrução, e nenhuma classe da linha negociou no lote padrão depois dele.",
   "origem": "data/audits/conferencia_20261209/pc/parte_p7/LEIA_ME.md (item 3) e parte_p4c/quadro_p4c.csv (1 linha; 008605 em 2016-05)",
+  "linhas": 1
+ },
+ "acrescimo_20261211b": {
+  "decisao": "Pesquisador, 11/12/2026, cartão \"Antes com antes vale em qualquer idade\": quando a linha é inteira de antes do evento (antes com antes), a idade da referência não barra; o limite de um mês do critério b2 vale para as outras linhas.",
+  "origem": "data/audits/conferencia_20261209/pc/parte_p9/LEIA_ME.md (observação 1; 008605 em 2016-06)",
   "linhas": 1
  }
 }
