@@ -1,0 +1,9 @@
+company_id,ano_mes,classe,origem,preco_novo,origem_b,preco_novo_b,tabela,comparacao,caso,caso_b
+BR_CVM_008605,2016-05,ON,passa_a_preco_da_mais_liquida,0.98,abaixo_do_limite_sem_preco_de_referencia,5.21,v15_3,B_para_Cx,,
+BR_CVM_008605,2016-06,ON,passa_a_preco_da_mais_liquida,0.98,abaixo_do_limite_sem_preco_de_referencia,5.21,v15_3,B_para_Cx,liquidez_classe_queda_acima_do_limite,
+BR_CVM_008605,2016-05,ON,abaixo_do_limite_sem_preco_de_referencia,5.21,passa_a_preco_da_mais_liquida,0.98,v15_3,Cx_para_C,,
+BR_CVM_008605,2016-06,ON,abaixo_do_limite_sem_preco_de_referencia,5.21,passa_a_preco_da_mais_liquida,0.98,v15_3,Cx_para_C,,liquidez_classe_queda_acima_do_limite
+BR_CVM_008605,2016-05,ON,passa_a_preco_da_mais_liquida,0.98,abaixo_do_limite_sem_preco_de_referencia,5.21,v2_24_bruta,B_para_Cx,,
+BR_CVM_008605,2016-06,ON,passa_a_preco_da_mais_liquida,0.98,abaixo_do_limite_sem_preco_de_referencia,5.21,v2_24_bruta,B_para_Cx,liquidez_classe_queda_acima_do_limite,
+BR_CVM_008605,2016-05,ON,abaixo_do_limite_sem_preco_de_referencia,5.21,passa_a_preco_da_mais_liquida,0.98,v2_24_bruta,Cx_para_C,,
+BR_CVM_008605,2016-06,ON,abaixo_do_limite_sem_preco_de_referencia,5.21,passa_a_preco_da_mais_liquida,0.98,v2_24_bruta,Cx_para_C,,liquidez_classe_queda_acima_do_limite

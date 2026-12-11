@@ -183,10 +183,20 @@ def test_le_o_layout_do_cotahist(tmp_path):
     por(171, "000000000000096000"), por(231, "BRXPTOACNPR9")
     opcao = linha.copy()
     opcao[24:27] = "070"
+    # o fracionário (020) só entra com marcador de grupamento, bonificação, desdobramento ou cisão; o EX e o sem marcador ficam fora
+    frac = linha.copy()
+    frac[12:24] = "XPTO4F".ljust(12)
+    frac[24:27] = "020"
+    frac_eg, frac_ex = frac.copy(), frac.copy()
+    frac_eg[39:49] = "PN  EG".ljust(10)
+    frac_ex[39:49] = "PN  EX".ljust(10)
     with zipfile.ZipFile(tmp_path / "COTAHIST_A2020.ZIP", "w") as z:
-        z.writestr("COTAHIST_A2020.TXT", "00COTAHIST.2020\n" + "".join(linha) + "\n" + "".join(opcao) + "\n99COTAHIST.2020\n")
+        z.writestr("COTAHIST_A2020.TXT", "00COTAHIST.2020\n" + "\n".join("".join(x) for x in (linha, opcao, frac, frac_eg, frac_ex)) + "\n99COTAHIST.2020\n")
     lido = lq.ler_cotahist([tmp_path / "COTAHIST_A2020.ZIP"])
-    assert lido.to_dicts() == [{"data": date(2020, 11, 20), "codneg": "XPTO4", "codisi": "BRXPTOACNPR9", "preult": 9.6, "totneg": 3, "voltot": 960.0, "especi": ""}]
+    assert lido.to_dicts() == [{"data": date(2020, 11, 20), "codneg": "XPTO4", "codisi": "BRXPTOACNPR9", "preult": 9.6, "totneg": 3, "voltot": 960.0, "especi": "",
+                                "mercado": "010"},
+                               {"data": date(2020, 11, 20), "codneg": "XPTO4F", "codisi": "BRXPTOACNPR9", "preult": 9.6, "totneg": 3, "voltot": 960.0,
+                                "especi": "PN  EG", "mercado": "020"}]
 
 
 def test_base_inteira_pede_as_cotacoes_ou_a_dispensa_dita(tmp_path):
@@ -356,7 +366,10 @@ def test_as_linhas_liberadas_sao_as_da_conferencia_n_e_as_das_conferencias_o_e_o
     Conferência O (10/12/2026): mais 59 linhas de 13 companhias, com o direito pelo FRE de outro ano sem reforma no IPE ou a quantidade
     confirmada pelo FRE ou pelo ITR/DFP."""
     livres = lq.ler_conferidas(ROOT / "data/live/capitalizacao")
-    assert len(livres) == 158 and len({cid for cid, _ in livres}) == 30
+    assert len(livres) == 160 and len({cid for cid, _ in livres}) == 30  # a 008605 já tinha linhas liberadas
+    # conferência P7 (cartão "Antes com antes vale", 11/12/2026): a linha inteira de antes do grupamento com o lote padrão parado; 2016-06 pela
+    # conferência P9 (cartão "Antes com antes vale em qualquer idade", 11/12/2026: a referência de dois meses antes não barra essa linha)
+    assert {k for k, e in livres.items() if e.get("tipo_de_prova") == "antes_com_antes"} == {("BR_CVM_008605", "2016-05"), ("BR_CVM_008605", "2016-06")}
     # conferência P4c (cartão "Referência do mês anterior", 10/12/2026): a mais líquida sem negócio no mês, com o último do mês anterior e sem evento
     assert {k for k, e in livres.items() if "Referência do mês anterior" in e["motivo"]} == {
         ("BR_CVM_000094", "2017-05"), ("BR_CVM_003182", "2014-02"), ("BR_CVM_003182", "2014-04"), ("BR_CVM_007544", "2026-07"),
@@ -420,6 +433,43 @@ def test_preco_anterior_a_marcador_de_grupamento_do_emissor_nao_e_usado():
     tabela_salto = tabela.with_columns(p_ON=pl.when(pl.col("ano_mes") == "2020-12").then(2.0).otherwise(pl.col("p_ON")))
     assert lq.medir(tabela_salto, salto, REGRA)[0].filter(pl.col("ano_mes") == "2020-12", pl.col("classe") == "PN")["origem"].to_list() == [
         "preco_proprio_antes_de_evento_de_quantidade"]
+
+
+def test_antes_com_antes_vale_e_o_fracionario_so_marca_o_evento():
+    """Decisão do pesquisador (11/12/2026, cartão "Antes com antes vale"), 008605 em 2016-05: grupamento com o lote padrão parado e o EG só
+    no fracionário. A PN (mais líquida) negocia até 20/11 e a ON abaixo do limite; o fracionário da PN traz o EG em 25/11."""
+    poucos = {m: 4.0 for m in ("2020-03", "2020-06", "2020-09")}
+    ate_nov = {m: 9.0 for m in ANTES + MESES[:-1]}
+    # em dezembro a PN não negociou: a linha a traz estimada ao último preço dela (9,00), e a ON parada a 4,00
+    tabela = _tabela({m: 9.0 for m in MESES}, on_preco=4.0).with_columns(
+        estimada_PN=pl.when(pl.col("ano_mes") == "2020-12").then(True).otherwise(None))
+    cot = _cotacoes({ON: poucos, PN: ate_nov}).with_columns(
+        voltot=pl.when(pl.col("codneg") == "XPTO4").then(1e6).otherwise(10.0), especi=pl.lit("ON NM"), mercado=pl.lit("010"))
+    frac = pl.DataFrame([{"data": date(2020, 11, 25), "codneg": "XPTO4F", "codisi": PN[1], "preult": 270.0, "totneg": 1, "voltot": 270.0,
+                          "especi": "PN  EG", "mercado": "020"}], schema=cot.schema)
+    com_frac = pl.concat([cot, frac])
+
+    def pn_dez(tab, cotacoes):
+        cl, _ = lq.medir(tab, cotacoes, REGRA)
+        dez = cl.filter(pl.col("ano_mes") == "2020-12")
+        return dez.filter(pl.col("classe") == "PN").row(0, named=True), dez.filter(pl.col("classe") == "ON").row(0, named=True)
+
+    # sem o fracionário, o evento não aparece: a ON vai ao preço da PN, 9,00 de 20/11
+    pn, on = pn_dez(tabela, cot)
+    assert pn["origem"] == "mais_liquida" and on["origem"] == "passa_a_preco_da_mais_liquida" and on["preco_novo"] == 9.0
+    # o fracionário não dá preço nem volume: a série e a liquidez são as mesmas
+    assert pn_dez(tabela, com_frac)[0]["volume_janela"] == pn["volume_janela"]
+    # com o EG do fracionário e a quantidade da linha já ajustada (sem as colunas do documento), o preço de 20/11 é de antes: não serve
+    pn, on = pn_dez(tabela, com_frac)
+    assert pn["marcador_de_evento_depois_do_ultimo"] and on["origem"] == "abaixo_do_limite_sem_preco_de_referencia"
+    # a linha inteira de antes do evento (documento de 2019, sem reconstrução): quantidade e preço de antes valem juntos
+    antes = tabela.with_columns(ref_efetiva_ON=pl.lit(date(2019, 12, 2)), ref_efetiva_PN=pl.lit(date(2019, 12, 2)),
+                                n_eventos_ON=pl.lit(0), n_eventos_PN=pl.lit(0))
+    pn, on = pn_dez(antes, com_frac)
+    assert not pn["marcador_de_evento_depois_do_ultimo"] and on["origem"] == "passa_a_preco_da_mais_liquida" and on["preco_novo"] == 9.0
+    # documento depois do evento, ou reconstrução com evento: a quantidade pode ser a nova, e o preço de antes não serve
+    for depois in (antes.with_columns(ref_efetiva_PN=pl.lit(date(2020, 11, 30))), antes.with_columns(n_eventos_ON=pl.lit(1))):
+        assert pn_dez(depois, com_frac)[1]["origem"] == "abaixo_do_limite_sem_preco_de_referencia"
 
 
 def test_a_mais_liquida_sem_negocio_no_mes_so_e_referencia_se_a_linha_a_traz_ao_ultimo_preco_dela():

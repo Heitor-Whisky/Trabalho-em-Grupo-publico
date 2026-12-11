@@ -28,7 +28,10 @@ A regra, igual para todas as companhias (liquidez_classe.json na pasta das regra
   (COTAHIST inteira, v15.3) são 745 linhas: 657 passam a mudar (255 em mais de 5%), 35 vão à trava e 53 ficam com o mesmo valor;
 - o último preço próprio, ou o da mais líquida, anterior a um pregão do emissor com marcador de grupamento, bonificação, desdobramento ou
   cisão (ESPECI com EG, EB ou EC, sozinho ou composto, ou EX com salto de preço de mais de 20%) não é usado: a tabela já traz a quantidade ajustada e o teste de quantidade não
-  vê o evento (011223: a ON a 0,11 de 18/01/2016 e a PN ex-grupamento desde 28/01/2016). Só com cotações que tragam o ESPECI;
+  vê o evento (011223: a ON a 0,11 de 18/01/2016 e a PN ex-grupamento desde 28/01/2016). Só com cotações que tragam o ESPECI. O marcador
+  do fracionário conta (o lote padrão pode parar no evento: 008605 em 2016, só a MTIG4F trazia o EG), mas o fracionário não dá preço. Não
+  conta quando a linha inteira é de antes do evento (antes_com_antes: quantidade de documento anterior ao evento, sem reconstrução, e
+  nenhum negócio de classe da linha depois dele; decisão do pesquisador de 11/12/2026, cartão "Antes com antes vale");
 - "negócio no mês" é o da B3. A linha que traz preço próprio sem negócio no mês (carregado, sem a marca de estimada) é lida como sem
   negócio; a classe sem preço na linha e sem a marca de estimada (valor por razão entre as classes: 024112) não é trocada;
 - a linha cujos meses anteriores as cotações não cobrem (os primeiros meses da série) fica como está.
@@ -68,6 +71,8 @@ PN_DIVIDIDA = ("PNA", "PNB", "PNC", "PND")
 KEY = ["company_id", "ano_mes", "finalidade"]
 COTACOES = {"data": pl.Date, "codneg": pl.String, "codisi": pl.String, "preult": pl.Float64, "totneg": pl.Int64, "voltot": pl.Float64}
 ESPECI = "especi"  # coluna opcional das cotações: a especificação do papel no pregão, com os marcadores de evento (ler_cotahist a traz)
+MERCADO = "mercado"  # coluna opcional: "010" (lote padrão) ou "020" (fracionário, só os pregões com marcador de evento; ler_cotahist a traz)
+VISTA, FRACIONARIO = "010", "020"
 CORRECAO = "liquidez_classe"
 c = pl.col
 
@@ -166,7 +171,7 @@ def conferir_units(units: dict | None, mapa: pl.DataFrame, cot: pl.DataFrame) ->
     esquema = {"company_id": pl.String, "unit": pl.String, "entrega": pl.String, "pregoes": pl.Int64, "desvio_mediano": pl.Float64, "conferida": pl.Boolean}
     if not units or not units["units"]:
         return pl.DataFrame(schema=esquema)
-    neg = cot.filter(c("totneg") > 0)
+    neg = _vista(cot).filter(c("totneg") > 0)
     aceitas = mapa.filter(c("aceita"))
     out = []
     for e in units["units"]:
@@ -190,19 +195,25 @@ def conferir_units(units: dict | None, mapa: pl.DataFrame, cot: pl.DataFrame) ->
 
 
 def ler_cotahist(zips) -> pl.DataFrame:
-    """O mercado à vista (TPMERC 010) dos COTAHIST anuais da B3, um pregão por linha. Dados não confiáveis: só zipfile e fatias de texto do
-    layout de registro tipo 01 (DATA 3-10, CODNEG 13-24, TPMERC 25-27, ESPECI 40-49, PREULT 109-121, TOTNEG 148-152, VOLTOT 171-188, CODISI 231-242)."""
+    """O mercado à vista (TPMERC 010) dos COTAHIST anuais da B3, um pregão por linha, e do fracionário (TPMERC 020) só os pregões com marcador
+    de grupamento, bonificação, desdobramento ou cisão no ESPECI (coluna mercado): o fracionário só marca o evento, não dá preço nem volume
+    (decisão do pesquisador de 11/12/2026, cartão "Antes com antes vale"; 008605: o lote padrão parou de 28/04 a 05/07/2016 e só a MTIG4F
+    trazia o EG). Dados não confiáveis: só zipfile e fatias de texto do layout de registro tipo 01 (DATA 3-10, CODNEG 13-24, TPMERC 25-27,
+    ESPECI 40-49, PREULT 109-121, TOTNEG 148-152, VOLTOT 171-188, CODISI 231-242)."""
     partes = []
     for zp in zips:
         z = zipfile.ZipFile(zp)
         nomes = [n for n in z.namelist() if n.upper().startswith("COTAHIST")]
         if len(nomes) != 1:
             raise SystemExit(f"{zp}: esperado um arquivo COTAHIST, achei {z.namelist()}")
-        cols = {k: [] for k in (*COTACOES, ESPECI)}
+        cols = {k: [] for k in (*COTACOES, ESPECI, MERCADO)}
         with z.open(nomes[0]) as f:
             for linha in io.TextIOWrapper(f, encoding="latin1"):
-                if linha[:2] != "01" or linha[24:27] != "010":
+                if linha[:2] != "01" or linha[24:27] not in (VISTA, FRACIONARIO):
                     continue
+                if linha[24:27] == FRACIONARIO and marcador_de_evento(linha[39:49].strip()) in (None, "EX"):
+                    continue
+                cols[MERCADO].append(linha[24:27])
                 cols["data"].append(linha[2:10])
                 cols["codneg"].append(linha[12:24].strip())
                 cols["codisi"].append(linha[230:242].strip())
@@ -210,8 +221,8 @@ def ler_cotahist(zips) -> pl.DataFrame:
                 cols["preult"].append(int(linha[108:121]) / 100)
                 cols["totneg"].append(int(linha[147:152]))
                 cols["voltot"].append(int(linha[170:188]) / 100)
-        partes.append(pl.DataFrame(cols).with_columns(c("data").str.strptime(pl.Date, "%Y%m%d")).cast(COTACOES | {ESPECI: pl.String}))
-    return pl.concat(partes) if partes else pl.DataFrame(schema=COTACOES | {ESPECI: pl.String})
+        partes.append(pl.DataFrame(cols).with_columns(c("data").str.strptime(pl.Date, "%Y%m%d")).cast(COTACOES | {ESPECI: pl.String, MERCADO: pl.String}))
+    return pl.concat(partes) if partes else pl.DataFrame(schema=COTACOES | {ESPECI: pl.String, MERCADO: pl.String})
 
 
 def ler_cotacoes(caminho) -> pl.DataFrame:
@@ -220,13 +231,14 @@ def ler_cotacoes(caminho) -> pl.DataFrame:
     market_type_code). Um pregão repetido para, também entre dois arquivos."""
     if isinstance(caminho, (list, tuple)):
         partes = [ler_cotacoes(p) for p in caminho]
-        d = pl.concat([p.select(list(COTACOES)) for p in partes] if any(ESPECI not in p.columns for p in partes) else partes)
+        comuns = [x for x in (*COTACOES, ESPECI, MERCADO) if all(x in p.columns for p in partes)]
+        d = pl.concat([p.select(comuns) for p in partes])
         if d.select("data", "codneg").is_duplicated().any():
             raise SystemExit(f"{[str(p) for p in caminho]}: pregão repetido de um mesmo código entre os arquivos")
         return d
     nomes = pl.read_parquet_schema(caminho).names()
     if set(COTACOES) <= set(nomes):
-        d = pl.read_parquet(caminho, columns=[*COTACOES, *([ESPECI] if ESPECI in nomes else [])])
+        d = pl.read_parquet(caminho, columns=[*COTACOES, *[x for x in (ESPECI, MERCADO) if x in nomes]])
     elif {"date", "ticker", "isin", "close_raw", "trades_count", "volume", "market_type_code"} <= set(nomes):
         d = (pl.read_parquet(caminho, columns=["date", "ticker", "isin", "close_raw", "trades_count", "volume", "market_type_code"])
              .filter(c("market_type_code") == "010")
@@ -240,15 +252,20 @@ def ler_cotacoes(caminho) -> pl.DataFrame:
     return d
 
 
+def _vista(cot: pl.DataFrame) -> pl.DataFrame:
+    """Só o lote padrão: os pregões do fracionário (que ler_cotahist traz só com marcador de evento) não dão preço, volume nem dia com negócio."""
+    return cot.filter(c(MERCADO) == VISTA) if MERCADO in cot.columns else cot
+
+
 def _series(cot: pl.DataFrame) -> pl.DataFrame:
     """As cotações das ações (ISIN de ação, ACN), com a série (o ISIN sem os dois caracteres do país e sem o dígito) e o mês."""
-    return (cot.filter(c("codisi").str.slice(6, 3) == "ACN", c("totneg") > 0)
+    return (_vista(cot).filter(c("codisi").str.slice(6, 3) == "ACN", c("totneg") > 0)
             .with_columns(serie=c("codisi").str.slice(2, 9), mes=c("data").dt.strftime("%Y-%m")))
 
 
 def _units(cot: pl.DataFrame) -> dict:
     """{emissor: {mês: volume}} das units (ISIN de certificado de depósito de ações, CDA) com negócio."""
-    u = (cot.filter(c("codisi").str.slice(6, 3) == "CDA", c("totneg") > 0)
+    u = (_vista(cot).filter(c("codisi").str.slice(6, 3) == "CDA", c("totneg") > 0)
          .group_by(emissor=c("codisi").str.slice(2, 4), mes=c("data").dt.strftime("%Y-%m")).agg(volume=c("voltot").sum()))
     out = {}
     for emissor, mes, volume in u.iter_rows():
@@ -272,7 +289,8 @@ def marcador_de_evento(especi) -> str | None:
 
 
 def _eventos(cot: pl.DataFrame) -> dict | None:
-    """{emissor: datas dos pregões de ação ou unit com marcador de evento}, ou None quando as cotações não trazem o ESPECI."""
+    """{emissor: datas dos pregões de ação ou unit com marcador de evento, no lote padrão e no fracionário}, ou None quando as cotações não
+    trazem o ESPECI. O salto do EX é medido contra o pregão anterior do mesmo código (o fracionário tem código próprio, com F)."""
     if ESPECI not in cot.columns:
         return None
     u = (cot.filter(c("codisi").str.slice(6, 3).is_in(["ACN", "CDA"]), c("totneg") > 0).sort("data")
@@ -345,7 +363,7 @@ def _precos_diarios_das_units(units: dict | None, aceitas: pl.DataFrame, cot: pl
     para não carregar as cotações inteiras na memória."""
     if not units or not units["units"]:
         return {}, {}
-    neg = cot.filter(c("totneg") > 0)
+    neg = _vista(cot).filter(c("totneg") > 0)
     unit_dia = {}
     for t, d, p in (neg.filter(c("codneg").is_in([e["unit"] for e in units["units"]]), c("codisi").str.slice(6, 3) == "CDA").sort("data")
                     .select("codneg", "data", "preult").iter_rows()):
@@ -423,6 +441,22 @@ def precos_pela_unit(r: dict, medidas: list, minimos: int, units: dict | None, u
     return {k: base | {"origem": origem, "preco": preco, "preco_unit": preco_unit, "pregao_unit": pregao, "causa_unit": causa} for k in alvos}
 
 
+def antes_com_antes(r: dict, classes: list, d_evento: date, ultimo_negocio_da_linha: date | None) -> bool:
+    """A linha inteira é de antes do evento (decisão do pesquisador de 11/12/2026, cartão "Antes com antes vale"): toda classe da linha tem a
+    quantidade de documento com posição (ref_efetiva) anterior ao evento, sem evento aplicado pela reconstrução (n_eventos 0), e nenhuma classe
+    negociou no lote padrão do evento ao fim do mês. Quantidade e preço de antes valem juntos: o produto é o valor de mercado, o mesmo que a
+    quantidade nova vezes o preço novo daria. 008605 em 2016-05: grupamento de 30 para 1 em 27/04/2016, lote padrão parado de 28/04 a
+    05/07, quantidade do FRE de 02/12/2015 e a PN a 0,98 de 27/04. Sem as colunas, conta como depois do evento (como antes desta regra)."""
+    if ultimo_negocio_da_linha is not None and ultimo_negocio_da_linha >= d_evento:
+        return False
+    for k in classes:
+        base = "ON" if k == "ON" else "PN"
+        ref, n = r.get("ref_efetiva_" + base), r.get("n_eventos_" + base)
+        if ref is None or n is None or n != 0 or ref >= d_evento:
+            return False
+    return True
+
+
 def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict, units: dict | None = None) -> tuple[pl.DataFrame, pl.DataFrame]:
     """(classes, mapa): uma linha por linha mensal com duas classes ou mais e por classe, com a liquidez medida, a origem do preço que a regra
     dá e o preço novo; e o mapa das séries. units: a composição das units (ler_units); sem ela, a unit líquida deixa a classe como está."""
@@ -460,6 +494,9 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict, units: dict | No
             continue
         am = r["ano_mes"]
         janela = [_mes(am, -i) for i in range(anteriores, -1, -1)]  # os meses anteriores e o da linha
+        # o último negócio de qualquer classe da linha no lote padrão, na janela (para antes_com_antes)
+        ultimo_negocio_da_linha = max((meses[serie][mes][3] for k in classes for serie in serie_mes.get((r["company_id"], k), [])
+                                       for mes in janela if mes in meses.get(serie, {})), default=None)
         medidas = []
         for k in classes:
             series = serie_mes.get((r["company_id"], k), [])
@@ -474,8 +511,10 @@ def medir(tabela: pl.DataFrame, cot: pl.DataFrame, regra: dict, units: dict | No
             ultimo = max(por.items(), key=lambda kv: kv[1][3]) if por else None
             q = r["q_" + k]
             q_ultimo = (quantidade.get((r["company_id"], ultimo[0])) or {}).get("q_" + k) if ultimo else None
-            # pregão do emissor com marcador de evento depois do último negócio da classe e até o fim do mês: o preço é de antes do evento
-            evento = bool(ultimo) and eventos is not None and any(ultimo[1][3] < d < fim_do_mes(am) for e in {x[:4] for x in series} for d in eventos.get(e, ()))
+            # pregão do emissor com marcador de evento depois do último negócio da classe e até o fim do mês: o preço é de antes do evento.
+            # Não conta quando a linha inteira é de antes do evento (antes_com_antes): aí quantidade e preço estão na mesma base por ação
+            datas_evento = sorted(d for e in {x[:4] for x in series} for d in (eventos or {}).get(e, ()) if ultimo and ultimo[1][3] < d < fim_do_mes(am))
+            evento = bool(datas_evento) and not antes_com_antes(r, classes, datas_evento[0], ultimo_negocio_da_linha)
             p_atual = r.get("p_" + k)
             estimada = bool(r.get("estimada_" + k))
             # negócio no mês é o da B3: a linha que traz preço próprio sem negócio no mês (carregado, sem a marca) é lida como sem negócio
