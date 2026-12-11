@@ -437,3 +437,24 @@ def test_a_vintage_preparation_with_no_new_document_ends_with_its_receipt(tmp_pa
     run = update.Run("b", tmp_path)
     assert receipt["novos"] == 0 and receipt["trava_regras_curadas"] == {"regras_curadas": 0} and (run.work / "preparo.json").exists()
     assert json.loads(run.config("basic_config_v17").read_text())["account_controls"] == str(run.work / "insumos/controles.parquet")
+
+
+def test_a_vintage_stops_when_the_control_policy_changed_since_the_earlier_controls(tmp_path, monkeypatch):
+    assert vintage.POLICY_BEFORE_LEDGER == ingest.control_policy()  # until a whole rebuild of the controls turns a live key on
+    controls = tmp_path / "controles.parquet"
+    assert vintage.ledger_policy(controls) == vintage.POLICY_BEFORE_LEDGER
+    vintage.write_ledger(tmp_path, [])
+    assert vintage.ledger_policy(controls) == ingest.control_policy()
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", {"reconciliation_before_documentary_rules": ingest.RECONCILIATION_BEFORE_RULES})
+    monkeypatch.setattr(vintage, "archives", lambda folder: [])
+    monkeypatch.setattr(vintage.download, "archive_index", lambda *a: pl.DataFrame())
+    monkeypatch.setattr(pl, "concat", lambda *a, **k: pl.DataFrame({"cd_cvm": []}))
+    monkeypatch.setattr(vintage.ingest, "SELECTION", vintage.Path("selecao.parquet"))
+    pl.DataFrame({"company_id": ["A"]}).write_parquet(tmp_path / "selecao.parquet")
+    monkeypatch.setattr(vintage.ingest, "load_reference", lambda *a: {})
+    monkeypatch.setattr(vintage.ingest, "bindings", lambda reference: [])
+    monkeypatch.setattr(vintage, "whole_history", lambda *a: ([], []))
+    monkeypatch.setattr(vintage.download, "detect", lambda *a: {"novos": pl.DataFrame({"document_id": ["1"]}), "reversionados": pl.DataFrame(), "sumidos": pl.DataFrame({"document_id": []})})
+    pl.DataFrame({"cd_cvm": ["x"]}).write_parquet(tmp_path / "docs.parquet")
+    with pytest.raises(RuntimeError, match="outra política"):
+        vintage.build(tmp_path, tmp_path, {"pit": {"documents": str(tmp_path / "docs.parquet")}}, controls, {}, tmp_path, tmp_path / "w")

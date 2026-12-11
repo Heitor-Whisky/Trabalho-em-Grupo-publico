@@ -16,7 +16,11 @@ from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
 
 CATALOG = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
 LIVE_RULES = Path("data/live/regras_curadas.json")  # rules the researcher approved reading the curation queue of a live update; the v17 catalog never changes
-APPLIED_RULES = "regras_curadas_aplicadas.json"  # the curated rules a controls file was written with, next to it in the inputs of a vintage
+APPLIED_RULES = "regras_curadas_aplicadas.json"
+# ingest.control_policy() when the ledger began (11/12/2026): the policy of every controls file written before it
+POLICY_BEFORE_LEDGER = {"owners_total_without_nci": {"version": "owners-total-without-nci-v12-20261016"},
+                        "equity_supported_by_subaccounts": {"version": "equity-supported-by-subaccounts-v15-20261024"},
+                        "mechanical_zero_windows": {"version": "mechanical-zero-windows-v17-20261030"}}  # the curated rules a controls file was written with, next to it in the inputs of a vintage
 REGISTRATION_YEARS = 4  # a CVM registration brings the statements of at most the three fiscal years before it
 
 
@@ -69,9 +73,15 @@ def applied_ledger(controls: Path) -> Optional[list]:
     return json.loads(path.read_text("utf8"))["regras"] if path.exists() else None
 
 
+def ledger_policy(controls: Path) -> dict:
+    """The control policy (ingest.control_policy()) the controls file next to it was written with; for a file from before the ledger, POLICY_BEFORE_LEDGER."""
+    path = Path(controls).parent / APPLIED_RULES
+    return json.loads(path.read_text("utf8")).get("politica", POLICY_BEFORE_LEDGER) if path.exists() else POLICY_BEFORE_LEDGER
+
+
 def write_ledger(inputs: Path, rules: list) -> dict:
     target = Path(inputs) / APPLIED_RULES
-    target.write_text(json.dumps({"regras": rules}, ensure_ascii=False, indent=1), encoding="utf8")
+    target.write_text(json.dumps({"regras": rules, "politica": ingest.control_policy()}, ensure_ascii=False, indent=1), encoding="utf8")
     return {"arquivo": str(target), "regras": len(rules), "sha256": compute_file_sha256(target)}
 
 
@@ -282,6 +292,9 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
     receipt = {"novos": len(wanted), "reversionados": detected["reversionados"].height, "sumidos": detected["sumidos"]["document_id"].to_list(), "linhas": {}, "trocas": {},
                "anos_cobertos": sorted(years), "companhias_novas_inteiras_na_safra": whole,
                "retirados_pela_curadoria": {d: ingest.CURATED_OUT[d] for d in curated_out}}
+    if ledger_policy(controls) != ingest.control_policy():  # a policy reaches every document, old ones too: only controls done again for all of them are right
+        raise RuntimeError(f"os controles da rodada anterior foram escritos com outra política (ingest.control_policy): {ledger_policy(controls)} contra "
+                           f"{ingest.control_policy()}; refaça os controles de todos os documentos, não por safra")
     rules = curated_rules(root)
     ledger = applied_ledger(controls)
     stale = stale_documents(rules, ledger, known_documents([runs[v]["documents"] for v in runs]))

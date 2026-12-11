@@ -154,16 +154,72 @@ def component_rows(paths: list, rules: dict) -> pl.DataFrame:
     return rows.unique("canonical_id", keep="first", maintain_order=True)
 
 
-def accounting_controls(frame: pl.DataFrame, catalog: dict, basic_config: dict, comparison_allowance: dict) -> pl.DataFrame:
+DOCUMENTARY_ACTIONS = ("restrict", "mark_not_reported_window")  # rules that take a row out without a value
+JUDGED_BEFORE_RULES = "reconciliation_judged_before_documentary_rule"
+# Decision of 11/12/2026 (004448, ITR 3T26): an equation that fails with the document's own values keeps restricting the terms no documentary rule reaches,
+# instead of the rule taking it out of judgement. A rule of the live controls, outside the engine, so that the engine's code identity does not move. Off until
+# the controls of every document are done again with it: a vintage stops when the policy differs from the earlier controls (vintage.ledger_policy).
+RECONCILIATION_BEFORE_RULES = {"version": "reconciliacao-antes-das-regras-20261211"}
+LIVE_CONTROL_RULES = {}  # with the rule on: {"reconciliation_before_documentary_rules": RECONCILIATION_BEFORE_RULES}
+
+
+def control_policy() -> dict:
+    """What the controls of a live preparation are written with: the engine's keys and the live ones."""
+    return CONTROL_RULES | LIVE_CONTROL_RULES
+
+
+def accounting_controls(frame: pl.DataFrame, catalog: dict, basic_config: dict, comparison_allowance: dict, live: Optional[dict] = None) -> pl.DataFrame:
     """Reviewed rows of released documents, with the rules of the catalog."""
     from marketdata.services.accounting_controls import AccountingControls
 
+    live = LIVE_CONTROL_RULES if live is None else live
     policy = {"precision_evidence": basic_config.get("precision_evidence", {}), "comparison_allowance": comparison_allowance, **CONTROL_RULES}
     accounts = AccountingControls(catalog, policy).transform(frame)["accounts"]
     bad = accounts.filter(pl.col("treatment_timeline").str.contains("correction_precondition_conflict|correction_rule_conflict"))
     if bad.height:
         raise ValueError(f"controles: {bad.height} linhas com conflito de regra")
+    documentary = {r["rule_id"] for r in catalog.get("rules", []) if r.get("action", "correct") in DOCUMENTARY_ACTIONS}
+    if live.get("reconciliation_before_documentary_rules") and documentary and accounts.height:
+        rest = catalog | {"rules": [r for r in catalog["rules"] if r["rule_id"] not in documentary]}
+        accounts = judged_before_rules(accounts, AccountingControls(rest, policy).transform(frame)["accounts"], documentary)
     return accounts
+
+
+def judged_before_rules(after: pl.DataFrame, before: pl.DataFrame, documentary: set) -> pl.DataFrame:
+    """``after`` with the restrictions of the equations judged without the documentary rules (``before``). At each date of a row's timeline that no
+    documentary rule reaches, a reconciliation restriction of ``before`` at that date that ``after`` lacks is added, with the warning JUDGED_BEFORE_RULES.
+    Without a documentary rule active in a group both judgements are the same, so only the groups the rules reach can change."""
+    earlier = dict(before.select("canonical_id", "treatment_timeline").iter_rows())
+    changed = {}
+    for canonical_id, text in after.select("canonical_id", "treatment_timeline").iter_rows():
+        steps, judged, moved = json.loads(text), json.loads(earlier[canonical_id]), False
+        for step in steps:
+            if set(step.get("applied_rule_ids") or []) & documentary:
+                continue
+            prior = [x for x in judged if x["available_date"] <= step["available_date"]]
+            if prior and prior[-1]["quality_status"] == "accounting_reconciliation_divergence" and step["quality_status"] != "accounting_reconciliation_divergence":
+                step.update(analytic_value=None, quality_status="accounting_reconciliation_divergence",
+                            control_restrictions=step["control_restrictions"] + [n for n in prior[-1]["control_restrictions"] if n not in step["control_restrictions"]],
+                            control_warnings=step["control_warnings"] + [JUDGED_BEFORE_RULES])
+                moved = True
+        if moved:
+            changed[canonical_id] = (json.dumps(steps, ensure_ascii=False), steps[-1])
+    if not changed:
+        return after
+    ids = list(changed)
+    last = pl.DataFrame({"canonical_id": ids, "_timeline": [changed[i][0] for i in ids], "_status": [changed[i][1]["quality_status"] for i in ids],
+                         "_restrictions": [changed[i][1]["control_restrictions"] for i in ids], "_warnings": [changed[i][1]["control_warnings"] for i in ids],
+                         "_value_null": [changed[i][1]["analytic_value"] is None for i in ids]},
+                        schema_overrides={"_restrictions": pl.List(pl.String), "_warnings": pl.List(pl.String)})
+    out = after.join(last, on="canonical_id", how="left", maintain_order="left")
+    hit = pl.col("_timeline").is_not_null()
+    nulled = hit & pl.col("_value_null")
+    columns = [pl.when(hit).then(pl.col("_timeline")).otherwise(pl.col("treatment_timeline")).alias("treatment_timeline"),
+               pl.when(hit).then(pl.col("_status")).otherwise(pl.col("quality_status")).alias("quality_status"),
+               pl.when(hit).then(pl.col("_restrictions")).otherwise(pl.col("control_restrictions")).alias("control_restrictions"),
+               pl.when(hit).then(pl.col("_warnings")).otherwise(pl.col("control_warnings")).alias("control_warnings")]
+    columns += [pl.when(nulled).then(None).otherwise(pl.col(name)).alias(name) for name in ("analytic_value", "value_treated", "effective_normalization_factor") if name in after.columns]
+    return out.with_columns(columns).select(after.columns)
 
 
 def append(old_path: Path, added: pl.DataFrame, label: str) -> pl.DataFrame:
