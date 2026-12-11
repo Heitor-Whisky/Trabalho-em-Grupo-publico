@@ -1,0 +1,19 @@
+"""P14, passo 1: COTAHIST bruta (cotahist_20261208, só leitura) das três companhias: todos os pregões à vista de AMERICEL (016195), CREMER
+(020141, 2015) e da 025259 (2020-2021): data, código, especificação, último preço, quantidade e FATCOT."""
+import json, zipfile, sys
+from pathlib import Path
+Z = Path('C:/motor_execucoes/cotahist_20261208'); out = []
+ALVO = {'AMERICEL': range(2009, 2014), 'CREMER': (2015, 2016)}
+NOME25 = sys.argv[1] if len(sys.argv) > 1 else None
+if NOME25: ALVO[NOME25] = (2020, 2021)
+for nome, anos in ALVO.items():
+    for a in anos:
+        with zipfile.ZipFile(Z / f'COTAHIST_A{a}.ZIP') as z:
+            for ln in z.open(z.namelist()[0]):
+                s = ln.decode('latin-1')
+                if s[:2] != '01' or nome not in s[27:39] or s[24:27] != '010': continue
+                out.append({'nome': nome, 'data': s[2:10], 'bdi': s[10:12], 'cod': s[12:24].strip(), 'nomres': s[27:39].strip(), 'especi': s[39:49].strip(),
+                            'preult': int(s[108:121]) / 100, 'quatot': int(s[152:170]), 'voltot': int(s[170:188]) / 100, 'fatcot': int(s[210:217])})
+Path('C:/motor_execucoes/trava_provas_20261210/saida_p14/cotahist_p14.json').write_text(json.dumps(out, ensure_ascii=False, indent=0), 'utf8')
+from collections import Counter
+print(Counter((o['nome'], o['cod'], o['data'][:4], o['fatcot']) for o in out))

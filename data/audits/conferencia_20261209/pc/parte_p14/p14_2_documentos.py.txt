@@ -1,0 +1,36 @@
+"""P14, passo 2: documentos abertos já no PC (só leitura). IPE da ENJOEI (2020-2021) e da CREMER (2015-2016); tesouraria dos FRE abertos da CREMER
+(2015, 2016) e da ENJOEI (2020, 2021); capital social e aumentos dos FRE abertos da AMERICEL (2010-2013); balanço (capital, PL) da AMERICEL nas DFP/ITR
+2010-2013."""
+import csv, io, json, zipfile
+from pathlib import Path
+B = Path('C:/motor_execucoes/trava_provas_20261210'); FRE = Path('C:/motor_execucoes/fre_capital_20261207'); out = {'ipe': [], 'fre': [], 'bp': []}
+CD = {'025259': (2020, 2021), '020141': (2015, 2016), '016195': (2010, 2011, 2012, 2013)}
+for cd, anos in CD.items():
+    if cd == '016195': continue
+    for a in anos:
+        with zipfile.ZipFile(B / f'baixados/ipe/ipe_cia_aberta_{a}.zip') as z:
+            for n in z.namelist():
+                for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'):
+                    if r.get('Codigo_CVM', '').zfill(6) == cd:
+                        out['ipe'].append({'cd': cd, **{k: r.get(k) for k in ('Data_Referencia', 'Data_Entrega', 'Categoria', 'Tipo', 'Especie', 'Assunto', 'Protocolo_Entrega', 'Versao')}})
+for cd, anos in CD.items():
+    for a in anos:
+        with zipfile.ZipFile(FRE / f'fre_cia_aberta_{a}.zip') as z:
+            idx = {r['CNPJ_CIA']: r['CD_CVM'].zfill(6) for r in csv.DictReader(io.TextIOWrapper(z.open(f'fre_cia_aberta_{a}.csv'), encoding='latin-1'), delimiter=';')}
+            for n in z.namelist():
+                if not any(s in n for s in ('tesouraria', 'capital_social', 'aumento')): continue
+                for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'):
+                    if idx.get(r.get('CNPJ_Companhia') or r.get('CNPJ_CIA')) == cd:
+                        out['fre'].append({'cd': cd, 'zip': f'fre_cia_aberta_{a}.zip', 'tabela': n, **{k: v for k, v in r.items() if v and k not in ('CNPJ_Companhia', 'Nome_Companhia')}})
+for tipo in ('dfp', 'itr'):
+    for a in range(2010, 2014):
+        p = B / f'baixados/{tipo}/{tipo}_cia_aberta_{a}.zip'
+        if not p.is_file(): continue
+        with zipfile.ZipFile(p) as z:
+            for n in z.namelist():
+                if not ('BPP_ind' in n or 'BPP_con' in n): continue
+                for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'):
+                    if r['CD_CVM'].zfill(6) == '016195' and r['CD_CONTA'] in ('2.03', '2.03.01') and r.get('ORDEM_EXERC') == 'ÚLTIMO':
+                        out['bp'].append({'arq': n, **{k: r[k] for k in ('DT_REFER', 'VERSAO', 'CD_CONTA', 'DS_CONTA', 'ESCALA_MOEDA', 'VL_CONTA')}})
+(B / 'saida_p14/documentos_p14.json').write_text(json.dumps(out, ensure_ascii=False, indent=0), 'utf8')
+print({k: len(v) for k, v in out.items()})
