@@ -1,0 +1,17 @@
+"""P13, passo 2: tesouraria nos FRE dos dados abertos (fre_capital_20261207) para 014664 (2017, 2018), 020451 (2016, 2017) e 020931 (2016, 2017):
+todas as tabelas de tesouraria do pacote, só leitura."""
+import csv, io, json, zipfile
+from pathlib import Path
+F = Path('C:/motor_execucoes/fre_capital_20261207'); out = []
+ALVO = {'014664': (2017, 2018), '020451': (2016, 2017), '020931': (2016, 2017, 2020)}
+for a in (2016, 2017, 2018, 2020):
+    with zipfile.ZipFile(F / f'fre_cia_aberta_{a}.zip') as z:
+        idx = {r['CNPJ_CIA']: r['CD_CVM'].zfill(6) for r in csv.DictReader(io.TextIOWrapper(z.open(f'fre_cia_aberta_{a}.csv'), encoding='latin-1'), delimiter=';')}
+        for n in z.namelist():
+            if 'tesouraria' not in n: continue
+            for r in csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';'):
+                cd = idx.get(r.get('CNPJ_Companhia') or r.get('CNPJ_CIA'))
+                if cd in ALVO and a in ALVO[cd]:
+                    out.append({'zip': f'fre_cia_aberta_{a}.zip', 'tabela': n, 'cd': cd, **{k: v for k, v in r.items() if v and k not in ('CNPJ_Companhia', 'Nome_Companhia')}})
+Path('C:/motor_execucoes/trava_provas_20261210/saida_p13/tesouraria_fre_p13.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf8')
+for r in out: print(r)

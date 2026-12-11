@@ -1,0 +1,44 @@
+"""P10 parte 2, passo 4: diagnóstico das entradas novas na 2.24 bruta, com o código do master: IGTI11 (preço por classe dos 8 meses que saem
+dos casos; a PN tem 3 vezes o direito econômico da ON), ALUP11 (a linha que entra na trava), RNEW11 (por que 0 pregões no controle), CTAX11
+(desvio do controle por ano). Saída: units_diagnostico_p10.json e units_diag_classes_p10.csv."""
+import importlib.util, json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+T = Path('C:/motor_execucoes/trava_provas_20261210'); OUT = T / 'saida_p10'; M = T / 'motor_p9m'; V = T / 'validacao_p10_units'
+sys.path.insert(0, str(M))
+spec = importlib.util.spec_from_file_location('lc_master', M / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); spec.loader.exec_module(lc)
+REG = M / 'data/live/capitalizacao'
+regra, conf = lc.ler_regra(REG), lc.ler_conferidas(REG)
+u0, u1 = lc.ler_units(REG), lc.ler_units(V)
+cot = lc.ler_cotacoes(T / 'saida_p1/cotahist_vista_especi_2009_2026.parquet')
+tab = pl.read_parquet('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')
+k0, mapa = lc.medir(tab, cot, regra, u0); k1, _ = lc.medir(tab, cot, regra, u1)
+f0, c0 = lc.decisoes(k0, regra, conferidas=conf); f1, c1 = lc.decisoes(k1, regra, conferidas=conf)
+res = {'colunas_classes': k1.columns, 'colunas_fix': f1.columns}
+ids = ['BR_CVM_008672', 'BR_CVM_021490', 'BR_CVM_021636']
+K = ['company_id', 'ano_mes']
+mud = c0.join(c1, on=K, how='full', coalesce=True, suffix='_d').filter(~c('caso').eq_missing(c('caso_d')))
+sel = mud.select(K)
+d = (k0.join(sel, on=K, how='semi').with_columns(estado=pl.lit('antes'))).vstack(k1.join(sel, on=K, how='semi').with_columns(estado=pl.lit('depois')).select(k0.columns + ['estado']))
+d.sort(K + ['classe', 'estado']).write_csv(OUT / 'units_diag_classes_p10.csv')
+res['alup_nova_trava'] = mud.filter(c('company_id') == 'BR_CVM_021490', c('caso_d').is_not_null()).to_dicts()
+# RNEW: séries da unit e das classes no mapa e nas cotações
+neg = cot.filter(c('totneg') > 0)
+res['rnew_mapa'] = mapa.filter(c('company_id') == 'BR_CVM_021636').to_dicts()
+res['rnew_unit_cotacoes'] = neg.filter(c('codneg') == 'RNEW11').group_by(c('codisi').str.slice(6, 3).alias('tipo')).agg(pl.len(), c('data').min().alias('de'), c('data').max().alias('ate')).to_dicts()
+for cl in ('RNEW3', 'RNEW4'):
+    res[f'{cl}_cotacoes'] = neg.filter(c('codneg') == cl).group_by(c('codisi')).agg(pl.len(), c('data').min().alias('de'), c('data').max().alias('ate')).to_dicts()
+# CTAX: desvio por ano com 1 ON + 4 PN
+aceitas = mapa.filter(c('aceita'))
+u = neg.filter(c('codneg') == 'CTAX11', c('codisi').str.slice(6, 3) == 'CDA').select('data', pu=c('preult'))
+soma = u.with_columns(soma=pl.lit(0.0))
+for k, n in {'ON': 1, 'PN': 4}.items():
+    series = aceitas.filter(c('company_id') == 'BR_CVM_019100', c('classe') == k)['serie'].to_list()
+    pk = neg.filter(c('codisi').str.slice(2, 9).is_in(series), c('codisi').str.slice(6, 3) == 'ACN').group_by('data').agg(pk=c('preult').last())
+    soma = soma.join(pk, on='data').with_columns(soma=c('soma') + n * c('pk')).drop('pk')
+res['ctax_por_ano'] = soma.group_by(c('data').dt.year().alias('ano')).agg(pl.len().alias('pregoes'), ((c('soma') / c('pu') - 1).abs().median()).alias('desvio_mediano'),
+                                                                          ((c('soma') / c('pu') - 1).median()).alias('desvio_com_sinal')).sort('ano').to_dicts()
+(OUT / 'units_diagnostico_p10.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+print(json.dumps({k: v for k, v in res.items() if k != 'colunas_fix'}, ensure_ascii=False, default=str)[:6000])

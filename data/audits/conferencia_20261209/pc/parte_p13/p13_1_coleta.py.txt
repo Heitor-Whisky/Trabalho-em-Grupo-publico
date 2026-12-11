@@ -1,0 +1,81 @@
+"""P13, passo 1: coleta, só leitura, para as linhas dezembro_formacao do pedido P13 (parte A: 5 da triagem da P11; B: as 26
+dezembro_diferente_dos_dois; C: as 23 dezembro_igual_ao_antes). Para cada uma: as linhas dezembro e mensal na v15.3 e na 2.24 bruta (quantidade,
+preço, documento por classe), o registro do master 40b1275 (erro_provado.csv e erro_provado_dezembro.csv), e dos dados abertos já no PC:
+DFP do ano (versões, entrega, composição do capital, BP 2.03.01, DMPL do capital), ITR do 3T (composição e BP 2.03.01) e FRE do ano e do seguinte
+(capital social do conteúdo aberto, que é o da última versão), e o capital integralizado dos FRE da coleta local do RAD entregues até 30/06 do
+ano seguinte. Saída: coleta_p13.json."""
+import csv, hashlib, io, json, re, zipfile
+from pathlib import Path
+import polars as pl
+c = pl.col; csv.field_size_limit(10**9)
+B = Path('C:/motor_execucoes/trava_provas_20261210'); S = B / 'saida_p13'; M = B / 'motor_p13'
+PROJ = Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo')
+L = pl.read_csv(S / 'dezembro_x_registro_mensal.csv', infer_schema_length=0)
+A = pl.DataFrame({'company_id': ['BR_CVM_014133', 'BR_CVM_015458', 'BR_CVM_016195', 'BR_CVM_020141', 'BR_CVM_021334'], 'ano_mes': ['2017-12', '2016-12', '2011-12', '2015-12', '2011-12']})
+alvo = pl.concat([A.with_columns(pl.lit('A').alias('parte')),
+                  L.filter(c('situacao') == 'dezembro_diferente_dos_dois').select('company_id', 'ano_mes').with_columns(pl.lit('B').alias('parte')),
+                  L.filter(c('situacao') == 'dezembro_igual_ao_antes').select('company_id', 'ano_mes').with_columns(pl.lit('C').alias('parte'))])
+TAB = {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+       'v2_24_bruta': PROJ.parent / 'Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet'}
+CL = ['ON', 'PN', 'PNA', 'PNB', 'PNC', 'PND']
+COLS = ['finalidade', 'me_documental', 'd', 'a'] + [f'{p}_{k}' for k in CL for p in ('q', 'p')] + [f'{p}_{k}' for k in ('ON', 'PN') for p in ('doc', 'versao', 'tipo_doc', 'ref', 'pub', 'escala_x1000', 'tes', 'emitidas')]
+tabs = {n: pl.read_parquet(p, columns=['company_id', 'ano_mes'] + COLS).join(alvo.select('company_id', 'ano_mes').unique(), on=['company_id', 'ano_mes'], how='semi') for n, p in TAB.items()}
+reg = pl.read_csv(M / 'data/live/capitalizacao/erro_provado.csv', infer_schema_length=0)
+regd = pl.read_csv(M / 'data/live/capitalizacao/erro_provado_dezembro.csv', infer_schema_length=0) if (M / 'data/live/capitalizacao/erro_provado_dezembro.csv').exists() else None
+cias = {x[7:] for x in alvo['company_id']}; anos = sorted({int(x[:4]) for x in alvo['ano_mes']})
+def zp(kind, a):
+    for p in (B / f'baixados/{kind}/{kind}_cia_aberta_{a}.zip', PROJ / f'data/raw/safras/20261124/{kind}/{kind}_cia_aberta_{a}.zip',
+              Path('C:/motor_execucoes/fre_capital_20261207') / f'{kind}_cia_aberta_{a}.zip'):
+        if p.exists(): return p
+fontes, D = {}, {}
+def rd(z, n): return csv.DictReader(io.TextIOWrapper(z.open(n), encoding='latin-1'), delimiter=';')
+cnpj = {}
+for kind in ('dfp', 'itr', 'fre'):
+    for a in sorted(set(anos) | {x + 1 for x in anos}):
+        p = zp(kind, a)
+        if p is None: continue
+        b = p.read_bytes(); fontes[f'{kind} {a}'] = {'arquivo': str(p), 'sha256': hashlib.sha256(b).hexdigest()}
+        with zipfile.ZipFile(io.BytesIO(b)) as z:
+            nm = z.namelist(); idx = next(n for n in nm if re.fullmatch(rf'{kind}_cia_aberta_\d{{4}}\.csv', n))
+            for r in rd(z, idx):
+                cd = r['CD_CVM'].zfill(6)
+                if cd in cias:
+                    cnpj[r['CNPJ_CIA']] = cd
+                    D.setdefault(cd, {}).setdefault(f'{kind} {a}', {}).setdefault('docs', []).append({k: r[k] for k in ('DT_REFER', 'VERSAO', 'ID_DOC', 'DT_RECEB')})
+            for n in nm:
+                tipo = next((t for t in ('composicao_capital', 'BPP_ind', 'BPP_con', 'DMPL_ind', 'capital_social_2', 'capital_social_aumento') if t in n), None)
+                if not tipo: continue
+                for r in rd(z, n):
+                    cd = r.get('CD_CVM', '').zfill(6) if r.get('CD_CVM') else cnpj.get(r.get('CNPJ_CIA') or r.get('CNPJ_Companhia'))
+                    if cd not in cias: continue
+                    if tipo.startswith('BPP') and not (r['CD_CONTA'] == '2.03.01' and r['ORDEM_EXERC'] == 'ÚLTIMO'): continue
+                    if tipo == 'DMPL_ind' and not ((r.get('COLUNA_DF') or '').lower().startswith('capital') and r['ORDEM_EXERC'] == 'ÚLTIMO' and float(r['VL_CONTA'] or 0)): continue
+                    keep = {k: v for k, v in r.items() if v and k not in ('CNPJ_CIA', 'DENOM_CIA', 'CNPJ_Companhia', 'Nome_Companhia', 'GRUPO_DFP', 'MOEDA', 'ST_CONTA_FIXA')}
+                    D.setdefault(cd, {}).setdefault(f'{kind} {a}', {}).setdefault(tipo, []).append(keep)
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207')
+TR = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+LISTA = [r for r in csv.DictReader(open('C:/motor_execucoes/coleta_fre_retomada_20261210/lista.csv', encoding='utf-8', newline='')) if r['tipo_doc'] == 'FRE']
+def fre_rad(cid, de, ate):
+    out = []
+    for r in sorted((r for r in LISTA if r['company_id'] == cid and de <= r['data_entrega'] <= ate), key=lambda r: (r['data_entrega'], int(r['id_rad']))):
+        t = TR.get(r['id_rad']); f = next((RAD / 'trechos' / r['id_rad']).glob('*CapitalSocial.xml'), None) if (RAD / 'trechos' / r['id_rad']).is_dir() else None
+        bl = []
+        if f is not None:
+            for b in f.read_text('utf-8', 'replace').split('<CapitalSocial>')[1:]:
+                g = lambda k: (re.search(f'<{k}>([^<]*)</{k}>', b) or [None, None])[1]
+                bl.append({'tipo': g('CodigoTipoCapital'), 'aprov': (g('DataAutorizacaoCapital') or '')[:10], 'ON': g('QuantidadeAcoesOrdinarias'), 'PN': g('QuantidadeAcoesPreferenciais'), 'valor': g('ValorCapitalSocial'), 'prazo': g('PrazoIntegralizado')})
+        out.append({'id_rad': r['id_rad'], 'ano_fre': r['ano_fre'], 'versao': r['versao'], 'entrega': r['data_entrega'], 'conferencia': t and t['conferencia'], 'zip_sha256': t and t['zip_sha256'], 'capital': bl})
+    return out
+res = []
+for x in alvo.iter_rows(named=True):
+    cid, am = x['company_id'], x['ano_mes']; cd = cid[7:]; a = int(am[:4])
+    e = {**x, 'tabelas': {n: t.filter((c('company_id') == cid) & (c('ano_mes') == am)).drop('company_id', 'ano_mes').to_dicts() for n, t in tabs.items()},
+         'registro': reg.filter((c('company_id') == cid) & (c('ano_mes') == am)).to_dicts(),
+         'registro_dezembro': regd.filter((c('company_id') == cid) & (c('ano_mes') == am)).to_dicts() if regd is not None else [],
+         'lista': L.filter((c('company_id') == cid) & (c('ano_mes') == am)).to_dicts(),
+         'abertos': {k: v for k, v in D.get(cd, {}).items() if k in (f'dfp {a}', f'itr {a}', f'fre {a}', f'fre {a + 1}', f'dfp {a + 1}')},
+         'fre_rad': fre_rad(cid, f'{a}-01-01', f'{a + 1}-06-30')}
+    res.append(e)
+(S / 'coleta_p13.json').write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), 'utf8')
+(S / 'fontes_p13.json').write_text(json.dumps(fontes, ensure_ascii=False, indent=1), 'utf8')
+print(len(res), 'linhas;', sum(1 for e in res if e['fre_rad']), 'com FRE da coleta;', sum(1 for e in res if any('composicao_capital' in v for v in e['abertos'].values())), 'com composição aberta')

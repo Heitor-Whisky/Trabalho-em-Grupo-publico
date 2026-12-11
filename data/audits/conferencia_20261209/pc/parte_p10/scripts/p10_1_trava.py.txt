@@ -1,0 +1,131 @@
+"""P10, parte 1: as linhas da trava da liquidez ainda sem prova (alta ou queda acima do limite no estado A da P9, código e conferidas do master
+público 5cfa6883, menos as linhas do erro_provado.csv do master, nas tabelas v15.3 e 2.24 bruta) contra os FREs da coleta do RAD
+(C:/motor_execucoes/fre_versoes_rad_20261207/trechos; dados não confiáveis, lidos só como texto, sem executar nada). Para cada linha:
+- o FRE vigente no fim do mês (o último entregue até lá, qualquer ano e versão, pela lista.csv da coleta) e o seguinte, com id, versão, entrega,
+  sha256 do zip e a leitura de quantidade que o extrator gravou (a do motor, conferida contra o zip);
+- a quantidade de cada classe da linha contra a do FRE: igual, escala 10^k, ou difere;
+- o direito de cada classe no FRE vigente (DireitoClasseEspecieAcao.xml do formato antigo; o formato novo não tem o trecho);
+- os eventos de desdobramento, grupamento e bonificação que os dois FREs listam (DesdobramentoGrupamentoBonificacao.xml ou blocos do formato novo).
+Saídas em saida_p10: linhas_p10.csv (uma linha por linha da trava) e classes_p10.csv (uma por classe), direitos_p10.csv."""
+import csv, json, re, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+T = Path('C:/motor_execucoes/trava_provas_20261210'); OUT = T / 'saida_p10'
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207'); LISTA = Path('C:/motor_execucoes/coleta_fre_retomada_20261210/lista.csv')
+csv.field_size_limit(10**9)
+K = ['company_id', 'ano_mes']
+sp = {t: pl.read_csv(OUT / f'sem_prova_{t}.csv', infer_schema_length=0) for t in ('v15_3', 'v2_24_bruta')}
+linhas = pl.concat([d.with_columns(pl.lit(t).alias('tabela')) for t, d in sp.items()]).group_by(*K, 'caso').agg(c('tabela').sort().str.join(',')).sort(K)
+cias = set(linhas['company_id'])
+tr = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+fre = {}
+for r in csv.DictReader(open(LISTA, encoding='utf-8', newline='')):
+    if r['tipo_doc'] == 'FRE' and r['company_id'] in cias:
+        fre.setdefault(r['company_id'], []).append(r)
+for v in fre.values():
+    v.sort(key=lambda r: (r['data_entrega'], int(r['id_rad'])))
+
+def fim_do_mes(ym):
+    y, m = map(int, ym.split('-')); return f'{y + (m == 12)}-{(m % 12) + 1:02d}-01'  # exclusivo
+
+def leitura(i):
+    t = tr.get(i)
+    if not t: return None, 'sem_trecho'
+    try: return json.loads(t['leitura_trecho'] or 'null'), t['conferencia']
+    except json.JSONDecodeError: return None, t['conferencia']
+
+def folhas(txt):
+    txt = re.sub(r'<Documento>.*?</Documento>', '', txt, flags=re.S)
+    return re.findall(r'<(\w+)>([^<]{1,4000})</\1>', txt)
+
+def ler_trecho(i, chave):
+    d = RAD / 'trechos' / i
+    if not d.is_dir(): return []
+    out = []
+    for f in sorted(d.iterdir()):
+        if chave in f.name:
+            out.append(f.read_bytes().decode('utf-8', 'replace'))
+    return out
+
+def direitos(i):
+    res = []
+    for txt in ler_trecho(i, 'DireitoClasseEspecieAcao'):
+        for bloco in re.findall(r'<DireitoClasseEspecieAcao>(.*?)</DireitoClasseEspecieAcao>', txt, flags=re.S):
+            f = dict((k, v.strip()) for k, v in folhas(bloco) if v.strip())
+            res.append({'especie': f.get('DescricaoEspecieAcao', ''), 'classe': f.get('DescricaoClasseAcaoPreferencial', f.get('SiglaClasseAcaoPreferencial', '')),
+                        'dividendo': f.get('TextoDireitoDividendo', ''), 'voto': f.get('DescricaoIndicadorDireitoVoto', ''), 'tag_along': f.get('PercentualTagAlong', ''),
+                        'outra': re.sub(r'\s+', ' ', f.get('DescricaoOutraCaracteristicaRelevante', ''))[:1500]})
+    return res
+
+def eventos(i):
+    res = []
+    for txt in ler_trecho(i, 'DesdobramentoGrupamentoBonificacao') + ler_trecho(i, 'Desdobr') + ler_trecho(i, 'Grupamento'):
+        for k, v in folhas(txt):
+            if re.search(r'Data(Aprovacao|Deliberacao)|TipoEvento|DescricaoTipo|Quantidade.*(Antes|Depois|Anterior|Posterior)', k):
+                res.append(f'{k}={v.strip()}')
+    return res
+
+
+CLASSE_APRF = {'1': 'PNA', '2': 'PNB', '3': 'PNC', '4': 'PND'}
+def classes_fre(i, leit):
+    """Quantidade por classe do CapitalSocial.xml (formato antigo): o tipo de capital cujo total de ON é o da leitura do motor; PN dividida pelas
+    classes (CodigoClasseAprf). Formato novo ou sem o trecho: só a leitura do motor."""
+    if not leit: return None
+    base = {k: v for k, v in leit.items() if k in ('ON', 'PN')}
+    for txt in ler_trecho(i, 'fre__CapitalSocial.xml'):
+        for bloco in re.findall(r'<CapitalSocial>(.*?)</CapitalSocial>', re.sub(r'<Documento>.*?</Documento>', '', txt, flags=re.S), flags=re.S):
+            on = re.search(r'<QuantidadeAcoesOrdinarias>([\d.]+)<', bloco)
+            if not on or abs(float(on.group(1)) - (leit.get('ON') or -1)) > 0.5: continue
+            cl = re.findall(r'<CodigoClasseAprf>(\d+)</CodigoClasseAprf>\s*<QuantidadeAcoes>([\d.]+)</QuantidadeAcoes>', bloco)
+            if cl:
+                base |= {CLASSE_APRF.get(k, 'PN' + k): float(v) for k, v in cl}
+            return base
+    return base
+
+def compara(q, fq):
+    if fq is None or q is None: return 'sem_leitura'
+    if abs(q - fq) < 0.5: return 'igual'
+    for k in (3, 6):
+        if abs(q - fq * 10**k) < 0.5 * 10**k or abs(q * 10**k - fq) < 0.5: return f'escala_10^{k}'
+    return 'difere'
+
+classes = {t: pl.read_parquet(T / f'saida_p9/classes_{t}_A.parquet').filter(c('finalidade') == 'mensal') for t in ('v15_3', 'v2_24_bruta')}
+rows, crows, drows = [], [], []
+for r in linhas.iter_rows(named=True):
+    cid, ym = r['company_id'], r['ano_mes']; fim = fim_do_mes(ym)
+    lst = fre.get(cid, [])
+    antes = [x for x in lst if x['data_entrega'] < fim]; depois = [x for x in lst if x['data_entrega'] >= fim]
+    vig = antes[-1] if antes else None; seg = depois[0] if depois else None
+    lv, cv = leitura(vig['id_rad']) if vig else (None, 'sem_fre')
+    ls_, cs_ = leitura(seg['id_rad']) if seg else (None, 'sem_fre')
+    lv = classes_fre(vig['id_rad'], lv) if vig else lv
+    ls_ = classes_fre(seg['id_rad'], ls_) if seg else ls_
+    t0 = r['tabela'].split(',')[-1]
+    k = classes[t0].filter((c('company_id') == cid) & (c('ano_mes') == ym))
+    qs = {}
+    for x in k.iter_rows(named=True):
+        fq = (lv or {}).get(x['classe']); fs = (ls_ or {}).get(x['classe'])
+        if x['classe'] == 'PN' and fq is None: pass
+        qs[x['classe']] = compara(x['q'], fq)
+        crows.append({'company_id': cid, 'ano_mes': ym, 'tabela': t0, 'classe': x['classe'], 'q_linha': x['q'], 'q_fre_vigente': fq, 'quantidade_vigente': compara(x['q'], fq),
+                      'q_fre_seguinte': fs, 'quantidade_seguinte': compara(x['q'], fs), 'p_atual': x['p_atual'], 'sem_negocio_no_mes': x['sem_negocio_no_mes'],
+                      'ultima_data': x['ultima_data'], 'mais_liquida': x['mais_liquida'], 'origem': x['origem'], 'preco_mais_liquida': x['preco_mais_liquida'],
+                      'marcador_de_evento_depois_do_ultimo': x['marcador_de_evento_depois_do_ultimo']})
+    dv = direitos(vig['id_rad']) if vig else []
+    for d in dv: drows.append({'company_id': cid, 'ano_mes': ym, 'id_rad': vig['id_rad'], **d})
+    ev = sorted(set(eventos(vig['id_rad']) if vig else []) | set(eventos(seg['id_rad']) if seg else []))
+    mais = k.filter(c('mais_liquida'))
+    rows.append({**r, 'me_documental': k['me_documental'][0] if k.height else None,
+                 'mais_liquida': ','.join(mais['classe']), 'mais_liquida_sem_negocio_no_mes': bool(mais['sem_negocio_no_mes'].any()) if mais.height else None,
+                 'ultima_data_mais_liquida': str(mais['ultima_data'].max()) if mais.height else None,
+                 'fre_vigente': f"{vig['id_rad']} ({vig['ano_fre']} v{vig['versao']}, entregue {vig['data_entrega']})" if vig else None,
+                 'fre_vigente_formato': tr.get(vig['id_rad'], {}).get('formato') if vig else None, 'fre_vigente_zip_sha256': tr.get(vig['id_rad'], {}).get('zip_sha256') if vig else None,
+                 'fre_vigente_conferencia': cv, 'fre_vigente_leitura': json.dumps(lv, ensure_ascii=False) if lv else None,
+                 'fre_seguinte': f"{seg['id_rad']} ({seg['ano_fre']} v{seg['versao']}, entregue {seg['data_entrega']})" if seg else None,
+                 'fre_seguinte_leitura': json.dumps(ls_, ensure_ascii=False) if ls_ else None,
+                 'quantidade_por_classe': json.dumps(qs, ensure_ascii=False), 'direito_no_fre': len(dv), 'eventos_nos_fres': ' | '.join(ev)[:2000]})
+pl.DataFrame(rows).write_csv(OUT / 'linhas_p10.csv'); pl.DataFrame(crows).write_csv(OUT / 'classes_p10.csv')
+(pl.DataFrame(drows) if drows else pl.DataFrame({'company_id': []})).write_csv(OUT / 'direitos_p10.csv')
+from collections import Counter
+print(len(rows), Counter(x['fre_vigente_conferencia'] for x in rows), Counter(x['quantidade_por_classe'] for x in rows).most_common(12))

@@ -1,0 +1,46 @@
+"""P12, passo 3: classifica as 21 linhas (prova, desmentida, sem_prova) e valida a entrada proposta para a única com prova (RNEW 2016-05):
+cópia das regras do PR 53 com a entrada a mais no liquidez_conferida.json, ler_conferidas aceita, e medir/decisoes na v15.3 e na 2.24 bruta
+(COTAHIST inteira) mostram que só essa linha sai da trava."""
+import importlib.util, json, shutil, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+B = Path('C:/motor_execucoes/trava_provas_20261210'); M = B / 'motor_p12'; S = B / 'saida_p12'
+spec = importlib.util.spec_from_file_location('lc_p12', M / 'marketdata/live/liquidez_classe.py')
+lc = importlib.util.module_from_spec(spec); sys.path.insert(0, str(M)); spec.loader.exec_module(lc)
+L = pl.read_csv(S / 'linhas_p12.csv', infer_schema_length=0)
+def cls(r):
+    cid, am = r['company_id'], r['ano_mes']; cap = json.loads(r['fre_capital'])
+    if r['q_igual_fre'] == 'true':
+        return 'prova', ('quantidade de cada classe igual à do FRE vigente (' + r['fre_vigente'] + '); composição da unit 1 ON + 2 PNA (FRE 12046 e o 18.x do FRE vigente); '
+                         'PN com participação nos lucros em igualdade com as ON e nenhuma das classes negociada isoladamente (direitos do FRE vigente); unit negociada no mês; '
+                         '17.3 vazio e nenhum marcador EG/EB/EX/EC entre o último negócio da ON e o fim do mês: o preço por ação da unit vale para as duas classes')
+    if cid == 'BR_CVM_021490':
+        return 'desmentida', f"o FRE vigente ({r['fre_vigente']}) traz o capital integralizado aprovado em {cap['aprovacao']}: {cap['ON']:,.0f} ON e {cap['PN']:,.0f} PN; a linha tem {float(r['q_ON_linha']):,.0f} ON e {float(r['q_PN_linha']):,.2f} PN (quantidade reconstruída, fracionária): a quantidade da linha não é a do documento do mês"
+    if am >= '2016-06':
+        return 'desmentida', f"aumento de capital aprovado em {cap['aprovacao']} (FRE vigente {r['fre_vigente']}: {cap['ON']:,.0f} ON e {cap['PN']:,.0f} PN); a linha segue com {float(r['q_ON_linha']):,.0f} ON e {float(r['q_PN_linha']):,.0f} PN, de antes do aumento: o preço da unit é o certo, a quantidade não"
+    return 'sem_prova', f"o preço da unit vale (mesmos direitos, unit negociada no mês, sem evento), mas a quantidade da linha ({float(r['q_ON_linha']):,.0f} ON e {float(r['q_PN_linha']):,.0f} PN) difere da do FRE vigente ({r['fre_vigente']}: {cap['ON']:,.0f} ON e {cap['PN']:,.0f} PN) em mais de uma ação, e antes de 2020 os dados abertos não têm a composição do ITR para confirmar"
+rows = [dict(r, **dict(zip(['classe', 'causa'], cls(r)))) for r in L.iter_rows(named=True)]
+Q = pl.DataFrame(rows).select('company_id', 'ano_mes', 'caso', 'classe', 'causa', 'me_antes', 'me_depois_aprox', 'q_ON_linha', 'q_PN_linha', 'fre_vigente', 'fre_zip_sha256', 'fre_capital', 'antes', 'depois')
+Q.write_csv(S / 'classificacao_p12.csv'); print(Q.group_by('classe').len())
+p = Q.filter(c('classe') == 'prova')
+prop = {'conferidas': [{'company_id': r['company_id'], 'ano_mes': r['ano_mes'],
+    'documento': f"FRE RAD {r['fre_vigente']}, trechos CapitalSocial, DireitoClasseEspecieAcao e DesdobramentoGrupamentoBonificacao (coleta local C:/motor_execucoes/fre_versoes_rad_20261207, zip {r['fre_zip_sha256']}) | FRE RAD 12046 v5 (2011-10-14), composição da unit RNEW11 (1 ON + 2 PNA) do composicao_units.json do PR 53 | COTAHIST_A2016.ZIP (C:/motor_execucoes/cotahist_20261208)",
+    'sha256': r['fre_zip_sha256'],
+    'motivo': 'Unit com composição provada (PR 53): ' + r['causa'] + '. Mesma regra do acrescimo_20261210 (pesquisador, 10/12/2026, cartão "Liberar as 59"): direito das classes e quantidade de cada classe pelo FRE vigente no mês, com diferença menor que uma ação.'}
+    for r in p.iter_rows(named=True)]}
+(S / 'proposta_liquidez_conferida_p12.json').write_text(json.dumps(prop, ensure_ascii=False, indent=1), 'utf8')
+V = S / 'validacao_conferida'; shutil.rmtree(V, ignore_errors=True); shutil.copytree(M / 'data/live/capitalizacao', V)
+d = json.loads((V / lc.CONFERIDAS).read_text('utf8')); d['conferidas'] += prop['conferidas']; (V / lc.CONFERIDAS).write_text(json.dumps(d, ensure_ascii=False, indent=1), 'utf8')
+regra, units, c0, c1 = lc.ler_regra(V), lc.ler_units(V), lc.ler_conferidas(M / 'data/live/capitalizacao'), lc.ler_conferidas(V)
+print('conferidas', len(c0), '->', len(c1))
+cot = lc.ler_cotahist(sorted(Path('C:/motor_execucoes/cotahist_20261208').glob('COTAHIST_A20*.ZIP')))
+TRAVA = ['liquidez_classe_alta_acima_do_limite', 'liquidez_classe_queda_acima_do_limite']; K = ['company_id', 'ano_mes']; val = {}
+for n, f in {'v15_3': B / 'privado_p4/data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet',
+             'v2_24_bruta': Path('C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados/capitalizacao_documental.parquet')}.items():
+    k, _ = lc.medir(pl.read_parquet(f), cot, regra, units)
+    _, a = lc.decisoes(k, regra, conferidas=c0); _, b = lc.decisoes(k, regra, conferidas=c1)
+    m = a.join(b, on=K, how='full', coalesce=True, suffix='_d').filter(~c('caso').eq_missing(c('caso_d')))
+    val[n] = {'trava': [a.filter(c('caso').is_in(TRAVA)).height, b.filter(c('caso').is_in(TRAVA)).height], 'mudam': m.select(K + ['caso', 'caso_d']).rows()}
+    print(n, val[n])
+(S / 'validacao_conferida_p12.json').write_text(json.dumps(val, ensure_ascii=False, indent=1, default=str), 'utf8')

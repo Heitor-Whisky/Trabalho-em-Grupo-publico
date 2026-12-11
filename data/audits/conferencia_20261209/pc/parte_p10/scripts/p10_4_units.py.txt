@@ -1,0 +1,55 @@
+"""P10, parte 2: as composições das units pendentes de data/live/capitalizacao/composicao_units.json (master 5cfa6883, motor_p9m) nos FREs da
+coleta do RAD. Dados não confiáveis: os trechos e os zips que ainda estão no disco são lidos só como bytes (zipfile em memória e regex), sem extrair
+nada e sem executar nada. Para cada companhia das pendentes e das já documentadas (controle positivo: a frase tem de dar a composição conhecida):
+cobertura (FREs na lista, com trecho, conferidos, com zip no disco) e cada frase que fala de unit ou certificado de depósito, com o FRE, a versão,
+a data de entrega e o sha256 do zip. Saídas: units_cobertura_p10.csv, units_frases_p10.csv."""
+import csv, io, json, re, zipfile
+from pathlib import Path
+T = Path('C:/motor_execucoes/trava_provas_20261210'); OUT = T / 'saida_p10'
+RAD = Path('C:/motor_execucoes/fre_versoes_rad_20261207'); LISTA = Path('C:/motor_execucoes/coleta_fre_retomada_20261210/lista.csv')
+csv.field_size_limit(10**9)
+CU = json.loads((T / 'motor_p9m/data/live/capitalizacao/composicao_units.json').read_text('utf8'))
+alvo = {p['company_id']: ('pendente', p['unit']) for p in CU['pendentes']} | {u['company_id']: ('documentada', u['unit']) for u in CU['units']}
+tr = {r['id_rad']: r for r in csv.DictReader(open(RAD / 'trechos.csv', encoding='utf-8', newline=''))}
+lista = [r for r in csv.DictReader(open(LISTA, encoding='utf-8', newline='')) if r['company_id'] in alvo and r['tipo_doc'] == 'FRE']
+FRASE = re.compile(r'.{0,400}?\b(units?|certificados?\s+de\s+dep[oó]sito(\s+de\s+a[cç][oõ]es)?)\b.{0,600}', re.I | re.S)
+def texto(b):
+    t = b.decode('utf-8', 'replace')
+    if t.count('&lt;') > 5: t = t.replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')
+    t = re.sub(r'<[^>]{1,200}>', ' ', t)
+    return re.sub(r'\s+', ' ', t)
+cob, frases = {}, []
+for r in sorted(lista, key=lambda r: (r['company_id'], r['data_entrega'], int(r['id_rad']))):
+    cid, i = r['company_id'], r['id_rad']
+    k = cob.setdefault(cid, {'company_id': cid, 'situacao': alvo[cid][0], 'unit': alvo[cid][1], 'fres_na_lista': 0, 'com_trecho': 0, 'conferidos': 0,
+                             'zip_no_disco': 0, 'com_frase': 0, 'primeira_entrega': min(x['data_entrega'] for x in lista if x['company_id'] == cid)})
+    k['fres_na_lista'] += 1
+    t = tr.get(i); fontes = []
+    if t:
+        k['com_trecho'] += 1; k['conferidos'] += t['conferencia'] == 'ok'
+        d = RAD / 'trechos' / i
+        if d.is_dir(): fontes += [(f.name, f.read_bytes()) for f in sorted(d.iterdir()) if f.is_file()]
+    z = RAD / f'{i}.zip'
+    if z.exists():
+        k['zip_no_disco'] += 1
+        try:
+            with zipfile.ZipFile(io.BytesIO(z.read_bytes())) as zz:
+                for n in zz.namelist():
+                    if n.lower().endswith(('.xml', '.fre', '.txt', '.htm', '.html')) and zz.getinfo(n).file_size < 200 * 2**20:
+                        fontes.append(('zip:' + n, zz.read(n)))
+        except zipfile.BadZipFile:
+            pass
+    achou = False
+    for nome, b in fontes:
+        for m in FRASE.finditer(texto(b)):
+            s = m.group(0).strip()
+            achou = True
+            frases.append({'company_id': cid, 'unit': alvo[cid][1], 'situacao': alvo[cid][0], 'id_rad': i, 'ano_fre': r['ano_fre'], 'versao': r['versao'],
+                           'data_entrega': r['data_entrega'], 'arquivo': nome, 'zip_sha256': (t or {}).get('zip_sha256', ''), 'frase': s[:1000]})
+    k['com_frase'] += achou
+w = csv.DictWriter(open(OUT / 'units_cobertura_p10.csv', 'w', encoding='utf-8', newline=''), fieldnames=list(next(iter(cob.values()))))
+w.writeheader(); w.writerows(cob.values())
+w = csv.DictWriter(open(OUT / 'units_frases_p10.csv', 'w', encoding='utf-8', newline=''), fieldnames=list(frases[0]) if frases else ['company_id'])
+w.writeheader(); w.writerows(frases)
+for v in cob.values(): print(v)
+print(len(frases), 'frases')

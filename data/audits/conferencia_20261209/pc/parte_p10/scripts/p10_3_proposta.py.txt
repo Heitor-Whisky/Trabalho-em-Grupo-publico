@@ -1,0 +1,38 @@
+"""P10, passo 3: monta erro_provado_proposto_p10.csv no esquema do erro_provado.csv, com as linhas do quadro_erro_provado_p10.csv menos a 008192
+2015-04 (o evento é do próprio mês: a ON está depois da bonificação com preço de depois, a PN antes com preço de antes; não é erro de
+quantidade). Antes e depois da 2.24 bruta (iguais na v15.3, conferido). Valida com validar_erro_provado do master (motor_p9m), sozinho e junto
+do registro, e confere que nenhuma companhia e mês já está lá."""
+import json, sys
+from pathlib import Path
+import polars as pl
+c = pl.col
+T = Path('C:/motor_execucoes/trava_provas_20261210'); OUT = T / 'saida_p10'; M = T / 'motor_p9m'
+sys.path.insert(0, str(M))
+import marketdata  # noqa: E402
+assert Path(marketdata.__file__).resolve().is_relative_to(M)
+from marketdata.live import capitalizacao as cap  # noqa: E402
+q = pl.read_csv(OUT / 'quadro_erro_provado_p10.csv', infer_schema_length=0).filter(~((c('company_id') == 'BR_CVM_008192') & (c('ano_mes') == '2015-04')))
+a = q.filter(c('tabela') == 'v2_24_bruta'); b = q.filter(c('tabela') == 'v15_3')
+j = a.join(b, on=['company_id', 'ano_mes'], how='left', suffix='_v15')
+dif = j.filter(c('antes_v15').is_not_null() & ((c('antes').cast(pl.Float64) - c('antes_v15').cast(pl.Float64)).abs() > 1e-6 * c('antes').cast(pl.Float64)))
+rows = []
+for r in j.sort('company_id', 'ano_mes').iter_rows(named=True):
+    fre = r['fre']; fid = fre.split(' ')[0]
+    rows.append({'company_id': r['company_id'], 'ano_mes': r['ano_mes'], 'antes': repr(float(r['antes'])), 'depois': repr(float(r['depois'])),
+                 'documento': f'FRE {fid} {fre[len(fid) + 1:]}, RAD (coleta de 07-11/12/2026, trechos CapitalSocial.xml, C:/motor_execucoes/fre_versoes_rad_20261207)',
+                 'sha256': r['zip_sha256'],
+                 'motivo': ('quantidade_desmentida_pelo_documento (conferência P10, mínima): o FRE vigente no fim do mês dá a quantidade exata de cada classe e a linha '
+                            'tem outra (ITR em milhares vezes mil ou divisão da PN entre as classes estimada). ' + r['classes'].replace(' ; ', '; ')
+                            + ('. Tesouraria declarada no FRE: ' + r['tesouraria_no_fre'] if r['tesouraria_no_fre'] else '')
+                            + f'. O depois troca a quantidade das classes e mantém o preço de cada uma na linha; variação {float(r["variacao"]):+.6%}.'),
+                 'camada': 'conferencia_p10_20261211'})
+p = pl.DataFrame(rows).select('company_id', 'ano_mes', 'antes', 'depois', 'documento', 'sha256', 'motivo', 'camada')
+p.write_csv(OUT / 'erro_provado_proposto_p10.csv')
+cap.validar_erro_provado(pl.read_csv(OUT / 'erro_provado_proposto_p10.csv', infer_schema_length=0))
+reg = cap.ler_erro_provado(M / 'data/live/capitalizacao')
+junto = pl.concat([reg, pl.read_csv(OUT / 'erro_provado_proposto_p10.csv', infer_schema_length=0)], how='vertical_relaxed')
+cap.validar_erro_provado(junto)
+ja = p.join(reg.select('company_id', 'ano_mes').unique(), on=['company_id', 'ano_mes'], how='semi')
+res = {'linhas': p.height, 'companhias': p['company_id'].n_unique(), 'antes_diferente_entre_tabelas': dif.height, 'ja_no_registro': ja.height,
+       'registro_master': reg.height, 'junto': junto.height, 'maior_variacao_abs': float(j['variacao'].cast(pl.Float64).abs().max())}
+(OUT / 'validacao_p10.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), 'utf8'); print(res)
