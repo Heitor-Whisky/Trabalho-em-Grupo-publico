@@ -461,3 +461,22 @@ def test_a_gap_that_became_internal_next_to_a_value_a_rule_created_follows_that_
     gate = pl.DataFrame({"company_id": ["A", "A"], "reference_date": ["2012-12-31", "2014-06-30"], "variable": ["ebit_ttm_yoy_panel"] * 2,
                          "failure": [rules.NEIGHBOUR_FAILURE] * 2, "regra": [None, None]}, schema_overrides={"regra": pl.String})
     assert rules.neighbour_gaps(gate, loaded, sources)["regra"].to_list() == ["dre", None]
+
+
+def test_series_companions_cause_and_own_marks_of_a_derived_column(tmp_path):
+    loaded = rules.load([_marked(tmp_path, "vei.json", id="vei", marcas=["vehicle_"], causas=["vehicle_company_prior_year_stock"], colunas=["cfo_ttm"],
+                                 colunas_derivadas={"cfo_ttm_yoy": {"fontes": ["cfo_ttm"], "meses": [0, 12]}, "roic_proxy": {"fontes": ["ebit_ttm"]}})], tmp_path)
+    key = ["company_id", "reference_date"]
+    cells = pl.DataFrame({"company_id": ["A", "B", "C"], "reference_date": ["2024-03-31", "2010-12-31", "2019-06-30"], "variable": ["cfo_ttm", "cfo_ttm", "roic_proxy"],
+                          "mudou_valor": [True, True, True], "_marcas": [["vei"], ["vei"], ["vei"]]})
+    old = pl.DataFrame({"company_id": ["A", "A", "B", "C"], "reference_date": ["2020-03-31", "2025-12-31", "2011-12-31", "2019-06-30"],
+                        "cfo_ttm_yoy__gap": ["leading"] * 4, "cfo_ttm_yoy__gap_cause": ["basis_operand_restated"] * 4, "cfo_ttm_yoy": [0.1] * 4, "roic_proxy": [None] * 4},
+                       schema_overrides={"roic_proxy": pl.Float64})
+    new = old.with_columns(pl.Series("cfo_ttm_yoy__gap", ["never", "leading", "leading", "leading"]),
+                           pl.Series("cfo_ttm_yoy__gap_cause", ["basis_operand_restated", "vehicle_company_prior_year_stock", "basis_operand_restated", "basis_operand_restated"]),
+                           pl.Series("cfo_ttm_yoy", [0.1, 0.1, None, 0.1]), pl.Series("roic_proxy", [None, None, None, 0.07]))
+    changes = pl.DataFrame({"coluna": ["cfo_ttm_yoy__gap", "cfo_ttm_yoy__gap_cause", "cfo_ttm_yoy", "roic_proxy"], "company_id": ["A", "A", "B", "C"], "linhas": [1] * 4},
+                           schema_overrides={"linhas": pl.UInt32})
+    out = rules.attach_columns(changes, loaded, old, new, key, cells=cells)
+    # A: the class of the series moved (the rule changed cfo_ttm of A); the cause is the rule's; B: the source is 12 months before, outside the panel; C: own marks
+    assert out["regra"].to_list() == ["vei", "vei", "vei", "vei"]

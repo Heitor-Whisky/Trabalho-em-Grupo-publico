@@ -214,7 +214,7 @@ def attach_cells(frame: pl.DataFrame, rules: list, sources: pl.DataFrame) -> pl.
         mine = sources.filter(pl.col("_marcas").list.contains(rule["id"])) if marked(rule) and "_marcas" in sources.columns else sources if not marked(rule) else sources.clear()
         changed = mine.select("company_id", pl.col("reference_date").cast(pl.String).str.slice(0, 10).alias("_data"), pl.col("variable").alias("_fonte")).unique()
         open_ = out.filter(pl.col("regra").is_null() & pl.col("variable").is_in(list(wanted)))
-        hits = []
+        hits = [open_.filter(pl.col("_marcas").list.contains(rule["id"]))["_i"]] if marked(rule) else []
         for months in sorted({m for spec in wanted.values() for m in spec.get("meses", [0])}):
             pairs = pl.DataFrame([(n, s) for n, spec in wanted.items() if months in spec.get("meses", [0]) for s in spec["fontes"]], schema=["variable", "_fonte"], orient="row")
             cells = open_.join(pairs, on="variable")
@@ -225,6 +225,22 @@ def attach_cells(frame: pl.DataFrame, rules: list, sources: pl.DataFrame) -> pl.
         found = pl.concat(hits).unique()
         out = out.with_columns(pl.when(pl.col("regra").is_null() & pl.col("_i").is_in(found.implode())).then(pl.lit(rule["id"])).otherwise(pl.col("regra")).alias("regra"))
     return out.drop("_i") if own else out.drop("_i", "_marcas")
+
+
+GAP_COMPANION = ("gap", "gap_cause", "gap_operand", "route_class")  # companions whose class follows the whole series of the variable
+
+
+def series_rules(cells: Optional[pl.DataFrame], rules: list) -> pl.DataFrame:
+    """(company_id, variable, _regra_serie): the first rule that covers some changed cell of the company and variable (attach_cells over ``cells``, update.rewrite_gate's
+    sources_out with ``_marcas``). A gap class or cause is a property of the series: a rule that creates or empties a value at its edge moves the class of every gap of it
+    (leading, trailing, internal, never), and a gap next to it may change cause (R5e, 12/12/2026)."""
+    schema = {"company_id": pl.String, "variable": pl.String, "_regra_serie": pl.String}
+    if cells is None or not cells.height:
+        return pl.DataFrame(schema=schema)
+    key = [c for c in ("company_id", "reference_date", "variable", "_marcas") if c in cells.columns]
+    moved = cells.filter("mudou_valor") if "mudou_valor" in cells.columns else cells
+    covered = attach_cells(cells.select(key).unique(), rules, moved).filter(pl.col("regra").is_not_null())
+    return covered.sort("reference_date").group_by("company_id", "variable", maintain_order=True).agg(pl.col("regra").first().alias("_regra_serie")).cast(schema)
 
 
 NEIGHBOUR_FAILURE, NEIGHBOUR_MONTHS = "became_internal_without_reclassification", 12
@@ -290,13 +306,22 @@ def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: p
         mine = marks.filter((pl.col("variable") == base_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date")
         return changed_rows(column).join(mine, on=key, how="semi")
 
+    def marked_cells(column, rule_id):
+        """Dates of the lineage cells of ``column`` that carry the marks of ``rule_id``, in the panel or not (a source twelve months before the first row of a company)."""
+        if marks is None:
+            return pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String})
+        return marks.filter((pl.col("variable") == base_name(column)) & pl.col("_marcas").list.contains(rule_id)).select("company_id", "reference_date").unique()
+
     names = changes["coluna"].unique().to_list()
+    series = series_rules(cells, rules) if cells is not None and "_marcas" in cells.columns else None
+    gap_names = {n for n in names if n.rpartition("__")[0] and n.rpartition("__")[2] in GAP_COMPANION} if series is not None and series.height else set()
     derived = {name: [(r, spec) for r in rules if (spec := derived_spec(base_name(name), r, "colunas"))] for name in names}
     derived = {name: specs for name, specs in derived.items() if specs}
     direct_marked = {name: [r for r in rules if marked(r) and derived_spec(base_name(name), r, "colunas") is None and any(fnmatchcase(base_name(name), p) for p in r["colunas"])]
                      for name in names}
     direct_marked = {name: found for name, found in direct_marked.items() if found}
-    split_names = set(derived) | set(direct_marked)
+    open_gaps = set(out.filter(pl.col("coluna").is_in(sorted(gap_names)) & pl.col("regra").is_null())["coluna"].to_list())
+    split_names = set(derived) | set(direct_marked) | open_gaps
     if not split_names:
         return out
     split = []
@@ -309,14 +334,29 @@ def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: p
         if plain is not None:
             rows = rows.with_columns(pl.col("regra").fill_null(pl.lit(plain)))
         for rule, spec in derived.get(name, []):
-            pick = (lambda s: marked_rows(s, rule["id"])) if marked(rule) else changed_rows
+            if marked(rule):  # the cell's own lineage carries the marks (a value that moved by its knowledge date, not by a source)
+                own = rows.join(marked_rows(name, rule["id"]).with_columns(pl.lit(True).alias("_hit")), on=key, how="left")["_hit"].fill_null(False)
+                rows = rows.with_columns(pl.when(pl.col("regra").is_null() & own).then(pl.lit(rule["id"])).otherwise(pl.col("regra")).alias("regra"))
+            pick = (lambda s: marked_cells(s, rule["id"])) if marked(rule) else changed_rows
             sources = pl.concat([pick(s).with_columns(_shift(-m)) for s in spec["fontes"] for m in spec.get("meses", [0])]).select("company_id", "_data").unique()
             hit = rows.join(sources.with_columns(pl.lit(True).alias("_hit")), on=["company_id", "_data"], how="left")["_hit"].fill_null(False)
             rows = rows.with_columns(pl.when(pl.col("regra").is_null() & hit).then(pl.lit(rule["id"])).otherwise(pl.col("regra")).alias("regra"))
+        if name.endswith("__gap_cause") and name in new.columns:
+            for rule in rules:
+                if rule.get(CAUSES) and (derived_spec(base_name(name), rule, "colunas") is not None or any(fnmatchcase(base_name(name), p) for p in rule["colunas"])):
+                    now = rows.join(new.select(*key, pl.col(name).alias("_causa")), on=key, how="left")["_causa"]
+                    rows = rows.with_columns(pl.when(pl.col("regra").is_null() & now.is_in(rule[CAUSES])).then(pl.lit(rule["id"])).otherwise(pl.col("regra")).alias("regra"))
+        if name in gap_names:
+            # the series of the variable, or of a source a rule derives it from (a growth's gap follows its twelve-month value)
+            names_ = [base_name(name)] + [f for r in rules if (spec := derived_spec(base_name(name), r, "colunas")) for f in spec["fontes"]]
+            found = (series.filter(pl.col("variable").is_in(names_)).with_columns(pl.col("variable").replace_strict({n: i for i, n in enumerate(names_)}, return_dtype=pl.Int64).alias("_ordem"))
+                     .sort("_ordem").group_by("company_id", maintain_order=True).agg(pl.col("_regra_serie").first()))
+            rows = rows.join(found, on="company_id", how="left").with_columns(pl.coalesce("regra", "_regra_serie").alias("regra")).drop("_regra_serie")
         split.append(rows.group_by("company_id", "regra").agg(pl.len().cast(pl.UInt32).alias("linhas")).with_columns(pl.lit(name).alias("coluna")))
     split = pl.concat(split)
-    kept = out.filter(~pl.col("coluna").is_in(sorted(split_names)) | (pl.col("regra").is_not_null() & ~pl.col("coluna").is_in(list(direct_marked))))
-    parts = (out.filter(pl.col("coluna").is_in(sorted(split_names)) & (pl.col("regra").is_null() | pl.col("coluna").is_in(list(direct_marked))))
+    redo = set(direct_marked) | open_gaps
+    kept = out.filter(~pl.col("coluna").is_in(sorted(split_names)) | (pl.col("regra").is_not_null() & ~pl.col("coluna").is_in(sorted(redo))))
+    parts = (out.filter(pl.col("coluna").is_in(sorted(split_names)) & (pl.col("regra").is_null() | pl.col("coluna").is_in(sorted(redo))))
              .drop("regra", "linhas").join(split, on=["coluna", "company_id"], how="left"))
     # a change the lock counted that the row comparison did not find stays unexplained
     parts = parts.with_columns(pl.col("linhas").fill_null(0))
@@ -330,6 +370,7 @@ def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list
     variable that entered or left it is; a column computed from the list (SUMMARY) is covered on a row where the list changed and was covered, or, on a row where the list
     did not change (a later availability date of a variable already in it), when some variable of the list is covered."""
     names = [c for c in SUMMARY if c in old.columns]
+    series = series_rules(cells, rules) if "_marcas" in cells.columns else pl.DataFrame(schema={"company_id": pl.String, "variable": pl.String, "_regra_serie": pl.String})
     wanted = [c for n in names for c in (n, *SUMMARY[n])]
     both = old.select(*key, *[c for c in wanted if c in old.columns]).join(new.select(*key, *[c for c in wanted if c in new.columns]), on=key, suffix="@novo")
     cells = cells.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
@@ -346,6 +387,13 @@ def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list
         derived = lambda n: any(derived_spec(n, r, "variaveis") for r in rules)
         names_derived = [n for n in marked["variable"].unique().to_list() if derived(n)]
         marked = marked.with_columns((pl.col("regra").is_not_null() & (pl.col("_mudou") | pl.col("variable").is_in(names_derived))).alias("_ok"))
+        if series.height:  # a gap list moves with the series: a variable whose series a rule changed in the company (series_rules) is covered at every date
+            sources_of = {n: [n] + [f for r in rules if (spec := derived_spec(n, r, "variaveis")) for f in spec["fontes"]] for n in marked["variable"].unique().to_list()}
+            pairs = pl.DataFrame([(n, f) for n, fs in sources_of.items() for f in fs], schema={"variable": pl.String, "_fonte": pl.String}, orient="row")
+            hit = (marked.select("company_id", "variable").unique().join(pairs, on="variable")
+                   .join(series.rename({"variable": "_fonte"}), on=["company_id", "_fonte"], how="semi").select("company_id", "variable").with_columns(pl.lit(True).alias("_serie")))
+            marked = (marked.join(hit, on=["company_id", "variable"], how="left")
+                      .with_columns((pl.col("_ok") | pl.col("_serie").fill_null(False)).alias("_ok")).drop("_serie"))
         return frame.select(*key).join(marked.group_by(key).agg(pl.col("_ok").all()), on=key, how="left").with_columns(pl.col("_ok").fill_null(False))
 
     rows = []
