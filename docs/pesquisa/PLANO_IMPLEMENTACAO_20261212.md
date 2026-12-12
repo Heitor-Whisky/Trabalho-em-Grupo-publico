@@ -137,14 +137,14 @@ Em negrito, o caminho crítico.
 
 ## Decisões em aberto
 
-Quatro decisões do Heitor destravam o plano; cada uma foi ao thread num cartão, com a opção recomendada. Nenhuma bloqueia as fases A e B.
+Quatro decisões do Heitor destravam o plano. As quatro foram tomadas em 12/12/2026, todas pela opção recomendada. Na decisão 1, o Heitor pediu que dados e backups fiquem no Google Drive.
 
 | Decisão | Recomendado | Por quê | Destrava |
 | --- | --- | --- | --- |
-| 1. Onde ficam o dado curado e as saídas | Curado numa pasta versionada fora de `/data/`; saídas fora do git, no Drive, com índice sha256 | Hoje 614 MB de `data/` entram por `git add -f`, e curado e saída se misturam; separar deixa claro o que é insumo permanente | C2 |
-| 2. Esquema de versão das releases | Base X.Y: X sobe quando muda regra ou método, Y quando só entram documentos novos; cada versão ligada a uma tag de commit | O número diz se um estudo pode comparar duas versões sem rever o método | C3, F6 |
-| 3. FF3 no pacote antes da 2.25 | Sim: a 2.25 já sai do pacote | A regra do ITR contra o FRE e os defeitos da série viram código testado e revisado, e um mês novo passa sozinho por eles | D4, F1 |
-| 4. Portão da rodada inteira | Regras antes; provas de linha (quantidade, liquidez, saltos) entram depois pelo registro, na base | A rodada do motor só precisa das regras; as provas de linha mudam a base, que se refaz em horas, sem nova rodada | F3 |
+| 1. Onde ficam o dado curado e as saídas (decidido) | Curado numa pasta versionada fora de `/data/`; saídas fora do git, no Drive, com índice sha256 | Hoje 614 MB de `data/` entram por `git add -f`, e curado e saída se misturam; separar deixa claro o que é insumo permanente | C2 |
+| 2. Esquema de versão das releases (decidido) | Base X.Y: X sobe quando muda regra ou método, Y quando só entram documentos novos; cada versão ligada a uma tag de commit | O número diz se um estudo pode comparar duas versões sem rever o método | C3, F6 |
+| 3. FF3 no pacote antes da 2.25 (decidido) | Sim: a 2.25 já sai do pacote | A regra do ITR contra o FRE e os defeitos da série viram código testado e revisado, e um mês novo passa sozinho por eles | D4, F1 |
+| 4. Portão da rodada inteira (decidido) | Regras antes; provas de linha (quantidade, liquidez, saltos) entram depois pelo registro, na base | A rodada do motor só precisa das regras; as provas de linha mudam a base, que se refaz em horas, sem nova rodada | F3 |
 
 ## Regras de operação do plano
 
