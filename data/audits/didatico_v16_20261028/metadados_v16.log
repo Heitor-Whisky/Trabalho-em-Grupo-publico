@@ -1,0 +1,2 @@
+{"linhas": 269206, "chaves_v13_ausentes": 0, "chaves_novas": 168, "chaves_v13_alteradas": 222, "companhias_inesperadas": ["BR_CVM_023450"], "colunas_alteradas": {"value": 129, "result_available_from": 89, "result_known_at_observation_cutoff": 89, "accepted_series_source_scopes": 7, "unit": 23, "component_documents": 66, "calculation_route": 31, "reasons": 181}}
+trava da v15 (decidida abaixo): trava dos metadados: chave ausente, nova ou alterada fora das companhias documentadas no release-panel v15

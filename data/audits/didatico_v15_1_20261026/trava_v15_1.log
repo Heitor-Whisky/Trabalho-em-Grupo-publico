@@ -1,0 +1,90 @@
+{
+ "linhas": {
+  "v15": 11744,
+  "v15_1": 11762,
+  "novas": 18,
+  "que_saem": 0,
+  "comuns": 11744
+ },
+ "companhias": {
+  "v15": 351,
+  "v15_1": 351,
+  "novas": [],
+  "que_saem": []
+ },
+ "conjuntos": {
+  "complete_basico": {
+   "v15": 11744,
+   "v15_1": 11762
+  },
+  "complete_ampliado": {
+   "v15": 11458,
+   "v15_1": 11496
+  },
+  "complete_mercado": {
+   "v15": 9443,
+   "v15_1": 9501
+  }
+ },
+ "novas_por_causa": {
+  "v15:core_internal_gap_in_feature": 13,
+  "v15:missing_or_invalid_feature": 3,
+  "v15:mixed_scope_feature": 1,
+  "v15:feature_not_known_at_signal": 1
+ },
+ "que_saem_por_causa": {},
+ "linhas_com_referencia_mudada": 0,
+ "linhas_sem_causa": 0,
+ "celulas_por_causa": {
+  "conjuntos_e_contagens": 2065,
+  "formacao_ou_painel_v15_1": 1565,
+  "limites_de_winsorizacao_por_data": 5634,
+  "painel_contabil_v15_1": 19904
+ },
+ "colunas_alteradas": 127,
+ "tipos_alterados": [],
+ "colunas_novas": [],
+ "colunas_novas_inesperadas": [],
+ "colunas_retiradas": [],
+ "marcas_novas": {},
+ "colunas_da_v15_validadas": {
+  "entry_roll_sessions": {
+   "no_dicionario": true,
+   "tipo": "Int64",
+   "linhas_marcadas": 64,
+   "valida": true
+  },
+  "exit_roll_sessions": {
+   "no_dicionario": true,
+   "tipo": "Int64",
+   "linhas_marcadas": 74,
+   "valida": true
+  },
+  "escopo_equivalente_b3": {
+   "no_dicionario": true,
+   "tipo": "Boolean",
+   "linhas_marcadas": 30,
+   "valida": true
+  },
+  "capitalizacao_quantidade_documental": {
+   "no_dicionario": true,
+   "tipo": "Boolean",
+   "linhas_marcadas": 2,
+   "valida": true
+  }
+ },
+ "colunas_fora_do_permitido": [],
+ "problemas_estruturais": {
+  "chaves_duplicadas": {
+   "v15": 0,
+   "v15_1": 0
+  },
+  "chaves_nulas": {
+   "v15": 0,
+   "v15_1": 0
+  },
+  "colunas_ausentes": [],
+  "colunas_da_v15_invalidas": []
+ },
+ "code_sha256": "c27655bb3a42641fcd70d7654ae9a75d790101c01cc68f51d5279f1b794cd328"
+}
