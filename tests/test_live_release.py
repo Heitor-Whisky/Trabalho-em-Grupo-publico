@@ -6,7 +6,7 @@ import polars as pl
 import pytest
 
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, ReleaseError, open_release
-from marketdata.live import curation, incremental, release, tables
+from marketdata.live import curation, incremental, release, tables, update
 from marketdata.services.panel_release import release_guide
 from marketdata.utils.code_identity import import_closure
 
@@ -373,7 +373,7 @@ def test_build_carries_the_previous_queue_and_writes_the_curation_receipt(tmp_pa
              "release": "r1", "motivo": "teste", "prova": "docs/operacao/ATUALIZACAO.md"}
     root = _build_fixture(tmp_path, monkeypatch, decisions=[stray])
     receipt = release.build("r2", root=root)
-    staging = Path(receipt["rodada"]) / "publicacao/release"
+    staging = update.Run(receipt["rodada"], root).work / "publicacao/release"
     queue = pl.read_parquet(staging / "curadoria_pendente.parquet")
     # v1's finding ends with version 2 still listed next to it; escala_suspeita is never carried; quebra_fco of a1 passes on; A's new key is this release's
     assert queue.select("company_id", "document_id", "detector", "desde").rows() == [("A", "a1", "quebra_fco", "r1"), ("A", "n1", "linha_nova", "r2")]
@@ -414,3 +414,34 @@ def test_build_refuses_a_run_with_two_ttm_policies_in_a_view(tmp_path, monkeypat
     root = _build_fixture(tmp_path, monkeypatch, hashes=("h1", "h2"))
     with pytest.raises(release.PublishError, match="mais de um ttm_policy_sha256"):
         release.build("r2", root=root)
+
+
+def test_the_receipt_names_the_run_and_the_documents_by_sha256(tmp_path, monkeypatch):
+    """12/12/2026: release.json carries no staging folder: the run by its label, its documents by the copy in the release and their sha256."""
+    root = _build_fixture(tmp_path, monkeypatch)
+    receipt = release.build("r2", root=root)
+    assert receipt["rodada"] == "r2" and set(receipt["documentos_da_rodada"]) == {"arquivo", "sha256"} and len(receipt["documentos_da_rodada"]["sha256"]) == 64
+
+
+def test_the_release_configuration_reads_the_run_relative_to_its_folder(tmp_path):
+    """12/12/2026: deliver resolves the configuration's paths from <run>/publicacao, so the run's files go relative to it and the manifest names no machine."""
+    class FakeRun:
+        root, work = Path(__file__).resolve().parents[1], tmp_path / "vivo_x"
+        configs = work / "configs"
+
+        def config(self, name):
+            return self.configs / f"{name}.json"
+
+    run = FakeRun()
+    run.configs.mkdir(parents=True)
+    run.config("run_pit").write_text(json.dumps({"stages": [{"name": "current", "accounts": "contas.parquet"}], "documents": str(run.work / "insumos/d.parquet"),
+                                                 "selection": str(tmp_path / "s.parquet")}), encoding="utf8")
+    run.config("basic_config_v17").write_text(json.dumps({"account_controls": "controles.csv"}), encoding="utf8")
+    previous = {"entrega": tmp_path / "anterior", "lacunas": tmp_path / "celulas.parquet", "nome": "anterior", "corte_reapresentado": "2026-11-02", "mercado_de": ANCHOR}
+    previous["entrega"].mkdir()
+    pl.DataFrame({"company_id": ["A"]}).write_parquet(previous["entrega"] / "painel_fundamentos.parquet")
+    work = run.work / "publicacao"
+    cfg = release.release_config("x", run, previous, work / "release", work / "lacunas", [], pl.DataFrame({"company_id": [], "reference_date": []}), work / "u.parquet")
+    assert (cfg["output"], cfg["universe"], cfg["documents"], cfg["runs"]["pit"], cfg["runs"]["pit_gaps"]) == (
+        "release", "u.parquet", "../insumos/d.parquet", "../pit/reintegrado", "lacunas")
+    assert cfg["selection"] == str(tmp_path / "s.parquet") and cfg["previous_delivery"] == str(previous["entrega"])

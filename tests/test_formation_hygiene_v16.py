@@ -12,6 +12,7 @@ from marketdata.services import estimation_preparation as ep
 from marketdata.services import formation_panel as fp
 from marketdata.services import market_signals as ms
 from marketdata.utils.identifiers import b3_symbol, b3_symbol_expr
+from marketdata.utils.paths import portable
 from tests.test_formation_panel import correction_frame, panel, prices
 
 
@@ -97,7 +98,7 @@ def test_formation_reads_every_reference_file_into_the_signals(tmp_path, monkeyp
     assert ref.columns == fp.REFERENCE_COLUMNS and ref.schema["adjustment_segment"] == pl.Int64 and ref.schema["volume"] == pl.Float64
     assert ref.height == a.height + b.height and sorted(ref["provider_symbol"].unique().to_list()) == ["AAA3.B3", "BBB3.B3"]
     recorded = summary["inputs"]
-    assert {str((tmp_path / n).resolve()) for n in ["ref_a.parquet", "ref_b.parquet"]} <= set(recorded)
+    assert {portable(tmp_path / n) for n in ["ref_a.parquet", "ref_b.parquet"]} <= set(recorded)
     out = pl.read_parquet(tmp_path / "saida" / "painel_formacao.parquet")
     assert set(ms.EVENT_COLUMNS) <= set(out.columns) and "beta_capm" in out.columns
     assert summary["market_signals"]["filled"]["market_value"] > 0

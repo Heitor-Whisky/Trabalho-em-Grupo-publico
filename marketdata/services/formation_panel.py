@@ -47,6 +47,7 @@ from marketdata.utils.code_identity import code_identity
 from marketdata.utils.config_files import load_config_file
 from marketdata.utils.dates import calendar_quarter_end, calendar_quarter_ends
 from marketdata.utils.files import begin_output, compute_file_sha256, publish_output
+from marketdata.utils.paths import portable
 
 KEY = ["company_id", "formation_date"]
 # Instrument and liquidity attributes of a panel observation (measured before its filing).
@@ -1161,7 +1162,7 @@ def execute(config_path):
                                       .sort("factor_status_3m").to_dicts()}} if cfg.get("market_signals") is not None else {}),
                **({"return_corrections_by_type": merged.filter(pl.col("return_correction_type_3m").is_not_null()).group_by("return_correction_type_3m").len()
                    .sort("return_correction_type_3m").to_dicts()} if corrections is not None and "correction_type" in corrections.columns else {}),
-               "config": cfg, "inputs": {str(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__)),
+               "config": cfg, "inputs": {portable(p): compute_file_sha256(p) for p in inputs.values()}, "code": compute_file_sha256(Path(__file__)),
                "code_identity": code_identity("marketdata.services.formation_panel")}
     (out / "manifest.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf8")
     publish_output(out, final)
