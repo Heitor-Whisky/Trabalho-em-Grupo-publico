@@ -1,0 +1,589 @@
+company_id,ano_mes,finalidade,deliberacao,ato,protocolo,q,emitidas,par,uma_classe,ja_no_registro,situacao
+BR_CVM_000701,2019-10,mensal,2019-08-13,2019-10-28,717766,1171970.0,1047389,"(1171970, 2219359)",true,false,provada
+BR_CVM_000701,2019-11,mensal,2019-08-13,2019-10-28,717766,1171970.0,1047389,"(1171970, 2219359)",true,false,provada
+BR_CVM_000701,2019-12,mensal,2019-08-13,2019-10-28,717766,1171970.0,1047389,"(1171970, 2219359)",true,false,provada
+BR_CVM_000701,2020-01,mensal,2019-08-13,2019-10-28,717766,1171970.0,1047389,"(1171970, 2219359)",true,false,provada
+BR_CVM_000701,2020-02,mensal,2019-08-13,2019-10-28,717766,1171970.0,1047389,"(1171970, 2219359)",true,false,provada
+BR_CVM_000701,2020-03,mensal,2019-08-13,2019-10-28,717766,1171970.0,1047389,"(1171970, 2219359)",true,false,provada
+BR_CVM_000701,2020-04,mensal,2019-08-13,2019-10-28,717766,1171970.0,1047389,"(1171970, 2219359)",true,false,provada
+BR_CVM_002429,2020-07,mensal,2020-07-22,2020-07-22,783566,164344000.0,90000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_002429,2020-08,mensal,2020-07-22,2020-07-22,783566,164344000.0,90000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_002429,2020-09,mensal,2020-07-22,2020-07-22,783566,164344000.0,90000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_005762,2019-09,mensal,2019-07-16,2019-09-20,711944,29823544.33333314,1940596,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_005762,2019-10,mensal,2019-07-16,2019-09-20,711944,29823544.33333314,1940596,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_005762,2019-11,mensal,2019-07-16,2019-09-20,711944,29823544.33333314,1940596,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_005762,2019-12,mensal,2019-07-16,2019-09-20,711944,29823544.33333314,1940596,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_005762,2020-01,mensal,2019-07-16,2019-09-20,711944,29823544.33333314,1940596,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_005762,2020-02,mensal,2019-07-16,2019-09-20,711944,29823544.33333314,1940596,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_005762,2020-03,mensal,2019-07-16,2019-09-20,711944,29823544.33333314,1940596,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_005762,2020-04,mensal,2019-07-16,2019-09-20,711944,29823544.33333314,1940596,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_006211,2022-04,mensal,2022-04-07,2022-04-07,965424,214566343.0,52450000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_006211,2022-05,mensal,2022-04-07,2022-04-07,965424,214566000.0,52450000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_006211,2022-06,mensal,2022-04-07,2022-04-07,965424,214566000.0,52450000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_006211,2022-07,mensal,2022-04-07,2022-04-07,965424,214566000.0,52450000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_006343,2013-10,mensal,2013-10-16,2013-10-16,397932,114278000.0,26000000,"(114277500, 140277500)",true,false,provada
+BR_CVM_006343,2013-11,mensal,2013-10-16,2013-10-16,397932,114278000.0,26000000,"(114277500, 140277500)",true,false,provada
+BR_CVM_006343,2013-12,mensal,2013-10-16,2013-10-16,397932,114278000.0,26000000,"(114277500, 140277500)",true,false,provada
+BR_CVM_006343,2014-01,mensal,2013-10-16,2013-10-16,397932,114278000.0,26000000,"(114277500, 140277500)",true,false,provada
+BR_CVM_006505,2020-06,mensal,2020-06-15,2020-06-15,769147,1299716941.0,297000000,"(1300016941, 1597016941)",true,false,provada
+BR_CVM_006505,2020-07,mensal,2020-06-15,2020-06-15,769147,1299716941.0,297000000,"(1300016941, 1597016941)",true,false,provada
+BR_CVM_007595,2022-09,mensal,2022-09-27,2022-09-27,1017990,177565820.0,3572252,"(177565820, 181138072)",false,false,provada_mais_de_uma_classe
+BR_CVM_007595,2022-10,mensal,2022-09-27,2022-09-27,1017990,177565820.0,3572252,"(177565820, 181138072)",false,false,provada_mais_de_uma_classe
+BR_CVM_007811,2015-05,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,antes_do_ato
+BR_CVM_007811,2015-06,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,antes_do_ato
+BR_CVM_007811,2015-07,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2015-08,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2015-09,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2015-10,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2015-11,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2015-12,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2016-01,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2016-02,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2016-03,mensal,2014-12-18,2015-07-16,478043,239188258.0,240928258,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2017-07,mensal,2017-05-24,2017-07-12,571615,314188258.0,224332946,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2017-08,mensal,2017-05-24,2017-07-12,571615,314188258.0,224332946,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2017-09,mensal,2017-05-24,2017-07-12,571615,314188258.0,224332946,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2017-10,mensal,2017-05-24,2017-07-12,571615,314188258.0,224332946,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2017-11,mensal,2017-05-24,2017-07-12,571615,314188258.0,224332946,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2017-12,mensal,2017-05-24,2017-07-12,571615,314188258.0,224332946,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-01,mensal,2017-05-24,2017-07-12,571615,314188258.0,224332946,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-02,mensal,2017-05-24,2017-07-12,571615,314188258.0,224332946,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-03,mensal,2017-09-11,2018-03-28,605456,314188258.0,511776954,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-04,mensal,2017-09-11,2018-03-28,605456,31418825.8,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-05,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-06,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-07,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-08,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-09,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-10,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-11,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-12,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2019-01,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2019-02,mensal,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007811,2018-12,dezembro_formacao,2017-09-11,2018-03-28,605456,105029815.0,511776954,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_007870,2021-06,mensal,2021-06-23,2021-06-23,878719,26311971.0,4038984,"(26311971, 30350955)",true,false,provada
+BR_CVM_008451,2019-02,mensal,2019-02-25,2019-02-25,681938,921218724.0,21696873,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_008451,2019-03,mensal,2019-02-25,2019-02-25,681938,921218724.0,21696873,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_008451,2019-04,mensal,2019-02-25,2019-02-25,681938,921218724.0,21696873,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_009342,2020-07,mensal,2020-07-22,2020-07-22,798562,135480390.0,16000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_009342,2020-08,mensal,2020-07-22,2020-07-22,798562,135480390.0,16000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_009342,2020-09,mensal,2020-07-22,2020-07-22,798562,135480390.0,16000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_009342,2020-10,mensal,2020-07-22,2020-07-22,798562,135480390.0,16000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_009393,2019-09,mensal,2019-09-04,2019-09-04,710161,41349361.0,1567383,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_009393,2019-10,mensal,2019-09-04,2019-09-04,710161,41349361.0,1567383,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011258,2012-07,mensal,2012-04-04,2012-04-04,345783,109696976.0,8743806,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011258,2012-08,mensal,2012-04-04,2012-04-04,345783,109696976.0,8743806,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011258,2012-09,mensal,2012-04-04,2012-04-04,345783,109696976.0,8743806,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011258,2012-10,mensal,2012-04-04,2012-04-04,345783,109696976.0,8743806,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011762,2017-10,mensal,2017-10-24,2017-10-24,583471,185230000.0,60526000,"(185230346, 245756346)",true,false,provada
+BR_CVM_011762,2017-11,mensal,2017-10-24,2017-10-24,583471,185230000.0,60526000,"(185230346, 245756346)",true,false,provada
+BR_CVM_011762,2017-12,mensal,2017-10-24,2017-10-24,583471,185230000.0,60526000,"(185230346, 245756346)",true,false,provada
+BR_CVM_011762,2018-01,mensal,2017-10-24,2017-10-24,583471,185230000.0,60526000,"(185230346, 245756346)",true,false,provada
+BR_CVM_011762,2018-02,mensal,2017-10-24,2017-10-24,583471,185230000.0,60526000,"(185230346, 245756346)",true,false,provada
+BR_CVM_011932,2018-01,mensal,2018-01-31,2018-01-31,595105,138481000.0,2046408,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011932,2018-02,mensal,2018-02-26,2018-02-26,598445,139645000.0,3659682,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011932,2018-03,mensal,2018-02-26,2018-02-26,598445,139645000.0,3659682,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011932,2018-04,mensal,2018-02-26,2018-02-26,598445,139645000.0,3659682,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011932,2019-04,mensal,2019-04-24,2019-04-24,681580,149351000.0,1766277,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_011975,2022-09,mensal,2022-05-23,2022-09-05,1013170,54450000.0,22730469,"(54450000, 77180469)",false,false,provada_mais_de_uma_classe
+BR_CVM_011975,2022-10,mensal,2022-05-23,2022-09-05,1013170,54450000.0,22730469,"(54450000, 77180469)",false,false,provada_mais_de_uma_classe
+BR_CVM_012190,2019-09,mensal,2019-09-05,2020-04-27,758092,54064588.0,206445190,"(54064589, 260509779)",false,false,antes_do_ato
+BR_CVM_012190,2019-10,mensal,2019-09-05,2020-04-27,758092,54064588.0,206445190,"(54064589, 260509779)",false,false,antes_do_ato
+BR_CVM_012190,2019-11,mensal,2019-09-05,2020-04-27,758092,54064588.0,206445190,"(54064589, 260509779)",false,false,antes_do_ato
+BR_CVM_012190,2019-12,mensal,2019-09-05,2020-04-27,758092,54064588.0,206445190,"(54064589, 260509779)",false,false,antes_do_ato
+BR_CVM_012190,2020-01,mensal,2019-09-05,2020-04-27,758092,54064588.0,206445190,"(54064589, 260509779)",false,false,antes_do_ato
+BR_CVM_012190,2020-02,mensal,2019-09-05,2020-04-27,758092,54064588.0,206445190,"(54064589, 260509779)",false,false,antes_do_ato
+BR_CVM_012190,2020-03,mensal,2019-09-05,2020-04-27,758092,54064588.0,206445190,"(54064589, 260509779)",false,false,antes_do_ato
+BR_CVM_012190,2020-04,mensal,2019-09-05,2020-04-27,758092,54064588.0,206445190,"(54064589, 260509779)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2014-09,mensal,2014-07-22,2014-09-10,439060,37165352.0,27873850,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2014-10,mensal,2014-07-22,2014-09-10,439060,37165352.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2014-11,mensal,2014-07-22,2014-09-10,439060,37165352.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2014-12,mensal,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2015-01,mensal,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2015-02,mensal,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2015-03,mensal,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2015-04,mensal,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2015-05,mensal,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2015-06,mensal,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2015-07,mensal,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2015-08,mensal,2014-07-22,2014-09-10,439060,557000.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2014-12,dezembro_formacao,2014-07-22,2014-09-10,439060,557477.0,27873850,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_012319,2016-05,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,antes_do_ato
+BR_CVM_012319,2016-06,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,antes_do_ato
+BR_CVM_012319,2016-07,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,antes_do_ato
+BR_CVM_012319,2016-08,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2016-09,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2016-10,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2016-11,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2016-12,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2017-01,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2017-02,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2017-03,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2017-04,mensal,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_012319,2016-12,dezembro_formacao,2016-05-18,2016-08-10,528242,557477.0,557477,"(557477, 1114954)",false,false,provada_mais_de_uma_classe
+BR_CVM_014133,2018-02,mensal,2017-12-20,2018-02-23,597883,5287290.0,12831875,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_014176,2018-09,mensal,2018-07-26,2018-09-19,642503,167343887.0,33171164,"(167343887, 200515051)",true,false,provada
+BR_CVM_014761,2017-08,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2017-09,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2017-10,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2017-11,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2017-12,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2018-01,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2018-02,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2018-03,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2018-04,mensal,2017-08-18,2019-05-17,694410,158950634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2018-05,mensal,2017-08-18,2019-05-17,694410,161520634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2018-06,mensal,2017-08-18,2019-05-17,694410,161520634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2018-07,mensal,2017-08-18,2019-05-17,694410,161520634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_014761,2017-12,dezembro_formacao,2017-08-18,2019-05-17,694410,161520634.0,161843634,None,true,false,antes_do_ato
+BR_CVM_016101,2018-02,mensal,2017-12-20,2018-02-28,598382,27068000.0,16717752,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_016101,2018-03,mensal,2017-12-20,2018-02-28,598382,27068000.0,16717752,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_016101,2018-04,mensal,2017-12-20,2018-02-28,598382,27068000.0,16717752,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_016101,2018-12,dezembro_formacao,2017-12-20,2018-02-28,598382,43886000.0,16717752,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_016101,2019-06,mensal,2019-04-15,2019-04-15,697178,43885914.0,26273962,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_016101,2019-07,mensal,2019-04-15,2019-04-15,697178,43885914.0,26273962,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_016101,2019-08,mensal,2019-04-15,2019-04-15,697178,43885914.0,26273962,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_016101,2019-09,mensal,2019-04-15,2019-04-15,697178,43885914.0,26273962,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_016861,2021-09,mensal,2021-09-20,2021-12-16,928150,799999990.0,74960421,"(799999990, 874960411)",false,false,antes_do_ato
+BR_CVM_016861,2021-10,mensal,2021-09-20,2021-12-16,928150,799999990.0,74960421,"(799999990, 874960411)",false,false,antes_do_ato
+BR_CVM_016861,2021-11,mensal,2021-09-20,2021-12-16,928150,799999990.0,74960421,"(799999990, 874960411)",false,false,antes_do_ato
+BR_CVM_016861,2021-12,mensal,2021-09-20,2021-12-16,928150,799999990.0,74960421,"(799999990, 874960411)",false,false,provada_mais_de_uma_classe
+BR_CVM_016861,2022-01,mensal,2021-09-20,2021-12-16,928150,799999990.0,74960421,"(799999990, 874960411)",false,false,provada_mais_de_uma_classe
+BR_CVM_016861,2022-02,mensal,2021-09-20,2021-12-16,928150,799999990.0,74960421,"(799999990, 874960411)",false,false,provada_mais_de_uma_classe
+BR_CVM_017450,2016-12,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-01,mensal,2016-12-19,2017-10-04,581346,0.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-02,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-03,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-04,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-05,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-06,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-07,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-08,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-09,mensal,2016-12-19,2017-10-04,581346,1339015898.0,1339015898,None,true,false,antes_do_ato
+BR_CVM_017450,2017-10,mensal,2016-12-19,2017-10-04,581346,1559015898.0,1339015898,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_017450,2017-11,mensal,2016-12-19,2017-10-04,581346,1559015898.0,1339015898,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_017450,2020-08,mensal,2020-08-24,2020-08-24,787023,1559015898.0,294252874,"(1559015898, 1853268772)",true,false,provada
+BR_CVM_017450,2020-09,mensal,2020-08-24,2020-08-24,787023,1559015898.0,294252874,"(1559015898, 1853268772)",true,false,provada
+BR_CVM_017450,2020-10,mensal,2020-08-24,2020-08-24,787023,1559015898.0,294252874,"(1559015898, 1853268772)",true,false,provada
+BR_CVM_017973,2020-02,mensal,2020-02-11,2020-02-11,736439,1634678060.0,232358004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_017973,2020-03,mensal,2020-02-11,2020-02-11,736439,1635134374.0,232358004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_017973,2020-04,mensal,2020-02-11,2020-02-11,736439,1635134374.0,232358004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2015-06,mensal,2015-05-08,2015-06-30,476128,71428571.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2015-07,mensal,2015-05-08,2015-06-30,476128,16343566.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2015-08,mensal,2015-05-08,2015-06-30,476128,16343566.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2015-09,mensal,2015-05-08,2015-06-30,476128,16343566.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2015-10,mensal,2015-05-08,2015-06-30,476128,16343566.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2015-11,mensal,2015-05-08,2015-06-30,476128,16344000.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2015-12,mensal,2015-05-08,2015-06-30,476128,16344000.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2016-01,mensal,2015-05-08,2015-06-30,476128,16344000.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2016-02,mensal,2015-05-08,2015-06-30,476128,16344000.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2016-03,mensal,2015-05-08,2015-06-30,476128,16344000.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2016-04,mensal,2015-05-08,2015-06-30,476128,16343566.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2016-05,mensal,2015-05-08,2015-06-30,476128,16343566.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2016-06,mensal,2015-05-08,2015-06-30,476128,16343566.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018414,2015-12,dezembro_formacao,2015-05-08,2015-06-30,476128,16344000.0,41165986,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_018821,2017-02,mensal,2017-02-09,2017-02-09,547611,1765587200.0,254412800,"(1765587200, 2020000000)",true,false,provada
+BR_CVM_018821,2017-03,mensal,2017-02-09,2017-02-09,547611,1765587200.0,254412800,"(1765587200, 2020000000)",true,false,provada
+BR_CVM_019100,2018-04,mensal,2018-04-13,2018-04-13,610781,4172013.0,1255892,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2018-07,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2018-08,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2018-09,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2018-10,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2018-11,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2018-12,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-01,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-02,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-03,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-04,mensal,2018-07-02,2018-07-02,630998,6783303.0,606217,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-06,mensal,2019-06-17,2019-06-17,696452,21908364.0,61974004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-07,mensal,2019-06-17,2019-06-17,696452,21908364.0,61974004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-08,mensal,2019-06-17,2019-06-17,696452,730278.7999269721,61974004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-09,mensal,2019-06-17,2019-06-17,696452,730278.7999269721,61974004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-10,mensal,2019-06-17,2019-06-17,696452,730278.7999269721,61974004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2019-11,mensal,2019-06-17,2019-06-17,696452,730278.7999269721,61974004,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019100,2020-12,mensal,2020-12-21,2020-12-21,818412,23456739.0,1210987,"(23458943, 24669930)",true,false,provada
+BR_CVM_019100,2021-01,mensal,2020-12-21,2020-12-21,818412,23456739.0,1210987,"(23458943, 24669930)",true,false,provada
+BR_CVM_019100,2021-02,mensal,2020-12-21,2020-12-21,818412,23456739.0,1210987,"(23458943, 24669930)",true,false,provada
+BR_CVM_019305,2014-01,mensal,2013-11-20,2014-01-30,408697,17338833.0,13488488,"(17338833, 30827321)",false,false,provada_mais_de_uma_classe
+BR_CVM_019305,2017-12,dezembro_formacao,2017-03-23,2017-06-12,568141,35308776.0,4481455,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019305,2020-11,mensal,2020-10-06,2020-12-18,818350,60791774.0,6302049,None,true,false,antes_do_ato
+BR_CVM_019305,2020-12,mensal,2020-10-06,2020-12-18,818350,60791774.0,6302049,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019305,2021-01,mensal,2020-10-06,2020-12-18,818350,60791774.0,6302049,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019305,2021-02,mensal,2020-10-06,2020-12-18,818350,60791774.0,6302049,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019739,2019-01,mensal,2019-01-31,2019-01-31,662919,661882000.0,55200000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019739,2019-02,mensal,2019-01-31,2019-01-31,662919,661985000.0,55200000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019739,2019-03,mensal,2019-01-31,2019-01-31,662919,661985000.0,55200000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019763,2016-07,mensal,2016-07-08,2016-07-08,538653,475574612.0,130434782,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019763,2016-08,mensal,2016-07-08,2016-07-08,538653,475574612.0,130434782,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019763,2016-09,mensal,2016-07-08,2016-07-08,538653,475574612.0,130434782,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019879,2021-01,mensal,2021-01-19,2021-01-19,823792,303934060.0,68621264,"(303934060, 372555324)",true,false,provada
+BR_CVM_019879,2021-02,mensal,2021-01-19,2021-01-19,823792,303934060.0,68621264,"(303934060, 372555324)",true,false,provada
+BR_CVM_019879,2021-03,mensal,2021-01-19,2021-01-19,823792,303934060.0,68621264,"(303934060, 372555324)",true,false,provada
+BR_CVM_019879,2021-04,mensal,2021-01-19,2021-01-19,823792,303934060.0,68621264,"(303934060, 372555324)",true,false,provada
+BR_CVM_019909,2017-03,mensal,2017-03-15,2017-03-15,553510,610135000.0,9311196,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019992,2019-05,mensal,2019-05-22,2019-05-22,692055,163405760.0,27000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019992,2019-06,mensal,2019-05-22,2019-05-22,692055,163405760.0,27000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019992,2019-07,mensal,2019-05-22,2019-05-22,692055,163405760.0,27000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019992,2019-08,mensal,2019-05-22,2019-05-22,692055,163405760.0,27000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019992,2019-09,mensal,2019-05-22,2019-05-22,692055,163405760.0,27000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019992,2019-10,mensal,2019-05-22,2019-05-22,692055,163405760.0,27000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019992,2021-09,mensal,2021-09-21,2021-09-21,902598,568800947.0,39270000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_019992,2021-10,mensal,2021-09-21,2021-09-21,902598,568800947.0,39270000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020028,2015-09,mensal,2015-09-22,2015-09-25,485752,55613000.0,9000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020028,2015-10,mensal,2015-09-22,2015-09-25,485752,55613000.0,9000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020028,2015-11,mensal,2015-09-22,2015-09-25,485752,55613000.0,9000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020028,2015-12,mensal,2015-09-22,2015-09-25,485752,55613000.0,9000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020028,2016-01,mensal,2015-09-22,2015-09-25,485752,55613000.0,9000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020028,2016-02,mensal,2015-09-22,2015-09-25,485752,55613000.0,9000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020028,2016-03,mensal,2015-09-22,2015-09-25,485752,55613000.0,9000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020028,2016-04,mensal,2015-09-22,2015-09-25,485752,55613000.0,9000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020036,2021-02,mensal,2021-02-03,2021-02-03,827292,58919214.0,20000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020036,2021-03,mensal,2021-02-03,2021-02-03,827292,58919214.0,20000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020036,2021-04,mensal,2021-02-03,2021-02-03,827292,58919214.0,20000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020257,2012-07,mensal,2012-07-19,2012-07-20,345194,263498907.0,72000000,"(263498907, 335498907)",false,false,provada_mais_de_uma_classe
+BR_CVM_020257,2012-08,mensal,2012-08-20,2012-08-20,348974,263498907.0,9000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020257,2012-09,mensal,2012-08-20,2012-08-20,348974,263498907.0,9000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020257,2012-10,mensal,2012-08-20,2012-08-20,348974,263498907.0,9000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020257,2012-11,mensal,2012-08-20,2012-08-20,348974,263498907.0,9000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020346,2014-06,mensal,2014-05-12,2014-06-26,430554,33069341.0,8300762,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020346,2014-07,mensal,2014-05-12,2014-06-26,430554,33069341.0,8300762,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020346,2014-08,mensal,2014-05-12,2014-06-26,430554,33069341.0,8300762,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020346,2014-09,mensal,2014-05-12,2014-06-26,430554,33069341.0,8300762,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020346,2014-10,mensal,2014-05-12,2014-06-26,430554,33069341.0,8300762,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020346,2018-03,mensal,2018-01-05,2018-03-20,601914,75108000.0,47502351,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020346,2018-04,mensal,2018-01-05,2018-03-20,601914,75108000.0,47502351,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2015-03,mensal,2014-11-28,2015-03-03,457804,387424000.0,150000000,"(387423556, 537423556)",true,false,provada
+BR_CVM_020354,2015-04,mensal,2014-11-28,2015-03-03,457804,387424000.0,150000000,"(387423556, 537423556)",true,false,provada
+BR_CVM_020354,2015-12,dezembro_formacao,2014-11-28,2015-03-03,457804,17914000.0,150000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2019-06,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2019-07,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2019-08,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2019-09,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2019-10,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2019-11,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2019-12,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2020-01,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2020-02,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2020-03,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020354,2020-04,mensal,2019-04-29,2019-06-19,696793,17914118.0,3700963,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020370,2016-12,mensal,2016-12-19,2016-12-21,542664,114615000.0,9763609,"(114614696, 124378305)",true,false,provada
+BR_CVM_020370,2017-01,mensal,2016-12-19,2016-12-21,542664,114615000.0,9763609,"(114614696, 124378305)",true,false,provada
+BR_CVM_020435,2016-08,mensal,2016-06-28,2016-10-13,534284,172954000.0,100000000,None,true,false,antes_do_ato
+BR_CVM_020435,2016-09,mensal,2016-06-28,2016-10-13,534284,172954000.0,100000000,None,true,false,antes_do_ato
+BR_CVM_020435,2016-10,mensal,2016-06-28,2016-10-13,534284,172954000.0,100000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020435,2019-07,mensal,2019-07-17,2019-07-17,700826,331192307.0,405000000,"(331192307, 736192307)",true,false,provada
+BR_CVM_020435,2019-08,mensal,2019-07-17,2019-07-17,700826,331192307.0,405000000,"(331192307, 736192307)",true,false,provada
+BR_CVM_020435,2019-09,mensal,2019-07-17,2019-07-17,700826,331192307.0,405000000,"(331192307, 736192307)",true,false,provada
+BR_CVM_020435,2019-10,mensal,2019-07-17,2019-07-17,700826,331192307.0,405000000,"(331192307, 736192307)",true,false,provada
+BR_CVM_020478,2021-06,mensal,2021-03-19,2021-06-08,874784,8066000.0,48066502,"(8066955, 56133457)",true,true,ja_no_registro
+BR_CVM_020478,2021-07,mensal,2021-03-19,2021-06-08,874784,8066000.0,48066502,"(8066955, 56133457)",true,false,provada
+BR_CVM_020478,2022-10,mensal,2022-08-11,2022-10-26,1024887,55072000.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2022-11,mensal,2022-08-11,2022-10-26,1024887,55557000.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2022-12,mensal,2022-08-11,2022-10-26,1024887,55557000.0,266052980,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-01,mensal,2022-08-11,2022-10-26,1024887,55557000.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-02,mensal,2022-08-11,2022-10-26,1024887,55557000.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-03,mensal,2022-08-11,2022-10-26,1024887,555570.0,266052980,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-04,mensal,2022-08-11,2022-10-26,1024887,555570.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-05,mensal,2022-08-11,2022-10-26,1024887,3203864.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-06,mensal,2022-08-11,2022-10-26,1024887,3203864.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-07,mensal,2022-08-11,2022-10-26,1024887,3203864.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-08,mensal,2022-08-11,2022-10-26,1024887,3208000.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2023-09,mensal,2022-08-11,2022-10-26,1024887,3208000.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020478,2022-12,dezembro_formacao,2022-08-11,2022-10-26,1024887,55557000.0,266052980,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020540,2019-06,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2019-07,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2019-08,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2019-09,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2019-10,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2019-11,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2019-12,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2020-01,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2020-02,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020540,2020-03,mensal,2019-06-04,2019-06-04,694738,503811489.0,17503602,"(503811489, 521315091)",true,false,provada
+BR_CVM_020605,2020-11,mensal,2020-08-13,2020-11-05,805472,685162941.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2020-12,mensal,2020-08-13,2020-11-05,805472,685162941.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2021-01,mensal,2020-08-13,2020-11-05,805472,685162941.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2021-02,mensal,2020-08-13,2020-11-05,805472,682010641.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2021-03,mensal,2020-08-13,2020-11-05,805472,682010641.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2021-04,mensal,2020-08-13,2020-11-05,805472,682010641.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2021-05,mensal,2020-08-13,2020-11-05,805472,686224353.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2021-06,mensal,2020-08-13,2020-11-05,805472,686224353.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2021-07,mensal,2020-08-13,2020-11-05,805472,686224353.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020605,2020-12,dezembro_formacao,2020-08-13,2020-11-05,805472,682010641.0,685530641,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2016-09,mensal,2016-08-08,2016-09-30,532506,13389510.0,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2016-10,mensal,2016-08-08,2016-09-30,532506,13389510.0,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2016-11,mensal,2016-08-08,2016-09-30,532506,13389510.0,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2016-12,mensal,2016-08-08,2016-09-30,532506,13389510.0,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-01,mensal,2016-08-08,2016-09-30,532506,13389510.0,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-02,mensal,2016-08-08,2016-09-30,532506,13389510.0,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-03,mensal,2016-08-08,2016-09-30,532506,13389510.0,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-04,mensal,2016-08-08,2016-09-30,532506,13389510.0,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-05,mensal,2016-08-08,2016-09-30,532506,4106754.0002053375,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-06,mensal,2016-08-08,2016-09-30,532506,4106754.0002053375,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-07,mensal,2016-08-08,2016-09-30,532506,4106754.0002053375,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-08,mensal,2016-08-08,2016-09-30,532506,4106754.0002053375,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020613,2017-09,mensal,2016-08-08,2016-09-30,532506,4106754.0002053375,48000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020648,2021-07,mensal,2021-07-05,2021-07-05,881232,9680746.0,58574184,"(9680746, 68254930)",false,false,provada_mais_de_uma_classe
+BR_CVM_020648,2021-08,mensal,2021-07-05,2021-07-05,881232,9680746.0,58574184,"(9680746, 68254930)",false,false,provada_mais_de_uma_classe
+BR_CVM_020648,2021-09,mensal,2021-07-05,2021-07-05,881232,9680746.0,58574184,"(9680746, 68254930)",false,false,provada_mais_de_uma_classe
+BR_CVM_020648,2021-10,mensal,2021-07-05,2021-07-05,881232,9680746.0,58574184,"(9680746, 68254930)",false,false,provada_mais_de_uma_classe
+BR_CVM_020702,2019-05,mensal,2018-11-12,2018-11-12,651162,46228318.400000006,152584772,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020702,2019-06,mensal,2018-11-12,2018-11-12,651162,46228318.400000006,152584772,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020702,2019-07,mensal,2018-11-12,2018-11-12,651162,46228318.400000006,152584772,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020702,2019-08,mensal,2018-11-12,2018-11-12,651162,46228318.400000006,152584772,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020702,2019-09,mensal,2018-11-12,2018-11-12,651162,46228318.400000006,152584772,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020702,2019-10,mensal,2018-11-12,2018-11-12,651162,46228318.400000006,152584772,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020702,2019-12,dezembro_formacao,2019-03-08,2019-03-08,669380,46572000.0,17775438,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020702,2020-06,mensal,2020-06-18,2020-08-19,786117,60429812.0,34737839,"(60429812, 95167651)",true,false,antes_do_ato
+BR_CVM_020702,2020-07,mensal,2020-06-18,2020-08-19,786117,60429812.0,34737839,"(60429812, 95167651)",true,false,antes_do_ato
+BR_CVM_020702,2020-08,mensal,2020-06-18,2020-08-19,786117,60430000.0,34737839,"(60429812, 95167651)",true,false,provada
+BR_CVM_020702,2020-09,mensal,2020-06-18,2020-08-19,786117,60430000.0,34737839,"(60429812, 95167651)",true,true,ja_no_registro
+BR_CVM_020702,2020-10,mensal,2020-06-18,2020-08-19,786117,60430000.0,34737839,"(60429812, 95167651)",true,false,provada
+BR_CVM_020702,2021-07,mensal,2021-05-17,2021-07-08,882556,106507317.0,33922495,"(106507317, 140429812)",true,false,provada
+BR_CVM_020702,2021-08,mensal,2021-05-17,2021-07-08,882556,106507000.0,33922495,"(106507317, 140429812)",true,false,provada
+BR_CVM_020702,2021-09,mensal,2021-05-17,2021-07-08,882556,106507000.0,33922495,"(106507317, 140429812)",true,true,ja_no_registro
+BR_CVM_020702,2021-10,mensal,2021-05-17,2021-07-08,882556,106507000.0,33922495,"(106507317, 140429812)",true,false,provada
+BR_CVM_020702,2022-09,mensal,2022-07-13,2022-09-16,1016456,142903000.0,21506752,"(142902713, 164409465)",true,true,ja_no_registro
+BR_CVM_020702,2022-10,mensal,2022-07-13,2022-09-16,1016456,142903000.0,21506752,"(142902713, 164409465)",true,false,provada
+BR_CVM_020710,2017-03,mensal,2017-03-01,2017-03-01,549837,17123551.8,5014703,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020710,2017-04,mensal,2017-03-01,2017-03-01,549837,17123551.8,5014703,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020770,2019-09,mensal,2019-09-24,2019-09-24,712352,200000000.0,27000000,"(200000000, 227000000)",true,false,provada
+BR_CVM_020770,2019-10,mensal,2019-09-24,2019-09-24,712352,200000000.0,27000000,"(200000000, 227000000)",true,false,provada
+BR_CVM_020788,2017-01,mensal,2017-01-26,2017-01-26,545821,520791453.0,99979068,"(521300754, 621279822)",true,false,provada
+BR_CVM_020788,2017-02,mensal,2017-01-26,2017-01-26,545821,520791453.0,99979068,"(521300754, 621279822)",true,false,provada
+BR_CVM_020788,2017-03,mensal,2017-01-26,2017-01-26,545821,520791453.0,99979068,"(521300754, 621279822)",true,false,provada
+BR_CVM_020788,2017-04,mensal,2017-01-26,2017-01-26,545821,520791453.0,99979068,"(521300754, 621279822)",true,false,provada
+BR_CVM_020877,2016-12,mensal,2016-09-20,2016-12-05,540200,251913000.0,68181812,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020877,2017-01,mensal,2016-09-20,2016-12-05,540200,251913000.0,68181812,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020877,2017-02,mensal,2016-09-20,2016-12-05,540200,251913000.0,68181812,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020877,2017-12,mensal,2017-10-10,2017-12-21,591289,320095000.0,132031113,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020907,2013-04,mensal,2013-04-18,2013-04-19,376499,41862797.0,18779343,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020907,2013-05,mensal,2013-05-20,2013-05-22,382404,41863000.0,1534401,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020907,2013-06,mensal,2013-05-20,2013-05-22,382404,41863000.0,1534401,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020907,2013-07,mensal,2013-05-20,2013-05-22,382404,41863000.0,1534401,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2012-11,mensal,2012-11-28,2012-11-29,358931,105545156.0,37500000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2012-12,mensal,2012-11-28,2012-11-29,358931,105545156.0,37500000,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2013-01,mensal,2012-11-28,2012-11-29,358931,105545156.0,37500000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2013-02,mensal,2012-11-28,2012-11-29,358931,105545156.0,37500000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2013-10,mensal,2013-10-03,2013-10-03,395993,137528825.0,2629378,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2014-02,mensal,2014-02-20,2014-02-20,411463,141344525.0,3944067,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-04,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-05,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-06,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-07,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-08,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-09,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-10,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-11,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2016-12,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2017-01,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2017-02,mensal,2016-04-11,2016-04-11,510370,239844659.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2017-03,mensal,2016-04-11,2016-04-11,510370,229860259.0,47850957,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2019-12,mensal,2019-12-11,2019-12-11,725984,373176796.0,25457250,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2020-01,mensal,2019-12-11,2019-12-11,725984,373176796.0,25457250,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2020-02,mensal,2019-12-11,2019-12-11,725984,373176796.0,25457250,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2020-03,mensal,2019-12-11,2019-12-11,725984,373176796.0,25457250,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_020931,2022-01,mensal,2021-12-15,2021-12-15,926647,526592653.0,9031317,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_020966,2012-07,mensal,2012-05-14,2012-07-12,344713,143647424.0,56352576,"(143647424, 200000000)",true,false,provada
+BR_CVM_020966,2012-08,mensal,2012-05-14,2012-07-12,344713,143647000.0,56352576,"(143647424, 200000000)",true,false,provada
+BR_CVM_020966,2012-09,mensal,2012-05-14,2012-07-12,344713,143647000.0,56352576,"(143647424, 200000000)",true,false,provada
+BR_CVM_020966,2012-10,mensal,2012-05-14,2012-07-12,344713,143647000.0,56352576,"(143647424, 200000000)",true,false,provada
+BR_CVM_020966,2012-11,mensal,2012-05-14,2012-07-12,344713,143647000.0,56352576,"(143647424, 200000000)",true,false,provada
+BR_CVM_020966,2012-12,mensal,2012-05-14,2012-07-12,344713,143647000.0,56352576,"(143647424, 200000000)",true,false,provada
+BR_CVM_020966,2013-01,mensal,2012-05-14,2012-07-12,344713,143647000.0,56352576,"(143647424, 200000000)",true,false,provada
+BR_CVM_020966,2013-02,mensal,2012-05-14,2012-07-12,344713,143647000.0,56352576,"(143647424, 200000000)",true,false,provada
+BR_CVM_021016,2013-01,mensal,2013-01-23,2013-01-24,364310,81925000.0,12771392,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021016,2013-02,mensal,2013-01-23,2013-01-24,364310,81925000.0,12771392,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021016,2013-03,mensal,2013-01-23,2013-01-24,364310,82120000.0,12771392,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021016,2013-04,mensal,2013-01-30,2013-01-30,364682,82120000.0,1915708,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021130,2019-09,mensal,2019-09-12,2019-09-12,710876,146118000.0,40500000,"(146117538, 186617538)",true,false,provada
+BR_CVM_021130,2019-10,mensal,2019-09-12,2019-09-12,710876,146118000.0,40500000,"(146117538, 186617538)",true,false,provada
+BR_CVM_021180,2018-07,mensal,2018-05-11,2018-07-05,631564,247929001.0,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2018-08,mensal,2018-05-11,2018-07-05,631564,247929001.0,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2018-09,mensal,2018-05-11,2018-07-05,631564,24792900.1,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2018-10,mensal,2018-05-11,2018-07-05,631564,24792900.1,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2018-11,mensal,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2018-12,mensal,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2019-01,mensal,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2019-02,mensal,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2019-03,mensal,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2019-04,mensal,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2019-05,mensal,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2019-06,mensal,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021180,2018-12,dezembro_formacao,2018-05-11,2018-07-05,631564,35480937.2,106880371,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021237,2016-08,mensal,2016-08-02,2016-10-03,532642,161770000.0,77358610,"(161769820, 239128430)",true,false,antes_do_ato
+BR_CVM_021237,2016-09,mensal,2016-08-02,2016-10-03,532642,161770000.0,77358610,"(161769820, 239128430)",true,false,antes_do_ato
+BR_CVM_021237,2016-10,mensal,2016-08-02,2016-10-03,532642,161770000.0,77358610,"(161769820, 239128430)",true,false,provada
+BR_CVM_021237,2016-11,mensal,2016-08-02,2016-10-03,532642,161770000.0,77358610,"(161769820, 239128430)",true,false,provada
+BR_CVM_021237,2016-12,mensal,2016-08-02,2016-10-03,532642,161770000.0,77358610,"(161769820, 239128430)",true,false,provada
+BR_CVM_021237,2017-01,mensal,2016-08-02,2016-10-03,532642,161770000.0,77358610,"(161769820, 239128430)",true,false,provada
+BR_CVM_021237,2017-02,mensal,2016-08-02,2016-10-03,532642,161770000.0,77358610,"(161769820, 239128430)",true,false,provada
+BR_CVM_021237,2017-10,mensal,2017-10-05,2017-10-05,581518,239128000.0,75862069,"(239128430, 314990499)",true,false,provada
+BR_CVM_021237,2017-11,mensal,2017-10-05,2017-10-05,581518,239128000.0,75862069,"(239128430, 314990499)",true,false,provada
+BR_CVM_021237,2017-12,mensal,2017-10-05,2017-10-05,581518,239128000.0,75862069,"(239128430, 314990499)",true,false,provada
+BR_CVM_021237,2018-01,mensal,2017-10-05,2017-10-05,581518,239128000.0,75862069,"(239128430, 314990499)",true,false,provada
+BR_CVM_021237,2018-02,mensal,2017-10-05,2017-10-05,581518,239128000.0,75862069,"(239128430, 314990499)",true,false,provada
+BR_CVM_021237,2022-06,mensal,2022-06-24,2022-06-24,993107,1281104183.0,300000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021237,2022-07,mensal,2022-06-24,2022-06-24,993107,1281104183.0,300000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021300,2012-12,mensal,2012-12-12,2012-12-13,360979,139667169.0,16741644,"(139667169, 156408813)",true,false,provada
+BR_CVM_021300,2013-01,mensal,2013-01-14,2013-01-15,363756,139667169.0,2511246,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021300,2013-02,mensal,2013-01-14,2013-01-15,363756,139667169.0,2511246,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021300,2013-03,mensal,2013-01-14,2013-01-15,363756,139667169.0,2511246,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021300,2016-10,mensal,2016-08-26,2016-10-31,535641,162018121.0,40000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021342,2012-12,mensal,2012-10-23,2012-12-18,364178,280792778.0,12919630,"(280792778, 293712408)",true,false,provada
+BR_CVM_021440,2022-10,mensal,2022-10-27,2022-10-27,1025387,68851000.0,779741036,"(68850829, 848591865)",true,false,provada
+BR_CVM_021440,2022-11,mensal,2022-10-27,2022-10-27,1025387,68851000.0,779741036,"(68850829, 848591865)",true,true,ja_no_registro
+BR_CVM_021440,2022-12,mensal,2022-10-27,2022-10-27,1025387,68851000.0,779741036,"(68850829, 848591865)",true,true,ja_no_registro
+BR_CVM_021440,2023-01,mensal,2022-10-27,2022-10-27,1025387,68851000.0,779741036,"(68850829, 848591865)",true,true,ja_no_registro
+BR_CVM_021440,2023-05,mensal,2022-10-27,2022-10-27,1025387,113426924.0,779741036,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021440,2023-06,mensal,2022-10-27,2022-10-27,1025387,113426924.0,779741036,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021440,2023-07,mensal,2022-10-27,2022-10-27,1025387,113426924.0,779741036,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021440,2023-08,mensal,2022-10-27,2022-10-27,1025387,113247000.0,779741036,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021440,2023-09,mensal,2022-10-27,2022-10-27,1025387,113247000.0,779741036,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021482,2016-10,mensal,2016-07-26,2016-10-10,533546,277747000.0,98269330,"(277747471, 376016801)",true,false,provada
+BR_CVM_021482,2016-11,mensal,2016-07-26,2016-10-10,533546,277747000.0,98269330,"(277747471, 376016801)",true,false,provada
+BR_CVM_021482,2016-12,mensal,2016-07-26,2016-10-10,533546,277747000.0,98269330,"(277747471, 376016801)",true,false,provada
+BR_CVM_021482,2017-01,mensal,2016-07-26,2016-10-10,533546,277747000.0,98269330,"(277747471, 376016801)",true,false,provada
+BR_CVM_021482,2017-02,mensal,2016-07-26,2016-10-10,533546,277747000.0,98269330,"(277747471, 376016801)",true,false,provada
+BR_CVM_021490,2016-08,mensal,2016-05-19,2016-08-23,528826,676849655.8781,85365853,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021490,2016-09,mensal,2016-05-19,2016-08-23,528826,676849655.8781,85365853,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021490,2016-10,mensal,2016-05-19,2016-08-23,528826,676849655.8781,85365853,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021490,2016-11,mensal,2016-05-19,2016-08-23,528826,676849655.8781,85365853,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2014-10,mensal,2014-02-20,2014-10-27,443434,231308026.0,87196901,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2014-11,mensal,2014-02-20,2014-10-27,443434,231308026.0,87196901,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2016-06,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2016-07,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2016-08,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2016-09,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2016-10,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2016-11,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2016-12,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2017-01,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2017-02,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2017-03,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2017-04,mensal,2016-02-02,2016-06-21,521454,318772929.0,42042384,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2017-06,mensal,2016-12-23,2017-06-19,568802,360815313.0,150000000,None,false,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2017-07,mensal,2016-12-23,2017-06-19,568802,360815313.0,150000000,None,false,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021636,2021-08,mensal,2021-06-22,2021-08-23,895769,100142466.0,9337582,"(100142466, 109480048)",false,false,provada_mais_de_uma_classe
+BR_CVM_021636,2021-09,mensal,2021-06-22,2021-08-23,895769,100142466.0,9337582,"(100142466, 109480048)",false,true,ja_no_registro
+BR_CVM_021636,2021-10,mensal,2021-06-22,2021-08-23,895769,100142466.0,9337582,"(100142466, 109480048)",false,false,provada_mais_de_uma_classe
+BR_CVM_021636,2022-08,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,false,provada_mais_de_uma_classe
+BR_CVM_021636,2022-09,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,true,ja_no_registro
+BR_CVM_021636,2022-10,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,false,provada_mais_de_uma_classe
+BR_CVM_021636,2022-11,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,false,provada_mais_de_uma_classe
+BR_CVM_021636,2022-12,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,true,ja_no_registro
+BR_CVM_021636,2023-01,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,false,provada_mais_de_uma_classe
+BR_CVM_021636,2023-02,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,false,provada_mais_de_uma_classe
+BR_CVM_021636,2023-03,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,true,ja_no_registro
+BR_CVM_021636,2023-04,mensal,2022-06-21,2022-08-29,1011538,109480048.0,134667698,"(109480048, 244147746)",false,false,provada_mais_de_uma_classe
+BR_CVM_021725,2016-06,mensal,2016-04-12,2016-06-15,521123,8135973.0,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2016-07,mensal,2016-04-12,2016-06-15,521123,8135973.0,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2016-08,mensal,2016-04-12,2016-06-15,521123,8135973.0,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2016-09,mensal,2016-04-12,2016-06-15,521123,8135973.0,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2016-10,mensal,2016-04-12,2016-06-15,521123,8135973.0,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2016-11,mensal,2016-04-12,2016-06-15,521123,8135973.0,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2016-12,mensal,2016-04-12,2016-06-15,521123,8135973.0,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2017-01,mensal,2016-04-12,2016-06-15,521123,7562598.75,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2017-02,mensal,2016-04-12,2016-06-15,521123,7562598.75,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2017-03,mensal,2016-04-12,2016-06-15,521123,7562598.75,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2017-04,mensal,2016-04-12,2016-06-15,521123,7562598.75,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2017-05,mensal,2016-04-12,2016-06-15,521123,7562598.75,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021725,2016-12,dezembro_formacao,2016-04-12,2016-06-15,521123,30250395.0,221144210,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021881,2018-12,mensal,2018-12-13,2019-08-01,703148,315654796.0,316113442,None,true,false,antes_do_ato
+BR_CVM_021881,2019-01,mensal,2018-12-13,2019-08-01,703148,315654796.0,316113442,None,true,false,antes_do_ato
+BR_CVM_021881,2019-02,mensal,2018-12-13,2019-08-01,703148,315654796.0,316113442,None,true,false,antes_do_ato
+BR_CVM_021881,2019-03,mensal,2018-12-13,2019-08-01,703148,315654796.0,316113442,None,true,false,antes_do_ato
+BR_CVM_021881,2019-04,mensal,2018-12-13,2019-08-01,703148,315654796.0,316113442,None,true,false,antes_do_ato
+BR_CVM_021881,2019-05,mensal,2018-12-13,2019-08-01,703148,316113442.0,316113442,None,true,false,antes_do_ato
+BR_CVM_021881,2019-06,mensal,2018-12-13,2019-08-01,703148,316113442.0,316113442,None,true,false,antes_do_ato
+BR_CVM_021881,2019-07,mensal,2018-12-13,2019-08-01,703148,316113442.0,316113442,None,true,false,antes_do_ato
+BR_CVM_021881,2019-08,mensal,2018-12-13,2019-08-01,703148,316113442.0,316113442,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021881,2019-09,mensal,2018-12-13,2019-08-01,703148,316113442.0,316113442,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021881,2019-10,mensal,2018-12-13,2019-08-01,703148,316744460.0,316113442,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_021881,2019-11,mensal,2018-12-13,2019-08-01,703148,316744460.0,316113442,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022187,2020-01,mensal,2020-01-02,2020-01-02,730162,131458729.0,1499770,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022349,2017-05,mensal,2017-05-29,2017-05-29,566255,88836247.0,929635,"(88836247, 89765882)",true,false,provada
+BR_CVM_022349,2017-06,mensal,2017-05-29,2017-05-29,566255,88836247.0,929635,"(88836247, 89765882)",true,false,provada
+BR_CVM_022349,2017-07,mensal,2017-05-29,2017-05-29,566255,88836247.0,929635,"(88836247, 89765882)",true,false,provada
+BR_CVM_022357,2019-12,mensal,2019-12-05,2019-12-05,724508,238080470.0,27692308,"(238080470, 265772778)",true,false,provada
+BR_CVM_022357,2020-01,mensal,2019-12-05,2019-12-05,724508,238080470.0,27692308,"(238080470, 265772778)",true,false,provada
+BR_CVM_022357,2020-02,mensal,2019-12-05,2019-12-05,724508,238080470.0,27692308,"(238080470, 265772778)",true,false,provada
+BR_CVM_022470,2021-07,mensal,2021-07-22,2021-07-22,885672,6447569077.0,175000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022470,2021-08,mensal,2021-07-22,2021-07-22,885672,6453649521.0,175000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022470,2021-09,mensal,2021-07-22,2021-07-22,885672,6453649521.0,175000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022470,2021-10,mensal,2021-07-22,2021-07-22,885672,6453649521.0,175000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022500,2016-01,mensal,2016-01-29,2016-01-29,499288,7261021.0,105820106,"(7261021, 113081127)",true,false,provada
+BR_CVM_022500,2016-02,mensal,2016-01-29,2016-01-29,499288,7261021.0,105820106,"(7261021, 113081127)",true,false,provada
+BR_CVM_022500,2016-03,mensal,2016-01-29,2016-01-29,499288,7261021.0,105820106,"(7261021, 113081127)",true,true,ja_no_registro
+BR_CVM_022500,2016-04,mensal,2016-01-29,2016-01-29,499288,7261021.0,105820106,"(7261021, 113081127)",true,false,provada
+BR_CVM_022500,2016-12,dezembro_formacao,2016-01-29,2016-01-29,499288,113081127.0,105820106,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022519,2012-12,dezembro_formacao,2012-05-10,2012-05-10,337475,77183412.0,918870,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022608,2023-04,mensal,2022-12-14,2023-04-04,1082580,440045442.0,20049023,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022691,2018-12,mensal,2018-12-13,2018-12-13,656927,115747481.0,31000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022691,2019-01,mensal,2018-12-13,2018-12-13,656927,115747481.0,31000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022691,2019-12,mensal,2019-12-17,2019-12-17,726894,443300109.0,61000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022691,2020-01,mensal,2019-12-17,2019-12-17,726894,443300109.0,61000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022691,2020-02,mensal,2019-12-17,2019-12-17,726894,443300109.0,61000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022691,2020-03,mensal,2019-12-17,2019-12-17,726894,443300109.0,61000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_022691,2020-04,mensal,2019-12-17,2019-12-17,726894,443300109.0,61000000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023221,2017-11,mensal,2017-11-07,2017-11-07,584854,124835744.0,13598756,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023221,2017-12,mensal,2017-11-07,2017-11-07,584854,124835744.0,13598756,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023221,2018-01,mensal,2017-11-07,2017-11-07,584854,124835744.0,13598756,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023221,2018-02,mensal,2017-11-07,2017-11-07,584854,124835744.0,13598756,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023221,2018-03,mensal,2017-11-07,2017-11-07,584854,124835744.0,13598756,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023221,2018-04,mensal,2017-11-07,2017-11-07,584854,124835744.0,13598756,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023272,2019-03,mensal,2019-03-20,2019-03-20,672065,69068040.0,4554566,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023310,2020-09,mensal,2020-07-09,2020-09-17,794024,149075405.0,23500000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023310,2020-10,mensal,2020-07-09,2020-09-17,794024,149272803.0,23500000,"(149328579, 172828579)",true,false,provada
+BR_CVM_023310,2021-02,mensal,2021-02-03,2021-02-03,827693,172822818.0,28348679,"(172828579, 201177258)",true,false,provada
+BR_CVM_023310,2021-03,mensal,2021-02-03,2021-02-03,827693,172706145.0,28348679,"(172828579, 201177258)",true,false,provada
+BR_CVM_023310,2021-04,mensal,2021-02-03,2021-02-03,827693,172706145.0,28348679,"(172828579, 201177258)",true,false,provada
+BR_CVM_023310,2021-08,mensal,2021-08-31,2021-08-31,897452,201167103.0,23757551,"(201177258, 224934809)",true,false,provada
+BR_CVM_023310,2021-09,mensal,2021-08-31,2021-08-31,897452,201167103.0,23757551,"(201177258, 224934809)",true,false,provada
+BR_CVM_023310,2021-10,mensal,2021-08-31,2021-08-31,897452,201167103.0,23757551,"(201177258, 224934809)",true,false,provada
+BR_CVM_023825,2018-10,mensal,2018-06-26,2018-10-17,646055,212438086.0,49929428,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023825,2018-11,mensal,2018-06-26,2018-10-17,646055,211793143.0,49929428,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023825,2018-12,mensal,2018-06-26,2018-10-17,646055,211793143.0,49929428,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_023825,2019-01,mensal,2018-06-26,2018-10-17,646055,211793143.0,49929428,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_024236,2020-08,mensal,2020-08-26,2020-08-26,787788,38044801.0,684549,"(38044801, 38729350)",true,false,provada
+BR_CVM_024236,2020-09,mensal,2020-08-26,2020-08-26,787788,38044801.0,684549,"(38044801, 38729350)",true,false,provada
+BR_CVM_024236,2020-10,mensal,2020-08-26,2020-08-26,787788,38044801.0,684549,"(38044801, 38729350)",true,false,provada
+BR_CVM_024317,2020-11,mensal,2020-11-17,2020-11-17,809650,226882728.0,47250000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_024317,2020-12,mensal,2020-11-17,2020-11-17,809650,226882728.0,47250000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_024317,2021-01,mensal,2020-11-17,2020-11-17,809650,226882728.0,47250000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_024392,2019-07,mensal,2019-07-24,2019-07-24,701715,280000000.0,55728000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_024821,2021-05,mensal,2021-05-26,2021-05-26,871407,1942526491.0,25040000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_024821,2021-06,mensal,2021-05-26,2021-05-26,871407,1942526491.0,25040000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_024821,2021-07,mensal,2021-05-26,2021-05-26,871407,1942526491.0,25040000,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_025038,2020-09,mensal,2020-09-24,2020-09-24,796816,148109000.0,1651663,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_025038,2020-10,mensal,2020-09-24,2020-09-24,796816,148109000.0,1651663,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_025038,2020-11,mensal,2020-09-24,2020-09-24,796816,187290000.0,1651663,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_025038,2020-12,mensal,2020-09-24,2020-09-24,796816,187290000.0,1651663,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_025038,2021-01,mensal,2020-09-24,2020-09-24,796816,187290000.0,1651663,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_025038,2021-02,mensal,2020-09-24,2020-09-24,796816,187290000.0,1651663,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_025038,2021-03,mensal,2020-09-24,2020-09-24,796816,187290000.0,1651663,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_025038,2021-04,mensal,2020-09-24,2020-09-24,796816,187290000.0,1651663,None,true,true,linha_nao_tem_o_antes_da_ata
+BR_CVM_025135,2020-10,mensal,2020-10-09,2020-10-09,799285,373605000.0,23197527,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_025135,2021-04,mensal,2021-04-05,2021-04-05,853620,520797860.0,7758000,"(520797860, 528555860)",true,false,provada
+BR_CVM_025232,2020-12,mensal,2020-12-04,2020-12-04,813351,92965249.0,4594400,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_025232,2021-01,mensal,2020-12-04,2020-12-04,813351,92965249.0,4594400,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_025232,2021-02,mensal,2020-12-04,2020-12-04,813351,92965249.0,4594400,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_025283,2020-12,mensal,2020-12-11,2020-12-11,815847,615828842.0,19615384,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_025283,2021-01,mensal,2020-12-11,2020-12-11,815847,615828842.0,19615384,None,true,false,linha_nao_tem_o_antes_da_ata
+BR_CVM_025445,2022-10,mensal,2022-10-26,2022-10-26,1024510,244235566.0,117187500,"(244235566, 361423066)",true,false,provada
+BR_CVM_025445,2022-11,mensal,2022-10-26,2022-10-26,1024510,244235566.0,117187500,"(244235566, 361423066)",true,false,provada
+BR_CVM_025445,2022-12,mensal,2022-10-26,2022-10-26,1024510,244235566.0,117187500,"(244235566, 361423066)",true,false,provada
+BR_CVM_025445,2023-01,mensal,2022-10-26,2022-10-26,1024510,244235566.0,117187500,"(244235566, 361423066)",true,false,provada
+BR_CVM_025445,2023-02,mensal,2022-10-26,2022-10-26,1024510,244235566.0,117187500,"(244235566, 361423066)",true,false,provada
+BR_CVM_025550,2023-02,mensal,2023-02-13,2023-02-13,1059949,71500000.0,8770919,"(71499970, 80270889)",true,false,provada
+BR_CVM_025640,2021-09,mensal,2021-09-28,2021-09-28,904118,399106520.0,93000000,"(399106520, 492106520)",true,false,provada
+BR_CVM_025640,2021-10,mensal,2021-09-28,2021-09-28,904118,399106520.0,93000000,"(399106520, 492106520)",true,false,provada
+BR_CVM_025640,2021-11,mensal,2021-09-28,2021-09-28,904118,399106520.0,93000000,"(399106520, 492106520)",true,false,provada
+BR_CVM_025640,2021-12,mensal,2021-09-28,2021-09-28,904118,399106520.0,93000000,"(399106520, 492106520)",true,false,provada
+BR_CVM_025640,2022-01,mensal,2021-09-28,2021-09-28,904118,399106514.0,93000000,"(399106520, 492106520)",true,false,provada
+BR_CVM_025640,2022-02,mensal,2021-09-28,2021-09-28,904118,399106514.0,93000000,"(399106520, 492106520)",true,false,provada
+BR_CVM_025747,2022-10,mensal,2022-10-04,2022-10-04,1019563,281938552.0,80000000,"(281938552, 361938552)",true,false,provada
+BR_CVM_025747,2022-11,mensal,2022-10-04,2022-10-04,1019563,281938552.0,80000000,"(281938552, 361938552)",true,false,provada
+BR_CVM_025747,2022-12,mensal,2022-10-04,2022-10-04,1019563,281938552.0,80000000,"(281938552, 361938552)",true,false,provada
+BR_CVM_025747,2023-01,mensal,2022-10-04,2022-10-04,1019563,281938552.0,80000000,"(281938552, 361938552)",true,false,provada
+BR_CVM_025747,2023-02,mensal,2022-10-04,2022-10-04,1019563,281938552.0,80000000,"(281938552, 361938552)",true,false,provada
