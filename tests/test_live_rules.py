@@ -478,5 +478,11 @@ def test_series_companions_cause_and_own_marks_of_a_derived_column(tmp_path):
     changes = pl.DataFrame({"coluna": ["cfo_ttm_yoy__gap", "cfo_ttm_yoy__gap_cause", "cfo_ttm_yoy", "roic_proxy"], "company_id": ["A", "A", "B", "C"], "linhas": [1] * 4},
                            schema_overrides={"linhas": pl.UInt32})
     out = rules.attach_columns(changes, loaded, old, new, key, cells=cells)
+    # the operand of a gap whose new cause is the rule's follows it, even where no value of the series moved
+    operand = rules.attach_columns(pl.DataFrame({"coluna": ["cfo_ttm_yoy__gap_operand"], "company_id": ["D"], "linhas": [1]}, schema_overrides={"linhas": pl.UInt32}), loaded,
+                                   pl.DataFrame({"company_id": ["D"], "reference_date": ["2025-06-30"], "cfo_ttm_yoy__gap_operand": ["FY_DFP"], "cfo_ttm_yoy__gap_cause": ["x"]}),
+                                   pl.DataFrame({"company_id": ["D"], "reference_date": ["2025-06-30"], "cfo_ttm_yoy__gap_operand": [None], "cfo_ttm_yoy__gap_cause": ["vehicle_company_prior_year_stock"]},
+                                                schema_overrides={"cfo_ttm_yoy__gap_operand": pl.String}), key, cells=cells)
+    assert operand["regra"].to_list() == ["vei"]
     # A: the class of the series moved (the rule changed cfo_ttm of A); the cause is the rule's; B: the source is 12 months before, outside the panel; C: own marks
     assert out["regra"].to_list() == ["vei", "vei", "vei", "vei"]

@@ -341,10 +341,12 @@ def attach_columns(changes: pl.DataFrame, rules: list, old: pl.DataFrame, new: p
             sources = pl.concat([pick(s).with_columns(_shift(-m)) for s in spec["fontes"] for m in spec.get("meses", [0])]).select("company_id", "_data").unique()
             hit = rows.join(sources.with_columns(pl.lit(True).alias("_hit")), on=["company_id", "_data"], how="left")["_hit"].fill_null(False)
             rows = rows.with_columns(pl.when(pl.col("regra").is_null() & hit).then(pl.lit(rule["id"])).otherwise(pl.col("regra")).alias("regra"))
-        if name.endswith("__gap_cause") and name in new.columns:
+        cause_column = base_name(name) + "__gap_cause"
+        if name.rpartition("__")[2] in ("gap", "gap_cause", "gap_operand") and cause_column in new.columns:
+            # the row's new gap cause is one the rule produces: the class, the cause and the operand of that gap follow the rule
             for rule in rules:
                 if rule.get(CAUSES) and (derived_spec(base_name(name), rule, "colunas") is not None or any(fnmatchcase(base_name(name), p) for p in rule["colunas"])):
-                    now = rows.join(new.select(*key, pl.col(name).alias("_causa")), on=key, how="left")["_causa"]
+                    now = rows.join(new.select(*key, pl.col(cause_column).alias("_causa")), on=key, how="left")["_causa"]
                     rows = rows.with_columns(pl.when(pl.col("regra").is_null() & now.is_in(rule[CAUSES])).then(pl.lit(rule["id"])).otherwise(pl.col("regra")).alias("regra"))
         if name in gap_names:
             # the series of the variable, or of a source a rule derives it from (a growth's gap follows its twelve-month value)
