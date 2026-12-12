@@ -8,7 +8,7 @@ Gerada por [scripts/gerar_referencia_cli.py](../../scripts/gerar_referencia_cli.
 
 ## Ambiente
 
-- **Reexecução automática:** `audit-gaps`, `deliver-panel`, `estimate`, `formation`, `prepare-estimation`, `prepare-research`, `regenerate-derived`, `reintegrate`, `release-panel`, `research` rodam sempre com `PYTHONHASHSEED=0`, `MKL_THREADING_LAYER=sequential`, `MKL_CBWR=COMPATIBLE`. Sem essas variáveis, o comando chama a si mesmo com elas, porque a semente de hash não muda com o processo aberto.
+- **Reexecução automática:** `audit-gaps`, `cadeia-base`, `deliver-panel`, `estimate`, `formation`, `prepare-estimation`, `prepare-research`, `regenerate-derived`, `reintegrate`, `release-panel`, `research` rodam sempre com `PYTHONHASHSEED=0`, `MKL_THREADING_LAYER=sequential`, `MKL_CBWR=COMPATIBLE`. Sem essas variáveis, o comando chama a si mesmo com elas, porque a semente de hash não muda com o processo aberto.
 - **Demais comandos:** o pacote define `MKL_THREADING_LAYER=sequential` ao ser importado, salvo escolha explícita. As tarefas da interface rodam com o ambiente completo.
 - **Saídas:** os comandos da pesquisa escrevem JSON em stdout, e o log vai para stderr e para o arquivo de log.
 - **Rodadas pesadas:** [regras de memória](ORGANIZACAO.md) e [roteiro de uma versão](COMO_FAZER_UMA_VERSAO.md).
@@ -145,6 +145,19 @@ Prepara a base didática de um painel congelado por uma configuração achatada,
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
 | `<config>` | sim |  |  |
+
+### `cadeia-base`
+
+One step of the live-base chain (formation, layers, base, lock, copy) with declared inputs
+
+A cadeia da base de uma rodada no pacote (`marketdata/cadeia_base`), configurada por um JSON (`config/cadeia_base/<rodada>.json`): preflight, células do painel, formação, camadas, configuração da base, trava e cópia, na ordem de `plano`. Cada etapa declara seus insumos e grava em `<recibos>/aberturas/<etapa>.csv` o que leu; abrir arquivo de dados fora da lista interrompe a etapa, salvo com `--so-registrar`, que só lista. As etapas `formation` e `prepare-estimation` rodam pelos próprios comandos, com a configuração que a cadeia grava.
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  | a configuração da cadeia (config/cadeia_base/<rótulo>.json) |
+| `<etapa>` | sim |  | a etapa a rodar; 'plano' imprime a ordem dos comandos Opções: `preflight`, `celulas-painel`, `configurar-formacao`, `comparar-formacao`, `controle-marcas`, `camadas`, `configurar-base`, `trava`, `copiar`, `plano`. |
+| `--retomar` | não |  | preflight: o staging pode existir (retomada) |
+| `--so-registrar` | não |  | a vigia registra as aberturas fora da declaração sem parar a etapa |
 
 ### `quality-gate`
 

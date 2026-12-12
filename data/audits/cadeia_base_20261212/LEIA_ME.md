@@ -1,0 +1,41 @@
+# Prova de equivalência da cadeia da base no pacote (12/12/2026)
+
+Decisão do Heitor (12/12/2026, 12:46 UTC): a cadeia da base sai dos scripts em `data/audits` e `data/research` e vira o comando
+`python -m marketdata cadeia-base`, com os insumos de cada etapa declarados. Antes de valer, a cadeia do pacote tem de refazer a base da
+rodada5 já montada pelos scripts (`C:/motor_execucoes/vivo_rodada5_base`, recibos em `data/audits/rodada5_base_20261212`) com todo arquivo
+de dados igual por sha256. A referência é o retrato que o PC gravou às 12:50 UTC, antes de qualquer mudança
+(`data/audits/conferencia_20261209/pc/parte_r5f/retrato_referencia.json` no branch `claude/rodada5-base-scripts-20261212`).
+
+## Roteiro no PC
+
+Fora de rodada pesada, uma etapa por vez, ambiente do `CLAUDE.md`. As etapas rodam direto, não pelo `conferir`: a cadeia é etapa de rodada, e o preflight reprova com `pesado.lock` presente (inclusive o do próprio `conferir`), como na referência. O checkout do código fica fora de `C:/motor_execucoes` (a vigia trata o motor como dado; hoje ela já ignora o código do projeto mesmo lá dentro, mas a referência rodou de fora). Rodando de um worktree com os dados no projeto principal, defina `MARKETDATA_ROOT` com a pasta do projeto principal e rode dela: sem isso os manifests do motor gravam caminhos absolutos. A identidade dos recibos grava os módulos relativos ao checkout do código. A rodada5_base já foi registrada (12/12, noite), e
+`data/audits/rodada5_base_20261212` guarda as evidências do registro: a prova não renomeia nem escreve nada da referência. Ela usa
+`config/cadeia_base/rodada5_base_prova.json`, igual à configuração da rodada5 salvo:
+- staging e recibos em `C:/motor_execucoes/vivo_rodada5_base_prova` e `data/audits/rodada5_base_20261212_prova`;
+- base nova num caminho que não existe (a cadeia para se a base já foi copiada);
+- o catálogo lido de `C:/motor_execucoes/prova_cadeia_20261212/catalogo_live_antes_do_registro.json`: o `catalogo_live.json` atual sem a
+  entrada `rodada5_base` e com `latest` como estava (o preflight da referência grava `latest` e a lista de releases, e o comparador confere).
+
+1. Montar o catálogo da prova como acima. O rótulo continua `rodada5_base`, para os recibos saírem com os mesmos bytes.
+2. `python -m marketdata cadeia-base config/cadeia_base/rodada5_base_prova.json plano` e rodar na ordem, até a trava (a cópia não roda).
+   O preflight sem `--retomar`. Se a vigia parar uma etapa por abertura fora da declaração, não contornar: anotar e parar.
+3. A trava deve reprovar como na referência (main 11.771 → 11.704); a regra nova entra depois, no módulo.
+4. `python data/audits/cadeia_base_20261212/comparar_retrato.py <retrato_referencia.json>` (sufixo `_prova` por padrão). Num arquivo de
+   texto, o comparador troca no conteúdo o nome das pastas da prova pelo da referência antes do sha256.
+5. Publicar no privado (`pc/parte_cadeia`): `prova_equivalencia.json`, `aberturas/*.csv` e o log de cada comando.
+6. As pastas `_prova` ficam até a revisão do PR; apagá-las depois pede OK (staging).
+
+## O que pode diferir
+
+Só os recibos JSON da cadeia, nos campos que registram o código: `identidade` (os scripts viraram módulos do pacote, e a configuração da
+rodada entra na identidade) e, no `preflight.json`, `checagens.congelados` (saem `montar.py` e a trava do Bloco 8, entram a configuração da
+linhagem e as tabelas curadas que eles liam), `checagens.git.commit` e `checagens.disco_e_trava.livre_gb`. Arquivos novos (`aberturas/<etapa>.csv`) ficam listados. Os scripts e logs da pasta antiga não
+têm par. Qualquer outra diferença reprova e vai ao tópico com o arquivo e o campo.
+
+## Resultado da prova do PR 74 (12/12/2026, 23:35 UTC; privado 468aa207, pc/parte_cadeia)
+
+Commit 227d7878, contra o retrato de 12:50 UTC: 115 arquivos iguais, 8 iguais trocando o nome das pastas, 4 recibos só com identidade, 9 diferentes e
+0 ausentes. Nenhum arquivo de dados (parquet, csv) difere. As 9 diferenças: 5 sha256 de configuração que citam as pastas `_prova` (os arquivos citados
+são iguais trocando o nome); no preflight, `livres.retomar` e `livres.staging_existe` (a referência rodou com `--retomar`) e o disco; na trava, o id da
+execução, a identidade e os sha256 que dependem deles (os 3 CSVs da trava-mestra iguais tirando o id; a trava de 12:50 está no privado 8b1963a1,
+porque a pasta da referência foi reescrita pela _r3). A vigia, com `--so-registrar`, não registrou nenhuma abertura fora da declaração nas 8 etapas.

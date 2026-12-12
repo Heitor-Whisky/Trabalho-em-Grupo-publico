@@ -19,7 +19,7 @@ def _check_downloads(results):
 
 # Commands whose calculation trail (calculation_json) depends on the iteration order of sets: they always run with the documented
 # research environment (data/audits/melhorias_20261016/semente: same values, different trail order with another PYTHONHASHSEED).
-DETERMINISTIC_COMMANDS = {"regenerate-derived", "reintegrate", "research", "prepare-research", "audit-gaps", "deliver-panel", "release-panel", "formation", "prepare-estimation", "estimate"}
+DETERMINISTIC_COMMANDS = {"regenerate-derived", "reintegrate", "research", "prepare-research", "audit-gaps", "deliver-panel", "release-panel", "formation", "prepare-estimation", "estimate", "cadeia-base"}
 RESEARCH_ENVIRONMENT = {"PYTHONHASHSEED": "0", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE"}  # MKL_CBWR: without it, least squares varies in the last digits with memory alignment
 
 
@@ -311,6 +311,9 @@ def main() -> None:
     p_check = subparsers.add_parser('conferir', help='Run a conference script on the PC: one at a time (not during a run), under a memory ceiling')
     from marketdata.live.conferencia import adicionar_argumentos as check_arguments
     check_arguments(p_check)
+    p_chain = subparsers.add_parser('cadeia-base', help='One step of the live-base chain (formation, layers, base, lock, copy) with declared inputs')
+    from marketdata.cadeia_base.cli import adicionar_argumentos as chain_arguments
+    chain_arguments(p_chain)
     p_sources = subparsers.add_parser('fontes', help='Keep a dated vintage of an outside series: NEFIN factors or the BCB CDI')
     from marketdata.fundamentals.command import source_arguments
     source_arguments(p_sources)
@@ -539,6 +542,9 @@ def main() -> None:
     if args.command == 'conferir':
         from marketdata.live.conferencia import executar as check_run
         raise SystemExit(check_run(args))
+    if args.command == 'cadeia-base':
+        from marketdata.cadeia_base.cli import executar as chain_run
+        raise SystemExit(chain_run(args))
     if args.command == 'fontes':
         from marketdata.live.sources import run as sources_run
         sources_run(args)
