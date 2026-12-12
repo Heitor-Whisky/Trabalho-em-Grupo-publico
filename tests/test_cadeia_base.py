@@ -162,7 +162,7 @@ def test_key_and_lookup_read_both_path_forms(tmp_path):
 def test_identity_includes_the_chain_configuration(tmp_path):
     c = config.load(CONFIG)
     found = comum.identity(c, comum.module("comum"))
-    assert set(found) == {comum.rel(c, comum.module("comum")), comum.rel(c, CONFIG)}
+    assert set(found) == {"marketdata/cadeia_base/comum.py", "config/cadeia_base/rodada5_base.json"}  # relativos ao checkout do código
 
 
 # --- insumos declarados -------------------------------------------------------------------------------------------------------------------------

@@ -8,7 +8,7 @@ de dados igual por sha256. A referência é o retrato que o PC gravou às 12:50 
 
 ## Roteiro no PC
 
-Fora de rodada pesada, uma etapa por vez, ambiente do `CLAUDE.md`. As etapas rodam direto, não pelo `conferir`: a cadeia é etapa de rodada, e o preflight reprova com `pesado.lock` presente (inclusive o do próprio `conferir`), como na referência. O checkout do código fica fora de `C:/motor_execucoes` (a vigia trata o motor como dado; hoje ela já ignora o código do projeto mesmo lá dentro, mas a referência rodou de fora). A rodada5_base já foi registrada (12/12, noite), e
+Fora de rodada pesada, uma etapa por vez, ambiente do `CLAUDE.md`. As etapas rodam direto, não pelo `conferir`: a cadeia é etapa de rodada, e o preflight reprova com `pesado.lock` presente (inclusive o do próprio `conferir`), como na referência. O checkout do código fica fora de `C:/motor_execucoes` (a vigia trata o motor como dado; hoje ela já ignora o código do projeto mesmo lá dentro, mas a referência rodou de fora). Rodando de um worktree com os dados no projeto principal, defina `MARKETDATA_ROOT` com a pasta do projeto principal e rode dela: sem isso os manifests do motor gravam caminhos absolutos. A identidade dos recibos grava os módulos relativos ao checkout do código. A rodada5_base já foi registrada (12/12, noite), e
 `data/audits/rodada5_base_20261212` guarda as evidências do registro: a prova não renomeia nem escreve nada da referência. Ela usa
 `config/cadeia_base/rodada5_base_prova.json`, igual à configuração da rodada5 salvo:
 - staging e recibos em `C:/motor_execucoes/vivo_rodada5_base_prova` e `data/audits/rodada5_base_20261212_prova`;
@@ -31,3 +31,11 @@ Só os recibos JSON da cadeia, nos campos que registram o código: `identidade` 
 rodada entra na identidade) e, no `preflight.json`, `checagens.congelados` (saem `montar.py` e a trava do Bloco 8, entram a configuração da
 linhagem e as tabelas curadas que eles liam), `checagens.git.commit` e `checagens.disco_e_trava.livre_gb`. Arquivos novos (`aberturas/<etapa>.csv`) ficam listados. Os scripts e logs da pasta antiga não
 têm par. Qualquer outra diferença reprova e vai ao tópico com o arquivo e o campo.
+
+## Resultado da prova do PR 74 (12/12/2026, 23:35 UTC; privado 468aa207, pc/parte_cadeia)
+
+Commit 227d7878, contra o retrato de 12:50 UTC: 115 arquivos iguais, 8 iguais trocando o nome das pastas, 4 recibos só com identidade, 9 diferentes e
+0 ausentes. Nenhum arquivo de dados (parquet, csv) difere. As 9 diferenças: 5 sha256 de configuração que citam as pastas `_prova` (os arquivos citados
+são iguais trocando o nome); no preflight, `livres.retomar` e `livres.staging_existe` (a referência rodou com `--retomar`) e o disco; na trava, o id da
+execução, a identidade e os sha256 que dependem deles (os 3 CSVs da trava-mestra iguais tirando o id; a trava de 12:50 está no privado 8b1963a1,
+porque a pasta da referência foi reescrita pela _r3). A vigia, com `--so-registrar`, não registrou nenhuma abertura fora da declaração nas 8 etapas.

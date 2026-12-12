@@ -112,9 +112,18 @@ def assert_writable(c, *paths) -> None:
         raise SystemExit(f"escrita recusada fora da cadeia: {bad}")
 
 
+CODE_ROOT = Path(__file__).resolve().parents[2]  # o checkout do código (pode ser outro que o dos dados, com MARKETDATA_ROOT)
+
+
+def code_rel(c, path) -> str:
+    """O caminho de um arquivo de código ou da configuração da cadeia, relativo ao checkout do código (senão, à raiz dos dados)."""
+    resolved = Path(path).resolve()
+    return portable(path, CODE_ROOT) if resolved.is_relative_to(CODE_ROOT) else rel(c, path)
+
+
 def identity(c, *paths) -> dict:
     """O sha256 dos arquivos que fazem um recibo: os módulos da cadeia que o gravaram e a configuração da cadeia."""
-    return {rel(c, p): sha(p) if Path(p).exists() else None for p in (*paths, c.arquivo)}
+    return {code_rel(c, p): sha(p) if Path(p).exists() else None for p in (*paths, c.arquivo)}
 
 
 def approved(c, name: str, identity_files=()) -> dict:
@@ -125,8 +134,8 @@ def approved(c, name: str, identity_files=()) -> dict:
         raise SystemExit(f"{name} não aprovou: rode a etapa que o grava")
     recorded = result.get("identidade") or {}
     for p in (*identity_files, c.arquivo) if identity_files else ():
-        if recorded.get(rel(c, p)) != (sha(p) if Path(p).exists() else None):
-            raise SystemExit(f"{rel(c, p)} mudou depois de {name}: rode de novo a etapa que grava {name}")
+        if recorded.get(code_rel(c, p)) != (sha(p) if Path(p).exists() else None):
+            raise SystemExit(f"{code_rel(c, p)} mudou depois de {name}: rode de novo a etapa que grava {name}")
     return result
 
 
