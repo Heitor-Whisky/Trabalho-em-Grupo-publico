@@ -1,0 +1,5 @@
+tabela,evento,protocolo,company_id,ano_mes,finalidade,q_ON,q_PN_total,q,me_documental,fim_mes,deliberacao,ato,entrega,antes_do_ato,antes_da_entrega,ja_no_registro
+v15_3,OSX Brasil,391162,BR_CVM_021342,2013-07,mensal,312563568.0,0.0,312563568.0,400081367.04,2013-07-31,2013-05-22,2013-07-24,2013-08-15,false,true,false
+v2_24_bruta,OSX Brasil,391162,BR_CVM_021342,2013-07,mensal,312563568.0,0.0,312563568.0,400081367.04,2013-07-31,2013-05-22,2013-07-24,2013-08-15,false,true,false
+v15_3,PDG Realty,476070,BR_CVM_020478,2015-06,mensal,2459627859.0,0.0,2459627859.0,885466029.24,2015-06-30,2015-04-15,2015-06-30,2015-07-01,false,true,true
+v2_24_bruta,PDG Realty,476070,BR_CVM_020478,2015-06,mensal,2459627859.0,0.0,2459627859.0,885466029.24,2015-06-30,2015-04-15,2015-06-30,2015-07-01,false,true,true

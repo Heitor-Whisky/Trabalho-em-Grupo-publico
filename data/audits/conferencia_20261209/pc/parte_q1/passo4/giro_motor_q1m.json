@@ -1,0 +1,36 @@
+{
+ "motor": "motor_q1m",
+ "commit": "e1ca0abb",
+ "regra": "liquidez_classe_20261211",
+ "v15_3": {
+  "linhas_medidas": 57827,
+  "linhas_julgadas": 53735,
+  "nao_julgadas_por_motivo": {
+   "classe_sem_preco": 1,
+   "classe_sem_serie_na_janela": 70,
+   "nenhuma_classe_com_preco_proprio": 1513,
+   "outra_serie_do_emissor_negociada": 397,
+   "sem_serie": 875,
+   "unit_negociada": 1236
+  },
+  "linhas_na": 171,
+  "companhias_na": 12,
+  "linhas_na_dezembro": 10,
+  "linhas_ja_decididas": 0
+ },
+ "v2_24_bruta": {
+  "linhas_medidas": 57983,
+  "linhas_julgadas": 54014,
+  "nao_julgadas_por_motivo": {
+   "classe_sem_serie_na_janela": 61,
+   "nenhuma_classe_com_preco_proprio": 1558,
+   "outra_serie_do_emissor_negociada": 403,
+   "sem_serie": 695,
+   "unit_negociada": 1252
+  },
+  "linhas_na": 173,
+  "companhias_na": 12,
+  "linhas_na_dezembro": 10,
+  "linhas_ja_decididas": 0
+ }
+}

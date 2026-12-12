@@ -1,0 +1,32 @@
+{
+ "conferidas": [
+  {
+   "company_id": "BR_CVM_021636",
+   "ano_mes": "2015-08",
+   "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: aumento por exercício de opções, 39.169 units, capital dividido em 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | units RNEW11 (1 ON + 2 PN) já no composicao_units.json",
+   "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636",
+   "motivo": "Quantidade da linha provada por documento entregue antes do mês: a quantidade da linha é a da RCA de 06/05/2015, que homologa o aumento (ações totalmente subscritas pelos beneficiários) e diz o novo capital nessas quantidades; o 17.1 do FRE vigente ainda trazia o capital de 30/10/2014 (236.844.286 ON e 81.811.136 PN), atrasado; pela regra A a ação conta desde a homologação. A unit é o papel líquido e a composição já está registrada; com a quantidade provada, a queda do valor de mercado acima do limite é a troca do preço da ON pouco negociada pelo preço da unit, não erro de quantidade. Ponto para o pesquisador: o documento da quantidade é a ata (IPE), não o FRE, que estava atrasado."
+  },
+  {
+   "company_id": "BR_CVM_021636",
+   "ano_mes": "2015-09",
+   "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: aumento por exercício de opções, 39.169 units, capital dividido em 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | units RNEW11 (1 ON + 2 PN) já no composicao_units.json",
+   "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636",
+   "motivo": "Quantidade da linha provada por documento entregue antes do mês: a quantidade da linha é a da RCA de 06/05/2015, que homologa o aumento (ações totalmente subscritas pelos beneficiários) e diz o novo capital nessas quantidades; o 17.1 do FRE vigente ainda trazia o capital de 30/10/2014 (236.844.286 ON e 81.811.136 PN), atrasado; pela regra A a ação conta desde a homologação. A unit é o papel líquido e a composição já está registrada; com a quantidade provada, a queda do valor de mercado acima do limite é a troca do preço da ON pouco negociada pelo preço da unit, não erro de quantidade. Ponto para o pesquisador: o documento da quantidade é a ata (IPE), não o FRE, que estava atrasado."
+  },
+  {
+   "company_id": "BR_CVM_021636",
+   "ano_mes": "2015-10",
+   "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: aumento por exercício de opções, 39.169 units, capital dividido em 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | units RNEW11 (1 ON + 2 PN) já no composicao_units.json",
+   "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636",
+   "motivo": "Quantidade da linha provada por documento entregue antes do mês: a quantidade da linha é a da RCA de 06/05/2015, que homologa o aumento (ações totalmente subscritas pelos beneficiários) e diz o novo capital nessas quantidades; o 17.1 do FRE vigente ainda trazia o capital de 30/10/2014 (236.844.286 ON e 81.811.136 PN), atrasado; pela regra A a ação conta desde a homologação. A unit é o papel líquido e a composição já está registrada; com a quantidade provada, a queda do valor de mercado acima do limite é a troca do preço da ON pouco negociada pelo preço da unit, não erro de quantidade. Ponto para o pesquisador: o documento da quantidade é a ata (IPE), não o FRE, que estava atrasado."
+  },
+  {
+   "company_id": "BR_CVM_021636",
+   "ano_mes": "2015-11",
+   "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: aumento por exercício de opções, 39.169 units, capital dividido em 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | units RNEW11 (1 ON + 2 PN) já no composicao_units.json",
+   "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636",
+   "motivo": "Quantidade da linha provada por documento entregue antes do mês: a quantidade da linha é a da RCA de 06/05/2015, que homologa o aumento (ações totalmente subscritas pelos beneficiários) e diz o novo capital nessas quantidades; o 17.1 do FRE vigente ainda trazia o capital de 30/10/2014 (236.844.286 ON e 81.811.136 PN), atrasado; pela regra A a ação conta desde a homologação. A unit é o papel líquido e a composição já está registrada; com a quantidade provada, a queda do valor de mercado acima do limite é a troca do preço da ON pouco negociada pelo preço da unit, não erro de quantidade. Ponto para o pesquisador: o documento da quantidade é a ata (IPE), não o FRE, que estava atrasado."
+  }
+ ]
+}

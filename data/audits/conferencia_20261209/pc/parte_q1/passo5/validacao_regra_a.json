@@ -1,0 +1,61 @@
+{
+ "propostas": [
+  4,
+  3
+ ],
+ "leitor_sozinha": [
+  4,
+  3
+ ],
+ "leitor_somada_master_renova_regra_a": [
+  454,
+  17
+ ],
+ "master": [
+  444,
+  13
+ ],
+ "renova": [
+  6,
+  1
+ ],
+ "ja_no_master": 0,
+ "tabelas": {
+  "v15_3": {
+   "aplicadas": [
+    4,
+    3
+   ],
+   "ja_na_base": [
+    0,
+    0
+   ],
+   "divergentes": [
+    0,
+    0
+   ],
+   "ainda_nao_aplicavel": [
+    0,
+    0
+   ]
+  },
+  "v2_24_bruta": {
+   "aplicadas": [
+    4,
+    3
+   ],
+   "ja_na_base": [
+    0,
+    0
+   ],
+   "divergentes": [
+    0,
+    0
+   ],
+   "ainda_nao_aplicavel": [
+    0,
+    0
+   ]
+  }
+ }
+}

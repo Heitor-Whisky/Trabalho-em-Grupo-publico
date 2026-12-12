@@ -1,0 +1,74 @@
+{
+ "v15_3": {
+  "linhas_master": 57827,
+  "linhas_ramo": 57827,
+  "linhas_que_mudam": 291,
+  "passam_a_ser_julgadas": 261,
+  "por_motivo_anterior": {
+   "classe_sem_serie_na_janela": 39,
+   "sem_serie": 222
+  },
+  "saida_no_ramo": {
+   "abaixo_do_minimo": 2,
+   "acima_do_minimo": 259
+  },
+  "deixam_de_ser_julgadas": 0,
+  "mudam_sem_mudar_julgamento": 30,
+  "na_novas": [
+   [
+    "BR_CVM_016195",
+    "2010-12",
+    "dezembro_formacao",
+    422795024460.0,
+    264734.0,
+    6.261521178924046e-07,
+    "ON séries AMCEACNOR volume 264734 (preço carregado); PNA séries  volume 0; PNB séries  volume 0"
+   ],
+   [
+    "BR_CVM_016195",
+    "2010-12",
+    "mensal",
+    422795025409.92,
+    264734.0,
+    6.261521164855896e-07,
+    "ON séries AMCEACNOR volume 264734 (preço carregado); PNA séries  volume 0; PNB séries  volume 0"
+   ]
+  ]
+ },
+ "v2_24_bruta": {
+  "linhas_master": 57983,
+  "linhas_ramo": 57983,
+  "linhas_que_mudam": 291,
+  "passam_a_ser_julgadas": 261,
+  "por_motivo_anterior": {
+   "classe_sem_serie_na_janela": 39,
+   "sem_serie": 222
+  },
+  "saida_no_ramo": {
+   "abaixo_do_minimo": 2,
+   "acima_do_minimo": 259
+  },
+  "deixam_de_ser_julgadas": 0,
+  "mudam_sem_mudar_julgamento": 30,
+  "na_novas": [
+   [
+    "BR_CVM_016195",
+    "2010-12",
+    "dezembro_formacao",
+    422795024460.0,
+    264734.0,
+    6.261521178924046e-07,
+    "ON séries AMCEACNOR volume 264734 (preço carregado); PNA séries  volume 0; PNB séries  volume 0"
+   ],
+   [
+    "BR_CVM_016195",
+    "2010-12",
+    "mensal",
+    422795025409.92,
+    264734.0,
+    6.261521164855896e-07,
+    "ON séries AMCEACNOR volume 264734 (preço carregado); PNA séries  volume 0; PNB séries  volume 0"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "units": [
+  {
+   "company_id": "BR_CVM_006505",
+   "unit": "VVAR11",
+   "composicao": {
+    "ON": 1,
+    "PN": 2
+   },
+   "entrega": "2013-10-15",
+   "documento": "Estatuto Social de 14/10/2013 (IPE, protocolo 397082), entregue 2013-10-15, baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/397082.pdf) | fim: Comunicado ao Mercado de 07/11/2018 (IPE 649597, entregue 2018-11-07), baixado do RAD em 11/12/2026",
+   "sha256": "06fb98c32470ac3e74bdb06762e34ac8943e50a1f3a92360fc01faad0593da44 | dca5cfc916b69d949b780f736eecf4681ab46568c680f783907a7706f1d72e4d",
+   "motivo": "\"Cada Unit representará 1 (uma) ação ordinária e 2 (duas) ações preferenciais de emissão da Companhia\". VVAR11 negociou de 16/12/2013 a 23/11/2018; o Aviso aos Acionistas de 05/12/2013 (IPE 403126) repete a composição. Os meses antes da entrega do documento ficam como estão. Fim: \"as ações preferenciais de emissão da Companhia e as Units deixarão de ser negociadas\" (Comunicado ao Mercado de 07/11/2018, IPE/RAD 649597); fim é a entrega desse documento.",
+   "fim": "2018-11-07"
+  },
+  {
+   "company_id": "BR_CVM_014311",
+   "unit": "CPLE11",
+   "composicao": {
+    "ON": 1,
+    "PNB": 4
+   },
+   "entrega": "2021-05-10",
+   "documento": "FRE ref 2021 v1 (RAD 103665, entregue 2021-05-10), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/103665.zip) | fim: Comunicado ao Mercado 30/23, de 18/12/2023 (IPE 1174883, entregue 2023-12-18), baixado do RAD em 11/12/2026",
+   "sha256": "d39594285396c86f9ad709ad2b21cbf137fcac9c38fae51fc6fc6a2f8cb422d2 | 4d172d4853ebd3ee6e375f4e8a26fac6b5e2e8d479c1d4c0d578ddc3e7fd2510",
+   "motivo": "\"A CPLE11 é composta por 1 ação Ordinária e 4 ações Preferenciais B\". CPLE11 negociou de 26/04/2021 a 22/12/2023; o FRE ref 2023 v11 (RAD 133255) repete; as linhas de 26/04 a 09/05/2021 ficam como estão. Os meses antes da entrega do documento ficam como estão. Fim: \"Último dia de negociação dos Units\" (Comunicado ao Mercado 30/23, de 18/12/2023, IPE/RAD 1174883); fim é a entrega desse documento.",
+   "fim": "2023-12-18"
+  },
+  {
+   "company_id": "BR_CVM_020257",
+   "unit": "TAEE11",
+   "composicao": {
+    "ON": 1,
+    "PN": 2
+   },
+   "entrega": "2012-05-28",
+   "documento": "FRE ref 2012 v1 (RAD 18266, entregue 2012-05-28), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/18266.zip)",
+   "sha256": "25e083b605fb35ecc2e35ed63316ba38353ec4de1b0eb60f0193a72fed4beae8",
+   "motivo": "\"sendo cada Unit constituída por uma ação ordinária e duas ações preferenciais\". TAEE11 negocia desde 29/05/2012; o FRE ref 2026 v9 (RAD 162923) repete (Units compostas por uma ação ordinária e duas ações preferenciais, TAEE11). Os meses antes da entrega do documento ficam como estão."
+  },
+  {
+   "company_id": "BR_CVM_017973",
+   "unit": "KROT11",
+   "composicao": {
+    "ON": 1,
+    "PN": 6
+   },
+   "entrega": "2010-08-23",
+   "documento": "FRE ref 2010 v1 (RAD 2013, entregue 2010-08-23), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/2013.zip) | fim: Ata da AGE de 30/11/2012 (IPE 358960, entregue 2012-11-30), baixado do RAD em 11/12/2026",
+   "sha256": "f82f6484861177599b43e3c7df85c824f81ed069fb995a3b969d40f8bb1f663d | 75200136ba1028b06b25bc42d2da1588efeceb5464a82df9a0afe4a910e16812",
+   "motivo": "\"cada Unit representa 1 ação ordinária e 6 preferenciais\". KROT11 negociou até 04/12/2012; o FRE ref 2012 v10 (RAD 21839, 2012-10-23) repete (uma ação ordinária e seis ações preferenciais). Os meses antes da entrega do documento ficam como estão. Fim: \"a extinção das Units\" (Ata da AGE de 30/11/2012, IPE/RAD 358960); fim é a entrega desse documento.",
+   "fim": "2012-11-30"
+  },
+  {
+   "company_id": "BR_CVM_022551",
+   "unit": "ABRE11",
+   "composicao": {
+    "ON": 1,
+    "PN": 2
+   },
+   "entrega": "2011-07-25",
+   "documento": "FRE ref 2011 v1 (RAD 10293, entregue 2011-07-25), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/10293.zip) | fim: FRE ref 2014 v10 (RAD 41316, entregue 2014-09-17), baixado do RAD em 11/12/2026",
+   "sha256": "aa2f6a1b47a7a1c5f9c07a1cb9a358da9d8c7872c9815175735b380b45fefa6f | f46a14e11ec906b2465787b46d80a8300d15fc20f639345ad15e42829f2f12b6",
+   "motivo": "\"representativos, cada um, de uma ação ordinária e duas ações preferenciais\". ABRE11 negociou de 26/07/2011 a 25/09/2014; o FRE ref 2014 v10 (RAD 41316, 2014-09-17) traz a conversão das PN em ON 1:1 e a extinção das Units, então correspondentes a 1 ON e 2 PN. Os meses antes da entrega do documento ficam como estão. Fim: \"Consignar a extinção de todas as Units negociadas sob o código ABRE11\" (FRE ref 2014 v10, IPE/RAD 41316); fim é a entrega desse documento.",
+   "fim": "2014-09-17"
+  },
+  {
+   "company_id": "BR_CVM_017892",
+   "unit": "STBP11",
+   "composicao": {
+    "ON": 1,
+    "PN": 4
+   },
+   "entrega": "2010-08-05",
+   "documento": "FRE ref 2010 v1 (RAD 1786, entregue 2010-08-05), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/1786.zip) | fim: Comunicado ao Mercado de 16/08/2016 (IPE 528372, entregue 2016-08-16), baixado do RAD em 11/12/2026",
+   "sha256": "74fed4a4be9371583d1be848b21a05b71f2cc13f5c804e670ddfbeb91f384a32 | 0511453c1b7e21afe36becb93acb9bdbcb2cb06c4c7c2abedd25376a8cdca22c",
+   "motivo": "\"sendo cada Unit composta por 1 ação ordinária e 4 ações preferenciais\". STBP11 negociou até 19/08/2016; o FRE ref 2016 v1 (RAD 56844, 2016-05-25) repete (Units que representam 1 ação ordinárias e 4 ações preferenciais); o documento do fim (unificação) não foi baixado. Os meses antes da entrega do documento ficam como estão. Fim: \"O pregão do dia 19 de agosto de 2016 será o último no qual as Units\" (Comunicado ao Mercado de 16/08/2016, IPE/RAD 528372); fim é a entrega desse documento.",
+   "fim": "2016-08-16"
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "unit": "CTAX11",
+   "composicao": {
+    "ON": 1,
+    "PN": 4
+   },
+   "entrega": "2013-05-29",
+   "documento": "FRE ref 2013 v1 (RAD 28811, entregue 2013-05-29), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/28811.zip) | fim: Ata da AGE de 20/04/2016 (IPE 511603, entregue 2016-04-20), baixado do RAD em 11/12/2026",
+   "sha256": "49b4bf059fe357da59c398795741b0b6439a8a4900e192093202010045a96d16 | add3561d0fe8eeeadd998093b58aa193450b361e421c6e1505a8641c53b6f484",
+   "motivo": "\"Cada Unit representa 1 (uma) ação ordinária e 4 (quatro) ações preferenciais de emissão da Companhia\". CTAX11 negociou de 13/05/2013 a 20/04/2016; os FRE ref 2015 v10 e v17 (RAD 52443, 54043) repetem; ver o desvio de preço de 2015-2016 no LEIA_ME. Os meses antes da entrega do documento ficam como estão. Fim: \"a consequente extinção dos certificados de\" (Ata da AGE de 20/04/2016, IPE/RAD 511603); fim é a entrega desse documento.",
+   "fim": "2016-04-20"
+  }
+ ]
+}
