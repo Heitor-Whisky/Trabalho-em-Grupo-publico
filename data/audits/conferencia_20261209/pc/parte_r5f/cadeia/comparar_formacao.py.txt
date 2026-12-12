@@ -1,0 +1,199 @@
+"""Passo 5: as formações A e B sobre o painel da rodada5, cada uma contra a da rodada4_base (C:/motor_execucoes/vivo_rodada4_base/formacao), arquivo por arquivo e sem
+tolerância.
+
+Executar da raiz, depois das duas formações: python data/audits/rodada5_base_20261212/comparar_formacao.py
+O mecanismo: em cada data, a formação copia para a linha (companhia, data) as colunas da demonstração escolhida no painel, na reference_date dela. Então uma célula da
+formação só pode mudar se a célula do painel na mesma (company_id, reference_date, coluna) mudou, e tem de ser cópia fiel (antes = painel da rodada4_base, depois = painel
+da rodada5) de uma célula com causa (painel/celulas_painel.csv: regra, documento_novo ou ruido). A demonstração escolhida só pode mudar (linha que troca de referência,
+nova ou retirada) numa companhia com documento novo: as regras não mudam a data de entrega dos documentos.
+Colunas: entra só a coluna nova do painel que celulas_painel.py aceitou (coberta por regra do recibo), na forma da formação (a mesma ou v10d_<coluna>); nenhuma sai. Os
+outros arquivos (retornos, candidatos, calendário, por data, seleção) têm de ser iguais byte a byte, salvo selecao_instrumentos.csv nas companhias com documento novo. No
+manifest mudam só o painel (o antigo com o sha256 do painel da rodada4_base, o novo com o da rodada5), a saída, a identidade do código (registrada) e a forma dos caminhos
+(absoluta antes de 12/12/2026, relativa ao projeto agora).
+Saídas em formacao/: comparacao.json e celulas_<A|B>.csv.
+"""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+
+from comum import (FORMATION, KEY, NEW_DOCS, NO_CAUSE, NOISE, O, OLD_FORMATION, OLD_PANEL, PANEL, PANEL_TABLE, RULE, _text, approved, approved_preflight, canonical,
+                   exact_differs, guard_published, identity, key, panel_sources, read_json, sha, write_json)
+
+PREVIOUS = "demonstracoes_anteriores.parquet"
+STATEMENT_TABLES = {PANEL_TABLE: KEY, PREVIOUS: ["formation_date", "company_id", "reference_date"]}
+MANIFEST_CHANGES = {"config.inputs.panel", "config.output"}
+ACCEPTED_FORMATION = (RULE, NEW_DOCS, NOISE)
+FORMATION_CELL = {"tabela": pl.String, "company_id": pl.String, "formation_date": pl.String, "reference_date": pl.String, "coluna": pl.String,
+                  "coluna_painel": pl.String, "classe": pl.String, "regras": pl.String, "antes": pl.String, "depois": pl.String, "prova": pl.String}
+
+
+def read(path: Path) -> pl.DataFrame:
+    frame = pl.read_parquet(path) if path.suffix == ".parquet" else pl.read_csv(path, infer_schema_length=0)
+    return frame.with_columns(pl.col(c).cast(pl.String).str.slice(0, 10) for c in ("formation_date", "reference_date") if c in frame.columns)
+
+
+def flat(value, prefix=""):
+    if isinstance(value, dict):
+        out = {}
+        for k, v in value.items():
+            out |= flat(v, f"{prefix}.{k}" if prefix else str(k))
+        return out
+    return {prefix: value}
+
+
+def manifest_check(old: dict, new: dict, old_sha: str, new_sha: str) -> dict:
+    a, b = flat({k: v for k, v in old.items() if k != "inputs"}), flat({k: v for k, v in new.items() if k != "inputs"})
+    changed = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+    code = [k for k in changed if k.startswith("code")]
+    loose = [k for k in changed if k not in MANIFEST_CHANGES and k not in code]
+    ia, ib = ({key(k): v for k, v in m["inputs"].items()} for m in (old, new))
+    pa, pb = ([k for k in i if k.endswith("/painel_fundamentos.parquet")] for i in (ia, ib))
+    inputs_ok = (len(pa) == 1 and len(pb) == 1 and ia[pa[0]] == old_sha and ib[pb[0]] == new_sha
+                 and {k: v for k, v in ia.items() if k != pa[0]} == {k: v for k, v in ib.items() if k != pb[0]})
+    return {"campos_mudados": changed, "identidade_do_codigo_mudou": code, "fora_do_esperado": loose, "insumos_ok": inputs_ok, "ok": not loose and inputs_ok}
+
+
+def classify(diff: pl.DataFrame, cells: pl.DataFrame, sources: dict, table: str) -> pl.DataFrame:
+    mapping = pl.DataFrame({"coluna": list(sources), "coluna_painel": list(sources.values())}, schema={"coluna": pl.String, "coluna_painel": pl.String})
+    d = diff.join(mapping, on="coluna", how="left")
+    p = cells.select("company_id", "reference_date", pl.col("coluna").alias("coluna_painel"), pl.col("antes").alias("@antes"), pl.col("depois").alias("@depois"),
+                     pl.col("classe").alias("@classe"), pl.col("regras").alias("@regras"))
+    d = d.join(p, on=["company_id", "reference_date", "coluna_painel"], how="left")
+    faithful = (canonical(pl.col("antes")).eq_missing(canonical(pl.col("@antes"))) & canonical(pl.col("depois")).eq_missing(canonical(pl.col("@depois")))
+                & pl.col("@classe").is_not_null())
+    ok = faithful & pl.col("@classe").is_in(list(ACCEPTED_FORMATION))
+    proof = (pl.when(pl.col("coluna_painel").is_null()).then(pl.lit("coluna fora do painel")).when(pl.col("@classe").is_null())
+             .then(pl.lit("célula do painel igual nos dois releases")).when(~faithful).then(pl.lit("cópia infiel da célula do painel"))
+             .when(~ok).then(pl.lit("célula do painel sem causa"))
+             .otherwise(pl.concat_str(pl.lit("painel "), pl.col("company_id"), pl.lit(" "), pl.col("reference_date"), pl.lit(" "), pl.col("coluna_painel"))))
+    return d.with_columns(pl.when(ok).then(pl.col("@classe")).otherwise(pl.lit(NO_CAUSE)).alias("classe"), pl.col("@regras").alias("regras"), proof.alias("prova"),
+                          pl.lit(table).alias("tabela")).select(list(FORMATION_CELL))
+
+
+def compare(run: str, cells: pl.DataFrame, panel_columns: list, old_sha: str, new_sha: str, new_docs: list, new_columns: list) -> tuple:
+    old_dir, new_dir = OLD_FORMATION / run / "resultado", FORMATION / run / "resultado"
+    files_old = {p.relative_to(old_dir).as_posix() for p in old_dir.rglob("*") if p.is_file()}
+    files_new = {p.relative_to(new_dir).as_posix() for p in new_dir.rglob("*") if p.is_file()}
+    out = {"so_na_antiga": sorted(files_old - files_new), "so_na_nova": sorted(files_new - files_old), "iguais": [], "diferentes": [], "por_tabela": {}}
+    allowed_columns = {c for n in new_columns for c in (n, f"v10d_{n}")}
+    frames = []
+    for name in sorted(files_old & files_new):
+        a, b = old_dir / name, new_dir / name
+        if sha(a) == sha(b):
+            out["iguais"].append(name)
+            continue
+        if name == "manifest.json":
+            out["manifesto"] = manifest_check(read_json(a), read_json(b), old_sha, new_sha)
+            continue
+        fa, fb = read(a), read(b)
+        if name not in STATEMENT_TABLES:
+            # outra tabela só pode mudar nas linhas de companhia com documento novo
+            same_cols = fa.columns == fb.columns
+            rest = lambda f: f.filter(~pl.col("company_id").is_in(new_docs)) if "company_id" in f.columns else f
+            ok = same_cols and "company_id" in fa.columns and rest(fa).cast(pl.String).equals(rest(fb).cast(pl.String))
+            out["por_tabela"][name] = {"so_nas_companhias_com_documento_novo": ok}
+            if not ok:
+                out["diferentes"].append(name)
+            continue
+        key_ = STATEMENT_TABLES[name]
+        added = [c for c in fb.columns if c not in fa.columns]
+        gone = [c for c in fa.columns if c not in fb.columns]
+        columns_ok = not gone and set(added) <= allowed_columns and [c for c in fb.columns if c in fa.columns] == fa.columns
+        only_old, only_new = fa.join(fb, on=key_, how="anti", nulls_equal=True), fb.join(fa, on=key_, how="anti", nulls_equal=True)
+        loose_rows = pl.concat([only_old.select("company_id"), only_new.select("company_id")]).filter(~pl.col("company_id").is_in(new_docs))
+        common = [c for c in fa.columns if c in fb.columns and c not in key_]
+        both = fa.select(key_ + common).join(fb.select(key_ + common), on=key_, how="inner", suffix="@novo", nulls_equal=True)
+        parts = []
+        for c in common:
+            d = both.filter(exact_differs(c, f"{c}@novo", fa.schema[c], fb.schema[c]))
+            if d.height:
+                parts.append(d.select(*[pl.col(k).cast(pl.String) for k in key_], pl.lit(c).alias("coluna"), _text(c, fa.schema[c]).alias("antes"),
+                                      _text(f"{c}@novo", fb.schema[c]).alias("depois")))
+        diff = pl.concat(parts) if parts else pl.DataFrame(schema={**{k: pl.String for k in key_}, "coluna": pl.String, "antes": pl.String, "depois": pl.String})
+        if "reference_date" not in diff.columns:
+            diff = diff.join(fb.select(*KEY, "reference_date"), on=KEY, how="left")
+        moved = diff.filter(pl.col("coluna") == "reference_date") if "reference_date" in common else diff.clear()
+        moved_loose = moved.filter(~pl.col("company_id").is_in(new_docs))
+        # numa linha de companhia com documento novo que trocou de demonstração, toda célula muda: a causa é o documento novo
+        swapped = moved.select(KEY).unique().with_columns(pl.lit(True).alias("@trocou"))
+        tagged = classify(diff.select("company_id", "formation_date", "reference_date", "coluna", "antes", "depois"), cells, panel_sources(fb.columns, panel_columns), name)
+        tagged = (tagged.join(swapped, on=KEY, how="left")
+                  .with_columns(pl.when(pl.col("@trocou").fill_null(False) & pl.col("company_id").is_in(new_docs)).then(pl.lit(NEW_DOCS)).otherwise(pl.col("classe")).alias("classe"),
+                                pl.when(pl.col("@trocou").fill_null(False) & pl.col("company_id").is_in(new_docs)).then(pl.lit("demonstração escolhida mudou com documento novo"))
+                                .otherwise(pl.col("prova")).alias("prova")).drop("@trocou"))
+        # a coluna nova: toda célula dela é a cópia da célula do painel na demonstração da linha (conferida no total: valores iguais aos do painel novo)
+        new_cells = {}
+        for c in added:
+            source = c[5:] if c.startswith("v10d_") else c
+            panel = pl.read_parquet(PANEL, columns=["company_id", "reference_date", source]).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+            j = fb.select(*KEY, "reference_date", pl.col(c).alias("@f")).join(panel.rename({source: "@p"}), on=["company_id", "reference_date"], how="left")
+            new_cells[c] = {"linhas": j.height, "com_valor": int(j["@f"].is_not_null().sum()), "diferentes_do_painel": int(j.filter(pl.col("@f").ne_missing(pl.col("@p"))).height)}
+        frames.append(tagged)
+        out["por_tabela"][name] = {"colunas_novas": added, "colunas_retiradas": gone, "colunas_ok": columns_ok, "colunas_novas_celulas": new_cells,
+                                   "linhas_so_na_antiga": only_old.height, "linhas_so_na_nova": only_new.height, "linhas_fora_de_documento_novo": loose_rows.height,
+                                   "celulas": tagged.height, "trocas_de_referencia": moved.height, "trocas_fora_de_documento_novo": moved_loose.height,
+                                   "por_classe": dict(sorted(tagged.group_by("classe").len().iter_rows())) if tagged.height else {}}
+        out["por_tabela"][name]["ok"] = (columns_ok and not loose_rows.height and not moved_loose.height
+                                         and all(v["diferentes_do_painel"] == 0 for v in new_cells.values()))
+    table = pl.concat(frames).sort("tabela", *KEY, "coluna") if frames else pl.DataFrame(schema=FORMATION_CELL)
+    loose = table.filter(~pl.col("classe").is_in(list(ACCEPTED_FORMATION)))
+    out["sem_causa"] = {"celulas": loose.height, "exemplos": loose.head(50).rows()}
+    if "manifesto" not in out:
+        out["manifesto"] = {"ok": False, "nota": "manifest.json igual ao antigo: a formação não leu o painel novo"}
+    out["ok"] = (not out["so_na_antiga"] and not out["so_na_nova"] and not out["diferentes"] and out["manifesto"]["ok"] and not loose.height
+                 and all(t.get("ok", True) for t in out["por_tabela"].values()))
+    return out, table
+
+
+def digests() -> dict:
+    out = {n: sha(O / "formacao" / n) for n in ("celulas_A.csv", "celulas_B.csv") if (O / "formacao" / n).exists()}
+    for run in ("A", "B"):
+        path = FORMATION / run / "resultado" / PANEL_TABLE
+        if path.exists():
+            out[f"painel_{run}"] = sha(path)
+    return out
+
+
+def approved_formation() -> dict:
+    approved_preflight()
+    result = approved("formacao/comparacao.json", (O / "comum.py", O / "comparar_formacao.py"))
+    if result.get("sha256") != digests():
+        raise SystemExit("comparar_formacao.py não aprovou estas formações: rode-o de novo")
+    return result
+
+
+def main():
+    guard_published()
+    approved_preflight()
+    painel = approved("conferencia_painel.json", (O / "comum.py", O / "celulas_painel.py"))
+    approved("formacao/configuracao.json", (O / "comum.py", O / "configurar_formacao.py"))
+    out = O / "formacao"
+    for name in ("comparacao.json", "celulas_A.csv", "celulas_B.csv"):
+        (out / name).unlink(missing_ok=True)
+    cells_path = O / "painel/celulas_painel.csv"
+    if sha(cells_path) != painel["sha256"]["celulas_painel.csv"]:
+        raise SystemExit("painel/celulas_painel.csv não é o que celulas_painel.py aprovou")
+    new_sha, old_sha = sha(PANEL), sha(OLD_PANEL)
+    if new_sha != painel["painel_sha256"]["rodada5"] or old_sha != painel["painel_sha256"]["rodada4_base"]:
+        raise SystemExit("um painel mudou depois de celulas_painel.py")
+    cells = pl.read_csv(cells_path, infer_schema_length=0)
+    panel_columns = list(pl.read_parquet_schema(PANEL))
+    new_docs, new_columns = painel["companhias_com_documento_novo"], painel["colunas_novas"]
+    result = {"painel_sha256": {"rodada4_base": old_sha, "rodada5": new_sha}, "celulas_painel_por_classe": painel["por_classe"], "companhias_com_documento_novo": new_docs}
+    for run in ("A", "B"):
+        result[run], table = compare(run, cells, panel_columns, old_sha, new_sha, new_docs, new_columns)
+        table.write_csv(out / f"celulas_{run}.csv")
+    result["tudo_ok"] = result["A"]["ok"] and result["B"]["ok"]
+    result["sha256"] = digests()
+    result["identidade"] = identity(O / "comum.py", O / "comparar_formacao.py")
+    write_json(out / "comparacao.json", result)
+    print(json.dumps({"tudo_ok": result["tudo_ok"], **{r: {k: result[r][k] for k in ("ok", "sem_causa", "diferentes")} | {"tabelas": result[r]["por_tabela"]}
+                                                       for r in ("A", "B")}}, ensure_ascii=False, default=str)[:6000])
+    if not result["tudo_ok"]:
+        sys.exit("a formação nova difere da da rodada4_base além do que o painel da rodada5 explica (formacao/comparacao.json)")
+
+
+if __name__ == "__main__":
+    main()

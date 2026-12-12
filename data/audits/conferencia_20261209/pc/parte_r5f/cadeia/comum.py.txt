@@ -1,0 +1,305 @@
+"""Caminhos, aprovações e funções da cadeia da base viva sobre o painel da rodada5 (release rodada5_base). Os scripts desta pasta o importam; execute sempre da raiz.
+
+O mecanismo, em português simples. O latest é a rodada5: o painel da rodada4_base refeito com oito regras novas (as do recibo, data/live/regras_release) e os documentos
+novos de uma companhia (BR_CVM_004448). A publicação de um painel não carrega a base do anterior: a rodada5 está sem as linhas da base. Esta cadeia refaz a base da
+rodada4_base (data/live/bases/viva_20261125_rodada4) sobre o painel da rodada5, trocando só o que decorre do painel:
+- as formações A e B (C:/motor_execucoes/vivo_rodada4_base/formacao), com o painel novo e todo o resto igual;
+- as quatro camadas (linhagem, revisões, catálogo B3, marcas), refeitas sobre a trilha da rodada5;
+- os documentos e o painel de escala da rodada5, e as correções da v17 cuja célula mudou (a decisão de 01/12/2026: a correção vale só sobre o valor que ela corrigiu).
+Uma célula da base só pode mudar se for cópia fiel de uma célula do painel que mudou com causa (regra do recibo, documento novo da companhia ou ruído abaixo do que o
+release conta), ou se uma camada que a base lê mudou pela mesma causa. A capitalização, o mercado, o universo e o resto ficam os da rodada4_base, conferidos pelo sha256.
+
+Diferenças contra a cadeia da rodada4 (data/audits/rodada4_20261205, o modelo):
+- não há formação a refazer: a da rodada4_base está no staging, conferida pelo sha256 que a cadeia dela gravou;
+- a causa de uma célula do painel vem do próprio release: a trava da publicação só aceita mudança coberta por uma regra do recibo ou por documento novo
+  (mudancas_vs_rodada4_base.parquet). Esta cadeia lê essa decisão por (coluna, companhia) e mede a célula;
+- a amostra principal pode mudar: a diferença é medida, com causa por linha, e reportada; não reprova se toda linha nova ou retirada tem causa;
+- os manifests do motor gravam o caminho relativo ao projeto (marketdata/utils/paths.py, desde 12/12/2026). Toda busca num manifest usa key(), que lê as duas formas
+  (absoluta, com barra normal ou invertida, e relativa). As configurações do motor resolvem caminho relativo contra a pasta da própria configuração, não contra a raiz:
+  por isso as configurações em C:/motor_execucoes citam o projeto por caminho absoluto, e o que fica no projeto é o manifest, já portátil.
+"""
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import polars as pl
+
+from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.paths import portable
+
+# --- caminhos -----------------------------------------------------------------------------------------------------------------------------------
+ROOT = Path.cwd()
+O = Path(__file__).resolve().parent
+R = ROOT / "data/research"
+LIVE = ROOT / "data/live"
+CATALOG = LIVE / "catalogo_live.json"
+ENGINE = Path("C:/motor_execucoes")
+
+LABEL = "rodada5"  # o painel (latest)
+PREVIOUS = "rodada4_base"  # o anterior da rodada5, com a base que esta cadeia refaz
+BASE_LABEL = "rodada5_base"
+RUN = ENGINE / f"vivo_{LABEL}"  # a rodada da rodada5 (trilha, documentos, configurações)
+TRAIL = RUN / "pit/reintegrado/analytical_long.parquet"
+RUN_PIT = RUN / "configs/run_pit.json"
+RUN_RESTATED = RUN / "configs/run_restated.json"
+PUBLICATION = RUN / "publicacao"  # o trabalho da publicação da rodada5 (fontes mudadas por regra)
+
+PANEL = LIVE / LABEL / "painel_fundamentos.parquet"
+OLD_PANEL = LIVE / PREVIOUS / "painel_fundamentos.parquet"
+DOCUMENTS = LIVE / LABEL / "documentos.parquet"
+LINEAGE = LIVE / LABEL / "linhagem_pit.parquet"
+CHANGES = LIVE / LABEL / f"mudancas_vs_{PREVIOUS}.parquet"  # (coluna, company_id, linhas, causa): o que a trava da publicação aceitou
+RECEIPT = LIVE / LABEL / "release.json"
+
+OLD_BASE = LIVE / "bases/viva_20261125_rodada4"
+NEW_BASE = LIVE / "bases/viva_20261125_rodada5"
+OLD_STAGING = ENGINE / "vivo_rodada4_base"
+OLD_FORMATION = OLD_STAGING / "formacao"
+OLD_LAYERS = OLD_STAGING / "camadas"
+OLD_CHAIN = ROOT / "data/audits/rodada4_20261205/base_viva"  # os sha256 que a cadeia da rodada4_base aprovou
+BASE_STAGING = ENGINE / f"vivo_{BASE_LABEL}"
+FORMATION = BASE_STAGING / "formacao"
+LAYERS = BASE_STAGING / "camadas"
+RUN_BASE = BASE_STAGING / "base"
+
+# As fontes curadas das marcas, as mesmas da rodada4_base (camadas.py da rodada4): o Bloco 8, o log da auditoria e o log da marca da regra b da capunica.
+BLOCO8_LAYERS = R / "base_viva_bloco8_20261126"
+AUDIT_LOG = R / "ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv"
+CAP_LOG = ROOT / "data/audits/base_capunica_20261204/marcas/log_marca.csv"
+BLOCO8_LOCK = ROOT / "data/audits/bloco8_20261126/base/trava.py"
+
+KEY = ["company_id", "formation_date"]
+PK = ["company_id", "reference_date"]
+CELL = ["company_id", "reference_date", "variable"]
+PANEL_TABLE = "painel_formacao.parquet"
+FORMATION_FILES = {"panel": PANEL_TABLE, "returns": "retornos_formacao.parquet", "fallback_panel": "demonstracoes_anteriores.parquet"}
+LAYER_FILES = {"lineage": "metadados.parquet", "scope_equivalence": "equivalencia_escopo_b3.csv", "row_flags": "marcas.csv"}
+LAYER_OUTPUTS = ("metadados.parquet", "revisoes_conhecidas_por_linha.csv", "equivalencia_escopo_b3.csv", "equivalencia_escopo_b3_teste.csv", "marcas.csv")
+CORRECOES_V17 = "so_sobre_valor_corrigido"
+CORRECTIONS_NAME = "correcoes_valor_rodada5.csv"
+REMOVED_CORRECTIONS = "correcoes_valor_retiradas.csv"
+STAGES = ("basic", "legacy", "current")
+
+# Classes das células do painel (celulas_painel.py)
+RULE, NEW_DOCS, NOISE, NO_CAUSE = "regra", "documento_novo", "ruido", "inesperada"
+ACCEPTED = (RULE, NEW_DOCS)
+RULE_CAUSE_PREFIX = "mudança de regra:"
+NEW_DOCS_CAUSE = f"{LABEL}: documentos novos ou reapresentados da companhia"
+# Classes das diferenças das camadas
+LAYER_RULE, LAYER_META, LAYER_INHERITED, LAYER_ORDER, LAYER_NEW_DOCS = "regra", "metadado_da_regra", "herdada", "so_ordem", "documento_novo"
+LAYER_ACCEPTED = (LAYER_RULE, LAYER_META, LAYER_INHERITED, LAYER_ORDER, LAYER_NEW_DOCS)
+TTM_MARKS = ("ttm_rotas_divergentes", "ttm_quebra_apresentacao", "ttm_perimetro_misto")
+
+# O que a cadeia escreve, e só isto.
+WRITABLE = [BASE_STAGING, O, NEW_BASE, NEW_BASE.with_name(NEW_BASE.name + ".partial")]
+
+
+def sha(path) -> str:
+    return compute_file_sha256(Path(path))
+
+
+def key(path) -> str:
+    """O caminho como os manifests o gravam hoje (relativo ao projeto dentro dele, absoluto com barra normal fora), em caixa baixa: lê igual a forma absoluta com
+    barra invertida dupla que os manifests anteriores a 12/12/2026 gravaram e a relativa dos de agora."""
+    text = str(path).replace("\\", "/")
+    p = Path(text) if Path(text).is_absolute() else ROOT / text
+    return portable(p, ROOT).casefold()
+
+
+def lookup(table: dict, path):
+    """O sha256 de ``path`` num dicionário de insumos de manifest, qualquer que seja a forma com que o caminho foi gravado."""
+    keyed = {key(k): v for k, v in table.items()}
+    return keyed.get(key(path))
+
+
+def absolute(path) -> str:
+    """Caminho absoluto, com barra normal, para as configurações do motor (que resolvem relativo contra a pasta da configuração)."""
+    p = Path(str(path))
+    return (p if p.is_absolute() else ROOT / p).resolve().as_posix()
+
+
+def rel(path) -> str:
+    return portable(path, ROOT)
+
+
+def read_json(path) -> dict:
+    return json.loads(Path(path).read_text("utf8"))
+
+
+def write_json(path, value) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf8")
+
+
+def write_csv(frame: pl.DataFrame, path) -> Path:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    frame.write_csv(path)
+    return Path(path)
+
+
+def strings(value):
+    if isinstance(value, dict):
+        for v in value.values():
+            yield from strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from strings(v)
+    elif isinstance(value, str):
+        yield value
+
+
+def git(*args) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf8").stdout.strip()
+
+
+def assert_writable(*paths) -> None:
+    """Para antes de escrever fora do que a cadeia escreve (WRITABLE)."""
+    norm = lambda p: str(Path(p).resolve()).replace("\\", "/").casefold().rstrip("/")
+    bad = [str(p) for p in paths if not any(norm(p) == norm(w) or norm(p).startswith(norm(w) + "/") for w in WRITABLE)]
+    if bad:
+        raise SystemExit(f"escrita recusada fora da cadeia: {bad}")
+
+
+def approved(name: str, identity_files=()) -> dict:
+    """Um resultado JSON desta pasta aprovado (tudo_ok) e, com ``identity_files``, ainda com o sha256 que ele gravou deles."""
+    path = O / name
+    result = read_json(path) if path.exists() else {}
+    if not result.get("tudo_ok"):
+        raise SystemExit(f"{name} não aprovou: rode o passo que o grava (LEIA_ME.md)")
+    recorded = result.get("identidade") or {}
+    for p in identity_files:
+        if recorded.get(rel(p)) != (sha(p) if Path(p).exists() else None):
+            raise SystemExit(f"{rel(p)} mudou depois de {name}: rode de novo o passo que grava {name}")
+    return result
+
+
+def identity(*paths) -> dict:
+    return {rel(p): sha(p) if Path(p).exists() else None for p in paths}
+
+
+def guard_published() -> None:
+    """Depois de copiar_base.py ou do registro, nenhum script da cadeia roda de novo: apagaria a evidência aprovada."""
+    found = [rel(p) for p in (NEW_BASE, NEW_BASE.with_name(NEW_BASE.name + ".partial"), LIVE / BASE_LABEL) if p.exists()]
+    if found:
+        raise SystemExit(f"a base nova já foi copiada ou publicada ({found}): esta cadeia não roda de novo")
+
+
+# O fecho que, mudado, invalida a cadeia: o motor e as regras. Os scripts desta pasta não são versionados no projeto (a cadeia é versionada no repositório privado):
+# cada passo os confere pelo sha256 que o preflight gravou (PREFLIGHT_IDENTITY e a identidade de cada resultado).
+WATCHED = ["marketdata", "data/live/regras_release", "data/live/regras_curadas.json"]
+
+
+def local_changes() -> list:
+    return [line for line in git("status", "--porcelain", "--", *WATCHED).splitlines() if line.strip()]
+
+
+def engine_changed_since(commit: str) -> list:
+    done = subprocess.run(["git", "diff", "--name-only", commit, "HEAD", "--", "marketdata"], cwd=ROOT, capture_output=True, text=True, encoding="utf8")
+    if done.returncode:
+        return [f"git diff falhou: {done.stderr.strip()}"]
+    return [line for line in done.stdout.splitlines() if line.strip()]
+
+
+PREFLIGHT_IDENTITY = (O / "comum.py", O / "preflight.py")
+
+
+def approved_preflight() -> dict:
+    """preflight.json aprovado, com o mesmo motor e sem mudança local; o catálogo, o painel e os insumos antigos ainda os conferidos."""
+    result = approved("preflight.json", PREFLIGHT_IDENTITY)
+    changed = engine_changed_since(result["checagens"]["git"]["commit"])
+    if changed:
+        raise SystemExit(f"o motor mudou depois do commit que o preflight aprovou ({changed[:10]}): rode preflight.py de novo")
+    dirty = local_changes()
+    if dirty:
+        raise SystemExit(f"mudança local não commitada no motor ou nas regras ({dirty[:10]})")
+    if read_json(CATALOG).get("latest") not in (LABEL, BASE_LABEL):
+        raise SystemExit(f"o latest do catálogo não é mais {LABEL}")
+    for name, digest in result["checagens"]["congelados"]["sha256"].items():
+        if (sha(ROOT / name) if (ROOT / name).exists() else None) != digest:
+            raise SystemExit(f"{name} mudou depois do preflight")
+    return result
+
+
+# --- funções puras ------------------------------------------------------------------------------------------------------------------------------
+
+def _text(column: str, dtype) -> pl.Expr:
+    if isinstance(dtype, pl.List):
+        return pl.col(column).list.eval(pl.element().cast(pl.String)).list.join("|")
+    return pl.col(column).cast(pl.String)
+
+
+def canonical(expr: pl.Expr) -> pl.Expr:
+    """Um texto de célula comparável: uma data à meia-noite vira o dia."""
+    return expr.str.replace(r"^(\d{4}-\d{2}-\d{2})[ T]00:00:00(\.0+)?$", "$1")
+
+
+def exact_differs(a: str, b: str, dtype_a, dtype_b) -> pl.Expr:
+    """Diferença exata entre duas colunas: nulo conta, NaN só é igual a NaN; números sem tolerância."""
+    x, y = pl.col(a), pl.col(b)
+    if dtype_a.is_numeric() and dtype_b.is_numeric():
+        u, v = x.cast(pl.Float64), y.cast(pl.Float64)
+        return ~((u.is_null() & v.is_null()) | (u.is_nan() & v.is_nan()).fill_null(False) | (u == v).fill_null(False))
+    if isinstance(dtype_a, pl.List) or isinstance(dtype_b, pl.List):
+        return _text(a, dtype_a).ne_missing(_text(b, dtype_b)) if dtype_a != dtype_b else x.ne_missing(y)
+    return canonical(x.cast(pl.String)).ne_missing(canonical(y.cast(pl.String)))
+
+
+def is_order_only(a, b) -> bool:
+    """Dois textos de lista (itens separados por |) com os mesmos itens noutra ordem."""
+    if a is None or b is None or a == b or "|" not in a:
+        return False
+    return sorted(a.split("|")) == sorted(b.split("|"))
+
+
+def field_diff(old: pl.DataFrame, new: pl.DataFrame, key_: list) -> pl.DataFrame:
+    """Uma linha por (chave, campo) que difere entre duas tabelas lidas como texto (lista = itens separados por |): campo, antes, depois; 'linha nova' e
+    'linha retirada' para a chave só num lado. As colunas têm de ser as mesmas, na mesma ordem."""
+    if list(old.columns) != list(new.columns):
+        raise SystemExit(f"a camada mudou de colunas: só na antiga {[c for c in old.columns if c not in new.columns]}, só na nova {[c for c in new.columns if c not in old.columns]}")
+    text = lambda f: f.with_columns(*[(pl.col(c).list.eval(pl.element().cast(pl.String)).list.join("|") if isinstance(t, pl.List) else pl.col(c).cast(pl.String))
+                                      for c, t in f.schema.items()])
+    old, new = text(old), text(new)
+    columns = [c for c in old.columns if c not in key_]
+    j = old.with_columns(pl.lit(True).alias("@a")).join(new.with_columns(pl.lit(True).alias("@b")), on=key_, how="full", coalesce=True, suffix="@novo", nulls_equal=True)
+    schema = {**{k: pl.String for k in key_}, "campo": pl.String, "antes": pl.String, "depois": pl.String}
+    parts = [j.filter(pl.col("@a").is_null()).select(*key_, pl.lit("linha nova").alias("campo"), pl.lit(None, pl.String).alias("antes"), pl.lit(None, pl.String).alias("depois")),
+             j.filter(pl.col("@b").is_null()).select(*key_, pl.lit("linha retirada").alias("campo"), pl.lit(None, pl.String).alias("antes"),
+                                                     pl.lit(None, pl.String).alias("depois"))]
+    both = j.filter(pl.col("@a").is_not_null() & pl.col("@b").is_not_null())
+    parts += [both.filter(pl.col(c).ne_missing(pl.col(f"{c}@novo"))).select(*key_, pl.lit(c).alias("campo"), pl.col(c).alias("antes"), pl.col(f"{c}@novo").alias("depois"))
+              for c in columns]
+    return pl.concat([p.cast(schema) for p in parts]).sort(key_ + ["campo"])
+
+
+def panel_sources(formation_columns: list, panel_columns: list) -> dict:
+    """{coluna da formação: coluna do painel de onde ela é copiada, ou None}: com candidatos, as colunas de mercado do painel (e as que colidem com a seleção) entram
+    como v10d_<coluna>, e a coluna sem prefixo vem da seleção."""
+    panel, formation = set(panel_columns), set(formation_columns)
+    out = {}
+    for c in formation_columns:
+        if c.startswith("v10d_") and c[5:] in panel:
+            out[c] = c[5:]
+        elif f"v10d_{c}" in formation or c not in panel or c in ("company_id", "formation_date"):
+            out[c] = None
+        else:
+            out[c] = c
+    return out
+
+
+def copy_check(old, new, sources=None) -> None:
+    """Cópia conferida pelo sha256 (para a pasta da base publicada)."""
+    shutil.copy2(old, new)
+    if sha(old) != sha(new):
+        raise SystemExit(f"cópia diferente do original: {new}")
+
+
+def free_gb(path=ENGINE) -> float:
+    return shutil.disk_usage(path).free / 1e9
+
+
+def environment_ok() -> dict:
+    want = {"MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
+    got = {k: os.environ.get(k) for k in want}
+    return {"variaveis": got, "ok": got == want}

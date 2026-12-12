@@ -1,0 +1,52 @@
+"""Releitura das camadas, sem gravar nada, para auditar_aberturas.py registrar o que o passo 6 abre (camadas.py recusa rodar de novo: o staging já existe).
+
+Executar da raiz: python data/audits/rodada5_base_20261212/auditar_aberturas.py camadas_releitura data/audits/rodada5_base_20261212/reler_camadas.py rodada5
+                  (ou controle, para o controle sobre a rodada4)
+Faz as mesmas chamadas do motor que camadas.py (ou controle_marcas_rodada5.py) faz, com os mesmos insumos, e confere que o resultado é o que está gravado:
+as marcas e a linhagem iguais às do staging (rodada5) ou às da rodada4_base (controle). A parte de comparação com as camadas antigas lê só arquivos que comum.py nomeia
+(o staging da rodada4_base), e aqui também é lida.
+"""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+
+from camadas import accounts, same_trail, sources, trail_marks
+from comum import CELL, DOCUMENTS, FORMATION, LAYERS, LINEAGE, LIVE, OLD_FORMATION, OLD_LAYERS, RECEIPT, ROOT, RUN_PIT, TRAIL, read_json
+from controle_marcas_rodada5 import OLD_RUN, bloco8, flag_sources
+
+from marketdata.live import base, rules as rule_files
+
+
+def main():
+    which = sys.argv[1] if len(sys.argv) > 1 else "rodada5"
+    m = bloco8()
+    cfg = json.loads(m.CONFIG.read_text("utf8"))
+    if which == "controle":
+        trail, documents = OLD_RUN / "pit/reintegrado/analytical_long.parquet", LIVE / "rodada4/documentos.parquet"
+        formation_b, lineage_path, expected = OLD_FORMATION / "B/resultado/painel_formacao.parquet", LIVE / "rodada4/linhagem_pit.parquet", OLD_LAYERS
+    else:
+        same_trail()
+        accounts(RUN_PIT)
+        trail, documents = TRAIL, DOCUMENTS
+        formation_b, lineage_path, expected = FORMATION / "B/resultado/painel_formacao.parquet", LINEAGE, LAYERS
+    lineage = base.lineage(lineage_path, base.lineage_variables(cfg))
+    revisions = base.known_revisions(formation_b, lineage, documents)
+    if which != "controle":
+        base.scope_equivalence(TRAIL, lineage, accounts(RUN_PIT), DOCUMENTS)
+        rules = rule_files.load([Path(r["arquivo"]) for r in read_json(RECEIPT)["regras"]], ROOT)
+        sources()
+        for name in ("metadados.parquet", "equivalencia_escopo_b3.csv", "equivalencia_escopo_b3_teste.csv", "revisoes_conhecidas_por_linha.csv", "marcas.csv"):
+            (pl.read_parquet if name.endswith(".parquet") else pl.read_csv)(OLD_LAYERS / name)
+        trail_marks(lineage.select(CELL).head(200), rules)
+    same_lineage = pl.read_parquet(expected / "metadados.parquet").equals(lineage)
+    marks, _ = base.row_flags(formation_b, trail, revisions, flag_sources(m, documents), base.ttm_conflicts(trail))
+    same_marks = pl.read_csv(marks.write_csv().encode(), infer_schema_length=0).equals(pl.read_csv(expected / "marcas.csv", infer_schema_length=0))
+    print(json.dumps({"releitura": which, "linhagem_igual_a_gravada": bool(same_lineage), "marcas_iguais_as_gravadas": bool(same_marks)}))
+    if not (same_lineage and same_marks):
+        sys.exit("a releitura não refaz as camadas gravadas: as aberturas registradas podem não ser as do passo")
+
+
+if __name__ == "__main__":
+    main()

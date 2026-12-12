@@ -1,0 +1,33 @@
+{
+ "tudo_ok": true,
+ "A": {
+  "origem": "C:/motor_execucoes/vivo_rodada4_base/formacao/A/formacao.json",
+  "origem_sha256": "34781a9952e75e63f82cc1130a1ba28eeaaeddb40fddc253113afea60a583d1f",
+  "configuracao": "C:/motor_execucoes/vivo_rodada5_base/formacao/A/formacao.json",
+  "insumos_conferidos": 19,
+  "painel": {
+   "antes": "data/live/rodada4/painel_fundamentos.parquet",
+   "antes_sha256": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
+   "depois": "data/live/rodada5/painel_fundamentos.parquet",
+   "depois_sha256": "b3a6d1c5781045c14041e09ae96f5e64724298e95cf8c609e49c5eb8f1d76792"
+  },
+  "configuracao_sha256": "449dd609c678fb84592576f3ecf4cadee66fe6f2d4b2bf66657a16ae444afae6"
+ },
+ "B": {
+  "origem": "C:/motor_execucoes/vivo_rodada4_base/formacao/B/formacao.json",
+  "origem_sha256": "67441efeeb57f613dd7defb333008784c6b18dabcd67833e9affed355d1c33ce",
+  "configuracao": "C:/motor_execucoes/vivo_rodada5_base/formacao/B/formacao.json",
+  "insumos_conferidos": 19,
+  "painel": {
+   "antes": "data/live/rodada4/painel_fundamentos.parquet",
+   "antes_sha256": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
+   "depois": "data/live/rodada5/painel_fundamentos.parquet",
+   "depois_sha256": "b3a6d1c5781045c14041e09ae96f5e64724298e95cf8c609e49c5eb8f1d76792"
+  },
+  "configuracao_sha256": "256a38a7d2bc54df42757bb0a0f91f6c3312059f27e10f10360b5946a5375780"
+ },
+ "identidade": {
+  "data/audits/rodada5_base_20261212/comum.py": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb",
+  "data/audits/rodada5_base_20261212/configurar_formacao.py": "9eb246fbab952661631a52cae5db3ce55286e946a2b3200fab4489aa7cb3c9e7"
+ }
+}

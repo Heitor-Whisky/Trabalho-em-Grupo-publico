@@ -1,0 +1,80 @@
+"""Passo 1: o preflight da base viva sobre a rodada5 (só leitura). Executar da raiz: python data/audits/rodada5_base_20261212/preflight.py [--retomar]
+
+Confere:
+- git: o commit de agora, sem mudança local no motor (marketdata) nem nas regras;
+- catálogo: o latest é rodada5, com anterior rodada4_base, e rodada5_base está livre;
+- painéis: o da rodada5 e o da rodada4_base com o sha256 que os recibos gravaram;
+- a base da rodada4_base (data/live/bases/viva_20261125_rodada4) com o sha256 que a trava dela aprovou (data/audits/rodada4_20261205/base_viva/trava.json);
+- a formação e as camadas da rodada4_base em C:/motor_execucoes/vivo_rodada4_base com o sha256 que a cadeia dela aprovou (comparacao.json, relatorio.json);
+- os insumos de que a cadeia depende existem: a trilha da rodada5, as contas candidatas, as fontes curadas das marcas, a trava do Bloco 8;
+- disco: 10 GB livres; nenhuma trava pesado.lock; as variáveis de ambiente do CLAUDE.md;
+- o staging (C:/motor_execucoes/vivo_rodada5_base) e a base nova não existem (com --retomar, o staging pode existir; a base nova, nunca).
+Grava preflight.json, com o sha256 de todo arquivo congelado (congelados), que cada passo confere de novo.
+"""
+import json
+import sys
+from pathlib import Path
+
+from comum import (AUDIT_LOG, BASE_LABEL, BASE_STAGING, BLOCO8_LAYERS, BLOCO8_LOCK, CAP_LOG, CATALOG, CHANGES, DOCUMENTS, ENGINE, LABEL, LAYER_OUTPUTS, LINEAGE, LIVE,
+                   NEW_BASE, O, OLD_BASE, OLD_CHAIN, OLD_FORMATION, OLD_LAYERS, OLD_PANEL, PANEL, PREFLIGHT_IDENTITY, PREVIOUS, RECEIPT, RUN_PIT, RUN_RESTATED,
+                   STAGES, TRAIL, PUBLICATION, environment_ok, free_gb, git, identity, local_changes, read_json, rel, sha, write_json)
+
+
+def check(name, ok, **detail):
+    return name, {"ok": bool(ok), **detail}
+
+
+def main():
+    retomar = "--retomar" in sys.argv
+    checks = {}
+    commit = git("rev-parse", "HEAD")
+    dirty = local_changes()
+    checks.update([check("git", not dirty, commit=commit, mudancas_locais=dirty[:20])])
+    catalog = read_json(CATALOG)
+    entry = catalog["releases"].get(LABEL, {})
+    rodada5 = read_json(RECEIPT)
+    checks.update([check("catalogo", catalog.get("latest") == LABEL and rodada5.get("anterior") == PREVIOUS and BASE_LABEL not in catalog["releases"]
+                         and PREVIOUS in catalog["releases"], latest=catalog.get("latest"), anterior=rodada5.get("anterior"), releases=sorted(catalog["releases"]),
+                         painel_no_catalogo=entry.get("panel"))])
+    old_receipt = read_json(LIVE / PREVIOUS / "release.json")
+    panel_ok = sha(PANEL) == rodada5["sha256"]["painel_fundamentos.parquet"] and sha(OLD_PANEL) == old_receipt["sha256"]["painel_fundamentos.parquet"]
+    checks.update([check("paineis", panel_ok, rodada5=sha(PANEL), rodada4_base=sha(OLD_PANEL))])
+    trava = read_json(OLD_CHAIN / "trava.json")
+    base_files = {n: sha(OLD_BASE / n) for n in trava["sha256"] if n != "base.json"}
+    base_ok = trava["tudo_ok"] and base_files == {n: v for n, v in trava["sha256"].items() if n != "base.json"} and sha(OLD_BASE / "base_rodada.json") == trava["sha256"]["base.json"]
+    checks.update([check("base_rodada4_base", base_ok, arquivos=base_files)])
+    comparison = read_json(OLD_CHAIN / "formacao/comparacao.json")
+    formation = {r: sha(OLD_FORMATION / r / "resultado/painel_formacao.parquet") for r in ("A", "B")}
+    form_ok = comparison["tudo_ok"] and all(formation[r] == comparison["sha256"][f"painel_{r}"] for r in ("A", "B"))
+    checks.update([check("formacao_rodada4_base", form_ok, painel=formation)])
+    layers = read_json(OLD_CHAIN / "camadas/relatorio.json")
+    layer_now = {n: sha(OLD_LAYERS / n) for n in LAYER_OUTPUTS}
+    layer_ok = layers["tudo_ok"] and all(layer_now[n] == layers["sha256"][n] for n in LAYER_OUTPUTS)
+    checks.update([check("camadas_rodada4_base", layer_ok, sha256=layer_now)])
+    stages = {s["name"]: s["accounts"] for s in read_json(RUN_PIT)["stages"]}
+    needed = [TRAIL, RUN_PIT, RUN_RESTATED, Path(read_json(RUN_RESTATED)["documents"]), BLOCO8_LAYERS / "montar.py", AUDIT_LOG, CAP_LOG, BLOCO8_LOCK, CHANGES, DOCUMENTS, LINEAGE,
+              PUBLICATION / "fontes_mudadas.parquet", *[Path(stages[s]) for s in STAGES if s in stages]]
+    missing = [str(p) for p in needed if not Path(p).exists()] + [s for s in STAGES if s not in stages]
+    checks.update([check("insumos", not missing, ausentes=missing)])
+    free = free_gb()
+    lock = (ENGINE / "pesado.lock").exists()
+    checks.update([check("disco_e_trava", free >= 10 and not lock, livre_gb=round(free, 2), pesado_lock=lock), check("ambiente", **environment_ok())])
+    staging = BASE_STAGING.exists()
+    checks.update([check("livres", not NEW_BASE.exists() and not NEW_BASE.with_name(NEW_BASE.name + ".partial").exists() and (retomar or not staging),
+                         staging_existe=staging, base_nova_existe=NEW_BASE.exists(), retomar=retomar)])
+    frozen = [PANEL, OLD_PANEL, DOCUMENTS, LINEAGE, CHANGES, RECEIPT, LIVE / PREVIOUS / "release.json", OLD_BASE / "base_rodada.json", *[OLD_BASE / n for n in base_files],
+              *[OLD_FORMATION / r / "resultado" / f for r in ("A", "B") for f in ("painel_formacao.parquet", "manifest.json")],
+              *[OLD_FORMATION / r / "formacao.json" for r in ("A", "B")], *[OLD_LAYERS / n for n in LAYER_OUTPUTS], BLOCO8_LAYERS / "montar.py", AUDIT_LOG, CAP_LOG,
+              BLOCO8_LOCK, PUBLICATION / "fontes_mudadas.parquet"]
+    checks["congelados"] = {"ok": True, "sha256": {rel(p): sha(p) for p in frozen}}
+    ok = all(v["ok"] for v in checks.values())
+    result = {"tudo_ok": ok, "checagens": checks, "identidade": identity(*PREFLIGHT_IDENTITY), "regras_da_rodada5": [r["id"] for r in rodada5.get("regras") or []]}
+    name = "preflight.json" if ok or not (O / "preflight.json").exists() or not read_json(O / "preflight.json").get("tudo_ok") else "preflight_reprovado.json"
+    write_json(O / name, result)
+    print(json.dumps({"tudo_ok": ok, **{k: v["ok"] for k, v in checks.items()}}, ensure_ascii=False))
+    if not ok:
+        sys.exit(f"preflight reprovado ({name})")
+
+
+if __name__ == "__main__":
+    main()

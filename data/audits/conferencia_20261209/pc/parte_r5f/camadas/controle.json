@@ -1,0 +1,60 @@
+{
+ "tudo_ok": true,
+ "marcas_iguais_as_da_rodada4_base": true,
+ "relatorio": {
+  "tabela_v12_4_sem_linha": [],
+  "unit_sem_linha": [],
+  "capitalizacao_direitos_economicos_v15_sem_linha": [],
+  "capitalizacao_quantidade_documental_v15_sem_linha": [],
+  "capitalizacao_v15_3_sem_linha": [
+   [
+    "BR_CVM_009083",
+    "2010-09"
+   ],
+   [
+    "BR_CVM_009083",
+    "2010-12"
+   ],
+   [
+    "BR_CVM_009083",
+    "2011-03"
+   ]
+  ],
+  "cfo_ponte_substituida_sem_linha": [],
+  "cfo_ponte_na_sem_linha": [],
+  "capitalizacao_v17_corrigida_sem_linha": [],
+  "sucessores": [
+   "BR_CVM_024252",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_026441",
+   "BR_CVM_026620",
+   "BR_CVM_027693"
+  ],
+  "capitalizacao_viva_sem_linha": [
+   [
+    "BR_CVM_008672",
+    "2011-06"
+   ],
+   [
+    "BR_CVM_014451",
+    "2011-06"
+   ],
+   [
+    "BR_CVM_020036",
+    "2011-06"
+   ]
+  ],
+  "ttm_perimetro_misto_celulas": 2716,
+  "ttm_quebra_apresentacao_celulas": 234
+ },
+ "fontes": {
+  "trilha": "C:/motor_execucoes/vivo_rodada4/pit/reintegrado/analytical_long.parquet",
+  "formacao_B": "C:/motor_execucoes/vivo_rodada4_base/formacao/B/resultado/painel_formacao.parquet",
+  "marcas_antigas_sha256": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35"
+ },
+ "identidade": {
+  "data/audits/rodada5_base_20261212/comum.py": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb",
+  "data/audits/rodada5_base_20261212/controle_marcas_rodada5.py": "312f870b232ced3b2169bf191d1800bca769a7dfb877a4a0a54ab2856f17756d"
+ }
+}

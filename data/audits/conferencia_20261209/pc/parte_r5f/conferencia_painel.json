@@ -1,0 +1,65 @@
+{
+ "tudo_ok": true,
+ "painel_sha256": {
+  "rodada4_base": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
+  "rodada5": "b3a6d1c5781045c14041e09ae96f5e64724298e95cf8c609e49c5eb8f1d76792"
+ },
+ "linhas": {
+  "rodada4_base": 19537,
+  "rodada5": 19537
+ },
+ "chaves_so_na_antiga": 0,
+ "chaves_so_na_nova": 0,
+ "chaves_sem_documento_novo": [],
+ "companhias_com_documento_novo": [
+  "BR_CVM_004448"
+ ],
+ "colunas_retiradas": [],
+ "colunas_novas": [
+  "ebitda_disclosed_ttm_restated"
+ ],
+ "celulas": 34826,
+ "por_classe": {
+  "documento_novo": 551,
+  "regra": 34275
+ },
+ "por_regra_marcada": {
+  "": 911,
+  "(sem marca na fonte)": 14648,
+  "acumulado_contraditado_20261209": 60,
+  "acumulado_contraditado_20261209|conflito_rotas_20261208|rota_dre_20261208": 4,
+  "acumulado_contraditado_20261209|rota_dre_20261208": 46,
+  "acumulado_contraditado_20261209|versao_substituida_20261209": 2,
+  "conflito_rotas_20261208": 1773,
+  "conflito_rotas_20261208|rota_dre_20261208": 9667,
+  "conflito_rotas_20261208|rota_dre_20261208|veiculo_20261208_marcas": 32,
+  "conflito_rotas_20261208|rota_dre_20261208|veiculo_20261208_marcas|versao_substituida_20261209": 1,
+  "conflito_rotas_20261208|rota_dre_20261208|versao_substituida_20261209": 67,
+  "conflito_rotas_20261208|veiculo_20261208_marcas": 6,
+  "conflito_rotas_20261208|versao_substituida_20261209": 19,
+  "rota_dre_20261208": 3323,
+  "rota_dre_20261208|veiculo_20261208_marcas": 9,
+  "rota_dre_20261208|versao_substituida_20261209": 139,
+  "veiculo_20261208_marcas": 1637,
+  "veiculo_20261208_marcas|versao_substituida_20261209": 36,
+  "versao_substituida_20261209": 1895
+ },
+ "companhias_por_classe": {
+  "documento_novo": 1,
+  "regra": 375
+ },
+ "inesperadas": [],
+ "sha256": {
+  "celulas_painel.csv": "7c3b5cd8f9cf446cde97dfc8189e13adf6d5886c61fb469c77cded1ed4b0cdd8"
+ },
+ "identidade": {
+  "data/audits/rodada5_base_20261212/comum.py": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb",
+  "data/audits/rodada5_base_20261212/celulas_painel.py": "aa030515343968b417d0416e14daed886dfcd8e8892f9ebd2e647e87dd45a703"
+ },
+ "colunas_novas_com_regra": {
+  "ebitda_disclosed_ttm_restated": "ebitda_divulgado_20261208"
+ },
+ "colunas_novas_no_dicionario": {
+  "ebitda_disclosed_ttm_restated": true
+ }
+}

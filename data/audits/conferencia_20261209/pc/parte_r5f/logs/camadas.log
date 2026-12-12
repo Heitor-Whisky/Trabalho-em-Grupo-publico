@@ -1,0 +1,2 @@
+{"tudo_ok": true, "diferencas": {"equivalencia_escopo_b3:regra": 48, "equivalencia_escopo_b3_teste:regra": 37, "marcas:documento_novo": 29, "marcas:herdada": 1158, "metadados:documento_novo": 101, "metadados:metadado_da_regra": 4053, "metadados:regra": 1613, "revisoes_conhecidas_por_linha:herdada": 717}, "inesperadas": 0, "inesperadas_por_campo": [], "curadas": {"chaves_diferentes": [], "contagens_ttm": {"ttm_perimetro_misto_celulas": [2716, 2716], "ttm_quebra_apresentacao_celulas": [234, 74]}, "ok": true}}
+[conferir] fim: código 0, pico 8.99 GB (teto 12.0 GB), 62.7 s

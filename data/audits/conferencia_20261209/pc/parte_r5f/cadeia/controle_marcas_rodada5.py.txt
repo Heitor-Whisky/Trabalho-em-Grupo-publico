@@ -1,0 +1,59 @@
+"""Passo 6a: o controle das camadas, num processo próprio (o passo 6 inteiro passava do teto de memória).
+
+Executar da raiz, antes de camadas.py: python data/audits/rodada5_base_20261212/controle_marcas_rodada5.py
+As mesmas funções de marketdata/live/base.py que camadas.py usa, sobre a rodada da rodada4 (C:/motor_execucoes/vivo_rodada4) e a formação B da rodada4_base, têm de refazer
+byte a byte as marcas que a rodada4_base leu (C:/motor_execucoes/vivo_rodada4_base/camadas/marcas.csv). Assim, toda diferença entre as camadas novas e as antigas vem da
+trilha, não do código. Grava camadas/controle.json (o relatório de row_flags do controle entra na comparação das chaves curadas de camadas.py).
+"""
+import importlib.util
+import json
+import sys
+
+import polars as pl
+
+from comum import (AUDIT_LOG, BLOCO8_LAYERS, CAP_LOG, ENGINE, LIVE, O, OLD_FORMATION, OLD_LAYERS, approved_preflight, guard_published, identity, sha, write_json)
+
+from marketdata.live import base
+
+OLD_RUN = ENGINE / "vivo_rodada4"
+
+
+def bloco8():
+    spec = importlib.util.spec_from_file_location("montar_bloco8__rodada5", BLOCO8_LAYERS / "montar.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def flag_sources(m, documents):
+    return base.FlagSources(**{**m.SOURCES.__dict__, "live_capitalization": (*m.SOURCES.live_capitalization, AUDIT_LOG, CAP_LOG), "documents": documents})
+
+
+def main():
+    guard_published()
+    approved_preflight()
+    out = O / "camadas"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "controle.json").unlink(missing_ok=True)
+    m = bloco8()
+    cfg = json.loads(m.CONFIG.read_text("utf8"))
+    trail = OLD_RUN / "pit/reintegrado/analytical_long.parquet"
+    documents = LIVE / "rodada4/documentos.parquet"
+    formation_b = OLD_FORMATION / "B/resultado/painel_formacao.parquet"
+    lineage = base.lineage(LIVE / "rodada4/linhagem_pit.parquet", base.lineage_variables(cfg))
+    revisions = base.known_revisions(formation_b, lineage, documents)
+    del lineage
+    marks, report = base.row_flags(formation_b, trail, revisions, flag_sources(m, documents), base.ttm_conflicts(trail))
+    old = pl.read_csv(OLD_LAYERS / "marcas.csv", infer_schema_length=0)
+    same = pl.read_csv(marks.write_csv().encode(), infer_schema_length=0).equals(old)
+    result = {"tudo_ok": bool(same), "marcas_iguais_as_da_rodada4_base": bool(same), "relatorio": json.loads(json.dumps(report, default=str)),
+              "fontes": {"trilha": trail.as_posix(), "formacao_B": formation_b.as_posix(), "marcas_antigas_sha256": sha(OLD_LAYERS / "marcas.csv")},
+              "identidade": identity(O / "comum.py", O / "controle_marcas_rodada5.py")}
+    write_json(out / "controle.json", result)
+    print(json.dumps({"tudo_ok": result["tudo_ok"]}))
+    if not same:
+        sys.exit("controle: as funções de hoje sobre a rodada4 não refazem as marcas que a rodada4_base leu (o código mudou?)")
+
+
+if __name__ == "__main__":
+    main()

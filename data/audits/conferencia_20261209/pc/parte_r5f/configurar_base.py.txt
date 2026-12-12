@@ -1,0 +1,136 @@
+"""Passo 7: a configuração da base viva sobre o painel da rodada5, copiada da que fez a viva_20261125_rodada4 (data/live/bases/viva_20261125_rodada4/base_rodada.json, com o
+sha256 que a trava da rodada4_base aprovou).
+
+Executar da raiz, depois de camadas.py: python data/audits/rodada5_base_20261212/configurar_base.py
+Trocam só os insumos que decorrem do painel:
+- panel, returns, fallback_panel: os da formação B nova (aprovada por comparar_formacao.py);
+- lineage, scope_equivalence, row_flags: as camadas novas (aprovadas por camadas.py);
+- documents e scale_panel: os de data/live/rodada5;
+- value_corrections: a decisão de 01/12/2026 continua (a correção da v17 vale só sobre o valor que ela corrigiu). Parte do CSV que a rodada4_base leu e retira a correção
+  cuja célula do painel mudou na rodada5 (painel/celulas_painel.csv), com a classe da célula, que tem de ser aceita;
+- output.
+Todo outro insumo (universo, cadastro, mercado, capitalização, cenários) fica, com o sha256 que o manifest da viva_20261125_rodada4 registrou (comum.lookup lê as duas formas
+do caminho). A configuração cita caminho absoluto: o motor resolve caminho relativo contra a pasta da configuração (fora do projeto); o manifest que a preparação grava já
+nomeia os insumos pelo caminho relativo ao projeto.
+Depois: python -m marketdata prepare-estimation C:/motor_execucoes/vivo_rodada5_base/base/base.json
+Saída: base/configuracao.json, base/correcoes_valor_rodada5.csv e base/correcoes_valor_retiradas.csv.
+"""
+import json
+from pathlib import Path
+
+import polars as pl
+
+from comum import (ACCEPTED, CORRECOES_V17, CORRECTIONS_NAME, DOCUMENTS, FORMATION, FORMATION_FILES, LAYER_FILES, LAYERS, NOISE, O, OLD_BASE, OLD_CHAIN, PANEL, PK, REMOVED_CORRECTIONS,
+                   RUN_BASE, absolute, approved, assert_writable, guard_published, identity, lookup, read_json, rel, sha, strings, write_json)
+from camadas import approved_layers
+
+RELEASE_FILES = {"documents": DOCUMENTS, "scale_panel": PANEL}
+STALE = ("vivo_rodada4_base", "data/live/rodada4/", "data/live/rodada4_base/", "vivo_capunica", "data/live/rodada3/", "base_viva_rodada3_20261201")
+
+
+def retire_corrections(corrections: pl.DataFrame, cells: pl.DataFrame) -> tuple:
+    """(mantidas, retiradas): uma correção da v17 (company_id, reference_date, variable) cuja célula do painel mudou (``cells``: celulas_painel.csv) sai, com a classe da
+    célula. O ruído (abaixo do que o release conta) não retira correção."""
+    c = cells.filter(pl.col("classe") != NOISE).select(*PK, pl.col("coluna").alias("variable"), "classe").unique(subset=[*PK, "variable"])
+    marked = corrections.join(c, on=[*PK, "variable"], how="left")
+    return marked.filter(pl.col("classe").is_null()).drop("classe"), marked.filter(pl.col("classe").is_not_null())
+
+
+def approved_base_config() -> dict:
+    """base/configuracao.json, só se a base B leu a configuração gravada e cada insumo com o sha256 aprovado."""
+    from marketdata.utils.files import compute_text_sha256
+
+    layers = approved_layers()
+    summary = approved("base/configuracao.json", (O / "comum.py", O / "configurar_base.py"))
+    config = RUN_BASE / "base.json"
+    if not config.exists() or sha(config) != summary.get("configuracao_sha256"):
+        raise SystemExit("configurar_base.py não gravou esta configuração: rode a cadeia de novo a partir dele")
+    manifest = read_json(RUN_BASE / "resultado/manifest.json")
+    if manifest.get("configuration_sha256") != compute_text_sha256(config):
+        raise SystemExit("a base B foi preparada com outra configuração (configuration_sha256 do manifest)")
+    bad = [f"{k}: {p}" for k, v in summary["insumos"].items() for p, d in v["sha256"].items() if lookup(manifest["inputs"], p) != d or sha(p) != d]
+    if bad:
+        raise SystemExit(f"a base B não leu os insumos aprovados: {bad[:10]}")
+    summary["camadas"] = layers["sha256"]
+    return summary
+
+
+def main():
+    guard_published()
+    approved_layers()
+    painel = approved("conferencia_painel.json", (O / "comum.py", O / "celulas_painel.py"))
+    out = O / "base"
+    assert_writable(RUN_BASE, out)
+    if RUN_BASE.exists():
+        raise SystemExit(f"{RUN_BASE} já existe")
+    old_path = OLD_BASE / "base_rodada.json"
+    if sha(old_path) != read_json(OLD_CHAIN / "trava.json")["sha256"]["base.json"]:
+        raise SystemExit("base_rodada.json da viva_20261125_rodada4 difere do base.json que a trava da rodada4_base aprovou")
+    cfg = read_json(old_path)
+    recorded = read_json(OLD_BASE / "manifest.json")["inputs"]
+    inputs, new = cfg["inputs"], json.loads(json.dumps(cfg))
+    replace = {**{k: FORMATION / "B/resultado" / f for k, f in FORMATION_FILES.items()}, **{k: LAYERS / f for k, f in LAYER_FILES.items()}, **RELEASE_FILES}
+    wrong = [f"{k}: {inputs.get(k)}" for k in [*replace, "value_corrections"]
+             if not inputs.get(k) or not Path(inputs[k]).exists() or lookup(recorded, inputs[k]) != sha(inputs[k])]
+    if wrong:
+        raise SystemExit(f"insumos da configuração da rodada4_base fora do que ela leu: {wrong}")
+    for k, p in replace.items():
+        new["inputs"][k] = absolute(p)
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ("configuracao.json", CORRECTIONS_NAME, REMOVED_CORRECTIONS):
+        (out / name).unlink(missing_ok=True)
+    if CORRECOES_V17 != "so_sobre_valor_corrigido":
+        raise SystemExit(f"CORRECOES_V17 = {CORRECOES_V17!r}: esta cadeia só implementa a decisão de 01/12/2026")
+    cells_path = O / "painel/celulas_painel.csv"
+    if sha(cells_path) != painel["sha256"]["celulas_painel.csv"]:
+        raise SystemExit("painel/celulas_painel.csv não é o que celulas_painel.py aprovou")
+    original_path = Path(inputs["value_corrections"])
+    original = pl.read_csv(original_path, infer_schema_length=0)
+    kept, removed = retire_corrections(original, pl.read_csv(cells_path, infer_schema_length=0))
+    bad_removed = removed.filter(~pl.col("classe").is_in(list(ACCEPTED)))
+    if bad_removed.height:
+        raise SystemExit(f"correção da v17 retirada por célula do painel sem causa aceita: {bad_removed.head(10).rows()}")
+    kept_text = kept.write_csv()
+    (out / CORRECTIONS_NAME).write_text(kept_text, encoding="utf8", newline="")
+    removed.write_csv(out / REMOVED_CORRECTIONS)
+    new["inputs"]["value_corrections"] = absolute(RUN_BASE / CORRECTIONS_NAME)
+    new["output"] = absolute(RUN_BASE / "resultado")
+    swapped = sorted([*replace, "value_corrections"])
+    changed = sorted(k for k in set(cfg) | set(new) if cfg.get(k) != new.get(k))
+    changed_inputs = sorted(k for k in set(inputs) | set(new["inputs"]) if inputs.get(k) != new["inputs"].get(k))
+    if changed != ["inputs", "output"] or changed_inputs != swapped:
+        raise SystemExit(f"a configuração mudou além dos insumos do painel novo e da saída: {changed} {changed_inputs}")
+    norm = lambda s: str(s).replace("\\", "/").casefold()
+    stale = sorted({s for s in strings(new["inputs"]) for t in STALE if t in norm(s)})
+    if stale:
+        raise SystemExit(f"a configuração nova ainda cita a cadeia antiga: {stale}")
+    kept_inputs, bad = {}, []
+    for name, value in new["inputs"].items():
+        if name in swapped:
+            continue
+        for p in (value if isinstance(value, list) else [value]):
+            digest = sha(p) if Path(p).exists() else None
+            if digest is None or lookup(recorded, p) != digest:
+                bad.append(f"{name}: {p}")
+            kept_inputs.setdefault(name, {})[p] = digest
+    if bad:
+        raise SystemExit(f"insumos mantidos diferentes do manifest da viva_20261125_rodada4: {bad}")
+    RUN_BASE.mkdir(parents=True)
+    (RUN_BASE / CORRECTIONS_NAME).write_text(kept_text, encoding="utf8", newline="")
+    if sha(RUN_BASE / CORRECTIONS_NAME) != sha(out / CORRECTIONS_NAME):
+        raise SystemExit("a cópia das correções na pasta da base difere da versionada")
+    (RUN_BASE / "base.json").write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    insumos = {k: {"depois": new["inputs"][k], "sha256": {new["inputs"][k]: sha(new["inputs"][k])}, "antes": rel(inputs[k]), "antes_sha256": sha(inputs[k])} for k in swapped}
+    insumos |= {k: {"depois": new["inputs"][k], "sha256": v} for k, v in kept_inputs.items()}
+    summary = {"tudo_ok": True, "origem": rel(old_path), "origem_sha256": sha(old_path), "configuracao": rel(RUN_BASE / "base.json"),
+               "configuracao_sha256": sha(RUN_BASE / "base.json"), "trocados": swapped, "insumos": insumos,
+               "correcoes_v17": {"modo": CORRECOES_V17, "origem": rel(original_path), "origem_sha256": sha(original_path), "linhas": original.height,
+                                 "mantidas": kept.height, "retiradas": removed.height, "retiradas_por_classe": dict(removed.group_by("classe").len().iter_rows()),
+                                 "sha256": sha(out / CORRECTIONS_NAME), "retiradas_sha256": sha(out / REMOVED_CORRECTIONS)},
+               "identidade": identity(O / "comum.py", O / "configurar_base.py")}
+    write_json(out / "configuracao.json", summary)
+    print(json.dumps({"configuracao": summary["configuracao"], "trocados": swapped, "correcoes_retiradas": removed.height}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

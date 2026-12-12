@@ -1,0 +1,119 @@
+"""Registra os arquivos que um passo da cadeia abre, para separar leitura de menção (pedido de 12/12/2026: quais pastas arquivadas a base de fato lê).
+
+Uso, da raiz:
+  python data/audits/rodada5_base_20261212/auditar_aberturas.py <passo> <script.py> [argumentos]
+  python data/audits/rodada5_base_20261212/auditar_aberturas.py <passo> -m <módulo> [argumentos]
+Grava data/audits/rodada5_base_20261212/aberturas/<passo>.csv com (passo, via, caminho, modo, existe, dentro_do_projeto), uma linha por (via, caminho, modo).
+
+O mecanismo:
+- sys.addaudithook vê todo "open" feito pelo Python (open, io.open, pathlib.read_text, shutil.copy2...), antes de abrir: uma tentativa que falha (arquivo ausente)
+  também é registrada, com existe=False;
+- o polars, o pyarrow, o pandas e o duckdb leem arquivos no código nativo, que não passa pelo gancho. Por isso as funções de leitura usadas no projeto
+  (pl.read_*/scan_*, pq.ParquetFile/read_schema/read_metadata/read_table, pd.read_parquet/read_csv) são embrulhadas para registrar o caminho que recebem (via=polars,
+  pyarrow, pandas). Um SQL do duckdb que cita arquivo não é visto (o passo da base não usa duckdb na leitura dos insumos; marketdata usa duckdb em outras ferramentas).
+- Uma pasta lida por glob (scan_parquet("pasta/*.parquet")) é registrada pelo padrão.
+Registra tudo sob a raiz do projeto e sob C:/motor_execucoes; o resto (bibliotecas, temporários) fica de fora.
+"""
+import atexit
+import csv
+import os
+import runpy
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().resolve()
+EXTRA = Path("C:/motor_execucoes").resolve()
+OUT = Path(__file__).resolve().parent / "aberturas"
+SEEN: dict = {}
+
+
+def _norm(path) -> str | None:
+    if isinstance(path, int):
+        return None
+    try:
+        p = Path(os.fsdecode(path))
+    except TypeError:
+        return None
+    try:
+        return str((p if p.is_absolute() else ROOT / p).resolve(strict=False))
+    except (OSError, ValueError):
+        return None
+
+
+def _record(via: str, path, mode: str = "") -> None:
+    full = _norm(path)
+    if full is None:
+        return
+    low = full.casefold()
+    inside = low.startswith(str(ROOT).casefold())
+    if not inside and not low.startswith(str(EXTRA).casefold()):
+        return
+    key = (via, full, mode)
+    if key not in SEEN:
+        SEEN[key] = inside
+
+
+def _hook(event: str, args) -> None:
+    if event == "open" and args:
+        mode = args[1] if len(args) > 1 and isinstance(args[1], str) else ""
+        _record("python", args[0], mode or "r")
+
+
+def _wrap(module, names: tuple, via: str) -> None:
+    for name in names:
+        fn = getattr(module, name, None)
+        if fn is None:
+            continue
+
+        def wrapper(*a, __fn=fn, **k):
+            target = a[0] if a else k.get("source", k.get("path", k.get("file")))
+            for t in (target if isinstance(target, (list, tuple)) else [target]):
+                if isinstance(t, (str, os.PathLike)):
+                    _record(via, t, "r")
+            return __fn(*a, **k)
+
+        wrapper.__wrapped__ = fn
+        setattr(module, name, wrapper)
+
+
+def _write(step: str) -> None:
+    OUT.mkdir(exist_ok=True)
+    rows = []
+    for (via, full, mode), inside in sorted(SEEN.items()):
+        shown = Path(full)
+        try:
+            shown = shown.relative_to(ROOT).as_posix()
+        except ValueError:
+            shown = shown.as_posix()
+        exists = os.path.exists(full.split("*")[0]) if "*" in full else os.path.exists(full)
+        rows.append([step, via, shown, mode, exists, inside])
+    with open(OUT / f"{step}.csv", "w", newline="", encoding="utf8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["passo", "via", "caminho", "modo", "existe", "dentro_do_projeto"])
+        w.writerows(rows)
+
+
+def main() -> None:
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    step, rest = sys.argv[1], sys.argv[2:]
+    import polars as pl
+    import pyarrow.parquet as pq
+    import pandas as pd
+    _wrap(pl, ("read_parquet", "scan_parquet", "read_csv", "scan_csv", "read_parquet_schema", "read_ipc", "scan_ipc", "read_json", "read_ndjson", "read_excel"), "polars")
+    _wrap(pq, ("ParquetFile", "read_schema", "read_metadata", "read_table"), "pyarrow")
+    _wrap(pd, ("read_parquet", "read_csv", "read_excel"), "pandas")
+    atexit.register(_write, step)
+    sys.addaudithook(_hook)
+    if rest[0] == "-m":
+        sys.argv = [rest[1], *rest[2:]]
+        runpy.run_module(rest[1], run_name="__main__", alter_sys=True)
+    else:
+        script = Path(rest[0]).resolve()
+        sys.argv = [str(script), *rest[1:]]
+        sys.path.insert(0, str(script.parent))
+        runpy.run_path(str(script), run_name="__main__")
+
+
+if __name__ == "__main__":
+    main()

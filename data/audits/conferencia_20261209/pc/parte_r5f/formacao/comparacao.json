@@ -1,0 +1,204 @@
+{
+ "painel_sha256": {
+  "rodada4_base": "5a5c60e4609fe15ffb472e618962dd7658701e2873b721ff4b7f075dd1aa92f1",
+  "rodada5": "b3a6d1c5781045c14041e09ae96f5e64724298e95cf8c609e49c5eb8f1d76792"
+ },
+ "celulas_painel_por_classe": {
+  "documento_novo": 551,
+  "regra": 34275
+ },
+ "companhias_com_documento_novo": [
+  "BR_CVM_004448"
+ ],
+ "A": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": [
+   "calendario.parquet",
+   "candidatos_liquidez.parquet",
+   "correcoes_retorno.csv",
+   "instrumentos_sem_yahoo.csv",
+   "por_data.csv",
+   "retornos_formacao.parquet",
+   "selecao_instrumentos.csv"
+  ],
+  "diferentes": [],
+  "por_tabela": {
+   "demonstracoes_anteriores.parquet": {
+    "colunas_novas": [
+     "ebitda_disclosed_ttm_restated"
+    ],
+    "colunas_retiradas": [],
+    "colunas_ok": true,
+    "colunas_novas_celulas": {
+     "ebitda_disclosed_ttm_restated": {
+      "linhas": 18103,
+      "com_valor": 0,
+      "diferentes_do_painel": 0
+     }
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "linhas_fora_de_documento_novo": 0,
+    "celulas": 31111,
+    "trocas_de_referencia": 0,
+    "trocas_fora_de_documento_novo": 0,
+    "por_classe": {
+     "documento_novo": 450,
+     "regra": 30661
+    },
+    "ok": true
+   },
+   "painel_formacao.parquet": {
+    "colunas_novas": [
+     "ebitda_disclosed_ttm_restated"
+    ],
+    "colunas_retiradas": [],
+    "colunas_ok": true,
+    "colunas_novas_celulas": {
+     "ebitda_disclosed_ttm_restated": {
+      "linhas": 18936,
+      "com_valor": 0,
+      "diferentes_do_painel": 0
+     }
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "linhas_fora_de_documento_novo": 0,
+    "celulas": 34184,
+    "trocas_de_referencia": 0,
+    "trocas_fora_de_documento_novo": 0,
+    "por_classe": {
+     "documento_novo": 474,
+     "regra": 33710
+    },
+    "ok": true
+   }
+  },
+  "manifesto": {
+   "campos_mudados": [
+    "code",
+    "code_identity.marketdata/services/b3_total_return.py",
+    "code_identity.marketdata/services/formation_panel.py",
+    "code_identity.marketdata/utils/paths.py",
+    "config.inputs.panel",
+    "config.output"
+   ],
+   "identidade_do_codigo_mudou": [
+    "code",
+    "code_identity.marketdata/services/b3_total_return.py",
+    "code_identity.marketdata/services/formation_panel.py",
+    "code_identity.marketdata/utils/paths.py"
+   ],
+   "fora_do_esperado": [],
+   "insumos_ok": true,
+   "ok": true
+  },
+  "sem_causa": {
+   "celulas": 0,
+   "exemplos": []
+  },
+  "ok": true
+ },
+ "B": {
+  "so_na_antiga": [],
+  "so_na_nova": [],
+  "iguais": [
+   "calendario.parquet",
+   "candidatos_liquidez.parquet",
+   "correcoes_retorno.csv",
+   "instrumentos_sem_yahoo.csv",
+   "por_data.csv",
+   "retornos_formacao.parquet",
+   "selecao_instrumentos.csv"
+  ],
+  "diferentes": [],
+  "por_tabela": {
+   "demonstracoes_anteriores.parquet": {
+    "colunas_novas": [
+     "ebitda_disclosed_ttm_restated"
+    ],
+    "colunas_retiradas": [],
+    "colunas_ok": true,
+    "colunas_novas_celulas": {
+     "ebitda_disclosed_ttm_restated": {
+      "linhas": 18103,
+      "com_valor": 0,
+      "diferentes_do_painel": 0
+     }
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "linhas_fora_de_documento_novo": 0,
+    "celulas": 31111,
+    "trocas_de_referencia": 0,
+    "trocas_fora_de_documento_novo": 0,
+    "por_classe": {
+     "documento_novo": 450,
+     "regra": 30661
+    },
+    "ok": true
+   },
+   "painel_formacao.parquet": {
+    "colunas_novas": [
+     "ebitda_disclosed_ttm_restated"
+    ],
+    "colunas_retiradas": [],
+    "colunas_ok": true,
+    "colunas_novas_celulas": {
+     "ebitda_disclosed_ttm_restated": {
+      "linhas": 18936,
+      "com_valor": 0,
+      "diferentes_do_painel": 0
+     }
+    },
+    "linhas_so_na_antiga": 0,
+    "linhas_so_na_nova": 0,
+    "linhas_fora_de_documento_novo": 0,
+    "celulas": 34184,
+    "trocas_de_referencia": 0,
+    "trocas_fora_de_documento_novo": 0,
+    "por_classe": {
+     "documento_novo": 474,
+     "regra": 33710
+    },
+    "ok": true
+   }
+  },
+  "manifesto": {
+   "campos_mudados": [
+    "code",
+    "code_identity.marketdata/services/b3_total_return.py",
+    "code_identity.marketdata/services/formation_panel.py",
+    "code_identity.marketdata/utils/paths.py",
+    "config.inputs.panel",
+    "config.output"
+   ],
+   "identidade_do_codigo_mudou": [
+    "code",
+    "code_identity.marketdata/services/b3_total_return.py",
+    "code_identity.marketdata/services/formation_panel.py",
+    "code_identity.marketdata/utils/paths.py"
+   ],
+   "fora_do_esperado": [],
+   "insumos_ok": true,
+   "ok": true
+  },
+  "sem_causa": {
+   "celulas": 0,
+   "exemplos": []
+  },
+  "ok": true
+ },
+ "tudo_ok": true,
+ "sha256": {
+  "celulas_A.csv": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a",
+  "celulas_B.csv": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a",
+  "painel_A": "cce6014a34d23b1670cf08654b8a49f43ee6c8dc634b987254f902dc8443a1be",
+  "painel_B": "f512a940e1874ac166a53b1ca659b585ff20e02f8bc04f3ef38447377e2b1f35"
+ },
+ "identidade": {
+  "data/audits/rodada5_base_20261212/comum.py": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb",
+  "data/audits/rodada5_base_20261212/comparar_formacao.py": "9c2d40f58e7265b59f862654f571c2a1992baae9064f902f66cce7de076891a4"
+ }
+}

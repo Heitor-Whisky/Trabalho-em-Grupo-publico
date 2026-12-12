@@ -1,0 +1,929 @@
+{
+ "tudo_ok": false,
+ "checagens": {
+  "esquema": "ok",
+  "linhas": "falha",
+  "celulas": "ok",
+  "recalculo_winsor": "ok",
+  "limites": "falha",
+  "recalculo_historico": "ok",
+  "dicionario": "ok",
+  "cenarios": "falha"
+ },
+ "colunas_retiradas_declaradas": {
+  "base_principal": [],
+  "dicionario": [],
+  "dicionario_sem_coluna": []
+ },
+ "colunas_novas_declaradas": {
+  "base_principal": [],
+  "dicionario": []
+ },
+ "linhas": {
+  "novas": 3,
+  "retiradas": 70,
+  "sem_causa": 1
+ },
+ "linhas_causas": {
+  "nova": {
+   "linhas": 3,
+   "com_causa": 3
+  },
+  "retirada": {
+   "linhas": 70,
+   "com_causa": 69
+  }
+ },
+ "amostra_principal": {
+  "a": {
+   "linhas": 11771,
+   "companhias": 353
+  },
+  "b": {
+   "linhas": 11704,
+   "companhias": 353
+  },
+  "esperada": {
+   "linhas": 11771,
+   "companhias": 353
+  },
+  "a_igual_a_esperada": true,
+  "amostra_principal_mudou": true
+ },
+ "celulas_por_causa": {
+  "camadas_linhagem_metadado": 251,
+  "camadas_marcas": 551,
+  "historico_recalculado": 4230,
+  "limites_recalculados": 10767,
+  "painel_regra": 1614
+ },
+ "fora_das_causas": [],
+ "causas_sem_celula": [
+  "camadas_escopo",
+  "camadas_escopo_metadado",
+  "camadas_linhagem",
+  "correcoes_retiradas",
+  "painel_documento_novo",
+  "ruido"
+ ],
+ "depois_da_mestra": {
+  "ruido_fora_do_limite": [],
+  "metadado_que_muda_numero": [],
+  "marcas_vivas_mudadas": [],
+  "ok": true
+ },
+ "limites": {
+  "mudados": 1340,
+  "provados": 23,
+  "sem_prova": [
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2012-06-30",
+    -32.712517795771554,
+    -32.818592369708,
+    61.547744798885645,
+    61.74824452819999,
+    false,
+    true,
+    true,
+    3,
+    "BR_CVM_008672 2012-06-30; BR_CVM_020907 2012-06-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2012-09-30",
+    -50.748368661106305,
+    -50.85377502767617,
+    51.101533128317904,
+    51.145594453450585,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_008672 2012-09-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2012-12-31",
+    -50.825091098386224,
+    -50.84929724102027,
+    52.60303598302586,
+    44.43015866824454,
+    false,
+    true,
+    true,
+    3,
+    "BR_CVM_008672 2012-12-31; BR_CVM_020010 2012-12-31; BR_CVM_020184 2012-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2013-03-31",
+    -69.43722943722945,
+    -65.57792302833866,
+    26.9564288486937,
+    27.060295905254186,
+    false,
+    true,
+    true,
+    2,
+    "BR_CVM_020184 2013-03-31; BR_CVM_022772 2013-03-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2013-06-30",
+    -53.74779165879309,
+    -53.83990628424502,
+    117.82859805567,
+    118.03364477137647,
+    false,
+    true,
+    true,
+    3,
+    "BR_CVM_011312 2013-06-30; BR_CVM_019330 2013-06-30; BR_CVM_020184 2013-06-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2013-09-30",
+    -39.4266034897622,
+    -39.433682459024396,
+    62.542278360083706,
+    62.62473418324223,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_019330 2013-09-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2013-12-31",
+    -47.267327102232365,
+    -47.33494152172298,
+    32.94505348445556,
+    29.854444736751844,
+    false,
+    true,
+    true,
+    2,
+    "BR_CVM_019330 2013-12-31; BR_CVM_020265 2013-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2014-03-31",
+    -34.31332963030461,
+    -34.4066630573855,
+    47.52590173382195,
+    47.53511453741684,
+    false,
+    true,
+    true,
+    2,
+    "BR_CVM_020265 2014-03-31; BR_CVM_023140 2014-03-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2014-06-30",
+    -51.49675324675329,
+    -51.590909090909136,
+    34.27679285420003,
+    34.55357839434124,
+    false,
+    false,
+    false,
+    2,
+    "BR_CVM_017450 2014-06-30; BR_CVM_023264 2014-06-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2014-12-31",
+    -54.79646455674762,
+    -54.843372033869734,
+    50.84159117759562,
+    51.2243031040931,
+    false,
+    false,
+    false,
+    2,
+    "BR_CVM_017450 2014-12-31; BR_CVM_020168 2014-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2015-12-31",
+    -46.241007480080015,
+    -46.30769437382336,
+    148.20561291225866,
+    148.55592226224852,
+    false,
+    false,
+    false,
+    1,
+    "BR_CVM_006815 2015-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2016-03-31",
+    -50.59607790514049,
+    -50.61176416580208,
+    84.11601357118994,
+    84.16530369259875,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_006815 2016-03-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2016-09-30",
+    -38.43791859377578,
+    -38.46338949016426,
+    70.78981573746914,
+    70.94916172150846,
+    false,
+    true,
+    true,
+    3,
+    "BR_CVM_006505 2016-09-30; BR_CVM_010472 2016-09-30; BR_CVM_014826 2016-09-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2017-12-31",
+    -48.65933333333332,
+    -48.66399999999999,
+    53.35216163167433,
+    53.551798749736164,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_004030 2017-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2018-03-31",
+    -60.93787775392862,
+    -61.156461640104254,
+    70.81017471312839,
+    71.09861528069555,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_024252 2018-03-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2018-06-30",
+    -34.90973004508018,
+    -34.96251481520319,
+    64.5697423303949,
+    64.65734757614702,
+    false,
+    true,
+    true,
+    3,
+    "BR_CVM_017892 2018-06-30; BR_CVM_020575 2018-06-30; BR_CVM_024252 2018-06-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2018-09-30",
+    -36.69134019853374,
+    -36.76737400808761,
+    140.23705259698016,
+    140.2804647836405,
+    false,
+    true,
+    true,
+    2,
+    "BR_CVM_017892 2018-09-30; BR_CVM_020575 2018-09-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2018-12-31",
+    -48.88220156719105,
+    -49.01752097345802,
+    84.36401126840119,
+    84.50099339048285,
+    false,
+    true,
+    true,
+    4,
+    "BR_CVM_002437 2018-12-31; BR_CVM_014311 2018-12-31; BR_CVM_017892 2018-12-31; BR_CVM_020575 2018-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2019-09-30",
+    -21.986531749770066,
+    -22.046162558279146,
+    149.72366393883794,
+    150.1381360132136,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_021490 2019-09-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2019-12-31",
+    -72.43185894327058,
+    -72.4934652740424,
+    17.405286560255483,
+    17.456199206898667,
+    false,
+    true,
+    true,
+    2,
+    "BR_CVM_004170 2019-12-31; BR_CVM_021490 2019-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2020-06-30",
+    -32.88802907258981,
+    -32.88845404480347,
+    65.99493025823237,
+    66.28532981025634,
+    false,
+    false,
+    false,
+    1,
+    "BR_CVM_024783 2020-06-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2020-09-30",
+    -14.82653738561271,
+    -14.840800837851202,
+    342.60476912935144,
+    344.89155198651724,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_024783 2020-09-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2020-12-31",
+    -28.001349527665305,
+    -28.0128205128205,
+    114.36400078012151,
+    114.54914452048804,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_024783 2020-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2021-06-30",
+    -52.768575396296036,
+    -52.77218396095147,
+    39.932563088851914,
+    39.969647200751226,
+    false,
+    true,
+    true,
+    2,
+    "BR_CVM_022365 2021-06-30; BR_CVM_025640 2021-06-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2021-09-30",
+    -50.67368580901973,
+    -50.69270058198957,
+    25.629121217107496,
+    25.64317047361081,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_022365 2021-09-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2021-12-31",
+    -40.71783267074194,
+    -40.7181050911383,
+    56.480796350930056,
+    55.899208566107966,
+    false,
+    false,
+    false,
+    1,
+    "BR_CVM_022365 2021-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2022-03-31",
+    -67.25274634685111,
+    -67.28120007900998,
+    21.178345600497707,
+    21.25109372128571,
+    false,
+    true,
+    true,
+    2,
+    "BR_CVM_025640 2022-03-31; BR_CVM_026077 2022-03-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2022-06-30",
+    -29.64899135446687,
+    -29.65504322766572,
+    104.89480463724628,
+    104.92476794754434,
+    false,
+    true,
+    true,
+    1,
+    "BR_CVM_026077 2022-06-30",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2022-12-31",
+    -64.14447427996724,
+    -64.15386022433619,
+    53.1878576091426,
+    53.42945475218199,
+    false,
+    true,
+    true,
+    2,
+    "BR_CVM_020028 2022-12-31; BR_CVM_026441 2022-12-31",
+    "sem prova"
+   ],
+   [
+    "limites_winsorizacao.parquet",
+    "return_future_pct",
+    "2023-06-30",
+    -57.12394822807688,
+    -57.184648080496416,
+    29.236011403437352,
+    29.240042378925523,
+    false,
+    true,
+    true,
+    3,
+    "BR_CVM_021350 2023-06-30; BR_CVM_022055 2023-06-30",
+    "sem prova"
+   ]
+  ],
+  "excecoes_passadas_a_mestra": [
+   {
+    "variable": "roa_pct",
+    "signal_date": "2014-09-30",
+    "reason": "propagacao:regras_rodada5: limites de roa_pct_winsor em 2014-09-30 (-65.58222200663555 -> -66.0208060269931, 26.834130912561836 -> 26.834130912561836); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_008672 2014-09-30; BR_CVM_012319 2014-09-30; BR_CVM_012572 2014-09-30; BR_CVM_020010 2014-09-30; BR_CVM_020184 2014-09-30"
+   },
+   {
+    "variable": "roa_pct",
+    "signal_date": "2016-12-31",
+    "reason": "propagacao:regras_rodada5: limites de roa_pct_winsor em 2016-12-31 (-90.87745286519522 -> -115.55225032936922, 27.686104025072936 -> 27.686104025072936); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_006505 2016-12-31; BR_CVM_006815 2016-12-31; BR_CVM_012572 2016-12-31; BR_CVM_014826 2016-12-31; BR_CVM_019569 2016-12-31; BR_CVM_020010 2016-12-31; BR_CVM_020184 2016-12-31 | propagacao:regras_rodada5: limites de roa_pct_winsor_w25 em 2016-12-31 (-45.49207392795874 -> -68.23339201504956, 19.02386635103066 -> 19.02386635103066); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_006505 2016-12-31; BR_CVM_006815 2016-12-31; BR_CVM_012572 2016-12-31; BR_CVM_014826 2016-12-31; BR_CVM_019569 2016-12-31; BR_CVM_020010 2016-12-31; BR_CVM_020184 2016-12-31"
+   },
+   {
+    "variable": "roa_pct",
+    "signal_date": "2017-06-30",
+    "reason": "propagacao:regras_rodada5: limites de roa_pct_winsor em 2017-06-30 (-85.16090704704507 -> -115.5179059271495, 52.01322526300298 -> 52.01322526300298); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_006815 2017-06-30; BR_CVM_014133 2017-06-30; BR_CVM_020184 2017-06-30 | propagacao:regras_rodada5: limites de roa_pct_winsor_w25 em 2017-06-30 (-43.30581772231614 -> -66.29295157997828, 23.882690019591095 -> 23.882690019591095); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_006815 2017-06-30; BR_CVM_014133 2017-06-30; BR_CVM_020184 2017-06-30"
+   },
+   {
+    "variable": "roa_pct",
+    "signal_date": "2019-03-31",
+    "reason": "propagacao:regras_rodada5: limites de roa_pct_winsor em 2019-03-31 (-38.762331512263415 -> -38.762331512263415, 30.253106661158615 -> 28.45103938342197); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2019-03-31; BR_CVM_006815 2019-03-31; BR_CVM_009989 2019-03-31 | propagacao:regras_rodada5: limites de roa_pct_winsor_w25 em 2019-03-31 (-30.91992840668473 -> -30.91992840668473, 22.730653638540964 -> 21.525087698265434); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2019-03-31; BR_CVM_006815 2019-03-31; BR_CVM_009989 2019-03-31"
+   },
+   {
+    "variable": "cfo_assets_pct",
+    "signal_date": "2014-09-30",
+    "reason": "propagacao:regras_rodada5: limites de cfo_assets_pct_winsor em 2014-09-30 (-18.058720560694674 -> -18.257362410262648, 29.2966427939983 -> 29.336250963480925); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_011932 2014-09-30 | propagacao:regras_rodada5: limites de cfo_assets_pct_winsor_w25 em 2014-09-30 (-8.916549117806682 -> -8.917872159758797, 25.183207905411948 -> 25.188778426115316); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_011932 2014-09-30"
+   },
+   {
+    "variable": "cfo_assets_pct",
+    "signal_date": "2016-12-31",
+    "reason": "propagacao:regras_rodada5: limites de cfo_assets_pct_winsor em 2016-12-31 (-11.528498714534415 -> -11.55454910556486, 24.92524873353268 -> 24.991035619471425); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_014826 2016-12-31; BR_CVM_020575 2016-12-31 | propagacao:regras_rodada5: limites de cfo_assets_pct_winsor_w25 em 2016-12-31 (-9.306619828353101 -> -9.30918237177196, 21.733346266582668 -> 21.749859059802503); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_014826 2016-12-31; BR_CVM_020575 2016-12-31"
+   },
+   {
+    "variable": "cfo_assets_pct",
+    "signal_date": "2017-06-30",
+    "reason": "propagacao:regras_rodada5: limites de cfo_assets_pct_winsor em 2017-06-30 (-35.699839838342335 -> -35.976695060956544, 25.84903520017957 -> 25.85638393840275); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2017-06-30; BR_CVM_022020 2017-06-30 | propagacao:regras_rodada5: limites de cfo_assets_pct_winsor_w25 em 2017-06-30 (-15.409410489301413 -> -15.557759261805263, 21.85685738521602 -> 21.890512733289324); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2017-06-30; BR_CVM_022020 2017-06-30"
+   },
+   {
+    "variable": "cfo_assets_pct",
+    "signal_date": "2017-09-30",
+    "reason": "propagacao:regras_rodada5: limites de cfo_assets_pct_winsor em 2017-09-30 (-30.63420688448629 -> -30.715892253177053, 24.290035652131905 -> 24.304852338707256); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2017-09-30 | propagacao:regras_rodada5: limites de cfo_assets_pct_winsor_w25 em 2017-09-30 (-10.833643767231209 -> -10.84176565544926, 20.801031405918657 -> 20.814678121269687); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2017-09-30"
+   },
+   {
+    "variable": "cfo_assets_pct",
+    "signal_date": "2019-06-30",
+    "reason": "propagacao:regras_rodada5: limites de cfo_assets_pct_winsor em 2019-06-30 (-21.20247134659681 -> -21.212174936239627, 22.206809690270262 -> 22.207999804509317); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_021490 2019-06-30 | propagacao:regras_rodada5: limites de cfo_assets_pct_winsor_w25 em 2019-06-30 (-12.743071169223395 -> -12.871006983034961, 21.142568205530473 -> 21.144278493850603); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_021490 2019-06-30"
+   },
+   {
+    "variable": "asset_turnover",
+    "signal_date": "2017-06-30",
+    "reason": "propagacao:regras_rodada5: limites de asset_turnover_winsor em 2017-06-30 (0.0 -> 0.0, 2.0542741749954305 -> 2.057132694488136); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2017-06-30; BR_CVM_006815 2017-06-30; BR_CVM_020788 2017-06-30; BR_CVM_023310 2017-06-30 | propagacao:regras_rodada5: limites de asset_turnover_winsor_w25 em 2017-06-30 (0.0 -> 0.0, 1.6361901242388492 -> 1.6375234398596101); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2017-06-30; BR_CVM_006815 2017-06-30; BR_CVM_020788 2017-06-30; BR_CVM_023310 2017-06-30"
+   },
+   {
+    "variable": "asset_turnover",
+    "signal_date": "2017-09-30",
+    "reason": "propagacao:regras_rodada5: limites de asset_turnover_winsor em 2017-09-30 (0.0 -> 0.0, 2.1172289777737805 -> 2.1209334638090045); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2017-09-30; BR_CVM_006815 2017-09-30; BR_CVM_020010 2017-09-30; BR_CVM_023310 2017-09-30 | propagacao:regras_rodada5: limites de asset_turnover_winsor_w25 em 2017-09-30 (0.0 -> 0.0, 1.6101042893135786 -> 1.6129677677623868); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_002453 2017-09-30; BR_CVM_006815 2017-09-30; BR_CVM_020010 2017-09-30; BR_CVM_023310 2017-09-30"
+   },
+   {
+    "variable": "asset_turnover",
+    "signal_date": "2019-03-31",
+    "reason": "propagacao:regras_rodada5: limites de asset_turnover_winsor_w25 em 2019-03-31 (0.01475028274838653 -> 0.010114741827509799, 1.6059149553663905 -> 1.6059149553663905); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_006815 2019-03-31"
+   },
+   {
+    "variable": "asset_turnover",
+    "signal_date": "2019-06-30",
+    "reason": "propagacao:regras_rodada5: limites de asset_turnover_winsor_w25 em 2019-06-30 (0.014783430623323917 -> 0.010900807304273754, 1.688029557411916 -> 1.688029557411916); quantis recalculados na população elegível iguais aos gravados em A e em B; a população só difere nas linhas com causa: BR_CVM_006815 2019-06-30; BR_CVM_010456 2019-06-30; BR_CVM_019305 2019-06-30"
+   }
+  ]
+ },
+ "cenarios": {
+  "mudados": 83,
+  "provados": 82,
+  "sem_prova": [
+   [
+    "main",
+    "{\"observations\": [11771, 11704]}",
+    "assets_average, roa_pct",
+    1887,
+    false,
+    "sem prova"
+   ]
+  ]
+ },
+ "correcoes_v17_retiradas": 10,
+ "linhas_da_base_com_causa_forte": 1887,
+ "configuracao_da_base": {
+  "configuracao_sha256": "0dc501da69f0fbfdfdaa3f09f5e55bb573ec8246ec6e340e2167c7a8df901520"
+ },
+ "marcas": {
+  "base_principal": {
+   "tabela": "base_principal",
+   "colunas": [
+    "capitalizacao_viva_corrigida",
+    "curadoria_pendente",
+    "ttm_perimetro_misto",
+    "exercicio_nao_civil",
+    "ttm_quebra_apresentacao"
+   ],
+   "diferentes": {},
+   "ok": true
+  },
+  "observacoes_auditadas": {
+   "tabela": "observacoes_auditadas",
+   "colunas": [
+    "capitalizacao_viva_corrigida",
+    "curadoria_pendente",
+    "ttm_perimetro_misto",
+    "exercicio_nao_civil",
+    "ttm_quebra_apresentacao"
+   ],
+   "diferentes": {},
+   "ok": true
+  }
+ },
+ "observacoes_auditadas": {
+  "linhas_so_num_lado": 0,
+  "linhas_so_num_lado_sem_causa": 0,
+  "colunas_comparadas": 732,
+  "celulas": 40551,
+  "por_causa": {
+   "forte": 38742,
+   "metadado": 355,
+   "sem_causa": 1454
+  },
+  "exemplos_sem_causa": [
+   [
+    "BR_CVM_001686",
+    "2011-12-31",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_001686",
+    "2012-06-30",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_001686",
+    "2012-09-30",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_002437",
+    "2018-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_003182",
+    "2011-12-31",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_003654",
+    "2011-12-31",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_004030",
+    "2017-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_004448",
+    "2025-09-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_004820",
+    "2011-12-31",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_006505",
+    "2016-09-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_006815",
+    "2015-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_006815",
+    "2016-03-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_007811",
+    "2011-12-31",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_007811",
+    "2012-09-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_007811",
+    "2012-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_008605",
+    "2021-09-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_008605",
+    "2021-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_008605",
+    "2022-03-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_008672",
+    "2012-06-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_008672",
+    "2012-09-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_008672",
+    "2012-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_009040",
+    "2011-12-31",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_009415",
+    "2012-09-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_010472",
+    "2016-09-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_010960",
+    "2017-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_010960",
+    "2018-03-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_011207",
+    "2011-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_011312",
+    "2013-06-30",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ],
+   [
+    "BR_CVM_011991",
+    "2011-12-31",
+    "net_income_total_ttm__internal_gap",
+    "true",
+    "false"
+   ],
+   [
+    "BR_CVM_012190",
+    "2024-12-31",
+    "net_income_total_ttm__internal_gap",
+    "false",
+    "true"
+   ]
+  ],
+  "esquema": {
+   "so_a": [],
+   "so_b": [
+    "ebitda_disclosed_ttm_restated"
+   ],
+   "declaradas": [],
+   "novas_declaradas": []
+  },
+  "ok": false
+ },
+ "gretl": {
+  "retiradas": [],
+  "novas": [],
+  "esperadas_retiradas": [],
+  "novas_admitidas": [],
+  "ok": false,
+  "linhas": [
+   11771,
+   11704
+  ]
+ },
+ "origem": {
+  "formacao_B": true,
+  "painel_de_escala": true,
+  "documentos": true,
+  "formacao_leu_o_painel_da_rodada5": true,
+  "camadas": {
+   "lineage": true,
+   "scope_equivalence": true,
+   "row_flags": true
+  },
+  "cadeia_antiga_citada": [],
+  "codigo": {
+   "A": "6f600349c6654be90245ea4ac67c979c6dd27a19258abebfc4ff8ad3a8b18ffe",
+   "B": "2da44c36f21352d3630c3b4f4e3e4782e1ee60ad4ef93826f628fb961b9f992f"
+  },
+  "codigo_mudou": true,
+  "ok": true
+ },
+ "sha256": {
+  "manifest.json": "3f945330e07701752719c8d44b86a043a171149d2c8c5919e1710f5be6fd8fc2",
+  "config_used.json": "8c0d7bd0333707016905cce3007c629ef66a5345dd1d9c715d579049d97d5bd0",
+  "base_principal.parquet": "8da6a112c67fa9e89c8b9212a841a76e0e94259417e00a168c485311f7952778",
+  "observacoes_auditadas.parquet": "6d5fb0b2cd22877cb46ae044b9edd430e79db2f3d3adb77c808b5ee77094e59e",
+  "base.json": "0dc501da69f0fbfdfdaa3f09f5e55bb573ec8246ec6e340e2167c7a8df901520"
+ },
+ "sha256_causas": {
+  "camadas_escopo.csv": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294",
+  "camadas_escopo_metadado.csv": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294",
+  "camadas_linhagem.csv": "06257039ccb362e47421a9da95fac0db4bd86834462f874603b6555d4d3342df",
+  "camadas_linhagem_metadado.csv": "2b518a06570d04c57ac723c8ab151ba20325e26ecadb2e6afbccbafb28b818f1",
+  "camadas_marcas.csv": "e570432213609f289bb3da177db755de17cd6429837051b74c34797199954e7d",
+  "correcoes_retiradas.csv": "98ad23beec5fc1369b783bc633395d19aa2ce6287e0999c5926961955951e837",
+  "linhas_base_nova.csv": "fc449a80919d9592ed2208bb4bb9db6dae0f29e1055ab0c714eec0483816deb3",
+  "linhas_base_retirada.csv": "0be62c1c53f8df45eec10f1b3b8fc42384c2222487f5ef723d296fcaaa2ef09a",
+  "observacoes_auditadas_celulas.csv": "14a4ef4089d42f708820cec8c33ca7fba23d74777ed16ba9a2440cac446546ea",
+  "propagacao_cenarios.csv": "629fe4829c6a7cfdec0c4594d6b22b6fdb828473375a53e9a1c6f068ae0f4863",
+  "propagacao_limites.csv": "d0afbdb53b986c503396670c9f487cbd79efc7f27d1c1367163c392f6731392e"
+ },
+ "release": "rodada5_base",
+ "identidade": {
+  "data/audits/rodada5_base_20261212/comum.py": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb",
+  "data/audits/rodada5_base_20261212/trava.py": "6a245c9441917767e74882b50850f2c529bf2d45fb641dc041bf9407c3c37888"
+ }
+}

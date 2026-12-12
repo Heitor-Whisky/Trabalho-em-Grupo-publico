@@ -1,0 +1,910 @@
+{
+ "gerado_em": "2026-12-12T12:50:24+00:00",
+ "commit_projeto": "7884fd61d08a91cbc908f92ae3b542ec9a4b190c",
+ "raizes": {
+  "vivo_rodada5_base": {
+   "raiz": "C:/motor_execucoes/vivo_rodada5_base",
+   "arquivos": 106,
+   "bytes": 262858899,
+   "lista": [
+    {
+     "caminho": "base/base.json",
+     "tamanho": 157394,
+     "sha256": "0dc501da69f0fbfdfdaa3f09f5e55bb573ec8246ec6e340e2167c7a8df901520"
+    },
+    {
+     "caminho": "base/correcoes_valor_rodada5.csv",
+     "tamanho": 86681,
+     "sha256": "bd83d60117d242cf9575934f25fe343a78105466fcea931ad1e88bef0d446be5"
+    },
+    {
+     "caminho": "base/resultado/base_gretl.csv",
+     "tamanho": 21551765,
+     "sha256": "08f41bcf976e08b3152971fcd7f6859cf53900e250f26a772c1c923eae383c7e"
+    },
+    {
+     "caminho": "base/resultado/base_gretl.parquet",
+     "tamanho": 5399603,
+     "sha256": "031c5d5022dd5f0e26897b2fc8235070a0627f2fcfa438c16ca2e124097325cb"
+    },
+    {
+     "caminho": "base/resultado/base_principal.csv",
+     "tamanho": 59043710,
+     "sha256": "cadf54230c90eb5bc4e231d56e72985c4de7e20efd9debeb37cb238b0c3ad6bf"
+    },
+    {
+     "caminho": "base/resultado/base_principal.parquet",
+     "tamanho": 8053879,
+     "sha256": "8da6a112c67fa9e89c8b9212a841a76e0e94259417e00a168c485311f7952778"
+    },
+    {
+     "caminho": "base/resultado/cenarios_linhas_adicionais.csv",
+     "tamanho": 169957,
+     "sha256": "a4837802ee5dec9a66f8b123087d37250dcd9c36b6e5b75ff0c2ef1beae7923b"
+    },
+    {
+     "caminho": "base/resultado/cenarios_linhas_adicionais.parquet",
+     "tamanho": 47431,
+     "sha256": "3cc9a3e48c107db98862859b39e0b1765f45794adf33ec787d382bd46f78ef5e"
+    },
+    {
+     "caminho": "base/resultado/cobertura_empresas.csv",
+     "tamanho": 125654,
+     "sha256": "4398316984436792f935abf0f1f435cec4df6723d96a340ed6a691efd423c0ec"
+    },
+    {
+     "caminho": "base/resultado/cobertura_empresas.parquet",
+     "tamanho": 33680,
+     "sha256": "69906dcdc44715d19e700c15076582c257c11572ee968b94786cf32c6ffb6beb"
+    },
+    {
+     "caminho": "base/resultado/cobertura_horizontes.csv",
+     "tamanho": 87,
+     "sha256": "4989b49c03413359045737e881a6c525d68c97894add28c389d6dc9eaaabf46a"
+    },
+    {
+     "caminho": "base/resultado/cobertura_horizontes.parquet",
+     "tamanho": 1761,
+     "sha256": "d097036a3edd374e4f92500e17f52b7b736aaaae042923ce377bafa335970d4d"
+    },
+    {
+     "caminho": "base/resultado/cobertura_variaveis.csv",
+     "tamanho": 599,
+     "sha256": "77af826e0e619b79905e412e248e21ec7b3c0314cefa4c08d6db3c2ea034da88"
+    },
+    {
+     "caminho": "base/resultado/cobertura_variaveis.parquet",
+     "tamanho": 2397,
+     "sha256": "dfba73d0891610fe3b5dc3c931d121412610dbca4c48a59c73260a0c147c644f"
+    },
+    {
+     "caminho": "base/resultado/colinearidade.csv",
+     "tamanho": 5592,
+     "sha256": "3846e377ab83d496b8928484096dbe059ff8930c38d3a28efa55e73b1515e795"
+    },
+    {
+     "caminho": "base/resultado/colinearidade.parquet",
+     "tamanho": 2981,
+     "sha256": "71d92e2b8713734448158bc498e1ebb46a5b2f2fa2731912d5c0a25838bf7789"
+    },
+    {
+     "caminho": "base/resultado/composicao_macrossetor.csv",
+     "tamanho": 287,
+     "sha256": "c48a4e388eea9d7e010349c2ca792a9e3b21211b327b5c58fc3c850f32f65205"
+    },
+    {
+     "caminho": "base/resultado/composicao_macrossetor.parquet",
+     "tamanho": 1958,
+     "sha256": "f4dcce5b361ebf8769ddaace8c925652901558e05561ef8869f4ba25d7fe2572"
+    },
+    {
+     "caminho": "base/resultado/composicao_setorial.csv",
+     "tamanho": 2249,
+     "sha256": "634df7362c22f157e5f5fdc7d7221410f7e205beb59d6029ba014ce0af8c2114"
+    },
+    {
+     "caminho": "base/resultado/composicao_setorial.parquet",
+     "tamanho": 3341,
+     "sha256": "e5f6eba7840288212993fa841d309b666ce08123fe697b6ee93258ad91521834"
+    },
+    {
+     "caminho": "base/resultado/config_used.json",
+     "tamanho": 179066,
+     "sha256": "8c0d7bd0333707016905cce3007c629ef66a5345dd1d9c715d579049d97d5bd0"
+    },
+    {
+     "caminho": "base/resultado/correlacoes.csv",
+     "tamanho": 6294,
+     "sha256": "07a0911e3d11dbebd3cc2289457957901305ea54dbd9d3c0fa86ad24695a4e44"
+    },
+    {
+     "caminho": "base/resultado/correlacoes.parquet",
+     "tamanho": 9126,
+     "sha256": "4e7e62e195a5b20e76e8ee7decf228697936d654b3fb25ac36d73c2be642963b"
+    },
+    {
+     "caminho": "base/resultado/crescimento_extremos.csv",
+     "tamanho": 43661,
+     "sha256": "8b5007ae2ae7d1474aebb467736f5226f57f367c3e4b2d14a79579a9df626330"
+    },
+    {
+     "caminho": "base/resultado/crescimento_extremos.parquet",
+     "tamanho": 16131,
+     "sha256": "cfcb93d35ece541593d63d90016ebb1fee14a27fe2b358755654c9e7faa6a7e1"
+    },
+    {
+     "caminho": "base/resultado/descritivas.csv",
+     "tamanho": 3269,
+     "sha256": "445578247d4e508d6410ed15edde190c7b28ac7e0c141f781bc970876e0aff9c"
+    },
+    {
+     "caminho": "base/resultado/descritivas.parquet",
+     "tamanho": 4982,
+     "sha256": "888140a3670a7a126bceeb968426ab514fef462cad2e06b7c405c06e3a22db5c"
+    },
+    {
+     "caminho": "base/resultado/descritivas_originais.csv",
+     "tamanho": 2809,
+     "sha256": "611263e80ec91ea409ae6107ed0723cdbfaec0e12e9ba71c32d38bbd62b36adb"
+    },
+    {
+     "caminho": "base/resultado/descritivas_originais.parquet",
+     "tamanho": 4738,
+     "sha256": "5f2405bf590cf613057b0f02c67c87ebdeb39a8e196a85d7f38bcd044015667b"
+    },
+    {
+     "caminho": "base/resultado/descritivas_w25.csv",
+     "tamanho": 3384,
+     "sha256": "d386c531b377fc46a84262d19f1c6f7183f5315897c4cd070e96c1efa0e7b96c"
+    },
+    {
+     "caminho": "base/resultado/descritivas_w25.parquet",
+     "tamanho": 5027,
+     "sha256": "233bd777ee2a4c3b4c67c04085fe3e6159e4cc9fa772554183b0212c5743d4a8"
+    },
+    {
+     "caminho": "base/resultado/dicionario.csv",
+     "tamanho": 93072,
+     "sha256": "9534e42b4c5c6cf5bbbf7b07f6a3405069a1f9f1f1a01e6cfb8268951285c6da"
+    },
+    {
+     "caminho": "base/resultado/dicionario.parquet",
+     "tamanho": 27575,
+     "sha256": "2513e97a55e33c73c75117f865c10dbe58448a9f38848a82d359c8bf6a14d0a8"
+    },
+    {
+     "caminho": "base/resultado/estado_empresa_data.parquet",
+     "tamanho": 24575,
+     "sha256": "10e200636c80884a352abaa81cb0fb8b7a72405d42b2f7034bdd86094fe20581"
+    },
+    {
+     "caminho": "base/resultado/estado_horizonte_3.csv",
+     "tamanho": 3115284,
+     "sha256": "0ed702b27b57316329ed4e6094cd50b54c2fa1bfc09bfc0b277b5c25ffd37e11"
+    },
+    {
+     "caminho": "base/resultado/estado_horizonte_3.parquet",
+     "tamanho": 22137,
+     "sha256": "be8e55513f94a89bb6e7605cb002f72cefef335d56cac3c4a753df165d108343"
+    },
+    {
+     "caminho": "base/resultado/extremos_inspecao.csv",
+     "tamanho": 7772,
+     "sha256": "9d9a525ea8b2ac0de84d443500db45af57a0bebcd54261ab1eeb1091d62a253f"
+    },
+    {
+     "caminho": "base/resultado/extremos_inspecao.parquet",
+     "tamanho": 9967,
+     "sha256": "a678dd030d94d936cfdf7a54cec654162bfbf92ddc61a7a0a1d704ae1baafbf8"
+    },
+    {
+     "caminho": "base/resultado/filtros_perdas.csv",
+     "tamanho": 2504,
+     "sha256": "1cd43249e8426d7a306291779837c87ba220133f9d55cca9ffb1c90e0ca9e0a1"
+    },
+    {
+     "caminho": "base/resultado/filtros_perdas.parquet",
+     "tamanho": 3824,
+     "sha256": "4acc525c3bf5ad8a0b4c3f12578591aad75f9a357f0bf3f78b2852ba3f8906b2"
+    },
+    {
+     "caminho": "base/resultado/identificadores_empresas.csv",
+     "tamanho": 11544,
+     "sha256": "86862a659f5e7d2976464ca173b8fad1b0fccbd7079430051afcbd8c02735577"
+    },
+    {
+     "caminho": "base/resultado/identificadores_empresas.parquet",
+     "tamanho": 5045,
+     "sha256": "eac111487d9bdce85197beeb009ce96e4816d07ed2a1f05f304390f35df65cf4"
+    },
+    {
+     "caminho": "base/resultado/janelas_removidas.csv",
+     "tamanho": 94,
+     "sha256": "6eb1b5f92ed1085269f638e121a7c1592e08d74e9208d4a2b98172f13d28f5ab"
+    },
+    {
+     "caminho": "base/resultado/janelas_removidas.parquet",
+     "tamanho": 898,
+     "sha256": "77d92e9597fd4c3f4366cbdb5be4ba1a90eeef8874b26ce45a9d356df1e3f32d"
+    },
+    {
+     "caminho": "base/resultado/lacunas_amostra.csv",
+     "tamanho": 60591,
+     "sha256": "f1c3911909e4ac84896800c4bab52cf7cb843ea8606cc05eec6ef3199f6e9641"
+    },
+    {
+     "caminho": "base/resultado/lacunas_amostra.parquet",
+     "tamanho": 6159,
+     "sha256": "2f0d8ba3dc0fdcfb48ca0cebbe841528650d71f137d4d1238147c93b556ea341"
+    },
+    {
+     "caminho": "base/resultado/limites_winsorizacao.csv",
+     "tamanho": 175123,
+     "sha256": "fc081f0ceffaf57ea8cff6f136d63c02e7c7249b2873a2f0c02260f34ba9cc62"
+    },
+    {
+     "caminho": "base/resultado/limites_winsorizacao.parquet",
+     "tamanho": 21968,
+     "sha256": "d881868caa3848c8ecce6a9ab01f0d02645ead05001560b1aecf282139ae8a4d"
+    },
+    {
+     "caminho": "base/resultado/limites_winsorizacao_w25.csv",
+     "tamanho": 176532,
+     "sha256": "d9a72a92a23b4f93ba3a2b6a43e3f280d1e1384e86538efb13ed16ceaf287aa9"
+    },
+    {
+     "caminho": "base/resultado/limites_winsorizacao_w25.parquet",
+     "tamanho": 22522,
+     "sha256": "c64e6f6a7892a9f1321ff7df974a283ad541a21d8ecdfc07ad541729c2c9d91b"
+    },
+    {
+     "caminho": "base/resultado/manifest.json",
+     "tamanho": 36761,
+     "sha256": "3f945330e07701752719c8d44b86a043a171149d2c8c5919e1710f5be6fd8fc2"
+    },
+    {
+     "caminho": "base/resultado/metadados_regressoras.csv",
+     "tamanho": 63961539,
+     "sha256": "954d01fa6139111c0aa58e83da3f0342046de52af3b4c1d6f8a53547173647ca"
+    },
+    {
+     "caminho": "base/resultado/metadados_regressoras.parquet",
+     "tamanho": 2669360,
+     "sha256": "9e645b7a068794fafd562bc8cb11bad422dd895819551c28d916c2bb41a9d66f"
+    },
+    {
+     "caminho": "base/resultado/mudancas_winsorizacao.csv",
+     "tamanho": 327507,
+     "sha256": "f151cb34c55278a0941a7946d04417ea990d426dde00db49464f2d3294ac77fe"
+    },
+    {
+     "caminho": "base/resultado/mudancas_winsorizacao.parquet",
+     "tamanho": 78960,
+     "sha256": "d0776959e8c4fb16df0df2c6b28fd834288c883e03a4a0b913337b75a113d012"
+    },
+    {
+     "caminho": "base/resultado/observacoes_auditadas.parquet",
+     "tamanho": 19908421,
+     "sha256": "6d5fb0b2cd22877cb46ae044b9edd430e79db2f3d3adb77c808b5ee77094e59e"
+    },
+    {
+     "caminho": "base/resultado/por_ano.csv",
+     "tamanho": 251,
+     "sha256": "d255c6044ad61533798788787b994e78223907e9aa5e3b39cad84fc701cd9527"
+    },
+    {
+     "caminho": "base/resultado/por_ano.parquet",
+     "tamanho": 1528,
+     "sha256": "06b3b5f02c71b00c5cb78fe44027b1c9ea3fed74e3426fc0df70c0b62f8936ae"
+    },
+    {
+     "caminho": "base/resultado/por_ano_sinal.csv",
+     "tamanho": 243,
+     "sha256": "b4d91cf696e6d1ecdfd41725ecf8df3451a68cdef67c78575cbfd46c12d6b110"
+    },
+    {
+     "caminho": "base/resultado/por_ano_sinal.parquet",
+     "tamanho": 1504,
+     "sha256": "e7a693c301a71e2519c260341ae4d179987ef558218f1e35b95f3341cf034099"
+    },
+    {
+     "caminho": "base/resultado/por_empresa.csv",
+     "tamanho": 31428,
+     "sha256": "531581886a542458b21c648d63de1c00b69cb56ccea1a7a16ff946e55a09abf5"
+    },
+    {
+     "caminho": "base/resultado/por_empresa.parquet",
+     "tamanho": 12702,
+     "sha256": "91995c33e5aff49c408270f4934979afb5916722a8de30e87e69d455cac85dd7"
+    },
+    {
+     "caminho": "base/resultado/qualidade/base_capitalizacao_referencia.parquet",
+     "tamanho": 11651,
+     "sha256": "c66fbc2a53a2e4633d22b53f104b2149a74874106a45ef3107694379631230c7"
+    },
+    {
+     "caminho": "base/resultado/qualidade/base_escala_valor_mercado.parquet",
+     "tamanho": 1325,
+     "sha256": "d191afb6e6f5fb4a6b1d52b1ce6f066eaf2f9ed7b8801616c5644242f23f3872"
+    },
+    {
+     "caminho": "base/resultado/qualidade/base_excursao_quantidade.parquet",
+     "tamanho": 3272,
+     "sha256": "9bd8bdf109061d876ac055be2a36aa802190e63a9d5e541594d7cd6a4d50e1fc"
+    },
+    {
+     "caminho": "base/resultado/qualidade/painel_escala_suspeita.parquet",
+     "tamanho": 4245,
+     "sha256": "8b9d4d62dc82c0b82ed8e18e71c474f24088d6555f7e1b7b845f0a4af85a507d"
+    },
+    {
+     "caminho": "base/resultado/qualidade/painel_identidade_lucro_trimestre.parquet",
+     "tamanho": 5064,
+     "sha256": "b2c71a319f3a8528a8f73f40addaa6ec061482f3d35bc4051bebeb25324b1f7d"
+    },
+    {
+     "caminho": "base/resultado/qualidade/painel_identidade_lucro_ttm.parquet",
+     "tamanho": 10148,
+     "sha256": "e65d679f463a23d6a4e6a8cc432d637f3ebdc10857589d46bfd3a85bdb889a55"
+    },
+    {
+     "caminho": "base/resultado/qualidade/qualidade.json",
+     "tamanho": 8603,
+     "sha256": "83cf5356ba867410829761b1ccc2824310745b7e84f4824d1727093e064db836"
+    },
+    {
+     "caminho": "base/resultado/restricoes_gretl.inp",
+     "tamanho": 12281,
+     "sha256": "7e829ebc65c3624fcfa5e9194ed1f51f38c2d15748eb75fa534394a78e094c55"
+    },
+    {
+     "caminho": "base/resultado/sensibilidade.csv",
+     "tamanho": 5176,
+     "sha256": "80828e8f14954d72d2a6a374bf44cee2912e8013783ffaea1951d9caf4b387a5"
+    },
+    {
+     "caminho": "base/resultado/sensibilidade.parquet",
+     "tamanho": 5474,
+     "sha256": "71f68850646ebc6dd6e52b96f5e71e7910d84702c6a15e38048b531c0627a785"
+    },
+    {
+     "caminho": "base/resultado/sobreposicoes.csv",
+     "tamanho": 1444775,
+     "sha256": "22f30f2e54c7fd8eb3b20f7cd93bd9576de7e0dba176fb737e1e86ff9c709c95"
+    },
+    {
+     "caminho": "base/resultado/sobreposicoes.parquet",
+     "tamanho": 30614,
+     "sha256": "9a6915c7939b24c65fc16731cdf76edfba83bf84de87d237eb042cc0c7447d64"
+    },
+    {
+     "caminho": "base/resultado/summary.json",
+     "tamanho": 21551,
+     "sha256": "ab5392d24df570156d433d76bcdf0c058c2a8acc5293880941dc4f667f946574"
+    },
+    {
+     "caminho": "base/resultado/universo_amostra.csv",
+     "tamanho": 252569,
+     "sha256": "b4cb27aedf721b232c86595539b84e0fe5f74859f1edae87a50a5ee47aa5605f"
+    },
+    {
+     "caminho": "base/resultado/universo_amostra.parquet",
+     "tamanho": 28302,
+     "sha256": "faad556fcfeb53972d8e9f25688a1a13f0073e97630cd84d14b678659d25cf15"
+    },
+    {
+     "caminho": "base/resultado/variacao_interna.csv",
+     "tamanho": 528,
+     "sha256": "f2b00383cfc76b1653b4c1d64993fdf2447e495f76ea7de67de991c91ffc7bb1"
+    },
+    {
+     "caminho": "base/resultado/variacao_interna.parquet",
+     "tamanho": 2130,
+     "sha256": "db813ba4919be12c72b61b71c7ec9873364918e5165d3358f3b4067dccefe8ec"
+    },
+    {
+     "caminho": "camadas/equivalencia_escopo_b3.csv",
+     "tamanho": 104504,
+     "sha256": "ced404db175f078b2c74364e58b182c6cebff6c980da80beff43e558e9800e02"
+    },
+    {
+     "caminho": "camadas/equivalencia_escopo_b3_teste.csv",
+     "tamanho": 98125,
+     "sha256": "0a70d5891dd2477be08a78b8322aaaa932f2524fb4798c60cc7d08813823b961"
+    },
+    {
+     "caminho": "camadas/marcas.csv",
+     "tamanho": 5443163,
+     "sha256": "eb09de8878ba5a5e792cfee9c73cbcd121ce69b16b1b2d14c3bda7ee0f6dc8a8"
+    },
+    {
+     "caminho": "camadas/metadados.parquet",
+     "tamanho": 2648675,
+     "sha256": "5f3d58aa0552bee18787cbea4ec5af8b5ed2b75893d37b80c95bba9de69fa725"
+    },
+    {
+     "caminho": "camadas/revisoes_conhecidas_por_linha.csv",
+     "tamanho": 206896,
+     "sha256": "ab39691b845026b60235e9a583ffe4aa0d35c4d3eeca9fab52755357bc830022"
+    },
+    {
+     "caminho": "formacao/A/formacao.json",
+     "tamanho": 6070,
+     "sha256": "449dd609c678fb84592576f3ecf4cadee66fe6f2d4b2bf66657a16ae444afae6"
+    },
+    {
+     "caminho": "formacao/A/resultado/calendario.parquet",
+     "tamanho": 14272,
+     "sha256": "8d3bb79540f6e0264b080cd6be306f608ed325b2275460d595801fde47637c36"
+    },
+    {
+     "caminho": "formacao/A/resultado/candidatos_liquidez.parquet",
+     "tamanho": 321970,
+     "sha256": "1f52971e616f9498434137d40d1db5ec7c08f7ead844614ee78cfc4c8ed120c0"
+    },
+    {
+     "caminho": "formacao/A/resultado/correcoes_retorno.csv",
+     "tamanho": 350517,
+     "sha256": "4352be1a6318be84b2b817f84d129586dfda2666493f5752b3d8797030c2c513"
+    },
+    {
+     "caminho": "formacao/A/resultado/demonstracoes_anteriores.parquet",
+     "tamanho": 13547182,
+     "sha256": "6cfa1491b90bb0272af72c91bed7526e2eeecda2d27fe6f7684c236b52c5f445"
+    },
+    {
+     "caminho": "formacao/A/resultado/instrumentos_sem_yahoo.csv",
+     "tamanho": 85,
+     "sha256": "abfb82dc78463676dd47644b0a369bbb1e94e9b49480031cf86b334384119dfe"
+    },
+    {
+     "caminho": "formacao/A/resultado/manifest.json",
+     "tamanho": 26373,
+     "sha256": "2fcb22f6bf3bbad9f9f07790516c85743ab43cbc28b4370eead7b24d0ce08f45"
+    },
+    {
+     "caminho": "formacao/A/resultado/painel_formacao.parquet",
+     "tamanho": 16346333,
+     "sha256": "cce6014a34d23b1670cf08654b8a49f43ee6c8dc634b987254f902dc8443a1be"
+    },
+    {
+     "caminho": "formacao/A/resultado/por_data.csv",
+     "tamanho": 2656,
+     "sha256": "11faff8105efee16710db22b3b333dd3668f8da0de48c9bf95f0c4bfed15d49c"
+    },
+    {
+     "caminho": "formacao/A/resultado/retornos_formacao.parquet",
+     "tamanho": 711292,
+     "sha256": "8ffab1e8b8d1bfe7f52684989b33c73b1bece8647f7e7636d94a8fe1824c9c77"
+    },
+    {
+     "caminho": "formacao/A/resultado/selecao_instrumentos.csv",
+     "tamanho": 2034435,
+     "sha256": "8990b531e26aec90c785dd4329060a3c1b63d71486b751aec6b3513bfa1af79c"
+    },
+    {
+     "caminho": "formacao/B/formacao.json",
+     "tamanho": 6204,
+     "sha256": "256a38a7d2bc54df42757bb0a0f91f6c3312059f27e10f10360b5946a5375780"
+    },
+    {
+     "caminho": "formacao/B/resultado/calendario.parquet",
+     "tamanho": 14373,
+     "sha256": "67d8b3763e94e869f8efd5f6b3c8ae513409f7fe87091f91ca364ae0dc993f90"
+    },
+    {
+     "caminho": "formacao/B/resultado/candidatos_liquidez.parquet",
+     "tamanho": 321969,
+     "sha256": "aa9d81b2bcaf2ba697d74485255370a3864fd0f61741a567a90ac496b33d4ca1"
+    },
+    {
+     "caminho": "formacao/B/resultado/correcoes_retorno.csv",
+     "tamanho": 350517,
+     "sha256": "4352be1a6318be84b2b817f84d129586dfda2666493f5752b3d8797030c2c513"
+    },
+    {
+     "caminho": "formacao/B/resultado/demonstracoes_anteriores.parquet",
+     "tamanho": 13547182,
+     "sha256": "6cfa1491b90bb0272af72c91bed7526e2eeecda2d27fe6f7684c236b52c5f445"
+    },
+    {
+     "caminho": "formacao/B/resultado/instrumentos_sem_yahoo.csv",
+     "tamanho": 85,
+     "sha256": "abfb82dc78463676dd47644b0a369bbb1e94e9b49480031cf86b334384119dfe"
+    },
+    {
+     "caminho": "formacao/B/resultado/manifest.json",
+     "tamanho": 26641,
+     "sha256": "c7f3a1a94d41842025d9bd7cee4cab652590e7fbdd6057cd7645d5bcdf7e4f86"
+    },
+    {
+     "caminho": "formacao/B/resultado/painel_formacao.parquet",
+     "tamanho": 16346380,
+     "sha256": "f512a940e1874ac166a53b1ca659b585ff20e02f8bc04f3ef38447377e2b1f35"
+    },
+    {
+     "caminho": "formacao/B/resultado/por_data.csv",
+     "tamanho": 2656,
+     "sha256": "11faff8105efee16710db22b3b333dd3668f8da0de48c9bf95f0c4bfed15d49c"
+    },
+    {
+     "caminho": "formacao/B/resultado/retornos_formacao.parquet",
+     "tamanho": 711318,
+     "sha256": "2aa5672a0ba9a0e55579f3730466c06c3ffe86f35b63da2b67f83750d38199bf"
+    },
+    {
+     "caminho": "formacao/B/resultado/selecao_instrumentos.csv",
+     "tamanho": 2034435,
+     "sha256": "8990b531e26aec90c785dd4329060a3c1b63d71486b751aec6b3513bfa1af79c"
+    }
+   ]
+  },
+  "rodada5_base_20261212": {
+   "raiz": "data/audits/rodada5_base_20261212",
+   "arquivos": 72,
+   "bytes": 55970842,
+   "lista": [
+    {
+     "caminho": "aberturas/preflight.csv",
+     "tamanho": 4543,
+     "sha256": "f11af1d4f2be863fa808432fb6cb0ed5ad2abff6c18ea9034206c73f565ad6db"
+    },
+    {
+     "caminho": "aberturas/trava.csv",
+     "tamanho": 21047,
+     "sha256": "eb09d5e02d762caa59944e5c42dddf0713f84f4377f4520b0195b2dc501d62c2"
+    },
+    {
+     "caminho": "auditar_aberturas.py",
+     "tamanho": 4716,
+     "sha256": "3171afeb4812818c4cd89bcfda1b949408a96f62b9e87ce74ed04424e8ffc365"
+    },
+    {
+     "caminho": "base/configuracao.json",
+     "tamanho": 16979,
+     "sha256": "c0f967d16d187bb5aed81dea682f27557241411e3f4beedbea10d2f0286a386f"
+    },
+    {
+     "caminho": "base/correcoes_valor_retiradas.csv",
+     "tamanho": 11158,
+     "sha256": "0e7bc74a96bec37cbc4bfc3225baab0695ca4e7da90d3d4eb30b96995bfc4858"
+    },
+    {
+     "caminho": "base/correcoes_valor_rodada5.csv",
+     "tamanho": 86681,
+     "sha256": "bd83d60117d242cf9575934f25fe343a78105466fcea931ad1e88bef0d446be5"
+    },
+    {
+     "caminho": "camadas/controle.json",
+     "tamanho": 1584,
+     "sha256": "efadbe5475c7313b8ae82af24dba308e12ab4965b73dfd16aa6c858eb2fc6642"
+    },
+    {
+     "caminho": "camadas/diferencas_camadas.csv",
+     "tamanho": 1522590,
+     "sha256": "d7d0283def3446b367914ac5d9e4fb70bfe7d9d24a513fb6ad8161d08aed896a"
+    },
+    {
+     "caminho": "camadas/relatorio.json",
+     "tamanho": 6901,
+     "sha256": "a440116af88ce5c2d841b743b96349b924e4f9699c0d689182b63f5f27b189f3"
+    },
+    {
+     "caminho": "camadas.py",
+     "tamanho": 20956,
+     "sha256": "a87ab278ba60040f6bf37011b3c77e1f8792af3e756fa5742f78cf2d696d908f"
+    },
+    {
+     "caminho": "celulas_painel.py",
+     "tamanho": 7399,
+     "sha256": "aa030515343968b417d0416e14daed886dfcd8e8892f9ebd2e647e87dd45a703"
+    },
+    {
+     "caminho": "comparar_formacao.py",
+     "tamanho": 14727,
+     "sha256": "9c2d40f58e7265b59f862654f571c2a1992baae9064f902f66cce7de076891a4"
+    },
+    {
+     "caminho": "comum.py",
+     "tamanho": 16376,
+     "sha256": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb"
+    },
+    {
+     "caminho": "conferencia_painel.json",
+     "tamanho": 2333,
+     "sha256": "9ff43d2a75aa2c9943e97d2f9ef44fadcb4ea550a41d5cc510a54577dae733da"
+    },
+    {
+     "caminho": "configurar_base.py",
+     "tamanho": 9317,
+     "sha256": "56044193be5305e7304cba200f6deef7661da29094672fd9d7e3a78845296e28"
+    },
+    {
+     "caminho": "configurar_formacao.py",
+     "tamanho": 4040,
+     "sha256": "9eb246fbab952661631a52cae5db3ce55286e946a2b3200fab4489aa7cb3c9e7"
+    },
+    {
+     "caminho": "controle_marcas_rodada5.py",
+     "tamanho": 2977,
+     "sha256": "312f870b232ced3b2169bf191d1800bca769a7dfb877a4a0a54ab2856f17756d"
+    },
+    {
+     "caminho": "copiar_base.py",
+     "tamanho": 3294,
+     "sha256": "588403f13e2616a924b13b32bbc040bb2a9dae0bf2e45b050726f4f9ae371045"
+    },
+    {
+     "caminho": "formacao/celulas_A.csv",
+     "tamanho": 14737519,
+     "sha256": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a"
+    },
+    {
+     "caminho": "formacao/celulas_B.csv",
+     "tamanho": 14737519,
+     "sha256": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a"
+    },
+    {
+     "caminho": "formacao/comparacao.json",
+     "tamanho": 5483,
+     "sha256": "ed77a914715f33188b416f3d2ddc7132888d3221def3276195dcef3abb7be64e"
+    },
+    {
+     "caminho": "formacao/configuracao.json",
+     "tamanho": 1706,
+     "sha256": "505d5d06c8f75afbd3c5274ea8435f8138b3898d02fed482f065f38e2fa5e065"
+    },
+    {
+     "caminho": "logs/camadas.log",
+     "tamanho": 578,
+     "sha256": "65a64b5062b480447f3465e0856a7b02d04879125e8f516793f7e8b3488f39a8"
+    },
+    {
+     "caminho": "logs/conferir_kit_6cc6436.log",
+     "tamanho": 1626,
+     "sha256": "bc101e266ee3825d2cb1fdb1c1ad46dd642efb9d1081f08ccc6e30a52ce52e54"
+    },
+    {
+     "caminho": "logs/conferir_leitura_6cc6436.log",
+     "tamanho": 2613,
+     "sha256": "44f4de608facd7b4ee25d4e8eb2f0be13defb88d7deeb55e69f11777f5e026bd"
+    },
+    {
+     "caminho": "logs/controle_camadas_nome_em_conflito.log",
+     "tamanho": 83,
+     "sha256": "144274522f3908029699475fb7e50d29811754fa60485aa8ae5d552ee89e3736"
+    },
+    {
+     "caminho": "logs/controle_marcas.log",
+     "tamanho": 83,
+     "sha256": "b63358bafa4269a831affe782cfe35831a46ec23b451009e388a99d030155006"
+    },
+    {
+     "caminho": "logs/formacao_A.log",
+     "tamanho": 1618,
+     "sha256": "d95956fa99475fd1304649d5cf066113638acdfb36825d692e2902184ab6971e"
+    },
+    {
+     "caminho": "logs/formacao_B.log",
+     "tamanho": 1618,
+     "sha256": "d95956fa99475fd1304649d5cf066113638acdfb36825d692e2902184ab6971e"
+    },
+    {
+     "caminho": "logs/preflight_ca898be.json",
+     "tamanho": 6724,
+     "sha256": "7253ad3677f4d0c0e320978615e98776dae6834737109f5f68aef713b340dd67"
+    },
+    {
+     "caminho": "logs/prepare_estimation.log",
+     "tamanho": 1434566,
+     "sha256": "2a506aff6024f1144f4d26ef8467cf31882b60dce0367219394da766c545fb8c"
+    },
+    {
+     "caminho": "logs/trava.log",
+     "tamanho": 780,
+     "sha256": "135045d2b009a1faa58ab0d4f097c0a63bad230d251d5767e83321a074e5f0a7"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/aberturas_trava.csv",
+     "tamanho": 21047,
+     "sha256": "eb09d5e02d762caa59944e5c42dddf0713f84f4377f4520b0195b2dc501d62c2"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/camadas_escopo.csv",
+     "tamanho": 35,
+     "sha256": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/camadas_escopo_metadado.csv",
+     "tamanho": 35,
+     "sha256": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/camadas_linhagem.csv",
+     "tamanho": 67266,
+     "sha256": "06257039ccb362e47421a9da95fac0db4bd86834462f874603b6555d4d3342df"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/camadas_linhagem_metadado.csv",
+     "tamanho": 72733,
+     "sha256": "2b518a06570d04c57ac723c8ab151ba20325e26ecadb2e6afbccbafb28b818f1"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/camadas_marcas.csv",
+     "tamanho": 57228,
+     "sha256": "e570432213609f289bb3da177db755de17cd6429837051b74c34797199954e7d"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/correcoes_retiradas.csv",
+     "tamanho": 615,
+     "sha256": "98ad23beec5fc1369b783bc633395d19aa2ce6287e0999c5926961955951e837"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/linhas_base_nova.csv",
+     "tamanho": 277,
+     "sha256": "fc449a80919d9592ed2208bb4bb9db6dae0f29e1055ab0c714eec0483816deb3"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/linhas_base_retirada.csv",
+     "tamanho": 6171,
+     "sha256": "0be62c1c53f8df45eec10f1b3b8fc42384c2222487f5ef723d296fcaaa2ef09a"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/observacoes_auditadas_celulas.csv",
+     "tamanho": 3960563,
+     "sha256": "14a4ef4089d42f708820cec8c33ca7fba23d74777ed16ba9a2440cac446546ea"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/propagacao_cenarios.csv",
+     "tamanho": 23421,
+     "sha256": "629fe4829c6a7cfdec0c4594d6b22b6fdb828473375a53e9a1c6f068ae0f4863"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/causas/propagacao_limites.csv",
+     "tamanho": 279832,
+     "sha256": "d0afbdb53b986c503396670c9f487cbd79efc7f27d1c1367163c392f6731392e"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/configuracao.json",
+     "tamanho": 61769,
+     "sha256": "b971663b94a0a29126562022286169e0ca177b601054f64d55f917c5515ea872"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/mestra/trava_mestra.json",
+     "tamanho": 32706,
+     "sha256": "21b0045b883d23c4177e43f488e6cb155635fdb18f9ffe28400effdb11fb563c"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/mestra/trava_mestra_celulas.csv",
+     "tamanho": 3809618,
+     "sha256": "c56dfc38284d83a9a66329250a8c9c5aa239a5c469f86a834a7b0f9114b34be5"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/mestra/trava_mestra_limites.csv",
+     "tamanho": 1385552,
+     "sha256": "23ed92a65607d1ad3baa6844745150ad41bf6a6eaf5272c78eb8485d68161be3"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava/mestra/trava_mestra_linhas.csv",
+     "tamanho": 9742,
+     "sha256": "e91b501cbc7ecf02f79d122131abbc7745f89b727a36a987c45976af24f08427"
+    },
+    {
+     "caminho": "logs/trava_reprovada_1/trava.json",
+     "tamanho": 27809,
+     "sha256": "f27510b136083a7a2eedf10486348a26fdb72aeafd900aace33fb2c76a4fd02f"
+    },
+    {
+     "caminho": "painel/celulas_painel.csv",
+     "tamanho": 3613478,
+     "sha256": "7c3b5cd8f9cf446cde97dfc8189e13adf6d5886c61fb469c77cded1ed4b0cdd8"
+    },
+    {
+     "caminho": "preflight.json",
+     "tamanho": 6724,
+     "sha256": "0d146d22f5baf8348d5da79c13be669d05d9fb1d36a4b7413d6f9c877158bd58"
+    },
+    {
+     "caminho": "preflight.py",
+     "tamanho": 6156,
+     "sha256": "382ebbdd9a6953daa1905a24857a846d79573df9d55973dd6e55a1c6fda6e3c3"
+    },
+    {
+     "caminho": "reler_camadas.py",
+     "tamanho": 3167,
+     "sha256": "8df2ecc1cb14000c7ed4db9cf7a9c1c84a13039fae274518b484a6c5080f3193"
+    },
+    {
+     "caminho": "trava/causas/camadas_escopo.csv",
+     "tamanho": 35,
+     "sha256": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294"
+    },
+    {
+     "caminho": "trava/causas/camadas_escopo_metadado.csv",
+     "tamanho": 35,
+     "sha256": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294"
+    },
+    {
+     "caminho": "trava/causas/camadas_linhagem.csv",
+     "tamanho": 67266,
+     "sha256": "06257039ccb362e47421a9da95fac0db4bd86834462f874603b6555d4d3342df"
+    },
+    {
+     "caminho": "trava/causas/camadas_linhagem_metadado.csv",
+     "tamanho": 72733,
+     "sha256": "2b518a06570d04c57ac723c8ab151ba20325e26ecadb2e6afbccbafb28b818f1"
+    },
+    {
+     "caminho": "trava/causas/camadas_marcas.csv",
+     "tamanho": 57228,
+     "sha256": "e570432213609f289bb3da177db755de17cd6429837051b74c34797199954e7d"
+    },
+    {
+     "caminho": "trava/causas/correcoes_retiradas.csv",
+     "tamanho": 615,
+     "sha256": "98ad23beec5fc1369b783bc633395d19aa2ce6287e0999c5926961955951e837"
+    },
+    {
+     "caminho": "trava/causas/linhas_base_nova.csv",
+     "tamanho": 277,
+     "sha256": "fc449a80919d9592ed2208bb4bb9db6dae0f29e1055ab0c714eec0483816deb3"
+    },
+    {
+     "caminho": "trava/causas/linhas_base_retirada.csv",
+     "tamanho": 6171,
+     "sha256": "0be62c1c53f8df45eec10f1b3b8fc42384c2222487f5ef723d296fcaaa2ef09a"
+    },
+    {
+     "caminho": "trava/causas/observacoes_auditadas_celulas.csv",
+     "tamanho": 3960563,
+     "sha256": "14a4ef4089d42f708820cec8c33ca7fba23d74777ed16ba9a2440cac446546ea"
+    },
+    {
+     "caminho": "trava/causas/propagacao_cenarios.csv",
+     "tamanho": 23421,
+     "sha256": "629fe4829c6a7cfdec0c4594d6b22b6fdb828473375a53e9a1c6f068ae0f4863"
+    },
+    {
+     "caminho": "trava/causas/propagacao_limites.csv",
+     "tamanho": 279832,
+     "sha256": "d0afbdb53b986c503396670c9f487cbd79efc7f27d1c1367163c392f6731392e"
+    },
+    {
+     "caminho": "trava/configuracao.json",
+     "tamanho": 61769,
+     "sha256": "b971663b94a0a29126562022286169e0ca177b601054f64d55f917c5515ea872"
+    },
+    {
+     "caminho": "trava/mestra/trava_mestra.json",
+     "tamanho": 32706,
+     "sha256": "21b0045b883d23c4177e43f488e6cb155635fdb18f9ffe28400effdb11fb563c"
+    },
+    {
+     "caminho": "trava/mestra/trava_mestra_celulas.csv",
+     "tamanho": 3809618,
+     "sha256": "c56dfc38284d83a9a66329250a8c9c5aa239a5c469f86a834a7b0f9114b34be5"
+    },
+    {
+     "caminho": "trava/mestra/trava_mestra_limites.csv",
+     "tamanho": 1385552,
+     "sha256": "23ed92a65607d1ad3baa6844745150ad41bf6a6eaf5272c78eb8485d68161be3"
+    },
+    {
+     "caminho": "trava/mestra/trava_mestra_linhas.csv",
+     "tamanho": 9742,
+     "sha256": "e91b501cbc7ecf02f79d122131abbc7745f89b727a36a987c45976af24f08427"
+    },
+    {
+     "caminho": "trava.json",
+     "tamanho": 27809,
+     "sha256": "f27510b136083a7a2eedf10486348a26fdb72aeafd900aace33fb2c76a4fd02f"
+    },
+    {
+     "caminho": "trava.py",
+     "tamanho": 39392,
+     "sha256": "6a245c9441917767e74882b50850f2c529bf2d45fb641dc041bf9407c3c37888"
+    }
+   ]
+  }
+ }
+}

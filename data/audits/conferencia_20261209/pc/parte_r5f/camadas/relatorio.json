@@ -1,0 +1,213 @@
+{
+ "tudo_ok": true,
+ "controle_rodada4": {
+  "marcas_iguais_as_da_rodada4_base": true
+ },
+ "trilha_igual_a_publicada": {
+  "celulas": 3164994,
+  "documentos_citados_so_pelo_numero": 6
+ },
+ "chaves_curadas_iguais_as_do_controle": {
+  "chaves_diferentes": [],
+  "contagens_ttm": {
+   "ttm_perimetro_misto_celulas": [
+    2716,
+    2716
+   ],
+   "ttm_quebra_apresentacao_celulas": [
+    234,
+    74
+   ]
+  },
+  "ok": true
+ },
+ "relatorio_row_flags": {
+  "tabela_v12_4_sem_linha": [],
+  "unit_sem_linha": [],
+  "capitalizacao_direitos_economicos_v15_sem_linha": [],
+  "capitalizacao_quantidade_documental_v15_sem_linha": [],
+  "capitalizacao_v15_3_sem_linha": [
+   [
+    "BR_CVM_009083",
+    "2010-09"
+   ],
+   [
+    "BR_CVM_009083",
+    "2010-12"
+   ],
+   [
+    "BR_CVM_009083",
+    "2011-03"
+   ]
+  ],
+  "cfo_ponte_substituida_sem_linha": [],
+  "cfo_ponte_na_sem_linha": [],
+  "capitalizacao_v17_corrigida_sem_linha": [],
+  "sucessores": [
+   "BR_CVM_024252",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_026441",
+   "BR_CVM_026620",
+   "BR_CVM_027693"
+  ],
+  "capitalizacao_viva_sem_linha": [
+   [
+    "BR_CVM_008672",
+    "2011-06"
+   ],
+   [
+    "BR_CVM_014451",
+    "2011-06"
+   ],
+   [
+    "BR_CVM_020036",
+    "2011-06"
+   ]
+  ],
+  "ttm_perimetro_misto_celulas": 2716,
+  "ttm_quebra_apresentacao_celulas": 74
+ },
+ "marcas_verdadeiras": {
+  "individual_presumido": 2794,
+  "individual_documentado": 10,
+  "ttm_trimestres_aceitos": 729,
+  "continuidade_sem_ponte": 14093,
+  "janela_apos_cancelamento_registro": 3,
+  "v12_escopo_operando": 34,
+  "v12_mills": 1,
+  "v12_controladores": 1322,
+  "v12_tolerancia": 470,
+  "v12_rota_fiscal": 224,
+  "v12_escala": 85,
+  "v12_cemig": 1,
+  "v12_camil": 4,
+  "v12_datacao_e2": 26,
+  "ir_diferido_revertido": 8,
+  "ponta_sem_negocio_cotahist": 82,
+  "direito_no_preco_minimo_ate_1pp": 13,
+  "transicao_ifrs16": 1115,
+  "sinal_mercado_ajustado": 2838,
+  "capitalizacao_pos_documento": 5,
+  "capitalizacao_direitos_economicos": 95,
+  "capitalizacao_corrigida": 51,
+  "capitalizacao_restrita": 14,
+  "evento_societario_sem_alerta": 2,
+  "preco_bruto_abaixo_1": 527,
+  "liquidez_flexivel": 649,
+  "historico_menor_que_um_ano": 268,
+  "ativo_anterior_individual": 155,
+  "contexto_restrito_superado": 19,
+  "capitalizacao_unit": 59,
+  "capitalizacao_unit_alupar": 9,
+  "capitalizacao_quantidade_documental": 2,
+  "revisao_conhecida_nao_usada": 377,
+  "formacao_2011": 923,
+  "cfo_ponte_substituida": 32,
+  "cfo_ponte_na": 12,
+  "ttm_rotas_divergentes": 3,
+  "capitalizacao_v17_corrigida": 77,
+  "sucessao_v17": 92,
+  "capitalizacao_viva_corrigida": 255,
+  "curadoria_pendente": 307,
+  "ttm_perimetro_misto": 2116,
+  "exercicio_nao_civil": 357,
+  "ttm_quebra_apresentacao": 69
+ },
+ "marcas_verdadeiras_na_rodada4_base": {
+  "individual_presumido": 2794,
+  "individual_documentado": 10,
+  "ttm_trimestres_aceitos": 729,
+  "continuidade_sem_ponte": 14093,
+  "janela_apos_cancelamento_registro": 3,
+  "v12_escopo_operando": 34,
+  "v12_mills": 1,
+  "v12_controladores": 1322,
+  "v12_tolerancia": 470,
+  "v12_rota_fiscal": 224,
+  "v12_escala": 85,
+  "v12_cemig": 1,
+  "v12_camil": 4,
+  "v12_datacao_e2": 26,
+  "ir_diferido_revertido": 8,
+  "ponta_sem_negocio_cotahist": 82,
+  "direito_no_preco_minimo_ate_1pp": 13,
+  "transicao_ifrs16": 1115,
+  "sinal_mercado_ajustado": 2838,
+  "capitalizacao_pos_documento": 5,
+  "capitalizacao_direitos_economicos": 95,
+  "capitalizacao_corrigida": 51,
+  "capitalizacao_restrita": 14,
+  "evento_societario_sem_alerta": 2,
+  "preco_bruto_abaixo_1": 527,
+  "liquidez_flexivel": 649,
+  "historico_menor_que_um_ano": 268,
+  "ativo_anterior_individual": 155,
+  "contexto_restrito_superado": 19,
+  "capitalizacao_unit": 59,
+  "capitalizacao_unit_alupar": 9,
+  "capitalizacao_quantidade_documental": 2,
+  "revisao_conhecida_nao_usada": 526,
+  "formacao_2011": 923,
+  "cfo_ponte_substituida": 32,
+  "cfo_ponte_na": 12,
+  "ttm_rotas_divergentes": 853,
+  "capitalizacao_v17_corrigida": 77,
+  "sucessao_v17": 92,
+  "capitalizacao_viva_corrigida": 255,
+  "curadoria_pendente": 307,
+  "ttm_perimetro_misto": 2116,
+  "exercicio_nao_civil": 357,
+  "ttm_quebra_apresentacao": 217
+ },
+ "diferencas_por_camada_e_classe": {
+  "equivalencia_escopo_b3:regra": 48,
+  "equivalencia_escopo_b3_teste:regra": 37,
+  "marcas:documento_novo": 29,
+  "marcas:herdada": 1158,
+  "metadados:documento_novo": 101,
+  "metadados:metadado_da_regra": 4053,
+  "metadados:regra": 1613,
+  "revisoes_conhecidas_por_linha:herdada": 717
+ },
+ "inesperadas": [],
+ "inesperadas_por_camada_e_campo": [],
+ "celulas_ttm_divergentes": 6,
+ "celulas_com_marca_de_regra_na_trilha": 1636,
+ "fontes": {
+  "trilha": "C:/motor_execucoes/vivo_rodada5/pit/reintegrado/analytical_long.parquet",
+  "linhagem": "data/live/rodada5/linhagem_pit.parquet",
+  "documentos": "data/live/rodada5/documentos.parquet",
+  "log_marca": {
+   "caminho": "data/audits/base_capunica_20261204/marcas/log_marca.csv",
+   "sha256": "31c3aba1c09ec933972119563b686197a98888c843f2f1f0a4420326c34dc626"
+  },
+  "log_auditoria": {
+   "caminho": "data/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+   "sha256": "04fb36e215e882ecba217f31ecd35e6463d0464d7df17b80cdfc31ab724c76ea"
+  },
+  "contas": [
+   "C:/motor_execucoes/vivo_rodada5/insumos/basic_candidate_accounts_v17.parquet",
+   "C:/motor_execucoes/vivo_rodada5/insumos/legacy_candidate_accounts_v17.parquet",
+   "C:/motor_execucoes/vivo_rodada5/insumos/current_candidate_accounts_v17.parquet"
+  ]
+ },
+ "formacao": {
+  "celulas_A.csv": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a",
+  "celulas_B.csv": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a",
+  "painel_A": "cce6014a34d23b1670cf08654b8a49f43ee6c8dc634b987254f902dc8443a1be",
+  "painel_B": "f512a940e1874ac166a53b1ca659b585ff20e02f8bc04f3ef38447377e2b1f35"
+ },
+ "sha256": {
+  "metadados.parquet": "5f3d58aa0552bee18787cbea4ec5af8b5ed2b75893d37b80c95bba9de69fa725",
+  "revisoes_conhecidas_por_linha.csv": "ab39691b845026b60235e9a583ffe4aa0d35c4d3eeca9fab52755357bc830022",
+  "equivalencia_escopo_b3.csv": "ced404db175f078b2c74364e58b182c6cebff6c980da80beff43e558e9800e02",
+  "equivalencia_escopo_b3_teste.csv": "0a70d5891dd2477be08a78b8322aaaa932f2524fb4798c60cc7d08813823b961",
+  "marcas.csv": "eb09de8878ba5a5e792cfee9c73cbcd121ce69b16b1b2d14c3bda7ee0f6dc8a8",
+  "diferencas_camadas.csv": "d7d0283def3446b367914ac5d9e4fb70bfe7d9d24a513fb6ad8161d08aed896a"
+ },
+ "identidade": {
+  "data/audits/rodada5_base_20261212/comum.py": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb",
+  "data/audits/rodada5_base_20261212/camadas.py": "a87ab278ba60040f6bf37011b3c77e1f8792af3e756fa5742f78cf2d696d908f"
+ }
+}
