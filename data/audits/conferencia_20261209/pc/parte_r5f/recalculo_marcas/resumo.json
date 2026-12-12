@@ -1,0 +1,25 @@
+{
+ "provas": [
+  {
+   "company_id": "BR_CVM_024252",
+   "formation_date": "2018-09-30",
+   "marca": "salto_ativo",
+   "celula": "assets_prior_year_at_current_cutoff",
+   "referencia": "2018-06-30",
+   "regra": "veiculo_20261208_marcas",
+   "recalculo": "{\"a\": true, \"b\": false, \"gravada_a\": true, \"gravada_b\": false, \"a_com_as_celulas_de_b\": false, \"b_sem_as_celulas\": true, \"entradas_mudadas\": [\"assets_prior_year_at_current_cutoff\"]}",
+   "provada": true
+  },
+  {
+   "company_id": "BR_CVM_021237",
+   "formation_date": "2017-09-30",
+   "marca": "revisao_conhecida_nao_usada",
+   "celula": "cfo_assets_ttm.component_documents",
+   "referencia": "2017-06-30",
+   "regra": "versao_substituida_20261209",
+   "recalculo": "{\"a\": true, \"b\": false, \"a_com_as_celulas_de_b\": false, \"b_sem_as_celulas\": true, \"linhagem_a_documentos_b\": true, \"revisoes_a\": [[\"cfo_assets_ttm\", \"BR_CVM_021237|DFP|2016-12-31|3|63789\", \"BR_CVM_021237|DFP|2016-12-31|5|68726\"]], \"entradas_mudadas\": [[\"cfo_assets_ttm\", [\"BR_CVM_021237|DFP|2016-12-31|3|63789\", \"BR_CVM_021237|ITR|2016-06-30|2|58968\", \"BR_CVM_021237|ITR|2016-09-30|1|60906\", \"BR_CVM_021237|ITR|2017-03-31|1|65144\", \"BR_CVM_021237|ITR|2017-03-31|2|68727\", \"BR_CVM_021237|ITR|2017-06-30|3|68728\"], [\"BR_CVM_021237|DFP|2016-12-31|5|68726\", \"BR_CVM_021237|ITR|2016-06-30|2|58968\", \"BR_CVM_021237|ITR|2016-09-30|1|60906\", \"BR_CVM_021237|ITR|2017-03-31|1|65144\", \"BR_CVM_021237|ITR|2017-03-31|2|68727\", \"BR_CVM_021237|ITR|2017-06-30|3|68728\"]]], \"aviso_da_regra\": [\"cfo_assets_ttm\"]}",
+   "provada": true
+  }
+ ],
+ "tudo_ok": true
+}

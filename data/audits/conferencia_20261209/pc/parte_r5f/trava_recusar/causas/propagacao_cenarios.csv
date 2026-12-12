@@ -1,0 +1,83 @@
+scenario,mudou,chamada_a,chamada_b,saem,entram,provadas,provada,motivo
+crescimento_ttm_no_corte,"{""observations"": [11771, 11704]}",2,2,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+ampliado_obrigatorio,"{""observations"": [11523, 11435]}",3,3,89,1,90,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 89 + 1 linhas, todas provadas"
+sem_exigencia_negociacao_nos_extremos,"{""observations"": [11778, 11711]}",4,4,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+idade_maxima_120_dias,"{""observations"": [11577, 11513]}",5,5,67,3,70,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 67 + 3 linhas, todas provadas"
+referencias_2012_2024,"{""observations"": [10454, 10389], ""companies"": [344, 345]}",6,6,68,3,71,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 68 + 3 linhas, todas provadas"
+papel_por_volume_disponivel,"{""observations"": [11767, 11700]}",7,7,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_retornos_b3,"{""observations"": [9513, 9482]}",8,8,33,2,35,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 33 + 2 linhas, todas provadas"
+com_continuidade_economica_smiles,"{""observations"": [11772, 11705]}",9,9,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+regra_completa_cotahist,"{""observations"": [11703, 11636]}",10,10,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+bm_com_pl_negativo,"{""observations"": [11771, 11704]}",11,11,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+com_maturacao_4,"{""observations"": [10458, 10392]}",12,12,68,2,56,false,"sem prova: contagem True, conjunto exato True, sem prova [('BR_CVM_008672', '2013-03-31'), ('BR_CVM_008672', '2013-06-30'), ('BR_CVM_008672', '2014-09-30'), ('BR_CVM_020010', '2013-03-31'), ('BR_CVM_020184', '2013-12-31')]"
+com_maturacao_4_sem_antecessora,"{""observations"": [10425, 10358]}",13,13,69,2,50,false,"sem prova: contagem True, conjunto exato True, sem prova [('BR_CVM_008672', '2013-03-31'), ('BR_CVM_008672', '2013-06-30'), ('BR_CVM_008672', '2014-09-30'), ('BR_CVM_020010', '2013-03-31'), ('BR_CVM_020184', '2013-12-31')]"
+liquidez_v13,"{""observations"": [11224, 11167]}",14,14,59,2,61,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 59 + 2 linhas, todas provadas"
+sem_formacoes_2011,"{""observations"": [11765, 11698], ""companies"": [352, 353]}",15,15,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+bm_pl_total,"{""observations"": [11771, 11704]}",16,16,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+bm_nivel_dois_tamanhos,"{""observations"": [11771, 11704]}",17,17,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_janelas_com_alerta,"{""observations"": [10896, 10835]}",18,18,64,3,67,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 64 + 3 linhas, todas provadas"
+crescimento_sem_base_pequena,"{""observations"": [11466, 11407], ""companies"": [346, 345]}",19,19,62,3,65,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 62 + 3 linhas, todas provadas"
+sem_recuperadas,"{""observations"": [9986, 9932]}",20,20,57,3,60,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 57 + 3 linhas, todas provadas"
+sem_quebra_comparabilidade,"{""observations"": [11307, 11246]}",21,21,64,3,67,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 64 + 3 linhas, todas provadas"
+sem_novas_v11,"{""observations"": [11308, 11250]}",22,22,59,1,60,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 59 + 1 linhas, todas provadas"
+sem_novas_v11_2,"{""observations"": [11758, 11692]}",23,23,69,3,72,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 69 + 3 linhas, todas provadas"
+sem_novas_v12,"{""observations"": [11596, 11530]}",24,24,68,2,70,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 68 + 2 linhas, todas provadas"
+sem_novas_v16,"{""observations"": [11767, 11700]}",25,25,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_gol_20250630,"{""observations"": [11770, 11703]}",26,26,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_subscricoes_incertas,"{""observations"": [11766, 11699]}",27,27,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_individual_presumido,"{""observations"": [11000, 10933]}",28,28,67,0,67,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 67 + 0 linhas, todas provadas"
+sem_ttm_trimestres_aceitos,"{""observations"": [11385, 11330]}",29,29,55,0,55,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 55 + 0 linhas, todas provadas"
+sem_continuidade_sem_ponte,"{""observations"": [2945, 2935], ""companies"": [343, 342]}",30,30,10,0,10,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 10 + 0 linhas, todas provadas"
+sem_escopo_operando,"{""observations"": [11747, 11680]}",31,31,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_controladores,"{""observations"": [10811, 10751]}",32,32,61,1,62,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 61 + 1 linhas, todas provadas"
+sem_tolerancia,"{""observations"": [11467, 11406]}",33,33,64,3,67,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 64 + 3 linhas, todas provadas"
+sem_rota_fiscal,"{""observations"": [11604, 11537]}",34,34,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_escala,"{""observations"": [11753, 11686]}",35,35,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_cemig,"{""observations"": [11770, 11703]}",36,36,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_camil,"{""observations"": [11767, 11700]}",37,37,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_datacao_e2,"{""observations"": [11753, 11686]}",38,38,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_ir_diferido_revertido,"{""observations"": [11770, 11703]}",39,39,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_direito_no_preco_minimo,"{""observations"": [11758, 11691]}",40,40,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_transicao_ifrs16,"{""observations"": [11013, 10949]}",41,41,67,3,70,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 67 + 3 linhas, todas provadas"
+sem_sinal_mercado_ajustado,"{""observations"": [9062, 9003]}",42,42,62,3,65,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 62 + 3 linhas, todas provadas"
+sem_capitalizacao_pos_documento,"{""observations"": [11766, 11699]}",43,43,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_direitos_economicos,"{""observations"": [11683, 11616]}",44,44,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_capitalizacao_corrigida,"{""observations"": [11753, 11686]}",45,45,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_capitalizacao_restrita,"{""observations"": [11757, 11690]}",46,46,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_evento_societario_sem_alerta,"{""observations"": [11769, 11702]}",47,47,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_preco_bruto_abaixo_1,"{""observations"": [11347, 11284]}",48,48,66,3,69,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 66 + 3 linhas, todas provadas"
+sem_historico_curto,"{""observations"": [11554, 11497]}",49,49,60,3,63,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 60 + 3 linhas, todas provadas"
+sem_ativo_anterior_individual,"{""observations"": [11684, 11629]}",50,50,58,3,61,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 58 + 3 linhas, todas provadas"
+sem_contexto_restrito_superado,"{""observations"": [11759, 11692]}",51,51,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_capitalizacao_unit,"{""observations"": [11718, 11651]}",52,52,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_capitalizacao_unit_alupar,"{""observations"": [11763, 11696]}",53,53,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_capitalizacao_quantidade_documental,"{""observations"": [11769, 11702]}",54,54,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_escopo_equivalente_b3,"{""observations"": [11740, 11673]}",55,55,70,3,71,false,"sem prova: contagem True, conjunto exato True, sem prova [('BR_CVM_011592', '2013-09-30'), ('BR_CVM_020168', '2015-12-31')]"
+sem_revisao_conhecida_nao_usada,"{""observations"": [11432, 11457]}",56,56,34,59,23,false,"sem prova: contagem True, conjunto exato True, sem prova [('BR_CVM_002453', '2017-06-30'), ('BR_CVM_002453', '2017-09-30'), ('BR_CVM_002461', '2019-12-31'), ('BR_CVM_004170', '2019-12-31'), ('BR_CVM_006505', '2019-12-31')]"
+sem_cfo_ponte,"{""observations"": [11739, 11672]}",57,57,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_cfo_ponte_na,"{""observations"": [11759, 11692]}",58,58,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_ttm_rotas_divergentes,"{""observations"": [11368, 11704]}",59,59,66,402,67,false,"sem prova: contagem True, conjunto exato True, sem prova [('BR_CVM_000701', '2024-06-30'), ('BR_CVM_000701', '2024-09-30'), ('BR_CVM_000701', '2024-12-31'), ('BR_CVM_000701', '2025-06-30'), ('BR_CVM_002453', '2018-12-31')]"
+sem_capitalizacao_v17_corrigida,"{""observations"": [11694, 11627]}",60,60,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_sucessao_v17,"{""observations"": [11696, 11634]}",61,61,65,3,68,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 65 + 3 linhas, todas provadas"
+sem_curadoria_pendente,"{""observations"": [11765, 11698]}",62,62,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+minimo_20_obs,"{""observations"": [10481, 10390], ""companies"": [243, 241]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+minimo_20_obs_comum,"{""observations"": [10224, 10109], ""companies"": [237, 235]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+minimo_16_obs,"{""observations"": [11212, 11154]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+minimo_16_obs_comum,"{""observations"": [10967, 10870], ""companies"": [279, 278]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+minimo_8_obs,"{""observations"": [11658, 11579], ""companies"": [322, 320]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+minimo_8_obs_comum,"{""observations"": [11414, 11318], ""companies"": [317, 316]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+demonstracao_anterior_R1,"{""observations"": [11782, 11744], ""substituted_rows"": [858.0, 968.0], ""rows_with_fallback"": [11.0, 40.0]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+demonstracao_anterior_R2,"{""observations"": [11785, 11745], ""substituted_rows"": [869.0, 974.0], ""rows_with_fallback"": [14.0, 41.0]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+sem_preco_abaixo_1,"{""observations"": [11517, 11451]}",63,63,68,2,70,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 68 + 2 linhas, todas provadas"
+sem_volume_baixo,"{""observations"": [10878, 10815]}",64,64,65,2,67,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 65 + 2 linhas, todas provadas"
+sem_patrimonio_negativo,"{""observations"": [10787, 10721], ""companies"": [337, 336]}",65,65,68,2,70,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 68 + 2 linhas, todas provadas"
+sem_salto_ativo,"{""observations"": [11679, 11627]}",66,66,56,4,59,false,"sem prova: contagem True, conjunto exato True, sem prova [('BR_CVM_024252', '2018-09-30')]"
+sem_entrega_atrasada,"{""observations"": [11725, 11658]}",67,67,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_receita_negativa,"{""observations"": [11755, 11688]}",68,68,70,3,73,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 70 + 3 linhas, todas provadas"
+sem_primeira_versao_ausente,"{""observations"": [10268, 10212]}",69,69,59,3,62,true,"propagacao:regras_rodada5: recontado pelo motor; B = A - 59 + 3 linhas, todas provadas"
+deslistagem_menos_30,"{""observations"": [11827, 11760], ""mean_return_pct"": [2.1839371341158764, 2.1897976452560304]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+deslistagem_menos_100,"{""observations"": [11827, 11760], ""mean_return_pct"": [1.8524921353841608, 1.8564643119226971]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+e10_limite_inferior,"{""observations"": [11810, 11743], ""mean_return_pct"": [2.507626092821667, 2.515341904048909]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+e10_limite_superior,"{""observations"": [11810, 11743], ""mean_return_pct"": [2.5522735769312104, 2.5602441255709825]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+incluir_azul_20250930,"{""observations"": [11772, 11705], ""mean_return_pct"": [2.32898415606426, 2.3357024611884594]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado
+gpa_20201231_asai3_mar21,"{""observations"": [11771, 11704], ""mean_return_pct"": [2.3367744608464034, 2.3435379358890516]}",,,,,,false,sem prova: o cenário não vem de prepare_frame e não tem conjunto de linhas gravado

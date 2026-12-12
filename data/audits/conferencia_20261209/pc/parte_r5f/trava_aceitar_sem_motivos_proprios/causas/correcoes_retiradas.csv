@@ -1,0 +1,16 @@
+company_id,reference_date,variable
+BR_CVM_002453,2017-09-30,cfo_assets_ttm
+BR_CVM_002453,2017-09-30,cfo_ttm
+BR_CVM_002453,2017-09-30,value_corrections
+BR_CVM_019615,2012-09-30,cfo_assets_ttm
+BR_CVM_019615,2012-09-30,cfo_ttm
+BR_CVM_019615,2012-09-30,value_corrections
+BR_CVM_020575,2016-06-30,cfo_assets_ttm
+BR_CVM_020575,2016-06-30,cfo_ttm
+BR_CVM_020575,2016-06-30,value_corrections
+BR_CVM_020907,2013-03-31,cfo_assets_ttm
+BR_CVM_020907,2013-03-31,cfo_ttm
+BR_CVM_020907,2013-03-31,value_corrections
+BR_CVM_020931,2013-03-31,cfo_assets_ttm
+BR_CVM_020931,2013-03-31,cfo_ttm
+BR_CVM_020931,2013-03-31,value_corrections

@@ -1,0 +1,5 @@
+aff996ee2b78a320fe3bd17a00e6051a1b6da002252de7a29eb2bbdde9b9e253 *cenarios/a_auditoria.parquet
+11a1c3dc127174d2b5eb1975f72aa67c9e289234a53193361bde7d6a762c3fc3 *cenarios/a_membros.parquet
+6fba2b584c13dece1a0b94d31f4ba31962573e9b8f1cb9413f112f12c735679c *cenarios/b_auditoria.parquet
+ba58c42b5ea6a92aea6e817bb5fe44a01d8861f285e2320191dc80ed5d81ece1 *cenarios/b_membros.parquet
+Capturas refeitas em C:/motor_execucoes/rodada5_base_cenarios_3 (73 chamadas por lado); a primeira captura (rodada5_base_cenarios) e a interrompida (_2) estão superadas.

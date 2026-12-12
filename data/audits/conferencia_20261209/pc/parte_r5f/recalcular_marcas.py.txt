@@ -1,0 +1,110 @@
+"""As duas marcas de cenário sem prova na trava (coordenação, 12/12/2026 14:14 UTC), recalculadas pelas funções que as produzem, sobre as entradas de
+A (rodada4_base) e de B (rodada5_base), sem alargar a regra: a marca muda por uma célula que mudou por regra do release com nome, e o controle (o
+mesmo recálculo sem trocar essa célula) não reproduz a mudança.
+
+- salto_ativo (BR_CVM_024252, formação 2018-09-30): marketdata.services.quality_flags.flag_columns, regra ratio_jump da configuração da base
+  (assets / assets_prior_year_at_current_cutoff, salvo quebra_comparabilidade), sobre a linha de observacoes_auditadas de A e de B; a célula é a da
+  formação em formacao/celulas_B.csv, com o nome da regra.
+- revisao_conhecida_nao_usada (BR_CVM_021237, formação 2017-09-30): marketdata.live.base.known_revisions, com a linha da formação, a linhagem PIT
+  (component_documents das variáveis de REVISION_VARIABLES na referência) e documentos.parquet de cada lado; a entrada que muda é component_documents.
+  O nome da regra: a releitura na versão vigente no corte deixa na linhagem o aviso version_in_force.WARNING, que só a trava das versões
+  substituídas com reread_in_force produz (data/live/versao_substituida.json, version).
+
+Grava recalculo_marcas/provas.csv (uma linha por marca provada, com companhia, formação, marca, célula, regra e o resultado dos recálculos) e
+recalculo_marcas/resumo.json. Só lê; nada no motor muda."""
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+import polars as pl
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT))
+
+from marketdata.live.base import REVISION_VARIABLES, known_revisions  # noqa: E402
+from marketdata.services import quality_flags as qf  # noqa: E402
+from marketdata.services.version_in_force import WARNING  # noqa: E402
+
+A_BASE = ROOT / "data/live/bases/viva_20261125_rodada4"
+B_BASE = Path("C:/motor_execucoes/vivo_rodada5_base/base/resultado")
+LIN = {"a": ROOT / "data/live/rodada4/linhagem_pit.parquet", "b": ROOT / "data/live/rodada5/linhagem_pit.parquet"}
+DOCS = {"a": ROOT / "data/live/rodada4/documentos.parquet", "b": ROOT / "data/live/rodada5/documentos.parquet"}
+RULE_FILE = ROOT / "data/live/versao_substituida.json"
+OUT = HERE / "recalculo_marcas"
+KEY = ["company_id", "formation_date"]
+
+
+def day(c):
+    return pl.col(c).cast(pl.String).str.slice(0, 10)
+
+
+def salto_ativo(co: str, fd: str) -> dict:
+    cfg = json.loads((B_BASE / "config_used.json").read_text("utf8"))
+    flag = next(f for f in cfg["quality_flags"]["flags"] if f["name"] == "salto_ativo")
+    cols = [*KEY, "reference_date", flag["current"], flag["prior"], flag["unless"], "salto_ativo"]
+    rows = {s: pl.read_parquet(b / "observacoes_auditadas.parquet", columns=cols).with_columns(day("formation_date"), day("reference_date"))
+            .filter((pl.col("company_id") == co) & (pl.col("formation_date") == fd)).to_pandas() for s, b in (("a", A_BASE), ("b", B_BASE))}
+    changed = [c for c in (flag["current"], flag["prior"], flag["unless"]) if str(rows["a"][c].iloc[0]) != str(rows["b"][c].iloc[0])]
+
+    def run(frame):
+        return bool(qf.flag_columns(frame.drop(columns=["salto_ativo"]), [flag], int(cfg.get("horizon_months", 3)))["salto_ativo"].iloc[0])
+    res = {"a": run(rows["a"]), "b": run(rows["b"]), "gravada_a": bool(rows["a"].salto_ativo.iloc[0]), "gravada_b": bool(rows["b"].salto_ativo.iloc[0])}
+    # só as entradas mudadas trocadas (de A para B) reproduzem a mudança; sem elas (B com as entradas de A) a marca não muda
+    swap, back = rows["a"].copy(), rows["b"].copy()
+    for c in changed:
+        swap[c], back[c] = rows["b"][c].values, rows["a"][c].values
+    res |= {"a_com_as_celulas_de_b": run(swap), "b_sem_as_celulas": run(back), "entradas_mudadas": changed}
+    cells = pl.read_csv(HERE / "formacao/celulas_B.csv", infer_schema_length=0).filter(
+        (pl.col("tabela") == "painel_formacao.parquet") & (pl.col("company_id") == co) & (pl.col("formation_date") == fd) & pl.col("coluna").is_in(changed))
+    rules = sorted({r for x in cells["regras"].drop_nulls().to_list() for r in x.split("|")})
+    ok = (res["a"] == res["gravada_a"] and res["b"] == res["gravada_b"] and res["a"] != res["b"] and res["a_com_as_celulas_de_b"] == res["b"]
+          and res["b_sem_as_celulas"] == res["a"] and cells.height == len(changed) and bool(rules))
+    return {"company_id": co, "formation_date": fd, "marca": "salto_ativo", "celula": ",".join(changed), "referencia": rows["b"].reference_date.iloc[0],
+            "regra": ",".join(rules), "recalculo": json.dumps(res, ensure_ascii=False, default=str), "provada": ok}
+
+
+def revisao_conhecida(co: str, fd: str) -> dict:
+    ref = pl.read_parquet(B_BASE / "observacoes_auditadas.parquet", columns=[*KEY, "reference_date"]).with_columns(day("formation_date"), day("reference_date")).filter(
+        (pl.col("company_id") == co) & (pl.col("formation_date") == fd))["reference_date"][0]
+    lin = {s: pl.scan_parquet(p).filter((pl.col("company_id") == co) & (day("reference_date") == ref) & pl.col("variable").is_in(REVISION_VARIABLES))
+           .select("company_id", day("reference_date").alias("reference_date"), "variable", "component_documents", "calculation_warnings").collect()
+           for s, p in LIN.items()}
+    with tempfile.TemporaryDirectory() as tmp:
+        formation = Path(tmp) / "formacao.parquet"
+        pl.DataFrame({"company_id": [co], "formation_date": [fd], "reference_date": [ref]}).write_parquet(formation)
+
+        def run(lineage, docs):
+            return known_revisions(formation, lineage.select("company_id", "reference_date", "variable", "component_documents"), docs)
+        ra, rb = run(lin["a"], DOCS["a"]), run(lin["b"], DOCS["b"])
+        # as entradas que mudam: component_documents por variável (os documentos são os mesmos nos dois lados para os citados)
+        j = lin["a"].join(lin["b"], on=["company_id", "reference_date", "variable"], suffix="@b")
+        moved = j.filter(pl.col("component_documents") != pl.col("component_documents@b"))
+        changed = moved["variable"].to_list()
+        swap = lin["a"].filter(~pl.col("variable").is_in(changed)).vstack(lin["b"].filter(pl.col("variable").is_in(changed)).select(lin["a"].columns))
+        back = lin["b"].filter(~pl.col("variable").is_in(changed)).vstack(lin["a"].filter(pl.col("variable").is_in(changed)).select(lin["b"].columns))
+        r_swap, r_back = run(swap, DOCS["a"]), run(back, DOCS["b"])
+        r_docs_only = run(lin["a"], DOCS["b"])  # controle: só a tabela de documentos de B, com a linhagem de A
+    warned = moved.filter(pl.col("calculation_warnings@b").list.contains(WARNING) & ~pl.col("calculation_warnings").list.contains(WARNING))
+    rule = json.loads(RULE_FILE.read_text("utf8"))
+    res = {"a": ra.height > 0, "b": rb.height > 0, "a_com_as_celulas_de_b": r_swap.height > 0, "b_sem_as_celulas": r_back.height > 0,
+           "linhagem_a_documentos_b": r_docs_only.height > 0, "revisoes_a": ra.select("variable", "documento_usado", "versao_conhecida_na_formacao").rows(),
+           "entradas_mudadas": moved.select("variable", "component_documents", "component_documents@b").rows(), "aviso_da_regra": warned["variable"].to_list()}
+    ok = (res["a"] and not res["b"] and not res["a_com_as_celulas_de_b"] and res["b_sem_as_celulas"] and res["linhagem_a_documentos_b"]
+          and set(warned["variable"]) == set(changed) and bool(changed) and bool(rule.get("reread_in_force")))
+    return {"company_id": co, "formation_date": fd, "marca": "revisao_conhecida_nao_usada", "celula": ",".join(f"{v}.component_documents" for v in changed),
+            "referencia": ref, "regra": rule["version"] if ok else "", "recalculo": json.dumps(res, ensure_ascii=False, default=str), "provada": ok}
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    rows = [salto_ativo("BR_CVM_024252", "2018-09-30"), revisao_conhecida("BR_CVM_021237", "2017-09-30")]
+    pl.DataFrame(rows).write_csv(OUT / "provas.csv")
+    summary = {"provas": rows, "tudo_ok": all(r["provada"] for r in rows)}
+    (OUT / "resumo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), "utf8")
+    print(json.dumps(summary, ensure_ascii=False, default=str)[:4000])
+
+
+if __name__ == "__main__":
+    main()

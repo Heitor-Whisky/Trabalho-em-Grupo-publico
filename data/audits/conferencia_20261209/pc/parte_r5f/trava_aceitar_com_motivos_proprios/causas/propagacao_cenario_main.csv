@@ -1,0 +1,2 @@
+scenario,mudou,colunas_com_origem_mudada,linhas_admitidas,provada,motivo
+main,"{""observations"": [11771, 11704]}","assets_average, roa_pct",2037,true,"propagacao:regras_rodada5: o cenário exige ['assets_average', 'roa_pct']; mudou {'observations': [11771, 11704]}, dentro das 2037 linhas e 308 companhias com causa"

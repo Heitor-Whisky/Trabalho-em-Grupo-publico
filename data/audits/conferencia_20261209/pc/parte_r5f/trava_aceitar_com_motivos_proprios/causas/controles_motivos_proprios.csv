@@ -1,0 +1,7 @@
+scenario,com_motivo_proprio,provadas_sem_as_causas,maturacao
+com_maturacao_4,15,0,"{""recontagem_igual"": {""a"": true, ""b"": true}, ""contagens_mudadas"": 931, ""explicadas"": 931, ""pool_mudado"": 74, ""pool_mudado_sem_prova"": 0}"
+com_maturacao_4_sem_antecessora,22,0,"{""recontagem_igual"": {""a"": true, ""b"": true}, ""contagens_mudadas"": 931, ""explicadas"": 931, ""pool_mudado"": 74, ""pool_mudado_sem_prova"": 0}"
+sem_escopo_equivalente_b3,10,0,"{""recontagem_igual"": {""a"": true, ""b"": true}, ""contagens_mudadas"": 981, ""explicadas"": 928, ""pool_mudado"": 74, ""pool_mudado_sem_prova"": 2}"
+sem_revisao_conhecida_nao_usada,181,0,"{""recontagem_igual"": {""a"": true, ""b"": true}, ""contagens_mudadas"": 1579, ""explicadas"": 282, ""pool_mudado"": 95, ""pool_mudado_sem_prova"": 71}"
+sem_ttm_rotas_divergentes,850,0,"{""recontagem_igual"": {""a"": true, ""b"": true}, ""contagens_mudadas"": 3264, ""explicadas"": 824, ""pool_mudado"": 489, ""pool_mudado_sem_prova"": 421}"
+sem_salto_ativo,1,0,"{""recontagem_igual"": {""a"": true, ""b"": true}, ""contagens_mudadas"": 815, ""explicadas"": 804, ""pool_mudado"": 60, ""pool_mudado_sem_prova"": 1}"

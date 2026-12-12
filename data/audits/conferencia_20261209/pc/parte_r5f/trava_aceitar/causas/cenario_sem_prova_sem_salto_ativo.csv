@@ -1,0 +1,2 @@
+company_id,formation_date,reference_date,direcao,motivos_que_decidem,motivos_que_mudaram,motivo_de_elegibilidade,regressoras_que_mudaram,sem_celula,celula_com_causa,celulas_que_decidem,regras,origem_do_nome,so_causa_do_release,classes,provada,scenario
+BR_CVM_024252,2018-09-30,2018-06-30,nova,salto_ativo,salto_ativo,false,"","",false,,,,,,false,sem_salto_ativo

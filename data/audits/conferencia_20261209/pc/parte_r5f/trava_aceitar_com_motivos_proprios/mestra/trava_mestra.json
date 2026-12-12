@@ -1,0 +1,810 @@
+{
+ "execucao": "20261212T111951_03c6a967",
+ "rotulos": {
+  "a": "viva_20261125_rodada4",
+  "b": "viva_20261125_rodada5"
+ },
+ "entradas": {
+  "viva_20261125_rodada4": {
+   "pasta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\bases\\viva_20261125_rodada4",
+   "tabela_sha256": "fd98e7a6173fda54965055a56acd327acf7fe97958d1c3a64fb5ecd327173a43",
+   "linhas": 11771,
+   "colunas": 408
+  },
+  "viva_20261125_rodada5": {
+   "pasta": "C:\\motor_execucoes\\vivo_rodada5_base\\base\\resultado",
+   "tabela_sha256": "8da6a112c67fa9e89c8b9212a841a76e0e94259417e00a168c485311f7952778",
+   "linhas": 11704,
+   "colunas": 408
+  }
+ },
+ "tabela": "base_principal.parquet",
+ "chave": [
+  "company_id",
+  "formation_date"
+ ],
+ "tolerancia": {
+  "relative": 1e-12,
+  "absolute": 1e-14
+ },
+ "fontes_das_causas": {
+  "painel_regra": {
+   "celulas_B.csv": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a"
+  },
+  "painel_documento_novo": {
+   "celulas_B.csv": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a"
+  },
+  "camadas_linhagem": {
+   "camadas_linhagem.csv": "06257039ccb362e47421a9da95fac0db4bd86834462f874603b6555d4d3342df"
+  },
+  "camadas_escopo": {
+   "camadas_escopo.csv": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294"
+  },
+  "camadas_marcas": {
+   "camadas_marcas.csv": "e570432213609f289bb3da177db755de17cd6429837051b74c34797199954e7d"
+  },
+  "correcoes_retiradas": {
+   "correcoes_retiradas.csv": "98ad23beec5fc1369b783bc633395d19aa2ce6287e0999c5926961955951e837"
+  },
+  "camadas_linhagem_metadado": {
+   "camadas_linhagem_metadado.csv": "2b518a06570d04c57ac723c8ab151ba20325e26ecadb2e6afbccbafb28b818f1"
+  },
+  "camadas_escopo_metadado": {
+   "camadas_escopo_metadado.csv": "cd42ecbce961bfe660eaafd51e3d2d5fc932a87392bb154eda1d336c1e462294"
+  },
+  "ruido": {
+   "celulas_B.csv": "c108a656ec6876aa365cafcfcf6d2d40ce34a255c2f50b0f74ec47c9b7a1442a"
+  },
+  "elegibilidade_formacao_provada": {
+   "elegibilidade_formacao_provada.csv": "5b3f828525e4c6e6370a352cea2ee5dcdf2ae6da2f4e166a5a2deaab4ea6d980"
+  }
+ },
+ "causas_sem_celula": [
+  "camadas_escopo",
+  "camadas_escopo_metadado",
+  "camadas_linhagem",
+  "correcoes_retiradas",
+  "elegibilidade_formacao_provada",
+  "painel_documento_novo",
+  "ruido"
+ ],
+ "checagens": [
+  {
+   "checagem": "esquema",
+   "situacao": "ok",
+   "descricao": "nomes, tipos e ordem das colunas contra as listas declaradas",
+   "colunas_novas": [],
+   "colunas_retiradas": [],
+   "ordem_igual": true,
+   "tipos_alterados": {},
+   "tipos_declarados": {}
+  },
+  {
+   "checagem": "linhas",
+   "situacao": "ok",
+   "descricao": "linhas novas e retiradas, cada uma com causa pela chave inteira",
+   "novas": 3,
+   "retiradas": 70,
+   "sem_causa": 0,
+   "exemplos_sem_causa": [],
+   "chaves_declaradas_sem_linha": 0
+  },
+  {
+   "checagem": "celulas",
+   "situacao": "ok",
+   "descricao": "toda célula alterada com causa por célula, dentro do limite de magnitude",
+   "total": 17413,
+   "por_tipo": {
+    "comum": 2416,
+    "historico": 4230,
+    "winsor": 10767
+   },
+   "por_situacao": {
+    "com_causa": 2416,
+    "recalculado": 14997
+   },
+   "por_mudanca": {
+    "valor_na": 277,
+    "valor_valor": 17136
+   },
+   "por_causa": {
+    "camadas_linhagem_metadado": {
+     "celulas": 251,
+     "valor_valor": 251
+    },
+    "camadas_marcas": {
+     "celulas": 551,
+     "valor_valor": 551
+    },
+    "historico_recalculado": {
+     "celulas": 4230,
+     "valor_valor": 4230
+    },
+    "limites_recalculados": {
+     "celulas": 10767,
+     "valor_na": 86,
+     "valor_valor": 10681
+    },
+    "painel_regra": {
+     "celulas": 1614,
+     "valor_na": 191,
+     "valor_valor": 1423
+    }
+   },
+   "por_coluna": {
+    "asset_turnover": 128,
+    "asset_turnover_admissible": 12,
+    "asset_turnover_available_from": 12,
+    "asset_turnover_cutoff_mark": 12,
+    "asset_turnover_known_at_signal": 12,
+    "asset_turnover_ttm": 128,
+    "asset_turnover_winsor": 267,
+    "asset_turnover_winsor_w25": 555,
+    "assets_average": 1,
+    "assets_prior_year_at_current_cutoff": 1,
+    "beta_capm_winsor": 152,
+    "beta_capm_winsor_w25": 354,
+    "bm_pl_total_winsor": 179,
+    "bm_pl_total_winsor_w25": 391,
+    "bm_winsor": 179,
+    "bm_winsor_w25": 391,
+    "cash_assets_pct_winsor": 186,
+    "cash_assets_pct_winsor_w25": 438,
+    "cfo_assets_pct": 41,
+    "cfo_assets_pct_admissible": 31,
+    "cfo_assets_pct_available_from": 32,
+    "cfo_assets_pct_cutoff_mark": 32,
+    "cfo_assets_pct_known_at_signal": 32,
+    "cfo_assets_pct_winsor": 244,
+    "cfo_assets_pct_winsor_w25": 521,
+    "cfo_assets_ttm": 41,
+    "cfo_ttm": 40,
+    "company_rows_common": 1982,
+    "company_rows_main": 1442,
+    "complete_ampliado": 31,
+    "complete_mercado": 30,
+    "complete_mercado_anterior": 30,
+    "complete_opcional": 40,
+    "debt_assets_pct_winsor": 87,
+    "debt_assets_pct_winsor_w25": 209,
+    "equity_assets_pct_winsor": 179,
+    "equity_assets_pct_winsor_w25": 427,
+    "escopo_equivalente_b3": 2,
+    "excess_return_pct_winsor": 186,
+    "excess_return_pct_winsor_w25": 430,
+    "excess_rf_pct_winsor": 186,
+    "excess_rf_pct_winsor_w25": 430,
+    "ln_bm_winsor": 179,
+    "ln_bm_winsor_w25": 391,
+    "mom_pct_winsor": 141,
+    "mom_pct_winsor_w25": 322,
+    "net_income_total_ttm": 197,
+    "prior_eligible_formations": 806,
+    "ret_capm_pct_winsor": 148,
+    "ret_capm_pct_winsor_w25": 340,
+    "ret_ff3_pct_winsor": 148,
+    "ret_ff3_pct_winsor_w25": 340,
+    "return_future_pct_winsor": 186,
+    "return_future_pct_winsor_w25": 430,
+    "return_volume_first_pct_winsor": 186,
+    "return_volume_first_pct_winsor_w25": 430,
+    "revenue_growth_pct_winsor": 156,
+    "revenue_growth_pct_winsor_w25": 374,
+    "revenue_ttm": 127,
+    "revenue_ttm_yoy": 13,
+    "revisao_conhecida_nao_usada": 68,
+    "roa_pct": 198,
+    "roa_pct_routes": 435,
+    "roa_pct_winsor": 376,
+    "roa_pct_winsor_w25": 629,
+    "roa_ttm": 198,
+    "salto_ativo": 1,
+    "ttm_quebra_apresentacao": 84,
+    "ttm_rotas_divergentes": 399,
+    "value_corrections": 5,
+    "variables_mixed_scope": 3
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_winsor",
+   "situacao": "ok",
+   "descricao": "toda cópia winsorizada de B igual a clip(original, lower, upper)",
+   "colunas": 36,
+   "celulas_divergentes": 0,
+   "valores_sem_limite": {},
+   "exemplos": []
+  },
+  {
+   "checagem": "limites",
+   "situacao": "ok",
+   "descricao": "limites alterados com causa por variável e data; os limites são comparados, não recalculados",
+   "celulas_alteradas": 4822,
+   "linhas_alteradas": 1340,
+   "por_situacao": {
+    "com_causa": 4822
+   },
+   "exemplos_sem_causa": []
+  },
+  {
+   "checagem": "recalculo_historico",
+   "situacao": "ok",
+   "descricao": "colunas de histórico de B iguais à contagem",
+   "colunas": [
+    "company_rows_main",
+    "company_rows_common",
+    "prior_eligible_formations"
+   ],
+   "celulas_divergentes": 0,
+   "exemplos": []
+  },
+  {
+   "checagem": "dicionario",
+   "situacao": "ok",
+   "descricao": "variáveis alteradas, novas e retiradas iguais às listas declaradas",
+   "alteradas": [],
+   "novas": [],
+   "retiradas": [],
+   "declaradas": {
+    "altered": [],
+    "added": [],
+    "removed": []
+   }
+  },
+  {
+   "checagem": "cenarios",
+   "situacao": "ok",
+   "descricao": "contagens dentro da tolerância; cenários novos e retirados iguais às listas declaradas",
+   "novos": [],
+   "retirados": [],
+   "contagens_alteradas": {
+    "main": {
+     "observations": {
+      "viva_20261125_rodada4": 11771.0,
+      "viva_20261125_rodada5": 11704.0
+     }
+    },
+    "crescimento_ttm_no_corte": {
+     "observations": {
+      "viva_20261125_rodada4": 11771.0,
+      "viva_20261125_rodada5": 11704.0
+     }
+    },
+    "ampliado_obrigatorio": {
+     "observations": {
+      "viva_20261125_rodada4": 11523.0,
+      "viva_20261125_rodada5": 11435.0
+     }
+    },
+    "sem_exigencia_negociacao_nos_extremos": {
+     "observations": {
+      "viva_20261125_rodada4": 11778.0,
+      "viva_20261125_rodada5": 11711.0
+     }
+    },
+    "idade_maxima_120_dias": {
+     "observations": {
+      "viva_20261125_rodada4": 11577.0,
+      "viva_20261125_rodada5": 11513.0
+     }
+    },
+    "referencias_2012_2024": {
+     "observations": {
+      "viva_20261125_rodada4": 10454.0,
+      "viva_20261125_rodada5": 10389.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 344.0,
+      "viva_20261125_rodada5": 345.0
+     }
+    },
+    "papel_por_volume_disponivel": {
+     "observations": {
+      "viva_20261125_rodada4": 11767.0,
+      "viva_20261125_rodada5": 11700.0
+     }
+    },
+    "sem_retornos_b3": {
+     "observations": {
+      "viva_20261125_rodada4": 9513.0,
+      "viva_20261125_rodada5": 9482.0
+     }
+    },
+    "com_continuidade_economica_smiles": {
+     "observations": {
+      "viva_20261125_rodada4": 11772.0,
+      "viva_20261125_rodada5": 11705.0
+     }
+    },
+    "regra_completa_cotahist": {
+     "observations": {
+      "viva_20261125_rodada4": 11703.0,
+      "viva_20261125_rodada5": 11636.0
+     }
+    },
+    "bm_com_pl_negativo": {
+     "observations": {
+      "viva_20261125_rodada4": 11771.0,
+      "viva_20261125_rodada5": 11704.0
+     }
+    },
+    "com_maturacao_4": {
+     "observations": {
+      "viva_20261125_rodada4": 10458.0,
+      "viva_20261125_rodada5": 10392.0
+     }
+    },
+    "com_maturacao_4_sem_antecessora": {
+     "observations": {
+      "viva_20261125_rodada4": 10425.0,
+      "viva_20261125_rodada5": 10358.0
+     }
+    },
+    "liquidez_v13": {
+     "observations": {
+      "viva_20261125_rodada4": 11224.0,
+      "viva_20261125_rodada5": 11167.0
+     }
+    },
+    "sem_formacoes_2011": {
+     "observations": {
+      "viva_20261125_rodada4": 11765.0,
+      "viva_20261125_rodada5": 11698.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 352.0,
+      "viva_20261125_rodada5": 353.0
+     }
+    },
+    "bm_pl_total": {
+     "observations": {
+      "viva_20261125_rodada4": 11771.0,
+      "viva_20261125_rodada5": 11704.0
+     }
+    },
+    "bm_nivel_dois_tamanhos": {
+     "observations": {
+      "viva_20261125_rodada4": 11771.0,
+      "viva_20261125_rodada5": 11704.0
+     }
+    },
+    "sem_janelas_com_alerta": {
+     "observations": {
+      "viva_20261125_rodada4": 10896.0,
+      "viva_20261125_rodada5": 10835.0
+     }
+    },
+    "crescimento_sem_base_pequena": {
+     "observations": {
+      "viva_20261125_rodada4": 11466.0,
+      "viva_20261125_rodada5": 11407.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 346.0,
+      "viva_20261125_rodada5": 345.0
+     }
+    },
+    "sem_recuperadas": {
+     "observations": {
+      "viva_20261125_rodada4": 9986.0,
+      "viva_20261125_rodada5": 9932.0
+     }
+    },
+    "sem_quebra_comparabilidade": {
+     "observations": {
+      "viva_20261125_rodada4": 11307.0,
+      "viva_20261125_rodada5": 11246.0
+     }
+    },
+    "sem_novas_v11": {
+     "observations": {
+      "viva_20261125_rodada4": 11308.0,
+      "viva_20261125_rodada5": 11250.0
+     }
+    },
+    "sem_novas_v11_2": {
+     "observations": {
+      "viva_20261125_rodada4": 11758.0,
+      "viva_20261125_rodada5": 11692.0
+     }
+    },
+    "sem_novas_v12": {
+     "observations": {
+      "viva_20261125_rodada4": 11596.0,
+      "viva_20261125_rodada5": 11530.0
+     }
+    },
+    "sem_novas_v16": {
+     "observations": {
+      "viva_20261125_rodada4": 11767.0,
+      "viva_20261125_rodada5": 11700.0
+     }
+    },
+    "sem_gol_20250630": {
+     "observations": {
+      "viva_20261125_rodada4": 11770.0,
+      "viva_20261125_rodada5": 11703.0
+     }
+    },
+    "sem_subscricoes_incertas": {
+     "observations": {
+      "viva_20261125_rodada4": 11766.0,
+      "viva_20261125_rodada5": 11699.0
+     }
+    },
+    "sem_individual_presumido": {
+     "observations": {
+      "viva_20261125_rodada4": 11000.0,
+      "viva_20261125_rodada5": 10933.0
+     }
+    },
+    "sem_ttm_trimestres_aceitos": {
+     "observations": {
+      "viva_20261125_rodada4": 11385.0,
+      "viva_20261125_rodada5": 11330.0
+     }
+    },
+    "sem_continuidade_sem_ponte": {
+     "observations": {
+      "viva_20261125_rodada4": 2945.0,
+      "viva_20261125_rodada5": 2935.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 343.0,
+      "viva_20261125_rodada5": 342.0
+     }
+    },
+    "sem_escopo_operando": {
+     "observations": {
+      "viva_20261125_rodada4": 11747.0,
+      "viva_20261125_rodada5": 11680.0
+     }
+    },
+    "sem_controladores": {
+     "observations": {
+      "viva_20261125_rodada4": 10811.0,
+      "viva_20261125_rodada5": 10751.0
+     }
+    },
+    "sem_tolerancia": {
+     "observations": {
+      "viva_20261125_rodada4": 11467.0,
+      "viva_20261125_rodada5": 11406.0
+     }
+    },
+    "sem_rota_fiscal": {
+     "observations": {
+      "viva_20261125_rodada4": 11604.0,
+      "viva_20261125_rodada5": 11537.0
+     }
+    },
+    "sem_escala": {
+     "observations": {
+      "viva_20261125_rodada4": 11753.0,
+      "viva_20261125_rodada5": 11686.0
+     }
+    },
+    "sem_cemig": {
+     "observations": {
+      "viva_20261125_rodada4": 11770.0,
+      "viva_20261125_rodada5": 11703.0
+     }
+    },
+    "sem_camil": {
+     "observations": {
+      "viva_20261125_rodada4": 11767.0,
+      "viva_20261125_rodada5": 11700.0
+     }
+    },
+    "sem_datacao_e2": {
+     "observations": {
+      "viva_20261125_rodada4": 11753.0,
+      "viva_20261125_rodada5": 11686.0
+     }
+    },
+    "sem_ir_diferido_revertido": {
+     "observations": {
+      "viva_20261125_rodada4": 11770.0,
+      "viva_20261125_rodada5": 11703.0
+     }
+    },
+    "sem_direito_no_preco_minimo": {
+     "observations": {
+      "viva_20261125_rodada4": 11758.0,
+      "viva_20261125_rodada5": 11691.0
+     }
+    },
+    "sem_transicao_ifrs16": {
+     "observations": {
+      "viva_20261125_rodada4": 11013.0,
+      "viva_20261125_rodada5": 10949.0
+     }
+    },
+    "sem_sinal_mercado_ajustado": {
+     "observations": {
+      "viva_20261125_rodada4": 9062.0,
+      "viva_20261125_rodada5": 9003.0
+     }
+    },
+    "sem_capitalizacao_pos_documento": {
+     "observations": {
+      "viva_20261125_rodada4": 11766.0,
+      "viva_20261125_rodada5": 11699.0
+     }
+    },
+    "sem_direitos_economicos": {
+     "observations": {
+      "viva_20261125_rodada4": 11683.0,
+      "viva_20261125_rodada5": 11616.0
+     }
+    },
+    "sem_capitalizacao_corrigida": {
+     "observations": {
+      "viva_20261125_rodada4": 11753.0,
+      "viva_20261125_rodada5": 11686.0
+     }
+    },
+    "sem_capitalizacao_restrita": {
+     "observations": {
+      "viva_20261125_rodada4": 11757.0,
+      "viva_20261125_rodada5": 11690.0
+     }
+    },
+    "sem_evento_societario_sem_alerta": {
+     "observations": {
+      "viva_20261125_rodada4": 11769.0,
+      "viva_20261125_rodada5": 11702.0
+     }
+    },
+    "sem_preco_bruto_abaixo_1": {
+     "observations": {
+      "viva_20261125_rodada4": 11347.0,
+      "viva_20261125_rodada5": 11284.0
+     }
+    },
+    "sem_historico_curto": {
+     "observations": {
+      "viva_20261125_rodada4": 11554.0,
+      "viva_20261125_rodada5": 11497.0
+     }
+    },
+    "sem_ativo_anterior_individual": {
+     "observations": {
+      "viva_20261125_rodada4": 11684.0,
+      "viva_20261125_rodada5": 11629.0
+     }
+    },
+    "sem_contexto_restrito_superado": {
+     "observations": {
+      "viva_20261125_rodada4": 11759.0,
+      "viva_20261125_rodada5": 11692.0
+     }
+    },
+    "sem_capitalizacao_unit": {
+     "observations": {
+      "viva_20261125_rodada4": 11718.0,
+      "viva_20261125_rodada5": 11651.0
+     }
+    },
+    "sem_capitalizacao_unit_alupar": {
+     "observations": {
+      "viva_20261125_rodada4": 11763.0,
+      "viva_20261125_rodada5": 11696.0
+     }
+    },
+    "sem_capitalizacao_quantidade_documental": {
+     "observations": {
+      "viva_20261125_rodada4": 11769.0,
+      "viva_20261125_rodada5": 11702.0
+     }
+    },
+    "sem_escopo_equivalente_b3": {
+     "observations": {
+      "viva_20261125_rodada4": 11740.0,
+      "viva_20261125_rodada5": 11673.0
+     }
+    },
+    "sem_revisao_conhecida_nao_usada": {
+     "observations": {
+      "viva_20261125_rodada4": 11432.0,
+      "viva_20261125_rodada5": 11457.0
+     }
+    },
+    "sem_cfo_ponte": {
+     "observations": {
+      "viva_20261125_rodada4": 11739.0,
+      "viva_20261125_rodada5": 11672.0
+     }
+    },
+    "sem_cfo_ponte_na": {
+     "observations": {
+      "viva_20261125_rodada4": 11759.0,
+      "viva_20261125_rodada5": 11692.0
+     }
+    },
+    "sem_ttm_rotas_divergentes": {
+     "observations": {
+      "viva_20261125_rodada4": 11368.0,
+      "viva_20261125_rodada5": 11704.0
+     }
+    },
+    "sem_capitalizacao_v17_corrigida": {
+     "observations": {
+      "viva_20261125_rodada4": 11694.0,
+      "viva_20261125_rodada5": 11627.0
+     }
+    },
+    "sem_sucessao_v17": {
+     "observations": {
+      "viva_20261125_rodada4": 11696.0,
+      "viva_20261125_rodada5": 11634.0
+     }
+    },
+    "sem_curadoria_pendente": {
+     "observations": {
+      "viva_20261125_rodada4": 11765.0,
+      "viva_20261125_rodada5": 11698.0
+     }
+    },
+    "minimo_20_obs": {
+     "observations": {
+      "viva_20261125_rodada4": 10481.0,
+      "viva_20261125_rodada5": 10390.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 243.0,
+      "viva_20261125_rodada5": 241.0
+     }
+    },
+    "minimo_20_obs_comum": {
+     "observations": {
+      "viva_20261125_rodada4": 10224.0,
+      "viva_20261125_rodada5": 10109.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 237.0,
+      "viva_20261125_rodada5": 235.0
+     }
+    },
+    "minimo_16_obs": {
+     "observations": {
+      "viva_20261125_rodada4": 11212.0,
+      "viva_20261125_rodada5": 11154.0
+     }
+    },
+    "minimo_16_obs_comum": {
+     "observations": {
+      "viva_20261125_rodada4": 10967.0,
+      "viva_20261125_rodada5": 10870.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 279.0,
+      "viva_20261125_rodada5": 278.0
+     }
+    },
+    "minimo_8_obs": {
+     "observations": {
+      "viva_20261125_rodada4": 11658.0,
+      "viva_20261125_rodada5": 11579.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 322.0,
+      "viva_20261125_rodada5": 320.0
+     }
+    },
+    "minimo_8_obs_comum": {
+     "observations": {
+      "viva_20261125_rodada4": 11414.0,
+      "viva_20261125_rodada5": 11318.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 317.0,
+      "viva_20261125_rodada5": 316.0
+     }
+    },
+    "demonstracao_anterior_R1": {
+     "observations": {
+      "viva_20261125_rodada4": 11782.0,
+      "viva_20261125_rodada5": 11744.0
+     }
+    },
+    "demonstracao_anterior_R2": {
+     "observations": {
+      "viva_20261125_rodada4": 11785.0,
+      "viva_20261125_rodada5": 11745.0
+     }
+    },
+    "sem_preco_abaixo_1": {
+     "observations": {
+      "viva_20261125_rodada4": 11517.0,
+      "viva_20261125_rodada5": 11451.0
+     }
+    },
+    "sem_volume_baixo": {
+     "observations": {
+      "viva_20261125_rodada4": 10878.0,
+      "viva_20261125_rodada5": 10815.0
+     }
+    },
+    "sem_patrimonio_negativo": {
+     "observations": {
+      "viva_20261125_rodada4": 10787.0,
+      "viva_20261125_rodada5": 10721.0
+     },
+     "companies": {
+      "viva_20261125_rodada4": 337.0,
+      "viva_20261125_rodada5": 336.0
+     }
+    },
+    "sem_salto_ativo": {
+     "observations": {
+      "viva_20261125_rodada4": 11679.0,
+      "viva_20261125_rodada5": 11627.0
+     }
+    },
+    "sem_entrega_atrasada": {
+     "observations": {
+      "viva_20261125_rodada4": 11725.0,
+      "viva_20261125_rodada5": 11658.0
+     }
+    },
+    "sem_receita_negativa": {
+     "observations": {
+      "viva_20261125_rodada4": 11755.0,
+      "viva_20261125_rodada5": 11688.0
+     }
+    },
+    "sem_primeira_versao_ausente": {
+     "observations": {
+      "viva_20261125_rodada4": 10268.0,
+      "viva_20261125_rodada5": 10212.0
+     }
+    },
+    "deslistagem_menos_30": {
+     "observations": {
+      "viva_20261125_rodada4": 11827.0,
+      "viva_20261125_rodada5": 11760.0
+     }
+    },
+    "deslistagem_menos_100": {
+     "observations": {
+      "viva_20261125_rodada4": 11827.0,
+      "viva_20261125_rodada5": 11760.0
+     }
+    },
+    "e10_limite_inferior": {
+     "observations": {
+      "viva_20261125_rodada4": 11810.0,
+      "viva_20261125_rodada5": 11743.0
+     }
+    },
+    "e10_limite_superior": {
+     "observations": {
+      "viva_20261125_rodada4": 11810.0,
+      "viva_20261125_rodada5": 11743.0
+     }
+    },
+    "incluir_azul_20250930": {
+     "observations": {
+      "viva_20261125_rodada4": 11772.0,
+      "viva_20261125_rodada5": 11705.0
+     }
+    },
+    "gpa_20201231_asai3_mar21": {
+     "observations": {
+      "viva_20261125_rodada4": 11771.0,
+      "viva_20261125_rodada5": 11704.0
+     }
+    }
+   },
+   "acima_da_tolerancia": {},
+   "tolerancia": {
+    "observations": 15,
+    "companies": 2
+   }
+  }
+ ],
+ "tudo_ok": true,
+ "configuracao_sha256": "f7f0f9d02a6a05c5fd67c83a7478cb1322b232bf1ca36b41272f33ae6cd409ce",
+ "codigo_sha256": "0b7b0bdc5acb06713f16042a23d2fe7b90e63c10d727be9810b1c2ecd2ad3de7"
+}

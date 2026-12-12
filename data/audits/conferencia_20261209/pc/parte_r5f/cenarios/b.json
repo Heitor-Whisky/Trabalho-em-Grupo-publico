@@ -1,0 +1,12 @@
+{
+ "lado": "b",
+ "chamadas": 73,
+ "chamadas_de_scenarios": 2,
+ "refaz_o_lado": {
+  "base_principal.parquet": true,
+  "sensibilidade.parquet": true,
+  "observacoes_auditadas.parquet": true,
+  "cenarios_linhas_adicionais.parquet": true
+ },
+ "tudo_ok": true
+}
