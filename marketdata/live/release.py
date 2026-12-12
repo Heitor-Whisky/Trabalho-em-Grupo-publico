@@ -45,6 +45,7 @@ A live research base goes in with ``with_base`` (python -m marketdata atualizar 
 not inherit it.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -163,7 +164,13 @@ def release_universe(selection: pl.DataFrame, previous_companies: list) -> pl.Da
 
 
 def release_config(label: str, run: update.Run, previous: dict, staging: Path, gaps: Path, changed: list, new_keys: pl.DataFrame, universe: Path, by_cutoff: Optional[dict] = None) -> dict:
-    """The v17 configuration with this run, this previous release and these expected changes. ``universe`` is release_universe's file: the v17 one would flag v16's new company."""
+    """The v17 configuration with this run, this previous release and these expected changes. ``universe`` is release_universe's file: the v17 one would flag v16's new company.
+
+    The configuration lives in ``<run>/publicacao`` and deliver reads its paths from there: the run's own files are written relative to that folder,
+    so the manifest of the release does not carry the staging folder of one machine (12/12/2026). The previous release stays absolute: deliver
+    is inside the code identity of every run, and only it could read a path relative to the project."""
+    here = run.work / "publicacao"
+    staged = lambda p: os.path.relpath(p, here).replace("\\", "/") if Path(p).resolve().is_relative_to(run.work.resolve()) else str(p)
     template = run.root / V17_CONFIG
     cfg = json.loads(template.read_text("utf8"))
     folder = template.parent
@@ -173,15 +180,15 @@ def release_config(label: str, run: update.Run, previous: dict, staging: Path, g
     cfg.pop("dictionary_supplement", None)  # its rows are in the v17 dictionary, which the previous release carries
     cfg.update({
         "release": label,
-        "output": str(staging),
+        "output": staged(staging),
         "previous_delivery": str(previous["entrega"]),
         "previous_gap_cells": str(previous["lacunas"]),
         "expected_previous": {"rows": previous_panel.height, "companies": previous_panel["company_id"].n_unique()},
-        "runs": {"pit": str(run.work / "pit/reintegrado"), "restated": str(run.work / "restated/reintegrado"), "pit_gaps": str(gaps),
-                 "restated_gaps": str(run.work / "restated/lacunas"), "icpc09": str(run.work / "icpc09/regeneracao")},
-        "documents": pit["documents"],
-        "selection": pit["selection"],
-        "universe": str(universe),
+        "runs": {"pit": staged(run.work / "pit/reintegrado"), "restated": staged(run.work / "restated/reintegrado"), "pit_gaps": staged(gaps),
+                 "restated_gaps": staged(run.work / "restated/lacunas"), "icpc09": staged(run.work / "icpc09/regeneracao")},
+        "documents": staged(pit["documents"]),
+        "selection": staged(pit["selection"]),
+        "universe": staged(universe),
         "new_flag": NEW_FLAG,
         "allowed_changes": {company: f"{label}: documentos novos ou reapresentados da companhia" for company in changed}
                            | {company: f"{label}: corte do reapresentado de {previous['corte_reapresentado']} para {restated_cutoff(run)}, documentos {', '.join(ids)}"
@@ -349,7 +356,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
         cfg["allowed_changes"] |= {company: rule_files.cause(rules) for company in others}  # deliver's lock is by company; rule_check below holds them to the rules' columns
         supplement = rule_files.dictionary_supplement(rules, root, work / "dicionario_regras.csv")
         if supplement is not None:
-            cfg["dictionary_supplement"] = str(supplement)
+            cfg["dictionary_supplement"] = os.path.relpath(supplement, work).replace("\\", "/")
         cfg["guide"]["orientacao"] += f" Mudança de regra para todas as companhias: {rule_files.cause(rules)}; veja regras em release.json."
     (work / "release_panel.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf8")
     counts = wide.group_by("company_id").agg(pl.len().cast(pl.UInt32).alias("observations"))  # the previous sheet counts the previous panel's rows
@@ -404,8 +411,8 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
              "knowledge": "conhecimento_celulas.parquet", "restated_knowledge": "pit_vs_reapresentado.parquet", "lineage": "linhagem_pit.parquet",
              "lineage_restated": "linhagem_reapresentado.parquet", "gap_cells": "lacunas_celulas.parquet", "signatures": "assinaturas_companhias.parquet",
              "curation": "curadoria_pendente.parquet", "documents": "documentos.parquet"}
-    receipt = {"nome": label, "anterior": previous["nome"], "rodada": str(run.work), "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "documentos_da_rodada": pit_documents(run), "companhias_com_entrada_nova": changed, "companhias_com_leitura_mudada": len(reading),
+    receipt = {"nome": label, "anterior": previous["nome"], "rodada": run.label, "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+               "documentos_da_rodada": {"arquivo": "documentos.parquet", "sha256": compute_file_sha256(Path(pit_documents(run)))}, "companhias_com_entrada_nova": changed, "companhias_com_leitura_mudada": len(reading),
                "versoes_fora": {"versoes": [e["document_key"] for e in withdrawn], "reescritas_pit": gate.get("reescritas_versoes_fora", 0)} if withdrawn else None,
                "versoes_substituidas_citadas": replaced or None, "corte_reapresentado": cutoff, "companhias_pelo_corte": by_cutoff,
                "pit_no_rewrite": {k: gate[k] for k in ("contra", "celulas_conferidas", "reescritas", "reescritas_por_regra", "reescritas_versoes_fora") if k in gate}, "regras": rule_receipt,
@@ -495,7 +502,7 @@ def check(folder: Path, root: Path, output: Path) -> dict:
         report = output / f"{name.replace('conferir', 'conferencia')}.json"
         code = subprocess.run([sys.executable, str(script), "--release", str(folder), "--saida", str(report)], cwd=root, env={**update._environment(), "PYTHONPATH": str(root)},
                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf8", errors="replace")
-        result[name] = {"ok": code.returncode == 0, "relatorio": str(report), "erro": code.stderr[-1500:] if code.returncode else None}
+        result[name] = {"ok": code.returncode == 0, "relatorio": os.path.relpath(report, folder).replace("\\", "/"), "erro": code.stderr[-1500:] if code.returncode else None}
     return result
 
 

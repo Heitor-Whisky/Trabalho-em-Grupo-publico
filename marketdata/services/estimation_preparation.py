@@ -119,6 +119,7 @@ from marketdata.services.research_preparation import table
 from marketdata.utils.code_identity import code_signature
 from marketdata.utils.config_files import load_config_file
 from marketdata.utils.files import begin_output, compute_file_sha256, compute_text_sha256, publish_output
+from marketdata.utils.paths import portable
 from marketdata.services.preparation.common import BRIDGE_MONTHS, COMPARABILITY_COLUMNS, GAP_MODES, GROWTH_COLUMNS, GROWTH_DEFAULTS, KEY, KNOWLEDGE_RULES, LIQUIDITY_STEPS, MATURITY_BASES, MATURITY_STEP, RETURN_SOURCES, RETURN_STEPS, TIMING_COLUMNS, _date, _day, _finite, _is_boolean, _scope_column, _scopes, feature_dependencies, lineage_dependencies, needs_formation_mask, return_steps  # noqa: F401
 from marketdata.services.preparation.dictionary import GRETL_NAMES, LABELS, NEW_DICTIONARY, SUFFIX_DICTIONARY, V12_4_LABELS, V13_LABELS, suffix_dictionary_entry  # noqa: F401
 from marketdata.services.preparation.frame import _prior_count, _successor_prior_counts, apply_sector_periods, bridge_rules, formation_known_dates, outside_company_period, predecessor_maturity, prepare_frame, prior_eligible_formations, prior_fiscal_year, return_timing, ttm_bridge_difference  # noqa: F401
@@ -132,7 +133,7 @@ def execute(config_path):
     config_path=Path(config_path).resolve();cfg=load_config_file(config_path);resolve=lambda p:(config_path.parent/p).resolve()
     inputs={k:([resolve(x) for x in v] if isinstance(v,list) else resolve(v)) for k,v in cfg['inputs'].items()}
     files=[p for v in inputs.values() for p in (v if isinstance(v,list) else [v])]
-    hashes={str(p):compute_file_sha256(p) for p in files}
+    hashes={portable(p):compute_file_sha256(p) for p in files}  # 12/12/2026: relative to the project, so a manifest names the same file on any machine
     code_hash=code_signature('marketdata.services.estimation_preparation');config_hash=compute_text_sha256(config_path)  # import closure, not only this file; v15.5: config hash with LF line endings
     signature=hashlib.sha256(json.dumps(dict(cfg=cfg,inputs=hashes,code=code_hash),sort_keys=True).encode()).hexdigest()
     out=resolve(cfg['output']);manifest=out/'manifest.json'
@@ -493,8 +494,8 @@ def execute(config_path):
         gate_result={k:g[k] for k in ['situacao','falhas','alertas']}
         if isinstance(cfg['quality_gate'],dict) and cfg['quality_gate'].get('require') and g['situacao']=='falha':
             raise ValueError('Portão de qualidade falhou: '+', '.join(g['falhas']))
-    for p,hsh in hashes.items():
-        if compute_file_sha256(Path(p))!=hsh:raise ValueError('Protected input changed: '+p)
+    for p in files:
+        if compute_file_sha256(p)!=hashes[portable(p)]:raise ValueError('Protected input changed: '+portable(p))
     if compute_text_sha256(config_path)!=config_hash or code_signature('marketdata.services.estimation_preparation',)!=code_hash:raise ValueError('Configuration or code changed during preparation')
     result=dict(signature=signature,inputs=hashes,configuration_sha256=config_hash,configuration_sha256_line_endings='lf',code_sha256=code_hash,summary=summary,
                 outputs={p.relative_to(out).as_posix():compute_file_sha256(p) for p in sorted(out.rglob('*')) if p.is_file() and p!=manifest})
