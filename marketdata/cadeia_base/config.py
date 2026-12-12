@@ -37,6 +37,8 @@ class Cadeia:
         self.ENGINE = path(r["motor"])
         # "catalogo" só na prova de equivalência: o catálogo como estava quando a cadeia dos scripts rodou (a base já registrada não o deixa igual)
         self.CATALOG = path(r["catalogo"]) if r.get("catalogo") else self.LIVE / "catalogo_live.json"
+        # "prova": a cadeia refaz uma base já registrada para conferir bytes; não copia nem registra, e a release registrada não a para
+        self.PROVA = bool(r.get("prova"))
         self.O = path(r["recibos"]).resolve()
         self.LABEL, self.PREVIOUS, self.BASE_LABEL = r["rotulo"], r["anterior"], r["rotulo_base"]
         self.RUN = path(r.get("rodada") or self.ENGINE / f"vivo_{self.LABEL}")

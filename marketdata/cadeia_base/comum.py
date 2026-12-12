@@ -132,7 +132,8 @@ def approved(c, name: str, identity_files=()) -> dict:
 
 def guard_published(c) -> None:
     """Depois da cópia ou do registro, nenhuma etapa da cadeia roda de novo: apagaria a evidência aprovada."""
-    found = [rel(c, p) for p in (c.NEW_BASE, c.NEW_BASE.with_name(c.NEW_BASE.name + ".partial"), c.LIVE / c.BASE_LABEL) if p.exists()]
+    candidates = (c.NEW_BASE, c.NEW_BASE.with_name(c.NEW_BASE.name + ".partial"), *(() if c.PROVA else (c.LIVE / c.BASE_LABEL,)))
+    found = [rel(c, p) for p in candidates if p.exists()]
     if found:
         raise SystemExit(f"a base nova já foi copiada ou publicada ({found}): esta cadeia não roda de novo")
 

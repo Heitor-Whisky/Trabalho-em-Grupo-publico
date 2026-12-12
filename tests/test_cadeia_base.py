@@ -240,10 +240,24 @@ def test_the_proof_config_differs_from_the_round_only_where_the_proof_needs():
     """A prova de equivalência depois do registro: pastas próprias, base nova que não existe e o catálogo de antes; o resto igual, para os mesmos bytes."""
     raw = {n: json.loads((ROOT / f"config/cadeia_base/{n}.json").read_text("utf8")) for n in ("rodada5_base", "rodada5_base_prova")}
     changed = {k for k in raw["rodada5_base"].keys() | raw["rodada5_base_prova"].keys() if raw["rodada5_base"].get(k) != raw["rodada5_base_prova"].get(k)}
-    assert changed == {"descricao", "staging", "recibos", "base_nova", "catalogo"}
+    assert changed == {"descricao", "staging", "recibos", "base_nova", "catalogo", "prova"}
     c = config.load(ROOT / "config/cadeia_base/rodada5_base_prova.json")
     assert c.CATALOG.as_posix().endswith("catalogo_live_antes_do_registro.json") and c.BASE_LABEL == "rodada5_base"
     assert config.load(ROOT / "config/cadeia_base/rodada5_base.json").CATALOG == c.LIVE / "catalogo_live.json"
+
+
+def test_the_proof_runs_over_a_registered_release_but_never_copies(tmp_path):
+    raw = json.loads((ROOT / "config/cadeia_base/rodada5_base_prova.json").read_text("utf8"))
+    for prova in (True, False):
+        c = config.Cadeia(arquivo=CONFIG, raw=raw | {"prova": prova}, ROOT=tmp_path)
+        (c.LIVE / c.BASE_LABEL).mkdir(parents=True, exist_ok=True)  # a release já registrada
+        if prova:
+            comum.guard_published(c)
+            with pytest.raises(SystemExit, match="cópia não roda"):
+                importlib.import_module("marketdata.cadeia_base.copiar").main(c)
+        else:
+            with pytest.raises(SystemExit, match="já foi copiada ou publicada"):
+                comum.guard_published(c)
 
 
 def test_proof_comparison_accepts_only_folder_names_and_code_fields(tmp_path, monkeypatch):

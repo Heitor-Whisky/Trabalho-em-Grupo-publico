@@ -10,6 +10,7 @@
  "base_anterior": "data/live/bases/viva_20261125_rodada4",
  "base_nova": "data/live/bases/viva_20261125_rodada5_prova_cadeia",
  "catalogo": "C:/motor_execucoes/prova_cadeia_20261212/catalogo_live_antes_do_registro.json",
+ "prova": true,
  "staging_anterior": "C:/motor_execucoes/vivo_rodada4_base",
  "recibos_anterior": "data/audits/rodada4_20261205/base_viva",
  "rodada_anterior": "C:/motor_execucoes/vivo_rodada4",

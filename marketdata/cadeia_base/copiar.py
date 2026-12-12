@@ -20,6 +20,8 @@ CARRIED = ("value_corrections", "lineage", "scope_equivalence", "row_flags")
 
 
 def main(c):
+    if c.PROVA:
+        raise SystemExit("configuração de prova: a cópia não roda (a base já está registrada)")
     summary = read_json(c.O / "trava.json") if (c.O / "trava.json").exists() else {}
     if not summary.get("tudo_ok"):
         sys.exit("a trava não aprovou a base nova (trava.json)")
