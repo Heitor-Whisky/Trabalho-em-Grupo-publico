@@ -6,6 +6,8 @@ O que está aberto no instrumento: a base viva (refeita a cada rodada inteira do
 
 Em 12/12/2026 o pesquisador pausou as melhorias para revisar a estrutura de arquivos (tirar dados de rodadas antigas e referências a arquivos velhos). O foco continua o mesmo: montar daqui para a frente a base mais robusta possível. Esta seção junta o que estava em curso, para a retomada não depender da memória das sessões. Os detalhes de cada item estão nas seções 0p a 0r e nos LEIA_ME citados.
 
+**Plano de implementação (12/12/2026):** a ordem de execução, as dependências e o que corre em paralelo estão em [PLANO_IMPLEMENTACAO_20261212.md](PLANO_IMPLEMENTACAO_20261212.md), que substitui a ordem abaixo onde as duas divergirem.
+
 **Ordem planejada da retomada**
 
 1. **Base da rodada5.** A rodada5 (rodada inteira de 11/12/2026, master e1ca0abb, safra 20261124) é a release vigente; a `rodada5_base` estava sendo formada no computador quando a pausa começou. Falta conferir a base (trava e kit, como em `data/audits/base_rodada3_20261201`) e registrar o resultado numa pasta própria de `data/audits`. Abertos da publicação: 025704 1T20 e a entrada de `ebitda_disclosed_ttm_restated` no dicionário (0r).
