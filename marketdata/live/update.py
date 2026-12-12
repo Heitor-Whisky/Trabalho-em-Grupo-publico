@@ -1016,11 +1016,14 @@ def no_rewrite(label: str, after: str, root: Optional[Path] = None) -> dict:
 TRACKED = ("value", "result_available_from", "accepted_series_source_scopes")  # what a summary column of the panel reads from a cell (panel_delivery)
 
 
+ROUTE = "calculation_route"  # with rules that have marks, a cell whose route changed with the same value is a changed cell too (its __route_class and __gap columns move)
+
+
 def _changed_cells(old: pl.DataFrame, new: pl.DataFrame, variables: list) -> pl.DataFrame:
     """Cells of ``variables`` that differ between two lineages, a value gained or lost included, with ``mudou_valor``: the value changed (a derived variable's source), or only
-    its availability or source scopes did (what the summary columns read)."""
+    its availability, source scopes or route (ROUTE, when both sides read it) did (what the summary and companion columns read)."""
     key = ["company_id", "reference_date", "variable"]
-    fields = [c for c in TRACKED if c in old.columns and c in new.columns]
+    fields = [c for c in (*TRACKED, ROUTE) if c in old.columns and c in new.columns]
     pick = lambda frame: frame.filter(pl.col("variable").is_in(variables)).select(*key, *fields)
     joined = pick(old).join(pick(new), on=key, how="full", suffix="@novo", coalesce=True, nulls_equal=True)
     differs = {c: ~pl.col(c).cast(pl.String if c != "accepted_series_source_scopes" else pl.List(pl.String)).eq_missing(
@@ -1092,6 +1095,34 @@ def _cell_marks(cells: pl.DataFrame, rules: list, new_path: Path, old: pl.DataFr
     return pl.concat(found) if found else rule_files.lineage_marks(pl.DataFrame(schema={k: pl.String for k in [*key, "_texto"]}), rules)
 
 
+def marked_changes(old_path: Path, new_path: Path, rules: list, suffix: str = "", partitions: Optional[Path] = None) -> pl.DataFrame:
+    """The cells of two lineages of one view that changed (_changed_cells, the route included) and carry the marks of a rule (rules.MARKS), as
+    (company_id, reference_date, variable + ``suffix``, mudou_valor, _marcas): the restated view's for the panel's ``*_restated`` columns, which update.rewrite_gate (point in time)
+    does not see. Empty without rules with marks or without the earlier lineage."""
+    from marketdata.live import rules as rule_files
+
+    schema = {"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "mudou_valor": pl.Boolean, "_marcas": pl.List(pl.String)}
+    if not any(rule_files.marked(r) for r in rules or []) or old_path is None or not Path(old_path).exists() or not Path(new_path).exists():
+        return pl.DataFrame(schema=schema)
+    both = set(pl.read_parquet_schema(old_path)) & set(pl.read_parquet_schema(new_path))
+    columns = ["company_id", "reference_date", "variable", *[c for c in (*TRACKED, ROUTE, "component_documents") if c in both]]
+    named = lambda names: sorted(n for n in names if rule_files.rule_of(n, rules, "variaveis", rule_files.ANY_MARK) or any(rule_files.derived_spec(n, r, "variaveis") for r in rules))
+    extra = [(Path(partitions), ("reasons", "calculation_warnings", "hypotheses_json"))] if partitions is not None and Path(partitions).exists() else []
+    companies = pl.scan_parquet(new_path).select("company_id").unique().collect()["company_id"].sort().to_list()
+    found = []
+    for start in range(0, len(companies), COMPARE_BATCH):
+        part = companies[start:start + COMPARE_BATCH]
+        read = lambda path: pl.scan_parquet(path).select(columns).filter(pl.col("company_id").is_in(part)).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).collect()
+        old, new = read(old_path), read(new_path)
+        tracked = _changed_cells(old, new, named(set(old["variable"].unique().to_list()) | set(new["variable"].unique().to_list())))
+        if tracked.height:
+            marks = _cell_marks(tracked.select("company_id", "reference_date", "variable"), rules, new_path, old, extra)
+            found.append(tracked.join(marks, on=["company_id", "reference_date", "variable"], how="inner"))
+    if not found:
+        return pl.DataFrame(schema=schema)
+    return pl.concat(found).with_columns(pl.col("variable") + suffix).select(list(schema)).cast(schema)
+
+
 def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Optional[list] = None, allowed_out: Optional[Path] = None, withdrawn: Optional[list] = None,
                  sources_out: Optional[Path] = None, recipes: Optional[Path] = None, partitions: Optional[Path] = None) -> dict:
     """Gate pit_no_rewrite on the first-reported cells of two lineages, by batches of companies: the earlier one with the documents it knew, and the new one. A run folder or a release works
@@ -1106,7 +1137,7 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
     both_schemas = old_schema & new_schema
     with_marks = any(rule_files.marked(r) for r in rules or [])
     columns = ["company_id", "reference_date", "variable", "value", "result_available_from"] + (["component_documents"] if withdrawn or (with_marks and "component_documents" in both_schemas) else []) + \
-        (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else [])
+        (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else []) + ([ROUTE] if with_marks and ROUTE in both_schemas else [])
     extra = [(Path(path), wanted) for path, wanted in ((recipes, None), (partitions, ("reasons", "calculation_warnings", "hypotheses_json")))
              if with_marks and path is not None and Path(path).exists()]
     sources = {s for r in rules or [] for spec in r.get("derivadas", {}).values() for s in spec["fontes"]}

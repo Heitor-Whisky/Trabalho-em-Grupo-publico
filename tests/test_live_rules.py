@@ -428,3 +428,36 @@ def test_a_gap_row_and_a_panel_row_follow_the_marks_of_their_lineage_cell(tmp_pa
     out = rules.attach_columns(changes, loaded, old, new, key, cells=sources)
     assert dict(zip(zip(out["coluna"], out["company_id"]), out["regra"])) == {
         ("ebit_ttm", "A"): "dre", ("ebit_ttm", "B"): "amplo", ("ebit_margin_ttm", "A"): "dre", ("ebit_margin_ttm", "B"): None, ("ebit_ttm__gap_cause", "A"): "dre"}
+
+
+def test_a_restated_column_and_a_route_class_follow_the_marks_of_their_own_view(tmp_path):
+    loaded = rules.load([_marked(tmp_path, "dre.json", id="dre", marcas=["dre_single_route"]), _marked(tmp_path, "amplo.json", id="amplo")], tmp_path)
+    key = {"company_id": ["A", "B"], "reference_date": ["2026-03-31"] * 2, "variable": ["ebit_ttm"] * 2}
+    old = pl.DataFrame({**key, "value": [1.0, 5.0], "result_available_from": [None, None], "calculation_route": ["Q", "Q"], "component_documents": [["1"], ["2"]]},
+                       schema_overrides={"result_available_from": pl.String})
+    old.write_parquet(tmp_path / "old.parquet")
+    # A: the restated value changed by the rule; B: only the route changed, value the same
+    old.with_columns(pl.Series("value", [2.0, 5.0]), pl.Series("calculation_route", ["Q", "A"]),
+                     pl.Series("reasons", [["dre_single_route_changed_route"], ["dre_single_route_changed_route"]])).write_parquet(tmp_path / "new.parquet")
+    cells = update.marked_changes(tmp_path / "old.parquet", tmp_path / "new.parquet", loaded, suffix="_restated")
+    assert sorted(zip(cells["company_id"], cells["variable"], cells["mudou_valor"], cells["_marcas"].to_list())) == [
+        ("A", "ebit_ttm_restated", True, ["dre"]), ("B", "ebit_ttm_restated", False, ["dre"])]
+    assert update.marked_changes(tmp_path / "nao.parquet", tmp_path / "new.parquet", loaded).height == 0
+    panel = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2026-03-31"] * 2, "ebit_ttm_restated": [1.0, 5.0], "ebit_ttm_restated__route_class": ["q", "q"]})
+    new = panel.with_columns(pl.Series("ebit_ttm_restated", [2.0, 5.0]), pl.Series("ebit_ttm_restated__route_class", ["q", "a"]))
+    changes = pl.DataFrame({"coluna": ["ebit_ttm_restated", "ebit_ttm_restated__route_class"], "company_id": ["A", "B"], "linhas": [1, 1]}, schema_overrides={"linhas": pl.UInt32})
+    loaded = rules.load([_marked(tmp_path, "dre.json", id="dre", marcas=["dre_single_route"], colunas=["*_ttm_restated"]),
+                         _marked(tmp_path, "amplo.json", id="amplo", colunas=["revenue_ttm"])], tmp_path)
+    out = rules.attach_columns(changes, loaded, panel, new, ["company_id", "reference_date"], cells=cells)
+    assert out["regra"].to_list() == ["dre", "dre"]
+
+
+def test_a_gap_that_became_internal_next_to_a_value_a_rule_created_follows_that_rule(tmp_path):
+    loaded = rules.load([_marked(tmp_path, "dre.json", id="dre", marcas=["dre_single_route"],
+                                 derivadas={"ebit_ttm_yoy_panel": {"fontes": ["ebit_ttm"], "meses": [0, 12]}})], tmp_path)
+    # the rule filled ebit_ttm of 2011-09, which gave a growth in 2012-09; the empty growth of 2012-12 became internal
+    sources = pl.DataFrame({"company_id": ["A", "A"], "reference_date": ["2011-09-30", "2012-09-30"], "variable": ["ebit_ttm", "ebit_ttm_yoy_panel"],
+                            "mudou_valor": [True, True], "_marcas": [["dre"], []]})
+    gate = pl.DataFrame({"company_id": ["A", "A"], "reference_date": ["2012-12-31", "2014-06-30"], "variable": ["ebit_ttm_yoy_panel"] * 2,
+                         "failure": [rules.NEIGHBOUR_FAILURE] * 2, "regra": [None, None]}, schema_overrides={"regra": pl.String})
+    assert rules.neighbour_gaps(gate, loaded, sources)["regra"].to_list() == ["dre", None]

@@ -106,6 +106,7 @@ def previous_release(name: str, root: Path) -> dict:
     queue = release.path("curation") if "curation" in release.files else None  # a release before the queue has none; a queue file missing on disk stops (ReleaseError)
     return {"nome": release.name, "entrega": release.path("panel").parent, "lacunas": release.path("gap_cells"), "empresas": release.path("companies"), "documentos": release.path("documents"),
             "assinaturas": pl.read_parquet(release.path("signatures")), "corte_reapresentado": receipt["corte_reapresentado"], "linhagem": release.path("lineage"),
+            "linhagem_reapresentado": release.path("lineage_restated") if "lineage_restated" in release.files else None,
             "mercado": {key: release.files[key] for key in MARKET}, "mercado_de": receipt.get("mercado_de", ANCHOR), "curadoria": queue}
 
 
@@ -361,7 +362,11 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
         panels = [pl.read_parquet(path).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
                   for path in (previous["entrega"] / "painel_fundamentos.parquet", staging / "painel_fundamentos.parquet")]
         summary = rule_files.summary_changes(*panels, rules, KEY, changed_cells(work / "fontes_mudadas.parquet")).select("coluna", "company_id", pl.col("regra").alias("_resumo"))
-        changes = (rule_files.attach_columns(changes, rules, *panels, KEY, cells=changed_cells(work / "fontes_mudadas.parquet")).join(summary, on=["coluna", "company_id"], how="left")
+        restated = update.marked_changes(previous.get("linhagem_reapresentado"), run.work / "restated/reintegrado/analytical_long.parquet", rules, suffix="_restated",
+                                         partitions=integration_partitions(run, "restated"))
+        restated.write_parquet(work / "fontes_mudadas_reapresentado.parquet")
+        marked_cells = pl.concat([changed_cells(work / "fontes_mudadas.parquet"), restated], how="diagonal_relaxed")
+        changes = (rule_files.attach_columns(changes, rules, *panels, KEY, cells=marked_cells).join(summary, on=["coluna", "company_id"], how="left")
                    .with_columns(pl.coalesce("regra", "_resumo").alias("regra")).drop("_resumo"))
         del panels
     stray = outside_restated(changes.filter(pl.col("regra").is_null()) if rules else changes, list(by_cutoff))
@@ -424,6 +429,7 @@ def rule_check(rules: list, changes: pl.DataFrame, gaps: Path, changed: list, by
     gate = rule_files.attach_cells(classify_gate(pl.read_parquet(gaps / "trava.parquet"), explained, cells), rules, moved)
     # a rule may lose or gain values; an unmapped cause or a changed key universe is a defect whatever the rule
     gate = gate.with_columns(pl.when(pl.col("failure").is_in(rule_files.GAP_FAILURES)).then(pl.col("regra")).alias("regra"))
+    gate = rule_files.neighbour_gaps(gate, rules, moved)
     unexplained = gate.filter(pl.col("classe") == "inesperada")
     problems = {"colunas_sem_regra": sorted(set(columns.filter(pl.col("regra").is_null())["coluna"].to_list())),
                 "lacunas_sem_regra": unexplained.filter(pl.col("regra").is_null()).select("variable", "failure").unique().sort("variable", "failure").rows()}
@@ -439,9 +445,9 @@ def recipe_receipt(run) -> Optional[Path]:
     return next((f for f in found if f.exists()), None)
 
 
-def integration_partitions(run) -> Optional[Path]:
-    """The run's point-in-time integration partitions (one file per company), where the reason of a cell a rule emptied stays when the accepted quarters fill it again."""
-    found = [run.work / "pit" / stage / "integration_partitions" for stage in ("reintegrado", "regeneracao")]
+def integration_partitions(run, view: str = "pit") -> Optional[Path]:
+    """The run's integration partitions of a view (one file per company), where the reason of a cell a rule emptied stays when the accepted quarters fill it again."""
+    found = [run.work / view / stage / "integration_partitions" for stage in ("reintegrado", "regeneracao")]
     return next((f for f in found if f.is_dir()), None)
 
 

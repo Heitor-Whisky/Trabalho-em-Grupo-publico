@@ -227,6 +227,34 @@ def attach_cells(frame: pl.DataFrame, rules: list, sources: pl.DataFrame) -> pl.
     return out.drop("_i") if own else out.drop("_i", "_marcas")
 
 
+NEIGHBOUR_FAILURE, NEIGHBOUR_MONTHS = "became_internal_without_reclassification", 12
+
+
+def neighbour_gaps(gate: pl.DataFrame, rules: list, sources: pl.DataFrame) -> pl.DataFrame:
+    """A gap that became internal only because a cell of the same company and variable gained a value next to it: the gap-lock row of failure NEIGHBOUR_FAILURE still
+    without ``regra`` follows the rule that covers that cell (attach_cells over ``sources``, the cells whose value changed), when the cell is at most NEIGHBOUR_MONTHS away.
+    A rule that fills a twelve-month value of 2011-09 creates the growth of 2012-09, and the empty growth of 2012-12 is now between two values (R5e, 12/12/2026)."""
+    open_ = gate.filter((pl.col("failure") == NEIGHBOUR_FAILURE) & pl.col("regra").is_null() & pl.col("company_id").is_not_null() & pl.col("reference_date").is_not_null())
+    if not open_.height or not sources.height:
+        return gate
+    cells = sources.filter(pl.col("variable").is_in(open_["variable"].unique().implode()) & pl.col("company_id").is_in(open_["company_id"].unique().implode()))
+    if not cells.height:
+        return gate
+    cells = attach_cells(cells.select([c for c in ("company_id", "reference_date", "variable", "_marcas") if c in cells.columns]), rules, sources).filter(pl.col("regra").is_not_null())
+    day = lambda c: pl.col(c).cast(pl.String).str.slice(0, 10).str.to_date()
+    near = (open_.with_row_index("_r").join(cells.select("company_id", "variable", pl.col("reference_date").alias("_vizinha"), pl.col("regra").alias("_regra")),
+                                            on=["company_id", "variable"])
+            .filter((day("_vizinha") >= day("reference_date").dt.offset_by(f"-{NEIGHBOUR_MONTHS}mo"))
+                    & (day("_vizinha") <= day("reference_date").dt.offset_by(f"{NEIGHBOUR_MONTHS}mo")))
+            .sort("_r", "_vizinha").group_by("_r", maintain_order=True).agg(pl.col("_regra").first()))
+    if not near.height:
+        return gate
+    keyed = ["company_id", "reference_date", "variable", "failure"]
+    found = open_.with_row_index("_r").join(near, on="_r").select(*keyed, "_regra")
+    return (gate.join(found, on=keyed, how="left", nulls_equal=True)
+            .with_columns(pl.coalesce("regra", "_regra").alias("regra")).drop("_regra"))
+
+
 def differs(column: str, schema) -> pl.Expr:
     """``column`` against ``column@novo`` as the lock against the previous panel compares them (panel_release.compare_previous): floats within 1e-9 relative, the rest exactly."""
     a, b = pl.col(f"{column}@novo"), pl.col(column)
