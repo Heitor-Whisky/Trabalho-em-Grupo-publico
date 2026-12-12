@@ -328,7 +328,7 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
     new_keys = expected_new_keys(wide, old, changed)
     gate = update.rewrite_gate(previous["linhagem"], str(previous["documentos"]), run.work / "pit/reintegrado/analytical_long.parquet", rules=rules,
                                allowed_out=work / "reescritas_por_regra.parquet", withdrawn=withdrawn, sources_out=work / "fontes_mudadas.parquet",
-                               recipes=recipe_receipt(run)) | {"contra": f"release {previous['nome']}"}
+                               recipes=recipe_receipt(run), partitions=integration_partitions(run)) | {"contra": f"release {previous['nome']}"}
     (work / "gate_pit_no_rewrite.json").write_text(json.dumps(gate, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     if not gate["ok"]:
         raise PublishError(f"pit_no_rewrite contra {previous['nome']}: {gate['reescritas']} células reescritas, por exemplo {gate['exemplos'][:3]}")
@@ -437,6 +437,12 @@ def recipe_receipt(run) -> Optional[Path]:
     when the final cell lost them (a cell a rule emptied and the accepted quarters filled again), or None."""
     found = [run.work / "pit" / stage / "integration_recipe_changes.parquet" for stage in ("reintegrado", "regeneracao")]
     return next((f for f in found if f.exists()), None)
+
+
+def integration_partitions(run) -> Optional[Path]:
+    """The run's point-in-time integration partitions (one file per company), where the reason of a cell a rule emptied stays when the accepted quarters fill it again."""
+    found = [run.work / "pit" / stage / "integration_partitions" for stage in ("reintegrado", "regeneracao")]
+    return next((f for f in found if f.is_dir()), None)
 
 
 def changed_cells(path: Optional[Path]) -> pl.DataFrame:

@@ -386,21 +386,25 @@ def test_the_rewrite_gate_counts_each_cell_under_the_rule_whose_marks_its_lineag
     new = old.with_columns(pl.col("value") + 1, pl.Series("calculation_json", ["{}"] * 4), pl.Series("reasons", [["route_conflict_accumulated_route"], [], [], []]),
                            pl.Series("component_documents", [["1"], ["2"], ["3"], ["162721"]]))
     new.write_parquet(tmp_path / "new.parquet")
-    # C lost its mark in the final cell: the integration receipt keeps it
-    pl.DataFrame({"company_id": ["C"], "reference_date": ["2026-03-31"], "variable": ["ebit_ttm"], "reason": ["dre_follower_without_value_on_leader_route"]}).write_parquet(tmp_path / "recibo.parquet")
+    # C lost its mark in the final cell: the integration partition keeps it (the receipt names other rules)
+    pl.DataFrame({"company_id": ["C"], "reference_date": ["2026-03-31"], "variable": ["ebit_ttm"], "contract_version": ["veiculo_20261208"]}).write_parquet(tmp_path / "recibo.parquet")
+    (tmp_path / "particoes").mkdir()
+    pl.DataFrame({"company_id": ["C"], "reference_date": ["2026-03-31"], "variable": ["ebit_ttm"], "value": [None], "reasons": [["dre_follower_without_value_on_leader_route"]]},
+                 schema_overrides={"value": pl.Float64}).write_parquet(tmp_path / "particoes" / "C.parquet")
     pl.DataFrame({"filing_date": ["2026-08-10"]}).write_parquet(tmp_path / "docs.parquet")
     loaded = rules.load([_marked(tmp_path, "amplo.json", id="amplo"),
                          _marked(tmp_path, "conflito.json", id="conflito", marcas=["route_conflict_accumulated_route"]),
                          _marked(tmp_path, "dre.json", id="dre", marcas=["dre_follower_without_value_on_leader_route"]),
                          _rule(tmp_path, "doc.json", id="doc", variaveis=["net_debt"], colunas=["net_debt"], marcas=["162721"])], tmp_path)
     gate = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded, allowed_out=tmp_path / "allowed.parquet",
-                               sources_out=tmp_path / "fontes.parquet", recipes=tmp_path / "recibo.parquet")
+                               sources_out=tmp_path / "fontes.parquet", recipes=tmp_path / "recibo.parquet",
+                               partitions=tmp_path / "particoes")
     assert gate["ok"] and gate["reescritas_por_regra"] == {"amplo": 1, "conflito": 1, "doc": 1, "dre": 1}
     allowed = pl.read_parquet(tmp_path / "allowed.parquet")
     assert dict(zip(allowed["company_id"], allowed["regra"])) == {"A": "conflito", "B": "amplo", "C": "dre", "D": "doc"}
     sources = pl.read_parquet(tmp_path / "fontes.parquet")
     assert dict(zip(sources["company_id"], sources["_marcas"].to_list())) == {"A": ["conflito"], "B": [], "C": ["dre"], "D": ["doc"]}
-    # without the receipt, C falls to the broad rule
+    # without the partitions, C falls to the broad rule
     again = update.rewrite_gate(tmp_path / "old.parquet", str(tmp_path / "docs.parquet"), tmp_path / "new.parquet", rules=loaded)
     assert again["reescritas_por_regra"] == {"amplo": 2, "conflito": 1, "doc": 1}
 
