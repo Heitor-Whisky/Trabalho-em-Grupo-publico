@@ -15,7 +15,8 @@ from tests.test_market_signals import CAP, factors, formation, prices_from
 from tests.test_return_crosscheck import bars as rc_bars, corrections as rc_corrections, panel as rc_panel, previous_alert, returns as rc_returns, vista
 
 FD = date(2020, 6, 30)
-CONFIG = Path(__file__).resolve().parents[1] / "data" / "audits" / "formacao_v16_2_20261030" / "formacao_v16_2.json"
+# the formation configuration of the v16.2 delivery (data/audits/formacao_v16_2_20261030, archived on 12/12/2026 in the tag arquivo-pre-reorganizacao)
+CONFIG = Path(__file__).resolve().parent / "fixtures" / "formacao_v16_2.json"
 NEW_SIGNAL_KEYS = ["market_value_reference", "signal_previous_selection_gaps", "signal_previous_selection_strict", "momentum_compound_segments"]
 NEW_EVENT_KEYS = ["sibling_windows", "single_window_factor", "event_dates_strict"]
 NEW_TOP_KEYS = ["liquidity_successions_cross_issuer", "return_to_last_trade", "benchmark_asof_days"]

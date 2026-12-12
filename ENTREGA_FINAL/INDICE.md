@@ -1,8 +1,10 @@
 # Índice da entrega
 
-1. **[ATUAL](ATUAL/LEIA_ME.md):** base v17 (`mestrado_didatico_v17_20261030`) sobre o painel e a formação v17: 11.768 observações de 352 companhias, ampliado 11.519, mercado 9.518. **Base congelada.**
-2. **[HISTÓRICO](HISTORICO/LEIA_ME.md):** painel, formação e base v16.1 e v16 (11.762 observações, a v16 com a errata do dicionário), bases v15.5, v15.4, v15.3, v15.2 e v15.1 (as mesmas 11.762 observações, sobre o painel v15.1), painel, formação e base v15 (11.744) e v14.1 (11.124), o cenário conjunto dos critérios anteriores (9.399) e as auditorias independentes da v14.1, da v15 e da v15.1.
-3. **[Catálogo legível por programa](catalogo.json):** caminhos canônicos da entrega vigente.
-4. **[Organização e retenção](../docs/operacao/ORGANIZACAO.md):** o que pode ser movido ou retirado.
+1. **[ATUAL](ATUAL/LEIA_ME.md):** base v17 (`mestrado_didatico_v17_20261030`) sobre o painel e a formação v17: 11.768 observações de 352 companhias, ampliado 11.519, mercado 9.518. **Âncora congelada.**
+2. **Release viva:** o motor publica rodadas novas do painel e da base em `data/live` no computador (rodada5 em 12/12/2026), abertas por `Fundamentals("latest")` ([consulta](../docs/operacao/CONSULTA.md)).
+3. **[Catálogo legível por programa](catalogo.json):** caminhos canônicos da âncora.
+4. **[Organização e retenção](../docs/operacao/ORGANIZACAO.md):** o que fica no repositório e o que foi arquivado.
+
+As entregas v14.1 a v16.2, o cenário conjunto e as auditorias independentes saíram do master na reorganização de 12/12/2026 e estão no histórico do git e na tag `arquivo-pre-reorganizacao` ([lista](../docs/operacao/PASTAS_ARQUIVADAS.txt)).
 
 Esta pasta organiza o acesso, sem duplicar bases nem modificar seus caminhos assinados. O índice não transforma a entrega em base integralmente validada.

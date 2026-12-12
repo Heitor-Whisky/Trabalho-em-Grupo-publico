@@ -1,8 +1,0 @@
-{
-  "source_partitions": "C:\\motor_execucoes\\v16_1_20261029\\restated\\regeneracao\\integration_partitions",
-  "output": "C:\\motor_execucoes\\v16_1_20261029\\restated\\reintegrado",
-  "contract": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\audits\\desempenho_20261003\\contratos\\dependency_contract_v10d_ref.json",
-  "workers": 4,
-  "memory_budget_gb": 12,
-  "memory_factor": 2.0
-}

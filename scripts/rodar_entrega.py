@@ -1,7 +1,7 @@
 """Ponto de entrada único das cadeias de entrega (v15.5, revisão geral de 28/10/2026), no lugar dos rodar_*.sh com o Python fixo.
 
 Uso, da raiz e no ambiente do projeto (P314):
-    python scripts/rodar_entrega.py data/audits/didatico_v15_5_20261028/cadeia_v15_5.json
+    python scripts/rodar_entrega.py <cadeia.json>   (a cadeia da v15.5, data/audits/didatico_v15_5_20261028, está na tag arquivo-pre-reorganizacao)
     python scripts/rodar_entrega.py <cadeia.json> --desde estimacao --ate selo
     python scripts/rodar_entrega.py <cadeia.json> --listar
 A cadeia é um JSON {"descricao": texto, "passos": [{"nome", "log", "comando": [...], "requer_ausente": caminho opcional}]}. Em cada

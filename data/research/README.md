@@ -1,6 +1,6 @@
 # Insumos da pesquisa
 
-Estas pastas guardam os insumos compartilhados que a cadeia da entrega vigente (base v16, sobre o painel v16; a cadeia parte dos scripts da v15.5, da v15.1, da v15 e, por eles, dos da v14.1) lê. Algumas pastas de rodadas antigas continuam existindo só com esses arquivos. Antes de mover ou apagar uma delas, procure o nome nas configurações e nos scripts de `data/audits` e nos manifestos. Não execute scripts antigos para substituir a receita corrente.
+Estas pastas guardam os insumos compartilhados que o motor vivo, a cadeia da base viva e a âncora v17 leem, e as provas que o registro de curadoria e o registro de erro provado citam. Na reorganização de 12/12/2026 saíram do master os insumos superados sem leitor nem citação viva (eventos da B3 das v11 e v12, séries da B3 de 02/10, v11 e v12, `round16` e `round18`); estão na tag `arquivo-pre-reorganizacao` ([lista](../../docs/operacao/PASTAS_ARQUIVADAS.txt)). Algumas pastas desta lista existem só no computador (fora do git, por tamanho); a retenção delas segue o mapa do computador de 12/12/2026. Não apague uma pasta daqui sem procurar o nome dela no código, nas configurações da rodada vigente, no preparo da base, em `data/live` e no registro de curadoria.
 
 ## Contas tratadas da CVM
 
@@ -10,8 +10,7 @@ Estas pastas guardam os insumos compartilhados que a cadeia da entrega vigente (
 | `round5` | Contas tratadas 2011–2025 (`accounting_released`), referência de companhias, política da pesquisa (`research_policy_v1.json`) e manifesto da entrega |
 | `round12` | DFP 2010 tratado pelo mesmo parser e identidade histórica |
 | `round13` | ITR 2026 tratado pelo mesmo parser e tratamento do round5 |
-| `round14`, `round15`, `round16`, `round17` | Demonstrações das companhias acrescentadas ao universo, no formato do round5; `round17` tem a referência de companhias, o universo e a seleção das 428 (`selecao_v12.parquet`) lida pelas rodadas contábeis |
-| `round18` | DFP 2026 dos exercícios não civis e as contas das versões do RAD (`contabil_rad_versoes`). [LEIA_ME](round18/LEIA_ME.md) |
+| `round14`, `round15`, `round17` | Demonstrações das companhias acrescentadas ao universo, no formato do round5; `round17` tem a referência de companhias, o universo e a seleção das 428 (`selecao_v12.parquet`) lida pelas rodadas contábeis |
 | `rad_versoes_20261024` | Coleta e montagem das versões de documentos do RAD (`coletar.py`, `montar_versoes.py`) usadas na v15 |
 | `round4_audit` | Cotações classificadas (`cotacoes_classificadas.parquet`) citadas pela política do round5 |
 | `round6` | Quebras contábeis externas (`accounting_breaks_v1.json`) |
@@ -22,9 +21,9 @@ Estas pastas guardam os insumos compartilhados que a cadeia da entrega vigente (
 | Pasta | Conteúdo |
 |---|---|
 | `cotahist_b3_20261002`, `cotahist_vista_v11_20261004` | Cotações diárias oficiais da B3 (COTAHIST), sem ajuste: papéis candidatos e mercado à vista por ano |
-| `eventos_b3_20261002`, `eventos_b3_recuperadas_20261003`, `eventos_b3_v11_20261004` | Proventos em dinheiro e eventos em ações das consultas públicas da B3, por emissor |
+| `eventos_b3_20261002`, `eventos_b3_recuperadas_20261003` | Proventos em dinheiro e eventos em ações das consultas públicas da B3, por emissor |
 | `eventos_documentados_v15_20261024` | Proventos e eventos em ações que a B3 não registra, transcritos dos documentos das companhias no IPE da CVM, com os PDFs. [LEIA_ME](eventos_documentados_v15_20261024/LEIA_ME.md) |
-| `serie_b3_20261002`, `serie_b3_recuperadas_20261003`, `serie_b3_v11_20261004`, `serie_b3_fictor_v11_20261004`, `serie_b3_sucessoes_v11_20261004`, `serie_b3_smiles_v11_2_20261005`, `serie_b3_v12_20261017`, `serie_b3_v12_1_20261017` | Séries de retorno total da B3 (COTAHIST + proventos) lidas pela formação |
+| `serie_b3_recuperadas_20261003`, `serie_b3_fictor_v11_20261004`, `serie_b3_sucessoes_v11_20261004`, `serie_b3_smiles_v11_2_20261005`, `serie_b3_v12_1_20261017` | Séries de retorno total da B3 (COTAHIST + proventos) lidas pela formação |
 | `serie_b3_v15_20261024` | Séries da B3 refeitas com os eventos documentados, pelos construtores originais. [LEIA_ME](serie_b3_v15_20261024/LEIA_ME.md) |
 | `precos_yahoo_20261002`, `precos_yahoo_20261003`, `precos_yahoo_fictor_v11_20261004`, `precos_yahoo_v11_20261004`, `precos_yahoo_v12_20261017` | Preços diários do Yahoo e as capturas locais (`workspace/snapshots`); `precos_yahoo_v12_20261017/precos.parquet` é o lido pela formação |
 | `cdi_bcb_20261002` | CDI diário do Banco Central (SGS 12), retorno livre de risco |

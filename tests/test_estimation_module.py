@@ -1,11 +1,8 @@
-"""v16, phase 3: the estimation module (marketdata.estimation). The tests of test_estimation_two_way_v15_3.py and test_estimation_v15_5.py
-carried over to the module (those two stay, testing the preserved scripts the v15.3 and v15.5 deliveries cite), plus: the module against
-the preserved scripts on a synthetic panel, the fixed-effects wild bootstrap, the paired comparison, the keyed comparator and a run of
-``estimate`` end to end."""
-import importlib.util
+"""v16, phase 3: the estimation module (marketdata.estimation). The tests of the v15.3 and v15.5 estimation scripts carried over to the
+module, plus the fixed-effects wild bootstrap, the paired comparison, the keyed comparator and a run of ``estimate`` end to end. The check of
+the module against the preserved v15.5 scripts left with those scripts in the reorganization of 12/12/2026 (tag arquivo-pre-reorganizacao)."""
 import json
 import math
-import os
 from pathlib import Path
 
 import numpy as np
@@ -93,36 +90,7 @@ def test_in_sample_adds_student_p_and_the_date_effects_r2():
     assert out.loc[out.modelo == "fama_macbeth", ["ep_data", "ep_duplo"]].isna().all().all()
 
 
-# --- the module reproduces the preserved scripts ----------------------------------------------------------------------------------
-
-@pytest.fixture(scope="module")
-def scripts():
-    previous = Path.cwd()
-    os.chdir(ROOT)  # the chain of estimation scripts resolves its files from the repository root
-    try:
-        spec = importlib.util.spec_from_file_location("estimar_v15_5_teste_modulo", ROOT / "data/audits/estimacao_v15_5_20261028/estimar_v15_5.py")
-        m = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(m)
-    finally:
-        os.chdir(previous)
-    return m
-
-
-def test_in_sample_and_out_of_sample_are_those_of_the_scripts(scripts):
-    d = _panel()
-    new, old = models.in_sample(d, "y", ["x1", "x2"]), scripts.in_sample(d, "y", ["x1", "x2"])
-    assert [list(r) for r in new] == [list(r) for r in old]  # same keys in the same order (the column order of dentro_da_amostra.csv)
-    for a, b in zip(new, old):
-        for k, v in a.items():
-            if isinstance(v, float):
-                assert (math.isnan(v) and math.isnan(b[k])) or v == pytest.approx(b[k], rel=1e-9), k
-            else:
-                assert v == b[k], k
-    scripts.E.TEST_START = TEST_START
-    p_new = models.out_of_sample(d, "y", ["x1", "x2"], 4, TEST_START)
-    p_old = scripts.E.out_of_sample(d, "y", ["x1", "x2"], 4)
-    pd.testing.assert_frame_equal(p_new, p_old, rtol=1e-9)
-
+# --- paired comparison ----------------------------------------------------------------------------------------------------------
 
 def test_paired_comparison_reproduces_out_of_sample_for_the_larger_set():
     """The runtime check of comparar_mesma_amostra.py (v11): at minimum 0 the larger set of the pair is out_of_sample's."""

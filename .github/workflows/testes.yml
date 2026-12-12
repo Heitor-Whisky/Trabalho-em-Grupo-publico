@@ -1,10 +1,9 @@
 # Suíte de testes a cada envio e pull request; os testes que dependem do yfinance pulam sem o pacote (importorskip).
 #
 # Filtro de caminhos: commit que só traz dados não roda a suíte, com exceção do que os testes leem de data/, forçado no git:
-# - data/**/*.py: scripts da cadeia importados pelos testes (test_estimation_module, test_estimation_two_way_v15_3, test_estimation_v15_5,
-#   test_rumo_v16), que importam outros scripts de data/; test_rodar_entrega confere que os scripts da cadeia v15.5 existem;
+# - data/**/*.py: scripts da cadeia importados pelos testes (test_rumo_v16, test_base_rodada3, test_rodada4), que importam outros scripts de data/;
 # - data/**/*.md: test_docs_links confere os links de todo .md versionado, inclusive os LEIA_ME de data/, e lê data/exports/README.md;
-# - os arquivos abaixo, todos de entregas preservadas: test_estimation_v17, test_formacao_v17, test_rodar_entrega e test_rumo_v16.
+# - os arquivos abaixo, todos de entregas preservadas: test_estimation_v17 e test_rumo_v16.
 # - a curadoria da auditoria de 28/11/2026 e a capitalização do Bloco 8, que test_capitalizacao_auditoria lê.
 # Teste novo que leia outro arquivo de data/ entra nesta lista. A lista se repete em push e pull_request.
 # O GitHub só compara os 300 primeiros arquivos de um envio: um commit de entrega com mais de 300 arquivos pode não disparar a suíte, mesmo
@@ -21,8 +20,6 @@ on:
       - "data/**/*.md"
       - "data/audits/estimacao_v17_20261030/v17/**/*.csv"
       - "data/audits/formacao_v17_20261030/formacao_v17.json"
-      - "data/audits/didatico_v15_5_20261028/cadeia_v15_5.json"
-      - "data/audits/didatico_v12_1_20261017/comparabilidade/alertas_comparabilidade_v12_1_com_curadoria.csv"
       - "data/audits/formacao_v16_20261028/**"
       - "data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet"
       - "data/research/round17/selecao_v12.parquet"
@@ -40,8 +37,6 @@ on:
       - "data/**/*.md"
       - "data/audits/estimacao_v17_20261030/v17/**/*.csv"
       - "data/audits/formacao_v17_20261030/formacao_v17.json"
-      - "data/audits/didatico_v15_5_20261028/cadeia_v15_5.json"
-      - "data/audits/didatico_v12_1_20261017/comparabilidade/alertas_comparabilidade_v12_1_com_curadoria.csv"
       - "data/audits/formacao_v16_20261028/**"
       - "data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet"
       - "data/research/round17/selecao_v12.parquet"

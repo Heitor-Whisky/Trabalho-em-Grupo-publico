@@ -1,1 +1,0 @@
-{"principal": "examples/prepare_didactic_panel_v16.json", "insumos": ["comparability_alerts", "documents", "e10_reconstructions", "fallback_panel", "fca_archives", "lineage", "panel", "previous_sample", "registry", "returns", "row_flags", "scale_panel", "scope_equivalence", "universe", "v9_returns", "v9_window_alerts", "value_corrections", "window_alerts"], "company_flags": 4}
