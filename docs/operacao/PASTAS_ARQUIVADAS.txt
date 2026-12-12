@@ -18,6 +18,7 @@ data/audits/didatico_v11_20261004/
 data/audits/didatico_v11_2_20261005/
 data/audits/didatico_v12_20261017/
 data/audits/didatico_v12_2_20261017/
+# data/audits/didatico_v12_4_20261018/marcas_v12_4.csv voltou ao master (12/12/2026): é a tabela fixa de marcas que a base lê (base.row_flags, fonte fixed do montar.py do Bloco 8).
 data/audits/didatico_v12_4_20261018/
 data/audits/didatico_v13_20261018/
 data/audits/didatico_v14_1_20261019/
