@@ -1,0 +1,110 @@
+"""Passo 10: a base aprovada (C:/motor_execucoes/vivo_rodada5_base/base/resultado) copiada para dentro do projeto, onde o release a lê.
+
+12/12/2026: a rodada5_base não é registrada (a regra de prova por linha espera revisão independente) e nada vai para data/live sem consulta. A cópia vai então para
+base_montagem/, nesta pasta (ignorada pelo git, dentro do projeto, como build_with_base exige), e o --so-montar a lê de lá. Registrar exige copiar de novo para
+data/live/bases/viva_20261125_rodada5 (comum.NEW_BASE), depois da revisão.
+
+Executar da raiz, depois de trava.py aprovar: python data/audits/rodada5_base_20261212/copiar_base.py
+2ª revisão independente (item 1): a trava que vale é a variante decidida por Heitor (12/12/2026 13:49 UTC), trava_aceitar_com_motivos_proprios.json, com tudo_ok,
+as duas chaves da variante ligadas (e a do nome pela trilha, decisão de 12/12 15:23 UTC), a cadeia de evidência aprovada e o sha256 atual de cada evidência
+(causas, capturas, provas) igual ao registrado e o sha256 de trava.py e de comum.py que ela gravou iguais aos dos arquivos atuais; o trava.json
+antigo não serve. Os arquivos da base têm de ter o sha256 que essa trava registrou, e os arquivos congelados têm de estar como o preflight os viu. A cópia vai primeiro para uma pasta
+.partial, conferida pelo sha256, e só então ganha o nome final. Vão junto a configuração (base_rodada.json), o CSV de correções da v17 que ela cita e as três camadas que ela
+lê do staging (metadados.parquet, equivalencia_escopo_b3.csv, marcas.csv), para a base publicada não depender de C:/motor_execucoes. A pasta de destino não pode existir.
+"""
+import json
+import os
+import shutil
+import sys
+import time
+from pathlib import Path
+
+from comum import NEW_BASE as LIVE_BASE, O, ROOT, RUN_BASE, approved_preflight, guard_published, read_json, rel, sha
+from configurar_base import approved_base_config
+
+B_O = O
+NEW_BASE = O / "base_montagem"  # dentro de comum.WRITABLE (a pasta O)
+
+CARRIED = ("value_corrections", "lineage", "scope_equivalence", "row_flags")
+TRAVA = B_O / "trava_aceitar_com_motivos_proprios.json"
+
+
+def stale_evidence(summary: dict) -> list:
+    """3ª revisão independente: as evidências que a trava registrou (causas da pasta da variante, capturas dos cenários, provas por recálculo) com o sha256 de agora
+    diferente do registrado, ou ausentes."""
+    folder = O / (summary.get("pasta_saida") or "_sem_pasta_")
+    files = {f"causas/{n}": folder / "causas" / n for n in summary.get("sha256_causas") or {}}
+    recorded = {f"causas/{n}": h for n, h in (summary.get("sha256_causas") or {}).items()}
+    for k, h in ((summary.get("evidencia") or {}).get("sha256") or {}).items():
+        files[k], recorded[k] = O / k, h
+    if not recorded:
+        return ["sem evidências registradas"]
+    return sorted(k for k, path in files.items() if not path.exists() or sha(path) != recorded[k])
+
+
+def approved_lock(path: Path = TRAVA) -> dict:
+    """A trava aprovada: a variante decidida, com tudo_ok, a cadeia de evidência e a identidade dos scripts iguais às atuais. Senão, sai com o motivo."""
+    if not path.exists():
+        sys.exit(f"a trava não aprovou a base nova: {path.name} não existe")
+    summary = read_json(path)
+    variant = summary.get("variante") or {}
+    identity = summary.get("identidade") or {}
+    current = {rel(O / n): sha(O / n) for n in ("trava.py", "comum.py")}
+    problems = [name for name, bad in (("tudo_ok", not summary.get("tudo_ok")),
+                                       ("variante", variant.get("nome") != "aceitar_com_motivos_proprios" or variant.get("aceita_so_elegibilidade") is not True
+                                        or variant.get("motivos_proprios_dos_cenarios") is not True),
+                                       ("evidencia", not (summary.get("evidencia") or {}).get("ok")),
+                                       ("nome_pela_trilha", variant.get("nome_pela_trilha") is not True),
+                                       ("evidencias_mudaram", bool(stale_evidence(summary))),
+                                       ("identidade", any(identity.get(k) != v for k, v in current.items()))) if bad]
+    if problems:
+        sys.exit(f"a trava não aprovou a base nova ({path.name}): {', '.join(problems)}")
+    return summary
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--so-conferir-trava":  # o portão sozinho, sem copiar nada (aceita outro arquivo para o controle negativo)
+        approved_lock(Path(sys.argv[2]) if len(sys.argv) > 2 else TRAVA)
+        print("trava aprovada")
+        return
+    global NEW_BASE
+    if len(sys.argv) > 1 and sys.argv[1] == "--registrar":  # registro aprovado por Heitor (12/12/2026 15:28 UTC, "Registrar a rodada5_base"): a cópia vai para data/live/bases
+        NEW_BASE = LIVE_BASE
+    summary = approved_lock()
+    guard_published()
+    approved_base_config()
+    approved_preflight()
+    source = RUN_BASE / "resultado"
+    recorded = summary.get("sha256", {})
+    names = [n for n in recorded if n != "base.json"]
+    if not names or any(sha(source / n) != recorded[n] for n in names) or sha(RUN_BASE / "base.json") != recorded.get("base.json"):
+        sys.exit("a base em C:/motor_execucoes/vivo_rodada5_base/base não é a que a trava aprovou: rode trava.py de novo")
+    used = read_json(RUN_BASE / "base.json")["inputs"]
+    partial = NEW_BASE.with_name(NEW_BASE.name + ".partial")
+    if NEW_BASE.exists() or partial.exists():
+        sys.exit(f"{NEW_BASE} (ou .partial) já existe")
+    targets = {RUN_BASE / "base.json": partial / "base_rodada.json", **{Path(used[k]): partial / Path(used[k]).name for k in CARRIED}}
+    shutil.copytree(source, partial)
+    for a, b in targets.items():
+        if b.exists():
+            sys.exit(f"a saída da base já tem {b.name}: a cópia ficou em {partial}")
+        shutil.copy2(a, b)
+    pairs = [(p, partial / p.relative_to(source)) for p in sorted(source.rglob("*")) if p.is_file()] + list(targets.items())
+    bad = [str(b) for a, b in pairs if sha(a) != sha(b)]
+    if bad:
+        sys.exit(f"cópia diferente do original: {bad}")
+    for i in range(10):  # o OneDrive pode segurar a pasta por alguns segundos
+        try:
+            os.replace(partial, NEW_BASE)
+            break
+        except PermissionError:
+            time.sleep(min(0.1 * 2 ** i, 15))
+    else:
+        sys.exit(f"não consegui renomear {partial}: a cópia conferida ficou lá")
+    approved_preflight()
+    print(json.dumps({"pasta": NEW_BASE.relative_to(ROOT).as_posix(), "arquivos": len(pairs), "base_principal.parquet": recorded.get("base_principal.parquet")},
+                     ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

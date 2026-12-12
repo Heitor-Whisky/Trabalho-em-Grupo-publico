@@ -41,7 +41,10 @@ ETAPAS = {
     "controle-marcas": ["catalogo", "congelados", "cadeia_anterior", "rodada_anterior", "curadas", "linhagem_da_cadeia"],
     "camadas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "cadeia_anterior", "staging", "curadas", "linhagem_da_cadeia"],
     "configurar-base": ["catalogo", "congelados", "paineis", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
-    "trava": ["catalogo", "congelados", "paineis", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
+    "recontar-cenarios": ["catalogo", "congelados", "paineis", "base_anterior", "staging", "insumos_da_base_anterior", "insumos_da_base_nova", "capturas"],
+    "recalcular-marcas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "rodada_publicacao", "rodada_anterior", "base_anterior",
+                          "cadeia_anterior", "staging", "capturas"],
+    "trava": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
     "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
 }
 
@@ -57,6 +60,11 @@ def _paths(value):
         yield value
 
 
+def _capturas(c) -> Path:
+    from marketdata.cadeia_base.recalcular_marcas import capture_folder
+    return capture_folder(c)
+
+
 def grupos(c) -> dict:
     """{grupo: (arquivos, pastas)}: os caminhos de cada grupo, tirados da configuração da cadeia e dos documentos que ela já aprovou (o recibo do
     painel, as configurações da rodada, a configuração da formação e da base anteriores)."""
@@ -68,7 +76,7 @@ def grupos(c) -> dict:
         "catalogo": ([c.CATALOG], []),
         "paineis": ([c.PANEL, c.OLD_PANEL, c.DOCUMENTS, c.LINEAGE, c.CHANGES, c.DICTIONARY], []),
         "recibos_dos_paineis": ([c.RECEIPT, c.LIVE / c.PREVIOUS / "release.json"], []),
-        "regras": ([], [c.LIVE / "regras_release", c.LIVE / "regras_curadas.json"]),
+        "regras": ([c.LIVE / "versao_substituida.json"], [c.LIVE / "regras_release", c.LIVE / "regras_curadas.json"]),
         "base_anterior": ([], [c.OLD_BASE]),
         "cadeia_anterior": ([], [c.OLD_CHAIN, c.OLD_STAGING]),
         "rodada": ([], [c.RUN]),
@@ -81,6 +89,8 @@ def grupos(c) -> dict:
         "linhagem_da_cadeia": ([c.LINEAGE_CONFIG], []),
         "insumos_da_formacao_anterior": ([p for r in ("A", "B") for p in cfg_inputs(c.OLD_FORMATION / r / "formacao.json")], []),
         "insumos_da_base_anterior": (cfg_inputs(c.OLD_BASE / "base_rodada.json"), []),
+        "insumos_da_base_nova": (cfg_inputs(c.RUN_BASE / "base.json"), []),
+        "capturas": ([], [_capturas(c)]),
     }
     pre = c.O / "preflight.json"
     frozen = list(read_json(pre).get("checagens", {}).get("congelados", {}).get("sha256", {})) if pre.exists() else []

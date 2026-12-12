@@ -42,6 +42,14 @@
   "a": "viva_20261125_rodada4",
   "b": "viva_20261125_rodada5"
  },
+ "trava": {
+  "_decisoes": "Heitor, 12/12/2026: 'Aceitar com prova por linha' (12:53 UTC); 026441 e motivos próprios dos cenários (13:49 UTC); herança do índice (15:02 e 15:05 UTC, em recalcular_marcas); nome pela trilha, 'Aceitar, na célula exata' (15:23 UTC)",
+  "so_elegibilidade": "aceitar",
+  "motivos_proprios": true,
+  "nome_pela_trilha": true,
+  "sufixo_da_pasta": "_r3",
+  "pasta_dos_cenarios": "rodada5_base_cenarios_4_prova"
+ },
  "colunas_retiradas_da_formacao": [],
  "cadeia_antiga": [
   "vivo_rodada4_base",

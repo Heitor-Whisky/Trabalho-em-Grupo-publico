@@ -1,7 +1,10 @@
-"""Etapa 10: a base aprovada (<staging>/base/resultado) copiada para <base_nova>, onde o release a lê. Cópia fiel de
-data/audits/rodada5_base_20261212/copiar_base.py.
+"""Etapa 10: a base aprovada (<staging>/base/resultado) copiada para <base_nova>, onde o release a lê (o registro). Cópia fiel de
+data/audits/rodada5_base_20261212/copiar_base.py com o portão da 3ª revisão independente (repositório privado, commit bed99965; registro da rodada5_base
+aprovado por Heitor em 12/12/2026 15:28 UTC).
 
-Os arquivos da base têm de ter o sha256 que trava.json registrou, e os arquivos congelados têm de estar como o preflight os viu. A cópia vai primeiro
+A trava que vale é a variante decidida em ``trava`` na configuração (rodada5: aceitar, com motivos próprios, com o nome pela trilha), com tudo_ok, a cadeia
+de evidência aprovada, o sha256 atual de cada evidência (causas, capturas, provas) igual ao registrado e a identidade dos módulos que ela gravou igual à
+atual; outro resumo da trava não serve. Os arquivos da base têm de ter o sha256 que essa trava registrou, e os arquivos congelados têm de estar como o preflight os viu. A cópia vai primeiro
 para uma pasta .partial, conferida pelo sha256, e só então ganha o nome final. Vão junto a configuração (base_rodada.json), o CSV de correções da v17
 que ela cita e as três camadas que ela lê do staging (metadados.parquet, equivalencia_escopo_b3.csv, marcas.csv), para a base publicada não depender
 de C:/motor_execucoes. A pasta de destino não pode existir.
@@ -14,24 +17,57 @@ import time
 from pathlib import Path
 
 from marketdata.cadeia_base.base import approved_base_config
-from marketdata.cadeia_base.comum import (
-    approved_preflight,
-    assert_writable,
-    guard_published,
-    read_json,
-    sha,
-)
+from marketdata.cadeia_base import trava as _trava
+from marketdata.cadeia_base.comum import approved_preflight, assert_writable, guard_published, identity, modules, read_json, sha
 from marketdata.cadeia_base.insumos import ETAPAS, vigia_limpa
 
 CARRIED = ("value_corrections", "lineage", "scope_equivalence", "row_flags")
 
 
-def main(c):
+def stale_evidence(c, summary: dict) -> list:
+    """3ª revisão independente: as evidências que a trava registrou (causas da pasta da variante, capturas dos cenários, provas por recálculo) com o sha256 de
+    agora diferente do registrado, ou ausentes."""
+    folder = c.O / (summary.get("pasta_saida") or "_sem_pasta_")
+    files = {f"causas/{n}": folder / "causas" / n for n in summary.get("sha256_causas") or {}}
+    recorded = {f"causas/{n}": h for n, h in (summary.get("sha256_causas") or {}).items()}
+    for k, h in ((summary.get("evidencia") or {}).get("sha256") or {}).items():
+        files[k], recorded[k] = c.O / k, h
+    if not recorded:
+        return ["sem evidências registradas"]
+    return sorted(k for k, path in files.items() if not path.exists() or sha(path) != recorded[k])
+
+
+def approved_lock(c, path: Path = None) -> dict:
+    """A trava aprovada: a variante decidida, com tudo_ok, a cadeia de evidência e a identidade dos módulos iguais às atuais. Senão, sai com o motivo."""
+    decided = _trava.decided(c)
+    path = path or c.O / f"trava_{decided['nome']}.json"
+    if not path.exists():
+        sys.exit(f"a trava não aprovou a base nova: {path.name} não existe")
+    summary = read_json(path)
+    variant = summary.get("variante") or {}
+    current = identity(c, *modules(*_trava.IDENTITY))
+    recorded = summary.get("identidade") or {}
+    problems = [name for name, bad in (("tudo_ok", not summary.get("tudo_ok")),
+                                       ("variante", variant.get("nome") != decided["nome"] or variant.get("aceita_so_elegibilidade") is not decided["aceita"]
+                                        or variant.get("motivos_proprios_dos_cenarios") is not decided["motivos_proprios"]),
+                                       ("evidencia", not (summary.get("evidencia") or {}).get("ok")),
+                                       ("nome_pela_trilha", variant.get("nome_pela_trilha") is not decided["nome_pela_trilha"]),
+                                       ("evidencias_mudaram", bool(stale_evidence(c, summary))),
+                                       ("identidade", any(recorded.get(k) != v for k, v in current.items()))) if bad]
+    if problems:
+        sys.exit(f"a trava não aprovou a base nova ({path.name}): {', '.join(problems)}")
+    return summary
+
+
+def main(c, so_conferir_trava: Path = None):
+    """``so_conferir_trava``: o portão sozinho, sem copiar nada (outro arquivo de trava serve ao controle negativo)."""
+    if so_conferir_trava is not None:
+        approved_lock(c, so_conferir_trava if str(so_conferir_trava) else None)
+        print("trava aprovada")
+        return
     if c.PROVA:
         raise SystemExit("configuração de prova: a cópia não roda (a base já está registrada)")
-    summary = read_json(c.O / "trava.json") if (c.O / "trava.json").exists() else {}
-    if not summary.get("tudo_ok"):
-        sys.exit("a trava não aprovou a base nova (trava.json)")
+    summary = approved_lock(c)
     dirty = vigia_limpa(c, [e for e in ETAPAS if e != "copiar"])
     if dirty:
         sys.exit(f"a vigia dos insumos não aprovou todas as etapas (aberturas/<etapa>.json): {dirty}")

@@ -53,7 +53,7 @@ def test_column_map_equals_the_v17_and_bloco8_scripts(at_root):
     assert mapa_colunas.MARKET_SOURCES == v17.MARKET_SOURCES and mapa_colunas.SUFFIXES == v17.SUFFIXES
     from marketdata.cadeia_base import trava
 
-    assert trava.TOLERANCE == b8.TOLERANCE and trava.SCENARIO_TOLERANCE == b8.SCENARIO_TOLERANCE
+    assert trava.BLOCO8.TOLERANCE == b8.TOLERANCE and trava.BLOCO8.SCENARIO_TOLERANCE == b8.SCENARIO_TOLERANCE
     frame = pl.DataFrame({"formation_date": ["2020-03-31 00:00:00"], "x": [1]})
     assert trava.day(frame).equals(b8.day(frame))
     assert trava.cause("a", {"k": 1}, 2.0, 1e-7) == b8.cause("a", {"k": 1}, 2.0, 1e-7)
@@ -69,6 +69,9 @@ def test_column_map_adds_the_rodada_sources():
     assert m["receita_negativa"] == ["receita_negativa", "revenue_ttm"]
     assert m["feature_internal_gap"] == ["feature_internal_gap", "revenue_ttm__gap", "revenue_ttm__gap_cause"]
     assert m["ln_bm"] == ["bm"]  # sem o marcador de variável nova da v17
+    gap = mapa_colunas.column_map(cfg | {"features": [*cfg["features"], {"name": "revenue_ttm__internal_gap", "source": "revenue_ttm__internal_gap"}]},
+                                  [*columns, "revenue_ttm__internal_gap"])
+    assert gap["revenue_ttm__internal_gap"][-1] == "revenue_ttm__gap"  # a lacuna interna vem da coluna de lacuna (frame.py)
 
 
 # --- configuração da rodada5 --------------------------------------------------------------------------------------------------------------------
@@ -108,7 +111,8 @@ def test_config_refuses_missing_fields(tmp_path):
 def test_plan_lists_the_steps_in_order(at_root):
     c = config.load(CONFIG)
     steps = ordem(c, Path("config/cadeia_base/rodada5_base.json"))
-    assert len(steps) == 12 and steps[0].endswith(" preflight") and steps[-1].endswith(" copiar")
+    assert len(steps) == 15 and steps[0].endswith(" preflight") and steps[-1].endswith(" copiar")
+    assert [s.split("rodada5_base.json ")[-1] for s in steps[10:14]] == ["recontar-cenarios --lado a", "recontar-cenarios --lado b", "recalcular-marcas", "trava"]
     assert "formation C:/motor_execucoes/vivo_rodada5_base/formacao/A/formacao.json" in steps[3]
     assert "prepare-estimation C:/motor_execucoes/vivo_rodada5_base/base/base.json" in steps[9]
 
@@ -246,7 +250,7 @@ def test_watch_lets_a_step_reread_what_it_wrote(small):
 def test_every_step_has_a_declaration_and_every_group_exists(small):
     groups = insumos.grupos(small)
     assert set(insumos.ETAPAS) == {"preflight", "celulas-painel", "configurar-formacao", "comparar-formacao", "controle-marcas", "camadas", "configurar-base",
-                                   "trava", "copiar"}
+                                   "recontar-cenarios", "recalcular-marcas", "trava", "copiar"}
     assert all(g in groups for names in insumos.ETAPAS.values() for g in names)
     assert os.path.basename(insumos.__file__) == "insumos.py"
 
@@ -255,7 +259,9 @@ def test_the_proof_config_differs_from_the_round_only_where_the_proof_needs():
     """A prova de equivalência depois do registro: pastas próprias, base nova que não existe e o catálogo de antes; o resto igual, para os mesmos bytes."""
     raw = {n: json.loads((ROOT / f"config/cadeia_base/{n}.json").read_text("utf8")) for n in ("rodada5_base", "rodada5_base_prova")}
     changed = {k for k in raw["rodada5_base"].keys() | raw["rodada5_base_prova"].keys() if raw["rodada5_base"].get(k) != raw["rodada5_base_prova"].get(k)}
-    assert changed == {"descricao", "staging", "recibos", "base_nova", "catalogo", "prova"}
+    assert changed == {"descricao", "staging", "recibos", "base_nova", "catalogo", "prova", "trava"}
+    assert {k: v for k, v in raw["rodada5_base_prova"]["trava"].items() if k != "pasta_dos_cenarios"} == {
+        k: v for k, v in raw["rodada5_base"]["trava"].items() if k != "pasta_dos_cenarios"}
     c = config.load(ROOT / "config/cadeia_base/rodada5_base_prova.json")
     assert c.CATALOG.as_posix().endswith("catalogo_live_antes_do_registro.json") and c.BASE_LABEL == "rodada5_base"
     assert config.load(ROOT / "config/cadeia_base/rodada5_base.json").CATALOG == c.LIVE / "catalogo_live.json"
@@ -360,3 +366,73 @@ def test_code_identity_ignores_line_endings(tmp_path):
     (tmp_path / "a.py").write_bytes(b"x = 1\r\ny = 2\r\n")
     (tmp_path / "b.py").write_bytes(b"x = 1\ny = 2\n")
     assert comum.code_sha(tmp_path / "a.py") == comum.code_sha(tmp_path / "b.py")
+# --- regra nova da trava (3ª revisão independente): a mesma lógica dos scripts que registraram a rodada5_base ----------------------------------------
+
+REFERENCIA_R3 = ROOT / "data/audits/cadeia_base_20261212/referencia_r3"
+# só estas funções mudam na migração: os caminhos e chaves vêm da configuração (_bind, decided), a identidade é a dos módulos, e o Bloco 8 está aqui
+ADAPTADAS = {"trava": {"column_map", "evidence_chain", "lock_config", "main", "origin_proof", "own_layer_causes", "bloco8"},
+             "recalcular_marcas": {"main"}, "recontar_cenarios": {"main"}, "copiar_base": {"approved_lock", "main", "stale_evidence"}}
+MODULOS = {"trava": "trava", "recalcular_marcas": "recalcular_marcas", "recontar_cenarios": "recontar_cenarios", "copiar_base": "copiar"}
+
+
+def _definitions(text: str) -> dict:
+    import ast
+
+    out = {}
+    for node in ast.parse(text).body:
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            out[node.name] = ast.dump(node)
+        elif isinstance(node, ast.Assign) and all(isinstance(t, ast.Name) for t in node.targets):
+            for t in node.targets:
+                out[t.id] = ast.dump(node.value)
+    return out
+
+
+@pytest.mark.parametrize("script", sorted(MODULOS))
+def test_the_new_lock_modules_keep_every_function_of_the_registered_scripts(script):
+    """Toda função e constante dos scripts da 3ª revisão (que registraram a rodada5_base) está no módulo com a mesma árvore sintática, salvo as adaptadas."""
+    ref = _definitions((REFERENCIA_R3 / f"{script}.py.txt").read_text("utf8"))
+    mod = _definitions((ROOT / f"marketdata/cadeia_base/{MODULOS[script]}.py").read_text("utf8"))
+    functions = {k for k in ref if not k.isupper()}
+    missing = sorted(functions - set(mod) - ADAPTADAS[script])
+    changed = sorted(k for k in functions & set(mod) if ref[k] != mod[k] and k not in ADAPTADAS[script])
+    assert not missing and not changed, (missing, changed)
+    # constantes que não dependem da pasta dos recibos: iguais
+    consts = [k for k in ref if k.isupper() and k in mod and "None" not in mod[k] and k not in ("SIDES",)]
+    assert all(ref[k] == mod[k] for k in consts), [k for k in consts if ref[k] != mod[k]]
+
+
+def test_the_lock_variant_comes_from_the_configuration():
+    from marketdata.cadeia_base import trava
+
+    c = config.load(CONFIG)
+    assert trava.decided(c) == {"nome": "aceitar_com_motivos_proprios", "aceita": True, "motivos_proprios": True, "nome_pela_trilha": True}
+    other = config.Cadeia(arquivo=CONFIG, raw=json.loads(CONFIG.read_text("utf8")) | {"trava": {"nome_pela_trilha": False}}, ROOT=ROOT)
+    assert trava.decided(other)["nome"] == "aceitar_com_motivos_proprios_sem_trilha"
+    trava._bind(c)
+    assert trava.SCEN == c.O / "cenarios" and trava.CELLS == c.O / "formacao/celulas_B.csv" and trava.LOCK_LABELS["b"] == "viva_20261125_rodada5"
+    from marketdata.cadeia_base import recalcular_marcas
+
+    recalcular_marcas._bind(c)
+    assert recalcular_marcas.CAPTURE.as_posix() == "C:/motor_execucoes/rodada5_base_cenarios_4"
+    assert recalcular_marcas.SIDES["a"]["documentos"] == c.LIVE / "rodada4/documentos.parquet"
+
+
+def test_the_copy_gate_refuses_a_lock_that_is_not_the_decided_variant(tmp_path):
+    from marketdata.cadeia_base import copiar, trava
+
+    raw = json.loads(CONFIG.read_text("utf8")) | {"recibos": str(tmp_path)}
+    c = config.Cadeia(arquivo=CONFIG, raw=raw, ROOT=ROOT)
+    ok = {"tudo_ok": True, "variante": {"nome": "aceitar_com_motivos_proprios", "aceita_so_elegibilidade": True, "motivos_proprios_dos_cenarios": True,
+                                        "nome_pela_trilha": True}, "evidencia": {"ok": True, "sha256": {}}, "pasta_saida": "trava_x", "sha256_causas": {"a.csv": "0"},
+          "identidade": comum.identity(c, *comum.modules(*trava.IDENTITY))}
+    (tmp_path / "trava_x/causas").mkdir(parents=True)
+    (tmp_path / "trava_x/causas/a.csv").write_text("a\n", encoding="utf8")
+    ok["sha256_causas"]["a.csv"] = comum.sha(tmp_path / "trava_x/causas/a.csv")
+    (tmp_path / "trava_aceitar_com_motivos_proprios.json").write_text(json.dumps(ok), encoding="utf8")
+    assert copiar.approved_lock(c)["tudo_ok"]
+    for bad in ({"variante": {**ok["variante"], "nome_pela_trilha": False}}, {"identidade": {"x": "y", **{k: "0" for k in ok["identidade"]}}},
+                {"sha256_causas": {"a.csv": "outro"}}):
+        (tmp_path / "ruim.json").write_text(json.dumps(ok | bad), encoding="utf8")
+        with pytest.raises(SystemExit, match="não aprovou"):
+            copiar.approved_lock(c, tmp_path / "ruim.json")

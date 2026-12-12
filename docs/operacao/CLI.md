@@ -155,9 +155,14 @@ A cadeia da base de uma rodada no pacote (`marketdata/cadeia_base`), configurada
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
 | `<config>` | sim |  | a configuração da cadeia (config/cadeia_base/<rótulo>.json) |
-| `<etapa>` | sim |  | a etapa a rodar; 'plano' imprime a ordem dos comandos Opções: `preflight`, `celulas-painel`, `configurar-formacao`, `comparar-formacao`, `controle-marcas`, `camadas`, `configurar-base`, `trava`, `copiar`, `plano`. |
+| `<etapa>` | sim |  | a etapa a rodar; 'plano' imprime a ordem dos comandos Opções: `preflight`, `celulas-painel`, `configurar-formacao`, `comparar-formacao`, `controle-marcas`, `camadas`, `configurar-base`, `recontar-cenarios`, `recalcular-marcas`, `trava`, `copiar`, `plano`. |
 | `--retomar` | não |  | preflight: o staging pode existir (retomada) |
 | `--so-registrar` | não |  | a vigia registra as aberturas fora da declaração sem parar a etapa |
+| `--lado` | não |  | recontar-cenarios: o lado (a = base anterior, b = base nova) Opções: `a`, `b`. |
+| `--variante` | não |  | trava: variante de controle da linha que só muda de elegibilidade Opções: `aceitar`, `recusar`. |
+| `--sem-motivos-proprios` | não |  | trava: variante de controle sem os motivos próprios dos cenários |
+| `--sem-trilha` | não |  | trava: variante de controle sem o nome de regra pela trilha |
+| `--so-conferir-trava` | não |  | copiar: só o portão da trava (opcional: outro resumo, para controle) |
 
 ### `quality-gate`
 

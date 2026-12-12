@@ -12,10 +12,10 @@ from marketdata.cadeia_base.insumos import ETAPAS, vigiar
 
 
 def _etapas():
-    from marketdata.cadeia_base import base, camadas, celulas_painel, copiar, formacao, preflight, trava
+    from marketdata.cadeia_base import base, camadas, celulas_painel, copiar, formacao, preflight, recalcular_marcas, recontar_cenarios, trava
     return {"preflight": preflight.main, "celulas-painel": celulas_painel.main, "configurar-formacao": formacao.configurar,
             "comparar-formacao": formacao.comparar, "controle-marcas": camadas.controle, "camadas": camadas.main, "configurar-base": base.main,
-            "trava": trava.main, "copiar": copiar.main}
+            "recontar-cenarios": recontar_cenarios.main, "recalcular-marcas": recalcular_marcas.main, "trava": trava.main, "copiar": copiar.main}
 
 
 def ordem(c, config: Path) -> list:
@@ -26,7 +26,7 @@ def ordem(c, config: Path) -> list:
             f"python -m marketdata formation {(c.FORMATION / 'B/formacao.json').as_posix()}",
             step("comparar-formacao"), step("controle-marcas"), step("camadas"), step("configurar-base"),
             f"python -m marketdata prepare-estimation {(c.RUN_BASE / 'base.json').as_posix()}",
-            step("trava"), step("copiar")]
+            step("recontar-cenarios") + " --lado a", step("recontar-cenarios") + " --lado b", step("recalcular-marcas"), step("trava"), step("copiar")]
 
 
 def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:
@@ -34,6 +34,11 @@ def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("etapa", choices=[*ETAPAS, "plano"], help="a etapa a rodar; 'plano' imprime a ordem dos comandos")
     parser.add_argument("--retomar", action="store_true", help="preflight: o staging pode existir (retomada)")
     parser.add_argument("--so-registrar", action="store_true", help="a vigia registra as aberturas fora da declaração sem parar a etapa")
+    parser.add_argument("--lado", choices=["a", "b"], help="recontar-cenarios: o lado (a = base anterior, b = base nova)")
+    parser.add_argument("--variante", choices=["aceitar", "recusar"], help="trava: variante de controle da linha que só muda de elegibilidade")
+    parser.add_argument("--sem-motivos-proprios", action="store_true", help="trava: variante de controle sem os motivos próprios dos cenários")
+    parser.add_argument("--sem-trilha", action="store_true", help="trava: variante de controle sem o nome de regra pela trilha")
+    parser.add_argument("--so-conferir-trava", nargs="?", const="", type=Path, help="copiar: só o portão da trava (opcional: outro resumo, para controle)")
 
 
 def executar(args) -> int:
@@ -45,6 +50,14 @@ def executar(args) -> int:
     with vigiar(c, args.etapa, exigir=not args.so_registrar) as vigia:
         if args.etapa == "preflight":
             fn(c, retomar=args.retomar)
+        elif args.etapa == "recontar-cenarios":
+            if not args.lado:
+                raise SystemExit("recontar-cenarios pede --lado a ou --lado b")
+            fn(c, args.lado)
+        elif args.etapa == "trava":
+            fn(c, variante=args.variante, motivos_proprios=False if args.sem_motivos_proprios else None, nome_pela_trilha=False if args.sem_trilha else None)
+        elif args.etapa == "copiar":
+            fn(c, so_conferir_trava=args.so_conferir_trava)
         else:
             fn(c)
     if vigia.fora:
