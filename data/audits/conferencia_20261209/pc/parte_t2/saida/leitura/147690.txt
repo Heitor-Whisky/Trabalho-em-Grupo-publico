@@ -1,0 +1,46 @@
+ITR - Informações Trimestrais - 31/03/2025 - AXIA Energia S.A.         Versão : 2
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            31/03/2025
+
+Do Capital Integralizado                 2.027.011
+Ordinárias                                 280.088
+Preferenciais
+Total                                    2.307.099
+
+Em Tesouraria                                52.075
+Ordinárias                                     7.241
+Preferenciais
+Total                                        59.316
+
+                                                                #Error
+                                                                #Error
+
+                                                                        PÁGINA: 1 de 71
+
+--- linha 56
+Preferenciais
+Total                                    2.307.099
+
+Em Tesouraria                                52.075
+Ordinárias                                     7.241
+Preferenciais
+Total                                        59.316
+--- linha 328
+                                                                       -5.272.530              -5.256.409
+2.03.02.04 Opções Outorgadas                                           -5.272.530              -5.256.409
+
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Doações e Subvenções
+
+--- linha 4424
+· R$ 0,111041503 por ação preferencial de classe B;
+· R$ 0,895233074 por ação ordinária e golden share.
+
+Os valores unitários de dividendo por ação desconsideram as ações em tesouraria em 29 de abril de
+2025. A data de corte para os detentores de ações de emissão da Eletrobras negociadas na B3 foi dia
+29 de abril de 2025, e o record date para os detentores de American Depositary Receipts (ADR)
+negociados na New York Stock Exchange (NYSE) foi no dia 30 de abril de 2025. As ações da Eletrobras

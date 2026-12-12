@@ -1,0 +1,23 @@
+"""R5b: amostra de células do conflito de rotas (8, sorteio fixo) com as duas rotas e os documentos que cada uma lê, da rodada5.
+Uso: r5b_amostra.py <celulas_reatribuidas.parquet> <saida.csv>"""
+import json, sys
+import polars as pl
+m = pl.read_parquet(sys.argv[1]).filter((pl.col("lado") == "pit") & (pl.col("calculation_route_r5") == "accumulated_route_preferred_over_disagreeing_quarter_sum"))
+amostra = m.sample(8, seed=20261211)
+linhas = []
+def rota(sel, nome):
+    r = (sel or {}).get(nome) or {}
+    calc = r.get("calculation") or {}
+    return r.get("value"), r.get("formula") or calc.get("formula"), sorted(set(r.get("documents") or calc.get("documents") or r.get("component_documents") or []))
+for r in amostra.iter_rows(named=True):
+    p = f"C:/motor_execucoes/vivo_rodada5/pit/reintegrado/partitions/{r['company_id']}.parquet"
+    d = pl.read_parquet(p, columns=["reference_date", "variable", "calculation_json"]).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+    c = json.loads(d.filter((pl.col("reference_date") == r["reference_date"]) & (pl.col("variable") == r["variable"]))["calculation_json"][0])
+    sel = (c.get("original_route") or {})
+    va, fa, da = rota(sel, "accumulated_route")
+    vq, fq, dq = rota(sel, "quarter_sum_route")
+    linhas.append({"company_id": r["company_id"], "reference_date": r["reference_date"], "variable": r["variable"], "valor_r4_soma": r["valor_r4"],
+                   "valor_r5_acumulado": r["valor_r5"], "rota_acumulada_valor": va, "rota_acumulada_docs": " ; ".join(da), "rota_soma_valor": vq,
+                   "rota_soma_docs": " ; ".join(dq), "comparacao": sel.get("comparison"), "diferenca": (c.get("accepted_quarters_candidate") or {}).get("difference_from_selected")})
+pl.DataFrame(linhas).write_csv(sys.argv[2])
+print(pl.DataFrame(linhas))

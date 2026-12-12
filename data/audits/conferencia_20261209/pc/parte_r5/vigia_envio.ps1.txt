@@ -1,0 +1,23 @@
+param([double]$Alvo = 52, [int]$Horas = 5, [string]$Log)
+# A cada 10 min: espaço livre, arquivos só na nuvem e, numa amostra de 100 locais por pasta, quantos estão sincronizados (2) ou pendentes (4).
+# A cada 30 min reaplica "só online" (attrib -P +U) nas duas pastas. Sai quando o C: tem >= $Alvo GB livres ou passam $Horas horas.
+$P = 'C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\data\audits'
+$pastas = "$P\ebitda_divulgado_calibracao_20261129\leitura", "$P\capital_2011_2019_20261129\revisao"
+$sh = New-Object -ComObject Shell.Application
+$fim = (Get-Date).AddHours($Horas); $i = 0
+while ($true) {
+  $livre = (Get-PSDrive C).Free / 1GB
+  $partes = foreach ($a in $pastas) {
+    $f = Get-ChildItem -LiteralPath $a -Recurse -File -Force
+    $loc = @($f | Where-Object { -not ([int]$_.Attributes -band 0x400000) })
+    $e = @{}
+    foreach ($x in ($loc | Get-Random -Count ([math]::Min(100, $loc.Count)))) { $v = "$($sh.Namespace($x.DirectoryName).ParseName($x.Name).ExtendedProperty('System.StorageProviderState'))"; $e[$v] = 1 + [int]$e[$v] }
+    "{0}: nuvem {1}/{2}, local {3:N2} GB, amostra {4}" -f (Split-Path $a -Leaf), ($f.Count - $loc.Count), $f.Count, (($loc | Measure-Object Length -Sum).Sum / 1GB), (($e.GetEnumerator() | Sort-Object Key | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join ' ')
+  }
+  $linha = "{0:HH:mm} livre {1:N1} GB | {2}" -f (Get-Date), $livre, ($partes -join ' | ')
+  Add-Content -LiteralPath $Log -Value $linha; $linha
+  if ($livre -ge $Alvo) { "PRONTO"; break }
+  if ((Get-Date) -ge $fim) { "FIM_DO_PRAZO"; break }
+  if ($i % 3 -eq 2) { foreach ($a in $pastas) { attrib -P +U "$a\*" /S /D | Out-Null } }
+  $i++; Start-Sleep -Seconds 600
+}

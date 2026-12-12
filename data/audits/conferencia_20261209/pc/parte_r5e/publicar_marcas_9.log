@@ -1,0 +1,94 @@
+IES.md"
+   ],
+   "reescritas_pit": 0,
+   "linhas_de_colunas_mudadas": 0,
+   "colunas_mudadas": [],
+   "falhas_de_lacuna_explicadas": 0
+  }
+ ],
+ "colunas_de_resumo": {
+  "core_internal_gap_count": 866,
+  "core_internal_gap_variables": 867,
+  "has_mixed_scope_rolling_values": 10,
+  "variables_known_later": 7,
+  "variables_mixed_scope": 16
+ },
+ "chaves_novas": 0,
+ "linhas": 19537,
+ "companhias": 430,
+ "curadoria_pendente": 0,
+ "curadoria": {
+  "novos": 4,
+  "carregados": 0,
+  "linha_nova_nao_carregada": 0,
+  "painel_inteiro_nao_carregado": 0,
+  "encerrados_por_documento": 0,
+  "encerrados_por_versao_nova": 0,
+  "fora_por_decisao": 4,
+  "decisoes_sem_achado": [],
+  "por_estado": {}
+ },
+ "curadoria_decisoes": {
+  "arquivo": "data/live/curadoria_decisoes.json",
+  "sha256": "54baf212d74fc944f73e050911ffaf2cf39bae04c0e28685d7ed50ab388de397",
+  "decisoes": 11
+ },
+ "companhias_propostas": {
+  "companhias": 107,
+  "atendem_regra_do_universo": 0,
+  "motivos": {
+   "sem pregão no lote padrão desde 2011": 37,
+   "estreia em 2026": 2,
+   "negociação só em balcão": 22,
+   "sem ação no FCA": 46
+  },
+  "fontes": {
+   "cadastro": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\cad\\cad_cia_aberta.csv",
+   "fca": [
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2020.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2021.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2022.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2023.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2024.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2025.zip",
+    "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\fca\\fca_cia_aberta_2026.zip"
+   ],
+   "cotahist": "data/research/cotahist_vista_v11_20261004/anos/*.parquet"
+  }
+ },
+ "celulas_conhecidas_depois": 1875,
+ "celulas_com_valor": 2338872,
+ "arquivos": {
+  "panel": "painel_fundamentos.parquet",
+  "dictionary": "dicionario.parquet",
+  "companies": "empresas_rodada5.parquet",
+  "columns": "colunas.csv",
+  "knowledge": "conhecimento_celulas.parquet",
+  "restated_knowledge": "pit_vs_reapresentado.parquet",
+  "lineage": "linhagem_pit.parquet",
+  "lineage_restated": "linhagem_reapresentado.parquet",
+  "gap_cells": "lacunas_celulas.parquet",
+  "signatures": "assinaturas_companhias.parquet",
+  "curation": "curadoria_pendente.parquet",
+  "documents": "documentos.parquet"
+ },
+ "mercado": {
+  "instruments": "data/research/simbolos_bloco8_20261126/candidatos_bloco8.csv",
+  "ticker_windows": "data/research/simbolos_bloco8_20261126/janelas_ticker_bloco8.csv",
+  "symbol_dates": "data/research/simbolos_bloco8_20261126/tickers_b3_bloco8.csv",
+  "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"
+ },
+ "mercado_de": "data/research/simbolos_bloco8_20261126",
+ "conferencias": {
+  "conferir_leitura": {
+   "ok": true,
+   "relatorio": "C:\\motor_execucoes\\vivo_rodada5\\publicacao\\release\\conferencias\\conferencia_leitura.json",
+   "erro": null
+  },
+  "conferir_catalogo": {
+   "ok": true,
+   "relatorio": "C:\\motor_execucoes\\vivo_rodada5\\publicacao\\release\\conferencias\\conferencia_catalogo.json",
+   "erro": null
+  }
+ }
+}

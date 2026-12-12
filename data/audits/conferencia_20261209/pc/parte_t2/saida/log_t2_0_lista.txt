@@ -1,0 +1,6 @@
+[conferir 03:44:02] trabalho pesado em curso: conferir r5e_marcas.py ../saida_r5/comparacao/celulas_mudadas.parquet ../saida_r5e (pid 2944, desde 2026-12-11T20:48:19); uma conferência ou rodada por vez: esperando a vez
+registro do master: 475 linhas; 121 tratam da tesouraria; 92 tesouraria_conferida
+v15_3 suspeitas 682 pendentes 330 docs 53 cias 9 | P16: 669 146
+v2_24_bruta suspeitas 689 pendentes 333 docs 56 cias 9 | P16: 676 153
+união: documentos-classe 63 documentos 56 companhias 9
+[conferir] fim: código 0, pico 0.35 GB (teto 4.0 GB), 2.8 s

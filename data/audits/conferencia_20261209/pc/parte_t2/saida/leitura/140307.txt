@@ -1,0 +1,38 @@
+ITR - Informações Trimestrais - 31/03/2024 - AXIA Energia S.A.         Versão : 3
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            31/03/2024
+
+Do Capital Integralizado                 2.027.011
+Ordinárias                                 280.088
+Preferenciais
+Total                                    2.307.099
+
+Em Tesouraria                                49.810
+Ordinárias                                     6.842
+Preferenciais
+Total                                        56.652
+
+                                                                #Error
+                                                                #Error
+
+                                                                        PÁGINA: 1 de 67
+
+--- linha 56
+Preferenciais
+Total                                    2.307.099
+
+Em Tesouraria                                49.810
+Ordinárias                                     6.842
+Preferenciais
+Total                                        56.652
+--- linha 291
+Conta                                                                  31/03/2024             31/12/2023
+2.03.02.01  Ágio na Emissão de Ações                                    3.384.310               3.384.310
+2.03.02.04  Opções Outorgadas                                               29.557                  22.168
+2.03.02.05  Ações em Tesouraria                                        -2.114.256              -2.114.256
+2.03.02.07  Doações e Subvenções                                        7.077.355               7.077.355
+2.03.02.08  Outras reservas de capital                                  3.405.506               3.405.506
+2.03.04     Reservas de Lucros                                         37.752.709             37.752.709

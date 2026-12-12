@@ -1,0 +1,46 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2024 - AXIA Energia S.A.             Versão : 2
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Mil)                                       31/12/2024
+
+Do Capital Integralizado                               2.027.011
+Ordinárias                                                280.088
+Preferenciais
+Total                                                  2.307.099
+
+Em Tesouraria                                              52.224
+Ordinárias                                                   7.241
+Preferenciais
+Total                                                      59.465
+
+                                          #Error
+                                          #Error
+
+                                                                               PÁGINA: 1 de 157
+
+--- linha 58
+Preferenciais
+Total                                                  2.307.099
+
+Em Tesouraria                                              52.224
+Ordinárias                                                   7.241
+Preferenciais
+Total                                                      59.465
+--- linha 330
+                                                                                        -5.256.409                 -7.186.060
+2.03.02.04 Opções Outorgadas
+
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Doações e Subvenções
+
+--- linha 8510
+
+                                      2.027.011.498  100,00          146.920  100,00  279.941.393                   99,99                                2.307.099.812             100,00
+
+31.2 Ações em tesouraria
+31.2.1 Incorporação de ações
+
+Em julho de 2024, a Companhia aprovou o novo programa de recompra de ações que prevê aquisição

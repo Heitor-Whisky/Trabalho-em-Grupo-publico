@@ -1,0 +1,24 @@
+"""R5d: a camada de leitura esconderia o roic_proxy da 014311 em 2019-06-30 antes de 17/12/2020? Aplica marketdata.live.tables.known_later (a função que a publicação
+usa para gravar conhecimento_celulas.parquet, lido pelo reader como known_from) à linhagem PIT da rodada5 só da 014311. Uso: r5d_conhecimento.py <raiz> <saida>. Só lê."""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+raiz, saida = Path(sys.argv[1]), Path(sys.argv[2])
+sys.path.insert(0, str(raiz))
+from marketdata.live import tables  # noqa: E402
+
+R5 = Path("C:/motor_execucoes/vivo_rodada5")
+saida.mkdir(parents=True, exist_ok=True)
+lin = saida / "_linhagem_014311.parquet"
+(pl.scan_parquet(R5 / "pit/reintegrado/analytical_long.parquet").filter(pl.col("company_id") == "BR_CVM_014311")
+ .select("company_id", "reference_date", "variable", "value", "knowledge_date", "result_available_from", "component_documents").collect().write_parquet(lin))
+known, cells, missing = tables.known_later(lin, R5 / "insumos/documents_v16.parquet")
+known = known.filter(pl.col("reference_date") == "2019-06-30")
+known.write_csv(saida / "conhecimento_014311_20190630.csv")
+row = cells.filter((pl.col("reference_date") == "2019-06-30") & (pl.col("variable") == "roic_proxy"))
+print(row.select("knowledge_date", "result_available_from"))
+print(known.filter(pl.col("variable").is_in(["roic_proxy", "nopat_proxy", "invested_capital_average", "ebit_ttm"])))
+print("documentos ausentes:", missing.len())
+lin.unlink()

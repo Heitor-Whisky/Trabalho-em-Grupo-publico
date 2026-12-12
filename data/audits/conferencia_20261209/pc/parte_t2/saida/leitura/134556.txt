@@ -1,0 +1,37 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2023 - CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG      Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Mil)                                       31/12/2023
+
+Do Capital Integralizado                                  259.638
+Ordinárias                                                         0
+Preferenciais
+Total                                                     259.638
+
+Em Tesouraria                                              12.206
+Ordinárias                                                         0
+Preferenciais
+Total                                                      12.206
+
+                                          #Error
+                                          #Error
+
+                                                                                                      PÁGINA: 1 de 48
+
+--- linha 45
+Preferenciais
+Total                                                     259.638
+
+Em Tesouraria                                              12.206
+Ordinárias                                                         0
+Preferenciais
+Total                                                      12.206
+--- linha 1779
+Fundo de Investimento em ações Dinâmica Energia
+Pluspetrol Energy Sociedad Anônima                                        8,84
+Demais acionistas                                                         2,26
+Ações em tesouraria                                                       0,18
+Total                                                                  0,0047
+                                                                           100

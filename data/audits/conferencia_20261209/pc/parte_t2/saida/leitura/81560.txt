@@ -1,0 +1,174 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2018 - OI S.A. - EM RECUPERAÇÃO JUDICIAL  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Mil)                                       31/12/2018
+
+Do Capital Integralizado                               2.298.247
+Ordinárias                                                157.727
+Preferenciais
+Total                                                  2.455.974
+
+Em Tesouraria                                              32.030
+Ordinárias                                                   1.812
+Preferenciais
+Total                                                      33.842
+
+                                          #Error
+                                          #Error
+
+                                                                                               PÁGINA: 1 de 183
+
+--- linha 57
+Preferenciais
+Total                                                  2.455.974
+
+Em Tesouraria                                              32.030
+Ordinárias                                                   1.812
+Preferenciais
+Total                                                      33.842
+--- linha 849
+                                                                           -17.530.108                     -42.335.925
+2.03.02.02 Reserva Especial de Ágio na Incorporação                            -519.300                         -519.300
+                                                                                 -66.488                        -100.411
+2.03.02.05 Ações em Tesouraria                                                  243.491                          293.457
+
+2.03.02.07 Doações e Subvenções para Investimento
+
+--- linha 1072
+            Efeitos da Reestruturação de "Senior       0                     771.653                          0                           0                                                           771.653                     0
+            Notes" conforme Plano de Recuperação
+            Judicial                                   0                     529.981                          0                           0                                                           529.981                     0
+            Entrega de Ações em Tesouraria
+                                                       0                     -529.981                         0                           0                                                           -529.981                    0
+            Entrega de Ações em Tesouraria
+                                                                    0           -10.048                       0                           0                                                               -10.048                          0
+--- linha 2034
+Ao final de 2018, o capital da Companhia era representado por 2,5 bilhões de ações,
+sendo 2,3 bilhões de ações ordinárias e 157,7 milhões de ações preferenciais.
+
+                             Ações do     Em tesouraria
+                          Capital Social
+
+Ordinárias                2.298.246.619 32.030.595
+--- linha 7962
+Ações ordinárias                  157.727                                                      157.727
+Ações preferenciais                                                                            825.761
+Total                           2.455.974
+Ações em tesouraria
+Ações ordinárias                      32.030                                                   148.282
+Ações preferenciais                    1.812                                                      1.812
+Total                                 33.842
+--- linha 7998
+a destinação do prejuízo do exercício de 2017 no montante de R$ 6.365.019 para a conta de prejuízos
+acumulados.
+
+(b) Ações em tesouraria
+
+Entrega de ações em tesouraria
+
+--- linha 8005
+Em 27 de julho de 2018, a Companhia entregou 116.251.405 ações ordinárias, anteriormente detidas
+pela PTIF, para os "Bondholders" Qualificados, como parte da reestruturação dos "Bonds"
+qualificados (Nota 1). O valor justo relativo à conversão das "Senior Notes" liquidadas com entrega
+de ações em tesouraria, bem como o valor contábil das ações em tesouraria baixadas, correspondem
+a R$ 773.072 e R$ 2.727.842, respectivamente, reconhecidos em contrapartida a reserva de capital.
+
+                                                                                                                                   90
+--- linha 8016
+
+Notas Explicativas
+
+A movimentação das ações em tesouraria abaixo não considera reclassificação derivada de
+participação recíproca, no montante de R$ 263.028, decorrente do aumento de capital realizado pela
+Pharol SGPS, S.A. ("Pharol") em ativos da PT Portugal SGPS, S.A. ("PT Portugal") em maio de
+2014.
+--- linha 8024
+ Saldo em 01/01/2017                               Ações       Valor              Ações              Valor
+                                               ordinárias (*)     5.208.946   preferenciais            59.117
+ Saldo em 2017
+ Entrega de ações em tesouraria                       148.282     5.208.946         (*)                59.117
+ Saldo em 2018                                                  (2.727.842)             1.812
+(*) Quantidade em milhares de ações                   148.282                                          59.117
+                                                    (116.252)     2.481.104             1.812
+--- linha 8031
+
+                                                       32.030                           1.812
+
+Valor de mercado das ações em tesouraria
+
+O valor de mercado das ações em tesouraria na data de encerramento do exercício era o seguinte:
+
+--- linha 8039
+
+                                               Preferenciais Ordinárias       Preferenciais Ordinárias
+
+Quantidade em milhares de ações em tesouraria                  1.812  32.030  1.812                  148.282
+Cotação por ação na BOVESPA (R$)
+Valor de mercado                                               1,26   1,25    3,47                   3,63
+
+--- linha 8049
+saldos da reserva que deu origem à recompra:
+
+Saldo contábil das reservas de capital                                          2018             2017
+Ações em tesouraria                                                           11.532.995       13.242.374
+Saldo, líquido das ações em tesouraria                                        (2.803.250)      (5.531.092)
+
+                                                                                8.729.745        7.711.282
+--- linha 8096
+contábeis, dos termos e condições acima descritos, a Companhia reconheceu, na data da novação das
+referidas dívidas em 5 de fevereiro de 2018, as transações que se qualificam como instrumento de
+patrimônio, conforme classificação prevista no CPC 39/IAS 32, que são: (i) As Novas Ações
+Ordinárias I; (ii) Bônus de subscrição de ações; (iii) Entrega de ações em tesouraria.
+
+Para fins de mensuração do valor reconhecido para cada uma das transações qualificáveis como
+instrumento de patrimônio, mencionadas acima, a Companhia contratou uma empresa de consultoria
+--- linha 8105
+ação ordinária I.
+
+Em julho de 2018, foi entregue aos detentores de "Senior Notes" Qualificados, conforme estabelecido
+no PRJ, as respectivas novas ações e as ações em tesouraria. Consequentemente, os registros
+associados a este instrumento de patrimônio foram reclassificados como aumento de capital social da
+Companhia, no valor de R$ 10.600.097, e realizada baixa de ações em tesouraria, líquida do valor
+justo das ações, com correspondente redução da reserva de capital no valor de R$ 1.954.770.
+--- linha 8116
+Conversão do instrumento patrimonial em capital                                                      529.981
+Diferença no valor justo do preço das ações transferido para reserva de capital                      (10.048)
+Redução da reserva de "Senior Notes" reestruturados                                                (773.072)
+Entrega de ações em tesouraria                                                                     (767.073)
+Bônus de subscrição de ações
+Saldo em 2018                                                                                           3.719
+
+--- linha 9566
+
+                Posteriormente, em 29 de março de 2017, a Africatel GmbH e a Samba Luxco aprovaram, por meio
+                de Resolução de Acionistas, o cancelamento das 11.000 ações de emissão da Africatel que a Samba
+                Luxco havia transferido para esta última e que vinham sendo mantidas em tesouraria. Também
+                aprovaram o cancelamento adicional de 1.791 ações de emissão da Africatel, detidas pela Samba
+                Luxco, de modo que as participações da Africatel GmbH e da Samba Luxco na Africatel passaram a
+                ser de 86% e 14%, respectivamente.
+--- linha 9787
+
+Como resultado da consumação da Permuta, a participação direta da Pharol na Oi passou de
+104.580.393 ações ordinárias e 172.025.273 ações preferenciais, representativas de 37,66% do capital
+votante (ex-tesouraria) e 32,82% do capital social total da Oi (ex-tesouraria) para 57.145.521 ações
+ordinárias e 77.155.529 ações preferenciais, representativas de 24,81% do capital votante (ex-
+tesouraria) e 19,17% do capital social total da Oi (ex-tesouraria).
+
+--- linha 9839
+                preferenciais, equivalentes a 18% das Ações Objeto da Opção. Ainda estão sujeitas à Opção
+                25.614.831 ações ordinárias e 51.229.662 ações preferenciais.
+
+                A Oi não está obrigada a manter as Ações Permutadas em tesouraria. Caso a PTIF e/ou qualquer das
+                subsidiárias da Oi não possuam, em tesouraria, Ações Objeto da Opção livres em número suficiente
+                para entregar à Pharol, a Opção poderá ser liquidada financeiramente, mediante o pagamento pelas
+                Subsidiárias da Oi do valor correspondente à diferença entre o preço de mercado então das Ações
+--- linha 10060
+                Em reunião realizada em 7 de fevereiro de 2019, o Conselho de Administração aprovou a aquisição,
+                pela Oi, de até 1.800.000 ações preferenciais de emissão da própria Companhia, com o objetivo de
+                assegurar o cumprimento de obrigação assumida pela Companhia de transferir ações de sua emissão
+                mantidas em tesouraria à acionista Bratel, subsidiária integral da Pharol, no contexto do acordo
+                celebrado com as duas sociedades em 8 de janeiro de 2019.
+
+124

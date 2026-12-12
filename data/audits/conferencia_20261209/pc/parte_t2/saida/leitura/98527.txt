@@ -1,0 +1,30 @@
+ITR - Informações Trimestrais - 30/09/2020 - CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/09/2020
+
+Do Capital Integralizado                   259.638
+Ordinárias                                          0
+Preferenciais
+Total                                      259.638
+
+Em Tesouraria                                12.206
+Ordinárias                                          0
+Preferenciais
+Total                                        12.206
+
+                                          #Error
+                                          #Error
+
+                                                                                       PÁGINA: 1 de 65
+
+--- linha 43
+Preferenciais
+Total                                      259.638
+
+Em Tesouraria                                12.206
+Ordinárias                                          0
+Preferenciais
+Total                                        12.206

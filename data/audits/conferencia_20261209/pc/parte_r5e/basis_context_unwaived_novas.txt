@@ -1,0 +1,15 @@
+2 9
+shape: (7, 4)
+┌───────────────┬────────────────┬───────────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ company_id    ┆ reference_date ┆ variable              ┆ reasons                                                                                                                   │
+│ ---           ┆ ---            ┆ ---                   ┆ ---                                                                                                                       │
+│ str           ┆ str            ┆ str                   ┆ list[str]                                                                                                                 │
+╞═══════════════╪════════════════╪═══════════════════════╪═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╡
+│ BR_CVM_003190 ┆ 2014-09-30     ┆ ebit_ttm              ┆ ["account_period_not_available_at_cutoff", "accounting_basis_context_insufficient", … "quarter_sum_reads_row_of_first_qu… │
+│ BR_CVM_022519 ┆ 2024-09-30     ┆ net_income_owners_ttm ┆ ["dre_follower_without_value_on_leader_route"]                                                                            │
+│ BR_CVM_027570 ┆ 2025-06-30     ┆ cfo_ttm               ┆ ["account_period_not_available_at_cutoff", "accounting_basis_context_insufficient", … "twelve_month_flow_of_vehicle_comp… │
+│ BR_CVM_027570 ┆ 2025-09-30     ┆ cfo_ttm               ┆ ["account_period_not_available_at_cutoff", "accounting_basis_context_insufficient", … "twelve_month_flow_of_vehicle_comp… │
+│ BR_CVM_027626 ┆ 2025-03-31     ┆ cfo_ttm               ┆ ["account_period_not_available_at_cutoff", "accounting_basis_context_insufficient", … "twelve_month_flow_of_vehicle_comp… │
+│ BR_CVM_027650 ┆ 2025-06-30     ┆ cfo_ttm               ┆ ["account_period_not_available_at_cutoff", "accounting_basis_context_insufficient", … "twelve_month_flow_of_vehicle_comp… │
+│ BR_CVM_027650 ┆ 2025-09-30     ┆ cfo_ttm               ┆ ["account_period_not_available_at_cutoff", "accounting_basis_context_insufficient", … "twelve_month_flow_of_vehicle_comp… │
+└───────────────┴────────────────┴───────────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘

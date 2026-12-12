@@ -1,0 +1,21 @@
+03:49:19
+saida 1
+03:54:41
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\__main__.py", line 6, in <module>
+    main()
+    ~~~~^^
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\cli.py", line 537, in main
+    update_run(args)
+    ~~~~~~~~~~^^^^^^
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\live\update.py", line 1244, in run
+    receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar, rules=getattr(args, "regra", None))
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\live\release.py", line 503, in publish
+    receipt = build(label, after, root, rules)
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\live\release.py", line 334, in build
+    raise PublishError(f"pit_no_rewrite contra {previous['nome']}: {gate['reescritas']} células reescritas, por exemplo {gate['exemplos'][:3]}")
+marketdata.live.release.PublishError: pit_no_rewrite contra rodada4_base: 6907 células reescritas, por exemplo [('BR_CVM_000094', '2015-09-30', 'ebit_ttm', 23025000.0, 23193000.0), ('BR_CVM_000094', '2015-09-30', 'profit_before_tax_ttm', 18218000.0, 18385000.0), ('BR_CVM_000094', '2015-09-30', 'tax_rate_proxy', 0.3471841036337688, 0.3440304596138156)]
+
+[exited with code 0]

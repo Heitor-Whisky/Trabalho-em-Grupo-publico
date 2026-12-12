@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\__main__.py", line 6, in <module>
+    main()
+    ~~~~^^
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\cli.py", line 537, in main
+    update_run(args)
+    ~~~~~~~~~~^^^^^^
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\live\update.py", line 1278, in run
+    receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar, rules=getattr(args, "regra", None))
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\live\release.py", line 509, in publish
+    receipt = build(label, after, root, rules)
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\live\release.py", line 358, in build
+    manifest = panel_release.deliver(work / "release_panel.json")
+  File "C:\motor_execucoes\regra_marca_r5e\marketdata\services\panel_release.py", line 581, in deliver
+    raise ValueError(f"portão de qualidade do painel: falhas {manifest['quality_gate']['falhas']}, "
+                     f"checagens exigidas sem ok {manifest['quality_gate']['require_ok_not_ok']} (ver qualidade/qualidade.json)")
+ValueError: portão de qualidade do painel: falhas [], checagens exigidas sem ok ['dicionario_painel'] (ver qualidade/qualidade.json)

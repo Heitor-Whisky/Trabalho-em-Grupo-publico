@@ -1,0 +1,54 @@
+ITR - Informações Trimestrais - 31/03/2012 - METISA METALURGICA TIMBOENSE S.A.  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Unidades)                       31/03/2012
+
+Do Capital Integralizado                 4.212.530
+Ordinárias                               5.551.953
+Preferenciais                            9.764.483
+Total
+                                                    0
+Em Tesouraria                                  4.120
+Ordinárias                                     4.120
+Preferenciais
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                PÁGINA: 1 de 46
+
+--- linha 56
+Preferenciais                            9.764.483
+Total
+                                                    0
+Em Tesouraria                                  4.120
+Ordinárias                                     4.120
+Preferenciais
+Total
+--- linha 318
+6.02        Caixa Líquido Atividades de Investimento                                  8.038.138                          -12.307.476
+6.02.01     No Realizável de Longo Prazo                                             -1.211.367                            7.062.182
+6.02.02     No Imobilizado                                                              185.339                           -1.307.475
+6.02.03     Ações em Tesouraria                                                      -1.396.706                               -83.741
+6.03        Caixa Líquido Atividades de Financiamento                                             0                       -1.206.694
+6.03.01     Acréscimo (Decréscimo) do Exigível de Longo Prazo                        -9.402.868                               -17.040
+6.03.02     Empréstimos e Financiamentos Obtidos                                          26.920                          -6.656.947
+--- linha 665
+6.02        Caixa Líquido Atividades de Investimento                                     8.048.605                          -12.313.014
+6.02.01     No Realizável de Longo Prazo                                                -1.226.794                            7.049.311
+6.02.02     No Imobilizado                                                                 185.339                           -1.319.241
+6.02.03     Ações em Tesouraria                                                         -1.412.133                               -83.741
+6.03        Caixa Líquido Atividades de Financiamento                                                0                       -1.218.460
+6.03.01     Acréscimo do Exigível de Longo Prazo                                        -9.402.868                               -17.040
+6.03.02     Empréstimos e Financiamentos Obtidos                                             26.920                          -6.656.947
+--- linha 1773
+       O capital social, em 31 de março de 2012, é composto por 4.212.530 ações ordinárias e 5.551.953
+       ações preferenciais (4.212.530 ações ordinárias e 5.551.953 ações preferenciais, em 31 de dezembro
+       de 2011), totalmente subscrito e integralizado, todas sem valor nominal. A companhia mantém em
+       tesouraria 4.120 ações preferenciais de sua emissão (4.120 ações em 31 de dezembro de 2011).
+
+19 Despesas com vendas                                                           Controladora e Consolidado
+                                                                                    31/03/2012 31/03/2011

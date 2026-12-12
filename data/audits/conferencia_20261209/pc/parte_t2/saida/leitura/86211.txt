@@ -1,0 +1,173 @@
+ITR - Informações Trimestrais - 30/06/2019 - BR MALLS PARTICIPACOES S.A.                                  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/06/2019
+
+Do Capital Integralizado             872.728.028
+Ordinárias                                          0
+Preferenciais
+Total                                872.728.028
+
+Em Tesouraria                                29.604
+Ordinárias                                          0
+Preferenciais
+Total                                        29.604
+
+                                          #Error
+                                          #Error
+
+                                                                          PÁGINA: 1 de 134
+
+--- linha 65
+Preferenciais
+Total                                872.728.028
+
+Em Tesouraria                                29.604
+Ordinárias                                          0
+Preferenciais
+Total                                        29.604
+--- linha 272
+2.03.01     Capital Social Realizado                                             10.404.891                 -303.256
+2.03.02     Reservas de Capital                                                     -515.132                 -86.099
+2.03.02.04  Opções Outorgadas                                                       -125.777                 602.562
+2.03.02.05  Ações em Tesouraria                                                     -303.256                  40.092
+2.03.02.07  Gastos com Emissão de Ações                                              -86.099                 562.470
+2.03.04     Reservas de Lucros                                                       596.616                          0
+2.03.04.01  Reserva Legal                                                             40.092
+--- linha 417
+         de shopping
+6.03.08  Pagamento de obrigações a pagar por aquisição de                                        -15.997                            -28.951
+         shopping
+6.03.12  Ações em tesouraria                                                                         -653                                -945
+6.03.13  Dividendos mínimos obrigatórios
+6.03.14  Juros sobre capital próprio e dividendos mínimo obrigatórios     -4.925                           -2.713
+6.03.15  Resgate de valores depositados em garantia
+--- linha 784
+                                                                                     556.524
+2.03.02.04 Opções Outorgadas                                                         580.305
+                                                                                     461.238
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Gastos com emissão de ações
+
+--- linha 936
+6.03.08  Pagamento de obrigações a pagar por aquisição de
+         shopping                                                                                    -653                                -945
+6.03.10  Participação de não controladores
+6.03.11  Ações em Tesouraria                                              -4.925                           -2.713
+6.03.12  Resgate de valores depositados em garantia
+6.03.13  Dividendos mínimos obrigatórios                                   -3.669                           -15.647
+6.03.14  Juros sobre capital próprio e dividendos mínimo obrigatórios             0                        -222.444
+--- linha 1754
+Patrimônio líquido (Nota 4.3)                           10.404.891   424.317      (424.317)                      (86.099)
+ Capital social                                            (86.099)            -              -
+ Custos com captação de recursos                                               -              -                (303.256)
+ Ações em tesouraria                                      (303.256)                                            (125.777)
+ Reserva de capital                                       (125.777)     3.207        (3.207)
+ Reservas de lucros                                                  185.207      (185.207)                      596.616
+ Lucros acumulados                                          596.616                                              580.305
+--- linha 2754
+
+Lucro líquido atribuível aos acionistas da Companhia                           580.305                     194.120
+Quantidade média ponderada de ações ordinárias emitidas                    842.781.153                848.654.073
+(menos ações em tesouraria)
+                                                                                0,68856                    0,22874
+  Resultado básico por ação R$
+
+--- linha 2777
+
+Lucro líquido atribuível aos acionistas da Companhia                       580.305       194.120
+Quantidade média ponderada de ações ordinárias emitidas
+(menos ações em tesouraria)                                                842.781.153   848.654.073
+Ajustes de opções de compra de ações (i)
+Quantidade média ponderada de ações ordinárias para o resultado            351.299       999.452
+diluído por ação (ii)
+--- linha 3027
+A tabela abaixo demonstra a movimentação dos investimentos em 31 de dezembro de 2018:
+
+                      31/12/2017      Dividendos        Transações de        Adoção       Resultado de      Ações em                   Aumento de           Aquisição            31/12/2018
+                                                          capital com        CPC 48       equivalência      Tesouraria                Capital / Cotas
+                            170.854                  -                       (IFRS 9)      patrimonial                                                                                 189.792
+Br Malls Finance            144.905                  -  acionistas não                                                             -  1.172                 -                          230.500
+SPE Fortuna                                (10.007)     controladores            (108)             17.874
+--- linha 3802
+Letras financeiras                                                         133.079                             187.706
+Fundo de Investimento Itau Special DI (**)
+Fundo de Investimento Itau HIGH GRADE (***)                                 27.524                                       -
+Saldo em Tesouraria                                                         27.524                                       -
+Despesas de auditoria e taxa de administração                                                                           1
+                                                                                    1                               (24)
+                                                                                (23)                           289.243
+--- linha 3827
+Letras financeiras                                                            15.270                                14.813
+Fundo Coral (*)                                                             131.263                                128.713
+Brad RF Crédito Privado Top Banco                                           249.175                                235.658
+Saldo em Tesouraria
+Despesas de auditoria e taxa de administração                                         -                                  312
+                                                                                      2                                      -
+                                                                                  (32)
+--- linha 4098
+Total em 30 de junho de 2019                                               872.728.028               10.404.891
+
+(i) Aumento de capital mediante exercício do plano de opção;
+(ii) Cancelamento de ações em tesouraria.
+
+                                                                                          PÁGINA: 110 de 134
+
+--- linha 4126
+Canada Pension Plan Investment Board(*)
+Dynamo                                              83.612.465             9,6                 83.612.465               9,6
+Blackrock (*)
+Ações em Tesouraria                                 64.953.034             7,4                 64.953.034               7,4
+Diretoria
+Conselho de Administração                           54.964.939             6,3                 54.964.939               6,3
+
+--- linha 4150
+dezembro de 2018) estão destacados como conta redutora do patrimônio líquido, deduzidos
+os efeitos fiscais.
+
+Ações em tesouraria
+Em 30 de junho de 2019, o valor das ações em tesouraria da Companhia é de R$303.256
+dividido em 29.604.000 ações ordinárias pós-desdobramento de ações, mesmo de 31 de
+dezembro de 2018. O correspondente valor de mercado em 30 de junho de 2019 era de
+--- linha 4226
+       Em 22 de março de 2019, foi aprovado o pagamento de juros sobre o capital próprio pela
+       Companhia, nos termos do art. 204 da lei n° 6.404/76 e do art. 32 do Estatuto Social, em
+       caráter definitivo, no valor bruto de R$ 55.000, correspondente a R$ 0,0652335815057568
+       por ação (desconsideradas as ações em tesouraria), sujeito à retenção de 15% de imposto
+       de renda na fonte, exceto para acionistas que comprovadamente não estiverem sujeitos à
+       incidência do tributo, na forma da legislação aplicável. O pagamento foi realizado aos
+       acionistas no dia 31 de maio de 2019.
+--- linha 4863
+Canada Pension Plan Investment Board   ( Unid ad e )      9,6%
+Dynamo                                83.612.465          7,4%                    ( Unid ad e )      0  83.612.465   9,6%
+BlackRock                             64.953.034          6,3%                          0
+Ações em Tesouraria                   54.964.939          3,4%                          0            0  64.953.034   7,4%
+Outros                                29.604.000         73,3%                          0
+Total                                 639.593.590        100,0%                         0            0  54.964.939   6,3%
+                                      872.728.028                                       0
+--- linha 4898
+
+Conselho Fiscal                       0               0,0%                     0                     0  0            0,0%
+
+Ações em Tesouraria                   29.604.000      3,4%                     0                     0  29.604.000   3,4%
+
+Outros Acionistas                     840.057.819     96,3%                    0                     0  840.057.819 96,3%
+
+--- linha 4923
+Dynamo                                83.612.465          7,4%                    ( Unid ad e )      0  83.612.465   9,6%
+BlackRock                             64.953.034          6,3%                          0
+GIC Private Limited                   54.964.939          5,2%                          0            0  64.953.034   7,4%
+Ações em Tesouraria                   45.512.966          2,6%                          0
+Outros                                22.846.504         68,9%                          0            0  54.964.939   6,3%
+Total                                 601.561.574        100,0%                         0
+                                      873.451.482                                       0            0  45.512.966   5,2%
+--- linha 4959
+
+Conselho Fiscal                       0               0,0%                     0                     0  0            0,0%
+
+Ações em Tesouraria                   22.846.504      2,6%                     0                     0  22.846.504   2,6%
+
+Outros Acionistas                     847.953.269     97,1%                    0                     0  847.953.269 97,1%

@@ -1,0 +1,62 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2011 - METISA METALURGICA TIMBOENSE S.A.  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Unidades)                                  31/12/2011
+
+Do Capital Integralizado                               4.212.530
+Ordinárias                                             5.551.953
+Preferenciais                                          9.764.483
+Total
+                                                                   0
+Em Tesouraria                                                4.120
+Ordinárias                                                   4.120
+Preferenciais
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                               PÁGINA: 1 de 62
+
+--- linha 64
+Preferenciais                                          9.764.483
+Total
+                                                                   0
+Em Tesouraria                                                4.120
+Ordinárias                                                   4.120
+Preferenciais
+Total
+--- linha 353
+6.02        Caixa Líquido Atividades de Investimento                                                                           0                                                       -6.430.029
+6.02.01     No Realizável de Longo Prazo                                                                        -20.148.454                        -10.029.384                            365.932
+6.02.03     No Imobilizado                                                                                      -19.050.982                          -9.873.157                        -6.795.961
+6.02.04     Ações em Tesouraria                                                                                                                        -156.227                                    0
+6.03        Caixa Líquido Atividades de Financiamento                                                             -1.097.472                         -3.798.985                      -14.188.619
+6.03.01     Acréscimo (Decréscimo) do Exigível de Longo Prazo                                                     -6.668.032                            333.830                        -2.102.277
+6.03.02     Empréstimos e Financiamentos Obtidos                                                                                                     -4.119.884                       57.795.000
+--- linha 783
+6.02        Caixa Líquido Atividades de Investimento                                                            -20.144.549                        -10.027.001                         -6.536.347
+6.02.01     No realizável de Longo Prazo                                                                        -19.051.021                                                               365.932
+6.02.03     No Imobilizado                                                                                                                           -9.865.155                        -6.902.279
+6.02.04     Ações em Tesouraria                                                                                   -1.093.528                           -161.846                                    0
+6.03        Caixa Líquido Atividades de Financiamento                                                             -6.747.640                                                         -14.211.564
+6.03.01     Acréscimo (Decréscimo) do Exigível de Longo Prazo                                                                                        -3.898.712                        -2.102.277
+6.03.02     Empréstimos e Financiamentos Obtidos                                                                    -592.320                            333.830                       57.795.000
+--- linha 1059
+
+Conforme Reunião de Conselho de Administração, realizada em 10 de dezembro de 2010, foi
+aprovada a aquisição de ações preferenciais escriturais de sua própria emissão, sem redução do
+capital social, para cancelamento ou manutenção em tesouraria e posterior alienação, sendo o
+prazo de até 365 dias, ou seja, até 10 de dezembro de 2011, a preço de mercado. Foram
+adquiridas nesse período o total de 4.120 ações, mantidas em tesouraria, ao preço médio de R$
+27,26.
+--- linha 2176
+       O capital social, em 31 de dezembro de 2011, é composto por 4.212.530 ações ordinárias e
+       5.551.953 ações preferenciais (4.212.530 ações ordinárias e 5.551.953 ações preferenciais, em 31 de
+       dezembro de 2010), totalmente subscrito e integralizado, todas sem valor nominal. A companhia
+       mantém em tesouraria em 31 de dezembro de 2011, 4120 ações preferenciais de sua emissão (500
+       ações em 2010).
+
+       b) Dividendos e juros sobre capital próprio

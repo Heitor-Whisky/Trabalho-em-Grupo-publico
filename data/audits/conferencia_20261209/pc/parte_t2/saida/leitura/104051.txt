@@ -1,0 +1,30 @@
+ITR - Informações Trimestrais - 31/03/2021 - WETZEL S.A.               Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            31/03/2021
+
+Do Capital Integralizado                         686
+Ordinárias                                     1.372
+Preferenciais                                  2.058
+Total
+                                                 107
+Em Tesouraria                                    217
+Ordinárias                                       324
+Preferenciais
+Total
+
+                                                          #Error
+                                                          #Error
+
+                                                                  PÁGINA: 1 de 55
+
+--- linha 55
+Preferenciais                                  2.058
+Total
+                                                 107
+Em Tesouraria                                    217
+Ordinárias                                       324
+Preferenciais
+Total

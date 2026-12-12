@@ -1,0 +1,48 @@
+{
+ "ultimo_documento_anterior": "2026-11-19",
+ "celulas_conferidas": 3164994,
+ "reescritas": 21,
+ "exemplos": [
+  [
+   "BR_CVM_004448",
+   "2026-09-30",
+   "ebit_quarter",
+   96000.0,
+   null
+  ],
+  [
+   "BR_CVM_004448",
+   "2026-09-30",
+   "revenue_quarter",
+   0.0,
+   null
+  ],
+  [
+   "BR_CVM_004448",
+   "2026-09-30",
+   "profit_before_tax_quarter",
+   -1956210000.0,
+   null
+  ],
+  [
+   "BR_CVM_025704",
+   "2020-03-31",
+   "revenue_quarter",
+   1213000.0,
+   -1213000.0
+  ],
+  [
+   "BR_CVM_025704",
+   "2020-03-31",
+   "round7__revenue_quarter",
+   1213000.0,
+   -1213000.0
+  ]
+ ],
+ "ok": false,
+ "reescritas_versoes_fora": 0,
+ "reescritas_por_regra": {
+  "veiculo_20261208": 14425
+ },
+ "contra": "release rodada4_base"
+}

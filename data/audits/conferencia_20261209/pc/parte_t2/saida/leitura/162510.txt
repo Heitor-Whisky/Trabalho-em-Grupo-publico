@@ -1,0 +1,182 @@
+ITR - Informações Trimestrais - 30/09/2026 - ORANJEBTC S.A. - EDUCAÇÃO E INVESTIMENTO  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Unidades)                       30/09/2026
+
+Do Capital Integralizado             146.608.200
+Ordinárias                           146.005.540
+Preferenciais                        292.613.740
+Total
+                                         5.307.220
+Em Tesouraria                          10.701.500
+Ordinárias                             16.008.720
+Preferenciais
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                       PÁGINA: 1 de 80
+
+--- linha 55
+Preferenciais                        292.613.740
+Total
+                                         5.307.220
+Em Tesouraria                          10.701.500
+Ordinárias                             16.008.720
+Preferenciais
+Total
+--- linha 947
+
+ITR - Informações Trimestrais - 30/09/2026 - ORANJEBTC S.A. - EDUCAÇÃO E INVESTIMENTO  Versão : 1
+
+Comentário do DeseNmapgeenshtãoo ativa de tesouraria, mantivemos nossa posição em STRC. Após a volatilidade do
+
+                                   segundo trimestre, a STRC encerrou setembro a US$ 99,35 por ação, voltando a negociar
+                                   próximo do par. Seguimos distinguindo o resultado econômico dos dividendos recebidos e
+--- linha 1081
+                                   va de 3.898 para 3.950 Bitcoin e aumentar o Bitcoin por ação de 2.586 para 2.795 satoshis,
+                                   representando um BTC Yield Bruto de 8,08% no trimestre.
+
+                Bitcoin em Tesouraria e Base de Ações
+
+                Evolução da reserva, ações em base totalmente diluída e recompras | 4T25 a 3T26
+
+--- linha 1329
+métricas contábeis definidas  aporte âncora representa capital próprio investido.
+por IFRS/CPC.
+
+                              Gestão Ativa de Tesouraria
+
+                              Desde o final do primeiro trimestre de 2026, ampliamos nossa atuação em gestão ativa
+                              de tesouraria, com estratégias que buscam gerar resultado financeiro incremental a partir
+--- linha 1395
+                                   como consultora e formadora de mercado do fundo. Essa iniciativa é parte da nossa estratégia
+                                   de inovação financeira, detalhada no capítulo "Construindo a Companhia Bitcoin do Brasil".
+
+                Evolução do Resultado da Gestão Ativa de Tesouraria
+
+                Resultado trimestral e acumulado em 2026
+
+--- linha 1492
+                                   incorporávamos esse resultado gerencialmente ao preço de aquisição divulgado ao mercado
+                                   semanalmente, e por isso ele é excluído do resultado gerencial. A partir do quarto trimestre,
+                                   deixaremos de adotar esse tratamento. Qualquer resultado com derivativos passará a ser
+                                   reconhecido na gestão ativa de tesouraria, o que acreditamos ser mais transparente.
+
+Nota: As informações apresen-        Resultado Líquido                                              2T26             3T26
+tadas nesta conciliação refletem     Resultado de avaliação a valor justo do Bitcoin                - R$ 183.874,60  R$ 518.116,00
+--- linha 1504
+tas e despesas foram agrupados,      Resultado Financeiro                                           -R$ 186,20       R$ 3.768,30
+reclassificados ou ajustados para                                                                   - R$ 896,10      - R$ 4.518,40
+fins analíticos, podendo diferir da  ( = ) Resultado Gerencial                                      R$ 2.169,10      - R$ 1.146,70
+classificação contábil apresenta-                 Resultado da gestão ativa da tesouraria           - R$ 3.065,10    - R$ 3.371,70
+da nas demonstrações financei-                    Despesas e receitas recorrentes com efeito caixa  - R$ 2.653,50    - R$ 2.972,30
+ras. Esses ajustes incluem, entre
+outros, a segregação de itens          Administrativas e gerais                                     - R$ 411,70      - R$ 405,00
+--- linha 2034
+                                                                                                  1.825.499      Patrimônio líquido                               397.883         397.883        397.883         397.883
+                                      9      1.709.895   1.792.352                    1.709.895                  Capital social realizado                      1.726.569       1.726.569      1.726.569       1.726.569
+                                                                                                                 Reserva de capital
+                                             1.711.797   1.804.236                    1.710.854                  Ações em tesouraria                              (79.978)         (4.247)       (79.978)         (4.247)
+                                                                                                                 Prejuízos acumulados                           (550.286)       (423.823)      (550.286)       (423.823)
+Total do ativo                               1.879.503   1.825.498                    1.879.528                  Total do patrimônio líquido                   1.494.188       1.696.382      1.494.188       1.696.382
+
+--- linha 2163
+                                                                                                                                                                                     -                                (117)
+Aumento de capital                        30         -                                -           -            -           -                                        -                -         30  -                    320
+Integralização de capital                                                                                                                                                            -                              (1.313)
+Ações em tesouraria                       822        -                                -           -            -           -                                        -        (1.313)    822        -
+Reserva de capital                                                                                                                                                                                                    (258)
+Prejuízo do período                       -          (117)                            -           -            -           -                                        -        (1.313)    (117)      -
+
+--- linha 2175
+
+Saldo em 31 de dezembro de 2025           410.648    (4.247)                          (12.765)    1.726.569    -           -                                        -  (423.823)        1.696.382  -              1.696.382
+
+Ações em tesouraria                15.3   -          (75.731)                         -           -            -           -                                        -  -                (75.731)   -              (75.731)
+
+Ajustes de avaliação patrimonial          -          -                                -           -            -           -         (1.756)                           -                (1.756)    -              (1.756)
+
+--- linha 2400
+    investimento possui caráter estratégico e de longo prazo, com a Companhia buscando expandir sua
+    posição por meio de estratégias de alavancagem e operações estruturadas.
+
+    Paralelamente à sua atuação como tesouraria, a Companhia reestruturou seu braço educacional. Ao final
+    do exercício de 2025, as operações de ensino presencial foram descontinuadas, dando lugar a um modelo
+    escalável de cursos digitais. Essa nova plataforma educacional mantém a oferta de cursos preparatórios,
+    mas expande seu portfólio para incluir educação financeira, economia e aprofundamento no ecossistema
+--- linha 3010
+          pela 3R Investimentos, e busca refletir a variação do índice OranjeBTC Digital Credit MarketVector
+          Bitcoin Treasury Preferred Equity BRL Hedged Index, composto por ações preferenciais e
+          instrumentos de crédito ("digital credit") emitidos por companhias que mantêm Bitcoin como ativo de
+          tesouraria, com proteção cambial (hedge) da exposição em dólares norte-americanos para o Real. O
+          fundo prevê a distribuição mensal de rendimentos aos cotistas. No terceiro trimestre de 2026, a
+          Companhia subscreveu cotas do ETF DIGY11 em operações primárias e realizou negociações no
+          mercado secundário, detendo, em 30 de setembro de 2026, 2.599.321 cotas, equivalentes a R$
+--- linha 3374
+      No período de nove meses findo em 30 de setembro de 2026, a Companhia reconheceu despesa de
+      ajuste a valor justo (AVJ) no montante total de R$ 103.994 registrada na demonstração do resultado,
+      vide Nota 19, composta por: (i) R$ 94.889 referentes à variação do valor justo dos Bitcoin mantidos
+      em tesouraria no período; e (ii) R$ 9.105 referentes à mensuração a valor justo dos 200 Bitcoin
+      entregues ao debenturista por ocasião da liquidação antecipada das debêntures conversíveis em 10
+      de junho de 2026.
+
+--- linha 3396
+para trimestre findo em 30 de setembro de 2026
+(Valores expressos em milhares de Reais, exceto quando indicado de outra forma)
+
+(ii) Do total de Bitcoin mantidos em tesouraria pela Companhia em 30 de setembro de 2026, a quantidade
+    de 2.013,29838 Bitcoin encontra-se restrita de movimentação, vinculada em garantia a operações de
+    financiamento, conforme segue:
+
+--- linha 3586
+
+Os recursos captados na primeira tranche foram integralmente destinados à aquisição de ações
+preferenciais da Strategy Inc. ("STRC"). Os recursos adicionais captados foram destinados à aquisição de
+Bitcoin e à recompra para a tesouraria das próprias ações ordinárias emitidas pela Companhia e funcionam
+como um empréstimo-ponte até a liquidação da 3ª (terceira) Debênture emitida pela Companhia, liquidada
+em 1º de setembro de 2026, conforme item (b) desta nota. Após o recebimento desses recursos, a
+Companhia amortizou parcialmente o principal do empréstimo junto à Maple, reduzindo o saldo de principal
+--- linha 3886
+
+          O capital social realizado da Companhia é de R$ 397.883, representado por 292.613.740 ações escriturais
+          e sem valor nominal. Em 4 de setembro de 2026, o Conselho de Administração aprovou o cancelamento
+          de 22.000.000 ações ordinárias e 3.000.000 ações preferenciais classe A mantidas em tesouraria, sem
+          redução do capital social (vide item "Ações em Tesouraria"). Deste total, 146.608.200 são ações ordinárias
+          (ON) e 146.005.540 são ações preferenciais (PN). As ações preferenciais dividem-se em duas classes
+          com características específicas:
+--- linha 3911
+          operações de reorganização societária e incorporação, refletindo o valor econômico agregado à
+          Companhia.
+
+15.3 Ações em Tesouraria
+
+          Em 14 de julho de 2026, no âmbito do plano de negociação de ações de própria emissão aprovado em 1º
+          de outubro de 2025, a Companhia adquiriu 3.926.667 ações ordinárias de sua própria emissão (OBTC3)
+--- linha 3923
+
+          Em 4 de setembro de 2026, o Conselho de Administração aprovou, em uma única deliberação: (i) o
+          cancelamento, sem redução do capital social, de 22.000.000 ações ordinárias e 3.000.000 ações
+          preferenciais resgatáveis classe A mantidas em tesouraria; (ii) o encerramento integral do plano de
+          negociação de ações de própria emissão aprovado em 1º de outubro de 2025; e (iii) um novo plano de
+          negociação de ações de própria emissão, nos termos da Resolução CVM nº 77/2022, que autoriza a
+          recompra de até 14.000.000 ações ordinárias e até 2.500.000 ações preferenciais resgatáveis classe A,
+--- linha 3933
+
+          Após o cancelamento, o capital social passou a ser representado por 146.608.200 ações ordinárias,
+          146.005.500 ações preferenciais classe A e 40 ações preferenciais classe B, das quais permaneceram em
+          tesouraria 56.767 ações ordinárias e 10.701.500 ações preferenciais classe A, e em circulação
+          146.551.433 ações ordinárias e 135.304.000 ações preferenciais classe A.
+
+          Em 6 de setembro de 2026, já no âmbito do novo plano de negociação, a Companhia adquiriu 3.861.453
+--- linha 3957
+para trimestre findo em 30 de setembro de 2026
+(Valores expressos em milhares de Reais, exceto quando indicado de outra forma)
+
+          Em 30 de setembro de 2026, a Companhia mantinha em tesouraria 5.307.220 ações ordinárias e
+          10.701.500 ações preferenciais classe A, registradas ao custo total de R$ 79.978. Adicionalmente, a
+          OranjeBTC possui uma opção de compra sobre as demais 135,3 milhões de ações PN A por
+          aproximadamente R$ 3.700.

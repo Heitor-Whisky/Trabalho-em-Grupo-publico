@@ -1,0 +1,22 @@
+"""Mostra a diferença estrutural do calculation_json de uma célula entre a rodada4 e a rodada5. Uso: diff_celula.py <lado> <companhia> <data> <variavel>"""
+import json, sys
+import polars as pl
+lado, cia, data, var = sys.argv[1:5]
+def le(r):
+    p = f"C:/motor_execucoes/vivo_{r}/{lado}/reintegrado/partitions/{cia}.parquet"
+    d = pl.read_parquet(p).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).filter((pl.col("reference_date") == data) & (pl.col("variable") == var))
+    return d.row(0, named=True)
+a, b = le("rodada4"), le("rodada5")
+for k in a:
+    if k != "calculation_json" and str(a[k]) != str(b.get(k)):
+        print("COL", k, "|", str(a[k])[:300], "=>", str(b.get(k))[:300])
+def walk(x, y, path=""):
+    if isinstance(x, dict) and isinstance(y, dict):
+        for k in sorted(set(x) | set(y)):
+            walk(x.get(k, "<ausente>"), y.get(k, "<ausente>"), f"{path}.{k}")
+    elif isinstance(x, list) and isinstance(y, list) and len(x) == len(y):
+        for i, (u, v) in enumerate(zip(x, y)):
+            walk(u, v, f"{path}[{i}]")
+    elif x != y:
+        print("JSON", path, "|", json.dumps(x, ensure_ascii=False)[:250], "=>", json.dumps(y, ensure_ascii=False)[:250])
+walk(json.loads(a["calculation_json"] or "{}"), json.loads(b["calculation_json"] or "{}"))
