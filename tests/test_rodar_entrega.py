@@ -39,9 +39,3 @@ def test_refuses_an_existing_output_and_unknown_steps(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="passo desconhecido"):
         R.main([str(chain(tmp_path, [step])), "--desde", "x"])
 
-
-def test_the_v15_5_chain_lists_existing_scripts():
-    root = SCRIPT.parents[1]
-    c = R.load(root / "data/audits/didatico_v15_5_20261028/cadeia_v15_5.json")
-    scripts = [a for p in c["passos"] for a in p["comando"] if a.endswith(".py")]
-    assert scripts and all((root / s).exists() for s in scripts if "manifesto_estimacao" not in s and "selar_entrega" not in s)

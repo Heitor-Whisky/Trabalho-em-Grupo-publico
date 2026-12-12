@@ -1,7 +1,7 @@
 """v15.5 (review of 28/10/2026): the tracked documentation has no broken relative link and points to the current delivery of the catalog.
 
-Links are checked against the tracked files (git ls-files), as in a fresh clone. HISTORICAL lists the preserved v14 records whose
-links point to scripts removed by the cleanup of 24/10/2026 (they stay in the git history; data/audits/README.md says so); LOCAL_ONLY
+Links are checked against the tracked files (git ls-files), as in a fresh clone. ARCHIVED (docs/operacao/PASTAS_ARQUIVADAS.txt) lists
+what the reorganization of 12/12/2026 took out of master, kept in the git history and in the tag arquivo-pre-reorganizacao; LOCAL_ONLY
 lists artifacts kept out of git on purpose (the panel workbook, gitignored, and a CVM source package); the evidence files of the
 independent audits (EVIDENCE) stay on the machine, only their reports are tracked.
 """
@@ -14,9 +14,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-HISTORICAL = ("data/exports/mestrado_didatico_v14_20261019/", "data/exports/mestrado_didatico_v14_1_20261019/", "data/audits/formacao_v14_20261019/",
-              "data/audits/formacao_v14_1_20261019/", "data/audits/v14_1_20261019/")
-LOCAL_ONLY = {"PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx", "data/audits/contabilidade_v13_20261018/sinqia/fontes/112664.zip"}
+LOCAL_ONLY = {"PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx"}
+# reorganization of 12/12/2026: folders and files taken out of master, kept in the git history and in the tag arquivo-pre-reorganizacao;
+# preserved documents (v17, registries) still link to them
+ARCHIVED = tuple(l.strip() for l in (ROOT / "docs/operacao/PASTAS_ARQUIVADAS.txt").read_text("utf8").splitlines() if l.strip() and not l.startswith("#"))
 EVIDENCE = "data/audits/auditoria_independente_"  # the reports are tracked (v15.5); the evidence files of each audit stay on the machine
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 
@@ -39,13 +40,14 @@ def tracked():
 def test_no_broken_relative_link(tracked):
     files, folders = tracked
     broken = []
-    for f in sorted(x for x in files if x.endswith(".md") and not x.startswith(HISTORICAL)):
+    for f in sorted(x for x in files if x.endswith(".md")):
         for m in LINK.finditer((ROOT / f).read_text("utf8", errors="replace")):
             target = m.group(1).split("#")[0]
             if not target or re.match(r"^[a-z]+:", target):
                 continue
             path = posixpath.normpath(posixpath.join(posixpath.dirname(f), target))
-            if path not in files and path not in folders and path not in LOCAL_ONLY and not path.startswith(EVIDENCE):
+            archived = path.startswith(ARCHIVED) or (path + "/").startswith(ARCHIVED)
+            if path not in files and path not in folders and path not in LOCAL_ONLY and not path.startswith(EVIDENCE) and not archived:
                 broken.append(f"{f} -> {target}")
     assert not broken, broken
 

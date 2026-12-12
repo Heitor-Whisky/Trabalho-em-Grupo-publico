@@ -1,27 +1,15 @@
 # Exportações
 
+A release vigente é a do painel vivo (rodada5 em 12/12/2026), em `data/live` no computador (fora do git), aberta por `Fundamentals("latest")`. No git ficam a âncora v17 e o que o código ainda lê.
+
 | Pasta | Conteúdo |
 |---|---|
-| `v17_20261030` | **Painel contábil vigente** (19.229 observações de 429 companhias): o v16.2 com a política de escopo, as regras de zerados, as correções de escala e a conta 2.03.09 |
-| `v16_2_20261030` | Painel contábil v16.2, preservado (19.229 observações de 429 companhias; mais 7 entradas de equivalência individual estendidas aos fluxos e a entrada nova da Raia Drogasil 1T16; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v16_2.xlsx` na raiz, fora do git); política, rodada e comparador em [data/audits/v16_2_20261030](../audits/v16_2_20261030/LEIA_ME.md) |
-| `mestrado_didatico_v17_20261030` | **Base didática vigente**, congelada (11.768 observações de 352 companhias, ampliado 11.519, mercado 9.518) |
-| `mestrado_didatico_v17_fco_antes_ponte_20261030` | A mesma base com os valores antigos do FCO, para a robustez `sem_cfo_ponte` |
-| `mestrado_didatico_v16_2_20261030` | Base didática v16.2, preservada (11.762 observações de 352 companhias; ampliado 11.500, mercado 9.510; período principal desde 2012). [LEIA_ME](mestrado_didatico_v16_2_20261030/LEIA_ME_BASE_DIDATICA_V16_2.md) |
-| `v16_1_20261029` | Painel contábil v16.1, preservado (19.229 observações de 429 companhias; 12 entradas de equivalência individual estendidas aos fluxos; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v16_1.xlsx` na raiz, fora do git); política, rodada e comparador em [data/audits/v16_1_20261029](../audits/v16_1_20261029/LEIA_ME.md) |
-| `mestrado_didatico_v16_1_20261029` | Base didática v16.1, preservada (11.762 observações de 352 companhias; ampliado 11.498, mercado 9.508); a trava da v16.2 compara contra ela. [LEIA_ME](mestrado_didatico_v16_1_20261029/LEIA_ME_BASE_DIDATICA_V16_1.md) |
-| `v16_20261028` | Painel contábil v16, preservado (19.229 observações de 429 companhias, com a Rumo Logística; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v16.xlsx` na raiz, fora do git); rodada e comparador em [data/audits/v16_20261028](../audits/v16_20261028/LEIA_ME.md) |
-| `mestrado_didatico_v16_20261028` | Base didática v16, preservada (11.762 observações de 352 companhias; ampliado 11.495, mercado 9.505; Rumo Logística, correções do motor e comparativos zerados); a trava da v16.1 compara contra ela. [LEIA_ME](mestrado_didatico_v16_20261028/LEIA_ME_BASE_DIDATICA_V16.md) |
-| `v15_1_20261026` | Painel contábil v15.1, preservado, o das bases v15.1 a v15.5 (19.217 observações de 428 companhias; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx` na raiz); rodada em [data/audits/v15_1_20261026](../audits/v15_1_20261026/LEIA_ME.md) |
-| `mestrado_didatico_v15_5_20261028` | Base didática v15.5, preservada (11.762 observações de 351 companhias; ampliado 11.490, mercado 9.498; beta das sucessões e crescimento irregular corrigidos; período principal desde 2012); a trava da v16 compara contra ela. [LEIA_ME](mestrado_didatico_v15_5_20261028/LEIA_ME_BASE_DIDATICA_V15_5.md) |
-| `mestrado_didatico_v15_4_20261028` | Base didática v15.4, preservada (os dados da v15.3, com o dicionário e a documentação da versão do documento da observação corrigidos); a trava da v15.5 compara contra ela. [LEIA_ME](mestrado_didatico_v15_4_20261028/LEIA_ME_BASE_DIDATICA_V15_4.md) |
-| `mestrado_didatico_v15_3_20261027` | Base didática v15.3, preservada (as 11.762 observações da v15.2, com a escala do valor de mercado de 8 linhas corrigida e o B/M winsorizado das 5 datas afetadas); a trava da v15.4 compara contra ela. [LEIA_ME](mestrado_didatico_v15_3_20261027/LEIA_ME_BASE_DIDATICA_V15_3.md) |
-| `mestrado_didatico_v15_2_20261026` | Base didática v15.2, preservada (as 11.762 observações da v15.1, com o calendário civil no Gretl, marcas e documentação da v15.2); a trava da v15.3 compara contra ela. [LEIA_ME](mestrado_didatico_v15_2_20261026/LEIA_ME_BASE_DIDATICA_V15_2.md) |
-| `mestrado_didatico_v15_1_20261026` | Base didática v15.1, preservada (11.762 observações de 351 companhias; ampliado 11.496, mercado 9.501); a trava da v15.2 compara contra ela. [LEIA_ME](mestrado_didatico_v15_1_20261026/LEIA_ME_BASE_DIDATICA_V15_1.md) |
-| `v15_20261024` | Painel contábil v15, entrega anterior preservada (19.217 observações de 428 companhias); o release e o comparador da v15.1 comparam contra ela; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx` |
-| `mestrado_didatico_v15_20261025` | Base didática v15, entrega anterior preservada (11.744 observações de 351 companhias; ampliado 11.458, mercado 9.443); a trava e a comparação de resultados da v15.1 comparam contra ela. [LEIA_ME](mestrado_didatico_v15_20261025/LEIA_ME_BASE_DIDATICA_V15.md) |
-| `v14_1_20261019` | Painel contábil v14.1 (19.211 observações de 428 companhias); o release e o comparador da v15 comparam contra ela; registro em [data/audits/v14_1_20261019](../audits/v14_1_20261019/LEIA_ME.md) |
-| `mestrado_didatico_v14_1_20261019` | Base didática v14.1, preservada (11.124 observações de 346 companhias; ampliado 10.891, mercado 9.002); a trava da v15 compara contra ela. [LEIA_ME](mestrado_didatico_v14_1_20261019/LEIA_ME_BASE_DIDATICA_V14_1.md) |
+| `v17_20261030` | Painel contábil da âncora v17 (19.229 observações de 429 companhias) |
+| `mestrado_didatico_v17_20261030` | **Base didática vigente** no git, a âncora v17, congelada (11.768 observações de 352 companhias, ampliado 11.519, mercado 9.518). [LEIA_ME](mestrado_didatico_v17_20261030/LEIA_ME_BASE_DIDATICA_V17.md) |
+| `mestrado_didatico_v17_fco_antes_ponte_20261030` | A mesma base com os valores antigos do FCO, para a robustez `sem_cfo_ponte` (no computador) |
+| `mestrado_didatico_v16_2_20261030` | Base didática v16.2, que o preparo da base vigente lê (`base_rodada.json`). [LEIA_ME](mestrado_didatico_v16_2_20261030/LEIA_ME_BASE_DIDATICA_V16_2.md) |
+| `v15_20261024`, `v16_20261028` | Manifestos dos painéis v15 e v16, que o código do motor ainda lê (`marketdata/live/market.py`, `release.py`, `update.py`, `fundamentals/release.py`); saem quando o código deixar de ler |
 
-As pastas `v12_20261017`, `v13_20261018`, `v14_20261019`, `mestrado_didatico_v12_20261017`, `mestrado_didatico_v12_1_20261017`, `mestrado_didatico_v12_2_20261017`, `mestrado_didatico_v12_3_20261018`, `mestrado_didatico_v12_4_20261018`, `mestrado_didatico_v13_20261018` e `mestrado_didatico_v14_20261019` não são entregas: guardam só os arquivos (a base principal, o painel e, na `v14_20261019`, a configuração e as orientações do release) que as travas e os geradores da v14.1 e da v15 e a cadeia de `extends` dos exemplos leem como versão anterior.
+As outras exportações v12 a v16.2 saíram do master na reorganização de 12/12/2026 e estão na tag `arquivo-pre-reorganizacao` ([lista](../../docs/operacao/PASTAS_ARQUIVADAS.txt)).
 
-A seleção das 429 companhias do painel v16 é `data/research/round19/selecao_v16.parquet` (a de 428 companhias, `data/research/round17/selecao_v12.parquet`, lida pelas rodadas da v14.1, da v15 e da v15.1, mais a Rumo Logística) ([universo](../../docs/pesquisa/UNIVERSO.md)).
+A seleção das 429 companhias é `data/research/round19/selecao_v16.parquet` ([universo](../../docs/pesquisa/UNIVERSO.md)).

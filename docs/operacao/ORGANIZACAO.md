@@ -12,10 +12,10 @@
 | `data/raw`, `data/generations`, `data/current.json` | Fontes e geração operacional | Ponteiro define a geração ativa |
 | `data/research` | Insumos compartilhados da pesquisa | Não apagar por idade; [índice](../../data/research/README.md) |
 | `data/exports` | Painel e base da entrega | Bases canônicas com manifestos; [índice](../../data/exports/README.md) |
-| `data/audits` | Uma pasta por release e etapa, com configurações, rodadas e travas | [Índice](../../data/audits/README.md) |
+| `data/audits` | Uma pasta por etapa: regras curadas, registros, conferências, cadeia da base viva e âncora v17 | [Índice](../../data/audits/README.md) |
 | `data/work/ativo` | Rascunhos e trabalhos temporários | Um diretório identificado por tarefa |
 | `.git`, `.github`, `.streamlit`, `.vscode`, `*.egg-info` | Versionamento, CI, tema e integração do ambiente | Não tratar como lixo |
-| Excel na raiz | `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx` (fora do git, refeito pelo exportador) e `BASE_ESTUDO_MESTRADO_v17.xlsx` (entrega vigente); `PAINEL_FUNDAMENTOS_MESTRADO_v16_1.xlsx` (fora do git) e `BASE_ESTUDO_MESTRADO_v16_1.xlsx` (v16.1, preservada); `PAINEL_FUNDAMENTOS_MESTRADO_v16.xlsx` (fora do git) e `BASE_ESTUDO_MESTRADO_v16.xlsx` (v16, preservada); `PAINEL_FUNDAMENTOS_MESTRADO_v15_1.xlsx` e `BASE_ESTUDO_MESTRADO_v15_5.xlsx` (painel v15.1 e base v15.5, preservados); `BASE_ESTUDO_MESTRADO_v15_4.xlsx`, `BASE_ESTUDO_MESTRADO_v15_3.xlsx`, `BASE_ESTUDO_MESTRADO_v15_2.xlsx` e `BASE_ESTUDO_MESTRADO_v15_1.xlsx` (bases v15.4 a v15.1, preservadas); `PAINEL_FUNDAMENTOS_MESTRADO_v15.xlsx` e `BASE_ESTUDO_MESTRADO_v15.xlsx` (entrega anterior); `BASE_ESTUDO_MESTRADO_v14_1.xlsx` (planilha de leitura da v14.1); `Base_Referencia_B3_CVM_2011_2025*.xlsx` (planilhas de referência; a revisada é citada pela política do `data/research/round5`) | Caminhos assinados em receitas; acesso amigável pela entrega |
+| Excel na raiz | `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx` (fora do git, refeito pelo exportador) e `BASE_ESTUDO_MESTRADO_v17.xlsx` (âncora v17). As planilhas e manifestos v14.1 a v16.2 saíram do master em 12/12/2026 (tag `arquivo-pre-reorganizacao`); no computador podem existir cópias fora do git | Caminhos assinados em receitas; acesso amigável pela entrega |
 
 O ambiente Python é o Anaconda P314 ([dependências](DEPENDENCIAS_P314.md)).
 
@@ -57,6 +57,10 @@ Uma conferência roda o motor sobre partições de uma rodada para medir uma reg
   - `tarefa(modulo, funcao, argumentos)` roda qualquer função importável num processo novo (uma companhia por processo, para a memória voltar ao sistema);
   - `comparar_celulas(a, b)` compara duas saídas lendo só as chaves e as colunas comparadas, nunca `calculation_json`.
 - **Não faça:** `apply_contract(frame.clone(), ...)` com a partição guardada numa variável, vários contratos ou companhias no mesmo processo, `pl.read_parquet` de uma partição inteira para comparar poucas colunas.
+
+## Retenção no repositório (reorganização de 12/12/2026)
+
+Regra igual para toda pasta de `data/`: fica no master o que for (1) dado curado ou registro que as regras citam, (2) insumo que o motor, a leitura, as conferências, o CI ou o preparo da base leem, (3) a âncora v17, ou (4) a release vigente e a anterior imediata. O resto sai do master, sem reescrever o histórico: continua no git e na tag `arquivo-pre-reorganizacao` ([lista do que saiu](PASTAS_ARQUIVADAS.txt); para ler, `git show arquivo-pre-reorganizacao:<caminho>`). Uma pasta que fica só porque um leitor antigo ainda a cita sai quando o leitor mudar. Antes de tirar uma pasta, procure o nome dela no código, nas configurações da rodada vigente, no `base_rodada.json` da base vigente e no CI; o mapa do computador de 12/12/2026 fez essa busca para todas.
 
 ## Por que os dados assinados não são movidos
 
