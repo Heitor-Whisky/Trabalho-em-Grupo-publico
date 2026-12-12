@@ -1037,14 +1037,17 @@ def _withdrawn_cells(wrong: pl.DataFrame, withdrawn: list) -> pl.Series:
     return wrong.select(cites("component_documents", gone) | (cites("component_documents@novo", replacing) & ~cites("component_documents", replacing))).to_series()
 
 
+LINEAGE_MARK_COLUMNS = ("calculation_json", "formula", "calculation_route", "calculation_warnings", "reasons", "hypotheses_json", "component_documents")  # where a rule's marks are (R5e, 12/12/2026)
+
+
 def _lineage_text(old: pl.DataFrame, new: pl.DataFrame, recipes: Optional[pl.DataFrame]) -> pl.DataFrame:
-    """Per cell (company_id, reference_date, variable), its lineage as one text for the marks of the rules (rules.MARKS): the new run's calculation_json, the documents of
-    the cell on both sides and the rows of the run's integration receipt (integration_recipe_changes) for that cell."""
+    """Per cell (company_id, reference_date, variable), its lineage as one text for the marks of the rules (rules.MARKS): the new run's LINEAGE_MARK_COLUMNS (the rules of
+    08-09/12/2026 write their codes in formula, calculation_route, calculation_warnings, reasons and hypotheses_json, not in calculation_json), the documents of the cell on both sides and the rows of the run's integration receipt (integration_recipe_changes) for that cell."""
     key = ["company_id", "reference_date", "variable"]
     text = lambda frame: frame.select(*key, pl.concat_str([pl.col(c).cast(pl.String) if not frame.schema[c].is_nested() else pl.col(c).list.join(" ")
                                                           for c in frame.columns if c not in key], separator=" ", ignore_nulls=True).alias("_texto"))
     parts = [text(frame) for frame in (old.select(*key, *[c for c in ("component_documents",) if c in old.columns]),
-                                         new.select(*key, *[c for c in ("calculation_json", "component_documents") if c in new.columns])) if frame.width > len(key)]
+                                         new.select(*key, *[c for c in LINEAGE_MARK_COLUMNS if c in new.columns])) if frame.width > len(key)]
     if recipes is not None and recipes.height:
         parts.append(text(recipes.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).cast({c: pl.String for c in recipes.columns if c not in key and not recipes.schema[c].is_nested()})))
     if not parts:
@@ -1067,7 +1070,7 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
     with_marks = any(rule_files.marked(r) for r in rules or [])
     columns = ["company_id", "reference_date", "variable", "value", "result_available_from"] + (["component_documents"] if withdrawn or (with_marks and "component_documents" in both_schemas) else []) + \
         (["accepted_series_source_scopes"] if rules and "accepted_series_source_scopes" in both_schemas else [])
-    new_columns = columns + (["calculation_json"] if with_marks and "calculation_json" in new_schema else [])
+    new_columns = columns + ([c for c in LINEAGE_MARK_COLUMNS if c in new_schema and c not in columns] if with_marks else [])
     receipt = pl.scan_parquet(recipes) if with_marks and recipes is not None and Path(recipes).exists() else None
     sources = {s for r in rules or [] for spec in r.get("derivadas", {}).values() for s in spec["fontes"]}
     named = lambda names: sorted(sources | {n for n in names if rule_files.rule_of(n, rules, "variaveis", rule_files.ANY_MARK) or any(rule_files.derived_spec(n, r, "variaveis") for r in rules)})
@@ -1084,7 +1087,7 @@ def rewrite_gate(old_path: Path, old_documents: str, new_path: Path, rules: Opti
             pick = lambda frame: frame.filter(pl.col("variable").is_in(sought))
             found = receipt.filter(pl.col("company_id").is_in(part)).collect() if receipt is not None else None
             marks = rule_files.lineage_marks(_lineage_text(pick(old), pick(new), pick(found) if found is not None and "variable" in found.columns else None), rules)
-            new = new.drop("calculation_json", strict=False)
+            new = new.drop([c for c in LINEAGE_MARK_COLUMNS if c not in columns], strict=False)
         wrong = rewrite_violations(old, new, last_known)
         if withdrawn and wrong.height:
             mask = _withdrawn_cells(wrong, withdrawn)

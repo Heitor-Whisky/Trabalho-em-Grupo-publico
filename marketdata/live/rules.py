@@ -25,7 +25,8 @@ covered by a rule in that cell (its own cell changed, or, for a derived one, a s
 core_internal_gap_variables, for example) follow it (summary_changes).
 
 - ``marcas`` (optional): texts of the cell's own lineage that name the rule's mechanism (a cause or decision code such as ``route_conflict_accumulated_route``, a
-  document number): the calculation of the new run (calculation_json), the documents of the cell on either side (component_documents) and the run's integration receipt
+  document number): the calculation of the new run (update.LINEAGE_MARK_COLUMNS: calculation_json, formula, calculation_route, calculation_warnings, reasons,
+  hypotheses_json), the documents of the cell on either side (component_documents) and the run's integration receipt
   (integration_recipe_changes). A rule with marks covers a cell only when its name matches and one of the marks is in that lineage, and it is tried before the rules
   without marks: several rules decided on the same day change the same names (``*_ttm``), and the receipt must count each cell under the rule that changed it, not the
   first whose pattern matches. A derived cell of a rule with marks needs a source cell carrying the same marks; a panel column follows its lineage cell, row by row.

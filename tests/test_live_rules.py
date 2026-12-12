@@ -383,7 +383,7 @@ def test_the_rewrite_gate_counts_each_cell_under_the_rule_whose_marks_its_lineag
     old = pl.DataFrame({**key, "value": [1.0, 2.0, 3.0, 4.0], "result_available_from": [None] * 4, "component_documents": [["1"], ["2"], ["3"], ["4"]]},
                        schema_overrides={"result_available_from": pl.String})
     old.write_parquet(tmp_path / "old.parquet")
-    new = old.with_columns(pl.col("value") + 1, pl.Series("calculation_json", ['{"decision": "route_conflict_accumulated_route"}', "{}", "{}", "{}"]),
+    new = old.with_columns(pl.col("value") + 1, pl.Series("calculation_json", ["{}"] * 4), pl.Series("reasons", [["route_conflict_accumulated_route"], [], [], []]),
                            pl.Series("component_documents", [["1"], ["2"], ["3"], ["162721"]]))
     new.write_parquet(tmp_path / "new.parquet")
     # C lost its mark in the final cell: the integration receipt keeps it
