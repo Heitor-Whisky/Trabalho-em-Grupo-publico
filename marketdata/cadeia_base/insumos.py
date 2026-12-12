@@ -111,7 +111,10 @@ class Vigia:
     def vigiado(self, path) -> bool:
         p = _norm(path)
         inside = lambda roots: any(p == d or p.startswith(d + "/") for d in roots)
-        return inside(self.watched) or (inside([self.engine]) and not inside([self.root]))
+        if inside(self.watched):
+            return True
+        # no motor e no projeto ao mesmo tempo: vale a pasta mais funda (projeto dentro do motor = código; motor dentro do projeto = dado)
+        return inside([self.engine]) and (not inside([self.root]) or len(self.engine) > len(self.root))
 
     def ver(self, via: str, path) -> None:
         if not self.ativa or path is None or isinstance(path, int):
