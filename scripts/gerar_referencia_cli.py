@@ -17,7 +17,7 @@ CLI = ROOT / "marketdata/cli.py"
 TARGET = ROOT / "docs/operacao/CLI.md"
 
 RESEARCH = ["research", "prepare-research", "regenerate-derived", "reintegrate", "audit-gaps", "audit-continuity", "staging-copy", "staging-remove",
-            "release-panel", "deliver-panel", "formation", "prepare-estimation", "quality-gate", "estimate", "conferir"]
+            "release-panel", "deliver-panel", "formation", "prepare-estimation", "cadeia-base", "quality-gate", "estimate", "conferir"]
 EXTRACTOR = ["consulta", "estudo", "fontes", "atualizar", "extract", "export-snapshot", "reported-query", "reference"]
 LOCAL = ["gui", "status", "validate", "rebuild-local", "update", "download-cvm", "download-b3", "build-financials", "build-prices", "build-fundamentals"]
 GROUPS = [("Pesquisa, na ordem de uma versão", RESEARCH), ("Extrator", EXTRACTOR), ("Geração local e interface", LOCAL)]
@@ -31,6 +31,7 @@ NOTES = {
     "release-panel": "Entrega uma versão do painel largo a partir do painel anterior e das rodadas, com a configuração (`marketdata/services/panel_release.py`). Compara cada coluna das chaves anteriores por companhia e para em mudança sem causa ou em falha na trava de lacunas. Com `quality_gate` na configuração, roda o portão sobre a entrega.",
     "formation": "Monta o painel de formação: datas comuns, instrumento, liquidez e retorno do trimestre seguinte, usando só informação datada até a formação (`marketdata/services/formation_panel.py`).",
     "prepare-estimation": "Prepara a base didática de um painel congelado por uma configuração achatada, sem `extends` (`examples/prepare_didactic_panel_*.json`). Filtra, winsoriza e grava a saída declarada; não escolhe regressoras por significância. Saída existente com outro conteúdo é recusada.",
+    "cadeia-base": "A cadeia da base de uma rodada no pacote (`marketdata/cadeia_base`), configurada por um JSON (`config/cadeia_base/<rodada>.json`): preflight, células do painel, formação, camadas, configuração da base, trava e cópia, na ordem de `plano`. Cada etapa declara seus insumos e grava em `<recibos>/aberturas/<etapa>.csv` o que leu; abrir arquivo de dados fora da lista interrompe a etapa, salvo com `--so-registrar`, que só lista. As etapas `formation` e `prepare-estimation` rodam pelos próprios comandos, com a configuração que a cadeia grava.",
     "quality-gate": "Só confere; nenhum dado muda. Grava `qualidade.json` e as tabelas dos casos em `--saida`. Cada checagem dá `ok`, `alerta` ou `falha`; com `--exigir`, o comando sai com erro numa `falha`.",
     "estudo": "Cria, prepara, estima e lê um estudo sobre um release fixado, com indicadores novos como regressoras e a declaração travada antes do resultado.",
     "atualizar": "A rodada contábil como um comando: prepara insumos e configurações, roda com o vigia de memória e compara com a v17. `capitalizacao` aplica as partes A, B e C da capitalização única com as regras de `data/live/capitalizacao` ([ATUALIZACAO.md](ATUALIZACAO.md)).",
