@@ -1,0 +1,59 @@
+"""R5c: prova documental das células mudadas por rota: as linhas dos documentos que cada rodada leu, com valor, período e documento.
+
+Uso: python r5c_prova.py <celulas_reatribuidas.parquet> <amostra_conflito_rotas.csv> <saida>
+Para cada célula (as 8 da amostra do conflito de rotas e os 18 TTM do PIT sem aviso de regra), lê canonical_components da rodada4 e da rodada5
+(partições finais do PIT) e procura cada canonical_id nas contas candidatas da rodada5 (insumos/current, basic e legacy_candidate_accounts_v17).
+Grava as linhas lidas (documento, conta, período, valor) e um resumo por célula. Só lê; escreve em <saida>.
+"""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+
+R4, R5 = Path("C:/motor_execucoes/vivo_rodada4"), Path("C:/motor_execucoes/vivo_rodada5")
+CONTAS = [R5 / "insumos" / f"{k}_candidate_accounts_v17.parquet" for k in ("current", "basic", "legacy")]
+COLS_CONTA = ["canonical_id", "document_key", "document_type", "filing_version", "filing_date", "statement_type", "consolidated", "account_code", "account_name",
+              "start_date", "end_date", "exercise_order", "analytic_value", "source_csv", "source_row"]
+
+
+def celula(raiz, cia, data, var):
+    d = (pl.read_parquet(raiz / "pit" / "reintegrado" / "partitions" / f"{cia}.parquet",
+                         columns=["reference_date", "variable", "value_decimal", "calculation_route", "canonical_components", "component_documents"])
+         .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).filter((pl.col("reference_date") == data) & (pl.col("variable") == var)))
+    return d.row(0, named=True) if d.height else None
+
+
+def main():
+    m = pl.read_parquet(sys.argv[1])
+    amostra = pl.read_csv(sys.argv[2], infer_schema=False).select("company_id", "reference_date", "variable").with_columns(pl.lit("amostra_conflito_rotas").alias("grupo"))
+    ttm18 = (m.filter((pl.col("lado") == "pit") & (pl.col("regra_final") == "sem_marca") & (pl.col("calculation_route_r5") != "cross_row_panel_ratio"))
+             .select("company_id", "reference_date", "variable").with_columns(pl.lit("ttm_sem_aviso").alias("grupo")))
+    alvo = pl.concat([amostra, ttm18])
+    saida = Path(sys.argv[3])
+    saida.mkdir(parents=True, exist_ok=True)
+    ids, cels = set(), []
+    for r in alvo.iter_rows(named=True):
+        a, b = celula(R4, r["company_id"], r["reference_date"], r["variable"]), celula(R5, r["company_id"], r["reference_date"], r["variable"])
+        cels.append((r, a, b))
+        for x in (a, b):
+            ids |= set((x or {}).get("canonical_components") or [])
+    contas = pl.concat([pl.scan_parquet(p).filter(pl.col("canonical_id").is_in(sorted(ids))).select(COLS_CONTA).collect() for p in CONTAS if p.exists()]).unique("canonical_id")
+    linhas, resumo = [], []
+    for r, a, b in cels:
+        for rodada, x in (("rodada4", a), ("rodada5", b)):
+            comp = (x or {}).get("canonical_components") or []
+            sel = contas.filter(pl.col("canonical_id").is_in(comp)).sort("end_date", "start_date")
+            for c in sel.iter_rows(named=True):
+                linhas.append({"grupo": r["grupo"], "company_id": r["company_id"], "reference_date": r["reference_date"], "variable": r["variable"], "rodada": rodada,
+                               **{k: (str(v) if v is not None else None) for k, v in c.items()}})
+            resumo.append({"grupo": r["grupo"], "company_id": r["company_id"], "reference_date": r["reference_date"], "variable": r["variable"], "rodada": rodada,
+                           "valor": (x or {}).get("value_decimal"), "rota": (x or {}).get("calculation_route"), "componentes": len(comp),
+                           "componentes_achados": sel.height, "documentos": " ; ".join((x or {}).get("component_documents") or [])})
+    pl.DataFrame(linhas, infer_schema_length=None).write_csv(saida / "linhas_dos_documentos.csv")
+    pl.DataFrame(resumo, infer_schema_length=None).write_csv(saida / "resumo_por_celula.csv")
+    print(len(cels), len(linhas))
+
+
+if __name__ == "__main__":
+    main()

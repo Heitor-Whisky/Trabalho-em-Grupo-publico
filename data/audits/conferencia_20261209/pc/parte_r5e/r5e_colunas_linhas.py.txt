@@ -1,0 +1,41 @@
+"""R5e: para as colunas sem regra (colunas_sem_regra.csv), as linhas que mudaram e o que a célula de linhagem da variável-base traz em fontes_mudadas
+(presente?, mudou_valor, _marcas). Uso: r5e_colunas_linhas.py <publicacao> <rodada4_base> <saida>. Só lê."""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+sys.path.insert(0, "C:/motor_execucoes/regra_marca_r5e")
+from marketdata.live import rules as rule_files  # noqa: E402
+
+pub, anterior, saida = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+KEY = ["company_id", "reference_date"]
+sobra = pl.read_csv(saida / "colunas_sem_regra.csv")
+cols = sorted(sobra["coluna"].unique().to_list())
+old, new = [pl.read_parquet(p, columns=KEY + [c for c in cols if c in pl.read_parquet_schema(p)]).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+            for p in (anterior / "painel_fundamentos.parquet", pub / "release" / "painel_fundamentos.parquet")]
+both = old.join(new, on=KEY, suffix="@novo")
+fontes = pl.concat([pl.read_parquet(pub / "fontes_mudadas.parquet"), pl.read_parquet(pub / "fontes_mudadas_reapresentado.parquet")], how="diagonal_relaxed").with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+print("fontes_mudadas:", fontes.columns, fontes.height)
+linhas = []
+
+
+def texto(e, tipo):
+    return e.list.eval(pl.element().cast(pl.String)).list.join(";") if tipo.is_nested() else e.cast(pl.String)
+
+
+for c in cols:
+    if c not in old.columns or c not in new.columns:
+        continue
+    rows = both.filter(rule_files.differs(c, old.schema)).select(*KEY, texto(pl.col(c), old.schema[c]).alias("antes"), texto(pl.col(c + "@novo"), new.schema[c]).alias("depois"))
+    rows = rows.join(sobra.filter(pl.col("coluna") == c).select("company_id"), on="company_id", how="semi")
+    base = rule_files.base_name(c)
+    linhas.append(rows.with_columns(pl.lit(c).alias("coluna"), pl.lit(base).alias("variavel_base")))
+linhas = pl.concat(linhas)
+f = fontes.select("company_id", "reference_date", pl.col("variable").alias("variavel_base"), "mudou_valor", *(["_marcas"] if "_marcas" in fontes.columns else []))
+j = linhas.join(f, on=["company_id", "reference_date", "variavel_base"], how="left")
+j.write_parquet(saida / "colunas_sem_regra_linhas.parquet")
+grupo = pl.when(pl.col("coluna").str.contains("restate")).then(pl.lit("reapresentado")).when(pl.col("coluna").str.contains("__gap|__route_class")).then(pl.lit("companheira")).otherwise(pl.lit("outra"))
+print(j.with_columns(grupo.alias("grupo"), pl.col("mudou_valor").is_not_null().alias("base_em_fontes"),
+                     (pl.col("_marcas").list.len() > 0).fill_null(False).alias("base_com_marca") if "_marcas" in j.columns else pl.lit(None).alias("base_com_marca"))
+      .group_by("grupo", "base_em_fontes", "mudou_valor", "base_com_marca").len().sort("grupo", "len", descending=[False, True]))

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\__main__.py", line 6, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\cli.py", line 537, in main
+    update_run(args)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\live\update.py", line 1213, in run
+    receipt = release.publish(args.rotulo, args.anterior, only_build=args.so_montar, rules=getattr(args, "regra", None))
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\live\release.py", line 495, in publish
+    receipt = build(label, after, root, rules)
+  File "C:\Users\hcarr\OneDrive\Documentos\Mestrado\CIÊNCIAS E DADOS APLICADA\Trabalho em Grupo\marketdata\live\release.py", line 333, in build
+    raise PublishError(f"pit_no_rewrite contra {previous['nome']}: {gate['reescritas']} células reescritas, por exemplo {gate['exemplos'][:3]}")
+marketdata.live.release.PublishError: pit_no_rewrite contra rodada4_base: 21 células reescritas, por exemplo [('BR_CVM_004448', '2026-09-30', 'ebit_quarter', 96000.0, None), ('BR_CVM_004448', '2026-09-30', 'revenue_quarter', 0.0, None), ('BR_CVM_004448', '2026-09-30', 'profit_before_tax_quarter', -1956210000.0, None)]

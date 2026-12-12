@@ -1,0 +1,46 @@
+"""R5e: refaz, com o código da branch e as saídas do --so-montar já gravadas, a conferência de colunas e lacunas (release.rule_check) e grava as sobras
+por coluna, companhia e linha. Uso: r5e_colunas.py <publicacao> <rodada4_base> <saida> <regra.json>... (lê; não escreve na publicação)."""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+
+sys.path.insert(0, "C:/motor_execucoes/regra_marca_r5e")  # o código da branch, não o do motor da conferência
+for m in [m for m in sys.modules if m == "marketdata" or m.startswith("marketdata.")]:
+    del sys.modules[m]
+
+from marketdata.fundamentals.release import project_root
+from marketdata.live import release, rules as rule_files
+from marketdata.services.panel_release import classify_gate
+
+pub, anterior, saida, regras = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4:]
+rules = rule_files.load(regras, project_root())
+cfg = json.loads((pub / "release_panel.json").read_text("utf8"))
+allowed = cfg["allowed_changes"]
+changed = sorted(c for c, why in allowed.items() if why.startswith("rodada5"))
+by_cutoff = sorted(c for c, why in allowed.items() if "corte" in why and not why.startswith("mudança de regra") and c not in changed)
+KEY = ["company_id", "reference_date"]
+panels = [pl.read_parquet(p).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+          for p in (anterior / "painel_fundamentos.parquet", pub / "release" / "painel_fundamentos.parquet")]
+fontes_pit = release.changed_cells(pub / "fontes_mudadas.parquet")
+reap = pub / "fontes_mudadas_reapresentado.parquet"  # ecccf0c: células *_restated da linhagem reapresentada, com _marcas
+fontes = pl.concat([fontes_pit, pl.read_parquet(reap)], how="diagonal_relaxed") if reap.exists() else fontes_pit
+changes = pl.read_parquet(pub / "release" / "mudancas_vs_rodada4_base.parquet")
+summary = rule_files.summary_changes(*panels, rules, KEY, fontes_pit).select("coluna", "company_id", pl.col("regra").alias("_resumo"))
+changes = (rule_files.attach_columns(changes, rules, *panels, KEY, cells=fontes).join(summary, on=["coluna", "company_id"], how="left")
+           .with_columns(pl.coalesce("regra", "_resumo").alias("regra")).drop("_resumo"))
+explained = sorted(set(changed) | set(pl.read_parquet(pub / "universo_release.parquet").filter(pl.col(release.NEW_FLAG))["company_id"].to_list()))
+columns = changes.filter(~pl.col("company_id").is_in(explained) & ~pl.col("company_id").is_in(by_cutoff))
+columns.write_parquet(saida / "colunas_com_regra.parquet")
+sobra = columns.filter(pl.col("regra").is_null())
+sobra.write_csv(saida / "colunas_sem_regra.csv")
+print("companhias com insumo novo", len(changed), "vistas pelo corte", len(by_cutoff))
+print("colunas mudadas", columns.height, "sem regra", sobra.height)
+print(sobra.group_by("coluna").agg(pl.len().alias("companhias"), pl.col("linhas").sum()).sort("linhas", descending=True))
+try:  # a conferência inteira da publicação (colunas e lacunas, com rules.neighbour_gaps no código novo)
+    release.rule_check(rules, changes, pub / "lacunas", changed, {c: None for c in by_cutoff}, universe=pub / "universo_release.parquet", rewrites={},
+                       sources=pub / "fontes_mudadas.parquet")
+    print("rule_check: passa")
+except release.PublishError as erro:
+    print("rule_check:", str(erro)[:3000])

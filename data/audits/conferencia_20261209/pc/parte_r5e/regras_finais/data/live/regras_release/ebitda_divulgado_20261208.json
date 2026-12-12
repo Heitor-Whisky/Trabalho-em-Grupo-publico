@@ -1,0 +1,18 @@
+{
+ "id": "ebitda_divulgado_20261208",
+ "data": "2026-12-08",
+ "descricao": "Decisão de 08/12/2026: o EBITDA divulgado entra como último recurso dentro do próprio ebitda_* (ordem calculado, divulgado, estimado, marcado por célula em ebitda_last_resort). Com ela ebitda_disclosed_ttm entrou em panel_release.RESTATED_VARS e o painel ganhou a coluna ebitda_disclosed_ttm_restated, que esta regra nomeia e documenta no dicionário",
+ "decisao": "pesquisador, 08/12/2026 (commit 39e0ffa4)",
+ "documentos": [
+  "docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md",
+  "data/audits/ebitda_divulgado_calibracao_20261129/LEIA_ME.md",
+  "docs/COMPARABILITY_POLICIES.md"
+ ],
+ "variaveis": [
+  "ebitda_disclosed_ttm_restated"
+ ],
+ "colunas": [
+  "ebitda_disclosed_ttm_restated"
+ ],
+ "dicionario": "data/live/regras_release/dicionario_ebitda_divulgado_20261208.csv"
+}

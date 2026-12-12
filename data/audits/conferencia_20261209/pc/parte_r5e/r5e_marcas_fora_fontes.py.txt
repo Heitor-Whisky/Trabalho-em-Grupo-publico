@@ -1,0 +1,34 @@
+"""R5e: para as linhas sem regra cuja célula-base não está em fontes_mudadas (colunas_sem_regra_linhas.parquet), procura as marcas das regras na
+célula da linhagem: PIT (pit/reintegrado) para as companheiras e reapresentada (restated/reintegrado) para as *_restated; e, para comparação, a mesma
+célula na rodada4. Uso: r5e_marcas_fora_fontes.py <saida> <regra.json>... Só lê."""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+
+saida = Path(sys.argv[1])
+marcas = {json.loads(Path(p).read_text("utf8"))["id"]: json.loads(Path(p).read_text("utf8")).get("marcas", []) for p in sys.argv[2:]}
+COLS = ["calculation_json", "formula", "calculation_route", "calculation_warnings", "reasons", "hypotheses_json", "component_documents"]
+j = pl.read_parquet(saida / "colunas_sem_regra_linhas.parquet").filter(pl.col("mudou_valor").is_null())
+j = j.with_columns(pl.when(pl.col("coluna").str.contains("restate")).then(pl.lit("restated")).otherwise(pl.lit("pit")).alias("lado"),
+                   pl.col("coluna").str.replace(r"__(prior_restated|prior_restatement_pct|basis_alert)$", "").str.replace(r"_restated$", "")
+                   .str.replace(r"__(gap|gap_cause|gap_operand|route_class|dda_scope|intangible|extended_items|basis|fallback_reason)$", "").alias("variable"))
+out = []
+for (cia, lado), g in j.group_by("company_id", "lado"):
+    for rodada in ("vivo_rodada5", "vivo_rodada4"):
+        p = Path(f"C:/motor_execucoes/{rodada}/{'pit' if lado == 'pit' else 'restated'}/reintegrado/partitions/{cia}.parquet")
+        if not p.exists():
+            continue
+        s = pl.read_parquet_schema(p)
+        d = (pl.scan_parquet(p).select("company_id", "reference_date", "variable", *[c for c in COLS if c in s]).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+             .join(g.lazy().select("company_id", "reference_date", "variable").unique(), on=["company_id", "reference_date", "variable"], how="semi").collect())
+        t = d.select(pl.concat_str([pl.col(c).list.join(" ") if d.schema[c].is_nested() else pl.col(c).cast(pl.String) for c in COLS if c in d.columns], separator=" ", ignore_nulls=True)).to_series()
+        achou = [[r for r, ms in marcas.items() if any(m in x for m in ms)] for x in t.fill_null("").to_list()]
+        out.append(d.select("company_id", "reference_date", "variable").with_columns(pl.Series("regras", achou, dtype=pl.List(pl.String)), pl.lit(rodada).alias("rodada"), pl.lit(lado).alias("lado")))
+r = pl.concat(out)
+w = r.pivot(on="rodada", index=["company_id", "reference_date", "variable", "lado"], values="regras")
+w.write_parquet(saida / "marcas_fora_fontes.parquet")
+m5, m4 = pl.col("vivo_rodada5").list.len() > 0, pl.col("vivo_rodada4").list.len().fill_null(0) > 0
+print(w.group_by("lado", m5.alias("marca_r5"), m4.alias("marca_r4")).len().sort("lado", "len", descending=[False, True]))
+print(w.filter(m5 & ~m4).explode("vivo_rodada5").group_by("lado", "vivo_rodada5").len().sort("len", descending=True))

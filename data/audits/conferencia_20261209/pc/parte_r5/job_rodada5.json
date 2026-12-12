@@ -1,0 +1,30 @@
+{
+  "name": "atualizar_rodada5",
+  "argv": [
+    "C:\\Users\\hcarr\\anaconda3\\envs\\P314\\python.exe",
+    "-m",
+    "marketdata",
+    "atualizar",
+    "rodar",
+    "rodada5"
+  ],
+  "cwd": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo",
+  "env": {
+    "PYTHONIOENCODING": "utf-8",
+    "MKL_THREADING_LAYER": "sequential",
+    "MKL_CBWR": "COMPATIBLE",
+    "PYTHONHASHSEED": "0",
+    "PYTHONUTF8": "1",
+    "POLARS_MAX_THREADS": "4"
+  },
+  "min_free_gb": 1.5,
+  "created_at": "2026-12-11T15:23:42",
+  "started_at": "2026-12-11T15:23:44",
+  "finished_at": "2026-12-11T18:25:56",
+  "pid": 6624,
+  "supervisor_pid": 29428,
+  "status": "finished",
+  "returncode": 0,
+  "supervisor_started": 1797013423.0013907,
+  "pid_started": 1797013424.8744895
+}

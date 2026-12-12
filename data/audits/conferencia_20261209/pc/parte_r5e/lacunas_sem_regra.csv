@@ -1,0 +1,3 @@
+company_id,reference_date,variable,before_state,before_cause,gap_state,primary_cause,listed,failure,cause,before,after,classe,regra
+BR_CVM_004723,2012-12-31,ebit_ttm_yoy_panel,leading,ratio_undefined_nonpositive_denominator,internal,ratio_undefined_nonpositive_denominator,false,became_internal_without_reclassification,,,,inesperada,
+BR_CVM_022128,2012-06-30,revenue_ttm_yoy_panel,trailing,ratio_undefined_nonpositive_denominator,internal,ratio_undefined_nonpositive_denominator,false,became_internal_without_reclassification,,,,inesperada,

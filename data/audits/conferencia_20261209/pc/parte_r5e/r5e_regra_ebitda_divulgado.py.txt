@@ -1,0 +1,25 @@
+"""R5e ensaio 6: rascunho da regra da decisão de 08/12/2026 (EBITDA divulgado como último recurso, commit 39e0ffa4), que pôs ebitda_disclosed_ttm em
+panel_release.RESTATED_VARS e criou a coluna ebitda_disclosed_ttm_restated sem entrada no dicionário. A regra só nomeia essa coluna e traz a entrada
+do dicionário, escrita no padrão das outras *_restated. Uso: r5e_regra_ebitda_divulgado.py <dicionario.parquet da rodada4_base> <pasta de saída>."""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+
+d = pl.read_parquet(sys.argv[1])
+out = Path(sys.argv[2])
+base = d.filter(pl.col("variable") == "ebitda_disclosed_ttm").row(0, named=True)
+modelo = d.filter(pl.col("variable") == "ebitda_estimated_ttm_restated").row(0, named=True)
+linha = {**base, "variable": "ebitda_disclosed_ttm_restated", "label": base["label"] + " — reapresentado",
+         "definition": modelo["definition"].replace("ebitda_estimated_ttm", "ebitda_disclosed_ttm"), "restriction_note": modelo["restriction_note"]}
+csv = out / "dicionario_ebitda_divulgado_20261208.csv"
+pl.DataFrame([linha], schema={c: pl.String for c in d.columns}).write_csv(csv)
+regra = {"id": "ebitda_divulgado_20261208", "data": "2026-12-08",
+         "descricao": "Decisão de 08/12/2026: o EBITDA divulgado entra como último recurso dentro do próprio ebitda_* (ordem calculado, divulgado, estimado, "
+                      "marcado por célula em ebitda_last_resort). Com ela ebitda_disclosed_ttm entrou em panel_release.RESTATED_VARS e o painel ganhou a coluna "
+                      "ebitda_disclosed_ttm_restated, que esta regra nomeia e documenta no dicionário",
+         "decisao": "pesquisador, 08/12/2026 (commit 39e0ffa4)", "documentos": ["docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md", "data/audits/ebitda_divulgado_calibracao_20261129/LEIA_ME.md", "docs/COMPARABILITY_POLICIES.md"],
+         "variaveis": ["ebitda_disclosed_ttm_restated"], "colunas": ["ebitda_disclosed_ttm_restated"], "dicionario": csv.resolve().as_posix()}
+(out / "regras" / "ebitda_divulgado_20261208.json").write_text(json.dumps(regra, ensure_ascii=False, indent=1), "utf8")
+print(linha)

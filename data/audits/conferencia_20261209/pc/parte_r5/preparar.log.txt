@@ -1,0 +1,630 @@
+2026-12-11 15:14:11,486 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\dfp\dfp_cia_aberta_2020.zip
+2026-12-11 15:14:11,710 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: dfp_cia_aberta_BPP_con_2020.csv
+2026-12-11 15:14:11,935 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: dfp_cia_aberta_BPP_ind_2020.csv
+2026-12-11 15:14:12,300 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: dfp_cia_aberta_DFC_MI_ind_2020.csv
+2026-12-11 15:14:13,009 [INFO] marketdata.sources.cvm.parser_statements: Parsed 671246 statement line items from dfp_cia_aberta_2020.zip
+2026-12-11 15:14:26,587 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\dfp\dfp_cia_aberta_2021.zip
+2026-12-11 15:14:27,787 [INFO] marketdata.sources.cvm.parser_statements: Parsed 664800 statement line items from dfp_cia_aberta_2021.zip
+100% ▕██████████████████████████████████████▏ (00:00:02.66 elapsed)     
+2026-12-11 15:14:43,236 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\dfp\dfp_cia_aberta_2022.zip
+2026-12-11 15:14:44,349 [INFO] marketdata.sources.cvm.parser_statements: Parsed 662696 statement line items from dfp_cia_aberta_2022.zip
+100% ▕██████████████████████████████████████▏ (00:00:02.62 elapsed)     
+2026-12-11 15:15:02,344 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\dfp\dfp_cia_aberta_2023.zip
+2026-12-11 15:15:03,610 [INFO] marketdata.sources.cvm.parser_statements: Parsed 675280 statement line items from dfp_cia_aberta_2023.zip
+100% ▕██████████████████████████████████████▏ (00:00:02.77 elapsed)     
+2026-12-11 15:15:22,097 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\dfp\dfp_cia_aberta_2024.zip
+2026-12-11 15:15:23,311 [INFO] marketdata.sources.cvm.parser_statements: Parsed 666604 statement line items from dfp_cia_aberta_2024.zip
+100% ▕██████████████████████████████████████▏ (00:00:03.34 elapsed)     
+2026-12-11 15:15:40,627 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\dfp\dfp_cia_aberta_2025.zip
+2026-12-11 15:15:41,795 [INFO] marketdata.sources.cvm.parser_statements: Parsed 640996 statement line items from dfp_cia_aberta_2025.zip
+100% ▕██████████████████████████████████████▏ (00:00:04.29 elapsed)     
+2026-12-11 15:15:59,320 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\dfp\dfp_cia_aberta_2026.zip
+2026-12-11 15:15:59,426 [INFO] marketdata.sources.cvm.parser_statements: Parsed 13540 statement line items from dfp_cia_aberta_2026.zip
+2026-12-11 15:16:03,679 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\itr\itr_cia_aberta_2020.zip
+2026-12-11 15:16:04,545 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_con_2020.csv
+2026-12-11 15:16:04,825 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_ind_2020.csv
+2026-12-11 15:16:06,756 [INFO] marketdata.sources.cvm.parser_statements: Parsed 1934222 statement line items from itr_cia_aberta_2020.zip
+100% ▕██████████████████████████████████████▏ (00:00:05.69 elapsed)     
+2026-12-11 15:16:48,673 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\itr\itr_cia_aberta_2021.zip
+2026-12-11 15:16:49,528 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_BPP_con_2021.csv
+2026-12-11 15:16:50,424 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_BPP_ind_2021.csv
+2026-12-11 15:16:51,082 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_con_2021.csv
+2026-12-11 15:16:51,475 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_ind_2021.csv
+2026-12-11 15:16:53,771 [INFO] marketdata.sources.cvm.parser_statements: Parsed 2070430 statement line items from itr_cia_aberta_2021.zip
+100% ▕██████████████████████████████████████▏ (00:00:11.54 elapsed)     
+2026-12-11 15:17:50,574 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\itr\itr_cia_aberta_2022.zip
+2026-12-11 15:17:54,290 [INFO] marketdata.sources.cvm.parser_statements: Parsed 2022662 statement line items from itr_cia_aberta_2022.zip
+100% ▕██████████████████████████████████████▏ (00:00:13.27 elapsed)     
+2026-12-11 15:18:53,240 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\itr\itr_cia_aberta_2023.zip
+2026-12-11 15:18:57,070 [INFO] marketdata.sources.cvm.parser_statements: Parsed 2002218 statement line items from itr_cia_aberta_2023.zip
+100% ▕██████████████████████████████████████▏ (00:00:15.33 elapsed)     
+2026-12-11 15:19:53,723 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\itr\itr_cia_aberta_2024.zip
+2026-12-11 15:19:55,087 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_ind_2024.csv
+2026-12-11 15:19:57,689 [INFO] marketdata.sources.cvm.parser_statements: Parsed 2027606 statement line items from itr_cia_aberta_2024.zip
+100% ▕██████████████████████████████████████▏ (00:00:16.75 elapsed)     
+2026-12-11 15:20:57,621 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\itr\itr_cia_aberta_2025.zip
+2026-12-11 15:21:01,015 [INFO] marketdata.sources.cvm.parser_statements: Parsed 1965608 statement line items from itr_cia_aberta_2025.zip
+100% ▕██████████████████████████████████████▏ (00:00:10.07 elapsed)     
+2026-12-11 15:21:59,967 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: data\raw\safras\20261124\itr\itr_cia_aberta_2026.zip
+2026-12-11 15:22:02,888 [INFO] marketdata.sources.cvm.parser_statements: Parsed 1826042 statement line items from itr_cia_aberta_2026.zip
+100% ▕██████████████████████████████████████▏ (00:00:09.31 elapsed)     
+{
+ "novos": 0,
+ "reversionados": 0,
+ "sumidos": [
+  "160473",
+  "161038",
+  "155695",
+  "102620",
+  "113449",
+  "95814",
+  "130181",
+  "137470",
+  "134729",
+  "137316",
+  "124666",
+  "141903",
+  "141904",
+  "136756",
+  "136149",
+  "159847",
+  "159855",
+  "113359",
+  "94518",
+  "135295",
+  "102468",
+  "137260",
+  "124049",
+  "128307",
+  "160147",
+  "94464",
+  "103959",
+  "107379",
+  "109673",
+  "137443",
+  "141023",
+  "115315",
+  "135345",
+  "145968",
+  "102339",
+  "113050",
+  "135269",
+  "102398",
+  "104003",
+  "136151",
+  "112560",
+  "124526",
+  "93557",
+  "96619",
+  "113000",
+  "137278",
+  "112806",
+  "105916",
+  "107363",
+  "110329",
+  "113357",
+  "150942",
+  "152605",
+  "145896",
+  "102340",
+  "103972",
+  "123931",
+  "124890",
+  "137812",
+  "134515",
+  "155947",
+  "95661",
+  "111885",
+  "137463",
+  "145466",
+  "102606",
+  "142656",
+  "123983",
+  "142763",
+  "145381",
+  "107765",
+  "104182",
+  "108362",
+  "107449",
+  "110257",
+  "114915",
+  "101033",
+  "133958",
+  "119692",
+  "124670",
+  "135157",
+  "113023",
+  "112655",
+  "136749",
+  "136611",
+  "93103",
+  "100862",
+  "112928",
+  "136765",
+  "100464",
+  "104122",
+  "145942",
+  "93913",
+  "96893",
+  "113417",
+  "134990",
+  "124200",
+  "134914",
+  "145711",
+  "126938",
+  "130585",
+  "133129",
+  "135599",
+  "130588",
+  "133130",
+  "138081",
+  "138082",
+  "135174",
+  "138083",
+  "141425",
+  "148153",
+  "155954",
+  "94363",
+  "155625",
+  "145991",
+  "100132",
+  "123589",
+  "100140",
+  "124435",
+  "102452",
+  "124525",
+  "154952",
+  "160195",
+  "145956",
+  "124943",
+  "130637",
+  "126825",
+  "145888",
+  "145866",
+  "100567",
+  "113171",
+  "94434",
+  "95140",
+  "121603",
+  "93096",
+  "96036",
+  "97944",
+  "135232",
+  "97143",
+  "100317",
+  "100487",
+  "134393",
+  "121940",
+  "100884",
+  "92749",
+  "95692",
+  "97949",
+  "100096",
+  "103434",
+  "107269",
+  "110219",
+  "145860",
+  "155689",
+  "102062",
+  "112360",
+  "109445",
+  "120419",
+  "141578",
+  "124445",
+  "124743",
+  "119210",
+  "124316",
+  "124202",
+  "123998",
+  "124592",
+  "112559",
+  "98135",
+  "102248",
+  "126353",
+  "135359",
+  "130494",
+  "132325",
+  "155865",
+  "92954",
+  "95856",
+  "134494",
+  "124262",
+  "100753",
+  "100993",
+  "112593",
+  "114916",
+  "119489",
+  "121557",
+  "123990",
+  "126299",
+  "160508",
+  "126564",
+  "145439",
+  "100122",
+  "160151",
+  "124791",
+  "130043",
+  "135358",
+  "136920",
+  "145870",
+  "142919",
+  "124126",
+  "128572",
+  "113328",
+  "145895",
+  "124796",
+  "114965",
+  "119963",
+  "121745",
+  "124707",
+  "160648",
+  "124907",
+  "134807",
+  "93166",
+  "124346",
+  "160537",
+  "93074",
+  "95708",
+  "98268",
+  "112673",
+  "134940",
+  "132433",
+  "131810",
+  "134435",
+  "142888",
+  "114429",
+  "134753",
+  "143281",
+  "121834",
+  "145871",
+  "106780",
+  "136903",
+  "134538",
+  "136853",
+  "151433",
+  "123919",
+  "135029",
+  "137564",
+  "140703",
+  "143775",
+  "145723",
+  "160720",
+  "126842",
+  "129913",
+  "131946",
+  "135370",
+  "155446",
+  "92832",
+  "96078",
+  "121602",
+  "93579",
+  "96751",
+  "126868",
+  "129930",
+  "131947",
+  "93147",
+  "94419",
+  "100791",
+  "112391",
+  "101019",
+  "135283",
+  "145889",
+  "145800",
+  "102255",
+  "112349",
+  "98415",
+  "112646",
+  "114980",
+  "119621",
+  "121816",
+  "124244",
+  "126708",
+  "100765",
+  "102758",
+  "103714",
+  "107409",
+  "124189",
+  "102061",
+  "124711",
+  "112949",
+  "114811",
+  "120106",
+  "121575",
+  "123987",
+  "131013",
+  "145225",
+  "124174",
+  "113441",
+  "135373",
+  "123445",
+  "113192",
+  "99175",
+  "146029",
+  "108015",
+  "136908",
+  "102141",
+  "112586",
+  "102483",
+  "155969",
+  "134770",
+  "114784",
+  "124896",
+  "135364",
+  "110194",
+  "142857",
+  "124810",
+  "125310",
+  "132436",
+  "135287",
+  "143157",
+  "146078",
+  "160726",
+  "143013",
+  "145355",
+  "110314",
+  "155120",
+  "97787",
+  "122013",
+  "123854",
+  "112681",
+  "121835",
+  "145966",
+  "113074",
+  "112887",
+  "104544",
+  "144962",
+  "108563",
+  "136465",
+  "124794",
+  "134881",
+  "145463",
+  "143174",
+  "124521",
+  "160453",
+  "113207",
+  "157422",
+  "113249",
+  "124601",
+  "115193",
+  "124282",
+  "124948",
+  "126940",
+  "129972",
+  "135035",
+  "137099",
+  "155727",
+  "139079",
+  "139253",
+  "146000",
+  "155949"
+ ],
+ "linhas": {
+  "controles": {
+   "antes": 1358745,
+   "depois": 1358747
+  }
+ },
+ "anos_cobertos": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "companhias_novas_inteiras_na_safra": [],
+ "retirados_pela_curadoria": {
+  "125703": "BR_CVM_021148|DFP|2023-03-31|1|125703: ITR do 1T23 da Tenda reenviado como DFP, com os mesmos valores; retirado na v11 (data/audits/v11_20261004/preparar_v11.py, TENDA_DROP, verificação E06-b); o ITR 125713 fica"
+ },
+ "politica_dos_controles": {
+  "antes": {
+   "owners_total_without_nci": {
+    "version": "owners-total-without-nci-v12-20261016"
+   },
+   "equity_supported_by_subaccounts": {
+    "version": "equity-supported-by-subaccounts-v15-20261024"
+   },
+   "mechanical_zero_windows": {
+    "version": "mechanical-zero-windows-v17-20261030"
+   }
+  },
+  "depois": {
+   "owners_total_without_nci": {
+    "version": "owners-total-without-nci-v12-20261016"
+   },
+   "equity_supported_by_subaccounts": {
+    "version": "equity-supported-by-subaccounts-v15-20261024"
+   },
+   "mechanical_zero_windows": {
+    "version": "mechanical-zero-windows-v17-20261030"
+   },
+   "reconciliation_before_documentary_rules": {
+    "version": "reconciliacao-antes-das-regras-20261211"
+   }
+  },
+  "documentos_refeitos_pela_politica": [
+   "162721 v1"
+  ]
+ },
+ "sem_linhas": [],
+ "controles_refeitos": {
+  "162684 v1": {
+   "estado": "em_dia",
+   "linhas": 82
+  },
+  "162721 v1": {
+   "estado": "refeito",
+   "linhas": {
+    "antes": 142,
+    "depois": 144
+   },
+   "regras": [
+    "DVA_CONTRADICTS_162721_08bee6a147cd2f909b26",
+    "DVA_CONTRADICTS_162721_110aad5eb0de0754e7f3",
+    "DVA_CONTRADICTS_162721_1c7e4d05adfd1c06c7c7",
+    "DVA_CONTRADICTS_162721_2e00d83e23d3c56fa803",
+    "DVA_CONTRADICTS_162721_46b6c55b9ad8e1108b57",
+    "DVA_CONTRADICTS_162721_57746b73448e3bf33504",
+    "DVA_CONTRADICTS_162721_637ad251f257eca0ebdc",
+    "DVA_CONTRADICTS_162721_abbc8de7ab8764c27973",
+    "DVA_CONTRADICTS_162721_bc668f2690cd0398d514",
+    "DVA_CONTRADICTS_162721_c3a4b3fb19d863e0753a",
+    "DVA_CONTRADICTS_162721_c55f11ffb2621ba8a541",
+    "DVA_CONTRADICTS_162721_db75517a83afbf795479",
+    "DVA_CONTRADICTS_162721_e09aa3c43f7483e88097",
+    "DVA_CONTRADICTS_162721_e67690e89de6d05be47e",
+    "DVA_CONTRADICTS_162721_e8dbd75ef57f3048b3ed",
+    "DVA_CONTRADICTS_162721_f4b54949a764f3bd25c6"
+   ]
+  }
+ },
+ "regras_curadas": {
+  "arquivo": "C:\\motor_execucoes\\vivo_rodada5\\insumos\\regras_curadas_aplicadas.json",
+  "regras": 47,
+  "sha256": "7bd3fb885833e35588c385253778ba78827e28e6467838c52f19c64df2428c9f"
+ },
+ "herdados": [
+  "dependency_contract_integracao_v17.json",
+  "dependency_contract_integracao_v17_reapresentado.json",
+  "dependency_contract_reintegracao_v17.json",
+  "dependency_contract_reintegracao_v17_reapresentado.json"
+ ],
+ "versoes_fora": {
+  "versoes": [
+   "124210",
+   "160180"
+  ],
+  "linhas": {}
+ },
+ "quebras_receita": {
+  "quebras": 240,
+  "companhias": 111,
+  "consolidado": 147,
+  "excecoes": 16,
+  "versoes_substituidas": {
+   "documentos_com_versao_posterior": 1079,
+   "na_trava": 408,
+   "so_com_versoes_posteriores_iguais": 671,
+   "versao_posterior_sem_data_de_entrega": 0,
+   "releitura": {
+    "documentos": 408,
+    "linhas_que_mudam": 7728,
+    "sem_data": 0,
+    "linhas_com_lista_de_prova": 37850,
+    "listas_de_prova": 23999
+   }
+  },
+  "acumulados_contraditados": {
+   "linhas": 11,
+   "documentos": 9,
+   "companhias": 8,
+   "por_caso": {
+    "outra_escala": 1,
+    "sinal_trocado": 10
+   },
+   "linhas_repetidas": 20,
+   "por_desempate": {
+    "accumulated_wrong": 8,
+    "inconclusive": 2,
+    "quarter_alone_wrong": 1
+   },
+   "regras_curadas": {
+    "linhas": 4196,
+    "aplicadas": 4154,
+    "vazias": 1874,
+    "prova_depois_da_entrega": 42
+   },
+   "primeiro_trimestre": {
+    "pares": 71,
+    "documentos": 21,
+    "companhias": 15,
+    "por_caso": {
+     "outra_escala": 1,
+     "sinal_trocado": 70
+    },
+    "linhas_repetidas": 510,
+    "por_desempate": {
+     "first_quarter_wrong": 45,
+     "inconclusive": 9,
+     "next_document_wrong": 11,
+     "sem_desempate": 6
+    },
+    "desempate_pela_dva": {
+     "first_quarter_wrong": 4,
+     "sem_dva": 67
+    },
+    "linhas_da_dva": 39,
+    "pares_sem_dva_na_fonte": 0
+   }
+  },
+  "contratos": {
+   "dependency_contract_integracao_v17.json": {
+    "variaveis": [
+     "revenue_quarter",
+     "round7__revenue_quarter"
+    ],
+    "entradas": 480,
+    "veiculo": "veiculo_20261208",
+    "identidade_lucro": "identidade_lucro_20261208",
+    "conflito_rotas": "conflito_rotas_20261208",
+    "rota_dre": "rota_dre_20261208",
+    "versao_substituida": "versao_substituida_20261209-63ba73074f98",
+    "acumulado_contraditado": "acumulado_contraditado_20261209-a225662e5e7e",
+    "sha256": "570e389882a1c79f16017a298169866d7b914ef7a411e96246ef329dd737a5e1"
+   },
+   "dependency_contract_integracao_v17_reapresentado.json": {
+    "variaveis": [
+     "revenue_quarter",
+     "round7__revenue_quarter"
+    ],
+    "entradas": 480,
+    "veiculo": "veiculo_20261208",
+    "identidade_lucro": "identidade_lucro_20261208",
+    "conflito_rotas": "conflito_rotas_20261208",
+    "rota_dre": "rota_dre_20261208",
+    "versao_substituida": "versao_substituida_20261209-63ba73074f98",
+    "acumulado_contraditado": "acumulado_contraditado_20261209-a225662e5e7e",
+    "sha256": "55668824adf96d458610b4d76f1faa3f03cbbbc167e3b94c2dec6aee698a2025"
+   },
+   "dependency_contract_reintegracao_v17.json": {
+    "variaveis": [
+     "revenue_quarter",
+     "round7__revenue_quarter"
+    ],
+    "entradas": 480,
+    "veiculo": "veiculo_20261208",
+    "identidade_lucro": "identidade_lucro_20261208",
+    "conflito_rotas": "conflito_rotas_20261208",
+    "rota_dre": "rota_dre_20261208",
+    "versao_substituida": "versao_substituida_20261209-63ba73074f98",
+    "acumulado_contraditado": "acumulado_contraditado_20261209-a225662e5e7e",
+    "sha256": "620b504ce367944e15cc7f0a55a3098bce61b5c2a8d4e00dc7f1ed1f6951549c"
+   },
+   "dependency_contract_reintegracao_v17_reapresentado.json": {
+    "variaveis": [
+     "revenue_quarter",
+     "round7__revenue_quarter"
+    ],
+    "entradas": 480,
+    "veiculo": "veiculo_20261208",
+    "identidade_lucro": "identidade_lucro_20261208",
+    "conflito_rotas": "conflito_rotas_20261208",
+    "rota_dre": "rota_dre_20261208",
+    "versao_substituida": "versao_substituida_20261209-63ba73074f98",
+    "acumulado_contraditado": "acumulado_contraditado_20261209-a225662e5e7e",
+    "sha256": "89d64abaa339d76f03b47cd769f32983b2ce3293cfc93d0e3b81814555634fea"
+   }
+  },
+  "trocas": 0
+ },
+ "rotulo": "rodada5",
+ "a_partir": "rodada4",
+ "safra": "data/raw/safras/20261124",
+ "corte_reapresentado": "2026-11-24",
+ "trava_regras_curadas": {
+  "regras_curadas": 47,
+  "com_registro": true,
+  "politica_igual": true
+ }
+}

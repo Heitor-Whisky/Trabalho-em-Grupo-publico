@@ -8,6 +8,12 @@ Lista do que ficou depois da v17, a entrega vigente ([LEIA_ME](../../ENTREGA_FIN
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
 base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
+## 0r. Rodada5 e a publicação por regra (11-12/12/2026)
+
+- Rodada inteira rodada5 (11/12/2026, master e1ca0abb, safra 20261124): comparação com a rodada4 em [pc/parte_r5](../../data/audits/conferencia_20261209/pc/parte_r5/LEIA_ME.md), origem das células sem marca em [parte_r5b](../../data/audits/conferencia_20261209/pc/parte_r5b/LEIA_ME.md) (conflito de rotas de 08/12, que não deixa chave no JSON).
+- Recibo por causa (cartão de 11/12/2026): arquivos de regra com `marcas` e `causas` em `data/live/regras_release` (ver o LEIA_ME de lá); a montagem de ensaio passa todas as travas ([parte_r5e](../../data/audits/conferencia_20261209/pc/parte_r5e/LEIA_ME.md)). Falta a autorização do pesquisador para promover a rodada5.
+- Abertos: 025704 1T20 com receita trimestral negativa pela regra do acumulado contraditado, que um documento posterior contradiz ([parte_r5c](../../data/audits/conferencia_20261209/pc/parte_r5c/LEIA_ME.md)); a coluna `ebitda_disclosed_ttm_restated` (08/12) nasceu sem entrada no dicionário, suprida pela regra `ebitda_divulgado_20261208`.
+
 ## 0q. Segunda bateria de estresse de 08/12/2026: retornos, cadastro, dívida e datas
 
 Bateria só de leitura sobre o painel e a base da v17, o instantâneo do Yahoo de 26/11/2026, os eventos da B3 de 26/11/2026, o registro da capitalização da v17 e os FCA da CVM de 2010 a 2026 (master 049dcaa). Scripts e tabelas na pasta do projeto `estresse_base_2_20261208` (LEIA_ME). Confirmar os números na base viva no computador antes da rodada.

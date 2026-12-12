@@ -1,0 +1,44 @@
+"""R5c: estimativa, fora da publicação, de quais linhas da trava das lacunas a conferência de regras deixaria sem regra.
+
+Uso: python r5c_trava.py <raiz do projeto> <arquivo de regra> <trava_linhas_novas.parquet> <saida>
+Reproduz o miolo de release.rule_check com as funções do motor (panel_release.classify_gate, rules.attach_cells, rules.GAP_FAILURES) sobre
+a trava da rodada5 (pit/lacunas_final), sem companhia explicada por insumo novo (a rodada5 não tem documento novo nem reversionado).
+Limite: a publicação refaz a trava contra as lacunas do release anterior (rodada4_base); aqui a trava é a da rodada, e as linhas novas são
+as que não estavam na trava da rodada4 (R5b). Só lê; escreve em <saida>.
+"""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+
+raiz, regra, novas, saida = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4])
+sys.path.insert(0, str(raiz))
+from marketdata.live import rules as rule_files  # noqa: E402
+from marketdata.services.panel_release import classify_gate  # noqa: E402
+
+R5 = Path("C:/motor_execucoes/vivo_rodada5")
+regras = rule_files.load([regra], raiz)
+trava = pl.read_parquet(R5 / "pit/lacunas_final/trava.parquet")
+cells = pl.read_parquet(R5 / "pit/lacunas_final/celulas.parquet")
+moved = pl.read_parquet(R5 / "publicacao/fontes_mudadas.parquet").filter("mudou_valor")
+g = rule_files.attach_cells(classify_gate(trava, [], cells), regras, moved).with_columns(pl.col("reference_date").cast(pl.String))
+g = g.with_columns(pl.when(pl.col("failure").is_in(rule_files.GAP_FAILURES)).then(pl.col("regra")).alias("regra"))
+chave = [c for c in ("company_id", "reference_date", "variable", "failure", "cause") if c in g.columns and c in pl.read_parquet_schema(novas)]
+nov = pl.read_parquet(novas).select(chave).unique().with_columns(pl.lit(True).alias("linha_nova"))
+g = g.join(nov.with_columns(pl.col("reference_date").cast(pl.String)), on=chave, how="left", nulls_equal=True).with_columns(pl.col("linha_nova").fill_null(False))
+saida.mkdir(parents=True, exist_ok=True)
+g.write_parquet(saida / "trava_com_regra.parquet")
+inesp = g.filter(pl.col("classe") == "inesperada")
+resumo = (inesp.with_columns(pl.col("regra").is_not_null().alias("coberta"))
+          .group_by("linha_nova", "failure", "cause", "coberta").len().sort("linha_nova", "coberta", "len", descending=[True, False, True]))
+resumo.write_csv(saida / "trava_cobertura_por_falha_causa.csv")
+sem = inesp.filter(pl.col("regra").is_null()).select("variable", "failure").unique().sort("variable", "failure")
+sem.write_csv(saida / "lacunas_sem_regra_variavel_falha.csv")
+print(json.dumps({"trava": trava.height, "inesperadas": inesp.height, "sem_regra": inesp.filter(pl.col("regra").is_null()).height,
+                  "sem_regra_novas": inesp.filter(pl.col("regra").is_null() & pl.col("linha_nova")).height, "pares_variavel_falha_sem_regra": sem.height,
+                  "chave_linha_nova": chave}, ensure_ascii=False))
+pl.Config.set_tbl_rows(40)
+pl.Config.set_tbl_width_chars(200)
+print(resumo)
+print(sem)

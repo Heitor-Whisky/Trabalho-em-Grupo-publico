@@ -1,0 +1,125 @@
+"""R5e passo 2: escreve os arquivos de regra de publicação em rascunho (formato da branch claude/regra-por-marca-20261211: marcas e causas).
+Uso: python r5e_escrever_regras.py <pasta de saída>. Nenhum nomeia companhia; marcas são textos de mecanismo vistos na linhagem (r5e_marcas.py)."""
+import json
+import sys
+from pathlib import Path
+
+out = Path(sys.argv[1])
+out.mkdir(parents=True, exist_ok=True)
+
+# fluxos de doze meses e o que deles se lê na mesma linha; os nomes que casam com uma derivada nunca são diretos (rules.derived_spec)
+TTM_DIRETAS = ["*_ttm", "*_ttm_prior_year_at_current_cutoff"]
+LUCRO = ["ebit_ttm", "profit_before_tax_ttm", "income_tax_ttm", "net_income_total_ttm"]
+DERIVADAS = {
+    "asset_turnover_ttm": {"fontes": ["revenue_ttm", "assets_average"]},
+    "ebit_margin_ttm": {"fontes": ["ebit_ttm", "revenue_ttm"]},
+    "net_margin_ttm": {"fontes": ["net_income_total_ttm", "revenue_ttm"]},
+    "roa_ttm": {"fontes": ["net_income_total_ttm", "ebit_ttm", "assets_average"]},
+    "roe_total_ttm": {"fontes": ["net_income_total_ttm", "equity_total_average"]},
+    "cfo_assets_ttm": {"fontes": ["cfo_ttm", "assets_average"]},
+    "ebitda": {"fontes": ["ebitda_ttm", "ebit_ttm", "dda_dfc_candidate_ttm", "dda_dva_ttm", "dda_income_ttm"]},
+    "ebitda_margin": {"fontes": ["ebitda_ttm", "ebit_ttm", "revenue_ttm", "dda_dfc_candidate_ttm", "dda_dva_ttm", "dda_income_ttm"]},
+    "ebitda_margin_estimated": {"fontes": ["ebitda_estimated_ttm", "ebit_ttm", "revenue_ttm", "dda_estimated_ttm"]},
+    "net_debt_ebitda*": {"fontes": ["ebitda_ttm", "ebitda_estimated_ttm", "ebit_ttm", "dda_dfc_candidate_ttm", "dda_dva_ttm", "dda_income_ttm", "dda_estimated_ttm"]},
+    "tax_rate_proxy": {"fontes": LUCRO},
+    "research_tax_rate": {"fontes": LUCRO},
+    "nopat_proxy": {"fontes": LUCRO},
+    "nopat_research": {"fontes": LUCRO},
+    "roic_proxy": {"fontes": LUCRO + ["invested_capital_average"]},
+    "roic_research": {"fontes": LUCRO + ["invested_capital_research_average"]},
+    "roic": {"fontes": LUCRO + ["invested_capital_average"]},
+    "capex": {"fontes": ["capex_ttm", "capex_ppe_ttm", "capex_intangible_ttm"]},
+    "fcf": {"fontes": ["cfo_ttm", "capex_ttm", "capex_ppe_ttm", "capex_intangible_ttm"]},
+    "revenue_ttm_yoy_panel": {"fontes": ["revenue_ttm"], "meses": [0, 12]},
+    "ebit_ttm_yoy_panel": {"fontes": ["ebit_ttm"], "meses": [0, 12]},
+    "net_income_total_ttm_yoy_panel": {"fontes": ["net_income_total_ttm"], "meses": [0, 12]},
+    "cfo_ttm_yoy_panel": {"fontes": ["cfo_ttm"], "meses": [0, 12]},
+    "revenue_ttm_yoy": {"fontes": ["revenue_ttm", "revenue_ttm_prior_year_at_current_cutoff"], "meses": [0, 12]},
+    "ebit_ttm_yoy": {"fontes": ["ebit_ttm", "ebit_ttm_prior_year_at_current_cutoff"], "meses": [0, 12]},
+    "net_income_total_ttm_yoy": {"fontes": ["net_income_total_ttm", "net_income_total_ttm_prior_year_at_current_cutoff"], "meses": [0, 12]},
+    "cfo_ttm_yoy": {"fontes": ["cfo_ttm", "cfo_ttm_prior_year_at_current_cutoff"], "meses": [0, 12]},
+}
+TRIMESTRE = ["*_quarter", "*_quarter_same_doc", "*_ytd_same_doc"]
+TRIMESTRE_DERIVADAS = {"ebitda_estimated_quarter": {"fontes": ["ebit_quarter", "dda_estimated_quarter"]},  # R5e ensaio 3: soma ebit_quarter + dda_estimated_quarter; a marca só está no ebit_quarter
+                       "*_quarter_yoy_same_doc": {"fontes": ["revenue_quarter_same_doc", "ebit_quarter_same_doc", "net_income_total_quarter_same_doc"], "meses": [0, 12]},
+                       "*_ytd_yoy_same_doc": {"fontes": ["revenue_ytd_same_doc", "ebit_ytd_same_doc", "net_income_total_ytd_same_doc"], "meses": [0, 12]}}
+
+
+# R5e ensaio 6: basis_context_unwaived nas causas do veículo, da rota DRE e do acumulado: as 7 células internas novas com essa causa
+# (cfo_ttm 027570, 027626, 027650; ebit_ttm 003190; net_income_owners_ttm 022519) trazem nas reasons as marcas dessas três regras.
+# R5e ensaio 6: as colunas do painel que uma regra nomeia vão além das variáveis: a coluna reapresentada (*_restated), as companheiras que não são
+# de lacuna nem de rota (__dda_scope, __intangible, __extended_items), as colunas do crescimento de base única e a concordância ICPC 09 (fontes em
+# panel_release: net_income_owners_icpc09_* contra net_income_owners_*), como nas regras já publicadas em data/live/regras_release.
+COLUNAS_EXTRAS = []  # ensaio 7: as companheiras fora de COMPANION vão como derivadas da própria variável (base_name não as reduz)
+COLUNAS_DERIVADAS_EXTRAS = {
+    "ebitda_ttm__dda_scope": {"fontes": ["ebitda_ttm", "dda_income_ttm"]},
+    "ebitda_quarter__dda_scope": {"fontes": ["ebitda_quarter", "dda_income_quarter"]},
+    "capex_ttm__intangible": {"fontes": ["capex_ttm"]},
+    "capex_extended_ttm__extended_items": {"fontes": ["capex_extended_ttm"]},
+    "icpc09_agreement_ttm": {"fontes": ["net_income_owners_ttm", "net_income_owners_icpc09_ttm"]},
+    "icpc09_agreement_quarter": {"fontes": ["net_income_owners_quarter", "net_income_owners_icpc09_quarter"]},
+    "revenue_ttm_yoy_single_basis*": {"fontes": ["revenue_ttm"], "meses": [0, 12]},
+    "ebit_ttm_yoy_single_basis*": {"fontes": ["ebit_ttm"], "meses": [0, 12]},
+    "net_income_total_ttm_yoy_single_basis*": {"fontes": ["net_income_total_ttm"], "meses": [0, 12]},
+    "cfo_ttm_yoy_single_basis*": {"fontes": ["cfo_ttm"], "meses": [0, 12]},
+}
+
+
+def colunas_de(diretas):
+    return diretas + [d + "_restated" for d in diretas] + COLUNAS_EXTRAS
+
+
+def colunas_derivadas_de(derivadas):
+    out = dict(derivadas)
+    for nome, spec in derivadas.items():
+        reap = {**spec, "fontes": [f + "_restated" for f in spec["fontes"]]}  # lado reapresentado: as fontes são as células *_restated (update.marked_changes)
+        out[nome + "_restated"] = reap
+        if "yoy" in nome:
+            out[nome + "_restated__basis_alert"] = reap
+            ambos = {**spec, "fontes": spec["fontes"] + reap["fontes"]}  # compara o reapresentado com o PIT do ano anterior
+            for sufixo in ("__prior_restated", "__prior_restatement_pct"):
+                out[nome + sufixo] = ambos
+    return {**out, **COLUNAS_DERIVADAS_EXTRAS}
+
+
+def regra(nome, id_, data, descricao, decisao, documentos, marcas, causas=None, diretas=TTM_DIRETAS, derivadas=DERIVADAS):
+    r = {"id": id_, "data": data, "descricao": descricao, "decisao": decisao, "documentos": documentos, "variaveis": diretas, "colunas": colunas_de(diretas),
+         "marcas": marcas, "derivadas": derivadas, "colunas_derivadas": colunas_derivadas_de(derivadas)}
+    if causas:
+        r["causas"] = causas
+    (out / f"{nome}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf8")
+
+
+regra("dva_contradiz_20261211", "dva_contradiz_20261211", "2026-12-11",
+      "Regra curada DVA_CONTRADICTS: quando a DVA do próprio documento contradiz a DRE, as linhas da DRE desse documento ficam NA com causa (data/live/regras_curadas.json)",
+      "pesquisador, regras curadas (DVA_CONTRADICTS_), conferência R5c de 11/12/2026", ["data/live/regras_curadas.json"],
+      ["DVA_CONTRADICTS_"], diretas=TTM_DIRETAS + TRIMESTRE, derivadas={**DERIVADAS, **TRIMESTRE_DERIVADAS})
+regra("acumulado_contraditado_20261209", "acumulado_contraditado_20261209", "2026-12-09",
+      "Acumulado contraditado pelo próprio documento e primeiro trimestre contraditado pelo ITR seguinte: a soma ou o acumulado que lê a linha contraditada fica barrado; com prova, o trimestre vale o implícito, com marca",
+      "pesquisador, cartões de 09/12/2026 (acumulado contraditado; primeiro trimestre)", ["data/live/acumulado_contraditado.json"],
+      ["acumulado_contraditado_20261209", "accumulated_route_year_to_date_contradicted_by_own_document", "quarter_sum_reads_row_contradicted_by_own_document",
+       "accumulated_route_reads_row_of_first_quarter_contradicted_by_next_itr", "quarter_sum_reads_row_of_first_quarter_contradicted_by_next_itr",
+       "first_quarter_implied_by_next_itr_after_contradiction"], causas=["basis_context_unwaived"], diretas=TTM_DIRETAS + ["*_quarter"], derivadas=DERIVADAS)
+regra("versao_substituida_20261209", "versao_substituida_20261209", "2026-12-09",
+      "Versão substituída: o trimestre aceito de documento substituído antes do corte final sai da soma; a célula fica NA com causa ou é relida na versão em vigor",
+      "pesquisador, cartão de 09/12/2026", ["data/live/versao_substituida.json"],
+      ["versao_substituida_20261209", "accepted_quarter_document_superseded_before_final_cutoff", "accepted_quarter_reread_in_version_in_force_at_cutoff"], causas=["basis_operand_restated"])
+regra("rota_dre_20261208", "rota_dre_20261208", "2026-12-08",
+      "Rota única da DRE: as contas da DRE seguem uma rota comum; sem rota comum, o TTM fica NA com causa",
+      "pesquisador, cartão de 08/12/2026", ["data/live/rota_dre.json"],
+      ["rota_dre_20261208", "dre_routes_without_common_route", "dre_account_without_valid_route", "dre_follower_without_value_on_leader_route", "dre_single_route_changed_route",
+       "dre_single_route_exception_accumulated_route_by_rule"], causas=["route_disagreement", "basis_context_unwaived"])
+regra("identidade_lucro_20261208", "identidade_lucro_20261208", "2026-12-08",
+      "Identidade do lucro: as rotas da família do lucro têm de fechar entre si",
+      "pesquisador, cartão de 08/12/2026", ["data/live/identidade_lucro.json"],
+      ["identidade_lucro_20261208", "profit_identity_routes_disagree", "profit_identity_common_route"])
+regra("conflito_rotas_20261208", "conflito_rotas_20261208", "2026-12-08",
+      "Conflito de rotas: onde a rota acumulada e a soma dos trimestres discordam, vale a acumulada (anual da DFP + acumulado do ano no ITR corrente − o do ano anterior)",
+      "pesquisador, cartão de 08/12/2026", ["data/live/conflito_rotas.json"],
+      ["conflito_rotas_20261208", "accumulated_route_preferred_over_disagreeing_quarter_sum", "route_conflict_accumulated"])
+veiculo = json.loads(Path(sys.argv[2]).read_text("utf8"))
+veiculo.update(id="veiculo_20261208_marcas", marcas=["veiculo_20261208", "vehicle_prior_year_stock", "vehicle_company_prior_year_stock", "prior_year_stock_of_vehicle_company",
+               "twelve_month_flow_of_vehicle_company", "growth_base_of_vehicle_company", "vehicle_predecessor_dependent_not_recomputed", "prior_year_stock_of_documented_predecessor"], causas=["vehicle_company_prior_year_stock", "basis_context_unwaived"])
+veiculo["colunas_derivadas"] = {**veiculo.get("colunas_derivadas", {}), **colunas_derivadas_de(veiculo.get("derivadas", {}))}  # ensaio 7: icpc09, dda_scope, capex e o lado reapresentado
+(out / "veiculo_20261208_marcas.json").write_text(json.dumps(veiculo, ensure_ascii=False, indent=1), encoding="utf8")
+print(sorted(p.name for p in out.glob("*.json")))

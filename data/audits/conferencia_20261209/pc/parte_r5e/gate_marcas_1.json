@@ -1,0 +1,81 @@
+{
+ "ultimo_documento_anterior": "2026-11-19",
+ "celulas_conferidas": 3164994,
+ "reescritas": 6907,
+ "exemplos": [
+  [
+   "BR_CVM_000094",
+   "2015-09-30",
+   "ebit_ttm",
+   23025000.0,
+   23193000.0
+  ],
+  [
+   "BR_CVM_000094",
+   "2015-09-30",
+   "profit_before_tax_ttm",
+   18218000.0,
+   18385000.0
+  ],
+  [
+   "BR_CVM_000094",
+   "2015-09-30",
+   "tax_rate_proxy",
+   0.3471841036337688,
+   0.3440304596138156
+  ],
+  [
+   "BR_CVM_004723",
+   "2012-03-31",
+   "ebit_ttm",
+   -231000.0,
+   -181000.0
+  ],
+  [
+   "BR_CVM_004723",
+   "2012-03-31",
+   "profit_before_tax_ttm",
+   -2579000.0,
+   -2529000.0
+  ],
+  [
+   "BR_CVM_004723",
+   "2012-03-31",
+   "income_tax_ttm",
+   -608000.0,
+   -658000.0
+  ],
+  [
+   "BR_CVM_008672",
+   "2014-06-30",
+   "ebit_ttm",
+   -76324000.0,
+   -77454000.0
+  ],
+  [
+   "BR_CVM_008672",
+   "2014-06-30",
+   "profit_before_tax_ttm",
+   -154897000.0,
+   -156029000.0
+  ],
+  [
+   "BR_CVM_008672",
+   "2014-09-30",
+   "ebit_ttm",
+   -38465000.0,
+   -39595000.0
+  ]
+ ],
+ "ok": false,
+ "reescritas_versoes_fora": 0,
+ "reescritas_por_regra": {
+  "acumulado_contraditado_20261209": 122,
+  "conflito_rotas_20261208": 2245,
+  "dva_contradiz_20261211": 35,
+  "rota_dre_20261208": 781,
+  "veiculo_20261208_marcas": 1392,
+  "versao_substituida_20261209": 2964
+ },
+ "contra": "release rodada4_base"
+}

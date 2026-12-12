@@ -1,0 +1,110 @@
+{
+  "base": null,
+  "painel": "C:\\motor_execucoes\\vivo_rodada5\\publicacao\\release",
+  "checagens": {
+    "painel": [
+      {
+        "checagem": "chaves_painel",
+        "situacao": "ok",
+        "descricao": "Uma linha por companhia e data de referência",
+        "repetidas": 0
+      },
+      {
+        "checagem": "escala_suspeita",
+        "situacao": "alerta",
+        "descricao": "Ativo mais de 200 vezes acima ou abaixo da mediana da companhia (erro de escala de cerca de 1000x em ITR)",
+        "linhas": 47,
+        "empresas": 11,
+        "por_documento": [
+          {
+            "document_type": "DFP",
+            "len": 11
+          },
+          {
+            "document_type": "ITR",
+            "len": 36
+          }
+        ]
+      },
+      {
+        "checagem": "escala_transicoes",
+        "situacao": "alerta",
+        "descricao": "Mudanças de cerca de 1000x em várias contas do balanço entre documentos consecutivos (AccountingControls.scale_alerts)",
+        "transicoes": 77,
+        "empresas": 18,
+        "contas": "C:\\motor_execucoes\\vivo_rodada5\\insumos\\current_candidate_accounts_v17.parquet"
+      },
+      {
+        "checagem": "identidade_contabil",
+        "situacao": "alerta",
+        "descricao": "Contas restritas (NA) por divergência de identidade contábil nos controles; o valor não entra no painel",
+        "contas": 4766,
+        "empresas": 231,
+        "por_controle": {
+          "income_attribution": 4461,
+          "balance_assets_liabilities_equity": 98,
+          "income_tax_discontinued": 96,
+          "continuing_income": 72,
+          "gross_profit": 46,
+          "total_income": 39,
+          "balance_totals": 23
+        }
+      },
+      {
+        "checagem": "lacunas_identidade",
+        "situacao": "alerta",
+        "descricao": "Células do painel vazias por divergência de identidade contábil",
+        "celulas": 1011,
+        "empresas": 149
+      },
+      {
+        "checagem": "identidade_lucro_ttm",
+        "situacao": "alerta",
+        "descricao": "Lucro líquido (TTM) igual a LAIR + IR + descontinuadas; acima de 4000 e de 0.5% do maior termo é material",
+        "executada": true,
+        "linhas_material": 14,
+        "empresas_material": 11,
+        "linhas_arredondamento": 117,
+        "material_com_descontinuadas_na": 0
+      },
+      {
+        "checagem": "identidade_lucro_trimestre",
+        "situacao": "alerta",
+        "descricao": "Lucro líquido (trimestre) igual a LAIR + IR + descontinuadas; acima de 4000 e de 0.5% do maior termo é material",
+        "executada": true,
+        "linhas_material": 2,
+        "empresas_material": 1,
+        "linhas_arredondamento": 1,
+        "material_com_descontinuadas_na": 0
+      },
+      {
+        "checagem": "dicionario_painel",
+        "situacao": "alerta",
+        "descricao": "Colunas do painel sem entrada no dicionário (colunas de lacuna fora)",
+        "quantidade": 1,
+        "colunas": [
+          "ebitda_disclosed_ttm_restated"
+        ]
+      }
+    ]
+  },
+  "situacao": "alerta",
+  "falhas": [],
+  "alertas": [
+    "escala_suspeita",
+    "escala_transicoes",
+    "identidade_contabil",
+    "lacunas_identidade",
+    "identidade_lucro_ttm",
+    "identidade_lucro_trimestre",
+    "dicionario_painel"
+  ],
+  "tabelas": [
+    "painel_escala_suspeita.parquet",
+    "painel_escala_transicoes.parquet",
+    "painel_identidade_contabil.parquet",
+    "painel_identidade_lucro_trimestre.parquet",
+    "painel_identidade_lucro_ttm.parquet",
+    "painel_lacunas_identidade.parquet"
+  ]
+}
