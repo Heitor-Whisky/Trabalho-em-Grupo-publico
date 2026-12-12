@@ -8,6 +8,27 @@ Lista do que ficou depois da v17, a entrega vigente ([LEIA_ME](../../ENTREGA_FIN
 [revisão geral](../../data/audits/revisao_geral_v16_2_20261030/LEIA_ME.md) e a auditoria independente da v16.2, e depois congela a
 base. O plano está em [PLANO_V17.md](PLANO_V17.md).
 
+## 0s. Pausa para reorganizar os arquivos (12/12/2026): o que fica pendente e a ordem da retomada
+
+Em 12/12/2026 o pesquisador pausou as melhorias para revisar a estrutura de arquivos (tirar dados de rodadas antigas e referências a arquivos velhos). O foco continua o mesmo: montar daqui para a frente a base mais robusta possível. Esta seção junta o que estava em curso, para a retomada não depender da memória das sessões. Os detalhes de cada item estão nas seções 0p a 0r e nos LEIA_ME citados.
+
+**Ordem planejada da retomada**
+
+1. **Base da rodada5.** A rodada5 (rodada inteira de 11/12/2026, master e1ca0abb, safra 20261124) é a release vigente; a `rodada5_base` estava sendo formada no computador quando a pausa começou. Falta conferir a base (trava e kit, como em `data/audits/base_rodada3_20261201`) e registrar o resultado numa pasta própria de `data/audits`. Abertos da publicação: 025704 1T20 e a entrada de `ebitda_disclosed_ttm_restated` no dicionário (0r).
+2. **Base inteira da capitalização: registro antigo que não bate.** A execução da base inteira para na lista do erro provado que não bate com a linha-base nova (decisão "Parar e listar para curadoria", 0o): na linha-base v15.3, 3 linhas de `curadoria_mes_novo_20261207` (2026-10); na 2.24 bruta, 4 linhas (021148 2026-09, de R$ 4 mil; 014320 2016-09; 023485 2017-06 e 2017-09, em que `unica_A` antes estava vazia). É a próxima parada da base inteira.
+3. **Quantidade de ações, provas soltas.**
+   - 32 linhas de companhias com mais de uma classe no caso inverso (aumento de capital provado pela ata) ficaram sem valor, porque a ata não diz a quantidade por classe (`conferencia_q2_20261212`). Também ficaram 21 aumentos sem documento e 361 sem ata do ato.
+   - CTAX11: a composição da unit reprova no controle de preço (2,4% a 2,5%) e foi à curadoria.
+   - KROT11: 5 linhas na trava sem conferência pelos preços; o preço da Kroton em 2012-03 e 2012-04 pela composição da KROT11 está em aberto.
+   - Biomm 2016-12: a composição conta as ações antes da deliberação do aumento.
+   - Units: 10 linhas da RNEW11 sem prova; 6 units sem composição nos trechos do FRE (pedem o PDF do item 18 no RAD).
+   - Americel 2010-12: a regra do preço carregado (`liquidez_classe.preco_carregado`, regra `liquidez_classe_20261211b`) está programada; falta medir no computador. O mapa casa AMCE3 só a partir de 2011-01.
+4. **Trava da liquidez.** 32 linhas sem prova (44 estatutos do RAD resolveriam) e 6 linhas novas de 2010 pela COTAHIST de 2009 (005207, 012262, 006629). A 014362 (5 linhas abaixo de 0,001%) e as 14 diferenças mínimas da P10 ficaram só anotadas, por decisão do pesquisador.
+5. **Saltos de preço com a mesma quantidade.** Varredura de 11/12/2026: persistentes a revisar (004693 2021-01, 003549 2017-02, 005983 2017-01, 019569 2025-06 e 2025-07, 024961 2025-10), MTIG4F com PN em 2015, 021440 2023-03 e GOL 2025-06 a 2025-10 (documento só de 02/03/2026).
+6. **Tesouraria.** A trava está zerada (PR 63). Fica a proposta de trocar o controle por uma prova automática pelo balanço e pelo FRE, em vez de comparar com o vizinho.
+7. **Regras já decididas para a rodada inteira nova** (0p e 0q): o registro das 65 janelas de deslistagem (`data/audits/deslistagem_20261208`), com os documentos a baixar, e a regra do ITR contra o FRE na FF3 2.25. Depois, refazer a base inteira a partir da FF3 2.25, sem congelar nada (decisão de 07/12/2026).
+8. **Menores.** Sinal do PL de holdings novas e da Springer; a composição do capital do ITR/DFP pode contar ações subscritas (decisão de 11/12/2026: conta desde a homologação; conferir as linhas de 2020 em diante com o balanço e a DMPL).
+
 ## 0r. Rodada5 e a publicação por regra (11-12/12/2026)
 
 - Rodada inteira rodada5 (11/12/2026, master e1ca0abb, safra 20261124): comparação com a rodada4 em [pc/parte_r5](../../data/audits/conferencia_20261209/pc/parte_r5/LEIA_ME.md), origem das células sem marca em [parte_r5b](../../data/audits/conferencia_20261209/pc/parte_r5b/LEIA_ME.md) (conflito de rotas de 08/12, que não deixa chave no JSON).
