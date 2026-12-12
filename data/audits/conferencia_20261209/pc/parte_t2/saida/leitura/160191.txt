@@ -1,0 +1,77 @@
+ITR - Informações Trimestrais - 30/06/2026 - AXIA Energia S.A.         Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/06/2026
+
+Do Capital Integralizado                 2.336.989
+Ordinárias                                 606.231
+Preferenciais
+Total                                    2.943.220
+
+Em Tesouraria                                60.080
+Ordinárias                                   15.799
+Preferenciais                                75.879
+Total
+
+                                                                #Error
+                                                                #Error
+
+                                                                        PÁGINA: 1 de 77
+
+--- linha 56
+Preferenciais
+Total                                    2.943.220
+
+Em Tesouraria                                60.080
+Ordinárias                                   15.799
+Preferenciais                                75.879
+Total
+--- linha 328
+                                                                        3.820.240                           0
+2.03.02.04 Opções Outorgadas                                           -5.098.573              -5.070.370
+                                                                       -5.098.573              -5.070.370
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Doações e Subvenções
+
+--- linha 3267
+
+                           ADR                                                        61.150.768          2,62  9.806.632       1,62              --        --  70.957.400         2,41
+
+                           Ações em Tesouraria                                        60.080.781          2,57  15.798.876      2,61              --        --  75.879.657         2,58
+
+                           FMP - FGTS Eletrobras²                                     53.977.687          2,31  410.028         0,07              --        --  54.387.715         1,85
+
+--- linha 3295
+
+ADR                                        53.413.903                          2,63   --              --        5.067.077       1,81  15.371.017      2,53      --             --         73.851.997     2,53
+
+Ações em Tesouraria                 52.799.078                                 2,60   4.361        2,97         7.362.600       2,63  15.813.910      2,61      --             --         75.979.949     2,61
+
+FMP - FGTS Eletrobras²              48.465.930                                 2,39   --              --        --              --    10.476.141      1,73      --             --         58.942.071     2,02
+
+--- linha 3315
+
+ITR - Informações Trimestrais - 30/06/2026 - AXIA Energia S.A.                                                                                                             Versão : 1
+
+       22.2 Ações em tesouraria                                                           CONTROLADORA
+
+Notas Explicativas                                                30/06/2026                                      31/12/2025
+
+--- linha 3331
+
+                                                                  75.879.657      3.003.437                 75.979.949                   3.034.806
+
+                                                                                                            Tabela 45 ­ Ações em tesouraria
+
+                                                                                          CONTROLADORA
+
+--- linha 3357
+
+                                                                                          3.003.437               59.457.555
+
+                                                                                                                          Tabela 46 ­ Movimentação de ações em tesouraria
+
+   NOTA 23 - RESULTADO POR AÇÃO

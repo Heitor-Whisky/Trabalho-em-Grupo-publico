@@ -1,0 +1,30 @@
+ITR - Informações Trimestrais - 30/06/2023 - CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/06/2023
+
+Do Capital Integralizado                   259.638
+Ordinárias                                          0
+Preferenciais
+Total                                      259.638
+
+Em Tesouraria                                12.206
+Ordinárias                                          0
+Preferenciais
+Total                                        12.206
+
+                                          #Error
+                                          #Error
+
+                                                                                       PÁGINA: 1 de 15
+
+--- linha 42
+Preferenciais
+Total                                      259.638
+
+Em Tesouraria                                12.206
+Ordinárias                                          0
+Preferenciais
+Total                                        12.206

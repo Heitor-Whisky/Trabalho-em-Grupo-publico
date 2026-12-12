@@ -1,0 +1,78 @@
+ITR - Informações Trimestrais - 30/09/2021 - Plano & Plano Desenvolvimento Imobiliário S.A.  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Unidades)                       30/09/2021
+
+Do Capital Integralizado             204.256.000
+Ordinárias                                          0
+Preferenciais
+Total                                204.256.000
+
+Em Tesouraria                                  1.527
+Ordinárias                                          0
+Preferenciais
+Total                                          1.527
+
+                                          #Error
+                                          #Error
+
+                                                                                             PÁGINA: 1 de 107
+
+--- linha 55
+Preferenciais
+Total                                204.256.000
+
+Em Tesouraria                                  1.527
+Ordinárias                                          0
+Preferenciais
+Total                                          1.527
+--- linha 305
+6.03.03     Pagamentos de empréstimos e financiamentos                                          -2.823                               -1.681
+6.03.05     Integralização de capital                                                           -2.050
+6.03.06     Custos de transação capitalizados                                                   -3.627                                      0
+6.03.07     Aquisição de ações próprias para manutenção em tesouraria                            2.854                                   258
+6.03.08     Reconhecimento de plano de ações                                                                                        93.033
+6.03.09     Pagamento de debêntures                                                                    0
+6.03.11     Debêntures captadas                                                                27.604                                       0
+--- linha 725
+6.03.04     Empréstimos e financiamentos captados                                             -19.642                                       0
+6.03.05     Integralização de capital                                                                                                    151
+6.03.06     Custos de transação capitalizados                                                       -15
+6.03.07     Aquisição de ações próprias para manutenção em tesouraria                         -29.765                             -249.396
+6.03.08     Reconhecimento de plano de ações                                                  -40.000                              366.579
+6.03.09     Pagamento de debêntures
+                                                                                                -2.160                              40.006
+--- linha 1608
+PATRIMÔNIO LÍQUIDO                                6.512      0,6%                                5.330    0,6%  -12,5%
+                                                     196     0,0%                                   934   0,1%   22,2%
+Capital social                                       -       0,0%                                   -     0,0%  -79,0%
+Ações em tesouraria                                  760     0,1%                                   661   0,1%
+Reserva de capital                                                                                                 0,0%
+Reservas de lucros                             328.025     27,8%                              230.144            15,0%
+Participação dos acionistas não controladores
+--- linha 4168
+Cyrela Brazil Reality S.A. Empreendimentos e Participações                                                         68.435
+Rodrigo Fairbanks Von Uhlendorff                                                                                   29.940
+Rodrigo Uchoa Luna                                                                                                 41.549
+Ações em tesouraria
+Outros                                                                                                               400
+Total                                                                                                              63.932
+                                                                                                                   204.256
+--- linha 4223
+
+                                                                                              400         1.527
+
+Custo médio das ações em tesouraria (R$ por ação)                                                          3,79
+Valor de mercado das ações em tesouraria                                                                  1.527
+
+c) Reserva de capital
+--- linha 4356
+      representarão, nos programas de opção de compra de ações a serem aprovados a partir do
+      presente Plano, o máximo de 5% (cinco por cento) das ações de emissão da Companhia então
+      existentes. Uma vez exercida a opção pelos interessados, poderão ser oferecidas opções de
+      compra de Ações existentes em Tesouraria, ou Ações que serão objeto de emissão através de
+      aumento do capital social da Companhia. Os acionistas, nos termos do que dispõe o art. 171,
+      § 3o, da Lei 6.404/76, não terão preferência no recebimento ou exercício da opção de compra de
+      Ações relacionada ao Plano.

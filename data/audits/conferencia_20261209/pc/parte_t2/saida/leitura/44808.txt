@@ -1,0 +1,86 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2014 - CONTAX PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICVIAeLrsão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Unidades)                                  31/12/2014
+
+Do Capital Integralizado                            119.725.707
+Ordinárias                                          226.042.163
+Preferenciais                                       345.767.870
+Total
+                                                       1.358.300
+Em Tesouraria                                          5.433.200
+Ordinárias                                             6.791.500
+Preferenciais
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                  PÁGINA: 1 de 134
+
+--- linha 79
+Preferenciais                                       345.767.870
+Total
+                                                       1.358.300
+Em Tesouraria                                          5.433.200
+Ordinárias                                             6.791.500
+Preferenciais
+Total
+--- linha 255
+                                                                                   0                                                        0                            39.898
+2.03.02    Reservas de Capital                                             76.671                                                  101.419                               75.788
+                                                                           76.671                                                  101.419                               75.788
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Reservas de Capital
+
+--- linha 1123
+Investidores                                 Forte crescimento das operações Contact Center na América Latina (ex-
+                                             Brasil), que totalizaram uma receita de R$ 654,8 milhões em 2014,
+Daniel de Andrade Gomes                      representando 19% do total (crescimento de 25% em moeda funcional em
+Diretor de Tesouraria e RI                   relação a 2013).
+
+Alexandre Alves Freire                       Margem EBITDA de 12,0% e margem EBIT de 6,9%, com evolução de 0,8 p.p e
+Gerente de RI                                1,5 p.p., respectivamente, na comparação com o ano anterior.
+--- linha 5906
+     25.1.1 Composição do capital social por natureza
+
+Ações ordinárias                             31/12/2014   BR GAAP e IFRS
+Ações em tesouraria                                            Consolidado
+Ações em circulação                          119.725.707          31/12/2013
+                                             (1.358.300)
+                                             118.367.407         119.725.707
+--- linha 5939
+  Cisão CTX Participações                -      4.467.493
+  Desdobramento                          -   117.736.300
+  Conversão para UNITS                   -   (27.444.668)
+  Compra de ações (tesouraria)  (1.006.289)   (1.407.184)
+  Venda de ações em tesouraria           -
+                                                1.406.969
+Ações no final do exercício     118.367.407
+--- linha 5947
+
+25.2 Ações em tesouraria
+
+A Companhia possui 1.358.300 ações de sua própria emissão em tesouraria, com custo
+médio de R$17,15 (dezessete reais e quinze centavos) por ação, com valor de mercado
+correspondente a R$14.941. Durante o exercício findo em 31 de dezembro de 2014,
+conforme autorizado pelo Conselho de Administração, a Companhia adquiriu 1.006.289
+--- linha 5989
+  Conselho da administração                        24.577    0,02               -      -
+  Diretoria                                    1.358.300     1,13                     0,29
+                                              17.801.335    14,88         352.011    11,25
+Ações em tesouraria                                                    13.480.737
+Outros                                        119.725.707  100,00                   100,00
+                                                                       119.725.707
+
+--- linha 6440
+relativas a Programas nos quais sejam contemplados como beneficiários.
+
+Para atender ao exercício das opções, a Companhia poderá emitir novas ações ou utilizar
+ações mantidas em tesouraria.
+
+A posição das opções outorgadas em aberto em 31 de dezembro de 2014 está demonstrada
+a seguir:

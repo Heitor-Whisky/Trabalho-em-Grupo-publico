@@ -1,0 +1,4 @@
+ok 95205 11223790
+ok 105335 11741288
+alvo 2
+[conferir] fim: código 0, pico 0.17 GB (teto 4.0 GB), 36.4 s

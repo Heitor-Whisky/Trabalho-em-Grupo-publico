@@ -1,0 +1,7 @@
+[conferir 20:43:01] trabalho pesado em curso: conferir q1_5f_008605.py (pid 28264, desde 2026-12-11T20:42:56); uma conferência ou rodada por vez: esperando a vez
+ok 81560 9480001
+ok 83346 8339672
+ok 84733 18589953
+ok 86745 9165216
+alvo 4
+[conferir] fim: código 0, pico 0.19 GB (teto 4.0 GB), 62.0 s

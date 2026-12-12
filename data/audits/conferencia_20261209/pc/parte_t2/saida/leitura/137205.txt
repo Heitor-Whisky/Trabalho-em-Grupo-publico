@@ -1,0 +1,53 @@
+ITR - Informações Trimestrais - 31/03/2024 - PETROLEO BRASILEIRO S.A. PETROBRAS  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Unidades)                       31/03/2024
+
+Do Capital Integralizado           7.442.454.142
+Ordinárias                         5.602.042.788
+Preferenciais                    13.044.496.930
+Total
+                                           222.760
+Em Tesouraria                        134.986.509
+Ordinárias                           135.209.269
+Preferenciais
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                 PÁGINA: 1 de 100
+
+--- linha 56
+Preferenciais                    13.044.496.930
+Total
+                                           222.760
+Em Tesouraria                        134.986.509
+Ordinárias                           135.209.269
+Preferenciais
+Total
+--- linha 1941
+       Patrimônio Líquido                                                            (1.685)      159.171
+          Atribuível aos acionistas da Petrobras                                     182.873       16.376
+             Capital subscrito e integralizado                                        21.016       1.899
+             Reserva de capital, transações de capital e ações em tesouraria          2.286      1.050.888
+             Reservas de lucros                                                     1.067.292
+             Outros resultados abrangentes
+          Atribuível aos acionistas não controladores
+--- linha 4946
+As ações preferenciais têm prioridade no caso de reembolso do capital, não asseguram direito de voto e não são
+conversíveis em ações ordinárias.
+
+Há ações de titularidade da Petrobras que estão mantidas em tesouraria no montante de R$ 4.798 (R$ 3.651 em 31 de
+dezembro de 2023), representadas por 135.209.269 ações, sendo 222.760 ações ordinárias e 134.986.509 ações
+preferenciais.
+
+--- linha 4985
+
+Em 3 de agosto de 2023, o Conselho da Administração aprovou Programa de Recompra de Ações, cujo objetivo é a
+aquisição de até 157,8 milhões ações preferenciais de emissão da companhia, na Bolsa de Valores do Brasil (B3), para
+permanência em tesouraria com posterior cancelamento, sem redução do capital social. O Programa tem sido realizado
+no contexto da Política de Remuneração de Acionistas, aprovada em 28 de julho de 2023, e no prazo máximo de 12
+meses.

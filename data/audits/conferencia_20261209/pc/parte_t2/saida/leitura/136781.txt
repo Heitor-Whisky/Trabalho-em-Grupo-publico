@@ -1,0 +1,125 @@
+ITR - Informações Trimestrais - 31/03/2024 - CSU DIGITAL S.A.                             Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            31/03/2024
+
+Do Capital Integralizado               41.800.000
+Ordinárias                                          0
+Preferenciais
+Total                                  41.800.000
+
+Em Tesouraria                                    544
+Ordinárias                                          0
+Preferenciais
+Total                                            544
+
+                                          #Error
+                                          #Error
+
+                                                               PÁGINA: 1 de 85
+
+--- linha 57
+Preferenciais
+Total                                  41.800.000
+
+Em Tesouraria                                    544
+Ordinárias                                          0
+Preferenciais
+Total                                            544
+--- linha 1876
+
+                  Capital social: O capital social da CSU Digital é constituído por 41,8 milhões de ações
+                  ordinárias (ON), das quais, em 31/03/2024, 54,24% pertenciam ao Controlador, 1,30%
+                  eram mantidas em Tesouraria, 0,10% pertenciam aos administradores e 44,36%
+                  estavam em livre circulação no mercado (free float, sendo que deste volume, em
+                  set/22, foi comunicada aquisição de participação acionária relevante da gestora Real
+                  Investor Gestão de Recursos Ltda, detendo 5,25% à época, sendo a posição atualizada
+--- linha 2111
+
+                                11    90.412    62.081         95.254    67.050 Reservas de Lucros                            217.922  200.179       217.922      200.179
+
+                                      469.357   431.012        473.905   435.123 Ações em Tesouraria                          (3.064)       (3.064)  (3.064)      (3.064)
+
+                                      475.852   436.713        480.617   441.033                                              447.312  429.356       447.312      429.356
+
+--- linha 2208
+                                                                                Reservas de Lucros
+
+                                          Capital  Reserva de    Ações em       Retenção de  Reserva     Lucros         Dividendo           Outros       Patrimônio Líquido      Participação   Patrimônio
+                                          Social     Capital     Tesouraria        Lucros     Legal   Acumulados        Adicional         Resultados        Atribuível aos             em      Líquido Total
+                                          169.232         2.402                                                         Proposto         Abrangentes       Controladores
+                                                            169       (3.064)                                        -                                                           Controladora         381.846
+                                          169.232                           49                                20.201                  -          13.568               381.846
+--- linha 2216
+                                                          3.009       (3.015)                                (6.000)                             13.568                 20.201                             169
+Lucro Líquido do Exercício                229.232                     (3.064)   177.907      21.801           14.201          17.312             13.537                     169                              49
+Opções Outorgadas Reconhecidas (Nota 21)  229.232           213                 143.108      26.222                                                                          49
+Baixa de Ações em Tesouraria                                          (3.064)                                        -                           13.537                                                (6.000)
+Destinação do Lucro (Nota 19)                             3.222                 143.108      26.222           24.232                                                    (6.000)
+                                                                      (3.064)                                (6.500)                                                                                  396.265
+   Juros sobre Capital Próprio                            3.222                                               17.732                                                  396.265
+--- linha 2399
+   registro e ações que são negociadas na bolsa de valores B3 ­ Brasil, Bolsa, Balcão. O controlador em
+   última instância é o Diretor-Presidente e fundador da Companhia, Marcos Ribeiro Leite, que detém
+   diretamente 0,2% das ações e 54,00% das ações por meio da Greeneville Delaware LLC. Diversos outros
+   acionistas detêm 44,5% das ações e, além disso, a Companhia possui 1,30% de ações em tesouraria.
+
+   A Companhia é controladora da subsidiária integral CSU Digital International LLC, constituída em 21 de
+   dezembro de 2022, localizada nos Estados Unidos da América, que funciona como ponto de apoio para a
+--- linha 3272
+Em 31 de março de 2024 e 31 de março de 2023, o capital subscrito e totalmente
+integralizado é composto por 41.800.000 ações ordinárias, sem valor nominal.
+
+18.2 Ações em tesouraria
+
+                                                                Custo de Aquisição por Ação - em Reais
+
+--- linha 3291
+Saldo em 31 de Março de 2024
+
+Com base na posição acionária em 31 de março de 2024 e 31 de dezembro de 2023, a
+quantidade base para determinação do limite de 10% (Free Float) das ações em tesouraria
+é de 1.857.279.
+
+Em 31 de março de 2024, o valor de mercado das ações mantidas em tesouraria,
+--- linha 3357
+
+A Administração da Companhia, aprovou em Assembleia Geral Ordinária a distribuição de
+proventos aos acionistas, na forma de JCP, relativos ao 1T24, no montante bruto de R$ 6,5 milhões,
+ou R$ 0,157551065 por ação, já excluídas as ações em tesouraria, com a retenção do Imposto de
+Renda na fonte a ser efetuada de acordo com a legislação em vigor e respeitadas as exceções legais.
+O pagamento do JCP relativo ao 1T24 foi realizado no dia 04 de abril de 2024, com base na posição
+
+--- linha 3563
+
+Em reunião do Conselho de Administração realizada em 26 de maio de 2015, foi aprovada a criação
+de um Plano de Incentivo e Retenção Baseado em Ações, aprovado pela CVM em 20 de julho de
+2015, com objetivo de transferir a titularidade das ações disponíveis em tesouraria, 543.535 em 31
+de março de 2024 e 31 de dezembro de 2023 de forma não remunerada, isto é, sem opção de
+compra, obedecendo os prazos de 24 a 36 meses a partir da data de outorga e demais condições
+estabelecidas no programa.
+--- linha 3570
+
+Até 31 de Março de 2024, foram outorgadas 379.091 ações a 23 funcionários da Companhia. No
+período de três meses findo em 31 de março de 2024 foi reconhecida o montante de R$ 213 (em
+31 de dezembro de 2023 R$ 607), e não foram reconhecidas baixas em ações de tesouraria (em 31
+de dezembro de 2023, baixados em ações em tesouraria R$ 77), referente a todos os programas
+de plano de opções de ações e de ações em tesouraria.
+
+--- linha 3721
+Denominador (em Unidades de Ações)                                                     40.777              40.899
+   Número Médio Ponderado de Ações Ordinárias (Excluídas                               41.156              41.225
+
+Ações em Tesouraria)
+
+   Número Médio Ponderado de Ações Ordinárias (Excluídas
+Ações em Tesouraria e Potenciais Ações Concedidas a
+--- linha 3820
+                                           Marcos Ribeiro Leite   18.583.867       0,2%   18.583.867       0,2%
+                                                                       543.535   44,5%         543.535   44,5%
+Demais                                                            41.800.000              41.800.000
+Tesouraria                                                                         1,3%                    1,3%
+TOTAL CSUD3                                                                     100,0%                  100,0%
+Data: 31 de março de 2024

@@ -4,6 +4,7 @@ import argparse
 import copy
 import io
 import json
+import shutil
 from datetime import date
 from pathlib import Path
 
@@ -564,6 +565,8 @@ CONFERENCIA_P18 = "conferencia_p18_20261211"
 CONFERENCIA_P18_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p18"
 CONFERENCIA_T1 = "conferencia_t1_20261211"
 CONFERENCIA_T1_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_t1"
+CONFERENCIA_T2 = "conferencia_t2_20261211"
+CONFERENCIA_T2_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_t2/saida"
 CONFERENCIA_Q1 = "conferencia_q1_20261211"
 CONFERENCIA_Q1_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_q1/validacao"
 
@@ -592,7 +595,7 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
     assert gravado.slice(reg.height)["camada"].unique(maintain_order=True).to_list() == [CURADORIA_MES_NOVO, TRIAGEM_20A50, CONFERENCIA_O, CONFERENCIA_O3,
                                                                                    CONFERENCIA_P3, CONFERENCIA_P3B,
                                                                                    CONFERENCIA_P3C, CONFERENCIA_P4B, CONFERENCIA_P7, CONFERENCIA_P8, CONFERENCIA_P12B,
-                                                                                   CONFERENCIA_P14, CONFERENCIA_P16, CONFERENCIA_P18, CONFERENCIA_T1, CONFERENCIA_Q1]
+                                                                                   CONFERENCIA_P14, CONFERENCIA_P16, CONFERENCIA_P18, CONFERENCIA_T1, CONFERENCIA_Q1, CONFERENCIA_T2]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -688,7 +691,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 475  # + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026)
+    assert cur.height == 6 and reg.height == 702  # + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2)
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -754,7 +757,7 @@ def mes_novo(tmp_path_factory, regras_copiadas):
     # a linha-base nova: a origem de 03/12 com 2026-10 completo (o preço passa a ser do último pregão)
     nova = pl.read_parquet(ORIGEM).with_columns(pl.when(pl.col("ano_mes") == "2026-10").then(pl.lit(date(2026, 10, 30))).otherwise(pl.col("d")).alias("d"))
     nova.write_parquet(pasta / "nova.parquet")
-    with _sem_controle_tesouraria():  # o controle pararia em três documentos ainda não lidos (o 160730 da 027910 entre eles) (teste próprio abaixo)
+    with _sem_controle_tesouraria():  # sem as conferências T1 e T2 o controle pararia (o 160730 da 027910 entre eles) (teste próprio abaixo)
         manifest = cap.executar("mn", pasta / "nova.parquet", regras_copiadas, None, pasta / "saida", anterior=VIGENTE, meses_cobertura=["2026-10"],
                                 raiz=ROOT, sem_teste_c=True)
     return pasta, manifest
@@ -762,9 +765,14 @@ def mes_novo(tmp_path_factory, regras_copiadas):
 
 def test_mes_novo_para_na_tesouraria_suspeita_que_o_vizinho_da_mesma_grandeza_escondia(tmp_path, regras_copiadas):
     # auditoria de 08/12/2026, achado 4: o 160730 da 027910 vem depois do 157669, também suspeito; contra o vizinho mais próximo ele passava
-    # depois da conferência T1 (11/12/2026), de sete documentos ficam três, os certos só pela composição (002437, 016616 e 027910)
-    with pytest.raises(SystemExit, match=r"tesouraria em escala trocada: 3 linhas mensais \(3 documentos\)"):
-        cap.executar("x", ORIGEM, regras_copiadas, None, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT, sem_teste_c=True)
+    # as conferências T1 e T2 (11-12/2026) leram esses documentos; sem a lista de tesouraria_conferida, o controle volta a parar neles
+    regras = tmp_path / "regras"
+    shutil.copytree(regras_copiadas, regras)
+    conf = json.loads((regras / "conferidos.json").read_text("utf8"))
+    conf.pop(cap.TESOURARIA_CONFERIDA)
+    (regras / "conferidos.json").write_text(json.dumps(conf, ensure_ascii=False), encoding="utf8")
+    with pytest.raises(SystemExit, match=r"tesouraria em escala trocada"):
+        cap.executar("x", ORIGEM, regras, None, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT, sem_teste_c=True)
     lista = pl.read_csv(tmp_path / "s.tesouraria_escala_suspeita.csv", infer_schema_length=0)
     assert ("BR_CVM_027910", "160730") in set(lista.select("company_id", "documento").iter_rows())
     assert not (tmp_path / "s").exists()
@@ -1704,13 +1712,34 @@ def test_as_linhas_e_os_documentos_da_conferencia_t1_sao_os_do_pc():
     assert p["motivo"].str.contains("tesouraria").all() and (p["depois"].cast(pl.Float64) > p["antes"].cast(pl.Float64)).all()
     cap.validar_erro_provado(reg)
     _, conferidos = _regras()
-    conf = {(e["company_id"], e["documento"]): e for e in conferidos[cap.TESOURARIA_CONFERIDA]}
+    conf = {(e["company_id"], e["documento"]): e for e in conferidos[cap.TESOURARIA_CONFERIDA] if "conferência T1" in e["motivo"]}
     prop = json.loads((CONFERENCIA_T1_PASTA / "tesouraria_conferida_proposta.json").read_text("utf8"))[cap.TESOURARIA_CONFERIDA]
     fracos = json.loads((CONFERENCIA_T1_PASTA / "tesouraria_conferida_so_composicao_t1.json").read_text("utf8"))["documentos"]
     assert len(prop) == 136 and len(conf) == 92 and len(fracos) == 44
     assert {(e["company_id"], e["documento"]) for e in prop} == set(conf) | {(e["company_id"], e["documento"]) for e in fracos}
     assert all(conf[(e["company_id"], e["documento"])] == e for e in prop if (e["company_id"], e["documento"]) in conf)
     assert {e["company_id"] for e in fracos} == {"BR_CVM_002437", "BR_CVM_011991", "BR_CVM_016616", "BR_CVM_027910"}
+
+
+def test_as_linhas_e_os_documentos_da_conferencia_t2_sao_os_do_pc():
+    """Conferência T2 (12/12/2026, leitura no RAD): das 44 certas só pela composição, a CEG (016616, 12.206 ON e não 12.206 mil) e a Wetzel (011991,
+    107 ON e 217 PN) estavam em escala trocada; Celgpar (021393) com tesouraria zero; Metisa (008753) pela posição mais recente entregue; Oi
+    (011312) pela DFP 2018; e o erro contrário (tesouraria mil vezes menor) de 019909, 020044, 019100 e 025070. 19 documentos certos."""
+    reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
+    p = reg.filter(pl.col("camada") == CONFERENCIA_T2)
+    fonte = pl.read_csv(CONFERENCIA_T2_PASTA / "erro_provado_proposto_t2.csv", infer_schema_length=0)
+    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 227
+    assert dict(p.group_by("company_id").len().iter_rows()) == {
+        "BR_CVM_008753": 11, "BR_CVM_011312": 3, "BR_CVM_011991": 21, "BR_CVM_016616": 73, "BR_CVM_019100": 12, "BR_CVM_019909": 3,
+        "BR_CVM_020044": 3, "BR_CVM_021393": 97, "BR_CVM_025070": 4}
+    assert p["motivo"].str.contains("tesouraria").all()
+    cap.validar_erro_provado(reg)
+    _, conferidos = _regras()
+    conf = {(e["company_id"], e["documento"]): e for e in conferidos[cap.TESOURARIA_CONFERIDA]}
+    prop = json.loads((CONFERENCIA_T2_PASTA / "tesouraria_conferida_proposta_t2.json").read_text("utf8"))[cap.TESOURARIA_CONFERIDA]
+    assert len(prop) == 19 and len(conf) == 111 and all(conf[(e["company_id"], e["documento"])] == e for e in prop)
+    # nenhum documento da CEG nem da Wetzel ficou como conferido
+    assert not {c for c, _ in conf} & {"BR_CVM_016616", "BR_CVM_011991"}
 
 
 def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_conferidos(tmp_path):
@@ -1726,6 +1755,17 @@ def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_con
             "BR_CVM_021393", "BR_CVM_022357", "BR_CVM_022454", "BR_CVM_027677", "BR_CVM_027910"} <= {c for c, _ in docs}
     reg = cap.ler_erro_provado(REGRAS)
     _, conferidos = _regras()
+    # com as conferências T1 e T2 (11-12/2026) a linha-base da v15.3 não para mais
+    r2 = cap.conferir_tesouraria_escala(base, reg, conferidos)
+    assert r2.height == sus.height and dict(r2.group_by("resolvida_por").len().iter_rows()) == {
+        f"erro_provado:{TRIAGEM_20A50}": 11, "erro_provado:correcao_auditoria": 1, "erro_provado:unica_A": 1, f"erro_provado:{CONFERENCIA_T1}": 17,
+        f"erro_provado:{CONFERENCIA_T2}": 225, cap.TESOURARIA_CONFERIDA: 427}
+    # o estado depois da T1, antes da T2: sem as 227 linhas da T2 e sem os 19 documentos que ela conferiu
+    prop_t2 = {(e["company_id"], e["documento"]) for e in json.loads((CONFERENCIA_T2_PASTA / "tesouraria_conferida_proposta_t2.json").read_text("utf8"))[
+        cap.TESOURARIA_CONFERIDA]}
+    reg = reg.filter(pl.col("camada") != CONFERENCIA_T2)
+    conferidos = conferidos | {cap.TESOURARIA_CONFERIDA: [e for e in conferidos[cap.TESOURARIA_CONFERIDA]
+                                                           if (e["company_id"], e["documento"]) not in prop_t2]}
     with pytest.raises(cap.TesourariaEscalaSuspeita) as e:
         cap.conferir_tesouraria_escala(base, reg, conferidos)
     falta = e.value.lista

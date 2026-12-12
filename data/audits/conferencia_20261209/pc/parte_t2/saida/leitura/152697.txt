@@ -1,0 +1,77 @@
+ITR - Informações Trimestrais - 30/09/2025 - AXIA Energia S.A.         Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/09/2025
+
+Do Capital Integralizado                 2.028.544
+Ordinárias                                 280.088
+Preferenciais
+Total                                    2.308.632
+
+Em Tesouraria                                52.799
+Ordinárias                                     7.367
+Preferenciais
+Total                                        60.166
+
+                                                                #Error
+                                                                #Error
+
+                                                                        PÁGINA: 1 de 84
+
+--- linha 56
+Preferenciais
+Total                                    2.308.632
+
+Em Tesouraria                                52.799
+Ordinárias                                     7.367
+Preferenciais
+Total                                        60.166
+--- linha 328
+                                                                       -5.192.068                 -5.256.409
+2.03.02.04 Opções Outorgadas
+
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Doações e Subvenções
+
+--- linha 3925
+Grupo Governo¹                                                              --     --                                                                          1            100,00
+ Acionistas não Residentes           916.452.201                45,18            1,09   39.103.273   13,97                                                     --                   955.555.475  41,39
+ ADR                                                                     1.600     --                                                                          --              --
+Ações em Tesouraria                  608.586.838                30,00       --   2,97   101.873.753  36,39                                                     --              --   710.462.191  30,77
+ FMP - FGTS Eletrobras²                                                            --                                                                          --              --
+ Demais pessoas físicas e jurídicas  55.413.903                 2,73     4.361   95,94  4.950.630    1,77                                                      --              --   60.364.533     2,61
+                                                                            --    100                                                                                    1     --
+--- linha 3951
+                     ACIONISTA       QUANTIDADE                 %      Série A    %     Série B      %                                               Golden Share             %     QUANTIDADE     %
+Grupo Governo¹                                                              --     --                                                                          1            100,00
+ Acionistas não Residentes           938.909.404                46,32            1,09   39.144.977   13,98                                                     --                   978.054.382  42,39
+ Ações em Tesouraria                                                     1.600   2,97                                                                          --              --
+ ADR                                 574.687.848                28,35    4.361     --   106.094.337  37,90                                                     --              --   680.783.785  29,51
+FMP - FGTS Eletrobras²                                                             --                                                                          --              --
+Demais pessoas físicas e jurídicas   52.224.491                 2,58        --   95,94  7.237.000    2,59                                                      --              --   59.465.852     2,58
+--- linha 3974
+
+ITR - Informações Trimestrais - 30/09/2025 - AXIA Energia S.A.                                                                                                                           Versão : 1
+
+       24.2 Ações em tesouraria                                                   CONTROLADORA
+
+Notas Explicativas                                                    30/09/2025                                             31/12/2024
+
+--- linha 3988
+
+                                                                      60.166.037 2.252.578 59.465.852 2.223.011
+
+                                                                                             Tabela 59 ­ Ações em tesouraria
+
+                                                                                                  CONTROLADORA
+
+--- linha 4004
+
+                                                                      60.166.037 2.252.578 58.219.156 2.176.507
+
+                                                                                  Tabela 60 ­ Movimentação de Ações em tesouraria
+
+   NOTA 25 - RESULTADO POR AÇÃO

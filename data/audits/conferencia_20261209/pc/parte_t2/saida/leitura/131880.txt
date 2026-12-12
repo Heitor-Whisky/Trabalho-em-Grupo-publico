@@ -1,0 +1,69 @@
+ITR - Informações Trimestrais - 30/09/2023 - AXIA Energia S.A.         Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/09/2023
+
+Do Capital Integralizado                 2.027.011
+Ordinárias                                 280.088
+Preferenciais
+Total                                    2.307.099
+
+Em Tesouraria                                46.375
+Ordinárias                                     6.842
+Preferenciais
+Total                                        53.217
+
+                                                                #Error
+                                                                #Error
+
+                                                                        PÁGINA: 1 de 77
+
+--- linha 55
+Preferenciais
+Total                                    2.307.099
+
+Em Tesouraria                                46.375
+Ordinárias                                     6.842
+Preferenciais
+Total                                        53.217
+--- linha 296
+2.03.02     Reservas de Capital                                        11.905.748             13.867.170
+2.03.02.01  Ágio na Emissão de Ações                                    3.384.310               3.384.310
+2.03.02.04  Opções Outorgadas                                               11.091                          0
+2.03.02.05  Ações em Tesouraria                                        -1.972.514                           0
+2.03.02.07  Doações e Subvenções                                        7.077.355               7.077.355
+2.03.02.08  Outras reservas de capital                                  3.405.506               3.405.505
+2.03.04     Reservas de Lucros                                         33.910.233             33.910.233
+--- linha 3402
+as ações de classe "A" (subscritas até 23 de junho de 1969) e 6% para as de classe "B" (subscritas a
+partir de 24 de junho de 1969), calculados sobre o capital correspondente a cada classe de ações.
+
+25.2 Ações em tesouraria
+25.2.1 Incorporação de ações
+
+O objetivo desta operação foi de tornar a Eletrobras a única acionista das subsidiárias Furnas, Chesf,
+--- linha 3409
+Eletronorte e CGT Eletrosul, proporcionando aos acionistas minoritários das controladas a opção de
+migrar para a base acionária da Eletrobras ou exercer o direito de retirada. No processo de incorporação
+de ações, a Eletrobras emitiu 5.872.034 ações ordinárias, aumentando o capital social em R$ 286.086.
+Permanecem na tesouraria da Companhia 3.451.692 ações ordinárias, no montante de R$ 168.168,
+decorrentes do exercício do direito de retirada dos acionistas que não migraram para a estrutura
+acionária da Eletrobras (acionistas dissidentes).
+
+--- linha 3421
+em caixa, otimizando a alocação de capital da Companhia. O prazo máximo para liquidação das operações
+é de até 18 meses.
+
+A seguir, encontra-se quadro contemplando a totalidade das ações em tesouraria:
+
+Recompra de ações                                                       CLASSE                         30/09/2023                  VALOR
+Ações restritas                                                             ON                                                         1.548.116
+--- linha 3455
+                                                                                  863.402
+
+No cálculo unitário dos valores apurados de dividendo por ação, estão sendo desconsideradas as ações
+em tesouraria.
+
+NOTA 26 ­ RESULTADO POR AÇÃO

@@ -1,0 +1,62 @@
+ITR - Informações Trimestrais - 30/06/2025 - AXIA Energia S.A.         Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/06/2025
+
+Do Capital Integralizado                 2.028.544
+Ordinárias                                 280.088
+Preferenciais
+Total                                    2.308.632
+
+Em Tesouraria                                52.216
+Ordinárias                                     7.241
+Preferenciais
+Total                                        59.457
+
+                                                                #Error
+                                                                #Error
+
+                                                                        PÁGINA: 1 de 78
+
+--- linha 56
+Preferenciais
+Total                                    2.308.632
+
+Em Tesouraria                                52.216
+Ordinárias                                     7.241
+Preferenciais
+Total                                        59.457
+--- linha 328
+                                                                       -5.237.787                 -5.256.409
+2.03.02.04 Opções Outorgadas                                           -5.237.787                 -5.256.409
+
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Doações e Subvenções
+
+--- linha 3722
+                                                                                                                                                                       1       --
+FMP - FGTS Eletrobras²                      52.853.550                                                      2,61   --       --            --          --                   100,00   52.853.550     2,29
+
+Ações em Tesouraria                         52.216.195                                                      2,57   4.361    2,97          7.237.000   2,59                          59.457.556     2,58
+
+Demais pessoas físicas e jurídicas          359.771.606                                                     17,74  140.959  95,94  121.260.859        43,30                         481.173.424  20,84
+
+--- linha 3745
+                                                                                                                                                                       --      --
+Acionistas não Residentes                   574.687.848                                                     28,35  1.600    1,09   106.094.337        37,90            --      --   680.783.785  29,51
+                                                                                                                                                                       --      --
+Ações em Tesouraria                         52.224.491                                                      2,58   4.361    2,97          7.237.000   2,59             --      --   59.465.852     2,58
+                                                                                                                                                                       1       --
+ADR                                         50.908.103                                                      2,51   --       --            4.812.944   1,72                 100,00   55.721.047     2,42
+
+--- linha 5190
+
+NoOtavsalEorxpolircatçiãvoasacima mencionado poderá sofrer pequena variação até as datas de corte em função
+
+   do programa de recompra de ações, que impacta o número de ações em tesouraria. A data de corte
+   para os detentores de ações de emissão da Eletrobras negociadas na B3 será dia 15 de agosto de
+   2025, e record date para os detentores de American Depositary Receipts (ADRs) negociados na New
+   York Stock Exchange (NYSE) será no dia 18 de agosto de 2025. As ações da Eletrobras na B3 e os

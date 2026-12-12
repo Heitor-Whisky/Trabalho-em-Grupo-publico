@@ -1,0 +1,30 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2012 - CIA CELG DE PARTICIPACOES - CELGPAR  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Mil)                                       31/12/2012
+
+Do Capital Integralizado                                   32.774
+Ordinárias                                                         0
+Preferenciais
+Total                                                      32.774
+
+Em Tesouraria                                                      0
+Ordinárias                                                         0
+Preferenciais                                                      0
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                                 PÁGINA: 1 de 102
+
+--- linha 58
+Preferenciais
+Total                                                      32.774
+
+Em Tesouraria                                                      0
+Ordinárias                                                         0
+Preferenciais                                                      0
+Total
