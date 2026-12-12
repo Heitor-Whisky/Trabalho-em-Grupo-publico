@@ -1,0 +1,62 @@
+[
+ {
+  "company_id": "BR_CVM_021636",
+  "ano_mes": "2013-08",
+  "q_on": 156834302,
+  "q_pn": 74268110,
+  "documento": "FRE RAD 31048 (2013 v2, entregue 2013-08-20; 17.1 com capital de 12/08/2013: 156.834.312 ON e 74.268.100 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/31048.zip, sha256 5c9d71d2d1528f8e36ee80c11bf9ff00afba97370bd09bf8f265590da1a29556) | IPE 390724 (comunicado de 13/08/2013, conversão de 30.552 ON em PN, já contida no 17.1 acima), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/390724.pdf, sha256 41e5bd74d4e2893f877be85223f93a2ff2920cdf0920145f5edb22af516d9a9c) | IPE 391974 (comunicado de 28/08/2013, conversão de mais 10 ON em PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/391974.pdf, sha256 afd5d90985350de10e57d77101465248b7eb9148ae66cb51a0329bb6c6a56413)",
+  "sha256": "5c9d71d2d1528f8e36ee80c11bf9ff00afba97370bd09bf8f265590da1a29556 | 41e5bd74d4e2893f877be85223f93a2ff2920cdf0920145f5edb22af516d9a9c | afd5d90985350de10e57d77101465248b7eb9148ae66cb51a0329bb6c6a56413",
+  "motivo": "a linha traz a composição antiga (156.508.015 ON e 73.523.850 PN): falta o aumento de 356.849 units (356.849 ON + 713.698 PN) já integralizado em 12/08/2013 e as conversões de ON em PN de 13/08 (30.552) e 27/08 (10); no fim de agosto eram 156.834.302 ON e 74.268.110 PN",
+  "camada": "conferencia_q1_20261211"
+ },
+ {
+  "company_id": "BR_CVM_021636",
+  "ano_mes": "2015-12",
+  "q_on": 236874031,
+  "q_pn": 81898898,
+  "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | IPE 495791 (comunicado de 18/12/2015, entregue 2015-12-18: conversão de 9.424 ON em PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/495791.pdf, sha256 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733)",
+  "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636 | 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733",
+  "motivo": "a linha mantém a divisão de antes da conversão de 9.424 ON em PN de 18/12/2015; o total (318.772.929 ações) está certo, só a divisão entre as classes muda; no fim do mês eram 236.874.031 ON e 81.898.898 PN",
+  "camada": "conferencia_q1_20261211"
+ },
+ {
+  "company_id": "BR_CVM_021636",
+  "ano_mes": "2016-01",
+  "q_on": 236874031,
+  "q_pn": 81898898,
+  "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | IPE 495791 (comunicado de 18/12/2015, entregue 2015-12-18: conversão de 9.424 ON em PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/495791.pdf, sha256 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733) | FRE RAD 52971 (2015 v9, entregue 2016-01-20; 17.1: 236.874.031 ON e 81.898.898 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/52971.zip, sha256 979861c7c20cd420c1ac32b112bcd5d4247346efd9ed8b6346e0b0ad74f58eec)",
+  "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636 | 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733 | 979861c7c20cd420c1ac32b112bcd5d4247346efd9ed8b6346e0b0ad74f58eec",
+  "motivo": "a linha mantém a divisão de antes da conversão de 9.424 ON em PN de 18/12/2015; o total (318.772.929 ações) está certo, só a divisão entre as classes muda; no fim do mês eram 236.874.031 ON e 81.898.898 PN",
+  "camada": "conferencia_q1_20261211"
+ },
+ {
+  "company_id": "BR_CVM_021636",
+  "ano_mes": "2016-02",
+  "q_on": 236874031,
+  "q_pn": 81898898,
+  "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | IPE 495791 (comunicado de 18/12/2015, entregue 2015-12-18: conversão de 9.424 ON em PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/495791.pdf, sha256 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733) | FRE RAD 52971 (2015 v9, entregue 2016-01-20; 17.1: 236.874.031 ON e 81.898.898 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/52971.zip, sha256 979861c7c20cd420c1ac32b112bcd5d4247346efd9ed8b6346e0b0ad74f58eec)",
+  "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636 | 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733 | 979861c7c20cd420c1ac32b112bcd5d4247346efd9ed8b6346e0b0ad74f58eec",
+  "motivo": "a linha mantém a divisão de antes da conversão de 9.424 ON em PN de 18/12/2015; o total (318.772.929 ações) está certo, só a divisão entre as classes muda; no fim do mês eram 236.874.031 ON e 81.898.898 PN",
+  "camada": "conferencia_q1_20261211"
+ },
+ {
+  "company_id": "BR_CVM_021636",
+  "ano_mes": "2016-03",
+  "q_on": 236874031,
+  "q_pn": 81898898,
+  "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | IPE 495791 (comunicado de 18/12/2015, entregue 2015-12-18: conversão de 9.424 ON em PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/495791.pdf, sha256 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733) | FRE RAD 52971 (2015 v9, entregue 2016-01-20; 17.1: 236.874.031 ON e 81.898.898 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/52971.zip, sha256 979861c7c20cd420c1ac32b112bcd5d4247346efd9ed8b6346e0b0ad74f58eec)",
+  "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636 | 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733 | 979861c7c20cd420c1ac32b112bcd5d4247346efd9ed8b6346e0b0ad74f58eec",
+  "motivo": "a linha mantém a divisão de antes da conversão de 9.424 ON em PN de 18/12/2015; o total (318.772.929 ações) está certo, só a divisão entre as classes muda; no fim do mês eram 236.874.031 ON e 81.898.898 PN",
+  "camada": "conferencia_q1_20261211"
+ },
+ {
+  "company_id": "BR_CVM_021636",
+  "ano_mes": "2016-04",
+  "q_on": 236874031,
+  "q_pn": 81898898,
+  "documento": "IPE 469746 (ata da RCA de 06/05/2015, entregue 2015-05-07: 236.883.455 ON e 81.889.474 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/469746.pdf, sha256 518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636) | IPE 495791 (comunicado de 18/12/2015, entregue 2015-12-18: conversão de 9.424 ON em PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/495791.pdf, sha256 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733) | FRE RAD 52971 (2015 v9, entregue 2016-01-20; 17.1: 236.874.031 ON e 81.898.898 PN), baixado do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados/52971.zip, sha256 979861c7c20cd420c1ac32b112bcd5d4247346efd9ed8b6346e0b0ad74f58eec)",
+  "sha256": "518ca49ed594891fb6ae8d2ff953d99413cfc17e91f504125d8b90c02a8c3636 | 9277d0dde538804fe6f816cab6ee08b5d037cb9f7de208fdfb58591ab3a94733 | 979861c7c20cd420c1ac32b112bcd5d4247346efd9ed8b6346e0b0ad74f58eec",
+  "motivo": "a linha mantém a divisão de antes da conversão de 9.424 ON em PN de 18/12/2015; o total (318.772.929 ações) está certo, só a divisão entre as classes muda; no fim do mês eram 236.874.031 ON e 81.898.898 PN",
+  "camada": "conferencia_q1_20261211"
+ }
+]

@@ -1,0 +1,60 @@
+{
+ "eventos_lidos": 43,
+ "eventos_provados": 6,
+ "linhas_provadas_por_tabela": [
+  [
+   "v15_3",
+   9
+  ],
+  [
+   "v2_24_bruta",
+   9
+  ]
+ ],
+ "propostas": [
+  4,
+  3
+ ],
+ "depende_da_data": 4,
+ "ja_no_registro": 2,
+ "conta_antes_da_deliberacao": 2,
+ "sem_prova_por_documento": {
+  "386173": "não é o ato: o CA de 24/06/2013 só convoca a AGE de 16/07/2013 para homologar",
+  "999622": "aviso de homologação parcial; a quantidade da linha (868.279) não é nem a de antes nem a de depois do aviso",
+  "774139": "aviso de rateio de sobras; o texto não traz a quantidade de antes nem a de depois",
+  "463362": "comunicado de esclarecimento, sem homologação no texto",
+  "478043": "ata de 16/07/2015 homologa outro aumento (75.000.000 ON de 14/05/2015); a linha tem menos que o antes desse ato",
+  "605456": "ata de 28/03/2018 homologa o aumento da AGE de 11/09/2017; a quantidade da linha não é nem a de antes nem a de depois",
+  "837352": "homologa outro aumento (CA de 18/12/2020), não o de 14/07/2020",
+  "557135": "homologação parcial de 23/12/2016; a quantidade da linha não aparece no texto",
+  "361488": "edital/convocação com outro valor de aumento (R$ 11,6 mi)",
+  "682517": "AGO/E de 26/04/2019 ratifica o aumento de 22/11/2018; a quantidade da linha não aparece no texto",
+  "546504": "ata de 30/01/2017; a quantidade da linha não aparece no texto",
+  "776849": "proposta da administração, não o ato",
+  "903602": "homologa outro aumento (27.892.638 ON de 23/09/2021)",
+  "1173713": "a quantidade da linha não aparece no texto",
+  "364724": "homologa os 150.000.000 ON de 16/11/2012; a linha (269.131.360) tem menos que o antes do ato (276.756.464)",
+  "514054": "sumário de AGO/E; o texto não traz quantidades",
+  "926251": "homologa conversões de 15/12/2021; a linha tem a quantidade de antes desse ato",
+  "407423": "aviso de homologação parcial e retratação; a quantidade da linha não aparece no texto",
+  "359473": "ata de 05/12/2012; o texto não traz quantidades",
+  "430554": "homologação parcial de 26/06/2014; a quantidade da linha não aparece no texto",
+  "853767": "a linha tem a quantidade de antes do ato (97.028.764)",
+  "364638": "edital; a homologação de que fala é a de saída de conselheiros",
+  "376499": "homologa a oferta de abril de 2013, não o aumento de 26/04/2012",
+  "358931": "homologa a oferta de 28/11/2012, não o aumento de 19/09/2012; o texto não traz quantidades",
+  "657880": "homologa o aumento da AGE de 15/10/2018; a quantidade da linha não aparece no texto",
+  "436071": "homologa o aumento da AGE de 05/06/2014, não o de 01/10/2013",
+  "962358": "homologa o aumento do CA de 22/12/2021, não o de 10/06/2021",
+  "379654": "a linha tem a quantidade de antes do ato (293.712.408)",
+  "568802": "homologação parcial de 19/06/2017; o texto não traz quantidades",
+  "724508": "homologa a oferta restrita de 05/12/2019; a linha tem a quantidade de antes desse ato (238.080.470)",
+  "342073": "o texto não fala de homologação",
+  "656927": "homologa a oferta de 13/12/2018, não o aumento de 09/03/2018",
+  "1116009": "homologa a oferta de 22/06/2023; a linha tem a quantidade de antes desse ato (277.247.309)",
+  "772635": "homologa o aumento do CA de 07/05/2020, não o de 13/11/2019",
+  "871407": "homologa a oferta de 26/05/2021; a quantidade da linha não aparece no texto",
+  "1019565": "aviso de homologação total de 04/10/2022; a quantidade da linha não aparece no texto",
+  "1042213": "homologação parcial de 16/12/2022; a quantidade da linha não aparece no texto"
+ }
+}

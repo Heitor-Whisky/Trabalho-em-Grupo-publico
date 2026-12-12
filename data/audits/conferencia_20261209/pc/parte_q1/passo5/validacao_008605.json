@@ -1,0 +1,66 @@
+{
+ "propostas": [
+  4,
+  1
+ ],
+ "leitor_sozinha": [
+  4,
+  1
+ ],
+ "leitor_somada_tudo_q1": [
+  458,
+  18
+ ],
+ "master": [
+  444,
+  13
+ ],
+ "linhas": {
+  "v15_3 2016-07 mensal": {},
+  "v15_3 2016-08 mensal": {},
+  "v15_3 2016-09 mensal": {},
+  "v15_3 2016-10 mensal": {},
+  "v15_3 2016-11 mensal": {},
+  "v15_3 2016-12 mensal": {},
+  "v15_3 2017-01 mensal": {},
+  "v15_3 2022-09 mensal": {},
+  "v15_3 2022-10 mensal": {},
+  "v15_3 2022-11 mensal": {},
+  "v15_3 2022-12 mensal": {},
+  "v15_3 2022-12 dezembro_formacao": {},
+  "v2_24_bruta 2016-07 mensal": {},
+  "v2_24_bruta 2016-08 mensal": {},
+  "v2_24_bruta 2016-09 mensal": {},
+  "v2_24_bruta 2016-10 mensal": {},
+  "v2_24_bruta 2016-11 mensal": {},
+  "v2_24_bruta 2016-12 mensal": {},
+  "v2_24_bruta 2017-01 mensal": {},
+  "v2_24_bruta 2022-09 mensal": {},
+  "v2_24_bruta 2022-10 mensal": {},
+  "v2_24_bruta 2022-11 mensal": {},
+  "v2_24_bruta 2022-12 mensal": {},
+  "v2_24_bruta 2022-12 dezembro_formacao": {}
+ },
+ "tabelas": {
+  "v15_3": {
+   "aplicadas_registro_somado": [
+    323,
+    17
+   ],
+   "divergentes": [
+    3,
+    0
+   ]
+  },
+  "v2_24_bruta": {
+   "aplicadas_registro_somado": [
+    448,
+    17
+   ],
+   "divergentes": [
+    4,
+    0
+   ]
+  }
+ }
+}
