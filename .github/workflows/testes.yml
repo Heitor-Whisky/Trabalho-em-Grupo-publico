@@ -1,51 +1,19 @@
 # Suíte de testes a cada envio e pull request; os testes que dependem do yfinance pulam sem o pacote (importorskip).
 #
-# Filtro de caminhos: commit que só traz dados não roda a suíte, com exceção do que os testes leem de data/, forçado no git:
+# Filtro de caminhos (passo "Mudou código?"): commit que só traz dados não roda a suíte, com exceção do que os testes leem de data/, forçado no git:
 # - data/**/*.py: scripts da cadeia importados pelos testes (test_rumo_v16, test_base_rodada3, test_rodada4), que importam outros scripts de data/;
 # - data/**/*.md: test_docs_links confere os links de todo .md versionado, inclusive os LEIA_ME de data/, e lê data/exports/README.md;
-# - os arquivos abaixo, todos de entregas preservadas: test_estimation_v17 e test_rumo_v16.
+# - os arquivos da lista CODIGO, todos de entregas preservadas: test_estimation_v17 e test_rumo_v16.
 # - a curadoria da auditoria de 28/11/2026 e a capitalização do Bloco 8, que test_capitalizacao_auditoria lê.
-# Teste novo que leia outro arquivo de data/ entra nesta lista. A lista se repete em push e pull_request.
-# O GitHub só compara os 300 primeiros arquivos de um envio: um commit de entrega com mais de 300 arquivos pode não disparar a suíte, mesmo
-# com código no meio. Nesses casos, rode à mão: gh workflow run testes.yml (por isso o workflow_dispatch).
+# Teste novo que leia outro arquivo de data/ entra na lista CODIGO do passo "Mudou código?".
+# O job roda sempre (o master protegido exige o check pytest; com filtro no gatilho, um PR só de dados ficaria sem o check e travado). Sem
+# código mudado, o job passa sem instalar nem testar. A comparação é com git diff, sem o limite de 300 arquivos do filtro do GitHub.
 name: testes
 
 on:
   workflow_dispatch:
   push:
-    paths:
-      - "**"
-      - "!data/**"
-      - "data/**/*.py"
-      - "data/**/*.md"
-      - "data/audits/estimacao_v17_20261030/v17/**/*.csv"
-      - "data/audits/formacao_v17_20261030/formacao_v17.json"
-      - "data/audits/formacao_v16_20261028/**"
-      - "data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet"
-      - "data/research/round17/selecao_v12.parquet"
-      - "data/research/round19/*.parquet"
-      - "data/research/serie_b3_v15_20261024/**"
-      - "data/audits/auditoria_20261128/curadoria_capitalizacao/*.csv"
-      - "data/audits/auditoria_20261128/documentos/*.csv"
-      - "data/research/ff3_capitalizacao_auditoria_20261128/**"
-      - "data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet"
   pull_request:
-    paths:
-      - "**"
-      - "!data/**"
-      - "data/**/*.py"
-      - "data/**/*.md"
-      - "data/audits/estimacao_v17_20261030/v17/**/*.csv"
-      - "data/audits/formacao_v17_20261030/formacao_v17.json"
-      - "data/audits/formacao_v16_20261028/**"
-      - "data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet"
-      - "data/research/round17/selecao_v12.parquet"
-      - "data/research/round19/*.parquet"
-      - "data/research/serie_b3_v15_20261024/**"
-      - "data/audits/auditoria_20261128/curadoria_capitalizacao/*.csv"
-      - "data/audits/auditoria_20261128/documentos/*.csv"
-      - "data/research/ff3_capitalizacao_auditoria_20261128/**"
-      - "data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet"
 
 jobs:
   pytest:
@@ -61,12 +29,61 @@ jobs:
         shell: bash  # bash -eo pipefail: no pwsh, um comando que falha no meio de um passo não para o passo
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # o passo seguinte compara com a base do PR ou com o envio anterior
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14.9"  # o do P314
           cache: pip
           cache-dependency-path: requirements.lock
+      - name: Mudou código?
+        id: filtro
+        env:
+          EVENTO: ${{ github.event_name }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          from pathlib import PurePosixPath
+          # o que conta como código: tudo fora de data/, e de data/ só o que os testes leem
+          CODIGO = [
+              "data/**/*.py",
+              "data/**/*.md",
+              "data/audits/estimacao_v17_20261030/v17/**/*.csv",
+              "data/audits/formacao_v17_20261030/formacao_v17.json",
+              "data/audits/formacao_v16_20261028/**",
+              "data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet",
+              "data/research/round17/selecao_v12.parquet",
+              "data/research/round19/*.parquet",
+              "data/research/serie_b3_v15_20261024/**",
+              "data/audits/auditoria_20261128/curadoria_capitalizacao/*.csv",
+              "data/audits/auditoria_20261128/documentos/*.csv",
+              "data/research/ff3_capitalizacao_auditoria_20261128/**",
+              "data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet",
+          ]
+          evento = os.environ["EVENTO"]
+          base = os.environ.get("BASE_PR") if evento == "pull_request" else os.environ.get("ANTES")
+          if evento == "workflow_dispatch" or not base or set(base) == {"0"}:
+              motivo, roda = f"{evento} sem base de comparação: roda tudo", True
+          else:
+              feito = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD" if evento == "pull_request" else f"{base}..HEAD"], capture_output=True, text=True)
+              if feito.returncode:
+                  motivo, roda = f"git diff falhou ({feito.stderr.strip()}): roda tudo", True
+              else:
+                  arquivos = [a for a in feito.stdout.splitlines() if a.strip()]
+                  def conta(a):
+                      p = PurePosixPath(a)
+                      return not p.full_match("data/**") or any(p.full_match(x) for x in CODIGO)
+                  codigo = [a for a in arquivos if conta(a)]
+                  roda = bool(codigo) or not arquivos
+                  motivo = f"{len(arquivos)} arquivos mudados, {len(codigo)} de código: " + (", ".join(codigo[:10]) if codigo else "só dados, a suíte não roda")
+          print(motivo)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"codigo={'sim' if roda else 'nao'}\n")
+          PY
       - name: Dependências (requirements.lock, resolvido no ambiente P314)
+        if: steps.filtro.outputs.codigo == 'sim'
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.lock
@@ -75,9 +92,11 @@ jobs:
       # ruff fica fora do lock: é ferramenta do CI, não dependência do projeto. Só erro real: sintaxe (E9) no repositório inteiro, menos data/
       # (pyproject.toml), e também os erros de pyflakes (F) nos arquivos novos da v17. Ampliar F exige limpar antes o código antigo.
       - name: Ruff
+        if: steps.filtro.outputs.codigo == 'sim'
         run: |
           python -m pip install "ruff>=0.14,<1"
           python -m ruff check --select E9 .
           python -m ruff check --select F,E9 scripts/gerar_referencia_cli.py scripts/nova_versao.py tests/test_ui_v17.py tests/test_integracao_v17.py
       - name: Testes
+        if: steps.filtro.outputs.codigo == 'sim'
         run: python -m pytest -q
