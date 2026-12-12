@@ -20,11 +20,11 @@ from marketdata.cadeia_base.comum import STAGES, read_json
 
 POLARS_READERS = ("read_parquet", "scan_parquet", "read_csv", "scan_csv", "read_parquet_schema", "read_ipc", "scan_ipc")
 
-# cada etapa: os grupos de insumos que ela pode ler (além dos próprios recibos, sempre)
+# cada etapa: os grupos de insumos que ela pode ler (além dos próprios recibos e do que ela mesma gravou, sempre)
 ETAPAS = {
     "preflight": ["catalogo", "paineis", "recibos_dos_paineis", "base_anterior", "cadeia_anterior", "rodada", "curadas", "linhagem_da_cadeia"],
     "celulas-painel": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada_publicacao"],
-    "configurar-formacao": ["catalogo", "congelados", "paineis", "cadeia_anterior", "insumos_da_formacao_anterior"],
+    "configurar-formacao": ["catalogo", "congelados", "paineis", "cadeia_anterior", "insumos_da_formacao_anterior", "saida_da_formacao"],
     "comparar-formacao": ["catalogo", "congelados", "paineis", "cadeia_anterior", "staging"],
     "controle-marcas": ["catalogo", "congelados", "cadeia_anterior", "rodada_anterior", "curadas", "linhagem_da_cadeia"],
     "camadas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "cadeia_anterior", "staging", "curadas", "linhagem_da_cadeia"],
@@ -64,6 +64,7 @@ def grupos(c) -> dict:
         "rodada_anterior": ([c.LIVE / c.OLD_RUN_LABEL / "documentos.parquet", c.LIVE / c.OLD_RUN_LABEL / "linhagem_pit.parquet"],
                             [c.OLD_RUN / "pit/reintegrado"]),
         "staging": ([], [c.BASE_STAGING]),
+        "saida_da_formacao": ([], [c.FORMATION]),
         "curadas": (c.curated_files(), []),
         "linhagem_da_cadeia": ([c.LINEAGE_CONFIG], []),
         "insumos_da_formacao_anterior": ([p for r in ("A", "B") for p in cfg_inputs(c.OLD_FORMATION / r / "formacao.json")], []),
@@ -103,6 +104,7 @@ class Vigia:
         self.watched = [_norm(c.ROOT / d) for d in ("data", "examples", "config")]
         self.engine, self.root = _norm(c.ENGINE), _norm(c.ROOT)
         self.aberturas, self.fora = [], []
+        self.escritos = set()  # o que a etapa gravou por open(): reler a própria saída não é insumo
 
     def declarado(self, path) -> bool:
         p = _norm(path)
@@ -125,7 +127,7 @@ class Vigia:
             return
         if not text or text.startswith(("<", "http://", "https://")) or not self.vigiado(text):
             return
-        ok = self.declarado(text)
+        ok = self.declarado(text) or _norm(text) in self.escritos
         self.aberturas.append((self.etapa, via, Path(text).resolve().as_posix(), ok))
         if not ok:
             self.fora.append(text)
@@ -152,6 +154,11 @@ def _gancho(event, args):
         path, mode = args[0], args[1] if len(args) > 1 else "r"
         if mode is None or not any(ch in str(mode) for ch in "wax+"):
             _ATUAL[-1].ver("python", path)
+        elif not isinstance(path, int):
+            try:
+                _ATUAL[-1].escritos.add(_norm(path if not isinstance(path, bytes) else path.decode()))
+            except Exception:
+                pass
 
 
 _GANCHO = []

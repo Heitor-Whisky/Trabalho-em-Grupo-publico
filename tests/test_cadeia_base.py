@@ -228,6 +228,21 @@ def test_watch_ignores_the_project_code_when_the_project_sits_inside_the_engine_
     assert not v.vigiado(root / "scripts/x.py") and v.vigiado(root / "data/live/outro.parquet") and v.vigiado(tmp_path / "vivo_x/dado.csv")
 
 
+def test_watch_lets_a_step_reread_what_it_wrote(small):
+    """configurar-formacao grava formacao.json e relê para o sha256: reler a própria saída não é insumo."""
+    own = small.ROOT / "data/live/saida_da_etapa.json"
+    with insumos.vigiar(small, "celulas-painel") as v:
+        with open(own, "w", encoding="utf8") as f:
+            f.write("{}")
+        open(own, encoding="utf8").read()
+    assert not v.fora
+    with insumos.vigiar(small, "configurar-formacao") as v:
+        (small.FORMATION / "A").mkdir(parents=True, exist_ok=True)
+        (small.FORMATION / "A/formacao.json").write_text("{}", encoding="utf8")
+        open(small.FORMATION / "A/formacao.json", encoding="utf8").read()
+    assert not v.fora
+
+
 def test_every_step_has_a_declaration_and_every_group_exists(small):
     groups = insumos.grupos(small)
     assert set(insumos.ETAPAS) == {"preflight", "celulas-painel", "configurar-formacao", "comparar-formacao", "controle-marcas", "camadas", "configurar-base",
