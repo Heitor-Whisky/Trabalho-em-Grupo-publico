@@ -222,3 +222,37 @@ def test_every_step_has_a_declaration_and_every_group_exists(small):
                                    "trava", "copiar"}
     assert all(g in groups for names in insumos.ETAPAS.values() for g in names)
     assert os.path.basename(insumos.__file__) == "insumos.py"
+
+
+def test_the_proof_config_differs_from_the_round_only_where_the_proof_needs():
+    """A prova de equivalência depois do registro: pastas próprias, base nova que não existe e o catálogo de antes; o resto igual, para os mesmos bytes."""
+    raw = {n: json.loads((ROOT / f"config/cadeia_base/{n}.json").read_text("utf8")) for n in ("rodada5_base", "rodada5_base_prova")}
+    changed = {k for k in raw["rodada5_base"].keys() | raw["rodada5_base_prova"].keys() if raw["rodada5_base"].get(k) != raw["rodada5_base_prova"].get(k)}
+    assert changed == {"descricao", "staging", "recibos", "base_nova", "catalogo"}
+    c = config.load(ROOT / "config/cadeia_base/rodada5_base_prova.json")
+    assert c.CATALOG.as_posix().endswith("catalogo_live_antes_do_registro.json") and c.BASE_LABEL == "rodada5_base"
+    assert config.load(ROOT / "config/cadeia_base/rodada5_base.json").CATALOG == c.LIVE / "catalogo_live.json"
+
+
+def test_proof_comparison_accepts_only_folder_names_and_code_fields(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("comparar_retrato", ROOT / "data/audits/cadeia_base_20261212/comparar_retrato.py")
+    comparar = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(comparar)
+    ref, new = tmp_path / "recibos", tmp_path / "recibos_prova"
+    ref.mkdir()
+    new.mkdir()
+    old_json = {"tudo_ok": True, "pasta": f"{ref.as_posix()}/trava", "identidade": {"a.py": "1"}}
+    (ref / "trava.json").write_text(json.dumps(old_json), encoding="utf8")
+    (ref / "dados.csv").write_bytes(b"x\r\n1\r\n")
+    (ref / "outro.csv").write_bytes(b"x\n1\n")
+    (new / "trava.json").write_text(json.dumps({**old_json, "pasta": f"{new.as_posix()}/trava", "identidade": {"b.py": "2"}}), encoding="utf8")
+    (new / "dados.csv").write_bytes(b"x\r\n1\r\n")
+    (new / "outro.csv").write_bytes(b"x\n2\n")
+    retrato = {"raizes": {"recibos": {"raiz": str(ref), "lista": [{"caminho": n, "sha256": comparar.sha(ref / n)} for n in ("trava.json", "dados.csv", "outro.csv")]}}}
+    (tmp_path / "retrato.json").write_text(json.dumps(retrato), encoding="utf8")
+    monkeypatch.setattr(sys, "argv", ["x", str(tmp_path / "retrato.json"), "--saida", str(tmp_path / "prova.json")])
+    with pytest.raises(SystemExit):
+        comparar.main()
+    res = json.loads((tmp_path / "prova.json").read_text("utf8"))
+    assert res["iguais"] == 1 and list(res["recibos_so_codigo"]) == ["recibos/trava.json"]
+    assert [d["arquivo"] for d in res["diferentes"]] == ["recibos/outro.csv"] and not res["tudo_ok"]
