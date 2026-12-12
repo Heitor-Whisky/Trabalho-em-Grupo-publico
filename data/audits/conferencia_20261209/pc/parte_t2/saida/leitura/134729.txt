@@ -1,0 +1,102 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2023 - AXIA Energia S.A.                             Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Mil)                                       31/12/2023
+
+Do Capital Integralizado                         2.027.011.498
+Ordinárias                                          280.088.314
+Preferenciais
+Total                                            2.307.099.812
+
+Em Tesouraria                                        49.809.906
+Ordinárias                                             6.842.161
+Preferenciais
+Total                                                56.652.067
+
+                                          #Error
+                                          #Error
+
+                                                                               PÁGINA: 1 de 291
+
+--- linha 58
+Preferenciais
+Total                                            2.307.099.812
+
+Em Tesouraria                                        49.809.906
+Ordinárias                                             6.842.161
+Preferenciais
+Total                                                56.652.067
+--- linha 297
+2.03.02     Reservas de Capital                                                        11.775.083                 13.867.170
+2.03.02.01  Ágio na Emissão de Ações                                                     3.384.310                  3.384.310
+2.03.02.04  Opções Outorgadas                                                                22.168                             0
+2.03.02.05  Ações em Tesouraria                                                         -2.114.256                              0
+2.03.02.07  Doações e Subvenções                                                         7.077.355                  7.077.354
+2.03.02.08  Outras reservas de capital                                                   3.405.506                  3.405.506
+2.03.04     Reservas de Lucros                                                         37.752.709                 33.910.233
+--- linha 4478
+                                                                      13.889.339         13.867.170                                                  13.889.339          13.867.170
+Reservas de capital e Instrumentos Patrimoniais Outorgados            (2.114.256)                    -                                               (2.114.256)                     -
+                                                                      37.536.595                                                                     37.536.595
+Ações em tesouraria                                                                      33.910.233                                                                      33.910.233
+                                                                           216.114                   -                                                    216.114                    -
+Reservas de lucros                                                    (7.186.060)                                                                    (7.186.060)
+                                                                  112.333.372            (6.978.161)                                             112.333.372             (6.978.161)
+--- linha 4627
+ Lucro (prejuízo) líquido do exercício                          32.2.2                                          -                         -                                                                                                        4.549.774                             4.394.861
+ Transações com acionistas:                                     33.2.1                -           22.169                                                        -           -                  -           -             -                -                        (154.913)
+ Ações Outorgadas                                                                     -                -        -                         -                     -           -                  -           -             -                -             22.169                                22.169
+ Ações em Tesouraria - Ações emitidas                            33.5                 -                -                                                        -           -                  -           -             -                -          (168.168)              -              (168.168)
+ Ações em Tesouraria - Recompra de ações                         33.5                 -                -        -                         -                     -           -                  -           -             -                -       (1.967.218)               -           (1.967.218)
+ Programa de Remuneração em Ações                                33.5                 -                -                                                        -           -                  -           -             -                -                                 -
+ Ações em Tesouraria - Acionistas dissidentes                                         -                -        -                         -                     -           -                  -           -             -                -             13.595              -                 13.595
+--- linha 9374
+de classe "B" (subscritas a partir de 24 de junho de 1969), calculados sobre o capital
+correspondente a cada classe de ações.
+
+33.2 Ações em tesouraria
+33.2.1 Incorporação de ações
+
+O objetivo desta operação foi de tornar a Eletrobras a única acionista das subsidiárias Furnas,
+--- linha 9381
+Chesf, Eletronorte e CGT Eletrosul, proporcionando aos acionistas minoritários das controladas
+a opção de migrar para a base acionária da Eletrobras ou exercer o direito de retirada. No
+processo de incorporação de ações, a Eletrobras emitiu 5.872.034 ações ordinárias, aumentando
+o capital social em R$ 286.086. Permanecem na tesouraria da Companhia 3.451.692 ações
+ordinárias, no montante de R$ 168.168, decorrentes do exercício do direito de retirada dos
+acionistas que não migraram para a estrutura acionária da Eletrobras (acionistas dissidentes).
+
+--- linha 9396
+O preço médio das recompras de ações realizadas ao longo do exercício de 2023 foi de 36,19
+reais para as ações ordinárias (ON) e de 39,07 reais para as ações preferenciais série B (PNB).
+
+A seguir, encontra-se quadro contemplando a totalidade das ações em tesouraria:
+
+                                                                                                                                                    71
+                                                                                                                                    PÁGINA: 157 de 291
+--- linha 15329
+de classe "B" (subscritas a partir de 24 de junho de 1969), calculados sobre o capital
+correspondente a cada classe de ações.
+
+33.2 Ações em tesouraria
+33.2.1 Incorporação de ações
+
+O objetivo desta operação foi de tornar a Eletrobras a única acionista das subsidiárias Furnas,
+--- linha 15336
+Chesf, Eletronorte e CGT Eletrosul, proporcionando aos acionistas minoritários das controladas
+a opção de migrar para a base acionária da Eletrobras ou exercer o direito de retirada. No
+processo de incorporação de ações, a Eletrobras emitiu 5.872.034 ações ordinárias, aumentando
+o capital social em R$ 286.086. Permanecem na tesouraria da Companhia 3.451.692 ações
+ordinárias, no montante de R$ 168.168, decorrentes do exercício do direito de retirada dos
+acionistas que não migraram para a estrutura acionária da Eletrobras (acionistas dissidentes).
+
+--- linha 15351
+O preço médio das recompras de ações realizadas ao longo do exercício de 2023 foi de 36,19
+reais para as ações ordinárias (ON) e de 39,07 reais para as ações preferenciais série B (PNB).
+
+A seguir, encontra-se quadro contemplando a totalidade das ações em tesouraria:
+
+                                                                                                                                                    71
+                                                                                                                                    PÁGINA: 250 de 291

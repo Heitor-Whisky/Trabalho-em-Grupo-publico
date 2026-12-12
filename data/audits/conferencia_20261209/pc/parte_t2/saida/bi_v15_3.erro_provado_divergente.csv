@@ -1,0 +1,4 @@
+company_id,ano_mes,camada,antes,depois,me_linha_base,caso
+BR_CVM_023574,2026-10,curadoria_mes_novo_20261207,2396615874.4,217874170.4,272342713.0,valor_da_base_nao_e_antes_nem_depois
+BR_CVM_025534,2026-10,curadoria_mes_novo_20261207,1795595379.16,4261067364.24,4019069106.36,valor_da_base_nao_e_antes_nem_depois
+BR_CVM_016101,2026-10,curadoria_mes_novo_20261207,5393063.28,34620732.74,37768072.08,valor_da_base_nao_e_antes_nem_depois

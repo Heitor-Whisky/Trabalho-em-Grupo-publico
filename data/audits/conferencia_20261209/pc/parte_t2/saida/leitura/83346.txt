@@ -1,0 +1,94 @@
+ITR - Informações Trimestrais - 31/03/2019 - OI S.A. - EM RECUPERAÇÃO JUDICIAL  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            31/03/2019
+
+Do Capital Integralizado                 5.796.478
+Ordinárias                                 157.727
+Preferenciais
+Total                                    5.954.205
+
+Em Tesouraria                                32.030
+Ordinárias                                     3.612
+Preferenciais
+Total                                        35.642
+
+                                          #Error
+                                          #Error
+
+                                                                                PÁGINA: 1 de 110
+
+--- linha 56
+Preferenciais
+Total                                    5.954.205
+
+Em Tesouraria                                32.030
+Ordinárias                                     3.612
+Preferenciais
+Total                                        35.642
+--- linha 302
+                                                                                        6.015.600                     -66.488
+2.03.02.02 Reserva Especial de Ágio na Incorporação                                   -16.961.705
+                                                                                          -904.435
+2.03.02.05 Ações em Tesouraria                                                             -32.300
+
+2.03.02.07 Doações e Subvenções para Investimento
+
+--- linha 816
+                                                                                            31.287              -17.530.108
+2.03.02.02 Reserva Especial de Ágio na Incorporação                                                 0                -519.300
+                                                                                        6.015.600                     -66.488
+2.03.02.05 Ações em Tesouraria                                                        -16.961.705                     243.491
+                                                                                          -904.435
+2.03.02.07 Doações e Subvenções para Investimentos                                         -32.300
+                                                                                           225.414
+--- linha 1991
+     Acordo celebrado em 08 de janeiro de 2019 entre Oi, sua acionista direta Bratel e Pharol, iniciando-se nesta
+     data o prazo para cumprimento da segunda parte das obrigações previstas incluindo (a) o pedido de
+     extinção da totalidade dos litígios envolvendo as Partes indicados no instrumento do Acordo ("Litígios") e
+     (b) a entrega à Bratel de 33,8 milhões ações da Oi que estão em sua Tesouraria, sendo 32 milhões ações
+     ordinárias e 1,8 milhões ações preferenciais.
+
+  Em 26 de abril de 2019, às 11h, na sede da Oi S.A. ­ Em Recuperação Judicial, foi realizada a Assembleia
+--- linha 2038
+
+Tabela 19 ­ Ações do Capital Social da Companhia
+
+Ordinárias     Ações do Capital   Em Tesouraria    Em circulação1
+Preferenciais          Social                         5.764.443.369
+                                      32.030.595       154.115.462
+                   5.796.477.760        3.611.755
+--- linha 2048
+Total          5.954.205.001      35.642.350       5.918.558.831
+
+Posição acionária em 31/03/2019.
+(1) As ações em circulação não consideram as ações detidas em tesouraria e pelos membros do Conselho de Administração e da Diretoria.
+
+                                                   26
+
+--- linha 2257
+                Administração aprovou, em conformidade com a Instrução CVM nº 567/2015, a aquisição de
+                1.800.000 ações preferenciais de emissão da própria Companhia com o objetivo de assegurar o
+                cumprimento de compromisso assumido pela Companhia de transferir ações de sua emissão mantidas
+                em tesouraria à Bratel, subsidiária integral da Pharol SGPS, S.A., no contexto de acordo celebrado
+                entre elas, objeto de Fato Relevante de 8 de janeiro de 2019 ("Acordo"), em operações cursadas no
+                mercado organizado de bolsa da B3 para a entrega das ações em tesouraria à Bratel, que ocorrerá em
+                até quatro dias úteis contados da data de homologação do Acordo pelo Juízo da Recuperação Judicial.
+--- linha 4675
+Ações ordinárias                                                                  157.727     157.727
+Ações preferenciais
+Total                                                                           5.954.205   2.455.974
+Ações em tesouraria
+Ações ordinárias                                                                32.030      32.030
+Ações preferenciais                                                              3.612       1.812
+Total                                                                           35.642      33.842
+--- linha 4689
+a destinação do lucro do exercício de 2018 no montante de R$ 24.591.140 para absorção de prejuízos
+acumulados de exercícios anteriores.
+
+(b) Ações em tesouraria
+
+Em fevereiro de 2019, a Companhia adquiriu 1.800.000 ações preferenciais de emissão da própria,
+por meio de operações em mercado organizado de bolsa, a um custo total de R$ 2.572, com o objetivo

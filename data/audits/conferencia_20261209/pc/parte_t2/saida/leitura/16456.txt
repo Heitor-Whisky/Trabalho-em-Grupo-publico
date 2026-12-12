@@ -1,0 +1,102 @@
+ITR - Informações Trimestrais - 31/03/2012 - CONTAX PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICIAL  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Unidades)                       31/03/2012
+
+Do Capital Integralizado               24.966.582
+Ordinárias                             39.719.499
+Preferenciais                          64.686.081
+Total
+                                                 352
+Em Tesouraria                                       0
+Ordinárias
+Preferenciais                                    352
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                                  PÁGINA: 1 de 137
+
+--- linha 55
+Preferenciais                          64.686.081
+Total
+                                                 352
+Em Tesouraria                                       0
+Ordinárias
+Preferenciais                                    352
+Total
+--- linha 590
+2.03.04.01  Reserva Legal                                                 28.378                                  28.378
+2.03.04.02  Reserva Estatutária                                           10.871                                  10.871
+2.03.04.08  Dividendo Adicional Proposto                                  84.500                                  84.500
+2.03.04.09  Ações em Tesouraria                                          -10.636                                 -10.636
+2.03.05     Lucros/Prejuízos Acumulados                                       -908                                        0
+2.03.08     Outros Resultados Abrangentes                                 36.895                                  20.105
+2.03.09     Participação dos Acionistas Não Controladores                   5.134                                   4.365
+--- linha 1619
+Resultado Líquido de Operações               5.360      12.874       18.645
+Descontinuadas                                                                  140,8%                                n.m
+Lucro (Prejuízo) Líquido do Período        (6.270)      (2.604)      (5.459)                                         0,0%
+Nº Ações, Ex. Tesouraria (Milhares)                                                  n.m
+                                             (909)      10.271       13.186         8,3%                              n.m
+Lucro (Prejuízo) por Ação (R$)             64.334       59.419       64.334          n.m
+                                             (0,01)
+--- linha 1811
+Reservas de capital                                             102.229                                                     -
+Ajustes de avaliação patrimonial                 515.317                                                             1.047
+Reservas de lucro                                258.329         20.105
+Ações em Tesouraria                              102.754         39.249                                           430.391
+Lucros Acumulados                                              (10.636)                                           223.873
+Proposta de atribuição de dividendo adicional      36.895
+Participação de Acionistas não controladores       39.249                 -                                         14.526
+--- linha 1923
+
+Composição Acionária em 31/03/2012
+
+Ações Contax              Capital     Tesouraria        CTX      Portugal          Free-Float
+                           Total                  Participações  Telecom            6.744.849
+Ordinárias (CTAX3)
+Preferenciais (CTAX4)     24.966.582  351.796     17.869.937      Brasil
+--- linha 2294
+Acio nis ta                     ON     %        PN     %        Total  %
+CTX Participações S.A.
+Portugal Telecom - Brasil S.A.  17.870 71,57%   4.137 10,42%    22.007 34,02%
+Ações em Tesouraria
+Ações em Circulação                 -  0,00%    2.782 7,00%     2.782 4,30%
+Total
+                                    352 1,41%       -  0,00%    352 0,55%
+--- linha 4616
+                     ações com recursos registrados nas contas de Reserva de Capital e Reserva
+                     Estatutária, totalizando a recompra de 5.298.300 ações ordinárias e 24.058.190
+                     ações preferenciais, cancelados em 31 de julho de 2007, sendo mantidos em
+                     tesouraria 1.750.000 ações ordinárias, conforme deliberação em Assembleia
+                     Geral Extraordinária, de 27 de julho de 2007.
+
+            23.1.3. Terceiro programa de recompra
+--- linha 4639
+                                       Administração aprovou novo programa de recompra de ações, com recursos
+                                       registrados nas contas de Reserva de Capital e Reserva Estatutária, totalizando
+                                       a recompra de 3.193.472 ações ordinárias e 18.277.422 ações preferenciais,
+                                       canceladas em 17 de outubro de 2007, sendo mantidas em tesouraria 1.750.000
+                                       ações ordinárias, conforme deliberação em Assembleia Geral Extraordinária,
+                                       totalizando 3.500.000 ações ordinárias em tesouraria.
+
+--- linha 4648
+                                       Em Reunião Extraordinária realizada em 5 de setembro de 2008, o Conselho de
+                                       Administração aprovou novo programa de recompra de ações, com recursos
+                                       das Reservas de Capital e Estatutária, totalizando a recompra 52.337 ações
+                                       ordinárias e de 861.664 ações preferenciais, sendo mantidas em tesouraria.
+
+                                       A Assembléia Geral Extraordinária de 17 de dezembro de 2008 aprovou o
+                                       cancelamento de 52.337 ações ordinárias e 861.664 ações preferenciais
+--- linha 4662
+                                       nos termos da Instrução CVM nº 10/80 e alterações posteriores, sem redução
+                                       do Capital Social. Os recursos para aquisição se deram por meio da utilização
+                                       das reservas de capital e estatutária, excluindo o valor referente às ações
+                                       existentes em tesouraria. A quantidade máxima de ações a serem adquiridas era
+                                       de 699.996 ações ordinárias e 1.945.000 ações preferenciais, que
+                                       representavam, respectivamente, menos de 10% das ações preferenciais e
+                                       ordinárias em circulação.

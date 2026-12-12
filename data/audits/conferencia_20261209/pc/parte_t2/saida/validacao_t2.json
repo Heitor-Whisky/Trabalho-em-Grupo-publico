@@ -1,0 +1,95 @@
+{
+ "codigo": "master público 2d18583d",
+ "conferidas_propostas": 19,
+ "erro_provado_proposto": 227,
+ "q_zero": {
+  "v15_3": {
+   "linhas_trava": 330,
+   "q_zero": 209,
+   "classe_fora_do_valor": 64,
+   "q_zero_tesouraria_igual_emitidas": 145,
+   "por_companhia_fora_do_valor": {
+    "BR_CVM_002437": 32,
+    "BR_CVM_009512": 3,
+    "BR_CVM_011991": 21,
+    "BR_CVM_027910": 8
+   }
+  },
+  "v2_24_bruta": {
+   "linhas_trava": 333,
+   "q_zero": 211,
+   "classe_fora_do_valor": 66,
+   "q_zero_tesouraria_igual_emitidas": 145,
+   "por_companhia_fora_do_valor": {
+    "BR_CVM_002437": 33,
+    "BR_CVM_009512": 3,
+    "BR_CVM_011991": 21,
+    "BR_CVM_027910": 9
+   }
+  }
+ },
+ "leitor_somado": {
+  "linhas": 702,
+  "master": 475
+ },
+ "efeito": {
+  "v15_3": {
+   "registro": {
+    "fix_master": 340,
+    "fix_somado": 566,
+    "fix_das_propostas": 226,
+    "divergentes_master": 3,
+    "divergentes_somado": 3,
+    "divergentes_novas": 0,
+    "futuro_das_propostas": 1
+   },
+   "trava": {
+    "para": false,
+    "resolvidas": {
+     "linhas": 682,
+     "por_causa": {
+      "erro_provado:conferencia_t1_20261211": 17,
+      "erro_provado:conferencia_t2_20261211": 225,
+      "erro_provado:correcao_auditoria": 1,
+      "erro_provado:triagem_faixa_20a50_20261208": 11,
+      "erro_provado:unica_A": 1,
+      "tesouraria_conferida": 427
+     }
+    }
+   },
+   "base_inteira": {
+    "completa": false,
+    "parada": "erro_provado.csv: 3 linhas do registro não batem com a linha-base nova (nem o antes nem o depois, ou sem a linha na base), por exemplo [('BR_CVM_023574', '2026-10', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_025534', '2026-10', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_016101', '2026-10', 'valor_da_base_nao_e_antes_nem_depois')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t2_20261211\\saida\\bi_v15_3.erro_provado_divergente.csv)"
+   }
+  },
+  "v2_24_bruta": {
+   "registro": {
+    "fix_master": 465,
+    "fix_somado": 692,
+    "fix_das_propostas": 227,
+    "divergentes_master": 4,
+    "divergentes_somado": 4,
+    "divergentes_novas": 0,
+    "futuro_das_propostas": 0
+   },
+   "trava": {
+    "para": false,
+    "resolvidas": {
+     "linhas": 689,
+     "por_causa": {
+      "erro_provado:conferencia_t1_20261211": 17,
+      "erro_provado:conferencia_t2_20261211": 226,
+      "erro_provado:correcao_auditoria": 1,
+      "erro_provado:triagem_faixa_20a50_20261208": 11,
+      "erro_provado:unica_A": 1,
+      "tesouraria_conferida": 433
+     }
+    }
+   },
+   "base_inteira": {
+    "completa": false,
+    "parada": "erro_provado.csv: 4 linhas do registro não batem com a linha-base nova (nem o antes nem o depois, ou sem a linha na base), por exemplo [('BR_CVM_021148', '2026-09', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_014320', '2016-09', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_023485', '2017-06', 'valor_da_base_nao_e_antes_nem_depois'), ('BR_CVM_023485', '2017-09', 'valor_da_base_nao_e_antes_nem_depois')]; vão à curadoria (lista completa em C:\\motor_execucoes\\conferencia_t2_20261211\\saida\\bi_v2_24_bruta.erro_provado_divergente.csv)"
+   }
+  }
+ }
+}

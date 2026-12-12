@@ -1,0 +1,5 @@
+company_id,ano_mes,camada,antes,depois,me_linha_base,caso
+BR_CVM_021148,2026-09,correcao_bloco8,1551188405.52,3309076238.04,1551184300.0,valor_da_base_nao_e_antes_nem_depois
+BR_CVM_014320,2016-09,unica_A,,8490958269.629999,1866123100.8,valor_da_base_nao_e_antes_nem_depois
+BR_CVM_023485,2017-06,unica_A,,2413352686.32,6928363639.35,valor_da_base_nao_e_antes_nem_depois
+BR_CVM_023485,2017-09,unica_A,,3287596125.2,9438181822.25,valor_da_base_nao_e_antes_nem_depois

@@ -1,0 +1,62 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2013 - CONTAX PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICVIAeLrsão : 2
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Unidades)                                  31/12/2013
+
+Do Capital Integralizado                            119.725.707
+Ordinárias                                          226.042.163
+Preferenciais                                       345.767.870
+Total
+                                                                352
+Em Tesouraria                                                1.408
+Ordinárias                                                   1.760
+Preferenciais
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                     PÁGINA: 1 de 149
+
+--- linha 85
+Preferenciais                                       345.767.870
+Total
+                                                                352
+Em Tesouraria                                                1.408
+Ordinárias                                                   1.760
+Preferenciais
+Total
+--- linha 284
+                                                                         101.419                                                    75.788                               20.105
+2.03.02    Reservas de Capital                                            -33.237                                                           0                                   0
+
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Reservas de capital
+
+--- linha 840
+                                                                      105.071                                                       68.276                             113.113
+2.03.02    Reservas de Capital                                          28.378                                                      28.378                               28.378
+                                                                        76.693                                                              0                            10.871
+2.03.02.05 Ações em Tesouraria                                                  0                                                   39.898                               84.500
+                                                                                0                                                           0                           -10.636
+2.03.02.07 Reserva de capital                                           68.182                                                      75.788                               20.105
+                                                                      101.419                                                       75.788                                      0
+--- linha 1872
+AG Telecom               69.486.980 58,0% 24.947.900 11,0%                   21.460.480 6,2%
+LF Tel                                                                       13.263.220 3,8%
+Fundação Atlântico       4.292.096 3,6% 17.168.384 7,6%                      13.263.220 3,8%
+Tesouraria
+Free Float               2.652.644 2,2% 10.610.576 4,7%                        3.861.350 1,1%
+                                                                               1.760.055 0,5%
+                         2.652.644 2,2% 10.610.576 4,7%                     197.724.665 57,3%
+--- linha 5859
+     contábil e a contraprestação é reconhecida em outras reservas de capital. Atualmente não
+     temos um programa de recompra em andamento.
+
+     Em 31 de Dezembro de 2013, o valor das ações em tesouraria foi R$ 9.322 (R$ 9.901 em 31
+     de dezembro de 2012).
+
+24. LUCROS ACUMULADOS E DIVIDENDOS DE INSTRUMENTOS DE PATRIMÔNIO

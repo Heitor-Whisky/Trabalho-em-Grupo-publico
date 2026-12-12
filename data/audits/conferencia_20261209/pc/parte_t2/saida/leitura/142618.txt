@@ -1,0 +1,54 @@
+ITR - Informações Trimestrais - 30/09/2024 - AXIA Energia S.A.         Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/09/2024
+
+Do Capital Integralizado                 2.027.011
+Ordinárias                                 280.088
+Preferenciais
+Total                                    2.307.099
+
+Em Tesouraria                                51.377
+Ordinárias                                     6.842
+Preferenciais
+Total                                        58.219
+
+                                                                #Error
+                                                                #Error
+
+                                                                        PÁGINA: 1 de 83
+
+--- linha 56
+Preferenciais
+Total                                    2.307.099
+
+Em Tesouraria                                51.377
+Ordinárias                                     6.842
+Preferenciais
+Total                                        58.219
+--- linha 328
+                                                                        9.255.146                              0
+2.03.02.04 Opções Outorgadas                                           -7.256.820                 -7.186.060
+                                                                       -7.256.820                 -7.186.060
+2.03.02.05 Ações em Tesouraria
+
+2.03.02.07 Doações e Subvenções
+
+--- linha 1310
+5.04.08                                                                     0                        -68.399                             0                              0                            0                     6.148                                 0                    -68.399
+5.04.09     Transações de Capital com os Sócios                             0                          6.148                             0                              0                            0                    12.701                                 0                      6.148
+5.04.10                                                                     0                         12.701                             0                              0                            0                           0                               0                     12.701
+            Ações em Tesouraria Adquiridas                                  0                                0                           0                                                           0                                                      5.374                       5.374
+5.05                                                                                                                                     0                  9.246.856                                                 9.176.097
+5.05.01     Programa de remuneração de ações                                0                                0                           0                  9.270.274                       -70.759                   9.270.274                            -1.787                 9.174.310
+5.05.02                                                                     0                                0                           0                                                           0                                                     -1.787                 9.268.487
+--- linha 3251
+as ações de classe "A" (subscritas até 23 de junho de 1969) e 6% para as de classe "B" (subscritas a
+partir de 24 de junho de 1969), calculados sobre o capital correspondente a cada classe de ações.
+
+23.1 ­ Ações em tesouraria
+
+Em julho de 2024, a Companhia aprovou o novo programa de recompra de ações que prevê aquisição
+de até 197.717.216 ações ordinárias e até 26.873.194 ações preferenciais B, com prazo de vigência de

@@ -1,0 +1,30 @@
+ITR - Informações Trimestrais - 30/09/2011 - CIA CELG DE PARTICIPACOES - CELGPAR  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/09/2011
+
+Do Capital Integralizado                     32.774
+Ordinárias                                          0
+Preferenciais
+Total                                        32.774
+
+Em Tesouraria                                       0
+Ordinárias                                          0
+Preferenciais                                       0
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                  PÁGINA: 1 de 71
+
+--- linha 53
+Preferenciais
+Total                                        32.774
+
+Em Tesouraria                                       0
+Ordinárias                                          0
+Preferenciais                                       0
+Total

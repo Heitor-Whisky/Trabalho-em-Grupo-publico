@@ -1,0 +1,158 @@
+ITR - Informações Trimestrais - 31/03/2026 - ORANJEBTC S.A. - EDUCAÇÃO E INVESTIMENTO  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Unidades)                       31/03/2026
+
+Do Capital Integralizado             168.608.200
+Ordinárias                           149.005.540
+Preferenciais                        317.613.740
+Total
+                                       13.370.400
+Em Tesouraria                          13.705.000
+Ordinárias                             27.075.400
+Preferenciais
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                       PÁGINA: 1 de 71
+
+--- linha 55
+Preferenciais                        317.613.740
+Total
+                                       13.370.400
+Em Tesouraria                          13.705.000
+Ordinárias                             27.075.400
+Preferenciais
+Total
+--- linha 848
+           Caros colegas acionistas,
+
+           O primeiro trimestre de 2026 foi marcado por forte volatilidade no mercado de Bitcoin e
+           por um ambiente desafiador para companhias de tesouraria em Bitcoin no mundo todo. Ao
+           mesmo tempo, foi um trimestre que reforçou de forma clara a direção estrutural do mercado:
+           o Bitcoin segue avançando, deixando de ser um ativo alternativo para se tornar uma peça
+           cada vez mais relevante da infraestrutura financeira global.
+--- linha 923
+           prazo. Conforme anunciado em abril, assinamos uma operação inédita de dívida de longo
+           prazo com a Itaú Asset Management, no valor de até R$ 210 milhões, com vencimento em
+           2031 e pagamento de principal e juros apenas no vencimento. Essa operação fortalece nossa
+           capacidade de ampliar a tesouraria em Bitcoin e nos dá flexibilidade financeira adicional para
+           avaliar recompras de ações e outras iniciativas estratégicas.
+
+           A seguir, compartilhamos os principais destaques do trimestre.
+--- linha 958
+           274.200 ações recompradas a preço médio de R$ 7,96 por ação,
+           totalizando aproximadamente R$ 2,2 milhões.
+
+           Resultado da Gestão Ativa de Tesouraria:
+           R$ 262 mil no trimestre.
+
+           Caixa e equivalentes:
+--- linha 979
+           relação ao 4T25.
+
+           Nota: Algumas métricas acima, como BTC Yield, BTC por Ação, Ações por BTC, Índice de Endividamento sobre posição
+           em Bitcoin e Resultado da Gestão Ativa de Tesouraria, são medidas gerenciais e não são definidas por IFRS/CPC. Ver
+           seção "Metodologia e definições".
+
+OranjeBTC  OranjeBTC S.A. ­ Resultados do 1º Trimestre de 2026                                                                           4
+--- linha 1005
+                                                                
+
+           O primeiro trimestre de 2026 foi um teste importante para esse modelo. O Bitcoin sofreu uma
+           correção relevante, o mercado de capitais se tornou mais seletivo e companhias de tesouraria
+           em Bitcoin ao redor do mundo enfrentaram pressão em suas ações e métricas de avaliação.
+           Nesse ambiente, nossa estrutura de capital conservadora -- com baixa alavancagem, prazos
+           longos e ausência de pressões relevantes de curto prazo -- nos colocou em posição privilegiada
+--- linha 1014
+           Ao longo do trimestre, recompramos ações em oito semanas, totalizando 274.200 ações
+           recompradas, em momentos nos quais identificamos desconto relevante em relação ao valor
+           econômico da nossa reserva em Bitcoin. Também utilizamos instrumentos financeiros de
+           forma controlada como parte da estratégia de tesouraria, buscando aumentar a eficiência da
+           alocação de capital.
+
+           O BTC Yield do trimestre foi de 0,19%. Esse resultado ficou abaixo das nossas expectativas
+--- linha 1136
+
+ ITR - Informações Trimestrais - 31/03/2026 - ORANJEBTC S.A. - EDUCAÇÃO E INVESTIMENTO  Versão : 1
+
+Comentário do DesempenGhoestão Ativa de Tesouraria
+
+           Durante o trimestre, iniciamos uma nova frente de gestão ativa de tesouraria, utilizando uma
+           parcela limitada da nossa reserva em Bitcoin como colateral para gerar resultado financeiro
+--- linha 1326
+           distribuição, educação e maior conhecimento sobre a Companhia.
+
+           Mesmo em um trimestre marcado por forte volatilidade no Bitcoin e compressão nas avaliações
+           de companhias globais de tesouraria em Bitcoin, seguimos avançando. Encerramos o 1T26 com
+           8.579 acionistas, crescimento de 65% em relação ao final de 2025. O volume médio diário de
+           negociação foi de 500,3 mil ações no trimestre, crescimento de 106% em relação ao 4T25.
+
+--- linha 1429
+           longo dos próximos meses e iniciar seus lançamentos durante o terceiro trimestre de 2026,
+           sujeito às condições de mercado, aprovações aplicáveis e execução operacional.
+
+           A tesouraria em Bitcoin é o ponto de partida da OranjeBTC, mas não é o destino final.
+           Estamos construindo uma companhia capaz de acumular Bitcoin com disciplina, educar o
+           mercado em escala e desenvolver produtos e serviços que ajudem a acelerar a adoção do
+           Padrão Bitcoin no Brasil.
+--- linha 1526
+           O primeiro trimestre de 2026 foi chave para a OranjeBTC.
+
+           Avançamos em diversos blocos fundamentais para a construção da Companhia: recompramos
+           ações em momentos de desconto relevante, iniciamos a gestão ativa de tesouraria,
+           ampliamos nossa base de acionistas e a liquidez de OBTC3, avançamos na construção da
+           marca, assinamos o contrato definitivo do domínio bitcoin.com.br e estruturamos uma nova
+           fonte de dívida de longo prazo com um investidor institucional de grande porte.
+--- linha 1693
+                                                                                                                       Capital social realizado
+                                                                                                                       Reserva de capital                     14.2   1.726.569     1.726.569  1.726.569  1.726.569
+                                                                                                                       Ajustes de avaliação patrimonial
+                                                                                                                       Ações em tesouraria                    -      (66)          -          (66)       -
+                                                                                                                       Prejuízos acumulados
+                                                                                                                       Total do patrimônio líquido            14.3   (6.429)       (4.247)    (6.429)    (4.247)
+
+--- linha 1898
+                                  Notas   Capital                                         (-) Ações         Gastos   Reservas de  Reserva de     Outras reservas   Ajustes de                Prejuízos  Total        Participação  Total
+                                         subscrito                                                           com        capital      Lucros                                                 acumulados                   de não              -
+                                                                                              em                                                                   avaliação
+                                                                                         Tesouraria      emissão de                                               patrimonial                                        controlador
+                                                                                                            ações                                                                                                           es
+
+Saldo em 31 de dezembro de 2024                                                       -  -               -           -                        -  -                                    -     -                  -     -
+--- linha 1907
+
+Saldo em 31 de dezembro de 2025          410.648                                         (4.247)         (12.765) 1.726.569                   -  -                                    -     (423.822) 1.696.383      - 1.696.383
+
+Ações em tesouraria               14.3                                                -  (2.182)         -           -                        -  -                                    -     -           (2.182)      -             (2.182)
+Ajustes de avaliação patrimonial
+Prejuízo do período               -                                                   -  -               -           -                        -  -                                    (66)  -                  (66)  -             (66)
+Saldos em 31 de março de 2026
+--- linha 2035
+    investimento possui caráter estratégico e de longo prazo, com a Companhia buscando expandir sua
+    posição por meio de estratégias de alavancagem e operações estruturadas.
+
+    Paralelamente à sua atuação como tesouraria, a Companhia reestruturou seu braço educacional. Ao final
+    do exercício de 2025, as operações de ensino presencial foram descontinuadas, dando lugar a um
+    modelo escalável de cursos digitais. Essa nova plataforma educacional mantém a oferta de cursos
+    preparatórios, mas expande seu portfólio para incluir educação financeira, economia e aprofundamento no
+--- linha 2982
+despesa de AVJ reconhecida no trimestre corrente, o valor de 466.818, o saldo acumulado de 416.068
+reconhecido até 31 de dezembro de 2025.
+
+(II) Do total de Bitcoins mantidos em tesouraria pela Companhia em 31 de março de 2026, a quantidade
+de 249,999 Bitcoins encontra-se restrita de movimentação, em custódia na Anchorage, vinculada como
+garantia ao contrato de empréstimo celebrado com a Maple Internacional, conforme condições descritas
+na nota 13. Referida posição permanece registrada como ativo intangível da Companhia, uma vez que a
+--- linha 3372
+          operações de reorganização societária e incorporação, refletindo o valor econômico agregado à
+          Companhia.
+
+14.3 Ações em Tesouraria
+
+          O saldo devedor de R$ 6.429 refere-se a ações de emissão própria mantidas em tesouraria, adquiridas
+          por meio de recompras a mercado. Em 31 de março de 2026, a Companhia possuía 13.370.400 ações

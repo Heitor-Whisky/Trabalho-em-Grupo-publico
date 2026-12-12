@@ -1,0 +1,86 @@
+ITR - Informações Trimestrais - 30/06/2019 - OI S.A. - EM RECUPERAÇÃO JUDICIAL  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            30/06/2019
+
+Do Capital Integralizado                 5.796.478
+Ordinárias                                 157.727
+Preferenciais
+Total                                    5.954.205
+
+Em Tesouraria                                      31
+Ordinárias                                     1.812
+Preferenciais                                  1.843
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                PÁGINA: 1 de 120
+
+--- linha 56
+Preferenciais
+Total                                    5.954.205
+
+Em Tesouraria                                      31
+Ordinárias                                     1.812
+Preferenciais                                  1.843
+Total
+--- linha 304
+                                                                                        3.552.801                     -66.488
+2.03.02.02 Reserva Especial de Ágio na Incorporação                                   -18.520.750
+                                                                                          -933.310
+2.03.02.05 Ações em Tesouraria                                                             -54.981
+
+2.03.02.07 Doações e Subvenções para Investimentos
+
+--- linha 853
+                                                                                        3.552.801                     -66.488
+2.03.02.02 Reserva Especial de Ágio na Incorporação                                   -18.520.750                     243.491
+                                                                                          -933.310
+2.03.02.05 Ações em Tesouraria                                                             -54.981
+                                                                                           218.731
+2.03.02.07 Doações e Subvenções para Investimentos
+
+--- linha 1943
+Tabela 19 ­ Ações do Capital Social da Companhia
+
+Posição acionária em 30/06/2019.
+(1) As ações em circulação não consideram as ações detidas em tesouraria e pelos membros do Conselho de Administração e da Diretoria.
+
+26
+
+--- linha 2155
+                Administração aprovou, em conformidade com a Instrução CVM nº 567/2015, a aquisição de
+                1.800.000 ações preferenciais de emissão da própria Companhia com o objetivo de assegurar o
+                cumprimento de compromisso assumido pela Companhia de transferir ações de sua emissão mantidas
+                em tesouraria à Bratel, subsidiária integral da Pharol SGPS, S.A., no contexto de acordo celebrado
+                entre elas, objeto de Fato Relevante de 8 de janeiro de 2019 ("Acordo"), em operações cursadas no
+                mercado organizado de bolsa da B3 para a entrega das ações em tesouraria à Bratel, que ocorrerá em
+                até quatro dias úteis contados da data de homologação do Acordo pelo Juízo da Recuperação Judicial.
+--- linha 4931
+Ações ordinárias                                                                  157.727     157.727
+Ações preferenciais
+Total                                                                           5.954.205   2.455.974
+Ações em tesouraria
+Ações ordinárias                                                                   31       32.030
+Ações preferenciais                                                             1.812        1.812
+Total                                                                           1.843       33.842
+--- linha 4945
+a destinação do lucro do exercício de 2018 no montante de R$ 24.591.140 para absorção de prejuízos
+acumulados de exercícios anteriores.
+
+(b) Ações em tesouraria
+
+Em fevereiro de 2019, a Companhia adquiriu 1.800.000 ações preferenciais de emissão da própria, por
+meio de operações em mercado organizado de bolsa, a um custo total de R$ 2.572, com o objetivo de
+--- linha 4957
+Bratel 32.000.000 ações de ordinárias e 1.800.000 ações preferenciais totalizando 33.800.000 ações
+conforme previsto no acordo firmado entre as partes (Nota 1).
+
+Em 30 de junho de 2019, a companhia mantém a totalidade de suas ações preferenciais em tesouraria
+dadas em garantia em processos judiciais.
+
+(c) Reservas de capital

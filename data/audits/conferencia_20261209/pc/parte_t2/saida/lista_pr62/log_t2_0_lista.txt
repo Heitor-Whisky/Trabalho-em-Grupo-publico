@@ -1,0 +1,5 @@
+registro do master: 461 linhas; 121 tratam da tesouraria; 92 tesouraria_conferida
+v15_3 suspeitas 682 pendentes 330 docs 53 cias 9 | P16: 669 146
+v2_24_bruta suspeitas 689 pendentes 333 docs 56 cias 9 | P16: 676 153
+união: documentos-classe 63 documentos 56 companhias 9
+[conferir] fim: código 0, pico 0.35 GB (teto 4.0 GB), 2.2 s

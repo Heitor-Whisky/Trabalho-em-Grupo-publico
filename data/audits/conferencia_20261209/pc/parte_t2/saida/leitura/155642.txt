@@ -1,0 +1,166 @@
+DFP - Demonstrações Financeiras Padronizadas - 31/12/2025 - ORANJEBTC S.A. - EDUCAÇÃO E INVESTIMENTO  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Último Exercício Social
+(Unidades)                                  31/12/2025
+
+Do Capital Integralizado                            168.608.200
+Ordinárias                                          149.005.540
+Preferenciais                                       317.613.740
+Total
+                                                     13.096.200
+Em Tesouraria                                        13.701.500
+Ordinárias                                           26.797.700
+Preferenciais
+Total
+
+                                          #Error
+                                          #Error
+
+                                                                                                      PÁGINA: 1 de 89
+
+--- linha 57
+Preferenciais                                       317.613.740
+Total
+                                                     13.096.200
+Em Tesouraria                                        13.701.500
+Ordinárias                                           26.797.700
+Preferenciais
+Total
+--- linha 892
+
+           Com isso em mente, nunca estivemos mais otimistas com o futuro do Bitcoin e com o
+           potencial da OranjeBTC. A seguir, compartilhamos os principais destaques do trimestre,
+           nossa estratégia de tesouraria e a visão sobre o que estamos construindo.
+
+OranjeBTC  OranjeBTC S.A. ­ Resultados do 4º Trimestre de 2025                                                           2
+                                                                                                       PÁGINA: 25 de 89
+--- linha 901
+
+Relatório da AdministraçãDo/eCsotmaqenuteársioddoo DeTsem$p(evnihsoão gerencial)
+
+                                                        Tesouraria em Bitcoin:
+                                                        3.650 (01/out/25)  3.722,3 (31/dez/25)
+                                                        (+72,3 no trimestre), marcados a ~R$1.8 bilhão no ativo intangível.
+
+--- linha 948
+           Nossa jornada de acumulação começou em 4 de junho de 2025, quando realizamos a primeira
+           aquisição de Bitcoin da história da Companhia. Naquele momento, ainda como empresa de
+           capital fechado, constituímos uma posição inicial de 3.428, formada por compras e/ou
+           aportes relacionados à constituição da Companhia, estabelecendo a base da tesouraria que
+           sustenta nossa estratégia.
+
+           Ao longo de 2025, o Bitcoin apresentou oscilações significativas de preço - característica
+--- linha 1001
+
+Relatório da AdministraçãEov/CoolmueçnãtoáridoadoteDseosuemrapreinahono T $
+
+                                  No início de outubro, a OranjeBTC possuía 3.650 em tesouraria. Entre outubro e dezembro,
+                                  adquirimos 72,3, elevando nossa posição para 3.722,3 ao final do ano.
+
+                                  3.760
+--- linha 1008
+
+                                  3.740
+
+           Bitcoin em Tesouraria  3.720
+
+                                  3.700
+
+--- linha 1042
+
+ DFP - Demonstrações Financeiras Padronizadas - 31/12/2025 - ORANJEBTC S.A. - EDUCAÇÃO E INVESTIMENTO  Versão : 1
+
+Relatório da AdministraçãAo/lCoocmaeçnãtoáridoedocaDpeisteaml,peançhõoes em tesouraria e
+                         nanciamento das aquisições
+
+           As aquisições realizadas ao longo do período foram financiadas por uma combinação de: (i)
+--- linha 1050
+           caixa provenientes de captações realizadas ainda quando a Companhia era privada.
+
+           Durante o quarto trimestre de 2025, a Companhia realizou a venda de 628.300 ações mantidas
+           em tesouraria, a um preço médio de R$19,59 por ação, levantando cerca de R$12,3 milhões. Esses
+           recursos foram direcionados principalmente para a ampliação de nossa tesouraria em Bitcoin.
+
+           OBTC3           Quantidade  Preço Médio              Valor Financeiro (mil)
+--- linha 1062
+           Saldo           286.000
+
+           É importante destacar que essas vendas representaram apenas uma pequena parcela das
+           mais de 13 milhões de ações atualmente mantidas em tesouraria pela Companhia.
+
+           Prêmio/desconto vs. métrica econômica
+           de referência (visão gerencial)
+--- linha 1099
+                  BTC Yield (no período): variação percentual de BTC por ação no período.
+
+                  Visão ajustada: quando aplicável, incorpora efeitos econômicos estimados de posições
+                  estruturadas em aberto relacionadas à estratégia de tesouraria, conforme controles internos.
+
+OranjeBTC  OranjeBTC S.A. ­ Resultados do 4º Trimestre de 2025                                                           6
+                                                                                                       PÁGINA: 29 de 89
+--- linha 1238
+           total de Bitcoin de aproximadamente 5,3%, posicionando-se entre as empresas menos
+           alavancadas do setor global de tesouraria em Bitcoin.
+
+           Snapshot da Tesouraria
+
+           Posição em 31/12/2025      Valor Financeiro (mil)
+           Bitcoin                    R$1.792.349
+--- linha 1822
+                                                 1.804.236           1.792.352       Patrimônio líquido                                       397.883
+Total do não circulante                                              1.803.260           Capital social realizado                          1.726.569
+                                                 1.825.498                               Reserva de capital
+Total do ativo                                                       1.825.499           Ações em tesouraria                                   (4.247)
+                                                                                         Prejuízos acumulados                               (423.823)
+
+                                                                                     Total do patrimônio líquido                           1.696.382
+--- linha 2016
+                                                                                                             com                                                           de não
+                                                               Capital  em                                          Reservas       Prejuízos
+                                                                                                       emissão                                                   controladores
+                                                        Notas  subscrito Tesouraria                    de ações     de capital acumulados         Total                            Total
+
+Saldo em 27 de fevereiro de 2025                               -        -                              -            -              -              -              -                 -
+
+--- linha 2023
+  Integralização de capital                             14.1   822              -                                -              -              -          822    -                 822
+  Aumento de capital                                                            -                                -              -              -            30
+  Reserva de capital                                    14.1   30               -                                -          320                -                 -                 30
+  Ações em tesouraria                                                   (4.247)                                  -      12.290                 -          320
+  Incorporação da controladora                          14.2   -            (45)                                 -  1.728.157         46.163           8.043     -                 320
+  Cancelamento de ações ­ incorporação da controladora                        45                                 -          690                -  2.184.806
+  Eliminação do valor patrimonial de ações recíprocas   14.2   -                                                                                                 -                 8.043
+--- linha 2138
+
+Atividades de financiamentos                                                      8.2          (526)        (526)
+   Pagamento de arrendamento                                                    14.2          8.363        8.363
+   Revenda de ações em Tesouraria
+   Partes relacionadas                                                                   1.760.123            (44)
+   Aumento de reserva de Capital                                                                 120  1.760.123
+   Integralização de Capital
+--- linha 2188
+    investimento possui caráter estratégico e de longo prazo, com a Companhia buscando expandir sua
+    posição por meio de estratégias de alavancagem e operações estruturadas.
+
+    Paralelamente à sua atuação como tesouraria, a Companhia reestruturou seu braço educacional. Ao
+    final de 2025, as operações de ensino presencial foram descontinuadas, dando lugar a um modelo
+    escalável de cursos digitais. Essa nova plataforma educacional mantém a oferta de cursos preparatórios,
+    mas expande seu portfólio para incluir educação financeira, economia e aprofundamento no ecossistema
+--- linha 3208
+                                                       Quantidade Aquisição            valor justo
+Integralização dos acionistas                                                                              355.438
+Debêntures                                             - 738,1702193 434.994               (79.556)         96.303
+Aquisição tesouraria OranjeBTC                         - 200,000002 128.161                (31.858)
+                                                       - 2.784,148884 1.645.257          (304.654)      1.340.603
+Total
+                                                       - 3.722,319104 2.208.412          (416.068)      1.792.344
+--- linha 3546
+          operações de reorganização societária e incorporação, refletindo o valor econômico agregado à
+          Companhia.
+
+14.3 Ações em Tesouraria
+
+          O saldo devedor de R$ 4.247 refere-se a ações de emissão própria mantidas em tesouraria, adquiridas
+          por meio de recompras a mercado. Em 31 de dezembro de 2025, a Companhia possuía 13.096.200

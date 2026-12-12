@@ -1,0 +1,37 @@
+ITR - Informações Trimestrais - 31/03/2021 - CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG  Versão : 1
+--- composição
+Dados da Empresa / Composição do Capital
+
+Número de Ações           Trimestre Atual
+(Mil)                            31/03/2021
+
+Do Capital Integralizado                   259.638
+Ordinárias                                          0
+Preferenciais
+Total                                      259.638
+
+Em Tesouraria                                12.206
+Ordinárias                                          0
+Preferenciais
+Total                                        12.206
+
+                                          #Error
+                                          #Error
+
+                                                                                       PÁGINA: 1 de 69
+
+--- linha 43
+Preferenciais
+Total                                      259.638
+
+Em Tesouraria                                12.206
+Ordinárias                                          0
+Preferenciais
+Total                                        12.206
+--- linha 1928
+
+         Os saldos referem-se substancialmente de:
+
+         (a) Contratação de serviços econômicos financeiros abrangendo tesouraria, contas a pagar e operativa contábil; o contrato foi assinado por prazo indeterminado e
+               reajustado anualmente pelo IPC espanhol mais 0,5% e sujeito a variação cambial (Euro). Contrato encerrado em 2020, com a contratação da IBM para prestação
+               do serviço; Contrato de ressarcimento de salários para funcionários expatriados em atividade no Brasil e funcionários Brasil em atividade no exterior.
