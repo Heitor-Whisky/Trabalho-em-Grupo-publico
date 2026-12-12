@@ -1,0 +1,72 @@
+{
+ "lote": "1",
+ "eventos": 100,
+ "com_documento_do_ato": 15,
+ "sem_prova": 85,
+ "linhas_por_situacao": [
+  [
+   "antes_do_ato",
+   2
+  ],
+  [
+   "linha_nao_tem_o_antes_da_ata",
+   58
+  ],
+  [
+   "provada",
+   14
+  ],
+  [
+   "provada_mais_de_uma_classe",
+   2
+  ]
+ ],
+ "propostas": [
+  14,
+  0
+ ],
+ "validacao": {
+  "leitor_sozinha": [
+   14,
+   0
+  ],
+  "leitor_somada": [
+   489,
+   18
+  ],
+  "master": [
+   475,
+   18
+  ],
+  "tabelas": {
+   "v15_3": {
+    "aplicadas": [
+     14,
+     0
+    ],
+    "ja_na_base": [
+     0,
+     0
+    ],
+    "divergentes": [
+     0,
+     0
+    ]
+   },
+   "v2_24_bruta": {
+    "aplicadas": [
+     14,
+     0
+    ],
+    "ja_na_base": [
+     0,
+     0
+    ],
+    "divergentes": [
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

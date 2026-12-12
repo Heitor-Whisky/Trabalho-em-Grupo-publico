@@ -1,0 +1,83 @@
+company_id,deliberacao,emitidas,motivo
+BR_CVM_011312,2012-08-10,1640027643,421709: o texto não traz as 1.640.027.643 ações do 17.2 || 423982: o texto não traz as 1.640.027.643 ações do 17.2 || 355295: o texto não traz as 1.640.027.643 ações do 17.2
+BR_CVM_011312,2014-04-28,6426838573,421709: sem o par antes/depois (6.426.838.573 de diferença) || 423982: o texto não traz as 6.426.838.573 ações do 17.2 || 487023: o texto não traz as 6.426.838.573 ações do 17.2
+BR_CVM_011312,2014-05-05,360795138,423982: o texto não traz as 360.795.138 ações do 17.2 || 487023: o texto não traz as 360.795.138 ações do 17.2 || 423986: o texto não traz as 360.795.138 ações do 17.2
+BR_CVM_011312,2018-07-20,1514299603,633523: sem o par antes/depois (1.514.299.603 de diferença) || 633620: o texto não traz as 1.514.299.603 ações do 17.2 || 647572: o texto não traz as 1.514.299.603 ações do 17.2
+BR_CVM_011762,2013-08-09,53243020,395938: o texto não traz as 53.243.020 ações do 17.2 || 405419: o texto não traz as 53.243.020 ações do 17.2 || 390723: o texto não traz as 53.243.020 ações do 17.2
+BR_CVM_011762,2013-12-19,21310668,405419: o texto não traz as 21.310.668 ações do 17.2
+BR_CVM_011932,2011-04-14,94863372,"285891: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 321906: o texto não traz as 94.863.372 ações do 17.2 || 330726: o texto não traz as 94.863.372 ações do 17.2"
+BR_CVM_011932,2012-04-26,94863372,"338050: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 364616: o texto não traz as 94.863.372 ações do 17.2 || 367591: o texto não traz as 94.863.372 ações do 17.2"
+BR_CVM_011932,2017-01-10,31496063,548562: o texto não traz as 31.496.063 ações do 17.2 || 548564: sem data do ato no texto || 550281: sem data do ato no texto
+BR_CVM_011975,2020-10-19,14400000,818942: o texto não traz as 14.400.000 ações do 17.2 || 890892: o texto não traz as 14.400.000 ações do 17.2 || 890879: o texto não traz as 14.400.000 ações do 17.2
+BR_CVM_012319,2011-08-15,348423136,"301762: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 312567: sem o par antes/depois (348.423.136 de diferença) || 363668: o texto não traz as 348.423.136 ações do 17.2"
+BR_CVM_012319,2012-09-25,464564182,393109: o texto não traz as 464.564.182 ações do 17.2 || 363668: sem data do ato no texto || 386786: o texto não traz as 464.564.182 ações do 17.2
+BR_CVM_012319,2013-06-14,13936925,"393109: sem data do ato no texto || 440505: o texto não traz as 13.936.925 ações do 17.2 || 386786: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço)"
+BR_CVM_012319,2017-05-19,2954628,"683124: o texto não traz as 2.954.628 ações do 17.2 || 565729: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 571339: sem o par antes/depois (2.954.628 de diferença)"
+BR_CVM_012319,2019-02-21,4883508,"683124: sem o par antes/depois (4.883.508 de diferença) || 666796: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 679128: sem o par antes/depois (4.883.508 de diferença)"
+BR_CVM_012319,2022-08-24,20411257,1010788: sem o par antes/depois (20.411.257 de diferença) || 1011273: o texto não traz as 20.411.257 ações do 17.2
+BR_CVM_012572,2016-07-20,34998767,524522: o texto não traz as 34.998.767 ações do 17.2 || 524524: o texto não traz as 34.998.767 ações do 17.2 || 524669: o texto não traz as 34.998.767 ações do 17.2
+BR_CVM_012572,2018-11-28,70742111,682517: sem data do ato no texto || 659554: o texto não traz as 70.742.111 ações do 17.2 || 659563: o texto não traz as 70.742.111 ações do 17.2
+BR_CVM_012653,2013-11-28,28274611,408267: o texto não traz as 28.274.611 ações do 17.2 || 409502: o texto não traz as 28.274.611 ações do 17.2 || 419557: o texto não traz as 28.274.611 ações do 17.2
+BR_CVM_012653,2017-12-18,52185475,593641: o texto não traz as 52.185.475 ações do 17.2 || 593875: o texto não traz as 52.185.475 ações do 17.2 || 594337: o texto não traz as 52.185.475 ações do 17.2
+BR_CVM_012653,2018-01-31,583372000,594868: o texto não traz as 583.372.000 ações do 17.2 || 600368: o texto não traz as 583.372.000 ações do 17.2 || 594864: o texto não traz as 583.372.000 ações do 17.2
+BR_CVM_012653,2020-06-15,138696220,769838: o texto não traz as 138.696.220 ações do 17.2 || 989455: o texto não traz as 138.696.220 ações do 17.2
+BR_CVM_012653,2020-11-26,69394696,989455: o texto não traz as 69.394.696 ações do 17.2
+BR_CVM_012793,2012-04-24,86000000,332567: sem o par antes/depois (86.000.000 de diferença) || 332566: sem o par antes/depois (86.000.000 de diferença)
+BR_CVM_013471,2012-04-27,2163594,335682: o texto não traz as 2.163.594 ações do 17.2 || 376015: sem o par antes/depois (2.163.594 de diferença) || 404857: o texto não traz as 2.163.594 ações do 17.2
+BR_CVM_013471,2012-05-07,71260040,335682: sem o par antes/depois (71.260.040 de diferença) || 376015: o texto não traz as 71.260.040 ações do 17.2 || 404857: o texto não traz as 71.260.040 ações do 17.2
+BR_CVM_013471,2019-01-31,7455251,664596: o texto não traz as 7.455.251 ações do 17.2 || 702022: a homologação é futura no texto || 662799: a homologação é futura no texto
+BR_CVM_013765,2011-06-28,101430000,"307885: sem o par antes/depois (101.430.000 de diferença) || 358802: o texto não traz as 101.430.000 ações do 17.2 || 295906: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço)"
+BR_CVM_013765,2012-08-27,202860000,"358802: sem o par antes/depois (202.860.000 de diferença) || 349386: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 377391: o texto não traz as 202.860.000 ações do 17.2"
+BR_CVM_013986,2018-09-13,255437439,641922: o texto não traz as 255.437.439 ações do 17.2 || 660379: sem o par antes/depois (255.437.439 de diferença)
+BR_CVM_014109,2016-04-11,41043993,531998: o texto não traz as 41.043.993 ações do 17.2 || 520848: o texto não traz as 41.043.993 ações do 17.2 || 534933: o texto não traz as 41.043.993 ações do 17.2
+BR_CVM_014133,2010-12-16,168669051462,314189: sem o par antes/depois (168.669.051.462 de diferença) || 269865: o texto não traz as 168.669.051.462 ações do 17.2 || 272501: o texto não traz as 168.669.051.462 ações do 17.2
+BR_CVM_014133,2015-03-27,2052578595536,472785: sem o par antes/depois (2.052.578.595.536 de diferença) || 461416: sem o par antes/depois (2.052.578.595.536 de diferença) || 465398: sem data do ato no texto
+BR_CVM_014176,2019-12-30,5184015,728293: sem o par antes/depois (5.184.015 de diferença)
+BR_CVM_014320,2016-03-11,39292918,519259: sem data do ato no texto || 520436: sem o par antes/depois (39.292.918 de diferença) || 524468: o texto não traz as 39.292.918 ações do 17.2
+BR_CVM_014451,2014-11-27,5232925,456847: o texto não traz as 5.232.925 ações do 17.2 || 457099: o texto não traz as 5.232.925 ações do 17.2 || 458077: o texto não traz as 5.232.925 ações do 17.2
+BR_CVM_014524,2017-09-04,15833674,580662: o texto não traz as 15.833.674 ações do 17.2 || 630168: o texto não traz as 15.833.674 ações do 17.2 || 634329: o texto não traz as 15.833.674 ações do 17.2
+BR_CVM_014524,2018-07-27,28156030,634329: sem data do ato no texto
+BR_CVM_014605,2014-06-11,51475212,429551: sem o par antes/depois (51.475.212 de diferença) || 429552: sem data do ato no texto || 432693: sem data do ato no texto
+BR_CVM_014605,2016-11-22,42582129,539237: sem o par antes/depois (42.582.129 de diferença) || 539236: sem o par antes/depois (42.582.129 de diferença)
+BR_CVM_014605,2020-04-24,6031293,756248: sem data do ato no texto || 756254: sem o par antes/depois (6.031.293 de diferença)
+BR_CVM_014621,2014-05-29,31758615,428153: o texto não traz as 31.758.615 ações do 17.2 || 430556: o texto não traz as 31.758.615 ações do 17.2 || 432203: o texto não traz as 31.758.615 ações do 17.2
+BR_CVM_015253,2013-03-05,145833334,"375790: sem o par antes/depois (145.833.334 de diferença) || 375942: sem o par antes/depois (145.833.334 de diferença) || 368387: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço)"
+BR_CVM_015253,2015-11-23,90909091,494118: sem o par antes/depois (90.909.091 de diferença) || 492365: sem o par antes/depois (90.909.091 de diferença) || 556035: o texto não traz as 90.909.091 ações do 17.2
+BR_CVM_015253,2016-07-26,369000000,556035: o texto não traz as 369.000.000 ações do 17.2 || 569422: o texto não traz as 369.000.000 ações do 17.2 || 571462: o texto não traz as 369.000.000 ações do 17.2
+BR_CVM_015253,2018-11-08,84734605,657290: sem o par antes/depois (84.734.605 de diferença) || 657297: sem o par antes/depois (84.734.605 de diferença) || 676771: o texto não traz as 84.734.605 ações do 17.2
+BR_CVM_015253,2022-08-18,224255200,1010384: o texto não traz as 224.255.200 ações do 17.2 || 1041081: o texto não traz as 224.255.200 ações do 17.2 || 1082605: o texto não traz as 224.255.200 ações do 17.2
+BR_CVM_015369,2016-10-11,367645500591737,534150: o texto não traz as 367.645.500.591.737 ações do 17.2 || 553860: o texto não traz as 367.645.500.591.737 ações do 17.2 || 615949: o texto não traz as 367.645.500.591.737 ações do 17.2
+BR_CVM_015458,2016-11-24,9372072,546504: o texto não traz as 9.372.072 ações do 17.2 || 571606: o texto não traz as 9.372.072 ações do 17.2 || 539304: o texto não traz as 9.372.072 ações do 17.2
+BR_CVM_015636,2014-04-28,2048188,491977: o texto não traz as 2.048.188 ações do 17.2 || 501259: o texto não traz as 2.048.188 ações do 17.2 || 540304: o texto não traz as 2.048.188 ações do 17.2
+BR_CVM_015636,2017-04-20,2724978,558801: o texto não traz as 2.724.978 ações do 17.2 || 597723: o texto não traz as 2.724.978 ações do 17.2 || 613074: o texto não traz as 2.724.978 ações do 17.2
+BR_CVM_015636,2018-04-25,1984972,613074: o texto não traz as 1.984.972 ações do 17.2 || 664781: o texto não traz as 1.984.972 ações do 17.2 || 673371: o texto não traz as 1.984.972 ações do 17.2
+BR_CVM_016101,2020-08-07,290731951,782732: o texto não traz as 290.731.951 ações do 17.2 || 903602: o texto não traz as 290.731.951 ações do 17.2 || 786543: sem data do ato no texto
+BR_CVM_016101,2021-09-23,27892638,903602: sem o par antes/depois (27.892.638 de diferença) || 1046819: o texto não traz as 27.892.638 ações do 17.2 || 1088928: o texto não traz as 27.892.638 ações do 17.2
+BR_CVM_016101,2022-07-28,3507200,1046819: o texto não traz as 3.507.200 ações do 17.2 || 1088928: o texto não traz as 3.507.200 ações do 17.2 || 1115526: o texto não traz as 3.507.200 ações do 17.2
+BR_CVM_016101,2023-11-24,13256263,1173713: o texto não traz as 13.256.263 ações do 17.2 || 1185089: o texto não traz as 13.256.263 ações do 17.2 || 1185837: o texto não traz as 13.256.263 ações do 17.2
+BR_CVM_016292,2022-01-17,270000000,933974: o texto não traz as 270.000.000 ações do 17.2 || 1108913: o texto não traz as 270.000.000 ações do 17.2 || 1119171: o texto não traz as 270.000.000 ações do 17.2
+BR_CVM_016306,2012-09-06,8148000,364724: o texto não traz as 8.148.000 ações do 17.2 || 357961: o texto não traz as 8.148.000 ações do 17.2 || 354563: o texto não traz as 8.148.000 ações do 17.2
+BR_CVM_016306,2022-02-22,2846663,1170497: o texto não traz as 2.846.663 ações do 17.2 || 946641: sem o par antes/depois (2.846.663 de diferença) || 946271: sem o par antes/depois (2.846.663 de diferença)
+BR_CVM_016632,2017-02-15,384787,548568: sem o par antes/depois (384.787 de diferença) || 548795: sem o par antes/depois (384.787 de diferença) || 552693: o texto não traz as 384.787 ações do 17.2
+BR_CVM_016861,2011-08-31,12535212,311019: o texto não traz as 12.535.212 ações do 17.2 || 387000: o texto não traz as 12.535.212 ações do 17.2 || 305028: o texto não traz as 12.535.212 ações do 17.2
+BR_CVM_016861,2020-08-27,36236410,788400: sem data do ato no texto || 810024: o texto não traz as 36.236.410 ações do 17.2 || 834712: o texto não traz as 36.236.410 ações do 17.2
+BR_CVM_016861,2021-02-23,48669148,834712: sem o par antes/depois (48.669.148 de diferença) || 834716: sem data do ato no texto || 888277: o texto não traz as 48.669.148 ações do 17.2
+BR_CVM_016861,2022-06-29,74779174,994111: o texto não traz as 74.779.174 ações do 17.2 || 995042: o texto não traz as 74.779.174 ações do 17.2 || 1016968: sem o par antes/depois (74.779.174 de diferença)
+BR_CVM_017434,2016-04-29,225000,"515001: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 514903: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 523029: sem o par antes/depois (225.000 de diferença)"
+BR_CVM_017450,2016-11-08,1078591939,580146: o texto não traz as 1.078.591.939 ações do 17.2 || 580077: o texto não traz as 1.078.591.939 ações do 17.2 || 581345: o texto não traz as 1.078.591.939 ações do 17.2
+BR_CVM_017493,2015-04-30,274973,514980: sem o par antes/depois (274.973 de diferença) || 470345: o texto não traz as 274.973 ações do 17.2 || 473997: o texto não traz as 274.973 ações do 17.2
+BR_CVM_017647,2013-03-14,18582490753,370055: a homologação é futura no texto || 404942: o texto não traz as 18.582.490.753 ações do 17.2 || 406081: o texto não traz as 18.582.490.753 ações do 17.2
+BR_CVM_017647,2013-12-30,124537596604,406081: sem o par antes/depois (124.537.596.604 de diferença) || 406343: a homologação é futura no texto || 409246: sem data do ato no texto
+BR_CVM_017973,2011-06-30,129500000,296206: sem o par antes/depois (129.500.000 de diferença) || 322492: o texto não traz as 129.500.000 ações do 17.2 || 322493: o texto não traz as 129.500.000 ações do 17.2
+BR_CVM_017973,2011-08-02,8765400,322492: o texto não traz as 8.765.400 ações do 17.2 || 322493: o texto não traz as 8.765.400 ações do 17.2 || 352660: o texto não traz as 8.765.400 ações do 17.2
+BR_CVM_017973,2012-09-28,97142220,352660: o texto não traz as 97.142.220 ações do 17.2 || 431205: o texto não traz as 97.142.220 ações do 17.2
+BR_CVM_018309,2015-06-16,301624200,480698: sem o par antes/depois (301.624.200 de diferença) || 475066: sem data do ato no texto || 478415: sem data do ato no texto
+BR_CVM_018376,2014-07-16,8597890,440531: sem o par antes/depois (8.597.890 de diferença) || 519113: o texto não traz as 8.597.890 ações do 17.2 || 519118: o texto não traz as 8.597.890 ações do 17.2
+BR_CVM_018376,2016-04-05,3461371,519113: sem data do ato no texto || 519118: sem o par antes/depois (3.461.371 de diferença) || 509004: o texto não traz as 3.461.371 ações do 17.2
+BR_CVM_018414,2011-11-10,6341194,321128: o texto não traz as 6.341.194 ações do 17.2 || 377863: sem o par antes/depois (6.341.194 de diferença) || 311523: o texto não traz as 6.341.194 ações do 17.2
+BR_CVM_018414,2020-04-27,61289213,766975: o texto não traz as 61.289.213 ações do 17.2
+BR_CVM_018465,2014-01-31,12021100,408803: sem o par antes/depois (12.021.100 de diferença)
+BR_CVM_018597,2020-03-25,3800000,"825738: o texto não traz as 3.800.000 ações do 17.2 || 749859: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 795937: o texto não traz as 3.800.000 ações do 17.2"
+BR_CVM_018627,2013-10-17,62538024,"397319: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 397354: sem data do ato no texto || 402424: sem data do ato no texto"
+BR_CVM_018627,2016-12-19,27114967,557979: o texto não traz as 27.114.967 ações do 17.2 || 558446: o texto não traz as 27.114.967 ações do 17.2 || 606642: o texto não traz as 27.114.967 ações do 17.2
+BR_CVM_018660,2016-04-29,24900531,"513719: bonificação ou capitalização de reserva, não é emissão por subscrição (muda no ex, com o preço) || 606925: o texto não traz as 24.900.531 ações do 17.2 || 604831: o texto não traz as 24.900.531 ações do 17.2"
