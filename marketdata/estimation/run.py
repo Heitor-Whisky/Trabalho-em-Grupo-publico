@@ -2,7 +2,7 @@
 in place of the chain of scripts estimar.py (v11) ... estimar_v15_5.py, comparar_mesma_amostra_v12.py and analises_v15_5.py.
 
 Run with MKL_THREADING_LAYER=sequential (without it numpy's lstsq aborts in this Windows environment; it must be set before numpy loads).
-Configuration (paths relative to the configuration file; example: examples/estimate_v15_5.json):
+Configuration (paths relative to the configuration file; example: examples/estimate_v16_2.json):
 - base: folder of a prepare-estimation delivery (reads base_principal.parquet only); output: folder of the results;
 - stages: any of grade, mesma_amostra, analises (default: the three, in this order); analises reads the grid of this run or, without the
   grade stage, the folder in analyses.grid_dir;
