@@ -1,0 +1,21 @@
+{
+ "aberturas": 1651,
+ "por_passo": {
+  "camadas_controle_releitura": 117,
+  "camadas_releitura": 138,
+  "conferir_kit": 156,
+  "conferir_kit_base": 48,
+  "conferir_leitura": 39,
+  "copiar_base": 330,
+  "preflight": 52,
+  "preparo": 345,
+  "so_montar": 184,
+  "trava": 242
+ },
+ "em_pasta_arquivada": 2,
+ "fora_do_master": [],
+ "no_master": [
+  "data/audits/didatico_v12_4_20261018/marcas_v12_4.csv"
+ ],
+ "nota": "leituras por SQL do duckdb não passam pelo gancho"
+}

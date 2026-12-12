@@ -113,6 +113,10 @@ def column_map(m, cfg: dict, columns: list) -> dict:
     for c, sources in extra.items():
         if c in origin:
             origin[c] = list(dict.fromkeys([*origin[c], *sources]))
+    for v in policy:
+        c = f"{v}__internal_gap"
+        if c in origin:
+            origin[c] = list(dict.fromkeys([*origin[c], f"{v}__gap"]))
     return origin
 
 
@@ -205,14 +209,152 @@ def row_causes(m, map_: dict, deciding: list, extras: dict) -> tuple:
     return out, info
 
 
-def population(folder: Path, cfg: dict, variables: list) -> pd.DataFrame:
+# Decisão do pesquisador de 12/12/2026 (cartão "Aceitar com prova por linha"): uma linha muda na amostra principal, ou na elegibilidade da formação, só se
+# (a) o motivo de exclusão do lado em que ela está fora é uma regra de elegibilidade da própria base e (b) uma célula do painel que alimenta essa decisão, na mesma
+# companhia e data de formação, mudou com causa de regra do release (ou documento novo). As consequências (limites, cenário main, Gretl, contagem de formações
+# elegíveis anteriores) só passam com prova.
+ELIGIBILITY_REASONS = {"missing_or_invalid_feature", "feature_not_known_at_signal", "core_internal_gap_in_feature", "mixed_scope_feature", "invalid_denominator"}
+ELIGIBILITY_COLUMNS = ("formation_eligible", "included_main", "exclusion_reasons", "primary_exclusion")
+KNOWN_LATER = "variables_known_later"
+
+
+def reason_features(cfg: dict) -> dict:
+    """Para cada motivo de elegibilidade, as regressoras (ou denominadores, ou variáveis de lacuna) que o produzem e, por regressora, a expressão do teste do
+    motor (frame.py) e as colunas do painel que decidem esse teste."""
+    required = [f["name"] for f in cfg["features"] if f.get("required", True)]
+    finite = lambda c: pl.col(c).cast(pl.Float64, strict=False).is_finite().fill_null(False)
+    out = {"missing_or_invalid_feature": {f: (~finite(f), [f]) for f in required},
+           "feature_not_known_at_signal": {f: (~pl.col(f"{f}_known_at_signal").fill_null(False), [f, KNOWN_LATER]) for f in required},
+           "mixed_scope_feature": {f: (pl.col(f"{f}_mixed_scope").fill_null(False), [f]) for f in required},
+           "invalid_denominator": {c: (~finite(c) | (pl.col(c).cast(pl.Float64, strict=False) <= 0).fill_null(True), [c])
+                                   for c in cfg.get("positive_denominators") or []},
+           "core_internal_gap_in_feature": {v: (pl.col(f"{v}__internal_gap").fill_null(False), [v, f"{v}__gap"])
+                                            for v in (cfg.get("internal_gap_policy") or {}).get("variables", [])}}
+    return out
+
+
+def sample_proofs(cfg: dict, map_: dict, columns: list, drop_cells: pl.DataFrame = None) -> pl.DataFrame:
+    """Uma linha por (company_id, formation_date) cuja elegibilidade da formação, inclusão na amostra principal ou lista de motivos difere entre A e B, com a
+    prova: (a) todo motivo que mudou é de elegibilidade da base; (b) para cada motivo que mudou, as regressoras cujo teste mudou de resultado entre A e B, e cada
+    uma delas com célula do painel com causa forte (regra do release ou documento novo) entre as suas próprias origens, na mesma companhia e data de formação.
+    ``drop_cells`` (controle negativo) tira células da prova."""
+    by_reason = reason_features(cfg)
+    tests = {(r, f): expr for r, fs in by_reason.items() for f, (expr, _) in fs.items()}
+    needed = sorted({c for fs in by_reason.values() for f in fs for c in (f, f"{f}_known_at_signal", f"{f}_mixed_scope", f"{f}__internal_gap")})
+    schema = pl.read_parquet_schema(OLD_BASE / "observacoes_auditadas.parquet")
+    wanted = [*KEY, "reference_date", "formation_eligible", "included_main", "exclusion_reasons", *[c for c in needed if c in schema]]
+    a, b = (pl.read_parquet(f / "observacoes_auditadas.parquet", columns=wanted).with_columns(
+        *[pl.col(c).cast(pl.String).str.slice(0, 10) for c in ("formation_date", "reference_date")]) for f in (OLD_BASE, B))
+    a, b = (x.with_columns(*[e.alias(f"@t|{r}|{f}") for (r, f), e in tests.items()]) for x in (a, b))
+    sort_ = lambda c: pl.col(c).list.sort().list.join(",")
+    j = a.join(b, on=KEY, how="full", coalesce=True, suffix="@b").filter(
+        pl.col("formation_eligible").ne_missing(pl.col("formation_eligible@b")) | pl.col("included_main").ne_missing(pl.col("included_main@b"))
+        | sort_("exclusion_reasons").ne_missing(sort_("exclusion_reasons@b")))
+    cells = pl.read_csv(CELLS, infer_schema_length=0).filter((pl.col("tabela") == PANEL_TABLE) & pl.col("classe").is_in(STRONG))
+    if drop_cells is not None:
+        cells = cells.join(drop_cells, on=KEY, how="anti")
+    by_key = {}
+    for k1, k2, col, rule, cls in cells.select(*KEY, "coluna", "regras", "classe").iter_rows():
+        by_key.setdefault((k1, k2), []).append((col, rule, cls))
+    records = []
+    for r in j.iter_rows(named=True):
+        ra, rb = set(r["exclusion_reasons"] or []), set(r["exclusion_reasons@b"] or [])
+        changed = sorted(ra ^ rb)
+        reasons_ok = bool(changed) and all(c in ELIGIBILITY_REASONS for c in changed)
+        tied, used, rules, classes, loose = [], set(), set(), set(), []
+        for reason in changed:
+            flipped = [f for f in by_reason.get(reason, {}) if r.get(f"@t|{reason}|{f}") != r.get(f"@t|{reason}|{f}@b")]
+            if not flipped:
+                loose.append(f"{reason}:nenhuma_regressora_mudou")
+            for f in flipped:
+                own = {o for c in by_reason[reason][f][1] for o in [c, *(map_.get(c) or [])]}
+                hits = [(col, rule, cls) for col, rule, cls in by_key.get((r["company_id"], r["formation_date"]), [])
+                        if col in own or ("__" in col and col.split("__")[0] in own)]
+                tied.append(f"{reason}:{f}")
+                if hits:
+                    used |= {h[0] for h in hits}
+                    rules |= {h[1] for h in hits if h[1]}
+                    classes |= {h[2] for h in hits}
+                else:
+                    loose.append(f"{reason}:{f}")
+        flip_main = r["included_main"] != r["included_main@b"]
+        flip_elig = r["formation_eligible"] != r["formation_eligible@b"]
+        direction = ("retirada" if r["included_main"] else "nova") if flip_main else ("so_elegibilidade" if flip_elig else "so_motivos")
+        records.append({"company_id": r["company_id"], "formation_date": r["formation_date"], "reference_date": r["reference_date"] or r.get("reference_date@b"),
+                        "direcao": direction, "motivos_que_mudaram": ",".join(changed), "motivo_de_elegibilidade": reasons_ok,
+                        "regressoras_que_mudaram": ",".join(tied), "sem_celula": ",".join(loose), "celula_com_causa": bool(tied) and not loose,
+                        "celulas_que_decidem": ",".join(sorted(used)) or None, "regras": ",".join(sorted(rules)) or None,
+                        "classes": ",".join(sorted(classes)) or None})
+    out = pl.DataFrame(records, schema={"company_id": pl.String, "formation_date": pl.String, "reference_date": pl.String, "direcao": pl.String,
+                                        "motivos_que_mudaram": pl.String, "motivo_de_elegibilidade": pl.Boolean, "regressoras_que_mudaram": pl.String,
+                                        "sem_celula": pl.String, "celula_com_causa": pl.Boolean, "celulas_que_decidem": pl.String, "regras": pl.String,
+                                        "classes": pl.String})
+    return out.with_columns((pl.col("motivo_de_elegibilidade") & pl.col("celula_com_causa")).alias("provada")).sort(KEY)
+
+
+def exact_moves(sample: pl.DataFrame) -> dict:
+    """A main e o Gretl mudam exatamente pelo conjunto provado: chaves de B = chaves de A − retiradas provadas + novas provadas, nas duas tabelas; e toda
+    mudança de formation_eligible está no conjunto provado."""
+    def keys(folder: Path, table: str) -> pl.DataFrame:
+        return pl.read_parquet(folder / table, columns=KEY).with_columns(pl.col("formation_date").cast(pl.String).str.slice(0, 10)).unique()
+    ret = sample.filter(pl.col("provada") & (pl.col("direcao") == "retirada")).select(KEY)
+    new = sample.filter(pl.col("provada") & (pl.col("direcao") == "nova")).select(KEY)
+    out = {}
+    for name, table in (("base_principal", "base_principal.parquet"), ("base_gretl", "base_gretl.parquet")):
+        ka, kb = keys(OLD_BASE, table), keys(B, table)
+        expected = pl.concat([ka.join(ret, on=KEY, how="anti"), new]).unique().sort(KEY)
+        out[name] = {"a": ka.height, "b": kb.height, "b_esperada": expected.height, "igual": expected.equals(kb.sort(KEY)),
+                     "sobra_em_b": kb.join(expected, on=KEY, how="anti").head(10).rows(), "falta_em_b": expected.join(kb, on=KEY, how="anti").head(10).rows()}
+        if name == "base_principal":
+            out["_ka"], out["_kb"] = ka, kb
+    elig = sample.filter(pl.col("direcao") != "so_motivos")
+    out["mudancas_de_elegibilidade_todas_provadas"] = bool(elig["provada"].all()) if elig.height else True
+    out["ok"] = out["base_principal"]["igual"] and out["base_gretl"]["igual"] and out["mudancas_de_elegibilidade_todas_provadas"]
+    return out
+
+
+def prior_count_proof(cfg: dict, proven: pl.DataFrame) -> dict:
+    """prior_eligible_formations recontada em A e em B (datas anteriores da companhia com formation_eligible; sem maturity_predecessors) igual à gravada, e toda
+    companhia cuja contagem mudou com uma mudança de elegibilidade provada em data anterior."""
+    from marketdata.services.preparation.frame import prior_eligible_formations
+
+    out, counts = {}, {}
+    for side, folder in (("a", OLD_BASE), ("b", B)):
+        d = pl.read_parquet(folder / "observacoes_auditadas.parquet", columns=[*KEY, "signal_date", "formation_eligible", "prior_eligible_formations"]).with_columns(
+            pl.col("formation_date").cast(pl.String).str.slice(0, 10))
+        frame = d.to_pandas()
+        pool = frame.formation_eligible.eq(True)  # a função do motor, com as sucessoras de maturity_predecessors
+        recount = prior_eligible_formations(frame, pool, cfg.get("maturity_predecessors"))
+        full = d.with_columns(pl.Series("@recontada", recount.astype("float").to_numpy()).cast(pl.Int64, strict=False))
+        bad = full.filter(pl.col("@recontada").cast(pl.Int64).ne_missing(pl.col("prior_eligible_formations").cast(pl.Int64)))
+        out[f"recontagem_igual_{side}"] = bad.height == 0
+        out[f"diferencas_recontagem_{side}"] = bad.head(5).rows()
+        counts[side] = full.select(*KEY, "signal_date", pl.col("prior_eligible_formations").cast(pl.Int64).alias(side))
+    changed = counts["a"].join(counts["b"].drop("signal_date"), on=KEY).filter(pl.col("a").ne_missing(pl.col("b")))
+    # a mudança de elegibilidade provada na mesma data (a contagem da própria linha fica nula ou volta) ou antes, na companhia ou na antecessora dela
+    flips = proven.filter(pl.col("provada") & (pl.col("direcao") != "so_motivos")).select("company_id", pl.col("formation_date").alias("@flip"))
+    pairs = cfg.get("maturity_predecessors") or []
+    if pairs:
+        heirs = pl.DataFrame({"company_id": [p["predecessor"] for p in pairs], "@herdeira": [p["company_id"] for p in pairs]})
+        flips = pl.concat([flips, flips.join(heirs, on="company_id").select(pl.col("@herdeira").alias("company_id"), "@flip")])
+    explained = changed.join(flips, on="company_id", how="left").group_by(KEY).agg((pl.col("@flip") <= pl.col("formation_date")).any().fill_null(False).alias("@antes"))
+    loose = changed.join(explained.filter(pl.col("@antes")), on=KEY, how="anti")
+    out |= {"celulas_mudadas": changed.height, "sem_mudanca_de_elegibilidade_anterior_provada": loose.select(KEY).head(20).rows(), "ok": out["recontagem_igual_a"]
+            and out["recontagem_igual_b"] and loose.height == 0}
+    out["_mudadas"] = changed.select(KEY)
+    return out
+
+
+def population(folder: Path, cfg: dict, variables: list, realized: bool = False) -> pd.DataFrame:
     by = cfg["winsorization"]["by"]
-    columns = list(pl.read_parquet_schema(folder / "observacoes_auditadas.parquet"))
+    table = "base_principal.parquet" if realized else "observacoes_auditadas.parquet"  # winsor.py: population realized_returns = a amostra principal
+    columns = list(pl.read_parquet_schema(folder / table))
     wanted = [c for c in dict.fromkeys([*KEY, by, "formation_eligible", *[f"{v}{s}" for v in variables for s in ("", "_known_at_signal", "_components_consistent",
                                                                                                                        "_mixed_scope")]]) if c in columns]
-    frame = pl.read_parquet(folder / "observacoes_auditadas.parquet", columns=wanted).with_columns(
+    frame = pl.read_parquet(folder / table, columns=wanted).with_columns(
         *[pl.col(c).cast(pl.String).str.slice(0, 10) for c in dict.fromkeys([*KEY[1:], by])]).to_pandas()
-    frame = frame.loc[frame.formation_eligible.eq(True)].copy()
+    if not realized:
+        frame = frame.loc[frame.formation_eligible.eq(True)].copy()
     for v in variables:
         if v in frame.columns:
             frame[v] = frame[v].where(admissible(frame, v, cfg))
@@ -237,20 +379,25 @@ def limit_proofs(cfg: dict, caused: set) -> tuple:
     rows, changed = [], []
     for suffix, (file, q) in specs.items():
         la, lb = frames[suffix]
-        j = la.select("variable", "signal_date", "lower", "upper").join(lb.select("variable", "signal_date", "lower", "upper"), on=["variable", "signal_date"],
-                                                                             how="full", coalesce=True, suffix="@b")
+        j = la.select("variable", "signal_date", "lower", "upper", "population").join(lb.select("variable", "signal_date", "lower", "upper"),
+                                                                                           on=["variable", "signal_date"], how="full", coalesce=True, suffix="@b")
         for r in j.iter_rows(named=True):
             if not (close(r["lower"], r["lower@b"], 1e-12) and close(r["upper"], r["upper@b"], 1e-12)):
                 changed.append((suffix, file, q, r))
     variables = sorted({r["variable"] for *_, r in changed})
     pa, pb = (population(f, cfg, variables) for f in (OLD_BASE, B)) if changed else (None, None)
+    ra, rb = (population(f, cfg, variables, realized=True) for f in (OLD_BASE, B)) if changed else (None, None)
     for suffix, file, (lo, hi), r in changed:
         v, d = r["variable"], r["signal_date"]
         proof = {"arquivo": file, "variable": v, "signal_date": d, "lower_a": r["lower"], "lower_b": r["lower@b"], "upper_a": r["upper"], "upper_b": r["upper@b"]}
-        if v not in pa.columns or v not in pb.columns:
+        if r.get("population") == "realized_returns":
+            pa_, pb_ = ra, rb
+        else:
+            pa_, pb_ = pa, pb
+        if v not in pa_.columns or v not in pb_.columns:
             rows.append(proof | {"provada": False, "motivo": "variável fora de observacoes_auditadas"})
             continue
-        sa, sb = (p.loc[p[by].eq(d), [*KEY, v]].set_index(KEY)[v] for p in (pa, pb))
+        sa, sb = (p.loc[p[by].eq(d), [*KEY, v]].set_index(KEY)[v] for p in (pa_, pb_))
         rec_a, rec_b = (float(sa.quantile(lo)), float(sa.quantile(hi))), (float(sb.quantile(lo)), float(sb.quantile(hi)))
         same_a = close(rec_a[0], r["lower"], 1e-12) and close(rec_a[1], r["upper"], 1e-12)
         same_b = close(rec_b[0], r["lower@b"], 1e-12) and close(rec_b[1], r["upper@b"], 1e-12)
@@ -270,7 +417,7 @@ def limit_proofs(cfg: dict, caused: set) -> tuple:
     return proofs, exceptions
 
 
-def scenario_proofs(cfg: dict, map_: dict, origins: set, in_base: pl.DataFrame) -> tuple:
+def scenario_proofs(cfg: dict, map_: dict, origins: set, in_base: pl.DataFrame, sample: pl.DataFrame = None) -> tuple:
     sa, sb = (pl.read_parquet(f / "sensibilidade.parquet") for f in (OLD_BASE, B))
     if sorted(sa["scenario"].to_list()) != sorted(sb["scenario"].to_list()):
         raise SystemExit("cenários novos ou retirados: o painel não cria nem retira cenário")
@@ -292,6 +439,11 @@ def scenario_proofs(cfg: dict, map_: dict, origins: set, in_base: pl.DataFrame) 
         d_obs = abs((r.get("observations@b") or 0) - (r.get("observations") or 0))
         d_comp = abs((r.get("companies@b") or 0) - (r.get("companies") or 0))
         ok = name != "main" and bool(reads) and d_obs <= n_rows and d_comp <= n_companies
+        if name == "main" and sample is not None:  # a main muda exatamente pelas linhas provadas que entram e saem
+            moved_rows = sample.filter(pl.col("direcao").is_in(["nova", "retirada"]))
+            net = moved_rows.filter(pl.col("direcao") == "nova").height - moved_rows.filter(pl.col("direcao") == "retirada").height
+            ok = (bool(moved_rows.height) and bool(moved_rows["provada"].all()) and (r.get("observations@b") or 0) - (r.get("observations") or 0) == net
+                  and set(moved) <= {"observations", "companies", "reference_start", "reference_end", "signal_start", "signal_end"})
         rows.append({"scenario": name, "mudou": json.dumps(moved, default=str, ensure_ascii=False), "colunas_com_origem_mudada": ", ".join(reads),
                      "linhas_admitidas": n_rows, "provada": ok,
                      "motivo": (f"propagacao:{RULE_ID}: o cenário exige {reads}; mudou {moved}, dentro das {n_rows} linhas e {n_companies} companhias com causa"
@@ -347,7 +499,7 @@ def marks_match(frame: pl.DataFrame, layer: pl.DataFrame, name: str) -> dict:
     return {"tabela": name, "colunas": columns, "diferentes": {k: v for k, v in wrong.items() if v}, "ok": not any(wrong.values())}
 
 
-def audited_rows(m, map_: dict, extras: dict, proven: pl.DataFrame, removed: list, added: list = ()) -> dict:
+def audited_rows(m, map_: dict, extras: dict, proven: pl.DataFrame, removed: list, added: list = (), sample: pl.DataFrame = None, prior: dict = None) -> dict:
     """observacoes_auditadas de A contra B, célula a célula: só as colunas declaradas saem, nenhuma linha só num lado, e cada célula diferente com causa: a coluna (ou a
     variável de uma cópia winsorizada) lê, pelo column_map, uma origem com causa na mesma linha (por linha) ou na mesma demonstração; ou é cópia winsorizada de limite
     provado na data. Ruído só valor -> valor no limite; metadado só sem mudança numérica, salvo com causa forte na linha."""
@@ -380,8 +532,16 @@ def audited_rows(m, map_: dict, extras: dict, proven: pl.DataFrame, removed: lis
              .join(limits, on=["variable", "signal_date"], how="left"))
     has = lambda k: pl.col("tipo").list.contains(k).fill_null(False)
     copy = (pl.col("variable") != pl.col("coluna")) & pl.col("@limite").fill_null(False)
+    rows_ok = (sample.filter(pl.col("provada")).select(KEY).unique().with_columns(pl.lit(True).alias("@linha_provada")) if sample is not None and sample.height
+               else pl.DataFrame(schema={**{k: pl.String for k in KEY}, "@linha_provada": pl.Boolean}))
+    recounted = (prior["_mudadas"].with_columns(pl.lit(True).alias("@recontada")) if prior and prior.get("ok")
+                 else pl.DataFrame(schema={**{k: pl.String for k in KEY}, "@recontada": pl.Boolean}))
+    cells = cells.join(rows_ok, on=KEY, how="left").join(recounted, on=KEY, how="left")
+    eligibility = pl.col("coluna").is_in(list(ELIGIBILITY_COLUMNS)) & pl.col("@linha_provada").fill_null(False)
+    prior_ok = (pl.col("coluna") == "prior_eligible_formations") & pl.col("@recontada").fill_null(False)
     cause = (pl.when(has("forte")).then(pl.lit("forte")).when(has("metadado") & ~numeric).then(pl.lit("metadado")).when(has("ruido") & small).then(pl.lit("ruido"))
-             .when(copy).then(pl.lit("propagacao")).otherwise(pl.lit(None, pl.String)))
+             .when(copy).then(pl.lit("propagacao")).when(eligibility).then(pl.lit("elegibilidade_provada")).when(prior_ok).then(pl.lit("recontagem"))
+             .otherwise(pl.lit(None, pl.String)))
     cells = cells.with_columns(cause.alias("causa"))
     loose = cells.filter(pl.col("causa").is_null())
     write(cells.select(*KEY, "signal_date", "coluna", "valor_a", "valor_b", pl.col("causa").fill_null("sem_causa")), "observacoes_auditadas_celulas.csv")
@@ -463,13 +623,39 @@ def main():
     causes_, extras = causes(m)
     base = m.day(pl.read_parquet(B / "base_principal.parquet", columns=[*KEY, "reference_date", "signal_date"]))
     strong = strong_rows(extras, base)
-    proofs, winsor_exceptions = limit_proofs(cfg, {tuple(r) for r in strong.iter_rows()})
+    sample_rows = sample_proofs(cfg, map_, columns)
+    sample_rows.write_csv(CAUSES / "linhas_amostra_provas.csv")
+    exact = exact_moves(sample_rows)
+    # controle negativo: sem as células da prova de uma linha provada, a mesma função tem de deixar essa linha sem prova
+    probe = sample_rows.filter(pl.col("provada") & pl.col("direcao").is_in(["retirada", "nova"])).head(1).select(KEY)
+    control = sample_proofs(cfg, map_, columns, drop_cells=probe).join(probe, on=KEY)
+    negative = {"linha": probe.rows(), "provada_sem_as_celulas": control["provada"].to_list(), "ok": probe.height == 1 and control.height == 1
+                and not control["provada"].item()}
+    proven_rows = sample_rows.filter(pl.col("provada")).select(KEY)
+    # a população da winsorização é a das linhas elegíveis em A e em B: a causa forte vale nas linhas das duas bases, e a linha que mudou de elegibilidade com prova
+    audited = pl.concat([m.day(pl.read_parquet(f / "observacoes_auditadas.parquet", columns=[*KEY, "reference_date"])) for f in (OLD_BASE, B)]).unique()
+    caused = {tuple(r) for r in pl.concat([strong_rows(extras, audited), proven_rows]).unique().iter_rows()}
+    proofs, winsor_exceptions = limit_proofs(cfg, caused)
     proofs.write_csv(CAUSES / "propagacao_limites.csv")
     origins = set(extras["por_linha"].filter(pl.col("tipo") == "forte")["@origem"].to_list()) | set(
         extras["por_demonstracao"].filter(pl.col("tipo") == "forte")["@origem"].to_list())
-    scen, scenario_exceptions = scenario_proofs(cfg, map_, origins, strong)
+    scen, scenario_exceptions = scenario_proofs(cfg, map_, origins, pl.concat([strong, proven_rows]).unique(), sample_rows)
     scen.write_csv(CAUSES / "propagacao_cenarios.csv")
     rows, row_info = row_causes(m, map_, sample_columns(cfg, columns), extras)
+    for direction in ("nova", "retirada"):
+        part = sample_rows.filter(pl.col("provada") & (pl.col("direcao") == direction)).select(*KEY, pl.col("celulas_que_decidem").alias("coluna_origem"))
+        rows.append({"name": f"linha_amostra_regra_{direction}", "direction": direction, "source": {"path": str(write(part, f"linhas_amostra_regra_{direction}.csv"))}})
+    # a linha elegível só na formação (fora da main nos dois lados) que mudou de elegibilidade com prova muda a população dos limites daquela data: a trava-mestra
+    # aceita o limite com causa na data só por uma causa de chave (companhia, data de formação); limite 0, então ela não admite nenhuma célula da base_principal
+    flips = sample_rows.filter(pl.col("provada") & (pl.col("direcao") == "so_elegibilidade")).select(*KEY)
+    # a causa de chave só vale fora da base_principal (A e B): nenhuma célula da tabela comparada cai nela
+    flips_outside = flips.join(pl.concat([exact.pop("_ka"), exact.pop("_kb")]).unique(), on=KEY, how="anti").height == flips.height
+    exact["causa_de_chave_fora_da_base_principal"] = flips_outside
+    if flips.height:
+        winsor_vars = sorted({c for c in cfg["winsorization"]["columns"]})
+        limit_origins = sorted({o for v in winsor_vars for o in (map_.get(v) or [])})
+        causes_.append({"name": "elegibilidade_formacao_provada", "max_relative_change": 0.0,
+                        "source": {"kind": "keys", "key": KEY, "path": str(write(flips, "elegibilidade_formacao_provada.csv")), "columns": limit_origins}})
     lock = lock_config(m, cfg, map_, causes_, rows, winsor_exceptions, scenario_exceptions, removed, removed_dict, added, added_dict)
     path = OUT / "configuracao.json"
     write_json(path, lock)
@@ -496,11 +682,25 @@ def main():
            "configuracao_da_base": {"configuracao_sha256": base_config["configuracao_sha256"]}}
     res["marcas"] = {"base_principal": marks_match(m.day(pl.read_parquet(B / "base_principal.parquet")), layer, "base_principal"),
                      "observacoes_auditadas": marks_match(m.day(pl.read_parquet(B / "observacoes_auditadas.parquet")), layer, "observacoes_auditadas")}
-    res["observacoes_auditadas"] = audited_rows(m, map_, extras, proven, removed, added)
-    res["gretl"] = gretl_check(cfg, removed, added, rows_ok=not (checks["linhas"].get("sem_causa") or 0))
+    prior = prior_count_proof(cfg, sample_rows)
+    # frame.py: v__internal_gap = (v__gap == "internal"); a coluna fica só em observacoes_auditadas, fora do column_map que a trava-mestra aceita
+    audit_map = dict(map_)
+    for v in (cfg.get("internal_gap_policy") or {}).get("variables", []):
+        audit_map[f"{v}__internal_gap"] = list(dict.fromkeys([*(map_.get(f"{v}__internal_gap") or [f"{v}__internal_gap"]), f"{v}__gap"]))
+    # observacoes_auditadas leva as colunas do painel que a base_principal não leva: a coluna nova do painel (provada em celulas_painel) pode aparecer só lá
+    audit_added = sorted(set(added) | {c for c in pl.read_parquet_schema(B / "observacoes_auditadas.parquet") if c in allowed_new})
+    res["observacoes_auditadas"] = audited_rows(m, audit_map, extras, proven, removed, audit_added, sample_rows, prior)
+    res["contagem_formacoes_elegiveis_anteriores"] = {k: v for k, v in prior.items() if not k.startswith("_")}
+    res["linhas_amostra"] = {"por_direcao": dict(sample_rows.group_by("direcao").len().iter_rows()), "provadas": int(sample_rows["provada"].sum()),
+                             "sem_prova": sample_rows.filter(~pl.col("provada")).head(30).rows(),
+                             "regras": dict(sample_rows.filter(pl.col("provada")).with_columns(pl.col("regras").fill_null("")).group_by("regras").len().iter_rows())}
+    res["movimento_exato"] = exact
+    res["controle_negativo"] = negative
+    res["gretl"] = gretl_check(cfg, removed, added, rows_ok=not (checks["linhas"].get("sem_causa") or 0) and bool(sample_rows["provada"].all()))
     res["origem"] = origin_proof(formation["sha256"]["painel_B"])
     ok = (r["tudo_ok"] and res["depois_da_mestra"]["ok"] and all(x["ok"] for x in res["marcas"].values()) and res["observacoes_auditadas"]["ok"] and res["gretl"]["ok"]
-          and res["origem"]["ok"] and res["amostra_principal"]["a_igual_a_esperada"] and (not proofs.height or bool(proofs["provada"].all())) and (not scen.height or bool(scen["provada"].all())))
+          and res["origem"]["ok"] and res["amostra_principal"]["a_igual_a_esperada"] and prior["ok"] and bool(sample_rows["provada"].all())
+          and exact["ok"] and flips_outside and negative["ok"] and (not proofs.height or bool(proofs["provada"].all())) and (not scen.height or bool(scen["provada"].all())))
     res["tudo_ok"] = ok
     res["sha256"] = {**{n: sha(B / n) for n in BASE_FILES}, "base.json": sha(RUN_BASE / "base.json")}
     res["sha256_causas"] = {p.name: sha(p) for p in sorted(CAUSES.glob("*.csv"))}

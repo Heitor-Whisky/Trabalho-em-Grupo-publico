@@ -8,6 +8,9 @@ trava,polars,data/audits/rodada5_base_20261212/trava/causas/camadas_linhagem.csv
 trava,polars,data/audits/rodada5_base_20261212/trava/causas/camadas_linhagem_metadado.csv,r,True,True
 trava,polars,data/audits/rodada5_base_20261212/trava/causas/camadas_marcas.csv,r,True,True
 trava,polars,data/audits/rodada5_base_20261212/trava/causas/correcoes_retiradas.csv,r,True,True
+trava,polars,data/audits/rodada5_base_20261212/trava/causas/elegibilidade_formacao_provada.csv,r,True,True
+trava,polars,data/audits/rodada5_base_20261212/trava/causas/linhas_amostra_regra_nova.csv,r,True,True
+trava,polars,data/audits/rodada5_base_20261212/trava/causas/linhas_amostra_regra_retirada.csv,r,True,True
 trava,polars,data/audits/rodada5_base_20261212/trava/causas/linhas_base_nova.csv,r,True,True
 trava,polars,data/audits/rodada5_base_20261212/trava/causas/linhas_base_retirada.csv,r,True,True
 trava,polars,data/audits/rodada5_base_20261212/trava/mestra/trava_mestra_celulas.csv,r,True,True
@@ -91,6 +94,10 @@ trava,python,data/audits/rodada5_base_20261212/trava/causas/camadas_linhagem.csv
 trava,python,data/audits/rodada5_base_20261212/trava/causas/camadas_linhagem_metadado.csv,r,True,True
 trava,python,data/audits/rodada5_base_20261212/trava/causas/camadas_marcas.csv,r,True,True
 trava,python,data/audits/rodada5_base_20261212/trava/causas/correcoes_retiradas.csv,r,True,True
+trava,python,data/audits/rodada5_base_20261212/trava/causas/elegibilidade_formacao_provada.csv,r,True,True
+trava,python,data/audits/rodada5_base_20261212/trava/causas/linhas_amostra_provas.csv,r,True,True
+trava,python,data/audits/rodada5_base_20261212/trava/causas/linhas_amostra_regra_nova.csv,r,True,True
+trava,python,data/audits/rodada5_base_20261212/trava/causas/linhas_amostra_regra_retirada.csv,r,True,True
 trava,python,data/audits/rodada5_base_20261212/trava/causas/linhas_base_nova.csv,r,True,True
 trava,python,data/audits/rodada5_base_20261212/trava/causas/linhas_base_retirada.csv,r,True,True
 trava,python,data/audits/rodada5_base_20261212/trava/causas/observacoes_auditadas_celulas.csv,r,True,True
@@ -98,7 +105,7 @@ trava,python,data/audits/rodada5_base_20261212/trava/causas/propagacao_cenarios.
 trava,python,data/audits/rodada5_base_20261212/trava/causas/propagacao_limites.csv,r,True,True
 trava,python,data/audits/rodada5_base_20261212/trava/configuracao.json,r,True,True
 trava,python,data/audits/rodada5_base_20261212/trava/configuracao.json,w,True,True
-trava,python,data/audits/rodada5_base_20261212/trava/mestra/trava_mestra.20261212T092956_7aee7f7b.tmp,w,False,True
+trava,python,data/audits/rodada5_base_20261212/trava/mestra/trava_mestra.20261212T100645_becc0421.tmp,w,False,True
 trava,python,data/audits/rodada5_base_20261212/trava/mestra/trava_mestra.json,r,True,True
 trava,python,data/exports/mestrado_didatico_v16_2_20261030/base_principal.parquet,r,True,True
 trava,python,data/live/bases/viva_20261125_rodada4/base_principal.parquet,r,True,True

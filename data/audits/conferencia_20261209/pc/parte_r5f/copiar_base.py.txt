@@ -1,4 +1,8 @@
-"""Passo 10: a base aprovada (C:/motor_execucoes/vivo_rodada5_base/base/resultado) copiada para data/live/bases/viva_20261125_rodada5, onde o release a lê.
+"""Passo 10: a base aprovada (C:/motor_execucoes/vivo_rodada5_base/base/resultado) copiada para dentro do projeto, onde o release a lê.
+
+12/12/2026: a rodada5_base não é registrada (a regra de prova por linha espera revisão independente) e nada vai para data/live sem consulta. A cópia vai então para
+base_montagem/, nesta pasta (ignorada pelo git, dentro do projeto, como build_with_base exige), e o --so-montar a lê de lá. Registrar exige copiar de novo para
+data/live/bases/viva_20261125_rodada5 (comum.NEW_BASE), depois da revisão.
 
 Executar da raiz, depois de trava.py aprovar: python data/audits/rodada5_base_20261212/copiar_base.py
 Os arquivos da base têm de ter o sha256 que trava.json registrou, e os arquivos congelados têm de estar como o preflight os viu. A cópia vai primeiro para uma pasta
@@ -12,10 +16,11 @@ import sys
 import time
 from pathlib import Path
 
-from comum import NEW_BASE, O, ROOT, RUN_BASE, approved_preflight, assert_writable, guard_published, read_json, sha
+from comum import O, ROOT, RUN_BASE, approved_preflight, guard_published, read_json, sha
 from configurar_base import approved_base_config
 
 B_O = O
+NEW_BASE = O / "base_montagem"  # dentro de comum.WRITABLE (a pasta O)
 
 CARRIED = ("value_corrections", "lineage", "scope_equivalence", "row_flags")
 
@@ -34,7 +39,6 @@ def main():
         sys.exit("a base em C:/motor_execucoes/vivo_rodada5_base/base não é a que a trava aprovou: rode trava.py de novo")
     used = read_json(RUN_BASE / "base.json")["inputs"]
     partial = NEW_BASE.with_name(NEW_BASE.name + ".partial")
-    assert_writable(NEW_BASE, partial)
     if NEW_BASE.exists() or partial.exists():
         sys.exit(f"{NEW_BASE} (ou .partial) já existe")
     targets = {RUN_BASE / "base.json": partial / "base_rodada.json", **{Path(used[k]): partial / Path(used[k]).name for k in CARRIED}}

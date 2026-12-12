@@ -1,0 +1,49 @@
+"""Cruza as aberturas registradas (aberturas/*.csv, gravadas por auditar_aberturas.py) com docs/operacao/PASTAS_ARQUIVADAS.txt.
+
+Executar da raiz: python data/audits/rodada5_base_20261212/cruzar_aberturas.py
+Uma abertura cai em pasta arquivada se o caminho começa por uma linha da lista (pasta com / no fim, ou arquivo). Para cada uma: se o arquivo está no master
+(git ls-files: devolvido depois da reorganização, como marcas_v12_4.csv e as travas v15.5/v16) ou é cópia local não versionada. Leituras feitas por SQL do duckdb
+não passam pelo gancho e não aparecem aqui.
+Saída: aberturas/cruzamento_arquivadas.csv e aberturas/cruzamento_arquivadas.json.
+"""
+import json
+import subprocess
+from pathlib import Path
+
+import polars as pl
+
+O = Path(__file__).resolve().parent
+ROOT = O.parents[2]
+
+
+def main():
+    listed = [ln.strip() for ln in (ROOT / "docs/operacao/PASTAS_ARQUIVADAS.txt").read_text("utf8").splitlines() if ln.strip() and not ln.startswith("#")]
+    tracked = set(subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf8").split("\0"))
+    frames = [pl.read_csv(p, infer_schema_length=0) for p in sorted((O / "aberturas").glob("*.csv")) if not p.name.startswith("cruzamento")]
+    opens = pl.concat(frames, how="diagonal_relaxed")
+    root = ROOT.as_posix().rstrip("/") + "/"
+    rows = []
+    for r in opens.iter_rows(named=True):
+        path = r["caminho"].replace("\\", "/")
+        if path.casefold().startswith(root.casefold()):
+            relative = path[len(root):]
+        elif r["dentro_do_projeto"] == "True" and not Path(path).is_absolute():  # o gancho grava relativo à raiz o que está dentro do projeto
+            relative = path
+        else:
+            continue
+        hit = next((x for x in listed if relative == x.rstrip("/") or relative.startswith(x if x.endswith("/") else x + "/")), None)
+        if hit:
+            rows.append({**r, "relativo": relative, "linha_da_lista": hit, "no_master": relative in tracked})
+    out = pl.DataFrame(rows, schema={**{c: pl.String for c in opens.columns}, "relativo": pl.String, "linha_da_lista": pl.String, "no_master": pl.Boolean})
+    out = out.unique().sort("passo", "relativo")
+    out.write_csv(O / "aberturas/cruzamento_arquivadas.csv")
+    summary = {"aberturas": opens.height, "por_passo": dict(opens.group_by("passo").len().sort("passo").iter_rows()),
+               "em_pasta_arquivada": out.height, "fora_do_master": out.filter(~pl.col("no_master")).select("passo", "relativo", "existe").unique().rows(),
+               "no_master": out.filter(pl.col("no_master")).select("relativo").unique().sort("relativo")["relativo"].to_list(),
+               "nota": "leituras por SQL do duckdb não passam pelo gancho"}
+    (O / "aberturas/cruzamento_arquivadas.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), "utf8")
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

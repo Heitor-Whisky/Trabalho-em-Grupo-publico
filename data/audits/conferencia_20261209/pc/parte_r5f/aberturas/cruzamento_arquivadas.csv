@@ -1,0 +1,3 @@
+passo,via,caminho,modo,existe,dentro_do_projeto,relativo,linha_da_lista,no_master
+camadas_controle_releitura,polars,data/audits/didatico_v12_4_20261018/marcas_v12_4.csv,r,True,True,data/audits/didatico_v12_4_20261018/marcas_v12_4.csv,data/audits/didatico_v12_4_20261018/,true
+camadas_releitura,polars,data/audits/didatico_v12_4_20261018/marcas_v12_4.csv,r,True,True,data/audits/didatico_v12_4_20261018/marcas_v12_4.csv,data/audits/didatico_v12_4_20261018/,true
