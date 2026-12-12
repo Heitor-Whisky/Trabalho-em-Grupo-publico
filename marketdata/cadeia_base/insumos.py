@@ -99,8 +99,9 @@ class Vigia:
             folders += d
         self.files = {_norm(p) for p in files}
         self.folders = [_norm(p) for p in folders]
-        self.watched = [_norm(c.ROOT / d) for d in ("data", "examples", "config")] + [_norm(c.ENGINE)]
-        self.code = [_norm(c.ROOT / "marketdata")]
+        # dados do projeto (data, examples, config) e o motor; o resto do projeto é código, mesmo quando o projeto está dentro do motor
+        self.watched = [_norm(c.ROOT / d) for d in ("data", "examples", "config")]
+        self.engine, self.root = _norm(c.ENGINE), _norm(c.ROOT)
         self.aberturas, self.fora = [], []
 
     def declarado(self, path) -> bool:
@@ -110,7 +111,7 @@ class Vigia:
     def vigiado(self, path) -> bool:
         p = _norm(path)
         inside = lambda roots: any(p == d or p.startswith(d + "/") for d in roots)
-        return inside(self.watched) and not inside(self.code)
+        return inside(self.watched) or (inside([self.engine]) and not inside([self.root]))
 
     def ver(self, via: str, path) -> None:
         if not self.ativa or path is None or isinstance(path, int):

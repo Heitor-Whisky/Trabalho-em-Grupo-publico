@@ -8,7 +8,7 @@ de dados igual por sha256. A referência é o retrato que o PC gravou às 12:50 
 
 ## Roteiro no PC
 
-Fora de rodada pesada, uma etapa por vez, ambiente do `CLAUDE.md`. A rodada5_base já foi registrada (12/12, noite), e
+Fora de rodada pesada, uma etapa por vez, ambiente do `CLAUDE.md`. As etapas rodam direto, não pelo `conferir`: a cadeia é etapa de rodada, e o preflight reprova com `pesado.lock` presente (inclusive o do próprio `conferir`), como na referência. O checkout do código fica fora de `C:/motor_execucoes` (a vigia trata o motor como dado; hoje ela já ignora o código do projeto mesmo lá dentro, mas a referência rodou de fora). A rodada5_base já foi registrada (12/12, noite), e
 `data/audits/rodada5_base_20261212` guarda as evidências do registro: a prova não renomeia nem escreve nada da referência. Ela usa
 `config/cadeia_base/rodada5_base_prova.json`, igual à configuração da rodada5 salvo:
 - staging e recibos em `C:/motor_execucoes/vivo_rodada5_base_prova` e `data/audits/rodada5_base_20261212_prova`;

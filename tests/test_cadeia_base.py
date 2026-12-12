@@ -216,6 +216,18 @@ def test_watch_ignores_code_and_writes(small):
     assert not v.fora and not v.aberturas
 
 
+def test_watch_ignores_the_project_code_when_the_project_sits_inside_the_engine_folder(tmp_path):
+    """No PC, o worktree da prova chegou a ficar em C:/motor_execucoes: o código do projeto não é dado do motor."""
+    raw = json.loads(CONFIG.read_text("utf8")) | {"motor": str(tmp_path)}
+    root = tmp_path / "worktree"
+    c = config.Cadeia(arquivo=CONFIG, raw=raw, ROOT=root)
+    for p in (root / "scripts/x.py", root / "data/live/outro.parquet", tmp_path / "vivo_x/dado.csv"):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("a\n", encoding="utf8")
+    v = insumos.Vigia(c, "comparar-formacao", exigir=False)
+    assert not v.vigiado(root / "scripts/x.py") and v.vigiado(root / "data/live/outro.parquet") and v.vigiado(tmp_path / "vivo_x/dado.csv")
+
+
 def test_every_step_has_a_declaration_and_every_group_exists(small):
     groups = insumos.grupos(small)
     assert set(insumos.ETAPAS) == {"preflight", "celulas-painel", "configurar-formacao", "comparar-formacao", "controle-marcas", "camadas", "configurar-base",
