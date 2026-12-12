@@ -10,6 +10,7 @@ import json
 import sys
 from pathlib import Path
 
+import pandas as pd
 import polars as pl
 
 from comum import ENGINE, OLD_BASE, O, RUN_BASE, sha
@@ -37,8 +38,9 @@ def main():
     config, recorded = SIDES[side]
     cfg = json.loads(Path(config).read_text("utf8"))
     # _3: a primeira captura não via as chamadas de scenarios.py (demonstracao_anterior); a _2 foi interrompida para guardar também signal_date,
-    # prior_eligible_formations, statement_fallback_used e o número de substituições de fallback_panel
-    work = ENGINE / "rodada5_base_cenarios_3" / side
+    # prior_eligible_formations, statement_fallback_used e o número de substituições de fallback_panel. _4 (2ª revisão independente): grava a identidade
+    # deste script no resultado e guarda a entrada da primeira chamada (painel e metadados), que recalcular_marcas.py usa para a marca do escopo B3
+    work = ENGINE / "rodada5_base_cenarios_4" / side
     if work.exists():
         sys.exit(f"{work} já existe: a recontagem grava sempre em pasta nova")
     work.mkdir(parents=True)
@@ -58,6 +60,8 @@ def main():
     def capture(panel, meta, c, where="estimation_preparation"):
         audit, sample, losses = original(panel, meta, c)
         i = len(calls)
+        if i == 0:
+            pd.to_pickle({"panel": panel, "meta": meta, "cfg": {k: v for k, v in c.items()}}, work / "entrada_prepare_frame.pkl")
         calls.append({k: v for k, v in c.items() if k not in ("inputs", "output")} | {"@modulo": where})
         members.append(pl.from_pandas(sample[KEY].astype(str)).with_columns(pl.lit(i).alias("chamada"), pl.col("formation_date").str.slice(0, 10)))
         cols = wanted(c, audit.columns)
@@ -78,7 +82,8 @@ def main():
     (OUT / f"{side}_chamadas.json").write_text(json.dumps(calls, ensure_ascii=False, default=str), "utf8")
     pl.concat(members).write_parquet(OUT / f"{side}_membros.parquet")
     pl.concat(audits, how="diagonal_relaxed").write_parquet(OUT / f"{side}_auditoria.parquet")
-    result = {"lado": side, "chamadas": len(calls), "chamadas_de_scenarios": sum(c["@modulo"] == "scenarios" for c in calls), "refaz_o_lado": same, "tudo_ok": all(same.values())}
+    result = {"script": {"arquivo": Path(__file__).name, "sha256": sha(Path(__file__))}, "entrada_prepare_frame": {
+                  "arquivo": str(work / "entrada_prepare_frame.pkl"), "sha256": sha(work / "entrada_prepare_frame.pkl")}, "lado": side, "chamadas": len(calls), "chamadas_de_scenarios": sum(c["@modulo"] == "scenarios" for c in calls), "refaz_o_lado": same, "tudo_ok": all(same.values())}
     (OUT / f"{side}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), "utf8")
     print(json.dumps(result, ensure_ascii=False))
     if not result["tudo_ok"]:

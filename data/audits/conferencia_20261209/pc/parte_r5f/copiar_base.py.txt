@@ -5,7 +5,9 @@ base_montagem/, nesta pasta (ignorada pelo git, dentro do projeto, como build_wi
 data/live/bases/viva_20261125_rodada5 (comum.NEW_BASE), depois da revisão.
 
 Executar da raiz, depois de trava.py aprovar: python data/audits/rodada5_base_20261212/copiar_base.py
-Os arquivos da base têm de ter o sha256 que trava.json registrou, e os arquivos congelados têm de estar como o preflight os viu. A cópia vai primeiro para uma pasta
+2ª revisão independente (item 1): a trava que vale é a variante decidida por Heitor (12/12/2026 13:49 UTC), trava_aceitar_com_motivos_proprios.json, com tudo_ok,
+as duas chaves da variante ligadas, a cadeia de evidência aprovada e o sha256 de trava.py e de comum.py que ela gravou iguais aos dos arquivos atuais; o trava.json
+antigo não serve. Os arquivos da base têm de ter o sha256 que essa trava registrou, e os arquivos congelados têm de estar como o preflight os viu. A cópia vai primeiro para uma pasta
 .partial, conferida pelo sha256, e só então ganha o nome final. Vão junto a configuração (base_rodada.json), o CSV de correções da v17 que ela cita e as três camadas que ela
 lê do staging (metadados.parquet, equivalencia_escopo_b3.csv, marcas.csv), para a base publicada não depender de C:/motor_execucoes. A pasta de destino não pode existir.
 """
@@ -16,19 +18,40 @@ import sys
 import time
 from pathlib import Path
 
-from comum import O, ROOT, RUN_BASE, approved_preflight, guard_published, read_json, sha
+from comum import O, ROOT, RUN_BASE, approved_preflight, guard_published, read_json, rel, sha
 from configurar_base import approved_base_config
 
 B_O = O
 NEW_BASE = O / "base_montagem"  # dentro de comum.WRITABLE (a pasta O)
 
 CARRIED = ("value_corrections", "lineage", "scope_equivalence", "row_flags")
+TRAVA = B_O / "trava_aceitar_com_motivos_proprios.json"
+
+
+def approved_lock(path: Path = TRAVA) -> dict:
+    """A trava aprovada: a variante decidida, com tudo_ok, a cadeia de evidência e a identidade dos scripts iguais às atuais. Senão, sai com o motivo."""
+    if not path.exists():
+        sys.exit(f"a trava não aprovou a base nova: {path.name} não existe")
+    summary = read_json(path)
+    variant = summary.get("variante") or {}
+    identity = summary.get("identidade") or {}
+    current = {rel(O / n): sha(O / n) for n in ("trava.py", "comum.py")}
+    problems = [name for name, bad in (("tudo_ok", not summary.get("tudo_ok")),
+                                       ("variante", variant.get("nome") != "aceitar_com_motivos_proprios" or variant.get("aceita_so_elegibilidade") is not True
+                                        or variant.get("motivos_proprios_dos_cenarios") is not True),
+                                       ("evidencia", not (summary.get("evidencia") or {}).get("ok")),
+                                       ("identidade", any(identity.get(k) != v for k, v in current.items()))) if bad]
+    if problems:
+        sys.exit(f"a trava não aprovou a base nova ({path.name}): {', '.join(problems)}")
+    return summary
 
 
 def main():
-    summary = read_json(B_O / "trava.json") if (B_O / "trava.json").exists() else {}
-    if not summary.get("tudo_ok"):
-        sys.exit("a trava não aprovou a base nova (trava.json)")
+    if len(sys.argv) > 1 and sys.argv[1] == "--so-conferir-trava":  # o portão sozinho, sem copiar nada (aceita outro arquivo para o controle negativo)
+        approved_lock(Path(sys.argv[2]) if len(sys.argv) > 2 else TRAVA)
+        print("trava aprovada")
+        return
+    summary = approved_lock()
     guard_published()
     approved_base_config()
     approved_preflight()

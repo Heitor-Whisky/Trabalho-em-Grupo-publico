@@ -1,4 +1,12 @@
 {
+ "script": {
+  "arquivo": "recontar_cenarios.py",
+  "sha256": "c7c1b71f1d1fc12ede463f1814c118170788993a296dbdfe38d03ddb6a012a3c"
+ },
+ "entrada_prepare_frame": {
+  "arquivo": "C:\\motor_execucoes\\rodada5_base_cenarios_4\\a\\entrada_prepare_frame.pkl",
+  "sha256": "7bbfafa2caf426d213ffcc31b6fbbe54136156ef40b35db19da2a46e1541111c"
+ },
  "lado": "a",
  "chamadas": 73,
  "chamadas_de_scenarios": 2,

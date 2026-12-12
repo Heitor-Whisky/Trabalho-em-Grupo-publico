@@ -3511,21 +3511,21 @@
  },
  "linhas_amostra": {
   "por_direcao": {
+   "so_motivos": 79,
    "so_elegibilidade": 1,
-   "retirada": 70,
    "nova": 3,
-   "so_motivos": 79
+   "retirada": 70
   },
   "provadas": 153,
   "sem_prova": [],
   "regras": {
-   "veiculo_20261208_marcas,versao_substituida_20261209": 2,
-   "acumulado_contraditado_20261209": 5,
-   "versao_substituida_20261209": 66,
+   "conflito_rotas_20261208,rota_dre_20261208,veiculo_20261208_marcas": 1,
    "veiculo_20261208_marcas": 39,
+   "acumulado_contraditado_20261209": 5,
+   "veiculo_20261208_marcas,versao_substituida_20261209": 2,
    "rota_dre_20261208,versao_substituida_20261209": 2,
    "rota_dre_20261208": 38,
-   "conflito_rotas_20261208,rota_dre_20261208,veiculo_20261208_marcas": 1
+   "versao_substituida_20261209": 66
   }
  },
  "movimento_exato": {
@@ -3581,10 +3581,10 @@
  },
  "nomes_das_regras": {
   "por_origem": {
-   "fonte_data_seguinte:2025-12-31": 2,
    "fonte_mesma_data,fontes_da_linha": 1,
-   "celula,fonte_mesma_data": 149,
-   "celula,fonte_mesma_data,fontes_da_linha": 1
+   "fonte_data_seguinte:2025-12-31": 2,
+   "celula,fonte_mesma_data,fontes_da_linha": 1,
+   "celula,fonte_mesma_data": 149
   },
   "sem_nome_de_regra": []
  },
@@ -3629,39 +3629,90 @@
     "scenario": "com_maturacao_4",
     "com_motivo_proprio": 15,
     "provadas_sem_as_causas": 0,
-    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 931, \"explicadas\": 931, \"pool_mudado\": 74, \"pool_mudado_sem_prova\": 0}"
+    "marca_trocada_aplicaveis": 0,
+    "marca_trocada_ainda_provadas": 0,
+    "linha_trocada_aplicaveis": 0,
+    "linha_trocada_ainda_provadas": 0,
+    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 931, \"explicadas\": 931, \"pool_mudado\": 74, \"pool_mudado_sem_prova\": 0, \"usa_maturacao\": 15}"
    },
    {
     "scenario": "com_maturacao_4_sem_antecessora",
     "com_motivo_proprio": 22,
     "provadas_sem_as_causas": 0,
-    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 931, \"explicadas\": 931, \"pool_mudado\": 74, \"pool_mudado_sem_prova\": 0}"
+    "marca_trocada_aplicaveis": 0,
+    "marca_trocada_ainda_provadas": 0,
+    "linha_trocada_aplicaveis": 0,
+    "linha_trocada_ainda_provadas": 0,
+    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 931, \"explicadas\": 931, \"pool_mudado\": 74, \"pool_mudado_sem_prova\": 0, \"usa_maturacao\": 22}"
    },
    {
     "scenario": "sem_escopo_equivalente_b3",
     "com_motivo_proprio": 10,
     "provadas_sem_as_causas": 0,
-    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 981, \"explicadas\": 928, \"pool_mudado\": 74, \"pool_mudado_sem_prova\": 2}"
+    "marca_trocada_aplicaveis": 10,
+    "marca_trocada_ainda_provadas": 0,
+    "linha_trocada_aplicaveis": 6,
+    "linha_trocada_ainda_provadas": 0,
+    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 981, \"explicadas\": 981, \"pool_mudado\": 74, \"pool_mudado_sem_prova\": 0, \"usa_maturacao\": 0}"
    },
    {
     "scenario": "sem_revisao_conhecida_nao_usada",
-    "com_motivo_proprio": 181,
+    "com_motivo_proprio": 183,
     "provadas_sem_as_causas": 0,
-    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 1579, \"explicadas\": 282, \"pool_mudado\": 95, \"pool_mudado_sem_prova\": 71}"
+    "marca_trocada_aplicaveis": 183,
+    "marca_trocada_ainda_provadas": 0,
+    "linha_trocada_aplicaveis": 111,
+    "linha_trocada_ainda_provadas": 0,
+    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 1579, \"explicadas\": 1579, \"pool_mudado\": 95, \"pool_mudado_sem_prova\": 0, \"usa_maturacao\": 0}"
    },
    {
     "scenario": "sem_ttm_rotas_divergentes",
     "com_motivo_proprio": 850,
     "provadas_sem_as_causas": 0,
-    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 3264, \"explicadas\": 824, \"pool_mudado\": 489, \"pool_mudado_sem_prova\": 421}"
+    "marca_trocada_aplicaveis": 850,
+    "marca_trocada_ainda_provadas": 0,
+    "linha_trocada_aplicaveis": 466,
+    "linha_trocada_ainda_provadas": 0,
+    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 3264, \"explicadas\": 3264, \"pool_mudado\": 489, \"pool_mudado_sem_prova\": 0, \"usa_maturacao\": 0}"
    },
    {
     "scenario": "sem_salto_ativo",
     "com_motivo_proprio": 1,
     "provadas_sem_as_causas": 0,
-    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 815, \"explicadas\": 804, \"pool_mudado\": 60, \"pool_mudado_sem_prova\": 1}"
+    "marca_trocada_aplicaveis": 1,
+    "marca_trocada_ainda_provadas": 0,
+    "linha_trocada_aplicaveis": 1,
+    "linha_trocada_ainda_provadas": 0,
+    "maturacao": "{\"recontagem_igual\": {\"a\": true, \"b\": true}, \"contagens_mudadas\": 815, \"explicadas\": 815, \"pool_mudado\": 60, \"pool_mudado_sem_prova\": 0, \"usa_maturacao\": 0}"
    }
   ],
+  "ok": true
+ },
+ "evidencia": {
+  "sha256": {
+   "cenarios/a.json": "aae4ff94313e7792222f01a62704452930161e0251c0412adb6168d9db9b74b8",
+   "cenarios/a_chamadas.json": "7d9eb06642118739d4e2f8c1db3aaa8dc54bb01279fa3df4a70334113bf5b080",
+   "cenarios/a_membros.parquet": "11a1c3dc127174d2b5eb1975f72aa67c9e289234a53193361bde7d6a762c3fc3",
+   "cenarios/a_auditoria.parquet": "aff996ee2b78a320fe3bd17a00e6051a1b6da002252de7a29eb2bbdde9b9e253",
+   "cenarios/a_substituicoes.json": "f4918fbd2072b85f1c8813a7111dd0df0b2624e69087fc5a8d4678a42a75fa21",
+   "cenarios/b.json": "f551c9d0b5be6ccc6fe049c3ae2b686385b15d1d38d33cf47b48c6bbbc07ea59",
+   "cenarios/b_chamadas.json": "7d9eb06642118739d4e2f8c1db3aaa8dc54bb01279fa3df4a70334113bf5b080",
+   "cenarios/b_membros.parquet": "ba58c42b5ea6a92aea6e817bb5fe44a01d8861f285e2320191dc80ed5d81ece1",
+   "cenarios/b_auditoria.parquet": "6fba2b584c13dece1a0b94d31f4ba31962573e9b8f1cb9413f112f12c735679c",
+   "cenarios/b_substituicoes.json": "2918d5de96d9b951df1bca56a77473162aff9b54d6fd33065f262fac4ff907fc",
+   "recalculo_marcas/provas.csv": "722732e00d84d2f3c21a0896f18398afbe9da48e0b8a83828122bb3d41a4094c",
+   "recalculo_marcas/resumo.json": "5ae9cdcedf6c1d52d6f170f658e279fb912f7095716d2fd2db3b0b7ca23857e0"
+  },
+  "faltam": [],
+  "scripts": {
+   "atuais": {
+    "recontar_cenarios.py": "c7c1b71f1d1fc12ede463f1814c118170788993a296dbdfe38d03ddb6a012a3c",
+    "recalcular_marcas.py": "52fe5e60868dacfec0134654b8201d4548ca724f56e0261e6df33c1f347f0eb2"
+   },
+   "captura_a": "c7c1b71f1d1fc12ede463f1814c118170788993a296dbdfe38d03ddb6a012a3c",
+   "captura_b": "c7c1b71f1d1fc12ede463f1814c118170788993a296dbdfe38d03ddb6a012a3c",
+   "recalculo": "52fe5e60868dacfec0134654b8201d4548ca724f56e0261e6df33c1f347f0eb2"
+  },
   "ok": true
  },
  "cenarios_resumo": {
@@ -3683,27 +3734,27 @@
   "camadas_marcas.csv": "e570432213609f289bb3da177db755de17cd6429837051b74c34797199954e7d",
   "cenario_motivo_proprio_com_maturacao_4.csv": "55b3889b91cba2bc5f0648bfebf058e48f7944f2239748425ed38e2b42bdf722",
   "cenario_motivo_proprio_com_maturacao_4_sem_antecessora.csv": "f621c5a37999b115e229f4a9d873929479c0c0f356d33663dc2cfa5534458e57",
-  "cenario_motivo_proprio_sem_escopo_equivalente_b3.csv": "94150aa565385684e1aab1224c46cf9cd52bd4c30df7c57d357c51281d56db81",
-  "cenario_motivo_proprio_sem_revisao_conhecida_nao_usada.csv": "92af250547289c37755351c0fd90eef195f3d51560e89d29bbe68be91485ea0a",
-  "cenario_motivo_proprio_sem_salto_ativo.csv": "09da6c7c33fec99a682f1b7d216e2fbc6b6bf430ff009333faa7fcf00e4c4538",
-  "cenario_motivo_proprio_sem_ttm_rotas_divergentes.csv": "f9b421985a03bacad7c95c7095160c4ebce39067ef1bd022d67580a3ab5d7219",
+  "cenario_motivo_proprio_sem_escopo_equivalente_b3.csv": "53ead6c62c51dca032ce9e1ffd48c87a674ddbdba041f30c67934854257f5008",
+  "cenario_motivo_proprio_sem_revisao_conhecida_nao_usada.csv": "ae7e87afb884352771b8561c93e30d2743b0d76f72c8128936f259a0839ef28c",
+  "cenario_motivo_proprio_sem_salto_ativo.csv": "08a2c08cdda6b3a7767c04ef405b4ad6a632c60d7295a1546ddb9fc5523d6e26",
+  "cenario_motivo_proprio_sem_ttm_rotas_divergentes.csv": "f830df6a871cd19a6da3a06d7bdb8469645dae55625abe54efd5e55889bd3c3b",
   "complete_comum_provas.csv": "459a1a97b4aa8526ce1c4e569004a96c43fdde025a539778cca146ac5b074588",
-  "controles_motivos_proprios.csv": "f3c2047915e05f35d4dd5e697c984a1b9ce2d56f973f6ffa2841731958838b7b",
+  "controles_motivos_proprios.csv": "0cdcf36b1822af1dab1d459f4c6eec6aaec3d6606f454027e69adfe624cc6c4f",
   "correcoes_retiradas.csv": "98ad23beec5fc1369b783bc633395d19aa2ce6287e0999c5926961955951e837",
   "elegibilidade_formacao_provada.csv": "5b3f828525e4c6e6370a352cea2ee5dcdf2ae6da2f4e166a5a2deaab4ea6d980",
-  "linhas_amostra_provas.csv": "6cf35b4a32c11be05baf66239bb8e6acb1a27040b44c91916605d501a87db7d0",
+  "linhas_amostra_provas.csv": "bcb3bf4242b5c03dba4a7a91b893d2b4adc9e34e9217ca3499ac4718ad5620c2",
   "linhas_amostra_regra_nova.csv": "b07900ef30b249f717e84a6571b86d34fcfb20c14f77ec762804d4b0dc50439c",
   "linhas_amostra_regra_retirada.csv": "6cd5e7949301b97f9c56fa1a0963d19123c5e81c2585d33885c84db291ef750f",
   "linhas_base_nova.csv": "fc449a80919d9592ed2208bb4bb9db6dae0f29e1055ab0c714eec0483816deb3",
   "linhas_base_retirada.csv": "0be62c1c53f8df45eec10f1b3b8fc42384c2222487f5ef723d296fcaaa2ef09a",
   "observacoes_auditadas_celulas.csv": "c98adcd416dc076fb4a979a92fe038e2363193aa322c8cb8ec3b3cddaa1ab1b5",
-  "propagacao_cenario_main.csv": "51662d5ab686d4c3805f25c3f22ba6da1fbad307382e8c3aee719023f6087c68",
+  "propagacao_cenario_main.csv": "7f3d716a0c7e34572b338497aff8e9b256ec928dbf66fcbe702c5b66c5c4e02c",
   "propagacao_cenarios.csv": "fae478fd6ecaf5477754fa1c4ed0026dcb9fbbbfe50d3a4b2257ca2359e14c95",
   "propagacao_limites.csv": "047db8fa53b6a60ac74554c73d2b238121e45b3f7e04054e3106401f56fcd889"
  },
  "release": "rodada5_base",
  "identidade": {
   "data/audits/rodada5_base_20261212/comum.py": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb",
-  "data/audits/rodada5_base_20261212/trava.py": "751751bd6029579926f35b1ec652dc35e28e478445f465119ff30dccc034c107"
+  "data/audits/rodada5_base_20261212/trava.py": "5de6f19b05c0b0b6918b8ad144ec81e67dc734017cc8451e3b12fadfa6863793"
  }
 }

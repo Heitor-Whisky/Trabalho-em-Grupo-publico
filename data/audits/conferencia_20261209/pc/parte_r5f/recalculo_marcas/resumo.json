@@ -1,25 +1,87 @@
 {
- "provas": [
-  {
-   "company_id": "BR_CVM_024252",
-   "formation_date": "2018-09-30",
-   "marca": "salto_ativo",
-   "celula": "assets_prior_year_at_current_cutoff",
-   "referencia": "2018-06-30",
-   "regra": "veiculo_20261208_marcas",
-   "recalculo": "{\"a\": true, \"b\": false, \"gravada_a\": true, \"gravada_b\": false, \"a_com_as_celulas_de_b\": false, \"b_sem_as_celulas\": true, \"entradas_mudadas\": [\"assets_prior_year_at_current_cutoff\"]}",
-   "provada": true
-  },
-  {
-   "company_id": "BR_CVM_021237",
-   "formation_date": "2017-09-30",
-   "marca": "revisao_conhecida_nao_usada",
-   "celula": "cfo_assets_ttm.component_documents",
-   "referencia": "2017-06-30",
-   "regra": "versao_substituida_20261209",
-   "recalculo": "{\"a\": true, \"b\": false, \"a_com_as_celulas_de_b\": false, \"b_sem_as_celulas\": true, \"linhagem_a_documentos_b\": true, \"revisoes_a\": [[\"cfo_assets_ttm\", \"BR_CVM_021237|DFP|2016-12-31|3|63789\", \"BR_CVM_021237|DFP|2016-12-31|5|68726\"]], \"entradas_mudadas\": [[\"cfo_assets_ttm\", [\"BR_CVM_021237|DFP|2016-12-31|3|63789\", \"BR_CVM_021237|ITR|2016-06-30|2|58968\", \"BR_CVM_021237|ITR|2016-09-30|1|60906\", \"BR_CVM_021237|ITR|2017-03-31|1|65144\", \"BR_CVM_021237|ITR|2017-03-31|2|68727\", \"BR_CVM_021237|ITR|2017-06-30|3|68728\"], [\"BR_CVM_021237|DFP|2016-12-31|5|68726\", \"BR_CVM_021237|ITR|2016-06-30|2|58968\", \"BR_CVM_021237|ITR|2016-09-30|1|60906\", \"BR_CVM_021237|ITR|2017-03-31|1|65144\", \"BR_CVM_021237|ITR|2017-03-31|2|68727\", \"BR_CVM_021237|ITR|2017-06-30|3|68728\"]]], \"aviso_da_regra\": [\"cfo_assets_ttm\"]}",
-   "provada": true
+ "revisao_conhecida_nao_usada": {
+  "fidelidade_linhas_diferentes": {
+   "a": 0,
+   "b": 0
   }
- ],
- "tudo_ok": true
+ },
+ "ttm_rotas_divergentes": {
+  "fidelidade_linhas_diferentes": {
+   "a": 0,
+   "b": 0
+  }
+ },
+ "salto_ativo": {
+  "fidelidade_linhas_diferentes": {
+   "a": 0,
+   "b": 0
+  }
+ },
+ "escopo_equivalente_b3": {
+  "fidelidade_linhas_diferentes": {
+   "a": 0,
+   "b": 0
+  }
+ },
+ "heranca": {
+  "celulas_com_heranca": 13,
+  "controles_tiram_o_nome": 13,
+  "celulas": [
+   "BR_CVM_002461|2019-09-30|asset_turnover_ttm",
+   "BR_CVM_002461|2019-09-30|roa_ttm",
+   "BR_CVM_015253|2016-06-30|asset_turnover_ttm",
+   "BR_CVM_015253|2016-06-30|roa_ttm",
+   "BR_CVM_015423|2020-03-31|asset_turnover_ttm",
+   "BR_CVM_020028|2016-09-30|asset_turnover_ttm",
+   "BR_CVM_020028|2016-09-30|roa_ttm",
+   "BR_CVM_020060|2014-09-30|roa_ttm",
+   "BR_CVM_020060|2019-09-30|roa_ttm",
+   "BR_CVM_020257|2012-09-30|roa_ttm",
+   "BR_CVM_023574|2025-09-30|roa_ttm",
+   "BR_CVM_025275|2024-09-30|asset_turnover_ttm",
+   "BR_CVM_025275|2024-09-30|roa_ttm"
+  ],
+  "ok": true
+ },
+ "por_marca": {
+  "salto_ativo": {
+   "linhas": 1,
+   "provadas": 1,
+   "sem_prova_por_motivo": {}
+  },
+  "revisao_conhecida_nao_usada": {
+   "linhas": 183,
+   "provadas": 183,
+   "sem_prova_por_motivo": {}
+  },
+  "ttm_rotas_divergentes": {
+   "linhas": 850,
+   "provadas": 850,
+   "sem_prova_por_motivo": {}
+  },
+  "escopo_equivalente_b3": {
+   "linhas": 10,
+   "provadas": 10,
+   "sem_prova_por_motivo": {}
+  }
+ },
+ "script": {
+  "arquivo": "recalcular_marcas.py",
+  "sha256": "52fe5e60868dacfec0134654b8201d4548ca724f56e0261e6df33c1f347f0eb2"
+ },
+ "entradas": {
+  "a:trilha": "9dc1773c6583397dd1e582e649bfb945c0e22e7155900d2fca3c0ddee4527c57",
+  "a:documentos": "239de767605f440eff18c688a98c1e2a6031c8ca97a98c9be02f553931ba53f0",
+  "a:formacao": "33c3489628b21b26b117430f3b941c0d219a5ec48a60c816f9826af5c4db86be",
+  "a:linhagem": "3795660cbd55ed98574b011f08c051ade5ecd57b4db54f59593002dba640bc2d",
+  "a:marcas": "981a2d87745d33f6d3fee472855fe9b5fee18e2519236ff91fdd2d432bad9c35",
+  "a:entrada": "7bbfafa2caf426d213ffcc31b6fbbe54136156ef40b35db19da2a46e1541111c",
+  "b:trilha": "f35a1186a5e80d3dc8c4a5d889d196604423742bd2dd32b705f9298ef23e88c0",
+  "b:documentos": "239de767605f440eff18c688a98c1e2a6031c8ca97a98c9be02f553931ba53f0",
+  "b:formacao": "f512a940e1874ac166a53b1ca659b585ff20e02f8bc04f3ef38447377e2b1f35",
+  "b:linhagem": "b1aaa0e78aa4423c581eb9fad6eabfa49145cd9ed57e47f0427accb9591d0688",
+  "b:marcas": "eb09de8878ba5a5e792cfee9c73cbcd121ce69b16b1b2d14c3bda7ee0f6dc8a8",
+  "b:entrada": "3707389b0d101ff9cb56a6c89751a0c46ebf061d01dbbbe6e94b15bc7bf0d671"
+ },
+ "provas_csv_sha256": "722732e00d84d2f3c21a0896f18398afbe9da48e0b8a83828122bb3d41a4094c"
 }

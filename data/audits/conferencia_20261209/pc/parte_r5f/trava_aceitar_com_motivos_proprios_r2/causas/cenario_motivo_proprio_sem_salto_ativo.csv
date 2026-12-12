@@ -1,2 +1,2 @@
 company_id,formation_date,reference_date,direcao,motivos_que_decidem,motivos_que_mudaram,motivo_de_elegibilidade,regressoras_que_mudaram,sem_celula,celula_com_causa,celulas_que_decidem,regras,origem_do_nome,so_causa_do_release,classes,provas_de_motivo_proprio,provada,scenario
-BR_CVM_021237,2017-09-30,2017-06-30,nova,revisao_conhecida_nao_usada,revisao_conhecida_nao_usada,false,"","",false,,,,,,,false,sem_revisao_conhecida_nao_usada
+BR_CVM_024252,2018-09-30,2018-06-30,nova,salto_ativo,salto_ativo,true,"","",true,,,,,,salto_ativo:recalculo:assets_prior_year_at_current_cutoff@2018-06-30=veiculo_20261208_marcas,true,sem_salto_ativo

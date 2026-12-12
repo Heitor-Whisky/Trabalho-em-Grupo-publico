@@ -3542,21 +3542,21 @@
  },
  "linhas_amostra": {
   "por_direcao": {
-   "nova": 3,
-   "so_motivos": 79,
+   "retirada": 70,
    "so_elegibilidade": 1,
-   "retirada": 70
+   "so_motivos": 79,
+   "nova": 3
   },
   "provadas": 153,
   "sem_prova": [],
   "regras": {
-   "veiculo_20261208_marcas": 39,
    "rota_dre_20261208": 38,
    "versao_substituida_20261209": 66,
-   "veiculo_20261208_marcas,versao_substituida_20261209": 2,
+   "veiculo_20261208_marcas": 39,
    "conflito_rotas_20261208,rota_dre_20261208,veiculo_20261208_marcas": 1,
    "acumulado_contraditado_20261209": 5,
-   "rota_dre_20261208,versao_substituida_20261209": 2
+   "rota_dre_20261208,versao_substituida_20261209": 2,
+   "veiculo_20261208_marcas,versao_substituida_20261209": 2
   }
  },
  "movimento_exato": {
@@ -3612,10 +3612,10 @@
  },
  "nomes_das_regras": {
   "por_origem": {
-   "fonte_data_seguinte:2025-12-31": 2,
    "celula,fonte_mesma_data,fontes_da_linha": 1,
+   "fonte_mesma_data,fontes_da_linha": 1,
    "celula,fonte_mesma_data": 149,
-   "fonte_mesma_data,fontes_da_linha": 1
+   "fonte_data_seguinte:2025-12-31": 2
   },
   "sem_nome_de_regra": []
  },
@@ -3658,6 +3658,33 @@
   "por_cenario": [],
   "ok": true
  },
+ "evidencia": {
+  "sha256": {
+   "cenarios/a.json": "aae4ff94313e7792222f01a62704452930161e0251c0412adb6168d9db9b74b8",
+   "cenarios/a_chamadas.json": "7d9eb06642118739d4e2f8c1db3aaa8dc54bb01279fa3df4a70334113bf5b080",
+   "cenarios/a_membros.parquet": "11a1c3dc127174d2b5eb1975f72aa67c9e289234a53193361bde7d6a762c3fc3",
+   "cenarios/a_auditoria.parquet": "aff996ee2b78a320fe3bd17a00e6051a1b6da002252de7a29eb2bbdde9b9e253",
+   "cenarios/a_substituicoes.json": "f4918fbd2072b85f1c8813a7111dd0df0b2624e69087fc5a8d4678a42a75fa21",
+   "cenarios/b.json": "f551c9d0b5be6ccc6fe049c3ae2b686385b15d1d38d33cf47b48c6bbbc07ea59",
+   "cenarios/b_chamadas.json": "7d9eb06642118739d4e2f8c1db3aaa8dc54bb01279fa3df4a70334113bf5b080",
+   "cenarios/b_membros.parquet": "ba58c42b5ea6a92aea6e817bb5fe44a01d8861f285e2320191dc80ed5d81ece1",
+   "cenarios/b_auditoria.parquet": "6fba2b584c13dece1a0b94d31f4ba31962573e9b8f1cb9413f112f12c735679c",
+   "cenarios/b_substituicoes.json": "2918d5de96d9b951df1bca56a77473162aff9b54d6fd33065f262fac4ff907fc",
+   "recalculo_marcas/provas.csv": "722732e00d84d2f3c21a0896f18398afbe9da48e0b8a83828122bb3d41a4094c",
+   "recalculo_marcas/resumo.json": "5ae9cdcedf6c1d52d6f170f658e279fb912f7095716d2fd2db3b0b7ca23857e0"
+  },
+  "faltam": [],
+  "scripts": {
+   "atuais": {
+    "recontar_cenarios.py": "c7c1b71f1d1fc12ede463f1814c118170788993a296dbdfe38d03ddb6a012a3c",
+    "recalcular_marcas.py": "52fe5e60868dacfec0134654b8201d4548ca724f56e0261e6df33c1f347f0eb2"
+   },
+   "captura_a": "c7c1b71f1d1fc12ede463f1814c118170788993a296dbdfe38d03ddb6a012a3c",
+   "captura_b": "c7c1b71f1d1fc12ede463f1814c118170788993a296dbdfe38d03ddb6a012a3c",
+   "recalculo": "52fe5e60868dacfec0134654b8201d4548ca724f56e0261e6df33c1f347f0eb2"
+  },
+  "ok": true
+ },
  "cenarios_resumo": {
   "provados": 77,
   "sem_prova": [
@@ -3685,26 +3712,26 @@
   "cenario_sem_prova_com_maturacao_4.csv": "ad08e7cf9f99bfd0158a215d2dbd0ab001b0a1dc0f28d7faf32474ea5129fac3",
   "cenario_sem_prova_com_maturacao_4_sem_antecessora.csv": "34f7242ba00020c282a2e332125163369d8670b16f81d8744c2c825b434bc0af",
   "cenario_sem_prova_sem_escopo_equivalente_b3.csv": "66efd4fafb408147b6ab1505a2e092a2702896dbd70bba5ed730c2cf6eaba388",
-  "cenario_sem_prova_sem_revisao_conhecida_nao_usada.csv": "dc123c8ce771d88e9f92f441166025e463969c089359afe3e692f28045465511",
+  "cenario_sem_prova_sem_revisao_conhecida_nao_usada.csv": "4cba76050af6af53f3024afacd57e4c2288c9b223861ba6e5b23d1b8c1d86eba",
   "cenario_sem_prova_sem_salto_ativo.csv": "5599c7265a19efc3a94870dee5bab033e938a35bb880e2375a15ca9e92637f88",
-  "cenario_sem_prova_sem_ttm_rotas_divergentes.csv": "8ed330165e679247ba69ff71faf8d4fcc07e76a69579419f72d239f1b4f5d0c9",
+  "cenario_sem_prova_sem_ttm_rotas_divergentes.csv": "1ebec5848613163ed16751a399013261d3ebc50f5eccb7e402b85832b1ec556c",
   "complete_comum_provas.csv": "459a1a97b4aa8526ce1c4e569004a96c43fdde025a539778cca146ac5b074588",
-  "controles_motivos_proprios.csv": "342fad069ee7afe5fb8f86997b5d39d7e58b1f4c25267aea8624bb1639d9e223",
+  "controles_motivos_proprios.csv": "a6f555c020b043b07ad42c44afcfa8b107bbcdd73dffcb9dfd48ea225cd319ea",
   "correcoes_retiradas.csv": "98ad23beec5fc1369b783bc633395d19aa2ce6287e0999c5926961955951e837",
   "elegibilidade_formacao_provada.csv": "5b3f828525e4c6e6370a352cea2ee5dcdf2ae6da2f4e166a5a2deaab4ea6d980",
-  "linhas_amostra_provas.csv": "6cf35b4a32c11be05baf66239bb8e6acb1a27040b44c91916605d501a87db7d0",
+  "linhas_amostra_provas.csv": "bcb3bf4242b5c03dba4a7a91b893d2b4adc9e34e9217ca3499ac4718ad5620c2",
   "linhas_amostra_regra_nova.csv": "b07900ef30b249f717e84a6571b86d34fcfb20c14f77ec762804d4b0dc50439c",
   "linhas_amostra_regra_retirada.csv": "6cd5e7949301b97f9c56fa1a0963d19123c5e81c2585d33885c84db291ef750f",
   "linhas_base_nova.csv": "fc449a80919d9592ed2208bb4bb9db6dae0f29e1055ab0c714eec0483816deb3",
   "linhas_base_retirada.csv": "0be62c1c53f8df45eec10f1b3b8fc42384c2222487f5ef723d296fcaaa2ef09a",
   "observacoes_auditadas_celulas.csv": "c98adcd416dc076fb4a979a92fe038e2363193aa322c8cb8ec3b3cddaa1ab1b5",
-  "propagacao_cenario_main.csv": "51662d5ab686d4c3805f25c3f22ba6da1fbad307382e8c3aee719023f6087c68",
+  "propagacao_cenario_main.csv": "7f3d716a0c7e34572b338497aff8e9b256ec928dbf66fcbe702c5b66c5c4e02c",
   "propagacao_cenarios.csv": "c95ac39bd0ea517ca187aa12f5f1e259eba4b8cb0b4a43ff56446d54bc2b24bd",
   "propagacao_limites.csv": "047db8fa53b6a60ac74554c73d2b238121e45b3f7e04054e3106401f56fcd889"
  },
  "release": "rodada5_base",
  "identidade": {
   "data/audits/rodada5_base_20261212/comum.py": "45be6728be6d1c58083346ad8535fe34cd85595716210d02bb8745364edca7eb",
-  "data/audits/rodada5_base_20261212/trava.py": "e5c976eb5af5908f80a6aaeac9a011cec8975b971c8f391e6a4cd2a6ad8edcc0"
+  "data/audits/rodada5_base_20261212/trava.py": "5de6f19b05c0b0b6918b8ad144ec81e67dc734017cc8451e3b12fadfa6863793"
  }
 }

@@ -1,0 +1,3 @@
+company_id,formation_date,reference_date,direcao,motivos_que_decidem,motivos_que_mudaram,motivo_de_elegibilidade,regressoras_que_mudaram,sem_celula,celula_com_causa,celulas_que_decidem,regras,origem_do_nome,so_causa_do_release,classes,provas_de_motivo_proprio,provada,scenario
+BR_CVM_011592,2013-09-30,2013-06-30,retirada,escopo_equivalente_b3,escopo_equivalente_b3,false,"","",false,,,,,,,false,sem_escopo_equivalente_b3
+BR_CVM_020168,2015-12-31,2015-09-30,retirada,escopo_equivalente_b3,escopo_equivalente_b3,false,"","",false,,,,,,,false,sem_escopo_equivalente_b3
