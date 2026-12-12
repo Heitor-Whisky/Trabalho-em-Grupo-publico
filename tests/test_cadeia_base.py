@@ -1,0 +1,224 @@
+"""A cadeia da base no pacote (marketdata/cadeia_base): as funções trazidas dos scripts dão o mesmo que eles, a configuração da rodada5 monta as
+mesmas fontes curadas que o montar.py do Bloco 8, e a vigia dos insumos declarados para a etapa que abre arquivo fora da lista."""
+import importlib.util
+import json
+import os
+import sys
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from marketdata.cadeia_base import comum, config, insumos, mapa_colunas
+from marketdata.cadeia_base.cli import ordem
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config/cadeia_base/rodada5_base.json"
+V17_CONFIG = ROOT / "examples/prepare_didactic_panel_v17.json"
+V17_BASE = ROOT / "data/exports/mestrado_didatico_v17_20261030/base_principal.parquet"
+
+
+def load_script(path: Path, name: str, extra_path: Path = None):
+    """Um script de data/ como módulo, com sys.path e sys.modules devolvidos como estavam."""
+    saved_path, saved_mods = list(sys.path), set(sys.modules)
+    if extra_path:
+        sys.path.insert(0, str(extra_path))
+    try:
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        sys.path[:] = saved_path
+        for added in set(sys.modules) - saved_mods:
+            if added in ("_v16", "_v17", "controle_camadas", "comum", "base_comum"):
+                sys.modules.pop(added, None)
+
+
+@pytest.fixture
+def at_root(monkeypatch):
+    """Os scripts antigos leem a raiz por Path.cwd()."""
+    monkeypatch.chdir(ROOT)
+
+
+# --- mapa de colunas -----------------------------------------------------------------------------------------------------------------------------
+
+def test_column_map_equals_the_v17_and_bloco8_scripts(at_root):
+    cfg = json.loads(V17_CONFIG.read_text("utf8"))
+    columns = list(pl.read_parquet_schema(V17_BASE))
+    v17 = load_script(ROOT / "data/audits/didatico_v17_20261030/trava_v17.py", "trava_v17__teste", ROOT / "data/audits/didatico_v17_20261030")
+    b8 = load_script(ROOT / "data/audits/bloco8_20261126/base/trava.py", "trava_bloco8__teste")
+    assert mapa_colunas.column_map_v17(cfg, columns) == v17.column_map(cfg, columns)
+    assert mapa_colunas.column_map_bloco8(cfg, columns) == b8.column_map(cfg, columns)
+    assert mapa_colunas.MARKET_SOURCES == v17.MARKET_SOURCES and mapa_colunas.SUFFIXES == v17.SUFFIXES
+    from marketdata.cadeia_base import trava
+
+    assert trava.TOLERANCE == b8.TOLERANCE and trava.SCENARIO_TOLERANCE == b8.SCENARIO_TOLERANCE
+    frame = pl.DataFrame({"formation_date": ["2020-03-31 00:00:00"], "x": [1]})
+    assert trava.day(frame).equals(b8.day(frame))
+    assert trava.cause("a", {"k": 1}, 2.0, 1e-7) == b8.cause("a", {"k": 1}, 2.0, 1e-7)
+
+
+def test_column_map_adds_the_rodada_sources():
+    cfg = {"features": [{"name": "revenue_growth_pct", "source": "revenue_ttm"}, {"name": "roa_pct", "source": "net_income_ttm", "denominator": "assets"}],
+           "feature_sets": {"x": ["roa_pct"]}, "internal_gap_policy": {"variables": ["revenue_ttm"]}}
+    columns = ["company_id", "formation_date", "revenue_growth_pct", "roa_pct", "receita_negativa", "feature_internal_gap", "ln_bm", "bm_pl_total"]
+    cfg["features"] += [{"name": "ln_bm", "source": "bm"}, {"name": "bm_pl_total", "source": "bm2"}]
+    m = mapa_colunas.column_map(cfg, columns)
+    assert m["revenue_growth_pct"] == ["revenue_ttm", *mapa_colunas.GROWTH_SOURCES]
+    assert m["receita_negativa"] == ["receita_negativa", "revenue_ttm"]
+    assert m["feature_internal_gap"] == ["feature_internal_gap", "revenue_ttm__gap", "revenue_ttm__gap_cause"]
+    assert m["ln_bm"] == ["bm"]  # sem o marcador de variável nova da v17
+
+
+# --- configuração da rodada5 --------------------------------------------------------------------------------------------------------------------
+
+def test_rodada5_config_builds_the_paths_the_scripts_used(at_root):
+    c = config.load(CONFIG)
+    assert c.O == (ROOT / "data/audits/rodada5_base_20261212").resolve()
+    assert c.PANEL == ROOT / "data/live/rodada5/painel_fundamentos.parquet" and c.OLD_PANEL == ROOT / "data/live/rodada4_base/painel_fundamentos.parquet"
+    assert c.CHANGES.name == "mudancas_vs_rodada4_base.parquet" and c.NEW_DOCS_CAUSE == "rodada5: documentos novos ou reapresentados da companhia"
+    assert c.RUN == Path("C:/motor_execucoes/vivo_rodada5") and c.BASE_STAGING == Path("C:/motor_execucoes/vivo_rodada5_base")
+    assert c.OLD_BASE == ROOT / "data/live/bases/viva_20261125_rodada4" and c.NEW_BASE == ROOT / "data/live/bases/viva_20261125_rodada5"
+    assert c.CORRECTIONS_NAME == "correcoes_valor_rodada5.csv" and c.EXPECTED_SAMPLE == {"linhas": 11771, "companhias": 353}
+    assert all(p.exists() for p in [*c.curated_files(), c.LINEAGE_CONFIG]), "fontes curadas versionadas"
+
+
+def test_rodada5_flag_sources_are_the_ones_montar_gave(at_root):
+    """montar.py do Bloco 8 (SOURCES, CONFIG) mais os logs que controle_marcas_rodada5.flag_sources somava: o mesmo objeto."""
+    montar = load_script(ROOT / "data/research/base_viva_bloco8_20261126/montar.py", "montar__teste")
+    c = config.load(CONFIG)
+    from marketdata.live import base
+
+    docs = ROOT / "data/live/rodada5/documentos.parquet"
+    old = base.FlagSources(**{**montar.SOURCES.__dict__, "live_capitalization": (*montar.SOURCES.live_capitalization, c.AUDIT_LOG, c.CAP_LOG), "documents": docs})
+    assert c.flag_sources(docs) == old
+    assert c.LINEAGE_CONFIG == montar.CONFIG
+
+
+def test_config_refuses_missing_fields(tmp_path):
+    raw = json.loads(CONFIG.read_text("utf8"))
+    raw.pop("regra_da_trava")
+    path = tmp_path / "x.json"
+    path.write_text(json.dumps(raw), encoding="utf8")
+    with pytest.raises(SystemExit, match="regra_da_trava"):
+        config.load(path)
+
+
+def test_plan_lists_the_steps_in_order(at_root):
+    c = config.load(CONFIG)
+    steps = ordem(c, Path("config/cadeia_base/rodada5_base.json"))
+    assert len(steps) == 12 and steps[0].endswith(" preflight") and steps[-1].endswith(" copiar")
+    assert "formation C:/motor_execucoes/vivo_rodada5_base/formacao/A/formacao.json" in steps[3]
+    assert "prepare-estimation C:/motor_execucoes/vivo_rodada5_base/base/base.json" in steps[9]
+
+
+# --- funções puras: as mesmas da cadeia da rodada4 (versionada) ---------------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def r4():
+    folder = ROOT / "data/audits/rodada4_20261205"
+    saved, path = {n: sys.modules.pop(n, None) for n in ("comum", "base_comum")}, list(sys.path)
+    sys.path.insert(0, str(folder))
+    try:
+        out = {}
+        for name in ("comum", "base_comum"):
+            spec = importlib.util.spec_from_file_location(name, folder / f"{name}.py")
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            spec.loader.exec_module(module)
+            out[name] = module
+        yield out
+    finally:
+        sys.path[:] = path
+        for n in ("comum", "base_comum"):
+            sys.modules.pop(n, None)
+            if saved[n] is not None:
+                sys.modules[n] = saved[n]
+
+
+def test_pure_functions_equal_the_rodada4_chain(r4):
+    a = pl.DataFrame({"k": ["1", "2", "3", "4"], "x": [1.0, float("nan"), None, 2.0], "d": ["2020-01-01 00:00:00", "b", None, "c"], "l": [["a", "b"], ["c"], None, []]})
+    b = pl.DataFrame({"k": ["1", "2", "3", "5"], "x": [1.0, float("nan"), 3.0, 2.0], "d": ["2020-01-01", "b", "z", "c"], "l": [["b", "a"], ["c"], None, ["q"]]})
+    j = a.join(b, on="k", how="inner", suffix="@b")
+    for col in ("x", "d", "l"):
+        mine = j.select(comum.exact_differs(col, f"{col}@b", a.schema[col], b.schema[col]))
+        theirs = j.select(r4["comum"].exact_differs(col, f"{col}@b", a.schema[col], b.schema[col]))
+        assert mine.equals(theirs)
+    assert comum.field_diff(a, b, ["k"]).equals(r4["base_comum"].field_diff(a, b, ["k"]))
+    for x, y in (("a|b", "b|a"), ("a", "a"), (None, "a"), ("a|b", "a|c")):
+        assert comum.is_order_only(x, y) == r4["base_comum"].is_order_only(x, y)
+    cols, panel = ["company_id", "formation_date", "v10d_revenue", "revenue", "assets", "beta"], ["company_id", "revenue", "assets"]
+    assert comum.panel_sources(cols, panel) == r4["base_comum"].panel_sources(cols, panel)
+
+
+def test_key_and_lookup_read_both_path_forms(tmp_path):
+    raw = json.loads(CONFIG.read_text("utf8"))
+    c = config.Cadeia(arquivo=CONFIG, raw=raw, ROOT=tmp_path)
+    table = {str(tmp_path / "data/x.parquet").replace("/", "\\"): "a", "data/y.parquet": "b"}
+    assert comum.lookup(c, table, "data/x.parquet") == "a" and comum.lookup(c, table, tmp_path / "data/y.parquet") == "b"
+
+
+def test_identity_includes_the_chain_configuration(tmp_path):
+    c = config.load(CONFIG)
+    found = comum.identity(c, comum.module("comum"))
+    assert set(found) == {comum.rel(c, comum.module("comum")), comum.rel(c, CONFIG)}
+
+
+# --- insumos declarados -------------------------------------------------------------------------------------------------------------------------
+
+@pytest.fixture
+def small(tmp_path):
+    raw = json.loads(CONFIG.read_text("utf8"))
+    raw |= {"motor": str(tmp_path / "motor"), "rodada": str(tmp_path / "motor/vivo_rodada5"), "staging": str(tmp_path / "motor/vivo_rodada5_base"),
+            "staging_anterior": str(tmp_path / "motor/vivo_rodada4_base"), "rodada_anterior": str(tmp_path / "motor/vivo_rodada4")}
+    c = config.Cadeia(arquivo=CONFIG, raw=raw, ROOT=tmp_path)
+    for p in (c.PANEL, c.OLD_PANEL, tmp_path / "data/live/outro.parquet", c.BASE_STAGING / "formacao/A/x.csv"):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        pl.DataFrame({"a": [1]}).write_parquet(p) if p.suffix == ".parquet" else p.write_text("a\n1\n", encoding="utf8")
+    return c
+
+
+def test_watch_lets_declared_reads_through_and_records_them(small):
+    with insumos.vigiar(small, "comparar-formacao") as v:
+        pl.read_parquet(small.PANEL)
+        open(small.BASE_STAGING / "formacao/A/x.csv", encoding="utf8").read()
+    assert not v.fora
+    rows = pl.read_csv(small.O / "aberturas/comparar-formacao.csv")
+    assert rows["declarado"].to_list() == [True, True] and set(rows["via"]) == {"polars.read_parquet", "python"}
+
+
+def test_watch_stops_an_undeclared_read(small):
+    other = small.ROOT / "data/live/outro.parquet"
+    with pytest.raises(SystemExit, match="fora dos insumos declarados"):
+        with insumos.vigiar(small, "comparar-formacao"):
+            pl.read_parquet(other)
+    with pytest.raises(SystemExit, match="fora dos insumos declarados"):
+        with insumos.vigiar(small, "celulas-painel"):
+            open(small.BASE_STAGING / "formacao/A/x.csv", encoding="utf8").read()  # o staging não é insumo das células do painel
+    assert "outro.parquet" not in pl.read_csv(small.O / "aberturas/celulas-painel.csv")["caminho"].str.join("")
+
+
+def test_watch_only_records_when_asked(small):
+    with insumos.vigiar(small, "comparar-formacao", exigir=False) as v:
+        pl.read_parquet(small.ROOT / "data/live/outro.parquet")
+    assert len(v.fora) == 1
+    assert pl.read_parquet is not None and pl.read_parquet.__name__ == "read_parquet"  # a leitura do polars volta a ser a original
+
+
+def test_watch_ignores_code_and_writes(small):
+    (small.ROOT / "marketdata").mkdir(exist_ok=True)
+    (small.ROOT / "marketdata/x.py").write_text("", encoding="utf8")
+    with insumos.vigiar(small, "comparar-formacao") as v:
+        open(small.ROOT / "marketdata/x.py", encoding="utf8").read()
+        with open(small.ROOT / "data/live/escrita.txt", "w", encoding="utf8") as f:
+            f.write("x")
+    assert not v.fora and not v.aberturas
+
+
+def test_every_step_has_a_declaration_and_every_group_exists(small):
+    groups = insumos.grupos(small)
+    assert set(insumos.ETAPAS) == {"preflight", "celulas-painel", "configurar-formacao", "comparar-formacao", "controle-marcas", "camadas", "configurar-base",
+                                   "trava", "copiar"}
+    assert all(g in groups for names in insumos.ETAPAS.values() for g in names)
+    assert os.path.basename(insumos.__file__) == "insumos.py"
