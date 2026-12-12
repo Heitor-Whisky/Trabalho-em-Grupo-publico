@@ -1,0 +1,151 @@
+{
+ "linhas": 18629,
+ "liquidez_flexivel": 654,
+ "historico_menor_que_um_ano": 278,
+ "ativo_anterior_individual": 152,
+ "contexto_restrito_superado": 19,
+ "inputs": {
+  "data\\audits\\didatico_v12_4_20261018\\marcas_v12_4.csv": "6a943ed487931bf6974b021392e63620a315152e06f56b3114d0f76bf9254958",
+  "data\\audits\\formacao_v16_20261028\\resultado\\painel_formacao.parquet": "0fa3d2e6d011950185c4f44cce2ae9ba9e0bc5ac2fa3cd86a5668a923d8420d4",
+  "data\\audits\\v16_20261028\\pit\\reintegrado\\analytical_long.parquet": "f7d8c9295287bfe0a286b6fa0687793238c7f5b20c7160360d894d119f9e7d2a"
+ },
+ "code_sha256": "cbe80dc67db30e2d7143db5450f124cebcad939ec21281e9dd80fde0b6d210de"
+}
+{
+ "linhas": 18629,
+ "individual_presumido": 2794,
+ "individual_documentado": 10,
+ "ttm_trimestres_aceitos": 729,
+ "continuidade_sem_ponte": 14093,
+ "janela_apos_cancelamento_registro": 1,
+ "v12_escopo_operando": 34,
+ "v12_mills": 1,
+ "v12_controladores": 1322,
+ "v12_tolerancia": 470,
+ "v12_rota_fiscal": 224,
+ "v12_escala": 85,
+ "v12_cemig": 1,
+ "v12_camil": 4,
+ "v12_datacao_e2": 26,
+ "ir_diferido_revertido": 8,
+ "ponta_sem_negocio_cotahist": 82,
+ "direito_no_preco_minimo_ate_1pp": 13,
+ "transicao_ifrs16": 1115,
+ "sinal_mercado_ajustado": 2838,
+ "capitalizacao_pos_documento": 5,
+ "capitalizacao_direitos_economicos": 94,
+ "capitalizacao_corrigida": 12,
+ "capitalizacao_restrita": 14,
+ "evento_societario_sem_alerta": 2,
+ "preco_bruto_abaixo_1": 527,
+ "liquidez_flexivel": 654,
+ "historico_menor_que_um_ano": 278,
+ "ativo_anterior_individual": 152,
+ "contexto_restrito_superado": 19,
+ "capitalizacao_unit": 59,
+ "capitalizacao_unit_alupar": 9,
+ "unit_por_companhia_na_formacao": {
+  "BR_CVM_017892": 21,
+  "BR_CVM_020257": 20,
+  "BR_CVM_021490": 9,
+  "BR_CVM_022551": 9
+ },
+ "auditoria_chaves_na_formacao": true,
+ "razao_classes_alupar": [
+  {
+   "formation_date": "2014-06-30",
+   "razao_classes_alupar": 1.1092885474165701
+  },
+  {
+   "formation_date": "2014-09-30",
+   "razao_classes_alupar": 1.1092885474165701
+  },
+  {
+   "formation_date": "2014-12-31",
+   "razao_classes_alupar": 1.1092885474165701
+  },
+  {
+   "formation_date": "2015-03-31",
+   "razao_classes_alupar": 1.1092885474165701
+  },
+  {
+   "formation_date": "2015-06-30",
+   "razao_classes_alupar": 1.1092885456882984
+  },
+  {
+   "formation_date": "2015-09-30",
+   "razao_classes_alupar": 1.1092885456882984
+  },
+  {
+   "formation_date": "2015-12-31",
+   "razao_classes_alupar": 1.1092885456882984
+  },
+  {
+   "formation_date": "2016-03-31",
+   "razao_classes_alupar": 1.1092885456882984
+  },
+  {
+   "formation_date": "2016-06-30",
+   "razao_classes_alupar": 1.105952816032585
+  }
+ ],
+ "code_sha256": "2b1589b4e3f80cbf50e45b7b63099f7002c7b26bd56b2d93cd5df767e3a7e0f9"
+}
+{
+ "linhas": 18629,
+ "individual_presumido": 2794,
+ "individual_documentado": 10,
+ "ttm_trimestres_aceitos": 729,
+ "continuidade_sem_ponte": 14093,
+ "janela_apos_cancelamento_registro": 1,
+ "v12_escopo_operando": 34,
+ "v12_mills": 1,
+ "v12_controladores": 1322,
+ "v12_tolerancia": 470,
+ "v12_rota_fiscal": 224,
+ "v12_escala": 85,
+ "v12_cemig": 1,
+ "v12_camil": 4,
+ "v12_datacao_e2": 26,
+ "ir_diferido_revertido": 8,
+ "ponta_sem_negocio_cotahist": 82,
+ "direito_no_preco_minimo_ate_1pp": 13,
+ "transicao_ifrs16": 1115,
+ "sinal_mercado_ajustado": 2838,
+ "capitalizacao_pos_documento": 5,
+ "capitalizacao_direitos_economicos": 95,
+ "capitalizacao_corrigida": 12,
+ "capitalizacao_restrita": 14,
+ "evento_societario_sem_alerta": 2,
+ "preco_bruto_abaixo_1": 527,
+ "liquidez_flexivel": 654,
+ "historico_menor_que_um_ano": 278,
+ "ativo_anterior_individual": 152,
+ "contexto_restrito_superado": 19,
+ "capitalizacao_unit": 59,
+ "capitalizacao_unit_alupar": 9,
+ "capitalizacao_quantidade_documental": 2,
+ "v15_capitalizacao": {
+  "capitalizacao_direitos_economicos": [
+   {
+    "company_id": "BR_CVM_024112",
+    "formation_date": "2018-03-31"
+   }
+  ],
+  "capitalizacao_quantidade_documental": [
+   {
+    "company_id": "BR_CVM_024112",
+    "formation_date": "2018-03-31"
+   },
+   {
+    "company_id": "BR_CVM_024112",
+    "formation_date": "2026-03-31"
+   }
+  ]
+ },
+ "capitalizacao_direitos_economicos_acrescidas": 1,
+ "code_v14_1_sha256": "2b1589b4e3f80cbf50e45b7b63099f7002c7b26bd56b2d93cd5df767e3a7e0f9",
+ "code_sha256": "849d35c62f484f571bdbb7f75eaa3693940fc75f38635d5774643735bffbd156"
+}
+{"linhas": 18629, "capitalizacao_corrigida_v15_2": 12, "capitalizacao_corrigida_v15_3": 51, "marcadas_pela_capitalizacao_v15_3": 39, "ja_marcadas_na_v15_2": 0, "companhias": ["BR_CVM_009083", "BR_CVM_024953", "BR_CVM_025038", "BR_CVM_025046", "BR_CVM_025089", "BR_CVM_025259", "BR_CVM_025330", "BR_CVM_025372", "BR_CVM_025895", "BR_CVM_026000", "BR_CVM_027707"]}
+{"linhas": 18629, "linhas_v15_3": 18618, "linhas_rumo": 11, "marcas_da_rumo": {"individual_presumido": 0, "individual_documentado": 0, "ttm_trimestres_aceitos": 0, "continuidade_sem_ponte": 0, "janela_apos_cancelamento_registro": 2, "v12_escopo_operando": 0, "v12_mills": 0, "v12_controladores": 0, "v12_tolerancia": 0, "v12_rota_fiscal": 0, "v12_escala": 0, "v12_cemig": 0, "v12_camil": 0, "v12_datacao_e2": 0, "ir_diferido_revertido": 0, "ponta_sem_negocio_cotahist": 0, "direito_no_preco_minimo_ate_1pp": 0, "transicao_ifrs16": 0, "sinal_mercado_ajustado": 0, "capitalizacao_pos_documento": 0, "capitalizacao_direitos_economicos": 0, "capitalizacao_corrigida": 0, "capitalizacao_restrita": 0, "evento_societario_sem_alerta": 0, "preco_bruto_abaixo_1": 0, "liquidez_flexivel": 3, "historico_menor_que_um_ano": 2, "ativo_anterior_individual": 0, "contexto_restrito_superado": 0, "capitalizacao_unit": 0, "capitalizacao_unit_alupar": 0, "capitalizacao_quantidade_documental": 0, "revisao_conhecida_nao_usada": 0, "formacao_2011": 0}, "mudancas_nas_linhas_da_v15_3": {}, "sem_causa": []}

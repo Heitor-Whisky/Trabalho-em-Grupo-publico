@@ -23,12 +23,9 @@ data/audits/didatico_v12_4_20261018/
 data/audits/didatico_v13_20261018/
 data/audits/didatico_v14_1_20261019/
 data/audits/didatico_v14_20261019/
-data/audits/didatico_v15_1_20261026/
 data/audits/didatico_v15_20261025/
 data/audits/didatico_v15_3_20261027/
-data/audits/didatico_v15_5_20261028/
 data/audits/didatico_v16_1_20261029/
-data/audits/didatico_v16_20261028/
 data/audits/didatico_v16_2_20261030/
 data/audits/didatico_v5_20261002/
 data/audits/didatico_v8_20261002/
@@ -94,6 +91,7 @@ data/exports/v14_1_20261019/
 data/exports/v14_20261019/
 data/exports/v15_1_20261026/
 data/exports/v16_1_20261029/
+# data/exports/v16_2_20261030/painel_fundamentos.parquet voltou ao master (12/12/2026), com didatico_v15_1, v15_5 e v16 inteiras: a trava da v17 carrega trava_v16 e trava_v15_5, que a trava do Bloco 8 usa no mapa coluna → origem.
 data/exports/v16_2_20261030/
 data/maintenance/inventario_20261031/
 data/maintenance/retencao_v17_20261030/

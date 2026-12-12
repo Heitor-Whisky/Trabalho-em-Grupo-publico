@@ -1,0 +1,285 @@
+{
+ "base_principal.parquet": {
+  "linhas": {
+   "v15_5": 11762,
+   "v16": 11762
+  },
+  "companhias": {
+   "v15_5": 351,
+   "v16": 352
+  },
+  "chaves_com_causa_fora_da_base": {
+   "linhagem": 105,
+   "b3": 0,
+   "formacao": 226
+  },
+  "colunas_novas": [
+   "new_v16"
+  ],
+  "colunas_retiradas": [],
+  "linhas_novas": {
+   "rumo": 4,
+   "outras": 0
+  },
+  "linhas_retiradas": 4,
+  "linhas_fora_das_causas": [],
+  "celulas_diferentes": {
+   "roa_ttm": 4,
+   "net_income_total_ttm": 4,
+   "cfo_assets_ttm": 14,
+   "revenue_ytd_yoy_same_doc": 5,
+   "revenue_ytd_same_doc_prior_year": 9,
+   "asset_turnover_ttm": 5,
+   "roa_pct": 4,
+   "cfo_assets_pct": 14,
+   "revenue_growth_pct": 5,
+   "asset_turnover": 5,
+   "beta_capm": 59,
+   "cfo_ttm": 14,
+   "revenue_ttm": 4,
+   "revenue_ttm_yoy": 12,
+   "beta_ff3_mkt": 59,
+   "beta_ff3_smb": 59,
+   "beta_ff3_hml": 59,
+   "beta_months": 59,
+   "ret_capm_3m": 59,
+   "ret_ff3_3m": 59,
+   "factor_status_3m": 16,
+   "last_component_available_from": 1,
+   "variables_mixed_scope": 1,
+   "source_entry_snapshot": 2143,
+   "source_exit_snapshot": 2143,
+   "source_entry_chart_sha256": 2143,
+   "source_exit_chart_sha256": 2143,
+   "roa_pct_routes": 2,
+   "cfo_assets_pct_available_from": 9,
+   "cfo_assets_pct_known_at_signal": 9,
+   "cfo_assets_pct_cutoff_mark": 9,
+   "revenue_growth_pct_known_at_signal": 5,
+   "revenue_growth_pct_cutoff_mark": 5,
+   "revenue_growth_pct_routes": 4,
+   "asset_turnover_mixed_scope": 1,
+   "beta_capm_available_from": 16,
+   "beta_capm_known_at_signal": 16,
+   "return_future_pct_winsor": 34,
+   "roa_pct_winsor": 43,
+   "equity_assets_pct_winsor": 40,
+   "debt_assets_pct_winsor": 19,
+   "revenue_growth_pct_winsor": 49,
+   "revenue_growth_pct_admissible": 5,
+   "cfo_assets_pct_winsor": 90,
+   "cfo_assets_pct_admissible": 10,
+   "cash_assets_pct_winsor": 40,
+   "asset_turnover_winsor": 31,
+   "asset_turnover_admissible": 2,
+   "excess_return_pct_winsor": 34,
+   "return_volume_first_pct_winsor": 34,
+   "excess_rf_pct_winsor": 34,
+   "bm_winsor": 18,
+   "mom_pct_winsor": 20,
+   "beta_capm_winsor": 117,
+   "beta_capm_admissible": 16,
+   "ret_capm_pct_winsor": 119,
+   "ret_ff3_pct_winsor": 119,
+   "return_future_pct_winsor_w25": 84,
+   "roa_pct_winsor_w25": 104,
+   "equity_assets_pct_winsor_w25": 99,
+   "debt_assets_pct_winsor_w25": 49,
+   "revenue_growth_pct_winsor_w25": 114,
+   "cfo_assets_pct_winsor_w25": 203,
+   "cash_assets_pct_winsor_w25": 100,
+   "asset_turnover_winsor_w25": 108,
+   "excess_return_pct_winsor_w25": 84,
+   "return_volume_first_pct_winsor_w25": 84,
+   "excess_rf_pct_winsor_w25": 84,
+   "bm_winsor_w25": 41,
+   "mom_pct_winsor_w25": 48,
+   "beta_capm_winsor_w25": 201,
+   "ret_capm_pct_winsor_w25": 203,
+   "ret_ff3_pct_winsor_w25": 203,
+   "complete_ampliado": 7,
+   "complete_opcional": 7,
+   "complete_mercado": 13,
+   "ret_capm_pct": 59,
+   "ret_ff3_pct": 59,
+   "revenue_growth_prior_base_assets_pct": 9,
+   "revenue_growth_small_base": 9,
+   "value_corrections": 2,
+   "escopo_equivalente_b3": 1,
+   "prior_eligible_formations": 70,
+   "company_rows_main": 72,
+   "company_rows_common": 79
+  },
+  "fora_das_causas": {},
+  "linhas_com_causa": {
+   "contabil": 154,
+   "selecao_previa": 59,
+   "correcao_valor": 2
+  },
+  "conjuntos": {
+   "complete_basico": {
+    "v15_5": 11762,
+    "v16": 11762,
+    "v16_rumo": 4
+   },
+   "complete_ampliado": {
+    "v15_5": 11490,
+    "v16": 11495,
+    "v16_rumo": 4
+   },
+   "complete_opcional": {
+    "v15_5": 11482,
+    "v16": 11485,
+    "v16_rumo": 4
+   },
+   "complete_mercado": {
+    "v15_5": 9498,
+    "v16": 9505,
+    "v16_rumo": 0
+   }
+  },
+  "ok": true
+ },
+ "limites_winsorizacao.parquet": {
+  "linhas": {
+   "v15_5": 970,
+   "v16": 970
+  },
+  "alterados": 166,
+  "fora_das_causas": 0,
+  "chaves_iguais": true,
+  "ok": true
+ },
+ "limites_winsorizacao_w25.parquet": {
+  "linhas": {
+   "v15_5": 970,
+   "v16": 970
+  },
+  "alterados": 167,
+  "fora_das_causas": 0,
+  "chaves_iguais": true,
+  "ok": true
+ },
+ "dicionario": {
+  "alteradas": [
+   "beta_capm"
+  ],
+  "retiradas": [],
+  "novas": [
+   "new_v16"
+  ],
+  "ok": true
+ },
+ "cenarios": {
+  "contagens_alteradas": {
+   "ampliado_obrigatorio": [
+    "11496",
+    "11501"
+   ],
+   "sem_retornos_b3": [
+    "9512",
+    "9508"
+   ],
+   "com_maturacao_4": [
+    "10435",
+    "10432"
+   ],
+   "com_maturacao_4_sem_antecessora": [
+    "10423",
+    "10420"
+   ],
+   "liquidez_v13": [
+    "11210",
+    "11208"
+   ],
+   "crescimento_sem_base_pequena": [
+    "11441",
+    "11454"
+   ],
+   "sem_novas_v11": [
+    "11303",
+    "11304"
+   ],
+   "sem_novas_v16": [
+    null,
+    "11758"
+   ],
+   "sem_continuidade_sem_ponte": [
+    "2932",
+    "2936"
+   ],
+   "sem_controladores": [
+    "10802",
+    "10803"
+   ],
+   "sem_historico_curto": [
+    "11540",
+    "11539"
+   ],
+   "sem_ativo_anterior_individual": [
+    "11678",
+    "11682"
+   ],
+   "sem_escopo_equivalente_b3": [
+    "11732",
+    "11731"
+   ],
+   "minimo_20_obs": [
+    "10483",
+    "10480"
+   ],
+   "minimo_20_obs_comum": [
+    "10172",
+    "10170"
+   ],
+   "minimo_16_obs": [
+    "11212",
+    "11208"
+   ],
+   "minimo_16_obs_comum": [
+    "10900",
+    "10916"
+   ],
+   "minimo_8_obs": [
+    "11652",
+    "11648"
+   ],
+   "minimo_8_obs_comum": [
+    "11392",
+    "11393"
+   ],
+   "demonstracao_anterior_R1": [
+    "11773",
+    "11774"
+   ],
+   "demonstracao_anterior_R2": [
+    "11776",
+    "11778"
+   ],
+   "deslistagem_menos_30": [
+    "11816",
+    "11817"
+   ],
+   "deslistagem_menos_100": [
+    "11816",
+    "11817"
+   ]
+  },
+  "novos": [
+   "sem_novas_v16"
+  ],
+  "retirados": [],
+  "ok": true
+ },
+ "gretl": {
+  "linhas": {
+   "base": 11762,
+   "gretl": 11762
+  },
+  "colunas_conferidas": 145,
+  "diferentes_da_base": {},
+  "ok": true
+ },
+ "tudo_ok": true,
+ "code_sha256": "5507a2f599095a2f98a292fca524c99f3fe9bb85883bc87a6054566d8d81ba92"
+}
