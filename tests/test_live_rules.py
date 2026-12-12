@@ -486,3 +486,12 @@ def test_series_companions_cause_and_own_marks_of_a_derived_column(tmp_path):
     assert operand["regra"].to_list() == ["vei"]
     # A: the class of the series moved (the rule changed cfo_ttm of A); the cause is the rule's; B: the source is 12 months before, outside the panel; C: own marks
     assert out["regra"].to_list() == ["vei", "vei", "vei", "vei"]
+
+
+def test_the_rule_files_of_the_fifth_run_load_with_marks_first():
+    from pathlib import Path
+
+    names = ["acumulado_contraditado_20261209", "conflito_rotas_20261208", "dva_contradiz_20261211", "ebitda_divulgado_20261208", "identidade_lucro_20261208",
+             "rota_dre_20261208", "veiculo_20261208_marcas", "versao_substituida_20261209"]
+    loaded = rules.load([f"data/live/regras_release/{n}.json" for n in names], Path(__file__).resolve().parents[1])
+    assert [r["id"] for r in loaded][-1] == "ebitda_divulgado_20261208" and all(rules.marked(r) for r in loaded[:-1])

@@ -1,0 +1,16 @@
+COL value | 23025000.0 => 23193000.0
+COL value_decimal | 23025000.0000000000 => 23193000.0000000000
+COL formula | sum_four_accepted_observation_quarters => accumulated_route_preferred_over_disagreeing_quarter_sum
+COL canonical_components | ['3ddecb5ed9fa95ab632fbc5900a9fe22d980aa423ac9973f56fdc272fe72f5de', '7f9afdea15ac62de14157ced085505ee7e2d0ab5215da4b7e35bf85b74bb8a9b', 'b4bb74994f151438b1ab858d18deae6b484467ed446b55852f1415ab97d35114', 'cba5aeb0eae763ad60b3f83c7dbaeccefba692a9fb5e570a13173d5c0aaa8a0a', 'fde229a86ca13029b17417fea9 => ['3ddecb5ed9fa95ab632fbc5900a9fe22d980aa423ac9973f56fdc272fe72f5de', '7b6ad3f1f18e48ac6fdef0242fd36398bc991b4e587ccad2021f06e24b96d75b', 'd84a18068e688ab9ba9d840942e212b016654e5f81a2999e3bb7728ace9130ee']
+COL evidence_class | accepted_vintages_continuity_hypothesis => accumulated_route_continuity_hypothesis
+COL calculation_route | sum_four_accepted_observation_quarters => accumulated_route_preferred_over_disagreeing_quarter_sum
+COL component_documents | ['BR_CVM_000094|DFP|2014-12-31|2|44783', 'BR_CVM_000094|ITR|2014-09-30|1|42354', 'BR_CVM_000094|ITR|2015-03-31|1|47270', 'BR_CVM_000094|ITR|2015-06-30|1|49815', 'BR_CVM_000094|ITR|2015-09-30|1|51617'] => ['BR_CVM_000094|DFP|2014-12-31|2|44783', 'BR_CVM_000094|ITR|2015-03-31|1|47270', 'BR_CVM_000094|ITR|2015-06-30|1|49815', 'BR_CVM_000094|ITR|2015-09-30|1|51617']
+COL hypotheses_json | [{"concept": "ebit", "cutoff": "2015-03-05", "documents": ["BR_CVM_000094|DFP|2014-12-31|2|44783", "BR_CVM_000094|ITR|2014-09-30|1|42354"], "hypothesis": "continuity_of_accounting_basis_between_unbridged_documents", "not_performed": ["exhaustive_notes_review", "exhaustive_perimeter_and_discontinued_ => [{"concept": "ebit", "cutoff": "2015-11-12", "documents": ["BR_CVM_000094|DFP|2014-12-31|2|44783", "BR_CVM_000094|ITR|2015-09-30|1|51617"], "hypothesis": "continuity_of_accounting_basis_between_unbridged_documents", "not_performed": ["exhaustive_notes_review", "exhaustive_perimeter_and_discontinued_
+COL calculation_warnings | ['accepted_series_not_revalidated_as_uniform_documentary_basis', 'existing_ttm_scope_or_conflict_requires_resolution', 'rejected_derivation:reported_period_reconciliation_conflict'] => ['accepted_vintages_alternative_differs_from_selected_TTM', 'accumulated_route_preferred_over_disagreeing_quarter_sum', 'rejected_derivation:reported_period_reconciliation_conflict']
+COL pending_checks | ['exhaustive_notes_review', 'exhaustive_perimeter_and_discontinued_operations_review', 'new_documentary_review_of_cross_vintage_continuity'] => ['exhaustive_notes_review', 'exhaustive_perimeter_and_discontinued_operations_review']
+COL historical_series | accepted_quarters_at_original_observation_cutoffs => latest_comparable_available_at_observation_cutoff
+COL ttm_policy_sha256 | c1e439aaeda5592f2eb437880a3307e4e85fc734d3e0c99ee513cc6d3b5648b8 => 22e25e52a7f2d8f30776966c0b5f0d4365e9c1c230b2c69ebd52789721f01117
+COL accepted_series_source_scopes | ['True'] => None
+JSON .accepted_quarters_candidate.alerts | ["existing_ttm_scope_or_conflict_requires_resolution"] => []
+JSON .accepted_quarters_candidate.decision | "selected" => "existing_valid_route_preserved"
+JSON .accepted_quarters_candidate.difference_from_selected | "<ausente>" => "-168000.0000000000"

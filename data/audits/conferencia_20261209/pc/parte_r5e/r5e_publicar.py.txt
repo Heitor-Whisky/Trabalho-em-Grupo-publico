@@ -1,0 +1,19 @@
+"""R5e passo 3: roda `atualizar publicar rodada5 --so-montar` com o código da branch (clone em C:/motor_execucoes/regra_marca_r5e) e os arquivos de regra
+em rascunho, segurando a trava de trabalho pesado (conferencia.uma_por_vez) durante a montagem. Uso: r5e_publicar.py <log> <regra.json>..."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+CLONE = Path("C:/motor_execucoes/regra_marca_r5e")
+sys.path.insert(0, str(CLONE))
+from marketdata.live.conferencia import uma_por_vez  # noqa: E402
+
+log, regras = Path(sys.argv[1]), sys.argv[2:]
+env = {**os.environ, "MARKETDATA_ROOT": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo", "PYTHONPATH": str(CLONE),
+       "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONHASHSEED": "0", "POLARS_MAX_THREADS": "4", "PYTHONUTF8": "1"}
+args = [sys.executable, "-m", "marketdata", "atualizar", "publicar", "rodada5", "--so-montar"] + [a for r in regras for a in ("--regra", r)]
+with uma_por_vez("r5e publicar rodada5 --so-montar (branch regra-por-marca)", esperar=True):
+    with open(log, "w", encoding="utf8") as f:
+        rc = subprocess.run(args, cwd=CLONE, env=env, stdout=f, stderr=subprocess.STDOUT).returncode
+print("saida", rc)

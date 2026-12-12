@@ -1,0 +1,81 @@
+{
+ "ultimo_documento_anterior": "2026-11-19",
+ "celulas_conferidas": 3164994,
+ "reescritas": 1083,
+ "exemplos": [
+  [
+   "BR_CVM_001520",
+   "2019-06-30",
+   "revenue_ttm",
+   65958000.0,
+   70614000.0
+  ],
+  [
+   "BR_CVM_001520",
+   "2019-09-30",
+   "revenue_ttm",
+   49472000.0,
+   54128000.0
+  ],
+  [
+   "BR_CVM_001520",
+   "2020-03-31",
+   "revenue_ttm",
+   41154000.0,
+   45810000.0
+  ],
+  [
+   "BR_CVM_004774",
+   "2013-06-30",
+   "revenue_ttm",
+   14867000.0,
+   11137000.0
+  ],
+  [
+   "BR_CVM_004774",
+   "2013-09-30",
+   "revenue_ttm",
+   15541000.0,
+   11811000.0
+  ],
+  [
+   "BR_CVM_004774",
+   "2014-03-31",
+   "revenue_ttm",
+   17011000.0,
+   13281000.0
+  ],
+  [
+   "BR_CVM_009342",
+   "2019-09-30",
+   "revenue_ttm",
+   2638246000.0,
+   2530081000.0
+  ],
+  [
+   "BR_CVM_009342",
+   "2020-03-31",
+   "revenue_ttm",
+   2779824000.0,
+   2671659000.0
+  ],
+  [
+   "BR_CVM_009342",
+   "2019-09-30",
+   "round7__revenue_ttm",
+   2638246000.0,
+   2530081000.0
+  ]
+ ],
+ "ok": false,
+ "reescritas_versoes_fora": 0,
+ "reescritas_por_regra": {
+  "acumulado_contraditado_20261209": 123,
+  "conflito_rotas_20261208": 8032,
+  "dva_contradiz_20261211": 35,
+  "rota_dre_20261208": 804,
+  "veiculo_20261208_marcas": 1398,
+  "versao_substituida_20261209": 2971
+ },
+ "contra": "release rodada4_base"
+}

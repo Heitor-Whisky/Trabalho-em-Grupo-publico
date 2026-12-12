@@ -1,0 +1,171 @@
+"""R5: compara as células finais da rodada5 com as da rodada4 (PIT e reapresentado), companhia por companhia, e atribui cada célula mudada às regras novas.
+
+Uso: python r5_comparar.py <saida>
+Lê C:/motor_execucoes/vivo_rodada4 e vivo_rodada5: <lado>/reintegrado/partitions/*.parquet (uma por companhia; chave company_id, reference_date, variable)
+e <lado>/lacunas*/trava.parquet. Não escreve nada fora de <saida>.
+
+Atribuição: as chaves do calculation_json da célula na rodada5 que não estavam na rodada4 (marcas novas), mais as chaves das regras que já
+estavam nas duas. Cada marca cai numa regra pelo nome (REGRAS). Célula com mais de uma regra conta em cada uma; a coluna regra_principal
+fica com a primeira na ordem de REGRAS. DVA: reasons ou calculation_json com DVA_CONTRADICTS, ou documento 162721 entre os componentes.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import polars as pl
+
+R4, R5 = Path("C:/motor_execucoes/vivo_rodada4"), Path("C:/motor_execucoes/vivo_rodada5")
+COLS = ["company_id", "reference_date", "variable", "value", "value_decimal", "status", "reasons", "calculation_json", "component_documents"]
+KEYS = ["company_id", "reference_date", "variable"]
+REGRAS = [  # (nome, chaves próprias da regra no calculation_json da rodada5; nenhuma delas existia na rodada4)
+    ("primeiro_trimestre", {"first_quarter"}),
+    ("acumulado_contraditado", {"accumulated_contradiction_guard"}),
+    ("versao_substituida", {"superseded_version_guard", "not_reread_in_version_in_force", "superseded_documents"}),
+    ("rota_unica_dre", {"dre_single_route"}),
+    ("identidade_lucro", {"profit_identity_family"}),
+    ("conflito_rotas", {"route_conflict_accumulated"}),
+    ("veiculo", {"vehicle_prior_year_stock", "vehicle_observation", "vehicle"}),
+    ("quebra_receita", {"presentation_break_guard"}),
+]
+CHAVE = re.compile(r'"([A-Za-z_][A-Za-z0-9_]*)"\s*:')
+
+
+def chaves(s):
+    return set(CHAVE.findall(s)) if s else set()
+
+
+def regras_da(novas, todas, reasons, calc, docs):
+    """Regra cuja chave própria está no calculation_json da rodada5 (todas = chaves das duas rodadas; as das regras novas só existem na 5);
+    quebra_receita só quando a chave é nova. DVA: DVA_CONTRADICTS nos motivos ou no cálculo, ou documento 162721 entre os componentes."""
+    achadas = [nome for nome, proprias in REGRAS if (proprias & (novas if nome == "quebra_receita" else todas))]
+    texto = (calc or "") + " ".join(reasons or [])
+    if "DVA_CONTRADICTS" in texto or any("162721" in d for d in (docs or [])):
+        achadas.append("dva_162721")
+    return achadas
+
+
+LEVES = ["company_id", "reference_date", "variable", "value_decimal", "status"]
+
+
+def ler_leve(p):
+    if not p.exists():
+        return pl.DataFrame(schema={c: pl.String for c in LEVES})
+    return pl.read_parquet(p, columns=LEVES).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10), pl.col("value_decimal").cast(pl.String))
+
+
+def ler(p, so):
+    if not p.exists():
+        return pl.DataFrame(schema={c: (pl.Float64 if c == "value" else pl.List(pl.String) if c in ("reasons", "component_documents") else pl.String) for c in COLS})
+    have = pl.read_parquet_schema(p)
+    d = (pl.scan_parquet(p).select([c for c in COLS if c in have]).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+         .join(so.lazy(), on=KEYS, how="semi").collect())
+    for c in COLS:
+        if c not in d.columns:
+            d = d.with_columns(pl.lit(None).alias(c))
+    return d.with_columns(pl.col("value_decimal").cast(pl.String))
+
+
+def comparar_lado(lado, saida):
+    """Grava as células mudadas em lotes de 25 companhias (saida/_lotes), para a memória não crescer com o lado inteiro."""
+    a_dir, b_dir = R4 / lado / "reintegrado" / "partitions", R5 / lado / "reintegrado" / "partitions"
+    nomes = sorted({p.name for p in a_dir.glob("*.parquet")} | {p.name for p in b_dir.glob("*.parquet")})
+    lotes = saida / "_lotes"
+    lotes.mkdir(exist_ok=True)
+    total_a, total_b, mudadas, so_part = 0, 0, 0, {"so_r4": [], "so_r5": []}
+    for i in range(0, len(nomes), 25):
+        destino = lotes / f"{lado}_{i:04d}.parquet"
+        bloco = []
+        for n in nomes[i:i + 25]:
+            if not (a_dir / n).exists() or not (b_dir / n).exists():
+                so_part["so_r4" if (a_dir / n).exists() else "so_r5"].append(n)
+            a, b = ler_leve(a_dir / n), ler_leve(b_dir / n)
+            total_a, total_b = total_a + a.height, total_b + b.height
+            chaves_mud = a.join(b, on=KEYS, how="full", coalesce=True, suffix="@r5").filter(
+                ~pl.col("value_decimal").eq_missing(pl.col("value_decimal@r5")) | ~pl.col("status").eq_missing(pl.col("status@r5"))).select(KEYS)
+            del a, b
+            if not chaves_mud.height:
+                continue
+            a, b = ler(a_dir / n, chaves_mud), ler(b_dir / n, chaves_mud)
+            mud = a.join(b, on=KEYS, how="full", coalesce=True, suffix="@r5").join(chaves_mud, on=KEYS, how="semi")
+            del a, b
+            for r in mud.iter_rows(named=True):
+                antes, depois = r["value_decimal"], r["value_decimal@r5"]
+                ka, kb = chaves(r["calculation_json"]), chaves(r["calculation_json@r5"])
+                novas = kb - ka
+                regs = regras_da(novas, kb, r["reasons@r5"] or r["reasons"], (r["calculation_json@r5"] or "") + (r["calculation_json"] or ""),
+                                 (r["component_documents@r5"] or []) + (r["component_documents"] or []))
+                if r["status"] is None and r["value"] is None and r["calculation_json"] is None:
+                    tipo = "so_r5"
+                elif r["status@r5"] is None and r["value@r5"] is None and r["calculation_json@r5"] is None:
+                    tipo = "so_r4"
+                elif antes is None and depois is not None:
+                    tipo = "NA_para_valor"
+                elif antes is not None and depois is None:
+                    tipo = "valor_para_NA"
+                elif antes != depois:
+                    tipo = "valor_mudou"
+                else:
+                    tipo = "so_status"
+                bloco.append({"lado": lado, "company_id": r["company_id"], "reference_date": r["reference_date"], "variable": r["variable"],
+                              "tipo": tipo, "valor_r4": antes, "valor_r5": depois, "status_r4": r["status"], "status_r5": r["status@r5"],
+                              "regras": "|".join(regs), "regra_principal": regs[0] if regs else "sem_marca", "marcas_novas": "|".join(sorted(novas))})
+            del mud
+        mudadas += len(bloco)
+        if bloco:
+            pl.DataFrame(bloco, schema_overrides={"valor_r4": pl.String, "valor_r5": pl.String, "status_r4": pl.String, "status_r5": pl.String}).write_parquet(destino)
+        print(lado, i, mudadas, flush=True)
+    return {"celulas_r4": total_a, "celulas_r5": total_b, "particoes": len(nomes), "particoes_de_um_lado": so_part, "mudadas": mudadas}
+
+
+def trava(lado):
+    out = {}
+    for pasta in sorted((R4 / lado).glob("lacunas*")):
+        p4, p5 = pasta / "trava.parquet", R5 / lado / pasta.name / "trava.parquet"
+        if p4.exists():
+            out[pasta.name] = {"r4": pl.read_parquet(p4).height, "r5": pl.read_parquet(p5).height if p5.exists() else None}
+            if p5.exists():
+                a, b = pl.read_parquet(p4), pl.read_parquet(p5)
+                comuns = [c for c in a.columns if c in b.columns]
+                out[pasta.name]["so_r4"] = a.select(comuns).join(b.select(comuns), on=comuns, how="anti", nulls_equal=True).height
+                out[pasta.name]["so_r5"] = b.select(comuns).join(a.select(comuns), on=comuns, how="anti", nulls_equal=True).height
+    return out
+
+
+def main():
+    saida = Path(sys.argv[1])
+    saida.mkdir(parents=True, exist_ok=True)
+    recibo = {"r4": str(R4), "r5": str(R5)}
+    for lado in ("pit", "restated"):
+        recibo[lado] = comparar_lado(lado, saida)
+        print(lado, json.dumps(recibo[lado], ensure_ascii=False)[:400], flush=True)
+    recibo["trava"] = {lado: trava(lado) for lado in ("pit", "restated")}
+    arquivos = sorted((saida / "_lotes").glob("*.parquet"))
+    m = pl.concat([pl.read_parquet(f) for f in arquivos], how="diagonal_relaxed") if arquivos else pl.DataFrame()
+    if m.height:
+        # célula sem marca própria numa data em que outra célula da mesma companhia e lado tem regra: derivada (yoy, razões, round7__) dessa regra
+        com_regra = (m.filter(pl.col("regra_principal") != "sem_marca").group_by("lado", "company_id", "reference_date")
+                     .agg(pl.col("regra_principal").mode().first().alias("_r")))
+        m = (m.join(com_regra, on=["lado", "company_id", "reference_date"], how="left")
+             .with_columns(pl.when(pl.col("regra_principal") == "sem_marca").then(pl.when(pl.col("_r").is_not_null()).then(pl.lit("derivada:") + pl.col("_r"))
+                           .otherwise(pl.lit("sem_marca"))).otherwise(pl.col("regra_principal")).alias("regra_principal"),
+                           pl.when((pl.col("regras") == "") & pl.col("_r").is_not_null()).then(pl.lit("derivada:") + pl.col("_r")).otherwise(pl.col("regras")).alias("regras"))
+             .drop("_r"))
+        m.write_parquet(saida / "celulas_mudadas.parquet")
+        ex = m.with_columns(pl.col("regras").str.split("|")).explode("regras").with_columns(pl.col("regras").replace("", "sem_marca"))
+        por_regra = ex.group_by("lado", "regras").agg(pl.len().alias("celulas"), pl.col("company_id").n_unique().alias("companhias"),
+                                                     pl.col("variable").n_unique().alias("variaveis")).sort("lado", "celulas", descending=[False, True])
+        por_regra.write_csv(saida / "por_regra.csv")
+        m.group_by("lado", "regra_principal", "tipo").agg(pl.len().alias("celulas")).sort("lado", "regra_principal", "tipo").write_csv(saida / "por_regra_e_tipo.csv")
+        m.group_by("lado", "variable").agg(pl.len().alias("celulas"), pl.col("company_id").n_unique().alias("companhias")).sort("lado", "celulas", descending=[False, True]).write_csv(saida / "por_variavel.csv")
+        m.group_by("lado", "company_id").agg(pl.len().alias("celulas"), pl.col("variable").n_unique().alias("variaveis"),
+                                            pl.col("regra_principal").mode().first().alias("regra_mais_comum")).sort("lado", "celulas", descending=[False, True]).write_csv(saida / "por_companhia.csv")
+        m.filter(pl.col("company_id").str.contains("004448") & (pl.col("reference_date") == "2026-09-30")).write_csv(saida / "caso_004448_20260930.csv")
+        recibo["por_regra"] = por_regra.to_dicts()
+        recibo["por_tipo"] = m.group_by("lado", "tipo").agg(pl.len().alias("celulas")).sort("lado", "tipo").to_dicts()
+    (saida / "recibo_comparacao.json").write_text(json.dumps(recibo, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("ok", m.height)
+
+
+if __name__ == "__main__":
+    main()

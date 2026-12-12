@@ -1,0 +1,62 @@
+"""R5e passo 1: quais textos de marca de cada regra aparecem na linhagem da rodada5, em quantas células, e em quantas das células que mudaram contra a rodada4.
+
+Uso: r5e_marcas.py <celulas_mudadas.parquet da R5> <saida>. Só as células do PIT com valor mudado ou valor → NA (as que o portão pit_no_rewrite confere). Lê calculation_json, calculation_route, formula, calculation_warnings e reasons das partições finais
+(pit e restated) e integration_recipe_changes da regeneração. Só lê.
+"""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+R5 = Path("C:/motor_execucoes/vivo_rodada5")
+TEXTOS = {
+    "conflito_rotas": ["conflito_rotas_20261208", "accumulated_route_preferred_over_disagreeing_quarter_sum", "route_conflict_accumulated_route", "route_conflict_accumulated"],
+    "rota_dre": ["rota_dre_20261208", "dre_routes_without_common_route", "dre_account_without_valid_route", "dre_follower_without_value_on_leader_route", "dre_single_route"],
+    "identidade_lucro": ["identidade_lucro_20261208", "profit_identity_routes_disagree", "profit_identity_family"],
+    "versao_substituida": ["versao_substituida_20261209", "accepted_quarter_document_superseded_before_final_cutoff", "superseded_version_guard"],
+    "acumulado_contraditado": ["acumulado_contraditado_20261209", "accumulated_route_year_to_date_contradicted_by_own_document", "quarter_sum_reads_row_contradicted_by_own_document",
+                               "accumulated_route_reads_row_of_first_quarter_contradicted_by_next_itr", "quarter_sum_reads_row_of_first_quarter_contradicted_by_next_itr",
+                               "first_quarter_implied_by_next_itr_after_contradiction", "accumulated_contradiction_guard"],
+    "dva": ["DVA_CONTRADICTS_", "162721"],
+    "veiculo": ["veiculo_20261208", "vehicle_company_prior_year_stock", "vehicle_prior_year_stock"],
+}
+ALL = [(r, t) for r, ts in TEXTOS.items() for t in ts]
+mud = pl.read_parquet(sys.argv[1], columns=["lado", "company_id", "reference_date", "variable", "tipo"]).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10), pl.lit(True).alias("mudou"))
+saida = Path(sys.argv[2])
+saida.mkdir(parents=True, exist_ok=True)
+linhas = []
+rc = pl.read_parquet(R5 / "pit/regeneracao/integration_recipe_changes.parquet").with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+rct = rc.select("company_id", "reference_date", "variable", pl.concat_str([pl.col(c).cast(pl.String) for c in rc.columns if c not in ("company_id", "reference_date", "variable")], separator=" ", ignore_nulls=True).alias("rc"))
+rct = rct.group_by("company_id", "reference_date", "variable").agg(pl.col("rc").str.join(" "))
+m = mud.filter((pl.col("lado") == "pit") & pl.col("tipo").is_in(["valor_mudou", "valor_para_NA"])).drop("lado")
+cias = sorted(m["company_id"].unique().to_list())
+for i, cia in enumerate(cias):
+    f = R5 / "pit/reintegrado/partitions" / f"{cia}.parquet"
+    mm = m.filter(pl.col("company_id") == cia)
+    d = (pl.scan_parquet(f).select("company_id", "reference_date", "variable", "calculation_json", "calculation_route", "formula", "calculation_warnings", "reasons", "component_documents")
+         .with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).join(mm.lazy().select("company_id", "reference_date", "variable"), on=["company_id", "reference_date", "variable"], how="semi").collect())
+    d = d.join(rct, on=["company_id", "reference_date", "variable"], how="left").with_columns(pl.concat_str([pl.col("calculation_json").fill_null(""), pl.col("calculation_route").fill_null(""), pl.col("formula").fill_null(""),
+        pl.col("calculation_warnings").cast(pl.List(pl.String)).list.join("|").fill_null(""), pl.col("reasons").cast(pl.List(pl.String)).list.join("|").fill_null(""),
+        pl.col("component_documents").cast(pl.List(pl.String)).list.join("|").fill_null(""), pl.col("rc").fill_null("")], separator="|").alias("t"),
+        pl.concat_str([pl.col("calculation_json").fill_null(""), pl.col("component_documents").cast(pl.List(pl.String)).list.join("|").fill_null(""), pl.col("rc").fill_null("")], separator="|").alias("t_ramo"))
+    for r, t in ALL:
+        hit = d.filter(pl.col("t").str.contains(t, literal=True))
+        if hit.height:
+            nr = hit.filter(pl.col("t_ramo").str.contains(t, literal=True))
+            for (v,), g in hit.group_by("variable"):
+                linhas.append({"company_id": cia, "regra": r, "texto": t, "variable": v, "celulas_mudadas": g.height,
+                               "visto_pelo_ramo": g.filter(pl.col("t_ramo").str.contains(t, literal=True)).height})
+    if i % 50 == 0:
+        print(f"{i}/{len(cias)}", flush=True)
+tab = pl.DataFrame(linhas)
+tab.write_csv(saida / "marcas_por_companhia.csv")
+res = tab.group_by("regra", "texto").agg(pl.col("celulas_mudadas").sum(), pl.col("visto_pelo_ramo").sum(), pl.col("company_id").n_unique().alias("companhias")).sort("regra", "texto")
+tab.group_by("regra", "texto", "variable").agg(pl.col("celulas_mudadas").sum(), pl.col("visto_pelo_ramo").sum()).sort("regra", "texto", "variable").write_csv(saida / "marcas_por_variavel.csv")
+res.write_csv(saida / "marcas_resumo.csv")
+falta = pl.DataFrame([{"regra": r, "texto": t} for r, t in ALL]).join(res.select("regra", "texto"), on=["regra", "texto"], how="anti")
+falta.write_csv(saida / "marcas_ausentes.csv")
+pl.Config.set_tbl_rows(80)
+pl.Config.set_tbl_width_chars(220)
+print("celulas", m.height, "companhias", len(cias))
+print(res)
+print("ausentes:", falta)

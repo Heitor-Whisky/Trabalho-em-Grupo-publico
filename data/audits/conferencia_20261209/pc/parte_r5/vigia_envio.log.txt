@@ -1,0 +1,21 @@
+11:46 livre 34,7 GB | leitura: nuvem 21/62516, local 10,60 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+11:56 livre 33,7 GB | leitura: nuvem 5451/62516, local 9,58 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+12:06 livre 34,2 GB | leitura: nuvem 6311/62516, local 9,38 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+12:16 livre 32,8 GB | leitura: nuvem 6311/62516, local 9,38 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+12:26 livre 35,9 GB | leitura: nuvem 6311/62516, local 9,38 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+12:36 livre 36,7 GB | leitura: nuvem 6311/62516, local 9,38 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+12:46 livre 36,6 GB | leitura: nuvem 8709/62516, local 8,92 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+12:56 livre 36,1 GB | leitura: nuvem 12949/62516, local 8,13 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+13:07 livre 33,6 GB | leitura: nuvem 19247/62516, local 6,98 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+13:17 livre 37,0 GB | leitura: nuvem 24107/62516, local 6,16 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+13:27 livre 40,6 GB | leitura: nuvem 30739/62516, local 4,90 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+13:37 livre 40,6 GB | leitura: nuvem 33991/62516, local 4,47 GB, amostra 1=1 4=99 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+13:47 livre 41,1 GB | leitura: nuvem 40227/62516, local 3,32 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+13:57 livre 41,3 GB | leitura: nuvem 45069/62516, local 2,66 GB, amostra 4=100 | revisao: nuvem 14/772, local 5,00 GB, amostra 4=100
+14:07 livre 42,5 GB | leitura: nuvem 45089/62516, local 2,66 GB, amostra 4=100 | revisao: nuvem 291/772, local 3,39 GB, amostra 4=100
+14:18 livre 42,1 GB | leitura: nuvem 47780/62516, local 2,27 GB, amostra 4=100 | revisao: nuvem 291/772, local 3,39 GB, amostra 4=100
+14:28 livre 44,1 GB | leitura: nuvem 54820/62516, local 1,18 GB, amostra 4=100 | revisao: nuvem 291/772, local 3,39 GB, amostra 4=100
+14:39 livre 39,6 GB | leitura: nuvem 56545/62516, local 0,97 GB, amostra 4=100 | revisao: nuvem 306/772, local 3,39 GB, amostra 4=100
+14:49 livre 44,5 GB | leitura: nuvem 56545/62516, local 0,97 GB, amostra 4=100 | revisao: nuvem 308/772, local 3,39 GB, amostra 4=100
+14:59 livre 49,5 GB | leitura: nuvem 56545/62516, local 0,97 GB, amostra 4=100 | revisao: nuvem 308/772, local 3,39 GB, amostra 10=8 4=92
+15:09 livre 55,4 GB | leitura: nuvem 57521/62516, local 0,77 GB, amostra 1=2 4=98 | revisao: nuvem 690/772, local 0,66 GB, amostra 4=82

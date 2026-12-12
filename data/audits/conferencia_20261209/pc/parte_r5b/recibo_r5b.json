@@ -1,0 +1,147 @@
+{
+ "celulas": 35165,
+ "por_regra_final": [
+  {
+   "lado": "pit",
+   "regra_final": "conflito_rotas",
+   "len": 6933
+  },
+  {
+   "lado": "pit",
+   "regra_final": "rota_unica_dre",
+   "len": 2921
+  },
+  {
+   "lado": "pit",
+   "regra_final": "derivada:versao_substituida",
+   "len": 1910
+  },
+  {
+   "lado": "pit",
+   "regra_final": "veiculo",
+   "len": 1502
+  },
+  {
+   "lado": "pit",
+   "regra_final": "derivada:rota_unica_dre",
+   "len": 1460
+  },
+  {
+   "lado": "pit",
+   "regra_final": "versao_substituida",
+   "len": 1120
+  },
+  {
+   "lado": "pit",
+   "regra_final": "derivada:veiculo",
+   "len": 606
+  },
+  {
+   "lado": "pit",
+   "regra_final": "sem_marca",
+   "len": 580
+  },
+  {
+   "lado": "pit",
+   "regra_final": "derivada:primeiro_trimestre",
+   "len": 78
+  },
+  {
+   "lado": "pit",
+   "regra_final": "derivada:conflito_rotas",
+   "len": 75
+  },
+  {
+   "lado": "pit",
+   "regra_final": "derivada:acumulado_contraditado",
+   "len": 61
+  },
+  {
+   "lado": "pit",
+   "regra_final": "primeiro_trimestre",
+   "len": 36
+  },
+  {
+   "lado": "pit",
+   "regra_final": "dva_162721",
+   "len": 35
+  },
+  {
+   "lado": "pit",
+   "regra_final": "acumulado_contraditado",
+   "len": 17
+  },
+  {
+   "lado": "restated",
+   "regra_final": "conflito_rotas",
+   "len": 9982
+  },
+  {
+   "lado": "restated",
+   "regra_final": "rota_unica_dre",
+   "len": 3023
+  },
+  {
+   "lado": "restated",
+   "regra_final": "veiculo",
+   "len": 1759
+  },
+  {
+   "lado": "restated",
+   "regra_final": "derivada:rota_unica_dre",
+   "len": 1480
+  },
+  {
+   "lado": "restated",
+   "regra_final": "derivada:veiculo",
+   "len": 735
+  },
+  {
+   "lado": "restated",
+   "regra_final": "sem_marca",
+   "len": 555
+  },
+  {
+   "lado": "restated",
+   "regra_final": "derivada:conflito_rotas",
+   "len": 116
+  },
+  {
+   "lado": "restated",
+   "regra_final": "dva_162721",
+   "len": 60
+  },
+  {
+   "lado": "restated",
+   "regra_final": "derivada:primeiro_trimestre",
+   "len": 41
+  },
+  {
+   "lado": "restated",
+   "regra_final": "derivada:acumulado_contraditado",
+   "len": 36
+  },
+  {
+   "lado": "restated",
+   "regra_final": "primeiro_trimestre",
+   "len": 35
+  },
+  {
+   "lado": "restated",
+   "regra_final": "acumulado_contraditado",
+   "len": 8
+  },
+  {
+   "lado": "restated",
+   "regra_final": "derivada:dva_162721",
+   "len": 1
+  }
+ ],
+ "trava": {
+  "r4": 6315,
+  "r5": 9234,
+  "novas": 3052,
+  "sumidas": 133,
+  "novas_com_celula_mudada": 2989
+ }
+}

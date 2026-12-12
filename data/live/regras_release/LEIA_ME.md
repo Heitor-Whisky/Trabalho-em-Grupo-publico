@@ -15,3 +15,14 @@ A retirada das duas versões com erro provado (5b, `data/live/versoes_fora.json`
 ## Ativo da companhia-veículo (08/12/2026)
 
 - `veiculo_20261208.json`: A1 do estresse de 08/12/2026. Na companhia-veículo de uma reorganização, as médias de estoque da linha e as razões que leem delas ficam NA com causa; com sucessão documentada e os doze meses inteiros depois da eficácia, entra o estoque da antecessora. A regra está em `data/live/veiculo.json`, que o preparo grava nos contratos de integração das duas visões (chave `vehicle_prior_year_stock`). Conferência no painel v17: [casos_painel_v17.csv](../../audits/veiculo_20261208/casos_painel_v17.csv).
+
+## Rodada5: regras de 08 a 11/12/2026 com marcas (12/12/2026)
+
+As regras de 08 e 09/12 mudam os mesmos nomes (`*_ttm`), e o recibo tem de contar cada célula na regra que a mudou (cartão de 11/12/2026, "Por causa"). Por isso cada arquivo traz `marcas`, os códigos que a regra escreve na linhagem da célula, e `causas`, as causas de lacuna que ela produz (ver `docs/operacao/ATUALIZACAO.md`, Release de regra). A regra com marcas é tentada antes das regras sem marcas.
+
+- `conflito_rotas_20261208.json`, `rota_dre_20261208.json`, `identidade_lucro_20261208.json`, `versao_substituida_20261209.json`, `acumulado_contraditado_20261209.json` (inclui o primeiro trimestre e a DVA que decide o par): uma por arquivo de `data/live`.
+- `dva_contradiz_20261211.json`: as regras curadas `DVA_CONTRADICTS_*` (004448, 3T26, vazio com causa).
+- `veiculo_20261208_marcas.json`: o veículo com marcas; substitui `veiculo_20261208.json` na publicação da rodada5 (a de 08/12, só por nome, nunca foi publicada e daria ao veículo células das outras regras).
+- `ebitda_divulgado_20261208.json`: só traz a entrada do dicionário de `ebitda_disclosed_ttm_restated` (`dicionario_ebitda_divulgado_20261208.csv`), coluna criada pelo último recurso do EBITDA divulgado de 08/12.
+
+Montagem de ensaio da rodada5 com os oito arquivos (`--so-montar`, R5e): passa todas as travas; recibo por regra em [pc/parte_r5e](../../audits/conferencia_20261209/pc/parte_r5e/LEIA_ME.md).

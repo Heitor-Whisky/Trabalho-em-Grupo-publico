@@ -1,0 +1,17 @@
+"""R5e: arquivos de regra finais para o PR, a partir dos rascunhos do ensaio que passou. O CSV do dicionário vai para data/live/regras_release e a regra
+o cita por caminho relativo ao projeto. Uso: r5e_regras_finais.py <pasta dos rascunhos> <pasta de saída (vira data/live/regras_release)>."""
+import json
+import shutil
+import sys
+from pathlib import Path
+
+origem, destino = Path(sys.argv[1]), Path(sys.argv[2])
+destino.mkdir(parents=True, exist_ok=True)
+for arquivo in sorted(origem.glob("*.json")):
+    regra = json.loads(arquivo.read_text("utf8"))
+    if "dicionario" in regra:
+        csv = Path(regra["dicionario"])
+        shutil.copyfile(csv, destino / csv.name)
+        regra["dicionario"] = f"data/live/regras_release/{csv.name}"
+    (destino / arquivo.name).write_text(json.dumps(regra, ensure_ascii=False, indent=1) + "\n", "utf8")
+    print(arquivo.name, regra.get("dicionario", ""))

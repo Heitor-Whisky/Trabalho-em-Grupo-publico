@@ -1,0 +1,89 @@
+"""R5b: reatribui as células sem marca da comparação R5 pela rota de cálculo da rodada5 e liga as linhas novas da trava das lacunas às regras.
+
+Uso: python r5b_atribuir.py <celulas_mudadas.parquet da R5> <saida>
+Lê, só para as células mudadas, formula, calculation_route, calculation_warnings e evidence_class das partições finais das rodadas 4 e 5.
+Lê as travas de pit/lacunas_final das duas rodadas. Não escreve nada fora de <saida>.
+"""
+import json
+import sys
+from pathlib import Path
+
+import polars as pl
+
+R4, R5 = Path("C:/motor_execucoes/vivo_rodada4"), Path("C:/motor_execucoes/vivo_rodada5")
+KEYS = ["company_id", "reference_date", "variable"]
+COLS = KEYS + ["formula", "calculation_route", "calculation_warnings", "evidence_class"]
+# rota ou aviso da rodada5 que identifica a regra (os nomes estão em marketdata/services: accepted_quarters.py, dre_route.py, profit_identity.py,
+# vehicle_stock.py, version_in_force.py)
+ROTAS = [
+    ("conflito_rotas", lambda r, w: "accumulated_route_preferred_over_disagreeing_quarter_sum" in (r or "") or any("disagreeing_quarter_sum" in x for x in w)),
+    ("rota_unica_dre", lambda r, w: "dre" in (r or "").lower() or any("dre_single" in x or "single_route" in x for x in w)),
+    ("identidade_lucro", lambda r, w: "identity" in (r or "") or any("profit_identity" in x for x in w)),
+    ("versao_substituida", lambda r, w: "version_in_force" in (r or "") or any("superseded" in x or "version_in_force" in x for x in w)),
+    ("acumulado_contraditado", lambda r, w: "contradicted" in (r or "") or any("contradict" in x for x in w)),
+    ("veiculo", lambda r, w: "vehicle" in (r or "") or any("vehicle" in x for x in w)),
+]
+
+
+def rotas(lado, raiz, chaves):
+    partes = []
+    for cia, grupo in chaves.group_by("company_id"):
+        p = raiz / lado / "reintegrado" / "partitions" / f"{cia[0]}.parquet"
+        if not p.exists():
+            continue
+        partes.append(pl.scan_parquet(p).select(COLS).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+                      .join(grupo.select(KEYS).lazy(), on=KEYS, how="semi").collect())
+    return pl.concat(partes) if partes else pl.DataFrame()
+
+
+def main():
+    origem, saida = Path(sys.argv[1]), Path(sys.argv[2])
+    saida.mkdir(parents=True, exist_ok=True)
+    m = pl.read_parquet(origem)
+    tudo = []
+    for lado in ("pit", "restated"):
+        mm = m.filter(pl.col("lado") == lado)
+        r5 = rotas(lado, R5, mm.select(KEYS)).rename({c: c + "_r5" for c in COLS if c not in KEYS})
+        r4 = rotas(lado, R4, mm.select(KEYS)).rename({c: c + "_r4" for c in COLS if c not in KEYS})
+        j = mm.join(r5, on=KEYS, how="left").join(r4, on=KEYS, how="left")
+        regra_rota = []
+        for r in j.iter_rows(named=True):
+            w = [x for x in (r["calculation_warnings_r5"] or []) if x not in set(r["calculation_warnings_r4"] or [])]
+            achada = next((nome for nome, t in ROTAS if t(r["calculation_route_r5"] if r["calculation_route_r5"] != r["calculation_route_r4"] else None, w)), None)
+            regra_rota.append(achada)
+        tudo.append(j.with_columns(pl.Series("regra_pela_rota", regra_rota, dtype=pl.String)))
+        print(lado, j.height, flush=True)
+    j = pl.concat(tudo, how="diagonal_relaxed")
+    j = j.with_columns(pl.when(pl.col("regra_principal") == "sem_marca").then(
+        pl.when(pl.col("regra_pela_rota").is_not_null()).then(pl.col("regra_pela_rota")).otherwise(pl.lit("sem_marca")))
+        .otherwise(pl.col("regra_principal")).alias("regra_final"))
+    # derivada depois da reatribuição: a mesma regra da data, como na R5
+    com = j.filter(~pl.col("regra_final").is_in(["sem_marca"]) & ~pl.col("regra_final").str.starts_with("derivada:")).group_by("lado", "company_id", "reference_date").agg(
+        pl.col("regra_final").mode().first().alias("_r"))
+    j = j.join(com, on=["lado", "company_id", "reference_date"], how="left").with_columns(
+        pl.when((pl.col("regra_final") == "sem_marca") & pl.col("_r").is_not_null()).then(pl.lit("derivada:") + pl.col("_r")).otherwise(pl.col("regra_final")).alias("regra_final")).drop("_r")
+    j.drop("calculation_warnings_r4", "calculation_warnings_r5").write_parquet(saida / "celulas_reatribuidas.parquet")
+    j.group_by("lado", "regra_final").agg(pl.len().alias("celulas"), pl.col("company_id").n_unique().alias("companhias")).sort("lado", "celulas", descending=[False, True]).write_csv(saida / "por_regra_final.csv")
+    sm = j.filter(pl.col("regra_final") == "sem_marca")
+    sm.group_by("lado", "calculation_route_r4", "calculation_route_r5").agg(pl.len().alias("celulas")).sort("celulas", descending=True).write_csv(saida / "sem_marca_por_rota.csv")
+    j.filter(pl.col("regra_principal") == "sem_marca").group_by("lado", "calculation_route_r4", "calculation_route_r5", "regra_final").agg(pl.len().alias("celulas")).sort("celulas", descending=True).write_csv(saida / "antes_sem_marca_por_rota.csv")
+
+    # trava das lacunas: linhas novas da rodada5, com a regra da célula mudada (mesma chave) quando houver
+    a, b = pl.read_parquet(R4 / "pit" / "lacunas_final" / "trava.parquet"), pl.read_parquet(R5 / "pit" / "lacunas_final" / "trava.parquet")
+    comuns = [c for c in a.columns if c in b.columns]
+    novas = b.select(comuns).join(a.select(comuns), on=comuns, how="anti", nulls_equal=True)
+    reg = j.filter(pl.col("lado") == "pit").select(KEYS + ["regra_final", "tipo"])
+    novas = novas.with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)).join(reg, on=KEYS, how="left")
+    novas.write_parquet(saida / "trava_linhas_novas.parquet")
+    novas.group_by("failure", "primary_cause", "regra_final").agg(pl.len().alias("linhas"), pl.col("company_id").n_unique().alias("companhias")).sort("linhas", descending=True).write_csv(saida / "trava_novas_por_falha_causa_regra.csv")
+    sumidas = a.select(comuns).join(b.select(comuns), on=comuns, how="anti", nulls_equal=True)
+    sumidas.write_parquet(saida / "trava_linhas_sumidas.parquet")
+    recibo = {"celulas": j.height, "por_regra_final": j.group_by("lado", "regra_final").len().sort("lado", "len", descending=[False, True]).to_dicts(),
+              "trava": {"r4": a.height, "r5": b.height, "novas": novas.height, "sumidas": sumidas.height,
+                        "novas_com_celula_mudada": novas.filter(pl.col("regra_final").is_not_null()).height}}
+    (saida / "recibo_r5b.json").write_text(json.dumps(recibo, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(recibo, ensure_ascii=False)[:1500])
+
+
+if __name__ == "__main__":
+    main()

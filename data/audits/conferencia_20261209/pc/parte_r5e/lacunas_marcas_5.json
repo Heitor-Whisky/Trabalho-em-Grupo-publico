@@ -1,0 +1,22 @@
+{
+ "partitions": "C:\\motor_execucoes\\vivo_rodada5\\pit\\reintegrado\\partitions",
+ "documents": "C:\\motor_execucoes\\vivo_rodada5\\insumos\\documents_v16.parquet",
+ "predecessors": [
+  {
+   "company_id": "BR_CVM_023264",
+   "predecessor": "BR_CVM_018112"
+  },
+  {
+   "company_id": "BR_CVM_023574",
+   "predecessor": "BR_CVM_022438"
+  },
+  {
+   "company_id": "BR_CVM_018970",
+   "predecessor": "BR_CVM_018350"
+  }
+ ],
+ "baseline": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\live\\rodada4_base\\lacunas_celulas.parquet",
+ "accumulated_operand_naming": {
+  "version": "accumulated-operand-naming-v17-20261030"
+ }
+}

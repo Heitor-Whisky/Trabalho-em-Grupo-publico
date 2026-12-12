@@ -1,0 +1,32 @@
+{
+ "ultimo_documento_anterior": "2026-11-19",
+ "celulas_conferidas": 3164994,
+ "reescritas": 2,
+ "exemplos": [
+  [
+   "BR_CVM_004448",
+   "2026-09-30",
+   "ebitda_estimated_quarter",
+   802000.0,
+   null
+  ],
+  [
+   "BR_CVM_017450",
+   "2013-09-30",
+   "net_income_owners_ttm",
+   -613000.0,
+   -611000.0
+  ]
+ ],
+ "ok": false,
+ "reescritas_versoes_fora": 0,
+ "reescritas_por_regra": {
+  "acumulado_contraditado_20261209": 123,
+  "conflito_rotas_20261208": 8057,
+  "dva_contradiz_20261211": 35,
+  "rota_dre_20261208": 1861,
+  "veiculo_20261208_marcas": 1394,
+  "versao_substituida_20261209": 2974
+ },
+ "contra": "release rodada4_base"
+}

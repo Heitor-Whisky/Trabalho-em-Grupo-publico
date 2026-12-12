@@ -1,0 +1,43 @@
+"""R5e: células que a rota única da DRE esvaziou na integração e que outra etapa (trimestres aceitos) preencheu depois, sem marca da DRE na célula final.
+Uso: r5e_rastro_dre.py <celulas_mudadas.parquet da R5> <saida>. Para as células do PIT com valor mudado ou valor → NA, lê reasons/calculation_warnings
+em pit/regeneracao/integration_partitions (antes dos trimestres aceitos) e as colunas de marca da partição final. Só lê."""
+import sys
+from pathlib import Path
+
+import polars as pl
+
+R5 = Path("C:/motor_execucoes/vivo_rodada5/pit")
+DRE = ["rota_dre_20261208", "dre_routes_without_common_route", "dre_account_without_valid_route", "dre_follower_without_value_on_leader_route"]
+COLS = ["calculation_json", "formula", "calculation_route", "calculation_warnings", "reasons", "hypotheses_json", "component_documents"]
+k = ["company_id", "reference_date", "variable"]
+m = (pl.read_parquet(sys.argv[1]).filter((pl.col("lado") == "pit") & pl.col("tipo").is_in(["valor_mudou", "valor_para_NA"]))
+     .select(*k, "tipo").with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10)))
+saida = Path(sys.argv[2])
+linhas = []
+
+
+def texto(frame, cols):
+    return pl.concat_str([pl.col(c).cast(pl.List(pl.String)).list.join(" ") if frame.schema[c].is_nested() else pl.col(c).cast(pl.String) for c in cols if c in frame.columns],
+                         separator=" ", ignore_nulls=True)
+
+
+for cia in sorted(m["company_id"].unique().to_list()):
+    mm = m.filter(pl.col("company_id") == cia)
+    ip = R5 / "regeneracao/integration_partitions" / f"{cia}.parquet"
+    if not ip.exists():
+        continue
+    s = pl.read_parquet_schema(ip)
+    a = (pl.scan_parquet(ip).select(*k, "value", *[c for c in ("reasons", "calculation_warnings") if c in s]).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+         .join(mm.lazy(), on=k, how="semi").collect())
+    a = a.with_columns(texto(a, ["reasons", "calculation_warnings"]).alias("t_int")).select(*k, pl.col("value").alias("valor_integracao"), "t_int")
+    f = (pl.scan_parquet(R5 / "reintegrado/partitions" / f"{cia}.parquet").select(*k, "value", *COLS).with_columns(pl.col("reference_date").cast(pl.String).str.slice(0, 10))
+         .join(mm.lazy(), on=k, how="semi").collect())
+    f = f.with_columns(texto(f, COLS).alias("t_fim")).select(*k, pl.col("value").alias("valor_final"), "t_fim")
+    j = mm.join(a, on=k, how="left").join(f, on=k, how="left")
+    hit = pl.any_horizontal(*[pl.col("t_int").fill_null("").str.contains(t, literal=True) for t in DRE])
+    fim = pl.any_horizontal(*[pl.col("t_fim").fill_null("").str.contains(t, literal=True) for t in DRE])
+    linhas.append(j.filter(hit).with_columns(fim.alias("marca_dre_no_final")).drop("t_int", "t_fim"))
+out = pl.concat(linhas)
+out.write_csv(saida / "rastro_dre.csv")
+print("celulas com marca da DRE na integracao:", out.height)
+print(out.group_by("marca_dre_no_final", pl.col("valor_integracao").is_null().alias("integracao_NA"), pl.col("valor_final").is_null().alias("final_NA")).len())

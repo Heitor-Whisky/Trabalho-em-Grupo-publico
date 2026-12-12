@@ -1,0 +1,240 @@
+{
+ "r4": "C:\\motor_execucoes\\vivo_rodada4",
+ "r5": "C:\\motor_execucoes\\vivo_rodada5",
+ "pit": {
+  "celulas_r4": 3164994,
+  "celulas_r5": 3164994,
+  "particoes": 430,
+  "particoes_de_um_lado": {
+   "so_r4": [],
+   "so_r5": []
+  },
+  "mudadas": 17334
+ },
+ "restated": {
+  "celulas_r4": 3437802,
+  "celulas_r5": 3437802,
+  "particoes": 430,
+  "particoes_de_um_lado": {
+   "so_r4": [],
+   "so_r5": []
+  },
+  "mudadas": 17831
+ },
+ "trava": {
+  "pit": {
+   "lacunas_final": {
+    "r4": 6315,
+    "r5": 9234,
+    "so_r4": 133,
+    "so_r5": 3052
+   }
+  },
+  "restated": {}
+ },
+ "por_regra": [
+  {
+   "lado": "pit",
+   "regras": "sem_marca",
+   "celulas": 9453,
+   "companhias": 294,
+   "variaveis": 36
+  },
+  {
+   "lado": "pit",
+   "regras": "derivada:versao_substituida",
+   "celulas": 1910,
+   "companhias": 68,
+   "variaveis": 34
+  },
+  {
+   "lado": "pit",
+   "regras": "veiculo",
+   "celulas": 1502,
+   "companhias": 17,
+   "variaveis": 49
+  },
+  {
+   "lado": "pit",
+   "regras": "derivada:rota_unica_dre",
+   "celulas": 1427,
+   "companhias": 99,
+   "variaveis": 36
+  },
+  {
+   "lado": "pit",
+   "regras": "rota_unica_dre",
+   "celulas": 1283,
+   "companhias": 268,
+   "variaveis": 9
+  },
+  {
+   "lado": "pit",
+   "regras": "versao_substituida",
+   "celulas": 1122,
+   "companhias": 89,
+   "variaveis": 18
+  },
+  {
+   "lado": "pit",
+   "regras": "derivada:veiculo",
+   "celulas": 606,
+   "companhias": 17,
+   "variaveis": 44
+  },
+  {
+   "lado": "pit",
+   "regras": "derivada:primeiro_trimestre",
+   "celulas": 78,
+   "companhias": 7,
+   "variaveis": 26
+  },
+  {
+   "lado": "pit",
+   "regras": "derivada:acumulado_contraditado",
+   "celulas": 61,
+   "companhias": 4,
+   "variaveis": 20
+  },
+  {
+   "lado": "pit",
+   "regras": "acumulado_contraditado",
+   "celulas": 53,
+   "companhias": 17,
+   "variaveis": 10
+  },
+  {
+   "lado": "pit",
+   "regras": "dva_162721",
+   "celulas": 39,
+   "companhias": 1,
+   "variaveis": 39
+  },
+  {
+   "lado": "pit",
+   "regras": "primeiro_trimestre",
+   "celulas": 36,
+   "companhias": 11,
+   "variaveis": 10
+  },
+  {
+   "lado": "restated",
+   "regras": "sem_marca",
+   "celulas": 11465,
+   "companhias": 211,
+   "variaveis": 40
+  },
+  {
+   "lado": "restated",
+   "regras": "rota_unica_dre",
+   "celulas": 2226,
+   "companhias": 315,
+   "variaveis": 9
+  },
+  {
+   "lado": "restated",
+   "regras": "veiculo",
+   "celulas": 1759,
+   "companhias": 21,
+   "variaveis": 49
+  },
+  {
+   "lado": "restated",
+   "regras": "derivada:rota_unica_dre",
+   "celulas": 1473,
+   "companhias": 99,
+   "variaveis": 36
+  },
+  {
+   "lado": "restated",
+   "regras": "derivada:veiculo",
+   "celulas": 735,
+   "companhias": 21,
+   "variaveis": 43
+  },
+  {
+   "lado": "restated",
+   "regras": "dva_162721",
+   "celulas": 72,
+   "companhias": 1,
+   "variaveis": 29
+  },
+  {
+   "lado": "restated",
+   "regras": "acumulado_contraditado",
+   "celulas": 42,
+   "companhias": 11,
+   "variaveis": 12
+  },
+  {
+   "lado": "restated",
+   "regras": "derivada:primeiro_trimestre",
+   "celulas": 41,
+   "companhias": 3,
+   "variaveis": 28
+  },
+  {
+   "lado": "restated",
+   "regras": "derivada:acumulado_contraditado",
+   "celulas": 36,
+   "companhias": 2,
+   "variaveis": 15
+  },
+  {
+   "lado": "restated",
+   "regras": "primeiro_trimestre",
+   "celulas": 35,
+   "companhias": 9,
+   "variaveis": 11
+  },
+  {
+   "lado": "restated",
+   "regras": "derivada:dva_162721",
+   "celulas": 1,
+   "companhias": 1,
+   "variaveis": 1
+  }
+ ],
+ "por_tipo": [
+  {
+   "lado": "pit",
+   "tipo": "NA_para_valor",
+   "celulas": 685
+  },
+  {
+   "lado": "pit",
+   "tipo": "so_status",
+   "celulas": 2203
+  },
+  {
+   "lado": "pit",
+   "tipo": "valor_mudou",
+   "celulas": 9752
+  },
+  {
+   "lado": "pit",
+   "tipo": "valor_para_NA",
+   "celulas": 4694
+  },
+  {
+   "lado": "restated",
+   "tipo": "NA_para_valor",
+   "celulas": 492
+  },
+  {
+   "lado": "restated",
+   "tipo": "so_status",
+   "celulas": 2233
+  },
+  {
+   "lado": "restated",
+   "tipo": "valor_mudou",
+   "celulas": 12106
+  },
+  {
+   "lado": "restated",
+   "tipo": "valor_para_NA",
+   "celulas": 3000
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "ultimo_documento_anterior": "2026-11-19",
+ "celulas_conferidas": 3164994,
+ "reescritas": 0,
+ "exemplos": [],
+ "ok": true,
+ "reescritas_versoes_fora": 0,
+ "reescritas_por_regra": {
+  "acumulado_contraditado_20261209": 123,
+  "conflito_rotas_20261208": 8055,
+  "dva_contradiz_20261211": 36,
+  "rota_dre_20261208": 1862,
+  "veiculo_20261208_marcas": 1394,
+  "versao_substituida_20261209": 2976
+ },
+ "contra": "release rodada4_base"
+}
