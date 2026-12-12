@@ -297,3 +297,66 @@ def test_proof_comparison_accepts_only_folder_names_and_code_fields(tmp_path, mo
     res = json.loads((tmp_path / "prova.json").read_text("utf8"))
     assert res["iguais"] == 1 and list(res["recibos_so_codigo"]) == ["recibos/trava.json"]
     assert [d["arquivo"] for d in res["diferentes"]] == ["recibos/outro.csv"] and not res["tudo_ok"]
+
+
+# --- revisão independente do PR 74 ----------------------------------------------------------------------------------------------------------------
+
+def test_watch_covers_every_polars_reader_and_pyarrow(small, tmp_path):
+    """M3: todo read_*/scan_* do polars, pelo prefixo (read_json e read_ndjson incluídos), e o pyarrow.parquet."""
+    import pyarrow.parquet as pq
+
+    other = small.ROOT / "data/live/outro.json"
+    other.write_text("[]", encoding="utf8")
+    with insumos.vigiar(small, "comparar-formacao", exigir=False) as v:
+        assert all(getattr(pl, n).__name__ == n and getattr(pl, n) is not None for n in insumos.polars_readers(pl))
+        pl.read_json(other)
+        pq.read_table(small.ROOT / "data/live/outro.parquet")
+    vias = {via for _, via, _, ok in v.aberturas if not ok}
+    assert {"polars.read_json", "pyarrow.parquet.read_table"} <= vias
+    assert {"read_json", "read_ndjson", "scan_ndjson", "read_parquet_metadata"} <= set(insumos.polars_readers(pl))
+    assert pl.read_json.__module__.startswith("polars")  # volta ao original
+
+
+def test_a_swallowed_stop_still_fails_the_command_and_the_copy(small, monkeypatch):
+    """M2: a parada engolida no caminho não aprova a etapa; --so-registrar e abertura fora ficam no resumo, e a cópia recusa."""
+    from marketdata.cadeia_base import cli
+
+    def step(c):
+        try:
+            pl.read_parquet(c.ROOT / "data/live/outro.parquet")
+        except BaseException:
+            pass
+
+    monkeypatch.setattr(cli, "load", lambda _: small)
+    monkeypatch.setattr(cli, "_etapas", lambda: {"comparar-formacao": step})
+    args = type("A", (), {"config": CONFIG, "etapa": "comparar-formacao", "so_registrar": False, "retomar": False})()
+    assert cli.executar(args) == 1
+    summary = json.loads((small.O / "aberturas/comparar-formacao.json").read_text("utf8"))
+    assert summary["modo"] == "exigir" and summary["fora"] == 1 and not summary["limpa"]
+    args.so_registrar = True
+    assert cli.executar(args) == 0
+    assert json.loads((small.O / "aberturas/comparar-formacao.json").read_text("utf8"))["modo"] == "so_registrar"
+    with insumos.vigiar(small, "celulas-painel"):
+        pass
+    assert insumos.vigia_limpa(small, ["celulas-painel"]) == []
+    bad = insumos.vigia_limpa(small, ["celulas-painel", "comparar-formacao", "trava"])
+    assert [b.split(":")[0] for b in bad] == ["comparar-formacao", "trava"]
+
+
+def test_git_checks_run_in_the_code_checkout(tmp_path, monkeypatch):
+    """M1: o commit e as mudanças locais do motor vêm do checkout do código, mesmo com os dados em outra raiz (MARKETDATA_ROOT)."""
+    calls = []
+    monkeypatch.setattr(comum.subprocess, "run", lambda cmd, cwd=None, **k: calls.append((cmd[1], Path(cwd))) or type("R", (), {"stdout": "", "returncode": 0})())
+    c = config.Cadeia(arquivo=CONFIG, raw=json.loads(CONFIG.read_text("utf8")), ROOT=tmp_path)
+    comum.code_commit(c)
+    comum.local_changes(c)
+    comum.engine_changed_since(c, "abc")
+    assert calls[0] == ("rev-parse", comum.CODE_ROOT) and calls[1] == ("status", comum.CODE_ROOT) and calls[2] == ("status", tmp_path)
+    assert calls[3] == ("diff", comum.CODE_ROOT) and not comum.same_checkout(c)
+
+
+def test_code_identity_ignores_line_endings(tmp_path):
+    """B2: o mesmo módulo com CRLF e LF tem a mesma identidade (como code_identity)."""
+    (tmp_path / "a.py").write_bytes(b"x = 1\r\ny = 2\r\n")
+    (tmp_path / "b.py").write_bytes(b"x = 1\ny = 2\n")
+    assert comum.code_sha(tmp_path / "a.py") == comum.code_sha(tmp_path / "b.py")

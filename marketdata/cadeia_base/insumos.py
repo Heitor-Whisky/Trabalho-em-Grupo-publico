@@ -6,19 +6,31 @@ lê, por grupos com nome (``GRUPOS``), e a vigia confere cada abertura de arquiv
 
 O que conta como insumo: todo arquivo aberto para leitura dentro de data/, examples/ e config/ do projeto, ou dentro do motor (C:/motor_execucoes).
 O código (marketdata, bibliotecas) não conta: ele entra pela identidade e pelo commit. As aberturas são vistas por dois caminhos: o gancho de auditoria
-do Python (evento "open", que cobre open, pathlib e pandas) e as funções de leitura do polars, que abrem o arquivo em Rust, fora do gancho.
+do Python (evento "open", que cobre open, pathlib e pandas) e os leitores do polars (todo read_* e scan_*) e do pyarrow.parquet, que abrem o arquivo
+fora do gancho. Não são vistos: duckdb, subprocessos e arquivo fora dessas pastas. As duas etapas do motor (``formation`` e ``prepare-estimation``) rodam
+fora da vigia: os insumos delas valem pelo manifest que o motor grava.
 
-Com ``exigir=True`` (o padrão) uma abertura fora da declaração para a etapa com SystemExit; com ``exigir=False`` só registra. Em qualquer caso a lista
-das aberturas vai para <recibos>/aberturas/<etapa>.csv (passo, via, caminho, declarado).
+Com ``exigir=True`` (o padrão) uma abertura fora da declaração para a etapa com SystemExit, e o comando sai com erro mesmo se a parada for engolida no
+caminho; com ``exigir=False`` (``--so-registrar``) só registra. Em qualquer caso a lista das aberturas vai para <recibos>/aberturas/<etapa>.csv (passo,
+via, caminho, declarado) e o resumo para <recibos>/aberturas/<etapa>.json (modo, fora, limpa). A cópia recusa a base se alguma etapa não está limpa.
 """
 import csv
+import json
 import sys
 from contextlib import contextmanager
 from pathlib import Path
 
 from marketdata.cadeia_base.comum import STAGES, read_json
 
-POLARS_READERS = ("read_parquet", "scan_parquet", "read_csv", "scan_csv", "read_parquet_schema", "read_ipc", "scan_ipc")
+
+
+def polars_readers(pl) -> list:
+    """Todo leitor do polars (read_* e scan_*), pelo prefixo: um leitor novo de uma versão do polars entra sozinho (revisão independente do PR 74, M3)."""
+    return sorted(n for n in dir(pl) if n.startswith(("read_", "scan_")) and callable(getattr(pl, n)))
+
+
+# leitores do pyarrow que não passam pelo open() do Python (C++): (módulo, função)
+PYARROW_READERS = (("pyarrow.parquet", "read_table"), ("pyarrow.parquet", "read_schema"), ("pyarrow.parquet", "read_metadata"))
 
 # cada etapa: os grupos de insumos que ela pode ler (além dos próprios recibos e do que ela mesma gravou, sempre)
 ETAPAS = {
@@ -136,6 +148,7 @@ class Vigia:
                 raise SystemExit(f"a etapa {self.etapa} abriu um arquivo fora dos insumos declarados: {text} (marketdata/cadeia_base/insumos.py)")
 
     def gravar(self) -> Path:
+        """aberturas/<etapa>.csv (o que a etapa leu) e aberturas/<etapa>.json (o modo da vigia e quantas aberturas ficaram fora), que a cópia confere."""
         out = self.c.O / "aberturas" / f"{self.etapa}.csv"
         out.parent.mkdir(parents=True, exist_ok=True)
         rows = sorted(set(self.aberturas))
@@ -143,7 +156,21 @@ class Vigia:
             w = csv.writer(f)
             w.writerow(["etapa", "via", "caminho", "declarado"])
             w.writerows(rows)
+        summary = {"etapa": self.etapa, "modo": "exigir" if self.exigir else "so_registrar", "aberturas": len(rows),
+                   "fora": len({r[2] for r in rows if not r[3]}), "limpa": self.exigir and not self.fora}
+        out.with_suffix(".json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
         return out
+
+
+def vigia_limpa(c, etapas) -> list:
+    """As etapas sem aberturas/<etapa>.json, rodadas com --so-registrar ou com abertura fora da declaração: a cópia recusa a base se houver alguma."""
+    bad = []
+    for etapa in etapas:
+        f = c.O / "aberturas" / f"{etapa}.json"
+        summary = read_json(f) if f.exists() else {}
+        if not summary.get("limpa"):
+            bad.append(f"{etapa}: " + ("sem registro da vigia" if not summary else f"modo {summary.get('modo')}, {summary.get('fora')} fora"))
+    return bad
 
 
 _ATUAL = []  # a vigia ativa (o gancho de auditoria não se remove: ele consulta esta lista)
@@ -173,19 +200,29 @@ def vigiar(c, etapa: str, exigir: bool = True):
         sys.addaudithook(_gancho)
         _GANCHO.append(True)
     vigia = Vigia(c, etapa, exigir)
-    originals = {}
-    for name in POLARS_READERS:
-        fn = getattr(pl, name, None)
-        if fn is None:
-            continue
-        originals[name] = fn
+    import importlib
 
-        def wrapped(source, *args, _fn=fn, _name=name, **kwargs):
+    targets = [(pl, name, f"polars.{name}") for name in polars_readers(pl)]
+    for mod_name, name in PYARROW_READERS:
+        try:
+            mod = importlib.import_module(mod_name)
+        except ImportError:
+            continue
+        if callable(getattr(mod, name, None)):
+            targets.append((mod, name, f"{mod_name}.{name}"))
+    originals = []
+    for mod, name, label in targets:
+        fn = getattr(mod, name)
+        originals.append((mod, name, fn))
+
+        def wrapped(*args, _fn=fn, _label=label, **kwargs):
+            source = args[0] if args else next((kwargs[k] for k in ("source", "file", "where", "path") if k in kwargs), None)
             for item in (source if isinstance(source, (list, tuple)) else [source]):
                 if isinstance(item, (str, Path)):
-                    vigia.ver(f"polars.{_name}", item)
-            return _fn(source, *args, **kwargs)
-        setattr(pl, name, wrapped)
+                    vigia.ver(_label, item)
+            return _fn(*args, **kwargs)
+        wrapped.__name__ = name
+        setattr(mod, name, wrapped)
     _ATUAL.append(vigia)
     vigia.ativa = True
     try:
@@ -193,6 +230,6 @@ def vigiar(c, etapa: str, exigir: bool = True):
     finally:
         vigia.ativa = False
         _ATUAL.remove(vigia)
-        for name, fn in originals.items():
-            setattr(pl, name, fn)
+        for mod, name, fn in originals:
+            setattr(mod, name, fn)
         vigia.gravar()

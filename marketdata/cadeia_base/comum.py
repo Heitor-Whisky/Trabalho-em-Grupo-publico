@@ -13,6 +13,7 @@ from pathlib import Path
 
 import polars as pl
 
+from marketdata.utils.code_identity import _sha256 as code_identity_sha
 from marketdata.utils.files import compute_file_sha256
 from marketdata.utils.paths import portable
 
@@ -100,8 +101,9 @@ def strings(value):
         yield value
 
 
-def git(c, *args) -> str:
-    return subprocess.run(["git", *args], cwd=c.ROOT, capture_output=True, text=True, encoding="utf8").stdout.strip()
+def git(c, *args, cwd=None) -> str:
+    """git na raiz dos dados (as regras curadas) ou, com ``cwd``, em outro checkout (o do código: CODE_ROOT)."""
+    return subprocess.run(["git", *args], cwd=cwd or c.ROOT, capture_output=True, text=True, encoding="utf8").stdout.strip()
 
 
 def assert_writable(c, *paths) -> None:
@@ -121,9 +123,14 @@ def code_rel(c, path) -> str:
     return portable(path, CODE_ROOT) if resolved.is_relative_to(CODE_ROOT) else rel(c, path)
 
 
+def code_sha(path) -> str:
+    """O sha256 de um arquivo da identidade: o código com fim de linha LF (como code_identity), para um checkout Windows (CRLF) e um Unix darem o mesmo."""
+    return code_identity_sha(Path(path)) if Path(path).suffix == ".py" else sha(path)
+
+
 def identity(c, *paths) -> dict:
     """O sha256 dos arquivos que fazem um recibo: os módulos da cadeia que o gravaram e a configuração da cadeia."""
-    return {code_rel(c, p): sha(p) if Path(p).exists() else None for p in (*paths, c.arquivo)}
+    return {code_rel(c, p): code_sha(p) if Path(p).exists() else None for p in (*paths, c.arquivo)}
 
 
 def approved(c, name: str, identity_files=()) -> dict:
@@ -134,7 +141,7 @@ def approved(c, name: str, identity_files=()) -> dict:
         raise SystemExit(f"{name} não aprovou: rode a etapa que o grava")
     recorded = result.get("identidade") or {}
     for p in (*identity_files, c.arquivo) if identity_files else ():
-        if recorded.get(code_rel(c, p)) != (sha(p) if Path(p).exists() else None):
+        if recorded.get(code_rel(c, p)) != (code_sha(p) if Path(p).exists() else None):
             raise SystemExit(f"{code_rel(c, p)} mudou depois de {name}: rode de novo a etapa que grava {name}")
     return result
 
@@ -147,12 +154,25 @@ def guard_published(c) -> None:
         raise SystemExit(f"a base nova já foi copiada ou publicada ({found}): esta cadeia não roda de novo")
 
 
+def same_checkout(c) -> bool:
+    return Path(c.ROOT).resolve() == CODE_ROOT
+
+
+def code_commit(c) -> str:
+    """O commit do código que roda (o checkout de marketdata), que pode ser outro que o dos dados (worktree com MARKETDATA_ROOT)."""
+    return git(c, "rev-parse", "HEAD", cwd=CODE_ROOT)
+
+
 def local_changes(c) -> list:
-    return [line for line in git(c, "status", "--porcelain", "--", *WATCHED).splitlines() if line.strip()]
+    """Mudança não commitada no motor (no checkout do código) ou nas regras curadas (na raiz dos dados)."""
+    code = [w for w in WATCHED if w == "marketdata"]
+    rules = [w for w in WATCHED if w != "marketdata"]
+    lines = git(c, "status", "--porcelain", "--", *code, cwd=CODE_ROOT).splitlines() + git(c, "status", "--porcelain", "--", *rules).splitlines()
+    return [line for line in lines if line.strip()]
 
 
 def engine_changed_since(c, commit: str) -> list:
-    done = subprocess.run(["git", "diff", "--name-only", commit, "HEAD", "--", "marketdata"], cwd=c.ROOT, capture_output=True, text=True, encoding="utf8")
+    done = subprocess.run(["git", "diff", "--name-only", commit, "HEAD", "--", "marketdata"], cwd=CODE_ROOT, capture_output=True, text=True, encoding="utf8")
     if done.returncode:
         return [f"git diff falhou: {done.stderr.strip()}"]
     return [line for line in done.stdout.splitlines() if line.strip()]

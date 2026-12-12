@@ -17,8 +17,23 @@ import json
 import sys
 from pathlib import Path
 
-from marketdata.cadeia_base.comum import (LAYER_OUTPUTS, STAGES, environment_ok, free_gb, git, identity, local_changes, preflight_identity, read_json, rel, sha,
-                                          write_json)
+from marketdata.cadeia_base.comum import (
+    CODE_ROOT,
+    LAYER_OUTPUTS,
+    STAGES,
+    code_commit,
+    environment_ok,
+    free_gb,
+    git,
+    identity,
+    local_changes,
+    preflight_identity,
+    read_json,
+    rel,
+    same_checkout,
+    sha,
+    write_json,
+)
 
 
 def check(name, ok, **detail):
@@ -27,9 +42,11 @@ def check(name, ok, **detail):
 
 def main(c, retomar: bool = False):
     checks = {}
-    commit = git(c, "rev-parse", "HEAD")
+    commit = code_commit(c)
     dirty = local_changes(c)
-    checks.update([check("git", not dirty, commit=commit, mudancas_locais=dirty[:20])])
+    # código e dados em checkouts diferentes (worktree com MARKETDATA_ROOT): grava os dois commits
+    extra = {} if same_checkout(c) else {"commit_dos_dados": git(c, "rev-parse", "HEAD"), "checkout_do_codigo": CODE_ROOT.as_posix()}
+    checks.update([check("git", not dirty, commit=commit, mudancas_locais=dirty[:20], **extra)])
     catalog = read_json(c.CATALOG)
     entry = catalog["releases"].get(c.LABEL, {})
     receipt = read_json(c.RECEIPT)

@@ -49,4 +49,6 @@ def executar(args) -> int:
             fn(c)
     if vigia.fora:
         print(f"aberturas fora da declaração ({len(vigia.fora)}): {sorted(set(vigia.fora))[:10]}")
+        if vigia.exigir:  # a parada foi engolida no caminho: a etapa não aprova
+            return 1
     return 0

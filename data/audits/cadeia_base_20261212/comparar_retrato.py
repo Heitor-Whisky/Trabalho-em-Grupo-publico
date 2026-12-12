@@ -23,8 +23,9 @@ import sys
 from pathlib import Path
 
 CODE_FIELDS = {"identidade"}
-# no preflight.json, além do código: o commit e o disco livre, que registram o momento da execução
-PREFLIGHT_FIELDS = {("checagens", "congelados"), ("checagens", "git", "commit"), ("checagens", "disco_e_trava", "livre_gb")}
+# no preflight.json, além do código: o commit, o disco livre e a retomada, que registram o momento da execução
+PREFLIGHT_FIELDS = {("checagens", "congelados"), ("checagens", "git", "commit"), ("checagens", "disco_e_trava", "livre_gb"), ("checagens", "livres", "retomar"),
+                    ("checagens", "livres", "staging_existe")}  # retomar e staging_existe: a referência pode ter rodado com --retomar
 UNPAIRED = (".py", ".log")
 
 
