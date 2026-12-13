@@ -9,12 +9,15 @@ from decimal import Decimal
 import hashlib,json
 import polars as pl
 
+from marketdata.utils.portavel import digest_portavel, sem_caminho_local
+
 class DocumentaryAccounts:
     def __init__(self,path=None):
         self.catalog=json.loads(Path(path).read_text(encoding='utf8')) if path else {'schema_version':1,'version':'empty','records':[]}
         c=self.catalog
         if c.get('schema_version')!=1 or not c.get('version'):raise ValueError('Invalid documentary account catalog version')
-        self.digest=hashlib.sha256(json.dumps(c,sort_keys=True).encode()).hexdigest()
+        # identity without source.local_file (finding 8 of the audit of 08/12/2026): the same catalog in another folder gives the same digest
+        self.digest=digest_portavel(c)
         self.source_paths=[];self.rows=[];seen=set();digests={}
         fields=('id','company_id','document_key','filing_version','filing_date','start_date','end_date',
                 'statement_type','account_code','account_name','consolidated','currency','scale',
@@ -43,7 +46,7 @@ class DocumentaryAccounts:
                 with p.open('rb') as f:digests[str(p)]=hashlib.file_digest(f,'sha256').hexdigest()
                 self.source_paths.append(p)
             if digests[str(p)]!=source['sha256']:raise ValueError('Documentary source hash mismatch')
-            cid='documentary:'+hashlib.sha256(json.dumps(r,sort_keys=True).encode()).hexdigest()
+            cid='documentary:'+hashlib.sha256(json.dumps(sem_caminho_local(r),sort_keys=True).encode()).hexdigest()
             self.rows.append(dict(canonical_id=cid,company_id=r['company_id'],cd_cvm=r.get('cd_cvm'),cnpj=r.get('cnpj'),
                 document_id=key[4],document_key=r['document_key'],document_type=key[1],reference_date=key[2],
                 filing_version=r['filing_version'],filing_date=r['filing_date'],
@@ -55,7 +58,7 @@ class DocumentaryAccounts:
                 source_file=[str(p)],source_csv=[source['locator']],source_row=[],source_sha256=[source['sha256']],
                 source_kind='reviewed_documentary_reported',documentary_account_id=r['id'],
                 documentary_catalog_version=c['version'],documentary_catalog_sha256=self.digest,
-                documentary_source_json=json.dumps(source,ensure_ascii=False),documentary_definition=r['definition'],
+                documentary_source_json=json.dumps(sem_caminho_local({'source':source})['source'],ensure_ascii=False),documentary_definition=r['definition'],
                 documentary_scope_json=json.dumps(r.get('scope_details',{}),ensure_ascii=False),
                 source_account_code=r.get('source_account_code',r['account_code']),
                 account_code_kind=r.get('conta_code_kind','CVM_correspondence_reviewed'),

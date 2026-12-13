@@ -142,3 +142,15 @@ def test_validated_description_alias_preserves_concept_not_other_accounts(known,
     assert b['account_name']==('  SYNONYMOUS  defined total ' if normalization else 'Synonymous defined total')
     wrong=b|{'account_name':'Profit before tax, a different concept'}
     assert KnowledgeQuarters([a,wrong],docs([a,wrong]),docs([a,wrong])[-1],comparability_policy=policy).quarter(mapping,'2023-06-30').value is None
+
+
+def test_identity_does_not_depend_on_where_the_source_sits(tmp_path):
+    # achado 8 da auditoria de 08/12/2026 e M4 da revisão do PR 88: o caminho local da fonte não entra no digest, no id nem na linhagem
+    a, b = tmp_path / 'a', tmp_path / 'b'
+    a.mkdir(); b.mkdir()
+    sa, sb = DocumentaryAccounts(catalog(a)), DocumentaryAccounts(catalog(b))
+    assert sa.rows[0]['canonical_id'] == sb.rows[0]['canonical_id'] and sa.digest == sb.digest
+    assert sa.rows[0]['documentary_source_json'] == sb.rows[0]['documentary_source_json']
+    assert 'local_file' not in json.loads(sa.rows[0]['documentary_source_json'])
+    assert sa.source_paths != sb.source_paths  # o arquivo continua conferido pelo sha256 onde ele está
+    assert DocumentaryAccounts(catalog(a, value_original='-21')).digest != sa.digest
