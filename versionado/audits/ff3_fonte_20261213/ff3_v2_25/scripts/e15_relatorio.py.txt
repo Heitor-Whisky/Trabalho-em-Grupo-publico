@@ -1,0 +1,281 @@
+"""e15: gera o relatório da versão (RELATORIO_V<rótulo>.md) e LEIA_ME.md a partir das tabelas de dados/ (todos os
+números vêm dos dados). É o único script escrito por versão (texto do relatório); nomes de tabelas e rótulos vêm de versao.py. v2.23: PLANO_V2_23.md, DECLARACOES_V2_23.md
+(D65–D70). A igualdade entre as duas rodadas limpas fica em REPRODUCAO_V2_23.md e o congelamento em BASE_CONGELADA_V2_23.md. Dicionários impressos no texto são ordenados."""
+import json
+
+import polars as pl
+
+import comum as C
+from comum import BASE, FONTES, Etapa, hash_conteudo
+from versao import ARQ_ROTULO as _ARQ, PASTA as _PASTA, PLANO as _PLANO, R as _R, R_ANT as _R_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401
+
+META = ("classe_da_tabela", "criterio_evidencia_quantidade", "amostra", "ponderacao", "janela_passo1", "janela_passo2", "unidade", "inferencia")
+
+
+def md(df, fmt=None, max_linhas=None):
+    if max_linhas:
+        df = df.head(max_linhas)
+    fmt = fmt or {}
+
+    def f(c, x):
+        if x is None:
+            return ""
+        if isinstance(x, float):
+            return format(x, fmt.get(c, ".4f"))
+        return str(x).replace("|", "/").replace("\n", " ")
+    if df.height == 0:
+        return "_(nenhuma linha)_\n"
+    cab = "| " + " | ".join(df.columns) + " |\n|" + "|".join("---" for _ in df.columns) + "|\n"
+    return cab + "\n".join("| " + " | ".join(f(c, x) for c, x in zip(df.columns, r)) + " |" for r in df.iter_rows()) + "\n"
+
+
+def n(x):
+    return f"{int(x):,}".replace(",", ".")
+
+
+def main():
+    with Etapa(__file__) as E:
+        L, LA = E.ler_dado, E.ler_anterior
+        sem_meta = lambda df: df.select([c for c in df.columns if c not in META])
+        val = L(f"{_TAG}_validacoes_independentes")
+        cnt = {r: val.filter(pl.col("resultado") == r).height for r in ("atendido", "informativo", "nao_atendido", "sem_casos_testaveis")}
+        sct = val.filter(pl.col("resultado") == "sem_casos_testaveis").select("id", "requisito")
+        ac_p = FONTES / "aceite_unificacao.json"
+        ac = json.loads(E.ler_bytes(ac_p).decode("utf8")) if ac_p.exists() else {"resumo": {}, "aprovado": False}
+        ac_t = pl.DataFrame({"categoria": list(ac.get("resumo", {})), "saidas": list(ac.get("resumo", {}).values())}) if ac.get("resumo") else pl.DataFrame({"categoria": []})
+        integ = json.loads(E.ler_bytes(BASE / "fontes" / "integridade_inicial.json").decode("utf8"))
+        janela = pl.col("ano_mes").is_between(pl.lit(C.INICIO_PAINEL), pl.lit(C.FIM_PAINEL)) & pl.col("portfolio_principal").is_not_null()
+        kp = ["instrumento_raiz", "ano_mes"]
+        pn_ = L("ff3_painel_acoes").filter(janela)
+        # v2.24: na 2.23 a coluna "disponibilidade_historica" da 2.22 passou a "disponibilidade_temporal" (D66); só a leitura do relatório muda
+        pa_ = LA("ff3_painel_acoes", columns=kp + ["portfolio_principal", "w", "peso_totalmente_valido", "disponibilidade_temporal", "peso_com_disponibilidade_historica_comprovada",
+                                                  "sem_tesouraria_publicada"]).rename({"disponibilidade_temporal": "disponibilidade_historica"}).filter(janela)
+        pa_ = pa_.rename({c_: f"{c_}_{_TAG_ANT}" for c_ in pa_.columns if c_ not in kp})      # sufixo explícito (colunas que só existem na versão anterior)
+        jp = pn_.join(pa_, on=kp, how="left", suffix=f"_{_TAG_ANT}")
+        # ---- D65: mudança econômica (capa defasada com a bonificação registrada como aumento no FRE) ----
+        b52 = lambda f_: f_("acoes_docs_emitidas", columns=["company_id", "especie", "tipo_doc", "doc_id", "data_ref", "base_do_documento", "data_ref_efetiva", "emitidas"]).filter(
+            pl.col("base_do_documento") == "pre_evento_capa_defasada")
+        d65 = b52(L).join(b52(LA).select("company_id", "especie", "doc_id", pl.lit(True).alias("_ja")), on=["company_id", "especie", "doc_id"], how="left").filter(
+            pl.col("_ja").is_null()).drop("_ja").sort("company_id", "especie")
+        mudw = jp.filter(((pl.col("w") / pl.col(f"w_{_TAG_ANT}") - 1).abs() > 1e-12).fill_null(pl.col("w").is_null() != pl.col(f"w_{_TAG_ANT}").is_null())
+                         | (pl.col("portfolio_principal") != pl.col(f"portfolio_principal_{_TAG_ANT}")).fill_null(True)).select(
+            "ticker", "ano_mes", pl.col(f"portfolio_principal_{_TAG_ANT}"), "portfolio_principal", pl.col(f"w_{_TAG_ANT}"), "w", (pl.col("w") / pl.col(f"w_{_TAG_ANT}")).alias("razao_w")).sort("ano_mes", "ticker")
+        t3 = L("artigo_t3_premios").filter(pl.col("especificacao") == "principal_vw").select("desenho", "modelo", "premio", "media", "t_newey_west_lag4")
+        t3a = LA("artigo_t3_premios").filter(pl.col("especificacao") == "principal_vw").select("desenho", "modelo", "premio", pl.col("media").alias(f"media_{_TAG_ANT}"),
+                                                                                                 pl.col("t_newey_west_lag4").alias(f"tNW_{_TAG_ANT}"))
+        t3d = t3.join(t3a, on=["desenho", "modelo", "premio"], how="left").with_columns((pl.col("media") - pl.col(f"media_{_TAG_ANT}")).alias("diferenca_media")).sort("desenho", "modelo", "premio")
+        rob = lambda f_, t_: f_(f"{t_}_robustez").filter(pl.col("cenario").is_in(["principal", "principal_sem_evidencia_posterior", "principal_so_peso_valido"])).select(
+            "cenario", pl.col(f"SMB_{t_}_media").alias(f"SMB_{t_}"), pl.col(f"HML_{t_}_media").alias(f"HML_{t_}"))
+        rb = rob(L, _TAG).join(rob(LA, _TAG_ANT), on="cenario", how="left").sort("cenario")
+        # ---- D66: três dimensões ----
+        tri = pn_.group_by("tipo_de_peso", "disponibilidade_temporal", "completude_documental", "certificacao_final").agg(pl.len().alias("posicoes")).sort(
+            "tipo_de_peso", "disponibilidade_temporal", "completude_documental", "certificacao_final")
+        rev = jp.filter(pl.col(f"disponibilidade_historica_{_TAG_ANT}") == "comprovacao_contemporanea", pl.col(f"sem_tesouraria_publicada_{_TAG_ANT}").fill_null(False)).group_by(
+            "disponibilidade_temporal", "completude_documental", "certificacao_final").agg(pl.len().alias("posicoes")).sort("posicoes", descending=True)
+        comp_t = pl.concat([pn_.group_by(pl.col(f"completude_{t_}_{s_}").alias("situacao")).agg(pl.len().alias("posicoes")).with_columns(pl.lit(f"{t_} {s_}").alias("componente"))
+                            for t_ in ("emitidas", "tesouraria") for s_ in ("ON", "PN")], how="vertical").select("componente", "situacao", "posicoes").sort("componente", "situacao")
+        mapa = jp.group_by(pl.col(f"disponibilidade_historica_{_TAG_ANT}").alias(f"classe_{_TAG_ANT}"), "disponibilidade_temporal", "completude_documental").agg(
+            pl.len().alias("posicoes")).sort(f"classe_{_TAG_ANT}", "disponibilidade_temporal", "completude_documental")
+        cert = pl.DataFrame({"marca": ["peso totalmente válido", "válido com a informação da data", f"certificação final ({_R_ANT}: disponibilidade histórica comprovada)"],
+                             _TAG_ANT: [int(jp[f"peso_totalmente_valido_{_TAG_ANT}"].fill_null(False).sum()), None,
+                                        int(jp[f"peso_com_disponibilidade_historica_comprovada_{_TAG_ANT}"].fill_null(False).sum())],
+                             _TAG: [int(pn_["peso_totalmente_valido"].fill_null(False).sum()), int(pn_["peso_valido_com_informacao_da_data"].fill_null(False).sum()),
+                                    int(pn_["peso_com_disponibilidade_historica_comprovada"].fill_null(False).sum())]})
+        # ---- D67: cobertura do H32 ----
+        h32 = val.filter(pl.col("id") == "H32").select("resultado", "n_total", "n_excecoes", "detalhe")
+        grp = pl.DataFrame([{"grupo": g_.split("=")[0].strip(), "componentes": int(g_.split("=")[1])} for g_ in (h32["detalhe"][0].split("| grupos: ")[-1].split(";") if h32.height else [])])
+        # ---- D68/D69: tipos de peso e carteira-mês ----
+        tipos = pn_.group_by("tipo_de_peso").agg(pl.len().alias("posicoes"), pl.col("w").is_null().cast(pl.Int64).sort().sum().alias("w_nulo"), pl.col("w").sort().sum().alias("soma_w")).with_columns(
+            (pl.col("soma_w") / pl.col("soma_w").sort().sum()).alias("fracao_da_soma_w_2x3")).sort("tipo_de_peso")
+        qm = L("qualidade_por_carteira_mes")
+        qmc = qm.filter(pl.col("carteira") != "todas")
+        dist = qmc.group_by("carteira").agg(pl.len().alias("carteiras_mes"), pl.col("fracao_posicoes_peso_com_disponibilidade_historica_comprovada_sobre_2x3").min().alias("fracao_cert_min"),
+                                           pl.col("fracao_posicoes_peso_com_disponibilidade_historica_comprovada_sobre_2x3").median().alias("fracao_cert_mediana"),
+                                           pl.col("fracao_w_peso_com_disponibilidade_historica_comprovada_sobre_w_2x3").min().alias("fracao_w_cert_min"),
+                                           pl.col("fracao_w_peso_com_disponibilidade_historica_comprovada_sobre_w_2x3").median().alias("fracao_w_cert_mediana")).sort("carteira")
+        QM = __import__("qualidade_peso")
+        tot_ = L("qualidade_por_ano_carteira").filter(pl.col("ano_formacao") == "todos", pl.col("carteira") == "todas")
+        mot = pl.DataFrame([{"motivo": m_, "posicoes_sobreposto": int(tot_[f"posicoes_motivo_sobreposto_{m_}"][0]) if m_ != "outro" else None,
+                             "posicoes_principal": int(tot_[f"posicoes_motivo_principal_{m_}"][0]),
+                             "soma_w_principal": float(tot_[f"soma_w_motivo_principal_{m_}"][0])} for m_ in QM.MOTIVOS + ("outro",)])
+        # ---- pendências ----
+        rx = "^N(10|10b|11|13|13b|15|16|25|27|28|29|30|31)_"
+        pend_q = L(f"{_TAG}_pendencias").filter(pl.col("id").str.contains(rx)).select("id", "posicoes_mes", "empresas", "peso_relativo_na_carteira_medio").sort("id")
+        pend_qa = LA(f"{_TAG_ANT}_pendencias").filter(pl.col("id").str.contains("^N(10|10b|11|13|13b|15|16|25|27|28|29|30)_")).select(
+            "id", pl.col("posicoes_mes").alias(f"posicoes_mes_{_TAG_ANT}"))
+        tv = val.filter(pl.col("id").is_in(["H26", "H26b", "H27", "H29", "H30", "H31", "H32", "H33", "H34", "H35", "H36"])).select(
+            "id", "resultado", "n_total", "n_excecoes", pl.col("detalhe").str.slice(0, 200)).sort("id")
+        # ---- preservação: hash de conteúdo bit a bit por tabela (colunas comuns) ----
+        DEMO = [("ff3_painel_acoes", ["instrumento_raiz", "ano_mes", "company_id", "ticker", "portfolio_principal", "ret_m_ajustado", "ret_m_patrimonio", "w", "peso_documental",
+                                      "status_mes", "base_do_peso"]),
+                ("capitalizacao_documental", ["company_id", "ano_mes", "finalidade", "emitidas_ON", "emitidas_PN", "tes_ON", "tes_PN", "circ_ON", "circ_PN", "me_documental",
+                                              "estado_ON", "estado_PN", "doc_ON", "doc_PN", "tes_doc_ON", "tes_doc_PN"]),
+                ("ff3_classificacao", None), ("ff3_carteiras_mensais", None), ("amostra_principal", None), ("painel_estimacao", None),
+                ("artigo_t2_ajuste_apreamento", None), ("artigo_t3_premios", None), ("fm_carteiras_premios", None)]
+        dl = []
+        for nome_, cols_ in DEMO:
+            a_, b_ = LA(nome_, columns=cols_) if cols_ else LA(nome_), L(nome_, columns=cols_) if cols_ else L(nome_)
+            comuns_ = sorted(set(a_.columns) & set(b_.columns))
+            dl.append({"tabela": nome_, "colunas_comparadas": len(comuns_), "linhas_" + _TAG_ANT: a_.height, "linhas_" + _TAG: b_.height,
+                       "conteudo_identico_bit_a_bit": hash_conteudo(a_.select(comuns_), exato=True) == hash_conteudo(b_.select(comuns_), exato=True),
+                       "igual_a_12_algarismos": hash_conteudo(a_.select(comuns_)) == hash_conteudo(b_.select(comuns_))})
+        demo = pl.DataFrame(dl)
+        kq, vq = ["company_id", "ano_mes", "finalidade"], ["circ_ON", "circ_PN", "me_documental"]
+        dq = L("capitalizacao_documental", columns=kq + vq).join(LA("capitalizacao_documental", columns=kq + vq), on=kq, how="full", coalesce=True, suffix=f"_{_TAG_ANT}").filter(
+            pl.any_horizontal([pl.col(c_).ne_missing(pl.col(f"{c_}_{_TAG_ANT}")) for c_ in vq])).sort(kq)
+        pk = BASE.parent / C.PACOTE_ACADEMICO / "hash_conteudo.json"
+        pka = BASE.parent / f"ff3_v3_{int(C.PACOTE_ACADEMICO.split('_')[-1]) - 1}" / "hash_conteudo.json"
+        dif_pac = "—"
+        if pk.exists() and pka.exists():
+            hn = json.loads(E.ler_bytes(pk).decode("utf8"))["hash_conteudo"]
+            ha = json.loads(E.ler_bytes(pka).decode("utf8"))["hash_conteudo"]
+            nm_ = lambda k_: k_.replace(_TAG, "vXX").replace(_TAG_ANT, "vXX")
+            hn, ha = {nm_(k_): v_ for k_, v_ in hn.items()}, {nm_(k_): v_ for k_, v_ in ha.items()}
+            dif_pac = (f"{sum(1 for k_ in ha if k_ in hn and ha[k_] == hn[k_])} de {len(ha)} tabelas idênticas; diferentes: "
+                       f"{', '.join(sorted(k_ for k_ in ha if k_ in hn and ha[k_] != hn[k_])) or 'nenhuma'}; novas: {', '.join(sorted(set(hn) - set(ha))) or 'nenhuma'}")
+        pend = L(f"{_TAG}_pendencias").sort(["posicoes_mes", "id"], descending=[True, False]).select("id", "posicoes_mes", "empresas", "peso_relativo_na_carteira_medio").head(14)
+        R = f"""# Relatório da {_R} — base FF3 Brasil (fechamento e congelamento)
+
+Plano: `../{_PLANO}`. Declarações fixadas antes das mudanças: `DECLARACOES_V2_23.md` (D65–D70), com os desvios datados no fim. Rodada só da base: o artigo não foi
+redigido nem alterado.
+
+**Mantidos:**
+- universo, janela jul/2011–jun/2026 e observações recuperadas;
+- principal retrospectiva e sensibilidades.
+
+Nenhuma regra é escolhida por número de testes aprovados, correlação ou significância. Todos os números são lidos das tabelas da rodada.
+
+## 1. Conclusão
+
+**Testes independentes:** {cnt['atendido']} atendidos, {cnt['informativo']} informativos, {cnt['sem_casos_testaveis']} sem casos testáveis, {cnt['nao_atendido']} não atendidos.
+**Testes aprovados não equivalem à validação integral da base, que não é declarada.** Nenhuma afirmação de significância é feita.
+
+**Mudanças:**
+- **D65 (mudança econômica):** capa defasada com a bonificação registrada como aumento no FRE (ALUP11 2T23). Ver a seção 2.
+- **D66:** disponibilidade temporal, completude documental e certificação final separadas.
+- **D67:** identidade documental estável e cobertura do H32–H34.
+- **D68:** tipos de peso.
+- **D69:** cobertura por carteira-mês.
+- **D70:** congelamento (`BASE_CONGELADA_V2_23.md`).
+
+## 2. Mudança econômica (D65)
+
+**Documentos que passam à base pré-evento (capa defasada):**
+
+{md(d65, fmt={"emitidas": ".0f"})}
+**Posições da 2×3 com peso ou carteira alterados:**
+
+{md(mudw, fmt={f"w_{_TAG_ANT}": ".4e", "w": ".4e", "razao_w": ".6f"})}
+**Prêmios nas carteiras (VW, desenhos A/B/C), recalculados:**
+
+{md(t3d, fmt={"diferenca_media": ".2e"})}
+**Fatores (média de SMB e HML) por cenário:**
+
+{md(rb, fmt={c_: ".6f" for c_ in rb.columns if c_ != "cenario"})}
+## 3. Disponibilidade temporal, completude documental e certificação final (D66)
+
+{md(tri)}
+**As posições "comprovação contemporânea" da {_R_ANT} sem tesouraria publicada, na {_R}:**
+
+{md(rev)}
+**Completude por componente** (PN zerada e classe inexistente = não aplicável):
+
+{md(comp_t)}
+**Mapeamento da classe da {_R_ANT} para as novas dimensões:**
+
+{md(mapa)}
+**Marcas:**
+
+{md(cert)}
+## 4. Identidade documental e cobertura dos testes (D67)
+
+{md(h32.select("resultado", "n_total", "n_excecoes"))}
+{md(grp)}
+## 5. Tipos de peso (D68)
+
+{md(tipos, fmt={"soma_w": ".4e"})}
+## 6. Cobertura por carteira-mês (D69)
+
+`qualidade_por_carteira_mes` (cada carteira-mês e o total do mês). Distribuição da fração certificada, por posições e por peso:
+
+{md(dist)}
+**Motivos de não certificação na 2×3:** os sobrepostos não somam; os principais somam as não certificadas.
+
+{md(mot, fmt={"soma_w_principal": ".4e"})}
+## 7. Preservação frente à {_R_ANT}
+
+Hash de conteúdo das colunas comuns:
+
+{md(demo)}
+**Requisições com quantidade ou valor de mercado alterado:** {dq.height}.
+
+{md(dq, fmt={c_: ".4e" for c_ in dq.columns if c_.startswith(("circ", "me_"))}, max_linhas=20)}
+**Pacote {C.PACOTE_ACADEMICO} × anterior (hash de conteúdo por tabela):** {dif_pac}.
+
+## 8. Verificações
+
+{md(tv)}
+**Testes sem casos testáveis:**
+
+{md(sct)}
+**Pendências ({_R_ANT} × {_R}):**
+
+{md(pend_q.join(pend_qa, on="id", how="left"))}
+## 9. Limitações documentadas
+
+| Caso | Situação | Consequência |
+|---|---|---|
+| ITR/DFP fora dos 80% da exposição (D51) | coleta não feita (depende de autorização) | documento defasado (N10) |
+| D14 inferida nos ITR coletados | sem leitura | tesouraria incerta (N27) |
+| tesourarias LLIS e EALT | sem quantidade na data | N27, fora do peso totalmente válido |
+| IGTI11 (DFP 2023) | documentos divergem | D14 inferida |
+| N28 residual | sem documento vizinho que reconcilie | fora do peso totalmente válido |
+| aumentos depois do FRE 2022 | limitação do formato do FRE | N25 |
+| certificação histórica | cobre o mês do peso, não os documentos da formação, preços ou eventos | não é validação histórica integral |
+
+**Pendências por exposição:**
+
+{md(pend)}
+## 10. Desvios e decisões
+
+1. **Aceite da abertura:** **{'aprovado' if ac.get('aprovado') else 'NÃO aprovado'}**.
+
+{md(ac_t)}
+2. Os demais desvios estão em `DECLARACOES_V2_23.md`.
+
+## 11. Reprodução, integridade e congelamento
+
+- `e00` congelou o SHA-256 de {n(integ['n_arquivos'])} arquivos das versões protegidas; `e98` repete e falha em qualquer diferença.
+- Duas rodadas limpas: `REPRODUCAO_V2_23.md`.
+- Congelamento da base (D70): `BASE_CONGELADA_V2_23.md` e `congelamento_v2_23.json`, gravados depois da segunda rodada limpa.
+"""
+        E.gravar_texto(R, BASE / f"RELATORIO_V{_ARQ}.md")
+        LEIA = f"""# {_PASTA} — LEIA_ME
+
+Base Fama–French de 3 fatores para o Brasil, versão {_R[1:]} — **versão congelada para o trabalho** (principal retrospectiva e sensibilidades; ver
+`BASE_CONGELADA_V2_23.md`). **Não é declarada integralmente validada:** leia `RELATORIO_V{_ARQ}.md`, `DECLARACOES_V2_23.md` e `../{_PLANO}`.
+O pacote acadêmico está em `../{C.PACOTE_ACADEMICO}` (`ff3_v3_0` a `ff3_v3_9` ficam congelados).
+
+| O quê | Onde |
+|---|---|
+| Qualidade por posição, ano/carteira e carteira-mês | `dados/qualidade_posicoes_2x3`, `dados/qualidade_por_ano_carteira`, `dados/qualidade_por_carteira_mes` (também no pacote) |
+| Três dimensões | `disponibilidade_temporal`, `completude_documental`, `certificacao_final` (e motivos) |
+| Variantes de quantidade | `variantes/contemporanea`, `variantes/retrospectiva_sem_coleta_enet`, `variantes/retrospectiva_so_documentadas` |
+| Dicionário | `saida/dicionario_de_dados.csv` |
+| Testes | `dados/{_TAG}_validacoes_independentes`, `scripts/tests`, `fontes/aceite_unificacao.json` |
+
+## Como reproduzir
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+cd {_PASTA}\\scripts
+python run_all.py
+python -m pytest -q tests
+```
+"""
+        E.gravar_texto(LEIA, BASE / "LEIA_ME.md")
+        print("relatório:", len(R), "caracteres")
+
+
+if __name__ == "__main__":
+    main()

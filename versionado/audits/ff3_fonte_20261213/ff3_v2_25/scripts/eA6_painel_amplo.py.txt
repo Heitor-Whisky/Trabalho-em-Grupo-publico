@@ -1,0 +1,207 @@
+"""eA6: PAINEL AMPLO de retornos individuais (sem nenhuma exigência contábil, de capitalização, liquidez ou formação), jul/2011 a jun/2026.
+
+Unidade: cadeia de instrumento (instrumento_raiz, com sucessões documentadas) x mês, a partir de retorno_mensal (e06), para TODOS os instrumentos da base mestre.
+Regras pré-registradas (PLANO_V2_5.md):
+  * mês sem negociação = NÃO observado (retorno nulo, tipo 'sem_negociacao'); a convenção NEFIN (retorno 0) não é usada aqui;
+  * cada observação tem o intervalo exato que o retorno cobre: data_inicio = último pregão da cadeia ANTES do primeiro pregão do mês (ou o primeiro pregão, se a cadeia começa no mês),
+    data_fim = último pregão do mês; tipo_intervalo: mensal (início no mês anterior), parcial_inicio (cadeia começa no mês), parcial_fim (cadeia encerra no mês antes do fim do mês
+    do mercado), plurimensal (início antes do mês anterior: hiato); só 'mensal' entra nas regressões principais;
+  * fatores do NEFIN compostos no MESMO intervalo (dias de mercado em (data_inicio, data_fim]): Mkt = Rm − Rf compostos, SMB e HML compostos, Rf composto;
+  * retorno parcial de série encerrada no mês sem destino (ret_m_parcial_ate_ultimo_pregao) entra como parcial_fim, nunca certificado; meses de política de OPA (caixa, recebível)
+    sem negociação ficam fora do painel; quando a ação CONTINUA negociando no mês do leilão ou depois dele (sobra pós-OPA), vale o retorno de MERCADO do mês (diário composto),
+    com fonte_retorno_painel_amplo e status_mes_2x3 registrados (a política de adesão continua só na 2x3);
+  * painel POR EMPRESA exclui os meses em que a cadeia já detinha, no início do mês, instrumento de OUTRA empresa (incorporação: o retorno é o da adquirente); o mês da troca fica;
+  * representação por empresa: por ano de vigência (jul/t a jun/t+1), a cadeia de MAIOR volume negociado nos 12 meses até jun/t (desempate: ticker) — retorno sempre dentro da cadeia;
+    v2.7: empresa sem esse histórico (estreia) — maior volume 010 no PRIMEIRO pregão da empresa no ano (só informação disponível na decisão; PLANO_V2_7.md, regra 2).
+  * v2.8: intervalo de um único preço = sem_intervalo_calculavel (R2); representante só para intervalo iniciado com a escolha já conhecida (R4).
+Saídas (dados/): painel_amplo_mensal (todas as cadeias), painel_amplo_por_empresa (uma cadeia por empresa-ano), classe_representativa, classe_representativa_estreia,
+painel_por_empresa_antes_da_decisao
+"""
+import polars as pl
+
+from comum import NEFIN, Etapa
+
+INI, FIM = "2011-07", "2026-06"
+
+
+def fatores_intervalo(nef, iv):
+    """Compõe os fatores diários do NEFIN nos dias (data_inicio, data_fim] de cada intervalo (via somas cumulativas de log)."""
+    n = nef.sort("data").with_columns((pl.col("Rm_minus_Rf") + pl.col("Risk_Free")).alias("Rm"))
+    n = n.with_columns(*[(1 + pl.col(c)).log().cum_sum().alias(f"_c_{c}") for c in ("Rm", "Risk_Free", "SMB", "HML")])
+    base = n.select("data", *[f"_c_{c}" for c in ("Rm", "Risk_Free", "SMB", "HML")])
+    a = iv.sort("data_inicio").join_asof(base.rename({"data": "_d0"}), left_on="data_inicio", right_on="_d0", strategy="backward")
+    a = a.rename({f"_c_{c}": f"_a_{c}" for c in ("Rm", "Risk_Free", "SMB", "HML")})
+    a = a.sort("data_fim").join_asof(base.rename({"data": "_d1"}), left_on="data_fim", right_on="_d1", strategy="backward")
+    ok = (pl.col("_d1") == pl.col("data_fim")) & (pl.col("_d0") == pl.col("data_inicio"))       # NEFIN tem os dois extremos (senão: fator nulo)
+    f = lambda c: pl.when(ok).then((pl.col(f"_c_{c}") - pl.col(f"_a_{c}")).exp() - 1)
+    a = a.with_columns(f("Rm").alias("Rm_int"), f("Risk_Free").alias("Rf_int"), f("SMB").alias("SMB_int"), f("HML").alias("HML_int"))
+    return a.with_columns((pl.col("Rm_int") - pl.col("Rf_int")).alias("Mkt_int")).drop([c for c in a.columns if c.startswith("_")])
+
+
+def main():
+    with Etapa(__file__) as E:
+        rm = E.ler_dado("retorno_mensal")
+        ins = E.ler_dado("instrumentos").select("instrumento_id", "company_id", "classe", "ticker")
+        cal = E.ler_dado("calendario_pregoes")
+        nef = E.ler_csv(NEFIN).select(pl.col("Date").str.to_date().alias("data"), "Rm_minus_Rf", "SMB", "HML", "Risk_Free")
+        fim_mes_mercado = cal.group_by("ano_mes").agg(pl.col("data").max().alias("ultimo_pregao_mercado"))
+        r = rm.join(ins.rename({"instrumento_id": "instrumento_raiz", "ticker": "ticker_raiz", "classe": "classe_raiz"}), on="instrumento_raiz", how="left").sort("instrumento_raiz", "ano_mes")
+        politica = ["recebivel_opa", "caixa_opa_rf", "caixa_opa_sem_rf_no_nefin"]
+        # meses de política de OPA da 2x3 (leilão aderente, caixa, recebível) em que a ação CONTINUOU negociando: no painel amplo vale o retorno de MERCADO
+        # (produto de 1 + ret_patrimonio diário do instrumento no mês); a política de adesão é escolha de carteira, não ausência de negociação
+        rd = E.ler_dado("retorno_diario", columns=["instrumento_id", "data", "ret_patrimonio", "marca_ret", "volume_rs"]).with_columns(pl.col("data").dt.strftime("%Y-%m").alias("ano_mes"))
+        dm = rd.group_by(pl.col("instrumento_id").alias("_inst_mes"), "ano_mes").agg(
+            pl.len().alias("_dias"), pl.col("data").min().alias("_pri"), pl.col("data").max().alias("_ult"), pl.col("volume_rs").sort().sum().alias("_vol"),
+            pl.when(pl.col("ret_patrimonio").null_count() == 0).then((1 + pl.col("ret_patrimonio")).sort().product() - 1).alias("_ret"),
+            ((pl.col("marca_ret").fill_null("") != "").sort().sum() == 0).alias("_sem_marca"))
+        ult_ins = E.ler_dado("instrumentos").select(pl.col("instrumento_id").alias("_inst_mes"), pl.col("ultimo_pregao").alias("_ult_ins"))
+        pol_merc = pl.col("status_mes").is_in(politica + ["leilao_opa_aderente"]) & pl.col("_dias").is_not_null()
+        # instrumento que a cadeia detinha no mês (sucessão: o do fim do mês anterior), não necessariamente a raiz
+        r = r.with_columns(pl.coalesce(pl.col("instrumento_no_fim_do_mes"), pl.col("instrumento_no_fim_do_mes").shift(1).forward_fill().over("instrumento_raiz"), pl.col("instrumento_raiz"))
+                           .alias("_inst_mes"))
+        r_cad = r.select("instrumento_raiz", "company_id", "ano_mes", pl.col("_inst_mes").alias("_inst_cad"))      # instrumento detido pela cadeia no mês (regra de estreia)
+        r = r.join(dm, on=["_inst_mes", "ano_mes"], how="left").join(ult_ins, on="_inst_mes", how="left")
+        r = r.with_columns(pl.when(pol_merc).then(pl.lit("mercado_diario_em_mes_de_politica_opa_da_2x3")).alias("fonte_retorno_painel_amplo"),
+                           pl.when(pol_merc).then(pl.col("status_mes")).alias("status_mes_2x3"))
+        r = r.with_columns(
+            pl.when(pol_merc).then(pl.col("_dias")).otherwise(pl.col("dias_negociados")).alias("dias_negociados"),
+            pl.when(pol_merc).then(pl.col("_pri")).otherwise(pl.col("primeiro_pregao_mes")).alias("primeiro_pregao_mes"),
+            pl.when(pol_merc).then(pl.col("_ult")).otherwise(pl.col("ultimo_pregao_mes")).alias("ultimo_pregao_mes"),
+            pl.when(pol_merc).then(pl.col("_vol")).otherwise(pl.col("volume_rs_mes")).alias("volume_rs_mes"),
+            pl.when(pol_merc).then(pl.col("_ret")).otherwise(pl.col("ret_m_patrimonio")).alias("ret_m_patrimonio"),
+            pl.when(pol_merc).then(pl.col("_sem_marca") & pl.col("_ret").is_not_null()).otherwise(pl.col("retorno_patrimonial_verificado")).alias("retorno_patrimonial_verificado"),
+            pl.when(pol_merc & (pl.col("_ult") == pl.col("_ult_ins"))).then(pl.lit("encerrada_no_mes_apos_politica_opa"))
+            .when(pol_merc).then(pl.lit("negociado_em_mes_de_politica_opa")).otherwise(pl.col("status_mes")).alias("status_mes"))
+        r = r.with_columns(pl.when(pl.col("status_mes") == "encerrada_no_mes_apos_politica_opa").then(pl.col("ret_m_patrimonio")).otherwise(pl.col("ret_m_parcial_ate_ultimo_pregao"))
+                           .alias("ret_m_parcial_ate_ultimo_pregao"))
+        r = r.drop("_dias", "_pri", "_ult", "_vol", "_ret", "_sem_marca", "_ult_ins", "_inst_mes")
+        r = r.filter(~pl.col("status_mes").is_in(politica))
+        neg = pl.col("dias_negociados") > 0
+        # data_inicio = último pregão da cadeia antes do mês (último 'ultimo_pregao_mes' anterior com negociação)
+        r = r.with_columns(pl.when(neg).then(pl.col("ultimo_pregao_mes")).alias("_u"))
+        r = r.with_columns(pl.col("_u").shift().forward_fill().over("instrumento_raiz").alias("ultimo_pregao_antes"))
+        r = r.join(fim_mes_mercado, on="ano_mes", how="left")
+        mprev = pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("-1mo").dt.strftime("%Y-%m")
+        encerra = pl.col("status_mes").str.starts_with("encerrada_no_mes") | (pl.col("status_mes") == "leilao_opa_aderente")
+        r = r.with_columns(
+            pl.when(~neg).then(None).when(pl.col("ultimo_pregao_antes").is_null()).then(pl.col("primeiro_pregao_mes")).otherwise(pl.col("ultimo_pregao_antes")).alias("data_inicio"),
+            pl.when(neg).then(pl.col("ultimo_pregao_mes")).alias("data_fim"))
+        r = r.with_columns(
+            pl.when(~neg).then(pl.lit("sem_negociacao"))
+            # v2.8 (R2): início igual ao fim (um único preço) não é intervalo: o preço fica na base mestre, o retorno é nulo (nunca zero)
+            .when(pl.col("ultimo_pregao_antes").is_null() & (pl.col("primeiro_pregao_mes") == pl.col("ultimo_pregao_mes"))).then(pl.lit("sem_intervalo_calculavel"))
+            .when(pl.col("ultimo_pregao_antes").is_null()).then(pl.lit("parcial_inicio"))
+            .when(pl.col("ultimo_pregao_antes").dt.strftime("%Y-%m") < mprev).then(pl.lit("plurimensal"))
+            .when(encerra & (pl.col("ultimo_pregao_mes") < pl.col("ultimo_pregao_mercado"))).then(pl.lit("parcial_fim"))
+            .otherwise(pl.lit("mensal")).alias("tipo_intervalo"))
+        # retorno observado: o da cadeia; série encerrada no mês sem destino usa o retorno até o último pregão (parcial, nunca certificado)
+        r = r.with_columns(pl.when(pl.col("tipo_intervalo").is_in(["sem_negociacao", "sem_intervalo_calculavel"])).then(None)
+                           .when(pl.col("status_mes").str.starts_with("encerrada_no_mes")).then(pl.col("ret_m_parcial_ate_ultimo_pregao"))
+                           .otherwise(pl.col("ret_m_patrimonio")).alias("ret"),
+                           pl.when(pl.col("status_mes").str.starts_with("encerrada_no_mes") | (pl.col("tipo_intervalo") == "sem_negociacao")).then(False)
+                           .otherwise(pl.col("retorno_patrimonial_verificado").fill_null(False)).alias("retorno_patrimonial_verificado"))
+        # v2.5: depois de uma sucessão para papel de OUTRA empresa (incorporação: AEDU3 -> KROT3), a cadeia passa a carregar o retorno da adquirente; no painel POR EMPRESA
+        # isso contaria o mesmo retorno duas vezes. Marca: instrumento detido no INÍCIO do mês (fim do mês anterior) pertence a outra empresa
+        cia_inst = E.ler_dado("instrumentos").select(pl.col("instrumento_id").alias("instrumento_no_fim_do_mes"), pl.col("company_id").alias("_cia_inst"))
+        r = r.join(cia_inst, on="instrumento_no_fim_do_mes", how="left").sort("instrumento_raiz", "ano_mes")
+        r = r.with_columns(pl.col("_cia_inst").shift().forward_fill().over("instrumento_raiz").alias("_cia_ini"))
+        r = r.with_columns((pl.col("_cia_ini").is_not_null() & (pl.col("_cia_ini") != pl.col("company_id"))).alias("cadeia_em_instrumento_de_outra_empresa")).drop("_cia_inst", "_cia_ini")
+        r = r.filter(pl.col("ano_mes") >= INI, pl.col("ano_mes") <= FIM)
+        iv = r.filter(pl.col("data_inicio").is_not_null()).select("instrumento_raiz", "ano_mes", "data_inicio", "data_fim").unique()
+        fi = fatores_intervalo(nef, iv)
+        r = r.join(fi, on=["instrumento_raiz", "ano_mes", "data_inicio", "data_fim"], how="left")
+        # dias de mercado no intervalo
+        cal_i = cal.select("data").with_row_index("_i")
+        r = r.join(cal_i.rename({"data": "data_inicio", "_i": "_i0"}), on="data_inicio", how="left").join(cal_i.rename({"data": "data_fim", "_i": "_i1"}), on="data_fim", how="left")
+        r = r.with_columns((pl.col("_i1") - pl.col("_i0")).alias("pregoes_de_mercado_no_intervalo")).drop("_i0", "_i1")
+        r = r.with_columns(((pl.col("tipo_intervalo") == "mensal") & pl.col("ret").is_not_null() & pl.col("Mkt_int").is_not_null()).alias("observacao_mensal_valida"))
+        cols = ["instrumento_raiz", "ticker_raiz", "company_id", "classe_raiz", "ano_mes", "ticker_no_fim_do_mes", "status_mes", "tipo_intervalo", "data_inicio", "data_fim", "pregoes_de_mercado_no_intervalo",
+                "dias_negociados", "ret", "ret_m_ajustado", "retorno_patrimonial_verificado", "ind_identidade", "ind_eventos", "ind_proventos", "ind_direitos", "ind_valoracao_contemporanea",
+                "ret_m_entrega_retrospectiva", "motivo_falha", "dias_provento_nao_registrado", "dias_evento_inferido", "dias_salto_residual",
+                "dias_marca_X_nao_interpretada", "marca_juncao", "volume_rs_mes", "dias_com_preco_fora_do_010", "fonte_retorno_painel_amplo", "status_mes_2x3", "cadeia_em_instrumento_de_outra_empresa", "Rf_int", "Mkt_int", "SMB_int", "HML_int", "observacao_mensal_valida"]
+        # v2.11 (T4.1): mês sem observação verificável (sem negociação, encerrada, política) não tem indicadores verdadeiros
+        sem_obs = pl.col("ret").is_null()
+        r = r.with_columns(*[pl.when(sem_obs).then(None).otherwise(pl.col(c)).alias(c) for c in ("ind_identidade", "ind_eventos", "ind_proventos", "ind_valoracao_contemporanea", "ind_direitos")],
+                           # v2.11 (T3.2): variante retrospectiva (aproximada) só nos meses mensais/plurimensais da cadeia; nos demais tipos segue o observado
+                           pl.when(pl.col("tipo_intervalo").is_in(["sem_negociacao", "sem_intervalo_calculavel"]) | pl.col("status_mes").str.starts_with("encerrada_no_mes")).then(None)
+                           .otherwise(pl.col("ret_m_entrega_retrospectiva")).alias("ret_m_entrega_retrospectiva"))
+        painel = r.select([c for c in cols if c in r.columns]).sort("company_id", "instrumento_raiz", "ano_mes")
+        # v2.11 (T3.1): intervalos estritos de entrega valorada depois do pregão do ex, com os fatores do NEFIN compostos nas MESMAS datas
+        ie = E.ler_dado("intervalos_entrega_estrito")
+        if ie.height:
+            ief = fatores_intervalo(nef, ie.select("instrumento_id", "data_inicio", "data_fim").unique())
+            ie = ie.join(ief, on=["instrumento_id", "data_inicio", "data_fim"], how="left")
+        E.gravar(ie, "intervalos_entrega_estrito_nefin")
+        E.gravar(painel, "painel_amplo_mensal")
+        # classe representativa por empresa e ano de vigência (volume dos 12 meses até jun/t)
+        v = rm.join(ins.rename({"instrumento_id": "instrumento_raiz", "ticker": "ticker_raiz"}), on="instrumento_raiz", how="left").with_columns(
+            pl.when(pl.col("ano_mes").str.slice(5, 2) >= "07").then(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32) + 1).otherwise(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32)).alias("ano_vigencia_seguinte"))
+        # v2.6: o critério usa o volume do mercado à vista (010), como na v2.5; o leilão (017) de uma OPA ou o fracionário não definem a classe representativa
+        vol = v.group_by("company_id", "instrumento_raiz", "ticker_raiz", pl.col("ano_vigencia_seguinte").alias("ano_vigencia")).agg(pl.col("volume_rs_mes_010").sort().sum().alias("volume_12m"))
+        # candidatas do ano de vigência: cadeias da empresa presentes no ano
+        v2 = v.with_columns(pl.when(pl.col("ano_mes").str.slice(5, 2) >= "07").then(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32)).otherwise(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32) - 1).alias("ano_vigencia"))
+        vol_proprio = v2.group_by("company_id", "instrumento_raiz", "ticker_raiz", "ano_vigencia").agg(pl.col("volume_rs_mes_010").sort().sum().alias("volume_no_ano"))
+        cand = vol_proprio.join(vol, on=["company_id", "instrumento_raiz", "ticker_raiz", "ano_vigencia"], how="left").with_columns(pl.col("volume_12m").fill_null(0.0))
+        cand = cand.with_columns((pl.col("volume_12m") > 0).any().over("company_id", "ano_vigencia").alias("_tem_hist"))
+        # v2.7 (PLANO_V2_7.md, regra 2): empresa SEM volume nos 12 meses até 30/jun (estreia no ano) — a decisão usa só o que se sabe no PRIMEIRO pregão da empresa no
+        # ano de vigência (mercado à vista 010): a cadeia de maior volume em R$ NESSE DIA, entre as que negociaram nesse dia (empate: ticker); fixa até 30/jun.
+        # A v2.6 usava o volume de TODO o ano de vigência (informação futura); esse critério antigo é recalculado só para medir o impacto (classe_representativa_estreia).
+        # Empresa sem nenhum negócio no 010 no ano: nenhuma informação de volume — ordem do ticker (como no empate da v2.6, em que todas tinham volume 0).
+        rdv = E.ler_dado("retorno_diario", columns=["instrumento_id", "data", "mercado_do_preco", "company_id", "volume_rs"]).filter(
+            pl.col("mercado_do_preco") == "vista_010", pl.col("volume_rs") > 0).with_columns(pl.col("data").dt.strftime("%Y-%m").alias("ano_mes"))
+        mp = r_cad.select("instrumento_raiz", pl.col("company_id").alias("_cia_cadeia"), "ano_mes", pl.col("_inst_cad").alias("instrumento_id")).unique()
+        d = rdv.join(mp, on=["instrumento_id", "ano_mes"], how="inner").filter(pl.col("company_id") == pl.col("_cia_cadeia")).drop("_cia_cadeia")
+        d = d.with_columns(pl.when(pl.col("ano_mes").str.slice(5, 2) >= "07").then(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32)).otherwise(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32) - 1).alias("ano_vigencia"))
+        d = d.join(cand.filter(~pl.col("_tem_hist")).select("company_id", "ano_vigencia").unique(), on=["company_id", "ano_vigencia"], how="inner")
+        d1 = d.with_columns(pl.col("data").min().over("company_id", "ano_vigencia").alias("data_decisao_estreia")).filter(pl.col("data") == pl.col("data_decisao_estreia"))
+        d1 = d1.group_by("company_id", "ano_vigencia", "instrumento_raiz", "data_decisao_estreia").agg(pl.col("volume_rs").sort().sum().alias("volume_dia_decisao"))
+        d1 = d1.with_columns(pl.len().over("company_id", "ano_vigencia").alias("cadeias_no_dia_decisao"))
+        cand = cand.join(d1, on=["company_id", "instrumento_raiz", "ano_vigencia"], how="left")
+        cand = cand.with_columns(pl.col("data_decisao_estreia").max().over("company_id", "ano_vigencia"), pl.col("cadeias_no_dia_decisao").max().over("company_id", "ano_vigencia"))
+        cand = cand.with_columns(pl.when(pl.col("_tem_hist")).then(pl.col("volume_12m")).otherwise(pl.col("volume_dia_decisao").fill_null(-1.0)).alias("_crit"),
+                                 pl.when(pl.col("_tem_hist")).then(pl.lit("volume_12m_ate_30jun"))
+                                 .when(pl.col("data_decisao_estreia").is_not_null()).then(pl.lit("estreia_volume_010_no_primeiro_pregao_do_ano"))
+                                 .otherwise(pl.lit("estreia_sem_negocio_010_no_ano (ticker)")).alias("criterio"))
+        rep = cand.sort("company_id", "ano_vigencia", "_crit", "ticker_raiz", descending=[False, False, True, False]).unique(["company_id", "ano_vigencia"], keep="first", maintain_order=True)
+        # impacto: critério antigo (volume do próprio ano, informação futura) nos mesmos empresas-ano de estreia
+        ant = cand.filter(~pl.col("_tem_hist")).sort("company_id", "ano_vigencia", "volume_no_ano", "ticker_raiz", descending=[False, False, True, False]).unique(
+            ["company_id", "ano_vigencia"], keep="first", maintain_order=True).select("company_id", "ano_vigencia", pl.col("instrumento_raiz").alias("instrumento_raiz_regra_v26"),
+                                                                                      pl.col("ticker_raiz").alias("ticker_raiz_regra_v26"))
+        ncad = cand.filter(~pl.col("_tem_hist")).group_by("company_id", "ano_vigencia").agg(pl.len().alias("cadeias_candidatas"),
+                                                                                            (pl.col("volume_no_ano") > 0).sort().sum().alias("cadeias_com_negocio_010_no_ano"))
+        est = rep.filter(pl.col("criterio") != "volume_12m_ate_30jun").select("company_id", "ano_vigencia", "instrumento_raiz", "ticker_raiz", "criterio", "data_decisao_estreia",
+                                                                                "cadeias_no_dia_decisao").join(ncad, on=["company_id", "ano_vigencia"], how="left").join(ant, on=["company_id", "ano_vigencia"], how="left")
+        est = est.with_columns((pl.col("instrumento_raiz") != pl.col("instrumento_raiz_regra_v26")).alias("classe_alterada_pela_regra_causal"),
+                               pl.col("ano_vigencia").is_between(int(INI[:4]), int(FIM[:4]) - 1).alias("ano_de_vigencia_na_janela"),
+                               (pl.col("cadeias_com_negocio_010_no_ano") > 1).alias("escolha_entre_cadeias_negociadas"))
+        E.gravar(est.sort("company_id", "ano_vigencia"), "classe_representativa_estreia")
+        rep = rep.select("company_id", "ano_vigencia", "instrumento_raiz", "ticker_raiz", "criterio", pl.col("_crit").alias("volume_criterio"), "data_decisao_estreia")
+        E.gravar(rep, "classe_representativa")
+        pe = painel.with_columns(pl.when(pl.col("ano_mes").str.slice(5, 2) >= "07").then(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32)).otherwise(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32) - 1).alias("ano_vigencia"))
+        pe = pe.join(rep.select("company_id", "ano_vigencia", "instrumento_raiz", pl.lit(True).alias("_rep")), on=["company_id", "ano_vigencia", "instrumento_raiz"], how="inner").drop("_rep")
+        pe = pe.filter(~pl.col("cadeia_em_instrumento_de_outra_empresa"))       # sem dupla contagem entre empresas (a cadeia segue no painel por cadeia, marcada)
+        # v2.8 (PLANO_V2_8.md, R4): a condição de representante do ano y só vale para intervalo que começa quando a escolha já era conhecida: data_inicio >= L_y, com
+        # L_y = último negócio 010 da cadeia em ou antes de d_y (30/jun de y; estreia: dia da decisão). Os demais ficam no painel por cadeia (observação por instrumento)
+        d010 = E.ler_dado("retorno_diario", columns=["instrumento_id", "data", "mercado_do_preco"]).filter(pl.col("mercado_do_preco") == "vista_010").with_columns(
+            pl.col("data").dt.strftime("%Y-%m").alias("ano_mes"))
+        d010 = d010.join(r_cad.select("instrumento_raiz", "ano_mes", pl.col("_inst_cad").alias("instrumento_id")).unique(), on=["instrumento_id", "ano_mes"], how="inner")
+        dec = rep.select("company_id", "ano_vigencia", "instrumento_raiz", "criterio", "data_decisao_estreia").with_columns(
+            pl.when(pl.col("criterio") == "volume_12m_ate_30jun").then(pl.date(pl.col("ano_vigencia"), 6, 30)).otherwise(pl.col("data_decisao_estreia")).alias("data_decisao"))
+        ly = dec.join(d010.select("instrumento_raiz", pl.col("data").alias("_d")), on="instrumento_raiz", how="left").filter(pl.col("_d") <= pl.col("data_decisao"))
+        ly = ly.group_by("company_id", "ano_vigencia").agg(pl.col("_d").max().alias("ultimo_negocio_ate_decisao"))
+        dec = dec.join(ly, on=["company_id", "ano_vigencia"], how="left")
+        pe = pe.join(dec.select("company_id", "ano_vigencia", "data_decisao", "ultimo_negocio_ate_decisao"), on=["company_id", "ano_vigencia"], how="left")
+        antes = pl.col("data_inicio").is_not_null() & pl.col("ultimo_negocio_ate_decisao").is_not_null() & (pl.col("data_inicio") < pl.col("ultimo_negocio_ate_decisao"))
+        antes = antes | (pl.col("data_inicio").is_not_null() & pl.col("data_decisao").is_not_null() & pl.col("ultimo_negocio_ate_decisao").is_null() & (pl.col("data_inicio") < pl.col("data_decisao")))
+        E.gravar(pe.filter(antes).with_columns(pl.lit("instrumento_antes_da_decisao").alias("utilizacao")).sort("company_id", "ano_mes"), "painel_por_empresa_antes_da_decisao")
+        pe = pe.filter(~antes)
+        assert pe.select(pl.struct("company_id", "ano_mes").is_duplicated().sum()).item() == 0, "dupla contagem empresa-mês"
+        E.gravar(pe, "painel_amplo_por_empresa")
+        troca = rep.sort("company_id", "ano_vigencia").with_columns((pl.col("instrumento_raiz") != pl.col("instrumento_raiz").shift().over("company_id")).fill_null(False).alias("troca"))
+        print("painel amplo (todas as cadeias):", painel.height, "| por tipo:", painel["tipo_intervalo"].value_counts().sort("count", descending=True).to_dicts())
+        print("observações mensais válidas:", int(painel["observacao_mensal_valida"].sum()), "| por empresa:", pe.height, "linhas,", int(pe["observacao_mensal_valida"].sum()), "válidas,",
+              pe["company_id"].n_unique(), "empresas | trocas de classe representativa:", int(troca["troca"].sum()))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,78 @@
+"""eA3: LACUNAS — inventário (eA2) x base mestre (eA4) x painel amplo (eA6). Cada ausência recebe UMA causa; denominadores sempre do inventário.
+
+Diário: cada negociação identificada (ação/unit, janela, sem duplicata de BDI) está ou não na base mestre (falha_coleta se não estiver); demais tipos = fora_do_escopo_tipo_instrumento.
+Empresa-mês (jul/2011-jun/2026): grade de TODOS os meses da janela para cada empresa da amostra com negociação em algum momento; categoria única por empresa-mês, em ordem:
+  pre_listagem (antes do 1º pregão da empresa) | pos_encerramento (depois do último) |
+  observado_mensal (há retorno mensal válido em alguma cadeia da empresa) | observado_parcial (só parcial_inicio/parcial_fim) | observado_plurimensal (só retorno de hiato) |
+  negociado_retorno_pendente (negociou mas o retorno é nulo: evento sem razão, junção sem relação, falha de dado, encerramento sem destino — causa detalhada) |
+  sem_negociacao_suspensao_documentada (só com documento) | sem_negociacao_hiato_pendente_de_verificacao | sem_negociacao (ausência de negociação).
+  v2.6: observado_aproximado_fracionario (complemento eA6b) e negociado_so_fora_do_010_sem_preco_de_lote_padrao (mês negociado só no 017/020 sem observação possível).
+Meta (PLANO_V2_5.md): >= 95% dos intervalos mensais POTENCIALMENTE CALCULÁVEIS (inventário, def. 2) com retorno mensal válido. A viabilidade é medida aqui: os meses calculáveis
+sem retorno são listados por causa; nada é preenchido para atingir a meta.
+v2.8 (PLANO_V2_8.md, R5): a parte empresa-mês (categoria, metas, calculáveis sem retorno) é DERIVADA de cobertura_empresa_mes (eA6c); a categoria é a situação exclusiva
+de lá, e as metas separam cobertura EFETIVA (classe representativa) de disponibilidade POTENCIAL (outra classe).
+Saídas (dados/): lacunas_dia_resumo, lacunas_empresa_mes, viabilidade_metas, lacunas_calculaveis_sem_retorno
+"""
+import polars as pl
+
+from comum import Etapa
+
+INI, FIM = "2011-07", "2026-06"
+
+
+def main():
+    with Etapa(__file__) as E:
+        inv = E.ler_dado("inventario_negociacoes_dia").filter(pl.col("na_janela"))
+        bm = E.ler_dado("base_mestre_diaria", columns=["ticker", "data", "recuperado_por"]).with_columns(pl.lit(True).alias("na_base_mestre"))
+        i = inv.join(bm, on=["ticker", "data"], how="left").with_columns(pl.col("na_base_mestre").fill_null(False))
+        i = i.with_columns(pl.when(~pl.col("negociacao_identificada")).then(pl.lit("fora_do_escopo_tipo_instrumento"))
+                           .when(pl.col("linha_duplicada_outro_bdi")).then(pl.lit("duplicata_do_dia_em_outro_bdi"))
+                           .when(pl.col("na_base_mestre") & pl.col("na_base_v24")).then(pl.lit("na_base_desde_a_v24"))
+                           .when(pl.col("na_base_mestre") & pl.col("recuperado_por").is_in(["mercado_017", "mercado_020"])).then(pl.lit("recuperada_na_v26_") + pl.col("recuperado_por"))
+                           .when(pl.col("na_base_mestre")).then(pl.lit("recuperada_na_v25"))
+                           .otherwise(pl.lit("falha_coleta")).alias("situacao"))
+        rd = i.group_by("situacao", "tipo_instrumento").agg(pl.len().alias("linhas"), pl.col("ticker").n_unique().alias("tickers"), pl.col("company_id").n_unique().alias("empresas")).sort("situacao", "tipo_instrumento")
+        E.gravar(rd, "lacunas_dia_resumo")
+        assert int(rd["linhas"].sum()) == inv.height
+        # ---- empresa-mês: v2.8 (R5) derivado da tabela ÚNICA cobertura_empresa_mes (eA6c) — nenhuma regra própria aqui ----
+        cob = E.ler_dado("cobertura_empresa_mes")
+        out = cob.select("company_id", "ano_mes", pl.col("situacao").alias("categoria"), pl.col("causa_ausencia").alias("causa_detalhada"), "pregoes_negociados",
+                         pl.col("intervalo_calculavel").alias("potencialmente_calculavel"), "primeiro_pregao_empresa", "ultimo_pregao_empresa").sort("company_id", "ano_mes")
+        E.gravar(out, "lacunas_empresa_mes")
+        # ---- metas: denominadores do inventário; cobertura EFETIVA = classe representativa (principal; principal + complemento); outra classe = POTENCIAL ----
+        c = cob.filter(pl.col("intervalo_calculavel"))
+        n_calc = c.height
+        n_rep = int(c["utilizado_principal_representante"].sum())
+        n_com = int(c["utilizado_com_complemento"].sum())
+        n_pot = int((c["utilizado_com_complemento"] | c["disponivel_instrumento_proprio"] | c["aproximado_qualquer_instrumento"]).sum())
+        falta = c.filter(~pl.col("utilizado_com_complemento")).group_by(pl.col("situacao").alias("categoria"), pl.col("causa_ausencia").alias("causa_detalhada")).agg(
+            pl.len().alias("empresa_meses"), pl.col("company_id").n_unique().alias("empresas")).sort(["empresa_meses", "categoria", "causa_detalhada"], descending=[True, False, False])
+        n_neg = int(cob["negociado"].sum())
+        dia = rd.filter(pl.col("situacao").str.starts_with("na_base") | pl.col("situacao").str.starts_with("recuperada") | (pl.col("situacao") == "falha_coleta"))
+        # definição da v2.5 (só mercado 010), para comparação
+        i25 = i.filter(pl.col("negociacao_identificada_v25"), ~pl.col("duplicata_bdi_no_010"))
+        n25, n25_ok = i25.height, int(i25["na_base_mestre"].sum())
+        n_dia, n_dia_ok = int(dia["linhas"].sum()), int(dia.filter(pl.col("situacao") != "falha_coleta")["linhas"].sum())
+        obs_neg = int(cob.filter(pl.col("negociado"), pl.col("utilizado_principal_representante") | pl.col("parcial_representante") | pl.col("plurimensal_representante")).height)
+        meta = pl.DataFrame([
+            {"meta": "negociações identificadas incorporadas à base mestre", "denominador": n_dia, "numerador": n_dia_ok, "fracao": n_dia_ok / n_dia, "alvo": 1.0, "natureza": "base"},
+            {"meta": "negociações identificadas pela definição da v2.5 (só mercado 010) na base mestre", "denominador": n25, "numerador": n25_ok, "fracao": n25_ok / n25, "alvo": 1.0, "natureza": "base"},
+            {"meta": "intervalos mensais potencialmente calculáveis com retorno mensal da classe representativa (efetivo: regressões principais)", "denominador": n_calc,
+             "numerador": n_rep, "fracao": n_rep / n_calc, "alvo": 0.95, "natureza": "efetiva"},
+            {"meta": "intervalos mensais potencialmente calculáveis com retorno mensal da representante OU complemento aproximado da representante (efetivo: sensibilidade)",
+             "denominador": n_calc, "numerador": n_com, "fracao": n_com / n_calc, "alvo": None, "natureza": "efetiva_sensibilidade"},
+            {"meta": "intervalos mensais potencialmente calculáveis com algum retorno disponível em papel da própria empresa (POTENCIAL; não entra nas regressões)", "denominador": n_calc,
+             "numerador": n_pot, "fracao": n_pot / n_calc, "alvo": None, "natureza": "potencial"},
+            {"meta": "empresa-meses negociados com retorno da representante (mensal, parcial ou plurimensal)", "denominador": n_neg, "numerador": obs_neg, "fracao": obs_neg / n_neg, "alvo": None,
+             "natureza": "efetiva"}], infer_schema_length=None)
+        E.gravar(meta, "viabilidade_metas")
+        E.gravar(falta, "lacunas_calculaveis_sem_retorno")
+        with pl.Config(tbl_rows=30, tbl_width_chars=200, fmt_str_lengths=60):
+            print(rd)
+            print(out["categoria"].value_counts().sort("count", descending=True))
+            print(meta)
+            print(falta)
+
+
+if __name__ == "__main__":
+    main()

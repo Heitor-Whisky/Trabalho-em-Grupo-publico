@@ -1,0 +1,230 @@
+"""v2_10: classificação 2x3 com formação no fim de junho e carteiras mensais (julho de t a junho de t+1).
+
+Universo anual (t = 2011..2026): todas as empresas não financeiras do universo v2 com ao menos um papel negociado entre 1/jul/t-1 e
+30/jun/t. A inclusão não depende de sobrevivência, de lucro, de histórico mínimo nem de retornos futuros: só de informação disponível em
+30/jun/t. Cada filtro é uma coluna (f_*), e a perda em cada um é contada.
+  Uma classe por empresa: o papel ativo na formação (com seus antecessores de código) de maior volume financeiro de jul/t-1 a jun/t.
+  f_negociada   : último preço do papel até 30 dias antes de 30/jun/t (não é preciso preço futuro)
+  f_me          : valor de mercado da empresa em dez/t-1 e em jun/t, com preço do papel escolhido de até 30 dias antes de cada data
+  f_pl_conhecido: PL dos controladores de 31/dez/t-1 de um documento entregue até 30/jun/t (regra abaixo), ou, só se nenhum foi entregue
+                  até a formação, o da primeira entrega posterior, marcado pl_revisado_apos_formacao (excluído na sensibilidade)
+  Liquidez (3 variantes, escolhidas antes de ver resultados): principal = presença >= 80% dos pregões de jul/t-1 a jun/t (desde a
+  listagem, se mais recente); nefin = mais de 80% dos pregões com volume > R$ 500 mil; semfiltro = nenhuma.
+  principal_pit = a variante principal com o tamanho calculado só com a quantidade de ações conhecida em 30/jun/t (2020+: última composição
+  do capital entregue até 30/jun, levada até 30/jun pelos eventos em ações); a série principal usa a quantidade na data de referência.
+  PL <= 0 permanece na base (pl_nao_positivo) e sai só da classificação por B/M positivo.
+Regra do PL (31/dez/t-1): entre as observações entregues até 30/jun/t, prefere-se (1) o próprio DFP de dez/t-1 (última versão entregue
+até a formação), (2) o ITR de dez (exercício não calendário), (3) o comparativo de dez/t-1 do ITR do 1º trimestre de t. Os valores
+originais de entregas anteriores à última versão não existem nos dados abertos (ver v2_09); o valor reapresentado do DFP de t é guardado só
+para comparação (pl_reapresentado_dfp_t) e nunca entra na formação.
+Tamanho = valor de mercado em jun/t; B/M = PL dez/t-1 / valor de mercado dez/t-1. Cortes independentes: mediana do tamanho e percentis
+30/70 do B/M, entre as empresas elegíveis com PL > 0 de cada variante. Pesos: valor de mercado da empresa no fim do mês anterior
+(a empresa dona do papel naquele mês); também pesos iguais.
+Saídas (dados/): ff3_classificacao.parquet, ff3_painel_acoes.parquet, ff3_carteiras_mensais.parquet
+"""
+from datetime import date, timedelta
+
+import polars as pl
+
+from comum import ANOS_FORMACAO, DADOS, registrar
+
+VARIANTES = ["principal", "nefin", "semfiltro", "principal_pit"]
+ME_COL = {"principal_pit": "me_jun_pit"}   # principal_pit: tamanho com as ações conhecidas na formação (última entrega + eventos)
+PRESENCA_MIN, DIAS_LIQ_MIN, VOLUME_MIN = 0.80, 0.80, 500_000.0
+TOLERANCIA_PRECO = 30
+ULTIMO_ANO = 2026
+
+
+def linhas(cont, todos):
+    """ticker ativo -> ele mesmo e todos os antecessores de código (todos os tickers do universo entram)."""
+    pred = {}
+    for a, b in zip(cont["ticker"], cont["ticker_sucessor"]):
+        pred.setdefault(b, []).append(a)
+    pares = []
+    for t in set(todos):
+        vistos, pilha = {t}, [t]
+        while pilha:
+            for a in pred.get(pilha.pop(), []):
+                if a not in vistos:
+                    vistos.add(a)
+                    pilha.append(a)
+        pares += [(t, m) for m in vistos]
+    return pl.DataFrame(pares, schema=["ticker_ativo", "ticker_membro"], orient="row")
+
+
+def selecionar_pl(pos, dez, formacao):
+    """Escolhe, para cada empresa, a observação do PL de 31/dez/t-1 conhecida em `formacao`."""
+    o = pos.filter(pl.col("data_balanco") == dez)
+    o = o.with_columns(
+        pl.when(pl.col("periodo_proprio") & (pl.col("doc") == "DFP")).then(1)
+        .when(pl.col("periodo_proprio") & (pl.col("doc") == "ITR")).then(2)
+        .when((~pl.col("periodo_proprio")) & (pl.col("doc") == "ITR") & (pl.col("dt_refer_doc") == date(dez.year + 1, 3, 31))).then(3)
+        .otherwise(9).alias("_prioridade"),
+        (pl.col("dt_receb") <= formacao).alias("conhecido_na_formacao"))
+    ok = o.filter(pl.col("conhecido_na_formacao"), pl.col("_prioridade") < 9).sort("company_id", "_prioridade", "dt_receb", descending=[False, False, True]) \
+        .unique("company_id", keep="first").with_columns(pl.lit(False).alias("pl_revisado_apos_formacao"))
+    resto = o.filter(~pl.col("company_id").is_in(ok["company_id"].implode())).sort("company_id", "dt_receb", "_prioridade") \
+        .unique("company_id", keep="first").with_columns(pl.lit(True).alias("pl_revisado_apos_formacao"))
+    sel = pl.concat([ok, resto])
+    reap = o.filter((pl.col("doc") == "DFP") & (~pl.col("periodo_proprio")) & (pl.col("dt_refer_doc") == date(dez.year + 1, 12, 31))) \
+        .sort("company_id", "dt_receb").unique("company_id", keep="last").select("company_id", pl.col("pl_controladores").alias("pl_reapresentado_dfp_t"))
+    return sel.join(reap, on="company_id", how="left").select(
+        "company_id", pl.col("pl_controladores").alias("pl_dez"), pl.col("pl_total").alias("pl_total_dez"), "nao_controladores",
+        pl.col("doc").alias("fonte_pl_doc"), pl.col("periodo_proprio").alias("pl_do_proprio_periodo"), pl.col("escopo").alias("escopo_pl"),
+        pl.col("dt_refer_doc").alias("doc_pl_dt_refer"), pl.col("versao").alias("pl_versao"), pl.col("n_versoes").alias("pl_n_versoes"),
+        pl.col("dt_receb").alias("pl_dt_receb"), pl.col("dt_receb_primeira_versao").alias("pl_dt_receb_primeira_versao"),
+        pl.col("valor_e_da_primeira_entrega").alias("pl_valor_e_da_primeira_entrega"), "pl_revisado_apos_formacao", "pl_reapresentado_dfp_t")
+
+
+def main():
+    base = pl.read_parquet(DADOS / "base_diaria.parquet").select("ticker", "data", "company_id", "volume_rs", "fechamento")
+    cont = pl.read_parquet(DADOS / "continuidade.parquet")
+    cad = pl.read_parquet(DADOS / "cadastro.parquet").select("ticker", "company_id", "classe", "primeiro_pregao")
+    mc = pl.read_parquet(DADOS / "mktcap_mensal.parquet").select("ano_mes", "company_id", "mktcap_total", "marcas")
+    pos = pl.read_parquet(DADOS / "patrimonio_posicoes.parquet")
+    rm = pl.read_parquet(DADOS / "retorno_mensal.parquet")
+    emp = pl.read_parquet(DADOS / "empresas_v2.parquet").select("company_id", "company_name", pl.col("setor_cvm").alias("setor"))
+    lm = linhas(cont, base['ticker'].unique().to_list())
+    comp = pl.read_parquet(DADOS / "cvm_composicao.parquet").select("company_id", "data_ref", "data_entrega").sort("data_entrega")
+    acoes = pl.read_parquet(DADOS / "acoes_diarias.parquet").filter(pl.col("especie").is_in(["ON", "PN"])).group_by("company_id", "data").agg(pl.col("circulacao").sum().alias("tot")).sort("data")
+    evap = pl.read_parquet(DADOS / "eventos_aplicados.parquet").join(base.select("ticker", "company_id").unique("ticker"), on="ticker")         .group_by("company_id", "data_ex").agg(pl.col("razao").first())
+    sessoes = base.select("data").unique().sort("data")["data"].to_list()
+    ini_linha = base.join(lm, left_on="ticker", right_on="ticker_membro").group_by("ticker_ativo").agg(pl.col("data").min().alias("inicio_linha"))
+    tem_suc = dict(zip(cont["ticker"], cont["ticker_sucessor"]))
+    primeiro = dict(base.group_by("ticker").agg(pl.col("data").min()).iter_rows())
+    classe = dict(zip(cad["ticker"], cad["classe"]))
+
+    todas, painel = [], []
+    for t in range(2011, ULTIMO_ANO + 1):
+        j0, j1, dez = date(t - 1, 7, 1), date(t, 6, 30), date(t - 1, 12, 31)
+        formacao = j1
+        w = base.filter(pl.col("data").is_between(j0, j1))
+        agg = w.join(lm, left_on="ticker", right_on="ticker_membro").group_by("ticker_ativo").agg(
+            pl.col("data").n_unique().alias("dias_negociados"), (pl.col("volume_rs") > VOLUME_MIN).sum().alias("dias_vol_500mil"),
+            pl.col("volume_rs").sum().alias("volume_janela"))
+        agg = agg.join(ini_linha, on="ticker_ativo", how="left")
+        # papéis candidatos: existem em jun/t, ainda não substituídos por um sucessor já negociado, com negócio na janela
+        ult = base.filter(pl.col("data") <= j1).sort("data").group_by("ticker").agg(pl.col("data").last().alias("data_ult_preco"), pl.col("fechamento").last().alias("preco_ult"),
+                                                                                   pl.col("company_id").last().alias("company_id"))
+        ult_dez = base.filter(pl.col("data") <= dez).sort("data").group_by("ticker").agg(pl.col("data").last().alias("data_ult_preco_dez"))
+        c = agg.rename({"ticker_ativo": "ticker"}).join(ult, on="ticker", how="inner").join(ult_dez, on="ticker", how="left")
+        c = c.filter(~pl.col("ticker").map_elements(lambda x: (x in tem_suc) and primeiro.get(tem_suc[x]) is not None and primeiro[tem_suc[x]] <= j1, return_dtype=pl.Boolean))
+        # pregões da janela desde a listagem da linha
+        n_sess = pl.DataFrame({"inicio": [max(j0, s) for s in [j0]]}).row(0)[0]
+        sess_janela = [s for s in sessoes if j0 <= s <= j1]
+        import bisect
+        pos_sess = {s: i for i, s in enumerate(sess_janela)}
+        def desde(inicio):
+            if inicio is None or inicio <= j0:
+                return len(sess_janela)
+            return len(sess_janela) - bisect.bisect_left(sess_janela, inicio)
+        c = c.with_columns(pl.col("inicio_linha").map_elements(desde, return_dtype=pl.Int64).alias("pregoes_janela_linha"))
+        c = c.with_columns((pl.col("dias_negociados") / pl.col("pregoes_janela_linha")).clip(upper_bound=1.0).alias("presenca"),
+                           (pl.col("dias_vol_500mil") / pl.col("pregoes_janela_linha")).clip(upper_bound=1.0).alias("frac_dias_vol_500mil"),
+                           (pl.col("volume_janela") / pl.col("pregoes_janela_linha")).alias("volume_medio_diario"),
+                           pl.lit(t).alias("ano_formacao"))
+        # uma classe por empresa: maior volume da janela
+        c = c.sort("company_id", "volume_janela", descending=[False, True]).with_columns(
+            pl.col("volume_janela").rank("ordinal", descending=True).over("company_id").alias("rank_volume_empresa"))
+        c = c.with_columns((pl.col("rank_volume_empresa") == 1).alias("classe_escolhida"))
+        c = c.filter(pl.col("classe_escolhida"))
+        # filtros
+        c = c.with_columns(
+            ((j1 - pl.col("data_ult_preco")).dt.total_days() <= TOLERANCIA_PRECO).alias("f_negociada"),
+            ((dez - pl.col("data_ult_preco_dez")).dt.total_days() <= TOLERANCIA_PRECO).fill_null(False).alias("_preco_dez_ok"))
+        me = mc.filter(pl.col("ano_mes").is_in([f"{t - 1}-12", f"{t}-06"]))
+        med = me.filter(pl.col("ano_mes") == f"{t - 1}-12").select("company_id", pl.col("mktcap_total").alias("me_dez"), pl.col("marcas").alias("marcas_me_dez"))
+        mej = me.filter(pl.col("ano_mes") == f"{t}-06").select("company_id", pl.col("mktcap_total").alias("me_jun"), pl.col("marcas").alias("marcas_me_jun"))
+        c = c.join(med, on="company_id", how="left").join(mej, on="company_id", how="left")
+        c = c.with_columns((pl.col("me_dez").is_not_null() & pl.col("me_jun").is_not_null() & pl.col("f_negociada") & pl.col("_preco_dez_ok")).alias("f_me"))
+        pls = selecionar_pl(pos, dez, formacao)
+        c = c.join(pls, on="company_id", how="left")
+        c = c.with_columns(pl.col("pl_dez").is_not_null().alias("f_pl_conhecido"), (pl.col("pl_dez") <= 0).fill_null(False).alias("pl_nao_positivo"))
+        c = c.with_columns((pl.col("pl_dez") / pl.col("me_dez")).alias("bm"))
+        # ações conhecidas na formação: fator = ações em 30/jun na série / (ações da última composição entregue até 30/jun x eventos até 30/jun)
+        fj = c.select("company_id").unique().with_columns(pl.lit(formacao).alias("jun")).sort("jun")
+        fj = fj.join_asof(comp, left_on="jun", right_on="data_entrega", by="company_id", strategy="backward")             .join_asof(acoes.rename({"tot": "tot_ancora"}), left_on="data_ref", right_on="data", by="company_id", strategy="backward")             .join_asof(acoes.rename({"tot": "tot_jun"}), left_on="jun", right_on="data", by="company_id", strategy="backward")
+        fe = fj.select("company_id", "data_ref", "jun").unique().join(evap, on="company_id").filter((pl.col("data_ex") > pl.col("data_ref")) & (pl.col("data_ex") <= pl.col("jun")))             .group_by("company_id").agg(pl.col("razao").product().alias("f_eventos"))
+        fj = fj.join(fe, on="company_id", how="left").with_columns(
+            pl.when((t >= 2020) & pl.col("tot_ancora").is_not_null() & pl.col("tot_jun").is_not_null() & (pl.col("data_ref") < pl.col("jun")))
+            .then(pl.col("tot_jun") / (pl.col("tot_ancora") * pl.col("f_eventos").fill_null(1.0))).otherwise(1.0).alias("fator_pit_acoes"))
+        c = c.join(fj.select("company_id", "fator_pit_acoes"), on="company_id", how="left").with_columns(
+            (pl.col("me_jun") / pl.col("fator_pit_acoes")).alias("me_jun_pit"))
+        c = c.with_columns(
+            pl.lit(True).alias("liq_semfiltro"), (pl.col("presenca") >= PRESENCA_MIN).alias("liq_principal"),
+            (pl.col("frac_dias_vol_500mil") > DIAS_LIQ_MIN).alias("liq_nefin"))
+        c = c.with_columns(pl.col("liq_principal").alias("liq_principal_pit"))
+        base_ok = pl.col("f_negociada") & pl.col("f_me") & pl.col("f_pl_conhecido")
+        for v in VARIANTES:
+            c = c.with_columns((base_ok & pl.col(f"liq_{v}")).alias(f"elegivel_{v}"),
+                               (base_ok & pl.col(f"liq_{v}") & ~pl.col("pl_nao_positivo") & pl.col("bm").is_not_null() & (pl.col("bm") > 0)).alias(f"classificavel_{v}"))
+            mecol = ME_COL.get(v, "me_jun")
+            cut = c.filter(pl.col(f"classificavel_{v}")).select(pl.col(mecol).median().alias("corte_tamanho"),
+                                                                pl.col("bm").quantile(0.3, "linear").alias("corte_bm_30"), pl.col("bm").quantile(0.7, "linear").alias("corte_bm_70"))
+            if cut.height and cut["corte_tamanho"][0] is not None:
+                ct, b30, b70 = cut.row(0)
+            else:
+                ct = b30 = b70 = None
+            c = c.with_columns(pl.lit(ct, pl.Float64).alias(f"corte_tamanho_{v}"), pl.lit(b30, pl.Float64).alias(f"corte_bm_30_{v}"), pl.lit(b70, pl.Float64).alias(f"corte_bm_70_{v}"))
+            c = c.with_columns(pl.when(pl.col(f"classificavel_{v}")).then(
+                pl.when(pl.col(mecol) <= pl.col(f"corte_tamanho_{v}")).then(pl.lit("S")).otherwise(pl.lit("B")) + pl.lit("/") +
+                pl.when(pl.col("bm") <= pl.col(f"corte_bm_30_{v}")).then(pl.lit("L")).when(pl.col("bm") <= pl.col(f"corte_bm_70_{v}")).then(pl.lit("M")).otherwise(pl.lit("H"))
+            ).alias(f"portfolio_{v}"))
+        c = c.with_columns(pl.col("ticker").replace_strict(classe, default=None, return_dtype=pl.String).alias("classe"))
+        todas.append(c.drop("_preco_dez_ok", "rank_volume_empresa", "classe_escolhida", "pregoes_janela_linha"))
+
+    cls = pl.concat(todas, how="diagonal_relaxed").join(emp, on="company_id", how="left")
+    cls.sort("ano_formacao", "company_id").write_parquet(DADOS / "ff3_classificacao.parquet")
+
+    # --- painel ação-mês: de julho de t a junho de t+1, papéis com alguma classificação ---
+    sel = cls.filter(pl.any_horizontal([pl.col(f"portfolio_{v}").is_not_null() for v in VARIANTES])).select(
+        "ano_formacao", "company_id", "ticker", *[f"portfolio_{v}" for v in VARIANTES])
+    rmx = rm.rename({"ticker": "ticker_raiz"})
+    rmx = rmx.with_columns(pl.col("ano_mes").str.to_date("%Y-%m").alias("_d"))
+    p = sel.join(rmx.rename({"ticker_raiz": "ticker"}), on="ticker", how="inner")
+    p = p.with_columns(pl.col("_d").dt.year().alias("_a"), pl.col("_d").dt.month().alias("_m"))
+    p = p.filter(((pl.col("_a") == pl.col("ano_formacao")) & (pl.col("_m") >= 7)) | ((pl.col("_a") == pl.col("ano_formacao") + 1) & (pl.col("_m") <= 6)))
+    # peso: valor de mercado da empresa dona do papel no fim do mês anterior
+    ant = rm.select("ticker", pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("1mo").dt.strftime("%Y-%m").alias("ano_mes"),
+                    pl.col("ticker_no_fim_do_mes").alias("ticker_mes_anterior"))
+    p = p.join(ant, on=["ticker", "ano_mes"], how="left")
+    p = p.with_columns(pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("-1mo").dt.strftime("%Y-%m").alias("mes_anterior"))
+    dono = dict(zip(cad["ticker"], cad["company_id"]))
+    p = p.with_columns(pl.col("ticker_mes_anterior").replace_strict(dono, default=None, return_dtype=pl.String).alias("empresa_mes_anterior"))
+    p = p.join(mc.select(pl.col("ano_mes").alias("mes_anterior"), pl.col("company_id").alias("empresa_mes_anterior"), pl.col("mktcap_total").alias("me_mes_anterior")),
+               on=["mes_anterior", "empresa_mes_anterior"], how="left")
+    p = p.drop("_d", "_a", "_m").sort("ano_mes", "ticker")
+    p.write_parquet(DADOS / "ff3_painel_acoes.parquet")
+
+    # --- carteiras mensais, por variante e ponderação ---
+    saidas = []
+    for v in VARIANTES:
+        q = p.filter(pl.col(f"portfolio_{v}").is_not_null()).rename({f"portfolio_{v}": "portfolio"})
+        g = q.group_by("ano_mes", "portfolio").agg(
+            pl.len().alias("n_acoes"), pl.col("ret_m").is_not_null().sum().alias("n_com_retorno"),
+            ((pl.col("ret_m") * pl.col("me_mes_anterior")).filter(pl.col("ret_m").is_not_null() & pl.col("me_mes_anterior").is_not_null()).sum()
+             / pl.col("me_mes_anterior").filter(pl.col("ret_m").is_not_null() & pl.col("me_mes_anterior").is_not_null()).sum()).alias("ret_vw"),
+            pl.col("ret_m").mean().alias("ret_ew"),
+            (pl.col("ret_m").is_not_null() & pl.col("me_mes_anterior").is_not_null()).sum().alias("n_com_retorno_e_peso"),
+            (pl.col("status_mes") == "sem_negociacao").sum().alias("n_sem_negociacao"),
+            (pl.col("status_mes") == "falha_dado").sum().alias("n_falha_dado"),
+            pl.col("me_mes_anterior").filter(pl.col("ret_m").is_null()).sum().alias("peso_sem_retorno"),
+            pl.col("me_mes_anterior").sum().alias("peso_total"),
+            pl.col("me_mes_anterior").max().alias("peso_maior_acao"),
+            ((pl.col("me_mes_anterior") / pl.col("me_mes_anterior").sum()) ** 2).sum().alias("hhi"))
+        saidas.append(g.with_columns(pl.lit(v).alias("variante")))
+    cart = pl.concat(saidas).sort("variante", "ano_mes", "portfolio")
+    cart.write_parquet(DADOS / "ff3_carteiras_mensais.parquet")
+
+    print("empresas-ano na classificação:", cls.height)
+    res = cls.group_by("ano_formacao").agg(pl.len().alias("linhas"), pl.col("f_negociada").sum().alias("negociada"), pl.col("f_me").sum().alias("me"),
+                                           pl.col("f_pl_conhecido").sum().alias("pl"), *[pl.col(f"classificavel_{v}").sum().alias(f"classif_{v}") for v in VARIANTES]).sort("ano_formacao")
+    with pl.Config(tbl_rows=20, tbl_width_chars=220):
+        print(res)
+    registrar("v2_10_carteiras", [DADOS / f for f in ("base_diaria.parquet", "continuidade.parquet", "cadastro.parquet", "mktcap_mensal.parquet",
+                                                      "patrimonio_posicoes.parquet", "retorno_mensal.parquet", "empresas_v2.parquet")],
+              [DADOS / "ff3_classificacao.parquet", DADOS / "ff3_painel_acoes.parquet", DADOS / "ff3_carteiras_mensais.parquet"])
+
+
+if __name__ == "__main__":
+    main()

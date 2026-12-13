@@ -1,0 +1,127 @@
+"""eT1 (v2.14, PLANO_V2_14.md T1–T3 e E3; DECLARACOES_V2_14.md D1, D4): comparação dos critérios de evidência das quantidades, todos recalculados inteiros pelo mesmo código.
+  * principal = reconstruida_retrospectiva (dados/); contemporanea e retrospectiva_sem_coleta_enet (variantes/<critério>/dados/).
+  1. Equivalência das etapas anteriores ao e02 (rodadas também em cada variante): hash de CONTEÚDO de cada saída igual ao da principal — prova de que nada foi reaproveitado
+     sem equivalência dos insumos.
+  2. União das chaves (sem reduzir o universo à interseção): posições da 2x3 principal (ano_formacao, company_id, ticker, ano_mes) e observações do painel individual
+     (company_id, ano_mes): só na principal, só na variante, em ambas.
+  3. Interseção: classificação 2x3 alterada, mudança de peso, retorno igual; composição por ano de formação e carteira (deslocamentos).
+  4. Carteiras: retornos mensais VW/EW das 6 carteiras (principal), meses com as seis completas; prêmios de Fama–MacBeth nas carteiras (fm_carteiras_premios),
+     CAPM/FF3 (capm_ff3_resumo) e Fama–MacBeth individual — efeito TOTAL (cada critério com o seu universo).
+  5. Dependência de evidência posterior (T2, pelos dados e não por rótulo): posição da principal cuja âncora ou quantidade difere da contemporânea na MESMA data de informação.
+Saídas (dados/): variantes_equivalencia_etapas, variantes_chaves, variantes_posicoes, variantes_composicao, variantes_carteiras, variantes_premios, variantes_capm_ff3,
+variantes_fm_individual, dependencia_evidencia_posterior
+"""
+import json
+
+import polars as pl
+
+import comum as C
+from comum import Etapa, hash_conteudo
+from versao import TAG as _TAG
+
+VARS = ["contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas"]
+ANTES_E02 = ["eB1_acervo", "eB2_cotahist_todos_mercados", "eA2_inventario_b3", "eA4_base_mestre", "eA5_recuperacoes", "e01_eventos"]
+
+
+def main():
+    with Etapa(__file__) as E:
+        man_p = json.loads(E.ler_bytes(C.MANIFESTO).decode("utf8"))
+        eq = []
+        for v in VARS:
+            man_v = json.loads(E.ler_bytes(C.BASE / "variantes" / v / "manifest.json").decode("utf8"))
+            for et in ANTES_E02:
+                sp, sv = man_p[et]["saidas"], man_v[et]["saidas"]
+                for k in sorted(set(sp) | set(sv)):
+                    a, b = sp.get(k, {}).get("sha256_conteudo_exato"), sv.get(k, {}).get("sha256_conteudo_exato")
+                    eq.append({"criterio": v, "etapa": et, "saida": k.replace("\\", "/"), "conteudo_igual": a is not None and a == b, "em_ambas": a is not None and b is not None})
+        eqd = pl.DataFrame(eq)
+        E.gravar(eqd, "variantes_equivalencia_etapas")
+        print("equivalência das etapas anteriores ao e02:", eqd.group_by("criterio").agg(pl.len().alias("saidas"), pl.col("conteudo_igual").sort().sum().alias("iguais")).sort("criterio").to_dicts())
+
+        def ler(v, nome, **kw):
+            return E.ler_dado(nome, **kw) if v is None else E.ler(C.BASE / "variantes" / v / "dados" / f"{nome}.parquet", **kw)
+
+        kp = ["ano_formacao", "company_id", "ticker", "ano_mes"]
+        colp = kp + ["portfolio_principal", "peso_documental", "ret_m_patrimonio"]
+        pp = ler(None, "ff3_painel_acoes", columns=colp).filter(pl.col("portfolio_principal").is_not_null(), pl.col("ano_mes") <= C.FIM_PAINEL)
+        pi_p = ler(None, "amostra_principal", columns=["company_id", "ano_mes", "observacao_principal", "observacao_principal_verificada"]).filter(pl.col("observacao_principal"))
+        chaves, pos, comp, cart, prem, cf3, fmi, dep = [], [], [], [], [], [], [], []
+        cp = ler(None, "ff3_carteiras_mensais").filter(pl.col("variante") == "principal")
+        for v in VARS:
+            pv = ler(v, "ff3_painel_acoes", columns=colp).filter(pl.col("portfolio_principal").is_not_null(), pl.col("ano_mes") <= C.FIM_PAINEL)
+            j = pp.join(pv, on=kp, how="full", coalesce=True, suffix="_v")
+            j = j.with_columns(pl.when(pl.col("portfolio_principal").is_null()).then(pl.lit("so_variante")).when(pl.col("portfolio_principal_v").is_null()).then(pl.lit("so_principal"))
+                               .otherwise(pl.lit("ambas")).alias("presenca"))
+            amb = j.filter(pl.col("presenca") == "ambas").with_columns(
+                (pl.col("portfolio_principal") != pl.col("portfolio_principal_v")).alias("classificacao_alterada"),
+                (pl.col("peso_documental_v") / pl.col("peso_documental")).alias("razao_peso"))
+            chaves.append(j.group_by("presenca").agg(pl.len().alias("posicoes_mes"), pl.col("company_id").n_unique().alias("empresas")).with_columns(
+                pl.lit(v).alias("criterio"), pl.lit("posicoes_2x3_principal").alias("universo")))
+            pi_v = ler(v, "amostra_principal", columns=["company_id", "ano_mes", "observacao_principal"]).filter(pl.col("observacao_principal"))
+            ji = pi_p.select("company_id", "ano_mes", pl.lit(True).alias("_p")).join(pi_v.select("company_id", "ano_mes", pl.lit(True).alias("_v")), on=["company_id", "ano_mes"], how="full", coalesce=True)
+            ji = ji.with_columns(pl.when(pl.col("_p").is_null()).then(pl.lit("so_variante")).when(pl.col("_v").is_null()).then(pl.lit("so_principal")).otherwise(pl.lit("ambas")).alias("presenca"))
+            chaves.append(ji.group_by("presenca").agg(pl.len().alias("posicoes_mes"), pl.col("company_id").n_unique().alias("empresas")).with_columns(
+                pl.lit(v).alias("criterio"), pl.lit("painel_individual_principal").alias("universo")))
+            pos.append(pl.DataFrame([{"criterio": v, "posicoes_em_ambas": amb.height, "classificacao_alterada": int(amb["classificacao_alterada"].sum()),
+                                      "peso_alterado_mais_1pct": int((((amb["razao_peso"] - 1).abs()) > 0.01).sum()),
+                                      "peso_alterado_mais_50pct": int((amb["razao_peso"].is_not_null() & ((amb["razao_peso"] > 1.5) | (amb["razao_peso"] < 1 / 1.5))).sum()),
+                                      "retorno_diferente": int(((amb["ret_m_patrimonio"] - amb["ret_m_patrimonio_v"]).abs() > 1e-12).sum()),
+                                      "empresas_com_classificacao_alterada": amb.filter(pl.col("classificacao_alterada"))["company_id"].n_unique()}]))
+            # composição por ano de formação e carteira
+            mp = pp.select("ano_formacao", "portfolio_principal", "company_id").unique()
+            mv = pv.select("ano_formacao", pl.col("portfolio_principal").alias("portfolio_principal"), "company_id").unique()
+            cj = mp.with_columns(pl.lit(True).alias("_p")).join(mv.with_columns(pl.lit(True).alias("_v")), on=["ano_formacao", "portfolio_principal", "company_id"], how="full", coalesce=True)
+            comp.append(cj.group_by("ano_formacao", "portfolio_principal").agg(pl.col("_p").fill_null(False).sort().sum().alias("empresas_principal"), pl.col("_v").fill_null(False).sort().sum().alias("empresas_variante"),
+                                                                               (pl.col("_p") & pl.col("_v")).fill_null(False).sort().sum().alias("em_ambas")).with_columns(pl.lit(v).alias("criterio")))
+            # carteiras: retornos mensais
+            cv = ler(v, "ff3_carteiras_mensais").filter(pl.col("variante") == "principal")
+            cc = cp.select("ano_mes", "portfolio", "ret_vw_conhecidas", "ret_ew_conhecidas", "completa_valores_e_pesos").join(
+                cv.select("ano_mes", "portfolio", pl.col("ret_vw_conhecidas").alias("ret_vw_v"), pl.col("ret_ew_conhecidas").alias("ret_ew_v"), pl.col("completa_valores_e_pesos").alias("completa_v")),
+                on=["ano_mes", "portfolio"], how="full", coalesce=True).filter(pl.col("ano_mes") >= C.INICIO_PAINEL, pl.col("ano_mes") <= C.FIM_PAINEL)
+            cart.append(cc.with_columns(pl.lit(v).alias("criterio"), (pl.col("ret_vw_v") - pl.col("ret_vw_conhecidas")).alias("dif_ret_vw"), (pl.col("ret_ew_v") - pl.col("ret_ew_conhecidas")).alias("dif_ret_ew")))
+            # prêmios e testes (efeito total; cada critério no seu universo)
+            for nome, lista, chave in (("fm_carteiras_premios", prem, ["especificacao", "variante", "modelo", "coeficiente"]),
+                                       ("capm_ff3_resumo", cf3, ["amostra", "especificacao", "modelo"]),
+                                       ("fama_macbeth_" + _TAG, fmi, None)):
+                a, b = ler(None, nome), ler(v, nome)
+                if chave is None:
+                    chave = [c for c in ("modelo", "coeficiente") if c in a.columns]
+                num = [c for c in a.columns if c not in chave and a.schema[c] in (pl.Float64, pl.Int64, pl.UInt32, pl.Int32) and c in b.columns]
+                m = a.select(chave + num).join(b.select(chave + num), on=chave, how="full", coalesce=True, suffix="_v")
+                lista.append(m.with_columns(pl.lit(v).alias("criterio")))
+            # dependência de evidência posterior (só a contemporânea): âncora/quantidade da principal x contemporânea na mesma data de informação
+            if v == "contemporanea":
+                kc = ["company_id", "E", "ano_mes", "d", "a", "finalidade"]
+                cols = kc + ["doc_ON", "doc_PN", "circ_ON", "circ_PN", "me_documental", "tes_doc_ON", "tes_doc_PN", "tes_ON", "tes_PN"]   # v2.22 (D62): tesouraria
+                ca, cb = ler(None, "capitalizacao_documental", columns=cols), ler(v, "capitalizacao_documental", columns=cols)
+                dj = ca.join(cb, on=kc, how="left", suffix="_contemporanea")
+                rel = lambda x, y: ((pl.col(x) - pl.col(y)).abs() > pl.max_horizontal(pl.lit(1000.0), 0.002 * pl.col(x).abs()))
+                dj = dj.with_columns(
+                    ((pl.col("doc_ON") != pl.col("doc_ON_contemporanea")).fill_null(pl.col("doc_ON").is_null() != pl.col("doc_ON_contemporanea").is_null())
+                     | (pl.col("doc_PN") != pl.col("doc_PN_contemporanea")).fill_null(pl.col("doc_PN").is_null() != pl.col("doc_PN_contemporanea").is_null())).alias("ancora_difere"),
+                    (rel("circ_ON", "circ_ON_contemporanea").fill_null(pl.col("circ_ON").is_null() != pl.col("circ_ON_contemporanea").is_null())
+                     | rel("circ_PN", "circ_PN_contemporanea").fill_null(pl.col("circ_PN").is_null() != pl.col("circ_PN_contemporanea").is_null())).alias("quantidade_difere"))
+                # v2.22 (D62): documento ou quantidade de tesouraria diferente na mesma data de informação (diagnóstico; não altera depende_de_evidencia_posterior)
+                trel = lambda x, y: ((pl.col(x) - pl.col(y)).abs() > pl.max_horizontal(pl.lit(1.0), 0.002 * pl.col(x).abs()))
+                dj = dj.with_columns(((pl.col("tes_doc_ON") != pl.col("tes_doc_ON_contemporanea")).fill_null(pl.col("tes_doc_ON").is_null() != pl.col("tes_doc_ON_contemporanea").is_null())
+                                      | (pl.col("tes_doc_PN") != pl.col("tes_doc_PN_contemporanea")).fill_null(pl.col("tes_doc_PN").is_null() != pl.col("tes_doc_PN_contemporanea").is_null())
+                                      | trel("tes_ON", "tes_ON_contemporanea").fill_null(pl.col("tes_ON").is_null() != pl.col("tes_ON_contemporanea").is_null())
+                                      | trel("tes_PN", "tes_PN_contemporanea").fill_null(pl.col("tes_PN").is_null() != pl.col("tes_PN_contemporanea").is_null())).alias("tesouraria_difere"))
+                dj = dj.with_columns((pl.col("ancora_difere") | pl.col("quantidade_difere")).alias("depende_de_evidencia_posterior"),
+                                     (pl.col("me_documental_contemporanea") / pl.col("me_documental")).alias("razao_me_contemporanea"))
+                dep.append(dj)
+        E.gravar(pl.concat(chaves, how="diagonal_relaxed").sort("criterio", "universo", "presenca"), "variantes_chaves")
+        E.gravar(pl.concat(pos), "variantes_posicoes")
+        E.gravar(pl.concat(comp).sort("criterio", "ano_formacao", "portfolio_principal"), "variantes_composicao")
+        E.gravar(pl.concat(cart, how="diagonal_relaxed").sort("criterio", "ano_mes", "portfolio"), "variantes_carteiras")
+        E.gravar(pl.concat(prem, how="diagonal_relaxed"), "variantes_premios")
+        E.gravar(pl.concat(cf3, how="diagonal_relaxed"), "variantes_capm_ff3")
+        E.gravar(pl.concat(fmi, how="diagonal_relaxed"), "variantes_fm_individual")
+        dd = pl.concat(dep).sort("company_id", "d", "finalidade")
+        E.gravar(dd, "dependencia_evidencia_posterior")
+        print("posições:", pl.concat(pos).to_dicts())
+        print("dependência de evidência posterior (requisições):", int(dd["depende_de_evidencia_posterior"].sum()), "de", dd.height)
+
+
+if __name__ == "__main__":
+    main()

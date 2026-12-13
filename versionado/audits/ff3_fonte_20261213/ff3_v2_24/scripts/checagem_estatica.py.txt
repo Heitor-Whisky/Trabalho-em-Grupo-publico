@@ -1,0 +1,79 @@
+"""Checagem estática (v2.9, PLANO_V2_9.md, nível C): somas, médias e produtos dentro de `.agg(` sem ordenação explícita.
+
+Em polars, a soma de floats em group_by pode mudar no último bit entre rodadas (ordem de redução paralela); a regra da base é ordenar dentro da agregação (`.sort()`/`sort_by`).
+Cada argumento de nível superior de cada `.agg(` é examinado; desde a v2.10 também cada redução em janela (`.sum().over(`, `.mean().over(`, `.product().over(`). Classificação:
+  ordenado               — o argumento contém `.sort(` ou `sort_by(`;
+  contagem_booleana      — a redução é de um teste booleano ou de comprimento (is_null, is_not_null, is_in, comparação, any/all, len), soma inteira e exata;
+  sem_ordem              — soma/média/produto de valores sem ordenação explícita (a revisar).
+"""
+import re
+from pathlib import Path
+
+RED = re.compile(r"\.(sum|mean|product)\(\)")
+BOOL = re.compile(r"is_null\(\)|is_not_null\(\)|is_in\(|\bany\(\)|\ball\(\)|[=!<>]=|\s[<>]\s|\.len\(\)|pl\.len\(\)|fill_null\((True|False)\)|str\.(contains|starts_with)\(|\.cast\(pl\.Int")
+
+
+def _argumentos(txt, ini):
+    """Texto entre o '(' de .agg( na posição ini e o ')' correspondente, separado nos argumentos de nível superior."""
+    nivel, atual, args, i = 0, [], [], ini
+    while i < len(txt):
+        ch = txt[i]
+        if ch in "([{":
+            nivel += 1
+            if nivel == 1:
+                i += 1
+                continue
+        elif ch in ")]}":
+            nivel -= 1
+            if nivel == 0:
+                args.append("".join(atual))
+                return args, i
+        elif ch == "," and nivel == 1:
+            args.append("".join(atual))
+            atual = []
+            i += 1
+            continue
+        if nivel >= 1:
+            atual.append(ch)
+        i += 1
+    return args, i
+
+
+OVER = re.compile(r"(pl\.col\([^()]*\)(?:\.[a-z_]+\([^()]*\))*)\.(sum|mean|product)\(\)\.over\(")
+
+
+def janelas(paths):
+    """reduções em janela: a expressão desde pl.col(...) até .over( precisa conter .sort("""
+    out = []
+    for p in paths:
+        txt = Path(p).read_text("utf8")
+        for m in OVER.finditer(txt):
+            a = m.group(0)
+            cls = "ordenado" if (".sort(" in a or "sort_by(" in a) else "sem_ordem"
+            out.append({"arquivo": Path(p).name, "linha": txt.count("\n", 0, m.start()) + 1, "classificacao": cls, "expressao": a[:200]})
+    return out
+
+
+def agregacoes(paths):
+    out = []
+    for p in paths:
+        txt = Path(p).read_text("utf8")
+        for m in re.finditer(r"\.agg\(", txt):
+            args, _ = _argumentos(txt, m.end() - 1)
+            linha = txt.count("\n", 0, m.start()) + 1
+            for a in args:
+                if not RED.search(a):
+                    continue
+                cls = "ordenado" if (".sort(" in a or "sort_by(" in a) else ("contagem_booleana" if BOOL.search(a) else "sem_ordem")
+                out.append({"arquivo": Path(p).name, "linha": linha, "classificacao": cls, "expressao": " ".join(a.split())[:200]})
+    return out
+
+
+if __name__ == "__main__":
+    import sys
+    base = Path(__file__).resolve().parent
+    r = agregacoes(sorted(base.glob("e*.py")) + [base / "posicao.py"]) + janelas(sorted(base.glob("e*.py")) + [base / "posicao.py"])
+    for x in r:
+        if x["classificacao"] == "sem_ordem" or "-v" in sys.argv:
+            print(x)
+    print({c: sum(1 for x in r if x["classificacao"] == c) for c in ("ordenado", "contagem_booleana", "sem_ordem")})

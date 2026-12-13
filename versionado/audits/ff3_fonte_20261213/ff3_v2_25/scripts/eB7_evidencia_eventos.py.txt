@@ -1,0 +1,110 @@
+"""eB7: EVIDÊNCIA dos eventos nas divergências com o MarketData (PLANO_V2_8.md, R6) — causa identificada SEPARADA de valor documentalmente comprovado.
+
+Para cada intervalo da janela principal com divergência > 0,5 p.p. de causa evento_divergente ou evento_ausente (eB5):
+  causa_identificada — o que o cálculo mostra (razão diferente, valor de provento diferente, evento só no FF3 — inferido por salto ou documentado —, provento só no FF3...);
+  fonte do valor do FF3 — fonte dos eventos do intervalo (B3, FRE, CURADO, salto de preço) e tipo dos proventos (API da B3 ou DOCUMENTO: curado);
+  documento_arquivado — documento já arquivado com sha256 (coletas da v2.5) do mesmo papel a até 10 dias do intervalo; nenhuma busca nova nesta rodada;
+  documento_confere_valor_ff3 — a razão (produto) ou a soma dos proventos por ação do documento é igual à do FF3 no intervalo (diferença < 1%); nulo quando não há como comparar;
+  evidencia_do_valor — documento_arquivado_confere_valor | fonte_oficial_estruturada (B3/FRE/curado) | inferido_sem_documento.
+Observações mensais USADAS (painel por empresa, intervalo que contém o fim da divergência, mesmo papel): a certificação de retorno total é SUSPENSA quando o valor do FF3 não
+tem comprovação documental (regra pré-registrada); nada é substituído pelo MarketData.
+Revisão dos 7 intervalos com diferença monetária da v2.7 (provento nos dois lados com valores diferentes) com a situação na v2.8.
+Saídas (dados/): conferencia_eventos_evidencia, observacoes_com_divergencia_de_evento, revisao_divergencias_monetarias_<TAG_ANT>
+"""
+import polars as pl
+
+from comum import FONTES, Etapa
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+TOL = 1e-6
+
+
+def documentos(E):
+    """Documentos arquivados (sha256) por papel e data: coletas de eventos e proventos e proventos curados da v2.5."""
+    fs = []
+    a = FONTES / "recuperacoes_v25" / "eventos" / "eventos_coletados_v25.csv"
+    if a.exists():
+        d = E.ler_csv(a, infer_schema_length=0)
+        fs.append(d.select("ticker", pl.coalesce(pl.col("data_ex").str.to_date(strict=False), pl.col("data_marca_cotahist").str.to_date(strict=False)).alias("data_doc"),
+                           pl.col("sha256"), pl.col("caminho_local").alias("arquivo"), pl.lit("evento coletado (v2.5)").alias("tipo_doc"),
+                           pl.col("razao_novas_por_antiga").str.replace(",", ".").cast(pl.Float64, strict=False).alias("razao_doc"), pl.lit(None, pl.Float64).alias("provento_doc")))
+    a = FONTES / "recuperacoes_v25" / "proventos" / "proventos_coletados_v25.csv"
+    if a.exists():
+        d = E.ler_csv(a, infer_schema_length=0)
+        fs.append(d.select("ticker", pl.coalesce(pl.col("data_ex").str.to_date(strict=False), pl.col("data_com").str.to_date(strict=False)).alias("data_doc"),
+                           pl.col("sha256"), pl.col("caminho_local").alias("arquivo"), pl.lit("provento coletado (v2.5)").alias("tipo_doc"), pl.lit(None, pl.Float64).alias("razao_doc"),
+                           pl.col("valor_por_acao").str.replace(",", ".").cast(pl.Float64, strict=False).alias("provento_doc")))
+    out = pl.concat(fs, how="vertical_relaxed") if fs else pl.DataFrame(schema={"ticker": pl.String, "data_doc": pl.Date, "sha256": pl.String, "arquivo": pl.String, "tipo_doc": pl.String})
+    return out.filter(pl.col("data_doc").is_not_null(), pl.col("sha256").is_not_null(), pl.col("sha256") != "")
+
+
+def main():
+    with Etapa(__file__) as E:
+        dv = E.ler_dado("conferencia_retornos_divergencias").filter(pl.col("janela") == "janela_principal", pl.col("causa").is_in(["evento_divergente", "evento_ausente"]))
+        difere = lambda x, y: (pl.col(x) - pl.col(y)).abs() > TOL * pl.max_horizontal(pl.lit(1.0), pl.col(x).abs())
+        dv = dv.with_columns(
+            pl.when(pl.col("causa") == "evento_divergente").then(
+                pl.when(difere("razao_ff3", "razao_marketdata") & difere("provento_ff3", "provento_marketdata")).then(pl.lit("razao_e_valor_de_provento_diferentes"))
+                .when(difere("razao_ff3", "razao_marketdata")).then(pl.lit("razao_diferente"))
+                .when(difere("provento_ff3", "provento_marketdata")).then(pl.lit("valor_de_provento_diferente"))
+                .otherwise(pl.lit("evento_marcado_nos_dois_sem_diferenca_de_valor")))
+            .otherwise(
+                pl.when(pl.col("evento_inferido_ff3")).then(pl.lit("evento_so_no_ff3_inferido_por_salto"))
+                .when(pl.col("razao_ff3") != 1.0).then(pl.lit("evento_em_acoes_so_no_ff3"))
+                .when(pl.col("provento_ff3") > 0).then(pl.lit("provento_so_no_ff3"))
+                .otherwise(pl.lit("distribuicao_em_outro_ativo_so_no_ff3"))).alias("causa_identificada"))
+        # documentos arquivados do mesmo papel a até 10 dias do intervalo
+        docs = documentos(E)
+        dm = dv.select("ticker", "data_inicio", "data_fim").join(docs, on="ticker", how="inner").filter(
+            (pl.col("data_doc") >= pl.col("data_inicio").dt.offset_by("-10d")), (pl.col("data_doc") <= pl.col("data_fim").dt.offset_by("10d")))
+        dm = dm.group_by("ticker", "data_inicio", "data_fim").agg(pl.col("sha256").unique().sort().str.join(";").alias("documento_arquivado_sha256"),
+                                                                 pl.col("arquivo").unique().sort().str.join(";").alias("documento_arquivado"),
+                                                                 pl.col("razao_doc").drop_nulls().sort().product().alias("_razao_doc"), pl.col("razao_doc").drop_nulls().len().alias("_n_rz"),
+                                                                 pl.col("provento_doc").drop_nulls().sort().sum().alias("_prov_doc"), pl.col("provento_doc").drop_nulls().len().alias("_n_pv"))
+        dv = dv.join(dm, on=["ticker", "data_inicio", "data_fim"], how="left")
+        # o documento CONFERE o valor quando a razão (produto) ou a soma dos proventos por ação do documento é igual à do FF3 no intervalo (diferença < 1%)
+        perto = lambda a, b: ((pl.col(a) - pl.col(b)).abs() <= 0.01 * pl.col(b).abs())
+        dv = dv.with_columns(pl.when(pl.col("documento_arquivado_sha256").is_null()).then(None)
+                             .when((pl.col("_n_rz") > 0) & (pl.col("razao_ff3") != 1.0)).then(perto("_razao_doc", "razao_ff3"))
+                             .when((pl.col("_n_pv") > 0) & (pl.col("provento_declarado_ff3") > 0)).then(perto("_prov_doc", "provento_declarado_ff3"))
+                             .otherwise(None).alias("documento_confere_valor_ff3")).drop("_razao_doc", "_n_rz", "_prov_doc", "_n_pv")
+        fonte = pl.col("fonte_evento_ff3").fill_null("")
+        oficial = (~pl.col("evento_inferido_ff3")) & ~fonte.str.contains("salto")
+        dv = dv.with_columns(
+            pl.when(pl.col("documento_confere_valor_ff3").fill_null(False)).then(pl.lit("documento_arquivado_confere_valor"))
+            .when(oficial).then(pl.lit("fonte_oficial_estruturada"))
+            .otherwise(pl.lit("inferido_sem_documento")).alias("evidencia_do_valor_ff3"))
+        dv = dv.with_columns((pl.col("evidencia_do_valor_ff3") != "inferido_sem_documento").alias("valor_documentalmente_comprovado"))
+        E.gravar(dv.sort("ticker", "data_fim"), "conferencia_eventos_evidencia")
+        # observações mensais USADAS que contêm o fim da divergência
+        pe = E.ler_dado("painel_amplo_por_empresa").filter(pl.col("observacao_mensal_valida")).select(
+            "company_id", "ano_mes", "data_inicio", "data_fim", "retorno_patrimonial_verificado", pl.col("ticker_no_fim_do_mes").alias("ticker"))
+        ob = dv.select("ticker", pl.col("data_inicio").alias("div_ini"), pl.col("data_fim").alias("div_fim"), "causa", "causa_identificada", "evidencia_do_valor_ff3",
+                       "valor_documentalmente_comprovado", "ret_ff3", "ret_marketdata").join(pe, on="ticker", how="inner").filter(
+            pl.col("div_fim") > pl.col("data_inicio"), pl.col("div_fim") <= pl.col("data_fim"))
+        ob = ob.group_by("company_id", "ano_mes", "ticker", "retorno_patrimonial_verificado").agg(
+            pl.col("causa").unique().sort().str.join("+"), pl.col("causa_identificada").unique().sort().str.join("+"),
+            pl.col("evidencia_do_valor_ff3").unique().sort().str.join("+"), pl.col("valor_documentalmente_comprovado").all().alias("valor_documentalmente_comprovado"))
+        ob = ob.with_columns((pl.col("retorno_patrimonial_verificado") & ~pl.col("valor_documentalmente_comprovado")).alias("certificacao_suspensa"))
+        E.gravar(ob.sort("company_id", "ano_mes"), "observacoes_com_divergencia_de_evento")
+        # os 7 intervalos com diferença monetária da v2.7
+        d7 = E.ler_anterior("conferencia_retornos_divergencias").filter(pl.col("janela") == "janela_principal", pl.col("causa") == "evento_divergente", pl.col("provento_ff3") > 0,
+                                                                     pl.col("provento_marketdata") > 0, difere("provento_ff3", "provento_marketdata"))
+        b8 = E.ler_dado("conferencia_retornos_marketdata")
+        iv8 = E.ler_dado("conferencia_retornos_divergencias").select("ticker", "data_inicio", "data_fim", pl.col("causa").alias(f"causa_{_TAG}"), pl.col("provento_ff3").alias(f"provento_ff3_{_TAG}"),
+                                                                     pl.col("ret_ff3").alias(f"ret_ff3_{_TAG}"), pl.col("dif").alias(f"dif_{_TAG}"))
+        rm7 = d7.select("ticker", "data_inicio", "data_fim", pl.col("provento_ff3").alias(f"provento_ff3_{_TAG_ANT}"), "provento_marketdata", pl.col("ret_ff3").alias(f"ret_ff3_{_TAG_ANT}"), "ret_marketdata",
+                        pl.col("dif").alias(f"dif_{_TAG_ANT}")).join(iv8, on=["ticker", "data_inicio", "data_fim"], how="left")
+        rm7 = rm7.with_columns(pl.when(pl.col(f"causa_{_TAG}").is_null()).then(pl.lit("deixou de divergir > 0,5 p.p. (ver conferencia_retornos_marketdata)"))
+                               .when(~difere(f"provento_ff3_{_TAG}", "provento_marketdata")).then(pl.lit("provento reconciliado pela quantidade na data com (R1); resta diferença de convenção"))
+                               .otherwise(pl.lit("valor de provento continua diferente")).alias(f"situacao_{_TAG}"))
+        E.gravar(rm7.sort("ticker", "data_fim"), f"revisao_divergencias_monetarias_{_TAG_ANT}")
+        with pl.Config(tbl_rows=60, tbl_width_chars=230, fmt_str_lengths=60):
+            print(dv.group_by("causa", "causa_identificada", "evidencia_do_valor_ff3").len().sort("causa", "causa_identificada", "evidencia_do_valor_ff3"))
+            print(ob.group_by("causa", "retorno_patrimonial_verificado", "valor_documentalmente_comprovado", "certificacao_suspensa").len().sort("causa", "retorno_patrimonial_verificado"))
+            print(rm7.select("ticker", "data_fim", f"provento_ff3_{_TAG_ANT}", f"provento_ff3_{_TAG}", "provento_marketdata", f"causa_{_TAG}", f"situacao_{_TAG}"))
+            print("conferência: linhas do resumo do B5", b8.height)
+
+
+if __name__ == "__main__":
+    main()

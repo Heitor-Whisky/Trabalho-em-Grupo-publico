@@ -1,0 +1,97 @@
+"""Caminhos e utilidades comuns da versão 2 (FF3 histórico). O projeto principal (B) e a versão 1 (cotacoes_v11_1)
+são só lidos; tudo o que esta versão grava fica em ff3_v2/."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import polars as pl
+
+BASE = Path(__file__).resolve().parents[1]                  # ff3_v2_24/camada_dados (v2.24: camada de dados própria da versão 2.24)
+A = BASE.parents[1]                                         # Trabalho Fama 3 Fatores (v2.24: um nível acima, porque a camada está dentro de ff3_v2_24)
+# v2.24: insumos cortados em 30/11/2026 e insumos apagados em 24/10/2026 restaurados do git do projeto (commit anterior a 25ca24c4); cópia byte a byte de C:/motor_execucoes/ff3_v2_24_insumos_20261207 dentro da pasta da versão, porque o e00 inventaria os insumos pelo caminho relativo à pasta do Mestrado
+INSUMOS_V224 = BASE.parent / "insumos_corte_20261130"
+RESTAURADOS_V224 = INSUMOS_V224 / "restaurados_git_25ca24c4"
+V1 = A / "cotacoes_v11_1"
+PROJ = A.parent / "Trabalho em Grupo"                       # projeto principal (somente leitura)
+DADOS, FONTES, SAIDA = BASE / "dados", BASE / "fontes", BASE / "saida"
+for _p in (DADOS, FONTES, SAIDA):
+    _p.mkdir(exist_ok=True)
+
+COTAHIST = INSUMOS_V224 / "cotahist_vista_anos"                     # v2.24: 2010-2025 iguais a cotahist_vista_v11_20261004/anos; 2026 até 30/11/2026
+CENSO = RESTAURADOS_V224 / "data/audits/revisao_v11_1_20261004/universo_486_conciliacao"
+CADASTRO = PROJ / "data/raw/safras/20261124/cad/cad_cia_aberta.csv"      # v2.24: o cadastro de 04/10/2026 foi apagado e não está no git; vale o último retrato anterior ao corte
+EVENTOS_B = [RESTAURADOS_V224 / "data/research" / d for d in
+             ("eventos_b3_20261002", "eventos_b3_recuperadas_20261003", "eventos_b3_v11_20261004", "eventos_b3_fictor_v11_20261004")] \
+    + [INSUMOS_V224 / "eventos_b3_20261207_cortado"]                 # v2.24: coleta da B3 de 07/12/2026 (eventos até 30/11/2026)
+CVM_ZIPS = [INSUMOS_V224 / "cvm/dfp", INSUMOS_V224 / "cvm/itr", PROJ / "data/raw/cvm/dfp", PROJ / "data/raw/cvm/itr", PROJ / "data/research/round3/raw"]   # v2.24: 2020-2026 da safra 20261207 cortada em 30/11/2026
+FRE_DIRS = [INSUMOS_V224 / "fre"]       # v2.24: FRE 2010-2026 baixados em 07/12/2026 (fre_capital_20261207), versões com DT_RECEB até 30/11/2026
+E08 = RESTAURADOS_V224 / "data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa"
+E19 = RESTAURADOS_V224 / "data/audits/revisao_v11_1_20261004/evidencias/E19_sucessoes_codigos"
+DECISOES_RETORNO = RESTAURADOS_V224 / "data/audits/revisao_v11_1_20261004/retornos/decisoes_retorno_v11_1.csv"
+NEFIN = A / "nefin_factors.csv"
+
+# Eventos já coletados (B) e coleta nova (esta versão)
+EVENTOS_NOVOS = A / "ff3_v2" / "fontes" / "eventos_b3_v2"      # v2.24: coleta da v2 (out/2026), só lida; v2_02 não roda na camada da 2.24
+
+CLASSES_ACAO = ["ON", "PN", "PNA", "PNB", "PNC", "PND", "PNE", "PNF", "PNG", "PNH", "UNT"]
+BDI_ACEITOS = ["02", "05", "06", "07", "08", "58"]
+ANO_INI, ANO_FIM = 2010, 2026
+# v2.25 (revisão independente de 07/12/2026): regras ainda sem decisão do pesquisador, cada uma atrás de uma chave com nome, registrada no manifesto
+# da v2_06. A variável de ambiente só serve para medir a regra ligada e desligada; o valor usado fica no manifesto.
+import os as _os  # noqa: E402
+PORTAO_FRE_CONFIRMADO = _os.environ.get("FF3_PORTAO_FRE_CONFIRMADO", "1") == "1"   # FRE que muda a série depois do 1º ITR só vale se a âncora seguinte o confirmar (aprovado, cartão 07/12 20:16 UTC)
+ZERO_REGRA = _os.environ.get("FF3_ZERO_REGRA", "i")                                # decisão (cartão 07/12 20:23 UTC): i = zero só com a outra espécie positiva no mesmo documento; atual | ii | iii só para medir
+REINICIO_COM_TESTES = _os.environ.get("FF3_REINICIO_COM_TESTES", "1") == "1"      # item 7: o reinício após zero passa pelos testes dos outros ramos
+ITR_CONTRA_FRE_ZERO = _os.environ.get("FF3_ITR_CONTRA_FRE_ZERO", "1") == "1"      # decisão (cartão 07/12 20:35 UTC): espécie com todos os FREs zero e ITR/DFP positivo em >= metade: vale o ITR
+assert ZERO_REGRA in ("atual", "i", "ii", "iii"), ZERO_REGRA
+ANOS_FORMACAO = list(range(2011, 2026))   # formação em jun/t, com Dec t-1 em 2010; 2026 só na base (sem NEFIN completo)
+
+# Setores CVM de empresas financeiras (mesma regra do projeto principal, documentada em docs/pesquisa/UNIVERSO_277.md)
+SETORES_FINANCEIROS = {
+    "Bancos", "Seguradoras e Corretoras", "Intermediação Financeira", "Crédito Imobiliário",
+    "Emp. Adm. Part. - Bancos", "Emp. Adm. Part. - Seguradoras e Corretoras", "Emp. Adm. Part. - Intermediação Financeira",
+    "Emp. Adm. Part. - Crédito Imobiliário", "Bolsas de Valores/Mercadorias e Futuros",
+}
+
+
+def digitos(s):
+    return re.sub(r"\D", "", s or "")
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for bloco in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def registrar(etapa, insumos, saidas, extra=None):
+    """Acrescenta ao manifesto os sha256 dos insumos, das saídas e do código de uma etapa."""
+    arq = BASE / "manifest.json"
+    m = json.loads(arq.read_text("utf8")) if arq.exists() else {}
+    m[etapa] = {"insumos": {str(p): sha256(p) for p in insumos if Path(p).exists()},
+                "saidas": {str(Path(p).relative_to(BASE)): sha256(p) for p in saidas},
+                "codigo": sha256(Path(__file__).parent / f"{etapa}.py"), **(extra or {})}
+    arq.write_text(json.dumps(m, ensure_ascii=False, indent=2), "utf8")
+
+
+def br_num(col):
+    """'1.234,56' -> 1234.56"""
+    return pl.col(col).str.replace_all(r"\.", "").str.replace(",", ".").cast(pl.Float64)
+
+
+def ex_marks(spec):
+    """Letras da marca ex da COTAHIST na especificação ('ON EDJ NM' -> 'DJ')."""
+    return (spec.str.split(" ").list.eval(pl.element().filter(pl.element().str.contains(r"^\*?E[DJRBGSCX]+$"))
+                                          .str.replace(r"^\*", "").str.slice(1)).list.join(""))
+
+
+def ler_csv_cvm(dados, **kw):
+    """CSV da CVM em latin1 com ';'; tolera aspas soltas em descrições."""
+    import io
+    try:
+        return pl.read_csv(io.BytesIO(dados), separator=";", encoding="latin1", infer_schema=False, **kw)
+    except pl.exceptions.ComputeError:
+        return pl.read_csv(io.BytesIO(dados), separator=";", encoding="latin1", infer_schema=False, quote_char=None, **kw)
