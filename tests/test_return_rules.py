@@ -154,16 +154,15 @@ def test_asset_without_a_series_at_the_exit_is_refused():
         exits([dict(company_id="Z", tipo="troca", relacao_troca=1.0, simbolo_incorporadora="ZZZZ3.B3")])
 
 
-def test_versioned_registry_is_complete_except_magnesita_abroad():
-    """The registry of the 65 windows (E1, 13/12/2026): 58 rows. The two fills done on the PC on 13/12/2026: Biosev's PTAX (BCB,
-    14/05/2021, date by convention) and the code of Mosaico's subscription warrant (BPAN12). Pending only Magnesita (C1, 13/12/2026):
-    the London close of RHI Magnesita at the window exit and the GBP rate of that day. When the PC fills them, this list becomes empty."""
+def test_versioned_registry_is_complete():
+    """The registry of the 65 windows (E1, 13/12/2026): 58 rows, none pending. The fills done on the PC on 13/12/2026: Biosev's PTAX (BCB,
+    14/05/2021, date by convention), the code of Mosaico's subscription warrant (BPAN12) and Magnesita's asset abroad (C1): the London
+    close of RHI Magnesita on 01/04/2019, the window exit, 4650 GBp (Yahoo), and the GBP PTAX of that day (BCB, 5.0847)."""
     from marketdata.services.return_rules import REGISTRY, registry_pending
     from marketdata.utils.paths import localizar
     reg = pl.read_csv(localizar(REGISTRY), infer_schema=False)
     assert reg.height == 58 and reg["sha256"].str.len_chars().eq(64).all()
-    pending = registry_pending(reg)
-    assert pending["company_id"].to_list() == ["BR_CVM_020842"] and pending["pendencia"][0].startswith("Ativo recebido em outra bolsa")
+    assert registry_pending(reg).height == 0
 
 
 def test_share_still_trading_at_the_window_exit_is_refused():

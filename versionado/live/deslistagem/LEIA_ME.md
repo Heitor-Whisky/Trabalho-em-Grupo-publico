@@ -38,15 +38,13 @@ A regra recusa:
 
 ## Preenchimentos feitos no PC (13/12/2026)
 
-`return_rules.registry_pending` acusa uma pendência só: a Magnesita. `test_versioned_registry_is_complete_except_magnesita_abroad` exige isso.
+`return_rules.registry_pending` não acusa pendência. `test_versioned_registry_is_complete` exige isso.
 
-- **Magnesita (BR_CVM_020842), pendente (C1):** faltam quatro dados:
-  - o fechamento da RHI Magnesita (RHIM) em Londres no último pregão de lá até a saída da janela da formação de 31/12/2018, em libras e não em pence;
-  - a PTAX da libra desse dia, do BCB;
-  - a data;
-  - a fonte.
-
-  Até isso ser preenchido, a regra recusa a linha. Isso é deliberado: um valor sem prova não entra.
+- **Magnesita (BR_CVM_020842), C1:** a saída da janela da formação de 31/12/2018 é 01/04/2019 (retornos da formação da rodada5_base).
+  - Preço: o fechamento da RHI Magnesita (RHIM.L) na LSE em 01/04/2019, 4.650 pence, ou seja, £ 46,50 (histórico do Yahoo; a LSE cota em pence).
+  - Câmbio: a PTAX de venda da libra de 01/04/2019, boletim de fechamento, R$ 5,0847 (serviço Olinda do BCB, `CotacaoMoedaDia`).
+  - Os dois JSON ficam em `C:/motor_execucoes/deslistagem_docs_20261213/BR_CVM_020842/externo/`; os links e os sha256 estão em `fonte_externo`.
+  - Valor recebido por ação: R$ 19,85 + 0,1998 × 46,50 × 5,0847 = R$ 67,09.
 
 - **Biosev (BR_CVM_022845):** a opção de venda era de US$ 2,00.
   - O FR de 08/04/2021 (protocolo 852127) manda converter pela taxa de venda do Banco Central do dia útil anterior a cada pagamento. O pagamento sai em parcelas, a primeira até 10 dias úteis depois do fechamento da opção, e nenhum documento dá a data.

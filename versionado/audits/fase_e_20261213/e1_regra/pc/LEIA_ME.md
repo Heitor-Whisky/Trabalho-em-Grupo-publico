@@ -45,3 +45,12 @@ A parte 2 precisa das séries B3 de retorno total dos ativos recebidos, e a roda
 - as séries B3 avulsas da pasta de pesquisa (`serie_b3_*`) têm ABEV3, NATU3, SLCE3, MBRF3, AURE3 e LAND3, mas não BPAN12, EVTC31 nem JBSS32, e terminam em 02/10/2026.
 
 Rodar com séries de procedências misturadas faria a regra recusar linhas por falta de série, não por defeito dela. As séries dos ativos recebidos precisam ser montadas na rodada que aplicar a regra; então a parte 2 pode rodar com as séries dela.
+
+## E1M: Magnesita pela cotação de Londres (13/12/2026, regra C1 do commit 8adaa29)
+
+- Saída da janela da formação de 31/12/2018 (retornos da formação da rodada5_base, A e B): 01/04/2019.
+- RHIM.L na LSE em 01/04/2019: 4.650 pence = £ 46,50 (Yahoo, `v8/finance/chart`, 20/03 a 05/04/2019; sha256 840cab91b9d8…).
+- PTAX de venda GBP de 01/04/2019, boletim de fechamento: R$ 5,0847 (BCB Olinda `CotacaoMoedaDia`; sha256 93339d796ee2…).
+- Os dois JSON estão em `C:/motor_execucoes/deslistagem_docs_20261213/BR_CVM_020842/externo/`.
+- Valor recebido: R$ 19,85 + 0,1998 × 46,50 × 5,0847 = R$ 67,09. Contra o último fechamento de MAGG3 (59,40 em 22/01/2019), a razão é 1,1295.
+- Parte 1 de novo: 58 de 58 linhas ok, nenhuma recusada; `pendencias_registro.csv` vazio; `tests/test_return_rules.py` com 13 testes passando.
