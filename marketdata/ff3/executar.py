@@ -108,13 +108,13 @@ def hash_conteudo(df, exato: bool = True) -> str:
     return hashlib.sha256(("\x1e".join(cols) + "\n" + "\n".join(linhas)).encode("utf-8")).hexdigest()
 
 
-def _hash_arquivo(p: Path):
+def _hash_arquivo(p: Path, exato: bool = True):
     import polars as pl
 
     if p.suffix == ".parquet":
-        return hash_conteudo(pl.read_parquet(p))
+        return hash_conteudo(pl.read_parquet(p), exato=exato)
     if p.suffix == ".csv":
-        return hash_conteudo(pl.read_csv(p, infer_schema_length=0))
+        return hash_conteudo(pl.read_csv(p, infer_schema_length=0), exato=exato)
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
@@ -143,8 +143,13 @@ def conferir(c) -> dict:
             q = deles / p.name
             a = _hash_arquivo(p)
             b = _hash_arquivo(q) if q.exists() else None
-            linhas.append({"lado": lado, "tabela": p.name, "pacote": a, "referencia": b,
-                           "situacao": "igual" if a == b else ("so_no_pacote" if b is None else "diferente")})
+            situacao = "igual" if a == b else ("so_no_pacote" if b is None else "diferente")
+            if situacao == "diferente" and _hash_arquivo(p, exato=False) == _hash_arquivo(q, exato=False):
+                # os floats só diferem depois do 12º algarismo significativo (o hash_conteudo do FF3 com exato=False). Na prova de 13/12/2026, o fator de
+                # ajuste da base_diaria saiu diferente da 2.24 no último bit (1e-15) em 8 papéis, com o mesmo script, os mesmos insumos na mesma ordem e
+                # o pacote determinístico entre execuções: o ambiente da camada da 2.24 não foi registrado. Conta como igual, listada à parte.
+                situacao = "igual_12_algarismos"
+            linhas.append({"lado": lado, "tabela": p.name, "pacote": a, "referencia": b, "situacao": situacao})
     out = c.saida / "conferencia"
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "tabelas.csv", "w", newline="", encoding="utf8") as f:
@@ -155,12 +160,12 @@ def conferir(c) -> dict:
     for e in NOMES:
         j = c.saida / "aberturas" / f"{e}.json"
         vigia[e] = json.loads(j.read_text("utf8")) if j.exists() else None
-    contagem = {s: sum(1 for x in linhas if x["situacao"] == s) for s in ("igual", "diferente", "so_no_pacote")}
+    contagem = {s: sum(1 for x in linhas if x["situacao"] == s) for s in ("igual", "igual_12_algarismos", "diferente", "so_no_pacote")}
     nao_lidos = declarados_nao_lidos(c)
     with open(out / "declarados_nao_lidos.csv", "w", newline="", encoding="utf8") as f:
         f.write("caminho\n" + "".join(f"{x}\n" for x in nao_lidos))
     resumo = {"config": str(c.arquivo), "tabelas": contagem, "vigia_limpa": all(v and v.get("limpa") for v in vigia.values()), "vigia": vigia,
-              "declarados_nao_lidos": len(nao_lidos),
+              "declarados_nao_lidos": len(nao_lidos), "iguais_so_ate_12_algarismos": [x["tabela"] for x in linhas if x["situacao"] == "igual_12_algarismos"],
               "tudo_ok": bool(linhas) and contagem["diferente"] == 0 and contagem["so_no_pacote"] == 0 and all(v and v.get("limpa") for v in vigia.values())
               and not nao_lidos}
     (out / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1) + "\n", encoding="utf8")

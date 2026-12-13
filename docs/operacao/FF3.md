@@ -42,6 +42,6 @@ Um insumo que não está mais no lugar de 13/12/2026 (por exemplo os zips da COT
 & C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata ff3 config/ff3/v2_24_pacote.json conferir
 ```
 
-`cadeia --desde <etapa>` retoma do meio. `conferir` compara cada tabela gravada com a mesma tabela da rodada de referência (`referencia.camada` e `referencia.dados`) pelo sha256 de conteúdo exato do FF3, que não depende da ordem das linhas. O resultado fica em `<saída>/conferencia/` (`tabelas.csv` e `resumo.json`, com `tudo_ok`).
+`cadeia --desde <etapa>` retoma do meio. `conferir` compara cada tabela gravada com a mesma tabela da rodada de referência (`referencia.camada` e `referencia.dados`) pelo sha256 de conteúdo exato do FF3, que não depende da ordem das linhas. Uma tabela que só difere nos floats depois do 12º algarismo significativo conta como igual e fica listada à parte (`igual_12_algarismos`). Na prova de 13/12/2026, a `base_diaria` e a `base_mestre_diaria` saíram assim: o fator de ajuste de 8 papéis difere da 2.24 no último bit (1e-15), com o mesmo script, os mesmos insumos na mesma ordem e o pacote igual entre execuções. O ambiente da camada da 2.24 não foi registrado. O resultado fica em `<saída>/conferencia/` (`tabelas.csv` e `resumo.json`, com `tudo_ok`).
 
 Na 2.24, o `run_all.py` inteiro (125 passos) levou cerca de 30 minutos no PC, e a cadeia é uma parte dele. Siga as [regras de memória](ORGANIZACAO.md): uma rodada por vez, nunca durante outra rodada, e a saída em `C:/motor_execucoes`.

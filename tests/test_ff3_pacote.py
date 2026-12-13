@@ -168,7 +168,12 @@ def test_conferir_compara_com_a_referencia(tmp_path):
     cfg = json.loads(arquivo.read_text("utf8")) | {"referencia": {"dados": str(ref)}}
     arquivo.write_text(json.dumps(cfg), encoding="utf8")
     r = executar.conferir(load(arquivo))
-    assert r["tabelas"] == {"igual": 1, "diferente": 1, "so_no_pacote": 0} and not r["tudo_ok"]
+    assert r["tabelas"] == {"igual": 1, "igual_12_algarismos": 0, "diferente": 1, "so_no_pacote": 0} and not r["tudo_ok"]
+    # float que só difere no último bit conta como igual até 12 algarismos, listado à parte
+    assert s["k"].dtype == pl.Float64
+    s.with_columns((pl.col("k") * (1 + 5e-16)).alias("k")).write_parquet(ref / "sucessoes_instrumentos.parquet")
+    r = executar.conferir(load(arquivo))
+    assert r["tabelas"]["igual_12_algarismos"] == 1 and r["iguais_so_ate_12_algarismos"] == ["sucessoes_instrumentos.parquet"]
 
 
 def test_saida_dentro_da_versao_recusada(tmp_path):
