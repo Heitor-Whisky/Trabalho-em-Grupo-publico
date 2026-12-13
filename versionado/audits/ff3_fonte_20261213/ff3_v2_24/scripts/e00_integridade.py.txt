@@ -1,0 +1,110 @@
+"""e00 / e98: integridade das versões anteriores e do projeto de origem por SHA-256.
+
+Escopo (declarado):
+  * TODOS os arquivos de cotacoes_v11_1, ff3_v2, ff3_v2_1, ff3_v2_2, ff3_v2_3, Artigos/ e os arquivos soltos da pasta do trabalho (nefin_factors.csv, Fatores NEFIN.xlsx, plano .docx);
+  * do projeto de origem ("Trabalho em Grupo", dezenas de GB e pastas sem permissão de leitura): TODOS os arquivos das pastas efetivamente lidas por qualquer
+    versão do FF3 (união dos insumos dos manifestos v11.1, v2, v2.1, v2.2, v2.3 e dos caminhos de comum.py). As demais pastas do projeto de origem não são lidas
+    pelo FF3 e ficam fora do escopo — isso é registrado, não omitido.
+Uso:
+  python e00_integridade.py          -> se fontes/integridade_inicial.json não existe, cria (congelado); se existe, compara e falha em qualquer diferença
+  python e00_integridade.py final    -> grava logs/integridade_final.json e compara com o inicial (é a etapa e98)
+"""
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+import versao
+from comum import A, BASE, PACOTE_ACADEMICO, COTAHIST, E08, E19, EVENTOS_B, EVIDENCIAS_TG, FONTES, LOGS, MARKETDATA, PROJ, Etapa
+
+# item 11: todas as versões anteriores por varredura (ff3_v2*), menos a pasta desta versão; o plano desta versão é escrito durante a rodada e fica fora
+PASTAS_FF3 = [A / "cotacoes_v11_1", *sorted(p for p in A.glob("ff3_v2*") if p.is_dir() and p.name != versao.PASTA), A / "Artigos"]
+# v2.14 (PLANO_V2_14.md; D6): pacotes acadêmicos já entregues (ff3_v3_*, exceto o que ESTA versão gera: comum.PACOTE_ACADEMICO) e o artigo (artigo/) também são só leitura
+PASTAS_FF3 += [p for p in sorted(A.glob("ff3_v3_*")) if p.is_dir() and p.name != PACOTE_ACADEMICO] + [A / "artigo"]
+ARQS_SOLTOS = [p for p in A.iterdir() if p.is_file() and p.name != versao.PLANO]
+PASTAS_ORIGEM = [COTAHIST, E08, E19, *EVENTOS_B,
+                 PROJ / "data/research/round3/raw", PROJ / "data/raw/cvm/itr", PROJ / "data/raw/cvm/dfp",
+                 PROJ / "data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes", PROJ / "data/audits/formacao_v11_1_20261004",
+                 PROJ / "data/audits/revisao_v11_1_20261004/universo_486_conciliacao", PROJ / "data/audits/revisao_v11_20261004/evidencias/E11_universo_cadastro_hbts/fontes",
+                 PROJ / "data/exports/mestrado_didatico_v11_1_20261004",
+                 # v2.6: o que a integração com o MarketData lê (zips da COTAHIST de todos os mercados, CVM, séries, evidências e o código do pacote)
+                 PROJ / "data/raw/b3/cotahist", PROJ / "data/raw/cvm", *EVIDENCIAS_TG, *sorted((PROJ / "data/research").glob("serie_b3_*")), MARKETDATA]
+ARQS_ORIGEM = [PROJ / "Base_Referencia_B3_CVM_2011_2025_revisada.xlsx", PROJ / "Base_Referencia_B3_CVM_2011_2025.xlsx"]
+
+
+def h(p):
+    d = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            d.update(b)
+    return d.hexdigest()
+
+
+def inventario():
+    arqs, sem_acesso = {}, []
+    for pasta in PASTAS_FF3 + PASTAS_ORIGEM:
+        if not pasta.exists():
+            sem_acesso.append(f"inexistente: {pasta}")
+            continue
+        for p in sorted(pasta.rglob("*")):
+            if "__pycache__" in p.parts:       # bytecode gerado ao executar scripts não é conteúdo
+                continue
+            try:
+                if p.is_file():
+                    arqs[str(p.relative_to(A.parent))] = p
+            except PermissionError:
+                sem_acesso.append(str(p))
+    for p in ARQS_SOLTOS + ARQS_ORIGEM:
+        arqs[str(p.relative_to(A.parent))] = p
+    # v2.17 (desvio de desempenho): leitura concorrente (I/O do OneDrive); o resultado é montado na MESMA ordem de arqs, com os mesmos erros registrados
+    from concurrent.futures import ThreadPoolExecutor
+
+    def um(item):
+        rel, p = item
+        try:
+            return rel, {"sha256": h(p), "bytes": p.stat().st_size}, None
+        except (PermissionError, OSError) as e:
+            return rel, None, f"{rel}: {e}"
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        res = list(ex.map(um, arqs.items()))
+    out = {}
+    for rel, info, err in res:
+        if info is not None:
+            out[rel] = info
+        else:
+            sem_acesso.append(err)
+    return out, sem_acesso
+
+
+def main():
+    final = len(sys.argv) > 1 and sys.argv[1] == "final"
+    ini_p = FONTES / "integridade_inicial.json"
+    with Etapa(Path(__file__).with_name("e98_integridade_final.py") if final else __file__) as E:
+        t = time.time()
+        atual, sem = inventario()
+        doc = {"criado_em": time.strftime("%Y-%m-%dT%H:%M:%S"), "escopo": {"pastas_ff3": [str(p) for p in PASTAS_FF3], "pastas_origem": [str(p) for p in PASTAS_ORIGEM],
+                                                                          "arquivos": [str(p) for p in ARQS_SOLTOS + ARQS_ORIGEM]},
+               "n_arquivos": len(atual), "sem_acesso": sem, "arquivos": atual}
+        if not ini_p.exists() and not final:
+            E.gravar_texto(json.dumps(doc, ensure_ascii=False, indent=0), ini_p)
+            print(f"integridade inicial congelada: {len(atual)} arquivos ({time.time() - t:.0f}s); sem acesso: {len(sem)}")
+            E.extra["integridade"] = {"modo": "criado", "n_arquivos": len(atual)}
+            return
+        ini = json.loads(E.ler_bytes(ini_p).decode("utf8"))["arquivos"]
+        alterados = [k for k in ini if k in atual and ini[k]["sha256"] != atual[k]["sha256"]]
+        removidos = [k for k in ini if k not in atual]
+        novos = [k for k in atual if k not in ini]
+        res = {"modo": "final" if final else "conferencia", "n_inicial": len(ini), "n_atual": len(atual), "alterados": alterados, "removidos": removidos, "novos": novos}
+        if final:
+            E.gravar_texto(json.dumps({**doc, "comparacao": res}, ensure_ascii=False, indent=0), LOGS / "integridade_final.json")
+        E.extra["integridade"] = {k: (v if not isinstance(v, list) else len(v)) for k, v in res.items()}
+        print(f"integridade ({res['modo']}): {len(ini)} arquivos no inicial; alterados {len(alterados)}, removidos {len(removidos)}, novos {len(novos)} ({time.time() - t:.0f}s)")
+        for x in (alterados + removidos + novos)[:30]:
+            print("  DIFERENÇA:", x)
+    if alterados or removidos or novos:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

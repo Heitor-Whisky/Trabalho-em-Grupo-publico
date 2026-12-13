@@ -1,0 +1,82 @@
+"""e08: painel mensal de estimação (jul/2011 a jun/2026) da v2.9, SEM seleção automática de meses.
+
+Uma linha por especificação (variante x ponderação) e mês, com todos os 180 meses. Retornos das seis carteiras = posições com retorno conhecido (convenção patrimonial). Indicadores SEPARADOS e
+específicos da ponderação (VW usa pesos; EW usa contagem de posições):
+  cobertura_posicoes_min              fração (VW: do peso; EW: das posições) com retorno conhecido, menor das seis carteiras
+  cobertura_capitalizacao_min         VW: peso conhecido / (peso conhecido + peso diagnóstico das posições sem peso); EW: n.a. (nulo)
+  cobertura_retorno_auditado_min      fração com retorno total certificado (sem provento pendente, evento inferido, marca X, salto residual, junção sem prova)
+  cobertura_peso_valido_min           VW/EW: fração com peso totalmente válido (quantidade atual, tesouraria publicada, âncora reconciliada, sem evento pendente, preço válido)
+  cobertura_eventos_reconciliados_min fração sem evento de ações pendente entre a âncora de ações e a data do peso
+  maior_peso_relativo_max, n_efetivo_min, hhi_max (VW)
+Sensibilidades (definidas antes das regressões, exceto a marcada): painel_estimacao_sens_completo, painel_estimacao_sens_cobertura_95, painel_estimacao_sens_cobertura_95_diag (ACRESCENTADA
+na v2.2 depois da primeira rodada de regressões, por razão de medida; preservada e identificada como posterior à análise inicial).
+Fatores: NEFIN (composto, soma e pernas, em colunas separadas) como referência externa; réplicas v2.5 (seis carteiras do próprio painel).
+Saídas (dados/): painel_estimacao, painel_estimacao_sens_completo, painel_estimacao_sens_cobertura_95, painel_estimacao_sens_cobertura_95_diag, painel_fora_do_periodo, ff3_fatores_replicados
+"""
+import io
+
+import polars as pl
+
+from comum import FIM_PAINEL, INICIO_PAINEL, NEFIN, Etapa
+
+NOMES = {"S/L": "SL", "S/M": "SM", "S/H": "SH", "B/L": "BL", "B/M": "BM", "B/H": "BH"}
+
+
+def main():
+    with Etapa(__file__) as E:
+        cart = E.ler_dado("ff3_carteiras_mensais")
+        nm = E.ler_v2("ff3_nefin_mensal").filter(pl.col("mes_completo"))
+        daily = pl.read_csv(io.BytesIO(E.ler_bytes(NEFIN))).with_columns(pl.col("Date").str.to_date()).with_columns(pl.col("Date").dt.strftime("%Y-%m").alias("ano_mes"))
+        soma = daily.group_by("ano_mes").agg(pl.col("Rm_minus_Rf").sort().sum().alias("Mkt_nefin_soma"))
+        nefin = nm.join(soma, on="ano_mes", how="left").select("ano_mes", "Rf", pl.col("Mkt").alias("Mkt_nefin"), pl.col("SMB").alias("SMB_nefin"), pl.col("HML").alias("HML_nefin"), "Mkt_nefin_soma",
+                                                            pl.col("SMB_soma").alias("SMB_nefin_soma"), pl.col("HML_soma").alias("HML_nefin_soma"), pl.col("SMB_pernas").alias("SMB_nefin_pernas"), pl.col("HML_pernas").alias("HML_nefin_pernas"))
+        partes, rep = [], []
+        for v in cart["variante"].unique().sort().to_list():
+            c = cart.filter(pl.col("variante") == v)
+            for peso, col in (("vw", "ret_vw_conhecidas"), ("ew", "ret_ew_conhecidas")):
+                ret = c.pivot(on="portfolio", index="ano_mes", values=col).rename({k: f"ret_{n}" for k, n in NOMES.items()})
+                # v2.4: cada ponderação usa SUAS coberturas (a v2.3 usava a cobertura diagnóstica VW também no EW: sens_cobertura_95_diag do EW era um filtro VW)
+                if peso == "vw":
+                    cob_pos, cob_cap, cob_aud, cob_val, cob_ev, cob_diag, cob_qc = "cobertura_vw_posicoes_ret_conhecido", "cobertura_vw_capitalizacao", "cobertura_vw_retorno_auditado", "cobertura_vw_peso_valido", "cobertura_vw_eventos_reconciliados", "cobertura_vw_posicoes_ret_conhecido_diag", "cobertura_vw_quantidade_comprovada"
+                else:
+                    cob_pos, cob_cap, cob_aud, cob_val, cob_ev, cob_diag, cob_qc = "cobertura_ew_posicoes_ret_conhecido", "cobertura_ew_capitalizacao", "cobertura_ew_retorno_auditado", "cobertura_ew_peso_valido", "cobertura_ew_eventos_reconciliados", None, "cobertura_ew_quantidade_comprovada"
+                ind = c.group_by("ano_mes").agg(
+                    pl.col("n_posicoes").min().alias("n_min_celula"), pl.col("n_posicoes").sort().sum().alias("n_posicoes_total"), pl.col("n_ret_desconhecido").sort().sum().alias("n_ret_desconhecido"),
+                    pl.col("n_encerradas_sem_destino_documentado").sort().sum().alias("n_encerradas_sem_destino_documentado"), pl.col("n_com_destino_opa_documentado").sort().sum().alias("n_com_destino_opa_documentado"),
+                    pl.col("n_sem_peso").sort().sum().alias("n_sem_peso"), pl.col(cob_pos).min().alias("cobertura_posicoes_min"), (pl.col(cob_diag).min() if cob_diag else pl.lit(None, pl.Float64)).alias("cobertura_posicoes_diag_min"), pl.col(cob_qc).min().alias("cobertura_quantidade_comprovada_min"),
+                    pl.col(cob_cap).min().alias("cobertura_capitalizacao_min"), pl.col(cob_aud).min().alias("cobertura_retorno_auditado_min"), pl.col(cob_val).min().alias("cobertura_peso_valido_min"),
+                    pl.col(cob_ev).min().alias("cobertura_eventos_reconciliados_min"), pl.col("cobertura_vw_quantidade_atual").min().alias("cobertura_vw_quantidade_atual_min"),
+                    pl.col("cobertura_vw_tesouraria_sem_incerteza").min().alias("cobertura_vw_tesouraria_sem_incerteza_min"),  # v2.17 (D27)
+                    pl.col("maior_peso_relativo").max().alias("maior_peso_relativo_max"),
+                    pl.col("n_efetivo_peso_total").min().alias("n_efetivo_min"), pl.col("hhi_peso_total").max().alias("hhi_max"), pl.col("completa_valores_e_pesos").all().alias("completa_valores_e_pesos"),
+                    pl.col("retorno_patrimonial_verificado_todas_posicoes").all().alias("retorno_patrimonial_verificado_todas_posicoes"))
+                x = ret.join(ind, on="ano_mes").join(nefin, on="ano_mes", how="left")
+                w = c.pivot(on="portfolio", index="ano_mes", values=col).sort("ano_mes")
+                if all(k in w.columns for k in NOMES):
+                    f = w.select("ano_mes", (((pl.col("S/L") + pl.col("S/M") + pl.col("S/H")) / 3) - ((pl.col("B/L") + pl.col("B/M") + pl.col("B/H")) / 3)).alias("SMB_v25"),
+                                 (((pl.col("S/H") + pl.col("B/H")) / 2) - ((pl.col("S/L") + pl.col("B/L")) / 2)).alias("HML_v25")).with_columns(pl.lit(v).alias("variante"), pl.lit(peso).alias("ponderacao"))
+                    x = x.join(f.select("ano_mes", "SMB_v25", "HML_v25"), on="ano_mes", how="left")
+                    rep.append(f)
+                partes.append(x.with_columns(pl.lit(f"{v}_{peso}").alias("especificacao"), pl.lit(v).alias("variante"), pl.lit(peso).alias("ponderacao")))
+        t = pl.concat(partes, how="diagonal_relaxed")
+        n6 = list(NOMES.values())
+        t = t.with_columns(*[(pl.col(f"ret_{n}") - pl.col("Rf")).alias(f"exc_{n}") for n in n6])
+        t = t.with_columns(pl.all_horizontal([pl.col(f"ret_{n}").is_not_null() for n in n6]).alias("seis_retornos_disponiveis"), pl.all_horizontal([pl.col(c).is_not_null() for c in ("Rf", "Mkt_nefin", "SMB_nefin", "HML_nefin")]).alias("fatores_nefin_disponiveis"))
+        t = t.with_columns((1 - pl.col("cobertura_posicoes_min")).alias("exposicao_sem_retorno_max"), (1 - pl.col("cobertura_retorno_auditado_min")).alias("exposicao_sem_retorno_auditado_max"))
+        dentro = t.filter(pl.col("ano_mes") >= INICIO_PAINEL, pl.col("ano_mes") <= FIM_PAINEL).sort("especificacao", "ano_mes")
+        fora = t.filter((pl.col("ano_mes") < INICIO_PAINEL) | (pl.col("ano_mes") > FIM_PAINEL)).with_columns(pl.lit("posterior_a_2026-06: sem fator NEFIN mensal completo; vigência ainda em curso").alias("motivo_fora_do_periodo"))
+        E.gravar(dentro, "painel_estimacao")
+        E.gravar(dentro.filter(pl.col("completa_valores_e_pesos")), "painel_estimacao_sens_completo")
+        E.gravar(dentro.filter(pl.col("cobertura_posicoes_min") >= 0.95), "painel_estimacao_sens_cobertura_95")
+        # diag: só VW (no EW não há peso diagnóstico; a v2.3 aplicava aqui um filtro VW ao EW)
+        E.gravar(dentro.filter(pl.col("cobertura_posicoes_diag_min") >= 0.95), "painel_estimacao_sens_cobertura_95_diag")
+        E.gravar(fora, "painel_fora_do_periodo")
+        E.gravar(pl.concat(rep), "ff3_fatores_replicados")
+        with pl.Config(tbl_rows=20, tbl_width_chars=220):
+            print(dentro.group_by("especificacao").agg(pl.len().alias("meses"), pl.col("seis_retornos_disponiveis").sort().sum().alias("seis_ret"), pl.col("completa_valores_e_pesos").sort().sum().alias("completos"),
+                                                      (pl.col("cobertura_posicoes_min") >= 0.95).sort().sum().alias("cob95"), pl.col("cobertura_posicoes_min").min().alias("cob_min"), pl.col("cobertura_peso_valido_min").min().alias("peso_valido_min"),
+                                                      pl.col("cobertura_peso_valido_min").sort().mean().alias("peso_valido_medio"), pl.col("maior_peso_relativo_max").max().alias("maior_peso_max")).sort("especificacao"))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,119 @@
+"""e12: comparação versão anterior x atual (versao.py) (efeitos das correções em elegibilidade, classificações, pesos, retornos, cobertura, fatores e econometria).
+
+Chave das posições: (instrumento_raiz, ano_formacao, ano_mes) — o instrumento de ORIGEM na formação. O ticker de formação (ticker) e o ticker corrente (ticker_no_fim_do_mes) aparecem
+separados (VALE5->VALE3, NATU3->NTCO3->NATU3, JSLG3->SIMH3, VIVT4->VIVT3, UGPA4->UGPA3: o ticker corrente muda sem mudar a posição).
+Categorias de retorno, que somam a UNIÃO das posições-mês das duas versões: identico, alterado, recuperado (só v2.9 conhecido), perdido (só v2.8 conhecido), ausente_nas_duas
+(posição existe mas sem retorno nas duas), so_na_<TAG_ANT> / so_na_<TAG> (posição existe só em uma versão).
+Saídas (dados/): <TAG>cmp_cobertura_anual, <TAG>cmp_exclusoes_detalhe, <TAG>cmp_reclassificacoes, <TAG>cmp_retornos_categorias, <TAG>cmp_retornos_diferencas, <TAG>cmp_pesos, <TAG>cmp_carteiras_fatores,
+<TAG>cmp_econometria, <TAG>cmp_casos, <TAG>cmp_capitalizacao
+"""
+import polars as pl
+
+from comum import Etapa
+from versao import R as _R, R_ANT as _R_ANT, ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+K = ["instrumento_raiz", "ano_formacao", "ano_mes"]
+PORTS = ["S/L", "S/M", "S/H", "B/L", "B/M", "B/H"]
+CASOS = ["VALE5", "VALE3", "NATU3", "NTCO3", "JSLG3", "SIMH3", "VIVT4", "VIVT3", "UGPA4", "MGLU3", "GFSA3", "LAME4", "BRPR3", "MPLU3", "STBP3", "STBP11", "AUTM3", "BISA3", "BSEV3", "RAIA3",
+         "ELPL4", "CTAX3", "LUPA3", "ENEV3"]
+
+
+def main():
+    with Etapa(__file__) as E:
+        # ---------- elegibilidade e classificação ----------
+        c3, c4 = E.ler_anterior("ff3_classificacao"), E.ler_dado("ff3_classificacao")
+        cob, exc_, recl = [], [], []
+        for v in ("principal", "nefin", "semfiltro", "serie_retrospectiva"):
+            a = c3.select("ano_formacao", "company_id", "ticker", pl.col(f"portfolio_{v}").alias("p23"), pl.col(f"motivo_exclusao_{v}").alias(f"motivo_{_TAG_ANT}"), pl.col("me_jun").alias(f"me_jun_{_TAG_ANT}"), pl.col("bm").alias(f"bm_{_TAG_ANT}"))
+            b = c4.select("ano_formacao", "company_id", "ticker", pl.col(f"portfolio_{v}").alias("p24"), pl.col(f"motivo_exclusao_{v}").alias(f"motivo_{_TAG}"), pl.col("me_jun").alias(f"me_jun_{_TAG}"), pl.col("bm").alias(f"bm_{_TAG}"))
+            j = a.join(b, on=["ano_formacao", "company_id", "ticker"], how="full", coalesce=True).with_columns(pl.lit(v).alias("variante"))
+            cob.append(j.group_by("variante", "ano_formacao").agg(pl.col("p23").is_not_null().sort().sum().alias(f"classificaveis_{_TAG_ANT}"), pl.col("p24").is_not_null().sort().sum().alias(f"classificaveis_{_TAG}"),
+                                                                 (pl.col("p23").is_not_null() & pl.col("p24").is_null()).sort().sum().alias(f"so_na_{_TAG_ANT}"), (pl.col("p23").is_null() & pl.col("p24").is_not_null()).sort().sum().alias(f"so_na_{_TAG}"),
+                                                                 (pl.col("p23").is_not_null() & pl.col("p24").is_not_null()).sort().sum().alias("nas_duas"),
+                                                                 (pl.col("p23").is_not_null() & pl.col("p24").is_not_null() & (pl.col("p23") != pl.col("p24"))).sort().sum().alias("reclassificadas")))
+            exc_.append(j.filter(pl.col("p23").is_null() != pl.col("p24").is_null()))
+            recl.append(j.filter(pl.col("p23").is_not_null() & pl.col("p24").is_not_null() & (pl.col("p23") != pl.col("p24"))).with_columns(
+                (pl.col(f"me_jun_{_TAG}") / pl.col(f"me_jun_{_TAG_ANT}")).log().alias("ln_me_jun"), (pl.col(f"bm_{_TAG}") / pl.col(f"bm_{_TAG_ANT}")).log().alias("ln_bm")))
+        E.gravar(pl.concat(cob).sort("variante", "ano_formacao"), f"{_TAG}cmp_cobertura_anual")
+        E.gravar(pl.concat(exc_, how="diagonal_relaxed").sort("variante", "ano_formacao", "ticker"), f"{_TAG}cmp_exclusoes_detalhe")
+        E.gravar(pl.concat(recl, how="diagonal_relaxed").sort("variante", "ano_formacao", "ticker"), f"{_TAG}cmp_reclassificacoes")
+
+        # ---------- painel: retornos e pesos (variante principal) ----------
+        sel = ["ticker", "ticker_no_fim_do_mes", "company_id", "portfolio_principal", "w", "ret_m_patrimonio", "status_mes", "retorno_patrimonial_verificado"]
+        _p3 = E.ler_anterior("ff3_painel_acoes")
+        _velho = {"retorno_patrimonial_verificado": "retorno_total_certificado"}        # nome até a v2.10
+        p3 = _p3.filter(pl.col("portfolio_principal").is_not_null()).select(*K, *[pl.col(_velho.get(x, x) if _velho.get(x, x) in _p3.columns else x).alias(f"{x}_{_TAG_ANT}") for x in sel])
+        p4 = E.ler_dado("ff3_painel_acoes").filter(pl.col("portfolio_principal").is_not_null()).select(*K, *[pl.col(x).alias(f"{x}_{_TAG}") for x in sel], "peso_reconstruido", "quantidade_comprovada_completa")
+        u = p3.join(p4, on=K, how="full", coalesce=True)
+        r3, r4 = pl.col(f"ret_m_patrimonio_{_TAG_ANT}"), pl.col(f"ret_m_patrimonio_{_TAG}")
+        em3, em4 = pl.col(f"ticker_{_TAG_ANT}").is_not_null(), pl.col(f"ticker_{_TAG}").is_not_null()
+        cat = (pl.when(em3 & ~em4).then(pl.lit(f"so_na_{_TAG_ANT}")).when(~em3 & em4).then(pl.lit(f"so_na_{_TAG}"))
+               .when(r3.is_null() & r4.is_null()).then(pl.lit("ausente_nas_duas")).when(r3.is_null()).then(pl.lit("recuperado")).when(r4.is_null()).then(pl.lit("perdido"))
+               .when((r3 - r4).abs() < 1e-9).then(pl.lit("identico")).otherwise(pl.lit("alterado")))
+        u = u.with_columns(cat.alias("categoria_retorno"), pl.coalesce(f"ticker_{_TAG}", f"ticker_{_TAG_ANT}").alias("ticker_formacao"), pl.coalesce(f"ticker_no_fim_do_mes_{_TAG}", f"ticker_no_fim_do_mes_{_TAG_ANT}").alias("ticker_corrente"))
+        cats = u.group_by("categoria_retorno").agg(pl.len().alias("posicoes_mes"), (r3 - r4).abs().filter(pl.col("categoria_retorno") == "alterado").max().alias("maior_dif_abs"))
+        cats = pl.concat([cats, pl.DataFrame({"categoria_retorno": ["TOTAL (união)"], "posicoes_mes": [u.height], "maior_dif_abs": [None]}, schema=cats.schema)])
+        assert int(cats.filter(pl.col("categoria_retorno") != "TOTAL (união)")["posicoes_mes"].sum()) == u.height
+        E.gravar(cats, f"{_TAG}cmp_retornos_categorias")
+        dif = u.filter(pl.col("categoria_retorno").is_in(["alterado", "recuperado", "perdido"])).select(*K, "ticker_formacao", "ticker_corrente", "categoria_retorno", f"ret_m_patrimonio_{_TAG_ANT}", f"ret_m_patrimonio_{_TAG}",
+                                                                                                        f"status_mes_{_TAG_ANT}", f"status_mes_{_TAG}").sort("ano_mes", "ticker_formacao")
+        E.gravar(dif, f"{_TAG}cmp_retornos_diferencas")
+        w = u.filter(pl.col(f"w_{_TAG_ANT}").is_not_null() & pl.col(f"w_{_TAG}").is_not_null()).with_columns((pl.col(f"w_{_TAG}") / pl.col(f"w_{_TAG_ANT}")).log().abs().alias("l"), (pl.col("peso_reconstruido") / pl.col(f"w_{_TAG_ANT}")).log().abs().alias("lr"))
+        pesos = pl.DataFrame({"comparacao": [f"w {_R} (quantidade comprovada na data) / w {_R_ANT}", f"peso reconstruído {_R} / w {_R_ANT}"],
+                              "n": [w.height, w.filter(pl.col("lr").is_not_null()).height], "mediana_abs_ln": [w["l"].median(), w["lr"].median()], "p90_abs_ln": [w["l"].quantile(0.9), w["lr"].quantile(0.9)],
+                              "n_abs_ln_maior_5pct": [w.filter(pl.col("l") > 0.05).height, w.filter(pl.col("lr") > 0.05).height], "n_abs_ln_maior_20pct": [w.filter(pl.col("l") > 0.2).height, w.filter(pl.col("lr") > 0.2).height],
+                              "n_abs_ln_maior_50pct": [w.filter(pl.col("l") > 0.5).height, w.filter(pl.col("lr") > 0.5).height],
+                              f"peso_so_na_{_TAG_ANT}": [u.filter(pl.col(f"w_{_TAG_ANT}").is_not_null() & pl.col(f"w_{_TAG}").is_null()).height] * 2, f"peso_so_na_{_TAG}": [u.filter(pl.col(f"w_{_TAG_ANT}").is_null() & pl.col(f"w_{_TAG}").is_not_null()).height] * 2})
+        E.gravar(pesos, f"{_TAG}cmp_pesos")
+
+        # ---------- capitalização ----------
+        k3 = E.ler_anterior("capitalizacao_documental").filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes", pl.col("me_documental").alias(f"me_{_TAG_ANT}"))
+        k4 = E.ler_dado("capitalizacao_documental").filter(pl.col("finalidade") == "mensal").select("company_id", "ano_mes", pl.col("me_documental").alias(f"me_{_TAG}"), "me_reconstruida", "quantidade_comprovada_completa")
+        kk = k3.join(k4, on=["company_id", "ano_mes"], how="full", coalesce=True).with_columns((pl.col(f"me_{_TAG}") / pl.col(f"me_{_TAG_ANT}")).log().abs().alias("l"), (pl.col("me_reconstruida") / pl.col(f"me_{_TAG_ANT}")).log().abs().alias("lr"))
+        linhas = [("requisições mensais (união)", kk.height), ("valor nas duas versões", kk.filter(pl.col(f"me_{_TAG_ANT}").is_not_null() & pl.col(f"me_{_TAG}").is_not_null()).height),
+                  (f"  comprovada |ln({_R}/{_R_ANT})| > 1%", kk.filter(pl.col("l") > 0.01).height), ("  comprovada |ln| > 20%", kk.filter(pl.col("l") > 0.2).height),
+                  (f"  reconstruída |ln({_R}/{_R_ANT})| > 1%", kk.filter(pl.col("lr") > 0.01).height), ("  reconstruída |ln| > 20%", kk.filter(pl.col("lr") > 0.2).height),
+                  (f"valor só na {_R_ANT}", kk.filter(pl.col(f"me_{_TAG_ANT}").is_not_null() & pl.col(f"me_{_TAG}").is_null()).height), (f"valor só na {_R}", kk.filter(pl.col(f"me_{_TAG_ANT}").is_null() & pl.col(f"me_{_TAG}").is_not_null()).height),
+                  (f"quantidade comprovada completa ({_R})", kk.filter(pl.col("quantidade_comprovada_completa").fill_null(False)).height)]
+        E.gravar(pl.DataFrame(linhas, schema=["grupo", "n"], orient="row"), f"{_TAG}cmp_capitalizacao")
+
+        # ---------- carteiras e fatores ----------
+        m3, m4 = E.ler_anterior("painel_estimacao"), E.ler_dado("painel_estimacao")
+        nomes = {"S/L": "SL", "S/M": "SM", "S/H": "SH", "B/L": "BL", "B/M": "BM", "B/H": "BH"}
+        cf = []
+        for esp in sorted(set(m4["especificacao"])):
+            a, b = m3.filter(pl.col("especificacao") == esp), m4.filter(pl.col("especificacao") == esp)
+            col23 = f"SMB_{_TAG_ANT}" if f"SMB_{_TAG_ANT}" in a.columns else None
+            itens = [(f"ret_{n}", f"carteira_{n}") for n in nomes.values()] + [(f"SMB_{_TAG_ANT}", "SMB")] * 1 + [(f"HML_{_TAG_ANT}", "HML")]
+            for (c, rot) in itens:
+                c4_ = c.replace(f"_{_TAG_ANT}", f"_{_TAG}")
+                if c not in a.columns or c4_ not in b.columns:
+                    continue
+                j = a.select("ano_mes", pl.col(c).alias("x")).join(b.select("ano_mes", pl.col(c4_).alias("y")), on="ano_mes").drop_nulls()
+                cf.append({"especificacao": esp, "item": rot, "meses": j.height, "corr": j.select(pl.corr("x", "y")).item() if j.height > 2 else None, f"media_{_TAG_ANT}": j["x"].mean(), f"media_{_TAG}": j["y"].mean(),
+                           "dif_abs_media": (j["x"] - j["y"]).abs().mean(), "dif_abs_max": (j["x"] - j["y"]).abs().max(), "meses_dif_maior_1pp": j.filter((pl.col("x") - pl.col("y")).abs() > 0.01).height})
+            cf.append({"especificacao": esp, "item": "cobertura_posicoes_min (média dos meses)", "meses": b.height, f"media_{_TAG_ANT}": a["cobertura_posicoes_min"].mean(), f"media_{_TAG}": b["cobertura_posicoes_min"].mean()})
+            cf.append({"especificacao": esp, "item": "meses completos (valores e pesos)", "meses": b.height, f"media_{_TAG_ANT}": float(a["completa_valores_e_pesos"].sum()), f"media_{_TAG}": float(b["completa_valores_e_pesos"].sum())})
+        E.gravar(pl.DataFrame(cf, infer_schema_length=None), f"{_TAG}cmp_carteiras_fatores")
+
+        # ---------- econometria ----------
+        e3 = E.ler_anterior("capm_ff3_resumo").filter(pl.col("amostra") == "todos_os_meses")
+        e4 = E.ler_dado("capm_ff3_resumo").filter(pl.col("amostra") == "todos_os_meses")
+        ec = e3.select("especificacao", "modelo", pl.col("GRS_F").alias(f"GRS_F_{_TAG_ANT}"), pl.col("GRS_p_valor").alias(f"GRS_p_{_TAG_ANT}"), pl.col("media_abs_alfa").alias(f"alfa_abs_{_TAG_ANT}"), pl.col("r2_ajustado_medio").alias(f"r2a_{_TAG_ANT}")).join(
+            e4.select("especificacao", "modelo", pl.col("GRS_F").alias(f"GRS_F_{_TAG}"), pl.col("GRS_p_valor").alias(f"GRS_p_{_TAG}"), pl.col("media_abs_alfa").alias(f"alfa_abs_{_TAG}"), pl.col("r2_ajustado_medio").alias(f"r2a_{_TAG}"),
+                      "wald_hac_conjunto", "wald_hac_p_valor"), on=["especificacao", "modelo"], how="full", coalesce=True)
+        E.gravar(ec, f"{_TAG}cmp_econometria")
+
+        # ---------- casos (por instrumento de origem, formação e mês) ----------
+        casos = u.filter(pl.col("ticker_formacao").is_in(CASOS) | pl.col("ticker_corrente").is_in(CASOS)).select(
+            *K, "ticker_formacao", "ticker_corrente", "categoria_retorno", f"ret_m_patrimonio_{_TAG_ANT}", f"ret_m_patrimonio_{_TAG}", f"status_mes_{_TAG_ANT}", f"status_mes_{_TAG}", f"w_{_TAG_ANT}", f"w_{_TAG}", "peso_reconstruido",
+            "quantidade_comprovada_completa").sort("ticker_formacao", "ano_formacao", "ano_mes")
+        E.gravar(casos, f"{_TAG}cmp_casos")
+        with pl.Config(tbl_rows=30, tbl_width_chars=220):
+            print(cats)
+            print(pesos)
+            print(ec)
+
+
+if __name__ == "__main__":
+    main()

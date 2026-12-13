@@ -1,0 +1,310 @@
+"""eE1 (v2.13, PLANO_V2_13.md, bloco E; v2.14, PLANO_V2_14.md, blocos E e P): tabelas FINAIS do artigo, montadas só a partir de saídas já calculadas pelo pipeline (nenhuma
+variante, filtro ou janela escolhidos depois de ver resultados). Nenhuma afirmação de significância: os t são descritivos.
+Toda tabela traz as colunas de identificação (P5): criterio_evidencia_quantidade, amostra, ponderacao, janela_passo1, janela_passo2, unidade, inferencia, classe_da_tabela
+(principal / sensibilidade / diagnostico / historico).
+Desenho: Fama–MacBeth nas 6 carteiras 2x3 com os fatores do NEFIN — adaptação simplificada da literatura (em FF1993 as 6 carteiras 2x3 constroem os fatores; os testes usam
+25 carteiras); cada cross-section FF3 tem 6 ativos e 4 parâmetros (2 graus de liberdade por cross-section). Ações individuais com NEFIN: extensão. Fatores próprios: diagnóstico.
+v2.14:
+  T1  amostra (filtros exatos), fluxo da amostra com denominadores (P2), duração dos intervalos das ações (E5), cobertura por contagem e exposição;
+  T2  passo 1 (alfas TEMPORAIS mensais das carteiras) e ajuste x apreçamento (GRS: F exata sob normalidade; Wald HAC: assintótico robusto — pressupostos distintos);
+  T3  passo 2: prêmios e INTERCEPTO transversal nos desenhos A, B, C (Shanken: teorema 2 em A, aproximação em C, ausente em B, com motivo);
+  T4  carteiras e ações individuais lado a lado (sem Shanken nas ações: E4);
+  T5a/b/c sensibilidades da lista fechada (Dimson NÃO pareado retirado; tercis ordinais antigos só no diagnóstico D1); T5d efeito ISOLADO da coleta ENET (E3);
+  T5e Dimson pareado (mesmas empresas e meses); T5f critério contemporâneo x reconstrução retrospectiva (T); T6 fatores próprios (diagnóstico);
+  T7  desenhos A/B/C e decomposição período x betas (E6) nos dois critérios; T8 cobertura, concentração e meses completos das 6 carteiras (P3);
+  D1  tercis ordinais antigos (diagnóstico); H1 comparação entre versões v2.11 x v2.14 (histórico; NÃO mede efeito exclusivo da coleta).
+Sensibilidades com direitos e com quantidade comprovada na data: ver artigo_t5g_sensibilidades_delimitadas (P4).
+"""
+import io
+
+import numpy as np
+import polars as pl
+
+import comum as C
+from comum import A, Etapa
+from versao import R as _R, R_ANT as _R_ANT, TAG as _TAG
+from eC2_fama_macbeth_carteiras import CART, CORTE, FAT, INI, segundo_passo
+from e09_capm_ff3 import ols_hac
+from eA7_regressoes_individuais import idx_mes
+
+COEF = {("CAPM", "const"): "const", ("CAPM", "lambda_1"): "mkt", ("CAPM", "b_capm"): "mkt", ("FF3", "const"): "const", ("FF3", "lambda_1"): "mkt", ("FF3", "b_mkt"): "mkt",
+        ("FF3", "lambda_2"): "smb", ("FF3", "b_smb"): "smb", ("FF3", "lambda_3"): "hml", ("FF3", "b_hml"): "hml"}
+JANELA = f"{INI}..{C.FIM_PAINEL}"
+INF_FM = "Fama-MacBeth; Newey-West Bartlett 4 defasagens pela distância de calendário"
+VARS = ["contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas"]
+
+
+def premio(df):
+    return df.with_columns(pl.struct("modelo", "coeficiente").map_elements(lambda s: COEF.get((s["modelo"], s["coeficiente"])), return_dtype=pl.String).alias("premio"))
+
+
+POND = {"principal_vw": "VW (valor de mercado)", "principal_ew": "EW (peso igual)", "acoes_individuais": "cada ação com peso igual na cross-section"}
+JAN1 = {"A": "2011-07..2026-06", "B": "2011-07..2026-06", "C": "2011-07..2016-06"}
+JAN2 = {"A": "2011-07..2026-06", "B": "2016-07..2026-06", "C": "2016-07..2026-06"}
+
+
+def rot(df, classe, amostra, ponderacao="—", jp1="—", jp2="—", unidade="—", inferencia="—", criterio=C.CRITERIO_PRINCIPAL):
+    """colunas de identificação da tabela (P5); v2.15: por LINHA quando a tabela tem especificação ou desenho (ponderação e janelas de cada linha)."""
+    meta = {"classe_da_tabela": classe, "criterio_evidencia_quantidade": criterio, "amostra": amostra, "ponderacao": ponderacao, "janela_passo1": jp1, "janela_passo2": jp2,
+            "unidade": unidade, "inferencia": inferencia}
+    out = df.with_columns(**{k: pl.lit(v) for k, v in meta.items() if k not in df.columns})
+    # v2.16 (D22): a linha das ações individuais é retorno POR INTERVALO, mesmo numa tabela de carteiras em retorno mensal
+    if "especificacao" in df.columns and "unidade" not in df.columns and "retorno mensal" in str(unidade):
+        out = out.with_columns(pl.when(pl.col("especificacao") == "acoes_individuais").then(pl.lit("retorno do intervalo (não anualizado)")).otherwise(pl.col("unidade")).alias("unidade"))
+    if "especificacao" in df.columns and "ponderacao" not in df.columns:
+        out = out.with_columns(pl.col("especificacao").replace_strict(POND, default=None, return_dtype=pl.String).fill_null(pl.lit(ponderacao)).alias("ponderacao"))
+    if "desenho" in df.columns and "janela_passo1" not in df.columns:
+        out = out.with_columns(pl.col("desenho").replace_strict(JAN1, default=None, return_dtype=pl.String).fill_null(pl.lit(jp1)).alias("janela_passo1"),
+                               pl.col("desenho").replace_strict(JAN2, default=None, return_dtype=pl.String).fill_null(pl.lit(jp2)).alias("janela_passo2"))
+    return out
+
+
+def fm_carteiras(pn, esp="principal_vw"):
+    """mesmo cálculo do eC2 (passo 1 com ols_hac, passo 2 com segundo_passo) num painel de estimação dado; devolve os prêmios (desenhos A e C)."""
+    d = pn.filter(pl.col("especificacao") == esp, pl.col("seis_retornos_disponiveis"), pl.col("fatores_nefin_disponiveis"), pl.col("ano_mes") >= INI).sort("ano_mes")
+    meses = [idx_mes(x) for x in d["ano_mes"].to_list()]
+    Y = d.select([f"exc_{c}" for c in CART]).to_numpy()
+    out = []
+    for variante in ("amostra_completa", "betas_fixos_60m"):
+        bm = (d["ano_mes"] <= CORTE) if variante == "betas_fixos_60m" else pl.Series([True] * d.height)
+        cm = (d["ano_mes"] > CORTE) if variante == "betas_fixos_60m" else pl.Series([True] * d.height)
+        ib, ic = np.where(bm.to_numpy())[0], np.where(cm.to_numpy())[0]
+        for mod, fs in FAT.items():
+            Fb = d.select(fs).to_numpy()
+            B = np.array([ols_hac(Y[ib, j], np.column_stack([np.ones(len(ib)), Fb[ib]]), [meses[i] for i in ib])[0][1:] for j in range(len(CART))])
+            rs, _ = segundo_passo([meses[i] for i in ic], Y[ic], B, Fb[ic], {"especificacao": esp, "variante": variante, "modelo": mod},
+                                  F_beta=Fb[ib] if variante == "betas_fixos_60m" else None)
+            out += rs
+    return pl.DataFrame(out, infer_schema_length=None)
+
+
+def main():
+    with Etapa(__file__) as E:
+        L = E.ler_dado
+        LV = lambda v, nome: E.ler(C.BASE / "variantes" / v / "dados" / f"{nome}.parquet")
+        amq, cce = L("amostra_principal"), L("cobertura_contagem_exposicao")
+        # ---------- T1: amostra, fluxo, duração, cobertura ----------
+        t1 = pl.DataFrame([
+            {"amostra": "principal (painel amplo por empresa)", "filtro_exato": amq["filtro_principal"][0], "observacoes": int(amq["observacao_principal"].sum()),
+             "empresas": amq.filter(pl.col("observacao_principal"))["company_id"].n_unique()},
+            {"amostra": "verificada", "filtro_exato": amq["filtro_verificada"][0], "observacoes": int(amq["observacao_principal_verificada"].sum()),
+             "empresas": amq.filter(pl.col("observacao_principal_verificada"))["company_id"].n_unique()}])
+        E.gravar(rot(t1, "principal", "painel individual", unidade="empresa-mês", jp1=JANELA), "artigo_t1_amostra")
+        E.gravar(rot(cce, "principal", "empresa-mês na janela", unidade="empresa-mês e R$", jp1=JANELA), "artigo_t1_cobertura")
+        # P2: fluxo da amostra com denominadores explícitos (jul/2011–jun/2026)
+        jan = (pl.col("ano_mes") >= C.INICIO_PAINEL) & (pl.col("ano_mes") <= C.FIM_PAINEL)
+        bm = L("base_mestre_diaria").select("company_id", "ticker", "data").with_columns(pl.col("data").dt.strftime("%Y-%m").alias("ano_mes")).filter(jan)
+        cem = L("cobertura_empresa_mes").filter(jan)
+        pa = L("ff3_painel_acoes").filter(jan, pl.col("portfolio_principal").is_not_null())
+        cls = L("ff3_classificacao")
+        fl = []
+
+        def f(etapa, n, denom, unidade, nota=""):
+            fl.append({"ordem": len(fl) + 1, "etapa": etapa, "quantidade": int(n), "denominador": denom, "unidade": unidade, "nota": nota})
+        # v2.15 (item 4): camadas com as MESMAS chaves (empresa-mês); cada camada é medida dentro da anterior, e o que fica fora dela é reconciliado com o motivo
+        k2 = ["company_id", "ano_mes"]
+        n_meses = len({f"{a}-{m:02d}" for a in range(2011, 2027) for m in range(1, 13) if C.INICIO_PAINEL <= f"{a}-{m:02d}" <= C.FIM_PAINEL})
+        univ = bm["company_id"].n_unique()
+        f("instrumentos (tickers) com pregão na janela", bm["ticker"].n_unique(), "base mestre diária", "tickers")
+        f("empresas com pregão na janela (universo mestre)", univ, "base mestre diária", "empresas")
+        f("grade potencial empresa-mês (universo x meses da janela)", univ * n_meses, f"{univ} empresas x {n_meses} meses", "empresa-meses")
+        # presença histórica: meses entre o primeiro e o último pregão da empresa (a tabela de cobertura tem a grade inteira)
+        pres = cem.filter(pl.col("ano_mes").is_between(pl.col("primeiro_pregao_empresa").dt.strftime("%Y-%m"), pl.col("ultimo_pregao_empresa").dt.strftime("%Y-%m"))).select(k2).unique()
+        f("presença histórica (entre o primeiro e o último pregão da empresa)", pres.height, "grade potencial", "empresa-meses", "inclui meses sem negociação")
+        neg = cem.filter(pl.col("negociado")).select(k2).unique()
+        f("negociação no mês", neg.join(pres, on=k2, how="semi").height, "presença histórica", "empresa-meses")
+        calc = cem.filter(pl.col("intervalo_calculavel")).select(k2).unique()
+        f("intervalo mensal calculável", calc.join(neg, on=k2, how="semi").height, "negociação no mês", "empresa-meses")
+        disp = cem.filter(pl.col("utilizado_principal_representante")).select(k2).unique()
+        f("retorno disponível (classe representante)", disp.height, "presença histórica da própria empresa + cadeias de sucessão", "empresa-meses",
+          f"fora da presença histórica da própria empresa: {disp.join(pres, on=k2, how='anti').height}. Presença histórica = meses entre o primeiro e o último pregão da "
+          "própria empresa; cobertura pelas cadeias de sucessão = retorno vindo do instrumento sucessor ou do recibo, fora dessa presença ou dos intervalos calculáveis")
+        f("  dos quais dentro de intervalo calculável da própria empresa", disp.join(calc, on=k2, how="semi").height, "retorno disponível", "empresa-meses")
+        f("  dos quais fora dos intervalos calculáveis da própria empresa", disp.join(calc, on=k2, how="anti").height, "retorno disponível", "empresa-meses",
+          "retorno pela cadeia de sucessão (a empresa não negocia no mercado 010 no mês; o retorno vem do instrumento sucessor ou do recibo): " + ", ".join(
+              f"{r_['company_id']} {r_['ano_mes']}" for r_ in disp.join(calc, on=k2, how="anti").sort(k2).iter_rows(named=True))[:600])
+        # v2.16 (D20): complemento separado em dentro dos intervalos calculáveis e fora deles (cadeia de sucessão), cada um com o seu denominador
+        compl = cem.filter(pl.col("utilizado_com_complemento")).select(k2).unique()
+        f("retorno com complemento aproximado (sensibilidade): dentro de intervalo calculável da própria empresa", compl.join(calc, on=k2, how="semi").height,
+          "intervalo calculável", "empresa-meses", "complemento é sensibilidade")
+        f("retorno com complemento aproximado (sensibilidade): fora dos intervalos calculáveis (cadeia de sucessão)", compl.join(calc, on=k2, how="anti").height,
+          "retorno pela cadeia de sucessão", "empresa-meses", "mesmo conjunto de chaves externas do retorno disponível: "
+          + str(sorted(map(tuple, compl.join(calc, on=k2, how="anti").rows())) == sorted(map(tuple, disp.join(calc, on=k2, how="anti").rows()))).lower())
+        obs_ = amq.filter(jan, pl.col("observacao_principal")).select(k2).unique()
+        f("painel individual: observações usadas (amostra principal)", obs_.height, "retorno disponível", "empresa-meses",
+          f"observações fora do conjunto 'retorno disponível': {obs_.join(disp, on=k2, how='anti').height}; retorno disponível não usado: {disp.join(obs_, on=k2, how='anti').height}")
+        f("painel individual: empresas", amq.filter(jan, pl.col("observacao_principal"))["company_id"].n_unique(), "universo mestre", "empresas")
+        f("painel individual: observações verificadas", int(amq.filter(jan)["observacao_principal_verificada"].sum()), "observações da amostra principal", "empresa-meses")
+        f("carteiras: empresas", pa["company_id"].n_unique(), "universo mestre", "empresas", "classificação 2x3 principal")
+        f("carteiras: empresas-ano de formação", pa.select("company_id", "ano_formacao").unique().height, "empresas da carteira", "empresa-anos")
+        f("carteiras: posições-mês", pa.height, "empresas-ano x meses de vigência", "posições-mês", "soma das quatro categorias abaixo")
+        # v2.16 (D20): decomposição EXAUSTIVA e sem sobreposição das posições-mês (definições do e07: peso w depois da política de OPA, posição encerrada, retorno patrimonial)
+        enc_ = pl.col("status_mes").is_in(["posicao_encerrada_sem_destino_documentado", "posicao_encerrada_destino_documentado_sem_valor_observavel"])
+        pw = L("ff3_painel_acoes", columns=["ano_mes", "portfolio_principal", "status_mes", "ret_m_patrimonio", "w"]).filter(jan, pl.col("portfolio_principal").is_not_null())
+        dec = pw.select((~enc_ & pl.col("ret_m_patrimonio").is_not_null() & pl.col("w").is_not_null()).sum().alias("ponderadas"),
+                        (~enc_ & pl.col("ret_m_patrimonio").is_not_null() & pl.col("w").is_null()).sum().alias("com_retorno_sem_peso"),
+                        (~enc_ & pl.col("ret_m_patrimonio").is_null()).sum().alias("ativas_sem_retorno"), enc_.sum().alias("encerradas_sem_retorno_observavel")).row(0, named=True)
+        assert sum(dec.values()) == pw.height, f"decomposição das posições não fecha: {dec} x {pw.height}"
+        cmj = L("ff3_carteiras_mensais").filter(pl.col("variante") == "principal", jan)
+        assert dec["ponderadas"] == int(cmj["n_ret_conhecido"].sum() - cmj["n_ret_sem_peso"].sum()), "ponderadas divergem de ff3_carteiras_mensais"
+        f("carteiras: posições ponderadas (ativas, retorno conhecido e peso conhecido, inclusive caixa e recebíveis de OPA)", dec["ponderadas"], "posições-mês", "posições-mês",
+          "mesma contagem usada no retorno VW das carteiras (ff3_carteiras_mensais)")
+        f("carteiras: posições ativas com retorno conhecido e sem peso", dec["com_retorno_sem_peso"], "posições-mês", "posições-mês", "fora do retorno VW; entram no EW")
+        f("carteiras: posições ativas sem retorno", dec["ativas_sem_retorno"], "posições-mês", "posições-mês", "fora do numerador e do denominador do retorno; nunca zero")
+        f("carteiras: posições encerradas sem retorno observável", dec["encerradas_sem_retorno_observavel"], "posições-mês", "posições-mês",
+          f"exposição aproximada; soma das quatro categorias = {sum(dec.values())} = posições-mês")
+        f("classificação: empresas-ano elegíveis na formação (formações 2011–2025)", cls.filter(pl.col("f_elegivel_formacao").fill_null(True), pl.col("ano_formacao") <= 2025).select(
+            "company_id", "ano_formacao").unique().height, "ff3_classificacao", "empresa-anos", "a formação de 2026 vigora depois de jun/2026")
+        # reconciliação v2.13 -> v2.14 (sem dupla contagem de classes: chave empresa-mês e posição por empresa)
+        an = E.ler_anterior("amostra_principal", columns=["company_id", "ano_mes", "observacao_principal"]).filter(pl.col("observacao_principal"), jan).select("company_id", "ano_mes")
+        at = amq.filter(pl.col("observacao_principal"), jan).select("company_id", "ano_mes")
+        f("painel individual: observações ganhas desde a versão anterior", at.join(an, on=["company_id", "ano_mes"], how="anti").height, f"observações da {_R}", "empresa-meses")
+        f("painel individual: observações perdidas desde a versão anterior", an.join(at, on=["company_id", "ano_mes"], how="anti").height, "observações da versão anterior", "empresa-meses")
+        pn_ = E.ler_anterior("ff3_painel_acoes", columns=["ano_formacao", "company_id", "ano_mes", "portfolio_principal"]).filter(jan, pl.col("portfolio_principal").is_not_null())
+        k_ = ["ano_formacao", "company_id", "ano_mes"]
+        f("carteiras: posições ganhas desde a versão anterior", pa.select(k_).unique().join(pn_.select(k_).unique(), on=k_, how="anti").height, f"posições da {_R}", "posições-mês")
+        f("carteiras: posições perdidas desde a versão anterior", pn_.select(k_).unique().join(pa.select(k_).unique(), on=k_, how="anti").height, "posições da versão anterior", "posições-mês")
+        E.gravar(rot(pl.DataFrame(fl), "principal", "fluxo da amostra", jp1=JANELA, unidade="ver coluna unidade"), "artigo_t1_fluxo_amostra")
+        # E5: duração dos intervalos das ações (o retorno individual é por INTERVALO; não anualizar nem comparar como horizonte igual)
+        pe = L("painel_amplo_por_empresa").filter(jan).join(amq.filter(pl.col("observacao_principal")).select("company_id", "ano_mes"), on=["company_id", "ano_mes"], how="inner")
+        dur = pe.with_columns((pl.col("data_fim") - pl.col("data_inicio")).dt.total_days().alias("dias"))
+        q = dur.select(pl.len().alias("intervalos"), pl.col("dias").min().alias("dias_min"), pl.col("dias").quantile(0.05).alias("dias_p05"), pl.col("dias").median().alias("dias_mediana"),
+                       pl.col("dias").quantile(0.95).alias("dias_p95"), pl.col("dias").max().alias("dias_max"), pl.col("pregoes_de_mercado_no_intervalo").median().alias("pregoes_mediana"))
+        E.gravar(rot(q, "principal", "painel individual (amostra principal)", unidade="dias de calendário por intervalo", jp1=JANELA), "artigo_t1_duracao_intervalos")
+        # ---------- T2: passo 1 (alfa temporal) e ajuste x apreçamento ----------
+        p1 = L("fm_carteiras_passo1").filter(pl.col("especificacao").is_in(["principal_vw", "principal_ew"]))
+        E.gravar(rot(p1.rename({"alfa": "alfa_temporal_mensal", "alfa_t_hac": "alfa_temporal_t_hac"}).sort("especificacao", "desenho", "modelo", "carteira"), "principal",
+                     "6 carteiras 2x3", "VW (principal_vw) e EW (principal_ew)", unidade="retorno mensal", inferencia="t HAC Newey-West 4 defasagens pela distância de calendário"),
+                 "artigo_t2_passo1")
+        grs = L("capm_ff3_resumo").filter(pl.col("amostra") == "todos_os_meses", pl.col("especificacao").is_in(["principal_vw", "principal_ew"])).select(
+            "especificacao", "modelo", "meses", "r2_ajustado_medio", "media_abs_alfa", "GRS_F", "GRS_p_valor", "wald_hac_p_valor", "cobertura_posicoes_media", "cobertura_posicoes_min")
+        E.gravar(rot(grs.sort("especificacao", "modelo"), "principal", "6 carteiras 2x3", "VW e EW", jp1=JANELA, unidade="retorno mensal",
+                     inferencia="GRS: F exata sob normalidade e homocedasticidade; Wald HAC: assintótico robusto. Pressupostos distintos; p-valores não ordenam modelos"),
+                 "artigo_t2_ajuste_apreamento")
+        # ---------- T3: passo 2 nos desenhos A, B, C ----------
+        prem = L("fm_carteiras_premios")
+        E.gravar(rot(premio(prem.filter(pl.col("especificacao").is_in(["principal_vw", "principal_ew"]))).select(
+            "especificacao", "desenho", "variante", "janela_betas", "janela_premios", "modelo", "parametro", "premio", "meses", "media", "ep_fama_macbeth", "t_fama_macbeth",
+            "t_newey_west_lag4", "shanken_tipo", "shanken_c", "t_shanken", "shanken_omega_negativo", "shanken_motivo_ausente", "graus_de_liberdade_por_cross_section_medio").sort(
+            "especificacao", "desenho", "modelo", "premio"), "principal", "6 carteiras 2x3", "VW e EW", jp1="ver janela_betas", jp2="ver janela_premios", unidade="retorno mensal",
+            inferencia=INF_FM + "; Shanken (1992) conforme shanken_tipo"), "artigo_t3_premios")
+        # ---------- T4: carteiras x ações individuais (sem Shanken nas ações) ----------
+        fmi, fms = L("fama_macbeth_" + _TAG), L("fama_macbeth_" + _TAG + "_sensibilidades")
+
+        def lado(df, rotl, var=None, shk=False):
+            x = premio(df.filter(pl.col("variante") == var) if var else df).filter(pl.col("premio").is_not_null())
+            cols = [pl.col("media").alias(f"media_{rotl}"), pl.col("t_newey_west_lag4").alias(f"tNW_{rotl}")]
+            if shk and "t_shanken" in x.columns:
+                cols.append(pl.col("t_shanken").alias(f"tSh_{rotl}"))
+            return x.select("modelo", "premio", *cols)
+        cvw = prem.filter(pl.col("especificacao") == "principal_vw")
+        k = ["modelo", "premio"]
+        lad = lado(cvw, "cart_A", "amostra_completa", True).join(lado(cvw, "cart_C", "betas_fixos_60m", True), on=k, how="full", coalesce=True) \
+            .join(lado(fmi, "ind_moveis"), on=k, how="full", coalesce=True) \
+            .join(lado(fms.filter(pl.col("variante_fama_macbeth") == "amostra_verificada"), "ind_verificada"), on=k, how="full", coalesce=True) \
+            .join(lado(prem.filter(pl.col("especificacao") == "acoes_individuais"), "ind_fixos", "betas_fixos_60m"), on=k, how="full", coalesce=True).sort(k)
+        E.gravar(rot(lad, "principal", "carteiras (VW) e ações individuais", "VW nas carteiras; cada ação com peso igual na cross-section", unidade="carteiras: retorno mensal; ações: retorno do intervalo",
+                     inferencia=INF_FM + "; Shanken só nas carteiras (E4)"), "artigo_t4_lado_a_lado")
+        # ---------- T5: sensibilidades (lista fechada) ----------
+        sens_c = L("capm_ff3_resumo").filter(pl.col("amostra") == "todos_os_meses").select(
+            "especificacao", "modelo", "meses", "r2_ajustado_medio", "media_abs_alfa", "GRS_F", "GRS_p_valor", "wald_hac_p_valor").sort("especificacao", "modelo")
+        E.gravar(rot(sens_c, "sensibilidade", "6 carteiras 2x3 por especificação", "conforme especificacao", jp1=JANELA, unidade="retorno mensal"), "artigo_t5a_carteiras")
+        amos = ["por_empresa_meses_completos", "por_empresa_verificada", "sens_entrega_retrospectiva", "sens_entrega_valor_documentado", "sens_deslistagem_menos_30",
+                "sens_deslistagem_menos_100", "sens_minimo_10_pregoes"]
+        E.gravar(rot(L("capm_ff3_individual_resumo").filter(pl.col("amostra").is_in(amos)).select(
+            "amostra", "subconjunto", "modelo", "ativos", "T_mediano", "alfa_mediano", "abs_alfa_medio", "fracao_abs_t_alfa_maior_2", "r2_ajustado_mediano").sort(
+            "amostra", "subconjunto", "modelo").rename({"alfa_mediano": "alfa_temporal_mediano_por_intervalo", "abs_alfa_medio": "abs_alfa_temporal_medio_por_intervalo"}),
+            "sensibilidade", "ações individuais", "—", jp1=JANELA, unidade="retorno do intervalo (não anualizado)", inferencia="t HAC por ação; descritivo"), "artigo_t5b_individuais")
+        E.gravar(rot(fms.filter(pl.col("coeficiente") != "const", ~pl.col("variante_fama_macbeth").str.contains("regra_v211"),
+                                pl.col("variante_fama_macbeth") != "betas_de_dimson_lag1").select(
+            "variante_fama_macbeth", "modelo", "coeficiente", "meses", "media", "t_newey_west_lag4", "ativos_medios_por_mes").sort("variante_fama_macbeth", "modelo", "coeficiente"),
+            "sensibilidade", "ações individuais (Fama-MacBeth)", unidade="retorno do intervalo", inferencia=INF_FM), "artigo_t5c_fama_macbeth")
+        E.gravar(rot(fms.filter(pl.col("variante_fama_macbeth").str.contains("regra_v211")).select(
+            "variante_fama_macbeth", "modelo", "coeficiente", "meses", "media", "t_newey_west_lag4", "ativos_medios_por_mes").sort("variante_fama_macbeth", "modelo", "coeficiente"),
+            "diagnostico", "ações individuais: tercis ordinais antigos (regra da v2.11; empates partidos pelo identificador)", unidade="retorno do intervalo", inferencia=INF_FM),
+            "artigo_d1_tercis_ordinais")
+        # T5d: efeito ISOLADO da coleta ENET (E3): mesma v2.14, mesmo código e regime, só sem o conjunto declarado (D4)
+        vp = L("variantes_premios").filter(pl.col("criterio") == "retrospectiva_sem_coleta_enet", pl.col("especificacao").is_in(["principal_vw", "principal_ew"]))
+        E.gravar(rot(premio(vp).select("especificacao", "variante", "modelo", "premio", pl.col("media").alias("media_com_coleta"), pl.col("media_v").alias("media_sem_coleta"),
+                                       pl.col("t_newey_west_lag4").alias("tNW_com_coleta"), pl.col("t_newey_west_lag4_v").alias("tNW_sem_coleta"), pl.col("meses").alias("meses_com"),
+                                       pl.col("meses_v").alias("meses_sem")).with_columns((pl.col("media_com_coleta") - pl.col("media_sem_coleta")).alias("efeito_total_da_coleta")).sort(
+            "especificacao", "variante", "modelo", "premio"), "sensibilidade", f"6 carteiras 2x3: com x sem os documentos coletados no ENET (a variante {C.escopo_sem_coleta()})", "VW e EW",
+            unidade="retorno mensal", inferencia=INF_FM + "; efeito total (inclui mudança de composição; ver variantes_posicoes)"), "artigo_t5d_efeito_coleta")
+        # T5e: Dimson pareado
+        E.gravar(rot(L("comparacao_dimson_pareada"), "sensibilidade", "ações individuais: mesmas empresas e mesmos meses (padrão x Dimson)", unidade="retorno do intervalo",
+                     inferencia="diferenças pareadas; descritivo"), "artigo_t5e_dimson_pareado")
+        # T5h (v2.16, D19): sensibilidade sem as correções inferidas (variante retrospectiva_so_documentadas), mesmo desenho; efeito total (inclui mudança de amostra)
+        vh = L("variantes_premios").filter(pl.col("criterio") == "retrospectiva_so_documentadas", pl.col("especificacao").is_in(["principal_vw", "principal_ew"]))
+        E.gravar(rot(premio(vh).select("especificacao", "variante", "modelo", "premio", pl.col("media").alias("media_principal"), pl.col("media_v").alias("media_so_documentadas"),
+                                       pl.col("t_newey_west_lag4").alias("tNW_principal"), pl.col("t_newey_west_lag4_v").alias("tNW_so_documentadas"), pl.col("meses").alias("meses_principal"),
+                                       pl.col("meses_v").alias("meses_so_documentadas")).with_columns(
+            (pl.col("media_principal") - pl.col("media_so_documentadas")).alias("efeito_total_das_correcoes_inferidas")).sort("especificacao", "variante", "modelo", "premio"),
+            "sensibilidade", f"6 carteiras 2x3: principal x sensibilidade que {C.escopo_so_documentadas()} (v2.21, D58; permanecem vínculo D18 inferido, "
+            "preço de outra classe N12, projeções, tesouraria incerta)", "VW e EW", unidade="retorno mensal",
+            inferencia=INF_FM + "; efeito total (inclui mudança de composição; ver variantes_chaves e variantes_posicoes)"), "artigo_t5h_so_documentadas")
+        # T5e2 (v2.15): Fama–MacBeth padrão x Dimson nas MESMAS cross-sections (janelas Dimson): decomposição efeito de amostra / efeito do beta
+        E.gravar(rot(L("fama_macbeth_decomposicao_dimson"), "sensibilidade", "ações individuais: FM padrão, padrão nas janelas Dimson e Dimson (mesmas empresas e meses nas duas últimas)",
+                     unidade="retorno do intervalo", inferencia=INF_FM + "; efeito_amostra = padrão nas janelas Dimson − principal; efeito_beta = Dimson − padrão nas janelas Dimson"),
+                 "artigo_t5e2_fm_dimson_pareado")
+        # T5f: critério contemporâneo x reconstrução retrospectiva (T3)
+        vc = L("variantes_premios").filter(pl.col("criterio") == "contemporanea", pl.col("especificacao").is_in(["principal_vw", "principal_ew"]))
+        E.gravar(rot(premio(vc).select("especificacao", "variante", "modelo", "premio", pl.col("media").alias("media_retrospectiva"), pl.col("media_v").alias("media_contemporanea"),
+                                       pl.col("t_newey_west_lag4").alias("tNW_retrospectiva"), pl.col("t_newey_west_lag4_v").alias("tNW_contemporanea")).with_columns(
+            (pl.col("media_contemporanea") - pl.col("media_retrospectiva")).alias("diferenca")).sort("especificacao", "variante", "modelo", "premio"), "sensibilidade",
+            "6 carteiras 2x3: quantidades só com informação disponível na data x reconstrução retrospectiva", "VW e EW", unidade="retorno mensal",
+            inferencia=INF_FM + "; efeito total (ver variantes_chaves e variantes_posicoes)"), "artigo_t5f_contemporanea")
+        # P4: sensibilidades delimitadas (direitos; quantidade comprovada na data)
+        rob = L("robustez_carteiras") if (C.DADOS / "robustez_carteiras.parquet").exists() else None
+        t5g = pl.DataFrame([
+            {"sensibilidade": "retorno com direitos de subscrição", "situacao": "nao_executada",
+             "motivo": "o painel registra a marca de direitos (ind_direitos) mas não calcula uma série de retornos COM o valor do direito para as carteiras; não há construção conferida",
+             "consequencia": "não é evidência de robustez; a convenção principal exclui o valor dos direitos (def. 7)"},
+            {"sensibilidade": "filtro de quantidade documentalmente comprovada na data", "situacao": "nao_executada",
+             "motivo": "não foi construída a amostra restrita às posições com quantidade_comprovada_completa; a variante contemporânea (T5f) é outra coisa: restringe a evidência à "
+                       "disponível na data, mas mantém quantidades projetadas por eventos e fluxos",
+             "consequencia": "não é evidência de robustez; a variante contemporânea não substitui este filtro"}])
+        E.gravar(rot(t5g, "sensibilidade", "itens delimitados do plano (P4)"), "artigo_t5g_sensibilidades_delimitadas")
+        # ---------- T6: fatores próprios (diagnóstico) ----------
+        E.gravar(rot(L("fatores_proprios_x_nefin").sort("especificacao", "fator"), "diagnostico", "fatores próprios x NEFIN", unidade="retorno mensal"), "artigo_t6_fatores_proprios")
+        # ---------- T7: desenhos A/B/C (E6) nos dois critérios ----------
+        d7 = [rot(L("fm_carteiras_desenhos"), "principal", "6 carteiras 2x3", "conforme especificacao", jp1="A,B: 2011-07..2026-06; C: 2011-07..2016-06",
+                  jp2="A: 2011-07..2026-06; B,C: 2016-07..2026-06", unidade="retorno mensal", inferencia="decomposição aditiva das MÉDIAS; t não se somam")]
+        d7.append(rot(LV("contemporanea", "fm_carteiras_desenhos"), "sensibilidade", "6 carteiras 2x3", "conforme especificacao", jp1="A,B: 2011-07..2026-06; C: 2011-07..2016-06",
+                      jp2="A: 2011-07..2026-06; B,C: 2016-07..2026-06", unidade="retorno mensal", inferencia="decomposição aditiva das MÉDIAS; t não se somam", criterio="contemporanea"))
+        E.gravar(pl.concat(d7, how="diagonal_relaxed").sort("criterio_evidencia_quantidade", "especificacao", "modelo", "coeficiente"), "artigo_t7_desenhos_abc")
+        # ---------- T8: cobertura, concentração e meses completos (P3) ----------
+        t8 = []
+        for crit, cm in [(C.CRITERIO_PRINCIPAL, L("ff3_carteiras_mensais"))] + [(v, LV(v, "ff3_carteiras_mensais")) for v in VARS]:
+            x = cm.filter(pl.col("variante") == "principal", pl.col("ano_mes") >= C.INICIO_PAINEL, pl.col("ano_mes") <= C.FIM_PAINEL).select(
+                "ano_mes", "portfolio", "n_posicoes", "n_ret_conhecido", "n_ret_desconhecido", "n_sem_peso", "maior_peso_relativo", "hhi_peso_total", "n_efetivo_peso_total",
+                "cobertura_vw_posicoes_ret_conhecido", "cobertura_ew_posicoes_ret_conhecido", "cobertura_vw_quantidade_comprovada", "cobertura_vw_quantidade_atual",
+                "peso_encerradas_sem_destino_exposicao_aprox", "completa_valores_e_pesos").with_columns(pl.lit(crit).alias("criterio_evidencia_quantidade"))
+            t8.append(x)
+        t8 = pl.concat(t8)
+        E.gravar(rot(t8.sort("criterio_evidencia_quantidade", "ano_mes", "portfolio"), "principal", "6 carteiras 2x3 por mês",
+                     "VW renormalizado entre as posições com retorno conhecido; EW com a mesma cobertura", unidade="contagens e frações de peso", jp1=JANELA,
+                     inferencia="descritivo; retorno desconhecido nunca vira zero"), "artigo_t8_cobertura_carteiras")
+        res8 = t8.group_by("criterio_evidencia_quantidade").agg(
+            pl.col("ano_mes").n_unique().alias("meses"), pl.col("ano_mes").filter(pl.col("completa_valores_e_pesos")).n_unique().alias("meses_carteira_completa_qualquer"),
+            pl.col("cobertura_vw_posicoes_ret_conhecido").min().alias("cobertura_vw_min"), pl.col("cobertura_vw_posicoes_ret_conhecido").median().alias("cobertura_vw_mediana"),
+            pl.col("hhi_peso_total").max().alias("hhi_max"), pl.col("n_efetivo_peso_total").min().alias("n_efetivo_min"), pl.col("maior_peso_relativo").max().alias("maior_peso_relativo_max"))
+        comp6 = t8.group_by("criterio_evidencia_quantidade", "ano_mes").agg(pl.col("completa_valores_e_pesos").all().alias("_6"), pl.len().alias("_n")).filter(
+            pl.col("_6"), pl.col("_n") == 6).group_by("criterio_evidencia_quantidade").agg(pl.len().alias("meses_seis_carteiras_completas"))
+        E.gravar(rot(res8.join(comp6, on="criterio_evidencia_quantidade", how="left").sort("criterio_evidencia_quantidade"), "principal", "6 carteiras 2x3 (resumo)", jp1=JANELA,
+                     unidade="meses e frações"), "artigo_t8_resumo_cobertura")
+        comp_anual = L("ff3_painel_acoes").filter(pl.col("portfolio_principal").is_not_null(), pl.col("ano_formacao") <= 2025, jan).group_by("ano_formacao", "portfolio_principal").agg(
+            pl.col("company_id").n_unique().alias("empresas"), pl.len().alias("posicoes_mes")).sort("ano_formacao", "portfolio_principal")
+        E.gravar(rot(comp_anual, "principal", "composição anual das 6 carteiras", unidade="empresas e posições-mês"), "artigo_t8_composicao_anual")
+        # ---------- H1: comparação entre versões (histórico) ----------
+        pn11 = pl.read_parquet(io.BytesIO(E.ler_bytes(A / "ff3_v2_11" / "dados" / "painel_estimacao.parquet")))
+        a11 = premio(fm_carteiras(pn11)).select("variante", "modelo", "premio", pl.col("media").alias("media_v211"), pl.col("t_newey_west_lag4").alias("tNW_v211"))
+        a14 = premio(prem.filter(pl.col("especificacao") == "principal_vw", pl.col("variante").is_in(["amostra_completa", "betas_fixos_60m"]))).select(
+            "variante", "modelo", "premio", pl.col("media").alias(f"media_{_TAG}"), pl.col("t_newey_west_lag4").alias(f"tNW_{_TAG}"))
+        E.gravar(rot(a11.join(a14, on=["variante", "modelo", "premio"], how="full", coalesce=True).filter(pl.col("premio").is_not_null()).sort("variante", "modelo", "premio"),
+                     "historico", "6 carteiras 2x3 VW: v2.11 x versão atual (todas as mudanças entre versões; NÃO isola a coleta — ver T5d)", "VW", unidade="retorno mensal",
+                     inferencia=INF_FM), "artigo_h1_comparacao_versoes")
+        print("tabelas do artigo gravadas")
+
+
+if __name__ == "__main__":
+    main()

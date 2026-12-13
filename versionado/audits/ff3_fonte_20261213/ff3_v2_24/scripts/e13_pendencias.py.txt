@@ -1,0 +1,333 @@
+"""e13: pendências remanescentes da v2.9 com casos afetados, EXPOSIÇÃO, contribuição aos fatores, fontes consultadas e consequência — variante principal (jul/2011 a jun/2026).
+
+Definições (o denominador de cada número está nomeado; nenhum número é "participação no mercado"):
+  peso_relativo_na_carteira   peso diagnóstico da posição / soma dos pesos diagnósticos da sua carteira 2x3 no mês (peso diagnóstico = peso documental; sem ele, o da série retrospectiva; só mede exposição)
+  exposicao_max_<carteira>    maior soma, em um mês, dos pesos relativos das posições marcadas dentro daquela carteira (fração da carteira, 0 a 1)
+  fracao_do_fator_SMB_max     maior valor mensal de sum(|c_SMB(carteira)| x peso_relativo)/2 sobre as posições marcadas (c_SMB = +1/3 para S/*, −1/3 para B/*; soma de |c| = 2): fração do vetor de pesos do SMB
+  fracao_do_fator_HML_max     idem com c_HML = +1/2 (S/H, B/H), −1/2 (S/L, B/L), 0 (S/M, B/M); soma de |c| = 2
+  meses_atingidos             meses (de 180) em que ao menos uma posição marcada compõe uma das seis carteiras
+Saída: dados/v29_pendencias, dados/v29_cobertura_anual, dados/v29_reconciliacao_exposicao, dados/v29_fila_documental (v2.5: fila residual do painel amplo e das curadorias)
+"""
+import polars as pl
+
+import comum as _c
+from comum import FIM_PAINEL, INICIO_PAINEL, Etapa
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+OPA = ["leilao_opa_aderente", "leilao_opa_aderente_pendente", "recebivel_opa", "caixa_opa_rf", "caixa_opa_sem_rf_no_nefin"]
+COEF_SMB = {"S/L": 1 / 3, "S/M": 1 / 3, "S/H": 1 / 3, "B/L": -1 / 3, "B/M": -1 / 3, "B/H": -1 / 3}
+COEF_HML = {"S/L": -0.5, "S/M": 0.0, "S/H": 0.5, "B/L": -0.5, "B/M": 0.0, "B/H": 0.5}
+CART = ["S/L", "S/M", "S/H", "B/L", "B/M", "B/H"]
+
+TEXTO = {
+    "N01_peso_desconhecido": ("quantidade de ações desconhecida na data (estado ausente, indeterminado ou inconsistente): sem peso documental", "COTAHIST; FRE e ITR/DFP (CVM, dados abertos); conversões documentadas (VALE, VIVT, STBP)",
+                              "fica fora do VW (entra no EW); o VW usa as demais posições; viés se a posição for grande", "nulo; exposição relatada; não imputado"),
+    "N02_evento_acoes_comprovado_sem_razao": ("marca B/G da COTAHIST com mudança de distribuição e sem evento documentado: retorno do mês nulo", "COTAHIST (marca ex); B3 eventos; FRE (capital, desdobramentos); ledger do projeto",
+                                              "retorno nulo; a quantidade projetada não contém o evento até o próximo documento (ver N17)", "pendente; lista em marca_x_revisao"),
+    "N03_marca_X_nao_interpretada": ("marca X sem definição oficial e salto < 20%: retorno mantido", "COTAHIST (layout/documentação B3: sem definição de X localizada)", "retorno mantido e marcado; não entra no 'retorno total auditado'", "mantido, marcado"),
+    "N04_marca_X_com_salto": ("marca X sem definição oficial e salto >= 20%: retorno nulo, pendente de revisão", "COTAHIST; B3 eventos; FRE", "retorno nulo na posição-mês", "pendente de revisão"),
+    "N05_juncao_sem_relacao_provada": ("junção entre papéis sem relação de troca provada (proximidade de preço ou CNPJ diferentes)", "E19/E08 do projeto de origem; documentos oficiais da v2.2/v2.4 para as provadas", "retorno do mês da junção nulo; posição segue no sucessor", "nulo; não imputado"),
+    "N06_posicao_encerrada_sem_destino_documentado": ("série termina sem destino documentado (cancelamento, falência, desconhecido)", "E08 (OPA/saídas); cadastro CVM (situação e cancelamento)", "retorno nulo e peso apenas como exposição aproximada; viés de sobrevivência residual de direção desconhecida", "nulo; não é −100% nem 0"),
+    "N07_provento_pendente": ("dia de provento sem registro (retorno só por preço)", "B3 eventos em dinheiro; COTAHIST (marca D/J/R)", "retorno do mês subestima o total; não certificável", "mantido, marcado"),
+    "N08_evento_inferido_por_salto": ("evento de ações inferido por salto de preço, sem documento", "COTAHIST", "erro de nível possível no retorno do dia", "mantido, marcado"),
+    "N09_salto_residual_a_revisar": ("salto remanescente >= 20% após aplicar evento e provento", "COTAHIST; B3 eventos", "retorno extremo pode influenciar a carteira", "mantido, marcado"),
+    "N10_quantidade_defasada_mais_135_dias": ("documento de ações com mais de 135 dias (antes de 2020: só FRE anual)", "FRE (CVM); ITR/DFP (CVM)", "o peso pode diferir do valor de mercado da data; é MEDIDA de defasagem, não prova de erro (movimentos de ações entre documentos são projetados por eventos e fluxos documentados)", "usado, marcado; sensibilidade 'só quantidade atual'"),
+    # v2.21 (D58): idade desconhecida separada do documento defasado
+    "N10b_idade_do_documento_desconhecida": ("posição com peso documental cuja âncora não tem idade conhecida (sem referência do documento): não é contada como defasada (N10)",
+                                             "FRE/ITR/DFP (CVM)", "defasagem não medida", "usado, marcado; fora do 'peso totalmente válido' (quantidade atual não comprovada)"),
+    # v2.22 (D61)
+    "N13b_tesouraria_de_versao_posterior": ("tesouraria cujo valor armazenado é de versão entregue depois da data de informação, usada desde a primeira entrega por corroboração",
+                                            "índice de versões da CVM; FRE/ITR/DFP contemporâneos", "usa informação possivelmente posterior; a fonte comprobatória e a sua entrega ficam registradas",
+                                            "usado, identificado; fora do 'peso válido com a informação da data'; classe de disponibilidade histórica pela entrega do corroborante"),
+    # v2.23 (D66): N30 é TEMPORAL e só olha os componentes presentes; zero aqui NÃO significa documentação completa (ver N31)
+    "N30_evidencia_temporal_insuficiente": ("componente PRESENTE do peso (emitidas ou tesouraria) de versão posterior sem corroborante entregue até a data, ou com data de entrega "
+                                            "desconhecida; só avalia componentes presentes — zero neste indicador não significa documentação completa (ver N31)",
+                                            "índice de versões da CVM; documentos de quantidade", "disponibilidade temporal não comprovada", "usado, marcado; não certificado"),
+    "N31_completude_documental_incompleta": ("componente necessário do peso ausente ou desconhecido (emitidas ausentes, indeterminadas, inconsistentes ou desconhecidas; tesouraria "
+                                             "ausente com emitidas positivas); PN zerada e classe inexistente são 'não aplicável', não ausência",
+                                             "FRE/ITR/DFP; formulários CVM 358; notas explicativas", "peso sem todos os componentes documentados", "usado, marcado; não certificado"),
+    "N11_sem_tesouraria_publicada": ("sem tesouraria publicada para a data: tesouraria tratada como ausente (não como zero)", "FRE item 19 (tesouraria); ITR/DFP composição", "valor de mercado pode estar superestimado", "usado, marcado"),
+    "N12_classe_sem_preco_valido": ("classe sem preço de fechamento nos últimos 90 dias: preço da classe mais recente usado", "COTAHIST", "valor de mercado da classe aproximado", "usado, marcado"),
+    "N13_valor_de_versao_posterior_corroborado": ("âncora cujo valor armazenado é de versão > 1 usada antes da entrega dessa versão, corroborada por documento contemporâneo", "índice de versões da CVM; FRE/ITR/DFP contemporâneos", "usa informação possivelmente posterior; corroboração por quantidade igual em documento anterior", "usado, identificado; sensibilidade 'sem evidência posterior'"),
+    "N14_escala_decidida_por_fre_posterior": ("âncora ITR/DFP cuja escala (×1000) foi decidida por FRE publicado depois", "FRE posterior ao documento; comparação retrospectiva", "correção de unidade apoiada em evidência posterior", "usado, identificado; sensibilidade 'sem evidência posterior'"),
+    "N15_ancora_afetada_por_exclusao_com_evidencia_posterior": ("documento de ações excluído por incoerência identificada com o documento seguinte", "FRE/ITR/DFP vizinhos", "a âncora usada é outra (mais antiga); evidência posterior na exclusão", "usado, identificado; sensibilidade 'sem evidência posterior'"),
+    "N16_ancora_nao_reconciliada_com_documento_anterior": (f"quantidade do documento diverge da projetada do documento anterior além de max(1.000 ações; 0,2%) — divergência, extinção ou emissão não projetada (fluxos não documentados, unidade ou conversão); exposição por categoria em {_TAG}_reconciliacao_exposicao", "FRE/ITR/DFP; fluxos documentados (aumentos, reduções, eventos, conversões)", "a quantidade pode refletir emissão não documentada (legítima) ou erro de unidade", "usado, marcado; sensibilidade 'sem âncora não reconciliada'"),
+    "N17_evento_de_acoes_pendente_desde_a_ancora": ("evento de ações pendente (N02/N04) entre a âncora e a data do peso: a quantidade projetada não contém o evento", "COTAHIST; ledger", "peso potencialmente errado por razão do evento até o próximo documento de ações", "marcado; fora do 'peso totalmente válido'"),
+    "N18_tesouraria_superada_desconsiderada": ("tesouraria > emitidas com âncora de emitidas mais nova: tesouraria superada, tratada como ausente", "FRE tesouraria; ITR/DFP", "circulação pode estar levemente superestimada", "usado, marcado"),
+    "N19_opa_politica": ("posição em leilão de OPA (aderente), recebível ou caixa", "E08; fontes/opa/opa_fluxos_evidencias.csv (editais, FR, avisos); fontes/brpr3_2023", "retorno por política definida antes (preço do leilão; recebível 0; depois Rf); o remanescente só como sensibilidade", "mantido por política; cenários 'sem OPA' e 'remanescente'"),
+    "N20_sem_negociacao_pendente_de_verificacao": ("mês sem negociação em hiato com indício de reorganização (outro instrumento da mesma empresa começa/termina perto)", "COTAHIST; instrumentos; reorganizações documentadas", "retorno nulo (não zero) até verificar a reorganização", "nulo; lista em hiatos_instrumento"),
+    "N21_sem_negociacao_retorno_zero_por_convencao": ("mês sem negociação em hiato SEM indício de reorganização: retorno 0 por convenção NEFIN", "COTAHIST; instrumentos", "retorno zero é convenção, não observação; o retorno do hiato aparece no primeiro mês negociado", "mantido, marcado; sensibilidade 'sem sem_negociacao'"),
+    "N22_juncao_com_k_provado": ("junção com relação de troca documentada (VALE5, VIVT4, AMBV3/4, NATU3, NTCO3, JSLG3 antiga, CTAX3, UGPA4, ELPL4, RAIA3 etc.)", "fontes/sucessoes; fontes/reorganizacoes; fontes/saidas_v24 (CVM, B3)", "retorno do dia da junção calculado com k documentado", "informativo"),
+    "N23_encerrada_no_mes_sem_destino_documentado": ("série encerrada DURANTE o mês sem destino documentado: só os dias até o último pregão são observados", "COTAHIST; E08; cadastro CVM; fontes/saidas_v24",
+                                                     "retorno do mês nulo (o parcial fica em ret_m_parcial_ate_ultimo_pregao, nunca certificado); a v2.3 certificava o mês", "nulo; exposição relatada"),
+    "N24_destino_documentado_sem_valor_observavel": ("destino documentado sem preço observável (BSEV3: 1 ação ON da Hédera, não listada, por BSEV3)", "fontes/saidas_v24/saidas_v24_evidencias.csv (fato relevante, aviso aos acionistas)",
+                                                     "retorno do mês e dos seguintes nulo; não é 'sem destino' nem −100%", "nulo; marcado"),
+    # v2.17 (D31): na principal (RECONSTRUÇÃO RETROSPECTIVA) a marca reúne duas situações, contadas à parte em N25a e N25b
+    "N25_quantidade_nao_comprovada_na_data": ("peso cuja quantidade depende de movimento de capital entre a âncora e a data AINDA NÃO PUBLICADO na data de informação (ou sem a informação de comprovação): "
+                                              "na principal (reconstrução retrospectiva) o movimento não publicado e não aplicado deixa a quantidade sem ele (N25a) e o fluxo de incorporação "
+                                              "aplicado pela vigência antes da publicação usa informação posterior (N25b)",
+                                              "FRE (dados abertos: só a versão armazenada); índice IPE (existência e data das divulgações); documentos IPE do fontes/fluxos_v24 (top por materialidade); "
+                                              "reorganizacoes_fluxos_incorporacao (D18/D25)",
+                                              "N25a: peso defasado (subestimado em aumentos; a série com todos os movimentos fica em peso_reconstruido); N25b: peso correto pela vigência, mas com informação "
+                                              "publicada depois da data (a variante contemporânea é a referência sem informação posterior)", "usado, marcado; fora do 'peso totalmente válido'"),
+    "N25a_movimento_nao_publicado_nao_aplicado": ("parte da N25: movimento datado entre a âncora e a data, ainda não publicado na data de informação, NÃO aplicado na quantidade",
+                                                  "FRE; índice IPE; documentos IPE", "peso defasado (subestimado em aumentos)", "usado, marcado"),
+    "N25b_fluxo_de_incorporacao_aplicado_pela_vigencia": ("parte da N25: fluxo de incorporação (D18/D25) aplicado na principal pela vigência econômica antes da publicação da quantidade",
+                                                          "FRE; documentos da operação; reorganizacoes_fluxos_incorporacao", "usa informação posterior à data; a contemporânea aplica o limite e o ajuste só na publicação",
+                                                          "usado, marcado"),
+    # v2.17 (D27, D28)
+    "N27_tesouraria_com_incerteza_conhecida": ("tesouraria com incerteza conhecida: registro v217 (LLIS nov/2014–fev/2015, NTCO3 jan–abr/2020, EALT jun/2025–fev/2026), tesouraria superada, "
+                                               "tesouraria de classe extinta reclassificada, capa líquida D14 não verificada por leitura ou tesouraria indeterminada na conversão entre espécies (D55b)",
+                                               "fontes/recuperacoes_v217/tesouraria; FRE item 19; ITR/DFP", "circulação e valor de mercado possivelmente diferentes; magnitude registrada no motivo",
+                                               "usado, marcado; fora do 'peso totalmente válido'; sensibilidade 'principal_sem_tesouraria_incerta'"),
+    # v2.21 (D56): identificação central de evidência posterior (comum.expr_evidencia_posterior_na_ancora)
+    "N29_ancora_com_evidencia_posterior": ("âncora cuja quantidade ou base depende de documento publicado depois da data de informação: exclusão, escala ou versão posterior, "
+                                           "reconciliação só com o documento seguinte (D32) ou base decidida pelos documentos seguintes (D35, D49, D52)",
+                                           "FRE/ITR/DFP posteriores", "validade retrospectiva, não informação disponível na data (a contemporânea é a referência sem evidência posterior)",
+                                           "usado na principal, marcado; fora do 'peso válido com a informação da data'; sensibilidade 'principal_sem_evidencia_posterior'"),
+    "N28_ancora_sem_reconciliacao_disponivel": ("âncora de ações sem reconciliação disponível com o documento anterior nem com o seguinte (v2.18, D32: a reconciliação com o seguinte "
+                                                "certifica fora da contemporânea, como evidência posterior): a ausência de reconciliação não certifica",
+                                                "FRE/ITR/DFP consecutivos", "quantidade não confirmada por documento vizinho (não é erro demonstrado)", "usado, marcado; fora do 'peso totalmente válido'"),
+    "N26_fluxo_corrigido_por_coerencia_interna": ("aumento cuja quantidade informada foi corrigida: total informado no lugar do delta (valor/preço do mesmo documento), espécie maior que o total da linha, ou delta = total do documento seguinte",
+                                                  "FRE 17.2 (aumentos: quantidade, valor total, preço de emissão); ITR/DFP seguinte", "sem a correção o aumento entrava multiplicado (LAME 2017, MGLU 2017, LUPA 2014)", "corrigido, marcado"),
+}
+
+
+def main():
+    with Etapa(__file__) as E:
+        p = E.ler_dado("ff3_painel_acoes").filter(pl.col("portfolio_principal").is_not_null(), pl.col("ano_mes") >= INICIO_PAINEL, pl.col("ano_mes") <= FIM_PAINEL)
+        p = p.with_columns(pl.coalesce("w", "peso_serie_retrospectiva").alias("_wd"))
+        tot = p.group_by("ano_mes", "portfolio_principal").agg(pl.col("_wd").sort().sum().alias("_tot"))
+        p = p.join(tot, on=["ano_mes", "portfolio_principal"], how="left").with_columns((pl.col("_wd") / pl.col("_tot")).alias("peso_rel"))
+        p = p.with_columns(pl.col("portfolio_principal").replace_strict({k: abs(v) for k, v in COEF_SMB.items()}, return_dtype=pl.Float64).alias("_cs"), pl.col("portfolio_principal").replace_strict({k: abs(v) for k, v in COEF_HML.items()}, return_dtype=pl.Float64).alias("_ch"))
+        # posição cuja projeção usa um aumento corrigido por coerência interna (entre a âncora e a data)
+        fl = E.ler_dado("acoes_docs_fluxos").filter(pl.col("delta_por_valor_preco") | pl.col("delta_parece_total_apos").fill_null(False) | pl.col("quantidade_especie_limitada_pelo_total"))
+        fcor = fl.select(pl.col("company_id").alias("empresa_mes_anterior"), pl.col("data").alias("_df"))
+        k_ = p.select("ano_mes", "instrumento_raiz", "ano_formacao", "empresa_mes_anterior", "d", pl.min_horizontal("ref_ON", "ref_PN").alias("_r")).join(fcor, on="empresa_mes_anterior").filter(
+            (pl.col("_df") > pl.col("_r")) & (pl.col("_df") <= pl.col("d"))).select("ano_mes", "instrumento_raiz", "ano_formacao").unique().with_columns(pl.lit(True).alias("_fluxo_corrigido"))
+        p = p.join(k_, on=["ano_mes", "instrumento_raiz", "ano_formacao"], how="left")
+        mf = pl.col("motivo_falha").fill_null("")
+        flags = {
+            "N01_peso_desconhecido": pl.col("w").is_null() & ~pl.col("status_mes").is_in(["posicao_encerrada_sem_destino_documentado"]),
+            "N02_evento_acoes_comprovado_sem_razao": mf.str.contains("evento_acoes_comprovado_sem_razao"), "N03_marca_X_nao_interpretada": pl.col("dias_marca_X_nao_interpretada").fill_null(0) > 0,
+            "N04_marca_X_com_salto": mf.str.contains("marca_X_nao_interpretada_com_salto"), "N05_juncao_sem_relacao_provada": mf.str.contains("juncao_sem_relacao_provada"),
+            "N06_posicao_encerrada_sem_destino_documentado": pl.col("status_mes") == "posicao_encerrada_sem_destino_documentado", "N07_provento_pendente": pl.col("dias_provento_nao_registrado").fill_null(0) > 0,
+            "N08_evento_inferido_por_salto": pl.col("dias_evento_inferido").fill_null(0) > 0, "N09_salto_residual_a_revisar": pl.col("dias_salto_residual").fill_null(0) > 0,
+            "N10_quantidade_defasada_mais_135_dias": ~pl.col("quantidade_atual").fill_null(True) & pl.col("w").is_not_null() & (pl.col("base_do_peso") == "capitalizacao_documental"),
+            # v2.21 (D58): idade do documento desconhecida (quantidade_atual nula), separada do documento defasado
+            "N10b_idade_do_documento_desconhecida": pl.col("quantidade_atual").is_null() & pl.col("w").is_not_null() & (pl.col("base_do_peso") == "capitalizacao_documental"),
+            "N11_sem_tesouraria_publicada": pl.col("sem_tesouraria_publicada").fill_null(False),
+            # v2.22 (D61)
+            "N13b_tesouraria_de_versao_posterior": pl.col("tes_uso_de_versao_posterior_ON").fill_null(False) | pl.col("tes_uso_de_versao_posterior_PN").fill_null(False),
+            "N30_evidencia_temporal_insuficiente": pl.col("disponibilidade_temporal").eq("evidencia_temporal_insuficiente").fill_null(False),
+            "N31_completude_documental_incompleta": pl.col("completude_documental").eq("incompleta").fill_null(False), "N12_classe_sem_preco_valido": pl.col("classe_sem_preco_valida").fill_null(False),
+            "N13_valor_de_versao_posterior_corroborado": pl.col("uso_de_versao_posterior_ON").fill_null(False) | pl.col("uso_de_versao_posterior_PN").fill_null(False),
+            "N14_escala_decidida_por_fre_posterior": (pl.col("escala_evidencia_ON") == "posterior") | (pl.col("escala_evidencia_PN") == "posterior"),
+            # v2.14 (T2): todas as categorias de evidência posterior (comum.EVIDENCIA_EXCLUSAO_POSTERIOR), não só o rótulo "posterior"
+            "N15_ancora_afetada_por_exclusao_com_evidencia_posterior": pl.col("evidencia_exclusao_ON").is_in(list(__import__("comum").EVIDENCIA_EXCLUSAO_POSTERIOR)).fill_null(False)
+            | pl.col("evidencia_exclusao_PN").is_in(list(__import__("comum").EVIDENCIA_EXCLUSAO_POSTERIOR)).fill_null(False),
+            # v2.17 (D28): a mesma expressão de divergência (alguma espécie não reconciliada); a ausência de reconciliação fica na N28
+            "N16_ancora_nao_reconciliada_com_documento_anterior": pl.col("ancora_com_divergencia_na_reconciliacao").fill_null(False),
+            "N17_evento_de_acoes_pendente_desde_a_ancora": pl.col("peso_com_evento_pendente_desde_ancora").fill_null(False),
+            "N18_tesouraria_superada_desconsiderada": pl.col("tesouraria_superada_desconsiderada_ON").fill_null(False) | pl.col("tesouraria_superada_desconsiderada_PN").fill_null(False),
+            "N19_opa_politica": pl.col("status_mes").is_in(OPA), "N20_sem_negociacao_pendente_de_verificacao": pl.col("status_mes") == "sem_negociacao_pendente_de_verificacao",
+            "N21_sem_negociacao_retorno_zero_por_convencao": pl.col("status_mes") == "sem_negociacao", "N22_juncao_com_k_provado": pl.col("marca_juncao").fill_null("").str.starts_with("juncao_") & ~pl.col("marca_juncao").fill_null("").str.contains("sem_relacao"),
+            "N23_encerrada_no_mes_sem_destino_documentado": pl.col("status_mes") == "encerrada_no_mes_sem_destino_documentado",
+            "N24_destino_documentado_sem_valor_observavel": pl.col("status_mes").str.contains("destino_documentado_sem_valor_observavel").fill_null(False),
+            # v2.17 (D28): comprovação nula conta como NÃO comprovada (ausência de evidência não certifica)
+            "N25_quantidade_nao_comprovada_na_data": pl.col("w").is_not_null() & (pl.col("base_do_peso") == "capitalizacao_documental") & ~pl.col("quantidade_comprovada_completa").fill_null(False),
+            "N25a_movimento_nao_publicado_nao_aplicado": pl.col("w").is_not_null() & (pl.col("base_do_peso") == "capitalizacao_documental")
+            & ((pl.col("n_mov_nao_comprovados_ON").fill_null(0) + pl.col("n_mov_nao_comprovados_PN").fill_null(0)) > 0),
+            "N25b_fluxo_de_incorporacao_aplicado_pela_vigencia": pl.col("w").is_not_null() & (pl.col("base_do_peso") == "capitalizacao_documental")
+            & pl.col("fluxo_incorporacao_pela_vigencia").fill_null(False),
+            "N26_fluxo_corrigido_por_coerencia_interna": pl.col("_fluxo_corrigido").fill_null(False),
+            "N27_tesouraria_com_incerteza_conhecida": pl.col("motivo_incerteza_tesouraria").is_not_null(),
+            "N28_ancora_sem_reconciliacao_disponivel": pl.col("ancora_sem_reconciliacao_disponivel").fill_null(False),
+            # v2.21 (D56)
+            "N29_ancora_com_evidencia_posterior": _c.expr_evidencia_posterior_na_ancora(),
+        }
+        linhas = []
+        n_pos = p.height
+        for k, f in flags.items():
+            # v2.8: somas e médias em ponto flutuante com ordem fixa (valores ordenados dentro do grupo): o resultado não muda no último bit entre rodadas
+            x = p.filter(f)
+            por_mes = x.group_by("ano_mes").agg((pl.col("_cs") * pl.col("peso_rel")).sort().sum().alias("cs"), (pl.col("_ch") * pl.col("peso_rel")).sort().sum().alias("ch"),
+                                                pl.col("peso_rel").sort().sum().alias("s"))
+            por_cart = x.group_by("ano_mes", "portfolio_principal").agg(pl.col("peso_rel").sort().sum().alias("s"))
+            lin = {"id": k, "marca": TEXTO[k][0], "posicoes_mes": x.height, "fracao_das_posicoes_mes": x.height / n_pos, "empresas": x["company_id"].n_unique(),
+                   "tickers": ", ".join(sorted(x["ticker"].unique().to_list())[:12]) + (" ..." if x["ticker"].n_unique() > 12 else ""), "peso_relativo_na_carteira_medio": x["peso_rel"].sort().mean(), "peso_relativo_na_carteira_max": x["peso_rel"].max(),
+                   "fracao_do_fator_SMB_max": (por_mes["cs"].max() / 2) if por_mes.height else None, "fracao_do_fator_HML_max": (por_mes["ch"].max() / 2) if por_mes.height else None, "meses_atingidos_de_180": por_mes.height,
+                   "fontes_consultadas": TEXTO[k][1], "consequencia_econometrica": TEXTO[k][2], "tratamento": TEXTO[k][3]}
+            for c in CART:
+                s = por_cart.filter(pl.col("portfolio_principal") == c)["s"]
+                lin["exposicao_max_" + c.replace("/", "")] = float(s.max()) if len(s) else None
+            linhas.append(lin)
+        out = pl.DataFrame(linhas, infer_schema_length=None)
+        E.gravar(out, f"{_TAG}_pendencias")
+        # v2.23 (DECLARACOES_V2_23.md, D66–D69): qualidade no pacote — por posição da 2x3 (as três dimensões separadas, tipo de peso e motivos), por ano de formação e
+        # carteira, e por carteira-mês. Denominadores explícitos no nome das colunas: posições da 2x3 e soma de w de todas as posições com peso (os três tipos com peso);
+        # classes temporais e de completude sobre as posições de peso documental; marcas (retrospectiva, informação da data, certificação final) sobre a 2x3, não somáveis;
+        # motivos sobrepostos (não somáveis) e motivo principal (exclusivo) sobre as não certificadas. Diagnóstico: nenhuma observação é excluída.
+        QM = __import__("qualidade_peso")
+        qp = E.ler_dado("ff3_painel_acoes").filter(pl.col("portfolio_principal").is_not_null(), pl.col("ano_mes") >= INICIO_PAINEL, pl.col("ano_mes") <= FIM_PAINEL)
+        sp_ = ("ON", "PN")
+        cq = ["instrumento_raiz", "ticker", "company_id", "ano_mes", "ano_formacao", "portfolio_principal", "mes_anterior", "data_informacao_peso", "w", "base_do_peso",
+              "tipo_de_peso", "peso_totalmente_valido", "peso_valido_com_informacao_da_data", "certificacao_final", "peso_com_disponibilidade_historica_comprovada",
+              "disponibilidade_temporal", "disponibilidade_temporal_fonte", "completude_documental", "componentes_ausentes", "motivo_principal", "motivos_nao_certificacao",
+              "evidencia_posterior_na_ancora", "estado_ON", "estado_PN"] \
+            + [f"completude_{t_}_{s_}" for t_ in ("emitidas", "tesouraria") for s_ in sp_] + [f"disponibilidade_{t_}_{s_}" for t_ in ("emitidas", "tesouraria") for s_ in sp_] \
+            + [f"{c_}_{s_}" for c_ in ("doc", "tipo_doc", "pub", "utilizavel_desde", "corroboracao_doc", "corroboracao_pub", "tes_doc", "tes_ref_original", "tes_ref",
+                                       "tes_pub_versao", "tes_pub", "tes_corroboracao_doc", "tes_corroboracao_pub", "sucessao_docs", "sucessao_pub_docs",
+                                       "sucessao_corroboracao_pub") for s_ in sp_] + [f"motivo_sobreposto_{m_}" for m_ in QM.MOTIVOS]
+        E.gravar(qp.select(cq).sort("ano_mes", "instrumento_raiz"), "qualidade_posicoes_2x3")
+        TEMP = ["comprovacao_contemporanea_por_versao_publicada", "comprovacao_contemporanea_por_corroboracao_anterior", "reconstrucao_retrospectiva",
+                "evidencia_temporal_insuficiente", "sem_componente_presente"]
+        FLQ = ["peso_totalmente_valido", "peso_valido_com_informacao_da_data", "peso_com_disponibilidade_historica_comprovada"]
+        qp = qp.with_columns(pl.when(pl.col("disponibilidade_temporal") == "comprovacao_contemporanea").then(
+            pl.concat_str([pl.col("disponibilidade_temporal"), pl.lit("_"), pl.col("disponibilidade_temporal_fonte")])).otherwise(pl.col("disponibilidade_temporal")).alias("_tp"),
+            pl.col("w").fill_null(0.0).alias("_wz"), pl.col("ano_formacao").cast(pl.String).alias("_ano"))
+        cnt_ = lambda c_, nome_: c_.fill_null(False).cast(pl.Int64).sort().sum().alias(nome_)
+        sw_ = lambda c_, nome_: pl.col("_wz").filter(c_.fill_null(False)).sort().sum().alias(nome_)
+
+        def _agg(motivos_):
+            ag_ = [pl.len().alias("posicoes_2x3"), cnt_(pl.col("w").is_not_null(), "posicoes_com_peso"), pl.col("_wz").sort().sum().alias("soma_w_2x3")]
+            for t_ in QM.TIPOS_DE_PESO:
+                ag_.append(cnt_(pl.col("tipo_de_peso") == t_, f"posicoes_tipo_{t_}"))
+                if t_ != "sem_peso":
+                    ag_.append(sw_(pl.col("tipo_de_peso") == t_, f"soma_w_tipo_{t_}"))
+            for t_ in TEMP:
+                ag_ += [cnt_(pl.col("_tp") == t_, f"posicoes_temporal_{t_}"), sw_(pl.col("_tp") == t_, f"soma_w_temporal_{t_}")]
+            for c_ in ("completa", "incompleta"):
+                ag_ += [cnt_(pl.col("completude_documental") == c_, f"posicoes_completude_{c_}"), sw_(pl.col("completude_documental") == c_, f"soma_w_completude_{c_}")]
+            for f_ in FLQ:
+                ag_ += [cnt_(pl.col(f_), f"posicoes_{f_}"), sw_(pl.col(f_), f"soma_w_{f_}")]
+            ag_ += [cnt_(pl.col("certificacao_final") == "nao_certificada", "posicoes_nao_certificadas"), sw_(pl.col("certificacao_final") == "nao_certificada", "soma_w_nao_certificadas")]
+            if motivos_:
+                for m_ in QM.MOTIVOS + ("outro",):
+                    if m_ != "outro":
+                        ag_ += [cnt_(pl.col(f"motivo_sobreposto_{m_}"), f"posicoes_motivo_sobreposto_{m_}"), sw_(pl.col(f"motivo_sobreposto_{m_}"), f"soma_w_motivo_sobreposto_{m_}")]
+                    ag_ += [cnt_(pl.col("motivo_principal") == m_, f"posicoes_motivo_principal_{m_}"), sw_(pl.col("motivo_principal") == m_, f"soma_w_motivo_principal_{m_}")]
+            return ag_
+
+        def _fracoes(df_):
+            ex_ = []
+            for t_ in TEMP:
+                ex_ += [(pl.col(f"posicoes_temporal_{t_}") / pl.col("posicoes_tipo_capitalizacao_documental")).alias(f"fracao_posicoes_temporal_{t_}_sobre_peso_documental"),
+                        (pl.col(f"soma_w_temporal_{t_}") / pl.col("soma_w_tipo_capitalizacao_documental")).alias(f"fracao_w_temporal_{t_}_sobre_w_documental")]
+            for c_ in ("completa", "incompleta"):
+                ex_ += [(pl.col(f"posicoes_completude_{c_}") / pl.col("posicoes_tipo_capitalizacao_documental")).alias(f"fracao_posicoes_completude_{c_}_sobre_peso_documental")]
+            for f_ in FLQ:
+                ex_ += [(pl.col(f"posicoes_{f_}") / pl.col("posicoes_2x3")).alias(f"fracao_posicoes_{f_}_sobre_2x3"),
+                        (pl.col(f"soma_w_{f_}") / pl.col("soma_w_2x3")).alias(f"fracao_w_{f_}_sobre_w_2x3")]
+            return df_.with_columns(ex_)
+
+        def _resumo(chaves_, motivos_, rotulos_):
+            g_ = [c_ for c_ in chaves_ if c_ is not None]
+            r_ = qp.group_by(g_).agg(_agg(motivos_)) if g_ else qp.select(_agg(motivos_))
+            return r_.with_columns([pl.lit(v_).alias(k_) for k_, v_ in rotulos_.items()])
+        rq = pl.concat([_resumo(["_ano", "portfolio_principal"], True, {}), _resumo(["_ano"], True, {"portfolio_principal": "todas"}),
+                        _resumo(["portfolio_principal"], True, {"_ano": "todos"}), _resumo([], True, {"_ano": "todos", "portfolio_principal": "todas"})],
+                       how="diagonal_relaxed").rename({"_ano": "ano_formacao", "portfolio_principal": "carteira"})
+        rq = _fracoes(rq)
+        E.gravar(rq.select(["ano_formacao", "carteira"] + [c_ for c_ in rq.columns if c_ not in ("ano_formacao", "carteira")]).sort("ano_formacao", "carteira"), "qualidade_por_ano_carteira")
+        rm = pl.concat([_resumo(["ano_mes", "portfolio_principal"], True, {}), _resumo(["ano_mes"], True, {"portfolio_principal": "todas"})],
+                       how="diagonal_relaxed").rename({"portfolio_principal": "carteira"})
+        rm = _fracoes(rm)
+        # autoverificação (D69): classes temporais somam o peso documental; completa + incompleta = peso documental; motivos principais somam as não certificadas;
+        # certificadas + não certificadas = posições; total das carteiras-mês = posições da 2x3
+        for df_ in (rq, rm):
+            tc_ = [c_ for c_ in df_.columns if c_.startswith("posicoes_temporal_")]
+            mc_ = [c_ for c_ in df_.columns if c_.startswith("posicoes_motivo_principal_")]
+            ok_ = df_.select((pl.sum_horizontal(tc_) == pl.col("posicoes_tipo_capitalizacao_documental"))
+                             & ((pl.col("posicoes_completude_completa") + pl.col("posicoes_completude_incompleta")) == pl.col("posicoes_tipo_capitalizacao_documental"))
+                             & (pl.sum_horizontal(mc_) == pl.col("posicoes_nao_certificadas"))
+                             & ((pl.col("posicoes_peso_com_disponibilidade_historica_comprovada") + pl.col("posicoes_nao_certificadas")) == pl.col("posicoes_2x3")))
+            assert bool(ok_.to_series().all()), "qualidade: denominadores não fecham"
+        assert int(rm.filter(pl.col("carteira") != "todas")["posicoes_2x3"].sum()) == qp.height, "qualidade: total das carteiras-mês difere das posições"
+        E.gravar(rm.select(["ano_mes", "carteira"] + [c_ for c_ in rm.columns if c_ not in ("ano_mes", "carteira")]).sort("ano_mes", "carteira"), "qualidade_por_carteira_mes")
+        print("qualidade (D66–D69):", qp.group_by("tipo_de_peso", "_tp", "completude_documental", "certificacao_final").len().sort("len", descending=True).head(12).to_dicts())
+        # v2.12 (Q4): N10/N11/N16/N25 por ano, versão anterior x atual, com as MESMAS expressões; exposição = soma do peso relativo / carteiras-mês do ano
+        Q4 = ("N10_quantidade_defasada_mais_135_dias", "N11_sem_tesouraria_publicada", "N16_ancora_nao_reconciliada_com_documento_anterior", "N25_quantidade_nao_comprovada_na_data")
+
+        def por_ano(pp, rotulo):
+            if "ancora_com_divergencia_na_reconciliacao" not in pp.columns:
+                pp = pp.with_columns((~pl.col("ancora_reconciliada_com_documento_anterior").fill_null(True)).alias("ancora_com_divergencia_na_reconciliacao"))
+            pp = pp.filter(pl.col("portfolio_principal").is_not_null(), pl.col("ano_mes") >= INICIO_PAINEL, pl.col("ano_mes") <= FIM_PAINEL).with_columns(
+                pl.coalesce("w", "peso_serie_retrospectiva").alias("_wd"), pl.col("ano_mes").str.slice(0, 4).alias("ano"))
+            pp = pp.with_columns((pl.col("_wd") / pl.col("_wd").sort().sum().over("ano_mes", "portfolio_principal")).alias("peso_rel"))
+            cm = pp.group_by("ano").agg(pl.len().alias("posicoes_mes_total"), pl.struct("ano_mes", "portfolio_principal").n_unique().alias("carteiras_mes"))
+            return pl.concat([pp.filter(flags[k]).group_by("ano").agg(pl.len().alias("posicoes_mes"), pl.col("company_id").n_unique().alias("empresas"),
+                                                                      pl.col("peso_rel").sort().sum().alias("_s")).with_columns(pl.lit(k).alias("pendencia"))
+                              for k in Q4], how="vertical").join(cm, on="ano", how="right").with_columns(
+                pl.col("pendencia").fill_null("—"), pl.col("posicoes_mes").fill_null(0), (pl.col("_s") / pl.col("carteiras_mes")).alias("fracao_media_do_peso"),
+                pl.lit(rotulo).alias("versao")).drop("_s")
+        pa_ant = E.ler_anterior("ff3_painel_acoes")
+        q4 = pl.concat([por_ano(pa_ant, _TAG_ANT), por_ano(p.drop("peso_rel", "_wd"), _TAG)], how="diagonal_relaxed").filter(pl.col("pendencia") != "—")
+        E.gravar(q4.select("versao", "pendencia", "ano", "posicoes_mes", "posicoes_mes_total", "empresas", "carteiras_mes", "fracao_media_do_peso").sort("pendencia", "ano", "versao"),
+                 f"pendencias_quantidade_por_ano_{_TAG_ANT}_{_TAG}")
+        # exposição por CATEGORIA de reconciliação da âncora (sem taxa agregada): peso relativo das posições por categoria, por carteira
+        rc = p.filter(pl.col("w").is_not_null()).with_columns(pl.coalesce(pl.when(pl.col("recon_categoria_ON").is_in(["divergencia", "extincao_nao_projetada", "emissao_nao_projetada"])).then(pl.col("recon_categoria_ON")),
+                                                                          pl.when(pl.col("recon_categoria_PN").is_in(["divergencia", "extincao_nao_projetada", "emissao_nao_projetada"])).then(pl.col("recon_categoria_PN")),
+                                                                          pl.col("recon_categoria_ON"), pl.lit("sem_documento_anterior")).alias("categoria_ancora"))
+        rce = rc.group_by("categoria_ancora", "portfolio_principal").agg(pl.len().alias("posicoes_mes"), pl.col("peso_rel").sort().mean().alias("peso_relativo_medio"), pl.col("peso_rel").max().alias("peso_relativo_max"),
+                                                                         pl.col("company_id").n_unique().alias("empresas"))
+        tot_c = rc.sort("ano_mes", "portfolio_principal", "categoria_ancora", "peso_rel").group_by("ano_mes", "portfolio_principal", "categoria_ancora").agg(pl.col("peso_rel").sort().sum().alias("s")).sort("ano_mes", "portfolio_principal", "categoria_ancora").group_by("categoria_ancora", "portfolio_principal").agg(pl.col("s").sort().mean().alias("exposicao_media_na_carteira_mes"), pl.col("s").max().alias("exposicao_max_na_carteira_mes"))
+        E.gravar(rce.join(tot_c, on=["categoria_ancora", "portfolio_principal"]).sort("categoria_ancora", "portfolio_principal"), f"{_TAG}_reconciliacao_exposicao")
+        pe = E.ler_dado("painel_estimacao").filter(pl.col("especificacao") == "principal_vw")
+        cobertura = pe.with_columns(pl.col("ano_mes").str.slice(0, 4).alias("ano")).group_by("ano").agg(
+            pl.col("cobertura_posicoes_min").min().alias("cob_posicoes_min"), pl.col("cobertura_posicoes_min").sort().mean().alias("cob_posicoes_media"), pl.col("cobertura_capitalizacao_min").min().alias("cob_capitalizacao_min"),
+            pl.col("cobertura_retorno_auditado_min").min().alias("cob_retorno_auditado_min"), pl.col("cobertura_peso_valido_min").min().alias("cob_peso_valido_min"), pl.col("cobertura_peso_valido_min").sort().mean().alias("cob_peso_valido_media"),
+            pl.col("cobertura_vw_quantidade_atual_min").sort().mean().alias("cob_quantidade_atual_media"),
+            pl.col("cobertura_vw_tesouraria_sem_incerteza_min").min().alias("cob_tesouraria_sem_incerteza_min"),
+            pl.col("cobertura_vw_tesouraria_sem_incerteza_min").sort().mean().alias("cob_tesouraria_sem_incerteza_media"), pl.col("cobertura_quantidade_comprovada_min").min().alias("cob_quantidade_comprovada_min"),
+            pl.col("cobertura_quantidade_comprovada_min").sort().mean().alias("cob_quantidade_comprovada_media"), pl.col("cobertura_eventos_reconciliados_min").min().alias("cob_eventos_reconciliados_min"), pl.col("maior_peso_relativo_max").max().alias("maior_peso_max"),
+            pl.col("n_efetivo_min").min().alias("n_efetivo_min"), pl.col("completa_valores_e_pesos").sort().sum().alias("meses_completos"), pl.len().alias("meses")).sort("ano")
+        E.gravar(cobertura, f"{_TAG}_cobertura_anual")
+        # ---- v2.5: FILA DOCUMENTAL RESIDUAL do painel amplo e das curadorias (uma linha por item; exposição = empresa-meses negociados sem retorno mensal na empresa) ----
+        # v2.8 (R5): da tabela única; pendência = intervalo calculável sem retorno da representante nem complemento da representante; a causa diz se é documental
+        lac = E.ler_dado("cobertura_empresa_mes")
+        exp_emp = lac.filter(pl.col("negociado"), ~pl.col("utilizado_principal_representante")).group_by("company_id").agg(pl.len().alias("empresa_meses_negociados_sem_retorno_na_empresa"))
+        itens = [lac.filter(pl.col("intervalo_calculavel"), ~pl.col("utilizado_com_complemento")).select(
+            pl.when(pl.col("situacao").is_in(["3_principal_so_em_outra_classe_propria", "4_aproximado_so_em_outra_classe"])).then(pl.lit("retorno_so_em_outra_classe (não documental)"))
+            .when(pl.col("situacao") == "6_so_parcial_ou_plurimensal").then(pl.lit("retorno_de_duracao_diferente (não documental)"))
+            .otherwise(pl.lit("intervalo_calculavel_sem_retorno_mensal")).alias("origem"), "company_id", pl.lit(None, pl.String).alias("ticker"), pl.col("ano_mes").alias("referencia"),
+            pl.concat_str([pl.col("situacao"), pl.col("causa_ausencia").fill_null("")], separator=": ").alias("causa"), pl.lit("cobertura_empresa_mes").alias("fonte"))]
+        ra = E.ler_dado("recuperacoes_aplicadas").filter(~pl.col("decisao").str.starts_with("aplicado_sucessao") & ~pl.col("decisao").is_in(["aplicado", "aplicado_opa_dinheiro", "aplicado_incorporacao_dinheiro",
+                                                                                                                                         "aplicado_troca_valor_de_mercado", "duplicata_exata_ignorada", "ja_registrado_na_b3_nao_reaplicado"]))
+        itens.append(ra.select(pl.concat_str([pl.lit("curadoria_"), pl.col("tipo")]).alias("origem"), "company_id", "ticker", pl.col("data_referencia").alias("referencia"),
+                               pl.concat_str([pl.col("decisao"), pl.col("detalhe").str.slice(0, 200)], separator=": ").alias("causa"), pl.lit("fontes/recuperacoes_v25 (registro em recuperacoes_aplicadas)").alias("fonte")))
+        ps = E.ler_csv(_c.FONTES / "recuperacoes_v25" / "pendencias_saidas.csv", infer_schema_length=0)
+        pesq = set(E.ler_dado("recuperacoes_aplicadas").filter(pl.col("tipo") == "saida")["ticker"].to_list())
+        itens.append(ps.filter(~pl.col("ticker_final").is_in(list(pesq))).select(pl.lit("saida_nao_pesquisada").alias("origem"), "company_id", pl.col("ticker_final").alias("ticker"),
+                                                                                 pl.col("ultimo_pregao_cadeia").alias("referencia"),
+                                                                                 pl.concat_str([pl.lit("série encerrada sem destino; sem posição na 2x3 (posições-mês: "), pl.col("posicoes_mes").fill_null("0"), pl.lit("); "), pl.col("tipo_saida")]).alias("causa"),
+                                                                                 pl.lit("pendencias_saidas.csv (fora da coleta: sem exposição na 2x3)").alias("fonte")))
+        # pendências de IDENTIDADE apontadas pelas coletas (não resolvidas por junção automática)
+        itens.append(pl.DataFrame([{"origem": "identidade_a_conferir", "company_id": "BR_CVM_017450", "ticker": "RUMO3", "referencia": "2015-08-03",
+                                    "causa": "documentos do grupamento 10:1 são do emissor da época (Rumo Logística, CVM 23450); a base liga RUMO3 em 2015 ao CVM 017450; v2.6: RUMO3 não consta de nenhuma cópia do FCA (valor_mobiliario) — conferência não conclusiva",
+                                    "fonte": "fontes/recuperacoes_v25/eventos (observação da coleta)"}]))
+        # v2.7: intervalos (datas comuns consecutivas, retornos compostos) em que o FF3 diverge > 0,5 p.p. da série do MarketData na JANELA PRINCIPAL e cuja causa demonstrada
+        # aponta para o FF3 ou não foi demonstrada: evento registrado só no MarketData, evento divergente, não resolvido (convenção reconciliada e evento só no FF3 não entram)
+        dv = E.ler_dado("conferencia_retornos_divergencias").filter(pl.col("janela") == "janela_principal", (pl.col("causa").is_in(["evento_divergente", "nao_resolvido"]))
+                                                                    | ((pl.col("causa") == "evento_ausente") & pl.col("detalhe").str.contains("evento só no MarketData")))
+        tk2c = E.ler_dado("instrumentos").select("ticker", "company_id").unique("ticker")
+        itens.append(dv.join(tk2c, on="ticker", how="left").select(pl.lit("divergencia_com_serie_marketdata").alias("origem"), "company_id", "ticker", pl.col("data_fim").cast(pl.String).alias("referencia"),
+                                                                     pl.concat_str([pl.col("causa"), pl.lit(": FF3 "), pl.col("ret_ff3").round(4).cast(pl.String), pl.lit(" x MarketData "),
+                                                                                    pl.col("ret_marketdata").round(4).cast(pl.String), pl.lit(" ("), pl.col("data_inicio").cast(pl.String), pl.lit(" a "),
+                                                                                    pl.col("data_fim").cast(pl.String), pl.lit("; "), pl.col("detalhe"), pl.lit("; "), pl.col("serie"), pl.lit(")")]).alias("causa"),
+                                                                     pl.lit("dados/conferencia_retornos_divergencias").alias("fonte")))
+        # v2.8 (R6): eventos do FF3 sem valor documentalmente comprovado nas divergências com o MarketData (inferidos por salto de preço): busca documental pendente
+        evd = E.ler_dado("conferencia_eventos_evidencia").filter(~pl.col("valor_documentalmente_comprovado"))
+        itens.append(evd.join(tk2c, on="ticker", how="left").select(pl.lit("evento_sem_valor_documental (R6)").alias("origem"), "company_id", "ticker", pl.col("data_fim").cast(pl.String).alias("referencia"),
+                                                                      pl.concat_str([pl.col("causa_identificada"), pl.lit(" ("), pl.col("data_inicio").cast(pl.String), pl.lit(" a "),
+                                                                                     pl.col("data_fim").cast(pl.String), pl.lit(")")]).alias("causa"), pl.lit("dados/conferencia_eventos_evidencia").alias("fonte")))
+        fila = pl.concat(itens, how="vertical_relaxed").join(exp_emp, on="company_id", how="left").with_columns(pl.col("empresa_meses_negociados_sem_retorno_na_empresa").fill_null(0))
+        E.gravar(fila.sort("empresa_meses_negociados_sem_retorno_na_empresa", "company_id", "referencia", descending=[True, False, False]), f"{_TAG}_fila_documental")
+        print("fila documental residual:", fila.group_by("origem").len().sort("len", descending=True).to_dicts())
+        with pl.Config(tbl_rows=40, tbl_width_chars=250, tbl_cols=12):
+            print(out.select("id", "posicoes_mes", "empresas", "peso_relativo_na_carteira_medio", "peso_relativo_na_carteira_max", "fracao_do_fator_SMB_max", "fracao_do_fator_HML_max", "meses_atingidos_de_180"))
+            print(cobertura)
+
+
+if __name__ == "__main__":
+    main()

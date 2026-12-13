@@ -1,0 +1,443 @@
+"""eA7: CAPM x FF3 com fatores do NEFIN em RETORNOS INDIVIDUAIS (painel amplo), nas MESMAS observações para os dois modelos.
+
+Regras pré-registradas (PLANO_V2_5.md, def. 6):
+  * observação = empresa-mês com intervalo 'mensal' e retorno observado (painel_amplo_por_empresa: uma classe representativa por empresa-ano, sem dupla contagem);
+    excesso = ret − Rf do NEFIN composto no MESMO intervalo; fatores Mkt, SMB, HML compostos no mesmo intervalo (eA6);
+  * CAPM e FF3 estimados nas mesmas linhas; nenhum mínimo de T apaga linhas: T é reportado, T < 24 é rotulado; a regressão só não é calculada se T <= número de parâmetros + 1;
+  * t do alfa e dos betas: HAC Newey-West (Bartlett, lag 4), pares separados por lacuna de calendário omitidos (mesmo estimador da e09);
+  * GRS é inviável com N >> T: resumo cross-section (médias, medianas, frações) — descritivo, sem afirmação de significância;
+  * sensibilidades: (a) todas as cadeias/classes como ativos separados (painel_amplo_mensal); (b) incluindo intervalos parciais e plurimensais (com fatores do mesmo intervalo);
+  * FAMA-MACBETH (acrescentado na v2.5, pré-registrado): betas estimados em janela móvel de 60 meses (mínimo 24) com dados até m−1; regressão cross-section de cada mês m do
+    excesso em [1, betas]; prêmios = média dos coeficientes; erros-padrão de Fama-MacBeth (desvio/sqrt(n)) e Newey-West (lag 4) da série de coeficientes.
+  * v2.7 (PLANO_V2_7.md, regra 5): a série de coeficientes é ORDENADA pelo mês de calendário antes do Newey-West (na v2.6 a ordem era a da primeira aparição do mês na tabela de
+    betas, não a do calendário) e os pesos de Bartlett usam a DISTÂNCIA de calendário: o par (m, m−l) só entra se o mês m−l estiver na série (pares além do lag ou ausentes omitidos,
+    como em ols_hac). Os coeficientes mensais dos dois modelos são exportados com o mês de calendário (fama_macbeth_<TAG_ANT>_mensal).
+  * v2.7: duração dos intervalos — cada observação tem data_inicio e data_fim; dias corridos e pregões são reportados por amostra (duracao_intervalos_regressoes) e por ativo.
+    Intervalos 'mensal' vão do último pregão do mês m−1 ao último do mês m; parciais e plurimensais têm duração diferente: alfas por intervalo dessas amostras NÃO são alfas mensais.
+  * v2.8 (R7): decomposição v2.7 x v2.8 nas mesmas observações (correção = mesmas chaves com valores v2.7 x v2.8; retiradas; ampliação), CAPM e FF3.
+  * v2.9 (PLANO_V2_9.md, nível B — sensibilidades que não mudam o principal):
+    S1 deslistagem: séries 'encerrada_no_mes_sem_destino_documentado' com intervalo iniciado no mês anterior recebem, além do retorno parcial até o último pregão, um retorno de
+       deslistagem de −30% (Shumway, 1997) ou −100% (limite); fatores compostos do início do intervalo ao último pregão de MERCADO do mês; destino documentado nunca recebe esse retorno;
+    S2 iliquidez: (a) betas de Dimson com uma defasagem do Mkt (beta = soma), estimados nas observações com t−1 consecutivo e comparados ao beta comum NAS MESMAS observações;
+       (b) amostra principal só com observações de pelo menos 10 pregões negociados no mês (limiar fixado antes de qualquer contagem);
+    S3 (RETIRADO na v2.11, PLANO_V2_11.md T5.1): a correção de Shanken (1992, RFS 5(1)) é derivada para betas estimados uma vez na série completa, com painel balanceado;
+       aqui os betas são móveis (24–60 meses, até m−1) e o painel é desbalanceado — não há fórmula sustentada no acervo, e a versão 'completa' da v2.10 somava Σf/T a (1+c)V_FM,
+       contando duas vezes o termo dos fatores. Não há mais t de Shanken; ficam os t de Fama-MacBeth e Newey-West, com a limitação declarada;
+    v2.10 (P3) entrega sem preço observável pelo valor documentado (laudo/valor contábil/restituição), coluna alternativa 'aproximado';
+    S4 empresa ponderada por valor: média das classes com observação mensal válida, pesos = mktcap_classe (base v2) no último pregão do mês anterior, renormalizados entre as
+       classes com observação e peso; classe sem valor de mercado fica fora; fatores e Rf com os mesmos pesos.
+  * v2.11 (PLANO_V2_11.md): T5.2 Dimson x padrão PAREADOS — empresas estimadas nas QUATRO regressões (CAPM e FF3, padrão e Dimson) nas mesmas observações
+    (comparacao_dimson_pareada); T5.5 negociação não sincrônica em Fama-MacBeth, sensibilidade delimitada: (a) betas de Dimson (soma de f_t e f_t−1) no primeiro passo, mesma janela;
+    (b) cross-sections por tercil da fração de pregões negociados na janela de betas (nenhuma empresa excluída do principal) — fama_macbeth_<TAG>_sensibilidades;
+    T3.2 sens_entrega_retrospectiva: meses sem retorno porque a entrega só tem preço depois do pregão do ex recebem a variante retrospectiva (aproximada).
+Saídas (dados/): capm_ff3_individual, capm_ff3_individual_resumo, fama_macbeth_<TAG>, fama_macbeth_<TAG>_mensal, duracao_intervalos_regressoes, decomposicao_<TAG_ANT>_<TAG>,
+decomposicao_<TAG_ANT>_<TAG>_contagens
+"""
+import numpy as np
+import polars as pl
+
+from comum import FONTES, NEFIN, Etapa
+from e09_capm_ff3 import ols_hac
+from eA6_painel_amplo import fatores_intervalo
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+FAT = {"CAPM": ["Mkt_int"], "FF3": ["Mkt_int", "SMB_int", "HML_int"]}
+# amostras só com intervalos 'mensal' (último pregão de m−1 ao último de m); as demais misturam durações (parciais, plurimensais). Mesmo o intervalo 'mensal' não tem
+# duração fixa (dias corridos reportados): o alfa é POR INTERVALO, com fatores compostos no mesmo intervalo
+UNIDADE = {True: "por intervalo mensal (último pregão de m−1 ao último de m; fatores no mesmo intervalo)",
+           False: "por intervalo de duração variável (mensal, parcial ou plurimensal) — não equivalente ao alfa mensal"}
+DESLISTAGEM = {"sens_deslistagem_menos_30": -0.30, "sens_deslistagem_menos_100": -1.0}
+MIN_PREGOES = 10
+MENSAIS = {"sens_entrega_valor_documentado", "sens_entrega_retrospectiva", "por_empresa_verificada", "sens_deslistagem_menos_30", "sens_deslistagem_menos_100", "sens_minimo_10_pregoes", "sens_empresa_ponderada_valor", "sens_dimson_lag1", "sens_padrao_nas_obs_dimson",
+           "por_empresa_meses_completos", "todas_as_classes_meses_completos", "por_empresa_com_complemento_aproximado", "por_empresa_com_complemento_aproximado_controlado"}
+
+
+def idx_mes(am):
+    return int(am[:4]) * 12 + int(am[5:7])
+
+
+def mes_de_idx(i):
+    return f"{(i - 1) // 12:04d}-{(i - 1) % 12 + 1:02d}"
+
+
+def nw_media(s, meses, lag=4):
+    """Variância HAC (Bartlett) da MÉDIA de uma série indexada por mês de calendário: pares (m, m−l) só quando m−l está na série."""
+    s, meses = np.asarray(s, float), np.asarray(meses, int)
+    T = len(s)
+    e = s - s.mean()
+    S = float(e @ e)
+    pos = {m: i for i, m in enumerate(meses)}
+    omit = 0
+    for l in range(1, lag + 1):
+        w = 1 - l / (lag + 1)
+        acc = 0.0
+        for i, m in enumerate(meses):
+            j = pos.get(m - l)
+            if j is None:
+                omit += 1
+                continue
+            acc += e[i] * e[j]
+        S += 2 * w * acc
+    return S / T ** 2, omit
+
+
+def regressoes(d, chave, amostra):
+    linhas = []
+    for k, g in d.group_by(chave, maintain_order=True):
+        g = g.sort("ano_mes")
+        T = g.height
+        meses = [idx_mes(x) for x in g["ano_mes"].to_list()]
+        y = (g["ret"] - g["Rf_int"]).to_numpy()
+        dc = (g["data_fim"] - g["data_inicio"]).dt.total_days()
+        for mod, fs in FAT.items():
+            base = {"amostra": amostra, chave: k[0], "modelo": mod, "T": T, "T_menor_que_24": T < 24, "primeiro_mes": g["ano_mes"][0], "ultimo_mes": g["ano_mes"][-1],
+                    "dias_corridos_mediano": float(dc.median()), "dias_corridos_min": int(dc.min()), "dias_corridos_max": int(dc.max())}
+            if T <= len(fs) + 2:
+                linhas.append({**base, "estimada": False})
+                continue
+            X = np.column_stack([np.ones(T)] + [g[f].to_numpy() for f in fs])
+            try:
+                b, se, r2, r2a, _, omit, neg = ols_hac(y, X, meses)
+            except np.linalg.LinAlgError:
+                linhas.append({**base, "estimada": False})
+                continue
+            row = {**base, "estimada": True, "alfa": float(b[0]), "alfa_t_hac": float(b[0] / se[0]) if se[0] == se[0] else None, "beta_mkt": float(b[1]), "t_mkt": float(b[1] / se[1]),
+                   "r2": r2, "r2_ajustado": r2a, "pares_hac_omitidos": omit, "variancia_hac_nao_positiva": neg}
+            if mod == "FF3":
+                row.update({"beta_smb": float(b[2]), "t_smb": float(b[2] / se[2]), "beta_hml": float(b[3]), "t_hml": float(b[3] / se[3])})
+            linhas.append(row)
+    return pl.DataFrame(linhas, infer_schema_length=None)
+
+
+def regressoes_dimson(d, chave):
+    """S2a: CAPM e FF3 com Mkt de t e de t−1 (beta de mercado = soma), e o modelo comum NAS MESMAS observações (t−1 consecutivo do mesmo ativo)."""
+    d = d.sort(chave, "ano_mes").with_columns(pl.col("ano_mes").map_elements(idx_mes, return_dtype=pl.Int64).alias("_m"))
+    d = d.with_columns(pl.when((pl.col("_m") - pl.col("_m").shift().over(chave)) == 1).then(pl.col("Mkt_int").shift().over(chave)).alias("Mkt_lag")).filter(pl.col("Mkt_lag").is_not_null())
+    padrao = regressoes(d, chave, "sens_padrao_nas_obs_dimson")
+    linhas = []
+    # reparametrização: y = a + (b0 + b1) Mkt_t + b1 (Mkt_{t−1} − Mkt_t): o coeficiente de Mkt_t é a SOMA, com o seu próprio erro-padrão HAC
+    d = d.with_columns((pl.col("Mkt_lag") - pl.col("Mkt_int")).alias("_dlag"))
+    fat = {"CAPM": ["Mkt_int", "_dlag"], "FF3": ["Mkt_int", "_dlag", "SMB_int", "HML_int"]}
+    for k, g in d.group_by(chave, maintain_order=True):
+        g = g.sort("ano_mes")
+        T = g.height
+        meses = g["_m"].to_list()
+        y = (g["ret"] - g["Rf_int"]).to_numpy()
+        dc = (g["data_fim"] - g["data_inicio"]).dt.total_days()
+        for mod, fs in fat.items():
+            base = {"amostra": "sens_dimson_lag1", chave: k[0], "modelo": mod, "T": T, "T_menor_que_24": T < 24, "primeiro_mes": g["ano_mes"][0], "ultimo_mes": g["ano_mes"][-1],
+                    "dias_corridos_mediano": float(dc.median()), "dias_corridos_min": int(dc.min()), "dias_corridos_max": int(dc.max())}
+            if T <= len(fs) + 2:
+                linhas.append({**base, "estimada": False})
+                continue
+            X = np.column_stack([np.ones(T)] + [g[f].to_numpy() for f in fs])
+            try:
+                b, se, r2, r2a, _, omit, neg = ols_hac(y, X, meses)
+            except np.linalg.LinAlgError:
+                linhas.append({**base, "estimada": False})
+                continue
+            row = {**base, "estimada": True, "alfa": float(b[0]), "alfa_t_hac": float(b[0] / se[0]) if se[0] == se[0] else None, "beta_mkt": float(b[1]),
+                   "t_mkt": float(b[1] / se[1]), "beta_mkt_contemporaneo": float(b[1] - b[2]), "beta_mkt_defasado": float(b[2]),
+                   "r2": r2, "r2_ajustado": r2a, "pares_hac_omitidos": omit, "variancia_hac_nao_positiva": neg}
+            if mod == "FF3":
+                row.update({"beta_smb": float(b[3]), "t_smb": float(b[3] / se[3]), "beta_hml": float(b[4]), "t_hml": float(b[4] / se[4])})
+            linhas.append(row)
+    return pl.concat([padrao, pl.DataFrame(linhas, infer_schema_length=None)], how="diagonal_relaxed")
+
+
+def resumo(r, amostra):
+    out = []
+    for filtro, nome in ((pl.lit(True), "todas"), (~pl.col("T_menor_que_24"), "T>=24")):
+        x = r.filter(pl.col("amostra") == amostra, pl.col("estimada"), filtro)
+        # comparação nas MESMAS observações: só ativos estimados nos DOIS modelos (as linhas de cada ativo são as mesmas nos dois)
+        ambos = x.group_by("ativo").agg(pl.col("modelo").n_unique().alias("_n")).filter(pl.col("_n") == len(FAT)).select("ativo")
+        x = x.join(ambos, on="ativo", how="inner")
+        for mod in FAT:
+            m = x.filter(pl.col("modelo") == mod)
+            if m.height == 0:
+                continue
+            out.append({"amostra": amostra, "subconjunto": nome, "modelo": mod, "ativos": m.height, "T_mediano": float(m["T"].median()), "alfa_medio": m["alfa"].mean(), "alfa_mediano": m["alfa"].median(),
+                        "abs_alfa_medio": m["alfa"].abs().mean(), "fracao_abs_t_alfa_maior_2": float((m["alfa_t_hac"].abs() > 2).mean()), "r2_ajustado_medio": m["r2_ajustado"].mean(),
+                        "r2_ajustado_mediano": m["r2_ajustado"].median(), "beta_mkt_medio": m["beta_mkt"].mean(),
+                        "dias_corridos_min": int(m["dias_corridos_min"].min()), "dias_corridos_mediano_dos_ativos": float(m["dias_corridos_mediano"].median()),
+                        "dias_corridos_max": int(m["dias_corridos_max"].max()), "unidade_do_alfa": UNIDADE[amostra in MENSAIS]})
+    return out
+
+
+def fama_macbeth(d, chave, dimson=False, tercis=False, janelas_dimson=False, tercis_regra_v211=False):
+    """Betas em janela móvel (60 meses, mínimo 24, até m−1) e cross-sections mensais.
+    v2.11: sem Shanken (T5.1). dimson=True: beta de mercado = soma dos coeficientes de Mkt_t e Mkt_t−1 (meses consecutivos do ativo), mesma janela (T5.5a).
+    tercis=True: cross-sections separadas por tercil da fração de pregões negociados na janela de betas (dias negociados / pregões de mercado), definidos em cada mês (T5.5b).
+    v2.12 (PLANO_V2_12.md, A2): tercis por CORTES nos quantis 1/3 e 2/3 do mês (interpolação linear); valores iguais ficam no mesmo grupo (tamanhos desiguais). A regra da v2.11
+    (posto ordinal, que desempatava pelo identificador) só com tercis_regra_v211=True, como diagnóstico. janelas_dimson=True: betas PADRÃO nas janelas da variante Dimson (meses com
+    t−1 consecutivo), mesmas empresas e meses — referência pareada para separar efeito de amostra e efeito do beta."""
+    d = d.sort(chave, "ano_mes").with_columns(pl.col("ano_mes").map_elements(idx_mes, return_dtype=pl.Int64).alias("_m"), (pl.col("ret") - pl.col("Rf_int")).alias("_ex"),
+                                             (pl.col("data_fim") - pl.col("data_inicio")).dt.total_days().alias("_dias"))
+    d = d.with_columns(pl.when((pl.col("_m") - pl.col("_m").shift().over(chave)) == 1).then(pl.col("Mkt_int").shift().over(chave)).alias("_mkt_lag"),
+                       (pl.col("dias_negociados") / pl.col("pregoes_de_mercado_no_intervalo")).clip(0, 1).alias("_liq") if "dias_negociados" in d.columns else pl.lit(None, pl.Float64).alias("_liq"))
+    por = {k[0]: g for k, g in d.group_by(chave, maintain_order=True)}
+    linhas = []
+    for k, g in por.items():
+        m = g["_m"].to_numpy()
+        ex = g["_ex"].to_numpy()
+        F = g.select("Mkt_int", "SMB_int", "HML_int").to_numpy()
+        lag = g["_mkt_lag"].to_numpy().astype(float)
+        liq = g["_liq"].to_numpy().astype(float)
+        dias = g["_dias"].to_numpy()
+        for i in range(len(m)):
+            jan = (m < m[i]) & (m >= m[i] - 60)
+            if dimson or janelas_dimson:
+                jan = jan & ~np.isnan(lag)
+            if jan.sum() < 24:
+                continue
+            if dimson:
+                Xc = np.column_stack([np.ones(jan.sum()), F[jan, 0], lag[jan]])
+                Xf = np.column_stack([np.ones(jan.sum()), F[jan, 0], lag[jan], F[jan, 1:]])
+            else:
+                Xc = np.column_stack([np.ones(jan.sum()), F[jan, 0]])
+                Xf = np.column_stack([np.ones(jan.sum()), F[jan]])
+            try:
+                bc = np.linalg.lstsq(Xc, ex[jan], rcond=None)[0]
+                bf = np.linalg.lstsq(Xf, ex[jan], rcond=None)[0]
+            except np.linalg.LinAlgError:
+                continue
+            if dimson:
+                bcap, bmk, bsm, bhm = bc[1] + bc[2], bf[1] + bf[2], bf[3], bf[4]
+            else:
+                bcap, bmk, bsm, bhm = bc[1], bf[1], bf[2], bf[3]
+            lq = float(np.nanmean(liq[jan])) if np.isfinite(liq[jan]).any() else float("nan")
+            linhas.append((k, int(m[i]), float(ex[i]), float(bcap), float(bmk), float(bsm), float(bhm), int(dias[i]), lq))
+    t = pl.DataFrame(linhas, schema=[chave, "_m", "_ex", "b_capm", "b_mkt", "b_smb", "b_hml", "_dias", "_liq_jan"], orient="row")
+    if tercis and tercis_regra_v211:
+        t = t.with_columns(pl.col("_liq_jan").rank("ordinal").over("_m").alias("_rk"), pl.len().over("_m").alias("_nm"))
+        t = t.with_columns(((pl.col("_rk") - 1) * 3 // pl.col("_nm") + 1).cast(pl.Int64).alias("_tercil"))
+        out = [fama_macbeth_cs(t.filter(pl.col("_tercil") == q), chave, f"tercil_{q}_liquidez_regra_v211_diagnostico") for q in (1, 2, 3)]
+        return pl.concat([o[0] for o in out], how="diagonal_relaxed"), pl.concat([o[1] for o in out], how="diagonal_relaxed")
+    if tercis:
+        t = t.with_columns(pl.col("_liq_jan").quantile(1 / 3, "linear").over("_m").alias("_c1"), pl.col("_liq_jan").quantile(2 / 3, "linear").over("_m").alias("_c2"))
+        t = t.with_columns(pl.when(pl.col("_liq_jan") <= pl.col("_c1")).then(1).when(pl.col("_liq_jan") <= pl.col("_c2")).then(2).otherwise(3).cast(pl.Int64).alias("_tercil"))
+        out = [fama_macbeth_cs(t.filter(pl.col("_tercil") == q), chave, f"tercil_{q}_liquidez") for q in (1, 2, 3)]
+        return pl.concat([o[0] for o in out], how="diagonal_relaxed"), pl.concat([o[1] for o in out], how="diagonal_relaxed")
+    return fama_macbeth_cs(t, chave, None)
+
+
+def fama_macbeth_cs(t, chave, rotulo):
+    """Segundo passo: cross-section de cada mês (ordem de calendário), prêmios = médias; t de Fama-MacBeth e Newey-West (lag 4, pares por distância de calendário)."""
+    res, mens = [], []
+    for mod, cols in (("CAPM", ["b_capm"]), ("FF3", ["b_mkt", "b_smb", "b_hml"])):
+        if t.height == 0:
+            continue
+        lam = []
+        # v2.7: meses em ORDEM DE CALENDÁRIO (a série de coeficientes é uma série temporal)
+        for mm, g in t.sort("_m", chave).group_by("_m", maintain_order=True):
+            if g.height < len(cols) + 10:
+                continue
+            X = np.column_stack([np.ones(g.height)] + [g[c].to_numpy() for c in cols])
+            c = np.linalg.lstsq(X, g["_ex"].to_numpy(), rcond=None)[0]
+            lam.append([mm[0]] + list(c) + [g.height])
+            mens.append({**({"variante_fama_macbeth": rotulo} if rotulo else {}), "modelo": mod, "ano_mes": mes_de_idx(int(mm[0])), "mes_indice": int(mm[0]), "n_ativos": g.height,
+                         # v2.15: chaves individuais da cross-section (SHA-256 das empresas ordenadas), para conferir o pareamento por chave
+                         "chaves_sha256": __import__("hashlib").sha256("\x1f".join(sorted(str(x) for x in g[chave].to_list())).encode()).hexdigest(),
+                         "dias_corridos_mediano": float(g["_dias"].median()), "dias_corridos_min": int(g["_dias"].min()), "dias_corridos_max": int(g["_dias"].max()),
+                         **{f"lambda_{n}": float(v) for n, v in zip(["const"] + cols, c)}})
+        if not lam:
+            continue
+        L = np.array(lam)
+        assert (np.diff(L[:, 0]) > 0).all(), "série de coeficientes fora da ordem de calendário"
+        meses = L[:, 0].astype(int)
+        lacunas = int((np.diff(meses) > 1).sum())
+        nomes = ["const"] + cols
+        for j, n in enumerate(nomes, start=1):
+            s = L[:, j]
+            T = len(s)
+            vnw, omit = nw_media(s, meses)
+            res.append({**({"variante_fama_macbeth": rotulo} if rotulo else {}), "modelo": mod, "coeficiente": n, "meses": T, "primeiro_mes": mes_de_idx(int(meses[0])), "ultimo_mes": mes_de_idx(int(meses[-1])), "lacunas_de_calendario": lacunas,
+                        "media": float(s.mean()), "desvio": float(s.std(ddof=1)), "ep_fama_macbeth": float(s.std(ddof=1) / np.sqrt(T)),
+                        "t_fama_macbeth": float(s.mean() / (s.std(ddof=1) / np.sqrt(T))), "ep_newey_west_lag4": float(np.sqrt(vnw)) if vnw > 0 else None,
+                        "t_newey_west_lag4": float(s.mean() / np.sqrt(vnw)) if vnw > 0 else None, "pares_nw_omitidos": omit,
+                        "ativos_medios_por_mes": float(L[:, -1].mean()), "acrescentado_na_v2_5": True, "ordenacao_e_nw_por_calendario_v2_7": True})
+    return pl.DataFrame(res, infer_schema_length=None), pl.DataFrame(mens, infer_schema_length=None)
+
+
+def main():
+    with Etapa(__file__) as E:
+        pe = E.ler_dado("painel_amplo_por_empresa")
+        pa = E.ler_dado("painel_amplo_mensal")
+        ok = pl.col("ret").is_not_null() & pl.col("Mkt_int").is_not_null() & pl.col("Rf_int").is_not_null() & pl.col("SMB_int").is_not_null() & pl.col("HML_int").is_not_null()
+        principal = pe.filter(pl.col("tipo_intervalo") == "mensal", ok)
+        # v2.12 (A1): amostra verificada pelo indicador final único (amostra_principal, eA6c)
+        apv = E.ler_dado("amostra_principal").filter(pl.col("observacao_principal_verificada")).select("company_id", "ano_mes")
+        verificada = principal.join(apv, on=["company_id", "ano_mes"], how="semi")
+        r1 = regressoes(principal, "company_id", "por_empresa_meses_completos")
+        r2 = regressoes(pa.filter(pl.col("tipo_intervalo") == "mensal", ok), "instrumento_raiz", "todas_as_classes_meses_completos")
+        r3 = regressoes(pe.filter(pl.col("tipo_intervalo").is_in(["mensal", "parcial_inicio", "parcial_fim", "plurimensal"]), ok), "company_id", "por_empresa_com_subperiodos")
+        # v2.6: sensibilidade com o complemento APROXIMADO (preços do fracionário/leilão, eA6b) somado às observações mensais principais da empresa
+        # v2.7: só o complemento da CLASSE REPRESENTATIVA (painel_amplo_complemento_aproximado); o das outras classes é medido em eA6c, nunca somado
+        cols_r = ["company_id", "ano_mes", "data_inicio", "data_fim", "ret", "Rf_int", "Mkt_int", "SMB_int", "HML_int"]
+        cpl = E.ler_dado("painel_amplo_complemento_aproximado").filter(pl.col("observacao_mensal_valida_aproximada"))
+        com = pl.concat([principal.select(cols_r), cpl.select(cols_r)], how="vertical_relaxed").unique(["company_id", "ano_mes"], keep="first")
+        r4 = regressoes(com.sort("company_id", "ano_mes"), "company_id", "por_empresa_com_complemento_aproximado")
+        com_c = pl.concat([principal.select(cols_r), cpl.filter(pl.col("controles_economicos_atendidos")).select(cols_r)], how="vertical_relaxed").unique(["company_id", "ano_mes"], keep="first")
+        r5 = regressoes(com_c.sort("company_id", "ano_mes"), "company_id", "por_empresa_com_complemento_aproximado_controlado")
+        r6 = regressoes(verificada, "company_id", "por_empresa_verificada")
+        r = pl.concat([r1.rename({"company_id": "ativo"}), r2.rename({"instrumento_raiz": "ativo"}), r3.rename({"company_id": "ativo"}), r4.rename({"company_id": "ativo"}),
+                       r5.rename({"company_id": "ativo"}), r6.rename({"company_id": "ativo"})], how="diagonal_relaxed")
+        # ---------- v2.9: sensibilidades do nível B (PLANO_V2_9.md) ----------
+        nef = E.ler_csv(NEFIN).select(pl.col("Date").str.to_date().alias("data"), "Rm_minus_Rf", "SMB", "HML", "Risk_Free")
+        fim_merc = principal.group_by("ano_mes").agg(pl.col("data_fim").max().alias("_fim_merc"))
+        # S1: deslistagem só nas séries encerradas no mês SEM destino documentado
+        dl = pe.filter(pl.col("status_mes") == "encerrada_no_mes_sem_destino_documentado", pl.col("ret").is_not_null(),
+                       pl.col("data_inicio").dt.strftime("%Y-%m") == pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("-1mo").dt.strftime("%Y-%m"))
+        # séries que o documento mostra SEM saída (classe ainda listada, só sem negócios; eA5, R6) não recebem retorno de deslistagem
+        ss_arq = FONTES / "recuperacoes_v25" / "aplicar" / "saidas_sem_evento_v29.csv"
+        ss = E.ler_csv(ss_arq, infer_schema_length=0) if ss_arq.exists() else pl.DataFrame(schema={"ticker": pl.String})
+        dl = dl.filter(~pl.col("ticker_no_fim_do_mes").fill_null("").is_in(ss["ticker"].implode()) & ~pl.col("ticker_raiz").fill_null("").is_in(ss["ticker"].implode()))
+        dl = dl.join(fim_merc, on="ano_mes", how="left").select("company_id", "ano_mes", "data_inicio", pl.col("_fim_merc").alias("data_fim"), pl.col("ret").alias("_ret_parcial"))
+        dl = dl.join(fatores_intervalo(nef, dl.select(pl.col("company_id").alias("instrumento_raiz"), "ano_mes", "data_inicio", "data_fim").unique()).rename({"instrumento_raiz": "company_id"}),
+                     on=["company_id", "ano_mes", "data_inicio", "data_fim"], how="left")
+        sens = {}
+        for nome, delta in DESLISTAGEM.items():
+            x = dl.with_columns(((1 + pl.col("_ret_parcial")) * (1 + delta) - 1).alias("ret")).filter(ok).select(cols_r)
+            sens[nome] = pl.concat([principal.select(cols_r).join(x.select("company_id", "ano_mes"), on=["company_id", "ano_mes"], how="anti"), x], how="vertical_relaxed")
+        # S2b: mínimo de 10 pregões negociados no mês
+        sens["sens_minimo_10_pregoes"] = principal.filter(pl.col("dias_negociados") >= MIN_PREGOES).select(cols_r)
+        # v2.10 (PLANO_V2_10.md, P3): entrega sem preço observável pelo valor DOCUMENTADO (coluna alternativa 'aproximado' do e06) nos meses mensais em que o principal
+        # é nulo por isso; os demais meses são os do principal
+        rme = E.ler_dado("retorno_mensal").filter(pl.col("dias_entrega_sem_valor_observavel") > 0, pl.col("ret_m_entrega_valor_documentado").is_not_null()).select(
+            "instrumento_raiz", "ano_mes", pl.col("ret_m_entrega_valor_documentado").alias("_ret_doc"))
+        ent = pe.filter(pl.col("tipo_intervalo") == "mensal", pl.col("ret").is_null()).join(rme, on=["instrumento_raiz", "ano_mes"], how="inner").with_columns(
+            pl.col("_ret_doc").alias("ret")).filter(ok).select(cols_r)
+        sens["sens_entrega_valor_documentado"] = pl.concat([principal.select(cols_r), ent], how="vertical_relaxed")
+        # v2.11 (T3.2): entrega valorada depois do pregão do ex — variante RETROSPECTIVA (aproximada) nos meses em que o principal (estrito) é nulo por isso
+        rmr = E.ler_dado("retorno_mensal").filter(pl.col("status_mes") == "entrega_sem_preco_no_mes_do_ex", pl.col("ret_m_entrega_retrospectiva").is_not_null()).select(
+            "instrumento_raiz", "ano_mes", pl.col("ret_m_entrega_retrospectiva").alias("_ret_retro"))
+        ret_ = pe.filter(pl.col("tipo_intervalo") == "mensal", pl.col("ret").is_null()).join(rmr, on=["instrumento_raiz", "ano_mes"], how="inner").with_columns(
+            pl.col("_ret_retro").alias("ret")).filter(ok).select(cols_r)
+        sens["sens_entrega_retrospectiva"] = pl.concat([principal.select(cols_r), ret_], how="vertical_relaxed")
+        # S4: empresa ponderada por valor (classes com observação mensal válida; pesos do último pregão do mês anterior)
+        mc = E.ler_dado("base_mestre_diaria", columns=["ticker", "data", "mktcap_classe"]).filter(pl.col("mktcap_classe").is_not_null(), pl.col("mktcap_classe") > 0).sort("ticker", "data")
+        mc = mc.group_by("ticker", pl.col("data").dt.strftime("%Y-%m").alias("_m_ant")).agg(pl.col("mktcap_classe").last().alias("_mc"))
+        pv = pa.filter(pl.col("tipo_intervalo") == "mensal", ok, ~pl.col("cadeia_em_instrumento_de_outra_empresa")).sort("instrumento_raiz", "ano_mes")
+        pv = pv.with_columns(pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("-1mo").dt.strftime("%Y-%m").alias("_m_ant"))
+        tk_ant = pa.select("instrumento_raiz", pl.col("ano_mes").alias("_m_ant"), pl.col("ticker_no_fim_do_mes").alias("_tk_ant"))
+        pv = pv.join(tk_ant, on=["instrumento_raiz", "_m_ant"], how="left").join(mc.rename({"ticker": "_tk_ant"}), on=["_tk_ant", "_m_ant"], how="left").filter(pl.col("_mc").is_not_null())
+        pv = pv.with_columns((pl.col("_mc") / pl.col("_mc").sort().sum().over("company_id", "ano_mes")).alias("_w"))
+        vw = pv.sort("company_id", "ano_mes", "instrumento_raiz").group_by("company_id", "ano_mes").agg(
+            *[(pl.col(c) * pl.col("_w")).sort().sum().alias(c) for c in ("ret", "Rf_int", "Mkt_int", "SMB_int", "HML_int")],
+            pl.col("data_inicio").min(), pl.col("data_fim").max(), pl.len().alias("classes_ponderadas"))
+        E.gravar(vw.sort("company_id", "ano_mes"), "painel_empresa_ponderado_por_valor")
+        sens["sens_empresa_ponderada_valor"] = vw.select(cols_r).sort("company_id", "ano_mes")
+        rs = [regressoes(x.sort("company_id", "ano_mes"), "company_id", nome) for nome, x in sens.items()]
+        rs.append(regressoes_dimson(principal.select(cols_r), "company_id"))
+        rsen = pl.concat([x.rename({"company_id": "ativo"}) for x in rs], how="diagonal_relaxed")
+        r = pl.concat([r, rsen], how="diagonal_relaxed")
+        E.gravar(pl.DataFrame([{"amostra": k, "observacoes": v.height, "empresas": v["company_id"].n_unique()} for k, v in sens.items()]
+                              + [{"amostra": "sens_dimson_lag1", "observacoes": int(rsen.filter(pl.col("amostra") == "sens_dimson_lag1", pl.col("modelo") == "CAPM")["T"].sum()),
+                                  "empresas": int(rsen.filter(pl.col("amostra") == "sens_dimson_lag1", pl.col("modelo") == "CAPM").height)},
+                                 {"amostra": "deslistagem_series_afetadas", "observacoes": dl.height, "empresas": dl["company_id"].n_unique()}]), f"sensibilidades_{_TAG}_contagens")
+        E.gravar(r, "capm_ff3_individual")
+        res = pl.DataFrame(resumo(r, "por_empresa_meses_completos") + resumo(r, "por_empresa_verificada") + resumo(r, "todas_as_classes_meses_completos") + resumo(r, "por_empresa_com_subperiodos") + resumo(r, "por_empresa_com_complemento_aproximado") + resumo(r, "por_empresa_com_complemento_aproximado_controlado")
+                           + [x for a_ in [*sens, "sens_dimson_lag1", "sens_padrao_nas_obs_dimson"] for x in resumo(r, a_)], infer_schema_length=None)
+        E.gravar(res, "capm_ff3_individual_resumo")
+        fm, fmm = fama_macbeth(principal, "company_id")
+        E.gravar(fm, f"fama_macbeth_{_TAG}")
+        E.gravar(fmm, f"fama_macbeth_{_TAG}_mensal")
+        # v2.11 (T5.5): negociação não sincrônica — sensibilidade delimitada (pré-especificada), nenhuma empresa excluída do principal
+        fd, fdm = fama_macbeth(principal, "company_id", dimson=True)
+        fp, fpm = fama_macbeth(principal, "company_id", janelas_dimson=True)          # v2.12 (A2): referência padrão nas janelas do Dimson
+        ft, _ = fama_macbeth(principal, "company_id", tercis=True)
+        fto, _ = fama_macbeth(principal, "company_id", tercis=True, tercis_regra_v211=True)
+        fv, _ = fama_macbeth(verificada, "company_id")                                  # v2.12 (A1)
+        E.gravar(pl.concat([fm.with_columns(pl.lit("principal").alias("variante_fama_macbeth")), fd.with_columns(pl.lit("betas_de_dimson_lag1").alias("variante_fama_macbeth")),
+                            fp.with_columns(pl.lit("padrao_nas_janelas_dimson").alias("variante_fama_macbeth")), ft, fto,
+                            fv.with_columns(pl.lit("amostra_verificada").alias("variante_fama_macbeth"))], how="diagonal_relaxed")
+                 .sort("variante_fama_macbeth", "modelo", "coeficiente"), f"fama_macbeth_{_TAG}_sensibilidades")
+        # v2.12 (A2): conjuntos de empresa-mês das cross-sections do Dimson e da referência padrão (devem coincidir) e decomposição amostra x beta
+        E.gravar(pl.concat([fdm.with_columns(pl.lit("betas_de_dimson_lag1").alias("variante_fama_macbeth")), fpm.with_columns(pl.lit("padrao_nas_janelas_dimson").alias("variante_fama_macbeth"))],
+                           how="diagonal_relaxed").select("variante_fama_macbeth", "modelo", "ano_mes", "n_ativos", "chaves_sha256").sort("variante_fama_macbeth", "modelo", "ano_mes"), "fama_macbeth_dimson_pareado_meses")
+        _m = lambda df, rot: df.select("modelo", "coeficiente", pl.col("media").alias(f"media_{rot}"), pl.col("t_newey_west_lag4").alias(f"t_nw_{rot}"), pl.col("meses").alias(f"meses_{rot}"))
+        dd = _m(fm, "principal").join(_m(fp, "padrao_nas_janelas_dimson"), on=["modelo", "coeficiente"], how="full", coalesce=True).join(_m(fd, "dimson"), on=["modelo", "coeficiente"], how="full", coalesce=True)
+        dd = dd.with_columns((pl.col("media_padrao_nas_janelas_dimson") - pl.col("media_principal")).alias("efeito_amostra"),
+                             (pl.col("media_dimson") - pl.col("media_padrao_nas_janelas_dimson")).alias("efeito_beta")).sort("modelo", "coeficiente")
+        E.gravar(dd, "fama_macbeth_decomposicao_dimson")
+        # v2.11 (T5.2): padrão x Dimson PAREADOS — só empresas estimadas nas quatro regressões, nas mesmas observações (as do Dimson: t−1 consecutivo)
+        rdm = r.filter(pl.col("amostra").is_in(["sens_padrao_nas_obs_dimson", "sens_dimson_lag1"]), pl.col("estimada"))
+        quatro = rdm.group_by("ativo").agg(pl.struct("amostra", "modelo").n_unique().alias("_n")).filter(pl.col("_n") == 4).select("ativo")
+        rdm = rdm.join(quatro, on="ativo", how="inner")
+        assert rdm.group_by("ativo").agg(pl.col("T").n_unique().alias("_t")).filter(pl.col("_t") > 1).height == 0, "Dimson pareado com T diferente"
+        par = []
+        for sub, filtro in (("todas", pl.lit(True)), ("T>=24", ~pl.col("T_menor_que_24"))):
+            x = rdm.filter(filtro)
+            for mod in FAT:
+                pp = x.filter(pl.col("modelo") == mod, pl.col("amostra") == "sens_padrao_nas_obs_dimson").select("ativo", pl.col("alfa").alias("a0"), pl.col("beta_mkt").alias("b0"),
+                                                                                                                pl.col("r2_ajustado").alias("r0"), pl.col("alfa_t_hac").alias("t0"))
+                dd = x.filter(pl.col("modelo") == mod, pl.col("amostra") == "sens_dimson_lag1").select("ativo", pl.col("alfa").alias("a1"), pl.col("beta_mkt").alias("b1"),
+                                                                                                      pl.col("r2_ajustado").alias("r1"), pl.col("alfa_t_hac").alias("t1"))
+                j = pp.join(dd, on="ativo", how="inner")
+                if j.height == 0:
+                    continue
+                par.append({"subconjunto": sub, "modelo": mod, "empresas": j.height,
+                            "alfa_mediano_padrao": j["a0"].median(), "alfa_mediano_dimson": j["a1"].median(), "dif_alfa_mediana_pareada": (j["a1"] - j["a0"]).median(),
+                            "abs_alfa_medio_padrao": j["a0"].abs().mean(), "abs_alfa_medio_dimson": j["a1"].abs().mean(),
+                            "beta_mkt_mediano_padrao": j["b0"].median(), "beta_mkt_mediano_dimson": j["b1"].median(), "dif_beta_mkt_mediana_pareada": (j["b1"] - j["b0"]).median(),
+                            "fracao_beta_dimson_maior": float((j["b1"] > j["b0"]).mean()),
+                            "r2_ajustado_mediano_padrao": j["r0"].median(), "r2_ajustado_mediano_dimson": j["r1"].median(),
+                            "fracao_abs_t_alfa_maior_2_padrao": float((j["t0"].abs() > 2).mean()), "fracao_abs_t_alfa_maior_2_dimson": float((j["t1"].abs() > 2).mean()),
+                            "nota": "mesmas empresas e mesmos meses nas quatro regressões; descritivo, sem afirmação de significância; R² maior não indica erro de apreçamento menor"})
+        E.gravar(pl.DataFrame(par, infer_schema_length=None), "comparacao_dimson_pareada")
+        # duração dos intervalos de cada amostra (dias corridos e pregões de mercado entre data_inicio e data_fim)
+        amostras = [("por_empresa_meses_completos", principal), ("todas_as_classes_meses_completos", pa.filter(pl.col("tipo_intervalo") == "mensal", ok)),
+                    ("por_empresa_com_subperiodos", pe.filter(pl.col("tipo_intervalo").is_in(["mensal", "parcial_inicio", "parcial_fim", "plurimensal"]), ok)),
+                    ("por_empresa_com_complemento_aproximado", com), ("por_empresa_com_complemento_aproximado_controlado", com_c)]
+        dur = []
+        for nome, x in amostras:
+            x = x.with_columns((pl.col("data_fim") - pl.col("data_inicio")).dt.total_days().alias("_d"))
+            tipos = x.group_by("tipo_intervalo").len().sort("tipo_intervalo") if "tipo_intervalo" in x.columns else None
+            q = x["_d"]
+            dur.append({"amostra": nome, "observacoes": x.height, "dias_corridos_min": int(q.min()), "dias_corridos_p05": float(q.quantile(0.05)), "dias_corridos_mediano": float(q.median()),
+                        "dias_corridos_p95": float(q.quantile(0.95)), "dias_corridos_max": int(q.max()),
+                        "tipos_de_intervalo": "; ".join(f"{a}={b}" for a, b in tipos.iter_rows()) if tipos is not None else "mensal (principal) + aproximado mensal",
+                        "unidade_do_alfa": UNIDADE[nome in MENSAIS]})
+        E.gravar(pl.DataFrame(dur), "duracao_intervalos_regressoes")
+        # v2.8 (PLANO_V2_8.md, R7): CAPM e FF3 nas MESMAS observações — A: v2.7 completa; B: chaves comuns com valores da v2.7; C: as mesmas chaves com valores da v2.8;
+        # D: v2.8 completa. Correção = C − B (mesmas observações); retiradas = B − A; ampliação = D − C
+        chave = ["company_id", "ano_mes"]
+        sub_t = ["mensal", "parcial_inicio", "parcial_fim", "plurimensal"]
+
+        def amostras_de(pe_, cpl_):
+            pr = pe_.filter(pl.col("tipo_intervalo") == "mensal", ok).select(cols_r)
+            sb = pe_.filter(pl.col("tipo_intervalo").is_in(sub_t), ok).select(cols_r)
+            cp = pl.concat([pr, cpl_.filter(pl.col("observacao_mensal_valida_aproximada")).select(cols_r)], how="vertical_relaxed").unique(chave, keep="first")
+            return {"por_empresa_meses_completos": pr, "por_empresa_com_subperiodos": sb, "por_empresa_com_complemento_aproximado": cp}
+        a7 = amostras_de(E.ler_anterior("painel_amplo_por_empresa"), E.ler_anterior("painel_amplo_complemento_aproximado"))
+        a8 = amostras_de(pe, cpl)
+        dec, cont, decfm = [], [], []
+        valores = ["ret", "Rf_int", "Mkt_int", "SMB_int", "HML_int"]
+        for nome in a7:
+            x7, x8 = a7[nome].sort(chave), a8[nome].sort(chave)
+            k = x7.select(chave).join(x8.select(chave), on=chave, how="inner")
+            c7, c8 = x7.join(k, on=chave, how="inner").sort(chave), x8.join(k, on=chave, how="inner").sort(chave)
+            jj = c7.join(c8, on=chave, how="inner", suffix=f"_{_TAG}")
+            alt = jj.filter(pl.any_horizontal([(pl.col(v) - pl.col(f"{v}_{_TAG}")).abs() > 1e-12 for v in valores]))
+            cont.append({"amostra": nome, f"observacoes_{_TAG_ANT}": x7.height, f"observacoes_{_TAG}": x8.height, "comuns": k.height, "comuns_com_valor_alterado": alt.height,
+                         "retiradas": x7.height - k.height, "novas": x8.height - k.height})
+            for etapa, df in ((f"A_{_TAG_ANT}_completa", x7), (f"B_comuns_valores_{_TAG_ANT}", c7), (f"C_comuns_valores_{_TAG}", c8), (f"D_{_TAG}_completa", x8)):
+                if nome == "por_empresa_meses_completos":          # v2.12 (A2): Fama-MacBeth nas mesmas quatro etapas
+                    fmx, _ = fama_macbeth(df, "company_id")
+                    decfm.append(fmx.with_columns(pl.lit(etapa).alias("etapa"), pl.lit(df.height).alias("observacoes")))
+                rr = regressoes(df, "company_id", nome).rename({"company_id": "ativo"})
+                for row in resumo(rr, nome):
+                    if row["subconjunto"] == "todas":
+                        dec.append({"etapa": etapa, "observacoes": df.height, **{c_: row[c_] for c_ in ("amostra", "modelo", "ativos", "T_mediano", "alfa_medio", "alfa_mediano", "abs_alfa_medio",
+                                                                                                       "fracao_abs_t_alfa_maior_2", "r2_ajustado_medio", "beta_mkt_medio")}})
+        E.gravar(pl.DataFrame(dec, infer_schema_length=None), f"decomposicao_{_TAG_ANT}_{_TAG}")
+        E.gravar(pl.DataFrame(cont), f"decomposicao_{_TAG_ANT}_{_TAG}_contagens")
+        E.gravar(pl.concat(decfm, how="diagonal_relaxed").select("etapa", "observacoes", "modelo", "coeficiente", "meses", "media", "t_fama_macbeth", "t_newey_west_lag4", "ativos_medios_por_mes")
+                 .sort("modelo", "coeficiente", "etapa"), f"decomposicao_fama_macbeth_{_TAG_ANT}_{_TAG}")
+        with pl.Config(tbl_rows=30, tbl_width_chars=230):
+            print(res)
+            print(fm)
+
+
+if __name__ == "__main__":
+    main()

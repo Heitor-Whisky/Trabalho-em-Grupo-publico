@@ -1,0 +1,526 @@
+"""Infraestrutura da base FF3 (versão em versao.py): caminhos, leitura com hash dos MESMOS bytes lidos, gravação atômica, trava de execução e manifesto por etapa.
+
+Por que existe (item 7 do pedido): a v2.2 teve um teste (R2) que falhou duas vezes em execuções em lote e passou nas demais, sem explicação. Para que isso seja diagnosticável:
+  * toda leitura de arquivo de dados lê os bytes UMA vez, calcula o sha256 desses bytes e só então os interpreta (parquet em memória) — o hash registrado é o do que foi usado;
+  * a leitura confere (tamanho, mtime) antes e depois e repete se o arquivo mudou durante a leitura (gravação concorrente);
+  * toda gravação é atômica (arquivo temporário + os.replace) e registra o sha256 dos bytes gravados;
+  * uma trava de execução exclusiva (<pasta da versão>/.pipeline.lock) impede duas etapas simultâneas (leitura durante gravação);
+  * o manifesto de cada etapa guarda ambiente (Python, bibliotecas, SO, CPU), id da execução, insumos e saídas com hash, e o hash do código efetivamente usado
+    (script, comum.py e todo módulo local importado).
+Uso: with Etapa(__file__) as E: ... E.ler(path) / E.gravar(df, nome) ...
+"""
+import hashlib
+import io
+import json
+import os
+import platform
+import sys
+import time
+import uuid
+from pathlib import Path
+
+import polars as pl
+
+# v2.5: o pandas avalia expressões grandes com o numexpr (16 threads). Com pandas 3.0.6 + numexpr 2.14.1 a MESMA expressão sobre os MESMOS dados deu resultado
+# errado em 1 de 60 repetições (1,1 milhão de elementos) — causa reproduzida da falha intermitente do teste R2 (desde a v2.2). Desligado em todas as etapas
+# (sem o numexpr: 0 falhas em 100). O cálculo da base é em polars; o pandas só é usado nos testes independentes e na leitura de CSV.
+try:
+    import pandas as _pd
+    _pd.set_option("compute.use_numexpr", False)
+except ImportError:
+    pass
+
+import versao                                               # noqa: E402  (item 11: a versão vem de um único arquivo)
+BASE = Path(__file__).resolve().parents[1]                  # pasta da versão (versao.PASTA)
+assert BASE.name == versao.PASTA, f"a pasta {BASE.name} não corresponde a versao.PASTA={versao.PASTA}: ajuste scripts/versao.py ao copiar a versão"
+A = BASE.parent                                             # Trabalho Fama 3 Fatores
+V1 = A / "cotacoes_v11_1"
+V2 = A / "ff3_v2"
+V21 = A / "ff3_v2_1"
+V22 = A / "ff3_v2_2"
+V23 = A / "ff3_v2_3"
+V23_DADOS = V23 / "dados"
+V24 = A / "ff3_v2_4"
+V24_DADOS = V24 / "dados"
+V25 = A / "ff3_v2_5"
+V25_DADOS = V25 / "dados"
+V26 = A / "ff3_v2_6"
+V26_DADOS = V26 / "dados"
+V27 = A / "ff3_v2_7"
+V27_DADOS = V27 / "dados"
+V28 = A / "ff3_v2_8"
+V28_DADOS = V28 / "dados"
+V_ANT = A / versao.PASTA_ANT                                # versão anterior (comparações por chave)
+V_ANT_DADOS = V_ANT / "dados"
+V2_DADOS, V21_DADOS, V22_DADOS = V2 / "dados", V21 / "dados", V22 / "dados"
+# v2.24: camada de dados própria (cópia dos scripts de ff3_v2 em camada_dados/scripts, insumos cortados em 30/11/2026); ff3_v2/dados fica como está (a v2.23 o lê)
+V2_DADOS = BASE / "camada_dados" / "dados"
+# v2.24: insumos cortados em 30/11/2026 e insumos apagados em 24/10/2026 restaurados do git do projeto (commit anterior a 25ca24c4); cópia byte a byte de C:/motor_execucoes/ff3_v2_24_insumos_20261207 dentro da pasta da versão, porque o e00 inventaria os insumos pelo caminho relativo à pasta do Mestrado
+INSUMOS_V224 = BASE / "insumos_corte_20261130"
+RESTAURADOS_V224 = INSUMOS_V224 / "restaurados_git_25ca24c4"
+PROJ = A.parent / "Trabalho em Grupo"                       # projeto de origem (somente leitura)
+# v2.14 (PLANO_V2_14.md, T1/E3; DECLARACOES_V2_14.md, D1): critério de evidência das quantidades. A principal (reconstruída retrospectiva) grava em dados/, saida/, logs/;
+# cada variante grava em variantes/<critério>/ com o MESMO código (variável de execução FF3_CRITERIO). Leitura de arquivo gerado: primeiro a cópia da variante; fontes
+# originais (não geradas) vêm da pasta da versão. Tabelas de dados/ da variante são lidas SÓ da variante (sem reaproveitar a principal).
+CRITERIO_PRINCIPAL = "reconstruida_retrospectiva"
+CRITERIOS = (CRITERIO_PRINCIPAL, "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")   # v2.16 (D19): sensibilidade sem correções inferidas
+CRITERIO = os.environ.get("FF3_CRITERIO", CRITERIO_PRINCIPAL)
+assert CRITERIO in CRITERIOS, f"FF3_CRITERIO desconhecido: {CRITERIO}"
+VARIANTE = CRITERIO != CRITERIO_PRINCIPAL
+SO_DOCUMENTADAS = CRITERIO == "retrospectiva_so_documentadas"       # v2.16 (D19)
+
+
+def verificados_por_leitura(E):
+    """v2.16 (D19): documentos cujas correções por regra (D10, D14, D16) foram lidas no próprio documento (lote v216 com trecho conferido): {(company_id, doc_id, regra)}.
+    v2.18 (D34–D36): também o lote v218 (CTSA D10, LEVE D35, verificações D14), cada um com a sua conferência."""
+    out = set()
+    for arq, conf in ((FONTES / "recuperacoes_v216" / "verificados" / "verificados_por_leitura.csv", "conferencia_trechos_v216.csv"),
+                      (FONTES / "recuperacoes_v218" / "verificados" / "verificados_por_leitura_v218.csv", "conferencia_trechos_v218.csv"),
+                      # v2.19 (D45, D47): FRE 13081 (D40) e PTBL3 95899 (D14)
+                      (FONTES / "recuperacoes_v219" / "verificados" / "verificados_por_leitura_v219.csv", "conferencia_trechos_v219.csv")):
+        if not arq.exists() or not (arq.parent / conf).exists():
+            continue
+        ok = set(E.ler_csv(arq.parent / conf, infer_schema_length=0).filter(__import__("polars").col("conferencia") == "conferido")["caso"].to_list())
+        out |= {(r["company_id"], r["doc_id"], r["regra"]) for r in E.ler_csv(arq, infer_schema_length=0).iter_rows(named=True) if r["caso"] in ok}
+    return out
+
+
+def contestados_por_leitura(E):
+    """v2.18 (D36): documentos em que a leitura CONTRADIZ uma regra (lote v218 com trecho conferido): {(company_id, doc_id, regra, especie): tesouraria documentada ou None}."""
+    arq = FONTES / "recuperacoes_v218" / "verificados" / "contestados_por_leitura_v218.csv"
+    if not arq.exists() or not (arq.parent / "conferencia_trechos_v218.csv").exists():
+        return {}
+    ok = set(E.ler_csv(arq.parent / "conferencia_trechos_v218.csv", infer_schema_length=0).filter(__import__("polars").col("conferencia") == "conferido")["caso"].to_list())
+    return {(r["company_id"], r["doc_id"], r["regra"], r["especie"]): (float(r["tesouraria_documentada"]) if r["tesouraria_documentada"] else None)
+            for r in E.ler_csv(arq, infer_schema_length=0).iter_rows(named=True) if r["caso"] in ok}
+
+
+RAIZ_SAIDAS = BASE / "variantes" / CRITERIO if VARIANTE else BASE
+DADOS, FONTES, SAIDA, LOGS = RAIZ_SAIDAS / "dados", BASE / "fontes", RAIZ_SAIDAS / "saida", RAIZ_SAIDAS / "logs"
+for _p in (DADOS, FONTES, SAIDA, LOGS):
+    _p.mkdir(parents=True, exist_ok=True)
+# v2.25 (decisão d de 07/12/2026, mecanismo A): versões vigentes do FRE/ITR/DFP que os dados abertos não guardam, baixadas do RAD da CVM.
+# A lista (25.013 documentos, com data de entrega do índice da CVM) fica dentro da versão; os trechos lidos ficam fora do OneDrive (que trava
+# arquivos), em C:/motor_execucoes. Cada trecho tem sha256 registrado em trechos.csv e o e02 confere o sha antes de ler.
+# FF3_RAD_VERSOES só serve aos testes leves (cópia congelada de trechos.csv); a rodada oficial usa o caminho fixo.
+RAD_VERSOES = Path(os.environ.get("FF3_RAD_VERSOES", "C:/motor_execucoes/fre_versoes_rad_20261207"))
+RAD_LISTA = FONTES / "recuperacoes_v225" / "rad_versoes" / "lista.csv"
+# v2.25 (revisão independente de 07/12/2026, item 3): a coleta fechada grava em fontes o sha256 e o nº de linhas da lista e o sha256 de trechos.csv
+# (conferencia_coleta.json); o e02 confere na partida. Documento da lista sem quadro de capital só fica fora se estiver em sem_quadro_conferidos.csv
+# (id_rad, causa), conferido à mão; senão a rodada para. Com FF3_RAD_VERSOES (teste leve), os dois arquivos vêm da pasta de teste e o caminho vai ao manifesto.
+RAD_VERSOES_TESTE = "FF3_RAD_VERSOES" in os.environ
+_RAD_DIR_CONF = RAD_VERSOES if RAD_VERSOES_TESTE else FONTES / "recuperacoes_v225" / "rad_versoes"
+RAD_CONFERENCIA = _RAD_DIR_CONF / "conferencia_coleta.json"
+RAD_SEM_QUADRO_CONFERIDOS = _RAD_DIR_CONF / "sem_quadro_conferidos.csv"
+# v2.25 (revisão, item 1): regras ainda sem decisão do pesquisador, cada uma atrás de uma chave com nome, registrada no manifesto do e02. A variável de
+# ambiente só serve para medir a regra ligada e desligada.
+REGRA_A_DUAS_PASSADAS = os.environ.get("FF3_REGRA_A_DUAS_PASSADAS", "1") == "1"     # regra (a): FRE de comparação não descartado por uma 1ª triagem (aprovado, cartão 07/12 20:22 UTC)
+RAD_NA_PRINCIPAL = os.environ.get("FF3_RAD_NA_PRINCIPAL", "0") == "1"               # versões do RAD também fora da contemporânea (decisão: só nela, cartão 07/12 20:26 UTC)
+B2_VIZINHO_CONCORDANTE = os.environ.get("FF3_B2_VIZINHO_CONCORDANTE", "1") == "1"   # B2 ajustado: vizinho seguinte que concorda (até 2x) mantém o FRE (cartão 07/12 20:26 UTC)
+REGRA_A_POTENCIA_BRUTA = os.environ.get("FF3_REGRA_A_POTENCIA_BRUTA", "0") == "1"   # medições 2 (027707): escala só com razão bruta 10^k ou evento sozinho
+CHAVES_V2_25 = {"REGRA_A_DUAS_PASSADAS": REGRA_A_DUAS_PASSADAS, "RAD_NA_PRINCIPAL": RAD_NA_PRINCIPAL, "B2_VIZINHO_CONCORDANTE": B2_VIZINHO_CONCORDANTE, "REGRA_A_POTENCIA_BRUTA": REGRA_A_POTENCIA_BRUTA,
+                "RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+
+
+def _na_variante(path, leitura):
+    """caminho efetivo numa variante: gravação sob a pasta da versão vai para variantes/<critério>/; leitura usa a cópia da variante quando ela existe."""
+    path = Path(path)
+    if not VARIANTE:
+        return path
+    try:
+        rel = path.resolve().relative_to(BASE)
+    except ValueError:
+        return path
+    if rel.parts[:2] == ("variantes", CRITERIO):
+        return path
+    alt = RAIZ_SAIDAS / rel
+    return (alt if alt.exists() else path) if leitura else alt
+
+NEFIN = A / "nefin_factors.csv"
+COTAHIST = INSUMOS_V224 / "cotahist_vista_anos"                     # v2.24: 2010-2025 iguais a cotahist_vista_v11_20261004/anos; 2026 até 30/11/2026
+E08 = RESTAURADOS_V224 / "data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa"
+E19 = RESTAURADOS_V224 / "data/audits/revisao_v11_1_20261004/evidencias/E19_sucessoes_codigos"
+# v2.6: acervos do MarketData (projeto Trabalho em Grupo) — zips oficiais da COTAHIST (todos os mercados), pacote marketdata e pastas de evidências
+COTAHIST_ZIPS = sorted(list((PROJ / "data/research/round3/raw").glob("COTAHIST_A*.ZIP")) + [p for p in (PROJ / "data/raw/b3/cotahist").glob("COTAHIST_A*.ZIP") if p.name != "COTAHIST_A2026.ZIP"]
+                       + [INSUMOS_V224 / "cotahist_zip" / "COTAHIST_A2026.ZIP"], key=lambda p: p.name)      # v2.24: 2026 até 30/11/2026
+MARKETDATA = PROJ / "marketdata"
+EVIDENCIAS_TG = [PROJ / "data/audits/revisao_v11_20261004/evidencias", PROJ / "data/audits/revisao_v11_1_20261004/evidencias",
+                 PROJ / "data/audits/revisao_v11_1_20261004/universo_486_conciliacao", PROJ / "data/audits/revisao_v11_2_20261005/evidencias"]
+EVENTOS_B = [RESTAURADOS_V224 / "data/research" / d for d in ("eventos_b3_20261002", "eventos_b3_recuperadas_20261003", "eventos_b3_v11_20261004", "eventos_b3_fictor_v11_20261004")] \
+    + [INSUMOS_V224 / "eventos_b3_20261207_cortado"]                 # v2.24: coleta da B3 de 07/12/2026 (eventos até 30/11/2026)
+EVENTOS = EVENTOS_B + [V2 / "fontes" / "eventos_b3_v2"]
+INICIO_PAINEL, FIM_PAINEL = "2011-07", "2026-06"
+# v2.14 (PLANO_V2_14.md, T2): categorias de evidência POSTERIOR — lista única usada pelos indicadores (e10 Q18, e11, e13 N15). Exclusão de documento que só se justifica
+# por documento publicado depois (triagem pelo documento seguinte; reapresentação do próprio documento; descarte documental com prova posterior) e escala decidida por FRE posterior.
+EVIDENCIA_EXCLUSAO_POSTERIOR = ("posterior", "posterior_reapresentacao_do_documento", "documental_posterior")
+ESCALA_EVIDENCIA_POSTERIOR = ("posterior",)
+# v2.21 (DECLARACOES_V2_21.md, D56): bases do documento decididas por documento POSTERIOR — lista central da identificação de evidência posterior (filtros, indicadores
+# e sensibilidades): D35 (base pós-evento antecipada confirmada pelos documentos seguintes), D49 (capa na data da entrega, decidida pelo documento seguinte) e D52 (capa
+# defasada, confirmada pelo documento seguinte). Nenhuma delas vale na contemporânea.
+BASES_EVIDENCIA_POSTERIOR = ("pos_evento_antecipado_confirmado", "pos_fluxo_na_entrega", "pre_evento_capa_defasada")
+# v2.21 (D58): escopos das sensibilidades (texto das tabelas T5h e T5d e do pacote), na mesma lista das regras e conjuntos desligados nas variantes
+REGRAS_RETIRADAS_SO_DOCUMENTADAS = ("D10", "D11", "D14", "D16", "D35", "D40", "D8 conciliado/limite", "D25b", "D49", "D52")
+REGRAS_SO_DOCUMENTADAS_SALVO_LEITURA = ("D10", "D14", "D16", "D35", "D40")
+CONJUNTOS_RETIRADOS_SEM_COLETA = ("ITR/DFP coletados no ENET do manifesto congelado (coletas v2.12 e v2.13)", "ITR/DFP coletados do lote v2.19 (D44)",
+                                  "ITR/DFP coletados do lote v2.20 (D51)", "versões 1 do FRE baixadas no ENET (D39)", "versões intermediárias do FRE baixadas no ENET (D48)")
+
+
+def escopo_so_documentadas():
+    """v2.21 (D58): texto do escopo da sensibilidade retrospectiva_so_documentadas (T5h)."""
+    return ("retira as regras " + ", ".join(REGRAS_RETIRADAS_SO_DOCUMENTADAS) + " (" + ", ".join(REGRAS_SO_DOCUMENTADAS_SALVO_LEITURA)
+            + ": salvo documento verificado por leitura)")
+
+
+def escopo_sem_coleta():
+    """v2.21 (D58): texto do escopo da variante retrospectiva_sem_coleta_enet (T5d)."""
+    return "retira " + "; ".join(CONJUNTOS_RETIRADOS_SEM_COLETA)
+
+
+def expr_evidencia_posterior_na_ancora(incluir_versao=True):
+    """âncora (ON ou PN) com evidência posterior: exclusão de documento, escala ou valor de versão posterior usado antes da própria entrega; reconciliação só com o
+    documento seguinte (D32); base do documento decidida por documento posterior (BASES_EVIDENCIA_POSTERIOR: D35, D49, D52). v2.22 (D61): também a TESOURARIA de versão
+    posterior (tes_uso_de_versao_posterior_*). incluir_versao=False: só a evidência posterior que não é de versão (a de versão é avaliada componente a componente na D61)."""
+    e = pl.lit(False)
+    for esp in ("ON", "PN"):
+        e = e | pl.col(f"evidencia_exclusao_{esp}").is_in(list(EVIDENCIA_EXCLUSAO_POSTERIOR)).fill_null(False) | pl.col(f"escala_evidencia_{esp}").is_in(list(ESCALA_EVIDENCIA_POSTERIOR)).fill_null(False)
+        if incluir_versao:
+            e = e | pl.col(f"uso_de_versao_posterior_{esp}").fill_null(False) | pl.col(f"tes_uso_de_versao_posterior_{esp}").fill_null(False)
+        # v2.18 (D32, D35): âncora certificada só pelo documento seguinte, ou com base decidida pelos documentos seguintes
+        # v2.21 (D56): bases decididas por documento posterior pela lista central (D35, D49, D52). Na contemporânea a D35 só vale desde a entrega dos documentos que a
+        # confirmam (estados por intervalo) e a D49/D52 não valem: ali a base é informação disponível na data, não evidência posterior (desvio da D56, 12/10/2026)
+        e = e | pl.col(f"recon_status_{esp}").eq("reconciliada_com_seguinte").fill_null(False) \
+            | pl.col(f"base_documento_{esp}").is_in([] if CRITERIO == "contemporanea" else list(BASES_EVIDENCIA_POSTERIOR)).fill_null(False)
+    return e
+
+
+# v2.14 (PLANO_V2_14.md, P5): pacote acadêmico gerado por esta versão (os anteriores ficam congelados no e00)
+PACOTE_ACADEMICO = getattr(versao, "PACOTE", "ff3_v3_1")      # v2.15: nome do pacote em versao.py (o único arquivo que muda entre versões)
+MANIFESTO = RAIZ_SAIDAS / "manifest.json"
+TRAVA = BASE / ".pipeline.lock"
+EXECUCOES = LOGS / "execucoes.jsonl"
+
+
+def sha256_bytes(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for bloco in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def ambiente():
+    import numpy
+    import pandas
+    import pyarrow
+    return {"python": sys.version.split()[0], "executavel": sys.executable, "plataforma": platform.platform(), "cpus": os.cpu_count(), "polars": pl.__version__, "pandas": pandas.__version__,
+            "numpy": numpy.__version__, "pyarrow": pyarrow.__version__, "PYTHONIOENCODING": os.environ.get("PYTHONIOENCODING"), "hash_seed": os.environ.get("PYTHONHASHSEED")}
+
+
+def br_num(col):
+    """'1.234,56' -> 1234.56"""
+    return pl.col(col).str.replace_all(r"\.", "").str.replace(",", ".").cast(pl.Float64)
+
+
+def hash_conteudo(df, exato=False):
+    """sha256 do conteúdo de um DataFrame sem depender da ordem das linhas (floats com 12 algarismos significativos; exato=True: floats bit a bit, v2.7)."""
+    cols = sorted(df.columns)
+    t = df.select([(pl.col(c).list.eval(pl.element().cast(pl.String)).list.join("|") if isinstance(df.schema[c], pl.List)
+                     else pl.col(c).map_batches(lambda s: s.round_sig_figs(12), return_dtype=pl.Float64) if (df.schema[c] in (pl.Float64, pl.Float32) and not exato)
+                     else pl.col(c)).cast(pl.String).fill_null("<nulo>").alias(c) for c in cols])
+    linhas = t.select(pl.concat_str(cols, separator="\x1f").alias("_l"))["_l"].sort().to_list() if cols else []
+    return sha256_bytes(("\x1e".join(cols) + "\n" + "\n".join(linhas)).encode("utf-8"))
+
+
+# chaves de JSON que mudam a cada execução sem mudar resultado (declaradas; removidas antes do hash de conteúdo)
+JSON_VOLATEIS = {"criado_em", "run_id", "inicio", "segundos", "t", "mtime_ns"}
+
+
+def _sem_volateis(o):
+    if isinstance(o, dict):
+        return {k: _sem_volateis(v) for k, v in o.items() if k not in JSON_VOLATEIS}
+    if isinstance(o, list):
+        return [_sem_volateis(v) for v in o]
+    return o
+
+
+def _xlsx_texto(b, exato=False):
+    """Valores (e fórmulas, como texto) de todas as células, aba a aba; números com 12 algarismos significativos. Ignora metadados do pacote (datas, app)."""
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=False)
+    partes = []
+    for ws in wb.worksheets:
+        partes.append(f"## {ws.title}")
+        for row in ws.iter_rows(values_only=True):
+            partes.append("\x1f".join("" if v is None else ((repr(v) if exato else f"{v:.12g}") if isinstance(v, float) else str(v)) for v in row))
+    wb.close()
+    return "\n".join(partes)
+
+
+def hash_conteudo_bytes(b, sufixo, exato=False):
+    """sha256 de CONTEÚDO de uma saída gravada como bytes (v2.7, item 6): parquet e csv pela tabela (independente da ordem das linhas); xlsx pelos valores das células;
+    json canônico sem as chaves voláteis declaradas (JSON_VOLATEIS); md/txt pelo texto com fins de linha normalizados. exato=True: números sem arredondamento."""
+    sufixo = sufixo.lower()
+    if sufixo == ".parquet":
+        return hash_conteudo(pl.read_parquet(io.BytesIO(b)), exato=exato)
+    if sufixo == ".csv":
+        return hash_conteudo(pl.read_csv(io.BytesIO(b), infer_schema_length=0))       # lido como texto: já é exato
+    if sufixo == ".xlsx":
+        return sha256_bytes(_xlsx_texto(b, exato).encode("utf-8"))
+    if sufixo == ".json":
+        return sha256_bytes(json.dumps(_sem_volateis(json.loads(b.decode("utf-8"))), ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    if sufixo in (".md", ".txt", ".ps1"):              # v2.13: script de reprodução do pacote (texto)
+        return sha256_bytes("\n".join(x.rstrip() for x in b.decode("utf-8").replace("\r\n", "\n").split("\n")).encode("utf-8"))
+    return None
+
+
+class Etapa:
+    """Contexto de execução de uma etapa: trava exclusiva, leitura/gravação com hash, manifesto e log."""
+
+    def __init__(self, script, trava=True):
+        self.script = Path(script).resolve()
+        self.nome = self.script.stem
+        self.run_id = f"{time.strftime('%Y%m%dT%H%M%S')}-{uuid.uuid4().hex[:8]}"
+        self.insumos, self.saidas, self.eventos = {}, {}, []
+        self.extra = {}                                 # campos adicionais do manifesto da etapa
+        self.usa_trava = trava
+        self.t0 = None
+
+    # --- trava ---
+    def __enter__(self):
+        self.t0 = time.time()
+        if self.usa_trava:
+            for _ in range(600):
+                try:
+                    fd = os.open(TRAVA, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                    os.write(fd, json.dumps({"pid": os.getpid(), "etapa": self.nome, "run_id": self.run_id, "t": self.t0}).encode())
+                    os.close(fd)
+                    break
+                except FileExistsError:
+                    try:
+                        d = json.loads(TRAVA.read_text())
+                        vivo = _pid_vivo(d.get("pid"))
+                    except Exception:
+                        vivo = False
+                    if not vivo:
+                        TRAVA.unlink(missing_ok=True)       # trava órfã (processo morto): removida e registrada
+                        self.eventos.append("trava orfa removida")
+                        continue
+                    time.sleep(1)
+            else:
+                raise RuntimeError("não foi possível obter a trava de execução (outra etapa em andamento)")
+        return self
+
+    def __exit__(self, tp, v, tb):
+        try:
+            if tp is None:
+                self.registrar()
+            self._log("ok" if tp is None else f"erro:{tp.__name__}")
+        finally:
+            if self.usa_trava:
+                # v2.15: a sincronização do OneDrive/antivírus pode segurar o arquivo da trava por instantes (WinError 32 na rodada de teste); tenta de novo por até ~10 s
+                import time as _t
+                for _i in range(20):
+                    try:
+                        TRAVA.unlink(missing_ok=True)
+                        break
+                    except PermissionError:
+                        if _i == 19:
+                            raise
+                        _t.sleep(0.5)
+        return False
+
+    # --- leitura ---
+    def ler_bytes(self, path):
+        path = _na_variante(path, leitura=True)
+        for tentativa in range(5):
+            s0 = path.stat()
+            b = path.read_bytes()
+            s1 = path.stat()
+            if (s0.st_size, s0.st_mtime_ns) == (s1.st_size, s1.st_mtime_ns) and len(b) == s0.st_size:
+                break
+            self.eventos.append(f"leitura repetida (arquivo mudou durante a leitura): {path}")
+            time.sleep(0.5)
+        else:
+            raise RuntimeError(f"arquivo instável durante a leitura: {path}")
+        self.insumos[str(path)] = {"sha256": sha256_bytes(b), "bytes": len(b), "mtime_ns": s1.st_mtime_ns}
+        return b
+
+    def ler(self, path, columns=None):
+        """DataFrame polars de um parquet, interpretado a partir dos bytes cujo hash foi registrado."""
+        return pl.read_parquet(io.BytesIO(self.ler_bytes(path)), columns=columns)
+
+    def ler_pandas(self, path, columns=None):
+        import pandas as pd
+        return pd.read_parquet(io.BytesIO(self.ler_bytes(path)), columns=columns)
+
+    def ler_csv(self, path, **kw):
+        return pl.read_csv(io.BytesIO(self.ler_bytes(path)), **kw)
+
+    def ler_v2(self, nome, **kw):
+        return self.ler(V2_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_v21(self, nome, **kw):
+        return self.ler(V21_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_v22(self, nome, **kw):
+        return self.ler(V22_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_v23(self, nome, **kw):
+        return self.ler(V23_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_v24(self, nome, **kw):
+        return self.ler(V24_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_v25(self, nome, **kw):
+        return self.ler(V25_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_anterior(self, nome, **kw):
+        """tabela da versão anterior (versao.PASTA_ANT)."""
+        return self.ler(V_ANT_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_v27(self, nome, **kw):
+        return self.ler(V27_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_v26(self, nome, **kw):
+        return self.ler(V26_DADOS / f"{nome}.parquet", **kw)
+
+    def ler_dado(self, nome, **kw):
+        return self.ler(DADOS / f"{nome}.parquet", **kw)
+
+    # --- gravação ---
+    def gravar(self, df, nome):
+        """Grava dados/<nome>.parquet de forma atômica e registra o sha256 dos bytes gravados e um sha256 de CONTEÚDO (independente da ordem das linhas:
+        colunas em ordem fixa, valores como texto, linhas ordenadas), usado para comparar rodadas (a ordem de saída de group_by não é garantida)."""
+        destino = DADOS / f"{nome}.parquet"
+        buf = io.BytesIO()
+        df.write_parquet(buf)
+        out = self.gravar_bytes(buf.getvalue(), destino, conteudo=hash_conteudo(df), exato=hash_conteudo(df, exato=True))
+        return out
+
+    def gravar_bytes(self, b, destino, conteudo=None, exato=None):
+        destino = _na_variante(destino, leitura=False)
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        tmp = destino.with_name(destino.name + f".tmp-{os.getpid()}")
+        with open(tmp, "wb") as f:
+            f.write(b)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, destino)
+        if sha256_bytes(destino.read_bytes()) != sha256_bytes(b):
+            raise RuntimeError(f"divergência entre bytes gravados e relidos: {destino}")
+        if conteudo is None:
+            try:
+                conteudo = hash_conteudo_bytes(b, destino.suffix)
+                exato = hash_conteudo_bytes(b, destino.suffix, exato=True)
+            except Exception as e:                                   # registrado: a comparação de rodadas acusa saída sem hash de conteúdo
+                self.eventos.append(f"hash de conteúdo não calculado para {destino.name}: {type(e).__name__}")
+        # sha256_conteudo: números com 12 algarismos significativos; sha256_conteudo_exato: números bit a bit (ambos independentes da ordem das linhas)
+        self.saidas[str(destino.relative_to(RAIZ_SAIDAS))] = {"sha256": sha256_bytes(b), "bytes": len(b), "sha256_conteudo": conteudo, "sha256_conteudo_exato": exato}
+        return destino
+
+    def gravar_texto(self, texto, destino):
+        return self.gravar_bytes(texto.encode("utf-8"), destino)
+
+    # --- manifesto ---
+    def codigo(self):
+        mods = {}
+        for m in list(sys.modules.values()):
+            f = getattr(m, "__file__", None)
+            if f and Path(f).exists():
+                p = Path(f).resolve()
+                try:
+                    p.relative_to(BASE / "scripts")
+                except ValueError:
+                    continue
+                mods[p.name] = sha256(p)
+        mods[self.script.name] = sha256(self.script)
+        return mods
+
+    def dependencias(self):
+        """Pacotes de terceiros EFETIVAMENTE importados na execução (módulos carregados), com versão da distribuição instalada."""
+        from importlib import metadata
+        mapa = {}
+        try:
+            for dist in metadata.distributions():
+                for t in (dist.read_text("top_level.txt") or "").split():
+                    mapa[t] = (dist.metadata["Name"], dist.version)
+        except Exception:
+            pass
+        usados = {}
+        for nome, m in list(sys.modules.items()):
+            top = nome.split(".")[0]
+            f = getattr(m, "__file__", None)
+            if top in mapa and f and "site-packages" in str(f).replace("\\", "/"):
+                usados[mapa[top][0]] = mapa[top][1]
+        return dict(sorted(usados.items()))
+
+    def registrar(self, extra=None):
+        m = json.loads(MANIFESTO.read_text("utf8")) if MANIFESTO.exists() else {}
+        m[self.nome] = {"execucao": {"run_id": self.run_id, "inicio": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(self.t0)), "segundos": round(time.time() - self.t0, 1), "eventos": self.eventos},
+                        "ambiente": ambiente(), "dependencias_utilizadas": self.dependencias(), "codigo": self.codigo(), "criterio_evidencia_quantidade": CRITERIO,
+                        "insumos": self.insumos, "saidas": self.saidas, **self.extra, **(extra or {})}
+        tmp = MANIFESTO.with_name(MANIFESTO.name + f".tmp-{os.getpid()}")
+        tmp.write_text(json.dumps(m, ensure_ascii=False, indent=1), "utf8")
+        os.replace(tmp, MANIFESTO)
+
+    def _log(self, estado):
+        with open(EXECUCOES, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"run_id": self.run_id, "etapa": self.nome, "estado": estado, "segundos": round(time.time() - self.t0, 1), "n_insumos": len(self.insumos), "n_saidas": len(self.saidas), "eventos": self.eventos}, ensure_ascii=False) + "\n")
+
+
+def _pid_vivo(pid):
+    if not pid:
+        return False
+    try:
+        if platform.system() == "Windows":
+            import subprocess
+            out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+            return str(pid) in out
+        os.kill(pid, 0)
+        return True
+    except Exception:
+        return False
+
+
+# lotes da busca documental dos eventos inferidos (R5 da v2.9; P4 da v2.10): (pasta, arquivo, conferências). O lote mais novo prevalece na mesma (ticker, data).
+LOTES_INFERIDOS = [("recuperacoes_v29", "eventos_inferidos_documentados_v29.csv", ["conferencia_trechos_v29.csv"]),
+                   ("recuperacoes_v210", "eventos_inferidos_documentados_v210.csv", ["conferencia_trechos_v210.csv", "conferencia_visual_v210.csv"])]
+
+
+def eventos_inferidos_documentados(E):
+    """R5 (v2.9) e P4 (v2.10): resultado da busca documental dos eventos inferidos por salto de preço. Só valem linhas com documento (sha256) e trecho literal
+    CONFERIDO contra o documento (script da base; página digitalizada: conferência visual registrada); 'confirma' exige razão documentada a menos de 1% da inferida;
+    'diverge' exige razão e data documentadas. Lotes em LOTES_INFERIDOS; o mais novo prevalece. Retorna None se nenhum lote existe."""
+    import polars as _pl
+    partes = []
+    for ordem, (pasta, nome, confs) in enumerate(LOTES_INFERIDOS):
+        arq = FONTES / pasta / "eventos_inferidos" / nome
+        if not arq.exists():
+            continue
+        x = E.ler_csv(arq, infer_schema_length=0).with_columns(_pl.lit(pasta).alias("lote"), _pl.lit(ordem).alias("_ordem"))
+        cf = []
+        for c in confs:
+            cp = arq.parent / c
+            if cp.exists():
+                cf.append(E.ler_csv(cp, infer_schema_length=0).select("ticker", "data", "conferencia"))
+        cf = _pl.concat(cf, how="vertical_relaxed") if cf else _pl.DataFrame(schema={"ticker": _pl.String, "data": _pl.String, "conferencia": _pl.String})
+        # conferido em qualquer conferência (script ou visual registrada) vale como conferido
+        cf = cf.group_by("ticker", "data").agg((_pl.col("conferencia") == "conferido").any().alias("_cf"))
+        x = x.join(cf, on=["ticker", "data"], how="left").with_columns(_pl.when(_pl.col("_cf").fill_null(False)).then(_pl.lit("conferido")).otherwise(_pl.lit("nao_conferido")).alias("conferencia")).drop("_cf")
+        partes.append(x)
+    if not partes:
+        return None
+    x = _pl.concat(partes, how="diagonal_relaxed").sort("ticker", "data", "_ordem").unique(["ticker", "data"], keep="last", maintain_order=True).drop("_ordem")
+    num = lambda c: _pl.col(c).str.replace(",", ".").cast(_pl.Float64, strict=False)
+    x = x.with_columns(_pl.col("data").str.to_date(strict=False), _pl.col("data_ex_documentada").str.to_date(strict=False), num("razao_inferida").alias("razao_inferida"),
+                       num("razao_documentada").alias("razao_documentada"), _pl.col("resultado").str.strip_chars().str.to_lowercase())
+    doc = (_pl.col("sha256").fill_null("") != "") & (_pl.col("trecho_literal").fill_null("") != "") & (_pl.col("conferencia") == "conferido")
+    ok = (_pl.col("resultado") == "nao_localizado") | (doc & (
+        ((_pl.col("resultado") == "confirma") & ((_pl.col("razao_documentada") / _pl.col("razao_inferida") - 1).abs() < 0.01))
+        | ((_pl.col("resultado") == "diverge") & _pl.col("razao_documentada").is_not_null() & _pl.col("data_ex_documentada").is_not_null())
+        | (_pl.col("resultado") == "sem_evento")))
+    return x.with_columns(ok.fill_null(False).alias("aceito_pela_regra_r5")).sort("ticker", "data")

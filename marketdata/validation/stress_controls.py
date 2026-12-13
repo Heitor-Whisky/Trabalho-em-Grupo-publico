@@ -19,6 +19,10 @@ Panel (one row per company and reference date, ordered by date inside the compan
 Base (one row per company and formation):
 - ``queda_extrema``: future return below ``FALL_PCT`` percent; ``return_extreme_review`` of the preparation does not mark falls (the
   stress found none of the 218 falls below -50% of the v17 marked).
+- ``cadastro_na_data`` (13/12/2026, the registry situation of E4): the FCA in force at the formation date (base columns of
+  ``quality_flags.fca_situation``) says the CVM registry is not active (cancelled, suspended) or the issuer is bankrupt or in
+  liquidation. Judicial or out-of-court recovery is not a case: the company keeps trading and reporting. A base without the columns
+  gives the control not run.
 
 A column a check needs and the frame lacks gives the check with ``executada`` false (alerta): it did not run, it did not pass.
 """
@@ -49,7 +53,9 @@ PANEL_CONTROLS = {
     "caixa_zero_entre_positivos": f"Caixa zero entre dois trimestres com caixa acima de {ZERO_SHARE:.0%} do ativo",
     "divida_zero_entre_positivos": f"Dívida bruta reportada zero entre dois trimestres com dívida acima de {ZERO_SHARE:.0%} do ativo",
 }
-BASE_CONTROLS = {"queda_extrema": f"Retorno futuro abaixo de {FALL_PCT:g}%"}
+BASE_CONTROLS = {"queda_extrema": f"Retorno futuro abaixo de {FALL_PCT:g}%",
+                 "cadastro_na_data": "FCA vigente na formação com registro na CVM não ativo ou emissor em falência ou liquidação"}
+ISSUER_ENDED = ("falên", "falen", "liquida")
 NEEDS = {
     "componentes_acima_da_divida": ("gross_debt_reported",) + DEBT_COMPONENTS,
     "pl_maior_que_ativo": ("assets", "equity_total"),
@@ -59,6 +65,7 @@ NEEDS = {
     "caixa_zero_entre_positivos": ("cash", "assets"),
     "divida_zero_entre_positivos": ("gross_debt_reported", "assets"),
     "queda_extrema": ("formation_date", "return_future_pct"),
+    "cadastro_na_data": ("formation_date", "situacao_registro_fca_na_data", "situacao_emissor_fca_na_data"),
 }
 
 
@@ -118,6 +125,14 @@ def base_cases(base: pl.DataFrame, control: str) -> pl.DataFrame:
         return b.filter(pl.col("return_future_pct") < FALL_PCT).select(
             "company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"),
             pl.col("return_future_pct").alias("valor"), *extra)
+    if control == "cadastro_na_data":
+        registry = pl.col("situacao_registro_fca_na_data").cast(pl.String).str.strip_chars()
+        issuer = pl.col("situacao_emissor_fca_na_data").cast(pl.String).str.to_lowercase()
+        ended = pl.any_horizontal([issuer.str.contains(word, literal=True) for word in ISSUER_ENDED]).fill_null(False)
+        extra = [c for c in ("ticker", "nome_fca_na_data") if c in base.columns]
+        return base.filter((registry.is_not_null() & ~registry.str.to_lowercase().str.starts_with("ativ")) | ended).select(
+            "company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"),
+            pl.concat_str([pl.col("situacao_registro_fca_na_data").fill_null("-"), pl.col("situacao_emissor_fca_na_data").fill_null("-")], separator=" | ").alias("valor"), *extra)
     raise ValueError(f"Controle de base desconhecido: {control}")
 
 

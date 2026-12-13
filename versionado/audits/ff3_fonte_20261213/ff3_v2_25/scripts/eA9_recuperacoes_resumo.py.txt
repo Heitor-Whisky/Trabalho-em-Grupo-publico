@@ -1,0 +1,66 @@
+"""eA9: OBSERVAÇÕES RECUPERADAS POR INTERVENÇÃO (v2.7 -> v2.9), no nível empresa-mês do painel amplo (uma classe representativa, sem dupla contagem).
+
+Para cada empresa-mês com retorno mensal válido no painel amplo da v2.8, a origem é UMA de (em ordem):
+  ja_na_subamostra_2x3_v28      — a empresa-mês já estava na variante principal da v2.7 com retorno conhecido;
+  ja_em_outra_variante_v28      — estava em outra variante 2x3 da v2.7 (nefin, semfiltro, série retrospectiva) com retorno conhecido;
+  sem_filtro_de_formacao        — a v2.7 tinha o retorno (retorno_mensal) mas a empresa-mês ficava fora das carteiras (liquidez, PL, quantidade, documento, formação);
+  instrumento_novo_base_mestre  — instrumento que não existia na base da v2.7 (recuperado_por na base mestre: bdi_35_unit, ticker_mapeado, sucessao_bdr);
+  evento_ou_sucessao_resolvido  — a v2.7 tinha retorno nulo nessa empresa-mês e a v2.8 tem (evento, provento, junção ou saída documentados);
+  outro                         — demais (descrito).
+Também conta a CERTIFICAÇÃO recuperada (retorno total certificado na v2.8 e não na v2.7) e as perdas (v2.7 válido, v2.8 não).
+Saídas (dados/): recuperacoes_por_intervencao, recuperacoes_resumo, recuperacoes_perdas (com motivo)
+"""
+import polars as pl
+
+from comum import Etapa
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+INI, FIM = "2011-07", "2026-06"
+
+
+def main():
+    with Etapa(__file__) as E:
+        pe = E.ler_dado("painel_amplo_por_empresa").filter(pl.col("observacao_mensal_valida"))
+        bm = E.ler_dado("base_mestre_diaria", columns=["ticker", "recuperado_por"]).filter(pl.col("recuperado_por").is_not_null()).unique("ticker")
+        p4 = E.ler_anterior("ff3_painel_acoes").filter(pl.col("ano_mes") >= INI, pl.col("ano_mes") <= FIM, pl.col("ret_m_patrimonio").is_not_null())
+        v_pri = p4.filter(pl.col("portfolio_principal").is_not_null()).select("company_id", "ano_mes").unique().with_columns(pl.lit(True).alias("_pri"))
+        pv = [c for c in p4.columns if c.startswith("portfolio_")]
+        v_out = p4.filter(pl.any_horizontal([pl.col(c).is_not_null() for c in pv])).select("company_id", "ano_mes").unique().with_columns(pl.lit(True).alias("_outra"))
+        rm4 = E.ler_anterior("retorno_mensal").join(E.ler_anterior("instrumentos").select(pl.col("instrumento_id").alias("instrumento_raiz"), "company_id"), on="instrumento_raiz", how="left")
+        # meses negociados na v2.7 (inclui falha_dado: retorno nulo)
+        r4 = rm4.filter(pl.col("dias_negociados") > 0).group_by("company_id", "ano_mes").agg(pl.col("ret_m_patrimonio").is_not_null().any().alias("_ret24"),
+                                                                                                pl.col("retorno_total_certificado" if "retorno_total_certificado" in rm4.columns else "retorno_patrimonial_verificado").fill_null(False).any().alias("_cert24"))
+        x = pe.join(v_pri, on=["company_id", "ano_mes"], how="left").join(v_out, on=["company_id", "ano_mes"], how="left").join(r4, on=["company_id", "ano_mes"], how="left")
+        x = x.join(bm.rename({"ticker": "ticker_no_fim_do_mes"}), on="ticker_no_fim_do_mes", how="left")      # instrumento novo da base mestre detido no mês (ex.: JBSS32)
+        x = x.with_columns(
+            pl.when(pl.col("_pri").fill_null(False)).then(pl.lit(f"ja_na_subamostra_2x3_{_TAG_ANT}")).when(pl.col("_outra").fill_null(False)).then(pl.lit(f"ja_em_outra_variante_{_TAG_ANT}"))
+            .when(pl.col("_ret24").fill_null(False)).then(pl.lit("sem_filtro_de_formacao")).when(pl.col("recuperado_por").is_not_null()).then(pl.lit("instrumento_novo_base_mestre"))
+            .when(pl.col("_ret24") == False).then(pl.lit("evento_ou_sucessao_resolvido")).otherwise(pl.lit("outro")).alias("origem"),
+            (pl.col("retorno_patrimonial_verificado") & ~pl.col("_cert24").fill_null(False)).alias("certificacao_recuperada"))
+        out = x.select("company_id", "ano_mes", "instrumento_raiz", "ticker_raiz", "origem", "recuperado_por", "retorno_patrimonial_verificado", "certificacao_recuperada")
+        E.gravar(out, "recuperacoes_por_intervencao")
+        res = out.group_by("origem").agg(pl.len().alias("empresa_meses"), pl.col("company_id").n_unique().alias("empresas"), pl.col("certificacao_recuperada").sort().sum().alias("certificacao_recuperada")).sort("empresa_meses", descending=True)
+        # perdas: empresa-mês com retorno válido na 2x3 principal da v2.7 e sem observação mensal válida no painel amplo da v2.8
+        perd = v_pri.join(out.select("company_id", "ano_mes"), on=["company_id", "ano_mes"], how="anti")
+        res = pl.concat([res, pl.DataFrame({"origem": ["PERDA: válida na 2x3 da v2.7 e não mensal no painel amplo"], "empresa_meses": [perd.height], "empresas": [perd["company_id"].n_unique()],
+                                            "certificacao_recuperada": [0]}, schema=res.schema)])
+        E.gravar(res, "recuperacoes_resumo")
+        pe_all = E.ler_dado("painel_amplo_por_empresa").select("company_id", "ano_mes", "ticker_raiz", "tipo_intervalo", "status_mes", "status_mes_2x3", "ret")
+        perd = perd.drop("_pri").join(E.ler_dado("lacunas_empresa_mes").select("company_id", "ano_mes", "categoria", "causa_detalhada"), on=["company_id", "ano_mes"], how="left")             .join(pe_all, on=["company_id", "ano_mes"], how="left")
+        outra = E.ler_dado("painel_amplo_mensal").filter(pl.col("cadeia_em_instrumento_de_outra_empresa")).select("company_id", "ano_mes").unique().with_columns(pl.lit(True).alias("_outra_emp"))
+        perd = perd.join(outra, on=["company_id", "ano_mes"], how="left")
+        perd = perd.with_columns(
+            pl.when(pl.col("_outra_emp").fill_null(False) & pl.col("tipo_intervalo").is_null()).then(pl.lit("após incorporação a cadeia detém papel de OUTRA empresa: a 2x3 mantém a posição até o rebalanceamento; no painel por empresa seria dupla contagem"))
+            .when(pl.col("categoria") == "pos_encerramento").then(pl.lit("sem negociação após o fim da série: a 2x3 usa caixa/recebível de OPA ou convenção; não é observação de mercado"))
+            .when(pl.col("tipo_intervalo") == "sem_negociacao").then(pl.lit("mês sem negociação: a 2x3 usa a convenção NEFIN (retorno 0); no painel amplo é não observado"))
+            .when(pl.col("tipo_intervalo") == "plurimensal").then(pl.lit("hiato: retorno cobre mais de um mês; a 2x3 atribuía 0 aos meses sem negociação"))
+            .when(pl.col("tipo_intervalo").is_in(["parcial_fim", "parcial_inicio"])).then(pl.lit("subperíodo: no painel amplo usa fatores do mesmo intervalo, não do mês cheio (sensibilidade com subperíodos)"))
+            .otherwise(pl.lit("outro (ver colunas)")).alias("motivo"))
+        E.gravar(perd.drop("_outra_emp").sort("company_id", "ano_mes"), "recuperacoes_perdas")
+        print(perd.group_by("motivo").len().sort("len", descending=True))
+        with pl.Config(tbl_rows=20, tbl_width_chars=200, fmt_str_lengths=70):
+            print(res)
+
+
+if __name__ == "__main__":
+    main()

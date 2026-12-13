@@ -1,0 +1,959 @@
+"""Descrições das colunas NOVAS da v2.9 (complementa dicionario.py)."""
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT, R as _R, R_ANT as _R_ANT  # noqa: F401 (item 11: nomes por versão)
+EXTRA = {
+    "origem_do_cenario": "origem do cenário de robustez: herdado (definido antes dos resultados) ou acrescentado numa versão posterior (v2.3, v2.4) por causa das correções",
+    "Descricao_Valor_Mobiliario": "descrição do valor mobiliário no FRE (tesouraria)", "classe_texto": "classe preferencial como escrita no FRE",
+    "GRS_F_exata": "F de GRS com a fórmula exata (covariâncias MLE)", "GRS_F_formula_v22": "F de GRS pela fórmula da v2.2 (divisores T-K-1 e T-1)", "GRS_p_exata": "p-valor da GRS exata", "GRS_p_formula_v22": "p-valor pela fórmula da v2.2",
+    "GRS_checagem_determinantes_dif": "|F − F pela identidade dos determinantes| (checagem independente da fórmula)", "GRS_gl1": "graus de liberdade do numerador da GRS (N)", "GRS_gl2": "graus de liberdade do denominador (T−N−K)",
+    "GRS_F_v22": "GRS F na v2.2", "GRS_F_v25": "GRS F na v2.5", "GRS_p_v22": "p-valor da GRS na v2.2", "GRS_p_v25": "p-valor da GRS na v2.5", "alfa_abs_v22": "média do |alfa| na v2.2", "alfa_abs_v25": "média do |alfa| na v2.5",
+    "alfa_v22": "alfa na v2.2", "alfa_v25": "alfa na v2.5", "t_v22": "t HAC do alfa na v2.2", "t_v25": "t HAC do alfa na v2.5", "r2a_v22": "R² ajustado médio na v2.2", "r2a_v25": "R² ajustado médio na v2.5",
+    "SMB_v25": "SMB replicado das seis carteiras (v2.5)", "HML_v25": "HML replicado das seis carteiras (v2.5)", f"SMB_{_TAG}_media": f"média mensal do SMB replicado ({_R})", f"HML_{_TAG}_media": f"média mensal do HML replicado ({_R})",
+    "ancora_reconciliada_com_documento_anterior": "a quantidade da âncora reconcilia (0,2%) com a projetada do documento anterior (ou não há anterior)", "base_destino": "base da capa do documento de destino (pré/pós-evento)",
+    "base_do_documento": "base da capa do ITR/DFP: pre_evento, pos_evento, indeterminada ou sem_evento_no_intervalo (decidida com o documento anterior)", "data_ref_efetiva": "referência efetiva da quantidade (entrega, se a capa está em base posterior ao evento)",
+    "ln_base_pre": "ln(quantidade / projetada ao balanço)", "ln_base_pos": "ln(quantidade / projetada à entrega)", "pub_primeira": "primeira entrega da mesma data de referência (índice de versões da CVM)", "versao_maxima": "maior versão no índice da CVM",
+    "versao_maior_que_1": "documento com versão > 1", "utilizavel_desde": "data desde a qual o valor armazenado é utilizável (primeira entrega se corroborado; senão entrega da versão armazenada)",
+    "uso_de_versao_posterior_possivel": "valor corroborado usável antes da entrega da versão armazenada", "corroborado_por_documento_contemporaneo": "outro documento publicado até a primeira entrega traz a mesma quantidade (0,2%, sem evento entre as referências)",
+    "estado_emitidas": "estado da quantidade emitida (positivo, zero_documentado)", "estado_tesouraria": "estado da tesouraria (positivo, zero_documentado, negativo_inconsistente)", "escala_evidencia": "evidência da escala x1000: contemporanea, posterior, sem_fre_para_comparar",
+    "evidencia_exclusao": "tipo de evidência da exclusão do documento: interna, contemporanea ou posterior", "tipo_fluxo": "aumento ou reducao de capital", "duplicata_de_bonificacao": "aumento coincide com bonificação do ledger (mesma razão, 200 dias): fora dos fluxos",
+    "evento_duplicado": "evento do ledger do qual o aumento é duplicata", "razao_implicita": "1 + delta/quantidade anterior do aumento",
+    "classe_origem": "classe de origem da conversão", "classe_destino": "classe de destino da conversão", "ticker_origem": "ticker de origem", "ticker_destino": "ticker de destino", "data_vigencia": "data de vigência (dia seguinte ao último pregão da classe extinta)",
+    "k": "razão de troca (novas por antiga)", "situacao_razao": "razao_documentada ou razao_nao_documentada", "classe_emitida": "classe do papel emitido na bonificação em outro papel", "data_ex_b": "data ex do evento B (quase-duplicata)", "evento_id_b": "evento B", "fontes_b": "fontes do evento B", "razao_b": "razão do evento B",
+    "ativo_isin": "ISIN do ativo distribuído", "ativo_ticker": "ticker do ativo distribuído", "caso_evidencia": "caso na planilha de evidências", "data_com": "data-com", "data_preco_ativo": "data do preço usado para o ativo", "fonte_documental": "documento de origem", "nota": "nota",
+    "preco_ativo": "preço do ativo distribuído", "quantidade_por_acao": "quantidade do ativo por ação", "regra_preco": "regra de preço do ativo", "valor_ativo_por_acao": "valor do ativo por ação (quantidade × preço)", "valor_ativos_distribuidos_por_acao": "valor dos ativos distribuídos por ação no dia",
+    "decisao": "decisão sobre o dia afetado", "evento_ledger_em_10_dias": "data do evento do ledger a até 10 dias", "razao_ledger_em_10_dias": "razão do evento do ledger a até 10 dias", "marca_ex": "marca ex da COTAHIST", "ret_bruto": "variação do preço bruto no dia",
+    "dias": "dias de hiato", "instrumento_id": "identificador do instrumento (ISIN:ticker:ordem)", "instrumentos_proximos": "outros instrumentos da empresa começando ou terminando perto do hiato", "primeiro_pregao_depois": "primeiro pregão depois do hiato",
+    "ultimo_pregao_antes": "último pregão antes do hiato", "verificacao": "verificação do hiato (reorganização documentada, possível reorganização, sem indício)", "isin": "ISIN do instrumento", "origem_segmentacao": "origem da segmentação do instrumento",
+    "pregoes": "pregões do instrumento", "primeiro_pregao": "primeiro pregão do instrumento", "ultimo_pregao": "último pregão do instrumento", "vida_curada": "vida do instrumento na curadoria (reuso de ticker)", "data_negocio": "data do último negócio", "dias_desde_ultimo_negocio": "dias desde o último negócio",
+    "entidade_acoes": "entidade das ações", "instr_origem": "instrumento de origem da sucessão", "instr_destino": "instrumento de destino da sucessão", "origem": "origem da linha (v22 ou curadoria v23)",
+    "instrumento_mes_anterior": "instrumento da cadeia no mês anterior", "instrumento_na_formacao": "instrumento da posição em 30/jun", "instrumento_no_fim_do_mes": "instrumento da cadeia no fim do mês", "instrumento_raiz": "instrumento raiz da cadeia de retorno",
+    "dias_marca_X_nao_interpretada": "dias do mês com marca X sem definição oficial e salto < 20% (retorno mantido, não certificado)", "dias_desde_pregao_anterior": "dias desde o pregão anterior do instrumento",
+    "estados_de_quantidade_conhecidos": "estados ON e PN conhecidos (positivo ou zero documentado)", "peso_totalmente_valido": "peso com quantidade atual, tesouraria publicada, âncora reconciliada, sem evento pendente, preço válido e estados conhecidos",
+    "peso_com_evento_pendente_desde_ancora": "evento de ações pendente entre a âncora e a data do peso", "n_peso_com_evento_pendente": "posições com evento pendente desde a âncora", "n_peso_valido": "posições com peso totalmente válido",
+    "peso_ancora_nao_reconciliada": "peso com âncora não reconciliada", "peso_valido": "peso totalmente válido",
+    "pendencia_dias_anteriores_ao_leilao": "há retorno desconhecido nos dias do mês anteriores ao leilão (mês pendente)", "politica_alternativa": "política do remanescente", "preco_leilao": "preço do LEILÃO da OPA (aplicado ao aderente)", "preco_saida_e08": "preço de saída no E08 (igual ao do resgate nos casos com resgate)",
+    "fator": "fator do evento na fonte (B3)", "mktcap_serie_v2": "valor de mercado da série retrospectiva da v2 (comparação)", "classe_pn_fora_do_conjunto": "ações PN de classes fora de PN, PNA..PND",
+    "circ_ON": "circulação ON (emitidas − tesouraria)", "circ_PN": "circulação PN (emitidas − tesouraria)", "tesouraria_classe_extinta_reclassificada": "tesouraria de classe extinta reclassificada para o destino pela razão documentada (VALE)",
+    "tesouraria_superada_desconsiderada_ON": "tesouraria ON superada (mais antiga que as emitidas e maior que elas): desconsiderada", "tesouraria_superada_desconsiderada_PN": "tesouraria PN superada: desconsiderada",
+    "cobertura_capitalizacao_min": "VW: peso conhecido / (peso conhecido + peso diagnóstico das posições sem peso), menor das seis carteiras", "cobertura_eventos_reconciliados_min": "menor fração sem evento de ações pendente desde a âncora", "cobertura_peso_valido_min": "menor fração com peso totalmente válido",
+    "cobertura_posicoes_diag_min": "menor cobertura de posições com peso diagnóstico no denominador (VW)", "cobertura_posicoes_media": "cobertura de posições média no período", "cobertura_posicoes_min": "menor cobertura de posições (VW: peso; EW: número) entre as seis carteiras",
+    "cobertura_retorno_auditado_min": "menor fração com retorno total certificado", "cobertura_vw_quantidade_atual_min": "menor cobertura VW de peso com quantidade atual", "exposicao_sem_retorno_auditado_max": "1 − menor cobertura de retorno auditado",
+    "hac_variancia_nao_positiva": "alguma variância HAC não positiva (omissão de pares por lacuna)", "variancia_hac_nao_positiva": "variância HAC não positiva (t nulo)", "lacunas_temporais": "lacunas temporais na amostra (meses faltando)", "pares_hac_omitidos": "pares do HAC omitidos: inclui 10 pares de borda por regressão no início da amostra (defasagens 1 a 4) e, onde há lacuna, os pares separados por ela", "pares_omitidos_por_lacuna": "pares do HAC omitidos na regressão: 10 de borda (início da amostra) mais os separados por lacuna temporal",
+    "posterior_a_analise_inicial": "amostra/cenário definido depois da análise inicial", "corr_v25_nefin": "correlação da v2.5 com o NEFIN", "maior_peso_max_v25": "maior peso relativo na v2.5", "media_v25": "média na v2.5", "min_v25": "mínimo na v2.5", "n_efetivo_min_v25": "menor número efetivo na v2.5",
+    "peso_valido_medio_v25": "média da cobertura de peso válido na v2.5", "retorno_auditado_medio_v25": "média da cobertura de retorno auditado na v2.5", "classificaveis_v25": "classificáveis na v2.5", "so_na_v25": "só na v2.5", "motivo_v25": "motivo de exclusão na v2.5", "p23": "carteira na v2.3", "pf23": "carteira v2.3", "r22": "retorno v2.2", "r23": "retorno v2.3", "ra22": "retorno ajustado v2.2",
+    "ra23": "retorno ajustado v2.3", "st23": "situação v2.3", "w23": "peso v2.3", "ret_v22": "retorno mensal v2.2", "ret_v25": "retorno mensal v2.5", "n_w_so_v22": "pesos só na v2.2", "n_w_so_v25": "pesos só na v2.5", "marca_v22": "marca do retorno v2.2", "marca_v25": "marca do retorno v2.5", "ret_pat_v22": "retorno patrimônio v2.2", "ret_pat_v25": "retorno patrimônio v2.5",
+    "ln_me_max_abs": "máximo de |ln(ME v2.3/ME v2.2)|", "ln_me_mediano": "mediana de ln(ME v2.3/ME v2.2)", "primeiro_mes": "primeiro mês afetado", "ultimo_mes": "último mês afetado", "q_PN_v22_mediana": "mediana da quantidade PN positiva na v2.2", "requisicoes_afetadas": "requisições com PN positiva na v2.2 e zero documentado na v2.5",
+    "exposicao_max_BH": "maior exposição (peso relativo das posições marcadas) na carteira B/H", "exposicao_max_BL": "idem B/L", "exposicao_max_BM": "idem B/M", "exposicao_max_SH": "idem S/H", "exposicao_max_SL": "idem S/L", "exposicao_max_SM": "idem S/M",
+    "fracao_do_fator_HML_max": "maior fração do vetor de pesos do HML ocupada pelas posições marcadas", "fracao_do_fator_SMB_max": "maior fração do vetor de pesos do SMB ocupada pelas posições marcadas", "fontes_consultadas": "fontes consultadas para a pendência",
+    "peso_relativo_na_carteira_max": "maior peso relativo de uma posição marcada na sua carteira-mês", "peso_relativo_na_carteira_medio": "peso relativo médio das posições marcadas na carteira-mês", "cob_capitalizacao_min": "menor cobertura de capitalização no ano", "cob_eventos_reconciliados_min": "menor cobertura de eventos reconciliados no ano",
+    "cob_peso_valido_media": "média da cobertura de peso válido no ano", "cob_peso_valido_min": "menor cobertura de peso válido no ano", "cob_posicoes_media": "média da cobertura de posições no ano", "cob_posicoes_min": "menor cobertura de posições no ano", "cob_retorno_auditado_min": "menor cobertura de retorno auditado no ano",
+    "cobertura_ew_eventos_reconciliados": "EW: fração de posições sem evento pendente", "cobertura_ew_peso_valido": "EW: fração de posições com peso válido", "cobertura_ew_posicoes_ret_conhecido": "EW: fração de posições com retorno conhecido (denominador: n_posicoes)", "cobertura_ew_retorno_auditado": "EW: fração com retorno certificado (denominador: n_posicoes)",
+    "cobertura_vw_capitalizacao": "VW: peso conhecido / (peso conhecido + peso diagnóstico sem peso)", "cobertura_vw_eventos_reconciliados": "VW: 1 − peso com evento pendente / peso total", "cobertura_vw_peso_valido": "VW: peso válido / peso total", "cobertura_vw_posicoes_ret_conhecido": "VW: peso com retorno conhecido / peso total",
+    "cobertura_vw_posicoes_ret_conhecido_diag": "VW: idem com o peso diagnóstico no denominador", "cobertura_vw_quantidade_atual": "VW: peso com quantidade atual / peso total", "cobertura_vw_retorno_auditado": "VW: peso com retorno certificado / peso total",
+    "n_conversoes": "conversões aplicadas na projeção", "n_eventos": "eventos aplicados na projeção", "n_fluxos": "fluxos (aumentos/reduções) aplicados na projeção", "indeterminado": "projeção indeterminada (conversão sem razão)", "ln_publicado_sobre_projetado": "ln(quantidade publicada / projetada)", "q_destino_publicado": "quantidade publicada no documento de destino",
+    "q_origem": "quantidade do documento de origem", "q_projetado": "quantidade projetada pelo motor até o documento de destino", "reconciliado_0_2pct": "|ln| <= 0,2%", "ref_destino": "referência efetiva do documento de destino", "ref_origem": "referência efetiva do documento de origem", "doc_destino": "documento de destino", "doc_origem": "documento de origem",
+    "tipo_destino": "tipo do documento de destino", "versao_destino": "versão do documento de destino", "data_aumento": "data do aumento de capital", "erro_ingenuo": "|ln| do erro sem ajustar o aumento pelo evento posterior", "erro_motor": "|ln| do erro com o ajuste", "f_depois": "fator dos eventos depois do aumento", "q0": "quantidade antes do aumento", "q_publicado": "quantidade publicada depois",
+}
+SUFIXO_ESPECIE = {
+    "capa_liquida_de_tesouraria": "âncora com a capa informada líquida de tesouraria; emitidas = capa + tesouraria (v2.15, D14)",
+    "especies_trocadas_no_documento": "âncora com as quantidades ON e PN trocadas no documento e destrocadas (v2.15, D16)",
+    "anchor_afetada_por_exclusao": "âncora afetada por exclusão de documento", "ancora_sintetica_de_sucessao": "âncora sintética de sucessão entre empresas (quantidade da antiga × razão documentada)", "base_documento": "base da capa do documento âncora",
+    "circ": "circulação", "escala_evidencia": "evidência da escala do documento âncora", "estado": "estado da quantidade (positivo, zero_documentado, ausente, indeterminado, inconsistente)", "evento_classe_sem_divisao": "evento de classe aplicado sem divisão de classes publicada",
+    "corroboracao_doc": "documento corroborante do valor das emitidas usado antes da entrega da versão armazenada (nulo quando não se aplica) (v2.22, D60)",
+    "corroboracao_pub": "entrega do documento corroborante das emitidas (v2.22, D60)",
+    "tes_pub_versao": "publicação efetiva (entrega) da versão armazenada do documento de tesouraria (v2.22, D60)",
+    "tes_uso_de_versao_posterior": "tesouraria de versão entregue depois da data de informação, usada por corroboração (v2.22, D60)",
+    "tes_corroboracao_doc": "documento corroborante da tesouraria usada antes da entrega da versão armazenada (v2.22, D60)",
+    "tes_corroboracao_pub": "entrega do documento corroborante da tesouraria (v2.22, D60)",
+    "disponibilidade_emitidas": "situação TEMPORAL das emitidas (só se presentes): versao_publicada, corroboracao_anterior, corroboracao_posterior, sem_prova; nulo se ausentes ou não aplicáveis (v2.22, D61; v2.23, D66)",
+    "disponibilidade_tesouraria": "situação TEMPORAL da tesouraria (só se presente): versao_publicada, corroboracao_anterior, corroboracao_posterior, sem_prova; nulo se ausente ou não aplicável (v2.22, D61; v2.23, D66)",
+    "completude_emitidas": "completude das emitidas: presente, zero_documentado, nao_aplicavel (classe inexistente), ausente, indeterminado, inconsistente ou desconhecido (v2.23, D66)",
+    "completude_tesouraria": "completude da tesouraria: presente, zero_documentado, nao_aplicavel (emitidas zero ou classe inexistente: PN zerada legítima), incluida_na_ancora_sintetica, ausente ou desconhecido (v2.23, D66)",
+    "tes_ref_original": "data de referência do documento de tesouraria (tes_ref é a referência efetiva) (v2.23, D67)",
+    "sucessao_docs": "documentos-base da âncora sintética de sucessão (E:doc:espécie:versão; T:doc:espécie:referência) (v2.23, D67)",
+    "sucessao_pub_docs": "maior entrega entre os documentos-base da âncora sintética (v2.23, D67)",
+    "sucessao_corroboracao_pub": "entrega da corroboração quando um documento-base da âncora sintética é de versão posterior à data (v2.23, D67)",
+    "sem_tes": "espécie com emitidas positivas e sem tesouraria publicada (tesouraria ausente, nunca zero)", "tes": "tesouraria usada (0 quando ausente: ver sem_tes)",
+    "tes_pub": "data autorizada para utilização da tesouraria (primeira entrega se corroborada; senão a entrega da versão)", "tes_ref": "data de referência da tesouraria",
+    "tesouraria_origem_compatibilizada": "tesouraria da espécie de origem de uma conversão entre espécies escolhida do mesmo lado da conversão que a do destino (v2.21, D55a)",
+    "tesouraria_indeterminada": "tesouraria indeterminada na conversão entre espécies: emitidas mantidas, tesouraria ausente com incerteza conhecida (v2.21, D55b)",
+    "evidencia_exclusao": "evidência da exclusão (interna, contemporanea, posterior)", "n_conversoes": "conversões aplicadas", "n_eventos": "eventos aplicados", "n_fluxos": "fluxos aplicados", "pn_aumento_rateado": "aumento de PN rateado entre classes", "recon_anterior": "reconciliada com o documento anterior",
+    "recon_seguinte": "reconciliada com o documento seguinte (evidência posterior, só diagnóstico)", "ref_efetiva": "referência efetiva do documento âncora", "tes_doc": "documento de tesouraria", "tes_pub": "publicação da tesouraria", "tes_ref": "referência da tesouraria",
+    "uso_de_versao_posterior": "valor de versão posterior usado antes da entrega (corroborado)", "utilizavel_desde": "data desde a qual a âncora é utilizável", "versao_maior_que_1": "documento âncora com versão > 1",
+}
+
+
+def descricao_extra(col):
+    import re
+    if col in EXTRA223:
+        return EXTRA223[col]
+    if col in EXTRA222:
+        return EXTRA222[col]
+    if col in EXTRA221:
+        return EXTRA221[col]
+    if col in EXTRA219:
+        return EXTRA219[col]
+    if col in EXTRA218:
+        return EXTRA218[col]
+    if col in EXTRA217:
+        return EXTRA217[col]
+    if col in EXTRA216:
+        return EXTRA216[col]
+    if col in EXTRA215:
+        return EXTRA215[col]
+    if col in EXTRA214:
+        return EXTRA214[col]
+    # v2.14: sufixos das comparações (descrição derivada da coluna base)
+    from dicionario import descricao as _d
+    for suf, txt in (("_contemporanea", "na variante contemporânea (mesma data de informação)"), ("_v", "na variante comparada (ver a coluna criterio)")):
+        if col.endswith(suf) and _d(col[: -len(suf)]):
+            return f"{_d(col[: -len(suf)])} — {txt}"
+    m = re.match(r"^(.+)_([ABC])$", col)
+    if m and _d(m.group(1)):
+        return f"{_d(m.group(1))} — desenho {m.group(2)} do Fama–MacBeth nas carteiras"
+    m = re.match(r"^(media|tNW|tSh)_cart_([AC])$", col)
+    if m:
+        return {"media": "média do coeficiente", "tNW": "t de Newey–West (4 defasagens)", "tSh": "t de Shanken"}[m.group(1)] + f" — carteiras VW, desenho {m.group(2)}"
+    if col in EXTRA213:
+        return EXTRA213[col]
+    if col in EXTRA212:
+        return EXTRA212[col]
+    if col in EXTRA:
+        return EXTRA[col]
+    d24 = descricao_v25(col)
+    if d24:
+        return d24
+    m = re.match(r"^(.+)_(ON|PN)$", col)
+    if m and m.group(1) in SUFIXO_ESPECIE:
+        return f"{SUFIXO_ESPECIE[m.group(1)]} — espécie {m.group(2)}"
+    return None
+
+
+# ---------------- colunas novas da v2.4 ----------------
+EXTRA24 = {
+    "media": "média", "so_na": "só na versão", "GRS_p": "p-valor da GRS exata", "alfa_abs": "média do |alfa|", "r2a": "R² ajustado médio",
+    "publicado_em": "primeira entrega armazenada do FRE que traz o aumento/redução (a quantidade só é comprovada a partir daí)",
+    "delta_informado": "quantidade informada no FRE para o aumento (antes das correções de coerência)",
+    "delta_por_valor_preco": "quantidade informada >= 3x valor/preço do próprio documento e >= 50% das ações da espécie: era o total após o aumento; delta = valor/preço",
+    "quantidade_especie_limitada_pelo_total": "quantidade da espécie maior que o total de ações da própria linha do FRE: limitada a total − outra espécie",
+    "dt_refer": "data de referência do FRE (índice de versões da CVM)", "fre_atualizacao_presumida": "primeira entrega do mesmo FRE depois do fluxo (presunção de atualização; conteúdo não disponível)",
+    "ipe_divulgacao_data": "entrega do documento IPE sobre capital a até 30 dias do fluxo (prova a existência, não a quantidade)", "ipe_divulgacao_protocolo": "protocolo do documento IPE",
+    "ipe_divulgacao_assunto": "categoria e assunto do documento IPE", "ipe_divulgacoes_no_intervalo": "documentos IPE sobre capital a até 30 dias do fluxo",
+    "delta_parece_total_apos": "delta igual (0,2%) às emitidas do documento seguinte: total após informado no lugar do delta",
+    "delta_corrigido": "delta = emitidas do documento seguinte − anteriores − outros fluxos (usa documento posterior)", "delta_corrigido_disponivel_em": "publicação do documento usado na correção do delta",
+    "base_tesouraria": "base da tesouraria do documento (antes/depois do evento entre a referência e a entrega), decidida separadamente das emitidas",
+    "origem_base_tesouraria": "como a base da tesouraria foi decidida (entrega anterior da mesma referência, documento anterior, herdada das emitidas)",
+    "ln_tes_base_pre": "ln(tesouraria / anterior projetada até a referência)", "ln_tes_base_pos": "ln(tesouraria / anterior projetada até a entrega)",
+    "transformacoes_aplicadas": "transformações aplicadas uma única vez à quantidade (escala x1000; referência efetiva)", "tesouraria_corroborada": "tesouraria de versão posterior corroborada por documento contemporâneo (vale desde a 1ª entrega)",
+    "me_reconstruida": "valor de mercado com a quantidade RECONSTRUÍDA (movimentos publicados depois de a incluídos; diagnóstico)",
+    "quantidade_comprovada_completa": "nenhum aumento/redução/evento entre a âncora e a data ainda não comprovado na data de informação",
+    "wald_hac_conjunto": "Wald conjunto dos 6 alfas com covariância conjunta HAC (Bartlett, lag 4, lacunas omitidas); acrescentado na v2.4",
+    "wald_hac_gl": "graus de liberdade da qui-quadrado (N = 6)", "wald_hac_p_valor": "p-valor assintótico (qui-quadrado com 6 gl)", "wald_hac_acrescentado_na_v2_5": "análise acrescentada na v2.5 (pré-registrada)",
+    "wald_homo_vs_grs_dif": "|(T−N−K)/(N T) x Wald homocedástico − F da GRS| (checagem)",
+    "fre_publicado_em": "primeira entrega do FRE que registra o evento", "ipe_evento_data": "entrega do aviso/fato no IPE sobre o tipo de evento a até 60 dias da data ex",
+    "ipe_evento_protocolo": "protocolo do documento IPE do evento", "comprovado_em": "data em que o evento está comprovado (data ex se B3/curado; senão FRE)",
+    "nivel_prova": "nível de prova do evento", "comprovado_ou_divulgado_em": "data da divulgação contemporânea do evento (B3, IPE ou FRE): usada na série comprovada",
+    "n_quantidade_comprovada": "posições com quantidade comprovada na data", "peso_quantidade_comprovada": "peso das posições com quantidade comprovada na data",
+    "cobertura_vw_quantidade_comprovada": "VW: peso com quantidade comprovada / peso total", "cobertura_ew_quantidade_comprovada": "EW: posições com quantidade comprovada / posições",
+    "cobertura_ew_capitalizacao": "EW: posições com peso documental / posições", "cobertura_quantidade_comprovada_min": "menor cobertura de quantidade comprovada (VW ou EW conforme a especificação)",
+    "peso_reconstruido": "peso com a quantidade reconstruída (diagnóstico e sensibilidade principal_vw_q_reconstruida)",
+    "cnpj14": "CNPJ (14 dígitos)", "dt_receb": "data de recebimento da entrega na CVM", "pub_primeira_fre": "primeira entrega do FRE da referência", "versao_maxima_fre": "maior versão do FRE da referência",
+    "data_entrega_ipe": "entrega do documento no IPE", "data_referencia_ipe": "data de referência do documento IPE", "categoria": "categoria (IPE: categoria do documento; reconciliação: categoria em unidades)",
+    "assunto": "assunto do documento IPE", "protocolo": "protocolo de entrega no IPE", "link": "link de download do documento",
+    "dif_unidades": "publicado − projetado (ações)", "tolerancia_unidades": "max(1.000 ações; 0,2% da maior quantidade)", "pub_destino": "data desde a qual o documento de destino é utilizável",
+    "reconciliado": "concordância positiva ou em zero (nulo se indeterminada)", "ret_m_parcial_ate_ultimo_pregao": "retorno até o último pregão de série encerrada no mês sem destino (nunca certificado)",
+    "cob_quantidade_comprovada_min": "menor cobertura de quantidade comprovada no ano", "cob_quantidade_comprovada_media": "média da cobertura de quantidade comprovada no ano",
+    "categoria_ancora": "categoria de reconciliação da âncora da posição", "exposicao_media_na_carteira_mes": "média, por carteira-mês, da soma dos pesos relativos da categoria",
+    "exposicao_max_na_carteira_mes": "máximo, por carteira-mês, da soma dos pesos relativos da categoria", "empresas_distintas": "empresas distintas no cenário", "setores_distintos": "setores distintos no cenário",
+    "tipo_de_filtro": "referência, pré-formação, ponderação ou mensal pós-classificação", "meses_alternativa": "meses com as seis carteiras na alternativa", "meses_principal": "meses com as seis carteiras na principal",
+    "obrigatorio": "requisito obrigatório (não atendido interrompe a execução)", "meses_dif_maior_1pp": "meses com diferença > 1 p.p.", "ticker_formacao": "ticker da posição na formação",
+    "ticker_corrente": "ticker no fim do mês (pode mudar por sucessão sem mudar a posição)", "categoria_retorno": "identico, alterado, recuperado, perdido, ausente_nas_duas, so_na_v23, so_na_v25",
+    "nas_duas": "classificável nas duas versões", "p24": "carteira na v2.4", "comparacao": "comparação", "mediana_abs_ln": "mediana de |ln|", "p90_abs_ln": "percentil 90 de |ln|",
+    "n_abs_ln_maior_5pct": "|ln| > 5%", "n_abs_ln_maior_20pct": "|ln| > 20%", "n_abs_ln_maior_50pct": "|ln| > 50%", "peso_so_na_v23": "peso só na v2.3", "peso_so_na_v25": "peso só na v2.5", "maior_dif_abs": "maior diferença absoluta",
+}
+PADROES24 = [
+    (r"^(n_mov_nao_comprovados|mov_nao_comprovado_mais_antigo|tipos_mov_nao_comprovados|circ_reconstruida|recon_categoria)_(ON|PN)$",
+     {"n_mov_nao_comprovados": "movimentos entre a âncora e a data ainda não comprovados na data de informação", "mov_nao_comprovado_mais_antigo": "data do movimento não comprovado mais antigo",
+      "tipos_mov_nao_comprovados": "tipos dos movimentos não comprovados", "circ_reconstruida": "circulação com a quantidade reconstruída", "recon_categoria": "categoria de reconciliação (em unidades) da âncora"}),
+    (r"^n_medio_(SL|SM|SH|BL|BM|BH)$", "número médio de posições na carteira"),
+    (r"^(SMB|HML)_(principal_todos|principal_mesmos_meses|alternativa|efeito_janela|efeito_composicao|corr_com_principal_mesmos_meses)$",
+     {"principal_todos": "média na principal (todos os meses)", "principal_mesmos_meses": "média na principal nos meses da alternativa", "alternativa": "média na alternativa",
+      "efeito_janela": "efeito de janela (principal nos meses da alternativa − principal em todos)", "efeito_composicao": "efeito de composição (alternativa − principal nos mesmos meses)",
+      "corr_com_principal_mesmos_meses": "correlação com a principal nos mesmos meses"}),
+]
+
+
+# ---------------- colunas novas da v2.5 (base mestre, inventário, lacunas, painel amplo, regressões individuais, recuperações) ----------------
+EXTRA25 = {
+    # inventário COTAHIST (campos originais do parquet 010, preservados) e base mestre
+    "bdi_code": "código BDI da COTAHIST (original)", "market_type_code": "tipo de mercado da COTAHIST (TPMERC; 010 = vista)", "share_spec": "especificação do papel na COTAHIST (ON, PN, UNT, DR...)",
+    "short_name": "nome resumido do emissor na COTAHIST", "open": "preço de abertura (COTAHIST, bruto)", "high": "preço máximo (COTAHIST, bruto)", "low": "preço mínimo (COTAHIST, bruto)",
+    "average": "preço médio (COTAHIST, bruto)", "close_raw": "preço de fechamento bruto da COTAHIST (antes do fator de cotação)", "quote_factor": "fator de cotação da COTAHIST (preço por lote)",
+    "trades_count": "número de negócios no dia (COTAHIST)", "quantity": "quantidade de títulos negociados no dia (COTAHIST)", "volume": "volume financeiro do dia em R$ (COTAHIST)",
+    "dist_number": "número de distribuição do papel na COTAHIST (muda a cada evento ou provento)", "source_file": "arquivo de origem (COTAHIST)", "source_line": "linha no arquivo de origem",
+    "tipo_isin": "tipo do instrumento pelo ISIN (posições 7 a 9)", "tipo_instrumento": "tipo de instrumento (acao, unit, bdr, direito_subscricao, recibo_subscricao, bonus_subscricao, outro)",
+    "classe_isin": "classe derivada do ISIN e da especificação", "negociacao_identificada": "linha é negociação identificada (def. 1: ação ou unit de emissor da amostra, mercado 010, qualquer BDI)",
+    "na_janela": "data entre jul/2011 e jun/2026", "bdi_na_base_v2": "BDI aceito pelos filtros da base v2", "na_base_v24": "a linha (ticker, data) já estava na base da v2.4",
+    "linha_duplicada_outro_bdi": "mesmo ticker e data em outro BDI (contada uma vez)", "dias_com_negociacao": "pregões com negociação identificada no mês", "classes": "classes negociadas no mês",
+    "todas_na_base_v24": "todas as negociações do mês já estavam na base da v2.4", "mes_anterior_com_preco": "último mês anterior com preço da mesma classe",
+    "tipo_intervalo": "tipo do intervalo do retorno: mensal (início no mês anterior), parcial_inicio, parcial_fim, plurimensal (hiato) ou sem_negociacao",
+    "abertura": "preço de abertura", "maxima": "preço máximo", "minima": "preço mínimo", "negocios": "número de negócios", "quantidade": "quantidade negociada",
+    "razao_evento_dia": "razão do evento em ações aplicada no dia (novas por antiga)", "evento_dia": "evento em ações do dia", "fator_ajuste": "fator acumulado de ajuste por eventos (base v2)",
+    "fechamento_ajustado": "fechamento ajustado por eventos (base v2)", "acoes_circulacao_classe": "ações em circulação da classe (base v2, diagnóstico)", "mktcap_classe": "valor de mercado da classe (base v2, diagnóstico)",
+    "marca_acoes": "marca da origem da quantidade de ações (base v2)", "marca_tesouraria": "marca da origem da tesouraria (base v2)", "marca_bdi": "marca do BDI (base v2)",
+    "recuperado_por": "intervenção da v2.5 que trouxe a linha para a base mestre (bdi_35_unit, ticker_mapeado, sucessao_bdr); nulo = já estava na base",
+    # lacunas e viabilidade
+    "situacao": "situação da linha do inventário diante da base (na_base_desde_a_v24, recuperada_na_v25, falha_coleta, fora_do_escopo_tipo_instrumento, duplicata_do_dia_em_outro_bdi)",
+    "linhas": "número de linhas", "causa_detalhada": "causa detalhada da ausência de retorno mensal", "pregoes_negociados": "pregões com negociação identificada da empresa no mês",
+    "potencialmente_calculavel": "intervalo mensal potencialmente calculável (def. 2: preço no mês e no mês anterior, mesma classe)", "primeiro_pregao_empresa": "primeiro pregão da empresa no inventário",
+    "ultimo_pregao_empresa": "último pregão da empresa no inventário", "empresa_meses": "empresas-mês", "meta": "meta pré-registrada", "denominador": "denominador (inventário)",
+    "numerador": "numerador", "fracao": "numerador / denominador", "alvo": "alvo pré-registrado",
+    # painel amplo
+    "classe_raiz": "classe do instrumento raiz da cadeia", "data_inicio": "início do intervalo do retorno (último pregão anterior; exclusivo)", "data_fim": "fim do intervalo do retorno (último pregão do mês)",
+    "pregoes_de_mercado_no_intervalo": "pregões do mercado em (data_inicio, data_fim]", "ret": "retorno total do intervalo (convenção patrimônio); nulo = não observado",
+    "Rf_int": "taxa livre de risco do NEFIN composta no MESMO intervalo", "Mkt_int": "excesso do mercado (NEFIN) composto no mesmo intervalo", "SMB_int": "SMB (NEFIN) composto no mesmo intervalo",
+    "HML_int": "HML (NEFIN) composto no mesmo intervalo", "observacao_mensal_valida": "intervalo mensal com retorno e fatores do intervalo (entra nas regressões principais)",
+    "fonte_retorno_painel_amplo": "origem do retorno quando difere da 2x3 (mercado diário em mês de política de OPA)", "status_mes_2x3": "status do mês na etapa 2x3 quando o painel amplo usa o mercado",
+    "cadeia_em_instrumento_de_outra_empresa": "no início do mês a cadeia já detinha papel de OUTRA empresa (após incorporação): fora do painel por empresa",
+    "ano_vigencia": "ano de vigência (jul/t a jun/t+1)", "criterio": "critério de escolha da classe representativa", "volume_criterio": "volume usado no critério",
+    # regressões individuais e Fama-MacBeth
+    "ativo": "empresa (company_id) ou cadeia (instrumento_raiz), conforme a amostra", "T": "meses usados na regressão", "T_menor_que_24": "T < 24 (rotulado; não apaga linhas)",
+    "estimada": "regressão estimada (T > parâmetros + 2 e matriz inversível)", "T_mediano": "T mediano", "ativos": "número de ativos", "subconjunto": "subconjunto de ativos (todas; T>=24)",
+    "alfa_medio": "média dos alfas", "alfa_mediano": "mediana dos alfas", "abs_alfa_medio": "média do |alfa|", "fracao_abs_t_alfa_maior_2": "fração dos ativos com |t HAC do alfa| > 2 (descritivo)",
+    "r2_ajustado_mediano": "mediana do R² ajustado", "beta_mkt_medio": "média do beta de mercado", "coeficiente": "coeficiente do segundo passo", "meses": "meses",
+    "t_fama_macbeth": "t de Fama-MacBeth (média / (desvio / raiz de n))", "t_newey_west_lag4": "t de Newey-West (lag 4) da série de coeficientes", "ativos_medios_por_mes": "ativos médios por cross-section",
+    "acrescentado_na_v2_5": "análise acrescentada na v2.5 (pré-registrada no PLANO_V2_5.md)", "mes_indice": "índice do mês (ano*12 + mês)", "n_ativos": "ativos na cross-section",
+    # cobertura
+    "negociacoes_inventario": "negociações identificadas no inventário (denominador)", "negociacoes_base_mestre": "negociações do inventário presentes na base mestre",
+    "empresa_meses_negociados": "empresas-mês com negociação identificada", "intervalos_calculaveis": "intervalos mensais potencialmente calculáveis (denominador)",
+    "intervalos_com_retorno_mensal": "intervalos calculáveis com retorno mensal no painel amplo", "meses_com_retorno_mensal": "meses com retorno mensal (inclui pontes de sucessão)",
+    "meses_so_parcial_ou_plurimensal": "meses só com retorno parcial ou plurimensal", "meses_negociados_retorno_pendente": "meses negociados com retorno pendente",
+    "eventos_detectados": "inícios de marca ex (B, G, X, D, J, R) na COTAHIST", "eventos_verificados": "eventos detectados com retorno do dia calculado sem pendência",
+    "subscricoes_detectadas_valor_nao_incorporado": "marcas de subscrição (S): valor do direito não entra no retorno principal", "meses_na_subamostra_2x3": "empresas-mês na variante principal 2x3",
+    "cobertura_negociacoes": "negociações na base mestre / inventário", "cobertura_intervalos": "intervalos com retorno mensal / calculáveis", "cobertura_eventos": "eventos verificados / detectados",
+    "fracao_meses_negociados_na_2x3": "meses na 2x3 / meses negociados",
+    # recuperações e fila documental
+    "certificacao_recuperada": "retorno total certificado na v2.5 e não na v2.4", "caso": "caso da curadoria", "data_referencia": "data de referência do caso", "regra": "regra aplicada (eA5)",
+    "documentos": "documentos locais (caminhos)", "qualidade": "verificado (documento com sha256), aproximado (motivo) ou não aplicado", "referencia": "mês ou data de referência",
+    "empresa_meses_negociados_sem_retorno_na_empresa": "exposição: empresas-mês negociados sem retorno mensal na empresa", "peso_so_na_v24": "peso só na v2.4",
+    "sha256": "sha256 do(s) documento(s) (separados por ' | ')",
+}
+
+
+# ---------------- colunas novas da v2.6 (integração com o MarketData) ----------------
+EXTRA26 = {
+    # acervo e mapa de módulos
+    "projeto": "projeto onde está o arquivo (Trabalho em Grupo = MarketData; Trabalho Fama 3 Fatores = cópias do FF3)", "caminho": "caminho relativo à raiz do projeto", "arquivo": "nome do arquivo",
+    "bytes": "tamanho em bytes", "mtime": "data de modificação do arquivo (ns)", "acesso": "ok ou sem_permissao", "usado_pelo_ff3": "o sha256 do arquivo aparece como insumo em algum manifesto das versões do FF3",
+    "versoes_ff3_que_usam": "versões do FF3 cujos manifestos registram o arquivo (pelo hash)", "hashes_no_grupo": "hashes distintos no mesmo (tipo, ano)", "copias_mesmo_hash": "cópias com o mesmo hash",
+    "relacao_no_grupo": "única, cópia idêntica ou versão divergente (mesmo tipo e ano, hash diferente)", "arquivo_a": "cópia mais antiga comparada", "arquivo_b_mais_recente": "cópia mais recente comparada",
+    "membro": "arquivo CSV dentro do zip (ou o conteúdo do CSV)", "linhas_a": "registros na cópia A", "linhas_b": "registros na cópia B", "so_em_a": "registros só na cópia A",
+    "so_em_b": "registros só na cópia B", "em_ambos": "registros nas duas cópias", "modulo": "arquivo do pacote marketdata", "descricao": "primeira linha do docstring do módulo",
+    "uso_na_v2_6": "como o módulo foi usado (reaproveitado, referência, conferência) ou por que não",
+    # COTAHIST de todos os mercados (campos do parser do MarketData)
+    "date": "data do pregão (COTAHIST)", "option_indicator": "indicador de opção (COTAHIST)", "market_type": "nome do mercado (COTAHIST)", "term_days": "prazo em dias do mercado a termo",
+    "currency": "moeda de referência", "best_bid": "melhor oferta de compra", "best_ask": "melhor oferta de venda", "strike_price": "preço de exercício (opções)",
+    "strike_price_points": "preço de exercício em pontos", "expiration_date": "vencimento (opções/termo)", "source": "fonte (B3_COTAHIST)", "close_per_unit": "fechamento por unidade (fechamento bruto / fator de cotação)",
+    "price_basis": "base do preço (sem ajuste)", "source_sha256": "sha256 do zip oficial de origem", "zip": "zip oficial da COTAHIST", "sha256_zip": "sha256 do zip",
+    "linhas_010_parser": "linhas do mercado 010 lidas pelo parser do MarketData", "linhas_010_parquet_usado": "linhas do mercado 010 no parquet usado até a v2.5",
+    "conteudo_identico": "hash de conteúdo idêntico entre o 010 do parser e o parquet usado", "linhas_017": "linhas do mercado 017 (leilão)", "linhas_020": "linhas do mercado 020 (fracionário)",
+    "ticker_negociado": "código negociado na COTAHIST (fracionário com sufixo F; leilão com sufixo L)", "mercado": "mercado da linha (vista_010, leilao_017, fracionario_020)",
+    "duplicata_bdi_no_010": "linha do 010 que repete o ticker e o dia em outro BDI", "mercado_do_preco": "mercado do preço da linha (vista_010, leilao_017, fracionario_020)",
+    "preco_usado_no_retorno": "o preço entra no cálculo do retorno (010 sempre; 017/020 só em ticker-mês sem negócio no 010)",
+    "retorno_com_preco_fora_do_010": "retorno do dia calculado com preço do fracionário ou do leilão (no dia ou no anterior)",
+    "dias_com_preco_fora_do_010": "dias do mês com retorno calculado com preço fora do 010", "volume_rs_mes_010": "volume do mês no mercado à vista (010)",
+    # versões documentais
+    "documentos_com_mais_de_uma_versao_no_indice": "documentos com mais de uma versão listada no índice do arquivo anual", "documentos_com_mais_de_uma_versao_com_valores": "documentos com valores de mais de uma versão",
+    "tem_composicao_capital": "o arquivo anual traz a composição do capital", "id_doc": "número sequencial do documento na CVM (ENET)", "no_indice_cvm": "o documento está no índice de versões DFP/ITR",
+    "na_amostra": "empresa da amostra do FF3", "doc": "tipo de documento (DFP, ITR)", "ultima_versao_do_documento": "maior versão do documento no índice", "data_entrega": "data de entrega da versão (DT_RECEB)",
+    "no_cache_enet_do_ff3": "o documento já está no cache ENET do FF3 (ff3_v2_1/fontes/cvm_enet)", "pacote_identico_ao_do_ff3": "mesmo sha256 do pacote no cache do FF3",
+    "leitura": "resultado da leitura do pacote com o leitor ENET do FF3", "formato": "formato do pacote ENET (antigo/novo)", "escala_codigo": "código de escala do documento (1 = unidade, 2 = mil)",
+    "pl_consolidado_documento": "PL consolidado (conta 2.03) no documento", "pl_individual_documento": "PL individual (conta 2.03) no documento",
+    "entregue_ate_a_formacao_seguinte": "entregue até 30/jun do ano seguinte à data de referência",
+    # identidades
+    "Valor_Mobiliario": "tipo de valor mobiliário (FCA, original)", "Mercado": "mercado de negociação (FCA, original)", "inicio_neg": "início de negociação (FCA)", "fim_neg": "fim de negociação (FCA)",
+    "data_ref_fca": "data de referência do FCA", "ano_fca": "ano do arquivo FCA", "arquivo_fca": "arquivo FCA de origem", "incluido": "empresa incluída na amostra do FF3",
+    "company_id_ff3": "empresa do instrumento no FF3", "fca_de": "início do período em que o FCA atribui o ticker ao CNPJ", "fca_ate": "fim do período em que o FCA atribui o ticker ao CNPJ",
+    "primeiro_fca": "primeiro ano do FCA com o ticker", "ultimo_fca": "último ano do FCA com o ticker",
+    # conferência com o MarketData
+    "serie": "série de retorno total do MarketData (pasta serie_b3_*)", "ret_marketdata": "retorno total do dia na série do MarketData (exp(log_gross) − 1)", "dif": "|retorno MarketData − retorno FF3|",
+    "ratio_event": "evento de quantidade no dia (MarketData)", "cash_event": "provento em dinheiro no dia (MarketData)", "break_reason": "motivo de quebra da série (MarketData)",
+    # ganho
+    "metrica": "métrica comparada", "v2_5": "valor na v2.5", "v2_6": "valor na v2.6", "ganho": "v2.6 − v2.5", "sentido": "ganho, perda ou alterado", "ret25": "retorno na v2.5",
+    "pf25": "carteira 2x3 na v2.5", "pf26": "carteira 2x3 na v2.6", "peso_so_na_v26": "peso só na v2.6",
+    # complemento aproximado (fracionário/leilão)
+    "mes_sem_negocio_no_010": "ticker-mês sem nenhum negócio no mercado à vista (só 017/020): base do complemento aproximado",
+    "preco_inicio": "preço no início do intervalo", "mercado_inicio": "mercado do preço inicial", "preco_fim": "preço no fim do intervalo", "mercado_fim": "mercado do preço final",
+    "razao_eventos": "produto das razões dos eventos em ações com data ex no intervalo", "eventos": "eventos em ações no intervalo", "proventos": "proventos em dinheiro por ação com data com no intervalo",
+    "Rm_int": "retorno do mercado (NEFIN) composto no mesmo intervalo", "observacao_mensal_valida_aproximada": "observação mensal APROXIMADA válida (intervalo mensal, retorno e fatores do intervalo)",
+}
+
+
+# v2.7: rodada de fechamento (itens 1 a 6 do pedido da v2.7)
+EXTRA27 = {
+    "alterada": "classe representativa diferente entre v2.6 e v2.7 no empresa-ano", "raiz_v26": "cadeia (instrumento_raiz) da v2.6", "raiz_v27": "cadeia (instrumento_raiz) da v2.7",
+    "ret_v26": "retorno na v2.6", "ano_de_vigencia_na_janela": "ano de vigência (jul/t a jun/t+1) dentro de jul/2011–jun/2026",
+    "cadeias_candidatas": "cadeias da empresa presentes no ano de vigência", "cadeias_com_negocio_010_no_ano": "cadeias com negócio no mercado à vista (010) no ano de vigência",
+    "cadeias_no_dia_decisao": "cadeias da empresa negociadas no 010 no dia da decisão", "data_decisao_estreia": "primeiro pregão 010 da empresa no ano de vigência (decisão da estreia, v2.7)",
+    "classe_alterada_pela_regra_causal": "a regra causal (v2.7) escolhe cadeia diferente da regra do volume do próprio ano (v2.6)",
+    "escolha_entre_cadeias_negociadas": "mais de uma cadeia negociou no 010 no ano (a regra de estreia decide algo)",
+    "instrumento_raiz_regra_v26": "cadeia escolhida pela regra da v2.6 (volume do próprio ano: informação futura)", "ticker_raiz_regra_v26": "ticker da cadeia escolhida pela regra da v2.6",
+    "cadeias_com_o_papel_no_mes": "cadeias da empresa que detêm o papel no mês", "casamento_eventos": "como eventos/proventos casaram: classe exata ou espécie PN com classe preferencial única",
+    "classe_representativa": "o candidato está na cadeia da classe representativa do ano de vigência", "controles_economicos_atendidos": "nenhuma falha de controle econômico no intervalo",
+    "falhas_de_controle": "controles econômicos não atendidos no intervalo (distribuição, marcas B/G, D/J/R, X, provento >= preço)",
+    "instrumento_sem_cadeia_no_mes": "o papel não está em nenhuma cadeia do painel amplo no mês", "marcas_no_intervalo": "marcas ex da COTAHIST nos negócios do papel em (início, fim]",
+    "n_proventos": "proventos casados no intervalo", "principal_valido_na_cadeia": "a cadeia tem observação mensal principal válida no mês",
+    "tipo_intervalo_principal": "tipo do intervalo da cadeia no painel principal", "candidatos": "candidatos do complemento (instrumentos) no empresa-mês",
+    "componente": "componente do ganho (ordem fixa; um por empresa-mês)", "eventos_casados": "eventos em ações casados nos candidatos", "proventos_casados": "proventos casados nos candidatos",
+    "falhas": "falhas de controle dos candidatos", "tickers_candidatos": "tickers dos candidatos", "comparacoes": "intervalos comparados",
+    "construcao": "data de construção da série (sufixo da pasta)", "dentro_do_calculavel": "empresas-mês do indicador que também têm intervalo calculável",
+    "desvio": "desvio-padrão da série de coeficientes mensais", "ep_fama_macbeth": "erro-padrão de Fama-MacBeth (desvio/sqrt(T))",
+    "ep_newey_west_lag4": "erro-padrão Newey-West (Bartlett, lag 4, distância de calendário) da média", "lacunas_de_calendario": "meses ausentes entre o primeiro e o último mês da série",
+    "pares_nw_omitidos": "pares (m, m−l) sem o mês m−l na série (inclui os anteriores ao primeiro mês)", "ordenacao_e_nw_por_calendario_v2_7": "série ordenada por calendário e Bartlett pela distância de calendário (v2.7)",
+    "dias_corridos_min": "menor duração do intervalo (dias corridos de data_inicio a data_fim)", "dias_corridos_max": "maior duração do intervalo (dias corridos)",
+    "dias_corridos_mediano": "duração mediana do intervalo (dias corridos)", "dias_corridos_mediano_dos_ativos": "mediana, entre ativos, da duração mediana dos intervalos",
+    "dias_corridos_p05": "percentil 5 da duração (dias corridos)", "dias_corridos_p95": "percentil 95 da duração (dias corridos)", "observacoes": "observações da amostra",
+    "tipos_de_intervalo": "tipos de intervalo da amostra e contagens", "unidade_do_alfa": "unidade do alfa: por intervalo mensal ou por intervalo de duração variável (não equivalentes)",
+    "dias_ff3": "dias do FF3 no intervalo comparado", "dias_marketdata": "dias do MarketData no intervalo comparado", "dias_so_ff3": "dias só no FF3 no intervalo", "dias_so_marketdata": "dias só no MarketData no intervalo",
+    "dif_ajustado": "|MarketData − retorno ajustado do FF3| no intervalo", "evento_ff3": "evento em ações no FF3 no intervalo", "evento_marketdata": "evento em ações no MarketData no intervalo",
+    "fechamento_ff3": "fechamento do FF3 no fim do intervalo", "fechamento_marketdata": "fechamento bruto do MarketData no fim do intervalo", "isin_ff": "ISIN do FF3 no fim do intervalo", "isin_md": "ISIN do MarketData no fim do intervalo",
+    "provento_ff3": "proventos por ação do FF3 no intervalo", "provento_marketdata": "proventos por ação do MarketData no intervalo", "razao_ff3": "produto das razões de evento do FF3 no intervalo",
+    "razao_marketdata": "produto das razões de evento do MarketData no intervalo", "ret_ff3": "retorno do FF3 (patrimônio) composto no intervalo", "ret_ff3_ajustado": "retorno ajustado do FF3 composto no intervalo",
+    "janela": "janela principal (fim do intervalo em jul/2011–jun/2026) ou histórico ampliado", "janela_composta": "intervalo com mais de um dia em algum lado",
+    "duplicatas_identicas_removidas": "linhas idênticas repetidas removidas da série", "linhas_conflitantes_removidas": "linhas do mesmo ticker-dia com conteúdo diferente na série (fora)",
+    "linhas_substituidas_por_serie_mais_recente": "linhas substituídas pela referência de série mais recente", "linhas_usadas": "linhas usadas como referência",
+    "intervalos_compostos": "intervalos com mais de um dia em algum lado", "fim_v26": "fim do intervalo na v2.6", "fim_v27": "fim do intervalo na v2.7", "ini_v26": "início do intervalo na v2.6",
+    "ini_v27": "início do intervalo na v2.7", "valida_v26": "observação aproximada válida na v2.6", "valida_v27": "observação aproximada válida na v2.7",
+    "medida": "indicador, componente ou união", "negociado": "empresa-mês com negociação identificada (qualquer mercado)", "intervalo_calculavel": "empresa-mês com intervalo mensal calculável (denominador)",
+    "disponivel_qualquer_cadeia": "observação mensal válida em alguma cadeia ligada à empresa", "disponivel_instrumento_proprio": "observação mensal válida em cadeia com papel da própria empresa",
+    "utilizado_classe_representativa": "observação mensal válida na classe representativa", "utilizado_com_complemento": "representativa ou complemento aproximado da representativa",
+    "aproximado_classe_representativa": "complemento aproximado válido na classe representativa", "aproximado_controlado_representativa": "idem, com controles econômicos atendidos",
+    "aproximado_qualquer_instrumento": "complemento aproximado válido em algum instrumento da empresa", "aproximado_controlado_qualquer_instrumento": "idem, com controles econômicos atendidos",
+    "parcial_classe_representativa": "intervalo parcial com retorno na representativa", "plurimensal_classe_representativa": "intervalo plurimensal com retorno na representativa",
+    "parcial_instrumento_proprio": "intervalo parcial com retorno em cadeia própria", "plurimensal_instrumento_proprio": "intervalo plurimensal com retorno em cadeia própria",
+    "sobreposicao_aproximado_rep_e_principal_outra_classe": "aproximado da representativa e principal válido em outra classe própria (sobreposição; não somada)",
+    "sobreposicao_aproximado_e_principal_outra_classe": "aproximado em algum instrumento e principal em outra classe própria, sem principal na representativa (sobreposição)",
+    "t_fm_v26": "t de Fama-MacBeth na v2.6", "t_fm_v27": "t de Fama-MacBeth na v2.7", "t_nw_v26": "t Newey-West na v2.6 (meses fora de ordem)", "t_nw_v27": "t Newey-West na v2.7 (ordem de calendário)",
+    "pf_v26": "carteira 2x3 na v2.6", "pf_v27": "carteira 2x3 na v2.7", "v2_7": "valor na v2.7", "peso_so_na_v27": "peso só na v2.7",
+}
+
+
+# v2.8: achados da auditoria da v2.7 (R1-R7)
+EXTRA28 = {
+    "_bar_ant": "pregão anterior do papel (início do intervalo do pregão)", "q_data_com": "quantidade vigente na data com, por ação do início do intervalo (produto das razões com data ex em (início, data com])",
+    "provento": "provento declarado por ação", "provento_equivalente": "provento x quantidade vigente na data com (caixa por ação do início)",
+    "provento_equivalente_por_acao_inicial": "caixa do pregão por ação do pregão anterior: proventos pagos sobre a quantidade vigente na data com (R1)",
+    "proventos_equivalentes_no_mes": "soma no mês do caixa equivalente por ação do pregão anterior", "proventos_declarados": "soma dos proventos declarados por ação no intervalo (sem ajuste de quantidade)",
+    "casamento": "como o registro casou com a classe (classe exata ou espécie PN com classe única)",
+    "antes_da_decisao_representante": "intervalo iniciado antes da escolha da representante do ano (R4)", "apos_extincao_documentada": "fim do intervalo depois da extinção documentada do papel (R3)",
+    "apos_opa": "intervalo iniciado depois do leilão de OPA (retorno de mercado do remanescente)", "data_extincao_documentada": "data documentada em que o papel deixa de existir (destino, resgate)",
+    "negocio_apos_data_cancelamento_cvm_informativo": "fim do intervalo depois da data de cancelamento na CVM (informativo; não decide)",
+    "aproximado_representante": "complemento aproximado válido da classe representativa", "aproximado_representante_controlado": "idem, com controles econômicos atendidos",
+    "aproximado_qualquer_instrumento_controlado": "complemento aproximado válido em algum papel da empresa, com controles atendidos",
+    "parcial_representante": "intervalo parcial com retorno na representante", "plurimensal_representante": "intervalo plurimensal com retorno na representante",
+    "sem_intervalo_preco_unico": "mês com um único preço na cadeia (sem intervalo calculável; R2)", "utilizado_principal_representante": "observação mensal válida da classe representativa (efetivo)",
+    "retorno_patrimonial_verificado_representante": "retorno patrimonial verificado da classe representante, depois da revisão R6 — v2.11 (antes: retorno_total_certificado_representante)", "certificacao_suspensa_por_divergencia": "certificação suspensa por divergência sem valor comprovado (R6)",
+    "certificacao_suspensa": "certificação suspensa: certificada e sem valor documentalmente comprovado", "negociado_no_010": "empresa-mês com negócio no mercado à vista",
+    "causa_ausencia": "causa da ausência de retorno principal da representante", "natureza": "efetiva, efetiva na sensibilidade, potencial ou base",
+    "base": "base da observação (painel por empresa ou complemento da representante)", "comuns": "observações nas duas versões", "comuns_com_valor_alterado": "comuns com retorno ou fator diferente",
+    "retiradas": "observações só na v2.7", "novas": "observações só na v2.8", "etapa": "etapa da decomposição (A: v2.7; B: comuns com valores v2.7; C: comuns com valores v2.8; D: v2.8)",
+    "diferenca": f"{_R} − {_R_ANT}", f"{_COL_ANT}": f"valor na {_R_ANT}", f"valida_{_TAG_ANT}": f"observação válida na {_R_ANT}", f"t_nw_{_TAG_ANT}": f"t Newey-West na {_R_ANT}", f"peso_so_na_{_TAG_ANT}": f"peso só na {_R_ANT}",
+    "controles_v27": "controles econômicos atendidos na v2.7", "utilizacao": "utilização do candidato: complemento da representante, outra classe, antes da decisão, após extinção, principal já válido",
+    "utilizacao_v28_do_papel_v27": "utilização na v2.8 do papel que a v2.7 usava", "criterio_representante": "critério da representante do ano", "data_decisao": "data da decisão da representante (d_y)",
+    "ultimo_negocio_ate_decisao": "último negócio da cadeia representante até a decisão (L_y)", "escolha_conhecida_no_inicio": "o intervalo começa com a representante já escolhida (R4)",
+    "papel_da_representante": "o papel pertence à cadeia representante na vigência (identidade + sucessões)", "principal_valido_na_representante": "a representante tem observação principal válida no mês",
+    "rep_raiz": "cadeia (instrumento_raiz) da representante do ano", "entrada": "início da vigência do papel na cadeia", "saida": "fim da vigência do papel na cadeia (primeiro pregão do sucessor)",
+    "intervalos_com_retorno_ou_complemento": "intervalos calculáveis com principal ou complemento da representante",
+    "causa_identificada": "o que o cálculo mostra como origem da divergência", "evidencia_do_valor_ff3": "evidência do valor do FF3: documento arquivado que confere, fonte oficial estruturada ou inferido",
+    "valor_documentalmente_comprovado": "o valor do FF3 tem comprovação documental (R6)", "documento_arquivado": "documento arquivado do papel no período", "documento_arquivado_sha256": "sha256 do documento arquivado",
+    "documento_confere_valor_ff3": "razão ou provento do documento igual ao do FF3 (diferença < 1%)", "evento_inferido_ff3": "evento do FF3 inferido por salto de preço no intervalo",
+    "fonte_evento_ff3": "fontes dos eventos do FF3 no intervalo", "tipo_provento_ff3": "tipos dos proventos do FF3 no intervalo", "provento_declarado_ff3": "proventos declarados do FF3 no intervalo",
+}
+
+
+EXTRA29 = {
+    "data_preco_ex": "data do preço da classe subscrita usado no valor do direito (primeiro pregão em/depois da data ex, até 10 dias)",
+    "aceito_pela_regra_r5": "linha aceita pela regra R5 (documento com sha256, trecho conferido e razão/data conforme o resultado)",
+    "aplicacao": "o que foi aplicado no diário pela regra R5", "beta_mkt_contemporaneo": "beta do Mkt de t no modelo de Dimson (soma menos o defasado)",
+    "beta_mkt_defasado": "beta do Mkt de t−1 no modelo de Dimson", "caminho_local": "arquivo do documento arquivado (relativo à pasta da curadoria)",
+    "carteira_nefin": "carteira equiponderada por tercil publicada pelo NEFIN comparada à perna", "classes_ponderadas": "classes com observação e peso no mês (empresa ponderada por valor)",
+    "conferencia": "resultado da conferência do trecho literal contra o documento (conferir_trechos_v29.py)", f"controles_{_TAG_ANT}": f"controles econômicos atendidos na {_R_ANT}",
+    "correlacao": "correlação de Pearson dos retornos mensais (nosso x NEFIN)", "data_de_leilao_de_opa_documentado": "o negócio do 017 foi na data do leilão de OPA documentado do instrumento (R4)",
+    "data_ex_documentada": "data ex dada pelo documento", "desvio_da_diferenca": "desvio-padrão da diferença mensal (nosso − NEFIN)", "desvio_nefin": "desvio-padrão do fator do NEFIN",
+    "desvio_nosso": "desvio-padrão do nosso fator", "dias_marca_C_nao_interpretada": "dias do mês com marca C sem distribuição registrada ou com destino sem valor (R1)",
+    "dias_marca_S_nao_interpretada": "dias do mês com marca S sem termos de subscrição da B3 ou sem preço da classe subscrita (R3)",
+    "diferenca_media": "média da diferença mensal (nosso − NEFIN)", "documento_data_entrega": "data de entrega do documento à CVM", "documento_tipo": "tipo do documento oficial",
+    "documento_titulo": "título do documento oficial", "ep_shanken": "erro-padrão de Fama-MacBeth multiplicado por raiz(1 + c) (Shanken)",
+    "ep_shanken_completo": "erro-padrão de Shanken com o termo aditivo Σf_jj/T nos prêmios dos fatores", "isin_subscrito": "ISIN da classe emitida na subscrição (B3)",
+    "marca_S_nao_interpretada": "início de marca S sem termos de subscrição da B3 ou sem preço da classe subscrita", "media_nossa": "média do nosso retorno mensal",
+    "nefin": "valor do NEFIN no mês", "nosso": "nosso valor no mês", "percentual": "percentual de subscrição por ação antiga (B3)", "perna": "perna do fator: S, B, H ou L",
+    f"peso_so_na_{_TAG}": f"peso só na {_R}", "preco_ex": "primeiro preço observado da classe subscrita a partir da data ex", "preco_subscricao": "preço de emissão por ação na subscrição (B3)",
+    "razao_inferida": "razão inferida por salto de preço", "regra_ff3_v29": "regra correspondente na nossa construção (v2.9)",
+    "resultado_documental_v29": "resultado documental do evento inferido (R5): confirma, diverge ou sem_evento", "ret_com_direitos": "retorno diário com o valor teórico dos direitos de subscrição (R3)",
+    "ret_m_com_direitos": "retorno mensal com o valor teórico dos direitos de subscrição (R3)",
+    "retorno_com_direitos_verificado": "retorno com o valor TEÓRICO dos direitos verificado: patrimonial verificado, marca S interpretada e retorno com direitos observado — v2.11 (antes: retorno_total_com_direitos_certificado)", "shanken_c": "c = λ'Σf⁻¹λ (correção de Shanken)",
+    "subscricoes_no_dia": "subscrições da B3 ligadas ao pregão (primeiro pregão depois da data com)", "subscricoes_no_mes": "subscrições da B3 ligadas aos pregões do mês",
+    f"t_nw_{_TAG}": f"t Newey-West na {_R}", "t_shanken": "média / erro-padrão de Shanken", "t_shanken_completo": "média / erro-padrão de Shanken completo", "tipo_evento": "tipo do evento documentado",
+    "trecho_literal": "trecho literal do documento", "url": "endereço do documento", f"utilizacao_{_TAG}_do_papel_{_TAG_ANT}": f"utilização na {_R} do papel usado na {_R_ANT}",
+    f"{_COL}": f"valor na {_R}", f"valida_{_TAG}": f"observação válida na {_R}", "valor_direito_por_acao": "valor teórico do direito por ação antiga: (percentual/100) x max(P_ex − preço de subscrição, 0)",
+    "valor_direitos_subscricao_por_acao": "valor teórico dos direitos de subscrição por ação no pregão (R3)",
+}
+
+
+EXTRA210 = {
+    "base_valor_documentado": "base do valor documentado da entrega (laudo, valor contábil da parcela cindida, restituição de capital) — v2.10, P3",
+    "dias_entrega_sem_valor_observavel": "dias do mês com entrega de ativo sem preço observável (retorno principal nulo) — v2.10, P3",
+    "fonte_termos": "origem dos termos da subscrição: b3_estruturado (supplement da B3) ou documento_cvm_v210 (documento da CVM com trecho conferido) — v2.10, P2",
+    "ja_no_razao": "o evento documentado já estava no razão de eventos por outra fonte (mesma razão a até 10 dias; não duplicado) — v2.10, P4",
+    "lote": "lote da busca documental de onde vem a linha (recuperacoes_v29 ou recuperacoes_v210)",
+    "ret_m_entrega_valor_documentado": "retorno mensal ALTERNATIVO (aproximado) com a entrega sem preço observável pelo valor documentado; igual ao patrimonial nos demais meses — v2.10, P3",
+    "ret_patrimonio_entrega_valor_documentado": "retorno diário ALTERNATIVO (aproximado) com a entrega sem preço observável pelo valor documentado; igual ao patrimonial nos demais dias — v2.10, P3",
+    "valor_documentado_unitario": "valor documentado por unidade do ativo entregue (por ação, ou total / quantidade); não positivo = nulo — v2.10, P3",
+}
+
+
+EXTRA211 = {
+    'carteira_atual': 'carteira 2x3 (variante principal) na versão atual (efeito_quantidades_integradas) — v2.11',
+    'carteira_anterior': 'carteira 2x3 (variante principal) na versão anterior (efeito_quantidades_integradas) — v2.11',
+    'w_atual': 'peso documental na versão atual (efeito_quantidades_integradas) — v2.11',
+    'w_anterior': 'peso documental na versão anterior (efeito_quantidades_integradas) — v2.11',
+    'ret_vw_atual': 'retorno VW da carteira na versão atual (efeito_quantidades_integradas) — v2.11',
+    'ret_vw_anterior': 'retorno VW da carteira na versão anterior (efeito_quantidades_integradas) — v2.11',
+    'SMB_atual': 'SMB próprio (principal, VW) na versão atual (efeito_quantidades_integradas) — v2.11',
+    'SMB_anterior': 'SMB próprio (principal, VW) na versão anterior (efeito_quantidades_integradas) — v2.11',
+    'HML_atual': 'HML próprio (principal, VW) na versão atual (efeito_quantidades_integradas) — v2.11',
+    'HML_anterior': 'HML próprio (principal, VW) na versão anterior (efeito_quantidades_integradas) — v2.11',
+    'variante_fama_macbeth': 'principal | betas_de_dimson_lag1 (soma de Mkt_t e Mkt_t−1 no primeiro passo) | tercil_k_liquidez (cross-sections por tercil da fração de pregões negociados na janela) — v2.11',
+    'abs_alfa_medio_dimson': 'média do |alfa| com Dimson — v2.11',
+    'abs_alfa_medio_padrao': 'média do |alfa| no padrão — v2.11',
+    'alfa_mediano_dimson': 'alfa mediano (por intervalo mensal) com Dimson (Mkt de t e t−1) — v2.11',
+    'alfa_mediano_padrao': 'alfa mediano (por intervalo mensal) no modelo padrão, nas observações do Dimson — v2.11',
+    'ancora_ref': 'referência da âncora de quantidade usada no peso (menor entre ON e PN) — v2.11',
+    'ativo_recebido': 'ticker do ativo de outro emissor recebido no pregão — v2.11',
+    'beta_mkt_mediano_dimson': 'beta de mercado mediano com Dimson (soma de t e t−1) — v2.11',
+    'beta_mkt_mediano_padrao': 'beta de mercado mediano no padrão — v2.11',
+    'classe_evento': 'classe do evento no razão (razão composta por empresa, classe e data ex) — v2.11',
+    'classe_sub': 'classe com subscrição registrada — v2.11',
+    'conferido': 'trecho literal conferido pelo script da base (conferir_trechos_v211.py) — v2.11',
+    'cruza_mes': 'o preço do ativo recebido está em outro mês que o pregão do ex — v2.11',
+    'data_anterior': 'pregão anterior do instrumento (último negócio antes do primeiro negócio depois da data ex) — v2.11',
+    'data_fator_aplicado': 'pregão (janela de 10 dias em torno da data ex) em que o diário aplicou fator a menos de 1% da razão — v2.11',
+    'data_preco_ativo_recebido': 'data do primeiro preço do ativo recebido (a mais tardia, se mais de um) — v2.11',
+    'data_pregao_ex': 'pregão em que a ação de origem negocia ex — v2.11',
+    'data_primeiro_negocio': 'primeiro negócio do instrumento em/depois da data ex documentada (pregão onde o fator entra no retorno) — v2.11',
+    'data_pub_fonte': 'origem da data de publicação: índice de versões da CVM (DT_RECEB) ou nome do arquivo do ENET — v2.11',
+    'data_pub_original': 'publicação do documento original — v2.11',
+    'data_pub_posterior': 'publicação do documento retificador — v2.11',
+    'data_salto_mais_compativel': 'pregão da janela cujo salto de preço é o mais próximo de −ln(razão) — v2.11',
+    'dias_entrega_valorada_depois_do_ex': 'pregões do mês em que o ativo recebido só tem preço depois do pregão do ex (retorno estrito nulo) — v2.11',
+    'dias_evento_documentado_classe_adicional': 'pregões do mês com evento documentado aplicado à classe abrangida (T1.1) — v2.11',
+    'dif_alfa_mediana_pareada': 'mediana da diferença alfa Dimson − alfa padrão por empresa — v2.11',
+    'dif_beta_mkt_mediana_pareada': 'mediana da diferença beta Dimson − beta padrão por empresa — v2.11',
+    'documento_entregue_em': 'data de entrega do documento que comprova o evento (lotes documentais); a comprovação para o motor de quantidades é a data ex — v2.11',
+    'documento_original': 'documento original (protocolo) — v2.11',
+    'documento_posterior': 'documento retificador (protocolo) — v2.11',
+    'documentos_arquivados_no_intervalo': 'documentos do emissor no acervo de buscas publicados entre a âncora e a data do peso — v2.11',
+    'efeito': 'efeito da retificação no cálculo — v2.11',
+    'empresa_meses_com_exposicao': 'empresas-mês com valor de mercado documental conhecido e plausível no mês anterior — v2.11',
+    'empresa_meses_exposicao_desconhecida': 'empresas-mês sem valor de mercado documental no mês anterior (exposição desconhecida, nunca zero) — v2.11',
+    'empresa_meses_exposicao_implausivel': 'empresas-mês com valor de mercado documental implausível (fora da soma) — v2.11',
+    'escala_declarada': 'CodigoEscalaQuantidade declarado no XML do ENET (1 = unidade, 2 = mil); pode divergir do valor (ADHM e RCSL 1T17) — v2.11',
+    'escala_x1000_aplicada': 'a regra de escala da base (FRE) multiplicou por 1000 — v2.11',
+    'evento_documentado_classe_adicional': 'pregão em que um evento documentado da v2.11 (lote v2.11 ou classe adicional da coleta) foi aplicado a esta classe (T1.1) — v2.11',
+    'evento_existente': 'evento já presente no razão que tornou a inclusão desnecessária (data e fonte; regra E8) — v2.11',
+    'exposicao_rs': 'soma do valor de mercado documental do mês anterior (R$), sem valores implausíveis — v2.11',
+    'fator_no_primeiro_negocio': 'fator de evento aplicado pelo diário no primeiro negócio depois da data ex — v2.11',
+    'fator_origem_sem_ativo_recebido': '(P x razão + bonificação em outro papel + provento) / P_anterior no pregão do ex, SEM o ativo recebido (intervalo estrito) — v2.11',
+    'fechamento_anterior': 'fechamento no pregão anterior — v2.11',
+    'fonte_dos_termos': 'de onde vêm os termos (trecho conferido que cita a versão anterior) — v2.11',
+    'fracao_abs_t_alfa_maior_2_dimson': 'fração de |t HAC do alfa| > 2 com Dimson (descritivo) — v2.11',
+    'fracao_abs_t_alfa_maior_2_padrao': 'fração de |t HAC do alfa| > 2 no padrão (descritivo) — v2.11',
+    'fracao_beta_dimson_maior': 'fração das empresas com beta Dimson maior que o padrão — v2.11',
+    'fracao_contagem': 'fração das empresas-mês (categorias sem sobreposição) — v2.11',
+    'fracao_exposicao_conhecida': 'fração da exposição conhecida e plausível — v2.11',
+    'ind_direitos': 'sem_subscricao | excluido_por_convencao_valorado_em_ret_m_com_direitos | excluido_por_convencao_sem_valor_do_direito (o retorno patrimonial exclui direitos por convenção) (T4.1) — v2.11',
+    'ind_eventos': 'indicador: sem evento só inferido, salto residual nem marca X/C não interpretada no mês (T4.1) — v2.11',
+    'ind_identidade': 'indicador: sem junção de cadeia sem relação provada no mês (T4.1) — v2.11',
+    'ind_proventos': 'indicador: sem marca D/J/R sem provento registrado no mês (T4.1) — v2.11',
+    'ind_valoracao_contemporanea': 'indicador: sem entrega de ativo valorada depois do pregão do ex no mês (T4.1) — v2.11',
+    'me_empresa_mes_anterior': 'valor de mercado documental da empresa no fim do mês anterior ao primeiro negócio (exposição) — v2.11',
+    'me_implausivel': 'valor de mercado documental de uma empresa maior que metade da soma de todas no mês (erro de unidade do FRE); fora da soma de exposição — v2.11',
+    'mes': 'mês do pregão da subscrição — v2.11',
+    'mes_do_ex': 'mês do pregão do ex — v2.11',
+    'mes_do_fim': 'mês da data do preço do ativo recebido — v2.11',
+    'mesmo_mes': 'o preço do ativo recebido é do mesmo mês do ex (o mês usa o intervalo estrito) — v2.11',
+    'momento_da_valoracao': 'contemporaneo | depois_do_ex_no_mesmo_mes | depois_do_ex_em_outro_mes | antes_do_pregao_ex_da_origem | sem_preco_observavel | dinheiro_documentado (T3.3) — v2.11',
+    'negociada_em_10_dias': 'a outra classe negociou a até 10 dias da data com — v2.11',
+    'objeto_retificado': 'o que a retificação mudou: razao | cronograma | aviso já retificado antes do ex | atualização antes do ex | não é subscrição de ações — v2.11',
+    'on_tes_xml': 'ações ON em tesouraria no XML (unidade declarada) — v2.11',
+    'on_xml': 'ações ON integralizadas no XML (unidade declarada) — v2.11',
+    'origem_negocia_em_data_fim': 'a ação de origem negocia na data do preço do ativo (valores contemporâneos) — v2.11',
+    'outra_classe_tem_subscricao': 'a outra classe tem subscrição registrada a até 5 dias da mesma data com — v2.11',
+    'pendencia': 'tipo de pendência de quantidade: peso documental ausente ou movimento não comprovado na data — v2.11',
+    'pn_tes_xml': 'ações PN em tesouraria no XML (unidade declarada) — v2.11',
+    'pn_xml': 'ações PN integralizadas no XML (unidade declarada) — v2.11',
+    'preco_antes_do_pregao_ex_da_origem': 'o preço do ativo é anterior ao pregão do ex da origem (origem sem negócio no dia ex) — v2.11',
+    'preco_depois_do_pregao_ex': 'o preço do ativo recebido é de pregão posterior ao pregão do ex da origem — v2.11',
+    'pregao_ex_origem': 'primeiro negócio da ação de origem em/depois da data ex da entrega — v2.11',
+    'pregoes_da_origem_entre_ex_e_fim': 'negócios da ação de origem entre o pregão do ex e a data do preço do ativo — v2.11',
+    'pregoes_de_mercado_entre_ex_e_preco': 'pregões de mercado entre o pregão do ex na origem e a data do preço do ativo recebido — v2.11',
+    'r2_ajustado_mediano_dimson': 'R² ajustado mediano com Dimson — v2.11',
+    'r2_ajustado_mediano_padrao': 'R² ajustado mediano no padrão (R² maior não indica erro de apreçamento menor) — v2.11',
+    'relacao': 'mesma_classe (instrumento da classe do evento) ou outra_classe — v2.11',
+    'ret_dia_com_direitos_contemporaneo': 'retorno do dia com direitos com o termo contemporâneo — v2.11',
+    'ret_dia_com_direitos_retrospectivo': 'retorno do dia com direitos usado na base (termo retificado) — v2.11',
+    'ret_intervalo_estrito': 'retorno do intervalo estrito (último fechamento antes do ex até o primeiro preço do ativo recebido), com a posição recebida acompanhada — v2.11',
+    'ret_m_com_direitos_contemporaneo': 'retorno do mês com direitos com o termo contemporâneo — v2.11',
+    'ret_m_com_direitos_retrospectivo': 'retorno do mês com direitos (termo retificado) — v2.11',
+    'ret_m_entrega_retrospectiva': 'retorno mensal da variante RETROSPECTIVA (aproximada); igual ao principal fora dos meses com entrega valorada depois do pregão do ex — v2.11',
+    'ret_patrimonio_entrega_retrospectiva': 'retorno diário da variante RETROSPECTIVA (aproximada): preço posterior do ativo recebido lançado no pregão do ex (regra da v2.10) — v2.11',
+    'ret_retrospectivo_no_pregao_ex': 'retorno do pregão do ex na variante retrospectiva — v2.11',
+    'salto_log_esperado': '−ln(razão): salto bruto esperado pelo evento — v2.11',
+    'salto_log_mais_compativel': 'ln(P / P_anterior) no pregão de salto mais compatível com o evento — v2.11',
+    'salto_log_no_fator': 'ln(P / P_anterior) no pregão em que o fator foi aplicado — v2.11',
+    'salto_log_no_primeiro_negocio': 'ln(P / P_anterior) no primeiro negócio depois da data ex (sem ajuste) — v2.11',
+    'situacao_da_evidencia': 'sem_fonte_arquivada | evidencia_arquivada_nao_estruturada | evidencia_arquivada_estruturada_ja_integrada_T2_1 (T2.5) — v2.11',
+    'termo_contemporaneo': 'termo publicado até a data ex (resultado contemporâneo) — v2.11',
+    'termo_original': 'novas ações por ação antiga no documento original — v2.11',
+    'termo_posterior': 'novas ações por ação antiga no documento retificador — v2.11',
+    'termo_retrospectivo': 'último termo publicado (resultado retrospectivo) — v2.11',
+    'ultimo_negocio_origem_ate_data_fim': 'último negócio da ação de origem até a data do preço do ativo recebido — v2.11',
+    'valor_ativo_por_acao_inicial': 'valor do ativo entregue por ação do INÍCIO do intervalo = valor por ação x quantidade vigente na data com (T1.4) — v2.11',
+    'valor_direito_original': 'valor teórico do direito por ação com o termo original — v2.11',
+    'valor_direito_por_acao_inicial': 'valor teórico do direito por ação do INÍCIO do intervalo = valor por ação na data com x quantidade vigente na data com (T1.4) — v2.11',
+    'valor_direito_posterior': 'valor teórico do direito por ação com o termo retificado — v2.11',
+    'valor_usado_na_base': 'valor do direito usado no retorno com direitos da base (por ação do início do intervalo) — v2.11',
+}
+
+
+def descricao_v25(col):
+    import re
+    if col in EXTRA211:
+        return EXTRA211[col]
+    if col in EXTRA210:
+        return EXTRA210[col]
+    if col in EXTRA29:
+        return EXTRA29[col]
+    if col in EXTRA28:
+        return EXTRA28[col]
+    if col in EXTRA27:
+        return EXTRA27[col]
+    if col in EXTRA26:
+        return EXTRA26[col]
+    if col in EXTRA25:
+        return EXTRA25[col]
+    if re.match(r"^lambda_(const|b_capm|b_mkt|b_smb|b_hml)$", col):
+        return "coeficiente da cross-section do mês (Fama-MacBeth): " + col[7:]
+    if col in EXTRA24:
+        return EXTRA24[col]
+    for pat, txt in PADROES24:
+        m = re.match(pat, col)
+        if m:
+            if isinstance(txt, dict):
+                chave = m.group(1) if m.group(1) in txt else m.group(2)
+                return f"{txt[chave]} — {m.group(2) if chave == m.group(1) else m.group(1)}"
+            return f"{txt} {m.group(1)}"
+    m = re.match(r"^(.+)_(v2\d{1,2})$", col)
+    if m:
+        from dicionario import descricao
+        rot = "v2." + m.group(2)[2:]                     # item 11: rótulo derivado do sufixo (v29 -> v2.9, v210 -> v2.10)
+        base = descricao(m.group(1)) or EXTRA.get(m.group(1)) or EXTRA24.get(m.group(1))
+        if base:
+            return f"{base} — {rot}"
+        # coluna de comparação com outro sufixo de versão já descrita (ex.: valida_v29 -> valida_v210): mesma descrição, rótulo trocado
+        for d in (EXTRA29, EXTRA28, EXTRA27, EXTRA26, EXTRA25):
+            for k, v in d.items():
+                m2 = re.match(r"^(.+)_(v2\d{1,2})$", k)
+                if m2 and m2.group(1) == m.group(1):
+                    return re.sub(r"v2\.\d{1,2}", rot, v)
+    return None
+
+
+# ---------------- colunas novas da v2.12 (PLANO_V2_12.md) ----------------
+_SH = "Shanken (1992), RFS 5(1), conferido visualmente no PDF de Artigos/ (sem OCR)"
+EXTRA212 = {
+    # A1: amostra principal única
+    "empresa_com_documento_integrado": "a empresa tem ITR/DFP arquivado ou coletado, ou documento curado, incluído no motor de quantidades (efeito_quantidades_integradas) — v2.12, Q4",
+    "pendencia": "pendência de quantidade da 2x3 principal (mesma expressão do e13) — v2.12, Q4",
+    "posicoes_mes_total": "posições-mês da 2x3 principal no ano — v2.12, Q4",
+    "carteiras_mes": "carteiras-mês da 2x3 principal no ano — v2.12, Q4",
+    "fracao_media_do_peso": "soma do peso relativo das posições com a pendência / carteiras-mês do ano (fração média do peso das carteiras) — v2.12, Q4",
+    "versao": "versão da base (rótulo do tag)",
+    "evidencia_exclusao": ("evidência da exclusão do documento: nenhuma | contemporanea (bastaria o documento anterior) | posterior (depende do seguinte) | interna "
+                           "(distribuição de capital do próprio documento) | interna_composicao_total_zero (capital integralizado total zero em todas as espécies: composição "
+                           "não preenchida, não zero documentado — v2.12)"),
+    "ind_serie_nao_encerrada_no_mes": "a série não se encerra no mês sem destino (série encerrada: retorno parcial até o último pregão, nunca verificado — regra do eA6) — v2.12, A1",
+    "ind_evidencia_evento": "evidência de evento confirmada: não há suspensão por divergência (eB7, certificacao_suspensa_por_divergencia) — v2.12, A1",
+    "observacao_principal": "observação da amostra principal (painel amplo): intervalo mensal e observação mensal válida; expressão exata em filtro_principal — v2.12, A1",
+    "observacao_principal_verificada": "observação da amostra principal VERIFICADA (indicador final único, lido pela cobertura, pelas regressões e pelo relatório); expressão exata em filtro_verificada — v2.12, A1",
+    "filtro_principal": "expressão exata do filtro da amostra principal sobre as colunas da própria tabela — v2.12, A1",
+    "filtro_verificada": "expressão exata do filtro da amostra verificada sobre as colunas da própria tabela — v2.12, A1",
+    "retorno_patrimonial_verificado_sem_evidencia_eB7": "indicador verificado do painel amplo calculado no eA6, ANTES da revisão de evidência de eventos do eB7 (diagnóstico; o indicador final é observacao_principal_verificada) — v2.12, A1",
+    # A2: decomposição do Dimson
+    "media_principal": "média do prêmio na variante principal de Fama–MacBeth (todas as janelas) — v2.12, A2",
+    "t_nw_principal": "t Newey–West (lag 4) na variante principal — v2.12, A2",
+    "media_padrao_nas_janelas_dimson": "média do prêmio com betas PADRÃO nas mesmas janelas, empresas e meses do Dimson — v2.12, A2",
+    "t_nw_padrao_nas_janelas_dimson": "t Newey–West (lag 4) com betas padrão nas janelas do Dimson — v2.12, A2",
+    "meses_padrao_nas_janelas_dimson": "cross-sections com betas padrão nas janelas do Dimson — v2.12, A2",
+    "media_dimson": "média do prêmio com betas de Dimson (Mkt de t e t−1) — v2.12, A2",
+    "t_nw_dimson": "t Newey–West (lag 4) com betas de Dimson — v2.12, A2",
+    "meses_dimson": "cross-sections com betas de Dimson — v2.12, A2",
+    "efeito_amostra": "efeito de amostra: padrão nas janelas do Dimson − principal — v2.12, A2",
+    "efeito_beta": "efeito do beta: Dimson − padrão nas mesmas janelas — v2.12, A2",
+    "variante_fama_macbeth": ("principal | amostra_verificada (cross-sections só com observações verificadas) | betas_de_dimson_lag1 (soma de Mkt_t e Mkt_t−1 no primeiro passo) | "
+                              "padrao_nas_janelas_dimson (betas padrão nas mesmas janelas, empresas e meses do Dimson) | tercil_k_liquidez (cortes nos quantis 1/3 e 2/3 da fração "
+                              "de pregões na janela; empates sempre no mesmo grupo; grupo com poucas empresas fica sem cross-section) | tercil_k_liquidez_regra_v211_diagnostico "
+                              "(regra ordinal da v2.11, só diagnóstico) — v2.12, A2"),
+    "etapa": ("etapa da decomposição: A = completa da versão anterior; B = chaves comuns com valores da anterior; C = chaves comuns com valores da atual; D = completa da "
+              "atual (o rótulo de cada linha traz as versões); C − B = correção de valores; B − A e D − C = mudança de amostra"),
+    # A3: documentos
+    "origem_arquivo": "origem do ITR/DFP: zip_arquivado (acervo das buscas documentais) ou coleta_enet_v212 (XML coletados no ENET da CVM na v2.12) — v2.12, A3/Q1",
+    "decisao": ("decisão registrada para a linha (valores próprios de cada tabela). Em acoes_docs_arquivados: incluido | incluido_versao_ausente_dos_dados_abertos (outra "
+                "versão do mesmo documento está nos dados abertos, que guardam só a última; esta versão entra com a sua própria entrega — v2.12, A3) | ja_nos_dados_abertos "
+                "(mesmo ID_DOC) | nao_usado_xml_sem_composicao"),
+    # A5: Fama–MacBeth nas 6 carteiras
+    "ativos": "ativos das cross-sections: número, ou (fm_carteiras_premios) descrição do conjunto — 6_carteiras_2x3 ou N_empresas_com_60_meses_no_passo1",
+    "meses_passo1": "meses da regressão de série temporal do passo 1 — v2.12, A5",
+    "primeiro_mes_passo1": "primeiro mês do passo 1 — v2.12, A5",
+    "ultimo_mes_passo1": "último mês do passo 1 (betas_fixos_60m: jun/2016) — v2.12, A5",
+    "meses_no_passo1": "meses observados da empresa no período dos betas fixos (todos os do período) — v2.12, A5",
+    "graus_de_liberdade_por_cross_section_medio": "ativos médios por cross-section − parâmetros da cross-section (FF3 com 6 carteiras: 2) — v2.12, A5",
+    "const": "intercepto da cross-section do mês (Fama–MacBeth) — v2.12, A5",
+    "lambda_1": "prêmio do mês para o beta de mercado (Mkt do NEFIN) — v2.12, A5",
+    "lambda_2": "prêmio do mês para o beta SMB (NEFIN) — v2.12, A5",
+    "lambda_3": "prêmio do mês para o beta HML (NEFIN) — v2.12, A5",
+    "shanken_c": ("c da correção de erro nas variáveis: amostra_completa, c = λ'Σf⁻¹λ (Teorema 2); betas_fixos_60m, c* = (T_cs/T_b)·λ'Σf_b⁻¹λ (apêndice, (A31)–(A32)) — " + _SH),
+    "shanken_omega_jj": "componente de resíduo estimado V_FM − Σf_jj/T (Ŵ − Σ̂f*, dividido por T) — " + _SH,
+    "shanken_omega_negativo": "o componente de resíduo estimado saiu negativo (possível com betas de janela anterior): fórmula não aplicável e t de Shanken nulo — v2.12",
+    "ep_shanken": "erro-padrão de Shanken: raiz de (1+c)(V_FM − Σf*/T) + Σf*/T, eq. (11); nulo quando V_FM − Σf*/T < 0 — " + _SH,
+    "t_shanken": "média / erro-padrão de Shanken (nulo quando a fórmula não é aplicável) — " + _SH,
+    "shanken_formula": "fórmula e regra aplicadas na linha, com a referência à página do artigo — v2.12",
+}
+
+
+# ---------------- colunas novas da v2.13 (PLANO_V2_13.md) ----------------
+EXTRA213 = {
+    # V1: errata por reapresentação
+    "emitidas_versao_final": "emitidas da versão final (maior versão presente) do mesmo documento — v2.13, V1",
+    "tesouraria_versao_final": "tesouraria da versão final do mesmo documento — v2.13, V1",
+    "doc_id_reapresentado": "ID_DOC da versão final (reapresentação) do mesmo documento — v2.13, V1",
+    "errata_emitidas": "emitidas desta versão diferem da versão final além de max(1.000 ações; 0,2%): campo não usado (descarte com evidência da reapresentação) — v2.13, V1",
+    "errata_tesouraria": "tesouraria desta versão difere da versão final além de max(1.000 ações; 0,2%): campo não usado — v2.13, V1",
+    # V2: árbitro interno da escala
+    "leitura_atual": "quantidade do caso pela regra atual (escala x1/x1000 decidida contra o FRE) — v2.13, V2",
+    "x1000_atual": "a regra atual aplicou x1000 ao documento — v2.13, V2",
+    "arbitro_doc_id": "documento árbitro (mais próximo no tempo, mesma empresa e espécie, fora dos casos e sem FRE do período dos casos) — v2.13, V2",
+    "arbitro_tipo": "tipo do documento árbitro — v2.13, V2",
+    "arbitro_data_ref": "data de referência do documento árbitro — v2.13, V2",
+    "arbitro_projetado": "quantidade do árbitro levada à data do caso pelos eventos do razão — v2.13, V2",
+    "escala_trocada_no_documento": "o árbitro decidiu trocar a escala do documento (x1 <-> x1000) — v2.13, V2",
+    "regra_adotada_como_principal": "critério pré-registrado de adoção atendido (há troca decidida); se falso, a tabela é só sensibilidade documentada — v2.13, V2",
+    "empresa_com_fre_implausivel": "empresa com FRE de quantidade implausível (quantidades_implausiveis da versão anterior ou nomeada no plano) — v2.13, V2",
+    "evidencia_exclusao": ("evidência da exclusão do documento: nenhuma | contemporanea (bastaria o documento anterior) | posterior (depende do seguinte) | interna "
+                           "(distribuição de capital do próprio documento) | interna_composicao_total_zero (capital total zero: composição não preenchida — v2.12) | "
+                           "interna_classe_pn_duplicada (bloco PN idêntico ao ON em empresa sem classe preferencial — v2.13) | posterior_reapresentacao_do_documento "
+                           "(campo difere da versão final reapresentada — v2.13)"),
+    "filtro_exato": "expressão exata do filtro da amostra sobre as colunas de amostra_principal — v2.13, E",
+    "premio": "prêmio estimado no passo 2: const (intercepto), mkt, smb, hml — v2.13, E",
+    "tNW": "t de Newey–West (lag 4) da série de coeficientes mensais — v2.13, E",
+    "media_cart_completa": "prêmio médio nas 6 carteiras (principal VW), betas da amostra completa — v2.13, E",
+    "tNW_cart_completa": "t de Newey–West do prêmio nas carteiras, amostra completa — v2.13, E",
+    "media_cart_fixos": "prêmio médio nas carteiras com betas fixos (jul/2011–jun/2016) — v2.13, E",
+    "tNW_cart_fixos": "t de Newey–West nas carteiras com betas fixos — v2.13, E",
+    "tSh_cart_fixos": "t de Shanken (1992) nas carteiras com betas fixos (nulo quando a fórmula não se aplica) — v2.13, E",
+    "media_ind_moveis": "prêmio médio nas ações individuais com betas móveis (24–60 meses até m−1) — v2.13, E",
+    "tNW_ind_moveis": "t de Newey–West nas ações individuais com betas móveis — v2.13, E",
+    "media_ind_verificada": "prêmio médio nas ações individuais, só observações verificadas — v2.13, E",
+    "tNW_ind_verificada": "t de Newey–West nas ações individuais verificadas — v2.13, E",
+    "media_ind_fixos": "prêmio médio nas ações individuais com betas fixos — v2.13, E",
+    "tNW_ind_fixos": "t de Newey–West nas ações individuais com betas fixos — v2.13, E",
+    "tSh_ind_fixos": "t de Shanken nas ações individuais com betas fixos — v2.13, E",
+    "media_v211_fre": "prêmio médio nas carteiras com o painel da v2.11 (quantidades antes da coleta trimestral) — v2.13, E",
+    "tNW_v211_fre": "t de Newey–West com o painel da v2.11 — v2.13, E",
+    "origem_arquivo": "origem do ITR/DFP: zip_arquivado (acervo das buscas documentais) ou coleta_enet_v212 / coleta_enet_v213 (XML coletados no ENET da CVM) — v2.12/v2.13",
+}
+
+
+# ---------------- colunas novas da v2.14 (PLANO_V2_14.md) ----------------
+EXTRA214 = {
+    # documentos e quantidades (C, I, T)
+    "ref_base_fre": "C5: FRE com quadro 17.1 anterior a evento registrado no próprio 17.3 — data (véspera da aprovação do evento) a que a quantidade se refere",
+    "evento_fre_aprovado_em": "C5: aprovação do evento do 17.3 cuja quantidade 'antes' é igual à do quadro 17.1",
+    "evento_pos_aprovado_em": "C6: aprovação do evento do 17.3 cuja quantidade 'depois' é igual à do quadro 17.1 (FRE entregue antes da data ex)",
+    "evento_pos_razao": "C6: razão depois/antes do evento do 17.3 (usada para levar a quantidade à base anterior até a data ex)",
+    "emitidas_no_documento": "quantidade emitida como está no documento (antes da normalização de base da v2.14)",
+    "fator_para_base_anterior": "C6: fator pelo qual a quantidade do documento foi dividida para voltar à base anterior ao evento (nulo = sem normalização)",
+    "estado_desde": "T1 (contemporânea): primeiro fim de mês em que este estado do documento vale (decidido só com documentos publicados até ele)",
+    "estado_ate": "T1 (contemporânea): fim de mês em que o estado deixa de valer (nulo = vale até o fim)",
+    "pl_dez_original": "PL de dezembro antes da substituição pela emissora legal (I)", "pl_substituido_v214": "PL substituído pelo da emissora legal das ações (I, RUMO3 2016)",
+    "campos": "campos do documento descartados (emitidas; tesouraria)", "evidencia_disponivel_desde": "data em que a evidência do descarte ficou pública",
+    "criterio": "critério de evidência das quantidades comparado com a principal (contemporanea; retrospectiva_sem_coleta_enet)",
+    "criterio_evidencia_quantidade": "critério de evidência das quantidades: reconstruida_retrospectiva (principal), contemporanea (só informação disponível na data) ou retrospectiva_sem_coleta_enet",
+    # comparações entre critérios (eT1)
+    "etapa": "etapa do pipeline", "saida": "arquivo de saída da etapa", "conteudo_igual": "hash de conteúdo igual ao da principal", "em_ambas": "saída presente nas duas execuções",
+    "presenca": "presença da chave: ambas, so_principal ou so_variante", "universo": "universo comparado (posições da 2x3 principal; observações do painel individual)",
+    "posicoes_mes": "posições-mês", "posicoes_em_ambas": "posições presentes nos dois critérios", "classificacao_alterada": "posições com carteira 2x3 diferente",
+    "peso_alterado_mais_1pct": "posições com peso diferente em mais de 1%", "peso_alterado_mais_50pct": "posições com peso diferente em mais de 50%",
+    "retorno_diferente": "posições com retorno diferente", "empresas_com_classificacao_alterada": "empresas com alguma posição em carteira diferente",
+    "empresas_principal": "empresas na carteira pela principal", "empresas_variante": "empresas na carteira pela variante", "em_ambas_empresas": "empresas nas duas",
+    "ret_vw_v": "retorno VW da carteira na variante", "ret_ew_v": "retorno EW da carteira na variante", "completa_v": "carteira completa na variante",
+    "dif_ret_vw": "retorno VW variante − principal", "dif_ret_ew": "retorno EW variante − principal",
+    "ancora_difere": "documento-âncora da principal diferente do da contemporânea na mesma data de informação",
+    "quantidade_difere": "quantidade em circulação da principal diferente da contemporânea (max(1.000; 0,2%))",
+    "depende_de_evidencia_posterior": "a âncora ou a quantidade da principal depende de evidência publicada depois da data de informação (difere da contemporânea)",
+    "razao_me_contemporanea": "valor de mercado da contemporânea / principal",
+    # T4
+    "corte": "data de corte do teste de truncamento (fim de mês)", "requisicoes_completa": "requisições da execução completa com essa data de informação",
+    "requisicoes_truncada": "requisições recalculadas com documentos truncados", "iguais": "requisições iguais", "divergentes": "requisições com alguma coluna de decisão diferente",
+    "colunas_divergentes": "colunas de decisão que diferem", "motivo": "motivo", "caso": "caso de verificação",
+    # Fama-MacBeth (E)
+    "desenho": "desenho do Fama–MacBeth nas carteiras: A (betas e prêmios na janela completa), B (betas de A; prêmios jul/2016–jun/2026), C (betas jul/2011–jun/2016; prêmios jul/2016–jun/2026)",
+    "parametro": "intercepto_segundo_passo (constante da cross-section; não é o alfa temporal) ou premio_fator",
+    "inferencia": "procedimento de inferência (kernel, defasagens, correções)", "shanken_tipo": "Shanken: teorema_2_mesmos_meses, aproximacao_janela_dos_betas_anterior ou nao_aplicavel",
+    "shanken_motivo_ausente": "motivo de não haver estatística de Shanken", "janela_betas": "meses usados no passo 1 (betas)", "janela_premios": "meses das cross-sections do passo 2",
+    "unidade": "unidade dos retornos/coeficientes", "meses_B_iguais_C": "B e C usam exatamente os mesmos meses", "efeito_periodo_A_para_B": "média B − média A (mudança de período com os mesmos betas)",
+    "efeito_betas_B_para_C": "média C − média B (mudança de betas no mesmo período)",
+    # tabelas do artigo (P5)
+    "classe_da_tabela": "principal, sensibilidade, diagnostico ou historico", "amostra": "amostra da tabela", "ponderacao": "ponderação", "janela_passo1": "janela do passo 1",
+    "janela_passo2": "janela do passo 2", "alfa_temporal_mensal": "alfa temporal (intercepto da regressão de série temporal) em retorno mensal",
+    "alfa_temporal_t_hac": "t HAC do alfa temporal", "alfa_temporal_mediano_por_intervalo": "alfa temporal mediano das ações, por intervalo (não anualizado)",
+    "abs_alfa_temporal_medio_por_intervalo": "média do |alfa temporal| das ações, por intervalo", "ordem": "ordem da etapa", "quantidade": "quantidade", "denominador": "denominador da etapa",
+    "nota": "nota", "intervalos": "intervalos", "dias_min": "duração mínima (dias)", "dias_p05": "percentil 5 da duração (dias)", "dias_mediana": "duração mediana (dias)",
+    "dias_p95": "percentil 95 da duração (dias)", "dias_max": "duração máxima (dias)", "pregoes_mediana": "pregões medianos no intervalo",
+    "media_com_coleta": "média com os documentos coletados no ENET (principal)", "media_sem_coleta": "média sem os documentos coletados (manifesto congelado)",
+    "tNW_com_coleta": "t NW com a coleta", "tNW_sem_coleta": "t NW sem a coleta", "meses_com": "meses com a coleta", "meses_sem": "meses sem a coleta",
+    "efeito_total_da_coleta": "média com − sem a coleta (efeito total, inclui composição)", "media_retrospectiva": "média na reconstrução retrospectiva (principal)",
+    "media_contemporanea": "média no critério contemporâneo", "tNW_retrospectiva": "t NW na principal", "tNW_contemporanea": "t NW na contemporânea", "diferenca": "contemporânea − principal",
+    "sensibilidade": "sensibilidade do plano", "situacao": "situação", "consequencia": "consequência", "meses": "meses",
+    "meses_carteira_completa_qualquer": "meses com alguma carteira completa em valores e pesos", "cobertura_vw_min": "cobertura VW mínima", "cobertura_vw_mediana": "cobertura VW mediana",
+    "hhi_max": "HHI máximo", "n_efetivo_min": "número efetivo (1/HHI) mínimo", "maior_peso_max": "maior peso relativo", "meses_seis_carteiras_completas": "meses com as seis carteiras completas",
+    "empresas": "empresas", "media_v211": "média na v2.11", "tNW_v211": "t NW na v2.11",
+    # correções de capitalização (eT2)
+    "origem_correcao": "origem da correção da v2.14: lote_curado_v214, troca_de_emissor_I, fre_quadro_17_1_C5_C6, classe_inexistente_C4 ou outra_mudanca_da_versao",
+    "lote_documento": "documento do lote curado (caminho em fontes/recuperacoes_v214/quantidades)", "lote_sha256": "SHA-256 do documento do lote",
+    "lote_data_pub": "publicação (disponibilidade) da quantidade do lote", "lote_vigencia": "vigência econômica da quantidade do lote",
+    "quantidade_anterior": "ações em circulação (ON+PN) na versão anterior", "quantidade_corrigida": "ações em circulação (ON+PN) na v2.14", "E_ant": "entidade das ações na versão anterior",
+    "doc_ON_ant": "documento-âncora ON na versão anterior", "doc_PN_ant": "documento-âncora PN na versão anterior", "me_documental_ant": "valor de mercado documental na versão anterior",
+    "mes_da_carteira": "mês da carteira que usa o valor de mercado deste fim de mês", "portfolio_anterior": "carteira 2x3 principal na versão anterior",
+    "peso_anterior": "peso (valor de mercado) na versão anterior", "razao_peso": "peso v2.14 / peso anterior", "ret_carteira": "retorno VW da carteira no mês (v2.14)",
+    "ret_carteira_anterior": "retorno VW da carteira no mês (versão anterior)", "dif_retorno_carteira_vw": "retorno VW da carteira: v2.14 − anterior (efeito total da versão)",
+    "na_janela": "mês dentro de jul/2011–jun/2026", "entidades": "entidades das ações", "meses_com_posicao_na_2x3": "meses em que a empresa está na carteira principal",
+    "classificacoes_alteradas": "meses com carteira 2x3 diferente da versão anterior",
+}
+
+
+# ---------------- colunas novas da v2.15 (PLANO_V2_15.md; DECLARACOES_V2_15.md D8–D16) ----------------
+EXTRA215 = {
+    "tipo_reorganizacao": "tipo da reorganização documentada (D8): mudanca_de_emissor, nova_holding ou incorporacao_por_empresa_existente",
+    "entidade_antiga": "entidade das ações antes da reorganização (incorporada; várias separadas por ';')", "entidade_nova": "entidade das ações sucessora",
+    "limite_k_circulacao": "k x ações em circulação da incorporada na última data (limite do aumento por incorporação, D8)",
+    "delta": "quantidade de ações acrescentada pelo fluxo (nula quando não há fluxo)",
+    "situacao": "situação do registro (ver o valor; em reorganizacoes_fluxos_incorporacao: conciliado com o documento seguinte, limite, sem aumento, aumento já registrado, unit)",
+    "data_autorizacao_17_1": "data de autorização do capital no quadro 17.1 do FRE (base do número do quadro; D10)",
+    "preco_da_unica_preferencial_negociada": "classe preferencial avaliada pelo preço da única preferencial negociada da entidade (D11)",
+    "capa_liquida_de_tesouraria": "documento com a quantidade da capa líquida de tesouraria (D14)",
+    "especies_trocadas_no_documento": "documento com as quantidades ON e PN trocadas (D16)",
+    "tesouraria_no_documento": "tesouraria do mesmo documento", "emitidas_usadas": "quantidade emitida usada (capa + tesouraria; D14)",
+    "projetado_do_anterior": "quantidade do documento anterior projetada até a referência deste", "doc_anterior": "documento anterior usado na reconciliação",
+    "emitidas_ON_no_documento": "ON como está no documento (antes da troca; D16)", "emitidas_PN_no_documento": "PN como está no documento (antes da troca; D16)",
+    "regra": "regra da decisão (D16: maioria do trecho na principal; anteriores confirmados na contemporânea)", "doc_referencia": "documento de referência da decisão (início do trecho ou anterior)", "projetado_ON_do_anterior": "ON do documento anterior projetada", "projetado_PN_do_anterior": "PN do documento anterior projetada",
+    "chaves_sha256": "SHA-256 do conjunto ordenado de empresas da cross-section do mês (pareamento por chave)",
+    "maior_peso_relativo": "maior peso de uma posição / peso total da carteira no mês (fração)", "maior_peso_relativo_max": "maior valor de maior_peso_relativo no período (fração)",
+    "grupo": "grupo de correção (origem_correcao) ou total da versão", "posicoes_com_peso_anterior": "posições do grupo que receberam o peso da versão anterior (D13)",
+    "anos_formacao_reclassificados": "empresa-anos do grupo em que a classificação mudou (posições da versão anterior no refeito)",
+    "meses_carteira_afetados": "carteiras-mês cujo retorno VW muda (|dif| > 1e-12)", "dif_media_abs": "média do |retorno VW da versão atual − refeito|",
+    "dif_max_abs": "maior |retorno VW da versão atual − refeito|", "carteiras_mes_comparadas": "carteiras-mês comparadas na janela",
+    "dif_media_SMB": "média da diferença de SMB (versão atual − refeito)", "dif_media_HML": "média da diferença de HML (versão atual − refeito)",
+    "dif_max_abs_SMB": "maior |diferença| de SMB", "dif_max_abs_HML": "maior |diferença| de HML",
+    "classificadas_completa": "empresas classificadas na execução completa (contemporânea)", "classificadas_truncada": "empresas classificadas com os insumos truncados no corte",
+    "classificacoes_divergentes": "empresas com carteira diferente entre o truncado e a execução completa", "tickers_divergentes": "tickers divergentes (até 20)",
+    "posicoes_na_2x3": "posições com carteira na 2x3", "meses": "meses distintos",
+    "origem_correcao": "origem da correção da v2.15: lote_curado_D15, especies_trocadas_D16, capa_liquida_de_tesouraria_D14, fre_quadro_17_1_D10, reorganizacao_D8, "
+                       "preco_unica_preferencial_D11; sufixo _ancora_anterior quando a âncora da versão anterior é um documento movido pela regra; ou outra_mudanca_da_versao",
+    "quantidade_corrigida": "ações em circulação (ON+PN) na versão atual", "ret_carteira": "retorno VW da carteira no mês (versão atual)",
+    "razao_peso": "peso da versão atual / peso anterior", "dif_retorno_carteira_vw": "retorno VW da carteira: versão atual − anterior (efeito total da versão)",
+    "lote_documento": "documento do lote curado (caminho em fontes/recuperacoes_<versão>/quantidades)",
+}
+
+
+# ---------------- colunas novas da v2.16 (PLANO_V2_16.md; DECLARACOES_V2_16.md D17–D24) ----------------
+EXTRA216 = {
+    "status_evidencia": "status de evidência da correção (D19): documentada (lida em documento ou verificada por leitura), inferida_por_reconciliacao (regra sobre números) ou pendente",
+    "justificativa_status": "justificativa do status de evidência da correção (D19)",
+    "posicoes_mes_na_2x3": "posições-mês da 2x3 principal atingidas (contagem de meses de carteira, não de empresas)",
+    "posicoes_mes_com_carteira_alterada": "posições-mês cuja carteira mudou entre as versões (contagem de meses de carteira)",
+    "empresa_anos_reclassificados": "empresa-anos de formação (jul–jun) com carteira diferente entre as versões",
+    "fluxos_absorvidos": "fluxos do FRE/documentados identificados como a própria incorporação e absorvidos (data, Δ e publicação de cada um; D18)",
+    "capital_anterior_doc": "documento da sucessora com o capital anterior à operação", "capital_anterior": "quantidade emitida no documento anterior à operação",
+    "capital_posterior_doc": "primeiro documento da sucessora depois da operação (até 200 dias)", "capital_posterior": "quantidade emitida no documento posterior à operação",
+    "fluxos_candidatos": "fluxos da sucessora na espécie a até 60 dias do primeiro pregão (candidatos à identificação da operação)",
+    "residuo_reconciliacao": "documento posterior − projeção do anterior com todos os fluxos (ações; nulo se indeterminado)",
+    "media_principal": "média do prêmio na variante principal", "media_so_documentadas": "média do prêmio na variante sem correções inferidas (D19)",
+    "tNW_principal": "t de Newey–West (4 defasagens) na principal", "tNW_so_documentadas": "t de Newey–West (4 defasagens) na variante sem correções inferidas",
+    "meses_principal": "meses do segundo passo na principal", "meses_so_documentadas": "meses do segundo passo na variante sem correções inferidas",
+    "efeito_total_das_correcoes_inferidas": "média principal − média sem correções inferidas (efeito total, inclui mudança de composição)",
+    "cobertura_do_mapa": "tabelas cobertas pelo mapa de resultados (D23)",
+    "metodo": "método da linha do lote (composicao_documental: total = soma das parcelas descritas nos componentes; D17)",
+    "calculo": "cálculo da quantidade composta a partir dos componentes", "componentes": "documentos que compõem a quantidade (entrega de cada um)",
+    "confirmacao": "documento posterior com o total explícito (confirmação, não prova)", "tesouraria_situacao": "situação da tesouraria na composição (incerta quando sem documento na data)",
+    "regra": "regra da decisão (D16: maioria do trecho; D19: regra cuja correção o documento verificado comprova)",
+    "origem": "origem da linha (verificação documental de que veio)",
+    "registros_empresa_mes": "registros de capitalização mensal (empresa-mês, janela) afetados pela regra",
+    "fracao_das_posicoes_2x3": "posições-mês afetadas / posições-mês da 2x3 principal na janela",
+    "peso_relativo_medio": "média do peso relativo (peso da posição / peso da carteira no mês) das posições afetadas",
+    "peso_relativo_maximo": "maior peso relativo das posições afetadas na carteira-mês",
+    "fluxo_incorporacao_pela_vigencia": "a quantidade usa fluxo de incorporação aplicado pela vigência econômica (troca das ações) e publicado depois da data de informação: não comprovada na data (D18)",
+}
+
+
+# ---------------- colunas novas da v2.17 (PLANO_V2_17.md; DECLARACOES_V2_17.md D25–D31) ----------------
+EXTRA217 = {
+    "dinheiro_por_acao": "parcela em dinheiro por ação da troca (R$; nulo se não há)",
+    "regra": "regra da decisão (D16: maioria do trecho; D19: regra cuja correção o documento verificado comprova; em trocas_por_ativos_listados: regra da saída, S1 sucessão ou S4 troca valorada a mercado)",
+    "fonte_da_troca": "origem das linhas de troca do grupo de incorporação (sucessao_documentada, S4 = componente de saída valorada a mercado, lote_v217) (D25)",
+    "evidencia_quantidade": "evidência da QUANTIDADE do fluxo de incorporação (D30): fluxo_documentado, reconciliacao_com_documento_seguinte, limite_k_circulacao, sem_aumento, ja_contido_no_capital_anterior",
+    "evidencia_vinculo": "evidência do VÍNCULO entre a emissão e a operação (D30): documento_da_operacao (lote v217), inferido_por_quantidade, inferido_por_reconciliacao, regra_d8",
+    "evidencia_vigencia": "evidência da VIGÊNCIA do fluxo (D30): data_do_fluxo, ultimo_pregao_da_incorporada, primeiro_pregao_da_sucessora, primeiro_pregao_da_sucessora_e_publicacao (contemporânea)",
+    "tesouraria_publicada_ON": "há tesouraria publicada para a ON com ações emitidas (nulo: espécie sem ações ou desconhecida) (D27)",
+    "tesouraria_publicada_PN": "há tesouraria publicada para a PN com ações emitidas (nulo: espécie sem ações ou desconhecida) (D27)",
+    "tesouraria_sem_incerteza_conhecida_ON": "tesouraria da ON publicada e sem incerteza conhecida (registro v217, superada, classe extinta reclassificada, capa líquida D14 não verificada) (D27)",
+    "tesouraria_sem_incerteza_conhecida_PN": "tesouraria da PN publicada e sem incerteza conhecida (D27)",
+    "tesouraria_sem_incerteza_conhecida": "todas as espécies com ações emitidas têm tesouraria publicada e sem incerteza conhecida; espécie desconhecida não certifica (D27)",
+    "motivo_incerteza_tesouraria": "motivos da incerteza conhecida da tesouraria por espécie (caso do registro v217, tesouraria superada, classe extinta reclassificada, capa líquida D14 inferida) (D27)",
+    "recon_status_ON": "status da reconciliação da âncora da ON com o documento anterior: reconciliada, nao_reconciliada, nao_aplicavel (zero documentado/classe inexistente), sem_reconciliacao_disponivel (D28)",
+    "recon_status_PN": "status da reconciliação da âncora da PN com o documento anterior (mesmos valores de recon_status_ON) (D28)",
+    "ancora_com_divergencia_na_reconciliacao": "alguma espécie com âncora NÃO reconciliada com o documento anterior (divergência; N16) (D28)",
+    "ancora_sem_reconciliacao_disponivel": "alguma espécie com âncora sem reconciliação disponível (primeiro documento, categoria indeterminada; N28): não certifica (D28)",
+    "peso_ancora_sem_reconciliacao_disponivel": "soma dos pesos das posições com âncora sem reconciliação disponível (mesma unidade de peso_total) (D28)",
+    "peso_tesouraria_com_incerteza_conhecida": "soma dos pesos das posições com tesouraria de incerteza conhecida (mesma unidade de peso_total) (D27)",
+    "peso_tesouraria_sem_incerteza_conhecida": "soma dos pesos das posições com tesouraria publicada e sem incerteza conhecida (mesma unidade de peso_total) (D27)",
+    "cobertura_vw_tesouraria_sem_incerteza": "peso_tesouraria_sem_incerteza_conhecida / peso_total (VW) (D27)",
+    "cobertura_vw_tesouraria_sem_incerteza_min": "menor cobertura VW de tesouraria sem incerteza entre as 6 carteiras no mês (D27)",
+    "cob_tesouraria_sem_incerteza_min": "menor cobertura VW mensal de tesouraria sem incerteza no ano (D27)",
+    "cob_tesouraria_sem_incerteza_media": "média das coberturas VW mensais mínimas de tesouraria sem incerteza no ano (D27)",
+    "projecao_com_emissao": "capital anterior projetado até a referência do documento com todos os fluxos, inclusive a emissão identificada (ações) (D25b)",
+    "doc_confirmacao": "documento seguinte que reconcilia com a projeção com a emissão (< 2%) (D25b)",
+    "data_ref_confirmacao": "data de referência do documento de confirmação (D25b)",
+    "emitidas_confirmacao": "ações emitidas no documento de confirmação (D25b)",
+}
+
+
+# ---------------- colunas da v2.18 (PLANO_V2_18.md; DECLARACOES_V2_18.md D32–D39) ----------------
+EXTRA218 = {
+    "recon_status_ON": "status da reconciliação da âncora da ON: reconciliada (com o documento anterior), nao_reconciliada, nao_aplicavel (zero documentado/classe inexistente), "
+                       "reconciliada_com_seguinte (sem anterior; reconcilia com o documento seguinte: evidência posterior, D32), sem_reconciliacao_disponivel (D28, D32)",
+    "recon_status_PN": "status da reconciliação da âncora da PN (mesmos valores de recon_status_ON) (D28, D32)",
+    "ancora_reconciliada_com_documento_anterior": "âncora certificada pela reconciliação: reconciliada ou não aplicável nas duas espécies; fora da contemporânea, também reconciliada com o "
+                                                  "documento seguinte (D28, D32)",
+    "base_documento_ON": "base do documento-âncora da ON (sem evento no intervalo, pré/pós-evento, 17.1 reconciliado D10, pos_evento_antecipado_confirmado D35 etc.)",
+    "base_documento_PN": "base do documento-âncora da PN (mesmos valores de base_documento_ON)",
+    # v2.18 (D40): fluxos_base_posterior_ao_evento
+    "data_fluxo": "data do aumento de capital (fluxo do FRE ou documentado) (D40)",
+    "fator_eventos": "produto das razões dos eventos (desdobramento/grupamento/bonificação) entre o aumento e o documento seguinte (D40)",
+    "delta_base_anterior": "quantidade do aumento levada à base anterior ao evento (delta / fator_eventos), usada pelo motor na data do aumento (D40)",
+    "ref_anterior": "data de referência efetiva do documento anterior ao aumento (D40)",
+    "doc_seguinte": "documento seguinte ao evento, usado na reconciliação (D40)",
+    "ref_seguinte": "data de referência efetiva do documento seguinte (D40)",
+    "erro_base_anterior": "|ln(publicado / projetado)| no documento seguinte com o aumento na base anterior ao evento (ajustado pelo evento) (D40)",
+    "erro_base_posterior": "|ln(publicado / projetado)| no documento seguinte com o aumento na base posterior ao evento (sem ajuste) (D40)",
+}
+
+
+# v2.23: colunas novas e descrições corrigidas (D66–D69)
+def _extra223():
+    from qualidade_peso import MOTIVOS, TIPOS_DE_PESO
+    d = {
+        "tipo_de_peso": "tipo do peso da posição: capitalizacao_documental, capitalizado_pelo_retorno, exposicao_aproximada ou sem_peso (w nulo; desconhecido, não zero) (v2.23, D68)",
+        "disponibilidade_temporal": "disponibilidade temporal (só componentes presentes): comprovacao_contemporanea, reconstrucao_retrospectiva, evidencia_temporal_insuficiente, "
+                                    "sem_componente_presente ou não aplicável pelo tipo de peso (v2.23, D66)",
+        "disponibilidade_temporal_fonte": "subfonte da comprovação contemporânea: por_versao_publicada ou por_corroboracao_anterior (v2.23, D66)",
+        "completude_documental": "completude documental: completa, incompleta (componente necessário ausente ou desconhecido) ou não aplicável pelo tipo de peso (v2.23, D66)",
+        "componentes_ausentes": "componentes necessários ausentes ou desconhecidos (componente:situação) (v2.23, D66)",
+        "certificacao_final": "certificada = peso totalmente válido, disponibilidade temporal comprovada e completude completa; senão nao_certificada (v2.23, D66)",
+        "peso_com_disponibilidade_historica_comprovada": "certificação final (= certificacao_final == 'certificada'; v2.23, D66: inclui a completude documental)",
+        "motivo_principal": "motivo principal (exclusivo, pela precedência declarada) da não certificação; nulo se certificada (v2.23, D69)",
+        "motivos_nao_certificacao": "todos os motivos de não certificação (sobrepostos, separados por ;) (v2.23, D69)",
+        "ano_mes": "mês da posição", "carteira": "carteira 2x3; 'todas' no total", "ano_formacao": "ano de formação; 'todos' no total",
+        "posicoes_2x3": "posições-mês na 2x3 (denominador das marcas)", "posicoes_com_peso": "posições com peso (w não nulo; os três tipos com peso)",
+        "soma_w_2x3": "soma de w de todas as posições com peso (capitalização documental, capitalizado pelo retorno e exposição aproximada; sem peso fica fora) (v2.23, D68)",
+        "posicoes_nao_certificadas": "posições não certificadas (denominador dos motivos)", "soma_w_nao_certificadas": "soma de w das posições não certificadas",
+    }
+    for m in MOTIVOS:
+        d[f"motivo_sobreposto_{m}"] = f"motivo de não certificação {m} (não exclusivo; sobreposto aos demais) (v2.23, D69)"
+        d[f"posicoes_motivo_sobreposto_{m}"] = f"posições não certificadas com o motivo {m} (sobreposto: não somar entre motivos)"
+        d[f"soma_w_motivo_sobreposto_{m}"] = f"soma de w das posições não certificadas com o motivo {m} (sobreposto)"
+    for m in MOTIVOS + ("outro",):
+        d[f"posicoes_motivo_principal_{m}"] = f"posições não certificadas com motivo principal {m} (exclusivo; soma = não certificadas)"
+        d[f"soma_w_motivo_principal_{m}"] = f"soma de w das posições com motivo principal {m} (exclusivo)"
+    for t in TIPOS_DE_PESO:
+        d[f"posicoes_tipo_{t}"] = f"posições com tipo de peso {t}"
+        d[f"soma_w_tipo_{t}"] = f"soma de w das posições com tipo de peso {t}"
+    for t in ("comprovacao_contemporanea_por_versao_publicada", "comprovacao_contemporanea_por_corroboracao_anterior", "reconstrucao_retrospectiva",
+              "evidencia_temporal_insuficiente", "sem_componente_presente"):
+        d[f"posicoes_temporal_{t}"] = f"posições de peso documental na classe temporal {t} (exclusiva entre as temporais)"
+        d[f"soma_w_temporal_{t}"] = f"soma de w das posições na classe temporal {t}"
+        d[f"fracao_posicoes_temporal_{t}_sobre_peso_documental"] = f"posições na classe temporal {t} / posições de peso documental"
+        d[f"fracao_w_temporal_{t}_sobre_w_documental"] = f"w na classe temporal {t} / w das posições de peso documental"
+    for c in ("completa", "incompleta"):
+        d[f"posicoes_completude_{c}"] = f"posições de peso documental com completude {c}"
+        d[f"soma_w_completude_{c}"] = f"soma de w das posições com completude {c}"
+        d[f"fracao_posicoes_completude_{c}_sobre_peso_documental"] = f"posições com completude {c} / posições de peso documental"
+    for f in ("peso_totalmente_valido", "peso_valido_com_informacao_da_data", "peso_com_disponibilidade_historica_comprovada"):
+        d[f"posicoes_{f}"] = f"posições com a marca {f} (marca própria; não somar às demais)"
+        d[f"soma_w_{f}"] = f"soma de w das posições com a marca {f}"
+        d[f"fracao_posicoes_{f}_sobre_2x3"] = f"posições com a marca {f} / posições da 2x3"
+        d[f"fracao_w_{f}_sobre_w_2x3"] = f"w das posições com a marca {f} / soma de w da 2x3 (todos os tipos com peso)"
+    return d
+
+
+EXTRA223 = _extra223()
+
+
+# v2.22: colunas novas (D60–D63)
+EXTRA222 = {
+    "corroboracao_doc_id": "documento corroborante mais cedo (fonte comprobatória do uso do valor antes da entrega da versão armazenada) (v2.22, D60)",
+    "corroboracao_publicacao": "entrega do documento corroborante (v2.22, D60)",
+    "corroboracao_data_ref": "data de referência do documento corroborante (v2.22, D60)",
+    "data_informacao_peso": "data de informação da requisição do mês do peso (fim do mês anterior à posição) (v2.22, D60)",
+    "disponibilidade_historica": "classe exclusiva da posição: comprovacao_contemporanea, reconstrucao_retrospectiva, evidencia_insuficiente ou nao_aplicavel_peso_nao_documental (v2.22, D61)",
+    "disponibilidade_historica_fonte": "subfonte da comprovação contemporânea: por_versao_publicada ou por_corroboracao_anterior (v2.22, D61)",
+    "peso_com_disponibilidade_historica_comprovada": "peso totalmente válido e disponibilidade histórica comprovada (cada componente publicado até a data ou corroborado por documento já entregue) (v2.22, D61)",
+    "tesouraria_difere": "documento ou quantidade de tesouraria da principal diferente da contemporânea na mesma data de informação (diagnóstico) (v2.22, D62)",
+    "ano_formacao": "ano de formação das carteiras (julho do ano a junho do seguinte); 'todos' no total", "carteira": "carteira 2x3; 'todas' no total",
+    "posicoes_2x3": "posições-mês na 2x3 (denominador das marcas)", "posicoes_com_peso_documental": "posições com peso documental (denominador das classes)",
+    "peso_2x3": "soma do peso (w, valor de mercado documental) das posições da 2x3", "peso_com_peso_documental": "soma do peso das posições com peso documental",
+}
+for _k in ("comprovacao_contemporanea_por_versao_publicada", "comprovacao_contemporanea_por_corroboracao_anterior", "reconstrucao_retrospectiva", "evidencia_insuficiente"):
+    EXTRA222[f"posicoes_{_k}"] = f"posições na classe {_k} (das com peso documental) (v2.22, D63)"
+    EXTRA222[f"peso_{_k}"] = f"soma do peso das posições na classe {_k} (v2.22, D63)"
+    EXTRA222[f"fracao_posicoes_{_k}_sobre_peso_documental"] = f"posições na classe {_k} / posições com peso documental (v2.22, D63)"
+    EXTRA222[f"fracao_peso_{_k}_sobre_peso_documental"] = f"peso na classe {_k} / peso das posições com peso documental (v2.22, D63)"
+for _k in ("peso_totalmente_valido", "peso_valido_com_informacao_da_data", "peso_com_disponibilidade_historica_comprovada"):
+    EXTRA222[f"posicoes_{_k}"] = f"posições com a marca {_k} (marca própria; não se soma às demais) (v2.22, D63)"
+    EXTRA222[f"peso_{_k}"] = f"soma do peso das posições com a marca {_k} (v2.22, D63)"
+    EXTRA222[f"fracao_posicoes_{_k}_sobre_2x3"] = f"posições com a marca {_k} / posições da 2x3 (v2.22, D63)"
+    EXTRA222[f"fracao_peso_{_k}_sobre_2x3"] = f"peso das posições com a marca {_k} / peso da 2x3 (v2.22, D63)"
+
+
+# v2.21: colunas novas (D56 painel; D57 cronologia dos FRE)
+EXTRA221 = {
+    "evidencia_posterior_na_ancora": "âncora com evidência posterior pela identificação central (comum.expr_evidencia_posterior_na_ancora: exclusões, escala, versão posterior, D32, D35, D49, D52) (v2.21, D56)",
+    "peso_valido_com_informacao_da_data": "peso totalmente válido e âncora sem evidência posterior: validade com a informação disponível na data (v2.21, D56)",
+    "sequencia_entregas_fre": "sequência das entregas dos FRE que informam o aumento (entrega@soma; repetições consecutivas colapsadas); a contemporânea a segue (v2.21, D57)",
+    "entrega_ultima": "última entrega de um FRE com este conjunto de quantidades (v2.21, D57)",
+    "n_fre_com_o_conjunto": "FRE que informam este conjunto de quantidades (v2.21, D57)",
+}
+
+
+# v2.19 (D43): fluxos_conflitantes_entre_fre e colunas novas de acoes_docs_fluxos
+EXTRA219 = {
+    "quantidades": "quantidades do aumento informadas pelo FRE (itens separados por ;) (D43)",
+    "soma": "soma das quantidades do aumento informadas pelo FRE (D43)",
+    "erro_reconciliacao": "|ln(publicado / projetado)| no documento seguinte com a soma deste FRE (demais fluxos e eventos do intervalo) (D43)",
+    "confere_com_lote_curado": "a soma confere (1%) com a quantidade do documento contemporâneo do lote curado da v2.4 (D43)",
+    "escolhido": "conjunto de quantidades usado pelo motor (principal) para o aumento (D43)",
+    "conflito_entre_fre": "aumento informado por mais de um FRE com quantidades diferentes: conta pelos números de um único FRE (D43)",
+    "delta_primeiro_fre": "soma informada pelo primeiro FRE entregue (contemporânea, até a entrega do posterior) (D43)",
+    "entrega_primeiro_fre": "entrega do primeiro FRE que informa o aumento (D43)",
+    "delta_ultimo_fre": "soma informada pelo FRE entregue por último (D43; v2.21, D57: o último FRE, não o último conjunto distinto)",
+    "entrega_ultimo_fre": "entrega do FRE entregue por último que informa o aumento (D43; v2.21, D57)",
+}
