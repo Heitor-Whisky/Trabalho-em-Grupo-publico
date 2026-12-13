@@ -33,11 +33,23 @@ def _datado(nome):
     return [Path(x) for x in v] if isinstance(v, list) else Path(v)
 
 
+def _espelho(p):
+    """marketdata: um insumo que saiu do lugar entra por uma cópia byte a byte ("espelhos" da configuração: pasta original -> cópia). Os caminhos que a
+    configuração dá já vêm trocados; este vale para as pastas que o comum monta a partir do projeto (zips da CVM e da COTAHIST de round3/raw)."""
+    p = Path(p)
+    for origem, destino in _CAM.get("espelhos", {}).items():
+        try:
+            return Path(destino) / p.relative_to(Path(origem))
+        except ValueError:
+            continue
+    return p
+
+
 CENSO = _datado("CENSO")
 CADASTRO = _datado("CADASTRO")
 CANDIDATOS = _datado("CANDIDATOS")
 EVENTOS_B = _datado("EVENTOS_B")
-CVM_ZIPS = [INSUMOS_V224 / "cvm/dfp", INSUMOS_V224 / "cvm/itr", PROJ / "data/raw/cvm/dfp", PROJ / "data/raw/cvm/itr", PROJ / "data/research/round3/raw"]   # v2.24: 2020-2026 da safra 20261207 cortada em 30/11/2026
+CVM_ZIPS = [_espelho(x) for x in (INSUMOS_V224 / "cvm/dfp", INSUMOS_V224 / "cvm/itr", PROJ / "data/raw/cvm/dfp", PROJ / "data/raw/cvm/itr", PROJ / "data/research/round3/raw")]   # v2.24: 2020-2026 da safra 20261207 cortada em 30/11/2026
 FRE_DIRS = [INSUMOS_V224 / "fre"]       # v2.24: FRE 2010-2026 baixados em 07/12/2026 (fre_capital_20261207), versões com DT_RECEB até 30/11/2026
 E08 = _datado("E08")
 E19 = _datado("E19")

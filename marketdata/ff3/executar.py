@@ -118,6 +118,17 @@ def _hash_arquivo(p: Path):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def declarados_nao_lidos(c) -> list:
+    """Os arquivos declarados que nenhuma etapa abriu (pelas aberturas da vigia). A declaração vem do que a rodada de referência leu, então um declarado
+    não lido quer dizer que a cadeia do pacote procurou o insumo em outro lugar (foi assim que um espelho fora do alcance do comum apareceu, 13/12/2026)."""
+    from marketdata.ff3.lancar import _norm
+    lidos = set()
+    for arq in (c.saida / "aberturas").glob("*.csv"):
+        with open(arq, encoding="utf8", newline="") as f:
+            lidos |= {_norm(r["caminho"]) for r in csv.DictReader(f)}
+    return sorted(r["caminho"] for r in c.declarados_csv() if not r["caminho"].endswith("/") and _norm(c.caminho(r["caminho"])) not in lidos)
+
+
 def conferir(c) -> dict:
     """Cada tabela que a cadeia do pacote gravou contra a mesma tabela da rodada de referência (``referencia``: ``camada`` e ``dados``)."""
     ref = c.dados.get("referencia") or {}
@@ -145,8 +156,13 @@ def conferir(c) -> dict:
         j = c.saida / "aberturas" / f"{e}.json"
         vigia[e] = json.loads(j.read_text("utf8")) if j.exists() else None
     contagem = {s: sum(1 for x in linhas if x["situacao"] == s) for s in ("igual", "diferente", "so_no_pacote")}
+    nao_lidos = declarados_nao_lidos(c)
+    with open(out / "declarados_nao_lidos.csv", "w", newline="", encoding="utf8") as f:
+        f.write("caminho\n" + "".join(f"{x}\n" for x in nao_lidos))
     resumo = {"config": str(c.arquivo), "tabelas": contagem, "vigia_limpa": all(v and v.get("limpa") for v in vigia.values()), "vigia": vigia,
-              "tudo_ok": bool(linhas) and contagem["diferente"] == 0 and contagem["so_no_pacote"] == 0 and all(v and v.get("limpa") for v in vigia.values())}
+              "declarados_nao_lidos": len(nao_lidos),
+              "tudo_ok": bool(linhas) and contagem["diferente"] == 0 and contagem["so_no_pacote"] == 0 and all(v and v.get("limpa") for v in vigia.values())
+              and not nao_lidos}
     (out / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     return resumo
 

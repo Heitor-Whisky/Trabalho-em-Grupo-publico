@@ -131,10 +131,22 @@ NEFIN = A / "nefin_factors.csv"
 COTAHIST = INSUMOS_V224 / "cotahist_vista_anos"                     # v2.24: 2010-2025 iguais a cotahist_vista_v11_20261004/anos; 2026 até 30/11/2026
 # marketdata (C4, 13/12/2026: o pacote não escreve caminho de pasta datada): E08, E19, EVIDENCIAS_TG e EVENTOS_B vêm da configuração ("datados"); na 2.24
 # eram as pastas de evidência da revisão v11 e v11.1 (restauradas do git) e as coletas de eventos da B3 de 02/10 a 07/12/2026
+def _espelho(p):
+    """marketdata: um insumo que saiu do lugar entra por uma cópia byte a byte ("espelhos" da configuração: pasta original -> cópia). Os caminhos que a
+    configuração dá já vêm trocados; este vale para as pastas que o comum monta a partir do projeto (zips da CVM e da COTAHIST de round3/raw)."""
+    p = Path(p)
+    for origem, destino in _CAM.get("espelhos", {}).items():
+        try:
+            return Path(destino) / p.relative_to(Path(origem))
+        except ValueError:
+            continue
+    return p
+
+
 E08 = _datado("E08")
 E19 = _datado("E19")
 # v2.6: acervos do MarketData (projeto Trabalho em Grupo) — zips oficiais da COTAHIST (todos os mercados), pacote marketdata e pastas de evidências
-COTAHIST_ZIPS = sorted(list((PROJ / "data/research/round3/raw").glob("COTAHIST_A*.ZIP")) + [p for p in (PROJ / "data/raw/b3/cotahist").glob("COTAHIST_A*.ZIP") if p.name != "COTAHIST_A2026.ZIP"]
+COTAHIST_ZIPS = sorted(list(_espelho(PROJ / "data/research/round3/raw").glob("COTAHIST_A*.ZIP")) + [p for p in _espelho(PROJ / "data/raw/b3/cotahist").glob("COTAHIST_A*.ZIP") if p.name != "COTAHIST_A2026.ZIP"]
                        + [INSUMOS_V224 / "cotahist_zip" / "COTAHIST_A2026.ZIP"], key=lambda p: p.name)      # v2.24: 2026 até 30/11/2026
 MARKETDATA = PROJ / "marketdata"
 EVIDENCIAS_TG = _datado("EVIDENCIAS_TG")

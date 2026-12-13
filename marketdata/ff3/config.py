@@ -68,6 +68,8 @@ class Config:
         out = {k: str(v) for k, v in out.items()}
         out["criterio"] = d["criterio"]
         out["versao_rotulos"] = d["versao_rotulos"]
+        # as pastas que o comum monta a partir do projeto também passam pelos espelhos (comum._espelho): original absoluto -> cópia
+        out["espelhos"] = {str(Path(d["raiz"]) / pre): str(Path(dest)) for pre, dest in d.get("espelhos", {}).items()}
         for chave in ("constantes", "constantes_camada", "datados"):
             out[chave] = {k: ([str(self.caminho(x)) for x in v] if isinstance(v, list) else str(self.caminho(v))) for k, v in d.get(chave, {}).items()}
         # o eB2 lê a COTAHIST com o parser do MarketData; no FF3, o do projeto de origem (PROJ/marketdata). No pacote, o do próprio checkout: o

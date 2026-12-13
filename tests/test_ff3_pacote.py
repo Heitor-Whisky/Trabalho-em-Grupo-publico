@@ -66,7 +66,7 @@ def test_comum_so_muda_caminhos(pasta):
     _datado (o caminho de pasta datada pela configuração)."""
     antes = _defs(ast.parse(_lf(FONTE / "ff3_v2_24" / ORIGEM[pasta] / "comum.py.txt").decode("utf8")))
     depois = _defs(ast.parse((PASTA / pasta / "comum.py").read_text("utf8")))
-    assert set(depois) - set(antes) == {"_datado"} and set(antes) <= set(depois)
+    assert set(depois) - set(antes) == {"_datado", "_espelho"} and set(antes) <= set(depois)
     for nome, n in antes.items():
         if nome == "_na_variante":
             continue
@@ -202,15 +202,48 @@ def test_espelho_troca_o_prefixo(tmp_path):
 
 
 def test_configuracao_da_2_24():
-    """A configuração do PC carrega, declara os 18.081 insumos da cadeia (sem eB1/eB3/eB4 e sem o que a própria cadeia grava) e o eB2 lê a COTAHIST com
+    """A configuração do PC carrega, declara os 18.940 insumos da cadeia (os 18.081 dos manifestos da 2.24, sem eB1/eB3/eB4 e sem o que a própria cadeia
+    grava, e as 859 respostas da B3 e o cadastro v1 que o v2_06/v2_07 leem sem registrar no manifesto) e o eB2 lê a COTAHIST com
     o parser deste checkout, que é o mesmo arquivo da 2.24 (sha256 com CRLF igual ao do manifesto)."""
     c = load(ROOT / "config/ff3/v2_24_pacote.json")
     linhas = c.declarados_csv()
     caminhos = [r["caminho"] for r in linhas]
-    assert len(caminhos) == len(set(caminhos)) == 18081
+    assert len(caminhos) == len(set(caminhos)) == 18940
     assert not [x for x in caminhos if "/variantes/" in x or "/camada_dados/dados/" in x or x.endswith(".py")]
     with open(FONTE / "cadeia_insumos_v2_24.csv", encoding="utf8", newline="") as f:
         cadeia = list(csv.DictReader(f))
     parser = {r["sha256"] for r in cadeia if r["caminho"].endswith("marketdata/sources/b3/cotahist.py")}
     assert parser == {hashlib.sha256((ROOT / "marketdata/sources/b3/cotahist.py").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()}
     assert c.caminhos()["constantes"]["MARKETDATA"] == str(ROOT / "marketdata")
+
+
+def test_espelho_chega_as_pastas_que_o_comum_monta(tmp_path, monkeypatch):
+    """Um espelho do projeto (ex.: round3/raw) vale também para as pastas que o comum monta a partir de PROJ (zips da CVM da camada e da COTAHIST do eB2);
+    na prova de 13/12/2026, sem isso, a v2_04 não achou os DFP/ITR de 2011-2019 e a conferência não pegou nenhuma abertura fora da declaração."""
+    import importlib.util
+    arquivo = _mundo(tmp_path)
+    espelho = tmp_path / "espelho_round3"
+    espelho.mkdir()
+    (espelho / "COTAHIST_A2011.ZIP").write_bytes(b"x")
+    arquivo.write_text(json.dumps(json.loads(arquivo.read_text("utf8")) | {"espelhos": {"tg/data/research/round3/raw": str(espelho)}}), encoding="utf8")
+    c = load(arquivo)
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos()))
+    for pasta, nome in (("camada", "CVM_ZIPS"), ("etapas", "COTAHIST_ZIPS")):
+        monkeypatch.syspath_prepend(str(PASTA / pasta))
+        spec = importlib.util.spec_from_file_location(f"comum_{pasta}", PASTA / pasta / "comum.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        valor = getattr(m, nome)
+        assert (espelho in valor) if nome == "CVM_ZIPS" else (espelho / "COTAHIST_A2011.ZIP" in valor), (nome, valor)
+
+
+def test_declarado_nao_lido_reprova(tmp_path):
+    arquivo = _mundo(tmp_path)
+    c = load(arquivo)
+    assert executar.rodar(c, ["e05_sucessoes"]) == 0
+    extra = tmp_path / "raiz" / "ff3" / "nao_lido.csv"
+    extra.write_text("x\n", encoding="utf8")
+    with open(tmp_path / "insumos.csv", "a", encoding="utf8", newline="") as f:
+        f.write("ff3/nao_lido.csv,\n")
+    c = load(arquivo)
+    assert executar.declarados_nao_lidos(c) == ["ff3/nao_lido.csv"]
