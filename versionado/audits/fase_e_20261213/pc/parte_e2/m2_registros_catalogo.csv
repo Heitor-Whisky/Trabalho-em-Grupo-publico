@@ -1,0 +1,3 @@
+catalogo,company_id,measure,consolidated,period_start,period_end,document_key,filing_date,available_date,status,proof
+data\audits\politicas_ab_20260918\configs\disclosed_values_v1.json,BR_CVM_013986,ebitda_disclosed,true,2023-01-01,2023-12-31,BR_CVM_013986|DFP|2023-12-31|1|134318,2024-02-28,2024-02-28,validated,
+data\audits\politicas_ab_20260918\configs\disclosed_values_v1.json,BR_CVM_013986,ebitda_adjusted_disclosed,true,2023-01-01,2023-12-31,BR_CVM_013986|DFP|2023-12-31|1|134318,2024-02-28,2024-02-28,validated,

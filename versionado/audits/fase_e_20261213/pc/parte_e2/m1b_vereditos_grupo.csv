@@ -1,0 +1,17 @@
+visao,grupo,acumulado,soma_trimestres,ambos,nenhum,sem_documento,sem_decomposicao,reconstrucao_divergente,mesmo_documento_de_A,mesmo_documento_de_Q,total
+pit,ebit,216,16,112,38,24,0,36,0,446,888
+pit,ir_csll,64,3,14,13,9,0,2,0,125,230
+pit,lucro_antes_ir,95,7,41,14,13,0,18,0,188,376
+pit,lucro_controladores,48,2,17,8,3,3,15,0,83,179
+pit,lucro_liquido,101,5,45,23,13,0,19,0,187,393
+pit,operacao_descontinuada,43,1,1,10,3,0,0,0,88,146
+pit,receita,20,0,66,4,6,0,6,0,102,204
+restated,depreciacao_dva,0,0,0,2,0,0,0,0,0,2
+restated,ebit,182,186,124,80,126,0,38,282,156,1174
+restated,fco,0,0,0,4,0,0,0,0,0,4
+restated,ir_csll,55,47,11,19,38,0,2,64,44,280
+restated,lucro_antes_ir,94,78,47,34,67,0,18,127,72,537
+restated,lucro_controladores,30,26,16,17,39,0,4,56,34,222
+restated,lucro_liquido,97,68,43,31,55,0,20,126,62,502
+restated,operacao_descontinuada,57,38,5,22,25,0,0,47,33,227
+restated,receita,74,62,70,26,48,0,16,104,66,466

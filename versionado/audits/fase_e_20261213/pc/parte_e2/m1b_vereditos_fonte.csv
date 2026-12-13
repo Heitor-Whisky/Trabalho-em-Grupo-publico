@@ -1,0 +1,9 @@
+visao,fonte,acumulado,soma_trimestres,ambos,nenhum,sem_documento,sem_decomposicao,reconstrucao_divergente,mesmo_documento_de_A,mesmo_documento_de_Q,total
+pit,,0,0,0,0,71,3,0,0,0,74
+pit,comparativo_ano_seguinte,403,13,206,39,0,0,16,0,0,677
+pit,documento_original,0,0,0,0,0,0,14,0,9,23
+pit,itr_seguinte,184,21,90,71,0,0,66,0,1210,1642
+restated,,0,0,0,0,398,0,0,0,0,398
+restated,comparativo_ano_seguinte,0,0,0,0,0,0,25,806,0,831
+restated,documento_original,6,0,0,10,0,0,13,0,0,29
+restated,itr_seguinte,583,505,316,225,0,0,60,0,467,2156

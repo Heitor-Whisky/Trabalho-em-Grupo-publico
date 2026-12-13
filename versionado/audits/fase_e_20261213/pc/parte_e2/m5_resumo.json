@@ -1,0 +1,317 @@
+{
+ "a_contratos": {
+  "dependency_contract_integracao_v17.json": {
+   "vehicle_prior_year_stock": "veiculo_20261208",
+   "ratio": 20,
+   "sucessoes": 6,
+   "flows": [
+    "*_ttm",
+    "*_ttm_prior_year_at_current_cutoff",
+    "*_ttm_yoy*",
+    "capex",
+    "ebitda",
+    "ebitda_margin",
+    "ebitda_margin_estimated",
+    "fcf",
+    "net_debt_ebitda*",
+    "nopat*",
+    "research_tax_rate",
+    "tax_rate_proxy",
+    "roic*"
+   ],
+   "growth": [
+    "*_ttm_prior_year_at_current_cutoff",
+    "*_ttm_yoy*"
+   ]
+  },
+  "dependency_contract_integracao_v17_reapresentado.json": {
+   "vehicle_prior_year_stock": "veiculo_20261208",
+   "ratio": 20,
+   "sucessoes": 6,
+   "flows": [
+    "*_ttm",
+    "*_ttm_prior_year_at_current_cutoff",
+    "*_ttm_yoy*",
+    "capex",
+    "ebitda",
+    "ebitda_margin",
+    "ebitda_margin_estimated",
+    "fcf",
+    "net_debt_ebitda*",
+    "nopat*",
+    "research_tax_rate",
+    "tax_rate_proxy",
+    "roic*"
+   ],
+   "growth": [
+    "*_ttm_prior_year_at_current_cutoff",
+    "*_ttm_yoy*"
+   ]
+  },
+  "dependency_contract_reintegracao_v17.json": {
+   "vehicle_prior_year_stock": "veiculo_20261208",
+   "ratio": 20,
+   "sucessoes": 6,
+   "flows": [
+    "*_ttm",
+    "*_ttm_prior_year_at_current_cutoff",
+    "*_ttm_yoy*",
+    "capex",
+    "ebitda",
+    "ebitda_margin",
+    "ebitda_margin_estimated",
+    "fcf",
+    "net_debt_ebitda*",
+    "nopat*",
+    "research_tax_rate",
+    "tax_rate_proxy",
+    "roic*"
+   ],
+   "growth": [
+    "*_ttm_prior_year_at_current_cutoff",
+    "*_ttm_yoy*"
+   ]
+  },
+  "dependency_contract_reintegracao_v17_reapresentado.json": {
+   "vehicle_prior_year_stock": "veiculo_20261208",
+   "ratio": 20,
+   "sucessoes": 6,
+   "flows": [
+    "*_ttm",
+    "*_ttm_prior_year_at_current_cutoff",
+    "*_ttm_yoy*",
+    "capex",
+    "ebitda",
+    "ebitda_margin",
+    "ebitda_margin_estimated",
+    "fcf",
+    "net_debt_ebitda*",
+    "nopat*",
+    "research_tax_rate",
+    "tax_rate_proxy",
+    "roic*"
+   ],
+   "growth": [
+    "*_ttm_prior_year_at_current_cutoff",
+    "*_ttm_yoy*"
+   ]
+  }
+ },
+ "a_celulas": {
+  "pit": {
+   "celulas": 3197,
+   "linhas": 72,
+   "companhias": 17,
+   "por_causa": [
+    {
+     "reasons": "growth_base_of_vehicle_company",
+     "celulas": 306,
+     "linhas": 34,
+     "companhias": 14
+    },
+    {
+     "reasons": "predecessor_stock_unavailable",
+     "celulas": 2,
+     "linhas": 1,
+     "companhias": 1
+    },
+    {
+     "reasons": "prior_year_stock_of_vehicle_company",
+     "celulas": 532,
+     "linhas": 38,
+     "companhias": 17
+    },
+    {
+     "reasons": "twelve_month_flow_of_vehicle_company",
+     "celulas": 2356,
+     "linhas": 38,
+     "companhias": 17
+    },
+    {
+     "reasons": "vehicle_predecessor_dependent_not_recomputed",
+     "celulas": 1,
+     "linhas": 1,
+     "companhias": 1
+    }
+   ]
+  },
+  "restated": {
+   "celulas": 3707,
+   "linhas": 84,
+   "companhias": 21,
+   "por_causa": [
+    {
+     "reasons": "growth_base_of_vehicle_company",
+     "celulas": 360,
+     "linhas": 40,
+     "companhias": 18
+    },
+    {
+     "reasons": "predecessor_stock_unavailable",
+     "celulas": 2,
+     "linhas": 1,
+     "companhias": 1
+    },
+    {
+     "reasons": "prior_year_stock_of_vehicle_company",
+     "celulas": 616,
+     "linhas": 44,
+     "companhias": 21
+    },
+    {
+     "reasons": "twelve_month_flow_of_vehicle_company",
+     "celulas": 2728,
+     "linhas": 44,
+     "companhias": 21
+    },
+    {
+     "reasons": "vehicle_predecessor_dependent_not_recomputed",
+     "celulas": 1,
+     "linhas": 1,
+     "companhias": 1
+    }
+   ]
+  }
+ },
+ "b_pacotes_baixados_entre_os_documentos_da_rodada5": {
+  "documentos": 336,
+  "por_versao": [
+   {
+    "filing_version": 1,
+    "len": 265
+   },
+   {
+    "filing_version": 2,
+    "len": 57
+   },
+   {
+    "filing_version": 3,
+    "len": 10
+   },
+   {
+    "filing_version": 4,
+    "len": 2
+   },
+   {
+    "filing_version": 5,
+    "len": 2
+   }
+  ]
+ },
+ "b": {
+  "linhas_com_alerta": 2398,
+  "atrasadas_mais_de_15_dias": 312,
+  "companhias": 185,
+  "com_versao1_no_registro_rad": 309,
+  "com_versao1_baixada_20261208": 308,
+  "pacotes_baixados_ok": 396,
+  "exemplos": [
+   {
+    "company_id": "BR_CVM_006815",
+    "reference_date": "2011-09-30",
+    "document_type": "ITR",
+    "filing_version": 3,
+    "knowledge_date": "2013-08-02",
+    "v1_entrega": "2011-11-30"
+   },
+   {
+    "company_id": "BR_CVM_006815",
+    "reference_date": "2011-12-31",
+    "document_type": "DFP",
+    "filing_version": 2,
+    "knowledge_date": "2013-11-26",
+    "v1_entrega": "2012-04-13"
+   },
+   {
+    "company_id": "BR_CVM_014311",
+    "reference_date": "2019-03-31",
+    "document_type": "ITR",
+    "filing_version": 2,
+    "knowledge_date": "2020-12-17",
+    "v1_entrega": "2019-05-14"
+   },
+   {
+    "company_id": "BR_CVM_025461",
+    "reference_date": "2025-03-31",
+    "document_type": "ITR",
+    "filing_version": 3,
+    "knowledge_date": "2026-08-24",
+    "v1_entrega": "2025-05-28"
+   },
+   {
+    "company_id": "BR_CVM_024848",
+    "reference_date": "2019-03-31",
+    "document_type": "ITR",
+    "filing_version": 2,
+    "knowledge_date": "2020-08-20",
+    "v1_entrega": "2019-08-30"
+   }
+  ]
+ },
+ "c_qualidade": [
+  {
+   "checagem": "identidade_lucro_ttm",
+   "situacao": "alerta",
+   "descricao": "Lucro líquido (TTM) igual a LAIR + IR + descontinuadas; acima de 4000 e de 0.5% do maior termo é material",
+   "executada": true,
+   "linhas_material": 14,
+   "empresas_material": 11,
+   "linhas_arredondamento": 117,
+   "material_com_descontinuadas_na": 0
+  },
+  {
+   "checagem": "identidade_lucro_trimestre",
+   "situacao": "alerta",
+   "descricao": "Lucro líquido (trimestre) igual a LAIR + IR + descontinuadas; acima de 4000 e de 0.5% do maior termo é material",
+   "executada": true,
+   "linhas_material": 2,
+   "empresas_material": 1,
+   "linhas_arredondamento": 1,
+   "material_com_descontinuadas_na": 0
+  }
+ ],
+ "c_v17": [
+  {
+   "janela": "quarter",
+   "situacao_rodada5": "continua_material",
+   "linhas": 2,
+   "companhias": 1
+  },
+  {
+   "janela": "ttm",
+   "situacao_rodada5": "continua_material",
+   "linhas": 1,
+   "companhias": 1
+  },
+  {
+   "janela": "ttm",
+   "situacao_rodada5": "fecha_na_rodada5",
+   "linhas": 7,
+   "companhias": 3
+  },
+  {
+   "janela": "ttm",
+   "situacao_rodada5": "so_arredondamento",
+   "linhas": 1,
+   "companhias": 1
+  },
+  {
+   "janela": "ttm",
+   "situacao_rodada5": "termo_na_na_rodada5",
+   "linhas": 11,
+   "companhias": 5
+  }
+ ],
+ "c_v17_total": [
+  {
+   "janela": "quarter",
+   "linhas": 2,
+   "companhias": 1
+  },
+  {
+   "janela": "ttm",
+   "linhas": 20,
+   "companhias": 9
+  }
+ ]
+}
