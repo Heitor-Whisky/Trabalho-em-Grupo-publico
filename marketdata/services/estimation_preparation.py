@@ -48,7 +48,8 @@ registered as "Emp. Adm. Part. - Sem Setor Principal"; several periods per compa
 
 Optional keys of v11.4 (data-quality marks; the main sample does not change), absent by default:
 - quality_flags: flags (boolean marks per row, each with its scenario sem_<name> and a Gretl alias; rules in
-  services/quality_flags.py), fca_sector (sector and macro-sector of the FCA in force at the formation date; inputs.fca_archives) and
+  services/quality_flags.py), fca_sector (sector and macro-sector of the FCA in force at the formation date; inputs.fca_archives),
+  fca_situation (true; 13/12/2026: issuer situation, registry situation and name of the same FCA; inputs.fca_archives) and
   dividend_test_state (state of the v9 repeated-dividend test; inputs.v9_window_alerts and inputs.v9_returns). The scale flag
   reads inputs.scale_panel (painel_fundamentos.parquet);
 - extra_row_scenarios: delisting (windows at the end of trading with an assumed return, needs company_coverage) and e10_bounds
@@ -234,6 +235,10 @@ def execute(config_path):
         archives=inputs['fca_archives'] if isinstance(inputs['fca_archives'],list) else [inputs['fca_archives']]
         panel=qf.fca_sector_columns(panel,archives,mapping,cfg.get('signal_column','formation_date'),registry_fallback=quality['fca_sector'].get('registry_fallback') or ())
         quality_columns+=['setor_fca_na_data','macrossetor_fca_na_data']
+    if quality.get('fca_situation'):  # 13/12/2026 (E9): issuer and registry situation and name of the FCA in force at the formation date
+        archives=inputs['fca_archives'] if isinstance(inputs['fca_archives'],list) else [inputs['fca_archives']]
+        panel=qf.fca_situation_columns(panel,archives,cfg.get('signal_column','formation_date'))
+        quality_columns+=list(qf.FCA_SITUATION_COLUMNS.values())
     if quality.get('dividend_test_state'):
         panel=qf.dividend_test_state(panel,cfg['horizon_months'],pl.read_parquet(inputs['v9_window_alerts']).to_pandas(),pl.read_parquet(inputs['v9_returns']).to_pandas())
         quality_columns+=['provento_repetido_estado']
