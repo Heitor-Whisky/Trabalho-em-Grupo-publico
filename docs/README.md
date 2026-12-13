@@ -51,6 +51,7 @@
 | Documento | Assunto |
 |---|---|
 | [ORGANIZACAO.md](operacao/ORGANIZACAO.md) | Mapa do projeto e regras das execuções pesadas |
+| [VERSIONADO.md](operacao/VERSIONADO.md) | `versionado/` (no git) e `data/` (só local): regra por arquivo e `localizar` |
 | [CLI.md](operacao/CLI.md) | Referência de todos os comandos, gerada do código |
 | [COMO_FAZER_UMA_VERSAO.md](operacao/COMO_FAZER_UMA_VERSAO.md) | Roteiro de uma versão, das rodadas ao selo |
 | [RETENCAO.md](operacao/RETENCAO.md) | O que preservar e como encerrar um trabalho |

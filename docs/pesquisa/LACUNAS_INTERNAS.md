@@ -76,7 +76,7 @@ apenas como versão ≥ 2. Um ITR reapresentado depois do DFP deixa o Q4 = DFP �
 os ITRs foram reapresentados em 29/04/2017, e o DFP é de 11/04/2017.
 
 A v15 acrescenta ao PIT as versões anteriores dos documentos reapresentados, baixadas do RAD da CVM
-(`data/research/rad_versoes_20261024`); com elas, parte das causas `source_refiled_after_cutoff` e `basis_operand_restated` passa a
+(`versionado/research/rad_versoes_20261024`); com elas, parte das causas `source_refiled_after_cutoff` e `basis_operand_restated` passa a
 ter valor no corte.
 
 ## Rotas de recuperação

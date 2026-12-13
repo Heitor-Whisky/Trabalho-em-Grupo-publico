@@ -24,9 +24,9 @@
 
 ## Onde estão os dados
 
-- [Rodadas de extração e preparação](../../data/research/README.md).
-- [Extração operacional do mestrado](../../data/exports/README.md).
-- [Auditorias e rodadas de cada versão](../../data/audits/README.md).
+- [Rodadas de extração e preparação](../../versionado/research/README.md).
+- [Extração operacional do mestrado](../../versionado/exports/README.md).
+- [Auditorias e rodadas de cada versão](../../versionado/audits/README.md).
 - [Entrega vigente](../../ENTREGA_FINAL/ATUAL/LEIA_ME.md).
 
 ## Regras de uso

@@ -1,10 +1,10 @@
 # Entrega atual — base v17 sobre o painel v17
 
-> **Release viva:** o motor publica rodadas novas do painel e da base em `data/live` no computador (rodada5 em 12/12/2026), abertas por `Fundamentals("latest")` ([consulta](../../docs/operacao/CONSULTA.md)). Esta página descreve a âncora v17, a única base com planilha e manifesto no git.
+> **Release viva:** o motor publica rodadas novas do painel e da base em `versionado/live` no computador (rodada5 em 12/12/2026), abertas por `Fundamentals("latest")` ([consulta](../../docs/operacao/CONSULTA.md)). Esta página descreve a âncora v17, a única base com planilha e manifesto no git.
 
-A base vigente é a [v17](../../data/exports/mestrado_didatico_v17_20261030/LEIA_ME_BASE_DIDATICA_V17.md), com a planilha [BASE_ESTUDO_MESTRADO_v17.xlsx](../../BASE_ESTUDO_MESTRADO_v17.xlsx). **É a âncora acadêmica: fica congelada, salvo erro novo comprovado.** A base em construção, refeita a cada rodada inteira, é a viva.
+A base vigente é a [v17](../../versionado/exports/mestrado_didatico_v17_20261030/LEIA_ME_BASE_DIDATICA_V17.md), com a planilha [BASE_ESTUDO_MESTRADO_v17.xlsx](../../BASE_ESTUDO_MESTRADO_v17.xlsx). **É a âncora acadêmica: fica congelada, salvo erro novo comprovado.** A base em construção, refeita a cada rodada inteira, é a viva.
 
-O painel contábil v17 tem 19.229 observações de 429 companhias (Parquet em `data/exports/v17_20261030`; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx`).
+O painel contábil v17 tem 19.229 observações de 429 companhias (Parquet em `versionado/exports/v17_20261030`; Excel `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx`).
 
 **Contagens:**
 
@@ -16,10 +16,10 @@ O painel contábil v17 tem 19.229 observações de 429 companhias (Parquet em `d
 
 A especificação principal foi fixada antes de estimar em [ESPECIFICACAO_V17.md](../../docs/pesquisa/ESPECIFICACAO_V17.md): desde 2012, t agrupado por companhia e data, família de 8 hipóteses com Benjamini-Hochberg e dependente bruta. Das 8, 5 passam na regra de leitura: ROA (MQO e Fama-MacBeth), momento (os dois) e ln(B/M) no MQO, este com a ressalva de depender da troca de especificação. Fora da amostra, nenhum modelo supera a média.
 
-- **Painel:** [rodada e comparador v17 × v16.2](../../data/audits/v17_20261030/LEIA_ME.md). Nenhuma célula sem causa.
-- **Estimação e análises:** [estimacao_v17](../../data/audits/estimacao_v17_20261030/LEIA_ME.md), pelo módulo (`python -m marketdata estimate examples/estimate_v17.json`).
-- **Formação:** a [v17](../../data/audits/formacao_v17_20261030/LEIA_ME.md).
-- **Cadeia inteira:** `python scripts/rodar_entrega.py data/audits/didatico_v17_20261030/cadeia_v17.json`. Use `--desde copia` para refazer tudo menos a política e a rodada contábil.
+- **Painel:** [rodada e comparador v17 × v16.2](../../versionado/audits/v17_20261030/LEIA_ME.md). Nenhuma célula sem causa.
+- **Estimação e análises:** [estimacao_v17](../../versionado/audits/estimacao_v17_20261030/LEIA_ME.md), pelo módulo (`python -m marketdata estimate examples/estimate_v17.json`).
+- **Formação:** a [v17](../../versionado/audits/formacao_v17_20261030/LEIA_ME.md).
+- **Cadeia inteira:** `python scripts/rodar_entrega.py versionado/audits/didatico_v17_20261030/cadeia_v17.json`. Use `--desde copia` para refazer tudo menos a política e a rodada contábil.
 - **Atalho:** `ABRIR_EXCEL.cmd` abre o Excel do painel v17 e essa planilha.
 
 Não há o cenário conjunto dos critérios anteriores, e a interface mostra só a amostra principal (decisão do pesquisador). As bases v14.1 a v16.2 e as auditorias independentes saíram do master na reorganização de 12/12/2026 e estão na tag `arquivo-pre-reorganizacao`.
@@ -32,7 +32,7 @@ Não há o cenário conjunto dos critérios anteriores, e a interface mostra só
 
 **Revisões contábeis.** Cada referência fica com a versão entregue primeiro (convenção do primeiro divulgado), mesmo quando uma revisão já tinha sido entregue antes da formação. Isso vale para os trimestres anteriores do TTM e também para o próprio documento da observação quando a companhia não entregou o período seguinte e a mesma referência se repete (Tecnosolo 30/06/2012, Blue Tech 31/03/2018, Marisa 30/06/2024 e Grupo Toky 30/06/2026). A marca é `revisao_conhecida_nao_usada`, em 347 linhas. É uma escolha metodológica, não um erro comprovado; o efeito é medido pelo cenário `sem_revisao_conhecida_nao_usada`.
 
-**Inferência (decisão do pesquisador de 28/10/2026).** O t principal é o agrupado por companhia e data nos modelos em painel e o de Newey-West no Fama-MacBeth, com o p pela t de Student (G − 1; cerca de 57 datas, valor crítico 2,00): colunas `t_duplo` e `p_duplo_t` de `dentro_da_amostra.csv` e a [tabela principal](../../data/audits/estimacao_v16_2_20261030/v16_2/analises/tabela_principal.csv). O t por companhia fica para comparação. Desde 2012, o ROA é significativo no básico e no ampliado (MQO e Fama-MacBeth) e o momento no mercado; o B/M e o FCO/ativo do conjunto mercado no MQO não são. Relate o R² incremental do MQO (0,3 a 0,6 ponto percentual), não o total, que é quase todo das dummies de data.
+**Inferência (decisão do pesquisador de 28/10/2026).** O t principal é o agrupado por companhia e data nos modelos em painel e o de Newey-West no Fama-MacBeth, com o p pela t de Student (G − 1; cerca de 57 datas, valor crítico 2,00): colunas `t_duplo` e `p_duplo_t` de `dentro_da_amostra.csv` e a [tabela principal](../../versionado/audits/estimacao_v16_2_20261030/v16_2/analises/tabela_principal.csv). O t por companhia fica para comparação. Desde 2012, o ROA é significativo no básico e no ampliado (MQO e Fama-MacBeth) e o momento no mercado; o B/M e o FCO/ativo do conjunto mercado no MQO não são. Relate o R² incremental do MQO (0,3 a 0,6 ponto percentual), não o total, que é quase todo das dummies de data.
 
 **Fora da amostra.** O R² fica perto de zero ou negativo (máximo +0,0048; 83 de 2.412 positivos), e o Clark-West não rejeita: não há capacidade preditiva do nível do retorno. O IC de Spearman por data é positivo (até 0,11, t = 3,2), o que indica alguma ordenação das empresas na data. Compare modelos nas mesmas observações e não escolha especificações pela significância.
 

@@ -18,7 +18,7 @@ def _check_downloads(results):
 
 
 # Commands whose calculation trail (calculation_json) depends on the iteration order of sets: they always run with the documented
-# research environment (data/audits/melhorias_20261016/semente: same values, different trail order with another PYTHONHASHSEED).
+# research environment (versionado/audits/melhorias_20261016/semente: same values, different trail order with another PYTHONHASHSEED).
 DETERMINISTIC_COMMANDS = {"regenerate-derived", "reintegrate", "research", "prepare-research", "audit-gaps", "deliver-panel", "release-panel", "formation", "prepare-estimation", "estimate", "cadeia-base"}
 RESEARCH_ENVIRONMENT = {"PYTHONHASHSEED": "0", "MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE"}  # MKL_CBWR: without it, least squares varies in the last digits with memory alignment
 

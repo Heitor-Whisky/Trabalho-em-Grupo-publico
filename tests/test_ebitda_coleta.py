@@ -14,7 +14,7 @@ from marketdata.live import ebitda_divulgado
 from marketdata.live.ebitda_coleta import medicao as med
 
 ROOT = Path(__file__).resolve().parents[1]
-D = ROOT / "data/audits/ebitda_divulgado_calibracao_20261129"
+D = ROOT / "versionado/audits/ebitda_divulgado_calibracao_20261129"
 IGUAIS = ("contagens.csv", "detalhe_por_vaga.csv", "erro_por_estrato.csv", "validacao.csv", "ponderado_celulas.csv", "ponderado_faltas.csv")
 
 

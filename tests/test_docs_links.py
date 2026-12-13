@@ -46,8 +46,10 @@ def test_no_broken_relative_link(tracked):
             if not target or re.match(r"^[a-z]+:", target):
                 continue
             path = posixpath.normpath(posixpath.join(posixpath.dirname(f), target))
-            archived = path.startswith(ARCHIVED) or (path + "/").startswith(ARCHIVED)
-            if path not in files and path not in folders and path not in LOCAL_ONLY and not path.startswith(EVIDENCE) and not archived:
+            # o que saiu do master saiu de data/; desde 13/12/2026 o rastreado mora em versionado/, com a mesma estrutura
+            old = "data/" + path[len("versionado/"):] if path.startswith("versionado/") else path
+            archived = old.startswith(ARCHIVED) or (old + "/").startswith(ARCHIVED)
+            if path not in files and path not in folders and path not in LOCAL_ONLY and not old.startswith(EVIDENCE) and not archived:
                 broken.append(f"{f} -> {target}")
     assert not broken, broken
 
@@ -55,10 +57,10 @@ def test_no_broken_relative_link(tracked):
 def test_entry_documents_point_to_the_current_delivery():
     c = json.loads((ROOT / "ENTREGA_FINAL/catalogo.json").read_text("utf8"))
     base = c["didactic_base"]
-    for doc in ("COMECE_AQUI.md", "ENTREGA_FINAL/ATUAL/LEIA_ME.md", "ENTREGA_FINAL/INDICE.md", "data/exports/README.md"):
+    for doc in ("COMECE_AQUI.md", "ENTREGA_FINAL/ATUAL/LEIA_ME.md", "ENTREGA_FINAL/INDICE.md", "versionado/exports/README.md"):
         text = (ROOT / doc).read_text("utf8")
         assert Path(base).name in text, f"{doc} não cita a base vigente {base}"
     for doc in ("COMECE_AQUI.md", "ENTREGA_FINAL/ATUAL/LEIA_ME.md", "ENTREGA_FINAL/ATUAL/ABRIR_EXCEL.cmd"):
         assert c["study_workbook"] in (ROOT / doc).read_text("utf8"), f"{doc} não cita a planilha vigente {c['study_workbook']}"
-    vigente = [l for l in (ROOT / "data/exports/README.md").read_text("utf8").splitlines() if "**Base didática vigente**" in l]
+    vigente = [l for l in (ROOT / "versionado/exports/README.md").read_text("utf8").splitlines() if "**Base didática vigente**" in l]
     assert len(vigente) == 1 and Path(base).name in vigente[0]

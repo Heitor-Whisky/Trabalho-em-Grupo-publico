@@ -15,9 +15,9 @@ from marketdata.live import download, ingest
 from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
 
 CATALOG = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
-LIVE_RULES = Path("data/live/regras_curadas.json")  # rules the researcher approved reading the curation queue of a live update; the v17 catalog never changes
+LIVE_RULES = Path("versionado/live/regras_curadas.json")  # rules the researcher approved reading the curation queue of a live update; the v17 catalog never changes
 APPLIED_RULES = "regras_curadas_aplicadas.json"
-POLICY_PROOFS = Path("data/live/politica_controles_provas.json")  # documents a measurement showed unchanged by a change of the live control policy
+POLICY_PROOFS = Path("versionado/live/politica_controles_provas.json")  # documents a measurement showed unchanged by a change of the live control policy
 # ingest.control_policy() when the ledger began (11/12/2026): the policy of every controls file written before it
 POLICY_BEFORE_LEDGER = {"owners_total_without_nci": {"version": "owners-total-without-nci-v12-20261016"},
                         "equity_supported_by_subaccounts": {"version": "equity-supported-by-subaccounts-v15-20261024"},
@@ -268,7 +268,7 @@ def touched() -> pl.Expr:
 
 def kept_controls() -> pl.Expr:
     """What the controls file keeps of a new document. The file's row set is the sum of the rules of each version since v12 and no single filter gives it back. Every row a control touched is in it, and a row no
-    control touched gives the engine the same cell, in the file or out of it: that is what data/audits/atualizacao_20261031/conferir_safra.py proves."""
+    control touched gives the engine the same cell, in the file or out of it: that is what versionado/audits/atualizacao_20261031/conferir_safra.py proves."""
     return control_codes() | touched()
 
 

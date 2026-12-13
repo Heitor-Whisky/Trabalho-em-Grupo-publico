@@ -8,7 +8,7 @@ O `.gitignore` exclui `/data/` para que nada entre por acidente. Tudo o que est�
 
 | Entra, com `git add -f` | Fica só em disco |
 |---|---|
-| Scripts e configurações de cada versão, cadeias, logs e `LEIA_ME` (`data/audits`, `data/research`) | Fontes brutas e gerações locais (`data/raw`, `data/generations`, `data/current.json`) |
+| Scripts e configurações de cada versão, cadeias, logs e `LEIA_ME` (`versionado/audits`, `versionado/research`) | Fontes brutas e gerações locais (`data/raw`, `data/generations`, `data/current.json`) |
 | Manifestos, travas, selos e tabelas pequenas de conferência | Camada analítica longa e partições das rodadas |
 | Painel de cada entrega (`painel_fundamentos.parquet`) e base didática (`base_principal.parquet`, dicionários, cenários) | Painel reapresentado completo e CSV grandes do painel |
 | Insumos da preparação da base, desde a v15.5 | Insumos das camadas de formação e painel: preços, séries da B3 e versões do RAD |

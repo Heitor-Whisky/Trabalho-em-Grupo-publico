@@ -275,7 +275,7 @@ def test_the_release_configuration_drops_the_panel_ticker_and_rewrites_its_guide
     pl.DataFrame({"company_id": ["A"]}).write_parquet(previous["entrega"] / "painel_fundamentos.parquet")
     cfg = release.release_config("x", run, previous, tmp_path / "saida", tmp_path / "lacunas", [], pl.DataFrame({"company_id": [], "reference_date": []}), tmp_path / "u.parquet")
     assert cfg["dropped_columns"] == ["ticker"] and cfg["guide"]["replace_subjects"] == {"Ticker": release.TICKER_GUIDE}
-    v17_guide = json.loads((run.root / "data/exports/v17_20261030/orientacoes.json").read_text(encoding="utf8"))
+    v17_guide = json.loads((run.root / "versionado/exports/v17_20261030/orientacoes.json").read_text(encoding="utf8"))
     ticker = [g for g in release_guide(v17_guide, cfg["guide"], rows=1, new_rows=0, companies=1) if g["assunto"] == "Ticker"]
     assert ticker == [{"assunto": "Ticker", "orientacao": release.TICKER_GUIDE}] and "ticker_at" in release.TICKER_GUIDE and "7.653" not in release.TICKER_GUIDE
 
@@ -316,6 +316,7 @@ def _build_fixture(tmp_path, monkeypatch, *, queue=True, decisions=None, hashes=
     (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "r1", "releases": {"r1": files}}), encoding="utf8")
     _parquet(root / release.ingest.REFERENCE)
     if decisions is not None:
+        (root / curation.DECISIONS).parent.mkdir(parents=True, exist_ok=True)
         (root / curation.DECISIONS).write_text(json.dumps({"decisoes": decisions}), encoding="utf8")
 
     run = update.Run("r2", root)

@@ -55,8 +55,8 @@ data/generations/
 data/current.json
 data/update.lock
 
-# Local research datasets and execution products stay outside source control.
-# Curated recipes explicitly versioned by path remain tracked.
+# data/ é só local e fica fora do git inteiro: saídas de rodada, catálogo vivo, releases, downloads. O que o git guarda (dado curado,
+# insumos, âncora v17, fixtures dos testes) fica em versionado/, com a mesma estrutura de pastas (docs/operacao/VERSIONADO.md).
 /data/
 /scratch/
 /PAINEL_FUNDAMENTOS_MESTRADO*.xlsx
@@ -74,7 +74,3 @@ data/update.lock
 
 # Ferramenta de planilhas de outra sessão: dependências reinstaladas por ela, não fazem parte do projeto
 .audit_coleta_work/node_modules/
-
-# v13: insumos grandes da cadeia (catálogo de controles v5 e controles revisados v9), lidos pela v15
-data/audits/v13_20261018/documentary_control_rules_v5.json
-data/audits/v13_20261018/account_controls_reviewed_v9.parquet

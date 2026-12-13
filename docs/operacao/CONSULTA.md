@@ -60,7 +60,7 @@ Só aritmética passa: colunas, números, `+ - * /`, parênteses e `pos(x)`, que
 
 ## Garantia
 
-`data/audits/instrumento_20261031/conferir_leitura.py`, rodado de novo a cada mudança da leitura:
+`versionado/audits/instrumento_20261031/conferir_leitura.py`, rodado de novo a cada mudança da leitura:
 
 - **Fidelidade:** 4.377.260 células contra o painel v17, nenhuma diferença.
 - **Look-ahead:** 411.094 células devolvidas com `as_of`, em 56 datas e 24 variáveis, conferidas contra a data de entrega dos documentos de cada célula e `result_available_from`, lidos direto da linhagem. Nenhum vazamento, nenhuma célula sem data. O oráculo não usa a tabela da leitura, e as datas testadas também saem dele, não dela: uma linha que a tabela perdesse ganharia uma data e apareceria como vazamento. A última data de conhecimento do painel entra sempre, então as linhas novas de um release vivo também são testadas. O oráculo segue a mesma regra da tabela: pega linha perdida ou filtro errado, não um erro da regra.

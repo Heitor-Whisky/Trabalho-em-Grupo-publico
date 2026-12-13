@@ -1,6 +1,6 @@
 """The tables the reader needs besides the panel, for any release: the class of each column, the cells known after their statement, and the days each symbol traded.
 
-They came from scripts written for v17 (data/audits/instrumento_20261031/gerar_colunas_e_conhecimento.py and gerar_tickers_b3.py), which now call these functions. Each takes paths, so the same rule
+They came from scripts written for v17 (versionado/audits/instrumento_20261031/gerar_colunas_e_conhecimento.py and gerar_tickers_b3.py), which now call these functions. Each takes paths, so the same rule
 serves v17 and a live release.
 """
 from pathlib import Path

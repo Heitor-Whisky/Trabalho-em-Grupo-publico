@@ -2,7 +2,7 @@
 
 Executar da raiz: python scripts/gerar_conhecimento.py
 Saídas:
-- data/conhecimento/registro_curadoria.parquet: toda intervenção feita à mão ou por regra, por companhia, período, tema e evidência;
+- versionado/conhecimento/registro_curadoria.parquet: toda intervenção feita à mão ou por regra, por companhia, período, tema e evidência;
 - docs/conhecimento/INDICADORES.md: catálogo e variáveis principais, com cobertura;
 - docs/conhecimento/empresas/<company_id>.md e LEIA_ME.md: identidade no tempo, cobertura, indicadores, marcas e curadoria.
 Falha se uma fonte faltar: um dossiê não pode omitir um tema em silêncio. Não grava data: a mesma entrada dá a mesma saída, então os textos só mudam quando os dados mudam.
@@ -17,17 +17,17 @@ from marketdata.fundamentals.catalog import PANEL_NOTES
 from marketdata.fundamentals.reader import SHEET
 
 RULES = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
-SCOPE = Path("data/audits/v17_20261030/scope_policy_v17.json")
-VALUES = Path("data/audits/didatico_v17_20261030/correcoes_valor_v17.csv")
-EQUIVALENCE = Path("data/audits/didatico_v17_20261030/equivalencia_escopo_b3.csv")
-ALERTS = Path("data/audits/didatico_v17_20261030/alertas_comparabilidade_v17.csv")
-SUCCESSIONS = Path("data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv")
-RETURNS = Path("data/audits/formacao_v17_20261030/correcoes_retorno_v17.parquet")
-CAPITALIZATION = Path("data/research/ff3_capitalizacao_v17_20261030/correcoes_capitalizacao_v17.csv")
+SCOPE = Path("versionado/audits/v17_20261030/scope_policy_v17.json")
+VALUES = Path("versionado/audits/didatico_v17_20261030/correcoes_valor_v17.csv")
+EQUIVALENCE = Path("versionado/audits/didatico_v17_20261030/equivalencia_escopo_b3.csv")
+ALERTS = Path("versionado/audits/didatico_v17_20261030/alertas_comparabilidade_v17.csv")
+SUCCESSIONS = Path("versionado/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv")
+RETURNS = Path("versionado/audits/formacao_v17_20261030/correcoes_retorno_v17.parquet")
+CAPITALIZATION = Path("versionado/research/ff3_capitalizacao_v17_20261030/correcoes_capitalizacao_v17.csv")
 COVERAGE = Path("data/exports/mestrado_didatico_v17_20261030/cobertura_empresas.parquet")
-BASE = Path("data/exports/mestrado_didatico_v17_20261030/base_principal.parquet")
+BASE = Path("versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet")
 SOURCES = [RULES, SCOPE, VALUES, EQUIVALENCE, ALERTS, SUCCESSIONS, RETURNS, CAPITALIZATION, COVERAGE, BASE]
-REGISTER = Path("data/conhecimento/registro_curadoria.parquet")
+REGISTER = Path("versionado/conhecimento/registro_curadoria.parquet")
 DOCS = Path("docs/conhecimento")
 COLUMNS = ["tema", "tipo", "company_id", "referencia", "formacao", "variavel", "documento", "acao", "motivo", "evidencia", "disponivel_em", "fonte"]
 SCHEMA = dict.fromkeys(COLUMNS, pl.String)

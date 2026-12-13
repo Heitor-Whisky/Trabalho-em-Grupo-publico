@@ -6,7 +6,7 @@ lê, por grupos com nome (``GRUPOS``), e a vigia confere cada abertura de arquiv
 
 O que conta como insumo: todo arquivo aberto para leitura que não é código (regra invertida, revisão independente do PR 74: antes só data/, examples/,
 config/ e o motor eram vigiados, e um arquivo em outra pasta passava sem registro). Código é o checkout do projeto e o do código fora de data/,
-examples/ e config/, a instalação do Python e as bibliotecas (prefixos e sys.path) e as pastas do sistema; ele entra pela identidade e pelo commit.
+versionado/ (o dado rastreado, antes em data/; 13/12/2026), examples/ e config/, a instalação do Python e as bibliotecas (prefixos e sys.path) e as pastas do sistema; ele entra pela identidade e pelo commit.
 Quando um arquivo está em mais de uma dessas pastas vale a mais funda (projeto dentro do motor = código; motor dentro do projeto = dado). As aberturas
 são vistas por dois caminhos: o gancho de auditoria do Python (evento "open", que cobre open, pathlib e pandas) e os leitores do polars (todo read_* e
 scan_*) e do pyarrow.parquet, que abrem o arquivo fora do gancho. Não são vistos: duckdb e subprocessos. As duas etapas do motor (``formation`` e
@@ -80,7 +80,7 @@ def grupos(c) -> dict:
         "catalogo": ([c.CATALOG], []),
         "paineis": ([c.PANEL, c.OLD_PANEL, c.DOCUMENTS, c.LINEAGE, c.CHANGES, c.DICTIONARY], []),
         "recibos_dos_paineis": ([c.RECEIPT, c.LIVE / c.PREVIOUS / "release.json"], []),
-        "regras": ([c.LIVE / "versao_substituida.json"], [c.LIVE / "regras_release", c.LIVE / "regras_curadas.json"]),
+        "regras": ([c.CURATED_LIVE / "versao_substituida.json"], [c.CURATED_LIVE / "regras_release", c.CURATED_LIVE / "regras_curadas.json"]),
         "base_anterior": ([], [c.OLD_BASE]),
         "cadeia_anterior": ([], [c.OLD_CHAIN, c.OLD_STAGING]),
         "rodada": ([], [c.RUN]),
@@ -117,7 +117,7 @@ SISTEMA = ("/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/proc", "/sys", "
 
 
 def rotulos(c) -> list:
-    """[(pasta, é_dado)]: o que a vigia sabe de cada pasta. Dado: data/, examples/ e config/ do projeto e do checkout do código, e o motor. Código: o
+    """[(pasta, é_dado)]: o que a vigia sabe de cada pasta. Dado: data/, versionado/, examples/ e config/ do projeto e do checkout do código, e o motor. Código: o
     resto dos dois checkouts, o Python e as bibliotecas (prefixos, site-packages, sys.path) e as pastas do sistema."""
     import os
     import site
@@ -126,7 +126,7 @@ def rotulos(c) -> list:
     from marketdata.cadeia_base.comum import CODE_ROOT
 
     roots = [Path(c.ROOT), CODE_ROOT]
-    data = [r / d for r in roots for d in ("data", "examples", "config")] + [Path(c.ENGINE)]
+    data = [r / d for r in roots for d in ("data", "versionado", "examples", "config")] + [Path(c.ENGINE)]
     code = list(roots) + [Path(x) for x in {sys.prefix, sys.base_prefix, sys.exec_prefix, *sysconfig.get_paths().values()} if x]
     try:
         code += [Path(x) for x in site.getsitepackages() + [site.getusersitepackages()]]

@@ -1,4 +1,4 @@
-"""Resumo ponderado do erro (REGRA_PONDERACAO.md da 6a, data/audits/ebitda_divulgado_calibracao_20261129). Chamado por medicao.py; nao muda
+"""Resumo ponderado do erro (REGRA_PONDERACAO.md da 6a, versionado/audits/ebitda_divulgado_calibracao_20261129). Chamado por medicao.py; nao muda
 nenhuma saida sem pesos. Veio de ferramentas/ponderar.py da 6a sem mudar regra; a pasta dos insumos passou a ser obrigatoria.
 
 Estimadores, sempre juntos; nenhum e escolhido pelo resultado:

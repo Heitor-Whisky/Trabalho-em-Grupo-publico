@@ -65,11 +65,11 @@ Caso contrário, a saída diz `sensivel:` e as condições que falharam. A corre
 
 ## Fontes externas
 
-`python -m marketdata fontes nefin` e `fontes cdi` criam uma safra datada em `data/research`, com sha256. Uma safra existente nunca é sobrescrita, e o NEFIN só cria pasta se o arquivo mudou. Trocar de safra em um estudo é uma decisão, não um efeito colateral: a configuração da base aponta para a safra.
+`python -m marketdata fontes nefin` e `fontes cdi` criam uma safra datada em `versionado/research`, com sha256. Uma safra existente nunca é sobrescrita, e o NEFIN só cria pasta se o arquivo mudou. Trocar de safra em um estudo é uma decisão, não um efeito colateral: a configuração da base aponta para a safra.
 
 ## Garantia
 
-`data/audits/instrumento_20261031/conferir_kit.py` confere o kit contra a v17:
+`versionado/audits/instrumento_20261031/conferir_kit.py` confere o kit contra a v17:
 
 - **Preparação:** ROA, FCO sobre ativo e PL sobre ativo, refeitos pelo kit, batem com a base nas 11.768 linhas, em nível e winsorizados.
 - **Estimação:** a família de 8 testes da v17, rodada pelo kit, dá os mesmos coeficientes, os mesmos n e as mesmas 8 leituras.

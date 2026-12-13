@@ -1,7 +1,7 @@
 """HTTP client for research collections: every response kept as it came, with sha256 in a manifest, resumable and polite.
 
 Shared by the B3 listed-companies events and the BCB SGS series (and any later collector). Before this module each collector in
-data/research/*/coletar_*.py had its own copy of these rules:
+versionado/research/*/coletar_*.py had its own copy of these rules:
 - responses saved as received under <folder>/respostas/<name>.json, only after checking they are JSON and with an atomic write; a saved
   response is reused unless the caller asks for a fresh one (reuse=False, for a period still open), so a collection resumes without
   repeating requests (the manifest lists every file with its sha256);

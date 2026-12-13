@@ -10,7 +10,7 @@ its new keys are pending by definition (linha_nova), and detectors point at the 
 - quebra_fco: a cash-flow statement by the other method than the company's previous document. The FCO presentation alerts of v17.
 A finding is a question for a person, not a correction: the queue changes no value.
 
-State between releases (carry): the person's decision on each finding goes in data/live/curadoria_decisoes.json (DECISIONS, read by load_decisions), keyed by company, reference
+State between releases (carry): the person's decision on each finding goes in versionado/live/curadoria_decisoes.json (DECISIONS, read by load_decisions), keyed by company, reference
 date, document and detector, never by the detail text. The queue of a release is the new findings plus the previous release's findings nobody decided, under the rules below
 (decided by the researcher on 2026-12-05); each row says its state (estado) and the release where it first appeared (desde). The published queues are never rewritten: a decision counts
 from the next release on.
@@ -43,8 +43,8 @@ FINDING = ["company_id", "reference_date", "document_id", "detector"]  # the sta
 STATES = ("pendente", "revisado_sem_mudanca", "regra")
 DECIDED = ("revisado_sem_mudanca", "regra")
 QUEUE_COLUMNS = COLUMNS | {"estado": pl.String, "desde": pl.String}
-DECISIONS = Path("data/live/curadoria_decisoes.json")
-RULES = Path("data/live/regras_curadas.json")
+DECISIONS = Path("versionado/live/curadoria_decisoes.json")
+RULES = Path("versionado/live/regras_curadas.json")
 DECISION_FIELDS = (*FINDING, "estado", "data", "release", "motivo", "prova")
 DETECTORS = ("linha_nova", "escala_declarada_contraditoria", "escala_suspeita", "transicao_de_escala", "comparativo_consolidado_zerado", "consolidado_igual_individual", "quebra_fco")
 DOCUMENT_COLUMNS = ["document_id", "company_id", "document_type", "reference_date", "filing_version"]  # what carry reads of the run's documents

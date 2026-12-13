@@ -229,7 +229,7 @@ def ler_cotahist(zips) -> pl.DataFrame:
 
 def ler_cotacoes(caminho) -> pl.DataFrame:
     """As cotações diárias do mercado à vista de um parquet, ou de vários (uma lista, por exemplo um por safra de anos): o de ler_cotahist (data,
-    codneg, codisi, preult, totneg, voltot) ou o de data/research/cotahist_b3_20261002 (date, ticker, isin, close_raw, trades_count, volume,
+    codneg, codisi, preult, totneg, voltot) ou o de versionado/research/cotahist_b3_20261002 (date, ticker, isin, close_raw, trades_count, volume,
     market_type_code). Um pregão repetido para, também entre dois arquivos."""
     if isinstance(caminho, (list, tuple)):
         partes = [ler_cotacoes(p) for p in caminho]

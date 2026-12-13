@@ -42,7 +42,7 @@ implícito (seis meses do ITR do segundo trimestre menos o segundo trimestre iso
 fim do primeiro trimestre (``end_date``), o implícito (``implied``) e o valor de cada linha que traz o número errado, a do primeiro trimestre
 e as que o repetem (``first_quarter_values``); a troca é de marketdata/services/accepted_quarters.py (``imply_first_quarters``).
 
-As constantes ficam em data/live/acumulado_contraditado.json:
+As constantes ficam em versionado/live/acumulado_contraditado.json:
 
 - ``statements``: as demonstrações conferidas (a DRE: é a única em que o ITR traz o trimestre isolado ao lado do acumulado);
 - ``mirror_tolerance``: sinal trocado quando acumulado + esperado fica dentro dessa fração do esperado;
@@ -75,7 +75,7 @@ from typing import Optional
 
 import polars as pl
 
-RULE = Path("data/live/acumulado_contraditado.json")
+RULE = Path("versionado/live/acumulado_contraditado.json")
 KEYS = {"version", "decisao", "statements", "mirror_tolerance", "factor", "factor_tolerance", "floor", "confirm_tolerance", "restated_row_decides", "first_quarter"}
 OPTIONAL = {"curated_rules_first", "dva_decides", "dva_extends_to_pair"}  # decisões do pesquisador de 11/12/2026: as regras curadas valem antes da trava; a DVA desempata
 SELECTORS = ["company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale",
@@ -145,7 +145,7 @@ def itr_rows(tables: list, documents: pl.DataFrame, rule: dict) -> pl.DataFrame:
 
 
 def curated(tables: list, documents: pl.DataFrame, rules: list, rule: dict) -> pl.DataFrame:
-    """The rows of the checked statements that an approved curated rule reaches (``rules``: those of the v17 catalog and of data/live/regras_curadas.json,
+    """The rows of the checked statements that an approved curated rule reaches (``rules``: those of the v17 catalog and of versionado/live/regras_curadas.json,
     as the preparation reads them; marketdata/services/accounting_controls.py applies them after the guard is built). One row per (canonical_id, rule):
     ``after`` is the value the controls give it (None when the rule leaves it empty, or when two rules reach it), and ``applies`` is true when the rule's
     evidence date is on or before the filing date of the row's document: then the guard reads the row as the controls leave it. A rule whose evidence

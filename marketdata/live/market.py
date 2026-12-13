@@ -116,7 +116,7 @@ def b3_events(cash_raw: pl.DataFrame, stock_raw: pl.DataFrame, codes: pl.DataFra
 
 
 def documented_records(events_csv: Path, series: pl.DataFrame):
-    """The documented events (data/research/eventos_documentados_v15_20261024) as B3 response records, the rule of
+    """The documented events (versionado/research/eventos_documentados_v15_20261024) as B3 response records, the rule of
     serie_b3_v15_20261024/construir.py: a stock event takes the ISIN of the symbol's last bar on or before its com date and is left out
     when the symbol has no such bar in ``series``."""
     def br(d):

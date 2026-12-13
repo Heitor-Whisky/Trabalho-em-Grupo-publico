@@ -161,8 +161,8 @@ def test_cash_with_investments_adds_line_1_01_02_only_when_the_dictionary_asks_a
 def test_the_dictionary_of_30_11_reads_the_fixed_line_1_01_02():
     import json
     from pathlib import Path
-    d=json.loads(Path('data/audits/contas_20261130/current_dictionary_20261130.json').read_text('utf8'))
+    d=json.loads(Path('versionado/audits/contas_20261130/current_dictionary_20261130.json').read_text('utf8'))
     rule=d['components']['short_term_investments']
     assert rule['code']=='1.01.02' and rule['statements']==['BPA'] and d['features']['cash_with_investments']
-    old=json.loads(Path('data/audits/ebitda_dfc_20261129/current_dictionary_20261129.json').read_text('utf8'))
+    old=json.loads(Path('versionado/audits/ebitda_dfc_20261129/current_dictionary_20261129.json').read_text('utf8'))
     assert {k:v for k,v in d['components'].items() if k!='short_term_investments'}==old['components']

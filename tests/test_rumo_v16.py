@@ -1,5 +1,5 @@
-"""v16, phase 4: Rumo Logística (BR_CVM_023450) in the universe and in the formation inputs (data/research/round19/montar_universo_v16.py,
-data/audits/formacao_v16_20261028/preparar_insumos_formacao_v16.py). Synthetic tests of the rules; the checks on the project's data
+"""v16, phase 4: Rumo Logística (BR_CVM_023450) in the universe and in the formation inputs (versionado/research/round19/montar_universo_v16.py,
+versionado/audits/formacao_v16_20261028/preparar_insumos_formacao_v16.py). Synthetic tests of the rules; the checks on the project's data
 skip when a local-only file is absent (a fresh clone)."""
 import importlib.util
 import os
@@ -12,7 +12,7 @@ import pytest
 from marketdata.services.instrument_candidates import candidate_instrument_id
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "data/audits/formacao_v16_20261028/preparar_insumos_formacao_v16.py"
+SCRIPT = ROOT / "versionado/audits/formacao_v16_20261028/preparar_insumos_formacao_v16.py"
 
 
 @pytest.fixture(scope="module")
@@ -87,7 +87,7 @@ def test_event_breaks_rule(inputs, reference, expected):
 
 def test_the_rule_reproduces_every_cosan_formation_presence_and_absence(inputs):
     """The written rule gives the 7 curated Cosan Logística rows and no alert on its other formations (v15.5 formation panel)."""
-    panel = ROOT / "data/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet"
+    panel = ROOT / "versionado/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet"
     if not (panel.exists() and inputs.ALERTS.exists()):
         pytest.skip("formação v15.5 só na máquina do projeto")
     rows = pl.read_parquet(panel, columns=["company_id", "formation_date", "reference_date"]).filter(pl.col("company_id") == "BR_CVM_023485")
@@ -116,7 +116,7 @@ def test_formation_inputs_reproduce_the_alll3_precedent_and_add_only_rumo3(input
 
 
 def test_universe_v16_adds_only_rumo_logistica():
-    folder = ROOT / "data/research"
+    folder = ROOT / "versionado/research"
     new, old = folder / "round19/selecao_v16.parquet", folder / "round17/selecao_v12.parquet"
     if not new.exists():
         pytest.skip("seleção v16 ausente")

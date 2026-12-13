@@ -33,6 +33,7 @@ import json
 from pathlib import Path
 
 from marketdata.analytics.knowledge_quarters import quarter_end
+from marketdata.utils.paths import localizar
 
 KEY = 'vehicle_prior_year_stock'
 NA_REASON = 'prior_year_stock_of_vehicle_company'
@@ -82,7 +83,7 @@ def validate(settings, check_evidence=True):
             raise ValueError(f'{KEY}: sucessão repetida ou circular: {entry["company_id"]}')
         seen.add((entry['company_id'], entry['effective_date']))
         if check_evidence:
-            path = Path(entry['evidence'])
+            path = localizar(entry['evidence'])
             if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != entry['evidence_sha256']:
                 raise ValueError(f'{KEY}: evidência ausente ou com sha256 diferente: {entry["evidence"]}')
     return settings

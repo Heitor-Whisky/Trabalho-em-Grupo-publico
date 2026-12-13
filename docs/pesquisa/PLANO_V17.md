@@ -35,7 +35,7 @@ As duas pedem o mesmo fim: uma revisão versionada e depois **congelar a base**.
 ## Fase 0. Arrumação (sem mudar dados)
 
 1. Remover `C:/motor_execucoes/v16_2_20261030` e `v16_2_piloto` por script no formato de `staging_v12_20261017` (`git show 3ce1fb4:data/maintenance/staging_v12_20261017/`): simulação, depois remoção, recusando junções. Registro em `data/maintenance/staging_v16_2_20261030/`. Antes, conferir a cópia por sha256 contra `copia_para_o_projeto.json`. **Fica** `rad_versoes_20261024`.
-2. Versionar a pasta da revisão geral, com `v17` nos índices de `data/audits/README.md`.
+2. Versionar a pasta da revisão geral, com `v17` nos índices de `versionado/audits/README.md`.
 3. Corrigir o `PENDENCIAS` (Locamerica: `FY_prior`/`YTD_prior`, janelas ÚLTIMO) e encerrar a B5.
 4. Criar `docs/pesquisa/PLANO_V17.md` com este plano.
 
@@ -46,7 +46,7 @@ Cada item com teste. **Lock, com a trava-mestra como instrumento:**
 - controle positivo: v16.2 contra v16.1 precisa achar exatamente as 174 células da base e as 98 do PIT, com as causas conhecidas.
 
 **Motor e programa em `marketdata/services`, antes da rodada:**
-- Detector mecânico de zerados por chave nova: janela consolidada zerada, individual não zero no mesmo documento e nenhum documento do período com consolidado; cobre fluxos e saldos (D4, D11). Molde: `curadoria()` e `_rule` em `data/audits/v16_20261028/preparar_v16.py`; usar prefixo novo em `prior_year_balance_zero_comparative_rules`.
+- Detector mecânico de zerados por chave nova: janela consolidada zerada, individual não zero no mesmo documento e nenhum documento do período com consolidado; cobre fluxos e saldos (D4, D11). Molde: `curadoria()` e `_rule` em `versionado/audits/v16_20261028/preparar_v16.py`; usar prefixo novo em `prior_year_balance_zero_comparative_rules`.
 - Validação na carga da política: entrada em versão posterior à observada (D12).
 - `accept_key` com método do DFC em escopo excluído (`accepted_quarters.py:110`); literais mortos de `_hard_evidence`; tolerância por `analytical_scale` (`precision.py:34`).
 - Marca de escala declarada errada e bloqueio perto de 1000× (D14).
@@ -84,7 +84,7 @@ Saída: `data/audits/v17_<data>/curadoria/` com um CSV por tema (caso, decisão,
 
 ## Fase 3. Painel contábil v17
 
-Molde: `data/audits/v16_2_20261030/` (derivar por substituição **conferida**).
+Molde: `versionado/audits/v16_2_20261030/` (derivar por substituição **conferida**).
 
 1. Política de escopo v17 e catálogo de controles v8; correções de escala de Springer e IGB.
 2. Conta nova: entrada em `basic_dictionary_v15.json`, regra para ausência da conta (ausente não vira zero), `RESTATED_VARS` e `dictionary_supplement`. **As contas candidatas vêm do dicionário (`quarterly_research.py:205-220`), então `2.03.09` exige nova extração sobre os cerca de 205 pacotes da CVM** (`preparar_v16.py:432-445`). É um passo pesado: tempo e memória são medidos antes num piloto, com vigia, e o resultado entra no ponto de parada da Fase 2.

@@ -160,7 +160,7 @@ def test_registry_of_the_repository_is_valid_and_written_into_the_contracts():
     assert loaded['ratio'] == 20 and len(loaded['successions']) == 6
     smiles = next(e for e in loaded['successions'] if e['company_id'] == 'BR_CVM_024252')
     assert smiles['predecessor_company_id'] == 'BR_CVM_023140' and smiles['effective_date'] == '2017-07-01'
-    v17 = json.loads((ROOT / 'data/audits/v17_20261030/dependency_contract_integracao_v17.json').read_text('utf8'))
+    v17 = json.loads((ROOT / 'versionado/audits/v17_20261030/dependency_contract_integracao_v17.json').read_text('utf8'))
     averages = {r['variable'] for r in v17['recipes'] if r['variable'].endswith('_average')}
     assert averages <= {s['average'] for s in loaded['stocks']}
 

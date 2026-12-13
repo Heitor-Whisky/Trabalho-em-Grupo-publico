@@ -6,10 +6,10 @@ import polars as pl
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDER = ROOT / "data/research/ff3_capitalizacao_auditoria_20261128"
-ORIGIN = ROOT / "data/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet"
-DECISIONS = ROOT / "data/audits/auditoria_20261128/curadoria_capitalizacao/decisoes_quantidade.csv"
-DOCUMENTS = ROOT / "data/audits/auditoria_20261128/documentos/decisoes_documentos.csv"
+FOLDER = ROOT / "versionado/research/ff3_capitalizacao_auditoria_20261128"
+ORIGIN = ROOT / "versionado/research/ff3_capitalizacao_bloco8_20261126/capitalizacao_documental_contemporanea.parquet"
+DECISIONS = ROOT / "versionado/audits/auditoria_20261128/curadoria_capitalizacao/decisoes_quantidade.csv"
+DOCUMENTS = ROOT / "versionado/audits/auditoria_20261128/documentos/decisoes_documentos.csv"
 needs_inputs = pytest.mark.skipif(not (ORIGIN.exists() and DECISIONS.exists() and DOCUMENTS.exists() and (FOLDER / "capitalizacao_documental_contemporanea.parquet").exists()),
                                   reason="capitalização do Bloco 8 ou da auditoria ausente nesta instalação")
 
@@ -23,8 +23,10 @@ def _load(path, name, monkeypatch):
 
 
 @needs_inputs
-def test_build_changes_only_the_decided_rows(monkeypatch):
-    module = _load(FOLDER / "corrigir.py", "corrigir_auditoria", monkeypatch)
+def test_build_changes_only_the_decided_rows(legado):
+    spec = importlib.util.spec_from_file_location("corrigir_auditoria", FOLDER / "corrigir.py")  # roda na raiz legada (data/ -> versionado/)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
     out, changed = module.build()
     origin = pl.read_parquet(ORIGIN)
     assert out.height == origin.height and changed.height == 22
@@ -55,6 +57,6 @@ def test_every_correction_has_a_document_delivered_by_the_formation():
 
 
 def test_scale_picks_the_power_of_1000_and_the_classes_follow_the_limit(monkeypatch):
-    module = _load(ROOT / "data/audits/auditoria_20261128/curadoria_capitalizacao/triagem_quantidade.py", "triagem_quantidade", monkeypatch)
+    module = _load(ROOT / "versionado/audits/auditoria_20261128/curadoria_capitalizacao/triagem_quantidade.py", "triagem_quantidade", monkeypatch)
     assert module.scale(77734, 35481300) == 1e3 and module.scale(285443030, 194993030) == 1.0 and module.scale(8196784980878, 3202275000) == 1e-3
     assert module.LIMIT == pytest.approx(0.139762, abs=1e-6)

@@ -5,7 +5,7 @@ Uso, da raiz:
     python scripts/nova_versao.py --anterior v16_1 --atual v16_2 --nova v17 --data 20261101 --executar # grava
 
 Uma cadeia cita duas versões: a dela e a anterior. Por isso a atual vira a nova, e depois a anterior vira a atual. Saem das pastas da atual
-(data/audits/<etapa>_<atual>_<data>) os arquivos versionados no git: scripts .py e .sh e as configurações JSON (cadeia, política de escopo,
+(versionado/audits/<etapa>_<atual>_<data>; até 13/12/2026, data/audits) os arquivos versionados no git: scripts .py e .sh e as configurações JSON (cadeia, política de escopo,
 preparação, formação, release e configs/). Entram também examples/prepare_didactic_panel_<atual>.json e examples/estimate_<atual>.json.
 Ficam de fora os resultados gravados, como selos, comparações e resumos, e as travas (trava_*): a trava de uma versão nova é uma
 configuração de marketdata/validation/delivery_lock.py, que este script não gera.
@@ -26,17 +26,17 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGES = (("data/audits", ""), ("data/audits", "formacao_"), ("data/audits", "didatico_"), ("data/audits", "estimacao_"),
-          ("data/exports", ""), ("data/exports", "mestrado_didatico_"))
+STAGES = (("versionado/audits", ""), ("versionado/audits", "formacao_"), ("versionado/audits", "didatico_"), ("versionado/audits", "estimacao_"),
+          ("versionado/exports", ""), ("versionado/exports", "mestrado_didatico_"))
 SCRIPTS = (".py", ".sh")
 CONFIGS = re.compile(r"(cadeia|formacao|preparar|scope_policy|release_panel|lacunas|reintegrar|run)_.*\.json")
 LOCKS = "trava_"
 START, END = r"(?<![A-Za-z0-9])", r"(?![0-9]|[_.][0-9])"  # v16_2 não casa com v16_20261028 nem com v16_2_20261030
 FOLDER_START = r"(?<![A-Za-z0-9_])"  # a pasta da base não casa com auditoria_independente_v16_2_20261030
-PATH_ARG = re.compile(r"(data|examples)/.*\.(py|sh|json)")
+PATH_ARG = re.compile(r"(data|versionado|examples)/.*\.(py|sh|json)")
 TO_DO = """
 O que falta fazer à mão:
-1. git add -f nas pastas novas de data/ (o .gitignore exclui /data/).
+1. git add nas pastas novas de versionado/ (data/ fica fora do git).
 2. Conferir, em cada configuração, as chaves que descrevem a versão: method_version, flattened_from, labels, guide, release, expected_previous,
    allowed_changes, allowed_new_keys, allowed_columns e renamed_keys.
 3. Reescrever a descricao da cadeia e os comentários dos scripts: as trocas acertam nomes, não o que o texto diz.
@@ -91,7 +91,7 @@ def substitute(text, ordered):
 
 def sources(current, root=ROOT):
     """Tracked scripts and configurations of a version, relative to the root."""
-    stages = [f"{parent}/{name}" for (parent, _), name in folders(current, root).items() if parent == "data/audits"]
+    stages = [f"{parent}/{name}" for (parent, _), name in folders(current, root).items() if parent == "versionado/audits"]
     listed = subprocess.run(["git", "ls-files", "--", *stages, f"examples/prepare_didactic_panel_{current}.json", f"examples/estimate_{current}.json"],
                             cwd=root, capture_output=True, text=True, encoding="utf8", check=True).stdout.splitlines()
     chosen = []

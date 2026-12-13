@@ -1,4 +1,4 @@
-"""Vintages of the CVM archives and what is new in them. The reproduction of the v17 documents is in data/audits/atualizacao_20261031/conferir_ingestao.py, on the real archives."""
+"""Vintages of the CVM archives and what is new in them. The reproduction of the v17 documents is in versionado/audits/atualizacao_20261031/conferir_ingestao.py, on the real archives."""
 import datetime
 import json
 import zipfile
@@ -128,7 +128,7 @@ def test_a_run_is_not_prepared_twice_nor_without_disk(tmp_path, monkeypatch):
 def test_a_whole_run_does_not_leave_the_registered_contract_rules_out_in_silence(tmp_path, monkeypatch):
     # auditoria de 08/12/2026, achado 2: veículo, identidade do lucro e conflito de rotas só entram nos contratos com --quebras-receita
     monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path)
-    (tmp_path / "data/live").mkdir(parents=True)
+    (tmp_path / update.VEHICLE).parent.mkdir(parents=True)
     (tmp_path / update.VEHICLE).write_text("{}", encoding="utf8")
     (tmp_path / "vivo_x").mkdir()
     with pytest.raises(ValueError, match="regras de contrato registradas .*veiculo.json.* só entram com --quebras-receita"):
@@ -241,7 +241,7 @@ def test_a_document_the_curation_removed_stays_out_of_every_vintage():
     import re
     from pathlib import Path
 
-    source = Path("data/audits/v11_20261004/preparar_v11.py").read_text("utf8")
+    source = Path("versionado/audits/v11_20261004/preparar_v11.py").read_text("utf8")
     dropped = re.search(r'TENDA_DROP = "([^"]+)"', source).group(1)
     assert dropped.rsplit("|", 1)[-1] in ingest.CURATED_OUT and ingest.CURATED_OUT[dropped.rsplit("|", 1)[-1]].startswith(dropped)
 
@@ -272,7 +272,7 @@ def test_a_changed_component_brings_its_released_rows_only_for_documents_the_can
 def test_the_new_dictionary_differs_from_v10d_only_in_the_dfc_rule():
     root = Path(__file__).resolve().parents[1]
     old = json.loads((root / update.CURRENT_DICTIONARY).read_text("utf8"))
-    new = json.loads((root / "data/audits/ebitda_dfc_20261128/current_dictionary_20261128.json").read_text("utf8"))
+    new = json.loads((root / "versionado/audits/ebitda_dfc_20261128/current_dictionary_20261128.json").read_text("utf8"))
     assert sorted(ingest.changed_components(old, new)) == ["dda_dfc_candidate"] and new["version"] != old["version"]
     assert sorted(k for k in old if old[k] != new[k]) == ["components", "dda_dfc_confirmation", "version"]
     assert sorted(k for k in old["components"] if old["components"][k] != new["components"][k]) == ["dda_dfc_candidate", "dda_rou_candidate"]
@@ -295,9 +295,9 @@ def test_a_new_dictionary_needs_its_own_version(tmp_path, monkeypatch):
 
 def test_the_29_11_dictionary_only_adds_the_single_line_as_a_second_reading():
     root = Path(__file__).resolve().parents[1]
-    old = json.loads((root / "data/audits/ebitda_dfc_20261128/current_dictionary_20261128.json").read_text("utf8"))
+    old = json.loads((root / "versionado/audits/ebitda_dfc_20261128/current_dictionary_20261128.json").read_text("utf8"))
     v10d = json.loads((root / update.CURRENT_DICTIONARY).read_text("utf8"))
-    new = json.loads((root / "data/audits/ebitda_dfc_20261129/current_dictionary_20261129.json").read_text("utf8"))
+    new = json.loads((root / "versionado/audits/ebitda_dfc_20261129/current_dictionary_20261129.json").read_text("utf8"))
     assert sorted(k for k in new if old.get(k) != new[k]) == ["components", "dda_dfc_alternatives", "dda_dfc_alternatives_source", "version"]
     assert sorted(set(new["components"]) - set(old["components"])) == ["dda_dfc_single_line", "dda_rou_single_line"]
     assert all(new["components"][k] == old["components"][k] for k in old["components"])
@@ -308,8 +308,8 @@ def test_the_29_11_dictionary_only_adds_the_single_line_as_a_second_reading():
 
 def test_the_30_11_dictionary_only_adds_line_1_01_02_and_its_feature():
     root = Path(__file__).resolve().parents[1]
-    old = json.loads((root / "data/audits/ebitda_dfc_20261129/current_dictionary_20261129.json").read_text("utf8"))
-    new = json.loads((root / "data/audits/contas_20261130/current_dictionary_20261130.json").read_text("utf8"))
+    old = json.loads((root / "versionado/audits/ebitda_dfc_20261129/current_dictionary_20261129.json").read_text("utf8"))
+    new = json.loads((root / "versionado/audits/contas_20261130/current_dictionary_20261130.json").read_text("utf8"))
     assert sorted(k for k in new if old.get(k) != new[k]) == ["components", "features", "version"]
     assert new["features"] == old["features"] | {"cash_with_investments": True} and new["version"] != old["version"]
     assert list(ingest.changed_components(old, new)) == ["short_term_investments"]
@@ -352,4 +352,4 @@ def test_an_equation_that_failed_with_the_document_values_keeps_restricting_what
     for x in rules:
         x["expected_normalized_value"] = "70"
     assert live_ingest.accounting_controls(passed, {"rules": rules}, {}, {}, live=on).equals(live_ingest.accounting_controls(passed, {"rules": rules}, {}, {}, live={}))
-    assert live_ingest.LIVE_CONTROL_RULES == on  # on since 11/12/2026, with the proof of data/live/politica_controles_provas.json
+    assert live_ingest.LIVE_CONTROL_RULES == on  # on since 11/12/2026, with the proof of versionado/live/politica_controles_provas.json

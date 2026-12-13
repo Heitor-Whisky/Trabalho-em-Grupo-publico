@@ -55,8 +55,8 @@ def update_arguments(parser):
     parser.add_argument("--regra", type=Path, action="append", help="em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma")
     parser.add_argument("--dicionario", type=Path, help="em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira")
     parser.add_argument("--quebras-receita", dest="quebras_receita", action="store_true", help="em preparar, põe nos contratos a trava das quebras de apresentação da receita (5a): o TTM somado que cruza uma quebra usa a rota do acumulado, marcada, ou fica vazio")
-    parser.add_argument("--contratos-v17", dest="contratos_v17", action="store_true", help="em preparar sem --quebras-receita, confirma os contratos da v17: as regras de contrato registradas em data/live (companhia-veículo, identidade do lucro, conflito de rotas) ficam desligadas; sem esta opção nem --quebras-receita, o preparo para")
-    parser.add_argument("--versoes-fora", dest="versoes_fora", action="store_true", help="em preparar, tira das entradas as versões de data/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação)")
+    parser.add_argument("--contratos-v17", dest="contratos_v17", action="store_true", help="em preparar sem --quebras-receita, confirma os contratos da v17: as regras de contrato registradas em versionado/live (companhia-veículo, identidade do lucro, conflito de rotas) ficam desligadas; sem esta opção nem --quebras-receita, o preparo para")
+    parser.add_argument("--versoes-fora", dest="versoes_fora", action="store_true", help="em preparar, tira das entradas as versões de versionado/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação)")
     parser.add_argument("--juiz-ebitda", dest="juiz_ebitda", type=Path, help="em preparar, o catálogo do EBITDA divulgado (atualizar ebitda-divulgado) que o juiz entre a D&A da DVA "
                         "e a da DFC e o último recurso leem; pede --dicionario com disclosed_ebitda_judge ou disclosed_ebitda_last_resort ligado, e a rodada é inteira")
     parser.add_argument("--safra", help="em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir")
@@ -71,8 +71,8 @@ def update_arguments(parser):
                         "auditadas da base como linhas de formação (múltiplos)")
     cap = "em capitalizacao, "
     parser.add_argument("--base-capitalizacao", dest="base_capitalizacao", type=Path, help=cap + "o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório)")
-    parser.add_argument("--regras", type=Path, help=cap + "a pasta com regras.json e conferidos.json, como data/live/capitalizacao (obrigatório)")
-    parser.add_argument("--esperado", type=Path, help=cap + "as contagens esperadas, como data/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; "
+    parser.add_argument("--regras", type=Path, help=cap + "a pasta com regras.json e conferidos.json, como versionado/live/capitalizacao (obrigatório)")
+    parser.add_argument("--esperado", type=Path, help=cap + "as contagens esperadas, como versionado/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; "
                         "não se aplica com --anterior)")
     parser.add_argument("--saida", type=Path, help=cap + "a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório); em fre-capital, a pasta nova "
                         "dos pacotes do FRE (fora do projeto; existente, é recusada)")
@@ -97,7 +97,7 @@ def update_arguments(parser):
     parser.add_argument("--comparar", type=Path, help=cap + "com --base-inteira, a tabela vigente: diferencas_vigente.csv lista o que a base inteira muda")
     parser.add_argument("--cotahist", type=Path, nargs="+", help=cap + "com --base-inteira, o parquet (ou os parquets) das cotações diárias do mercado à "
                         "vista da B3 (COTAHIST) que cobrem todos os meses da tabela e os onze anteriores à primeira linha (a de 2010-01 olha 2009; "
-                        "decisão de 10/12/2026): a liquidez da classe (data/live/capitalizacao/liquidez_classe.json, decisão de 08/12/2026)")
+                        "decisão de 10/12/2026): a liquidez da classe (versionado/live/capitalizacao/liquidez_classe.json, decisão de 08/12/2026)")
     parser.add_argument("--sem-liquidez-classe", dest="sem_liquidez_classe", action="store_true", default=None, help=cap + "com --base-inteira, roda sem a "
                         "regra da liquidez da classe; o manifest registra")
 

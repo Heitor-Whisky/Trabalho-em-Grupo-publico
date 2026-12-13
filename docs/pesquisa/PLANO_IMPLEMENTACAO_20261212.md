@@ -42,7 +42,7 @@ A fase A termina quando nenhum PR fica preso no CI, as fontes têm cópia confer
 | A1. Job `pytest` sempre reporta (PR só de `data/` roda o job e pula os testes) | Opus, nuvem (tópico da cadeia) | — | Um PR só de `data/` fica verde e mescla |
 | A2. Regra nova da trava com prova por linha; trava, `conferir_leitura` e `conferir_kit` | Opus, PC (tópico da trava) | — | Trava passa ou reprova com a lista; as 5 chaves de limite e as 140 lacunas `net_income_total_ttm__internal_gap` têm causa |
 | A3. Revisão independente da regra da trava | Fable, nuvem | A2 | Parecer sem achado alto, ou achados corrigidos |
-| A4. Publicar a `rodada5_base` e registrar em `data/audits` | Opus, PC | A3 | Trava e kit `tudo_ok`; registro versionado |
+| A4. Publicar a `rodada5_base` e registrar em `versionado/audits` | Opus, PC | A3 | Trava e kit `tudo_ok`; registro versionado |
 | A5. Backup das fontes no Drive: copiar e conferir contra o inventário sha256 | Opus, PC (leve) | Espaço no Drive (Heitor) | Conferência sem diferença; inventário versionado |
 | A6. Rodada só a partir de commit marcado: tag por rodada, gravada no `release.json` | Opus, nuvem | A1 | O preparo para sem tag no HEAD; teste cobre |
 | A7. Conferir o que ficou do plano de 31/10: `.git` fora do OneDrive, `ruff` local, coleta dos FREs do RAD terminada (parou em 74% em 09/12) | Opus, PC (só leitura) | — | Cada item com estado anotado no PENDENCIAS |
@@ -63,7 +63,7 @@ A fase B termina quando a base sai de um comando do pacote, configurado por roda
 
 ### Fase C. Estrutura de arquivos e versionamento (cerca de 2 dias)
 
-A fase C termina quando o master só guarda código, conhecimento e dado curado, nenhum código do pacote cita pasta datada de `data/audits` ou `data/research`, e toda release tem número de versão pelo esquema escolhido.
+A fase C termina quando o master só guarda código, conhecimento e dado curado, nenhum código do pacote cita pasta datada de `versionado/audits` ou `versionado/research`, e toda release tem número de versão pelo esquema escolhido.
 
 | Tarefa | Quem e onde | Depende de | Pronto quando |
 | --- | --- | --- | --- |

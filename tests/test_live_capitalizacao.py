@@ -17,13 +17,13 @@ from marketdata.live import update
 from marketdata.utils.files import compute_file_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
-REGRAS = ROOT / "data/live/capitalizacao"
+REGRAS = ROOT / "versionado/live/capitalizacao"
 ESPERADO = REGRAS / "esperado/capunica_20261203.json"
-ORIGEM = ROOT / "data/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet"
-GRAVADO = ROOT / "data/research/ff3_capitalizacao_unica_20261203"
-V15 = ROOT / "data/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet"
-V15_3 = ROOT / "data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet"
-LOG_GRAVADO = ROOT / "data/audits/base_capunica_20261204/marcas/log_marca.csv"
+ORIGEM = ROOT / "versionado/research/ff3_capitalizacao_auditoria_20261128/capitalizacao_documental_contemporanea.parquet"
+GRAVADO = ROOT / "versionado/research/ff3_capitalizacao_unica_20261203"
+V15 = ROOT / "versionado/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet"
+V15_3 = ROOT / "versionado/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet"
+LOG_GRAVADO = ROOT / "versionado/audits/base_capunica_20261204/marcas/log_marca.csv"
 # o sha256 do parquet de 03/12 com o created_by normalizado (cap.sha256_parquet_dados): a identidade dos dados, igual em qualquer build
 PARQUET_03_12_DADOS = "a9d0e11b598a9b9c83c11547034b237682e7565ef6a412cc3cfa90cb3efdb11e"
 
@@ -536,41 +536,41 @@ def test_o_detector_so_aponta():
 # as camadas copiadas por montar_erro_provado; as revisões novas (com camada própria) entram depois delas no registro
 CAMADAS_COPIADAS = ("correcao_v17", "correcao_bloco8", "correcao_auditoria", "unica_A", "correcao_v15_3")
 CURADORIA_MES_NOVO = "curadoria_mes_novo_20261207"
-CURADORIA_PASTA = ROOT / "data/audits/curadoria_mes_novo_20261207"
+CURADORIA_PASTA = ROOT / "versionado/audits/curadoria_mes_novo_20261207"
 TRIAGEM_20A50 = "triagem_faixa_20a50_20261208"
-TRIAGEM_PASTA = ROOT / "data/audits/capitalizacao_faixa_20a50_20261208"
+TRIAGEM_PASTA = ROOT / "versionado/audits/capitalizacao_faixa_20a50_20261208"
 CONFERENCIA_O = "conferencia_o_20261210"
-CONFERENCIA_O_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_o2"
+CONFERENCIA_O_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_o2"
 CONFERENCIA_O3 = "conferencia_o3_20261210"
-CONFERENCIA_O3_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_o3"
+CONFERENCIA_O3_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_o3"
 CONFERENCIA_P3 = "conferencia_p3_20261210"
-CONFERENCIA_P3_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p3"
+CONFERENCIA_P3_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p3"
 CONFERENCIA_P3B = "conferencia_p3b_20261210"
-CONFERENCIA_P3B_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p3b"
+CONFERENCIA_P3B_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p3b"
 CONFERENCIA_P3C = "conferencia_p3c_20261210"
-CONFERENCIA_P3C_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p3c"
+CONFERENCIA_P3C_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p3c"
 CONFERENCIA_P4B = "conferencia_p4b_20261210"
-CONFERENCIA_P4B_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p4b"
+CONFERENCIA_P4B_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p4b"
 CONFERENCIA_P7 = "conferencia_p7_20261211"
-CONFERENCIA_P7_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p7"
+CONFERENCIA_P7_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p7"
 CONFERENCIA_P8 = "conferencia_p8_20261211"
-CONFERENCIA_P8_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p8"
+CONFERENCIA_P8_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p8"
 CONFERENCIA_P12B = "conferencia_p12b_20261211"
-CONFERENCIA_P12B_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p12b"
+CONFERENCIA_P12B_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p12b"
 CONFERENCIA_P14 = "conferencia_p14_20261211"
-CONFERENCIA_P14_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p14"
+CONFERENCIA_P14_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p14"
 CONFERENCIA_P16 = "conferencia_p16_20261211"
-CONFERENCIA_P16_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p16"
+CONFERENCIA_P16_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p16"
 CONFERENCIA_P18 = "conferencia_p18_20261211"
-CONFERENCIA_P18_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_p18"
+CONFERENCIA_P18_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_p18"
 CONFERENCIA_T1 = "conferencia_t1_20261211"
-CONFERENCIA_T1_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_t1"
+CONFERENCIA_T1_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_t1"
 CONFERENCIA_T2 = "conferencia_t2_20261211"
-CONFERENCIA_T2_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_t2/saida"
+CONFERENCIA_T2_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_t2/saida"
 CONFERENCIA_Q1 = "conferencia_q1_20261211"
-CONFERENCIA_Q1_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_q1/validacao"
+CONFERENCIA_Q1_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_q1/validacao"
 CONFERENCIA_Q2 = "conferencia_q2_20261212"
-CONFERENCIA_Q2_PASTA = ROOT / "data/audits/conferencia_20261209/pc/parte_q2/todos"
+CONFERENCIA_Q2_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_q2/todos"
 
 
 def _regras_ate(pasta: Path, camadas) -> Path:
@@ -635,7 +635,7 @@ def test_complemento_e_substituicao_do_registro_so_valem_com_atestado(tmp_path):
     v15_3 = next(c for c in fontes["camadas"] if c["camada"] == "correcao_v15_3")
     casos = [(bloco8["complementos"][0], "sha256", "c" * 64, "não está em"), (bloco8["complementos"][0], "documento", "999", "muda o documento"),
              (v15_3, "substituicoes", [], "sem substituição"), (v15_3["substituicoes"][0], "documento", "999999", "não está em"),
-             (v15_3["substituicoes"][0], "atestado_em", "data/audits/escala_v15_3_documentos_20261207/LEIA_ME.md", "pede um atestado .csv")]
+             (v15_3["substituicoes"][0], "atestado_em", "versionado/audits/escala_v15_3_documentos_20261207/LEIA_ME.md", "pede um atestado .csv")]
     for alvo, chave, valor, erro in casos:
         antigo, alvo[chave] = alvo[chave], valor
         (tmp_path / "f.json").write_text(json.dumps(fontes), encoding="utf8")
@@ -654,7 +654,7 @@ def test_substituicao_com_atestado_csv_exige_documento_zip_e_sha256_numa_linha(t
     enjoei = reg.filter((pl.col("company_id") == "BR_CVM_025259") & (pl.col("camada") == "correcao_v15_3"))  # a P14 encadeia outra camada
     assert enjoei["sha256"].unique().to_list() == ["17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab"]
     # o atestado .csv: a linha que levantar_104942.py grava (formato de documentos.csv)
-    docs = pl.read_csv(ROOT / "data/audits/escala_v15_3_documentos_20261207/documentos.csv", infer_schema_length=0)
+    docs = pl.read_csv(ROOT / "versionado/audits/escala_v15_3_documentos_20261207/documentos.csv", infer_schema_length=0)
     linha = docs.filter(pl.col("id_doc") == "105300").with_columns(
         pl.lit("104942").alias("id_doc"), pl.lit("16").alias("versao"), pl.lit("197855783.0").alias("qt_on"), pl.lit(s["zip"]).alias("zip"),
         pl.lit("17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab").alias("zip_sha256"), pl.lit("encontrado").alias("situacao"),
@@ -956,7 +956,7 @@ def test_patrimonio_conhecido_usa_a_data_de_conhecimento_e_nunca_a_celula_conhec
     assert out["reference_date"].to_list()[1:] == [date(2019, 9, 30), date(2019, 9, 30), date(2020, 3, 31)]
 
 
-@pytest.mark.skipif(not (ROOT / "data/exports/v17_20261030/painel_fundamentos.parquet").is_file(), reason="sem o painel da v17")
+@pytest.mark.skipif(not (ROOT / "versionado/exports/v17_20261030/painel_fundamentos.parquet").is_file(), reason="sem o painel da v17")
 def test_patrimonio_conhecido_na_v17_respeita_as_celulas_conhecidas_depois():
     # BR_CVM_003190: o PL de 2012-09-30 e de 2012-12-31 só é conhecido em 21/11/2014 (conhecimento_celulas_v17); a linha diz 21/12/2012 e 30/04/2013
     ate = pl.DataFrame({"company_id": ["BR_CVM_003190"] * 3, "a": [date(2013, 1, 31), date(2013, 5, 31), date(2014, 12, 31)]})
@@ -1189,7 +1189,7 @@ def test_reproduz_casos_extremos_linha_a_linha():
 
 # --- base inteira (decisão de 07/12/2026: refazer a base inteira, nada congelado) -----------------------------------------------------------------
 
-LINHA_BASE_V15_3 = ROOT / "data/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet"
+LINHA_BASE_V15_3 = ROOT / "versionado/research/ff3_capitalizacao_v15_3_20261027/capitalizacao_documental_contemporanea.parquet"
 
 
 def _bi_reg(*linhas):
@@ -1267,10 +1267,10 @@ def test_dezembro_herda_a_prova_mensal_so_com_o_valor_igual_ao_antes():
 
 def test_o_registro_de_dezembro_e_o_da_conferencia_p11():
     """008605 em 2022-12 (conferência P11, 11/12/2026): a linha dezembro_formacao vira NA com causa; o arquivo é o proposto pelo PC."""
-    reg = cap.ler_erro_provado_dezembro(ROOT / "data/live/capitalizacao")
-    p11 = cap.validar_erro_provado(pl.read_csv(ROOT / "data/audits/conferencia_20261209/pc/parte_p11/erro_provado_dezembro_proposto_p11.csv",
+    reg = cap.ler_erro_provado_dezembro(ROOT / "versionado/live/capitalizacao")
+    p11 = cap.validar_erro_provado(pl.read_csv(ROOT / "versionado/audits/conferencia_20261209/pc/parte_p11/erro_provado_dezembro_proposto_p11.csv",
                                                infer_schema_length=0))
-    p13 = cap.validar_erro_provado(pl.read_csv(ROOT / "data/audits/conferencia_20261209/pc/parte_p13/erro_provado_dezembro_proposto_p13.csv",
+    p13 = cap.validar_erro_provado(pl.read_csv(ROOT / "versionado/audits/conferencia_20261209/pc/parte_p13/erro_provado_dezembro_proposto_p13.csv",
                                                infer_schema_length=0))
     p14 = cap.validar_erro_provado(pl.read_csv(CONFERENCIA_P14_PASTA / "erro_provado_dezembro_proposto_p14.csv", infer_schema_length=0))
     p16 = cap.validar_erro_provado(pl.read_csv(CONFERENCIA_P16_PASTA / "erro_provado_dezembro_proposto_p16.csv", infer_schema_length=0))
@@ -1449,10 +1449,10 @@ REGRAS_V12 = {"BR_CVM_019569": {"tipo": "direitos_economicos", "classe": "ON", "
               "BR_CVM_021490": {"tipo": "classes_pela_unit", "unit": "ALUP11", "acoes_por_unit": 3},
               "BR_CVM_022551": {"tipo": "classes_pela_unit", "unit": "ABRE11", "acoes_por_unit": 3},
               "BR_CVM_008672": {"tipo": "classe_pela_unit", "unit": "IGTI11", "classe": "PN", "composicao": {"ON": 1, "PN": 2}}}
-V12_3 = ROOT / "data/research/ff3_capitalizacao_v12_3_20261018/correcoes_capitalizacao.csv"
-V12_4 = ROOT / "data/research/ff3_capitalizacao_v12_4_20261018/correcoes_capitalizacao_v12_4.csv"
-SAIDA_FF3_20261016 = ROOT / "data/research/ff3_capitalizacao_20261016/capitalizacao_documental_contemporanea.parquet"
-TABELA_V15 = ROOT / "data/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet"
+V12_3 = ROOT / "versionado/research/ff3_capitalizacao_v12_3_20261018/correcoes_capitalizacao.csv"
+V12_4 = ROOT / "versionado/research/ff3_capitalizacao_v12_4_20261018/correcoes_capitalizacao_v12_4.csv"
+SAIDA_FF3_20261016 = ROOT / "versionado/research/ff3_capitalizacao_20261016/capitalizacao_documental_contemporanea.parquet"
+TABELA_V15 = ROOT / "versionado/research/ff3_capitalizacao_v15_20261024/capitalizacao_documental_contemporanea.parquet"
 
 
 def test_as_regras_de_unit_e_de_direitos_economicos_reproduzem_as_camadas_v12_3_e_v12_4():

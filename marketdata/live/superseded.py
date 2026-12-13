@@ -6,7 +6,7 @@ reapresenta o documento antes do corte da linha de doze meses, o número conheci
 
 Aqui o preparo lista, para cada documento, a data de entrega da primeira versão posterior que o substitui, e a lista vai para a chave
 ``superseded_version_guard`` dos trimestres aceitos (marketdata/services/accepted_quarters.py), que barra a soma quando um documento dela foi
-substituído até o corte. A regra é igual para todas as companhias; as constantes ficam em data/live/versao_substituida.json:
+substituído até o corte. A regra é igual para todas as companhias; as constantes ficam em versionado/live/versao_substituida.json:
 
 - ``statements``: as demonstrações de fluxo comparadas (DRE, DFC e DVA), no exercício corrente do documento;
 - ``only_when_changed``: verdadeiro, só conta a versão posterior que muda algum número dessas demonstrações (a reapresentação que repete os
@@ -42,7 +42,7 @@ from typing import Optional
 
 import polars as pl
 
-RULE = Path("data/live/versao_substituida.json")
+RULE = Path("versionado/live/versao_substituida.json")
 KEYS = {"version", "decisao", "statements", "only_when_changed", "reread_in_force", "block_both_sides_when_later_differs"}
 OPTIONAL = {"reread_in_force", "block_both_sides_when_later_differs"}
 COLUMNS = {"document_key": pl.String, "company_id": pl.String, "document_type": pl.String, "reference_date": pl.String, "filing_version": pl.Int64,

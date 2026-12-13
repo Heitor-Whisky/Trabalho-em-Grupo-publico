@@ -14,7 +14,7 @@ Módulos (comando: ``python -m marketdata cadeia-base <config> <etapa|plano>``, 
 - ``mapa_colunas``: de que colunas da formação ou do painel cada coluna da base vem (o column_map da v17, do Bloco 8 e da rodada5).
 
 Cada função daqui é cópia fiel da do script de origem (data/audits/rodada5_base_20261212), citado no docstring do módulo; tests/test_cadeia_base.py
-compara o que dá para comparar sem dado, e a prova por sha256 no PC (data/audits/cadeia_base_20261212) compara a base inteira.
+compara o que dá para comparar sem dado, e a prova por sha256 no PC (versionado/audits/cadeia_base_20261212) compara a base inteira.
 
 Fora do fecho de imports das rodadas e do preparo da base: este pacote chama os serviços, nunca o contrário.
 """

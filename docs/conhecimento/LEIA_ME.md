@@ -9,7 +9,7 @@ O que o projeto aprendeu sobre fundamentos de companhias abertas brasileiras, re
 | [ACHADOS.md](ACHADOS.md) | O que a pesquisa concluiu, o que é frágil e o que não se sustentou |
 | [INDICADORES.md](INDICADORES.md) | Catálogo e variáveis principais, com fórmula e cobertura. Gerado |
 | [Dossiês](empresas/LEIA_ME.md) | Uma página por companhia: símbolos no tempo, cobertura, indicadores, marcas e curadoria. Gerados |
-| `data/conhecimento/registro_curadoria.parquet` | Toda intervenção feita à mão ou por regra, por companhia, período, tema e evidência: 132.411 linhas. Gerado |
+| `versionado/conhecimento/registro_curadoria.parquet` | Toda intervenção feita à mão ou por regra, por companhia, período, tema e evidência: 132.411 linhas. Gerado |
 
 Em outros lugares: [consulta](../operacao/CONSULTA.md), [estudos](../operacao/ESTUDOS.md), [pendências](../pesquisa/PENDENCIAS_PROXIMA_VERSAO.md) e [plano do instrumento](../pesquisa/PLANO_INSTRUMENTO.md).
 

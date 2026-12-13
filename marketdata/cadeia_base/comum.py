@@ -39,7 +39,7 @@ LAYER_ACCEPTED = (LAYER_RULE, LAYER_META, LAYER_INHERITED, LAYER_ORDER, LAYER_NE
 TTM_MARKS = ("ttm_rotas_divergentes", "ttm_quebra_apresentacao", "ttm_perimetro_misto")
 
 # O fecho que, mudado, invalida a cadeia: o motor (com esta cadeia, que mora nele) e as regras.
-WATCHED = ["marketdata", "data/live/regras_release", "data/live/regras_curadas.json"]
+WATCHED = ["marketdata", "versionado/live/regras_release", "versionado/live/regras_curadas.json"]
 
 
 def module(name: str) -> Path:

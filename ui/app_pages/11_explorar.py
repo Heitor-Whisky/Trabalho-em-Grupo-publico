@@ -5,6 +5,7 @@ import polars as pl
 import streamlit as st
 
 from marketdata.utils.dates import date_expr
+from marketdata.utils.paths import localizar
 from ui.utils import tables
 from ui.utils.delivery import catalog_file, date_bounds, didactic_base, display_path, distinct, parquet_schema, show_catalog_problem
 
@@ -19,8 +20,8 @@ st.title("Explorar base e painel")
 datasets = {}
 base = didactic_base()
 if base is not None:
-    datasets["Base didática: amostra principal"] = base / "base_principal.parquet"
-    datasets["Base didática: arquivo do Gretl"] = base / "base_gretl.parquet"
+    datasets["Base didática: amostra principal"] = localizar(base / "base_principal.parquet")
+    datasets["Base didática: arquivo do Gretl"] = localizar(base / "base_gretl.parquet")
 for key, label in (("panel", "Painel contábil (point-in-time)"), ("panel_restated", "Painel reapresentado")):
     path = catalog_file(key)
     if path is not None:

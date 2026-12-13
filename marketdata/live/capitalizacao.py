@@ -1,14 +1,14 @@
 """A capitalização única no pacote: as partes A, B e C, as travas e o log da marca, com as regras num arquivo (pendência 0o, etapas 1 a 3).
 
-    python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <parquet> --regras data/live/capitalizacao \
-        --esperado data/live/capitalizacao/esperado/<safra>.json --saida <pasta>
+    python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <parquet> --regras versionado/live/capitalizacao \
+        --esperado versionado/live/capitalizacao/esperado/<safra>.json --saida <pasta>
 
-O módulo reproduz data/research/ff3_capitalizacao_unica_20261203/corrigir.py (que fica intocado, como registro histórico) e o log da marca na
-regra b de data/audits/base_capunica_20261204/comum.py (mark_log). Nenhuma regra muda aqui: as constantes que valiam no script estão em
-data/live/capitalizacao/regras.json (iguais para todas as companhias), os casos conferidos um a um em conferidos.json (cada um com documento e
+O módulo reproduz versionado/research/ff3_capitalizacao_unica_20261203/corrigir.py (que fica intocado, como registro histórico) e o log da marca na
+regra b de versionado/audits/base_capunica_20261204/comum.py (mark_log). Nenhuma regra muda aqui: as constantes que valiam no script estão em
+versionado/live/capitalizacao/regras.json (iguais para todas as companhias), os casos conferidos um a um em conferidos.json (cada um com documento e
 motivo) e as contagens esperadas em esperado/<safra>.json. Contagem diferente da esperada para a execução, como o EXPECTED do script.
 
-O mecanismo, em português simples (detalhe em data/audits/capitalizacao_unica_20261203/LEIA_ME.md): o valor de mercado é a soma, classe por classe,
+O mecanismo, em português simples (detalhe em versionado/audits/capitalizacao_unica_20261203/LEIA_ME.md): o valor de mercado é a soma, classe por classe,
 de ações vezes preço no fim do mês. A formação lê só a linha mensal, e dela só me_documental, por isso só me_documental muda.
 - A: erros provados (veredito erro_provado de revisao_36.csv, com documento, sha256 e motivo): me_documental passa do valor antes ao depois.
 - B: linhas mensais sem valor nos meses de ESCOPO_B ganham o valor pelo quadro de capital do FRE entregue até a data a, com o filtro de aumento,
@@ -20,7 +20,7 @@ valor de mercado vazio a todas as companhias sem erro.
 O mês novo (etapa 4, decisões D1, D2, D3 e D5 do pesquisador em 07/12/2026), com --anterior (a tabela vigente):
 
     python -m marketdata atualizar capitalizacao <rotulo> --base-capitalizacao <linha-base nova do FF3> --anterior <tabela vigente> \
-        --regras data/live/capitalizacao --saida <pasta> --mes-cobertura <AAAA-MM> [--ultimo-mes-congelado AAAA-MM]
+        --regras versionado/live/capitalizacao --saida <pasta> --mes-cobertura <AAAA-MM> [--ultimo-mes-congelado AAAA-MM]
 
 - emendar (D1): os meses até o último mês completo ficam congelados, iguais à tabela vigente; só entram as linhas posteriores da linha-base nova; as
   diferenças da linha-base nova nos meses congelados vão para diferencas_passado.csv, sem aplicar.
@@ -44,7 +44,7 @@ As fontes de C para meses novos (etapa 5, decisões D7 e D8):
 
 A base inteira (decisão do pesquisador de 07/12/2026, refazer a base sem congelar nada; pendência 0o, etapa 7):
 
-    python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capitalizacao <linha-base nova do FF3> --regras data/live/capitalizacao \
+    python -m marketdata atualizar capitalizacao <rotulo> --base-inteira --base-capitalizacao <linha-base nova do FF3> --regras versionado/live/capitalizacao \
         --saida <pasta> --mes-cobertura <AAAA-MM> (--fre-capital <pasta> --patrimonio <release> | --sem-teste-c) \
         (--cotahist <parquet> [<parquet> ...] | --sem-liquidez-classe) [--comparar <tabela vigente>]
 
@@ -67,18 +67,19 @@ from typing import Optional
 import polars as pl
 
 from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.paths import localizar
 
 # os insumos de 03/12/2026 (corrigir.py), relativos à raiz do projeto: o padrão dos argumentos do subcomando
 INSUMOS_PADRAO = {
-    "revisao": "data/audits/capital_2011_2019_20261129/revisao_36.csv",
-    "fre": ["data/audits/capitalizacao_unica_20261203/insumos_7d", "data/audits/capitalizacao_unica_20261203/complemento_fre_20261203"],
-    "eventos": "data/research/eventos_b3_20261126",
-    "extremos": "data/audits/capitalizacao_unica_20261203/insumos_7d/limite_escala/casos_extremos.csv",
-    "log_auditoria": "data/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+    "revisao": "versionado/audits/capital_2011_2019_20261129/revisao_36.csv",
+    "fre": ["versionado/audits/capitalizacao_unica_20261203/insumos_7d", "versionado/audits/capitalizacao_unica_20261203/complemento_fre_20261203"],
+    "eventos": "versionado/research/eventos_b3_20261126",
+    "extremos": "versionado/audits/capitalizacao_unica_20261203/insumos_7d/limite_escala/casos_extremos.csv",
+    "log_auditoria": "versionado/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
     # os logs que FlagSources.live_capitalization lê antes deste (Bloco 8, auditoria, capitalização única); o log novo entra no fim
-    "logs_anteriores": ["data/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv",
-                        "data/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
-                        "data/audits/base_capunica_20261204/marcas/log_marca.csv"],
+    "logs_anteriores": ["versionado/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv",
+                        "versionado/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+                        "versionado/audits/base_capunica_20261204/marcas/log_marca.csv"],
 }
 FRE_LIDO, FRE_DOCUMENTOS = "fre_capital_lido.csv", "fre_capital_documentos.csv"
 EVENTOS_ARQUIVO, EMISSORES_ARQUIVO = "eventos_acoes.parquet", "emissores.parquet"
@@ -1013,7 +1014,7 @@ def montar_erro_provado(raiz: Optional[Path] = None, fontes: Optional[Path] = No
     curadoria (documento, arquivo e zip_sha256); na única, as colunas documentos, sha256 e motivo da revisão; na v15.3, o levantamento dos
     documentos de 07/12/2026 (_camada_v15_3). Os complementos de uma camada (_complementar) só preenchem um sha256 que a fonte não trazia."""
     raiz = Path(raiz or _raiz())
-    cfg = json.loads(Path(fontes or raiz / "data/live/capitalizacao" / ERRO_PROVADO_FONTES).read_text("utf8"))
+    cfg = json.loads(Path(fontes or raiz / "versionado/live/capitalizacao" / ERRO_PROVADO_FONTES).read_text("utf8"))
     texto = {"infer_schema_length": 0}
     partes = []
     for c in cfg["camadas"]:
@@ -1162,7 +1163,7 @@ TIPOS_ESTRUTURA = {"classe_a_somar": {"coluna_quantidade", "coluna_preco", "colu
                    "classes_pela_unit": {"unit", "acoes_por_unit"},
                    "classe_pela_unit": {"unit", "classe", "composicao"}}
 TIPOS_COM_UNIT = ("classes_pela_unit", "classe_pela_unit")
-COTACOES_UNIT = "data/research/cotahist_b3_20261002/cotacoes.parquet"  # COTAHIST sem ajuste, com o sha256 do arquivo da B3 por linha
+COTACOES_UNIT = "versionado/research/cotahist_b3_20261002/cotacoes.parquet"  # COTAHIST sem ajuste, com o sha256 do arquivo da B3 por linha
 
 
 def validar_estruturais(est: dict) -> dict:
@@ -1778,7 +1779,8 @@ def _raiz() -> Path:
 
 def _caminho(p, raiz: Path) -> Path:
     p = Path(p)
-    return p if p.is_absolute() else raiz / p
+    # relativo: data/x ou versionado/x onde estiver (o rastreado mudou de data/ para versionado/ em 13/12/2026)
+    return p if p.is_absolute() else localizar(p, raiz)
 
 
 def _rel(p: Path, raiz: Path) -> str:

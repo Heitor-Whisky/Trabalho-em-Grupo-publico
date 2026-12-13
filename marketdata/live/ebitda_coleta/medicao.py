@@ -1,6 +1,6 @@
 """A coleta do EBITDA divulgado no pacote: o contrato de uma linha (validar) e a medição do erro contra o calculado (medir).
 
-Veio de data/audits/ebitda_divulgado_calibracao_20261129/ferramentas/medir_erro.py (a 6a), sem mudar nenhuma regra: só a forma de carregar
+Veio de versionado/audits/ebitda_divulgado_calibracao_20261129/ferramentas/medir_erro.py (a 6a), sem mudar nenhuma regra: só a forma de carregar
 rotulos e ponderacao mudou, e validar aceita uma linha sem amostra (o catálogo do juiz não tem sorteio). O contrato das colunas está em
 FORMATO_COLETA.md, na mesma pasta da 6a. A cópia de pesquisa fica como registro da 6a; este módulo é o que o programa usa.
 

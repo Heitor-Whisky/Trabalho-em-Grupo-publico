@@ -394,3 +394,55 @@ def research_environment(monkeypatch):
     monkeypatch.setenv("PYTHONHASHSEED", "0")
     monkeypatch.setenv("MKL_THREADING_LAYER", "sequential")
     monkeypatch.setenv("MKL_CBWR", "COMPATIBLE")
+
+
+# --- scripts antigos de data/ (versionados como rodaram) -----------------------------------------------------------------------------------
+
+_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _link(dst: Path, src: Path):
+    """Pasta dst apontando para src: junção no Windows (não pede administrador), link simbólico no resto."""
+    if os.name == "nt":
+        import _winapi
+
+        _winapi.CreateJunction(str(src), str(dst))
+    else:
+        os.symlink(src, dst, target_is_directory=True)
+
+
+@pytest.fixture
+def legado(monkeypatch, tmp_path):
+    """Os scripts antigos (versionados como rodaram) leem ROOT/"data/..." com ROOT = Path.cwd(), de antes de o rastreado ir para versionado/.
+    Rodam numa raiz temporária em que data/ aponta para versionado/ e as outras pastas para as do projeto. Devolve a função que leva um
+    caminho dessa raiz para o do projeto (data/x volta pelo localizar). Os links são desfeitos no fim, sem apagar o que apontam."""
+    raiz = tmp_path / "raiz_legada"
+    raiz.mkdir()
+    links = [raiz / "data"]
+    _link(links[0], _ROOT / "versionado")
+    for entry in _ROOT.iterdir():
+        if entry.is_dir() and entry.name not in ("data", "versionado", ".git"):
+            links.append(raiz / entry.name)
+            _link(links[-1], entry)
+    monkeypatch.chdir(raiz)
+
+    def ao_projeto(value):
+        if isinstance(value, tuple):
+            return tuple(ao_projeto(v) for v in value)
+        if not isinstance(value, Path):
+            return value
+        try:
+            rel = value.relative_to(raiz)
+        except ValueError:
+            return value
+        from marketdata.utils.paths import localizar
+
+        return localizar(_ROOT / rel, _ROOT) if rel.parts[:1] == ("data",) else _ROOT / rel
+
+    yield ao_projeto
+    monkeypatch.chdir(_ROOT)
+    for link in links:
+        if os.name == "nt":
+            os.rmdir(link)
+        else:
+            os.unlink(link)

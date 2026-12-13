@@ -125,8 +125,8 @@ def test_the_new_variables_of_30_11_have_rows_with_the_columns_of_the_panel_dict
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
-    new = pl.read_csv(root / "data/audits/contas_20261130/dicionario_variaveis_novas.csv", infer_schema_length=0)
-    v17 = pl.read_parquet(root / "data/exports/v17_20261030/dicionario.parquet")
+    new = pl.read_csv(root / "versionado/audits/contas_20261130/dicionario_variaveis_novas.csv", infer_schema_length=0)
+    v17 = pl.read_parquet(root / "versionado/exports/v17_20261030/dicionario.parquet")
     assert new.columns == v17.columns and not set(new["variable"]) & set(v17["variable"])
     assert sorted(new["variable"]) == ["cash_and_investments", "net_debt_identified_with_investments", "short_term_investments"]
 
@@ -493,5 +493,5 @@ def test_the_rule_files_of_the_fifth_run_load_with_marks_first():
 
     names = ["acumulado_contraditado_20261209", "conflito_rotas_20261208", "dva_contradiz_20261211", "ebitda_divulgado_20261208", "identidade_lucro_20261208",
              "rota_dre_20261208", "veiculo_20261208_marcas", "versao_substituida_20261209"]
-    loaded = rules.load([f"data/live/regras_release/{n}.json" for n in names], Path(__file__).resolve().parents[1])
+    loaded = rules.load([f"versionado/live/regras_release/{n}.json" for n in names], Path(__file__).resolve().parents[1])
     assert [r["id"] for r in loaded][-1] == "ebitda_divulgado_20261208" and all(rules.marked(r) for r in loaded[:-1])

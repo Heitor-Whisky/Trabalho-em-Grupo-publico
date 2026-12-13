@@ -1,4 +1,4 @@
-"""Memory watchdog of heavy runs, brought from data/audits/v10d_20261001/executar_limitado.py (kept there as the record of past runs).
+"""Memory watchdog of heavy runs, brought from versionado/audits/v10d_20261001/executar_limitado.py (kept there as the record of past runs).
 
 Once a second it reads the free memory; below the floor it stops the run (children included) before the machine freezes, and the
 checkpoints allow resuming. A gap longer than ``GAP_SECONDS`` between readings means the machine was suspended and is noted.

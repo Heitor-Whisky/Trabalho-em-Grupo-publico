@@ -23,42 +23,42 @@
   "method_version": "didactic-panel-17",
   "output": "../data/exports/mestrado_didatico_v17_20261030",
   "inputs": {
-    "panel": "../data/audits/formacao_v17_20261030/resultado/painel_formacao.parquet",
-    "lineage": "../data/audits/didatico_v17_20261030/metadados_v17.parquet",
-    "returns": "../data/audits/formacao_v17_20261030/resultado/retornos_formacao.parquet",
-    "universe": "../data/research/round19/universo_v16.parquet",
-    "registry": "../data/research/round19/companies_reference_v16.parquet",
-    "previous_sample": "../data/exports/mestrado_didatico_v16_2_20261030/base_principal.parquet",
-    "window_alerts": "../data/audits/formacao_v12_1_20261017/alertas/alertas_janela_v12_1.parquet",
-    "documents": "../data/audits/v16_20261028/documents_v16.parquet",
-    "comparability_alerts": "../data/audits/didatico_v17_20261030/alertas_comparabilidade_v17.csv",
-    "value_corrections": "../data/audits/didatico_v17_20261030/correcoes_valor_v17.csv",
-    "fallback_panel": "../data/audits/formacao_v17_20261030/resultado/demonstracoes_anteriores.parquet",
-    "row_flags": "../data/audits/didatico_v17_20261030/marcas_v17.csv",
-    "scale_panel": "../data/exports/v17_20261030/painel_fundamentos.parquet",
+    "panel": "../versionado/audits/formacao_v17_20261030/resultado/painel_formacao.parquet",
+    "lineage": "../versionado/audits/didatico_v17_20261030/metadados_v17.parquet",
+    "returns": "../versionado/audits/formacao_v17_20261030/resultado/retornos_formacao.parquet",
+    "universe": "../versionado/research/round19/universo_v16.parquet",
+    "registry": "../versionado/research/round19/companies_reference_v16.parquet",
+    "previous_sample": "../versionado/exports/mestrado_didatico_v16_2_20261030/base_principal.parquet",
+    "window_alerts": "../versionado/audits/formacao_v12_1_20261017/alertas/alertas_janela_v12_1.parquet",
+    "documents": "../versionado/audits/v16_20261028/documents_v16.parquet",
+    "comparability_alerts": "../versionado/audits/didatico_v17_20261030/alertas_comparabilidade_v17.csv",
+    "value_corrections": "../versionado/audits/didatico_v17_20261030/correcoes_valor_v17.csv",
+    "fallback_panel": "../versionado/audits/formacao_v17_20261030/resultado/demonstracoes_anteriores.parquet",
+    "row_flags": "../versionado/audits/didatico_v17_20261030/marcas_v17.csv",
+    "scale_panel": "../versionado/exports/v17_20261030/painel_fundamentos.parquet",
     "fca_archives": [
-      "../data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2010.zip",
-      "../data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2011.zip",
-      "../data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2012.zip",
-      "../data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2013.zip",
-      "../data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2014.zip",
-      "../data/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2015.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2016.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2017.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2018.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2019.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2020.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2021.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2022.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2023.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2024.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2025.zip",
-      "../data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2026.zip"
+      "../versionado/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2010.zip",
+      "../versionado/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2011.zip",
+      "../versionado/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2012.zip",
+      "../versionado/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2013.zip",
+      "../versionado/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2014.zip",
+      "../versionado/audits/revisao_v11_1_20261004/universo_486_conciliacao/fontes/fca_cia_aberta_2015.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2016.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2017.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2018.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2019.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2020.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2021.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2022.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2023.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2024.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2025.zip",
+      "../versionado/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2026.zip"
     ],
-    "v9_window_alerts": "../data/audits/didatico_v12_1_20261017/janelas_testadas_provento_alertas.parquet",
-    "v9_returns": "../data/audits/didatico_v12_1_20261017/janelas_testadas_provento_retornos.parquet",
-    "e10_reconstructions": "../data/audits/revisao_v11_20261004/evidencias/E10_subscricoes_direitos/reconstrucoes.csv",
-    "scope_equivalence": "../data/audits/didatico_v17_20261030/equivalencia_escopo_b3.csv"
+    "v9_window_alerts": "../versionado/audits/didatico_v12_1_20261017/janelas_testadas_provento_alertas.parquet",
+    "v9_returns": "../versionado/audits/didatico_v12_1_20261017/janelas_testadas_provento_retornos.parquet",
+    "e10_reconstructions": "../versionado/audits/revisao_v11_20261004/evidencias/E10_subscricoes_direitos/reconstrucoes.csv",
+    "scope_equivalence": "../versionado/audits/didatico_v17_20261030/equivalencia_escopo_b3.csv"
   },
   "observation_key": [
     "company_id",
@@ -2108,7 +2108,7 @@
       "definition": "Conferência do retorno da janela entre o Yahoo e a série de retorno total da B3",
       "unit": "categoria",
       "formula": "",
-      "limitation": "concordante (até 1 pp), divergencia_1_5pp, corrigido_para_b3, yahoo_confirmado, divergente_inconclusivo, corrigir_nao_aplicado, sem_comparacao_b3_quebra, somente_b3, somente_yahoo (data/audits/revisao_v9_20261003)."
+      "limitation": "concordante (até 1 pp), divergencia_1_5pp, corrigido_para_b3, yahoo_confirmado, divergente_inconclusivo, corrigir_nao_aplicado, sem_comparacao_b3_quebra, somente_b3, somente_yahoo (versionado/audits/revisao_v9_20261003)."
     },
     {
       "variable": "restituicao_capital_na_janela",
@@ -2904,7 +2904,7 @@
       "definition": "A capitalização do FF3 no mês da formação foi corrigida: quantidade por potência de 10 ou PN pela unit (v12.3)",
       "formula": "",
       "unit": "booleano",
-      "limitation": "Erro com evidência (fator exato e documento vizinho; composição da unit IGTI11); data/research/ff3_capitalizacao_v12_3_20261018; cenário sem_capitalizacao_corrigida.",
+      "limitation": "Erro com evidência (fator exato e documento vizinho; composição da unit IGTI11); versionado/research/ff3_capitalizacao_v12_3_20261018; cenário sem_capitalizacao_corrigida.",
       "gretl_name": "cap_fixed"
     },
     {
@@ -3015,7 +3015,7 @@
       "definition": "Valor de mercado com quantidade de ações de documento da CVM fora do acervo do FF3 (DFP 72141 em 2018-03; atas IPE 1003825/1019989 em 2026-03; v15)",
       "formula": "",
       "unit": "booleano",
-      "limitation": "Curadoria azul_lnme aprovada em 24/10/2026 (data/research/ff3_capitalizacao_v15_20261024): documentos entregues antes da data do valor de mercado. Em 2018-03 vale também a razão de direitos econômicos (capitalizacao_direitos_economicos). Afeta ln_me e B/M. Cenário sem_capitalizacao_quantidade_documental.",
+      "limitation": "Curadoria azul_lnme aprovada em 24/10/2026 (versionado/research/ff3_capitalizacao_v15_20261024): documentos entregues antes da data do valor de mercado. Em 2018-03 vale também a razão de direitos econômicos (capitalizacao_direitos_economicos). Afeta ln_me e B/M. Cenário sem_capitalizacao_quantidade_documental.",
       "gretl_name": "cap_qtd_doc"
     },
     {
@@ -3030,7 +3030,7 @@
       "definition": "Alguma regressora contábil usa um trimestre de versão que já tinha versão posterior entregue até a formação",
       "formula": "",
       "unit": "booleano",
-      "limitation": "Não exclui. Cada trimestre do TTM é o valor aceito no documento em que ele foi a observação (convenção do primeiro divulgado). Uma versão posterior entregue antes da formação não substitui esse valor (marca revisao_conhecida_nao_usada, 347 linhas da base; cenário sem_revisao_conhecida_nao_usada). A alternativa, a última versão disponível em cada formação, também só usa informação conhecida na data: é uma escolha metodológica, não a correção de uma antecipação. Erros comprovados (versão substituída antes da primeira formação, trimestre que não fecha com o próprio acumulado, escala trocada) saem do painel. Detalhe por linha em data/audits/didatico_v15_2_20261026/revisoes_conhecidas_por_linha_v15_2.csv."
+      "limitation": "Não exclui. Cada trimestre do TTM é o valor aceito no documento em que ele foi a observação (convenção do primeiro divulgado). Uma versão posterior entregue antes da formação não substitui esse valor (marca revisao_conhecida_nao_usada, 347 linhas da base; cenário sem_revisao_conhecida_nao_usada). A alternativa, a última versão disponível em cada formação, também só usa informação conhecida na data: é uma escolha metodológica, não a correção de uma antecipação. Erros comprovados (versão substituída antes da primeira formação, trimestre que não fecha com o próprio acumulado, escala trocada) saem do painel. Detalhe por linha em versionado/audits/didatico_v15_2_20261026/revisoes_conhecidas_por_linha_v15_2.csv."
     },
     {
       "variable": "equity_controlling",
@@ -3121,7 +3121,7 @@
       "definition": "O valor de mercado da formação foi corrigido por documento entregue até a data (curadoria da v17)",
       "unit": "booleano",
       "formula": "",
-      "limitation": "data/research/ff3_capitalizacao_v17_20261030 (correcoes_capitalizacao_v17.csv); 77 formações. Cenário sem_capitalizacao_v17_corrigida."
+      "limitation": "versionado/research/ff3_capitalizacao_v17_20261030 (correcoes_capitalizacao_v17.csv); 77 formações. Cenário sem_capitalizacao_v17_corrigida."
     },
     {
       "variable": "sucessao_v17",
@@ -3686,35 +3686,35 @@
     {
       "company_id": "BR_CVM_013781",
       "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
-      "sector_evidence": "São Carlos: locação e venda de imóveis comerciais em todos os exercícios examinados; 2012 segmento único 'property management' (locação 48%, venda 52% da receita bruta; data/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_013781_2012_DF.txt L958, L1947-1950); 2019 Office 58,6% e conveniência (L2040, L2071-2072); 2025 Office 53,4% e Best Center (L3429-3444). Setor CVM: construção civil e imobiliário (como Multiplan)."
+      "sector_evidence": "São Carlos: locação e venda de imóveis comerciais em todos os exercícios examinados; 2012 segmento único 'property management' (locação 48%, venda 52% da receita bruta; versionado/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_013781_2012_DF.txt L958, L1947-1950); 2019 Office 58,6% e conveniência (L2040, L2071-2072); 2025 Office 53,4% e Best Center (L3429-3444). Setor CVM: construção civil e imobiliário (como Multiplan)."
     },
     {
       "company_id": "BR_CVM_019925",
       "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
-      "sector_evidence": "BR Properties: unidade de negócio única de imóveis comerciais (aquisição, gestão, locação e venda); locação 98,5% da receita bruta em 2012 (data/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_019925_2012_DF.txt L706, L4216, L3589-3598), 96,4% em 2018 (BR_CVM_019925_2018_DF.txt L3217, L2730-2739) e 78,2% no 1S23 (ITR 2T23, BR_CVM_019925_2023_DF.txt L2911, L2459-2469)."
+      "sector_evidence": "BR Properties: unidade de negócio única de imóveis comerciais (aquisição, gestão, locação e venda); locação 98,5% da receita bruta em 2012 (versionado/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_019925_2012_DF.txt L706, L4216, L3589-3598), 96,4% em 2018 (BR_CVM_019925_2018_DF.txt L3217, L2730-2739) e 78,2% no 1S23 (ITR 2T23, BR_CVM_019925_2023_DF.txt L2911, L2459-2469)."
     },
     {
       "company_id": "BR_CVM_020044",
       "sector": "Emp. Adm. Part. - Comunicação e Informática",
-      "sector_evidence": "CSU: processamento de cartões e meios de pagamento (CSU CardSystem / CSU.Pays) 53,6% da receita líquida em 2012 (data/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_020044_2012_DF.txt L2412-2421), 52,3% em 2019 (BR_CVM_020044_2019_DF.txt L2520-2531) e 62,6% em 2025 (BR_CVM_020044_2025_DF.txt L4412, L4439); o resto é contact center e serviços digitais. Setor CVM: comunicação e informática."
+      "sector_evidence": "CSU: processamento de cartões e meios de pagamento (CSU CardSystem / CSU.Pays) 53,6% da receita líquida em 2012 (versionado/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_020044_2012_DF.txt L2412-2421), 52,3% em 2019 (BR_CVM_020044_2019_DF.txt L2520-2531) e 62,6% em 2025 (BR_CVM_020044_2025_DF.txt L4412, L4439); o resto é contact center e serviços digitais. Setor CVM: comunicação e informática."
     },
     {
       "company_id": "BR_CVM_016632",
       "sector": "Emp. Adm. Part. - Petroquímicos e Borracha",
-      "sector_evidence": "Dexxos (ex-GPC Participações): segmento químico (resinas, formol, metanol) 64,5% da receita líquida em 2013 (data/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_016632_2013_DF.txt L1277-1303), 64,7% em 2019 (BR_CVM_016632_2019_DF.txt L3041, L3062) e 71,9% em 2025 (BR_CVM_016632_2025_DF.txt L4588, L1751-1759); o resto é tubos de aço. Setor CVM: petroquímicos e borracha (como a Unipar)."
+      "sector_evidence": "Dexxos (ex-GPC Participações): segmento químico (resinas, formol, metanol) 64,5% da receita líquida em 2013 (versionado/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_016632_2013_DF.txt L1277-1303), 64,7% em 2019 (BR_CVM_016632_2019_DF.txt L3041, L3062) e 71,9% em 2025 (BR_CVM_016632_2025_DF.txt L4588, L1751-1759); o resto é tubos de aço. Setor CVM: petroquímicos e borracha (como a Unipar)."
     },
     {
       "company_id": "BR_CVM_015423",
       "start": "2020-06-30",
       "end": "2024-12-10",
       "sector": "Emp. Adm. Part. - Educação",
-      "sector_evidence": "Atom (depois Fictor Alimentos), no período da companhia na base (company_periods, E12): material didático e conteúdo educacional sobre o mercado financeiro, 100% da receita líquida em 2020 (data/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_015423_2020_DF.txt L1432-1437, L1603) e segmento único 'Material didático' em 2022 (BR_CVM_015423_2022_DF.txt L2345-2350, L2105-2112); em 2024 o segmento educacional foi cindido (operação descontinuada; BR_CVM_015423_2024_DF.txt L622-696), depois da última linha da base (06/2024)."
+      "sector_evidence": "Atom (depois Fictor Alimentos), no período da companhia na base (company_periods, E12): material didático e conteúdo educacional sobre o mercado financeiro, 100% da receita líquida em 2020 (versionado/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_015423_2020_DF.txt L1432-1437, L1603) e segmento único 'Material didático' em 2022 (BR_CVM_015423_2022_DF.txt L2345-2350, L2105-2112); em 2024 o segmento educacional foi cindido (operação descontinuada; BR_CVM_015423_2024_DF.txt L622-696), depois da última linha da base (06/2024)."
     },
     {
       "company_id": "BR_CVM_015458",
       "end": "2023-09-30",
       "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
-      "sector_evidence": "Embpar (Battistella): concessionária Scania (veículos pesados) 71,2% da receita líquida em 2020 (data/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_015458_2020_DF.txt L2334-2349, L2185) e cerca de 80% em 2022-2023 até a redução de capital de setembro de 2023, que entregou a Cotrasa aos acionistas (BR_CVM_015458_2023_DF.txt L1156, L2617, L2773-2782); depois, receita residual de madeira e locação (BR_CVM_015458_2025_DF.txt L2165-2179), sem setor principal."
+      "sector_evidence": "Embpar (Battistella): concessionária Scania (veículos pesados) 71,2% da receita líquida em 2020 (versionado/audits/didatico_v12_3_20261018/setor_predominancia/textos/BR_CVM_015458_2020_DF.txt L2334-2349, L2185) e cerca de 80% em 2022-2023 até a redução de capital de setembro de 2023, que entregou a Cotrasa aos acionistas (BR_CVM_015458_2023_DF.txt L1156, L2617, L2773-2782); depois, receita residual de madeira e locação (BR_CVM_015458_2025_DF.txt L2165-2179), sem setor principal."
     }
   ],
   "diagnostic_labels": "v14",
@@ -3726,13 +3726,13 @@
       "limitation": "Não é apenas lucro atribuível aos controladores; obrigatório, sem log ou winsorização. Convenção do primeiro divulgado, por referência: o painel tem uma observação por companhia e referência, com a versão entregue primeiro entre as que ficam depois da seleção de versões, e esse valor vale em todas as formações seguintes. Vale para os trimestres anteriores do TTM e também para o próprio documento da observação quando a companhia não entrega o período seguinte a tempo e a mesma referência volta a ser a observação (Tecnosolo 2012-06-30, Blue Tech 2018-03-31, Marisa 2024-06-30 e Grupo Toky 2026-06-30). Uma versão posterior entregue antes da formação não substitui o valor (marca revisao_conhecida_nao_usada, 347 linhas da base; cenário sem_revisao_conhecida_nao_usada). A alternativa, a última versão disponível em cada formação, também só usa informação conhecida na data: é uma escolha metodológica, não a correção de uma antecipação. Erros comprovados (versão substituída antes da primeira formação, trimestre que não fecha com o próprio acumulado, escala trocada) saem do painel."
     },
     "filing_version": {
-      "limitation": "Versão do documento da observação: a entregue primeiro entre as que ficam (v15: versões anteriores recuperadas do RAD; v15.1: sem as substituídas antes da primeira formação). É a mais recente entregue até a formação, salvo quando a referência se repete de uma formação anterior e uma revisão foi entregue entre as duas: 4 linhas da base (Tecnosolo 2012-06-30, Blue Tech 2018-03-31, Marisa 2024-06-30 e Grupo Toky 2026-06-30), todas com revisao_conhecida_nao_usada (data/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv). Os trimestres anteriores do TTM podem vir de outra versão (convenção do primeiro divulgado)."
+      "limitation": "Versão do documento da observação: a entregue primeiro entre as que ficam (v15: versões anteriores recuperadas do RAD; v15.1: sem as substituídas antes da primeira formação). É a mais recente entregue até a formação, salvo quando a referência se repete de uma formação anterior e uma revisão foi entregue entre as duas: 4 linhas da base (Tecnosolo 2012-06-30, Blue Tech 2018-03-31, Marisa 2024-06-30 e Grupo Toky 2026-06-30), todas com revisao_conhecida_nao_usada (versionado/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv). Os trimestres anteriores do TTM podem vir de outra versão (convenção do primeiro divulgado)."
     },
     "signal_period_id": {
       "limitation": "Sinais em dias diferentes do mesmo trimestre não têm janelas idênticas. Código civil contínuo (2011T2 = 8045, 2012T1 = 8048): 2011T4 (8047) não tem observação. No Gretl, abrir_no_gretl.inp acrescenta calendario_gretl.csv antes de setobs, para que 2011T4 exista como período vazio e defasagens e diferenças respeitem a distância civil; posições vazias ficam NA, nunca zero."
     },
     "ln_me": {
-      "limitation": "Capitalização documental do FF3 v2.23, variante contemporânea (ações em circulação do documento disponível na data), com as correções de escala da v12.3, da v15 e da v15.3 (data/research/ff3_capitalizacao_v15_3_20261027: quantidade lida em unidades quando o documento estava em milhares, antes do primeiro FRE da companhia, ou 100 vezes fora; 11 companhias, 8 linhas da base v15.2). Mais 77 formações corrigidas por documento na v17 (data/research/ff3_capitalizacao_v17_20261030). Conferida contra a composição do capital da CVM desde 2020 (data/audits/formacao_v12_20261017/sinais)."
+      "limitation": "Capitalização documental do FF3 v2.23, variante contemporânea (ações em circulação do documento disponível na data), com as correções de escala da v12.3, da v15 e da v15.3 (versionado/research/ff3_capitalizacao_v15_3_20261027: quantidade lida em unidades quando o documento estava em milhares, antes do primeiro FRE da companhia, ou 100 vezes fora; 11 companhias, 8 linhas da base v15.2). Mais 77 formações corrigidas por documento na v17 (versionado/research/ff3_capitalizacao_v17_20261030). Conferida contra a composição do capital da CVM desde 2020 (data/audits/formacao_v12_20261017/sinais)."
     },
     "market_value": {
       "limitation": "Soma das classes; ver ln_me. O portão de qualidade alerta formações vizinhas da companhia cujo valor muda cerca de 100 ou 1000 vezes além do retorno da janela (qualidade/, escala_valor_mercado; v15.3)."
@@ -3742,14 +3742,14 @@
     },
     "capitalizacao_corrigida": {
       "definition": "A capitalização do FF3 no mês da formação foi corrigida: quantidade por potência de 10 ou PN pela unit (v12.3; v15.3)",
-      "limitation": "Erro com evidência (fator exato e documento vizinho; composição da unit IGTI11): data/research/ff3_capitalizacao_v12_3_20261018 e data/research/ff3_capitalizacao_v15_3_20261027 (correcoes_capitalizacao_v15_3.csv); cenário sem_capitalizacao_corrigida."
+      "limitation": "Erro com evidência (fator exato e documento vizinho; composição da unit IGTI11): versionado/research/ff3_capitalizacao_v12_3_20261018 e versionado/research/ff3_capitalizacao_v15_3_20261027 (correcoes_capitalizacao_v15_3.csv); cenário sem_capitalizacao_corrigida."
     },
     "observation_document": {
       "limitation": "A versão segue a convenção do primeiro divulgado por referência (ver filing_version e formation_date)."
     },
     "revisao_conhecida_nao_usada": {
       "definition": "Alguma regressora contábil usa uma versão que já tinha versão posterior entregue até a formação: num trimestre anterior do TTM ou, quando a referência se repete de uma formação anterior, no próprio documento da observação",
-      "limitation": "Não exclui. Convenção do primeiro divulgado, por referência: o painel tem uma observação por companhia e referência, com a versão entregue primeiro entre as que ficam depois da seleção de versões, e esse valor vale em todas as formações seguintes. Vale para os trimestres anteriores do TTM e também para o próprio documento da observação quando a companhia não entrega o período seguinte a tempo e a mesma referência volta a ser a observação (Tecnosolo 2012-06-30, Blue Tech 2018-03-31, Marisa 2024-06-30 e Grupo Toky 2026-06-30). Uma versão posterior entregue antes da formação não substitui o valor (marca revisao_conhecida_nao_usada, 347 linhas da base; cenário sem_revisao_conhecida_nao_usada). A alternativa, a última versão disponível em cada formação, também só usa informação conhecida na data: é uma escolha metodológica, não a correção de uma antecipação. Erros comprovados (versão substituída antes da primeira formação, trimestre que não fecha com o próprio acumulado, escala trocada) saem do painel. Detalhe por linha em data/audits/didatico_v15_2_20261026/revisoes_conhecidas_por_linha_v15_2.csv e, para o documento da observação, em data/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv."
+      "limitation": "Não exclui. Convenção do primeiro divulgado, por referência: o painel tem uma observação por companhia e referência, com a versão entregue primeiro entre as que ficam depois da seleção de versões, e esse valor vale em todas as formações seguintes. Vale para os trimestres anteriores do TTM e também para o próprio documento da observação quando a companhia não entrega o período seguinte a tempo e a mesma referência volta a ser a observação (Tecnosolo 2012-06-30, Blue Tech 2018-03-31, Marisa 2024-06-30 e Grupo Toky 2026-06-30). Uma versão posterior entregue antes da formação não substitui o valor (marca revisao_conhecida_nao_usada, 347 linhas da base; cenário sem_revisao_conhecida_nao_usada). A alternativa, a última versão disponível em cada formação, também só usa informação conhecida na data: é uma escolha metodológica, não a correção de uma antecipação. Erros comprovados (versão substituída antes da primeira formação, trimestre que não fecha com o próprio acumulado, escala trocada) saem do painel. Detalhe por linha em versionado/audits/didatico_v15_2_20261026/revisoes_conhecidas_por_linha_v15_2.csv e, para o documento da observação, em versionado/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv."
     },
     "ret_capm_pct": {
       "limitation": "Beta CAPM estimado antes da formação; fatores do NEFIN compostos entre a entrada e a saída. Nulo sem beta ou quando a saída passa de 08/09/2026 (fim do NEFIN no arquivo usado)."

@@ -7,7 +7,7 @@ on purpose: a proxy would pass for the real indicator. A denominator that can be
 The approximate EBITDA is ebit_ttm + dda_dva_ttm, the D&A of the value-added statement. ebitda_ttm takes the D&A of the income statement, dda_income_ttm, and stays null where its coverage was not
 proven: the approximate one covers 320 companies against 203 at 2024-12-31. Where both exist they agree in 11,602 of 11,606 v17 rows; in the other 4 the two D&A differ, by R$ 1 mil in three (rounding)
 and by R$ 433 mil in BR_CVM_016306 at 2012-06-30. Use ebitda_ttm when the strict scope matters.
-Against the EBITDA the companies print (calibration of 06/12/2026, data/audits/ebitda_divulgado_calibracao_20261129), ebitda_ttm is within 1% in about 92% of the weight; PANEL_NOTES
+Against the EBITDA the companies print (calibration of 06/12/2026, versionado/audits/ebitda_divulgado_calibracao_20261129), ebitda_ttm is within 1% in about 92% of the weight; PANEL_NOTES
 carries the note to docs/conhecimento/INDICADORES.md, and ACHADOS.md has the rates, ranges, weights and limits.
 
 The DuPont factors multiply to roe_total_ttm: tax burden over continuing operations, the effect of discontinued operations, interest burden, EBIT margin, asset turnover and equity

@@ -1,4 +1,4 @@
-"""A vintage becomes the inputs of a run. The proof against v17 is data/audits/atualizacao_20261031/conferir_safra.py and conferir_safra_piloto.py."""
+"""A vintage becomes the inputs of a run. The proof against v17 is versionado/audits/atualizacao_20261031/conferir_safra.py and conferir_safra_piloto.py."""
 import json
 from decimal import Decimal
 

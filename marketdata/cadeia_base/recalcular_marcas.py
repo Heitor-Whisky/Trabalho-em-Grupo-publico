@@ -72,7 +72,7 @@ def _bind(c) -> None:
     OLD_RUN = c.OLD_RUN
     OUT = O / "recalculo_marcas"
     B_BASE = RUN_BASE / "resultado"
-    RULE_FILE = LIVE / "versao_substituida.json"
+    RULE_FILE = c.CURATED_LIVE / "versao_substituida.json"
     LAYER_DIFF = O / "camadas/diferencas_camadas.csv"
     CAPTURE = capture_folder(c)
     SIDES = {"a": {"trilha": OLD_RUN / "pit/reintegrado/analytical_long.parquet", "documentos": LIVE / c.OLD_RUN_LABEL / "documentos.parquet",

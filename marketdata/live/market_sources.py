@@ -30,9 +30,10 @@ import polars as pl
 from marketdata.fundamentals.release import project_root
 from marketdata.live import market
 from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.paths import buscar, localizar
 
 RESEARCH = Path("data/research")
-FORMATION = Path("data/audits/formacao_v17_20261030/formacao_v17.json")
+FORMATION = Path("versionado/audits/formacao_v17_20261030/formacao_v17.json")
 OLD_VISTA = RESEARCH / "cotahist_vista_v11_20261004" / "anos"
 CVM_VINTAGES = Path("data/raw/safras")
 ADDED_REASON = ("negociado no à vista (mercado 010, BDI v1) depois do fim das séries de referência; companhia pelo FCA (ticker inteiro declarado pelo CNPJ) "
@@ -235,7 +236,8 @@ def renew_cotahist(root: Optional[Path] = None, today: Optional[date] = None, ye
 
 
 def latest_cotahist(root: Path) -> Path:
-    found = sorted(p for p in (Path(root) / RESEARCH).glob("cotahist_b3_2*") if p.is_dir() and (p / "manifest.json").exists())
+    # as safras do git (versionado/) e as baixadas (data/); numa pasta mista o manifest e os arquivos podem estar em raízes diferentes
+    found = [p for p in buscar(root, RESEARCH, "cotahist_b3_2*", logical=True) if localizar(p / "manifest.json", root).exists()]
     if not found:
         raise FileNotFoundError("nenhuma safra do COTAHIST (python -m marketdata fontes b3)")
     return found[-1]
@@ -244,9 +246,9 @@ def latest_cotahist(root: Path) -> Path:
 def vintage_vista(root: Path, vintage: Optional[Path] = None) -> list:
     """The spot-market files of a COTAHIST vintage: the old years of cotahist_vista_v11_20261004 and the vintage's year."""
     vintage = Path(vintage or latest_cotahist(root))
-    manifest = json.loads((vintage / "manifest.json").read_text(encoding="utf8"))
-    old = [p for p in sorted((Path(root) / OLD_VISTA).glob("COTAHIST_VISTA_*.parquet")) if int(p.stem.rsplit("_", 1)[1]) < manifest["ano"]]
-    return old + [vintage / manifest["vista"]["arquivo"]]
+    manifest = json.loads(localizar(vintage / "manifest.json", root).read_text(encoding="utf8"))
+    old = [p for p in buscar(root, OLD_VISTA, "COTAHIST_VISTA_*.parquet") if int(p.stem.rsplit("_", 1)[1]) < manifest["ano"]]
+    return old + [localizar(vintage / manifest["vista"]["arquivo"], root)]
 
 
 def renew_events(root: Optional[Path] = None, today: Optional[date] = None, config: Path = FORMATION, safra: Optional[Path] = None, **client_args) -> dict:

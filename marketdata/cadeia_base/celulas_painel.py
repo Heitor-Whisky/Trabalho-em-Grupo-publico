@@ -2,7 +2,7 @@
 de data/audits/rodada5_base_20261212/celulas_painel.py.
 
 O mecanismo: a trava da publicação (marketdata/live/release.py) só registra um painel porque toda mudança dele, por (coluna, companhia), tem causa:
-uma regra do recibo (data/live/regras_release, "mudança de regra: ...") ou documento novo da companhia ("<rótulo>: documentos novos ou
+uma regra do recibo (versionado/live/regras_release, "mudança de regra: ...") ou documento novo da companhia ("<rótulo>: documentos novos ou
 reapresentados da companhia"). A decisão fica em data/live/<rótulo>/mudancas_vs_<anterior>.parquet. Aqui cada célula diferente (exata, sem
 tolerância) ganha a classe:
 - ruido: diferença que rules.differs não conta (números a 1e-9 relativo, com piso 1), como o release;
