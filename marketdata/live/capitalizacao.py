@@ -878,6 +878,58 @@ def ler_erro_provado_dezembro(pasta) -> pl.DataFrame:
     return reg
 
 
+ERRO_PROVADO_DATAS = "erro_provado_datas.csv"
+ERRO_PROVADO_DATAS_COLUNAS = ["arquivo", "company_id", "ano_mes", "camada", "data_prova", "documentos_datados", "ids_sem_data"]
+COLUNAS_DATA_PROVA = ["erro_provado_data_prova", "erro_provado_prova_posterior"]
+
+
+def ler_erro_provado_datas(pasta, erro_provado: pl.DataFrame, erro_provado_dezembro: pl.DataFrame) -> pl.DataFrame:
+    """erro_provado_datas.csv: a data da prova de cada linha dos dois registros (decisão do pesquisador de 13/12/2026, cartão "Corrige, com a data
+    da prova", achado 9 da auditoria de 08/12/2026). A data é a entrega do último documento citado na linha (documento e motivo), achada nos
+    índices de entrega (FRE, ITR e DFP dos dados abertos, documentos da rodada, registro do RAD, IPE): medição M3 da conferência E2 de 13/12/2026
+    (versionado/audits/fase_e_20261213/pc/parte_e2). A correção continua no mês da linha, porque a quantidade de ações é um fato do mês e o erro
+    estava no registro; a data fica gravada para o estudo poder filtrar. Toda linha dos registros tem exatamente uma data, e nenhuma data sobra:
+    uma linha nova do registro sem a data para a execução."""
+    caminho = Path(pasta) / ERRO_PROVADO_DATAS
+    if not caminho.is_file():
+        raise SystemExit(f"{ERRO_PROVADO_DATAS} ausente: toda linha do erro provado leva a data da prova (decisão de 13/12/2026)")
+    datas = pl.read_csv(caminho, infer_schema_length=0)
+    if datas.columns != ERRO_PROVADO_DATAS_COLUNAS:
+        raise SystemExit(f"{ERRO_PROVADO_DATAS}: colunas {datas.columns}, esperado {ERRO_PROVADO_DATAS_COLUNAS}")
+    ruins = datas.filter(pl.col("data_prova").str.to_date("%Y-%m-%d", strict=False).is_null())
+    if ruins.height:
+        raise SystemExit(f"{ERRO_PROVADO_DATAS}: data_prova vazia ou fora do formato em {ruins.select('company_id', 'ano_mes', 'camada').rows()[:5]}")
+    chave = ["arquivo", "company_id", "ano_mes", "camada"]
+    if datas.select(chave).is_duplicated().any():
+        raise SystemExit(f"{ERRO_PROVADO_DATAS}: linha repetida (arquivo, companhia, mês e camada)")
+    registros = pl.concat([r.select(pl.lit(n).alias("arquivo"), "company_id", "ano_mes", "camada")
+                           for n, r in ((ERRO_PROVADO, erro_provado), (ERRO_PROVADO_DEZEMBRO, erro_provado_dezembro))])
+    sem_data = registros.join(datas, on=chave, how="anti")
+    sobra = datas.join(registros, on=chave, how="anti")
+    if sem_data.height or sobra.height:
+        raise SystemExit(f"{ERRO_PROVADO_DATAS}: linhas do registro sem data {sem_data.rows()[:5]}; datas sem linha no registro {sobra.rows()[:5]}")
+    return datas
+
+
+def marcar_data_prova(tabela: pl.DataFrame, datas: pl.DataFrame) -> pl.DataFrame:
+    """As colunas COLUNAS_DATA_PROVA nas linhas que um registro do erro provado alcança: a mensal pelo erro_provado.csv; a dezembro_formacao pelo
+    erro_provado_dezembro.csv e, sem ele, pelo registro mensal do mesmo mês (a herança da prova mensal). Com mais de uma camada na mesma linha,
+    vale a data mais tardia. prova_posterior: a prova foi entregue depois do último dia do mês da linha."""
+    por = lambda arquivo: (datas.filter(pl.col("arquivo") == arquivo).group_by("company_id", "ano_mes")
+                           .agg(pl.col("data_prova").max()))
+    mensal = por(ERRO_PROVADO).rename({"data_prova": "@mensal"})
+    dezembro = por(ERRO_PROVADO_DEZEMBRO).rename({"data_prova": "@dezembro"})
+    out = tabela.drop([c for c in COLUNAS_DATA_PROVA if c in tabela.columns]).with_row_index("@i")
+    out = out.join(mensal, on=["company_id", "ano_mes"], how="left").join(dezembro, on=["company_id", "ano_mes"], how="left")
+    data = (pl.when(pl.col("finalidade") == "mensal").then(pl.col("@mensal"))
+            .when(pl.col("finalidade") == "dezembro_formacao").then(pl.coalesce("@dezembro", "@mensal")))
+    fim_do_mes = (pl.col("ano_mes") + "-01").str.to_date("%Y-%m-%d").dt.month_end()
+    out = out.with_columns(data.alias(COLUNAS_DATA_PROVA[0])).with_columns(
+        pl.when(pl.col(COLUNAS_DATA_PROVA[0]).is_not_null())
+        .then(pl.col(COLUNAS_DATA_PROVA[0]).str.to_date("%Y-%m-%d") > fim_do_mes).alias(COLUNAS_DATA_PROVA[1]))
+    return out.sort("@i").drop("@i", "@mensal", "@dezembro")
+
+
 def _fonte(f: dict, raiz: Path) -> Path:
     """Um arquivo das fontes do registro, com o sha256 conferido contra o registrado e o registrado contra o manifesto que o gravou."""
     p = _caminho(f["caminho"], raiz)
@@ -2342,6 +2394,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     estruturais = ler_estruturais(regras_pasta)
     erro_provado = ler_erro_provado(regras_pasta)
     erro_provado_dezembro = ler_erro_provado_dezembro(regras_pasta)
+    datas_prova = ler_erro_provado_datas(regras_pasta, erro_provado, erro_provado_dezembro)
     regra_liquidez = liquidez_classe.ler_regra(regras_pasta)
     if not meses_cobertura:
         raise SystemExit("capitalizacao pede o mês da formação da trava de cobertura (--mes-cobertura AAAA-MM)")
@@ -2405,7 +2458,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
         raise SystemExit(f"{e.code} (lista completa em {lista})") from None
     except TesourariaEscalaSuspeita as e:
         raise SystemExit(f"{e.code} (lista completa em {_gravar_tesouraria_suspeita(saida, e.lista)})") from None
-    tabela = out["tabela"]
+    tabela = marcar_data_prova(out["tabela"], datas_prova)
     cob = [cobertura(tabela, m) for m in meses_cobertura]
     completos = meses_completos(tabela)
     incompletos = [m for m in meses_cobertura if not completos.get(m)]
@@ -2444,6 +2497,7 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
     regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO) + ((liquidez_classe.REGRA,) if regra_liquidez is not None else ())
     regras_arquivos += (liquidez_classe.CONFERIDAS,) if (regras_pasta / liquidez_classe.CONFERIDAS).is_file() else ()
     regras_arquivos += (ERRO_PROVADO_DEZEMBRO,) if (regras_pasta / ERRO_PROVADO_DEZEMBRO).is_file() else ()
+    regras_arquivos += (ERRO_PROVADO_DATAS,)
     regras_arquivos += (liquidez_classe.UNITS,) if regra_liquidez is not None and (regras_pasta / liquidez_classe.UNITS).is_file() else ()
     manifest = {"rotulo": rotulo, "modo": "base_inteira", "linhas": tabela.height,
                 "liquidez_classe": ({"regra": regra_liquidez["version"], "cobertura": liq["cobertura"], "units": liq["units"].to_dicts()} | liq["contagens"]
@@ -2456,6 +2510,8 @@ def executar_base_inteira(rotulo: str, base, regras_pasta, saida, meses_cobertur
                 "correcoes_por_tipo_e_mudanca": {f"{c}|{k}": n for c, k, n in correcoes.group_by("correcao", "mudanca").len().sort("correcao", "mudanca").iter_rows()},
                 "erro_provado_ja_na_base": out["erro_provado_ja_na_base"].height,
                 "erro_provado_dezembro": erro_provado_dezembro.height,
+                "erro_provado_prova_posterior": {f: tabela.filter((pl.col("finalidade") == f) & pl.col(COLUNAS_DATA_PROVA[1]).fill_null(False)).height
+                                                 for f in ("mensal", "dezembro_formacao")},
                 "tesouraria_escala_resolvida": _contagem_tesouraria(out["tesouraria_escala_resolvida"]),
                 "erro_provado_ainda_nao_aplicavel": {"ultimo_mes_da_base": tabela.filter(pl.col("finalidade") == "mensal")["ano_mes"].max(),
                                                      "linhas": futuro.height, "lista": [list(r) for r in futuro.iter_rows()]},
