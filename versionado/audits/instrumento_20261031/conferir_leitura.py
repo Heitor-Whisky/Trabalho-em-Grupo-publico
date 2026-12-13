@@ -34,7 +34,7 @@ DERIVED = {"ebitda_margin": "ebitda_ttm / revenue_ttm", "ebit_margin_ttm": "ebit
 ORACLE_VARIABLES = [v for v in SHEET if v != "net_debt_ebitda"] + ["equity_controlling", "equity_controlling_average", "equity_noncontrolling_gate", "dda_dfc_candidate_ttm", "ebit_quarter", "net_income_owners_ttm",
                                                                     "cfo_quarter", "capex_ttm", "equity_controlling_prior_year_at_current_cutoff", "ebit_ttm_yoy_panel"]
 KEY = ["company_id", "reference_date", "variable"]
-DOCUMENTS = "versionado/audits/v16_20261028/documents_v16.parquet"
+DOCUMENTS = "versionado/insumos/motor/documents_v16.parquet"  # os documentos da v16 (em versionado/audits/v16_20261028 até 13/12/2026)
 COTAHIST = "data/research/cotahist_vista_v11_20261004/anos/*.parquet"
 RIGHTS_BDI = ["10", "22"]
 FCA = Path("data/raw/cvm/fca")

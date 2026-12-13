@@ -24,7 +24,7 @@ import polars as pl
 
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
 from marketdata.cadeia_base.comum import (KEY, NEW_DOCS, NO_CAUSE, NOISE, PANEL_TABLE, RULE, _text, absolute, approved, approved_preflight, assert_writable, canonical,
-                                          exact_differs, guard_published, identity, key, lookup, modules, panel_sources, read_json, rel, sha, write_json)
+                                          exact_differs, guard_published, identity, key, lookup, modules, panel_sources, read_json, real, rel, sha, write_json)
 
 CONFIG_IDENTITY = ("comum", "config", "formacao")
 COMPARE_IDENTITY = ("comum", "config", "formacao")
@@ -55,7 +55,7 @@ def configurar(c):
         checked, bad = 0, []
         for name, value in cfg["inputs"].items():
             for p in paths(value):
-                if lookup(c, recorded, p) is None or not p.exists() or sha(p) != lookup(c, recorded, p):
+                if lookup(c, recorded, p) is None or not real(p).exists() or sha(p) != lookup(c, recorded, p):
                     bad.append(f"{name}: {p}")
                 checked += 1
         if bad:
