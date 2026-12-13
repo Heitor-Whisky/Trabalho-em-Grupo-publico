@@ -12,7 +12,7 @@ fora da vigia: os insumos delas valem pelo manifest que o motor grava.
 
 Com ``exigir=True`` (o padrão) uma abertura fora da declaração para a etapa com SystemExit, e o comando sai com erro mesmo se a parada for engolida no
 caminho; com ``exigir=False`` (``--so-registrar``) só registra. Em qualquer caso a lista das aberturas vai para <recibos>/aberturas/<etapa>.csv (passo,
-via, caminho, declarado) e o resumo para <recibos>/aberturas/<etapa>.json (modo, fora, limpa). A cópia recusa a base se alguma etapa não está limpa.
+via, caminho, declarado) e o resumo para <recibos>/aberturas/<etapa>.json (modo, fora, limpa); recontar-cenarios grava um registro por lado (<etapa>-a, <etapa>-b). A cópia recusa a base se alguma etapa não está limpa.
 """
 import csv
 import json
@@ -112,10 +112,11 @@ def _norm(path) -> str:
 class Vigia:
     """O que uma etapa pode ler, e o registro do que ela leu."""
 
-    def __init__(self, c, etapa: str, exigir: bool = True):
+    def __init__(self, c, etapa: str, exigir: bool = True, registro: str = None):
         if etapa not in ETAPAS:
             raise SystemExit(f"etapa desconhecida: {etapa} (conhecidas: {sorted(ETAPAS)})")
         self.c, self.etapa, self.exigir, self.ativa = c, etapa, exigir, False
+        self.registro = registro or etapa  # o nome do registro: a etapa, ou a etapa e o lado (recontar-cenarios-a, -b)
         g = grupos(c)
         files, folders = [], [c.O]
         for name in ETAPAS[etapa]:
@@ -152,26 +153,37 @@ class Vigia:
         if not text or text.startswith(("<", "http://", "https://")) or not self.vigiado(text):
             return
         ok = self.declarado(text) or _norm(text) in self.escritos
-        self.aberturas.append((self.etapa, via, Path(text).resolve().as_posix(), ok))
+        self.aberturas.append((self.registro, via, Path(text).resolve().as_posix(), ok))
         if not ok:
             self.fora.append(text)
             if self.exigir:
                 self.ativa = False  # a parada não deve disparar a vigia de novo
-                raise SystemExit(f"a etapa {self.etapa} abriu um arquivo fora dos insumos declarados: {text} (marketdata/cadeia_base/insumos.py)")
+                raise SystemExit(f"a etapa {self.registro} abriu um arquivo fora dos insumos declarados: {text} (marketdata/cadeia_base/insumos.py)")
 
     def gravar(self) -> Path:
         """aberturas/<etapa>.csv (o que a etapa leu) e aberturas/<etapa>.json (o modo da vigia e quantas aberturas ficaram fora), que a cópia confere."""
-        out = self.c.O / "aberturas" / f"{self.etapa}.csv"
+        out = self.c.O / "aberturas" / f"{self.registro}.csv"
         out.parent.mkdir(parents=True, exist_ok=True)
         rows = sorted(set(self.aberturas))
         with open(out, "w", newline="", encoding="utf8") as f:
             w = csv.writer(f)
             w.writerow(["etapa", "via", "caminho", "declarado"])
             w.writerows(rows)
-        summary = {"etapa": self.etapa, "modo": "exigir" if self.exigir else "so_registrar", "aberturas": len(rows),
+        summary = {"etapa": self.registro, "modo": "exigir" if self.exigir else "so_registrar", "aberturas": len(rows),
                    "fora": len({r[2] for r in rows if not r[3]}), "limpa": self.exigir and not self.fora}
         out.with_suffix(".json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
         return out
+
+
+def registros(etapas) -> list:
+    """Os registros da vigia que as etapas deixam: recontar-cenarios roda uma vez por lado e deixa um registro por lado (revisão do PR 75, M1)."""
+    out = []
+    for etapa in etapas:
+        out += [f"{etapa}-{lado}" for lado in POR_LADO[etapa]] if etapa in POR_LADO else [etapa]
+    return out
+
+
+POR_LADO = {"recontar-cenarios": ("a", "b")}
 
 
 def vigia_limpa(c, etapas) -> list:
@@ -204,14 +216,14 @@ _GANCHO = []
 
 
 @contextmanager
-def vigiar(c, etapa: str, exigir: bool = True):
-    """Roda o corpo com a vigia da etapa ligada; grava aberturas/<etapa>.csv no fim, aprovado ou não."""
+def vigiar(c, etapa: str, exigir: bool = True, registro: str = None):
+    """Roda o corpo com a vigia da etapa ligada; grava aberturas/<registro>.csv no fim, aprovado ou não (registro = a etapa, ou a etapa e o lado)."""
     import polars as pl
 
     if not _GANCHO:
         sys.addaudithook(_gancho)
         _GANCHO.append(True)
-    vigia = Vigia(c, etapa, exigir)
+    vigia = Vigia(c, etapa, exigir, registro)
     import importlib
 
     targets = [(pl, name, f"polars.{name}") for name in polars_readers(pl)]

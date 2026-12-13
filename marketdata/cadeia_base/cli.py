@@ -47,12 +47,15 @@ def executar(args) -> int:
         print("\n".join(ordem(c, args.config)))
         return 0
     fn = _etapas()[args.etapa]
-    with vigiar(c, args.etapa, exigir=not args.so_registrar) as vigia:
+    registro = None
+    if args.etapa == "recontar-cenarios":
+        if not args.lado:
+            raise SystemExit("recontar-cenarios pede --lado a ou --lado b")
+        registro = f"recontar-cenarios-{args.lado}"  # um registro da vigia por lado: a cópia exige os dois
+    with vigiar(c, args.etapa, exigir=not args.so_registrar, registro=registro) as vigia:
         if args.etapa == "preflight":
             fn(c, retomar=args.retomar)
         elif args.etapa == "recontar-cenarios":
-            if not args.lado:
-                raise SystemExit("recontar-cenarios pede --lado a ou --lado b")
             fn(c, args.lado)
         elif args.etapa == "trava":
             fn(c, variante=args.variante, motivos_proprios=False if args.sem_motivos_proprios else None, nome_pela_trilha=False if args.sem_trilha else None)

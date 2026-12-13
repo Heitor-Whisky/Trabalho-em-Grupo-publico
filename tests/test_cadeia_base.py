@@ -349,6 +349,19 @@ def test_a_swallowed_stop_still_fails_the_command_and_the_copy(small, monkeypatc
     assert [b.split(":")[0] for b in bad] == ["comparar-formacao", "trava"]
 
 
+def test_each_recount_side_keeps_its_own_vigia_record(small):
+    """Revisão do PR 75, M1: o lado B não sobrescreve o registro do lado A, e a cópia exige os dois."""
+    assert insumos.registros(["camadas", "recontar-cenarios", "trava"]) == ["camadas", "recontar-cenarios-a", "recontar-cenarios-b", "trava"]
+    with insumos.vigiar(small, "recontar-cenarios", registro="recontar-cenarios-a"):
+        pass
+    assert (small.O / "aberturas/recontar-cenarios-a.json").exists() and not (small.O / "aberturas/recontar-cenarios.json").exists()
+    bad = insumos.vigia_limpa(small, insumos.registros(["recontar-cenarios"]))
+    assert [b.split(":")[0] for b in bad] == ["recontar-cenarios-b"]
+    with insumos.vigiar(small, "recontar-cenarios", registro="recontar-cenarios-b"):
+        pass
+    assert insumos.vigia_limpa(small, insumos.registros(["recontar-cenarios"])) == []
+
+
 def test_git_checks_run_in_the_code_checkout(tmp_path, monkeypatch):
     """M1: o commit e as mudanças locais do motor vêm do checkout do código, mesmo com os dados em outra raiz (MARKETDATA_ROOT)."""
     calls = []
@@ -407,8 +420,15 @@ def test_the_lock_variant_comes_from_the_configuration():
 
     c = config.load(CONFIG)
     assert trava.decided(c) == {"nome": "aceitar_com_motivos_proprios", "aceita": True, "motivos_proprios": True, "nome_pela_trilha": True}
-    other = config.Cadeia(arquivo=CONFIG, raw=json.loads(CONFIG.read_text("utf8")) | {"trava": {"nome_pela_trilha": False}}, ROOT=ROOT)
+    raw = json.loads(CONFIG.read_text("utf8"))
+    other = config.Cadeia(arquivo=CONFIG, raw=raw | {"trava": raw["trava"] | {"nome_pela_trilha": False}}, ROOT=ROOT)
     assert trava.decided(other)["nome"] == "aceitar_com_motivos_proprios_sem_trilha"
+    # revisão do PR 75, M2: as três chaves são decisões, sem omissão
+    for key in config.TRAVA_KEYS:
+        with pytest.raises(SystemExit, match=key):
+            config.Cadeia(arquivo=CONFIG, raw=raw | {"trava": {k: v for k, v in raw["trava"].items() if k != key}}, ROOT=ROOT)
+    with pytest.raises(SystemExit, match="trava"):
+        config.Cadeia(arquivo=CONFIG, raw={k: v for k, v in raw.items() if k != "trava"}, ROOT=ROOT)
     trava._bind(c)
     assert trava.SCEN == c.O / "cenarios" and trava.CELLS == c.O / "formacao/celulas_B.csv" and trava.LOCK_LABELS["b"] == "viva_20261125_rodada5"
     from marketdata.cadeia_base import recalcular_marcas

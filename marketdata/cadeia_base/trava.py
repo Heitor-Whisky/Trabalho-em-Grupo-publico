@@ -1148,8 +1148,8 @@ def evidence_chain(own_mode: bool) -> dict:
 
 def decided(c) -> dict:
     """A variante que a configuração decidiu (``trava``), como a trava a grava em ``variante`` e a cópia a exige."""
-    keys = c.raw.get("trava") or {}
-    variant, own, trail = keys.get("so_elegibilidade", "aceitar"), keys.get("motivos_proprios", True), keys.get("nome_pela_trilha", True)
+    keys = c.raw["trava"]
+    variant, own, trail = keys["so_elegibilidade"], keys["motivos_proprios"], keys["nome_pela_trilha"]
     return {"nome": f"{variant}_{'com' if own else 'sem'}_motivos_proprios" + ("" if trail else "_sem_trilha"), "aceita": VARIANTS.get(variant),
             "motivos_proprios": own, "nome_pela_trilha": trail}
 
@@ -1158,18 +1158,18 @@ def main(c, variante: str = None, motivos_proprios: bool = None, nome_pela_trilh
     """As três chaves vêm de ``trava`` na configuração da cadeia (as decididas); os argumentos só servem às variantes de controle."""
     global OUT, CAUSES
     _bind(c)
-    keys = c.raw.get("trava") or {}
+    keys = c.raw["trava"]
     # primeira chave: a linha que muda só de elegibilidade da formação é aceita ou não (rodada5: "aceitar", decisão de Heitor, 12/12/2026 13:49 UTC: a regra vale
     # para linha que só muda de elegibilidade da formação, com a mesma prova)
-    variant = variante or keys.get("so_elegibilidade", "aceitar")
+    variant = variante or keys["so_elegibilidade"]
     if variant not in VARIANTS:
         raise SystemExit(f"variante desconhecida: {variant} (use {sorted(VARIANTS)})")
     accept = VARIANTS[variant]
     # segunda chave: os motivos próprios dos cenários (marcas de exclusão e maturação), com prova (rodada5: "com", decisão de Heitor, 12/12/2026 13:49 UTC)
-    own_mode = keys.get("motivos_proprios", True) if motivos_proprios is None else motivos_proprios
+    own_mode = keys["motivos_proprios"] if motivos_proprios is None else motivos_proprios
     # terceira chave: o nome de regra pela marca na trilha quando só os avisos da célula mudaram (rodada5: "com_trilha", decisão de Heitor, 12/12/2026 15:23 UTC:
     # "Aceitar, na célula exata"); "sem_trilha" fica como controle e grava com o sufixo _sem_trilha
-    trail_mode = keys.get("nome_pela_trilha", True) if nome_pela_trilha is None else nome_pela_trilha
+    trail_mode = keys["nome_pela_trilha"] if nome_pela_trilha is None else nome_pela_trilha
     global TRAIL_NAMES
     TRAIL_NAMES = trail_mode
     variant = f"{variant}_{'com' if own_mode else 'sem'}_motivos_proprios" + ("" if trail_mode else "_sem_trilha")

@@ -16,7 +16,9 @@ from pathlib import Path
 
 # os campos obrigatórios do JSON
 REQUIRED = ("rotulo", "anterior", "rotulo_base", "motor", "recibos", "base_anterior", "base_nova", "staging_anterior", "recibos_anterior", "rodada_anterior", "rotulo_rodada_anterior",
-            "configuracao_da_linhagem", "fontes_marcas", "amostra_principal_esperada", "regra_da_trava", "rotulos_da_trava", "cadeia_antiga", "log_auditoria", "log_marca")
+            "configuracao_da_linhagem", "fontes_marcas", "amostra_principal_esperada", "regra_da_trava", "rotulos_da_trava", "cadeia_antiga", "log_auditoria", "log_marca", "trava")
+# as três chaves decididas da trava, sempre explícitas: sem elas a trava não tem omissão (revisão independente do PR 75, M2)
+TRAVA_KEYS = ("so_elegibilidade", "motivos_proprios", "nome_pela_trilha")
 FLAG_FIELDS = ("fixed", "units", "capitalization_v15", "capitalization_v15_3", "capitalization_v17", "cfo_levels", "successions", "anchor")
 
 
@@ -31,6 +33,9 @@ class Cadeia:
         missing = [k for k in REQUIRED if k not in self.raw]
         if missing:
             raise SystemExit(f"{self.arquivo}: campos ausentes na configuração da cadeia: {missing}")
+        missing = [k for k in TRAVA_KEYS if k not in (self.raw["trava"] or {})]
+        if missing:
+            raise SystemExit(f"{self.arquivo}: chaves ausentes em \"trava\" (as três são decisões, sem omissão): {missing}")
         r, path = self.raw, self.path
         self.R = self.ROOT / "data/research"
         self.LIVE = self.ROOT / "data/live"
