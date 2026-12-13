@@ -1,0 +1,98 @@
+trava: 135808 janelas com testemunha, 302499 linhas nelas, 14650 com testemunha que discorda, 6625 listas
+shape: (19, 3)
+┌─────────────────────────┬──────────────────────────────┬─────┐
+│ m1b                     ┆ verdict                      ┆ len │
+│ ---                     ┆ ---                          ┆ --- │
+│ str                     ┆ str                          ┆ u32 │
+╞═════════════════════════╪══════════════════════════════╪═════╡
+│ acumulado               ┆ accumulated                  ┆ 4   │
+│ acumulado               ┆ no_disagreeing_witness       ┆ 585 │
+│ ambos                   ┆ no_disagreeing_witness       ┆ 316 │
+│ mesmo_documento_de_A    ┆ no_disagreeing_witness       ┆ 806 │
+│ mesmo_documento_de_Q    ┆ neither                      ┆ 2   │
+│ mesmo_documento_de_Q    ┆ no_disagreeing_witness       ┆ 345 │
+│ mesmo_documento_de_Q    ┆ same_document_as_quarter_sum ┆ 120 │
+│ nenhum                  ┆ neither                      ┆ 219 │
+│ nenhum                  ┆ no_disagreeing_witness       ┆ 15  │
+│ nenhum                  ┆ quarter_sum                  ┆ 1   │
+│ reconstrucao_divergente ┆ neither                      ┆ 18  │
+│ reconstrucao_divergente ┆ no_disagreeing_witness       ┆ 53  │
+│ reconstrucao_divergente ┆ other_leg_unconfirmed        ┆ 12  │
+│ reconstrucao_divergente ┆ quarter_sum                  ┆ 6   │
+│ reconstrucao_divergente ┆ same_document_as_quarter_sum ┆ 9   │
+│ sem_documento           ┆ no_disagreeing_witness       ┆ 392 │
+│ sem_documento           ┆ same_document_as_quarter_sum ┆ 6   │
+│ soma_trimestres         ┆ other_leg_unconfirmed        ┆ 32  │
+│ soma_trimestres         ┆ quarter_sum                  ┆ 473 │
+└─────────────────────────┴──────────────────────────────┴─────┘
+{
+ "celulas_regra": 3414,
+ "celulas_m1b": 3414,
+ "soma_m1b": 505,
+ "soma_regra": 480,
+ "divergencias": 39,
+ "por_veredito_da_regra": {
+  "no_disagreeing_witness": 2512,
+  "quarter_sum": 480,
+  "same_document_as_quarter_sum": 135,
+  "neither": 239,
+  "other_leg_unconfirmed": 44,
+  "accumulated": 4
+ },
+ "trava": {
+  "linhas": 14650,
+  "listas": 6625,
+  "documentos": 20902,
+  "versao": "conflito_rotas_desempate_20261213"
+ },
+ "q1": {
+  "soma": 480,
+  "anual_da_dfp_original": [
+   [
+    true,
+    49
+   ],
+   [
+    false,
+    431
+   ]
+  ],
+  "yp_do_itr_original": [
+   [
+    false,
+    480
+   ]
+  ],
+  "original_primeira_bate_testemunha": [
+   [
+    null,
+    6
+   ],
+   [
+    false,
+    364
+   ],
+   [
+    true,
+    110
+   ]
+  ],
+  "original_ultima_bate_testemunha": [
+   [
+    true,
+    110
+   ],
+   [
+    null,
+    6
+   ],
+   [
+    false,
+    364
+   ]
+  ]
+ },
+ "soma_com_outra_causa_dura": 0,
+ "outra_perna_sem_confirmacao": 44
+}
+[conferir] fim: código 0, pico 2.13 GB (teto 4.0 GB), 15.2 s
