@@ -1,0 +1,150 @@
+{
+ "erro_provado_proposto": {
+  "linhas": 3,
+  "sozinho": "passa",
+  "com_o_registro": "passa (833 linhas)",
+  "chaves_ja_no_registro": 0
+ },
+ "erro_provado_menor": {
+  "linhas": 17,
+  "sozinho": "passa",
+  "com_o_registro": "passa (847 linhas)",
+  "chaves_ja_no_registro": 0
+ },
+ "erro_provado_todas_com_o_registro": "passa",
+ "ler_conferidas": {
+  "master": 174,
+  "mais_conferidas": 180,
+  "mais_ressalva": 182
+ },
+ "v15_3": {
+  "master": {
+   "trava": 77,
+   "trava_sem_prova": 40,
+   "ja_decidida": 0,
+   "mudam_pela_regra": 4010
+  },
+  "mais_conferidas": {
+   "trava": 71,
+   "trava_sem_prova": 34,
+   "ja_decidida": 0,
+   "mudam_pela_regra": 4016,
+   "liberadas_pela_trava": [
+    "BR_CVM_005207 2010-09: 143119058 -> 173984156",
+    "BR_CVM_005207 2010-10: 146493334 -> 186036971",
+    "BR_CVM_005207 2010-11: 146634517 -> 186541273",
+    "BR_CVM_006629 2010-11: 46372906 -> 7956000",
+    "BR_CVM_011215 2011-03: 2186192 -> 3096002",
+    "BR_CVM_012262 2010-10: 807393682 -> 1006032677"
+   ]
+  },
+  "mais_conferidas_e_erro_provado": {
+   "trava": 68,
+   "trava_sem_prova": 31,
+   "ja_decidida": 3,
+   "mudam_pela_regra": 4016,
+   "liberadas_pela_trava": [
+    "BR_CVM_005207 2010-09: 143119058 -> 173984156",
+    "BR_CVM_005207 2010-10: 146493334 -> 186036971",
+    "BR_CVM_005207 2010-11: 146634517 -> 186541273",
+    "BR_CVM_006629 2010-11: 46372906 -> 7956000",
+    "BR_CVM_011215 2011-03: 2186192 -> 3096002",
+    "BR_CVM_012262 2010-10: 807393682 -> 1006032677"
+   ]
+  },
+  "mais_conferidas_erro_provado_e_menores": {
+   "trava": 51,
+   "trava_sem_prova": 14,
+   "ja_decidida": 20,
+   "mudam_pela_regra": 4016,
+   "liberadas_pela_trava": [
+    "BR_CVM_005207 2010-09: 143119058 -> 173984156",
+    "BR_CVM_005207 2010-10: 146493334 -> 186036971",
+    "BR_CVM_005207 2010-11: 146634517 -> 186541273",
+    "BR_CVM_006629 2010-11: 46372906 -> 7956000",
+    "BR_CVM_011215 2011-03: 2186192 -> 3096002",
+    "BR_CVM_012262 2010-10: 807393682 -> 1006032677"
+   ]
+  },
+  "tudo_com_ressalva": {
+   "trava": 51,
+   "trava_sem_prova": 14,
+   "ja_decidida": 20,
+   "mudam_pela_regra": 4016,
+   "liberadas_pela_trava": [
+    "BR_CVM_005207 2010-09: 143119058 -> 173984156",
+    "BR_CVM_005207 2010-10: 146493334 -> 186036971",
+    "BR_CVM_005207 2010-11: 146634517 -> 186541273",
+    "BR_CVM_006629 2010-11: 46372906 -> 7956000",
+    "BR_CVM_011215 2011-03: 2186192 -> 3096002",
+    "BR_CVM_012262 2010-10: 807393682 -> 1006032677"
+   ]
+  }
+ },
+ "v2_24_bruta": {
+  "master": {
+   "trava": 79,
+   "trava_sem_prova": 42,
+   "ja_decidida": 0,
+   "mudam_pela_regra": 4033
+  },
+  "mais_conferidas": {
+   "trava": 73,
+   "trava_sem_prova": 36,
+   "ja_decidida": 0,
+   "mudam_pela_regra": 4039,
+   "liberadas_pela_trava": [
+    "BR_CVM_005207 2010-09: 143119058 -> 173984156",
+    "BR_CVM_005207 2010-10: 146493334 -> 186036971",
+    "BR_CVM_005207 2010-11: 146634517 -> 186541273",
+    "BR_CVM_006629 2010-11: 46372906 -> 7956000",
+    "BR_CVM_011215 2011-03: 2186192 -> 3096002",
+    "BR_CVM_012262 2010-10: 807393682 -> 1006032677"
+   ]
+  },
+  "mais_conferidas_e_erro_provado": {
+   "trava": 70,
+   "trava_sem_prova": 33,
+   "ja_decidida": 3,
+   "mudam_pela_regra": 4039,
+   "liberadas_pela_trava": [
+    "BR_CVM_005207 2010-09: 143119058 -> 173984156",
+    "BR_CVM_005207 2010-10: 146493334 -> 186036971",
+    "BR_CVM_005207 2010-11: 146634517 -> 186541273",
+    "BR_CVM_006629 2010-11: 46372906 -> 7956000",
+    "BR_CVM_011215 2011-03: 2186192 -> 3096002",
+    "BR_CVM_012262 2010-10: 807393682 -> 1006032677"
+   ]
+  },
+  "mais_conferidas_erro_provado_e_menores": {
+   "trava": 53,
+   "trava_sem_prova": 16,
+   "ja_decidida": 20,
+   "mudam_pela_regra": 4039,
+   "liberadas_pela_trava": [
+    "BR_CVM_005207 2010-09: 143119058 -> 173984156",
+    "BR_CVM_005207 2010-10: 146493334 -> 186036971",
+    "BR_CVM_005207 2010-11: 146634517 -> 186541273",
+    "BR_CVM_006629 2010-11: 46372906 -> 7956000",
+    "BR_CVM_011215 2011-03: 2186192 -> 3096002",
+    "BR_CVM_012262 2010-10: 807393682 -> 1006032677"
+   ]
+  },
+  "tudo_com_ressalva": {
+   "trava": 51,
+   "trava_sem_prova": 14,
+   "ja_decidida": 20,
+   "mudam_pela_regra": 4041,
+   "liberadas_pela_trava": [
+    "BR_CVM_005207 2010-09: 143119058 -> 173984156",
+    "BR_CVM_005207 2010-10: 146493334 -> 186036971",
+    "BR_CVM_005207 2010-11: 146634517 -> 186541273",
+    "BR_CVM_006629 2010-11: 46372906 -> 7956000",
+    "BR_CVM_011215 2011-03: 2186192 -> 3096002",
+    "BR_CVM_012262 2010-10: 807393682 -> 1006032677",
+    "BR_CVM_012696 2026-10: 37617824 -> 17284736",
+    "BR_CVM_012696 2026-11: 37617824 -> 17284736"
+   ]
+  }
+ }
+}
