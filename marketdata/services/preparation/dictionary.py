@@ -82,6 +82,9 @@ NEW_DICTIONARY = {
  'exit_roll_sessions':('Pregões que a saída recuou até o último negócio (rolagem das pontas, B2 da v15)','inteiro','0 quando a saída está no pregão exato; no máximo 3. Com saída recuada, exit_date fica antes de target_date.'),
  'setor_fca_na_data':('Setor de atividade declarado no FCA vigente na data de formação','categoria','Último FCA recebido pela CVM até a data (dados abertos fca_cia_aberta); nulo sem FCA até a data. sector continua o setor do cadastro atual.'),
  'macrossetor_fca_na_data':('Macrossetor do setor do FCA vigente na data de formação','categoria','Mesmo agrupamento de macro_sector (sector_groups), com as holdings de um setor no macrossetor do setor; para efeitos de setor sem informação posterior à data.'),
+ 'situacao_emissor_fca_na_data':('Situação do emissor declarada no FCA vigente na data de formação','categoria','Último FCA recebido pela CVM até a data (fase operacional, pré-operacional, recuperação judicial ou extrajudicial, falência, liquidação...); nulo sem FCA até a data. Só marca: nenhuma linha sai.'),
+ 'situacao_registro_fca_na_data':('Situação do registro na CVM declarada no FCA vigente na data de formação','categoria','Mesmo FCA; a tabela de companhias traz a situação de hoje, esta é a da data. Nulo sem FCA até a data.'),
+ 'nome_fca_na_data':('Nome empresarial no FCA vigente na data de formação','texto','Mesmo FCA; o nome da tabela de companhias é o de hoje em todos os anos. Nulo sem FCA até a data ou sem o campo no arquivo.'),
  'provento_repetido_estado':('Estado do teste de provento repetido da v9 na janela','categoria','nao_se_aplica: retorno fora da série B3 (o teste só vale para ela); sem_repeticao: janela testada na v9 sem repetição; codigo_duplo, inconclusivo, repeticao ou parcelas: classe encontrada; nao_testado: janela da série B3 posterior à v9, sem o teste.'),
 }
 

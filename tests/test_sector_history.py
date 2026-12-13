@@ -49,3 +49,21 @@ def test_fca_sector_columns_and_dividend_test_state(tmp_path):
     state = dividend_test_state(windows.drop_duplicates("company_id"), 3, v9_alerts, v9_returns).provento_repetido_estado.tolist()
     assert [x if isinstance(x, str) else None for x in state] == ["sem_repeticao", "codigo_duplo", "nao_testado", None]
     assert dividend_test_state(windows.iloc[[1]], 3, v9_alerts, v9_returns).provento_repetido_estado.tolist() == ["nao_se_aplica"]
+
+
+def test_fca_situation_columns_give_the_issuer_as_it_was_on_the_date(tmp_path):
+    """E9 (13/12/2026): issuer situation, registry situation and name of the latest FCA received up to the date; nothing later; null before any FCA."""
+    import pandas as pd
+    from marketdata.services.quality_flags import fca_situation_columns
+    main = "CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;CATEG_DOC;ID_DOC;DT_RECEB;LINK_DOC\nx;2019-01-01;1;N;1001;FCA;10;2019-01-10;l\nx;2019-01-01;2;N;1001;FCA;11;2019-08-01;l\n"
+    geral = ("CNPJ_Companhia;Data_Referencia;Versao;ID_Documento;Nome_Empresarial;Codigo_CVM;Setor_Atividade;Situacao_Registro_CVM;Situacao_Emissor\n"
+             "x;2019-01-01;1;10;ALFA S.A. ;1001;Alimentos;Ativo;Fase Operacional\nx;2019-01-01;2;11;ALFA S.A. EM RECUPERACAO JUDICIAL;1001;Alimentos;Ativo;Recuperação Judicial ou Equivalente\n")
+    with zipfile.ZipFile(tmp_path / "fca_cia_aberta_2019.zip", "w") as z:
+        z.writestr("fca_cia_aberta_2019.csv", main.encode("latin1"))
+        z.writestr("fca_cia_aberta_geral_2019.csv", geral.encode("latin1"))
+    panel = pd.DataFrame(dict(company_id=["BR_CVM_001001"] * 3, formation_date=pd.to_datetime(["2018-12-31", "2019-03-31", "2019-09-30"])))
+    out = fca_situation_columns(panel, [tmp_path / "fca_cia_aberta_2019.zip"])
+    assert out.situacao_emissor_fca_na_data.fillna("-").tolist() == ["-", "Fase Operacional", "Recuperação Judicial ou Equivalente"]
+    assert out.nome_fca_na_data.fillna("-").tolist() == ["-", "ALFA S.A.", "ALFA S.A. EM RECUPERACAO JUDICIAL"]
+    assert out.situacao_registro_fca_na_data.fillna("-").tolist() == ["-", "Ativo", "Ativo"] and len(out) == 3
+    assert list(out.columns[-3:]) == ["situacao_emissor_fca_na_data", "situacao_registro_fca_na_data", "nome_fca_na_data"]
