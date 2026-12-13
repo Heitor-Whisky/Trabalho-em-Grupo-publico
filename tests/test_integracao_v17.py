@@ -291,12 +291,12 @@ def test_the_cli_reference_is_what_the_code_generates():
 def test_new_version_replaces_the_current_version_and_then_the_previous(tmp_path):
     version = script("nova_versao")
     for name in ("v16_2_20261030", "formacao_v16_2_20261030", "v16_1_20261029", "formacao_v16_1_20261029"):
-        (tmp_path / "data/audits" / name).mkdir(parents=True)
+        (tmp_path / "versionado/audits" / name).mkdir(parents=True)
     rules = version.rules("v16_1", "v16_2", "v17", "20261101", tmp_path)
-    source = ("data/audits/v16_2_20261030/x_v16_2.py formacao_v16_1_20261029 V162 D161 v16.2 didactic-panel-16.2 v16_1 "
+    source = ("versionado/audits/v16_2_20261030/x_v16_2.py formacao_v16_1_20261029 V162 D161 v16.2 didactic-panel-16.2 v16_1 "
               "v16_20261028 auditoria_independente_v16_2_20261030")
     text, counts = version.substitute(source, rules)
-    assert text == ("data/audits/v17_20261101/x_v17.py formacao_v16_2_20261030 V17 D162 v17 didactic-panel-17 v16_2 "
+    assert text == ("versionado/audits/v17_20261101/x_v17.py formacao_v16_2_20261030 V17 D162 v17 didactic-panel-17 v16_2 "
                     "v16_20261028 auditoria_independente_v16_2_20261030")  # inputs kept from v16 and the audit of v16.2 stay
     assert sum(counts.values()) == 8
 
@@ -310,6 +310,6 @@ def test_new_version_stops_on_a_replacement_that_does_not_add_up():
 def test_new_version_refuses_a_stage_without_a_folder_in_the_current_version(tmp_path):
     version = script("nova_versao")
     for name in ("v16_2_20261030", "v16_1_20261029", "formacao_v16_1_20261029"):
-        (tmp_path / "data/audits" / name).mkdir(parents=True)
+        (tmp_path / "versionado/audits" / name).mkdir(parents=True)
     with pytest.raises(AssertionError, match="sem pasta"):
         version.rules("v16_1", "v16_2", "v17", "20261101", tmp_path)

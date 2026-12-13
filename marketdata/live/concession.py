@@ -5,7 +5,7 @@ de caixa aparece na DFC numa linha de investimento com esse nome. O motor só co
 quase zero. A regra, o mecanismo e o que fica fora (linha mista, transmissão, o que não é concessão, entrada de caixa) estão em
 marketdata/analytics/concession_works.py, que é quem classifica o nome da linha e soma a obra.
 
-Este módulo guarda a regra em data/live/capex_obra_concessao.json e a leva ao dicionário da rodada:
+Este módulo guarda a regra em versionado/live/capex_obra_concessao.json e a leva ao dicionário da rodada:
 
 - ``statements`` e ``prefix``: onde a linha é lida (as duas DFC, atividades de investimento);
 - ``pattern``: o nome fala de ativo de contrato ou contratual; ``not_contract_pattern``: nomes parecidos que não são ativo de contrato;
@@ -26,7 +26,7 @@ from typing import Optional
 
 from marketdata.analytics import concession_works
 
-RULE = Path("data/live/capex_obra_concessao.json")
+RULE = Path("versionado/live/capex_obra_concessao.json")
 KEYS = {"version", "decisao", "statements", "prefix", *concession_works.PATTERNS}
 
 

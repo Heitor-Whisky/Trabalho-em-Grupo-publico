@@ -17,6 +17,7 @@ import polars as pl
 import streamlit as st
 
 from marketdata.utils.dates import date_expr
+from marketdata.utils.paths import localizar
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 # campos da chave main_specification do catálogo; uma entrega sem a chave abre na especificação principal adotada desde a v15.5
@@ -84,7 +85,8 @@ def resolve(relative: Optional[str]) -> Optional[Path]:
     if not relative or not isinstance(relative, str) or "(" in relative:
         return None
     path = Path(relative)
-    return path if path.is_absolute() else project_root() / path
+    # data/x ou versionado/x onde estiver; numa pasta mista, cada arquivo de dentro se acha com localizar (marketdata.utils.paths)
+    return path if path.is_absolute() else localizar(path, project_root())
 
 
 def catalog_file(key: str) -> Optional[Path]:

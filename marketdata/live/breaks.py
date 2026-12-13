@@ -27,7 +27,7 @@ LIMIT, FLOOR = 0.05, 1_000_000.0  # 5% and R$ 1 million: below that it is roundi
 QUARTERS = ("revenue_quarter", "round7__revenue_quarter")
 # TTM cells whose documents a person read (30/11/2026): 004448 31/03/2026, the comparative repeats a first quarter the next ITR corrects, so the sum
 # stands; 003182 31/03/2014, the first quarter of the new presentation is in no document, so neither route does. Each entry carries its proof.
-OVERRIDES = Path("data/live/quebras_excecoes.json")
+OVERRIDES = Path("versionado/live/quebras_excecoes.json")
 ACTIONS = ("keep_sum", "empty", "proven_value")
 VIEWS = ("pit", "reapresentado")  # an exception may hold in one view only (visoes): in the other the cell stays empty, since nothing proves it there
 # (Hapvida 2024, 30/11/2026: the values proven with the annual known at the date are not the restated view's, whose annual the DFP 2024 corrected)

@@ -45,6 +45,8 @@ from typing import Optional
 
 import polars as pl
 
+from marketdata.utils.paths import localizar
+
 GAP_FAILURES = ("available_value_lost", "became_internal_without_reclassification", "internal_count_increased_for_cause")  # what a rule may do to the gaps of a variable it covers
 MARKS, CAUSES = "marcas", "causas"
 FIELDS = ("id", "data", "descricao", "decisao", "documentos", "variaveis", "colunas")
@@ -64,7 +66,7 @@ def load(paths, root: Path) -> list:
     rules = []
     for path in paths or []:
         path = Path(path)
-        full = path if path.is_absolute() else Path(root) / path
+        full = localizar(path if path.is_absolute() else Path(root) / path, root)  # data/x ou versionado/x (13/12/2026)
         try:
             rule = json.loads(full.read_text("utf8"))
         except (OSError, ValueError) as error:
@@ -81,7 +83,7 @@ def load(paths, root: Path) -> list:
         for field in ("documentos", "variaveis", "colunas"):
             if not isinstance(rule[field], list) or not all(isinstance(x, str) and x for x in rule[field]):
                 raise RuleError(f"{path}: {field} tem de ser uma lista de textos")
-        if "dicionario" in rule and not (isinstance(rule["dicionario"], str) and (Path(root) / rule["dicionario"]).is_file()):
+        if "dicionario" in rule and not (isinstance(rule["dicionario"], str) and localizar(Path(root) / rule["dicionario"], root).is_file()):
             raise RuleError(f"{path}: dicionario tem de ser um CSV do projeto: {rule['dicionario']}")
         _check_derived(path, rule)
         for field in (MARKS, CAUSES):
@@ -89,7 +91,7 @@ def load(paths, root: Path) -> list:
                 raise RuleError(f"{path}: {field} tem de ser uma lista de textos")
         if CAUSES in rule and MARKS not in rule:
             raise RuleError(f"{path}: causas só valem numa regra com marcas")
-        absent = [d for d in rule["documentos"] if not (Path(root) / d).exists()]
+        absent = [d for d in rule["documentos"] if not localizar(Path(root) / d, root).exists()]
         if absent:
             raise RuleError(f"{path}: documentos ausentes do projeto: {absent}")
         if rule["id"] in {r["id"] for r in rules}:
@@ -422,7 +424,7 @@ def summary_changes(old: pl.DataFrame, new: pl.DataFrame, rules: list, key: list
 
 def dictionary_supplement(rules: list, root: Path, target: Path) -> Optional[Path]:
     """The rules' dictionary CSVs in one file for deliver, or None when no rule creates a variable. Columns must agree; deliver checks repeats."""
-    frames = [pl.read_csv(Path(root) / r["dicionario"], infer_schema_length=0) for r in rules if r.get("dicionario")]
+    frames = [pl.read_csv(localizar(Path(root) / r["dicionario"], root), infer_schema_length=0) for r in rules if r.get("dicionario")]
     if not frames:
         return None
     pl.concat(frames, how="vertical").write_csv(target)

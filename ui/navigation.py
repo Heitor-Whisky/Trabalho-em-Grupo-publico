@@ -51,7 +51,7 @@ PAGES = (
 _CATALOG_HINT = "Confira ENTREGA_FINAL/catalogo.json e os arquivos que ele aponta; a página Entrega atual mostra o que falta."
 FAILURE_HINTS = {
     HOME: _CATALOG_HINT,
-    CONSULT: "Estas páginas leem o release v17: confira se data/exports/v17_20261030 existe. A página Entrega atual mostra o que falta.",
+    CONSULT: "Estas páginas leem o release v17: confira se versionado/exports/v17_20261030 existe. A página Entrega atual mostra o que falta.",
     RESEARCH: _CATALOG_HINT,
     RESEARCH_TOOLS: "Confira o catálogo e os caminhos informados nesta página. A Exportação de dados também lê a geração local: em Dados locais › "
                     "Atualização da geração local, confira se ela existe.",

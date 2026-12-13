@@ -27,6 +27,7 @@ from marketdata.estimation.grid import Grid
 from marketdata.estimation.models import KNOWN_DATE
 from marketdata.utils.code_identity import code_identity
 from marketdata.utils.files import begin_output, compute_file_sha256, compute_text_sha256, publish_output
+from marketdata.utils.paths import localizar
 
 STAGES = ("grade", "mesma_amostra", "analises")
 POPULATION_COLUMNS = ["company_id", "formation_date", "formation_eligible", "market_value", "bm", "bm_known_at_signal",
@@ -55,7 +56,7 @@ def load(config_path, output=None):
 
 
 def read_base(folder, known=KNOWN_DATE):
-    b = pd.read_parquet(folder / "base_principal.parquet")
+    b = pd.read_parquet(localizar(folder / "base_principal.parquet"))
     b["formation_date"] = pd.to_datetime(b["formation_date"])
     b["return_known_date"] = pd.to_datetime(b["return_known_date"])
     b[known] = pd.to_datetime(b[known])
@@ -67,12 +68,12 @@ def read_population(folder, rule, equity="equity_total"):
     by the rule core.winsor_on_population repeats."""
     if rule != "formation_eligible":
         raise ValueError(f"grid.limits_population desconhecida: {rule}")
-    used = json.loads((folder / "config_used.json").read_text("utf8"))
+    used = json.loads(localizar(folder / "config_used.json").read_text("utf8"))
     w = used.get("winsorization") or {}
     if not (w.get("population") == rule and list(w.get("quantiles", [])) == [0.01, 0.99] and w.get("admissible_only") and w.get("na_inadmissible")
             and used.get("exclude_mixed_scope_features")):
         raise ValueError("grid.limits_population: a base não foi winsorizada pela regra de core.winsor_on_population")
-    p = pd.read_parquet(folder / "observacoes_auditadas.parquet", columns=POPULATION_COLUMNS + [equity])
+    p = pd.read_parquet(localizar(folder / "observacoes_auditadas.parquet"), columns=POPULATION_COLUMNS + [equity])
     p["formation_date"] = pd.to_datetime(p["formation_date"])
     return p[p["formation_eligible"].fillna(False).astype(bool)].copy()
 
@@ -118,8 +119,8 @@ def execute(config_path, output=None):
         summary["analises"] = result
     outputs = {p.relative_to(out).as_posix(): compute_file_sha256(p) for p in sorted(out.rglob("*")) if p.is_file()}
     manifest = {"config": config_path.as_posix(), "configuration_sha256": compute_text_sha256(config_path), "configuration_sha256_line_endings": "lf",
-                "base": {cfg["base"].as_posix(): compute_file_sha256(cfg["base"] / "base_principal.parquet")}, "stages": cfg["stages"],
-                **({"population_sha256": compute_file_sha256(cfg["base"] / "observacoes_auditadas.parquet")} if population is not None else {}),
+                "base": {cfg["base"].as_posix(): compute_file_sha256(localizar(cfg["base"] / "base_principal.parquet"))}, "stages": cfg["stages"],
+                **({"population_sha256": compute_file_sha256(localizar(cfg["base"] / "observacoes_auditadas.parquet"))} if population is not None else {}),
                 "outputs": outputs, "summary": summary, "code_identity": code_identity("marketdata.estimation.run")}
     write_json(out / "manifest.json", manifest)
     publish_output(out, final)

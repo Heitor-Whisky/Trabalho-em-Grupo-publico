@@ -6,13 +6,13 @@ Seções retiradas de [PENDENCIAS_PROXIMA_VERSAO.md](PENDENCIAS_PROXIMA_VERSAO.m
 
 - **Decisão do pesquisador (30/10/2026):** das 9 entradas antigas restritas à DRE que a v16.1 não estendeu, as 7 cujo ano comparativo
   só tem documentos individuais passam a cobrir os fluxos (Raia 2, Locamerica 3, Bemobi e Boa Safra), e o ITR 1T16 da Raia ganha uma
-  entrada nova. Critério e evidência em `data/audits/v16_2_20261030`.
+  entrada nova. Critério e evidência em `versionado/audits/v16_2_20261030`.
 - **Revisão fechada para as outras 2:** TIM DFP 2022 (os ITR de 2021 publicam os dois escopos e as subcontas do DFC diferem; o 4T21
   não é conferível) e Sendas DFP 2019 (sem documento de 2018 no acervo). O NA fica como ausência justificada.
 - **Rodada contábil inteira refeita.** Contra a v16.1, 98 células do PIT (71 de NA para valor e 27 de arredondamento na Raia) e 74 do
   reapresentado mudam, em 4 companhias, todas com a causa `escopo_estendido_v16_2`; nenhuma observação entra ou sai.
 - **Base:** as mesmas 11.762 linhas. Raia Drogasil 2016-06 e 2016-12 voltam ao ampliado (11.500) e ao mercado (9.510).
-- **Aba Como usar do Excel do painel:** 5 orientações antigas atualizadas (`data/audits/v16_2_20261030/painel/corrigir_orientacoes_v16_2.py`).
+- **Aba Como usar do Excel do painel:** 5 orientações antigas atualizadas (`versionado/audits/v16_2_20261030/painel/corrigir_orientacoes_v16_2.py`).
   As próximas entregas herdam o texto corrigido; as preservadas ficam como estão.
 - **Do plano v16, fica só a Fase 6** (calendário, §4).
 
@@ -51,7 +51,7 @@ Seções retiradas de [PENDENCIAS_PROXIMA_VERSAO.md](PENDENCIAS_PROXIMA_VERSAO.m
 - **Planilha e cadeia:**
   - planilha v16;
   - Excel do painel v16;
-  - cadeia de 26 passos (`data/audits/didatico_v16_20261028/cadeia_v16.json`);
+  - cadeia de 26 passos (`versionado/audits/didatico_v16_20261028/cadeia_v16.json`);
   - selo.
 - **Gerador da planilha:** o fim do NEFIN voltou a ser lido do dicionário. Na planilha v15.5, preservada, a aba Resultados mostra "None" no lugar de 08/09/2026, e a aba Limitações diz "Fim do NEFIN não encontrado".
 
@@ -78,7 +78,7 @@ Seções retiradas de [PENDENCIAS_PROXIMA_VERSAO.md](PENDENCIAS_PROXIMA_VERSAO.m
   - Trava: o módulo reproduz a estimação v15.5 (17 saídas, 1e-9 relativo ou 1e-12 absoluto), em
     `data/audits/estimacao_modulo_v16_20261028/`.
 
-- **Fase 4, Rumo Logística:** universo, seleção e referência v16 (`data/research/round19`).
+- **Fase 4, Rumo Logística:** universo, seleção e referência v16 (`versionado/research/round19`).
   - Insumos da rodada contábil, com as conferências do método e da projeção no GATE.
   - Piloto do PIT idêntico à v15.1 no GATE: 27.900 células.
   - Candidato, série e volumes da RUMO3 para a formação.
@@ -109,14 +109,14 @@ Seções retiradas de [PENDENCIAS_PROXIMA_VERSAO.md](PENDENCIAS_PROXIMA_VERSAO.m
   no guia de uso, no guia do método e na planilha. Em 4 linhas da base (Tecnosolo, Blue Tech, Marisa e Grupo Toky) a referência se
   repete de uma formação anterior e fica a versão da primeira formação, pela convenção do primeiro divulgado; todas já tinham a marca
   `revisao_conhecida_nao_usada`. Duas são reapresentações (escolha metodológica) e duas não mudam as regressoras; nenhuma é erro
-  comprovado ([lista](../../data/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv)). Dados iguais aos da v15.3.
+  comprovado ([lista](../../versionado/audits/didatico_v15_4_20261028/documento_observacao_versao_anterior_v15_4.csv)). Dados iguais aos da v15.3.
 - **Propostas metodológicas ao pesquisador, não aplicadas:** (1) período principal desde 2012; (2) t agrupado por companhia e data
   como principal; (3) manter a convenção do primeiro divulgado (a alternativa exigiria mudar a regra das observações e refazer a rodada).
 
 ## 0b. Feito na v15.3 (resposta à auditoria da base v15.2, de 27/10/2026)
 
 - **Escala do valor de mercado:** 8 linhas de 6 companhias com o valor de mercado cerca de 1000 vezes abaixo (ou 100 vezes acima)
-  corrigidas na [capitalização v15.3](../../data/research/ff3_capitalizacao_v15_3_20261027/LEIA_ME.md) (127 meses de 11 companhias);
+  corrigidas na [capitalização v15.3](../../versionado/research/ff3_capitalizacao_v15_3_20261027/LEIA_ME.md) (127 meses de 11 companhias);
   mudam também o `bm_winsor` e o `bm_winsor_w25` das 5 datas afetadas. Checagem nova `escala_valor_mercado` no portão de qualidade.
 - **Inferência:** t agrupado por data e por companhia e data (Cameron, Gelbach e Miller) no MQO com efeito de data e nos efeitos fixos;
   o t por companhia de antes não muda. Com o agrupamento duplo, 227 dos 861 coeficientes significativos a 5% deixam de ser.
@@ -149,7 +149,7 @@ Seções retiradas de [PENDENCIAS_PROXIMA_VERSAO.md](PENDENCIAS_PROXIMA_VERSAO.m
   reapresentada e ICPC 09, cópia conferida, comparador v15 × v14.1, release-panel, formação v15, base v15 sem o cenário dos
   critérios anteriores, estimação, Excel e documentação (commits fb96cc4 e f3c14fe). O LEIA_ME da v15 ficou na base
   ([LEIA_ME_BASE_DIDATICA_V15.md](../../data/exports/mestrado_didatico_v15_20261025/LEIA_ME_BASE_DIDATICA_V15.md)) e nos scripts
-  ([didatico_v15_20261025](../../data/audits/didatico_v15_20261025/LEIA_ME.md)); `data/audits/v15_20261024` não tem LEIA_ME próprio.
+  ([didatico_v15_20261025](../../data/audits/didatico_v15_20261025/LEIA_ME.md)); `versionado/audits/v15_20261024` não tem LEIA_ME próprio.
 - **C1, C2 e C3:** versões originais dos documentos reapresentados no PIT (283 versões com escala trocada ficam fora), curadoria
   documental (PL da Viver, da CBA e da CESP; escala da Sergen; comparativos da Sabesp e da CSU; capitalização da Azul, com a marca
   `capitalizacao_quantidade_documental`) e 34 eventos de provento documentados na série B3 (entre eles os da FRAS4 e da BRST3).

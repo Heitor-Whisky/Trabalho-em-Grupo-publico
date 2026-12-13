@@ -12,25 +12,25 @@
  "catalogo": "C:/motor_execucoes/prova_cadeia_20261212/catalogo_live_antes_do_registro.json",
  "prova": true,
  "staging_anterior": "C:/motor_execucoes/vivo_rodada4_base",
- "recibos_anterior": "data/audits/rodada4_20261205/base_viva",
+ "recibos_anterior": "versionado/audits/rodada4_20261205/base_viva",
  "rodada_anterior": "C:/motor_execucoes/vivo_rodada4",
  "rotulo_rodada_anterior": "rodada4",
  "configuracao_da_linhagem": "examples/prepare_didactic_panel_v17.json",
  "fontes_marcas": {
-  "fixed": "data/audits/didatico_v12_4_20261018/marcas_v12_4.csv",
-  "units": "data/research/ff3_capitalizacao_v12_4_20261018/correcoes_capitalizacao_v12_4.csv",
-  "capitalization_v15": "data/research/ff3_capitalizacao_v15_20261024/correcoes_capitalizacao_v15.csv",
-  "capitalization_v15_3": "data/research/ff3_capitalizacao_v15_3_20261027/correcoes_capitalizacao_v15_3.csv",
-  "capitalization_v17": "data/research/ff3_capitalizacao_v17_20261030/correcoes_capitalizacao_v17.csv",
-  "cfo_levels": "data/audits/didatico_v17_20261030/niveis_fco_v17.csv",
-  "successions": "data/research/formacao_viva_bloco8_20261126/sucessoes_liquidez.csv",
-  "anchor": "data/audits/formacao_v17_20261030/resultado/painel_formacao.parquet",
+  "fixed": "versionado/audits/didatico_v12_4_20261018/marcas_v12_4.csv",
+  "units": "versionado/research/ff3_capitalizacao_v12_4_20261018/correcoes_capitalizacao_v12_4.csv",
+  "capitalization_v15": "versionado/research/ff3_capitalizacao_v15_20261024/correcoes_capitalizacao_v15.csv",
+  "capitalization_v15_3": "versionado/research/ff3_capitalizacao_v15_3_20261027/correcoes_capitalizacao_v15_3.csv",
+  "capitalization_v17": "versionado/research/ff3_capitalizacao_v17_20261030/correcoes_capitalizacao_v17.csv",
+  "cfo_levels": "versionado/audits/didatico_v17_20261030/niveis_fco_v17.csv",
+  "successions": "versionado/research/formacao_viva_bloco8_20261126/sucessoes_liquidez.csv",
+  "anchor": "versionado/audits/formacao_v17_20261030/resultado/painel_formacao.parquet",
   "live_capitalization": [
-   "data/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv"
+   "versionado/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv"
   ]
  },
- "log_auditoria": "data/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
- "log_marca": "data/audits/base_capunica_20261204/marcas/log_marca.csv",
+ "log_auditoria": "versionado/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+ "log_marca": "versionado/audits/base_capunica_20261204/marcas/log_marca.csv",
  "nome_correcoes": "correcoes_valor_rodada5.csv",
  "correcoes_v17": "so_sobre_valor_corrigido",
  "amostra_principal_esperada": {

@@ -21,14 +21,14 @@ The panel comes from panel_release.deliver, the code that made v17, fed with a c
   rows of the same documents of every company, and that is the rules' to explain, not a new input. Without a rule, such a change stops the release.
 - a version left out (marketdata/live/versions.py, run prepared with --versoes-fora): the cells that read it before, or read its restatement now, change because of it, and
   pit_no_rewrite counts them apart (update.VERSIONS_OUT) instead of failing on them.
-- the lineage cites some documents by number alone (the proven values of the revenue breaks, data/live/quebras_excecoes.json): the release lineage cites the full key, found in the
+- the lineage cites some documents by number alone (the proven values of the revenue breaks, versionado/live/quebras_excecoes.json): the release lineage cites the full key, found in the
   run's documents (_slim_lineage), and stops when a number does not have exactly one. The CVM open data keep only the surviving version of a document, so the point-in-time list
   lacks a version filed and then replaced, which a proof may cite (BR_CVM_011207, DFP 2012 v1, 36116). A number absent from the point-in-time list is looked up in the restated
   list, which keeps every version, and taken only when it has exactly one key there and the point-in-time list has a later version (higher filing_version) of the same company,
   type and reference date: a replaced version, not a document the point-in-time run never saw. Its filing date counts in the date a cell is known (tables.known_later,
   ``extra``), and release.json lists it under versoes_substituidas_citadas (key, filing date, the later version). The same rule for every company.
 - suspected scale is not fatal here, unlike in v17: rows nobody reviewed go to the curation queue (marketdata/live/curation.py) instead.
-- the curation queue carries the previous release's open findings and leaves out the ones decided in data/live/curadoria_decisoes.json (curation.carry). The registry is checked before
+- the curation queue carries the previous release's open findings and leaves out the ones decided in versionado/live/curadoria_decisoes.json (curation.carry). The registry is checked before
   anything is built, and its sha256 goes to release.json. The previous queue is read, never rewritten; a previous release that lists one stops the release when the file is missing.
 - a run whose view mixes two ttm_policy_sha256 (an --a-partir that reused companies under another TTM contract) is refused before anything is built (update.single_ttm_policy).
 - the panel's ``ticker`` column leaves the live releases (DROPPED_COLUMNS, deliver's ``dropped_columns``): frozen since v12, null in a third of the rows and different from the
@@ -59,10 +59,11 @@ from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEA
 from marketdata.live import incremental, ingest, rules as rule_files, tables, update, versions
 from marketdata.live.symbols import MARKET, read_market
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
+from marketdata.utils.paths import localizar, localizar_texto, localizar_textos
 
 LIVE = Path("data/live")
-V17_CONFIG = Path("data/audits/v17_20261030/painel/release_panel_v17.json")
-V17_DELIVERY = Path("data/exports/v17_20261030")
+V17_CONFIG = Path("versionado/audits/v17_20261030/painel/release_panel_v17.json")
+V17_DELIVERY = Path("versionado/exports/v17_20261030")  # o painel da v17 (o que a release seguinte lê dela) está no git
 V17_GAPS = Path("data/audits/v17_20261030/pit/lacunas_final/celulas.parquet")
 V17_SUBSTITUTED = ("BR_CVM_005410|ITR|2018-03-31|1|73346", "BR_CVM_004170|ITR|2019-06-30|2|85973")  # earlier ITR versions the lineage still cites, see gerar_colunas_e_conhecimento.py
 LINEAGE_LEFT_OUT = ("calculation_json",)
@@ -87,11 +88,11 @@ def v17_inputs(root: Path) -> dict:
     base = root / update.BASE
     files = {}
     for name, label in (("run_pit", "pit"), ("run_restated", "restated")):
-        config = json.loads((base / "configs" / f"{name}_v17.json").read_text("utf8"))
+        config = localizar_textos(json.loads(localizar(base / "configs" / f"{name}_v17.json", root).read_text("utf8")), root)
         files[f"documentos_{label}"] = config["documents"]
         for stage in config["stages"]:
             files[f"{label}_{stage['name']}"] = stage["accounts"]
-    files["controles"] = json.loads((base / "basic_config_v17.json").read_text("utf8"))["account_controls"]
+    files["controles"] = localizar_texto(json.loads(localizar(base / "basic_config_v17.json", root).read_text("utf8"))["account_controls"], root)
     return files
 
 
@@ -99,7 +100,7 @@ def previous_release(name: str, root: Path) -> dict:
     """What the next release reads from the previous one: the delivery folder, its gap cells, its companies, and the signatures of the inputs behind it."""
     release = open_release(name, root)
     if release.name == ANCHOR:
-        cutoff = json.loads((root / update.BASE / "configs" / "run_restated_v17.json").read_text("utf8"))["snapshot_cutoff"]
+        cutoff = json.loads(localizar(root / update.BASE / "configs" / "run_restated_v17.json", root).read_text("utf8"))["snapshot_cutoff"]
         return {"nome": ANCHOR, "entrega": root / V17_DELIVERY, "lacunas": root / V17_GAPS, "empresas": release.path("companies"), "documentos": root / update.DOCUMENTS,
                 "assinaturas": incremental.company_signatures(v17_inputs(root)), "corte_reapresentado": cutoff, "linhagem": root / ANCHORS[ANCHOR]["lineage"],
                 "mercado": {key: ANCHORS[ANCHOR][key] for key in MARKET}, "mercado_de": ANCHOR, "curadoria": None}
@@ -141,7 +142,7 @@ def outside_restated(changes: pl.DataFrame, companies: list) -> pl.DataFrame:
 
 def company_sheet(previous_sheet: pl.DataFrame, counts: pl.DataFrame, reference: pl.DataFrame) -> pl.DataFrame:
     """The companies table of the release: the previous one with this panel's row counts, plus a row for each company of the panel the previous table lacks, read in the companies
-    reference by internal_company_id, as v16 did for Rumo Logística (data/audits/v16_20261028/painel/gerar_config_release_v16.py). The reader finds a company, and the Ficha shows it, only
+    reference by internal_company_id, as v16 did for Rumo Logística (versionado/audits/v16_20261028/painel/gerar_config_release_v16.py). The reader finds a company, and the Ficha shows it, only
     through this table, so a new company without its reference row stops the release."""
     sheet = previous_sheet.drop("observations").join(counts, on="company_id", how="left").select(previous_sheet.columns).cast(previous_sheet.schema)
     new = sorted(set(counts["company_id"].to_list()) - set(previous_sheet["company_id"].to_list()))
@@ -498,7 +499,7 @@ def check(folder: Path, root: Path, output: Path) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     result = {}
     for name in ("conferir_leitura", "conferir_catalogo"):
-        script = root / "data/audits/instrumento_20261031" / f"{name}.py"
+        script = root / "versionado/audits/instrumento_20261031" / f"{name}.py"
         report = output / f"{name.replace('conferir', 'conferencia')}.json"
         code = subprocess.run([sys.executable, str(script), "--release", str(folder), "--saida", str(report)], cwd=root, env={**update._environment(), "PYTHONPATH": str(root)},
                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf8", errors="replace")
@@ -580,7 +581,7 @@ BASE_CHECKED = ("base_principal.parquet", "observacoes_auditadas.parquet", "conf
 def build_with_base(label: str, base: Path, after: str = "latest", root: Optional[Path] = None) -> dict:
     """A release with the previous live release's files byte for byte, market included, and the audited rows of the live base in ``base`` (a project folder written by
     prepare-estimation) as formation_rows, in the staging folder. The base must have been prepared on the previous release's panel: its configuration names that panel's file or a
-    formation built on it is the caller's proof (data/audits/bloco8_20261126/base/trava.py). The receipt records the base folder and the sha256 of its main files; like the market
+    formation built on it is the caller's proof (versionado/audits/bloco8_20261126/base/trava.py). The receipt records the base folder and the sha256 of its main files; like the market
     files, they live outside the release folder, and nothing checks them again when the release is opened."""
     root = Path(root or project_root())
     folder = Path(base) if Path(base).is_absolute() else root / base

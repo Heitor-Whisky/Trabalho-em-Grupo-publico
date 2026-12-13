@@ -5,6 +5,7 @@ agrupamento duplo continua abrindo, com as abas e colunas que tem."""
 import polars as pl
 import streamlit as st
 
+from marketdata.utils.paths import localizar
 from ui.components import nav
 from ui.utils import tables
 from ui.utils.delivery import (catalog_file, csv_problem, didactic_base, display_path, estimation_folders, main_specification, read_csv, read_json,
@@ -143,7 +144,7 @@ with same_tab:
             ok = all(all(v for v in c.values() if isinstance(v, bool)) for c in checks)
             (st.success if ok else st.error)(f"Conferências automáticas: {len(checks)} combinações, " + ("todas passam." if ok else "há falhas."))
 with scenario_tab:
-    frame = load(base / "sensibilidade.csv" if base else None, "sensibilidade.csv não encontrado na base didática.")
+    frame = load(localizar(base / "sensibilidade.csv") if base else None, "sensibilidade.csv não encontrado na base didática.")
     if frame is not None:
         main = frame.filter(pl.col("scenario") == "main")["observations"]
         reference = int(main[0]) if main.len() else None
@@ -152,7 +153,7 @@ with scenario_tab:
         tables.show(select(frame, ["scenario", "observations", "companies", "diferenca_para_principal"]), alt="Observações por cenário de sensibilidade")
         st.caption("Cada cenário refaz a preparação (filtros e maturação). Os filtros diretos do Gretl não refazem a maturação.")
 with funnel_tab:
-    frame = load(base / "filtros_perdas.csv" if base else None, "filtros_perdas.csv não encontrado na base didática.")
+    frame = load(localizar(base / "filtros_perdas.csv") if base else None, "filtros_perdas.csv não encontrado na base didática.")
     if frame is not None:
         lost = frame.filter(pl.col("removed") > 0)
         if lost.height:

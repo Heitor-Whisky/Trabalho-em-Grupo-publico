@@ -20,6 +20,7 @@ import polars as pl
 from marketdata.fundamentals.release import project_root
 from marketdata.sources.bcb.sgs import collect_series
 from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.paths import buscar
 
 NEFIN_URL = "https://nefin.com.br/nefindata/risk-factors/nefin_factors.csv"
 NEFIN_FILE = "nefin_factors.csv"
@@ -28,7 +29,7 @@ RESEARCH = Path("data/research")
 
 
 def latest_nefin(root: Path) -> Optional[Path]:
-    found = sorted((root / RESEARCH).glob(f"nefin_*/{NEFIN_FILE}"), key=lambda p: p.parent.name)
+    found = sorted(buscar(root, RESEARCH, f"nefin_*/{NEFIN_FILE}"), key=lambda p: p.parent.name)  # as safras do git (versionado/) e as baixadas (data/)
     return found[-1] if found else None
 
 

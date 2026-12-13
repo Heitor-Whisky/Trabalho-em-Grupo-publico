@@ -8,7 +8,7 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "BASE_ESTUDO_MESTRADO_v17.xlsx"
-BASE = ROOT / "data/exports/mestrado_didatico_v17_20261030"
+BASE = ROOT / "versionado/exports/mestrado_didatico_v17_20261030"
 
 
 @pytest.fixture(scope="module")

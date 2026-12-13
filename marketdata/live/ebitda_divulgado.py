@@ -11,7 +11,7 @@ relativa em torno dele. O divulgado nunca vira o EBITDA calculado; ele só escol
 divulgados (DisclosedValues, schema 1) pela configuração disclosed_ebitda_judge. O mesmo catálogo alimenta, pela chave disclosed_ebitda_last_resort
 do dicionário, a coluna ebitda_disclosed_* e o divulgado como último recurso dentro do próprio ebitda_* (D9 revista em 08/12/2026).
 
-Este módulo monta esse catálogo a partir de uma coleta no contrato de FORMATO_COLETA.md (data/audits/ebitda_divulgado_calibracao_20261129):
+Este módulo monta esse catálogo a partir de uma coleta no contrato de FORMATO_COLETA.md (versionado/audits/ebitda_divulgado_calibracao_20261129):
 - entra só a linha lida com o EBITDA sem ajuste (cvm_valor_reais); o ajustado nunca entra;
 - a janela é o exercício da linha, de 1º de janeiro a 31 de dezembro; a companhia com exercício que não é civil sai, com a causa, pela lista
   --exercicio-nao-civil (um CSV com company_id), porque o rótulo do ano não diz que meses o valor cobre;

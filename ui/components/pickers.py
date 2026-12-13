@@ -23,6 +23,8 @@ def version_key(text: str):
 @st.cache_data(ttl=60, show_spinner=False)
 def _options(root: str, patterns: tuple[str, ...]) -> list[str]:
     base = Path(root)
+    # um padrão em data/ vale também em versionado/: o que o git guarda saiu de data/ em 13/12/2026, com a mesma estrutura
+    patterns = tuple(dict.fromkeys(q for p in patterns for q in ((p, "versionado/" + p[5:]) if p.startswith("data/") else (p,))))
     found = {str(p.relative_to(base)).replace("\\", "/") for pattern in patterns for p in base.glob(pattern)}
     return sorted(found, key=version_key)
 

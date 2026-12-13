@@ -15,7 +15,7 @@ from marketdata.cadeia_base.cli import ordem
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/cadeia_base/rodada5_base.json"
 V17_CONFIG = ROOT / "examples/prepare_didactic_panel_v17.json"
-V17_BASE = ROOT / "data/exports/mestrado_didatico_v17_20261030/base_principal.parquet"
+V17_BASE = ROOT / "versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet"
 
 
 def load_script(path: Path, name: str, extra_path: Path = None):
@@ -43,11 +43,11 @@ def at_root(monkeypatch):
 
 # --- mapa de colunas -----------------------------------------------------------------------------------------------------------------------------
 
-def test_column_map_equals_the_v17_and_bloco8_scripts(at_root):
+def test_column_map_equals_the_v17_and_bloco8_scripts(legado):
     cfg = json.loads(V17_CONFIG.read_text("utf8"))
     columns = list(pl.read_parquet_schema(V17_BASE))
-    v17 = load_script(ROOT / "data/audits/didatico_v17_20261030/trava_v17.py", "trava_v17__teste", ROOT / "data/audits/didatico_v17_20261030")
-    b8 = load_script(ROOT / "data/audits/bloco8_20261126/base/trava.py", "trava_bloco8__teste")
+    v17 = load_script(ROOT / "versionado/audits/didatico_v17_20261030/trava_v17.py", "trava_v17__teste", ROOT / "versionado/audits/didatico_v17_20261030")
+    b8 = load_script(ROOT / "versionado/audits/bloco8_20261126/base/trava.py", "trava_bloco8__teste")
     assert mapa_colunas.column_map_v17(cfg, columns) == v17.column_map(cfg, columns)
     assert mapa_colunas.column_map_bloco8(cfg, columns) == b8.column_map(cfg, columns)
     assert mapa_colunas.MARKET_SOURCES == v17.MARKET_SOURCES and mapa_colunas.SUFFIXES == v17.SUFFIXES
@@ -87,16 +87,18 @@ def test_rodada5_config_builds_the_paths_the_scripts_used(at_root):
     assert all(p.exists() for p in [*c.curated_files(), c.LINEAGE_CONFIG]), "fontes curadas versionadas"
 
 
-def test_rodada5_flag_sources_are_the_ones_montar_gave(at_root):
+def test_rodada5_flag_sources_are_the_ones_montar_gave(legado):
     """montar.py do Bloco 8 (SOURCES, CONFIG) mais os logs que controle_marcas_rodada5.flag_sources somava: o mesmo objeto."""
-    montar = load_script(ROOT / "data/research/base_viva_bloco8_20261126/montar.py", "montar__teste")
+    montar = load_script(ROOT / "versionado/research/base_viva_bloco8_20261126/montar.py", "montar__teste")
+    os.chdir(ROOT)  # a configuração lê a raiz do projeto (a fixture volta e desfaz os links)
     c = config.load(CONFIG)
     from marketdata.live import base
 
     docs = ROOT / "data/live/rodada5/documentos.parquet"
-    old = base.FlagSources(**{**montar.SOURCES.__dict__, "live_capitalization": (*montar.SOURCES.live_capitalization, c.AUDIT_LOG, c.CAP_LOG), "documents": docs})
+    sources = {k: legado(v) for k, v in montar.SOURCES.__dict__.items()}
+    old = base.FlagSources(**{**sources, "live_capitalization": (*sources["live_capitalization"], c.AUDIT_LOG, c.CAP_LOG), "documents": docs})
     assert c.flag_sources(docs) == old
-    assert c.LINEAGE_CONFIG == montar.CONFIG
+    assert c.LINEAGE_CONFIG == legado(montar.CONFIG)
 
 
 def test_config_refuses_missing_fields(tmp_path):
@@ -121,7 +123,7 @@ def test_plan_lists_the_steps_in_order(at_root):
 
 @pytest.fixture(scope="module")
 def r4():
-    folder = ROOT / "data/audits/rodada4_20261205"
+    folder = ROOT / "versionado/audits/rodada4_20261205"
     saved, path = {n: sys.modules.pop(n, None) for n in ("comum", "base_comum")}, list(sys.path)
     sys.path.insert(0, str(folder))
     try:
@@ -308,7 +310,7 @@ def test_the_new_lock_steps_refuse_a_registered_base_and_need_the_preflight(tmp_
 
 
 def test_proof_comparison_accepts_only_folder_names_and_code_fields(tmp_path, monkeypatch):
-    spec = importlib.util.spec_from_file_location("comparar_retrato", ROOT / "data/audits/cadeia_base_20261212/comparar_retrato.py")
+    spec = importlib.util.spec_from_file_location("comparar_retrato", ROOT / "versionado/audits/cadeia_base_20261212/comparar_retrato.py")
     comparar = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(comparar)
     ref, new = tmp_path / "recibos", tmp_path / "recibos_prova"
@@ -333,7 +335,7 @@ def test_proof_comparison_accepts_only_folder_names_and_code_fields(tmp_path, mo
 
 def test_proof_comparison_reaches_tudo_ok_alone_over_run_ids_and_cited_hashes(tmp_path, monkeypatch):
     """A prova do PR 74 precisou de leitura à mão: id da execução da trava-mestra e sha256 de configurações que citam as pastas _prova."""
-    spec = importlib.util.spec_from_file_location("comparar_retrato", ROOT / "data/audits/cadeia_base_20261212/comparar_retrato.py")
+    spec = importlib.util.spec_from_file_location("comparar_retrato", ROOT / "versionado/audits/cadeia_base_20261212/comparar_retrato.py")
     comparar = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(comparar)
     ref, new = tmp_path / "recibos", tmp_path / "recibos_prova"
@@ -438,7 +440,7 @@ def test_code_identity_ignores_line_endings(tmp_path):
     assert comum.code_sha(tmp_path / "a.py") == comum.code_sha(tmp_path / "b.py")
 # --- regra nova da trava (3ª revisão independente): a mesma lógica dos scripts que registraram a rodada5_base ----------------------------------------
 
-REFERENCIA_R3 = ROOT / "data/audits/cadeia_base_20261212/referencia_r3"
+REFERENCIA_R3 = ROOT / "versionado/audits/cadeia_base_20261212/referencia_r3"
 # só estas funções mudam na migração: os caminhos e chaves vêm da configuração (_bind, decided), a identidade é a dos módulos, e o Bloco 8 está aqui
 ADAPTADAS = {"trava": {"column_map", "evidence_chain", "lock_config", "main", "origin_proof", "own_layer_causes", "bloco8"},
              "recalcular_marcas": {"main"}, "recontar_cenarios": {"main"}, "copiar_base": {"approved_lock", "main", "stale_evidence"}}

@@ -28,6 +28,7 @@ from marketdata.fundamentals.derived import Indicator, IndicatorError, validate
 from marketdata.fundamentals.reader import Fundamentals
 from marketdata.fundamentals.release import QueryError, project_root
 from marketdata.utils.files import compute_file_sha256, compute_text_sha256
+from marketdata.utils.paths import localizar
 
 KEY = ["company_id", "reference_date"]
 ROW = ["company_id", "formation_date"]
@@ -84,7 +85,7 @@ def base_treatment(root: Path, source: Path) -> tuple:
     """What the base did to its accounting cells, from its config_used.json: for each operand, the availability columns of the regressors built only from statements, the catalog of mixed-scope
     variables proven equal across scopes, and the row flags that make a regressor inconsistent (features[].inconsistent_flags), by operand. A study indicator over an operand of such a regressor
     gets the same flags: revenue_growth_period_irregular voids a growth over irregular periods in the base, and must void it in the study too."""
-    used = json.loads((source / "config_used.json").read_text("utf8"))
+    used = json.loads(localizar(source / "config_used.json", root).read_text("utf8"))
     market = set(used.get("market_columns") or {})
     available, flags = {}, {}
     for feature in used["features"]:
@@ -199,16 +200,16 @@ def prepare(folder) -> dict:
     source = root / declaration["base"]
     cfg = json.loads((root / declaration["configuracao"]).read_text("utf8"))
     config = study_configuration(declaration, cfg)
-    base = pd.read_parquet(source / "base_principal.parquet")
+    base = pd.read_parquet(localizar(source / "base_principal.parquet", root))
     wanted = list(dict.fromkeys(POPULATION_COLUMNS + [config["grid"].get("equity_column", "equity_total"), "reference_date", SIGNAL]))
-    audited = pd.read_parquet(source / "observacoes_auditadas.parquet", columns=wanted)
+    audited = pd.read_parquet(localizar(source / "observacoes_auditadas.parquet", root), columns=wanted)
     population = audited[audited["formation_eligible"].fillna(False).astype(bool)].copy()
     available, equivalent, flags = base_treatment(root, source)
     summary = {}
     for name, item in declaration["indicadores"].items():
         if name in base.columns:
             raise IndicatorError(f"{name} já é coluna da base")
-        rows = indicator_rows(f, Indicator(name, item["expressao"], item.get("definicao", ""), item.get("unidade", "")), source / "observacoes_auditadas.parquet", available, equivalent, flags).to_pandas()
+        rows = indicator_rows(f, Indicator(name, item["expressao"], item.get("definicao", ""), item.get("unidade", "")), localizar(source / "observacoes_auditadas.parquet", root), available, equivalent, flags).to_pandas()
         base, audited, population = (add_indicator(x, name, rows) for x in (base, audited, population))
         base[f"{name}_winsor"] = winsor_on_population(base, name, population, flags=name)
         summary[name] = {"linhas_com_valor": int(base[name].notna().sum()), "linhas_admissiveis": int(base[f"{name}_winsor"].notna().sum()), "desconhecidas_no_sinal": int((base[name].notna() & ~base[f"{name}_known_at_signal"]).sum()),
@@ -226,9 +227,9 @@ def prepare(folder) -> dict:
     target.mkdir(exist_ok=True)
     base.to_parquet(target / "base_principal.parquet", index=False)
     audited.to_parquet(target / "observacoes_auditadas.parquet", index=False)
-    shutil.copy2(source / "config_used.json", target / "config_used.json")
+    shutil.copy2(localizar(source / "config_used.json", root), target / "config_used.json")
     (folder / CONFIG).write_text(json.dumps(config, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
-    register = {"release": f.release.name, "base": declaration["base"], "base_sha256": compute_file_sha256(source / "base_principal.parquet"), "declaracao_sha256": compute_file_sha256(folder / DECLARATION),
+    register = {"release": f.release.name, "base": declaration["base"], "base_sha256": compute_file_sha256(localizar(source / "base_principal.parquet", root)), "declaracao_sha256": compute_file_sha256(folder / DECLARATION),
                 "especificacao_sha256": compute_file_sha256(folder / SPECIFICATION), "indicadores": summary, "linhas": {s: int(base[complete_column(s, config["grid"].get("complete_columns"))].sum()) for s in config["grid"]["sets"]}}
     (folder / REGISTER).write_text(json.dumps(register, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     return register

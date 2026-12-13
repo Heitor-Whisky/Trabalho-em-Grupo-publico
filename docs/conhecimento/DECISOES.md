@@ -79,7 +79,7 @@ As decisões que valem na v17, por tema, com o motivo. "Pesquisador" indica deci
 
 | Decisão | Motivo |
 |---|---|
-| Sem entrega do trabalho; a v17 é a âncora, e o novo fica em `data/live/` | [PLANO_INSTRUMENTO](../pesquisa/PLANO_INSTRUMENTO.md) |
+| Sem entrega do trabalho; a v17 é a âncora, e o novo fica em `versionado/live/` | [PLANO_INSTRUMENTO](../pesquisa/PLANO_INSTRUMENTO.md) |
 | `as_of` é lista de permitidos por classe de coluna | A lista de proibidos deixava passar o que não previa |
 | Símbolo datado por pregão; aberto nos últimos 90 dias dos dados | Fim do arquivo não prova saída |
 | Sob `as_of`, `gap` não separa quem nunca entrega de quem ainda vai entregar | Seria viés de sobrevivência |

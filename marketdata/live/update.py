@@ -24,24 +24,24 @@ executar_limitado.py, and resumes from the engine's checkpoints. comparar reads 
 
 --destacado hands rodar to a detached job (marketdata/services/job_runner.py), which outlives the terminal and the session: a run takes hours. The job folder is written to job.txt in the folder of the run.
 
---versoes-fora takes out of the inputs the document versions of data/live/versoes_fora.json, first versions with a proven filling error whose restatement takes
+--versoes-fora takes out of the inputs the document versions of versionado/live/versoes_fora.json, first versions with a proven filling error whose restatement takes
 their place (marketdata/live/versions.py). The researcher's rule, not a default: without the flag the inputs keep every version.
 
 --quebras-receita finds the revenue presentation breaks in the run's own first versions (marketdata/live/breaks.py) and writes them as
 presentation_break_guard in copies of both contracts: a TTM summed from four quarters that holds a break takes the accumulated route, marked, or
 stays empty with its cause (the researcher's rule of 29/11/2026). Without the flag the contracts are those of v17. The same copies carry, under
-profit_identity_family, the rule of data/live/identidade_lucro.json when it exists: the four profit TTMs on one route (decision of 08/12/2026),
-and, under route_conflict_accumulated, the rule of data/live/conflito_rotas.json: a TTM whose accumulated route and quarter sum disagree takes the
+profit_identity_family, the rule of versionado/live/identidade_lucro.json when it exists: the four profit TTMs on one route (decision of 08/12/2026),
+and, under route_conflict_accumulated, the rule of versionado/live/conflito_rotas.json: a TTM whose accumulated route and quarter sum disagree takes the
 accumulated route instead of the sum of the accepted quarters (decision of 08/12/2026), and, under dre_single_route, the rule of
-data/live/rota_dre.json: one twelve-month route for the whole income statement, which replaces the rule of the four profit TTMs (decisions of 08/12/2026).
+versionado/live/rota_dre.json: one twelve-month route for the whole income statement, which replaces the rule of the four profit TTMs (decisions of 08/12/2026).
 
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
 
 --a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
 full run stays the path that needs nothing else. A moved restated cutoff refuses reuse only in the restated steps. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
 
-capitalizacao applies parts A, B and C of the single capitalization (marketdata/live/capitalizacao.py) with the rules of data/live/capitalizacao and stops on a
-count other than the expected one; it reproduces data/research/ff3_capitalizacao_unica_20261203 byte for byte. With --anterior (the current table) it runs the
+capitalizacao applies parts A, B and C of the single capitalization (marketdata/live/capitalizacao.py) with the rules of versionado/live/capitalizacao and stops on a
+count other than the expected one; it reproduces versionado/research/ff3_capitalizacao_unica_20261203 byte for byte. With --anterior (the current table) it runs the
 new month instead: the months up to the last complete one stay frozen and only later lines of the new FF3 base enter (decisions D1 to D5 of 07/12/2026).
 Part C on the new lines reads the share capital of the CVM open-data FRE of every year (fre-capital downloads it to a new folder, untrusted data that is
 only read) and the equity of a release known up to the date (decisions D7 and D8).
@@ -69,17 +69,18 @@ import polars as pl
 from marketdata.fundamentals.release import project_root
 from marketdata.live import versions
 from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
+from marketdata.utils.paths import localizar, localizar_textos
 
 ENGINE_ROOT = Path("C:/motor_execucoes")
 BASE = Path("data/audits/v17_20261030")
 BASE_RUN = r"C:\motor_execucoes\v17_20261030"
 BASE_PILOT = r"C:\motor_execucoes\v17_piloto"
-DOCUMENTS = Path("data/audits/v16_20261028/documents_v16.parquet")
-DOCUMENTS_RESTATED = Path("data/audits/v16_20261028/documents_v16_reapresentado.parquet")
+DOCUMENTS = Path("versionado/audits/v16_20261028/documents_v16.parquet")
+DOCUMENTS_RESTATED = Path("versionado/audits/v16_20261028/documents_v16_reapresentado.parquet")
 CURRENT_CONFIG = "current_config_v17.json"
 RELEASED, RELEASED_FILES = "data/research/round*/**/accounting_released/*.parquet", 205  # the released rows of v17 (preparar_v17.nci_rows)
-CURRENT_DICTIONARY = Path("data/audits/v10d_20261001/current_dictionary_v10d.json")
-LIMITED = Path("data/audits/v10d_20261001/executar_limitado.py")
+CURRENT_DICTIONARY = Path("versionado/audits/v10d_20261001/current_dictionary_v10d.json")
+LIMITED = Path("versionado/audits/v10d_20261001/executar_limitado.py")
 STAGES = ("basic", "legacy", "current")
 VARIANTS = {"pit": "", "restated": "_reapresentado"}
 RUN_CONFIGS = ["run_pit", "run_restated", "run_icpc09", "reintegrar_pit", "reintegrar_restated", "lacunas_pit", "lacunas_restated", "lacunas_pit_final"]
@@ -116,6 +117,15 @@ class Run:
     @property
     def base(self) -> Path:
         return self.root / BASE
+
+    def anchor(self, *parts) -> Path:
+        """Um arquivo da rodada da v17: em versionado/ se o git o guarda (as configurações, os contratos), senão em data/ (as contas candidatas e a
+        trilha, só no PC). As configurações da v17 citam data/; quem as lê passa o conteúdo por paths.localizar_textos."""
+        return localizar(self.base.joinpath(*parts), self.root)
+
+    def anchor_json(self, *parts):
+        """O JSON de ``anchor``, com os caminhos que ele cita trocados para onde os arquivos estão (paths.localizar_textos)."""
+        return localizar_textos(json.loads(self.anchor(*parts).read_text("utf8")), self.root)
 
     def config(self, name: str) -> Path:
         return self.configs / f"{name}.json"
@@ -258,7 +268,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
             versions_out: bool = False, revenue_breaks: bool = False, disclosed_judge: Optional[Path] = None, v17_contracts: bool = False) -> dict:
     """Inputs and configurations of a run. Without ``until`` the inputs are those of v17 and only the output changes.
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole.
-    The rule of the concession works in the contract asset (data/live/capex_obra_concessao.json, marketdata/live/concession.py), when the file exists, is written as the key
+    The rule of the concession works in the contract asset (versionado/live/capex_obra_concessao.json, marketdata/live/concession.py), when the file exists, is written as the key
     capex_concession_works of a copy of the dictionary of the current stage (the given one, or that of v17), with a version of its own, in the inputs; ``v17_contracts`` leaves it off.
     The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict, income statement route, superseded version, contradicted year to date) are written to the contracts together with the
     revenue breaks. Without ``revenue_breaks`` the contracts are those of v17 and those rules are off: the preparation stops unless ``v17_contracts`` says so
@@ -284,7 +294,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
         DisclosedValues.load(disclosed_judge)  # antes do trabalho: confere o sha256 de cada PDF citado
     if dictionary is not None:
         dictionary = Path(dictionary).resolve()
-        old = json.loads((run.base / CURRENT_CONFIG).read_text("utf8"))["dictionary"]
+        old = run.anchor_json(CURRENT_CONFIG)["dictionary"]
         version = json.loads(dictionary.read_text("utf8")).get("version")
         if not version or version == json.loads((run.root / CURRENT_DICTIONARY).read_text("utf8")).get("version"):
             raise ValueError(f"o dicionário novo precisa de versão própria: {dictionary}")
@@ -298,7 +308,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     # concession works in the contract asset counted as capex (decision of 09/12/2026): a dictionary key, off in the replay against v17
     works = None if v17_contracts else concession.settings(run.root)
     if works is not None:
-        works_old = json.loads((run.base / CURRENT_CONFIG).read_text("utf8"))["dictionary"]
+        works_old = run.anchor_json(CURRENT_CONFIG)["dictionary"]
         works_dictionary = concession.with_rule(json.loads(Path(dictionary or works_old).read_text("utf8")), works)  # before the folders: it may stop
     inputs = _new_folders(run, minimum_gb)
     receipt = {"rotulo": label, "ate": until, "linhas": {}}
@@ -323,9 +333,9 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
         for variant, suffix in VARIANTS.items():
             for stage in STAGES:
                 name = f"{stage}_candidate_accounts_v17{suffix}.parquet"
-                receipt["linhas"][f"{variant}_{stage}"] = _write_without(run.base / name, inputs / name, "document_id", held)
-                table[str(run.base / name)] = str(inputs / name)
-                cut.append(str(run.base / name))
+                receipt["linhas"][f"{variant}_{stage}"] = _write_without(run.anchor(name), inputs / name, "document_id", held)
+                table[str(run.anchor(name))] = str(inputs / name)
+                cut.append(str(run.anchor(name)))
         for source in (DOCUMENTS, DOCUMENTS_RESTATED):
             receipt["linhas"][source.stem] = _write_without(run.root / source, inputs / source.name, "document_id", held)
             table[str(run.root / source)] = str(inputs / source.name)
@@ -338,12 +348,12 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     used = {}
     for name in stage_names:
         target = run.configs / name
-        target.write_text(json.dumps(replace_paths(json.loads((run.base / name).read_text("utf8")), table, used), ensure_ascii=False, indent=1), encoding="utf8")
-        table_key = str(run.base / name)
+        target.write_text(json.dumps(replace_paths(run.anchor_json(name), table, used), ensure_ascii=False, indent=1), encoding="utf8")
+        table_key = str(run.anchor(name))
         table.setdefault(table_key, str(target))
     for name in RUN_CONFIGS + PILOT_CONFIGS:
-        source = run.base / "configs" / ("lacunas_pit_v17_final.json" if name == "lacunas_pit_final" else f"{name}_v17.json")
-        run.config(name).write_text(json.dumps(replace_paths(json.loads(source.read_text("utf8")), table, used), ensure_ascii=False, indent=1), encoding="utf8")
+        source = ("configs", "lacunas_pit_v17_final.json" if name == "lacunas_pit_final" else f"{name}_v17.json")
+        run.config(name).write_text(json.dumps(replace_paths(run.anchor_json(*source), table, used), ensure_ascii=False, indent=1), encoding="utf8")
     if revenue_breaks:
         receipt["quebras_receita"]["trocas_reapresentado"] = _point_restated(run, inputs)
     if disclosed_judge is not None:
@@ -446,11 +456,11 @@ def _paths_ending(value, name: str) -> list:
     return [value] if isinstance(value, str) and value.replace("\\", "/").endswith("/" + name) else []
 
 
-PROFIT_IDENTITY = Path("data/live/identidade_lucro.json")
+PROFIT_IDENTITY = Path("versionado/live/identidade_lucro.json")
 
 
 def _profit_identity_settings(root: Path) -> Optional[dict]:
-    """The rule of one route for the four profit TTMs (data/live/identidade_lucro.json, decision of 08/12/2026; marketdata/services/profit_identity.py),
+    """The rule of one route for the four profit TTMs (versionado/live/identidade_lucro.json, decision of 08/12/2026; marketdata/services/profit_identity.py),
     for the accepted-quarter key profit_identity_family of both contracts. None when the file does not exist."""
     from marketdata.services import profit_identity
     path = root / PROFIT_IDENTITY
@@ -461,11 +471,11 @@ def _profit_identity_settings(root: Path) -> Optional[dict]:
     return settings
 
 
-ROUTE_CONFLICT = Path("data/live/conflito_rotas.json")
+ROUTE_CONFLICT = Path("versionado/live/conflito_rotas.json")
 
 
 def _route_conflict_settings(root: Path) -> Optional[dict]:
-    """The rule of the TTMs whose accumulated route and quarter sum disagree (data/live/conflito_rotas.json, decision of 08/12/2026): the accumulated
+    """The rule of the TTMs whose accumulated route and quarter sum disagree (versionado/live/conflito_rotas.json, decision of 08/12/2026): the accumulated
     route instead of the sum of the accepted quarters, for the accepted-quarter key route_conflict_accumulated. None when the file does not exist."""
     path = root / ROUTE_CONFLICT
     if not path.exists():
@@ -476,9 +486,9 @@ def _route_conflict_settings(root: Path) -> Optional[dict]:
     return settings
 
 
-DRE_ROUTE = Path("data/live/rota_dre.json")
-SUPERSEDED = Path("data/live/versao_substituida.json")  # marketdata/live/superseded.py: accepted quarters and a version superseded by the cutoff
-ACCUMULATED = Path("data/live/acumulado_contraditado.json")  # marketdata/live/accumulated.py: the ITR's year to date its own document contradicts
+DRE_ROUTE = Path("versionado/live/rota_dre.json")
+SUPERSEDED = Path("versionado/live/versao_substituida.json")  # marketdata/live/superseded.py: accepted quarters and a version superseded by the cutoff
+ACCUMULATED = Path("versionado/live/acumulado_contraditado.json")  # marketdata/live/accumulated.py: the ITR's year to date its own document contradicts
 
 
 def _curated_rules(root: Path) -> list:
@@ -496,7 +506,7 @@ def _curated_rules(root: Path) -> list:
 
 
 def _dre_route_settings(root: Path) -> Optional[dict]:
-    """The rule of one twelve-month route for the whole income statement (data/live/rota_dre.json, decisions of 08/12/2026;
+    """The rule of one twelve-month route for the whole income statement (versionado/live/rota_dre.json, decisions of 08/12/2026;
     marketdata/services/dre_route.py), for the accepted-quarter key dre_single_route of both contracts. None when the file does not exist."""
     from marketdata.services import dre_route
     path = root / DRE_ROUTE
@@ -507,12 +517,12 @@ def _dre_route_settings(root: Path) -> Optional[dict]:
     return settings
 
 
-VEHICLE = Path("data/live/veiculo.json")
+VEHICLE = Path("versionado/live/veiculo.json")
 CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT, DRE_ROUTE, SUPERSEDED, ACCUMULATED)  # written to the contracts by _revenue_breaks, with the revenue breaks
 
 
 def _vehicle_settings(root: Path) -> Optional[dict]:
-    """The rule of the vehicle company's prior-year stock (data/live/veiculo.json, decision of 08/12/2026; marketdata/services/vehicle_stock.py), checked
+    """The rule of the vehicle company's prior-year stock (versionado/live/veiculo.json, decision of 08/12/2026; marketdata/services/vehicle_stock.py), checked
     with the sha256 of every succession's evidence, for the contract key vehicle_prior_year_stock. None when the file does not exist."""
     from marketdata.services import vehicle_stock
 
@@ -521,7 +531,7 @@ def _vehicle_settings(root: Path) -> Optional[dict]:
         return None
     settings = json.loads(path.read_text("utf8"))
     for entry in settings.get("successions") or []:
-        evidence = Path(root) / entry["evidence"]
+        evidence = localizar(Path(root) / entry["evidence"], root)
         if not evidence.is_file() or hashlib.sha256(evidence.read_bytes()).hexdigest() != entry["evidence_sha256"]:
             raise ValueError(f"{VEHICLE}: evidência ausente ou com sha256 diferente: {entry['evidence']}")
     vehicle_stock.validate(settings, check_evidence=False)
@@ -542,7 +552,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     def account_tables(label: str) -> list:
         # every account table the engine reads, in both views: a row that only one of them has must be seen (conference of 09/12/2026)
         found = [Path(t) for t in tables] if tables is not None else [
-            source(run.base / f"{stage}_candidate_accounts_v17{suffix}.parquet") for suffix in VARIANTS.values() for stage in STAGES]
+            source(run.anchor(f"{stage}_candidate_accounts_v17{suffix}.parquet")) for suffix in VARIANTS.values() for stage in STAGES]
         missing = [str(t) for t in found if not t.exists()]
         if missing or len(found) != len(VARIANTS) * len(STAGES):
             raise ValueError(f"{label}: faltam tabelas de contas da rodada: {missing or found}")
@@ -551,7 +561,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
     accumulated_rule = accumulated.settings(run.root)
     superseded_rule = superseded.settings(run.root)
     reread = bool(superseded_rule and superseded_rule.get("reread_in_force"))  # the rows of each version, by canonical_id
-    accounts = pl.read_parquet(accounts or source(run.base / "current_candidate_accounts_v17.parquet"), columns=curation.ACCOUNT_COLUMNS)
+    accounts = pl.read_parquet(accounts or source(run.anchor("current_candidate_accounts_v17.parquet")), columns=curation.ACCOUNT_COLUMNS)
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
                                 + (["document_key", "filing_date"] if superseded_rule is not None or accumulated_rule is not None else []))
     found = breaks.presentation_breaks(accounts, documents)
@@ -661,7 +671,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):
-            contract = json.loads((run.base / name).read_text("utf8"))
+            contract = run.anchor_json(name)
             declared = tuple(f["quarter"] for f in contract["accepted_quarters"]["flows"] if f["quarter"] in breaks.QUARTERS)
             contract["accepted_quarters"]["presentation_break_guard"] = breaks.guard(found, version + ("" if view == "pit" else "-" + view), declared,
                                                                                      breaks.for_view(exceptions, view))
@@ -689,8 +699,8 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                                                  "versao_substituida": (superseded_guard or {}).get("version"),
                                                  "acumulado_contraditado": (accumulated_guard or {}).get("version"), "sha256": compute_file_sha256(target)}
         if register:
-            table[str(run.base / name)] = str(inputs / name)
-            cut.append(str(run.base / name))
+            table[str(run.anchor(name))] = str(inputs / name)
+            cut.append(str(run.anchor(name)))
     return receipt
 
 
@@ -710,14 +720,14 @@ def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, cut_inputs:
     receipt["liberadas"] = rows.height
     for variant, suffix in VARIANTS.items():
         name = f"current_candidate_accounts_v17{suffix}.parquet"
-        source = inputs / name if cut_inputs else run.base / name
+        source = inputs / name if cut_inputs else run.anchor(name)
         added = ingest.rows_for(pl.read_parquet(source), rows)
         new = ingest.append(source, added, f"current ({variant})")
         before = new.height - added.height
         atomic_write_parquet(inputs / name, new)
-        table.setdefault(str(run.base / name), str(inputs / name))
-        if str(run.base / name) not in cut:
-            cut.append(str(run.base / name))
+        table.setdefault(str(run.anchor(name)), str(inputs / name))
+        if str(run.anchor(name)) not in cut:
+            cut.append(str(run.anchor(name)))
         receipt["linhas"][variant] = {"anteriores": before, "anexadas": added.height, "linhas": new.height}
     return receipt
 
@@ -738,7 +748,7 @@ def _controls(run: Run) -> Path:
 
 
 def curated_rules_guard(run: Run) -> dict:
-    """Stops when a curated rule of data/live/regras_curadas.json reaches a document of the run and is not in its controls, or differs from what the controls were
+    """Stops when a curated rule of versionado/live/regras_curadas.json reaches a document of the run and is not in its controls, or differs from what the controls were
     written with (vintage.unapplied). The controls are written by the preparation, so a rule added or changed after it would be left out in silence: before 11/12/2026
     an incremental vintage applied curated rules only to new documents (16 rules of the 004448, ITR 3T26). The way out is to prepare again: a vintage from this
     run (--safra, the same vintage is enough) does the controls of the reached documents again, with proof."""
@@ -972,13 +982,13 @@ def compare(label: str, pilot: bool = False, root: Optional[Path] = None) -> dic
         path = (run.work / "piloto" if pilot else run.work) / variant / "reintegrado/analytical_long.parquet"
         companies_of = lambda p: set(pl.scan_parquet(p).select("company_id").unique().collect()["company_id"].to_list())
         ran = companies_of(path)
-        before = ran if pilot else companies_of(run.base / variant / "reintegrado/analytical_long.parquet")
+        before = ran if pilot else companies_of(run.anchor(variant, "reintegrado/analytical_long.parquet"))
         companies = sorted(ran | before)
         total = {"companhias": len(companies), "so_v17": sorted(before - ran), "so_rodada": sorted(ran - before), "celulas_v17": 0, "celulas_rodada": 0, "sem_par": 0, "valores_diferentes": 0,
                  "situacoes_diferentes": 0, "origens_diferentes": 0, "exemplos": []}
         for start in range(0, len(companies), COMPARE_BATCH):
             part = companies[start:start + COMPARE_BATCH]
-            batch = _compare_batch(_read_cells(run.base / variant / "reintegrado/analytical_long.parquet", part), _read_cells(path, part))
+            batch = _compare_batch(_read_cells(run.anchor(variant, "reintegrado/analytical_long.parquet"), part), _read_cells(path, part))
             total["celulas_v17"] += batch["v17"]
             total["celulas_rodada"] += batch["rodada"]
             total["sem_par"] += batch["sem_par"]

@@ -457,7 +457,7 @@ def test_a_vintage_guard_reads_its_own_tables_and_restated_list(tmp_path, monkey
 
 
 def _curated_rule(row, rule_id, action="restrict", evidence="2026-11-13", **more):
-    """A curated rule (data/live/regras_curadas.json) for one row of ``_row``, with the selectors of marketdata/services/accounting_controls.py."""
+    """A curated rule (versionado/live/regras_curadas.json) for one row of ``_row``, with the selectors of marketdata/services/accounting_controls.py."""
     _, _, _, version, _ = row["document_key"].split("|")
     match = {k: row[k] for k in acc.SELECTORS if k != "filing_version"} | {"filing_version": int(version), "canonical_id": row["canonical_id"]}
     return {"rule_id": rule_id, "match": match, "action": action, "review_status": "approved", "reason": "r", "source_url": "u", "source_sha256": "s",

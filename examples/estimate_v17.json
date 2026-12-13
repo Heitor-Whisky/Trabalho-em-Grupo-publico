@@ -114,7 +114,7 @@
    "convencao_ff3": "../data/exports/mestrado_didatico_v12_2_20261017/base_principal.parquet",
    "limiares": {
     "limiar_3pp": "../data/audits/formacao_v17_20261030/variantes/limiar_3pp/resultado/painel_formacao.parquet",
-    "limiar_5pp_recalculado": "../data/audits/formacao_v17_20261030/resultado/painel_formacao.parquet",
+    "limiar_5pp_recalculado": "../versionado/audits/formacao_v17_20261030/resultado/painel_formacao.parquet",
     "limiar_10pp": "../data/audits/formacao_v17_20261030/variantes/limiar_10pp/resultado/painel_formacao.parquet"
    },
    "limites_no_conjunto": {

@@ -14,6 +14,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from marketdata.utils.paths import localizar
+
 # os campos obrigatórios do JSON
 REQUIRED = ("rotulo", "anterior", "rotulo_base", "motor", "recibos", "base_anterior", "base_nova", "staging_anterior", "recibos_anterior", "rodada_anterior", "rotulo_rodada_anterior",
             "configuracao_da_linhagem", "fontes_marcas", "amostra_principal_esperada", "regra_da_trava", "rotulos_da_trava", "cadeia_antiga", "log_auditoria", "log_marca", "trava")
@@ -37,8 +39,8 @@ class Cadeia:
         if missing:
             raise SystemExit(f"{self.arquivo}: chaves ausentes em \"trava\" (as três são decisões, sem omissão): {missing}")
         r, path = self.raw, self.path
-        self.R = self.ROOT / "data/research"
-        self.LIVE = self.ROOT / "data/live"
+        self.LIVE = self.ROOT / "data/live"  # releases e catálogo vivo, gerados (fora do git)
+        self.CURATED_LIVE = self.ROOT / "versionado/live"  # as regras curadas do motor vivo (no git; em data/live até 13/12/2026)
         self.ENGINE = path(r["motor"])
         # "catalogo" só na prova de equivalência: o catálogo como estava quando a cadeia dos scripts rodou (a base já registrada não o deixa igual)
         self.CATALOG = path(r["catalogo"]) if r.get("catalogo") else self.LIVE / "catalogo_live.json"
@@ -89,7 +91,8 @@ class Cadeia:
         text = str(value)
         p = Path(text)
         # "C:/..." é absoluto no Windows, onde a cadeia roda; fora dele (CI) também é tratado como absoluto, e não como relativo à raiz
-        return p if p.is_absolute() or re.match(r"^[A-Za-z]:[/\\]", text) else self.ROOT / p
+        # relativo: data/x ou versionado/x onde o arquivo estiver (utils.paths.localizar; o rastreado mudou para versionado/ em 13/12/2026)
+        return p if p.is_absolute() or re.match(r"^[A-Za-z]:[/\\]", text) else localizar(p, self.ROOT)
 
     def flag_sources(self, documents):
         """As tabelas curadas das marcas: as da v17 (controle_camadas.SOURCES do Bloco 8) com as sucessões vivas, a âncora e os logs da curadoria viva

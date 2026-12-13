@@ -2,8 +2,8 @@
 camada) à coluna da base que ela pode mudar.
 
 Três camadas, cada uma cópia fiel da de origem:
-- ``column_map_v17``: data/audits/didatico_v17_20261030/trava_v17.py (``column_map``, com ``MARKET_SOURCES``, ``SUFFIXES`` e ``NEW_FEATURES``);
-- ``column_map_bloco8``: data/audits/bloco8_20261126/base/trava.py (o da v17 sem o marcador de variável nova da v17);
+- ``column_map_v17``: versionado/audits/didatico_v17_20261030/trava_v17.py (``column_map``, com ``MARKET_SOURCES``, ``SUFFIXES`` e ``NEW_FEATURES``);
+- ``column_map_bloco8``: versionado/audits/bloco8_20261126/base/trava.py (o da v17 sem o marcador de variável nova da v17);
 - ``column_map``: data/audits/rodada5_base_20261212/trava.py (o do Bloco 8 mais ``EXTRA_SOURCES``, as fontes do crescimento e as da política de
   lacuna interna), o que a trava da base viva usa desde a rodada3.
 """
@@ -34,7 +34,7 @@ GROWTH_SOURCES = ["revenue_ytd_same_doc", "revenue_ytd_same_doc_prior_year", "re
 
 
 def column_map_v17(cfg: dict, base_columns) -> dict:
-    """O gerador do controle (data/audits/v17_20261030/trava/controle.py), com as fontes das colunas de mercado e das variáveis novas da v17.
+    """O gerador do controle (versionado/audits/v17_20261030/trava/controle.py), com as fontes das colunas de mercado e das variáveis novas da v17.
     Cópia fiel de trava_v17.column_map."""
     origin = {}
     for f in cfg["features"]:
@@ -60,7 +60,7 @@ def column_map_v17(cfg: dict, base_columns) -> dict:
 
 def column_map_bloco8(cfg: dict, columns) -> dict:
     """O da v17 sem o marcador de variável nova: na base viva ln_bm e bm_pl_total já existem dos dois lados. Cópia fiel de
-    data/audits/bloco8_20261126/base/trava.py, ``column_map``."""
+    versionado/audits/bloco8_20261126/base/trava.py, ``column_map``."""
     origin = column_map_v17(cfg, columns)
     return {c: [s for s in v if s != NEW_VARIABLE_MARK] for c, v in origin.items()}
 

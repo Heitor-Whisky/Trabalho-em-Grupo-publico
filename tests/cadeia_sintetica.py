@@ -274,7 +274,7 @@ def montar(raiz: Path) -> Path:
     live, motor = raiz / "data/live", raiz / "motor"
     panel, trail, docs, accounts = statements()
     # a rodada anterior: o painel r1, a release da base anterior (r1_base, o mesmo painel) e a pasta da rodada no motor
-    write_json(live / "versao_substituida.json", {"version": "versao_substituida_sintetica", "reread_in_force": True})  # a regra da leitura na versão em vigor
+    write_json(raiz / "versionado/live/versao_substituida.json", {"version": "versao_substituida_sintetica", "reread_in_force": True})  # a regra da leitura na versão em vigor
     release(live, OLD, "r0", panel, trail, docs)
     release(live, OLD_BASE_LABEL, OLD, panel, trail, docs)
     old_run = run_folder(motor / f"vivo_{OLD}", trail, docs, accounts)

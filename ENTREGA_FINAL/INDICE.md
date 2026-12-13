@@ -1,7 +1,7 @@
 # Índice da entrega
 
 1. **[ATUAL](ATUAL/LEIA_ME.md):** base v17 (`mestrado_didatico_v17_20261030`) sobre o painel e a formação v17: 11.768 observações de 352 companhias, ampliado 11.519, mercado 9.518. **Âncora congelada.**
-2. **Release viva:** o motor publica rodadas novas do painel e da base em `data/live` no computador (rodada5 em 12/12/2026), abertas por `Fundamentals("latest")` ([consulta](../docs/operacao/CONSULTA.md)).
+2. **Release viva:** o motor publica rodadas novas do painel e da base em `versionado/live` no computador (rodada5 em 12/12/2026), abertas por `Fundamentals("latest")` ([consulta](../docs/operacao/CONSULTA.md)).
 3. **[Catálogo legível por programa](catalogo.json):** caminhos canônicos da âncora.
 4. **[Organização e retenção](../docs/operacao/ORGANIZACAO.md):** o que fica no repositório e o que foi arquivado.
 

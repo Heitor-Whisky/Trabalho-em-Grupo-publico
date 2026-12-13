@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import polars as pl
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "data/audits/instrumento_20261031/conferir_catalogo.py"
+SCRIPT = ROOT / "versionado/audits/instrumento_20261031/conferir_catalogo.py"
 
 
 def _module():

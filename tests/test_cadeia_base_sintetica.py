@@ -1,7 +1,7 @@
 """A cadeia da base inteira (marketdata/cadeia_base), da preflight à cópia, num mundo sintético pequeno (tests/cadeia_sintetica.py): seis companhias, duas
 rodadas do painel, a base anterior feita pelo motor. Confere as ligações entre as etapas, a vigia dos insumos, os recibos e os portões, que antes só a
 rodada no PC exercitava (decisão do pesquisador de 12/12/2026: a cadeia numa amostra pequena no CI). As particularidades dos dados reais ficam com a
-prova por sha256 no PC (data/audits/cadeia_base_20261212)."""
+prova por sha256 no PC (versionado/audits/cadeia_base_20261212)."""
 import argparse
 import json
 import sys

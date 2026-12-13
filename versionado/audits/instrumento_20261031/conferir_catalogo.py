@@ -1,6 +1,6 @@
 """Gabarito do catálogo de indicadores e dos múltiplos, por identidades que não dependem das fórmulas do catálogo.
 
-Executar da raiz: python data/audits/instrumento_20261031/conferir_catalogo.py
+Executar da raiz: python versionado/audits/instrumento_20261031/conferir_catalogo.py
 1. EBITDA aproximado (EBIT mais a D&A da DVA): igual a ebitda_ttm (EBIT mais a D&A da DRE) mais a diferença entre as duas D&A, onde os dois existem, nas cinco datas (ebitda_pair); e, em todas as linhas
    do painel, as linhas em que os dois EBITDA diferem são contadas à parte, e a diferença tem de ser a das duas D&A. As duas D&A podem ler versões diferentes de um mesmo trimestre e diferir:
    na 014869 em 31/03/2026 (rodada 3 de 01/12/2026), o ITR do 1T26 mudou em R$ 1 mil o comparativo do 1T25 da DVA (182.783 para 182.782), e cada D&A usa uma versão. Comparar os dois EBITDA

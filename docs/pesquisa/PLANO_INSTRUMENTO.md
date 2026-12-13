@@ -24,7 +24,7 @@ Não haverá entrega do trabalho. O objetivo passa a ser um instrumento durável
 
 ## Regras
 
-- **A v17 é a âncora acadêmica.** Pesquisa fixa `release="v17"`. O que for novo vive em `data/live/`.
+- **A v17 é a âncora acadêmica.** Pesquisa fixa `release="v17"`. O que for novo vive em `versionado/live/`.
 - **O limite da âncora é o selo:** arquivo listado em `manifest.json` nunca muda. `orientacoes.json`, `cadeia_v17.json`, `PENDENCIAS` e LEIA_MEs ficam fora do selo e podem ser corrigidos.
 - **Código novo fica fora do fecho de imports da rodada** (`marketdata/utils/code_identity.py`). `api.py`, `update_service.py` e `marketdata/__init__.py` estão dentro: não editar. Conferir com `import_closure` antes de tocar em qualquer arquivo existente.
 - Uma rodada pesada por vez. Commit e push ao fim de cada fase, com suíte e CI verdes.
@@ -112,7 +112,7 @@ Em `docs/conhecimento/`, com dados gerados a partir dos catálogos.
 | `INDICADORES.md` | Gerado do dicionário e do registro: fórmula, contas, armadilhas, cobertura |
 | `DECISOES.md` | Decisões metodológicas por tema, com motivo e evidência, cobrindo v10 a v17 |
 | `ACHADOS.md` | O que a pesquisa concluiu e o que não se sustentou: placebo dos efeitos fixos, B/M dependente da especificação, nada supera a média fora da amostra |
-| `data/conhecimento/registro_curadoria.parquet` | Registro único: escopo, regras, correções de valor, capitalização, sucessões, retornos e alertas, por companhia, período, tema e evidência |
+| `versionado/conhecimento/registro_curadoria.parquet` | Registro único: escopo, regras, correções de valor, capitalização, sucessões, retornos e alertas, por companhia, período, tema e evidência |
 | `empresas/<id>.md` | Dossiê gerado para as 429: identidade no tempo, sucessões, cobertura, lacunas, curadoria e alertas |
 
 O gerador falha se uma fonte citada faltar. Dossiês e manual de indicadores saem de script, nunca à mão.

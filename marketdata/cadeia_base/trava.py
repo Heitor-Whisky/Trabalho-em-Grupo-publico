@@ -72,7 +72,7 @@ def day(frame: pl.DataFrame) -> pl.DataFrame:
     return frame.with_columns(pl.col(c).cast(pl.String).str.slice(0, 10) for c in frame.columns if c.endswith("_date"))
 
 
-# o que a trava lia do Bloco 8 (data/audits/bloco8_20261126/base/trava.py) pelo objeto ``m``
+# o que a trava lia do Bloco 8 (versionado/audits/bloco8_20261126/base/trava.py) pelo objeto ``m``
 BLOCO8 = SimpleNamespace(cause=cause, day=day, TOLERANCE={"relative": 1e-12, "absolute": 1e-14}, SCENARIO_TOLERANCE={"observations": 15, "companies": 2})
 
 # o que a trava lia de comum.py e definia a partir da pasta dos recibos: preenchido por _bind com a configuração da cadeia

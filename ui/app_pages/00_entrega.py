@@ -4,6 +4,7 @@ Só lê arquivos JSON pequenos e cacheados: a página abre rápido mesmo com a e
 """
 import streamlit as st
 
+from marketdata.utils.paths import localizar
 from ui.components import kpi, nav
 from ui.utils.delivery import (catalog_path, catalog_problem, delivery_items, didactic_base, display_path, load_catalog, read_json, resolve,
                                sandbox_generation, show_catalog_problem)
@@ -43,7 +44,7 @@ def research_home(catalog: dict) -> None:
         st.badge(f"Base {version_label(base)}" if base else "Base não indicada", icon=":material/verified:", color="primary")
         st.caption(f"Situação do catálogo: {catalog.get('status', '—')} · {display_path(catalog_path())}")
 
-    summary = (read_json(base / "summary.json") or {}) if base is not None else {}
+    summary = (read_json(localizar(base / "summary.json")) or {}) if base is not None else {}
     panel_path = resolve(catalog.get("panel"))
     manifest = (read_json(panel_path.parent / "manifest.json") or {}) if panel_path is not None else {}
     if summary or manifest:

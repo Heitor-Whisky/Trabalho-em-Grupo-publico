@@ -13,7 +13,7 @@ from marketdata.fundamentals.command import update_arguments
 from marketdata.live import ebitda_divulgado, update
 
 ROOT = Path(__file__).resolve().parents[1]
-CALIBRACAO = ROOT / "data/audits/ebitda_divulgado_calibracao_20261129"
+CALIBRACAO = ROOT / "versionado/audits/ebitda_divulgado_calibracao_20261129"
 
 
 def test_real_collection_gives_the_62_unadjusted_values():

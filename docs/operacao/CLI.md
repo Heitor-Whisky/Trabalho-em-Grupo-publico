@@ -254,7 +254,7 @@ Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunc
 
 The accounting run as one command: prepare, run, compare against v17
 
-A rodada contábil como um comando: prepara insumos e configurações, roda com o vigia de memória e compara com a v17. `capitalizacao` aplica as partes A, B e C da capitalização única com as regras de `data/live/capitalizacao` ([ATUALIZACAO.md](ATUALIZACAO.md)).
+A rodada contábil como um comando: prepara insumos e configurações, roda com o vigia de memória e compara com a v17. `capitalizacao` aplica as partes A, B e C da capitalização única com as regras de `versionado/live/capitalizacao` ([ATUALIZACAO.md](ATUALIZACAO.md)).
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
@@ -265,8 +265,8 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--regra` | não |  | em publicar, um arquivo de mudança de regra (marketdata/live/rules.py): aceita as mudanças que a regra cobre em todas as companhias; repita para mais de uma Pode repetir. |
 | `--dicionario` | não |  | em preparar, o dicionário da etapa current no lugar do v10d da v17; a rodada é inteira |
 | `--quebras-receita` | não |  | em preparar, põe nos contratos a trava das quebras de apresentação da receita (5a): o TTM somado que cruza uma quebra usa a rota do acumulado, marcada, ou fica vazio |
-| `--contratos-v17` | não |  | em preparar sem --quebras-receita, confirma os contratos da v17: as regras de contrato registradas em data/live (companhia-veículo, identidade do lucro, conflito de rotas) ficam desligadas; sem esta opção nem --quebras-receita, o preparo para |
-| `--versoes-fora` | não |  | em preparar, tira das entradas as versões de data/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação) |
+| `--contratos-v17` | não |  | em preparar sem --quebras-receita, confirma os contratos da v17: as regras de contrato registradas em versionado/live (companhia-veículo, identidade do lucro, conflito de rotas) ficam desligadas; sem esta opção nem --quebras-receita, o preparo para |
+| `--versoes-fora` | não |  | em preparar, tira das entradas as versões de versionado/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação) |
 | `--juiz-ebitda` | não |  | em preparar, o catálogo do EBITDA divulgado (atualizar ebitda-divulgado) que o juiz entre a D&A da DVA e a da DFC e o último recurso leem; pede --dicionario com disclosed_ebitda_judge ou disclosed_ebitda_last_resort ligado, e a rodada é inteira |
 | `--safra` | não |  | em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir |
 | `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
@@ -276,8 +276,8 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--mercado` | não |  | em mercado, a pasta com mercado.json: o release novo tem os arquivos do release --anterior e os símbolos da leitura desta pasta |
 | `--base` | não |  | em base, a pasta da base viva (saída do prepare-estimation, dentro do projeto): o release novo tem os arquivos do release --anterior e as linhas auditadas da base como linhas de formação (múltiplos) |
 | `--base-capitalizacao` | não |  | em capitalizacao, o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório) |
-| `--regras` | não |  | em capitalizacao, a pasta com regras.json e conferidos.json, como data/live/capitalizacao (obrigatório) |
-| `--esperado` | não |  | em capitalizacao, as contagens esperadas, como data/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; não se aplica com --anterior) |
+| `--regras` | não |  | em capitalizacao, a pasta com regras.json e conferidos.json, como versionado/live/capitalizacao (obrigatório) |
+| `--esperado` | não |  | em capitalizacao, as contagens esperadas, como versionado/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; não se aplica com --anterior) |
 | `--saida` | não |  | em capitalizacao, a pasta das saídas; existente, só é aceita com saídas iguais (obrigatório); em fre-capital, a pasta nova dos pacotes do FRE (fora do projeto; existente, é recusada) |
 | `--revisao` | não |  | em capitalizacao, a revisão com os vereditos erro_provado da parte A; padrão, a de 03/12/2026 (revisao_36.csv) |
 | `--fre` | não |  | em capitalizacao, uma pasta com fre_capital_lido.csv e fre_capital_documentos.csv, na ordem da união; padrão, o lote do 7d e o complemento de 03/12/2026 Pode repetir. |
@@ -292,7 +292,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--sem-teste-c` | não |  | em capitalizacao, com --anterior, roda sem a parte C nas linhas novas; o manifest registra |
 | `--base-inteira` | não |  | em capitalizacao, sem --anterior, aplica o erro provado, a estrutura, B e C a todos os meses da linha-base nova do FF3 (--base-capitalizacao), sem congelar nada (decisão de 07/12/2026); C pede --fre-capital e --patrimonio, ou --sem-teste-c |
 | `--comparar` | não |  | em capitalizacao, com --base-inteira, a tabela vigente: diferencas_vigente.csv lista o que a base inteira muda |
-| `--cotahist` | não |  | em capitalizacao, com --base-inteira, o parquet (ou os parquets) das cotações diárias do mercado à vista da B3 (COTAHIST) que cobrem todos os meses da tabela e os onze anteriores à primeira linha (a de 2010-01 olha 2009; decisão de 10/12/2026): a liquidez da classe (data/live/capitalizacao/liquidez_classe.json, decisão de 08/12/2026) |
+| `--cotahist` | não |  | em capitalizacao, com --base-inteira, o parquet (ou os parquets) das cotações diárias do mercado à vista da B3 (COTAHIST) que cobrem todos os meses da tabela e os onze anteriores à primeira linha (a de 2010-01 olha 2009; decisão de 10/12/2026): a liquidez da classe (versionado/live/capitalizacao/liquidez_classe.json, decisão de 08/12/2026) |
 | `--sem-liquidez-classe` | não |  | em capitalizacao, com --base-inteira, roda sem a regra da liquidez da classe; o manifest registra |
 | `--coleta` | não |  | em ebitda-divulgado, a coleta no contrato de FORMATO_COLETA.md da 6a, como coleta_final/coleta.csv (obrigatório) |
 | `--documentos` | não |  | em ebitda-divulgado, documentos_candidatos.csv, com a data de entrega de cada documento no RAD (obrigatório) |

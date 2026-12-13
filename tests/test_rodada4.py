@@ -8,8 +8,10 @@ from pathlib import Path
 import polars as pl
 import pytest
 
+from marketdata.utils.paths import localizar
+
 ROOT = Path(__file__).resolve().parents[1]
-FOLDER = ROOT / "data/audits/rodada4_20261205"
+FOLDER = ROOT / "versionado/audits/rodada4_20261205"
 RULE = {"id": "quebras_excecoes_20261205", "colunas": ["revenue_ttm", "revenue_ttm_restated", "round7__revenue_ttm"], "variaveis": ["revenue_ttm", "round7__revenue_ttm"],
         "colunas_derivadas": {"asset_turnover_ttm": {"fontes": ["revenue_ttm"], "meses": [0]}, "revenue_ttm_yoy": {"fontes": ["revenue_ttm"], "meses": [0, 12]}},
         "derivadas": {"asset_turnover_ttm": {"fontes": ["revenue_ttm"], "meses": [0]}}}
@@ -43,7 +45,7 @@ def mods():
 
 def test_exceptions_file_matches_the_proof(mods):
     c = mods["comum"]
-    found, problems = c.new_exceptions(json.loads((ROOT / "data/live/quebras_excecoes.json").read_text("utf8")))
+    found, problems = c.new_exceptions(json.loads((ROOT / "versionado/live/quebras_excecoes.json").read_text("utf8")))
     assert problems == [] and len(found) == 5
 
 
@@ -446,7 +448,7 @@ def test_the_chain_reads_the_rebuilt_capunica_formation_and_never_the_deleted_st
 
 def test_the_versioned_mark_log_is_the_one_the_capunica_recorded(mods):
     c, b = mods["comum"], mods["base_comum"]
-    assert c.sha(c.CAP_LOG) == json.loads(b.CAP_MARKS.read_text("utf8"))["sha256"]["log_marca.csv"]
+    assert c.sha(localizar(c.CAP_LOG, ROOT)) == json.loads(localizar(b.CAP_MARKS, ROOT).read_text("utf8"))["sha256"]["log_marca.csv"]
 
 
 def test_capunica_source_maps_the_deleted_staging(mods):

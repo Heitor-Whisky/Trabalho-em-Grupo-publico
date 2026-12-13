@@ -1,4 +1,4 @@
-"""Layers of the live base that depend on the accounting trail (Block 8, step 8.6): the v17 scripts of data/audits/didatico_v17_20261030,
+"""Layers of the live base that depend on the accounting trail (Block 8, step 8.6): the v17 scripts of versionado/audits/didatico_v17_20261030,
 which loaded the scripts of earlier versions and swapped their constants, as functions of explicit inputs and without fixed counts.
 
 - ``lineage``: the lineage of the regressors (``inputs.lineage``): the trail rows of the variables the configuration's features read
@@ -17,7 +17,7 @@ which loaded the scripts of earlier versions and swapped their constants, as fun
 - ``debt_without_leases``: the decision B2 of 08/12/2026 (PENDENCIAS 0q) on a base configuration: ``debt_assets_pct`` reads the gross debt
   without leases instead of 2.01.04 + 2.02.01 whole, in the features and in every sensitivity scenario.
 
-On the v17 inputs each function gives the v17 output (data/audits/bloco8_20261126/base/controle_camadas.py). Outside the import closure of the
+On the v17 inputs each function gives the v17 output (versionado/audits/bloco8_20261126/base/controle_camadas.py). Outside the import closure of the
 runs: it calls the services, never the reverse.
 """
 import json

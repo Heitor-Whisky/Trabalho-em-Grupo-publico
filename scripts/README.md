@@ -1,6 +1,6 @@
 # Scripts auxiliares
 
-O programa é executado por `python -m marketdata`, usando os serviços em `marketdata/`. Os scripts da cadeia de cada versão (preparação, rodadas, cópias, travas, formação, base e estimação) ficam nas pastas da própria versão em `data/audits` e `data/research`. Esta pasta guarda só utilitários do projeto. Execute-os da raiz, com o Python do P314.
+O programa é executado por `python -m marketdata`, usando os serviços em `marketdata/`. Os scripts da cadeia de cada versão (preparação, rodadas, cópias, travas, formação, base e estimação) ficam nas pastas da própria versão em `versionado/audits` e `versionado/research`. Esta pasta guarda só utilitários do projeto. Execute-os da raiz, com o Python do P314.
 
 | Arquivo | Uso |
 |---|---|
@@ -10,4 +10,4 @@ O programa é executado por `python -m marketdata`, usando os serviços em `mark
 | [gerar_referencia_cli.py](gerar_referencia_cli.py) | Gera [docs/operacao/CLI.md](../docs/operacao/CLI.md) do `argparse` de `marketdata/cli.py`, sem importar o pacote. `--conferir` sai com erro se o arquivo estiver desatualizado. `python scripts/gerar_referencia_cli.py` |
 | [nova_versao.py](nova_versao.py) | Copia configurações e cadeia de uma versão para a seguinte, com cada troca conferida por `assert`, e lista o que falta fazer à mão. Sem `--executar`, só simula. `python scripts/nova_versao.py --anterior v16_1 --atual v16_2 --nova v17 --data 20261101` |
 | [capturar_telas.py](capturar_telas.py) | Capturas da interface em execução, em tema claro e escuro, pelo Chrome sem janela. `python scripts/capturar_telas.py <url> <pasta> light\|dark <página> ...` |
-| [build_round5_report.py](../data/research/round5/build_round5_report.py) | Gerador das tabelas e do manifesto de entrega das contas tratadas do `data/research/round5`; o sha256 dele está registrado nos manifestos de `round5` e `round18`. Não é rotina: não execute sem revisar os caminhos. |
+| [build_round5_report.py](../versionado/research/round5/build_round5_report.py) | Gerador das tabelas e do manifesto de entrega das contas tratadas do `versionado/research/round5`; o sha256 dele está registrado nos manifestos de `round5` e `round18`. Não é rotina: não execute sem revisar os caminhos. |

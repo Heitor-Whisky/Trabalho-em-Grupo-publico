@@ -12,7 +12,7 @@ Não é um pré-registro de estudo virgem. Os dados já foram vistos e os result
 
 O que esta declaração garante é mais estreito: a partir daqui, nenhuma escolha é feita olhando resultado da v17. A estimação da especificação antiga sobre a base v17 serve só para decompor efeito de dados e de especificação, e não pode trocar a especificação principal.
 
-**Registro da fixação.** A família e a regra de leitura foram apresentadas ao pesquisador em 30/10/2026, com prazo de revisão até as 17h. Não houve pedido de alteração, nem revisão item a item: a especificação foi congelada neste texto às 17h01, antes da primeira estimação da v17. A configuração correspondente é `examples/estimate_v17.json`, gerada por `data/audits/estimacao_v17_20261030/gerar_config_estimacao_v17.py`.
+**Registro da fixação.** A família e a regra de leitura foram apresentadas ao pesquisador em 30/10/2026, com prazo de revisão até as 17h. Não houve pedido de alteração, nem revisão item a item: a especificação foi congelada neste texto às 17h01, antes da primeira estimação da v17. A configuração correspondente é `examples/estimate_v17.json`, gerada por `versionado/audits/estimacao_v17_20261030/gerar_config_estimacao_v17.py`.
 
 ## Amostra e dependente
 

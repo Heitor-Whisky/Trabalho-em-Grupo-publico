@@ -13,7 +13,7 @@ from the first version's. The comparative is not part of the proof: the Smart Fi
 detector ``consolidado_igual_individual`` (it asks for comparatives apart) does not catch. Without a later version that fixes it there is nothing to replace
 it with, and the version stays. Measured on vivo_bloco7_1 (20,937 documents): 35 versions with equal revenue and a later version, two proven (124210, 160180).
 
-``data/live/versoes_fora.json`` lists the versions left out, each with its proof file; a person writes it after reading ``proven``:
+``versionado/live/versoes_fora.json`` lists the versions left out, each with its proof file; a person writes it after reading ``proven``:
 
     {"versao": "...", "data": "AAAA-MM-DD", "decisao": "...",
      "versoes": [{"document_id": "160180", "document_key": "...", "substituta": "<document_key of the restatement>", "motivo": "...", "prova": "<file>"}]}
@@ -26,7 +26,7 @@ import polars as pl
 
 from marketdata.live import curation
 
-FILE = Path("data/live/versoes_fora.json")
+FILE = Path("versionado/live/versoes_fora.json")
 FIELDS = ("document_id", "document_key", "substituta", "motivo", "prova")
 
 

@@ -9,8 +9,8 @@ import polars as pl
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-FOLDER = ROOT / "data/audits/base_rodada3_20261201"
-MONTAR = ROOT / "data/research/base_viva_rodada3_20261201/montar.py"
+FOLDER = ROOT / "versionado/audits/base_rodada3_20261201"
+MONTAR = ROOT / "versionado/research/base_viva_rodada3_20261201/montar.py"
 RULES = [{"id": "r1", "colunas": ["ebitda", "ebitda_margin"], "variaveis": ["ebitda"], "colunas_derivadas": {"ebitda_margin": {"fontes": ["ebitda"]}}, "derivadas": {}}]
 
 

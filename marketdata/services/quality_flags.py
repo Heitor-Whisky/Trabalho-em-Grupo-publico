@@ -141,7 +141,7 @@ def _clip_by_date(rows: pd.DataFrame, bounds: list, by: str | None, names: list)
 def delisting_rows(state: pd.DataFrame, audit: pd.DataFrame) -> pd.DataFrame:
     """First window after the company's last row in the main sample without an observed return at the end of trading: the statement
     and the security pass every formation filter, the return is missing for lack of a price at an endpoint, and no later window of the
-    company has a return (same rule as data/audits/melhorias_20261016/impacto/medir_impacto.py, measure H). A window whose horizon has not matured
+    company has a return (same rule as versionado/audits/melhorias_20261016/impacto/medir_impacto.py, measure H). A window whose horizon has not matured
     (``horizon_state`` horizon_not_matured: the last formation of a live base, whose return comes with the next market update) is never a delisting
     (Block 8, researcher's decision of 26/11/2026). The candidates come in date order, so such a window is always the last one of its company: dropping
     it after the choice is dropping it before."""

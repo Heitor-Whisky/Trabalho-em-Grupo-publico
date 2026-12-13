@@ -474,7 +474,7 @@ def test_only_a_number_in_the_statement_cites_it(f):
 
 
 def test_the_guide_quotes_the_check_it_cites():
-    report = json.loads(Path("data/audits/instrumento_20261031/conferencia_leitura.json").read_text("utf8"))
+    report = json.loads(Path("versionado/audits/instrumento_20261031/conferencia_leitura.json").read_text("utf8"))
     guide = Path("docs/operacao/CONSULTA.md").read_text("utf8")
     number = lambda n: f"{n:,}".replace(",", ".")
     oracle, control = report["oraculo"], report["controle_guarda_da_celula"]
@@ -705,7 +705,7 @@ def test_a_menos_outside_its_base_and_a_market_hypothesis_without_robustness_are
 
 
 def test_catalog_operands_are_accounting_cells_of_the_panel():
-    classes = dict(pl.read_csv("data/audits/instrumento_20261031/colunas_v17.csv").iter_rows())
+    classes = dict(pl.read_csv("versionado/audits/instrumento_20261031/colunas_v17.csv").iter_rows())
     for name, indicator in REGISTRY_ENTRIES.items():
         assert indicator.definition and indicator.unit and indicator.group, name
         assert {classes.get(o) for o in indicator.operands} == {"contabil"}, name

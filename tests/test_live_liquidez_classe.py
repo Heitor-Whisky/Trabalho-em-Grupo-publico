@@ -9,9 +9,9 @@ from marketdata.live import capitalizacao as cap
 from marketdata.live import liquidez_classe as lq
 
 ROOT = Path(__file__).resolve().parents[1]
-COTAHIST_REPO = ROOT / "data/research/cotahist_b3_20261002/cotacoes.parquet"  # extrato: só as séries das formações (452 de ações)
-COTAHIST_2009 = ROOT / "data/research/cotahist_b3_2009_20261210/cotacoes.parquet"  # o mesmo recorte em 2009, para a janela de 2010 (10/12/2026)
-REGRA = lq.ler_regra(ROOT / "data/live/capitalizacao")
+COTAHIST_REPO = ROOT / "versionado/research/cotahist_b3_20261002/cotacoes.parquet"  # extrato: só as séries das formações (452 de ações)
+COTAHIST_2009 = ROOT / "versionado/research/cotahist_b3_2009_20261210/cotacoes.parquet"  # o mesmo recorte em 2009, para a janela de 2010 (10/12/2026)
+REGRA = lq.ler_regra(ROOT / "versionado/live/capitalizacao")
 # com o preço carregado (regra 20261211b) julgam-se 178 linhas a mais no extrato, todas acima do mínimo: as NA não mudam
 GIRO_EXTRATO = {"linhas_medidas": 57827, "linhas_julgadas": 40592, "linhas_na": 108, "companhias_na": 6, "linhas_na_dezembro": 8, "linhas_ja_decididas": 9,
                 "nao_julgadas_por_motivo": {"classe_sem_serie_na_janela": 27, "nenhuma_classe_com_preco_proprio": 1513, "outra_serie_do_emissor_negociada": 296,
@@ -204,7 +204,7 @@ def test_le_o_layout_do_cotahist(tmp_path):
 
 
 def test_base_inteira_pede_as_cotacoes_ou_a_dispensa_dita(tmp_path):
-    regras = ROOT / "data/live/capitalizacao"
+    regras = ROOT / "versionado/live/capitalizacao"
     for kw in ({}, {"cotahist": ROOT / cap.COTACOES_UNIT, "sem_liquidez_classe": True}):
         with pytest.raises(SystemExit, match="liquidez da classe pede"):
             cap.executar_base_inteira("x", tmp_path / "nao_existe.parquet", regras, tmp_path / "s", meses_cobertura=["2026-09"], sem_teste_c=True,
@@ -381,7 +381,7 @@ def test_as_linhas_liberadas_sao_as_da_conferencia_n_e_as_das_conferencias_o_e_o
     """Decisão do pesquisador de 09/12/2026 (cartão "FRE de qualquer data"): as linhas da trava com a mesma base por ação provada pelo FRE.
     Conferência O (10/12/2026): mais 59 linhas de 13 companhias, com o direito pelo FRE de outro ano sem reforma no IPE ou a quantidade
     confirmada pelo FRE ou pelo ITR/DFP."""
-    livres = lq.ler_conferidas(ROOT / "data/live/capitalizacao")
+    livres = lq.ler_conferidas(ROOT / "versionado/live/capitalizacao")
     assert len(livres) == 174 and len({cid for cid, _ in livres}) == 32  # a 008605 já tinha linhas liberadas; a 021636 2016-05 pela unit (P12, 11/12/2026)
     # conferência Q1 (11/12/2026): 9 da 008427 pelo item 18.2 do FRE completo e 4 da 021636 pela ata que homologou o aumento
     # conferência P7 (cartão "Antes com antes vale", 11/12/2026): a linha inteira de antes do grupamento com o lote padrão parado; 2016-06 pela
@@ -546,7 +546,7 @@ def _unit_liquida(on: dict, pn: dict, unit: dict) -> pl.DataFrame:
 
 
 def test_o_registro_das_units_pede_documento_composicao_e_periodos_sem_sobreposicao():
-    registrado = lq.ler_units(ROOT / "data/live/capitalizacao")
+    registrado = lq.ler_units(ROOT / "versionado/live/capitalizacao")
     assert registrado["PRECO_PELA_UNIT"] in lq.PRECO_PELA_UNIT and {e["unit"] for e in registrado["units"]} >= {"TIET11"}
     assert lq.ler_units(ROOT / "tests") is None
     base = _units()

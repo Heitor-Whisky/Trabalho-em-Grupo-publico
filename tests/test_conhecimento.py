@@ -9,7 +9,7 @@ SPEC = importlib.util.spec_from_file_location("gerar_conhecimento", "scripts/ger
 gen = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gen)
 DOCS = Path("docs/conhecimento")
-SUMMARY = json.loads(Path("data/conhecimento/resumo_registro.json").read_text("utf8"))
+SUMMARY = json.loads(Path("versionado/conhecimento/resumo_registro.json").read_text("utf8"))
 
 
 def test_every_company_has_a_dossier_and_the_index_lists_it():

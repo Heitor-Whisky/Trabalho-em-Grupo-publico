@@ -35,7 +35,7 @@ Na interface, **Extrair e exportar** oferece a seleção do regime com aviso sob
 
 ## Política vigente da pesquisa
 
-As rodadas da v14.1 e da v15 usam `data/audits/v12_20261016/escopo/scope_policy_v12.json`, no modo
+As rodadas da v14.1 e da v15 usam `versionado/audits/v12_20261016/escopo/scope_policy_v12.json`, no modo
 `individual_if_no_consolidated_at_period`, com três exceções revisadas, cada uma por lista explícita de documentos e com evidência:
 
 - `documented_consolidated_absence`: o consolidado existe só como preenchimento com zeros e a ausência de controladas está

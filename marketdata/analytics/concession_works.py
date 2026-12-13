@@ -5,7 +5,7 @@ concedente. Enquanto a obra não fica pronta, ela não tem ainda o direito de co
 formação", que o CPC 47 chama de ativo de contrato ou ativo contratual. Desde 2018 a saída de caixa da obra aparece na DFC, nas atividades de
 investimento (6.02), numa linha com esse nome, e não mais em "Aquisição de intangível". Quem mede o investimento por imobilizado + intangível vê o
 capex da concessionária cair a quase zero sem que ela tenha parado de investir (medição M de 09/12/2026,
-data/audits/conferencia_20261209/pc/parte_m: 110 células de ``capex_ttm`` = 0,0 em quatro distribuidoras).
+versionado/audits/conferencia_20261209/pc/parte_m: 110 células de ``capex_ttm`` = 0,0 em quatro distribuidoras).
 
 Decisão do pesquisador de 09/12/2026 (cartão M, "Contar como capex, com marca"), igual para todas as companhias: a linha de investimento da DFC
 que é só adição ao ativo contratual conta no capex (e no capex de intangível, que é onde a obra pronta vai parar), e a célula leva a marca
@@ -34,7 +34,7 @@ primeira aparição ou depois dela) continua sem prova. Para não misturar bases
 mesmo documento de que a célula lê a mesma janela (``OTHER_DOCUMENT`` quando não); assim o intangível da base antiga, que já traz a obra, e a
 linha nova nunca cobrem o mesmo período. A regra está em ``SemanticKnowledgeQuarters.absent_before_first_appearance``.
 
-A política vive no dicionário, na chave ``KEY`` (gravada pelo preparo a partir de data/live/capex_obra_concessao.json; ver
+A política vive no dicionário, na chave ``KEY`` (gravada pelo preparo a partir de versionado/live/capex_obra_concessao.json; ver
 marketdata/live/concession.py). Sem a chave nada muda.
 """
 import hashlib

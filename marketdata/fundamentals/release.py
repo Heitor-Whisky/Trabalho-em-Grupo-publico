@@ -12,16 +12,18 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Optional, Union
 
+from marketdata.utils.paths import localizar
+
 ANCHOR = "v17"
 LIVE_CATALOG = Path("data/live/catalogo_live.json")
 RELEASE_FILE = "release.json"
-ANCHORS = {ANCHOR: {"panel": "data/exports/v17_20261030/painel_fundamentos.parquet", "dictionary": "data/exports/v17_20261030/dicionario.parquet",
-                    "companies": "data/exports/v17_20261030/empresas_v17.parquet", "columns": "data/audits/instrumento_20261031/colunas_v17.csv",
-                    "knowledge": "data/audits/instrumento_20261031/conhecimento_celulas_v17.parquet", "restated_knowledge": "data/exports/v17_20261030/pit_vs_reapresentado.parquet",
+ANCHORS = {ANCHOR: {"panel": "versionado/exports/v17_20261030/painel_fundamentos.parquet", "dictionary": "versionado/exports/v17_20261030/dicionario.parquet",
+                    "companies": "versionado/exports/v17_20261030/empresas_v17.parquet", "columns": "versionado/audits/instrumento_20261031/colunas_v17.csv",
+                    "knowledge": "versionado/audits/instrumento_20261031/conhecimento_celulas_v17.parquet", "restated_knowledge": "data/exports/v17_20261030/pit_vs_reapresentado.parquet",
                     "lineage": "data/audits/v17_20261030/pit/reintegrado/analytical_long.parquet", "lineage_restated": "data/audits/v17_20261030/restated/reintegrado/analytical_long.parquet",
-                    "instruments": "data/audits/formacao_v16_20261028/candidatos_v16.csv", "ticker_windows": "data/research/round19/janelas_ticker_v16.csv",
-                    "symbol_dates": "data/audits/instrumento_20261031/tickers_b3_v17.csv", "formation_rows": "data/exports/mestrado_didatico_v17_20261030/observacoes_auditadas.parquet",
-                    "successions": "data/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"}}
+                    "instruments": "versionado/audits/formacao_v16_20261028/candidatos_v16.csv", "ticker_windows": "versionado/research/round19/janelas_ticker_v16.csv",
+                    "symbol_dates": "versionado/audits/instrumento_20261031/tickers_b3_v17.csv", "formation_rows": "data/exports/mestrado_didatico_v17_20261030/observacoes_auditadas.parquet",
+                    "successions": "versionado/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"}}
 OPTIONAL_FILES = {"restated_knowledge", "formation_rows"}
 ISO_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 
@@ -66,7 +68,8 @@ class Release:
     def path(self, key: str) -> Path:
         if key not in self.files:
             raise ReleaseError(f"release {self.name}: sem o arquivo {key}")
-        path = self.root / self.files[key]
+        # o catálogo e os recibos gravam data/x; o arquivo rastreado está em versionado/x desde 13/12/2026 (utils.paths.localizar)
+        path = localizar(self.root / self.files[key], self.root)
         if not path.exists():
             raise ReleaseError(f"release {self.name}: arquivo ausente: {self.files[key]}")
         return path

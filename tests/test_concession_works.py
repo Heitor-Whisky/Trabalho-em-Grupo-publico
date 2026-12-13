@@ -261,7 +261,7 @@ def test_the_rule_file_is_checked_and_becomes_a_dictionary_key(tmp_path):
         concession.with_rule(old | {works.KEY: POLICY | {"prefix": "6.03."}}, RULE)
     # as linhas da regra entram na projeção das contas candidatas, e já estavam nela pelo padrão do capex ampliado da v10d ("contrat")
     assert POLICY in absence_probes(new)
-    current = json.loads((ROOT / "data/audits/contas_20261130/current_dictionary_20261130.json").read_text("utf8"))
+    current = json.loads((ROOT / "versionado/audits/contas_20261130/current_dictionary_20261130.json").read_text("utf8"))
     assert "contrat" in current["capex_extended"]["absence"]["pattern"].split("|") and current["capex_extended"]["absence"]["prefix"] == RULE["prefix"]
     assert set(RULE["statements"]) <= set(current["capex_extended"]["absence"]["statements"]) and works.KEY not in current
 

@@ -1,8 +1,8 @@
 # Universo de companhias
 
-A seleção da atualização viva, desde 03/11/2026, é `data/research/round20/selecao_20261103.parquet`, com 430 companhias: as 429 da v16 e da v17 mais a sucessora da Brisanet (BR_CVM_027693), pela regra D1 (`data/research/round20/montar_universo_20261103.py`). A v17 continua lendo a anterior. A seleção da v16 e da v17 é `data/research/round19/selecao_v16.parquet`, com 429 companhias, lida pela rodada contábil da v16: são as 428
-da `data/research/round17/selecao_v12.parquet`, lida pelas rodadas da v14.1 à v15.1, mais a Rumo Logística (BR_CVM_023450), com o
-script `data/research/round19/montar_universo_v16.py`. O universo de onde ela sai, com a decisão de cada companhia, é `data/research/round17/universo_v12.parquet` (429 companhias:
+A seleção da atualização viva, desde 03/11/2026, é `versionado/research/round20/selecao_20261103.parquet`, com 430 companhias: as 429 da v16 e da v17 mais a sucessora da Brisanet (BR_CVM_027693), pela regra D1 (`versionado/research/round20/montar_universo_20261103.py`). A v17 continua lendo a anterior. A seleção da v16 e da v17 é `versionado/research/round19/selecao_v16.parquet`, com 429 companhias, lida pela rodada contábil da v16: são as 428
+da `versionado/research/round17/selecao_v12.parquet`, lida pelas rodadas da v14.1 à v15.1, mais a Rumo Logística (BR_CVM_023450), com o
+script `versionado/research/round19/montar_universo_v16.py`. O universo de onde ela sai, com a decisão de cada companhia, é `versionado/research/round17/universo_v12.parquet` (429 companhias:
 as 428 e a única que fica excluída). Ausência de um indicador, de um escopo ou de um retorno numa data **não** tira a companhia do
 universo.
 
@@ -10,7 +10,7 @@ universo.
 
 - **Fonte:** `Base_Referencia_B3_CVM_2011_2025_revisada.xlsx`, aba Empresas, na raiz do projeto. A cópia congelada está em
   `data/research/round5/companies_reference.parquet`, com 486 emissores. A referência vigente,
-  `data/research/round17/companies_reference_v12.parquet`, é a mesma com os registros das antecessoras de identidade própria (D1,
+  `versionado/research/round17/companies_reference_v12.parquet`, é a mesma com os registros das antecessoras de identidade própria (D1,
   abaixo), montados no molde da linha da sucessora, sem editar a planilha.
 - **Escopo da referência:** emissores com ações ON, PN ou Units no mercado à vista da B3 observados entre 2011 e 2025. Não equivale
   a todas as companhias da B3.
@@ -86,7 +86,7 @@ econômica e acionária não se sustenta no período inteiro, a companhia entra 
 | Advanced Digital Health | excluída |
 
 A decisão de cada companhia está nas colunas `review_class`, `review_decision` e `review_reason` de
-`data/research/round17/universo_v12.parquet`. O código da reavaliação fica
+`versionado/research/round17/universo_v12.parquet`. O código da reavaliação fica
 em `marketdata/services/universe_review.py`, e o da preparação da pesquisa em `marketdata/services/research_preparation.py`, com a
 política em `data/research/round5/research_policy_v1.json`.
 

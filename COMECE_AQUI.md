@@ -15,12 +15,12 @@ Fundamentos de 429 companhias abertas brasileiras não financeiras, de 2011 a 20
 | Saber por que uma regra é assim | [Decisões](docs/conhecimento/DECISOES.md) |
 | Rodar regressões no Gretl | Seção abaixo |
 
-Financeiras ficam fora. Duas bases convivem: a **v17**, âncora acadêmica congelada, que está no git com planilha e manifesto; e a **base viva**, refeita a cada rodada inteira do motor no computador (rodada5 em 12/12/2026, em `data/live`), que a leitura abre por `Fundamentals("latest")`. O foco agora é melhorar a base viva; o que está pendente fica em [PENDENCIAS_PROXIMA_VERSAO.md](docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md).
+Financeiras ficam fora. Duas bases convivem: a **v17**, âncora acadêmica congelada, que está no git com planilha e manifesto; e a **base viva**, refeita a cada rodada inteira do motor no computador (rodada5 em 12/12/2026, em `versionado/live`), que a leitura abre por `Fundamentals("latest")`. O foco agora é melhorar a base viva; o que está pendente fica em [PENDENCIAS_PROXIMA_VERSAO.md](docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md).
 
 ## Quero iniciar os exercícios de regressão em painel
 
-**Base atual: [base v17 para Gretl](data/exports/mestrado_didatico_v17_20261030/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](data/exports/mestrado_didatico_v17_20261030/abrir_no_gretl.inp). É a âncora acadêmica, congelada (a base viva, em construção, não tem arquivo Gretl no git).
-- **v17 (30/10/2026):** [relatório](data/exports/mestrado_didatico_v17_20261030/LEIA_ME_BASE_DIDATICA_V17.md), [especificação fixada antes de estimar](docs/pesquisa/ESPECIFICACAO_V17.md) e planilha [BASE_ESTUDO_MESTRADO_v17.xlsx](BASE_ESTUDO_MESTRADO_v17.xlsx).
+**Base atual: [base v17 para Gretl](versionado/exports/mestrado_didatico_v17_20261030/base_gretl.csv)**, aberta por [abrir_no_gretl.inp](versionado/exports/mestrado_didatico_v17_20261030/abrir_no_gretl.inp). É a âncora acadêmica, congelada (a base viva, em construção, não tem arquivo Gretl no git).
+- **v17 (30/10/2026):** [relatório](versionado/exports/mestrado_didatico_v17_20261030/LEIA_ME_BASE_DIDATICA_V17.md), [especificação fixada antes de estimar](docs/pesquisa/ESPECIFICACAO_V17.md) e planilha [BASE_ESTUDO_MESTRADO_v17.xlsx](BASE_ESTUDO_MESTRADO_v17.xlsx).
 - **Versões anteriores (v14.1 a v16.2):** saíram do master na reorganização de 12/12/2026; estão no histórico do git e na tag `arquivo-pre-reorganizacao` ([lista](docs/operacao/PASTAS_ARQUIVADAS.txt)). O que cada uma mudou está nos LEIA_ME da v17 e em [PENDENCIAS_PROXIMA_VERSAO.md](docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md).
 
 ## Quero usar a interface ou rodar etapas da pesquisa
@@ -29,7 +29,7 @@ Abra `abrir_interface.cmd`. A página inicial, **Entrega atual**, lê o catálog
 
 ## Quero consultar os dados do mestrado
 
-**Painel atual: v17**, também o da base v17. A rodada e o comparador contra o v16.2 estão em [data/audits/v17_20261030](data/audits/v17_20261030/LEIA_ME.md).
+**Painel atual: v17**, também o da base v17. A rodada e o comparador contra o v16.2 estão em [versionado/audits/v17_20261030](versionado/audits/v17_20261030/LEIA_ME.md).
 
 - São 19.229 observações de 429 companhias.
 - Excel: `PAINEL_FUNDAMENTOS_MESTRADO_v17.xlsx`, aba Painel. Ele fica na raiz e fora do git; refaça-o com o exportador, como está na entrega atual.
@@ -42,7 +42,7 @@ Consulte [o guia do extrator](docs/EXTRACTOR_GUIDE.md) e [instalação/uso técn
 
 ## Quero compreender o método da base
 
-Consulte [o método da pesquisa](docs/pesquisa/LEIA_ME.md), [o índice da documentação](docs/README.md) e [as pastas de auditoria](data/audits/README.md).
+Consulte [o método da pesquisa](docs/pesquisa/LEIA_ME.md), [o índice da documentação](docs/README.md) e [as pastas de auditoria](versionado/audits/README.md).
 
 ## Quero trabalhar no código ou manter os arquivos
 

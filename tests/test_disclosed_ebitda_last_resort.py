@@ -166,7 +166,7 @@ def _contract_row(variable, value, calculation=None):
 def _integrate(group):
     """As receitas de EBITDA do contrato de integração da v17 sobre uma observação (auditoria de 08/12/2026, achado 1)."""
     from marketdata.services.analytical_contract import _recipes_for_key
-    full = json.loads((Path(__file__).parents[1] / 'data/audits/v17_20261030/dependency_contract_integracao_v17.json').read_text('utf8'))
+    full = json.loads((Path(__file__).parents[1] / 'versionado/audits/v17_20261030/dependency_contract_integracao_v17.json').read_text('utf8'))
     names = ['ebitda_ttm', 'ebitda_estimated_ttm', 'ebitda', 'ebitda_margin']
     contract = {'version': 't', 'recipes': [r for r in full['recipes'] if r['variable'] in names]}
     assert [r['variable'] for r in contract['recipes']] == names
