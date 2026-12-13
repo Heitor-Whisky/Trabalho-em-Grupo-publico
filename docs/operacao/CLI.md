@@ -279,6 +279,8 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--contratos-v17` | não |  | em preparar sem --quebras-receita, confirma os contratos da v17: as regras de contrato registradas em versionado/live (companhia-veículo, identidade do lucro, conflito de rotas) ficam desligadas; sem esta opção nem --quebras-receita, o preparo para |
 | `--versoes-fora` | não |  | em preparar, tira das entradas as versões de versionado/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação) |
 | `--juiz-ebitda` | não |  | em preparar, o catálogo do EBITDA divulgado (atualizar ebitda-divulgado) que o juiz entre a D&A da DVA e a da DFC e o último recurso leem; pede --dicionario com disclosed_ebitda_judge ou disclosed_ebitda_last_resort ligado, e a rodada é inteira |
+| `--versao1` | não |  | em preparar com --a-partir, soma às entradas da rodada anterior a versão 1 e as intermediárias do RAD dos documentos reapresentados (A2, marketdata/live/versao1.py) |
+| `--safra-guardada` | não |  | em preparar --versao1, pasta de safra cujos arquivos trazem versões guardadas entregues depois da v17; repita para mais de uma Pode repetir. |
 | `--safra` | não |  | em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir |
 | `--piloto` | não |  | em rodar e comparar, só as companhias do piloto |
 | `--destacado` | não |  | em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão |
