@@ -76,8 +76,8 @@ def _predecessor_index(contract, frame, predecessors):
     settings = contract.get(vehicle_stock.KEY)
     if not settings:
         return {}
-    # the company's own balance of 31/12 of the year before, for the detector without the prior-year one (decision of 13/12/2026)
-    index = _fiscal_year_end_index(settings, frame)
+    # the company's own oldest balance of the window, for the detector without the prior-year one (decision of 13/12/2026)
+    index = _oldest_in_window_index(settings, frame)
     if not settings.get('successions'):
         return index
     wanted = vehicle_stock.predecessor_companies(settings, [e['company_id'] for e in settings['successions']])
@@ -89,12 +89,14 @@ def _predecessor_index(contract, frame, predecessors):
     return vehicle_stock.predecessor_index(settings, rows) | index
 
 
-def _fiscal_year_end_index(settings, frame):
+def _oldest_in_window_index(settings, frame):
     from marketdata.services import vehicle_stock
-    if not settings['detector'].get('fiscal_year_end') or frame is None or not frame.height:
+    if not settings['detector'].get('oldest_in_window') or frame is None or not frame.height:
         return {}
-    columns = [c for c in KEYS + ['variable', 'value', 'value_decimal', 'knowledge_date', 'observation_document'] if c in frame.columns]
-    return vehicle_stock.fiscal_year_end_index(settings, frame.filter(pl.col('variable') == settings['detector']['current']).select(columns).to_dicts())
+    if 'knowledge_date' not in frame.columns:
+        raise ValueError(f'{vehicle_stock.KEY}: detector.oldest_in_window precisa da coluna knowledge_date')
+    columns = [c for c in KEYS + ['variable', 'value', 'value_decimal', 'knowledge_date', 'observation_document', 'consolidated'] if c in frame.columns]
+    return vehicle_stock.oldest_in_window_index(settings, frame.filter(pl.col('variable') == settings['detector']['current']).select(columns).to_dicts())
 
 
 def _vehicle_flow_keys(contract, frame):

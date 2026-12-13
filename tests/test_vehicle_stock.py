@@ -232,30 +232,56 @@ def shell_frame(december=50.0, known='2018-03-15'):
     return pl.DataFrame(data, infer_schema_length=None)
 
 
-def test_without_the_prior_year_balance_the_end_of_the_previous_fiscal_year_decides():
-    on = contract(detector(fiscal_year_end=True))
+def test_without_the_prior_year_balance_the_oldest_balance_of_the_window_decides():
+    # decisão do pesquisador de 13/12/2026 (segundo cartão, depois da revisão independente do PR 88)
+    on = contract(detector(oldest_in_window=True))
     out, _ = apply_contract(shell_frame(), on)
     c = {r['variable']: r for r in out.filter(pl.col('reference_date') == END).to_dicts()}
     assert c['revenue_ttm']['value'] is None and vehicle_stock.FLOW_REASON in c['revenue_ttm']['reasons']
     assert c['roa_ttm']['value'] is None and vehicle_stock.NA_REASON in c['roa_ttm']['reasons']
     evidence = json.loads(c['invested_capital_average']['calculation_json'])['vehicle']
-    assert evidence['basis'] == 'previous_fiscal_year_end' and evidence['prior'] == '50.0'
-    assert evidence['prior_observation']['reference_date'] == '2017-12-31'
-    # off, or a December balance that is not a shell, or one not known at the cutoff: nothing changes
-    for frame, settings_ in [(shell_frame(), detector()), (shell_frame(december=500.0), detector(fiscal_year_end=True)),
-                             (shell_frame(known='2018-09-01'), detector(fiscal_year_end=True))]:
+    assert evidence['basis'] == 'oldest_balance_in_window' and evidence['prior'] == '50.0'
+    assert evidence['prior_observation']['reference_date'] == '2017-12-31' and evidence['prior_observation']['consolidated'] is True
+    assert evidence['current_consolidated'] is True
+    # off, or an oldest balance that is not a shell, or one not known at the cutoff: nothing changes
+    for frame, settings_ in [(shell_frame(), detector()), (shell_frame(december=500.0), detector(oldest_in_window=True)),
+                             (shell_frame(known='2018-09-01'), detector(oldest_in_window=True))]:
         assert vehicle_stock.flow_keys(settings_, frame.to_dicts()) == set()
-    assert vehicle_stock.flow_keys(detector(fiscal_year_end=True), shell_frame().to_dicts()) == {('S', END)}
+    assert vehicle_stock.flow_keys(detector(oldest_in_window=True), shell_frame().to_dicts()) == {('S', END)}
+    # known on the cutoff day itself counts, as for the predecessor
+    assert vehicle_stock.flow_keys(detector(oldest_in_window=True), shell_frame(known='2018-08-01').to_dicts()) == {('S', END)}
 
 
-def test_a_december_observation_does_not_look_for_another_year_end():
-    data = rows('S', '2018-12-31', dict(assets=2000.0, assets_prior_year_at_current_cutoff=None), knowledge='2019-03-01')
-    data += rows('S', '2017-12-31', dict(assets=10.0), knowledge='2018-03-01')
-    assert vehicle_stock.fiscal_year_end_index(detector(fiscal_year_end=True), data) == {}
+def test_a_shell_that_received_the_business_inside_the_window_is_caught():
+    # 026441 2022-03: R$ 10 mil em junho, 100 mil em setembro e 12 bilhões em dezembro, todos conhecidos no corte
+    end = '2018-03-31'
+    data = rows('S', end, dict(assets=13000.0, assets_prior_year_at_current_cutoff=None), knowledge='2018-05-10')
+    for d, v, k in (('2017-03-31', 1.0, '2017-05-10'), ('2017-06-30', 10.0, '2017-08-10'), ('2017-09-30', 100.0, '2017-11-10'),
+                    ('2017-12-31', 12000.0, '2018-03-20'), ('2018-06-30', 14000.0, '2018-08-10')):
+        data += rows('S', d, dict(assets=v), knowledge=k)
+    index = vehicle_stock.oldest_in_window_index(detector(oldest_in_window=True), data)
+    group = {r['variable']: r for r in rows('S', end, dict(assets=13000.0, assets_prior_year_at_current_cutoff=None))}
+    oldest = index[(vehicle_stock.OLDEST_IN_WINDOW, 'S', end)]
+    assert oldest['reference_date'] == '2017-06-30'  # 2017-03-31 is the prior-year quarter end, outside the window; 2018-06 is after
+    assert vehicle_stock.detect(detector(oldest_in_window=True), group, oldest)[1:] == (10, 'oldest_balance_in_window')
+
+
+def test_an_oldest_balance_of_zero_fires_only_with_prior_zero():
+    group = {r['variable']: r for r in rows('S', END, dict(assets=2000.0, assets_prior_year_at_current_cutoff=None))}
+    zero = rows('S', '2017-09-30', dict(assets=0.0))[0]
+    assert vehicle_stock.detect(detector(oldest_in_window=True), group, zero) is None
+    assert vehicle_stock.detect(detector(oldest_in_window=True, prior_zero=True), group, zero)[1:] == (0, 'oldest_balance_in_window')
+
+
+def test_without_the_knowledge_date_the_rule_stops_instead_of_turning_off():
+    frame = shell_frame().drop('knowledge_date')
+    with pytest.raises(ValueError, match='knowledge_date'):
+        apply_contract(frame, contract(detector(oldest_in_window=True)))
 
 
 def test_the_repository_rule_turns_on_both_detector_flags():
     loaded = vehicle_stock.validate(json.loads((ROOT / 'versionado/live/veiculo.json').read_text('utf8')), check_evidence=False)
-    assert loaded['detector']['prior_zero'] is True and loaded['detector']['fiscal_year_end'] is True
+    assert loaded['detector']['prior_zero'] is True and loaded['detector']['oldest_in_window'] is True
+    assert 'fiscal_year_end' not in loaded['detector']
     with pytest.raises(ValueError, match='prior_zero'):
         vehicle_stock.validate(detector(prior_zero='sim'), check_evidence=False)

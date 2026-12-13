@@ -197,3 +197,34 @@ def test_the_observation_document_tolerates_rounding_like_the_period(tmp_path):
     cell = catalog.for_observation(engine, {})['ebitda_disclosed_quarter']
     assert cell.value == 1234512 and cell.calculation['rounding_agreement']['selected_record'] == 'milhares'
     assert 'local_file' not in cell.calculation['sources'][0]['source']
+
+
+def restated(vals, records, filed):
+    """The as-restated view: every component cell reads one row filed on ``filed``."""
+    a = calculator(vals, records)
+    a.engine.latest_known = True
+    a.engine.history_by_origin = {'linha': {'canonical_id': 'linha', 'filing_date': filed}}
+    a.component = lambda name, end, ttm=False: (Cell(Decimal(str(vals[name])), origins={'linha'}, formula=name)
+                                                 if vals.get(name) is not None else unavailable('absent'))
+    return a
+
+
+def test_restated_view_takes_the_most_recent_release(tmp_path):
+    # researcher, card of 13/12/2026: in the restated view the newest record known at the cutoff replaces the older one
+    two = [record(tmp_path, '120', available='2023-04-20', id='velho'), record(tmp_path, '107.5', available='2023-05-02', id='novo')]
+    assert 'conflicting_external_disclosures' in calculator(values(), two).result_dda('2023-03-31', False).reasons
+    cell = restated(values(), two, '2023-04-15').result_dda('2023-03-31', False)
+    assert cell.value == 7 and cell.calculation['disclosed_ebitda_judge']['disclosed'] == '107.5'
+
+
+def test_restated_view_refuses_a_release_older_than_the_statements_read(tmp_path):
+    cell = restated(values(), [record(tmp_path, '105', available='2023-04-20')], '2023-05-10').result_dda('2023-03-31', False)
+    assert cell.value is None and 'disclosed_EBITDA_judge_unusable' in cell.reasons
+    assert 'disclosed_EBITDA_older_than_statements_read_in_restated_view' in cell.reasons
+    same_day = restated(values(), [record(tmp_path, '105', available='2023-04-20')], '2023-04-20').result_dda('2023-03-31', False)
+    assert same_day.value == 5
+
+
+def test_records_that_agree_in_value_but_not_in_definition_conflict(tmp_path):
+    two = [record(tmp_path, '105'), record(tmp_path, '105', id='ajustado', definition='EBITDA ajustado')]
+    assert 'conflicting_external_disclosures' in calculator(values(), two).result_dda('2023-03-31', False).reasons
