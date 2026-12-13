@@ -1,0 +1,9 @@
+ticker,vida,data_inicio,data_fim,company_id,entidade_acoes,classe,caso_evidencia,nota
+NATU3,vida1_natura_cosmeticos,2010-01-01,2019-12-31,BR_CVM_019550,BR_CVM_019550,ON,NATURA_2019,NATU3 ate 17/12/2019 (incorporacao de acoes pela Natura &Co Holding 1:1)
+NATU3,vida2_natura_cosmeticos_pos2025,2025-01-01,2026-12-31,BR_CVM_019550,BR_CVM_019550,ON,NATURA_2025,NATU3 volta em 02/07/2025 (incorporacao reversa; mesmo ISIN BRNATUACNOR6; sucessor economico de NTCO3)
+JSLG3,vida1_jsl_antiga,2010-01-01,2020-09-17,BR_CVM_022020,BR_CVM_022020,ON,JSL_2020_TROCA,JSLG3 antiga ate 17/09/2020; sucessor economico SIMH3 1:1
+JSLG3,vida2_jsl_nova,2020-09-18,2026-12-31,BR_CVM_022020,BR_CVM_022020,ON,JSL_2020_JSLG11,nova JSL S.A.; negocia como JSLG3 desde 11/11/2020 (antes JSLG11); nao e sucessora da JSLG3 antiga
+CTAX3,vida1_contax,2010-01-01,2018-03-04,BR_CVM_019100,BR_CVM_019100,ON,CTAX3_2018,Contax CTAX3 ate 02/03/2018 (renomeacao 1:1 para LIQO3)
+CTAX3,vida2_atma_contax,2025-06-01,2026-12-31,BR_CVM_019100,BR_CVM_019100,ON,ATMP3_2025,mesmo ISIN BRCTAXACNOR3; troca de razao social Atma->Contax; pregao de 05/06/2025
+RUMO3,rumo3_emissor_23450,2015-04-01,2016-12-30,BR_CVM_017450,BR_CVM_023450,ON,RUMO_2015_2016,v2.14 (I): ações emitidas pela Rumo Logística Operadora Multimodal (CVM 23450; CNPJ 71.550.388/0001-42); cadeia de investimento sob a ALL/Rumo S.A. (17450)
+RUMO3,rumo3_emissor_17450,2016-12-31,2017-03-10,BR_CVM_017450,BR_CVM_017450,ON,RUMO_2016_INCORPORACAO,"v2.14 (I): Rumo S.A. (17450) incorporou a Rumo Logística em 31/12/2016, 1 ação por ação, mantendo o código RUMO3 até a troca por RAIL3 (13/03/2017)"

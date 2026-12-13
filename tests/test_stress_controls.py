@@ -54,6 +54,17 @@ def test_the_fall_of_the_base():
     assert sc.base_cases(base, "queda_extrema")["reference_date"].to_list() == ["2020-03-31"]
 
 
+def test_the_registry_situation_on_the_date():
+    """E4/E9 (13/12/2026): a cancelled or suspended registry, or a bankrupt issuer, at the formation date is a case; judicial recovery is not."""
+    base = pl.DataFrame({"company_id": ["A", "B", "C", "D", "E"], "formation_date": ["2020-03-31"] * 5,
+                         "situacao_registro_fca_na_data": ["Ativo", "Cancelado", "Ativo", "Suspenso", None],
+                         "situacao_emissor_fca_na_data": ["Recuperação Judicial ou Equivalente", "Fase Operacional", "Em Falência", None, None]})
+    cases = sc.base_cases(base, "cadastro_na_data")
+    assert cases["company_id"].to_list() == ["B", "C", "D"] and cases["valor"].to_list() == ["Cancelado | Fase Operacional", "Ativo | Em Falência", "Suspenso | -"]
+    checks, _ = sc.base_checks(base.drop("situacao_emissor_fca_na_data"), [])
+    assert next(c for c in checks if c["checagem"] == "cadastro_na_data")["executada"] is False
+
+
 def test_a_cause_takes_the_case_out_of_the_alert_and_a_stale_one_keeps_it():
     p = _panel(assets=[1e9, 0.0, 1e9, 1e9])
     checks, tables = sc.panel_checks(p, [])

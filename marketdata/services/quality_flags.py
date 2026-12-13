@@ -100,6 +100,24 @@ def fca_sector_columns(panel: pd.DataFrame, archives: list, mapping: dict, date_
     return out
 
 
+FCA_SITUATION_COLUMNS = {"situacao_emissor": "situacao_emissor_fca_na_data", "situacao_registro": "situacao_registro_fca_na_data", "nome": "nome_fca_na_data"}
+
+
+def fca_situation_columns(panel: pd.DataFrame, archives: list, date_column: str = "formation_date") -> pd.DataFrame:
+    """Issuer situation, registry situation and name of the latest FCA received up to the formation date (task E9, 13/12/2026).
+
+    The companies table gives today's name and registry situation; these columns give them as they were on the date (a company in
+    judicial recovery, a cancelled registry, a former name). Null without an FCA received up to the date. Marks only: no row leaves."""
+    from marketdata.services.sector_history import sector_as_of, sector_history
+    rows = pl.DataFrame({"company_id": panel.company_id.astype(str).tolist(), date_column: pd.to_datetime(panel[date_column]).dt.date.tolist(),
+                         "_row": list(range(len(panel)))})
+    x = sector_as_of(rows, sector_history(archives), date_column).sort("_row")
+    out = panel.copy()
+    for source, name in (("fca_issuer_situation", "situacao_emissor"), ("fca_registry_situation", "situacao_registro"), ("fca_name", "nome")):
+        out[FCA_SITUATION_COLUMNS[name]] = x[source].to_list()
+    return out
+
+
 def dividend_test_state(panel: pd.DataFrame, horizon: int, v9_alerts: pd.DataFrame, v9_returns: pd.DataFrame,
                         name: str = "provento_repetido_estado") -> pd.DataFrame:
     """State of the v9 repeated-dividend test of each window: nao_se_aplica (return not from the B3 series), nao_testado (B3-series

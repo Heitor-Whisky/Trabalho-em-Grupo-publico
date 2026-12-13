@@ -1,0 +1,193 @@
+"""v2_08: retorno total diário e mensal por papel, com status explícito, e classificação das saídas (deslistagens).
+
+Retorno diário (convenção do projeto principal, a do fechamento ajustado do Yahoo): g = P x razão / (P_ant - D) - 1, com P o fechamento
+sem ajuste por ação, razão as ações novas por antiga dos eventos em ações do pregão e D os proventos em dinheiro por ação antiga com data
+"com" entre o pregão anterior e o atual (dividendo, JCP bruto, rendimento, restituição de capital; B3, repetições da fonte contadas uma vez).
+
+Nenhum dado desconhecido vira zero. Marcas do retorno diário:
+  provento_maior_que_preco        D >= P_ant: retorno do dia desconhecido (nulo)
+  evento_acoes_nao_registrado     marca ex B/G/X da COTAHIST com mudança do nº de distribuição e nenhum evento em ações aplicado: nulo
+  juncao_sem_relacao_documentada  primeiro pregão de um sucessor sem relação de troca documentada nem salto de preço compatível com
+                                  renomeação (|ln| > 0,105): nulo
+  provento_nao_registrado         marca ex D/J/R com mudança do nº de distribuição e nenhum provento da B3 ligado: o retorno do dia é
+                                  só o de preço (subestimado); mantido e marcado
+  juncao_renomeacao / juncao_troca_documentada  junção tratada: retorno entre o último fechamento do antigo e o primeiro do novo
+Mensal (por papel inicial e seus sucessores, encadeados): produto dos retornos diários do mês.
+  status_mes: negociado | sem_negociacao (listado, sem negócio no mês: retorno 0 como no NEFIN, marcado) | falha_dado (algum retorno
+  diário nulo no mês: retorno nulo) | negociado_saida_documentada (último mês de uma saída por OPA em dinheiro documentada, com o preço
+  de saída aplicado). Depois do último pregão da cadeia não há linha: a posição está encerrada (ver encerramentos.parquet).
+Saídas (dados/): retorno_diario.parquet, retorno_mensal.parquet, encerramentos.parquet
+"""
+import polars as pl
+
+from comum import DADOS, E08, EVENTOS_B, EVENTOS_NOVOS, br_num, registrar
+
+EVENTOS = EVENTOS_B + [EVENTOS_NOVOS]
+LIMITE_RENOMEACAO = 0.105
+FIM_BASE_DIAS = 20
+
+
+def proventos():
+    em = pl.read_parquet(DADOS / "tickers_v2.parquet").filter(pl.col("incluido")).select(pl.col("codigo").alias("code"), "company_id").unique("code")
+    r = pl.concat([pl.read_parquet(d / "eventos_dinheiro.parquet") for d in EVENTOS], how="diagonal_relaxed").join(em, on="code", how="inner")
+    r = r.with_columns(pl.col("lastDatePriorEx").str.to_date("%d/%m/%Y").alias("data_com"),
+                       (br_num("valueCash") / pl.col("quotedPerShares").cast(pl.Float64)).alias("valor"))
+    r = r.unique(["company_id", "typeStock", "corporateAction", "data_com", "dateApproval", "valor"])
+    return r.group_by("company_id", pl.col("typeStock").alias("classe"), "data_com").agg(
+        pl.col("valor").sum().alias("provento"), pl.col("corporateAction").unique().sort().str.join("+").alias("tipo_provento"))
+
+
+def main():
+    b = pl.read_parquet(DADOS / "base_diaria.parquet").select(
+        "ticker", "data", "company_id", "classe", "fechamento", "razao_evento_dia", "marca_ex", "volume_rs")
+    dist = pl.read_parquet(DADOS / "pregoes.parquet").select("ticker", "data", "dist_number")
+    b = b.join(dist, on=["ticker", "data"], how="left").sort("ticker", "data").with_columns(
+        (pl.col("dist_number") != pl.col("dist_number").shift().over("ticker")).fill_null(False).alias("_dist_mudou"))
+    pv = proventos()
+    alvo = b.select("ticker", "data", "company_id", "classe")
+    ligado = (pv.join(alvo.select("ticker", "company_id", "classe").unique(), on=["company_id", "classe"], how="inner")
+              .sort("data_com").join_asof(alvo.select("ticker", pl.col("data").alias("data_bar")).sort("data_bar"),
+                                          left_on="data_com", right_on="data_bar", by="ticker", strategy="forward", allow_exact_matches=False)
+              .filter(pl.col("data_bar").is_not_null())
+              .group_by("ticker", pl.col("data_bar").alias("data")).agg(pl.col("provento").sum(), pl.col("tipo_provento").str.join("+")))
+    b = b.join(ligado, on=["ticker", "data"], how="left")
+    # provento anterior à existência do ticker (primeiro pregão, sem pregão anterior) não é do ticker
+    b = b.with_columns(pl.col("data").shift().over("ticker").alias("_data_ant")).with_columns(
+        pl.when(pl.col("_data_ant").is_null()).then(None).otherwise(pl.col("provento")).alias("provento"),
+        pl.when(pl.col("_data_ant").is_null()).then(None).otherwise(pl.col("tipo_provento")).alias("tipo_provento"))
+    b = b.with_columns(pl.col("fechamento").shift().over("ticker").alias("_ant"), pl.col("razao_evento_dia").fill_null(1.0).alias("_r"),
+                       pl.col("provento").fill_null(0.0).alias("_d"))
+    base_ret = pl.col("_ant") - pl.col("_d")
+    sem_evento = pl.col("_dist_mudou") & pl.col("marca_ex").str.contains("[BGX]") & (pl.col("_r") == 1.0)
+    b = b.with_columns(
+        pl.when(pl.col("_ant").is_null()).then(None).when(base_ret <= 0).then(None).when(sem_evento).then(None)
+        .otherwise(pl.col("fechamento") * pl.col("_r") / base_ret - 1).alias("ret_d"),
+        pl.when(pl.col("_ant").is_not_null() & (base_ret <= 0)).then(pl.lit("provento_maior_que_preco"))
+        .when(pl.col("_ant").is_not_null() & sem_evento).then(pl.lit("evento_acoes_nao_registrado"))
+        .when(pl.col("_dist_mudou") & pl.col("marca_ex").str.contains("[DJR]") & (pl.col("_d") == 0)).then(pl.lit("provento_nao_registrado"))
+        .otherwise(pl.lit("")).alias("marca_ret"))
+    diario = b.select("ticker", "data", "company_id", "classe", "fechamento", pl.col("_r").alias("razao_evento"), pl.col("_d").alias("provento_por_acao"),
+                      "tipo_provento", "ret_d", "marca_ret", "volume_rs")
+    diario.write_parquet(DADOS / "retorno_diario.parquet")
+
+    # --- encadeamento pelas sucessões, com a regra de junção ---
+    cont = pl.read_parquet(DADOS / "continuidade.parquet")
+    cad = pl.read_parquet(DADOS / "cadastro.parquet")
+    suc = dict(zip(cont["ticker"], cont["ticker_sucessor"]))
+    info = {r["ticker"]: r for r in cont.iter_rows(named=True)}
+    partes = []
+    for t in cad["ticker"]:
+        cadeia, atual = [t], suc.get(t)
+        while atual and atual not in cadeia:
+            cadeia.append(atual)
+            atual = suc.get(atual)
+        limite, segs = None, []
+        for tk in reversed(cadeia):
+            s = diario.filter(pl.col("ticker") == tk)
+            if limite is not None:
+                s = s.filter(pl.col("data") < limite)
+            if s.height:
+                segs.append(s.with_columns(pl.lit(tk).alias("ticker_fonte")))
+                limite = s["data"].min()
+        seg = pl.concat(list(reversed(segs))).sort("data")
+        if len(segs) > 1:
+            junc = (pl.col("ticker_fonte") != pl.col("ticker_fonte").shift()) & pl.col("ticker_fonte").shift().is_not_null()
+            prev_tk = pl.col("ticker_fonte").shift()
+            doc = {a: info[a] for a in cadeia if a in info}
+            prop = prev_tk.replace_strict({a: (v["proporcao"] or 0.0) for a, v in doc.items()}, default=0.0, return_dtype=pl.Float64)
+            compat = prev_tk.replace_strict({a: bool(v["salto_compativel_com_renomeacao"]) for a, v in doc.items()}, default=False, return_dtype=pl.Boolean)
+            k = pl.when(prop > 0).then(prop).when(compat).then(pl.lit(1.0)).otherwise(None)
+            # na junção só valem os preços: eventos e proventos do primeiro pregão do sucessor não carregam (D = 0, razão = 1)
+            ret_j = pl.col("fechamento") * k / pl.col("fechamento").shift() - 1
+            seg = seg.with_columns(
+                pl.when(junc).then(ret_j).otherwise(pl.col("ret_d")).alias("ret_d"),
+                pl.when(junc & (prop > 0)).then(pl.lit("juncao_troca_documentada")).when(junc & compat).then(pl.lit("juncao_renomeacao"))
+                .when(junc).then(pl.lit("juncao_sem_relacao_documentada")).otherwise(pl.col("marca_ret")).alias("marca_ret"))
+        partes.append(seg.with_columns(pl.lit(t).alias("ticker_raiz")))
+    enc = pl.concat(partes)
+
+    # --- saídas: classificação de cada fim de cadeia ---
+    ultimo_dia = diario["data"].max()
+    fins = enc.group_by("ticker_raiz").agg(pl.col("data").max().alias("ultimo_pregao_cadeia"), pl.col("ticker_fonte").last().alias("ticker_final"),
+                                           pl.col("company_id").last().alias("company_id"), pl.col("fechamento").last().alias("ultimo_fechamento"),
+                                           pl.col("classe").last().alias("classe_final"))
+    cal = diario.select("data").unique().sort("data")
+    fim_base = cal["data"].sort(descending=True)[FIM_BASE_DIAS]
+    fins = fins.with_columns((pl.col("ultimo_pregao_cadeia") >= fim_base).alias("ativo_no_fim_da_base"))
+    # E08 (projeto principal): saídas classificadas, só para companhias da v1; OPA em dinheiro documentada em opa_detalhe
+    cl = pl.read_csv(E08 / "classificacao_saidas.csv", infer_schema_length=0).select(
+        "company_id", pl.col("ticker").alias("ticker_e08"), pl.col("ultimo_pregao").str.to_date().alias("ultimo_pregao_e08"),
+        "forma_saida", "subtipo", pl.col("decisao").alias("decisao_e08"), pl.col("documento_chave")).unique(["company_id", "ticker_e08", "ultimo_pregao_e08"])
+    opa = pl.read_csv(E08 / "opa_detalhe.csv", infer_schema_length=0).select(
+        "company_id", pl.col("ticker").alias("ticker_e08"), "tipo_opa", "ramo", "leilao", "liquidacao_leilao",
+        pl.col("preco_saida").cast(pl.Float64, strict=False), pl.col("decisao").alias("decisao_opa")).unique(["company_id", "ticker_e08"])
+    fins = fins.join(cl, left_on=["company_id", "ticker_final"], right_on=["company_id", "ticker_e08"], how="left")
+    fins = fins.with_columns(((pl.col("ultimo_pregao_e08") - pl.col("ultimo_pregao_cadeia")).dt.total_days().abs() <= 5).fill_null(False).alias("_casa"))
+    fins = fins.with_columns(*[pl.when(pl.col("_casa")).then(pl.col(c)).alias(c) for c in ("forma_saida", "subtipo", "decisao_e08", "documento_chave")])         .sort("_casa", descending=True).unique("ticker_raiz", keep="first").drop("ultimo_pregao_e08", "_casa")
+    fins = fins.join(opa, left_on=["company_id", "ticker_final"], right_on=["company_id", "ticker_e08"], how="left")
+    emp = pl.read_parquet(DADOS / "empresas_v2.parquet").select("company_id", "company_name", "situacao_cvm", "dt_cancelamento", "motivo_cancelamento")
+    fins = fins.join(emp, on="company_id", how="left").with_columns(pl.col("dt_cancelamento").str.to_date(strict=False))
+    cvm = pl.when(pl.col("situacao_cvm") == "CANCELADA").then(
+        pl.when(((pl.col("dt_cancelamento") - pl.col("ultimo_pregao_cadeia")).dt.total_days().abs() <= 400))
+        .then(pl.lit("cancelamento_registro_cvm_proximo_ao_ultimo_pregao")).otherwise(pl.lit("cancelamento_registro_cvm_distante"))
+        ).otherwise(pl.lit("registro_cvm_ativo_ou_suspenso"))
+    fins = fins.with_columns(
+        pl.when(pl.col("ativo_no_fim_da_base")).then(pl.lit("ativo_no_fim_da_base"))
+        .when(pl.col("forma_saida").is_not_null()).then(pl.col("forma_saida"))
+        .otherwise(cvm).alias("tipo_saida"),
+        pl.when(pl.col("ativo_no_fim_da_base")).then(pl.lit("e08_nao_se_aplica"))
+        .when(pl.col("forma_saida").is_not_null()).then(pl.lit("E08 (projeto principal)")).otherwise(pl.lit("cadastro CVM")).alias("fonte_classificacao"))
+    # retorno de saída documentado: OPA em dinheiro com decisão 'incluir' e preço de saída conhecido
+    fins = fins.with_columns(
+        (pl.col("forma_saida").is_in(["opa_dinheiro"]) & (pl.col("decisao_opa") == "incluir") & pl.col("preco_saida").is_not_null()).alias("saida_documentada"))
+    fins = fins.with_columns((pl.col("preco_saida") / pl.col("ultimo_fechamento")).alias("fator_saida"))
+    fins = fins.with_columns((pl.col("saida_documentada") & pl.col("fator_saida").is_between(0.5, 2.0)).alias("aplica_fator_saida"))
+    fins.sort("ultimo_pregao_cadeia").write_parquet(DADOS / "encerramentos.parquet")
+
+    # --- mensal ---
+    enc = enc.with_columns(pl.col("data").dt.strftime("%Y-%m").alias("ano_mes"))
+    m = enc.group_by("ticker_raiz", "ano_mes").agg(
+        ((1 + pl.col("ret_d").fill_null(0)).product() - 1).alias("ret_m"),
+        pl.col("ret_d").is_null().sum().alias("_nulos"), (pl.col("ret_d").is_null() & (pl.col("marca_ret") != "")).sum().alias("_nulos_marcados"),
+        pl.len().alias("dias_negociados"), pl.col("marca_ret").filter(pl.col("marca_ret").is_in(
+            ["provento_maior_que_preco", "evento_acoes_nao_registrado", "juncao_sem_relacao_documentada"])).unique().sort().str.join("+").alias("motivo_falha"),
+        (pl.col("marca_ret") == "provento_nao_registrado").sum().alias("dias_provento_nao_registrado"),
+        pl.col("marca_ret").filter(pl.col("marca_ret").str.starts_with("juncao_")).first().alias("marca_juncao"),
+        pl.col("provento_por_acao").sum().alias("proventos_no_mes"), pl.col("volume_rs").sum().alias("volume_rs_mes"),
+        pl.col("ticker_fonte").last().alias("ticker_no_fim_do_mes"), pl.col("data").max().alias("ultimo_pregao_mes"), pl.col("data").min().alias("primeiro_pregao_mes"))
+    pri = enc.group_by("ticker_raiz").agg(pl.col("ano_mes").min().alias("_mes_pri"), pl.col("ano_mes").max().alias("_mes_ult"), pl.col("data").min().alias("_d_pri"))
+    meses = pl.DataFrame({"ano_mes": sorted(enc["ano_mes"].unique().to_list())})
+    grade = pri.join(meses, how="cross").filter((pl.col("ano_mes") >= pl.col("_mes_pri")) & (pl.col("ano_mes") <= pl.col("_mes_ult")))
+    m = grade.join(m, on=["ticker_raiz", "ano_mes"], how="left").with_columns(pl.col("dias_negociados").fill_null(0))
+    # primeiro dia da cadeia: sem fechamento anterior, o nulo do primeiro dia não é falha
+    m = m.with_columns(
+        (pl.col("_nulos").fill_null(0) - (pl.col("ano_mes") == pl.col("_mes_pri")).cast(pl.Int64)).alias("_falhas"),
+        (pl.col("ano_mes") == pl.col("_mes_pri")).alias("primeiro_mes_parcial"))
+    m = m.with_columns(
+        pl.when(pl.col("dias_negociados") == 0).then(pl.lit("sem_negociacao"))
+        .when(pl.col("_falhas") > 0).then(pl.lit("falha_dado")).otherwise(pl.lit("negociado")).alias("status_mes"))
+    m = m.with_columns(pl.when(pl.col("status_mes") == "falha_dado").then(None)
+                       .when(pl.col("status_mes") == "sem_negociacao").then(pl.lit(0.0)).otherwise(pl.col("ret_m")).alias("ret_m"))
+    # saída documentada: aplica o preço de saída no último mês da cadeia
+    sai = fins.filter(pl.col("aplica_fator_saida")).select("ticker_raiz", pl.col("fator_saida"), pl.lit(True).alias("_saida"))
+    m = m.join(sai, on="ticker_raiz", how="left").with_columns(
+        pl.when((pl.col("ano_mes") == pl.col("_mes_ult")) & pl.col("_saida").fill_null(False) & pl.col("ret_m").is_not_null())
+        .then((1 + pl.col("ret_m")) * pl.col("fator_saida") - 1).otherwise(pl.col("ret_m")).alias("ret_m"),
+        pl.when((pl.col("ano_mes") == pl.col("_mes_ult")) & pl.col("_saida").fill_null(False) & (pl.col("status_mes") == "negociado"))
+        .then(pl.lit("negociado_saida_documentada")).otherwise(pl.col("status_mes")).alias("status_mes"))
+    m = m.drop("_nulos", "_nulos_marcados", "_falhas", "_saida", "fator_saida", "_d_pri").rename({"ticker_raiz": "ticker", "_mes_ult": "ultimo_mes_cadeia", "_mes_pri": "primeiro_mes_cadeia"}) \
+        .sort("ticker", "ano_mes")
+    m.write_parquet(DADOS / "retorno_mensal.parquet")
+
+    print(f"diário {diario.height} | proventos ligados {int((diario['provento_por_acao'] > 0).sum())} | mensal {m.height}")
+    print(diario["marca_ret"].value_counts().sort("count", descending=True))
+    print(m["status_mes"].value_counts().sort("count", descending=True))
+    print(fins.filter(~pl.col("ativo_no_fim_da_base")).group_by("tipo_saida", "fonte_classificacao").len().sort("len", descending=True))
+    print("saídas com preço de saída aplicado:", int(fins["aplica_fator_saida"].sum()), "de", int(fins["saida_documentada"].sum()), "documentadas")
+    registrar("v2_08_retornos", [DADOS / f for f in ("base_diaria.parquet", "pregoes.parquet", "continuidade.parquet", "cadastro.parquet", "empresas_v2.parquet")]
+              + [d / "eventos_dinheiro.parquet" for d in EVENTOS] + [E08 / "classificacao_saidas.csv", E08 / "opa_detalhe.csv"],
+              [DADOS / "retorno_diario.parquet", DADOS / "retorno_mensal.parquet", DADOS / "encerramentos.parquet"])
+
+
+if __name__ == "__main__":
+    main()

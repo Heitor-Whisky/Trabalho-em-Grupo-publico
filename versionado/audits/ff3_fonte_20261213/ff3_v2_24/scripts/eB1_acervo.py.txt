@@ -1,0 +1,175 @@
+"""eB1: AUDITORIA DO REAPROVEITAMENTO — catálogo dos acervos do MarketData (projeto Trabalho em Grupo) e das cópias próprias do FF3, com uso medido por HASH.
+
+Regras (PLANO_V2_6.md, def. 3 e 4):
+  * candidatos: COTAHIST (zips oficiais e parquet 010), zips da CVM (DFP, ITR, FRE, FCA, IPE; anuais e documentos avulsos), cadastro CVM (cad_cia_aberta), coletas de eventos da B3
+    (eventos_*.parquet), referência de tickers (Base_Referencia*.xlsx) e séries de retorno do MarketData (serie_b3_*/series_b3.parquet);
+  * cada arquivo: caminho, tamanho, mtime, sha256, tipo, ano;
+  * USO PELO FF3 = o sha256 do arquivo aparece como insumo lido em algum manifesto das versões do FF3 (cotacoes_v11_1, ff3_v2 a ff3_v2_5) — não importa a pasta da cópia;
+  * comparação por (tipo, ano): cópia idêntica (mesmo hash de outra), versão divergente (mesmo tipo e ano, hash diferente), única; nas versões divergentes de arquivos
+    tabulares (CSV em zip ou CSV), comparação POR REGISTROS (linhas só numa cópia), para separar material adicional de reprocessamento;
+  * mapa dos módulos do pacote marketdata: arquivo, sha256, linhas, primeira linha do docstring e uso na v2.6.
+Saídas (dados/): acervo_arquivos, acervo_comparacao_registros, mapa_modulos_marketdata
+"""
+import ast
+import hashlib
+import io
+import json
+import os
+import re
+import zipfile
+from pathlib import Path
+
+import polars as pl
+
+from comum import A, EVIDENCIAS_TG, MARKETDATA, PROJ, Etapa
+
+PADRAO = re.compile(r"(cotahist|(dfp|itr|fre|fca|ipe|cad)_cia_(aberta|estrang)|^fre_\d{4}_v\d+|^(dfp|itr)_\d{4}|eventos_(dinheiro|acoes)|series_b3|base_referencia)", re.I)
+# fontes PRIMÁRIAS do MarketData (as mesmas do escopo de integridade do e00); os painéis contábeis derivados de data/research/round* (parquet/csv por ano) não são fonte
+RAIZES_TG = ["data/raw", "data/research/round3/raw", "data/research/cotahist_vista_v11_20261004", *[str(p.relative_to(PROJ)) for p in sorted((PROJ / "data/research").glob("eventos_b3_*"))],
+             *[str(p.relative_to(PROJ)) for p in sorted((PROJ / "data/research").glob("serie_b3_*"))], *[str(p.relative_to(PROJ)) for p in EVIDENCIAS_TG],
+             "Base_Referencia_B3_CVM_2011_2025.xlsx", "Base_Referencia_B3_CVM_2011_2025_revisada.xlsx"]
+PULAR = {"pit", "restated", "current_candidate_accounts", ".test_runs", "precos_yahoo"}
+RAIZES_FF3 = ["cotacoes_v11_1/fontes", "ff3_v2/fontes", "ff3_v2_1/fontes"]
+VERSOES_FF3 = ["cotacoes_v11_1", "ff3_v2", "ff3_v2_1", "ff3_v2_2", "ff3_v2_3", "ff3_v2_4", "ff3_v2_5"]
+USO_MODULOS = {"sources/b3/cotahist.py": "reaproveitado: CotahistParser lê os 17 zips (todos os mercados) em eB2",
+               "sources/cvm/parser_statements.py": "referência: preserva VERSAO/DT_RECEB por documento; a eB3 aplica a mesma regra às cópias",
+               "sources/cvm/parser_shares.py": "não usado: lê só emitidas da composição do capital (sem tesouraria); o FF3 já lê composição e tesouraria",
+               "sources/cvm/parser_fca.py": "referência: valor_mobiliario (ticker, datas de negociação) usado em eB4 pela mesma estrutura do arquivo",
+               "services/b3_total_return.py": "conferência: as séries de retorno total geradas por ele (serie_b3_*) são comparadas em eB5, sem substituir o FF3",
+               "analytics/price_adjustments.py": "não usado para substituir: o FF3 mantém a convenção patrimonial (def. 7)",
+               "services/liquidity.py": "não usado: filtros de presença e histórico mínimo não limitam a captura (pedido, item 2)",
+               "services/formation_panel.py": "não usado: filtros do painel didático (presença 0,95, histórico) não limitam a captura",
+               "services/estimation_preparation.py": "não usado: filtros da base didática não limitam a captura",
+               "services/cvm_event_catalog.py": "referência: o catálogo IPE do FF3 (ff3_v2_1/fontes/ipe) tem as mesmas cópias anuais (ver acervo)"}
+
+
+def tipo_ano(nome):
+    n = nome.lower()
+    m = re.search(r"cotahist_(?:a|vista_)(\d{4})", n)
+    if m:
+        return ("cotahist_zip" if n.endswith(".zip") else "cotahist_parquet_010"), int(m.group(1))
+    m = re.search(r"(dfp|itr|fre|fca|ipe|cad)_cia_(aberta|estrang)(?:_(\d{4}))?", n)
+    if m:
+        if m.group(1) == "cad":                       # cadastro: um arquivo por data de extração (versões do mesmo cadastro)
+            return f"cad_cia_{m.group(2)}", None
+        return f"{m.group(1)}_cia_{m.group(2)}", int(m.group(3)) if m.group(3) else None
+    m = re.match(r"(fre|dfp|itr)_(\d{4})", n)
+    if m:
+        return (f"{m.group(1)}_documento_avulso" if n.endswith(".zip") else f"{m.group(1)}_derivado_contabil"), int(m.group(2))
+    if "eventos_" in n:
+        return n.replace(".parquet", ""), None
+    if "series_b3" in n:
+        return "series_b3", None
+    if "base_referencia" in n:
+        return "base_referencia_xlsx", None
+    return "outro", None
+
+
+def varre(raiz):
+    if raiz.is_file():
+        yield raiz
+        return
+    for d, subs, arqs in os.walk(raiz):
+        subs[:] = [s for s in subs if s not in PULAR]
+        for a in arqs:
+            if PADRAO.search(a) and not a.endswith((".json", ".log", ".md", ".py")):
+                yield Path(d) / a
+
+
+def hashes_usados():
+    """sha256 de todos os insumos registrados nos manifestos das versões do FF3 (busca recursiva por chaves 'sha256' dentro de 'insumos')."""
+    usados = {}
+
+    def anda(x, versao, dentro=False):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ("insumos", "entradas", "inputs"):
+                    anda(v, versao, True)
+                elif dentro and isinstance(v, dict) and "sha256" in v:          # formato da v2.3 em diante: {caminho: {sha256, bytes, mtime_ns}}
+                    usados.setdefault(v["sha256"], set()).add(versao)
+                elif dentro and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):   # formato antigo: {caminho: sha256}
+                    usados.setdefault(v, set()).add(versao)
+                else:
+                    anda(v, versao, dentro)
+        elif isinstance(x, list):
+            for v in x:
+                anda(v, versao, dentro)
+    for v in VERSOES_FF3:
+        for mf in (A / v).glob("manifest*.json"):
+            try:
+                anda(json.loads(mf.read_text("utf8")), v)
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                pass
+    return usados
+
+
+def linhas_tabulares(b, nome):
+    """Conjunto de hashes de linhas por membro CSV (zip) ou do próprio CSV."""
+    out = {}
+    if nome.lower().endswith(".zip"):
+        with zipfile.ZipFile(io.BytesIO(b)) as zf:
+            for m in zf.namelist():
+                if m.lower().endswith(".csv"):
+                    out[m] = {hashlib.sha1(l).digest() for l in zf.read(m).splitlines()[1:]}
+    elif nome.lower().endswith(".csv"):
+        out["(conteúdo do CSV)"] = {hashlib.sha1(l).digest() for l in b.splitlines()[1:]}      # cópias com nomes diferentes (ex.: cad_cia_aberta x cad_cia_aberta_20261004)
+    return out
+
+
+def main():
+    with Etapa(__file__) as E:
+        usados = hashes_usados()
+        linhas, conteudo = [], {}
+        cand = [p for r in RAIZES_TG for p in varre(PROJ / r)] + [p for r in RAIZES_FF3 for p in varre(A / r)]
+        for p in sorted(set(cand)):
+            try:
+                st = p.stat()
+                b = p.read_bytes()
+            except (PermissionError, OSError):
+                linhas.append({"caminho": str(p), "acesso": "sem_permissao"})
+                continue
+            sha = hashlib.sha256(b).hexdigest()
+            tipo, ano = tipo_ano(p.name)
+            proj = "Trabalho em Grupo" if str(p).startswith(str(PROJ)) else "Trabalho Fama 3 Fatores"
+            linhas.append({"projeto": proj, "caminho": str(p.relative_to(PROJ if proj == "Trabalho em Grupo" else A)), "arquivo": p.name, "tipo": tipo, "ano": ano, "bytes": st.st_size,
+                           "mtime": st.st_mtime_ns, "sha256": sha, "acesso": "ok", "usado_pelo_ff3": sha in usados, "versoes_ff3_que_usam": ",".join(sorted(usados.get(sha, [])))})
+            if tipo.split("_")[0] in ("fca", "cad", "ipe", "dfp", "itr", "fre") and (p.suffix.lower() in (".zip", ".csv")):
+                conteudo.setdefault((tipo, ano), {})[sha] = (p, b if st.st_size < 60_000_000 else None)
+        a = pl.DataFrame(linhas, infer_schema_length=None)
+        a = a.with_columns(pl.col("sha256").n_unique().over("tipo", "ano").alias("hashes_no_grupo"), pl.len().over("sha256").alias("copias_mesmo_hash"))
+        a = a.with_columns(pl.when(pl.col("acesso") != "ok").then(pl.lit("sem_acesso")).when(pl.col("hashes_no_grupo") > 1).then(pl.lit("versao_divergente"))
+                           .when(pl.col("copias_mesmo_hash") > 1).then(pl.lit("copia_identica")).otherwise(pl.lit("unica")).alias("relacao_no_grupo"))
+        E.gravar(a.sort("tipo", "ano", "caminho"), "acervo_arquivos")
+        comp = []
+        for (tipo, ano), d in sorted(conteudo.items(), key=lambda x: (x[0][0], x[0][1] or 0)):
+            if len(d) < 2:
+                continue
+            itens = sorted(d.items(), key=lambda x: x[1][0].stat().st_mtime_ns)
+            for i in range(len(itens) - 1):
+                (sa, (pa, ba)), (sb, (pb, bb)) = itens[i], itens[i + 1]
+                if ba is None or bb is None:
+                    continue
+                la, lb = linhas_tabulares(ba, pa.name), linhas_tabulares(bb, pb.name)
+                for m in sorted(set(la) | set(lb)):
+                    x, y = la.get(m, set()), lb.get(m, set())
+                    comp.append({"tipo": tipo, "ano": ano, "arquivo_a": str(pa), "arquivo_b_mais_recente": str(pb), "membro": m, "linhas_a": len(x), "linhas_b": len(y),
+                                 "so_em_a": len(x - y), "so_em_b": len(y - x), "em_ambos": len(x & y)})
+        E.gravar(pl.DataFrame(comp, infer_schema_length=None) if comp else pl.DataFrame(schema={"tipo": pl.String}), "acervo_comparacao_registros")
+        mods = []
+        for f in sorted(MARKETDATA.rglob("*.py")):
+            rel = f.relative_to(MARKETDATA).as_posix()
+            src = E.ler_bytes(f) if rel in USO_MODULOS else f.read_bytes()
+            try:
+                doc = (ast.get_docstring(ast.parse(src.decode("utf8"))) or "").strip().split("\n")[0]
+            except (SyntaxError, UnicodeDecodeError):
+                doc = ""
+            mods.append({"modulo": rel, "sha256": hashlib.sha256(src).hexdigest(), "linhas": src.count(b"\n"), "descricao": doc[:200], "uso_na_v2_6": USO_MODULOS.get(rel, "não usado")})
+        E.gravar(pl.DataFrame(mods), "mapa_modulos_marketdata")
+        with pl.Config(tbl_rows=60, tbl_width_chars=220):
+            print(a.group_by("projeto", "tipo", "relacao_no_grupo", "usado_pelo_ff3").agg(pl.len().alias("arquivos"), (pl.col("bytes").sort().sum() / 1e6).round(1).alias("MB")).sort("tipo", "projeto"))
+            if comp:
+                print(pl.DataFrame(comp).select("tipo", "ano", "membro", "linhas_a", "linhas_b", "so_em_a", "so_em_b").filter((pl.col("so_em_a") > 0) | (pl.col("so_em_b") > 0)))
+
+
+if __name__ == "__main__":
+    main()

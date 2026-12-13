@@ -40,7 +40,7 @@ Parte das [pendências abertas](../PENDENCIAS_PROXIMA_VERSAO.md). Seções 0j, 0
 ## 0k. Bloco 8 (26/11/2026)
 
 - **Resolvidos no release vivo `bloco8_1`:** o ATMP3 da Atma, o CYRE4 da Cyrela e o BRST3 da 027693 desde 05/12/2024. A v17 continua com as errata da seção 0j, porque não é editada. O registro está em `versionado/audits/bloco8_20261126/LEIA_ME.md`.
-- **Aberto:** a tabela de companhias, que vem com o painel, lista o BRST3 também na 026085. O BRST3 sem data, ou com data anterior a 05/12/2024, segue ambíguo entre as duas Brisanet.
+- **Resolvido na leitura (13/12/2026, fase E9):** a tabela de companhias, que vem com o painel, lista o BRST3 também na 026085. A leitura (`marketdata/fundamentals/instruments.py`) não conta mais esse rótulo: o BRST3 só negociou depois do fim da janela da 026085 (04/12/2024), então nunca foi dela, e o BRST3 com ou sem data vai para a 027693. A tabela de companhias continua com o rótulo, que só some quando a planilha de referência for corrigida.
 - **Revisões da fonte no passado, listadas sem aplicação** (decisão de 26/11/2026, congelar e emendar):
   - um JCP da PNVL;
   - quatro grupamentos que a B3 não publica mais (IFCM, RCSL ON e PN, TCSA);

@@ -1,0 +1,10 @@
+ticker_antigo,vida_antiga,ticker_novo,vida_nova,ultimo_pregao_antigo,primeiro_pregao_novo,k,prova,tipo,caso_evidencia,nota
+NATU3,vida1_natura_cosmeticos,NTCO3,,2019-12-17,2019-12-18,1.0,documentada_oficial,incorporacao_de_acoes_1_para_1,NATURA_2019,retirada de R$2.973571169 por acao sem dissidentes
+NTCO3,,NATU3,vida2_natura_cosmeticos_pos2025,2025-07-01,2025-07-02,1.0,documentada_oficial,incorporacao_reversa_1_para_1,NATURA_2025,continuidade de preco com NTCO3 (10.80 -> 10.19)
+JSLG3,vida1_jsl_antiga,SIMH3,,2020-09-17,2020-09-18,1.0,documentada_oficial,troca_1_para_1_com_cisao_parcial_sem_substituicao_de_acoes,JSL_2020_TROCA,JSLG3 antiga e SIMH3 sao a mesma acao do investidor; a nova JSL nao e sucessora
+CTAX3,vida1_contax,LIQO3,,2018-03-02,2018-03-05,1.0,documentada_oficial,renomeacao_1_para_1,CTAX3_2018,v22 usava fator 0.42757 estimado por preco (incorreto)
+LIQO3,,ATMP3,,2020-03-23,2020-03-24,1.0,documentada_oficial,renomeacao_1_para_1,LIQO3_2020,
+ATMP3,,CTAX3,vida2_atma_contax,2025-06-04,2025-06-05,1.0,documentada_oficial,renomeacao_1_para_1,ATMP3_2025,comunicados de 27 e 28/05/2025
+LLXL3,,PRML3,,2014-04-03,2014-04-04,1.0,documentada_oficial,renomeacao_1_para_1,LLXL_PRML_2018,AGE 10/12/2013 mudou a razao social (mesmo CNPJ); novo ISIN; grupamento 10:1 em 16/12/2015 e evento separado
+ALLL3,,RUMO3,rumo3_emissor_23450,2015-03-31,2015-04-01,2.879303067,documentada_oficial,incorporacao_de_acoes,RUMO_2015_2016,"Fato Relevante 25/03/2015 (IPE 461544): 2,879303067 RUMO3 por ALLL3"
+RUMO3,rumo3_emissor_23450,RUMO3,rumo3_emissor_17450,2016-12-30,2017-01-02,1.0,documentada_oficial,incorporacao_1_para_1,RUMO_2016_INCORPORACAO,Comunicado 07/03/2017 (IPE 550504): cada ação da Rumo Logística substituída por uma da Rumo S.A.; mesmo código RUMO3 até 10/03/2017

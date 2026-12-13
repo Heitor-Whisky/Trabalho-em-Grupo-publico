@@ -1,0 +1,8 @@
+"""e98: integridade final (mesma rotina da e00, modo final): compara com fontes/integridade_inicial.json e falha em qualquer diferença."""
+import sys
+
+import e00_integridade as I
+
+if __name__ == "__main__":
+    sys.argv = [sys.argv[0], "final"]
+    I.main()

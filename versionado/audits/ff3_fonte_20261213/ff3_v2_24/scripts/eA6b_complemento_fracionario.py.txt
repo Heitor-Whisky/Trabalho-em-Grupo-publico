@@ -1,0 +1,220 @@
+"""eA6b: COMPLEMENTO APROXIMADO com preços do mercado fracionário (020) e do leilão (017), gerado POR INSTRUMENTO (ticker/ISIN) e mês — nunca usado no painel principal nem na 2x3.
+
+Por que separado (desvio declarado do PLANO_V2_6.md, def. 2, mantido na v2.7): o lote fracionário pode ser negociado a preço muito fora do lote-padrão com volume mínimo (AELP3,
+29/03/2017: 10 ações a R$ 0,27 contra ~R$ 14 no 010). O preço é observado, mas não representa o lote-padrão: as observações abaixo são APROXIMADAS.
+
+v2.7 (PLANO_V2_7.md, regra 3): os candidatos saem da BASE MESTRE, instrumento a instrumento, ANTES da escolha da classe representativa (na v2.6 só a cadeia representativa era
+examinada). Para cada instrumento (ticker, com o ISIN registrado) e mês m da janela com negócio a preço positivo no mês:
+  fim    = último negócio do 010 no mês; se não houver, o último negócio do mês em qualquer mercado (017/020);
+  início = último negócio do 010 no mês m−1; se não houver, o último negócio do mês m−1 em qualquer mercado; se não houver negócio em m−1, o último negócio anterior (plurimensal).
+Só é candidato o intervalo com ALGUM extremo fora do 010 (com os dois extremos no 010 o intervalo é do painel principal). Os casos A (mês sem 010) e B (início no fracionário do
+mês anterior) da v2.6 são casos particulares desta regra.
+Retorno = (P_fim x razão + proventos) / P_início − 1; razão = produto dos eventos em ações do razão com data ex em (início, fim]; proventos com data com em [início, fim).
+Eventos e proventos casam pela classe exata; se o registro vier na espécie genérica PN e a empresa tiver UMA única classe preferencial entre os seus instrumentos, casam por espécie.
+Controles econômicos (os do retorno principal, aplicados aos negócios do instrumento em (início, fim], em qualquer mercado):
+  distribuição da COTAHIST mudou sem evento nem provento casado; marca B/G sem evento casado; marca D/J/R sem provento casado; marca X sem evento casado; provento >= preço inicial.
+Cada candidato é ligado à cadeia que detinha o instrumento no mês (painel_amplo_mensal) e marcado se essa cadeia é a classe representativa do ano de vigência. Nenhuma escolha de
+classe usa retorno ou disponibilidade: a sensibilidade das regressões (eA7) usa SÓ o complemento da classe representativa; o das demais classes é medido, nunca somado.
+v2.9 (PLANO_V2_9.md, R4): o negócio do leilão (017) só é preço do complemento na data do leilão de OPA documentado do próprio instrumento (encerramentos com forma de saída
+OPA e data de leilão); os demais negócios do 017 ficam na base mestre e fora do complemento. v2.9 (R1): marca C sem distribuição/restituição registrada e distribuição em
+outro ativo dentro do intervalo (o complemento não soma o valor do ativo entregue) são falhas de controle.
+Nenhum filtro de plausibilidade é aplicado (nenhum limiar escolhido depois de ver os dados); a distribuição dos retornos é reportada.
+Saídas (dados/): complemento_aproximado_instrumentos (todos os candidatos), painel_amplo_complemento_aproximado (classe representativa, uma linha por empresa-mês)
+"""
+import polars as pl
+
+from comum import NEFIN, Etapa
+from eA6_painel_amplo import fatores_intervalo
+from e06_retornos import proventos
+from posicao import caixa_por_quantidade, ultimo_negocio_ate_decisao
+
+INI, FIM = "2011-07", "2026-06"
+
+
+def casar_classe(reg, instrumentos):
+    """Registro (empresa, classe) -> classe do instrumento: exata; 'PN' genérico -> a única classe preferencial da empresa, se houver só uma."""
+    pn = instrumentos.filter(pl.col("classe").str.starts_with("PN")).group_by("company_id").agg(pl.col("classe").unique().alias("_pns"))
+    pn = pn.filter(pl.col("_pns").list.len() == 1).select("company_id", pl.col("_pns").list.first().alias("_pn_unica"))
+    reg = reg.join(pn, on="company_id", how="left")
+    exata = reg.with_columns(pl.col("classe").alias("classe_instrumento"), pl.lit("classe_exata").alias("casamento"))
+    esp = reg.filter(pl.col("classe") == "PN", pl.col("_pn_unica").is_not_null(), pl.col("_pn_unica") != "PN").with_columns(
+        pl.col("_pn_unica").alias("classe_instrumento"), pl.lit("especie_pn_classe_unica").alias("casamento"))
+    return pl.concat([exata, esp], how="vertical_relaxed").drop("_pn_unica")
+
+
+def main():
+    with Etapa(__file__) as E:
+        bm = E.ler_dado("base_mestre_diaria", columns=["ticker", "isin", "data", "company_id", "classe", "fechamento", "mercado_do_preco", "marca_ex", "dist_number"])
+        # preço não positivo (fechamento 0,00 em linha do fracionário) não é observação de preço: fica registrado na base mestre e fora do complemento
+        # v2.9 (R4): 017 só na data do leilão de OPA documentado do instrumento
+        leil = E.ler_dado("encerramentos").filter(pl.col("forma_saida").fill_null("").str.starts_with("opa"), pl.col("data_leilao").is_not_null()).select(
+            pl.col("ticker_final").alias("ticker"), pl.col("data_leilao").alias("data")).unique().with_columns(pl.lit(True).alias("_leilao_opa"))
+        bm = bm.join(leil, on=["ticker", "data"], how="left").with_columns(pl.col("_leilao_opa").fill_null(False))
+        E.gravar(bm.filter(pl.col("mercado_do_preco") == "leilao_017").select("ticker", "data", "company_id", "classe", "fechamento", "_leilao_opa").rename(
+            {"_leilao_opa": "data_de_leilao_de_opa_documentado"}).sort("ticker", "data"), "negocios_leilao_017_regra_r4")
+        bm = bm.filter((pl.col("mercado_do_preco") != "leilao_017") | pl.col("_leilao_opa")).drop("_leilao_opa")
+        bm = bm.filter(pl.col("fechamento") > 0).with_columns(pl.col("data").dt.strftime("%Y-%m").alias("ano_mes"), (pl.col("mercado_do_preco") == "vista_010").alias("_010"))
+        ult = bm.sort("ticker", "data").group_by("ticker", "ano_mes").agg(
+            pl.col("data").filter(pl.col("_010")).max().alias("_d010"), pl.col("data").max().alias("_dqq"), pl.col("company_id").first(), pl.col("classe").first(), pl.col("isin").last())
+        ult = ult.with_columns(pl.coalesce("_d010", "_dqq").alias("_dext"))      # extremo do mês: 010 se houver
+        px = bm.select("ticker", "data", "fechamento", "mercado_do_preco", "dist_number")
+        # fim (mês m) e início (mês m−1, ou o último negócio anterior)
+        c = ult.filter(pl.col("ano_mes") >= INI, pl.col("ano_mes") <= FIM).select("ticker", "isin", "company_id", "classe", "ano_mes", pl.col("_dext").alias("data_fim"))
+        c = c.with_columns(pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("-1mo").dt.strftime("%Y-%m").alias("_m_ant"))
+        c = c.join(ult.select("ticker", pl.col("ano_mes").alias("_m_ant"), pl.col("_dext").alias("_d_ant")), on=["ticker", "_m_ant"], how="left")
+        c = c.with_columns(pl.col("ano_mes").str.to_date("%Y-%m").alias("_ini_mes")).sort("_ini_mes")
+        c = c.join_asof(px.select("ticker", pl.col("data").alias("_d_prev")).sort("_d_prev"), left_on="_ini_mes", right_on="_d_prev", by="ticker", strategy="backward",
+                        allow_exact_matches=False)
+        c = c.with_columns(pl.coalesce("_d_ant", "_d_prev").alias("data_inicio")).filter(pl.col("data_inicio").is_not_null())
+        c = c.join(px.rename({"data": "data_inicio", "fechamento": "preco_inicio", "mercado_do_preco": "mercado_inicio", "dist_number": "_dist0"}), on=["ticker", "data_inicio"], how="left")
+        c = c.join(px.rename({"data": "data_fim", "fechamento": "preco_fim", "mercado_do_preco": "mercado_fim", "dist_number": "_dist1"}), on=["ticker", "data_fim"], how="left")
+        c = c.filter((pl.col("mercado_inicio") != "vista_010") | (pl.col("mercado_fim") != "vista_010"))
+        c = c.with_columns(pl.when(pl.col("mercado_fim") != "vista_010").then(pl.lit("A_fim_fora_do_010")).otherwise(pl.lit("B_inicio_fora_do_010")).alias("caso"),
+                           pl.when(pl.col("data_inicio").dt.strftime("%Y-%m") == pl.col("_m_ant")).then(pl.lit("mensal")).otherwise(pl.lit("plurimensal")).alias("tipo_intervalo"))
+        c = c.drop("_m_ant", "_d_ant", "_d_prev", "_ini_mes").with_row_index("_id")
+        # eventos e proventos: classe exata ou espécie PN com classe preferencial única
+        insts = bm.select("company_id", "classe").unique()
+        led = casar_classe(E.ler_dado("eventos_ledger").select("company_id", "classe", "data_ex", "razao"), insts)
+        ev = c.select("_id", "company_id", "classe", "data_inicio", "data_fim").join(led.drop("classe").rename({"classe_instrumento": "classe"}), on=["company_id", "classe"], how="inner")
+        ev = ev.filter(pl.col("data_ex") > pl.col("data_inicio"), pl.col("data_ex") <= pl.col("data_fim")).sort("_id", "data_ex", "razao").group_by("_id").agg(
+            pl.col("razao").sort().product().alias("razao_eventos"), pl.len().alias("eventos"), pl.col("casamento").unique().sort().str.join("+").alias("_cas_ev"))
+        pv = casar_classe(proventos(E), insts)
+        pr = c.select("_id", "company_id", "classe", "data_inicio", "data_fim").join(pv.drop("classe").rename({"classe_instrumento": "classe"}), on=["company_id", "classe"], how="inner")
+        pr = pr.filter(pl.col("data_com") >= pl.col("data_inicio"), pl.col("data_com") < pl.col("data_fim"))
+        # v2.8 (PLANO_V2_8.md, R1): cada provento é pago sobre a quantidade vigente na data com (eventos com data ex em (início, data com])
+        evc = c.select("_id", "company_id", "classe").join(led.drop("classe").rename({"classe_instrumento": "classe"}), on=["company_id", "classe"], how="inner").select("_id", "data_ex", "razao")
+        pr = caixa_por_quantidade(pr, evc, ["_id"], "data_inicio")
+        E.gravar(pr.join(c.select("_id", "ticker", "ano_mes"), on="_id", how="left").filter(pl.col("q_data_com") != 1.0).drop("_id").sort("ticker", "ano_mes", "data_com"),
+                 "complemento_proventos_quantidade_na_data_com")
+        pr = pr.sort("_id", "data_com", "provento").group_by("_id").agg(
+            pl.col("provento").sort().sum().alias("proventos_declarados"), pl.col("provento_equivalente").sort().sum().alias("proventos"), pl.len().alias("n_proventos"),
+            pl.col("casamento").unique().sort().str.join("+").alias("_cas_pv"))
+        # marcas da COTAHIST nos negócios do instrumento em (início, fim], qualquer mercado
+        mk = c.select("_id", "ticker", "data_inicio", "data_fim").join(bm.select("ticker", "data", "marca_ex"), on="ticker", how="inner").filter(
+            pl.col("data") > pl.col("data_inicio"), pl.col("data") <= pl.col("data_fim")).group_by("_id").agg(
+            pl.col("marca_ex").fill_null("").sort_by("data").str.join("").alias("marcas_no_intervalo"))       # em ordem de data (texto estável entre rodadas)
+        c = c.join(ev, on="_id", how="left").join(pr, on="_id", how="left").join(mk, on="_id", how="left").with_columns(
+            pl.col("razao_eventos").fill_null(1.0), pl.col("eventos").fill_null(0), pl.col("proventos").fill_null(0.0), pl.col("proventos_declarados").fill_null(0.0), pl.col("n_proventos").fill_null(0), pl.col("marcas_no_intervalo").fill_null(""))
+        c = c.with_columns(pl.concat_str([pl.col("_cas_ev"), pl.col("_cas_pv")], separator="+", ignore_nulls=True).alias("casamento_eventos")).drop("_cas_ev", "_cas_pv")
+        c = c.with_columns(((pl.col("preco_fim") * pl.col("razao_eventos") + pl.col("proventos")) / pl.col("preco_inicio") - 1).alias("ret"))
+        mk_ = pl.col("marcas_no_intervalo")
+        # v2.9 (R1): distribuições em outro ativo (e06) com data ex no intervalo
+        da = E.ler_dado("distribuicoes_ativos").select("company_id", "classe", "data_ex")
+        dd = c.select("_id", "company_id", "classe", "data_inicio", "data_fim").join(da, on=["company_id", "classe"], how="inner").filter(
+            pl.col("data_ex") > pl.col("data_inicio"), pl.col("data_ex") <= pl.col("data_fim")).select("_id").unique().with_columns(pl.lit(True).alias("_dist_ativo"))
+        c = c.join(dd, on="_id", how="left").with_columns(pl.col("_dist_ativo").fill_null(False))
+        sem_ev, sem_pv = pl.col("eventos") == 0, pl.col("n_proventos") == 0
+        c = c.with_columns(
+            pl.concat_str([
+                pl.when((pl.col("_dist0") != pl.col("_dist1")).fill_null(False) & sem_ev & sem_pv).then(pl.lit("distribuicao_mudou_sem_evento_ou_provento")),
+                pl.when(mk_.str.contains("[BG]") & sem_ev).then(pl.lit("marca_B_G_sem_evento")),
+                pl.when(mk_.str.contains("[DJR]") & sem_pv).then(pl.lit("marca_D_J_R_sem_provento")),
+                pl.when(mk_.str.contains("X") & sem_ev).then(pl.lit("marca_X_sem_evento")),
+                pl.when(mk_.str.contains("C") & sem_ev & sem_pv & ~pl.col("_dist_ativo")).then(pl.lit("marca_C_sem_distribuicao_registrada")),
+                pl.when(pl.col("_dist_ativo")).then(pl.lit("distribuicao_em_outro_ativo_no_intervalo")),
+                pl.when(pl.col("proventos") >= pl.col("preco_inicio")).then(pl.lit("provento_maior_que_preco"))], separator="; ", ignore_nulls=True).alias("falhas_de_controle"))
+        c = c.with_columns(pl.col("falhas_de_controle").fill_null(""))
+        c = c.with_columns((pl.col("falhas_de_controle") == "").alias("controles_economicos_atendidos")).drop("_dist0", "_dist1", "_dist_ativo")
+        nef = E.ler_csv(NEFIN).select(pl.col("Date").str.to_date().alias("data"), "Rm_minus_Rf", "SMB", "HML", "Risk_Free")
+        fi = fatores_intervalo(nef, c.select(pl.col("ticker").alias("instrumento_raiz"), "ano_mes", "data_inicio", "data_fim").unique()).rename({"instrumento_raiz": "ticker"})
+        c = c.join(fi, on=["ticker", "ano_mes", "data_inicio", "data_fim"], how="left")
+        c = c.with_columns(((pl.col("tipo_intervalo") == "mensal") & pl.col("ret").is_not_null() & pl.col("Mkt_int").is_not_null()).alias("observacao_mensal_valida_aproximada"),
+                           pl.lit("aproximado: preço de lote fracionário (020) ou leilão (017); eventos e proventos do intervalo sem reinvestimento intra-intervalo").alias("qualidade"))
+        # ligação com a cadeia que detinha o instrumento no mês (painel por cadeia: informativa, para o principal da mesma cadeia)
+        pa = E.ler_dado("painel_amplo_mensal").sort("instrumento_raiz", "ano_mes")
+        pa = pa.with_columns(pl.coalesce(pl.col("ticker_no_fim_do_mes"), pl.col("ticker_no_fim_do_mes").forward_fill().over("instrumento_raiz"), pl.col("ticker_raiz")).alias("ticker"))
+        pa = pa.filter(~pl.col("cadeia_em_instrumento_de_outra_empresa")).select("company_id", "ticker", "ano_mes", "instrumento_raiz", "classe_raiz",
+                                                                                pl.col("tipo_intervalo").alias("tipo_intervalo_principal"), pl.col("observacao_mensal_valida").alias("principal_valido_na_cadeia"))
+        pa = pa.with_columns(pl.len().over("company_id", "ticker", "ano_mes").alias("cadeias_com_o_papel_no_mes"))
+        pa = pa.sort("company_id", "ticker", "ano_mes", "instrumento_raiz").unique(["company_id", "ticker", "ano_mes"], keep="first", maintain_order=True)
+        c = c.join(pa, on=["company_id", "ticker", "ano_mes"], how="left").with_columns(pl.col("instrumento_raiz").is_null().alias("instrumento_sem_cadeia_no_mes"))
+        # v2.8 (R3): ligação com a REPRESENTANTE por identidade e vigência, sem depender de linha no painel mensal. Papel (ticker + ISIN) -> instrumento; membros de cada
+        # cadeia com vigência [entrada, saída): a raiz desde sempre; o sucessor (mesma empresa) desde o primeiro pregão novo; cada membro até o primeiro pregão novo do seu sucessor
+        ins = E.ler_dado("instrumentos").select("ticker", "isin", "instrumento_id", "company_id")
+        suc = E.ler_dado("sucessoes_instrumentos").select("instr_origem", "instr_destino", "primeiro_pregao_novo").drop_nulls(["instr_origem", "instr_destino"])
+        cia = dict(zip(ins["instrumento_id"].to_list(), ins["company_id"].to_list()))
+        prox = {}
+        for o, d_, dt in suc.sort("instr_origem", "primeiro_pregao_novo", "instr_destino").iter_rows():
+            prox.setdefault(o, []).append((d_, dt))
+        repr_ = E.ler_dado("classe_representativa")
+        linhas = []
+        for raiz in sorted(set(repr_["instrumento_raiz"].to_list())):
+            fila, vistos = [(raiz, None)], set()
+            while fila:
+                m_, entrada = fila.pop(0)
+                if m_ in vistos:
+                    continue
+                vistos.add(m_)
+                seg = [(d_, dt) for d_, dt in prox.get(m_, []) if cia.get(d_) == cia.get(raiz)]
+                saida = min((dt for _, dt in seg if dt is not None), default=None)
+                linhas.append((raiz, m_, entrada, saida))
+                fila += seg
+        mem = pl.DataFrame(linhas, schema={"rep_raiz": pl.String, "instrumento_id": pl.String, "entrada": pl.Date, "saida": pl.Date}, orient="row")
+        c = c.join(ins.select("ticker", "isin", "instrumento_id"), on=["ticker", "isin"], how="left")
+        c = c.with_columns(pl.when(pl.col("ano_mes").str.slice(5, 2) >= "07").then(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32)).otherwise(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32) - 1).alias("ano_vigencia"))
+        c = c.join(repr_.select("company_id", "ano_vigencia", pl.col("instrumento_raiz").alias("rep_raiz"), pl.col("criterio").alias("criterio_representante"), "data_decisao_estreia"),
+                   on=["company_id", "ano_vigencia"], how="left")
+        c = c.join(mem.with_columns(pl.lit(True).alias("_membro")), on=["rep_raiz", "instrumento_id"], how="left")
+        c = c.with_columns((pl.col("_membro").fill_null(False) & (pl.col("entrada").is_null() | (pl.col("entrada") <= pl.col("data_inicio")))
+                            & (pl.col("saida").is_null() | (pl.col("data_fim") < pl.col("saida")))).alias("papel_da_representante")).drop("_membro")
+        # principal da representante no mês (linha do painel da cadeia representante, se existir)
+        prr = E.ler_dado("painel_amplo_mensal").select(pl.col("instrumento_raiz").alias("rep_raiz"), "ano_mes", pl.col("observacao_mensal_valida").alias("principal_valido_na_representante"))
+        c = c.join(prr, on=["rep_raiz", "ano_mes"], how="left").with_columns(pl.col("principal_valido_na_representante").fill_null(False))
+        # saídas documentadas que EXTINGUEM o papel (R3): destino documentado (incorporação, troca, falência), resgate de OPA; o leilão de OPA sem extinção só marca
+        pam = E.ler_dado("painel_amplo_mensal").select("instrumento_raiz", "status_mes", "data_fim")
+        ext1 = pam.filter(pl.col("status_mes").str.starts_with("encerrada_no_mes_destino_documentado")).group_by("instrumento_raiz").agg(pl.col("data_fim").min().alias("_e1"))
+        enc = E.ler_dado("encerramentos").select("instrumento_raiz", "saida_documentada", "forma_saida", "ultimo_pregao_cadeia", "data_resgate_pagamento", "data_leilao", "dt_cancelamento")
+        extingue = pl.col("forma_saida").is_in(["incorporacao_dinheiro", "incorporacao_fusao_mista_ou_com_opcao", "incorporacao_fusao_troca_acoes", "troca_por_ativo_listado_valor_de_mercado",
+                                                "outra_falencia_liquidacao"])
+        ext2 = enc.filter(pl.col("saida_documentada").fill_null(False), extingue).select("instrumento_raiz", pl.col("ultimo_pregao_cadeia").alias("_e2"))
+        ext3 = enc.filter(pl.col("data_resgate_pagamento").is_not_null()).select("instrumento_raiz", pl.col("data_resgate_pagamento").alias("_e3"))
+        ext = ext1.join(ext2, on="instrumento_raiz", how="full", coalesce=True).join(ext3, on="instrumento_raiz", how="full", coalesce=True).with_columns(
+            pl.min_horizontal("_e1", "_e2", "_e3").alias("data_extincao_documentada")).select(pl.col("instrumento_raiz").alias("rep_raiz"), "data_extincao_documentada")
+        opa = enc.filter(pl.col("forma_saida").str.starts_with("opa"), pl.col("data_leilao").is_not_null()).select(pl.col("instrumento_raiz").alias("rep_raiz"), "data_leilao",
+                                                                                                                   pl.col("dt_cancelamento").alias("data_cancelamento_cvm_informativa"))
+        canc = enc.select(pl.col("instrumento_raiz").alias("rep_raiz"), pl.col("dt_cancelamento").alias("_dt_canc"))
+        c = c.join(ext.unique("rep_raiz"), on="rep_raiz", how="left").join(opa.unique("rep_raiz").drop("data_cancelamento_cvm_informativa"), on="rep_raiz", how="left").join(
+            canc.unique("rep_raiz"), on="rep_raiz", how="left")
+        c = c.with_columns((pl.col("data_extincao_documentada").is_not_null() & (pl.col("data_fim") > pl.col("data_extincao_documentada"))).alias("apos_extincao_documentada"),
+                           (pl.col("data_leilao").is_not_null() & (pl.col("data_leilao") <= pl.col("data_inicio"))).alias("apos_opa"),
+                           (pl.col("_dt_canc").is_not_null() & (pl.col("data_fim") > pl.col("_dt_canc"))).alias("negocio_apos_data_cancelamento_cvm_informativo")).drop("_dt_canc")
+        # v2.8 (R4): escolha conhecida no início — L_y = último negócio (qualquer mercado) de papel da cadeia representante em ou antes de d_y
+        pri_ano = bm.with_columns(pl.when(pl.col("data").dt.month() >= 7).then(pl.col("data").dt.year()).otherwise(pl.col("data").dt.year() - 1).cast(pl.Int32).alias("ano_vigencia")).group_by(
+            "company_id", "ano_vigencia").agg(pl.col("data").min().alias("_pri_neg_ano"))
+        dec = repr_.select("company_id", "ano_vigencia", pl.col("instrumento_raiz").alias("rep_raiz"), "criterio", "data_decisao_estreia").join(pri_ano, on=["company_id", "ano_vigencia"], how="left")
+        dec = dec.with_columns(pl.when(pl.col("criterio") == "volume_12m_ate_30jun").then(pl.date(pl.col("ano_vigencia"), 6, 30))
+                               .when(pl.col("data_decisao_estreia").is_not_null()).then(pl.col("data_decisao_estreia")).otherwise(pl.col("_pri_neg_ano")).alias("data_decisao")).drop("_pri_neg_ano")
+        tk_mem = mem.join(ins.select("instrumento_id", "ticker"), on="instrumento_id", how="left").select("rep_raiz", "ticker").unique()
+        # L_y usa a MESMA regra de escolha do início do complemento: o último negócio 010 do mês da decisão (até d_y); sem 010 nesse mês, o último negócio do mês em qualquer
+        # mercado; sem negócio no mês, o último negócio anterior (assim o intervalo de julho que começa no lote-padrão de junho continua atribuível, como no principal)
+        neg_mem = dec.join(tk_mem, on="rep_raiz", how="left").join(bm.select("ticker", pl.col("data").alias("_d"), pl.col("_010").alias("_e010")), on="ticker", how="left").filter(
+            pl.col("_d") <= pl.col("data_decisao"))
+        ly = ultimo_negocio_ate_decisao(neg_mem)
+        dec = dec.join(ly, on=["company_id", "ano_vigencia"], how="left")
+        c = c.join(dec.select("company_id", "ano_vigencia", "data_decisao", "ultimo_negocio_ate_decisao"), on=["company_id", "ano_vigencia"], how="left")
+        c = c.with_columns(pl.when(pl.col("ultimo_negocio_ate_decisao").is_not_null()).then(pl.col("data_inicio") >= pl.col("ultimo_negocio_ate_decisao"))
+                           .when(pl.col("data_decisao").is_not_null()).then(pl.col("data_inicio") >= pl.col("data_decisao")).otherwise(True).alias("escolha_conhecida_no_inicio"))
+        c = c.with_columns((pl.col("papel_da_representante") & ~pl.col("apos_extincao_documentada") & pl.col("escolha_conhecida_no_inicio")).alias("classe_representativa"),
+                           pl.when(~pl.col("papel_da_representante")).then(pl.lit("outra_classe_ou_sem_cadeia"))
+                           .when(pl.col("apos_extincao_documentada")).then(pl.lit("apos_extincao_documentada"))
+                           .when(~pl.col("escolha_conhecida_no_inicio")).then(pl.lit("instrumento_antes_da_decisao"))
+                           .when(pl.col("principal_valido_na_representante")).then(pl.lit("principal_ja_valido"))
+                           .otherwise(pl.lit("complemento_da_representante")).alias("utilizacao"))
+        # o complemento só faz sentido onde o principal da MESMA cadeia não tem observação mensal válida
+        c = c.with_columns(pl.col("principal_valido_na_cadeia").fill_null(False))
+        c = c.drop("_id").sort("company_id", "ticker", "ano_mes")
+        E.gravar(c, "complemento_aproximado_instrumentos")
+        cr = c.filter(pl.col("classe_representativa"), ~pl.col("principal_valido_na_representante"))
+        dup = cr.filter(pl.struct("company_id", "ano_mes").is_duplicated())
+        assert dup.height == 0, f"complemento duplicado por empresa-mês: {dup.select('company_id', 'ano_mes', 'ticker').head(10)}"
+        E.gravar(cr.sort("company_id", "ano_mes"), "painel_amplo_complemento_aproximado")
+        with pl.Config(tbl_rows=30, tbl_width_chars=220):
+            print(c.group_by("caso", "tipo_intervalo", "classe_representativa", "principal_valido_na_cadeia").agg(
+                pl.len(), pl.col("observacao_mensal_valida_aproximada").sort().sum().alias("validas"), pl.col("controles_economicos_atendidos").sort().sum().alias("controles_ok")).sort("caso", "tipo_intervalo", "classe_representativa", "principal_valido_na_cadeia"))
+            print(c.filter(pl.col("observacao_mensal_valida_aproximada")).group_by("utilizacao").len().sort("utilizacao"))
+            print(c.filter(pl.col("falhas_de_controle") != "")["falhas_de_controle"].value_counts().sort("count", descending=True))
+            print(cr.filter(pl.col("observacao_mensal_valida_aproximada"))["ret"].describe(percentiles=[0.01, 0.05, 0.5, 0.95, 0.99]))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,169 @@
+"""eB5: CONFERÊNCIA INDEPENDENTE dos retornos do FF3 com as séries de retorno total do MarketData (serie_b3_*/series_b3.parquet, geradas por b3_total_return).
+
+As séries do MarketData NÃO substituem os retornos do FF3 (convenção patrimonial preservada). v2.7 (PLANO_V2_7.md, regra 4; item 4 do pedido):
+  * UMA referência por ticker-dia: linhas idênticas repetidas dentro de uma série são uma só; entre séries vale a de construção mais recente (data no nome da pasta;
+    empate: nome); linhas conflitantes dentro da mesma série ficam fora e contadas. Cada linha descartada é registrada (conferencia_marketdata_referencias).
+  * Retornos COMPOSTOS entre datas consecutivas COMUNS às duas bases (cada lado compõe os seus dias no intervalo (d0, d1]); a primeira data comum de cada ticker abre a série e
+    não é comparada. Dias que existem só num lado entram na composição e são contados (dias_so_ff3, dias_so_marketdata).
+  * Janela principal (d1 em jul/2011–jun/2026) separada do histórico ampliado.
+  * Categoria: concorda (|dif| <= 1e-6), diverge_ate_0_5pp, diverge_mais_0_5pp, ou lado sem valor. Causa atribuída SÓ com demonstração, nesta ordem:
+      identidade           — ISIN do FF3 e do MarketData diferentes no fim do intervalo;
+      convencao_reconciliada — o retorno do MarketData coincide (|dif| <= 1e-6) com o retorno AJUSTADO do FF3 composto no mesmo intervalo (diferença só de convenção);
+      evento_ausente       — evento (razão em ações ou provento) registrado em um lado só no intervalo;
+      evento_divergente    — os dois lados têm evento, com razão ou provento diferentes;
+      cobertura_temporal   — um lado não tem retorno (série começa depois, retorno nulo) ou o intervalo tem dias que só um lado tem;
+      nao_resolvido        — nenhuma das anteriores demonstrada (inclui preço de fechamento diferente no mesmo dia; detalhe registrado).
+    Uma marca de evento (break_reason, marca ex) sozinha não prova diferença de convenção: só a igualdade numérica com o retorno ajustado prova.
+  * Reclassificação das divergências da v2.7 (> 0,5 p.p.) pelo critério novo (conferencia_reclassificacao_<TAG_ANT>).
+Saídas (dados/): conferencia_retornos_marketdata (resumo), conferencia_retornos_divergencias (|dif| > 0,5 p.p., com causa), conferencia_marketdata_referencias,
+                 conferencia_reclassificacao_<TAG_ANT>
+"""
+import io
+import re
+
+import polars as pl
+
+from comum import PROJ, Etapa
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+SERIES = sorted((PROJ / "data" / "research").glob("serie_b3_*/series_b3.parquet"))
+INI_D, FIM_D = pl.date(2011, 7, 1), pl.date(2026, 6, 30)
+TOL, GRANDE = 1e-6, 0.005
+COLS = ["ticker", "date", "isin", "close_raw", "log_gross", "share_ratio", "cash_per_share", "ratio_event", "cash_event", "break_reason"]
+
+
+def construcao(nome):
+    m = re.search(r"(\d{8})$", nome)
+    return m.group(1) if m else "00000000"
+
+
+def main():
+    with Etapa(__file__) as E:
+        # ---------------- referências do MarketData: uma por ticker-dia ----------------
+        partes, reg = [], []
+        for arq in SERIES:
+            serie = arq.parent.name
+            s = pl.read_parquet(io.BytesIO(E.ler_bytes(arq)), columns=COLS).with_columns(pl.col("date").cast(pl.Date).alias("data")).drop("date")
+            n0 = s.height
+            s = s.unique(maintain_order=True)                       # linhas idênticas repetidas
+            conf = s.filter(pl.struct("ticker", "data").is_duplicated())
+            s = s.filter(~pl.struct("ticker", "data").is_duplicated())
+            reg.append({"serie": serie, "construcao": construcao(serie), "linhas": n0, "duplicatas_identicas_removidas": n0 - s.height - conf.height,
+                        "linhas_conflitantes_removidas": conf.height})
+            partes.append(s.with_columns(pl.lit(serie).alias("serie"), pl.lit(construcao(serie)).alias("_c")))
+        md = pl.concat(partes, how="vertical_relaxed").sort("ticker", "data", "_c", "serie", descending=[False, False, True, False])
+        md = md.with_columns((pl.col("ticker").cum_count().over("ticker", "data") > 1).alias("_sup"))
+        sup = md.filter(pl.col("_sup")).group_by("serie").agg(pl.len().alias("linhas_substituidas_por_serie_mais_recente"))
+        md = md.filter(~pl.col("_sup")).drop("_sup", "_c")
+        usadas = md.group_by("serie").agg(pl.len().alias("linhas_usadas"), pl.col("ticker").n_unique().alias("tickers"))
+        refs = pl.DataFrame(reg).join(sup, on="serie", how="left").join(usadas, on="serie", how="left").with_columns(
+            pl.col("linhas_substituidas_por_serie_mais_recente").fill_null(0), pl.col("linhas_usadas").fill_null(0))
+        E.gravar(refs.sort("serie"), "conferencia_marketdata_referencias")
+        md = md.with_columns((pl.col("log_gross").exp() - 1).alias("ret_md_dia"),
+                             (pl.col("ratio_event").fill_null(False) | (pl.col("share_ratio").fill_null(1.0) != 1.0)).alias("_ev_md"),
+                             pl.col("cash_per_share").fill_null(0.0).alias("_pv_md"))
+        # ---------------- FF3 ----------------
+        ff = E.ler_dado("retorno_diario", columns=["ticker", "data", "fechamento", "ret_patrimonio", "ret_ajustado", "marca_ret", "razao_evento", "provento_por_acao",
+                                                   "provento_equivalente_por_acao_inicial", "valor_ativos_distribuidos_por_acao", "evento_inferido_no_dia", "fonte_evento", "tipo_provento"])
+        isin = E.ler_dado("base_mestre_diaria", columns=["ticker", "data", "isin"])
+        ff = ff.join(isin, on=["ticker", "data"], how="left").with_columns(
+            # evento do FF3: razão em ações, valor de ativos distribuídos ou distribuição em outro ativo documentada (quantidade x preço do ativo, marca_ret)
+            ((pl.col("razao_evento").fill_null(1.0) != 1.0) | (pl.col("valor_ativos_distribuidos_por_acao").fill_null(0.0) > 0)
+             | (pl.col("marca_ret").fill_null("") == "distribuicao_em_outro_ativo_documentada")).alias("_ev_ff"),
+            # v2.8 (R1): provento do FF3 = caixa equivalente pela quantidade na data com (é o que entra no retorno)
+            pl.col("provento_equivalente_por_acao_inicial").fill_null(0.0).alias("_pv_ff"))
+        tick = md["ticker"].unique().implode()
+        ff = ff.filter(pl.col("ticker").is_in(tick))
+        # união de datas por ticker: cada lado com marca de presença
+        a = ff.select("ticker", "data", pl.lit(True).alias("_tem_ff"), "fechamento", pl.col("isin").alias("isin_ff"), "ret_patrimonio", "ret_ajustado", "marca_ret",
+                      "razao_evento", "_ev_ff", "_pv_ff", "evento_inferido_no_dia", "fonte_evento", "tipo_provento", "provento_por_acao")
+        b = md.select("ticker", "data", pl.lit(True).alias("_tem_md"), "serie", pl.col("isin").alias("isin_md"), "close_raw", "ret_md_dia", "share_ratio", "_ev_md", "_pv_md",
+                      "break_reason")
+        u = a.join(b, on=["ticker", "data"], how="full", coalesce=True).sort("ticker", "data").with_columns(pl.col("_tem_ff").fill_null(False), pl.col("_tem_md").fill_null(False))
+        u = u.with_columns((pl.col("_tem_ff") & pl.col("_tem_md")).alias("_comum"))
+        # bloco = intervalo (d_comum_anterior, d_comum]: todos os dias até a próxima data comum (inclusive) pertencem ao bloco que termina nela
+        u = u.with_columns(pl.col("_comum").cast(pl.Int32).cum_sum().over("ticker").alias("_k"))
+        u = u.with_columns(pl.when(pl.col("_comum")).then(pl.col("_k")).otherwise(pl.col("_k") + 1).alias("_bloco"))
+        lg = lambda c: (1 + pl.col(c)).log()
+        blk = u.group_by("ticker", "_bloco").agg(
+            pl.col("data").filter(pl.col("_comum")).first().alias("data_fim"),
+            pl.col("_tem_ff").sort().sum().alias("dias_ff3"), pl.col("_tem_md").sort().sum().alias("dias_marketdata"),
+            (pl.col("_tem_ff") & ~pl.col("_tem_md")).sort().sum().alias("dias_so_ff3"), (pl.col("_tem_md") & ~pl.col("_tem_ff")).sort().sum().alias("dias_so_marketdata"),
+            pl.when((pl.col("_tem_ff") & pl.col("ret_patrimonio").is_null()).sort().sum() == 0).then(lg("ret_patrimonio").filter(pl.col("_tem_ff")).sort().sum().exp() - 1).alias("ret_ff3"),
+            pl.when((pl.col("_tem_ff") & pl.col("ret_ajustado").is_null()).sort().sum() == 0).then(lg("ret_ajustado").filter(pl.col("_tem_ff")).sort().sum().exp() - 1).alias("ret_ff3_ajustado"),
+            pl.when((pl.col("_tem_md") & pl.col("ret_md_dia").is_null()).sort().sum() == 0).then(lg("ret_md_dia").filter(pl.col("_tem_md")).sort().sum().exp() - 1).alias("ret_marketdata"),
+            pl.col("_ev_ff").fill_null(False).any().alias("evento_ff3"), pl.col("_pv_ff").fill_null(0.0).sort().sum().alias("provento_ff3"),
+            pl.col("razao_evento").fill_null(1.0).sort().product().alias("razao_ff3"),
+            pl.col("_ev_md").fill_null(False).any().alias("evento_marketdata"), pl.col("_pv_md").fill_null(0.0).sort().sum().alias("provento_marketdata"),
+            pl.col("share_ratio").fill_null(1.0).sort().product().alias("razao_marketdata"),
+            pl.col("marca_ret").fill_null("").filter(pl.col("marca_ret").fill_null("") != "").unique().sort().str.join("+").alias("marca_ret"),
+            pl.col("break_reason").drop_nulls().unique().sort().str.join("+").alias("break_reason"),
+            pl.col("isin_ff").filter(pl.col("_comum")).first(), pl.col("isin_md").filter(pl.col("_comum")).first(),
+            pl.col("fechamento").filter(pl.col("_comum")).first().alias("fechamento_ff3"), pl.col("close_raw").filter(pl.col("_comum")).first().alias("fechamento_marketdata"),
+            pl.col("serie").filter(pl.col("_comum")).first(),
+            pl.col("evento_inferido_no_dia").fill_null(False).any().alias("evento_inferido_ff3"),
+            pl.col("fonte_evento").drop_nulls().unique().sort().str.join("+").alias("fonte_evento_ff3"),
+            pl.col("tipo_provento").drop_nulls().unique().sort().str.join("+").alias("tipo_provento_ff3"),
+            pl.col("provento_por_acao").fill_null(0.0).sort().sum().alias("provento_declarado_ff3"))
+        blk = blk.filter(pl.col("data_fim").is_not_null())                  # dias após a última data comum: sem fim comum, fora
+        blk = blk.sort("ticker", "data_fim").with_columns(pl.col("data_fim").shift().over("ticker").alias("data_inicio"))
+        abre = blk.filter(pl.col("data_inicio").is_null()).height
+        blk = blk.filter(pl.col("data_inicio").is_not_null())                # primeira data comum de cada ticker: abre a série
+        blk = blk.with_columns(pl.when(pl.col("data_fim").is_between(INI_D, FIM_D)).then(pl.lit("janela_principal")).otherwise(pl.lit("historico_ampliado")).alias("janela"),
+                               (pl.col("ret_marketdata") - pl.col("ret_ff3")).abs().alias("dif"), (pl.col("ret_marketdata") - pl.col("ret_ff3_ajustado")).abs().alias("dif_ajustado"),
+                               ((pl.col("dias_ff3") > 1) | (pl.col("dias_marketdata") > 1)).alias("janela_composta"))
+        blk = blk.with_columns(
+            pl.when(pl.col("ret_marketdata").is_null() & pl.col("ret_ff3").is_null()).then(pl.lit("nulo_nas_duas"))
+            .when(pl.col("ret_marketdata").is_null()).then(pl.lit("so_ff3_tem_valor"))
+            .when(pl.col("ret_ff3").is_null()).then(pl.lit("so_marketdata_tem_valor"))
+            .when(pl.col("dif") <= TOL).then(pl.lit("concorda"))
+            .when(pl.col("dif") <= GRANDE).then(pl.lit("diverge_ate_0_5pp")).otherwise(pl.lit("diverge_mais_0_5pp")).alias("categoria"))
+        difere = lambda x, y: (pl.col(x) - pl.col(y)).abs() > TOL * pl.max_horizontal(pl.lit(1.0), pl.col(x).abs())
+        ev_um_lado = (pl.col("evento_ff3") | (pl.col("provento_ff3") > 0)) != (pl.col("evento_marketdata") | (pl.col("provento_marketdata") > 0))
+        ev_dois = (pl.col("evento_ff3") | (pl.col("provento_ff3") > 0)) & (pl.col("evento_marketdata") | (pl.col("provento_marketdata") > 0))
+        ev_diff = ev_dois & (difere("razao_ff3", "razao_marketdata") | difere("provento_ff3", "provento_marketdata") | (pl.col("evento_ff3") != pl.col("evento_marketdata"))
+                             | ((pl.col("provento_ff3") > 0) != (pl.col("provento_marketdata") > 0)))
+        blk = blk.with_columns(
+            pl.when(pl.col("categoria") == "concorda").then(pl.lit(""))
+            .when(pl.col("isin_ff").is_not_null() & pl.col("isin_md").is_not_null() & (pl.col("isin_ff") != pl.col("isin_md"))).then(pl.lit("identidade"))
+            .when(pl.col("dif_ajustado") <= TOL).then(pl.lit("convencao_reconciliada"))
+            .when(ev_um_lado).then(pl.lit("evento_ausente"))
+            .when(ev_diff).then(pl.lit("evento_divergente"))
+            .when(pl.col("categoria").is_in(["so_ff3_tem_valor", "so_marketdata_tem_valor", "nulo_nas_duas"]) | (pl.col("dias_so_ff3") > 0) | (pl.col("dias_so_marketdata") > 0))
+            .then(pl.lit("cobertura_temporal"))
+            .otherwise(pl.lit("nao_resolvido")).alias("causa"),
+            pl.concat_str([
+                pl.when(ev_um_lado & (pl.col("evento_ff3") | (pl.col("provento_ff3") > 0))).then(pl.lit("evento só no FF3")),
+                pl.when(ev_um_lado & (pl.col("evento_marketdata") | (pl.col("provento_marketdata") > 0))).then(pl.lit("evento só no MarketData")),
+                pl.when(difere("fechamento_ff3", "fechamento_marketdata")).then(pl.lit("fechamento diferente no fim do intervalo")),
+                pl.when(pl.col("janela_composta")).then(pl.concat_str([pl.lit("intervalo composto ("), pl.col("dias_ff3").cast(pl.String), pl.lit(" dias FF3, "),
+                                                                       pl.col("dias_marketdata").cast(pl.String), pl.lit(" MarketData)")]))], separator="; ", ignore_nulls=True).alias("detalhe"))
+        res = blk.group_by("janela", "categoria", "causa").agg(pl.len().alias("comparacoes"), pl.col("ticker").n_unique().alias("tickers"),
+                                                               pl.col("janela_composta").sort().sum().alias("intervalos_compostos")).sort("janela", "categoria", "causa")
+        res = pl.concat([res, pl.DataFrame({"janela": ["(todas)"], "categoria": ["primeira_data_comum_abre_a_serie"], "causa": [""], "comparacoes": [abre],
+                                            "tickers": [abre], "intervalos_compostos": [0]})], how="vertical_relaxed")
+        E.gravar(res, "conferencia_retornos_marketdata")
+        cols = ["serie", "ticker", "janela", "data_inicio", "data_fim", "dias_ff3", "dias_marketdata", "dias_so_ff3", "dias_so_marketdata", "ret_marketdata", "ret_ff3", "ret_ff3_ajustado",
+                "dif", "dif_ajustado", "categoria", "causa", "detalhe", "marca_ret", "break_reason", "razao_ff3", "razao_marketdata", "provento_ff3", "provento_marketdata",
+                "evento_ff3", "evento_marketdata", "isin_ff", "isin_md", "fechamento_ff3", "fechamento_marketdata", "evento_inferido_ff3", "fonte_evento_ff3", "tipo_provento_ff3",
+                "provento_declarado_ff3"]
+        d = blk.filter(pl.col("categoria") == "diverge_mais_0_5pp").select(cols).sort("janela", "ticker", "data_fim")
+        E.gravar(d, "conferencia_retornos_divergencias")
+        # ---------------- reclassificação das divergências da v2.7 (intervalos compostos) ----------------
+        d6 = E.ler_anterior("conferencia_retornos_divergencias").select(pl.col("serie").alias(f"serie_{_TAG_ANT}"), "ticker", pl.col("data_fim").alias("data"), pl.col("dif").alias(f"dif_{_TAG_ANT}"),
+                                                                    pl.col("causa").alias(f"causa_{_TAG_ANT}"))
+        iv = blk.select("ticker", "data_inicio", "data_fim", "serie", "janela", "categoria", "causa", "detalhe", "janela_composta", "dif").sort("data_fim")
+        rc = d6.sort("data").join_asof(iv, left_on="data", right_on="data_fim", by="ticker", strategy="forward")
+        rc = rc.with_columns(pl.when(pl.col("data_fim").is_null() | (pl.col("data") <= pl.col("data_inicio"))).then(pl.lit("dia fora de qualquer intervalo comparado"))
+                             .when(pl.col("serie") != pl.col(f"serie_{_TAG_ANT}")).then(pl.lit("referência de outra série (deduplicação)"))
+                             .when(pl.col("janela_composta")).then(pl.lit("comparado em intervalo composto (janelas distintas)"))
+                             .otherwise(pl.lit("mesmo intervalo comparado")).alias(f"situacao_{_TAG}"))
+        E.gravar(rc.sort(f"serie_{_TAG_ANT}", "ticker", "data"), f"conferencia_reclassificacao_{_TAG_ANT}")
+        with pl.Config(tbl_rows=60, tbl_width_chars=220):
+            print(refs)
+            print(res)
+            print(rc.group_by(f"situacao_{_TAG}", "categoria", "causa").len().sort("len", descending=True))
+
+
+if __name__ == "__main__":
+    main()

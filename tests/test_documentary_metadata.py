@@ -123,3 +123,18 @@ def test_distinct_rules_cannot_create_invalid_joint_period_and_loss_preserved(tm
     svc = service(tmp_path, [b])
     loss = row() | {"analytic_value": Decimal("-1000")}
     assert svc.apply_at_cutoff(svc.attach([loss]), "2021-01-01")[0]["analytic_value"] == -1000
+
+
+def test_identity_does_not_depend_on_where_the_source_sits(tmp_path, source):
+    # achado 8 da auditoria de 08/12/2026 e M4 da revisão do PR 88: o caminho local da fonte não entra no digest nem na linhagem
+    moved = tmp_path / "outra" / "official.txt"
+    moved.parent.mkdir()
+    moved.write_bytes(open(source["local_file"], "rb").read())
+    a = service(tmp_path, [rule(source)])
+    path = tmp_path / "catalog_b.json"
+    path.write_text(json.dumps({"schema_version": 1, "version": "test-1", "rules": [rule(source | {"local_file": str(moved)})]}), encoding="utf8")
+    b = DocumentaryMetadata(path)
+    assert a.digest == b.digest
+    ra, rb = a.attach([row()])[0], b.attach([row()])[0]
+    assert ra["documentary_metadata_rules_json"] == rb["documentary_metadata_rules_json"]
+    assert "local_file" not in ra["documentary_metadata_rules_json"]

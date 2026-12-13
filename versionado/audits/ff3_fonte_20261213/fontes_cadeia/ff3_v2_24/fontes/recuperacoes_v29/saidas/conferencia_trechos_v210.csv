@@ -1,0 +1,26 @@
+caso,conferencia,segmentos,encontrados,campos_no_trecho
+AXIA5_2026,conferido,4,4,relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero | relacao_novas_por_antiga=numero
+AXIA6_2026,conferido,4,4,relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero | relacao_novas_por_antiga=numero
+BOBR3_2020,conferido,2,2,
+COCE6_2012,conferido,1,1,
+CTAX4_2016,conferido,2,2,relacao_novas_por_antiga=ausente
+CTSA3_2026,conferido,3,3,
+CTSA4_2026,conferido,3,3,
+ELET5_2025,conferido,1,1,
+EMAE3_2025,conferido,9,9,preco_leilao_opa=numero | relacao_novas_por_antiga=numero | relacao_novas_por_antiga=numero
+GFSA11_2023,conferido,3,3,
+GUAR4_2019,conferido,3,3,relacao_novas_por_antiga=numero | relacao_novas_por_antiga=numero
+HETA3_2022,conferido,1,1,
+KROT4_2012,conferido,5,5,relacao_novas_por_antiga=ausente | data_ultimo_pregao_antes=numero
+MTSA3_2025,conferido,1,1,
+PNVL4_2021,conferido,2,2,relacao_novas_por_antiga=numero | data_ultimo_pregao_antes=numero
+PTNT3_2026,conferido,9,9,preco_leilao_opa=numero; data_leilao_opa=numero | preco_leilao_opa=numero | preco_resgate=numero
+RANI4_2020,conferido,2,2,relacao_novas_por_antiga=extenso
+RNEW11_2025,conferido,2,2,relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero | relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero
+RPMG4_2014,conferido,3,3,relacao_novas_por_antiga=numero
+RSID3_2026,conferido,4,4,
+SHUL3_2022,conferido,1,1,
+SUZB6_2015,conferido,3,3,relacao_novas_por_antiga=numero | relacao_novas_por_antiga=numero
+TIBR6_2015,conferido,1,1,
+TUPY4_2013,conferido,4,4,relacao_novas_por_antiga=numero | relacao_novas_por_antiga=extenso
+VVAR4_2018,conferido,2,2,relacao_novas_por_antiga=numero | relacao_novas_por_antiga=numero

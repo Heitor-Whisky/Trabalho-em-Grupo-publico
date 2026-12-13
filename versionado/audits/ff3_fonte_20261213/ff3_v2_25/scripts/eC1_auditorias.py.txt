@@ -1,0 +1,214 @@
+"""eC1 (v2.11, PLANO_V2_11.md): auditorias independentes do cálculo — não repetem os filtros do e06/e04; usam o PREÇO e os documentos para detectar os erros achados na v2.10.
+
+  T1.5 auditoria_eventos_multiclasse: para cada evento do razão (razão COMPOSTA por empresa, classe e data ex; exceto unit) e cada instrumento da empresa (mesma classe e outras),
+       negociado antes da data ex e até 30 dias depois. Indicador independente do cálculo: o salto bruto de preço s = ln(P_t / P_anterior) contra −ln(razão).
+       Compatível: |s + ln r| < |s| (mais perto do evento que de nenhum evento); |ln r| < 1% -> inconclusivo. Situações: coberto (fator aplicado num pregão com salto compatível) |
+       coberto_salto_em_outro_pregao_mesmo_mes (data do fator difere da do salto, o mês não muda) | coberto_salto_em_outro_pregao_outro_mes (o mês muda: erro de retorno mensal) |
+       coberto_sem_salto_compativel (fator aplicado sem salto: possível dupla aplicação, evento inexistente ou preço já ajustado) | salto_compativel_com_evento_nao_aplicado
+       (no primeiro negócio depois da data ex; pendência com exposição = valor de mercado documental da empresa no mês anterior) | sem_salto_compativel |
+       intervalo_longo_inconclusivo (negócio anterior a mais de 30 dias da data ex e fator não identificado: o salto mistura outros eventos e meses de mercado) |
+       coberto_como_entrega_de_outro_papel. Mesmo evento no diário: fator a menos de 1% (em log) da razão.
+  T1.6 direitos_multiclasse: subscrição registrada para uma classe e outra classe da mesma empresa negociada em ±10 dias da data com sem subscrição — lista (o documento decide).
+  T3.3 entregas_momento_valoracao: toda entrega de ativo de outro emissor, com pregões e meses entre o pregão do ex na origem e o preço do ativo recebido.
+  T4.3 subscricoes_retificadas: termo original x posterior (fontes/recuperacoes_v211/direitos/subscricoes_retificadas_v211.csv, termos citados em trechos conferidos);
+       contemporâneo = termo publicado até a data ex; retrospectivo = último termo. Efeito no valor teórico do direito e no retorno do mês com direitos.
+  T2.3 efeito_quantidades_integradas: pesos 2x3 (variante principal) que mudaram nas empresas com documento de quantidade integrado (T2.1/T2.2), com o retorno VW da carteira e
+       SMB/HML próprios (VW, principal) da versão anterior e da atual nos mesmos meses (a diferença inclui outras correções do mês, se houver).
+  T2.5 pendencias_quantidade_por_evidencia: posições da 2x3 sem quantidade comprovada na data (peso documental ausente ou movimento não comprovado), separadas em
+       'evidência arquivada não estruturada' (documento do emissor no acervo, publicado entre a âncora e a data, ainda não lido como quantidade) e 'sem fonte arquivada'.
+"""
+import math
+import re
+
+import polars as pl
+
+from comum import FONTES, Etapa  # noqa: F401
+
+JANELA = 30
+
+
+def main():
+    with Etapa(__file__) as E:
+        led = E.ler_dado("eventos_ledger").filter(pl.col("classe") != "UNT", (pl.col("razao") - 1).abs() > 1e-12)
+        ins = E.ler_dado("instrumentos").filter(pl.col("classe") != "UNT").select("instrumento_id", "company_id", "classe", "ticker", "primeiro_pregao", "ultimo_pregao")
+        rd = E.ler_dado("retorno_diario", columns=["instrumento_id", "data", "fechamento", "razao_evento", "ret_patrimonio", "valor_direitos_subscricao_por_acao", "subscricoes_no_dia",
+                                                   "ret_com_direitos", "company_id", "classe", "ticker", "marca_ret"])
+        cap = E.ler_dado("capitalizacao_documental", columns=["company_id", "ano_mes", "finalidade", "me_documental"]).filter(pl.col("finalidade") == "mensal").drop("finalidade")
+        bars = rd.select("instrumento_id", "data", "fechamento", "razao_evento", "marca_ret").sort("instrumento_id", "data").with_columns(
+            pl.col("data").shift().over("instrumento_id").alias("data_anterior"), pl.col("fechamento").shift().over("instrumento_id").alias("fechamento_anterior"))
+
+        # ---------------- T1.5 ----------------
+        # razão COMPOSTA por empresa, classe e data ex (eventos simultâneos: ex.: CASH3 2023, grupamento 100:1 e desdobramento 10:1 = 0,1)
+        comp = E.ler_dado("eventos_composicao").filter(pl.col("classe") != "UNT", (pl.col("razao_composta") - 1).abs() > 1e-12).select(
+            pl.concat_str([pl.col("company_id"), pl.lit("|"), pl.col("classe"), pl.lit("|"), pl.col("data_ex").cast(pl.String)]).alias("evento_id"), "company_id",
+            pl.col("classe").alias("classe_evento"), "data_ex", pl.col("razao_composta").alias("razao"), pl.col("rotulos").alias("label"), "fontes")
+        bars = bars.with_columns((pl.col("fechamento") / pl.col("fechamento_anterior")).log().alias("_s"))
+        pares = comp.join(ins, on="company_id", how="inner")
+        pares = pares.sort("data_ex").join_asof(bars.rename({"data": "d0"}).sort("d0"), left_on="data_ex", right_on="d0", by="instrumento_id", strategy="forward")
+        pares = pares.filter(pl.col("d0").is_not_null(), (pl.col("d0") - pl.col("data_ex")).dt.total_days() <= JANELA, pl.col("data_anterior").is_not_null())
+        lr = pl.col("razao").log()
+        # janela [data ex − 10, d0 + 10]: pregão em que o fator igual à razão foi aplicado (diário) e pregão de salto mais compatível com o evento
+        jan = pares.select("evento_id", "instrumento_id", "data_ex", "d0", "razao").join(
+            bars.select("instrumento_id", pl.col("data").alias("_d"), pl.col("razao_evento").alias("_rz"), "_s"), on="instrumento_id", how="inner").filter(
+            (pl.col("_d") >= pl.col("data_ex") - pl.duration(days=10)), (pl.col("_d") <= pl.col("d0") + pl.duration(days=10)))
+        # mesmo evento: fator a menos de 1% da razão (FRE x diário: 0,100003 x 0,099999; R5 'confirma' mantém a razão inferida a menos de 1%)
+        jan = jan.with_columns(((pl.col("_rz") / pl.col("razao")).log().abs() < 0.01).fill_null(False).alias("_ap"), (pl.col("_s") + lr).abs().alias("_dist"))
+        ap = jan.filter(pl.col("_ap")).sort("_d").group_by("evento_id", "instrumento_id").agg(pl.col("_d").first().alias("data_fator_aplicado"), pl.col("_s").first().alias("salto_log_no_fator"))
+        mel = jan.filter(pl.col("_s").is_not_null()).sort("_dist", "_d").group_by("evento_id", "instrumento_id").agg(pl.col("_d").first().alias("data_salto_mais_compativel"),
+                                                                                                                    pl.col("_s").first().alias("salto_log_mais_compativel"))
+        pares = pares.join(ap, on=["evento_id", "instrumento_id"], how="left").join(mel, on=["evento_id", "instrumento_id"], how="left")
+        s0 = pl.col("_s")
+        cmp = lambda c: ((pl.col(c) + lr).abs() < pl.col(c).abs()).fill_null(False)
+        mes = lambda c: pl.col(c).dt.strftime("%Y-%m")
+        pares = pares.with_columns(s0.alias("salto_log_no_primeiro_negocio"), (-lr).alias("salto_log_esperado"),
+                                   pl.when(pl.col("classe") == pl.col("classe_evento")).then(pl.lit("mesma_classe")).otherwise(pl.lit("outra_classe")).alias("relacao"),
+                                   pl.when(lr.abs() < 0.01).then(pl.lit("razao_pequena_inconclusiva"))
+                                   .when(pl.col("data_fator_aplicado").is_not_null() & cmp("salto_log_no_fator")).then(pl.lit("coberto"))
+                                   # negócio anterior a mais de 30 dias da data ex: o salto mistura outros eventos e anos de mercado (ex.: SNSY3 2016 -> 2020)
+                                   .when((pl.col("data_ex") - pl.col("data_anterior")).dt.total_days() > JANELA).then(pl.lit("intervalo_longo_inconclusivo"))
+                                   # bonificação em ação de OUTRA classe ao titular desta: tratada como entrega de ativo (bonificacoes_outro_papel), não como fator
+                                   .when(pl.col("marca_ret").fill_null("").str.starts_with("distribuicao_em_outro_ativo")).then(pl.lit("coberto_como_entrega_de_outro_papel"))
+                                   .when(pl.col("data_fator_aplicado").is_not_null() & cmp("salto_log_mais_compativel") & (mes("data_salto_mais_compativel") == mes("data_fator_aplicado")))
+                                   .then(pl.lit("coberto_salto_em_outro_pregao_mesmo_mes"))
+                                   .when(pl.col("data_fator_aplicado").is_not_null() & cmp("salto_log_mais_compativel")).then(pl.lit("coberto_salto_em_outro_pregao_outro_mes"))
+                                   .when(pl.col("data_fator_aplicado").is_not_null()).then(pl.lit("coberto_sem_salto_compativel"))
+                                   .when(((s0 + lr).abs() < s0.abs()).fill_null(False)).then(pl.lit("salto_compativel_com_evento_nao_aplicado"))
+                                   .otherwise(pl.lit("sem_salto_compativel")).alias("situacao"),
+                                   (pl.col("d0").dt.offset_by("-1mo")).dt.strftime("%Y-%m").alias("_mes_exp"))
+        pares = pares.join(cap.rename({"ano_mes": "_mes_exp", "me_documental": "me_empresa_mes_anterior"}), on=["company_id", "_mes_exp"], how="left").drop("_mes_exp")
+        aud = pares.select("evento_id", "company_id", "classe_evento", "label", "fontes", "data_ex", "razao", "instrumento_id", "ticker", "classe", "relacao", "data_anterior", "d0",
+                           "fechamento_anterior", "fechamento", "razao_evento", "data_fator_aplicado", "salto_log_no_fator", "data_salto_mais_compativel", "salto_log_mais_compativel",
+                           "salto_log_no_primeiro_negocio", "salto_log_esperado", "situacao", "me_empresa_mes_anterior").rename(
+            {"d0": "data_primeiro_negocio", "razao_evento": "fator_no_primeiro_negocio"}).sort("company_id", "data_ex", "instrumento_id")
+        E.gravar(aud, "auditoria_eventos_multiclasse")
+
+        # ---------------- T1.6 direitos em outras classes ----------------
+        sb = E.ler_dado("subscricoes_direitos").select("company_id", pl.col("classe").alias("classe_sub"), "data_com", "fonte_termos")
+        dsub = sb.join(ins, on="company_id", how="inner").filter(pl.col("classe") != pl.col("classe_sub"))
+        tem = sb.select("company_id", pl.col("classe_sub").alias("classe"), pl.col("data_com").alias("_dc"))
+        dsub = dsub.join(tem, on=["company_id", "classe"], how="left").with_columns(((pl.col("_dc") - pl.col("data_com")).dt.total_days().abs() <= 5).fill_null(False).alias("_tem"))
+        dsub = dsub.group_by("company_id", "classe_sub", "data_com", "fonte_termos", "instrumento_id", "ticker", "classe").agg(pl.col("_tem").any().alias("outra_classe_tem_subscricao"))
+        neg = bars.select("instrumento_id", pl.col("data").alias("_d"))
+        perto = dsub.join(neg, on="instrumento_id", how="inner").filter((pl.col("_d") - pl.col("data_com")).dt.total_days().abs() <= 10).select("instrumento_id", "data_com").unique()
+        dsub = dsub.join(perto.with_columns(pl.lit(True).alias("negociada_em_10_dias")), on=["instrumento_id", "data_com"], how="left").with_columns(pl.col("negociada_em_10_dias").fill_null(False))
+        E.gravar(dsub.filter(~pl.col("outra_classe_tem_subscricao"), pl.col("negociada_em_10_dias")).sort("company_id", "data_com", "ticker"), "auditoria_direitos_multiclasse")
+
+        # ---------------- T3.3 ----------------
+        da = E.ler_dado("distribuicoes_ativos").select("company_id", "classe", "data_com", "data_ex", "ativo_ticker", "regra_preco", "fonte", "data_preco_ativo", "valor_ativo_por_acao")
+        cal = E.ler_dado("calendario_pregoes").select("data").sort("data").with_row_index("_i").with_columns(pl.col("_i").cast(pl.Int64))   # v2.12 (A4): com sinal
+        # v2.12 (A4): só o instrumento VIGENTE na data ex recebe a entrega (ATOM3 x FICT3, dez/2024)
+        x = da.join(ins.select("instrumento_id", "company_id", "classe", "ticker", "primeiro_pregao", "ultimo_pregao"), on=["company_id", "classe"], how="inner").filter(
+            pl.col("primeiro_pregao") <= pl.col("data_ex"), pl.col("data_ex") <= pl.col("ultimo_pregao")).drop("primeiro_pregao", "ultimo_pregao").sort("data_ex")
+        x = x.join_asof(bars.select("instrumento_id", pl.col("data").alias("pregao_ex_origem")).sort("pregao_ex_origem"), left_on="data_ex", right_on="pregao_ex_origem", by="instrumento_id",
+                        strategy="forward").filter(pl.col("pregao_ex_origem").is_not_null(), (pl.col("pregao_ex_origem") - pl.col("data_ex")).dt.total_days() <= JANELA)
+        x = x.with_columns(pl.col("data_preco_ativo").cast(pl.Date))
+        x = x.join(cal.rename({"data": "pregao_ex_origem", "_i": "_i0"}), on="pregao_ex_origem", how="left").join(cal.rename({"data": "data_preco_ativo", "_i": "_i1"}), on="data_preco_ativo", how="left")
+        x = x.with_columns((pl.col("_i1") - pl.col("_i0")).alias("pregoes_de_mercado_entre_ex_e_preco"),
+                           (pl.col("data_preco_ativo") > pl.col("pregao_ex_origem")).alias("preco_depois_do_pregao_ex"),
+                           (pl.col("data_preco_ativo") < pl.col("pregao_ex_origem")).alias("preco_antes_do_pregao_ex_da_origem"),
+                           (pl.col("data_preco_ativo").dt.strftime("%Y-%m") != pl.col("pregao_ex_origem").dt.strftime("%Y-%m")).alias("cruza_mes")).drop("_i0", "_i1")
+        x = x.with_columns(pl.when(pl.col("data_preco_ativo").is_null()).then(pl.lit("sem_preco_observavel"))
+                           .when(pl.col("preco_depois_do_pregao_ex") & pl.col("cruza_mes")).then(pl.lit("depois_do_ex_em_outro_mes"))
+                           .when(pl.col("preco_depois_do_pregao_ex")).then(pl.lit("depois_do_ex_no_mesmo_mes"))
+                           .when(pl.col("preco_antes_do_pregao_ex_da_origem")).then(pl.lit("antes_do_pregao_ex_da_origem (origem sem negócio no dia ex)"))
+                           .otherwise(pl.lit("contemporaneo")).alias("momento_da_valoracao"))
+        x = x.with_columns(pl.when(pl.col("regra_preco") == "dinheiro_documentado").then(pl.lit("dinheiro_documentado")).otherwise(pl.col("momento_da_valoracao")).alias("momento_da_valoracao"))
+        E.gravar(x.sort("data_ex", "ticker"), "entregas_momento_valoracao")
+
+        # ---------------- T4.3 ----------------
+        arq = FONTES / "recuperacoes_v211" / "direitos" / "subscricoes_retificadas_v211.csv"
+        rt = E.ler_csv(arq, infer_schema_length=0) if arq.exists() else pl.DataFrame(schema={"ticker": pl.String})
+        linhas = []
+        sd = E.ler_dado("subscricoes_direitos")
+        tk = ins.select("ticker", "company_id", "classe", "instrumento_id")
+        rm = E.ler_dado("retorno_mensal", columns=["instrumento_raiz", "ano_mes", "ret_m_com_direitos", "ret_m_patrimonio"])
+        for r in rt.iter_rows(named=True):
+            t = tk.filter(pl.col("ticker") == r["ticker"])
+            dc = pl.Series([r["data_com"]]).str.to_date()[0]
+            dx = pl.Series([r["data_ex"]]).str.to_date()[0]
+            base = {**r, "valor_direito_original": None, "valor_direito_posterior": None, "termo_contemporaneo": None, "termo_retrospectivo": None, "valor_usado_na_base": None,
+                    "ret_dia_com_direitos_retrospectivo": None, "ret_dia_com_direitos_contemporaneo": None, "mes": None, "ret_m_com_direitos_retrospectivo": None,
+                    "ret_m_com_direitos_contemporaneo": None, "efeito": None}
+            if r["objeto_retificado"] != "razao" or t.height == 0:
+                linhas.append({**base, "efeito": "sem efeito no cálculo (" + r["objeto_retificado"] + ")"})
+                continue
+            cid, cl, iid = t["company_id"][0], t["classe"][0], t["instrumento_id"][-1]
+            s_ = sd.filter(pl.col("company_id") == cid, pl.col("classe") == cl, (pl.col("data_com") - dc).dt.total_days().abs() <= 5)
+            if s_.height == 0 or s_["preco_ex"][0] is None:
+                linhas.append({**base, "efeito": "subscrição não encontrada na base ou sem preço ex"})
+                continue
+            pex, ps = s_["preco_ex"][0], s_["preco_subscricao"][0]
+            vo, vp = float(r["termo_original"]) * max(pex - ps, 0.0), float(r["termo_posterior"]) * max(pex - ps, 0.0)
+            pub_o = pl.Series([r["data_pub_original"]]).str.to_date()[0]
+            pub_p = pl.Series([r["data_pub_posterior"]]).str.to_date()[0]
+            contemp = r["termo_posterior"] if pub_p <= dx else (r["termo_original"] if pub_o is not None and pub_o <= dx else None)
+            vc = None if contemp is None else float(contemp) * max(pex - ps, 0.0)
+            dd = rd.filter(pl.col("instrumento_id") == iid, pl.col("subscricoes_no_dia") > 0, (pl.col("data") - dc).dt.total_days().is_between(0, 40)).sort("data")
+            if dd.height == 0:
+                linhas.append({**base, "valor_direito_original": vo, "valor_direito_posterior": vp, "termo_contemporaneo": contemp, "termo_retrospectivo": r["termo_posterior"],
+                               "efeito": "dia da subscrição não encontrado no diário"})
+                continue
+            dia = dd.row(0, named=True)
+            ant = bars.filter(pl.col("instrumento_id") == iid, pl.col("data") == dia["data"])["fechamento_anterior"][0]
+            usado = dia["valor_direitos_subscricao_por_acao"]
+            rr_ = dia["ret_com_direitos"]
+            rc_ = None if (rr_ is None or vc is None or usado is None) else rr_ + (vc - usado) / ant
+            mes = dia["data"].strftime("%Y-%m")
+            m_ = rm.filter(pl.col("instrumento_raiz") == iid, pl.col("ano_mes") == mes)
+            mr = m_["ret_m_com_direitos"][0] if m_.height else None
+            mc = None if (mr is None or rc_ is None or rr_ is None) else (1 + mr) * (1 + rc_) / (1 + rr_) - 1
+            linhas.append({**base, "valor_direito_original": vo, "valor_direito_posterior": vp, "termo_contemporaneo": contemp, "termo_retrospectivo": r["termo_posterior"], "valor_usado_na_base": usado,
+                           "ret_dia_com_direitos_retrospectivo": rr_, "ret_dia_com_direitos_contemporaneo": rc_, "mes": mes, "ret_m_com_direitos_retrospectivo": mr, "ret_m_com_direitos_contemporaneo": mc,
+                           "efeito": "valor teórico zero nos dois termos (preço ex abaixo do de subscrição)" if vo == 0 and vp == 0 else "difere entre contemporâneo e retrospectivo"})
+        E.gravar(pl.DataFrame(linhas, infer_schema_length=None) if linhas else pl.DataFrame(schema={"ticker": pl.String}), "subscricoes_retificadas")
+
+        # ---------------- T2.5 ----------------
+        pa = E.ler_dado("ff3_painel_acoes")
+        cols_p = [c for c in ("company_id", "ano_mes", "ticker", "portfolio_principal", "peso_documental", "d", "ref_ON", "ref_PN", "pub_ON", "pub_PN", "quantidade_comprovada_completa") if c in pa.columns]
+        pend = pa.filter(pl.col("portfolio_principal").is_not_null()).select(cols_p).filter(pl.col("peso_documental").is_null() | ~pl.col("quantidade_comprovada_completa").fill_null(True))
+        pend = pend.with_columns(pl.min_horizontal("ref_ON", "ref_PN").alias("ancora_ref"),
+                                 pl.when(pl.col("peso_documental").is_null()).then(pl.lit("peso_documental_ausente")).otherwise(pl.lit("movimento_nao_comprovado_na_data")).alias("pendencia"))
+        # documentos do emissor no acervo de buscas (nome: PREFIXO_AAAA-MM-DD_Tipo_protocolo), por prefixo de ticker
+        docs = []
+        for p in sorted(FONTES.glob("recuperacoes_*/**/docs/**/*")):
+            m = re.match(r"^([A-Z]{4})[A-Z0-9]*_(\d{4}-\d{2}-\d{2})_([A-Za-z]+)", p.name)
+            if p.is_file() and m:
+                docs.append({"prefixo": m.group(1), "data_doc": m.group(2), "tipo_doc_arquivo": m.group(3), "arquivo_doc": str(p.relative_to(FONTES)).replace("\\", "/")})
+        dk = pl.DataFrame(docs, schema={"prefixo": pl.String, "data_doc": pl.String, "tipo_doc_arquivo": pl.String, "arquivo_doc": pl.String}).with_columns(pl.col("data_doc").str.to_date()).unique()
+        pend = pend.with_columns(pl.col("ticker").str.slice(0, 4).alias("prefixo"))
+        jj = pend.select("company_id", "ano_mes", "prefixo", "ancora_ref", "d").join(dk, on="prefixo", how="inner").filter(
+            pl.col("data_doc") > pl.col("ancora_ref").fill_null(pl.date(1900, 1, 1)), pl.col("data_doc") <= pl.col("d"))
+        ev_ = jj.group_by("company_id", "ano_mes").agg(pl.col("arquivo_doc").sort().str.join(" | ").alias("documentos_arquivados_no_intervalo"),
+                                                       pl.col("tipo_doc_arquivo").is_in(["ITR", "DFP"]).any().alias("_estruturado"))
+        pend = pend.join(ev_, on=["company_id", "ano_mes"], how="left").with_columns(
+            pl.when(pl.col("documentos_arquivados_no_intervalo").is_null()).then(pl.lit("sem_fonte_arquivada"))
+            .when(pl.col("_estruturado").fill_null(False)).then(pl.lit("evidencia_arquivada_estruturada_ja_integrada_T2_1"))
+            .otherwise(pl.lit("evidencia_arquivada_nao_estruturada")).alias("situacao_da_evidencia")).drop("_estruturado", "prefixo")
+        E.gravar(pend.sort("company_id", "ano_mes"), "pendencias_quantidade_por_evidencia")
+
+        # ---------------- T2.3: efeito dos documentos de quantidade integrados nos pesos 2x3, nas carteiras e nos fatores próprios (versão anterior x atual) ----------------
+        # v2.12 (Q4): TODAS as mudanças de peso da 2x3 principal por chave; a coluna empresa_com_documento_integrado marca as empresas com ITR/DFP ou documento curado incluído
+        cias = E.ler_dado("acoes_docs_arquivados").filter(pl.col("decisao").str.starts_with("incluido"))["company_id"].drop_nulls().unique()
+        k2 = ["company_id", "ano_mes"]
+        w0 = E.ler_anterior("ff3_painel_acoes").filter(pl.col("portfolio_principal").is_not_null()).select(*k2, pl.col("portfolio_principal").alias("carteira_anterior"), pl.col("w").alias("w_anterior"))
+        w1 = pa.filter(pl.col("portfolio_principal").is_not_null()).select(*k2, "ticker", pl.col("portfolio_principal").alias("carteira_atual"), pl.col("w").alias("w_atual"))
+        dw = w1.join(w0, on=k2, how="full", coalesce=True).with_columns(pl.col("company_id").is_in(cias.implode()).alias("empresa_com_documento_integrado"))
+        dw = dw.filter(((pl.col("w_atual") / pl.col("w_anterior")).log().abs() > 1e-9).fill_null(True) & (pl.col("w_atual").is_not_null() | pl.col("w_anterior").is_not_null()))
+        cm0 = E.ler_anterior("ff3_carteiras_mensais").filter(pl.col("variante") == "principal").select("ano_mes", "portfolio", pl.col("ret_vw_conhecidas").alias("ret_vw_anterior"))
+        cm1 = E.ler_dado("ff3_carteiras_mensais").filter(pl.col("variante") == "principal").select("ano_mes", "portfolio", pl.col("ret_vw_conhecidas").alias("ret_vw_atual"))
+        dw = dw.join(cm1.rename({"portfolio": "carteira_atual"}), on=["ano_mes", "carteira_atual"], how="left").join(
+            cm0.rename({"portfolio": "carteira_atual"}), on=["ano_mes", "carteira_atual"], how="left")
+        f0 = E.ler_anterior("ff3_fatores_replicados").filter(pl.col("variante") == "principal", pl.col("ponderacao") == "vw").select("ano_mes", pl.col("SMB_v25").alias("SMB_anterior"), pl.col("HML_v25").alias("HML_anterior"))
+        f1 = E.ler_dado("ff3_fatores_replicados").filter(pl.col("variante") == "principal", pl.col("ponderacao") == "vw").select("ano_mes", pl.col("SMB_v25").alias("SMB_atual"), pl.col("HML_v25").alias("HML_atual"))
+        dw = dw.join(f1, on="ano_mes", how="left").join(f0, on="ano_mes", how="left").sort("company_id", "ano_mes")
+        E.gravar(dw, "efeito_quantidades_integradas")
+
+        with pl.Config(tbl_rows=30, tbl_width_chars=200):
+            print("T1.5:", aud.group_by("relacao", "situacao").len().sort("relacao", "situacao"))
+            print("T1.6 direitos multiclasse a verificar:", dsub.filter(~pl.col("outra_classe_tem_subscricao"), pl.col("negociada_em_10_dias")).height)
+            print("T3.3:", x["momento_da_valoracao"].value_counts().sort("momento_da_valoracao"))
+            print("T4.3:", len(linhas), "| T2.5:", pend["situacao_da_evidencia"].value_counts().to_dicts())
+
+
+if __name__ == "__main__":
+    main()

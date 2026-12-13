@@ -1,0 +1,239 @@
+"""e09: CAPM x FF3 nas MESMAS observações, com o NEFIN (composto) como referência externa; fatores próprios só como comparação.
+
+Para cada especificação do painel e amostra, regride o retorno em excesso (Rf do NEFIN) de cada uma das seis carteiras 2x3 em (a) CAPM: Mkt do NEFIN; (b) FF3: Mkt, SMB e HML do NEFIN. A amostra é a
+mesma nos dois modelos (meses com as seis carteiras e os fatores NEFIN). Nenhuma amostra ou janela é escolhida pelos resultados; as amostras de sensibilidade são as do e08 (a de cobertura
+com peso diagnóstico é posterior à análise inicial e vem identificada).
+
+GRS (Gibbons-Ross-Shanken, 1989), fórmula exata usada aqui:
+    F = ((T - N - K) / N) * (a' S^-1 a) / (1 + m' O^-1 m),   F ~ F(N, T - N - K)
+  a = interceptos (N=6 carteiras), S = (1/T) E'E  (covariância MLE dos resíduos, dividida por T), m = média dos K fatores, O = (1/T) sum (f_t - m)(f_t - m)'  (MLE, dividida por T).
+  Hipóteses: erros normais, independentes no tempo e homocedásticos, com a mesma matriz S nas carteiras; fatores e carteiras observados sem erro; T > N + K. Confirmada por identidade independente
+  F = ((T - N - K) / N) * (|S0| / |S| - 1), com S0 = covariância MLE dos resíduos do modelo SEM interceptos (precisão numérica 1e-9, registrada). A v2.2 usava S com divisor (T-K-1) e O com divisor
+  (T-1); a diferença (fator T/(T-1) no denominador e no numerador conforme o caso) fica gravada em grs_v22_formula_antiga para quantificar o efeito.
+HAC (Newey-West, Bartlett, lag 4) para os t de cada coeficiente. Lacunas temporais: nas amostras com meses faltando, o produto e_t e_(t-l) só entra se os meses t e t-l estão EXATAMENTE l meses
+  de calendário distantes (pares separados por lacuna são omitidos, com os pesos de Bartlett de l); em amostra contígua coincide com o NW padrão. O estimador omitindo pares pode não ser
+  semidefinido positivo; a variância é calculada e, se negativa, o t fica nulo e marcado.
+TESTE CONJUNTO DOS ALFAS ROBUSTO À DEPENDÊNCIA TEMPORAL (acrescentado na v2.4; método e parâmetros pré-registrados em PLANO_V2_4.md antes da reestimação):
+  W = a' V^-1 a ~ qui-quadrado(N) assintótico, com V = bloco dos interceptos da covariância CONJUNTA HAC dos coeficientes das N equações:
+  Cov(b_i, b_j) = A^-1 S_ij A^-1, A = Z'Z, S_ij = sum_t z_t z_t' e_it e_jt + sum_{l=1..4} (1 - l/5) sum_t [z_t z_(t-l)' e_it e_j,t-l + z_(t-l) z_t' e_i,t-l e_jt],
+  só com pares (t, t-l) exatamente l meses de calendário distantes (mesma omissão de lacunas do HAC univariado). Checagem independente: com S_ij = s_ij Z'Z (homocedástico, sem defasagens)
+  o mesmo código dá W_homo e (T-N-K)/(N T) * W_homo = F da GRS (gravado em wald_homo_vs_grs_dif).
+Fatores próprios (SMB_v25, HML_v25, das mesmas seis carteiras): regredir as seis carteiras neles tem DEPENDÊNCIA MECÂNICA (carteiras dependentes e fatores são combinações lineares delas);
+  R2 e alfas dessa regressão não são evidência e ficam em tabela separada rotulada.
+Saídas (dados/): capm_ff3_regressoes, capm_ff3_resumo, fatores_proprios_x_nefin, fatores_proprios_regressao_mecanica, grs_v22_formula_antiga
+"""
+import math
+
+import numpy as np
+import polars as pl
+
+from comum import Etapa
+
+N6 = ["SL", "SM", "SH", "BL", "BM", "BH"]
+LAG = 4
+ESPECS = ["principal_vw", "principal_ew", "nefin_vw", "semfiltro_vw", "serie_retrospectiva_vw"]
+
+
+def idx_mes(am):
+    return int(am[:4]) * 12 + int(am[5:7])
+
+
+def ols_hac(y, X, meses, lag=LAG):
+    """OLS com NW calendário-consciente. Retorna b, ep, r2, r2a, e, n_pares_omitidos, var_negativa."""
+    n, k = X.shape
+    inv = np.linalg.inv(X.T @ X)
+    b = inv @ X.T @ y
+    e = y - X @ b
+    xe = X * e[:, None]
+    S = xe.T @ xe
+    pos = {m: i for i, m in enumerate(meses)}
+    omit = 0
+    for l in range(1, lag + 1):
+        w = 1 - l / (lag + 1)
+        G = np.zeros((k, k))
+        for i, m in enumerate(meses):
+            j = pos.get(m - l)
+            if j is None:
+                omit += 1
+                continue
+            G += np.outer(xe[i], xe[j])
+        S += w * (G + G.T)
+    V = inv @ S @ inv
+    dv = np.diag(V)
+    neg = bool((dv <= 0).any())
+    se = np.sqrt(np.where(dv > 0, dv, np.nan))
+    r2 = 1 - (e @ e) / (((y - y.mean()) ** 2).sum())
+    r2a = 1 - (1 - r2) * (n - 1) / (n - k)
+    return b, se, float(r2), float(r2a), e, omit, neg
+
+
+def _betacf(a, b, x):
+    tiny = 1e-300
+    qab, qap, qam = a + b, a + 1, a - 1
+    c, d = 1.0, 1 - qab * x / qap
+    d = tiny if abs(d) < tiny else d
+    d = 1 / d
+    h = d
+    for m in range(1, 400):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1 + aa * d
+        d = tiny if abs(d) < tiny else d
+        c = 1 + aa / c
+        c = tiny if abs(c) < tiny else c
+        d = 1 / d
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1 + aa * d
+        d = tiny if abs(d) < tiny else d
+        c = 1 + aa / c
+        c = tiny if abs(c) < tiny else c
+        d = 1 / d
+        de = d * c
+        h *= de
+        if abs(de - 1) < 3e-16:
+            break
+    return h
+
+
+def betainc(a, b, x):
+    if x <= 0:
+        return 0.0
+    if x >= 1:
+        return 1.0
+    bt = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x))
+    return bt * _betacf(a, b, x) / a if x < (a + 1) / (a + b + 2) else 1 - bt * _betacf(b, a, 1 - x) / b
+
+
+def p_f(F, d1, d2):
+    return 1 - betainc(d1 / 2, d2 / 2, d1 * F / (d1 * F + d2))
+
+
+def grs(Y, X):
+    """GRS exato (MLE) + checagem por determinantes + fórmula antiga da v2.2. Retorna dict."""
+    T, N = Y.shape
+    K = X.shape[1]
+    Z = np.column_stack([np.ones(T), X])
+    B = np.linalg.inv(Z.T @ Z) @ Z.T @ Y
+    Eu = Y - Z @ B
+    S = Eu.T @ Eu / T
+    a = B[0]
+    mu = X.mean(axis=0)
+    Xc = X - mu
+    O = np.atleast_2d(Xc.T @ Xc / T)
+    q = a @ np.linalg.inv(S) @ a
+    F = ((T - N - K) / N) * q / (1 + mu @ np.linalg.inv(O) @ mu)
+    # identidade por determinantes: modelo restrito sem intercepto
+    Br = np.linalg.inv(X.T @ X) @ X.T @ Y
+    Er = Y - X @ Br
+    S0 = Er.T @ Er / T
+    F2 = ((T - N - K) / N) * (np.linalg.det(S0) / np.linalg.det(S) - 1)
+    # fórmula antiga (v2.2)
+    Su = Eu.T @ Eu / (T - K - 1)
+    Om = np.atleast_2d(np.cov(X.T, ddof=1))
+    qa = a @ np.linalg.inv(Su) @ a
+    Fold = (T / N) * ((T - N - K) / (T - K - 1)) * qa / (1 + mu @ np.linalg.inv(Om) @ mu)
+    return {"F": float(F), "p": float(p_f(F, N, T - N - K)), "F_checagem_determinantes": float(F2), "dif_checagem": float(abs(F - F2)), "media_abs_alfa": float(np.mean(np.abs(a))),
+            "F_formula_v22": float(Fold), "p_formula_v22": float(p_f(Fold, N, T - N - K)), "T": T, "N": N, "K": K}
+
+
+def wald_hac(Y, F, meses, lag=LAG, homo=False):
+    """Wald conjunto dos N interceptos com covariância conjunta HAC (Bartlett, lag), pares separados por lacuna omitidos. homo=True: covariância homocedástica sem defasagens (checagem)."""
+    T, N = Y.shape
+    Z = np.column_stack([np.ones(T), F])
+    A = Z.T @ Z
+    Ai = np.linalg.inv(A)
+    B = Ai @ Z.T @ Y
+    E_ = Y - Z @ B
+    a = B[0]
+    V = np.zeros((N, N))
+    pos = {m: i for i, m in enumerate(meses)}
+    if homo:
+        Sg = E_.T @ E_ / T
+        for i in range(N):
+            for j in range(N):
+                V[i, j] = (Ai @ (Sg[i, j] * A) @ Ai)[0, 0]
+    else:
+        pares = {l: [(t, pos[m - l]) for t, m in enumerate(meses) if (m - l) in pos] for l in range(1, lag + 1)}
+        for i in range(N):
+            for j in range(i, N):
+                zi, zj = Z * E_[:, [i]], Z * E_[:, [j]]
+                S = zi.T @ zj
+                for l in range(1, lag + 1):
+                    w = 1 - l / (lag + 1)
+                    if not pares[l]:
+                        continue
+                    t1 = np.array([x[0] for x in pares[l]])
+                    t0 = np.array([x[1] for x in pares[l]])
+                    S += w * (zi[t1].T @ zj[t0] + zi[t0].T @ zj[t1])
+                V[i, j] = V[j, i] = (Ai @ S @ Ai)[0, 0]
+    W = float(a @ np.linalg.solve(V, a))
+    # sobrevivência da qui-quadrado com N par (N = 6): exp(-x/2) * soma_{k<N/2} (x/2)^k / k!
+    p = math.exp(-W / 2) * sum((W / 2) ** k / math.factorial(k) for k in range(N // 2)) if N % 2 == 0 else float("nan")
+    return W, p
+
+
+def main():
+    with Etapa(__file__) as E:
+        amostras = {"todos_os_meses": ("painel_estimacao", False), "so_meses_completos": ("painel_estimacao_sens_completo", False), "so_cobertura_95": ("painel_estimacao_sens_cobertura_95", False),
+                    "so_cobertura_95_diag": ("painel_estimacao_sens_cobertura_95_diag", True)}
+        reg, resumo, fp, mec, antiga = [], [], [], [], []
+        for nome_am, (arq, posterior) in amostras.items():
+            pn = E.ler_dado(arq)
+            for esp in ESPECS:
+                d = pn.filter(pl.col("especificacao") == esp, pl.col("seis_retornos_disponiveis"), pl.col("fatores_nefin_disponiveis")).sort("ano_mes")
+                if d.height < 24:
+                    continue
+                meses = [idx_mes(x) for x in d["ano_mes"].to_list()]
+                lacunas = sum(1 for i in range(1, len(meses)) if meses[i] - meses[i - 1] > 1)
+                Y = np.column_stack([d[f"exc_{n}"].to_numpy() for n in N6])
+                mkt = d["Mkt_nefin"].to_numpy()
+                ff = np.column_stack([mkt, d["SMB_nefin"].to_numpy(), d["HML_nefin"].to_numpy()])
+                for nome_mod, F_ in (("CAPM", mkt[:, None]), ("FF3", ff)):
+                    g = grs(Y, F_)
+                    W, pW = wald_hac(Y, F_, meses)
+                    Wh, _ = wald_hac(Y, F_, meses, homo=True)
+                    T_, K_ = Y.shape[0], F_.shape[1]
+                    chk = abs((T_ - 6 - K_) / (6 * T_) * Wh - g["F"])
+                    r2as, omit_tot, neg_any = [], 0, False
+                    for j, n in enumerate(N6):
+                        X = np.column_stack([np.ones(len(mkt)), F_])
+                        b, se, r2, r2a, _, omit, neg = ols_hac(Y[:, j], X, meses)
+                        r2as.append(r2a)
+                        omit_tot += omit
+                        neg_any |= neg
+                        row = {"amostra": nome_am, "posterior_a_analise_inicial": posterior, "especificacao": esp, "modelo": nome_mod, "carteira": n, "meses": d.height, "alfa": float(b[0]), "alfa_t_hac": float(b[0] / se[0]),
+                               "beta_mkt": float(b[1]), "t_mkt": float(b[1] / se[1]), "r2": r2, "r2_ajustado": r2a, "pares_omitidos_por_lacuna": omit, "variancia_hac_nao_positiva": neg}
+                        if nome_mod == "FF3":
+                            row.update({"beta_smb": float(b[2]), "t_smb": float(b[2] / se[2]), "beta_hml": float(b[3]), "t_hml": float(b[3] / se[3])})
+                        reg.append(row)
+                    resumo.append({"amostra": nome_am, "posterior_a_analise_inicial": posterior, "especificacao": esp, "modelo": nome_mod, "meses": d.height, "lacunas_temporais": lacunas, "GRS_F": g["F"], "GRS_gl1": g["N"], "GRS_gl2": g["T"] - g["N"] - g["K"],
+                                   "GRS_p_valor": g["p"], "GRS_checagem_determinantes_dif": g["dif_checagem"], "wald_hac_conjunto": W, "wald_hac_gl": 6, "wald_hac_p_valor": pW,
+                                   "wald_hac_acrescentado_na_v2_5": True, "wald_homo_vs_grs_dif": chk, "media_abs_alfa": g["media_abs_alfa"], "r2_ajustado_medio": float(np.mean(r2as)), "pares_hac_omitidos": omit_tot,
+                                   "hac_variancia_nao_positiva": neg_any, "cobertura_posicoes_media": float(d["cobertura_posicoes_min"].mean()), "cobertura_posicoes_min": float(d["cobertura_posicoes_min"].min())})
+                    antiga.append({"amostra": nome_am, "especificacao": esp, "modelo": nome_mod, "meses": d.height, "GRS_F_exata": g["F"], "GRS_F_formula_v22": g["F_formula_v22"], "GRS_p_exata": g["p"], "GRS_p_formula_v22": g["p_formula_v22"]})
+                if nome_am == "todos_os_meses" and "SMB_v25" in d.columns:
+                    for f in ("SMB", "HML"):
+                        x, y = d[f"{f}_nefin"].to_numpy(), d[f"{f}_v25"].to_numpy()
+                        b, se, r2, r2a, _, omit, neg = ols_hac(y, np.column_stack([np.ones(len(x)), x]), meses)
+                        fp.append({"especificacao": esp, "fator": f, "meses": d.height, "corr": float(np.corrcoef(x, y)[0, 1]), "alfa": float(b[0]), "alfa_t_hac": float(b[0] / se[0]), "beta": float(b[1]), "t_beta": float(b[1] / se[1]), "r2": r2,
+                                   "media_proprio": float(y.mean()), "media_nefin": float(x.mean())})
+                    Xm = np.column_stack([np.ones(len(mkt)), mkt, d["SMB_v25"].to_numpy(), d["HML_v25"].to_numpy()])
+                    for j, n in enumerate(N6):
+                        b, se, r2, r2a, _, omit, neg = ols_hac(Y[:, j], Xm, meses)
+                        mec.append({"especificacao": esp, "carteira": n, "meses": d.height, "alfa": float(b[0]), "alfa_t_hac": float(b[0] / se[0]), "r2": r2,
+                                    "aviso": "DEPENDÊNCIA MECÂNICA: os fatores próprios são combinações das seis carteiras dependentes; não é evidência"})
+        E.gravar(pl.DataFrame(reg, infer_schema_length=None), "capm_ff3_regressoes")
+        E.gravar(pl.DataFrame(resumo, infer_schema_length=None), "capm_ff3_resumo")
+        E.gravar(pl.DataFrame(fp, infer_schema_length=None), "fatores_proprios_x_nefin")
+        E.gravar(pl.DataFrame(mec, infer_schema_length=None), "fatores_proprios_regressao_mecanica")
+        E.gravar(pl.DataFrame(antiga, infer_schema_length=None), "grs_v22_formula_antiga")
+        r = pl.DataFrame(resumo)
+        with pl.Config(tbl_rows=40, tbl_width_chars=230):
+            print(r.filter(pl.col("amostra") == "todos_os_meses").select("especificacao", "modelo", "meses", "lacunas_temporais", "GRS_F", "GRS_p_valor", "GRS_checagem_determinantes_dif", "media_abs_alfa", "r2_ajustado_medio"))
+            print("maior diferença GRS (identidade):", r["GRS_checagem_determinantes_dif"].max(), "| Wald homocedástico x GRS:", r["wald_homo_vs_grs_dif"].max())
+            print(r.filter(pl.col("amostra") == "todos_os_meses").select("especificacao", "modelo", "GRS_F", "GRS_p_valor", "wald_hac_conjunto", "wald_hac_p_valor"))
+
+
+if __name__ == "__main__":
+    main()
