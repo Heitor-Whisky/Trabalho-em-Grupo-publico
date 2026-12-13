@@ -175,3 +175,78 @@ def test_two_documents_that_differ_by_rounding_agree(tmp_path):
     assert cell.value == 1234512 and cell.calculation['rounding_agreement']['selected_record'] == 'milhares'
     far = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path, '100', id='a'), record(tmp_path, '101', id='b')]})
     assert 'conflicting_external_disclosures' in far.for_period('C', True, '2023-01-01', '2023-03-31', '2023-05-15').reasons
+
+
+def test_the_catalog_identity_does_not_depend_on_where_the_pdf_sits(tmp_path):
+    # auditoria de 08/12/2026, achado 8: o mesmo catálogo em outra pasta dá o mesmo digest, e a linhagem não guarda o caminho local
+    (tmp_path / 'a').mkdir()
+    (tmp_path / 'b').mkdir()
+    one, other = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path / 'a')]}), \
+        DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path / 'b')]})
+    assert one.digest == other.digest
+    cell = one.for_period('C', True, '2023-01-01', '2023-03-31', '2023-05-15')
+    assert 'local_file' not in cell.calculation['sources'][0]['source'] and cell.calculation['sources'][0]['source']['sha256']
+    assert DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path / 'a', value='106')]}).digest != one.digest
+
+
+def test_the_observation_document_tolerates_rounding_like_the_period(tmp_path):
+    catalog = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [
+        record(tmp_path, '1234.5', scale='MIL', factor_to_brl=1000, id='milhoes'), record(tmp_path, '1234512', id='milhares')]})
+    engine = SimpleNamespace(observation={'company_id': 'C', 'reference_date': '2023-03-31', 'document_key': 'C|IPE|1', 'filing_version': 1,
+                                          'filing_date': '2023-04-20'}, consolidated=True, cutoff='2023-05-15', breaks=[])
+    cell = catalog.for_observation(engine, {})['ebitda_disclosed_quarter']
+    assert cell.value == 1234512 and cell.calculation['rounding_agreement']['selected_record'] == 'milhares'
+    assert 'local_file' not in cell.calculation['sources'][0]['source']
+
+
+def restated(vals, records, filed, version=2):
+    """The as-restated view: every component cell reads one row filed on ``filed``, of a document of version ``version``."""
+    a = calculator(vals, records)
+    a.engine.latest_known = True
+    a.engine.history_by_origin = {'linha': {'canonical_id': 'linha', 'filing_date': filed, 'filing_version': version}}
+    a.component = lambda name, end, ttm=False: (Cell(Decimal(str(vals[name])), origins={'linha'}, formula=name)
+                                                 if vals.get(name) is not None else unavailable('absent'))
+    return a
+
+
+def test_restated_view_takes_the_most_recent_release(tmp_path):
+    # researcher, card of 13/12/2026: in the restated view the newest record known at the cutoff replaces the older one
+    two = [record(tmp_path, '120', available='2023-04-20', id='velho'), record(tmp_path, '107.5', available='2023-05-02', id='novo')]
+    assert 'conflicting_external_disclosures' in calculator(values(), two).result_dda('2023-03-31', False).reasons
+    cell = restated(values(), two, '2023-04-15').result_dda('2023-03-31', False)
+    assert cell.value == 7 and cell.calculation['disclosed_ebitda_judge']['disclosed'] == '107.5'
+
+
+def test_restated_view_refuses_a_release_older_than_the_statements_read(tmp_path):
+    cell = restated(values(), [record(tmp_path, '105', available='2023-04-20')], '2023-05-10').result_dda('2023-03-31', False)
+    assert cell.value is None and 'disclosed_EBITDA_judge_unusable' in cell.reasons
+    assert 'disclosed_EBITDA_older_than_statements_read_in_restated_view' in cell.reasons
+    same_day = restated(values(), [record(tmp_path, '105', available='2023-04-20')], '2023-04-20').result_dda('2023-03-31', False)
+    assert same_day.value == 5
+
+
+def test_records_that_agree_in_value_but_not_in_definition_conflict(tmp_path):
+    two = [record(tmp_path, '105'), record(tmp_path, '105', id='ajustado', definition='EBITDA ajustado')]
+    assert 'conflicting_external_disclosures' in calculator(values(), two).result_dda('2023-03-31', False).reasons
+
+
+def test_restated_view_ignores_a_first_version_filed_after_the_release(tmp_path):
+    # independent review of PR 88 (N1): a release often precedes the DFP itself by days; only a restatement after it counts
+    cell = restated(values(), [record(tmp_path, '105', available='2023-04-20')], '2023-05-10', version=1).result_dda('2023-03-31', False)
+    assert cell.value == 5
+
+
+def test_restated_view_without_dated_rows_leaves_the_disclosed_unchecked(tmp_path):
+    a = restated(values(), [record(tmp_path, '105', available='2023-04-20')], '2023-04-15')
+    a.engine.history_by_origin = {}
+    cell = a.result_dda('2023-03-31', False)
+    assert cell.value is None and 'disclosed_EBITDA_statement_dates_unknown_in_restated_view' in cell.reasons
+
+
+def test_restated_view_checks_every_row_read_and_passes_when_nothing_is_read(tmp_path):
+    from marketdata.analytics.disclosed_values import older_than_statements
+    cell = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path, '105')]}).for_period(
+        'C', True, '2023-01-01', '2023-03-31', '2023-05-15', latest_only=True)
+    assert older_than_statements(cell, []).value == 105  # nothing read, nothing to mix
+    assert older_than_statements(cell, [('2023-04-01', 1), None]).value is None  # one origin not found
+    assert older_than_statements(cell, [('2023-05-01', None)]).value is None  # no version: counted as a restatement
