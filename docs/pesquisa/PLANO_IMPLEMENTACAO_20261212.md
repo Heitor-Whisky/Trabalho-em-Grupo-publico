@@ -70,8 +70,8 @@ A fase C termina quando o master só guarda código, conhecimento e dado curado,
 | C1. PR 2 da reorganização: trocar os leitores das 37 pastas "por ora" e tirá-las do master (lista real das aberturas pelo audit hook do PC) | Opus, nuvem; prova no PC | B6 | Cadeia e conferências rodam sem as pastas; tag guarda o histórico |
 | C2. Dado curado fora de `/data/` ignorado; saídas fora do git, com índice sha256 (destino pela decisão 1) | Opus, nuvem | B6, decisão 1 | Nenhum `git add -f` necessário; teste de links passa |
 | C3. Esquema de versão das releases (decisão 2), aplicado ao catálogo e ao `release.json` | Opus, nuvem | Decisão 2 | Catálogo e recibos com o número; a rodada5 e a `rodada5_base` reclassificadas |
-| C4. Teste que proíbe o pacote de citar pasta datada por caminho em texto (hoje são 25) | Opus, nuvem | C1 | Teste no CI; zero citações |
-| C5. Dividir o PENDENCIAS (189 KB) em abertos por tema e feitos; reescrever as portas de entrada | Opus, nuvem | C1 | Nenhum arquivo de pendências acima de 40 KB; links conferidos |
+| C4. Teste que proíbe o pacote de citar pasta datada por caminho em texto (hoje são 25) | Opus, nuvem | C1 | Teste no CI; zero citações. **Feito em 13/12/2026:** `config/insumos.json` e `tests/test_sem_pasta_datada.py` |
+| C5. Dividir o PENDENCIAS (189 KB) em abertos por tema e feitos; reescrever as portas de entrada | Opus, nuvem | C1 | Nenhum arquivo de pendências acima de 40 KB; links conferidos. **Feito em 13/12/2026 (PR 82):** índice e 11 arquivos em `docs/pesquisa/pendencias/` |
 | C6. Arquivo morto do PC: 125 itens versionados e a `vivo_rodada4` (29,5 GB), com índice e sha256 no Drive | Opus, PC | B6, A5 | Disco do PC com folga para a rodada inteira (≥ 52 GB livres) |
 | C7. DVC ou não: decisão separada, com medição, só depois da cadeia | Opus mede, Heitor decide | B6 | Cartão respondido |
 

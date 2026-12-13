@@ -17,13 +17,14 @@ from typing import Optional
 import polars as pl
 
 from marketdata.live import download, vintage
+from marketdata.utils.insumos import insumo
 
 UNIVERSE = Path("versionado/research/round20/universo_20261103.parquet")
 REFERENCE = Path("versionado/research/round20/companies_reference_20261103.parquet")
 REGISTRY_FALLBACK = Path("data/raw/cvm/cad/cad_cia_aberta.csv")
 REGISTRY_IN_VINTAGE = Path("cad/cad_cia_aberta.csv")
 FCA_FALLBACK = Path("data/raw/cvm/fca")
-COTAHIST = "data/research/cotahist_vista_v11_20261004/anos/*.parquet"
+COTAHIST = insumo("cotahist_vista_v11") + "/*.parquet"
 SHARES = ("Ações Ordinárias", "Ações Preferenciais", "Units")
 STANDARD_LOT = "02"
 FINANCIAL_SECTORS = ("Arrendamento Mercantil", "Bancos", "Bolsas de Valores/Mercadorias e Futuros", "Intermediação Financeira", "Securitização de Recebíveis", "Seguradoras e Corretoras",

@@ -59,12 +59,13 @@ from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEA
 from marketdata.live import incremental, ingest, rules as rule_files, tables, update, versions
 from marketdata.live.symbols import MARKET, read_market
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
+from marketdata.utils.insumos import insumo
 from marketdata.utils.paths import localizar, localizar_texto, localizar_textos
 
 LIVE = Path("data/live")
-V17_CONFIG = Path("versionado/audits/v17_20261030/painel/release_panel_v17.json")
-V17_DELIVERY = Path("versionado/exports/v17_20261030")  # o painel da v17 (o que a release seguinte lê dela) está no git
-V17_GAPS = Path("data/audits/v17_20261030/pit/lacunas_final/celulas.parquet")
+V17_CONFIG = Path(insumo("v17_config_release"))
+V17_DELIVERY = Path(insumo("v17_entrega"))  # o painel da v17 (o que a release seguinte lê dela) está no git
+V17_GAPS = Path(insumo("v17_lacunas"))
 V17_SUBSTITUTED = ("BR_CVM_005410|ITR|2018-03-31|1|73346", "BR_CVM_004170|ITR|2019-06-30|2|85973")  # earlier ITR versions the lineage still cites, see gerar_colunas_e_conhecimento.py
 LINEAGE_LEFT_OUT = ("calculation_json",)
 REQUIRE_OK = ["chaves_painel", "dicionario_painel"]
@@ -499,7 +500,7 @@ def check(folder: Path, root: Path, output: Path) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     result = {}
     for name in ("conferir_leitura", "conferir_catalogo"):
-        script = root / "versionado/audits/instrumento_20261031" / f"{name}.py"
+        script = root / insumo("conferencias_instrumento") / f"{name}.py"
         report = output / f"{name.replace('conferir', 'conferencia')}.json"
         code = subprocess.run([sys.executable, str(script), "--release", str(folder), "--saida", str(report)], cwd=root, env={**update._environment(), "PYTHONPATH": str(root)},
                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf8", errors="replace")

@@ -28,6 +28,7 @@ from marketdata.fundamentals.derived import Indicator, IndicatorError, validate
 from marketdata.fundamentals.reader import Fundamentals
 from marketdata.fundamentals.release import QueryError, project_root
 from marketdata.utils.files import compute_file_sha256, compute_text_sha256
+from marketdata.utils.insumos import insumo
 from marketdata.utils.paths import localizar
 
 KEY = ["company_id", "reference_date"]
@@ -68,7 +69,7 @@ def new_study(name: str, root: Path = None) -> Path:
     if folder.exists():
         raise QueryError(f"o estudo já existe: {folder}")
     folder.mkdir(parents=True)
-    declaration = {"nome": name, "release": "v17", "base": "data/exports/mestrado_didatico_v17_20261030", "configuracao": "examples/estimate_v17.json", "amostra": "desde_2012", "replicas": 199,
+    declaration = {"nome": name, "release": "v17", "base": insumo("v17_base_didatica"), "configuracao": "examples/estimate_v17.json", "amostra": "desde_2012", "replicas": 199,
                    "indicadores": {"exemplo_pct": {"expressao": "100 * (net_income_total_ttm - cfo_ttm) / assets_average", "definicao": "PREENCHER", "unidade": "%"}},
                    "conjuntos": {"ampliado_exemplo": {"base": "ampliado", "menos": ["cfo_assets_pct_winsor"], "mais": ["exemplo_pct_winsor"]}},
                    "familia": [{"hipotese": "H1", "conjunto": "ampliado_exemplo", "modelo": "mqo_efeito_data", "variavel": "exemplo_pct_winsor"}]}
