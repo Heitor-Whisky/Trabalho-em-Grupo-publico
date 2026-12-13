@@ -31,14 +31,15 @@ A regra recusa:
 
 **Uma linha recusada derruba o registro inteiro.** Por isso, o registro só entra numa rodada quando `registry_pending` está vazio e a medição precifica todas as linhas. A evidência grava o dia e o volume do primeiro pregão de cada ativo recebido, e a medição lista quantos dias se passaram entre o último pregão e esse dia.
 
-## Pendências (preencher no PC)
+## Preenchimentos feitos no PC (13/12/2026)
 
-`return_rules.registry_pending` lista o que falta, e o teste `test_versioned_registry_is_complete_except_the_fills_on_the_pc` exige exatamente estas duas:
+`return_rules.registry_pending` não acusa nenhuma pendência; `test_versioned_registry_is_complete` exige isso.
 
-- **Biosev (BR_CVM_022845):** a opção de venda era de US$ 2,00. Falta o câmbio, em `cambio_brl` e `cambio_documento`:
-  - Primeiro, procurar no FR de 08/04/2021 a data de conversão ou de pagamento da opção, e usar a PTAX desse dia.
-  - Se o FR não disser nada, usar a PTAX de venda do último pregão (14/05/2021), do Banco Central, e escrever em `cambio_documento` que essa data é convenção.
-- **Mosaico (BR_CVM_025470):** falta o código B3 do bônus de subscrição do PAN recebido na troca (`simbolo_incorporadora_2`; `relacao_troca_2` = 1).
+- **Biosev (BR_CVM_022845):** a opção de venda era de US$ 2,00.
+  - O FR de 08/04/2021 (protocolo 852127) manda converter pela taxa de venda do Banco Central do dia útil anterior a cada pagamento. O pagamento sai em parcelas, a primeira até 10 dias úteis depois do fechamento da opção, e nenhum documento dá a data.
+  - Por isso a data é **convenção**: a PTAX de venda do último pregão (14/05/2021), R$ 5,27010, do serviço Olinda do BCB (`CotacaoDolarDia`).
+  - O JSON fica em `C:/motor_execucoes/deslistagem_docs_20261213/BR_CVM_022845/ptax/`; o link e o sha256 estão em `cambio_documento`.
+- **Mosaico (BR_CVM_025470):** o bônus de subscrição do PAN é o `BPAN12` (COTAHIST: "BANCO PAN", "BNS PRE N1", ISIN BRBPANN01PR5). O primeiro pregão é 21/03/2022, o dia seguinte ao último pregão de MOSI3, como diz o FR de 11/03/2022.
 
 ## Medição
 
