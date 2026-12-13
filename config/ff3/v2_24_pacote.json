@@ -40,5 +40,23 @@
  "referencia": {
   "camada": "Trabalho Fama 3 Fatores/ff3_v2_24/camada_dados/dados",
   "dados": "Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados"
+ },
+ "regras": {
+  "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": false,
+  "REGRA_A_DUAS_PASSADAS": false,
+  "REGRA_A_POTENCIA_BRUTA": false,
+  "B2_REFERENCIA_ANTES_DA_APROVACAO": false,
+  "B2_VIZINHO_CONCORDANTE": false,
+  "VERSOES_RAD": false,
+  "RAD_NA_PRINCIPAL": false,
+  "ZERO_E_PASSO": false,
+  "ZERO_REGRA": "atual",
+  "REINICIO_COM_TESTES": false,
+  "FRE_TODA_HISTORIA": false,
+  "PORTAO_FRE_CONFIRMADO": false,
+  "ANCORA_NA_DATA_EX": false,
+  "CAPITAL_EM_REAIS_IGNORADO": false,
+  "ITR_CONTRA_FRE_ZERO": false,
+  "EMPATE_ITR_ANTES_DO_FRE": false
  }
 }
