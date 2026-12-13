@@ -1,0 +1,32 @@
+{
+ "descricao": "Reclassificação das releases vivas anteriores ao esquema Base X.Y (marketdata/live/versao.py; plano de implementação de 12/12/2026, tarefa C3). X sobe quando muda regra ou método, Y quando só entram documentos, provas de linha ou mercado novos (decisão 2 do plano, 12/12/2026; regra do X 'Automático e conservador', cartão de 13/12/2026). A v17 é a Base 1.0 (tag v17-final). Lido por 'python -m marketdata atualizar versao todas --reclassificar'.",
+ "commit": "O commit de cada release é o HEAD do checkout principal do PC (C:/repositorios/fundamentos.git, reflog logs/HEAD) no instante do criado_em do release.json, lido em 13/12/2026. A rodada pode ter rodado de outro checkout; o reflog é a melhor reconstrução que existe. As releases da rodada4 têm commit só no repositório privado. Numa base cuja cadeia rodou de outro checkout, commit_da_cadeia diz qual (revisão independente do PR 83, M1); a tag dessa cadeia (base-X.Y-cadeia) vai no repositório dela.",
+ "releases": {
+  "rodada4": {
+   "numero": "2.0", "completa": false, "anterior": "v17",
+   "motivo": "Painel da rodada4 (06/12/2026), com as regras posteriores à v17 (capitalização única, quebras da receita, caixa e aplicações, EBITDA pela DFC, curadoria com registro, sem a coluna ticker): método diferente da v17. As releases intermediárias (bloco7_1 a capunica_base) saíram do catálogo em 12/12/2026 e não recebem número.",
+   "commit": "e57bc232020485a2b583adb856b7febdde2a9673", "repositorio": "Heitor-Whisky/Trabalho-em-Grupo",
+   "origem_do_commit": "reflog do PC: HEAD em e57bc232 desde 2026-12-06T23:33:51Z; release criada 2026-12-06T23:37:18Z"
+  },
+  "rodada4_base": {
+   "numero": "2.0", "completa": true, "anterior": "rodada4",
+   "motivo": "Base viva sobre o painel da rodada4 (07/12/2026): completa a versão 2.0.",
+   "commit": "a93fc96cde449bb59a57aacda2e91528b95ac92f", "repositorio": "Heitor-Whisky/Trabalho-em-Grupo",
+   "origem_do_commit": "reflog do PC: HEAD em a93fc96c desde 2026-12-07T00:13:44Z (de volta às 09:10:23Z); release criada 2026-12-07T09:08:33Z. Os scripts da cadeia (data/audits/rodada4_20261205/*.py) estão neste commit; os recibos entraram em 7a8ebb15 e 27136ce0"
+  },
+  "rodada5": {
+   "numero": "3.0", "completa": false, "anterior": "rodada4_base",
+   "motivo": "Painel da rodada5 (12/12/2026) com regras novas para todas as companhias (rota única da DRE, conflito de rotas, companhia-veículo, acumulado contraditado, versão substituída, DVA que contradiz, regras curadas que refazem controles): sobe o X.",
+   "commit": "f5dca7530bab089762ebe639ae6aa4e5204ae511", "repositorio": "Heitor-Whisky/Trabalho-em-Grupo-publico",
+   "origem_do_commit": "reflog do PC: HEAD em f5dca753 desde 2026-12-12T09:12:11Z; release criada 2026-12-12T09:16:56Z"
+  },
+  "rodada5_base": {
+   "numero": "3.0", "completa": true, "anterior": "rodada5",
+   "motivo": "Base viva sobre o painel da rodada5 (12/12/2026), com a regra nova da trava (aceitar com prova por linha, motivos próprios, nome pela trilha): completa a versão 3.0, cujo X o painel já subiu.",
+   "commit": "7884fd61d08a91cbc908f92ae3b542ec9a4b190c", "repositorio": "Heitor-Whisky/Trabalho-em-Grupo-publico",
+   "origem_do_commit": "reflog do PC: HEAD em 7884fd61 desde 2026-12-12T12:25:30Z; release criada 2026-12-12T15:29:34Z. É o motor (marketdata) que a cadeia importou; a cadeia em si não está nele",
+   "commit_da_cadeia": "bed9996545827a95178df538f9c8ecf7733a421e", "repositorio_da_cadeia": "Heitor-Whisky/Trabalho-em-Grupo",
+   "origem_do_commit_da_cadeia": "reflog do worktree privado_p4 (C:/motor_execucoes/trava_provas_20261210/privado_p4, branch claude/project-thread-l3qvcp): HEAD em bed99965 às 2026-12-12T15:28:07Z, 87 s antes do registro; scripts em data/audits/conferencia_20261209/pc/parte_r5f. O pacote reproduz a base por sha256 desde os PRs 74 e 75 do público (7ca1bf5, 94f81635), conferido nas revisões independentes desses PRs"
+  }
+ }
+}

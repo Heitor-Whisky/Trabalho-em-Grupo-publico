@@ -67,20 +67,11 @@ from typing import Optional
 import polars as pl
 
 from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.insumos import insumo
 from marketdata.utils.paths import localizar
 
 # os insumos de 03/12/2026 (corrigir.py), relativos à raiz do projeto: o padrão dos argumentos do subcomando
-INSUMOS_PADRAO = {
-    "revisao": "versionado/audits/capital_2011_2019_20261129/revisao_36.csv",
-    "fre": ["versionado/audits/capitalizacao_unica_20261203/insumos_7d", "versionado/audits/capitalizacao_unica_20261203/complemento_fre_20261203"],
-    "eventos": "versionado/research/eventos_b3_20261126",
-    "extremos": "versionado/audits/capitalizacao_unica_20261203/insumos_7d/limite_escala/casos_extremos.csv",
-    "log_auditoria": "versionado/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
-    # os logs que FlagSources.live_capitalization lê antes deste (Bloco 8, auditoria, capitalização única); o log novo entra no fim
-    "logs_anteriores": ["versionado/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv",
-                        "versionado/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
-                        "versionado/audits/base_capunica_20261204/marcas/log_marca.csv"],
-}
+INSUMOS_PADRAO = insumo("capitalizacao")
 FRE_LIDO, FRE_DOCUMENTOS = "fre_capital_lido.csv", "fre_capital_documentos.csv"
 EVENTOS_ARQUIVO, EMISSORES_ARQUIVO = "eventos_acoes.parquet", "emissores.parquet"
 SAIDA_TABELA = "capitalizacao_documental_contemporanea.parquet"
@@ -1163,7 +1154,7 @@ TIPOS_ESTRUTURA = {"classe_a_somar": {"coluna_quantidade", "coluna_preco", "colu
                    "classes_pela_unit": {"unit", "acoes_por_unit"},
                    "classe_pela_unit": {"unit", "classe", "composicao"}}
 TIPOS_COM_UNIT = ("classes_pela_unit", "classe_pela_unit")
-COTACOES_UNIT = "versionado/research/cotahist_b3_20261002/cotacoes.parquet"  # COTAHIST sem ajuste, com o sha256 do arquivo da B3 por linha
+COTACOES_UNIT = insumo("cotahist_b3_cotacoes")  # COTAHIST sem ajuste, com o sha256 do arquivo da B3 por linha
 
 
 def validar_estruturais(est: dict) -> dict:

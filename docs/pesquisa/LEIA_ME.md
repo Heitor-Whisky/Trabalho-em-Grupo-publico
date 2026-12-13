@@ -11,8 +11,8 @@
 - [Consistência das séries e rota de trimestres aceitos](consistencia_das_series.md).
 - [Herança de escopo individual](heranca_de_escopo.md).
 - [Plano da v17](PLANO_V17.md): a entrega única que consolida a revisão geral e a auditoria independente da v16.2 e depois congela a base.
-- [Pendências e decisões abertas](PENDENCIAS_PROXIMA_VERSAO.md): a cadeia que falta rodar, a curadoria e as decisões do
-  pesquisador.
+- [Pendências e decisões abertas](PENDENCIAS_PROXIMA_VERSAO.md): a ordem da retomada e o índice dos temas; o conteúdo fica em
+  [pendencias/](pendencias/), um arquivo por tema (DRE, liquidez, quantidade, capitalização, EBITDA, retornos, publicação, errata da v17).
 
 ## Contratos vigentes e variantes
 

@@ -8,7 +8,7 @@ Gerada por [scripts/gerar_referencia_cli.py](../../scripts/gerar_referencia_cli.
 
 ## Ambiente
 
-- **Reexecução automática:** `audit-gaps`, `cadeia-base`, `deliver-panel`, `estimate`, `formation`, `prepare-estimation`, `prepare-research`, `regenerate-derived`, `reintegrate`, `release-panel`, `research` rodam sempre com `PYTHONHASHSEED=0`, `MKL_THREADING_LAYER=sequential`, `MKL_CBWR=COMPATIBLE`. Sem essas variáveis, o comando chama a si mesmo com elas, porque a semente de hash não muda com o processo aberto.
+- **Reexecução automática:** `audit-gaps`, `cadeia-base`, `deliver-panel`, `estimate`, `ff3`, `formation`, `prepare-estimation`, `prepare-research`, `regenerate-derived`, `reintegrate`, `release-panel`, `research` rodam sempre com `PYTHONHASHSEED=0`, `MKL_THREADING_LAYER=sequential`, `MKL_CBWR=COMPATIBLE`. Sem essas variáveis, o comando chama a si mesmo com elas, porque a semente de hash não muda com o processo aberto.
 - **Demais comandos:** o pacote define `MKL_THREADING_LAYER=sequential` ao ser importado, salvo escolha explícita. As tarefas da interface rodam com o ambiente completo.
 - **Saídas:** os comandos da pesquisa escrevem JSON em stdout, e o log vai para stderr e para o arquivo de log.
 - **Rodadas pesadas:** [regras de memória](ORGANIZACAO.md) e [roteiro de uma versão](COMO_FAZER_UMA_VERSAO.md).
@@ -164,6 +164,19 @@ A cadeia da base de uma rodada no pacote (`marketdata/cadeia_base`), configurada
 | `--sem-trilha` | não |  | trava: variante de controle sem o nome de regra pela trilha |
 | `--so-conferir-trava` | não |  | copiar: só o portão da trava (opcional: outro resumo, para controle) |
 
+### `ff3`
+
+The FF3 capitalization chain (share layer, documents, documental capitalization) with declared inputs
+
+A cadeia da capitalização da FF3 no pacote (`marketdata/ff3`), configurada por um JSON (`config/ff3/<rodada>.json`): a camada de quantidades e as etapas até a capitalização documental, com os scripts do FF3 2.24 sem mudança de cálculo. Cada etapa roda num processo próprio, no interpretador da configuração, e grava em `<saída>/aberturas/<etapa>.csv` o que leu; abrir arquivo fora de `insumos_declarados` interrompe a etapa, salvo com `--so-registrar`. `cadeia` roda todas na ordem (`--desde` retoma), e `conferir` compara cada tabela com a da rodada de referência pelo sha256 de conteúdo do FF3 ([FF3.md](FF3.md)).
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<config>` | sim |  | a configuração da rodada (config/ff3/<rótulo>.json) |
+| `<etapa>` | sim |  | uma etapa; 'cadeia' roda todas na ordem; 'plano' imprime os comandos; 'conferir' compara com a referência Opções: `v2_01_universo`, `v2_03_pregoes`, `v2_04_fontes_cvm`, `v2_05_eventos`, `v2_06_acoes`, `v2_07_montar`, `eB2_cotahist_todos_mercados`, `eA2_inventario_b3`, `eA4_base_mestre`, `eA5_recuperacoes`, `e01_eventos`, `e02_documentos_acoes`, `e03_instrumentos`, `e05_sucessoes`, `e04_capitalizacao`, `cadeia`, `plano`, `conferir`. |
+| `--desde` | não |  | cadeia: começa nesta etapa (retomada) Opções: `v2_01_universo`, `v2_03_pregoes`, `v2_04_fontes_cvm`, `v2_05_eventos`, `v2_06_acoes`, `v2_07_montar`, `eB2_cotahist_todos_mercados`, `eA2_inventario_b3`, `eA4_base_mestre`, `eA5_recuperacoes`, `e01_eventos`, `e02_documentos_acoes`, `e03_instrumentos`, `e05_sucessoes`, `e04_capitalizacao`. |
+| `--so-registrar` | não |  | a vigia registra as aberturas fora da declaração sem parar a etapa |
+
 ### `quality-gate`
 
 Quality checks of an estimation base and/or a panel delivery (ok / alerta / falha); no data is changed
@@ -268,7 +281,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`, `ebitda-divulgado`. |
+| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`, `ebitda-divulgado`, `versao`. |
 | `<rotulo>` | sim |  | nome da rodada, como 20261116 |
 | `--a-partir` | não |  | rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência |
 | `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
@@ -285,6 +298,9 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--so-montar` | não |  | em publicar, mercado e base, monta e confere na pasta da rodada, sem copiar para data/live nem registrar |
 | `--mercado` | não |  | em mercado, a pasta com mercado.json: o release novo tem os arquivos do release --anterior e os símbolos da leitura desta pasta |
 | `--base` | não |  | em base, a pasta da base viva (saída do prepare-estimation, dentro do projeto): o release novo tem os arquivos do release --anterior e as linhas auditadas da base como linhas de formação (múltiplos) |
+| `--cadeia` | não |  | em base, a configuração da cadeia que montou a base (config/cadeia_base/<rótulo>.json): entra no método da versão; sem ela, o método da base é desconhecido e a versão sobe o X |
+| `--reclassificar` | não |  | em versao (rótulo todas), dá às releases do catálogo as versões do registro curado versionado/live/versoes_base.json |
+| `--marcar` | não |  | em versao, cria a tag git base-X.Y (ou base-X.Y-painel) no commit registrado da release; recusa checkout com mudança local |
 | `--base-capitalizacao` | não |  | em capitalizacao, o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório) |
 | `--regras` | não |  | em capitalizacao, a pasta com regras.json e conferidos.json, como versionado/live/capitalizacao (obrigatório) |
 | `--esperado` | não |  | em capitalizacao, as contagens esperadas, como versionado/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; não se aplica com --anterior) |

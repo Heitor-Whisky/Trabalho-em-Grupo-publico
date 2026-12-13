@@ -2,6 +2,8 @@
 
 v17 is the academic anchor and its files never change. ``latest`` is the live release of data/live/catalogo_live.json (written by the on-demand update) and falls back to the anchor
 while there is none. A folder with release.json opens too, by its absolute path: that is how a live release is checked before it is registered (marketdata/live/release.py).
+A live release has a version Base X.Y in the catalog (marketdata/live/versao.py): X is the method, Y the vintage. open_release takes the number too
+("3.0", "base-3.0" or "Base 3.0"): the complete release (panel and base) with it; "1.0" is v17.
 MARKETDATA_ROOT points the reader at another copy of the project.
 """
 import json
@@ -12,19 +14,16 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Optional, Union
 
+from marketdata.utils.insumos import insumo
 from marketdata.utils.paths import localizar
 
 ANCHOR = "v17"
 LIVE_CATALOG = Path("data/live/catalogo_live.json")
 RELEASE_FILE = "release.json"
-ANCHORS = {ANCHOR: {"panel": "versionado/exports/v17_20261030/painel_fundamentos.parquet", "dictionary": "versionado/exports/v17_20261030/dicionario.parquet",
-                    "companies": "versionado/exports/v17_20261030/empresas_v17.parquet", "columns": "versionado/audits/instrumento_20261031/colunas_v17.csv",
-                    "knowledge": "versionado/audits/instrumento_20261031/conhecimento_celulas_v17.parquet", "restated_knowledge": "data/exports/v17_20261030/pit_vs_reapresentado.parquet",
-                    "lineage": "data/audits/v17_20261030/pit/reintegrado/analytical_long.parquet", "lineage_restated": "data/audits/v17_20261030/restated/reintegrado/analytical_long.parquet",
-                    "instruments": "versionado/audits/formacao_v16_20261028/candidatos_v16.csv", "ticker_windows": "versionado/research/round19/janelas_ticker_v16.csv",
-                    "symbol_dates": "versionado/audits/instrumento_20261031/tickers_b3_v17.csv", "formation_rows": "data/exports/mestrado_didatico_v17_20261030/observacoes_auditadas.parquet",
-                    "successions": "versionado/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"}}
+ANCHORS = {ANCHOR: insumo("v17")}
 OPTIONAL_FILES = {"restated_knowledge", "formation_rows"}
+ANCHOR_NUMBER = "1.0"
+VERSION_NAME = re.compile(r"^(?:base[- _]?)?(\d+)\.(\d+)$", re.IGNORECASE)
 ISO_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 
 
@@ -92,6 +91,47 @@ def list_releases(root: Optional[Path] = None) -> list:
     return [ANCHOR, *([latest] if latest in live else []), *[name for name in reversed(live) if name != latest]]
 
 
+def _catalog(root: Path) -> dict:
+    catalog = root / LIVE_CATALOG
+    return json.loads(catalog.read_text("utf8")) if catalog.exists() else {}
+
+
+def by_version_in(versions: dict, name: str) -> Optional[str]:
+    """The release name of a version number (3.0, base-3.0, Base 3.0) among ``versions`` (the catalog's): the complete one (panel and base).
+    None when ``name`` is not a number; an error when no complete release, or more than one, has it."""
+    match = VERSION_NAME.match(name.strip().replace(" ", "-"))
+    if not match:
+        return None
+    number = f"{int(match.group(1))}.{int(match.group(2))}"
+    if number == ANCHOR_NUMBER:
+        return ANCHOR
+    found = [label for label, v in versions.items() if label != ANCHOR and v.get("numero") == number and v.get("completa")]
+    if not found:
+        raise ReleaseError(f"nenhuma release completa com a versão Base {number}")
+    if len(found) > 1:
+        raise ReleaseError(f"versão Base {number} ambígua no catálogo: {found}")
+    return found[0]
+
+
+def by_version(name: str, root: Optional[Path] = None) -> Optional[str]:
+    """by_version_in over the live catalog."""
+    return by_version_in(_catalog(Path(root) if root else project_root()).get("versoes") or {}, name)
+
+
+def release_version(name: str = ANCHOR, root: Optional[Path] = None) -> Optional[dict]:
+    """The version of a release as the catalog records it (marketdata/live/versao.py); v17 is Base 1.0; None for a release without one."""
+    root = Path(root) if root else project_root()
+    label = by_version(name, root) or name
+    if label in ANCHORS:
+        return {"numero": ANCHOR_NUMBER, "completa": True, "tag": "v17-final"}
+    catalog = _catalog(root)
+    if label == "latest":
+        label = catalog.get("latest", ANCHOR)
+        if label == ANCHOR:
+            return release_version(ANCHOR, root)
+    return (catalog.get("versoes") or {}).get(label)
+
+
 def _folder_entry(name: str) -> Optional[tuple]:
     folder = Path(name)
     if not (folder.is_absolute() and (folder / RELEASE_FILE).is_file()):
@@ -102,6 +142,7 @@ def _folder_entry(name: str) -> Optional[tuple]:
 
 def open_release(name: str = ANCHOR, root: Optional[Path] = None) -> Release:
     root = Path(root) if root else project_root()
+    name = by_version(name, root) or name
     if name in ANCHORS:
         return Release(name, root, ANCHORS[name])
     entry = _live_entry(root, name) or _folder_entry(name)
