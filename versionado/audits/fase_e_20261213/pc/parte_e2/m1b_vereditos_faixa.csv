@@ -1,0 +1,12 @@
+visao,faixa,acumulado,soma_trimestres,ambos,nenhum,sem_documento,sem_decomposicao,reconstrucao_divergente,mesmo_documento_de_A,mesmo_documento_de_Q,total
+pit,0_sinais_opostos,32,0,0,6,6,0,6,0,56,106
+pit,1_ate_5,116,5,269,41,29,0,14,0,527,1001
+pit,2_5_20,192,13,22,18,10,0,25,0,276,556
+pit,3_20_50,150,11,4,26,14,0,32,0,208,445
+pit,4_50_100,97,5,1,19,12,0,19,0,152,305
+pit,6_sem_valor,0,0,0,0,0,3,0,0,0,3
+restated,0_sinais_opostos,21,34,0,12,23,0,4,29,28,151
+restated,1_ate_5,212,156,288,71,179,0,14,362,209,1491
+restated,2_5_20,168,153,19,66,99,0,19,193,114,831
+restated,3_20_50,112,78,6,52,58,0,39,147,65,557
+restated,4_50_100,76,84,3,34,39,0,22,75,51,384
