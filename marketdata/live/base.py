@@ -198,15 +198,25 @@ def _windows(accounts: pl.DataFrame, document_ids: list, code: str, statement: s
     return [w for w in p.sort("document_id", "start_date", "end_date", "exercise_order").iter_rows(named=True) if w["true"] not in (None, 0) and w["false"] is not None]
 
 
+SCOPE_BATCH = 20  # companhias por lote: o calculation_json da trilha tem ~16 KB por linha (50 GB descomprimidos na rodada5)
+
+
 def _scope_candidates(trail: Path) -> dict:
-    lin = pl.scan_parquet(trail).filter(pl.col("variable").is_in([v for v, _, _ in SCOPE_FEATURES.values()])
-                                        & pl.col("calculation_json").str.contains('"accepted_quarters_candidate"')).select(
-        "company_id", _day("reference_date").alias("reference_date"), "variable", "observation_document", "knowledge_date", "calculation_json").collect(engine="streaming")
+    """{(company_id, reference_date, variable): linha} das linhas com trimestres aceitos nos dois escopos; a linha leva os ``components`` já lidos do
+    calculation_json, e não o JSON. A trilha é lida por lotes de companhias (13/12/2026: a leitura inteira passava de 10 GB na prova do C1); cada chave é
+    de uma só companhia, então a última linha de cada chave é a mesma da leitura inteira."""
+    rows = pl.scan_parquet(trail).filter(pl.col("variable").is_in([v for v, _, _ in SCOPE_FEATURES.values()])
+                                         & pl.col("calculation_json").str.contains('"accepted_quarters_candidate"'))
+    companies = rows.select("company_id").unique().collect(engine="streaming")["company_id"].sort().to_list()
     keep = {}
-    for r in lin.iter_rows(named=True):
-        comps = (json.loads(r["calculation_json"]).get("accepted_quarters_candidate") or {}).get("components") or []
-        if {c.get("consolidated") for c in comps} >= {True, False}:
-            keep[(r["company_id"], r["reference_date"], r["variable"])] = r
+    for start in range(0, len(companies), SCOPE_BATCH):
+        lin = rows.filter(pl.col("company_id").is_in(companies[start:start + SCOPE_BATCH])).select(
+            "company_id", _day("reference_date").alias("reference_date"), "variable", "observation_document", "knowledge_date", "calculation_json").collect(engine="streaming")
+        for r in lin.iter_rows(named=True):
+            comps = (json.loads(r.pop("calculation_json")).get("accepted_quarters_candidate") or {}).get("components") or []
+            if {c.get("consolidated") for c in comps} >= {True, False}:
+                keep[(r["company_id"], r["reference_date"], r["variable"])] = r | {"components": comps}
+        del lin
     return keep
 
 
@@ -230,7 +240,7 @@ def scope_equivalence(trail: Path, lineage_rows: pl.DataFrame, accounts: list, d
             record = dict(company_id=r["company_id"], reference_date=ref, variable=variable, feature=feature)
             cutoff = str(lin["knowledge_date"])[:10]
             known = acc.filter((pl.col("company_id") == r["company_id"]) & (_day("filing_date") <= cutoff))
-            components = (json.loads(lin["calculation_json"] or "{}").get("accepted_quarters_candidate") or {}).get("components") or []
+            components = lin["components"]
             individual = [c for c in components if c.get("consolidated") is False]
             if not individual:
                 tested.append(record | dict(equivalente=False, motivo="sem_trimestre_individual_na_trilha"))
