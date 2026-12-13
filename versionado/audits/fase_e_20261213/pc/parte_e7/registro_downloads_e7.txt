@@ -1,0 +1,6 @@
+BR_CVM_017973|itr_1t12|530ed356c056b3d61d8ca9e35ba9be1a20113c25bcc5223b584d514171232c0c|https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=17510
+BR_CVM_017973|itr_2t12|c5f8c358f3d43aebae99d1293c21811a41c10213a89d0d1660fe7b91f3c8abaf|https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=20209
+BR_CVM_017973|itr_3t12|f1926ef61467344ae3b8be4c269d9309ebab202c055f1d257eb99dba4f69cd76|https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=22204
+BR_CVM_014605|aviso_conclusao_20140716|abc432e4221fb19e56f3b6a6d008eadc355b2531e1ce3bdb51def6269d017617|https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=432693&numSequencia=0&numVersao=0
+BR_CVM_014605|rca_20140702|9ab63da524f7ad2b0614e8de2800abc388b8c09855470aba668f656eaa675ffc|https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=431089&numSequencia=0&numVersao=0
+BR_CVM_014605|aviso_preferencia_20140611|c3e75d610a976e95896f1bba033cda64d8953d3a3b99455f6b41f46333832474|https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=429552&numSequencia=0&numVersao=0
