@@ -298,7 +298,8 @@ def _stored_from_vintages(root: Path, folders: list, companies: list, work: Path
     work.mkdir(parents=True, exist_ok=True)
     out = []
     for n, folder in enumerate(folders):
-        for kind, year, path in vintage.archives(Path(folder)):
+        folder = Path(folder) if Path(folder).is_absolute() else Path(root) / folder  # relative to the project root, not to the working folder
+        for kind, year, path in vintage.archives(folder):
             frame = ingest.treat(path, kind, year, reference, f"{year}-01-01", f"{year}-12-31")
             if frame is None or not (part := frame.filter(pl.col("company_id").is_in(companies))).height:
                 continue

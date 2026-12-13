@@ -6,7 +6,7 @@ A decisão do pesquisador de 08/12/2026 (entre a versão 1 e a reapresentação 
 
 `python -m marketdata atualizar preparar <rotulo> --versao1 --a-partir <rodada anterior> --quebras-receita [--safra-guardada <pasta>]` soma as versões às entradas da rodada anterior pelo mesmo caminho de uma safra: pasta liberada, projeção das três etapas, contas candidatas, listas de documentos e controles. Fica de fora, com causa no `preparo.json` (`por_versao`): a versão cuja leitura não reproduz as seis contas que a medição do PC leu com outro leitor, a versão sem a demonstração consolidada que a guardada tem (003190 DFP 2012 e ITR 1T13, 027626 ITR 3T24), a versão em escala trocada contra a seguinte (regra da v15), a versão sem a guardada na rodada e a que já foi lida e retirada antes. A lista PIT aplica a seleção de versões da v15.1 (`fora_da_lista_pit`); a reapresentada recebe todas. As regras curadas de controle e de metadados da versão guardada valem para a nova quando a linha e o valor bruto são iguais (`regras_copiadas`); as de controle ficam em `regras_copiadas_versao1.json`, ao lado dos controles, e as safras seguintes as mantêm.
 
-`--safra-guardada` dá as safras cujos arquivos trazem a versão guardada de documentos entregues depois da v17 (sem elas, essas versões saem com a causa `sem_versao_guardada`).
+`--safra-guardada` dá as safras cujos arquivos trazem a versão guardada de documentos entregues depois da v17 (sem elas, essas versões saem com a causa `sem_versao_guardada`). Pasta relativa é lida a partir da raiz do projeto (`MARKETDATA_ROOT`). Rodando de um worktree, defina também `MARKETDATA_CONFIG=<projeto>/config.yaml`: o `config.yaml` do worktree não tem as pastas locais.
 
 ## Prova no PC
 

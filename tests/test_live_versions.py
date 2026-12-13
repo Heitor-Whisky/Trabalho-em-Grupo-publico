@@ -63,6 +63,15 @@ def test_the_list_needs_the_proof_of_each_version(tmp_path):
             versions.ids(tmp_path)
 
 
+def test_a_proof_written_under_data_is_found_in_versionado(tmp_path):
+    # 13/12/2026: the tracked proofs moved to versionado/ while the list still names data/ (the PR 89 proof on the PC stopped here)
+    proof = tmp_path / "versionado" / "audits" / "x" / "prova.md"
+    proof.parent.mkdir(parents=True)
+    proof.write_text("prova", encoding="utf8")
+    _write(tmp_path, prova="data/audits/x/prova.md")
+    assert versions.ids(tmp_path) == ["160180"]
+
+
 def test_a_vintage_preparation_takes_the_listed_versions_out_of_every_input_with_a_document_id(tmp_path):
     _write(tmp_path)
     inputs = tmp_path / "insumos"
