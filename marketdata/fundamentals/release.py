@@ -12,18 +12,13 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Optional, Union
 
+from marketdata.utils.insumos import insumo
 from marketdata.utils.paths import localizar
 
 ANCHOR = "v17"
 LIVE_CATALOG = Path("data/live/catalogo_live.json")
 RELEASE_FILE = "release.json"
-ANCHORS = {ANCHOR: {"panel": "versionado/exports/v17_20261030/painel_fundamentos.parquet", "dictionary": "versionado/exports/v17_20261030/dicionario.parquet",
-                    "companies": "versionado/exports/v17_20261030/empresas_v17.parquet", "columns": "versionado/audits/instrumento_20261031/colunas_v17.csv",
-                    "knowledge": "versionado/audits/instrumento_20261031/conhecimento_celulas_v17.parquet", "restated_knowledge": "data/exports/v17_20261030/pit_vs_reapresentado.parquet",
-                    "lineage": "data/audits/v17_20261030/pit/reintegrado/analytical_long.parquet", "lineage_restated": "data/audits/v17_20261030/restated/reintegrado/analytical_long.parquet",
-                    "instruments": "versionado/audits/formacao_v16_20261028/candidatos_v16.csv", "ticker_windows": "versionado/research/round19/janelas_ticker_v16.csv",
-                    "symbol_dates": "versionado/audits/instrumento_20261031/tickers_b3_v17.csv", "formation_rows": "data/exports/mestrado_didatico_v17_20261030/observacoes_auditadas.parquet",
-                    "successions": "versionado/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"}}
+ANCHORS = {ANCHOR: insumo("v17")}
 OPTIONAL_FILES = {"restated_knowledge", "formation_rows"}
 ISO_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 
