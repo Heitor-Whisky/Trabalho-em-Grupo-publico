@@ -49,7 +49,10 @@ class DisclosedValues:
                 if hashlib.file_digest(f,'sha256').hexdigest()!=r['source']['sha256']:
                     raise ValueError('Disclosed source hash mismatch')
             self.source_paths.append(p)
-        self.digest=hashlib.sha256(json.dumps(c,sort_keys=True).encode()).hexdigest()
+        # Identity of the catalog (audit of 08/12/2026, finding 8): what it says, not where its PDFs sit on this machine. The file is
+        # proven by source.sha256 above; source.local_file stays out of the digest and of the lineage, so the same catalog in another folder
+        # or on another computer gives the same digest and the same cells.
+        self.digest=hashlib.sha256(json.dumps(_portable(c),sort_keys=True).encode()).hexdigest()
 
     @classmethod
     def load(cls,path):
@@ -72,13 +75,13 @@ class DisclosedValues:
                 reasons=set()
                 if any(r['status']!='validated' for r in rows):reasons.add('external_disclosure_not_validated')
                 if any(start<b<=end for b in engine.breaks):reasons.add('external_accounting_break_crossed')
-                values={Decimal(str(r['value_original']))*Decimal(str(r['factor_to_brl'])) for r in rows}
-                if len(values)!=1 or len({r['definition'] for r in rows})!=1:reasons.add('conflicting_external_disclosures')
-                out[name]=Cell(None if reasons else next(iter(values)),reasons,
+                value,rounding=_agreed_value(rows)  # the same tolerance as for_period (researcher, 08/12/2026)
+                if value is None or len({r['definition'] for r in rows})!=1:reasons.add('conflicting_external_disclosures')
+                out[name]=Cell(None if reasons else value,reasons,
                     {'disclosed:'+r['id'] for r in rows},formula='externally_disclosed_exact_period',
                     calculation={'method':'externally_disclosed_exact_period','catalog_version':self.catalog['version'],
-                        'catalog_sha256':self.digest,'sources':rows,'document':obs['document_key'],
-                        'period_start':start,'period_end':end,'no_roll_forward_or_mixed_definitions':True})
+                        'catalog_sha256':self.digest,'sources':[_portable_record(r) for r in rows],'document':obs['document_key'],
+                        'period_start':start,'period_end':end,'no_roll_forward_or_mixed_definitions':True}|({'rounding_agreement':rounding} if rounding else {}))
         return out
 
     def for_period(self,company_id,consolidated,start,end,cutoff,breaks=(),measure='ebitda_disclosed',proofs=None):
@@ -99,11 +102,20 @@ class DisclosedValues:
         return Cell(None if reasons else value,reasons,{'disclosed:'+r['id'] for r in rows},
             formula='externally_disclosed_exact_period',
             calculation={'method':'externally_disclosed_exact_period','catalog_version':self.catalog['version'],
-                'catalog_sha256':self.digest,'sources':rows,'document':';'.join(sorted({r['document_key'] for r in rows})),
+                'catalog_sha256':self.digest,'sources':[_portable_record(r) for r in rows],'document':';'.join(sorted({r['document_key'] for r in rows})),
                 'period_start':start,'period_end':end,'cutoff':cutoff}|({'rounding_agreement':rounding} if rounding else {}))
 
 
 ROUNDING_TOLERANCE=Decimal('0.005')
+
+
+def _portable_record(r):
+    """A record without source.local_file, the path of the PDF on the machine that built the catalog."""
+    return r|{'source':{k:v for k,v in r['source'].items() if k!='local_file'}} if isinstance(r.get('source'),dict) else r
+
+
+def _portable(catalog):
+    return catalog|{'records':[_portable_record(r) for r in catalog.get('records',[])]}
 
 
 def _agreed_value(rows):

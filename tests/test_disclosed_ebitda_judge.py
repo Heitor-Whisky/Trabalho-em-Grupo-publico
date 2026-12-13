@@ -175,3 +175,25 @@ def test_two_documents_that_differ_by_rounding_agree(tmp_path):
     assert cell.value == 1234512 and cell.calculation['rounding_agreement']['selected_record'] == 'milhares'
     far = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path, '100', id='a'), record(tmp_path, '101', id='b')]})
     assert 'conflicting_external_disclosures' in far.for_period('C', True, '2023-01-01', '2023-03-31', '2023-05-15').reasons
+
+
+def test_the_catalog_identity_does_not_depend_on_where_the_pdf_sits(tmp_path):
+    # auditoria de 08/12/2026, achado 8: o mesmo catálogo em outra pasta dá o mesmo digest, e a linhagem não guarda o caminho local
+    (tmp_path / 'a').mkdir()
+    (tmp_path / 'b').mkdir()
+    one, other = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path / 'a')]}), \
+        DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path / 'b')]})
+    assert one.digest == other.digest
+    cell = one.for_period('C', True, '2023-01-01', '2023-03-31', '2023-05-15')
+    assert 'local_file' not in cell.calculation['sources'][0]['source'] and cell.calculation['sources'][0]['source']['sha256']
+    assert DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path / 'a', value='106')]}).digest != one.digest
+
+
+def test_the_observation_document_tolerates_rounding_like_the_period(tmp_path):
+    catalog = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [
+        record(tmp_path, '1234.5', scale='MIL', factor_to_brl=1000, id='milhoes'), record(tmp_path, '1234512', id='milhares')]})
+    engine = SimpleNamespace(observation={'company_id': 'C', 'reference_date': '2023-03-31', 'document_key': 'C|IPE|1', 'filing_version': 1,
+                                          'filing_date': '2023-04-20'}, consolidated=True, cutoff='2023-05-15', breaks=[])
+    cell = catalog.for_observation(engine, {})['ebitda_disclosed_quarter']
+    assert cell.value == 1234512 and cell.calculation['rounding_agreement']['selected_record'] == 'milhares'
+    assert 'local_file' not in cell.calculation['sources'][0]['source']
