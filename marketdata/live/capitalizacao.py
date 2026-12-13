@@ -915,7 +915,8 @@ def ler_erro_provado_datas(pasta, erro_provado: pl.DataFrame, erro_provado_dezem
     do PR 90). A correção continua no mês da linha, porque a quantidade de ações é um fato do mês e o erro estava no registro; a data fica gravada
     para o estudo poder filtrar. Para se: o arquivo falta ou tem outras colunas; uma data vazia ou fora do formato; chave repetida; linha do
     registro sem data ou data sem linha; sha_linha diferente do conteúdo da linha (documento ou motivo mudou); uma data de entrega escrita no
-    texto da linha posterior à data_prova (o extrator perdeu um documento citado)."""
+    texto da linha posterior à data_prova (o extrator perdeu um documento citado); uma linha sem prova posterior com número citado sem data
+    (ids_sem_data), porque o número sem data pode ser o documento entregue depois do mês."""
     caminho = Path(pasta) / ERRO_PROVADO_DATAS
     if not caminho.is_file():
         raise SystemExit(f"{ERRO_PROVADO_DATAS} ausente: toda linha do erro provado leva a data da prova (decisão de 13/12/2026)")
@@ -944,6 +945,12 @@ def ler_erro_provado_datas(pasta, erro_provado: pl.DataFrame, erro_provado_dezem
         escritas = entregas_escritas((r["documento"] or "") + " || " + (r["motivo"] or ""))
         if escritas and escritas[-1] > r["data_prova"]:
             subdatadas.append((r["company_id"], r["ano_mes"], r["camada"], r["data_prova"], escritas[-1]))
+    fim_do_mes = (pl.col("ano_mes") + "-01").str.to_date("%Y-%m-%d").dt.month_end()
+    incompletas = datas.filter(pl.col("ids_sem_data").fill_null("").str.strip_chars().str.len_chars().gt(0)
+                               & (pl.col("data_prova").str.to_date("%Y-%m-%d") <= fim_do_mes))
+    if incompletas.height:  # 2ª conferência da revisão do PR 90 (R1): o número sem data pode ser o documento posterior
+        raise SystemExit(f"{ERRO_PROVADO_DATAS}: linha sem prova posterior com número citado sem data (date o número ou dê um piso): "
+                         f"{incompletas.select('company_id', 'ano_mes', 'camada', 'ids_sem_data').rows()[:5]}")
     if trocadas:
         raise SystemExit(f"{ERRO_PROVADO_DATAS}: sha_linha não confere com o documento e o motivo da linha (a linha mudou; refaça a data): {trocadas[:5]}")
     if subdatadas:

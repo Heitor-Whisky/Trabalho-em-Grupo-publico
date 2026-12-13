@@ -1881,6 +1881,13 @@ def test_data_da_prova_ausente_ou_sobrando_para(tmp_path):
     pl.DataFrame([linha | {"data_prova": "2015-05-09"}]).write_csv(tmp_path / cap.ERRO_PROVADO_DATAS)
     with pytest.raises(SystemExit, match="entrega escrita"):
         cap.ler_erro_provado_datas(tmp_path, reg, vazio)
+    # número citado sem data numa linha sem prova posterior: pode ser o documento posterior (2ª conferência do PR 90, R1)
+    reg_mar = reg.with_columns(pl.lit("2015-05").alias("ano_mes"))
+    pl.DataFrame([linha | {"ano_mes": "2015-05", "ids_sem_data": "999"}]).write_csv(tmp_path / cap.ERRO_PROVADO_DATAS)
+    with pytest.raises(SystemExit, match="sem data"):
+        cap.ler_erro_provado_datas(tmp_path, reg_mar, vazio)
+    pl.DataFrame([linha | {"ids_sem_data": "999"}]).write_csv(tmp_path / cap.ERRO_PROVADO_DATAS)
+    assert cap.ler_erro_provado_datas(tmp_path, reg, vazio).height == 1  # 2015-03 com prova de 2015-05-10: posterior, passa
 
 
 def test_entregas_escritas_no_texto_do_registro():

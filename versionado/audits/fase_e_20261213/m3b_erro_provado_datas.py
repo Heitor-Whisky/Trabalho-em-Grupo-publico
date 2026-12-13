@@ -10,6 +10,8 @@ O que mudou desde a M3 (pc/parte_e2/m3_erro_provado_datas.py), condição A1 e a
 - um número com mais de uma data no índice usa a data da mesma companhia e, entre elas, a mais tardia (antes: a mais antiga, sem conferir a
   companhia);
 - a fatia do índice com os números citados é gravada (m3b_indice_citados.csv), para a data ser refeita sem o PC;
+- o dia seguinte à data de referência de um ITR ou DFP citado com número é um piso (R1 da 2ª conferência: o ITR 2022-06-30 citado sem data
+  no índice);
 - cada linha leva sha_linha (sha256 de documento, sha256 e motivo), que capitalizacao.ler_erro_provado_datas confere.
 
 A regra é a da decisão do pesquisador de 13/12/2026 ("Corrige, com a data da prova"): a data é a entrega do último documento citado na linha.
@@ -41,6 +43,8 @@ IPE_PERTO = re.compile(r"\b(?:[Aa]ta|comunicado|[Ff]ato relevante|IPE|AGE|AGO|RC
 # a data de entrega escrita no texto (igual a capitalizacao.PADROES_ENTREGA_ESCRITA)
 ENTREGAS = [re.compile(r"entregue\s+(?:em\s+)?" + D), re.compile(r"\(\d{3,7}(?:\s+v\d+)?,\s*(?:entregue\s+(?:em\s+)?)?" + D),
             re.compile(r"\bv\d+\s*\(" + D)]
+# a data de referência de um ITR ou DFP citado com número ("ITR 2022-06-30 (119548, ..."): o documento só é entregue depois dela
+REFERENCIA = re.compile(r"\b(?:ITR|DFP)\s+" + D + r"\s*(?:v\d+\s*)?\(\d{3,7}")
 # o documento sem número: um ato com a data, sem número no mesmo trecho
 ATO = re.compile(r"\b(?:[Aa]ta|[Cc]omunicado|[Ff]ato relevante)\b(?P<meio>[^|;()\d]{0,40}?)\bde\s+" + D + r"(?P<depois>[^|;]{0,15})")
 
@@ -88,6 +92,12 @@ def numeros(texto: str, coluna_documento: bool) -> list:
 
 def entregas_escritas(texto: str) -> list:
     return sorted({iso(m.group(1)) for p in ENTREGAS for m in p.finditer(texto)})
+
+
+def referencias(texto: str) -> list:
+    """O dia seguinte à data de referência de cada ITR ou DFP citado com número: piso da entrega (revisão do PR 90, R1)."""
+    from datetime import date, timedelta
+    return sorted({(date.fromisoformat(iso(m.group(1))) + timedelta(days=1)).isoformat() for m in REFERENCIA.finditer(texto)})
 
 
 def atos_sem_numero(texto: str) -> list:
@@ -229,7 +239,7 @@ def datar(repositorio: Path, linhas_indice: list) -> tuple:
                     u["entrega"], u["fonte"] = d["entrega"], d["fonte"]
             escritas = entregas_escritas(texto)
             atos = atos_sem_numero(texto)
-            pisos = escritas + [a for a, posterior in atos if posterior]
+            pisos = escritas + [a for a, posterior in atos if posterior] + referencias(texto)
             sem_data = sorted(i for i, d in unicos.items() if not d["entrega"])
             com_data = [d["entrega"] for d in unicos.values() if d["entrega"]] + pisos
             data_prova = max(com_data) if com_data else None
