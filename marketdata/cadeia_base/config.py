@@ -81,7 +81,9 @@ class Cadeia:
         self.LOCK_LABELS = dict(r["rotulos_da_trava"])
         self.FORMATION_DROPPED = list(r.get("colunas_retiradas_da_formacao") or [])
         self.STALE = tuple(r["cadeia_antiga"])
-        self.WRITABLE = [self.BASE_STAGING, self.O, self.NEW_BASE, self.NEW_BASE.with_name(self.NEW_BASE.name + ".partial")]
+        # as capturas da recontagem dos cenários, no motor (rodada5: rodada5_base_cenarios_4)
+        self.CAPTURE = self.ENGINE / ((r.get("trava") or {}).get("pasta_dos_cenarios") or f"{self.BASE_LABEL}_cenarios")
+        self.WRITABLE = [self.BASE_STAGING, self.O, self.NEW_BASE, self.NEW_BASE.with_name(self.NEW_BASE.name + ".partial"), self.CAPTURE]
 
     def path(self, value) -> Path:
         text = str(value)

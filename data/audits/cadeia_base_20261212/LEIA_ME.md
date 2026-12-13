@@ -43,7 +43,7 @@ porque a pasta da referência foi reescrita pela _r3). A vigia, com `--so-regist
 
 A trava da 3ª revisão independente, que registrou a rodada5_base, entra no módulo com as etapas `recontar-cenarios --lado a|b` e
 `recalcular-marcas` antes da `trava`, e o portão da cópia (`copiar --so-conferir-trava`). As três chaves decididas por Heitor ficam em `trava` na
-configuração. Cópias dos scripts de referência: `referencia_r3/` (do privado, commit bed99965). Um teste confere que toda função e constante deles
+configuração. Cópias dos scripts de referência: `referencia_r3/` (do privado: trava, recálculo das marcas e recontagem do commit bed99965; `copiar_base` do ef71b3da, o que registrou a base). Um teste confere que toda função e constante deles
 está nos módulos com a mesma árvore sintática, salvo as adaptadas (caminhos e chaves da configuração, identidade dos módulos).
 
 Prova no PC, depois da prova do PR 74 (o staging `_prova` já montado):
@@ -57,7 +57,19 @@ Prova no PC, depois da prova do PR 74 (o staging `_prova` já montado):
    igual) e o que dele depende (`entrada_prepare_frame.sha256`, `entradas.a/b`, `evidencia.sha256`), e os sha256 de configurações que citam `_prova`.
 
 Resultado (13/12/2026, 00:46 UTC; privado b6205210, `pc/parte_cadeia/regra_nova_trava/prova_completa`; commit 71cc7514): cadeia inteira refeita com a
-vigia exigindo, nenhuma abertura fora. Trava `tudo_ok` (83/83 checagens, 153 linhas, a 026441 por elegibilidade, main 11.704 linhas e 353 companhias) e o
+vigia exigindo, nenhuma abertura fora. Trava `tudo_ok` (as 8 checagens aprovadas e os 83 cenários provados, 153 linhas, a 026441 por elegibilidade, main 11.704 linhas e 353 companhias) e o
 portão da cópia aprova. Contra as evidências registradas: 181 iguais, 4 iguais trocando pastas, 15 diferentes (só os itens acima), 0 ausentes; nenhum
 dado difere. Contra o retrato de 12:50: nenhum dado difere; ausentes só `trava/` e `trava.json` da regra antiga (a nova grava em
 `trava_aceitar_com_motivos_proprios_r3/`).
+
+## Depois do PR 75 (13/12/2026)
+
+- O comparador chega a `tudo_ok` sozinho nas diferenças que a prova do PR 74 leu à mão: o id da execução da trava-mestra (campo `execucao` nos JSON,
+  coluna `execucao` nos CSVs, com as mesmas linhas na mesma ordem) e o sha256 citado num recibo de um arquivo que ele mesmo aceitou (igual trocando
+  pastas, só código ou só a execução). O pickle da recontagem (`entrada_prepare_frame.pkl`, que guarda os caminhos `_prova`) continua fora: o quadro
+  dele é conferido pela recontagem (`refaz_o_lado`).
+- A vigia passa a vigiar todo arquivo que não é código (regra invertida): antes, um arquivo fora de data/, examples/, config/ e do motor passava sem
+  registro. Antes da próxima base, rodar uma vez com `--so-registrar` e conferir `aberturas/*.csv`: uma leitura de biblioteca fora do Python
+  (configuração do usuário, cache) apareceria ali.
+- `recontar-cenarios` e `recalcular-marcas` ganham as guardas das outras etapas: param se a base já foi copiada ou registrada, exigem o preflight
+  aprovado e só escrevem nos recibos e na pasta das capturas.

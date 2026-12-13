@@ -16,7 +16,7 @@ import polars as pl
 
 import marketdata.services.estimation_preparation as ep
 import marketdata.services.preparation.scenarios as sc
-from marketdata.cadeia_base.comum import sha
+from marketdata.cadeia_base.comum import approved_preflight, assert_writable, guard_published, sha
 from marketdata.cadeia_base.recalcular_marcas import capture_folder
 
 KEY = ["company_id", "formation_date"]
@@ -38,6 +38,10 @@ def main(c, side: str):
     if side not in SIDES:
         raise SystemExit(f"lado desconhecido: {side} (use a ou b)")
     config, recorded = SIDES[side]
+    # guardas da cadeia, que o script não tinha (revisão do PR 75): a base registrada não é refeita, o preflight aprovado vale, escrita só na pasta das capturas e nos recibos
+    guard_published(c)
+    approved_preflight(c)
+    assert_writable(c, capture_folder(c) / side, OUT)
     cfg = json.loads(Path(config).read_text("utf8"))
     # _3: a primeira captura não via as chamadas de scenarios.py (demonstracao_anterior); a _2 foi interrompida para guardar também signal_date,
     # prior_eligible_formations, statement_fallback_used e o número de substituições de fallback_panel. _4 (2ª revisão independente): grava a identidade

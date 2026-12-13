@@ -44,7 +44,7 @@ from pathlib import Path
 import pandas as pd
 import polars as pl
 
-from marketdata.cadeia_base.comum import read_json
+from marketdata.cadeia_base.comum import approved_preflight, assert_writable, guard_published, read_json
 from marketdata.live import base, rules as rule_files
 from marketdata.live.update import LINEAGE_MARK_COLUMNS, _read_marks_source
 from marketdata.services import quality_flags as qf
@@ -60,7 +60,7 @@ SIDES = {}
 
 def capture_folder(c) -> Path:
     """A pasta das capturas da recontagem dos cenários (recontar_cenarios), no motor; rodada5: rodada5_base_cenarios_4."""
-    return c.ENGINE / ((c.raw.get("trava") or {}).get("pasta_dos_cenarios") or f"{c.BASE_LABEL}_cenarios")
+    return c.CAPTURE
 
 
 def _bind(c) -> None:
@@ -457,6 +457,10 @@ def scope(names_: Names, summary: dict) -> list:
 
 def main(c):
     _bind(c)
+    # guardas da cadeia, que o script não tinha (revisão do PR 75): a base registrada não é refeita, o preflight aprovado vale, escrita só nos recibos
+    guard_published(c)
+    approved_preflight(c)
+    assert_writable(c, OUT)
     OUT.mkdir(exist_ok=True)
     cfg = json.loads((B_BASE / "config_used.json").read_text("utf8"))
     companies = sorted(set(pl.read_csv(SIDES["b"]["marcas"], infer_schema_length=0)["company_id"]) | set(pl.read_csv(SIDES["a"]["marcas"], infer_schema_length=0)["company_id"]))

@@ -4,11 +4,13 @@ Por que: até 12/12/2026 ninguém sabia, sem rodar, o que a cadeia lia. Scripts 
 arquivo; a reorganização de 12/12/2026 tirou do master pastas que a base lia e só a rodada descobriu (PRs 69 e 71). Aqui cada etapa declara o que
 lê, por grupos com nome (``GRUPOS``), e a vigia confere cada abertura de arquivo da etapa contra essa lista.
 
-O que conta como insumo: todo arquivo aberto para leitura dentro de data/, examples/ e config/ do projeto, ou dentro do motor (C:/motor_execucoes).
-O código (marketdata, bibliotecas) não conta: ele entra pela identidade e pelo commit. As aberturas são vistas por dois caminhos: o gancho de auditoria
-do Python (evento "open", que cobre open, pathlib e pandas) e os leitores do polars (todo read_* e scan_*) e do pyarrow.parquet, que abrem o arquivo
-fora do gancho. Não são vistos: duckdb, subprocessos e arquivo fora dessas pastas. As duas etapas do motor (``formation`` e ``prepare-estimation``) rodam
-fora da vigia: os insumos delas valem pelo manifest que o motor grava.
+O que conta como insumo: todo arquivo aberto para leitura que não é código (regra invertida, revisão independente do PR 74: antes só data/, examples/,
+config/ e o motor eram vigiados, e um arquivo em outra pasta passava sem registro). Código é o checkout do projeto e o do código fora de data/,
+examples/ e config/, a instalação do Python e as bibliotecas (prefixos e sys.path) e as pastas do sistema; ele entra pela identidade e pelo commit.
+Quando um arquivo está em mais de uma dessas pastas vale a mais funda (projeto dentro do motor = código; motor dentro do projeto = dado). As aberturas
+são vistas por dois caminhos: o gancho de auditoria do Python (evento "open", que cobre open, pathlib e pandas) e os leitores do polars (todo read_* e
+scan_*) e do pyarrow.parquet, que abrem o arquivo fora do gancho. Não são vistos: duckdb e subprocessos. As duas etapas do motor (``formation`` e
+``prepare-estimation``) rodam fora da vigia: os insumos delas valem pelo manifest que o motor grava.
 
 Com ``exigir=True`` (o padrão) uma abertura fora da declaração para a etapa com SystemExit, e o comando sai com erro mesmo se a parada for engolida no
 caminho; com ``exigir=False`` (``--so-registrar``) só registra. Em qualquer caso a lista das aberturas vai para <recibos>/aberturas/<etapa>.csv (passo,
@@ -109,6 +111,42 @@ def _norm(path) -> str:
     return str(Path(path).resolve()).replace("\\", "/").casefold().rstrip("/")
 
 
+SISTEMA = ("/usr", "/lib", "/lib64", "/bin", "/sbin", "/etc", "/proc", "/sys", "/dev", "/run", "/System", "/Library")  # e, no Windows, %SystemRoot%
+
+
+def rotulos(c) -> list:
+    """[(pasta, é_dado)]: o que a vigia sabe de cada pasta. Dado: data/, examples/ e config/ do projeto e do checkout do código, e o motor. Código: o
+    resto dos dois checkouts, o Python e as bibliotecas (prefixos, site-packages, sys.path) e as pastas do sistema."""
+    import os
+    import site
+    import sysconfig
+
+    from marketdata.cadeia_base.comum import CODE_ROOT
+
+    roots = [Path(c.ROOT), CODE_ROOT]
+    data = [r / d for r in roots for d in ("data", "examples", "config")] + [Path(c.ENGINE)]
+    code = list(roots) + [Path(x) for x in {sys.prefix, sys.base_prefix, sys.exec_prefix, *sysconfig.get_paths().values()} if x]
+    try:
+        code += [Path(x) for x in site.getsitepackages() + [site.getusersitepackages()]]
+    except AttributeError:  # virtualenv antigo sem getsitepackages
+        pass
+    if os.environ.get("SystemRoot"):
+        code.append(Path(os.environ["SystemRoot"]))
+    if os.name != "nt":
+        code += [Path(x) for x in SISTEMA]
+    # sys.path também é código, menos o que contém o projeto ou o motor inteiro (um "" ou "/" no caminho apagaria a vigia)
+    anchors = [_norm(p) for p in data]
+    for entry in sys.path:
+        if entry:
+            e = _norm(entry)
+            if not any(a == e or a.startswith(e + "/") for a in anchors):
+                code.append(Path(entry))
+    out = {}
+    for p, dado in [(p, False) for p in code] + [(p, True) for p in data]:  # dado depois: na mesma pasta, dado vence
+        out[_norm(p)] = dado
+    return sorted(out.items())
+
+
 class Vigia:
     """O que uma etapa pode ler, e o registro do que ela leu."""
 
@@ -125,9 +163,8 @@ class Vigia:
             folders += d
         self.files = {_norm(p) for p in files}
         self.folders = [_norm(p) for p in folders]
-        # dados do projeto (data, examples, config) e o motor; o resto do projeto é código, mesmo quando o projeto está dentro do motor
-        self.watched = [_norm(c.ROOT / d) for d in ("data", "examples", "config")]
-        self.engine, self.root = _norm(c.ENGINE), _norm(c.ROOT)
+        # pastas com rótulo (dado ou código); a mais funda que contém o arquivo decide, e arquivo fora de todas é dado
+        self.rotulos = rotulos(c)
         self.aberturas, self.fora = [], []
         self.escritos = set()  # o que a etapa gravou por open(): reler a própria saída não é insumo
 
@@ -137,11 +174,8 @@ class Vigia:
 
     def vigiado(self, path) -> bool:
         p = _norm(path)
-        inside = lambda roots: any(p == d or p.startswith(d + "/") for d in roots)
-        if inside(self.watched):
-            return True
-        # no motor e no projeto ao mesmo tempo: vale a pasta mais funda (projeto dentro do motor = código; motor dentro do projeto = dado)
-        return inside([self.engine]) and (not inside([self.root]) or len(self.engine) > len(self.root))
+        hits = [(len(d), dado) for d, dado in self.rotulos if p == d or p.startswith(d + "/")]
+        return max(hits)[1] if hits else True
 
     def ver(self, via: str, path) -> None:
         if not self.ativa or path is None or isinstance(path, int):

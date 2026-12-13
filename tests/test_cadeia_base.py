@@ -232,6 +232,16 @@ def test_watch_ignores_the_project_code_when_the_project_sits_inside_the_engine_
     assert not v.vigiado(root / "scripts/x.py") and v.vigiado(root / "data/live/outro.parquet") and v.vigiado(tmp_path / "vivo_x/dado.csv")
 
 
+def test_watch_sees_a_read_outside_every_known_folder(small, tmp_path_factory):
+    """Regra invertida: arquivo fora do projeto, do motor, do Python e do sistema é dado (antes passava sem registro)."""
+    other = tmp_path_factory.mktemp("fora") / "planilha.csv"
+    other.write_text("a\n1\n", encoding="utf8")
+    with insumos.vigiar(small, "comparar-formacao", exigir=False) as v:
+        open(other, encoding="utf8").read()
+        open(Path(json.__file__), encoding="utf8").read()  # biblioteca padrão: código
+    assert [Path(f).name for f in v.fora] == ["planilha.csv"]
+
+
 def test_watch_lets_a_step_reread_what_it_wrote(small):
     """configurar-formacao grava formacao.json e relê para o sha256: reler a própria saída não é insumo."""
     own = small.ROOT / "data/live/saida_da_etapa.json"
@@ -281,6 +291,22 @@ def test_the_proof_runs_over_a_registered_release_but_never_copies(tmp_path):
                 comum.guard_published(c)
 
 
+@pytest.mark.parametrize("etapa", ["recontar_cenarios", "recalcular_marcas"])
+def test_the_new_lock_steps_refuse_a_registered_base_and_need_the_preflight(tmp_path, etapa):
+    """Revisão do PR 75: recontar-cenarios e recalcular-marcas ganham as guardas das outras etapas (o script não as tinha)."""
+    raw = json.loads(CONFIG.read_text("utf8")) | {"motor": str(tmp_path / "motor")}
+    c = config.Cadeia(arquivo=CONFIG, raw=raw, ROOT=tmp_path)
+    mod = importlib.import_module(f"marketdata.cadeia_base.{etapa}")
+    run = (lambda: mod.main(c, "a")) if etapa == "recontar_cenarios" else (lambda: mod.main(c))
+    (c.LIVE / c.BASE_LABEL).mkdir(parents=True)
+    with pytest.raises(SystemExit, match="já foi copiada ou publicada"):
+        run()
+    (c.LIVE / c.BASE_LABEL).rmdir()
+    with pytest.raises(SystemExit, match="preflight.json não aprovou"):
+        run()
+    assert c.CAPTURE in c.WRITABLE and not (c.CAPTURE / "a").exists()
+
+
 def test_proof_comparison_accepts_only_folder_names_and_code_fields(tmp_path, monkeypatch):
     spec = importlib.util.spec_from_file_location("comparar_retrato", ROOT / "data/audits/cadeia_base_20261212/comparar_retrato.py")
     comparar = importlib.util.module_from_spec(spec)
@@ -303,6 +329,37 @@ def test_proof_comparison_accepts_only_folder_names_and_code_fields(tmp_path, mo
     res = json.loads((tmp_path / "prova.json").read_text("utf8"))
     assert res["iguais"] == 1 and list(res["recibos_so_codigo"]) == ["recibos/trava.json"]
     assert [d["arquivo"] for d in res["diferentes"]] == ["recibos/outro.csv"] and not res["tudo_ok"]
+
+
+def test_proof_comparison_reaches_tudo_ok_alone_over_run_ids_and_cited_hashes(tmp_path, monkeypatch):
+    """A prova do PR 74 precisou de leitura à mão: id da execução da trava-mestra e sha256 de configurações que citam as pastas _prova."""
+    spec = importlib.util.spec_from_file_location("comparar_retrato", ROOT / "data/audits/cadeia_base_20261212/comparar_retrato.py")
+    comparar = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(comparar)
+    ref, new = tmp_path / "recibos", tmp_path / "recibos_prova"
+    for root, run in ((ref, "r1"), (new, "r2")):
+        root.mkdir()
+        (root / "config.json").write_text(json.dumps({"saida": f"{root.as_posix()}/base"}), encoding="utf8")
+        (root / "celulas.csv").write_text(f"a,execucao,b\n1,{run},2\n", encoding="utf8")
+    cite = lambda root, run: {"execucao": run, "config": comparar.sha(root / "config.json"), "celulas": comparar.sha(root / "celulas.csv")}
+    (ref / "trava.json").write_text(json.dumps(cite(ref, "r1")), encoding="utf8")
+    (new / "trava.json").write_text(json.dumps(cite(new, "r2")), encoding="utf8")
+    (ref / "resumo.json").write_text(json.dumps({"trava": comparar.sha(ref / "trava.json")}), encoding="utf8")  # cita um recibo
+    (new / "resumo.json").write_text(json.dumps({"trava": comparar.sha(new / "trava.json")}), encoding="utf8")
+    names = ("resumo.json", "trava.json", "config.json", "celulas.csv")
+    retrato = {"raizes": {"recibos": {"raiz": str(ref), "lista": [{"caminho": n, "sha256": comparar.sha(ref / n)} for n in names]}}}
+    (tmp_path / "retrato.json").write_text(json.dumps(retrato), encoding="utf8")
+    monkeypatch.setattr(sys, "argv", ["x", str(tmp_path / "retrato.json"), "--saida", str(tmp_path / "prova.json")])
+    comparar.main()
+    res = json.loads((tmp_path / "prova.json").read_text("utf8"))
+    assert res["tudo_ok"] and res["csv_sem_execucao"] == ["recibos/celulas.csv"] and res["iguais_trocando_pastas"] == 1
+    assert sorted(res["sha_citado_de_arquivo_aceito"]) == ["recibos/resumo.json", "recibos/trava.json"]
+    # uma célula de dado diferente continua reprovando, e o recibo que cita o CSV também
+    (new / "celulas.csv").write_text("a,execucao,b\n1,r2,3\n", encoding="utf8")
+    with pytest.raises(SystemExit):
+        comparar.main()
+    res = json.loads((tmp_path / "prova.json").read_text("utf8"))
+    assert sorted(d["arquivo"] for d in res["diferentes"]) == ["recibos/celulas.csv", "recibos/resumo.json", "recibos/trava.json"]
 
 
 # --- revisão independente do PR 74 ----------------------------------------------------------------------------------------------------------------
