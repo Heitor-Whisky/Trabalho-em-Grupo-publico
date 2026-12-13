@@ -308,7 +308,8 @@ def delisting_corrections(registry, windows, bars):
                 kind = base["correction_type"] = "opa_cash_exit"  # nothing received trades on the B3: documented values only, as a cash exit
             parts += [external_text] if external_text else []
             text = ("troca por " + " e ".join(parts) + (f", mais {cash_text} em dinheiro" if cash_text else "")
-                    + " por ação, avaliada na saída da janela com os proventos dos ativos recebidos")
+                    + (" por ação, avaliada na saída da janela com os proventos dos ativos recebidos na B3" if assets
+                       else " por ação, valores documentados mantidos até a saída da janela"))
         if not (entry_value > 0 and exit_value > 0):
             raise ValueError(f"Valor de saída ou de entrada não positivo: {key}")
         out.append({**base, "entry_adjusted": entry_value, "exit_adjusted": exit_value, "entry_volume": first["volume"], "exit_volume": exit_volume,
