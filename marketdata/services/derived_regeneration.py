@@ -13,6 +13,9 @@ from marketdata.services.research_conventions import ResearchConventions
 from marketdata.services.analytical_export import integrate_analytical
 from marketdata.utils.code_identity import code_identity, without_run_settings
 from marketdata.utils.files import compute_file_sha256, replace_file
+from marketdata.utils.portavel import digest_portavel_arquivo
+
+PORTABLE_CATALOGS = ('disclosed_values', 'disclosed_ebitda_judge', 'documentary_accounts', 'documentary_metadata_catalog')
 
 ENGINES = {'basic': QuarterlyResearch, 'advanced': AdvancedResearch, 'conventions': ResearchConventions}
 KEYS = ['company_id', 'reference_date', 'variable']
@@ -244,7 +247,11 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
     if any(p.resolve() == root.resolve() or root.resolve() in p.resolve().parents for p in inputs if p != config_path):
         raise ValueError('Output must be separate from frozen inputs')
     root.mkdir(parents=True, exist_ok=True)
-    hashes = {str(p): compute_file_sha256(p) for p in inputs}
+    # a documentary catalog enters by its identity without source.local_file (finding 8 of the audit of 08/12/2026): its sources are inputs
+    # of their own, by sha256, and the path of each PDF on this machine does not change the run
+    catalogs = {str(Path(settings[k])) for stage in cfg['stages'] for settings in [json.loads(Path(stage['config']).read_text(encoding='utf8'))]
+                for k in PORTABLE_CATALOGS if settings.get(k)}
+    hashes = {str(p): ('portable:' + digest_portavel_arquivo(p) if str(p) in catalogs else compute_file_sha256(p)) for p in inputs}
     selection = pl.read_parquet(cfg['selection'])
     if selection['company_id'].null_count() or selection['company_id'].is_duplicated().any():
         raise ValueError('Selection requires unique, non-null company identifiers')
@@ -349,7 +356,7 @@ def regenerate(config_path, policy_path=None, scope_policy_path=None):
         memory_budget_gb=integration.get('memory_budget_gb'), memory_factor=float(integration.get('memory_factor', 3.0)),
         company_sources=sources)
     for p, h in hashes.items():
-        if compute_file_sha256(Path(p)) != h:
+        if (('portable:' + digest_portavel_arquivo(Path(p))) if h.startswith('portable:') else compute_file_sha256(Path(p))) != h:
             raise ValueError(f'Frozen input changed during execution: {p}')
     for p, h in code_identity('marketdata.services.derived_regeneration').items():
         if code.get(p) != h:

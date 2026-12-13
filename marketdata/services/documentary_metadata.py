@@ -8,6 +8,8 @@ from pathlib import Path
 import hashlib
 import json
 
+from marketdata.utils.portavel import digest_portavel, sem_caminho_local
+
 
 SELECTORS = (
     "canonical_id", "company_id", "document_key", "filing_version",
@@ -24,7 +26,8 @@ class DocumentaryMetadata:
         catalog = self.catalog
         if catalog.get("schema_version") != 1 or not catalog.get("version"):
             raise ValueError("Documentary metadata requires schema_version=1 and a version")
-        self.digest = hashlib.sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest()
+        # identity without source.local_file (finding 8 of the audit of 08/12/2026): the same catalog in another folder gives the same digest
+        self.digest = digest_portavel(catalog)
         self.source_paths = []
         self.rules_by_id = {}
         seen = set()
@@ -73,7 +76,7 @@ class DocumentaryMetadata:
             row = original.copy()
             rules = self.rules_by_id.get(row.get("canonical_id"), [])
             if rules:
-                row["documentary_metadata_rules_json"] = json.dumps(rules, ensure_ascii=False)
+                row["documentary_metadata_rules_json"] = json.dumps(sem_caminho_local(rules), ensure_ascii=False)
                 row["documentary_metadata_version"] = self.catalog["version"]
                 row["documentary_metadata_sha256"] = self.digest
             result.append(row)
