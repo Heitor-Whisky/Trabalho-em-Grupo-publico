@@ -30,3 +30,7 @@ Montagem de ensaio da rodada5 com os oito arquivos (`--so-montar`, R5e): passa t
 ## Veículo com ativo anterior zero ou ausente (13/12/2026)
 
 - `veiculo_20261213.json`: a regra `veiculo_20261213` de `versionado/live/veiculo.json` (achado 7 da auditoria de 08/12/2026; dois cartões de 13/12/2026: ativo anterior zero dispara, e sem ativo anterior vale o balanço próprio mais antigo da janela de doze meses conhecido no corte). Mesmas variáveis, colunas e derivadas de `veiculo_20261208_marcas.json`, com a marca da versão nova; a publicação seguinte passa esta no lugar daquela.
+
+## Conflito de rotas decidido pelo documento seguinte (13/12/2026)
+
+- `conflito_rotas_desempate_20261213.json`: a regra `conflito_rotas_desempate_20261213` de `versionado/live/conflito_rotas_desempate.json` (cartão de 13/12/2026, "O documento seguinte desempata"). Só na visão reapresentada: onde a rota acumulada e a soma dos trimestres discordam, vale o lado que o ITR seguinte independente confirma a 5%; sem confirmação, fica a acumulada. Mesmas variáveis e derivadas de `conflito_rotas_20261208.json`, só as colunas `*_restated`, com as marcas da regra nova.

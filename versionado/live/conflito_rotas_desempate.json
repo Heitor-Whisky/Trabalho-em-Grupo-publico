@@ -1,0 +1,6 @@
+{
+ "version": "conflito_rotas_desempate_20261213",
+ "decisao": "Decisão do pesquisador de 13/12/2026, 18:20 UTC (cartão \"O documento seguinte desempata\"), depois da medição M1 estendida da conferência E2 (versionado/audits/fase_e_20261213/pc/parte_e2, m1b_desempate_todas.py): na visão reapresentada, quando a rota do acumulado (anual anterior + acumulado do ano − acumulado do ano anterior) e a soma dos quatro trimestres divergem, vale o lado que um documento posterior independente confirma, com tolerância de 5%. Sem confirmação, fica o acumulado, como na regra conflito_rotas_20261208. A visão PIT não muda. O documento posterior é o ITR seguinte à data da linha da perna de maior diferença (o acumulado dele menos o trimestre isolado dele), na última versão entregue até o corte; não decide quando é o documento de onde a rota do acumulado tirou a linha nem um dos documentos de onde a soma tirou algum trimestre. Medição na rodada5 reapresentada: 589 acumulado, 505 soma, 316 ambos, 235 nenhum, 398 sem documento.",
+ "views": ["reapresentado"],
+ "confirm_tolerance": 0.05
+}
