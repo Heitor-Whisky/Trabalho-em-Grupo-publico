@@ -84,7 +84,21 @@ BASE_PILOT = r"C:\motor_execucoes\v17_piloto"
 DOCUMENTS = Path(insumo("documentos_v16"))
 DOCUMENTS_RESTATED = Path(insumo("documentos_v16_reapresentado"))
 CURRENT_CONFIG = "current_config_v17.json"
-RELEASED, RELEASED_FILES = "data/research/round*/**/accounting_released/*.parquet", 205  # the released rows of v17 (preparar_v17.nci_rows)
+RELEASED, RELEASED_FILES = "research/round*/**/accounting_released/*.parquet", 205  # the released rows of v17 (preparar_v17.nci_rows), under data/ or versionado/
+
+
+def released_paths(root: Path) -> list:
+    """The released rows of v17 (RELEASED) under both roots: a file git keeps is in versionado/, the rest in data/, the same path below each (13/12/2026,
+    docs/operacao/VERSIONADO.md). Before, only data/ was read, and the 10 files of round16 that git kept left the disk with the reorganization of 12/12/2026
+    (PR 68), which stopped the preparation of the first versions (193 of 205). A file in both roots stops: one of them would be read twice."""
+    found = {}
+    for base in ("versionado", "data"):
+        for path in sorted((Path(root) / base).glob(RELEASED)):
+            relative = path.relative_to(Path(root) / base)
+            if relative in found:
+                raise ValueError(f"accounting_released em data/ e em versionado/: {relative}")
+            found[relative] = path
+    return [found[k] for k in sorted(found)]
 CURRENT_DICTIONARY = Path(insumo("dicionario_v10d"))
 LIMITED = Path(insumo("executar_limitado_v10d"))
 STAGES = ("basic", "legacy", "current")
@@ -302,7 +316,7 @@ def prepare_first_versions(label: str, after: str, root: Optional[Path] = None, 
     run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
     if _guard_contracts(earlier) and not revenue_breaks:
         raise ValueError(f"a rodada {after} tem a trava das quebras da receita: a versão 1 precisa de --quebras-receita, que a refaz com os documentos novos")
-    released = sorted(run.root.glob(RELEASED))
+    released = released_paths(run.root)
     if len(released) != RELEASED_FILES:
         raise ValueError(f"accounting_released: {len(released)} arquivos, esperados {RELEASED_FILES}")
     sources = {k: (lambda p: p if p.is_absolute() else run.root / p)(localizar(Path(v), run.root)) for k, v in insumo("rad_versao1").items()}
@@ -690,7 +704,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
             if accumulated_rule.get("dva_decides"):
                 # the value-added statement of the first-quarter document decides a pair left without a side (decision of 11/12/2026)
                 # from the account tables and from the released rows of every version, which keep 7.08.04 (decision of 11/12/2026)
-                released = sorted(run.root.glob(RELEASED))
+                released = released_paths(run.root)
                 if len(released) != RELEASED_FILES:
                     raise ValueError(f"acumulado contraditado: accounting_released com {len(released)} arquivos, esperados {RELEASED_FILES}")
                 dva = pl.concat([accumulated.dva_rows(itr_tables, first_quarter, accumulated_rule),
@@ -787,7 +801,7 @@ def _dictionary_rows(run: Run, table: dict, cut: list, inputs: Path, cut_inputs:
     receipt = {"componentes": sorted(changed), "linhas": {}}
     if not changed:
         return receipt
-    paths = sorted(run.root.glob(RELEASED))
+    paths = released_paths(run.root)
     if len(paths) != RELEASED_FILES:
         raise ValueError(f"accounting_released: {len(paths)} arquivos, esperados {RELEASED_FILES}")
     rows = ingest.component_rows(paths, changed)

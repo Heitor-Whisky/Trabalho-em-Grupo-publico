@@ -38,7 +38,7 @@ def main():
     measured = {str(int(r["id_rad"])): r for r in csv.DictReader(open(localizar(insumo("rad_versao1.comparadas"), root), encoding="utf-8"))}
     entered = {d: o for d, o in receipt["por_versao"].items() if not o.get("causa")}
     new = pl.concat([pl.read_parquet(p) for p in sorted((run.work / "versao1_liberado" / "accounting_released").glob("*.parquet"))], how="diagonal_relaxed")
-    stored = versao1.stored_rows(sorted(root.glob(update.RELEASED)), sorted(new["company_id"].unique().to_list()))
+    stored = versao1.stored_rows(update.released_paths(root), sorted(new["company_id"].unique().to_list()))
     checks = {}
     # (1) and (2): the lists
     configs = {v: json.loads(run.config(n).read_text("utf8")) for v, n in (("pit", "run_pit"), ("restated", "run_restated"))}

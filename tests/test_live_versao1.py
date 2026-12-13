@@ -211,3 +211,25 @@ def test_the_rule_file_carries_the_decision():
     root = versao1.Path(__file__).resolve().parents[1]
     rule = versao1.settings(root)
     assert rule["data"] == "2026-12-08" and rule["inicio_formacoes"] == "2011-06-30"
+
+
+def test_the_released_rows_are_read_under_both_roots_and_never_twice(tmp_path):
+    from marketdata.live import update
+
+    for base, name in (("data", "round5/accounting_released/dfp_2015.parquet"), ("versionado", "round16/contabil_2011_2025/accounting_released/dfp_2012.parquet")):
+        path = tmp_path / base / "research" / name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"x")
+    assert [p.relative_to(tmp_path).as_posix() for p in update.released_paths(tmp_path)] == [
+        "versionado/research/round16/contabil_2011_2025/accounting_released/dfp_2012.parquet", "data/research/round5/accounting_released/dfp_2015.parquet"]
+    copy = tmp_path / "data/research/round16/contabil_2011_2025/accounting_released/dfp_2012.parquet"
+    copy.parent.mkdir(parents=True)
+    copy.write_bytes(b"x")
+    with pytest.raises(ValueError, match="data/ e em versionado/"):
+        update.released_paths(tmp_path)
+
+
+def test_the_round16_released_rows_that_left_with_the_reorganization_are_back_in_versionado():
+    root = versao1.Path(__file__).resolve().parents[1]
+    folder = root / "versionado/research/round16/contabil_2011_2025/accounting_released"
+    assert sorted(p.name for p in folder.glob("*.parquet")) == [f"dfp_{y}.parquet" for y in range(2012, 2017)] + [f"itr_{y}.parquet" for y in range(2013, 2018)]
