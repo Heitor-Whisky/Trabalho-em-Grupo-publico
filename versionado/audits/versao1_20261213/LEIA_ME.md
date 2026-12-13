@@ -16,3 +16,7 @@ A decisão do pesquisador de 08/12/2026 (entre a versão 1 e a reapresentação 
 3. Publicar `preparo.json` (sem os caminhos locais) e a saída da conferência em `versionado/audits/versao1_20261213/pc/`.
 
 A rodada `versao1_prova` não é rodada (`atualizar rodar`) nesta prova: a regra entra na rodada inteira nova (fase F do plano).
+
+## As linhas liberadas do round16
+
+A reorganização de 12/12/2026 (PR 68) tirou do git as 10 partições de `research/round16/contabil_2011_2025/accounting_released` (dfp 2012 a 2016, itr 2013 a 2017), e o `git pull` as apagou da pasta do projeto. O preparo as lê (`update.released_paths`, 205 arquivos em data/ e versionado/). Este PR as traz de volta em `versionado/`, com os blobs de antes do PR 68. Para a prova, antes do merge, o PC copia as 10 para a pasta do projeto como arquivos não rastreados. **No `git pull` que trouxer o merge do PR 89**, o git recusa sobrescrever esses arquivos. Antes do pull, confira que o sha256 de cada um é igual ao do arquivo no PR (`git show origin/master:<caminho> | sha256sum`), e só então tire as 10 cópias não rastreadas. O pull as devolve rastreadas.
