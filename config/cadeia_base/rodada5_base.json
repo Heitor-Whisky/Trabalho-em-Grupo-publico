@@ -10,7 +10,7 @@
  "base_anterior": "data/live/bases/viva_20261125_rodada4",
  "base_nova": "data/live/bases/viva_20261125_rodada5",
  "staging_anterior": "C:/motor_execucoes/vivo_rodada4_base",
- "recibos_anterior": "versionado/audits/rodada4_20261205/base_viva",
+ "recibos_anterior": "versionado/insumos/cadeia/recibos_rodada4_base",
  "rodada_anterior": "C:/motor_execucoes/vivo_rodada4",
  "rotulo_rodada_anterior": "rodada4",
  "configuracao_da_linhagem": "examples/prepare_didactic_panel_v17.json",
@@ -21,7 +21,7 @@
   "capitalization_v15_3": "versionado/research/ff3_capitalizacao_v15_3_20261027/correcoes_capitalizacao_v15_3.csv",
   "capitalization_v17": "versionado/research/ff3_capitalizacao_v17_20261030/correcoes_capitalizacao_v17.csv",
   "cfo_levels": "versionado/audits/didatico_v17_20261030/niveis_fco_v17.csv",
-  "successions": "versionado/research/formacao_viva_bloco8_20261126/sucessoes_liquidez.csv",
+  "successions": "versionado/insumos/formacao/bloco8/sucessoes_liquidez.csv",
   "anchor": "versionado/audits/formacao_v17_20261030/resultado/painel_formacao.parquet",
   "live_capitalization": ["versionado/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv"]
  },

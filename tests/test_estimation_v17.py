@@ -19,7 +19,8 @@ from marketdata.estimation.run import execute, read_population
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIOUS_CODE = "e33cc12"  # the last commit with the estimation of v16.2, before these keys
-DELIVERED = ROOT / "versionado/audits/estimacao_v16_2_20261030/v16_2"
+# as tabelas entregues da estimação da v16.2: cabeçalhos e a tabela principal inteira (a pasta estimacao_v16_2_20261030 saiu do master em 13/12/2026)
+DELIVERED = Path(__file__).resolve().parent / "fixtures" / "estimacao_v16_2"
 TOLERANCE = 1e-7  # MKL varies in the last digits between runs of the same code; the synthetic design is ill-conditioned and far-tail p-values amplify it
 KEY = ["company_id", "formation_date"]
 GRID_KEYS = ["amostra", "winsorizacao", "variante", "dependente", "conjunto"]

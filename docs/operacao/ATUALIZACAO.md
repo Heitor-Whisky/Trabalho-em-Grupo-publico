@@ -329,6 +329,8 @@ python -m marketdata fontes nefin   # fatores do NEFIN; sem pasta nova quando o 
 
 ### Formação viva
 
+> **Desde 13/12/2026 (tarefa C1 do plano):** os scripts de `versionado/audits/bloco8_20261126` citados abaixo saíram do master e ficam na tag `arquivo-pre-c1` (`git checkout arquivo-pre-c1 -- versionado/audits/bloco8_20261126`). A parte da base e da formação é feita pelo comando `python -m marketdata cadeia-base` ([cadeia da base](../../versionado/audits/cadeia_base_20261212/LEIA_ME.md)); a fila de curadoria do mercado (`formacao/fila.py`) e a sobreposição ainda não estão no pacote e entram na fase D do plano, antes da rodada inteira nova. Os insumos que esses scripts liam estão em `versionado/insumos/`, e o caminho antigo continua valendo pela leitura.
+
 ```powershell
 python versionado/research/mercado_vivo_bloco8_20261126/montar.py        # insumos emendados até o último pregão da safra
 python versionado/audits/bloco8_20261126/formacao/configurar.py         # rodadas A (mercado da v17) e B (emendado) em C:/motor_execucoes/bloco8_formacao
@@ -427,6 +429,8 @@ Decisões do pesquisador de 08/12/2026 ([PENDENCIAS 0q](../pesquisa/PENDENCIAS_P
 - **B2, dívida sobre ativo:** `base.debt_without_leases(cfg)` em `marketdata/live/base.py` põe `debt_assets_pct` sobre `gross_debt_without_leases` nas features e nos cenários. Na cadeia da base viva, a opção `--sem-arrendamento` de `configurar.py` e de `montar.py` (a linhagem precisa ler a mesma variável).
 
 ### Base viva
+
+> **Desde 13/12/2026 (tarefa C1 do plano):** os scripts de `versionado/audits/bloco8_20261126` citados abaixo saíram do master e ficam na tag `arquivo-pre-c1` (`git checkout arquivo-pre-c1 -- versionado/audits/bloco8_20261126`). A parte da base e da formação é feita pelo comando `python -m marketdata cadeia-base` ([cadeia da base](../../versionado/audits/cadeia_base_20261212/LEIA_ME.md)); a fila de curadoria do mercado (`formacao/fila.py`) e a sobreposição ainda não estão no pacote e entram na fase D do plano, antes da rodada inteira nova. Os insumos que esses scripts liam estão em `versionado/insumos/`, e o caminho antigo continua valendo pela leitura.
 
 ```powershell
 python versionado/audits/bloco8_20261126/base/controle_camadas.py       # as camadas de marketdata/live/base.py dão as da v17 sobre as entradas da v17
