@@ -59,10 +59,10 @@ def approved_lock(c, path: Path = None) -> dict:
     return summary
 
 
-def main(c, so_conferir_trava: Path = None):
-    """``so_conferir_trava``: o portão sozinho, sem copiar nada (outro arquivo de trava serve ao controle negativo)."""
+def main(c, so_conferir_trava: str = None):
+    """``so_conferir_trava``: o portão sozinho, sem copiar nada; "" confere a trava decidida, um caminho confere outro resumo (controle negativo)."""
     if so_conferir_trava is not None:
-        approved_lock(c, so_conferir_trava if str(so_conferir_trava) else None)
+        approved_lock(c, Path(so_conferir_trava) if so_conferir_trava else None)
         print("trava aprovada")
         return
     if c.PROVA:

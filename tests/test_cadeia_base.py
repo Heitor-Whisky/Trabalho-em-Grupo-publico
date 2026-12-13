@@ -444,3 +444,17 @@ def test_a_base_configuration_brings_the_dictionary_next_to_its_documents(small)
     (small.OLD_BASE / "base_rodada.json").write_text(json.dumps({"inputs": {"documents": "data/live/rodada4/documentos.parquet"}}), encoding="utf8")
     files = insumos.grupos(small)["insumos_da_base_anterior"][0]
     assert small.ROOT / "data/live/rodada4/dicionario.parquet" in files
+
+
+def test_bare_so_conferir_trava_checks_the_decided_lock(monkeypatch):
+    """Prova do PR 75: --so-conferir-trava sem argumento confere a trava decidida (antes virava Path("") = ".")."""
+    from marketdata.cadeia_base import cli, copiar
+
+    parser = __import__("argparse").ArgumentParser()
+    cli.adicionar_argumentos(parser)
+    assert parser.parse_args([str(CONFIG), "copiar", "--so-conferir-trava"]).so_conferir_trava == ""
+    seen = []
+    monkeypatch.setattr(copiar, "approved_lock", lambda c, path=None: seen.append(path) or {})
+    copiar.main(config.load(CONFIG), so_conferir_trava="")
+    copiar.main(config.load(CONFIG), so_conferir_trava="outro.json")
+    assert seen == [None, Path("outro.json")]

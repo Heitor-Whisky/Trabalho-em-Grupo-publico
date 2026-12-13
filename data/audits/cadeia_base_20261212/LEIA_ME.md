@@ -52,5 +52,12 @@ Prova no PC, depois da prova do PR 74 (o staging `_prova` já montado):
    `C:/motor_execucoes/rodada5_base_cenarios_4` (as capturas).
 2. `cadeia-base config/cadeia_base/rodada5_base_prova.json recontar-cenarios --lado a`, depois `--lado b` (pesado, ~2 GB cada), `recalcular-marcas`,
    `trava` e `copiar --so-conferir-trava`.
-3. `comparar_retrato.py <retrato das evidências>`: só podem diferir a identidade (os módulos no lugar dos scripts) e o sha256 dos scripts gravado nas
-   capturas e no recálculo (`script`, `evidencia.scripts`).
+3. `comparar_retrato.py <retrato das evidências>`: podem diferir a identidade (os módulos no lugar dos scripts), o sha256 dos scripts gravado nas
+   capturas e no recálculo (`script`, `evidencia.scripts`), o sha256 do `entrada_prepare_frame.pkl` (o pickle guarda os caminhos `_prova`; o quadro é
+   igual) e o que dele depende (`entrada_prepare_frame.sha256`, `entradas.a/b`, `evidencia.sha256`), e os sha256 de configurações que citam `_prova`.
+
+Resultado (13/12/2026, 00:46 UTC; privado b6205210, `pc/parte_cadeia/regra_nova_trava/prova_completa`; commit 71cc7514): cadeia inteira refeita com a
+vigia exigindo, nenhuma abertura fora. Trava `tudo_ok` (83/83 checagens, 153 linhas, a 026441 por elegibilidade, main 11.704 linhas e 353 companhias) e o
+portão da cópia aprova. Contra as evidências registradas: 181 iguais, 4 iguais trocando pastas, 15 diferentes (só os itens acima), 0 ausentes; nenhum
+dado difere. Contra o retrato de 12:50: nenhum dado difere; ausentes só `trava/` e `trava.json` da regra antiga (a nova grava em
+`trava_aceitar_com_motivos_proprios_r3/`).

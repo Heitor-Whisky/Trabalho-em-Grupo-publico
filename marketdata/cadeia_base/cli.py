@@ -38,7 +38,7 @@ def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--variante", choices=["aceitar", "recusar"], help="trava: variante de controle da linha que só muda de elegibilidade")
     parser.add_argument("--sem-motivos-proprios", action="store_true", help="trava: variante de controle sem os motivos próprios dos cenários")
     parser.add_argument("--sem-trilha", action="store_true", help="trava: variante de controle sem o nome de regra pela trilha")
-    parser.add_argument("--so-conferir-trava", nargs="?", const="", type=Path, help="copiar: só o portão da trava (opcional: outro resumo, para controle)")
+    parser.add_argument("--so-conferir-trava", nargs="?", const="", help="copiar: só o portão da trava (opcional: outro resumo, para controle)")
 
 
 def executar(args) -> int:
