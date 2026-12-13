@@ -20,6 +20,10 @@ Por arquivo, não por pasta: 56 das 112 pastas que tinham arquivos no git são m
 
 Leem por essas funções: o preparo da rodada (configurações da v17), a cadeia da base (`marketdata/cadeia_base/config.py`, caminhos relativos da configuração), `Release.path` (catálogo e recibos), a estimação e o estudo (base didática), a capitalização (caminhos relativos), as safras de fontes e a interface (catálogo da entrega e seletores).
 
+## Insumo de pasta datada: pelo nome
+
+Desde 13/12/2026 (tarefa C4 do plano), o código do pacote não escreve o caminho de uma pasta datada (`versionado/audits/v17_20261030/...`). Ele pede o insumo pelo nome a `marketdata.utils.insumos.insumo`, que lê `config/insumos.json`, e passa o caminho por `localizar` como antes. Mudar uma pasta de lugar é mudar uma linha do registro. `tests/test_sem_pasta_datada.py` reprova a constante de caminho com diretório datado no pacote; docstring, comentário e texto de evidência (com espaço) ficam de fora. O registro está fora do fecho de imports da rodada.
+
 ## O que muda para quem trabalha
 
 - Regra curada nova, registro ou prova que deve ficar no git: grave em `versionado/` e faça `git add` normal.

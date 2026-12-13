@@ -13,8 +13,9 @@ import polars as pl
 
 from marketdata.live import download, ingest
 from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
+from marketdata.utils.insumos import insumo
 
-CATALOG = Path("data/audits/v17_20261030/documentary_control_rules_v8.json")
+CATALOG = Path(insumo("v17_catalogo_controles"))
 LIVE_RULES = Path("versionado/live/regras_curadas.json")  # rules the researcher approved reading the curation queue of a live update; the v17 catalog never changes
 APPLIED_RULES = "regras_curadas_aplicadas.json"
 POLICY_PROOFS = Path("versionado/live/politica_controles_provas.json")  # documents a measurement showed unchanged by a change of the live control policy

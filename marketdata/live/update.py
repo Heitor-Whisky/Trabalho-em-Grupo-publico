@@ -69,18 +69,19 @@ import polars as pl
 from marketdata.fundamentals.release import project_root
 from marketdata.live import versions
 from marketdata.utils.files import atomic_write_parquet, compute_file_sha256
+from marketdata.utils.insumos import insumo
 from marketdata.utils.paths import localizar, localizar_textos
 
 ENGINE_ROOT = Path("C:/motor_execucoes")
-BASE = Path("data/audits/v17_20261030")
-BASE_RUN = r"C:\motor_execucoes\v17_20261030"
+BASE = Path(insumo("v17_rodada"))
+BASE_RUN = insumo("v17_rodada_motor")
 BASE_PILOT = r"C:\motor_execucoes\v17_piloto"
-DOCUMENTS = Path("versionado/audits/v16_20261028/documents_v16.parquet")
-DOCUMENTS_RESTATED = Path("versionado/audits/v16_20261028/documents_v16_reapresentado.parquet")
+DOCUMENTS = Path(insumo("documentos_v16"))
+DOCUMENTS_RESTATED = Path(insumo("documentos_v16_reapresentado"))
 CURRENT_CONFIG = "current_config_v17.json"
 RELEASED, RELEASED_FILES = "data/research/round*/**/accounting_released/*.parquet", 205  # the released rows of v17 (preparar_v17.nci_rows)
-CURRENT_DICTIONARY = Path("versionado/audits/v10d_20261001/current_dictionary_v10d.json")
-LIMITED = Path("versionado/audits/v10d_20261001/executar_limitado.py")
+CURRENT_DICTIONARY = Path(insumo("dicionario_v10d"))
+LIMITED = Path(insumo("executar_limitado_v10d"))
 STAGES = ("basic", "legacy", "current")
 VARIANTS = {"pit": "", "restated": "_reapresentado"}
 RUN_CONFIGS = ["run_pit", "run_restated", "run_icpc09", "reintegrar_pit", "reintegrar_restated", "lacunas_pit", "lacunas_restated", "lacunas_pit_final"]

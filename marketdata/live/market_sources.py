@@ -30,11 +30,12 @@ import polars as pl
 from marketdata.fundamentals.release import project_root
 from marketdata.live import market
 from marketdata.utils.files import compute_file_sha256
+from marketdata.utils.insumos import insumo
 from marketdata.utils.paths import buscar, localizar
 
 RESEARCH = Path("data/research")
-FORMATION = Path("versionado/audits/formacao_v17_20261030/formacao_v17.json")
-OLD_VISTA = RESEARCH / "cotahist_vista_v11_20261004" / "anos"
+FORMATION = Path(insumo("v17_formacao"))
+OLD_VISTA = Path(insumo("cotahist_vista_v11"))
 CVM_VINTAGES = Path("data/raw/safras")
 ADDED_REASON = ("negociado no à vista (mercado 010, BDI v1) depois do fim das séries de referência; companhia pelo FCA (ticker inteiro declarado pelo CNPJ) "
                 "e cadastro da CVM")
