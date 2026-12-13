@@ -164,7 +164,7 @@ def test_the_rule_file_is_registered_and_a_malformed_one_is_refused(tmp_path):
 
     rule = nd.settings(Path(__file__).resolve().parents[1])
     assert rule["views"] == ["reapresentado"] and rule["confirm_tolerance"] == 0.05 and rule["version"] == "conflito_rotas_desempate_20261213"
-    assert update.NEXT_DOCUMENT == nd.RULE and update.NEXT_DOCUMENT in update.CONTRACT_RULES and str(nd.RULE) in versao.RULE_FILES
+    assert update.NEXT_DOCUMENT == nd.RULE and update.NEXT_DOCUMENT in update.CONTRACT_RULES and nd.RULE.as_posix() in versao.RULE_FILES
     assert nd.settings(tmp_path) is None
     for bad in ({"version": ""}, {"views": ["pit"]}, {"views": []}, {"confirm_tolerance": 0.5}, {"confirm_tolerance": True}, {"extra": 1}):
         with pytest.raises(ValueError):
