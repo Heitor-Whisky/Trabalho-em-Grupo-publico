@@ -1,0 +1,3 @@
+[conferir 17:12:29] trabalho pesado em curso: cadeia da prova do C1 (97c225da), sessão do backup (pid 41072, desde 2026-12-13T17:12:21); uma conferência ou rodada por vez: esperando a vez
+{'linhas': 848, 'sem_data': 0, 'prova_posterior_por_arquivo': {'erro_provado.csv': [553, 277], 'erro_provado_dezembro.csv': [2, 16]}, 'indice_citados': 1573}
+[conferir] fim: código 0, pico 0.98 GB (teto 4.0 GB), 14.5 s
