@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from marketdata.utils.paths import portable
+from marketdata.utils.paths import localizar, portable
 
 
 def test_portable_is_relative_inside_the_root_and_absolute_outside(tmp_path):
@@ -50,3 +50,15 @@ def test_o_git_nao_guarda_nada_em_data():
     if out.returncode:
         pytest.skip("sem git")
     assert out.stdout.split() == []
+
+
+def test_o_tratamento_da_base_v17_le_o_que_foi_para_versionado():
+    """config_used.json da v17 grava data/audits/.../equivalencia_escopo_b3.csv; o arquivo está em versionado/ desde 13/12/2026."""
+    from marketdata.fundamentals.study import base_treatment
+
+    root = Path(__file__).resolve().parents[1]
+    source = root / "data/exports/mestrado_didatico_v17_20261030"
+    if not localizar(source / "config_used.json", root).exists():
+        pytest.skip("config da v17 ausente")
+    _, equivalent, _ = base_treatment(root, source)
+    assert equivalent.height > 0
