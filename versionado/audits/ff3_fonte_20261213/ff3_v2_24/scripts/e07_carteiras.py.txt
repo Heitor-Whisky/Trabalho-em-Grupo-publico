@@ -1,0 +1,278 @@
+"""e07: classificação 2x3 (formação em 30/jun), painel ação-mês por INSTRUMENTO e carteiras mensais da v2.9.
+
+Mantém o desenho da v2.2 (cortes independentes: mediana do tamanho de junho e percentis 30/70 lineares do B/M; VW pelo valor de mercado documental do fim do mês anterior; vigência jul/t a jun/t+1;
+variantes principal, nefin, semfiltro e serie_retrospectiva) e muda:
+  * a posição é um INSTRUMENTO (o ticker da empresa na formação mapeado ao instrumento ativo em 30/jun); empresa do peso = empresa do instrumento no fim do mês anterior;
+  * quantidade/valor de mercado vêm de e04 (motor por classe; zero documentado, ausente, inconsistente e indeterminado separados);
+  * INDICADORES DE QUALIDADE separados para VW (por peso) e EW (por número de posições): cobertura de posições (retorno conhecido), cobertura por capitalização (peso conhecido contra peso
+    conhecido + peso diagnóstico das posições sem peso), validade dos pesos (quantidade atual, tesouraria publicada, âncora reconciliada, sem evento pendente desde a âncora), reconciliação dos
+    eventos e retorno total auditado (certificado); o denominador de cada razão está nomeado no dicionário;
+  * pendência de EVENTO DE AÇÕES sem razão (marca B/G, marca X com salto) alcança também os pesos dos meses seguintes até o próximo documento de ações, porque a quantidade projetada não contém o evento;
+  * exposição e contribuição aos fatores: peso_no_fator_SMB e peso_no_fator_HML (coeficiente da carteira no fator x peso relativo na carteira-mês).
+v2.4: o peso usa a quantidade COMPROVADA NA DATA (e04); a reconstruída fica em peso_reconstruido (diagnóstico e sensibilidade). Peso totalmente válido passa a exigir
+quantidade_comprovada_completa (nenhum movimento entre a âncora e a data ainda não publicado). Coberturas separadas, cada uma com numerador e denominador nomeados:
+capitalização (peso conhecido / peso conhecido + diagnóstico), retorno conhecido, retorno certificado, quantidade comprovada; a exposição excluída de cada uma é 1 − cobertura.
+v2.17 (DECLARACOES_V2_17.md, D27, D28): o peso totalmente válido passa a exigir tesouraria sem incerteza conhecida (registro v217, superada, classe extinta reclassificada,
+capa líquida D14 não verificada) e âncora reconciliada OU não aplicável por espécie (a ausência de reconciliação deixa de certificar); as carteiras ganham o peso com tesouraria
+de incerteza conhecida, o peso com âncora sem reconciliação disponível e a cobertura VW da tesouraria sem incerteza. As observações e os pesos não mudam.
+Saídas (dados/): ff3_classificacao, ff3_painel_acoes, ff3_carteiras_mensais, ff3_posicoes_sem_peso
+"""
+import polars as pl
+
+from comum import V22_DADOS, Etapa
+
+VARIANTES = {
+    "principal": dict(liq="liq_principal", me="me_jun", bm="bm", doc=True),
+    "nefin": dict(liq="liq_nefin", me="me_jun", bm="bm", doc=True),
+    "semfiltro": dict(liq="liq_semfiltro", me="me_jun", bm="bm", doc=True),
+    "serie_retrospectiva": dict(liq="liq_principal", me="me_jun_serie", bm="bm_serie", doc=False),
+}
+IDADE_ATUAL = 135
+# v2.18 (DECLARACOES_V2_18.md, D32): status de reconciliação que certificam a âncora
+CERT_RECON = ["reconciliada", "nao_aplicavel"] + ([] if __import__("comum").CRITERIO == "contemporanea" else ["reconciliada_com_seguinte"])
+ULTIMO_ANO = 2026
+COEF_SMB = {"S/L": 1 / 3, "S/M": 1 / 3, "S/H": 1 / 3, "B/L": -1 / 3, "B/M": -1 / 3, "B/H": -1 / 3}
+COEF_HML = {"S/L": -0.5, "S/M": 0.0, "S/H": 0.5, "B/L": -0.5, "B/M": 0.0, "B/H": 0.5}
+
+
+def main():
+    with Etapa(__file__) as E:
+        c0 = E.ler_v21("ff3_classificacao")
+        base_cols = ["ticker", "dias_negociados", "dias_vol_500mil", "volume_janela", "inicio_linha", "data_ult_preco", "preco_ult", "company_id", "data_ult_preco_dez", "presenca", "frac_dias_vol_500mil",
+                     "volume_medio_diario", "ano_formacao", "f_negociada", "pl_dez", "pl_total_dez", "nao_controladores", "fonte_pl_doc", "pl_do_proprio_periodo", "escopo_pl", "doc_pl_dt_refer", "pl_versao",
+                     "pl_n_versoes", "pl_dt_receb", "pl_dt_receb_primeira_versao", "pl_origem", "pl_motivo_exclusao", "pl_id_doc_cvm", "pl_sha256_pacote", "pl_url", "pl_posterior_comparacao", "f_pl_conhecido",
+                     "pl_nao_positivo", "pl_entregue_apos_formacao", "classe", "company_name", "setor", "me_dez", "me_jun"]
+        c = c0.select(base_cols).rename({"me_dez": "me_dez_serie", "me_jun": "me_jun_serie", "f_negociada": "f_preco_recente"})
+        # v2.14 (PLANO_V2_14.md, I2–I4): PL da EMISSORA CORRETA quando a cadeia de investimento e o emissor legal divergem (RUMO3, formação de 2016: Rumo Logística, CVM 23450),
+        # com documento e trecho conferido (fontes/recuperacoes_v214/fundamentos); o PL anterior fica em pl_dez_original
+        import comum as _c0
+        arq_pl = _c0.FONTES / "recuperacoes_v214" / "fundamentos" / "pl_documentado_v214.csv"
+        c = c.with_columns(pl.col("pl_dez").alias("pl_dez_original"), pl.lit(False).alias("pl_substituido_v214"))
+        if arq_pl.exists():
+            ok_pl = E.ler_csv(arq_pl.parent / "conferencia_trechos_v214.csv", infer_schema_length=0).filter(pl.col("conferencia") == "conferido").select("caso")
+            plc = E.ler_csv(arq_pl, infer_schema_length=0).join(ok_pl, on="caso", how="inner").select(
+                "ticker", pl.col("ano_formacao").cast(pl.Int32), pl.col("pl_dez").cast(pl.Float64).alias("_pl"), pl.col("pl_total_dez").cast(pl.Float64).alias("_plt"),
+                pl.col("nao_controladores").cast(pl.Float64).alias("_nc"), pl.col("doc_id").alias("_doc"))
+            c = c.join(plc, on=["ticker", "ano_formacao"], how="left").with_columns(
+                pl.coalesce("_pl", "pl_dez").alias("pl_dez"), pl.coalesce("_plt", "pl_total_dez").alias("pl_total_dez"), pl.coalesce("_nc", "nao_controladores").alias("nao_controladores"),
+                pl.when(pl.col("_pl").is_not_null()).then(pl.lit("DFP da emissora legal (curado v2.14)")).otherwise(pl.col("fonte_pl_doc")).alias("fonte_pl_doc"),
+                pl.when(pl.col("_pl").is_not_null()).then(pl.col("_doc")).otherwise(pl.col("pl_id_doc_cvm")).alias("pl_id_doc_cvm"),
+                pl.col("_pl").is_not_null().alias("pl_substituido_v214")).drop("_pl", "_plt", "_nc", "_doc")
+            print("PL substituído pela emissora legal (v2.14):", int(c["pl_substituido_v214"].sum()))
+        cap = E.ler_dado("capitalizacao_documental")
+        cols_cap = ["company_id", "ano_mes", "finalidade", "me_documental", "idade_doc_max_dias", "sem_tesouraria_publicada", "classe_sem_preco_valida", "tipo_doc_ON", "tipo_doc_PN", "doc_ON", "doc_PN", "versao_ON", "versao_PN",
+                    "ref_ON", "ref_PN", "pub_ON", "pub_PN", "utilizavel_desde_ON", "utilizavel_desde_PN", "pn_sem_divisao_publicada", "tem_documento", "estado_ON", "estado_PN", "quantidade_comprovada_completa", "me_reconstruida"]
+        dez = cap.filter(pl.col("finalidade") == "dezembro_formacao").select([pl.col(x).alias(f"{x}_dez" if x not in ("company_id", "ano_mes") else x) for x in cols_cap if x != "finalidade"])
+        dez = dez.with_columns((pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32) + 1).alias("ano_formacao")).drop("ano_mes")
+        jun = cap.filter(pl.col("finalidade") == "mensal", pl.col("ano_mes").str.slice(5, 2) == "06").select([pl.col(x).alias(f"{x}_jun" if x not in ("company_id", "ano_mes") else x) for x in cols_cap if x != "finalidade"])
+        jun = jun.with_columns(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32).alias("ano_formacao")).drop("ano_mes")
+        c = c.join(dez, on=["company_id", "ano_formacao"], how="left").join(jun, on=["company_id", "ano_formacao"], how="left")
+        c = c.rename({"me_documental_dez": "me_dez", "me_documental_jun": "me_jun"})
+        c = c.with_columns(((pl.date(pl.col("ano_formacao") - 1, 12, 31) - pl.col("data_ult_preco_dez")).dt.total_days() <= 30).fill_null(False).alias("f_preco_dez_recente"))
+        el = E.ler_v22("elegibilidade_formacao").select("ano_formacao", "ticker", pl.col("elegivel_na_formacao").alias("f_elegivel_formacao"), pl.col("motivo_inelegibilidade"), pl.col("evidencia_inelegibilidade"))
+        c = c.join(el, on=["ano_formacao", "ticker"], how="left").with_columns(pl.col("f_elegivel_formacao").fill_null(True))
+        c = c.with_columns((pl.col("me_dez").is_not_null() & pl.col("me_jun").is_not_null()).alias("f_quantidade_documental"), (pl.col("me_dez_serie").is_not_null() & pl.col("me_jun_serie").is_not_null()).alias("f_me_serie"))
+        c = c.with_columns((pl.col("pl_dez") / pl.col("me_dez")).alias("bm"), (pl.col("pl_dez") / pl.col("me_dez_serie")).alias("bm_serie"),
+                           pl.lit(True).alias("liq_semfiltro"), (pl.col("presenca") >= 0.80).alias("liq_principal"), (pl.col("frac_dias_vol_500mil") > 0.80).alias("liq_nefin"))
+        # instrumento na formação: instrumento do ticker com primeiro pregão <= 30/jun do ano (o mais recente)
+        ins = E.ler_dado("instrumentos")
+        form = c.select("ano_formacao", "ticker").unique().with_columns(pl.date(pl.col("ano_formacao"), 6, 30).alias("_f")).sort("_f")
+        im = ins.select("ticker", "instrumento_id", "company_id", pl.col("primeiro_pregao").alias("_ini")).sort("_ini")
+        form = form.join_asof(im, left_on="_f", right_on="_ini", by="ticker", strategy="backward").select("ano_formacao", "ticker", pl.col("instrumento_id").alias("instrumento_na_formacao"))
+        c = c.join(form, on=["ano_formacao", "ticker"], how="left")
+        res = []
+        for t, g in c.group_by("ano_formacao", maintain_order=True):
+            g = g.with_columns(pl.col("ano_formacao").first().alias("ano_formacao"))
+            for v, sp in VARIANTES.items():
+                bm, mecol, liq = pl.col(sp["bm"]), sp["me"], pl.col(sp["liq"])
+                ok_me = pl.col("f_quantidade_documental") if sp["doc"] else pl.col("f_me_serie")
+                base_ok = pl.col("f_preco_recente") & pl.col("f_preco_dez_recente") & pl.col("f_elegivel_formacao") & ok_me & pl.col("f_pl_conhecido")
+                g = g.with_columns((base_ok & liq).alias(f"elegivel_{v}"), (base_ok & liq & ~pl.col("pl_nao_positivo") & bm.is_not_null() & (bm > 0)).alias(f"classificavel_{v}"))
+                g = g.with_columns(
+                    pl.when(~pl.col("f_preco_recente") | ~pl.col("f_preco_dez_recente")).then(pl.lit("sem_preco_recente")).when(~pl.col("f_elegivel_formacao")).then(pl.lit("inelegivel_na_formacao_saida_conhecida"))
+                    .when(~ok_me).then(pl.lit("sem_quantidade_de_acoes_publicada_ate_a_data")).when(~pl.col("f_pl_conhecido")).then(pl.col("pl_motivo_exclusao")).when(~liq).then(pl.lit("liquidez"))
+                    .when(pl.col("pl_nao_positivo")).then(pl.lit("pl_nao_positivo")).when(bm.is_null() | (bm <= 0)).then(pl.lit("bm_invalido")).alias(f"motivo_exclusao_{v}"))
+                cut = g.filter(pl.col(f"classificavel_{v}")).select(pl.col(mecol).median().alias("a"), bm.quantile(0.3, "linear").alias("b"), bm.quantile(0.7, "linear").alias("c"))
+                ct, b30, b70 = cut.row(0) if cut.height and cut["a"][0] is not None else (None, None, None)
+                g = g.with_columns(pl.lit(ct, pl.Float64).alias(f"corte_tamanho_{v}"), pl.lit(b30, pl.Float64).alias(f"corte_bm_30_{v}"), pl.lit(b70, pl.Float64).alias(f"corte_bm_70_{v}"))
+                g = g.with_columns(pl.when(pl.col(f"classificavel_{v}")).then(pl.when(pl.col(mecol) <= pl.col(f"corte_tamanho_{v}")).then(pl.lit("S")).otherwise(pl.lit("B")) + pl.lit("/")
+                                                                           + pl.when(bm <= pl.col(f"corte_bm_30_{v}")).then(pl.lit("L")).when(bm <= pl.col(f"corte_bm_70_{v}")).then(pl.lit("M")).otherwise(pl.lit("H"))).alias(f"portfolio_{v}"))
+            res.append(g)
+        cls = pl.concat(res).sort("ano_formacao", "company_id")
+        E.gravar(cls, "ff3_classificacao")
+
+        # ---- painel ação-mês ----
+        pv = [f"portfolio_{v}" for v in VARIANTES]
+        sel = cls.filter(pl.any_horizontal([pl.col(x).is_not_null() for x in pv])).select("ano_formacao", "company_id", "ticker", pl.col("instrumento_na_formacao").alias("instrumento_raiz"), *pv)
+        rm = E.ler_dado("retorno_mensal")
+        limite = rm["ano_mes"].max()
+        meses = pl.DataFrame([(t, f"{t}-{m:02d}") for t in range(2011, ULTIMO_ANO + 1) for m in range(7, 13)] + [(t, f"{t + 1}-{m:02d}") for t in range(2011, ULTIMO_ANO + 1) for m in range(1, 7)],
+                             schema=["ano_formacao", "ano_mes"], orient="row").filter(pl.col("ano_mes") <= limite)
+        p = sel.join(meses, on="ano_formacao", how="inner")
+        rmx = rm.select("instrumento_raiz", "ano_mes", "ret_m_patrimonio", "ret_m_ajustado", "retorno_patrimonial_verificado", "dias_provento_nao_registrado", "dias_evento_inferido", "dias_salto_residual", "dias_marca_X_nao_interpretada",
+                        "dias_negociados", "motivo_falha", "marca_juncao", "status_mes", "ticker_no_fim_do_mes", "instrumento_no_fim_do_mes", "ultimo_mes_cadeia")
+        p = p.join(rmx, on=["instrumento_raiz", "ano_mes"], how="left")
+        ult = rm.group_by("instrumento_raiz").agg(pl.col("ano_mes").max().alias("_ult"))
+        p = p.join(ult, on="instrumento_raiz", how="left")
+        # destino documentado sem valor observável (BSEV3 -> ação não listada da Hédera): continua sem retorno, mas não é 'sem destino'
+        import comum as _c
+        dsp = E.ler_csv(_c.FONTES / "saidas_v24" / "destinos_documentados_sem_preco_v24.csv", infer_schema_length=0)["ticker"].to_list()
+        a25 = _c.FONTES / "recuperacoes_v25" / "aplicar" / "destinos_documentados_sem_preco_v25.csv"
+        if a25.exists():
+            dsp += E.ler_csv(a25, infer_schema_length=0)["ticker"].to_list()
+        raiz_dsp = ins.filter(pl.col("ticker").is_in(dsp))["instrumento_id"].to_list()
+        p = p.with_columns(pl.when(pl.col("status_mes").is_null() & (pl.col("ano_mes") > pl.col("_ult")) & pl.col("instrumento_raiz").is_in(raiz_dsp)).then(pl.lit("posicao_encerrada_destino_documentado_sem_valor_observavel"))
+                           .when(pl.col("status_mes").is_null() & (pl.col("ano_mes") > pl.col("_ult"))).then(pl.lit("posicao_encerrada_sem_destino_documentado")).when(pl.col("status_mes").is_null()).then(pl.lit("sem_linha_de_retorno"))
+                           .otherwise(pl.col("status_mes")).alias("status_mes")).drop("_ult")
+        p = p.with_columns(pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("-1mo").dt.strftime("%Y-%m").alias("mes_anterior"))
+        ant = rm.select("instrumento_raiz", pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("1mo").dt.strftime("%Y-%m").alias("ano_mes"), pl.col("ticker_no_fim_do_mes").alias("ticker_mes_anterior"),
+                        pl.col("instrumento_no_fim_do_mes").alias("instrumento_mes_anterior"))
+        p = p.join(ant, on=["instrumento_raiz", "ano_mes"], how="left")
+        dono = dict(zip(ins["instrumento_id"], ins["company_id"]))
+        p = p.with_columns(pl.col("instrumento_mes_anterior").replace_strict(dono, default=None, return_dtype=pl.String).alias("empresa_mes_anterior"))
+        p = p.with_columns(pl.when(pl.col("status_mes").is_in(["posicao_encerrada_sem_destino_documentado", "posicao_encerrada_destino_documentado_sem_valor_observavel"])).then(pl.col("company_id")).otherwise(pl.col("empresa_mes_anterior")).alias("empresa_mes_anterior"))
+        mens = cap.filter(pl.col("finalidade") == "mensal").select(pl.col("company_id").alias("empresa_mes_anterior"), pl.col("ano_mes").alias("mes_anterior"), pl.col("me_documental").alias("peso_documental"), "idade_doc_max_dias",
+                                                                 "sem_tesouraria_publicada", "classe_sem_preco_valida", "tipo_doc_ON", "doc_ON", "versao_ON", "pub_ON", "ref_ON", "tipo_doc_PN", "doc_PN", "versao_PN", "pub_PN", "ref_PN", "estado_ON", "estado_PN",
+                                                                 "recon_anterior_ON", "recon_anterior_PN", "recon_seguinte_ON", "recon_seguinte_PN", "uso_de_versao_posterior_ON", "uso_de_versao_posterior_PN", "escala_evidencia_ON", "escala_evidencia_PN",
+                                                                 "anchor_afetada_por_exclusao_ON", "anchor_afetada_por_exclusao_PN", "evidencia_exclusao_ON", "evidencia_exclusao_PN", "tesouraria_classe_extinta_reclassificada", "tesouraria_superada_desconsiderada_ON", "tesouraria_superada_desconsiderada_PN",
+                                                                 "pn_sem_divisao_publicada", "d", "quantidade_comprovada_completa", pl.col("me_reconstruida").alias("peso_reconstruido"), "n_mov_nao_comprovados_ON",
+                                                                 "n_mov_nao_comprovados_PN", "recon_categoria_ON", "recon_categoria_PN",
+                                                                 # v2.17 (D27, D28, D31)
+                                                                 "recon_status_ON", "recon_status_PN", "tesouraria_sem_incerteza_conhecida", "motivo_incerteza_tesouraria",
+                                                                 "fluxo_incorporacao_pela_vigencia",
+                                                                 # v2.18 (D35): base do documento-âncora (evidência posterior na âncora)
+                                                                 "base_documento_ON", "base_documento_PN",
+                                                                 # v2.22 (D60): data de informação do peso; publicação efetiva, data autorizada e fonte comprobatória de emitidas e tesouraria
+                                                                 pl.col("a").alias("data_informacao_peso"), "utilizavel_desde_ON", "utilizavel_desde_PN",
+                                                                 "corroboracao_doc_ON", "corroboracao_doc_PN", "corroboracao_pub_ON", "corroboracao_pub_PN",
+                                                                 "tes_doc_ON", "tes_doc_PN", "tes_ref_ON", "tes_ref_PN", "tes_pub_ON", "tes_pub_PN", "tes_pub_versao_ON", "tes_pub_versao_PN",
+                                                                 "tes_uso_de_versao_posterior_ON", "tes_uso_de_versao_posterior_PN", "tes_corroboracao_doc_ON", "tes_corroboracao_doc_PN",
+                                                                 "tes_corroboracao_pub_ON", "tes_corroboracao_pub_PN",
+                                                                 # v2.23 (D66, D67): tesouraria por espécie (valor, ausência, indeterminação), referência original e âncora sintética
+                                                                 "tes_ON", "tes_PN", "sem_tes_ON", "sem_tes_PN", "tesouraria_indeterminada_ON", "tesouraria_indeterminada_PN",
+                                                                 "tes_ref_original_ON", "tes_ref_original_PN", "sucessao_docs_ON", "sucessao_docs_PN", "sucessao_pub_docs_ON",
+                                                                 "sucessao_pub_docs_PN", "sucessao_corroboracao_pub_ON", "sucessao_corroboracao_pub_PN")
+        p = p.join(mens, on=["mes_anterior", "empresa_mes_anterior"], how="left")
+        serie = E.ler_v2("mktcap_mensal", columns=["company_id", "ano_mes", "mktcap_total"]).select(pl.col("company_id").alias("empresa_mes_anterior"), pl.col("ano_mes").alias("mes_anterior"), pl.col("mktcap_total").alias("peso_serie_retrospectiva"))
+        p = p.join(serie, on=["mes_anterior", "empresa_mes_anterior"], how="left")
+        # evento de ações pendente (comprovado sem razão / marca X com salto) entre a âncora de ações e a data do peso
+        rd = E.ler_dado("retorno_diario").filter(pl.col("marca_ret").is_in(["evento_acoes_comprovado_sem_razao", "marca_X_nao_interpretada_com_salto"])).select("company_id", "data", "marca_ret")
+        pend = {}
+        for r in rd.iter_rows(named=True):
+            pend.setdefault(r["company_id"], []).append(r["data"])
+        linhas = p.to_dicts()
+        for r in linhas:
+            ds = pend.get(r["empresa_mes_anterior"])
+            fl = False
+            if ds and r["d"] is not None:
+                refs = [x for x in (r["ref_ON"], r["ref_PN"]) if x is not None]
+                lo = min(refs) if refs else None
+                fl = lo is not None and any(lo < x <= r["d"] for x in ds)
+            r["peso_com_evento_pendente_desde_ancora"] = fl
+        p = pl.DataFrame(linhas, schema={**p.schema, "peso_com_evento_pendente_desde_ancora": pl.Boolean})
+        ult_doc = cap.filter(pl.col("finalidade") == "mensal", pl.col("me_documental").is_not_null()).with_columns(pl.col("ano_mes").str.to_date("%Y-%m").alias("_d")).sort("_d")
+        enc = p.filter((pl.col("status_mes").is_in(["posicao_encerrada_sem_destino_documentado", "posicao_encerrada_destino_documentado_sem_valor_observavel"])) & pl.col("peso_documental").is_null()).select("instrumento_raiz", "ano_mes", "empresa_mes_anterior", pl.col("mes_anterior").str.to_date("%Y-%m").alias("_d")).sort("_d")
+        if enc.height:
+            cong = enc.join_asof(ult_doc.select("company_id", "_d", pl.col("me_documental").alias("_me_cong"), pl.col("ano_mes").alias("_mes_cong")), on="_d", by_left="empresa_mes_anterior", by_right="company_id", strategy="backward").select("instrumento_raiz", "ano_mes", "_me_cong", "_mes_cong")
+            p = p.join(cong, on=["instrumento_raiz", "ano_mes"], how="left")
+            p = p.with_columns(pl.coalesce("peso_documental", "_me_cong").alias("peso_documental"), pl.when(pl.col("_me_cong").is_not_null()).then(pl.col("_mes_cong")).alias("peso_exposicao_congelada_em")).drop("_me_cong", "_mes_cong")
+        p = p.with_columns(pl.col("peso_documental").alias("w"))
+        pol = {"leilao_opa_aderente", "recebivel_opa", "caixa_opa_rf", "caixa_opa_sem_rf_no_nefin"}
+        p = p.sort("instrumento_raiz", "ano_formacao", "ano_mes")
+        linhas = p.to_dicts()
+        ult_w = {}
+        for r in linhas:
+            k = (r["instrumento_raiz"], r["ano_formacao"])
+            if r["status_mes"] in pol and r["status_mes"] != "leilao_opa_aderente" and k in ult_w:
+                w0, r0 = ult_w[k]
+                r["w"] = None if w0 is None else w0 * (1 + (r0 if r0 is not None else 0.0))
+            ult_w[k] = (r["w"], r["ret_m_patrimonio"])
+        p = pl.DataFrame(linhas, schema=p.schema)
+        p = p.with_columns(pl.when(pl.col("status_mes").is_in(list(pol - {"leilao_opa_aderente"}))).then(pl.lit("valor_da_posicao_capitalizado_pelo_retorno")).when(pl.col("status_mes").is_in(["posicao_encerrada_sem_destino_documentado", "posicao_encerrada_destino_documentado_sem_valor_observavel"]))
+                           .then(pl.lit("exposicao_aproximada_sem_valor_recebido_documentado")).otherwise(pl.lit("capitalizacao_documental")).alias("base_do_peso"), (pl.col("idade_doc_max_dias") <= IDADE_ATUAL).alias("quantidade_atual"))
+        # peso válido: classes de validade (um motivo principal; os demais ficam nas colunas booleanas)
+        p = p.with_columns(
+            # v2.17 (D28): reconciliada OU não aplicável nas duas espécies; sem reconciliação disponível (ou sem linha de capitalização) não certifica
+            # v2.18 (D32): na principal (e nas demais retrospectivas) a reconciliação com o documento seguinte também certifica; na contemporânea não
+            (pl.col("recon_status_ON").is_in(CERT_RECON).fill_null(False) & pl.col("recon_status_PN").is_in(CERT_RECON).fill_null(False))
+            .alias("ancora_reconciliada_com_documento_anterior"),
+            (pl.col("recon_status_ON").eq("nao_reconciliada").fill_null(False) | pl.col("recon_status_PN").eq("nao_reconciliada").fill_null(False)).alias("ancora_com_divergencia_na_reconciliacao"),
+            (pl.col("recon_status_ON").eq("sem_reconciliacao_disponivel").fill_null(False) | pl.col("recon_status_PN").eq("sem_reconciliacao_disponivel").fill_null(False))
+            .alias("ancora_sem_reconciliacao_disponivel"),
+            (pl.col("estado_ON").is_in(["positivo", "zero_documentado"]) & pl.col("estado_PN").is_in(["positivo", "zero_documentado"])).alias("estados_de_quantidade_conhecidos"))
+        p = p.with_columns((pl.col("quantidade_atual").fill_null(False) & ~pl.col("sem_tesouraria_publicada").fill_null(False) & pl.col("ancora_reconciliada_com_documento_anterior") & ~pl.col("peso_com_evento_pendente_desde_ancora")
+                            & ~pl.col("classe_sem_preco_valida").fill_null(False) & pl.col("estados_de_quantidade_conhecidos") & pl.col("quantidade_comprovada_completa").fill_null(False)
+                            & pl.col("tesouraria_sem_incerteza_conhecida").fill_null(False)).alias("peso_totalmente_valido"))
+        # v2.21 (DECLARACOES_V2_21.md, D56): validade RETROSPECTIVA (peso_totalmente_valido, certificação que pode usar documento posterior) x validade com a INFORMAÇÃO
+        # DISPONÍVEL NA DATA (sem evidência posterior na âncora pela identificação central de comum)
+        p = p.with_columns(__import__("comum").expr_evidencia_posterior_na_ancora().alias("evidencia_posterior_na_ancora"))
+        p = p.with_columns((pl.col("peso_totalmente_valido") & ~pl.col("evidencia_posterior_na_ancora")).alias("peso_valido_com_informacao_da_data"))
+        # v2.23 (DECLARACOES_V2_23.md, D66–D68): tipo de peso, completude documental, disponibilidade temporal e certificação final com os motivos de não certificação
+        # (módulo qualidade_peso; substitui a classe única disponibilidade_historica da v2.22, que avaliava só os componentes com documento)
+        p = __import__("qualidade_peso").classificar(p)
+        E.gravar(p.sort("ano_mes", "instrumento_raiz"), "ff3_painel_acoes")
+
+        # ---- carteiras mensais ----
+        saidas, sem_peso = [], []
+        for v, sp in VARIANTES.items():
+            wcol = "w" if sp["doc"] else "peso_serie_retrospectiva"
+            q = p.filter(pl.col(f"portfolio_{v}").is_not_null()).rename({f"portfolio_{v}": "portfolio"}).with_columns(pl.col(wcol).alias("_w"))
+            encerrada = pl.col("status_mes").is_in(["posicao_encerrada_sem_destino_documentado", "posicao_encerrada_destino_documentado_sem_valor_observavel"])
+            ativa = ~encerrada
+            conhecida = ativa & pl.col("ret_m_patrimonio").is_not_null()
+            tem_w = pl.col("_w").is_not_null()
+            certificada = conhecida & pl.col("retorno_patrimonial_verificado").fill_null(False)
+            atual = pl.col("quantidade_atual").fill_null(False) | pl.col("base_do_peso").is_in(["valor_da_posicao_capitalizado_pelo_retorno"])
+            w_tot = pl.col("_w").filter(tem_w).sum()
+            valido = pl.col("peso_totalmente_valido").fill_null(False) | pl.col("base_do_peso").is_in(["valor_da_posicao_capitalizado_pelo_retorno"])
+            comprovada = pl.col("quantidade_comprovada_completa").fill_null(False) | pl.col("base_do_peso").is_in(["valor_da_posicao_capitalizado_pelo_retorno"])
+            g = q.group_by("ano_mes", "portfolio").agg(
+                pl.len().alias("n_posicoes"), ativa.sort().sum().alias("n_ativas"), encerrada.sort().sum().alias("n_encerradas_sem_destino_documentado"), pl.col("status_mes").is_in(list(pol)).sort().sum().alias("n_com_destino_opa_documentado"),
+                conhecida.sort().sum().alias("n_ret_conhecido"), (ativa & pl.col("ret_m_patrimonio").is_null()).sort().sum().alias("n_ret_desconhecido"), (conhecida & ~tem_w).sort().sum().alias("n_ret_sem_peso"), (~tem_w).sort().sum().alias("n_sem_peso"),
+                certificada.sort().sum().alias("n_ret_certificado"), (pl.col("status_mes") == "sem_negociacao").sort().sum().alias("n_sem_negociacao_retorno_por_convencao"),
+                (tem_w & valido).sort().sum().alias("n_peso_valido"), (tem_w & comprovada).sort().sum().alias("n_quantidade_comprovada"), pl.col("_w").filter(tem_w & comprovada).sort().sum().alias("peso_quantidade_comprovada"), (pl.col("peso_com_evento_pendente_desde_ancora").fill_null(False)).sort().sum().alias("n_peso_com_evento_pendente"),
+                w_tot.alias("peso_total"), pl.col("_w").filter(conhecida & tem_w).sort().sum().alias("peso_ret_conhecido"), pl.col("_w").filter(certificada & tem_w).sort().sum().alias("peso_ret_certificado"),
+                pl.col("_w").filter(ativa & pl.col("ret_m_patrimonio").is_null() & tem_w).sort().sum().alias("peso_ret_desconhecido"), pl.col("_w").filter(encerrada & tem_w).sort().sum().alias("peso_encerradas_sem_destino_exposicao_aprox"),
+                pl.col("_w").filter(tem_w & atual).sort().sum().alias("peso_quantidade_atual"), pl.col("_w").filter(tem_w & ~atual).sort().sum().alias("peso_quantidade_defasada"),
+                pl.col("_w").filter(pl.col("sem_tesouraria_publicada").fill_null(False) & tem_w).sort().sum().alias("peso_sem_tesouraria_publicada"),
+                pl.col("_w").filter(tem_w & valido).sort().sum().alias("peso_valido"), pl.col("_w").filter(tem_w & pl.col("peso_com_evento_pendente_desde_ancora").fill_null(False)).sort().sum().alias("peso_com_evento_pendente_desde_ancora"),
+                pl.col("_w").filter(tem_w & pl.col("ancora_com_divergencia_na_reconciliacao").fill_null(False)).sort().sum().alias("peso_ancora_nao_reconciliada"),
+                # v2.17 (D27, D28)
+                pl.col("_w").filter(tem_w & pl.col("ancora_sem_reconciliacao_disponivel").fill_null(False)).sort().sum().alias("peso_ancora_sem_reconciliacao_disponivel"),
+                pl.col("_w").filter(tem_w & pl.col("motivo_incerteza_tesouraria").is_not_null()).sort().sum().alias("peso_tesouraria_com_incerteza_conhecida"),
+                pl.col("_w").filter(tem_w & pl.col("tesouraria_sem_incerteza_conhecida").fill_null(False)).sort().sum().alias("peso_tesouraria_sem_incerteza_conhecida"),
+                ((pl.col("ret_m_patrimonio") * pl.col("_w")).filter(conhecida & tem_w).sort().sum() / pl.col("_w").filter(conhecida & tem_w).sort().sum()).alias("ret_vw_conhecidas"),
+                pl.col("ret_m_patrimonio").filter(conhecida).sort().mean().alias("ret_ew_conhecidas"),
+                ((pl.col("ret_m_ajustado") * pl.col("_w")).filter(conhecida & tem_w & pl.col("ret_m_ajustado").is_not_null()).sort().sum() / pl.col("_w").filter(conhecida & tem_w & pl.col("ret_m_ajustado").is_not_null()).sort().sum()).alias("ret_vw_conhecidas_ajustado"),
+                pl.col("ret_m_ajustado").filter(conhecida).sort().mean().alias("ret_ew_conhecidas_ajustado"),
+                pl.col("peso_serie_retrospectiva").filter(~tem_w & pl.col("peso_serie_retrospectiva").is_not_null()).sort().sum().alias("peso_diagnostico_sem_peso_documental"),
+                pl.col("_w").filter(tem_w).max().alias("peso_maior_posicao"), ((pl.col("_w").filter(tem_w) / w_tot) ** 2).sort().sum().alias("hhi_peso_total"))
+            g = g.with_columns(
+                # VW (denominador = peso_total, soma dos pesos conhecidos da carteira-mês; *_diag soma o peso diagnóstico das posições sem peso)
+                (pl.col("peso_ret_conhecido") / pl.col("peso_total")).alias("cobertura_vw_posicoes_ret_conhecido"),
+                (pl.col("peso_ret_conhecido") / (pl.col("peso_total") + pl.col("peso_diagnostico_sem_peso_documental"))).alias("cobertura_vw_posicoes_ret_conhecido_diag"),
+                (pl.col("peso_total") / (pl.col("peso_total") + pl.col("peso_diagnostico_sem_peso_documental"))).alias("cobertura_vw_capitalizacao"),
+                (pl.col("peso_ret_certificado") / pl.col("peso_total")).alias("cobertura_vw_retorno_auditado"), (pl.col("peso_valido") / pl.col("peso_total")).alias("cobertura_vw_peso_valido"),
+                (pl.col("peso_tesouraria_sem_incerteza_conhecida") / pl.col("peso_total")).alias("cobertura_vw_tesouraria_sem_incerteza"),
+                (pl.col("peso_quantidade_atual") / pl.col("peso_total")).alias("cobertura_vw_quantidade_atual"), (pl.col("peso_quantidade_comprovada") / pl.col("peso_total")).alias("cobertura_vw_quantidade_comprovada"), (1 - pl.col("peso_com_evento_pendente_desde_ancora") / pl.col("peso_total")).alias("cobertura_vw_eventos_reconciliados"),
+                # EW (denominador = n_posicoes da carteira-mês)
+                (pl.col("n_ret_conhecido") / pl.col("n_posicoes")).alias("cobertura_ew_posicoes_ret_conhecido"), (pl.col("n_ret_certificado") / pl.col("n_posicoes")).alias("cobertura_ew_retorno_auditado"),
+                (pl.col("n_peso_valido") / pl.col("n_posicoes")).alias("cobertura_ew_peso_valido"), (pl.col("n_quantidade_comprovada") / pl.col("n_posicoes")).alias("cobertura_ew_quantidade_comprovada"),
+                (pl.col("n_posicoes") - pl.col("n_sem_peso")).truediv(pl.col("n_posicoes")).alias("cobertura_ew_capitalizacao"), (1 - pl.col("n_peso_com_evento_pendente") / pl.col("n_posicoes")).alias("cobertura_ew_eventos_reconciliados"),
+                (pl.col("peso_maior_posicao") / pl.col("peso_total")).alias("maior_peso_relativo"), (1 / pl.col("hhi_peso_total")).alias("n_efetivo_peso_total"))
+            g = g.with_columns(((pl.col("n_ret_desconhecido") == 0) & (pl.col("n_encerradas_sem_destino_documentado") == 0) & (pl.col("n_sem_peso") == 0)).alias("completa_valores_e_pesos"),
+                               ((pl.col("n_ret_certificado") == pl.col("n_ativas")) & (pl.col("n_encerradas_sem_destino_documentado") == 0)).alias("retorno_patrimonial_verificado_todas_posicoes"))
+            saidas.append(g.with_columns(pl.lit(v).alias("variante")))
+            sem_peso.append(q.filter(conhecida & ~tem_w).select(pl.lit(v).alias("variante"), "ano_mes", "portfolio", "ano_formacao", "instrumento_raiz", "ticker", "company_id", "ret_m_patrimonio", "status_mes", "empresa_mes_anterior")
+                            .with_columns(pl.lit("sem_quantidade_de_acoes_conhecida_na_data (estado ausente, indeterminado ou inconsistente)").alias("motivo")))
+        cart = pl.concat(saidas).sort("variante", "ano_mes", "portfolio")
+        E.gravar(cart, "ff3_carteiras_mensais")
+        E.gravar(pl.concat(sem_peso), "ff3_posicoes_sem_peso")
+        with pl.Config(tbl_rows=20, tbl_width_chars=200):
+            print(cls.group_by("ano_formacao").agg(pl.len().alias("linhas"), *[pl.col(f"classificavel_{v}").sort().sum().alias(v) for v in VARIANTES]).sort("ano_formacao"))
+            print(cart.filter(pl.col("variante") == "principal").select(pl.col("cobertura_vw_posicoes_ret_conhecido").min(), pl.col("cobertura_vw_capitalizacao").min(), pl.col("cobertura_vw_peso_valido").min(), pl.col("cobertura_vw_retorno_auditado").min(),
+                                                                         pl.col("cobertura_ew_peso_valido").min(), pl.col("completa_valores_e_pesos").sum(), pl.len()))
+
+
+if __name__ == "__main__":
+    main()

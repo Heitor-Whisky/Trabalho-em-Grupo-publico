@@ -1,0 +1,195 @@
+"""v2_13: validações de duplicidade, datas, unidades, pesos e eventos, com resultado gravado (ok, aviso, falha), e três tabelas de auditoria.
+
+Cada teste grava: categoria, teste, resultado, n_problemas, n_total e detalhe. 'falha' = erro de construção (deve ser zero); 'aviso' = limitação
+conhecida ou caso a revisar, quantificada. Tabelas de auditoria:
+  ff3_retornos_extremos.parquet     ação-mês com |retorno| > 100% e a explicação encontrada (evento aplicado, marca ex sem evento, junção, nenhuma)
+  ff3_saidas_na_vigencia.parquet    ações classificadas cuja cadeia termina durante a vigência (jul/t a jun/t+1): tipo de saída e tratamento do retorno
+  ff3_ident_b3_cotahist.parquet     identidade do emissor: fechamento anterior à data ex da B3 x fechamento bruto da COTAHIST, por código
+Saídas (dados/): ff3_validacoes.parquet e as três tabelas acima
+"""
+from datetime import date
+
+import polars as pl
+
+from comum import DADOS, EVENTOS_B, EVENTOS_NOVOS, br_num, registrar
+
+EVENTOS = EVENTOS_B + [EVENTOS_NOVOS]
+T = []
+
+
+def teste(categoria, nome, n_problemas, n_total, detalhe="", aviso=False):
+    r = "ok" if n_problemas == 0 else ("aviso" if aviso else "falha")
+    T.append({"categoria": categoria, "teste": nome, "resultado": r, "n_problemas": int(n_problemas), "n_total": int(n_total), "detalhe": detalhe})
+
+
+def duplicados(df, chaves):
+    return df.height - df.unique(chaves).height
+
+
+def main():
+    pg = pl.read_parquet(DADOS / "pregoes.parquet")
+    emp = pl.read_parquet(DADOS / "empresas_v2.parquet")
+    tk = pl.read_parquet(DADOS / "tickers_v2.parquet").filter(pl.col("incluido"))
+    cls = pl.read_parquet(DADOS / "ff3_classificacao.parquet")
+    pa = pl.read_parquet(DADOS / "ff3_painel_acoes.parquet")
+    rm = pl.read_parquet(DADOS / "retorno_mensal.parquet")
+    rd = pl.read_parquet(DADOS / "retorno_diario.parquet")
+    pos = pl.read_parquet(DADOS / "patrimonio_posicoes.parquet")
+    mc = pl.read_parquet(DADOS / "mktcap_mensal.parquet")
+    ev = pl.read_parquet(DADOS / "eventos.parquet")
+    evap = pl.read_parquet(DADOS / "eventos_aplicados.parquet")
+    ac = pl.read_parquet(DADOS / "acoes_diarias.parquet")
+
+    # ---------------- duplicidades ----------------
+    teste("duplicidade", "pregoes: ticker-data únicos", duplicados(pg, ["ticker", "data"]), pg.height)
+    teste("duplicidade", "empresas: company_id único", duplicados(emp, ["company_id"]), emp.height)
+    teste("duplicidade", "empresas: CNPJ único", duplicados(emp, ["cnpj14"]), emp.height)
+    teste("duplicidade", "tickers: ticker único", duplicados(tk, ["ticker"]), tk.height)
+    teste("duplicidade", "classificação: (ano, empresa) único", duplicados(cls, ["ano_formacao", "company_id"]), cls.height)
+    teste("duplicidade", "classificação: uma classe por empresa e ano (um ticker por empresa)", cls.group_by("ano_formacao", "company_id").agg(pl.col("ticker").n_unique().alias("n")).filter(pl.col("n") > 1).height, cls.height)
+    teste("duplicidade", "painel: (ano de formação, ticker, mês) único", duplicados(pa, ["ano_formacao", "ticker", "ano_mes"]), pa.height)
+    teste("duplicidade", "painel: empresa aparece uma vez por mês (mesma empresa, duas classes)", pa.group_by("ano_mes", "company_id").agg(pl.col("ticker").n_unique().alias("n")).filter(pl.col("n") > 1).height, pa.height)
+    teste("duplicidade", "retorno mensal: (ticker, mês) único", duplicados(rm, ["ticker", "ano_mes"]), rm.height)
+    teste("duplicidade", "patrimônio: (empresa, documento, data ref., ordem, versão) único",
+          duplicados(pos, ["company_id", "doc", "dt_refer_doc", "ORDEM_EXERC", "versao", "data_balanco"]), pos.height, aviso=True,
+          detalhe="mesmo documento com consolidado e individual na mesma versão; o consolidado é preferido")
+    # um mesmo ticker em duas empresas ao longo do tempo
+    teste("duplicidade", "ticker ligado a uma só empresa", pg.group_by("ticker").agg(pl.col("company_id").n_unique().alias("n")).filter(pl.col("n") > 1).height, pg["ticker"].n_unique())
+
+    # ---------------- datas ----------------
+    p0 = pa.with_columns(pl.col("ano_mes").str.to_date("%Y-%m").alias("_d"))
+    fora = p0.filter(~(((pl.col("_d").dt.year() == pl.col("ano_formacao")) & (pl.col("_d").dt.month() >= 7)) | ((pl.col("_d").dt.year() == pl.col("ano_formacao") + 1) & (pl.col("_d").dt.month() <= 6))))
+    teste("datas", "painel: meses dentro da vigência jul/t a jun/t+1", fora.height, pa.height)
+    sel = cls.filter(pl.col("pl_dt_receb").is_not_null())
+    vazou = sel.filter(~pl.col("pl_revisado_apos_formacao"), pl.col("pl_dt_receb") > pl.date(pl.col("ano_formacao"), 6, 30))
+    teste("datas", "PL escolhido entregue até 30/jun/t (salvo o marcado pl_revisado_apos_formacao)", vazou.height, sel.height)
+    rev = sel.filter(pl.col("pl_revisado_apos_formacao"))
+    teste("datas", "PL revisado após a formação (marcado, não usado na sensibilidade sem_pl_revisado)", rev.height, sel.height, aviso=True,
+          detalhe=f"{rev.filter(pl.col('classificavel_principal')).height} classificáveis na amostra principal")
+    teste("datas", "PL: data de recebimento posterior à data do balanço", pos.filter(pl.col("dt_receb") <= pl.col("data_balanco")).height, pos.height)
+    mv = mc.filter(pl.col("data_mes") > date(2026, 10, 2)).height
+    teste("datas", "valor de mercado sem data futura", mv, mc.height)
+    # eventos aplicados dentro da vida do ticker
+    vida = pg.group_by("ticker").agg(pl.col("data").min().alias("ini"), pl.col("data").max().alias("fim"))
+    e2 = evap.join(vida, on="ticker", how="left").filter((pl.col("data_ex") < pl.col("ini")) | (pl.col("data_ex") > pl.col("fim")))
+    teste("datas", "eventos aplicados com data ex dentro da vida do ticker", e2.height, evap.height, aviso=True,
+          detalhe="eventos de antes da listagem ou depois do último pregão não ajustam preço (sem efeito no retorno)")
+    # quantidade de ações em jun/t: parte que depende de documento entregue depois de 30/jun/t (limitação documentada).
+    # Comparação, para cada classificável: ações em circulação em 30/jun (série) x ações da última âncora entregue até 30/jun levada
+    # até 30/jun só pelos eventos em ações (o que um investidor veria na CVM). A diferença é mudança de capital sem evento (emissões, recompras).
+    comp = pl.read_parquet(DADOS / "cvm_composicao.parquet").select("company_id", "data_ref", "data_entrega")
+    serie = ac.filter(pl.col("especie").is_in(["ON", "PN"])).group_by("company_id", "data").agg(pl.col("circulacao").sum().alias("tot"))
+    j = cls.filter(pl.col("classificavel_principal"), pl.col("ano_formacao") >= 2020).select("ano_formacao", "company_id").with_columns(pl.date(pl.col("ano_formacao"), 6, 30).alias("jun"))
+    ult = j.sort("jun").join_asof(comp.filter(pl.col("data_entrega") <= pl.date(2099, 1, 1)).sort("data_entrega"), left_on="jun", right_on="data_entrega", by="company_id", strategy="backward")
+    sd = serie.sort("data")
+    ult = ult.join_asof(sd.rename({"tot": "tot_ancora"}), left_on="data_ref", right_on="data", by="company_id", strategy="backward")         .join_asof(sd.rename({"tot": "tot_jun"}), left_on="jun", right_on="data", by="company_id", strategy="backward")
+    ev_f = evap.join(pg.select("ticker", "company_id").unique("ticker"), on="ticker").group_by("company_id", "data_ex").agg(pl.col("razao").first())
+    ult = ult.filter(pl.col("tot_ancora").is_not_null(), pl.col("tot_jun").is_not_null(), pl.col("data_ref") < pl.col("jun"))
+    ev_tot = ev_f.join(ult.select("company_id", "data_ref", "jun").unique(), on="company_id").filter((pl.col("data_ex") > pl.col("data_ref")) & (pl.col("data_ex") <= pl.col("jun")))         .group_by("company_id", "data_ref", "jun").agg(pl.col("razao").product().alias("f_eventos"))
+    ult = ult.join(ev_tot, on=["company_id", "data_ref", "jun"], how="left").with_columns(
+        (pl.col("tot_jun") / (pl.col("tot_ancora") * pl.col("f_eventos").fill_null(1.0))).alias("razao_sem_evento"))
+    mat = ult.filter((pl.col("razao_sem_evento") - 1).abs() > 0.01)
+    teste("datas", "ações em jun/t (2020+): mudança de capital sem evento entre a última âncora entregue e 30/jun maior que 1%", mat.height, ult.height, aviso=True,
+          detalhe=f"{ult.filter((pl.col('razao_sem_evento') - 1).abs() > 0.05).height} acima de 5%; a série usa a quantidade na data de referência; o PL segue a data de entrega")
+
+    # ---------------- unidades ----------------
+    teste("unidades", "preço sem ajuste positivo", pg.filter(pl.col("close_per_unit") <= 0).height, pg.height)
+    teste("unidades", "fator de cotação em {1, 10, 100, 1000, 10000, 1000000}", pg.filter(~pl.col("quote_factor").is_in([1, 10, 100, 1000, 10000, 1000000])).height, pg.height,
+          detalhe="10000: AZUL54 durante o Chapter 11")
+    v = pg.filter(pl.col("quantity") > 0, pl.col("average") > 0).with_columns((pl.col("volume") / (pl.col("quantity") * pl.col("average") / pl.col("quote_factor"))).alias("r"))
+    teste("unidades", "volume financeiro ~ quantidade x preço médio (dentro de 25%)", v.filter((pl.col("r") < 0.75) | (pl.col("r") > 1.25)).height, v.height, aviso=True,
+          detalhe="diferença por negócios de lote e leilões fora do preço médio")
+    teste("unidades", "valor de mercado entre R$ 1 milhão e R$ 2 trilhões", mc.filter((pl.col("mktcap_total") < 1e6) | (pl.col("mktcap_total") > 2e12)).height, mc.height, aviso=True)
+    teste("unidades", "ações em circulação <= emitidas e tesouraria >= 0", ac.filter((pl.col("circulacao") > pl.col("emitidas") * 1.0000001) | (pl.col("tesouraria") < 0)).height, ac.height)
+    sel2 = cls.filter(pl.col("bm").is_not_null())
+    teste("unidades", "B/M entre 0,001 e 100 (escala do PL)", sel2.filter((pl.col("bm") > 100) | ((pl.col("bm") < 0.001) & (pl.col("bm") > 0))).height, sel2.height, aviso=True,
+          detalhe="valores extremos revisáveis em ff3_classificacao (coluna bm)")
+
+    # ---------------- pesos ----------------
+    anterior = pa.with_columns(pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("-1mo").dt.strftime("%Y-%m").alias("_ant"))
+    teste("pesos", "peso do mês anterior = mês imediatamente anterior ao do retorno", anterior.filter(pl.col("mes_anterior") != pl.col("_ant")).height, pa.height)
+    teste("pesos", "pesos positivos", pa.filter(pl.col("me_mes_anterior") <= 0).height, pa.filter(pl.col("me_mes_anterior").is_not_null()).height)
+    sem_peso = pa.filter(pl.col("me_mes_anterior").is_null(), pl.col("portfolio_principal").is_not_null(), pl.col("ret_m").is_not_null())
+    teste("pesos", "ação-mês com retorno e sem peso (fica fora da média ponderada, dentro da média simples)", sem_peso.height, pa.filter(pl.col("portfolio_principal").is_not_null()).height, aviso=True)
+    soma = pa.filter(pl.col("portfolio_principal").is_not_null(), pl.col("ret_m").is_not_null(), pl.col("me_mes_anterior").is_not_null()) \
+        .with_columns((pl.col("me_mes_anterior") / pl.col("me_mes_anterior").sum().over("ano_mes", "portfolio_principal")).alias("w")) \
+        .group_by("ano_mes", "portfolio_principal").agg(pl.col("w").sum().alias("s"))
+    teste("pesos", "pesos normalizados somam 1 em cada carteira-mês", soma.filter((pl.col("s") - 1).abs() > 1e-9).height, soma.height)
+    cart = pl.read_parquet(DADOS / "ff3_carteiras_mensais.parquet").filter(pl.col("variante") == "principal")
+    teste("pesos", "carteira-mês com mais de 20% do peso sem retorno (ação excluída do mês)",
+          cart.filter(pl.col("peso_sem_retorno") / pl.col("peso_total") > 0.20).height, cart.height, aviso=True)
+    teste("pesos", "carteira-mês com menos de 5 ações", cart.filter(pl.col("n_com_retorno") < 5).height, cart.height, aviso=True)
+    teste("pesos", "carteira-mês com menos de 3 ações (critério de Maciel et al.)", cart.filter(pl.col("n_com_retorno") < 3).height, cart.height)
+
+    # ---------------- eventos ----------------
+    b = pg.sort("ticker", "data").with_columns((pl.col("close_per_unit") / pl.col("close_per_unit").shift().over("ticker")).log().alias("lr"))
+    ba = evap.join(b.select("ticker", pl.col("data").alias("data_ex"), "lr"), on=["ticker", "data_ex"], how="left").filter(pl.col("lr").is_not_null())
+    ba = ba.with_columns((pl.col("lr") + pl.col("razao").log()).abs().alias("erro"))
+    teste("eventos", "razão positiva", evap.filter(pl.col("razao") <= 0).height, evap.height)
+    teste("eventos", "salto de preço no dia do evento compatível com a razão (erro < 0,10 em log)", ba.filter(pl.col("erro") >= 0.10).height, ba.height, aviso=True,
+          detalhe="eventos pequenos (bonificações < 10%) se confundem com a variação do dia; revisáveis em eventos_aplicados")
+    teste("eventos", "eventos do FRE sem data ex localizada (não ajustam preço)", ev.filter((pl.col("fonte") == "FRE") & (pl.col("status") == "ex_nao_localizado") & (pl.col("data_aprovacao") >= date(2010, 1, 1))).height,
+          ev.filter((pl.col("fonte") == "FRE") & (pl.col("data_aprovacao") >= date(2010, 1, 1))).height, aviso=True)
+    # identidade B3 x COTAHIST
+    cash = pl.concat([pl.read_parquet(d / "eventos_dinheiro.parquet") for d in EVENTOS], how="diagonal_relaxed")
+    cash = cash.with_columns(pl.col("dateClosingPricePriorExDate").str.to_date("%d/%m/%Y", strict=False).alias("data"), br_num("closingPricePriorExDate").alias("fech_b3"),
+                             pl.col("typeStock").alias("classe"))
+    cot = pg.select(pl.col("ticker").str.slice(0, 4).alias("code"), "data", "classe", "close_raw").unique(["code", "data", "classe"])
+    ident = cash.select("code", "data", "classe", "fech_b3").unique().join(cot, on=["code", "data", "classe"], how="inner")
+    ident = ident.with_columns(((pl.col("fech_b3") - pl.col("close_raw")).abs() < 0.0051).alias("igual"))
+    por_codigo = ident.group_by("code").agg(pl.len().alias("registros"), pl.col("igual").mean().alias("pct_igual")).sort("pct_igual")
+    por_codigo.write_parquet(DADOS / "ff3_ident_b3_cotahist.parquet")
+    ruins = por_codigo.filter(pl.col("registros") >= 5, pl.col("pct_igual") < 0.90)
+    teste("eventos", "identidade do emissor: fechamento anterior à data ex da B3 = fechamento bruto da COTAHIST (códigos com >= 5 registros)", ruins.height,
+          por_codigo.filter(pl.col("registros") >= 5).height, aviso=True, detalhe=f"{ident.filter(pl.col('igual')).height} de {ident.height} registros iguais ({ident['igual'].mean():.4f})")
+    b3 = pl.read_parquet(DADOS / "conferencia_b3_atual.parquet").filter(pl.col("dif_log_on").is_not_null())
+    teste("eventos", "quantidade de ações de ON em out/2026 igual à da B3 (< 1%)", b3.filter(pl.col("dif_log_on").abs() >= 0.01).height, b3.height, aviso=True)
+
+    # ---------------- retornos extremos ----------------
+    ext = pa.filter(pl.col("ret_m").abs() > 1.0).select("ano_formacao", "ano_mes", "ticker", "company_id", "ret_m", "status_mes", "marca_juncao")
+    dmes = rd.with_columns(pl.col("data").dt.strftime("%Y-%m").alias("ano_mes"))
+    dd = dmes.join(pg.select("ticker", "data", "marca_ex", "dist_number"), on=["ticker", "data"], how="left").sort("ticker", "data").with_columns(
+        (pl.col("dist_number") != pl.col("dist_number").shift().over("ticker")).fill_null(False).alias("dist_mudou"))
+    mes_info = dd.group_by("ticker", "ano_mes").agg(pl.col("ret_d").abs().max().alias("max_ret_dia"), (pl.col("razao_evento") != 1).any().alias("evento_aplicado"),
+                                                    (pl.col("dist_mudou") & pl.col("marca_ex").str.contains("[BGX]")).any().alias("marca_ex_bgx"),
+                                                    (pl.col("provento_por_acao") > 0).any().alias("provento"))
+    precos = pg.with_columns(pl.col("data").dt.strftime("%Y-%m").alias("ano_mes")).group_by("ticker", "ano_mes").agg(pl.col("close_per_unit").min().alias("preco_minimo_mes"))
+    ext = ext.join(mes_info, on=["ticker", "ano_mes"], how="left").join(precos, on=["ticker", "ano_mes"], how="left").with_columns(
+        pl.when(pl.col("marca_juncao").is_not_null()).then(pl.lit("juncao"))
+        .when(pl.col("evento_aplicado")).then(pl.lit("evento_em_acoes_aplicado"))
+        .when(pl.col("marca_ex_bgx")).then(pl.lit("marca_ex_bgx_sem_efeito_no_retorno"))
+        .when(pl.col("max_ret_dia") <= 0.6).then(pl.lit("movimento_gradual_em_varios_pregoes (preço contínuo, com volume)"))
+        .when(pl.col("preco_minimo_mes") < 1.0).then(pl.lit("salto_de_um_dia_em_preco_baixo (variação de tique)"))
+        .otherwise(pl.lit("salto_de_um_dia_sem_explicacao_documental")).alias("explicacao"))
+    ext.sort("ret_m", descending=True).write_parquet(DADOS / "ff3_retornos_extremos.parquet")
+    teste("retornos", "ação-mês classificada com |retorno| > 100% em salto de um dia, acima de R$ 1, sem evento nem junção", ext.filter(pl.col("explicacao") == "salto_de_um_dia_sem_explicacao_documental").height, ext.height, aviso=True,
+          detalhe="os demais extremos são movimentos graduais com volume (ex.: Lupatech jul/2016, Ambipar jul/2024), variação de tique em preço baixo, eventos aplicados ou junções; lista em ff3_retornos_extremos")
+
+    # ---------------- saídas na vigência ----------------
+    enc = pl.read_parquet(DADOS / "encerramentos.parquet").select("ticker_raiz", "ultimo_pregao_cadeia", "ticker_final", "tipo_saida", "fonte_classificacao", "forma_saida", "subtipo",
+                                                                   "saida_documentada", "aplica_fator_saida", "motivo_cancelamento", "ativo_no_fim_da_base")
+    cl = cls.filter(pl.col("classificavel_principal")).select("ano_formacao", "company_id", "ticker", "me_jun", "portfolio_principal")
+    fim = cl.join(enc, left_on="ticker", right_on="ticker_raiz", how="left").with_columns(
+        pl.date(pl.col("ano_formacao") + 1, 6, 30).alias("fim_vigencia"))
+    saiu = fim.filter(~pl.col("ativo_no_fim_da_base").fill_null(True), pl.col("ultimo_pregao_cadeia") < pl.col("fim_vigencia"))
+    saiu = saiu.with_columns(pl.when(pl.col("aplica_fator_saida")).then(pl.lit("retorno_de_saida_documentado")).otherwise(pl.lit("saida_sem_retorno_documentado: posição encerrada, retorno final desconhecido")).alias("tratamento_retorno"))
+    saiu.sort("ano_formacao", "ultimo_pregao_cadeia").write_parquet(DADOS / "ff3_saidas_na_vigencia.parquet")
+    teste("retornos", "ações classificadas que deixam de negociar durante a vigência (saída da bolsa)", saiu.height, cl.height, aviso=True,
+          detalhe=f"{saiu.filter(pl.col('aplica_fator_saida')).height} com preço de saída documentado; {saiu.filter(~pl.col('aplica_fator_saida')).height} sem retorno final documentado")
+    teste("retornos", "saídas sem tipo classificado (nem E08 nem cadastro CVM)", saiu.filter(pl.col("tipo_saida").is_null()).height, saiu.height)
+    teste("retornos", "meses sem retorno por falha de dado nas ações classificadas", pa.filter(pl.col("portfolio_principal").is_not_null(), pl.col("status_mes") == "falha_dado").height,
+          pa.filter(pl.col("portfolio_principal").is_not_null()).height, aviso=True)
+    teste("retornos", "meses sem negociação (retorno 0 pela convenção do NEFIN) nas ações classificadas", pa.filter(pl.col("portfolio_principal").is_not_null(), pl.col("status_mes") == "sem_negociacao").height,
+          pa.filter(pl.col("portfolio_principal").is_not_null()).height, aviso=True)
+
+    res = pl.DataFrame(T)
+    res.write_parquet(DADOS / "ff3_validacoes.parquet")
+    with pl.Config(tbl_rows=80, tbl_width_chars=250, fmt_str_lengths=70):
+        print(res.select("categoria", "teste", "resultado", "n_problemas", "n_total"))
+    print("falhas:", res.filter(pl.col("resultado") == "falha").height, "| avisos:", res.filter(pl.col("resultado") == "aviso").height, "| ok:", res.filter(pl.col("resultado") == "ok").height)
+    registrar("v2_13_validacoes", [DADOS / f for f in ("pregoes.parquet", "ff3_classificacao.parquet", "ff3_painel_acoes.parquet", "retorno_mensal.parquet", "eventos.parquet")],
+              [DADOS / f for f in ("ff3_validacoes.parquet", "ff3_retornos_extremos.parquet", "ff3_saidas_na_vigencia.parquet", "ff3_ident_b3_cotahist.parquet")])
+
+
+if __name__ == "__main__":
+    main()

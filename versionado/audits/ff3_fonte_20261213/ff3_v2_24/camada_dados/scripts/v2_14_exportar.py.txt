@@ -1,0 +1,402 @@
+"""v2_14: entregáveis da v2 — dados em CSV e Parquet, planilha de conferência, registro de inclusões/exclusões/correções/pendências e relatório.
+
+Nada aqui calcula resultados novos: só reúne, em formatos de consulta, o que as etapas v2_01 a v2_13 gravaram em dados/.
+Saídas (saida/):
+  parquet/*.parquet e csv/*.csv  (tabelas da base; retorno_diario e pregões só em Parquet, por tamanho)
+  conferencia_v2.xlsx            (cobertura, perdas por filtro, concentração, comparações v1 x v2, validações, NEFIN, robustez, pendências,
+                                  e abas com a classificação 2x3 refeita por fórmulas do Excel em três anos de formação)
+  registro_inclusoes_exclusoes_correcoes_pendencias.csv
+  RELATORIO_V2.md
+"""
+import datetime as dt
+import math
+import shutil
+
+import polars as pl
+from openpyxl import Workbook
+from openpyxl.styles import Font
+from openpyxl.utils import get_column_letter
+
+from comum import BASE, DADOS, SAIDA, registrar
+
+TABELAS = {  # nome de saída: (arquivo em dados/, só_parquet)
+    "painel_acao_mes": ("ff3_painel_acoes", False),
+    "classificacao_anual": ("ff3_classificacao", False),
+    "carteiras_mensais": ("ff3_carteiras_mensais", False),
+    "fatores_replicados": ("ff3_fatores_replicados", False),
+    "nefin_mensal": ("ff3_nefin_mensal", False),
+    "empresas": ("empresas_v2", False),
+    "tickers": ("tickers_v2", False),
+    "continuidade_codigos": ("continuidade", False),
+    "encerramentos": ("encerramentos", False),
+    "retorno_mensal": ("retorno_mensal", False),
+    "mktcap_mensal": ("mktcap_mensal", False),
+    "patrimonio_posicoes": ("patrimonio_posicoes", False),
+    "eventos_aplicados": ("eventos_aplicados", False),
+    "validacoes": ("ff3_validacoes", False),
+    "robustez": ("ff3_robustez", False),
+    "perdas_por_filtro": ("ff3_perdas_por_filtro", False),
+    "concentracao": ("ff3_concentracao", False),
+    "retornos_extremos": ("ff3_retornos_extremos", False),
+    "saidas_na_vigencia": ("ff3_saidas_na_vigencia", False),
+    "retorno_diario": ("retorno_diario", True),
+    "pregoes": ("pregoes", True),
+}
+ANOS_CONF = (2012, 2020, 2025)
+
+
+def ler(nome):
+    return pl.read_parquet(DADOS / f"{nome}.parquet")
+
+
+def exportar_tabelas():
+    (SAIDA / "parquet").mkdir(exist_ok=True)
+    (SAIDA / "csv").mkdir(exist_ok=True)
+    saidas = []
+    for nome, (arq, so_parquet) in TABELAS.items():
+        d = ler(arq)
+        shutil.copyfile(DADOS / f"{arq}.parquet", SAIDA / "parquet" / f"{nome}.parquet")
+        saidas.append(SAIDA / "parquet" / f"{nome}.parquet")
+        if not so_parquet:
+            d = d.with_columns(pl.col(c).list.join(";") for c, t in d.schema.items() if isinstance(t, pl.List))
+            d.write_csv(SAIDA / "csv" / f"{nome}.csv", float_precision=10)
+            saidas.append(SAIDA / "csv" / f"{nome}.csv")
+    return saidas
+
+
+# ---------------------------------------------------------------- planilha
+def valor(x):
+    if x is None:
+        return None
+    if isinstance(x, float) and (math.isnan(x) or math.isinf(x)):
+        return None
+    if isinstance(x, (list, tuple)):
+        return ";".join(map(str, x))
+    return x
+
+
+def aba(wb, nome, df, nota=None):
+    ws = wb.create_sheet(nome[:31])
+    r = 1
+    if nota:
+        ws.cell(1, 1, nota).font = Font(italic=True)
+        r = 3
+    for j, c in enumerate(df.columns, 1):
+        ws.cell(r, j, c).font = Font(bold=True)
+        ws.column_dimensions[get_column_letter(j)].width = min(max(len(c) + 2, 10), 60)
+    for i, linha in enumerate(df.iter_rows(), r + 1):
+        for j, x in enumerate(linha, 1):
+            ws.cell(i, j, valor(x))
+    ws.freeze_panes = ws.cell(r + 1, 1)
+    return ws
+
+
+def aba_formulas(wb, c, ano):
+    """Classificação 2x3 da variante principal refeita por fórmulas: B/M, mediana, percentis 30/70 (interpolação linear = PERCENTILE)."""
+    d = c.filter(pl.col("ano_formacao") == ano, pl.col("classificavel_principal")).sort("ticker")
+    n = d.height
+    ws = wb.create_sheet(f"formulas_{ano}")
+    ws.cell(1, 1, f"Formação em 30/jun/{ano}, variante principal: classificação refeita por fórmulas do Excel (colunas F a K) e comparada com a base (L). Entradas: A a E.").font = Font(italic=True)
+    cab = ["ticker", "company_id", "me_jun", "pl_dez (controladores)", "me_dez", "bm = pl/me", "corte_tamanho (mediana)", "corte_bm_30", "corte_bm_70", "classe_excel", "classe_base", "confere"]
+    for j, t in enumerate(cab, 1):
+        ws.cell(3, j, t).font = Font(bold=True)
+        ws.column_dimensions[get_column_letter(j)].width = 18
+    a, b = 4, 3 + n
+    for i, row in enumerate(d.iter_rows(named=True), a):
+        ws.cell(i, 1, row["ticker"])
+        ws.cell(i, 2, row["company_id"])
+        ws.cell(i, 3, valor(row["me_jun"]))
+        ws.cell(i, 4, valor(row["pl_dez"]))
+        ws.cell(i, 5, valor(row["me_dez"]))
+        ws.cell(i, 6, f"=D{i}/E{i}")
+        ws.cell(i, 7, f"=MEDIAN($C${a}:$C${b})")
+        ws.cell(i, 8, f"=PERCENTILE($F${a}:$F${b},0.3)")
+        ws.cell(i, 9, f"=PERCENTILE($F${a}:$F${b},0.7)")
+        ws.cell(i, 10, f'=IF(C{i}<=G{i},"S","B")&"/"&IF(F{i}<=H{i},"L",IF(F{i}<=I{i},"M","H"))')
+        ws.cell(i, 11, row["portfolio_principal"])
+        ws.cell(i, 12, f"=J{i}=K{i}")
+    ws.cell(3, 14, "linhas").font = Font(bold=True)
+    ws.cell(4, 14, f"=COUNTA(A{a}:A{b})")
+    ws.cell(3, 15, "divergências").font = Font(bold=True)
+    ws.cell(4, 15, f"=COUNTIF(L{a}:L{b},FALSE)")
+    ws.cell(3, 16, "confere (TRUE)").font = Font(bold=True)
+    ws.cell(4, 16, f"=COUNTIF(L{a}:L{b},TRUE)")
+    ws.freeze_panes = "A4"
+
+
+def planilha():
+    c = ler("ff3_classificacao")
+    wb = Workbook()
+    wb.remove(wb.active)
+    leia = pl.DataFrame({"aba": [
+        "cobertura_anual", "perdas_por_filtro", "concentracao", "comp_carteiras_v1_v2", "comp_retornos_acao", "validacoes", "robustez", "nefin_validacao",
+        "nefin_conversao", "nefin_definicao_diaria", "retornos_extremos", "saidas_na_vigencia", "ident_b3_cotahist", "pl_versoes", "formulas_AAAA"],
+        "conteudo": [
+        "empresas classificáveis por ano de formação em cada variante e candidatas; v1 (janeiro) ao lado",
+        "empresas que restam após cada filtro, por ano e variante (negociada, valor de mercado, PL conhecido, liquidez, PL positivo)",
+        "n, HHI, maior peso, n efetivo e participação das 5 maiores por carteira (mediana dos meses)",
+        "carteiras 2x3 v1 (janeiro, 306 empresas) x v2 principal (junho): correlação e médias",
+        "diferenças de retorno ação-mês v1 x v2 nos ticker-meses em comum",
+        "41 testes: ok / aviso / falha, com contagem",
+        "12 cenários (VW x EW; 3 regras de liquidez + variante com ações conhecidas na formação; sem PL revisado, sem meses sem negociação, etc.)",
+        "réplicas v2 de SMB e HML contra o NEFIN (composto mensal), por variante e peso",
+        "conversão diária para mensal do NEFIN: composta x soma simples x pernas publicadas",
+        "SMB e HML diários do arquivo de fatores contra as pernas diárias publicadas",
+        "ação-mês classificada com |retorno| > 100% em salto de um dia, e a explicação",
+        "ações classificadas que deixam de negociar durante a vigência (tipo de saída e se há retorno final documentado)",
+        "identidade do fechamento anterior à data ex da B3 com o bruto da COTAHIST, por código",
+        "documentos de dezembro com mais de uma versão e PL revisado após a formação, por ano",
+        "classificação 2x3 refeita com fórmulas do Excel em três anos (conferência da regra)"]})
+    aba(wb, "LEIA_ME", leia, "Conferência da base FF3 v2 (ff3_v2). Dados completos em saida/csv e saida/parquet.")
+    # cobertura anual
+    cob = c.group_by("ano_formacao").agg(
+        pl.col("company_id").n_unique().alias("empresas_candidatas"),
+        pl.col("classificavel_principal").sum().alias("principal"), pl.col("classificavel_nefin").sum().alias("nefin"),
+        pl.col("classificavel_semfiltro").sum().alias("semfiltro"), pl.col("classificavel_principal_pit").sum().alias("principal_pit"),
+        pl.col("pl_nao_positivo").sum().alias("pl_nao_positivo_na_base"), pl.col("pl_revisado_apos_formacao").sum().alias("pl_revisado_apos_formacao")).sort("ano_formacao")
+    cob = cob.join(ler("ff3_comparacao_v1_v2").select("ano_formacao", "v1_elegiveis_janeiro"), on="ano_formacao", how="left")
+    aba(wb, "cobertura_anual", cob, "Contagens por ano de formação (30/jun). v1: elegíveis na formação de janeiro do mesmo ano.")
+    aba(wb, "perdas_por_filtro", ler("ff3_perdas_por_filtro").sort("variante", "ano_formacao"))
+    aba(wb, "concentracao", ler("ff3_concentracao"))
+    aba(wb, "comp_carteiras_v1_v2", ler("ff3_comparacao_carteiras_v1_v2"))
+    aba(wb, "comp_retornos_acao", ler("ff3_comparacao_retornos_acao"))
+    aba(wb, "validacoes", ler("ff3_validacoes"))
+    aba(wb, "robustez", ler("ff3_robustez"), "Cenários definidos antes de ver os resultados; nenhuma regra foi ajustada para melhorar a significância.")
+    aba(wb, "nefin_validacao", ler("ff3_validacao_nefin"))
+    aba(wb, "nefin_conversao", ler("ff3_nefin_conversao_mensal"))
+    aba(wb, "nefin_definicao_diaria", ler("ff3_nefin_definicao_diaria"))
+    aba(wb, "retornos_extremos", ler("ff3_retornos_extremos"))
+    aba(wb, "saidas_na_vigencia", ler("ff3_saidas_na_vigencia"))
+    aba(wb, "ident_b3_cotahist", ler("ff3_ident_b3_cotahist"))
+    pp = ler("patrimonio_posicoes").filter(pl.col("periodo_proprio"), pl.col("data_balanco").dt.month() == 12, pl.col("data_balanco").dt.day() == 31)
+    plv = pp.group_by(pl.col("data_balanco").dt.year().alias("ano_balanco")).agg(
+        pl.len().alias("observacoes_dez"), (pl.col("n_versoes") > 1).sum().alias("com_mais_de_uma_versao"),
+        (~pl.col("valor_e_da_primeira_entrega")).sum().alias("valor_nao_e_da_primeira_entrega")).sort("ano_balanco")
+    rev = c.group_by("ano_formacao").agg(pl.col("pl_revisado_apos_formacao").sum().alias("pl_revisado_apos_formacao")).with_columns((pl.col("ano_formacao") - 1).alias("ano_balanco"))
+    aba(wb, "pl_versoes", plv.join(rev.drop("ano_formacao"), on="ano_balanco", how="left"),
+        "Os dados abertos da CVM guardam só os valores da última versão de cada documento; o índice preserva as datas de todas as versões.")
+    for ano in ANOS_CONF:
+        aba_formulas(wb, c, ano)
+    destino = SAIDA / "conferencia_v2.xlsx"
+    wb.save(destino)
+    return destino
+
+
+# ---------------------------------------------------------------- registro
+def registro():
+    ru = pl.read_csv(DADOS / "registro_universo.csv", infer_schema_length=2000)
+    emp = ler("empresas_v2")
+    linhas = []
+
+    def add(tipo, categoria, chave, detalhe, regra):
+        linhas.append({"tipo": tipo, "categoria": categoria, "chave": chave, "detalhe": detalhe, "regra_ou_fonte": regra})
+
+    for r in ru.iter_rows(named=True):
+        base = f"{r['company_id']}; classe {r['classe']}; setor {r['setor_cvm']}; situação CVM {r['situacao_cvm']}; {r['primeiro_pregao']} a {r['ultimo_pregao']}"
+        if r["incluido"]:
+            add("inclusao", "papel", r["ticker"], base + f"; mapeamento {r['metodo_mapeamento']}",
+                "não financeira, ON/PN/UNT, CNPJ identificado; sem exigência de lucro, histórico mínimo ou sobrevivência")
+        elif r["motivo_exclusao"] == "emissor_sem_cnpj_identificado":
+            add("pendencia", "emissor_sem_cnpj", r["ticker"], f"{r['nome_pregao']}; {r['primeiro_pregao']} a {r['ultimo_pregao']}; sem CNPJ por ISIN, censo, cadastro ou B3 (papéis que só negociaram em 2010 ou emissores não localizados)",
+                "fora do universo até haver evidência do emissor; não inventado")
+        else:
+            add("exclusao", "papel", r["ticker"], base, f"motivo: {r['motivo_exclusao']}")
+    # mapeamentos manuais com evidência
+    for r in ru.filter(pl.col("metodo_mapeamento") == "manual_cadastro_cvm").iter_rows(named=True):
+        add("correcao", "mapeamento_manual_codigo_cnpj", r["ticker"], f"{r['company_id']}; evidência: {r['evidencia_manual']}", "v2_01: mapeamento por evidência documentada (nome de pregão, cadastro CVM)")
+    add("pendencia", "mapeamento_sem_evidencia", "AUAU3", "código sem evidência suficiente do emissor: fora do universo", "v2_01 MAPEAMENTO_MANUAL")
+    # eventos e posições do FRE descartados
+    for r in ler("eventos_fre_descartados").iter_rows(named=True):
+        add("exclusao", "evento_fre_descartado", f"{r['company_id']}|{r['classe']}|{r['data_aprovacao']}", f"razão {r['razao']}; antes {r['antes']}; depois {r['depois']}", f"v2_05: {r['motivo']}")
+    for r in ler("fre_posicoes_descartadas").iter_rows(named=True):
+        add("exclusao", "posicao_fre_descartada", f"{r['company_id']}|{r['ano_fre']}", f"quantidade {r['Quantidade_Total_Acoes']}; implícita na distribuição {r['total_implicito']}; dif. log {r['dif_log_distribuicao']}",
+            "v2_06: quantidade de ações incompatível com a distribuição de capital; não usada como âncora")
+    # continuidade
+    for r in ler("continuidade").filter(pl.col("tipo_relacao") == "incorporacao_entre_cnpj").iter_rows(named=True):
+        add("pendencia", "incorporacao_sem_relacao_de_troca_documentada", f"{r['ticker']}->{r['ticker_sucessor']}",
+            f"{r['empresa_antiga']} -> {r['empresa_nova']}; razão estimada por preço {r['razao_estimada_por_preco']}; documentada: {r['razao_documentada']}",
+            "retorno do mês da junção nulo sem relação de troca documentada (não inventada)")
+    rm = ler("retorno_mensal")
+    for r in rm.filter(pl.col("marca_juncao") == "juncao_sem_relacao_documentada").iter_rows(named=True):
+        add("pendencia", "mes_de_juncao_sem_retorno", f"{r['ticker']}|{r['ano_mes']}", "retorno nulo", "v2_08: junção entre CNPJ sem relação de troca documentada")
+    for r in rm.filter(pl.col("motivo_falha") == "evento_acoes_nao_registrado").group_by("ticker").agg(pl.len().alias("meses")).sort("ticker").iter_rows(named=True):
+        add("pendencia", "meses_sem_retorno_evento_nao_registrado", r["ticker"], f"{r['meses']} meses com retorno nulo: salto de preço sem evento em ações registrado", "v2_08: não transformado em zero")
+    # saídas
+    enc = ler("encerramentos")
+    for r in enc.filter(pl.col("tipo_saida") != "ativo_no_fim_da_base", ~pl.col("saida_documentada")).iter_rows(named=True):
+        add("pendencia", "saida_sem_retorno_final_documentado", r["ticker_final"], f"{r['tipo_saida']}; último pregão {r['ultimo_pregao_cadeia']}; situação CVM {r['situacao_cvm']}; cancelamento {r['dt_cancelamento']}",
+            "retorno de saída não imputado; a posição termina no último mês negociado")
+    for r in enc.filter(pl.col("saida_documentada")).iter_rows(named=True):
+        add("correcao", "saida_com_retorno_documentado", r["ticker_final"], f"OPA em dinheiro; preço de saída {r['preco_saida']}; documento {r['documento_chave']}", "E08 do projeto principal; retorno final aplicado no mês da saída")
+    # PL
+    c = ler("ff3_classificacao")
+    for r in c.filter(pl.col("pl_revisado_apos_formacao")).iter_rows(named=True):
+        add("pendencia", "pl_revisado_apos_formacao", f"{r['ticker']}|{r['ano_formacao']}", f"PL de dezembro conhecido só em entrega posterior a 30/jun; entrega {r['pl_dt_receb']}", "marcado; excluído na sensibilidade sem_pl_revisado")
+    pp = ler("patrimonio_posicoes").filter(pl.col("periodo_proprio"), pl.col("data_balanco").dt.month() == 12, pl.col("data_balanco").dt.day() == 31, pl.col("n_versoes") > 1)
+    add("pendencia", "valores_originais_cvm_irrecuperaveis", "PL de dezembro", f"{pp.select('company_id', 'data_balanco').unique().height} documentos de dezembro com mais de uma versão: o valor da primeira entrega não existe nos dados abertos",
+        "o índice de versões preserva as datas; usa-se a última versão entregue até a formação")
+    # correções gerais
+    for cat, det, fonte in [
+        ("universo_por_cnpj", "empresas identificadas por CNPJ; antecessoras incorporadas são empresas próprias ligadas por tabela de continuidade; universo sem exigência de lucro, histórico ou sobrevivência", "v2_01, v2_03"),
+        ("retorno_junção", "provento ou evento anterior ao primeiro pregão do código novo não é aplicado nem colado no primeiro pregão (corrigia retornos absurdos como DROG3->RADL3)", "v2_07, v2_08"),
+        ("tesouraria", "ações em tesouraria negativas ou acima de 50% das emitidas tratadas como inconsistência da fonte", "v2_06"),
+        ("fator_de_cotacao", "quote_factor 10000 aceito (AZUL54)", "v2_01"),
+        ("formacao", "formação em fim de junho, vigência jul-jun, B/M de dezembro do ano anterior só com documento entregue até a formação", "v2_10"),
+        ("retorno_status", "ausência de negociação (0 por convenção NEFIN, marcada), falha de dado (nulo) e saída documentada diferenciadas em status_mes", "v2_08"),
+    ]:
+        add("correcao", cat, "-", det, fonte)
+    d = pl.DataFrame(linhas)
+    d.write_csv(SAIDA / "registro_inclusoes_exclusoes_correcoes_pendencias.csv")
+    return d
+
+
+# ---------------------------------------------------------------- relatório
+def br(x, n=0):
+    """número no formato brasileiro (milhar com ponto, decimal com vírgula)."""
+    return f"{x:,.{n}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def tabela_md(df, fmt=None):
+    fmt = fmt or {}
+    cab = "| " + " | ".join(df.columns) + " |\n|" + "|".join("---" for _ in df.columns) + "|\n"
+    corpo = ""
+    for r in df.iter_rows():
+        cel = []
+        for c, x in zip(df.columns, r):
+            if x is None:
+                cel.append("")
+            elif isinstance(x, float):
+                cel.append(br(x, int(fmt.get(c, ".3f")[1:-1])))
+            else:
+                cel.append(str(x))
+        corpo += "| " + " | ".join(cel) + " |\n"
+    return cab + corpo
+
+
+def relatorio(reg):
+    c = ler("ff3_classificacao")
+    emp, tk, rm = ler("empresas_v2"), ler("tickers_v2"), ler("retorno_mensal")
+    val = ler("ff3_validacoes")
+    rob = ler("ff3_robustez")
+    nv = ler("ff3_validacao_nefin")
+    conv = ler("ff3_nefin_conversao_mensal")
+    dd = ler("ff3_nefin_definicao_diaria")
+    con = ler("ff3_concentracao")
+    cmp_ = ler("ff3_comparacao_carteiras_v1_v2")
+    cob = c.group_by("ano_formacao").agg(pl.col("classificavel_principal").sum().alias("principal"), pl.col("classificavel_nefin").sum().alias("nefin"),
+                                         pl.col("classificavel_semfiltro").sum().alias("semfiltro")).sort("ano_formacao")
+    cob = cob.join(ler("ff3_comparacao_v1_v2").select("ano_formacao", "v1_elegiveis_janeiro"), on="ano_formacao", how="left")
+    n_inc = tk.filter(pl.col("incluido")).height
+    contagem = reg.group_by("tipo", "categoria").len().sort("tipo", "categoria")
+    cnt = {(r["tipo"], r["categoria"]): r["len"] for r in contagem.iter_rows(named=True)}
+    n_av = val.filter(pl.col("resultado") == "aviso").height
+    n_fa = val.filter(pl.col("resultado") == "falha").height
+    n_ok = val.filter(pl.col("resultado") == "ok").height
+    nv_t = nv.select("variante", "peso", "fator", "meses", "corr_com_nefin_composto", "media_v2", "media_nefin").sort("fator", "variante", "peso")
+    rob_t = rob.select("cenario", "n_acoes_medio_total", "n_min_celula", "SMB_v2_media", "HML_v2_media", "SMB_corr_nefin", "HML_corr_nefin")
+    con_t = con.filter(pl.col("variante") == "principal").select("portfolio", "n_mediano", "hhi_mediano", "maior_peso_mediano", "n_efetivo_mediano", "top5_mediano")
+    sv = ler("ff3_saidas_na_vigencia")
+    texto = f"""# FF3 v2 — relatório curto
+
+Gerado em {dt.date.today().isoformat()} a partir de `ff3_v2/` (scripts `v2_01` a `v2_14`). A v1 (`cotacoes_v11_1/`) e o projeto de origem não foram alterados.
+
+## O que a base é agora
+
+- **Universo histórico:** {emp.height} empresas não financeiras ({n_inc} papéis ON/PN/Unit) da B3, 2010 a out/2026, identificadas por CNPJ, com deslistadas, incorporadas e IPOs. Sem exigência de lucro, histórico mínimo, maturação ou sobrevivência; a inclusão em cada ano depende só de informação disponível em 30/jun.
+- **Formação:** fim de junho, vigência jul–jun, tamanho de junho, B/M de dezembro anterior com PL de documento entregue até a formação, uma classe por empresa (maior volume jul/t−1 a jun/t), cortes independentes 2×3 (mediana; B/M 30/70), pesos pelo valor de mercado do mês anterior (VW) e iguais (EW). PL ≤ 0 fica na base e só sai da classificação por B/M.
+- **Retornos:** retorno total diário com proventos e eventos; mensal com `status_mes` (negociado, sem negociação = 0 por convenção do NEFIN e marcado, falha de dado = nulo, saída documentada). {br(rm.height)} ticker-meses.
+- **Liquidez:** principal = presença ≥ 80% dos pregões; sensibilidades = regra do NEFIN (>80% dos dias com volume > R$ 500 mil), sem filtro e tamanho com ações conhecidas na formação.
+
+## Cobertura (empresas classificáveis por ano de formação)
+
+{tabela_md(cob.with_columns(pl.col("ano_formacao").cast(pl.String)))}
+v1 = elegíveis da formação de janeiro da base anterior (306 empresas fixas, exigindo 5 anos de demonstrações no período todo).
+
+## Corrigido
+
+- Universo reconstruído por CNPJ; antecessoras incorporadas ligadas por tabela de continuidade ({int(ler('continuidade').height)} elos), sem depender de sobrevivência.
+- {cnt.get(('correcao', 'mapeamento_manual_codigo_cnpj'), 0)} códigos mapeados por evidência documentada; eventos e proventos da B3 coletados para 88 códigos que não tinham coleta.
+- Retornos de junção sem relação de troca documentada ficam **nulos** ({cnt.get(('pendencia', 'mes_de_juncao_sem_retorno'), 0)} meses), não zero; proventos e eventos anteriores ao primeiro pregão não são colados no primeiro pregão.
+- PL por data de entrega (DT_RECEB) e versão; PL tardio com alternativa (comparativo do ITR 1T) ou marca.
+- Conversão diária–mensal do NEFIN validada (abaixo); validações automáticas: {n_ok} ok, {n_av} avisos, {n_fa} falhas.
+- Comparação v1 × v2 por carteira (média e correlação mensal) e por ação-mês (68.322 ticker-meses em comum: 99,6% idênticos; diferenças só em junção e saída).
+
+## NEFIN como referência externa
+
+{tabela_md(nv_t, {'meses': '.0f', 'media_v2': '.4f', 'media_nefin': '.4f'})}
+- Arquivo de fatores × pernas diárias publicadas do próprio NEFIN: correlação diária SMB {br(dd.filter(pl.col('fator') == 'SMB')['correlacao_diaria'][0], 3)}, HML {br(dd.filter(pl.col('fator') == 'HML')['correlacao_diaria'][0], 3)} — as carteiras publicadas **não reproduzem** os fatores do arquivo (provável diferença de vintage). A validação pelas pernas cobre só até ago/2023.
+- Só o efeito da conversão (composta × pernas): correlação {br(conv['so_conversao_corr'][0], 3)}/{br(conv['so_conversao_corr'][1], 3)} (SMB/HML), diferença absoluta média {br(conv['so_conversao_dif_abs_media'][0] * 100, 2)}/{br(conv['so_conversao_dif_abs_media'][1] * 100, 2)} p.p. ao mês.
+
+## Robustez (definida antes dos resultados; nenhuma regra foi ajustada)
+
+{tabela_md(rob_t, {'n_acoes_medio_total': '.1f', 'n_min_celula': '.0f', 'SMB_v2_media': '.4f', 'HML_v2_media': '.4f'})}
+Concentração (variante principal, mediana dos meses):
+
+{tabela_md(con_t)}
+Carteiras v1 × v2:
+
+{tabela_md(cmp_.select('portfolio', 'meses', 'corr_v1_v2', 'media_v1', 'media_v2', 'n_medio_v1', 'n_medio_v2'), {'meses': '.0f', 'media_v1': '.4f', 'media_v2': '.4f', 'n_medio_v1': '.1f', 'n_medio_v2': '.1f'})}
+Não se afirma significância estatística: esta entrega é a base, não a estimação.
+
+## Limitações e pendências
+
+1. **Valores originais da CVM:** os dados abertos guardam só a última versão de cada documento. Em {br(int(reg.filter(pl.col('categoria') == 'valores_originais_cvm_irrecuperaveis')['detalhe'][0].split()[0]))} documentos de dezembro com mais de uma versão o valor da primeira entrega não é recuperável (as datas sim). {cnt.get(('pendencia', 'pl_revisado_apos_formacao'), 0)} casos ano-empresa só têm PL entregue após a formação (marcados; sensibilidade sem eles).
+2. **Saídas da bolsa:** {sv.height} ações classificadas deixam de negociar durante a vigência; só OPA em dinheiro do E08 tem preço de saída ({cnt.get(('correcao', 'saida_com_retorno_documentado'), 0)} casos). As demais ficam sem retorno final (não imputado). Coleta adicional de IPE/OPA não foi feita para empresas fora do E08 (classificadas só por cadastro CVM).
+3. **Relações de troca não documentadas** em incorporações entre CNPJ ({cnt.get(('pendencia', 'incorporacao_sem_relacao_de_troca_documentada'), 0)}: AMBV3→ABEV3, BRIT3→BRST3, IMCH3→MEAL3): retorno do mês da junção nulo.
+4. **Ações:** a quantidade em jun/t (2020+) é a da data de referência, não da data de entrega; a variante `principal_pit` mede o efeito (12 de 3.114 classificações mudam). Eventos do FRE sem data ex localizada não ajustam preço (230 de 412). Quantidade de ações de out/2026 difere da B3 em mais de 1% em 45 de 431 empresas.
+5. **Universo:** {cnt.get(('pendencia', 'emissor_sem_cnpj'), 0)} papéis sem CNPJ identificado (negociados só em 2010 ou não localizados) e AUAU3 estão fora, registrados como pendência.
+6. **Retornos extremos:** {int(val.filter(pl.col('teste').str.contains('salto de um dia'))['n_problemas'][0])} saltos de 1 dia acima de 100% em preços acima de R$ 1 sem evento a revisar manualmente (os demais extremos são movimentos reais, ex.: Lupatech 2016).
+7. **Células pequenas e concentração:** células 2×3 com 6 a 9 ações no mínimo; B/H e S/L concentradas em poucas empresas (ver tabela). O NEFIN publica carteiras só até ago/2023 e elas não reproduzem o arquivo de fatores.
+
+## Arquivos
+
+`saida/csv` e `saida/parquet` (base), `saida/conferencia_v2.xlsx` (conferência, com a classificação refeita por fórmulas em {', '.join(map(str, ANOS_CONF))}), `saida/registro_inclusoes_exclusoes_correcoes_pendencias.csv` ({br(reg.height)} linhas), `manifest.json` (sha256 de insumos, saídas e código por etapa), `LEIA_ME.md` (reprodução).
+"""
+    (BASE / "RELATORIO_V2.md").write_text(texto, encoding="utf-8")
+    return texto
+
+
+LEIA_ME = """# ff3_v2 — base Fama-French 3 fatores (mercado brasileiro)
+
+Nova versão da base FF3, separada de `cotacoes_v11_1/` e do projeto de origem (`Trabalho em Grupo`), que são só lidos.
+Leia primeiro `RELATORIO_V2.md` (o que foi corrigido e o que ainda é limitação).
+
+## Estrutura
+- `scripts/` — etapas `v2_01` a `v2_14` e `comum.py`.
+- `fontes/` — coletas novas com respostas brutas e sha256 (eventos/proventos B3; carteiras NEFIN).
+- `dados/` — tabelas intermediárias (Parquet).
+- `saida/` — entregáveis: `csv/`, `parquet/`, `conferencia_v2.xlsx`, `registro_inclusoes_exclusoes_correcoes_pendencias.csv`.
+- `manifest.json` — sha256 dos insumos, das saídas e do código de cada etapa.
+
+## Reprodução
+No Python do ambiente `P314` (PowerShell), de dentro de `ff3_v2/dados`, com `PYTHONIOENCODING=utf8`:
+
+    python ..\\scripts\\v2_01_universo.py ... python ..\\scripts\\v2_14_exportar.py   (em ordem, 01 a 14)
+
+- `v2_02` e `v2_11` acessam a internet (B3 e NEFIN) e são resumíveis (usam o que já está em `fontes/`).
+- `v2_11` converte as carteiras .xls do NEFIN pelo Excel (COM, `pywin32` do Python base): o passo xls→xlsx roda em processo separado; numpy do P314 não deve ser combinado com a automação COM no mesmo processo.
+- Nenhuma chave de API é usada.
+
+## Tabelas principais (`saida/`)
+- `painel_acao_mes` — uma linha por ação e mês: retorno, status_mes, carteira em cada variante, peso (valor de mercado do mês anterior).
+- `classificacao_anual` — uma linha por empresa-ano de formação: filtros (`f_*`), tamanho, B/M, fonte e versão do PL (`pl_dt_receb`, `pl_versao`, `pl_revisado_apos_formacao`), cortes e classe 2×3 em 4 variantes.
+- `carteiras_mensais` — retornos VW/EW das 6 carteiras por variante, n, HHI, peso da maior ação.
+- `fatores_replicados`, `nefin_mensal` — SMB/HML replicados e o NEFIN mensalizado (composto, soma e pernas).
+- `empresas`, `tickers`, `continuidade_codigos`, `encerramentos`, `retorno_mensal`, `mktcap_mensal`, `patrimonio_posicoes`, `eventos_aplicados`, `retorno_diario`, `pregoes`.
+"""
+
+
+def main():
+    saidas = exportar_tabelas()
+    xlsx = planilha()
+    reg = registro()
+    relatorio(reg)
+    (BASE / "LEIA_ME.md").write_text(LEIA_ME, encoding="utf-8")
+    print("tabelas exportadas:", len(saidas), "| planilha:", xlsx.name, "| registro:", reg.height, "linhas")
+    print(reg.group_by("tipo").len().sort("tipo"))
+    registrar("v2_14_exportar", [DADOS / f"{a}.parquet" for a, _ in TABELAS.values()] + [DADOS / "registro_universo.csv"],
+              saidas + [xlsx, SAIDA / "registro_inclusoes_exclusoes_correcoes_pendencias.csv", BASE / "RELATORIO_V2.md", BASE / "LEIA_ME.md"])
+
+
+if __name__ == "__main__":
+    main()

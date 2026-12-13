@@ -1,0 +1,243 @@
+"""eP1 (v2.13, PLANO_V2_13.md, bloco P; v2.14, PLANO_V2_14.md, P1–P6 e G14): gera o pacote acadêmico ../<comum.PACOTE_ACADEMICO> a partir das saídas DESTA rodada (nada é
+editado à mão). O ff3_v3_0 (v2.13) é só leitura e está no congelamento do e00.
+Conteúdo: tabelas finais do artigo (eE1) com colunas de identificação (critério, amostra, ponderação, janelas, unidade, inferência, classe da tabela); amostra principal com os
+indicadores finais de verificação; painel individual; painel das carteiras com os fatores do NEFIN; carteiras; fatores próprios; comparações dos critérios de quantidade;
+correções de capitalização; dicionário enxuto; apêndice de dados (gerado dos dados); índice dos números do artigo (mapa_resultados_artigo.csv) e registro de afirmações
+(registro_afirmacoes_artigo.csv, P6); script de reprodução; hash de CONTEÚDO por tabela.
+G14: cada tabela gravada no pacote é relida e o hash de conteúdo tem de ser igual ao da saída final em dados/ (falha a etapa se não for); resultado em logs/pacote_conferencia.json.
+Gravado em <versão>/pacote_<nome> (registrado no manifesto) e espelhado em ../<nome> (cópia idêntica).
+"""
+import io
+import json
+import shutil
+
+import polars as pl
+
+from comum import A, BASE, LOGS, PACOTE_ACADEMICO, Etapa, escopo_sem_coleta, escopo_so_documentadas, hash_conteudo
+from versao import PASTA as _PASTA, PLANO as _PLANO, R as _R, TAG as _TAG
+
+PACOTE = BASE / f"pacote_{PACOTE_ACADEMICO}"
+ESPELHO = A / PACOTE_ACADEMICO
+assert ESPELHO.name not in ("ff3_v3_0", "ff3_v3_1", "ff3_v3_2", "ff3_v3_3", "ff3_v3_4", "ff3_v3_5", "ff3_v3_6", "ff3_v3_7", "ff3_v3_8", "ff3_v3_9"), "os pacotes ff3_v3_0 a ff3_v3_9 são só leitura"
+TABELAS = {
+    "artigo_t1_amostra": "T1 — amostras e filtros exatos", "artigo_t1_fluxo_amostra": "T1 — fluxo da amostra com denominadores (P2)",
+    "artigo_t1_duracao_intervalos": "T1 — duração dos intervalos das ações (E5)", "artigo_t1_cobertura": "T1 — cobertura por contagem e exposição",
+    "artigo_t2_passo1": "T2 — passo 1 nas 6 carteiras (alfas temporais mensais, betas, R²)", "artigo_t2_ajuste_apreamento": "T2 — ajuste (R²) x apreçamento (alfas, GRS, Wald HAC)",
+    "artigo_t3_premios": "T3 — passo 2 nos desenhos A/B/C (FM, Newey–West, Shanken por desenho)", "artigo_t4_lado_a_lado": "T4 — carteiras e ações individuais lado a lado",
+    "artigo_t5a_carteiras": "T5a — sensibilidades nas carteiras", "artigo_t5b_individuais": "T5b — sensibilidades nas ações individuais",
+    "artigo_t5c_fama_macbeth": "T5c — sensibilidades de Fama–MacBeth (tercis com empates no mesmo grupo)", "artigo_t5d_efeito_coleta": f"T5d — efeito isolado da coleta ENET: a variante {escopo_sem_coleta()}",
+    "artigo_t5e_dimson_pareado": "T5e — Dimson pareado (mesmas empresas e meses)", "artigo_t5f_contemporanea": "T5f — critério contemporâneo x reconstrução retrospectiva (T)",
+    "artigo_t5g_sensibilidades_delimitadas": "T5g — sensibilidades delimitadas (P4)", "artigo_t6_fatores_proprios": "T6 — fatores próprios x NEFIN (diagnóstico)",
+    "artigo_t7_desenhos_abc": "T7 — desenhos A/B/C e decomposição período x betas (E6)", "artigo_t8_cobertura_carteiras": "T8 — cobertura e concentração por mês e carteira (P3)",
+    "artigo_t8_resumo_cobertura": "T8 — resumo de cobertura e meses completos (P3)", "artigo_t8_composicao_anual": "T8 — composição anual das 6 carteiras (P3)",
+    "artigo_d1_tercis_ordinais": "D1 — tercis ordinais antigos (diagnóstico)", "artigo_h1_comparacao_versoes": "H1 — comparação entre versões v2.11 x atual (histórico)",
+    "amostra_principal": "amostra principal e verificada (filtros e indicadores finais em coluna, P1)", "painel_amplo_por_empresa": "painel individual (classe representante por empresa-mês)",
+    "painel_estimacao": "painel das 6 carteiras 2x3 e fatores do NEFIN (excessos por especificação)", "ff3_carteiras_mensais": "retornos mensais das carteiras 2x3",
+    "ff3_fatores_replicados": "fatores próprios SMB/HML (diagnóstico)", "fm_carteiras_mensal": "coeficientes mensais do passo 2 nas carteiras",
+    "fm_carteiras_premios": "prêmios do passo 2 (carteiras e ações individuais)", "fm_carteiras_desenhos": "desenhos A/B/C",
+    "variantes_chaves": "critérios de quantidade: união das chaves", "variantes_posicoes": "critérios de quantidade: interseção das posições",
+    "variantes_composicao": "critérios de quantidade: composição por formação e carteira", "dependencia_evidencia_posterior": "dependência efetiva de evidência posterior (principal x contemporânea)",
+    f"inventario_correcoes_{_TAG}": "inventário das correções vigentes por regra e status de evidência, com exposição nas carteiras (D19)",
+    "artigo_t5h_so_documentadas": f"T5h — sensibilidade que {escopo_so_documentadas()}: principal x retrospectiva_so_documentadas",
+    "artigo_t5e2_fm_dimson_pareado": "T5e2 — Fama–MacBeth padrão x Dimson nas mesmas cross-sections (efeito de amostra e do beta)",
+    f"correcoes_capitalizacao_{_TAG}": f"correções de capitalização da {_R} (fonte, publicação, vigência, impacto, origem D8–D16)",
+    f"isolamento_correcoes_{_TAG}": f"efeito isolado de cada grupo de correção da {_R} nas 6 carteiras VW (D13)",
+    f"isolamento_correcoes_{_TAG}_fatores": f"efeito isolado de cada grupo de correção da {_R} em SMB e HML (diagnóstico)",
+    "reorganizacoes_tipos": "reorganizações documentadas por tipo (D8; trocas por ações listadas da D25)",
+    "reorganizacoes_fluxos_incorporacao": "fluxos da incorporação por empresa existente (D8, D18, D25), com evidência da quantidade, do vínculo e da vigência (D30)",
+    "trocas_por_ativos_listados_decisao": "trocas por ações de companhia listada e decisão de entrada no motor de capitalização (D25)",
+    "fluxos_conflitantes_entre_fre": "aumentos informados por FRE diferentes com quantidades diferentes: candidatos, escolha e motivo (D43)",
+    "fluxos_base_posterior_ao_evento": "aumentos seguidos de evento com a quantidade na base posterior ao evento, levados à base anterior na data do aumento (D40)",
+    "documentos_sem_registro_da_incorporacao": "documentos posteriores à operação que não registram a emissão identificada, retirados como âncora na principal (D25b)",
+    # v2.22 (D63): qualidade por posição e resumo por ano e carteira
+    "qualidade_posicoes_2x3": "qualidade de cada posição da 2x3: tipo de peso, disponibilidade temporal, completude documental, certificação final e motivos, com datas e fontes (D60–D69)",
+    "qualidade_por_ano_carteira": "cobertura da qualidade por ano de formação e carteira, por posições e por peso, com denominadores explícitos e motivos (D63, D66–D69)",
+    "qualidade_por_carteira_mes": "cobertura da qualidade por carteira-mês, por posições e por peso, com motivos de não certificação sobrepostos e principal (D69)",
+    "capa_liquida_de_tesouraria": "documentos com a capa informada líquida de tesouraria (D14)", "especies_trocadas_no_documento": "documentos com ON e PN trocadas (D16)",
+}
+
+
+def main():
+    with Etapa(__file__) as E:
+        dic = E.ler_csv(BASE / "saida" / "dicionario_de_dados.csv", infer_schema_length=0)
+        hashes, linhas_dic, inv, conf, mapa, sem_desc = {}, [], [], [], [], []
+        for nome, desc in TABELAS.items():
+            d = E.ler_dado(nome)
+            buf = io.BytesIO()
+            d.write_parquet(buf)
+            dest = E.gravar_bytes(buf.getvalue(), PACOTE / "dados" / f"{nome}.parquet")
+            dc = d.with_columns(pl.col(c).list.eval(pl.element().cast(pl.String)).list.join(";") for c, t in d.schema.items() if isinstance(t, pl.List))
+            s = io.StringIO()
+            dc.write_csv(s, float_precision=10)
+            E.gravar_texto(s.getvalue(), PACOTE / "csv" / f"{nome}.csv")
+            h = hash_conteudo(d)
+            hashes[nome] = h
+            # G14: releitura do que foi gravado no pacote
+            h2 = hash_conteudo(pl.read_parquet(io.BytesIO(E.ler_bytes(dest))))
+            conf.append({"tabela": nome, "hash_dados": h, "hash_pacote": h2, "igual": h == h2})
+            inv.append({"tabela": nome, "descricao": desc, "linhas": d.height, "colunas": d.width})
+            # v2.16 (D22): descrição de CADA coluna do pacote (dicionário exportado, senão a função do dicionário); falha se faltar
+            dt_ = dic.filter(pl.col("tabela") == nome)
+            ja_ = set(dt_["coluna"].to_list())
+            from dicionario import descricao as _desc
+            extra_ = [{"tabela": nome, "coluna": c, "tipo": str(t), "descricao": _desc(c)} for c, t in d.schema.items() if c not in ja_]
+            sem_desc += [f"{nome}.{x['coluna']}" for x in extra_ if not x["descricao"]]
+            linhas_dic.append(pl.concat([dt_, pl.DataFrame(extra_, schema={k: pl.String for k in ("tabela", "coluna", "tipo", "descricao")})], how="vertical") if extra_ else dt_)
+            if not nome.startswith("artigo_"):
+                # v2.16 (D23): rastreamento também das tabelas de apoio do pacote
+                mapa.append({"tabela": nome, "arquivo": f"dados/{nome}.parquet", "hash_conteudo": h, "linhas": d.height, "classe_da_tabela": "apoio",
+                             "chave": ";".join(c for c in d.columns if c in ("company_id", "E", "ano_mes", "ano_formacao", "portfolio", "especificacao", "variante", "modelo", "criterio",
+                                                                              "instrumento_raiz", "doc_id", "grupo", "origem_correcao")),
+                             "arredondamento": "valores com precisão total no parquet; csv com 10 algarismos"})
+            if nome.startswith("artigo_"):
+                # v2.15: metadados por linha (ponderação e janelas variam por especificação/desenho): valores distintos da tabela
+                meta = {k: (";".join(sorted({str(x) for x in d[k].to_list() if x is not None})) if k in d.columns and d.height else None)
+                        for k in ("classe_da_tabela", "criterio_evidencia_quantidade", "amostra", "ponderacao", "janela_passo1", "janela_passo2", "unidade", "inferencia")}
+                mapa.append({"tabela": nome, "arquivo": f"dados/{nome}.parquet", "hash_conteudo": h, "linhas": d.height, **meta,
+                             "chave": ";".join(c for c in d.columns if c in ("especificacao", "desenho", "variante", "modelo", "premio", "coeficiente", "amostra", "subconjunto", "criterio",
+                                                                              "ano_mes", "portfolio", "etapa", "sensibilidade", "ano_formacao")),
+                             "arredondamento": "valores com precisão total no parquet; csv com 10 algarismos; o texto arredonda na apresentação"})
+        assert not sem_desc, f"D22: colunas do pacote sem descrição no dicionário: {sem_desc[:30]} (total {len(sem_desc)})"
+        ruins = [c for c in conf if not c["igual"]]
+        E.gravar_texto(json.dumps({"tabelas": len(conf), "iguais": len(conf) - len(ruins), "diferentes": ruins}, ensure_ascii=False, indent=1), LOGS / "pacote_conferencia.json")
+        assert not ruins, f"G14: tabela do pacote diferente da saída final: {ruins}"
+        dic_p = pl.concat([x for x in linhas_dic if x.height], how="vertical")
+        s = io.StringIO()
+        dic_p.write_csv(s)
+        E.gravar_texto(s.getvalue(), PACOTE / "dicionario_de_dados.csv")
+        E.gravar_texto(json.dumps({"versao_de_origem": _R, "pasta_de_origem": _PASTA, "hash_conteudo": hashes}, ensure_ascii=False, indent=1), PACOTE / "hash_conteudo.json")
+        # P6: índice dos números do artigo e registro de afirmações (resultados descritivos ligados às saídas; sem significância)
+        mp = pl.DataFrame(mapa, infer_schema_length=None).with_columns(pl.lit(f"todas as {len(TABELAS)} tabelas do pacote (artigo e apoio)").alias("cobertura_do_mapa"))
+        s = io.StringIO()
+        mp.write_csv(s)
+        E.gravar_texto(s.getvalue(), PACOTE / "mapa_resultados_artigo.csv")
+        t3 = E.ler_dado("artigo_t3_premios").filter(pl.col("especificacao") == "principal_vw")
+        t5f, t5d, t7 = E.ler_dado("artigo_t5f_contemporanea"), E.ler_dado("artigo_t5d_efeito_coleta"), E.ler_dado("artigo_t7_desenhos_abc")
+        af = []
+        for r in t3.iter_rows(named=True):
+            af.append({"secao_prevista": "resultados", "afirmacao_descritiva": f"desenho {r['desenho']}, {r['modelo']}, {r['premio']}: média {r['media']:.6f} ao mês; t NW {r['t_newey_west_lag4']:.3f}",
+                       "tabela": "artigo_t3_premios", "chave": f"principal_vw;{r['desenho']};{r['modelo']};{r['premio']}", "criterio_evidencia_quantidade": r["criterio_evidencia_quantidade"],
+                       "restricao": "descritivo; 2 graus de liberdade por cross-section FF3; não é afirmação de significância"})
+        t5h = E.ler_dado("artigo_t5h_so_documentadas")
+        for nome, df_, c1, c2 in (("artigo_t5f_contemporanea", t5f, "media_retrospectiva", "media_contemporanea"), ("artigo_t5d_efeito_coleta", t5d, "media_com_coleta", "media_sem_coleta"),
+                                  ("artigo_t5h_so_documentadas", t5h, "media_principal", "media_so_documentadas")):
+            for r in df_.filter(pl.col("especificacao") == "principal_vw").iter_rows(named=True):
+                af.append({"secao_prevista": "robustez", "afirmacao_descritiva": f"{r['variante']}, {r['modelo']}, {r['premio']}: {c1} {r[c1]:.6f} x {c2} {r[c2]:.6f}" if r[c1] is not None and r[c2] is not None else f"{r['variante']}, {r['modelo']}, {r['premio']}: sem par",
+                           "tabela": nome, "chave": f"principal_vw;{r['variante']};{r['modelo']};{r['premio']}", "criterio_evidencia_quantidade": "comparação", "restricao": "efeito total (inclui composição)"})
+        E.gravar_texto((lambda b: (pl.DataFrame(af).write_csv(b), b.getvalue())[1])(io.StringIO()), PACOTE / "registro_afirmacoes_artigo.csv")
+        # ---------- apêndice de dados (gerado dos dados) ----------
+        t1, cce, fl = E.ler_dado("artigo_t1_amostra"), E.ler_dado("artigo_t1_cobertura"), E.ler_dado("artigo_t1_fluxo_amostra")
+        pend = E.ler_dado(f"{_TAG}_pendencias").sort(["posicoes_mes", "id"], descending=[True, False]).select("id", "posicoes_mes", "empresas", "peso_relativo_na_carteira_medio",
+                                                                                                           "consequencia_econometrica").head(10)
+        val = E.ler_dado(f"{_TAG}_validacoes_independentes")
+        n_ok, n_inf, n_nok, n_sct = (val.filter(pl.col("resultado") == r).height for r in ("atendido", "informativo", "nao_atendido", "sem_casos_testaveis"))
+        qa_ = E.ler_dado("qualidade_por_ano_carteira").filter(pl.col("ano_formacao") == "todos", pl.col("carteira") == "todas")
+
+        def md(df, max_linhas=None):
+            df = df.head(max_linhas) if max_linhas else df
+            f = lambda x: "" if x is None else (format(x, ".4f") if isinstance(x, float) else str(x).replace("|", "/").replace("\n", " "))
+            return "| " + " | ".join(df.columns) + " |\n|" + "|".join("---" for _ in df.columns) + "|\n" + "\n".join("| " + " | ".join(f(x) for x in r) + " |" for r in df.iter_rows()) + "\n"
+        inv_t = pl.DataFrame(inv)
+        apend = f"""# Apêndice de dados — pacote {PACOTE_ACADEMICO}
+
+Gerado por `{_PASTA}/scripts/eP1_pacote_v3.py` a partir da rodada da {_R} (plano `../{_PLANO}`). Todos os números são lidos das tabelas desta pasta. **A base não é declarada integralmente
+validada**; testes independentes da rodada: {n_ok} atendidos, {n_inf} informativos, {n_sct} sem casos testáveis, {n_nok} não atendidos.
+
+## Fontes
+
+- Preços e negociação: COTAHIST da B3 (todos os mercados), base mestre diária da base FF3.
+- Eventos em ações e proventos: razão de eventos da base (B3, FRE e documentos da CVM), com curadorias documentais conferidas por script (trecho literal + SHA-256).
+- Quantidades de ações: FRE, ITR/DFP (dados abertos da CVM a partir de 2020; antes, XML coletados no ENET da CVM pela rota do zip do documento, sem contornar CAPTCHA) e documentos
+  curados (avisos, atas, fatos relevantes) com publicação e vigência.
+- Fatores: NEFIN (Mkt, SMB, HML, Rf), compostos nos intervalos de cada observação.
+
+## Desenho e especificação
+
+- **Adaptação simplificada da literatura:** Fama–MacBeth em dois passos nas 6 carteiras 2x3 (tamanho x B/M, rebalanceio em junho) com os fatores do NEFIN. Em Fama e French (1993) as
+  seis carteiras 2x3 constroem os fatores; os testes acionários usam 25 carteiras. Com 6 ativos, cada cross-section FF3 tem 2 graus de liberdade.
+- Desenhos: A (betas e prêmios em jul/2011–jun/2026), B (betas de A; prêmios jul/2016–jun/2026), C (betas jul/2011–jun/2016; prêmios jul/2016–jun/2026). Shanken: teorema 2 em A,
+  aproximação c* = (T_cs/T_b)·c em C, ausente em B. Ações individuais com NEFIN: extensão (sem Shanken). Fatores próprios: diagnóstico.
+- **Critério de quantidade:** principal = reconstrução retrospectiva (usa evidência posterior para corrigir quantidades e aplica fluxos de incorporação pela vigência; não é
+  livre de antecipação); sensibilidade obrigatória = contemporânea (só informação disponível na data). Carteiras em retorno mensal; ações por intervalo. Nenhuma afirmação de significância.
+- **Alcance do teste de truncamento (T4):** confere a variante CONTEMPORÂNEA nos cortes, nas colunas listadas (âncora, escala, quantidades, tesouraria, estados, valor de mercado,
+  entrega da versão da âncora, decisões e motivos de descarte, âncoras da tesouraria). Não confere a principal, nem PL, preços, instrumentos, sucessões ou pesos de OPA capitalizados.
+- **Sensibilidade `retrospectiva_so_documentadas` (T5h):** {escopo_so_documentadas()} (D8: fluxos conciliados ou por limite; D25b: documento posterior que
+  não registra a emissão identificada); não é uma base "só com documentos lidos".
+- **Variante `retrospectiva_sem_coleta_enet` (T5d):** {escopo_sem_coleta()}.
+  Permanecem: vínculo da D18 inferido por quantidade ou reconciliação; preço de outra classe quando a classe não tem preço (N12); projeções por fluxos e eventos entre documentos;
+  tesouraria ausente ou com incerteza conhecida; limite k x circulação sem participações cruzadas; quantidades por espécie sem divisão publicada.
+- **Qualidade dos pesos:** "peso totalmente válido" exige tesouraria publicada e sem incerteza conhecida (D27) e âncora reconciliada ou não aplicável (D28); a ausência de
+  reconciliação não certifica. As observações e os pesos da principal não mudam com essas marcas.
+- **Qualidade do peso em três dimensões separadas (D66):** (1) `peso_totalmente_valido` — validade retrospectiva (pode usar documento posterior) — e
+  `peso_valido_com_informacao_da_data` — sem evidência posterior na âncora (D32, D35, D49, D52, exclusões, escala e versão posterior de emitidas ou tesouraria);
+  (2) `disponibilidade_temporal` — só sobre os componentes PRESENTES (emitidas e tesouraria): comprovação contemporânea (versão publicada até a data ou corroborada por
+  documento já entregue), reconstrução retrospectiva, evidência temporal insuficiente; (3) `completude_documental` — componente necessário presente, zero documentado ou não
+  aplicável (PN zerada, classe inexistente) x ausente/desconhecido. `certificacao_final` = certificada só com as três (peso totalmente válido, comprovação contemporânea e
+  completude completa); os motivos de não certificação ficam em `motivo_sobreposto_*` (não exclusivos) e `motivo_principal` (exclusivo). Zero no N30 (temporal) não
+  significa documentação completa: a ausência é o N31.
+- **Tipos de peso (D68):** capitalização documental, capitalizado pelo retorno, exposição aproximada e sem peso (w nulo, desconhecido). A soma de w da 2x3 inclui os três
+  tipos com peso; classes temporais e de completude usam as posições de peso documental como denominador.
+- **Alcance da certificação:** cobre o **mês do peso** (quantidade e tesouraria do documento-âncora). Não cobre os documentos da formação (dezembro e junho), preços, eventos
+  nem retornos; **não é validação histórica integral da base**. Na 2x3 desta rodada: {qa_['posicoes_2x3'][0]} posições ({qa_['posicoes_tipo_capitalizacao_documental'][0]} de
+  peso documental, {qa_['posicoes_tipo_capitalizado_pelo_retorno'][0]} capitalizadas pelo retorno, {qa_['posicoes_tipo_exposicao_aproximada'][0]} de exposição aproximada,
+  {qa_['posicoes_tipo_sem_peso'][0]} sem peso); completude incompleta {qa_['posicoes_completude_incompleta'][0]}; comprovação contemporânea
+  {qa_['posicoes_temporal_comprovacao_contemporanea_por_versao_publicada'][0]} por versão publicada e {qa_['posicoes_temporal_comprovacao_contemporanea_por_corroboracao_anterior'][0]}
+  por corroboração anterior; reconstrução retrospectiva {qa_['posicoes_temporal_reconstrucao_retrospectiva'][0]}; evidência temporal insuficiente
+  {qa_['posicoes_temporal_evidencia_temporal_insuficiente'][0]}. Marcas (sobre a 2x3, não somáveis): peso totalmente válido {qa_['posicoes_peso_totalmente_valido'][0]};
+  informação da data {qa_['posicoes_peso_valido_com_informacao_da_data'][0]}; certificação final {qa_['posicoes_peso_com_disponibilidade_historica_comprovada'][0]}.
+  Cobertura por carteira-mês em `qualidade_por_carteira_mes`.
+
+## Amostras (filtros exatos sobre `amostra_principal`)
+
+{md(t1.select("amostra", "filtro_exato", "observacoes", "empresas"))}
+## Fluxo da amostra
+
+{md(fl.select("etapa", "quantidade", "unidade", "denominador"))}
+## Cobertura por contagem e exposição
+
+{md(cce.select([c for c in cce.columns if c not in ("classe_da_tabela", "criterio_evidencia_quantidade", "amostra", "ponderacao", "janela_passo1", "janela_passo2", "unidade", "inferencia")]))}
+## Limitações e pendências com impacto (as maiores da 2x3 principal)
+
+{md(pend)}
+## Conteúdo do pacote
+
+{md(inv_t)}
+Cada tabela tem hash de conteúdo em `hash_conteudo.json` (independente da ordem das linhas; floats com 12 algarismos significativos), conferido contra a saída final (G14).
+`mapa_resultados_artigo.csv` identifica, para cada tabela do pacote (as do artigo com critério, amostra, ponderação, janelas, unidade e inferência; as de apoio marcadas como
+`apoio`), arquivo, hash e chave;
+`registro_afirmacoes_artigo.csv` liga os resultados descritivos às tabelas.
+"""
+        E.gravar_texto(apend, PACOTE / "APENDICE_DADOS.md")
+        leia = f"""# {PACOTE_ACADEMICO} — pacote acadêmico da base Fama–French de 3 fatores para o Brasil
+
+Origem: `{_PASTA}` ({_R}), gerado sem edição manual por `scripts/eP1_pacote_v3.py`. Leia `APENDICE_DADOS.md` (fontes, desenho, filtros, cobertura, limitações) e o relatório
+`../{_PASTA}/RELATORIO_V{_R[1:].replace('.', '_')}.md`. Os pacotes anteriores (`ff3_v3_0` a `ff3_v3_6`) são preservados sem alteração.
+
+| Pasta/arquivo | Conteúdo |
+|---|---|
+| `dados/` e `csv/` | tabelas do artigo (`artigo_*`, com colunas de identificação), amostra, painéis, carteiras, prêmios, comparações dos critérios de quantidade, correções |
+| `dicionario_de_dados.csv` | descrição de cada coluna do pacote |
+| `hash_conteudo.json` | hash de conteúdo de cada tabela |
+| `mapa_resultados_artigo.csv`, `registro_afirmacoes_artigo.csv` | rastreabilidade de todas as tabelas do pacote e dos números do artigo (P6, D23) |
+| `reproduzir.ps1` | reprodução completa (pipeline da versão de origem + este pacote) |
+
+**A base não é declarada integralmente validada.** Nenhuma afirmação de significância é feita.
+"""
+        E.gravar_texto(leia, PACOTE / "LEIA_ME.md")
+        rep = f"""# Reprodução completa do pacote {PACOTE_ACADEMICO} (PowerShell). Requer o Python base do Anaconda e as fontes de {_PASTA}/fontes.
+$env:PYTHONIOENCODING = "utf-8"
+Set-Location "$PSScriptRoot\\..\\{_PASTA}\\scripts"
+python run_all.py            # pipeline completo (principal, variantes, truncamento); a etapa eP1_pacote_v3 regrava este pacote; e98 confere a integridade das fontes
+python -m pytest -q tests
+"""
+        E.gravar_texto(rep, PACOTE / "reproduzir.ps1")
+        shutil.copytree(PACOTE, ESPELHO, dirs_exist_ok=True)
+        no_pacote = {f.relative_to(PACOTE) for f in PACOTE.rglob("*") if f.is_file()}
+        for f in sorted(ESPELHO.rglob("*")):
+            if f.is_file() and f.relative_to(ESPELHO) not in no_pacote:
+                f.unlink()
+        print("pacote:", PACOTE, "-> espelho", ESPELHO, "| tabelas:", len(TABELAS), "| G14 iguais:", len(conf) - len(ruins), "de", len(conf))
+
+
+if __name__ == "__main__":
+    main()

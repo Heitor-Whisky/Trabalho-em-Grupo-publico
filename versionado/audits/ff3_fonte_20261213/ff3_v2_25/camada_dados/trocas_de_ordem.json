@@ -1,0 +1,219 @@
+[
+ {
+  "arquivo": "v2_01_universo.py",
+  "linha": 123,
+  "antes": "    t.drop(\"cvm_cadastro\", \"codigo_cvm_486\", \"cnpj\", \"cnpj_manual\").write_parquet(DADOS / \"tickers_v2.parquet\")",
+  "depois": "    t.drop(\"cvm_cadastro\", \"codigo_cvm_486\", \"cnpj\", \"cnpj_manual\").sort(\"ticker\").write_parquet(DADOS / \"tickers_v2.parquet\")",
+  "motivo": "tickers_v2 gravado em ordem de ticker (antes, a ordem das linhas variava a cada rodada; o conteúdo não)"
+ },
+ {
+  "arquivo": "v2_05_eventos.py",
+  "linha": 67,
+  "antes": "          .unique([\"company_id\", \"isinCode\", \"label\", \"fator\", \"data_com\"]))",
+  "depois": "          .sort(pl.all()).unique([\"company_id\", \"isinCode\", \"label\", \"fator\", \"data_com\"], keep=\"first\", maintain_order=True))",
+  "motivo": "evento B3 repetido: a linha mantida era qualquer uma (keep='any'); passa a ser a primeira pela ordem de todas as colunas"
+ },
+ {
+  "arquivo": "v2_05_eventos.py",
+  "linha": 93,
+  "antes": "           .sort(\"data_entrega\")\n           .unique([\"company_id\", \"classe\", \"data_aprovacao\", \"razao\"], keep=\"last\")",
+  "depois": "           .sort(pl.all()).sort(\"data_entrega\", maintain_order=True)\n           .unique([\"company_id\", \"classe\", \"data_aprovacao\", \"razao\"], keep=\"last\", maintain_order=True)",
+  "motivo": "evento FRE repetido com a mesma data de entrega: o empate de data_entrega era resolvido ao acaso; a regra (fica o mais recente) não muda"
+ },
+ {
+  "arquivo": "v2_05_eventos.py",
+  "linha": 127,
+  "antes": "    so_fre = (so_fre.with_columns(pl.col(\"razao\").log().round(3).alias(\"_lr\")).sort(\"company_id\", \"classe\", \"_lr\", \"data_aprovacao\")",
+  "depois": "    so_fre = (so_fre.with_columns(pl.col(\"razao\").log().round(3).alias(\"_lr\")).sort(pl.all()).sort(\"company_id\", \"classe\", \"_lr\", \"data_aprovacao\", maintain_order=True)",
+  "motivo": "mesmo evento em FREs seguidos com a mesma aprovação e razões que diferem no 9º dígito: a razão mantida (keep='first') era sorteada"
+ },
+ {
+  "arquivo": "v2_05_eventos.py",
+  "linha": 147,
+  "antes": "    loc = (so_fre.select(\"evento_id\", \"company_id\", \"_aprov_ev\", \"razao\").unique(\"evento_id\").join(classes_ev, on=\"evento_id\")",
+  "depois": "    loc = (so_fre.select(\"evento_id\", \"company_id\", \"_aprov_ev\", \"razao\").sort(pl.all()).unique(\"evento_id\", keep=\"first\", maintain_order=True).join(classes_ev, on=\"evento_id\")",
+  "motivo": "razão usada para localizar a data ex de um evento com várias classes: era a de qualquer classe (keep='any')"
+ },
+ {
+  "arquivo": "v2_05_eventos.py",
+  "linha": 184,
+  "antes": "    ev = ev.sort(\"company_id\", \"data_ex\", \"classe\")",
+  "depois": "    ev = ev.sort(pl.all()).sort(\"company_id\", \"data_ex\", \"classe\", maintain_order=True)",
+  "motivo": "eventos.parquet: ordem das linhas empatadas em (companhia, data ex, classe) variava"
+ },
+ {
+  "arquivo": "v2_05_eventos.py",
+  "linha": 187,
+  "antes": "pl.col(\"assetIssued\").alias(\"ativo_emitido\")).sort(\"company_id\", \"data_com\").write_parquet(DADOS / \"eventos_outros.parquet\")",
+  "depois": "pl.col(\"assetIssued\").alias(\"ativo_emitido\")).sort(pl.all()).sort(\"company_id\", \"data_com\", maintain_order=True).write_parquet(DADOS / \"eventos_outros.parquet\")",
+  "motivo": "eventos_outros.parquet: ordem das linhas empatadas variava"
+ },
+ {
+  "arquivo": "v2_05_eventos.py",
+  "linha": 189,
+  "antes": "        .sort(\"company_id\", \"data_aprovacao\").write_parquet(DADOS / \"eventos_fre_descartados.parquet\")",
+  "depois": "        .sort(pl.all()).sort(\"company_id\", \"data_aprovacao\", maintain_order=True).write_parquet(DADOS / \"eventos_fre_descartados.parquet\")",
+  "motivo": "eventos_fre_descartados.parquet: ordem das linhas empatadas variava"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 54,
+  "antes": "         .sort(\"company_id\", \"ano_fre\", \"_p\", \"aprov\", descending=[False, False, False, True])",
+  "depois": "         .sort(pl.all()).sort(\"company_id\", \"ano_fre\", \"_p\", \"aprov\", descending=[False, False, False, True], maintain_order=True)",
+  "motivo": "posição de capital do FRE: empate de tipo e data de aprovação no mesmo FRE era resolvido ao acaso (keep='first')"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 60,
+  "antes": "        .unique([\"company_id\", \"ano_fre\"])\n",
+  "depois": "        .sort(pl.all()).unique([\"company_id\", \"ano_fre\"], keep=\"first\", maintain_order=True)\n",
+  "motivo": "total implícito da distribuição do capital: com mais de uma linha no FRE, era qualquer uma (keep='any')"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 113,
+  "antes": "    return ev.select(\"company_id\", \"especie\", \"data_ex\", \"razao\", \"label\", \"fonte\").unique([\"company_id\", \"especie\", \"data_ex\", \"razao\"])",
+  "depois": "    return ev.select(\"company_id\", \"especie\", \"data_ex\", \"razao\", \"label\", \"fonte\").sort(pl.all()).unique([\"company_id\", \"especie\", \"data_ex\", \"razao\"], keep=\"first\", maintain_order=True)",
+  "motivo": "eventos por espécie: a ordem (e o rótulo mantido) variava; a série de ações percorre os eventos nessa ordem"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 259,
+  "antes": "    return pl.DataFrame(b3).sort(\"codigo\").unique(\"company_id\", keep=\"last\")",
+  "depois": "    return pl.DataFrame(b3).sort(pl.all()).sort(\"codigo\", maintain_order=True).unique(\"company_id\", keep=\"last\", maintain_order=True)",
+  "motivo": "quantidade atual da B3: empate de código entre coletas resolvido ao acaso"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 264,
+  "antes": "    return (evs.sort(\"data_ex\").with_columns(pl.col(\"razao\").log().cum_sum().over(\"company_id\", \"especie\").alias(\"_cum\"))\n            .select(\"company_id\", \"especie\", pl.col(\"data_ex\").alias(\"data\"), \"_cum\").sort(\"data\"))",
+  "depois": "    return (evs.sort(pl.all()).sort(\"data_ex\", maintain_order=True).with_columns(pl.col(\"razao\").log().cum_sum().over(\"company_id\", \"especie\").alias(\"_cum\"))\n            .select(\"company_id\", \"especie\", pl.col(\"data_ex\").alias(\"data\"), \"_cum\").sort(\"data\", maintain_order=True))",
+  "motivo": "fator acumulado: dois eventos na mesma data ex entravam em ordem sorteada no acumulado e no casamento por data"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 281,
+  "antes": "    par = par.sort(\"_dd\").unique(\"_i\", keep=\"first\")",
+  "depois": "    par = par.sort(pl.all()).sort(\"_dd\", maintain_order=True).unique(\"_i\", keep=\"first\", maintain_order=True)",
+  "motivo": "escala do ITR: FRE à mesma distância da âncora era escolhido ao acaso"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 321,
+  "antes": "                 .sort(\"trades_count\", descending=True).unique([\"company_id\", \"especie\"], keep=\"first\"))",
+  "depois": "                 .sort(pl.all()).sort(\"trades_count\", descending=True, maintain_order=True).unique([\"company_id\", \"especie\"], keep=\"first\", maintain_order=True))",
+  "motivo": "ticker principal: empate de negócios resolvido ao acaso"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 312,
+  "antes": "    anc = pl.concat([itr, fre, b3_anc]).filter(pl.col(\"emitidas\").is_not_null()).sort(\"company_id\", \"especie\", \"data\")",
+  "depois": "    anc = pl.concat([itr, fre, b3_anc]).filter(pl.col(\"emitidas\").is_not_null()).sort(pl.all()).sort(\"company_id\", \"especie\", \"data\", maintain_order=True)",
+  "motivo": "âncoras na mesma data (ITR, FRE, B3) entravam na série em ordem sorteada (causa da BR_CVM_020710 ON)"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 346,
+  "antes": "    passos = pl.concat(linhas).sort(\"company_id\", \"especie\", \"data\").unique([\"company_id\", \"especie\", \"data\"], keep=\"last\", maintain_order=True)",
+  "depois": "    passos = pl.concat(linhas).sort(\"company_id\", \"especie\", \"data\", maintain_order=True).unique([\"company_id\", \"especie\", \"data\"], keep=\"last\", maintain_order=True)",
+  "motivo": "dois passos na mesma data: o último da série (keep='last') só é o último se a ordenação for estável"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 362,
+  "antes": "        .filter(pl.col(\"tesouraria\").is_not_null()).sort(\"company_id\", \"especie\", \"data\").unique([\"company_id\", \"especie\", \"data\"], keep=\"first\")",
+  "depois": "        .filter(pl.col(\"tesouraria\").is_not_null()).sort(\"company_id\", \"especie\", \"data\", maintain_order=True).unique([\"company_id\", \"especie\", \"data\"], keep=\"first\", maintain_order=True)",
+  "motivo": "tesouraria do ITR e do FRE na mesma data: fica a primeira da lista (ITR), como o keep='first' pretende; antes era sorteada"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 363,
+  "antes": "    fator = (evs.sort(\"data_ex\").with_columns(pl.col(\"razao\").log().cum_sum().over(\"company_id\", \"especie\").alias(\"_cum\"))",
+  "depois": "    fator = (evs.sort(pl.all()).sort(\"data_ex\", maintain_order=True).with_columns(pl.col(\"razao\").log().cum_sum().over(\"company_id\", \"especie\").alias(\"_cum\"))",
+  "motivo": "fator da tesouraria: eventos na mesma data ex em ordem sorteada"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 365,
+  "antes": "    tanc = tanc.join_asof(fator.sort(\"data\"), on=\"data\", by=[\"company_id\", \"especie\"], strategy=\"backward\")",
+  "depois": "    tanc = tanc.sort(\"data\", maintain_order=True).join_asof(fator.sort(\"data\", maintain_order=True), on=\"data\", by=[\"company_id\", \"especie\"], strategy=\"backward\")",
+  "motivo": "CAUSA PRINCIPAL: o casamento por data (join_asof) supõe as posições em ordem de data, e o unique() anterior as embaralhava"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 367,
+  "antes": "    diario = diario.join_asof(fator.sort(\"data\"), on=\"data\", by=[\"company_id\", \"especie\"], strategy=\"backward\")",
+  "depois": "    diario = diario.join_asof(fator.sort(\"data\", maintain_order=True), on=\"data\", by=[\"company_id\", \"especie\"], strategy=\"backward\")",
+  "motivo": "fator da tesouraria no diário: com dois eventos na mesma data, o valor casado era sorteado"
+ },
+ {
+  "arquivo": "v2_07_montar.py",
+  "linha": 30,
+  "antes": "                | (pl.col(\"classe\").str.starts_with(\"PN\") & (pl.col(\"classe_t\") == \"PN\"))) \\\n        .unique([\"ticker\", \"data_ex\", \"razao\"])",
+  "depois": "                | (pl.col(\"classe\").str.starts_with(\"PN\") & (pl.col(\"classe_t\") == \"PN\"))) \\\n        .sort(pl.all()).unique([\"ticker\", \"data_ex\", \"razao\"], keep=\"first\", maintain_order=True)",
+  "motivo": "evento do FRE por ticker: linha repetida mantida ao acaso (keep='any')"
+ },
+ {
+  "arquivo": "v2_07_montar.py",
+  "linha": 38,
+  "antes": "        pl.col(\"_dx\").is_null() | ((pl.col(\"_dx\") - pl.col(\"data_ex\")).dt.total_days().abs() > 30)).drop(\"_dx\") \\\n        .unique([\"ticker\", \"data_ex\", \"razao\"])",
+  "depois": "        pl.col(\"_dx\").is_null() | ((pl.col(\"_dx\") - pl.col(\"data_ex\")).dt.total_days().abs() > 30)).drop(\"_dx\") \\\n        .sort(pl.all()).unique([\"ticker\", \"data_ex\", \"razao\"], keep=\"first\", maintain_order=True)",
+  "motivo": "evento da Unit: linha repetida mantida ao acaso (keep='any')"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 401,
+  "antes": "    cmp.write_parquet(DADOS / \"conferencia_b3_atual.parquet\")",
+  "depois": "    cmp.sort(\"company_id\").write_parquet(DADOS / \"conferencia_b3_atual.parquet\")",
+  "motivo": "conferencia_b3_atual gravada em ordem de companhia (antes, a ordem das linhas variava; o conteúdo não)"
+ },
+ {
+  "arquivo": "v2_07_montar.py",
+  "linha": 49,
+  "antes": "    return out.unique([\"ticker\", \"data_ex\", \"razao\"]).sort(\"ticker\", \"data_ex\")",
+  "depois": "    return out.sort(pl.all()).unique([\"ticker\", \"data_ex\", \"razao\"], keep=\"first\", maintain_order=True).sort(\"ticker\", \"data_ex\", \"razao\")",
+  "motivo": "evento aplicado repetido entre fontes: rótulo e fonte mantidos ao acaso (keep='any'); ordem final empatava em razão"
+ },
+ {
+  "arquivo": "v2_07_montar.py",
+  "linha": 168,
+  "antes": "        .sort(\"negocios\", descending=True).unique([\"company_id\", \"classe\", \"_mref\"], keep=\"first\") \\",
+  "depois": "        .sort(pl.all()).sort(\"negocios\", descending=True, maintain_order=True).unique([\"company_id\", \"classe\", \"_mref\"], keep=\"first\", maintain_order=True) \\",
+  "motivo": "ticker representante da classe no mês: empate de negócios resolvido ao acaso"
+ },
+ {
+  "arquivo": "v2_07_montar.py",
+  "linha": 198,
+  "antes": "        on=[\"company_id\", \"ticker\", \"data_mes\"], how=\"left\").sort(\"negocios\", descending=True, nulls_last=True) \\\n        .unique([\"company_id\", \"data_mes\"], keep=\"first\")",
+  "depois": "        on=[\"company_id\", \"ticker\", \"data_mes\"], how=\"left\").sort(pl.all()).sort(\"negocios\", descending=True, nulls_last=True, maintain_order=True) \\\n        .unique([\"company_id\", \"data_mes\"], keep=\"first\", maintain_order=True)",
+  "motivo": "classe mais líquida do mês: empate de negócios resolvido ao acaso"
+ },
+ {
+  "arquivo": "v2_07_montar.py",
+  "linha": 216,
+  "antes": "        .sort(\"data_preco\", descending=True).unique([\"company_id\", \"data_mes\"], keep=\"first\") \\",
+  "depois": "        .sort(pl.all()).sort(\"data_preco\", descending=True, maintain_order=True).unique([\"company_id\", \"data_mes\"], keep=\"first\", maintain_order=True) \\",
+  "motivo": "preço pela Unit: empate de data resolvido ao acaso"
+ },
+ {
+  "arquivo": "v2_07_montar.py",
+  "linha": 220,
+  "antes": "    k_unit.write_parquet(DADOS / \"acoes_por_unit.parquet\")",
+  "depois": "    k_unit.sort(\"unit\").write_parquet(DADOS / \"acoes_por_unit.parquet\")",
+  "motivo": "acoes_por_unit gravado em ordem de Unit (antes, a ordem das linhas variava; o conteúdo não)"
+ },
+ {
+  "arquivo": "v2_07_montar.py",
+  "linha": 245,
+  "antes": ".agg(pl.col(\"marca_tesouraria\").filter(pl.col(\"marca_tesouraria\") != \"\").unique().str.join(\",\").alias(\"marca_tesouraria\"))",
+  "depois": ".agg(pl.col(\"marca_tesouraria\").filter(pl.col(\"marca_tesouraria\") != \"\").unique().sort().str.join(\",\").alias(\"marca_tesouraria\"))",
+  "motivo": "marca de tesouraria do mês: as marcas eram juntadas em ordem sorteada"
+ },
+ {
+  "arquivo": "v2_06_acoes.py",
+  "linha": 397,
+  "antes": "    ult = ult.pivot(on=\"especie\", index=\"company_id\", values=\"emitidas\")",
+  "depois": "    ult = ult.sort(\"company_id\", \"especie\").pivot(on=\"especie\", index=\"company_id\", values=\"emitidas\")",
+  "motivo": "conferencia_b3_atual: a ordem das colunas on_serie/pn_serie seguia a ordem sorteada dos grupos"
+ }
+]

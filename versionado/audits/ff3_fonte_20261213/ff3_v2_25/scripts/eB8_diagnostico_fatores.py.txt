@@ -1,0 +1,63 @@
+"""eB8: DIAGNÓSTICO dos fatores SMB e HML da 2x3 contra o NEFIN (PLANO_V2_9.md, S5) — não muda nenhum fator nem estimação.
+
+Para cada especificação (variante x ponderação) do painel_estimacao:
+  * correlação mensal por ano civil e no período, diferença média e desvio da diferença (nosso − NEFIN);
+  * pernas: nossa perna S (média das 3 carteiras Small), B, H (média das 2 High) e L contra as carteiras EQUIPONDERADAS por tercil que o NEFIN publica (Size1, Size3, BM3, BM1;
+    retornos diários compostos no mês; publicadas só até ago/2023 — meses sem as pernas completas ficam nulos);
+  * os 10 meses de maior |diferença| de cada fator.
+As regras do NEFIN vêm SÓ da metodologia oficial coletada (fontes/recuperacoes_v29/nefin/metodologia_nefin_v29.csv, trecho literal e sha256); a tabela de regras é exportada lado a lado
+com as nossas. Nenhuma regra "parecida com o NEFIN" é implementada aqui: a comparação é descritiva e não seleciona especificação.
+Saídas (dados/): diagnostico_fatores_resumo, diagnostico_fatores_anual, diagnostico_fatores_pernas, diagnostico_fatores_maiores_diferencas, diagnostico_fatores_regras_nefin
+"""
+import polars as pl
+
+from comum import FONTES, Etapa
+
+PERNAS = {"S": (["ret_SL", "ret_SM", "ret_SH"], "size1_ew"), "B": (["ret_BL", "ret_BM", "ret_BH"], "size3_ew"),
+          "H": (["ret_SH", "ret_BH"], "bm3_ew"), "L": (["ret_SL", "ret_BL"], "bm1_ew")}
+
+
+def main():
+    with Etapa(__file__) as E:
+        p = E.ler_dado("painel_estimacao").select("especificacao", "variante", "ponderacao", "ano_mes", "SMB_v25", "HML_v25", "SMB_nefin", "HML_nefin",
+                                                   *sorted({c for v in PERNAS.values() for c in v[0]})).sort("especificacao", "ano_mes")
+        # pernas do NEFIN: carteiras equiponderadas por tercil, diárias, compostas no mês só quando todos os dias do NEFIN têm a perna
+        d = E.ler_v2("ff3_nefin_validacao_diaria").select(pl.col("Date").dt.strftime("%Y-%m").alias("ano_mes"), "Date", "size1_ew", "size3_ew", "bm1_ew", "bm3_ew").sort("Date")
+        pn = d.group_by("ano_mes").agg(*[pl.when(pl.col(c).is_not_null().all()).then((1 + pl.col(c)).sort_by("Date").product() - 1).alias(c)
+                                         for c in ("size1_ew", "size3_ew", "bm1_ew", "bm3_ew")])
+        p = p.join(pn, on="ano_mes", how="left")
+        p = p.with_columns(*[pl.mean_horizontal(cs).alias(f"perna_{k}") for k, (cs, _) in PERNAS.items()],
+                           (pl.col("SMB_v25") - pl.col("SMB_nefin")).alias("dif_SMB"), (pl.col("HML_v25") - pl.col("HML_nefin")).alias("dif_HML"),
+                           pl.col("ano_mes").str.slice(0, 4).alias("ano"))
+        res, anual, pern, maiores = [], [], [], []
+        for (esp,), g in p.group_by("especificacao", maintain_order=True):
+            for f in ("SMB", "HML"):
+                x = g.filter(pl.col(f"{f}_v25").is_not_null(), pl.col(f"{f}_nefin").is_not_null())
+                res.append({"especificacao": esp, "fator": f, "meses": x.height, "correlacao": x.select(pl.corr(f"{f}_v25", f"{f}_nefin")).item(),
+                            "media_nossa": x[f"{f}_v25"].mean(), "media_nefin": x[f"{f}_nefin"].mean(), "diferenca_media": x[f"dif_{f}"].mean(),
+                            "desvio_da_diferenca": x[f"dif_{f}"].std(), "desvio_nosso": x[f"{f}_v25"].std(), "desvio_nefin": x[f"{f}_nefin"].std()})
+                for (ano,), a in x.group_by("ano", maintain_order=True):
+                    anual.append({"especificacao": esp, "fator": f, "ano": ano, "meses": a.height,
+                                  "correlacao": a.select(pl.corr(f"{f}_v25", f"{f}_nefin")).item() if a.height >= 3 else None, "diferenca_media": a[f"dif_{f}"].mean()})
+                top = x.with_columns(pl.col(f"dif_{f}").abs().alias("_a")).sort(["_a", "ano_mes"], descending=[True, False]).head(10)
+                for r in top.iter_rows(named=True):
+                    maiores.append({"especificacao": esp, "fator": f, "ano_mes": r["ano_mes"], "nosso": r[f"{f}_v25"], "nefin": r[f"{f}_nefin"], "diferenca": r[f"dif_{f}"]})
+            for k, (_, cn) in PERNAS.items():
+                x = g.filter(pl.col(f"perna_{k}").is_not_null(), pl.col(cn).is_not_null())
+                pern.append({"especificacao": esp, "perna": k, "carteira_nefin": cn, "meses": x.height, "primeiro_mes": x["ano_mes"].min(), "ultimo_mes": x["ano_mes"].max(),
+                             "correlacao": x.select(pl.corr(f"perna_{k}", cn)).item() if x.height >= 3 else None,
+                             "media_nossa": x[f"perna_{k}"].mean(), "media_nefin": x[cn].mean(), "diferenca_media": (x[f"perna_{k}"] - x[cn]).mean()})
+        E.gravar(pl.DataFrame(res).sort("especificacao", "fator"), "diagnostico_fatores_resumo")
+        E.gravar(pl.DataFrame(anual, infer_schema_length=None).sort("especificacao", "fator", "ano"), "diagnostico_fatores_anual")
+        E.gravar(pl.DataFrame(pern, infer_schema_length=None).sort("especificacao", "perna"), "diagnostico_fatores_pernas")
+        E.gravar(pl.DataFrame(maiores).sort("especificacao", "fator", "ano_mes"), "diagnostico_fatores_maiores_diferencas")
+        arq = FONTES / "recuperacoes_v29" / "nefin" / "metodologia_nefin_v29.csv"
+        regras = E.ler_csv(arq, infer_schema_length=0) if arq.exists() else pl.DataFrame(schema={"item": pl.String})
+        E.gravar(regras, "diagnostico_fatores_regras_nefin")
+        with pl.Config(tbl_rows=40, tbl_width_chars=220):
+            print(pl.DataFrame(res).sort("especificacao", "fator"))
+            print(pl.DataFrame(pern, infer_schema_length=None).filter(pl.col("especificacao") == "principal_vw"))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,72 @@
+"""e99: reconcilia manifest.json com os arquivos em disco. Falha (exit 1) se:
+  - o hash do código registrado por uma etapa difere do arquivo atual (etapa desatualizada em relação ao código);
+  - o hash de uma saída registrada difere do arquivo atual (arquivo alterado depois da etapa) — exceção declarada: conferencia_v<ROTULO>.xlsx é substituído pela e14b;
+  - um insumo local da v2.5 (dados/) lido por uma etapa difere do arquivo atual, exceto se uma etapa posterior o regravou (nesse caso só é aviso, pois a leitura foi anterior);
+  - falta ambiente ou dependências em alguma etapa;
+  - há arquivo em saida/ ou dados/ que nenhuma etapa registra.
+Grava dados/v25_reconciliacao_manifesto.csv-equivalente em logs/reconciliacao_manifesto.json.
+"""
+import json
+import sys
+
+from comum import BASE, DADOS, LOGS, MANIFESTO, SAIDA, Etapa, sha256
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+
+def main():
+    erros, avisos = [], []
+    with Etapa(__file__) as E:
+        m = json.loads(E.ler_bytes(MANIFESTO).decode("utf8"))
+        scripts = BASE / "scripts"
+        saidas_reg = {}
+        for etapa, d in m.items():
+            if etapa in ("e99_reconciliar_manifesto",):
+                continue
+            if not d.get("ambiente") or "dependencias_utilizadas" not in d:
+                erros.append(f"{etapa}: ambiente/dependências ausentes")
+            for nome, h in d.get("codigo", {}).items():
+                p = scripts / nome
+                if not p.exists() or sha256(p) != h:
+                    erros.append(f"{etapa}: código {nome} difere do arquivo atual")
+            for rel, o in d.get("saidas", {}).items():
+                saidas_reg[rel] = (etapa, o["sha256"])
+        for rel, (etapa, h) in saidas_reg.items():
+            p = BASE / rel
+            if not p.exists():
+                erros.append(f"{etapa}: saída ausente {rel}")
+            elif sha256(p) != h:
+                erros.append(f"{etapa}: saída {rel} difere do hash registrado")
+        # arquivos produzidos e não registrados
+        for pasta in (DADOS, SAIDA):
+            for p in pasta.rglob("*"):
+                if p.is_file() and not p.name.endswith(".lock") and ".tmp-" not in p.name:
+                    rel = str(p.relative_to(BASE))
+                    if rel not in saidas_reg:
+                        erros.append(f"arquivo sem registro no manifesto: {rel}")
+        # insumos locais da v2.5 lidos: o hash lido deve ser igual ao registrado como saída da etapa que o gerou
+        for etapa, d in m.items():
+            for caminho, o in d.get("insumos", {}).items():
+                try:
+                    rel = str(__import__("pathlib").Path(caminho).resolve().relative_to(BASE))
+                except ValueError:
+                    continue
+                if rel in saidas_reg and saidas_reg[rel][1] != o["sha256"]:
+                    msg = f"{etapa} leu {rel} com hash diferente do atual (regravado depois por {saidas_reg[rel][0]})"
+                    # v2.4: dependência desatualizada é ERRO; exceção única e declarada: a planilha regravada pelo Excel na e14b (lida por ela mesma antes de regravar)
+                    if rel.replace("\\", "/").endswith(f"saida/conferencia_v{_ARQ}.xlsx") and etapa == "e14b_conferir_xlsx":
+                        avisos.append(msg + " [exceção declarada]")
+                    else:
+                        erros.append(msg)
+        rel = {"etapas": len(m), "saidas_registradas": len(saidas_reg), "erros": erros, "avisos": avisos}
+        E.gravar_texto(json.dumps(rel, ensure_ascii=False, indent=1), LOGS / "reconciliacao_manifesto.json")
+        print(f"etapas {len(m)} | saídas registradas {len(saidas_reg)} | erros {len(erros)} | avisos {len(avisos)}")
+        for x in erros[:30]:
+            print("ERRO:", x)
+        for x in avisos[:30]:
+            print("AVISO:", x)
+    if erros:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

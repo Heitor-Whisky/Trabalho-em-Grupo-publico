@@ -1,0 +1,138 @@
+"""v2_12: robustez e comparação entre versões. Todos os cenários foram definidos antes de ver os resultados e são TODOS reportados; nenhuma regra
+é ajustada para melhorar significância.
+
+Cenários (sobre as carteiras 2x3 de junho):
+  principal_vw / principal_ew     : liquidez por presença >= 80%, pesos por valor de mercado e pesos iguais
+  nefin_vw / nefin_ew             : liquidez do NEFIN (>80% dos pregões com volume > R$ 500 mil)
+  semfiltro_vw / semfiltro_ew     : sem filtro de liquidez
+  principal_pit_vw / _ew          : tamanho com a quantidade de ações conhecida em 30/jun/t (última composição do capital entregue + eventos)
+  principal_sem_pl_revisado       : exclui empresas cujo PL só foi entregue depois da formação (pl_revisado_apos_formacao)
+  principal_sem_sem_negociacao    : exclui ação-mês sem negociação (retorno 0 por convenção do NEFIN)
+  principal_sem_provento_nao_reg  : exclui ação-mês com dia de provento não registrado (retorno de preço subestimado)
+  principal_sem_saida_documentada : exclui o último mês de saídas por OPA com preço aplicado
+Para cada cenário: média do retorno em excesso de cada carteira, SMB e HML pelas médias das carteiras e correlação com o NEFIN.
+Comparação v1 x v2: cobertura anual, perda por filtro, concentração e diferença nos retornos mensais por ação e por carteira.
+Saídas (dados/): ff3_robustez.parquet, ff3_perdas_por_filtro.parquet, ff3_concentracao.parquet, ff3_comparacao_v1_v2.parquet,
+ff3_comparacao_carteiras_v1_v2.parquet, ff3_comparacao_retornos_acao.parquet
+"""
+import polars as pl
+
+from comum import DADOS, V1, registrar
+
+PORTS = ["S/L", "S/M", "S/H", "B/L", "B/M", "B/H"]
+MES0, MES1 = "2011-07", "2026-06"
+
+
+def carteiras(painel, coluna_portfolio, peso):
+    q = painel.filter(pl.col(coluna_portfolio).is_not_null(), pl.col("ano_mes") >= MES0, pl.col("ano_mes") <= MES1).rename({coluna_portfolio: "portfolio"})
+    if peso == "vw":
+        ok = q.filter(pl.col("ret_m").is_not_null() & pl.col("me_mes_anterior").is_not_null())
+        return ok.group_by("ano_mes", "portfolio").agg(((pl.col("ret_m") * pl.col("me_mes_anterior")).sum() / pl.col("me_mes_anterior").sum()).alias("ret"), pl.len().alias("n"))
+    return q.filter(pl.col("ret_m").is_not_null()).group_by("ano_mes", "portfolio").agg(pl.col("ret_m").mean().alias("ret"), pl.len().alias("n"))
+
+
+def resumo(nome, r, nef):
+    w = r.pivot(on="portfolio", index="ano_mes", values="ret").sort("ano_mes")
+    n = r.group_by("portfolio").agg(pl.col("n").mean().alias("n_medio"), pl.col("n").min().alias("n_min"))
+    if not all(c in w.columns for c in PORTS):
+        return None
+    w = w.join(nef.select("ano_mes", "Rf", "SMB", "HML", "Mkt"), on="ano_mes", how="inner").with_columns(
+        ((pl.col("S/L") + pl.col("S/M") + pl.col("S/H")) / 3 - (pl.col("B/L") + pl.col("B/M") + pl.col("B/H")) / 3).alias("SMB_v2"),
+        ((pl.col("S/H") + pl.col("B/H")) / 2 - (pl.col("S/L") + pl.col("B/L")) / 2).alias("HML_v2"))
+    linha = {"cenario": nome, "meses": w.height, "n_acoes_medio_total": n["n_medio"].sum(), "n_min_celula": n["n_min"].min(),
+             "SMB_v2_media": w["SMB_v2"].mean(), "HML_v2_media": w["HML_v2"].mean(),
+             "SMB_corr_nefin": w.select(pl.corr("SMB_v2", "SMB")).item(), "HML_corr_nefin": w.select(pl.corr("HML_v2", "HML")).item()}
+    for p in PORTS:
+        linha["exc_" + p.replace("/", "")] = (w[p] - w["Rf"]).mean()
+    return linha
+
+
+def main():
+    p = pl.read_parquet(DADOS / "ff3_painel_acoes.parquet")
+    cls = pl.read_parquet(DADOS / "ff3_classificacao.parquet")
+    nef = pl.read_parquet(DADOS / "ff3_nefin_mensal.parquet").filter(pl.col("mes_completo"))
+    rv = pl.read_parquet(DADOS / "retorno_mensal.parquet").select("ticker", "ano_mes", "dias_provento_nao_registrado")
+    p = p.join(cls.select("ano_formacao", "company_id", "pl_revisado_apos_formacao"), on=["ano_formacao", "company_id"], how="left") \
+        .join(rv, on=["ticker", "ano_mes"], how="left")
+    cen = []
+    for v in ("principal", "nefin", "semfiltro", "principal_pit"):
+        for peso in ("vw", "ew"):
+            cen.append((f"{v}_{peso}", carteiras(p, f"portfolio_{v}", peso)))
+    cen.append(("principal_sem_pl_revisado", carteiras(p.filter(~pl.col("pl_revisado_apos_formacao").fill_null(False)), "portfolio_principal", "vw")))
+    cen.append(("principal_sem_sem_negociacao", carteiras(p.filter(pl.col("status_mes") != "sem_negociacao"), "portfolio_principal", "vw")))
+    cen.append(("principal_sem_provento_nao_reg", carteiras(p.filter(pl.col("dias_provento_nao_registrado").fill_null(0) == 0), "portfolio_principal", "vw")))
+    cen.append(("principal_sem_saida_documentada", carteiras(p.filter(pl.col("status_mes") != "negociado_saida_documentada"), "portfolio_principal", "vw")))
+    rob = pl.DataFrame([x for x in (resumo(n, r, nef) for n, r in cen) if x])
+    rob.write_parquet(DADOS / "ff3_robustez.parquet")
+
+    # --- perdas por filtro (funil por ano) ---
+    f = []
+    for v in ("principal", "nefin", "semfiltro"):
+        g = cls.group_by("ano_formacao").agg(
+            pl.len().alias("empresas_com_papel_candidato"), pl.col("f_negociada").sum().alias("apos_f_negociada"),
+            (pl.col("f_negociada") & pl.col("f_me")).sum().alias("apos_f_me"),
+            (pl.col("f_negociada") & pl.col("f_me") & pl.col("f_pl_conhecido")).sum().alias("apos_f_pl_conhecido"),
+            pl.col(f"elegivel_{v}").sum().alias("apos_liquidez"), (pl.col(f"elegivel_{v}") & ~pl.col("pl_nao_positivo")).sum().alias("apos_pl_positivo"),
+            pl.col(f"classificavel_{v}").sum().alias("classificaveis"), (pl.col(f"elegivel_{v}") & pl.col("pl_nao_positivo")).sum().alias("pl_nao_positivo_na_base"),
+            (pl.col("pl_revisado_apos_formacao") & pl.col(f"classificavel_{v}")).sum().alias("classificaveis_com_pl_revisado_apos_formacao"),
+            (pl.col("f_negociada") & pl.col("f_me") & pl.col("f_pl_conhecido") & ~pl.col(f"liq_{v}")).sum().alias("perdidas_na_liquidez"))
+        f.append(g.with_columns(pl.lit(v).alias("variante")))
+    perdas = pl.concat(f).sort("variante", "ano_formacao")
+    perdas.write_parquet(DADOS / "ff3_perdas_por_filtro.parquet")
+
+    # --- concentração ---
+    c = pl.read_parquet(DADOS / "ff3_carteiras_mensais.parquet").with_columns((pl.col("peso_maior_acao") / pl.col("peso_total")).alias("maior_peso"))
+    conc = c.group_by("variante", "portfolio").agg(pl.col("n_acoes").median().alias("n_mediano"), pl.col("hhi").median().alias("hhi_mediano"),
+                                                   pl.col("maior_peso").median().alias("maior_peso_mediano"), pl.col("maior_peso").max().alias("maior_peso_maximo"),
+                                                   (1 / pl.col("hhi")).median().alias("n_efetivo_mediano"))
+    top = p.filter(pl.col("portfolio_principal").is_not_null(), pl.col("me_mes_anterior").is_not_null()).with_columns(
+        (pl.col("me_mes_anterior") / pl.col("me_mes_anterior").sum().over("ano_mes", "portfolio_principal")).alias("w"))
+    top5 = top.sort("ano_mes", "portfolio_principal", "w", descending=[False, False, True]).group_by("ano_mes", "portfolio_principal", maintain_order=True).head(5) \
+        .group_by("ano_mes", "portfolio_principal").agg(pl.col("w").sum().alias("top5")).group_by("portfolio_principal").agg(pl.col("top5").median().alias("top5_mediano"))
+    conc.join(top5.rename({"portfolio_principal": "portfolio"}).with_columns(pl.lit("principal").alias("variante")), on=["variante", "portfolio"], how="left") \
+        .write_parquet(DADOS / "ff3_concentracao.parquet")
+
+    # --- v1 x v2 ---
+    v1c = pl.read_parquet(V1 / "dados/ff3_classificacao.parquet")
+    cob = cls.group_by("ano_formacao").agg(pl.col("classificavel_principal").sum().alias("v2_principal"), pl.col("classificavel_nefin").sum().alias("v2_nefin"),
+                                           pl.col("classificavel_semfiltro").sum().alias("v2_semfiltro"), pl.len().alias("v2_empresas_candidatas")).sort("ano_formacao")
+    v1n = v1c.filter(pl.col("elegivel")).group_by("ano_formacao").agg(pl.len().alias("v1_elegiveis_janeiro")).sort("ano_formacao")
+    comp = cob.join(v1n, on="ano_formacao", how="left")
+    v1_ph = pl.read_parquet(V1 / "dados/ff3_painel_final.parquet")
+    v2c = pl.read_parquet(DADOS / "ff3_carteiras_mensais.parquet").filter(pl.col("variante") == "principal")
+    j = v1_ph.select("ano_mes", "portfolio", pl.col("ret_portfolio").alias("ret_v1"), pl.col("n_acoes").alias("n_v1")).join(
+        v2c.select("ano_mes", "portfolio", pl.col("ret_vw").alias("ret_v2"), pl.col("n_acoes").alias("n_v2")), on=["ano_mes", "portfolio"], how="inner")
+    tab = j.group_by("portfolio").agg(pl.len().alias("meses"), pl.corr("ret_v1", "ret_v2").alias("corr_v1_v2"), pl.col("ret_v1").mean().alias("media_v1"),
+                                      pl.col("ret_v2").mean().alias("media_v2"), (pl.col("ret_v1") - pl.col("ret_v2")).abs().mean().alias("dif_abs_media"),
+                                      pl.col("n_v1").mean().alias("n_medio_v1"), pl.col("n_v2").mean().alias("n_medio_v2")).sort("portfolio")
+    comp.write_parquet(DADOS / "ff3_comparacao_v1_v2.parquet")
+    tab.write_parquet(DADOS / "ff3_comparacao_carteiras_v1_v2.parquet")
+
+    m1 = pl.read_parquet(V1 / "dados/retorno_mensal.parquet").select("ticker", "ano_mes", pl.col("ret_m").alias("r1"), pl.col("mes_com_juncao").alias("juncao_v1"))
+    m2 = pl.read_parquet(DADOS / "retorno_mensal.parquet").select("ticker", "ano_mes", pl.col("ret_m").alias("r2"), "status_mes", "marca_juncao")
+    k = m1.join(m2, on=["ticker", "ano_mes"], how="inner")
+    ambos = pl.col("r1").is_not_null() & pl.col("r2").is_not_null()
+    dif = (pl.col("r1") - pl.col("r2")).abs()
+    cmp = pl.DataFrame([
+        {"grupo": "ticker-meses em comum", "n": k.height},
+        {"grupo": "ambos com retorno e iguais (< 1e-9)", "n": k.filter(ambos, dif < 1e-9).height},
+        {"grupo": "ambos com retorno e diferentes (>= 0,1 p.p.)", "n": k.filter(ambos, dif >= 1e-3).height},
+        {"grupo": "  dos quais mês de junção", "n": k.filter(ambos, dif >= 1e-3, pl.col("juncao_v1") | pl.col("marca_juncao").is_not_null()).height},
+        {"grupo": "  dos quais saída documentada (v2)", "n": k.filter(ambos, dif >= 1e-3, pl.col("status_mes") == "negociado_saida_documentada").height},
+        {"grupo": "v1 com retorno e v2 sem (falha de dado ou junção sem relação documentada)", "n": k.filter(pl.col("r1").is_not_null(), pl.col("r2").is_null()).height},
+        {"grupo": "v1 sem retorno e v2 com", "n": k.filter(pl.col("r1").is_null(), pl.col("r2").is_not_null()).height}])
+    cmp.write_parquet(DADOS / "ff3_comparacao_retornos_acao.parquet")
+
+    with pl.Config(tbl_rows=30, tbl_width_chars=230, tbl_cols=20):
+        print(rob.select("cenario", "meses", "n_acoes_medio_total", "n_min_celula", "SMB_v2_media", "HML_v2_media", "SMB_corr_nefin", "HML_corr_nefin"))
+        print(comp.join(perdas.filter(pl.col("variante") == "principal").select("ano_formacao", "apos_f_me", "apos_f_pl_conhecido", "apos_liquidez", "classificaveis"), on="ano_formacao"))
+        print(tab)
+        print(cmp)
+    registrar("v2_12_robustez", [DADOS / f for f in ("ff3_painel_acoes.parquet", "ff3_classificacao.parquet", "ff3_nefin_mensal.parquet", "ff3_carteiras_mensais.parquet",
+                                                     "retorno_mensal.parquet")] + [V1 / "dados/ff3_classificacao.parquet", V1 / "dados/ff3_painel_final.parquet"],
+              [DADOS / f for f in ("ff3_robustez.parquet", "ff3_perdas_por_filtro.parquet", "ff3_concentracao.parquet", "ff3_comparacao_v1_v2.parquet",
+                                   "ff3_comparacao_carteiras_v1_v2.parquet", "ff3_comparacao_retornos_acao.parquet")])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,126 @@
+"""v2_02: eventos corporativos da B3 (proventos em dinheiro e eventos em ações) dos códigos de emissor do universo v2 que não
+foram coletados no projeto principal.
+
+Mesma consulta pública, mesma regra de nomes e de paginação de data/research/eventos_b3_v11_20261004/coletar_eventos.py (projeto
+principal): GetListedSupplementCompany {issuingCompany} (eventos em ações, nome de pregão, código CVM) e GetListedCashDividends
+{tradingName, página} (proventos em dinheiro). Diferenças: os códigos vêm do universo v2 (v2_01) e só os ainda não coletados são
+consultados; as respostas ficam como vieram em fontes/eventos_b3_v2/respostas, com sha256 no manifesto; 0,6 s entre consultas;
+respostas diferentes de 200 (inclusive limite de taxa) são repetidas com espera crescente e registradas. Retoma sem repetir.
+Código sem resposta da B3 (sem_dados) vira pendência registrada: não é descartado nem preenchido.
+Saídas (fontes/eventos_b3_v2): emissores.parquet, eventos_dinheiro.parquet, eventos_acoes.parquet, manifest.json
+"""
+import base64
+import hashlib
+import json
+import re
+import time
+from datetime import datetime, timezone
+
+import polars as pl
+import requests
+
+from comum import ANO_FIM, ANO_INI, BDI_ACEITOS, COTAHIST, DADOS, EVENTOS_B, EVENTOS_NOVOS, registrar
+
+BASE_URL = "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/"
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) MarketData/1.0"}
+RETRIES = []
+
+
+def call(method, payload, name):
+    path = EVENTOS_NOVOS / "respostas" / f"{name}.json"
+    if path.exists():
+        texto = path.read_text("utf8").strip()
+        return (json.loads(texto) if texto else None), True
+    codificado = base64.b64encode(json.dumps(payload).encode()).decode()
+    for tentativa in range(6):
+        r = requests.get(BASE_URL + method + "/" + codificado, headers=HEADERS, timeout=40)
+        if r.status_code == 200:
+            break
+        espera = 3 * (tentativa + 1) if r.status_code != 429 else 60 * (tentativa + 1)
+        RETRIES.append({"name": name, "status": r.status_code, "attempt": tentativa + 1, "wait_s": espera})
+        print(f"  {name}: HTTP {r.status_code}; nova tentativa em {espera} s", flush=True)
+        time.sleep(espera)
+    r.raise_for_status()
+    path.write_bytes(r.content)
+    time.sleep(0.6)
+    return (r.json() if r.content.strip() else None), False
+
+
+def normalizado(nome):
+    return " ".join(re.sub(r"[^A-Z0-9 ]", " ", (nome or "").upper()).split())
+
+
+def nome_consulta(nome):
+    return " ".join(nome.replace("/", "").split())
+
+
+def main():
+    (EVENTOS_NOVOS / "respostas").mkdir(parents=True, exist_ok=True)
+    t = pl.read_parquet(DADOS / "tickers_v2.parquet").filter(pl.col("incluido"))
+    empresa_do_codigo = dict(t.select("codigo", "company_id").unique("codigo").iter_rows())
+    ja = set()
+    for d in EVENTOS_B:
+        ja |= set(pl.read_parquet(d / "emissores.parquet")["code"].to_list())
+    codigos = sorted(set(empresa_do_codigo) - ja)
+    print(f"códigos do universo: {len(empresa_do_codigo)} | já coletados no projeto principal: {len(set(empresa_do_codigo) & ja)} | a coletar: {len(codigos)}")
+    anos = [COTAHIST / f"COTAHIST_VISTA_{a}.parquet" for a in range(ANO_INI, ANO_FIM + 1)]
+    nomes = (pl.scan_parquet(anos).filter(pl.col("ticker").str.slice(0, 4).is_in(codigos), pl.col("bdi_code").is_in(BDI_ACEITOS))
+             .select(pl.col("ticker").str.slice(0, 4).alias("codigo"), "date", pl.col("short_name").str.strip_chars().alias("nome")).collect()
+             .sort("date").group_by("codigo").agg(pl.col("nome").last().alias("ultimo"), pl.col("nome").unique().alias("todos")))
+    ultimo = dict(nomes.select("codigo", "ultimo").iter_rows())
+    todos = {c: {normalizado(n) for n in ns} for c, ns in nomes.select("codigo", "todos").iter_rows()}
+
+    emissores, dinheiro, acoes = [], [], []
+    for codigo in codigos:
+        dados, _ = call("GetListedSupplementCompany", {"issuingCompany": codigo, "language": "pt-br"}, f"supplement_{codigo}")
+        info = dados[0] if dados else None
+        registrado = (info.get("tradingName") or "").strip() if info else ""
+        cvm_b3 = info.get("codeCVM") if info else None
+        mesma_cvm = bool(cvm_b3) and f"BR_CVM_{str(cvm_b3).zfill(6)}" == empresa_do_codigo[codigo]
+        mesmo_nome = normalizado(registrado) in todos.get(codigo, set())
+        if info and (mesma_cvm or mesmo_nome):
+            negociacao, status = registrado, "ok"
+            for s in info.get("stockDividends") or []:
+                acoes.append({"code": codigo, **s})
+        elif info:
+            negociacao, status = ultimo.get(codigo) or "", "nome_cotahist_emissor_divergente"
+        else:
+            negociacao = ultimo.get(codigo) or ""
+            status = "nome_cotahist" if negociacao else "sem_dados"
+        nome = nome_consulta(negociacao)
+        prefixo = f"cash_{codigo}" if nome == registrado else f"cash_{codigo}_{re.sub(r'[^A-Z0-9]+', '_', nome.upper()).strip('_')}"
+        emissores.append({"code": codigo, "company_id": empresa_do_codigo[codigo], "registered_name": registrado or None, "code_cvm": cvm_b3,
+                          "same_cvm": mesma_cvm, "same_name_as_cotahist": mesmo_nome, "query_name": nome or None, "status": status,
+                          "number_common_shares": (info or {}).get("numberCommonShares"),
+                          "number_preferred_shares": (info or {}).get("numberPreferredShares")})
+        pagina, paginas = 1, 1
+        while pagina <= paginas and nome:
+            j, _ = call("GetListedCashDividends", {"language": "pt-br", "pageNumber": pagina, "pageSize": 120, "tradingName": nome},
+                        f"{prefixo}_{pagina}")
+            paginas = (j or {}).get("page", {}).get("totalPages", 0) or 0
+            for x in (j or {}).get("results", []) or []:
+                dinheiro.append({"code": codigo, "trading_name": nome, **x})
+            pagina += 1
+        print(codigo, status, nome, "| dinheiro:", sum(1 for x in dinheiro if x["code"] == codigo),
+              "| ações:", sum(1 for x in acoes if x["code"] == codigo), flush=True)
+
+    em = pl.DataFrame(emissores, infer_schema_length=None)
+    em.write_parquet(EVENTOS_NOVOS / "emissores.parquet")
+    pl.DataFrame(dinheiro, infer_schema_length=None).write_parquet(EVENTOS_NOVOS / "eventos_dinheiro.parquet")
+    pl.DataFrame(acoes, infer_schema_length=None).write_parquet(EVENTOS_NOVOS / "eventos_acoes.parquet")
+    manifesto = {"fonte": BASE_URL, "obtido_em": datetime.now(timezone.utc).isoformat(), "codigos": len(codigos), "lista": codigos,
+                 "codigo_sha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
+                 "respostas_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((EVENTOS_NOVOS / "respostas").glob("*.json"))},
+                 "eventos_dinheiro": len(dinheiro), "eventos_acoes": len(acoes),
+                 "emissores_por_status": em.group_by("status").len().sort("status").to_dicts(),
+                 "sem_dados_da_b3": em.filter(pl.col("status") == "sem_dados")["code"].to_list(),
+                 "tentativas_repetidas": RETRIES}
+    (EVENTOS_NOVOS / "manifest.json").write_text(json.dumps(manifesto, ensure_ascii=False, indent=2), "utf8")
+    print(json.dumps({k: manifesto[k] for k in ("codigos", "eventos_dinheiro", "eventos_acoes", "emissores_por_status", "sem_dados_da_b3")}, ensure_ascii=False))
+    registrar("v2_02_coleta_b3", [DADOS / "tickers_v2.parquet"],
+              [EVENTOS_NOVOS / f for f in ("emissores.parquet", "eventos_dinheiro.parquet", "eventos_acoes.parquet", "manifest.json")],
+              {"codigos_coletados": len(codigos)})
+
+
+if __name__ == "__main__":
+    main()

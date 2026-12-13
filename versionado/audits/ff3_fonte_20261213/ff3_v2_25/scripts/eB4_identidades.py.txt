@@ -1,0 +1,55 @@
+"""eB4: CONFERÊNCIA DE IDENTIDADES — empresa, classe, ticker e vigência de cada instrumento do FF3 contra o FCA (valor_mobiliario) de todas as cópias do MarketData.
+
+Regras (PLANO_V2_6.md, def. 6): um ticker do FF3 cuja negociação, no FCA, pertence a OUTRA companhia (CNPJ) num período que se sobrepõe à vida do instrumento é conflito de identidade;
+ticker de ação/unit de empresa da amostra declarado no FCA e sem negociação no inventário é registrado (informativo). Conflitos viram pendência; nada é juntado automaticamente.
+Continuidade cadastral (mesmo ticker) não prova continuidade econômica.
+Saídas (dados/): identidades_conferencia, identidades_fca_tickers
+"""
+import io
+import zipfile
+
+import polars as pl
+
+from comum import A, PROJ, Etapa
+
+
+def main():
+    with Etapa(__file__) as E:
+        tk = E.ler_v2("tickers_v2")
+        cnpj = tk.filter(pl.col("cnpj14").is_not_null()).select("cnpj14", "company_id", "incluido").unique("cnpj14")
+        ac = E.ler_dado("acervo_arquivos").filter(pl.col("tipo") == "fca_cia_aberta", pl.col("acesso") == "ok").sort("ano", "mtime")
+        partes = []
+        for r in ac.iter_rows(named=True):
+            p = (PROJ if r["projeto"] == "Trabalho em Grupo" else A) / r["caminho"]
+            with zipfile.ZipFile(io.BytesIO(E.ler_bytes(p))) as z:
+                m = [n for n in z.namelist() if "valor_mobiliario" in n]
+                if not m:
+                    continue
+                d = pl.read_csv(io.BytesIO(z.read(m[0])), separator=";", encoding="latin1", infer_schema_length=0)
+            partes.append(d.with_columns(pl.lit(r["caminho"]).alias("arquivo_fca"), pl.lit(r["ano"]).alias("ano_fca"), pl.lit(r["sha256"]).alias("sha256_fca")))
+        f = pl.concat(partes, how="diagonal_relaxed")
+        f = f.with_columns(pl.col("CNPJ_Companhia").str.replace_all(r"\D", "").alias("cnpj14"), pl.col("Codigo_Negociacao").str.strip_chars().str.to_uppercase().alias("ticker"),
+                           pl.col("Data_Inicio_Negociacao").str.to_date(strict=False).alias("inicio_neg"), pl.col("Data_Fim_Negociacao").str.to_date(strict=False).alias("fim_neg"),
+                           pl.col("Data_Referencia").str.to_date(strict=False).alias("data_ref_fca"))
+        f = f.join(cnpj, on="cnpj14", how="left").filter(pl.col("ticker").is_not_null(), pl.col("ticker") != "")
+        reg = f.select("ticker", "cnpj14", "company_id", "incluido", "Valor_Mobiliario", "Mercado", "inicio_neg", "fim_neg", "data_ref_fca", "ano_fca", "arquivo_fca").unique().sort("ticker", "data_ref_fca")
+        E.gravar(reg, "identidades_fca_tickers")
+        ins = E.ler_dado("instrumentos").select("instrumento_id", "ticker", pl.col("company_id").alias("company_id_ff3"), "classe", "primeiro_pregao", "ultimo_pregao")
+        # período em que o FCA atribui o ticker a cada CNPJ: [início de negociação (ou referência do FCA), fim de negociação (ou fim do ano do FCA)]
+        per = reg.group_by("ticker", "cnpj14", "company_id").agg(pl.coalesce("inicio_neg", "data_ref_fca").min().alias("fca_de"),
+                                                                 pl.coalesce("fim_neg", pl.date(pl.col("ano_fca"), 12, 31)).max().alias("fca_ate"), pl.col("ano_fca").min().alias("primeiro_fca"),
+                                                                 pl.col("ano_fca").max().alias("ultimo_fca"))
+        x = ins.join(per, on="ticker", how="left")
+        x = x.with_columns(((pl.col("fca_de") <= pl.col("ultimo_pregao")) & (pl.col("fca_ate") >= pl.col("primeiro_pregao"))).alias("_sobrepoe"))
+        x = x.with_columns(pl.when(pl.col("cnpj14").is_null()).then(pl.lit("ticker_ausente_do_fca"))
+                           .when(pl.col("company_id") == pl.col("company_id_ff3")).then(pl.lit("confere"))
+                           .when(~pl.col("_sobrepoe").fill_null(False)).then(pl.lit("outra_companhia_fora_da_vida_do_instrumento (reuso de ticker)"))
+                           .otherwise(pl.lit("CONFLITO: outra companhia na vida do instrumento")).alias("situacao")).drop("_sobrepoe")
+        E.gravar(x.sort("ticker", "primeiro_pregao"), "identidades_conferencia")
+        with pl.Config(tbl_rows=40, tbl_width_chars=220):
+            print(x.group_by("situacao").agg(pl.len(), pl.col("ticker").n_unique()).sort("len", descending=True))
+            print(x.filter(pl.col("situacao").str.starts_with("CONFLITO")).select("ticker", "company_id_ff3", "company_id", "cnpj14", "primeiro_pregao", "ultimo_pregao", "fca_de", "fca_ate").head(30))
+
+
+if __name__ == "__main__":
+    main()

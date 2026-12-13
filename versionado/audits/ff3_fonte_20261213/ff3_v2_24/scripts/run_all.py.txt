@@ -1,0 +1,71 @@
+"""Executa a versão inteira (versao.py), na ordem, uma etapa por vez (cada uma pega a trava exclusiva). Para na primeira falha.
+Uso: python run_all.py [etapa_inicial]                      (ex.: python run_all.py e06_retornos)
+     python run_all.py --criterio <critério> [etapa_inicial]  (só a cadeia de uma variante: eB1 ... eA8, gravando em variantes/<critério>/)
+Pré-requisito: ff3_v2_2 (dados/ e fontes/) e o projeto de origem existentes; a v2.5 só lê essas pastas.
+v2.14 (PLANO_V2_14.md, T1/E3; DECLARACOES_V2_14.md, D1): depois da cadeia principal até eA8, a pseudo-etapa "@variantes" roda a MESMA cadeia (eB1 ... eA8) para cada
+critério de evidência das quantidades fora da principal, com FF3_CRITERIO definido; as etapas anteriores ao e02 também rodam em cada variante (a equivalência delas com a
+principal é conferida por hash de conteúdo em eT1). "@eT4" roda o teste de truncamento (T4) na variante contemporânea.
+"""
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ORDEM = ["e00_integridade", "eB1_acervo", "eB2_cotahist_todos_mercados", "eA2_inventario_b3", "eA4_base_mestre", "eA5_recuperacoes", "e01_eventos",
+         "e02_documentos_acoes", "e03_instrumentos", "eB3_versoes_documentais", "eB4_identidades", "e05_sucessoes", "e04_capitalizacao", "e06_retornos",
+         "eB5_conferencia_marketdata", "eA6_painel_amplo", "eA6b_complemento_fracionario", "eB7_evidencia_eventos", "eA6c_disponibilidade", "eA3_lacunas", "eA7_regressoes_individuais", "e07_carteiras", "e08_painel", "eB8_diagnostico_fatores", "e09_capm_ff3", "eC1_auditorias", "eC2_fama_macbeth_carteiras",
+         "eA8_cobertura", "@variantes", "@eT4", "eT1_variantes", "eT2_correcoes", "eA9_recuperacoes_resumo", "eB6_ganho", "eE1_tabelas_artigo", "e10_validacoes_independentes", "e11_robustez", "e12_comparacao_anterior", "e13_pendencias",
+         "e14_exportar", "e14b_conferir_xlsx", "e15_relatorio", "eP1_pacote_v3", "e98_integridade_final", "e99_reconciliar_manifesto"]
+CADEIA_VARIANTE = ORDEM[ORDEM.index("eB1_acervo"): ORDEM.index("eA8_cobertura") + 1]
+VARIANTES = ["contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas"]   # v2.16 (D19): sensibilidade incondicional
+
+
+def rodar(py, aqui, etapas, criterio=None):
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    logs = aqui.parent / "logs"
+    if criterio:
+        env["FF3_CRITERIO"] = criterio
+        logs = aqui.parent / "variantes" / criterio / "logs"
+    else:
+        env.pop("FF3_CRITERIO", None)
+    logs.mkdir(parents=True, exist_ok=True)
+    for e in etapas:
+        if e == "@eT4":
+            # v2.14 (T4): teste de truncamento, na pasta da variante contemporânea
+            rodar(py, aqui, ["eT4_truncamento"], "contemporanea")
+            continue
+        if e == "@variantes":
+            for c in VARIANTES:
+                print(f"--- variante {c} ---", flush=True)
+                rodar(py, aqui, CADEIA_VARIANTE, c)
+            print("--- fim das variantes ---", flush=True)
+            continue
+        t = time.time()
+        r = subprocess.run([py, str(aqui / f"{e}.py")], cwd=aqui, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        (logs / f"{e}.log").write_text(r.stdout + "\n--- stderr ---\n" + r.stderr, "utf8")
+        print(f"{(criterio + ':') if criterio else ''}{e}: exit {r.returncode} ({time.time() - t:.0f}s)", flush=True)
+        if r.returncode != 0:
+            print(r.stderr[-3000:])
+            sys.exit(r.returncode)
+
+
+def main():
+    aqui = Path(__file__).resolve().parent
+    args = sys.argv[1:]
+    # o pipeline roda no Python base do Anaconda: o ambiente P314 falhou ao importar scipy/numpy na e09 (saída 0xC06D007F)
+    py = Path(os.environ.get("FF3_PYTHON", r"C:\Users\hcarr\anaconda3\python.exe"))
+    py = str(py) if py.exists() else sys.executable
+    print("interpretador:", py, flush=True)
+    if args and args[0] == "--criterio":
+        crit = args[1]
+        assert crit in VARIANTES, crit
+        ini = CADEIA_VARIANTE.index(args[2]) if len(args) > 2 else 0
+        rodar(py, aqui, CADEIA_VARIANTE[ini:], crit)
+        return
+    ini = ORDEM.index(args[0]) if args else 0
+    rodar(py, aqui, ORDEM[ini:])
+
+
+if __name__ == "__main__":
+    main()
