@@ -206,6 +206,16 @@ Roda o script de uma conferência no PC com a trava de trabalho pesado (uma conf
 | `--esperar` | não |  | esperar a vez quando outra conferência ou rodada tem a trava, em vez de recusar |
 | `--log` | não |  | arquivo jsonl do registro (padrão: conferencias.jsonl ao lado da trava) |
 
+### `backup`
+
+Copy outputs and sources to the Google Drive folder with a sha256 index; check the copy
+
+Guarda fora do git, no Google Drive (pasta do app, unidade `G:`), as saídas das rodadas e as fontes, com um índice sha256 por arquivo que entra no git em `versionado/indices_drive/`. `inventario` não segue junção e, com `--repo`, pula o que o git rastreia; `copiar` anda em lotes, recomeça de onde parou, não copia origem que mudou desde o inventário e para (código 3) durante rodada pesada ou com o disco abaixo do piso; `conferir` relê o destino inteiro e sai com código 1 se faltar ou diferir um arquivo. Nada é apagado na origem ([BACKUP_DRIVE.md](BACKUP_DRIVE.md)).
+
+| Argumento | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `<acao>` | sim |  | Opções: `inventario`, `copiar`, `conferir`. |
+
 ## Extrator
 
 ### `consulta`

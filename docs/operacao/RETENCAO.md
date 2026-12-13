@@ -27,6 +27,10 @@
 
 Não apagar com base apenas na idade, nome da rodada ou extensão. Relatório de teste aprovado não equivale a validação econômica. Nenhuma regra aqui autoriza exclusão automática ou poda do Git.
 
+## Cópia no Google Drive
+
+Desde 13/12/2026, as saídas das rodadas e as fontes têm cópia no Google Drive, com índice sha256 versionado em `versionado/indices_drive/`: [BACKUP_DRIVE.md](BACKUP_DRIVE.md).
+
 ## Cópia independente e local do `.git`
 
 Desde 31/10/2026, o que não se reconstrói tem cópia fora do OneDrive, e o repositório também saiu dele.

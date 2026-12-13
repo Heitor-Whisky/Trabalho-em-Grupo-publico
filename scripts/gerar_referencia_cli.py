@@ -17,7 +17,7 @@ CLI = ROOT / "marketdata/cli.py"
 TARGET = ROOT / "docs/operacao/CLI.md"
 
 RESEARCH = ["research", "prepare-research", "regenerate-derived", "reintegrate", "audit-gaps", "audit-continuity", "staging-copy", "staging-remove",
-            "release-panel", "deliver-panel", "formation", "prepare-estimation", "cadeia-base", "quality-gate", "estimate", "conferir"]
+            "release-panel", "deliver-panel", "formation", "prepare-estimation", "cadeia-base", "quality-gate", "estimate", "conferir", "backup"]
 EXTRACTOR = ["consulta", "estudo", "fontes", "atualizar", "extract", "export-snapshot", "reported-query", "reference"]
 LOCAL = ["gui", "status", "validate", "rebuild-local", "update", "download-cvm", "download-b3", "build-financials", "build-prices", "build-fundamentals"]
 GROUPS = [("Pesquisa, na ordem de uma versão", RESEARCH), ("Extrator", EXTRACTOR), ("Geração local e interface", LOCAL)]
@@ -36,6 +36,7 @@ NOTES = {
     "estudo": "Cria, prepara, estima e lê um estudo sobre um release fixado, com indicadores novos como regressoras e a declaração travada antes do resultado.",
     "atualizar": "A rodada contábil como um comando: prepara insumos e configurações, roda com o vigia de memória e compara com a v17. `capitalizacao` aplica as partes A, B e C da capitalização única com as regras de `versionado/live/capitalizacao` ([ATUALIZACAO.md](ATUALIZACAO.md)).",
     "conferir": "Roda o script de uma conferência no PC com a trava de trabalho pesado (uma conferência por vez, e nunca durante `atualizar rodar`, que pega a mesma trava) e com teto de memória na árvore de processos do script: acima do teto, encerra e sai com código 4; ocupado, sai com código 3, ou espera a vez com `--esperar`. Cada execução vai a `conferencias.jsonl`, com o pico. Nos scripts, `aplicar_contrato`, `tarefa` e `comparar_celulas` de `marketdata/live/conferencia.py` chamam o motor como a rodada, um processo por companhia ([ORGANIZACAO.md](ORGANIZACAO.md)).",
+    "backup": "Guarda fora do git, no Google Drive (pasta do app, unidade `G:`), as saídas das rodadas e as fontes, com um índice sha256 por arquivo que entra no git em `versionado/indices_drive/`. `inventario` não segue junção e, com `--repo`, pula o que o git rastreia; `copiar` anda em lotes, recomeça de onde parou, não copia origem que mudou desde o inventário e para (código 3) durante rodada pesada ou com o disco abaixo do piso; `conferir` relê o destino inteiro e sai com código 1 se faltar ou diferir um arquivo. Nada é apagado na origem ([BACKUP_DRIVE.md](BACKUP_DRIVE.md)).",
     "fontes": "Guarda uma safra datada do NEFIN ou do CDI, com sha256. Uma safra existente nunca é sobrescrita.",
     "consulta": "Lê um painel entregue: valor, série, corte, ficha, origem da célula ou dicionário, com `--as-of` sem look-ahead e razões livres. Guia: [CONSULTA.md](CONSULTA.md).",
     "estimate": "Estima uma base congelada em um comando: `grade`, `mesma_amostra` e `analises`, conforme `stages` (`examples/estimate_*.json`). Grava em `<saida>.partial` e publica no fim. Recusa uma pasta de saída que já exista. O `manifest.json` da saída guarda o sha256 da base, da configuração, do código e de cada saída.",

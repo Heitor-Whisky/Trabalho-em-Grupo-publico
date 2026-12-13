@@ -311,6 +311,9 @@ def main() -> None:
     p_check = subparsers.add_parser('conferir', help='Run a conference script on the PC: one at a time (not during a run), under a memory ceiling')
     from marketdata.live.conferencia import adicionar_argumentos as check_arguments
     check_arguments(p_check)
+    p_backup = subparsers.add_parser('backup', help='Copy outputs and sources to the Google Drive folder with a sha256 index; check the copy')
+    from marketdata.live.backup_drive import adicionar_argumentos as backup_arguments
+    backup_arguments(p_backup)
     p_chain = subparsers.add_parser('cadeia-base', help='One step of the live-base chain (formation, layers, base, lock, copy) with declared inputs')
     from marketdata.cadeia_base.cli import adicionar_argumentos as chain_arguments
     chain_arguments(p_chain)
@@ -542,6 +545,9 @@ def main() -> None:
     if args.command == 'conferir':
         from marketdata.live.conferencia import executar as check_run
         raise SystemExit(check_run(args))
+    if args.command == 'backup':
+        from marketdata.live.backup_drive import executar as backup_run
+        raise SystemExit(backup_run(args))
     if args.command == 'cadeia-base':
         from marketdata.cadeia_base.cli import executar as chain_run
         raise SystemExit(chain_run(args))
