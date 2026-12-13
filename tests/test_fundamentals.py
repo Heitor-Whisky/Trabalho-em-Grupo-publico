@@ -437,6 +437,21 @@ def test_a_symbol_of_two_companies_traded_only_after_the_window_of_one_is_not_he
     assert sorted((r["company_id"], r["ticker"], r["valid_from"], r["valid_to"]) for r in rows) == [("H", "BRIT3", "2021-07-29", "2024-12-04"), ("S", "BRST3", "2024-12-05", None)]
 
 
+def test_a_label_of_a_symbol_that_was_never_the_companys_does_not_make_it_ambiguous(tmp_path):
+    """Brisanet (13/12/2026): the companies table lists BRST3 also for the holding (026085), whose window ended the day before BRST3 first traded for the
+    successor (027693). The label must not make BRST3 ambiguous, with or without a date; a symbol that really changed hands still needs one."""
+    from marketdata.fundamentals.instruments import Instruments
+    files = {"companies": "empresas.parquet", "symbol_dates": "tickers.csv", "instruments": "candidatos.csv", "ticker_windows": "janelas.csv"}
+    pl.DataFrame({"name": ["BRISANET PARTICIPACOES", "BRISANET SERVICOS"], "company_id": ["H", "S"], "ticker": ["BRST3", "BRST3"], "codigo_cvm": ["026085", "027693"],
+                  "cnpj": ["1", "2"], "sector": ["Tel", "Tel"], "situacao": ["Ativo", "Ativo"]}).write_parquet(tmp_path / files["companies"])
+    (tmp_path / files["symbol_dates"]).write_text("ticker,first_trade,last_trade\nBRIT3,2021-07-29,2024-12-04\nBRST3,2024-12-05,2026-11-25\n", encoding="utf8")
+    (tmp_path / files["instruments"]).write_text("company_id,ticker,share_class,valid_from,valid_to,predecessor_ticker\nH,BRST3,ON,2021-07-29,2024-12-04,BRIT3\nS,BRST3,ON,2024-12-05,,\n", encoding="utf8")
+    (tmp_path / files["ticker_windows"]).write_text("company_id,ticker,isin,valid_from,valid_to\n", encoding="utf8")
+    instruments = Instruments(Release("teste", tmp_path, files))
+    assert instruments.resolve("BRST3") == "S" and instruments.resolve("BRST3", "2025-06-30") == "S" and instruments.resolve("BRST3", "2023-06-30") == "S"
+    assert instruments.resolve("BRIT3", "2023-06-30") == "H" and instruments.tickers_until("H", None) == ["BRIT3"]
+
+
 def test_a_live_entry_cannot_take_the_anchor_name(tmp_path):
     (tmp_path / "data/live").mkdir(parents=True)
     (tmp_path / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "v17", "releases": {"v17": dict.fromkeys(ANCHORS[ANCHOR], "x.parquet")}}), encoding="utf8")
