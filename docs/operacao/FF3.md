@@ -33,6 +33,33 @@ Um insumo que não está mais no lugar de 13/12/2026 (por exemplo os zips da COT
 
  O `lancar.py` liga a vigia em cada etapa, como a da [cadeia da base](../../marketdata/cadeia_base/insumos.py): o gancho de auditoria do Python e os leitores do polars. Abrir um arquivo fora da declaração e fora da própria saída interrompe a etapa. Com `--so-registrar`, a vigia só registra. Cada etapa deixa `<saída>/aberturas/<etapa>.csv` (o que leu) e `<etapa>.json` (modo, quantas aberturas ficaram fora, `limpa`).
 
+## As regras da 2.25
+
+O pesquisador decidiu em 07/12/2026 as regras novas da 2.25 (cartões daquele dia). Cada uma fica atrás de uma chave com nome, e todas são explícitas na chave `regras` da configuração: uma configuração sem alguma delas, ou com uma chave desconhecida, é recusada. Com todas desligadas (e `ZERO_REGRA` "atual"), a cadeia é a da 2.24: [config/ff3/v2_24_pacote.json](../../config/ff3/v2_24_pacote.json). As decididas ficam ligadas em [config/ff3/v2_25_pacote.json](../../config/ff3/v2_25_pacote.json).
+
+| chave | etapa | regra |
+|---|---|---|
+| `QUANTIDADE_IMPOSSIVEL_CONTRA_FRE` | e02 | (a) ITR/DFP com quantidade impossível diante do FRE entregue até ele (escala 10^k, cópia da outra espécie, capital em reais no campo de quantidade) não é usado na espécie |
+| `REGRA_A_DUAS_PASSADAS` | e02 | (a) o FRE de comparação não pode ter caído numa primeira triagem |
+| `REGRA_A_POTENCIA_BRUTA` | e02 | (a) só medição: a potência de 10 que vem só de um evento exige o evento sozinho (desligada na 2.25) |
+| `B2_REFERENCIA_ANTES_DA_APROVACAO` | e02 | (b) na triagem, o documento seguinte com referência anterior à aprovação do capital do FRE não julga o FRE |
+| `B2_VIZINHO_CONCORDANTE` | e02 | esse documento seguinte, quando concorda com o FRE (até 2x), mantém o FRE |
+| `VERSOES_RAD` | e02 | (d) mecanismo A: as versões vigentes do FRE/ITR/DFP que os dados abertos não guardam vêm dos trechos conferidos do RAD (`rad_versoes`); a rodada para se faltar algum |
+| `RAD_NA_PRINCIPAL` | e02 | as versões do RAD também fora da contemporânea (desligada na 2.25) |
+| `ZERO_E_PASSO` | v2_06 | (a) âncora zero é passo para zero (espécie extinta); na 2.24, a âncora zero era descartada |
+| `ZERO_REGRA` | v2_06 | qual zero vale: "i" (decidida), só quando o mesmo documento traz a outra espécie positiva |
+| `REINICIO_COM_TESTES` | v2_06 | o reinício depois de um zero passa pelos testes dos outros ramos |
+| `FRE_TODA_HISTORIA` | v2_06 | (b) o FRE vale como âncora em toda a história; na 2.24, só antes do primeiro ITR/DFP |
+| `PORTAO_FRE_CONFIRMADO` | v2_06 | (b) depois do primeiro ITR/DFP, o FRE só muda a série se a âncora seguinte o confirmar |
+| `ANCORA_NA_DATA_EX` | v2_06 | (c) ITR/DFP que já está na base posterior a um evento entre a referência e a entrega passa para a data ex |
+| `CAPITAL_EM_REAIS_IGNORADO` | v2_06 | (d) ITR/DFP com o capital social em reais no campo de quantidade é ignorado |
+| `ITR_CONTRA_FRE_ZERO` | v2_06 | espécie com todos os FREs zero e ITR/DFP positivo em pelo menos metade: vale o ITR |
+| `EMPATE_ITR_ANTES_DO_FRE` | v2_06 | âncoras na mesma data em ordem de fonte (ITR/DFP, FRE, B3), como no e04 |
+
+O `e02_documentos_acoes.py` e o `v2_06_acoes.py` do pacote são os do FF3 2.25. O que mudou em relação a eles está inteiro em [tests/ff3_desvios_2_25.diff](../../tests/ff3_desvios_2_25.diff), que o teste cobra: as chaves das regras que não tinham chave no FF3 e uma correção. No `v2_06` da 2.25, a linha que guarda os eventos inferidos por salto de preço ficou dentro do `if pre_conf` (erro de recuo): `eventos_inferidos` só guardava as espécies do `itr_contra_fre_zero`, e a tesouraria deixava de andar com os demais eventos inferidos. Ela volta para o `if inferidos`, como na 2.24. O teste também roda o `serie()` da 2.24 e o do pacote, com as regras desligadas, em 3.000 casos sintéticos, e cobra o mesmo resultado.
+
+A 2.25 nunca rodou inteira, então não tem lista de insumos. A primeira rodada usa uma declaração larga, por pastas ([config/ff3/insumos_v2_25_largo.csv](../../config/ff3/insumos_v2_25_largo.csv)), com `--so-registrar`. Depois, `declarar` grava em `<saída>/insumos/declarados_da_rodada.csv` o que a rodada leu, com sha256 e bytes, e essa lista vira a declaração da rodada seguinte.
+
 ## Uso
 
 ```powershell

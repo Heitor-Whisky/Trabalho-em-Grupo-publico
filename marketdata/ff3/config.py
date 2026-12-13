@@ -24,7 +24,17 @@ from pathlib import Path
 
 CODE_ROOT = Path(__file__).resolve().parents[2]
 PASTA = Path(__file__).resolve().parent
-OBRIGATORIAS = ("raiz", "ff3", "versao", "insumos", "restaurados", "projeto", "saida", "criterio", "versao_rotulos", "insumos_declarados", "datados")
+OBRIGATORIAS = ("raiz", "ff3", "versao", "insumos", "restaurados", "projeto", "saida", "criterio", "versao_rotulos", "insumos_declarados", "datados", "regras")
+# As regras da 2.25 (decisões do pesquisador de 07/12/2026), cada uma atrás de uma chave com nome, todas explícitas na configuração: com todas desligadas (e
+# ZERO_REGRA "atual"), a cadeia é a da 2.24. e02_documentos_acoes: QUANTIDADE_IMPOSSIVEL_CONTRA_FRE (a), REGRA_A_DUAS_PASSADAS e REGRA_A_POTENCIA_BRUTA (variantes
+# da a), B2_REFERENCIA_ANTES_DA_APROVACAO e B2_VIZINHO_CONCORDANTE (b), VERSOES_RAD (d, mecanismo A) e RAD_NA_PRINCIPAL. Camada v2_06_acoes: ZERO_E_PASSO,
+# ZERO_REGRA e REINICIO_COM_TESTES (a), FRE_TODA_HISTORIA e PORTAO_FRE_CONFIRMADO (b), ANCORA_NA_DATA_EX (c), CAPITAL_EM_REAIS_IGNORADO (d),
+# ITR_CONTRA_FRE_ZERO e EMPATE_ITR_ANTES_DO_FRE. O texto de cada regra está nos scripts e em docs/operacao/FF3.md.
+REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": bool, "REGRA_A_POTENCIA_BRUTA": bool, "B2_REFERENCIA_ANTES_DA_APROVACAO": bool,
+          "B2_VIZINHO_CONCORDANTE": bool, "VERSOES_RAD": bool, "RAD_NA_PRINCIPAL": bool, "ZERO_E_PASSO": bool, "ZERO_REGRA": str, "REINICIO_COM_TESTES": bool,
+          "FRE_TODA_HISTORIA": bool, "PORTAO_FRE_CONFIRMADO": bool, "ANCORA_NA_DATA_EX": bool, "CAPITAL_EM_REAIS_IGNORADO": bool, "ITR_CONTRA_FRE_ZERO": bool,
+          "EMPATE_ITR_ANTES_DO_FRE": bool}
+REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
 
@@ -70,6 +80,10 @@ class Config:
         out["versao_rotulos"] = d["versao_rotulos"]
         # as pastas que o comum monta a partir do projeto também passam pelos espelhos (comum._espelho): original absoluto -> cópia
         out["espelhos"] = {str(Path(d["raiz"]) / pre): str(Path(dest)) for pre, dest in d.get("espelhos", {}).items()}
+        out["regras"] = d["regras"]
+        for chave in ("rad_versoes", "rad_conferencia"):
+            if d.get(chave):
+                out[chave] = str(self.caminho(d[chave]))
         for chave in ("constantes", "constantes_camada", "datados"):
             out[chave] = {k: ([str(self.caminho(x)) for x in v] if isinstance(v, list) else str(self.caminho(v))) for k, v in d.get(chave, {}).items()}
         # o eB2 lê a COTAHIST com o parser do MarketData; no FF3, o do projeto de origem (PROJ/marketdata). No pacote, o do próprio checkout: o
@@ -101,6 +115,17 @@ def load(arquivo) -> Config:
     faltam = [k for k in DATADOS if k not in dados["datados"]]
     if faltam:
         raise SystemExit(f"configuração da FF3 sem os caminhos datados {faltam}: {arquivo}")
+    regras = dados["regras"]
+    if set(regras) != set(REGRAS):
+        raise SystemExit(f"'regras' da configuração da FF3 deve trazer exatamente {sorted(REGRAS)} (faltam {sorted(set(REGRAS) - set(regras))}, "
+                         f"sobram {sorted(set(regras) - set(REGRAS))}): {arquivo}")
+    for k, t in REGRAS.items():
+        if type(regras[k]) is not t:
+            raise SystemExit(f"regra {k} deve ser {t.__name__}: {arquivo}")
+    if regras["ZERO_REGRA"] not in ("atual", "i", "ii", "iii"):
+        raise SystemExit(f"ZERO_REGRA desconhecida: {regras['ZERO_REGRA']}")
+    if regras["VERSOES_RAD"] and not dados.get("rad_versoes"):
+        raise SystemExit(f"VERSOES_RAD ligada pede 'rad_versoes' (a pasta dos trechos conferidos do RAD): {arquivo}")
     c = Config(arquivo.resolve(), dados)
     versao, saida = c.caminho(dados["versao"]).resolve(), c.saida.resolve()
     if saida == versao or versao in saida.parents or saida in versao.parents:

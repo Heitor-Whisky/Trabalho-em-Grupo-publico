@@ -12,7 +12,7 @@ import polars as pl
 import pytest
 
 from marketdata.ff3 import executar
-from marketdata.ff3.config import PASTA, load
+from marketdata.ff3.config import PASTA, REGRAS, REGRAS_2_24, load
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTE = ROOT / "versionado/audits/ff3_fonte_20261213"
@@ -21,6 +21,10 @@ ADAPTADOS = {"comum.py", "versao.py"}
 LINHAS_TROCADAS = {"v2_03_pregoes.py": {'CANDIDATOS = __import__("comum").RESTAURADOS_V224 / "data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"      # v2.24: restaurado do git':
                                         'CANDIDATOS = __import__("comum").CANDIDATOS      # marketdata: da configuração ("datados"; na 2.24, candidatos_formacao_v11_1.csv restaurado do git)'}}
 ORIGEM = {"etapas": "scripts", "camada": "camada_dados/scripts"}
+# os dois scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
+# arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25)
+DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py"}
+DESVIOS_2_25 = ROOT / "tests" / "ff3_desvios_2_25.diff"
 
 
 def _lf(p: Path) -> bytes:
@@ -40,7 +44,7 @@ def test_scripts_sao_os_da_2_24():
         for p in sorted((PASTA / pasta).glob("*.py")):
             txt = FONTE / "ff3_v2_24" / origem / f"{p.name}.txt"
             assert hashlib.sha256(txt.read_bytes()).hexdigest() == arvore[("ff3_v2_24", f"{origem}/{p.name}")], p.name
-            if p.name not in ADAPTADOS:
+            if p.name not in ADAPTADOS | DA_2_25:
                 original = _lf(txt).decode("utf8")
                 for antes, depois in LINHAS_TROCADAS.get(p.name, {}).items():
                     assert original.count(antes) == 1
@@ -50,6 +54,24 @@ def test_scripts_sao_os_da_2_24():
     esperados = [f"camada/{e}.py" for e in executar.CAMADA] + [f"etapas/{e}.py" for e in executar.ETAPAS] + ["etapas/motor_quantidades.py"]
     assert set(esperados) <= set(vistos)
     assert set(vistos) - set(esperados) == {"camada/comum.py", "etapas/comum.py", "etapas/versao.py"}
+
+
+def _desvios_2_25() -> str:
+    import difflib
+    out = []
+    for pasta, origem in ORIGEM.items():
+        for nome in sorted(DA_2_25):
+            p = PASTA / pasta / nome
+            if not p.exists():
+                continue
+            original = _lf(FONTE / "ff3_v2_25" / origem / f"{nome}.txt").decode("utf8").splitlines(keepends=True)
+            out += difflib.unified_diff(original, p.read_text("utf8").splitlines(keepends=True), f"ff3_v2_25/{origem}/{nome}", f"marketdata/ff3/{pasta}/{nome}", n=1)
+    return "".join(out)
+
+
+def test_regras_da_2_25_sao_as_do_ff3():
+    """e02 e v2_06 são os scripts do FF3 2.25; o que mudou (chaves das regras sem chave e a correção do recuo) é exatamente tests/ff3_desvios_2_25.diff."""
+    assert _desvios_2_25() == DESVIOS_2_25.read_text("utf8"), "regere com: python -c \"from tests.test_ff3_pacote import _desvios_2_25 as d; print(d(), end='')\""
 
 
 def _defs(arvore: ast.Module) -> dict:
@@ -119,7 +141,7 @@ def _mundo(tmp_path: Path, declarar_v22: bool = True) -> Path:
            "projeto": "tg", "saida": "saida", "criterio": "contemporanea", "python": sys.executable,
            "versao_rotulos": {"rotulo": "2.24", "rotulo_anterior": "2.23", "pacote": "ff3_v3_11"}, "insumos_declarados": str(tmp_path / "insumos.csv"),
            "datados": {k: f"ff3/ff3_v2_24/insumos/restaurados/{k.lower()}" for k in ("E08", "E19", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")}
-           | {"EVIDENCIAS_TG": [], "EVENTOS_B": []}}
+           | {"EVIDENCIAS_TG": [], "EVENTOS_B": []}, "regras": dict(REGRAS_2_24)}
     arquivo = tmp_path / "ff3.json"
     arquivo.write_text(json.dumps(cfg), encoding="utf8")
     return arquivo
@@ -252,3 +274,112 @@ def test_declarado_nao_lido_reprova(tmp_path):
         f.write("ff3/nao_lido.csv,\n")
     c = load(arquivo)
     assert executar.declarados_nao_lidos(c) == ["ff3/nao_lido.csv"]
+
+
+def _modulo(nome, texto, caminho):
+    import types
+    m = types.ModuleType(nome)
+    m.__file__ = str(caminho)
+    exec(compile(texto, str(caminho), "exec"), m.__dict__)
+    return m
+
+
+def _series_2_24_e_pacote(tmp_path, monkeypatch, regras):
+    """O serie() da camada v2_06 da 2.24 e o do pacote, com o comum do pacote (a configuração do mundo sintético e as regras dadas)."""
+    import importlib.util
+    c = load(_mundo(tmp_path))
+    cam = c.caminhos() | {"regras": regras}
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(cam))
+    spec = importlib.util.spec_from_file_location("comum", PASTA / "camada" / "comum.py")
+    comum = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "comum", comum)
+    spec.loader.exec_module(comum)
+    v224 = _modulo("v2_06_acoes_224", _lf(FONTE / "ff3_v2_24/camada_dados/scripts/v2_06_acoes.py.txt").decode("utf8"), FONTE / "v2_06_acoes.py")
+    pacote = _modulo("v2_06_acoes_pacote", (PASTA / "camada" / "v2_06_acoes.py").read_text("utf8"), PASTA / "camada" / "v2_06_acoes.py")
+    return v224.serie, pacote.serie
+
+
+def _caso(rnd):
+    """Uma companhia/espécie sintética: âncoras positivas (ITR/DFP, FRE, B3) que conferem, erram por escala, por evento ou mudam de nível; eventos,
+    aumentos e saltos de preço."""
+    from datetime import timedelta
+    t0, t1 = date(2011, 1, 3), date(2026, 11, 30)
+    dia = lambda: t0 + timedelta(days=rnd.randrange(0, (t1 - t0).days))
+    evs = sorted((dia(), rnd.choice([2.0, 0.5, 10.0, 0.1, 1.25, 3.0])) for _ in range(rnd.randrange(0, 4)))
+    incs = sorted((dia(), rnd.choice([1e6, 5e7, 2e6, 3e8])) for _ in range(rnd.randrange(0, 3)))
+    ancs, q = [], 1e8 * rnd.choice([1, 3, 7.5])
+    for d in sorted({dia() for _ in range(rnd.randrange(1, 9))}):
+        f = rnd.choice(["ITR/DFP", "ITR/DFP", "FRE", "ITR/DFP_milhares"])
+        fator = 1.0
+        for de, r in evs:
+            if de <= d:
+                fator *= r
+        x = q * fator * rnd.choice([1, 1, 1, 1, 1000, 0.001, 10, 1.5, 2.0, 0.5, 1.003, 1 / 3])
+        if rnd.random() < 0.2:
+            q = q * rnd.choice([1.4, 0.7])
+        ancs.append((d, x, f, d + timedelta(days=45) if f.startswith("ITR") else d))
+    if rnd.random() < 0.5:
+        ancs.append((t1 + timedelta(days=1), ancs[-1][1] * rnd.choice([1, 2.0, 1000]), "B3_atual", None))
+    barras = sorted((dia(), rnd.choice([0.0, 0.01, -0.02, 0.69, -0.69, 2.3])) for _ in range(rnd.randrange(0, 30)))
+    return ancs, evs, incs, t0, t1, barras
+
+
+def test_v2_06_com_as_regras_desligadas_e_a_da_2_24(tmp_path, monkeypatch):
+    """Com todas as regras desligadas, o serie() do pacote (texto da 2.25 com as chaves) dá os mesmos passos, conferência e eventos inferidos que o da 2.24,
+    em 3.000 casos sintéticos (as âncoras zero não chegam ao serie() com ZERO_E_PASSO desligada, como na 2.24)."""
+    import random
+    s224, spac = _series_2_24_e_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+    rnd = random.Random(20261213)
+    tratamentos = set()
+    for _ in range(3000):
+        ancs, evs, incs, t0, t1, barras = _caso(rnd)
+        a = s224([x[:3] for x in ancs], evs, incs, t0, t1, barras)
+        b = spac(ancs, evs, incs, t0, t1, barras, [(ancs[0][0], 1e9)], frozenset())
+        assert a == b, ancs
+        tratamentos |= {c_["tratamento"] for c_ in a[1]}
+    assert {"confere", "itr_em_milhares_corrigido", "mudanca_de_capital_nao_datada", "escala_suspeita_ignorada", "ancora_isolada_ignorada"} <= tratamentos
+
+
+def test_v2_06_regras_ligadas_mudam_a_serie(tmp_path, monkeypatch):
+    """Ligadas, as regras da 2.25 aparecem: âncora zero é passo para zero e o capital em reais no lugar da quantidade é ignorado."""
+    from datetime import timedelta
+    regras = dict(REGRAS_2_24) | {"ZERO_E_PASSO": True, "CAPITAL_EM_REAIS_IGNORADO": True, "ZERO_REGRA": "atual"}
+    _, spac = _series_2_24_e_pacote(tmp_path, monkeypatch, regras)
+    t0, t1 = date(2011, 1, 3), date(2026, 11, 30)
+    d = [date(2015, 3, 31) + timedelta(days=90 * i) for i in range(5)]
+    passos, conf, _ = spac([(d[0], 1e8, "ITR/DFP", d[0]), (d[1], 0.0, "ITR/DFP", d[1]), (d[2], 0.0, "ITR/DFP", d[2])], [], [], t0, t1, [], [], frozenset())
+    assert passos[-1][1] == 0.0 and "zero_documentado" in {c_["tratamento"] for c_ in conf}
+    ancs = [(d[0], 1e8, "ITR/DFP", d[0]), (d[1], 5e9, "ITR/DFP", d[1])]          # o capital de R$ 5 bilhões do FRE no campo de quantidade
+    passos, conf, _ = spac(ancs, [], [], t0, t1, [], [(d[0], 5e9)], frozenset())
+    assert "capital_em_reais_ignorado" in {c_["tratamento"] for c_ in conf} and all(q == 1e8 for _, q in passos if _ >= d[0])
+    _, spac_224 = _series_2_24_e_pacote(tmp_path / "b", monkeypatch, dict(REGRAS_2_24))
+    assert spac_224(ancs, [], [], t0, t1, [], [(d[0], 5e9)], frozenset())[0][-1][1] == 5e9      # desligada: mudança de capital não datada, como na 2.24
+
+
+def test_declarar_lista_o_que_a_rodada_leu(tmp_path):
+    c = load(_mundo(tmp_path))
+    assert executar.rodar(c, ["e05_sucessoes"]) == 0
+    r = executar.declarar(c)
+    with open(r["arquivo"], encoding="utf8", newline="") as f:
+        linhas = list(csv.DictReader(f))
+    caminhos = [x["caminho"] for x in linhas]
+    assert "ff3/ff3_v2_2/dados/continuidade_v22.parquet" in caminhos and "ff3/ff3_v2_24/fontes/reorganizacoes/sucessoes_curadas.csv" in caminhos
+    assert not [x for x in caminhos if x.startswith("saida/")]       # o que a própria rodada gravou não é insumo
+    v22 = tmp_path / "raiz" / "ff3" / "ff3_v2_2" / "dados" / "continuidade_v22.parquet"
+    assert {x["sha256"] for x in linhas if x["caminho"].endswith("continuidade_v22.parquet")} == {hashlib.sha256(v22.read_bytes()).hexdigest()}
+
+
+def test_configuracoes_das_regras(tmp_path):
+    """A 2.24 desliga todas as regras; a 2.25 liga as decididas em 07/12/2026 (POTENCIA_BRUTA e RAD_NA_PRINCIPAL ficam desligadas, ZERO_REGRA "i"). Uma
+    configuração sem alguma chave, com chave a mais ou com VERSOES_RAD sem a pasta dos trechos é recusada."""
+    assert load(ROOT / "config/ff3/v2_24_pacote.json").dados["regras"] == REGRAS_2_24
+    r25 = load(ROOT / "config/ff3/v2_25_pacote.json").dados["regras"]
+    assert {k for k, v in r25.items() if v is False} == {"REGRA_A_POTENCIA_BRUTA", "RAD_NA_PRINCIPAL"} and r25["ZERO_REGRA"] == "i"
+    base = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
+    for ruim in ({"regras": {k: v for k, v in base["regras"].items() if k != "ZERO_E_PASSO"}}, {"regras": base["regras"] | {"NOVA": True}},
+                 {"regras": base["regras"] | {"ZERO_E_PASSO": 1}}, {"rad_versoes": ""}):
+        arq = tmp_path / "ruim.json"
+        arq.write_text(json.dumps(base | ruim), encoding="utf8")
+        with pytest.raises(SystemExit):
+            load(arq)
+    assert set(REGRAS) == set(r25)

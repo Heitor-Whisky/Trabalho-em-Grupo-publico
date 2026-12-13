@@ -55,11 +55,7 @@ def conferir_insumos(c) -> dict:
         elif not p.is_file():
             situacao, sha = "falta", ""
         else:
-            h = hashlib.sha256()
-            with open(p, "rb") as f:
-                for bloco in iter(lambda: f.read(1 << 20), b""):
-                    h.update(bloco)
-            sha = h.hexdigest()
+            sha = _sha256(p)
             situacao = "ok" if not r.get("sha256") or sha == r["sha256"] else "sha256_diferente"
         linhas.append({"caminho": r["caminho"], "resolvido": str(p), "sha256_esperado": r.get("sha256", ""), "sha256": sha, "situacao": situacao})
     out = c.saida / "insumos"
@@ -73,6 +69,48 @@ def conferir_insumos(c) -> dict:
               "sem_sha256_esperado": sum(1 for x in linhas if not x["sha256_esperado"])}
     (out / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     return resumo
+
+
+def _sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for bloco in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def declarar(c) -> dict:
+    """Etapa ``declarar``: a lista de insumos que a rodada de fato leu (``<saída>/aberturas/*.csv``), com sha256 e bytes, no formato de ``insumos_declarados``
+    (``<saída>/insumos/declarados_da_rodada.csv``). Serve para declarar uma versão que ainda não tem a lista (a 2.25 nunca rodou inteira): roda-se a cadeia
+    com uma declaração larga (pastas) e ``--so-registrar``, e a lista lida vira a declaração da rodada seguinte. Fora: a saída, a configuração e pastas."""
+    raiz = Path(c.dados["raiz"]).resolve()
+    espelhos = sorted(((Path(d).resolve(), pre) for pre, d in c.dados.get("espelhos", {}).items()), key=lambda x: -len(str(x[0])))
+    saida = c.saida.resolve()
+    lidos = set()
+    for arq in sorted((c.saida / "aberturas").glob("*.csv")):
+        with open(arq, encoding="utf8", newline="") as f:
+            lidos |= {r["caminho"] for r in csv.DictReader(f)}
+    linhas = []
+    for texto in sorted(lidos):
+        p = Path(texto).resolve()
+        if not p.is_file() or p == c.arquivo or saida in p.parents:
+            continue
+        rel = None
+        for destino, pre in espelhos:
+            if destino == p or destino in p.parents:
+                rel = (Path(pre) / p.relative_to(destino)).as_posix()
+                break
+        if rel is None:
+            rel = p.relative_to(raiz).as_posix() if raiz in p.parents else p.as_posix()
+        linhas.append({"caminho": rel, "sha256": _sha256(p), "bytes": p.stat().st_size})
+    linhas.sort(key=lambda r: r["caminho"])
+    out = c.saida / "insumos" / "declarados_da_rodada.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", newline="", encoding="utf8") as f:
+        w = csv.DictWriter(f, fieldnames=["caminho", "sha256", "bytes"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(linhas)
+    return {"arquivo": str(out), "insumos": len(linhas)}
 
 
 def rodar(c, etapas: list, exigir: bool = True) -> int:
@@ -174,9 +212,9 @@ def conferir(c) -> dict:
 
 def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("config", type=Path, help="a configuração da rodada (config/ff3/<rótulo>.json)")
-    parser.add_argument("etapa", choices=["insumos", *NOMES, "cadeia", "plano", "conferir"],
+    parser.add_argument("etapa", choices=["insumos", *NOMES, "cadeia", "plano", "conferir", "declarar"],
                         help="uma etapa; 'insumos' confere o sha256 de cada insumo declarado; 'cadeia' roda insumos e todas as etapas na ordem; "
-                             "'plano' imprime os comandos; 'conferir' compara com a referência")
+                             "'plano' imprime os comandos; 'conferir' compara com a referência; 'declarar' lista com sha256 o que a rodada leu")
     parser.add_argument("--desde", choices=NOMES, help="cadeia: começa nesta etapa (retomada)")
     parser.add_argument("--so-registrar", action="store_true", help="a vigia registra as aberturas fora da declaração sem parar a etapa")
 
@@ -190,6 +228,9 @@ def executar(args) -> int:
         r = conferir(c)
         print(json.dumps({k: r[k] for k in ("tabelas", "vigia_limpa", "tudo_ok")}, ensure_ascii=False))
         return 0 if r["tudo_ok"] else 1
+    if args.etapa == "declarar":
+        print(json.dumps(declarar(c), ensure_ascii=False))
+        return 0
     if args.etapa == "insumos":
         r = conferir_insumos(c)
         print(json.dumps(r, ensure_ascii=False))
