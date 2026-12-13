@@ -48,7 +48,7 @@ def study_arguments(parser):
 
 
 def update_arguments(parser):
-    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado", "base", "capitalizacao", "fre-capital", "ebitda-divulgado"))
+    parser.add_argument("acao", choices=("preparar", "rodar", "comparar", "reescrita", "publicar", "mercado", "base", "capitalizacao", "fre-capital", "ebitda-divulgado", "versao"))
     parser.add_argument("rotulo", help="nome da rodada, como 20261116")
     parser.add_argument("--a-partir", dest="a_partir", help="rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência")
     parser.add_argument("--ate", help="em preparar, tira os documentos entregues depois desta data")
@@ -69,6 +69,10 @@ def update_arguments(parser):
     parser.add_argument("--mercado", help="em mercado, a pasta com mercado.json: o release novo tem os arquivos do release --anterior e os símbolos da leitura desta pasta")
     parser.add_argument("--base", help="em base, a pasta da base viva (saída do prepare-estimation, dentro do projeto): o release novo tem os arquivos do release --anterior e as linhas "
                         "auditadas da base como linhas de formação (múltiplos)")
+    parser.add_argument("--cadeia", type=Path, help="em base, a configuração da cadeia que montou a base (config/cadeia_base/<rótulo>.json): entra no método da versão; sem ela, "
+                        "o método da base é desconhecido e a versão sobe o X")
+    parser.add_argument("--reclassificar", action="store_true", help="em versao (rótulo todas), dá às releases do catálogo as versões do registro curado versionado/live/versoes_base.json")
+    parser.add_argument("--marcar", action="store_true", help="em versao, cria a tag git base-X.Y (ou base-X.Y-painel) no commit registrado da release; recusa checkout com mudança local")
     cap = "em capitalizacao, "
     parser.add_argument("--base-capitalizacao", dest="base_capitalizacao", type=Path, help=cap + "o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório)")
     parser.add_argument("--regras", type=Path, help=cap + "a pasta com regras.json e conferidos.json, como versionado/live/capitalizacao (obrigatório)")

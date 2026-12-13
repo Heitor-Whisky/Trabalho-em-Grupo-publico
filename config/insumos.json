@@ -1,0 +1,43 @@
+{
+ "_leia_me": "Registro único dos insumos que moram em pasta datada (fase C4 do plano de 12/12/2026). O código do pacote não escreve o caminho de uma pasta datada: pede o insumo por nome em marketdata.utils.insumos.insumo. Mudar uma pasta de lugar é mudar uma linha daqui. tests/test_sem_pasta_datada.py reprova o pacote que volte a escrever o caminho.",
+ "v17": {
+  "panel": "versionado/exports/v17_20261030/painel_fundamentos.parquet",
+  "dictionary": "versionado/exports/v17_20261030/dicionario.parquet",
+  "companies": "versionado/exports/v17_20261030/empresas_v17.parquet",
+  "columns": "versionado/audits/instrumento_20261031/colunas_v17.csv",
+  "knowledge": "versionado/audits/instrumento_20261031/conhecimento_celulas_v17.parquet",
+  "restated_knowledge": "data/exports/v17_20261030/pit_vs_reapresentado.parquet",
+  "lineage": "data/audits/v17_20261030/pit/reintegrado/analytical_long.parquet",
+  "lineage_restated": "data/audits/v17_20261030/restated/reintegrado/analytical_long.parquet",
+  "instruments": "versionado/audits/formacao_v16_20261028/candidatos_v16.csv",
+  "ticker_windows": "versionado/research/round19/janelas_ticker_v16.csv",
+  "symbol_dates": "versionado/audits/instrumento_20261031/tickers_b3_v17.csv",
+  "formation_rows": "data/exports/mestrado_didatico_v17_20261030/observacoes_auditadas.parquet",
+  "successions": "versionado/audits/formacao_v17_20261030/sucessoes_liquidez_v17.csv"
+ },
+ "v17_base_didatica": "data/exports/mestrado_didatico_v17_20261030",
+ "v17_entrega": "versionado/exports/v17_20261030",
+ "v17_config_release": "versionado/audits/v17_20261030/painel/release_panel_v17.json",
+ "v17_lacunas": "data/audits/v17_20261030/pit/lacunas_final/celulas.parquet",
+ "v17_rodada": "data/audits/v17_20261030",
+ "v17_rodada_motor": "C:\\motor_execucoes\\v17_20261030",
+ "v17_catalogo_controles": "data/audits/v17_20261030/documentary_control_rules_v8.json",
+ "v17_formacao": "versionado/audits/formacao_v17_20261030/formacao_v17.json",
+ "conferencias_instrumento": "versionado/audits/instrumento_20261031",
+ "documentos_v16": "versionado/audits/v16_20261028/documents_v16.parquet",
+ "documentos_v16_reapresentado": "versionado/audits/v16_20261028/documents_v16_reapresentado.parquet",
+ "dicionario_v10d": "versionado/audits/v10d_20261001/current_dictionary_v10d.json",
+ "executar_limitado_v10d": "versionado/audits/v10d_20261001/executar_limitado.py",
+ "cotahist_vista_v11": "data/research/cotahist_vista_v11_20261004/anos",
+ "cotahist_b3_cotacoes": "versionado/research/cotahist_b3_20261002/cotacoes.parquet",
+ "capitalizacao": {
+  "revisao": "versionado/audits/capital_2011_2019_20261129/revisao_36.csv",
+  "fre": ["versionado/audits/capitalizacao_unica_20261203/insumos_7d", "versionado/audits/capitalizacao_unica_20261203/complemento_fre_20261203"],
+  "eventos": "versionado/research/eventos_b3_20261126",
+  "extremos": "versionado/audits/capitalizacao_unica_20261203/insumos_7d/limite_escala/casos_extremos.csv",
+  "log_auditoria": "versionado/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+  "logs_anteriores": ["versionado/research/ff3_capitalizacao_bloco8_20261126/correcoes_capitalizacao_bloco8.csv",
+                      "versionado/research/ff3_capitalizacao_auditoria_20261128/correcoes_capitalizacao_auditoria.csv",
+                      "versionado/audits/base_capunica_20261204/marcas/log_marca.csv"]
+ }
+}
