@@ -399,6 +399,15 @@ def _next_document_leg(row, side_a, side_q, documents_of_sum, cutoff, guard):
     return {**info, 'verdict': 'both' if a and q else 'accumulated' if a else 'quarter_sum' if q else 'neither'}
 
 
+_ORIGINAL = {}
+
+
+def _original_annual(guard):
+    if _ORIGINAL.get('list') is not guard['original_annual']:
+        _ORIGINAL.update(list=guard['original_annual'], set=set(guard['original_annual']))
+    return _ORIGINAL['set']
+
+
 def next_document_verdict(accumulated, parts, values, cutoff, guard):
     """The verdict of the later document on a cell whose accumulated route and quarter sum disagree (settings key route_conflict_next_document).
 
@@ -409,7 +418,8 @@ def next_document_verdict(accumulated, parts, values, cutoff, guard):
     before the cutoff; a witness from the document of the row, or from a document of the sum, in any version, decides nothing. The sum takes
     the whole cell, so the other leg must agree within the tolerance or have its own witness for the sum (review of PR 91, A2). Returns a dict
     whose ``verdict`` is ``quarter_sum`` (the sum holds), or one that keeps the accumulated route: ``accumulated``, ``both``, ``neither``,
-    ``other_leg_unconfirmed``, ``no_disagreeing_witness``, ``no_witness_at_cutoff``, ``same_document_as_accumulated``,
+    ``other_leg_unconfirmed``, ``annual_restated`` (with ``original_annual`` in the guard: the prior annual of the accumulated route is not the
+    original DFP's), ``no_disagreeing_witness``, ``no_witness_at_cutoff``, ``same_document_as_accumulated``,
     ``same_document_as_quarter_sum``, ``row_not_comparable`` (the guard's row is not the value the route read) or ``no_decomposition``."""
     calc = (accumulated or {}).get('calculation') or {}
     periods, origins, components = calc.get('component_periods'), calc.get('component_origins'), calc.get('component_values')
@@ -432,6 +442,11 @@ def next_document_verdict(accumulated, parts, values, cutoff, guard):
     info['row'] = origins[i][0]
     found = {**info, **_next_document_leg(origins[i][0], side_a, side_q, documents_of_sum, cutoff, guard)}
     if found['verdict'] != 'quarter_sum':
+        return found
+    if 'original_annual' in guard and (len(origins[0] or []) != 1 or origins[0][0] not in _original_annual(guard)):
+        # the researcher's decision on Q1 (13/12/2026): the sum wins only where the accumulated route mixes the original annual with a
+        # restated year to date; an accumulated route read wholly in the restated documents is the newest number, and it stays
+        found['verdict'] = 'annual_restated'
         return found
     j, other_a, other_q = legs[other]
     found.update(other_leg=other, other_accumulated_side=str(other_a), other_quarter_sum_side=str(other_q))
@@ -523,6 +538,7 @@ def validate_accepted_settings(settings):
                 or any(not isinstance(w, list) or len(w) != 3 or not isinstance(w[0], str) or len(w[0]) != 10 or not isinstance(w[1], str)
                        or not isinstance(w[2], str) for ws in lists for w in ws)
                 or not isinstance(following.get('documents'), dict)
+                or not isinstance(following.get('original_annual', []), list)
                 or any(not isinstance(k, str) or not isinstance(v, str) for k, v in following['documents'].items())):
             raise ValueError('route_conflict_next_document requires route_conflict_accumulated, confirm_tolerance between 0 and 0.5, rows '
                              '(canonical_id to [value, document_key, index of its list]), lists ([filing date, implied value, document_key] by date) and documents '

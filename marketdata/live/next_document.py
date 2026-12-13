@@ -52,13 +52,16 @@ from marketdata.services.accepted_quarters import next_document_near as near
 
 RULE = Path("versionado/live/conflito_rotas_desempate.json")
 KEYS = {"version", "decisao", "views", "confirm_tolerance"}
+OPTIONAL = {"only_original_annual"}
 VIEWS = {"reapresentado"}
 LINK = ["company_id", "consolidated", "statement_type", "account_code", "start_date", "end_date"]
 
 
 def validate(rule: dict) -> dict:
-    if set(rule) != KEYS or not rule.get("version"):
-        raise ValueError(f"{RULE}: as chaves são {sorted(KEYS)}, com version")
+    if not KEYS <= set(rule) <= KEYS | OPTIONAL or not rule.get("version"):
+        raise ValueError(f"{RULE}: as chaves são {sorted(KEYS)}, com version, e podem ter {sorted(OPTIONAL)}")
+    if not isinstance(rule.get("only_original_annual", False), bool):
+        raise ValueError(f"{RULE}: only_original_annual é verdadeiro ou falso")
     if not isinstance(rule["views"], list) or not rule["views"] or set(rule["views"]) - VIEWS:
         raise ValueError(f"{RULE}: views é a lista das visões em que a regra vale, entre {sorted(VIEWS)} (a PIT não muda)")
     tolerance = rule["confirm_tolerance"]
@@ -130,3 +133,26 @@ def guard(rows: pl.DataFrame, windows: pl.DataFrame, rule: dict, documents: pl.D
             .select("document_key", "company_id", "document_type", "reference_date").iter_rows()}
     return {"version": rule["version"], "views": list(rule["views"]), "confirm_tolerance": rule["confirm_tolerance"],
             "rows": dict(sorted(out.items())), "lists": lists, "documents": dict(sorted(same.items()))}
+
+
+def original_annuals(tables: list, rows: pl.DataFrame, listed: dict, documents: pl.DataFrame, statements: list) -> list:
+    """With only_original_annual: the canonical_ids of the annual rows read in the annual document of their own date (the original DFP, any
+    version), for the twelve months of the exercise of each listed row (same company, scope, statement and account; the exercise starts at the
+    row's start). The accumulated route whose prior annual is one of them mixes the original annual with a restated year to date, and only there
+    may the sum win (the researcher's decision on Q1 of the review of PR 91, D1 of 13/12/2026)."""
+    chosen = rows.filter(pl.col("canonical_id").is_in(list(listed)))
+    if chosen.is_empty():
+        return []
+    start = pl.col("start_date").str.to_date()
+    years = (chosen.select("company_id", "consolidated", "statement_type", "account_code", "start_date")
+             .unique().with_columns(start.dt.offset_by("12mo").dt.offset_by("-1d").cast(pl.String).alias("end_date")))
+    docs = documents.select("document_key", pl.col("reference_date").cast(pl.String).str.slice(0, 10).alias("ref_doc")).unique("document_key")
+    found = []
+    for t in tables:
+        frame = (pl.scan_parquet(t).filter(pl.col("statement_type").is_in(statements))
+                 .select("canonical_id", "document_key", "company_id", "consolidated", "statement_type", "account_code",
+                         pl.col("start_date").cast(pl.String).str.slice(0, 10), pl.col("end_date").cast(pl.String).str.slice(0, 10))
+                 .join(years.lazy(), on=LINK, how="semi").join(docs.lazy(), on="document_key")
+                 .filter(pl.col("ref_doc") == pl.col("end_date")).select("canonical_id").collect())
+        found += frame["canonical_id"].to_list()
+    return sorted(set(found))

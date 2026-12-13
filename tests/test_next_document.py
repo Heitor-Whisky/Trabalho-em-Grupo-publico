@@ -166,7 +166,8 @@ def test_the_rule_file_is_registered_and_a_malformed_one_is_refused(tmp_path):
     assert rule["views"] == ["reapresentado"] and rule["confirm_tolerance"] == 0.05 and rule["version"] == "conflito_rotas_desempate_20261213"
     assert update.NEXT_DOCUMENT == nd.RULE and update.NEXT_DOCUMENT in update.CONTRACT_RULES and nd.RULE.as_posix() in versao.RULE_FILES
     assert nd.settings(tmp_path) is None
-    for bad in ({"version": ""}, {"views": ["pit"]}, {"views": []}, {"confirm_tolerance": 0.5}, {"confirm_tolerance": True}, {"extra": 1}):
+    for bad in ({"version": ""}, {"views": ["pit"]}, {"views": []}, {"confirm_tolerance": 0.5}, {"confirm_tolerance": True}, {"extra": 1},
+                {"only_original_annual": 1}):
         with pytest.raises(ValueError):
             nd.validate(RULE | bad)
 
@@ -197,7 +198,7 @@ def test_the_preparation_writes_the_witnesses_only_in_the_restated_contracts(tmp
     (tmp_path / update.ROUTE_CONFLICT).write_text(json.dumps({"version": "conflito_teste"}), encoding="utf8")
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert receipt["desempate_documento_seguinte"] == {"janelas_com_testemunha": 2, "linhas_das_janelas": 3, "linhas_com_testemunha_que_discorda": 2,
-                                                       "listas": 1, "documentos": 4, "visoes": ["reapresentado"]}
+                                                       "listas": 1, "documentos": 4, "visoes": ["reapresentado"], "anuais_originais": None}
     for name in update.CONTRACTS:
         assert "route_conflict_next_document" not in json.loads((inputs / name).read_text("utf8"))["accepted_quarters"]  # the PIT does not change
         restated = json.loads((inputs / update._restated_name(name)).read_text("utf8"))["accepted_quarters"]["route_conflict_next_document"]
@@ -276,3 +277,28 @@ def test_m1_another_hard_cause_of_the_cell_keeps_the_accumulated_route(mode):
 def test_m4_the_record_says_whether_the_sum_took_the_cell():
     assert _decided()[1]["route_conflict_next_document"]["took_quarter_sum"] is True
     assert _decided(witness="96")[1]["route_conflict_next_document"]["took_quarter_sum"] is False
+
+
+def test_q1_with_only_original_annual_the_sum_wins_only_over_an_original_annual():
+    guard = {"confirm_tolerance": 0.05, "rows": {"yp": ["95", "Y", 0]}, "lists": [[["2023-08-01", "110", "W"]]], "documents": {}, "original_annual": ["an"]}
+    assert aq.next_document_verdict({"calculation": CALC}, PARTS, VALUES, "2023-11-01", guard)["verdict"] == "quarter_sum"
+    guard["original_annual"] = ["outro"]
+    assert aq.next_document_verdict({"calculation": CALC}, PARTS, VALUES, "2023-11-01", guard)["verdict"] == "annual_restated"
+    rows, c = _conflict()
+    c["accepted_quarters"]["route_conflict_next_document"]["original_annual"] = ["outro"]
+    out, _ = apply_contract(rows, c)
+    assert last(out)["value"] == 75
+
+
+def test_q1_the_preparation_lists_the_annual_rows_of_the_original_annual_document(tmp_path):
+    annual, later = _key("2024-12-31", 1, 7, "DFP"), _key("2025-12-31", 1, 8, "DFP")
+    rows = _rows() + [_row(annual, "2024-01-01", 300_000_000.0), _row(later, "2024-01-01", 310_000_000.0, order="PENÚLTIMO", end="2024-12-31")]
+    frame = pl.DataFrame(rows, schema_overrides={"equity_column": pl.String})
+    frame.write_parquet(tmp_path / "t.parquet")
+    docs = pl.DataFrame([_doc(k) for k in sorted({r["document_key"] for r in rows})])
+    windows, g = _guard(rows)
+    listed = nd.original_annuals([tmp_path / "t.parquet"], frame.select("canonical_id", "document_key", *nd.LINK, "analytic_value"), g["rows"], docs, ["DRE"])
+    assert listed == [rows[-2]["canonical_id"]]  # the annual of the 2024 DFP, not its comparative in the 2025 DFP
+    assert nd.validate(RULE | {"only_original_annual": True}) and nd.settings(Path(__file__).resolve().parents[1])["only_original_annual"] is True
+    with pytest.raises(ValueError):
+        nd.validate(RULE | {"only_original_annual": "sim"})
