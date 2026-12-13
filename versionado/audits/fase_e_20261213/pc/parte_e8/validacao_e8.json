@@ -1,0 +1,28 @@
+{
+ "erro_provado_proposto_e8": {
+  "linhas": 78,
+  "depois_NA": 5,
+  "sozinho": "passa",
+  "com_o_registro": "passa (908 linhas)",
+  "chaves_ja_no_registro": 0
+ },
+ "erro_provado_dezembro_proposto_e8": {
+  "linhas": 7,
+  "depois_NA": 6,
+  "sozinho": "passa",
+  "com_o_registro": "passa (25 linhas)",
+  "chaves_ja_no_registro": 0
+ },
+ "decisao_gol_2025_06_e8": {
+  "linhas": 1,
+  "depois_NA": 0,
+  "sozinho": "passa",
+  "com_o_registro": "passa (831 linhas)",
+  "chaves_ja_no_registro": 0
+ },
+ "gol_tabela_v15_3_e8": {
+  "linhas": 5,
+  "depois_NA": 0,
+  "sozinho": "passa"
+ }
+}
