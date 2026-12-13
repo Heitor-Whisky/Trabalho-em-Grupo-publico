@@ -20,6 +20,7 @@ from marketdata.services.historical_identity import apply as apply_identity, bin
 from marketdata.services.reference_service import ReferenceService
 from marketdata.sources.cvm.parser_statements import FinancialStatementsParser
 from marketdata.utils.files import atomic_write_parquet
+from marketdata.utils.paths import localizar
 
 POLICY_FILE = Path("data/research/round5/research_policy_v1.json")
 REFERENCE = Path("versionado/research/round20/companies_reference_20261103.parquet")  # round19 (v16, v17) plus the Brisanet successor, rule D1 (round20/montar_universo_20261103.py)
@@ -37,12 +38,12 @@ CONTROL_RULES = {"owners_total_without_nci": {"version": "owners-total-without-n
 
 def load_reference(root: Path, targets: set) -> dict:
     """The research reference with only ``targets`` selected, and the rows of the companies that have their own record since v11.2, in memory: the spreadsheet is not edited."""
-    policy = json.loads((root / POLICY_FILE).read_text("utf8"))
+    policy = json.loads(localizar(root / POLICY_FILE, root).read_text("utf8"))
     supplements = pl.read_parquet(root / REFERENCE).filter(pl.col("source_sheet").is_in(SUPPLEMENTS))
     extra = set(supplements["internal_company_id"])
     service = ReferenceService()
     try:
-        reference = service.load(root / policy["reference"], historical_path=root / policy["historical_identifiers"])
+        reference = service.load(localizar(root / policy["reference"], root), historical_path=localizar(root / policy["historical_identifiers"], root))
     finally:
         service.md.close()
     plain = set(targets) - extra

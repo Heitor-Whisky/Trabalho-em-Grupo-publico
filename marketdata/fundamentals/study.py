@@ -96,7 +96,7 @@ def base_treatment(root: Path, source: Path) -> tuple:
         for flag in feature.get("inconsistent_flags", []):
             for operand in operands:
                 flags.setdefault(operand, set()).add(flag)
-    equivalent = pl.read_csv(root / used["inputs"]["scope_equivalence"].removeprefix("../"), infer_schema_length=0).select(pl.col("company_id"), pl.col("reference_date").str.slice(0, 10), "variable").unique()
+    equivalent = pl.read_csv(localizar(root / used["inputs"]["scope_equivalence"].removeprefix("../"), root), infer_schema_length=0).select(pl.col("company_id"), pl.col("reference_date").str.slice(0, 10), "variable").unique()
     return available, equivalent, {k: sorted(v) for k, v in flags.items()}
 
 
