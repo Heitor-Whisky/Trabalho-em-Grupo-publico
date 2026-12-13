@@ -21,7 +21,7 @@ import polars as pl
 from marketdata.cadeia_base.camadas import approved_layers
 from marketdata.cadeia_base.celulas_painel import IDENTITY as CELLS_IDENTITY
 from marketdata.cadeia_base.comum import (ACCEPTED, FORMATION_FILES, LAYER_FILES, NOISE, PK, REMOVED_CORRECTIONS, absolute, approved, assert_writable, guard_published,
-                                          identity, lookup, modules, read_json, rel, sha, strings, write_json)
+                                          identity, lookup, modules, read_json, real, rel, sha, strings, write_json)
 
 IDENTITY = ("comum", "config", "base")
 
@@ -70,7 +70,7 @@ def main(c):
     replace = {**{k: c.FORMATION / "B/resultado" / f for k, f in FORMATION_FILES.items()}, **{k: c.LAYERS / f for k, f in LAYER_FILES.items()},
                **{"documents": c.DOCUMENTS, "scale_panel": c.PANEL}}
     wrong = [f"{k}: {inputs.get(k)}" for k in [*replace, "value_corrections"]
-             if not inputs.get(k) or not Path(inputs[k]).exists() or lookup(c, recorded, inputs[k]) != sha(inputs[k])]
+             if not inputs.get(k) or not real(inputs[k]).exists() or lookup(c, recorded, inputs[k]) != sha(inputs[k])]
     if wrong:
         raise SystemExit(f"insumos da configuração da {c.PREVIOUS} fora do que ela leu: {wrong}")
     for k, p in replace.items():
@@ -108,7 +108,7 @@ def main(c):
         if name in swapped:
             continue
         for p in (value if isinstance(value, list) else [value]):
-            digest = sha(p) if Path(p).exists() else None
+            digest = sha(p) if real(p).exists() else None
             if digest is None or lookup(c, recorded, p) != digest:
                 bad.append(f"{name}: {p}")
             kept_inputs.setdefault(name, {})[p] = digest

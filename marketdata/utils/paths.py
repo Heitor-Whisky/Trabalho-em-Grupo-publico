@@ -1,5 +1,6 @@
 """Paths as manifests record them: relative to the project root when the file is inside it, so that a manifest names the same file on any
 machine and in any folder of the project; absolute, with forward slashes, when the file is outside (staging in C:/motor_execucoes)."""
+import json
 import os
 from pathlib import Path
 
@@ -22,6 +23,7 @@ def portable(path, root=None) -> str:
 # Muitas pastas são mistas no PC: o arquivo rastreado foi para versionado/ e o resto ficou em data/, no mesmo caminho relativo.
 VERSIONED = "versionado"
 _LOCAL = "data"
+_MOVIDOS = None
 
 
 def localizar(path, root=None) -> Path:
@@ -49,7 +51,25 @@ def localizar(path, root=None) -> Path:
         return versioned
     if local.exists():
         return local
+    moved = _movido(tail)
+    if moved is not None and (base / VERSIONED / moved).exists():
+        return base / VERSIONED / moved
     return versioned if head == VERSIONED else local
+
+
+def _movidos() -> dict:
+    """O mapa caminho antigo → novo dos arquivos que saíram de pasta datada (config/insumos.json, "movidos"; tarefa C1 de 13/12/2026)."""
+    global _MOVIDOS
+    if _MOVIDOS is None:
+        registro = Path(__file__).resolve().parents[2] / "config" / "insumos.json"
+        _MOVIDOS = json.loads(registro.read_text(encoding="utf-8")).get("movidos", {}) if registro.exists() else {}
+    return _MOVIDOS
+
+
+def _movido(tail: str):
+    """O caminho novo (abaixo de versionado/) de ``tail`` (abaixo de data/ ou versionado/), pela entrada mais longa do mapa que o contém; None se não foi movido."""
+    chave = max((k for k in _movidos() if tail == k or tail.startswith(k + "/")), key=len, default=None)
+    return None if chave is None else _movidos()[chave] + tail[len(chave):]
 
 
 def localizar_texto(text: str, root=None) -> str:

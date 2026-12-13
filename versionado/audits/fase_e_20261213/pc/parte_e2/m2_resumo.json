@@ -1,0 +1,83 @@
+{
+ "configs": {
+  "basic_config_v17.json": {
+   "disclosed_values": true,
+   "disclosed_ebitda_judge": false,
+   "disclosed_ebitda_last_resort": false
+  },
+  "basic_config_v17_reapresentado.json": {
+   "disclosed_values": true,
+   "disclosed_ebitda_judge": false,
+   "disclosed_ebitda_last_resort": false
+  },
+  "current_config_v17.json": {
+   "disclosed_values": true,
+   "disclosed_ebitda_judge": false,
+   "disclosed_ebitda_last_resort": false
+  },
+  "current_config_v17_reapresentado.json": {
+   "disclosed_values": true,
+   "disclosed_ebitda_judge": false,
+   "disclosed_ebitda_last_resort": false
+  },
+  "individual_config_icpc09_v17.json": {
+   "disclosed_values": true,
+   "disclosed_ebitda_judge": false,
+   "disclosed_ebitda_last_resort": false
+  },
+  "legacy_config_v17.json": {
+   "disclosed_values": true,
+   "disclosed_ebitda_judge": false,
+   "disclosed_ebitda_last_resort": false
+  },
+  "legacy_config_v17_reapresentado.json": {
+   "disclosed_values": true,
+   "disclosed_ebitda_judge": false,
+   "disclosed_ebitda_last_resort": false
+  }
+ },
+ "preparo_tem_juiz_ebitda": false,
+ "insumos_tem_catalogo_ebitda_divulgado": false,
+ "caminho_lido": {
+  "data\\audits\\politicas_ab_20260918\\configs\\disclosed_values_v1.json": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\versionado\\insumos\\motor\\disclosed_values_v1.json"
+ },
+ "catalogos": {
+  "data\\audits\\politicas_ab_20260918\\configs\\disclosed_values_v1.json": {
+   "sha256": "e556109d72924ee6c232d4a9f07479bfe24c274838b6285cf569b9035ac07770",
+   "version": "disclosed-pilot-1",
+   "registros": 2
+  }
+ },
+ "periodos": 2,
+ "periodos_com_mais_de_um_registro": 0,
+ "registros_por_periodo": [
+  {
+   "registros": 1,
+   "len": 2
+  }
+ ],
+ "por_medida": [
+  {
+   "measure": "ebitda_adjusted_disclosed",
+   "len": 1
+  },
+  {
+   "measure": "ebitda_disclosed",
+   "len": 1
+  }
+ ],
+ "celulas_divulgado_no_painel": {
+  "pit": {
+   "ebitda_disclosed_quarter": 0,
+   "ebitda_adjusted_disclosed_quarter": 0,
+   "ebitda_disclosed_ttm": 1,
+   "ebitda_adjusted_disclosed_ttm": 1
+  },
+  "restated": {
+   "ebitda_disclosed_quarter": 0,
+   "ebitda_adjusted_disclosed_quarter": 0,
+   "ebitda_disclosed_ttm": 0,
+   "ebitda_adjusted_disclosed_ttm": 0
+  }
+ }
+}

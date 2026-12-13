@@ -237,12 +237,9 @@ def test_a_failed_download_leaves_no_vintage_and_can_be_repeated(tmp_path):
 
 
 def test_a_document_the_curation_removed_stays_out_of_every_vintage():
-    """preparar_v11.py removed the Tenda DFP 125703 (the 1Q23 ITR filed again as a DFP); a vintage that reaches 2023 finds it again in the index, and the list keeps it out."""
-    import re
-    from pathlib import Path
-
-    source = Path("versionado/audits/v11_20261004/preparar_v11.py").read_text("utf8")
-    dropped = re.search(r'TENDA_DROP = "([^"]+)"', source).group(1)
+    """preparar_v11.py removed the Tenda DFP 125703 (the 1Q23 ITR filed again as a DFP); a vintage that reaches 2023 finds it again in the index, and the list keeps it out.
+    TENDA_DROP as preparar_v11.py wrote it (the folder v11_20261004 left master on 13/12/2026; the script is in the git history)."""
+    dropped = "BR_CVM_021148|DFP|2023-03-31|1|125703"
     assert dropped.rsplit("|", 1)[-1] in ingest.CURATED_OUT and ingest.CURATED_OUT[dropped.rsplit("|", 1)[-1]].startswith(dropped)
 
 

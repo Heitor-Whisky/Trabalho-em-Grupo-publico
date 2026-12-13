@@ -69,6 +69,20 @@ def test_o_registro_responde_e_fica_fora_do_fecho():
 
 def test_todo_insumo_registrado_e_pedido_pelo_codigo():
     codigo = "\n".join(f.read_text(encoding="utf-8") for f in PACOTE.rglob("*.py"))
-    nomes = [k for k in insumos._registro() if not k.startswith("_")]
+    nomes = [k for k in insumos._registro() if not k.startswith("_") and k != "movidos"]
     sem_uso = [k for k in nomes if f'insumo("{k}")' not in codigo]
     assert not sem_uso, f"insumos registrados que ninguém pede: {sem_uso}"
+
+
+def test_o_caminho_antigo_de_um_arquivo_movido_acha_o_novo():
+    """C1 (13/12/2026): as configurações e recibos gravados citam o caminho antigo; localizar segue o mapa "movidos" de config/insumos.json."""
+    from marketdata.utils.paths import _movidos, localizar
+
+    for antigo, novo in _movidos().items():
+        assert (RAIZ / "versionado" / novo).exists(), f"destino ausente: {novo}"
+        assert not (RAIZ / "versionado" / antigo).exists(), f"o antigo ainda está no git: {antigo}"
+        for raiz in ("data", "versionado"):
+            assert localizar(f"{raiz}/{antigo}", RAIZ) == RAIZ / "versionado" / novo
+    fca = localizar("data/audits/revisao_v11_20261004/evidencias/E12_fictor_atom/fontes/fca_cia_aberta_2016.zip", RAIZ)
+    assert fca == RAIZ / "versionado/insumos/base/fca/fca_cia_aberta_2016.zip"
+    assert localizar("data/audits/nao_existe_20261213/x.csv", RAIZ) == RAIZ / "data/audits/nao_existe_20261213/x.csv"

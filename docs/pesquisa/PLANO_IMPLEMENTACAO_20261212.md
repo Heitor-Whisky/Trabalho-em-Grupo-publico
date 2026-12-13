@@ -73,7 +73,7 @@ A fase C termina quando o master só guarda código, conhecimento e dado curado,
 | C4. Teste que proíbe o pacote de citar pasta datada por caminho em texto (hoje são 25) | Opus, nuvem | C1 | Teste no CI; zero citações. **Feito em 13/12/2026:** `config/insumos.json` e `tests/test_sem_pasta_datada.py` |
 | C5. Dividir o PENDENCIAS (189 KB) em abertos por tema e feitos; reescrever as portas de entrada | Opus, nuvem | C1 | Nenhum arquivo de pendências acima de 40 KB; links conferidos. **Feito em 13/12/2026 (PR 82):** índice e 11 arquivos em `docs/pesquisa/pendencias/` |
 | C6. Arquivo morto do PC: 125 itens versionados e a `vivo_rodada4` (29,5 GB), com índice e sha256 no Drive | Opus, PC | B6, A5 | Disco do PC com folga para a rodada inteira (≥ 52 GB livres) |
-| C7. DVC ou não: decisão separada, com medição, só depois da cadeia | Opus mede, Heitor decide | B6 | Cartão respondido |
+| C7. DVC ou não: decisão separada, com medição, só depois da cadeia | Opus mede, Heitor decide | B6 | Cartão respondido. **Decidido em 13/12/2026: "Não agora, com gatilho e teste"** (`tests/test_tamanho_versionado.py`: arquivo até 50 MB, `versionado/` até 1 GB) |
 
 ### Fase D. Levar ao pacote o que ainda vive em scripts (1 a 2 dias, mais o PC)
 
