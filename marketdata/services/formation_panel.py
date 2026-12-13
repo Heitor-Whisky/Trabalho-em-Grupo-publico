@@ -45,6 +45,7 @@ from marketdata.services.b3_total_return import fill_calendar
 from marketdata.services.liquidity import year_before
 from marketdata.utils.code_identity import code_identity
 from marketdata.utils.config_files import load_config_file
+from marketdata.utils.paths import localizar
 from marketdata.utils.dates import calendar_quarter_end, calendar_quarter_ends
 from marketdata.utils.files import begin_output, compute_file_sha256, publish_output
 from marketdata.utils.paths import portable
@@ -1043,7 +1044,9 @@ def load_signal_reference_series(paths):
 def execute(config_path):
     config_path = Path(config_path).resolve()
     cfg = load_config_file(config_path)  # resolves "extends" (base configuration plus the keys that change)
-    resolve = lambda p: (config_path.parent / p).resolve()
+    # o arquivo onde ele está: o rastreado foi de data/ para versionado/ (13/12/2026) e o lido de pasta datada para versionado/insumos/ (C1); a
+    # configuração gravada continua citando o caminho antigo, e o texto dela (snapshot) segue igual nas saídas
+    resolve = lambda p: localizar((config_path.parent / p).resolve())
     out = resolve(cfg["output"])
     if (out / "manifest.json").exists():
         raise ValueError("Output exists; choose a new directory")

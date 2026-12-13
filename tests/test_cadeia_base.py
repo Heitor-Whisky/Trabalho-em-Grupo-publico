@@ -1,5 +1,6 @@
 """A cadeia da base no pacote (marketdata/cadeia_base): as funções trazidas dos scripts dão o mesmo que eles, a configuração da rodada5 monta as
 mesmas fontes curadas que o montar.py do Bloco 8, e a vigia dos insumos declarados para a etapa que abre arquivo fora da lista."""
+import importlib.machinery
 import importlib.util
 import json
 import os
@@ -16,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/cadeia_base/rodada5_base.json"
 V17_CONFIG = ROOT / "examples/prepare_didactic_panel_v17.json"
 V17_BASE = ROOT / "versionado/exports/mestrado_didatico_v17_20261030/base_principal.parquet"
+# cópias dos scripts da rodada4 e do Bloco 8 que as funções do pacote reproduzem (as pastas saíram do master em 13/12/2026, tag arquivo-pre-c1)
+REFERENCIA = ROOT / "versionado/audits/cadeia_base_20261212"
 
 
 def load_script(path: Path, name: str, extra_path: Path = None):
@@ -24,7 +27,7 @@ def load_script(path: Path, name: str, extra_path: Path = None):
     if extra_path:
         sys.path.insert(0, str(extra_path))
     try:
-        spec = importlib.util.spec_from_file_location(name, path)
+        spec = importlib.util.spec_from_file_location(name, path, loader=importlib.machinery.SourceFileLoader(name, str(path)))
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         return module
@@ -47,7 +50,7 @@ def test_column_map_equals_the_v17_and_bloco8_scripts(legado):
     cfg = json.loads(V17_CONFIG.read_text("utf8"))
     columns = list(pl.read_parquet_schema(V17_BASE))
     v17 = load_script(ROOT / "versionado/audits/didatico_v17_20261030/trava_v17.py", "trava_v17__teste", ROOT / "versionado/audits/didatico_v17_20261030")
-    b8 = load_script(ROOT / "versionado/audits/bloco8_20261126/base/trava.py", "trava_bloco8__teste")
+    b8 = load_script(REFERENCIA / "referencia_bloco8/trava.py.txt", "trava_bloco8__teste")
     assert mapa_colunas.column_map_v17(cfg, columns) == v17.column_map(cfg, columns)
     assert mapa_colunas.column_map_bloco8(cfg, columns) == b8.column_map(cfg, columns)
     assert mapa_colunas.MARKET_SOURCES == v17.MARKET_SOURCES and mapa_colunas.SUFFIXES == v17.SUFFIXES
@@ -89,7 +92,12 @@ def test_rodada5_config_builds_the_paths_the_scripts_used(at_root):
 
 def test_rodada5_flag_sources_are_the_ones_montar_gave(legado):
     """montar.py do Bloco 8 (SOURCES, CONFIG) mais os logs que controle_marcas_rodada5.flag_sources somava: o mesmo objeto."""
-    montar = load_script(ROOT / "versionado/research/base_viva_bloco8_20261126/montar.py", "montar__teste")
+    # o montar.py importa controle_camadas da pasta do Bloco 8, que saiu do master em 13/12/2026: a cópia de referência entra no lugar
+    sys.modules["controle_camadas"] = load_script(REFERENCIA / "referencia_bloco8/controle_camadas.py.txt", "controle_camadas")
+    try:
+        montar = load_script(ROOT / "versionado/research/base_viva_bloco8_20261126/montar.py", "montar__teste")
+    finally:
+        sys.modules.pop("controle_camadas", None)
     os.chdir(ROOT)  # a configuração lê a raiz do projeto (a fixture volta e desfaz os links)
     c = config.load(CONFIG)
     from marketdata.live import base
@@ -123,13 +131,14 @@ def test_plan_lists_the_steps_in_order(at_root):
 
 @pytest.fixture(scope="module")
 def r4():
-    folder = ROOT / "versionado/audits/rodada4_20261205"
+    folder = REFERENCIA / "referencia_rodada4"
     saved, path = {n: sys.modules.pop(n, None) for n in ("comum", "base_comum")}, list(sys.path)
     sys.path.insert(0, str(folder))
     try:
         out = {}
         for name in ("comum", "base_comum"):
-            spec = importlib.util.spec_from_file_location(name, folder / f"{name}.py")
+            source = folder / f"{name}.py.txt"
+            spec = importlib.util.spec_from_file_location(name, source, loader=importlib.machinery.SourceFileLoader(name, str(source)))
             module = importlib.util.module_from_spec(spec)
             sys.modules[name] = module
             spec.loader.exec_module(module)

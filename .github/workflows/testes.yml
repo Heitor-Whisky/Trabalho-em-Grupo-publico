@@ -2,9 +2,10 @@
 #
 # Filtro de caminhos (passo "Mudou código?"): commit que só traz dados não roda a suíte, com exceção do que os testes leem de versionado/ (o dado
 # que o git guarda; data/ fica fora do git desde 13/12/2026):
-# - versionado/**/*.py: scripts da cadeia importados pelos testes (test_rumo_v16, test_base_rodada3, test_rodada4), que importam outros scripts de versionado/;
+# - versionado/**/*.py e *.txt: scripts e cópias de referência que os testes carregam (test_cadeia_base: referencia_r3, referencia_rodada4, referencia_bloco8);
+# - versionado/insumos/**: os insumos que saíram de pasta datada (C1, 13/12/2026), que localizar acha pelo mapa de config/insumos.json;
 # - versionado/**/*.md: test_docs_links confere os links de todo .md versionado, inclusive os LEIA_ME de versionado/, e lê versionado/exports/README.md;
-# - os arquivos da lista CODIGO, todos de entregas preservadas: test_estimation_v17 e test_rumo_v16.
+# - os arquivos da lista CODIGO, todos de entregas preservadas: test_estimation_v17.
 # - a curadoria da auditoria de 28/11/2026 e a capitalização do Bloco 8, que test_capitalizacao_auditoria lê.
 # Teste novo que leia outro arquivo de versionado/ entra na lista CODIGO do passo "Mudou código?".
 # O job roda sempre (o master protegido exige o check pytest; com filtro no gatilho, um PR só de dados ficaria sem o check e travado). Sem
@@ -51,13 +52,11 @@ jobs:
           CODIGO = [
               "versionado/**/*.py",
               "versionado/**/*.md",
+              "versionado/**/*.txt",
+              "versionado/insumos/**",
               "versionado/audits/estimacao_v17_20261030/v17/**/*.csv",
               "versionado/audits/formacao_v17_20261030/formacao_v17.json",
-              "versionado/audits/formacao_v16_20261028/**",
-              "versionado/audits/formacao_v15_5_20261028/resultado/painel_formacao.parquet",
-              "versionado/research/round17/selecao_v12.parquet",
               "versionado/research/round19/*.parquet",
-              "versionado/research/serie_b3_v15_20261024/**",
               "versionado/audits/auditoria_20261128/curadoria_capitalizacao/*.csv",
               "versionado/audits/auditoria_20261128/documentos/*.csv",
               "versionado/research/ff3_capitalizacao_auditoria_20261128/**",
@@ -97,7 +96,7 @@ jobs:
         run: |
           python -m pip install "ruff>=0.14,<1"
           python -m ruff check --select E9 .
-          python -m ruff check --select F,E9 scripts/gerar_referencia_cli.py scripts/nova_versao.py tests/test_ui_v17.py tests/test_integracao_v17.py marketdata/cadeia_base marketdata/live/backup_drive.py marketdata/live/versao.py tests/test_versao.py tests/test_backup_drive.py tests/test_cadeia_base.py tests/test_cadeia_base_sintetica.py tests/cadeia_sintetica.py versionado/audits/cadeia_base_20261212/comparar_retrato.py
+          python -m ruff check --select F,E9 scripts/gerar_referencia_cli.py scripts/nova_versao.py tests/test_ui_v17.py tests/test_integracao_v17.py marketdata/cadeia_base marketdata/live/backup_drive.py marketdata/live/versao.py marketdata/validation/stress_controls.py tests/test_stress_controls.py tests/test_versao.py tests/test_backup_drive.py tests/test_cadeia_base.py tests/test_cadeia_base_sintetica.py tests/cadeia_sintetica.py versionado/audits/cadeia_base_20261212/comparar_retrato.py
       - name: Testes
         if: steps.filtro.outputs.codigo == 'sim'
         run: python -m pytest -q

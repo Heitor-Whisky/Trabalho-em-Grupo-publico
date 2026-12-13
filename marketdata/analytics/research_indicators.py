@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import date,timedelta
 from marketdata.analytics.normalized_dimensions import comparison_scale
 from marketdata.analytics.account_labels import label_matches
-from marketdata.analytics.disclosed_values import PROOFS
+from marketdata.analytics.disclosed_values import PROOFS, older_than_statements
 
 
 
@@ -211,12 +211,16 @@ class ResearchIndicators(AdvancedIndicators):
         if not tolerance.is_finite() or not 0<=tolerance<Decimal('0.5'):raise ValueError('Invalid disclosed EBITDA judge tolerance')
         start=(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat() if ttm else quarter_start(end)
         disclosed=catalog.for_period(self.engine.observation['company_id'],getattr(self.engine,'consolidated',True),start,end,
-            self.engine.cutoff,self.engine.breaks,measure=policy.get('measure','ebitda_disclosed'),proofs=policy.get('accepted_proofs'))
+            self.engine.cutoff,self.engine.breaks,measure=policy.get('measure','ebitda_disclosed'),proofs=policy.get('accepted_proofs'),
+            latest_only=self._restated_view())
         if disclosed is None:return None
         blocked=unavailable('known_DVA_DFC_scope_divergence',[dda,dfc,rou])
         if disclosed.value is None:return 'none',unavailable('disclosed_EBITDA_judge_unusable',[blocked,disclosed])
         ebit=self.component('ebit',end,ttm)
         if ebit.value is None:return None
+        if self._restated_view():
+            disclosed=older_than_statements(disclosed,self._filed([ebit,dda,dfc]))
+            if disclosed.value is None:return 'none',unavailable('disclosed_EBITDA_judge_unusable',[blocked,disclosed])
         limit=tolerance*abs(disclosed.value)
         distance={side:abs(ebit.value+cell.value-disclosed.value) for side,cell in (('DVA',dda),('DFC',dfc))}
         fits=[side for side,d in distance.items() if d<=limit]
@@ -501,7 +505,10 @@ class ResearchIndicators(AdvancedIndicators):
         for suffix,ttm in [('quarter',False),('ttm',True)]:
             start=(date.fromisoformat(quarter_end(end,-4))+timedelta(days=1)).isoformat() if ttm else quarter_start(end)
             disclosed=catalog.for_period(observation['company_id'],getattr(self.engine,'consolidated',True),start,end,self.engine.cutoff,
-                self.engine.breaks,measure='ebitda_disclosed',proofs=proofs)
+                self.engine.breaks,measure='ebitda_disclosed',proofs=proofs,latest_only=self._restated_view())
+            if disclosed is not None and self._restated_view():
+                # researcher, card of 13/12/2026: the most recent release, unless the statements read were filed after it
+                disclosed=older_than_statements(disclosed,self._filed([self.component(c,end,ttm) for c in ('ebit','dda_dva','dda_dfc_candidate')]))
             if disclosed is not None:
                 if out['ebitda_disclosed_'+suffix].value is not None:raise ValueError('Disclosed EBITDA must not overwrite an existing value')
                 out['ebitda_disclosed_'+suffix]=disclosed
@@ -525,6 +532,16 @@ class ResearchIndicators(AdvancedIndicators):
                 cell=calculated
             cell.calculation=dict(cell.calculation,ebitda_last_resort=record)
             out['ebitda_'+suffix]=cell
+
+    def _restated_view(self):
+        """The as-restated variant (KnowledgeQuarters.latest_known): no document pinned, the newest filing of each window wins."""
+        return bool(getattr(self.engine,'latest_known',False))
+
+    def _filed(self,cells):
+        """(filing_date, filing_version) of the rows the cells read (their origins), None for an origin not found, for older_than_statements."""
+        rows=getattr(self.engine,'history_by_origin',None) or {r['canonical_id']:r for r in self.engine.rows}
+        return [(rows[o].get('filing_date'),rows[o].get('filing_version')) if o in rows else None
+                for c in cells if c is not None and c.value is not None for o in c.origins]
 
     def _estimated_after_disclosed(self,out):
         """Order calculated, disclosed, estimated in ebitda_estimated_<quarter|ttm> (researcher, 08/12/2026): where ebitda_<suffix> took the

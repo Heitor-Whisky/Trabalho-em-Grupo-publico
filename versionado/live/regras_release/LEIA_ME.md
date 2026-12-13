@@ -26,3 +26,12 @@ As regras de 08 e 09/12 mudam os mesmos nomes (`*_ttm`), e o recibo tem de conta
 - `ebitda_divulgado_20261208.json`: só traz a entrada do dicionário de `ebitda_disclosed_ttm_restated` (`dicionario_ebitda_divulgado_20261208.csv`), coluna criada pelo último recurso do EBITDA divulgado de 08/12.
 
 Montagem de ensaio da rodada5 com os oito arquivos (`--so-montar`, R5e): passa todas as travas; recibo por regra em [pc/parte_r5e](../../audits/conferencia_20261209/pc/parte_r5e/LEIA_ME.md).
+
+## Veículo com ativo anterior zero ou ausente (13/12/2026)
+
+- `veiculo_20261213.json`: a regra `veiculo_20261213` de `versionado/live/veiculo.json` (achado 7 da auditoria de 08/12/2026; dois cartões de 13/12/2026: ativo anterior zero dispara, e sem ativo anterior vale o balanço próprio mais antigo da janela de doze meses conhecido no corte). Mesmas variáveis, colunas e derivadas de `veiculo_20261208_marcas.json`, com a marca da versão nova; a publicação seguinte passa esta no lugar daquela.
+- `veiculo_20261213b.json`: a regra `veiculo_20261213b` (terceiro cartão de 13/12/2026, "Só zero confirmado conta"): o ativo anterior zero só dispara confirmado pelo balanço próprio do ano anterior; se der valor, vale esse valor; sem ele, o balanço mais antigo da janela. Mesmas variáveis e colunas de `veiculo_20261213.json`, com a marca da versão nova e as bases novas da evidência; a publicação seguinte passa esta no lugar daquela.
+
+## Conflito de rotas decidido pelo documento seguinte (13/12/2026)
+
+- `conflito_rotas_desempate_20261213.json`: a regra `conflito_rotas_desempate_20261213` de `versionado/live/conflito_rotas_desempate.json` (cartão de 13/12/2026, "O documento seguinte desempata"). Só na visão reapresentada: onde a rota acumulada e a soma dos trimestres discordam, vale o lado que o ITR seguinte independente confirma a 5%; sem confirmação, fica a acumulada. Mesmas variáveis e derivadas de `conflito_rotas_20261208.json`, só as colunas `*_restated`, com as marcas da regra nova.

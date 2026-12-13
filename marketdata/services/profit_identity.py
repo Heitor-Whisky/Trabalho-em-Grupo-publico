@@ -109,7 +109,16 @@ def candidates(row, end):
         out['S'] = (Decimal(accepted['value_decimal']), sorted({x for p in accepted.get('components') or [] for x in p.get('canonical_components') or []}))
     if row.get('formula') == ROUTE_NAMES['S'] and row.get('value') is not None:
         out['S'] = (_decimal(row), sorted(row.get('canonical_components') or []))
+    if by_next_document(row):
+        out.pop('A', None)  # the accumulated route a later document contradicted (decision of 13/12/2026) is not a candidate of the cell
     return out
+
+
+def by_next_document(row):
+    """The cell the later document gave to the sum of the accepted quarters (route conflict in the restated view, decision of 13/12/2026)."""
+    from marketdata.services.accepted_quarters import NEXT_DOCUMENT_SUM
+    return (row.get('value') is not None and row.get('formula') == ROUTE_NAMES['S']
+            and NEXT_DOCUMENT_SUM in (row.get('calculation_warnings') or []))
 
 
 def _note(row, info):

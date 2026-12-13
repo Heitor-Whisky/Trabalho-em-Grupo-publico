@@ -179,6 +179,7 @@ Só confere; nenhum dado muda. Grava `qualidade.json` e as tabelas dos casos em 
 | `--controles` | não |  | Reviewed account controls (Parquet with treatment_timeline) |
 | `--lacunas` | não |  | Gap cells of the panel (celulas.parquet) |
 | `--ff3` | não |  | Daily returns of the Fama-French project (third source of the returns) |
+| `--causas` | não |  | Causes registry of the stress controls (default: versionado/live/causas_controles_estresse.json) |
 | `--exigir` | não |  | Exit with an error when a check fails |
 
 ### `estimate`

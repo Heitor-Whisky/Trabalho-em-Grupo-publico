@@ -30,3 +30,9 @@ Nenhuma aberta. A **B5** (rota acumulada do documento corrente, `route_disagreem
 30/10/2026: no piloto da v15, a rota bateu com o reapresentado em 8 de 81 células (a v14.1 em 55; evidência em
 `versionado/audits/v15_20261024/piloto/b5_guarda_comparativo.json`). As 1.503 células de TTM com rotas divergentes ficam com a soma aceita;
 a v17 acrescenta marca e cenário e corrige a documentação.
+
+## Estrutura (fase C, 13/12/2026)
+
+- **Mercado vivo sem script de rodada antiga.** A tarefa C1 tirou do master os scripts do Bloco 8 (`versionado/audits/bloco8_20261126`, na tag `arquivo-pre-c1`). A base e a formação já saem do comando `cadeia-base`; a fila de curadoria do mercado (`formacao/fila.py`), a sobreposição (`sobreposicao.py`) e a prova da extensão (`prova_extensao.py`) não estão no pacote. Entram na fase D, antes da rodada inteira nova.
+- **Catálogo da v17.** `ENTREGA_FINAL/catalogo.json` cita insumos da v15 e da v16 que saíram do master (C1). O catálogo é registro da v17; a reprodução exata vem da tag `v17-final`, e `scripts/verificar_clone.py` lista esses insumos como ausentes num clone do master.
+- **A cadeia-base não pega o `pesado.lock`.** Achado na prova do C1 no PC (13/12/2026): o preflight só confere que o lock não existe; as etapas pesadas da cadeia (formação, base, recontagem) não o criam, então outra rodada pesada poderia começar no meio. Fase D: a cadeia segura o lock enquanto roda uma etapa pesada.

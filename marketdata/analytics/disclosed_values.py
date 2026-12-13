@@ -1,6 +1,7 @@
 """Exact-period externally reported measures. Never coalesce into calculated ones."""
 from datetime import date, timedelta
 from decimal import Decimal
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -49,7 +50,10 @@ class DisclosedValues:
                 if hashlib.file_digest(f,'sha256').hexdigest()!=r['source']['sha256']:
                     raise ValueError('Disclosed source hash mismatch')
             self.source_paths.append(p)
-        self.digest=hashlib.sha256(json.dumps(c,sort_keys=True).encode()).hexdigest()
+        # Identity of the catalog (audit of 08/12/2026, finding 8): what it says, not where its PDFs sit on this machine. The file is
+        # proven by source.sha256 above; source.local_file stays out of the digest and of the lineage, so the same catalog in another folder
+        # or on another computer gives the same digest and the same cells.
+        self.digest=hashlib.sha256(json.dumps(_portable(c),sort_keys=True).encode()).hexdigest()
 
     @classmethod
     def load(cls,path):
@@ -72,38 +76,86 @@ class DisclosedValues:
                 reasons=set()
                 if any(r['status']!='validated' for r in rows):reasons.add('external_disclosure_not_validated')
                 if any(start<b<=end for b in engine.breaks):reasons.add('external_accounting_break_crossed')
-                values={Decimal(str(r['value_original']))*Decimal(str(r['factor_to_brl'])) for r in rows}
-                if len(values)!=1 or len({r['definition'] for r in rows})!=1:reasons.add('conflicting_external_disclosures')
-                out[name]=Cell(None if reasons else next(iter(values)),reasons,
+                value,rounding=_agreed_value(rows)  # the same tolerance as for_period (researcher, 08/12/2026)
+                if value is None or len({r['definition'] for r in rows})!=1:reasons.add('conflicting_external_disclosures')
+                out[name]=Cell(None if reasons else value,reasons,
                     {'disclosed:'+r['id'] for r in rows},formula='externally_disclosed_exact_period',
                     calculation={'method':'externally_disclosed_exact_period','catalog_version':self.catalog['version'],
-                        'catalog_sha256':self.digest,'sources':rows,'document':obs['document_key'],
-                        'period_start':start,'period_end':end,'no_roll_forward_or_mixed_definitions':True})
+                        'catalog_sha256':self.digest,'sources':[_portable_record(r) for r in rows],'document':obs['document_key'],
+                        'period_start':start,'period_end':end,'no_roll_forward_or_mixed_definitions':True}|({'rounding_agreement':rounding} if rounding else {}))
         return out
 
-    def for_period(self,company_id,consolidated,start,end,cutoff,breaks=(),measure='ebitda_disclosed',proofs=None):
+    def for_period(self,company_id,consolidated,start,end,cutoff,breaks=(),measure='ebitda_disclosed',proofs=None,latest_only=False):
         """The value disclosed for exactly [start, end], known at cutoff, whatever document carried it (a release is not the
         observation's document). None when there is no record; otherwise a Cell that is empty, with the reasons, when the records
-        are not validated, carry a proof outside ``proofs``, cross an accounting break or disagree."""
+        are not validated, carry a proof outside ``proofs``, cross an accounting break or disagree.
+        ``latest_only`` (the as-restated view; researcher, card of 13/12/2026, "O mais recente, se não for anterior"): only the records
+        of the most recent available_date known at cutoff count, so a later release that restates the figure replaces the earlier one;
+        the caller then checks the statements it reads against that date (older_than_statements)."""
         rows=[r for r in self.catalog['records'] if r['company_id']==company_id and r['consolidated']==consolidated
               and r['measure']==measure and r['period_start']==start and r['period_end']==end
               and cutoff and r['available_date']<=cutoff]
         if not rows:
             return None
+        if latest_only:
+            newest=max(r['available_date'] for r in rows)
+            rows=[r for r in rows if r['available_date']==newest]
         reasons=set()
         if any(r['status']!='validated' for r in rows):reasons.add('external_disclosure_not_validated')
         if proofs is not None and any(r.get('proof') not in proofs for r in rows):reasons.add('external_disclosure_proof_not_accepted')
         if any(start<b<=end for b in breaks):reasons.add('external_accounting_break_crossed')
         value,rounding=_agreed_value(rows)
-        if value is None:reasons.add('conflicting_external_disclosures')
+        if value is None or len({r['definition'] for r in rows})!=1:reasons.add('conflicting_external_disclosures')  # as for_observation
         return Cell(None if reasons else value,reasons,{'disclosed:'+r['id'] for r in rows},
             formula='externally_disclosed_exact_period',
             calculation={'method':'externally_disclosed_exact_period','catalog_version':self.catalog['version'],
-                'catalog_sha256':self.digest,'sources':rows,'document':';'.join(sorted({r['document_key'] for r in rows})),
-                'period_start':start,'period_end':end,'cutoff':cutoff}|({'rounding_agreement':rounding} if rounding else {}))
+                'catalog_sha256':self.digest,'sources':[_portable_record(r) for r in rows],'document':';'.join(sorted({r['document_key'] for r in rows})),
+                'period_start':start,'period_end':end,'cutoff':cutoff,'available_date':max(r['available_date'] for r in rows)}
+                |({'rounding_agreement':rounding} if rounding else {})|({'latest_only':True} if latest_only else {}))
+
+
+RESTATED_OLDER_REASON='disclosed_EBITDA_older_than_statements_read_in_restated_view'
+RESTATED_UNCHECKED_REASON='disclosed_EBITDA_statement_dates_unknown_in_restated_view'
+
+
+def older_than_statements(disclosed,filed):
+    """In the as-restated view (researcher, card of 13/12/2026, "O mais recente, se não for anterior"): the disclosed value is the most
+    recent record known at the cutoff, unless the statements the cell reads were restated after it. ``filed``: (filing_date,
+    filing_version) of the rows read (EBIT, D&A), or None for a row whose origin was not found. A row of a restatement (version above 1)
+    filed after the record's available_date means the release and the statements may be on different bases: the disclosed cell becomes
+    empty with RESTATED_OLDER_REASON. A first version filed after the release does not count (a release often precedes the DFP by days;
+    independent review of PR 88, N1). A row read whose origin or date is not found makes the cell empty with RESTATED_UNCHECKED_REASON; a
+    row without version counts as a restatement. With nothing read (no EBIT nor D&A with value) there is nothing to mix, and the record stands."""
+    if disclosed is None or disclosed.value is None:
+        return disclosed
+    filed=list(filed)
+    reason,extra=None,{}
+    if any(x is None or not x[0] for x in filed):
+        reason=RESTATED_UNCHECKED_REASON  # one row read without a date: the check cannot be done
+    else:
+        # a row without version counts as a restatement (the safe side)
+        later=[str(f)[:10] for f,v in filed if (v is None or int(v)>1) and str(f)[:10]>disclosed.calculation['available_date'][:10]]
+        if later:
+            reason,extra=RESTATED_OLDER_REASON,{'restatement_filed_after_release':max(later)}
+    if reason is None:
+        return disclosed
+    cell=deepcopy(disclosed)
+    cell.value=None
+    cell.reasons=set(cell.reasons)|{reason}
+    cell.calculation=dict(cell.calculation,**extra)
+    return cell
 
 
 ROUNDING_TOLERANCE=Decimal('0.005')
+
+
+def _portable_record(r):
+    """A record without source.local_file, the path of the PDF on the machine that built the catalog."""
+    return r|{'source':{k:v for k,v in r['source'].items() if k!='local_file'}} if isinstance(r.get('source'),dict) else r
+
+
+def _portable(catalog):
+    return catalog|{'records':[_portable_record(r) for r in catalog.get('records',[])]}
 
 
 def _agreed_value(rows):

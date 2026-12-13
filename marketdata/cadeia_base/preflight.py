@@ -70,8 +70,8 @@ def main(c, retomar: bool = False):
     layer_ok = layers["tudo_ok"] and all(layer_now[n] == layers["sha256"][n] for n in LAYER_OUTPUTS)
     checks.update([check(f"camadas_{c.PREVIOUS}", layer_ok, sha256=layer_now)])
     stages = {s["name"]: s["accounts"] for s in read_json(c.RUN_PIT)["stages"]}
-    needed = [c.TRAIL, c.RUN_PIT, c.RUN_RESTATED, Path(read_json(c.RUN_RESTATED)["documents"]), c.LINEAGE_CONFIG, *c.curated_files(), c.CHANGES, c.DOCUMENTS,
-              c.LINEAGE, c.PUBLICATION / "fontes_mudadas.parquet", *[Path(stages[s]) for s in STAGES if s in stages]]
+    needed = [c.TRAIL, c.RUN_PIT, c.RUN_RESTATED, c.path(read_json(c.RUN_RESTATED)["documents"]), c.LINEAGE_CONFIG, *c.curated_files(), c.CHANGES, c.DOCUMENTS,
+              c.LINEAGE, c.PUBLICATION / "fontes_mudadas.parquet", *[c.path(stages[s]) for s in STAGES if s in stages]]
     missing = [str(p) for p in needed if not Path(p).exists()] + [s for s in STAGES if s not in stages]
     checks.update([check("insumos", not missing, ausentes=missing)])
     free = free_gb(c.ENGINE)
