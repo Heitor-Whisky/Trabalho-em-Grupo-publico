@@ -16,7 +16,7 @@ Windows, Python em `C:/Users/hcarr/anaconda3/envs/P314/python.exe`. Defina `MKL_
 
 ## Regras
 
-- **A v17 é a âncora.** Arquivo listado em `manifest.json` de uma entrega nunca muda. Entrega preservada não é editada: errata vai em `docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md`.
+- **A v17 é a âncora.** Arquivo listado em `manifest.json` de uma entrega nunca muda. Entrega preservada não é editada: errata vai no arquivo do tema em `docs/pesquisa/pendencias/` (índice em `docs/pesquisa/PENDENCIAS_PROXIMA_VERSAO.md`, nenhum acima de 40 KB).
 - **Identidade da rodada é o fecho de imports** (`marketdata/utils/code_identity.py`), não a pasta. `marketdata/api.py`, `update_service.py` e `marketdata/__init__.py` estão dentro do fecho: confira com `import_closure` antes de editar. `marketdata/fundamentals`, `marketdata/live` e `cli.py` estão fora. A reprodução exata da v17 vem da tag `v17-final`.
 - **`data/` é só local e `versionado/` é o que o git guarda** (desde 13/12/2026; `docs/operacao/VERSIONADO.md`): mesma estrutura de pastas; numa pasta mista o arquivo rastreado está em `versionado/` e o resto em `data/`. O código acha cada arquivo por `marketdata.utils.paths.localizar`; saída nova vai para `data/`, nunca para `versionado/`. `test_docs_links.py` confere links contra `git ls-files`, então adicione antes de rodar a suíte.
 - **Uma rodada pesada por vez.** Não rode testes durante uma rodada: o vigia de memória mata processos. Rodadas ficam em `C:/motor_execucoes`, porque o OneDrive trava arquivos.
