@@ -13,13 +13,14 @@ from marketdata.live import release, versao
 ROOT = Path(__file__).resolve().parents[1]
 PANEL = dict.fromkeys(versao.PANEL_PARTS, "a")
 BASE = dict.fromkeys(versao.BASE_PARTS, "b")
+MARKET = {"codigo_do_mercado": "m"}
 
 
 def _versions(**extra):
     """v17 (1.0), um painel 2.0 e a base que o completa."""
     versions = {ANCHOR: versao.ANCHOR_VERSION,
-                "p2": {"numero": "2.0", "x": 2, "y": 0, "completa": False, "anterior": ANCHOR, "metodo": PANEL},
-                "b2": {"numero": "2.0", "x": 2, "y": 0, "completa": True, "anterior": "p2", "metodo": PANEL | BASE}}
+                "p2": {"numero": "2.0", "x": 2, "y": 0, "completa": False, "anterior": ANCHOR, "metodo": PANEL | MARKET},
+                "b2": {"numero": "2.0", "x": 2, "y": 0, "completa": True, "anterior": "p2", "metodo": PANEL | MARKET | BASE}}
     return versions | extra
 
 
@@ -51,8 +52,10 @@ def test_a_second_base_on_a_complete_version_and_a_new_market():
     v = _versions()
     assert versao.next_version(v, "b2", "base", BASE)["numero"] == "2.1"
     assert versao.next_version(v, "b2", "base", BASE | {"configuracao_da_base": "w"})["numero"] == "3.0"
-    market = versao.next_version(v, "b2", "mercado", {})
-    assert (market["numero"], market["completa"]) == ("2.1", False) and market["metodo"] == PANEL
+    market = versao.next_version(v, "b2", "mercado", MARKET)
+    assert (market["numero"], market["completa"]) == ("2.1", False) and market["metodo"] == PANEL | MARKET
+    recoded = versao.next_version(v, "b2", "mercado", {"codigo_do_mercado": "outro"})  # the code that builds the symbols changed: method (M4)
+    assert recoded["numero"] == "3.0" and recoded["motivo"] == ["codigo_do_mercado: mudou"]
     with pytest.raises(versao.VersionError, match="sem versão|não tem versão"):
         versao.next_version(v, "solta", "painel", PANEL)
 
@@ -71,19 +74,65 @@ def test_the_panel_method_reads_the_shared_signature_without_the_cutoff_and_with
     assert versao.panel_method(tmp_path / "sem_rodada", tmp_path, code={})["assinatura_compartilhada"] is None
 
 
-def test_the_base_method_leaves_out_paths(tmp_path):
+def test_the_base_method_leaves_out_paths_and_reads_the_lineage_and_the_formations(tmp_path):
     for name, folder in (("a", "x"), ("b", "y")):
         (tmp_path / name).mkdir()
-        (tmp_path / name / "config_used.json").write_text(json.dumps({"inputs": {"panel": f"C:/{folder}/p.parquet"}, "output": folder, "horizon_months": 3}), encoding="utf8")
+        (tmp_path / name / "config_used.json").write_text(json.dumps({"inputs": {"panel": f"C:/{folder}/p.parquet"}, "output": folder, "horizon_months": 3,
+                                                                       "ambiguous_references": [{"source": f"C:\\{folder}\\a.csv"}]}), encoding="utf8")
     assert versao.base_method(tmp_path / "a") == versao.base_method(tmp_path / "b")
-    chain = tmp_path / "cadeia.json"
-    chain.write_text(json.dumps({"rotulo": "r9", "trava": {"so_elegibilidade": "aceitar"}, "fontes_marcas": {"fixed": "x.csv"}}), encoding="utf8")
-    other = tmp_path / "cadeia2.json"
-    other.write_text(json.dumps({"rotulo": "r10", "trava": {"so_elegibilidade": "aceitar"}, "fontes_marcas": {"fixed": "z.csv"}}), encoding="utf8")
-    assert versao.base_method(tmp_path / "a", chain)["cadeia"] == versao.base_method(tmp_path / "a", other)["cadeia"]  # labels and file names are not method
-    other.write_text(json.dumps({"rotulo": "r10", "trava": {"so_elegibilidade": "recusar"}, "fontes_marcas": {"fixed": "z.csv"}}), encoding="utf8")
-    assert versao.base_method(tmp_path / "a", chain)["cadeia"] != versao.base_method(tmp_path / "a", other)["cadeia"]
+    assert "marketdata.services.formation_panel" in versao.BASE_CODE and "marketdata.services.liquidity" in versao.BASE_CODE  # A2: the formation is method
+    def chain(name, label, trava="aceitar", window=9, staging="s1"):
+        for run in ("A", "B"):
+            folder = tmp_path / staging / "formacao" / run
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "formacao.json").write_text(json.dumps({"panel": f"{tmp_path}/{staging}/p.parquet", "liquidity_window_months": window}), encoding="utf8")
+        (tmp_path / "linhagem.json").write_text(json.dumps({"method_version": "didactic-panel-17"}), encoding="utf8")
+        path = tmp_path / name
+        path.write_text(json.dumps({"rotulo": label, "staging": str(tmp_path / staging), "configuracao_da_linhagem": str(tmp_path / "linhagem.json"),
+                                    "trava": {"so_elegibilidade": trava}, "fontes_marcas": {"fixed": f"{label}.csv"}}), encoding="utf8")
+        return versao.base_method(tmp_path / "a", path, tmp_path)["cadeia"]
+    first = chain("c1.json", "r9")
+    assert first is not None and first == chain("c2.json", "r10", staging="s2")  # labels, staging folders and file names are not method
+    assert chain("c3.json", "r10", trava="recusar") != first
+    assert chain("c4.json", "r10", window=11) != first  # a formation that changes the liquidity window changes the method (A2)
+    (tmp_path / "s1/formacao/B/formacao.json").unlink()
+    assert versao.base_method(tmp_path / "a", tmp_path / "c1.json", tmp_path)["cadeia"] is None  # a formation that cannot be read: unknown
     assert versao.base_method(tmp_path / "a")["cadeia"] is None
+
+
+def test_the_contract_rules_are_in_the_panel_method(tmp_path):
+    """A1: the contract rules go to contracts in the run folder, which the shared signature does not read; their content and versions are method."""
+    work = tmp_path / "vivo_r"
+    work.mkdir()
+    (work / "assinatura_compartilhada.json").write_text(json.dumps({"arquivos": {}, "configuracoes": "c", "codigo": {}}), encoding="utf8")
+    def method(rules, versions):
+        preparo = {"regras_vivas": rules, "quebras_receita": {"quebras": 240, "contratos": {"dependency_contract_integracao_v17.json":
+                   {"variaveis": ["revenue_quarter"], "entradas": 480, "sha256": "x", **versions}}}, "regras_de_contrato": {"ligadas": ["rota_dre"]}}
+        (work / "preparo.json").write_text(json.dumps(preparo), encoding="utf8")
+        return versao.panel_method(work, tmp_path, code={})
+    base = method({"versionado/live/rota_dre.json": "t1"}, {"rota_dre": "rota_dre_20261208"})
+    assert base == method({"versionado/live/rota_dre.json": "t1"}, {"rota_dre": "rota_dre_20261208"})
+    assert method({"versionado/live/rota_dre.json": "t2"}, {"rota_dre": "rota_dre_20261208"})["regras_de_contrato"] != base["regras_de_contrato"]  # tolerance edited
+    assert method({"versionado/live/rota_dre.json": "t1"}, {"rota_dre": "rota_dre_20261215"})["regras_de_contrato"] != base["regras_de_contrato"]
+    assert set(versao.RULE_FILES) >= {"versionado/live/veiculo.json", "versionado/live/capex_obra_concessao.json", "versionado/live/acumulado_contraditado.json"}
+    # the counts of the breaks and the contract's sha256 depend on the documents: not method
+    method({"versionado/live/rota_dre.json": "t1"}, {"rota_dre": "rota_dre_20261208"})
+    preparo = json.loads((work / "preparo.json").read_text("utf8"))
+    preparo["quebras_receita"]["contratos"]["dependency_contract_integracao_v17.json"] |= {"entradas": 999, "sha256": "y"}
+    (work / "preparo.json").write_text(json.dumps(preparo), encoding="utf8")
+    assert versao.panel_method(work, tmp_path, code={})["regras_de_contrato"] == base["regras_de_contrato"]
+
+
+def test_a_second_base_on_the_same_panel_never_repeats_a_complete_number_and_the_reader_refuses_an_ambiguous_one(tmp_path):
+    v = _versions(p21={"numero": "2.1", "x": 2, "y": 1, "completa": False, "anterior": "b2", "metodo": PANEL | MARKET})
+    v["b21"] = versao.next_version(v, "p21", "base", BASE)
+    assert v["b21"]["numero"] == "2.1"
+    again = versao.next_version(v, "p21", "base", BASE)
+    assert again["numero"] == "2.2" and again["completa"]  # M2: same method, Y
+    assert versao.next_version(v, "p21", "base", BASE | {"cadeia": "nova"})["numero"] == "3.0"
+    with pytest.raises(versao.VersionError, match="ambígua"):
+        versao.find({**v, "outra": {**v["b21"]}}, "2.1")
+    assert versao.find(v, "Base 2.1") == "b21" and versao.find(v, "rodada9") is None
 
 
 def test_the_registry_numbers_every_live_release_and_matches_the_decision():
@@ -92,9 +141,11 @@ def test_the_registry_numbers_every_live_release_and_matches_the_decision():
     assert {k: (e["numero"], e["completa"]) for k, e in entries.items()} == {"rodada4": ("2.0", False), "rodada4_base": ("2.0", True),
                                                                            "rodada5": ("3.0", False), "rodada5_base": ("3.0", True)}
     assert all(re.fullmatch(r"[0-9a-f]{40}", e["commit"]) for e in entries.values())
+    assert entries["rodada5_base"]["commit_da_cadeia"].startswith("bed99965")  # M1: the chain of the rodada5_base ran from the private worktree
     catalog = {"latest": "rodada5_base", "releases": dict.fromkeys(entries, {})}
     out = versao.reclassify(catalog, entries, {"rodada5": PANEL})
     assert out["rodada5"]["tag"] == "base-3.0-painel" and out["rodada5_base"]["tag"] == "base-3.0" and out["rodada5"]["metodo"] == PANEL
+    assert out["rodada5_base"]["repositorio_da_cadeia"] == "Heitor-Whisky/Trabalho-em-Grupo"
     with pytest.raises(versao.VersionError, match="sem versão no registro"):
         versao.reclassify({"releases": {**catalog["releases"], "rodada6": {}}}, entries, {})
     with pytest.raises(versao.VersionError, match="mesma versão"):
@@ -138,7 +189,9 @@ def test_the_tag_goes_on_the_registered_commit_and_refuses_a_dirty_checkout_or_a
     _git(tmp_path, "add", "a.txt")
     _git(tmp_path, "commit", "-q", "-m", "um")
     first = _git(tmp_path, "rev-parse", "HEAD")
-    version = {"numero": "3.0", "completa": True, "tag": "base-3.0", "commit": first, "motivo": ["teste"]}
+    version = {"numero": "3.0", "completa": True, "tag": "base-3.0", "commit": first, "motivo": ["teste"], "checkout_limpo": True}
+    with pytest.raises(versao.VersionError, match="registrada com mudança local"):
+        versao.tag(version | {"checkout_limpo": False}, "r", tmp_path)
     with pytest.raises(versao.VersionError, match="mudança local"):
         versao.tag(version, "r", tmp_path, state={"commit": first, "limpo": False})
     made = versao.tag(version, "r", tmp_path)

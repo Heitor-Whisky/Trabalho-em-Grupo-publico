@@ -259,7 +259,8 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
         shutil.rmtree(run.work / "trabalho")
     if revenue_breaks:
         receipt["quebras_receita"] = _vintage_breaks(run, inputs)
-    receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded, "trava_regras_curadas": curated_rules_guard(run)}
+    receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded, "trava_regras_curadas": curated_rules_guard(run),
+                "codigo_vivo": _live_code(), "regras_vivas": _live_rules(run.root)}
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
 
@@ -368,6 +369,8 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     if unread:
         raise ValueError(f"arquivo trocado que nenhuma configuração lê: {unread}")
     receipt["trava_regras_curadas"] = curated_rules_guard(run)
+    receipt["codigo_vivo"] = _live_code()
+    receipt["regras_vivas"] = _live_rules(run.root)
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
 
@@ -1277,6 +1280,21 @@ def disclosed_ebitda(args) -> dict:
                                      nao_civil=args.exercicio_nao_civil)
 
 
+def _live_code() -> str:
+    """The identity of the code that prepares and publishes (marketdata/live), recorded at preparation: the version compares it with the code at publication
+    (marketdata/live/versao.py)."""
+    from marketdata.live import versao
+
+    return versao.live_code()
+
+
+def _live_rules(root: Path) -> dict:
+    """The sha256 of the contract rule files as the preparation read them (marketdata/live/versao.py, RULE_FILES)."""
+    from marketdata.live import versao
+
+    return versao.live_rules(root)
+
+
 def version(args) -> dict:
     """atualizar versao: a versão Base X.Y de uma release do catálogo (marketdata/live/versao.py). Com --reclassificar (rótulo todas), as releases
     anteriores ao esquema recebem as versões do registro curado; com --marcar, a tag git da versão no commit registrado."""
@@ -1313,7 +1331,7 @@ def reclassify_versions(root: Path, catalog: dict) -> dict:
         receipt = json.loads((root / release.LIVE / label / release.RELEASE_FILE).read_text("utf8"))
         work = Run(receipt["rodada"], root).work if receipt.get("rodada") and not Path(str(receipt["rodada"])).is_absolute() else Path(str(receipt.get("rodada") or ""))
         method = versao.panel_method(work, root, code={}) if work.is_dir() else {p: None for p in versao.PANEL_PARTS}
-        method["codigo_do_motor_vivo"] = None
+        method |= {"codigo_do_motor_vivo": None, "regras_de_contrato": None}  # the code and the contract rules of that time are not known now
         if receipt.get("base"):
             method |= versao.base_method(root / receipt["base"]["pasta"]) | {"codigo_da_base": None, "cadeia": None}
         methods[label] = method

@@ -101,19 +101,26 @@ def _catalog(root: Path) -> dict:
     return json.loads(catalog.read_text("utf8")) if catalog.exists() else {}
 
 
-def by_version(name: str, root: Optional[Path] = None) -> Optional[str]:
-    """The release name of a version number (3.0, base-3.0, Base 3.0): the complete one (panel and base). None when ``name`` is not a number."""
+def by_version_in(versions: dict, name: str) -> Optional[str]:
+    """The release name of a version number (3.0, base-3.0, Base 3.0) among ``versions`` (the catalog's): the complete one (panel and base).
+    None when ``name`` is not a number; an error when no complete release, or more than one, has it."""
     match = VERSION_NAME.match(name.strip().replace(" ", "-"))
     if not match:
         return None
     number = f"{int(match.group(1))}.{int(match.group(2))}"
     if number == ANCHOR_NUMBER:
         return ANCHOR
-    versions = _catalog(Path(root) if root else project_root()).get("versoes") or {}
-    found = [label for label, v in versions.items() if v.get("numero") == number and v.get("completa")]
+    found = [label for label, v in versions.items() if label != ANCHOR and v.get("numero") == number and v.get("completa")]
     if not found:
         raise ReleaseError(f"nenhuma release completa com a versão Base {number}")
+    if len(found) > 1:
+        raise ReleaseError(f"versão Base {number} ambígua no catálogo: {found}")
     return found[0]
+
+
+def by_version(name: str, root: Optional[Path] = None) -> Optional[str]:
+    """by_version_in over the live catalog."""
+    return by_version_in(_catalog(Path(root) if root else project_root()).get("versoes") or {}, name)
 
 
 def release_version(name: str = ANCHOR, root: Optional[Path] = None) -> Optional[dict]:

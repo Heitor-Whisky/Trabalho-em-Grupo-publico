@@ -583,7 +583,7 @@ def build_with_market(label: str, market: Path, after: str = "latest", root: Opt
                 "mercado": files, "mercado_de": market_folder.resolve().relative_to(root.resolve()).as_posix(),
                 "orientacao_do_mercado": (f"Os símbolos da leitura (instrumentos, janelas de ticker e datas dos símbolos) vêm de {market_folder.name}, não da v17; a frase do guia sobre o "
                                           "mercado, copiada do release anterior, vale só para os preços e as sucessões da formação.")}
-    receipt["versao"] = release_version(root, name, "mercado", {})
+    receipt["versao"] = release_version(root, name, "mercado", {"codigo_do_mercado": versao.digest({m: versao.code_identity(m) for m in versao.MARKET_CODE})})
     _write_release_file(staging, receipt, absolute=True)
     return receipt
 
@@ -613,7 +613,7 @@ def build_with_base(label: str, base: Path, after: str = "latest", root: Optiona
                          "sha256": {n: compute_file_sha256(folder / n) for n in BASE_CHECKED}}}
     if chain is not None:
         receipt["base"]["cadeia"] = {"arquivo": Path(chain).as_posix(), "sha256": compute_file_sha256(Path(chain))}
-    receipt["versao"] = release_version(root, name, "base", versao.base_method(folder, chain))
+    receipt["versao"] = release_version(root, name, "base", versao.base_method(folder, chain, root))
     _write_release_file(staging, receipt, absolute=True)
     return receipt
 

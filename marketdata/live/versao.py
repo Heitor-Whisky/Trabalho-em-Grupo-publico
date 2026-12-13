@@ -6,24 +6,31 @@ o código do cálculo, um arquivo de regra ou o método da base; Y só com docum
 
 O mecanismo, em português simples. Cada release guarda a impressão digital do seu método, em partes:
 - do painel (``publicar``): a assinatura compartilhada da rodada (o que todas as companhias leem: configurações, dicionários e políticas que elas
-  citam, o código do motor; é a mesma assinatura que decide se a rodada incremental reaproveita companhias, então ela só fica igual quando o
-  cálculo é o mesmo), as regras curadas que o preparo aplicou aos controles, a política dos controles, a trava das quebras da receita ligada ou
-  não, e o código que prepara e publica (marketdata/live);
-- da base (``base``): a configuração da base sem os caminhos (as fórmulas, filtros, winsorização), o código do prepare-estimation e, quando a
-  cadeia é dada (``--cadeia``), as escolhas de método da configuração da cadeia (a trava decidida, as fontes de marcas, a regra das correções)
-  e o código do pacote cadeia_base.
+  citam, o código do motor; é a mesma assinatura que decide se a rodada incremental reaproveita companhias), as regras curadas que o preparo
+  aplicou aos controles, a política dos controles, a trava das quebras da receita, as regras de contrato (o conteúdo dos arquivos de
+  ``RULE_FILES``, que o preparo grava nos contratos da pasta da rodada, onde a assinatura não lê: revisão independente do PR 83, A1) com a versão
+  de cada uma por contrato, e o código que prepara e publica (marketdata/live), como estava no preparo e na publicação;
+- da base (``base``): a configuração da base sem os caminhos (as fórmulas, filtros, winsorização), o código do prepare-estimation e da formação
+  (``BASE_CODE``; a formação roda por ``python -m marketdata formation``, fora do fecho da cadeia: A2) e, quando a cadeia é dada (``--cadeia``),
+  as escolhas de método da configuração da cadeia (a trava decidida, as fontes de marcas, a regra das correções), o conteúdo sem caminhos da
+  configuração da linhagem e das formações A e B do staging, e o código do pacote cadeia_base;
+- do mercado (``mercado``): o código que monta os símbolos (``MARKET_CODE``).
+Ficam fora de propósito, porque são prova de linha ou dado (sobem só o Y): ``quebras_excecoes.json``, ``versoes_fora.json``,
+``politica_controles_provas.json``, ``curadoria_decisoes.json``, o registro da capitalização e as correções que as fontes de marcas listam.
 Uma parte que não se conhece (release antiga, base sem a configuração da cadeia) conta como diferente: na dúvida, sobe o X.
 
 A versão é do par painel e base. Uma release só de painel já recebe o número e fica ``completa: false``; a primeira base montada sobre esse
 painel completa a mesma versão, salvo quando o método da base mudou e o painel não tinha subido o X (aí a base sobe o X). Uma regra nova passada
-em ``publicar --regra`` sobe o X sempre. Mercado novo (``mercado``) é dado: sobe o Y, e a release fica sem base até a próxima.
+em ``publicar --regra`` sobe o X sempre. Mercado novo (``mercado``) é dado: sobe o Y (o X, se o código do mercado mudou), e a release fica sem
+base até a próxima. Um número completo nunca se repete: uma segunda base sobre o mesmo painel sobe o Y (mesmo método) ou o X.
 
 A v17 é a Base 1.0 (tag v17-final). As releases anteriores ao esquema são reclassificadas pelo registro curado ``versionado/live/versoes_base.json``,
 com o commit reconstruído do reflog do PC e a impressão digital que ainda se lê nas pastas das rodadas.
 
 Cada versão aponta para um commit: o HEAD do checkout do código (não o da raiz dos dados) na hora do registro, com a marca de que o checkout
-estava limpo. A tag (``base-X.Y``, ou ``base-X.Y-painel`` na release sem base) é criada por ``atualizar versao <rotulo> --marcar``, que recusa
-checkout com mudança local, versão sem commit e tag que já aponta para outro commit.
+estava limpo (arquivo novo não rastreado em marketdata/ conta como mudança). A tag (``base-X.Y``, ou ``base-X.Y-painel`` na release sem base) é
+criada por ``atualizar versao <rotulo> --marcar``, que recusa versão registrada com checkout sujo, versão sem commit e tag que já aponta para outro
+commit. Uma release reclassificada leva o commit do reflog e, quando a cadeia da base rodou de outro checkout, ``commit_da_cadeia``.
 """
 import hashlib
 import json
@@ -37,14 +44,21 @@ from marketdata.utils.code_identity import code_identity
 ANCHOR = "v17"
 ANCHOR_VERSION = {"numero": "1.0", "x": 1, "y": 0, "completa": True, "anterior": None, "tag": "v17-final", "metodo": {}, "motivo": ["âncora acadêmica, congelada em 30/10/2026"]}
 REGISTRY = Path("versionado/live/versoes_base.json")
-PANEL_PARTS = ("assinatura_compartilhada", "regras_curadas", "politica_dos_controles", "quebras_receita", "codigo_do_motor_vivo")
+PANEL_PARTS = ("assinatura_compartilhada", "regras_curadas", "politica_dos_controles", "quebras_receita", "regras_de_contrato", "codigo_do_motor_vivo")
 BASE_PARTS = ("configuracao_da_base", "codigo_da_base", "cadeia")
+MARKET_PARTS = ("codigo_do_mercado",)
 LIVE_CODE = ("marketdata.live.update", "marketdata.live.release")
-BASE_CODE = ("marketdata.services.estimation_preparation",)
-CHAIN_CODE = "marketdata.cadeia_base.cli"
+BASE_CODE = ("marketdata.services.estimation_preparation", "marketdata.services.formation_panel", "marketdata.services.liquidity", "marketdata.services.return_rules",
+             "marketdata.services.instrument_candidates", "marketdata.services.trading_calendar", "marketdata.analytics.event_adjustments")
+MARKET_CODE = ("marketdata.live.symbols", "marketdata.live.market", "marketdata.live.market_sources", "marketdata.live.sources")
+# as regras de contrato que o preparo grava nos contratos da pasta da rodada (update.py e concession.py); regras_curadas.json entra também
+RULE_FILES = ("versionado/live/veiculo.json", "versionado/live/identidade_lucro.json", "versionado/live/conflito_rotas.json", "versionado/live/rota_dre.json",
+              "versionado/live/versao_substituida.json", "versionado/live/acumulado_contraditado.json", "versionado/live/capex_obra_concessao.json",
+              "versionado/live/regras_curadas.json")
+PATH_LIKE = re.compile(r"(^([A-Za-z]:)?[/\\])|\\|\.(parquet|csv|json|txt|zip|xlsx|inp|log)$", re.IGNORECASE)
 # na configuração da cadeia, o que é método; o resto (rótulos, pastas, contagens esperadas) muda a cada rodada sem mudar o cálculo
 CHAIN_METHOD_KEYS = ("trava", "regra_da_trava", "correcoes_v17", "colunas_retiradas_da_formacao", "configuracao_da_linhagem")
-NUMBER = re.compile(r"^(?:base[- _]?)?(\d+)\.(\d+)$", re.IGNORECASE)
+NUMBER = re.compile(r"^(\d+)\.(\d+)$")
 CODE_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -81,29 +95,85 @@ def shared_part(work: Path, root: Path) -> Optional[str]:
     return digest(shared)
 
 
+def live_code() -> str:
+    """O digest da identidade do código que prepara e publica (fecho de ``LIVE_CODE``); o preparo o grava em preparo.json (codigo_vivo)."""
+    return digest({m: code_identity(m) for m in LIVE_CODE})
+
+
+def live_rules(root: Path) -> dict:
+    """O sha256 de cada arquivo de ``RULE_FILES`` como está agora (None quando não existe); o preparo o grava em preparo.json (regras_vivas)."""
+    from marketdata.utils.files import compute_file_sha256
+    from marketdata.utils.paths import localizar
+
+    out = {}
+    for name in RULE_FILES:
+        path = localizar(name, root)
+        out[name] = compute_file_sha256(path) if Path(path).is_file() else None
+    return out
+
+
+def _contract_versions(preparo: dict) -> Optional[dict]:
+    """As versões das regras de contrato por contrato (texto), sem as contagens e o sha256 do contrato, que dependem dos documentos."""
+    contracts = (preparo.get("quebras_receita") or {}).get("contratos") if isinstance(preparo.get("quebras_receita"), dict) else None
+    if not isinstance(contracts, dict):
+        return None
+    return {name: {k: v for k, v in entry.items() if isinstance(v, str) and k != "sha256"} for name, entry in contracts.items() if isinstance(entry, dict)}
+
+
 def panel_method(work: Path, root: Path, code: Optional[dict] = None) -> dict:
-    """As partes do método do painel de uma rodada (pasta ``work``). ``code`` é a identidade do código vivo; por omissão, a de agora."""
+    """As partes do método do painel de uma rodada (pasta ``work``). ``code`` é a identidade do código vivo; por omissão, a de agora, somada à que o
+    preparo gravou (as duas têm de ser a mesma para duas releases darem o mesmo digest). As regras de contrato vêm do preparo quando ele as gravou
+    (regras_vivas), senão do estado de agora."""
     preparo_path = Path(work) / "preparo.json"
     preparo = json.loads(preparo_path.read_text("utf8")) if preparo_path.exists() else None
     curated = (preparo or {}).get("regras_curadas")
     policy = (preparo or {}).get("politica_dos_controles")
+    breaks = (preparo or {}).get("quebras_receita")
+    now = digest(code) if code is not None else live_code()
+    rules = None
+    if preparo is not None:
+        rules = digest({"conteudo": preparo.get("regras_vivas") or live_rules(root), "por_contrato": _contract_versions(preparo),
+                        "registradas": preparo.get("regras_de_contrato")})
     return {"assinatura_compartilhada": shared_part(work, root),
             "regras_curadas": curated.get("sha256") if isinstance(curated, dict) else None,
             "politica_dos_controles": digest(policy.get("depois")) if isinstance(policy, dict) else None,
-            "quebras_receita": None if preparo is None else digest(bool(preparo.get("quebras_receita"))),
-            "codigo_do_motor_vivo": digest(code if code is not None else {m: code_identity(m) for m in LIVE_CODE})}
+            "quebras_receita": None if preparo is None else digest(bool(breaks)),
+            "regras_de_contrato": rules,
+            "codigo_do_motor_vivo": digest({"preparo": (preparo or {}).get("codigo_vivo"), "publicacao": now})}
 
 
-def base_method(base: Path, chain: Optional[Path] = None) -> dict:
+def without_paths(value):
+    """Um valor JSON sem os textos que são caminho de arquivo ou pasta (mudam a cada rodada sem mudar o método)."""
+    if isinstance(value, dict):
+        return {k: without_paths(v) for k, v in value.items() if not (isinstance(v, str) and PATH_LIKE.search(v))}
+    if isinstance(value, list):
+        return [without_paths(v) for v in value if not (isinstance(v, str) and PATH_LIKE.search(v))]
+    return value
+
+
+def _json_or_none(path) -> Optional[dict]:
+    return json.loads(Path(path).read_text("utf8")) if path is not None and Path(path).is_file() else None
+
+
+def base_method(base: Path, chain: Optional[Path] = None, root: Optional[Path] = None) -> dict:
     """As partes do método de uma base viva (pasta ``base`` com config_used.json) e, se dada, da configuração da cadeia que a montou."""
     config_path = Path(base) / "config_used.json"
     config = json.loads(config_path.read_text("utf8")) if config_path.exists() else None
-    method = {k: v for k, v in config.items() if k not in ("inputs", "output")} if config is not None else None
+    method = without_paths({k: v for k, v in config.items() if k not in ("inputs", "output")}) if config is not None else None
     chain_part = None
     if chain is not None:
+        from marketdata.utils.paths import localizar
+
         raw = json.loads(Path(chain).read_text("utf8"))
-        chain_part = digest({"config": {k: raw.get(k) for k in CHAIN_METHOD_KEYS}, "fontes_marcas": sorted((raw.get("fontes_marcas") or {})),
-                             "codigo": _package_identity("marketdata.cadeia_base")})
+        root = Path(root) if root is not None else CODE_ROOT
+        lineage = _json_or_none(localizar(raw["configuracao_da_linhagem"], root)) if raw.get("configuracao_da_linhagem") else None
+        staging = Path(raw["staging"]) if raw.get("staging") else None
+        formations = {run: _json_or_none(staging / "formacao" / run / "formacao.json") if staging else None for run in ("A", "B")}
+        parts = {"config": without_paths({k: raw.get(k) for k in CHAIN_METHOD_KEYS}), "fontes_marcas": sorted((raw.get("fontes_marcas") or {})),
+                 "linhagem": without_paths(lineage), "formacoes": {k: without_paths(v) for k, v in formations.items()},
+                 "codigo": _package_identity("marketdata.cadeia_base")}
+        # uma parte que não se lê (linhagem ou formação ausente) deixa a cadeia desconhecida: na dúvida, sobe o X
+        chain_part = None if lineage is None or None in formations.values() else digest(parts)
     return {"configuracao_da_base": digest(method), "codigo_da_base": digest({m: code_identity(m) for m in BASE_CODE}), "cadeia": chain_part}
 
 
@@ -167,17 +237,24 @@ def next_version(versions: dict, previous: str, kind: str, method: dict, new_rul
     old = prev.get("metodo") or {}
     top = _max_x(versions)
     if kind == "mercado":
-        return {**_number(prev["x"], _next_y(versions, prev["x"]), False), "anterior": previous,
-                "metodo": {p: old.get(p) for p in PANEL_PARTS}, "motivo": ["mercado novo (dado): sobe o Y; a base fica para a próxima release"]}
+        why = differences(method, old, MARKET_PARTS)
+        number = _number(top + 1, 0, False) if why else _number(prev["x"], _next_y(versions, prev["x"]), False)
+        return {**number, "anterior": previous, "metodo": {p: old.get(p) for p in PANEL_PARTS} | {p: method.get(p) for p in MARKET_PARTS},
+                "motivo": why or ["mercado novo (dado): sobe o Y; a base fica para a próxima release"]}
     if kind == "painel":
         why = differences(method, old, PANEL_PARTS) + [f"regra nova: {r}" for r in (new_rules or [])]
         number = _number(top + 1, 0, False) if why else _number(prev["x"], _next_y(versions, prev["x"]), False)
-        return {**number, "anterior": previous, "metodo": {p: method.get(p) for p in PANEL_PARTS},
+        return {**number, "anterior": previous, "metodo": {p: method.get(p) for p in PANEL_PARTS} | {p: old.get(p) for p in MARKET_PARTS},
                 "motivo": why or ["mesmo método do painel; só documentos, provas de linha ou mercado novos"]}
     if kind != "base":
         raise VersionError(f"tipo de release desconhecido: {kind}")
-    full = {**{p: old.get(p) for p in PANEL_PARTS}, **{p: method.get(p) for p in BASE_PARTS}}
+    full = {**{p: old.get(p) for p in PANEL_PARTS + MARKET_PARTS}, **{p: method.get(p) for p in BASE_PARTS}}
     if not prev["completa"]:
+        taken = [v for v in versions.values() if v["completa"] and v["numero"] == prev["numero"]]
+        if taken:  # o painel já foi completado por outra base: o número completo não se repete (revisão do PR 83, M2)
+            why = differences(method, taken[-1].get("metodo") or {}, BASE_PARTS)
+            number = _number(top + 1, 0, True) if why else _number(prev["x"], _next_y(versions, prev["x"]), True)
+            return {**number, "anterior": previous, "metodo": full, "motivo": why or [f"outra base sobre o painel {previous}, com o mesmo método da Base {prev['numero']}"]}
         ref = _last_complete(versions, prev.get("anterior"))
         why = differences(method, ref.get("metodo") or {}, BASE_PARTS)
         if not why or prev["x"] > ref["x"]:
@@ -196,8 +273,10 @@ def git_state(cwd: Path = CODE_ROOT) -> dict:
     head = run("rev-parse", "HEAD")
     if head.returncode:
         return {"commit": None, "limpo": False}
-    status = run("status", "--porcelain", "--untracked-files=no")
-    return {"commit": head.stdout.strip(), "limpo": status.returncode == 0 and not status.stdout.strip()}
+    tracked = run("status", "--porcelain", "--untracked-files=no")
+    loose = run("status", "--porcelain", "--untracked-files=all", "--", "marketdata")  # um .py novo do pacote, não rastreado, entra no import
+    clean = tracked.returncode == 0 and loose.returncode == 0 and not tracked.stdout.strip() and not loose.stdout.strip()
+    return {"commit": head.stdout.strip(), "limpo": clean}
 
 
 def stamp(version: dict, state: Optional[dict] = None) -> dict:
@@ -207,15 +286,14 @@ def stamp(version: dict, state: Optional[dict] = None) -> dict:
 
 
 def find(versions: dict, name: str) -> Optional[str]:
-    """O rótulo da release de um número (``3.0``, ``base-3.0``, ``Base 3.0``): a completa com esse número. None quando não é um número."""
-    match = NUMBER.match(name.strip().replace("Base ", "base-").replace("base ", "base-"))
-    if not match:
-        return None
-    numero = f"{int(match.group(1))}.{int(match.group(2))}"
-    found = [label for label, v in versions.items() if v["numero"] == numero and v["completa"]]
-    if not found:
-        raise VersionError(f"nenhuma release completa com a versão Base {numero}")
-    return found[0]
+    """O rótulo da release de um número (``3.0``, ``base-3.0``, ``Base 3.0``): a completa com esse número, pela leitura
+    (marketdata.fundamentals.release.by_version, a mesma regra). None quando não é um número."""
+    from marketdata.fundamentals.release import ReleaseError, by_version_in
+
+    try:
+        return by_version_in(versions, name)
+    except ReleaseError as error:
+        raise VersionError(str(error)) from error
 
 
 def check_registry(entries: dict) -> None:
@@ -241,12 +319,12 @@ def reclassify(catalog: dict, entries: dict, methods: dict) -> dict:
     if loose:
         raise VersionError(f"releases do catálogo sem versão no registro {REGISTRY}: {loose}")
     out = {}
+    extra = ("repositorio", "origem_do_commit", "commit_da_cadeia", "repositorio_da_cadeia", "origem_do_commit_da_cadeia")
     for label in catalog["releases"]:
         e = entries[label]
         x, y = (int(p) for p in e["numero"].split("."))
         out[label] = {**_number(x, y, bool(e["completa"])), "anterior": e["anterior"], "metodo": methods.get(label) or {},
-                      "motivo": [e["motivo"]], "commit": e["commit"], "checkout_limpo": None, "reclassificada": True,
-                      **({"repositorio": e["repositorio"]} if e.get("repositorio") else {}), **({"origem_do_commit": e["origem_do_commit"]} if e.get("origem_do_commit") else {})}
+                      "motivo": [e["motivo"]], "commit": e["commit"], "checkout_limpo": None, "reclassificada": True, **{k: e[k] for k in extra if e.get(k)}}
     return out
 
 
@@ -255,6 +333,9 @@ def tag(version: dict, label: str, cwd: Path = CODE_ROOT, state: Optional[dict] 
     A tag é local: o envio (git push origin <tag>) fica com quem opera, como todo push."""
     if not version.get("commit"):
         raise VersionError(f"{label}: a versão {version['numero']} não tem commit registrado")
+    if version.get("checkout_limpo") is not True and not version.get("reclassificada"):
+        # a tag vai no commit gravado: só descreve o código que rodou se o checkout estava limpo no registro (revisão do PR 83, M3)
+        raise VersionError(f"{label}: a versão {version['numero']} foi registrada com mudança local no checkout; o commit não é o código que rodou")
     state = state if state is not None else git_state(cwd)
     if not state["limpo"]:
         raise VersionError("o checkout do código tem mudança local: a tag de uma versão só sai de checkout limpo")

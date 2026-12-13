@@ -163,7 +163,8 @@ def test_a_new_market_does_not_inherit_the_base_of_the_previous_release(tmp_path
     write_market(tmp_path, market, {key: market / f"{key}.csv" for key in MARKET})
     out = release.build_with_market("bloco8_3", market, "latest", tmp_path)
     assert "base" not in out and "formation_rows" not in open_release(str(tmp_path / "motor/vivo_bloco8_3/publicacao/release"), tmp_path).files
-    assert out["versao"]["numero"] == "2.1" and not out["versao"]["completa"]  # a new market is data: Y, and no base until the next release
+    # a new market is data (Y), but the market code of the previous release is not known here: X, and no base until the next release
+    assert out["versao"]["numero"] == "3.0" and not out["versao"]["completa"] and out["versao"]["motivo"] == ["codigo_do_mercado: desconhecida"]
 
 
 def test_a_window_whose_horizon_has_not_matured_is_never_a_delisting():
