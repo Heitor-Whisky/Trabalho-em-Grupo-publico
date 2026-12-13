@@ -47,7 +47,7 @@ ETAPAS = {
     "recalcular-marcas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "rodada_publicacao", "rodada_anterior", "base_anterior",
                           "cadeia_anterior", "staging", "capturas"],
     "trava": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
-    "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
+    "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia"],
 }
 
 
@@ -89,6 +89,8 @@ def grupos(c) -> dict:
                             [c.OLD_RUN / "pit/reintegrado"]),
         "staging": ([], [c.BASE_STAGING]),
         "saida_da_formacao": ([], [c.FORMATION]),
+        # a cópia relê o que copiou para conferir o sha256; no Windows o copytree grava pelo sistema (CopyFile), fora do gancho de auditoria
+        "saida_da_copia": ([], [c.NEW_BASE, c.NEW_BASE.with_name(c.NEW_BASE.name + ".partial")]),
         "curadas": (c.curated_files(), []),
         "linhagem_da_cadeia": ([c.LINEAGE_CONFIG], []),
         "insumos_da_formacao_anterior": ([p for r in ("A", "B") for p in cfg_inputs(c.OLD_FORMATION / r / "formacao.json")], []),
