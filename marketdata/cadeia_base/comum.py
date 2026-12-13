@@ -7,6 +7,7 @@ própria configuração, não contra a raiz: por isso as configurações em C:/m
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -15,7 +16,7 @@ import polars as pl
 
 from marketdata.utils.code_identity import _sha256 as code_identity_sha
 from marketdata.utils.files import compute_file_sha256
-from marketdata.utils.paths import portable
+from marketdata.utils.paths import localizar, portable
 
 PACKAGE = Path(__file__).resolve().parent
 
@@ -47,8 +48,19 @@ def module(name: str) -> Path:
     return PACKAGE / f"{name}.py"
 
 
+def real(path, root=None) -> Path:
+    """Onde está o arquivo que uma configuração ou um manifest gravado cita: o rastreado foi de data/ para versionado/ em 13/12/2026 (C2) e o lido
+    de pasta datada para versionado/insumos/ (C1, mapa "movidos"); ``utils.paths.localizar``. Absoluto fora do projeto (o motor) e relativo que não
+    começa por data/ ou versionado/ voltam iguais; "C:/..." fora do Windows também (não é relativo à raiz)."""
+    text = str(path)
+    p = Path(text)
+    if not p.is_absolute() and (re.match(r"^[A-Za-z]:[/\\]", text) or p.parts[:1] not in (("data",), ("versionado",))):
+        return p
+    return localizar(p, root)
+
+
 def sha(path) -> str:
-    return compute_file_sha256(Path(path))
+    return compute_file_sha256(real(path))
 
 
 def key(c, path) -> str:
@@ -56,6 +68,8 @@ def key(c, path) -> str:
     barra invertida dupla que os manifests anteriores a 12/12/2026 gravaram e a relativa dos de agora."""
     text = str(path).replace("\\", "/")
     p = Path(text) if Path(text).is_absolute() else c.ROOT / text
+    # o caminho de hoje: um manifest anterior a 13/12/2026 cita data/x de um arquivo que agora está em versionado/ (ou em versionado/insumos/)
+    p = localizar(p, c.ROOT) if not re.match(r"^[A-Za-z]:[/\\]", text) or p.is_absolute() else p
     return portable(p, c.ROOT).casefold()
 
 
