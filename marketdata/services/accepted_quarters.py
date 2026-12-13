@@ -375,6 +375,30 @@ def next_document_near(witness, side, tolerance):
     return abs(witness - side) <= Decimal(str(tolerance)) * max(abs(side), Decimal(1))
 
 
+def _next_document_leg(row, side_a, side_q, documents_of_sum, cutoff, guard):
+    """The verdict of the later document on one leg: ``row`` is the canonical_id of the leg's row in the accumulated route."""
+    entry = guard['rows'].get(row)
+    if entry is None:
+        return {'verdict': 'no_disagreeing_witness'}
+    value, document, index = entry
+    if abs(Decimal(value) - side_a) > Decimal('1e-6') * max(abs(side_a), Decimal(1)):
+        return {'verdict': 'row_not_comparable', 'row_value': value}
+    known = [w for w in guard['lists'][index] if cutoff and w[0] <= str(cutoff)[:10]]
+    if not known:
+        return {'verdict': 'no_witness_at_cutoff'}
+    filed, witness, source = known[-1]
+    info = {'witness_value': witness, 'witness_document': source, 'witness_filed': filed}
+    # the same document in another version is the same document (review of PR 91, A3): compared by company, type and reference date
+    same = guard.get('documents') or {}
+    if same.get(source, source) == same.get(document, document):
+        return {**info, 'verdict': 'same_document_as_accumulated'}
+    if same.get(source, source) in {same.get(d, d) for d in documents_of_sum}:
+        return {**info, 'verdict': 'same_document_as_quarter_sum'}
+    a = next_document_near(Decimal(witness), side_a, guard['confirm_tolerance'])
+    q = next_document_near(Decimal(witness), side_q, guard['confirm_tolerance'])
+    return {**info, 'verdict': 'both' if a and q else 'accumulated' if a else 'quarter_sum' if q else 'neither'}
+
+
 def next_document_verdict(accumulated, parts, values, cutoff, guard):
     """The verdict of the later document on a cell whose accumulated route and quarter sum disagree (settings key route_conflict_next_document).
 
@@ -382,9 +406,10 @@ def next_document_verdict(accumulated, parts, values, cutoff, guard):
     annual, current year to date, prior year to date); ``parts``/``values``: the four accepted quarters and their values; ``cutoff``: the cell's.
     The leg with the larger difference is checked (current: the current year to date against the sum of the current-year quarters; prior: the
     prior year to date against the prior annual minus the sum of the prior-year quarters). Its row's witness is the last version filed on or
-    before the cutoff; a witness from the document of the row, or from a document of the sum, decides nothing. Returns a dict whose
-    ``verdict`` is ``quarter_sum`` (only the sum is confirmed: the sum holds), or one that keeps the accumulated route: ``accumulated``,
-    ``both``, ``neither``, ``no_disagreeing_witness``, ``no_witness_at_cutoff``, ``same_document_as_accumulated``,
+    before the cutoff; a witness from the document of the row, or from a document of the sum, in any version, decides nothing. The sum takes
+    the whole cell, so the other leg must agree within the tolerance or have its own witness for the sum (review of PR 91, A2). Returns a dict
+    whose ``verdict`` is ``quarter_sum`` (the sum holds), or one that keeps the accumulated route: ``accumulated``, ``both``, ``neither``,
+    ``other_leg_unconfirmed``, ``no_disagreeing_witness``, ``no_witness_at_cutoff``, ``same_document_as_accumulated``,
     ``same_document_as_quarter_sum``, ``row_not_comparable`` (the guard's row is not the value the route read) or ``no_decomposition``."""
     calc = (accumulated or {}).get('calculation') or {}
     periods, origins, components = calc.get('component_periods'), calc.get('component_origins'), calc.get('component_values')
@@ -396,30 +421,27 @@ def next_document_verdict(accumulated, parts, values, cutoff, guard):
     in_current = [str(p.get('reference_date'))[:10] >= fiscal_start for p in parts]
     sum_current = sum((v for v, c in zip(values, in_current) if c), Decimal(0))
     sum_prior = sum((v for v, c in zip(values, in_current) if not c), Decimal(0))
+    legs = {'current': (1, current, sum_current), 'prior': (2, prior, annual - sum_prior)}
     leg = 'current' if abs(current - sum_current) >= abs((annual - prior) - sum_prior) else 'prior'
-    i, side_a, side_q = (1, current, sum_current) if leg == 'current' else (2, prior, annual - sum_prior)
+    other = 'prior' if leg == 'current' else 'current'
+    i, side_a, side_q = legs[leg]
     info = {'leg': leg, 'accumulated_side': str(side_a), 'quarter_sum_side': str(side_q)}
-    if len(origins[i] or []) != 1:
+    if any(len(origins[k] or []) != 1 for k in (1, 2)):
         return {**info, 'verdict': 'no_decomposition'}
-    row = origins[i][0]
-    info['row'] = row
-    entry = guard['rows'].get(row)
-    if entry is None:
-        return {**info, 'verdict': 'no_disagreeing_witness'}
-    value, document, index = entry
-    if abs(Decimal(value) - side_a) > Decimal('1e-6') * max(abs(side_a), Decimal(1)):
-        return {**info, 'verdict': 'row_not_comparable', 'row_value': value}
-    known = [w for w in guard['lists'][index] if cutoff and w[0] <= str(cutoff)[:10]]
-    if not known:
-        return {**info, 'verdict': 'no_witness_at_cutoff'}
-    filed, witness, source = known[-1]
-    info.update(witness_value=witness, witness_document=source, witness_filed=filed)
-    if source == document:
-        return {**info, 'verdict': 'same_document_as_accumulated'}
-    if source in {d for p in parts for d in p.get('component_documents') or []}:
-        return {**info, 'verdict': 'same_document_as_quarter_sum'}
-    a, q = next_document_near(Decimal(witness), side_a, guard['confirm_tolerance']), next_document_near(Decimal(witness), side_q, guard['confirm_tolerance'])
-    return {**info, 'verdict': 'both' if a and q else 'accumulated' if a else 'quarter_sum' if q else 'neither'}
+    documents_of_sum = {d for p in parts for d in p.get('component_documents') or []}
+    info['row'] = origins[i][0]
+    found = {**info, **_next_document_leg(origins[i][0], side_a, side_q, documents_of_sum, cutoff, guard)}
+    if found['verdict'] != 'quarter_sum':
+        return found
+    j, other_a, other_q = legs[other]
+    found.update(other_leg=other, other_accumulated_side=str(other_a), other_quarter_sum_side=str(other_q))
+    if next_document_near(other_q, other_a, guard['confirm_tolerance']):
+        return found
+    second = _next_document_leg(origins[j][0], other_a, other_q, documents_of_sum, cutoff, guard)
+    found['other_leg_verdict'] = second['verdict']
+    if second['verdict'] != 'quarter_sum':
+        found['verdict'] = 'other_leg_unconfirmed'
+    return found
 
 
 def _missing_scope_validator(calculation, reason):
@@ -499,9 +521,12 @@ def validate_accepted_settings(settings):
                 or any(not isinstance(e, list) or len(e) != 3 or not isinstance(e[0], str) or not isinstance(e[1], str) or not isinstance(e[2], int)
                        or not 0 <= e[2] < len(lists) for e in following['rows'].values())
                 or any(not isinstance(w, list) or len(w) != 3 or not isinstance(w[0], str) or len(w[0]) != 10 or not isinstance(w[1], str)
-                       or not isinstance(w[2], str) for ws in lists for w in ws)):
+                       or not isinstance(w[2], str) for ws in lists for w in ws)
+                or not isinstance(following.get('documents'), dict)
+                or any(not isinstance(k, str) or not isinstance(v, str) for k, v in following['documents'].items())):
             raise ValueError('route_conflict_next_document requires route_conflict_accumulated, confirm_tolerance between 0 and 0.5, rows '
-                             '(canonical_id to [value, document_key, index of its list]) and lists ([filing date, implied value, document_key] by date)')
+                             '(canonical_id to [value, document_key, index of its list]), lists ([filing date, implied value, document_key] by date) and documents '
+                             '(document_key to the document it is a version of)')
         _NEXT_CHECKED.clear()
         _NEXT_CHECKED[id(following)] = following
     reread = (superseded or {}).get('reread_in_force')
@@ -728,7 +753,14 @@ def accept_key(company, end, group, part, settings):
             next_guard = settings['route_conflict_next_document']
             next_document = next_document_verdict(conflict_route, parts, values, cutoff, next_guard)
             candidate['route_conflict_next_document'] = {**next_document, 'guard_version': next_guard['version']}
-            if next_document['verdict'] == 'quarter_sum' and set(blockers) <= {'existing_ttm_scope_or_conflict_requires_resolution'}:
+            # only the conflict between the two routes is decided: another hard cause of the cell keeps it (review of PR 91, M1)
+            pruned = json.loads(json.dumps(original_calc))
+            (_ttm_selection(pruned, end) or {}).update(accumulated_route=None, quarter_sum_route=None)
+            other_cause = bool(hard_reasons - {'valid_ttm_routes_disagree'}) or _hard_evidence(pruned, start, end, statuses)
+            if next_document['verdict'] == 'quarter_sum' and other_cause:
+                candidate['route_conflict_next_document']['other_hard_cause'] = True
+            if (next_document['verdict'] == 'quarter_sum' and not other_cause
+                    and set(blockers) <= {'existing_ttm_scope_or_conflict_requires_resolution'}):
                 candidate['route_conflict_next_document']['accumulated_route_value'] = str(conflict_route['value'])
                 conflict_route = None
                 blockers[:] = []  # the conflict the engine found is the one the later document decided (the candidate keeps this list)
@@ -856,6 +888,9 @@ def accept_key(company, end, group, part, settings):
                     'leg': next_document['leg']}], ensure_ascii=False)
             changes.append({'company_id': company, 'reference_date': end, 'variable': rule['ttm'],
                 'previous_value': None, 'value': float(total), 'contract_version': settings['version']})
+        if 'route_conflict_next_document' in candidate:
+            # what decided the cell, whatever the verdict (review of PR 91, M4: a later branch may still take the accumulated route)
+            candidate['route_conflict_next_document']['took_quarter_sum'] = candidate.get('decision') == NEXT_DOCUMENT_DECISION
         if original_calc.get('method') == 'accepted_quarters_route_selection':
             original_calc = original_calc['original_route']
         target['calculation_json'] = json.dumps({'method': 'accepted_quarters_route_selection',

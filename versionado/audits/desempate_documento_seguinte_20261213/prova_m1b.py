@@ -6,7 +6,14 @@
 2. Aplica ``next_document_verdict`` (marketdata/services/accepted_quarters.py) a cada célula da rota em conflito da visão reapresentada
    extraída por extrair_celulas.py (``m1_conflito_restated.parquet``), com as rotas do motor gravadas no calculation_json da célula, os
    componentes da soma (accepted_quarters_candidate) e o corte da célula (knowledge_date).
-3. Cruza com o veredito do m1b (``m1b_desempate_celulas.csv``, visão restated). O que a regra muda é ``quarter_sum``: deve bater com ``soma_trimestres``.
+3. Cruza com o veredito do m1b (``m1b_desempate_celulas.csv``, visão restated). O que a regra muda é ``quarter_sum``: deve bater com ``soma_trimestres``
+   menos as células que a revisão do PR 91 tirou de propósito: ``other_leg_unconfirmed`` (A2, a outra perna diverge sem testemunha; a revisão
+   contou 32 no m1b) e ``same_document_as_quarter_sum``/``same_document_as_accumulated`` onde o m1b deu soma: testemunha que é outra versão
+   de um documento da soma ou do acumulado (A3; a revisão estimou até 90).
+4. Questão de método Q1 da revisão, para cada ``quarter_sum``: de que documento vem o anual anterior do acumulado (a DFP da própria data,
+   ``anual_da_dfp_original``, ou o comparativo de uma DFP posterior) e de que documento vem o acumulado do ano anterior (Yp: o ITR da própria data
+   ou o comparativo do ITR do ano seguinte); e se a linha original do período (no ITR da própria data, primeira e última versão) bate com a
+   testemunha a 5%. Também ``outra_causa_dura``: evidência dura no cálculo fora das duas rotas (M1; as razões da célula não ficam na trilha).
 
 Só leitura. Uso:
   python -m marketdata conferir --esperar --teto 4 prova_m1b.py <trilha> <extracao> <m1b_desempate_celulas.csv> <saida> [documentos] [documentos_reapresentados]
@@ -21,7 +28,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.live import accumulated, next_document, update
-from marketdata.services.accepted_quarters import _ttm_selection, next_document_verdict
+from marketdata.services.accepted_quarters import _hard_evidence, _ttm_selection, next_document_near, next_document_verdict
 from marketdata.utils.paths import localizar
 
 M1B = {"acumulado": "accumulated", "soma_trimestres": "quarter_sum", "ambos": "both", "nenhum": "neither"}
@@ -45,10 +52,10 @@ def trava(trilha: Path, raiz: Path, documentos: Path, reapresentados: Path):
         itr = accumulated.apply_curated(itr, curated_rows)
     windows = next_document.witnesses(itr, docs, acc_rule)
     rows = next_document.candidate_rows(tables, windows, acc_rule["statements"], curated_rows)
-    g = next_document.guard(rows, windows, rule)
+    g = next_document.guard(rows, windows, rule, docs)
     print(f"trava: {windows.height} janelas com testemunha, {rows.height} linhas nelas, {len(g['rows'])} com testemunha que discorda, "
           f"{len(g['lists'])} listas", flush=True)
-    return g
+    return g, tables, docs
 
 
 def vereditos(extracao: Path, g: dict) -> pl.DataFrame:
@@ -62,8 +69,56 @@ def vereditos(extracao: Path, g: dict) -> pl.DataFrame:
         values = [Decimal(str(c.get("value_decimal") if c.get("value_decimal") is not None else c.get("value"))) for c in components]
         v = (next_document_verdict(selection.get("accumulated_route"), components, values, r["knowledge_date"], g) if len(components) == 4
              else {"verdict": "sem_componentes"})
+        acc_route = selection.get("accumulated_route") or {}
+        origins = ((acc_route.get("calculation") or {}).get("component_origins") or [[], [], []]) + [[], [], []]
+        pruned = json.loads(json.dumps(calc))
+        (_ttm_selection(pruned, ref) or {}).update(accumulated_route=None, quarter_sum_route=None)
+        start = (selection.get("period_start") or ref)[:10]
         out.append({"company_id": r["company_id"], "reference_date": ref, "variable": r["variable"], "A": r["value"],
+                    "origem_anual": (origins[0] or [None])[0], "origem_yp": (origins[2] or [None])[0],
+                    "outra_causa_dura": _hard_evidence(pruned, start, ref),
                     **{k: (str(x) if x is not None else None) for k, x in v.items()}})
+    return pl.DataFrame(out, infer_schema_length=None)
+
+
+def metodo(regra: pl.DataFrame, tables: list, docs: pl.DataFrame, g: dict) -> pl.DataFrame:
+    """Q1: o documento do anual e do Yp de cada quarter_sum, e a linha original do período de Yp contra a testemunha."""
+    soma = regra.filter(pl.col("verdict") == "quarter_sum")
+    ids = sorted({x for c in ("origem_anual", "origem_yp") for x in soma[c].drop_nulls().to_list()})
+    cols = ["canonical_id", "document_key", "company_id", "consolidated", "statement_type", "account_code", "start_date", "end_date", "analytic_value"]
+    linhas = pl.concat([pl.scan_parquet(t).filter(pl.col("canonical_id").is_in(ids)).select(cols).collect() for t in tables], how="vertical_relaxed")
+    linhas = linhas.unique("canonical_id", keep="first").with_columns(pl.col("start_date").cast(pl.String).str.slice(0, 10),
+                                                                       pl.col("end_date").cast(pl.String).str.slice(0, 10))
+    d = docs.select("document_key", "document_type", pl.col("reference_date").cast(pl.String).str.slice(0, 10).alias("ref_doc"),
+                    pl.col("filing_version").cast(pl.Int64), pl.col("filing_date").cast(pl.String).str.slice(0, 10)).unique("document_key")
+    linhas = linhas.join(d, on="document_key", how="left")
+    by_id = {r["canonical_id"]: r for r in linhas.iter_rows(named=True)}
+    # as linhas originais (documento da própria data) das janelas de Yp
+    janelas = [(by_id[i]["company_id"], by_id[i]["consolidated"], by_id[i]["statement_type"], by_id[i]["account_code"], by_id[i]["start_date"], by_id[i]["end_date"])
+               for i in soma["origem_yp"].drop_nulls().to_list() if i in by_id]
+    chave = ["company_id", "consolidated", "statement_type", "account_code", "start_date", "end_date"]
+    alvo = pl.DataFrame(janelas, schema=chave, orient="row").unique()
+    originais = pl.concat([pl.scan_parquet(t).select(cols).with_columns(pl.col("start_date").cast(pl.String).str.slice(0, 10),
+                                                                        pl.col("end_date").cast(pl.String).str.slice(0, 10))
+                           .join(alvo.lazy(), on=chave, how="semi").collect() for t in tables], how="vertical_relaxed").unique("canonical_id")
+    originais = originais.join(d, on="document_key", how="left").filter(pl.col("ref_doc") == pl.col("end_date")).sort("filing_date", "filing_version")
+    orig = {}
+    for r in originais.iter_rows(named=True):
+        orig.setdefault(tuple(r[k] for k in chave), []).append(r["analytic_value"])
+    out = []
+    for r in soma.iter_rows(named=True):
+        an, yp = by_id.get(r["origem_anual"]), by_id.get(r["origem_yp"])
+        vals = orig.get(tuple(yp[k] for k in chave), []) if yp else []
+        w = Decimal(r["witness_value"]) if r.get("witness_value") else None
+        perto = lambda x: None if x is None or w is None else next_document_near(w, Decimal(str(x)), g["confirm_tolerance"])
+        out.append({"company_id": r["company_id"], "reference_date": r["reference_date"], "variable": r["variable"],
+                    "anual_documento": an and an["document_key"], "anual_ref_doc": an and an["ref_doc"],
+                    "anual_da_dfp_original": None if not an else an["ref_doc"] == an["end_date"],
+                    "yp_documento": yp and yp["document_key"], "yp_ref_doc": yp and yp["ref_doc"],
+                    "yp_do_itr_original": None if not yp else yp["ref_doc"] == yp["end_date"],
+                    "original_primeira": vals[0] if vals else None, "original_ultima": vals[-1] if vals else None,
+                    "original_primeira_bate_testemunha": perto(vals[0] if vals else None),
+                    "original_ultima_bate_testemunha": perto(vals[-1] if vals else None)})
     return pl.DataFrame(out, infer_schema_length=None)
 
 
@@ -73,8 +128,10 @@ def main(trilha, extracao, m1b, saida, documentos=None, reapresentados=None):
     saida.mkdir(parents=True, exist_ok=True)
     documentos = Path(documentos) if documentos else localizar(raiz / update.DOCUMENTS, raiz)
     reapresentados = Path(reapresentados) if reapresentados else localizar(raiz / update.DOCUMENTS_RESTATED, raiz)
-    g = trava(Path(trilha), raiz, documentos, reapresentados)
+    g, tables, docs = trava(Path(trilha), raiz, documentos, reapresentados)
     regra = vereditos(Path(extracao), g)
+    q1 = metodo(regra, tables, docs, g)
+    q1.write_csv(saida / "prova_q1_metodo.csv")
     medida = (pl.read_csv(m1b, infer_schema_length=None).filter(pl.col("visao") == "restated")
               .select("company_id", pl.col("reference_date").cast(pl.String).str.slice(0, 10), "variable", pl.col("veredito").alias("m1b"),
                       pl.col("documento").alias("documento_m1b"), pl.col("valor_documento").alias("valor_m1b")))
@@ -91,7 +148,14 @@ def main(trilha, extracao, m1b, saida, documentos=None, reapresentados=None):
     diverge.write_csv(saida / "prova_m1b_divergencias.csv")
     resumo = {"celulas_regra": regra.height, "celulas_m1b": medida.height, "soma_m1b": soma_m1b.height, "soma_regra": soma_regra.height,
               "divergencias": diverge.height, "por_veredito_da_regra": dict(Counter(regra["verdict"].to_list())),
-              "trava": {"linhas": len(g["rows"]), "listas": len(g["lists"]), "versao": g["version"]}}
+              "trava": {"linhas": len(g["rows"]), "listas": len(g["lists"]), "documentos": len(g["documents"]), "versao": g["version"]},
+              "q1": {"soma": q1.height,
+                     "anual_da_dfp_original": q1.group_by("anual_da_dfp_original").len().rows(),
+                     "yp_do_itr_original": q1.group_by("yp_do_itr_original").len().rows(),
+                     "original_primeira_bate_testemunha": q1.group_by("original_primeira_bate_testemunha").len().rows(),
+                     "original_ultima_bate_testemunha": q1.group_by("original_ultima_bate_testemunha").len().rows()},
+              "soma_com_outra_causa_dura": regra.filter((pl.col("verdict") == "quarter_sum") & pl.col("outra_causa_dura")).height,
+              "outra_perna_sem_confirmacao": regra.filter(pl.col("verdict") == "other_leg_unconfirmed").height}
     (saida / "prova_m1b_resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1), encoding="utf8")
     pl.Config.set_tbl_rows(60)
     print(cruz)

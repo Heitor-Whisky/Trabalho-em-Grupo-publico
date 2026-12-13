@@ -104,20 +104,29 @@ def candidate_rows(tables: list, windows: pl.DataFrame, statements: list, curate
     return rows.with_columns(pl.col("analytic_value").cast(pl.Float64)).sort("canonical_id")
 
 
-def guard(rows: pl.DataFrame, windows: pl.DataFrame, rule: dict) -> dict:
+def guard(rows: pl.DataFrame, windows: pl.DataFrame, rule: dict, documents: pl.DataFrame) -> dict:
     """The contract key route_conflict_next_document: ``rows`` (canonical_id to [value, document_key, index of its list of witnesses]) only for
-    the rows some version of a witness disagrees with beyond the tolerance, and ``lists`` ([filing date, implied value, document_key] by date).
-    A row whose witnesses all confirm it is left out: the accumulated route stays whatever the quarter sum says."""
+    the rows some version of a witness disagrees with beyond the tolerance, ``lists`` ([filing date, implied value, document_key] by filing date
+    and version) and ``documents`` (document_key to company|type|reference date, every document of the companies listed: the accepted quarters
+    compare documents by it, so another version of the same document is not independent; review of PR 91, A3). A row whose witnesses all
+    confirm it is left out: the accumulated route stays whatever the quarter sum says."""
+    docs = documents.select("document_key", "company_id", "document_type", pl.col("reference_date").cast(pl.String).str.slice(0, 10),
+                            pl.col("filing_version").cast(pl.Int64)).unique("document_key")
+    version = dict(zip(docs["document_key"], docs["filing_version"]))
     out, lists, index = {}, [], {}
     for r in rows.join(windows, on=LINK).iter_rows(named=True):
-        found = sorted((w["entrega"], w["implicado"], w["documento_seguinte"]) for w in r["seguintes"] or [] if w["entrega"] and w["implicado"] is not None)
+        found = sorted((w["entrega"][:10], version.get(w["documento_seguinte"]) or 0, w["documento_seguinte"], w["implicado"])
+                       for w in r["seguintes"] or [] if w["entrega"] and w["implicado"] is not None)
         value = Decimal(str(r["analytic_value"]))
-        if not found or all(near(Decimal(str(w[1])), value, rule["confirm_tolerance"]) for w in found):
+        if not found or all(near(Decimal(str(w[3])), value, rule["confirm_tolerance"]) for w in found):
             continue
-        entries = tuple((d[:10], _text(v), k) for d, v, k in found)
+        entries = tuple((d, _text(v), k) for d, _, k, v in found)
         if entries not in index:
             index[entries] = len(lists)
             lists.append([list(e) for e in entries])
         out[r["canonical_id"]] = [_text(r["analytic_value"]), r["document_key"], index[entries]]
+    companies = set(rows.filter(pl.col("canonical_id").is_in(list(out)))["company_id"].to_list())
+    same = {k: f"{c}|{t}|{d}" for k, c, t, d in docs.filter(pl.col("company_id").is_in(list(companies)))
+            .select("document_key", "company_id", "document_type", "reference_date").iter_rows()}
     return {"version": rule["version"], "views": list(rule["views"]), "confirm_tolerance": rule["confirm_tolerance"],
-            "rows": dict(sorted(out.items())), "lists": lists}
+            "rows": dict(sorted(out.items())), "lists": lists, "documents": dict(sorted(same.items()))}

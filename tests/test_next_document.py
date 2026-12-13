@@ -28,7 +28,7 @@ def _conflict(mode="accepted_series_complete", witness="110", filed="2023-08-01"
     if rule:
         c["accepted_quarters"]["route_conflict_next_document"] = {"version": "g", "views": ["reapresentado"], "confirm_tolerance": 0.05,
                                                                   "rows": {"yp": [row_value, "Y", 0]} if rows else {},
-                                                                  "lists": [[[filed, witness, source]]]}
+                                                                  "lists": [[[filed, witness, source]]], "documents": {}}
     calculation = {"component_periods": [["2022-01-01", "2022-12-31"], ["2023-01-01", "2023-09-30"], ["2022-01-01", "2022-09-30"]],
                    "component_origins": [["an"], ["yc"], ["yp"]], "component_values": ["100", "70", "95"]}
     rows_[-3]["reasons"] = ["valid_ttm_routes_disagree"]
@@ -83,7 +83,7 @@ def test_a_witness_close_to_both_sides_keeps_the_accumulated_route():
                                                   "component_origins": [["an"], ["yc"], ["yp"]], "component_values": ["100", "70", "100"]}},
                                  [{"reference_date": d, "component_documents": [d]} for d in ("2022-12-31", "2023-03-31", "2023-06-30", "2023-09-30")],
                                  [aq.Decimal(x) for x in ("-9", "0", "30", "40")], "2023-11-01",
-                                 {"confirm_tolerance": 0.05, "rows": {"yp": ["100", "Y", 0]}, "lists": [[["2023-08-01", "104", "W"]]]})
+                                 {"confirm_tolerance": 0.05, "rows": {"yp": ["100", "Y", 0]}, "lists": [[["2023-08-01", "104", "W"]]], "documents": {}})
     assert v["verdict"] == "both" and v["accumulated_side"] == "100" and v["quarter_sum_side"] == "109"
 
 
@@ -98,7 +98,7 @@ def test_the_last_version_filed_by_the_cutoff_is_the_witness():
 def test_without_the_key_the_conflict_rule_is_unchanged_and_a_malformed_key_is_refused():
     r, candidate, _ = _decided(rule=False)
     assert r["value"] == 75 and "route_conflict_next_document" not in candidate
-    for bad in ({"rows": {"yp": ["95", "Y", 3]}}, {"lists": [[["2023-8-1", "110", "W"]]]}, {"confirm_tolerance": True}, {"rows": []}):
+    for bad in ({"rows": {"yp": ["95", "Y", 3]}}, {"lists": [[["2023-8-1", "110", "W"]]]}, {"confirm_tolerance": True}, {"rows": []}, {"documents": None}):
         rows, c = _conflict()
         c["accepted_quarters"]["route_conflict_next_document"].update(bad)
         with pytest.raises(ValueError, match="route_conflict_next_document"):
@@ -136,7 +136,7 @@ def _guard(rows, rule=RULE, filed=None):
     frame = pl.DataFrame(rows, schema_overrides={"equity_column": pl.String})
     docs = pl.DataFrame([_doc(k) | ({"filing_date": filed[k]} if k in (filed or {}) else {}) for k in sorted({r["document_key"] for r in rows})])
     windows = nd.witnesses(frame.filter(pl.col("exercise_order") == "ÚLTIMO"), docs, ACC_RULE)
-    return windows, nd.guard(frame.select("canonical_id", "document_key", *nd.LINK, "analytic_value"), windows, rule)
+    return windows, nd.guard(frame.select("canonical_id", "document_key", *nd.LINK, "analytic_value"), windows, rule, docs)
 
 
 def test_every_row_of_a_window_its_witness_contradicts_is_listed_with_the_dated_witnesses():
@@ -146,6 +146,8 @@ def test_every_row_of_a_window_its_witness_contradicts_is_listed_with_the_dated_
     assert set(g["rows"]) == {rows[2]["canonical_id"], rows[5]["canonical_id"]}  # the six months, in its document and as the comparative of 2025
     assert g["rows"][rows[2]["canonical_id"]] == ["100000000", Q2, 0] and g["rows"][rows[5]["canonical_id"]] == ["100000000", N3, 0]
     assert g["lists"] == [[["2024-09-30", "110000000", Q3]]] and g["version"] == "desempate-teste" and g["views"] == ["reapresentado"]
+    # every document of the companies listed, by the document it is a version of
+    assert g["documents"][Q3] == "C|ITR|2024-09-30" and g["documents"][N3] == "C|ITR|2025-09-30"
 
 
 def test_a_row_every_witness_confirms_is_left_out_and_every_dated_version_counts():
@@ -195,10 +197,82 @@ def test_the_preparation_writes_the_witnesses_only_in_the_restated_contracts(tmp
     (tmp_path / update.ROUTE_CONFLICT).write_text(json.dumps({"version": "conflito_teste"}), encoding="utf8")
     receipt = update._revenue_breaks(run, {}, [], inputs)
     assert receipt["desempate_documento_seguinte"] == {"janelas_com_testemunha": 2, "linhas_das_janelas": 3, "linhas_com_testemunha_que_discorda": 2,
-                                                       "listas": 1, "visoes": ["reapresentado"]}
+                                                       "listas": 1, "documentos": 4, "visoes": ["reapresentado"]}
     for name in update.CONTRACTS:
         assert "route_conflict_next_document" not in json.loads((inputs / name).read_text("utf8"))["accepted_quarters"]  # the PIT does not change
         restated = json.loads((inputs / update._restated_name(name)).read_text("utf8"))["accepted_quarters"]["route_conflict_next_document"]
         assert set(restated["rows"]) == {rows[2]["canonical_id"], rows[5]["canonical_id"]}
         assert receipt["contratos"][name]["conflito_rotas_desempate"] is None
         assert receipt["contratos"][update._restated_name(name)]["conflito_rotas_desempate"] == "desempate-teste"
+
+
+# --- the review of PR 91 (13/12/2026) -------------------------------------------------------------------------------------------------------
+
+CALC = {"component_periods": [["2022-01-01", "2022-12-31"], ["2023-01-01", "2023-09-30"], ["2022-01-01", "2022-09-30"]],
+        "component_origins": [["an"], ["yc"], ["yp"]], "component_values": ["100", "70", "95"]}
+PARTS = [{"reference_date": d, "component_documents": [f"C|ITR|{d}|1|{i}"]} for i, d in enumerate(("2022-12-31", "2023-03-31", "2023-06-30", "2023-09-30"))]
+VALUES = [aq.Decimal(x) for x in ("-10", "0", "30", "40")]
+DOCS = {f"C|ITR|{d}|{v}|{n}": f"C|ITR|{d}" for d in ("2022-12-31", "2023-03-31", "2023-06-30", "2023-09-30") for v, n in ((1, 0), (1, 1), (1, 2), (1, 3), (2, 99))}
+
+
+def _verdict(calc=CALC, rows=None, lists=None, documents=DOCS):
+    return aq.next_document_verdict({"calculation": calc}, PARTS, VALUES, "2023-11-01", {"confirm_tolerance": 0.05, "rows": rows or {"yp": ["95", "Y", 0]},
+                                                                                         "lists": lists or [[["2023-08-01", "110", "W"]]], "documents": documents})
+
+
+def test_a1_the_single_income_statement_route_keeps_the_cell_on_the_sum_and_takes_its_followers_there():
+    from marketdata.services import dre_route as dr
+    from marketdata.services import profit_identity as pi
+    r, candidate, _ = _decided()
+    end = "2023-09-30"
+    assert "A" not in pi.candidates(r, end) and pi.by_next_document(r)  # the route the later document contradicted is not a candidate
+
+    def sibling(variable, value):
+        selection = {"period_start": "2022-10-01", "period_end": end, "selected_route": pi.ROUTE_NAMES["A"],
+                     "reported_route": {"value": None, "reasons": ["x"], "origins": []},
+                     "accumulated_route": {"value": str(value), "reasons": [], "origins": ["oa"]},
+                     "quarter_sum_route": {"value": None, "reasons": ["x"], "origins": []}}
+        return {"variable": variable, "value": value, "value_decimal": str(value), "reasons": [], "status": "available", "formula": pi.ROUTE_NAMES["A"],
+                "calculation_json": json.dumps({"method": "accepted_quarters_route_selection", "original_route": {"method": "m", "inputs": [selection]}}),
+                "component_documents": ["doc_A"], "evidence_class": "class_A", "calculation_warnings": []}
+
+    group = {"revenue_ttm": dict(r, variable="revenue_ttm"), "ebit_ttm": sibling("ebit_ttm", 20), "profit_before_tax_ttm": sibling("profit_before_tax_ttm", 15),
+             "income_tax_ttm": sibling("income_tax_ttm", -5), "net_income_total_ttm": sibling("net_income_total_ttm", 10),
+             "discontinued_profit_ttm": sibling("discontinued_profit_ttm", 0), "net_income_owners_ttm": sibling("net_income_owners_ttm", 9)}
+    dr.apply("C", end, group, {"version": "t", "followers": {"net_income_owners_ttm": "net_income_total_ttm"}}, "v")
+    cell = group["revenue_ttm"]
+    assert cell["value"] == 60 and cell["formula"] == pi.ROUTE_NAMES["S"] and dr.EXCEPTION_SUM in cell["calculation_warnings"]
+    assert group["ebit_ttm"]["value"] == 20  # the siblings are not restricted by it
+
+
+def test_a2_the_sum_needs_the_other_leg_within_the_tolerance_or_confirmed():
+    # the current leg also disagrees (accumulated 60, sum 70): the witness of the prior leg alone does not give the cell the sum
+    calc = dict(CALC, component_values=["100", "60", "95"])
+    v = _verdict(calc)
+    assert v["verdict"] == "other_leg_unconfirmed" and v["other_leg"] == "current" and v["other_leg_verdict"] == "no_disagreeing_witness"
+    v = _verdict(calc, rows={"yp": ["95", "Y", 0], "yc": ["60", "Y2", 1]}, lists=[[["2023-08-01", "110", "W"]], [["2023-11-01", "70", "W2"]]])
+    assert v["verdict"] == "quarter_sum" and v["other_leg_verdict"] == "quarter_sum"
+    assert _verdict(dict(CALC, component_values=["100", "68", "95"]))["verdict"] == "quarter_sum"  # 68 x 70: within 5%
+
+
+def test_a3_another_version_of_a_document_of_the_sum_is_not_independent():
+    assert _verdict(lists=[[["2023-08-01", "110", "C|ITR|2022-12-31|2|99"]]])["verdict"] == "same_document_as_quarter_sum"
+    assert _verdict(rows={"yp": ["95", "C|ITR|2023-09-30|1|3", 0]}, lists=[[["2023-08-01", "110", "C|ITR|2023-09-30|2|99"]]])["verdict"] == \
+        "same_document_as_accumulated"
+    assert _verdict(lists=[[["2023-08-01", "110", "C|ITR|2022-12-31|2|99"]]], documents={})["verdict"] == "quarter_sum"  # without the map, by key
+
+
+@pytest.mark.parametrize("mode", ["accepted_observation_quarters", "accepted_series_complete"])
+def test_m1_another_hard_cause_of_the_cell_keeps_the_accumulated_route(mode):
+    rows, c = _conflict(mode=mode)
+    i = len(rows) - 3
+    rows = rows.with_columns(pl.when(pl.int_range(pl.len()) == i).then(pl.lit(["valid_ttm_routes_disagree", "outra_causa_dura"]))
+                             .otherwise(pl.col("reasons")).alias("reasons"))
+    out, _ = apply_contract(rows, c)
+    record = json.loads(last(out)["calculation_json"])["accepted_quarters_candidate"]["route_conflict_next_document"]
+    assert last(out)["value"] == 75 and record["verdict"] == "quarter_sum" and record["other_hard_cause"] and not record["took_quarter_sum"]
+
+
+def test_m4_the_record_says_whether_the_sum_took_the_cell():
+    assert _decided()[1]["route_conflict_next_document"]["took_quarter_sum"] is True
+    assert _decided(witness="96")[1]["route_conflict_next_document"]["took_quarter_sum"] is False

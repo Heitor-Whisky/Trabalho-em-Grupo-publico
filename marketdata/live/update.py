@@ -651,7 +651,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
         # rows of every document of the same windows that some of them contradict
         windows = next_document.witnesses(itr, documents, accumulated_rule)
         next_rows = next_document.candidate_rows(itr_tables, windows, accumulated_rule["statements"], curated_rows)
-        next_guard = next_document.guard(next_rows, windows, next_rule)
+        next_guard = next_document.guard(next_rows, windows, next_rule, documents)
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
     exceptions = breaks.overrides(run.root)
     version = "quebras-receita-" + hashlib.sha256((found.select("company_id", "consolidated", "reference_date").write_csv()
@@ -687,7 +687,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                            "linhas_da_dva": dva_count, "pares_sem_dva_na_fonte": dva_missing})}})},
                "desempate_documento_seguinte": None if next_guard is None else {
                    "janelas_com_testemunha": windows.height, "linhas_das_janelas": next_rows.height, "linhas_com_testemunha_que_discorda": len(next_guard["rows"]),
-                   "listas": len(next_guard["lists"]), "visoes": next_guard["views"]},
+                   "listas": len(next_guard["lists"]), "documentos": len(next_guard["documents"]), "visoes": next_guard["views"]},
                "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):
