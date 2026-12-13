@@ -201,3 +201,17 @@ def test_a_integracao_mantem_a_origem_na_raiz_da_linhagem():
     assert _integrate(_group(140.0, 140.0, 40.0, 'divulgado_sem_par', 'divulgado_sem_par'))['ebitda_ttm'] == (140.0, 'divulgado_sem_par')
     vazio = _integrate(_group(None, 130.0, None, None, 'estimado'))
     assert vazio == {'ebitda_ttm': (None, None), 'ebitda_estimated_ttm': (130.0, 'estimado')}
+
+
+def test_restated_view_last_resort_takes_the_newest_release_unless_older_than_the_statements(tmp_path):
+    # researcher, card of 13/12/2026: "O mais recente, se não for anterior"
+    from tests.test_disclosed_ebitda_judge import restated
+    two = [record(tmp_path, '120', available='2023-04-20', id='velho'), record(tmp_path, '106', available='2023-05-02', id='novo')]
+    full = {f'{n}_{s}': unavailable('absent') for n in ('ebitda', 'ebitda_disclosed', 'dda_income') for s in ('quarter', 'ttm')}
+    restated(values(), two, '2023-04-15')._disclosed_ebitda_last_resort(full, '2023-03-31', POLICY)
+    assert full['ebitda_disclosed_quarter'].value == 106 and full['ebitda_quarter'].value == 106
+    full = {f'{n}_{s}': unavailable('absent') for n in ('ebitda', 'ebitda_disclosed', 'dda_income') for s in ('quarter', 'ttm')}
+    restated(values(), two, '2023-05-10')._disclosed_ebitda_last_resort(full, '2023-03-31', POLICY)
+    reason = 'disclosed_EBITDA_older_than_statements_read_in_restated_view'
+    assert full['ebitda_disclosed_quarter'].value is None and reason in full['ebitda_disclosed_quarter'].reasons
+    assert full['ebitda_quarter'].value is None and full['ebitda_quarter'].calculation['ebitda_last_resort']['source'] is None
