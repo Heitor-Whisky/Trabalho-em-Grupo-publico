@@ -74,15 +74,27 @@ def _predecessor_index(contract, frame, predecessors):
     ``predecessors`` (a frame of other companies' rows), taken before any recipe."""
     from marketdata.services import vehicle_stock
     settings = contract.get(vehicle_stock.KEY)
-    if not settings or not settings.get('successions'):
+    if not settings:
         return {}
+    # the company's own balance of 31/12 of the year before, for the detector without the prior-year one (decision of 13/12/2026)
+    index = _fiscal_year_end_index(settings, frame)
+    if not settings.get('successions'):
+        return index
     wanted = vehicle_stock.predecessor_companies(settings, [e['company_id'] for e in settings['successions']])
     variables = vehicle_stock.needed_variables(settings)
     rows = []
     for f in [frame, predecessors]:
         if f is not None and f.height:
             rows += f.filter(pl.col('company_id').is_in(wanted) & pl.col('variable').is_in(variables)).to_dicts()
-    return vehicle_stock.predecessor_index(settings, rows)
+    return vehicle_stock.predecessor_index(settings, rows) | index
+
+
+def _fiscal_year_end_index(settings, frame):
+    from marketdata.services import vehicle_stock
+    if not settings['detector'].get('fiscal_year_end') or frame is None or not frame.height:
+        return {}
+    columns = [c for c in KEYS + ['variable', 'value', 'value_decimal', 'knowledge_date', 'observation_document'] if c in frame.columns]
+    return vehicle_stock.fiscal_year_end_index(settings, frame.filter(pl.col('variable') == settings['detector']['current']).select(columns).to_dicts())
 
 
 def _vehicle_flow_keys(contract, frame):
@@ -92,7 +104,7 @@ def _vehicle_flow_keys(contract, frame):
     if not settings or not settings.get('flows') or frame is None or not frame.height:
         return frozenset()
     detector = [settings['detector']['current'], settings['detector']['prior']]
-    columns = [c for c in KEYS + ['variable', 'value', 'value_decimal'] if c in frame.columns]
+    columns = [c for c in KEYS + ['variable', 'value', 'value_decimal', 'knowledge_date'] if c in frame.columns]
     return frozenset(vehicle_stock.flow_keys(settings, frame.filter(pl.col('variable').is_in(detector)).select(columns).to_dicts()))
 
 

@@ -207,3 +207,55 @@ def test_flows_stay_when_the_window_starts_after_the_documented_effective_date()
     keys = vehicle_stock.flow_keys(dict(settings([SUCCESSION]), **FLOWS), frame.to_dicts())
     assert keys == set()
     assert vehicle_stock.flow_keys(dict(settings(), **FLOWS), frame.to_dicts()) == {('S', END)}
+
+
+def detector(**flags):
+    s = dict(settings(), **FLOWS)
+    s['detector'] = dict(s['detector'], **flags)
+    return s
+
+
+def test_a_prior_year_balance_of_zero_fires_only_with_prior_zero():
+    # decisão do pesquisador de 13/12/2026 (achado 7 da auditoria de 08/12/2026): zero é a casca no extremo
+    group = {r['variable']: r for r in rows('S', END, dict(assets=2000.0, assets_prior_year_at_current_cutoff=0.0))}
+    assert vehicle_stock.detect(settings(), group) is None
+    assert vehicle_stock.detect(detector(prior_zero=True), group)[1:] == (0, 'prior_year_quarter_end')
+    negative = {r['variable']: r for r in rows('S', END, dict(assets=2000.0, assets_prior_year_at_current_cutoff=-5.0))}
+    assert vehicle_stock.detect(detector(prior_zero=True), negative) is None
+
+
+def shell_frame(december=50.0, known='2018-03-15'):
+    # sem ativo de doze meses antes; o balanço de 31/12/2017 da própria companhia é a casca
+    data = rows('S', END, dict(successor(), assets_prior_year_at_current_cutoff=None, assets_average=None, revenue_ttm=150.0, revenue_ttm_prior_year_at_current_cutoff=None))
+    data += rows('S', '2017-12-31', dict(successor(assets=december, prior=december), revenue_ttm=1.0,
+                                        revenue_ttm_prior_year_at_current_cutoff=1.0), knowledge=known)
+    return pl.DataFrame(data, infer_schema_length=None)
+
+
+def test_without_the_prior_year_balance_the_end_of_the_previous_fiscal_year_decides():
+    on = contract(detector(fiscal_year_end=True))
+    out, _ = apply_contract(shell_frame(), on)
+    c = {r['variable']: r for r in out.filter(pl.col('reference_date') == END).to_dicts()}
+    assert c['revenue_ttm']['value'] is None and vehicle_stock.FLOW_REASON in c['revenue_ttm']['reasons']
+    assert c['roa_ttm']['value'] is None and vehicle_stock.NA_REASON in c['roa_ttm']['reasons']
+    evidence = json.loads(c['invested_capital_average']['calculation_json'])['vehicle']
+    assert evidence['basis'] == 'previous_fiscal_year_end' and evidence['prior'] == '50.0'
+    assert evidence['prior_observation']['reference_date'] == '2017-12-31'
+    # off, or a December balance that is not a shell, or one not known at the cutoff: nothing changes
+    for frame, settings_ in [(shell_frame(), detector()), (shell_frame(december=500.0), detector(fiscal_year_end=True)),
+                             (shell_frame(known='2018-09-01'), detector(fiscal_year_end=True))]:
+        assert vehicle_stock.flow_keys(settings_, frame.to_dicts()) == set()
+    assert vehicle_stock.flow_keys(detector(fiscal_year_end=True), shell_frame().to_dicts()) == {('S', END)}
+
+
+def test_a_december_observation_does_not_look_for_another_year_end():
+    data = rows('S', '2018-12-31', dict(assets=2000.0, assets_prior_year_at_current_cutoff=None), knowledge='2019-03-01')
+    data += rows('S', '2017-12-31', dict(assets=10.0), knowledge='2018-03-01')
+    assert vehicle_stock.fiscal_year_end_index(detector(fiscal_year_end=True), data) == {}
+
+
+def test_the_repository_rule_turns_on_both_detector_flags():
+    loaded = vehicle_stock.validate(json.loads((ROOT / 'versionado/live/veiculo.json').read_text('utf8')), check_evidence=False)
+    assert loaded['detector']['prior_zero'] is True and loaded['detector']['fiscal_year_end'] is True
+    with pytest.raises(ValueError, match='prior_zero'):
+        vehicle_stock.validate(detector(prior_zero='sim'), check_evidence=False)

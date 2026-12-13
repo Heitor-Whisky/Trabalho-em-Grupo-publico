@@ -6,6 +6,12 @@ and every ratio over a mean stock about doubles (Ambev 2014-06: ROA 35.9%; Smile
 
 The researcher's rule (08/12/2026, three cards), equal for every company:
 - detector: the prior-year ``assets`` known at the cutoff is positive and below 1/``ratio`` of the current ``assets`` (``ratio`` 20);
+  with ``detector.prior_zero`` (decision of 13/12/2026, card after finding 7 of the audit of 08/12/2026) a prior-year ``assets`` of zero
+  fires too: zero is the shell at its extreme (020540 2011-12: 6.5 billion against zero). With ``detector.fiscal_year_end`` (same card), an
+  observation without the prior-year ``assets`` compares the current one with the ``assets`` of the company's own observation at the end of
+  the previous fiscal year (31/12 of the year before, inside the twelve-month window), when that observation is known at the cutoff
+  (its knowledge_date on or before the current one's): the closest documented balance of the window (023264 2013-09: 44 times the
+  balance of 31/12/2012). The evidence of the cell says which balance fired (``basis``). Without either balance nothing changes;
 - when it fires, every mean stock of the observation (``stocks``: assets, equity, invested capital) is NA with the cause
   ``prior_year_stock_of_vehicle_company``, and so is every variable read from them (``dependents``: ROA, ROE, turnover, CFO/assets, ROIC);
 - with a documented succession (``successions``: successor, predecessor, accounting effective date and the evidence file with its sha256)
@@ -42,6 +48,7 @@ UNAVAILABLE = 'predecessor_stock_unavailable'
 NOT_RECOMPUTED = 'vehicle_predecessor_dependent_not_recomputed'
 FLOW_REASON = 'twelve_month_flow_of_vehicle_company'
 GROWTH_REASON = 'growth_base_of_vehicle_company'
+FISCAL_YEAR_END = '__fiscal_year_end__'  # key namespace of the own-company balances of 31/12 in the predecessor index
 REASONS = (NA_REASON, NOT_KNOWN, UNAVAILABLE, NOT_RECOMPUTED, FLOW_REASON, GROWTH_REASON)
 HYPOTHESIS = 'prior_year_stock_of_documented_predecessor'
 STOCK_FIELDS = ('average', 'current', 'prior')
@@ -60,6 +67,9 @@ def validate(settings, check_evidence=True):
     detector = settings['detector']
     if not detector.get('current') or not detector.get('prior'):
         raise ValueError(f'{KEY}: detector requer current e prior')
+    for flag in ('prior_zero', 'fiscal_year_end'):
+        if flag in detector and not isinstance(detector[flag], bool):
+            raise ValueError(f'{KEY}: detector.{flag} tem de ser true ou false')
     averages = set()
     for stock in settings['stocks']:
         if not stock.get('average') or not stock.get('current') or set(stock) - set(STOCK_FIELDS):
@@ -99,7 +109,33 @@ def flow_keys(settings, rows):
     for r in rows:
         if r['variable'] in wanted:
             groups.setdefault((r['company_id'], r['reference_date']), {})[r['variable']] = r
-    return {key for key, group in groups.items() if detect(settings, group) is not None and _succession(settings, *key) is None}
+    ends = fiscal_year_end_index(settings, rows)
+    return {key for key, group in groups.items()
+            if detect(settings, group, ends.get((FISCAL_YEAR_END, *key))) is not None and _succession(settings, *key) is None}
+
+
+def fiscal_year_end_index(settings, rows):
+    """{(FISCAL_YEAR_END, company_id, reference_date): row of the detector's current variable at 31/12 of the year before} for the
+    observations outside December whose own observation at the end of the previous fiscal year is known at their cutoff (``detector.fiscal_year_end``).
+    ``rows``: dicts with company_id, reference_date, variable, value (value_decimal) and knowledge_date."""
+    if not settings or not settings['detector'].get('fiscal_year_end'):
+        return {}
+    current = settings['detector']['current']
+    own = {}
+    for r in rows:
+        if r['variable'] == current:
+            own[(r['company_id'], str(r['reference_date'])[:10])] = r
+    index = {}
+    for (company, end), r in own.items():
+        if end[5:] == '12-31':
+            continue  # in December the prior-year quarter end is the end of the previous fiscal year
+        previous = own.get((company, f'{int(end[:4]) - 1}-12-31'))
+        if previous is None or _decimal(previous) is None:
+            continue
+        known, cutoff = str(previous.get('knowledge_date') or '')[:10], str(r.get('knowledge_date') or '')[:10]
+        if known and cutoff and known <= cutoff:
+            index[(FISCAL_YEAR_END, company, r['reference_date'])] = dict(previous)
+    return index
 
 
 def _matching(group, patterns):
@@ -167,13 +203,19 @@ def _add_hypothesis(row, hypothesis):
     row['hypotheses_json'] = json.dumps(merged, ensure_ascii=False)
 
 
-def detect(settings, group):
-    """(current, prior) when the detector fires on this observation, else None."""
-    current = _decimal(group.get(settings['detector']['current']))
-    prior = _decimal(group.get(settings['detector']['prior']))
-    if current is None or prior is None or current <= 0 or prior <= 0:
+def detect(settings, group, fiscal_year_end=None):
+    """(current, prior, basis) when the detector fires on this observation, else None. ``fiscal_year_end``: the row of the current variable
+    at 31/12 of the year before (``fiscal_year_end_index``), read only when the prior-year one is absent and ``detector.fiscal_year_end``."""
+    detector = settings['detector']
+    current = _decimal(group.get(detector['current']))
+    prior, basis = _decimal(group.get(detector['prior'])), 'prior_year_quarter_end'
+    if prior is None and detector.get('fiscal_year_end') and fiscal_year_end is not None:
+        prior, basis = _decimal(fiscal_year_end), 'previous_fiscal_year_end'
+    if current is None or prior is None or current <= 0 or prior < 0:
         return None
-    return (current, prior) if prior * Decimal(str(settings['ratio'])) < current else None
+    if prior == 0:
+        return (current, prior, basis) if detector.get('prior_zero') else None
+    return (current, prior, basis) if prior * Decimal(str(settings['ratio'])) < current else None
 
 
 def before_recipes(key, group, changed, settings, predecessors, recipe_outputs, flows=frozenset()):
@@ -200,12 +242,15 @@ def before_recipes(key, group, changed, settings, predecessors, recipe_outputs, 
                 changed.add((*key, name))
             changes.append({'company_id': company, 'reference_date': end, 'variable': name, 'previous_value': previous,
                             'value': None, 'contract_version': settings['version']})
-    found = detect(settings, group)
+    year_end = predecessors.get((FISCAL_YEAR_END, company, end))
+    found = detect(settings, group, year_end)
     if found is None:
         return ({'branch': 'flows', 'nulled': nulled, 'averages': set()} if nulled else None), changes
-    current, prior = found
+    current, prior, basis = found
     evidence = {'rule': settings['version'], 'detector': settings['detector'], 'ratio': str(settings['ratio']),
                 'current': str(current), 'prior': str(prior)}
+    if basis != 'prior_year_quarter_end':  # the evidence of the cells that fired before 13/12/2026 stays the same
+        evidence.update(basis=basis, prior_observation={k: year_end.get(k) for k in ('reference_date', 'knowledge_date', 'observation_document')})
     succession = _succession(settings, company, end)
     state = {'branch': 'na', 'reason': NA_REASON, 'evidence': evidence, 'averages': {s['average'] for s in settings['stocks']}, 'nulled': nulled}
     replacements = {}
