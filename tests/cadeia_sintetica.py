@@ -1,0 +1,340 @@
+"""Um mundo sintético pequeno para a cadeia da base (marketdata/cadeia_base): duas rodadas do painel, a base anterior feita pelo motor e a cadeia
+que a aprovou, para tests/test_cadeia_base_sintetica.py rodar a cadeia inteira no CI (decisão do pesquisador de 12/12/2026: "Cadeia no pacote,
+insumos declarados", com a cadeia numa amostra pequena no CI).
+
+O mundo é montado com as mesmas funções que a cadeia chama: a formação e o preparo da base anterior pelo motor (formation_panel, estimation_preparation)
+e as camadas pela marketdata/live/base.py. Os recibos da cadeia anterior (trava.json, formacao/comparacao.json, camadas/relatorio.json) só registram o
+sha256 do que foi montado, como a cadeia real registra. A rodada nova repete os dados da anterior, salvo ``mudar``: assim a cadeia confere as
+ligações entre as etapas, a vigia, os recibos e os portões; as particularidades dos dados reais ficam com a prova por sha256 no PC.
+
+Nada aqui lê data/ do repositório: tudo fica em ``raiz`` (o projeto) e ``raiz/motor`` (o motor).
+"""
+import json
+import shutil
+from datetime import date, timedelta
+from pathlib import Path
+
+import numpy as np
+import polars as pl
+
+from marketdata.live import base as live_base
+from marketdata.services import estimation_preparation, formation_panel
+from marketdata.utils.files import compute_file_sha256
+
+COMPANIES = [f"BR_CVM_00010{i}" for i in range(1, 7)]
+TICKERS = {c: f"CO{i}3" for i, c in enumerate(COMPANIES, 1)}
+DELISTED = date(2022, 9, 15)
+LINEAGE_VARIABLES = ["assets", "assets_prior_year_at_current_cutoff", "assets_average", "net_income_total_ttm", "roa_ttm", "equity_total", "cash",
+                     "revenue_ytd_same_doc", "revenue_ytd_same_doc_prior_year", "revenue_ytd_yoy_same_doc"]
+OLD, OLD_BASE_LABEL, NEW, NEW_BASE_LABEL = "r1", "r1_base", "r2", "r2_base"
+ACCOUNTS = {"company_id": pl.String, "document_id": pl.String, "document_key": pl.String, "statement_type": pl.String, "consolidated": pl.Boolean, "account_code": pl.String,
+            "start_date": pl.String, "end_date": pl.String, "exercise_order": pl.String, "scale": pl.String, "filing_date": pl.String, "analytic_value": pl.Float64}
+LAYER_OUTPUTS = ("metadados.parquet", "revisoes_conhecidas_por_linha.csv", "equivalencia_escopo_b3.csv", "equivalencia_escopo_b3_teste.csv", "marcas.csv")
+
+
+def sha(path) -> str:
+    return compute_file_sha256(Path(path))
+
+
+def write_json(path: Path, value) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    return path
+
+
+def quarter_ends(start: date, end: date) -> list:
+    out, d = [], start
+    while d <= end:
+        out.append(d)
+        d = formation_panel.quarter_end(d, 1)
+    return out
+
+
+def trading_days(start: date, end: date) -> list:
+    days, d = [], start
+    while d <= end:
+        if d.weekday() < 5 and (d.month, d.day) not in {(12, 31), (1, 1), (12, 25)}:
+            days.append(d)
+        d += timedelta(days=1)
+    return days
+
+
+# --- os dados de uma rodada do painel -------------------------------------------------------------------------------------------------------------
+
+def statements(seed: int = 7) -> tuple:
+    """(painel, trilha, documentos): uma demonstração por companhia e trimestre, de 2019-03 a 2023-09, com a linhagem das variáveis das regressoras."""
+    rng = np.random.default_rng(seed)
+    refs = quarter_ends(date(2019, 3, 31), date(2023, 9, 30))
+    panel, trail, docs, accounts = [], [], [], []
+    for n, c in enumerate(COMPANIES):
+        for i, ref in enumerate(refs):
+            kind = "DFP" if ref.month == 12 else "ITR"
+            known = ref + timedelta(days=80 if kind == "DFP" else 40)
+            doc = f"{c}|{kind}|{ref}|1|{n * 100 + i}"
+            assets = 1000.0 * (1 + 0.03 * i) * (1 + n * 0.1)
+            prior = assets / 1.12
+            ni = float(rng.normal(30, 40))
+            prior_rev = 300.0 * ref.month / 12 * (1 + n)
+            current_rev = prior_rev * float(rng.uniform(0.8, 1.4))
+            row = dict(company_id=c, reference_date=str(ref), knowledge_date=f"{known}T00:00:00", filing_version=1, observation_document=doc, document_type=kind,
+                       name=f"Companhia {n + 1}", first_version_missing_alert=False, scope_inherited=False, source_scope_label="consolidado", comparability_policy="pit",
+                       assets=assets, assets_prior_year_at_current_cutoff=prior, assets_average=(assets + prior) / 2, net_income_total_ttm=ni,
+                       roa_ttm=ni / ((assets + prior) / 2), equity_total=assets * 0.4, cash=assets * 0.05, revenue_ttm=prior_rev * 12 / ref.month,
+                       revenue_ytd_same_doc=current_rev, revenue_ytd_same_doc_prior_year=prior_rev, revenue_ytd_yoy_same_doc=current_rev / prior_rev - 1,
+                       net_income_total_ttm__gap="available", net_income_total_ttm__gap_cause=None,
+                       market_value_date=str(ref), beta_months_predecessor=0, beta_months_previous_selection=0, selection_tier="main",
+                       instrument_id=f"i{TICKERS[c]}", ticker=TICKERS[c], isin=f"BR{TICKERS[c]}", provider_symbol=TICKERS[c] + ".SA", selection_status="selected",
+                       presence=1.0, calculable=True, coverage_fraction=1.0, full_history=True, mean_daily_volume=1e6, liquidity_95=True, window_start="2019-01-01",
+                       window_end="2019-12-31", expected_sessions=250, covered_sessions=250, traded_sessions=250, occurrence_start="2019-01-02", occurrence_end="2024-04-30")
+            panel.append(row)
+            for v in LINEAGE_VARIABLES:
+                # uma célula com candidato de escopo misto (a regra B3 testa e recusa: sem contas candidatas), para a camada de equivalência ter linhas
+                candidate = (n, i, v) == (0, 8, "net_income_total_ttm")
+                if candidate:  # o trimestre individual igual ao consolidado no documento: a regra B3 aceita (equivalente)
+                    accounts.append((c, doc.split("|")[-1], doc, "DRE", False, "3.11", str(date(ref.year, ref.month - 2, 1)), str(ref), "ÚLTIMO", "UNIDADE", str(known), ni))
+                calc = json.dumps({"accepted_quarters_candidate": {"components": [
+                    {"consolidated": scope, "reference_date": str(ref), "value": ni, "observation_document": doc, "component_documents": [doc]} for scope in (True, False)]}})
+                trail.append(dict(company_id=c, reference_date=str(ref), variable=v, value=row[v], result_available_from=str(known), result_known_at_observation_cutoff=True,
+                                  accepted_series_source_scopes=["consolidated"], unit="ratio" if v in ("roa_ttm", "revenue_ytd_yoy_same_doc") else "BRL", consolidated=True, source_consolidated=True,
+                                  component_documents=[doc], calculation_route="reported", reasons=[], observation_document=doc, knowledge_date=str(known),
+                                  calculation_warnings=[], calculation_json=calc if candidate else "{}"))
+            prior_end = date(ref.year - 1, ref.month, 28) + timedelta(days=4)
+            prior_end = prior_end - timedelta(days=prior_end.day)
+            docs.append(dict(document_key=doc, company_id=c, document_type=kind, reference_date=str(ref), filing_version=1, filing_date=str(known), regimes=[True],
+                             economic_starts=[str(date(ref.year - 1, 1, 1)), str(date(ref.year, 1, 1))], economic_ends=[str(prior_end), str(ref)]))
+    return (pl.DataFrame(panel, infer_schema_length=None), pl.DataFrame(trail, infer_schema_length=None), pl.DataFrame(docs, infer_schema_length=None),
+            pl.DataFrame(accounts, schema=ACCOUNTS, orient="row"))
+
+
+def market(folder: Path, seed: int = 11) -> dict:
+    """Preços, fontes, candidatos e CDI da formação (o mercado não muda entre as rodadas: a formação o lê com o sha256 do manifest anterior)."""
+    rng = np.random.default_rng(seed)
+    days = trading_days(date(2019, 1, 2), date(2024, 4, 30))
+    prices = []
+    for c in COMPANIES:
+        level = 10.0
+        for d in days:
+            level *= float(np.exp(rng.normal(0.0003, 0.015)))
+            if c == COMPANIES[-1] and d > DELISTED:  # a última companhia sai da bolsa (o cenário de deslistagem tem linha)
+                break
+            prices.append(dict(provider_symbol=TICKERS[c] + ".SA", date=d, adjusted_close=level, close=level * 1.1, volume=1000.0))
+    index, filler = 1000.0, 5.0
+    for d in days:
+        index *= float(np.exp(rng.normal(0.0002, 0.01)))
+        prices.append(dict(provider_symbol="^BVSP", date=d, adjusted_close=index, close=index, volume=0.0))
+        prices.append(dict(provider_symbol="FILL3.SA", date=d, adjusted_close=filler, close=filler, volume=10.0))
+    candidates = [dict(company_id=c, ticker=TICKERS[c], share_class="ON", valid_from="2019-01-02", valid_to=str(DELISTED) if c == COMPANIES[-1] else "", provider_symbol=TICKERS[c] + ".SA",
+                       instrument_id=f"i{TICKERS[c]}", left_censored="false", isin=f"BR{TICKERS[c]}", predecessor_ticker="", issuer_name=c) for c in COMPANIES]
+    folder.mkdir(parents=True, exist_ok=True)
+    out = {"prices": folder / "precos.parquet", "sources": folder / "fontes.csv", "candidates": folder / "candidatos.csv", "risk_free": folder / "cdi.parquet",
+           "universe": folder / "universo.parquet", "registry": folder / "cadastro.parquet", "comparability_alerts": folder / "alertas_comparabilidade.csv"}
+    pl.DataFrame({"company_id": [COMPANIES[1]], "formation_date": ["2021-03-31"], "quebra_comparabilidade_nivel": [True],
+                  "quebra_comparabilidade_crescimento": [False]}).write_csv(out["comparability_alerts"])
+    pl.DataFrame(prices).write_parquet(out["prices"])
+    symbols = sorted({p["provider_symbol"] for p in prices})
+    pl.DataFrame(dict(provider_symbol=symbols, status="observed", snapshot="yahoo.json", chart_sha256="abc", obtained_at="2026-10-02")).write_csv(out["sources"])
+    pl.DataFrame(candidates).write_csv(out["candidates"])
+    pl.DataFrame(dict(date=days, cdi_pct_dia=0.04)).write_parquet(out["risk_free"])
+    pl.DataFrame([dict(company_id=c, name=c, included=True, reasons=[], recovered=False, review_class=None, review_reason=None) for c in COMPANIES],
+                 schema_overrides={"review_class": pl.String, "review_reason": pl.String, "reasons": pl.List(pl.String)}).write_parquet(out["universe"])
+    pl.DataFrame(dict(internal_company_id=COMPANIES, setor_atividade_cvm=["Energia Elétrica", "Alimentos"] * 3, codigo_cvm=[c[-6:] for c in COMPANIES],
+                      cnpj_digits=[f"{i:014d}" for i in range(len(COMPANIES))])).write_parquet(out["registry"])
+    return out
+
+
+def formation_config(mkt: dict, panel: Path, output: Path) -> dict:
+    return dict(inputs=dict(panel=panel.as_posix(), prices=mkt["prices"].as_posix(), sources=mkt["sources"].as_posix(), candidates=mkt["candidates"].as_posix(),
+                            risk_free=mkt["risk_free"].as_posix()),
+                output=output.as_posix(), formation_start="2020-03-31", formation_end="2023-12-31", maximum_statement_age_days=200, minimum_symbols_per_day=2,
+                benchmark_symbol="^BVSP", instrument_policy=dict(mode="share_class_priority", class_priority=[["ON"], ["PN"], ["UNT"]], minimum_presence=0.95,
+                                                                 minimum_coverage=1.0, alternative_class_priority=[["ON", "PN", "UNT"]]),
+                flag_beyond_panel_horizon=True, risk_free_rate_column="cdi_pct_dia", statement_fallback=True)
+
+
+FEATURES = [
+    dict(source="roa_ttm", name="roa_pct", transform="percent", dependencies=["net_income_total_ttm", "assets_average", "assets", "assets_prior_year_at_current_cutoff"],
+         checks=[dict(operation="ratio", target="roa_ttm", numerator="net_income_total_ttm", denominator="assets_average")], definition="ROA", formula="", unit="pp", limitation=""),
+    dict(source="equity_total", denominator="assets", name="equity_assets_pct", transform="ratio_percent", definition="PL", formula="", unit="pp", limitation=""),
+    dict(source="assets", name="ln_assets", transform="log_positive", definition="ln", formula="", unit="log", limitation=""),
+    dict(source="cash", denominator="assets", name="cash_assets_pct", transform="ratio_percent", required=False, definition="caixa", formula="", unit="pp", limitation=""),
+    dict(source="revenue_ytd_yoy_same_doc", name="revenue_growth_pct", transform="percent", dependencies=["revenue_ytd_same_doc", "revenue_ytd_same_doc_prior_year"],
+         required=False, definition="crescimento", formula="", unit="pp", limitation=""),
+    # os nomes das variáveis novas da v17 (a trava as procura: mapa_colunas.NEW_FEATURES_V17); aqui, do patrimônio contábil
+    dict(source="equity_total", name="ln_bm", transform="log_positive", required=False, definition="ln PL", formula="", unit="log", limitation=""),
+    dict(source="equity_total", denominator="assets", name="bm_pl_total", transform="ratio_percent", required=False, definition="PL/ativo", formula="", unit="pp", limitation=""),
+]
+
+
+def base_config(inputs: dict, output: Path) -> dict:
+    names = ["return_future_pct", "roa_pct", "equity_assets_pct", "cash_assets_pct"]
+    return dict(inputs={k: (v.as_posix() if isinstance(v, Path) else v) for k, v in inputs.items()}, output=output.as_posix(),
+                observation_key=["company_id", "formation_date"], signal_column="formation_date", horizon_mode="next_formation_date",
+                endpoint_observed_columns=["entry_traded_3m", "exit_traded_3m"], require_endpoints_observed=True, require_b3_endpoints=False,
+                reference_start="2019-01-01", reference_end="2023-12-31", assessment_date="2026-10-02", market_coverage_end="2024-04-30", horizon_months=3,
+                minimum_presence=0.95, minimum_liquidity_coverage=1.0, maximum_statement_age_days=200, exclude_mixed_scope_features=True,
+                extreme_return_abs_flag=1.0, evaluation_split=dict(construction_end="2021-12-31"),
+                winsorization=dict(quantiles=[0.1, 0.9], by="signal_date", columns=names, population="formation_eligible", admissible_only=True, na_inadmissible=True),
+                maturity_basis="formation_eligible", winsorization_alternatives=[dict(label="w25", quantiles=[0.25, 0.75])],
+                estimation_columns=["return_future_pct_winsor", "roa_pct_winsor", "equity_assets_pct_winsor", "ln_assets"],
+                positive_denominators=["assets", "assets_average"], small_denominator_fields=["revenue_ttm"], features=FEATURES,
+                feature_sets=dict(basico=["roa_pct", "equity_assets_pct", "ln_assets"]), internal_gap_policy=dict(mode="exclude", variables=["net_income_total_ttm"]),
+                sensitivity_scenarios=[["main", {}]], export_columns=["return_status_3m", "firm_id", "revenue_ttm"],
+                benchmark=dict(symbol="^BVSP", return_column="benchmark_return", require=False), horizon_alternatives=[3],
+                gretl_export=dict(columns={"firm_id": "firm_id", "signal_period_id": "time_id", "company_id": "company_id", "formation_date": "formation_date", "return_future_pct_winsor": "ret3m_w",
+                                           "roa_pct_winsor": "roa_w", "complete_basico": "complete_basic", "capitalizacao_direitos_economicos": "cap_direitos_econ",
+                                           "capitalizacao_quantidade_documental": "cap_qtd_documental"}, booleans_as_integers=True),
+                dictionary=[dict(variable="firm_id", definition="id", unit="", formula="", limitation="")],
+                company_coverage={"short_series_thresholds": [4, 8]}, minimum_observation_scenarios={"thresholds": [8, 4], "common_set": "basico", "gretl_common": True},
+                statement_fallback={"scenarios": ["R1", "R2"]}, revenue_growth_period={"small_base_annual_pct": 1.0, "review_starts": True}, maturity_predecessors=[], prior_eligible_count=True, extra_row_scenarios={"delisting": {"returns_pct": [-30, -100]}},
+                quality_flags={"flags": [{"name": "salto_ativo", "rule": "ratio_jump", "current": "assets", "prior": "assets_prior_year_at_current_cutoff", "ratio": 3,
+                                          "unless": "quebra_comparabilidade", "gretl": "asset_jump", "explanation": "Salto do ativo"}]})
+
+
+# --- o mundo --------------------------------------------------------------------------------------------------------------------------------------
+
+def release(live: Path, label: str, previous: str, panel: pl.DataFrame, trail: pl.DataFrame, docs: pl.DataFrame) -> Path:
+    """data/live/<rótulo>: painel, documentos, linhagem (a trilha sem calculation_json), dicionário e o recibo."""
+    folder = live / label
+    folder.mkdir(parents=True, exist_ok=True)
+    panel.write_parquet(folder / "painel_fundamentos.parquet")
+    docs.write_parquet(folder / "documentos.parquet")
+    trail.drop("calculation_json").write_parquet(folder / "linhagem_pit.parquet")
+    pl.DataFrame({"variable": panel.columns}).write_parquet(folder / "dicionario.parquet")
+    write_json(folder / "release.json", {"nome": label, "anterior": previous, "regras": [],
+                                         "sha256": {n: sha(folder / n) for n in ("painel_fundamentos.parquet", "documentos.parquet", "linhagem_pit.parquet")}})
+    return folder
+
+
+def run_folder(folder: Path, trail: pl.DataFrame, docs: pl.DataFrame, accounts: pl.DataFrame) -> Path:
+    """<motor>/vivo_<rótulo>: a trilha reintegrada, as contas candidatas (só no basic), a lista do reapresentado e as fontes que a publicação marcou (nenhuma)."""
+    (folder / "pit/reintegrado").mkdir(parents=True, exist_ok=True)
+    trail.write_parquet(folder / "pit/reintegrado/analytical_long.parquet")
+    stages = []
+    for stage in ("basic", "legacy", "current"):
+        path = folder / f"contas/{stage}.parquet"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        (accounts if stage == "basic" else accounts.clear()).write_parquet(path)
+        stages.append({"name": stage, "accounts": path.as_posix()})
+    docs.write_parquet(folder / "reapresentado_documentos.parquet")
+    write_json(folder / "configs/run_pit.json", {"stages": stages})
+    write_json(folder / "configs/run_restated.json", {"documents": (folder / "reapresentado_documentos.parquet").as_posix()})
+    marks = pl.DataFrame(schema={"company_id": pl.String, "reference_date": pl.String, "variable": pl.String, "_marcas": pl.List(pl.String), "mudou_valor": pl.Boolean})
+    (folder / "publicacao").mkdir(parents=True, exist_ok=True)
+    marks.write_parquet(folder / "publicacao/fontes_mudadas.parquet")
+    marks.write_parquet(folder / "publicacao/fontes_mudadas_reapresentado.parquet")
+    return folder
+
+
+def flag_sources(folder: Path, anchor: Path) -> dict:
+    """As tabelas curadas das marcas (fontes_marcas da configuração) e os logs da curadoria viva, com uma linha cada, fora das linhas da formação."""
+    folder.mkdir(parents=True, exist_ok=True)
+    c = COMPANIES[0]
+    tables = {"fixed": pl.DataFrame({"company_id": [c], "formation_date": ["2018-06-30"], "janela_apos_cancelamento_registro": ["false"]}),
+              "units": pl.DataFrame({"company_id": [c], "ano_mes": ["2018-06"], "tipo": ["classes_pela_unit"]}),
+              "capitalization_v15": pl.DataFrame({"company_id": [c], "ano_mes": ["2018-06"], "tipo": ["quantidade_documental_fora_do_ff3"]}),
+              "capitalization_v15_3": pl.DataFrame({"company_id": [c], "ano_mes": ["2018-09"], "tipo": ["escala_potencia_10"]}),
+              "capitalization_v17": pl.DataFrame({"company_id": [c], "formation_date": ["2018-09-30"]}),
+              "cfo_levels": pl.DataFrame({"company_id": [c], "reference_date": ["2018-03-31"], "nivel": ["1"]}),
+              "successions": pl.DataFrame({"company_id": [c], "predecessor_company_id": [""]})}
+    out = {}
+    for name, frame in tables.items():
+        frame.write_csv(folder / f"{name}.csv")
+        out[name] = folder / f"{name}.csv"
+    out["anchor"] = anchor
+    for name in ("viva", "auditoria", "marca"):
+        pl.DataFrame({"company_id": [c], "ano_mes": ["2018-12"]}).write_csv(folder / f"log_{name}.csv")
+    out["live_capitalization"] = [folder / "log_viva.csv"]
+    return out
+
+
+def write_layers(folder: Path, layers: dict) -> dict:
+    """As camadas como a etapa camadas.main as grava (parquet zstd, CSV sem troca de fim de linha)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, frame in layers.items():
+        if name.endswith(".parquet"):
+            frame.write_parquet(folder / name, compression="zstd")
+        else:
+            (folder / name).write_text(frame.write_csv(), encoding="utf8", newline="")
+    return {n: sha(folder / n) for n in LAYER_OUTPUTS}
+
+
+def layers_of(formation_b: Path, trail: Path, lineage: Path, documents: Path, accounts: list, sources: live_base.FlagSources, cfg: dict) -> dict:
+    """As camadas pelas funções da base viva, como a etapa camadas.main as faz."""
+    lineage_rows = live_base.lineage(lineage, live_base.lineage_variables(cfg))
+    revisions = live_base.known_revisions(formation_b, lineage_rows, documents)
+    catalog, tested = live_base.scope_equivalence(trail, lineage_rows, accounts, documents)
+    marks, _ = live_base.row_flags(formation_b, trail, revisions, sources, live_base.ttm_conflicts(trail))
+    return {"metadados.parquet": lineage_rows, "revisoes_conhecidas_por_linha.csv": revisions, "equivalencia_escopo_b3.csv": catalog,
+            "equivalencia_escopo_b3_teste.csv": tested, "marcas.csv": marks}
+
+
+def montar(raiz: Path) -> Path:
+    """Monta o mundo em ``raiz`` e devolve a configuração da cadeia (config/cadeia_base/sintetica.json, caminhos relativos à raiz e o motor em raiz/motor)."""
+    raiz = Path(raiz)
+    live, motor = raiz / "data/live", raiz / "motor"
+    panel, trail, docs, accounts = statements()
+    # a rodada anterior: o painel r1, a release da base anterior (r1_base, o mesmo painel) e a pasta da rodada no motor
+    write_json(live / "versao_substituida.json", {"version": "versao_substituida_sintetica", "reread_in_force": True})  # a regra da leitura na versão em vigor
+    release(live, OLD, "r0", panel, trail, docs)
+    release(live, OLD_BASE_LABEL, OLD, panel, trail, docs)
+    old_run = run_folder(motor / f"vivo_{OLD}", trail, docs, accounts)
+    # a formação da base anterior (A e B, a mesma configuração) pelo motor, sobre o painel da r1_base
+    mkt = market(raiz / "data/research/mercado")
+    old_staging = motor / f"vivo_{OLD_BASE_LABEL}"
+    old_panel = live / OLD_BASE_LABEL / "painel_fundamentos.parquet"
+    for run in ("A", "B"):
+        cfg = formation_config(mkt, old_panel, old_staging / f"formacao/{run}/resultado")
+        write_json(old_staging / f"formacao/{run}/formacao.json", cfg)
+        formation_panel.execute(old_staging / f"formacao/{run}/formacao.json")
+    formation_b = old_staging / "formacao/B/resultado/painel_formacao.parquet"
+    fs = flag_sources(raiz / "data/research/marcas", formation_b)  # a âncora: a formação B da base anterior (nenhuma linha pendente de curadoria)
+    linhagem_cfg = write_json(raiz / "examples/linhagem_sintetica.json", {"features": FEATURES})
+    sources = live_base.FlagSources(**{k: v for k, v in fs.items() if k != "live_capitalization"},
+                                    live_capitalization=(*fs["live_capitalization"], raiz / "data/research/marcas/log_auditoria.csv", raiz / "data/research/marcas/log_marca.csv"),
+                                    documents=live / OLD / "documentos.parquet")
+    account_files = [Path(s["accounts"]) for s in json.loads((old_run / "configs/run_pit.json").read_text("utf8"))["stages"]]
+    layers = layers_of(formation_b, old_run / "pit/reintegrado/analytical_long.parquet", live / OLD / "linhagem_pit.parquet", live / OLD / "documentos.parquet",
+                       account_files, sources, {"features": FEATURES})
+    layer_sha = write_layers(old_staging / "camadas", layers)
+    # a base anterior pelo motor, sobre a formação B e as camadas, no staging; depois copiada como a etapa copiar copia (base.json vira base_rodada.json)
+    old_base = live / "bases/viva_r1"
+    corrections = old_staging / "base/correcoes_valor_r1.csv"
+    corrections.parent.mkdir(parents=True, exist_ok=True)
+    corrections.write_text("company_id,reference_date,variable,action,reason,evidence\n", encoding="utf8", newline="")
+    inputs = {"panel": formation_b, "returns": old_staging / "formacao/B/resultado/retornos_formacao.parquet",
+              "fallback_panel": old_staging / "formacao/B/resultado/demonstracoes_anteriores.parquet", "lineage": old_staging / "camadas/metadados.parquet",
+              "scope_equivalence": old_staging / "camadas/equivalencia_escopo_b3.csv", "row_flags": old_staging / "camadas/marcas.csv",
+              "documents": live / OLD / "documentos.parquet", "scale_panel": old_panel, "value_corrections": corrections, "universe": mkt["universe"], "registry": mkt["registry"],
+              "comparability_alerts": mkt["comparability_alerts"]}
+    write_json(old_staging / "base/base.json", base_config(inputs, old_staging / "base/resultado"))
+    estimation_preparation.execute(old_staging / "base/base.json")
+    shutil.copytree(old_staging / "base/resultado", old_base)
+    shutil.copy2(old_staging / "base/base.json", old_base / "base_rodada.json")
+    for k in ("value_corrections", "lineage", "scope_equivalence", "row_flags"):
+        shutil.copy2(inputs[k], old_base / Path(inputs[k]).name)
+    base_files = ("manifest.json", "config_used.json", "base_principal.parquet", "observacoes_auditadas.parquet")
+    # os recibos da cadeia anterior: só o sha256 do que foi montado, com tudo_ok
+    old_chain = raiz / "data/audits/r1_base"
+    write_json(old_chain / "trava.json", {"tudo_ok": True, "sha256": {**{n: sha(old_base / n) for n in base_files}, "base.json": sha(old_base / "base_rodada.json")}})
+    write_json(old_chain / "formacao/comparacao.json", {"tudo_ok": True, "sha256": {f"painel_{r}": sha(old_staging / f"formacao/{r}/resultado/painel_formacao.parquet")
+                                                                                     for r in ("A", "B")}})
+    write_json(old_chain / "camadas/relatorio.json", {"tudo_ok": True, "sha256": layer_sha})
+    main = pl.read_parquet(old_base / "base_principal.parquet")
+    # a rodada nova: os mesmos dados (salvo ``mudar``), a release r2 e a pasta da rodada
+    release(live, NEW, OLD_BASE_LABEL, panel, trail, docs)
+    pl.DataFrame(schema={"coluna": pl.String, "company_id": pl.String, "causa": pl.String}).write_parquet(live / NEW / f"mudancas_vs_{OLD_BASE_LABEL}.parquet")
+    run_folder(motor / f"vivo_{NEW}", trail, docs, accounts)
+    write_json(live / "catalogo_live.json", {"latest": NEW, "releases": {OLD: {}, OLD_BASE_LABEL: {}, NEW: {"panel": f"data/live/{NEW}/painel_fundamentos.parquet"}}})
+    rel = lambda p: Path(p).relative_to(raiz).as_posix()
+    config = {"descricao": "mundo sintético da cadeia da base (tests/cadeia_sintetica.py)", "rotulo": NEW, "anterior": OLD_BASE_LABEL, "rotulo_base": NEW_BASE_LABEL,
+              "motor": motor.as_posix(), "rodada": (motor / f"vivo_{NEW}").as_posix(), "staging": (motor / f"vivo_{NEW_BASE_LABEL}").as_posix(),
+              "recibos": f"data/audits/{NEW_BASE_LABEL}", "base_anterior": rel(old_base), "base_nova": "data/live/bases/viva_r2",
+              "staging_anterior": old_staging.as_posix(), "recibos_anterior": rel(old_chain), "rodada_anterior": old_run.as_posix(), "rotulo_rodada_anterior": OLD,
+              "configuracao_da_linhagem": rel(linhagem_cfg),
+              "fontes_marcas": {**{k: rel(v) for k, v in fs.items() if k != "live_capitalization"}, "live_capitalization": [rel(v) for v in fs["live_capitalization"]]},
+              "log_auditoria": "data/research/marcas/log_auditoria.csv", "log_marca": "data/research/marcas/log_marca.csv", "nome_correcoes": "correcoes_valor_r2.csv",
+              "correcoes_v17": "so_sobre_valor_corrigido", "amostra_principal_esperada": {"linhas": main.height, "companhias": main["company_id"].n_unique()},
+              "regra_da_trava": "regras_r2", "rotulos_da_trava": {"a": "viva_r1", "b": "viva_r2"},
+              "trava": {"so_elegibilidade": "aceitar", "motivos_proprios": True, "nome_pela_trilha": True, "sufixo_da_pasta": "", "pasta_dos_cenarios": "r2_base_cenarios"},
+              "colunas_retiradas_da_formacao": [], "cadeia_antiga": [f"vivo_{OLD_BASE_LABEL}/", f"data/live/{OLD}/"]}
+    return write_json(raiz / "config/cadeia_base/sintetica.json", config)

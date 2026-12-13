@@ -1123,7 +1123,8 @@ def origin_proof(formation_sha: str) -> dict:
            "camadas": {k: find(inputs, used["inputs"][k]) == sha(used["inputs"][k]) and norm(LAYERS) in norm(used["inputs"][k])
                        for k in ("lineage", "scope_equivalence", "row_flags")},
            "cadeia_antiga_citada": stale, "codigo": codes, "codigo_mudou": codes["A"] != codes["B"]}
-    out["ok"] = (out["formacao_B"] and out["painel_de_escala"] and out["documentos"] and out["formacao_leu_o_painel_da_rodada5"] and all(out["camadas"].values())
+    # o rótulo da rodada vem da configuração (o script da rodada5 tinha "rodada5" escrito aqui; o mundo sintético do CI achou)
+    out["ok"] = (out["formacao_B"] and out["painel_de_escala"] and out["documentos"] and out[f"formacao_leu_o_painel_da_{LABEL}"] and all(out["camadas"].values())
                  and not stale)
     return out
 

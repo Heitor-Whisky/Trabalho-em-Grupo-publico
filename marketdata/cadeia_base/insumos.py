@@ -156,7 +156,7 @@ class Vigia:
         self.c, self.etapa, self.exigir, self.ativa = c, etapa, exigir, False
         self.registro = registro or etapa  # o nome do registro: a etapa, ou a etapa e o lado (recontar-cenarios-a, -b)
         g = grupos(c)
-        files, folders = [], [c.O]
+        files, folders = [c.arquivo], [c.O]  # a configuração da cadeia entra na identidade de todo recibo
         for name in ETAPAS[etapa]:
             f, d = g[name]
             files += f
@@ -177,6 +177,13 @@ class Vigia:
         hits = [(len(d), dado) for d, dado in self.rotulos if p == d or p.startswith(d + "/")]
         return max(hits)[1] if hits else True
 
+    def gravou(self, path) -> None:
+        """O que a etapa grava (open para escrever, ou um escritor do polars) ela pode reler: não é insumo."""
+        try:
+            self.escritos.add(_norm(path if not isinstance(path, bytes) else path.decode()))
+        except Exception:
+            pass
+
     def ver(self, via: str, path) -> None:
         if not self.ativa or path is None or isinstance(path, int):
             return
@@ -185,6 +192,8 @@ class Vigia:
         except Exception:
             return
         if not text or text.startswith(("<", "http://", "https://")) or not self.vigiado(text):
+            return
+        if Path(text).is_dir():  # abrir uma pasta (listar, apagar uma pasta temporária) não é ler um arquivo
             return
         ok = self.declarado(text) or _norm(text) in self.escritos
         self.aberturas.append((self.registro, via, Path(text).resolve().as_posix(), ok))
@@ -234,16 +243,24 @@ def vigia_limpa(c, etapas) -> list:
 _ATUAL = []  # a vigia ativa (o gancho de auditoria não se remove: ele consulta esta lista)
 
 
+def _escrita(mode, flags) -> bool:
+    """Abertura para escrever: o modo de open() ("w", "a", "x", "+") ou, no os.open (modo None), as flags."""
+    import os
+
+    if mode is not None:
+        return any(ch in str(mode) for ch in "wax+")
+    return isinstance(flags, int) and bool(flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND))
+
+
 def _gancho(event, args):
     if event == "open" and _ATUAL and _ATUAL[-1].ativa:
-        path, mode = args[0], args[1] if len(args) > 1 else "r"
-        if mode is None or not any(ch in str(mode) for ch in "wax+"):
+        path, mode, flags = args[0], args[1] if len(args) > 1 else "r", args[2] if len(args) > 2 else None
+        if isinstance(path, int):
+            return
+        if not _escrita(mode, flags):
             _ATUAL[-1].ver("python", path)
-        elif not isinstance(path, int):
-            try:
-                _ATUAL[-1].escritos.add(_norm(path if not isinstance(path, bytes) else path.decode()))
-            except Exception:
-                pass
+        else:
+            _ATUAL[-1].gravou(path)
 
 
 _GANCHO = []
@@ -268,7 +285,20 @@ def vigiar(c, etapa: str, exigir: bool = True, registro: str = None):
             continue
         if callable(getattr(mod, name, None)):
             targets.append((mod, name, f"{mod_name}.{name}"))
+    # os escritores do polars (DataFrame.write_*, LazyFrame.sink_*) gravam fora do gancho: o que eles gravam a etapa pode reler
+    writers = [(cls, name) for cls in (pl.DataFrame, pl.LazyFrame) for name in dir(cls) if name.startswith(("write_", "sink_")) and callable(getattr(cls, name))]
     originals = []
+    for cls, name in writers:
+        fn = getattr(cls, name)
+        originals.append((cls, name, fn))
+
+        def writer(self, *args, _fn=fn, **kwargs):
+            target = args[0] if args else next((kwargs[k] for k in ("file", "path", "target") if k in kwargs), None)
+            if isinstance(target, (str, Path)):
+                vigia.gravou(target)
+            return _fn(self, *args, **kwargs)
+        writer.__name__ = name
+        setattr(cls, name, writer)
     for mod, name, label in targets:
         fn = getattr(mod, name)
         originals.append((mod, name, fn))

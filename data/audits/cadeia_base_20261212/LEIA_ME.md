@@ -73,3 +73,17 @@ dado difere. Contra o retrato de 12:50: nenhum dado difere; ausentes só `trava/
   (configuração do usuário, cache) apareceria ali.
 - `recontar-cenarios` e `recalcular-marcas` ganham as guardas das outras etapas: param se a base já foi copiada ou registrada, exigem o preflight
   aprovado e só escrevem nos recibos e na pasta das capturas.
+
+## A cadeia no CI (13/12/2026)
+
+`tests/test_cadeia_base_sintetica.py` roda a cadeia inteira, da preflight à cópia, num mundo sintético (`tests/cadeia_sintetica.py`). O mundo tem seis
+companhias e duas rodadas do painel, e a base anterior é feita pelo próprio motor. Leva uns 15 segundos e nada lê de data/ do repositório. O teste
+confere a ordem do `plano`, a vigia (cada etapa e cada lado limpos), os recibos, os portões e a parada por célula do painel sem causa e por arquivo
+não declarado. A rodada nova repete os dados da anterior: as particularidades dos dados reais continuam com a prova por sha256 no PC.
+
+Defeitos reais que o mundo sintético achou e que este PR corrige:
+- a vigia barrava a própria configuração da cadeia, que toda etapa lê para a identidade (com a regra invertida, config/ é dado);
+- a vigia tomava por leitura um `os.open` de escrita e a abertura de pasta (limpeza de pasta temporária), e não via o que o polars grava (a etapa
+  relia a própria saída e parava);
+- `camadas.covered` sem diferença nenhuma devolvia a tabela sem a coluna `regra`;
+- `trava.origin_proof` tinha "rodada5" escrito no nome da checagem: a rodada seguinte não passaria.

@@ -109,8 +109,8 @@ def covered(diff: pl.DataFrame, rules: list, marked: pl.DataFrame) -> pl.DataFra
     """As células (company_id, reference_date, variable) de ``diff`` cobertas por uma regra do recibo: rules.attach_cells sobre as fontes marcadas; uma cobertura
     direta só vale na própria célula marcada (uma regra sem marca cobriria toda célula da variável pelo nome)."""
     keys = diff.select(CELL).unique()
-    if not keys.height:
-        return keys
+    if not keys.height:  # sem diferença (o mundo sintético do CI): a coluna da regra vazia, que classify_layer lê
+        return keys.with_columns(pl.lit(None, pl.String).alias("regra"))
     hit = rule_files.attach_cells(keys, rules, marked)
     direct = rule_files.attach(keys, "variable", rules, "variaveis").rename({"regra": "@direta"})
     own = marked.select(CELL).unique().with_columns(pl.lit(True).alias("@propria"))
