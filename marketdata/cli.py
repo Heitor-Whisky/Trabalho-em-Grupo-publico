@@ -279,6 +279,7 @@ def main() -> None:
     p_gate.add_argument('--controles', type=Path, help='Reviewed account controls (Parquet with treatment_timeline)')
     p_gate.add_argument('--lacunas', type=Path, help='Gap cells of the panel (celulas.parquet)')
     p_gate.add_argument('--ff3', type=Path, help='Daily returns of the Fama-French project (third source of the returns)')
+    p_gate.add_argument('--causas', type=Path, help='Causes registry of the stress controls (default: versionado/live/causas_controles_estresse.json)')
     p_gate.add_argument('--exigir', action='store_true', help='Exit with an error when a check fails')
     p_derived = subparsers.add_parser('regenerate-derived', help='Recompute configured local analytical layers in an isolated output')
     p_derived.add_argument('config', type=Path)
@@ -492,7 +493,7 @@ def main() -> None:
     if args.command == 'quality-gate':
         import json
         from marketdata.validation.research_gate import run as run_gate
-        result = run_gate(args.base, args.painel, args.saida, args.contas, args.controles, args.lacunas, args.ff3)
+        result = run_gate(args.base, args.painel, args.saida, args.contas, args.controles, args.lacunas, args.ff3, args.causas)
         print(json.dumps({k: result[k] for k in ['situacao', 'falhas', 'alertas']}, ensure_ascii=False))
         if args.exigir and result['situacao'] == 'falha':
             raise SystemExit('quality-gate: ' + ', '.join(result['falhas']))
