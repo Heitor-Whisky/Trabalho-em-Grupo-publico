@@ -39,3 +39,25 @@ Commit 227d7878, contra o retrato de 12:50 UTC: 115 arquivos iguais, 8 iguais tr
 são iguais trocando o nome); no preflight, `livres.retomar` e `livres.staging_existe` (a referência rodou com `--retomar`) e o disco; na trava, o id da
 execução, a identidade e os sha256 que dependem deles (os 3 CSVs da trava-mestra iguais tirando o id; a trava de 12:50 está no privado 8b1963a1,
 porque a pasta da referência foi reescrita pela _r3). A vigia, com `--so-registrar`, não registrou nenhuma abertura fora da declaração nas 8 etapas.
+## Regra nova da trava (PR seguinte)
+
+A trava da 3ª revisão independente, que registrou a rodada5_base, entra no módulo com as etapas `recontar-cenarios --lado a|b` e
+`recalcular-marcas` antes da `trava`, e o portão da cópia (`copiar --so-conferir-trava`). As três chaves decididas por Heitor ficam em `trava` na
+configuração. Cópias dos scripts de referência: `referencia_r3/` (do privado, commit bed99965). Um teste confere que toda função e constante deles
+está nos módulos com a mesma árvore sintática, salvo as adaptadas (caminhos e chaves da configuração, identidade dos módulos).
+
+Prova no PC, depois da prova do PR 74 (o staging `_prova` já montado):
+1. Retrato sha256 das evidências registradas, no formato de `retrato_referencia.json`, com duas raízes: `data/audits/rodada5_base_20261212`
+   (só `trava_aceitar_com_motivos_proprios.json`, `trava_aceitar_com_motivos_proprios_r3/**`, `cenarios/**`, `recalculo_marcas/**`) e
+   `C:/motor_execucoes/rodada5_base_cenarios_4` (as capturas).
+2. `cadeia-base config/cadeia_base/rodada5_base_prova.json recontar-cenarios --lado a`, depois `--lado b` (pesado, ~2 GB cada), `recalcular-marcas`,
+   `trava` e `copiar --so-conferir-trava`.
+3. `comparar_retrato.py <retrato das evidências>`: podem diferir a identidade (os módulos no lugar dos scripts), o sha256 dos scripts gravado nas
+   capturas e no recálculo (`script`, `evidencia.scripts`), o sha256 do `entrada_prepare_frame.pkl` (o pickle guarda os caminhos `_prova`; o quadro é
+   igual) e o que dele depende (`entrada_prepare_frame.sha256`, `entradas.a/b`, `evidencia.sha256`), e os sha256 de configurações que citam `_prova`.
+
+Resultado (13/12/2026, 00:46 UTC; privado b6205210, `pc/parte_cadeia/regra_nova_trava/prova_completa`; commit 71cc7514): cadeia inteira refeita com a
+vigia exigindo, nenhuma abertura fora. Trava `tudo_ok` (83/83 checagens, 153 linhas, a 026441 por elegibilidade, main 11.704 linhas e 353 companhias) e o
+portão da cópia aprova. Contra as evidências registradas: 181 iguais, 4 iguais trocando pastas, 15 diferentes (só os itens acima), 0 ausentes; nenhum
+dado difere. Contra o retrato de 12:50: nenhum dado difere; ausentes só `trava/` e `trava.json` da regra antiga (a nova grava em
+`trava_aceitar_com_motivos_proprios_r3/`).

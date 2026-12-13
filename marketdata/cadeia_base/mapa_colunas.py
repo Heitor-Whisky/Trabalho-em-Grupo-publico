@@ -67,8 +67,9 @@ def column_map_bloco8(cfg: dict, columns) -> dict:
 
 def column_map(cfg: dict, columns: list) -> dict:
     """O do Bloco 8 mais as fontes que a preparação lê do painel: ``EXTRA_SOURCES``; ``GROWTH_SOURCES`` para toda coluna revenue_growth_*; e, para
-    ``feature_internal_gap`` e ``feature_internal_gap_causes``, as colunas de lacuna das variáveis da política de lacuna interna. Cópia fiel de
-    data/audits/rodada5_base_20261212/trava.py, ``column_map``."""
+    ``feature_internal_gap`` e ``feature_internal_gap_causes``, as colunas de lacuna das variáveis da política de lacuna interna; e ``<v>__internal_gap``
+    (frame.py: ``v__gap == "internal"``) com a origem ``<v>__gap``. Cópia fiel de data/audits/rodada5_base_20261212/trava.py, ``column_map``, da trava
+    que registrou a rodada5_base (3ª revisão independente)."""
     origin = column_map_bloco8(cfg, columns)
     extra = dict(EXTRA_SOURCES)
     for c in columns:
@@ -80,4 +81,8 @@ def column_map(cfg: dict, columns: list) -> dict:
     for c, sources in extra.items():
         if c in origin:
             origin[c] = list(dict.fromkeys([*origin[c], *sources]))
+    for v in policy:
+        c = f"{v}__internal_gap"
+        if c in origin:
+            origin[c] = list(dict.fromkeys([*origin[c], f"{v}__gap"]))
     return origin

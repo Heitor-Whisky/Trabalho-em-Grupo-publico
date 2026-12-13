@@ -12,7 +12,7 @@ fora da vigia: os insumos delas valem pelo manifest que o motor grava.
 
 Com ``exigir=True`` (o padrão) uma abertura fora da declaração para a etapa com SystemExit, e o comando sai com erro mesmo se a parada for engolida no
 caminho; com ``exigir=False`` (``--so-registrar``) só registra. Em qualquer caso a lista das aberturas vai para <recibos>/aberturas/<etapa>.csv (passo,
-via, caminho, declarado) e o resumo para <recibos>/aberturas/<etapa>.json (modo, fora, limpa). A cópia recusa a base se alguma etapa não está limpa.
+via, caminho, declarado) e o resumo para <recibos>/aberturas/<etapa>.json (modo, fora, limpa); recontar-cenarios grava um registro por lado (<etapa>-a, <etapa>-b). A cópia recusa a base se alguma etapa não está limpa.
 """
 import csv
 import json
@@ -41,7 +41,10 @@ ETAPAS = {
     "controle-marcas": ["catalogo", "congelados", "cadeia_anterior", "rodada_anterior", "curadas", "linhagem_da_cadeia"],
     "camadas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "cadeia_anterior", "staging", "curadas", "linhagem_da_cadeia"],
     "configurar-base": ["catalogo", "congelados", "paineis", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
-    "trava": ["catalogo", "congelados", "paineis", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
+    "recontar-cenarios": ["catalogo", "congelados", "paineis", "base_anterior", "staging", "insumos_da_base_anterior", "insumos_da_base_nova", "capturas"],
+    "recalcular-marcas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "rodada_publicacao", "rodada_anterior", "base_anterior",
+                          "cadeia_anterior", "staging", "capturas"],
+    "trava": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
     "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
 }
 
@@ -57,18 +60,25 @@ def _paths(value):
         yield value
 
 
+def _capturas(c) -> Path:
+    from marketdata.cadeia_base.recalcular_marcas import capture_folder
+    return capture_folder(c)
+
+
 def grupos(c) -> dict:
     """{grupo: (arquivos, pastas)}: os caminhos de cada grupo, tirados da configuração da cadeia e dos documentos que ela já aprovou (o recibo do
     painel, as configurações da rodada, a configuração da formação e da base anteriores)."""
     def cfg_inputs(path):
         if not Path(path).exists():
             return []
-        return [c.path(p) for p in _paths(read_json(path).get("inputs", {}))]
+        found = [c.path(p) for p in _paths(read_json(path).get("inputs", {}))]
+        # a preparação lê o dicionário do release ao lado dos documentos que a configuração cita (lado A da recontagem: data/live/rodada4)
+        return found + [p.with_name("dicionario.parquet") for p in found if p.name == "documentos.parquet"]
     out = {
         "catalogo": ([c.CATALOG], []),
         "paineis": ([c.PANEL, c.OLD_PANEL, c.DOCUMENTS, c.LINEAGE, c.CHANGES, c.DICTIONARY], []),
         "recibos_dos_paineis": ([c.RECEIPT, c.LIVE / c.PREVIOUS / "release.json"], []),
-        "regras": ([], [c.LIVE / "regras_release", c.LIVE / "regras_curadas.json"]),
+        "regras": ([c.LIVE / "versao_substituida.json"], [c.LIVE / "regras_release", c.LIVE / "regras_curadas.json"]),
         "base_anterior": ([], [c.OLD_BASE]),
         "cadeia_anterior": ([], [c.OLD_CHAIN, c.OLD_STAGING]),
         "rodada": ([], [c.RUN]),
@@ -81,6 +91,8 @@ def grupos(c) -> dict:
         "linhagem_da_cadeia": ([c.LINEAGE_CONFIG], []),
         "insumos_da_formacao_anterior": ([p for r in ("A", "B") for p in cfg_inputs(c.OLD_FORMATION / r / "formacao.json")], []),
         "insumos_da_base_anterior": (cfg_inputs(c.OLD_BASE / "base_rodada.json"), []),
+        "insumos_da_base_nova": (cfg_inputs(c.RUN_BASE / "base.json"), []),
+        "capturas": ([], [_capturas(c)]),
     }
     pre = c.O / "preflight.json"
     frozen = list(read_json(pre).get("checagens", {}).get("congelados", {}).get("sha256", {})) if pre.exists() else []
@@ -100,10 +112,11 @@ def _norm(path) -> str:
 class Vigia:
     """O que uma etapa pode ler, e o registro do que ela leu."""
 
-    def __init__(self, c, etapa: str, exigir: bool = True):
+    def __init__(self, c, etapa: str, exigir: bool = True, registro: str = None):
         if etapa not in ETAPAS:
             raise SystemExit(f"etapa desconhecida: {etapa} (conhecidas: {sorted(ETAPAS)})")
         self.c, self.etapa, self.exigir, self.ativa = c, etapa, exigir, False
+        self.registro = registro or etapa  # o nome do registro: a etapa, ou a etapa e o lado (recontar-cenarios-a, -b)
         g = grupos(c)
         files, folders = [], [c.O]
         for name in ETAPAS[etapa]:
@@ -140,26 +153,37 @@ class Vigia:
         if not text or text.startswith(("<", "http://", "https://")) or not self.vigiado(text):
             return
         ok = self.declarado(text) or _norm(text) in self.escritos
-        self.aberturas.append((self.etapa, via, Path(text).resolve().as_posix(), ok))
+        self.aberturas.append((self.registro, via, Path(text).resolve().as_posix(), ok))
         if not ok:
             self.fora.append(text)
             if self.exigir:
                 self.ativa = False  # a parada não deve disparar a vigia de novo
-                raise SystemExit(f"a etapa {self.etapa} abriu um arquivo fora dos insumos declarados: {text} (marketdata/cadeia_base/insumos.py)")
+                raise SystemExit(f"a etapa {self.registro} abriu um arquivo fora dos insumos declarados: {text} (marketdata/cadeia_base/insumos.py)")
 
     def gravar(self) -> Path:
         """aberturas/<etapa>.csv (o que a etapa leu) e aberturas/<etapa>.json (o modo da vigia e quantas aberturas ficaram fora), que a cópia confere."""
-        out = self.c.O / "aberturas" / f"{self.etapa}.csv"
+        out = self.c.O / "aberturas" / f"{self.registro}.csv"
         out.parent.mkdir(parents=True, exist_ok=True)
         rows = sorted(set(self.aberturas))
         with open(out, "w", newline="", encoding="utf8") as f:
             w = csv.writer(f)
             w.writerow(["etapa", "via", "caminho", "declarado"])
             w.writerows(rows)
-        summary = {"etapa": self.etapa, "modo": "exigir" if self.exigir else "so_registrar", "aberturas": len(rows),
+        summary = {"etapa": self.registro, "modo": "exigir" if self.exigir else "so_registrar", "aberturas": len(rows),
                    "fora": len({r[2] for r in rows if not r[3]}), "limpa": self.exigir and not self.fora}
         out.with_suffix(".json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
         return out
+
+
+def registros(etapas) -> list:
+    """Os registros da vigia que as etapas deixam: recontar-cenarios roda uma vez por lado e deixa um registro por lado (revisão do PR 75, M1)."""
+    out = []
+    for etapa in etapas:
+        out += [f"{etapa}-{lado}" for lado in POR_LADO[etapa]] if etapa in POR_LADO else [etapa]
+    return out
+
+
+POR_LADO = {"recontar-cenarios": ("a", "b")}
 
 
 def vigia_limpa(c, etapas) -> list:
@@ -192,14 +216,14 @@ _GANCHO = []
 
 
 @contextmanager
-def vigiar(c, etapa: str, exigir: bool = True):
-    """Roda o corpo com a vigia da etapa ligada; grava aberturas/<etapa>.csv no fim, aprovado ou não."""
+def vigiar(c, etapa: str, exigir: bool = True, registro: str = None):
+    """Roda o corpo com a vigia da etapa ligada; grava aberturas/<registro>.csv no fim, aprovado ou não (registro = a etapa, ou a etapa e o lado)."""
     import polars as pl
 
     if not _GANCHO:
         sys.addaudithook(_gancho)
         _GANCHO.append(True)
-    vigia = Vigia(c, etapa, exigir)
+    vigia = Vigia(c, etapa, exigir, registro)
     import importlib
 
     targets = [(pl, name, f"polars.{name}") for name in polars_readers(pl)]

@@ -32,6 +32,8 @@
  "amostra_principal_esperada": {"linhas": 11771, "companhias": 353},
  "regra_da_trava": "regras_rodada5",
  "rotulos_da_trava": {"a": "viva_20261125_rodada4", "b": "viva_20261125_rodada5"},
+ "trava": {"_decisoes": "Heitor, 12/12/2026: 'Aceitar com prova por linha' (12:53 UTC); 026441 e motivos próprios dos cenários (13:49 UTC); herança do índice (15:02 e 15:05 UTC, em recalcular_marcas); nome pela trilha, 'Aceitar, na célula exata' (15:23 UTC)",
+           "so_elegibilidade": "aceitar", "motivos_proprios": true, "nome_pela_trilha": true, "sufixo_da_pasta": "_r3", "pasta_dos_cenarios": "rodada5_base_cenarios_4"},
  "colunas_retiradas_da_formacao": [],
  "cadeia_antiga": ["vivo_rodada4_base", "data/live/rodada4/", "data/live/rodada4_base/", "vivo_capunica", "data/live/rodada3/", "base_viva_rodada3_20261201"]
 }

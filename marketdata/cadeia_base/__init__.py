@@ -10,7 +10,7 @@ Módulos (comando: ``python -m marketdata cadeia-base <config> <etapa|plano>``, 
 - ``config``: a configuração da rodada (rótulos, pastas, fontes das marcas, amostra esperada);
 - ``comum``: constantes, recibos JSON e identidade, checagens de git e do ambiente;
 - ``insumos``: o que cada etapa pode ler e a vigia das aberturas;
-- ``preflight``, ``celulas_painel``, ``formacao``, ``camadas``, ``base``, ``trava``, ``copiar``: as etapas;
+- ``preflight``, ``celulas_painel``, ``formacao``, ``camadas``, ``base``, ``recontar_cenarios``, ``recalcular_marcas``, ``trava``, ``copiar``: as etapas;
 - ``mapa_colunas``: de que colunas da formação ou do painel cada coluna da base vem (o column_map da v17, do Bloco 8 e da rodada5).
 
 Cada função daqui é cópia fiel da do script de origem (data/audits/rodada5_base_20261212), citado no docstring do módulo; tests/test_cadeia_base.py
