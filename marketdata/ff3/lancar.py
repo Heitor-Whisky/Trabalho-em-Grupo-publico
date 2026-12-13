@@ -5,7 +5,7 @@ Este arquivo não importa o marketdata: a etapa roda no interpretador da configu
 O executor (``marketdata/ff3/executar.py``) põe no ambiente:
 
 - ``MARKETDATA_FF3_CAMINHOS``: a configuração resolvida (JSON), que ``etapas/comum.py``, ``etapas/versao.py`` e ``camada/comum.py`` leem;
-- ``MARKETDATA_FF3_VIGIA``: a vigia (JSON): ``declarados`` (arquivos e pastas que a etapa pode ler, além da pasta de saída), ``codigo`` (pastas de código,
+- ``MARKETDATA_FF3_VIGIA``: o arquivo da vigia (JSON; arquivo e não variável, porque a lista passa do limite de uma variável no Windows): ``declarados`` (arquivos e pastas que a etapa pode ler, além da pasta de saída), ``codigo`` (pastas de código,
   que não são insumo), ``registro`` (o CSV das aberturas) e ``exigir`` (parar na primeira abertura fora da declaração).
 
 A vigia vê as aberturas por dois caminhos, como a da cadeia da base (``marketdata/cadeia_base/insumos.py``): o gancho de auditoria do Python (evento
@@ -47,7 +47,10 @@ def raizes_de_codigo() -> list:
 
 class Vigia:
     def __init__(self, spec: dict):
-        self.declarados = [_norm(p) for p in spec["declarados"]]
+        # um caminho declarado é um arquivo (conjunto, busca direta) ou uma pasta (o que termina em "/", ou existe como pasta)
+        self.arquivos, self.pastas = set(), []
+        for p in spec["declarados"]:
+            (self.pastas.append if str(p).endswith(("/", "\\")) or os.path.isdir(p) else self.arquivos.add)(_norm(p))
         self.codigo = [_norm(p) for p in spec["codigo"] + raizes_de_codigo()]
         self.registro = Path(spec["registro"])
         self.exigir = bool(spec["exigir"])
@@ -69,7 +72,7 @@ class Vigia:
         p = _norm(texto)
         if self._dentro(p, self.codigo) or os.path.isdir(texto):
             return
-        ok = p in self.escritos or self._dentro(p, self.declarados)
+        ok = p in self.escritos or p in self.arquivos or self._dentro(p, self.pastas)
         self.aberturas.setdefault((via, p), ok)
         if not ok:
             self.fora.append(texto)
@@ -141,7 +144,8 @@ def instalar(vigia: Vigia) -> None:
 
 def main(argv) -> int:
     script = Path(argv[1]).resolve()
-    vigia = Vigia(json.loads(os.environ["MARKETDATA_FF3_VIGIA"]))
+    with open(os.environ["MARKETDATA_FF3_VIGIA"], encoding="utf8") as f:
+        vigia = Vigia(json.load(f))
     instalar(vigia)
     sys.path[0] = str(script.parent)  # a pasta do script no lugar da deste lançador, como "python <script>"
     sys.argv = [str(script)]

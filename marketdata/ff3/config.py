@@ -1,6 +1,6 @@
 """A configuração de uma rodada da FF3 pelo pacote (``config/ff3/<rótulo>.json``) e a resolução dos caminhos que as etapas leem.
 
-Chaves (caminho relativo vale a partir de ``raiz``, salvo ``insumos_declarados`` e ``referencia_manifesto``, relativos ao checkout do projeto):
+Chaves (caminho relativo vale a partir de ``raiz``, salvo ``insumos_declarados``, relativo ao checkout do projeto):
 
 - ``raiz``: a pasta que contém o FF3 e o projeto (no PC, ``.../Mestrado/CIÊNCIAS E DADOS APLICADA``);
 - ``ff3``: a pasta do FF3 (``Trabalho Fama 3 Fatores``); ``versao``: a pasta da versão cujas ``fontes/`` e insumos são lidos (só lida);
@@ -9,7 +9,11 @@ Chaves (caminho relativo vale a partir de ``raiz``, salvo ``insumos_declarados``
 - ``criterio``: o critério de evidência das quantidades (``contemporanea`` é o que a base consome);
 - ``versao_rotulos``: ``rotulo``, ``rotulo_anterior`` e ``pacote``, que o ``versao.py`` do FF3 trazia fixos;
 - ``python``: o interpretador das etapas (o do FF3; vazio = o que roda o pacote);
-- ``insumos_declarados``: o CSV com a coluna ``caminho`` (relativo a ``raiz``) de tudo que a cadeia pode ler, além da própria saída;
+- ``insumos_declarados``: o CSV com as colunas ``caminho`` (relativo a ``raiz``), ``sha256`` e ``bytes`` de tudo que a cadeia pode ler, além da própria
+  saída; a etapa ``insumos`` confere cada um antes da cadeia;
+- ``espelhos``: prefixo relativo a ``raiz`` -> pasta absoluta com a cópia byte a byte (opcional);
+- ``datados``: os caminhos que a 2.24 escrevia com pasta datada (``E08``, ``E19``, ``EVIDENCIAS_TG``, ``EVENTOS_B``, ``CENSO``, ``CADASTRO``,
+  ``DECISOES_RETORNO``, ``CANDIDATOS``): o pacote não escreve caminho de pasta datada (C4 do plano), então eles vêm daqui;
 - ``constantes`` e ``constantes_camada``: troca de caminho por nome de constante de ``etapas/comum.py`` e ``camada/comum.py`` (opcional);
 - ``referencia``: as pastas da rodada que a do pacote deve reproduzir (``camada`` e ``dados``), para ``conferir``.
 """
@@ -20,7 +24,8 @@ from pathlib import Path
 
 CODE_ROOT = Path(__file__).resolve().parents[2]
 PASTA = Path(__file__).resolve().parent
-OBRIGATORIAS = ("raiz", "ff3", "versao", "insumos", "restaurados", "projeto", "saida", "criterio", "versao_rotulos", "insumos_declarados")
+OBRIGATORIAS = ("raiz", "ff3", "versao", "insumos", "restaurados", "projeto", "saida", "criterio", "versao_rotulos", "insumos_declarados", "datados")
+DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
 
 
@@ -30,8 +35,17 @@ class Config:
     dados: dict
 
     def caminho(self, valor) -> Path:
+        """Caminho relativo vale a partir de ``raiz``; um prefixo listado em ``espelhos`` é trocado pela cópia (por exemplo a pasta da versão copiada para
+        C:/motor_execucoes, fora do OneDrive, que guarda os arquivos só na nuvem e os baixa um a um)."""
         p = Path(valor)
-        return p if p.is_absolute() else Path(self.dados["raiz"]) / p
+        if p.is_absolute():
+            return p
+        texto = p.as_posix()
+        for prefixo, destino in sorted(self.dados.get("espelhos", {}).items(), key=lambda kv: -len(kv[0])):
+            prefixo = prefixo.rstrip("/")
+            if texto == prefixo or texto.startswith(prefixo + "/"):
+                return Path(destino) / texto[len(prefixo):].lstrip("/")
+        return Path(self.dados["raiz"]) / p
 
     def do_projeto(self, valor) -> Path:
         p = Path(valor)
@@ -54,15 +68,21 @@ class Config:
         out = {k: str(v) for k, v in out.items()}
         out["criterio"] = d["criterio"]
         out["versao_rotulos"] = d["versao_rotulos"]
-        for chave in ("constantes", "constantes_camada"):
+        for chave in ("constantes", "constantes_camada", "datados"):
             out[chave] = {k: ([str(self.caminho(x)) for x in v] if isinstance(v, list) else str(self.caminho(v))) for k, v in d.get(chave, {}).items()}
+        # o eB2 lê a COTAHIST com o parser do MarketData; no FF3, o do projeto de origem (PROJ/marketdata). No pacote, o do próprio checkout: o
+        # marketdata/sources/b3/cotahist.py daqui é o mesmo arquivo da 2.24 (sha256 com CRLF igual ao do manifesto; teste em test_ff3_pacote.py).
+        out["constantes"].setdefault("MARKETDATA", str(CODE_ROOT / "marketdata"))
         return out
 
-    def declarados(self) -> list:
-        """Os caminhos que a cadeia pode ler: os do CSV declarado e a configuração. A saída e o código entram pela vigia (executar.py)."""
+    def declarados_csv(self) -> list:
+        """As linhas do CSV declarado: caminho (relativo a ``raiz``), sha256 e bytes esperados."""
         with open(self.do_projeto(self.dados["insumos_declarados"]), encoding="utf8", newline="") as f:
-            linhas = [r["caminho"] for r in csv.DictReader(f) if r.get("caminho")]
-        return [str(self.caminho(p)) for p in linhas]
+            return [r for r in csv.DictReader(f) if r.get("caminho")]
+
+    def declarados(self) -> list:
+        """Os caminhos que a cadeia pode ler, resolvidos. A configuração, a saída e o código entram pela vigia (executar.py)."""
+        return [str(self.caminho(r["caminho"])) for r in self.declarados_csv()]
 
 
 def load(arquivo) -> Config:
@@ -76,6 +96,9 @@ def load(arquivo) -> Config:
     for k in ("rotulo", "rotulo_anterior", "pacote"):
         if k not in dados["versao_rotulos"]:
             raise SystemExit(f"versao_rotulos sem {k}: {arquivo}")
+    faltam = [k for k in DATADOS if k not in dados["datados"]]
+    if faltam:
+        raise SystemExit(f"configuração da FF3 sem os caminhos datados {faltam}: {arquivo}")
     c = Config(arquivo.resolve(), dados)
     versao, saida = c.caminho(dados["versao"]).resolve(), c.saida.resolve()
     if saida == versao or versao in saida.parents or saida in versao.parents:

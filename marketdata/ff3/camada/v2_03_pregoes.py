@@ -15,7 +15,7 @@ import polars as pl
 
 from comum import ANO_FIM, ANO_INI, BDI_ACEITOS, COTAHIST, DADOS, E19, PROJ, ex_marks, registrar
 
-CANDIDATOS = __import__("comum").RESTAURADOS_V224 / "data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"      # v2.24: restaurado do git
+CANDIDATOS = __import__("comum").CANDIDATOS      # marketdata: da configuração ("datados"; na 2.24, candidatos_formacao_v11_1.csv restaurado do git)
 JANELA_PREGOES = 10
 
 

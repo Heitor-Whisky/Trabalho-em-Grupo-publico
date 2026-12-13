@@ -23,16 +23,25 @@ for _p in (DADOS, FONTES, SAIDA):
     _p.mkdir(parents=True, exist_ok=True)                   # marketdata: parents (a pasta de saída pode ainda não existir)
 
 COTAHIST = INSUMOS_V224 / "cotahist_vista_anos"                     # v2.24: 2010-2025 iguais a cotahist_vista_v11_20261004/anos; 2026 até 30/11/2026
-CENSO = RESTAURADOS_V224 / "data/audits/revisao_v11_1_20261004/universo_486_conciliacao"
-CADASTRO = PROJ / "data/raw/safras/20261124/cad/cad_cia_aberta.csv"      # v2.24: o cadastro de 04/10/2026 foi apagado e não está no git; vale o último retrato anterior ao corte
-EVENTOS_B = [RESTAURADOS_V224 / "data/research" / d for d in
-             ("eventos_b3_20261002", "eventos_b3_recuperadas_20261003", "eventos_b3_v11_20261004", "eventos_b3_fictor_v11_20261004")] \
-    + [INSUMOS_V224 / "eventos_b3_20261207_cortado"]                 # v2.24: coleta da B3 de 07/12/2026 (eventos até 30/11/2026)
+# marketdata (C4, 13/12/2026: o pacote não escreve caminho de pasta datada): CENSO, CADASTRO, EVENTOS_B, E08, E19, DECISOES_RETORNO e CANDIDATOS (do
+# v2_03_pregoes) vêm da configuração ("datados"). Na 2.24: o censo 486 e as evidências da revisão v11.1 restaurados do git, o cadastro da CVM da safra de
+# 24/11/2026 (o de 04/10/2026 foi apagado e não está no git) e as coletas de eventos da B3 de 02/10 a 07/12/2026.
+def _datado(nome):
+    if nome not in _CAM.get("datados", {}):
+        raise SystemExit(f"a configuração da FF3 não traz o caminho datado {nome} (chave 'datados')")
+    v = _CAM["datados"][nome]
+    return [Path(x) for x in v] if isinstance(v, list) else Path(v)
+
+
+CENSO = _datado("CENSO")
+CADASTRO = _datado("CADASTRO")
+CANDIDATOS = _datado("CANDIDATOS")
+EVENTOS_B = _datado("EVENTOS_B")
 CVM_ZIPS = [INSUMOS_V224 / "cvm/dfp", INSUMOS_V224 / "cvm/itr", PROJ / "data/raw/cvm/dfp", PROJ / "data/raw/cvm/itr", PROJ / "data/research/round3/raw"]   # v2.24: 2020-2026 da safra 20261207 cortada em 30/11/2026
 FRE_DIRS = [INSUMOS_V224 / "fre"]       # v2.24: FRE 2010-2026 baixados em 07/12/2026 (fre_capital_20261207), versões com DT_RECEB até 30/11/2026
-E08 = RESTAURADOS_V224 / "data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa"
-E19 = RESTAURADOS_V224 / "data/audits/revisao_v11_1_20261004/evidencias/E19_sucessoes_codigos"
-DECISOES_RETORNO = RESTAURADOS_V224 / "data/audits/revisao_v11_1_20261004/retornos/decisoes_retorno_v11_1.csv"
+E08 = _datado("E08")
+E19 = _datado("E19")
+DECISOES_RETORNO = _datado("DECISOES_RETORNO")
 NEFIN = A / "nefin_factors.csv"
 
 # Eventos já coletados (B) e coleta nova (esta versão)

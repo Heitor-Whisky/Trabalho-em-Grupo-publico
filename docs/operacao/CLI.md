@@ -173,7 +173,7 @@ A cadeia da capitalização da FF3 no pacote (`marketdata/ff3`), configurada por
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
 | `<config>` | sim |  | a configuração da rodada (config/ff3/<rótulo>.json) |
-| `<etapa>` | sim |  | uma etapa; 'cadeia' roda todas na ordem; 'plano' imprime os comandos; 'conferir' compara com a referência Opções: `v2_01_universo`, `v2_03_pregoes`, `v2_04_fontes_cvm`, `v2_05_eventos`, `v2_06_acoes`, `v2_07_montar`, `eB2_cotahist_todos_mercados`, `eA2_inventario_b3`, `eA4_base_mestre`, `eA5_recuperacoes`, `e01_eventos`, `e02_documentos_acoes`, `e03_instrumentos`, `e05_sucessoes`, `e04_capitalizacao`, `cadeia`, `plano`, `conferir`. |
+| `<etapa>` | sim |  | uma etapa; 'insumos' confere o sha256 de cada insumo declarado; 'cadeia' roda insumos e todas as etapas na ordem; 'plano' imprime os comandos; 'conferir' compara com a referência Opções: `insumos`, `v2_01_universo`, `v2_03_pregoes`, `v2_04_fontes_cvm`, `v2_05_eventos`, `v2_06_acoes`, `v2_07_montar`, `eB2_cotahist_todos_mercados`, `eA2_inventario_b3`, `eA4_base_mestre`, `eA5_recuperacoes`, `e01_eventos`, `e02_documentos_acoes`, `e03_instrumentos`, `e05_sucessoes`, `e04_capitalizacao`, `cadeia`, `plano`, `conferir`. |
 | `--desde` | não |  | cadeia: começa nesta etapa (retomada) Opções: `v2_01_universo`, `v2_03_pregoes`, `v2_04_fontes_cvm`, `v2_05_eventos`, `v2_06_acoes`, `v2_07_montar`, `eB2_cotahist_todos_mercados`, `eA2_inventario_b3`, `eA4_base_mestre`, `eA5_recuperacoes`, `e01_eventos`, `e02_documentos_acoes`, `e03_instrumentos`, `e05_sucessoes`, `e04_capitalizacao`. |
 | `--so-registrar` | não |  | a vigia registra as aberturas fora da declaração sem parar a etapa |
 

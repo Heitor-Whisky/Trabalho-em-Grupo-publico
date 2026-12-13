@@ -16,21 +16,28 @@ As etapas eB1, eB3 e eB4 do FF3 ficam fora. Elas só diagnosticam, e nenhuma tab
 
 ## Sem mudança de cálculo
 
-Os scripts são cópias dos do FF3 2.24. O sha256 de cada um, com fim de linha LF, confere com a árvore que o PC copiou em [versionado/audits/ff3_fonte_20261213](../../versionado/audits/ff3_fonte_20261213/LEIA_ME.md), e `tests/test_ff3_pacote.py` cobra isso. Mudaram só três arquivos:
+Os scripts são cópias dos do FF3 2.24. O sha256 de cada um, com fim de linha LF, confere com a árvore que o PC copiou em [versionado/audits/ff3_fonte_20261213](../../versionado/audits/ff3_fonte_20261213/LEIA_ME.md), e `tests/test_ff3_pacote.py` cobra isso. Mudaram três arquivos e uma linha:
 
 - `etapas/comum.py` e `camada/comum.py` leem os caminhos da configuração. A pasta da versão passa a ser só lida: tudo o que a cadeia grava vai para a pasta de saída, inclusive as curadorias aplicadas que o eA5 gravava em `fontes/`. A leitura procura primeiro a cópia da saída, como a variante do FF3 já fazia. As funções e classes são as do FF3, salvo `_na_variante` e `Etapa.codigo`, e o teste confere isso pela árvore sintática.
 - `etapas/versao.py` lê os rótulos (`2.24`, `2.23`, `ff3_v3_11`) da configuração.
+- Os caminhos com pasta datada (as evidências da revisão v11, o censo 486, o cadastro da CVM de 24/11/2026, as coletas de eventos da B3 e os candidatos da formação v11.1) vêm da chave `datados` da configuração, porque o pacote não escreve caminho de pasta datada ([C4](VERSIONADO.md)). Por isso `camada/v2_03_pregoes.py` tem uma linha trocada: `CANDIDATOS` passa a vir do `comum`.
+- O eB2 lê a COTAHIST com o parser do MarketData. No FF3 era o do projeto de origem. No pacote é o deste checkout, `marketdata/sources/b3/cotahist.py`, que é o mesmo arquivo da 2.24 (o sha256 com CRLF bate com o do manifesto, e o teste cobra).
 
 Cada etapa roda num processo próprio, como no `run_all.py` do FF3, no interpretador que a configuração indica (`python`). A 2.24 rodou no Python base do Anaconda.
 
 ## Insumos declarados
 
-A configuração aponta um CSV (`insumos_declarados`) com tudo o que a cadeia pode ler: arquivos ou pastas, relativos a `raiz`. O `lancar.py` liga a vigia em cada etapa, como a da [cadeia da base](../../marketdata/cadeia_base/insumos.py): o gancho de auditoria do Python e os leitores do polars. Abrir um arquivo fora da declaração e fora da própria saída interrompe a etapa. Com `--so-registrar`, a vigia só registra. Cada etapa deixa `<saída>/aberturas/<etapa>.csv` (o que leu) e `<etapa>.json` (modo, quantas aberturas ficaram fora, `limpa`).
+A configuração aponta um CSV (`insumos_declarados`) com tudo o que a cadeia pode ler, relativo a `raiz`, com o sha256 e os bytes de cada arquivo. O da 2.24, [config/ff3/insumos_v2_24.csv](../../config/ff3/insumos_v2_24.csv), tem os 18.081 arquivos que os manifestos da 2.24 registram como lidos pela cadeia (fora eB1, eB3, eB4 e o que a própria cadeia grava). A etapa `insumos` confere cada um (existe, bytes, sha256) e grava `<saída>/insumos/conferencia.csv` e `resumo.json`; a `cadeia` a roda antes e não anda se algum faltar ou diferir.
+
+Um insumo que não está mais no lugar de 13/12/2026 (por exemplo os zips da COTAHIST e da CVM de `data/research/round3/raw`, que saíram da pasta do projeto) entra por `espelhos`: prefixo relativo a `raiz` -> pasta com a cópia byte a byte. O sha256 da etapa `insumos` garante que a cópia é a mesma.
+
+ O `lancar.py` liga a vigia em cada etapa, como a da [cadeia da base](../../marketdata/cadeia_base/insumos.py): o gancho de auditoria do Python e os leitores do polars. Abrir um arquivo fora da declaração e fora da própria saída interrompe a etapa. Com `--so-registrar`, a vigia só registra. Cada etapa deixa `<saída>/aberturas/<etapa>.csv` (o que leu) e `<etapa>.json` (modo, quantas aberturas ficaram fora, `limpa`).
 
 ## Uso
 
 ```powershell
 & C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata ff3 config/ff3/v2_24_pacote.json plano
+& C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata ff3 config/ff3/v2_24_pacote.json insumos
 & C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata ff3 config/ff3/v2_24_pacote.json cadeia
 & C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata ff3 config/ff3/v2_24_pacote.json conferir
 ```

@@ -17,6 +17,9 @@ from marketdata.ff3.config import PASTA, load
 ROOT = Path(__file__).resolve().parents[1]
 FONTE = ROOT / "versionado/audits/ff3_fonte_20261213"
 ADAPTADOS = {"comum.py", "versao.py"}
+# a única linha mudada fora dos adaptados: o caminho datado dos candidatos da formação v11.1 vem da configuração (C4: o pacote não escreve pasta datada)
+LINHAS_TROCADAS = {"v2_03_pregoes.py": {'CANDIDATOS = __import__("comum").RESTAURADOS_V224 / "data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"      # v2.24: restaurado do git':
+                                        'CANDIDATOS = __import__("comum").CANDIDATOS      # marketdata: da configuração ("datados"; na 2.24, candidatos_formacao_v11_1.csv restaurado do git)'}}
 ORIGEM = {"etapas": "scripts", "camada": "camada_dados/scripts"}
 
 
@@ -38,7 +41,11 @@ def test_scripts_sao_os_da_2_24():
             txt = FONTE / "ff3_v2_24" / origem / f"{p.name}.txt"
             assert hashlib.sha256(txt.read_bytes()).hexdigest() == arvore[("ff3_v2_24", f"{origem}/{p.name}")], p.name
             if p.name not in ADAPTADOS:
-                assert p.read_bytes() == _lf(txt), f"{pasta}/{p.name} difere do FF3 2.24"
+                original = _lf(txt).decode("utf8")
+                for antes, depois in LINHAS_TROCADAS.get(p.name, {}).items():
+                    assert original.count(antes) == 1
+                    original = original.replace(antes, depois)
+                assert p.read_text("utf8") == original, f"{pasta}/{p.name} difere do FF3 2.24"
             vistos.append(f"{pasta}/{p.name}")
     esperados = [f"camada/{e}.py" for e in executar.CAMADA] + [f"etapas/{e}.py" for e in executar.ETAPAS] + ["etapas/motor_quantidades.py"]
     assert set(esperados) <= set(vistos)
@@ -55,10 +62,11 @@ def _defs(arvore: ast.Module) -> dict:
 
 @pytest.mark.parametrize("pasta", ["etapas", "camada"])
 def test_comum_so_muda_caminhos(pasta):
-    """As funções e classes do comum.py são as do FF3; só mudam _na_variante (grava sempre fora da versão) e Etapa.codigo (a pasta dos módulos)."""
+    """As funções e classes do comum.py são as do FF3; só mudam _na_variante (grava sempre fora da versão) e Etapa.codigo (a pasta dos módulos), e entra
+    _datado (o caminho de pasta datada pela configuração)."""
     antes = _defs(ast.parse(_lf(FONTE / "ff3_v2_24" / ORIGEM[pasta] / "comum.py.txt").decode("utf8")))
     depois = _defs(ast.parse((PASTA / pasta / "comum.py").read_text("utf8")))
-    assert set(antes) == set(depois)
+    assert set(depois) - set(antes) == {"_datado"} and set(antes) <= set(depois)
     for nome, n in antes.items():
         if nome == "_na_variante":
             continue
@@ -104,11 +112,14 @@ def _mundo(tmp_path: Path, declarar_v22: bool = True) -> Path:
     _csv(f / "recuperacoes_v25" / "aplicar" / "sucessoes_curadas_v25.csv", CUR + ["modo"], [["EEEE3", "AAAA3", "2021-03-01", "2021-03-02", "3", "documentada_oficial", "ANTIGA", "", "", "incorporacao"]])
     _csv(saida / "fontes" / "recuperacoes_v25" / "aplicar" / "sucessoes_curadas_v25.csv", CUR + ["modo"],
          [["EEEE3", "AAAA3", "2021-03-01", "2021-03-02", "4", "documentada_oficial", "NOVA", "", "", "incorporacao"]])
-    declarados = ["ff3/ff3_v2_24/fontes"] + (["ff3/ff3_v2_2/dados/continuidade_v22.parquet"] if declarar_v22 else [])
-    _csv(tmp_path / "insumos.csv", ["caminho"], [[d] for d in declarados])
+    v22_sha = hashlib.sha256((v22 / "continuidade_v22.parquet").read_bytes()).hexdigest()
+    declarados = [["ff3/ff3_v2_24/fontes/", ""]] + ([["ff3/ff3_v2_2/dados/continuidade_v22.parquet", v22_sha]] if declarar_v22 else [])
+    _csv(tmp_path / "insumos.csv", ["caminho", "sha256"], declarados)
     cfg = {"raiz": str(raiz), "ff3": "ff3", "versao": "ff3/ff3_v2_24", "insumos": "ff3/ff3_v2_24/insumos", "restaurados": "ff3/ff3_v2_24/insumos/restaurados",
            "projeto": "tg", "saida": "saida", "criterio": "contemporanea", "python": sys.executable,
-           "versao_rotulos": {"rotulo": "2.24", "rotulo_anterior": "2.23", "pacote": "ff3_v3_11"}, "insumos_declarados": str(tmp_path / "insumos.csv")}
+           "versao_rotulos": {"rotulo": "2.24", "rotulo_anterior": "2.23", "pacote": "ff3_v3_11"}, "insumos_declarados": str(tmp_path / "insumos.csv"),
+           "datados": {k: f"ff3/ff3_v2_24/insumos/restaurados/{k.lower()}" for k in ("E08", "E19", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")}
+           | {"EVIDENCIAS_TG": [], "EVENTOS_B": []}}
     arquivo = tmp_path / "ff3.json"
     arquivo.write_text(json.dumps(cfg), encoding="utf8")
     return arquivo
@@ -166,3 +177,40 @@ def test_saida_dentro_da_versao_recusada(tmp_path):
     arquivo.write_text(json.dumps(cfg), encoding="utf8")
     with pytest.raises(SystemExit, match="só lida"):
         load(arquivo)
+
+
+def test_insumos_conferidos_pelo_sha256(tmp_path):
+    c = load(_mundo(tmp_path))
+    r = executar.conferir_insumos(c)
+    assert r["aprovado"] and r["ok"] == 2
+    pl.DataFrame({"x": [1]}).write_parquet(tmp_path / "raiz" / "ff3" / "ff3_v2_2" / "dados" / "continuidade_v22.parquet")
+    r = executar.conferir_insumos(c)
+    assert not r["aprovado"] and r["sha256_diferente"] == 1
+
+
+def test_espelho_troca_o_prefixo(tmp_path):
+    arquivo = _mundo(tmp_path)
+    espelho = tmp_path / "espelho"
+    import shutil
+    shutil.copytree(tmp_path / "raiz" / "ff3" / "ff3_v2_2", espelho)
+    cfg = json.loads(arquivo.read_text("utf8")) | {"espelhos": {"ff3/ff3_v2_2": str(espelho)}}
+    arquivo.write_text(json.dumps(cfg), encoding="utf8")
+    c = load(arquivo)
+    assert c.caminho("ff3/ff3_v2_2/dados/continuidade_v22.parquet") == espelho / "dados" / "continuidade_v22.parquet"
+    assert c.caminho("ff3/ff3_v2_24/fontes") == tmp_path / "raiz" / "ff3" / "ff3_v2_24" / "fontes"
+    assert executar.conferir_insumos(c)["aprovado"]
+
+
+def test_configuracao_da_2_24():
+    """A configuração do PC carrega, declara os 18.081 insumos da cadeia (sem eB1/eB3/eB4 e sem o que a própria cadeia grava) e o eB2 lê a COTAHIST com
+    o parser deste checkout, que é o mesmo arquivo da 2.24 (sha256 com CRLF igual ao do manifesto)."""
+    c = load(ROOT / "config/ff3/v2_24_pacote.json")
+    linhas = c.declarados_csv()
+    caminhos = [r["caminho"] for r in linhas]
+    assert len(caminhos) == len(set(caminhos)) == 18081
+    assert not [x for x in caminhos if "/variantes/" in x or "/camada_dados/dados/" in x or x.endswith(".py")]
+    with open(FONTE / "cadeia_insumos_v2_24.csv", encoding="utf8", newline="") as f:
+        cadeia = list(csv.DictReader(f))
+    parser = {r["sha256"] for r in cadeia if r["caminho"].endswith("marketdata/sources/b3/cotahist.py")}
+    assert parser == {hashlib.sha256((ROOT / "marketdata/sources/b3/cotahist.py").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()}
+    assert c.caminhos()["constantes"]["MARKETDATA"] == str(ROOT / "marketdata")

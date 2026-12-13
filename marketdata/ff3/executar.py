@@ -36,10 +36,43 @@ def ambiente(c, etapa: str, exigir: bool) -> dict:
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     env.pop("FF3_CRITERIO", None)  # o critério vem da configuração
     env["MARKETDATA_FF3_CAMINHOS"] = json.dumps(c.caminhos(), ensure_ascii=False)
-    vigia = {"declarados": c.declarados() + [str(c.arquivo), str(c.saida)], "codigo": [str(PASTA)],
+    vigia = {"declarados": c.declarados() + [str(c.arquivo), str(c.saida) + "/"], "codigo": [str(PASTA.parent)],
              "registro": str(c.saida / "aberturas" / f"{etapa}.csv"), "exigir": exigir}
-    env["MARKETDATA_FF3_VIGIA"] = json.dumps(vigia, ensure_ascii=False)
+    arquivo = c.saida / "aberturas" / f"{etapa}.vigia.json"
+    arquivo.parent.mkdir(parents=True, exist_ok=True)
+    arquivo.write_text(json.dumps(vigia, ensure_ascii=False), encoding="utf8")
+    env["MARKETDATA_FF3_VIGIA"] = str(arquivo)
     return env
+
+
+def conferir_insumos(c) -> dict:
+    """Etapa ``insumos``: cada arquivo declarado existe, com os bytes e o sha256 do CSV. A cadeia não anda sem ela aprovada (``cadeia`` a roda antes)."""
+    linhas = []
+    for r in c.declarados_csv():
+        p = c.caminho(r["caminho"])
+        if r["caminho"].endswith("/"):
+            situacao, sha = ("ok" if p.is_dir() else "falta"), ""
+        elif not p.is_file():
+            situacao, sha = "falta", ""
+        else:
+            h = hashlib.sha256()
+            with open(p, "rb") as f:
+                for bloco in iter(lambda: f.read(1 << 20), b""):
+                    h.update(bloco)
+            sha = h.hexdigest()
+            situacao = "ok" if not r.get("sha256") or sha == r["sha256"] else "sha256_diferente"
+        linhas.append({"caminho": r["caminho"], "resolvido": str(p), "sha256_esperado": r.get("sha256", ""), "sha256": sha, "situacao": situacao})
+    out = c.saida / "insumos"
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "conferencia.csv", "w", newline="", encoding="utf8") as f:
+        w = csv.DictWriter(f, fieldnames=["caminho", "resolvido", "sha256_esperado", "sha256", "situacao"])
+        w.writeheader()
+        w.writerows(linhas)
+    contagem = {s: sum(1 for x in linhas if x["situacao"] == s) for s in ("ok", "falta", "sha256_diferente")}
+    resumo = {"config": str(c.arquivo), "declarados": len(linhas), **contagem, "aprovado": contagem["ok"] == len(linhas),
+              "sem_sha256_esperado": sum(1 for x in linhas if not x["sha256_esperado"])}
+    (out / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    return resumo
 
 
 def rodar(c, etapas: list, exigir: bool = True) -> int:
@@ -60,7 +93,7 @@ def rodar(c, etapas: list, exigir: bool = True) -> int:
 
 
 def plano(c, config: Path) -> list:
-    return [f"python -m marketdata ff3 {config.as_posix()} {e}" for e in NOMES] + [f"python -m marketdata ff3 {config.as_posix()} conferir"]
+    return [f"python -m marketdata ff3 {config.as_posix()} {e}" for e in ["insumos", *NOMES]] + [f"python -m marketdata ff3 {config.as_posix()} conferir"]
 
 
 def hash_conteudo(df, exato: bool = True) -> str:
@@ -120,8 +153,9 @@ def conferir(c) -> dict:
 
 def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("config", type=Path, help="a configuração da rodada (config/ff3/<rótulo>.json)")
-    parser.add_argument("etapa", choices=[*NOMES, "cadeia", "plano", "conferir"],
-                        help="uma etapa; 'cadeia' roda todas na ordem; 'plano' imprime os comandos; 'conferir' compara com a referência")
+    parser.add_argument("etapa", choices=["insumos", *NOMES, "cadeia", "plano", "conferir"],
+                        help="uma etapa; 'insumos' confere o sha256 de cada insumo declarado; 'cadeia' roda insumos e todas as etapas na ordem; "
+                             "'plano' imprime os comandos; 'conferir' compara com a referência")
     parser.add_argument("--desde", choices=NOMES, help="cadeia: começa nesta etapa (retomada)")
     parser.add_argument("--so-registrar", action="store_true", help="a vigia registra as aberturas fora da declaração sem parar a etapa")
 
@@ -135,7 +169,16 @@ def executar(args) -> int:
         r = conferir(c)
         print(json.dumps({k: r[k] for k in ("tabelas", "vigia_limpa", "tudo_ok")}, ensure_ascii=False))
         return 0 if r["tudo_ok"] else 1
+    if args.etapa == "insumos":
+        r = conferir_insumos(c)
+        print(json.dumps(r, ensure_ascii=False))
+        return 0 if r["aprovado"] else 1
     if args.etapa == "cadeia":
+        r = conferir_insumos(c)
+        print(json.dumps(r, ensure_ascii=False), flush=True)
+        if not r["aprovado"]:
+            print(f"insumos reprovados: ver {c.saida / 'insumos' / 'conferencia.csv'}")
+            return 1
         etapas = NOMES[NOMES.index(args.desde):] if args.desde else NOMES
     else:
         etapas = [args.etapa]

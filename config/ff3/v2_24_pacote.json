@@ -1,0 +1,44 @@
+{
+ "descricao": "FF3 2.24, critério contemporâneo, pela cadeia do pacote: deve reproduzir camada_dados/dados e variantes/contemporanea/dados da 2.24 (conteúdo exato). Rodar no PC (docs/operacao/FF3.md).",
+ "raiz": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA",
+ "ff3": "Trabalho Fama 3 Fatores",
+ "versao": "Trabalho Fama 3 Fatores/ff3_v2_24",
+ "insumos": "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130",
+ "restaurados": "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4",
+ "projeto": "Trabalho em Grupo",
+ "saida": "C:/motor_execucoes/ff3_pacote_v2_24",
+ "criterio": "contemporanea",
+ "versao_rotulos": {
+  "rotulo": "2.24",
+  "rotulo_anterior": "2.23",
+  "pacote": "ff3_v3_11"
+ },
+ "python": "C:/Users/hcarr/anaconda3/python.exe",
+ "insumos_declarados": "config/ff3/insumos_v2_24.csv",
+ "espelhos": {},
+ "datados": {
+  "E08": "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa",
+  "E19": "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/evidencias/E19_sucessoes_codigos",
+  "EVIDENCIAS_TG": [
+   "Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias",
+   "Trabalho em Grupo/data/audits/revisao_v11_1_20261004/evidencias",
+   "Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao",
+   "Trabalho em Grupo/data/audits/revisao_v11_2_20261005/evidencias"
+  ],
+  "EVENTOS_B": [
+   "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_20261002",
+   "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_recuperadas_20261003",
+   "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_v11_20261004",
+   "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_fictor_v11_20261004",
+   "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/eventos_b3_20261207_cortado"
+  ],
+  "CENSO": "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/universo_486_conciliacao",
+  "CADASTRO": "Trabalho em Grupo/data/raw/safras/20261124/cad/cad_cia_aberta.csv",
+  "DECISOES_RETORNO": "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/retornos/decisoes_retorno_v11_1.csv",
+  "CANDIDATOS": "Trabalho Fama 3 Fatores/ff3_v2_24/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"
+ },
+ "referencia": {
+  "camada": "Trabalho Fama 3 Fatores/ff3_v2_24/camada_dados/dados",
+  "dados": "Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados"
+ }
+}
