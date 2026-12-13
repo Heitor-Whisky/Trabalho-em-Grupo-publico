@@ -1,0 +1,183 @@
+{
+  "v2_01_universo": {
+    "insumos": {
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2010.parquet": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2011.parquet": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2012.parquet": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2013.parquet": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2014.parquet": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2015.parquet": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2016.parquet": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2017.parquet": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2018.parquet": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2019.parquet": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2020.parquet": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2021.parquet": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2022.parquet": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2023.parquet": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2024.parquet": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2025.parquet": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2026.parquet": "45eb1a38ee446a72322167e7cc978e7e8d94cd340924a32ea20f80d57bff8019",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\restaurados_git_25ca24c4\\data\\audits\\revisao_v11_1_20261004\\universo_486_conciliacao\\codigos_608.csv": "a1604dfd855f36cb1ba2e370022ef7617eba3a18ca1378578328d0fc161dc4cd",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\cad\\cad_cia_aberta.csv": "86bc7ee3f738201806d6a4106b9f228f1eec11655c2c2e470e2d4faa814fd833"
+    },
+    "saidas": {
+      "dados\\empresas_v2.parquet": "26729a8f15807a9c7e524ba28dcf4b54f8aff5ba7e2cbfb5399dea1951e4d390",
+      "dados\\tickers_v2.parquet": "3df78416076794caf4bce0318d8c1274a63d50c03e48ca7886f8fb5493070cfa",
+      "dados\\registro_universo.csv": "aa14ce906c7689cda4af9dff190e7e54ae2bda2b18b1a5501389d588db8344c0"
+    },
+    "codigo": "9ced94bcba1d016a0ab96ec9014ff2b22897e39ee335556dd22ef2872df0c997",
+    "empresas": 452,
+    "papeis_incluidos": 769
+  },
+  "v2_03_pregoes": {
+    "insumos": {
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\tickers_v2.parquet": "3df78416076794caf4bce0318d8c1274a63d50c03e48ca7886f8fb5493070cfa",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\restaurados_git_25ca24c4\\data\\audits\\formacao_v11_1_20261004\\candidatos_formacao_v11_1.csv": "28bb4b62e483543475052c7b135c2ee2f329f12e190bbb88fee57c793a85b236",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\restaurados_git_25ca24c4\\data\\audits\\revisao_v11_1_20261004\\evidencias\\E19_sucessoes_codigos\\sucessoes_v11_1.csv": "32a3a27838339d126b8a9b64b18684c11dc5784d6d78ad1862f0271c09f6e875",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2010.parquet": "2c92c6db0f16323ef4e99533d360c5d3d0778495e51c21d7f83ee12d1698aaa3",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2011.parquet": "74d13c2a0148ac8251f76977d34521d9c1e32a76319283c164cfb1d2c9d59e9f",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2012.parquet": "19104b02aca1b861a891416255a1443030f8e0b6cfdea3f70f9e2e96617ccaeb",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2013.parquet": "0fd3bb8f589c9fecadcc4025895f899abb8573c7fcc031c99dfb19072f74f851",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2014.parquet": "884ad56e427263d3cf1cdfaaa63b5071d86d2dfbe9db299f93a121b4ba8819a0",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2015.parquet": "a18965e23a590dd3fccc3e7afa513ac975a073b720d915639c3c92d9e0e1815a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2016.parquet": "ea2ef86c96502919335cfd41927b6f0831808443c290049b3a6056c0edc4112a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2017.parquet": "7612472346b6dd23958ded85e5c7c059a4d5418e78a004071f299fbc002363ad",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2018.parquet": "7aedbed4e5efacf151a624865e0786d91b0d0de253146a1bc74ab3d890d3391c",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2019.parquet": "83c61669898006589d354736a626feb2c3ddea2e1b39676b28ae0336bf73329a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2020.parquet": "12e6680939db35d755f14417270de8cf99a613dd3f01c9e14662fdf3e76b56b0",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2021.parquet": "4b97c84a840ea528b5bbdc5721c6424dbda30c024ea08aa2a719e41dc216ab40",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2022.parquet": "c9af851197324b78686c62469b3a4c1267c84291307e8cc973461b53fc20a5d8",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2023.parquet": "669920b2ea604cad8e52c647b9c5587332fc6c6c16be47dfa62ee591e3a08052",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2024.parquet": "feb0a6e4917d7dba0b2a7cd10e78b6910129ca1298fc1ef9ba5d289812d9c61f",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2025.parquet": "204005ea3774dbf52841d70f43c3ad2bfebcd644b472286396fb360ea6a94d3c",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cotahist_vista_anos\\COTAHIST_VISTA_2026.parquet": "45eb1a38ee446a72322167e7cc978e7e8d94cd340924a32ea20f80d57bff8019"
+    },
+    "saidas": {
+      "dados\\pregoes.parquet": "3100458b0541bc7ece36412ee112de396cd4665751d4d8e6b6b76531f2d8818a",
+      "dados\\continuidade.parquet": "255b29552a888bca5161d01dbf6586e330ce7b24b93e94b200a99654c2a69738"
+    },
+    "codigo": "ef108e9714e1b058903ea6e69cb1d5cf144d83aa0ae53a63e148f1d61ecd653b",
+    "pregoes": 1227156,
+    "elos": 111
+  },
+  "v2_04_fontes_cvm": {
+    "insumos": {
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\cvm\\dfp\\dfp_cia_aberta_2010.zip": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2011.zip": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2012.zip": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2013.zip": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2014.zip": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2015.zip": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2016.zip": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2017.zip": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2018.zip": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\dfp_cia_aberta_2019.zip": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2011.zip": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2012.zip": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2013.zip": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2014.zip": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2015.zip": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2016.zip": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2017.zip": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2018.zip": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\research\\round3\\raw\\itr_cia_aberta_2019.zip": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\dfp\\dfp_cia_aberta_2020.zip": "7069dc5b03107559dc572729bc3d1b0d0c355c95b3f060e3e59f4f6a3568a599",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\dfp\\dfp_cia_aberta_2021.zip": "d8038ca5fb697c8427b55cd263f0b1cd91473d00ce7deb7e9d6024e13a138c0b",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\dfp\\dfp_cia_aberta_2022.zip": "6c5ffb6a07089a9bef1d90720b080d94ba30d4435bfb4384f325e5b477856dc7",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\dfp\\dfp_cia_aberta_2023.zip": "cb7671ef36ea9257fa6fe84fb30b6b2692e15a672171d116c971bd2f8cd02200",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\dfp\\dfp_cia_aberta_2024.zip": "42c07765c5cb114c69ee17f2f9b55095c878a4238aced3b10b33abc8463926a4",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\dfp\\dfp_cia_aberta_2025.zip": "cbb4b51b32a883dea93614e13054b88113dd0bbd855653906cd191d6e196dec5",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\dfp\\dfp_cia_aberta_2026.zip": "879f6c55d9182577f76a032b8c1158f6d163c8fc7bcdf80ecda73fe75f764961",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\itr\\itr_cia_aberta_2020.zip": "8adc779fc614d7f9574934fb83b588ce62799665a4e7357191f65dd531f97767",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\itr\\itr_cia_aberta_2021.zip": "2828d969c9b3f7d8770db23a887162049882597dc1038eff897621f2fa1c108e",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\itr\\itr_cia_aberta_2022.zip": "dead593379d7ab52cb8a943e9bb47f56157e80c6c8e14443ca75503b816c2c56",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\itr\\itr_cia_aberta_2023.zip": "487fa43861cd1481b62ba7f8da21374647af41dff241b63fdb861a75b1f71d20",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\itr\\itr_cia_aberta_2024.zip": "3332c5f4ce952b1ef56e4eee62e322931eb25405ca582a3e49114bbf28e84911",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\itr\\itr_cia_aberta_2025.zip": "15535bc17f88f111342a74ea30c4c692623760f92c88cea972e12afef8be63bf",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\cvm\\itr\\itr_cia_aberta_2026.zip": "6209f0b8b48720bbbdf79256ce7cb77d0dcc08590b865ea5b31b21001430d351",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2010.zip": "b5cd4afb846e2bc759ffa0785f82b3b19389b03c0406ad9bff6d1897a440a64f",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2011.zip": "fb8ab900170e610b5312d09859a97efa2468e20098624845ba468ec1b41c98be",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2012.zip": "527554e6f2946ecf9ca48e705695d3e5a2939a5d7f00dce78b4fb5fe82866f7b",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2013.zip": "0b0c3c6259351ee10640cb2b4c05f4b50739180d051b5e5e4481f05708627650",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2014.zip": "6badb04d48299292630bf23485760f3b7068bdc9616bee346865cba8dc07bbce",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2015.zip": "817c4abf94a57a8cace13752b85ef86f2b646daea364ea0690d588355e654cbd",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2016.zip": "e0badb4ff3d4fb6558d049c6b4b921c87f473b803b90d15cebfa55a4ed3fe46c",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2017.zip": "18822540c36394353ee61bc9c0368eba879f68e3712b0eb8b372eb2874384b83",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2018.zip": "0fbd6cc8e897bb22de005344dd7d6ab97b1bef4843f623e0607d1ca639acb61a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2019.zip": "0b873ea969dde0ba82a2d9f1b02805331589a3b322836a979aaddd02a04d1f03",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2020.zip": "2145d3891b8f09385ae3c3484106c10314f6cd643f00a56022ab440fee1056fe",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2021.zip": "4fb03b1a0a05da5c691dca932cf48975c76a8d1870a5d10c859ff1a8bda6df9f",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2022.zip": "ceb96d5b251dc952f0ed0fa59b7b45f5dd6a9678b1642a47fdac793b3ede02bb",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2023.zip": "183874b2a2b405149f588b70ba16efb4c5744b403cf7c6d1233a04e4290da0b2",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2024.zip": "5f4e3ec9c3a6dda034024285cf655e968de4995138df1ff5028fe37a1f022787",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2025.zip": "23e1d532d3e93d8b1d9ef4919101ace89a4c0e486f8ccd7a5cc84879cab7178f",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\fre\\fre_cia_aberta_2026.zip": "10678d356a50167cf344bc50df4301d1ed34fd0b1caf81f3b15b03b3dd9bc7b6"
+    },
+    "saidas": {
+      "dados\\indice_versoes_cvm.parquet": "5e50bdebc89f91a1fe39810347126f99f844a4d9ba5bf9cd34f675fb61395106",
+      "dados\\cvm_composicao.parquet": "0e393540e1211e3fc323d7af52125ffc54c2150b0b0b459552a84393f51889f4",
+      "dados\\fre_capital.parquet": "7a8d2f9fafb2866c2527f593454cdf54a42d74cc5ff94dfe36664c08c5138a33",
+      "dados\\fre_capital_classe.parquet": "ddc5fe29326a472fd60f03e620e6a338fa78a4a5d34a153411b992546434ee2e",
+      "dados\\fre_desdobramento.parquet": "7b90adde8fae1425f955ebcc8ff7cc2f9671b941dae24dc62e871a056f8b3636",
+      "dados\\fre_desdobramento_classe.parquet": "b52beb133d9bb9000ce0baa7728e1084c1f803cb999bd9c9fbb60e832855018a",
+      "dados\\fre_tesouraria.parquet": "d9e370fad0c33593c95c2da7a9c6345abb02a744c8390e9e997510f15d5d214d",
+      "dados\\fre_aumento.parquet": "e12d2e508ed3a32c7cb741d40a5b32e7359d9d001943f64117aae2a9d332813a",
+      "dados\\fre_reducao.parquet": "3f2d5748cdf4fbeab5b64e54742ca719cb49b6b4e4fde472babdb73399409dd5",
+      "dados\\fre_distribuicao.parquet": "77fdf2e4c3e97b8df8226a1499815f0bcdae8de45466eca6d8089346d438f3b0"
+    },
+    "codigo": "306bb12acd9aa595a5b35186f47810199ca8d6edb5060913ab24934d0f55c1f4"
+  },
+  "v2_05_eventos": {
+    "insumos": {
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\restaurados_git_25ca24c4\\data\\research\\eventos_b3_20261002\\eventos_acoes.parquet": "4523bd42ccd3f97b66ae8c7b473c37333b822aabca3e06b33319f08403999046",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\restaurados_git_25ca24c4\\data\\research\\eventos_b3_recuperadas_20261003\\eventos_acoes.parquet": "67f3d0fdb16ff863c4763e19d38dd2c8a2a7f64be7b223bc780fbbab6b6da539",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\restaurados_git_25ca24c4\\data\\research\\eventos_b3_v11_20261004\\eventos_acoes.parquet": "c66b948ccb0020c4444494cd1002926864a01a0d1f181d12ec03a6761cdb3d56",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\restaurados_git_25ca24c4\\data\\research\\eventos_b3_fictor_v11_20261004\\eventos_acoes.parquet": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\insumos_corte_20261130\\eventos_b3_20261207_cortado\\eventos_acoes.parquet": "03af56887f13cdc150bd8d2733ace5b099548b91213577b75f94de827043f5a0",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2\\fontes\\eventos_b3_v2\\eventos_acoes.parquet": "8f782fdcc5ace9ea7e7502c25b8a61e4b162b5d92efcef4d8b84a36b7621a5ca",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\fre_desdobramento.parquet": "7b90adde8fae1425f955ebcc8ff7cc2f9671b941dae24dc62e871a056f8b3636",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\pregoes.parquet": "3100458b0541bc7ece36412ee112de396cd4665751d4d8e6b6b76531f2d8818a"
+    },
+    "saidas": {
+      "dados\\eventos.parquet": "091b642472f08abddbdfee87eef0de78c3ba6763d9ca723949bc66fb4c44e345",
+      "dados\\eventos_outros.parquet": "207f66b42ab5138d5bc285358deede2bea7482fd37cc657222924b0aefa4ca73"
+    },
+    "codigo": "33733efd7bb06a879f04b4e1485ff92d6f89e045448d6157bc86319db3f0be4d"
+  },
+  "v2_06_acoes": {
+    "insumos": {
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\cvm_composicao.parquet": "0e393540e1211e3fc323d7af52125ffc54c2150b0b0b459552a84393f51889f4",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\fre_capital.parquet": "7a8d2f9fafb2866c2527f593454cdf54a42d74cc5ff94dfe36664c08c5138a33",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\fre_aumento.parquet": "e12d2e508ed3a32c7cb741d40a5b32e7359d9d001943f64117aae2a9d332813a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\fre_tesouraria.parquet": "d9e370fad0c33593c95c2da7a9c6345abb02a744c8390e9e997510f15d5d214d",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\fre_capital_classe.parquet": "ddc5fe29326a472fd60f03e620e6a338fa78a4a5d34a153411b992546434ee2e",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\eventos.parquet": "091b642472f08abddbdfee87eef0de78c3ba6763d9ca723949bc66fb4c44e345"
+    },
+    "saidas": {
+      "dados\\acoes_diarias.parquet": "f84893e743a37e76c8ed01870b32580b71b78a5c9e9b55d17507767f397afc57",
+      "dados\\classes_pn.parquet": "318bfd2217ab2b00eb259ca894f29af9a549d71bff30eaeb80252225b330ffc5",
+      "dados\\conferencia_ancoras.parquet": "1dca0a46b515575ae13c4318b24c0b04aab1c3a6e244eba361785e4b34d7c97c",
+      "dados\\conferencia_b3_atual.parquet": "f38972eaedab3bd472a445aeba41e0c3a6b060c8f441088c8e84b7e17db76f7e"
+    },
+    "codigo": "4f6537f82dd8291d37839679e7f9c2bdc6306f80239846565ff383e30bcd0b93"
+  },
+  "v2_07_montar": {
+    "insumos": {
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\pregoes.parquet": "3100458b0541bc7ece36412ee112de396cd4665751d4d8e6b6b76531f2d8818a",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\acoes_diarias.parquet": "f84893e743a37e76c8ed01870b32580b71b78a5c9e9b55d17507767f397afc57",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\classes_pn.parquet": "318bfd2217ab2b00eb259ca894f29af9a549d71bff30eaeb80252225b330ffc5",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\eventos.parquet": "091b642472f08abddbdfee87eef0de78c3ba6763d9ca723949bc66fb4c44e345",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\eventos_inferidos.parquet": "cc79f284c7954ee79ddf2854cc335fe988e1b0cccc13f51029f34140da6a8ae1",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\continuidade.parquet": "255b29552a888bca5161d01dbf6586e330ce7b24b93e94b200a99654c2a69738",
+      "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\camada_dados\\dados\\empresas_v2.parquet": "26729a8f15807a9c7e524ba28dcf4b54f8aff5ba7e2cbfb5399dea1951e4d390"
+    },
+    "saidas": {
+      "dados\\base_diaria.parquet": "cf889629bbb00c27fa1430f64c358c87d052be53b1f621815a4891ea8e863e26",
+      "dados\\mktcap_mensal.parquet": "ff8b2521502a50334501d58f2538d95ab5eb85f494886e53b917c5eac565e034",
+      "dados\\cadastro.parquet": "57e992014526412a46dd9df83f2d5b1ed39b87ca4f24eb027b02342d0ab4463d",
+      "dados\\eventos_aplicados.parquet": "00612b1daeb29a858a07605c73fd64bb7855b1687a5ad6217293035d7904f262"
+    },
+    "codigo": "b15e6d01dc9efaaed88e8a5f7a3e47b4df11a6776921be204078de00d48f8c04"
+  }
+}

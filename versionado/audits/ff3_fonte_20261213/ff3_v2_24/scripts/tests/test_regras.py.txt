@@ -1,0 +1,305 @@
+"""Testes unitários da v2.9 (PLANO_V2_9.md, nível C). Rodar a partir de ff3_v2_9/scripts:  python -m pytest -q tests
+Cobrem: posição na data com (posicao.caixa_por_quantidade), regra de L_y (posicao.ultimo_negocio_ate_decisao), hashes de conteúdo (comum.hash_conteudo,
+comum.hash_conteudo_bytes) e a checagem estática das agregações (checagem_estatica). Usam só dados sintéticos: não leem nem gravam a base.
+"""
+import io
+import sys
+from datetime import date
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from checagem_estatica import agregacoes, janelas  # noqa: E402
+from comum import hash_conteudo, hash_conteudo_bytes  # noqa: E402
+from posicao import caixa_por_quantidade, ultimo_negocio_ate_decisao, valor_por_quantidade  # noqa: E402
+
+
+# ---------------- posição na data com ----------------
+def _prov(ini, dc, d=1.0):
+    return pl.DataFrame({"k": ["a"], "ini": [ini], "data_com": [dc], "provento": [d]})
+
+
+def _ev(*pares):
+    return pl.DataFrame({"k": ["a"] * len(pares), "data_ex": [p[0] for p in pares], "razao": [p[1] for p in pares]}, schema={"k": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
+
+
+def test_evento_antes_da_data_com_multiplica_o_provento():
+    r = caixa_por_quantidade(_prov(date(2020, 1, 1), date(2020, 1, 10), 0.5), _ev((date(2020, 1, 5), 2.0)), ["k"], "ini")
+    assert r["q_data_com"][0] == 2.0 and r["provento_equivalente"][0] == 1.0
+
+
+def test_evento_na_propria_data_com_conta():
+    r = caixa_por_quantidade(_prov(date(2020, 1, 1), date(2020, 1, 10)), _ev((date(2020, 1, 10), 3.0)), ["k"], "ini")
+    assert r["q_data_com"][0] == 3.0
+
+
+def test_evento_no_inicio_ou_depois_da_data_com_nao_conta():
+    r = caixa_por_quantidade(_prov(date(2020, 1, 1), date(2020, 1, 10)), _ev((date(2020, 1, 1), 2.0), (date(2020, 1, 11), 5.0)), ["k"], "ini")
+    assert r["q_data_com"][0] == 1.0 and r["provento_equivalente"][0] == 1.0
+
+
+def test_varios_eventos_compoem():
+    r = caixa_por_quantidade(_prov(date(2020, 1, 1), date(2020, 2, 1)), _ev((date(2020, 1, 5), 2.0), (date(2020, 1, 20), 0.25)), ["k"], "ini")
+    assert r["q_data_com"][0] == pytest.approx(0.5)
+
+
+def test_caso_cple5_ordem_de_grandeza():
+    # o achado da v2.8: provento declarado sobre a quantidade já transformada por um evento entre o pregão anterior e a data com
+    r = caixa_por_quantidade(_prov(date(2020, 8, 28), date(2020, 8, 31), 6.21394396), _ev((date(2020, 8, 31), 2.0466)), ["k"], "ini")
+    assert r["provento_equivalente"][0] == pytest.approx(6.21394396 * 2.0466)
+
+
+# ---------------- L_y ----------------
+def _neg(linhas, dec):
+    return pl.DataFrame({"company_id": ["c"] * len(linhas), "ano_vigencia": [2020] * len(linhas), "_d": [x[0] for x in linhas], "_e010": [x[1] for x in linhas],
+                         "data_decisao": [dec] * len(linhas)})
+
+
+# ---------------- v2.11 (T1.4): lógica única de quantidade para provento, direito e entrega ----------------
+def _lin(ini, dc, v, k="a"):
+    return pl.DataFrame({"k": [k], "ini": [ini], "data_com": [dc], "valor": [v]}, schema={"k": pl.String, "ini": pl.Date, "data_com": pl.Date, "valor": pl.Float64})
+
+
+def test_direito_com_desdobramento_no_mesmo_intervalo_cali3():
+    # desdobramento 5:1 ex 06/06/2022, data com do direito 08/06/2022, pregão anterior antes do ex: R$ 5,09 por ação nova = R$ 25,45 por ação do início
+    r = valor_por_quantidade(_lin(date(2022, 6, 3), date(2022, 6, 8), 5.09), _ev((date(2022, 6, 6), 5.0)), ["k"], "ini", "valor", "v0")
+    assert r["q_data_com"][0] == 5.0 and abs(r["v0"][0] - 25.45) < 1e-12
+
+
+def test_eventos_simultaneos_compoem_na_mesma_data():
+    # grupamento 100:1 e desdobramento 10:1 no mesmo dia (CASH3 2023): q = 0,1
+    r = valor_por_quantidade(_lin(date(2023, 5, 31), date(2023, 6, 2), 1.0), _ev((date(2023, 6, 1), 0.01), (date(2023, 6, 1), 10.0)), ["k"], "ini", "valor", "v0")
+    assert abs(r["q_data_com"][0] - 0.1) < 1e-12
+
+
+def test_negocios_espacados_contam_todos_os_eventos_do_intervalo():
+    # pregões espaçados: três eventos entre o negócio anterior e a data com; o quarto, depois da data com, não conta
+    ev = _ev((date(2020, 2, 3), 2.0), (date(2020, 5, 4), 1.1), (date(2020, 6, 1), 0.5), (date(2020, 6, 9), 3.0))
+    r = valor_por_quantidade(_lin(date(2020, 1, 10), date(2020, 6, 8), 1.0), ev, ["k"], "ini", "valor", "v0")
+    assert abs(r["q_data_com"][0] - 2.0 * 1.1 * 0.5) < 1e-12
+
+
+def test_varias_classes_nao_se_misturam():
+    lin = pl.concat([_lin(date(2020, 1, 1), date(2020, 1, 10), 1.0, "ON"), _lin(date(2020, 1, 1), date(2020, 1, 10), 1.0, "PN")])
+    ev = pl.DataFrame({"k": ["ON", "PN"], "data_ex": [date(2020, 1, 5), date(2020, 1, 6)], "razao": [2.0, 1.25]})
+    r = valor_por_quantidade(lin, ev, ["k"], "ini", "valor", "v0")
+    assert r["q_data_com"].to_list() == [2.0, 1.25]
+
+
+def test_valor_nulo_continua_nulo_e_caixa_por_quantidade_e_o_mesmo_calculo():
+    r = valor_por_quantidade(_lin(date(2020, 1, 1), date(2020, 1, 10), None), _ev((date(2020, 1, 5), 2.0)), ["k"], "ini", "valor", "v0")
+    assert r["v0"][0] is None and r["q_data_com"][0] == 2.0
+    c = caixa_por_quantidade(_prov(date(2020, 1, 1), date(2020, 1, 10), 0.5), _ev((date(2020, 1, 5), 2.0)), ["k"], "ini")
+    assert c["provento_equivalente"][0] == 1.0
+
+
+def test_ly_prefere_010_do_mes_da_decisao():
+    neg = _neg([(date(2020, 6, 10), True), (date(2020, 6, 25), False)], date(2020, 6, 30))
+    assert ultimo_negocio_ate_decisao(neg)["ultimo_negocio_ate_decisao"][0] == date(2020, 6, 10)
+
+
+def test_ly_sem_010_no_mes_usa_qualquer_mercado_do_mes():
+    neg = _neg([(date(2020, 5, 29), True), (date(2020, 6, 20), False)], date(2020, 6, 30))
+    assert ultimo_negocio_ate_decisao(neg)["ultimo_negocio_ate_decisao"][0] == date(2020, 6, 20)
+
+
+def test_ly_sem_negocio_no_mes_usa_o_ultimo_anterior():
+    neg = _neg([(date(2020, 3, 2), False), (date(2020, 4, 15), True)], date(2020, 6, 30))
+    assert ultimo_negocio_ate_decisao(neg)["ultimo_negocio_ate_decisao"][0] == date(2020, 4, 15)
+
+
+# ---------------- hashes de conteúdo ----------------
+def test_hash_conteudo_independe_da_ordem_das_linhas_e_colunas():
+    a = pl.DataFrame({"x": [1, 2, 3], "y": [0.1, 0.2, 0.3]})
+    b = a.reverse().select("y", "x")
+    assert hash_conteudo(a) == hash_conteudo(b)
+
+
+def test_hash_conteudo_12_algarismos_e_exato():
+    a = pl.DataFrame({"y": [0.1 + 0.2]})
+    b = pl.DataFrame({"y": [0.3]})
+    assert hash_conteudo(a) == hash_conteudo(b)                      # iguais com 12 algarismos significativos
+    assert hash_conteudo(a, exato=True) != hash_conteudo(b, exato=True)  # diferentes bit a bit
+
+
+def test_hash_conteudo_distingue_nulo_de_zero():
+    assert hash_conteudo(pl.DataFrame({"y": [None, 1.0]})) != hash_conteudo(pl.DataFrame({"y": [0.0, 1.0]}))
+
+
+def test_hash_conteudo_bytes_parquet_ignora_ordem_e_json_ignora_volateis():
+    df = pl.DataFrame({"x": [3, 1, 2]})
+    b1, b2 = io.BytesIO(), io.BytesIO()
+    df.write_parquet(b1)
+    df.sort("x").write_parquet(b2)
+    assert b1.getvalue() != b2.getvalue()
+    assert hash_conteudo_bytes(b1.getvalue(), ".parquet") == hash_conteudo_bytes(b2.getvalue(), ".parquet")
+    j1, j2 = b'{"a": 1, "criado_em": "x"}', b'{"criado_em": "y", "a": 1}'
+    assert hash_conteudo_bytes(j1, ".json") == hash_conteudo_bytes(j2, ".json")
+
+
+# ---------------- checagem estática ----------------
+def test_checagem_estatica_classifica(tmp_path):
+    f = tmp_path / "x.py"
+    f.write_text('df.group_by("k").agg(pl.col("v").sum(), pl.col("v").sort().sum(), pl.col("v").is_null().sum())\n', "utf8")
+    cls = sorted(r["classificacao"] for r in agregacoes([f]))
+    assert cls == ["contagem_booleana", "ordenado", "sem_ordem"]
+
+
+def test_scripts_sem_agregacao_sem_ordem():
+    base = Path(__file__).resolve().parents[1]
+    arqs = sorted(base.glob("e*.py")) + [base / "posicao.py"]
+    r = agregacoes(arqs) + janelas(arqs)
+    assert [x for x in r if x["classificacao"] == "sem_ordem"] == []
+
+
+# ---------------- v2.12 (PLANO_V2_12.md, A5): correção de Shanken (1992) no segundo passo das carteiras ----------------
+def _sintetico(T=120, N=6, k=1, semente=7):
+    import numpy as np
+    rng = np.random.default_rng(semente)
+    F = rng.normal(0.01, 0.04, size=(T, k))
+    B = rng.uniform(0.5, 1.5, size=(N, k))
+    Y = 0.002 + F @ B.T + rng.normal(0, 0.03, size=(T, N))
+    return F, B, Y
+
+
+def test_shanken_mesmos_meses_c_e_formula_da_eq_11():
+    import numpy as np
+    from eC2_fama_macbeth_carteiras import segundo_passo
+    F, B, Y = _sintetico()
+    res, _ = segundo_passo(list(range(1, 121)), Y, B, F, {"x": 1})
+    lam = [r for r in res if r["coeficiente"] == "lambda_1"][0]
+    c = lam["media"] ** 2 / float(np.var(F[:, 0], ddof=1))                       # c = λ'Σf⁻¹λ com um fator
+    assert abs(lam["shanken_c"] - c) < 1e-12
+    v_fm, sf = lam["ep_fama_macbeth"] ** 2, float(np.var(F[:, 0], ddof=1)) / 120
+    if v_fm >= sf:
+        assert abs(lam["ep_shanken"] ** 2 - ((1 + c) * (v_fm - sf) + sf)) < 1e-15
+    const = [r for r in res if r["coeficiente"] == "const"][0]                   # constante: borda zero de Σf*, variância = (1+c)V_FM
+    assert abs(const["ep_shanken"] ** 2 - (1 + c) * const["ep_fama_macbeth"] ** 2) < 1e-15
+
+
+def test_shanken_janela_anterior_escala_c_por_T_cs_sobre_T_b():
+    import numpy as np
+    from eC2_fama_macbeth_carteiras import segundo_passo
+    F, B, Y = _sintetico()
+    Fb = F[:60] * 1.3                                                            # fatores da janela dos betas (outra covariância)
+    res, _ = segundo_passo(list(range(1, 121)), Y, B, F, {"x": 1}, F_beta=Fb)
+    lam = [r for r in res if r["coeficiente"] == "lambda_1"][0]
+    c_star = 120 / 60 * lam["media"] ** 2 / float(np.var(Fb[:, 0], ddof=1))
+    assert abs(lam["shanken_c"] - c_star) < 1e-12
+
+
+def test_shanken_nulo_quando_componente_de_residuo_negativo():
+    import numpy as np
+    from eC2_fama_macbeth_carteiras import segundo_passo
+    T = 120
+    F = np.linspace(-0.1, 0.1, T).reshape(-1, 1)                                 # fatores muito variáveis
+    B = np.array([[0.5], [1.0], [1.5], [2.0]])
+    Y = 0.01 * F @ B.T                                                           # prêmios do mês quase constantes: V_FM < Σf/T
+    res, _ = segundo_passo(list(range(1, T + 1)), Y, B, F, {"x": 1}, F_beta=F[:60])
+    lam = [r for r in res if r["coeficiente"] == "lambda_1"][0]
+    assert lam["shanken_omega_negativo"] is True and lam["t_shanken"] is None and lam["ep_shanken"] is None
+
+
+# ---------------- v2.21 (D57): cronologia dos FRE na D43 ----------------
+def test_d57_sequencia_a_b_a_escolhe_o_fre_entregue_por_ultimo():
+    from e02_documentos_acoes import candidatos_cronologia
+    igual = lambda x, y: len(x) == len(y) and all(abs(u / v - 1) <= 0.01 for u, v in zip(x, y))
+    rows = [{"_ds": [100.0], "_s": 100.0, "_ent": date(2020, 1, 1), "ID_Documento": "1"}, {"_ds": [200.0], "_s": 200.0, "_ent": date(2021, 1, 1), "ID_Documento": "2"},
+            {"_ds": [200.0], "_s": 200.0, "_ent": date(2021, 6, 1), "ID_Documento": "3"}, {"_ds": [100.4], "_s": 100.4, "_ent": date(2022, 1, 1), "ID_Documento": "4"}]
+    cands, rot, seq = candidatos_cronologia(rows, igual)
+    assert [c["_s"] for c in cands] == [100.0, 200.0]                    # deduplicação dos valores (1%)
+    assert rot == [0, 1, 1, 0] and rot[-1] == 0                           # o último FRE entregue traz o A
+    assert cands[0]["_ent"] == date(2020, 1, 1) and cands[0]["_ent_ult"] == date(2022, 1, 1) and cands[1]["_n"] == 2
+    assert seq == [(date(2020, 1, 1), 0), (date(2021, 1, 1), 1), (date(2022, 1, 1), 0)]   # ordem das entregas preservada (A->B->A)
+
+
+def test_d57_sequencia_sem_retorno_mantem_o_ultimo_distinto():
+    from e02_documentos_acoes import candidatos_cronologia
+    igual = lambda x, y: len(x) == len(y) and all(abs(u / v - 1) <= 0.01 for u, v in zip(x, y))
+    rows = [{"_ds": [100.0], "_s": 100.0, "_ent": date(2020, 1, 1), "ID_Documento": "1"}, {"_ds": [200.0], "_s": 200.0, "_ent": date(2021, 1, 1), "ID_Documento": "2"}]
+    cands, rot, seq = candidatos_cronologia(rows, igual)
+    assert rot[-1] == len(cands) - 1 == 1 and seq == [(date(2020, 1, 1), 0), (date(2021, 1, 1), 1)]
+
+
+# ---------------- v2.23 (D66–D68): qualidade do peso — testes sintéticos (a base real não tem casos de documento ausente com certificação, data desconhecida
+# nem corroboração posterior) ----------------
+def _qp_linha(**kw):
+    from datetime import date as _d
+    base = {"w": 1.0, "base_do_peso": "capitalizacao_documental", "data_informacao_peso": _d(2020, 6, 30), "peso_totalmente_valido": True,
+            "estados_de_quantidade_conhecidos": True, "sem_tesouraria_publicada": False, "motivo_incerteza_tesouraria": None, "quantidade_atual": True,
+            "ancora_reconciliada_com_documento_anterior": True, "peso_com_evento_pendente_desde_ancora": False, "classe_sem_preco_valida": False,
+            "quantidade_comprovada_completa": True}
+    for s in ("ON", "PN"):
+        base.update({f"estado_{s}": "positivo", f"doc_{s}": "D1", f"tipo_doc_{s}": "ITR", f"pub_{s}": _d(2020, 5, 10), f"corroboracao_pub_{s}": None,
+                     f"sucessao_pub_docs_{s}": None, f"sucessao_corroboracao_pub_{s}": None, f"tes_doc_{s}": "D1", f"tes_pub_versao_{s}": _d(2020, 5, 10),
+                     f"tes_corroboracao_pub_{s}": None, f"tes_{s}": 10.0, f"sem_tes_{s}": False, f"tesouraria_superada_desconsiderada_{s}": False,
+                     f"tesouraria_indeterminada_{s}": False})
+    base.update(kw)
+    sch = {k: (pl.Date if (isinstance(v, _d) or (v is None and "pub" in k)) else pl.Float64 if k in ("w", "tes_ON", "tes_PN") else pl.Boolean if isinstance(v, bool)
+               else pl.String) for k, v in base.items()}
+    return pl.DataFrame([base], schema=sch)
+
+
+def _qp(**kw):
+    from qualidade_peso import classificar
+    return classificar(_qp_linha(**kw), evidencia_posterior_nao_versao=pl.lit(False)).row(0, named=True)
+
+
+def test_d66_posicao_completa_e_publicada_e_certificada():
+    r = _qp()
+    assert r["disponibilidade_temporal"] == "comprovacao_contemporanea" and r["disponibilidade_temporal_fonte"] == "por_versao_publicada"
+    assert r["completude_documental"] == "completa" and r["certificacao_final"] == "certificada" and r["motivo_principal"] is None
+
+
+def test_d66_tesouraria_ausente_nao_e_comprovada_como_completa():
+    r = _qp(tes_doc_ON=None, sem_tes_ON=True, sem_tesouraria_publicada=True, peso_totalmente_valido=False)
+    assert r["completude_tesouraria_ON"] == "ausente" and r["completude_documental"] == "incompleta" and "tesouraria_ON:ausente" in r["componentes_ausentes"]
+    assert r["certificacao_final"] == "nao_certificada" and r["motivo_sobreposto_completude_incompleta"] and r["motivo_sobreposto_sem_tesouraria_publicada"]
+    assert r["disponibilidade_tesouraria_ON"] is None                       # ausente: sem situação temporal (desconhecido não vira publicado)
+
+
+def test_d66_documento_de_emitidas_ausente():
+    r = _qp(estado_ON="ausente", doc_ON=None, estados_de_quantidade_conhecidos=False, peso_totalmente_valido=False)
+    assert r["completude_emitidas_ON"] == "ausente" and r["completude_tesouraria_ON"] == "desconhecido" and r["completude_documental"] == "incompleta"
+    assert r["certificacao_final"] == "nao_certificada" and r["motivo_principal"] == "estado_desconhecido"
+
+
+def test_d66_data_de_entrega_desconhecida_e_evidencia_insuficiente():
+    r = _qp(pub_ON=None)
+    assert r["disponibilidade_emitidas_ON"] == "sem_prova" and r["disponibilidade_temporal"] == "evidencia_temporal_insuficiente"
+    assert r["certificacao_final"] == "nao_certificada" and r["motivo_principal"] == "evidencia_temporal_insuficiente"
+
+
+def test_d66_corroboracao_posterior_e_reconstrucao_retrospectiva():
+    from datetime import date as _d
+    r = _qp(tes_pub_versao_ON=_d(2020, 7, 9), tes_corroboracao_pub_ON=_d(2020, 7, 1))
+    assert r["disponibilidade_tesouraria_ON"] == "corroboracao_posterior" and r["disponibilidade_temporal"] == "reconstrucao_retrospectiva"
+    assert r["certificacao_final"] == "nao_certificada"
+
+
+def test_d66_corroboracao_anterior_certifica():
+    from datetime import date as _d
+    r = _qp(tes_pub_versao_ON=_d(2020, 7, 9), tes_corroboracao_pub_ON=_d(2020, 3, 16))
+    assert r["disponibilidade_tesouraria_ON"] == "corroboracao_anterior" and r["disponibilidade_temporal_fonte"] == "por_corroboracao_anterior"
+    assert r["certificacao_final"] == "certificada"
+
+
+def test_d66_pn_zerada_e_nao_aplicavel_e_nao_ausente():
+    r = _qp(estado_PN="zero_documentado", tes_doc_PN=None, tes_PN=0.0)
+    assert r["completude_emitidas_PN"] == "zero_documentado" and r["completude_tesouraria_PN"] == "nao_aplicavel"
+    assert r["completude_documental"] == "completa" and r["certificacao_final"] == "certificada"
+
+
+def test_d68_sem_peso_fica_desconhecido_e_nao_certificado():
+    r = _qp(w=None)
+    assert r["tipo_de_peso"] == "sem_peso" and r["disponibilidade_temporal"] == "sem_peso" and r["completude_documental"] == "sem_peso"
+    assert r["certificacao_final"] == "nao_certificada" and r["motivo_principal"] == "sem_peso"
+
+
+def test_d68_tipos_de_peso_nao_documentais():
+    assert _qp(base_do_peso="valor_da_posicao_capitalizado_pelo_retorno")["tipo_de_peso"] == "capitalizado_pelo_retorno"
+    r = _qp(base_do_peso="exposicao_aproximada_sem_valor_recebido_documentado")
+    assert r["tipo_de_peso"] == "exposicao_aproximada" and r["completude_documental"] == "nao_aplicavel_exposicao_aproximada"
+    assert r["motivo_principal"] == "peso_nao_documental"

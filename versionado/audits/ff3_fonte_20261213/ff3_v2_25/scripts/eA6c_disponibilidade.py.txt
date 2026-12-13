@@ -1,0 +1,209 @@
+"""eA6c: COBERTURA POR EMPRESA-MÊS — tabela ÚNICA de disponibilidade, utilização, aproximação e causa da ausência (PLANO_V2_8.md, R5).
+
+Grade: toda empresa da amostra com negociação identificada em algum momento x todos os meses da janela (jul/2011-jun/2026).
+Colunas independentes (não exclusivas):
+  negociado, negociado_no_010, intervalo_calculavel (eA2: mês anterior calculado antes da janela);
+  disponivel_qualquer_cadeia, disponivel_instrumento_proprio — observação mensal principal válida em alguma cadeia (DISPONIBILIDADE, potencial);
+  utilizado_principal_representante — observação mensal válida da classe representativa (UTILIZAÇÃO EFETIVA: regressões principais);
+  aproximado_representante (+ _controlado) — complemento da representante (UTILIZAÇÃO só na sensibilidade);
+  aproximado_qualquer_instrumento (+ _controlado) — complemento em qualquer papel da empresa (APROXIMAÇÃO disponível);
+  parcial_*, plurimensal_*, sem_intervalo_preco_unico, antes_da_decisao_representante — durações e utilização diferenciadas.
+Situação EXCLUSIVA (ordem fixa) e causa da ausência de retorno principal da representante:
+  pre_listagem | pos_encerramento | 1_principal_representante | 2_aproximado_representante | 3_principal_so_em_outra_classe_propria | 4_aproximado_so_em_outra_classe |
+  5_so_em_cadeia_com_papel_de_outra_empresa | 6_so_parcial_ou_plurimensal | 7_preco_unico_sem_intervalo | 8_negociado_retorno_pendente (causa detalhada) |
+  9_negociado_so_fora_do_010_sem_candidato | sem_negociacao_hiato_pendente_de_verificacao | sem_negociacao.
+Daqui saem TODOS os indicadores (eA3: metas, lacunas e pendências; eA8: cobertura por ano; eB6: comparação). Disponível em outra classe é potencial, nunca ganho
+efetivo das regressões.
+Revisões contra a v2.7 (uma linha por chave): complemento da representante; candidatos da própria representante sem linha no painel (R3); intervalos anteriores à decisão
+(R4); calculáveis sem retorno da v2.7 (382 na v2.7) com a situação na v2.8.
+v2.12 (PLANO_V2_12.md, A1): indicador final ÚNICO da amostra verificada, observacao_principal_verificada = intervalo mensal ∧ observação mensal válida ∧ ind_identidade ∧
+ind_eventos ∧ ind_proventos ∧ ind_valoracao_contemporanea ∧ ind_evidencia_evento (= certificação não suspensa pelo eB7 por divergência de evento), gravado em amostra_principal
+(uma linha por empresa-mês do painel por empresa, cada filtro em coluna). A cobertura, as regressões (eA7) e o relatório leem dele — antes o painel (eA6, gravado antes do eB7)
+e a cobertura (com a suspensão) davam contagens diferentes (JFEN3 nov/2024, INPR3 jun/2023, SHOW3 mai/2025).
+Saídas (dados/): amostra_principal, cobertura_empresa_mes, cobertura_resumo, complemento_reconciliacao_<TAG_ANT>, revisao_candidatos_representante_<TAG_ANT>, revisao_antes_da_decisao, reconciliacao_pendencias_<TAG_ANT>
+"""
+import polars as pl
+
+from comum import Etapa
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+INI, FIM = "2011-07", "2026-06"
+
+
+IND = ["ind_identidade", "ind_eventos", "ind_proventos", "ind_valoracao_contemporanea"]
+FILTRO_PRINCIPAL = "tipo_intervalo == 'mensal' & observacao_mensal_valida"
+# v2.12 (A1): a série encerrada no mês sem destino tem retorno parcial até o último pregão e nunca é verificada (regra do eA6), explícita em ind_serie_nao_encerrada_no_mes
+FILTRO_VERIFICADA = FILTRO_PRINCIPAL + " & " + " & ".join(IND) + " & ind_serie_nao_encerrada_no_mes & ind_evidencia_evento"
+
+
+def amostra_principal(pe, susp):
+    """v2.12 (A1): uma linha por empresa-mês do painel por empresa; cada filtro em coluna; dois indicadores finais (principal e verificada). Função ÚNICA."""
+    a = pe.select("company_id", "ano_mes", "instrumento_raiz", "ticker_no_fim_do_mes", "tipo_intervalo", "observacao_mensal_valida", *IND, "ind_direitos", "retorno_patrimonial_verificado", "status_mes")
+    a = a.join(susp, on=["company_id", "ano_mes"], how="left").with_columns(pl.col("certificacao_suspensa_por_divergencia").fill_null(False))
+    a = a.with_columns((~pl.col("certificacao_suspensa_por_divergencia")).alias("ind_evidencia_evento"),
+                       (~pl.col("status_mes").fill_null("").str.starts_with("encerrada_no_mes")).alias("ind_serie_nao_encerrada_no_mes"),
+                       ((pl.col("tipo_intervalo") == "mensal") & pl.col("observacao_mensal_valida").fill_null(False)).alias("observacao_principal"))
+    a = a.with_columns((pl.col("observacao_principal") & pl.all_horizontal([pl.col(c).fill_null(False) for c in IND]) & pl.col("ind_serie_nao_encerrada_no_mes")
+                        & pl.col("ind_evidencia_evento")).alias("observacao_principal_verificada"),
+                       pl.lit(FILTRO_PRINCIPAL).alias("filtro_principal"), pl.lit(FILTRO_VERIFICADA).alias("filtro_verificada"))
+    return a.drop("status_mes").rename({"retorno_patrimonial_verificado": "retorno_patrimonial_verificado_sem_evidencia_eB7"}).sort("company_id", "ano_mes")
+
+
+def main():
+    with Etapa(__file__) as E:
+        # ---------------- grade e vida da empresa (negociação identificada, qualquer mercado) ----------------
+        todo = E.ler_dado("inventario_negociacoes_dia", columns=["company_id", "data", "ano_mes", "na_janela", "negociacao_identificada", "linha_duplicada_outro_bdi", "market_type_code"])
+        todo = todo.filter(pl.col("negociacao_identificada"))
+        vida = todo.group_by("company_id").agg(pl.col("data").min().alias("primeiro_pregao_empresa"), pl.col("data").max().alias("ultimo_pregao_empresa"))
+        neg = todo.filter(pl.col("na_janela"), ~pl.col("linha_duplicada_outro_bdi"))
+        cal = E.ler_dado("calendario_pregoes")
+        meses = cal.filter(pl.col("ano_mes") >= INI, pl.col("ano_mes") <= FIM).select("ano_mes").unique().sort("ano_mes")
+        g = neg.select("company_id").unique().join(meses, how="cross").join(vida, on="company_id", how="left")
+        em = neg.group_by("company_id", "ano_mes").agg(pl.len().alias("pregoes_negociados"), (pl.col("market_type_code") == "010").any().alias("negociado_no_010"))
+        calc = E.ler_dado("inventario_intervalos_mensais").filter(pl.col("tipo_intervalo") == "mensal_calculavel").select("company_id", "ano_mes").unique().with_columns(
+            pl.lit(True).alias("intervalo_calculavel"))
+        pa = E.ler_dado("painel_amplo_mensal")
+        pe = E.ler_dado("painel_amplo_por_empresa")
+        ci = E.ler_dado("complemento_aproximado_instrumentos")
+        cr = E.ler_dado("painel_amplo_complemento_aproximado")
+        antes = E.ler_dado("painel_por_empresa_antes_da_decisao")
+        obs = pl.col("ret").is_not_null()
+        ag = lambda d, nome, cond: d.group_by("company_id", "ano_mes").agg(cond.any().alias(nome))
+        # v2.12 (A1): suspensão da certificação por divergência de evento (eB7) e indicador final único
+        susp = E.ler_dado("observacoes_com_divergencia_de_evento").filter(pl.col("certificacao_suspensa")).select("company_id", "ano_mes", pl.lit(True).alias("certificacao_suspensa_por_divergencia"))
+        susp = susp.unique(["company_id", "ano_mes"])
+        amostra = amostra_principal(pe, susp)
+        E.gravar(amostra, "amostra_principal")
+        proprio = pa.filter(~pl.col("cadeia_em_instrumento_de_outra_empresa"))
+        livre = ci.filter(~pl.col("principal_valido_na_cadeia"))
+        partes = [
+            ag(pa, "disponivel_qualquer_cadeia", pl.col("observacao_mensal_valida")),
+            ag(proprio, "disponivel_instrumento_proprio", pl.col("observacao_mensal_valida")),
+            ag(pe, "utilizado_principal_representante", pl.col("observacao_mensal_valida")),
+            ag(amostra, "_cert", pl.col("observacao_principal_verificada")),
+            ag(pe, "parcial_representante", pl.col("tipo_intervalo").str.starts_with("parcial") & obs),
+            ag(pe, "plurimensal_representante", (pl.col("tipo_intervalo") == "plurimensal") & obs),
+            ag(proprio, "parcial_instrumento_proprio", pl.col("tipo_intervalo").str.starts_with("parcial") & obs),
+            ag(proprio, "plurimensal_instrumento_proprio", (pl.col("tipo_intervalo") == "plurimensal") & obs),
+            ag(proprio, "sem_intervalo_preco_unico", pl.col("tipo_intervalo") == "sem_intervalo_calculavel"),
+            ag(cr, "aproximado_representante", pl.col("observacao_mensal_valida_aproximada")),
+            ag(cr, "aproximado_representante_controlado", pl.col("observacao_mensal_valida_aproximada") & pl.col("controles_economicos_atendidos")),
+            ag(livre, "aproximado_qualquer_instrumento", pl.col("observacao_mensal_valida_aproximada")),
+            ag(livre, "aproximado_qualquer_instrumento_controlado", pl.col("observacao_mensal_valida_aproximada") & pl.col("controles_economicos_atendidos")),
+            ag(pl.concat([antes.select("company_id", "ano_mes"), ci.filter(pl.col("utilizacao") == "instrumento_antes_da_decisao").select("company_id", "ano_mes")]).with_columns(
+                pl.lit(True).alias("_x")), "antes_da_decisao_representante", pl.col("_x")),
+            pa.filter((pl.col("tipo_intervalo") != "sem_negociacao") & (pl.col("tipo_intervalo") != "sem_intervalo_calculavel") & pl.col("ret").is_null()).sort("company_id", "ano_mes", "instrumento_raiz")
+            .group_by("company_id", "ano_mes").agg(pl.lit(True).alias("_pend"), pl.col("motivo_falha").replace("", None).drop_nulls().first().alias("_motivo"), pl.col("status_mes").first().alias("_status")),
+            pa.group_by("company_id", "ano_mes").agg((pl.col("status_mes") == "sem_negociacao_pendente_de_verificacao").any().alias("_hiato_pend")),
+        ]
+        g = g.join(em, on=["company_id", "ano_mes"], how="left").join(calc, on=["company_id", "ano_mes"], how="left")
+        for p in partes:
+            g = g.join(p, on=["company_id", "ano_mes"], how="left")
+        bools = ["negociado_no_010", "intervalo_calculavel", "disponivel_qualquer_cadeia", "disponivel_instrumento_proprio", "utilizado_principal_representante", "parcial_representante",
+                 "plurimensal_representante", "parcial_instrumento_proprio", "plurimensal_instrumento_proprio", "sem_intervalo_preco_unico", "aproximado_representante",
+                 "aproximado_representante_controlado", "aproximado_qualquer_instrumento", "aproximado_qualquer_instrumento_controlado", "antes_da_decisao_representante", "_pend", "_hiato_pend"]
+        g = g.with_columns([pl.col(c).fill_null(False) for c in bools] + [pl.col("pregoes_negociados").fill_null(0)])
+        # v2.8 (R6): certificação do retorno total da representante, suspensa quando o mês contém divergência de evento com o MarketData sem valor documentalmente comprovado
+        g = g.join(susp, on=["company_id", "ano_mes"], how="left").with_columns(pl.col("certificacao_suspensa_por_divergencia").fill_null(False), pl.col("_cert").fill_null(False))
+        # v2.12 (A1): a verificação da representante é o indicador final único (a suspensão já está nele)
+        g = g.with_columns(pl.col("_cert").alias("retorno_patrimonial_verificado_representante")).drop("_cert")
+        g = g.with_columns((pl.col("pregoes_negociados") > 0).alias("negociado"),
+                           (pl.col("utilizado_principal_representante") | pl.col("aproximado_representante")).alias("utilizado_com_complemento"))
+        mes_ini, mes_fim = pl.col("primeiro_pregao_empresa").dt.strftime("%Y-%m"), pl.col("ultimo_pregao_empresa").dt.strftime("%Y-%m")
+        g = g.with_columns(
+            pl.when(pl.col("utilizado_principal_representante")).then(pl.lit("1_principal_representante"))
+            .when(pl.col("ano_mes") < mes_ini).then(pl.lit("pre_listagem")).when(pl.col("ano_mes") > mes_fim).then(pl.lit("pos_encerramento"))
+            .when(pl.col("aproximado_representante")).then(pl.lit("2_aproximado_representante"))
+            .when(pl.col("disponivel_instrumento_proprio")).then(pl.lit("3_principal_so_em_outra_classe_propria"))
+            .when(pl.col("aproximado_qualquer_instrumento")).then(pl.lit("4_aproximado_so_em_outra_classe"))
+            .when(pl.col("disponivel_qualquer_cadeia")).then(pl.lit("5_so_em_cadeia_com_papel_de_outra_empresa"))
+            .when(pl.col("parcial_instrumento_proprio") | pl.col("plurimensal_instrumento_proprio") | pl.col("parcial_representante") | pl.col("plurimensal_representante"))
+            .then(pl.lit("6_so_parcial_ou_plurimensal"))
+            .when(pl.col("sem_intervalo_preco_unico")).then(pl.lit("7_preco_unico_sem_intervalo"))
+            .when(pl.col("negociado") & ~pl.col("negociado_no_010")).then(pl.lit("9_negociado_so_fora_do_010_sem_candidato"))
+            .when(pl.col("negociado")).then(pl.lit("8_negociado_retorno_pendente"))
+            .when(pl.col("_hiato_pend")).then(pl.lit("sem_negociacao_hiato_pendente_de_verificacao"))
+            .otherwise(pl.lit("sem_negociacao")).alias("situacao"))
+        g = g.with_columns(
+            pl.when(pl.col("situacao") == "1_principal_representante").then(pl.lit(""))
+            .when(pl.col("situacao") == "2_aproximado_representante").then(pl.lit("só preço de lote fracionário/leilão no intervalo (sensibilidade)"))
+            .when(pl.col("situacao").is_in(["3_principal_so_em_outra_classe_propria", "4_aproximado_so_em_outra_classe"]))
+            .then(pl.when(pl.col("antes_da_decisao_representante")).then(pl.lit("representante ainda não escolhida no início do intervalo"))
+                  .otherwise(pl.lit("retorno só em classe que não é a representante do ano (medido, não usado)")))
+            .when(pl.col("situacao") == "6_so_parcial_ou_plurimensal")
+            .then(pl.when(pl.col("antes_da_decisao_representante")).then(pl.lit("plurimensal iniciado antes da escolha da representante")).otherwise(pl.lit("duração diferente de um mês")))
+            .when(pl.col("situacao") == "8_negociado_retorno_pendente").then(pl.coalesce(pl.col("_motivo"), pl.col("_status"), pl.lit("sem_linha_de_retorno_na_cadeia")))
+            .when(pl.col("situacao") == "9_negociado_so_fora_do_010_sem_candidato").then(pl.lit("só negócio no 017/020 sem candidato mensal"))
+            .otherwise(pl.col("situacao")).alias("causa_ausencia")).drop("_pend", "_motivo", "_status", "_hiato_pend")
+        g = g.sort("company_id", "ano_mes")
+        E.gravar(g, "cobertura_empresa_mes")
+        # ---------------- resumo (todos os indicadores saem da tabela única) ----------------
+        linhas = []
+        ind = ["negociado", "intervalo_calculavel", "disponivel_qualquer_cadeia", "disponivel_instrumento_proprio", "utilizado_principal_representante", "aproximado_representante",
+               "aproximado_representante_controlado", "utilizado_com_complemento", "aproximado_qualquer_instrumento", "aproximado_qualquer_instrumento_controlado", "parcial_representante",
+               "plurimensal_representante", "parcial_instrumento_proprio", "plurimensal_instrumento_proprio", "sem_intervalo_preco_unico", "antes_da_decisao_representante",
+               "retorno_patrimonial_verificado_representante", "certificacao_suspensa_por_divergencia"]
+        for c in ind:
+            linhas.append({"medida": c, "tipo": "indicador", "empresa_meses": int(g[c].sum()), "dentro_do_calculavel": int((g[c] & g["intervalo_calculavel"]).sum())})
+        for s_, n in g.group_by("situacao").len().sort("situacao").iter_rows():
+            linhas.append({"medida": s_, "tipo": "situacao_exclusiva", "empresa_meses": n, "dentro_do_calculavel": int(g.filter(pl.col("situacao") == s_)["intervalo_calculavel"].sum())})
+        pot = g["disponivel_instrumento_proprio"] | g["utilizado_principal_representante"] | g["aproximado_qualquer_instrumento"]
+        linhas.append({"medida": "potencial_disponivel_nao_usado (união − usado com complemento; NÃO é ganho das regressões)", "tipo": "potencial",
+                       "empresa_meses": int((pot & ~g["utilizado_com_complemento"]).sum()), "dentro_do_calculavel": int((pot & ~g["utilizado_com_complemento"] & g["intervalo_calculavel"]).sum())})
+        res = pl.DataFrame(linhas)
+        E.gravar(res, "cobertura_resumo")
+        # ---------------- revisões contra a v2.7 ----------------
+        c7 = E.ler_anterior("painel_amplo_complemento_aproximado").select("company_id", "ano_mes", pl.col("ticker").alias(f"ticker_{_TAG_ANT}"), pl.col("ret").alias(f"ret_{_TAG_ANT}"),
+                                                                       pl.col("observacao_mensal_valida_aproximada").alias(f"valida_{_TAG_ANT}"))
+        c8 = cr.select("company_id", "ano_mes", pl.col("ticker").alias(f"ticker_{_TAG}"), pl.col("ret").alias(f"ret_{_TAG}"), pl.col("observacao_mensal_valida_aproximada").alias(f"valida_{_TAG}"),
+                       "controles_economicos_atendidos", "apos_opa", "proventos_declarados", "proventos")
+        rc = c7.join(c8, on=["company_id", "ano_mes"], how="full", coalesce=True).join(
+            ci.select("company_id", "ano_mes", pl.col("ticker").alias(f"ticker_{_TAG_ANT}"), pl.col("utilizacao").alias(f"utilizacao_{_TAG}_do_papel_{_TAG_ANT}")), on=["company_id", "ano_mes", f"ticker_{_TAG_ANT}"], how="left")
+        v7, v8 = pl.col(f"valida_{_TAG_ANT}").fill_null(False), pl.col(f"valida_{_TAG}").fill_null(False)
+        # v2.9: extremo do intervalo da v2.8 no leilão (017) — alterado/retirado pela regra R4 quando não era leilão de OPA documentado
+        m7 = E.ler_anterior("painel_amplo_complemento_aproximado").select("company_id", "ano_mes", ((pl.col("mercado_inicio") == "leilao_017") | (pl.col("mercado_fim") == "leilao_017")).alias(f"_017_{_TAG_ANT}"))
+        rc = rc.join(m7, on=["company_id", "ano_mes"], how="left").with_columns(pl.col(f"_017_{_TAG_ANT}").fill_null(False))
+        rc = rc.with_columns(
+            pl.when(v7 & v8 & ((pl.col(f"ret_{_TAG_ANT}") - pl.col(f"ret_{_TAG}")).abs() <= 1e-12)).then(pl.lit("identico"))
+            .when(v7 & v8 & pl.col(f"_017_{_TAG_ANT}")).then(pl.lit("alterado: preço do leilão 017 fora de OPA documentada (R4)"))
+            .when(v7 & v8).then(pl.lit("alterado"))
+            .when(v7 & ~v8 & pl.col(f"_017_{_TAG_ANT}")).then(pl.lit("retirado: preço do leilão 017 fora de OPA documentada (R4)"))
+            .when(v7 & ~v8).then(pl.concat_str([pl.lit("retirado: "), pl.col(f"utilizacao_{_TAG}_do_papel_{_TAG_ANT}").fill_null("sem candidato")]))
+            .when(~v7 & v8).then(pl.lit("recuperado")).otherwise(pl.lit("invalido nas duas")).alias("situacao")).drop(f"_017_{_TAG_ANT}")
+        E.gravar(rc.sort("company_id", "ano_mes"), f"complemento_reconciliacao_{_TAG_ANT}")
+        # candidatos da própria representante sem linha no painel na v2.7 (R3)
+        i7 = E.ler_anterior("complemento_aproximado_instrumentos").filter(pl.col("observacao_mensal_valida_aproximada"), ~pl.col("principal_valido_na_cadeia"), pl.col("instrumento_sem_cadeia_no_mes"))
+        ins = E.ler_dado("instrumentos").select("ticker", "isin", "instrumento_id")
+        r7 = E.ler_anterior("classe_representativa").select("company_id", "ano_vigencia", pl.col("instrumento_raiz").alias("_rr"))
+        i7 = i7.join(ins, on=["ticker", "isin"], how="left").with_columns(pl.when(pl.col("ano_mes").str.slice(5, 2) >= "07").then(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32))
+                                                                          .otherwise(pl.col("ano_mes").str.slice(0, 4).cast(pl.Int32) - 1).alias("ano_vigencia"))
+        i7 = i7.join(r7, on=["company_id", "ano_vigencia"], how="left").filter(pl.col("instrumento_id") == pl.col("_rr"))
+        i7 = i7.with_columns(((pl.col("mercado_inicio") == "leilao_017") | (pl.col("mercado_fim") == "leilao_017")).alias(f"_017_{_TAG_ANT}"))
+        rv = i7.select("company_id", "ticker", "ano_mes", pl.col("controles_economicos_atendidos").alias(f"controles_{_TAG_ANT}"), f"_017_{_TAG_ANT}").join(
+            ci.select("company_id", "ticker", "ano_mes", "utilizacao", "controles_economicos_atendidos", "apos_opa", "apos_extincao_documentada", "data_extincao_documentada",
+                      "negocio_apos_data_cancelamento_cvm_informativo", "ret"), on=["company_id", "ticker", "ano_mes"], how="left")
+        # v2.9: candidato da v2.8 sem candidato correspondente na v2.9 recebe a causa (R4: extremo no leilão 017 fora de OPA documentada)
+        rv = rv.with_columns(pl.when(pl.col("utilizacao").is_null() & pl.col(f"_017_{_TAG_ANT}")).then(pl.lit(f"sem_candidato_na_{_TAG}_regra_R4_leilao_017"))
+                             .when(pl.col("utilizacao").is_null()).then(pl.lit(f"sem_candidato_na_{_TAG}")).otherwise(pl.col("utilizacao")).alias("utilizacao")).drop(f"_017_{_TAG_ANT}")
+        E.gravar(rv.sort("ticker", "ano_mes"), f"revisao_candidatos_representante_{_TAG_ANT}")
+        # intervalos anteriores à decisão (R4): principal (painel por empresa) e complemento
+        ra = pl.concat([antes.select("company_id", "ano_mes", pl.col("ticker_raiz").alias("ticker"), "tipo_intervalo", "data_inicio", "data_fim", "data_decisao", "ultimo_negocio_ate_decisao", "ret",
+                                     pl.lit("principal").alias("origem")),
+                        ci.filter(pl.col("utilizacao") == "instrumento_antes_da_decisao").select("company_id", "ano_mes", "ticker", "tipo_intervalo", "data_inicio", "data_fim", "data_decisao",
+                                                                                                "ultimo_negocio_ate_decisao", "ret", pl.lit("complemento").alias("origem"))], how="vertical_relaxed")
+        E.gravar(ra.sort("origem", "company_id", "ano_mes"), "revisao_antes_da_decisao")
+        # calculáveis sem retorno da v2.7 (lacunas_calculaveis_sem_retorno) -> situação na v2.8
+        l7 = E.ler_anterior("lacunas_empresa_mes").filter(pl.col("potencialmente_calculavel"), ~pl.col("categoria").is_in(["observado_mensal", "observado_aproximado_fracionario", "1_principal_representante", "2_aproximado_representante"])).select(
+            "company_id", "ano_mes", pl.col("categoria").alias(f"categoria_{_TAG_ANT}"), pl.col("causa_detalhada").alias(f"causa_{_TAG_ANT}"))
+        rp = l7.join(g.select("company_id", "ano_mes", "situacao", "causa_ausencia", "intervalo_calculavel"), on=["company_id", "ano_mes"], how="left")
+        E.gravar(rp.sort("company_id", "ano_mes"), f"reconciliacao_pendencias_{_TAG_ANT}")
+        with pl.Config(tbl_rows=60, tbl_width_chars=220, fmt_str_lengths=70):
+            print(res)
+            print(rc.group_by("situacao").len().sort("situacao"))
+            print(rv.group_by("utilizacao").len().sort("utilizacao"))
+            print(ra.group_by("origem", "tipo_intervalo").len().sort("origem", "tipo_intervalo"))
+            print(rp.group_by(f"categoria_{_TAG_ANT}", "situacao").len().sort(f"categoria_{_TAG_ANT}", "situacao"))
+
+
+if __name__ == "__main__":
+    main()

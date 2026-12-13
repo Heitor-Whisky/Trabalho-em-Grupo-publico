@@ -1,0 +1,55 @@
+"""e14b: confere conferencia_v<ROTULO>.xlsx no Excel (COM, processo separado): recalcula as fórmulas das abas formulas_AAAA, exige 0 divergências e 0 erros, e
+substitui o arquivo pela versão salva pelo Excel (com valores calculados em cache). Registra no manifesto o hash do arquivo final e o resultado da conferência.
+"""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from comum import SAIDA, Etapa
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+SCRIPT_COM = r'''
+import sys, json, win32com.client as w
+p = sys.argv[1]
+x = w.DispatchEx("Excel.Application"); x.Visible = False; x.DisplayAlerts = False
+res = {}
+try:
+    wb = x.Workbooks.Open(p); x.CalculateFull()
+    ERR = (-2146826281, -2146826259, -2146826246, -2146826288, -2146826252, -2146826265, -2146826273)
+    for ws in wb.Worksheets:
+        if ws.Name.startswith("formulas_"):
+            err = sum(1 for row in ws.UsedRange.Value for v in row if isinstance(v, int) and v in ERR)
+            res[ws.Name] = {"linhas": ws.Range("P4").Value, "divergencias": ws.Range("Q4").Value, "confere": ws.Range("R4").Value, "erros_de_formula": err}
+    res["versao_excel"] = x.Version
+    wb.Save(); wb.Close(False)
+finally:
+    x.Quit()
+print(json.dumps(res))
+'''
+
+
+def main():
+    with Etapa(__file__) as E:
+        alvo = SAIDA / f"conferencia_v{_ARQ}.xlsx"
+        with tempfile.TemporaryDirectory() as td:
+            cp = Path(td) / "conf.xlsx"
+            cp.write_bytes(E.ler_bytes(alvo))
+            com = Path(td) / "com.py"
+            com.write_text(SCRIPT_COM, "utf8")
+            out = subprocess.run([sys.executable, str(com), str(cp)], capture_output=True, text=True, timeout=600)
+            if out.returncode != 0:
+                raise RuntimeError(out.stderr[-2000:])
+            res = json.loads(out.stdout.strip().splitlines()[-1])
+            abas = {k: v for k, v in res.items() if k.startswith("formulas_")}
+            if not abas or any(v["divergencias"] != 0 or v["erros_de_formula"] != 0 or v["linhas"] != v["confere"] for v in abas.values()):
+                raise RuntimeError(f"conferência do Excel falhou: {res}")
+            E.gravar_bytes(cp.read_bytes(), alvo)
+        print("conferência Excel:", res)
+        E.extra["conferencia_excel"] = res
+
+
+if __name__ == "__main__":
+    main()

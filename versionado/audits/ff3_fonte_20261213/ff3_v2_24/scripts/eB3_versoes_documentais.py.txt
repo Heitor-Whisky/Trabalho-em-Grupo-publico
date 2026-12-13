@@ -1,0 +1,116 @@
+"""eB3: VERSÕES DOCUMENTAIS (DFP, ITR, FRE) em todas as cópias — o que o FF3 já usa, o que as cópias do MarketData acrescentam e o que nenhuma cópia contém.
+
+Regras (PLANO_V2_6.md, def. 5):
+  * dados abertos anuais (DFP/ITR): o arquivo de composição do capital (e as demonstrações) traz SÓ a última versão de cada documento; as anteriores aparecem apenas no índice
+    (VERSAO, DT_RECEB, ID_DOC). Medido aqui em todas as cópias: documentos com mais de uma versão no índice x com mais de uma versão com valores;
+  * pacotes ENET avulsos (uma versão específica de um documento) guardados nas evidências do MarketData (E05, E06, E07, E12...): identificados pelo número do documento,
+    ligados ao índice de versões (empresa, documento, data de referência, versão, entrega) e comparados com o cache ENET do FF3 (ff3_v2_1/fontes/cvm_enet) — mesmo pacote
+    (sha256), pacote diferente ou ausente do FF3; o PL (conta 2.03, colunas calibradas na v2.1) é extraído com o leitor do próprio FF3 (ff3_v2_1/scripts/enet.py);
+  * nenhuma versão é declarada recuperada se nenhuma cópia a contém; reconstrução histórica (versão posterior) x disponível na formação (entrega até 30/jun) em colunas separadas.
+Saídas (dados/): versoes_documentais_anuais, versoes_enet_avulsas
+"""
+import hashlib
+import io
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+import polars as pl
+
+from comum import A, EVIDENCIAS_TG, PROJ, Etapa
+
+EVID = EVIDENCIAS_TG
+CACHE = A / "ff3_v2_1" / "fontes" / "cvm_enet"
+
+
+def leitor_enet(E):
+    sys.dont_write_bytecode = True
+    p = A / "ff3_v2_1" / "scripts"
+    E.ler_bytes(p / "enet.py")
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
+    import enet
+    return enet
+
+
+def main():
+    with Etapa(__file__) as E:
+        enet = leitor_enet(E)
+        idx = E.ler_v2("indice_versoes_cvm")
+        amostra = set(E.ler_v2("tickers_v2").filter(pl.col("incluido"))["company_id"].to_list())
+        # ---- 1. cópias anuais: versões no índice x versões com valores ----
+        ac = E.ler_dado("acervo_arquivos").filter(pl.col("tipo").is_in(["dfp_cia_aberta", "itr_cia_aberta"]), pl.col("acesso") == "ok")
+        linhas = []
+        for r in ac.iter_rows(named=True):
+            p = (PROJ if r["projeto"] == "Trabalho em Grupo" else A) / r["caminho"]
+            with zipfile.ZipFile(p) as z:
+                nomes = z.namelist()
+                ind = [n for n in nomes if re.fullmatch(r"(dfp|itr)_cia_aberta_\d{4}\.csv", n.split("/")[-1])]
+                comp = [n for n in nomes if "composicao_capital" in n]
+                bpp = [n for n in nomes if "BPP_con" in n]
+                vi = pl.read_csv(io.BytesIO(z.read(ind[0])), separator=";", encoding="latin1", infer_schema_length=0) if ind else None
+                n_multi_idx = vi.group_by("CNPJ_CIA", "DT_REFER").agg(pl.col("VERSAO").n_unique().alias("n")).filter(pl.col("n") > 1).height if vi is not None else None
+                vals = []
+                for arq in comp + bpp:
+                    d = pl.read_csv(io.BytesIO(z.read(arq)), separator=";", encoding="latin1", infer_schema_length=0, columns=["CNPJ_CIA", "DT_REFER", "VERSAO"])
+                    vals.append(d.group_by("CNPJ_CIA", "DT_REFER").agg(pl.col("VERSAO").n_unique().alias("n")).filter(pl.col("n") > 1).height)
+            linhas.append({"arquivo": r["caminho"], "projeto": r["projeto"], "tipo": r["tipo"], "ano": r["ano"], "sha256": r["sha256"], "usado_pelo_ff3": r["usado_pelo_ff3"],
+                           "documentos_com_mais_de_uma_versao_no_indice": n_multi_idx, "tem_composicao_capital": bool(comp),
+                           "documentos_com_mais_de_uma_versao_com_valores": max(vals) if vals else 0})
+        E.gravar(pl.DataFrame(linhas, infer_schema_length=None), "versoes_documentais_anuais")
+        # ---- 2. pacotes ENET avulsos das evidências do MarketData ----
+        cache = {}
+        for j in sorted(CACHE.glob("enet_*.json")):
+            d = json.loads(E.ler_bytes(j).decode("utf8"))
+            cache[str(d["id_doc"])] = d
+        av = []
+        for z in sorted(p for e in EVID for p in e.rglob("*.zip")):
+            m = re.fullmatch(r"(\d+)\.zip", z.name) or re.search(r"_doc(\d+)\.zip$", z.name)
+            if not m or "fontes" not in z.parts:
+                continue
+            b = E.ler_bytes(z)
+            sha = hashlib.sha256(b).hexdigest()
+            id_doc = m.group(1)
+            ix = idx.filter(pl.col("ID_DOC") == id_doc)
+            meta_idx = ix.row(0, named=True) if ix.height else {}
+            linha = {"arquivo": str(z.relative_to(PROJ)), "id_doc": id_doc, "sha256": sha, "bytes": len(b), "no_indice_cvm": ix.height > 0, "company_id": meta_idx.get("company_id"),
+                     "na_amostra": meta_idx.get("company_id") in amostra, "doc": meta_idx.get("doc"), "data_ref": meta_idx.get("DT_REFER"), "versao": meta_idx.get("versao"),
+                     "data_entrega": meta_idx.get("DT_RECEB"), "no_cache_enet_do_ff3": id_doc in cache,
+                     "pacote_identico_ao_do_ff3": (cache[id_doc]["sha256_pacote"] == sha) if id_doc in cache else None}
+            if ix.height:
+                ult = idx.filter(pl.col("company_id") == meta_idx["company_id"], pl.col("doc") == meta_idx["doc"], pl.col("DT_REFER") == meta_idx["DT_REFER"])["versao"].max()
+                linha["ultima_versao_do_documento"] = ult
+            try:
+                meta, itens, _ = enet.extrair_pacote(b)
+                c1, _c2 = enet.chave_coluna(meta, "ÚLTIMO"), None
+                pl_con = next((i[c1] for i in itens if i.get("escopo") == "consolidado" and i.get("conta") == "2.03"), None)
+                pl_ind = next((i[c1] for i in itens if i.get("escopo") == "individual" and i.get("conta") == "2.03"), None)
+                linha.update({"leitura": "ok", "formato": meta.get("formato"), "escala_codigo": meta.get("escala_codigo"), "pl_consolidado_documento": pl_con, "pl_individual_documento": pl_ind})
+            except Exception as e:      # pacote de outro tipo (FRE, IPE) ou corrompido: registrado, não usado
+                linha.update({"leitura": f"nao_lido: {type(e).__name__}: {str(e)[:80]}"})
+            if id_doc in cache:
+                ic = cache[id_doc]
+                c1 = enet.chave_coluna(ic["meta"], "ÚLTIMO")
+                linha["pl_consolidado_cache_ff3"] = next((i[c1] for i in ic["itens"] if i.get("escopo") == "consolidado" and i.get("conta") == "2.03"), None)
+            av.append(linha)
+        a = pl.DataFrame(av, infer_schema_length=None)
+        if a.height:
+            a = a.with_columns(
+                pl.when(pl.col("no_cache_enet_do_ff3") & pl.col("pacote_identico_ao_do_ff3").fill_null(False)).then(pl.lit("duplicado_identico_ao_ff3"))
+                .when(pl.col("no_cache_enet_do_ff3")).then(pl.lit("mesmo_documento_pacote_diferente"))
+                .when(~pl.col("no_indice_cvm")).then(pl.lit("fora_do_indice_dfp_itr (FRE, IPE ou outro)"))
+                .when(~pl.col("na_amostra")).then(pl.lit("fora_da_amostra"))
+                .when(pl.col("versao") >= pl.col("ultima_versao_do_documento")).then(pl.lit("ultima_versao_ja_nos_dados_abertos (reprocessamento, sem ganho)"))
+                .otherwise(pl.lit("versao_anterior_adicional_da_amostra")).alias("situacao"),
+                (pl.col("data_entrega") <= pl.date(pl.col("data_ref").dt.year() + 1, 6, 30)).alias("entregue_ate_a_formacao_seguinte"))
+        E.gravar(a, "versoes_enet_avulsas")
+        with pl.Config(tbl_rows=60, tbl_width_chars=220):
+            print(pl.DataFrame(linhas).select("tipo", "ano", "projeto", "documentos_com_mais_de_uma_versao_no_indice", "documentos_com_mais_de_uma_versao_com_valores", "tem_composicao_capital"))
+            if a.height:
+                print(a.group_by("situacao").len())
+
+
+if __name__ == "__main__":
+    main()

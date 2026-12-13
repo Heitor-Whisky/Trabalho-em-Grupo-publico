@@ -1,0 +1,108 @@
+"""eT4 (v2.14, PLANO_V2_14.md, T4; DECLARACOES_V2_14.md, D3): teste de disponibilidade histórica da variante CONTEMPORÂNEA. Roda com FF3_CRITERIO=contemporanea (lê e grava
+em variantes/contemporanea/).
+Para cada data de corte congelada (fontes/recuperacoes_v214/cortes_t4.csv), a cadeia de decisões do e02 é refeita com os documentos TRUNCADOS na data (data_pub <= corte;
+descartes documentais com evidência disponível até o corte) e o motor do e04 é refeito com esses documentos para as requisições cuja data de informação é o corte. As colunas de
+DECISÃO têm de ser iguais às da execução completa da contemporânea: âncora (documento, versão, tipo, referência efetiva, base), escala, quantidades emitidas, tesouraria e em
+circulação por espécie e classe, estados e valor de mercado (de que decorrem classificação e peso). Colunas que avaliam hoje a qualidade com o documento seguinte
+(recon_seguinte_*, indicadores N/Q) podem diferir e não são comparadas (D3).
+v2.15 (PLANO_V2_15.md, item 5; D12): em cada corte também são reconstruídos com o que estava disponível os FLUXOS de capital (prova de cada fluxo refeita com o índice do
+FRE, o IPE e os documentos publicados até o corte; o motor só usa o fluxo comprovado até a data), a proporção das CLASSES (publicação até o corte) e os EVENTOS (data ex e comprovação até o corte).
+Nos cortes de 30/jun, a classificação 2x3 da formação é refeita com os valores de mercado truncados (dezembro e junho) pela mesma regra do e07 (variante principal) e comparada
+com a da execução completa; os pesos do mês seguinte são o valor de mercado comparado. Fora do alcance (D12): PL, preços, instrumentos e sucessões.
+v2.16 (D21): também são comparadas a entrega da versão da âncora (pub_*), as decisões e os motivos de descarte (anchor_afetada_por_exclusao_*, evidencia_exclusao_*) e as âncoras
+da tesouraria (tes_doc_*, tes_ref_*, tes_pub_*). Fora do alcance (declarado): utilizavel_desde_* (diferença de definição), pesos de OPA capitalizados pelo retorno e colunas que
+avaliam a qualidade com o documento seguinte.
+Saídas (variantes/contemporanea/dados/): truncamento_t4_resultado, truncamento_t4_divergencias, truncamento_t4_classificacao
+"""
+import polars as pl
+
+import comum as C
+import e02_documentos_acoes as E02
+import e04_capitalizacao as E04
+import e07_carteiras as E07
+from comum import Etapa
+
+COMP = ["E", "doc_ON", "doc_PN", "versao_ON", "versao_PN", "tipo_doc_ON", "tipo_doc_PN", "ref_efetiva_ON", "ref_efetiva_PN", "base_documento_ON", "base_documento_PN",
+        "escala_x1000_ON", "escala_x1000_PN", "emitidas_ON", "emitidas_PN", "tes_ON", "tes_PN", "circ_ON", "circ_PN", "q_ON", "q_PN", "q_PNA", "q_PNB", "q_PNC", "q_PND",
+        "estado_ON", "estado_PN", "me_documental",
+        # v2.16 (D21): disponibilidade (entrega da versão da âncora), decisões e motivos de descarte, âncoras da tesouraria; o peso do mês seguinte é me_documental (acima).
+        # utilizavel_desde_* NÃO é comparado (D21: a contemporânea vale desde a própria entrega; a cadeia truncada aplica a corroboração — diferença de definição)
+        "pub_ON", "pub_PN", "anchor_afetada_por_exclusao_ON", "anchor_afetada_por_exclusao_PN", "evidencia_exclusao_ON", "evidencia_exclusao_PN",
+        "tes_doc_ON", "tes_doc_PN", "tes_ref_ON", "tes_ref_PN", "tes_pub_ON", "tes_pub_PN"]
+CHAVE = ["company_id", "ano_mes", "d", "a", "finalidade"]
+
+
+def main():
+    assert C.CRITERIO == "contemporanea", "eT4 roda na variante contemporânea (FF3_CRITERIO=contemporanea)"
+    with Etapa(__file__) as E:
+        cortes = E.ler_csv(C.FONTES / "recuperacoes_v214" / "cortes_t4.csv", infer_schema_length=0).with_columns(pl.col("corte").str.to_date())
+        L = E.ler_dado
+        itr_b, fre, qc, tf = L("cadeia_entradas_itr"), L("cadeia_entradas_fre"), L("cadeia_entradas_curados"), L("cadeia_entradas_tesouraria_fre")
+        dd, reg_arq = L("cadeia_entradas_descartes"), L("cadeia_entradas_registro_arquivados")
+        com_pn = L("cadeia_entradas_empresas_com_pn")["company_id"].implode()
+        ev, led = E02.eventos_especie(E)
+        E02.carregar_datas_fluxos(E)          # v2.19 (D42): o mesmo insumo do e02 (filtrado pela entrega dentro do alinhamento)
+        completa = L("capitalizacao_documental")
+        ixf, ipe = L("fre_indice_versoes"), L("ipe_divulgacoes_capital")
+        cls_all, evc_all, comp_all = L("acoes_docs_classes"), L("eventos_comprovacao"), L("eventos_composicao")
+        clsf = L("ff3_classificacao")
+        res, div, ccls = [], [], []
+        for c in cortes["corte"].to_list():
+            f = pl.col("data_pub") <= c
+            dd_c = dd.filter(pl.col("evidencia_disponivel_desde") <= c)
+            it, em, err, zt, dup, _ = E02.cadeia(itr_b.filter(f), fre.filter(f), ev, led, reg_arq, qc.filter(f), com_pn, desc_doc=dd_c)
+            em = em.with_columns(pl.col("data_pub").alias("utilizavel_desde"), pl.lit(False).alias("uso_de_versao_posterior_possivel"))
+            ts = E02.cadeia_tesouraria(it, tf.filter(f), em, err, zt, dup, ev, dd_c).with_columns(pl.col("data_pub").alias("utilizavel_desde"))
+            # insumos truncados: fluxos recompostos (FRE entregues até o corte; comprovação com índice/IPE até o corte e documentos truncados), classes e eventos
+            # (o FRE inteiro: o motor só usa o fluxo comprovado até a data; a prova é refeita só com o índice do FRE, o IPE e os documentos publicados até o corte)
+            fl_c = E02.comprovar_fluxos(E02.fluxos(E, led, em), em, ixf.filter(pl.col("dt_receb") <= c), ipe.filter(pl.col("data_entrega_ipe") <= c))
+            tab = {"fl": fl_c, "cls": cls_all.filter(pl.col("data_pub") <= c), "comp": comp_all.filter(pl.col("data_ex") <= c),
+                   "evc": evc_all.filter(pl.col("comprovado_ou_divulgado_em") <= c)}
+            tr = E04.calcular(E, emit=em, tes=ts, contemporanea=True, usar_estados=False, so_a=c, gravar=False, tabelas=tab)
+            if c.month == 6 and c.day == 30:
+                # classificação da formação de c.year com os valores de mercado truncados (dezembro do ano anterior e junho), regra do e07 (variante principal)
+                sp = E07.VARIANTES["principal"]
+                g = clsf.filter(pl.col("ano_formacao") == c.year)
+                me_d = tr.filter(pl.col("finalidade") == "dezembro_formacao").select("company_id", pl.col("me_documental").alias("_me_dez"))
+                me_j = tr.filter(pl.col("finalidade") == "mensal").select("company_id", pl.col("me_documental").alias("_me_jun"))
+                g = g.join(me_d, on="company_id", how="left").join(me_j, on="company_id", how="left").with_columns(
+                    (pl.col("_me_dez").is_not_null() & pl.col("_me_jun").is_not_null()).alias("_fq"), (pl.col("pl_dez") / pl.col("_me_dez")).alias("_bm"))
+                ok = (pl.col("f_preco_recente") & pl.col("f_preco_dez_recente") & pl.col("f_elegivel_formacao") & pl.col("_fq") & pl.col("f_pl_conhecido") & pl.col(sp["liq"])
+                      & ~pl.col("pl_nao_positivo") & pl.col("_bm").is_not_null() & (pl.col("_bm") > 0))
+                g = g.with_columns(ok.alias("_cl"))
+                ct = g.filter(pl.col("_cl")).select(pl.col("_me_jun").median().alias("a"), pl.col("_bm").quantile(0.3, "linear").alias("b"), pl.col("_bm").quantile(0.7, "linear").alias("c"))
+                a_, b_, c_ = ct.row(0) if ct.height and ct["a"][0] is not None else (None, None, None)
+                g = g.with_columns(pl.when(pl.col("_cl")).then(pl.when(pl.col("_me_jun") <= a_).then(pl.lit("S")).otherwise(pl.lit("B")) + pl.lit("/")
+                                   + pl.when(pl.col("_bm") <= b_).then(pl.lit("L")).when(pl.col("_bm") <= c_).then(pl.lit("M")).otherwise(pl.lit("H"))).alias("_port"))
+                dv = g.filter((pl.col("_port") != pl.col("portfolio_principal")).fill_null(pl.col("_port").is_null() != pl.col("portfolio_principal").is_null()))
+                ccls.append({"corte": c, "ano_formacao": c.year, "empresas": g.height, "classificadas_completa": int(g["portfolio_principal"].is_not_null().sum()),
+                             "classificadas_truncada": int(g["_port"].is_not_null().sum()), "classificacoes_divergentes": dv.height,
+                             "tickers_divergentes": ";".join(sorted(dv["ticker"].to_list())[:20])})
+            cp = completa.filter(pl.col("a") == c)
+            cols = [x for x in COMP if x in tr.columns and x in cp.columns]
+            j = cp.select(CHAVE + cols).join(tr.select(CHAVE + cols), on=CHAVE, how="full", coalesce=True, suffix="_trunc")
+            difs = []
+            for x in cols:
+                a_, b_ = pl.col(x), pl.col(f"{x}_trunc")
+                if cp.schema[x] in (pl.Float64, pl.Float32):
+                    d_ = ((a_ - b_).abs() > 1e-9 * pl.max_horizontal(a_.abs(), b_.abs(), pl.lit(1.0))).fill_null(a_.is_null() != b_.is_null())
+                else:
+                    d_ = (a_.cast(pl.String) != b_.cast(pl.String)).fill_null(a_.is_null() != b_.is_null())
+                difs.append(d_.alias(f"_d_{x}"))
+            j = j.with_columns(difs)
+            dcols = [f"_d_{x}" for x in cols]
+            j = j.with_columns(pl.concat_str([pl.when(pl.col(f"_d_{x}")).then(pl.lit(x + ";")).otherwise(pl.lit("")) for x in cols]).alias("colunas_divergentes"))
+            ruins = j.filter(pl.col("colunas_divergentes") != "")
+            res.append({"corte": c, "requisicoes_completa": cp.height, "requisicoes_truncada": tr.height, "iguais": j.height - ruins.height, "divergentes": ruins.height,
+                        "colunas_divergentes": ";".join(sorted({y for s_ in ruins["colunas_divergentes"].to_list() for y in s_.split(";") if y}))})
+            if ruins.height:
+                div.append(ruins.select(CHAVE + ["colunas_divergentes"] + [x for x in ("doc_ON", "doc_ON_trunc", "q_ON", "q_ON_trunc", "me_documental", "me_documental_trunc") if x in ruins.columns]).with_columns(pl.lit(c).alias("corte")))
+            print(c, res[-1])
+        E.gravar(pl.DataFrame(res).join(cortes, on="corte", how="left"), "truncamento_t4_resultado")
+        E.gravar(pl.concat(div, how="diagonal_relaxed") if div else pl.DataFrame(schema={"corte": pl.Date, "colunas_divergentes": pl.String}), "truncamento_t4_divergencias")
+        E.gravar(pl.DataFrame(ccls), "truncamento_t4_classificacao")
+        print("classificação nos cortes de 30/jun:", ccls)
+
+
+if __name__ == "__main__":
+    main()

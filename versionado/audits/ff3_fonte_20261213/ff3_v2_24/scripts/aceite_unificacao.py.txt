@@ -1,0 +1,136 @@
+"""Teste de aceitação do item 11 (PLANO_V2_10.md, P1.6): o código unificado, rodado com os insumos e as regras da versão anterior (sem dado novo),
+reproduz as saídas da versão anterior por hash de CONTEÚDO, sob o mapa de nomes (nome antigo -> nome novo).
+
+Uso (uma vez, depois de uma rodada completa SEM os dados novos):  python aceite_unificacao.py
+Grava fontes/aceite_unificacao.json (lido pela validação e pelo relatório) com, por saída: igual_exato, igual_12_algarismos, renomeada, diferente.
+Saídas cujo CONTEÚDO depende do nome da versão (colunas com sufixo de versão, tabelas de comparação com a versão anterior, relatório, planilha, registro,
+manifesto/integridade) são listadas como 'dependentes_do_nome' e não contam como falha; todo o resto precisa ser igual."""
+import json
+import re
+
+import versao
+from comum import BASE, FONTES, V_ANT
+
+ANT = json.loads((V_ANT / "manifest.json").read_text("utf8"))
+ATU = json.loads((BASE / "manifest.json").read_text("utf8"))
+
+
+def nome_novo(rel):
+    # mapa de nomes da versão anterior para a atual (mesma convenção do conversor do item 11)
+    t, ta = versao.TAG, versao.TAG_ANT
+    ta_ant = versao.TAG_ANT_ANT                                             # ex.: v29 (anterior da anterior)
+    r = rel.replace("\\", "/")
+    r = re.sub(rf"(?<![A-Za-z0-9]){ta}cmp_", f"{t}cmp_", r)
+    r = re.sub(rf"(?<![A-Za-z0-9]){ta}_(?=[a-z])", f"{t}_", r)
+    if ta_ant:
+        # nomes de lote fixos não mudam (ex.: saidas_sem_evento_v29); trocas com marcadores para não encadear
+        fixos = re.findall(r"(?:sem_evento|recuperacoes|coletadas|documentados|trechos)_v\d+", r)
+        for i, f_ in enumerate(fixos):
+            r = r.replace(f_, f"@@FIXO{i}@@")
+        r = re.sub(rf"_{ta_ant}_{ta}(?![0-9])", "@@PAR@@", r)
+        r = re.sub(rf"_{ta}(?![0-9])", "@@ATU@@", r)
+        r = re.sub(rf"_{ta_ant}(?![0-9])", "@@ANT@@", r)
+        r = r.replace("@@PAR@@", f"_{ta}_{t}").replace("@@ATU@@", f"_{t}").replace("@@ANT@@", f"_{ta}")
+        for i, f_ in enumerate(fixos):
+            r = r.replace(f"@@FIXO{i}@@", f_)
+    r = r.replace(f"conferencia_v{versao.ROTULO_ANT.replace('.', '_')}", f"conferencia_v{versao.ARQ_ROTULO}")
+    r = r.replace(f"RELATORIO_V{versao.ROTULO_ANT.replace('.', '_')}", f"RELATORIO_V{versao.ARQ_ROTULO}")
+    return r
+
+
+# tabelas que, por construção, comparam com a VERSÃO ANTERIOR (a referência muda de versão para versão): eA9 (recuperações contra a 2x3 da anterior)
+DEPENDE_DA_ANTERIOR = ("recuperacoes_resumo", "recuperacoes_perdas", "recuperacoes_por_intervencao", "efeito_quantidades_integradas",  # v2.12: a última compara com a versão anterior por construção
+                       "artigo_t1_fluxo_amostra",  # v2.15: linhas "ganhas/perdidas desde a versão anterior" (conferido: só essas 2 linhas diferem no aceite da v2.15)
+                       "escala_arbitrada",
+                       "REVISAO_TELB")  # v2.20: a revisão da TELB (e15 da v2.19) compara a versão atual com a anterior por construção  # v2.19: os casos da arbitragem incluem as empresas de quantidades_implausiveis da versão ANTERIOR (e02, casos_escala); conferido no aceite
+                                            # da v2.19: sai BR_CVM_020982 e entra BR_CVM_004030, nenhuma decisão de escala muda e acoes_docs_emitidas é idêntica
+
+
+def texto_antigo(v):
+    """leva nomes da versão atual (tabelas, sufixos, etapas) aos da anterior dentro de um texto."""
+    t, ta = versao.TAG, versao.TAG_ANT
+    v = re.sub(rf"(?<![A-Za-z0-9]){t}(cmp_|_)", lambda m: ta + m.group(1), v)
+    v = re.sub(rf"_{t}(?![0-9])", f"_{ta}", v)
+    v = re.sub(r"(?<![A-Za-z0-9_])e((?:[0-9]{2}b?|[AB][0-9][bc]?))(?=[_ ,;.)]|$)", lambda m: f"{ta}_" + m.group(1), v)
+    return v
+
+
+def colunas_renomeadas_iguais(pa, pb):
+    """mesmo conteúdo depois de levar nomes de coluna e textos (tabelas, sufixos, etapas) da versão atual aos da anterior, a 12 algarismos."""
+    import polars as pl
+    from comum import hash_conteudo
+    try:
+        if str(pa).endswith(".csv"):
+            da, db = pl.read_csv(pa, infer_schema_length=0), pl.read_csv(pb, infer_schema_length=0)
+        else:
+            da, db = pl.read_parquet(pa), pl.read_parquet(pb)
+    except Exception:
+        return False
+    db = db.with_columns(pl.col(c).map_elements(texto_antigo, return_dtype=pl.String) for c, tp in db.schema.items() if tp == pl.String)
+    inv = {c: nome_antigo_coluna(c) for c in db.columns}
+    db = db.rename({k: v for k, v in inv.items() if k != v})
+    if set(da.columns) != set(db.columns):
+        return False
+    return hash_conteudo(da) == hash_conteudo(db.select(da.columns))
+
+
+def nome_antigo_coluna(c):
+    t, ta = versao.TAG, versao.TAG_ANT
+    ta_ant = versao.TAG_ANT_ANT
+    col_ant_ant = versao.COL_ANT_ANT
+    c = re.sub(rf"_{ta}(?![0-9])", f"_{ta_ant}", c)
+    c = re.sub(rf"_{t}(?![0-9])", f"_{ta}", c)
+    if c == versao.COL_ANT:
+        return col_ant_ant
+    if c == versao.COL:
+        return versao.COL_ANT
+    return c
+
+
+def saidas(man):
+    out = {}
+    for etapa, d in man.items():
+        for rel, info in d.get("saidas", {}).items():
+            out[rel.replace("\\", "/")] = info
+    return out
+
+
+def main():
+    a, b = saidas(ANT), saidas(ATU)
+    DEP = re.compile(r"(_v2\d{1,2}(_|\.|$)|cmp_|ganho_|comparacao_|decomposicao_|reconciliacao_pendencias|complemento_reconciliacao|revisao_|registro_documental|RELATORIO|LEIA_ME|"
+                     r"conferencia_v|integridade|manifest|dicionario_de_dados|requisitos_congelados|validacoes_|_pendencias|fila_documental|conferencia_reclassificacao|"
+                     # v2.14: textos do pacote acadêmico (criados na v2.13) citam a versão de origem; conferidos por diff com os nomes substituídos
+                     r"pacote_ff3_v3_\d/(APENDICE_DADOS\.md|hash_conteudo\.json|reproduzir\.ps1))")
+    res = {"igual_exato": [], "igual_12_algarismos": [], "igual_com_colunas_renomeadas": [], "dependentes_da_versao_anterior": [], "diferente": [], "dependentes_do_nome": [], "so_na_anterior": [], "so_na_atual": []}
+    vistos = set()
+    for rel, ia in sorted(a.items()):
+        rn = nome_novo(rel)
+        ib = b.get(rn)
+        if ib is None:
+            res["so_na_anterior"].append(rel)
+            continue
+        vistos.add(rn)
+        if ia.get("sha256_conteudo_exato") and ia.get("sha256_conteudo_exato") == ib.get("sha256_conteudo_exato"):
+            res["igual_exato"].append(rn)
+        elif ia.get("sha256_conteudo") and ia.get("sha256_conteudo") == ib.get("sha256_conteudo"):
+            res["igual_12_algarismos"].append(rn)
+        elif rel.endswith((".parquet", ".csv")) and colunas_renomeadas_iguais(V_ANT / rel, BASE / rn):
+            res["igual_com_colunas_renomeadas"].append(rn)
+        elif any(d in rn for d in DEPENDE_DA_ANTERIOR):
+            res["dependentes_da_versao_anterior"].append(rn)
+        elif DEP.search(rn) or DEP.search(rel):
+            res["dependentes_do_nome"].append(rn)
+        else:
+            res["diferente"].append(rn)
+    res["so_na_atual"] = sorted(r for r in b if r not in vistos)
+    res["resumo"] = {k: len(v) for k, v in res.items() if isinstance(v, list)}
+    res["aprovado"] = not res["diferente"]
+    (FONTES / "aceite_unificacao.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf8")
+    print(json.dumps(res["resumo"], ensure_ascii=False), "aprovado:", res["aprovado"])
+    for k in ("diferente", "so_na_anterior"):
+        for x in res[k][:40]:
+            print(k, x)
+
+
+if __name__ == "__main__":
+    main()

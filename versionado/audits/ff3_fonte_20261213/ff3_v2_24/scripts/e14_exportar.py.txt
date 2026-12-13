@@ -1,0 +1,309 @@
+"""e14: entregáveis da v2.9 — tabelas em CSV/Parquet, dicionário de dados, registro documental (correções, evidências com sha256, pendências), planilha de conferência (fórmulas do Excel).
+Nada aqui calcula resultados novos: reúne o que e01 a e13 gravaram em dados/. O relatório e o LEIA_ME são gerados por e15_relatorio.py.
+Saídas (saida/): parquet/*.parquet, csv/*.csv (retorno_diario e instrumento_dia só em Parquet), dicionario_de_dados.csv (falha se alguma coluna não tem descrição), registro_documental_correcoes.csv, conferencia_v2_9.xlsx
+"""
+import io
+import math
+import sys
+
+import polars as pl
+from openpyxl import Workbook
+from openpyxl.styles import Font
+from openpyxl.utils import get_column_letter
+
+from comum import DADOS, FONTES, SAIDA, Etapa
+from dicionario import descricao
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT, R as _R  # noqa: F401 (item 11: nomes por versão)
+
+SO_PARQUET = {"retorno_diario", "instrumento_dia", "precos_classe", "capitalizacao_documental", "retorno_diario_instrumento", "base_mestre_diaria", "inventario_negociacoes_dia", "cotahist_bruto_amostra"}
+NOMES = {  # nome de saída (se diferente do arquivo em dados/)
+    "ff3_classificacao": "classificacao_anual", "ff3_painel_acoes": "painel_acao_mes", "ff3_carteiras_mensais": "carteiras_mensais", "ff3_posicoes_sem_peso": "posicoes_sem_peso", "ff3_fatores_replicados": "fatores_replicados",
+    f"{_TAG}_robustez": "robustez", f"{_TAG}_perdas_por_filtro": "perdas_por_filtro", f"{_TAG}_concentracao": "concentracao", f"{_TAG}_pendencias": "pendencias", f"{_TAG}_cobertura_anual": "cobertura_anual", f"{_TAG}_fila_documental": "fila_documental",
+    f"{_TAG}_validacoes_independentes": "validacoes_independentes", f"{_TAG}_validacoes_excecoes": "validacoes_excecoes",
+}
+ANOS_CONF = (2012, 2020, 2025)
+# tabelas montadas em ordem lógica (listas fixas no código): na planilha mantêm a ordem; as demais são ordenadas pelas colunas
+ORDEM_DE_CONSTRUCAO = {f"{_TAG}_validacoes_independentes", f"ganho_{_TAG_ANT}_{_TAG}", "cobertura_resumo", "viabilidade_metas", "capm_ff3_individual_resumo", "duracao_intervalos_regressoes",
+                       f"fama_macbeth_{_TAG}", f"fama_macbeth_{_TAG}_mensal", f"comparacao_fama_macbeth_{_TAG_ANT}_{_TAG}", f"decomposicao_{_TAG_ANT}_{_TAG}", f"decomposicao_{_TAG_ANT}_{_TAG}_contagens", "conferencia_retornos_marketdata", "conferencia_marketdata_referencias",
+                       "capm_ff3_resumo"}
+
+
+def valor(x):
+    if x is None:
+        return None
+    if isinstance(x, float) and (math.isnan(x) or math.isinf(x)):
+        return None
+    if isinstance(x, (list, tuple)):
+        return ";".join(map(str, x))
+    return x
+
+
+def aba(wb, nome, df, nota=None, max_linhas=None):
+    ws = wb.create_sheet(nome[:31])
+    r = 1
+    if nota:
+        ws.cell(1, 1, nota).font = Font(italic=True)
+        r = 3
+    for j, c in enumerate(df.columns, 1):
+        ws.cell(r, j, c).font = Font(bold=True)
+        ws.column_dimensions[get_column_letter(j)].width = min(max(len(c) + 2, 10), 48)
+    for i, linha in enumerate(df.head(max_linhas).iter_rows() if max_linhas else df.iter_rows(), r + 1):
+        for j, x in enumerate(linha, 1):
+            ws.cell(i, j, valor(x))
+    ws.freeze_panes = ws.cell(r + 1, 1)
+    return ws
+
+
+def aba_formulas(wb, c, ano):
+    d = c.filter(pl.col("ano_formacao") == ano, pl.col("classificavel_principal")).sort("ticker")
+    n = d.height
+    ws = wb.create_sheet(f"formulas_{ano}")
+    ws.cell(1, 1, f"Formação em 30/jun/{ano}, variante principal da v2.5: classificação refeita por fórmulas do Excel (F a J) e comparada com a base (K, L). Só entram empresas classificáveis (quantidade documental e PL entregue até a formação, elegíveis).").font = Font(italic=True)
+    cab = ["ticker", "company_id", "me_jun (documental)", "pl_dez (controladores)", "me_dez (documental)", "bm = pl/me", "corte_tamanho (mediana)", "corte_bm_30", "corte_bm_70", "classe_excel", "classe_base", "confere", "pl_dt_receb (<= 30/jun)", "pl_origem"]
+    for j, t in enumerate(cab, 1):
+        ws.cell(3, j, t).font = Font(bold=True)
+        ws.column_dimensions[get_column_letter(j)].width = 18
+    a, b = 4, 3 + n
+    for i, row in enumerate(d.iter_rows(named=True), a):
+        ws.cell(i, 1, row["ticker"])
+        ws.cell(i, 2, row["company_id"])
+        ws.cell(i, 3, valor(row["me_jun"]))
+        ws.cell(i, 4, valor(row["pl_dez"]))
+        ws.cell(i, 5, valor(row["me_dez"]))
+        ws.cell(i, 6, f"=D{i}/E{i}")
+        ws.cell(i, 7, f"=MEDIAN($C${a}:$C${b})")
+        ws.cell(i, 8, f"=PERCENTILE($F${a}:$F${b},0.3)")
+        ws.cell(i, 9, f"=PERCENTILE($F${a}:$F${b},0.7)")
+        ws.cell(i, 10, f'=IF(C{i}<=G{i},"S","B")&"/"&IF(F{i}<=H{i},"L",IF(F{i}<=I{i},"M","H"))')
+        ws.cell(i, 11, row["portfolio_principal"])
+        ws.cell(i, 12, f"=J{i}=K{i}")
+        ws.cell(i, 13, row["pl_dt_receb"])
+        ws.cell(i, 14, row["pl_origem"])
+    ws.cell(3, 16, "linhas").font = Font(bold=True)
+    ws.cell(4, 16, f"=COUNTA(A{a}:A{b})")
+    ws.cell(3, 17, "divergências").font = Font(bold=True)
+    ws.cell(4, 17, f"=COUNTIF(L{a}:L{b},FALSE)")
+    ws.cell(3, 18, "confere (TRUE)").font = Font(bold=True)
+    ws.cell(4, 18, f"=COUNTIF(L{a}:L{b},TRUE)")
+    ws.freeze_panes = "A4"
+
+
+def evidencias(E):
+    """Linhas do registro para cada documento arquivado nas planilhas de evidência (com sha256 e caminho local)."""
+    L = []
+    fontes = [("brpr3_2023/brpr3_2023_evidencias.csv", "E_BRPR", 3, ("evento", "documento_tipo", "documento_titulo"), "evento"),
+              ("opa/opa_fluxos_evidencias.csv", "E_OPA", 5, ("caso", "evento", "documento_titulo"), "caso"),
+              ("reorganizacoes/reorganizacoes_evidencias.csv", "E_REO", 4, ("caso", "tipo_operacao", "documento_titulo"), "caso"),
+              ("composicao_publicada/composicao_publicada.csv", "E_COMP", 1, ("empresa", "tipo_doc", "data_referencia"), "empresa"),
+              ("saidas_v24/saidas_v24_evidencias.csv", "E_SAI24", 4, ("caso", "tipo_operacao", "documento_titulo"), "caso"),
+              ("fluxos_v24/fluxos_curados_v24.csv", "E_FLX24", 1, ("ticker", "data_fluxo", "documento_titulo"), "ticker"),
+              ("fluxos_v24/fluxos_documentados_v24.csv", "E_FDOC24", 1, ("ticker", "data", "nota"), "ticker"),
+              # v2.5: curadorias documentais da recuperação (item 2 do pedido da v2.5)
+              ("recuperacoes_v25/proventos/proventos_coletados_v25.csv", "E_PRV25", 2, ("ticker", "data_inicio_marca_cotahist", "tipo_provento", "valor_por_acao", "documento_titulo"), "ticker"),
+              ("recuperacoes_v25/eventos/eventos_coletados_v25.csv", "E_EVT25", 2, ("ticker", "data_marca_cotahist", "tipo_evento", "razao_novas_por_antiga", "documento_titulo"), "ticker"),
+              ("recuperacoes_v25/saidas/saidas_v25_evidencias.csv", "E_SAI25", 2, ("caso", "tipo_operacao", "documento_titulo"), "caso"),
+              # v2.11: lotes documentais da v2.11 (eventos em todas as classes, quantidades curadas, direitos das classes deixadas de fora)
+              ("recuperacoes_v211/eventos/eventos_documentados_v211.csv", "E_EVT211", 1, ("caso", "tipo_evento", "classes_abrangidas", "data_ex_documentada", "documento_tipo"), "caso"),
+              ("recuperacoes_v211/quantidades/quantidades_documentais_v211.csv", "E_QTD211", 2, ("caso", "especie", "emitidas", "data_ref", "tipo_doc"), "caso"),
+              ("recuperacoes_v211/direitos/direitos_coletados_v211.csv", "E_DIR211", 1, ("ticker", "data_marca_cotahist", "percentual_sobre_posicao", "preco_emissao", "documento_titulo"), "ticker")]
+    for arq, pref, item, col_desc, col_caso in fontes:
+        if not (FONTES / arq).exists():
+            continue
+        d = E.ler_csv(FONTES / arq, infer_schema_length=0)
+        for i, r in enumerate(d.iter_rows(named=True), 1):
+            desc = " | ".join(str(r.get(c) or "") for c in col_desc)
+            L.append({"id": f"{pref}{i:03d}", "tipo": "evidência", "item_pedido": item, "descricao": desc, "casos": r.get(col_caso) or "", "antes_v24": "", "depois_v25": "",
+                      "script": "coleta documental (subagente) + conferência por script (trecho literal contido no texto do documento)", "evidencia": f"{r.get('caminho_local') or r.get('documento') or ''} | {r.get('url') or ''} | sha256={r.get('sha256') or ''}", "teste": "—"})
+    return L
+
+
+def registro(E):
+    """Registro documental (item 11, base única):
+    * linhas das versões anteriores CONGELADAS como foram publicadas (fontes/registro_historico.csv, coluna versao_registro);
+    * evidências (sha256 dos documentos em fontes/), pendências e fila documental desta rodada (calculadas dos dados);
+    * linhas da versão atual (linhas_versao_atual), calculadas dos dados."""
+    hist = E.ler_csv(FONTES / "registro_historico.csv", infer_schema_length=0)
+    L = []
+
+    def linha(i, item, tipo, d, casos, antes, depois, script, evid, teste):
+        L.append({"id": i, "tipo": tipo, "item_pedido": item, "descricao": d, "casos": casos, "antes_v24": antes, "depois_v25": depois, "script": script, "evidencia": evid, "teste": teste})
+    linhas_versao_atual(E, linha)
+    L += evidencias(E)
+    pend = E.ler_dado(f"{_TAG}_pendencias").sort("id")
+    for r in pend.iter_rows(named=True):
+        pm = r["peso_relativo_na_carteira_medio"]
+        linha("P" + r["id"][1:3], 6, "pendência", r["marca"], f"{r['posicoes_mes']} posições-mês, {r['empresas']} empresas ({str(r['tickers'])[:300]})", "",
+              f"peso relativo médio na carteira {'n/d' if pm is None else format(pm, '.3f')}; {r['meses_atingidos_de_180']} de 180 meses atingidos; fontes: {r['fontes_consultadas']}; consequência: {r['consequencia_econometrica']}; tratamento: {r['tratamento']}",
+              "e13_pendencias.py", f"dados/{_TAG}_pendencias.parquet", "informativo")
+    fila = E.ler_dado(f"{_TAG}_fila_documental")
+    for k, (orig, n, emp) in enumerate(fila.group_by("origem").agg(pl.len(), pl.col("company_id").n_unique()).sort("origem").iter_rows(), 1):
+        linha(f"F{k:02d}", 5, "fila documental residual (v2.5)", orig, f"{n} itens, {emp} empresas", "", f"ver dados/{_TAG}_fila_documental (exposição por empresa)", "e13_pendencias.py", f"dados/{_TAG}_fila_documental.parquet", "informativo")
+    atual = pl.DataFrame(L, infer_schema_length=None).with_columns(pl.all().cast(pl.String), pl.lit(_R).alias("versao_registro"))
+    return pl.concat([hist, atual.select(hist.columns)], how="vertical")
+
+
+def linhas_versao_atual(E, linha):
+    """Linhas do registro da versão atual (PLANO_V2_23.md; DECLARACOES_V2_23.md D65–D70). Identificadores X01–X06 (as linhas O da v2.22 estão congeladas)."""
+    vq = E.ler_dado(f"{_TAG}_validacoes_independentes")
+    vv = lambda i: (lambda x: f"{x['resultado'][0]} ({x['n_excecoes'][0]} exceções de {x['n_total'][0]})" if x.height else "—")(vq.filter(pl.col("id") == i))
+    conta = lambda df, c: "; ".join(f"{k}={n}" for k, n in df.group_by(c).len().sort(c).iter_rows()) if df.height else "—"
+    emq = E.ler_dado("acoes_docs_emitidas", columns=["company_id", "doc_id", "especie", "base_do_documento"])
+    q = E.ler_dado("qualidade_posicoes_2x3")
+    linha("X01", 1, "correção v2.23", "capa defasada com a bonificação registrada como aumento no FRE: o aumento que é o próprio evento não bloqueia a D52 (D65)",
+          conta(emq.filter(pl.col("base_do_documento") == "pre_evento_capa_defasada"), "company_id"), "ALUP11 2T23 com a quantidade de antes da bonificação (set–nov/2023)",
+          "capa na base pré-evento; o motor aplica a bonificação", "e02_documentos_acoes.py", "dados/acoes_docs_emitidas", f"H27 {vv('H27')}")
+    linha("X02", 1, "correção v2.23", "disponibilidade temporal, completude documental e certificação final separadas; PN zerada = não aplicável (D66)",
+          conta(q, "completude_documental") + " | " + conta(q, "certificacao_final"), "classe única que ignorava componente ausente",
+          "três dimensões e motivos", "qualidade_peso.py; e07_carteiras.py; e13_pendencias.py", "dados/qualidade_posicoes_2x3", f"H35 {vv('H35')}")
+    linha("X03", 6, "validação v2.23", "identidade documental estável (referência original e efetiva; documentos-base das âncoras sintéticas; lote das curadas) e cobertura do H32–H34 (D67)",
+          (vq.filter(pl.col("id") == "H32")["detalhe"][0].split("| grupos: ")[-1] if vq.filter(pl.col("id") == "H32").height else "—"),
+          "componentes fora do recálculo", "grupos recontados pelo programa", "e04_capitalizacao.py; e10_validacoes_independentes.py", f"dados/{_TAG}_validacoes_independentes",
+          f"H32 {vv('H32')}")
+    linha("X04", 6, "qualidade v2.23", "tipos de peso, dicionário e denominadores; cobertura por carteira-mês com motivos sobrepostos e principal (D68, D69)",
+          conta(q, "tipo_de_peso"), "soma de w descrita como documental", "qualidade_por_carteira_mes", "e13_pendencias.py; dicionario_extra.py", "dados/qualidade_por_carteira_mes",
+          f"H36 {vv('H36')}")
+    iso = E.ler_dado(f"isolamento_correcoes_{_TAG}")
+    linha("X05", 6, f"isolamento {_R}", "efeito de cada grupo de correção nas 6 carteiras VW por comparação com versões híbridas (aproximado e não aditivo)",
+          "; ".join(f"{r['grupo']}: {r['meses_carteira_afetados']} carteiras-mês" for r in iso.iter_rows(named=True)) or "—", "—",
+          f"dados/isolamento_correcoes_{_TAG}", "eT2_correcoes.py", f"dados/correcoes_capitalizacao_{_TAG}; dados/isolamento_correcoes_{_TAG}", "informativo")
+    obs = E.ler_dado(f"comparacao_observacoes_{_TAG_ANT}_{_TAG}")
+    dcc = E.ler_dado(f"decomposicao_{_TAG_ANT}_{_TAG}_contagens")
+    linha("X06", 6, f"comparação {_R}", f"{_TAG_ANT} x {_TAG} por chave e CAPM/FF3 nas mesmas observações", conta(obs, "situacao") + " | " + "; ".join(
+          f"{r['amostra']}: comuns {r['comuns']}, alteradas {r['comuns_com_valor_alterado']}, retiradas {r['retiradas']}, novas {r['novas']}" for r in dcc.iter_rows(named=True)),
+          "—", f"ver decomposicao_{_TAG_ANT}_{_TAG} e {_TAG}cmp_*", "eA7_regressoes_individuais.py; eB6_ganho.py; e12_comparacao_anterior.py", f"dados/comparacao_observacoes_{_TAG_ANT}_{_TAG}", "Z8")
+
+
+def planilha(E, val, dic_n):
+    c = E.ler_dado("ff3_classificacao")
+    wb = Workbook()
+    wb.remove(wb.active)
+    tabs = [("requisitos", f"{_TAG}_validacoes_independentes", "testes independentes; obrigatório não atendido interrompe a execução"),
+            (f"ganho_{_TAG_ANT}_{_TAG}", f"ganho_{_TAG_ANT}_{_TAG}", "v2.7 x v2.8: observações por situação, cobertura efetiva e potencial, certificação, 2x3, Fama-MacBeth, MarketData"),
+            ("cobertura", "cobertura_resumo", "tabela única por empresa-mês: indicadores e situação exclusiva (efetivo = representante; potencial = outra classe)"),
+            ("decomposicao", f"decomposicao_{_TAG_ANT}_{_TAG}", "CAPM e FF3 nas mesmas observações: v2.7, comuns com valores v2.7 e v2.8, v2.8"),
+            ("decomposicao_contagens", f"decomposicao_{_TAG_ANT}_{_TAG}_contagens", "observações comuns, alteradas, retiradas e novas por amostra"),
+            ("complemento_reconciliacao", f"complemento_reconciliacao_{_TAG_ANT}", "complemento da representante v2.7 x v2.8, empresa-mês a empresa-mês"),
+            ("candidatos_representante", f"revisao_candidatos_representante_{_TAG_ANT}", "candidatos da própria representante sem linha no painel na v2.7, revistos"),
+            ("antes_da_decisao", "revisao_antes_da_decisao", "intervalos iniciados antes da escolha da representante (principal e complemento)"),
+            (f"pendencias_{_TAG_ANT}", f"reconciliacao_pendencias_{_TAG_ANT}", "calculáveis sem retorno da v2.7 com a situação na v2.8"),
+            ("eventos_evidencia", "conferencia_eventos_evidencia", "divergências de evento com o MarketData: causa identificada e evidência do valor"),
+            ("divergencias_monetarias", f"revisao_divergencias_monetarias_{_TAG_ANT}", "os intervalos com diferença monetária da v2.7 na v2.8"),
+            ("obs_com_divergencia", "observacoes_com_divergencia_de_evento", "observações mensais usadas com divergência de evento e certificação"),
+            ("proventos_quantidade", "proventos_quantidade_na_data_com", "motor principal: proventos pagos sobre quantidade transformada por evento"),
+            ("estreias", "classe_representativa_estreia", "classe representativa das estreias: regra causal x regra da v2.6"),
+            ("fama_macbeth_comparacao", f"comparacao_fama_macbeth_{_TAG_ANT}_{_TAG}", "Fama-MacBeth v2.7 x v2.8"),
+            ("fama_macbeth_mensal", f"fama_macbeth_{_TAG}_mensal", "coeficientes mensais CAPM e FF3 com mês de calendário"),
+            ("duracao_intervalos", "duracao_intervalos_regressoes", "dias corridos dos intervalos de cada amostra das regressões"),
+            ("marketdata_referencias", "conferencia_marketdata_referencias", "séries do MarketData: duplicatas e referências substituídas"),
+            ("marketdata_divergencias", "conferencia_retornos_divergencias", "intervalos com divergência > 0,5 p.p. e causa demonstrada"),
+            (f"marketdata_reclass_{_TAG_ANT}", f"conferencia_reclassificacao_{_TAG_ANT}", "divergências da v2.7 reclassificadas"),
+            ("acervo", "acervo_arquivos", "acervos do MarketData e cópias do FF3: hash, uso pelo FF3 (por hash), relação no grupo"),
+            ("acervo_registros", "acervo_comparacao_registros", "cópias divergentes comparadas por registros"), ("modulos_marketdata", "mapa_modulos_marketdata", "módulos do pacote marketdata e uso na v2.6"),
+            ("cotahist_conferencia", "cotahist_conferencia_010", "010 do parser do MarketData x parquet usado (por ano); linhas do 017 e 020"),
+            ("versoes_enet", "versoes_enet_avulsas", "pacotes ENET avulsos do MarketData x cache do FF3"), ("identidades", "identidades_conferencia", "instrumentos x FCA"),
+            ("conferencia_marketdata", "conferencia_retornos_marketdata", "retornos do FF3 x séries de retorno total do MarketData"),
+            ("complemento_aproximado", "painel_amplo_complemento_aproximado", "observações aproximadas com preço do fracionário/leilão (só sensibilidade)"),
+            ("metas", "viabilidade_metas", "metas pré-registradas: negociações (definições v2.5 e v2.6) e intervalos calculáveis (denominadores do inventário)"),
+            ("cobertura_ano_v25", "cobertura_ano", "cobertura por ano com denominadores do inventário"), ("cobertura_empresa_ano", "cobertura_empresa_ano", "cobertura por empresa e ano"),
+            ("recuperacoes_resumo", "recuperacoes_resumo", "observações do painel amplo por origem (v2.4 -> v2.5) e perdas"), ("recuperacoes_perdas", "recuperacoes_perdas", "válidas na 2x3 da v2.4 e não mensais no painel amplo, com motivo"),
+            ("curadorias_v25", "recuperacoes_aplicadas", "cada curadoria documental da v2.5 com regra, decisão, qualidade e documentos"),
+            ("lacunas_dia", "lacunas_dia_resumo", "situação de cada linha do inventário"), ("lacunas_pendentes", "lacunas_calculaveis_sem_retorno", "intervalos calculáveis sem retorno mensal, por causa"),
+            ("fila_documental", f"{_TAG}_fila_documental", "fila documental residual com exposição"), ("capm_ff3_individual", "capm_ff3_individual_resumo", "CAPM x FF3 individuais (mesmas observações), resumo cross-section"),
+            ("fama_macbeth", f"fama_macbeth_{_TAG}", "Fama-MacBeth (acrescentado na v2.5; ordem de calendário desde a v2.7; Shanken desde a v2.9)"),
+            (f"sensibilidades_{_TAG}", f"sensibilidades_{_TAG}_contagens", "v2.9: observações das amostras de sensibilidade (deslistagem, mínimo de pregões, empresa ponderada, Dimson)"),
+            ("diagnostico_fatores", "diagnostico_fatores_resumo", "v2.9: SMB e HML da 2x3 contra o NEFIN (correlação, diferença média, desvios)"),
+            ("distribuicoes_ativos", "distribuicoes_ativos", "v2.9: entregas de ativos (marca C) e valor por ação"),
+            ("eventos_inferidos_r5", "eventos_inferidos_aplicacao_r5", "v2.9: resultado documental dos eventos inferidos aplicado no diário"), ("classe_representativa", "classe_representativa", "classe representativa por empresa e ano de vigência"),
+            ("achados_v23", None, "achados da auditoria confirmados nos arquivos da v2.3"),
+            ("cmp_cobertura", f"{_TAG}cmp_cobertura_anual", "classificáveis por ano v2.4 × v2.5"), ("cmp_exclusoes", f"{_TAG}cmp_exclusoes_detalhe", "empresas-ano só em uma versão"), ("cmp_reclass", f"{_TAG}cmp_reclassificacoes", "reclassificações"),
+            ("cmp_retornos_categorias", f"{_TAG}cmp_retornos_categorias", "categorias que somam a união"), ("cmp_retornos_diferencas", f"{_TAG}cmp_retornos_diferencas", "posições-mês alteradas, recuperadas ou perdidas"),
+            ("cmp_pesos", f"{_TAG}cmp_pesos", "pesos v2.4 × v2.5 (comprovado e reconstruído)"), ("cmp_capitalizacao", f"{_TAG}cmp_capitalizacao", "valor de mercado v2.4 × v2.5"), ("cmp_carteiras_fatores", f"{_TAG}cmp_carteiras_fatores", "carteiras e fatores"),
+            ("cmp_econometria", f"{_TAG}cmp_econometria", "GRS, alfas, R², Wald HAC"), ("cmp_casos", f"{_TAG}cmp_casos", "casos por instrumento de origem, formação e mês"),
+            ("capm_ff3_resumo", "capm_ff3_resumo", "CAPM × FF3 das carteiras 2x3 nas mesmas observações; GRS exata e Wald HAC (acrescentado na v2.4)"), ("capm_ff3_regressoes", "capm_ff3_regressoes", "regressões por carteira"),
+            ("robustez", f"{_TAG}_robustez", "cenários (todos reportados), tipo de filtro e origem"), ("robustez_decomposicao", f"{_TAG}_robustez_decomposicao", "efeito de janela × composição"),
+            ("pendencias", f"{_TAG}_pendencias", "pendências com casos, exposição, fontes e consequência"), ("reconciliacao_exposicao", f"{_TAG}_reconciliacao_exposicao", "exposição por categoria de reconciliação"),
+            ("cobertura_anual", f"{_TAG}_cobertura_anual", "coberturas por ano"), ("sucessoes", "sucessoes_instrumentos", "provas das sucessões"), ("saidas_opa", "saidas_opa_politica", "política de OPA")]
+    aba(wb, "LEIA_ME", pl.DataFrame({"aba": [a for a, _, _ in tabs] + ["reconciliacao_categorias", "formulas_AAAA"], "conteudo": [t for _, _, t in tabs] + ["pares de documentos por ano e categoria", "classificação 2×3 refeita por fórmulas do Excel em três anos"]}),
+        f"Conferência da base FF3 v2.8 (ff3_v2_9). Dados completos em saida/csv e saida/parquet. Os testes atendidos NÃO validam integralmente a base: veja 'pendencias', 'fila_documental' e o RELATORIO_V{_ARQ}.md.")
+    for nome, arq, nota in tabs:
+        if arq is None:
+            aba(wb, nome, E.ler_csv(FONTES / "auditoria_v23" / "achados_confirmados.csv", infer_schema_length=0), nota)
+        else:
+            d = E.ler_dado(arq)
+            # v2.7: tabelas sem ordem de construção são ordenadas pelas colunas (a ordem física pode variar entre rodadas; as células da planilha não)
+            if arq not in ORDEM_DE_CONSTRUCAO:
+                cs = [c for c, t in d.schema.items() if not isinstance(t, (pl.List, pl.Struct))]
+                d = d.sort(cs, nulls_last=True, maintain_order=True)
+            aba(wb, nome, d, nota, max_linhas=5000)
+    rec = E.ler_dado("reconciliacao_quantidades")
+    aba(wb, "reconciliacao_categorias", rec.with_columns(pl.col("ref_destino").cast(pl.String).str.slice(0, 4).alias("ano")).group_by("ano", "categoria").len().sort("ano", "categoria"))
+    for ano in ANOS_CONF:
+        aba_formulas(wb, c, ano)
+    buf = io.BytesIO()
+    wb.save(buf)
+    return E.gravar_bytes(buf.getvalue(), SAIDA / f"conferencia_v{_ARQ}.xlsx")
+
+
+def requisitos():
+    """v2.9 (PLANO_V2_9.md, nível C): versões das bibliotecas efetivamente importadas pelos scripts da v2.9 (varredura dos imports), no interpretador desta execução."""
+    import ast
+    import importlib.metadata as md
+    import sys as _s
+    aqui = __import__("pathlib").Path(__file__).resolve().parent
+    mods = set()
+    for f in sorted(aqui.glob("*.py")) + sorted((aqui / "tests").glob("*.py")):
+        for n in ast.walk(ast.parse(f.read_text("utf8"))):
+            if isinstance(n, ast.Import):
+                mods |= {a.name.split(".")[0] for a in n.names}
+            elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
+                mods.add(n.module.split(".")[0])
+    locais = {f.stem for f in aqui.glob("*.py")}
+    dist = md.packages_distributions()
+    linhas = [f"# Python {_s.version.split()[0]} ({_s.executable}); gerado pela e14 a partir dos imports dos scripts", "# bibliotecas de terceiros (pip/conda), versão instalada"]
+    for m in sorted(mods - locais - set(_s.stdlib_module_names)):
+        for d in sorted(set(dist.get(m, [m]))):
+            try:
+                linhas.append(f"{d}=={md.version(d)}")
+            except md.PackageNotFoundError:
+                linhas.append(f"# {m}: importado, distribuição não encontrada neste interpretador")
+    return chr(10).join(linhas) + chr(10)
+
+
+def main():
+    with Etapa(__file__) as E:
+        (SAIDA / "parquet").mkdir(exist_ok=True)
+        (SAIDA / "csv").mkdir(exist_ok=True)
+        dic, n_tab = [], 0
+        for arq in sorted(DADOS.glob("*.parquet")):
+            nome = NOMES.get(arq.stem, arq.stem)
+            b = E.ler_bytes(arq)
+            E.gravar_bytes(b, SAIDA / "parquet" / f"{nome}.parquet")
+            d = pl.read_parquet(io.BytesIO(b))
+            for c, t in d.schema.items():
+                ds = descricao(c)
+                if ds is None:
+                    print("COLUNA SEM DESCRIÇÃO:", nome, c)
+                    sys.exit(1)
+                dic.append({"tabela": nome, "coluna": c, "tipo": str(t), "descricao": ds})
+            if nome not in SO_PARQUET and arq.stem not in SO_PARQUET:
+                d = d.with_columns(pl.col(c).list.eval(pl.element().cast(pl.String)).list.join(";") for c, t in d.schema.items() if isinstance(t, pl.List))
+                buf = io.StringIO()
+                d.write_csv(buf, float_precision=10)
+                E.gravar_texto(buf.getvalue(), SAIDA / "csv" / f"{nome}.csv")
+            n_tab += 1
+        dd = pl.DataFrame(dic)
+        buf = io.StringIO()
+        dd.write_csv(buf)
+        E.gravar_texto(buf.getvalue(), SAIDA / "dicionario_de_dados.csv")
+        val = E.ler_dado(f"{_TAG}_validacoes_independentes")
+        reg = registro(E)
+        buf = io.StringIO()
+        reg.write_csv(buf)
+        E.gravar_texto(buf.getvalue(), SAIDA / "registro_documental_correcoes.csv")
+        x = planilha(E, val, dd.height)
+        E.gravar_texto(requisitos(), SAIDA / "requisitos_congelados.txt")
+        print("tabelas exportadas:", n_tab, "| dicionário:", dd.height, "colunas | planilha:", x.name, "| registro:", reg.height, "linhas")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,130 @@
+"""v2.23 (DECLARACOES_V2_23.md, D66–D69): qualidade do peso de cada posição — tipo de peso, completude documental, disponibilidade temporal e certificação final,
+com os motivos de não certificação. Função sobre o painel (polars), sem leitura de arquivos: usada pelo e07 e pelos testes sintéticos (tests/test_regras.py).
+
+Três dimensões separadas:
+  - disponibilidade temporal: só sobre os componentes PRESENTES (emitidas e tesouraria por espécie): versão publicada até a data de informação, versão posterior com
+    corroborante entregue até a data, corroborante só depois, sem prova (sem corroborante ou data desconhecida);
+  - completude documental: componente necessário presente, zero documentado, não aplicável (PN zerada, classe inexistente) ou ausente/desconhecido;
+  - certificação final: peso totalmente válido E disponibilidade temporal comprovada E completude completa.
+Desconhecido continua desconhecido: componente sem documento não vira "publicado", posição sem peso não vira peso zero."""
+import polars as pl
+
+ESPECIES = ("ON", "PN")
+TIPOS_DE_PESO = ("capitalizacao_documental", "capitalizado_pelo_retorno", "exposicao_aproximada", "sem_peso")
+# precedência do motivo principal (o primeiro verdadeiro); as colunas motivo_sobreposto_* são todas as verdadeiras (sobrepostas)
+MOTIVOS = ("sem_peso", "peso_nao_documental", "estado_desconhecido", "completude_incompleta", "sem_tesouraria_publicada", "tesouraria_com_incerteza",
+           "idade_desconhecida", "quantidade_defasada", "ancora_nao_reconciliada", "evento_pendente", "classe_sem_preco", "quantidade_nao_comprovada_na_data",
+           "evidencia_temporal_insuficiente", "reconstrucao_retrospectiva")
+
+
+def expr_tipo_de_peso():
+    b_ = pl.col("base_do_peso")
+    return (pl.when(pl.col("w").is_null()).then(pl.lit("sem_peso"))
+            .when(b_ == "capitalizacao_documental").then(pl.lit("capitalizacao_documental"))
+            .when(b_.str.starts_with("valor_da_posicao_capitalizado")).then(pl.lit("capitalizado_pelo_retorno"))
+            .when(b_.str.starts_with("exposicao_aproximada")).then(pl.lit("exposicao_aproximada"))
+            .otherwise(b_))
+
+
+def _situacao_temporal(doc_, pv_, cp_, a_):
+    """situação temporal de um componente presente: nulo sem documento; sem_prova se a entrega da versão é desconhecida; versao_publicada; corroboracao_anterior;
+    corroboracao_posterior; sem_prova se a versão é posterior e não há corroborante."""
+    return (pl.when(doc_.is_null()).then(pl.lit(None, pl.String))
+            .when(pv_.is_null() | a_.is_null()).then(pl.lit("sem_prova"))
+            .when(pv_ <= a_).then(pl.lit("versao_publicada"))
+            .when(cp_.is_null()).then(pl.lit("sem_prova"))
+            .when(cp_ <= a_).then(pl.lit("corroboracao_anterior"))
+            .otherwise(pl.lit("corroboracao_posterior")))
+
+
+def _completude_emitidas(s_):
+    e_ = pl.col(f"estado_{s_}")
+    return (pl.when(e_.is_null()).then(pl.lit("desconhecido")).when(e_ == "positivo").then(pl.lit("presente"))
+            .when(e_ == "zero_documentado").then(pl.lit("zero_documentado")).when(e_ == "classe_inexistente").then(pl.lit("nao_aplicavel"))
+            .otherwise(e_))                         # ausente, indeterminado, inconsistente
+
+
+def _completude_tesouraria(s_):
+    e_ = pl.col(f"estado_{s_}")
+    suc_ = pl.col(f"tipo_doc_{s_}").eq("SUCESSAO").fill_null(False)
+    aus_ = (pl.col(f"sem_tes_{s_}").fill_null(False) | pl.col(f"tesouraria_superada_desconsiderada_{s_}").fill_null(False)
+            | pl.col(f"tesouraria_indeterminada_{s_}").fill_null(False) | pl.col(f"tes_doc_{s_}").is_null())
+    return (pl.when(e_.is_in(["zero_documentado", "classe_inexistente"]).fill_null(False)).then(pl.lit("nao_aplicavel"))      # PN zerada legítima: tesouraria não se aplica
+            .when(~e_.eq("positivo").fill_null(False)).then(pl.lit("desconhecido"))                                            # emitidas desconhecidas
+            .when(suc_).then(pl.lit("incluida_na_ancora_sintetica"))                                                           # líquida dentro da quantidade sintética
+            .when(aus_).then(pl.lit("ausente"))
+            .when(pl.col(f"tes_{s_}") == 0).then(pl.lit("zero_documentado"))
+            .otherwise(pl.lit("presente")))
+
+
+def classificar(p, evidencia_posterior_nao_versao=None):
+    """acrescenta ao painel: tipo_de_peso; completude_emitidas_*/completude_tesouraria_*; disponibilidade_emitidas_*/disponibilidade_tesouraria_* (temporal, só
+    componentes presentes); disponibilidade_temporal (+ _fonte); completude_documental (+ componentes_ausentes); certificacao_final; motivo_sobreposto_*;
+    motivos_nao_certificacao; motivo_principal; peso_com_disponibilidade_historica_comprovada (= certificação final). evidencia_posterior_nao_versao: expressão
+    booleana da evidência posterior que não é de versão (padrão: comum.expr_evidencia_posterior_na_ancora(incluir_versao=False))."""
+    if evidencia_posterior_nao_versao is None:
+        evidencia_posterior_nao_versao = __import__("comum").expr_evidencia_posterior_na_ancora(incluir_versao=False)
+    a_ = pl.col("data_informacao_peso")
+    p = p.with_columns(expr_tipo_de_peso().alias("tipo_de_peso"),
+                       *[_completude_emitidas(s_).alias(f"completude_emitidas_{s_}") for s_ in ESPECIES],
+                       *[_completude_tesouraria(s_).alias(f"completude_tesouraria_{s_}") for s_ in ESPECIES])
+    pres_ = ["presente", "zero_documentado"]
+    sit_ = {}
+    for s_ in ESPECIES:
+        suc_ = pl.col(f"tipo_doc_{s_}").eq("SUCESSAO").fill_null(False)
+        pv_ = pl.when(suc_).then(pl.col(f"sucessao_pub_docs_{s_}")).otherwise(pl.col(f"pub_{s_}"))
+        cp_ = pl.when(suc_).then(pl.col(f"sucessao_corroboracao_pub_{s_}")).otherwise(pl.col(f"corroboracao_pub_{s_}"))
+        sit_[f"disponibilidade_emitidas_{s_}"] = pl.when(pl.col(f"completude_emitidas_{s_}").is_in(pres_)).then(_situacao_temporal(pl.col(f"doc_{s_}"), pv_, cp_, a_))
+        sit_[f"disponibilidade_tesouraria_{s_}"] = pl.when(pl.col(f"completude_tesouraria_{s_}").is_in(pres_)).then(
+            _situacao_temporal(pl.col(f"tes_doc_{s_}"), pl.col(f"tes_pub_versao_{s_}"), pl.col(f"tes_corroboracao_pub_{s_}"), a_))
+    p = p.with_columns([e_.alias(k_) for k_, e_ in sit_.items()])
+    tem_ = lambda v_: pl.any_horizontal([pl.col(k_).eq(v_).fill_null(False) for k_ in sit_])
+    algum_ = pl.any_horizontal([pl.col(k_).is_not_null() for k_ in sit_])
+    doc_ = pl.col("tipo_de_peso") == "capitalizacao_documental"
+    nao_doc_ = pl.when(pl.col("tipo_de_peso") == "sem_peso").then(pl.lit("sem_peso")).otherwise(pl.concat_str([pl.lit("nao_aplicavel_"), pl.col("tipo_de_peso")]))
+    p = p.with_columns(
+        pl.when(~doc_).then(nao_doc_)
+        .when(tem_("sem_prova")).then(pl.lit("evidencia_temporal_insuficiente"))
+        .when(tem_("corroboracao_posterior") | evidencia_posterior_nao_versao.fill_null(False)).then(pl.lit("reconstrucao_retrospectiva"))
+        .when(~algum_).then(pl.lit("sem_componente_presente"))
+        .otherwise(pl.lit("comprovacao_contemporanea")).alias("disponibilidade_temporal"))
+    p = p.with_columns(pl.when(pl.col("disponibilidade_temporal") == "comprovacao_contemporanea").then(
+        pl.when(tem_("corroboracao_anterior")).then(pl.lit("por_corroboracao_anterior")).otherwise(pl.lit("por_versao_publicada"))).alias("disponibilidade_temporal_fonte"))
+    falta_ = [pl.when(pl.col(f"completude_emitidas_{s_}").is_in(["ausente", "indeterminado", "inconsistente", "desconhecido"])).then(
+                  pl.concat_str([pl.lit(f"emitidas_{s_}:"), pl.col(f"completude_emitidas_{s_}")])) for s_ in ESPECIES] + \
+             [pl.when(pl.col(f"completude_tesouraria_{s_}").is_in(["ausente", "desconhecido"])).then(
+                  pl.concat_str([pl.lit(f"tesouraria_{s_}:"), pl.col(f"completude_tesouraria_{s_}")])) for s_ in ESPECIES]
+    p = p.with_columns(pl.concat_str(falta_, separator="; ", ignore_nulls=True).alias("_falta"))
+    p = p.with_columns(pl.when(~doc_).then(nao_doc_).when(pl.col("_falta").fill_null("") != "").then(pl.lit("incompleta")).otherwise(pl.lit("completa")).alias("completude_documental"),
+                       pl.when(doc_ & (pl.col("_falta").fill_null("") != "")).then(pl.col("_falta")).alias("componentes_ausentes")).drop("_falta")
+    cert_ = (pl.col("peso_totalmente_valido").fill_null(False) & (pl.col("disponibilidade_temporal") == "comprovacao_contemporanea")
+             & (pl.col("completude_documental") == "completa"))
+    p = p.with_columns(pl.when(cert_).then(pl.lit("certificada")).otherwise(pl.lit("nao_certificada")).alias("certificacao_final"))
+    nc_ = pl.col("certificacao_final") == "nao_certificada"
+    mot_ = {
+        "sem_peso": pl.col("tipo_de_peso") == "sem_peso",
+        "peso_nao_documental": pl.col("tipo_de_peso").is_in(["capitalizado_pelo_retorno", "exposicao_aproximada"]),
+        "estado_desconhecido": ~pl.col("estados_de_quantidade_conhecidos").fill_null(False),
+        "completude_incompleta": pl.col("completude_documental") == "incompleta",
+        "sem_tesouraria_publicada": pl.col("sem_tesouraria_publicada").fill_null(False),
+        "tesouraria_com_incerteza": pl.col("motivo_incerteza_tesouraria").is_not_null(),
+        "idade_desconhecida": pl.col("quantidade_atual").is_null(),
+        "quantidade_defasada": pl.col("quantidade_atual").eq(False).fill_null(False),
+        "ancora_nao_reconciliada": ~pl.col("ancora_reconciliada_com_documento_anterior").fill_null(False),
+        "evento_pendente": pl.col("peso_com_evento_pendente_desde_ancora").fill_null(False),
+        "classe_sem_preco": pl.col("classe_sem_preco_valida").fill_null(False),
+        "quantidade_nao_comprovada_na_data": ~pl.col("quantidade_comprovada_completa").fill_null(False),
+        "evidencia_temporal_insuficiente": pl.col("disponibilidade_temporal") == "evidencia_temporal_insuficiente",
+        "reconstrucao_retrospectiva": pl.col("disponibilidade_temporal") == "reconstrucao_retrospectiva",
+    }
+    assert tuple(mot_) == MOTIVOS
+    p = p.with_columns([(nc_ & e_.fill_null(False)).alias(f"motivo_sobreposto_{k_}") for k_, e_ in mot_.items()])
+    p = p.with_columns(
+        pl.concat_str([pl.when(pl.col(f"motivo_sobreposto_{k_}")).then(pl.lit(k_)) for k_ in MOTIVOS], separator="; ", ignore_nulls=True).alias("motivos_nao_certificacao"))
+    principal_ = pl.lit(None, pl.String)
+    for k_ in reversed(MOTIVOS):
+        principal_ = pl.when(pl.col(f"motivo_sobreposto_{k_}")).then(pl.lit(k_)).otherwise(principal_)
+    p = p.with_columns(pl.when(nc_).then(pl.when(pl.col("motivos_nao_certificacao").fill_null("") == "").then(pl.lit("outro")).otherwise(principal_)).alias("motivo_principal"),
+                       pl.when(pl.col("motivos_nao_certificacao") == "").then(None).otherwise(pl.col("motivos_nao_certificacao")).alias("motivos_nao_certificacao"),
+                       (pl.col("certificacao_final") == "certificada").alias("peso_com_disponibilidade_historica_comprovada"))
+    return p

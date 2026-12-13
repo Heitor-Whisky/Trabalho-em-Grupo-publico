@@ -1,0 +1,94 @@
+"""v2_09: patrimônio líquido (PL) de cada empresa em cada data de balanço, com a informação de cada documento e de cada versão.
+
+Para cada documento (DFP ou ITR) da CVM e cada data de balanço que ele traz (a do próprio período, ORDEM_EXERC = ÚLTIMO, e o
+comparativo do exercício anterior, PENÚLTIMO) grava-se uma observação: valor do PL total, participação dos não controladores e PL dos
+controladores, escala (MIL x 1000), consolidado ou individual, versão e data de recebimento (DT_RECEB) do documento.
+Limitação dos dados abertos da CVM: cada arquivo guarda os valores só da ÚLTIMA versão de cada documento; o índice (v2_04) preserva as
+datas de TODAS as versões. Por isso cada observação diz quantas versões o documento teve (n_versoes) e se a versão do arquivo é a primeira
+(valor_e_da_primeira_entrega). Valores de entregas anteriores à última não são recuperáveis.
+Uma observação com ORDEM_EXERC = PENÚLTIMO é o valor da data como reapresentado no documento posterior. A escolha, para cada data de
+formação, da observação conhecida até a formação é feita em v2_10 (nunca se usa o que foi entregue depois, salvo marcado).
+Saída (dados/): patrimonio_posicoes.parquet
+"""
+import zipfile
+
+import polars as pl
+
+from comum import ANO_FIM, ANO_INI, CVM_ZIPS, DADOS, digitos, ler_csv_cvm, registrar
+
+
+def zipcvm(tipo, ano):
+    for pasta in CVM_ZIPS:
+        p = pasta / f"{tipo}_cia_aberta_{ano}.zip"
+        if p.exists():
+            return p
+    return None
+
+
+def ler(z, nome):
+    alvo = [n for n in z.namelist() if n.lower() == nome.lower()]
+    return ler_csv_cvm(z.read(alvo[0])) if alvo else None
+
+
+def main():
+    emp = pl.read_parquet(DADOS / "empresas_v2.parquet").select("company_id", "cnpj14")
+    iv = pl.read_parquet(DADOS / "indice_versoes_cvm.parquet")
+    nver = iv.group_by("company_id", "doc", "DT_REFER").agg(pl.len().alias("n_versoes"), pl.col("DT_RECEB").min().alias("dt_receb_primeira_versao"),
+                                                         pl.col("versao").min().alias("versao_inicial"), pl.col("versao").max().alias("versao_final"))
+    partes, insumos = [], []
+    for tipo in ("dfp", "itr"):
+        for ano in range(ANO_INI, ANO_FIM + 1):
+            arq = zipcvm(tipo, ano)
+            if arq is None:
+                continue
+            insumos.append(arq)
+            z = zipfile.ZipFile(arq)
+            for esc in ("con", "ind"):
+                b = ler(z, f"{tipo}_cia_aberta_BPP_{esc}_{ano}.csv")
+                if b is None:
+                    continue
+                b = b.filter(pl.col("CD_CONTA").str.starts_with("2.03"))
+                b = b.with_columns(pl.col("CNPJ_CIA").map_elements(digitos, return_dtype=pl.String).alias("cnpj14")).join(emp, on="cnpj14", how="inner")
+                if not b.height:
+                    continue
+                mult = pl.when(pl.col("ESCALA_MOEDA") == "MIL").then(1000.0).otherwise(1.0)
+                b = b.with_columns((pl.col("VL_CONTA").str.replace(",", ".").cast(pl.Float64) * mult).alias("valor"),
+                                   pl.col("DT_FIM_EXERC").str.to_date().alias("data_balanco"), pl.col("DT_REFER").str.to_date().alias("dt_refer_doc"),
+                                   pl.col("VERSAO").cast(pl.Int64).alias("versao"))
+                chave = ["company_id", "dt_refer_doc", "versao", "ORDEM_EXERC", "data_balanco"]
+                total = b.filter(pl.col("CD_CONTA") == "2.03", pl.col("DS_CONTA").str.to_lowercase().str.contains("patrim"))
+                nc = b.filter(pl.col("CD_CONTA").str.count_matches(r"\.") == 2,
+                              pl.col("DS_CONTA").str.to_lowercase().str.contains("não controlador|nao controlador|minorit"))
+                t = total.group_by(chave).agg(pl.col("valor").first().alias("pl_total"), pl.col("ESCALA_MOEDA").first().alias("escala"))
+                n = nc.group_by(chave).agg(pl.col("valor").sum().alias("nao_controladores"))
+                t = t.join(n, on=chave, how="left").with_columns(pl.col("nao_controladores").fill_null(0.0))
+                partes.append(t.with_columns(pl.lit(tipo.upper()).alias("doc"), pl.lit(esc).alias("escopo"), pl.lit(ano).alias("ano_arquivo")))
+    p = pl.concat(partes, how="diagonal_relaxed")
+    # data de recebimento e número de versões do documento
+    p = p.join(iv.select("company_id", "doc", pl.col("DT_REFER").alias("dt_refer_doc"), "versao", pl.col("DT_RECEB").alias("dt_receb")).unique(),
+               on=["company_id", "doc", "dt_refer_doc", "versao"], how="left")
+    p = p.join(nver.rename({"DT_REFER": "dt_refer_doc"}), on=["company_id", "doc", "dt_refer_doc"], how="left")
+    # consolidado ou individual por documento: consolidado preferido; consolidado preenchido com zero cai para o individual
+    p = p.filter(pl.col("pl_total") != 0).with_columns(pl.col("escopo").str.replace("con", "consolidado").str.replace("ind", "individual"))
+    p = p.with_columns((pl.col("pl_total") - pl.col("nao_controladores")).alias("pl_controladores"),
+                       (pl.col("versao") == pl.col("versao_inicial")).alias("valor_e_da_primeira_entrega"),
+                       (pl.col("ORDEM_EXERC") == "ÚLTIMO").alias("periodo_proprio"))
+    p = (p.sort(["company_id", "doc", "dt_refer_doc", "ORDEM_EXERC", "escopo"], descending=[False, False, False, False, False])
+         .with_columns((pl.col("escopo") == "consolidado").alias("_c"))
+         .sort(["company_id", "doc", "dt_refer_doc", "ORDEM_EXERC", "_c"], descending=[False, False, False, False, True])
+         .unique(["company_id", "doc", "dt_refer_doc", "ORDEM_EXERC", "versao", "ano_arquivo"], keep="first", maintain_order=True).drop("_c"))
+    # dentro do mesmo documento e ordem, vale a maior versão (o arquivo só tem uma por ano de arquivo)
+    p = p.select("company_id", "data_balanco", "doc", "dt_refer_doc", "ORDEM_EXERC", "periodo_proprio", "versao", "n_versoes", "versao_inicial", "versao_final",
+                 "valor_e_da_primeira_entrega", "dt_receb", "dt_receb_primeira_versao", "escopo", "escala", "pl_total", "nao_controladores", "pl_controladores",
+                 "ano_arquivo").sort("company_id", "data_balanco", "dt_receb")
+    p.write_parquet(DADOS / "patrimonio_posicoes.parquet")
+    dez = p.filter(pl.col("data_balanco").dt.month() == 12, pl.col("data_balanco").dt.day() == 31)
+    print("observações:", p.height, "| empresas:", p["company_id"].n_unique(), "| balanços de dezembro:", dez.select("company_id", "data_balanco").unique().height)
+    print("documentos de dezembro com mais de uma versão (valor da 1ª entrega não recuperável):",
+          dez.filter(pl.col("periodo_proprio"), pl.col("n_versoes") > 1).select("company_id", "data_balanco").unique().height)
+    print("sem data de recebimento:", p["dt_receb"].null_count())
+    registrar("v2_09_patrimonio_pit", insumos + [DADOS / "indice_versoes_cvm.parquet", DADOS / "empresas_v2.parquet"], [DADOS / "patrimonio_posicoes.parquet"])
+
+
+if __name__ == "__main__":
+    main()

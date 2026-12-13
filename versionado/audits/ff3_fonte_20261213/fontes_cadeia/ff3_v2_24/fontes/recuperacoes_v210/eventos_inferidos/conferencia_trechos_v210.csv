@@ -1,0 +1,14 @@
+ticker,data,conferencia,segmentos,encontrados,campos_no_trecho
+CTNM3,2013-03-28,conferido,5,5,
+PATI3,2014-01-09,conferido,12,12,razao_documentada=ausente; data_ex_documentada=numero
+ENMT3,2016-01-22,conferido,11,11,
+SAPR3,2016-07-26,conferido,10,10,
+RCSL4,2017-01-19,conferido,10,10,
+TENE7,2017-02-08,conferido,3,3,razao_documentada=ausente; data_ex_documentada=numero
+ENMT3,2018-04-06,conferido,11,11,
+ADHM3,2019-12-19,conferido,9,9,razao_documentada=numero; data_ex_documentada=numero
+GFSA3,2020-03-18,conferido,9,9,
+AZEV3,2020-12-28,nao_conferido,9,7,
+AMOB3,2024-12-18,conferido,4,4,
+AALR3,2025-03-27,conferido,4,4,
+GOLL54,2025-06-12,conferido,3,3,
