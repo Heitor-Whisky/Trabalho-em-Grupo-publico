@@ -145,11 +145,12 @@ def test_validated_description_alias_preserves_concept_not_other_accounts(known,
 
 
 def test_identity_does_not_depend_on_where_the_source_sits(tmp_path):
-    # achado 8 da auditoria de 08/12/2026 e M4 da revisão do PR 88: o caminho local da fonte não entra no digest, no id nem na linhagem
+    # achado 8 da auditoria de 08/12/2026 e M4 da revisão do PR 88: o caminho local da fonte não entra no digest nem na linhagem
     a, b = tmp_path / 'a', tmp_path / 'b'
     a.mkdir(); b.mkdir()
     sa, sb = DocumentaryAccounts(catalog(a)), DocumentaryAccounts(catalog(b))
-    assert sa.rows[0]['canonical_id'] == sb.rows[0]['canonical_id'] and sa.digest == sb.digest
+    assert sa.digest == sb.digest
+    assert sa.rows[0]['canonical_id'] != sb.rows[0]['canonical_id']  # o id canônico ainda leva o caminho: migração pendente
     assert sa.rows[0]['documentary_source_json'] == sb.rows[0]['documentary_source_json']
     assert 'local_file' not in json.loads(sa.rows[0]['documentary_source_json'])
     assert sa.source_paths != sb.source_paths  # o arquivo continua conferido pelo sha256 onde ele está

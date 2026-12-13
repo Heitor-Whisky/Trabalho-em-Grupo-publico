@@ -46,7 +46,9 @@ class DocumentaryAccounts:
                 with p.open('rb') as f:digests[str(p)]=hashlib.file_digest(f,'sha256').hexdigest()
                 self.source_paths.append(p)
             if digests[str(p)]!=source['sha256']:raise ValueError('Documentary source hash mismatch')
-            cid='documentary:'+hashlib.sha256(json.dumps(sem_caminho_local(r),sort_keys=True).encode()).hexdigest()
+            # the canonical id keeps the whole record, local_file included: dictionaries and controls key their decisions by it (v17 configs);
+            # a portable id needs a migration of those keys, registered in pendencias/ebitda_divulgado.md
+            cid='documentary:'+hashlib.sha256(json.dumps(r,sort_keys=True).encode()).hexdigest()
             self.rows.append(dict(canonical_id=cid,company_id=r['company_id'],cd_cvm=r.get('cd_cvm'),cnpj=r.get('cnpj'),
                 document_id=key[4],document_key=r['document_key'],document_type=key[1],reference_date=key[2],
                 filing_version=r['filing_version'],filing_date=r['filing_date'],
