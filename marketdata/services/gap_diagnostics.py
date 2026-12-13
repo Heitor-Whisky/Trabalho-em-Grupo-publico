@@ -82,6 +82,7 @@ REASON_CAUSE = {
     "disclosed_EBITDA_judge_unusable": "indicator_scope_unresolved", "disclosed_EBITDA_judge_ambiguous": "indicator_scope_unresolved",
     "disclosed_EBITDA_implied_DDA_outside_source_band": "indicator_scope_unresolved",
     "disclosed_EBITDA_older_than_statements_read_in_restated_view": "indicator_scope_unresolved",
+    "disclosed_EBITDA_statement_dates_unknown_in_restated_view": "indicator_scope_unresolved",
     "external_disclosure_not_validated": "indicator_scope_unresolved", "external_disclosure_proof_not_accepted": "indicator_scope_unresolved",
     "conflicting_external_disclosures": "indicator_scope_unresolved",
     "nonpositive_denominator": "ratio_undefined_nonpositive_denominator",

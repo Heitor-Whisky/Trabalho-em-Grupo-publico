@@ -199,11 +199,11 @@ def test_the_observation_document_tolerates_rounding_like_the_period(tmp_path):
     assert 'local_file' not in cell.calculation['sources'][0]['source']
 
 
-def restated(vals, records, filed):
-    """The as-restated view: every component cell reads one row filed on ``filed``."""
+def restated(vals, records, filed, version=2):
+    """The as-restated view: every component cell reads one row filed on ``filed``, of a document of version ``version``."""
     a = calculator(vals, records)
     a.engine.latest_known = True
-    a.engine.history_by_origin = {'linha': {'canonical_id': 'linha', 'filing_date': filed}}
+    a.engine.history_by_origin = {'linha': {'canonical_id': 'linha', 'filing_date': filed, 'filing_version': version}}
     a.component = lambda name, end, ttm=False: (Cell(Decimal(str(vals[name])), origins={'linha'}, formula=name)
                                                  if vals.get(name) is not None else unavailable('absent'))
     return a
@@ -228,3 +228,16 @@ def test_restated_view_refuses_a_release_older_than_the_statements_read(tmp_path
 def test_records_that_agree_in_value_but_not_in_definition_conflict(tmp_path):
     two = [record(tmp_path, '105'), record(tmp_path, '105', id='ajustado', definition='EBITDA ajustado')]
     assert 'conflicting_external_disclosures' in calculator(values(), two).result_dda('2023-03-31', False).reasons
+
+
+def test_restated_view_ignores_a_first_version_filed_after_the_release(tmp_path):
+    # independent review of PR 88 (N1): a release often precedes the DFP itself by days; only a restatement after it counts
+    cell = restated(values(), [record(tmp_path, '105', available='2023-04-20')], '2023-05-10', version=1).result_dda('2023-03-31', False)
+    assert cell.value == 5
+
+
+def test_restated_view_without_dated_rows_leaves_the_disclosed_unchecked(tmp_path):
+    a = restated(values(), [record(tmp_path, '105', available='2023-04-20')], '2023-04-15')
+    a.engine.history_by_origin = {}
+    cell = a.result_dda('2023-03-31', False)
+    assert cell.value is None and 'disclosed_EBITDA_statement_dates_unknown_in_restated_view' in cell.reasons

@@ -538,9 +538,10 @@ class ResearchIndicators(AdvancedIndicators):
         return bool(getattr(self.engine,'latest_known',False))
 
     def _filed(self,cells):
-        """Filing dates of the rows the cells read (their origins), for older_than_statements."""
+        """(filing_date, filing_version) of the rows the cells read (their origins), None for an origin not found, for older_than_statements."""
         rows=getattr(self.engine,'history_by_origin',None) or {r['canonical_id']:r for r in self.engine.rows}
-        return [rows[o].get('filing_date') for c in cells if c is not None for o in c.origins if o in rows]
+        return [(rows[o].get('filing_date'),rows[o].get('filing_version')) if o in rows else None
+                for c in cells if c is not None and c.value is not None for o in c.origins]
 
     def _estimated_after_disclosed(self,out):
         """Order calculated, disclosed, estimated in ebitda_estimated_<quarter|ttm> (researcher, 08/12/2026): where ebitda_<suffix> took the

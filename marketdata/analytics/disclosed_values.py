@@ -115,20 +115,32 @@ class DisclosedValues:
 
 
 RESTATED_OLDER_REASON='disclosed_EBITDA_older_than_statements_read_in_restated_view'
+RESTATED_UNCHECKED_REASON='disclosed_EBITDA_statement_dates_unknown_in_restated_view'
 
 
 def older_than_statements(disclosed,filed):
-    """In the as-restated view (researcher, card of 13/12/2026): the disclosed value is the most recent record known at the cutoff, but
-    only if it is not older than the statements the cell reads. ``filed``: the filing dates of the rows read (EBIT, D&A); when the
-    latest of them is after the record's available_date, the statements were restated after the release and the two may be on different
-    bases, so the disclosed cell becomes empty with RESTATED_OLDER_REASON. Returns the cell unchanged otherwise."""
-    dates=[f[:10] for f in filed if f]
-    if disclosed is None or disclosed.value is None or not dates or max(dates)<=disclosed.calculation['available_date'][:10]:
+    """In the as-restated view (researcher, card of 13/12/2026, "O mais recente, se não for anterior"): the disclosed value is the most
+    recent record known at the cutoff, unless the statements the cell reads were restated after it. ``filed``: (filing_date,
+    filing_version) of the rows read (EBIT, D&A), or None for a row whose origin was not found. A row of a restatement (version above 1)
+    filed after the record's available_date means the release and the statements may be on different bases: the disclosed cell becomes
+    empty with RESTATED_OLDER_REASON. A first version filed after the release does not count (a release often precedes the DFP by days;
+    independent review of PR 88, N1). Without any dated row the dates cannot be checked and the cell is empty with RESTATED_UNCHECKED_REASON."""
+    if disclosed is None or disclosed.value is None:
+        return disclosed
+    known=[(str(f)[:10],int(v or 1)) for f,v in (x for x in filed if x is not None) if f]
+    reason,extra=None,{}
+    if not known:
+        reason=RESTATED_UNCHECKED_REASON
+    else:
+        later=[f for f,v in known if v>1 and f>disclosed.calculation['available_date'][:10]]
+        if later:
+            reason,extra=RESTATED_OLDER_REASON,{'restatement_filed_after_release':max(later)}
+    if reason is None:
         return disclosed
     cell=deepcopy(disclosed)
     cell.value=None
-    cell.reasons=set(cell.reasons)|{RESTATED_OLDER_REASON}
-    cell.calculation=dict(cell.calculation,statements_filed_after_release=max(dates))
+    cell.reasons=set(cell.reasons)|{reason}
+    cell.calculation=dict(cell.calculation,**extra)
     return cell
 
 
