@@ -90,3 +90,77 @@ def test_delisting_exit_needs_a_document_and_its_window():
         delisting_corrections(registry([dict(company_id="A", tipo="sem_valor", documento="")]), w, delisting_bars())
     with pytest.raises(ValueError, match="sem janela"):
         delisting_corrections(registry([dict(company_id="Z", tipo="sem_valor")]), w, delisting_bars())
+
+
+def exchange_bars():
+    """The delisted share ends on 6/1; AAAA3 trades on 6/1; NOVA3 only from 7/1; the acquirer XOLD3 becomes XNEW3 on 8/1 in one lineage."""
+    days = [date(2020, 1, d) for d in (2, 3, 6, 7, 8)]
+
+    def s(symbol, ds, close, adjusted, tickers=None):
+        return pl.DataFrame({"provider_symbol": symbol, "date": ds, "close": close, "adjusted_close": adjusted, "adjustment_segment": 0,
+                             "break_reason": pl.Series([None] * len(ds), dtype=pl.String), "volume": [50.0] * len(ds), "cash_per_share": 0.0,
+                             "source_ticker": tickers or [symbol.split(".")[0]] * len(ds)})
+    return pl.concat([s("TTTT3.B3", days[:3], [10.0, 9.0, 12.0], [5.0, 4.5, 6.0]), s("AAAA3.B3", days[2:], [20.0, 21.0, 22.0], [40.0, 42.0, 44.0]),
+                      s("NOVA3.B3", days[3:], [30.0, 33.0], [30.0, 33.0]),
+                      s("XNEW3.B3", days[2:], [8.0, 8.0, 9.0], [8.0, 8.0, 9.0], ["XOLD3", "XOLD3", "XNEW3"]),
+                      s("XOLD3.B3", days[2:4], [8.0, 8.0], [8.0, 8.0])])
+
+
+def exits(rows):
+    from marketdata.services.return_rules import delisting_corrections
+    ids = [r["company_id"] for r in rows]
+    w = pl.DataFrame([dict(company_id=c, formation_date=date(2019, 12, 31), provider_symbol="TTTT3.SA", entry=date(2020, 1, 2), exit=date(2020, 1, 8))
+                      for c in ids])
+    return {r["company_id"]: r for r in delisting_corrections(registry(rows), w, exchange_bars()).iter_rows(named=True)}
+
+
+def test_mixed_exchange_adds_the_cash_part():
+    # decision 1 of 13/12/2026: 0.5 AAAA3 (20 at the last session, ×44/40 to the exit) plus R$ 1.50
+    by = exits([dict(company_id="A", tipo="troca", relacao_troca=0.5, simbolo_incorporadora="AAAA3.B3", valor_dinheiro="1.5")])
+    assert by["A"]["exit_adjusted"] == pytest.approx(0.5 * 20.0 * 44.0 / 40.0 + 1.5)
+    assert "mais R$ 1.5 em dinheiro" in by["A"]["evidence"]
+
+
+def test_new_share_is_valued_at_its_first_session_and_a_code_change_is_followed():
+    # decision 2: NOVA3 starts on 7/1, after the last session (6/1); XOLD3 becomes XNEW3 on 8/1 in the XNEW3 lineage
+    by = exits([dict(company_id="N", tipo="troca", relacao_troca=1.0, simbolo_incorporadora="NOVA3.B3"),
+                dict(company_id="L", tipo="troca", relacao_troca=2.0, simbolo_incorporadora="XOLD3.B3")])
+    assert by["N"]["exit_adjusted"] == pytest.approx(30.0 * 33.0 / 30.0) and "primeiro pregão, em 2020-01-07" in by["N"]["evidence"]
+    assert by["L"]["exit_adjusted"] == pytest.approx(2.0 * 8.0 * 9.0 / 8.0) and "(série XNEW3.B3)" in by["L"]["evidence"]
+
+
+def test_cash_alternative_and_foreign_currency():
+    # decision 3: the default is an asset without a B3 quote; the documented cash alternative, in dollars at the documented rate
+    by = exits([dict(company_id="M", tipo="dinheiro_alternativo", valor_dinheiro="13"),
+                dict(company_id="B", tipo="dinheiro_alternativo", valor_dinheiro="2", moeda="USD", cambio_brl="5.25", cambio_documento="PTAX 2020-01-06")])
+    assert by["M"]["return"] == pytest.approx(0.3) and "alternativa documentada" in by["M"]["evidence"]
+    assert by["B"]["exit_adjusted"] == pytest.approx(10.5) and "USD 2 a R$ 5.25 (PTAX 2020-01-06)" in by["B"]["evidence"]
+    with pytest.raises(ValueError, match="sem câmbio documentado"):
+        exits([dict(company_id="B", tipo="dinheiro_alternativo", valor_dinheiro="2", moeda="USD", cambio_brl="5.25")])
+
+
+def test_exchange_for_two_assets_reads_both():
+    # decision 4: 0.5 AAAA3 and 1 NOVA3 (from its first session)
+    by = exits([dict(company_id="D", tipo="troca", relacao_troca=0.5, simbolo_incorporadora="AAAA3.B3", relacao_troca_2="1",
+                     simbolo_incorporadora_2="NOVA3.B3")])
+    assert by["D"]["exit_adjusted"] == pytest.approx(0.5 * 20.0 * 44.0 / 40.0 + 33.0)
+    assert by["D"]["exit_volume"] == 50.0
+    with pytest.raises(ValueError, match="sem relação de troca ou sem símbolo"):
+        exits([dict(company_id="D", tipo="troca", relacao_troca=0.5, simbolo_incorporadora="AAAA3.B3", relacao_troca_2="1")])
+
+
+def test_asset_without_a_series_at_the_exit_is_refused():
+    with pytest.raises(ValueError, match="nenhuma série com pregão na saída"):
+        exits([dict(company_id="Z", tipo="troca", relacao_troca=1.0, simbolo_incorporadora="ZZZZ3.B3")])
+
+
+def test_versioned_registry_is_complete_except_the_fills_on_the_pc():
+    """The registry of the 65 windows (E1, 13/12/2026): 58 rows; the rows the rule would refuse before a price are only the two fills that
+    wait for the PC (Biosev's PTAX, the code of Mosaico's subscription warrant). When the PC fills them, this list becomes empty."""
+    from marketdata.services.return_rules import REGISTRY, registry_pending
+    from marketdata.utils.paths import localizar
+    reg = pl.read_csv(localizar(REGISTRY), infer_schema=False)
+    assert reg.height == 58 and reg["sha256"].str.len_chars().eq(64).all()
+    pending = registry_pending(reg)
+    assert dict(zip(pending["company_id"], pending["pendencia"])) == {
+        "BR_CVM_022845": "Valor em USD sem câmbio documentado", "BR_CVM_025470": "Ativo recebido sem relação de troca ou sem símbolo"}

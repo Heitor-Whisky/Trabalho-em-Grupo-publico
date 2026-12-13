@@ -1,0 +1,32 @@
+# Registro da saída da bolsa (B1, decisões E1 de 13/12/2026)
+
+`registro_deslistagem.csv` é o registro que `marketdata.services.return_rules.delisting_corrections` lê (`return_rules.REGISTRY`). São 58 linhas das 65 janelas da [fila de 08/12/2026](../../audits/deslistagem_20261208/LEIA_ME.md). As outras 7 janelas não são saída: ATOM3 mudou de código para FICT3, e seis `confirmar_saida` continuam negociando. Os documentos foram levantados no PC em 13/12/2026 (`versionado/audits/fase_e_20261213/pc/parte_e1` no branch `claude/fase-e-medicoes-20261213`, PDFs em `C:/motor_execucoes/deslistagem_docs_20261213`). `decisoes_e1.csv` traz, por janela, o trecho do documento, as alternativas e as datas.
+
+## Colunas
+
+As de `REGISTRY_COLUMNS`, mais as opcionais de `OPTIONAL_COLUMNS`:
+
+- `tipo`:
+  - `dinheiro`: OPA ou resgate em dinheiro.
+  - `dinheiro_alternativo`: o padrão da saída é um ativo sem cotação na B3, e vale a alternativa em dinheiro documentada (decisão 3).
+  - `troca`: ações da incorporadora, com ou sem parte em dinheiro.
+  - `sem_valor`: o último negócio, marcado.
+  - `sem_documento`: NA com causa.
+- `valor_dinheiro`: o dinheiro por ação, na escala do último fechamento. Numa troca, é a parte em dinheiro, que a regra soma às ações (decisão 1).
+- `relacao_troca` e `simbolo_incorporadora`: o primeiro ativo recebido. `relacao_troca_2` e `simbolo_incorporadora_2`: o segundo, quando houver (decisão 4).
+- `moeda`, `cambio_brl` e `cambio_documento`: um valor em outra moeda (padrão BRL) precisa da taxa em reais e do documento dela.
+
+## Como a regra avalia a troca
+
+Cada ativo recebido vale a relação de troca vezes o fechamento no primeiro pregão dele no último dia da companhia ou depois (decisão 2: ação nova que só estreia no pregão seguinte), vezes o retorno total dele até a saída da janela. Uma troca de código da incorporadora dentro da janela é seguida pela linhagem da série B3 (`source_ticker`). O dinheiro fica parado até a saída da janela, sem juros.
+
+## Pendências (preencher no PC)
+
+`return_rules.registry_pending` lista o que falta, e o teste `test_versioned_registry_is_complete_except_the_fills_on_the_pc` exige exatamente estas duas:
+
+- **Biosev (BR_CVM_022845):** a opção de venda era de US$ 2,00. Falta a PTAX de venda do último pregão (14/05/2021), do Banco Central, em `cambio_brl` e `cambio_documento`.
+- **Mosaico (BR_CVM_025470):** falta o código B3 do bônus de subscrição do PAN recebido na troca (`simbolo_incorporadora_2`; `relacao_troca_2` = 1).
+
+## Medição
+
+`versionado/audits/fase_e_20261213/e1_regra/medir_saida.py` roda a regra contra o último fechamento, com a COTAHIST. Com as séries da rodada, roda também nas janelas da formação.
