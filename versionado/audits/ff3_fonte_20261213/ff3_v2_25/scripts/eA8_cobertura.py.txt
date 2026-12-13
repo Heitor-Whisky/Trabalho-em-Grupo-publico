@@ -1,0 +1,92 @@
+"""eA8: COBERTURA por empresa e ano (calendário), com denominadores derivados do INVENTÁRIO (eA2), não das observações já recuperadas.
+
+Colunas por empresa-ano:
+  negociacoes_inventario / negociacoes_base_mestre   — dias-ticker de ação/unit (def. 1);
+  empresa_meses_negociados; intervalos_calculaveis (def. 2); intervalos_com_retorno_mensal (painel amplo, alguma cadeia da empresa); cobertura_intervalos;
+  eventos_detectados   — inícios de marca ex na COTAHIST (letras B, G, X, D, J, R) em ações/units da empresa; marcas S (subscrição) contadas à parte (def. 7: valor do direito não entra);
+  eventos_verificados  — desses, os dias em que o retorno foi calculado sem pendência (provento registrado/evento aplicado; sem 'provento_nao_registrado', 'evento sem razão', 'marca X');
+  meses_na_subamostra_2x3 — empresa-meses na variante principal das carteiras (exigências contábeis e de capitalização aplicadas só aí); fracao_meses_negociados_na_2x3.
+Meses de convenção (sem negociação com retorno 0 na etapa 2x3) contam ZERO na cobertura.
+Saídas (dados/): cobertura_empresa_ano, cobertura_ano
+"""
+import polars as pl
+
+from comum import Etapa
+
+INI, FIM = "2011-07", "2026-06"
+
+
+def main():
+    with Etapa(__file__) as E:
+        inv = E.ler_dado("inventario_negociacoes_dia").filter(pl.col("na_janela"), pl.col("negociacao_identificada"), ~pl.col("linha_duplicada_outro_bdi")).with_columns(pl.col("ano_mes").str.slice(0, 4).alias("ano"))
+        bm = E.ler_dado("base_mestre_diaria", columns=["ticker", "data"]).with_columns(pl.lit(True).alias("_bm"))
+        inv = inv.join(bm, on=["ticker", "data"], how="left")
+        a = inv.group_by("company_id", "ano").agg(pl.len().alias("negociacoes_inventario"), pl.col("_bm").fill_null(False).sort().sum().alias("negociacoes_base_mestre"),
+                                                pl.col("ano_mes").n_unique().alias("empresa_meses_negociados"))
+        # v2.8 (R5): derivado da tabela única cobertura_empresa_mes (efetivo = classe representativa)
+        lac = E.ler_dado("cobertura_empresa_mes").with_columns(pl.col("ano_mes").str.slice(0, 4).alias("ano"))
+        b = lac.group_by("company_id", "ano").agg(pl.col("intervalo_calculavel").sort().sum().alias("intervalos_calculaveis"),
+                                                (pl.col("intervalo_calculavel") & pl.col("utilizado_principal_representante")).sort().sum().alias("intervalos_com_retorno_mensal"),
+                                                (pl.col("intervalo_calculavel") & pl.col("utilizado_com_complemento")).sort().sum().alias("intervalos_com_retorno_ou_complemento"),
+                                                pl.col("utilizado_principal_representante").sort().sum().alias("meses_com_retorno_mensal"),
+                                                (pl.col("situacao") == "6_so_parcial_ou_plurimensal").sort().sum().alias("meses_so_parcial_ou_plurimensal"),
+                                                (pl.col("situacao") == "8_negociado_retorno_pendente").sort().sum().alias("meses_negociados_retorno_pendente"))
+        rd = E.ler_dado("retorno_diario", columns=["instrumento_id", "company_id", "data", "marca_ex", "marca_ret", "ret_patrimonio"]).sort("instrumento_id", "data")
+        rd = rd.filter(pl.col("data").dt.strftime("%Y-%m") >= INI, pl.col("data").dt.strftime("%Y-%m") <= FIM)
+        mk = pl.col("marca_ex").fill_null("")
+        rd = rd.with_columns((mk.str.contains("[BGXDJR]") & ~mk.shift(1).over("instrumento_id").fill_null("").str.contains("[BGXDJR]")).alias("_evento"),
+                             (mk.str.contains("S") & ~mk.shift(1).over("instrumento_id").fill_null("").str.contains("S")).alias("_subscr"), pl.col("data").dt.strftime("%Y").alias("ano"))
+        pend = pl.col("marca_ret").is_in(["provento_nao_registrado", "evento_acoes_comprovado_sem_razao", "marca_X_nao_interpretada", "marca_X_nao_interpretada_com_salto", "provento_maior_que_preco"])
+        c = rd.group_by("company_id", "ano").agg(pl.col("_evento").sort().sum().alias("eventos_detectados"), (pl.col("_evento") & ~pend & pl.col("ret_patrimonio").is_not_null()).sort().sum().alias("eventos_verificados"),
+                                               pl.col("_subscr").sort().sum().alias("subscricoes_detectadas_valor_nao_incorporado"))
+        p = E.ler_dado("ff3_painel_acoes").filter(pl.col("portfolio_principal").is_not_null(), pl.col("ano_mes") >= INI, pl.col("ano_mes") <= FIM)
+        d = p.select("company_id", "ano_mes").unique().with_columns(pl.col("ano_mes").str.slice(0, 4).alias("ano")).group_by("company_id", "ano").agg(pl.len().alias("meses_na_subamostra_2x3"))
+        out = a.join(b, on=["company_id", "ano"], how="full", coalesce=True).join(c, on=["company_id", "ano"], how="left").join(d, on=["company_id", "ano"], how="left")
+        out = out.with_columns(*[pl.col(x).fill_null(0) for x in ("negociacoes_inventario", "negociacoes_base_mestre", "empresa_meses_negociados", "intervalos_calculaveis", "intervalos_com_retorno_mensal",
+                                                                    "intervalos_com_retorno_ou_complemento", "eventos_detectados", "eventos_verificados", "meses_na_subamostra_2x3", "subscricoes_detectadas_valor_nao_incorporado")])
+        out = out.filter((pl.col("negociacoes_inventario") > 0) | (pl.col("meses_com_retorno_mensal").fill_null(0) > 0))
+        out = out.with_columns((pl.col("negociacoes_base_mestre") / pl.col("negociacoes_inventario")).alias("cobertura_negociacoes"),
+                               (pl.col("intervalos_com_retorno_mensal") / pl.col("intervalos_calculaveis")).alias("cobertura_intervalos"),
+                               (pl.col("eventos_verificados") / pl.col("eventos_detectados")).alias("cobertura_eventos"),
+                               (pl.col("meses_na_subamostra_2x3") / pl.col("empresa_meses_negociados")).alias("fracao_meses_negociados_na_2x3"))
+        emp = E.ler_v2("empresas_v2").select("company_id", "company_name")
+        out = out.join(emp, on="company_id", how="left").sort("company_id", "ano")
+        E.gravar(out, "cobertura_empresa_ano")
+        soma = ["negociacoes_inventario", "negociacoes_base_mestre", "empresa_meses_negociados", "intervalos_calculaveis", "intervalos_com_retorno_mensal", "intervalos_com_retorno_ou_complemento", "eventos_detectados", "eventos_verificados",
+                "meses_na_subamostra_2x3", "subscricoes_detectadas_valor_nao_incorporado"]
+        ano = out.group_by("ano").agg(pl.col("company_id").n_unique().alias("empresas"), *[pl.col(x).sort().sum() for x in soma]).sort("ano")
+        ano = ano.with_columns((pl.col("negociacoes_base_mestre") / pl.col("negociacoes_inventario")).alias("cobertura_negociacoes"),
+                               (pl.col("intervalos_com_retorno_mensal") / pl.col("intervalos_calculaveis")).alias("cobertura_intervalos"),
+                               (pl.col("eventos_verificados") / pl.col("eventos_detectados")).alias("cobertura_eventos"),
+                               (pl.col("meses_na_subamostra_2x3") / pl.col("empresa_meses_negociados")).alias("fracao_meses_negociados_na_2x3"))
+        E.gravar(ano, "cobertura_ano")
+        # v2.11 (PLANO_V2_11.md, T6.2): cobertura por CONTAGEM e por EXPOSIÇÃO, em categorias que não se sobrepõem (situação da empresa-mês; a 1 dividida pela verificação).
+        # Exposição = valor de mercado documental da empresa no fim do mês anterior (capitalizacao_documental, finalidade mensal); sem ele, conta em 'exposição desconhecida' (nunca zero)
+        cem = E.ler_dado("cobertura_empresa_mes").filter(pl.col("ano_mes") >= INI, pl.col("ano_mes") <= FIM, ~pl.col("situacao").is_in(["pre_listagem", "pos_encerramento"]))
+        cem = cem.with_columns(pl.when(pl.col("situacao") == "1_principal_representante").then(
+            pl.when(pl.col("retorno_patrimonial_verificado_representante").fill_null(False)).then(pl.lit("1a_principal_representante_verificado"))
+            .otherwise(pl.lit("1b_principal_representante_nao_verificado"))).otherwise(pl.col("situacao")).alias("categoria"),
+            pl.col("ano_mes").str.to_date("%Y-%m").dt.offset_by("-1mo").dt.strftime("%Y-%m").alias("_m_ant"))
+        me = E.ler_dado("capitalizacao_documental", columns=["company_id", "ano_mes", "finalidade", "me_documental"]).filter(pl.col("finalidade") == "mensal").select(
+            "company_id", pl.col("ano_mes").alias("_m_ant"), "me_documental")
+        # quantidade documental implausível (erro de unidade do FRE, ex.: FCA 2016–2018 com 2,1e14 ações): valor de mercado de UMA empresa maior que metade da soma de TODAS no mês.
+        # Regra declarada para a tabela de exposição; a empresa-mês continua contada, com exposição à parte (a quantidade fica como pendência em quantidades_implausiveis)
+        tot = me.group_by("_m_ant").agg(pl.col("me_documental").sort().sum().alias("_tot"))
+        me = me.join(tot, on="_m_ant", how="left").with_columns((pl.col("me_documental") > 0.5 * pl.col("_tot")).fill_null(False).alias("me_implausivel")).drop("_tot")
+        E.gravar(me.filter(pl.col("me_implausivel")).rename({"_m_ant": "ano_mes"}).sort("company_id", "ano_mes"), "quantidades_implausiveis")
+        cem = cem.join(me, on=["company_id", "_m_ant"], how="left").with_columns(pl.col("me_implausivel").fill_null(False))
+        assert cem.select(pl.struct("company_id", "ano_mes").is_duplicated().sum()).item() == 0, "categorias sobrepostas"
+        ok_me = pl.col("me_documental").is_not_null() & ~pl.col("me_implausivel")
+        ce = cem.group_by("categoria").agg(pl.len().alias("empresa_meses"), ok_me.sort().sum().alias("empresa_meses_com_exposicao"),
+                                           pl.col("me_documental").filter(ok_me).sort().sum().alias("exposicao_rs"), pl.col("me_documental").is_null().sort().sum().alias("empresa_meses_exposicao_desconhecida"),
+                                           pl.col("me_implausivel").sort().sum().alias("empresa_meses_exposicao_implausivel"))
+        # v2.12: total com ordem fixa (a ordem das linhas do group_by não é determinística; a soma em ponto flutuante variava no último algarismo entre rodadas)
+        ce = ce.sort("categoria").with_columns((pl.col("empresa_meses") / pl.col("empresa_meses").sort().sum()).alias("fracao_contagem"),
+                                               (pl.col("exposicao_rs") / pl.col("exposicao_rs").sort().sum()).alias("fracao_exposicao_conhecida"))
+        E.gravar(ce, "cobertura_contagem_exposicao")
+        with pl.Config(tbl_rows=20, tbl_width_chars=240, tbl_cols=16):
+            print(ano.select("ano", "empresas", "empresa_meses_negociados", "intervalos_calculaveis", "cobertura_negociacoes", "cobertura_intervalos", "eventos_detectados", "cobertura_eventos", "fracao_meses_negociados_na_2x3"))
+
+
+if __name__ == "__main__":
+    main()

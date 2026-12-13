@@ -1,0 +1,66 @@
+"""Compara duas rodadas completas (manifestos): hash dos bytes e hash do CONTEÚDO de cada saída registrada (dados/, saida/, logs/, fontes/ gerados).
+v2.7 (item 6): toda saída tem hash de conteúdo (comum.hash_conteudo / hash_conteudo_bytes: parquet e csv pela tabela, xlsx pelos valores das células, json canônico sem as
+chaves voláteis declaradas, md pelo texto). Diferença só de bytes com conteúdo igual BIT A BIT (sha256_conteudo_exato) = diferença de METADADOS (ordem das linhas,
+pacote), listada com a justificativa do tipo de arquivo; igualdade só a 12 algarismos significativos é listada à parte e não é chamada de metadado.
+Uso: python comparar_rodadas.py logs/manifest_limpa1.json manifest.json  -> grava logs/reproducao_duas_rodadas.json
+"""
+import json
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parents[1]
+JUSTIFICATIVA = {
+    ".parquet": "ordem física das linhas; tabela idêntica bit a bit",
+    ".csv": "ordem das linhas; tabela idêntica",
+    ".xlsx": "pacote do Excel (datas de criação/modificação, propriedades do documento, compressão); valores das células idênticos",
+    ".json": "chaves voláteis declaradas em comum.JSON_VOLATEIS (datas, tempos, run_id); demais chaves idênticas",
+    ".md": "fins de linha ou espaços finais; texto idêntico",
+}
+
+
+def main():
+    a = json.loads((BASE / sys.argv[1]).read_text("utf8"))
+    b = json.loads((BASE / sys.argv[2]).read_text("utf8"))
+    linhas, so_em_uma = [], []
+    for etapa in sorted(set(a) | set(b)):
+        sa, sb = a.get(etapa, {}).get("saidas", {}), b.get(etapa, {}).get("saidas", {})
+        for rel in sorted(set(sa) | set(sb)):
+            x, o = sa.get(rel), sb.get(rel)
+            if x is None or o is None:
+                so_em_uma.append({"etapa": etapa, "saida": rel, "na_rodada_1": x is not None, "na_rodada_2": o is not None})
+                continue
+            bi = x["sha256"] == o["sha256"]
+            hx, ho = x.get("sha256_conteudo"), o.get("sha256_conteudo")
+            ci = (hx == ho) if (hx and ho) else None
+            suf = Path(rel).suffix.lower()
+            ex = (x.get("sha256_conteudo_exato") == o.get("sha256_conteudo_exato")) if (x.get("sha256_conteudo_exato") and o.get("sha256_conteudo_exato")) else None
+            just = ""
+            if (not bi) and ci is True:
+                just = JUSTIFICATIVA.get(suf, "") if ex is not False else ("valores iguais a 12 algarismos significativos, NÃO bit a bit (diferença de arredondamento em ponto "
+                                                                           "flutuante); não é só metadado")
+            linhas.append({"etapa": etapa, "saida": rel, "tipo": suf, "bytes_iguais": bi, "conteudo_igual": ci, "conteudo_exato_igual": ex,
+                           "diferenca_de_metadados": (not bi) and ci is True and ex is not False, "justificativa": just})
+    n = len(linhas)
+    por_tipo = {}
+    for l in linhas:
+        t = por_tipo.setdefault(l["tipo"], {"saidas": 0, "bytes_iguais": 0, "conteudo_igual": 0, "conteudo_diferente": 0, "sem_hash_de_conteudo": 0, "so_metadados": 0})
+        t["saidas"] += 1
+        t["bytes_iguais"] += l["bytes_iguais"]
+        t["conteudo_igual"] += l["conteudo_igual"] is True
+        t["conteudo_diferente"] += l["conteudo_igual"] is False
+        t["sem_hash_de_conteudo"] += l["conteudo_igual"] is None
+        t["so_metadados"] += l["diferenca_de_metadados"]
+    res = {"rodada_1": sys.argv[1], "rodada_2": sys.argv[2], "saidas_comparadas": n, "bytes_iguais": sum(l["bytes_iguais"] for l in linhas),
+           "conteudo_igual": sum(l["conteudo_igual"] is True for l in linhas), "conteudo_diferente": sum(l["conteudo_igual"] is False for l in linhas),
+           "sem_hash_de_conteudo": sum(l["conteudo_igual"] is None for l in linhas), "so_em_uma_rodada": so_em_uma, "por_tipo": por_tipo,
+           "diferencas_de_conteudo": [l for l in linhas if l["conteudo_igual"] is False],
+           "sem_hash": [l for l in linhas if l["conteudo_igual"] is None],
+           "diferencas_so_de_metadados": [l for l in linhas if l["diferenca_de_metadados"]],
+           "iguais_a_12_algarismos_mas_nao_bit_a_bit": [l for l in linhas if l["conteudo_igual"] is True and l["conteudo_exato_igual"] is False], "detalhe": linhas}
+    (BASE / "logs" / "reproducao_duas_rodadas.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf8")
+    print({k: v for k, v in res.items() if k not in ("detalhe", "diferencas_so_de_metadados")})
+    print("diferenças só de metadados:", [(l["saida"], l["justificativa"]) for l in res["diferencas_so_de_metadados"]])
+
+
+if __name__ == "__main__":
+    main()

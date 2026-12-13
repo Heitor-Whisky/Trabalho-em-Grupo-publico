@@ -1,0 +1,28 @@
+ticker,data,resultado,conferencia,segmentos,encontrados,nota
+AALR3,2025-03-27,nao_localizado,sem_documento,0,0,
+ADHM3,2019-12-19,nao_localizado,sem_documento,0,0,
+AESB3,2024-10-28,sem_evento,conferido,1,1,
+AVLL3,2023-04-05,sem_evento,conferido,2,2,
+AZEV3,2020-12-28,sem_evento,nao_conferido,2,0,documento sem camada de texto ou trecho transcrito
+CASH3,2025-05-19,sem_evento,conferido,1,1,
+CBEE3,2024-12-23,sem_evento,conferido,1,1,
+CTNM3,2013-03-28,nao_localizado,sem_documento,0,0,
+ENMT3,2016-01-22,sem_evento,nao_conferido,8,4,segmento não encontrado no documento
+ENMT3,2018-04-06,sem_evento,nao_conferido,2,1,segmento não encontrado no documento
+GFSA3,2020-03-18,nao_localizado,sem_documento,0,0,
+GOLL4,2017-05-18,sem_evento,conferido,8,8,
+IFCM3,2024-12-16,sem_evento,conferido,1,1,
+JFEN3,2024-11-22,confirma,conferido,2,2,
+MDNE3,2026-01-02,sem_evento,conferido,3,3,
+NEOE3,2020-03-12,sem_evento,conferido,8,8,
+ONCO3,2024-08-14,sem_evento,conferido,1,1,
+PATI3,2014-01-09,nao_localizado,sem_documento,0,0,
+RCSL4,2017-01-19,sem_evento,nao_conferido,2,1,segmento não encontrado no documento
+RPMG3,2019-07-12,sem_evento,conferido,2,2,
+SEQL3,2024-05-31,diverge,conferido,2,2,
+SHOW3,2025-05-28,confirma,conferido,2,2,
+SJOS4,2017-02-03,sem_evento,conferido,8,8,
+TOYB3,2015-08-27,diverge,conferido,3,3,
+TOYB4,2015-08-26,diverge,conferido,3,3,
+UGPA3,2011-08-05,diverge,conferido,3,3,
+VIVR3,2023-06-12,confirma,conferido,2,2,

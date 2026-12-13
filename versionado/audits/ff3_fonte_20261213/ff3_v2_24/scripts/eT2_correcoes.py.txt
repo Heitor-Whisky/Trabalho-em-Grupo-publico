@@ -1,0 +1,452 @@
+"""eT2 (v2.14, PLANO_V2_14.md, blocos C e I; v2.15, PLANO_V2_15.md, itens 2 e 6, DECLARACOES_V2_15.md D13): correções de capitalização da versão e isolamento do seu efeito.
+
+1) correcoes_capitalizacao_<TAG>: uma linha por empresa (entidade das ações) e mês em que a quantidade em circulação (ON+PN), a existência do valor de mercado ou a entidade
+   diferem da versão anterior, com fonte, documento, publicação e vigência, quantidade anterior e corrigida, e o impacto nos pesos, na classificação e no retorno da carteira.
+   Origem (coluna origem_correcao), atribuída pela âncora da versão atual, nesta ordem: lote curado da versão (D15), espécies trocadas no documento (D16), capa líquida de
+   tesouraria (D14), base do quadro 17.1 do FRE (D10), reorganização (D8: âncora sintética anterior abandonada ou fluxo de incorporação nos 12 meses seguintes), preço da única
+   preferencial negociada (D11); depois, pela âncora da versão ANTERIOR quando ela é um documento movido pela versão atual (sufixo _ancora_anterior: D10, D14, D16);
+   as demais diferenças ficam como 'outra_mudanca_da_versao' (não atribuídas).
+   v2.16 (D19): cada linha recebe status_evidencia (documentada, inferida_por_reconciliacao, pendente) e justificativa_status; o resumo separa posições-mês com carteira
+   alterada de empresa-anos reclassificados (D22); origens novas: composicao_documental_D17 e incorporacao_identificada_D18.
+2) isolamento_correcoes_<TAG> (D13): COMPARAÇÃO COM VERSÕES HÍBRIDAS (aproximada e não aditiva): para cada grupo de origem, as seis carteiras VW (variante principal, mesma regra do e07: retorno conhecido, posição ativa, peso conhecido)
+   são refeitas com os pesos da versão anterior nas posições do grupo (empresa e mês corrigidos; e, nos anos de formação em que a empresa do grupo mudou de carteira, as posições
+   da versão anterior) e os da versão atual nas demais. Efeito do grupo = retorno da versão atual − retorno refeito. É aproximado e não aditivo quando grupos se sobrepõem.
+   isolamento_correcoes_<TAG>_fatores: o mesmo efeito em SMB e HML montados das seis carteiras (diagnóstico).
+v2.17 (DECLARACOES_V2_17.md, D29): o inventário liga cada posição da 2x3 (mês da carteira na janela) ao registro de capitalização do MÊS DO PESO (empresa_mes_anterior,
+mes_anterior) sem filtrar a capitalização pela janela (jun/2011 entra para as posições de jul/2011) e traz as uniões de posições afetadas (todas as regras; só inferidas; só
+documentadas) sem dupla contagem; na_janela das correções passa a ser o mês da carteira (o mês da capitalização quando não há posição).
+Saídas (dados/): correcoes_capitalizacao_<TAG>, correcoes_capitalizacao_<TAG>_resumo, isolamento_correcoes_<TAG>, isolamento_correcoes_<TAG>_fatores, inventario_correcoes_<TAG>
+"""
+import polars as pl
+
+import comum as C
+from comum import Etapa
+from versao import TAG as _TAG
+
+PORTS = ["S/L", "S/M", "S/H", "B/L", "B/M", "B/H"]
+FLAGS = ["capa_liquida_de_tesouraria_ON", "capa_liquida_de_tesouraria_PN", "especies_trocadas_no_documento_ON", "especies_trocadas_no_documento_PN",
+         "tesouraria_origem_compatibilizada_ON", "tesouraria_origem_compatibilizada_PN", "tesouraria_indeterminada_ON", "tesouraria_indeterminada_PN",   # v2.21 (D55)
+         "preco_da_unica_preferencial_negociada"]
+
+
+def vw(p):
+    """retorno VW por carteira e mês pela regra do e07 (variante principal)."""
+    enc = pl.col("status_mes").is_in(["posicao_encerrada_sem_destino_documentado", "posicao_encerrada_destino_documentado_sem_valor_observavel"])
+    ok = ~enc & pl.col("ret_m_patrimonio").is_not_null() & pl.col("w").is_not_null()
+    return p.filter(pl.col("portfolio_principal").is_not_null()).group_by("ano_mes", "portfolio_principal").agg(
+        ((pl.col("ret_m_patrimonio") * pl.col("w")).filter(ok).sort().sum() / pl.col("w").filter(ok).sort().sum()).alias("ret_vw"))
+
+
+def fatores(r):
+    w = r.pivot(on="portfolio_principal", index="ano_mes", values="ret_vw")
+    for c in PORTS:
+        if c not in w.columns:
+            w = w.with_columns(pl.lit(None, pl.Float64).alias(c))
+    return w.select("ano_mes", ((pl.col("S/L") + pl.col("S/M") + pl.col("S/H")) / 3 - (pl.col("B/L") + pl.col("B/M") + pl.col("B/H")) / 3).alias("SMB"),
+                    ((pl.col("S/H") + pl.col("B/H")) / 2 - (pl.col("S/L") + pl.col("B/L")) / 2).alias("HML"))
+
+
+def main():
+    with Etapa(__file__) as E:
+        nv0 = E.ler_dado("capitalizacao_documental").filter(pl.col("finalidade") == "mensal")
+        for f in FLAGS:
+            if f not in nv0.columns:
+                nv0 = nv0.with_columns(pl.lit(False).alias(f))
+        nv = nv0.select("company_id", "E", "ano_mes", "finalidade", "doc_ON", "doc_PN", "tipo_doc_ON", "tipo_doc_PN", "base_documento_ON", "base_documento_PN", "circ_ON", "circ_PN",
+                        "estado_ON", "estado_PN", "me_documental", "pub_ON", "pub_PN", "ref_efetiva_ON", "ref_efetiva_PN", "tes_doc_ON", "tes_doc_PN", "tes_ref_ON", "tes_ref_PN", *FLAGS)
+        an = E.ler_anterior("capitalizacao_documental", columns=["company_id", "E", "ano_mes", "finalidade", "doc_ON", "doc_PN", "circ_ON", "circ_PN", "me_documental",
+                                                                 "tes_doc_ON", "tes_doc_PN", "tes_ref_ON", "tes_ref_PN"]).filter(
+            pl.col("finalidade") == "mensal")
+        j = nv.join(an, on=["company_id", "ano_mes", "finalidade"], how="left", suffix="_ant")
+        q = lambda s: pl.col(f"circ_ON{s}").fill_null(0) + pl.col(f"circ_PN{s}").fill_null(0)
+        j = j.with_columns(q("").alias("quantidade_corrigida"), q("_ant").alias("quantidade_anterior"))
+        dif = ((pl.col("quantidade_corrigida") - pl.col("quantidade_anterior")).abs() > pl.max_horizontal(pl.lit(1000.0), 0.002 * pl.col("quantidade_anterior").abs())) \
+            | (pl.col("me_documental").is_null() != pl.col("me_documental_ant").is_null()) | (pl.col("E") != pl.col("E_ant")).fill_null(False) \
+            | pl.when((pl.col("me_documental") > 0) & (pl.col("me_documental_ant") > 0)).then((pl.col("me_documental") / pl.col("me_documental_ant")).log().abs() > 0.002).otherwise(False)
+        j = j.filter(dif)
+        # v2.17 (desvio do aceite): versão sem lote de quantidades próprio -> lote vazio (nenhuma correção atribuída a ele)
+        arq_lote = C.FONTES / f"recuperacoes_{_TAG.rstrip('_')}" / "quantidades" / f"quantidades_documentais_{_TAG.rstrip('_')}.csv"
+        lote0 = E.ler_csv(arq_lote, infer_schema_length=0) if arq_lote.exists() else pl.DataFrame(
+            schema={c_: pl.String for c_ in ("company_id", "doc_id", "caso", "data_pub", "data_ref", "caminho_local", "sha256")})
+        lote = lote0.select(
+            pl.col("company_id").alias("E"), pl.col("doc_id").alias("_doc"), "caso", pl.col("data_pub").alias("lote_data_pub"), pl.col("data_ref").alias("lote_vigencia"),
+            pl.col("caminho_local").alias("lote_documento"), pl.col("sha256").alias("lote_sha256")).unique(["E", "_doc"])
+        j = j.join(lote.rename({"_doc": "doc_ON"}), on=["E", "doc_ON"], how="left")
+        lpn = lote.rename({"_doc": "doc_PN", "caso": "caso_PN"}).select("E", "doc_PN", "caso_PN")
+        j = j.join(lpn, on=["E", "doc_PN"], how="left").with_columns(pl.coalesce("caso", "caso_PN").alias("caso")).drop("caso_PN")
+        # reorganização (D8): âncora sintética da versão anterior abandonada, ou fluxo de incorporação da entidade nos 12 meses seguintes ao primeiro pregão da sucessora
+        # (incorporação por empresa existente: o capital anterior da sucessora, que a C1 descartava, volta a valer desde o mês da operação)
+        fi_all = E.ler_dado("reorganizacoes_fluxos_incorporacao")
+        fi = pl.concat([
+            fi_all.filter(pl.col("delta").is_not_null()).select(pl.col("entidade_nova").alias("E"), pl.col("data").alias("_d"), "situacao"),
+            E.ler_dado("reorganizacoes_tipos").filter(pl.col("tipo_reorganizacao") == "incorporacao_por_empresa_existente").select(
+                pl.col("entidade_nova").alias("E"), pl.col("ultimo_pregao_antigo").alias("_d"), pl.lit("capital_anterior_preservado").alias("situacao"))]).select(
+            "E", "situacao", pl.col("_d").dt.offset_by("-1mo").dt.strftime("%Y-%m").alias("_ini"), pl.col("_d").dt.offset_by("12mo").dt.strftime("%Y-%m").alias("_fim"))
+        reorg_keys = j.select("E", "ano_mes").join(fi, on="E", how="inner").filter(pl.col("ano_mes").is_between(pl.col("_ini"), pl.col("_fim"))).group_by("E", "ano_mes").agg(
+            pl.col("situacao").str.starts_with("identificado").any().alias("_d18"),
+            pl.col("situacao").is_in(["fluxo_conciliado_com_documento_seguinte"]).any().alias("_d8_concil"),
+            pl.col("situacao").str.starts_with("fluxo_k_vezes").any().alias("_d8_limite")).with_columns(pl.lit(True).alias("_fl_inc"))
+        j = j.join(reorg_keys, on=["E", "ano_mes"], how="left")
+        base_ = lambda s: pl.col("base_documento_ON").str.contains(s).fill_null(False) | pl.col("base_documento_PN").str.contains(s).fill_null(False)
+        # atribuição indireta: a âncora da versão anterior é um documento que a versão atual moveu (D10: base; D14: capa; D16: espécies; D15: lote) e por isso deixou de ancorar
+        emq = E.ler_dado("acoes_docs_emitidas", columns=["company_id", "doc_id", "base_do_documento"])
+        mov = pl.concat([
+            emq.filter(pl.col("base_do_documento").is_in(["fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3"])).select(
+                pl.col("company_id").alias("E"), "doc_id", pl.lit("fre_quadro_17_1_D10").alias("_ind")),
+            E.ler_dado("capa_liquida_de_tesouraria").select(pl.col("company_id").alias("E"), "doc_id", pl.lit("capa_liquida_de_tesouraria_D14").alias("_ind")),
+            E.ler_dado("especies_trocadas_no_documento").select(pl.col("company_id").alias("E"), "doc_id", pl.lit("especies_trocadas_D16").alias("_ind")),
+            # v2.18 (D35): documento com base pós-evento antecipada que a versão anterior projetava pelo evento (e por isso descartava os seguintes)
+            emq.filter(pl.col("base_do_documento") == "pos_evento_antecipado_confirmado").select(pl.col("company_id").alias("E"), "doc_id", pl.lit("base_pos_evento_D35").alias("_ind")),
+            # v2.20 (D52): capa defasada que a versão anterior tomava pelo número da capa (a âncora muda porque o documento passa à base pré-evento)
+            emq.filter(pl.col("base_do_documento") == "pre_evento_capa_defasada").select(pl.col("company_id").alias("E"), "doc_id", pl.lit("capa_defasada_D52").alias("_ind"))
+        ]).unique(["E", "doc_id"])
+        # v2.18 (D36): documentos contestados por leitura (a D14 deixou de valer; tesouraria vigente lida)
+        ct_ = C.contestados_por_leitura(E)
+        cont_ = pl.DataFrame([{"E": c_, "_dc": d_} for (c_, d_, _r, _e) in sorted(ct_)], schema={"E": pl.String, "_dc": pl.String}).unique()
+        j = j.with_columns((pl.struct("E", "doc_ON").is_in(cont_.rename({"_dc": "doc_ON"}).to_struct().implode()).fill_null(False)
+                            | pl.struct("E", "tes_doc_ON").is_in(cont_.rename({"_dc": "tes_doc_ON"}).to_struct().implode()).fill_null(False)).alias("_cont_on"),
+                           (pl.struct("E", "doc_PN").is_in(cont_.rename({"_dc": "doc_PN"}).to_struct().implode()).fill_null(False)
+                            | pl.struct("E", "tes_doc_PN").is_in(cont_.rename({"_dc": "tes_doc_PN"}).to_struct().implode()).fill_null(False)).alias("_cont_pn"))
+        # v2.18 (D33): nova holding das trocas S4 na regra C1 — meses da sucessora até 200 dias depois da reorganização
+        dec33 = E.ler_dado("trocas_por_ativos_listados_decisao").filter(pl.col("decisao") == "nova_holding_regra_C1")
+        ins33 = E.ler_dado("instrumentos").select(pl.col("instrumento_id").alias("instr_destino"), pl.col("entidade_acoes").alias("E"))
+        c1_ = dec33.join(ins33, on="instr_destino", how="inner").select("E", pl.col("ultimo_pregao_antigo").dt.strftime("%Y-%m").alias("_i33"),
+                                                                        pl.col("ultimo_pregao_antigo").dt.offset_by("200d").dt.strftime("%Y-%m").alias("_f33")).unique()
+        j = j.join(c1_.group_by("E").agg(pl.col("_i33").min(), pl.col("_f33").max()), on="E", how="left").with_columns(
+            pl.col("ano_mes").is_between(pl.col("_i33"), pl.col("_f33")).fill_null(False).alias("_c1_33")).drop("_i33", "_f33")
+        # v2.18 (D39): versões 1 dos FRE (lote v218 conferido): a âncora (ou a tesouraria) atual é uma versão 1, ou a âncora anterior era a versão final de um FRE do lote
+        f39_ = C.FONTES / "recuperacoes_v218" / "fre_versoes" / "fre_versoes_v218.csv"
+        if f39_.exists():
+            cf39_ = set(E.ler_csv(f39_.parent / "conferencia_trechos_v218.csv", infer_schema_length=0).filter(pl.col("conferencia") == "conferido")["caso"].to_list())
+            l39_ = E.ler_csv(f39_, infer_schema_length=0).filter(pl.col("caso").is_in(list(cf39_)))
+        else:
+            l39_ = pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "doc_id_base": pl.String})
+        v1_ = l39_.select(pl.col("company_id").alias("E"), pl.col("doc_id").alias("_d")).unique()
+        vb_ = l39_.select(pl.col("company_id").alias("E"), pl.col("doc_id_base").alias("_d")).unique()
+        em_ = lambda c_, t_: pl.struct("E", c_).is_in(t_.rename({"_d": c_}).to_struct().implode()).fill_null(False)
+        j = j.with_columns((em_("doc_ON", v1_) | em_("doc_PN", v1_) | em_("tes_doc_ON", v1_) | em_("tes_doc_PN", v1_) | em_("doc_ON_ant", vb_) | em_("doc_PN_ant", vb_)).alias("_v39"))
+        # v2.18 (D40): aumento seguido de evento levado na base posterior ao evento (tabela do e04): do mês do aumento ao mês do documento seguinte
+        d40_ = E.ler_dado("fluxos_base_posterior_ao_evento")
+        e40_ = d40_.join(E.ler_dado("capitalizacao_documental", columns=["company_id", "E"]).unique(), on="company_id", how="inner").select(
+            "E", pl.col("data_fluxo").dt.strftime("%Y-%m").alias("_i40"), pl.col("ref_seguinte").dt.strftime("%Y-%m").alias("_f40")).unique()
+        j = j.join(j.select("E", "ano_mes").unique().join(e40_, on="E", how="inner").filter(pl.col("ano_mes").is_between(pl.col("_i40"), pl.col("_f40"))).select(
+            "E", "ano_mes").unique().with_columns(pl.lit(True).alias("_d40")), on=["E", "ano_mes"], how="left").with_columns(pl.col("_d40").fill_null(False))
+        # v2.19 (D41): documento que a v2.18 tomava como base pós-evento antecipada (D35) e que a D41 devolve à base anterior (17.1 defasado)
+        ant35 = E.ler_anterior("acoes_docs_emitidas", columns=["company_id", "doc_id", "base_do_documento"]).filter(pl.col("base_do_documento") == "pos_evento_antecipado_confirmado")
+        nov35 = emq.filter(pl.col("base_do_documento") == "pos_evento_antecipado_confirmado").select("company_id", "doc_id")
+        d41_ = ant35.join(nov35, on=["company_id", "doc_id"], how="anti").select(pl.col("company_id").alias("E"), pl.col("doc_id").alias("_d")).unique()
+        # v2.19 (D44, D48): documentos dos lotes v219 (ITR/DFP coletados; versões intermediárias do FRE) e (D46) tesouraria lida nas notas
+        L19 = C.FONTES / "recuperacoes_v219"
+        ids44 = set(E.ler_csv(L19 / "composicao" / "manifesto_coleta.csv", infer_schema_length=0).filter(pl.col("status") == "ok")["ID_DOC"].to_list()) \
+            if (L19 / "composicao" / "manifesto_coleta.csv").exists() else set()
+        # v2.20 (D54): documentos coletados cuja leitura (ON, PN ou tesouraria) mudou com o leitor do último registro do XML
+        _ca = ["doc_id", "on_xml", "pn_xml", "on_tes_xml", "pn_tes_xml"]
+        arq_n = E.ler_dado("acoes_docs_arquivados", columns=_ca).unique("doc_id")
+        arq_a = E.ler_anterior("acoes_docs_arquivados", columns=_ca).unique("doc_id")
+        j54 = arq_n.join(arq_a, on="doc_id", how="inner", suffix="_a")
+        ids54 = set(j54.filter(pl.any_horizontal([(pl.col(c_).fill_null(-1) != pl.col(f"{c_}_a").fill_null(-1)) for c_ in _ca[1:]]))["doc_id"].to_list())
+        # v2.20 (D51): ITR/DFP coletados por exposição
+        L20 = C.FONTES / "recuperacoes_v220"
+        ids51 = set(E.ler_csv(L20 / "composicao" / "manifesto_coleta.csv", infer_schema_length=0).filter(pl.col("status") == "ok")["ID_DOC"].to_list()) \
+            if (L20 / "composicao" / "manifesto_coleta.csv").exists() else set()
+        ids48 = set(E.ler_csv(L19 / "fre_versoes" / "fre_versoes_intermediarias_v219.csv", infer_schema_length=0)["doc_id"].to_list()) \
+            if (L19 / "fre_versoes" / "fre_versoes_intermediarias_v219.csv").exists() else set()
+        ids46 = set(E.ler_csv(L19 / "tesouraria" / "tesouraria_documental_v219.csv", infer_schema_length=0)["doc_id"].to_list()) \
+            if (L19 / "tesouraria" / "tesouraria_documental_v219.csv").exists() else set()
+        em41 = lambda c_: pl.struct("E", c_).is_in(d41_.rename({"_d": c_}).to_struct().implode()).fill_null(False)
+        # v2.20: âncora que a versão anterior tratava como capa líquida de tesouraria (D14) e que deixa de ser, em empresa com ITR/DFP coletado pela D51: a comparação
+        # da D14 passa a ser com o documento coletado e a quantidade volta a ser a da capa
+        d14a_ = E.ler_anterior("capa_liquida_de_tesouraria", columns=["company_id", "doc_id"]).join(
+            E.ler_dado("capa_liquida_de_tesouraria", columns=["company_id", "doc_id"]), on=["company_id", "doc_id"], how="anti").filter(
+            pl.col("company_id").is_in(E.ler_dado("acoes_docs_arquivados", columns=["company_id", "doc_id"]).filter(pl.col("doc_id").is_in(list(ids51)))["company_id"].implode())) \
+            .select(pl.col("company_id").alias("E"), pl.col("doc_id").alias("_d")).unique()
+        em14 = lambda c_: pl.struct("E", c_).is_in(d14a_.rename({"_d": c_}).to_struct().implode()).fill_null(False)
+        j = j.with_columns((em41("doc_ON") | em41("doc_PN") | em41("doc_ON_ant") | em41("doc_PN_ant")).alias("_d41"),
+                           (em14("doc_ON") | em14("doc_PN")).alias("_d14x"),
+                           (pl.col("doc_ON").is_in(list(ids44)) | pl.col("doc_PN").is_in(list(ids44))).fill_null(False).alias("_d44"),
+                           (pl.col("doc_ON").is_in(list(ids51)) | pl.col("doc_PN").is_in(list(ids51))).fill_null(False).alias("_d51"),
+                           # v2.20 (D51): tesouraria tirada de ITR/DFP coletado, ou documento de tesouraria reancorado (os documentos novos servem de comparação)
+                           (pl.col("tes_doc_ON").is_in(list(ids51)) | pl.col("tes_doc_PN").is_in(list(ids51))).fill_null(False).alias("_t51"),
+                           # (documento ou referência: o FRE traz a tesouraria de mais de um exercício)
+                           (pl.col("tes_doc_ON").ne_missing(pl.col("tes_doc_ON_ant")) | pl.col("tes_doc_PN").ne_missing(pl.col("tes_doc_PN_ant"))
+                            | pl.col("tes_ref_ON").ne_missing(pl.col("tes_ref_ON_ant")) | pl.col("tes_ref_PN").ne_missing(pl.col("tes_ref_PN_ant"))).fill_null(False).alias("_tr51"),
+                           (pl.col("doc_ON").is_in(list(ids54)) | pl.col("doc_PN").is_in(list(ids54)) | pl.col("tes_doc_ON").is_in(list(ids54))
+                            | pl.col("tes_doc_PN").is_in(list(ids54))).fill_null(False).alias("_d54"),
+                           (pl.col("doc_ON").is_in(list(ids48)) | pl.col("doc_PN").is_in(list(ids48))).fill_null(False).alias("_d48"),
+                           (pl.col("tes_doc_ON").is_in(list(ids46)) | pl.col("tes_doc_PN").is_in(list(ids46))).fill_null(False).alias("_d46"))
+        # v2.19 (D43): aumento informado por FRE conflitantes: meses cuja âncora é anterior ao aumento (a projeção o atravessa), a partir do mês do aumento
+        c43 = E.ler_dado("fluxos_conflitantes_entre_fre").filter(pl.col("escolhido")).select(pl.col("company_id").alias("E"), "especie", "data", "confere_com_lote_curado")
+        a43 = j.select("E", "ano_mes", "ref_efetiva_ON", "ref_efetiva_PN").unique().join(c43, on="E").filter(
+            pl.col("ano_mes") >= pl.col("data").dt.strftime("%Y-%m"), pl.when(pl.col("especie") == "ON").then(pl.col("ref_efetiva_ON")).otherwise(pl.col("ref_efetiva_PN")) < pl.col("data")) \
+            .group_by("E", "ano_mes").agg(pl.lit(True).alias("_d43"), pl.col("confere_com_lote_curado").any().alias("_d43c"))
+        j = j.join(a43, on=["E", "ano_mes"], how="left").with_columns(pl.col("_d43").fill_null(False), pl.col("_d43c").fill_null(False))
+        # v2.21 (D57): aumento com FRE conflitantes cuja escolha mudou pela cronologia das entregas (A->B->A): meses cuja âncora é anterior ao aumento, a partir dele
+        _c57 = lambda f_: f_("fluxos_conflitantes_entre_fre").filter(pl.col("escolhido")).select("company_id", "especie", "data", "soma")
+        c57 = _c57(E.ler_dado).join(_c57(E.ler_anterior), on=["company_id", "especie", "data"], how="inner", suffix="_a").filter(
+            (pl.col("soma") / pl.col("soma_a") - 1).abs() > 0.01).select(pl.col("company_id").alias("E"), "especie", "data")
+        f57 = lambda df_: df_.select("E", "ano_mes", "ref_efetiva_ON", "ref_efetiva_PN").unique().join(c57, on="E").filter(
+            pl.col("ano_mes") >= pl.col("data").dt.strftime("%Y-%m"), pl.when(pl.col("especie") == "ON").then(pl.col("ref_efetiva_ON")).otherwise(pl.col("ref_efetiva_PN")) < pl.col("data")) \
+            .select("E", "ano_mes").unique().with_columns(pl.lit(True).alias("_d57"))
+        j = j.join(f57(j), on=["E", "ano_mes"], how="left").with_columns(pl.col("_d57").fill_null(False))
+        # v2.23 (D65): âncora ANTERIOR que agora está na base pré-evento (capa defasada, D52/D65): a mudança vem dela, mesmo que a âncora nova seja um documento coletado
+        d52a_ = emq.filter(pl.col("base_do_documento") == "pre_evento_capa_defasada").select(pl.col("company_id").alias("E"), pl.col("doc_id").alias("_d")).unique()
+        em52 = lambda c_: pl.struct("E", c_).is_in(d52a_.rename({"_d": c_}).to_struct().implode()).fill_null(False)
+        j = j.with_columns(((em52("doc_ON_ant") & pl.col("doc_ON").ne_missing(pl.col("doc_ON_ant"))) | (em52("doc_PN_ant") & pl.col("doc_PN").ne_missing(pl.col("doc_PN_ant")))).alias("_d52a"))
+        j = j.join(mov.rename({"doc_id": "doc_ON_ant", "_ind": "_ind_on"}), on=["E", "doc_ON_ant"], how="left").join(
+            mov.rename({"doc_id": "doc_PN_ant", "_ind": "_ind_pn"}), on=["E", "doc_PN_ant"], how="left")
+        ori = (pl.when(pl.col("caso").str.starts_with("V216_COMP").fill_null(False)).then(pl.lit("composicao_documental_D17"))
+               .when(pl.col("caso").is_not_null()).then(pl.lit("lote_curado_D15"))
+               .when(pl.col("especies_trocadas_no_documento_ON").fill_null(False) | pl.col("especies_trocadas_no_documento_PN").fill_null(False)).then(pl.lit("especies_trocadas_D16"))
+               .when(pl.col("capa_liquida_de_tesouraria_ON").fill_null(False) | pl.col("capa_liquida_de_tesouraria_PN").fill_null(False)).then(pl.lit("capa_liquida_de_tesouraria_D14"))
+               .when(base_("base_anterior_reconciliada") | base_("sem_17_3")).then(pl.lit("fre_quadro_17_1_D10"))
+               .when(base_("pos_evento_antecipado_confirmado")).then(pl.lit("base_pos_evento_D35"))
+               .when(base_("pos_fluxo_na_entrega")).then(pl.lit("capa_na_entrega_D49"))
+               .when(pl.col("doc_ON_ant").str.starts_with("SUC:").fill_null(False) & ~pl.col("doc_ON").str.starts_with("SUC:").fill_null(False)).then(pl.lit("reorganizacao_D8"))
+               .when(pl.col("_d18").fill_null(False)).then(pl.lit("incorporacao_identificada_D18"))
+               .when(pl.col("_fl_inc").fill_null(False)).then(pl.lit("reorganizacao_D8"))
+               .when(pl.col("preco_da_unica_preferencial_negociada").fill_null(False)).then(pl.lit("preco_unica_preferencial_D11"))
+               .when(pl.col("_cont_on") | pl.col("_cont_pn")).then(pl.lit("contestada_por_leitura_D36"))
+               .when(pl.col("_c1_33")).then(pl.lit("nova_holding_C1_D33"))
+               .when(pl.col("tesouraria_origem_compatibilizada_ON").fill_null(False) | pl.col("tesouraria_origem_compatibilizada_PN").fill_null(False)).then(pl.lit("tesouraria_lado_da_conversao_D55"))
+               .when(pl.col("tesouraria_indeterminada_ON").fill_null(False) | pl.col("tesouraria_indeterminada_PN").fill_null(False)).then(pl.lit("tesouraria_indeterminada_D55"))
+               .when(pl.col("_d54")).then(pl.lit("leitura_ultimo_registro_D54"))
+               .when(base_("pre_evento_capa_defasada")).then(pl.lit("capa_defasada_D52"))
+               .when(pl.col("_d52a")).then(pl.lit("capa_defasada_D52_ancora_anterior"))
+               .when(pl.col("_d51")).then(pl.lit("itr_dfp_coletado_D51"))
+               .when(pl.col("_t51")).then(pl.lit("tesouraria_de_itr_coletado_D51"))
+               .when(pl.col("_d14x")).then(pl.lit("capa_liquida_desfeita_D51"))
+               .when(pl.col("_d44")).then(pl.lit("itr_dfp_coletado_D44"))
+               .when(pl.col("_d48")).then(pl.lit("versao_intermediaria_fre_D48"))
+               .when(pl.col("_d46")).then(pl.lit("tesouraria_notas_D46"))
+               .when(pl.col("_d41")).then(pl.lit("fre_17_1_defasado_D41"))
+               .when(pl.col("_d57")).then(pl.lit("aumento_cronologia_fre_D57"))
+               .when(pl.col("_d43")).then(pl.lit("aumento_um_fre_D43"))
+               .when(pl.col("_d40")).then(pl.lit("aumento_base_posterior_D40"))
+               .when(pl.col("_v39")).then(pl.lit("versao_1_do_fre_D39"))
+               .when(pl.col("_tr51")).then(pl.lit("tesouraria_reancorada_D51"))
+               .when(pl.col("_ind_on").is_not_null()).then(pl.col("_ind_on") + pl.lit("_ancora_anterior"))
+               .when(pl.col("_ind_pn").is_not_null()).then(pl.col("_ind_pn") + pl.lit("_ancora_anterior"))
+               .otherwise(pl.lit("outra_mudanca_da_versao")))
+        j = j.with_columns(ori.alias("origem_correcao"))
+        # v2.16 (D19): status de evidência. Documentada = quantidade lida num documento (lote, fluxo do FRE identificado, documento verificado por leitura); inferida = regra
+        # sobre números (D10, D11, D14, D16, D8 conciliado ou por limite) sem leitura do documento; pendente = diferença não atribuída
+        VERIF = C.verificados_por_leitura(E)
+        ver = pl.DataFrame([{"E": c_, "_docv": d_, "_regra": g_} for (c_, d_, g_) in sorted(VERIF)], schema={"E": pl.String, "_docv": pl.String, "_regra": pl.String})
+        regra_de = {"fre_quadro_17_1_D10": "D10", "capa_liquida_de_tesouraria_D14": "D14", "especies_trocadas_D16": "D16", "base_pos_evento_D35": "D35", "capa_na_entrega_D49": "D49", "capa_defasada_D52": "D52"}
+        j = j.with_columns(pl.col("origem_correcao").str.replace("_ancora_anterior$", "").replace_strict(regra_de, default=None, return_dtype=pl.String).alias("_regra"),
+                           pl.when(pl.col("origem_correcao").str.ends_with("_ancora_anterior")).then(pl.col("doc_ON_ant")).otherwise(pl.col("doc_ON")).alias("_docv"))
+        j = j.join(ver.with_columns(pl.lit(True).alias("_verif")), on=["E", "_docv", "_regra"], how="left")
+        o_ = pl.col("origem_correcao")
+        st = (pl.when(o_.is_in(["composicao_documental_D17", "lote_curado_D15", "incorporacao_identificada_D18"])).then(pl.lit("documentada"))
+              .when(o_ == "reorganizacao_D8").then(pl.when(pl.col("_d8_concil").fill_null(False) | pl.col("_d8_limite").fill_null(False)).then(pl.lit("inferida_por_reconciliacao"))
+                                                  .otherwise(pl.lit("documentada")))
+              .when(pl.col("_regra").is_not_null()).then(pl.when(pl.col("_verif").fill_null(False)).then(pl.lit("documentada")).otherwise(pl.lit("inferida_por_reconciliacao")))
+              .when(o_ == "preco_unica_preferencial_D11").then(pl.lit("inferida_por_reconciliacao"))
+              .when(o_.is_in(["contestada_por_leitura_D36", "nova_holding_C1_D33", "versao_1_do_fre_D39", "itr_dfp_coletado_D44", "itr_dfp_coletado_D51", "tesouraria_de_itr_coletado_D51", "tesouraria_reancorada_D51", "capa_liquida_desfeita_D51", "tesouraria_lado_da_conversao_D55", "tesouraria_indeterminada_D55", "leitura_ultimo_registro_D54", "versao_intermediaria_fre_D48",
+                              "tesouraria_notas_D46"])).then(pl.lit("documentada"))
+              .when(o_ == "aumento_um_fre_D43").then(pl.when(pl.col("_d43c")).then(pl.lit("documentada")).otherwise(pl.lit("inferida_por_reconciliacao")))
+              .when(o_ == "fre_17_1_defasado_D41").then(pl.lit("inferida_por_reconciliacao"))
+              .when(o_ == "aumento_cronologia_fre_D57").then(pl.lit("inferida_por_reconciliacao"))
+              .when(o_ == "aumento_base_posterior_D40").then(pl.lit("inferida_por_reconciliacao"))
+              .otherwise(pl.lit("pendente")))
+        jus = (pl.when(o_ == "composicao_documental_D17").then(pl.lit("quantidade comprovada pela composição de documentos com trecho conferido (D17)"))
+               .when(o_ == "lote_curado_D15").then(pl.lit("quantidade lida em documento do lote curado, trecho conferido"))
+               .when(o_ == "incorporacao_identificada_D18").then(pl.lit("fluxo do FRE/documentado identificado como a operação de incorporação (D18); quantidade documentada"))
+               .when((o_ == "reorganizacao_D8") & (pl.col("_d8_concil").fill_null(False) | pl.col("_d8_limite").fill_null(False))).then(
+                   pl.lit("fluxo da incorporação conciliado com o documento seguinte ou pelo limite k x circulação (D8): inferido"))
+               .when(o_ == "reorganizacao_D8").then(pl.lit("capital anterior da sucessora existente preservado; âncoras em documentos (D8)"))
+               .when(pl.col("_regra").is_not_null() & pl.col("_verif").fill_null(False)).then(pl.lit("correção por regra confirmada por leitura do próprio documento (verificação v2.15)"))
+               .when(pl.col("_regra").is_not_null()).then(pl.concat_str([pl.lit("correção por regra ("), pl.col("_regra"),
+                                                                        pl.lit("): igualdade numérica ou maioria dos documentos, sem leitura do documento")]))
+               .when(o_ == "preco_unica_preferencial_D11").then(pl.lit("preço da única preferencial negociada para classe com rótulo diferente no FRE (D11): regra sobre rótulos"))
+               .when(o_ == "contestada_por_leitura_D36").then(pl.lit("regra D14 retirada: a leitura do documento contradiz a capa líquida; tesouraria vigente lida (D36)"))
+               .when(o_ == "nova_holding_C1_D33").then(pl.lit("documento da holding anterior à reorganização deixa de ancorar sozinho (regra C1, D33); nenhuma quantidade inferida"))
+               .when(o_ == "leitura_ultimo_registro_D54").then(pl.lit("composição do capital lida no último registro do XML do documento (D54)"))
+               .when(o_ == "tesouraria_de_itr_coletado_D51").then(pl.lit("tesouraria lida em ITR/DFP coletado (lote v220, D51)"))
+               .when(o_ == "tesouraria_lado_da_conversao_D55").then(pl.lit("tesouraria da origem de uma conversão entre espécies lida do mesmo lado da conversão que a do destino (D55a); transferência calculada"))
+               .when(o_ == "tesouraria_indeterminada_D55").then(pl.lit("tesouraria indeterminada na conversão: emitidas documentadas mantidas, tesouraria ausente com incerteza (D55b)"))
+               .when(o_ == "aumento_cronologia_fre_D57").then(pl.lit("aumento informado por FRE conflitantes: conta pelo FRE entregue por último (sequência A->B->A; D57)"))
+               .when(o_ == "capa_liquida_desfeita_D51").then(pl.lit("capa líquida de tesouraria (D14) desfeita: comparada com ITR/DFP coletado (D51), a capa não é líquida; quantidade lida no documento"))
+               .when(o_ == "tesouraria_reancorada_D51").then(pl.lit("documento de tesouraria reancorado com os ITR/DFP coletados como comparação (D51); quantidade lida em documento"))
+               .when(o_ == "itr_dfp_coletado_D51").then(pl.lit("âncora em ITR/DFP coletado no ENET por exposição (lote v220, D51); quantidade lida na capa"))
+               .when(o_ == "itr_dfp_coletado_D44").then(pl.lit("âncora em ITR/DFP coletado no ENET (lote v219, D44); quantidade lida na capa"))
+               .when(o_ == "versao_intermediaria_fre_D48").then(pl.lit("versão intermediária do FRE lida (lote v219, D48) como documento próprio, com a sua entrega"))
+               .when(o_ == "tesouraria_notas_D46").then(pl.lit("tesouraria lida nas notas explicativas (lote v219, D46)"))
+               .when(o_ == "fre_17_1_defasado_D41").then(pl.lit("FRE com o 17.1 autorizado mais de 120 dias antes do evento deixa de ser base pós-evento antecipada (D41)"))
+               .when(o_ == "aumento_um_fre_D43").then(pl.lit("aumento informado por FRE conflitantes conta pelos números de um único FRE (D43)"))
+               .when(o_ == "versao_1_do_fre_D39").then(pl.lit("versão 1 do FRE lida (lote v218, trecho conferido) como documento próprio, com a sua entrega (D39)"))
+               .when(o_ == "aumento_base_posterior_D40").then(pl.lit("quantidade do aumento seguido de evento na base posterior ao evento: só essa forma reconcilia com o documento seguinte (D40)"))
+               .otherwise(pl.lit("diferença entre versões não atribuída a uma correção da versão")))
+        j = j.with_columns(st.alias("status_evidencia"), jus.alias("justificativa_status")).drop("_fl_inc", "_ind_on", "_ind_pn", "_cont_on", "_cont_pn", "_c1_33", "_v39", "_d40", "_d41", "_d43", "_d43c", "_d44", "_d46", "_d48", "_d51", "_d54", "_t51", "_tr51", "_d14x", "_d57", "_d52a", "_d18", "_d8_concil", "_d8_limite", "_regra", "_docv", "_verif")
+        # impacto: peso e classificação na carteira principal (o mês seguinte usa o valor de mercado deste mês) e retorno da carteira
+        pa = E.ler_dado("ff3_painel_acoes", columns=["company_id", "mes_anterior", "ano_mes", "portfolio_principal", "peso_documental"]).rename({"ano_mes": "mes_da_carteira"})
+        pa_a = E.ler_anterior("ff3_painel_acoes", columns=["company_id", "mes_anterior", "ano_mes", "portfolio_principal", "peso_documental"]).rename(
+            {"ano_mes": "mes_da_carteira", "portfolio_principal": "portfolio_anterior", "peso_documental": "peso_anterior"})
+        j = j.join(pa.rename({"mes_anterior": "ano_mes"}), on=["company_id", "ano_mes"], how="left").join(pa_a.rename({"mes_anterior": "ano_mes"}), on=["company_id", "ano_mes", "mes_da_carteira"], how="left")
+        cm = E.ler_dado("ff3_carteiras_mensais").filter(pl.col("variante") == "principal").select(pl.col("ano_mes").alias("mes_da_carteira"), pl.col("portfolio").alias("portfolio_principal"),
+                                                                                                pl.col("ret_vw_conhecidas").alias("ret_carteira"))
+        cm_a = E.ler_anterior("ff3_carteiras_mensais").filter(pl.col("variante") == "principal").select(pl.col("ano_mes").alias("mes_da_carteira"), pl.col("portfolio").alias("portfolio_principal"),
+                                                                                                       pl.col("ret_vw_conhecidas").alias("ret_carteira_anterior"))
+        j = j.join(cm, on=["mes_da_carteira", "portfolio_principal"], how="left").join(cm_a, on=["mes_da_carteira", "portfolio_principal"], how="left")
+        j = j.with_columns((pl.col("peso_documental") / pl.col("peso_anterior")).alias("razao_peso"), (pl.col("portfolio_principal") != pl.col("portfolio_anterior")).alias("classificacao_alterada"),
+                           (pl.col("ret_carteira") - pl.col("ret_carteira_anterior")).alias("dif_retorno_carteira_vw"),
+                           # v2.17 (D29): pelo mês da carteira (o peso de jun/2011 conta para jul/2011); sem posição, pelo mês da capitalização
+                           pl.when(pl.col("mes_da_carteira").is_not_null()).then(pl.col("mes_da_carteira").is_between(pl.lit(C.INICIO_PAINEL), pl.lit(C.FIM_PAINEL)))
+                           .otherwise(pl.col("ano_mes").is_between(pl.lit(C.INICIO_PAINEL), pl.lit(C.FIM_PAINEL))).alias("na_janela"))
+        out = j.select("company_id", "E", "E_ant", "ano_mes", "origem_correcao", "status_evidencia", "justificativa_status", "caso", "lote_documento", "lote_sha256", "lote_data_pub", "lote_vigencia", "doc_ON", "doc_ON_ant",
+                       "doc_PN", "doc_PN_ant", "tipo_doc_ON", "base_documento_ON", "base_documento_PN", "pub_ON", "ref_efetiva_ON", "quantidade_anterior", "quantidade_corrigida",
+                       "me_documental_ant", "me_documental", "mes_da_carteira", "portfolio_anterior", "portfolio_principal", "peso_anterior", "peso_documental", "razao_peso",
+                       "classificacao_alterada", "ret_carteira_anterior", "ret_carteira", "dif_retorno_carteira_vw", "na_janela").sort("company_id", "ano_mes", "mes_da_carteira")
+        E.gravar(out, f"correcoes_capitalizacao_{_TAG.rstrip('_')}")
+        # v2.16 (D22): posições-mês com carteira alterada (contagem de meses) separadas de empresa-anos reclassificados (formação: mês da carteira de jul a jun)
+        ano_f = pl.when(pl.col("mes_da_carteira").str.slice(5, 2).cast(pl.Int32) >= 7).then(pl.col("mes_da_carteira").str.slice(0, 4).cast(pl.Int32)).otherwise(
+            pl.col("mes_da_carteira").str.slice(0, 4).cast(pl.Int32) - 1)
+        res = out.filter(pl.col("na_janela")).with_columns(ano_f.alias("_af")).group_by("origem_correcao", "status_evidencia").agg(
+            pl.col("ano_mes").n_unique().alias("meses"), pl.struct("E", "ano_mes").n_unique().alias("empresa_meses"), pl.col("E").n_unique().alias("entidades"),
+            pl.col("portfolio_principal").is_not_null().sort().sum().alias("posicoes_mes_na_2x3"),
+            pl.col("classificacao_alterada").fill_null(False).sort().sum().alias("posicoes_mes_com_carteira_alterada"),
+            pl.struct("E", "_af").filter(pl.col("classificacao_alterada").fill_null(False)).n_unique().alias("empresa_anos_reclassificados")).sort("origem_correcao", "status_evidencia")
+        E.gravar(res, f"correcoes_capitalizacao_{_TAG.rstrip('_')}_resumo")
+        print(res.to_dicts())
+
+        # ---- v2.16 (D19): INVENTÁRIO de todas as correções vigentes na base (não só as diferenças frente à versão anterior), com status e exposição nas carteiras ----
+        # uma linha por (regra, status): registros de capitalização mensal afetados, entidades, posições-mês da 2x3 principal cujo peso vem desses registros (mês seguinte)
+        # e o peso relativo dessas posições na carteira-mês
+        # v2.17 (D29): posições da janela ligadas ao mês do PESO antes de qualquer filtro na capitalização; os registros contados são os dos meses de peso dessas posições
+        pw_ = E.ler_dado("ff3_painel_acoes", columns=["instrumento_raiz", "ano_formacao", "ano_mes", "portfolio_principal", "empresa_mes_anterior", "mes_anterior", "w"]).filter(
+            pl.col("ano_mes").is_between(pl.lit(C.INICIO_PAINEL), pl.lit(C.FIM_PAINEL)), pl.col("portfolio_principal").is_not_null())
+        m_peso = (pw_["mes_anterior"].min(), pw_["mes_anterior"].max())
+        cap_i = E.ler_dado("capitalizacao_documental").filter(pl.col("finalidade") == "mensal", pl.col("ano_mes").is_between(pl.lit(m_peso[0]), pl.lit(m_peso[1])))
+        for f_ in FLAGS + ["fluxo_incorporacao_pela_vigencia"]:
+            if f_ not in cap_i.columns:
+                cap_i = cap_i.with_columns(pl.lit(False).alias(f_))
+        verd = pl.DataFrame([{"E": c_, "_d": d_, "_r": g_} for (c_, d_, g_) in sorted(VERIF)], schema={"E": pl.String, "_d": pl.String, "_r": pl.String})
+        ver_ = lambda col_, regra_: pl.col(col_).is_in(verd.filter(pl.col("_r") == regra_)["_d"].implode())     # aproximação por doc_id (ids únicos entre empresas)
+        lotes_ = set()
+        for v_ in ("v214", "v215", "v216"):
+            a_ = C.FONTES / f"recuperacoes_{v_}" / "quantidades" / f"quantidades_documentais_{v_}.csv"
+            if a_.exists():
+                lotes_ |= set(E.ler_csv(a_, infer_schema_length=0)["doc_id"].to_list())
+        fi_i = E.ler_dado("reorganizacoes_fluxos_incorporacao").filter(pl.col("delta").is_not_null())
+        # o fluxo afeta o mês cuja âncora é ANTERIOR a ele (a projeção atravessa o fluxo); depois do documento seguinte a âncora já traz a emissão
+        inc_ = cap_i.select("E", "ano_mes", "ref_efetiva_ON", "ref_efetiva_PN").join(
+            fi_i.select(pl.col("entidade_nova").alias("E"), "data", pl.col("data").dt.strftime("%Y-%m").alias("_i"), "situacao", "especie"), on="E").filter(
+            pl.col("ano_mes") >= pl.col("_i"), pl.when(pl.col("especie") == "ON").then(pl.col("ref_efetiva_ON")).otherwise(pl.col("ref_efetiva_PN")) < pl.col("data")).group_by("E", "ano_mes").agg(pl.col("situacao").str.starts_with("identificado").any().alias("_d18"),
+                                                                            (~pl.col("situacao").str.starts_with("identificado")).any().alias("_d8i"))
+        cap_i = cap_i.join(inc_, on=["E", "ano_mes"], how="left")
+        a40_ = cap_i.select("E", "ano_mes", "ref_efetiva_ON", "ref_efetiva_PN").join(d40_.join(cap_i.select("company_id", "E").unique(), on="company_id").select(
+            "E", "especie", "data_fluxo", "ref_seguinte", pl.col("data_fluxo").dt.strftime("%Y-%m").alias("_i")), on="E").filter(
+            pl.col("ano_mes") >= pl.col("_i"), pl.when(pl.col("especie") == "ON").then(pl.col("ref_efetiva_ON")).otherwise(pl.col("ref_efetiva_PN")) < pl.col("ref_seguinte")).select(
+            "E", "ano_mes").unique().with_columns(pl.lit(True).alias("_d40i"))
+        cap_i = cap_i.join(a40_, on=["E", "ano_mes"], how="left")
+        cap_i = cap_i.join(f57(cap_i), on=["E", "ano_mes"], how="left")       # v2.21 (D57)
+        d10_ = pl.col("base_documento_ON").is_in(["fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3"]).fill_null(False) |             pl.col("base_documento_PN").is_in(["fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3"]).fill_null(False)
+        regras = [
+            ("D10 base do quadro 17.1 do FRE", d10_, ver_("doc_ON", "D10") | ver_("doc_PN", "D10")),
+            ("D11 preço da única preferencial negociada", pl.col("preco_da_unica_preferencial_negociada").fill_null(False), pl.lit(False)),
+            ("D14 capa líquida de tesouraria", pl.col("capa_liquida_de_tesouraria_ON").fill_null(False) | pl.col("capa_liquida_de_tesouraria_PN").fill_null(False),
+             ver_("doc_ON", "D14") | ver_("doc_PN", "D14")),
+            ("D16 espécies trocadas no documento", pl.col("especies_trocadas_no_documento_ON").fill_null(False) | pl.col("especies_trocadas_no_documento_PN").fill_null(False),
+             ver_("doc_ON", "D16") | ver_("doc_PN", "D16")),
+            # v2.18 (D35): base pós-evento antecipada confirmada pelos documentos seguintes
+            ("D35 base pós-evento antecipada confirmada", pl.col("base_documento_ON").eq("pos_evento_antecipado_confirmado").fill_null(False)
+             | pl.col("base_documento_PN").eq("pos_evento_antecipado_confirmado").fill_null(False), ver_("doc_ON", "D35") | ver_("doc_PN", "D35")),
+            # v2.18 (D39): versões 1 dos FRE (lote conferido) usadas como âncora ou tesouraria
+            ("D39 versão 1 do FRE", pl.col("doc_ON").is_in(v1_["_d"].implode()).fill_null(False) | pl.col("doc_PN").is_in(v1_["_d"].implode()).fill_null(False)
+             | pl.col("tes_doc_ON").is_in(v1_["_d"].implode()).fill_null(False) | pl.col("tes_doc_PN").is_in(v1_["_d"].implode()).fill_null(False), pl.lit(True)),
+            # v2.18 (D40): meses entre o aumento e o documento seguinte com o aumento na base posterior ao evento (âncora anterior ao evento)
+            # v2.19 (D45): D40 documentada quando o documento seguinte foi verificado por leitura (regra D40)
+            ("D40 aumento na base posterior ao evento", pl.col("_d40i").fill_null(False),
+             pl.col("company_id").is_in([c_ for c_, ds_ in zip(d40_["company_id"].to_list(), d40_["doc_seguinte"].to_list()) if (c_, ds_, "D40") in VERIF])),
+            # v2.19: D44 (ITR/DFP coletados), D48 (versões intermediárias do FRE), D46 (tesouraria das notas)
+            ("D49 capa de ITR/DFP na data da entrega (aumento entre balanço e entrega)", pl.col("base_documento_ON").eq("pos_fluxo_na_entrega").fill_null(False)
+             | pl.col("base_documento_PN").eq("pos_fluxo_na_entrega").fill_null(False), pl.lit(False)),
+            ("D51 ITR/DFP coletado no ENET por exposição", pl.col("doc_ON").is_in(list(ids51)).fill_null(False) | pl.col("doc_PN").is_in(list(ids51)).fill_null(False), pl.lit(True)),
+            ("D52 capa de ITR/DFP defasada", pl.col("base_documento_ON").eq("pre_evento_capa_defasada").fill_null(False)
+             | pl.col("base_documento_PN").eq("pre_evento_capa_defasada").fill_null(False), pl.lit(False)),
+            # v2.21: D55 (tesouraria nas conversões entre espécies) e D57 (cronologia das entregas dos FRE na D43)
+            ("D55 tesouraria do mesmo lado da conversão entre espécies", pl.col("tesouraria_origem_compatibilizada_ON").fill_null(False)
+             | pl.col("tesouraria_origem_compatibilizada_PN").fill_null(False), pl.lit(True)),
+            ("D55b tesouraria indeterminada na conversão (emitidas mantidas)", pl.col("tesouraria_indeterminada_ON").fill_null(False)
+             | pl.col("tesouraria_indeterminada_PN").fill_null(False), pl.lit(True)),
+            ("D57 aumento pela cronologia das entregas dos FRE", pl.col("_d57").fill_null(False), pl.lit(False)),
+            ("D44 ITR/DFP coletado no ENET", pl.col("doc_ON").is_in(list(ids44)).fill_null(False) | pl.col("doc_PN").is_in(list(ids44)).fill_null(False), pl.lit(True)),
+            ("D48 versão intermediária do FRE", pl.col("doc_ON").is_in(list(ids48)).fill_null(False) | pl.col("doc_PN").is_in(list(ids48)).fill_null(False), pl.lit(True)),
+            ("D46 tesouraria das notas explicativas", pl.col("tes_doc_ON").is_in(list(ids46)).fill_null(False) | pl.col("tes_doc_PN").is_in(list(ids46)).fill_null(False), pl.lit(True)),
+            ("D15/D17 lotes documentais com trecho conferido", pl.col("doc_ON").is_in(list(lotes_)) | pl.col("doc_PN").is_in(list(lotes_)), pl.lit(True)),
+            ("D18 fluxo de incorporação identificado (documento)", pl.col("_d18").fill_null(False), pl.lit(True)),
+            ("D8 fluxo de incorporação conciliado ou por limite", pl.col("_d8i").fill_null(False), pl.lit(False)),
+        ]
+        pw_ = pw_.with_columns((pl.col("w") / pl.col("w").sort().sum().over("ano_mes", "portfolio_principal")).alias("_peso_rel"))
+        inv, uniao = [], {}
+        n_pos = pw_.height
+        kpos = ["instrumento_raiz", "ano_formacao", "ano_mes"]
+        for nome_, cond_, ver_cond in regras:
+            sub_ = cap_i.filter(cond_).with_columns(pl.when(ver_cond).then(pl.lit("documentada")).otherwise(pl.lit("inferida_por_reconciliacao")).alias("status_evidencia"))
+            for (st_,), g_ in sorted(sub_.group_by(["status_evidencia"]), key=lambda t_: t_[0]):
+                pos_ = pw_.join(g_.select(pl.col("company_id").alias("empresa_mes_anterior"), pl.col("ano_mes").alias("mes_anterior")).unique(),
+                                on=["empresa_mes_anterior", "mes_anterior"], how="semi")
+                uniao.setdefault(st_, []).append(pos_.select(kpos))
+                uniao.setdefault("todas", []).append(pos_.select(kpos))
+                inv.append({"regra": nome_, "status_evidencia": st_, "registros_empresa_mes": g_.height, "entidades": g_["E"].n_unique(),
+                            "posicoes_mes_na_2x3": pos_.height, "fracao_das_posicoes_2x3": pos_.height / n_pos if n_pos else None,
+                            "peso_relativo_medio": pos_["_peso_rel"].sort().mean(), "peso_relativo_maximo": pos_["_peso_rel"].max()})
+        # v2.17 (D29): uniões de posições afetadas, sem dupla contagem (uma posição atingida por várias regras conta uma vez)
+        for st_, rot_ in (("todas", "união de todas as regras"), ("inferida_por_reconciliacao", "união das regras inferidas"), ("documentada", "união das regras documentadas")):
+            if st_ not in uniao:
+                continue
+            u_ = pw_.join(pl.concat(uniao[st_]).unique(), on=kpos, how="semi")
+            inv.append({"regra": rot_, "status_evidencia": st_, "registros_empresa_mes": None, "entidades": None, "posicoes_mes_na_2x3": u_.height,
+                        "fracao_das_posicoes_2x3": u_.height / n_pos if n_pos else None, "peso_relativo_medio": u_["_peso_rel"].sort().mean(), "peso_relativo_maximo": u_["_peso_rel"].max()})
+        inv_df = pl.DataFrame(inv, infer_schema_length=None).sort("regra", "status_evidencia")
+        E.gravar(inv_df, f"inventario_correcoes_{_TAG.rstrip('_')}")
+        print(inv_df)
+
+        # ---- D13: isolamento por grupo de correção ----
+        cols = ["instrumento_raiz", "ano_formacao", "ano_mes", "company_id", "empresa_mes_anterior", "mes_anterior", "portfolio_principal", "w", "ret_m_patrimonio", "status_mes"]
+        p_n = E.ler_dado("ff3_painel_acoes", columns=cols)
+        p_a = E.ler_anterior("ff3_painel_acoes", columns=cols)
+        r_n = vw(p_n)
+        conf = r_n.join(cm.rename({"mes_da_carteira": "ano_mes", "ret_carteira": "_pub"}), on=["ano_mes", "portfolio_principal"], how="inner").select(
+            ((pl.col("ret_vw") - pl.col("_pub")).abs().max()).alias("m"))["m"][0]
+        print("isolamento: retorno VW recalculado x publicado (máx. |dif|):", conf)
+        assert conf is None or conf < 1e-12, "a regra do retorno VW não reproduz a do e07"
+        r_a = vw(p_a)
+        f_n, f_a = fatores(r_n), fatores(r_a)
+        kp = ["instrumento_raiz", "ano_formacao", "ano_mes"]
+        iso, isof = [], []
+        jan = pl.col("ano_mes").is_between(pl.lit(C.INICIO_PAINEL), pl.lit(C.FIM_PAINEL))
+        tot = r_n.join(r_a.rename({"ret_vw": "_a"}), on=["ano_mes", "portfolio_principal"], how="full", coalesce=True).filter(jan).with_columns((pl.col("ret_vw") - pl.col("_a")).alias("d"))
+        iso.append({"grupo": "total_da_versao", "meses_carteira_afetados": int((tot["d"].abs() > 1e-12).sum()), "dif_media_abs": tot["d"].abs().mean(), "dif_max_abs": tot["d"].abs().max(),
+                    "carteiras_mes_comparadas": tot.height})
+        ft = f_n.join(f_a, on="ano_mes", suffix="_a").filter(jan)
+        isof.append({"grupo": "total_da_versao", "dif_media_SMB": (ft["SMB"] - ft["SMB_a"]).mean(), "dif_media_HML": (ft["HML"] - ft["HML_a"]).mean(),
+                     "dif_max_abs_SMB": (ft["SMB"] - ft["SMB_a"]).abs().max(), "dif_max_abs_HML": (ft["HML"] - ft["HML_a"]).abs().max()})
+        for g in sorted(set(out["origem_correcao"].to_list()) - {"outra_mudanca_da_versao"}):
+            og = out.filter(pl.col("origem_correcao") == g)
+            pos = og.filter(pl.col("mes_da_carteira").is_not_null()).select(pl.col("company_id").alias("empresa_mes_anterior"), pl.col("ano_mes").alias("mes_anterior")).unique()
+            emp = og["company_id"].unique().implode()
+            # anos de formação em que a empresa do grupo mudou de carteira: posições inteiras da versão anterior
+            rcl = p_n.filter(pl.col("company_id").is_in(emp)).select("company_id", "ano_formacao", pl.col("portfolio_principal").alias("_pn")).unique(["company_id", "ano_formacao"]).join(
+                p_a.filter(pl.col("company_id").is_in(emp)).select("company_id", "ano_formacao", pl.col("portfolio_principal").alias("_pa")).unique(["company_id", "ano_formacao"]),
+                on=["company_id", "ano_formacao"], how="full", coalesce=True).filter(pl.col("_pn").ne_missing(pl.col("_pa"))).select("company_id", "ano_formacao")
+            base_m = p_n.join(rcl, on=["company_id", "ano_formacao"], how="anti")
+            wa = p_a.select(*kp, pl.col("w").alias("_wa"))
+            sel = base_m.join(pos, on=["empresa_mes_anterior", "mes_anterior"], how="semi").select(kp).with_columns(pl.lit(True).alias("_g"))
+            base_m = base_m.join(sel, on=kp, how="left").join(wa, on=kp, how="left").with_columns(
+                pl.when(pl.col("_g").fill_null(False)).then(pl.col("_wa")).otherwise(pl.col("w")).alias("w")).drop("_g", "_wa")
+            mix = pl.concat([base_m, p_a.join(rcl, on=["company_id", "ano_formacao"], how="semi")], how="vertical_relaxed")
+            r_m = vw(mix)
+            d_ = r_n.join(r_m.rename({"ret_vw": "_m"}), on=["ano_mes", "portfolio_principal"], how="full", coalesce=True).filter(jan).with_columns((pl.col("ret_vw") - pl.col("_m")).alias("d"))
+            iso.append({"grupo": g, "posicoes_com_peso_anterior": sel.height, "anos_formacao_reclassificados": rcl.height,
+                        "meses_carteira_afetados": int((d_["d"].abs() > 1e-12).sum()), "dif_media_abs": d_["d"].abs().mean(), "dif_max_abs": d_["d"].abs().max(), "carteiras_mes_comparadas": d_.height})
+            fm_ = f_n.join(fatores(r_m), on="ano_mes", suffix="_m").filter(jan)
+            isof.append({"grupo": g, "dif_media_SMB": (fm_["SMB"] - fm_["SMB_m"]).mean(), "dif_media_HML": (fm_["HML"] - fm_["HML_m"]).mean(),
+                         "dif_max_abs_SMB": (fm_["SMB"] - fm_["SMB_m"]).abs().max(), "dif_max_abs_HML": (fm_["HML"] - fm_["HML_m"]).abs().max()})
+        E.gravar(pl.DataFrame(iso, infer_schema_length=None), f"isolamento_correcoes_{_TAG.rstrip('_')}")
+        E.gravar(pl.DataFrame(isof, infer_schema_length=None), f"isolamento_correcoes_{_TAG.rstrip('_')}_fatores")
+        print(pl.DataFrame(iso, infer_schema_length=None))
+
+
+if __name__ == "__main__":
+    main()

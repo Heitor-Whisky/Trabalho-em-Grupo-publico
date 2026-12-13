@@ -1,0 +1,125 @@
+"""v2_11: fatores do NEFIN em base mensal, validação da conversão diária -> mensal e comparação com as réplicas da base v2.
+
+Referência externa: nefin_factors.csv (Mkt = Rm_minus_Rf, SMB, HML, WML, IML, Risk_Free; diário, jan/2001 a 03/jul/2026). Metodologia do
+NEFIN (nefin_methodology.pdf, seção 5): Mkt = retorno diário ponderado por valor do mercado (todas as ações elegíveis) menos a taxa livre de
+risco diária (swap DI de 30 dias); SMB = retorno com pesos iguais da carteira Small (1º tercil de tamanho de dez/t-1) menos o da Big
+(3º tercil); HML = retorno com pesos iguais da carteira High (3º tercil de B/M de jun/t-1) menos o da Low (1º tercil); formação em janeiro.
+Conversão mensal (três métodos, comparados):
+  composto : prod(1 + fator diário) - 1                     (usado como referência no painel; cobre todo o período)
+  soma     : soma dos fatores diários                       (aproximação linear)
+  pernas   : prod(1 + R_perna1) - prod(1 + R_perna3), com os retornos diários com pesos iguais das carteiras por tercil que o NEFIN publica
+             (3_portfolios_sorted_by_size/book_to_market.xls, só até 31/ago/2023); é o retorno mensal da carteira long-short de pernas separadas.
+Mkt mensal = prod(1+Rm) - prod(1+Rf), com Rm = Rm_minus_Rf + Risk_Free diário. Só entram meses completos.
+Réplicas com a base v2 (carteiras 2x3 de junho): Mkt_v2 = retorno ponderado por valor de todas as ações classificadas - Rf;
+SMB_v2 = média das três carteiras Small - média das três Big; HML_v2 = média das duas High - média das duas Low (Fama e French, 1993).
+Saídas (dados/): ff3_nefin_mensal.parquet, ff3_nefin_validacao_diaria.parquet, ff3_validacao_nefin.parquet
+"""
+import openpyxl
+import polars as pl
+
+from comum import DADOS, FONTES, NEFIN, registrar
+
+PASTA = FONTES / "nefin_carteiras"
+
+
+def ler_carteiras(arq, prefixo):
+    wb = openpyxl.load_workbook(PASTA / arq, read_only=True, data_only=True)
+    d = {}
+    for nome, rot in (("Equally Weighted Returns", "ew"), ("Value Weighted Returns", "vw")):
+        linhas = list(wb[nome].iter_rows(values_only=True))
+        cab = linhas[0]
+        df = pl.DataFrame(linhas[1:], schema=list(cab), orient="row").with_columns(pl.date(pl.col("year"), pl.col("month"), pl.col("day")).alias("Date"))
+        d[rot] = df.select("Date", *[pl.col(f"{prefixo}{i}").alias(f"{prefixo.lower()}{i}_{rot}") for i in (1, 2, 3)])
+    return d["ew"].join(d["vw"], on="Date")
+
+
+def main():
+    f = pl.read_csv(NEFIN).with_columns(pl.col("Date").str.to_date()).sort("Date")
+    f = f.with_columns((pl.col("Rm_minus_Rf") + pl.col("Risk_Free")).alias("Rm"))
+    pernas = ler_carteiras("3_portfolios_sorted_by_size.xlsx", "Size").join(ler_carteiras("3_portfolios_sorted_by_book_to_market.xlsx", "BM"), on="Date")
+    d = f.join(pernas, on="Date", how="left")
+    # 1. definição do SMB e do HML diários
+    d = d.with_columns((pl.col("size1_ew") - pl.col("size3_ew")).alias("SMB_pernas_d"), (pl.col("bm3_ew") - pl.col("bm1_ew")).alias("HML_pernas_d"))
+    chk = d.filter(pl.col("size1_ew").is_not_null())
+    d_smb, d_hml = (chk["SMB"] - chk["SMB_pernas_d"]).abs(), (chk["HML"] - chk["HML_pernas_d"]).abs()
+    val_dia = pl.DataFrame([
+        {"fator": "SMB", "dias": chk.height, "correlacao_diaria": chk.select(pl.corr("SMB", "SMB_pernas_d")).item(), "dif_abs_max": d_smb.max(),
+         "dif_abs_media": d_smb.mean(), "dias_dif_maior_1e-6": int((d_smb > 1e-6).sum())},
+        {"fator": "HML", "dias": chk.height, "correlacao_diaria": chk.select(pl.corr("HML", "HML_pernas_d")).item(), "dif_abs_max": d_hml.max(),
+         "dif_abs_media": d_hml.mean(), "dias_dif_maior_1e-6": int((d_hml > 1e-6).sum())}])
+    d.write_parquet(DADOS / "ff3_nefin_validacao_diaria.parquet")
+
+    # 2. mensal
+    d = d.with_columns(pl.col("Date").dt.strftime("%Y-%m").alias("ano_mes"))
+    ultimo_mes, ultimo_dia = d["ano_mes"].max(), d["Date"].max()
+    comp = lambda c: ((1 + pl.col(c)).product() - 1)
+    m = d.group_by("ano_mes").agg(
+        comp("Rm").alias("Rm"), comp("Risk_Free").alias("Rf"), comp("SMB").alias("SMB"), comp("HML").alias("HML"), comp("WML").alias("WML"), comp("IML").alias("IML"),
+        pl.col("SMB").sum().alias("SMB_soma"), pl.col("HML").sum().alias("HML_soma"),
+        (comp("size1_ew") - comp("size3_ew")).alias("SMB_pernas"), (comp("bm3_ew") - comp("bm1_ew")).alias("HML_pernas"),
+        comp("SMB_pernas_d").alias("SMB_pernas_spread_composto"), comp("HML_pernas_d").alias("HML_pernas_spread_composto"),
+        pl.col("size1_ew").is_not_null().sum().alias("dias_com_pernas"), pl.len().alias("dias_nefin"), pl.col("Date").max().alias("ultimo_dia_do_mes")).sort("ano_mes")
+    m = m.with_columns((pl.col("Rm") - pl.col("Rf")).alias("Mkt"),
+                       pl.when(pl.col("dias_com_pernas") == pl.col("dias_nefin")).then(pl.col("SMB_pernas")).alias("SMB_pernas"),
+                       pl.when(pl.col("dias_com_pernas") == pl.col("dias_nefin")).then(pl.col("HML_pernas")).alias("HML_pernas"),
+                       pl.when(pl.col("dias_com_pernas") == pl.col("dias_nefin")).then(pl.col("SMB_pernas_spread_composto")).alias("SMB_pernas_spread_composto"),
+                       pl.when(pl.col("dias_com_pernas") == pl.col("dias_nefin")).then(pl.col("HML_pernas_spread_composto")).alias("HML_pernas_spread_composto"))
+    # só meses completos: o último mês dos dados é parcial se termina antes do fim do mês
+    m = m.with_columns(((pl.col("ano_mes") < ultimo_mes) | (pl.col("ultimo_dia_do_mes").dt.offset_by("1d").dt.month() != pl.col("ultimo_dia_do_mes").dt.month())).alias("mes_completo"))
+    m.write_parquet(DADOS / "ff3_nefin_mensal.parquet")
+    mc = m.filter(pl.col("mes_completo"), pl.col("ano_mes") >= "2011-07", pl.col("ano_mes") <= "2023-08", pl.col("SMB_pernas").is_not_null())
+    rows = []
+    for fat in ("SMB", "HML"):
+        rows.append({"fator": fat, "periodo": "2011-07 a 2023-08", "meses": mc.height,
+                     "corr_composto_x_pernas": mc.select(pl.corr(fat, f"{fat}_pernas")).item(), "corr_soma_x_pernas": mc.select(pl.corr(f"{fat}_soma", f"{fat}_pernas")).item(),
+                     "media_composto": mc[fat].mean(), "media_soma": mc[f"{fat}_soma"].mean(), "media_pernas": mc[f"{fat}_pernas"].mean(),
+                     "dif_abs_media_composto_pernas": (mc[fat] - mc[f"{fat}_pernas"]).abs().mean(), "dif_abs_max_composto_pernas": (mc[fat] - mc[f"{fat}_pernas"]).abs().max(),
+                     "dif_abs_media_soma_pernas": (mc[f"{fat}_soma"] - mc[f"{fat}_pernas"]).abs().mean(),
+                     # só o efeito da conversão, com as mesmas pernas publicadas: spread diário composto x spread das pernas compostas
+                     "so_conversao_corr": mc.select(pl.corr(f"{fat}_pernas_spread_composto", f"{fat}_pernas")).item(),
+                     "so_conversao_dif_abs_media": (mc[f"{fat}_pernas_spread_composto"] - mc[f"{fat}_pernas"]).abs().mean(),
+                     "so_conversao_dif_abs_max": (mc[f"{fat}_pernas_spread_composto"] - mc[f"{fat}_pernas"]).abs().max(),
+                     "so_conversao_vies_medio": (mc[f"{fat}_pernas_spread_composto"] - mc[f"{fat}_pernas"]).mean()})
+    conv = pl.DataFrame(rows)
+
+    # 3. réplicas com a base v2 (carteiras 2x3 de junho, variante principal e variante nefin)
+    cart = pl.read_parquet(DADOS / "ff3_carteiras_mensais.parquet")
+    rep = []
+    for v in ("principal", "nefin", "semfiltro", "principal_pit"):
+        x = cart.filter(pl.col("variante") == v).select("ano_mes", "portfolio", "ret_vw", "ret_ew")
+        for peso in ("vw", "ew"):
+            w = x.pivot(on="portfolio", index="ano_mes", values=f"ret_{peso}").sort("ano_mes")
+            if not all(c in w.columns for c in ["S/L", "S/M", "S/H", "B/L", "B/M", "B/H"]):
+                continue
+            w = w.with_columns(((pl.col("S/L") + pl.col("S/M") + pl.col("S/H")) / 3 - (pl.col("B/L") + pl.col("B/M") + pl.col("B/H")) / 3).alias("SMB_v2"),
+                               ((pl.col("S/H") + pl.col("B/H")) / 2 - (pl.col("S/L") + pl.col("B/L")) / 2).alias("HML_v2"))
+            rep.append(w.select("ano_mes", "SMB_v2", "HML_v2").with_columns(pl.lit(v).alias("variante"), pl.lit(peso).alias("peso")))
+    rep = pl.concat(rep)
+    # Mkt: todas as ações classificadas (variante principal), ponderadas por valor
+    p = pl.read_parquet(DADOS / "ff3_painel_acoes.parquet").filter(pl.col("portfolio_principal").is_not_null(), pl.col("ret_m").is_not_null(), pl.col("me_mes_anterior").is_not_null())
+    mk = p.group_by("ano_mes").agg(((pl.col("ret_m") * pl.col("me_mes_anterior")).sum() / pl.col("me_mes_anterior").sum()).alias("Rm_v2"))
+    base = m.filter(pl.col("mes_completo"), pl.col("ano_mes") >= "2011-07").select("ano_mes", "Mkt", "SMB", "HML", "Rf", "SMB_pernas", "HML_pernas")
+    j = rep.join(base, on="ano_mes", how="inner")
+    sai = []
+    for (v, peso), g in j.group_by("variante", "peso"):
+        for fat in ("SMB", "HML"):
+            sai.append({"variante": v, "peso": peso, "fator": fat, "meses": g.height, "corr_com_nefin_composto": g.select(pl.corr(f"{fat}_v2", fat)).item(),
+                        "media_v2": g[f"{fat}_v2"].mean(), "media_nefin": g[fat].mean(), "desvio_v2": g[f"{fat}_v2"].std(), "desvio_nefin": g[fat].std()})
+    mj = mk.join(base, on="ano_mes").with_columns((pl.col("Rm_v2") - pl.col("Rf")).alias("Mkt_v2"))
+    sai.append({"variante": "principal", "peso": "vw", "fator": "Mkt", "meses": mj.height, "corr_com_nefin_composto": mj.select(pl.corr("Mkt_v2", "Mkt")).item(),
+                "media_v2": mj["Mkt_v2"].mean(), "media_nefin": mj["Mkt"].mean(), "desvio_v2": mj["Mkt_v2"].std(), "desvio_nefin": mj["Mkt"].std()})
+    val = pl.DataFrame(sai).sort("fator", "variante", "peso")
+    val.write_parquet(DADOS / "ff3_validacao_nefin.parquet")
+    conv.write_parquet(DADOS / "ff3_nefin_conversao_mensal.parquet")
+    rep.write_parquet(DADOS / "ff3_fatores_replicados.parquet")
+    with pl.Config(tbl_rows=30, tbl_width_chars=230, tbl_cols=14):
+        print(val_dia)
+        print(conv)
+        print(val)
+    registrar("v2_11_nefin", [NEFIN, PASTA / "3_portfolios_sorted_by_size.xls", PASTA / "3_portfolios_sorted_by_book_to_market.xls", DADOS / "ff3_carteiras_mensais.parquet"],
+              [DADOS / "ff3_nefin_mensal.parquet", DADOS / "ff3_validacao_nefin.parquet", DADOS / "ff3_nefin_conversao_mensal.parquet"])
+    val_dia.write_parquet(DADOS / "ff3_nefin_definicao_diaria.parquet")
+
+
+if __name__ == "__main__":
+    main()

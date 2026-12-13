@@ -1,0 +1,190 @@
+"""eC2 (v2.12, PLANO_V2_12.md, A5): desenho do trabalho — Fama–MacBeth em dois passos sobre as 6 carteiras 2x3 (tamanho x B/M, rebalanceio em junho) com os fatores do NEFIN
+(Mussa, Rogers e Securato, 2009), e a mesma especificação nas ações individuais (extensão).
+
+Passo 1: para cada carteira, regressão de série temporal do excesso sobre Mkt (CAPM) ou Mkt, SMB, HML (FF3) do NEFIN; t HAC (Newey-West, lag 4, pares por distância de
+calendário; e09.ols_hac). Passo 2: em cada mês, cross-section dos 6 excessos sobre [1, betas]; prêmios = média; t de Fama–MacBeth e Newey–West (lag 4; eA7.nw_media).
+RESSALVA OBRIGATÓRIA: só 6 ativos no corte transversal; no FF3 cada cross-section tem 6 − 4 = 2 graus de liberdade.
+Variantes (pré-registradas):
+  amostra_completa — betas e cross-sections em todos os meses com as seis carteiras e os fatores (a forma do plano original);
+  betas_fixos_60m — betas em jul/2011–jun/2016 (dentro da amostra) e cross-sections de jul/2016 a jun/2026 (fora dela).
+Correção de Shanken (1992, RFS 5(1); conferida visualmente no PDF de Artigos/, sem OCR) nas duas variantes, ao lado dos t de Fama–MacBeth e Newey–West:
+  Teorema 2, eq. (11), p. 13: covariância assintótica de √T(Γ̂−Γ) = (1+c)[Ŵ − Σ̂f*] + Σ̂f*, c = Γ̂12'Σ̂f⁻¹Γ̂12 (Γ̂12 = prêmios dos fatores), Ŵ = covariância da série de
+  coeficientes mensais, Σ̂f* = Σ̂f com linha e coluna de zeros para a constante; dividida por T dá a variância da média: (1+c)(V_FM − Σf*/T) + Σf*/T.
+  amostra_completa: betas estimados nos MESMOS meses das cross-sections — o caso do Teorema 2 (c com Σf desses meses).
+  betas_fixos_60m: janela dos betas ANTERIOR às cross-sections — apêndice "Accommodating rolling betas" (pp. 29–30, (A31)–(A32)): a covariância do erro dos betas é
+  Σ·g'(F_d'F_d)⁻¹g ≈ Σ·g'Σf_d⁻¹g/T_b, logo para √T_cs o termo EIV usa c* = (T_cs/T_b)·λ'Σf_d⁻¹λ (Σf_d = covariância dos fatores na janela dos betas); o termo Σf*/T usa os
+  fatores dos meses das cross-sections. Σ̂f* pela covariância amostral (caso de fatores serialmente independentes, p. 13); V_FM com ddof=1 (o mesmo do t de Fama–MacBeth).
+  Regra de validade: o componente de resíduo Ω̂_jj = V_FM − Σf*/T só é ≥ 0 por construção quando os betas vêm dos mesmos meses ((A14)–(A16)); com betas de janela anterior
+  ele pode sair negativo — então o t de Shanken fica nulo e shanken_omega_negativo = True (o t de Fama–MacBeth e o de Newey–West continuam publicados).
+Ações individuais (betas fixos): empresas com os 60 meses do período dos betas observados na amostra principal (painel por empresa, intervalo mensal, observação válida);
+  cross-sections mensais de jul/2016 a jun/2026 com as empresas presentes no mês. Betas móveis das ações individuais: eA7 (fama_macbeth).
+Especificações das carteiras: principal_vw (principal) e principal_ew (sensibilidade). Nenhuma afirmação de significância.
+v2.14 (PLANO_V2_14.md, E4–E7; DECLARACOES_V2_14.md, D5):
+  * TRÊS desenhos nas carteiras: A = amostra_completa (betas e prêmios em jul/2011–jun/2026); B = betas_completos_premios_2016_2026 (EXATAMENTE os betas de A; prêmios
+    de jul/2016 a jun/2026); C = betas_fixos_60m (betas em jul/2011–jun/2016; prêmios de jul/2016 a jun/2026). A→B mede a mudança de período mantendo os betas; B→C a mudança
+    dos betas mantendo o período (decomposição aditiva das MÉDIAS; os t não se somam). B e C usam os mesmos meses (fm_carteiras_desenhos confere as chaves).
+  * Shanken: A = Teorema 2 (betas dos mesmos meses); C = APROXIMAÇÃO com c* = (T_cs/T_b)·c (janela dos betas anterior); B = sem estatística (a janela dos betas contém e
+    excede a dos prêmios: nenhum dos dois casos se aplica). Fora das condições de validade, sem estatística e com motivo.
+  * Ações individuais (extensão): Shanken RETIRADO da apresentação (a covariância dos fatores não é compatível com os intervalos efetivamente usados nos betas individuais);
+    coeficientes, Fama–MacBeth e Newey–West preservados (NW não elimina a incerteza de estimar betas).
+  * Unidade e parâmetro explícitos: carteiras em retorno MENSAL; 'const' do segundo passo é o INTERCEPTO transversal (não é o alfa temporal do passo 1).
+Saídas (dados/): fm_carteiras_passo1, fm_carteiras_premios, fm_carteiras_mensal, fm_individual_betas_fixos, fm_carteiras_desenhos
+"""
+import numpy as np
+import polars as pl
+
+from comum import Etapa
+from e09_capm_ff3 import ols_hac
+from eA7_regressoes_individuais import idx_mes, mes_de_idx, nw_media
+
+CART = ["SL", "SM", "SH", "BL", "BM", "BH"]
+FAT = {"CAPM": ["Mkt_nefin"], "FF3": ["Mkt_nefin", "SMB_nefin", "HML_nefin"]}
+FAT_IND = {"CAPM": ["Mkt_int"], "FF3": ["Mkt_int", "SMB_int", "HML_int"]}
+CORTE = "2016-06"            # último mês do período dos betas fixos (60 meses desde jul/2011)
+DESENHO = {"amostra_completa": "A", "betas_completos_premios_2016_2026": "B", "betas_fixos_60m": "C"}
+INI = "2011-07"
+
+
+def segundo_passo(meses, Y, B, F_cs, rotulo_base, F_beta=None, shanken=True, motivo_sem_shanken=None):
+    """meses: lista de índices; Y: T x N excessos (NaN = ausente); B: N x k betas; F_cs: T x k fatores nos meses das cross-sections; F_beta: fatores da janela dos betas
+    quando ela é ANTERIOR às cross-sections (None = mesmos meses, Teorema 2 de Shanken). Devolve (premios, mensal)."""
+    k = B.shape[1]
+    lam, mm = [], []
+    for t, m in enumerate(meses):
+        ok = ~np.isnan(Y[t])
+        if ok.sum() <= k + 1:
+            continue
+        X = np.column_stack([np.ones(ok.sum()), B[ok]])
+        c = np.linalg.lstsq(X, Y[t, ok], rcond=None)[0]
+        lam.append(c)
+        mm.append((m, int(ok.sum())))
+    L = np.array(lam)
+    ms = np.array([x[0] for x in mm])
+    res = []
+    c_sh, sig = None, None
+    if not shanken:
+        regra = motivo_sem_shanken or "Shanken não aplicável"
+    if len(L) > k + 1 and shanken:
+        Fv = F_cs[[i for i, m in enumerate(meses) if m in set(ms)]]
+        sig = np.atleast_2d(np.cov(Fv, rowvar=False))                   # Σf dos meses das cross-sections (termo Σf*/T)
+        lf = L[:, 1:].mean(axis=0)
+        if F_beta is None:                                               # Teorema 2: betas nos mesmos meses
+            c_sh = float(lf @ np.linalg.solve(sig, lf))
+            regra = "Shanken (1992) Teorema 2, eq. (11), p. 13: c = λ'Σf⁻¹λ (betas nos mesmos meses)"
+        else:                                                            # apêndice, (A31)–(A32): janela dos betas anterior
+            sig_b = np.atleast_2d(np.cov(F_beta, rowvar=False))
+            c_sh = float(len(L) / len(F_beta) * (lf @ np.linalg.solve(sig_b, lf)))
+            regra = "Shanken (1992) eq. (11) com c* = (T_cs/T_b)·λ'Σf_b⁻¹λ (apêndice, pp. 29–30, (A31)–(A32): janela dos betas anterior às cross-sections)"
+    nomes = ["const"] + [f"lambda_{j}" for j in range(1, k + 1)]
+    for j, n in enumerate(nomes):
+        s = L[:, j]
+        T = len(s)
+        v_fm = s.var(ddof=1) / T
+        vnw, omit = nw_media(s, list(ms))
+        row = {**rotulo_base, "coeficiente": n, "meses": T, "primeiro_mes": mes_de_idx(int(ms[0])), "ultimo_mes": mes_de_idx(int(ms[-1])), "media": float(s.mean()),
+               "ep_fama_macbeth": float(np.sqrt(v_fm)), "t_fama_macbeth": float(s.mean() / np.sqrt(v_fm)), "t_newey_west_lag4": float(s.mean() / np.sqrt(vnw)) if vnw > 0 else None,
+               "ativos_medios_por_mes": float(np.mean([x[1] for x in mm])), "graus_de_liberdade_por_cross_section_medio": float(np.mean([x[1] for x in mm])) - (k + 1)}
+        row.update({"parametro": "intercepto_segundo_passo" if j == 0 else "premio_fator", "inferencia": "Fama-MacBeth; Newey-West Bartlett 4 defasagens pela distância de calendário",
+                    "shanken_tipo": ("nao_aplicavel" if not shanken else ("teorema_2_mesmos_meses" if F_beta is None else "aproximacao_janela_dos_betas_anterior")),
+                    "shanken_motivo_ausente": None if shanken else regra})
+        if c_sh is not None:
+            sf = 0.0 if j == 0 else float(sig[j - 1, j - 1]) / T
+            # Ω̂_jj = (Ŵ − Σ̂f*)_jj/T: com betas dos mesmos meses é ≥ 0 pela identidade amostral (A14)–(A16); com a janela dos betas anterior pode sair negativo — aí a
+            # fórmula não é aplicável (variância de resíduo negativa) e o t de Shanken fica nulo, com a marca (regra de validade, não de significância)
+            om = float(v_fm - sf)
+            v_sh = (1 + c_sh) * om + sf
+            ok_sh = om >= 0 and v_sh > 0
+            row.update({"shanken_c": c_sh, "shanken_omega_jj": om, "shanken_omega_negativo": bool(om < 0), "ep_shanken": float(np.sqrt(v_sh)) if ok_sh else None,
+                        "t_shanken": float(s.mean() / np.sqrt(v_sh)) if ok_sh else None,
+                        "shanken_formula": "(1+c)(V_FM − Σf*/T) + Σf*/T; " + regra + "; conferida visualmente no PDF (sem OCR); nulo quando V_FM − Σf*/T < 0"})
+        res.append(row)
+    mens = [{**rotulo_base, "ano_mes": mes_de_idx(int(m)), "n_ativos": n, **{nm: float(v) for nm, v in zip(nomes, L[i])}} for i, (m, n) in enumerate(mm)]
+    return res, mens
+
+
+def main():
+    with Etapa(__file__) as E:
+        pn = E.ler_dado("painel_estimacao")
+        p1, prem, mens = [], [], []
+        for esp in ("principal_vw", "principal_ew"):
+            d = pn.filter(pl.col("especificacao") == esp, pl.col("seis_retornos_disponiveis"), pl.col("fatores_nefin_disponiveis"), pl.col("ano_mes") >= INI).sort("ano_mes")
+            meses_all = [idx_mes(x) for x in d["ano_mes"].to_list()]
+            Y_all = d.select([f"exc_{c}" for c in CART]).to_numpy()
+            for variante in ("amostra_completa", "betas_completos_premios_2016_2026", "betas_fixos_60m"):
+                beta_m = d["ano_mes"] <= CORTE if variante == "betas_fixos_60m" else pl.Series([True] * d.height)
+                cs_m = d["ano_mes"] > CORTE if variante != "amostra_completa" else pl.Series([True] * d.height)
+                ib, ic = np.where(beta_m.to_numpy())[0], np.where(cs_m.to_numpy())[0]
+                for mod, fs in FAT.items():
+                    Fb = d.select(fs).to_numpy()
+                    B = []
+                    for j, c in enumerate(CART):
+                        X = np.column_stack([np.ones(len(ib)), Fb[ib]])
+                        b, se, r2, r2a, _, omit, neg = ols_hac(Y_all[ib, j], X, [meses_all[i] for i in ib])
+                        B.append(b[1:])
+                        p1.append({"especificacao": esp, "variante": variante, "desenho": DESENHO[variante], "modelo": mod, "carteira": c, "meses_passo1": len(ib), "unidade": "retorno mensal",
+                                   "primeiro_mes_passo1": d["ano_mes"][int(ib[0])], "ultimo_mes_passo1": d["ano_mes"][int(ib[-1])],
+                                   "alfa": float(b[0]), "alfa_t_hac": float(b[0] / se[0]), "r2": r2, "r2_ajustado": r2a,
+                                   **{f"beta_{f.replace('_nefin', '').lower()}": float(b[i + 1]) for i, f in enumerate(fs)},
+                                   **{f"t_{f.replace('_nefin', '').lower()}": float(b[i + 1] / se[i + 1]) for i, f in enumerate(fs)}})
+                    B = np.array(B)
+                    base = {"especificacao": esp, "variante": variante, "desenho": DESENHO[variante], "modelo": mod, "ativos": "6_carteiras_2x3", "unidade": "retorno mensal",
+                            "janela_betas": f"{d['ano_mes'][int(ib[0])]}..{d['ano_mes'][int(ib[-1])]}", "janela_premios": f"{d['ano_mes'][int(ic[0])]}..{d['ano_mes'][int(ic[-1])]}"}
+                    rs, ms_ = segundo_passo([meses_all[i] for i in ic], Y_all[ic], B, Fb[ic], base, F_beta=Fb[ib] if variante == "betas_fixos_60m" else None,
+                                            shanken=variante != "betas_completos_premios_2016_2026",
+                                            motivo_sem_shanken="desenho B: os betas usam a janela completa, que contém e excede a dos prêmios; nem o Teorema 2 nem a aproximação de janela anterior se aplicam (D5)")
+                    prem += rs
+                    mens += ms_
+        # ações individuais com betas fixos (mesma divisão)
+        pe = E.ler_dado("painel_amplo_por_empresa")
+        ok = pl.col("ret").is_not_null() & pl.col("Mkt_int").is_not_null() & pl.col("Rf_int").is_not_null() & pl.col("SMB_int").is_not_null() & pl.col("HML_int").is_not_null()
+        pr = pe.filter(pl.col("tipo_intervalo") == "mensal", ok, pl.col("ano_mes") >= INI).with_columns((pl.col("ret") - pl.col("Rf_int")).alias("_ex")).sort("company_id", "ano_mes")
+        nbeta = len({x for x in pn.filter(pl.col("ano_mes") >= INI, pl.col("ano_mes") <= CORTE)["ano_mes"].to_list()})
+        ant = pr.filter(pl.col("ano_mes") <= CORTE)
+        cheias = ant.group_by("company_id").agg(pl.len().alias("_n")).filter(pl.col("_n") == nbeta).select("company_id").sort("company_id")
+        emp = cheias["company_id"].to_list()
+        depois = pr.filter(pl.col("ano_mes") > CORTE, pl.col("company_id").is_in(emp))
+        mes_cs = sorted(depois["ano_mes"].unique().to_list())
+        for mod, fs in FAT_IND.items():
+            B = []
+            for cid in emp:
+                g = ant.filter(pl.col("company_id") == cid)
+                X = np.column_stack([np.ones(g.height), g.select(fs).to_numpy()])
+                B.append(np.linalg.lstsq(X, g["_ex"].to_numpy(), rcond=None)[0][1:])
+            B = np.array(B)
+            pos = {c: i for i, c in enumerate(emp)}
+            Y = np.full((len(mes_cs), len(emp)), np.nan)
+            im = {m: i for i, m in enumerate(mes_cs)}
+            for r in depois.select("company_id", "ano_mes", "_ex").iter_rows():
+                Y[im[r[1]], pos[r[0]]] = r[2]
+            fac = pn.filter(pl.col("especificacao") == "principal_vw").select("ano_mes", *[f.replace("_int", "_nefin") for f in fs]).filter(pl.col("ano_mes").is_in(mes_cs)).sort("ano_mes")
+            Fc = fac.select([f.replace("_int", "_nefin") for f in fs]).to_numpy()
+            Fbi = ant.select("ano_mes", *fs).unique("ano_mes").sort("ano_mes").select(fs).to_numpy()     # fatores da janela dos betas (um valor por mês)
+            base = {"especificacao": "acoes_individuais", "variante": "betas_fixos_60m", "desenho": "C", "modelo": mod, "ativos": f"{len(emp)}_empresas_com_60_meses_no_passo1",
+                    "unidade": "retorno do intervalo mensal (meses de calendário; duração em dias varia)"}
+            rs, ms_ = segundo_passo([idx_mes(m) for m in mes_cs], Y, B, Fc, base, F_beta=Fbi, shanken=False,
+                                    motivo_sem_shanken="extensão (ações individuais): Shanken retirado da apresentação — a covariância dos fatores não é compatível com os intervalos "
+                                                       "efetivamente usados nos betas individuais (E4); coeficientes, Fama-MacBeth e Newey-West preservados")
+            prem += rs
+            mens += ms_
+        E.gravar(pl.DataFrame(p1, infer_schema_length=None).sort("especificacao", "variante", "modelo", "carteira"), "fm_carteiras_passo1")
+        E.gravar(pl.DataFrame(prem, infer_schema_length=None).sort("especificacao", "variante", "modelo", "coeficiente"), "fm_carteiras_premios")
+        E.gravar(pl.DataFrame(mens, infer_schema_length=None).sort("especificacao", "variante", "modelo", "ano_mes"), "fm_carteiras_mensal")
+        # E6: decomposição A -> B -> C das médias dos coeficientes, com conferência das chaves (meses) de B e C
+        pr = pl.DataFrame(prem, infer_schema_length=None).filter(pl.col("especificacao").is_in(["principal_vw", "principal_ew"]))
+        mm = pl.DataFrame(mens, infer_schema_length=None).filter(pl.col("especificacao").is_in(["principal_vw", "principal_ew"]))
+        piv = pr.select("especificacao", "modelo", "coeficiente", "desenho", "media", "t_newey_west_lag4", "meses").pivot(
+            on="desenho", index=["especificacao", "modelo", "coeficiente"], values=["media", "t_newey_west_lag4", "meses"])
+        chv = mm.group_by("especificacao", "modelo", "variante").agg(pl.col("ano_mes").sort().str.join(";").alias("_m"))
+        mb = chv.filter(pl.col("variante") == "betas_completos_premios_2016_2026").select("especificacao", "modelo", pl.col("_m").alias("_mb"))
+        mc = chv.filter(pl.col("variante") == "betas_fixos_60m").select("especificacao", "modelo", pl.col("_m").alias("_mc"))
+        piv = piv.join(mb.join(mc, on=["especificacao", "modelo"]), on=["especificacao", "modelo"], how="left").with_columns(
+            (pl.col("_mb") == pl.col("_mc")).alias("meses_B_iguais_C")).drop("_mb", "_mc").with_columns(
+            (pl.col("media_B") - pl.col("media_A")).alias("efeito_periodo_A_para_B"), (pl.col("media_C") - pl.col("media_B")).alias("efeito_betas_B_para_C"))
+        E.gravar(piv.sort("especificacao", "modelo", "coeficiente"), "fm_carteiras_desenhos")
+        E.gravar(pl.DataFrame({"company_id": emp}).with_columns(pl.lit(nbeta).alias("meses_no_passo1")), "fm_individual_betas_fixos")
+        with pl.Config(tbl_rows=40, tbl_width_chars=220):
+            print(pl.DataFrame(prem, infer_schema_length=None).select("especificacao", "variante", "modelo", "coeficiente", "meses", "media", "t_fama_macbeth", "t_newey_west_lag4"))
+
+
+if __name__ == "__main__":
+    main()

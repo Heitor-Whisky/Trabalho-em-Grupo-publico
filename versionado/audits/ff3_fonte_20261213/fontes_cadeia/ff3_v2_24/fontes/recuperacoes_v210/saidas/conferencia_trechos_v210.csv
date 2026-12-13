@@ -1,0 +1,60 @@
+caso,conferencia,segmentos,encontrados,campos_no_trecho
+ADHM3_2020,conferido,2,2,
+AELP3_2018,conferido,4,4,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero
+AMPI3_2012,conferido,10,10,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | valor_dinheiro_por_acao=ausente; preco_leilao_opa=ausente | preco_resgate=numero
+ANDG3B_2019,conferido,4,4,relacao_novas_por_antiga=numero | relacao_novas_por_antiga=numero | valor_dinheiro_por_acao=numero
+APTI4_2018,conferido,1,1,
+BLUT4_2022,conferido,4,4,
+BPHA3_2019,conferido,5,5,
+CAFE4_2012,conferido,3,3,
+CALI4_2020,conferido,5,5,relacao_novas_por_antiga=numero | data_ultimo_pregao_antes=numero | valor_dinheiro_por_acao=numero
+CASN4_2020,conferido,1,1,
+CBMA4_2017,conferido,2,2,
+CCHI3_2015,conferido,5,5,
+CCXC3_2020,conferido,3,3,data_ultimo_pregao_antes=numero
+CLAN4_2013,conferido,3,3,
+COBE6B_2013,conferido,4,4,
+CORR4_2021,conferido,11,11,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero
+CPTP3B_2016,conferido,5,5,
+CTNM4_2024,conferido,2,2,
+CTPC3_2012,conferido,5,5,
+DMMO3_2023,conferido,9,9,relacao_novas_por_antiga=numero; valor_dinheiro_por_acao=numero | data_ultimo_pregao_antes=numero | valor_dinheiro_por_acao=numero; data_ultimo_pregao_antes=numero; preco_resgate=numero
+DUQE4_2014,conferido,2,2,
+ECPR4_2022,conferido,10,10,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | valor_dinheiro_por_acao=numero
+FBMC4_2019,conferido,2,2,
+FRTA3_2024,conferido,2,2,
+FTRX3_2013,conferido,7,7,
+GOLL54_2026,conferido,10,10,relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero | preco_leilao_opa=numero; data_leilao_opa=ausente
+IGBR3_2023,conferido,10,10,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero | valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | valor_dinheiro_por_acao=numero
+IMBI4_2016,conferido,1,1,
+ITEC3_2019,conferido,3,3,relacao_novas_por_antiga=numero | data_ultimo_pregao_antes=numero | valor_dinheiro_por_acao=numero
+LHER4_2015,conferido,12,12,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | data_leilao_opa=numero
+MEND6_2020,conferido,2,2,
+MMAQ4_2025,conferido,4,4,valor_dinheiro_por_acao=numero
+MMXM3_2021,conferido,3,3,
+MOSI3_2022,conferido,1,1,relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero
+MTIG4_2022,conferido,4,4,relacao_novas_por_antiga=numero | data_ultimo_pregao_antes=numero
+OGXP3_2019,conferido,2,2,relacao_novas_por_antiga=numero | data_ultimo_pregao_antes=numero
+POWE3_2022,conferido,10,10,relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero | relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero | valor_dinheiro_por_acao=numero
+PRTX3_2012,conferido,6,6,relacao_novas_por_antiga=numero; data_ultimo_pregao_antes=numero | relacao_novas_por_antiga=numero
+PTPA4_2016,conferido,10,10,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero; preco_resgate=numero | valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero
+QGNP4B_2012,conferido,6,6,valor_dinheiro_por_acao=ausente; preco_leilao_opa=ausente
+REEM4_2012,conferido,7,7,valor_dinheiro_por_acao=ausente; preco_leilao_opa=ausente; data_leilao_opa=numero; preco_resgate=ausente | data_leilao_opa=numero
+RIOS3_2026,conferido,5,5,
+RJCP3_2016,conferido,6,6,
+RSIP3_2013,conferido,8,8,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | data_leilao_opa=numero
+SCLO4_2017,conferido,1,1,
+SGEN4_2013,conferido,4,4,
+SGPS3_2024,conferido,2,2,
+SJOS4_2017,conferido,1,1,
+SLED4_2023,conferido,8,8,
+SPRT3B_2019,conferido,5,5,valor_dinheiro_por_acao=numero
+SULT4_2017,conferido,4,4,valor_dinheiro_por_acao=numero | valor_dinheiro_por_acao=numero
+TCNO4_2022,conferido,2,2,
+TEKA4_2025,conferido,6,6,
+TENE7_2017,conferido,1,1,
+TOYB4_2019,conferido,6,6,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero | data_leilao_opa=numero
+UCOP4_2012,conferido,6,6,valor_dinheiro_por_acao=numero; preco_leilao_opa=numero; data_leilao_opa=numero
+VSPT3_2016,conferido,5,5,
+WISA4_2012,conferido,3,3,
+YBRA4_2023,conferido,4,4,

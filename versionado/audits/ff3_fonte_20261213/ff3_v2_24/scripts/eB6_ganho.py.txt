@@ -1,0 +1,153 @@
+"""eB6: COMPARAÇÃO v2.8 -> v2.9 por chave, medida contra os dados gravados das duas versões (PLANO_V2_9.md).
+
+Observações (empresa-mês do painel por empresa e do complemento da representante), cada uma em UMA situação:
+  identica | corrigida (mesma chave, valor diferente; causa pelo diário da v2.9: distribuição em outro ativo (R1), evento inferido documentado (R5) ou outra) |
+  recuperada | retirada (marca C sem distribuição registrada ou destino sem valor (R1); outra) | reclassificada (tipo de intervalo mudou).
+Cobertura: situação exclusiva das duas versões (cobertura_empresa_mes), por número do componente.
+Métricas: cobertura efetiva e potencial nas duas versões; certificação (com e sem direitos); 2x3; Fama-MacBeth; conferência com o MarketData.
+Painel por cadeia: retornos de cadeia alterados listados por chave (instrumento_raiz, ano_mes), em qualquer tipo de intervalo.
+Saídas (dados/): ganho_<TAG_ANT>_<TAG>, comparacao_observacoes_<TAG_ANT>_<TAG>, comparacao_cobertura_<TAG_ANT>_<TAG>, comparacao_fama_macbeth_<TAG_ANT>_<TAG>
+"""
+import polars as pl
+
+from comum import Etapa
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+
+def main():
+    with Etapa(__file__) as E:
+        met = []
+
+        def m(nome, antes, depois, nota=""):
+            met.append({"metrica": nome, f"{_COL_ANT}": antes, f"{_COL}": depois, "diferenca": (depois - antes) if (antes is not None and depois is not None) else None, "nota": nota})
+        chave = ["company_id", "ano_mes"]
+        # ---------------- painel por empresa (todas as linhas) ----------------
+        cols = ["company_id", "ano_mes", "instrumento_raiz", "tipo_intervalo", "ret", "observacao_mensal_valida", "retorno_patrimonial_verificado", "data_inicio", "data_fim", "motivo_falha"]
+        _p7 = E.ler_anterior("painel_amplo_por_empresa")
+        p7 = _p7.select([pl.col("retorno_total_certificado").alias(c) if (c == "retorno_patrimonial_verificado" and c not in _p7.columns) else pl.col(c) for c in cols])   # nome até a v2.10
+        p8 = E.ler_dado("painel_amplo_por_empresa").select(cols)
+        # causas pelo diário da v2.9, por empresa-mês: distribuição em outro ativo registrada (R1) e eventos inferidos com resultado documental (R5)
+        dd = E.ler_dado("retorno_diario", columns=["company_id", "data", "marca_ret", "valor_ativos_distribuidos_por_acao", "fonte_evento", "evento_documentado_classe_adicional"]).with_columns(
+            pl.col("data").dt.strftime("%Y-%m").alias("ano_mes"))
+        cz = dd.group_by(*chave).agg((pl.col("valor_ativos_distribuidos_por_acao").is_not_null() | pl.col("marca_ret").str.starts_with("cisao")).any().alias("_dist"),
+                                     pl.col("fonte_evento").fill_null("").str.contains("documento_v29|inferido_retirado").any().alias("_r5"),
+                                     # v2.11: evento documentado aplicado à classe abrangida (T1.1) e entrega valorada depois do pregão do ex (T3.1)
+                                     pl.col("evento_documentado_classe_adicional").fill_null(False).any().alias("_t11"),
+                                     (pl.col("marca_ret") == "entrega_valorada_depois_do_pregao_ex").any().alias("_t31"))
+        # sucessões novas do lote de saídas da v2.9 (R6): junções cujo instrumento antigo está entre os casos aplicados
+        _F = __import__("comum").FONTES
+        sd29 = pl.concat([E.ler_csv(f, infer_schema_length=0).select("ticker_antes") for f in [_F / "recuperacoes_v29" / "saidas" / "saidas_coletadas_v29.csv",
+                                                                                                 *sorted((_F / "recuperacoes_v210" / "saidas").glob("saidas_coletadas_v210_parte*.csv"))]
+                          if f.exists()])["ticker_antes"].unique()
+        r6c = E.ler_dado("painel_amplo_mensal").select("company_id", "ano_mes", "ticker_raiz").filter(pl.col("ticker_raiz").is_in(sd29.implode())).select("company_id", "ano_mes").unique().with_columns(
+            pl.lit(True).alias("_r6"))
+        cz = cz.join(r6c, on=chave, how="full", coalesce=True).with_columns(pl.col("_dist").fill_null(False), pl.col("_r5").fill_null(False), pl.col("_r6").fill_null(False),
+                                                                             pl.col("_t11").fill_null(False), pl.col("_t31").fill_null(False))
+        j = p7.join(p8, on=chave, how="full", coalesce=True, suffix=f"_{_TAG}").join(cz, on=chave, how="left")
+        com_ret7 = pl.col("ret").is_not_null()
+        com_ret8 = pl.col(f"ret_{_TAG}").is_not_null()
+        dif = (pl.col("ret") - pl.col(f"ret_{_TAG}")).abs() > 1e-12
+        j = j.with_columns(
+            pl.when(com_ret7 & ~com_ret8 & pl.col("_t31").fill_null(False)).then(pl.lit("retirada: entrega valorada depois do pregão do ex (T3.1, variante estrita)"))
+            .when(com_ret7 & ~com_ret8 & pl.col(f"motivo_falha_{_TAG}").fill_null("").str.contains("cisao")).then(pl.lit("retirada: marca C sem distribuição registrada ou destino sem valor (R1)"))
+            .when(com_ret7 & ~com_ret8).then(pl.lit("retirada: outra"))
+            .when(~com_ret7 & com_ret8).then(pl.lit("recuperada"))
+            .when(com_ret7 & (pl.col("tipo_intervalo") != pl.col(f"tipo_intervalo_{_TAG}"))).then(pl.lit("reclassificada: tipo de intervalo"))
+            .when(com_ret7 & dif & pl.col("_t11").fill_null(False)).then(pl.lit("corrigida: evento documentado na classe abrangida (T1.1)"))
+            .when(com_ret7 & dif & pl.col("_dist").fill_null(False)).then(pl.lit("corrigida: distribuição em outro ativo (R1)"))
+            .when(com_ret7 & dif & pl.col("_r5").fill_null(False)).then(pl.lit("corrigida: evento inferido com resultado documental (R5)"))
+            .when(com_ret7 & dif & pl.col("_r6").fill_null(False)).then(pl.lit("corrigida: sucessão do lote de saídas (R6)"))
+            .when(com_ret7 & dif).then(pl.lit("corrigida: outra"))
+            # v2.11 (T6.1): mesmo valor, verificação diferente (indicadores específicos da T4.1)
+            .when(com_ret7 & (pl.col("retorno_patrimonial_verificado").fill_null(False) != pl.col(f"retorno_patrimonial_verificado_{_TAG}").fill_null(False))).then(pl.lit("reclassificada: verificação"))
+            .when(com_ret7).then(pl.lit("identica")).otherwise(pl.lit("sem retorno nas duas")).alias("situacao"),
+            pl.lit("painel_por_empresa").alias("base"))
+        obs_p = j.select("base", *chave, pl.col("tipo_intervalo").alias(f"tipo_{_TAG_ANT}"), pl.col(f"tipo_intervalo_{_TAG}").alias(f"tipo_{_TAG}"), pl.col("ret").alias(f"ret_{_TAG_ANT}"), f"ret_{_TAG}",
+                         pl.col("observacao_mensal_valida").alias(f"valida_{_TAG_ANT}"), pl.col(f"observacao_mensal_valida_{_TAG}").alias(f"valida_{_TAG}"), "situacao")
+        # ---------------- complemento da representante ----------------
+        rc = E.ler_dado(f"complemento_reconciliacao_{_TAG_ANT}")
+        obs_c = rc.select(pl.lit("complemento_representante").alias("base"), *chave, pl.lit(None, pl.String).alias(f"tipo_{_TAG_ANT}"), pl.lit(None, pl.String).alias(f"tipo_{_TAG}"),
+                          f"ret_{_TAG_ANT}", f"ret_{_TAG}", pl.col(f"valida_{_TAG_ANT}"), pl.col(f"valida_{_TAG}"), "situacao")
+        # ---------------- painel por cadeia (todas as cadeias): retornos corrigidos por chave (instrumento_raiz, ano_mes) ----------------
+        kc = ["instrumento_raiz", "ano_mes"]
+        q7 = E.ler_anterior("painel_amplo_mensal").select(*kc, "company_id", pl.col("tipo_intervalo").alias(f"tipo_{_TAG_ANT}"), pl.col("ret").alias(f"ret_{_TAG_ANT}"), pl.col("observacao_mensal_valida").alias(f"valida_{_TAG_ANT}"))
+        q8 = E.ler_dado("painel_amplo_mensal").select(*kc, pl.col("company_id").alias("_cid8"), pl.col("tipo_intervalo").alias(f"tipo_{_TAG}"), pl.col("ret").alias(f"ret_{_TAG}"),
+                                                      pl.col("observacao_mensal_valida").alias(f"valida_{_TAG}"))
+        q8 = q8.join(E.ler_dado("painel_amplo_mensal").select(*kc, pl.col("ticker_raiz").alias("ticker_raiz_q")), on=kc, how="left")
+        qj = q7.join(q8, on=kc, how="inner").filter(pl.col(f"ret_{_TAG_ANT}").is_not_null(), pl.col(f"ret_{_TAG}").is_not_null(), (pl.col(f"ret_{_TAG_ANT}") - pl.col(f"ret_{_TAG}")).abs() > 1e-12)
+        qj = qj.join(cz, on=chave, how="left")
+        obs_q = qj.select(pl.lit("painel_por_cadeia").alias("base"), "company_id", "ano_mes", "instrumento_raiz", f"tipo_{_TAG_ANT}", f"tipo_{_TAG}", f"ret_{_TAG_ANT}", f"ret_{_TAG}", f"valida_{_TAG_ANT}", f"valida_{_TAG}",
+                          pl.when(pl.col("_t11").fill_null(False)).then(pl.lit("corrigida: evento documentado na classe abrangida (T1.1)"))
+                          .when(pl.col("_dist").fill_null(False)).then(pl.lit("corrigida: distribuição em outro ativo (R1)")).when(pl.col("_r5").fill_null(False))
+                          .then(pl.lit("corrigida: evento inferido com resultado documental (R5)")).when(pl.col("_r6").fill_null(False) & pl.col("ticker_raiz_q").is_in(sd29.implode()))
+                          .then(pl.lit("corrigida: sucessão do lote de saídas (R6)")).otherwise(pl.lit("corrigida: outra")).alias("situacao"))
+        obs = pl.concat([obs_p, obs_c, obs_q], how="diagonal_relaxed").filter(pl.col("situacao") != "sem retorno nas duas")
+        E.gravar(obs.sort("base", *chave), f"comparacao_observacoes_{_TAG_ANT}_{_TAG}")
+        for b_, s_, n in obs.group_by("base", "situacao").len().sort("base", "situacao").iter_rows():
+            m(f"observações {b_}: {s_}", None, n)
+        # retornos mensais por cadeia alterados, em qualquer tipo de intervalo
+        _r7 = E.ler_anterior("retorno_mensal")
+        r7 = _r7.select("instrumento_raiz", "ano_mes", pl.col("ret_m_patrimonio").alias("r7"),
+                        pl.col("retorno_total_certificado" if "retorno_total_certificado" in _r7.columns else "retorno_patrimonial_verificado").alias("c7"))   # nome antigo até a v2.10
+        r8 = E.ler_dado("retorno_mensal").select("instrumento_raiz", "ano_mes", pl.col("ret_m_patrimonio").alias("r8"), "status_mes", pl.col("retorno_patrimonial_verificado").alias("c8"),
+                                                 "retorno_com_direitos_verificado", "ret_m_com_direitos", "dias_marca_C_nao_interpretada")
+        rr = r7.join(r8, on=["instrumento_raiz", "ano_mes"], how="inner")
+        m("retornos mensais por cadeia com valor alterado (todos os meses e tipos)", 0, rr.filter((pl.col("r7") - pl.col("r8")).abs() > 1e-12).height)
+        m("retornos mensais por cadeia que viraram nulos (todos os meses e tipos)", 0, rr.filter(pl.col("r7").is_not_null(), pl.col("r8").is_null()).height)
+        m("  dos quais por marca C não interpretada (R1)", 0, rr.filter(pl.col("r7").is_not_null(), pl.col("r8").is_null(), pl.col("dias_marca_C_nao_interpretada") > 0).height)
+        m("meses por cadeia que deixaram de ser certificados (todos os meses)", 0, rr.filter(pl.col("c7").fill_null(False), ~pl.col("c8").fill_null(False)).height)
+        m("meses por cadeia com retorno com direitos diferente do patrimonial (R3)", 0, r8.filter((pl.col("ret_m_com_direitos") - pl.col("r8")).abs() > 1e-12).height)
+        m("meses por cadeia certificados com direitos (R3, marca paralela)", None, int(r8["retorno_com_direitos_verificado"].fill_null(False).sum()),
+          "exige marca S interpretada (termos da subscrição da B3 e preço da classe subscrita)")
+        # ---------------- cobertura ----------------
+        d7 = E.ler_anterior("cobertura_empresa_mes")
+        c8 = E.ler_dado("cobertura_empresa_mes")
+        k7 = d7.filter(pl.col("intervalo_calculavel"))
+        k8 = c8.filter(pl.col("intervalo_calculavel"))
+
+        def pot(k):
+            return int((k["disponivel_instrumento_proprio"] | k["aproximado_qualquer_instrumento"] | k["disponivel_qualquer_cadeia"] | k["utilizado_com_complemento"]).sum()
+                       - k["utilizado_com_complemento"].sum())
+        m("intervalos calculáveis (denominador)", k7.height, k8.height)
+        m("calculáveis com retorno principal da representante (efetivo)", int(k7["utilizado_principal_representante"].sum()), int(k8["utilizado_principal_representante"].sum()))
+        m("calculáveis com principal ou complemento da representante (efetivo, sensibilidade)", int(k7["utilizado_com_complemento"].sum()), int(k8["utilizado_com_complemento"].sum()))
+        m("calculáveis com retorno disponível só em outra classe ou cadeia (POTENCIAL, não usado)", pot(k7), pot(k8))
+        m("retornos totais certificados da representante (observações válidas)", int(d7["retorno_total_certificado_representante" if "retorno_total_certificado_representante" in d7.columns else "retorno_patrimonial_verificado_representante"].sum()), int(c8["retorno_patrimonial_verificado_representante"].sum()),
+          "v2.9: certificação exige a marca C interpretada (R2)")
+        num = lambda c: pl.col(c).str.extract(r"^(\d)_", 1)
+        cc = d7.select(*chave, pl.col("situacao").alias(f"situacao_{_TAG_ANT}")).join(c8.select(*chave, pl.col("situacao").alias(f"situacao_{_TAG}"), "intervalo_calculavel"), on=chave, how="inner")
+        cc = cc.with_columns((num(f"situacao_{_TAG_ANT}") != num(f"situacao_{_TAG}")).fill_null(False).alias("reclassificada"))
+        E.gravar(cc.filter(pl.col("reclassificada")).sort(*chave), f"comparacao_cobertura_{_TAG_ANT}_{_TAG}")
+        for a_, b_, n in cc.filter(pl.col("reclassificada")).group_by(f"situacao_{_TAG_ANT}", f"situacao_{_TAG}").len().sort(f"situacao_{_TAG_ANT}", f"situacao_{_TAG}").iter_rows():
+            m(f"cobertura reclassificada: {a_} -> {b_}", None, n)
+        # ---------------- 2x3 ----------------
+        a7 = E.ler_anterior("ff3_classificacao").filter(pl.col("classificavel_principal")).select("company_id", "ano_formacao", pl.col("portfolio_principal").alias(f"pf_{_TAG_ANT}"))
+        a8 = E.ler_dado("ff3_classificacao").filter(pl.col("classificavel_principal")).select("company_id", "ano_formacao", pl.col("portfolio_principal").alias(f"pf_{_TAG}"))
+        cj = a8.join(a7, on=["company_id", "ano_formacao"], how="full", coalesce=True)
+        m("empresas-ano classificáveis na 2x3 (variante principal)", a7.height, a8.height)
+        m("  reclassificadas na 2x3", 0, cj.filter(pl.col(f"pf_{_TAG_ANT}").is_not_null(), pl.col(f"pf_{_TAG}").is_not_null(), pl.col(f"pf_{_TAG_ANT}") != pl.col(f"pf_{_TAG}")).height)
+        pp7 = E.ler_anterior("ff3_painel_acoes", columns=["company_id", "ano_mes", "ret_m_patrimonio"])
+        pp8 = E.ler_dado("ff3_painel_acoes", columns=["company_id", "ano_mes", "ret_m_patrimonio"])
+        pj = pp8.join(pp7, on=chave, how="full", coalesce=True, suffix=f"_{_TAG_ANT}")
+        m("retornos da 2x3 (ff3_painel_acoes) alterados", 0, pj.filter(((pl.col("ret_m_patrimonio") - pl.col(f"ret_m_patrimonio_{_TAG_ANT}")).abs() > 1e-12)
+                                                                      | (pl.col("ret_m_patrimonio").is_null() != pl.col(f"ret_m_patrimonio_{_TAG_ANT}").is_null())).height)
+        # ---------------- Fama-MacBeth ----------------
+        f7 = E.ler_anterior(f"fama_macbeth_{_TAG_ANT}").select("modelo", "coeficiente", pl.col("media").alias(f"media_{_TAG_ANT}"), pl.col("t_newey_west_lag4").alias(f"t_nw_{_TAG_ANT}"))
+        f8 = E.ler_dado(f"fama_macbeth_{_TAG}").select("modelo", "coeficiente", pl.col("media").alias(f"media_{_TAG}"), pl.col("t_newey_west_lag4").alias(f"t_nw_{_TAG}"))
+        fj = f8.join(f7, on=["modelo", "coeficiente"], how="full", coalesce=True).sort("modelo", "coeficiente")
+        E.gravar(fj, f"comparacao_fama_macbeth_{_TAG_ANT}_{_TAG}")
+        m("Fama-MacBeth: coeficientes com média alterada", 0, fj.filter((pl.col(f"media_{_TAG_ANT}") - pl.col(f"media_{_TAG}")).abs() > 1e-12).height)
+        # ---------------- MarketData ----------------
+        v7 = E.ler_anterior("conferencia_retornos_divergencias").filter(pl.col("janela") == "janela_principal")
+        v8 = E.ler_dado("conferencia_retornos_divergencias").filter(pl.col("janela") == "janela_principal")
+        m("divergências > 0,5 p.p. com o MarketData (janela principal)", v7.height, v8.height)
+        for cs in ("convencao_reconciliada", "evento_ausente", "evento_divergente", "nao_resolvido"):
+            m(f"  causa {cs}", v7.filter(pl.col("causa") == cs).height, v8.filter(pl.col("causa") == cs).height)
+        out = pl.DataFrame(met, infer_schema_length=None)
+        E.gravar(out, f"ganho_{_TAG_ANT}_{_TAG}")
+        with pl.Config(tbl_rows=100, tbl_width_chars=220, fmt_str_lengths=95):
+            print(out)
+
+
+if __name__ == "__main__":
+    main()

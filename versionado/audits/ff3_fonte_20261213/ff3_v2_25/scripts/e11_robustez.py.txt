@@ -1,0 +1,170 @@
+"""e11: robustez, perdas por filtro e concentração da v2.9. Cenários definidos antes de ver resultados e TODOS reportados (nenhuma regra é escolhida por significância).
+Todas as carteiras são recalculadas do painel ação-mês (ff3_painel_acoes) com a mesma regra: posições com retorno conhecido; VW por peso documental do mês anterior; EW simples.
+Cenários herdados da v2.2: principal/nefin/semfiltro/serie_retrospectiva x vw/ew; principal_vw_ajustado; principal_sem_sem_negociacao; principal_sem_provento_pendente; principal_so_certificado;
+principal_so_quantidade_atual; principal_sem_pl_apos_formacao; principal_sem_opa_politica; principal_sem_defasada_e_sem_tesouraria.
+Cenários novos da v2.4 (acrescentados por causa das correções, não por resultados): principal_so_peso_valido (peso totalmente válido), principal_sem_evidencia_posterior (sem âncora cuja escala, exclusão ou
+versão dependa de documento posterior), principal_sem_ancora_nao_reconciliada, principal_vw_opa_remanescente (série do remanescente no lugar da do aderente).
+v2.17 (DECLARACOES_V2_17.md, D27, D28): principal_sem_tesouraria_incerta (sem posições sem tesouraria publicada nem com tesouraria de incerteza conhecida); principal_sem_ancora_nao_reconciliada
+continua retirando só as DIVERGÊNCIAS (a âncora sem reconciliação disponível fica, como antes); principal_so_peso_valido segue a definição atual do peso totalmente válido (mais restrita).
+Saídas (dados/): <TAG>_robustez, <TAG>_perdas_por_filtro, <TAG>_concentracao
+"""
+import polars as pl
+
+from comum import FIM_PAINEL, INICIO_PAINEL, Etapa
+from versao import ARQ_ROTULO as _ARQ, COL as _COL, COL_ANT as _COL_ANT, TAG as _TAG, TAG_ANT as _TAG_ANT  # noqa: F401 (item 11: nomes por versão)
+
+PORTS = ["S/L", "S/M", "S/H", "B/L", "B/M", "B/H"]
+OPA = ["leilao_opa_aderente", "leilao_opa_aderente_pendente", "recebivel_opa", "caixa_opa_rf", "caixa_opa_sem_rf_no_nefin"]
+
+
+def carteiras(p, col, peso, ret="ret_m_patrimonio", wcol="w"):
+    q = p.filter(pl.col(col).is_not_null(), pl.col("ano_mes") >= INICIO_PAINEL, pl.col("ano_mes") <= FIM_PAINEL).rename({col: "portfolio"})
+    if peso == "vw":
+        ok = q.filter(pl.col(ret).is_not_null() & pl.col(wcol).is_not_null() & (pl.col(wcol) > 0))
+        return ok.group_by("ano_mes", "portfolio").agg(((pl.col(ret) * pl.col(wcol)).sort().sum() / pl.col(wcol).sort().sum()).alias("ret"), pl.len().alias("n"),
+                                                       ((pl.col(wcol) / pl.col(wcol).sort().sum()) ** 2).sort().sum().alias("hhi"), pl.col("company_id").unique().alias("_emp"), pl.col("setor").unique().alias("_set"))
+    ok = q.filter(pl.col(ret).is_not_null())
+    return ok.group_by("ano_mes", "portfolio").agg(pl.col(ret).sort().mean().alias("ret"), pl.len().alias("n"), (1 / pl.len()).alias("hhi"), pl.col("company_id").unique().alias("_emp"), pl.col("setor").unique().alias("_set"))
+
+
+def fatores(r):
+    w = r.pivot(on="portfolio", index="ano_mes", values="ret").sort("ano_mes")
+    if not all(c in w.columns for c in PORTS):
+        return None
+    return w.drop_nulls(PORTS).with_columns(((pl.col("S/L") + pl.col("S/M") + pl.col("S/H")) / 3 - (pl.col("B/L") + pl.col("B/M") + pl.col("B/H")) / 3).alias("SMB"),
+                                             ((pl.col("S/H") + pl.col("B/H")) / 2 - (pl.col("S/L") + pl.col("B/L")) / 2).alias("HML")).select("ano_mes", "SMB", "HML")
+
+
+def decompor(nome, r, ref):
+    """Mudança da sensibilidade em relação à principal (mesma ponderação): efeito de JANELA = principal nos meses da alternativa - principal em todos os meses;
+    efeito de COMPOSIÇÃO = alternativa - principal nos MESMOS meses. Soma = alternativa - principal."""
+    fa, fp = fatores(r), fatores(ref)
+    if fa is None or fp is None:
+        return {"cenario": nome}
+    comum_ = fp.join(fa.select("ano_mes"), on="ano_mes", how="inner")
+    j = fa.join(fp, on="ano_mes", suffix="_p")
+    out = {"cenario": nome, "meses_alternativa": fa.height, "meses_principal": fp.height}
+    for f in ("SMB", "HML"):
+        out[f"{f}_principal_todos"] = fp[f].mean()
+        out[f"{f}_principal_mesmos_meses"] = comum_[f].mean()
+        out[f"{f}_alternativa"] = fa[f].mean()
+        out[f"{f}_efeito_janela"] = comum_[f].mean() - fp[f].mean()
+        out[f"{f}_efeito_composicao"] = fa[f].mean() - comum_[f].mean()
+        out[f"{f}_corr_com_principal_mesmos_meses"] = j.select(pl.corr(f, f + "_p")).item() if j.height > 2 else None
+    return out
+
+
+def resumo(nome, r, nef):
+    w = r.pivot(on="portfolio", index="ano_mes", values="ret").sort("ano_mes")
+    n = r.group_by("portfolio").agg(pl.col("n").sort().mean().alias("n_medio"), pl.col("n").min().alias("n_min")).sort("portfolio")      # v2.7: ordem fixa antes da soma
+    if not all(c in w.columns for c in PORTS):
+        return {"cenario": nome, "meses": 0}
+    w = w.drop_nulls(PORTS).join(nef, on="ano_mes", how="inner").with_columns(
+        ((pl.col("S/L") + pl.col("S/M") + pl.col("S/H")) / 3 - (pl.col("B/L") + pl.col("B/M") + pl.col("B/H")) / 3).alias("SMB_v25"),
+        ((pl.col("S/H") + pl.col("B/H")) / 2 - (pl.col("S/L") + pl.col("B/L")) / 2).alias("HML_v25"))
+    emp = r.explode("_emp")["_emp"].n_unique() if "_emp" in r.columns else None
+    setr = r.explode("_set")["_set"].n_unique() if "_set" in r.columns else None
+    linha = {"cenario": nome, "meses": w.height, "n_acoes_medio_total": n["n_medio"].sum(), "n_min_celula": n["n_min"].min(), f"SMB_{_TAG}_media": w["SMB_v25"].mean(), f"HML_{_TAG}_media": w["HML_v25"].mean(),
+             "empresas_distintas": emp, "setores_distintos": setr, "hhi_mediano": r["hhi"].median() if "hhi" in r.columns else None,
+             **{"n_medio_" + pt.replace("/", ""): r.filter(pl.col("portfolio") == pt)["n"].mean() for pt in PORTS},
+             "SMB_corr_nefin": w.select(pl.corr("SMB_v25", "SMB_nefin")).item(), "HML_corr_nefin": w.select(pl.corr("HML_v25", "HML_nefin")).item()}
+    for pt in PORTS:
+        linha["exc_" + pt.replace("/", "")] = (w[pt] - w["Rf"]).mean()
+    return linha
+
+
+def main():
+    with Etapa(__file__) as E:
+        p = E.ler_dado("ff3_painel_acoes")
+        cls = E.ler_dado("ff3_classificacao")
+        cart = E.ler_dado("ff3_carteiras_mensais")
+        rmr = E.ler_dado("retorno_mensal_remanescente")
+        pe = E.ler_dado("painel_estimacao").filter(pl.col("especificacao") == "principal_vw").select("ano_mes", "Rf", "SMB_nefin", "HML_nefin")
+        p = p.join(cls.select("ano_formacao", "company_id", "ticker", "pl_entregue_apos_formacao", "setor"), on=["ano_formacao", "company_id", "ticker"], how="left")
+        # v2.14 (T2): critério único de evidência posterior (comum.expr_evidencia_posterior_na_ancora): exclusão com evidência posterior em qualquer categoria, escala por FRE
+        # posterior ou valor de versão posterior usado antes da entrega; exclusão com evidência contemporânea NÃO conta
+        p = p.with_columns(__import__("comum").expr_evidencia_posterior_na_ancora().alias("evidencia_posterior_na_ancora"))
+        cen = []
+        for v in ("principal", "nefin", "semfiltro", "serie_retrospectiva"):
+            wcol = "peso_serie_retrospectiva" if v == "serie_retrospectiva" else "w"
+            for peso in ("vw", "ew"):
+                cen.append((f"{v}_{peso}", carteiras(p, f"portfolio_{v}", peso, wcol=wcol)))
+        P = "portfolio_principal"
+        # série do remanescente: substitui o retorno nos meses de política de OPA (aderente) pelo do remanescente da mesma cadeia
+        rem = rmr.select("instrumento_raiz", "ano_mes", pl.col("ret_m_patrimonio").alias("_ret_rem"), pl.col("status_mes").alias("_st_rem")) if rmr.height else None
+        if rem is not None:
+            pr = p.join(rem, on=["instrumento_raiz", "ano_mes"], how="left")
+            pr = pr.with_columns(pl.when(pl.col("status_mes").is_in(OPA)).then(pl.col("_ret_rem")).otherwise(pl.col("ret_m_patrimonio")).alias("ret_m_patrimonio"))
+        cen += [("principal_vw_ajustado", carteiras(p, P, "vw", ret="ret_m_ajustado")),
+                ("principal_sem_sem_negociacao", carteiras(p.filter(pl.col("status_mes") != "sem_negociacao"), P, "vw")),
+                ("principal_sem_provento_pendente", carteiras(p.filter(pl.col("dias_provento_nao_registrado").fill_null(0) == 0), P, "vw")),
+                ("principal_so_certificado", carteiras(p.filter(pl.col("retorno_patrimonial_verificado").fill_null(False)), P, "vw")),
+                ("principal_so_quantidade_atual", carteiras(p.filter(pl.col("quantidade_atual").fill_null(False)), P, "vw")),
+                ("principal_sem_pl_apos_formacao", carteiras(p.filter(~pl.col("pl_entregue_apos_formacao").fill_null(False)), P, "vw")),
+                ("principal_sem_opa_politica", carteiras(p.filter(~pl.col("status_mes").is_in(OPA)), P, "vw")),
+                ("principal_sem_defasada_e_sem_tesouraria", carteiras(p.filter(pl.col("quantidade_atual").fill_null(False) & ~pl.col("sem_tesouraria_publicada").fill_null(False)), P, "vw")),
+                ("principal_so_peso_valido", carteiras(p.filter(pl.col("peso_totalmente_valido").fill_null(False) | (pl.col("base_do_peso") == "valor_da_posicao_capitalizado_pelo_retorno")), P, "vw")),
+                ("principal_sem_evidencia_posterior", carteiras(p.filter(~pl.col("evidencia_posterior_na_ancora")), P, "vw")),
+                ("principal_sem_ancora_nao_reconciliada", carteiras(p.filter(~pl.col("ancora_com_divergencia_na_reconciliacao").fill_null(False)), P, "vw")),
+                ("principal_sem_tesouraria_incerta", carteiras(p.filter(~pl.col("sem_tesouraria_publicada").fill_null(False) & pl.col("motivo_incerteza_tesouraria").is_null()), P, "vw"))]
+        if rem is not None:
+            cen.append(("principal_vw_opa_remanescente", carteiras(pr, P, "vw")))
+        # v2.4: isolam a disponibilidade temporal das quantidades (pré-registradas em PLANO_V2_4.md)
+        cen += [("principal_vw_q_reconstruida", carteiras(p, P, "vw", wcol="peso_reconstruido")),
+                ("principal_so_quantidade_comprovada", carteiras(p.filter(pl.col("quantidade_comprovada_completa").fill_null(False) | (pl.col("base_do_peso") == "valor_da_posicao_capitalizado_pelo_retorno")), P, "vw"))]
+        rob = pl.DataFrame([resumo(n, r, pe) for n, r in cen], infer_schema_length=None)
+        novos23 = {"principal_so_peso_valido", "principal_sem_evidencia_posterior", "principal_sem_ancora_nao_reconciliada", "principal_vw_opa_remanescente"}
+        novos24 = {"principal_vw_q_reconstruida", "principal_so_quantidade_comprovada"}
+        novos217 = {"principal_sem_tesouraria_incerta"}
+        pre = {"nefin_vw", "nefin_ew", "semfiltro_vw", "semfiltro_ew", "serie_retrospectiva_vw", "serie_retrospectiva_ew", "principal_sem_pl_apos_formacao"}
+        pond = {"principal_vw_ajustado", "principal_vw_q_reconstruida", "principal_vw_opa_remanescente"}
+
+        def origem(c):
+            if c in novos217:
+                return "v2.17: acrescentado pelas correções (D27; não por resultados)"
+            return "v2.4: acrescentado pelas correções (não por resultados)" if c in novos24 else ("v2.3: acrescentado pelas correções (não por resultados)" if c in novos23 else "v2.2 e anteriores (definido antes dos resultados)")
+
+        def tipo(c):
+            if c in ("principal_vw", "principal_ew"):
+                return "referencia"
+            if c in pre:
+                return "pre_formacao (muda o universo ou a classificação)"
+            if c in pond:
+                return "ponderacao (mesmas posições, outro peso ou retorno)"
+            return "mensal_pos_classificacao (remove posições-mês depois da formação)"
+        rob = rob.with_columns(pl.col("cenario").map_elements(origem, return_dtype=pl.String).alias("origem_do_cenario"), pl.col("cenario").map_elements(tipo, return_dtype=pl.String).alias("tipo_de_filtro"))
+        E.gravar(rob, f"{_TAG}_robustez")
+        ref = {"vw": dict(cen)["principal_vw"], "ew": dict(cen)["principal_ew"]}
+        dec = pl.DataFrame([decompor(n, r, ref["ew" if n.endswith("_ew") else "vw"]) for n, r in cen if n not in ("principal_vw", "principal_ew")], infer_schema_length=None)
+        E.gravar(dec, f"{_TAG}_robustez_decomposicao")
+
+        f = []
+        for v in ("principal", "nefin", "semfiltro", "serie_retrospectiva"):
+            liq = "liq_principal" if v == "serie_retrospectiva" else f"liq_{v}"
+            me_ok = pl.col("f_me_serie") if v == "serie_retrospectiva" else pl.col("f_quantidade_documental")
+            base = pl.col("f_preco_recente") & pl.col("f_preco_dez_recente")
+            g = cls.group_by("ano_formacao").agg(
+                pl.len().alias("empresas_com_papel_candidato"), pl.col("f_preco_recente").sort().sum().alias("apos_preco_recente"), (base).sort().sum().alias("apos_preco_dez_recente"),
+                (base & pl.col("f_elegivel_formacao")).sort().sum().alias("apos_elegibilidade_na_formacao"), (base & pl.col("f_elegivel_formacao") & me_ok).sort().sum().alias("apos_quantidade_e_valor_de_mercado"),
+                (base & pl.col("f_elegivel_formacao") & me_ok & pl.col("f_pl_conhecido")).sort().sum().alias("apos_pl_conhecido"),
+                (base & pl.col("f_elegivel_formacao") & me_ok & ~pl.col("f_pl_conhecido")).sort().sum().alias("excluidas_sem_pl"),
+                (base & pl.col("f_elegivel_formacao") & ~me_ok).sort().sum().alias("excluidas_sem_quantidade_publicada"),
+                (base & ~pl.col("f_elegivel_formacao")).sort().sum().alias("excluidas_inelegiveis_saida_conhecida"),
+                (base & pl.col("f_elegivel_formacao") & me_ok & pl.col("f_pl_conhecido") & ~pl.col(liq)).sort().sum().alias("perdidas_na_liquidez"),
+                pl.col(f"elegivel_{v}").sort().sum().alias("elegiveis"), pl.col(f"classificavel_{v}").sort().sum().alias("classificaveis"), (pl.col(f"elegivel_{v}") & pl.col("pl_nao_positivo")).sort().sum().alias("pl_nao_positivo_na_base"))
+            f.append(g.with_columns(pl.lit(v).alias("variante")))
+        perdas = pl.concat(f).sort("variante", "ano_formacao")
+        E.gravar(perdas, f"{_TAG}_perdas_por_filtro")
+        conc = cart.group_by("variante", "portfolio").agg(pl.col("n_posicoes").median().alias("n_mediano"), pl.col("n_posicoes").min().alias("n_minimo"), pl.col("hhi_peso_total").median().alias("hhi_mediano"),
+                                                          pl.col("maior_peso_relativo").median().alias("maior_peso_mediano"), pl.col("maior_peso_relativo").max().alias("maior_peso_maximo"),
+                                                          pl.col("n_efetivo_peso_total").median().alias("n_efetivo_mediano"), pl.col("n_efetivo_peso_total").min().alias("n_efetivo_minimo"))
+        top = p.filter(pl.col(P).is_not_null(), pl.col("w").is_not_null(), pl.col("w") > 0).with_columns((pl.col("w") / pl.col("w").sort().sum().over("ano_mes", P)).alias("_s"))
+        top5 = (top.sort("ano_mes", P, "_s", descending=[False, False, True]).group_by("ano_mes", P, maintain_order=True).head(5).group_by("ano_mes", P).agg(pl.col("_s").sort().sum().alias("top5"))
+                .group_by(P).agg(pl.col("top5").median().alias("top5_mediano"), pl.col("top5").max().alias("top5_maximo")))
+        E.gravar(conc.join(top5.rename({P: "portfolio"}).with_columns(pl.lit("principal").alias("variante")), on=["variante", "portfolio"], how="left"), f"{_TAG}_concentracao")
+        with pl.Config(tbl_rows=40, tbl_width_chars=240, tbl_cols=14):
+            print(rob.select("cenario", "meses", "n_acoes_medio_total", "n_min_celula", f"SMB_{_TAG}_media", f"HML_{_TAG}_media", "SMB_corr_nefin", "HML_corr_nefin"))
+
+
+if __name__ == "__main__":
+    main()

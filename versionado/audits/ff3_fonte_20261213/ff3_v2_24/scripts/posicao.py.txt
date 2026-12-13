@@ -1,0 +1,33 @@
+"""Posição em ações ao longo de um intervalo (v2.9, PLANO_V2_8.md, regra R1).
+
+Quem tem 1 ação no início do intervalo passa a ter q(t) = Π r_e ações, com o produto sobre os eventos em ações de data ex em (início, t]. Um provento declarado por ação,
+com data com c, é pago sobre a quantidade vigente em c: o caixa equivalente por ação inicial é D · q(c). Evento com data ex igual à data com conta (no dia ex a ação já é
+negociada com a nova quantidade; quem a detém no fim do dia c recebe sobre ela).
+Usado pelo motor principal (e06: proventos que caem no mesmo pregão de um evento) e pelo complemento (eA6b: o intervalo inteiro).
+"""
+import polars as pl
+
+
+def valor_por_quantidade(lin, ev, by, ini, valor, saida, data_direito="data_com"):
+    """v2.11 (PLANO_V2_11.md, T1.4): lógica ÚNICA de quantidade para todo componente pago 'por ação' numa data de direito (provento, direito de subscrição, entrega de ativo).
+    lin: colunas by + [ini, data_direito, valor]; ev: colunas by + ['data_ex', 'razao'].
+    Devolve lin com q_data_com (quantidade vigente na data de direito, por ação do início ini) e `saida` (= valor x q_data_com); valor nulo continua nulo."""
+    p = lin.with_row_index("_kq")
+    j = p.select("_kq", *by, ini, data_direito).join(ev.select(*by, "data_ex", "razao"), on=by, how="inner")
+    j = j.filter(pl.col("data_ex") > pl.col(ini), pl.col("data_ex") <= pl.col(data_direito))
+    q = j.sort("_kq", "data_ex", "razao").group_by("_kq").agg(pl.col("razao").sort().product().alias("q_data_com"))
+    out = p.join(q, on="_kq", how="left").with_columns(pl.col("q_data_com").fill_null(1.0))
+    return out.with_columns((pl.col(valor) * pl.col("q_data_com")).alias(saida)).sort("_kq").drop("_kq")
+
+
+def caixa_por_quantidade(prov, ev, by, ini):
+    """prov: colunas by + [ini, 'data_com', 'provento']; ev: colunas by + ['data_ex', 'razao'].
+    Devolve prov com q_data_com (quantidade vigente na data com, por ação do início) e provento_equivalente (= provento x q_data_com)."""
+    return valor_por_quantidade(prov, ev, by, ini, "provento", "provento_equivalente")
+
+
+def ultimo_negocio_ate_decisao(neg, chave=("company_id", "ano_vigencia")):
+    """L_y (v2.8, R4; função isolada na v2.9 para teste): neg tem chave + ['_d' (data do negócio), '_e010' (negócio no 010), 'data_decisao'], só negócios com _d <= data_decisao.
+    L_y = último negócio 010 do mês da decisão; sem 010 nesse mês, o último negócio do mês em qualquer mercado; sem negócio no mês, o último negócio anterior."""
+    no_mes = pl.col("_d").dt.strftime("%Y-%m") == pl.col("data_decisao").dt.strftime("%Y-%m")
+    return neg.group_by(*chave).agg(pl.coalesce(pl.col("_d").filter(no_mes & pl.col("_e010")).max(), pl.col("_d").filter(no_mes).max(), pl.col("_d").max()).alias("ultimo_negocio_ate_decisao"))
