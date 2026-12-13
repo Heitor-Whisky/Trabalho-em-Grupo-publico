@@ -1,0 +1,58 @@
+BR_CVM_016390 TAMM4 último 2012-07-18 (cotahist 2012-07-18) fecho 52.73 tipo dinheiro | valor 52.50 razão 0.996
+BR_CVM_002577 CESP3 último 2022-03-25 (cotahist 2022-03-25) fecho 25.55 tipo troca | AURE3 SEM PREGÃO em 2022-03-25
+BR_CVM_004057 CRUZ3 último 2015-11-30 (cotahist 2015-11-30) fecho 27.59 tipo dinheiro | valor 27.20 razão 0.986
+BR_CVM_006815 IGBR3 último 2023-06-06 (cotahist 2023-06-06) fecho 175.99 tipo dinheiro | valor 121.95 razão 0.693
+BR_CVM_008087 LAME3 último 2022-01-21 (cotahist 2022-01-21) fecho 6.62 tipo troca | AMER3 34.97 → valor 6.608 razão 0.998
+BR_CVM_021776 PRTX3 último 2012-08-17 (cotahist 2012-08-17) fecho 2.77 tipo troca | MMXM3 5.49 → valor 2.768 razão 0.999
+BR_CVM_020486 CCIM3 último 2012-10-18 (cotahist 2012-10-18) fecho 5.52 tipo dinheiro | valor 5.52 razão 1.000
+BR_CVM_021172 AMIL3 último 2013-05-08 (cotahist 2013-05-08) fecho 32.2 tipo dinheiro | valor 31.80 razão 0.988
+BR_CVM_018112 AMBV3 último 2013-11-08 (cotahist 2013-11-08) fecho 87.0 tipo troca | ABEV3 SEM PREGÃO em 2013-11-08
+BR_CVM_018961 AEDU3 último 2014-07-03 (cotahist 2014-07-03) fecho 18.35 tipo troca | KROT3 61.38 → valor 19.010 razão 1.036
+BR_CVM_020265 BISA3 último 2015-01-02 (cotahist 2015-01-02) fecho 1.58 tipo dinheiro | valor 1.60 razão 1.013
+BR_CVM_022381 AUTM3 último 2014-10-13 (cotahist 2014-10-13) fecho 19.7 tipo dinheiro | valor 19.49 razão 0.989
+BR_CVM_020907 BHGR3 último 2015-06-08 (cotahist 2015-06-08) fecho 19.1 tipo dinheiro | valor 19.00 razão 0.995
+BR_CVM_020656 BEMA3 último 2015-10-27 (cotahist 2015-10-27) fecho 10.8 tipo troca | TOTS3 35.0 → valor 10.870 razão 1.006
+BR_CVM_020974 PRVI3 último 2015-10-29 (cotahist 2015-10-29) fecho 10.54 tipo dinheiro | valor 10.69 razão 1.014
+BR_CVM_019917 TEMP3 último 2016-04-29 (cotahist 2016-04-29) fecho 4.15 tipo dinheiro | valor 4.28 razão 1.031
+BR_CVM_012793 FIBR3 último 2019-01-03 (cotahist 2019-01-03) fecho 66.3 tipo troca | SUZB3 36.95 → valor 67.245 razão 1.014
+BR_CVM_023450 RUMO3 último 2017-03-10 (cotahist 2017-03-10) fecho 8.41 tipo troca | RAIL3 SEM PREGÃO em 2017-03-10
+BR_CVM_020168 OGXP3 último 2019-01-10 (cotahist 2019-01-10) fecho 1.63 tipo troca | DMMO3 0.89 → valor 0.961 razão 0.590
+BR_CVM_020842 MAGG3 último 2019-01-22 (cotahist 2019-01-22) fecho 59.4 tipo sem_documento
+BR_CVM_022551 SEDU3 último 2019-05-20 (cotahist 2019-05-20) fecho 23.8 tipo dinheiro | valor 24.76 razão 1.040
+BR_CVM_021300 ALSC3 último 2019-08-05 (cotahist 2019-08-05) fecho 27.75 tipo troca | SSBR3 34.63 → valor 27.282 razão 0.983
+BR_CVM_022500 BPHA3 último 2019-06-10 (cotahist 2019-06-10) fecho 0.62 tipo sem_valor
+BR_CVM_020184 CCXC3 último 2020-01-17 (cotahist 2020-01-17) fecho 1.16 tipo sem_valor
+BR_CVM_017639 TIMP3 último 2020-10-09 (cotahist 2020-10-09) fecho 13.46 tipo troca | TIMS3 SEM PREGÃO em 2020-10-09
+BR_CVM_017914 MMXM3 último 2021-05-19 (cotahist 2021-05-19) fecho 14.0 tipo sem_valor
+BR_CVM_023485 RLOG3 último 2021-03-05 (cotahist 2021-03-05) fecho 23.08 tipo troca | CSAN3 91.73 → valor 23.263 razão 1.008
+BR_CVM_022845 BSEV3 último 2021-05-14 (cotahist 2021-05-14) fecho 9.0 tipo sem_documento
+BR_CVM_024252 SMLS3 último 2021-06-04 (cotahist 2021-06-04) fecho 22.4 tipo troca | GOLL4 26.48 → valor 22.597 razão 1.009
+BR_CVM_014761 HGTX3 último 2021-09-17 (cotahist 2021-09-17) fecho 37.5 tipo troca | SOMA3 17.15 → valor 37.412 razão 0.998
+BR_CVM_020354 TESA3 último 2021-07-30 (cotahist 2021-07-30) fecho 48.0 tipo troca | SLCE3 45.0 → valor 3.865 razão 0.081
+BR_CVM_020494 IGTA3 último 2021-11-19 (cotahist 2021-11-19) fecho 33.13 tipo troca | IGTI11 SEM PREGÃO em 2021-11-19
+BR_CVM_023426 OMGE3 último 2021-12-23 (cotahist 2021-12-23) fecho 27.57 tipo troca | MEGA3 SEM PREGÃO em 2021-12-23
+BR_CVM_024384 GNDI3 último 2022-02-11 (cotahist 2022-02-11) fecho 66.95 tipo troca | HAPV3 11.9 → valor 67.565 razão 1.009
+BR_CVM_025470 MOSI3 último 2022-03-18 (cotahist 2022-03-18) fecho 8.24 tipo troca | BPAN4 10.33 → valor 8.264 razão 1.003
+BR_CVM_025488 POWE3 último 2022-03-11 (cotahist 2022-03-11) fecho 10.9 tipo troca | ENEV3 11.98 → valor 10.399 razão 0.954
+BR_CVM_022691 LCAM3 último 2022-07-01 (cotahist 2022-07-01) fecho 24.15 tipo troca | RENT3 53.11 → valor 23.307 razão 0.965
+BR_CVM_019909 BRML3 último 2023-01-06 (cotahist 2023-01-06) fecho 8.26 tipo troca | ALSO3 16.71 → valor 8.289 razão 1.003
+BR_CVM_011207 TCNO3 último 2022-10-26 (cotahist 2022-10-26) fecho 1.2 tipo sem_valor
+BR_CVM_010472 SLED4 último 2023-10-04 (cotahist 2023-10-04) fecho 1.6 tipo sem_valor
+BR_CVM_019658 FRTA3 último 2024-04-17 (cotahist 2024-04-17) fecho 1.31 tipo sem_valor
+BR_CVM_024090 PARD3 último 2023-04-28 (cotahist 2023-04-28) fecho 20.25 tipo troca | FLRY3 14.52 → valor 17.983 razão 0.888
+BR_CVM_025135 BOAS3 último 2023-08-07 (cotahist 2023-08-07) fecho 7.95 tipo dinheiro | valor 8.00 razão 1.006
+BR_CVM_022799 SQIA3 último 2023-11-01 (cotahist 2023-11-01) fecho 27.37 tipo troca | EVTC31 SEM PREGÃO em 2023-11-01
+BR_CVM_022365 ENAT3 último 2024-07-31 (cotahist 2024-07-31) fecho 21.64 tipo troca | RRRP3 27.06 → valor 21.784 razão 1.007
+BR_CVM_025011 SOMA3 último 2024-07-31 (cotahist 2024-07-31) fecho 5.94 tipo troca | ARZZ3 48.65 → valor 5.921 razão 0.997
+BR_CVM_020575 JBSS3 último 2025-06-06 (cotahist 2025-06-06) fecho 39.03 tipo troca | JBSS32 SEM PREGÃO em 2025-06-06
+BR_CVM_024171 CRFB3 último 2025-05-30 (cotahist 2025-05-30) fecho 8.48 tipo dinheiro | valor 8.50 razão 1.002
+BR_CVM_025879 KRSA3 último 2025-04-14 (cotahist 2025-04-14) fecho 8.87 tipo dinheiro | valor 8.80 razão 0.992
+BR_CVM_026093 CLSA3 último 2025-04-01 (cotahist 2025-04-01) fecho 10.51 tipo dinheiro | valor 10.56 razão 1.005
+BR_CVM_016292 BRFS3 último 2025-09-22 (cotahist 2025-09-22) fecho 17.95 tipo troca | MRFG3 21.12 → valor 17.996 razão 1.003
+BR_CVM_027740 DMMO3 último 2023-01-06 (cotahist 2023-01-06) fecho 1.76 tipo troca | PRIO3 35.18 → valor 1.782 razão 1.012
+BR_CVM_024783 NTCO3 último 2025-07-01 (cotahist 2025-07-01) fecho 10.8 tipo troca | NATU3 SEM PREGÃO em 2025-07-01
+BR_CVM_024317 ZAMP3 último 2025-12-02 (cotahist 2025-12-02) fecho 3.5 tipo dinheiro | valor 3.50 razão 1.000
+BR_CVM_026247 PORT3 último 2025-12-03 (cotahist 2025-12-03) fecho 18.76 tipo dinheiro | valor 18.84 razão 1.004
+BR_CVM_026441 SRNA3 último 2025-11-13 (cotahist 2025-11-13) fecho 12.62 tipo dinheiro | valor 12.78 razão 1.013
+BR_CVM_019569 GOLL54 último 2026-03-27 (cotahist 2026-03-27) fecho 0.00975 tipo sem_documento
+BR_CVM_025399 NGRD3 último 2026-07-13 (cotahist 2026-07-13) fecho 34.28 tipo dinheiro | valor 33.82 razão 0.987
