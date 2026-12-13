@@ -313,7 +313,7 @@ def _build_fixture(tmp_path, monkeypatch, *, queue=True, decisions=None, hashes=
                            schema=curation.QUEUE_COLUMNS)
         _parquet(root / files["curation"], old)
     (root / "data/live/r1/release.json").write_text(json.dumps({"nome": "r1", "files": files, "corte_reapresentado": "2026-08-31"}), encoding="utf8")
-    (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "r1", "releases": {"r1": files}}), encoding="utf8")
+    (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": "r1", "releases": {"r1": files}, "versoes": {"r1": {"numero": "2.0", "x": 2, "y": 0, "completa": False, "anterior": "v17", "metodo": {}}}}), encoding="utf8")
     _parquet(root / release.ingest.REFERENCE)
     if decisions is not None:
         (root / curation.DECISIONS).parent.mkdir(parents=True, exist_ok=True)

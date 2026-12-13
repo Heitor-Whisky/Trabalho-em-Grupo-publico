@@ -124,7 +124,7 @@ def _live_release(root, label):
     receipt = {"nome": label, "anterior": ANCHOR, "rodada": "C:/motor_execucoes/vivo_x", "arquivos": {k: "painel_fundamentos.parquet" for k in files}, "mercado": market,
                "mercado_de": "data/research/simbolos", "sha256": {"painel_fundamentos.parquet": compute_file_sha256(folder / "painel_fundamentos.parquet")}, "files": files | market}
     (folder / "release.json").write_text(json.dumps(receipt), encoding="utf8")
-    (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": label, "releases": {label: files | market}}), encoding="utf8")
+    (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": label, "releases": {label: files | market}, "versoes": {label: {"numero": "2.0", "x": 2, "y": 0, "completa": False, "anterior": "v17", "metodo": {}}}}), encoding="utf8")
     return folder
 
 
@@ -136,8 +136,10 @@ def test_a_live_base_copies_the_previous_release_and_adds_its_audited_rows_as_fo
     with pytest.raises(release.PublishError, match="base sem"):
         release.build_with_base("bloco8_2", folder, "latest", tmp_path)
     for name in release.BASE_CHECKED:
-        (folder / name).write_text(name, encoding="utf8")
+        (folder / name).write_text(json.dumps({"inputs": {}, "winsorization": [0.01, 0.99]}) if name.endswith(".json") else name, encoding="utf8")
     receipt = release.build_with_base("bloco8_2", folder, "latest", tmp_path)
+    # the first base on a panel-only release completes its version: the panel already raised X over v17
+    assert receipt["versao"]["numero"] == "2.0" and receipt["versao"]["completa"] and receipt["versao"]["tag"] == "base-2.0"
     staging = tmp_path / "motor/vivo_bloco8_2/publicacao/release"
     opened = open_release(str(staging), tmp_path)
     assert opened.files["formation_rows"] == "data/live/bases/viva_20261125/observacoes_auditadas.parquet" and opened.files["instruments"] == ANCHORS[ANCHOR]["instruments"]
@@ -161,6 +163,8 @@ def test_a_new_market_does_not_inherit_the_base_of_the_previous_release(tmp_path
     write_market(tmp_path, market, {key: market / f"{key}.csv" for key in MARKET})
     out = release.build_with_market("bloco8_3", market, "latest", tmp_path)
     assert "base" not in out and "formation_rows" not in open_release(str(tmp_path / "motor/vivo_bloco8_3/publicacao/release"), tmp_path).files
+    # a new market is data (Y), but the market code of the previous release is not known here: X, and no base until the next release
+    assert out["versao"]["numero"] == "3.0" and not out["versao"]["completa"] and out["versao"]["motivo"] == ["codigo_do_mercado: desconhecida"]
 
 
 def test_a_window_whose_horizon_has_not_matured_is_never_a_delisting():
