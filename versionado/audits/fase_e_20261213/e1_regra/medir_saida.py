@@ -70,6 +70,9 @@ def parte1(rr, reg, arquivos):
         b = pl.concat([b, b.filter((pl.col("date") == saida) & (pl.col("provider_symbol") != x["simbolo_b3"]))
                        .with_columns(pl.col("date") + pl.duration(days=1))])
         janela = janela.with_columns(pl.col("exit") + pl.duration(days=1))
+        if x.get("data_externo") and not ativos:
+            # ativo só em outra bolsa (C1): a cotação de fora é a da saída da janela da formação, e a medição sai nesse dia
+            janela = janela.with_columns(pl.lit(date.fromisoformat(x["data_externo"][:10])).alias("exit"))
         try:
             c = rr.delisting_corrections(reg.filter(pl.col("company_id") == x["company_id"]), janela, b).row(0, named=True)
             linhas.append({**base, "ultimo_pregao": str(d), "ultimo_fechamento": proprio["close"][-1], "dia_do_valor": str(saida), "dias_ate_o_valor": (saida - d).days,

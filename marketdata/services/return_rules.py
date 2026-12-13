@@ -18,8 +18,11 @@ corrections with these functions and passing the table in its configuration.
   Decisions of 13/12/2026 (E1, the registry of the 65 windows): the cash part of a mixed exchange is added to the shares; a share received
   that only trades after the last session is valued at its first session, following a code change of the acquirer through the series
   lineage; an exit whose default is an asset without a B3 quote takes the documented cash alternative (``dinheiro_alternativo``); an
-  exchange for two assets reads both. The registry is ``versionado/live/deslistagem/registro_deslistagem.csv``.
+  exchange for two assets reads both. An asset received that trades only on another exchange is valued at its close there at the window
+  exit and the rate of that day, with the source recorded (C1); only an asset without any price takes the documented cash alternative. The registry is ``versionado/live/deslistagem/registro_deslistagem.csv``.
 """
+from datetime import date, timedelta
+
 import polars as pl
 
 from marketdata.utils.identifiers import b3_symbol_expr
@@ -92,7 +95,10 @@ def b3_window_corrections(windows, bars, agree=AGREE, cash_limit=CASH_LIMIT):
 REGISTRY_COLUMNS = ["company_id", "formation_date", "simbolo_b3", "tipo", "valor_dinheiro", "relacao_troca", "simbolo_incorporadora", "documento",
                     "sha256", "publicado_em"]
 # Optional columns (decisions of 13/12/2026, E1): a second asset of an exchange and the currency of a cash value. Absent means empty.
-OPTIONAL_COLUMNS = ["relacao_troca_2", "simbolo_incorporadora_2", "moeda", "cambio_brl", "cambio_documento"]
+OPTIONAL_COLUMNS = ["relacao_troca_2", "simbolo_incorporadora_2", "moeda", "cambio_brl", "cambio_documento"] + [
+    # an asset received that trades only on another exchange (decision C1 of 13/12/2026): its close there at the window exit
+    "relacao_externo", "ativo_externo", "preco_externo", "moeda_externo", "cambio_externo", "data_externo", "fonte_externo"]
+EXTERNAL_LAG_DAYS = 7  # the foreign close is the last one on or before the window exit, at most this many days before it
 EXIT_KINDS = {"dinheiro": "opa_cash_exit", "dinheiro_alternativo": "opa_cash_exit", "troca": "delisting_exchange",
               "sem_valor": "delisting_last_trade", "sem_documento": "suspend"}
 REGISTRY = "versionado/live/deslistagem/registro_deslistagem.csv"
@@ -164,6 +170,26 @@ def _load(registry):
     return r
 
 
+def _external(x, exit_day, key):
+    """Value in reais of the asset received on another exchange (``ativo_externo``), or (0, "") when none: ratio × its close at the
+    window exit (``data_externo``, the last foreign session on or before the exit) × the rate in reais of that day, with the source of
+    both (``fonte_externo``). Its distributions inside the window are not counted."""
+    ratio, asset = _number(x.get("relacao_externo")), str(x.get("ativo_externo") or "").strip()
+    if ratio is None and not asset:
+        return 0.0, ""
+    price, currency = _number(x.get("preco_externo")), str(x.get("moeda_externo") or "").strip().upper()
+    rate = 1.0 if currency == "BRL" else _number(x.get("cambio_externo"))
+    day, source = str(x.get("data_externo") or "").strip()[:10], str(x.get("fonte_externo") or "").strip()
+    if not (ratio and ratio > 0 and asset and price and price > 0 and currency and rate and rate > 0 and day and source):
+        raise ValueError(f"Ativo recebido em outra bolsa sem relação, preço, moeda, câmbio, data ou fonte: {key}")
+    if exit_day is not None:
+        when = date.fromisoformat(day)
+        if not (exit_day - timedelta(days=EXTERNAL_LAG_DAYS) <= when <= exit_day):
+            raise ValueError(f"Cotação de fora em {day}, fora da semana que termina na saída da janela ({exit_day}): {key}")
+    fx = "" if currency == "BRL" else f" a R$ {rate:g}"
+    return ratio * price * rate, f"{ratio:g} de {asset} a {currency} {price:g}{fx} em {day} ({source})"
+
+
 def _row_problem(x):
     """What a registry row lacks before it can be priced, or None (the checks that need no price)."""
     if x["tipo"] == "sem_documento":
@@ -178,11 +204,15 @@ def _row_problem(x):
         return str(e).rsplit(":", 1)[0]
     if x["tipo"] != "troca":
         return None if _number(x["valor_dinheiro"]) is not None else "Saída em dinheiro sem valor"
+    try:
+        external, _ = _external(x, None, None)
+    except ValueError as e:
+        return str(e).rsplit(":", 1)[0]
     assets = [(x["relacao_troca"], x["simbolo_incorporadora"]), (x["relacao_troca_2"], x["simbolo_incorporadora_2"])]
     if any((_number(q) is None) != (not str(s or "").strip()) for q, s in assets):
         return "Ativo recebido sem relação de troca ou sem símbolo"
     ratios = [_number(q) for q, _ in assets if _number(q) is not None]
-    if not ratios:
+    if not ratios and not external:
         return "Troca sem ativo recebido"
     if not all(q > 0 for q in ratios):
         return "Relação de troca não positiva"
@@ -210,7 +240,9 @@ def delisting_corrections(registry, windows, bars):
       default is an asset without a B3 quote (decision 3). A value in another currency at the documented rate in reais.
     - ``troca``: for each asset received (``simbolo_incorporadora`` and, when given, ``simbolo_incorporadora_2``; decision 4), the ratio ×
       the asset's close at its first session on or after ``d`` × its total return from that session to the exit (decision 2), plus the cash
-      part of a mixed exchange (``valor_dinheiro``, decision 1), held to the exit without interest.
+      part of a mixed exchange (``valor_dinheiro``, decision 1), held to the exit without interest, plus an asset quoted only on another
+      exchange (``ativo_externo``; C1 of 13/12/2026) at its close there at the window exit × the rate in reais. An exchange in which
+      nothing received trades on the B3 is an ``opa_cash_exit`` (documented values, B3 volume at entry only).
     - ``sem_valor``: the close at ``d``, marked (delisting scenario of the base). ``sem_documento``: NA with the cause (``suspend``).
     The rule stops at the first row it refuses (one refused row refuses the whole registry): a registry enters a run only after
     ``registry_pending`` is empty and the measurement prices every row. Refuses a row whose share still trades at the window exit, a row
@@ -261,6 +293,8 @@ def delisting_corrections(registry, windows, bars):
             assets = [(_number(q), str(s).strip()) for q, s in [(x["relacao_troca"], x["simbolo_incorporadora"]),
                                                                  (x["relacao_troca_2"], x["simbolo_incorporadora_2"])] if _number(q) is not None]
             exit_value, cash_text = _cash(x, key)
+            external, external_text = _external(x, x["exit"], key)
+            exit_value += external
             parts = []
             for i, (ratio, symbol) in enumerate(assets):
                 series, start, end = _acquirer(bars, symbol, last["date"], x["exit"], key)
@@ -270,6 +304,9 @@ def delisting_corrections(registry, windows, bars):
                 parts.append(f"{ratio:g} de {symbol}" + (f" (série {series})" if series != symbol else "")
                              + ("" if start["date"] == last["date"] else " a partir do primeiro pregão")
                              + f", em {start['date']} com volume {start['volume']:g}")
+            if not assets:
+                kind = base["correction_type"] = "opa_cash_exit"  # nothing received trades on the B3: documented values only, as a cash exit
+            parts += [external_text] if external_text else []
             text = ("troca por " + " e ".join(parts) + (f", mais {cash_text} em dinheiro" if cash_text else "")
                     + " por ação, avaliada na saída da janela com os proventos dos ativos recebidos")
         if not (entry_value > 0 and exit_value > 0):

@@ -8,13 +8,18 @@ As de `REGISTRY_COLUMNS`, mais as opcionais de `OPTIONAL_COLUMNS`:
 
 - `tipo`:
   - `dinheiro`: OPA ou resgate em dinheiro.
-  - `dinheiro_alternativo`: o padrão da saída é um ativo sem cotação na B3, e vale a alternativa em dinheiro documentada (decisão 3).
+  - `dinheiro_alternativo`: o padrão da saída é um ativo sem preço em bolsa nenhuma, e vale a alternativa em dinheiro documentada (decisão 3, como ficou depois do C1). É o caso da Biosev e da GOL, cujas ações recebidas (Hédera e GLA) são de capital fechado.
   - `troca`: ações da incorporadora, com ou sem parte em dinheiro.
   - `sem_valor`: o último negócio, marcado.
   - `sem_documento`: NA com causa.
 - `valor_dinheiro`: o dinheiro por ação, na escala do último fechamento. Numa troca, é a parte em dinheiro, que a regra soma às ações (decisão 1).
 - `relacao_troca` e `simbolo_incorporadora`: o primeiro ativo recebido. `relacao_troca_2` e `simbolo_incorporadora_2`: o segundo, quando houver (decisão 4).
 - `moeda`, `cambio_brl` e `cambio_documento`: um valor em outra moeda (padrão BRL) precisa da taxa em reais e do documento dela.
+- `relacao_externo`, `ativo_externo`, `preco_externo`, `moeda_externo`, `cambio_externo`, `data_externo` e `fonte_externo` descrevem um ativo recebido que só negocia em outra bolsa (decisão C1 do pesquisador, 13/12/2026: "cotação de fora, se houver").
+  - O ativo vale o fechamento de lá na saída da janela (o último pregão até a saída, no máximo 7 dias antes) vezes o câmbio do dia, com a fonte gravada.
+  - Os proventos dele dentro da janela não entram.
+  - Uma troca em que nada do que se recebe negocia na B3 vira `opa_cash_exit`, porque são só valores documentados e o volume B3 é exigido só na entrada.
+  - A Magnesita é esse caso: R$ 19,85 mais 0,1998 ação da RHI Magnesita N.V., em Londres.
 
 ## Como a regra avalia a troca
 
@@ -33,7 +38,15 @@ A regra recusa:
 
 ## Preenchimentos feitos no PC (13/12/2026)
 
-`return_rules.registry_pending` não acusa nenhuma pendência; `test_versioned_registry_is_complete` exige isso.
+`return_rules.registry_pending` acusa uma pendência só: a Magnesita. `test_versioned_registry_is_complete_except_magnesita_abroad` exige isso.
+
+- **Magnesita (BR_CVM_020842), pendente (C1):** faltam quatro dados:
+  - o fechamento da RHI Magnesita (RHIM) em Londres no último pregão de lá até a saída da janela da formação de 31/12/2018, em libras e não em pence;
+  - a PTAX da libra desse dia, do BCB;
+  - a data;
+  - a fonte.
+
+  Até isso ser preenchido, a regra recusa a linha. Isso é deliberado: um valor sem prova não entra.
 
 - **Biosev (BR_CVM_022845):** a opção de venda era de US$ 2,00.
   - O FR de 08/04/2021 (protocolo 852127) manda converter pela taxa de venda do Banco Central do dia útil anterior a cada pagamento. O pagamento sai em parcelas, a primeira até 10 dias úteis depois do fechamento da opção, e nenhum documento dá a data.

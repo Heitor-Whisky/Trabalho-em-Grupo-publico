@@ -154,14 +154,16 @@ def test_asset_without_a_series_at_the_exit_is_refused():
         exits([dict(company_id="Z", tipo="troca", relacao_troca=1.0, simbolo_incorporadora="ZZZZ3.B3")])
 
 
-def test_versioned_registry_is_complete():
-    """The registry of the 65 windows (E1, 13/12/2026): 58 rows, none refused before a price. The two fills done on the PC on 13/12/2026:
-    Biosev's PTAX (BCB, 14/05/2021, date by convention) and the code of Mosaico's subscription warrant (BPAN12)."""
+def test_versioned_registry_is_complete_except_magnesita_abroad():
+    """The registry of the 65 windows (E1, 13/12/2026): 58 rows. The two fills done on the PC on 13/12/2026: Biosev's PTAX (BCB,
+    14/05/2021, date by convention) and the code of Mosaico's subscription warrant (BPAN12). Pending only Magnesita (C1, 13/12/2026):
+    the London close of RHI Magnesita at the window exit and the GBP rate of that day. When the PC fills them, this list becomes empty."""
     from marketdata.services.return_rules import REGISTRY, registry_pending
     from marketdata.utils.paths import localizar
     reg = pl.read_csv(localizar(REGISTRY), infer_schema=False)
     assert reg.height == 58 and reg["sha256"].str.len_chars().eq(64).all()
-    assert registry_pending(reg).height == 0
+    pending = registry_pending(reg)
+    assert pending["company_id"].to_list() == ["BR_CVM_020842"] and pending["pendencia"][0].startswith("Ativo recebido em outra bolsa")
 
 
 def test_share_still_trading_at_the_window_exit_is_refused():
@@ -169,3 +171,18 @@ def test_share_still_trading_at_the_window_exit_is_refused():
     w = pl.DataFrame([dict(company_id="A", formation_date=date(2019, 12, 31), provider_symbol="TTTT3.SA", entry=date(2020, 1, 2), exit=date(2020, 1, 6))])
     with pytest.raises(ValueError, match="ainda negocia"):
         delisting_corrections(registry([dict(company_id="A", tipo="dinheiro", valor_dinheiro="13")]), w, delisting_bars())
+
+
+def test_asset_quoted_only_abroad_is_valued_at_its_close_there_and_the_rate():
+    # C1 of 13/12/2026: R$ 1.85 plus 0.2 of an asset quoted in London (GBP 50 on the window exit, at R$ 0.5): a cash-like exit
+    ext = dict(relacao_externo="0.2", ativo_externo="RHIM (LSE)", preco_externo="50", moeda_externo="GBP", cambio_externo="0.5",
+               data_externo="2020-01-08", fonte_externo="LSE e PTAX")
+    by = exits([dict(company_id="M", tipo="troca", valor_dinheiro="1.85", **ext),
+                dict(company_id="K", tipo="troca", relacao_troca=0.5, simbolo_incorporadora="AAAA3.B3", **ext)])
+    assert by["M"]["exit_adjusted"] == pytest.approx(1.85 + 5.0) and by["M"]["correction_type"] == "opa_cash_exit"
+    assert "0.2 de RHIM (LSE) a GBP 50 a R$ 0.5 em 2020-01-08 (LSE e PTAX)" in by["M"]["evidence"]
+    assert by["K"]["exit_adjusted"] == pytest.approx(0.5 * 20.0 * 44.0 / 40.0 + 5.0) and by["K"]["correction_type"] == "delisting_exchange"
+    with pytest.raises(ValueError, match="fora da semana"):
+        exits([dict(company_id="M", tipo="troca", valor_dinheiro="1.85", **{**ext, "data_externo": "2019-12-20"})])
+    with pytest.raises(ValueError, match="sem relação, preço"):
+        exits([dict(company_id="M", tipo="troca", valor_dinheiro="1.85", **{**ext, "preco_externo": ""})])
