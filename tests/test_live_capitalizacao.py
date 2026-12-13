@@ -819,6 +819,9 @@ def test_as_linhas_de_2026_11_da_curadoria_ainda_nao_se_aplicam_a_base_que_termi
     reg = pl.read_csv(regras / cap.ERRO_PROVADO, infer_schema_length=0)
     reg = reg.filter((pl.col("camada") != CURADORIA_MES_NOVO) | (pl.col("ano_mes") == "2026-11"))
     (regras / cap.ERRO_PROVADO).write_text(reg.write_csv(), encoding="utf8", newline="")
+    datas = pl.read_csv(regras / cap.ERRO_PROVADO_DATAS, infer_schema_length=0)
+    datas = datas.join(reg.select("company_id", "ano_mes", "camada"), on=["company_id", "ano_mes", "camada"], how="semi")
+    (regras / cap.ERRO_PROVADO_DATAS).write_text(datas.write_csv(), encoding="utf8", newline="")
     m = cap.executar("mn", pasta / "nova.parquet", regras, None, tmp_path / "s", anterior=VIGENTE, meses_cobertura=["2026-10"], raiz=ROOT,
                      sem_teste_c=True)
     assert m["erro_provado_ainda_nao_aplicavel"]["linhas"] == 3 and m["erro_provado_ainda_nao_aplicavel"]["lista"] == [
@@ -1855,10 +1858,11 @@ def test_toda_linha_do_erro_provado_tem_a_data_da_prova():
 
 
 def test_data_da_prova_ausente_ou_sobrando_para(tmp_path):
-    reg = pl.DataFrame({"company_id": ["BR_CVM_000001"], "ano_mes": ["2015-03"], "camada": ["c"]})
+    reg = pl.DataFrame({"company_id": ["BR_CVM_000001"], "ano_mes": ["2015-03"], "camada": ["c"], "documento": ["ITR 1234 (entregue em 2015-05-10)"],
+                        "sha256": [""], "motivo": ["m"]})
     vazio = reg.clear()
     linha = {"arquivo": cap.ERRO_PROVADO, "company_id": "BR_CVM_000001", "ano_mes": "2015-03", "camada": "c", "data_prova": "2015-05-10",
-             "documentos_datados": "1:documento:2015-05-10", "ids_sem_data": ""}
+             "documentos_datados": "1", "ids_sem_data": "", "sha_linha": cap.sha_linha_erro_provado("ITR 1234 (entregue em 2015-05-10)", "", "m")}
     with pytest.raises(SystemExit, match="ausente"):
         cap.ler_erro_provado_datas(tmp_path, reg, vazio)
     pl.DataFrame([linha]).write_csv(tmp_path / cap.ERRO_PROVADO_DATAS)
@@ -1867,17 +1871,57 @@ def test_data_da_prova_ausente_ou_sobrando_para(tmp_path):
         cap.ler_erro_provado_datas(tmp_path, pl.concat([reg, reg.with_columns(pl.lit("2015-04").alias("ano_mes"))]), vazio)
     with pytest.raises(SystemExit, match="sem linha no registro"):
         cap.ler_erro_provado_datas(tmp_path, vazio, vazio)
+    # a linha do registro que troca de motivo sem trocar de chave
+    with pytest.raises(SystemExit, match="sha_linha"):
+        cap.ler_erro_provado_datas(tmp_path, reg.with_columns(pl.lit("outro motivo").alias("motivo")), vazio)
     pl.DataFrame([linha | {"data_prova": "10/05/2015"}]).write_csv(tmp_path / cap.ERRO_PROVADO_DATAS)
     with pytest.raises(SystemExit, match="formato"):
         cap.ler_erro_provado_datas(tmp_path, reg, vazio)
+    # o texto da linha escreve uma entrega posterior à data gravada: o extrator perdeu um documento (revisão do PR 90, A1)
+    pl.DataFrame([linha | {"data_prova": "2015-05-09"}]).write_csv(tmp_path / cap.ERRO_PROVADO_DATAS)
+    with pytest.raises(SystemExit, match="entrega escrita"):
+        cap.ler_erro_provado_datas(tmp_path, reg, vazio)
 
 
-def test_marca_a_prova_posterior_pela_data_mais_tardia_e_herda_em_dezembro():
-    datas = pl.DataFrame({"arquivo": [cap.ERRO_PROVADO, cap.ERRO_PROVADO, cap.ERRO_PROVADO, cap.ERRO_PROVADO_DEZEMBRO],
-                          "company_id": ["A", "A", "B", "C"], "ano_mes": ["2015-03", "2015-03", "2016-12", "2017-12"],
-                          "camada": ["x", "y", "x", "z"], "data_prova": ["2015-03-20", "2015-06-01", "2016-12-31", "2018-04-30"]})
-    tabela = pl.DataFrame({"company_id": ["A", "A", "B", "B", "C", "D"], "ano_mes": ["2015-02", "2015-03", "2016-12", "2016-12", "2017-12", "2015-03"],
-                           "finalidade": ["mensal", "mensal", "mensal", "dezembro_formacao", "dezembro_formacao", "mensal"]})
+def test_entregas_escritas_no_texto_do_registro():
+    texto = ("ITR 2022-03-31 (114969, entregue em 12/05/2022) | A v2 (94671, 09/07/2020) | FRE 123434 v11 (09/02/2023) | "
+             "movimentacao_tesouraria_rad 96890 v4 posição 2019-12-31 entregue 2020-09-08 | aumento aprovado em 2021-06-23 | ITR 1T15 de 2015-03-31")
+    assert cap.entregas_escritas(texto) == ["2020-07-09", "2020-09-08", "2022-05-12", "2023-02-09"]
+
+
+def test_nenhuma_entrega_escrita_no_registro_e_posterior_a_data_da_prova():
+    # a condição A1 da revisão do PR 90, sem o PC: o arquivo de datas versionado passa pela trava do texto e pelo sha da linha
+    reg, dez = cap.ler_erro_provado(REGRAS), cap.ler_erro_provado_dezembro(REGRAS)
+    datas = cap.ler_erro_provado_datas(REGRAS, reg, dez)
+    for r in pl.concat([reg, dez]).join(datas, on=["company_id", "ano_mes", "camada"]).iter_rows(named=True):
+        escritas = cap.entregas_escritas(r["documento"] + " || " + r["motivo"])
+        assert not escritas or escritas[-1] <= r["data_prova"], (r["company_id"], r["ano_mes"], r["camada"])
+
+
+def test_marca_a_prova_so_na_correcao_aplicada():
+    datas = pl.DataFrame({"arquivo": [cap.ERRO_PROVADO, cap.ERRO_PROVADO, cap.ERRO_PROVADO, cap.ERRO_PROVADO_DEZEMBRO, cap.ERRO_PROVADO],
+                          "company_id": ["A", "A", "B", "C", "C"], "ano_mes": ["2015-03", "2015-03", "2016-12", "2017-12", "2017-12"],
+                          "camada": ["x", "y", "x", "z", "x"], "data_prova": ["2015-03-20", "2015-06-01", "2016-12-31", "2018-04-30", "2017-12-01"]})
+    tabela = pl.DataFrame({"company_id": ["A", "A", "A", "B", "B", "C", "C", "D"],
+                           "ano_mes": ["2015-02", "2015-03", "2015-03", "2016-12", "2016-12", "2017-12", "2017-12", "2015-03"],
+                           "finalidade": ["mensal", "mensal", "dezembro_formacao", "mensal", "dezembro_formacao", "mensal", "dezembro_formacao", "mensal"],
+                           "correcao_base_inteira": [None, "A:erro_provado:x+y", None, "A:erro_provado:x",
+                                                     "A:dezembro_formacao:herdado_da_mensal:erro_provado:x", None,
+                                                     "A:dezembro_formacao:erro_provado:z", "B:recuo_fre"]})
     out = cap.marcar_data_prova(tabela, datas)
-    assert out["erro_provado_data_prova"].to_list() == [None, "2015-06-01", "2016-12-31", "2016-12-31", "2018-04-30", None]
-    assert out["erro_provado_prova_posterior"].to_list() == [None, True, False, False, True, None]
+    # A 2015-03 de dezembro: o registro alcança, mas a linha não herdou (sem correção aplicada): sem marca; C mensal: já na base, sem marca
+    assert out["erro_provado_data_prova"].to_list() == [None, "2015-06-01", None, "2016-12-31", "2016-12-31", None, "2018-04-30", None]
+    assert out["erro_provado_prova_posterior"].to_list() == [None, True, None, False, False, None, True, None]
+    with pytest.raises(SystemExit, match="sem data da prova"):
+        cap.marcar_data_prova(tabela.with_columns(pl.lit("A:erro_provado:w").alias("correcao_base_inteira")), datas)
+
+
+def test_mes_novo_marca_so_a_linha_nova_e_guarda_a_congelada():
+    datas = pl.DataFrame({"arquivo": [cap.ERRO_PROVADO, cap.ERRO_PROVADO], "company_id": ["A", "A"], "ano_mes": ["2026-09", "2026-10"],
+                          "camada": ["x", "x"], "data_prova": ["2027-01-10", "2026-11-05"]})
+    tabela = pl.DataFrame({"company_id": ["A", "A"], "ano_mes": ["2026-09", "2026-10"], "finalidade": ["mensal", "mensal"],
+                           "correcao_mes_novo": ["A:erro_provado:x", "A:erro_provado:x"],
+                           "erro_provado_data_prova": ["2026-12-01", None], "erro_provado_prova_posterior": [True, None]})
+    out = cap.marcar_data_prova(tabela, datas, "correcao_mes_novo", depois_de="2026-09")
+    assert out["erro_provado_data_prova"].to_list() == ["2026-12-01", "2026-11-05"]
+    assert out["erro_provado_prova_posterior"].to_list() == [True, True]

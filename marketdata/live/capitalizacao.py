@@ -53,6 +53,7 @@ A base inteira (decisão do pesquisador de 07/12/2026, refazer a base sem congel
   "base inteira" abaixo.
 """
 import csv
+import hashlib
 import io
 import json
 import math
@@ -879,17 +880,42 @@ def ler_erro_provado_dezembro(pasta) -> pl.DataFrame:
 
 
 ERRO_PROVADO_DATAS = "erro_provado_datas.csv"
-ERRO_PROVADO_DATAS_COLUNAS = ["arquivo", "company_id", "ano_mes", "camada", "data_prova", "documentos_datados", "ids_sem_data"]
+ERRO_PROVADO_DATAS_COLUNAS = ["arquivo", "company_id", "ano_mes", "camada", "data_prova", "documentos_datados", "ids_sem_data", "sha_linha"]
 COLUNAS_DATA_PROVA = ["erro_provado_data_prova", "erro_provado_prova_posterior"]
+_DATA_ESCRITA = r"(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})"
+# a data de entrega que o próprio registro escreve ao lado de um documento citado: "entregue (em) D", "(n, D)", "(n vK, entregue em D)", "vK (D)"
+PADROES_ENTREGA_ESCRITA = (re.compile(r"entregue\s+(?:em\s+)?" + _DATA_ESCRITA),
+                           re.compile(r"\(\d{3,7}(?:\s+v\d+)?,\s*(?:entregue\s+(?:em\s+)?)?" + _DATA_ESCRITA),
+                           re.compile(r"\bv\d+\s*\(" + _DATA_ESCRITA))
+
+
+def _iso(texto: str) -> str:
+    if re.fullmatch(r"\d{2}/\d{2}/\d{4}", texto):
+        d, m, a = texto.split("/")
+        return f"{a}-{m}-{d}"
+    return texto
+
+
+def entregas_escritas(texto: str) -> list:
+    """As datas de entrega que o texto de uma linha do registro escreve ao lado de um documento citado (PADROES_ENTREGA_ESCRITA), em ISO."""
+    return sorted({_iso(m.group(1)) for p in PADROES_ENTREGA_ESCRITA for m in p.finditer(texto or "")})
+
+
+def sha_linha_erro_provado(documento, sha256, motivo) -> str:
+    """O resumo do conteúdo de uma linha do registro (documento, sha256 e motivo) que a data da prova leva: a linha que troca de documento ou de
+    motivo sem trocar de chave para, até a data ser refeita."""
+    return hashlib.sha256("\x1f".join([documento or "", sha256 or "", motivo or ""]).encode("utf8")).hexdigest()
 
 
 def ler_erro_provado_datas(pasta, erro_provado: pl.DataFrame, erro_provado_dezembro: pl.DataFrame) -> pl.DataFrame:
     """erro_provado_datas.csv: a data da prova de cada linha dos dois registros (decisão do pesquisador de 13/12/2026, cartão "Corrige, com a data
     da prova", achado 9 da auditoria de 08/12/2026). A data é a entrega do último documento citado na linha (documento e motivo), achada nos
-    índices de entrega (FRE, ITR e DFP dos dados abertos, documentos da rodada, registro do RAD, IPE): medição M3 da conferência E2 de 13/12/2026
-    (versionado/audits/fase_e_20261213/pc/parte_e2). A correção continua no mês da linha, porque a quantidade de ações é um fato do mês e o erro
-    estava no registro; a data fica gravada para o estudo poder filtrar. Toda linha dos registros tem exatamente uma data, e nenhuma data sobra:
-    uma linha nova do registro sem a data para a execução."""
+    índices de entrega (FRE, ITR e DFP dos dados abertos, documentos da rodada, registro do RAD, IPE), com as datas que o próprio texto escreve
+    como piso: medição M3b da conferência E2 (versionado/audits/fase_e_20261213/m3b_erro_provado_datas.py, refeita depois da revisão independente
+    do PR 90). A correção continua no mês da linha, porque a quantidade de ações é um fato do mês e o erro estava no registro; a data fica gravada
+    para o estudo poder filtrar. Para se: o arquivo falta ou tem outras colunas; uma data vazia ou fora do formato; chave repetida; linha do
+    registro sem data ou data sem linha; sha_linha diferente do conteúdo da linha (documento ou motivo mudou); uma data de entrega escrita no
+    texto da linha posterior à data_prova (o extrator perdeu um documento citado)."""
     caminho = Path(pasta) / ERRO_PROVADO_DATAS
     if not caminho.is_file():
         raise SystemExit(f"{ERRO_PROVADO_DATAS} ausente: toda linha do erro provado leva a data da prova (decisão de 13/12/2026)")
@@ -902,32 +928,72 @@ def ler_erro_provado_datas(pasta, erro_provado: pl.DataFrame, erro_provado_dezem
     chave = ["arquivo", "company_id", "ano_mes", "camada"]
     if datas.select(chave).is_duplicated().any():
         raise SystemExit(f"{ERRO_PROVADO_DATAS}: linha repetida (arquivo, companhia, mês e camada)")
-    registros = pl.concat([r.select(pl.lit(n).alias("arquivo"), "company_id", "ano_mes", "camada")
+    texto = ("documento", "sha256", "motivo")
+    registros = pl.concat([r.select(pl.lit(n).alias("arquivo"), "company_id", "ano_mes", "camada",
+                                    *[(pl.col(c) if c in r.columns else pl.lit(None, pl.String)).cast(pl.String).alias(c) for c in texto])
                            for n, r in ((ERRO_PROVADO, erro_provado), (ERRO_PROVADO_DEZEMBRO, erro_provado_dezembro))])
     sem_data = registros.join(datas, on=chave, how="anti")
     sobra = datas.join(registros, on=chave, how="anti")
     if sem_data.height or sobra.height:
-        raise SystemExit(f"{ERRO_PROVADO_DATAS}: linhas do registro sem data {sem_data.rows()[:5]}; datas sem linha no registro {sobra.rows()[:5]}")
+        raise SystemExit(f"{ERRO_PROVADO_DATAS}: linhas do registro sem data {sem_data.select(chave).rows()[:5]}; "
+                         f"datas sem linha no registro {sobra.select(chave).rows()[:5]}")
+    trocadas, subdatadas = [], []
+    for r in registros.join(datas.select(*chave, "data_prova", "sha_linha"), on=chave).iter_rows(named=True):
+        if r["sha_linha"] != sha_linha_erro_provado(r["documento"], r["sha256"], r["motivo"]):
+            trocadas.append((r["company_id"], r["ano_mes"], r["camada"]))
+        escritas = entregas_escritas((r["documento"] or "") + " || " + (r["motivo"] or ""))
+        if escritas and escritas[-1] > r["data_prova"]:
+            subdatadas.append((r["company_id"], r["ano_mes"], r["camada"], r["data_prova"], escritas[-1]))
+    if trocadas:
+        raise SystemExit(f"{ERRO_PROVADO_DATAS}: sha_linha não confere com o documento e o motivo da linha (a linha mudou; refaça a data): {trocadas[:5]}")
+    if subdatadas:
+        raise SystemExit(f"{ERRO_PROVADO_DATAS}: data_prova anterior a uma entrega escrita no texto da linha (o extrator perdeu um documento): {subdatadas[:5]}")
     return datas
 
 
-def marcar_data_prova(tabela: pl.DataFrame, datas: pl.DataFrame) -> pl.DataFrame:
-    """As colunas COLUNAS_DATA_PROVA nas linhas que um registro do erro provado alcança: a mensal pelo erro_provado.csv; a dezembro_formacao pelo
-    erro_provado_dezembro.csv e, sem ele, pelo registro mensal do mesmo mês (a herança da prova mensal). Com mais de uma camada na mesma linha,
-    vale a data mais tardia. prova_posterior: a prova foi entregue depois do último dia do mês da linha."""
-    por = lambda arquivo: (datas.filter(pl.col("arquivo") == arquivo).group_by("company_id", "ano_mes")
-                           .agg(pl.col("data_prova").max()))
-    mensal = por(ERRO_PROVADO).rename({"data_prova": "@mensal"})
-    dezembro = por(ERRO_PROVADO_DEZEMBRO).rename({"data_prova": "@dezembro"})
-    out = tabela.drop([c for c in COLUNAS_DATA_PROVA if c in tabela.columns]).with_row_index("@i")
-    out = out.join(mensal, on=["company_id", "ano_mes"], how="left").join(dezembro, on=["company_id", "ano_mes"], how="left")
-    data = (pl.when(pl.col("finalidade") == "mensal").then(pl.col("@mensal"))
-            .when(pl.col("finalidade") == "dezembro_formacao").then(pl.coalesce("@dezembro", "@mensal")))
+def _camadas_aplicadas(correcao) -> Optional[tuple]:
+    """(arquivo, camadas) de uma correção do erro provado gravada na tabela ("A:erro_provado:c1+c2", "A:dezembro_formacao:erro_provado:c",
+    "A:dezembro_formacao:herdado_da_mensal:erro_provado:c"); None para outra correção."""
+    if not correcao or not correcao.startswith("A:") or "erro_provado:" not in correcao:
+        return None
+    cabeca, camadas = correcao.split("erro_provado:", 1)
+    arquivo = ERRO_PROVADO_DEZEMBRO if cabeca == "A:dezembro_formacao:" else ERRO_PROVADO
+    return arquivo, tuple(camadas.split("+"))
+
+
+def marcar_data_prova(tabela: pl.DataFrame, datas: pl.DataFrame, coluna_correcao: str = "correcao_base_inteira",
+                      depois_de: Optional[str] = None) -> pl.DataFrame:
+    """As colunas COLUNAS_DATA_PROVA nas linhas que o erro provado corrigiu de fato: lê a correção aplicada (coluna_correcao), com as camadas que
+    a cadeia aplicou e o registro de onde vieram (a dezembro_formacao herdada da mensal leva a data do registro mensal); com mais de uma camada
+    aplicada, vale a data mais tardia delas. A linha que o registro alcança mas não muda (já na base, ou a de dezembro que não herda) fica sem
+    marca. A linha sem correção do erro provado nesta execução guarda a marca que já tinha, ou fica vazia; depois_de (o mês novo): só as linhas
+    de mês posterior a ele são marcadas, e as congeladas ficam como estão. prova_posterior: a prova foi entregue depois do último dia do mês da
+    linha."""
+    por_chave = {(a, c, m, k): d for a, c, m, k, d in datas.select("arquivo", "company_id", "ano_mes", "camada", "data_prova").iter_rows()}
+
+    def data(s) -> Optional[str]:
+        if depois_de is not None and s["ano_mes"] <= depois_de:
+            return None
+        aplicadas = _camadas_aplicadas(s[coluna_correcao])
+        if aplicadas is None:
+            return None
+        arquivo, camadas = aplicadas
+        achadas = [por_chave.get((arquivo, s["company_id"], s["ano_mes"], k)) for k in camadas]
+        if any(d is None for d in achadas):
+            raise SystemExit(f"{ERRO_PROVADO_DATAS}: correção aplicada sem data da prova: {s['company_id']} {s['ano_mes']} {arquivo} {camadas}")
+        return max(achadas)
+
+    antigas = [c for c in COLUNAS_DATA_PROVA if c in tabela.columns]
+    out = tabela if len(antigas) == 2 else tabela.drop(antigas).with_columns(pl.lit(None, pl.String).alias(COLUNAS_DATA_PROVA[0]),
+                                                                            pl.lit(None, pl.Boolean).alias(COLUNAS_DATA_PROVA[1]))
+    if coluna_correcao not in out.columns:
+        return out
     fim_do_mes = (pl.col("ano_mes") + "-01").str.to_date("%Y-%m-%d").dt.month_end()
-    out = out.with_columns(data.alias(COLUNAS_DATA_PROVA[0])).with_columns(
-        pl.when(pl.col(COLUNAS_DATA_PROVA[0]).is_not_null())
-        .then(pl.col(COLUNAS_DATA_PROVA[0]).str.to_date("%Y-%m-%d") > fim_do_mes).alias(COLUNAS_DATA_PROVA[1]))
-    return out.sort("@i").drop("@i", "@mensal", "@dezembro")
+    out = out.with_columns(pl.struct("company_id", "ano_mes", coluna_correcao).map_elements(data, return_dtype=pl.String).alias("@data"))
+    return out.with_columns(
+        pl.when(pl.col("@data").is_not_null()).then(pl.col("@data")).otherwise(pl.col(COLUNAS_DATA_PROVA[0])).alias(COLUNAS_DATA_PROVA[0]),
+        pl.when(pl.col("@data").is_not_null()).then(pl.col("@data").str.to_date("%Y-%m-%d") > fim_do_mes)
+        .otherwise(pl.col(COLUNAS_DATA_PROVA[1])).alias(COLUNAS_DATA_PROVA[1])).drop("@data")
 
 
 def _fonte(f: dict, raiz: Path) -> Path:
@@ -1986,6 +2052,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
     regras, conferidos_tes = ler_regras(regras_pasta)
     estruturais = ler_estruturais(regras_pasta)
     erro_provado = ler_erro_provado(regras_pasta)
+    datas_prova = ler_erro_provado_datas(regras_pasta, erro_provado, ler_erro_provado_dezembro(regras_pasta))
     arquivos = {"base": _caminho(base, raiz), "anterior": _caminho(anterior, raiz)}
     if logs_anteriores is None:  # os logs que a vigente já trazia: os da execução que a gravou, ou os da capitalização única
         vizinho = arquivos["anterior"].parent / "logs_marca.json"
@@ -2040,6 +2107,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
                                     "anos_ausentes_aceitos": sorted(a for a, e in reg_fre["anos"].items() if e["status"] == "ausente_404")},
                     "patrimonio": {"release": nome_pl, "painel": _rel(painel, raiz), "sha256": compute_file_sha256(painel),
                                    "conhecimento": None if conhecimento is None else _rel(conhecimento, raiz)}}
+    tabela = marcar_data_prova(tabela, datas_prova, "correcao_mes_novo", depois_de=u)  # decisão de 13/12/2026: a linha nova corrigida leva a data
     congeladas = vigente.filter(pl.col("ano_mes") <= u)
     if not tabela.filter(pl.col("ano_mes") <= u).select(vigente.columns).equals(congeladas, null_equal=True):
         raise SystemExit("linha de mês congelado diferente da tabela vigente")  # trava da D1: o passado não muda
@@ -2072,7 +2140,7 @@ def executar_mes_novo(rotulo: str, base, anterior, regras_pasta, saida, ultimo_m
                                         "logs": [_rel(p, raiz) for p in [*anteriores, log_novo]],
                                         "sha256": {_rel(p, raiz): compute_file_sha256(p) for p in anteriores} | {_rel(log_novo, raiz): compute_file_sha256(parcial / SAIDA_LOG)}})
     saidas = sorted(p.name for p in parcial.iterdir())
-    regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO)
+    regras_arquivos = ("regras.json", "conferidos.json", ESTRUTURAIS, ERRO_PROVADO, ERRO_PROVADO_DATAS)
     manifest = {"rotulo": rotulo, "modo": "mes_novo", "ultimo_mes_congelado": u, "ultimo_mes_congelado_derivado": derivado,
                 "linhas": tabela.height, "congeladas": congeladas.height, "novas": tabela.height - congeladas.height,
                 "insumos": {k: {"caminho": _rel(p, raiz), "sha256": sha[k]} | sha_dados[k] for k, p in arquivos.items()},
@@ -2114,7 +2182,7 @@ ERRO_PROVADO_DIVERGENTE = "parar"  # decisão do pesquisador de 08/12/2026 ("Par
 INICIO = "1900-01"  # o "mês congelado" da base inteira: nenhum
 REGISTRO_BASE_INTEIRA = ["me_documental_linha_base", "correcao_base_inteira", "documento_base_inteira"]
 BI_SCHEMA = MES_NOVO_SCHEMA
-COLUNAS_DE_CORRECAO = [c for par in CAMADAS_TABELA for c in par] + RECORD + REGISTRO_MES_NOVO + REGISTRO_BASE_INTEIRA + [ENTROU]
+COLUNAS_DE_CORRECAO = [c for par in CAMADAS_TABELA for c in par] + RECORD + REGISTRO_MES_NOVO + REGISTRO_BASE_INTEIRA + [ENTROU] + COLUNAS_DATA_PROVA
 SAIDA_CORRECOES_BASE_INTEIRA = "correcoes_base_inteira.csv"
 SAIDA_TESTE_C_BASE_INTEIRA = "teste_c_base_inteira.csv"
 SAIDA_DIFERENCAS_VIGENTE = "diferencas_vigente.csv"
