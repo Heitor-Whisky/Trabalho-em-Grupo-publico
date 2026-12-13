@@ -69,7 +69,7 @@ A fase C termina quando o master só guarda código, conhecimento e dado curado,
 | --- | --- | --- | --- |
 | C1. PR 2 da reorganização: trocar os leitores das 37 pastas "por ora" e tirá-las do master (lista real das aberturas pelo audit hook do PC) | Opus, nuvem; prova no PC | B6 | Cadeia e conferências rodam sem as pastas; tag guarda o histórico |
 | C2. Dado curado fora de `/data/` ignorado; saídas fora do git, com índice sha256 (destino pela decisão 1) | Opus, nuvem | B6, decisão 1 | Nenhum `git add -f` necessário; teste de links passa |
-| C3. Esquema de versão das releases (decisão 2), aplicado ao catálogo e ao `release.json` | Opus, nuvem | Decisão 2 | Catálogo e recibos com o número; a rodada5 e a `rodada5_base` reclassificadas |
+| C3. Esquema de versão das releases (decisão 2), aplicado ao catálogo e ao `release.json` | Opus, nuvem | Decisão 2 | Catálogo e recibos com o número; a rodada5 e a `rodada5_base` reclassificadas. **13/12/2026:** `marketdata/live/versao.py` (regra do X "Automático e conservador", cartão de 13/12); rodada4/_base = Base 2.0, rodada5/_base = Base 3.0 pelo registro `versionado/live/versoes_base.json`; reclassificação e tags no PC depois do merge |
 | C4. Teste que proíbe o pacote de citar pasta datada por caminho em texto (hoje são 25) | Opus, nuvem | C1 | Teste no CI; zero citações |
 | C5. Dividir o PENDENCIAS (189 KB) em abertos por tema e feitos; reescrever as portas de entrada | Opus, nuvem | C1 | Nenhum arquivo de pendências acima de 40 KB; links conferidos |
 | C6. Arquivo morto do PC: 125 itens versionados e a `vivo_rodada4` (29,5 GB), com índice e sha256 no Drive | Opus, PC | B6, A5 | Disco do PC com folga para a rodada inteira (≥ 52 GB livres) |

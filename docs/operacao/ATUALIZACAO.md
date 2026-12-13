@@ -448,6 +448,24 @@ python -m marketdata atualizar base bloco8_2 --base data/live/bases/viva_2026112
 - **Correção da capitalização (auditoria de 28/11/2026):** a `viva_20261125_auditoria` (release `bloco8_3`) refaz a `viva_20261125` trocando só a capitalização de 22 linhas. A cadeia, de `configurar_formacao.py` a `copiar.py`, está em [versionado/audits/auditoria_20261128/base_viva](../../versionado/audits/auditoria_20261128/base_viva/LEIA_ME.md), com uma trava em cada passo contra a rodada do Bloco 8.
 - **Múltiplos:** `conferir_catalogo.py` confere o P/VP e o `ln_me` contra a base que o próprio release publica (`formation_rows`), não contra a da v17. Na v17 é o mesmo arquivo.
 
+## Versão Base X.Y
+
+Cada release viva tem um número de versão, Base X.Y, no catálogo (`versoes`) e no `release.json` (`versao`). O número diz a um estudo se duas releases podem ser comparadas sem rever o método: com o mesmo X, o cálculo é o mesmo e só entraram documentos, provas de linha ou mercado novos (Y); com X diferente, alguma regra ou método mudou. A v17 é a Base 1.0 (tag `v17-final`). O código está em `marketdata/live/versao.py`.
+
+- **Regra do X (cartão de 13/12/2026, "Automático e conservador"):** o X sobe sempre que muda o código do cálculo, um arquivo de regra ou o método da base; refatoração também sobe. O programa compara a impressão digital do método da release nova com a da anterior, por partes: no painel, a assinatura compartilhada da rodada (a mesma que decide o reaproveitamento do incremental), as regras curadas que o preparo aplicou, a política dos controles, a trava das quebras da receita e o código de `marketdata/live`; na base, a configuração sem os caminhos, o código do `prepare-estimation` e, com `--cadeia`, as escolhas de método da configuração da cadeia e o código de `cadeia_base`. Uma parte que não se conhece conta como mudança. Uma regra passada em `publicar --regra` sobe o X sempre.
+- **A versão é do par painel e base.** A release só de painel recebe o número com `completa: false` (tag `base-X.Y-painel`); a primeira base sobre esse painel completa a mesma versão (tag `base-X.Y`), salvo quando o método da base mudou e o painel não tinha subido o X. Mercado novo sobe o Y e deixa a release sem base até a próxima.
+- **Commit e tag:** o registro grava o commit do checkout do código (não o da raiz dos dados) e se ele estava limpo. A tag sai à parte, e a release que a pesquisa cita precisa dela:
+
+```bash
+python -m marketdata atualizar base <rotulo> --base data/live/bases/<pasta> --cadeia config/cadeia_base/<rotulo>.json
+python -m marketdata atualizar versao <rotulo>                    # mostra a versão (aceita latest e o número: 3.0, base-3.0)
+python -m marketdata atualizar versao <rotulo> --marcar           # tag anotada no commit registrado; depois git push origin <tag>
+python -m marketdata atualizar versao todas --reclassificar       # uma vez: as releases anteriores ao esquema, pelo registro curado
+```
+
+- **Reclassificação (13/12/2026):** `versionado/live/versoes_base.json` numera as releases que já estavam no catálogo: rodada4 e rodada4_base são a Base 2.0, rodada5 e rodada5_base a Base 3.0. O commit de cada uma é o HEAD do checkout principal do PC no instante da publicação, lido do reflog (a melhor reconstrução que existe; as da rodada4 estão só no repositório privado). O código daquela época não se conhece, então a primeira release publicada depois sobe o X. Uma release do catálogo sem versão faz a publicação seguinte parar até a reclassificação.
+- **Leitura:** `Fundamentals("3.0")`, `Fundamentals("base-3.0")` e `Fundamentals("Base 3.0")` abrem a release completa com esse número; `release_version(nome)` devolve a versão registrada.
+
 ## O que foi provado
 
 Conferências em `versionado/audits/atualizacao_20261031/`:

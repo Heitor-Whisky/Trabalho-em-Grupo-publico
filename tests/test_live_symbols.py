@@ -61,7 +61,7 @@ def _live_release(root, label, market=None):
     receipt = {"nome": label, "anterior": ANCHOR, "rodada": "C:/motor_execucoes/vivo_x", "corte_reapresentado": "2026-11-02", "arquivos": {k: v.rsplit("/", 1)[1] for k, v in files.items() if k not in MARKET},
                "mercado": {key: files[key] for key in MARKET}, "sha256": digests, "files": files}
     (folder / "release.json").write_text(json.dumps(receipt), encoding="utf8")
-    (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": label, "releases": {label: files}}), encoding="utf8")
+    (root / "data/live/catalogo_live.json").write_text(json.dumps({"latest": label, "releases": {label: files}, "versoes": {label: {"numero": "2.0", "x": 2, "y": 0, "completa": False, "anterior": "v17", "metodo": {}}}}), encoding="utf8")
     return folder
 
 

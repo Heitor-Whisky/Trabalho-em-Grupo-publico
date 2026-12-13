@@ -268,7 +268,7 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
-| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`, `ebitda-divulgado`. |
+| `<acao>` | sim |  | Opções: `preparar`, `rodar`, `comparar`, `reescrita`, `publicar`, `mercado`, `base`, `capitalizacao`, `fre-capital`, `ebitda-divulgado`, `versao`. |
 | `<rotulo>` | sim |  | nome da rodada, como 20261116 |
 | `--a-partir` | não |  | rodada anterior: reaproveita as companhias sem mudança, e em reescrita é a rodada de referência |
 | `--ate` | não |  | em preparar, tira os documentos entregues depois desta data |
@@ -285,6 +285,9 @@ A rodada contábil como um comando: prepara insumos e configurações, roda com 
 | `--so-montar` | não |  | em publicar, mercado e base, monta e confere na pasta da rodada, sem copiar para data/live nem registrar |
 | `--mercado` | não |  | em mercado, a pasta com mercado.json: o release novo tem os arquivos do release --anterior e os símbolos da leitura desta pasta |
 | `--base` | não |  | em base, a pasta da base viva (saída do prepare-estimation, dentro do projeto): o release novo tem os arquivos do release --anterior e as linhas auditadas da base como linhas de formação (múltiplos) |
+| `--cadeia` | não |  | em base, a configuração da cadeia que montou a base (config/cadeia_base/<rótulo>.json): entra no método da versão; sem ela, o método da base é desconhecido e a versão sobe o X |
+| `--reclassificar` | não |  | em versao (rótulo todas), dá às releases do catálogo as versões do registro curado versionado/live/versoes_base.json |
+| `--marcar` | não |  | em versao, cria a tag git base-X.Y (ou base-X.Y-painel) no commit registrado da release; recusa checkout com mudança local |
 | `--base-capitalizacao` | não |  | em capitalizacao, o parquet da capitalização sobre o qual A, B e C são aplicados (obrigatório) |
 | `--regras` | não |  | em capitalizacao, a pasta com regras.json e conferidos.json, como versionado/live/capitalizacao (obrigatório) |
 | `--esperado` | não |  | em capitalizacao, as contagens esperadas, como versionado/live/capitalizacao/esperado/<safra>.json; contagem diferente para (obrigatório na reprodução; não se aplica com --anterior) |

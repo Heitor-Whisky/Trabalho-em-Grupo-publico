@@ -60,7 +60,7 @@ import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -1277,7 +1277,63 @@ def disclosed_ebitda(args) -> dict:
                                      nao_civil=args.exercicio_nao_civil)
 
 
+def version(args) -> dict:
+    """atualizar versao: a versão Base X.Y de uma release do catálogo (marketdata/live/versao.py). Com --reclassificar (rótulo todas), as releases
+    anteriores ao esquema recebem as versões do registro curado; com --marcar, a tag git da versão no commit registrado."""
+    from marketdata.live import release, versao
+
+    root = release.project_root()
+    path = root / release.LIVE_CATALOG
+    catalog = json.loads(path.read_text("utf8")) if path.exists() else {"releases": {}}
+    if args.reclassificar:
+        if args.rotulo != "todas":
+            raise SystemExit("--reclassificar vale para o catálogo inteiro: use o rótulo todas")
+        return reclassify_versions(root, catalog)
+    versions = versao.catalog_versions(catalog)
+    label = versao.find(versions, args.rotulo) or (catalog.get("latest") if args.rotulo == "latest" else args.rotulo)
+    if label not in versions:
+        raise SystemExit(f"{args.rotulo}: sem versão no catálogo")
+    if args.marcar:
+        if label == versao.ANCHOR:
+            raise SystemExit("a v17 já tem a tag v17-final")
+        return {"rotulo": label, **versao.tag(versions[label], label)}
+    return {"rotulo": label, **versions[label]}
+
+
+def reclassify_versions(root: Path, catalog: dict) -> dict:
+    """As versões do registro curado no catálogo, com o método lido agora onde ainda se lê (pasta da rodada, base); o código da época não se
+    conhece e fica desconhecido. O catálogo anterior fica copiado ao lado, como em cada registro."""
+    from marketdata.live import release, versao
+    from marketdata.utils.files import atomic_write_bytes
+    from marketdata.utils.paths import localizar
+
+    entries = json.loads(localizar(versao.REGISTRY, root).read_text("utf8"))["releases"]
+    methods = {}
+    for label in catalog.get("releases", {}):
+        receipt = json.loads((root / release.LIVE / label / release.RELEASE_FILE).read_text("utf8"))
+        work = Run(receipt["rodada"], root).work if receipt.get("rodada") and not Path(str(receipt["rodada"])).is_absolute() else Path(str(receipt.get("rodada") or ""))
+        method = versao.panel_method(work, root, code={}) if work.is_dir() else {p: None for p in versao.PANEL_PARTS}
+        method["codigo_do_motor_vivo"] = None
+        if receipt.get("base"):
+            method |= versao.base_method(root / receipt["base"]["pasta"]) | {"codigo_da_base": None, "cadeia": None}
+        methods[label] = method
+    versions = versao.reclassify(catalog, entries, methods)
+    path = root / release.LIVE_CATALOG
+    backup = path.with_name(f"catalogo_live_antes_versoes_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')}.json")
+    backup.write_bytes(path.read_bytes())
+    atomic_write_bytes(path, json.dumps({**catalog, "versoes": versions}, ensure_ascii=False, indent=1).encode("utf8"))
+    return {"catalogo": str(path), "copia_anterior": str(backup), "versoes": {k: {f: v[f] for f in ("numero", "completa", "tag", "commit")} for k, v in versions.items()},
+            "metodo_conhecido": {k: sorted(p for p, d in v["metodo"].items() if d) for k, v in versions.items()}}
+
+
 def run(args) -> None:
+    if args.acao == "versao":
+        print(json.dumps(version(args), ensure_ascii=False, indent=1, default=str))
+        return
+    if (getattr(args, "reclassificar", False) or getattr(args, "marcar", False)) and args.acao != "versao":
+        raise SystemExit("--reclassificar e --marcar só valem em versao")
+    if getattr(args, "cadeia", None) is not None and args.acao != "base":
+        raise SystemExit("--cadeia só vale em base")
     if getattr(args, "regra", None) and args.acao != "publicar":
         raise SystemExit("--regra só vale em publicar")
     misplaced = [flag for name, flag in EBITDA_FLAGS.items() if getattr(args, name, None) is not None and args.acao != "ebitda-divulgado"]
@@ -1330,7 +1386,7 @@ def run(args) -> None:
 
         if not args.base:
             raise SystemExit("base pede --base <pasta da base viva>")
-        receipt = release.with_base(args.rotulo, Path(args.base), args.anterior, only_build=args.so_montar)
+        receipt = release.with_base(args.rotulo, Path(args.base), args.anterior, only_build=args.so_montar, chain=getattr(args, "cadeia", None))
         print(json.dumps({k: v for k, v in receipt.items() if k not in ("companhias_com_entrada_nova", "sha256")}, ensure_ascii=False, indent=1, default=str))
     elif args.acao == "reescrita":
         report = no_rewrite(args.rotulo, args.a_partir)

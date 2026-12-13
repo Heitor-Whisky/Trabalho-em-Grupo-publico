@@ -56,7 +56,7 @@ from typing import Optional
 import polars as pl
 
 from marketdata.fundamentals.release import ANCHOR, ANCHORS, LIVE_CATALOG, RELEASE_FILE, open_release, project_root
-from marketdata.live import incremental, ingest, rules as rule_files, tables, update, versions
+from marketdata.live import incremental, ingest, rules as rule_files, tables, update, versao, versions
 from marketdata.live.symbols import MARKET, read_market
 from marketdata.utils.files import atomic_write_bytes, compute_file_sha256
 from marketdata.utils.paths import localizar, localizar_texto, localizar_textos
@@ -421,8 +421,19 @@ def build(label: str, after: str = "latest", root: Optional[Path] = None, rules:
                "chaves_novas": new_keys.height, "linhas": manifest["rows"], "companhias": manifest["companies"],
                "curadoria_pendente": queue.height, "curadoria": carried, "curadoria_decisoes": decisions_receipt(root, decisions), "companhias_propostas": proposed, "celulas_conhecidas_depois": known.height, "celulas_com_valor": cells.height,
                "arquivos": files, "mercado": previous["mercado"], "mercado_de": previous["mercado_de"]}
+    receipt["versao"] = release_version(root, previous["nome"], "painel", versao.panel_method(run.work, root), [r["id"] for r in rule_receipt or []])
     _write_release_file(staging, receipt, absolute=True)
     return receipt
+
+
+def release_version(root: Path, previous: str, kind: str, method: dict, new_rules: Optional[list] = None) -> dict:
+    """A versão Base X.Y da release nova (marketdata/live/versao.py), contra as versões do catálogo; o commit entra no registro."""
+    catalog_path = root / LIVE_CATALOG
+    catalog = json.loads(catalog_path.read_text("utf8")) if catalog_path.exists() else {"releases": {}}
+    try:
+        return versao.next_version(versao.catalog_versions(catalog), previous, kind, method, new_rules)
+    except versao.VersionError as error:
+        raise PublishError(str(error)) from error
 
 
 def rule_check(rules: list, changes: pl.DataFrame, gaps: Path, changed: list, by_cutoff: dict, universe: Path, rewrites: dict, sources: Optional[Path] = None) -> list:
@@ -513,6 +524,8 @@ def register(label: str, root: Path) -> None:
     catalog = json.loads(catalog_path.read_text("utf8")) if catalog_path.exists() else {"releases": {}}
     receipt = json.loads((root / LIVE / label / RELEASE_FILE).read_text("utf8"))
     catalog["releases"][label] = receipt["files"]
+    if receipt.get("versao"):
+        catalog.setdefault("versoes", {})[label] = receipt["versao"]
     catalog["latest"] = label
     atomic_write_bytes(catalog_path, json.dumps(catalog, ensure_ascii=False, indent=1).encode("utf8"))
 
@@ -570,6 +583,7 @@ def build_with_market(label: str, market: Path, after: str = "latest", root: Opt
                 "mercado": files, "mercado_de": market_folder.resolve().relative_to(root.resolve()).as_posix(),
                 "orientacao_do_mercado": (f"Os símbolos da leitura (instrumentos, janelas de ticker e datas dos símbolos) vêm de {market_folder.name}, não da v17; a frase do guia sobre o "
                                           "mercado, copiada do release anterior, vale só para os preços e as sucessões da formação.")}
+    receipt["versao"] = release_version(root, name, "mercado", {})
     _write_release_file(staging, receipt, absolute=True)
     return receipt
 
@@ -578,7 +592,7 @@ BASE_FILES = {"formation_rows": "observacoes_auditadas.parquet"}
 BASE_CHECKED = ("base_principal.parquet", "observacoes_auditadas.parquet", "config_used.json")
 
 
-def build_with_base(label: str, base: Path, after: str = "latest", root: Optional[Path] = None) -> dict:
+def build_with_base(label: str, base: Path, after: str = "latest", root: Optional[Path] = None, chain: Optional[Path] = None) -> dict:
     """A release with the previous live release's files byte for byte, market included, and the audited rows of the live base in ``base`` (a project folder written by
     prepare-estimation) as formation_rows, in the staging folder. The base must have been prepared on the previous release's panel: its configuration names that panel's file or a
     formation built on it is the caller's proof (versionado/audits/bloco8_20261126/base/trava.py). The receipt records the base folder and the sha256 of its main files; like the market
@@ -597,14 +611,18 @@ def build_with_base(label: str, base: Path, after: str = "latest", root: Optiona
     receipt |= {"nome": label, "anterior": name, "criado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"), "painel_de": previous.get("painel_de", name),
                 "base": {"pasta": relative, "arquivos": {key: f"{relative}/{file}" for key, file in BASE_FILES.items()},
                          "sha256": {n: compute_file_sha256(folder / n) for n in BASE_CHECKED}}}
+    if chain is not None:
+        receipt["base"]["cadeia"] = {"arquivo": Path(chain).as_posix(), "sha256": compute_file_sha256(Path(chain))}
+    receipt["versao"] = release_version(root, name, "base", versao.base_method(folder, chain))
     _write_release_file(staging, receipt, absolute=True)
     return receipt
 
 
-def with_base(label: str, base: Path, after: str = "latest", root: Optional[Path] = None, only_build: bool = False) -> dict:
-    """build_with_base, check, copy to data/live and register, as publish does."""
+def with_base(label: str, base: Path, after: str = "latest", root: Optional[Path] = None, only_build: bool = False, chain: Optional[Path] = None) -> dict:
+    """build_with_base, check, copy to data/live and register, as publish does. ``chain``: the base chain configuration (config/cadeia_base/<rótulo>.json)
+    that made the base; without it the base method is unknown and the version raises X (marketdata/live/versao.py)."""
     root = Path(root or project_root())
-    receipt = build_with_base(label, base, after, root)
+    receipt = build_with_base(label, base, after, root, chain)
     return _check_and_register(label, receipt, update.Run(label, root).work / "publicacao" / "release", root, only_build)
 
 
@@ -622,6 +640,8 @@ def _check_and_register(label: str, receipt: dict, staging: Path, root: Path, on
         raise PublishError(f"conferência reprovada: {[k for k, c in receipt['conferencias'].items() if not c['ok']]}; veja {staging / 'conferencias'}")
     if only_build:
         return receipt
+    if receipt.get("versao"):
+        receipt["versao"] = versao.stamp(receipt["versao"])  # the commit of the code checkout at registration; the tag comes from atualizar versao --marcar
     target = root / LIVE / label
     shutil.copytree(staging, target)
     _write_release_file(target, receipt, absolute=False)
