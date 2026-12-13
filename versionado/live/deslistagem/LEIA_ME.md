@@ -1,6 +1,6 @@
 # Registro da saída da bolsa (B1, decisões E1 de 13/12/2026)
 
-`registro_deslistagem.csv` é o registro que `marketdata.services.return_rules.delisting_corrections` lê (`return_rules.REGISTRY`). São 58 linhas das 65 janelas da [fila de 08/12/2026](../../audits/deslistagem_20261208/LEIA_ME.md). As outras 7 janelas não são saída: ATOM3 mudou de código para FICT3, e seis `confirmar_saida` continuam negociando. Os documentos foram levantados no PC em 13/12/2026 (`versionado/audits/fase_e_20261213/pc/parte_e1` no branch `claude/fase-e-medicoes-20261213`, PDFs em `C:/motor_execucoes/deslistagem_docs_20261213`). `decisoes_e1.csv` traz, por janela, o trecho do documento, as alternativas e as datas.
+`registro_deslistagem.csv` é o registro que `marketdata.services.return_rules.delisting_corrections` lê (`return_rules.REGISTRY`). São 58 linhas das 65 janelas da [fila de 08/12/2026](../../audits/deslistagem_20261208/LEIA_ME.md). As outras 7 janelas não são saída: ATOM3 mudou de código para FICT3, e seis `confirmar_saida` continuam negociando. Os documentos foram levantados no PC em 13/12/2026 (`versionado/audits/fase_e_20261213/pc/parte_e1` no branch `claude/fase-e-medicoes-20261213`, PDFs em `C:/motor_execucoes/deslistagem_docs_20261213`). `decisoes_e1.csv` traz, por janela, o trecho do documento, as alternativas e as datas. Esse arquivo foi escrito antes das decisões de 13/12. Por isso, as observações de Magnesita, Biosev e GOL ainda dizem `sem_documento`, e as das trocas mistas dizem que o dinheiro "fica de fora". O que vale é o registro.
 
 ## Colunas
 
@@ -20,11 +20,24 @@ As de `REGISTRY_COLUMNS`, mais as opcionais de `OPTIONAL_COLUMNS`:
 
 Cada ativo recebido vale a relação de troca vezes o fechamento no primeiro pregão dele no último dia da companhia ou depois (decisão 2: ação nova que só estreia no pregão seguinte), vezes o retorno total dele até a saída da janela. Uma troca de código da incorporadora dentro da janela é seguida pela linhagem da série B3 (`source_ticker`). O dinheiro fica parado até a saída da janela, sem juros.
 
+## O que a regra recusa
+
+A regra recusa:
+
+- uma companhia que ainda negocia na saída da janela;
+- uma linha sem documento, sem valor ou com um ativo pela metade (relação sem símbolo, ou o contrário);
+- um ativo recebido sem série com pregão na saída;
+- uma série que quebra.
+
+**Uma linha recusada derruba o registro inteiro.** Por isso, o registro só entra numa rodada quando `registry_pending` está vazio e a medição precifica todas as linhas. A evidência grava o dia e o volume do primeiro pregão de cada ativo recebido, e a medição lista quantos dias se passaram entre o último pregão e esse dia.
+
 ## Pendências (preencher no PC)
 
 `return_rules.registry_pending` lista o que falta, e o teste `test_versioned_registry_is_complete_except_the_fills_on_the_pc` exige exatamente estas duas:
 
-- **Biosev (BR_CVM_022845):** a opção de venda era de US$ 2,00. Falta a PTAX de venda do último pregão (14/05/2021), do Banco Central, em `cambio_brl` e `cambio_documento`.
+- **Biosev (BR_CVM_022845):** a opção de venda era de US$ 2,00. Falta o câmbio, em `cambio_brl` e `cambio_documento`:
+  - Primeiro, procurar no FR de 08/04/2021 a data de conversão ou de pagamento da opção, e usar a PTAX desse dia.
+  - Se o FR não disser nada, usar a PTAX de venda do último pregão (14/05/2021), do Banco Central, e escrever em `cambio_documento` que essa data é convenção.
 - **Mosaico (BR_CVM_025470):** falta o código B3 do bônus de subscrição do PAN recebido na troca (`simbolo_incorporadora_2`; `relacao_troca_2` = 1).
 
 ## Medição

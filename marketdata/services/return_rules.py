@@ -212,7 +212,9 @@ def delisting_corrections(registry, windows, bars):
       the asset's close at its first session on or after ``d`` × its total return from that session to the exit (decision 2), plus the cash
       part of a mixed exchange (``valor_dinheiro``, decision 1), held to the exit without interest.
     - ``sem_valor``: the close at ``d``, marked (delisting scenario of the base). ``sem_documento``: NA with the cause (``suspend``).
-    Refuses a row without its window, a document (except ``sem_documento``), an entry bar with B3 volume, one adjustment segment from
+    The rule stops at the first row it refuses (one refused row refuses the whole registry): a registry enters a run only after
+    ``registry_pending`` is empty and the measurement prices every row. Refuses a row whose share still trades at the window exit, a row
+    without its window, a document (except ``sem_documento``), an entry bar with B3 volume, one adjustment segment from
     entry to ``d`` (and, for each asset received, from its first session to the exit) or a positive value; a ``troca`` without an asset;
     an asset with a ratio and no symbol or the reverse."""
     r = _load(registry)
@@ -240,6 +242,8 @@ def delisting_corrections(registry, windows, bars):
         if first is None or not (first["volume"] or 0) > 0:
             raise ValueError(f"Saída sem pregão com volume B3 na entrada: {key}")
         last = t.row(-1, named=True)
+        if last["date"] >= x["exit"]:
+            raise ValueError(f"Companhia ainda negocia na saída da janela: {key}")
         if t["adjustment_segment"].n_unique() > 1 or t.filter(pl.col("date") > x["entry"])["break_reason"].drop_nulls().len():
             raise ValueError(f"Série da companhia que sai quebra entre a entrada e o último pregão: {key}")
         entry_value = first["adjusted_close"] * last["close"] / last["adjusted_close"]
@@ -264,7 +268,8 @@ def delisting_corrections(registry, windows, bars):
                 if i == 0:
                     exit_volume = end["volume"]
                 parts.append(f"{ratio:g} de {symbol}" + (f" (série {series})" if series != symbol else "")
-                             + ("" if start["date"] == last["date"] else f" a partir do primeiro pregão, em {start['date']}"))
+                             + ("" if start["date"] == last["date"] else " a partir do primeiro pregão")
+                             + f", em {start['date']} com volume {start['volume']:g}")
             text = ("troca por " + " e ".join(parts) + (f", mais {cash_text} em dinheiro" if cash_text else "")
                     + " por ação, avaliada na saída da janela com os proventos dos ativos recebidos")
         if not (entry_value > 0 and exit_value > 0):

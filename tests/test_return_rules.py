@@ -125,7 +125,7 @@ def test_new_share_is_valued_at_its_first_session_and_a_code_change_is_followed(
     # decision 2: NOVA3 starts on 7/1, after the last session (6/1); XOLD3 becomes XNEW3 on 8/1 in the XNEW3 lineage
     by = exits([dict(company_id="N", tipo="troca", relacao_troca=1.0, simbolo_incorporadora="NOVA3.B3"),
                 dict(company_id="L", tipo="troca", relacao_troca=2.0, simbolo_incorporadora="XOLD3.B3")])
-    assert by["N"]["exit_adjusted"] == pytest.approx(30.0 * 33.0 / 30.0) and "primeiro pregão, em 2020-01-07" in by["N"]["evidence"]
+    assert by["N"]["exit_adjusted"] == pytest.approx(30.0 * 33.0 / 30.0) and "primeiro pregão, em 2020-01-07 com volume 50" in by["N"]["evidence"]
     assert by["L"]["exit_adjusted"] == pytest.approx(2.0 * 8.0 * 9.0 / 8.0) and "(série XNEW3.B3)" in by["L"]["evidence"]
 
 
@@ -164,3 +164,10 @@ def test_versioned_registry_is_complete_except_the_fills_on_the_pc():
     pending = registry_pending(reg)
     assert dict(zip(pending["company_id"], pending["pendencia"])) == {
         "BR_CVM_022845": "Valor em USD sem câmbio documentado", "BR_CVM_025470": "Ativo recebido sem relação de troca ou sem símbolo"}
+
+
+def test_share_still_trading_at_the_window_exit_is_refused():
+    from marketdata.services.return_rules import delisting_corrections
+    w = pl.DataFrame([dict(company_id="A", formation_date=date(2019, 12, 31), provider_symbol="TTTT3.SA", entry=date(2020, 1, 2), exit=date(2020, 1, 6))])
+    with pytest.raises(ValueError, match="ainda negocia"):
+        delisting_corrections(registry([dict(company_id="A", tipo="dinheiro", valor_dinheiro="13")]), w, delisting_bars())

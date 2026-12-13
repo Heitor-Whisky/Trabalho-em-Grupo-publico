@@ -64,10 +64,15 @@ def parte1(rr, reg, arquivos):
         saida = dias["date"][0] if dias.height else saida
         janela = pl.DataFrame([{"company_id": x["company_id"], "formation_date": x["formation_date"], "provider_symbol": x["simbolo_b3"],
                                 "entry": d, "exit": saida}])
-        b = barras.filter(~((pl.col("provider_symbol") == x["simbolo_b3"]) & (pl.col("date") > d)))
+        b = barras.filter(~((pl.col("provider_symbol") == x["simbolo_b3"]) & (pl.col("date") > d)) & (pl.col("date") <= saida))
+        # a janela de medição sai um dia depois do dia do valor (os ativos recebidos repetem a barra desse dia), para a companhia não
+        # contar como "ainda negocia na saída"
+        b = pl.concat([b, b.filter((pl.col("date") == saida) & (pl.col("provider_symbol") != x["simbolo_b3"]))
+                       .with_columns(pl.col("date") + pl.duration(days=1))])
+        janela = janela.with_columns(pl.col("exit") + pl.duration(days=1))
         try:
             c = rr.delisting_corrections(reg.filter(pl.col("company_id") == x["company_id"]), janela, b).row(0, named=True)
-            linhas.append({**base, "ultimo_pregao": str(d), "ultimo_fechamento": proprio["close"][-1], "dia_do_valor": str(saida),
+            linhas.append({**base, "ultimo_pregao": str(d), "ultimo_fechamento": proprio["close"][-1], "dia_do_valor": str(saida), "dias_ate_o_valor": (saida - d).days,
                            "valor_recebido": c["exit_adjusted"], "razao": c["exit_adjusted"] / c["entry_adjusted"], "situacao": "ok",
                            "evidencia": c["evidence"]})
         except ValueError as e:
