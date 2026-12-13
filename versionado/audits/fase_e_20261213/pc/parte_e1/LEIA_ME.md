@@ -106,7 +106,7 @@ A validação compara cada valor com o fechamento do último pregão da companhi
 | `ipe_busca.py`, `candidatos_ipe.py`, `selecionar.py` | Busca no índice IPE. |
 | `baixar.sh`, `pegar.sh`, `trechos.py`, `cotacao.py` | Download (pasta própria, sem executar nada) e leitura. |
 
-Além dos documentos citados, baixei para leitura cerca de 600 candidatos do índice IPE: 566 da seleção mais os pedidos pontuais. No fechamento, 31 da seleção ainda não estavam no registro de downloads, e o download em lote seguia em segundo plano. Nenhum deles é citado no registro.
+Além dos documentos citados, baixei para leitura todos os 566 candidatos da seleção do índice IPE, mais os pedidos pontuais. A conferência por arquivo contra `registro_downloads.txt` não acusou falta.
 
 Os PDFs ficam fora do git, em `C:/motor_execucoes/deslistagem_docs_20261213/<company_id>/`, junto com o texto extraído por `pdftotext` e `registro_downloads.txt` (companhia, nome, sha256, link). O documento da Dommo foi arquivado pela PRIO (CVM 022187) e está na pasta da Dommo.
 
