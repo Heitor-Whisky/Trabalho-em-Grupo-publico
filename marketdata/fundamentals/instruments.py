@@ -38,10 +38,11 @@ def clean_symbol(text: str) -> str:
     return re.sub(r"\.(SA|B3)$", "", str(text).strip().upper())
 
 
-def _symbol_intervals(sources: list, trades: dict) -> list:
+def _symbol_intervals(sources: list, trades: dict, never: Optional[set] = None) -> list:
     """One interval per (company, share class, symbol chain, window) of ``sources``, oldest symbol first, dated by trades. An old symbol holds until the day before the next one's first trade: a rename
     over a weekend must not leave the company without a ticker. Two cases have trades that are not the source's own, so its window bounds them and a source with no window is left out: a symbol of two
-    companies, and a retired symbol the company took back later (CTAX3 gave way to LIQO3 in 2018 and returned in 2025). A bounded symbol whose trades all fall outside the window gets no interval."""
+    companies, and a retired symbol the company took back later (CTAX3 gave way to LIQO3 in 2018 and returned in 2025). A bounded symbol whose trades all fall outside the window gets no interval,
+    and ``never`` (when given) collects its (company, symbol): the symbol was never the company's, so a label elsewhere does not make it hers (13/12/2026)."""
     end_of_data = max((last for _, last in trades.values()), default=None)
     censored = (date.fromisoformat(end_of_data) - timedelta(days=CENSORED_DAYS)).isoformat() if end_of_data else None
     owners, retired = {}, set()
@@ -62,6 +63,8 @@ def _symbol_intervals(sources: list, trades: dict) -> list:
                 first = max(first, s["valid_from"]) if first else None
                 end = min(d for d in (end, s["valid_to"]) if d) if end or s["valid_to"] else None
                 if first and end and first > end:  # the source's window ends before the symbol's trades: it was never the company's (BRST3 of the Brisanet holding, 026085)
+                    if never is not None:
+                        never.add((s["company_id"], symbol))
                     continue
             rows.append({"company_id": s["company_id"], "ticker": symbol, "share_class": s["share_class"], "valid_from": first, "valid_to": end})
     return rows
@@ -75,7 +78,8 @@ class Instruments:
         sources = [{**r, "chain": [s for s in (r["predecessor_ticker"] or "").split(">") if s] + [r["ticker"]]} for r in pl.read_csv(release.path("instruments"), infer_schema_length=0).iter_rows(named=True)]
         sources += [{**r, "chain": [r["ticker"]], "share_class": None} for r in pl.read_csv(release.path("ticker_windows"), infer_schema_length=0).iter_rows(named=True)]
         sources += [{"company_id": c, "chain": [s], "share_class": None, "valid_from": None, "valid_to": None} for c, listed in self.companies.select("company_id", "ticker").iter_rows() for s in (listed or "").split(", ") if s]
-        self.intervals = pl.DataFrame(_symbol_intervals(sources, trades), schema={c: pl.String for c in INTERVAL_COLUMNS}).unique()
+        self.never = set()  # (company, symbol) whose trades all fall outside the company's window: the companies table's label does not count
+        self.intervals = pl.DataFrame(_symbol_intervals(sources, trades, self.never), schema={c: pl.String for c in INTERVAL_COLUMNS}).unique()
 
     def _listed(self, day: str) -> pl.Expr:
         return pl.col("valid_from").is_not_null() & (pl.col("valid_from") <= day) & (pl.col("valid_to").is_null() | (pl.col("valid_to") >= day))
@@ -105,7 +109,7 @@ class Instruments:
                 return sorted(dated["company_id"].unique().to_list())
         found = set(rows["company_id"].to_list())
         listed = self.companies.filter(pl.col("ticker").str.split(", ").list.contains(symbol))
-        return sorted(found | set(listed["company_id"].to_list()))
+        return sorted(found | {c for c in listed["company_id"].to_list() if (c, symbol) not in self.never})
 
     def _by_name(self, text: str) -> list:
         """Whole words only: a piece of a word must not find a company by accident."""
