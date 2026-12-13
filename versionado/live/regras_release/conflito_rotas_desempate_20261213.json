@@ -1,0 +1,728 @@
+{
+ "id": "conflito_rotas_desempate_20261213",
+ "data": "2026-12-13",
+ "descricao": "Conflito de rotas na visão reapresentada: onde a rota acumulada e a soma dos trimestres discordam, vale o lado que o documento seguinte independente confirma a 5% (o acumulado do ITR seguinte menos o trimestre isolado dele); sem confirmação, fica a acumulada. A visão PIT não muda.",
+ "decisao": "pesquisador, cartão de 13/12/2026 (\"O documento seguinte desempata\")",
+ "documentos": [
+  "versionado/live/conflito_rotas_desempate.json"
+ ],
+ "variaveis": [
+  "*_ttm",
+  "*_ttm_prior_year_at_current_cutoff"
+ ],
+ "colunas": [
+  "*_ttm_restated",
+  "*_ttm_prior_year_at_current_cutoff_restated"
+ ],
+ "marcas": [
+  "conflito_rotas_desempate_20261213",
+  "quarter_sum_confirmed_by_next_document_over_accumulated_route",
+  "route_conflict_quarter_sum_confirmed_by_next_document"
+ ],
+ "derivadas": {
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm",
+    "assets_average"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "ebit_ttm",
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "net_income_total_ttm",
+    "revenue_ttm"
+   ]
+  },
+  "roa_ttm": {
+   "fontes": [
+    "net_income_total_ttm",
+    "ebit_ttm",
+    "assets_average"
+   ]
+  },
+  "roe_total_ttm": {
+   "fontes": [
+    "net_income_total_ttm",
+    "equity_total_average"
+   ]
+  },
+  "cfo_assets_ttm": {
+   "fontes": [
+    "cfo_ttm",
+    "assets_average"
+   ]
+  },
+  "ebitda": {
+   "fontes": [
+    "ebitda_ttm",
+    "ebit_ttm",
+    "dda_dfc_candidate_ttm",
+    "dda_dva_ttm",
+    "dda_income_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "ebitda_ttm",
+    "ebit_ttm",
+    "revenue_ttm",
+    "dda_dfc_candidate_ttm",
+    "dda_dva_ttm",
+    "dda_income_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "ebitda_estimated_ttm",
+    "ebit_ttm",
+    "revenue_ttm",
+    "dda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda*": {
+   "fontes": [
+    "ebitda_ttm",
+    "ebitda_estimated_ttm",
+    "ebit_ttm",
+    "dda_dfc_candidate_ttm",
+    "dda_dva_ttm",
+    "dda_income_ttm",
+    "dda_estimated_ttm"
+   ]
+  },
+  "tax_rate_proxy": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm"
+   ]
+  },
+  "research_tax_rate": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm"
+   ]
+  },
+  "nopat_proxy": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm"
+   ]
+  },
+  "nopat_research": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm"
+   ]
+  },
+  "roic_proxy": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm",
+    "invested_capital_average"
+   ]
+  },
+  "roic_research": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm",
+    "invested_capital_research_average"
+   ]
+  },
+  "roic": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm",
+    "invested_capital_average"
+   ]
+  },
+  "capex": {
+   "fontes": [
+    "capex_ttm",
+    "capex_ppe_ttm",
+    "capex_intangible_ttm"
+   ]
+  },
+  "fcf": {
+   "fontes": [
+    "cfo_ttm",
+    "capex_ttm",
+    "capex_ppe_ttm",
+    "capex_intangible_ttm"
+   ]
+  },
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel": {
+   "fontes": [
+    "ebit_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel": {
+   "fontes": [
+    "net_income_total_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel": {
+   "fontes": [
+    "cfo_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_prior_year_at_current_cutoff"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_prior_year_at_current_cutoff"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_prior_year_at_current_cutoff"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_prior_year_at_current_cutoff"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "asset_turnover_ttm_restated": {
+   "fontes": [
+    "revenue_ttm_restated",
+    "assets_average_restated"
+   ]
+  },
+  "ebit_margin_ttm_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "revenue_ttm_restated"
+   ]
+  },
+  "net_margin_ttm_restated": {
+   "fontes": [
+    "net_income_total_ttm_restated",
+    "revenue_ttm_restated"
+   ]
+  },
+  "roa_ttm_restated": {
+   "fontes": [
+    "net_income_total_ttm_restated",
+    "ebit_ttm_restated",
+    "assets_average_restated"
+   ]
+  },
+  "roe_total_ttm_restated": {
+   "fontes": [
+    "net_income_total_ttm_restated",
+    "equity_total_average_restated"
+   ]
+  },
+  "cfo_assets_ttm_restated": {
+   "fontes": [
+    "cfo_ttm_restated",
+    "assets_average_restated"
+   ]
+  },
+  "ebitda_restated": {
+   "fontes": [
+    "ebitda_ttm_restated",
+    "ebit_ttm_restated",
+    "dda_dfc_candidate_ttm_restated",
+    "dda_dva_ttm_restated",
+    "dda_income_ttm_restated"
+   ]
+  },
+  "ebitda_margin_restated": {
+   "fontes": [
+    "ebitda_ttm_restated",
+    "ebit_ttm_restated",
+    "revenue_ttm_restated",
+    "dda_dfc_candidate_ttm_restated",
+    "dda_dva_ttm_restated",
+    "dda_income_ttm_restated"
+   ]
+  },
+  "ebitda_margin_estimated_restated": {
+   "fontes": [
+    "ebitda_estimated_ttm_restated",
+    "ebit_ttm_restated",
+    "revenue_ttm_restated",
+    "dda_estimated_ttm_restated"
+   ]
+  },
+  "net_debt_ebitda*_restated": {
+   "fontes": [
+    "ebitda_ttm_restated",
+    "ebitda_estimated_ttm_restated",
+    "ebit_ttm_restated",
+    "dda_dfc_candidate_ttm_restated",
+    "dda_dva_ttm_restated",
+    "dda_income_ttm_restated",
+    "dda_estimated_ttm_restated"
+   ]
+  },
+  "tax_rate_proxy_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "profit_before_tax_ttm_restated",
+    "income_tax_ttm_restated",
+    "net_income_total_ttm_restated"
+   ]
+  },
+  "research_tax_rate_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "profit_before_tax_ttm_restated",
+    "income_tax_ttm_restated",
+    "net_income_total_ttm_restated"
+   ]
+  },
+  "nopat_proxy_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "profit_before_tax_ttm_restated",
+    "income_tax_ttm_restated",
+    "net_income_total_ttm_restated"
+   ]
+  },
+  "nopat_research_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "profit_before_tax_ttm_restated",
+    "income_tax_ttm_restated",
+    "net_income_total_ttm_restated"
+   ]
+  },
+  "roic_proxy_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "profit_before_tax_ttm_restated",
+    "income_tax_ttm_restated",
+    "net_income_total_ttm_restated",
+    "invested_capital_average_restated"
+   ]
+  },
+  "roic_research_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "profit_before_tax_ttm_restated",
+    "income_tax_ttm_restated",
+    "net_income_total_ttm_restated",
+    "invested_capital_research_average_restated"
+   ]
+  },
+  "roic_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "profit_before_tax_ttm_restated",
+    "income_tax_ttm_restated",
+    "net_income_total_ttm_restated",
+    "invested_capital_average_restated"
+   ]
+  },
+  "capex_restated": {
+   "fontes": [
+    "capex_ttm_restated",
+    "capex_ppe_ttm_restated",
+    "capex_intangible_ttm_restated"
+   ]
+  },
+  "fcf_restated": {
+   "fontes": [
+    "cfo_ttm_restated",
+    "capex_ttm_restated",
+    "capex_ppe_ttm_restated",
+    "capex_intangible_ttm_restated"
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel_restated": {
+   "fontes": [
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel_restated": {
+   "fontes": [
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel_restated": {
+   "fontes": [
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel_restated__basis_alert": {
+   "fontes": [
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel__prior_restated": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel__prior_restatement_pct": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_restated": {
+   "fontes": [
+    "revenue_ttm_restated",
+    "revenue_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy_restated__basis_alert": {
+   "fontes": [
+    "revenue_ttm_restated",
+    "revenue_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy__prior_restated": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_prior_year_at_current_cutoff",
+    "revenue_ttm_restated",
+    "revenue_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy__prior_restatement_pct": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_prior_year_at_current_cutoff",
+    "revenue_ttm_restated",
+    "revenue_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_restated": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "ebit_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_restated__basis_alert": {
+   "fontes": [
+    "ebit_ttm_restated",
+    "ebit_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy__prior_restated": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_prior_year_at_current_cutoff",
+    "ebit_ttm_restated",
+    "ebit_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy__prior_restatement_pct": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_prior_year_at_current_cutoff",
+    "ebit_ttm_restated",
+    "ebit_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_restated": {
+   "fontes": [
+    "net_income_total_ttm_restated",
+    "net_income_total_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_restated__basis_alert": {
+   "fontes": [
+    "net_income_total_ttm_restated",
+    "net_income_total_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy__prior_restated": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_prior_year_at_current_cutoff",
+    "net_income_total_ttm_restated",
+    "net_income_total_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy__prior_restatement_pct": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_prior_year_at_current_cutoff",
+    "net_income_total_ttm_restated",
+    "net_income_total_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_restated": {
+   "fontes": [
+    "cfo_ttm_restated",
+    "cfo_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_restated__basis_alert": {
+   "fontes": [
+    "cfo_ttm_restated",
+    "cfo_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy__prior_restated": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_restated",
+    "cfo_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy__prior_restatement_pct": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_prior_year_at_current_cutoff",
+    "cfo_ttm_restated",
+    "cfo_ttm_prior_year_at_current_cutoff_restated"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  }
+ }
+}
