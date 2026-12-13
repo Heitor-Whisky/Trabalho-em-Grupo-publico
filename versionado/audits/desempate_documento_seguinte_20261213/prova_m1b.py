@@ -53,6 +53,9 @@ def trava(trilha: Path, raiz: Path, documentos: Path, reapresentados: Path):
     windows = next_document.witnesses(itr, docs, acc_rule)
     rows = next_document.candidate_rows(tables, windows, acc_rule["statements"], curated_rows)
     g = next_document.guard(rows, windows, rule, docs)
+    if rule.get("only_original_annual"):
+        # como o preparo (marketdata/live/update.py): a lista dos anuais lidos na DFP da própria data (decisão de 13/12/2026, 20:31 UTC)
+        g["original_annual"] = next_document.original_annuals(tables, rows, g["rows"], docs, acc_rule["statements"])
     print(f"trava: {windows.height} janelas com testemunha, {rows.height} linhas nelas, {len(g['rows'])} com testemunha que discorda, "
           f"{len(g['lists'])} listas", flush=True)
     return g, tables, docs
@@ -148,7 +151,9 @@ def main(trilha, extracao, m1b, saida, documentos=None, reapresentados=None):
     diverge.write_csv(saida / "prova_m1b_divergencias.csv")
     resumo = {"celulas_regra": regra.height, "celulas_m1b": medida.height, "soma_m1b": soma_m1b.height, "soma_regra": soma_regra.height,
               "divergencias": diverge.height, "por_veredito_da_regra": dict(Counter(regra["verdict"].to_list())),
-              "trava": {"linhas": len(g["rows"]), "listas": len(g["lists"]), "documentos": len(g["documents"]), "versao": g["version"]},
+              "trava": {"linhas": len(g["rows"]), "listas": len(g["lists"]), "documentos": len(g["documents"]), "versao": g["version"],
+                        "anuais_originais": None if "original_annual" not in g else len(g["original_annual"])},
+              "anual_refeito": regra.filter(pl.col("verdict") == "annual_restated").height,
               "q1": {"soma": q1.height,
                      "anual_da_dfp_original": q1.group_by("anual_da_dfp_original").len().rows(),
                      "yp_do_itr_original": q1.group_by("yp_do_itr_original").len().rows(),
