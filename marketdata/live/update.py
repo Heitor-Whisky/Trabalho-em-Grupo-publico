@@ -2,6 +2,7 @@
 
     python -m marketdata atualizar preparar <rotulo> [--ate 2026-07-31] [--dicionario <arquivo>] [--versoes-fora] [--juiz-ebitda <catálogo>]
     python -m marketdata atualizar preparar <rotulo> --safra <pasta> --a-partir <rotulo_anterior> [--versoes-fora]
+    python -m marketdata atualizar preparar <rotulo> --versao1 --a-partir <rotulo_anterior> [--safra-guardada <pasta> ...] [--quebras-receita]
     python -m marketdata atualizar rodar <rotulo> [--piloto] [--destacado]
     python -m marketdata atualizar comparar <rotulo> [--piloto]
     python -m marketdata atualizar rodar <rotulo> --a-partir <rotulo_anterior>
@@ -36,6 +37,10 @@ accumulated route instead of the sum of the accepted quarters (decision of 08/12
 versionado/live/rota_dre.json: one twelve-month route for the whole income statement, which replaces the rule of the four profit TTMs (decisions of 08/12/2026).
 
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
+
+--versao1 adds to the inputs of the earlier run the first and intermediate versions of the RAD of the documents the open data keep only restated
+(marketdata/live/versao1.py, decision of 08/12/2026: between the first version and the restatement, the first version's figures hold). --safra-guardada
+gives the vintages whose archives hold stored versions filed after v17, read only to check the first versions against them.
 
 --a-partir is the incremental run: companies whose inputs did not change take their partitions from the earlier run (marketdata/live/incremental.py). A change shared by all companies refuses it, and the
 full run stays the path that needs nothing else. A moved restated cutoff refuses reuse only in the restated steps. reescrita is the gate pit_no_rewrite: a cell of the earlier run can only change if it was empty or became available after the earlier run's last document.
@@ -263,6 +268,71 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
     receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded, "trava_regras_curadas": curated_rules_guard(run),
                 "codigo_vivo": _live_code(), "regras_vivas": _live_rules(run.root)}
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
+    return receipt
+
+
+def _stored_from_vintages(root: Path, folders: list, companies: list, work: Path) -> list:
+    """The released rows of the selected companies in the archives of dated vintages, written to ``work``: the stored versions filed after v17 are not in
+    RELEASED, and the first versions are checked against them (marketdata/live/versao1.py)."""
+    from marketdata.live import ingest, vintage
+
+    if not folders:
+        return []
+    reference = ingest.load_reference(root, set(pl.read_parquet(root / ingest.SELECTION)["company_id"].to_list()))
+    work.mkdir(parents=True, exist_ok=True)
+    out = []
+    for n, folder in enumerate(folders):
+        for kind, year, path in vintage.archives(Path(folder)):
+            frame = ingest.treat(path, kind, year, reference, f"{year}-01-01", f"{year}-12-31")
+            if frame is None or not (part := frame.filter(pl.col("company_id").is_in(companies))).height:
+                continue
+            target = work / f"safra{n}_{kind}_{year}.parquet"
+            atomic_write_parquet(target, part.with_columns(pl.col("document_id").cast(pl.String)))
+            out.append(target)
+    return out
+
+
+def prepare_first_versions(label: str, after: str, root: Optional[Path] = None, minimum_gb: Optional[float] = None, revenue_breaks: bool = False,
+                           vintages: tuple = ()) -> dict:
+    """Inputs and configurations of a run: those of the earlier run plus the first and intermediate versions of the RAD of the documents the open data keep
+    only restated (marketdata/live/versao1.py; decision of the researcher of 08/12/2026). The restated cutoff stays that of the earlier run. ``vintages``: the
+    vintage folders whose archives hold stored versions filed after v17, read for the checks. The earlier run is not touched."""
+    from marketdata.live import versao1
+
+    run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
+    if _guard_contracts(earlier) and not revenue_breaks:
+        raise ValueError(f"a rodada {after} tem a trava das quebras da receita: a versão 1 precisa de --quebras-receita, que a refaz com os documentos novos")
+    released = sorted(run.root.glob(RELEASED))
+    if len(released) != RELEASED_FILES:
+        raise ValueError(f"accounting_released: {len(released)} arquivos, esperados {RELEASED_FILES}")
+    sources = {k: (lambda p: p if p.is_absolute() else run.root / p)(localizar(Path(v), run.root)) for k, v in insumo("rad_versao1").items()}
+    configs = {variant: json.loads(earlier.config(name).read_text("utf8")) for variant, name in (("pit", "run_pit"), ("restated", "run_restated"))}
+    inputs = _new_folders(run, minimum_gb if minimum_gb is not None else MIN_FREE_INCREMENTAL_GB)
+    allowance = json.loads(Path(configs["pit"]["comparability_policy"]).read_text("utf8"))["comparison_allowance"]
+    companies = sorted({r["company_id"] for r in versao1.records(sources["lista"], sources["indice"], sources["pacotes"])})
+    released += _stored_from_vintages(run.root, list(vintages), companies, run.work / "trabalho" / "guardadas")
+    receipt = versao1.build(run.root, configs, _controls(earlier), allowance, inputs, run.work / "trabalho", released, sources["comparadas"],
+                            sources["lista"], sources["indice"], sources["pacotes"])
+    receipt["herdados"] = _carry_inputs(earlier, inputs)
+    table = {**receipt.pop("trocas"), str(earlier.work): str(run.work)}
+    used = {}
+    for path in sorted(earlier.configs.glob("*.json")):
+        (run.configs / path.name).write_text(json.dumps(replace_paths(json.loads(path.read_text("utf8")), table, used), ensure_ascii=False, indent=1), encoding="utf8")
+    unread = [path for path in table if not used.get(path)]
+    if unread:
+        raise ValueError(f"arquivo novo que nenhuma configuração lê: {unread}")
+    copy = receipt["catalogo_de_metadados"]["copia"]
+    if copy:  # every stage reads the metadata rules copied to the first versions, in both views
+        read = {json.loads(p.read_text("utf8")).get("documentary_metadata_catalog") for p in run.configs.glob("*.json")} - {None}
+        if read != {copy}:
+            raise ValueError(f"configuração que não lê o catálogo de metadados com as regras copiadas: {sorted(read - {copy})}")
+    shutil.move(str(run.work / "trabalho" / "liberado"), str(run.work / "versao1_liberado"))  # the rows that entered, for the conference (versionado/audits/versao1_20261213)
+    shutil.rmtree(run.work / "trabalho")
+    if revenue_breaks:
+        receipt["quebras_receita"] = _vintage_breaks(run, inputs)
+    receipt |= {"rotulo": label, "a_partir": after, "versao1": {k: str(v) for k, v in sources.items()}, "safras_guardadas": [str(v) for v in vintages],
+                "trava_regras_curadas": curated_rules_guard(run), "codigo_vivo": _live_code(), "regras_vivas": _live_rules(run.root)}
+    (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     return receipt
 
 
@@ -1374,7 +1444,12 @@ def run(args) -> None:
         raise SystemExit("--juiz-ebitda só vale em preparar sem --safra (a rodada é inteira; a safra herda as configurações da rodada anterior)")
     if getattr(args, "contratos_v17", False) and (args.acao != "preparar" or args.safra):
         raise SystemExit("--contratos-v17 só vale em preparar sem --safra")
-    if args.acao == "preparar" and args.safra:
+    if args.acao == "preparar" and getattr(args, "versao1", False):
+        if args.safra or args.ate or not args.a_partir or args.dicionario:
+            raise SystemExit("--versao1 pede --a-partir e não aceita --safra, --ate nem --dicionario (soma as versões do RAD às entradas da rodada anterior)")
+        print(json.dumps(prepare_first_versions(args.rotulo, args.a_partir, revenue_breaks=getattr(args, "quebras_receita", False),
+                                                vintages=tuple(getattr(args, "safra_guardada", None) or ())), ensure_ascii=False, indent=1, default=str))
+    elif args.acao == "preparar" and args.safra:
         if args.ate or not args.a_partir or args.dicionario:
             raise SystemExit("--safra pede --a-partir e não aceita --ate nem --dicionario (a safra herda o dicionário da rodada anterior)")
         print(json.dumps(prepare_vintage(args.rotulo, args.safra, args.a_partir, versions_out=getattr(args, "versoes_fora", False),

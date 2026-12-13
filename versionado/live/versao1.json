@@ -1,0 +1,7 @@
+{
+ "versao": "versao1-20261213",
+ "data": "2026-12-08",
+ "decisao": "Decisão do pesquisador de 08/12/2026 (cartão, achado A2 do estresse): entre a versão 1 e a reapresentação vale o número da versão 1. Da entrega de cada versão de um ITR ou DFP até a entrega da seguinte vale o número dela; a versão sem demonstração consolidada fica como está até haver regra (valor sem documento não entra).",
+ "inicio_formacoes": "2011-06-30",
+ "regras": "marketdata/live/versao1.py: conferência das seis contas contra a medição do PC, demonstração consolidada, escala trocada (regra da v15), seleção de versões da v15.1 na lista PIT, regras curadas copiadas quando a linha e o valor bruto são iguais."
+}

@@ -30,6 +30,12 @@
  "executar_limitado_v10d": "versionado/audits/v10d_20261001/executar_limitado.py",
  "cotahist_vista_v11": "data/research/cotahist_vista_v11_20261004/anos",
  "cotahist_b3_cotacoes": "versionado/research/cotahist_b3_20261002/cotacoes.parquet",
+ "rad_versao1": {
+  "pacotes": "C:/motor_execucoes/itr_dfp_versao1_rad_20261208",
+  "lista": "versionado/audits/rad_versao1_20261208/pc/lista_v1.csv",
+  "indice": "versionado/audits/rad_versao1_20261208/pc/indice_zips_sha256.csv",
+  "comparadas": "versionado/audits/rad_versao1_20261208/pc/versoes_comparadas.csv"
+ },
  "capitalizacao": {
   "revisao": "versionado/audits/capital_2011_2019_20261129/revisao_36.csv",
   "fre": ["versionado/audits/capitalizacao_unica_20261203/insumos_7d", "versionado/audits/capitalizacao_unica_20261203/complemento_fre_20261203"],
