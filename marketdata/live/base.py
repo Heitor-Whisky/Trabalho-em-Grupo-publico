@@ -201,7 +201,7 @@ def _windows(accounts: pl.DataFrame, document_ids: list, code: str, statement: s
 def _scope_candidates(trail: Path) -> dict:
     lin = pl.scan_parquet(trail).filter(pl.col("variable").is_in([v for v, _, _ in SCOPE_FEATURES.values()])
                                         & pl.col("calculation_json").str.contains('"accepted_quarters_candidate"')).select(
-        "company_id", _day("reference_date").alias("reference_date"), "variable", "observation_document", "knowledge_date", "calculation_json").collect()
+        "company_id", _day("reference_date").alias("reference_date"), "variable", "observation_document", "knowledge_date", "calculation_json").collect(engine="streaming")
     keep = {}
     for r in lin.iter_rows(named=True):
         comps = (json.loads(r["calculation_json"]).get("accepted_quarters_candidate") or {}).get("components") or []
