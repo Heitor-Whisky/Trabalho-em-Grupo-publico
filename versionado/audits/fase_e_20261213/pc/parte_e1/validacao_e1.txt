@@ -39,7 +39,7 @@ BR_CVM_019909 BRML3 último 2023-01-06 (cotahist 2023-01-06) fecho 8.26 tipo tro
 BR_CVM_011207 TCNO3 último 2022-10-26 (cotahist 2022-10-26) fecho 1.2 tipo sem_valor
 BR_CVM_010472 SLED4 último 2023-10-04 (cotahist 2023-10-04) fecho 1.6 tipo sem_valor
 BR_CVM_019658 FRTA3 último 2024-04-17 (cotahist 2024-04-17) fecho 1.31 tipo sem_valor
-BR_CVM_024090 PARD3 último 2023-04-28 (cotahist 2023-04-28) fecho 20.25 tipo troca | FLRY3 14.52 → valor 17.983 razão 0.888
+BR_CVM_024090 PARD3 último 2023-04-28 (cotahist 2023-04-28) fecho 20.25 tipo troca | FLRY3 14.52 → valor 20.137 razão 0.994
 BR_CVM_025135 BOAS3 último 2023-08-07 (cotahist 2023-08-07) fecho 7.95 tipo dinheiro | valor 8.00 razão 1.006
 BR_CVM_022799 SQIA3 último 2023-11-01 (cotahist 2023-11-01) fecho 27.37 tipo troca | EVTC31 SEM PREGÃO em 2023-11-01
 BR_CVM_022365 ENAT3 último 2024-07-31 (cotahist 2024-07-31) fecho 21.64 tipo troca | RRRP3 27.06 → valor 21.784 razão 1.007

@@ -2,7 +2,7 @@
 
 Fila: `versionado/audits/deslistagem_20261208/fila_documentos.csv`, com 65 janelas (58 `a_documentar` e 7 `confirmar_saida`).
 Resultado: `registro_deslistagem.csv`, com 58 linhas nas colunas de `return_rules.REGISTRY_COLUMNS`, e mais 7 janelas sem linha (ver abaixo).
-O registro ainda não foi aplicado à base. Antes de aplicar, há quatro lacunas da regra para o pesquisador decidir (seção 4).
+**Não aplicar o registro como está.** Pela regra B1 atual, 13 trocas levantam erro, e um erro derruba o registro inteiro. As trocas mistas e a Terra Santa não levantam erro, mas dão em silêncio retornos muito negativos. As lacunas e as propostas estão na seção 4. Nada foi aplicado à base.
 
 ## 1. Contagem por tipo
 
@@ -55,10 +55,14 @@ O último negócio fica marcado, com o cenário de −100%.
 Cada lacuna está escrita como uma regra igual para todas as companhias. Por enquanto o registro só documenta. Nada disso foi aplicado.
 
 1. **Troca com parte em dinheiro (11).** A regra lê `relacao_troca × incorporadora` e ignora `valor_dinheiro`. O registro guarda as duas partes: CESP, Fibria, Hering, brMalls, Bematech, Sinqia, Pardini, Smiles, GNDI, Focus e Dommo. Proposta: somar o dinheiro à parte em ações.
-2. **Incorporadora sem pregão no último dia da companhia (9).** Ação nova, que só começa a negociar no pregão seguinte: CESP/AURE3, Ambev/ABEV3, Rumo/RAIL3, TIM/TIMS3, Iguatemi/IGTI11, Omega/MEGA3, Sinqia/EVTC31, JBS/JBSS32 e Natura/NATU3.
-   - Hoje a regra levanta erro, e **um erro derruba o registro inteiro**.
-   - Proposta: usar o primeiro pregão da incorporadora depois do último dia da companhia.
-   - Avaliadas assim, as nove trocas ficam entre 0,88 e 1,04 do fechamento da companhia que saiu: CESP 1,007; Ambev 1,000; Rumo 1,039; TIM 0,984; Iguatemi 1,007; Omega 0,879; Sinqia 1,016; JBS 1,002; Natura 0,944.
+   - Sem somar o dinheiro, o retorno fica muito negativo sem nenhum erro: Bematech fica em cerca de 14% do fechamento, Focus em 21%, Fibria em 26%, Hering em 74% e Dommo em 75%. Sinqia também é mista, mas cai antes, na lacuna 2.
+2. **Incorporadora sem pregão sob o mesmo código no último dia da companhia ou na saída da janela (13).** A regra exige uma barra da incorporadora nos dois dias, com o mesmo código. Hoje ela levanta erro, e **um erro derruba o registro inteiro**.
+   - **Ação nova (9),** que só começa a negociar no pregão seguinte: CESP/AURE3, Ambev/ABEV3, Rumo/RAIL3, TIM/TIMS3, Iguatemi/IGTI11, Omega/MEGA3, Sinqia/EVTC31, JBS/JBSS32 e Natura/NATU3.
+     - Proposta: usar o primeiro pregão da incorporadora depois do último dia da companhia.
+     - Avaliadas assim, as nove ficam entre 0,94 e 1,04 do fechamento da companhia que saiu: CESP 1,007; Ambev 1,000; Rumo 1,039; TIM 0,984; Iguatemi 1,007; Omega 0,969; Sinqia 1,016; JBS 1,002; Natura 0,944.
+   - **Incorporadora que mudou de código dentro da janela (4),** conferido no COTAHIST: Aliansce/SSBR3 (última barra em 05/08/2019, depois ALSO3), Soma/ARZZ3 (31/07/2024, depois AZZA3), Enauta/RRRP3 (06/09/2024, depois BRAV3) e BRF/MRFG3 (22/09/2025, depois MBRF3).
+     - Essas quatro só passam se a série B3 da incorporadora unir os dois códigos.
+     - Proposta: seguir a incorporadora pela continuidade de código já usada no painel.
 3. **Valor fora da B3** (Magnesita, Biosev, GOL; seção 2). Opções:
    - manter NA com causa;
    - ou usar o valor em dinheiro documentado que o acionista podia escolher, como regra para toda saída cujo padrão é um ativo sem cotação na B3.
@@ -71,7 +75,11 @@ Cada lacuna está escrita como uma regra igual para todas as companhias. Por enq
 - **Somos:** o valor de 24,76 inclui a parcela contingente de 2,44, paga conforme o documento.
 - **Focus:** a parcela em dinheiro é R$ 8,1274582081, o valor-base atualizado pelo CDI. A parcela contingente, que depende de arbitragem, não foi quantificada e ficou fora.
 - **Opções de escolha do acionista:** vale o padrão do protocolo, isto é, o que recebe quem não se manifestou. A alternativa fica em `decisoes_e1.csv`. Casos: Boa Vista 8,00; Clear Sale 10,56; Carrefour Brasil 8,50; Dommo (0,0375 PRIO3 + 0,4625); Magnesita.
-- **Proventos pré-aprovados pagos à parte da troca não entram no valor de saída:** Pardini 2,154 por ação; BRF 2,086; JBS 1,00. Pardini dá 0,888 na validação porque o fechamento ainda carregava o dividendo; somando-o, a razão vai a cerca de 0,99.
+- **Proventos declarados junto com a troca:** a regra só conta os proventos da companhia até o último pregão. Por isso o que importa é a data-ex.
+  - Se a data-ex é anterior ao último pregão, o provento já está na série ajustada e não entra no registro: BRF (data de corte 18/09/2025, ex em 19/09; último pregão 22/09) e JBS (R$ 1,00 à posição da AGE de 23/05/2025; último pregão 06/06).
+  - Se o provento é pago à posição do próprio último pregão, o fechamento ainda o carrega e ele entra na parte em dinheiro: Pardini, R$ 2,154102722 de dividendos à posição da Data de Consumação mais R$ 0,362537686 de resgate, total R$ 2,516640408 (razão 0,994).
+- **Omega:** vale a relação final de 2,263126202252 do FR conjunto de 19/12/2021. Esse PDF é imagem e foi lido página a página. O aditamento de outubro (2,0536) era uma etapa anterior.
+- **ZAMP:** não houve resgate compulsório. O registro foi convertido em 02/12/2025, data do último pregão, e os remanescentes podiam vender ao controlador. Vale o preço da OPA, R$ 3,50, como em Kora e Neogrid.
 - **Escala:** todos os valores estão na escala do último fechamento. GOL foi conferida: o preço por lote de 1.000 vira R$ 0,01145 por ação.
 
 ## 6. Validação contra o COTAHIST (`validacao_e1.txt`)
@@ -83,9 +91,7 @@ A validação compara cada valor com o fechamento do último pregão da companhi
   - IGB (0,693): mercado raso depois da OPA, com fechamento de 175,99 contra os R$ 121,95 pagos;
   - OGPar (0,590): OGXP3 pouco negociada; a relação 1,0801817020 é a do protocolo, confirmada no comunicado do recesso, que fixou o último pregão em 10/01/2019;
   - Terra Santa (0,081): segundo ativo (seção 4);
-  - Pardini (0,888): dividendo à parte (seção 5);
-  - Focus (0,954): a parcela contingente, ainda sem valor, ficou de fora;
-  - Omega (0,879): avaliada no primeiro pregão de MEGA3.
+  - Focus (0,954): a parcela contingente, ainda sem valor, ficou de fora.
 - **Sem pregão da incorporadora no dia:** as nove trocas com ação nova estão na lacuna 2 da seção 4.
 
 ## 7. Arquivos
@@ -99,6 +105,8 @@ A validação compara cada valor com o fechamento do último pregão da companhi
 | `validar.py`, `validacao_e1.txt` | Conferência contra o COTAHIST. |
 | `ipe_busca.py`, `candidatos_ipe.py`, `selecionar.py` | Busca no índice IPE. |
 | `baixar.sh`, `pegar.sh`, `trechos.py`, `cotacao.py` | Download (pasta própria, sem executar nada) e leitura. |
+
+Além dos documentos citados, baixei para leitura cerca de 600 candidatos do índice IPE: 566 da seleção mais os pedidos pontuais. No fechamento, 31 da seleção ainda não estavam no registro de downloads, e o download em lote seguia em segundo plano. Nenhum deles é citado no registro.
 
 Os PDFs ficam fora do git, em `C:/motor_execucoes/deslistagem_docs_20261213/<company_id>/`, junto com o texto extraído por `pdftotext` e `registro_downloads.txt` (companhia, nome, sha256, link). O documento da Dommo foi arquivado pela PRIO (CVM 022187) e está na pasta da Dommo.
 
