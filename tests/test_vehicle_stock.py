@@ -279,9 +279,44 @@ def test_without_the_knowledge_date_the_rule_stops_instead_of_turning_off():
         apply_contract(frame, contract(detector(oldest_in_window=True)))
 
 
-def test_the_repository_rule_turns_on_both_detector_flags():
+def zero_frame(own_prior=1500.0, known='2017-08-01'):
+    # 020540 2011-12: zero na coluna comparativa, R$ 1,5 bi no balanço próprio do ano anterior
+    data = rows('S', END, dict(successor(assets=6500.0, prior=0.0), revenue_ttm=150.0, revenue_ttm_prior_year_at_current_cutoff=100.0))
+    if own_prior is not None:
+        data += rows('S', '2017-06-30', dict(successor(assets=own_prior or 1.0, prior=own_prior or 1.0), assets=own_prior, revenue_ttm=1.0,
+                                             revenue_ttm_prior_year_at_current_cutoff=1.0), knowledge=known)
+    return pl.DataFrame(data, infer_schema_length=None)
+
+
+def test_a_zero_counts_only_when_the_own_prior_year_balance_confirms_it():
+    # decisão do pesquisador de 13/12/2026 (cartão "Só zero confirmado conta", depois da conferência dos zeros no documento)
+    on = detector(prior_zero=True, zero_confirmed=True, oldest_in_window=True)
+    assert vehicle_stock.flow_keys(detector(prior_zero=True), zero_frame().to_dicts()) == {('S', END)}  # sem a chave, o zero dispara
+    assert vehicle_stock.flow_keys(on, zero_frame().to_dicts()) == set()  # o próprio balanço desmente o zero: 6.500 contra 1.500
+    assert vehicle_stock.flow_keys(on, zero_frame(own_prior=0.0).to_dicts()) == {('S', END)}  # zero confirmado
+    assert vehicle_stock.flow_keys(on, zero_frame(own_prior=None).to_dicts()) == {('S', END)}  # sem balanço próprio nem da janela: empresa nova
+    # sem o balanço do ano anterior, o mais antigo da janela decide (020540 2011-12: R$ 1,5 bi em 31/03/2011, antes do início do painel)
+    janela = pl.concat([zero_frame(own_prior=None), pl.DataFrame(rows('S', '2017-09-30', dict(successor(assets=1500.0, prior=1500.0), revenue_ttm=1.0,
+                        revenue_ttm_prior_year_at_current_cutoff=1.0), knowledge='2017-11-01'), infer_schema_length=None)], how='diagonal_relaxed')
+    assert vehicle_stock.flow_keys(on, janela.to_dicts()) == set()
+    assert vehicle_stock.flow_keys(detector(prior_zero=True, zero_confirmed=True, oldest_in_window=True), janela.to_dicts()) == set()
+    assert vehicle_stock.flow_keys(on, zero_frame(known='2018-09-01').to_dicts()) == {('S', END)}  # conhecido depois do corte não conta
+    assert vehicle_stock.flow_keys(on, zero_frame(own_prior=100.0).to_dicts()) == {('S', END)}  # o próprio balanço é casca: a razão decide
+    out, _ = apply_contract(zero_frame(own_prior=100.0), contract(on))
+    c = {r['variable']: r for r in out.filter(pl.col('reference_date') == END).to_dicts()}
+    evidence = json.loads(c['invested_capital_average']['calculation_json'])['vehicle']
+    assert evidence['basis'] == 'own_prior_year_balance_over_zero' and evidence['prior'] == '100.0'
+    assert evidence['prior_observation']['reference_date'] == '2017-06-30'
+    out, _ = apply_contract(zero_frame(own_prior=None), contract(on))
+    c = {r['variable']: r for r in out.filter(pl.col('reference_date') == END).to_dicts()}
+    evidence = json.loads(c['invested_capital_average']['calculation_json'])['vehicle']
+    assert evidence['zero_confirmed_by'] == 'no_own_prior_year_balance_known_at_cutoff' and evidence['prior'] == '0.0'
+
+
+def test_the_repository_rule_turns_on_the_detector_flags():
     loaded = vehicle_stock.validate(json.loads((ROOT / 'versionado/live/veiculo.json').read_text('utf8')), check_evidence=False)
     assert loaded['detector']['prior_zero'] is True and loaded['detector']['oldest_in_window'] is True
+    assert loaded['detector']['zero_confirmed'] is True
     assert 'fiscal_year_end' not in loaded['detector']
     with pytest.raises(ValueError, match='prior_zero'):
         vehicle_stock.validate(detector(prior_zero='sim'), check_evidence=False)

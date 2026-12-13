@@ -13,7 +13,15 @@ The researcher's rule (08/12/2026, three cards), equal for every company:
   one's): a shell that received the business in the middle of the window is still a shell at its start (026441 2022-03: R$ 10 thousand
   at 30/06/2021, 12 billion at 31/12/2021), and the rule needs no fiscal calendar (a fiscal year ending outside December is covered).
   The first card (12:30) said the end of the previous fiscal year; the second replaced it. The evidence of the cell says which balance
-  fired (``basis``, ``prior_observation``) and the scope of both observations. Without either balance nothing changes;
+  fired (``basis``, ``prior_observation``) and the scope of both observations. Without either balance nothing changes. With
+  ``detector.zero_confirmed`` (decision of 13/12/2026, card "Só zero confirmado conta", after the document check of the zeros), a prior-year
+  ``assets`` of zero counts only when the company's own balance at the prior-year quarter end, from its own document known at the cutoff,
+  is also zero or does not exist: in the CVM open data a zero alone does not tell a real zero from a comparative column left blank (020540
+  2011-12: zero in the comparative of the DFP 2011, R$ 1.5 billion in the DFP 2010). When that own balance is positive it replaces the
+  zero (``basis`` ``own_prior_year_balance_over_zero``) and the ratio decides; when it is absent (the panel starts in 2011, a company
+  without the filing) the zero is not confirmed either, and, with ``oldest_in_window``, the oldest own balance of the window decides as for
+  an absent prior-year balance (``oldest_balance_in_window_over_unconfirmed_zero``: 020540 2011-12, R$ 1.5 billion at 31/03/2011); with
+  neither, the zero fires;
 - when it fires, every mean stock of the observation (``stocks``: assets, equity, invested capital) is NA with the cause
   ``prior_year_stock_of_vehicle_company``, and so is every variable read from them (``dependents``: ROA, ROE, turnover, CFO/assets, ROIC);
 - with a documented succession (``successions``: successor, predecessor, accounting effective date and the evidence file with its sha256)
@@ -51,6 +59,7 @@ NOT_RECOMPUTED = 'vehicle_predecessor_dependent_not_recomputed'
 FLOW_REASON = 'twelve_month_flow_of_vehicle_company'
 GROWTH_REASON = 'growth_base_of_vehicle_company'
 OLDEST_IN_WINDOW = '__oldest_in_window__'  # key namespace of the own-company oldest balance of the window in the predecessor index
+OWN_PRIOR_YEAR = '__own_prior_year__'  # key namespace of the own-company balance at the prior-year quarter end, from its own document
 REASONS = (NA_REASON, NOT_KNOWN, UNAVAILABLE, NOT_RECOMPUTED, FLOW_REASON, GROWTH_REASON)
 HYPOTHESIS = 'prior_year_stock_of_documented_predecessor'
 STOCK_FIELDS = ('average', 'current', 'prior')
@@ -69,7 +78,7 @@ def validate(settings, check_evidence=True):
     detector = settings['detector']
     if not detector.get('current') or not detector.get('prior'):
         raise ValueError(f'{KEY}: detector requer current e prior')
-    for flag in ('prior_zero', 'oldest_in_window'):
+    for flag in ('prior_zero', 'oldest_in_window', 'zero_confirmed'):
         if flag in detector and not isinstance(detector[flag], bool):
             raise ValueError(f'{KEY}: detector.{flag} tem de ser true ou false')
     averages = set()
@@ -113,15 +122,17 @@ def flow_keys(settings, rows):
             groups.setdefault((r['company_id'], r['reference_date']), {})[r['variable']] = r
     oldest = oldest_in_window_index(settings, rows)
     return {key for key, group in groups.items()
-            if detect(settings, group, oldest.get((OLDEST_IN_WINDOW, *key))) is not None and _succession(settings, *key) is None}
+            if detect(settings, group, oldest.get((OLDEST_IN_WINDOW, *key)), oldest.get((OWN_PRIOR_YEAR, *key))) is not None
+            and _succession(settings, *key) is None}
 
 
 def oldest_in_window_index(settings, rows):
     """{(OLDEST_IN_WINDOW, company_id, reference_date): row of the detector's current variable at the company's oldest balance inside the
     twelve-month window (after the prior-year quarter end, before the observation) with a value, known at the observation's cutoff}
     (``detector.oldest_in_window``). ``rows``: dicts with company_id, reference_date, variable, value (value_decimal) and knowledge_date.
-    A row without knowledge_date is never taken: the rule fails on the safe side."""
-    if not settings or not settings['detector'].get('oldest_in_window'):
+    A row without knowledge_date is never taken: the rule fails on the safe side. With ``detector.zero_confirmed`` the index also holds
+    {(OWN_PRIOR_YEAR, company_id, reference_date): the company's own row at the prior-year quarter end, known at the observation's cutoff}."""
+    if not settings or not (settings['detector'].get('oldest_in_window') or settings['detector'].get('zero_confirmed')):
         return {}
     current = settings['detector']['current']
     own = {}
@@ -136,8 +147,13 @@ def oldest_in_window_index(settings, rows):
             if not cutoff:
                 continue
             inside = [(d, x) for d, x in items if start <= d < end and str(x.get('knowledge_date') or '')[:10] and str(x['knowledge_date'])[:10] <= cutoff]
-            if inside:
+            if inside and settings['detector'].get('oldest_in_window'):
                 index[(OLDEST_IN_WINDOW, company, r['reference_date'])] = dict(inside[0][1])
+            prior_end = quarter_end(end, -4)
+            own_prior = [x for d, x in items if d == prior_end and str(x.get('knowledge_date') or '')[:10]
+                         and str(x['knowledge_date'])[:10] <= cutoff]
+            if own_prior and settings['detector'].get('zero_confirmed'):
+                index[(OWN_PRIOR_YEAR, company, r['reference_date'])] = dict(own_prior[-1])
     return index
 
 
@@ -206,9 +222,11 @@ def _add_hypothesis(row, hypothesis):
     row['hypotheses_json'] = json.dumps(merged, ensure_ascii=False)
 
 
-def detect(settings, group, oldest=None):
+def detect(settings, group, oldest=None, own_prior=None):
     """(current, prior, basis) when the detector fires on this observation, else None. ``oldest``: the row of the current variable at the
-    oldest balance of the window (``oldest_in_window_index``), read only when the prior-year one is absent and ``detector.oldest_in_window``."""
+    oldest balance of the window (``oldest_in_window_index``), read only when the prior-year one is absent and ``detector.oldest_in_window``.
+    ``own_prior``: the company's own row at the prior-year quarter end (``OWN_PRIOR_YEAR``), read only when the prior-year one is zero and
+    ``detector.zero_confirmed``: positive, it replaces the zero; zero or absent, the zero is confirmed."""
     detector = settings['detector']
     current = _decimal(group.get(detector['current']))
     prior, basis = _decimal(group.get(detector['prior'])), 'prior_year_quarter_end'
@@ -216,6 +234,13 @@ def detect(settings, group, oldest=None):
         prior, basis = _decimal(oldest), 'oldest_balance_in_window'
     if current is None or prior is None or current <= 0 or prior < 0:
         return None
+    own = _decimal(own_prior)
+    if prior == 0 and basis == 'prior_year_quarter_end' and detector.get('zero_confirmed'):
+        if own is not None and own > 0:
+            prior, basis = own, 'own_prior_year_balance_over_zero'
+        elif own is None and detector.get('oldest_in_window') and _decimal(oldest) is not None:
+            # without the own prior-year balance the zero is not confirmed: the oldest balance of the window decides, as without a prior
+            prior, basis = _decimal(oldest), 'oldest_balance_in_window_over_unconfirmed_zero'
     if prior == 0:
         return (current, prior, basis) if detector.get('prior_zero') else None
     return (current, prior, basis) if prior * Decimal(str(settings['ratio'])) < current else None
@@ -246,15 +271,20 @@ def before_recipes(key, group, changed, settings, predecessors, recipe_outputs, 
             changes.append({'company_id': company, 'reference_date': end, 'variable': name, 'previous_value': previous,
                             'value': None, 'contract_version': settings['version']})
     oldest = predecessors.get((OLDEST_IN_WINDOW, company, end))
-    found = detect(settings, group, oldest)
+    own_prior = predecessors.get((OWN_PRIOR_YEAR, company, end))
+    found = detect(settings, group, oldest, own_prior)
     if found is None:
         return ({'branch': 'flows', 'nulled': nulled, 'averages': set()} if nulled else None), changes
     current, prior, basis = found
     evidence = {'rule': settings['version'], 'detector': settings['detector'], 'ratio': str(settings['ratio']),
                 'current': str(current), 'prior': str(prior)}
     if basis != 'prior_year_quarter_end':  # the old cells keep current, prior and ratio; evidence.detector carries the new flags in every cell
-        evidence.update(basis=basis, prior_observation={k: oldest.get(k) for k in ('reference_date', 'knowledge_date', 'observation_document', 'consolidated')},
+        observed = own_prior if basis == 'own_prior_year_balance_over_zero' else oldest
+        evidence.update(basis=basis, prior_observation={k: observed.get(k) for k in ('reference_date', 'knowledge_date', 'observation_document', 'consolidated')},
                         current_consolidated=group[settings['detector']['current']].get('consolidated'))
+    elif prior == 0 and settings['detector'].get('zero_confirmed'):  # the zero fired: say what confirmed it
+        evidence.update(zero_confirmed_by=({k: own_prior.get(k) for k in ('reference_date', 'knowledge_date', 'observation_document', 'consolidated')}
+                                           if own_prior is not None and _decimal(own_prior) is not None else 'no_own_prior_year_balance_known_at_cutoff'))
     succession = _succession(settings, company, end)
     state = {'branch': 'na', 'reason': NA_REASON, 'evidence': evidence, 'averages': {s['average'] for s in settings['stocks']}, 'nulled': nulled}
     replacements = {}
