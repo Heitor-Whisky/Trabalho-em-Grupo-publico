@@ -1,0 +1,3 @@
+company_id,reference_date,document_type,observation_document,net_income_total_quarter,profit_before_tax_quarter,income_tax_quarter,discontinued_profit_quarter,diferenca,descontinuadas_na,diferenca_relativa,classe
+BR_CVM_011207,2011-06-30,ITR,BR_CVM_011207|ITR|2011-06-30|1|11054,1106000.0,0.0,0.0,0.0,1106000.0,false,1.0,material
+BR_CVM_011207,2011-09-30,ITR,BR_CVM_011207|ITR|2011-09-30|1|12833,61000.0,0.0,0.0,0.0,61000.0,false,1.0,material

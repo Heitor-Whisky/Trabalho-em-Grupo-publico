@@ -1,0 +1,11 @@
+visao,company_id,reference_date,knowledge_date,variable,A,Q,dif_rel,sinal_A,sinal_Q,faixa,caso_ttm,trava_olhou,linhas_na_trava,Sc,Sp
+pit,BR_CVM_004448,2017-06-30,2017-08-14,revenue_ttm,-1000.0,6000.0,1.1666666666666667,-1,1,sinais_opostos,"",false,"",0.0,6000.0
+pit,BR_CVM_004448,2017-06-30,2017-08-14,round7__revenue_ttm,-1000.0,6000.0,1.1666666666666667,-1,1,sinais_opostos,"",false,"",0.0,6000.0
+pit,BR_CVM_004448,2026-03-31,2026-05-15,revenue_ttm,-10902000.0,405000.0,1.0371491469455145,-1,1,sinais_opostos,"",false,"",105000.0,300000.0
+pit,BR_CVM_004448,2026-03-31,2026-05-15,round7__revenue_ttm,-10902000.0,405000.0,1.0371491469455145,-1,1,sinais_opostos,"",false,"",105000.0,300000.0
+restated,BR_CVM_004448,2017-06-30,2026-11-24,revenue_ttm,-1000.0,6000.0,1.1666666666666667,-1,1,sinais_opostos,"",false,"",0.0,6000.0
+restated,BR_CVM_004448,2017-06-30,2026-11-24,round7__revenue_ttm,-1000.0,6000.0,1.1666666666666667,-1,1,sinais_opostos,"",false,"",0.0,6000.0
+restated,BR_CVM_004448,2026-03-31,2026-11-24,revenue_ttm,-10902000.0,405000.0,1.0371491469455145,-1,1,sinais_opostos,"",false,"",105000.0,300000.0
+restated,BR_CVM_004448,2026-03-31,2026-11-24,round7__revenue_ttm,-10902000.0,405000.0,1.0371491469455145,-1,1,sinais_opostos,"",false,"",105000.0,300000.0
+restated,BR_CVM_020168,2014-03-31,2026-11-24,revenue_ttm,-68593000.0,336911000.0,1.2035938274499793,-1,1,sinais_opostos,"",false,"",220797000.0,116114000.0
+restated,BR_CVM_020168,2014-03-31,2026-11-24,round7__revenue_ttm,-68593000.0,336911000.0,1.2035938274499793,-1,1,sinais_opostos,"",false,"",220797000.0,116114000.0

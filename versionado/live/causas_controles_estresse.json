@@ -1,0 +1,5 @@
+{
+ "version": "causas_controles_estresse_20261213",
+ "decisao": "Registro das causas dos casos dos controles de estresse (marketdata/validation/stress_controls.py, tarefa E4 do plano de implementação de 12/12/2026). Um caso só sai do alerta com a causa escrita e o documento que a mostra; valor errado vai à curadoria ou a uma regra, nunca a este registro. Campos: controle, company_id, data (data de referência do painel ou data de formação da base), causa, documento.",
+ "causas": []
+}
