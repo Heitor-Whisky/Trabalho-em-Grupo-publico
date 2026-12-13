@@ -1,0 +1,2 @@
+company_id,classe,data_ex,label,razao,caso_evidencia,fonte_documental
+BR_CVM_019925,ON,2023-08-31,GRUPAMENTO,0.04,GRUPAMENTO_25_1_NEGOCIACAO_GRUPADA,fontes/brpr3_2023/brpr3_2023_evidencias.csv (AGE 30/06/2023; negociacao grupada 25:1 desde 31/08/2023 mesma data ex da Reducao II)

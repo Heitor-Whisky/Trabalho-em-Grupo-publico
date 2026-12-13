@@ -33,3 +33,21 @@ Os 71 sha256 de `../ff3_v2_24_20261207/sha256_py_scripts_e_camada.txt` batem um 
 (71 iguais, 0 diferentes, 0 faltando): o código da 2.24 não mudou desde 07/12/2026.
 
 Scripts usados (fora do repositório): `C:/motor_execucoes/ff3_fonte_20261213/scripts/ff3_fonte.py` e `ff3_pos.py`.
+
+## Insumos declarados da cadeia da capitalização (2º pedido, 13/12/2026)
+
+- `cadeia_insumos_v2_24.csv`: para as 12 etapas da cadeia no manifest da contemporânea 2.24 (eB1_acervo … e04_capitalizacao)
+  e para as 6 etapas do `camada_dados/manifest.json` da 2.24: manifest, etapa, tipo (insumo|saida|codigo), caminho (relativo à pasta
+  `CIÊNCIAS E DADOS APLICADA`), sha256 e bytes do manifest, existe_hoje, bytes_hoje, sha256_hoje_igual, copiado_fontes_cadeia.
+  18.566 linhas (18.321 insumos distintos). Saídas com caminho relativo foram resolvidas contra a pasta da variante (ou da camada).
+  - ~15,3 mil insumos estão só na nuvem do OneDrive (arquivos pequenos de `fontes/`): o sha256 de hoje **não foi conferido**
+    (`sha256_hoje_igual` = "não conferido (só na nuvem do OneDrive)"), porque o OneDrive baixava menos de 1 arquivo por segundo.
+  - 49 insumos não existem hoje (31 da contemporânea, entre eles os `COTAHIST_A20xx.ZIP` de `Trabalho em Grupo/data/research/round3/raw`; 18 da camada).
+  - 3 com sha256 diferente do manifest: `Trabalho em Grupo/marketdata/services/{b3_total_return,estimation_preparation,formation_panel}.py` (eB1_acervo).
+- `manifest_contemporanea_v2_24_cadeia.json`: só as entradas dessas 12 etapas do manifest da contemporânea 2.24.
+- `fontes_cadeia/<versão>/fontes/...`: insumos da lista em pastas `fontes/` de versão, csv/json/txt/md de até 2 MB:
+  224 arquivos, 6,1 MB (142 de `ff3_v2_1/fontes`, 82 de `ff3_v2_24/fontes`). Os demais só estão listados no CSV.
+  As 5 cópias do cadastro da CVM (`*cad_cia_aberta.csv`, em `recuperacoes_v210` e `recuperacoes_v213`) ficaram de fora por decisão
+  do Heitor (13/12/2026): têm nome, e-mail e telefone dos responsáveis de RI; estão só listadas no CSV, com o sha256.
+- A 2.25 não tem manifest da contemporânea (não rodou inteira).
+- Script: `C:/motor_execucoes/ff3_fonte_20261213/scripts/ff3_cadeia.py`.
