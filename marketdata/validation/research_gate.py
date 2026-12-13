@@ -54,10 +54,12 @@ Panel (folder of release-panel):
   ``PROFIT_IDENTITY_RELATIVE`` of the largest absolute term, ``arredondamento`` when only above the units; the table keeps both, the
   alert counts the material ones. A discontinued value NA counts as zero (column ``descontinuadas_na``); a column the check needs and
   the panel lacks gives an alerta with ``executada`` false.
+Panel and base, the controls of the stress batteries of 08/12/2026 (``stress_controls``; alerta while a case has no recorded cause).
 ``run`` writes qualidade.json and the tables of the cases (Parquet) to the output folder.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Optional
@@ -67,6 +69,7 @@ import pandas as pd
 import polars as pl
 
 from marketdata.utils.dates import date_expr
+from marketdata.validation import stress_controls
 
 OK, ALERT, FAIL = "ok", "alerta", "falha"
 SCALE_RATIO = 200.0
@@ -642,21 +645,41 @@ def panel_checks(folder: Path, accounts: Optional[Path] = None, controls: Option
     return out, tables, panel
 
 
+def _causes_registry(causes: Optional[Path]) -> Optional[Path]:
+    """The causes registry of the stress controls: the one given, else the project's one when it exists."""
+    if causes is not None:
+        return Path(causes)
+    from marketdata.utils.paths import localizar
+    found = localizar(stress_controls.REGISTRY)
+    return found if found.exists() else None
+
+
 def run(base: Optional[Path] = None, panel: Optional[Path] = None, output: Optional[Path] = None, accounts: Optional[Path] = None,
-        controls: Optional[Path] = None, gaps: Optional[Path] = None, ff3_daily: Optional[Path] = None) -> dict:
-    """Checks of a base and/or a panel delivery; with ``output``, writes qualidade.json and the case tables there."""
+        controls: Optional[Path] = None, gaps: Optional[Path] = None, ff3_daily: Optional[Path] = None, causes: Optional[Path] = None) -> dict:
+    """Checks of a base and/or a panel delivery; with ``output``, writes qualidade.json and the case tables there.
+
+    Also the controls of the stress batteries (``stress_controls``), with the causes of ``causes`` (by default the project's registry,
+    versionado/live/causas_controles_estresse.json, when it exists); qualidade.json records which registry was read and its sha256."""
     if base is None and panel is None:
         raise ValueError("Informe a base, o painel ou os dois")
     result, tables = {"base": str(base) if base else None, "painel": str(panel) if panel else None, "checagens": {}}, {}
+    registry = _causes_registry(causes)
+    cause_list = stress_controls.load_causes(registry)
+    result["registro_causas_estresse"] = ({"caminho": str(registry), "sha256": hashlib.sha256(registry.read_bytes()).hexdigest(),
+                                           "causas": len(cause_list)} if registry is not None and registry.exists() else None)
     panel_frame = None
     if panel is not None:
         checks, t, panel_frame = panel_checks(Path(panel), accounts, controls, gaps)
-        result["checagens"]["painel"] = checks
+        stress, st = stress_controls.panel_checks(panel_frame, cause_list)
+        result["checagens"]["painel"] = checks + stress
         tables.update({"painel_" + k: v for k, v in t.items()})
+        tables.update({"painel_estresse_" + k: v for k, v in st.items()})
     if base is not None:
         checks, t = base_checks(Path(base), panel_frame, ff3_daily)
-        result["checagens"]["base"] = checks
+        stress, st = stress_controls.base_checks(pl.read_parquet(Path(base) / "base_principal.parquet"), cause_list)
+        result["checagens"]["base"] = checks + stress
         tables.update({"base_" + k: v for k, v in t.items()})
+        tables.update({"base_estresse_" + k: v for k, v in st.items()})
     every = [c for group in result["checagens"].values() for c in group]
     result["situacao"] = FAIL if any(c["situacao"] == FAIL for c in every) else ALERT if any(c["situacao"] == ALERT for c in every) else OK
     result["falhas"] = [c["checagem"] for c in every if c["situacao"] == FAIL]
