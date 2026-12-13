@@ -92,7 +92,10 @@ class Cadeia:
         p = Path(text)
         # "C:/..." é absoluto no Windows, onde a cadeia roda; fora dele (CI) também é tratado como absoluto, e não como relativo à raiz
         # relativo: data/x ou versionado/x onde o arquivo estiver (utils.paths.localizar; o rastreado mudou para versionado/ em 13/12/2026)
-        return p if p.is_absolute() or re.match(r"^[A-Za-z]:[/\\]", text) else localizar(p, self.ROOT)
+        # absoluto dentro do projeto (as configurações do motor citam o projeto assim) também: localizar não troca o que está fora dele
+        if re.match(r"^[A-Za-z]:[/\\]", text) and not p.is_absolute():
+            return p
+        return localizar(p, self.ROOT)
 
     def flag_sources(self, documents):
         """As tabelas curadas das marcas: as da v17 (controle_camadas.SOURCES do Bloco 8) com as sucessões vivas, a âncora e os logs da curadoria viva
