@@ -44,3 +44,10 @@ A regra recusa:
 ## Medição
 
 `versionado/audits/fase_e_20261213/e1_regra/medir_saida.py` roda a regra contra o último fechamento, com a COTAHIST. Com as séries da rodada, roda também nas janelas da formação.
+
+Resultado no PC em 13/12/2026 (`e1_regra/pc`):
+
+- **Parte 1:** as 58 linhas foram precificadas e nenhuma foi recusada.
+- **Parte 2 (janelas da formação): ainda não rodou.** A série congelada só cobre ações da formação, e faltam as séries B3 das ações recebidas que não estão nela, como BPAN12, EVTC31 e JBSS32.
+  - A rodada que aplicar a regra precisa montar a série de retorno total de cada símbolo de `simbolo_incorporadora` e `simbolo_incorporadora_2`, com eventos e linhagem de código.
+  - Depois disso, a parte 2 deve rodar sem recusa antes de o registro entrar.
