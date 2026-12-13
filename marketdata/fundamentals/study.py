@@ -215,10 +215,10 @@ def prepare(folder) -> dict:
         summary[name] = {"linhas_com_valor": int(base[name].notna().sum()), "linhas_admissiveis": int(base[f"{name}_winsor"].notna().sum()), "desconhecidas_no_sinal": int((base[name].notna() & ~base[f"{name}_known_at_signal"]).sum()),
                          "inconsistentes": int((base[name].notna() & ~base[f"{name}_components_consistent"]).sum())}
     new_sets, _ = _sets(declaration, cfg)
-    root = cfg["grid"]["sets"].get(ROOT)
+    root_set = cfg["grid"]["sets"].get(ROOT)
     for name, s in declaration["conjuntos"].items():
-        if root is not None and complete_column(ROOT) in base.columns:  # the rule every set of the configuration follows, so a regressor taken out with menos gives its rows back
-            outside = [c for c in new_sets[name] if c not in root]
+        if root_set is not None and complete_column(ROOT) in base.columns:  # the rule every set of the configuration follows, so a regressor taken out with menos gives its rows back
+            outside = [c for c in new_sets[name] if c not in root_set]
             base[complete_column(name)] = base[complete_column(ROOT)].astype(bool) & np.isfinite(base[outside]).all(axis=1)
         else:
             parent = complete_column(s["base"], cfg["grid"].get("complete_columns"))
