@@ -31,7 +31,7 @@
 
 | célula | m1b | regra | causa |
 |---|---|---|---|
-| 010960 2020-03 `profit_before_tax_ttm` e `net_income_total_ttm` | reconstrucao_divergente | quarter_sum | o m1b refez A com outras linhas das tabelas de contas e o lado dele saiu com sinal trocado (+2,16 mi contra −2,19 mi); a regra lê as rotas gravadas no cálculo da célula, e a testemunha (ITR 2019-06) bate com a soma |
+| 010960 2020-03 `profit_before_tax_ttm` e `net_income_total_ttm` | reconstrucao_divergente | quarter_sum | o m1b não conseguiu refazer A com as linhas das tabelas de contas, e o valor que ele leu na testemunha tem o sinal trocado (+2,16 mi contra −2,19 mi); a regra lê as rotas gravadas no cálculo da célula, e a testemunha (ITR 2019-06) bate com a soma |
 | 003549 2021-03 e 2022-03 `revenue_ttm` e `round7__revenue_ttm` | reconstrucao_divergente | quarter_sum | escala (a célula corrigiu a unidade, a tabela de contas não); a testemunha e o lado da soma são 0, de uma companhia com receita de R$ 11 a 34 mil |
 | 009539 2022-09 `net_income_total_ttm` | nenhum | quarter_sum | exercício que não fecha em dezembro (a testemunha é um ITR de 31/12/2021): o m1b separa os trimestres pelo ano civil e erra o lado da soma; a regra usa o exercício da companhia |
 
