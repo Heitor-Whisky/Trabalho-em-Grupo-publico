@@ -210,11 +210,56 @@ def conferir(c) -> dict:
     return resumo
 
 
+def _ler_tabela(p: Path):
+    import polars as pl
+    return pl.read_parquet(p) if p.suffix == ".parquet" else pl.read_csv(p, infer_schema_length=0)
+
+
+def conferir_linhas(c) -> dict:
+    """Etapa ``linhas``: para cada tabela que ``conferir`` achou diferente, as linhas que só estão no pacote e as que só estão na referência (comparação de
+    todas as colunas comuns, sem depender da ordem; linhas repetidas contam pelo número de vezes). Grava ``<saída>/conferencia/linhas/<tabela>.parquet``
+    (coluna ``lado``) e ``linhas.csv`` (contagem por tabela e as colunas que só um lado tem). É a base da prova linha a linha das regras da 2.25: cada linha
+    diferente precisa de uma causa (a regra que a mudou)."""
+    import polars as pl
+    tab = c.saida / "conferencia" / "tabelas.csv"
+    if not tab.exists():
+        raise SystemExit(f"rode 'conferir' antes: {tab} não existe")
+    with open(tab, encoding="utf8", newline="") as f:
+        dif = [r for r in csv.DictReader(f) if r["situacao"] == "diferente"]
+    ref = c.dados["referencia"]
+    out = c.saida / "conferencia" / "linhas"
+    out.mkdir(parents=True, exist_ok=True)
+    resumo = []
+    for r in dif:
+        nossa = (c.saida / "camada_dados" / "dados" if r["lado"] == "camada" else c.saida / "dados") / r["tabela"]
+        a, b = _ler_tabela(nossa), _ler_tabela(c.caminho(ref[r["lado"]]) / r["tabela"])
+        comuns = [x for x in a.columns if x in b.columns]
+        b = b.select(comuns).cast(a.select(comuns).schema, strict=False) if a.height else b.select(comuns)
+        a = a.select(comuns)
+        if not comuns:
+            raise SystemExit(f"{r['tabela']}: nenhuma coluna em comum com a referência")
+        k = "__ocorrencia"
+        a_, b_ = (x.with_columns(pl.int_range(pl.len()).over(comuns).alias(k)) for x in (a, b))
+        so_a = a_.join(b_, on=comuns + [k], how="anti", nulls_equal=True).drop(k)
+        so_b = b_.join(a_, on=comuns + [k], how="anti", nulls_equal=True).drop(k)
+        pl.concat([so_a.with_columns(pl.lit("so_no_pacote").alias("lado")), so_b.with_columns(pl.lit("so_na_referencia").alias("lado"))],
+                  how="vertical_relaxed").write_parquet(out / f"{r['lado']}__{Path(r['tabela']).stem}.parquet")
+        resumo.append({"lado": r["lado"], "tabela": r["tabela"], "linhas_pacote": a.height, "linhas_referencia": b.height, "so_no_pacote": so_a.height,
+                       "so_na_referencia": so_b.height, "colunas_so_no_pacote": " ".join(x for x in _ler_tabela(nossa).columns if x not in comuns),
+                       "colunas_so_na_referencia": " ".join(x for x in _ler_tabela(c.caminho(ref[r["lado"]]) / r["tabela"]).columns if x not in comuns)})
+    with open(c.saida / "conferencia" / "linhas.csv", "w", newline="", encoding="utf8") as f:
+        w = csv.DictWriter(f, fieldnames=["lado", "tabela", "linhas_pacote", "linhas_referencia", "so_no_pacote", "so_na_referencia", "colunas_so_no_pacote",
+                                          "colunas_so_na_referencia"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(resumo)
+    return {"tabelas_diferentes": len(dif), "linhas_diferentes": sum(x["so_no_pacote"] + x["so_na_referencia"] for x in resumo)}
+
+
 def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("config", type=Path, help="a configuração da rodada (config/ff3/<rótulo>.json)")
-    parser.add_argument("etapa", choices=["insumos", *NOMES, "cadeia", "plano", "conferir", "declarar"],
+    parser.add_argument("etapa", choices=["insumos", *NOMES, "cadeia", "plano", "conferir", "linhas", "declarar"],
                         help="uma etapa; 'insumos' confere o sha256 de cada insumo declarado; 'cadeia' roda insumos e todas as etapas na ordem; "
-                             "'plano' imprime os comandos; 'conferir' compara com a referência; 'declarar' lista com sha256 o que a rodada leu")
+                             "'plano' imprime os comandos; 'conferir' compara com a referência; 'linhas' lista as linhas que diferem; 'declarar' lista com sha256 o que a rodada leu")
     parser.add_argument("--desde", choices=NOMES, help="cadeia: começa nesta etapa (retomada)")
     parser.add_argument("--so-registrar", action="store_true", help="a vigia registra as aberturas fora da declaração sem parar a etapa")
 
@@ -228,6 +273,9 @@ def executar(args) -> int:
         r = conferir(c)
         print(json.dumps({k: r[k] for k in ("tabelas", "vigia_limpa", "tudo_ok")}, ensure_ascii=False))
         return 0 if r["tudo_ok"] else 1
+    if args.etapa == "linhas":
+        print(json.dumps(conferir_linhas(c), ensure_ascii=False))
+        return 0
     if args.etapa == "declarar":
         print(json.dumps(declarar(c), ensure_ascii=False))
         return 0

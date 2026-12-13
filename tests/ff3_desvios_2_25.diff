@@ -62,7 +62,10 @@
 -            if q <= 0:          # v2.25 (a): espécie extinta (zero documentado); a âncora positiva seguinte reinicia a série
 +            if ZERO_E_PASSO and q <= 0:          # v2.25 (a): espécie extinta (zero documentado); a âncora positiva seguinte reinicia a série
                  passos.append((d, q))
-@@ -295,3 +296,3 @@
+@@ -293,5 +294,5 @@
+         else:
+-            if v is None or v < 0:
++            if v is None or v < 0 or (v == 0 and not ZERO_E_PASSO):     # marketdata: desligada, âncora zero não muda a série (como na 2.24)
                  continue
 -            if v == 0 or q <= 0:
 +            if ZERO_E_PASSO and (v == 0 or q <= 0):
@@ -90,6 +93,11 @@
 +        ini_itr = itr.group_by("company_id").agg(pl.col("data").min().alias("ini_itr"))
 +        fre = fre.join(ini_itr, on="company_id", how="left").filter(pl.col("ini_itr").is_null() | (pl.col("data") < pl.col("ini_itr"))).drop("ini_itr")
      # Âncora final: quantidade atual da B3, um dia depois do último pregão, para companhias negociadas no último mês.
+@@ -458,3 +462,3 @@
+     evs = eventos_especie()
+-    caps = capitais_fre()                                                    # v2.25 (d)
++    caps = capitais_fre() if CAPITAL_EM_REAIS_IGNORADO else {}               # v2.25 (d); marketdata: só com a regra ligada
+     tes_fre = tesouraria_fre()
 @@ -492,3 +496,5 @@
                  g = g.filter(pl.col("fonte") != "FRE")
 -        # v2.25 (a): as âncoras zero ficam (antes eram descartadas e a última quantidade positiva seguia na série)

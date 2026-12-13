@@ -16,7 +16,7 @@ As etapas eB1, eB3 e eB4 do FF3 ficam fora. Elas só diagnosticam, e nenhuma tab
 
 ## Sem mudança de cálculo
 
-Os scripts são cópias dos do FF3 2.24. O sha256 de cada um, com fim de linha LF, confere com a árvore que o PC copiou em [versionado/audits/ff3_fonte_20261213](../../versionado/audits/ff3_fonte_20261213/LEIA_ME.md), e `tests/test_ff3_pacote.py` cobra isso. Mudaram três arquivos e uma linha:
+Os scripts são cópias dos do FF3 2.24, salvo o `e02_documentos_acoes.py` e o `v2_06_acoes.py`, que são os da 2.25 com as regras atrás de chaves (ver [As regras da 2.25](#as-regras-da-225)); com as chaves desligadas, eles calculam como os da 2.24. O sha256 de cada um, com fim de linha LF, confere com a árvore que o PC copiou em [versionado/audits/ff3_fonte_20261213](../../versionado/audits/ff3_fonte_20261213/LEIA_ME.md), e `tests/test_ff3_pacote.py` cobra isso. Mudaram três arquivos e uma linha:
 
 - `etapas/comum.py` e `camada/comum.py` leem os caminhos da configuração. A pasta da versão passa a ser só lida: tudo o que a cadeia grava vai para a pasta de saída, inclusive as curadorias aplicadas que o eA5 gravava em `fontes/`. A leitura procura primeiro a cópia da saída, como a variante do FF3 já fazia. As funções e classes são as do FF3, salvo `_na_variante` e `Etapa.codigo`, e o teste confere isso pela árvore sintática.
 - `etapas/versao.py` lê os rótulos (`2.24`, `2.23`, `ff3_v3_11`) da configuração.
@@ -35,7 +35,7 @@ Um insumo que não está mais no lugar de 13/12/2026 (por exemplo os zips da COT
 
 ## As regras da 2.25
 
-O pesquisador decidiu em 07/12/2026 as regras novas da 2.25 (cartões daquele dia). Cada uma fica atrás de uma chave com nome, e todas são explícitas na chave `regras` da configuração: uma configuração sem alguma delas, ou com uma chave desconhecida, é recusada. Com todas desligadas (e `ZERO_REGRA` "atual"), a cadeia é a da 2.24: [config/ff3/v2_24_pacote.json](../../config/ff3/v2_24_pacote.json). As decididas ficam ligadas em [config/ff3/v2_25_pacote.json](../../config/ff3/v2_25_pacote.json).
+O pesquisador decidiu em 07/12/2026 as regras novas da 2.25 (cartões daquele dia). Cada uma fica atrás de uma chave com nome, e todas são explícitas na chave `regras` da configuração: uma configuração sem alguma delas, ou com uma chave desconhecida, é recusada. Uma regra que depende de outra desligada (por exemplo `PORTAO_FRE_CONFIRMADO` sem `FRE_TODA_HISTORIA`) também é recusada, para o manifesto não dizer "ligada" de uma regra que não rodou. Com todas desligadas (e `ZERO_REGRA` "atual"), a cadeia é a da 2.24: [config/ff3/v2_24_pacote.json](../../config/ff3/v2_24_pacote.json). As decididas ficam ligadas em [config/ff3/v2_25_pacote.json](../../config/ff3/v2_25_pacote.json).
 
 | chave | etapa | regra |
 |---|---|---|
@@ -69,6 +69,6 @@ A 2.25 nunca rodou inteira, então não tem lista de insumos. A primeira rodada 
 & C:/Users/hcarr/anaconda3/envs/P314/python.exe -m marketdata ff3 config/ff3/v2_24_pacote.json conferir
 ```
 
-`cadeia --desde <etapa>` retoma do meio. `conferir` compara cada tabela gravada com a mesma tabela da rodada de referência (`referencia.camada` e `referencia.dados`) pelo sha256 de conteúdo exato do FF3, que não depende da ordem das linhas. Uma tabela que só difere nos floats depois do 12º algarismo significativo conta como igual e fica listada à parte (`igual_12_algarismos`). Na prova de 13/12/2026, a `base_diaria` e a `base_mestre_diaria` saíram assim: o fator de ajuste de 8 papéis difere da 2.24 no último bit (1e-15), com o mesmo script, os mesmos insumos na mesma ordem e o pacote igual entre execuções. O ambiente da camada da 2.24 não foi registrado. O resultado fica em `<saída>/conferencia/` (`tabelas.csv` e `resumo.json`, com `tudo_ok`).
+`cadeia --desde <etapa>` retoma do meio. `conferir` compara cada tabela gravada com a mesma tabela da rodada de referência (`referencia.camada` e `referencia.dados`) pelo sha256 de conteúdo exato do FF3, que não depende da ordem das linhas. Uma tabela que só difere nos floats depois do 12º algarismo significativo conta como igual e fica listada à parte (`igual_12_algarismos`). Na prova de 13/12/2026, a `base_diaria` e a `base_mestre_diaria` saíram assim: o fator de ajuste de 8 papéis difere da 2.24 no último bit (1e-15), com o mesmo script, os mesmos insumos na mesma ordem e o pacote igual entre execuções. O ambiente da camada da 2.24 não foi registrado. O resultado fica em `<saída>/conferencia/` (`tabelas.csv` e `resumo.json`, com `tudo_ok`). Depois dele, `linhas` lista, para cada tabela diferente, as linhas que só estão no pacote e as que só estão na referência (`<saída>/conferencia/linhas/` e `linhas.csv`): é a base da prova linha a linha das regras da 2.25, em que cada linha diferente precisa de uma causa.
 
 Na 2.24, o `run_all.py` inteiro (125 passos) levou cerca de 30 minutos no PC, e a cadeia é uma parte dele. Siga as [regras de memória](ORGANIZACAO.md): uma rodada por vez, nunca durante outra rodada, e a saída em `C:/motor_execucoes`.

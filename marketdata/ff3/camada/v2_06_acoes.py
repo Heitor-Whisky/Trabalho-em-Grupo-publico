@@ -292,7 +292,7 @@ def serie(ancs, evs, incs, t0, t1, barras=(), capitais=(), outra_pos=frozenset()
                     alvo is None or abs(math.log(alvo / (q + v))) < abs(math.log(alvo / q))):
                 q = q + v
         else:
-            if v is None or v < 0:
+            if v is None or v < 0 or (v == 0 and not ZERO_E_PASSO):     # marketdata: desligada, âncora zero não muda a série (como na 2.24)
                 continue
             if ZERO_E_PASSO and (v == 0 or q <= 0):
                 # v2.25 (a): zero documentado é passo para zero, salvo zero isolado (a âncora positiva seguinte volta ao nível
@@ -460,7 +460,7 @@ def main():
     anc = pl.concat([itr, fre, b3_anc]).filter(pl.col("emitidas").is_not_null()).sort(pl.all()).sort("company_id", "especie", "data", maintain_order=True)
     inc = aumentos()
     evs = eventos_especie()
-    caps = capitais_fre()                                                    # v2.25 (d)
+    caps = capitais_fre() if CAPITAL_EM_REAIS_IGNORADO else {}               # v2.25 (d); marketdata: só com a regra ligada
     tes_fre = tesouraria_fre()
 
     # Ticker principal de cada companhia/espécie (mais negócios): saltos de preço para inferir eventos.

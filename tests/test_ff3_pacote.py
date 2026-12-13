@@ -71,6 +71,11 @@ def _desvios_2_25() -> str:
 
 def test_regras_da_2_25_sao_as_do_ff3():
     """e02 e v2_06 são os scripts do FF3 2.25; o que mudou (chaves das regras sem chave e a correção do recuo) é exatamente tests/ff3_desvios_2_25.diff."""
+    arvore = _arvore()
+    for pasta, origem in ORIGEM.items():
+        for nome in DA_2_25:
+            if (PASTA / pasta / nome).exists():                         # o texto da 2.25 em versionado/ é o que o PC copiou (sha256 da árvore)
+                assert hashlib.sha256((FONTE / "ff3_v2_25" / origem / f"{nome}.txt").read_bytes()).hexdigest() == arvore[("ff3_v2_25", f"{origem}/{nome}")]
     assert _desvios_2_25() == DESVIOS_2_25.read_text("utf8"), "regere com: python -c \"from tests.test_ff3_pacote import _desvios_2_25 as d; print(d(), end='')\""
 
 
@@ -196,6 +201,25 @@ def test_conferir_compara_com_a_referencia(tmp_path):
     s.with_columns((pl.col("k") * (1 + 5e-16)).alias("k")).write_parquet(ref / "sucessoes_instrumentos.parquet")
     r = executar.conferir(load(arquivo))
     assert r["tabelas"]["igual_12_algarismos"] == 1 and r["iguais_so_ate_12_algarismos"] == ["sucessoes_instrumentos.parquet"]
+
+
+def test_linhas_que_diferem(tmp_path):
+    arquivo = _mundo(tmp_path)
+    c = load(arquivo)
+    assert executar.rodar(c, ["e05_sucessoes"]) == 0
+    ref = tmp_path / "ref"
+    ref.mkdir()
+    s = pl.read_parquet(c.saida / "dados" / "sucessoes_instrumentos.parquet").sort("ticker_origem")
+    s.slice(1).with_columns(pl.when(pl.col("ticker_origem") == "EEEE3").then(9.0).otherwise(pl.col("k")).alias("k")).reverse() \
+        .write_parquet(ref / "sucessoes_instrumentos.parquet")      # referência sem AAAA3 e com outro k em EEEE3
+    pl.read_parquet(c.saida / "dados" / "instrumentos.parquet").write_parquet(ref / "instrumentos.parquet")
+    arquivo.write_text(json.dumps(json.loads(arquivo.read_text("utf8")) | {"referencia": {"dados": str(ref)}}), encoding="utf8")
+    c = load(arquivo)
+    executar.conferir(c)
+    assert executar.conferir_linhas(c) == {"tabelas_diferentes": 1, "linhas_diferentes": 3}
+    d = pl.read_parquet(c.saida / "conferencia" / "linhas" / "dados__sucessoes_instrumentos.parquet")
+    assert sorted(d.filter(pl.col("lado") == "so_no_pacote")["ticker_origem"].to_list()) == ["AAAA3", "EEEE3"]
+    assert d.filter(pl.col("lado") == "so_na_referencia")["k"].to_list() == [9.0]
 
 
 def test_saida_dentro_da_versao_recusada(tmp_path):
@@ -377,9 +401,57 @@ def test_configuracoes_das_regras(tmp_path):
     assert {k for k, v in r25.items() if v is False} == {"REGRA_A_POTENCIA_BRUTA", "RAD_NA_PRINCIPAL"} and r25["ZERO_REGRA"] == "i"
     base = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     for ruim in ({"regras": {k: v for k, v in base["regras"].items() if k != "ZERO_E_PASSO"}}, {"regras": base["regras"] | {"NOVA": True}},
-                 {"regras": base["regras"] | {"ZERO_E_PASSO": 1}}, {"rad_versoes": ""}):
+                 {"regras": base["regras"] | {"ZERO_E_PASSO": 1}}, {"rad_versoes": ""}, {"regras": base["regras"] | {"FRE_TODA_HISTORIA": False}},
+                 {"regras": base["regras"] | {"ZERO_E_PASSO": False, "REINICIO_COM_TESTES": False}}):     # PORTAO sem FRE_TODA; ZERO_REGRA "i" sem zero
         arq = tmp_path / "ruim.json"
         arq.write_text(json.dumps(base | ruim), encoding="utf8")
         with pytest.raises(SystemExit):
             load(arq)
     assert set(REGRAS) == set(r25)
+
+
+def test_e02_triagem_com_as_regras_desligadas_e_a_da_2_24(tmp_path, monkeypatch):
+    """Com as regras desligadas, a triagem do e02 do pacote (texto da 2.25 com as chaves) dá o mesmo que a da 2.24, em companhias sintéticas com FREs de
+    aprovação antes e depois do documento seguinte, eventos e erros de escala (sonda da revisão independente de 13/12/2026)."""
+    import importlib.util
+    import random
+    from datetime import timedelta
+    c = load(_mundo(tmp_path))
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos() | {"regras": dict(REGRAS_2_24)}))
+    monkeypatch.syspath_prepend(str(PASTA / "etapas"))
+    spec = importlib.util.spec_from_file_location("comum", PASTA / "etapas" / "comum.py")
+    comum = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "comum", comum)
+    spec.loader.exec_module(comum)
+    ref = _modulo("e02_224", _lf(FONTE / "ff3_v2_24/scripts/e02_documentos_acoes.py.txt").decode("utf8"), PASTA / "etapas" / "e02_224.py")
+    pac = _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
+    rnd = random.Random(7)
+    t0 = date(2011, 1, 3)
+    linhas = descartadas = 0
+    for _ in range(4):
+        rows, evs = [], []
+        for ci in range(120):
+            for esp in ("ON", "PN"):
+                q, d = 1e8 * rnd.choice([1, 3, 7.5]), t0 + timedelta(days=rnd.randrange(0, 400))
+                for k in range(rnd.randrange(1, 14)):
+                    d = d + timedelta(days=rnd.randrange(1, 200))
+                    if rnd.random() < 0.15:
+                        r = rnd.choice([2.0, 0.5, 10.0, 0.1, 50.0])
+                        evs.append((f"C{ci:04d}", esp, d - timedelta(days=rnd.randrange(1, 30)), r))
+                        q *= r
+                    tipo = rnd.choice(["ITR", "DFP", "FRE", "FRE"])
+                    x = q * rnd.choice([1, 1, 1, 1, 1, 1000, 0.001, 10, 60, 1 / 60, 6, 1 / 6, 1.5, 2.0, 0.5, 0])
+                    if rnd.random() < 0.2:
+                        q *= rnd.choice([1.4, 0.7, 3])
+                    ap = d - timedelta(days=rnd.randrange(-200, 200)) if tipo == "FRE" and rnd.random() < 0.8 else None
+                    rows.append((f"C{ci:04d}", esp, f"{ci}{esp}{k}", rnd.choice([1, 1, 2]), tipo, d, d + timedelta(days=rnd.choice([0, 30, 45])), x, ap))
+        emit = pl.DataFrame(rows, schema={"company_id": pl.String, "especie": pl.String, "doc_id": pl.String, "versao": pl.Int64, "tipo_doc": pl.String,
+                                          "data_ref_efetiva": pl.Date, "data_pub": pl.Date, "emitidas": pl.Float64, "data_autorizacao_17_1": pl.Date}, orient="row")
+        emit = emit.with_columns(pl.col("data_ref_efetiva").alias("data_ref")).sort(*pac.ORDEM_DOCS)
+        ev = pl.DataFrame(evs, schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64}, orient="row").sort(
+            "company_id", "especie", "data_ex")
+        a, b = ref.triagem(emit, ev).sort(*pac.ORDEM_DOCS), pac.triagem(emit, ev).sort(*pac.ORDEM_DOCS)
+        assert a.equals(b, null_equal=True)
+        linhas += a.height
+        descartadas += int(a["descartado_por_inconsistencia"].sum())
+    assert linhas > 5000 and descartadas > 100

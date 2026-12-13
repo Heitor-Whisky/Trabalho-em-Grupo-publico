@@ -124,6 +124,15 @@ def load(arquivo) -> Config:
             raise SystemExit(f"regra {k} deve ser {t.__name__}: {arquivo}")
     if regras["ZERO_REGRA"] not in ("atual", "i", "ii", "iii"):
         raise SystemExit(f"ZERO_REGRA desconhecida: {regras['ZERO_REGRA']}")
+    # uma regra que depende de outra desligada não roda: ligada, o manifesto diria "ligada" para uma regra que não rodou (revisão de 13/12/2026, M3)
+    dependem = {"REGRA_A_DUAS_PASSADAS": "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_POTENCIA_BRUTA": "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE",
+                "B2_VIZINHO_CONCORDANTE": "B2_REFERENCIA_ANTES_DA_APROVACAO", "RAD_NA_PRINCIPAL": "VERSOES_RAD", "REINICIO_COM_TESTES": "ZERO_E_PASSO",
+                "PORTAO_FRE_CONFIRMADO": "FRE_TODA_HISTORIA"}
+    sem_efeito = [f"{k} (pede {m})" for k, m in dependem.items() if regras[k] and not regras[m]]
+    if regras["ZERO_REGRA"] != "atual" and not regras["ZERO_E_PASSO"]:
+        sem_efeito.append("ZERO_REGRA diferente de 'atual' (pede ZERO_E_PASSO)")
+    if sem_efeito:
+        raise SystemExit(f"regras ligadas sem efeito na configuração da FF3: {sem_efeito}: {arquivo}")
     if regras["VERSOES_RAD"] and not dados.get("rad_versoes"):
         raise SystemExit(f"VERSOES_RAD ligada pede 'rad_versoes' (a pasta dos trechos conferidos do RAD): {arquivo}")
     c = Config(arquivo.resolve(), dados)
