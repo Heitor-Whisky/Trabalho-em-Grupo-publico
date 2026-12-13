@@ -436,3 +436,11 @@ def test_the_copy_gate_refuses_a_lock_that_is_not_the_decided_variant(tmp_path):
         (tmp_path / "ruim.json").write_text(json.dumps(ok | bad), encoding="utf8")
         with pytest.raises(SystemExit, match="não aprovou"):
             copiar.approved_lock(c, tmp_path / "ruim.json")
+
+
+def test_a_base_configuration_brings_the_dictionary_next_to_its_documents(small):
+    """A preparação lê o dicionário do release dos documentos (prova do PR 75: lado A da recontagem leu data/live/rodada4/dicionario.parquet)."""
+    small.OLD_BASE.mkdir(parents=True, exist_ok=True)
+    (small.OLD_BASE / "base_rodada.json").write_text(json.dumps({"inputs": {"documents": "data/live/rodada4/documentos.parquet"}}), encoding="utf8")
+    files = insumos.grupos(small)["insumos_da_base_anterior"][0]
+    assert small.ROOT / "data/live/rodada4/dicionario.parquet" in files

@@ -71,7 +71,9 @@ def grupos(c) -> dict:
     def cfg_inputs(path):
         if not Path(path).exists():
             return []
-        return [c.path(p) for p in _paths(read_json(path).get("inputs", {}))]
+        found = [c.path(p) for p in _paths(read_json(path).get("inputs", {}))]
+        # a preparação lê o dicionário do release ao lado dos documentos que a configuração cita (lado A da recontagem: data/live/rodada4)
+        return found + [p.with_name("dicionario.parquet") for p in found if p.name == "documentos.parquet"]
     out = {
         "catalogo": ([c.CATALOG], []),
         "paineis": ([c.PANEL, c.OLD_PANEL, c.DOCUMENTS, c.LINEAGE, c.CHANGES, c.DICTIONARY], []),
