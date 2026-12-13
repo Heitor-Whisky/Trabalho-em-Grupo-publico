@@ -60,6 +60,20 @@ NEFIN = A / "nefin_factors.csv"
 EVENTOS_NOVOS = A / "ff3_v2" / "fontes" / "eventos_b3_v2"      # v2.24: coleta da v2 (out/2026), só lida; v2_02 não roda na camada da 2.24
 
 # marketdata: troca de caminho pelo nome da constante, como em etapas/comum.py (a derivada não é recalculada)
+# v2.25 (decisão c de 07/12/2026, revisão independente): regras da v2_06 atrás de chaves com nome. marketdata: todas explícitas na configuração ("regras");
+# com todas desligadas, a camada é a da 2.24. No FF3 2.25, quatro vinham de variáveis de ambiente (ligadas por padrão) e as demais não tinham chave.
+_R = _CAM["regras"]
+ZERO_E_PASSO = _R["ZERO_E_PASSO"]                       # (a) âncora zero é passo para zero (espécie extinta); antes, âncora zero era descartada
+ZERO_REGRA = _R["ZERO_REGRA"]                           # decisão (cartão 07/12 20:23 UTC): i = zero só com a outra espécie positiva no mesmo documento; atual | ii | iii só para medir
+REINICIO_COM_TESTES = _R["REINICIO_COM_TESTES"]         # item 7: o reinício após zero passa pelos testes dos outros ramos
+FRE_TODA_HISTORIA = _R["FRE_TODA_HISTORIA"]             # (b) o FRE vale como âncora em toda a história (antes, só antes do primeiro ITR/DFP)
+PORTAO_FRE_CONFIRMADO = _R["PORTAO_FRE_CONFIRMADO"]     # (b) FRE que muda a série depois do 1º ITR só vale se a âncora seguinte o confirmar (cartão 07/12 20:16 UTC)
+ANCORA_NA_DATA_EX = _R["ANCORA_NA_DATA_EX"]             # (c) ITR/DFP já na base posterior a um evento entre a referência e a entrega passa para a data ex
+CAPITAL_EM_REAIS_IGNORADO = _R["CAPITAL_EM_REAIS_IGNORADO"]   # (d) ITR/DFP com o capital social em reais no campo de quantidade é ignorado
+ITR_CONTRA_FRE_ZERO = _R["ITR_CONTRA_FRE_ZERO"]         # decisão (cartão 07/12 20:35 UTC): espécie com todos os FREs zero e ITR/DFP positivo em >= metade: vale o ITR
+EMPATE_ITR_ANTES_DO_FRE = _R["EMPATE_ITR_ANTES_DO_FRE"]   # item 5: âncoras na mesma data em ordem de fonte (ITR/DFP, FRE, B3), como no e04
+assert ZERO_REGRA in ("atual", "i", "ii", "iii"), ZERO_REGRA
+
 for _nome, _valor in _CAM.get("constantes_camada", {}).items():
     if _nome not in globals():
         raise SystemExit(f"constante desconhecida na configuração da camada da FF3: {_nome}")

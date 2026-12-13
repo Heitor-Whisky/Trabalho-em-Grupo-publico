@@ -382,7 +382,7 @@ def test_as_linhas_liberadas_sao_as_da_conferencia_n_e_as_das_conferencias_o_e_o
     Conferência O (10/12/2026): mais 59 linhas de 13 companhias, com o direito pelo FRE de outro ano sem reforma no IPE ou a quantidade
     confirmada pelo FRE ou pelo ITR/DFP."""
     livres = lq.ler_conferidas(ROOT / "versionado/live/capitalizacao")
-    assert len(livres) == 174 and len({cid for cid, _ in livres}) == 32  # a 008605 já tinha linhas liberadas; a 021636 2016-05 pela unit (P12, 11/12/2026)
+    assert len(livres) == 180 and len({cid for cid, _ in livres}) == 33  # + 6 da E7 (13/12/2026: Döhler, Hércules, 012262, 011215); a 008605 já tinha linhas liberadas; a 021636 2016-05 pela unit (P12, 11/12/2026)
     # conferência Q1 (11/12/2026): 9 da 008427 pelo item 18.2 do FRE completo e 4 da 021636 pela ata que homologou o aumento
     # conferência P7 (cartão "Antes com antes vale", 11/12/2026): a linha inteira de antes do grupamento com o lote padrão parado; 2016-06 pela
     # conferência P9 (cartão "Antes com antes vale em qualquer idade", 11/12/2026: a referência de dois meses antes não barra essa linha)

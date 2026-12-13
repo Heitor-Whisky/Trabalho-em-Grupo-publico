@@ -1,0 +1,207 @@
+{
+ "id": "liquidez_conferida_proposta_e7_20261213",
+ "data": "2026-12-13",
+ "nota": "PROPOSTA da parte E7 da fase E, não aplicada. Linhas da trava que ganham prova da mesma base por ação, da quantidade e da referência negociada no mês, pelas regras já decididas (FRE de qualquer data, 09/12/2026; critério b2 de 10/12/2026). As de 'com_ressalva' só valem se o pesquisador aceitar a ressalva escrita em cada uma; ler_conferidas lê só 'conferidas'. Evidência: versionado/audits/fase_e_20261213/pc/parte_e7/LEIA_ME.md.",
+ "conferidas": [
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2010-09",
+   "documento": "FRE 1340 (2010 v1, recebido em 2010-06-30), fre_cia_aberta_2010.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2009.ZIP e COTAHIST_A2010.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: o FRE 2010 v1 (recebido em 30/06/2010, antes do mês) dá à PN 'um dividendo, por ação preferencial, 10% maior' que o da ON, sem múltiplo entre as classes. Quantidades do mesmo documento, sem reconstrução: capital integralizado de 3.631.188 ON e 1.411.831 PN, iguais às da linha; o único evento posterior é o desdobramento de 29/04/2011 (FRE 2011). Fator de cotação 1 em DOHL3 e DOHL4 em 2009 e 2010; o preço de referência (34.5) é o da PN (DOHL4), a mais líquida, negociada no mês (último pregão 2010-09-30) e em 11 dos 11 meses anteriores (COTAHIST de 2009 e 2010); só os marcadores ED e EJ (proventos), nenhum de grupamento, bonificação, desdobramento ou cisão; nenhuma unit. A P10 deixou a linha sem FRE porque a coleta do RAD não tinha o de 2010.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2009.ZIP",
+     "sha256": "bb9421050bfd98a91b6023c1df540e43f421734c6fa0834ab2891c30af581adc"
+    },
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 1340 v1 2010-06-30 | PNA FRE 1340 v1 2010-06-30",
+   "tipo_de_prova": "criterios_a_h + direito: FRE de qualquer data (cartão de 09/12/2026)",
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "classes_que_mudam": "ON q=3631188.0 26.0->34.5 passa_a_preco_da_mais_liquida | PNA q=1411831.0 34.5->34.5 mais_liquida"
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2010-10",
+   "documento": "FRE 1340 (2010 v1, recebido em 2010-06-30), fre_cia_aberta_2010.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2009.ZIP e COTAHIST_A2010.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: o FRE 2010 v1 (recebido em 30/06/2010, antes do mês) dá à PN 'um dividendo, por ação preferencial, 10% maior' que o da ON, sem múltiplo entre as classes. Quantidades do mesmo documento, sem reconstrução: capital integralizado de 3.631.188 ON e 1.411.831 PN, iguais às da linha; o único evento posterior é o desdobramento de 29/04/2011 (FRE 2011). Fator de cotação 1 em DOHL3 e DOHL4 em 2009 e 2010; o preço de referência (36.89) é o da PN (DOHL4), a mais líquida, negociada no mês (último pregão 2010-10-29) e em 11 dos 11 meses anteriores (COTAHIST de 2009 e 2010); só os marcadores ED e EJ (proventos), nenhum de grupamento, bonificação, desdobramento ou cisão; nenhuma unit. A P10 deixou a linha sem FRE porque a coleta do RAD não tinha o de 2010.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2009.ZIP",
+     "sha256": "bb9421050bfd98a91b6023c1df540e43f421734c6fa0834ab2891c30af581adc"
+    },
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 1340 v1 2010-06-30 | PNA FRE 1340 v1 2010-06-30",
+   "tipo_de_prova": "criterios_a_h + direito: FRE de qualquer data (cartão de 09/12/2026)",
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "classes_que_mudam": "ON q=3631188.0 26.0->36.89 passa_a_preco_da_mais_liquida | PNA q=1411831.0 36.89->36.89 mais_liquida"
+  },
+  {
+   "company_id": "BR_CVM_005207",
+   "ano_mes": "2010-11",
+   "documento": "FRE 1340 (2010 v1, recebido em 2010-06-30), fre_cia_aberta_2010.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2009.ZIP e COTAHIST_A2010.ZIP (C:/motor_execucoes/cotahist_20261208; FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: o FRE 2010 v1 (recebido em 30/06/2010, antes do mês) dá à PN 'um dividendo, por ação preferencial, 10% maior' que o da ON, sem múltiplo entre as classes. Quantidades do mesmo documento, sem reconstrução: capital integralizado de 3.631.188 ON e 1.411.831 PN, iguais às da linha; o único evento posterior é o desdobramento de 29/04/2011 (FRE 2011). Fator de cotação 1 em DOHL3 e DOHL4 em 2009 e 2010; o preço de referência (36.99) é o da PN (DOHL4), a mais líquida, negociada no mês (último pregão 2010-11-22) e em 11 dos 11 meses anteriores (COTAHIST de 2009 e 2010); só os marcadores ED e EJ (proventos), nenhum de grupamento, bonificação, desdobramento ou cisão; nenhuma unit. A P10 deixou a linha sem FRE porque a coleta do RAD não tinha o de 2010.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2009.ZIP",
+     "sha256": "bb9421050bfd98a91b6023c1df540e43f421734c6fa0834ab2891c30af581adc"
+    },
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 1340 v1 2010-06-30 | PNA FRE 1340 v1 2010-06-30",
+   "tipo_de_prova": "criterios_a_h + direito: FRE de qualquer data (cartão de 09/12/2026)",
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "classes_que_mudam": "ON q=3631188.0 26.0->36.99 passa_a_preco_da_mais_liquida | PNA q=1411831.0 36.99->36.99 mais_liquida"
+  },
+  {
+   "company_id": "BR_CVM_006629",
+   "ano_mes": "2010-11",
+   "documento": "FRE 1598 (2010 v1, recebido em 2010-07-09), fre_cia_aberta_2010.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2009.ZIP e COTAHIST_A2010.ZIP (FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: o FRE 2010 v1 (recebido em 09/07/2010) dá à ON e à PN classe A o mesmo dividendo mínimo obrigatório de 25% do lucro líquido ajustado, sem múltiplo. Quantidades do mesmo documento: capital subscrito de 5.135.950 ON e 10.164.050 PN, iguais às da linha (os FREs de 2011 a 2013 repetem). Fator de cotação 1 em HETA3 e HETA4; o preço de referência (0,52) é o da PN (HETA4), a mais líquida, negociada no mês (724 negócios, último pregão 30/11/2010) e em 11 dos 11 meses anteriores; a ON negociou 21 vezes no mês a 8,00, mas só em 3 dos 11 meses anteriores; sem marcador de evento; nenhuma unit.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2009.ZIP",
+     "sha256": "bb9421050bfd98a91b6023c1df540e43f421734c6fa0834ab2891c30af581adc"
+    },
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 1598 v1 2010-07-09 | PN FRE 1598 v1 2010-07-09",
+   "tipo_de_prova": "criterios_a_h + direito: FRE de qualquer data (cartão de 09/12/2026)",
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "classes_que_mudam": "ON q=5135950.0 8.0->0.52 passa_a_preco_da_mais_liquida | PN q=10164050.0 0.52->0.52 mais_liquida"
+  },
+  {
+   "company_id": "BR_CVM_011215",
+   "ano_mes": "2011-03",
+   "documento": "FRE 5467 (2010 v1, recebido em 2011-03-23), fre_cia_aberta_2010.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2010.ZIP e COTAHIST_A2011.ZIP (FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: o FRE 2010 v1 (recebido em 23/03/2011, dentro do mês) dá às preferenciais (A, B e C, sem distinção entre as classes) prioridade num dividendo mínimo de 25% do lucro, e à ON o mesmo mínimo; o estatuto de 29/04/2011 (IPE 382932, O3) confirma PNA, PNB e PNC com as mesmas vantagens, sem múltiplo. Quantidades do mesmo documento: 180.894 ON, 286.075 PNA, 137 PNB e 739.683 PNC, iguais às da linha (o estatuto de 29/04/2011, aprovado depois do mês, dá 739.685 PNC). O preço de referência (2,75) é o da PNA, a mais líquida, negociada no mês (18/03/2011) e em 11 dos 11 meses anteriores; muda só a PNC (8 de 11 meses); ON e PNB sem série ficam como estão; sem marcador de evento; nenhuma unit.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    },
+    {
+     "arquivo": "COTAHIST_A2011.ZIP",
+     "sha256": "0cf67787cc1b77dde67a4ff1a340123ab261ce252245d24b5d32ec5b8b162359"
+    }
+   ],
+   "documento_da_quantidade": "ON, PNA, PNB e PNC FRE 5467 v1 2011-03-23",
+   "tipo_de_prova": "criterios_a_h + direito: FRE de qualquer data (cartão de 09/12/2026)",
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "classes_que_mudam": "ON q=180894.0 1.52->1.52 nao_medida | PNA q=286075.0 2.75->2.75 mais_liquida | PNB q=137.0 1.52->1.52 nao_medida | PNC q=739683.0 1.52->2.75 passa_a_preco_da_mais_liquida"
+  },
+  {
+   "company_id": "BR_CVM_012262",
+   "ano_mes": "2010-10",
+   "documento": "FRE 2803 (2010 v1, recebido em 2010-09-01), fre_cia_aberta_2010.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2009.ZIP e COTAHIST_A2010.ZIP (FATCOT e ESPECI)",
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+   "motivo": "Mesma base por ação: o FRE 2010 v1 (recebido em 01/09/2010) dá à PN dividendo mínimo 'pelo menos 10% maior' que o da ON, sem múltiplo. Quantidades do mesmo documento: 336.676.262 ON e 207.125.185 PN (emitido, subscrito e integralizado), iguais às da linha; o grupamento de 27/04/2016 vem depois. Fator de cotação 1; o preço de referência (1,85) é o da PN (LFFE4), a mais líquida, negociada no mês (06/10/2010); ela negociou em 7 dos 11 meses anteriores, abaixo de 9, e vale como referência pela decisão de 09/12/2026 ('Aceitar como está'); a ON (LFFE3) negociou em 3 dos 11 e não no mês; sem marcador de evento; nenhuma unit.",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2009.ZIP",
+     "sha256": "bb9421050bfd98a91b6023c1df540e43f421734c6fa0834ab2891c30af581adc"
+    },
+    {
+     "arquivo": "COTAHIST_A2010.ZIP",
+     "sha256": "65637311ced65ba54a617ab9cc2543974fdd4ed0ce416a5235e01b2f1aae66f5"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 2803 v1 2010-09-01 | PN FRE 2803 v1 2010-09-01",
+   "tipo_de_prova": "criterios_a_h + direito: FRE de qualquer data (cartão de 09/12/2026)",
+   "listas": [
+    "v15_3",
+    "v2_24_bruta"
+   ],
+   "classes_que_mudam": "ON q=336676262.0 1.26->1.85 passa_a_preco_da_mais_liquida | PN q=207125185.0 1.85->1.85 mais_liquida"
+  }
+ ],
+ "com_ressalva": [
+  {
+   "company_id": "BR_CVM_012696",
+   "ano_mes": "2026-10",
+   "documento": "FRE 126899 (2022 v4, recebido em 2023-05-16), fre_cia_aberta_2022.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | FRE 160168 (2026 v3, recebido em 2026-08-05), fre_cia_aberta_2026.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "sha256_dos_documentos": {
+    "FRE 126899 (2022 v4, recebido em 2023-05-16), fre_cia_aberta_2022.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207)": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+    "FRE 160168 (2026 v3, recebido em 2026-08-05), fre_cia_aberta_2026.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207)": "7341c6db7d973fe4fc626f4695351d2487001a0961869f44bf17a26ffb1a8431"
+   },
+   "motivo": "Direito: o FRE 2022 v4 dá à PNA prioridade num dividendo mínimo de 25% do lucro e à PNB 6% ao ano sobre o capital da classe, sem múltiplo (o mesmo texto que a O4 provou pelo estatuto de 27/07/2020 e pelo de 26/04/2021, que é o último no IPE; as assembleias da janela até 2026 tratam de conselho e contas, fora das duas regras de 10/12/2026). Quantidade: o FRE 2026 v3 dá 2.657.920 ON, 5.052.280 PNA e 6.200 PNB (capital de 27/07/2020); a linha tem a mesma ON e a mesma PN total (5.058.480), mas divide PNA 4.884.050 e PNB 174.430, número que não está em documento. A PNB não tem série e fica com o preço da PNA, de modo que a divisão não muda o valor. Referência: a PNA (SNSY5), a mais líquida, negociada no mês (último pregão 2026-10-29) e em 11 dos 11 meses. RESSALVA: a quantidade da linha não é do documento classe a classe; libera só se o pesquisador aceitar a soma das preferenciais, como na O4 (012696 2020-11).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 160168 v3 2026-08-05 | PN total FRE 160168 v3 2026-08-05 (PNA/PNB da linha estimadas)",
+   "tipo_de_prova": "criterios_a_h + direito: FRE de qualquer data; quantidade pela soma das preferenciais (ressalva)",
+   "listas": [
+    "v2_24_bruta"
+   ],
+   "classes_que_mudam": "ON q=2657920.0 9.89->2.24 passa_a_preco_da_mais_liquida | PNA q=4884050.0 2.24->2.24 mais_liquida | PNB q=174430.0 2.24->2.24 nao_medida"
+  },
+  {
+   "company_id": "BR_CVM_012696",
+   "ano_mes": "2026-11",
+   "documento": "FRE 126899 (2022 v4, recebido em 2023-05-16), fre_cia_aberta_2022.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | FRE 160168 (2026 v3, recebido em 2026-08-05), fre_cia_aberta_2026.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207) | COTAHIST_A2025.ZIP e COTAHIST_A2026.ZIP (FATCOT e ESPECI)",
+   "sha256": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+   "sha256_dos_documentos": {
+    "FRE 126899 (2022 v4, recebido em 2023-05-16), fre_cia_aberta_2022.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207)": "457964d771b27531edc5213cc3edcf3f80de1dd4f638a8d32e233df0badcfdda",
+    "FRE 160168 (2026 v3, recebido em 2026-08-05), fre_cia_aberta_2026.zip dos dados abertos da CVM (C:/motor_execucoes/fre_capital_20261207)": "7341c6db7d973fe4fc626f4695351d2487001a0961869f44bf17a26ffb1a8431"
+   },
+   "motivo": "Direito: o FRE 2022 v4 dá à PNA prioridade num dividendo mínimo de 25% do lucro e à PNB 6% ao ano sobre o capital da classe, sem múltiplo (o mesmo texto que a O4 provou pelo estatuto de 27/07/2020 e pelo de 26/04/2021, que é o último no IPE; as assembleias da janela até 2026 tratam de conselho e contas, fora das duas regras de 10/12/2026). Quantidade: o FRE 2026 v3 dá 2.657.920 ON, 5.052.280 PNA e 6.200 PNB (capital de 27/07/2020); a linha tem a mesma ON e a mesma PN total (5.058.480), mas divide PNA 4.884.050 e PNB 174.430, número que não está em documento. A PNB não tem série e fica com o preço da PNA, de modo que a divisão não muda o valor. Referência: a PNA (SNSY5), a mais líquida, negociada no mês (último pregão 2026-11-30) e em 11 dos 11 meses. RESSALVA: a quantidade da linha não é do documento classe a classe; libera só se o pesquisador aceitar a soma das preferenciais, como na O4 (012696 2020-11).",
+   "cotahist": [
+    {
+     "arquivo": "COTAHIST_A2025.ZIP",
+     "sha256": "6cc0ad851c8f605ca30418acac48be81f1767f6ed05b4f563772d06ae448047d"
+    },
+    {
+     "arquivo": "COTAHIST_A2026.ZIP",
+     "sha256": "3a15b9bb8086ab3b229545bbb42cebb831e81d9d66adcf560e4b84121a99b7c8"
+    }
+   ],
+   "documento_da_quantidade": "ON FRE 160168 v3 2026-08-05 | PN total FRE 160168 v3 2026-08-05 (PNA/PNB da linha estimadas)",
+   "tipo_de_prova": "criterios_a_h + direito: FRE de qualquer data; quantidade pela soma das preferenciais (ressalva)",
+   "listas": [
+    "v2_24_bruta"
+   ],
+   "classes_que_mudam": "ON q=2657920.0 9.89->2.24 passa_a_preco_da_mais_liquida | PNA q=4884050.0 2.24->2.24 mais_liquida | PNB q=174430.0 2.24->2.24 nao_medida"
+  }
+ ]
+}

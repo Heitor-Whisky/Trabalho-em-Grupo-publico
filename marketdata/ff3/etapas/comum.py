@@ -115,6 +115,30 @@ for _p in (DADOS, SAIDA, LOGS):                             # marketdata: fontes
     _p.mkdir(parents=True, exist_ok=True)
 
 
+# v2.25 (decisão d de 07/12/2026, mecanismo A): versões vigentes do FRE/ITR/DFP que os dados abertos não guardam, baixadas do RAD da CVM. A lista fica dentro
+# da versão (fontes/recuperacoes_v225/rad_versoes/lista.csv); os trechos lidos ficam fora do OneDrive. Cada trecho tem sha256 em trechos.csv e o e02 confere o
+# sha antes de ler. marketdata: a pasta dos trechos vem da configuração ("rad_versoes"; no FF3, caminho fixo ou FF3_RAD_VERSOES nos testes leves), e a
+# conferência da coleta (conferencia_coleta.json, sem_quadro_conferidos.csv) vem da pasta da lista, salvo "rad_conferencia" na configuração.
+RAD_VERSOES = Path(_CAM["rad_versoes"]) if _CAM.get("rad_versoes") else None
+RAD_LISTA = FONTES / "recuperacoes_v225" / "rad_versoes" / "lista.csv"
+RAD_VERSOES_TESTE = False
+_RAD_DIR_CONF = Path(_CAM["rad_conferencia"]) if _CAM.get("rad_conferencia") else FONTES / "recuperacoes_v225" / "rad_versoes"
+RAD_CONFERENCIA = _RAD_DIR_CONF / "conferencia_coleta.json"
+RAD_SEM_QUADRO_CONFERIDOS = _RAD_DIR_CONF / "sem_quadro_conferidos.csv"
+# marketdata: as regras da 2.25 ficam atrás de chaves com nome, todas explícitas na configuração ("regras"; ver marketdata/ff3/config.py). Com todas
+# desligadas, a cadeia é a da 2.24. No FF3 2.25, quatro delas vinham de variáveis de ambiente e as demais não tinham chave.
+_R = _CAM["regras"]
+QUANTIDADE_IMPOSSIVEL_CONTRA_FRE = _R["QUANTIDADE_IMPOSSIVEL_CONTRA_FRE"]   # (a) ITR/DFP com quantidade impossível diante do FRE sai antes da triagem
+REGRA_A_DUAS_PASSADAS = _R["REGRA_A_DUAS_PASSADAS"]     # (a) FRE de comparação não descartado por uma 1ª triagem (aprovado, cartão 07/12 20:22 UTC)
+REGRA_A_POTENCIA_BRUTA = _R["REGRA_A_POTENCIA_BRUTA"]   # (a) medições 2 (027707): escala só com razão bruta 10^k ou evento sozinho
+B2_REFERENCIA_ANTES_DA_APROVACAO = _R["B2_REFERENCIA_ANTES_DA_APROVACAO"]   # (b) B2: vizinho seguinte anterior à aprovação do capital não julga o FRE
+B2_VIZINHO_CONCORDANTE = _R["B2_VIZINHO_CONCORDANTE"]   # B2 ajustado: vizinho seguinte que concorda (até 2x) mantém o FRE (cartão 07/12 20:26 UTC)
+VERSOES_RAD = _R["VERSOES_RAD"]                         # (d) mecanismo A: versões vigentes do RAD
+RAD_NA_PRINCIPAL = _R["RAD_NA_PRINCIPAL"]               # versões do RAD também fora da contemporânea (decisão: só nela, cartão 07/12 20:26 UTC)
+CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "REGRA_A_POTENCIA_BRUTA", "B2_REFERENCIA_ANTES_DA_APROVACAO",
+                                    "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD", "RAD_NA_PRINCIPAL")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+
+
 def _na_variante(path, leitura):
     """caminho efetivo: gravação sob a pasta da versão vai para a pasta de saída; leitura usa a cópia da saída quando ela existe. No FF3 isso valia só numa
     variante (a principal gravava na própria pasta da versão); no pacote vale sempre, porque a pasta da versão é só lida."""
