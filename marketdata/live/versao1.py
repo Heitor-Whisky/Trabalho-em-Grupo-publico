@@ -448,8 +448,12 @@ def build(root: Path, runs: dict, controls: Path, allowance: dict, inputs: Path,
     rules = [r for r in catalog["rules"] if str(r["match"]["document_id"]) in set(surviving_ids)]
     control_copies = cloned_rules(rules, new, stored_version)
     receipt["regras_copiadas"] = {"controle": len(control_copies), "de_origem": sorted({r["cloned_from"] for r in control_copies})}
+    from marketdata.utils.paths import localizar_textos
+
+    # every stage configuration read with its paths where the files are now (data/ or versionado/) and written to the work folder: the projection reads these copies
+    stage_settings = {stage["config"]: localizar_textos(json.loads(Path(stage["config"]).read_text("utf8")), root) for config in runs.values() for stage in config["stages"]}
     basic_stage = next(stage for stage in runs["pit"]["stages"] if stage["engine"] == "basic")
-    basic_config = json.loads(Path(basic_stage["config"]).read_text("utf8"))
+    basic_config = stage_settings[basic_stage["config"]]
     stage_configs = {}
     metadata_path = basic_config.get("documentary_metadata_catalog")
     metadata_copies = []
@@ -464,14 +468,13 @@ def build(root: Path, runs: dict, controls: Path, allowance: dict, inputs: Path,
 
             DocumentaryMetadata(target)
             receipt["trocas"][metadata_path] = str(target)
-            for config in runs.values():  # the projection of the new documents reads the copied rules too
-                for stage in config["stages"]:
-                    settings_ = json.loads(Path(stage["config"]).read_text("utf8"))
-                    if settings_.get("documentary_metadata_catalog") == metadata_path:
-                        path = work / "configuracoes" / Path(stage["config"]).name
-                        path.parent.mkdir(parents=True, exist_ok=True)
-                        path.write_text(json.dumps(settings_ | {"documentary_metadata_catalog": str(target)}, ensure_ascii=False), encoding="utf8")
-                        stage_configs[stage["config"]] = str(path)
+    for n, (source, settings_) in enumerate(sorted(stage_settings.items())):  # the projection of the new documents reads the copied metadata rules too
+        if metadata_copies and settings_.get("documentary_metadata_catalog") == metadata_path:
+            settings_ = settings_ | {"documentary_metadata_catalog": str(inputs / METADATA_COPY)}
+        path = work / "configuracoes" / f"{n:02d}_{Path(source).name}"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(settings_, ensure_ascii=False), encoding="utf8")
+        stage_configs[source] = str(path)
     receipt["regras_copiadas"]["metadados"] = len(metadata_copies)
     receipt["catalogo_de_metadados"] = {"lido": metadata_path, "copia": str(inputs / METADATA_COPY) if metadata_copies else None}
     # the version selection of v15.1 on the point-in-time list

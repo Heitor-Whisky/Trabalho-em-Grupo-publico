@@ -322,18 +322,20 @@ def prepare_first_versions(label: str, after: str, root: Optional[Path] = None, 
     if len(released) != RELEASED_FILES:
         raise ValueError(f"accounting_released: {len(released)} arquivos, esperados {RELEASED_FILES}")
     sources = {k: (lambda p: p if p.is_absolute() else run.root / p)(localizar(Path(v), run.root)) for k, v in insumo("rad_versao1").items()}
-    configs = {variant: json.loads(earlier.config(name).read_text("utf8")) for variant, name in (("pit", "run_pit"), ("restated", "run_restated"))}
+    # the earlier run's configurations cite data/ paths that may have moved to versionado/ (PR 78, 13/12/2026): read and rewritten where the files are now
+    configs = {variant: localizar_textos(json.loads(earlier.config(name).read_text("utf8")), run.root) for variant, name in (("pit", "run_pit"), ("restated", "run_restated"))}
     inputs = _new_folders(run, minimum_gb if minimum_gb is not None else MIN_FREE_INCREMENTAL_GB)
     allowance = json.loads(Path(configs["pit"]["comparability_policy"]).read_text("utf8"))["comparison_allowance"]
     companies = sorted({r["company_id"] for r in versao1.records(sources["lista"], sources["indice"], sources["pacotes"])})
     released += _stored_from_vintages(run.root, list(vintages), companies, run.work / "trabalho" / "guardadas")
-    receipt = versao1.build(run.root, configs, _controls(earlier), allowance, inputs, run.work / "trabalho", released, sources["comparadas"],
+    receipt = versao1.build(run.root, configs, localizar(_controls(earlier), run.root), allowance, inputs, run.work / "trabalho", released, sources["comparadas"],
                             sources["lista"], sources["indice"], sources["pacotes"])
     receipt["herdados"] = _carry_inputs(earlier, inputs)
     table = {**receipt.pop("trocas"), str(earlier.work): str(run.work)}
     used = {}
     for path in sorted(earlier.configs.glob("*.json")):
-        (run.configs / path.name).write_text(json.dumps(replace_paths(json.loads(path.read_text("utf8")), table, used), ensure_ascii=False, indent=1), encoding="utf8")
+        config = localizar_textos(json.loads(path.read_text("utf8")), run.root)
+        (run.configs / path.name).write_text(json.dumps(replace_paths(config, table, used), ensure_ascii=False, indent=1), encoding="utf8")
     unread = [path for path in table if not used.get(path)]
     if unread:
         raise ValueError(f"arquivo novo que nenhuma configuração lê: {unread}")
