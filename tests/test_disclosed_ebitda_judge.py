@@ -241,3 +241,12 @@ def test_restated_view_without_dated_rows_leaves_the_disclosed_unchecked(tmp_pat
     a.engine.history_by_origin = {}
     cell = a.result_dda('2023-03-31', False)
     assert cell.value is None and 'disclosed_EBITDA_statement_dates_unknown_in_restated_view' in cell.reasons
+
+
+def test_restated_view_checks_every_row_read_and_passes_when_nothing_is_read(tmp_path):
+    from marketdata.analytics.disclosed_values import older_than_statements
+    cell = DisclosedValues({'schema_version': 1, 'version': 't', 'records': [record(tmp_path, '105')]}).for_period(
+        'C', True, '2023-01-01', '2023-03-31', '2023-05-15', latest_only=True)
+    assert older_than_statements(cell, []).value == 105  # nothing read, nothing to mix
+    assert older_than_statements(cell, [('2023-04-01', 1), None]).value is None  # one origin not found
+    assert older_than_statements(cell, [('2023-05-01', None)]).value is None  # no version: counted as a restatement

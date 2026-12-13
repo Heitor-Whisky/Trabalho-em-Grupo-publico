@@ -124,15 +124,17 @@ def older_than_statements(disclosed,filed):
     filing_version) of the rows read (EBIT, D&A), or None for a row whose origin was not found. A row of a restatement (version above 1)
     filed after the record's available_date means the release and the statements may be on different bases: the disclosed cell becomes
     empty with RESTATED_OLDER_REASON. A first version filed after the release does not count (a release often precedes the DFP by days;
-    independent review of PR 88, N1). Without any dated row the dates cannot be checked and the cell is empty with RESTATED_UNCHECKED_REASON."""
+    independent review of PR 88, N1). A row read whose origin or date is not found makes the cell empty with RESTATED_UNCHECKED_REASON; a
+    row without version counts as a restatement. With nothing read (no EBIT nor D&A with value) there is nothing to mix, and the record stands."""
     if disclosed is None or disclosed.value is None:
         return disclosed
-    known=[(str(f)[:10],int(v or 1)) for f,v in (x for x in filed if x is not None) if f]
+    filed=list(filed)
     reason,extra=None,{}
-    if not known:
-        reason=RESTATED_UNCHECKED_REASON
+    if any(x is None or not x[0] for x in filed):
+        reason=RESTATED_UNCHECKED_REASON  # one row read without a date: the check cannot be done
     else:
-        later=[f for f,v in known if v>1 and f>disclosed.calculation['available_date'][:10]]
+        # a row without version counts as a restatement (the safe side)
+        later=[str(f)[:10] for f,v in filed if (v is None or int(v)>1) and str(f)[:10]>disclosed.calculation['available_date'][:10]]
         if later:
             reason,extra=RESTATED_OLDER_REASON,{'restatement_filed_after_release':max(later)}
     if reason is None:
