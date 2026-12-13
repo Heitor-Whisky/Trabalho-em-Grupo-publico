@@ -58,13 +58,13 @@ def same_trail(c) -> dict:
         raise SystemExit("as colunas da trilha da rodada não são as da linhagem publicada mais calculation_json")
     keys = live_release.document_keys(c.TRAIL, c.DOCUMENTS, Path(read_json(c.RUN_RESTATED)["documents"]))
     companies = pl.scan_parquet(c.LINEAGE).select("company_id").unique().collect()["company_id"].sort().to_list()
-    if companies != pl.scan_parquet(c.TRAIL).select("company_id").unique().collect()["company_id"].sort().to_list():
+    if companies != pl.scan_parquet(c.TRAIL).select("company_id").unique().collect(engine="streaming")["company_id"].sort().to_list():
         raise SystemExit("a trilha da rodada e a linhagem publicada têm companhias diferentes")
     cells, bad = 0, []
     for start in range(0, len(companies), BATCH):
         part = companies[start:start + BATCH]
         a = pl.scan_parquet(c.LINEAGE).filter(pl.col("company_id").is_in(part)).collect().sort(CELL)
-        b = pl.scan_parquet(c.TRAIL).select(columns).filter(pl.col("company_id").is_in(part)).collect()
+        b = pl.scan_parquet(c.TRAIL).select(columns).filter(pl.col("company_id").is_in(part)).collect(engine="streaming")
         if keys:
             bare = pl.col("component_documents").list.eval(pl.element().is_in(list(keys))).list.any()
             fixed = pl.col("component_documents").list.eval(pl.element().replace(keys)).list.unique().list.sort()
@@ -96,7 +96,7 @@ def trail_marks(c, diff: pl.DataFrame, rules: list) -> pl.DataFrame:
     for start in range(0, cells["company_id"].n_unique(), BATCH):  # a trilha por lotes de companhias: calculation_json é grande
         part = cells.filter(pl.col("company_id").is_in(sorted(cells["company_id"].unique().to_list())[start:start + BATCH]))
         text = (pl.scan_parquet(c.TRAIL).filter(pl.col("company_id").is_in(part["company_id"].unique().to_list()) & pl.col("variable").is_in(part["variable"].unique().to_list()))
-                .select("company_id", pl.col("reference_date").cast(pl.String).str.slice(0, 10), "variable", "calculation_json").collect()
+                .select("company_id", pl.col("reference_date").cast(pl.String).str.slice(0, 10), "variable", "calculation_json").collect(engine="streaming")
                 .join(part, on=CELL, how="semi").select(*CELL, pl.col("calculation_json").fill_null("").alias("_texto")))
         out.append(rule_files.lineage_marks(text, rules))
         del text

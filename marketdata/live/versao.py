@@ -53,7 +53,8 @@ BASE_CODE = ("marketdata.services.estimation_preparation", "marketdata.services.
 MARKET_CODE = ("marketdata.live.symbols", "marketdata.live.market", "marketdata.live.market_sources", "marketdata.live.sources")
 # as regras de contrato que o preparo grava nos contratos da pasta da rodada (update.py e concession.py); regras_curadas.json entra também
 RULE_FILES = ("versionado/live/veiculo.json", "versionado/live/identidade_lucro.json", "versionado/live/conflito_rotas.json", "versionado/live/rota_dre.json",
-              "versionado/live/versao_substituida.json", "versionado/live/acumulado_contraditado.json", "versionado/live/capex_obra_concessao.json",
+              "versionado/live/versao_substituida.json", "versionado/live/acumulado_contraditado.json", "versionado/live/conflito_rotas_desempate.json",
+              "versionado/live/capex_obra_concessao.json",
               "versionado/live/regras_curadas.json", "versionado/live/versao1.json")
 PATH_LIKE = re.compile(r"(^([A-Za-z]:)?[/\\])|\\|\.(parquet|csv|json|txt|zip|xlsx|inp|log)$", re.IGNORECASE)
 # na configuração da cadeia, o que é método; o resto (rótulos, pastas, contagens esperadas) muda a cada rodada sem mudar o cálculo

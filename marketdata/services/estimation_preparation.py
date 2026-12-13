@@ -119,7 +119,7 @@ from marketdata.services.research_preparation import table
 from marketdata.utils.code_identity import code_signature
 from marketdata.utils.config_files import load_config_file
 from marketdata.utils.files import begin_output, compute_file_sha256, compute_text_sha256, publish_output
-from marketdata.utils.paths import portable
+from marketdata.utils.paths import localizar, portable
 from marketdata.services.preparation.common import BRIDGE_MONTHS, COMPARABILITY_COLUMNS, GAP_MODES, GROWTH_COLUMNS, GROWTH_DEFAULTS, KEY, KNOWLEDGE_RULES, LIQUIDITY_STEPS, MATURITY_BASES, MATURITY_STEP, RETURN_SOURCES, RETURN_STEPS, TIMING_COLUMNS, _date, _day, _finite, _is_boolean, _scope_column, _scopes, feature_dependencies, lineage_dependencies, needs_formation_mask, return_steps  # noqa: F401
 from marketdata.services.preparation.dictionary import GRETL_NAMES, LABELS, NEW_DICTIONARY, SUFFIX_DICTIONARY, V12_4_LABELS, V13_LABELS, suffix_dictionary_entry  # noqa: F401
 from marketdata.services.preparation.frame import _prior_count, _successor_prior_counts, apply_sector_periods, bridge_rules, formation_known_dates, outside_company_period, predecessor_maturity, prepare_frame, prior_eligible_formations, prior_fiscal_year, return_timing, ttm_bridge_difference  # noqa: F401
@@ -130,7 +130,7 @@ from marketdata.services.preparation.scenarios import FALLBACK_RULES, auto_scena
 
 
 def execute(config_path):
-    config_path=Path(config_path).resolve();cfg=load_config_file(config_path);resolve=lambda p:(config_path.parent/p).resolve()
+    config_path=Path(config_path).resolve();cfg=load_config_file(config_path);resolve=lambda p:localizar((config_path.parent/p).resolve())  # onde o arquivo está (data/ -> versionado/, pasta datada -> versionado/insumos/)
     inputs={k:([resolve(x) for x in v] if isinstance(v,list) else resolve(v)) for k,v in cfg['inputs'].items()}
     files=[p for v in inputs.values() for p in (v if isinstance(v,list) else [v])]
     hashes={portable(p):compute_file_sha256(p) for p in files}  # 12/12/2026: relative to the project, so a manifest names the same file on any machine

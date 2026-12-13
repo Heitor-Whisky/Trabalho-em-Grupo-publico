@@ -15,6 +15,8 @@ The rule, equal for every company, applied after the accepted quarters and befor
   ``dre_single_route_exception_accumulated_route_by_rule``, and does not restrict the choice of the other accounts: the break touches that
   account only, and on the rodada4 trail taking the whole row to the accumulated route changed net income in 70 of 151 rows (004448
   2025-06: -4.33 billion, which the documents support, to -0.42 billion);
+- a value the later document gave to the sum of the accepted quarters (route conflict in the restated view, decision of 13/12/2026) stays on
+  S, marked ``dre_single_route_exception_quarter_sum_by_next_document``, does not restrict the others, and its followers go to S with it;
 - an account with a value from one of the four routes and no valid candidate on any of them does not restrict the choice and is alone NA,
   with the cause ``dre_account_without_valid_route``;
 - ``companions`` (discontinued operations) restrict the choice only when they have a valid route (empty everywhere counts as zero);
@@ -43,6 +45,9 @@ CAUSE_FOLLOWER = 'dre_follower_without_value_on_leader_route'
 CAUSES = (CAUSE_NO_ROUTE, CAUSE_EMPTY, CAUSE_FOLLOWER)
 WARNING = 'dre_single_route_changed_route'
 EXCEPTION = 'dre_single_route_exception_accumulated_route_by_rule'
+# the cell the later document gave to the sum of the accepted quarters (decision of 13/12/2026; review of PR 91, A1) stays on it, like the
+# accumulated route by rule: it does not restrict the other accounts, and its followers go with it to S
+EXCEPTION_SUM = 'dre_single_route_exception_quarter_sum_by_next_document'
 DEFAULT = {'accounts': ['revenue_ttm', 'ebit_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'net_income_total_ttm'],
            'companions': ['discontinued_profit_ttm'], 'followers': {'net_income_owners_ttm': 'net_income_total_ttm', 'round7__revenue_ttm': 'revenue_ttm', 'round7__ebit_ttm': 'ebit_ttm'},
            'identity': ['net_income_total_ttm', 'profit_before_tax_ttm', 'income_tax_ttm', 'discontinued_profit_ttm'],
@@ -131,7 +136,10 @@ def apply(company, end, group, settings, contract_version):
     by_rule = {n for n, r in rows.items() if r.get('value') is not None and r.get('formula') in profit_identity.ACCUMULATED_FORMULAS}
     for name in sorted(by_rule):
         rows[name]['calculation_warnings'] = sorted(set(rows[name].get('calculation_warnings') or []) | {EXCEPTION})
-    fixed |= by_rule
+    by_sum = {n for n, r in rows.items() if profit_identity.by_next_document(r)}
+    for name in sorted(by_sum):
+        rows[name]['calculation_warnings'] = sorted(set(rows[name].get('calculation_warnings') or []) | {EXCEPTION_SUM})
+    fixed |= by_rule | by_sum
     empty = [n for n in settings['accounts'] if n not in fixed and not options[n] and rows[n].get('value') is not None]
     binding = [n for n in names if n not in fixed and options[n]]
     with_value = [n for n in names if n not in fixed and rows[n].get('value') is not None]
@@ -195,15 +203,15 @@ def apply(company, end, group, settings, contract_version):
             record(rows[name], previous)
     for follower, leader in settings['followers'].items():
         row = group[follower]
-        if leader in fixed - by_rule:
+        if leader in fixed - by_rule - by_sum:
             continue  # the leader's value is a person's: the follower is not on a route of the rule
-        route = 'A' if leader in by_rule else leader_route.get(leader)
+        route = 'A' if leader in by_rule else 'S' if leader in by_sum else leader_route.get(leader)
         if route is not None and profit_identity.current_route(row, end) == route and row.get('value') is not None:
             continue
         own = _candidates(row, end).get(route) if route is not None else None
         previous = row.get('value')
         if own is not None:
-            _switch(row, own[0], own[1], route, (chosen[1] if chosen and leader not in by_rule else None) or (rows[leader] if route != 'S' else None), info)
+            _switch(row, own[0], own[1], route, (chosen[1] if chosen and leader not in by_rule | by_sum else None) or (rows[leader] if route != 'S' else None), info)
         elif previous is not None:
             _empty(row, CAUSE_FOLLOWER, {**info, 'follower': 'no_valid_value_on_leader_route' if route is not None else 'leader_without_route'})
         record(row, previous)

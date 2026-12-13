@@ -35,6 +35,8 @@ profit_identity_family, the rule of versionado/live/identidade_lucro.json when i
 and, under route_conflict_accumulated, the rule of versionado/live/conflito_rotas.json: a TTM whose accumulated route and quarter sum disagree takes the
 accumulated route instead of the sum of the accepted quarters (decision of 08/12/2026), and, under dre_single_route, the rule of
 versionado/live/rota_dre.json: one twelve-month route for the whole income statement, which replaces the rule of the four profit TTMs (decisions of 08/12/2026).
+Only the restated contract carries, under route_conflict_next_document, the witnesses of versionado/live/conflito_rotas_desempate.json
+(marketdata/live/next_document.py): in that conflict the side an independent later document confirms holds; without it, the accumulated route (decision of 13/12/2026).
 
 --safra makes a real update: the inputs of the earlier run plus the new documents of a dated vintage (marketdata/live/vintage.py), with the restated cutoff at the day of the download.
 
@@ -356,7 +358,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     ``dictionary`` puts another dictionary of the current stage in place of the v17 one (v10d), in every configuration that reads it: a change shared by all companies, so the run is whole.
     The rule of the concession works in the contract asset (versionado/live/capex_obra_concessao.json, marketdata/live/concession.py), when the file exists, is written as the key
     capex_concession_works of a copy of the dictionary of the current stage (the given one, or that of v17), with a version of its own, in the inputs; ``v17_contracts`` leaves it off.
-    The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict, income statement route, superseded version, contradicted year to date) are written to the contracts together with the
+    The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict, income statement route, superseded version, contradicted year to date, later document of the route conflict) are written to the contracts together with the
     revenue breaks. Without ``revenue_breaks`` the contracts are those of v17 and those rules are off: the preparation stops unless ``v17_contracts`` says so
     (the replay against v17), so a whole run never leaves them out in silence (audit of 08/12/2026, finding 2)."""
     run = Run(label, Path(root or project_root()))
@@ -577,6 +579,7 @@ def _route_conflict_settings(root: Path) -> Optional[dict]:
 DRE_ROUTE = Path("versionado/live/rota_dre.json")
 SUPERSEDED = Path("versionado/live/versao_substituida.json")  # marketdata/live/superseded.py: accepted quarters and a version superseded by the cutoff
 ACCUMULATED = Path("versionado/live/acumulado_contraditado.json")  # marketdata/live/accumulated.py: the ITR's year to date its own document contradicts
+NEXT_DOCUMENT = Path("versionado/live/conflito_rotas_desempate.json")  # marketdata/live/next_document.py: the later document decides the route conflict
 
 
 def _curated_rules(root: Path) -> list:
@@ -606,7 +609,7 @@ def _dre_route_settings(root: Path) -> Optional[dict]:
 
 
 VEHICLE = Path("versionado/live/veiculo.json")
-CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT, DRE_ROUTE, SUPERSEDED, ACCUMULATED)  # written to the contracts by _revenue_breaks, with the revenue breaks
+CONTRACT_RULES = (VEHICLE, PROFIT_IDENTITY, ROUTE_CONFLICT, DRE_ROUTE, SUPERSEDED, ACCUMULATED, NEXT_DOCUMENT)  # written to the contracts by _revenue_breaks, with the revenue breaks
 
 
 def _vehicle_settings(root: Path) -> Optional[dict]:
@@ -632,7 +635,7 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
 
     ``tables`` are the account tables the engine reads, in both views, and ``restated_documents`` the restated list of documents; by default those
     of the run (v17 base tables and v16 lists, through ``table``). A vintage gives its own."""
-    from marketdata.live import accumulated, breaks, curation, superseded
+    from marketdata.live import accumulated, breaks, curation, next_document, superseded
 
     def source(path: Path) -> Path:
         return Path(table.get(str(path), str(path)))
@@ -648,6 +651,9 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
 
     accumulated_rule = accumulated.settings(run.root)
     superseded_rule = superseded.settings(run.root)
+    next_rule = next_document.settings(run.root)
+    if next_rule is not None and (accumulated_rule is None or _route_conflict_settings(run.root) is None):
+        raise ValueError(f"{NEXT_DOCUMENT}: o desempate pelo documento seguinte pede {ACCUMULATED} (as linhas do ITR) e {ROUTE_CONFLICT} (o conflito que ele decide)")
     reread = bool(superseded_rule and superseded_rule.get("reread_in_force"))  # the rows of each version, by canonical_id
     accounts = pl.read_parquet(accounts or source(run.anchor("current_candidate_accounts_v17.parquet")), columns=curation.ACCOUNT_COLUMNS)
     documents = pl.read_parquet(documents or source(run.root / DOCUMENTS), columns=["document_id", "company_id", "document_type", "reference_date", "filing_version"]
@@ -723,6 +729,16 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                                                    & ~pl.col("document_key").is_in(dva["document_key"].implode())).height
             first_quarter.write_csv(inputs / "primeiros_trimestres_contraditados.csv")
         accumulated_guard = accumulated.guard(contradicted, accumulated_rule, first_quarter)
+    next_guard = None
+    if next_rule is not None:
+        # the witnesses of the route conflict (decision of 13/12/2026): every version of the next ITR, from the ITR rows the guard above reads, and the
+        # rows of every document of the same windows that some of them contradict
+        windows = next_document.witnesses(itr, documents, accumulated_rule)
+        next_rows = next_document.candidate_rows(itr_tables, windows, accumulated_rule["statements"], curated_rows)
+        next_guard = next_document.guard(next_rows, windows, next_rule, documents)
+        if next_rule.get("only_original_annual"):
+            next_guard["original_annual"] = next_document.original_annuals(itr_tables, next_rows, next_guard["rows"], documents,
+                                                                           accumulated_rule["statements"])
     # the version follows the list, not the run: two runs with the same breaks write the same contracts
     exceptions = breaks.overrides(run.root)
     version = "quebras-receita-" + hashlib.sha256((found.select("company_id", "consolidated", "reference_date").write_csv()
@@ -756,6 +772,10 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                            (json.loads(d) or [None, "sem_dva"])[1] for d in first_quarter["desempate_dva"]).items())),
                            # the account tables of the run may not bring the DVA accounts (rodada4: no 7.08, conference P6b of 11/12/2026): said, not silent
                            "linhas_da_dva": dva_count, "pares_sem_dva_na_fonte": dva_missing})}})},
+               "desempate_documento_seguinte": None if next_guard is None else {
+                   "janelas_com_testemunha": windows.height, "linhas_das_janelas": next_rows.height, "linhas_com_testemunha_que_discorda": len(next_guard["rows"]),
+                   "listas": len(next_guard["lists"]), "documentos": len(next_guard["documents"]), "visoes": next_guard["views"],
+                   "anuais_originais": None if "original_annual" not in next_guard else len(next_guard["original_annual"])},
                "contratos": {}}
     for name in CONTRACTS:
         for view, target in (("pit", inputs / name), ("reapresentado", inputs / _restated_name(name))):
@@ -779,13 +799,17 @@ def _revenue_breaks(run: Run, table: dict, cut: list, inputs: Path, accounts: Op
                 contract["accepted_quarters"]["superseded_version_guard"] = superseded_guard
             if accumulated_guard is not None:
                 contract["accepted_quarters"]["accumulated_contradiction_guard"] = accumulated_guard
+            following = next_guard if next_guard is not None and view in next_guard["views"] else None
+            if following is not None:
+                contract["accepted_quarters"]["route_conflict_next_document"] = following  # only the restated view (13/12/2026)
             target.write_text(json.dumps(contract, ensure_ascii=False, indent=1), encoding="utf8")
             receipt["contratos"][target.name] = {"variaveis": list(declared), "entradas": len(contract["accepted_quarters"]["presentation_break_guard"]["breaks"]),
                                                  "veiculo": (contract.get("vehicle_prior_year_stock") or {}).get("version"),
                                                  "identidade_lucro": (identity or {}).get("version"),
                                                  "conflito_rotas": (conflict or {}).get("version"), "rota_dre": (dre or {}).get("version"),
                                                  "versao_substituida": (superseded_guard or {}).get("version"),
-                                                 "acumulado_contraditado": (accumulated_guard or {}).get("version"), "sha256": compute_file_sha256(target)}
+                                                 "acumulado_contraditado": (accumulated_guard or {}).get("version"),
+                                                 "conflito_rotas_desempate": (following or {}).get("version"), "sha256": compute_file_sha256(target)}
         if register:
             table[str(run.anchor(name))] = str(inputs / name)
             cut.append(str(run.anchor(name)))
