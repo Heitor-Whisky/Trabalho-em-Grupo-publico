@@ -57,7 +57,11 @@ Na GOL, "documento só de 02/03/2026" é o FRE 2025 v11, a única versão que fi
 
 Nenhuma chave das propostas já está no registro.
 
-## Decisão pendente: GOL em 2025-06 (`decisao_gol_2025_06_e8.csv`)
+## GOL em 2025-06: decidido (`decisao_gol_2025_06_e8.csv` fica só como registro da medição)
+
+**Decisão do pesquisador de 13/12/2026, 23:26 UTC (cartão "Contar desde a entrega").** No mês cujo preço é de antes da entrega das ações novas ao mercado, vale a quantidade antiga. A regra A (desde o ato) vale a partir da entrega. A GOL 2025-06 fica como está (R$ 455 mi), e a linha de `decisao_gol_2025_06_e8.csv` não vai ao registro. As linhas de 2025-07 a 10 esperam a E9f: qual tabela é a linha-base e qual o preço da ON. A varredura da regra nas outras linhas é a E9e.
+
+### A medição que levou à decisão
 
 O valor de R$ 1,3 trilhão de 2025-06 é a quantidade nova vezes um preço de antes da entrega das ações novas. Os números do mercado mostram isso:
 
