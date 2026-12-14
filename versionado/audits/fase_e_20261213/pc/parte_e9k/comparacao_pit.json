@@ -1,0 +1,1219 @@
+{
+ "visao": "pit",
+ "estados": [
+  "A",
+  "B",
+  "C",
+  "Cp"
+ ],
+ "celulas": {
+  "A": 243952,
+  "B": 243952,
+  "C": 243952,
+  "Cp": 243952
+ },
+ "fonte": {
+  "A": "analytical_long.parquet",
+  "B": "analytical_long.parquet",
+  "C": "analytical_long.parquet",
+  "Cp": "analytical_long.parquet"
+ },
+ "A_para_B": {
+  "mudam": 344,
+  "citam_bloco": 344,
+  "fora": 0,
+  "por_variavel": {
+   "ebit_ttm_yoy": 20,
+   "net_income_total_ttm_yoy": 20,
+   "ebit_ttm_prior_year_at_current_cutoff": 14,
+   "net_income_total_ttm_prior_year_at_current_cutoff": 13,
+   "revenue_ttm_yoy": 10,
+   "revenue_quarter_same_doc_prior_year": 8,
+   "ebit_quarter_same_doc_prior_year": 8,
+   "cfo_ttm_yoy": 8,
+   "ebit_quarter_yoy_same_doc": 8,
+   "revenue_quarter_yoy_same_doc": 8,
+   "net_income_owners_ttm_prior_year_at_current_cutoff": 8,
+   "net_income_total_quarter_same_doc_prior_year": 8,
+   "net_income_total_quarter_yoy_same_doc": 8,
+   "revenue_ttm_prior_year_at_current_cutoff": 7,
+   "cfo_ttm_prior_year_at_current_cutoff": 6,
+   "ebitda_estimated_ttm": 6,
+   "net_debt_ebitda": 6,
+   "net_debt_ebitda_estimated_identified": 6,
+   "ebitda_margin_estimated": 6,
+   "ebitda_margin": 6,
+   "net_debt_ebitda_estimated_with_leases": 6,
+   "net_debt_ebitda_estimated_without_leases": 6,
+   "net_debt_ebitda_without_leases": 6,
+   "net_debt_ebitda_with_leases": 6,
+   "ebitda_ttm": 6,
+   "ebitda": 6,
+   "net_debt_ebitda_identified": 6,
+   "dda_income_ttm": 4,
+   "dda_estimated_ttm": 4,
+   "roic_research": 4,
+   "dda_dva_ttm": 3,
+   "ebit_ytd_yoy_same_doc": 3,
+   "roic_proxy": 3,
+   "ebit_ytd_same_doc_prior_year": 3,
+   "net_income_total_ytd_yoy_same_doc": 3,
+   "nopat_proxy": 3,
+   "roa_ttm": 3,
+   "roic": 3,
+   "income_tax_ttm": 3,
+   "tax_rate_proxy": 3,
+   "research_tax_rate": 3,
+   "roe_total_ttm": 3,
+   "revenue_ytd_same_doc_prior_year": 3,
+   "dda_dfc_candidate_ttm": 3,
+   "net_income_total_ytd_same_doc_prior_year": 3,
+   "revenue_ytd_yoy_same_doc": 3,
+   "nopat_research": 3,
+   "asset_turnover_ttm": 3,
+   "cfo_assets_ttm": 3,
+   "discontinued_profit_ttm": 2,
+   "cfo_ttm": 2,
+   "cfo_ytd_same_doc_prior_year": 2,
+   "ebit_margin_ttm": 2,
+   "round7__cfo_ttm": 2,
+   "nopat": 2,
+   "net_income_total_ttm": 2,
+   "revenue_ttm": 2,
+   "cfo_ytd_yoy_same_doc": 2,
+   "profit_before_tax_ttm": 2,
+   "ebit_ttm": 2,
+   "round7__ebit_ttm": 2,
+   "fcf_ttm": 2,
+   "net_margin_ttm": 2,
+   "fcf": 2,
+   "round7__revenue_ttm": 2,
+   "capex_ttm": 1,
+   "invested_capital_average": 1,
+   "capex_extended_ttm": 1,
+   "invested_capital_prior_year": 1,
+   "equity_noncontrolling_gate_prior_year_at_current_cutoff": 1,
+   "equity_total_average": 1,
+   "capex": 1,
+   "net_income_owners_ttm": 1,
+   "equity_controlling_prior_year_at_current_cutoff": 1,
+   "equity_noncontrolling_gate_average": 1,
+   "assets_average": 1,
+   "equity_noncontrolling_prior_year_at_current_cutoff": 1,
+   "invested_capital_research_average": 1,
+   "assets_prior_year_at_current_cutoff": 1,
+   "equity_noncontrolling_average": 1,
+   "equity_total_prior_year_at_current_cutoff": 1,
+   "equity_controlling_average": 1
+  },
+  "por_companhia": {
+   "BR_CVM_024929": 71,
+   "BR_CVM_011207": 57,
+   "BR_CVM_020540": 38,
+   "BR_CVM_003190": 35,
+   "BR_CVM_025640": 34,
+   "BR_CVM_013854": 26,
+   "BR_CVM_004774": 24,
+   "BR_CVM_020184": 20,
+   "BR_CVM_001686": 15,
+   "BR_CVM_022128": 14,
+   "BR_CVM_011215": 10
+  },
+  "vira_na": 86,
+  "sai_de_na": 22,
+  "valor_muda": 1,
+  "antes_da_data_da_regra_pelo_knowledge_date": 30,
+  "antes_da_data_da_regra": 13,
+  "casos": {
+   "020540_2011_12": [
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_prior_year",
+     0.0,
+     null,
+     "unavailable_mapping_or_source"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_average",
+     null,
+     null,
+     "unavailable_mapping_or_source"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roic",
+     null,
+     null,
+     "unavailable_mapping_or_source"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roic_proxy",
+     null,
+     null,
+     "unavailable_mapping_or_source"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_research_average",
+     null,
+     null,
+     "unavailable_mapping_or_source"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roic_research",
+     null,
+     null,
+     "unavailable_mapping_or_source"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ttm_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ytd_same_doc_prior_year",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ttm_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ytd_same_doc_prior_year",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ttm_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ytd_same_doc_prior_year",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_owners_ttm_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ttm_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ytd_same_doc_prior_year",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "assets_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "assets_average",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_total_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_total_average",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_noncontrolling_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_noncontrolling_average",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_controlling_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_controlling_average",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_noncontrolling_gate_average",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roa_ttm",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "asset_turnover_ttm",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roe_total_ttm",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_assets_ttm",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ytd_yoy_same_doc",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ytd_yoy_same_doc",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ytd_yoy_same_doc",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ytd_yoy_same_doc",
+     null,
+     null,
+     "unavailable"
+    ]
+   ],
+   "003190": [
+    [
+     "2014-06-30",
+     30
+    ],
+    [
+     "2015-03-31",
+     4
+    ],
+    [
+     "2015-06-30",
+     1
+    ]
+   ]
+  }
+ },
+ "B_para_C": {
+  "mudam": 139,
+  "citam_bloco": 139,
+  "fora": 0,
+  "por_variavel": {
+   "ebit_ttm_prior_year_at_current_cutoff": 9,
+   "net_income_total_ttm_prior_year_at_current_cutoff": 7,
+   "net_income_owners_ttm_prior_year_at_current_cutoff": 6,
+   "ebit_ttm_yoy": 6,
+   "cfo_ttm_prior_year_at_current_cutoff": 4,
+   "net_income_total_ttm_yoy": 4,
+   "revenue_ttm_yoy": 4,
+   "net_debt_ebitda_without_leases": 3,
+   "ebitda": 3,
+   "ebitda_ttm": 3,
+   "roic_research": 3,
+   "cfo_ttm_yoy": 3,
+   "net_debt_ebitda": 3,
+   "net_debt_ebitda_identified": 3,
+   "roic": 3,
+   "ebitda_estimated_ttm": 3,
+   "net_debt_ebitda_estimated_identified": 3,
+   "net_debt_ebitda_estimated_without_leases": 3,
+   "roic_proxy": 3,
+   "revenue_ttm_prior_year_at_current_cutoff": 3,
+   "net_debt_ebitda_with_leases": 3,
+   "ebitda_margin_estimated": 3,
+   "net_debt_ebitda_estimated_with_leases": 3,
+   "ebitda_margin": 3,
+   "nopat": 2,
+   "roa_ttm": 2,
+   "nopat_proxy": 2,
+   "research_tax_rate": 2,
+   "asset_turnover_ttm": 2,
+   "cfo_assets_ttm": 2,
+   "dda_dva_ttm": 2,
+   "nopat_research": 2,
+   "roe_total_ttm": 2,
+   "tax_rate_proxy": 2,
+   "dda_estimated_ttm": 2,
+   "dda_income_ttm": 2,
+   "net_margin_ttm": 1,
+   "equity_total_average": 1,
+   "invested_capital_average": 1,
+   "round7__revenue_ttm": 1,
+   "equity_controlling_prior_year_at_current_cutoff": 1,
+   "assets_prior_year_at_current_cutoff": 1,
+   "dda_dfc_candidate_ttm": 1,
+   "equity_controlling_average": 1,
+   "round7__cfo_ttm": 1,
+   "round7__ebit_ttm": 1,
+   "invested_capital_prior_year": 1,
+   "ebit_ttm": 1,
+   "equity_noncontrolling_prior_year_at_current_cutoff": 1,
+   "invested_capital_research_average": 1,
+   "equity_noncontrolling_average": 1,
+   "cfo_ttm": 1,
+   "equity_noncontrolling_gate_prior_year_at_current_cutoff": 1,
+   "ebit_margin_ttm": 1,
+   "profit_before_tax_ttm": 1,
+   "revenue_ttm": 1,
+   "equity_total_prior_year_at_current_cutoff": 1,
+   "equity_noncontrolling_gate_average": 1,
+   "net_income_total_ttm": 1,
+   "assets_average": 1
+  },
+  "por_companhia": {
+   "BR_CVM_011207": 43,
+   "BR_CVM_020540": 30,
+   "BR_CVM_024929": 23,
+   "BR_CVM_025640": 22,
+   "BR_CVM_013854": 6,
+   "BR_CVM_020184": 6,
+   "BR_CVM_011215": 4,
+   "BR_CVM_004774": 3,
+   "BR_CVM_022128": 2
+  },
+  "vira_na": 0,
+  "sai_de_na": 45,
+  "valor_muda": 4,
+  "antes_da_data_da_regra_pelo_knowledge_date": 0,
+  "antes_da_data_da_regra": 0,
+  "casos": {
+   "020540_2011_12": [
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_prior_year",
+     null,
+     1119512000.0,
+     "principal"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_average",
+     null,
+     2873416000.0,
+     "principal"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roic",
+     null,
+     null,
+     "unavailable_mapping_or_source"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roic_proxy",
+     null,
+     null,
+     "unavailable_mapping_or_source"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_research_average",
+     null,
+     2873416000.0,
+     "principal"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roic_research",
+     null,
+     null,
+     "restricted_quality_or_temporal"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ttm_prior_year_at_current_cutoff",
+     null,
+     104167000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ttm_prior_year_at_current_cutoff",
+     null,
+     -10364000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ttm_prior_year_at_current_cutoff",
+     null,
+     -15713000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_owners_ttm_prior_year_at_current_cutoff",
+     null,
+     -15713000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ttm_prior_year_at_current_cutoff",
+     null,
+     2233000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "assets_prior_year_at_current_cutoff",
+     null,
+     1496106000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "assets_average",
+     null,
+     4020820000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_total_prior_year_at_current_cutoff",
+     null,
+     882611000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_total_average",
+     null,
+     2084775500.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_noncontrolling_prior_year_at_current_cutoff",
+     null,
+     0.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_noncontrolling_average",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_controlling_prior_year_at_current_cutoff",
+     null,
+     882611000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_controlling_average",
+     null,
+     2084775500.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_noncontrolling_gate_prior_year_at_current_cutoff",
+     null,
+     0.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_noncontrolling_gate_average",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roa_ttm",
+     null,
+     0.01764242119766615,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "asset_turnover_ttm",
+     null,
+     0.042741032923632495,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roe_total_ttm",
+     null,
+     0.03402620569936667,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_assets_ttm",
+     null,
+     0.018369636044388956,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ]
+   ],
+   "003190": []
+  }
+ },
+ "A_para_C": {
+  "mudam": 297,
+  "citam_bloco": 297,
+  "fora": 0,
+  "por_variavel": {
+   "net_income_total_ttm_yoy": 21,
+   "ebit_ttm_yoy": 20,
+   "net_income_total_ttm_prior_year_at_current_cutoff": 13,
+   "ebit_ttm_prior_year_at_current_cutoff": 13,
+   "revenue_ttm_yoy": 10,
+   "net_income_total_quarter_yoy_same_doc": 8,
+   "cfo_ttm_yoy": 8,
+   "ebit_quarter_yoy_same_doc": 8,
+   "revenue_quarter_same_doc_prior_year": 8,
+   "net_income_total_quarter_same_doc_prior_year": 8,
+   "revenue_quarter_yoy_same_doc": 8,
+   "ebit_quarter_same_doc_prior_year": 8,
+   "net_income_owners_ttm_prior_year_at_current_cutoff": 7,
+   "revenue_ttm_prior_year_at_current_cutoff": 7,
+   "net_debt_ebitda_estimated_identified": 5,
+   "net_debt_ebitda_identified": 5,
+   "ebitda_margin": 5,
+   "ebitda": 5,
+   "net_debt_ebitda_without_leases": 5,
+   "net_debt_ebitda_with_leases": 5,
+   "cfo_ttm_prior_year_at_current_cutoff": 5,
+   "ebitda_ttm": 5,
+   "ebitda_margin_estimated": 5,
+   "ebitda_estimated_ttm": 5,
+   "net_debt_ebitda": 5,
+   "net_debt_ebitda_estimated_without_leases": 5,
+   "net_debt_ebitda_estimated_with_leases": 5,
+   "dda_estimated_ttm": 4,
+   "dda_income_ttm": 4,
+   "revenue_ytd_same_doc_prior_year": 3,
+   "ebit_ytd_yoy_same_doc": 3,
+   "dda_dfc_candidate_ttm": 3,
+   "net_income_total_ytd_same_doc_prior_year": 3,
+   "net_income_total_ytd_yoy_same_doc": 3,
+   "ebit_ytd_same_doc_prior_year": 3,
+   "revenue_ytd_yoy_same_doc": 3,
+   "dda_dva_ttm": 3,
+   "cfo_assets_ttm": 3,
+   "income_tax_ttm": 3,
+   "fcf_ttm": 2,
+   "round7__cfo_ttm": 2,
+   "cfo_ytd_same_doc_prior_year": 2,
+   "roa_ttm": 2,
+   "discontinued_profit_ttm": 2,
+   "asset_turnover_ttm": 2,
+   "cfo_ytd_yoy_same_doc": 2,
+   "roe_total_ttm": 2,
+   "cfo_ttm": 2,
+   "fcf": 2,
+   "roic_research": 2,
+   "invested_capital_research_average": 1,
+   "research_tax_rate": 1,
+   "tax_rate_proxy": 1,
+   "assets_prior_year_at_current_cutoff": 1,
+   "equity_total_prior_year_at_current_cutoff": 1,
+   "round7__ebit_ttm": 1,
+   "equity_total_average": 1,
+   "round7__revenue_ttm": 1,
+   "net_margin_ttm": 1,
+   "capex_extended_ttm": 1,
+   "invested_capital_average": 1,
+   "equity_controlling_average": 1,
+   "net_income_total_ttm": 1,
+   "profit_before_tax_ttm": 1,
+   "invested_capital_prior_year": 1,
+   "revenue_ttm": 1,
+   "ebit_margin_ttm": 1,
+   "equity_controlling_prior_year_at_current_cutoff": 1,
+   "assets_average": 1,
+   "ebit_ttm": 1,
+   "net_income_owners_ttm": 1,
+   "capex": 1,
+   "capex_ttm": 1,
+   "nopat_proxy": 1,
+   "nopat_research": 1
+  },
+  "por_companhia": {
+   "BR_CVM_024929": 71,
+   "BR_CVM_003190": 35,
+   "BR_CVM_025640": 34,
+   "BR_CVM_020540": 31,
+   "BR_CVM_013854": 26,
+   "BR_CVM_004774": 23,
+   "BR_CVM_020184": 20,
+   "BR_CVM_011207": 17,
+   "BR_CVM_001686": 15,
+   "BR_CVM_022128": 13,
+   "BR_CVM_011215": 12
+  },
+  "vira_na": 55,
+  "sai_de_na": 36,
+  "valor_muda": 9,
+  "antes_da_data_da_regra_pelo_knowledge_date": 30,
+  "antes_da_data_da_regra": 13,
+  "na_documented_window_not_reported_em_C": 81,
+  "casos": {
+   "020540_2011_12": [
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_prior_year",
+     0.0,
+     1119512000.0,
+     "principal"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_average",
+     null,
+     2873416000.0,
+     "principal"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "invested_capital_research_average",
+     null,
+     2873416000.0,
+     "principal"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roic_research",
+     null,
+     null,
+     "restricted_quality_or_temporal"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ttm_prior_year_at_current_cutoff",
+     0.0,
+     104167000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ytd_same_doc_prior_year",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ttm_prior_year_at_current_cutoff",
+     0.0,
+     -10364000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ytd_same_doc_prior_year",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ttm_prior_year_at_current_cutoff",
+     0.0,
+     -15713000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ytd_same_doc_prior_year",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_owners_ttm_prior_year_at_current_cutoff",
+     0.0,
+     -15713000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ttm_prior_year_at_current_cutoff",
+     0.0,
+     2233000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ytd_same_doc_prior_year",
+     0.0,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "assets_prior_year_at_current_cutoff",
+     0.0,
+     1496106000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "assets_average",
+     null,
+     4020820000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_total_prior_year_at_current_cutoff",
+     0.0,
+     882611000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_total_average",
+     null,
+     2084775500.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_controlling_prior_year_at_current_cutoff",
+     0.0,
+     882611000.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "equity_controlling_average",
+     null,
+     2084775500.0,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roa_ttm",
+     null,
+     0.01764242119766615,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "asset_turnover_ttm",
+     null,
+     0.042741032923632495,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "roe_total_ttm",
+     null,
+     0.03402620569936667,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_assets_ttm",
+     null,
+     0.018369636044388956,
+     "available"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ttm_yoy",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "revenue_ytd_yoy_same_doc",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "ebit_ytd_yoy_same_doc",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "net_income_total_ytd_yoy_same_doc",
+     null,
+     null,
+     "unavailable"
+    ],
+    [
+     "BR_CVM_020540",
+     "2011-12-31",
+     "cfo_ytd_yoy_same_doc",
+     null,
+     null,
+     "unavailable"
+    ]
+   ],
+   "003190": [
+    [
+     "2014-06-30",
+     30
+    ],
+    [
+     "2015-03-31",
+     4
+    ],
+    [
+     "2015-06-30",
+     1
+    ]
+   ]
+  }
+ },
+ "Cp_para_C": {
+  "mudam": 92,
+  "citam_bloco": 92,
+  "fora": 0,
+  "por_variavel": {
+   "ebitda": 3,
+   "net_debt_ebitda_estimated_without_leases": 3,
+   "net_debt_ebitda": 3,
+   "net_debt_ebitda_identified": 3,
+   "roic": 3,
+   "net_debt_ebitda_without_leases": 3,
+   "roic_research": 3,
+   "ebitda_estimated_ttm": 3,
+   "ebitda_margin_estimated": 3,
+   "net_debt_ebitda_estimated_with_leases": 3,
+   "net_debt_ebitda_with_leases": 3,
+   "roic_proxy": 3,
+   "ebitda_margin": 3,
+   "ebitda_ttm": 3,
+   "net_debt_ebitda_estimated_identified": 3,
+   "profit_before_tax_ttm": 2,
+   "cfo_ttm_prior_year_at_current_cutoff": 2,
+   "research_tax_rate": 2,
+   "revenue_ttm": 2,
+   "dda_dva_ttm": 2,
+   "dda_estimated_ttm": 2,
+   "nopat_research": 2,
+   "nopat_proxy": 2,
+   "tax_rate_proxy": 2,
+   "income_tax_ttm": 2,
+   "nopat": 2,
+   "dda_income_ttm": 2,
+   "discontinued_profit_ttm": 2,
+   "ebit_ttm": 2,
+   "revenue_ttm_yoy": 1,
+   "cfo_ttm": 1,
+   "round7__revenue_ttm": 1,
+   "ebit_ttm_yoy": 1,
+   "invested_capital_average": 1,
+   "round7__ebit_ttm": 1,
+   "ebit_margin_ttm": 1,
+   "cfo_assets_ttm": 1,
+   "net_margin_ttm": 1,
+   "net_income_owners_ttm_prior_year_at_current_cutoff": 1,
+   "invested_capital_prior_year": 1,
+   "cfo_ttm_yoy": 1,
+   "dda_dfc_candidate_ttm": 1,
+   "revenue_ttm_prior_year_at_current_cutoff": 1,
+   "ebit_ttm_prior_year_at_current_cutoff": 1,
+   "asset_turnover_ttm": 1,
+   "invested_capital_research_average": 1,
+   "net_income_total_ttm_prior_year_at_current_cutoff": 1,
+   "net_income_total_ttm_yoy": 1
+  },
+  "por_companhia": {
+   "BR_CVM_011207": 43,
+   "BR_CVM_024929": 18,
+   "BR_CVM_020540": 16,
+   "BR_CVM_025640": 15
+  },
+  "vira_na": 0,
+  "sai_de_na": 21,
+  "valor_muda": 0,
+  "antes_da_data_da_regra_pelo_knowledge_date": 0,
+  "antes_da_data_da_regra": 0
+ },
+ "substituicoes_C": {
+  "nos": 1195,
+  "sem_conta_achada": 0,
+  "pares_de_outra_conta_no_mesmo_no": 0,
+  "celulas_sem_par_da_mesma_conta": 0,
+  "exemplos_sem_par": [],
+  "celulas_com_substituicao": 519,
+  "celulas_sem_no_lido": 0,
+  "exemplos_sem_no": [],
+  "celulas_com_outro_documento": 60,
+  "celulas_com_proprio_periodo": 459,
+  "celulas_outro_documento_valor_diferente_do_proprio": 0,
+  "maior_diferenca": null,
+  "celulas_outro_documento_sem_proprio_no_corte": 0,
+  "celulas_zero_de_outro_documento": 10,
+  "celulas_zero_do_proprio_periodo_N1": 176,
+  "trocas_distintas": 89,
+  "trocas_distintas_outro_documento": 24,
+  "por_documento_que_ficou": {
+   "BR_CVM_020540|ITR|2011-06-30|1|10818": 76,
+   "BR_CVM_022128|DFP|2011-12-31|1|15397": 38,
+   "BR_CVM_003190|DFP|2014-12-31|1|45630": 38
+  }
+ }
+}

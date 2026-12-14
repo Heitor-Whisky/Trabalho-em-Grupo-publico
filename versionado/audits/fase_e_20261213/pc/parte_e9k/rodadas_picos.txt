@@ -1,0 +1,13 @@
+E9k (b958e45), estado C:
+12:17:14 inicio C pit
+12:26:22 fim C pit: [conferir] fim: código 0, pico 3.48 GB (teto 4.0 GB), 547.0 s
+12:26:22 inicio C restated
+12:38:18 fim C restated: [conferir] fim: código 4, pico 4.05 GB (teto 4.0 GB), 714.2 s
+12:39:59 integracao C restated: [conferir] fim: código 0, pico 2.04 GB (teto 4.0 GB), 99.9 s
+
+E9j (70cc903), estado C, para comparar:
+08:52:17 inicio C pit
+09:01:17 fim C pit: [conferir] fim: código 0, pico 3.42 GB (teto 4.0 GB), 539.2 s
+09:32:24 inicio C restated
+09:42:39 fim C restated: [conferir] fim: código 4, pico 4.18 GB (teto 4.0 GB), 613.2 s
+12:03:26 C: [conferir] fim: código 0, pico 1.96 GB (teto 4.0 GB), 101.1 s
