@@ -20,7 +20,7 @@ import polars as pl
 from marketdata.live import comparativo_copiado as cc, vintage
 from marketdata.utils.paths import project_root
 
-BUCKETS = 16
+BUCKETS = 64  # E9n: 16 passed the 4 GB of the conferir (4,79 GB); the cut is by company, so the result does not change
 PATTERNS = ("data/research/round*/**/accounting_released/*.parquet", "versionado/research/round*/**/accounting_released/*.parquet")
 BLOCK = cc.BLOCK
 

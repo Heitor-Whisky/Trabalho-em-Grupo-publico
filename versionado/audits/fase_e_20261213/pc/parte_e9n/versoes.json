@@ -1,0 +1,435 @@
+[
+ {
+  "alvo": "3174:2011:2011-03-31",
+  "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2011.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "8681",
+    "DT_RECEB": "2011-05-30"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "8687",
+    "DT_RECEB": "2011-05-30"
+   },
+   {
+    "VERSAO": "3",
+    "ID_DOC": "8744",
+    "DT_RECEB": "2011-05-30"
+   }
+  ],
+  "blocos": {
+   "v3 2010-12-31 PENÚLTIMO": {
+    "linhas": 166,
+    "ativo_total": "249762.0000000000",
+    "pl": "85263.0000000000"
+   },
+   "v3 2011-03-31 ÚLTIMO": {
+    "linhas": 166,
+    "ativo_total": "249762.0000000000",
+    "pl": "85263.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "11975:2021:2021-03-31",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261104\\itr\\itr_cia_aberta_2021.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "104437",
+    "DT_RECEB": "2021-05-17"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "105715",
+    "DT_RECEB": "2021-06-01"
+   }
+  ],
+  "blocos": {
+   "v2 2020-03-31 PENÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "63722.0000000000",
+    "pl": "-240014.0000000000"
+   },
+   "v2 2021-03-31 ÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "45973.0000000000",
+    "pl": "-64924.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "11975:2021:2021-03-31",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\itr\\itr_cia_aberta_2021.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "104437",
+    "DT_RECEB": "2021-05-17"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "105715",
+    "DT_RECEB": "2021-06-01"
+   }
+  ],
+  "blocos": {
+   "v2 2020-03-31 PENÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "63722.0000000000",
+    "pl": "-240014.0000000000"
+   },
+   "v2 2021-03-31 ÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "45973.0000000000",
+    "pl": "-64924.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "11975:2021:2021-03-31",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2021.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "104437",
+    "DT_RECEB": "2021-05-17"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "105715",
+    "DT_RECEB": "2021-06-01"
+   }
+  ],
+  "blocos": {
+   "v2 2020-03-31 PENÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "63722.0000000000",
+    "pl": "-240014.0000000000"
+   },
+   "v2 2021-03-31 ÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "45973.0000000000",
+    "pl": "-64924.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "11975:2021:2021-06-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261104\\itr\\itr_cia_aberta_2021.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "107503",
+    "DT_RECEB": "2021-08-11"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "107540",
+    "DT_RECEB": "2021-08-11"
+   }
+  ],
+  "blocos": {
+   "v2 2020-06-30 PENÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "63722.0000000000",
+    "pl": "-240014.0000000000"
+   },
+   "v2 2021-06-30 ÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "44722.0000000000",
+    "pl": "-75136.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "11975:2021:2021-06-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\itr\\itr_cia_aberta_2021.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "107503",
+    "DT_RECEB": "2021-08-11"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "107540",
+    "DT_RECEB": "2021-08-11"
+   }
+  ],
+  "blocos": {
+   "v2 2020-06-30 PENÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "63722.0000000000",
+    "pl": "-240014.0000000000"
+   },
+   "v2 2021-06-30 ÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "44722.0000000000",
+    "pl": "-75136.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "11975:2021:2021-06-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2021.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "107503",
+    "DT_RECEB": "2021-08-11"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "107540",
+    "DT_RECEB": "2021-08-11"
+   }
+  ],
+  "blocos": {
+   "v2 2020-06-30 PENÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "63722.0000000000",
+    "pl": "-240014.0000000000"
+   },
+   "v2 2021-06-30 ÚLTIMO": {
+    "linhas": 184,
+    "ativo_total": "44722.0000000000",
+    "pl": "-75136.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "20990:2014:2014-09-30",
+  "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2014.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "42302",
+    "DT_RECEB": "2014-11-12"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "42707",
+    "DT_RECEB": "2014-11-14"
+   },
+   {
+    "VERSAO": "3",
+    "ID_DOC": "43089",
+    "DT_RECEB": "2014-12-12"
+   }
+  ],
+  "blocos": {
+   "v3 2013-12-31 PENÚLTIMO": {
+    "linhas": 175,
+    "ativo_total": "6613476.0000000000",
+    "pl": "829673.0000000000"
+   },
+   "v3 2014-09-30 ÚLTIMO": {
+    "linhas": 175,
+    "ativo_total": "6594968.0000000000",
+    "pl": "3051912.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "26077:2022:2022-09-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261104\\itr\\itr_cia_aberta_2022.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "121619",
+    "DT_RECEB": "2022-11-10"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "121621",
+    "DT_RECEB": "2022-11-10"
+   }
+  ],
+  "blocos": {
+   "v2 2021-12-31 PENÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "646582.0000000000",
+    "pl": "613211.0000000000"
+   },
+   "v2 2022-09-30 ÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "608616.0000000000",
+    "pl": "572514.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "26077:2022:2022-09-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\itr\\itr_cia_aberta_2022.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "121619",
+    "DT_RECEB": "2022-11-10"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "121621",
+    "DT_RECEB": "2022-11-10"
+   }
+  ],
+  "blocos": {
+   "v2 2021-12-31 PENÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "646582.0000000000",
+    "pl": "613211.0000000000"
+   },
+   "v2 2022-09-30 ÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "608616.0000000000",
+    "pl": "572514.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "26077:2022:2022-09-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2022.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "121619",
+    "DT_RECEB": "2022-11-10"
+   },
+   {
+    "VERSAO": "2",
+    "ID_DOC": "121621",
+    "DT_RECEB": "2022-11-10"
+   }
+  ],
+  "blocos": {
+   "v2 2021-12-31 PENÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "646582.0000000000",
+    "pl": "613211.0000000000"
+   },
+   "v2 2022-09-30 ÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "608616.0000000000",
+    "pl": "572514.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "26077:2022:2022-09-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261104\\dfp\\dfp_cia_aberta_2022.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "121592",
+    "DT_RECEB": "2022-11-09"
+   }
+  ],
+  "blocos": {
+   "v1 2021-12-31 PENÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "646582.0000000000",
+    "pl": "613211.0000000000"
+   },
+   "v1 2022-09-30 ÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "608616.0000000000",
+    "pl": "572514.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "26077:2022:2022-09-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261124\\dfp\\dfp_cia_aberta_2022.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "121592",
+    "DT_RECEB": "2022-11-09"
+   }
+  ],
+  "blocos": {
+   "v1 2021-12-31 PENÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "646582.0000000000",
+    "pl": "613211.0000000000"
+   },
+   "v1 2022-09-30 ÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "608616.0000000000",
+    "pl": "572514.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "26077:2022:2022-09-30",
+  "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2022.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "121592",
+    "DT_RECEB": "2022-11-09"
+   }
+  ],
+  "blocos": {
+   "v1 2021-12-31 PENÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "646582.0000000000",
+    "pl": "613211.0000000000"
+   },
+   "v1 2022-09-30 ÚLTIMO": {
+    "linhas": 168,
+    "ativo_total": "608616.0000000000",
+    "pl": "572514.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "20036:2017:2017-09-30",
+  "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2017.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "69496",
+    "DT_RECEB": "2017-11-07"
+   }
+  ],
+  "blocos": {
+   "v1 2016-09-30 PENÚLTIMO": {
+    "linhas": 183,
+    "ativo_total": "883293.0000000000",
+    "pl": "667468.0000000000"
+   },
+   "v1 2017-09-30 ÚLTIMO": {
+    "linhas": 183,
+    "ativo_total": "885410.0000000000",
+    "pl": "684071.0000000000"
+   }
+  }
+ },
+ {
+  "alvo": "11932:2018:2018-03-31",
+  "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2018.zip",
+  "indice": [
+   {
+    "VERSAO": "1",
+    "ID_DOC": "74178",
+    "DT_RECEB": "2018-05-10"
+   }
+  ],
+  "blocos": {
+   "v1 2017-03-31 PENÚLTIMO": {
+    "linhas": 183,
+    "ativo_total": "7922248.0000000000",
+    "pl": "2630505.0000000000"
+   },
+   "v1 2018-03-31 ÚLTIMO": {
+    "linhas": 183,
+    "ativo_total": "8510350.0000000000",
+    "pl": "2776273.0000000000"
+   }
+  }
+ }
+]

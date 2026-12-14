@@ -1,9 +1,23 @@
 {
  "version": "comparativo_copiado_20261214",
- "decisao": "Decisão do pesquisador de 14/12/2026 20:59 UTC, cartão \"Recusar a cópia (NA)\", depois da conferência E9m (versionado/audits/fase_e_20261213/pc/parte_e9m/LEIA_ME.md): os ITRs de 2011 da 003174 trazem como balanço consolidado de 31/12/2010 o consolidado de 31/03/2011, idêntico nas 7 contas com valor (PL de R$ 85,3 milhões contra −R$ 72,6 milhões do individual de 2010). Regra igual para todas: o comparativo consolidado do balanço idêntico, em todas as contas diferentes de zero, ao saldo consolidado de uma data posterior conhecido na entrega do comparativo fica NA com causa, salvo quando o saldo do próprio período da data do comparativo tem os mesmos valores (saldo que não mudou). marketdata/live/comparativo_copiado.py.",
+ "decisao": "Decisão do pesquisador de 14/12/2026 20:59 UTC, cartão \"Recusar a cópia (NA)\", depois da conferência E9m (versionado/audits/fase_e_20261213/pc/parte_e9m/LEIA_ME.md): os ITRs de 2011 da 003174 trazem como balanço consolidado de 31/12/2010 o consolidado de 31/03/2011, idêntico nas 7 contas com valor (PL de R$ 85,3 milhões contra −R$ 72,6 milhões do individual de 2010). Regra igual para todas: o comparativo consolidado do balanço idêntico, em todas as contas diferentes de zero, ao saldo consolidado de uma data posterior conhecido na entrega do comparativo fica NA com causa, salvo quando o saldo do próprio período da data do comparativo tem os mesmos valores (saldo que não mudou). marketdata/live/comparativo_copiado.py. Depois da E9n (versionado/audits/fase_e_20261213/pc/parte_e9n/LEIA_ME.md): a cópia exata em todas as contas deixava passar o ITR 3T11 da 003174 (12924), com 3 subcontas reclassificadas; a comparação é feita nos totais de 1º e 2º nível (leitura recomendada no cartão de 14/12/2026 ~21:40 UTC, \"Totais de 1º e 2º nível iguais\").",
  "prefix": "MECHANICAL_COMPARATIVE_COPY_",
- "statements": ["BPA", "BPP"],
- "consolidated": [true],
+ "statements": [
+  "BPA",
+  "BPP"
+ ],
+ "consolidated": [
+  true
+ ],
+ "totals": [
+  "1",
+  "1.01",
+  "1.02",
+  "2",
+  "2.01",
+  "2.02",
+  "2.03"
+ ],
  "min_accounts": 3,
  "reason": "comparative_balance_copied_from_a_later_date",
  "category": "mechanical_scope_review"

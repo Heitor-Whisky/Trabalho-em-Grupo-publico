@@ -1,0 +1,28 @@
+[
+ {
+  "company_id": "BR_CVM_003174",
+  "document_id": "12924",
+  "filing_version": "1",
+  "end_date": "2010-12-31",
+  "reference_date": "2011-09-30",
+  "posterior_data": "2011-03-31",
+  "posterior_documento": "8744",
+  "posterior_versao": "3",
+  "bloco_contas_nao_zero": null,
+  "doc_nos_zips": [
+   "2011-09-30",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2011-03-31",
+   "3"
+  ],
+  "contas_nao_zero_no_comparativo": 44,
+  "iguais_ao_posterior": 41,
+  "proprio_periodo_nos_zips": [],
+  "ativo_total_comparativo": 249762.0,
+  "pl_comparativo": 85263.0,
+  "fim_do_exercicio_anterior_a_referencia": "2010-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": false
+ }
+]

@@ -11,10 +11,12 @@ Decisão do pesquisador, igual para todas as companhias (cartão de 14/12/2026 2
 balanço idêntico, em todas as contas diferentes de zero, ao saldo consolidado de uma data posterior fica NA com causa.
 
 A regra: um bloco é o balanço inteiro (BPA e BPP juntos), um escopo, uma moeda e uma data da coluna comparativa (ordem do exercício diferente
-de ÚLTIMO) de uma versão de um documento, com as linhas de valor em dinheiro. O bloco é cópia quando tem pelo menos ``min_accounts`` contas
+de ÚLTIMO) de uma versão de um documento, com as linhas de valor em dinheiro. A comparação é feita nos totais de 1º e 2º nível (``totals``: ativo,
+circulante, não circulante, passivo e PL), porque a companhia pode reclassificar subcontas ao copiar (003174, ITR 3T11: 41 de 44 contas iguais,
+ativo e PL iguais; conferência E9n). O bloco é cópia quando tem pelo menos ``min_accounts`` desses totais
 diferentes de zero e existe um saldo do próprio período (coluna ÚLTIMO, data de referência igual à do saldo) da mesma companhia,
-escopo e moeda, com data posterior à do comparativo, entregue até o comparativo (a versão mais recente entregue até ele), que traz cada uma
-dessas contas com o mesmo valor, e o saldo do próprio período da data do comparativo, se existe e foi entregue até ele, não traz esses mesmos
+escopo e moeda, com data posterior à do comparativo, entregue até o comparativo (a versão mais recente entregue até ele), que traz cada um
+desses totais com o mesmo valor, e o saldo do próprio período da data do comparativo, se existe e foi entregue até ele, não traz esses mesmos
 valores (aí o saldo só não mudou, como numa companhia casca com o mesmo caixa e o mesmo PL por um ano). Cada linha disponível do bloco (as zero também) vira NA com causa: regra curada ``mark_not_reported_window``
 com o prefixo ``PREFIX``, que a chave da troca pelo próprio período não alcança. A prova está no próprio documento do comparativo e no do saldo
 posterior, ambos conhecidos na entrega do comparativo, então a regra vale desde ela. As constantes ficam em versionado/live/comparativo_copiado.json.
@@ -29,7 +31,7 @@ import polars as pl
 from marketdata.live.zero_comparativo import COLUMNS, CURRENT, RAD, SELECTORS, _shaped
 
 RULE = Path("versionado/live/comparativo_copiado.json")
-KEYS = {"version", "decisao", "prefix", "statements", "consolidated", "min_accounts", "reason", "category"}
+KEYS = {"version", "decisao", "prefix", "statements", "consolidated", "totals", "min_accounts", "reason", "category"}
 BLOCK = ["company_id", "document_id", "filing_version", "consolidated", "currency", "end_date", "exercise_order"]  # the whole balance, BPA and BPP
 
 
@@ -42,8 +44,10 @@ def validate(rule: dict) -> dict:
         raise ValueError(f"{RULE}: statements só do balanço (BPA, BPP)")
     if not rule["consolidated"] or not set(rule["consolidated"]) <= {True, False}:
         raise ValueError(f"{RULE}: consolidated é uma lista com true e/ou false")
-    if not isinstance(rule["min_accounts"], int) or rule["min_accounts"] < 1:
-        raise ValueError(f"{RULE}: min_accounts inteiro, pelo menos 1")
+    if not rule["totals"] or len(set(rule["totals"])) != len(rule["totals"]) or not all(isinstance(c, str) and c[:1] in "12" for c in rule["totals"]):
+        raise ValueError(f"{RULE}: totals são contas do balanço (1..., 2...), sem repetir")
+    if not isinstance(rule["min_accounts"], int) or not 1 <= rule["min_accounts"] <= len(rule["totals"]):
+        raise ValueError(f"{RULE}: min_accounts inteiro, de 1 ao número de totals")
     return rule
 
 
@@ -61,7 +65,8 @@ def copied(rows: pl.DataFrame, rule: dict) -> pl.DataFrame:
                         & pl.col("equity_column").fill_null("").eq("") & pl.col("analytic_value").is_not_null())
     comparative = money.filter(pl.col("exercise_order") != CURRENT)
     blocks = (comparative.group_by(BLOCK).agg(pl.len().alias("bloco_linhas"), pl.col("filing_date").max().alias("entrega"),
-                                              pl.struct("account_code", "analytic_value").filter(pl.col("analytic_value") != 0).alias("_nao_zero"))
+                                              pl.struct("account_code", "analytic_value").filter((pl.col("analytic_value") != 0)
+                                                                                                    & pl.col("account_code").is_in(rule["totals"])).alias("_nao_zero"))
               .with_columns(pl.col("_nao_zero").list.len().alias("bloco_contas_nao_zero"))
               .filter((pl.col("bloco_contas_nao_zero") >= rule["min_accounts"]) & pl.col("entrega").is_not_null()))
     later = (money.filter((pl.col("exercise_order") == CURRENT) & (pl.col("reference_date") == pl.col("end_date")) & (pl.col("quality_status") == "available")
