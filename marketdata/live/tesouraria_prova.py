@@ -132,6 +132,9 @@ def veredito(tesouraria: float, emitidas: float, fator: float, balanco: dict, fr
     if como and not alt:
         return {"veredito": "certa", "causa": "sustentam: " + "+".join(como)}
     if alt and not como:
+        # o FRE sozinho só prova a escala trocada na própria data: de outra data, a diferença pode ser recompra ou venda real (revisão do PR 110, A1)
+        if alt == ["fre"] and fre.get("fre_distancia"):
+            return {"veredito": "sem_prova", "causa": f"so_fre_de_outra_data: alternativa pelo FRE a {fre['fre_distancia']} dias, sem balanço"}
         return {"veredito": "escala_trocada", "causa": "sustentam: " + "+".join(alt)}
     if como and alt:
         return {"veredito": "sem_prova", "causa": f"conflito: como está por {'+'.join(como)}, alternativa por {'+'.join(alt)}"}

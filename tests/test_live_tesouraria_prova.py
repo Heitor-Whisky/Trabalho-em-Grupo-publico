@@ -88,3 +88,12 @@ def test_an_fre_document_is_judged_at_its_position_date_not_at_its_delivery():
     assert run(alvo)["fre"] == "sem_data_posicao" and run(alvo)["veredito"] == "sem_prova"
     out = run(alvo | {"tes_ref": "2009-12-31"})
     assert out["fre"] == "como_esta" and out["fre_distancia"] == 0 and out["veredito"] == "certa"
+
+
+def test_the_fre_alone_proves_a_swapped_scale_only_at_the_same_date():
+    # revisão do PR 110, A1: posição de 31/12/2018 mil vezes menor, documento de 31/12/2019, sem balanço: pode ser recompra real
+    old = [{"id": "1", "classe": "ON", "data_posicao": "2018-12-31", "entregue": "2019-05-31", "fracao": 370_000 / EMITIDAS}]
+    out = _decidir(_alvo(), bpp=[], fre=old)
+    assert out["fre"] == "alternativa" and out["veredito"] == "sem_prova" and out["causa"].startswith("so_fre_de_outra_data")
+    assert _decidir(_alvo(), bpp=[], fre=_fre(370_000))["veredito"] == "escala_trocada"  # same date: proof
+    assert _decidir(_alvo(), fre=old)["veredito"] == "escala_trocada"  # with the balance
