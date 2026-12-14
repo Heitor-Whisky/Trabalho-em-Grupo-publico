@@ -1,0 +1,131 @@
+{
+ "codigo": "3422548",
+ "controles_A": "C:\\motor_execucoes\\fase_e_20261214\\e9p\\controles_A\\account_controls_reviewed_v12.parquet",
+ "regras_novas": 4937,
+ "documentos_da_copia": 22,
+ "documentos_refeitos": 22,
+ "documentos_fora_da_rodada5": [],
+ "controles": {
+  "antes": 1361833,
+  "depois": 1366614
+ },
+ "linhas_que_mudam": 4947,
+ "linhas_que_mudam_fora_do_alcance": 10,
+ "linhas_marcadas_pela_regra_nova": 4937,
+ "alcance_das_regras": 4937,
+ "alcance_sem_marca": [],
+ "estados_do_recibo": {
+  "102044 v1": "refeito",
+  "104437 v1": "refeito",
+  "105715 v2": "refeito",
+  "107503 v1": "refeito",
+  "107540 v2": "refeito",
+  "11093 v1": "refeito",
+  "11513 v3": "refeito",
+  "121619 v1": "refeito",
+  "12924 v1": "refeito",
+  "20260 v1": "refeito",
+  "42302 v1": "refeito",
+  "69496 v1": "refeito",
+  "74178 v1": "refeito",
+  "78942 v1": "refeito",
+  "78958 v2": "refeito",
+  "79115 v1": "refeito",
+  "79247 v1": "refeito",
+  "82250 v1": "refeito",
+  "8687 v2": "refeito",
+  "8744 v3": "refeito",
+  "89241 v1": "refeito",
+  "8958 v2": "refeito"
+ },
+ "origem": {
+  "102044 v1": {
+   "arquivo": "data\\research\\round5\\accounting_released\\dfp_2020.parquet",
+   "linhas": 2046
+  },
+  "104437 v1": {
+   "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2021.parquet",
+   "linhas": 1146
+  },
+  "105715 v2": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2021.parquet",
+   "linhas": 1874
+  },
+  "107503 v1": {
+   "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2021.parquet",
+   "linhas": 1248
+  },
+  "107540 v2": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2021.parquet",
+   "linhas": 1976
+  },
+  "11093 v1": {
+   "arquivo": "data\\research\\round17\\contabil_2011_2025\\accounting_released\\itr_2011.parquet",
+   "linhas": 2056
+  },
+  "11513 v3": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2011.parquet",
+   "linhas": 1828
+  },
+  "121619 v1": {
+   "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2022.parquet",
+   "linhas": 8821
+  },
+  "12924 v1": {
+   "arquivo": "data\\research\\round17\\contabil_2011_2025\\accounting_released\\itr_2011.parquet",
+   "linhas": 2134
+  },
+  "20260 v1": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2012.parquet",
+   "linhas": 2156
+  },
+  "42302 v1": {
+   "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2014.parquet",
+   "linhas": 1296
+  },
+  "69496 v1": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2017.parquet",
+   "linhas": 2082
+  },
+  "74178 v1": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+   "linhas": 2118
+  },
+  "78942 v1": {
+   "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2018.parquet",
+   "linhas": 1230
+  },
+  "78958 v2": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+   "linhas": 2000
+  },
+  "79115 v1": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+   "linhas": 2012
+  },
+  "79247 v1": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+   "linhas": 2076
+  },
+  "82250 v1": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+   "linhas": 1818
+  },
+  "8687 v2": {
+   "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2011.parquet",
+   "linhas": 1146
+  },
+  "8744 v3": {
+   "arquivo": "data\\research\\round17\\contabil_2011_2025\\accounting_released\\itr_2011.parquet",
+   "linhas": 1880
+  },
+  "89241 v1": {
+   "arquivo": "data\\research\\round5\\accounting_released\\itr_2019.parquet",
+   "linhas": 2196
+  },
+  "8958 v2": {
+   "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2011.parquet",
+   "linhas": 1084
+  }
+ }
+}
