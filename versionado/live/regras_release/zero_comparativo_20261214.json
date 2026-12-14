@@ -1,8 +1,8 @@
 {
  "id": "zero_comparativo_20261214",
  "data": "2026-12-14",
- "descricao": "Zero do comparativo desmentido pelo próprio período: as linhas zero de um bloco comparativo todo zerado que o documento do próprio período desmente saem da disputa (regras curadas MECHANICAL_ZERO_CONTRADICTED_ em versionado/live/regras_curadas.json), e a célula lê a linha do próprio período conhecida no corte (chave de estágio contradicted_zero_comparative_rules); sem ela, NA com causa documented_window_not_reported. Vale em qualquer variável contábil e nas duas visões, por isso os padrões são largos: só cobre a célula cuja linhagem traz a marca.",
- "decisao": "pesquisador, cartões de 14/12/2026: \"NA sem confirmação própria\", \"Só o bloco todo zerado\", \"Demonstração inteira\", \"Sim, desde a entrega\" e \"O valor do próprio período\"",
+ "descricao": "Zero do comparativo desmentido pelo próprio período: as linhas zero de um bloco comparativo todo zerado que o documento do próprio período desmente saem da disputa (regras curadas MECHANICAL_ZERO_CONTRADICTED_ em versionado/live/regras_curadas.json), e a célula lê a linha do próprio período conhecida no corte (chave de estágio contradicted_zero_comparative_rules); sem ela, NA com causa documented_window_not_reported. Vale em qualquer variável contábil e nas duas visões, por isso os padrões são largos: só cobre a célula cuja linhagem traz a marca. Desde os cartões de 14/12/2026 19:20 UTC (medição E9l, PR 108), a chave cobre também as marcas antigas de zero MECHANICAL_ZERO_COMPARATIVE_ (v16) e MECHANICAL_ZERO_WINDOW_ (v17): a célula trocada traz a marca contradicted_zero_replaced_by_own_period com os ids delas. Efeito indireto: lease_outside passa a valer zero quando a dívida bruta do mesmo documento ganha valor (teste de ausência de arrendamento fora da dívida; 018368 2023-12 e 021440 2010-12 na E9l), por isso é derivada de gross_debt_reported.",
+ "decisao": "pesquisador, cartões de 14/12/2026: \"NA sem confirmação própria\", \"Só o bloco todo zerado\", \"Demonstração inteira\", \"Sim, desde a entrega\", \"O valor do próprio período\", \"Aceitar o comparativo\" e \"Aceitar tudo\"",
  "documentos": [
   "versionado/live/zero_comparativo.json",
   "versionado/live/regras_curadas.json"
@@ -15,6 +15,8 @@
  ],
  "marcas": [
   "MECHANICAL_ZERO_CONTRADICTED_",
+  "MECHANICAL_ZERO_COMPARATIVE_",
+  "MECHANICAL_ZERO_WINDOW_",
   "contradicted_zero_replaced_by_own_period"
  ],
  "causas": [
@@ -272,6 +274,11 @@
    "meses": [
     0,
     12
+   ]
+  },
+  "lease_outside": {
+   "fontes": [
+    "gross_debt_reported"
    ]
   }
  },

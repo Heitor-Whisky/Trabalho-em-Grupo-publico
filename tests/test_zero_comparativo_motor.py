@@ -153,3 +153,16 @@ def test_the_rule_extends_only_to_the_older_zero_marks():
     for bad in (["MECHANICAL_ZERO_"], ["MECHANICAL_ZERO_WINDOW_", "MECHANICAL_ZERO_WINDOW_"], "MECHANICAL_ZERO_WINDOW_"):
         with pytest.raises(ValueError, match="own_period_also"):
             zc.validate(rule | {"own_period_also": bad})
+
+
+def test_the_older_zero_marks_are_replaced_when_the_key_lists_them():
+    """PR 108 (cartões de 14/12/2026 19:20 UTC): com os prefixos antigos na chave, o zero das janelas da v17 e dos comparativos da v16 também dá lugar ao
+    próprio período; sem a linha própria, continua NA."""
+    keys = tuple(zc.replaced_prefixes(zc.validate(json.loads((ROOT / zc.RULE).read_text("utf8")))))
+    for old in ("MECHANICAL_ZERO_WINDOW_14734_abc", "MECHANICAL_ZERO_COMPARATIVE_14734_abc"):
+        cell = _cell(_rows(rule=old), True, contradicted_zero_rules=keys)
+        assert cell.value == 882_600 and not cell.reasons
+        assert [r["applied_rule_ids"] for r in cell.calculation["contradicted_zero_replaced_by_own_period"]] == [[old]]
+        alone = [r for r in _rows(rule=old) if r["filing_date"] != "2011-03-30"]
+        cell = _cell(alone, True, contradicted_zero_rules=keys)
+        assert cell.value is None and cell.reasons == {"documented_window_not_reported"}
