@@ -29,3 +29,11 @@ Esta é a prova do roteiro em `../LEIA_ME.md`, feita no PC. Rodou `atualizar pre
   - 16196, só na DFC;
   - 17879, em 4.01 e 4.03.
 - A 57623 (021342, ITR 1T16) faz o contrário: a medição de 08/12 a deu como diferente, e as linhas comuns são todas iguais.
+
+## Conferências da revisão independente (14/12/2026, `revisao/`, código bd9b10bc)
+
+- **Celesc 3T21** (condição 2, `celesc_3t21.json`). A versão 1 (110029, entregue em 12/11/2021) fica fora da lista PIT da rodada5 por **trimestre provado errado**, regra da seleção da v15.1. A coluna do trimestre da versão 1 não é o acumulado do ano menos o do semestre, e isso vale em 32 das 1.358 linhas de resultado. Exemplo na receita consolidada (3.01): a versão 1 traz 6.127.115 no trimestre, mas 8.538.236 − 4.934.811 = 3.603.425, que é exatamente o trimestre da versão 2 (112433, entregue em 10/03/2022). A causa está registrada e não é defeito.
+- **Escala contra os vizinhos** (condição 4, `escala_vizinhos.csv`). Das 52 versões com a escala corrigida, 49 têm o ativo total entre 1/5 e 5 vezes o do trimestre anterior e o do seguinte. As 3 que destoam são todas da 006815, e a correção é coerente com o vizinho certo:
+  - ITR 3T11 (13172 v1 e 30145 v2): ativo de R$ 128,5 milhões. O 2T11 guardado aparece como R$ 132.918, mas é o mesmo número em milhares com o rótulo "unidade" (R$ 132,9 milhões). Quem tem a escala errada é a versão guardada do 2T11, que já está na base, e não a versão nova.
+  - DFP 2011 (16196): R$ 804 milhões, igual ao 1T12 (R$ 813 milhões). O salto do 3T11 para o 4T11 se repete no 1T12, o que sugere um evento real. Falta confirmar no documento.
+  - Pendência registrada em `docs/pesquisa/pendencias/contas_e_versoes.md`.

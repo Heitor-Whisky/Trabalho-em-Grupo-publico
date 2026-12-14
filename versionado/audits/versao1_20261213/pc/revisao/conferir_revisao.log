@@ -1,0 +1,2 @@
+{"celesc": {"versoes": 2, "substituidas_antes_da_formacao": 0, "trimestre_provado_errado": 32, "linhas_de_resultado_lidas": 1358}, "escala": {"versoes_com_escala_corrigida": 52, "com_ativo": 52, "fora_de_1_5_a_5": ["16196", "13172", "30145"], "sem_vizinho": [], "sem_ativo": []}}
+[conferir] fim: código 0, pico 3.18 GB (teto 4.0 GB), 8.3 s
