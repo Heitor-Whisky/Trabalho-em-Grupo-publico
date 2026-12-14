@@ -39,11 +39,13 @@ def main():
     entered = {d: o for d, o in receipt["por_versao"].items() if not o.get("causa")}
     new = pl.concat([pl.read_parquet(p) for p in sorted((run.work / "versao1_liberado" / "accounting_released").glob("*.parquet"))], how="diagonal_relaxed")
     stored = versao1.stored_rows(update.released_paths(root), sorted(new["company_id"].unique().to_list()))
+    stored = stored.filter(pl.col("document_id").is_in(sorted({o["guardada"] for o in entered.values()})))
     checks = {}
     # (1) and (2): the lists
     configs = {v: json.loads(run.config(n).read_text("utf8")) for v, n in (("pit", "run_pit"), ("restated", "run_restated"))}
     before = {v: json.loads(earlier.config(n).read_text("utf8")) for v, n in (("pit", "run_pit"), ("restated", "run_restated"))}
-    lists = {v: pl.read_parquet(c["documents"]).with_columns(pl.col("document_key").str.split("|").list.last().alias("document_id")) for v, c in configs.items()}
+    lists = {v: pl.read_parquet(c["documents"], columns=["document_key", "filing_date"]).with_columns(pl.col("document_key").str.split("|").list.last().alias("document_id"))
+             for v, c in configs.items()}
     pit_out = {k.rsplit("|", 1)[-1] for k in receipt["fora_da_lista_pit"]}
     rows, bad_dates = [], []
     for doc, o in sorted(entered.items()):
@@ -57,15 +59,35 @@ def main():
         if r["conhecimento"] != r["entrega_rad"] or not r["entrega_guardada"] or r["conhecimento"] >= r["entrega_guardada"]:
             bad_dates.append(doc)
     pl.DataFrame(rows).write_csv(out / "documentos_novos.csv")
+    # the versions the earlier run already had: in which list, and known on the RAD filing date or later
+    already = []
+    for doc, o in sorted(receipt["por_versao"].items()):
+        if o.get("causa") != "ja_na_rodada":
+            continue
+        pit, rest = (lists[v].filter(pl.col("document_id") == doc) for v in ("pit", "restated"))
+        known = str(rest["filing_date"][0])[:10] if rest.height else None
+        already.append({"document_id": doc, "documento": o["documento"], "versao": o["versao"], "na_pit": pit.height > 0, "na_reapresentada": rest.height > 0,
+                        "entrega_rad": lista[doc]["data_entrega"][:10], "conhecimento_na_lista": known,
+                        "na_lista_em_08_12": lista[doc]["na_lista_atual"], "versao_guardada_em_08_12": lista[doc]["versao_guardada"]})
+    if already:
+        pl.DataFrame(already).write_csv(out / "ja_na_rodada.csv")
+        frame = pl.DataFrame(already).with_columns((pl.col("conhecimento_na_lista") == pl.col("entrega_rad")).alias("data_do_rad"))
+        checks["ja_na_rodada"] = frame.group_by("na_pit", "na_reapresentada", "data_do_rad").len().sort("len", descending=True).to_dicts()
     checks["1_listas"] = all(r["na_reapresentada"] and (r["na_pit"] != r["fora_da_pit_pela_selecao"]) for r in rows)
     checks["2_datas"] = {"ok": not bad_dates, "erradas": bad_dates[:20]}
     # (3): the earlier rows are the head of the new files
     heads = {}
     for v in configs:
         pairs = [(before[v]["documents"], configs[v]["documents"])] + [(a["accounts"], b["accounts"]) for a, b in zip(before[v]["stages"], configs[v]["stages"])]
-        for old, cur in pairs:
-            o, c = pl.read_parquet(old), pl.read_parquet(cur)
-            heads[Path(cur).name] = {"antes": o.height, "depois": c.height, "inteiro": c.head(o.height).equals(o)}
+        for old, cur in pairs:  # one column at a time: the candidate accounts pass 4 GB read whole (teto do conferir)
+            names = pl.read_parquet_schema(old)
+            n_old, n_cur = pl.scan_parquet(old).select(pl.len()).collect().item(), pl.scan_parquet(cur).select(pl.len()).collect().item()
+            whole = names == pl.read_parquet_schema(cur)
+            for name in names if whole else []:
+                if not pl.read_parquet(cur, columns=[name], n_rows=n_old).equals(pl.read_parquet(old, columns=[name])):
+                    whole = False
+                    break
+            heads[Path(cur).name] = {"antes": n_old, "depois": n_cur, "inteiro": whole}
     checks["3_anteriores_inteiras"] = {"ok": all(h["inteiro"] for h in heads.values()), "arquivos": heads}
     # (4): new lines against the stored version
     keys = ["statement_type", "consolidated", "account_code", "start_date", "end_date", "exercise_order"]
