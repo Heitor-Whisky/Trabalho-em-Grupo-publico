@@ -147,6 +147,19 @@ def test_a_version_that_fails_a_check_stays_out_with_its_cause(tmp_path, kwargs,
     assert built == {} and outcome["700"]["causa"] == cause
 
 
+def test_a_package_that_labels_the_figures_of_the_stored_version_with_another_scale_takes_the_stored_scale(tmp_path):
+    # 14/12/2026: 55 first versions, almost all of the old layout, whose form says unit while the written figures are those of the stored version, in thousands
+    built, outcome = assembled(tmp_path, delivery(scale="1"))
+    assert list(built) == ["700"] and set(built["700"]["scale"].unique().to_list()) == {"MIL"}
+    assert outcome["700"]["escala_corrigida"] == {"escala_declarada": "UNIDADE", "escala_da_guardada": "MIL", "linhas_comuns": 12, "iguais": 12}
+    assert "escala_corrigida" not in assembled(tmp_path, delivery())[1]["700"]
+    # the figures differ in most lines: the label is not shown wrong, and the rule of the swapped scale decides
+    other = delivery(scale="1", revenue="7", assets="8")
+    record = written(tmp_path, other)
+    new = versao1.canonical(other, record, "001570")
+    assert versao1.stored_scale(new, stored_from(versao1.canonical(delivery(), record, "001570"), factor=3)) is None
+
+
 def test_a_version_without_the_consolidated_statements_the_stored_version_has_stays_out(tmp_path):
     built, outcome = assembled(tmp_path, delivery(consolidated=False), measured=measured_row(consolidated=False))
     assert built == {} and outcome["700"] == {"causa": "versao_sem_demonstracao_consolidada", "guardada": "900"}

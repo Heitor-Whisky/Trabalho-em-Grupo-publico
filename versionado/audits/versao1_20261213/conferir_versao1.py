@@ -93,27 +93,32 @@ def main():
     keys = ["statement_type", "consolidated", "account_code", "start_date", "end_date", "exercise_order"]
     line_rows, six_bad = [], []
     for doc, o in sorted(entered.items()):
-        a = new.filter(pl.col("document_id").cast(pl.String) == doc).select(keys + [pl.col("value_original_canonical").cast(pl.Float64).alias("nova")])
-        b = stored.filter(pl.col("document_id") == o["guardada"]).select(keys + [pl.col("value_original_canonical").cast(pl.Float64).alias("guardada")])
+        # the keys as text on both sides: the released rows of the new versions and the stored ones are typed differently (dates, scope)
+        a = new.filter(pl.col("document_id").cast(pl.String) == doc).select([pl.col(k).cast(pl.String) for k in keys]
+                                                                             + [pl.col("value_original_canonical").cast(pl.Float64).alias("nova")])
+        b = stored.filter(pl.col("document_id") == o["guardada"]).select([pl.col(k).cast(pl.String) for k in keys]
+                                                                         + [pl.col("value_original_canonical").cast(pl.Float64).alias("guardada")])
         j = a.join(b, on=keys, how="full", nulls_equal=True, coalesce=True)
         common = j.filter(pl.col("nova").is_not_null() & pl.col("guardada").is_not_null())
         diff = common.filter((pl.col("nova") - pl.col("guardada")).abs() > 1e-6)
         line_rows.append({"document_id": doc, "documento": o["documento"], "comuns": common.height, "iguais": common.height - diff.height, "diferentes": diff.height,
                           "so_nova": j.filter(pl.col("guardada").is_null() & (pl.col("nova") != 0)).height,
                           "so_guardada": j.filter(pl.col("nova").is_null() & (pl.col("guardada") != 0)).height,
-                          "medicao_pc": measured.get(doc, {}).get("valores"),
+                          "medicao_pc": measured.get(doc, {}).get("valores"), "escala_corrigida": bool(o.get("escala_corrigida")),
                           "contas_diferentes": ";".join(sorted(set(diff["account_code"].to_list())))[:300]})
         if measured.get(doc, {}).get("valores") == "iguais":
             base = measured[doc]["base"] == "con"
-            current = diff.filter((pl.col("consolidated") == base) & (pl.col("exercise_order") == "ÚLTIMO") & pl.col("account_code").is_in(sorted(SIX)))
+            current = diff.filter((pl.col("consolidated") == str(base).lower()) & (pl.col("exercise_order") == "ÚLTIMO") & pl.col("account_code").is_in(sorted(SIX)))
             if current.height:
                 six_bad.append(doc)
     pl.DataFrame(line_rows).write_csv(out / "linhas_v1_x_guardada.csv")
-    checks["4_seis_contas_iguais"] = {"ok": not six_bad, "divergentes": six_bad[:20]}
+    no_common = [r["document_id"] for r in line_rows if r["comuns"] == 0]  # 13/12: a join that matched nothing passed for "no difference"
+    checks["4_seis_contas_iguais"] = {"ok": not six_bad and not no_common, "divergentes": six_bad[:20], "sem_linha_comum": no_common[:20]}
     controls = pl.read_parquet(json.loads((run.configs / "basic_config_v17.json").read_text("utf8"))["account_controls"], columns=["canonical_id"])
     checks["5_controles_sem_repeticao"] = not controls["canonical_id"].is_duplicated().any()
     summary = {"rodada": label, "a_partir": after, "entram": receipt["entram"], "fora": {k: len(v) for k, v in receipt["fora"].items()},
                "fora_da_lista_pit": len(receipt["fora_da_lista_pit"]), "regras_copiadas": receipt["regras_copiadas"],
+               "escala_corrigida": sum(1 for o in entered.values() if o.get("escala_corrigida")),
                "linhas_iguais_total": sum(r["iguais"] for r in line_rows), "linhas_diferentes_total": sum(r["diferentes"] for r in line_rows),
                "versoes_sem_diferenca": sum(1 for r in line_rows if r["diferentes"] == 0 and r["so_nova"] == 0 and r["so_guardada"] == 0),
                "conferencias": checks}

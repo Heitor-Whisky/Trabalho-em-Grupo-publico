@@ -20,6 +20,9 @@ Passos, cada um com causa no recibo para o que fica de fora:
      iguais daqui (ativo, caixa, PL, receita, EBIT e lucro, no escopo da medição). Sem isso a leitura do pacote não está provada e a versão fica fora;
    - ``versao_sem_demonstracao_consolidada``: a versão guardada tem demonstração consolidada e esta não (003190 DFP 2012 e ITR 1T13, 027626 ITR 3T24).
      Valor sem documento não entra: o documento fica como estava, conhecido na reapresentação, até haver regra para ele;
+   - escala do pacote: quando o pacote declara uma escala mil vezes diferente da guardada e os números escritos são iguais aos da guardada em ao menos
+     metade das linhas comuns diferentes de zero, o rótulo do pacote está errado e vale a escala da guardada (decisão do pesquisador, 14/12/2026; 55
+     versões na prova de 13/12, quase todas do formato antigo, cujo formulário diz unidade). O recibo marca ``escala_corrigida``;
    - ``escala_trocada``: a regra da v15 (preparar_v15.scale_off_versions): contra a versão seguinte do mesmo documento que fica, ao menos metade das
      linhas comuns diferentes de zero está a exatamente 1.000 vezes. A versão entraria com valores mil vezes fora até a reapresentação; fica fora, e a
      reapresentação continua a observação do período, como nas 283 versões da v15.1. Aplicada até nada mudar;
@@ -141,8 +144,9 @@ def raw_rows(parsed: dict, record: dict, cd_cvm: str, source_name: str) -> list:
     return out
 
 
-def canonical(content: bytes, record: dict, cd_cvm: str) -> pl.DataFrame:
-    """The canonical rows of one version (AccountingTreatment), in the columns of a vintage's released rows."""
+def canonical(content: bytes, record: dict, cd_cvm: str, scale: Optional[str] = None) -> pl.DataFrame:
+    """The canonical rows of one version (AccountingTreatment), in the columns of a vintage's released rows. ``scale`` replaces the scale the package declares
+    (stored_scale)."""
     import io
     import zipfile
 
@@ -153,7 +157,7 @@ def canonical(content: bytes, record: dict, cd_cvm: str) -> pl.DataFrame:
     parsed = rv.parse_package(reduced)
     names = zipfile.ZipFile(io.BytesIO(reduced)).namelist()
     source = next((n for n in names if rv.NEW_XML.search(n)), "InfoFinaDFin.xml")
-    rows = raw_rows(parsed, record, cd_cvm, source)
+    rows = raw_rows(parsed | ({"scale": scale} if scale else {}), record, cd_cvm, source)
     if not rows:
         return pl.DataFrame()
     frame = pl.DataFrame(rows, schema_overrides={"filing_version": pl.Int32, "source_row": pl.Int64, "start_date": pl.String, "equity_column": pl.String,
@@ -211,6 +215,24 @@ def has_consolidated(frame: pl.DataFrame) -> bool:
         return False
     rows = frame.filter(pl.col("consolidated") & pl.col("statement_type").is_in(CONSOLIDATED) & (pl.col("exercise_order") == "ÚLTIMO"))
     return bool(rows.filter(pl.col("value_original_canonical").cast(pl.Float64) != 0).height)
+
+
+def stored_scale(frame: pl.DataFrame, rows: pl.DataFrame) -> Optional[dict]:
+    """The scale of the stored version (``rows``) when the package of the new one (``frame``) declares another, 1000 times apart, and the written figures are
+    the same in at least half of the common non-zero lines (decision of the researcher, 14/12/2026): the package's label is wrong, not the figure. None
+    otherwise, and the version keeps its declared scale (the rule of the swapped scale then decides)."""
+    lines = ["statement_type", "consolidated", "account_code", "start_date", "end_date", "exercise_order"]
+    declared, kept = set(frame["scale"].unique().to_list()), set(rows["scale"].unique().to_list())
+    if len(declared) != 1 or len(kept) != 1 or declared == kept or {*declared, *kept} not in ({"UNIDADE", "MIL"}, {"MIL", "MILHAO"}):
+        return None
+
+    def shaped(f, name):
+        return f.select([pl.col(c).cast(pl.String) for c in lines] + [pl.col("value_original_canonical").cast(pl.Float64).alias(name)])
+    j = shaped(frame, "nova").join(shaped(rows, "guardada"), on=lines, how="inner", nulls_equal=True).filter((pl.col("nova") != 0) | (pl.col("guardada") != 0))
+    same = j.filter((pl.col("nova") - pl.col("guardada")).abs() < 1e-6).height
+    if not j.height or same * 2 < j.height:
+        return None
+    return {"escala_declarada": next(iter(declared)), "escala_da_guardada": next(iter(kept)), "linhas_comuns": j.height, "iguais": same}
 
 
 def scale_off_versions(new: pl.DataFrame, stored: pl.DataFrame) -> dict:
@@ -379,8 +401,11 @@ def assemble(records_: list, known: pl.DataFrame, restated: pl.DataFrame, stored
         if has_consolidated(rows) and not has_consolidated(frame):
             outcome[doc] = {"causa": "versao_sem_demonstracao_consolidada", "guardada": surviving_id}
             continue
+        relabel = stored_scale(frame, rows)
+        if relabel:
+            frame = canonical(package(record), record, record["company_id"].removeprefix("BR_CVM_"), scale=relabel["escala_da_guardada"])
         built[doc] = frame
-        outcome[doc] = {"guardada": surviving_id, "linhas": frame.height}
+        outcome[doc] = {"guardada": surviving_id, "linhas": frame.height} | ({"escala_corrigida": relabel} if relabel else {})
     if built:
         new = pl.concat(list(built.values()), how="diagonal_relaxed")
         for doc, (scale, next_scale, n, k) in scale_off_versions(new, stored).items():
