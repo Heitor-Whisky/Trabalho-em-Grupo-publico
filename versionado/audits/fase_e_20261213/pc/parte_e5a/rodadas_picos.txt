@@ -1,0 +1,27 @@
+== e5a_0 2026-12-14T19:56:54-03:00
+  File "C:\motor_execucoes\wt_fase_e2\versionado\audits\fase_e_20261213\pc\parte_e5a\scripts\e5a_0_item15_1.py", line 57, in <module>
+    'capital_classe': cap.get(k), 'fracao': (qt / cap[k]) if (qt is not None and cap.get(k)) else None,
+                      ^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+[conferir] fim: c贸digo 1, pico 0.01 GB (teto 4.0 GB), 0.3 s
+== e5a_0 2026-12-14T19:57:02-03:00
+pacotes lidos 20 observa珲es 36 pacotes sem a linha 27
+[conferir] fim: c贸digo 0, pico 0.06 GB (teto 4.0 GB), 1.1 s
+== e5a_1_provas 2026-12-14T19:58:35-03:00
+rc=0 2026-12-14T19:59:24-03:00
+[conferir] fim: c贸digo 0, pico 0.32 GB (teto 4.0 GB), 47.2 s
+== e5a_2_comparar 2026-12-14T19:59:47-03:00
+rc=1 2026-12-14T19:59:49-03:00
+[conferir] fim: c贸digo 1, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5a_2_comparar 2026-12-14T20:02:03-03:00
+rc=0 2026-12-14T20:02:05-03:00
+[conferir] fim: c贸digo 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5a_isolado 2026-12-14T20:02:32-03:00
+rc=0 2026-12-14T20:02:35-03:00
+[conferir] fim: c贸digo 0, pico 0.05 GB (teto 4.0 GB), 0.8 s
+== e5a_1_provas 2026-12-14T20:02:38-03:00
+rc=0 2026-12-14T20:02:43-03:00
+[conferir] fim: c贸digo 0, pico 0.32 GB (teto 4.0 GB), 3.9 s
+== e5a_2_comparar 2026-12-14T20:02:43-03:00
+rc=0 2026-12-14T20:02:45-03:00
+[conferir] fim: c贸digo 0, pico 0.04 GB (teto 4.0 GB), 0.4 s

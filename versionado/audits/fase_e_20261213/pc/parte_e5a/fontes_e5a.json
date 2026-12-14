@@ -1,0 +1,155 @@
+{
+ "codigo": "e23e1ad",
+ "regra": {
+  "version": "tesouraria_prova_20261214",
+  "decisao": "Fase E, E5 (14/12/2026): o documento de tesouraria suspeito de escala trocada é decidido pelo balanço (custo médio da conta de ações em tesouraria contra a faixa de preço da ação) e pelo FRE datado do RAD; a composição dos vizinhos não decide (CEG 016616 e Wetzel 011991, conferência T2). Constantes da conferência T1 (versionado/audits/conferencia_20261209/pc/parte_t1). marketdata/live/tesouraria_prova.py.",
+  "faixa_grandeza": [
+   0.2,
+   5.0
+  ],
+  "janela_dias": 366,
+  "anos_preco": 5,
+  "folga_preco": 3,
+  "igual_emitidas": 0.005,
+  "janela_balanco_fre_dias": 183
+ },
+ "zips": {
+  "('ITR', 2011)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2011.zip",
+   "sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a"
+  },
+  "('ITR', 2012)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2012.zip",
+   "sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842"
+  },
+  "('ITR', 2013)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2013.zip",
+   "sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea"
+  },
+  "('ITR', 2014)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2014.zip",
+   "sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9"
+  },
+  "('ITR', 2015)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2015.zip",
+   "sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b"
+  },
+  "('ITR', 2016)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2016.zip",
+   "sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21"
+  },
+  "('ITR', 2017)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2017.zip",
+   "sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26"
+  },
+  "('ITR', 2018)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2018.zip",
+   "sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b"
+  },
+  "('ITR', 2019)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\itr\\itr_cia_aberta_2019.zip",
+   "sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021"
+  },
+  "('ITR', 2020)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2020.zip",
+   "sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+  },
+  "('ITR', 2021)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2021.zip",
+   "sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+  },
+  "('ITR', 2022)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2022.zip",
+   "sha256": "0a929545062110edd1e94e4e887a898626bba76efa25cafb41e80b128eef5743"
+  },
+  "('ITR', 2023)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2023.zip",
+   "sha256": "796960808c11cee1741a2a881a139777f13ce53f71710706cf6c31f8cd4b6b8a"
+  },
+  "('ITR', 2024)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2024.zip",
+   "sha256": "49830b15019274f9b279a2e7b42c3e0e513df768f5766d2d15fcb908da811fd6"
+  },
+  "('ITR', 2025)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2025.zip",
+   "sha256": "6df2922b90783a5e65314c3e48f3acde34564854f050ea7dd0433bffb0a99f1b"
+  },
+  "('ITR', 2026)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\itr\\itr_cia_aberta_2026.zip",
+   "sha256": "0722205f10db5bb9017ac844dcfb09ab1a3811f957ed62d678750f00807bd500"
+  },
+  "('DFP', 2010)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2010.zip",
+   "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff"
+  },
+  "('DFP', 2011)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2011.zip",
+   "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34"
+  },
+  "('DFP', 2012)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2012.zip",
+   "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849"
+  },
+  "('DFP', 2013)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2013.zip",
+   "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224"
+  },
+  "('DFP', 2014)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2014.zip",
+   "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28"
+  },
+  "('DFP', 2015)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2015.zip",
+   "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e"
+  },
+  "('DFP', 2016)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2016.zip",
+   "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5"
+  },
+  "('DFP', 2017)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2017.zip",
+   "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58"
+  },
+  "('DFP', 2018)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2018.zip",
+   "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f"
+  },
+  "('DFP', 2019)": {
+   "arquivo": "C:\\motor_execucoes\\trava_provas_20261210\\baixados\\dfp\\dfp_cia_aberta_2019.zip",
+   "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d"
+  },
+  "('DFP', 2020)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2020.zip",
+   "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e"
+  },
+  "('DFP', 2021)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2021.zip",
+   "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4"
+  },
+  "('DFP', 2022)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2022.zip",
+   "sha256": "3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626"
+  },
+  "('DFP', 2023)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2023.zip",
+   "sha256": "8a1d3fcbe713bb6ea7dbb028605f9a83ee2a94e4157d3b198e04732ad22705ec"
+  },
+  "('DFP', 2024)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2024.zip",
+   "sha256": "ddf81280f2d6e9b1090121ba41b695cd2dd1f87ce5d1a28d58969fd36d2e8c76"
+  },
+  "('DFP', 2025)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2025.zip",
+   "sha256": "d8624b54b2ab2f4963b3b3f3ddc8b159b4e5c9216d9788f711148c8570da31f8"
+  },
+  "('DFP', 2026)": {
+   "arquivo": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261207\\dfp\\dfp_cia_aberta_2026.zip",
+   "sha256": "d5a2905d4527f2b7c381501492be5788db3badd770efca3c7b1e4e01e079a0f6"
+  }
+ },
+ "cache_mapa_t1": "dd722ad47caec5d53f1d983e18a47ffc0c8ec64143e19a1dd214968db03c53af",
+ "cache_precos_t1": "983234db19c8b37e05d4acd11e88ca84ba3e1d101742ac5c9ebcd8c9a8b96e91",
+ "trechos_csv": "2278e460a629a1f60a349a66f05aa62cc2f77ce9d7843c1d419ed6975cd3491c",
+ "item15_1_rad_csv": "b11dcd524e0890a6fbf7946c15d3d4d79ff90efd499eef2c242a42102a1b99eb",
+ "docs_pendentes_t1": "1cfa03a8b235d0f792e540c883d9106375cd3d0be05cbaa1a96de1a5698ca56d"
+}
