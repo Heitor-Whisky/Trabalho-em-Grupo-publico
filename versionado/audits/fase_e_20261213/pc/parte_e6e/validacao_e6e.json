@@ -1,0 +1,76 @@
+{
+ "linhas": 7,
+ "camada": "conferencia_e6e_20261214",
+ "tabela_do_antes": "v2_24_bruta (igual à v15.3 nesses meses)",
+ "meses": [
+  "2015-09",
+  "2015-10",
+  "2015-11",
+  "2015-12",
+  "2016-01",
+  "2016-02",
+  "2016-03"
+ ],
+ "linhas_do_master_trocadas": [
+  [
+   "2015-09",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-10",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-11",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-12",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2016-01",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2016-02",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2016-03",
+   "conferencia_gol_20261214"
+  ]
+ ],
+ "com_o_registro_do_master": "passa (1026 linhas no master, 1026 na cópia; ler_erro_provado e ler_erro_provado_datas passam)",
+ "base_inteira_v2_24_bruta": {
+  "decide": 17,
+  "decide_nos_7_meses": 7,
+  "mudam_nos_7_meses": 7,
+  "ja_na_base": 0,
+  "divergentes": []
+ },
+ "base_inteira_v15_3": {
+  "decide": 13,
+  "decide_nos_7_meses": 7,
+  "mudam_nos_7_meses": 7,
+  "ja_na_base": 0,
+  "divergentes": [
+   [
+    "2025-07",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-08",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-09",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-10",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ]
+  ]
+ }
+}

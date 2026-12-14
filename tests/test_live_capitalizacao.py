@@ -574,7 +574,8 @@ CONFERENCIA_E7 = "conferencia_e7_20261213"  # Kroton 2012-09 (E7, 13/12/2026)
 CONFERENCIA_E8 = "conferencia_e8_20261213"  # Fiação São José e Veste (E8, 13/12/2026)
 CONFERENCIA_E6 = "conferencia_e6_20261213"  # provas soltas de quantidade (E6, 13/12/2026)
 CONFERENCIA_E6B = "conferencia_e6b_20261213"  # entrega das ações novas da Lupatech, CEEE-D e Bombril (E6b, 14/12/2026)
-CONFERENCIA_GOL = "conferencia_gol_20261214"  # GOL: ON a 1/35 da PN (estatuto), desdobro de 2015 e aumento de 2025 (14/12/2026)
+CONFERENCIA_GOL = "conferencia_gol_20261214"  # GOL: ON a 1/35 da PN (estatuto) e aumento de 2025 (14/12/2026)
+CONFERENCIA_E6E = "conferencia_e6e_20261214"  # GOL: ON e PN do documento de 2015-03 a 2016-03 (E6e e E6f, 14/12/2026)
 CONFERENCIA_Q2_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_q2/todos"
 
 
@@ -612,7 +613,7 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
                                                                                    CONFERENCIA_P3C, CONFERENCIA_P4B, CONFERENCIA_P7, CONFERENCIA_P8, CONFERENCIA_P12B,
                                                                                    CONFERENCIA_P14, CONFERENCIA_P16, CONFERENCIA_P18, CONFERENCIA_T1, CONFERENCIA_Q1, CONFERENCIA_T2,
                                                                                    CONFERENCIA_Q2, CONFERENCIA_E7, CONFERENCIA_E8, CONFERENCIA_E6,
-                                                                                   CONFERENCIA_E6B, CONFERENCIA_GOL]
+                                                                                   CONFERENCIA_E6B, CONFERENCIA_GOL, CONFERENCIA_E6E]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -1497,15 +1498,16 @@ def test_as_regras_de_unit_e_de_direitos_economicos_reproduzem_as_camadas_v12_3_
 
 def test_a_regra_da_gol_no_registro_reproduz_a_v12_3_sobre_a_saida_bruta_e_o_erro_provado_cobre_o_resto():
     """GOL (14/12/2026, cartão "Fração do estatuto"): a ON sem pregão próprio vale PN/35 desde o estatuto de 23/03/2015. Sobre a saída bruta do FF3 de
-    16/10, com as 17 linhas do erro provado da GOL fora (13 do desdobro de 2015, com a quantidade de ON de antes dele, e 4 de 2025-07 a 2025-10), a regra
+    16/10, com as 17 linhas do erro provado da GOL fora (13 de 2015-03 a 2016-03, com a ON de antes do desdobramento na linha, e 4 de 2025-07 a 2025-10), a regra
     muda só 2016-04 a 2026-05, igual à v15 (que tem a camada v12.3) em todos os meses."""
     est = cap.ler_estruturais(REGRAS)
     gol = [e for e in est["regras"] if e["company_id"] == "BR_CVM_019569"]
     assert len(gol) == 1 and gol[0]["regra"] == REGRAS_V12["BR_CVM_019569"] and gol[0]["entrega"] == "2015-03-23"
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0).filter(pl.col("company_id") == "BR_CVM_019569")
-    assert dict(reg.group_by("camada").len().iter_rows()) == {CONFERENCIA_GOL: 17}
-    desdobro = reg.filter(pl.col("ano_mes") <= "2016-03")
-    assert desdobro.height == 13 and (desdobro["antes"].cast(pl.Float64) - desdobro["depois"].cast(pl.Float64)).abs().max() < 1e-3
+    assert dict(reg.group_by("camada").len().iter_rows()) == {CONFERENCIA_GOL: 4, CONFERENCIA_E6E: 13}
+    # 2015-03 a 2016-03: ON e PN em circulação do documento (E6f), com as PN novas desde a homologação de 04/09/2015 (+23% a partir de 2015-09)
+    e6e = reg.filter(pl.col("camada") == CONFERENCIA_E6E).with_columns((pl.col("depois").cast(pl.Float64) / pl.col("antes").cast(pl.Float64) - 1).alias("v"))
+    assert (e6e["ano_mes"].min(), e6e["ano_mes"].max()) == ("2015-03", "2016-03") and e6e.filter(pl.col("ano_mes") >= "2015-09")["v"].min() > 0.22
     fix, _ = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), {"regras": gol, "pendentes": []}, set(reg.select("company_id", "ano_mes").iter_rows()))
     fix = fix.filter(pl.col("company_id") == "BR_CVM_019569")
     assert fix.height == 118 and (fix["ano_mes"].min(), fix["ano_mes"].max()) == ("2016-04", "2026-05")

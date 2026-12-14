@@ -1,0 +1,158 @@
+{
+ "linhas": 13,
+ "camada": "conferencia_e6e_20261214",
+ "tabela_do_antes": "v2_24_bruta (igual à v15.3 nesses meses)",
+ "meses": [
+  "2015-03",
+  "2015-04",
+  "2015-05",
+  "2015-06",
+  "2015-07",
+  "2015-08",
+  "2015-09",
+  "2015-10",
+  "2015-11",
+  "2015-12",
+  "2016-01",
+  "2016-02",
+  "2016-03"
+ ],
+ "prova_posterior": [
+  [
+   "2015-03",
+   "2015-05-12",
+   "DFP 45596 v1 de 2014-12-31 (entregue 2015-03-30)"
+  ],
+  [
+   "2015-04",
+   "2015-05-12",
+   "DFP 45596 v1 de 2014-12-31 (entregue 2015-03-30)"
+  ],
+  [
+   "2015-06",
+   "2015-08-13",
+   "ITR 46992 v1 de 2015-03-31 (entregue 2015-05-12)"
+  ],
+  [
+   "2015-07",
+   "2015-08-13",
+   "ITR 46992 v1 de 2015-03-31 (entregue 2015-05-12)"
+  ],
+  [
+   "2015-09",
+   "2015-11-11",
+   "ITR 50551 v2 de 2015-06-30 (entregue 2015-09-11)"
+  ],
+  [
+   "2015-10",
+   "2015-11-11",
+   "ITR 50551 v2 de 2015-06-30 (entregue 2015-09-11)"
+  ],
+  [
+   "2015-12",
+   "2016-03-29",
+   "ITR 51551 v1 de 2015-09-30 (entregue 2015-11-11)"
+  ],
+  [
+   "2016-01",
+   "2016-03-29",
+   "ITR 51551 v1 de 2015-09-30 (entregue 2015-11-11)"
+  ],
+  [
+   "2016-02",
+   "2016-03-29",
+   "ITR 51551 v1 de 2015-09-30 (entregue 2015-11-11)"
+  ],
+  [
+   "2016-03",
+   "2016-05-11",
+   "DFP 54661 v1 de 2015-12-31 (entregue 2016-03-29)"
+  ]
+ ],
+ "linhas_do_master_trocadas": [
+  [
+   "2015-03",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-04",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-05",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-06",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-07",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-08",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-09",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-10",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-11",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2015-12",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2016-01",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2016-02",
+   "conferencia_gol_20261214"
+  ],
+  [
+   "2016-03",
+   "conferencia_gol_20261214"
+  ]
+ ],
+ "com_o_registro_do_master": "passa (1026 linhas no master, 1026 na cópia; ler_erro_provado e ler_erro_provado_datas passam)",
+ "base_inteira_v2_24_bruta": {
+  "decide": 17,
+  "decide_nos_13_meses": 13,
+  "mudam_nos_13_meses": 13,
+  "ja_na_base": 0,
+  "divergentes": []
+ },
+ "base_inteira_v15_3": {
+  "decide": 13,
+  "decide_nos_13_meses": 13,
+  "mudam_nos_13_meses": 13,
+  "ja_na_base": 0,
+  "divergentes": [
+   [
+    "2025-07",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-08",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-09",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-10",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ]
+  ]
+ }
+}
