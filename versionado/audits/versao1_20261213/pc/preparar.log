@@ -1,0 +1,3101 @@
+2026-12-13 23:43:20,700 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\dfp\dfp_cia_aberta_2020.zip
+2026-12-13 23:43:21,030 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: dfp_cia_aberta_BPP_con_2020.csv
+2026-12-13 23:43:21,255 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: dfp_cia_aberta_BPP_ind_2020.csv
+2026-12-13 23:43:21,435 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: dfp_cia_aberta_DFC_MI_ind_2020.csv
+2026-12-13 23:43:22,097 [INFO] marketdata.sources.cvm.parser_statements: Parsed 671246 statement line items from dfp_cia_aberta_2020.zip
+2026-12-13 23:43:34,587 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\dfp\dfp_cia_aberta_2021.zip
+2026-12-13 23:43:35,611 [INFO] marketdata.sources.cvm.parser_statements: Parsed 664800 statement line items from dfp_cia_aberta_2021.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:02.07 elapsed)     
+2026-12-13 23:43:51,795 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\dfp\dfp_cia_aberta_2022.zip
+2026-12-13 23:43:52,819 [INFO] marketdata.sources.cvm.parser_statements: Parsed 662696 statement line items from dfp_cia_aberta_2022.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:02.23 elapsed)     
+2026-12-13 23:44:09,614 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\dfp\dfp_cia_aberta_2023.zip
+2026-12-13 23:44:10,622 [INFO] marketdata.sources.cvm.parser_statements: Parsed 675280 statement line items from dfp_cia_aberta_2023.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:02.45 elapsed)     
+2026-12-13 23:44:27,478 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\dfp\dfp_cia_aberta_2024.zip
+2026-12-13 23:44:28,510 [INFO] marketdata.sources.cvm.parser_statements: Parsed 666604 statement line items from dfp_cia_aberta_2024.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:02.63 elapsed)     
+2026-12-13 23:44:45,606 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\dfp\dfp_cia_aberta_2025.zip
+2026-12-13 23:44:46,545 [INFO] marketdata.sources.cvm.parser_statements: Parsed 640996 statement line items from dfp_cia_aberta_2025.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:03.17 elapsed)     
+2026-12-13 23:45:03,074 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\dfp\dfp_cia_aberta_2026.zip
+2026-12-13 23:45:03,149 [INFO] marketdata.sources.cvm.parser_statements: Parsed 13540 statement line items from dfp_cia_aberta_2026.zip
+2026-12-13 23:45:07,213 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\itr\itr_cia_aberta_2020.zip
+2026-12-13 23:45:07,946 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_con_2020.csv
+2026-12-13 23:45:08,206 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_ind_2020.csv
+2026-12-13 23:45:09,825 [INFO] marketdata.sources.cvm.parser_statements: Parsed 1934222 statement line items from itr_cia_aberta_2020.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:04.67 elapsed)     
+2026-12-13 23:45:46,739 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\itr\itr_cia_aberta_2021.zip
+2026-12-13 23:45:47,423 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_BPP_con_2021.csv
+2026-12-13 23:45:48,084 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_BPP_ind_2021.csv
+2026-12-13 23:45:48,499 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_con_2021.csv
+2026-12-13 23:45:48,783 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_ind_2021.csv
+2026-12-13 23:45:50,618 [INFO] marketdata.sources.cvm.parser_statements: Parsed 2070430 statement line items from itr_cia_aberta_2021.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:08.52 elapsed)     
+2026-12-13 23:46:38,120 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\itr\itr_cia_aberta_2022.zip
+2026-12-13 23:46:40,685 [INFO] marketdata.sources.cvm.parser_statements: Parsed 2022662 statement line items from itr_cia_aberta_2022.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:10.75 elapsed)     
+2026-12-13 23:47:28,679 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\itr\itr_cia_aberta_2023.zip
+2026-12-13 23:47:31,368 [INFO] marketdata.sources.cvm.parser_statements: Parsed 2002218 statement line items from itr_cia_aberta_2023.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:13.14 elapsed)     
+2026-12-13 23:48:23,592 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\itr\itr_cia_aberta_2024.zip
+2026-12-13 23:48:24,701 [WARNING] marketdata.sources.cvm.parser_statements: Literal-quote fallback with validated column counts: itr_cia_aberta_DFC_MI_ind_2024.csv
+2026-12-13 23:48:26,456 [INFO] marketdata.sources.cvm.parser_statements: Parsed 2027606 statement line items from itr_cia_aberta_2024.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:13.58 elapsed)     
+2026-12-13 23:49:19,427 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\itr\itr_cia_aberta_2025.zip
+2026-12-13 23:49:22,309 [INFO] marketdata.sources.cvm.parser_statements: Parsed 1965608 statement line items from itr_cia_aberta_2025.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:08.48 elapsed)     
+2026-12-13 23:50:11,335 [INFO] marketdata.sources.cvm.parser_statements: Parsing CVM financial statements package: <projeto>\data\raw\safras\20261124\itr\itr_cia_aberta_2026.zip
+2026-12-13 23:50:13,766 [INFO] marketdata.sources.cvm.parser_statements: Parsed 1826042 statement line items from itr_cia_aberta_2026.zip
+
+100% ▕██████████████████████████████████████▏ (00:00:10.11 elapsed)     
+Leitura rad_dfp_2011.parquet
+Leitura rad_dfp_2012.parquet
+Leitura rad_dfp_2017.parquet
+Leitura rad_dfp_2019.parquet
+Leitura rad_dfp_2020.parquet
+Leitura rad_itr_2011.parquet
+Leitura rad_itr_2012.parquet
+Leitura rad_itr_2013.parquet
+Leitura rad_itr_2015.parquet
+Leitura rad_itr_2016.parquet
+Leitura rad_itr_2018.parquet
+Leitura rad_itr_2019.parquet
+Leitura rad_itr_2020.parquet
+Leitura rad_itr_2021.parquet
+Leitura rad_itr_2023.parquet
+Leitura rad_itr_2025.parquet
+Leitura rad_itr_2026.parquet
+Componentes rad_dfp_2011.parquet
+Componentes rad_dfp_2012.parquet
+Componentes rad_dfp_2017.parquet
+Componentes rad_dfp_2019.parquet
+Componentes rad_dfp_2020.parquet
+Componentes rad_itr_2011.parquet
+Componentes rad_itr_2012.parquet
+Componentes rad_itr_2013.parquet
+Componentes rad_itr_2015.parquet
+Componentes rad_itr_2016.parquet
+Componentes rad_itr_2018.parquet
+Componentes rad_itr_2019.parquet
+Componentes rad_itr_2020.parquet
+Componentes rad_itr_2021.parquet
+Componentes rad_itr_2023.parquet
+Componentes rad_itr_2025.parquet
+Componentes rad_itr_2026.parquet
+Componentes rad_dfp_2011.parquet
+Componentes rad_dfp_2012.parquet
+Componentes rad_dfp_2017.parquet
+Componentes rad_dfp_2019.parquet
+Componentes rad_dfp_2020.parquet
+Componentes rad_itr_2011.parquet
+Componentes rad_itr_2012.parquet
+Componentes rad_itr_2013.parquet
+Componentes rad_itr_2015.parquet
+Componentes rad_itr_2016.parquet
+Componentes rad_itr_2018.parquet
+Componentes rad_itr_2019.parquet
+Componentes rad_itr_2020.parquet
+Componentes rad_itr_2021.parquet
+Componentes rad_itr_2023.parquet
+Componentes rad_itr_2025.parquet
+Componentes rad_itr_2026.parquet
+Leitura rad_dfp_2011.parquet
+Leitura rad_dfp_2012.parquet
+Leitura rad_dfp_2017.parquet
+Leitura rad_dfp_2019.parquet
+Leitura rad_dfp_2020.parquet
+Leitura rad_itr_2011.parquet
+Leitura rad_itr_2012.parquet
+Leitura rad_itr_2013.parquet
+Leitura rad_itr_2015.parquet
+Leitura rad_itr_2016.parquet
+Leitura rad_itr_2018.parquet
+Leitura rad_itr_2019.parquet
+Leitura rad_itr_2020.parquet
+Leitura rad_itr_2021.parquet
+Leitura rad_itr_2023.parquet
+Leitura rad_itr_2025.parquet
+Leitura rad_itr_2026.parquet
+Componentes rad_dfp_2011.parquet
+Componentes rad_dfp_2012.parquet
+Componentes rad_dfp_2017.parquet
+Componentes rad_dfp_2019.parquet
+Componentes rad_dfp_2020.parquet
+Componentes rad_itr_2011.parquet
+Componentes rad_itr_2012.parquet
+Componentes rad_itr_2013.parquet
+Componentes rad_itr_2015.parquet
+Componentes rad_itr_2016.parquet
+Componentes rad_itr_2018.parquet
+Componentes rad_itr_2019.parquet
+Componentes rad_itr_2020.parquet
+Componentes rad_itr_2021.parquet
+Componentes rad_itr_2023.parquet
+Componentes rad_itr_2025.parquet
+Componentes rad_itr_2026.parquet
+Componentes rad_dfp_2011.parquet
+Componentes rad_dfp_2012.parquet
+Componentes rad_dfp_2017.parquet
+Componentes rad_dfp_2019.parquet
+Componentes rad_dfp_2020.parquet
+Componentes rad_itr_2011.parquet
+Componentes rad_itr_2012.parquet
+Componentes rad_itr_2013.parquet
+Componentes rad_itr_2015.parquet
+Componentes rad_itr_2016.parquet
+Componentes rad_itr_2018.parquet
+Componentes rad_itr_2019.parquet
+Componentes rad_itr_2020.parquet
+Componentes rad_itr_2021.parquet
+Componentes rad_itr_2023.parquet
+Componentes rad_itr_2025.parquet
+Componentes rad_itr_2026.parquet
+{
+ "regra": "versao1-20261213",
+ "versoes_na_lista": 396,
+ "entram": 59,
+ "fora": {
+  "fora_da_selecao": [],
+  "ja_na_rodada": [
+   "102959",
+   "102960",
+   "103954",
+   "104119",
+   "104158",
+   "104274",
+   "104292",
+   "104363",
+   "104381",
+   "104437",
+   "104478",
+   "104785",
+   "105819",
+   "10633",
+   "10659",
+   "106986",
+   "107264",
+   "107304",
+   "107472",
+   "107825",
+   "108139",
+   "10890",
+   "109507",
+   "10999",
+   "110029",
+   "110184",
+   "110198",
+   "11185",
+   "11198",
+   "11200",
+   "11201",
+   "11205",
+   "11313",
+   "11363",
+   "11401",
+   "114425",
+   "114990",
+   "11501",
+   "115035",
+   "115072",
+   "115124",
+   "115189",
+   "115211",
+   "115237",
+   "115395",
+   "115422",
+   "115800",
+   "11850",
+   "118743",
+   "119167",
+   "119434",
+   "119558",
+   "11976",
+   "120498",
+   "120505",
+   "12051",
+   "120540",
+   "120935",
+   "12181",
+   "12209",
+   "122120",
+   "122167",
+   "12247",
+   "12292",
+   "12398",
+   "12510",
+   "125424",
+   "125769",
+   "125933",
+   "125945",
+   "12595",
+   "126179",
+   "126274",
+   "126355",
+   "126358",
+   "126400",
+   "12834",
+   "130692",
+   "131406",
+   "132618",
+   "132976",
+   "135601",
+   "135604",
+   "135866",
+   "136001",
+   "137495",
+   "137531",
+   "137539",
+   "138070",
+   "139090",
+   "139652",
+   "141557",
+   "141561",
+   "142780",
+   "142854",
+   "143140",
+   "143181",
+   "143319",
+   "143364",
+   "143402",
+   "143403",
+   "144348",
+   "144350",
+   "144421",
+   "146644",
+   "146793",
+   "146795",
+   "147301",
+   "147314",
+   "147501",
+   "147524",
+   "147700",
+   "147835",
+   "152182",
+   "155505",
+   "155540",
+   "158161",
+   "158482",
+   "159108",
+   "16024",
+   "16039",
+   "16072",
+   "16085",
+   "16088",
+   "16125",
+   "16139",
+   "16163",
+   "16211",
+   "16220",
+   "16235",
+   "16646",
+   "16842",
+   "16847",
+   "17208",
+   "17360",
+   "17721",
+   "17847",
+   "17919",
+   "18420",
+   "18540",
+   "18774",
+   "19114",
+   "19246",
+   "19709",
+   "20190",
+   "20248",
+   "20258",
+   "20331",
+   "20362",
+   "20737",
+   "21514",
+   "21534",
+   "21882",
+   "21948",
+   "21991",
+   "22259",
+   "22385",
+   "22730",
+   "25825",
+   "26177",
+   "26184",
+   "27661",
+   "27896",
+   "28701",
+   "30158",
+   "30540",
+   "30714",
+   "30814",
+   "30819",
+   "30917",
+   "31159",
+   "31595",
+   "32372",
+   "32394",
+   "32518",
+   "32549",
+   "32805",
+   "33197",
+   "33256",
+   "33332",
+   "33335",
+   "33372",
+   "33416",
+   "33417",
+   "33418",
+   "33419",
+   "36116",
+   "36299",
+   "36473",
+   "36934",
+   "37595",
+   "39872",
+   "40462",
+   "40792",
+   "40793",
+   "40833",
+   "41042",
+   "41044",
+   "41507",
+   "42302",
+   "42327",
+   "42440",
+   "42707",
+   "43104",
+   "43983",
+   "46083",
+   "46543",
+   "47163",
+   "48381",
+   "48911",
+   "49328",
+   "49522",
+   "49818",
+   "49896",
+   "51494",
+   "51532",
+   "51619",
+   "51668",
+   "51988",
+   "55369",
+   "56783",
+   "58258",
+   "58271",
+   "58274",
+   "58374",
+   "58658",
+   "59166",
+   "59465",
+   "60080",
+   "60235",
+   "60236",
+   "60431",
+   "60594",
+   "60928",
+   "61302",
+   "64178",
+   "64527",
+   "64697",
+   "64868",
+   "64965",
+   "65203",
+   "65226",
+   "65234",
+   "65265",
+   "65630",
+   "66669",
+   "66820",
+   "66828",
+   "66831",
+   "66897",
+   "66898",
+   "67405",
+   "67442",
+   "67539",
+   "67567",
+   "67616",
+   "67685",
+   "67958",
+   "68159",
+   "68209",
+   "69271",
+   "6949",
+   "70170",
+   "72161",
+   "7236",
+   "73284",
+   "74516",
+   "74658",
+   "75945",
+   "7610",
+   "7623",
+   "7629",
+   "76325",
+   "76353",
+   "76540",
+   "76588",
+   "76937",
+   "76998",
+   "77095",
+   "77099",
+   "77277",
+   "7758",
+   "77819",
+   "78024",
+   "78025",
+   "7870",
+   "79295",
+   "79660",
+   "80676",
+   "80695",
+   "8093",
+   "8201",
+   "8285",
+   "8300",
+   "83873",
+   "83880",
+   "85447",
+   "86260",
+   "86747",
+   "90014",
+   "90252",
+   "91347",
+   "92418",
+   "92613",
+   "92620",
+   "92641",
+   "93388",
+   "93750",
+   "94251",
+   "94381",
+   "94392",
+   "94417",
+   "94451",
+   "94572",
+   "95179",
+   "96068",
+   "96075",
+   "96121",
+   "96327",
+   "96460",
+   "96607",
+   "96610",
+   "96700",
+   "97133",
+   "97517",
+   "97928",
+   "97960",
+   "98116",
+   "98151",
+   "9818",
+   "98231",
+   "98285",
+   "98304",
+   "98367",
+   "98464",
+   "99019"
+  ],
+  "retirada_antes": [],
+  "sem_versao_guardada": [],
+  "conferencia_seis_contas": [],
+  "versao_sem_demonstracao_consolidada": [],
+  "escala_trocada": [
+   "134849"
+  ]
+ },
+ "por_versao": {
+  "102601": {
+   "guardada": "103282",
+   "linhas": 1162,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 490,
+    "iguais": 490
+   },
+   "versao": 1,
+   "documento": "BR_CVM_011975|DFP|2020-12-31"
+  },
+  "102959": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_023035|DFP|2020-12-31"
+  },
+  "102960": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_023035|DFP|2020-12-31"
+  },
+  "103954": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_002437|ITR|2021-03-31"
+  },
+  "104119": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025186|ITR|2021-03-31"
+  },
+  "104154": {
+   "guardada": "106082",
+   "linhas": 1216,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 764,
+    "iguais": 764
+   },
+   "versao": 1,
+   "documento": "BR_CVM_022349|ITR|2021-03-31"
+  },
+  "104158": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025208|ITR|2021-03-31"
+  },
+  "104274": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003654|ITR|2021-03-31"
+  },
+  "104292": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_010880|ITR|2021-03-31"
+  },
+  "104363": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025550|ITR|2021-03-31"
+  },
+  "104381": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024260|ITR|2021-03-31"
+  },
+  "104437": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011975|ITR|2021-03-31"
+  },
+  "104472": {
+   "guardada": "106409",
+   "linhas": 1156,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 678,
+    "iguais": 678
+   },
+   "versao": 1,
+   "documento": "BR_CVM_025135|ITR|2021-03-31"
+  },
+  "104478": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025488|ITR|2021-03-31"
+  },
+  "104785": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011207|ITR|2021-03-31"
+  },
+  "105819": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003204|ITR|2021-03-31"
+  },
+  "105870": {
+   "guardada": "106082",
+   "linhas": 1216,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 764,
+    "iguais": 764
+   },
+   "versao": 2,
+   "documento": "BR_CVM_022349|ITR|2021-03-31"
+  },
+  "10633": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_006173|ITR|2011-06-30"
+  },
+  "10659": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_006173|ITR|2011-06-30"
+  },
+  "106986": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007595|ITR|2021-03-31"
+  },
+  "107264": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025640|ITR|2021-06-30"
+  },
+  "107304": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021237|ITR|2021-06-30"
+  },
+  "107472": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025984|ITR|2021-06-30"
+  },
+  "107825": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018414|ITR|2021-03-31"
+  },
+  "108139": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_006815|ITR|2021-03-31"
+  },
+  "10890": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021334|ITR|2011-06-30"
+  },
+  "109507": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025950|ITR|2021-09-30"
+  },
+  "10999": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007544|ITR|2011-06-30"
+  },
+  "110029": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_002461|ITR|2021-09-30"
+  },
+  "110184": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025232|ITR|2021-09-30"
+  },
+  "110198": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_026093|ITR|2021-09-30"
+  },
+  "11185": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021008|ITR|2011-06-30"
+  },
+  "11198": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019836|ITR|2011-06-30"
+  },
+  "11200": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018961|ITR|2011-06-30"
+  },
+  "11201": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_018961|ITR|2011-06-30"
+  },
+  "11205": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_019836|ITR|2011-06-30"
+  },
+  "11313": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_018961|ITR|2011-06-30"
+  },
+  "11363": {
+   "causa": "ja_na_rodada",
+   "versao": 4,
+   "documento": "BR_CVM_018961|ITR|2011-06-30"
+  },
+  "11401": {
+   "causa": "ja_na_rodada",
+   "versao": 5,
+   "documento": "BR_CVM_018961|ITR|2011-06-30"
+  },
+  "114425": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025089|ITR|2022-03-31"
+  },
+  "114990": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025330|ITR|2022-03-31"
+  },
+  "11501": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011975|ITR|2011-06-30"
+  },
+  "115035": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019658|ITR|2022-03-31"
+  },
+  "115072": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_025330|ITR|2022-03-31"
+  },
+  "115124": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011398|ITR|2022-03-31"
+  },
+  "115189": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_010472|ITR|2022-03-31"
+  },
+  "115211": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025879|ITR|2022-03-31"
+  },
+  "115237": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024961|ITR|2022-03-31"
+  },
+  "115395": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_002437|ITR|2022-03-31"
+  },
+  "115422": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025550|ITR|2022-03-31"
+  },
+  "115800": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_002437|ITR|2022-03-31"
+  },
+  "11849": {
+   "guardada": "11851",
+   "linhas": 474,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 195,
+    "iguais": 195
+   },
+   "versao": 1,
+   "documento": "BR_CVM_018490|ITR|2011-03-31"
+  },
+  "11850": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_018490|ITR|2011-03-31"
+  },
+  "118743": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019763|ITR|2022-06-30"
+  },
+  "119167": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_008672|ITR|2022-06-30"
+  },
+  "119434": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020702|ITR|2022-06-30"
+  },
+  "119558": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014109|ITR|2022-06-30"
+  },
+  "11976": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_008893|ITR|2011-06-30"
+  },
+  "120498": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_008672|ITR|2022-06-30"
+  },
+  "120505": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_008672|ITR|2022-06-30"
+  },
+  "12051": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_013765|ITR|2011-03-31"
+  },
+  "120540": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020702|ITR|2022-06-30"
+  },
+  "120935": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019100|ITR|2022-06-30"
+  },
+  "12181": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019100|ITR|2011-09-30"
+  },
+  "12209": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014621|ITR|2011-09-30"
+  },
+  "122120": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019100|ITR|2022-09-30"
+  },
+  "122167": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019739|ITR|2022-09-30"
+  },
+  "12247": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_019100|ITR|2011-09-30"
+  },
+  "12292": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011070|ITR|2011-09-30"
+  },
+  "12398": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_005762|ITR|2011-09-30"
+  },
+  "12510": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007870|ITR|2011-09-30"
+  },
+  "125424": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_008605|DFP|2022-12-31"
+  },
+  "125769": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_026620|ITR|2023-03-31"
+  },
+  "125933": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021350|ITR|2023-03-31"
+  },
+  "125945": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_021350|ITR|2023-03-31"
+  },
+  "12595": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020141|ITR|2011-09-30"
+  },
+  "126179": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014311|ITR|2023-03-31"
+  },
+  "126274": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_004863|ITR|2023-03-31"
+  },
+  "126355": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020540|ITR|2023-03-31"
+  },
+  "126358": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003204|ITR|2023-03-31"
+  },
+  "126400": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025895|ITR|2023-03-31"
+  },
+  "12834": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020478|ITR|2011-09-30"
+  },
+  "130692": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_015369|ITR|2023-06-30"
+  },
+  "131406": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020966|DFP|2022-12-31"
+  },
+  "13172": {
+   "guardada": "30150",
+   "linhas": 1058,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 392,
+    "iguais": 392
+   },
+   "versao": 1,
+   "documento": "BR_CVM_006815|ITR|2011-09-30"
+  },
+  "132618": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_001570|ITR|2023-09-30"
+  },
+  "132976": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024112|ITR|2023-09-30"
+  },
+  "133131": {
+   "guardada": "138082",
+   "linhas": 8802,
+   "versao": 1,
+   "documento": "BR_CVM_016705|ITR|2023-09-30"
+  },
+  "134849": {
+   "causa": "escala_trocada",
+   "escala": "MIL",
+   "escala_seguinte": "MIL",
+   "linhas_comuns": 827,
+   "linhas_x1000": 797,
+   "versao": 1,
+   "documento": "BR_CVM_004820|DFP|2023-12-31"
+  },
+  "135601": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_016705|ITR|2023-09-30"
+  },
+  "135604": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019100|DFP|2023-12-31"
+  },
+  "13579": {
+   "guardada": "17601",
+   "linhas": 1074,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 575,
+    "iguais": 575
+   },
+   "versao": 1,
+   "documento": "BR_CVM_022691|ITR|2011-03-31"
+  },
+  "13580": {
+   "guardada": "17600",
+   "linhas": 1208,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 667,
+    "iguais": 667
+   },
+   "versao": 1,
+   "documento": "BR_CVM_022691|ITR|2011-06-30"
+  },
+  "13581": {
+   "guardada": "17599",
+   "linhas": 1218,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 674,
+    "iguais": 674
+   },
+   "versao": 1,
+   "documento": "BR_CVM_022691|ITR|2011-09-30"
+  },
+  "135866": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_015539|ITR|2024-03-31"
+  },
+  "13594": {
+   "guardada": "17601",
+   "linhas": 1074,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 575,
+    "iguais": 575
+   },
+   "versao": 2,
+   "documento": "BR_CVM_022691|ITR|2011-03-31"
+  },
+  "13595": {
+   "guardada": "17600",
+   "linhas": 1208,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 667,
+    "iguais": 667
+   },
+   "versao": 2,
+   "documento": "BR_CVM_022691|ITR|2011-06-30"
+  },
+  "136001": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019836|DFP|2023-12-31"
+  },
+  "137495": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_016306|ITR|2024-03-31"
+  },
+  "137531": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_005312|ITR|2024-03-31"
+  },
+  "137539": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019100|ITR|2024-03-31"
+  },
+  "138070": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_019836|DFP|2023-12-31"
+  },
+  "139090": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_005312|ITR|2024-03-31"
+  },
+  "139652": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022055|ITR|2024-03-31"
+  },
+  "141557": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_022055|ITR|2024-03-31"
+  },
+  "141561": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_022055|ITR|2024-03-31"
+  },
+  "142780": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025690|ITR|2024-09-30"
+  },
+  "142854": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_027626|ITR|2024-09-30"
+  },
+  "143140": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022349|ITR|2024-09-30"
+  },
+  "143181": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_022349|ITR|2024-09-30"
+  },
+  "143319": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021636|ITR|2024-09-30"
+  },
+  "143364": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_027626|ITR|2024-09-30"
+  },
+  "143402": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024058|ITR|2024-09-30"
+  },
+  "143403": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_024058|ITR|2024-09-30"
+  },
+  "144348": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025658|ITR|2024-09-30"
+  },
+  "144350": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_025658|ITR|2024-09-30"
+  },
+  "144421": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020966|DFP|2023-12-31"
+  },
+  "14448": {
+   "guardada": "17602",
+   "linhas": 1110,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 600,
+    "iguais": 600
+   },
+   "versao": 1,
+   "documento": "BR_CVM_022691|DFP|2011-12-31"
+  },
+  "14469": {
+   "guardada": "17602",
+   "linhas": 1110,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 600,
+    "iguais": 600
+   },
+   "versao": 2,
+   "documento": "BR_CVM_022691|DFP|2011-12-31"
+  },
+  "14474": {
+   "guardada": "17602",
+   "linhas": 1110,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 600,
+    "iguais": 600
+   },
+   "versao": 3,
+   "documento": "BR_CVM_022691|DFP|2011-12-31"
+  },
+  "146644": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_008672|ITR|2025-03-31"
+  },
+  "146793": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_002100|ITR|2025-03-31"
+  },
+  "146795": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024929|ITR|2025-03-31"
+  },
+  "147301": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_005380|ITR|2025-03-31"
+  },
+  "147314": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_005380|ITR|2025-03-31"
+  },
+  "147501": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_027057|ITR|2025-03-31"
+  },
+  "147524": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025259|ITR|2025-03-31"
+  },
+  "147700": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019623|ITR|2025-03-31"
+  },
+  "147835": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_004537|ITR|2025-03-31"
+  },
+  "148413": {
+   "guardada": "161034",
+   "linhas": 7510,
+   "versao": 1,
+   "documento": "BR_CVM_025461|ITR|2025-03-31"
+  },
+  "149291": {
+   "guardada": "161034",
+   "linhas": 4357,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 500,
+    "iguais": 500
+   },
+   "versao": 2,
+   "documento": "BR_CVM_025461|ITR|2025-03-31"
+  },
+  "151669": {
+   "guardada": "161035",
+   "linhas": 8822,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 584,
+    "iguais": 584
+   },
+   "versao": 1,
+   "documento": "BR_CVM_025461|ITR|2025-06-30"
+  },
+  "152182": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020702|ITR|2025-06-30"
+  },
+  "153432": {
+   "guardada": "161036",
+   "linhas": 8822,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 595,
+    "iguais": 595
+   },
+   "versao": 1,
+   "documento": "BR_CVM_025461|ITR|2025-09-30"
+  },
+  "153433": {
+   "guardada": "161036",
+   "linhas": 4505,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 595,
+    "iguais": 595
+   },
+   "versao": 2,
+   "documento": "BR_CVM_025461|ITR|2025-09-30"
+  },
+  "153435": {
+   "guardada": "161036",
+   "linhas": 4505,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 595,
+    "iguais": 595
+   },
+   "versao": 3,
+   "documento": "BR_CVM_025461|ITR|2025-09-30"
+  },
+  "155505": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_016306|DFP|2024-12-31"
+  },
+  "155540": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_016306|DFP|2024-12-31"
+  },
+  "158161": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025160|DFP|2025-12-31"
+  },
+  "15828": {
+   "guardada": "19296",
+   "linhas": 1038,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 415,
+    "iguais": 415
+   },
+   "versao": 1,
+   "documento": "BR_CVM_019305|DFP|2011-12-31"
+  },
+  "158482": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_016306|ITR|2025-03-31"
+  },
+  "158526": {
+   "guardada": "161037",
+   "linhas": 7522,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 525,
+    "iguais": 525
+   },
+   "versao": 1,
+   "documento": "BR_CVM_025461|ITR|2026-03-31"
+  },
+  "15888": {
+   "guardada": "17602",
+   "linhas": 1110,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 600,
+    "iguais": 600
+   },
+   "versao": 4,
+   "documento": "BR_CVM_022691|DFP|2011-12-31"
+  },
+  "15897": {
+   "guardada": "17602",
+   "linhas": 1110,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 600,
+    "iguais": 600
+   },
+   "versao": 5,
+   "documento": "BR_CVM_022691|DFP|2011-12-31"
+  },
+  "159108": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_015423|DFP|2025-12-31"
+  },
+  "16024": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_019305|DFP|2011-12-31"
+  },
+  "16039": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020478|DFP|2011-12-31"
+  },
+  "16072": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_016101|DFP|2011-12-31"
+  },
+  "16085": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_016101|DFP|2011-12-31"
+  },
+  "16088": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_006629|DFP|2011-12-31"
+  },
+  "16125": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_006629|DFP|2011-12-31"
+  },
+  "16139": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_016101|DFP|2011-12-31"
+  },
+  "16163": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020478|DFP|2011-12-31"
+  },
+  "16196": {
+   "guardada": "33260",
+   "linhas": 954,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 361,
+    "iguais": 345
+   },
+   "versao": 1,
+   "documento": "BR_CVM_006815|DFP|2011-12-31"
+  },
+  "16211": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_016632|DFP|2011-12-31"
+  },
+  "16220": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_009989|DFP|2011-12-31"
+  },
+  "16235": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_009989|DFP|2011-12-31"
+  },
+  "16646": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022799|DFP|2011-12-31"
+  },
+  "16842": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021431|ITR|2012-03-31"
+  },
+  "16847": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022500|ITR|2012-03-31"
+  },
+  "17208": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011398|ITR|2012-03-31"
+  },
+  "17360": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020257|ITR|2012-03-31"
+  },
+  "17721": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022799|ITR|2012-03-31"
+  },
+  "17847": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020931|ITR|2012-03-31"
+  },
+  "17879": {
+   "guardada": "19284",
+   "linhas": 1146,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 655,
+    "iguais": 647
+   },
+   "versao": 1,
+   "documento": "BR_CVM_022020|ITR|2012-03-31"
+  },
+  "17913": {
+   "guardada": "19284",
+   "linhas": 1294,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 655,
+    "iguais": 655
+   },
+   "versao": 2,
+   "documento": "BR_CVM_022020|ITR|2012-03-31"
+  },
+  "17919": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_022020|ITR|2012-03-31"
+  },
+  "18420": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_002437|ITR|2012-03-31"
+  },
+  "18540": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_006700|ITR|2012-03-31"
+  },
+  "18774": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021393|DFP|2011-12-31"
+  },
+  "19114": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_022500|ITR|2012-03-31"
+  },
+  "19246": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020257|ITR|2012-03-31"
+  },
+  "19709": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003336|ITR|2012-03-31"
+  },
+  "20190": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020346|ITR|2012-06-30"
+  },
+  "20248": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019330|ITR|2012-06-30"
+  },
+  "20258": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018970|ITR|2012-06-30"
+  },
+  "20331": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_004448|ITR|2012-06-30"
+  },
+  "20362": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_016861|ITR|2012-06-30"
+  },
+  "20571": {
+   "guardada": "21191",
+   "linhas": 1208,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 569,
+    "iguais": 569
+   },
+   "versao": 1,
+   "documento": "BR_CVM_008893|ITR|2012-06-30"
+  },
+  "20737": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022608|ITR|2012-06-30"
+  },
+  "21514": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021067|ITR|2012-06-30"
+  },
+  "21534": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_016306|ITR|2012-06-30"
+  },
+  "21882": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020010|ITR|2012-09-30"
+  },
+  "21948": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020010|ITR|2012-09-30"
+  },
+  "21991": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021300|ITR|2012-09-30"
+  },
+  "22259": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020494|ITR|2012-09-30"
+  },
+  "22385": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020524|ITR|2012-09-30"
+  },
+  "22730": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014524|ITR|2012-09-30"
+  },
+  "25769": {
+   "guardada": "26274",
+   "linhas": 958,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 399,
+    "iguais": 399
+   },
+   "versao": 1,
+   "documento": "BR_CVM_006815|DFP|2012-12-31"
+  },
+  "25825": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_013439|DFP|2012-12-31"
+  },
+  "26177": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_006815|DFP|2012-12-31"
+  },
+  "26184": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003190|DFP|2012-12-31"
+  },
+  "27661": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011070|ITR|2013-03-31"
+  },
+  "27896": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007811|ITR|2013-03-31"
+  },
+  "28701": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003190|ITR|2013-03-31"
+  },
+  "30105": {
+   "guardada": "30149",
+   "linhas": 958,
+   "versao": 1,
+   "documento": "BR_CVM_006815|ITR|2013-03-31"
+  },
+  "30145": {
+   "guardada": "30150",
+   "linhas": 1058,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 392,
+    "iguais": 392
+   },
+   "versao": 2,
+   "documento": "BR_CVM_006815|ITR|2011-09-30"
+  },
+  "30146": {
+   "guardada": "30149",
+   "linhas": 958,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 440,
+    "iguais": 440
+   },
+   "versao": 2,
+   "documento": "BR_CVM_006815|ITR|2013-03-31"
+  },
+  "30158": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_006343|ITR|2013-06-30"
+  },
+  "30540": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022519|ITR|2013-06-30"
+  },
+  "30714": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011070|ITR|2013-06-30"
+  },
+  "30814": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_011070|ITR|2013-06-30"
+  },
+  "30819": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020346|ITR|2013-06-30"
+  },
+  "30917": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007544|ITR|2013-06-30"
+  },
+  "31159": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014451|ITR|2013-06-30"
+  },
+  "31595": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_006629|ITR|2013-06-30"
+  },
+  "32372": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020028|ITR|2013-09-30"
+  },
+  "32394": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_017973|ITR|2013-09-30"
+  },
+  "32518": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018708|ITR|2013-09-30"
+  },
+  "32549": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020800|ITR|2013-09-30"
+  },
+  "32805": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020990|ITR|2013-09-30"
+  },
+  "33197": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014559|ITR|2013-09-30"
+  },
+  "33256": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021342|ITR|2013-09-30"
+  },
+  "33332": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_017914|ITR|2013-09-30"
+  },
+  "33335": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_017914|ITR|2013-09-30"
+  },
+  "33372": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_017973|ITR|2013-09-30"
+  },
+  "33416": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_023310|DFP|2012-12-31"
+  },
+  "33417": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_023310|ITR|2013-03-31"
+  },
+  "33418": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_023310|ITR|2013-06-30"
+  },
+  "33419": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_023310|ITR|2013-09-30"
+  },
+  "36116": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011207|DFP|2012-12-31"
+  },
+  "36299": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021342|DFP|2013-12-31"
+  },
+  "36473": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_008397|DFP|2013-12-31"
+  },
+  "36934": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003174|DFP|2012-12-31"
+  },
+  "37595": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_009393|ITR|2014-03-31"
+  },
+  "39872": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020141|ITR|2014-06-30"
+  },
+  "40462": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011070|ITR|2014-06-30"
+  },
+  "40792": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003190|ITR|2014-06-30"
+  },
+  "40793": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_015253|ITR|2014-06-30"
+  },
+  "40833": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_015253|ITR|2014-06-30"
+  },
+  "41042": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_003190|ITR|2014-06-30"
+  },
+  "41044": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_015253|ITR|2014-06-30"
+  },
+  "41507": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_009989|DFP|2013-12-31"
+  },
+  "42302": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020990|ITR|2014-09-30"
+  },
+  "42327": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020788|ITR|2014-09-30"
+  },
+  "42440": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020346|ITR|2014-09-30"
+  },
+  "42707": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020990|ITR|2014-09-30"
+  },
+  "43104": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_017914|ITR|2014-09-30"
+  },
+  "43983": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011258|ITR|2014-03-31"
+  },
+  "46083": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_009512|DFP|2014-12-31"
+  },
+  "46543": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019836|ITR|2015-03-31"
+  },
+  "47163": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011070|ITR|2015-03-31"
+  },
+  "47494": {
+   "guardada": "50288",
+   "linhas": 1200,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 673,
+    "iguais": 559
+   },
+   "versao": 1,
+   "documento": "BR_CVM_004146|ITR|2015-03-31"
+  },
+  "47594": {
+   "guardada": "50288",
+   "linhas": 1200,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 673,
+    "iguais": 673
+   },
+   "versao": 2,
+   "documento": "BR_CVM_004146|ITR|2015-03-31"
+  },
+  "48381": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022330|ITR|2014-06-30"
+  },
+  "48911": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022330|ITR|2014-09-30"
+  },
+  "49328": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019763|ITR|2015-06-30"
+  },
+  "49522": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022055|ITR|2015-06-30"
+  },
+  "49818": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011070|ITR|2015-06-30"
+  },
+  "49896": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019569|ITR|2015-06-30"
+  },
+  "51494": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_008605|ITR|2015-09-30"
+  },
+  "51532": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020745|ITR|2015-09-30"
+  },
+  "51619": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011070|ITR|2015-09-30"
+  },
+  "51668": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020524|ITR|2015-09-30"
+  },
+  "51988": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007544|ITR|2015-09-30"
+  },
+  "55369": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020087|ITR|2016-03-31"
+  },
+  "56576": {
+   "guardada": "57535",
+   "linhas": 954,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 350,
+    "iguais": 350
+   },
+   "versao": 1,
+   "documento": "BR_CVM_004448|ITR|2016-03-31"
+  },
+  "56783": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_006629|DFP|2015-12-31"
+  },
+  "57623": {
+   "guardada": "57643",
+   "linhas": 982,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 472,
+    "iguais": 472
+   },
+   "versao": 1,
+   "documento": "BR_CVM_021342|ITR|2016-03-31"
+  },
+  "58258": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012653|ITR|2016-06-30"
+  },
+  "58271": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014869|ITR|2016-06-30"
+  },
+  "58274": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003050|ITR|2016-06-30"
+  },
+  "58374": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_012653|ITR|2016-06-30"
+  },
+  "58658": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_012653|ITR|2016-06-30"
+  },
+  "59166": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018376|ITR|2016-06-30"
+  },
+  "59465": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012572|ITR|2016-06-30"
+  },
+  "60080": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018627|ITR|2016-09-30"
+  },
+  "60235": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024058|ITR|2016-03-31"
+  },
+  "60236": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024058|ITR|2016-06-30"
+  },
+  "60431": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012319|ITR|2016-06-30"
+  },
+  "60594": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024058|ITR|2016-09-30"
+  },
+  "60928": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018309|ITR|2016-09-30"
+  },
+  "61302": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_018627|ITR|2016-09-30"
+  },
+  "64178": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012319|ITR|2016-09-30"
+  },
+  "64527": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003158|DFP|2016-12-31"
+  },
+  "64697": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022470|ITR|2017-03-31"
+  },
+  "64868": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020931|ITR|2017-03-31"
+  },
+  "64965": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019925|ITR|2017-03-31"
+  },
+  "65203": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_016616|ITR|2017-03-31"
+  },
+  "65226": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_019925|ITR|2017-03-31"
+  },
+  "65234": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020451|ITR|2017-03-31"
+  },
+  "65265": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020451|ITR|2017-03-31"
+  },
+  "65630": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021393|ITR|2017-03-31"
+  },
+  "66669": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_004782|ITR|2017-03-31"
+  },
+  "66820": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021342|DFP|2016-12-31"
+  },
+  "66828": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_021342|DFP|2016-12-31"
+  },
+  "66831": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_021342|DFP|2016-12-31"
+  },
+  "66897": {
+   "causa": "ja_na_rodada",
+   "versao": 4,
+   "documento": "BR_CVM_021342|DFP|2016-12-31"
+  },
+  "66898": {
+   "causa": "ja_na_rodada",
+   "versao": 5,
+   "documento": "BR_CVM_021342|DFP|2016-12-31"
+  },
+  "67405": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012572|ITR|2017-03-31"
+  },
+  "67442": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022470|ITR|2017-06-30"
+  },
+  "67539": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021237|ITR|2017-06-30"
+  },
+  "67567": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_021237|ITR|2017-06-30"
+  },
+  "67616": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020010|ITR|2017-06-30"
+  },
+  "67685": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003190|ITR|2017-06-30"
+  },
+  "67958": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020648|ITR|2017-06-30"
+  },
+  "68159": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020184|ITR|2017-06-30"
+  },
+  "68209": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020184|ITR|2017-06-30"
+  },
+  "69271": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012653|ITR|2017-09-30"
+  },
+  "6949": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012793|ITR|2011-03-31"
+  },
+  "70170": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012319|ITR|2017-06-30"
+  },
+  "72161": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007595|ITR|2017-06-30"
+  },
+  "7235": {
+   "guardada": "9804",
+   "linhas": 1178,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 654,
+    "iguais": 566
+   },
+   "versao": 1,
+   "documento": "BR_CVM_008087|ITR|2011-03-31"
+  },
+  "7236": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020990|ITR|2011-03-31"
+  },
+  "72719": {
+   "guardada": "74293",
+   "linhas": 696,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 409,
+    "iguais": 404
+   },
+   "versao": 1,
+   "documento": "BR_CVM_020648|DFP|2017-12-31"
+  },
+  "73276": {
+   "guardada": "74293",
+   "linhas": 696,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 409,
+    "iguais": 409
+   },
+   "versao": 2,
+   "documento": "BR_CVM_020648|DFP|2017-12-31"
+  },
+  "73284": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014311|DFP|2017-12-31"
+  },
+  "73346": {
+   "guardada": "78619",
+   "linhas": 1150,
+   "versao": 1,
+   "documento": "BR_CVM_005410|ITR|2018-03-31"
+  },
+  "74516": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011070|ITR|2018-03-31"
+  },
+  "74658": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021393|ITR|2018-03-31"
+  },
+  "75945": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_017892|ITR|2018-03-31"
+  },
+  "7610": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020044|ITR|2011-03-31"
+  },
+  "7623": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020044|ITR|2011-03-31"
+  },
+  "7629": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_004820|ITR|2011-03-31"
+  },
+  "76325": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012319|ITR|2018-03-31"
+  },
+  "76353": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_012319|ITR|2018-03-31"
+  },
+  "76540": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012653|ITR|2018-06-30"
+  },
+  "76588": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_012653|ITR|2018-06-30"
+  },
+  "76937": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_010456|ITR|2018-06-30"
+  },
+  "76998": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_010456|ITR|2018-06-30"
+  },
+  "77095": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003077|ITR|2018-06-30"
+  },
+  "77099": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014346|ITR|2018-06-30"
+  },
+  "77277": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_006017|ITR|2018-06-30"
+  },
+  "7758": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020257|ITR|2011-03-31"
+  },
+  "77819": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_009989|DFP|2017-12-31"
+  },
+  "78024": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022500|ITR|2018-06-30"
+  },
+  "78025": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_022500|ITR|2018-06-30"
+  },
+  "7870": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019771|ITR|2011-03-31"
+  },
+  "79295": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_009539|ITR|2018-09-30"
+  },
+  "79660": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_027740|ITR|2018-09-30"
+  },
+  "80676": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_009539|ITR|2018-12-31"
+  },
+  "80695": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_009539|ITR|2018-12-31"
+  },
+  "8071": {
+   "guardada": "9924",
+   "linhas": 1148,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 612,
+    "iguais": 612
+   },
+   "versao": 1,
+   "documento": "BR_CVM_020656|ITR|2011-03-31"
+  },
+  "8093": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_020656|ITR|2011-03-31"
+  },
+  "8201": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_008087|ITR|2011-03-31"
+  },
+  "8285": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_013285|ITR|2011-03-31"
+  },
+  "8300": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_020044|ITR|2011-03-31"
+  },
+  "83492": {
+   "guardada": "99259",
+   "linhas": 1344,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 841,
+    "iguais": 804
+   },
+   "versao": 1,
+   "documento": "BR_CVM_014311|ITR|2019-03-31"
+  },
+  "83610": {
+   "guardada": "86749",
+   "linhas": 996,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 446,
+    "iguais": 446
+   },
+   "versao": 1,
+   "documento": "BR_CVM_014451|ITR|2019-03-31"
+  },
+  "83873": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007811|DFP|2018-12-31"
+  },
+  "83880": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_007811|DFP|2018-12-31"
+  },
+  "85447": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012319|DFP|2018-12-31"
+  },
+  "85921": {
+   "guardada": "93633",
+   "linhas": 1412,
+   "versao": 1,
+   "documento": "BR_CVM_004170|ITR|2019-06-30"
+  },
+  "85973": {
+   "guardada": "93633",
+   "linhas": 1074,
+   "versao": 2,
+   "documento": "BR_CVM_004170|ITR|2019-06-30"
+  },
+  "86260": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020621|ITR|2019-06-30"
+  },
+  "86747": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024260|ITR|2019-06-30"
+  },
+  "87073": {
+   "guardada": "96365",
+   "linhas": 1176,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 676,
+    "iguais": 676
+   },
+   "versao": 1,
+   "documento": "BR_CVM_024848|ITR|2019-03-31"
+  },
+  "8896": {
+   "guardada": "8958",
+   "linhas": 1084,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 485,
+    "iguais": 485
+   },
+   "versao": 1,
+   "documento": "BR_CVM_011975|ITR|2011-03-31"
+  },
+  "90014": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007595|ITR|2019-09-30"
+  },
+  "90252": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012319|ITR|2019-03-31"
+  },
+  "90933": {
+   "guardada": "90994",
+   "linhas": 1140,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 511,
+    "iguais": 511
+   },
+   "versao": 1,
+   "documento": "BR_CVM_011975|ITR|2019-03-31"
+  },
+  "91347": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025046|DFP|2019-12-31"
+  },
+  "92418": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018309|DFP|2019-12-31"
+  },
+  "92613": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022608|ITR|2020-03-31"
+  },
+  "92620": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_022608|ITR|2020-03-31"
+  },
+  "92641": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_024961|ITR|2020-03-31"
+  },
+  "93388": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020010|DFP|2019-12-31"
+  },
+  "93750": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_004820|ITR|2020-03-31"
+  },
+  "94235": {
+   "guardada": "94327",
+   "linhas": 470,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 88,
+    "iguais": 88
+   },
+   "versao": 1,
+   "documento": "BR_CVM_013854|ITR|2020-03-31"
+  },
+  "94251": {
+   "causa": "ja_na_rodada",
+   "versao": 3,
+   "documento": "BR_CVM_022608|ITR|2020-03-31"
+  },
+  "94283": {
+   "guardada": "94314",
+   "linhas": 1084,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 479,
+    "iguais": 479
+   },
+   "versao": 1,
+   "documento": "BR_CVM_011975|ITR|2019-06-30"
+  },
+  "94284": {
+   "guardada": "94315",
+   "linhas": 1094,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 471,
+    "iguais": 471
+   },
+   "versao": 1,
+   "documento": "BR_CVM_011975|ITR|2019-09-30"
+  },
+  "94381": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_003077|ITR|2020-03-31"
+  },
+  "94392": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019453|ITR|2020-03-31"
+  },
+  "94417": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_005380|ITR|2020-03-31"
+  },
+  "94451": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019100|ITR|2020-03-31"
+  },
+  "94473": {
+   "guardada": "94672",
+   "linhas": 1030,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 569,
+    "iguais": 569
+   },
+   "versao": 1,
+   "documento": "BR_CVM_007544|ITR|2020-03-31"
+  },
+  "94572": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007595|DFP|2019-12-31"
+  },
+  "95046": {
+   "guardada": "96277",
+   "linhas": 1098,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 423,
+    "iguais": 423
+   },
+   "versao": 1,
+   "documento": "BR_CVM_011975|ITR|2020-03-31"
+  },
+  "95179": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_011975|ITR|2020-03-31"
+  },
+  "95598": {
+   "guardada": "96766",
+   "linhas": 1298,
+   "versao": 1,
+   "documento": "BR_CVM_023310|DFP|2019-12-31"
+  },
+  "95658": {
+   "guardada": "108734",
+   "linhas": 1236,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 587,
+    "iguais": 587
+   },
+   "versao": 1,
+   "documento": "BR_CVM_023426|ITR|2020-06-30"
+  },
+  "96068": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_021067|ITR|2020-06-30"
+  },
+  "96075": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020354|ITR|2020-06-30"
+  },
+  "96121": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019658|ITR|2020-06-30"
+  },
+  "96303": {
+   "guardada": "97108",
+   "linhas": 1394,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 777,
+    "iguais": 777
+   },
+   "versao": 1,
+   "documento": "BR_CVM_025003|ITR|2020-06-30"
+  },
+  "96327": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_018708|ITR|2020-06-30"
+  },
+  "96460": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_004081|ITR|2020-06-30"
+  },
+  "96607": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_015458|ITR|2020-06-30"
+  },
+  "96610": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_004693|ITR|2020-06-30"
+  },
+  "96700": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_011207|ITR|2020-06-30"
+  },
+  "97133": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_019658|ITR|2020-06-30"
+  },
+  "97517": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025372|DFP|2019-12-31"
+  },
+  "97928": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_019763|ITR|2020-09-30"
+  },
+  "97960": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_007595|ITR|2020-06-30"
+  },
+  "98052": {
+   "guardada": "108736",
+   "linhas": 1258,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 623,
+    "iguais": 623
+   },
+   "versao": 1,
+   "documento": "BR_CVM_023426|ITR|2020-09-30"
+  },
+  "98116": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_001570|ITR|2020-09-30"
+  },
+  "98151": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_022519|ITR|2020-09-30"
+  },
+  "9818": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_012840|ITR|2011-03-31"
+  },
+  "98231": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_025372|ITR|2020-09-30"
+  },
+  "98285": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_014346|ITR|2020-09-30"
+  },
+  "98304": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_014346|ITR|2020-09-30"
+  },
+  "98367": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_020770|ITR|2020-09-30"
+  },
+  "98388": {
+   "guardada": "99151",
+   "linhas": 1252,
+   "escala_corrigida": {
+    "escala_declarada": "UNIDADE",
+    "escala_da_guardada": "MIL",
+    "linhas_comuns": 704,
+    "iguais": 704
+   },
+   "versao": 1,
+   "documento": "BR_CVM_025100|ITR|2020-09-30"
+  },
+  "98464": {
+   "causa": "ja_na_rodada",
+   "versao": 1,
+   "documento": "BR_CVM_015458|ITR|2020-09-30"
+  },
+  "99019": {
+   "causa": "ja_na_rodada",
+   "versao": 2,
+   "documento": "BR_CVM_015458|ITR|2020-09-30"
+  }
+ },
+ "linhas": {
+  "pit_basic": 671125,
+  "pit_legacy": 1617234,
+  "pit_current": 2435275,
+  "restated_basic": 758082,
+  "restated_legacy": 1828467,
+  "restated_current": 2757241,
+  "documentos_pit": {
+   "antes": 20935,
+   "depois": 20960
+  },
+  "documentos_restated": {
+   "antes": 23760,
+   "depois": 23819
+  },
+  "controles": {
+   "antes": 1358747,
+   "depois": 1365425
+  }
+ },
+ "regras_copiadas": {
+  "controle": 0,
+  "de_origem": [],
+  "metadados": 30,
+  "arquivo": null
+ },
+ "catalogo_de_metadados": {
+  "lido": "<projeto>\\data\\audits\\v15_20261024\\documentary_metadata_v6.json",
+  "copia": "<motor>\\vivo_versao1_prova\\insumos\\metadados_versao1.json"
+ },
+ "fora_da_lista_pit": {
+  "BR_CVM_004146|ITR|2015-03-31|1|47494": "substituida_antes_da_formacao",
+  "BR_CVM_004170|ITR|2019-06-30|1|85921": "substituida_antes_da_formacao",
+  "BR_CVM_004448|ITR|2016-03-31|1|56576": "substituida_antes_da_formacao",
+  "BR_CVM_006815|ITR|2011-09-30|2|30145": "substituida_antes_da_formacao",
+  "BR_CVM_006815|ITR|2013-03-31|1|30105": "substituida_antes_da_formacao",
+  "BR_CVM_006815|ITR|2013-03-31|2|30146": "substituida_antes_da_formacao",
+  "BR_CVM_008087|ITR|2011-03-31|1|7235": "substituida_antes_da_formacao",
+  "BR_CVM_008893|ITR|2012-06-30|1|20571": "substituida_antes_da_formacao",
+  "BR_CVM_011975|ITR|2011-03-31|1|8896": "substituida_antes_da_formacao",
+  "BR_CVM_011975|ITR|2019-03-31|1|90933": "substituida_antes_da_formacao",
+  "BR_CVM_011975|ITR|2019-06-30|1|94283": "substituida_antes_da_formacao",
+  "BR_CVM_011975|ITR|2019-09-30|1|94284": "substituida_antes_da_formacao",
+  "BR_CVM_011975|ITR|2020-03-31|1|95046": "substituida_antes_da_formacao",
+  "BR_CVM_013854|ITR|2020-03-31|1|94235": "substituida_antes_da_formacao",
+  "BR_CVM_018490|ITR|2011-03-31|1|11849": "substituida_antes_da_formacao",
+  "BR_CVM_020648|DFP|2017-12-31|2|73276": "substituida_antes_da_formacao",
+  "BR_CVM_020656|ITR|2011-03-31|1|8071": "substituida_antes_da_formacao",
+  "BR_CVM_021342|ITR|2016-03-31|1|57623": "substituida_antes_da_formacao",
+  "BR_CVM_022020|ITR|2012-03-31|1|17879": "substituida_antes_da_formacao",
+  "BR_CVM_022020|ITR|2012-03-31|2|17913": "substituida_antes_da_formacao",
+  "BR_CVM_022349|ITR|2021-03-31|1|104154": "substituida_antes_da_formacao",
+  "BR_CVM_022349|ITR|2021-03-31|2|105870": "substituida_antes_da_formacao",
+  "BR_CVM_022691|DFP|2011-12-31|1|14448": "substituida_antes_da_formacao",
+  "BR_CVM_022691|DFP|2011-12-31|2|14469": "substituida_antes_da_formacao",
+  "BR_CVM_022691|DFP|2011-12-31|4|15888": "substituida_antes_da_formacao",
+  "BR_CVM_022691|DFP|2011-12-31|5|15897": "substituida_antes_da_formacao",
+  "BR_CVM_022691|ITR|2011-03-31|1|13579": "substituida_antes_da_formacao",
+  "BR_CVM_022691|ITR|2011-06-30|1|13580": "substituida_antes_da_formacao",
+  "BR_CVM_023310|DFP|2019-12-31|1|95598": "substituida_antes_da_formacao",
+  "BR_CVM_025003|ITR|2020-06-30|1|96303": "substituida_antes_da_formacao",
+  "BR_CVM_025100|ITR|2020-09-30|1|98388": "substituida_antes_da_formacao",
+  "BR_CVM_025461|ITR|2025-03-31|1|148413": "substituida_antes_da_formacao",
+  "BR_CVM_025461|ITR|2025-09-30|1|153432": "substituida_antes_da_formacao",
+  "BR_CVM_025461|ITR|2025-09-30|2|153433": "substituida_antes_da_formacao"
+ },
+ "herdados": [
+  "dependency_contract_integracao_v17.json",
+  "dependency_contract_integracao_v17_reapresentado.json",
+  "dependency_contract_reintegracao_v17.json",
+  "dependency_contract_reintegracao_v17_reapresentado.json"
+ ],
+ "quebras_receita": {
+  "quebras": 240,
+  "companhias": 111,
+  "consolidado": 147,
+  "excecoes": 16,
+  "versoes_substituidas": {
+   "documentos_com_versao_posterior": 1104,
+   "na_trava": 411,
+   "so_com_versoes_posteriores_iguais": 693,
+   "versao_posterior_sem_data_de_entrega": 0,
+   "releitura": {
+    "documentos": 411,
+    "linhas_que_mudam": 7731,
+    "sem_data": 0,
+    "linhas_com_lista_de_prova": 38223,
+    "listas_de_prova": 24151
+   }
+  },
+  "acumulados_contraditados": {
+   "linhas": 11,
+   "documentos": 9,
+   "companhias": 8,
+   "por_caso": {
+    "outra_escala": 1,
+    "sinal_trocado": 10
+   },
+   "linhas_repetidas": 20,
+   "por_desempate": {
+    "accumulated_wrong": 8,
+    "inconclusive": 2,
+    "quarter_alone_wrong": 1
+   },
+   "regras_curadas": {
+    "linhas": 4196,
+    "aplicadas": 4154,
+    "vazias": 1874,
+    "prova_depois_da_entrega": 42
+   },
+   "primeiro_trimestre": {
+    "pares": 71,
+    "documentos": 21,
+    "companhias": 15,
+    "por_caso": {
+     "outra_escala": 1,
+     "sinal_trocado": 70
+    },
+    "linhas_repetidas": 510,
+    "por_desempate": {
+     "first_quarter_wrong": 45,
+     "inconclusive": 9,
+     "next_document_wrong": 11,
+     "sem_desempate": 6
+    },
+    "desempate_pela_dva": {
+     "first_quarter_wrong": 4,
+     "sem_dva": 67
+    },
+    "linhas_da_dva": 39,
+    "pares_sem_dva_na_fonte": 0
+   }
+  },
+  "desempate_documento_seguinte": null,
+  "contratos": {
+   "dependency_contract_integracao_v17.json": {
+    "variaveis": [
+     "revenue_quarter",
+     "round7__revenue_quarter"
+    ],
+    "entradas": 480,
+    "veiculo": "veiculo_20261213",
+    "identidade_lucro": "identidade_lucro_20261208",
+    "conflito_rotas": "conflito_rotas_20261208",
+    "rota_dre": "rota_dre_20261208",
+    "versao_substituida": "versao_substituida_20261209-3f50428ededa",
+    "acumulado_contraditado": "acumulado_contraditado_20261209-a225662e5e7e",
+    "conflito_rotas_desempate": null,
+    "sha256": "276d3e5d44fb187ed4d9e4d7a1394c7e7a42426924c0cb9c657348b2b13da0d6"
+   },
+   "dependency_contract_integracao_v17_reapresentado.json": {
+    "variaveis": [
+     "revenue_quarter",
+     "round7__revenue_quarter"
+    ],
+    "entradas": 480,
+    "veiculo": "veiculo_20261213",
+    "identidade_lucro": "identidade_lucro_20261208",
+    "conflito_rotas": "conflito_rotas_20261208",
+    "rota_dre": "rota_dre_20261208",
+    "versao_substituida": "versao_substituida_20261209-3f50428ededa",
+    "acumulado_contraditado": "acumulado_contraditado_20261209-a225662e5e7e",
+    "conflito_rotas_desempate": null,
+    "sha256": "237d062d4e4b905c8429d341a5a27a61c44cad7a58276977dadc0dbf527c1d87"
+   },
+   "dependency_contract_reintegracao_v17.json": {
+    "variaveis": [
+     "revenue_quarter",
+     "round7__revenue_quarter"
+    ],
+    "entradas": 480,
+    "veiculo": "veiculo_20261213",
+    "identidade_lucro": "identidade_lucro_20261208",
+    "conflito_rotas": "conflito_rotas_20261208",
+    "rota_dre": "rota_dre_20261208",
+    "versao_substituida": "versao_substituida_20261209-3f50428ededa",
+    "acumulado_contraditado": "acumulado_contraditado_20261209-a225662e5e7e",
+    "conflito_rotas_desempate": null,
+    "sha256": "1120dc73ae4a166bd7804cea8cf959ddb30f6e8af10d57eb4f285f051d26a91d"
+   },
+   "dependency_contract_reintegracao_v17_reapresentado.json": {
+    "variaveis": [
+     "revenue_quarter",
+     "round7__revenue_quarter"
+    ],
+    "entradas": 480,
+    "veiculo": "veiculo_20261213",
+    "identidade_lucro": "identidade_lucro_20261208",
+    "conflito_rotas": "conflito_rotas_20261208",
+    "rota_dre": "rota_dre_20261208",
+    "versao_substituida": "versao_substituida_20261209-3f50428ededa",
+    "acumulado_contraditado": "acumulado_contraditado_20261209-a225662e5e7e",
+    "conflito_rotas_desempate": null,
+    "sha256": "a4b229f8a174e636c5d959139ada95517ab249ff8a3f144b02d08ccb4b7e36e4"
+   }
+  },
+  "trocas": 0
+ },
+ "rotulo": "versao1_prova",
+ "a_partir": "rodada5",
+ "versao1": {
+  "pacotes": "<motor>\\itr_dfp_versao1_rad_20261208",
+  "lista": "<projeto>\\versionado\\audits\\rad_versao1_20261208\\pc\\lista_v1.csv",
+  "indice": "<projeto>\\versionado\\audits\\rad_versao1_20261208\\pc\\indice_zips_sha256.csv",
+  "comparadas": "<projeto>\\versionado\\audits\\rad_versao1_20261208\\pc\\versoes_comparadas.csv"
+ },
+ "safras_guardadas": [
+  "<projeto>/data/raw/safras/20261124"
+ ],
+ "trava_regras_curadas": {
+  "regras_curadas": 47,
+  "com_registro": true,
+  "politica_igual": true
+ },
+ "codigo_vivo": "34682de247c6eef98af4fdb80c41c52056a646982680a9fcdf9c2a2cba1f1b62",
+ "regras_vivas": {
+  "versionado/live/veiculo.json": "03427a0c476d1dd8f3bde25d2af7a1ad5502ccadbd9e6a6ffddd38c305898abd",
+  "versionado/live/identidade_lucro.json": "0624d2f8a4d79af07115656fec0d63ca3694ec4ebf16bc0bb08664ffb1d23248",
+  "versionado/live/conflito_rotas.json": "8907094121e27dab1dae4d8be59a55583a8348397ebe7cbcca26b6db383b2f7e",
+  "versionado/live/rota_dre.json": "5f55177a7cc5c9ea37f9f8e0f8556968f3aa880f685d98faf289e6e15ad079a7",
+  "versionado/live/versao_substituida.json": "7c846c4fb02662cbf90a6dd3e1d5f5d61e62dc5dfec0c08e5cca6517c0e550f0",
+  "versionado/live/acumulado_contraditado.json": "90df2592b8667c7ffcd9939d4b46e542835dcc4721226e3ccb3a254a47b19364",
+  "versionado/live/conflito_rotas_desempate.json": null,
+  "versionado/live/capex_obra_concessao.json": "f8838bc42898beb435244c0ad2d02ca575321e6cbd5d789ac6f4336fa1b8067f",
+  "versionado/live/regras_curadas.json": "5ae67cc023b4c4d8d840295122a7cdbe7028f91d66e7def66b189fa0da69dcf4",
+  "versionado/live/versao1.json": "24bb6a5137f0e2a4bb2c5e00472d01c53e8efddf06a4e439069e2a8ddbfc8791"
+ }
+}

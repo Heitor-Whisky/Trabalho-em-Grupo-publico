@@ -25,6 +25,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.live import curation
+from marketdata.utils.paths import localizar
 
 FILE = Path("versionado/live/versoes_fora.json")
 FIELDS = ("document_id", "document_key", "substituta", "motivo", "prova")
@@ -49,7 +50,7 @@ def load(root: Path) -> list:
         missing = [f for f in FIELDS if not entry.get(f)]
         if missing:
             raise VersionsError(f"{FILE}: {entry.get('document_id')}: faltam {missing}")
-        if not (Path(root) / entry["prova"]).exists():
+        if not localizar(entry["prova"], root).exists():  # the proof may be in versionado/ (13/12/2026), where the file still names data/
             raise VersionsError(f"{FILE}: {entry['document_id']}: prova ausente: {entry['prova']}")
         if entry["document_key"].rsplit("|", 1)[-1] != str(entry["document_id"]) or entry["substituta"] == entry["document_key"]:
             raise VersionsError(f"{FILE}: {entry['document_id']}: chave do documento ou substituta incoerente")

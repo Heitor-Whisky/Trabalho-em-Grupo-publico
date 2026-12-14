@@ -59,6 +59,8 @@ def update_arguments(parser):
     parser.add_argument("--versoes-fora", dest="versoes_fora", action="store_true", help="em preparar, tira das entradas as versões de versionado/live/versoes_fora.json (primeira versão com erro provado, trocada pela reapresentação)")
     parser.add_argument("--juiz-ebitda", dest="juiz_ebitda", type=Path, help="em preparar, o catálogo do EBITDA divulgado (atualizar ebitda-divulgado) que o juiz entre a D&A da DVA "
                         "e a da DFC e o último recurso leem; pede --dicionario com disclosed_ebitda_judge ou disclosed_ebitda_last_resort ligado, e a rodada é inteira")
+    parser.add_argument("--versao1", action="store_true", help="em preparar com --a-partir, soma às entradas da rodada anterior a versão 1 e as intermediárias do RAD dos documentos reapresentados (A2, marketdata/live/versao1.py)")
+    parser.add_argument("--safra-guardada", dest="safra_guardada", action="append", help="em preparar --versao1, pasta de safra cujos arquivos trazem versões guardadas entregues depois da v17; repita para mais de uma")
     parser.add_argument("--safra", help="em preparar, pasta de uma safra datada: soma os documentos novos às entradas da rodada de --a-partir")
     parser.add_argument("--piloto", action="store_true", help="em rodar e comparar, só as companhias do piloto")
     parser.add_argument("--destacado", action="store_true", help="em rodar, entrega a rodada a uma tarefa que sobrevive ao fim da sessão")
