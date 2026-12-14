@@ -1,0 +1,250 @@
+[
+ {
+  "company_id": "BR_CVM_026069",
+  "classe": "outro_documento",
+  "visao": "pit",
+  "exemplo_celula": "2024-12-31 assets_prior_year_at_current_cutoff",
+  "demonstracao": "BPA",
+  "conta": "1",
+  "janela_inicio": null,
+  "janela_fim": "2023-12-31",
+  "valor_no_motor": 3982727000.0,
+  "ganhou": {
+   "cd_cvm": "26069",
+   "tipo": "DFP",
+   "dt_refer": "2024-12-31",
+   "versao": 1,
+   "id_doc": "145719",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "26069",
+   "tipo": "DFP",
+   "dt_refer": "2023-12-31",
+   "versao": 1,
+   "id_doc": "135146",
+   "escopo": "I",
+   "valor_no_motor": 3982727000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_018368",
+  "classe": "proprio_periodo_outro_escopo",
+  "visao": "restated",
+  "exemplo_celula": "2023-12-31 assets",
+  "demonstracao": "BPA",
+  "conta": "1",
+  "janela_inicio": null,
+  "janela_fim": "2023-12-31",
+  "valor_no_motor": 3689053000.0,
+  "ganhou": {
+   "cd_cvm": "18368",
+   "tipo": "DFP",
+   "dt_refer": "2023-12-31",
+   "versao": 1,
+   "id_doc": "134350",
+   "escopo": "I"
+  },
+  "proprio": null
+ },
+ {
+  "company_id": "BR_CVM_026069",
+  "classe": "outro_documento",
+  "visao": "pit",
+  "exemplo_celula": "2024-12-31 invested_capital_prior_year",
+  "demonstracao": "BPP",
+  "conta": "2.02.01",
+  "janela_inicio": null,
+  "janela_fim": "2023-12-31",
+  "valor_no_motor": 1866845000.0,
+  "ganhou": {
+   "cd_cvm": "26069",
+   "tipo": "DFP",
+   "dt_refer": "2024-12-31",
+   "versao": 1,
+   "id_doc": "145719",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "26069",
+   "tipo": "DFP",
+   "dt_refer": "2023-12-31",
+   "versao": 1,
+   "id_doc": "135146",
+   "escopo": "I",
+   "valor_no_motor": 1866845000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_018368",
+  "classe": "proprio_periodo_outro_escopo",
+  "visao": "restated",
+  "exemplo_celula": "2023-12-31 equity",
+  "demonstracao": "BPP",
+  "conta": "2.03",
+  "janela_inicio": null,
+  "janela_fim": "2023-12-31",
+  "valor_no_motor": 1822144000.0,
+  "ganhou": {
+   "cd_cvm": "18368",
+   "tipo": "DFP",
+   "dt_refer": "2023-12-31",
+   "versao": 1,
+   "id_doc": "134350",
+   "escopo": "I"
+  },
+  "proprio": null
+ },
+ {
+  "company_id": "BR_CVM_026069",
+  "classe": "outro_documento",
+  "visao": "pit",
+  "exemplo_celula": "2024-12-31 invested_capital_prior_year",
+  "demonstracao": "BPP",
+  "conta": "2.03",
+  "janela_inicio": null,
+  "janela_fim": "2023-12-31",
+  "valor_no_motor": 1229942000.0,
+  "ganhou": {
+   "cd_cvm": "26069",
+   "tipo": "DFP",
+   "dt_refer": "2024-12-31",
+   "versao": 1,
+   "id_doc": "145719",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "26069",
+   "tipo": "DFP",
+   "dt_refer": "2023-12-31",
+   "versao": 1,
+   "id_doc": "135146",
+   "escopo": "I",
+   "valor_no_motor": 1229942000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_025704",
+  "classe": "outro_documento",
+  "visao": "pit",
+  "exemplo_celula": "2022-12-31 assets_prior_year_at_current_cutoff",
+  "demonstracao": "BPA",
+  "conta": "1",
+  "janela_inicio": null,
+  "janela_fim": "2021-12-31",
+  "valor_no_motor": 955127000.0,
+  "ganhou": {
+   "cd_cvm": "25704",
+   "tipo": "ITR",
+   "dt_refer": "2022-09-30",
+   "versao": 3,
+   "id_doc": "123640",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "25704",
+   "tipo": "DFP",
+   "dt_refer": "2021-12-31",
+   "versao": 2,
+   "id_doc": "113253",
+   "escopo": "I",
+   "valor_no_motor": 955127000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_025704",
+  "classe": "outro_documento",
+  "visao": "pit",
+  "exemplo_celula": "2022-12-31 invested_capital_prior_year",
+  "demonstracao": "BPP",
+  "conta": "2.03",
+  "janela_inicio": null,
+  "janela_fim": "2021-12-31",
+  "valor_no_motor": 652838000.0,
+  "ganhou": {
+   "cd_cvm": "25704",
+   "tipo": "ITR",
+   "dt_refer": "2022-09-30",
+   "versao": 3,
+   "id_doc": "123640",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "25704",
+   "tipo": "DFP",
+   "dt_refer": "2021-12-31",
+   "versao": 2,
+   "id_doc": "113253",
+   "escopo": "I",
+   "valor_no_motor": 652838000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_004693",
+  "classe": "outro_documento",
+  "visao": "pit",
+  "exemplo_celula": "2021-12-31 assets_prior_year_at_current_cutoff",
+  "demonstracao": "BPA",
+  "conta": "1",
+  "janela_inicio": null,
+  "janela_fim": "2020-12-31",
+  "valor_no_motor": 585685000.0,
+  "ganhou": {
+   "cd_cvm": "4693",
+   "tipo": "ITR",
+   "dt_refer": "2021-09-30",
+   "versao": 1,
+   "id_doc": "110135",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "4693",
+   "tipo": "DFP",
+   "dt_refer": "2020-12-31",
+   "versao": 2,
+   "id_doc": "102302",
+   "escopo": "I",
+   "valor_no_motor": 585685000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_018368",
+  "classe": "proprio_periodo_outro_escopo",
+  "visao": "restated",
+  "exemplo_celula": "2023-12-31 debt_long",
+  "demonstracao": "BPP",
+  "conta": "2.02.01",
+  "janela_inicio": null,
+  "janela_fim": "2023-12-31",
+  "valor_no_motor": 428644000.0,
+  "ganhou": {
+   "cd_cvm": "18368",
+   "tipo": "DFP",
+   "dt_refer": "2023-12-31",
+   "versao": 1,
+   "id_doc": "134350",
+   "escopo": "I"
+  },
+  "proprio": null
+ },
+ {
+  "company_id": "BR_CVM_018368",
+  "classe": "proprio_periodo_outro_escopo",
+  "visao": "restated",
+  "exemplo_celula": "2023-12-31 debentures_long",
+  "demonstracao": "BPP",
+  "conta": "2.02.01.02",
+  "janela_inicio": null,
+  "janela_fim": "2023-12-31",
+  "valor_no_motor": 428644000.0,
+  "ganhou": {
+   "cd_cvm": "18368",
+   "tipo": "DFP",
+   "dt_refer": "2023-12-31",
+   "versao": 1,
+   "id_doc": "134350",
+   "escopo": "I"
+  },
+  "proprio": null
+ }
+]

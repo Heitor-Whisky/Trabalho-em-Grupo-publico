@@ -37,6 +37,8 @@ import polars as pl
 
 RULE = Path("versionado/live/zero_comparativo.json")
 KEYS = {"version", "decisao", "prefix", "statements", "reason", "category"}
+OPTIONAL = {"own_period_also"}  # prefixes of older zero marks whose zero the engine also replaces by the own period (E9l; cards of 14/12/2026 19:20 UTC)
+OLDER_PREFIXES = {"MECHANICAL_ZERO_COMPARATIVE_", "MECHANICAL_ZERO_WINDOW_"}
 SELECTORS = ["company_id", "document_id", "filing_version", "statement_type", "account_code", "consolidated", "start_date", "end_date", "currency", "scale",
              "equity_column", "exercise_order"]  # accounting_controls.SELECTORS: a curated rule selects one row of one version of one document
 COLUMNS = [*SELECTORS, "canonical_id", "reference_date", "filing_date", "analytic_value", "quality_status"]
@@ -45,13 +47,21 @@ RAD = "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoI
 
 
 def validate(rule: dict) -> dict:
-    if not isinstance(rule, dict) or set(rule) != KEYS or not rule["version"]:
-        raise ValueError(f"{RULE}: chaves esperadas {sorted(KEYS)}")
+    if not isinstance(rule, dict) or not KEYS <= set(rule) <= KEYS | OPTIONAL or not rule["version"]:
+        raise ValueError(f"{RULE}: chaves esperadas {sorted(KEYS)} (opcional {sorted(OPTIONAL)})")
+    also = rule.get("own_period_also", [])
+    if not isinstance(also, list) or len(set(also)) != len(also) or not set(also) <= OLDER_PREFIXES:
+        raise ValueError(f"{RULE}: own_period_also só com prefixos das marcas antigas de zero, {sorted(OLDER_PREFIXES)}")
     if not rule["prefix"].startswith("MECHANICAL_") or rule["prefix"] == "MECHANICAL_ZERO_WINDOW_" or not rule["prefix"].endswith("_"):
         raise ValueError(f"{RULE}: prefix próprio, MECHANICAL_..._, diferente do das janelas zeradas da v17")
     if not rule["statements"] or not set(rule["statements"]) <= {"DRE", "DRA", "DFC_MI", "DFC_MD", "DVA", "BPA", "BPP"}:
         raise ValueError(f"{RULE}: statements entre as demonstrações das janelas zeradas")
     return rule
+
+
+def replaced_prefixes(rule: dict) -> list:
+    """The prefixes whose marked zero the engine replaces by the own period: the rule's own, then the older zero marks it extends to."""
+    return [rule["prefix"], *rule.get("own_period_also", [])]
 
 
 def settings(root) -> Optional[dict]:

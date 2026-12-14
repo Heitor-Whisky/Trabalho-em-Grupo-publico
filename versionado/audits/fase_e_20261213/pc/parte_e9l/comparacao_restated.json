@@ -1,0 +1,75 @@
+{
+ "visao": "restated",
+ "companhias": 65,
+ "C_para_D": {
+  "mudam": 321,
+  "citam_prefixo_antigo": 319,
+  "fora": 2,
+  "fora_por_prefixos_citados": {
+   "": 2
+  },
+  "vira_na": 0,
+  "sai_de_na": 179,
+  "valor_muda": 0,
+  "por_companhia": {
+   "BR_CVM_020540": 116,
+   "BR_CVM_021440": 54,
+   "BR_CVM_018368": 50,
+   "BR_CVM_021334": 20,
+   "BR_CVM_025704": 20,
+   "BR_CVM_003174": 20,
+   "BR_CVM_004693": 20,
+   "BR_CVM_020184": 16,
+   "BR_CVM_024929": 5
+  },
+  "por_prefixo_citado": {
+   "MECHANICAL_ZERO_COMPARATIVE_": 254,
+   "MECHANICAL_ZERO_WINDOW_": 65,
+   "MECHANICAL_ZERO_CONTRADICTED_": 0
+  },
+  "na_documented_window_not_reported_em_D": 1
+ },
+ "substituicoes_D_prefixo_antigo": {
+  "pares": 3046,
+  "pares_por_classe": {
+   "outro_documento": 180,
+   "outro_zero_nao_marcado": 12,
+   "proprio_periodo_outro_escopo": 480,
+   "proprio_periodo": 2374
+  },
+  "celulas": 607,
+  "celulas_por_classe": {
+   "outro_documento": 90,
+   "outro_zero_nao_marcado": 12,
+   "proprio_periodo": 435,
+   "proprio_periodo_outro_escopo": 70
+  },
+  "outro_valor_diferente_do_proprio": 0,
+  "maior_diferenca": null,
+  "outro_sem_proprio_no_corte": 102,
+  "por_prefixo": {
+   "MECHANICAL_ZERO_WINDOW_": 460,
+   "MECHANICAL_ZERO_COMPARATIVE_": 1598
+  },
+  "por_companhia": {
+   "BR_CVM_020540": 382,
+   "BR_CVM_021440": 53,
+   "BR_CVM_018368": 50,
+   "BR_CVM_003174": 20,
+   "BR_CVM_021334": 20,
+   "BR_CVM_004693": 20,
+   "BR_CVM_020184": 20,
+   "BR_CVM_025704": 20,
+   "BR_CVM_026069": 20,
+   "BR_CVM_024929": 2
+  },
+  "por_documento_que_ficou_outro": {
+   "BR_CVM_004693|ITR|2021-09-30|1|110135": 38,
+   "BR_CVM_026069|DFP|2024-12-31|1|145719": 38,
+   "BR_CVM_021334|ITR|2012-09-30|1|22524": 38,
+   "BR_CVM_003174|ITR|2011-09-30|1|12924": 38,
+   "BR_CVM_025704|ITR|2022-09-30|3|123640": 38,
+   "BR_CVM_024929|ITR|2022-09-30|1|121415": 2
+  }
+ }
+}
