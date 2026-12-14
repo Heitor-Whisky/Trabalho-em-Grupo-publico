@@ -1,0 +1,8 @@
+arquivo,company_id,ano_mes,camada,data_prova,documentos_datados,ids_sem_data,sha_linha
+erro_provado.csv,BR_CVM_019569,2015-09,conferencia_e6e_20261214,2015-11-11,3,"",16a8a42569fee2f5789801d6313405a450f5a9aa3c44e70e876add77921c58f2
+erro_provado.csv,BR_CVM_019569,2015-10,conferencia_e6e_20261214,2015-11-11,3,"",f8be60e1243a2cd04be77550b318d64b0cefddff3e792d88d101f29446bd3a1b
+erro_provado.csv,BR_CVM_019569,2015-11,conferencia_e6e_20261214,2015-11-11,3,"",6e515b406aa3b9f2a7eb055e6a719f87820b08d62e4cd6ff10f21b206efe83ba
+erro_provado.csv,BR_CVM_019569,2015-12,conferencia_e6e_20261214,2016-03-29,3,"",59abebe6a98771d2cb4ad669604bfe7902d1c60e9f2aca600dfc586c3bd6b397
+erro_provado.csv,BR_CVM_019569,2016-01,conferencia_e6e_20261214,2016-03-29,3,"",28b06db5fe4142dc52de866b7a1a91a86d91f74e0db7dabf640385b259dbcd54
+erro_provado.csv,BR_CVM_019569,2016-02,conferencia_e6e_20261214,2016-03-29,3,"",140770a096135c083c60be83a87746c8a0f46031e26eb2ac363bad41e69c68af
+erro_provado.csv,BR_CVM_019569,2016-03,conferencia_e6e_20261214,2016-05-13,3,"",fbd0a4b9218ae7c2592c224ad704520823746bfa5024bb0dc90b066d37ca26b7
