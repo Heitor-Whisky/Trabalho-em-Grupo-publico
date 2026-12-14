@@ -40,6 +40,16 @@ def release_catalog(root: Path) -> dict:
     return catalog | {"rules": catalog["rules"] + added}
 
 
+FIRST_VERSION_RULES = "regras_copiadas_versao1.json"  # marketdata/live/versao1.py COPIED: control rules copied to the RAD first versions, next to the controls
+
+
+def first_version_rules(controls: Path) -> list:
+    """The control rules copied to RAD first versions (marketdata/live/versao1.py), next to the controls of a run; empty when the run has none.
+    A vintage adds them to the catalog, so a control done again keeps them, and carries the file to its own inputs."""
+    path = Path(controls).parent / FIRST_VERSION_RULES
+    return json.loads(path.read_text("utf8"))["rules"] if path.exists() else []
+
+
 def curated_rules(root: Path) -> list:
     path = Path(root) / LIVE_RULES
     return json.loads(path.read_text("utf8"))["rules"] if path.exists() else []
@@ -334,7 +344,9 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
                "retirados_pela_curadoria": {d: ingest.CURATED_OUT[d] for d in curated_out}}
     rules = curated_rules(root)
     ledger = applied_ledger(controls)
+    copied = first_version_rules(controls)
     catalog = release_catalog(root)
+    catalog = catalog | {"rules": catalog["rules"] + copied}  # the curated rules copied to first versions of the RAD (marketdata/live/versao1.py) stay with their rows
     run_documents = known_documents([runs[v]["documents"] for v in runs])
     # a change of the live control policy reaches every document a documentary rule reaches, old ones too: those no proof shows unchanged are done again
     policy = ledger_policy(controls)
@@ -381,4 +393,7 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
                                       else {"antes": pl.read_parquet(controls).height, "depois": refreshed.height})
     receipt["trocas"][str(controls)] = str(target)
     receipt["regras_curadas"] = write_ledger(inputs, rules)
+    if copied:
+        (inputs / FIRST_VERSION_RULES).write_bytes((Path(controls).parent / FIRST_VERSION_RULES).read_bytes())
+        receipt["regras_copiadas_versao1"] = len(copied)
     return receipt

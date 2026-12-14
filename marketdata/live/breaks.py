@@ -22,6 +22,7 @@ from pathlib import Path
 import polars as pl
 
 from marketdata.live import curation
+from marketdata.utils.paths import localizar
 
 LIMIT, FLOOR = 0.05, 1_000_000.0  # 5% and R$ 1 million: below that it is rounding or a small adjustment
 QUARTERS = ("revenue_quarter", "round7__revenue_quarter")
@@ -89,7 +90,7 @@ def overrides(root: Path) -> list:
         views = e.get("visoes", list(VIEWS))
         if not isinstance(views, list) or not views or set(views) - set(VIEWS):
             raise ValueError(f"{OVERRIDES}: {e['company_id']} {e['reference_date']}: visoes tem de ser uma lista não vazia de {VIEWS}")
-        if not (Path(root) / e["proof"]).exists():
+        if not localizar(e["proof"], root).exists():  # the proof may be in versionado/ (13/12/2026), where the file still names data/
             raise ValueError(f"{OVERRIDES}: prova ausente: {e['proof']}")
         key = (e["company_id"], bool(e["consolidated"]), e["reference_date"][:10])
         if key in seen:
