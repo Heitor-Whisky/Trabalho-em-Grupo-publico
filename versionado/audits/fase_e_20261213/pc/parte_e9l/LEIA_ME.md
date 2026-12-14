@@ -263,3 +263,13 @@ Notas sobre as falhas:
 | `rodar.sh`, `rodar_comparar.sh` | encadeiam os passos |
 
 O trabalho fica em `C:/motor_execucoes/fase_e_20261214/e9l` (estados, integrações e logs), fora do git.
+
+## Limpeza depois da E9l (`apagado.csv`)
+
+Apaguei `C:/motor_execucoes/fase_e_20261214/e9j` (5,16 GiB, 1.412 arquivos), autorizado pelo Heitor no cartão "Apagar depois da E9k". Fiz isso depois do push da E9l.
+
+- Antes de apagar, conferi que `parte_e9j` e `parte_e9k` estão no branch remoto e que não há junction nem link na árvore. O script (`scripts/e9l_9_apagar_e9j.py`) recusa tudo se houver e não segue links.
+- `apagado.csv` registra caminho, bytes e sha256 de cada arquivo.
+- Ia junto o arquivo de controles da E9j (sha256 `19c0a0dc…`). Ele se refaz com `parte_e9j/scripts/e9j_1_controles.py`.
+- Livre em C: passou de 28 GB para 33 GB.
+- Não apaguei o trabalho da E9k (`fase_e_20261214/e9k`) nem o da E9l: o cartão nomeia só a pasta da E9j.
