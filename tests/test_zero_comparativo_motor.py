@@ -59,3 +59,38 @@ def test_the_latest_own_version_known_at_the_cutoff_stands():
     v2 = row("2010-12-31", None, 900_000, "2011-06-01", version=2, statement_type="BPA", account_code="1")
     cell = _cell(_rows() + [v2], True, contradicted_zero_rules=(PREFIX,))
     assert cell.value == 900_000
+
+
+def test_the_preparation_writes_the_key_in_every_stage_configuration(tmp_path, monkeypatch):
+    """Revisão do PR 107, A1: update._contradicted_zero grava a chave em toda configuração de estágio, acrescenta o prefixo uma vez só à chave da v16
+    quando ela existe, não a cria quando não existe, e para sem configuração de estágio."""
+    import shutil
+
+    import pytest
+
+    from marketdata.live import update
+
+    monkeypatch.setattr(update, "ENGINE_ROOT", tmp_path / "motor")
+    root = tmp_path / "projeto"
+    (root / zc.RULE).parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / zc.RULE, root / zc.RULE)
+    run = update.Run("r", root)
+    run.configs.mkdir(parents=True)
+    (run.configs / "basic_config_v17.json").write_text(json.dumps({"prior_year_balance_zero_comparative_rules": ["MECHANICAL_ZERO_WINDOW_"]}), encoding="utf8")
+    (run.configs / "current_config_v17_reapresentado.json").write_text(json.dumps({"x": 1}), encoding="utf8")
+    (run.configs / "run_pit.json").write_text(json.dumps({"y": 1}), encoding="utf8")
+    for _ in range(2):  # twice: the prefix is not added again
+        receipt = update._contradicted_zero(run)
+    assert receipt["prefixo"] == PREFIX and receipt["configuracoes"] == ["basic_config_v17.json", "current_config_v17_reapresentado.json"]
+    basic = json.loads((run.configs / "basic_config_v17.json").read_text("utf8"))
+    assert basic["contradicted_zero_comparative_rules"] == [PREFIX]
+    assert basic["prior_year_balance_zero_comparative_rules"] == ["MECHANICAL_ZERO_WINDOW_", PREFIX]
+    current = json.loads((run.configs / "current_config_v17_reapresentado.json").read_text("utf8"))
+    assert current == {"x": 1, "contradicted_zero_comparative_rules": [PREFIX]}
+    assert json.loads((run.configs / "run_pit.json").read_text("utf8")) == {"y": 1}
+    for p in run.configs.glob("*_config_v17*.json"):
+        p.unlink()
+    with pytest.raises(ValueError, match="nenhuma configuração de estágio"):
+        update._contradicted_zero(run)
+    (root / zc.RULE).unlink()
+    assert update._contradicted_zero(run) is None
