@@ -1,0 +1,88 @@
+"""Zero do comparativo desmentido pelo próprio período (decisões de 14/12/2026, cartões "NA sem confirmação própria" e "Só o bloco todo zerado")."""
+import hashlib
+import json
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from marketdata.live import zero_comparativo as zc
+from marketdata.services.accounting_controls import AccountingControls, SELECTORS
+
+ROOT = Path(__file__).resolve().parents[1]
+RULE = zc.validate(json.loads((ROOT / zc.RULE).read_text("utf8")))
+CID = "BR_CVM_020540"
+
+
+def _row(document, version, filed, statement, code, value, end, order, consolidated=True, start=None, reference=None, status="available", equity=None):
+    key = f"{document}|{version}|{statement}|{code}|{consolidated}|{start}|{end}|{order}|{equity}"
+    return {"company_id": CID, "document_id": document, "filing_version": version, "statement_type": statement, "account_code": code, "consolidated": consolidated,
+            "start_date": start, "end_date": end, "currency": "REAL", "scale": "MIL", "equity_column": equity, "exercise_order": order,
+            "canonical_id": hashlib.sha256(key.encode()).hexdigest(), "reference_date": reference or end, "filing_date": filed,
+            "analytic_value": value, "quality_status": status}
+
+
+def _020540(own_assets=882_600_000.0, own_filed="2011-03-30", isolated=False):
+    """DFP 2010 (5130) with the 2010 balance; DFP 2011 (14734) with the comparative of 2010 all zero, unless ``isolated`` (one line not zero)."""
+    rows = [_row("5130", 1, own_filed, "BPA", "1", own_assets, "2010-12-31", "ÚLTIMO"),
+            _row("5130", 1, own_filed, "BPA", "1.01", 100.0, "2010-12-31", "ÚLTIMO"),
+            _row("5130", 1, own_filed, "BPP", "2.03", 500.0, "2010-12-31", "ÚLTIMO"),
+            _row("14734", 1, "2012-03-29", "BPA", "1", 0.0, "2010-12-31", "PENÚLTIMO", reference="2011-12-31"),
+            _row("14734", 1, "2012-03-29", "BPA", "1.01", 7.0 if isolated else 0.0, "2010-12-31", "PENÚLTIMO", reference="2011-12-31"),
+            _row("14734", 1, "2012-03-29", "BPP", "2.03", 0.0, "2010-12-31", "PENÚLTIMO", reference="2011-12-31"),
+            _row("14734", 1, "2012-03-29", "BPA", "1", 990.0, "2011-12-31", "ÚLTIMO", reference="2011-12-31")]
+    return pl.DataFrame(rows, schema_overrides={"start_date": pl.String, "equity_column": pl.String})
+
+
+def test_the_rule_file_is_valid_and_its_prefix_is_its_own():
+    assert RULE["prefix"] == "MECHANICAL_ZERO_CONTRADICTED_" and "Só o bloco todo zerado" in RULE["decisao"]
+    for bad in ({"prefix": "MECHANICAL_ZERO_WINDOW_"}, {"prefix": "OUTRO_"}, {"statements": ["DMPL"]}, {"extra": 1}):
+        with pytest.raises(ValueError):
+            zc.validate(RULE | bad)
+
+
+def test_a_block_all_zero_that_the_own_period_contradicts_turns_na():
+    found = zc.contradicted(_020540(), RULE)
+    # BPA (1 and 1.01) and BPP (2.03): each statement is a block, both all zero, both contradicted by the DFP 2010
+    assert sorted(found.select("statement_type", "account_code").rows()) == [("BPA", "1"), ("BPA", "1.01"), ("BPP", "2.03")]
+    assert set(found["proprio_documento"]) == {"5130"} and set(found["entrega"]) == {"2012-03-29"}
+    bpa = found.filter(pl.col("statement_type") == "BPA").row(0, named=True)
+    assert bpa["bloco_linhas"] == 2 and bpa["proprio_contas_nao_zero"] == 2 and bpa["proprio_conta"] == "1"
+    rules = zc.rules(found, RULE, "2026-12-14")
+    assert len(rules) == 3 and {r["action"] for r in rules} == {"mark_not_reported_window"}
+    assert all(r["rule_id"].startswith(RULE["prefix"] + "14734_") and r["evidence_available_date"] == "2012-03-29" for r in rules)
+    assert rules[0]["source_url"].endswith("NumeroSequencialDocumento=5130") and len(rules[0]["source_sha256"]) == 64
+    # the rules are valid curated rules: the controls take the zero rows out, and nothing else
+    source = _020540().with_columns(pl.col("analytic_value").alias("raw_analytic_value"))
+    assert set(SELECTORS) <= set(rules[0]["match"])
+    controls = AccountingControls({"rules": rules})
+    ids = {r["match"]["canonical_id"] for r in rules}
+    for row in source.filter(pl.col("canonical_id").is_in(list(ids))).to_dicts():
+        assert controls._rules(row, "2026-12-14")
+    # a rule already there is not written again
+    assert len(zc.rules(found, RULE, "2026-12-14", ruled={rules[0]["match"]["canonical_id"]})) == 2
+
+
+def test_an_isolated_zero_and_a_block_without_its_own_period_stay():
+    found = zc.contradicted(_020540(isolated=True), RULE)
+    assert found.select("statement_type", "account_code").rows() == [("BPP", "2.03")]  # the BPA block has 1.01 = 7: a reclassified line, kept
+    without_own = _020540().filter(pl.col("document_id") != "5130")
+    assert zc.contradicted(without_own, RULE).height == 0  # first DFP of the company: nothing says the zero is wrong
+    confirmed = _020540(own_assets=0.0).filter(~((pl.col("document_id") == "5130") & (pl.col("account_code") != "1")))
+    assert zc.contradicted(confirmed, RULE).height == 0  # the own period says zero too
+
+
+def test_the_own_period_counts_only_when_filed_up_to_the_comparative():
+    assert zc.contradicted(_020540(own_filed="2012-04-02"), RULE).height == 0
+    assert zc.contradicted(_020540(own_filed="2012-03-29"), RULE).height == 3
+
+
+def test_per_share_lines_and_equity_columns_are_not_amounts_of_the_block():
+    rows = _020540().to_dicts()
+    rows += [_row("14734", 1, "2012-03-29", "DRE", "3.01", 0.0, "2010-12-31", "PENÚLTIMO", start="2010-01-01", reference="2011-12-31"),
+             _row("14734", 1, "2012-03-29", "DRE", "3.99.01.01", 0.5, "2010-12-31", "PENÚLTIMO", start="2010-01-01", reference="2011-12-31"),
+             _row("5130", 1, "2011-03-30", "DRE", "3.01", 50.0, "2010-12-31", "ÚLTIMO", start="2010-01-01"),
+             _row("14734", 1, "2012-03-29", "DMPL", "5.01", 0.0, "2010-12-31", "PENÚLTIMO", reference="2011-12-31", equity="Capital Social")]
+    found = zc.contradicted(pl.DataFrame(rows, schema_overrides={"start_date": pl.String, "equity_column": pl.String}), RULE)
+    assert ("DRE", "3.01") in found.select("statement_type", "account_code").rows()  # the non-zero per-share line does not hide the zero block
+    assert "DMPL" not in found["statement_type"].to_list() and "3.99.01.01" not in found["account_code"].to_list()
