@@ -43,7 +43,8 @@ def main():
     companies = sorted(new["company_id"].unique().to_list())
     # the stored versions filed after v17 come from the vintages the preparation read (--safra-guardada), as in the preparation
     scratch = Path(tempfile.mkdtemp(prefix="conferir_versao1_"))
-    stored = versao1.stored_rows(update.released_paths(root) + update._stored_from_vintages(root, receipt.get("safras_guardadas", []), companies, scratch), companies)
+    stored = versao1.stored_rows(update.released_paths(root), companies)
+    stored = pl.concat([stored, _from_vintages(root, receipt.get("safras_guardadas", []), entered, stored, scratch)], how="vertical_relaxed")
     stored = stored.filter(pl.col("document_id").is_in(sorted({o["guardada"] for o in entered.values()})))
     checks = {}
     # (1) and (2): the lists
@@ -133,6 +134,32 @@ def main():
     shutil.rmtree(scratch, ignore_errors=True)
     (out / "resumo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps({k: v for k, v in summary.items() if k != "conferencias"} | {"tudo_ok": summary["tudo_ok"]}, ensure_ascii=False, default=str))
+
+
+def _from_vintages(root: Path, folders: list, entered: dict, stored: pl.DataFrame, scratch: Path) -> pl.DataFrame:
+    """The stored versions the accounting_released lack, from the vintages the preparation read: only their companies and archive years, one archive at a
+    time (all the companies of the selection at once passed the 4 GB of the conference)."""
+    from marketdata.live import ingest, vintage
+
+    missing = {o["guardada"]: o["documento"] for o in entered.values() if o["guardada"] not in set(stored["document_id"].to_list())}
+    if not missing or not folders:
+        return stored.clear()
+    companies = sorted({d.split("|")[0] for d in missing.values()})
+    wanted = {(d.split("|")[1].lower(), int(d.split("|")[2][:4])) for d in missing.values()}
+    reference = ingest.load_reference(root, set(companies))
+    parts = []
+    for folder in folders:
+        folder = Path(folder) if Path(folder).is_absolute() else root / folder
+        for kind, year, path in vintage.archives(folder):
+            if (kind.lower(), int(year)) not in wanted:
+                continue
+            frame = ingest.treat(path, kind, year, reference, f"{year}-01-01", f"{year}-12-31")
+            if frame is not None and (part := frame.with_columns(pl.col("document_id").cast(pl.String)).filter(pl.col("document_id").is_in(sorted(missing)))).height:
+                target = scratch / f"{len(parts)}.parquet"
+                part.write_parquet(target)
+                parts.append(target)
+            del frame
+    return versao1.stored_rows(parts, companies) if parts else stored.clear()
 
 
 if __name__ == "__main__":
