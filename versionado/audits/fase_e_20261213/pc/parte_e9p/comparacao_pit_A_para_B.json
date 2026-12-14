@@ -1,0 +1,88 @@
+{
+ "visao": "pit",
+ "de": "A",
+ "para": "B",
+ "companhias": 13,
+ "mudam": 110,
+ "citam_copia": 110,
+ "fora": 0,
+ "fora_por_variavel": {},
+ "viram_na": 15,
+ "saem_de_na": 0,
+ "valor_muda": 90,
+ "celulas_com_valor_que_ainda_usam_copia_no_destino": 0,
+ "so_motivo_ou_status": 5,
+ "por_companhia": {
+  "BR_CVM_003174": {
+   "mudam": 20,
+   "viram_na": 15,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "BR_CVM_011932": {
+   "mudam": 17,
+   "viram_na": 0,
+   "valor_muda": 17,
+   "saem_de_na": 0
+  },
+  "BR_CVM_011975": {
+   "mudam": 16,
+   "viram_na": 0,
+   "valor_muda": 16,
+   "saem_de_na": 0
+  },
+  "BR_CVM_013285": {
+   "mudam": 17,
+   "viram_na": 0,
+   "valor_muda": 17,
+   "saem_de_na": 0
+  },
+  "BR_CVM_019305": {
+   "mudam": 13,
+   "viram_na": 0,
+   "valor_muda": 13,
+   "saem_de_na": 0
+  },
+  "BR_CVM_020036": {
+   "mudam": 14,
+   "viram_na": 0,
+   "valor_muda": 14,
+   "saem_de_na": 0
+  },
+  "BR_CVM_022187": {
+   "mudam": 13,
+   "viram_na": 0,
+   "valor_muda": 13,
+   "saem_de_na": 0
+  }
+ },
+ "por_tipo_citado": {
+  "copia": {
+   "mudam": 34,
+   "viram_na": 15,
+   "valor_muda": 14,
+   "saem_de_na": 0
+  },
+  "trimestre_anterior": {
+   "mudam": 76,
+   "viram_na": 0,
+   "valor_muda": 76,
+   "saem_de_na": 0
+  }
+ },
+ "substituicoes_copia_no_destino": {
+  "pares": 266,
+  "nao_achados": 0,
+  "celulas": 140,
+  "celulas_por_classe": {
+   "proprio_periodo": 140
+  },
+  "celulas_por_tipo": {
+   "copia": 20,
+   "trimestre_anterior": 120
+  },
+  "proprio_periodo_igual_ao_do_documento": 266,
+  "proprio_periodo_diferente_do_documento": 0,
+  "proprio_periodo_igual_a_trocada": 34
+ }
+}
