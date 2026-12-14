@@ -14,7 +14,7 @@ reclassificada de propósito no comparativo reapresentado (1.01.02 e 2.01.04 em 
 A regra: um bloco é uma demonstração, um escopo, uma moeda e uma janela da coluna comparativa (ordem do exercício diferente de ÚLTIMO) de
 uma versão de um documento, com as linhas de valor em dinheiro (sem a DMPL por coluna e sem o lucro por ação, 3.99). Quando todas as linhas
 do bloco são zero e o documento do próprio período (o da mesma companhia cuja data de referência é o fim da janela, coluna ÚLTIMO, mesma
-demonstração, escopo, moeda e janela, na versão mais recente entregue até o documento do comparativo) traz valor diferente de zero em alguma das mesmas
+demonstração, escopo, moeda e janela, na versão mais recente entregue até a data da regra) traz valor diferente de zero em alguma das mesmas
 contas, cada linha zero do bloco vira NA com causa: uma regra curada ``mark_not_reported_window`` com o prefixo ``PREFIX`` (o mesmo efeito
 das janelas zeradas da v17). A conta zero isolada num bloco com outras linhas não zero fica como está, e o bloco sem documento do próprio
 período também (primeira DFP da companhia, janelas de 2009 e 2010).
@@ -22,8 +22,10 @@ A linha nula do bloco não conta como não zero; a linha zero não disponível e
 o bloco desmentido só por valores abaixo de meia unidade da escala do comparativo (R$ 100 contra zero em milhares): uma contagem para a
 decisão, que não muda a regra.
 
-A prova é dos dois documentos, os dois entregues até o documento do comparativo, então a regra vale desde a entrega dele
-(``evidence_available_date``): nenhuma data de conhecimento anterior muda. As regras vão para versionado/live/regras_curadas.json, e os
+A prova é dos dois documentos, então a regra vale desde a entrega do mais recente dos dois (``evidence_available_date``, ``data_regra``):
+nenhuma data de conhecimento anterior muda. Pelo cartão de 14/12/2026 09:33 UTC ("Sim, desde a entrega"), o documento do próprio período entregue
+depois do comparativo também desmente, a partir da entrega dele (003190: o próprio período reentregue em 21/11/2014, depois do comparativo);
+em cada data vale a versão mais recente do próprio período entregue até ela, e a primeira data em que essa versão traz valor decide. As regras vão para versionado/live/regras_curadas.json, e os
 controles as aplicam como as outras (marketdata/live/vintage.py). As constantes ficam em versionado/live/zero_comparativo.json.
 """
 import hashlib
@@ -70,7 +72,8 @@ def _shaped(rows: pl.DataFrame) -> pl.DataFrame:
 def contradicted(rows: pl.DataFrame, rule: dict) -> pl.DataFrame:
     """The zero rows of the comparative blocks all zero that the document of their own period contradicts. ``rows``: released rows of every
     version of every document of the companies (``COLUMNS``). One row per zero row, with the block (``bloco_linhas``) and the evidence of the
-    own period: the latest version filed up to the comparative document with a non-zero amount in an account of the block (``proprio_*``)."""
+    own period (``proprio_*``): the first state of it, from the filing of the comparative on, whose latest version has a non-zero amount in an account
+    of the block, and the date of that state (``data_regra``, the later of the two filings)."""
     rows = _shaped(rows)
     money = rows.filter(pl.col("statement_type").is_in(rule["statements"]) & pl.col("equity_column").fill_null("").eq("")
                         & ~pl.col("account_code").str.starts_with("3.99") & pl.col("analytic_value").is_not_null())
@@ -89,20 +92,25 @@ def contradicted(rows: pl.DataFrame, rule: dict) -> pl.DataFrame:
     window = ["company_id", "statement_type", "consolidated", "currency", "start_date", "end_date"]
     pairs = (zero.explode("contas").rename({"contas": "account_code"})
              .join(own, on=[*window, "account_code"], how="inner", nulls_equal=True)
-             .filter((pl.col("proprio_documento") != pl.col("document_id")) & pl.col("proprio_entrega").is_not_null() & pl.col("entrega").is_not_null()
-                     & (pl.col("proprio_entrega") <= pl.col("entrega"))))
-    latest = pairs.sort("proprio_entrega", "proprio_versao", "proprio_documento").group_by(block, maintain_order=True).agg(
-        pl.col("proprio_documento").last(), pl.col("proprio_versao").last(), pl.col("proprio_entrega").last())
-    # in that version, the non-zero accounts of the block; none, and the own period confirms the zero
-    evidence = (pairs.join(latest, on=[*block, "proprio_documento", "proprio_versao", "proprio_entrega"], how="semi", nulls_equal=True)
+             .filter((pl.col("proprio_documento") != pl.col("document_id")) & pl.col("proprio_entrega").is_not_null() & pl.col("entrega").is_not_null())
+             .with_columns(pl.max_horizontal("entrega", "proprio_entrega").alias("data_regra")))
+    # the states of the own period that count: the one known when the comparative was filed (latest version filed up to it) and each one filed later,
+    # from its own filing (card of 14/12/2026 09:33 UTC, "Sim, desde a entrega": 003190, own period refiled after the comparative). At each date the
+    # version that counts is the latest filed up to it (A1 of the review: a superseded version does not contradict)
+    states = (pairs.select(*block, "proprio_documento", "proprio_versao", "proprio_entrega", "data_regra").unique()
+              .sort("proprio_entrega", "proprio_versao", "proprio_documento").group_by([*block, "data_regra"], maintain_order=True)
+              .agg(pl.col("proprio_documento").last(), pl.col("proprio_versao").last(), pl.col("proprio_entrega").last()))
+    # in each state, the non-zero accounts of the block; the first state that has one decides the date of the rule; none, and the own period confirms the zero
+    evidence = (pairs.join(states, on=[*block, "data_regra", "proprio_documento", "proprio_versao", "proprio_entrega"], how="semi", nulls_equal=True)
                 .filter(pl.col("proprio_valor") != 0)
                 .with_columns((pl.col("proprio_valor").abs() < pl.when(pl.col("escala_comparativo") == "MIL").then(500.0).otherwise(0.5)).alias("_miudo"))
                 .sort("account_code", "proprio_canonical_id")
-                .group_by([*block, "proprio_documento", "proprio_versao", "proprio_entrega"], maintain_order=True)
+                .group_by([*block, "data_regra", "proprio_documento", "proprio_versao", "proprio_entrega"], maintain_order=True)
                 .agg(pl.len().alias("proprio_contas_nao_zero"), pl.col("account_code").first().alias("proprio_conta"), pl.col("proprio_valor").first(),
                      # M1 of the review: every non-zero own amount below half a unit of the comparative's scale (R$ 100 against zero in thousands)
                      pl.col("_miudo").all().alias("so_arredondamento"),
                      pl.struct(pl.col("proprio_canonical_id"), pl.col("proprio_valor")).alias("_prova")))
+    evidence = evidence.sort("data_regra", "proprio_entrega", "proprio_versao").group_by(block, maintain_order=True).first()
     found = zero.select(block + ["bloco_linhas", "entrega"]).join(evidence, on=block, how="inner", nulls_equal=True)
     out = comparative.join(found, on=block, how="inner", nulls_equal=True).filter(pl.col("analytic_value") == 0)
     digest = out.select(pl.col("_prova").map_elements(lambda p: hashlib.sha256(json.dumps(sorted((x["proprio_canonical_id"], x["proprio_valor"]) for x in p))
@@ -129,5 +137,5 @@ def rules(found: pl.DataFrame, rule: dict, review_date: str, ruled=()) -> list:
                                         f"{r['bloco_linhas']} linhas do bloco são zero; o documento do próprio período {r['proprio_documento']} "
                                         f"v{r['proprio_versao']} (entregue em {r['proprio_entrega']}) traz {r['proprio_contas_nao_zero']} delas diferentes "
                                         f"de zero ({r['proprio_conta']} = {r['proprio_valor']:.2f}). Regra {rule['version']}"),
-                    "evidence_available_date": r["entrega"], "review_date": review_date})
+                    "evidence_available_date": r["data_regra"], "review_date": review_date})
     return out

@@ -72,9 +72,23 @@ def test_an_isolated_zero_and_a_block_without_its_own_period_stay():
     assert zc.contradicted(confirmed, RULE).height == 0  # the own period says zero too
 
 
-def test_the_own_period_counts_only_when_filed_up_to_the_comparative():
-    assert zc.contradicted(_020540(own_filed="2012-04-02"), RULE).height == 0
-    assert zc.contradicted(_020540(own_filed="2012-03-29"), RULE).height == 3
+def test_the_own_period_filed_after_the_comparative_counts_from_its_own_filing():
+    """Cartão de 14/12/2026 09:33 UTC, "Sim, desde a entrega" (003190): a regra vale desde a entrega do mais recente dos dois documentos."""
+    late = zc.contradicted(_020540(own_filed="2012-04-02"), RULE)
+    assert late.height == 3 and set(late["data_regra"]) == {"2012-04-02"}
+    assert {r["evidence_available_date"] for r in zc.rules(late, RULE, "2026-12-14")} == {"2012-04-02"}
+    same = zc.contradicted(_020540(own_filed="2012-03-29"), RULE)
+    assert same.height == 3 and set(same["data_regra"]) == {"2012-03-29"}
+
+
+def test_a_later_own_version_with_values_counts_from_its_filing():
+    """A versão do próprio período conhecida no comparativo confirma o zero; a versão 2, entregue depois com valor, desmente desde a entrega dela."""
+    rows = _020540(own_assets=0.0).with_columns(pl.when(pl.col("document_id") == "5130").then(0.0).otherwise(pl.col("analytic_value")).alias("analytic_value"))
+    assert zc.contradicted(rows, RULE).height == 0
+    v2 = [_row("5130", 2, "2013-01-10", "BPA", "1", 882_600_000.0, "2010-12-31", "ÚLTIMO")]
+    found = zc.contradicted(pl.concat([rows, pl.DataFrame(v2, schema_overrides={"start_date": pl.String, "equity_column": pl.String})]), RULE)
+    assert found.select("statement_type", "account_code").rows() == [("BPA", "1"), ("BPA", "1.01")]
+    assert set(found["proprio_versao"]) == {2} and set(found["data_regra"]) == {"2013-01-10"}
 
 
 def test_per_share_lines_and_equity_columns_are_not_amounts_of_the_block():
@@ -94,10 +108,10 @@ def test_only_the_latest_own_version_filed_up_to_the_comparative_counts():
     v2 += [_row("5130", 2, "2011-06-01", "BPP", "2.03", 0.0, "2010-12-31", "ÚLTIMO")]
     rows = pl.concat([_020540(), pl.DataFrame(v2, schema_overrides={"start_date": pl.String, "equity_column": pl.String})])
     assert zc.contradicted(rows, RULE).height == 0
-    # a version 2 filed after the comparative does not count: the version 1 was the latest then
+    # a version 2 filed after the comparative that confirms the zero does not undo the version 1, the latest at the comparative: the rule holds from then
     late = rows.with_columns(pl.when(pl.col("filing_version") == 2).then(pl.lit("2012-05-01")).otherwise(pl.col("filing_date")).alias("filing_date"))
     found = zc.contradicted(late, RULE)
-    assert found.height == 3 and set(found["proprio_versao"]) == {1}
+    assert found.height == 3 and set(found["proprio_versao"]) == {1} and set(found["data_regra"]) == {"2012-03-29"}
 
 
 def test_a_block_contradicted_only_by_rounding_is_marked():
