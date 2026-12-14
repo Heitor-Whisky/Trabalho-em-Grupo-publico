@@ -64,6 +64,7 @@ REGRA_CHAVES = {"version", "decisao", "MAIS_LIQUIDA_POR", "MESES_ANTERIORES", "M
 REGRA_OPCIONAIS = {"GIRO_MINIMO"}  # sem ela (a regra de antes de 11/12/2026), o giro não roda
 CONFERIDAS = "liquidez_conferida.json"  # as linhas da trava liberadas uma a uma, com documento
 UNITS = "composicao_units.json"  # a composição de cada unit (ações de cada classe por certificado), com documento, entrega e sha256
+DESVIO_ACEITO_MAX = 0.10  # o desvio aceito por documento numa unit nunca passa disso: acima, a composição lida não é a negociada
 UNITS_CHAVES = {"version", "decisao", "PRECO_PELA_UNIT", "FAIXA_IMPLICITO", "TOLERANCIA_PRECOS", "DIAS_MIN_CONFERENCIA", "units", "pendentes"}
 PRECO_PELA_UNIT = ("implicito_senao_por_acao", "por_acao", "implicito")
 CLASSES = ("ON", "PN", "PNA", "PNB", "PNC", "PND")
@@ -115,8 +116,10 @@ def ler_conferidas(pasta) -> dict:
 
 def validar_units(units: dict) -> dict:
     """composicao_units.json: units (company_id, unit = o código de negociação da unit, composicao = {classe: ações por unit}, entrega =
-    AAAA-MM-DD do documento mais antigo que prova a composição, fim opcional = entrega do documento que a encerra, documento, sha256, motivo)
-    e pendentes (company_id, unit, causa: a unit conhecida pelos preços cuja composição ainda não tem documento). Duas entradas da mesma
+    AAAA-MM-DD do documento mais antigo que prova a composição, fim opcional = entrega do documento que a encerra, documento, sha256, motivo,
+    desvio_aceito opcional = o desvio mediano dos preços até o qual a conferência não barra essa unit, acima de TOLERANCIA_PRECOS e abaixo de
+    0,10, quando o documento prova a composição e uma pessoa decidiu que a diferença é de mercado (decisão do pesquisador de 14/12/2026,
+    cartão "Aceitar pelo estatuto", CTAX11) e pendentes (company_id, unit, causa: a unit conhecida pelos preços cuja composição ainda não tem documento). Duas entradas da mesma
     companhia não se sobrepõem no tempo."""
     if not isinstance(units, dict) or set(units) != UNITS_CHAVES or not units["version"]:
         raise SystemExit(f"{UNITS}: chaves esperadas {sorted(UNITS_CHAVES)}")
@@ -132,8 +135,10 @@ def validar_units(units: dict) -> dict:
         cid = e.get("company_id")
         falta = [k for k in ("company_id", "unit", "composicao", "entrega", "documento", "sha256", "motivo") if not e.get(k)]
         shas = [x.strip() for x in str(e.get("sha256") or "").split("|")]
-        if falta or set(e) - {"company_id", "unit", "composicao", "entrega", "fim", "documento", "sha256", "motivo"} or any(len(x) != 64 for x in shas):
+        if falta or set(e) - {"company_id", "unit", "composicao", "entrega", "fim", "documento", "sha256", "motivo", "desvio_aceito"} or any(len(x) != 64 for x in shas):
             raise SystemExit(f"{UNITS}: {cid} {e.get('unit')}: faltam {falta}, campo a mais ou sha256 inválido")
+        if "desvio_aceito" in e and not (isinstance(e["desvio_aceito"], (int, float)) and float(units["TOLERANCIA_PRECOS"]) < e["desvio_aceito"] <= DESVIO_ACEITO_MAX):
+            raise SystemExit(f"{UNITS}: {cid} {e['unit']}: desvio_aceito acima de TOLERANCIA_PRECOS e no máximo {DESVIO_ACEITO_MAX}")
         comp = e["composicao"]
         if not isinstance(comp, dict) or not comp or set(comp) - set(CLASSES) or any(not isinstance(n, int) or n < 1 for n in comp.values()):
             raise SystemExit(f"{UNITS}: {cid} {e['unit']}: composicao é {{classe: ações por unit}}, classes de {CLASSES}, inteiros positivos")
@@ -169,8 +174,10 @@ def composicao_na_data(units: dict | None, cid: str, a: date):
 def conferir_units(units: dict | None, mapa: pl.DataFrame, cot: pl.DataFrame) -> pl.DataFrame:
     """O controle da composição pelos preços: nos pregões em que a unit e todas as classes da composição negociam (no período da entrada, até
     o fim), a soma das ações vezes o preço tem de dar a unit. Para (SystemExit) se o desvio mediano passa de TOLERANCIA_PRECOS com pelo menos
-    DIAS_MIN_CONFERENCIA pregões: a composição lida no documento não é a negociada. Com menos pregões, a entrada fica listada sem conferência."""
-    esquema = {"company_id": pl.String, "unit": pl.String, "entrega": pl.String, "pregoes": pl.Int64, "desvio_mediano": pl.Float64, "conferida": pl.Boolean}
+    DIAS_MIN_CONFERENCIA pregões: a composição lida no documento não é a negociada. Com menos pregões, a entrada fica listada sem conferência.
+    A entrada com desvio_aceito para só acima dele; o desvio entre TOLERANCIA_PRECOS e desvio_aceito fica anotado na coluna desvio_aceito."""
+    esquema = {"company_id": pl.String, "unit": pl.String, "entrega": pl.String, "pregoes": pl.Int64, "desvio_mediano": pl.Float64, "conferida": pl.Boolean,
+               "desvio_aceito": pl.Float64}
     if not units or not units["units"]:
         return pl.DataFrame(schema=esquema)
     neg = _vista(cot).filter(c("totneg") > 0)
@@ -188,11 +195,12 @@ def conferir_units(units: dict | None, mapa: pl.DataFrame, cot: pl.DataFrame) ->
             soma = soma.join(pk, on="data").with_columns(soma=c("soma") + n * c("pk")).drop("pk")
         desvio = (soma["soma"] / soma["pu"] - 1).abs().median() if soma.height else None
         conferida = soma.height >= int(units["DIAS_MIN_CONFERENCIA"])
-        if conferida and desvio > float(units["TOLERANCIA_PRECOS"]):
+        limite = float(e.get("desvio_aceito", units["TOLERANCIA_PRECOS"]))
+        if conferida and desvio > limite:
             raise SystemExit(f"{UNITS}: {e['company_id']} {e['unit']} {e['composicao']}: a composição não reproduz a unit nos preços da B3 (desvio "
-                             f"mediano {desvio:.1%} em {soma.height} pregões); a leitura do documento vai à curadoria")
+                             f"mediano {desvio:.1%} em {soma.height} pregões, limite {limite:.1%}); a leitura do documento vai à curadoria")
         out.append({"company_id": e["company_id"], "unit": e["unit"], "entrega": e["entrega"], "pregoes": soma.height, "desvio_mediano": desvio,
-                    "conferida": conferida})
+                    "conferida": conferida, "desvio_aceito": e.get("desvio_aceito")})
     return pl.DataFrame(out, schema=esquema)
 
 

@@ -253,7 +253,8 @@ def test_base_inteira_aplica_a_liquidez_depois_da_estrutura_e_pede_as_cotacoes_o
     assert [(u["unit"], u["conferida"]) for u in m["liquidez_classe"]["units"]] == [("KLBN11", True), ("SAPR11", True), ("TIET11", True), ("RNEW11", False),
                                                                                     ("ALUP11", True), ("ENGI11", True), ("IGTI11", True),
                                                                                     ("VVAR11", True), ("CPLE11", True), ("TAEE11", True), ("KROT11", False),
-                                                                                    ("ABRE11", False), ("STBP11", False)]
+                                                                                    ("ABRE11", False), ("STBP11", False), ("CTAX11", False)]
+    # CTAX11 (E6c, 14/12/2026, pelo estatuto) sem pregão no extrato: não se confere aqui (no PC, desvio de 2,5%, dentro do desvio_aceito de 5%)
     assert lq.UNITS in m["regras"]
     assert liq["classes_com_preco_carregado_sem_marca"] == 2294
     assert liq["linhas_mudadas"] == 2978 and liq["companhias_mudadas"] == 62
@@ -382,7 +383,7 @@ def test_as_linhas_liberadas_sao_as_da_conferencia_n_e_as_das_conferencias_o_e_o
     Conferência O (10/12/2026): mais 59 linhas de 13 companhias, com o direito pelo FRE de outro ano sem reforma no IPE ou a quantidade
     confirmada pelo FRE ou pelo ITR/DFP."""
     livres = lq.ler_conferidas(ROOT / "versionado/live/capitalizacao")
-    assert len(livres) == 174 and len({cid for cid, _ in livres}) == 32  # a 008605 já tinha linhas liberadas; a 021636 2016-05 pela unit (P12, 11/12/2026)
+    assert len(livres) == 180 and len({cid for cid, _ in livres}) == 33  # + 6 da E7 (13/12/2026: Döhler, Hércules, 012262, 011215); a 008605 já tinha linhas liberadas; a 021636 2016-05 pela unit (P12, 11/12/2026)
     # conferência Q1 (11/12/2026): 9 da 008427 pelo item 18.2 do FRE completo e 4 da 021636 pela ata que homologou o aumento
     # conferência P7 (cartão "Antes com antes vale", 11/12/2026): a linha inteira de antes do grupamento com o lote padrão parado; 2016-06 pela
     # conferência P9 (cartão "Antes com antes vale em qualquer idade", 11/12/2026: a referência de dois meses antes não barra essa linha)
@@ -638,6 +639,29 @@ def test_a_composicao_que_nao_reproduz_a_unit_nos_precos_da_b3_para():
     # com o fim da composição antes dos pregões, não há o que conferir e a entrada fica listada sem conferência
     curta = lq.conferir_units(_units({"ON": 1, "PN": 3}, entrega="2010-01-01", fim="2011-01-01", dias_min=2), mapa, cot).row(0, named=True)
     assert not curta["conferida"] and curta["pregoes"] == 0
+
+
+def test_a_unit_com_desvio_aceito_pelo_documento_so_para_acima_dele():
+    """CTAX11 (decisão de 14/12/2026, cartão "Aceitar pelo estatuto"): o estatuto prova 1 ON + 4 PN e o desvio de cerca de 2,5% nos preços fica
+    anotado como de mercado; acima do desvio aceito, para como as outras."""
+    on = {m: 10.0 for m in ANTES + MESES}
+    pn = {m: 12.0 for m in ANTES + MESES}
+    tabela = _com_a(_tabela(pn))
+    cot = _unit_liquida(on, pn, {m: 33.0 for m in ANTES + MESES})  # 1 ON + 2 PN = 34: desvio 3%
+    with pytest.raises(SystemExit, match="limite 2.0%"):
+        lq.medir(tabela, cot, REGRA, _units(dias_min=2))
+    _, mapa = lq.medir(tabela, cot, REGRA, _units(dias_min=2, desvio_aceito=0.05))
+    conf = lq.conferir_units(_units(dias_min=2, desvio_aceito=0.05), mapa, cot).row(0, named=True)
+    assert conf["conferida"] and conf["desvio_mediano"] == pytest.approx(1 / 33) and conf["desvio_aceito"] == 0.05
+    with pytest.raises(SystemExit, match="limite 2.5%"):
+        lq.conferir_units(_units(dias_min=2, desvio_aceito=0.025), mapa, cot)
+    for ruim in (0.01, 0.2, "0.05"):  # abaixo da tolerância, acima do teto ou fora do tipo
+        with pytest.raises(SystemExit, match="desvio_aceito"):
+            _units(desvio_aceito=ruim)
+    registrado = lq.ler_units(ROOT / "versionado/live/capitalizacao")
+    ctax = [e for e in registrado["units"] if e["unit"] == "CTAX11"]
+    assert len(ctax) == 1 and ctax[0]["desvio_aceito"] == 0.05 and ctax[0]["fim"] == "2016-04-20" and registrado["pendentes"] == []
+    assert [e["unit"] for e in registrado["units"] if "desvio_aceito" in e] == ["CTAX11"]
 
 
 # --- o giro mínimo (decisão de 11/12/2026, cartões "Giro mínimo de 0,001%" e "Giro com três salvaguardas") -------------------------------------

@@ -1,0 +1,8 @@
+{
+ "version": "zero_comparativo_20261214",
+ "decisao": "Decisões do pesquisador de 14/12/2026, iguais para todas as companhias. Cartão de 00:55 UTC, \"NA sem confirmação própria\": o zero da coluna comparativa que o documento do próprio período não confirma não vale (020540, DFP 2011: PL e ativo consolidados de 2010 iguais a zero, contra R$ 882,6 milhões na DFP 2010; 023140, DFP 2013: PL individual de 2012 igual a zero, contra R$ 100 na DFP 2012; medição E9b). Cartão de 08:21 UTC, \"Só o bloco todo zerado\", depois da medição E9g (versionado/audits/fase_e_20261213/pc/parte_e9/e9g/LEIA_ME.md): a regra literal pegava 13.788 células da visão reapresentada, quase todas conta isolada reclassificada de propósito no comparativo reapresentado; vira NA só a linha zero de um bloco comparativo (demonstração, escopo, moeda e janela de uma versão de um documento) com todas as linhas de valor zero, quando o documento do próprio período, entregue até o documento do comparativo, traz valor diferente de zero em alguma das mesmas contas. Conta zero isolada e bloco sem documento do próprio período ficam como estão. marketdata/live/zero_comparativo.py.",
+ "prefix": "MECHANICAL_ZERO_CONTRADICTED_",
+ "statements": ["BPA", "BPP", "DRE", "DRA", "DFC_MI", "DFC_MD", "DVA"],
+ "reason": "zero_comparative_block_contradicted_by_own_period",
+ "category": "mechanical_scope_review"
+}
