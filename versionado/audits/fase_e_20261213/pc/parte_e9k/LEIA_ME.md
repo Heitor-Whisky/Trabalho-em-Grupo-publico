@@ -90,8 +90,8 @@ A lista da E9j tinha todas as células que mudavam de A para C e ficavam NA `doc
 As NA "outras" da E9j estão em `k4_<visao>.csv`:
 - **PIT, 7:** todas da 024929 (FCO de 2022-06 a 2023-06), e todas continuam NA.
 - **Reapresentada, 31:** 6 voltam com valor. As 25 restantes ficam NA:
-  - 16 por outra regra: `nonpositive_denominator`, `account_period_not_available_at_cutoff`, empresa veículo e base contábil sem prova após reapresentação;
-  - 9 ainda com `documented_window_not_reported`, explicadas abaixo.
+  - 14 por outra regra: `nonpositive_denominator`, `account_period_not_available_at_cutoff`, empresa veículo e base contábil sem prova após reapresentação;
+  - 11 ainda com `documented_window_not_reported`, explicadas abaixo.
 
 O passo 6 confere, uma a uma, toda célula que fica NA `documented_window_not_reported` em C: 81 na PIT e 207 na reapresentada (`na_em_C_<visao>_causas.csv`). Para cada zero excluído na linhagem, procura a linha do próprio período entregue até o corte efetivo.
 
