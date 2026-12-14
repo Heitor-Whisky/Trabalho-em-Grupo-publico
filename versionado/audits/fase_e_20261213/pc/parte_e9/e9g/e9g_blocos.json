@@ -1,0 +1,104 @@
+{
+ "pit": {
+  "zeros_desmentidos": {
+   "linha_isolada": 3405,
+   "bloco_todo_zero": 248
+  },
+  "documentos_bloco_todo_zero": 32,
+  "companhias_bloco_todo_zero": 22,
+  "blocos_todo_zero_por_demonstracao": {
+   "BPA": 7,
+   "BPP": 11,
+   "DFC_MD": 2,
+   "DFC_MI": 8,
+   "DRE": 25,
+   "DVA": 9
+  },
+  "celulas_por_tipo": {
+   "linha_isolada": 2220,
+   "bloco_todo_zero": 261
+  },
+  "celulas_bloco_todo_zero_companhias": 11,
+  "celulas_bloco_todo_zero_valor_numerico": 42,
+  "celulas_bloco_todo_zero_ja_marcadas": 42,
+  "celulas_bloco_todo_zero_por_companhia": {
+   "BR_CVM_020540": 61,
+   "BR_CVM_003190": 44,
+   "BR_CVM_024929": 31,
+   "BR_CVM_011207": 30,
+   "BR_CVM_004774": 20,
+   "BR_CVM_013854": 16,
+   "BR_CVM_020184": 14,
+   "BR_CVM_001686": 12,
+   "BR_CVM_023140": 12,
+   "BR_CVM_011215": 12,
+   "BR_CVM_022128": 9
+  },
+  "celulas_bloco_todo_zero_por_variavel": {
+   "net_income_total_ttm_yoy": 18,
+   "ebit_ttm_yoy": 18,
+   "ebit_ttm_prior_year_at_current_cutoff": 17,
+   "net_income_total_ttm_prior_year_at_current_cutoff": 17,
+   "net_income_owners_ttm_prior_year_at_current_cutoff": 11,
+   "cfo_ttm_yoy": 10,
+   "revenue_ttm_yoy": 10,
+   "cfo_ttm_prior_year_at_current_cutoff": 10,
+   "revenue_ttm_prior_year_at_current_cutoff": 10,
+   "net_income_total_quarter_same_doc_prior_year": 8,
+   "ebit_quarter_same_doc_prior_year": 8,
+   "net_income_total_quarter_yoy_same_doc": 8
+  }
+ },
+ "restated": {
+  "zeros_desmentidos": {
+   "bloco_todo_zero": 251,
+   "linha_isolada": 4041
+  },
+  "documentos_bloco_todo_zero": 34,
+  "companhias_bloco_todo_zero": 22,
+  "blocos_todo_zero_por_demonstracao": {
+   "BPA": 7,
+   "BPP": 12,
+   "DFC_MD": 2,
+   "DFC_MI": 8,
+   "DRE": 25,
+   "DVA": 10
+  },
+  "celulas_por_tipo": {
+   "linha_isolada": 12434,
+   "bloco_todo_zero": 1354
+  },
+  "celulas_bloco_todo_zero_companhias": 13,
+  "celulas_bloco_todo_zero_valor_numerico": 431,
+  "celulas_bloco_todo_zero_ja_marcadas": 190,
+  "celulas_bloco_todo_zero_por_companhia": {
+   "BR_CVM_020540": 338,
+   "BR_CVM_003190": 211,
+   "BR_CVM_011207": 145,
+   "BR_CVM_013854": 102,
+   "BR_CVM_024929": 98,
+   "BR_CVM_004774": 89,
+   "BR_CVM_020184": 86,
+   "BR_CVM_011215": 68,
+   "BR_CVM_022128": 62,
+   "BR_CVM_001686": 54,
+   "BR_CVM_027626": 46,
+   "BR_CVM_027570": 29,
+   "BR_CVM_023140": 26
+  },
+  "celulas_bloco_todo_zero_por_variavel": {
+   "ebit_ttm_yoy": 50,
+   "net_income_total_ttm_yoy": 50,
+   "roic": 31,
+   "ebit_ttm_yoy_panel": 30,
+   "net_income_total_ttm_yoy_panel": 30,
+   "roic_proxy": 29,
+   "roic_research": 29,
+   "nopat": 28,
+   "research_tax_rate": 26,
+   "nopat_research": 26,
+   "revenue_ttm_yoy": 26,
+   "cfo_ttm_yoy": 25
+  }
+ }
+}
