@@ -86,3 +86,24 @@ def test_per_share_lines_and_equity_columns_are_not_amounts_of_the_block():
     found = zc.contradicted(pl.DataFrame(rows, schema_overrides={"start_date": pl.String, "equity_column": pl.String}), RULE)
     assert ("DRE", "3.01") in found.select("statement_type", "account_code").rows()  # the non-zero per-share line does not hide the zero block
     assert "DMPL" not in found["statement_type"].to_list() and "3.99.01.01" not in found["account_code"].to_list()
+
+
+def test_only_the_latest_own_version_filed_up_to_the_comparative_counts():
+    """Revisão do PR 104, A1: a versão 2 do documento do período, entregue antes do comparativo, zerou as mesmas contas: o zero está confirmado."""
+    v2 = [_row("5130", 2, "2011-06-01", "BPA", code, 0.0, "2010-12-31", "ÚLTIMO") for code in ("1", "1.01")]
+    v2 += [_row("5130", 2, "2011-06-01", "BPP", "2.03", 0.0, "2010-12-31", "ÚLTIMO")]
+    rows = pl.concat([_020540(), pl.DataFrame(v2, schema_overrides={"start_date": pl.String, "equity_column": pl.String})])
+    assert zc.contradicted(rows, RULE).height == 0
+    # a version 2 filed after the comparative does not count: the version 1 was the latest then
+    late = rows.with_columns(pl.when(pl.col("filing_version") == 2).then(pl.lit("2012-05-01")).otherwise(pl.col("filing_date")).alias("filing_date"))
+    found = zc.contradicted(late, RULE)
+    assert found.height == 3 and set(found["proprio_versao"]) == {1}
+
+
+def test_a_block_contradicted_only_by_rounding_is_marked():
+    """Revisão do PR 104, M1 (o desenho da 023140): R$ 100 no próprio período contra zero em milhares."""
+    rows = _020540().filter(pl.col("statement_type") == "BPP").with_columns(
+        pl.when(pl.col("document_id") == "5130").then(100.0).otherwise(pl.col("analytic_value")).alias("analytic_value"))
+    found = zc.contradicted(rows, RULE)
+    assert found.height == 1 and found["so_arredondamento"].to_list() == [True]
+    assert zc.contradicted(_020540(), RULE)["so_arredondamento"].unique().to_list() == [False]
