@@ -1,0 +1,8 @@
+arquivo,company_id,ano_mes,camada,data_prova,documentos_datados,ids_sem_data,sha_linha,_a
+erro_provado.csv,BR_CVM_019615,2019-10,prova_automatica_e5,2020-09-08,4,"",a72bba466e19fda7f9617676c2843c24e58053da8b5e28818a8060091070a6ed,2019-10-31
+erro_provado.csv,BR_CVM_019615,2019-11,prova_automatica_e5,2020-09-08,4,"",4b8daed2dedb3a26e00a8d1d22ff7bbc885f2c1f4c9d34e45b86051e5f41825b,2019-11-30
+erro_provado.csv,BR_CVM_019615,2019-12,prova_automatica_e5,2020-09-08,4,"",8f5e0fda0d012ff405d8499e9629eb2132ddc6c39acfb297cb3709dd50456f12,2019-12-31
+erro_provado.csv,BR_CVM_019615,2020-01,prova_automatica_e5,2020-09-08,4,"",3de9bdc632ba6ccb6e241ea540ab28c762a25a216e56981618c2ca2bbb745264,2020-01-31
+erro_provado.csv,BR_CVM_019615,2020-02,prova_automatica_e5,2020-11-10,6,"",7ce92e6943993f8edbcdea0a6dfae5e265692ca9f028a724eb7c7f876ebeffe9,2020-02-29
+erro_provado.csv,BR_CVM_019615,2020-03,prova_automatica_e5,2020-11-10,6,"",477e161f3cd4e8e35df54ae49f431eb3d3f2f4d6a71ac47bb48db2a141528bc5,2020-03-31
+erro_provado.csv,BR_CVM_019615,2020-04,prova_automatica_e5,2020-11-10,6,"",dc611e29a325d0590d36d411bab70c0c1c63df8c0109820b4c4efc0fd4b38dba,2020-04-30
