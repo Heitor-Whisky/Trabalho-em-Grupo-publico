@@ -342,7 +342,9 @@ def _capital_de_xml(blobs):
             m = _re.search(r"<CodigoCvm>([\d-]+)</CodigoCvm>", t)                # formato de 2021 em diante: "01945-3" (dígito após o hífen)
             if m:
                 out["codigo_cvm"] = m.group(1).replace("-", "")
-        if n.startswith("ComposicaoCapital_trecho"):                         # v2.12: formato de 2021 em diante (trecho literal de <ComposicaoCapital>)
+        # marketdata (fechamento da coleta do RAD, 14/12/2026): no formato pequeno do RAD (<cvm>ITR<dd-mm-aaaa>vN.xml, XML inteiro guardado como trecho), o
+        # quadro <ComposicaoCapital> é o mesmo do trecho literal; antes, só o nome ComposicaoCapital_trecho era lido e o ITR ficava "sem composição"
+        if n.startswith("ComposicaoCapital_trecho") or _re.fullmatch(r"\d{6}(ITR|DFP)\d{2}-\d{2}-\d{4}v\d+\.xml", n):   # v2.12: formato de 2021 em diante
             for bloco, sufixo in (("CaptalIntegralizado", "CapitalIntegralizado"), ("Tesouraria", "Tesouraria")):
                 mb = _re.search(rf"<{bloco}>(.*?)</{bloco}>", t, _re.S)
                 if mb:

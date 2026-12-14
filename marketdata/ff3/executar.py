@@ -36,7 +36,8 @@ def ambiente(c, etapa: str, exigir: bool) -> dict:
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     env.pop("FF3_CRITERIO", None)  # o critério vem da configuração
     env["MARKETDATA_FF3_CAMINHOS"] = json.dumps(c.caminhos(), ensure_ascii=False)
-    vigia = {"declarados": c.declarados() + [str(c.arquivo), str(c.saida) + "/"], "codigo": [str(PASTA.parent)],
+    conf_rad = [c.caminhos()["rad_conferencia"] + "/"] if c.dados.get("rad_conferencia") else []     # curada no checkout
+    vigia = {"declarados": c.declarados() + [str(c.arquivo), str(c.saida) + "/"] + conf_rad, "codigo": [str(PASTA.parent)],
              "registro": str(c.saida / "aberturas" / f"{etapa}.csv"), "exigir": exigir}
     arquivo = c.saida / "aberturas" / f"{etapa}.vigia.json"
     arquivo.parent.mkdir(parents=True, exist_ok=True)

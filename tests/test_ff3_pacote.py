@@ -455,3 +455,24 @@ def test_e02_triagem_com_as_regras_desligadas_e_a_da_2_24(tmp_path, monkeypatch)
         linhas += a.height
         descartadas += int(a["descartado_por_inconsistencia"].sum())
     assert linhas > 5000 and descartadas > 100
+
+
+def test_e02_le_a_composicao_do_formato_pequeno_do_rad(tmp_path, monkeypatch):
+    """Fechamento da coleta do RAD (14/12/2026): o ITR do formato pequeno (<cvm>ITR<dd-mm-aaaa>vN.xml, XML inteiro guardado como trecho) tem o quadro
+    <ComposicaoCapital> (com o nó CaptalIntegralizado, grafado assim pela CVM) e passa a ser lido como o trecho literal; outro nome de arquivo não muda."""
+    import importlib.util
+    c = load(_mundo(tmp_path))
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos() | {"regras": dict(REGRAS_2_24)}))
+    monkeypatch.syspath_prepend(str(PASTA / "etapas"))
+    spec = importlib.util.spec_from_file_location("comum", PASTA / "etapas" / "comum.py")
+    comum = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "comum", comum)
+    spec.loader.exec_module(comum)
+    pac = _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
+    xml = (b"<Documento><ComposicaoCapital><CaptalIntegralizado><Ordinarias>2846929</Ordinarias><Preferenciais>2375293</Preferenciais>"
+           b"</CaptalIntegralizado><Tesouraria><Ordinarias>0</Ordinarias><Preferenciais>12</Preferenciais></Tesouraria></ComposicaoCapital></Documento>")
+    x = pac._capital_de_xml([("001570ITR30-09-2023v1.xml", xml)])
+    assert x["QuantidadeAcaoOrdinariaCapitalIntegralizado"] == 2846929 and x["QuantidadeAcaoPreferencialCapitalIntegralizado"] == 2375293
+    assert x["QuantidadeAcaoPreferencialTesouraria"] == 12
+    assert pac._capital_de_xml([("ComposicaoCapital_trecho.xml", xml)]) == x
+    assert "QuantidadeAcaoOrdinariaCapitalIntegralizado" not in pac._capital_de_xml([("outro_arquivo.xml", xml)])
