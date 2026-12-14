@@ -1,0 +1,14 @@
+{
+ "company_id": "BR_CVM_019569",
+ "entrega": "2015-03-23",
+ "regra": {
+  "tipo": "direitos_economicos",
+  "classe": "ON",
+  "classe_do_preco": "PN",
+  "numerador": 1,
+  "denominador": 35
+ },
+ "documento": "Estatuto Social consolidado aprovado na AGE de 23/03/2015, art. 5º, §3º, alíneas (a) a (d), e §7º (IPE 460568, categoria Estatuto Social, entregue em 2015-03-23); https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=460568&numSequencia=3315&numVersao=1 | Ata da AGE de 23/03/2015: desdobramento das 143.858.204 ON em 35 para 1 (5.035.037.140 ON) e reforma do estatuto (IPE 460478, entregue em 2015-03-23); https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=460478&numSequencia=3225&numVersao=1 | Estatuto Social da AGE de 30/05/2025, art. 5º, §3º, alínea c (IPE 1385204): a mesma razão vigente em 2025; https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1385204&numSequencia=909916&numVersao=1",
+ "sha256": "22321fce4898942188953df899236b01f54e7e0ea6f4d2d601bdb0e5a6d4cde9 | dc5673a06207839c22b32427ba7f3d764406fb978dfcb9a610cbdad95bc2e31d | 88a181acbc7e1baa8e7896350d07d095931b6677991221d328470cbd0b91be63",
+ "motivo": "direitos_economicos (decisão do pesquisador de 14/12/2026, cartão \"Fração do estatuto\"): a ON da GOL não tem pregão próprio (nenhum negócio de GOLL3 no lote padrão nem no fracionário da COTAHIST de 2009 a 03/2026) e o estatuto fixa os direitos econômicos da PN em 35 vezes os da ON desde a AGE de 23/03/2015 (desdobramento das ON de 1 para 35: dividendos, reembolso, tag along e conversão 35 ON para 1 PN); a ON vale o preço da PN vezes 1/35. A regra já era a da camada correcao_v12_3 (122 linhas de 2016-04 a 2026-05, documento 55394); o estatuto de 30/05/2025 mantém a razão."
+}

@@ -1,0 +1,15 @@
+{
+ "blocos": 106,
+ "estados_do_proprio_depois_da_data_regra": 0,
+ "casos_volta_a_zero": 0,
+ "blocos_com_caso": 0,
+ "estados_sem_contas_do_bloco": 0,
+ "versoes_do_proprio_por_bloco": {
+  "1": 85,
+  "2": 17,
+  "3": 4
+ },
+ "blocos_com_versao_do_proprio_entregue_depois_da_data_regra": 0,
+ "casos": [],
+ "sem_contas": []
+}

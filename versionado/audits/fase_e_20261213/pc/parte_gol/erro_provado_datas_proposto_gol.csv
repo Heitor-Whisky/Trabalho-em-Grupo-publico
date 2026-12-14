@@ -1,0 +1,5 @@
+arquivo,company_id,ano_mes,camada,data_prova,documentos_datados,ids_sem_data,sha_linha
+erro_provado.csv,BR_CVM_019569,2025-07,conferencia_gol_20261214,2025-08-15,4,"",4fdbec7206a5b75d2c2d59f88b0568dfe1ed25850d096c068307ca74681db13b
+erro_provado.csv,BR_CVM_019569,2025-08,conferencia_gol_20261214,2025-08-15,4,"",9e6ce164d0343f187fc7f2470247a497d0a3c43474a4f995ae272f72550ab2e7
+erro_provado.csv,BR_CVM_019569,2025-09,conferencia_gol_20261214,2025-08-15,4,"",fc6840a8d3ad178f89ae5d5670f915d71943c7e37730a3a02cf2c0ed4865d28b
+erro_provado.csv,BR_CVM_019569,2025-10,conferencia_gol_20261214,2025-08-15,4,"",c10d9136cb52655d39d838a6e3fca644216834d75945bb5107b1a674abfed511
