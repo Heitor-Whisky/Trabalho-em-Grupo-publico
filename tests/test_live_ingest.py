@@ -98,6 +98,18 @@ def test_appending_keeps_old_rows_and_refuses_a_repeated_row(tmp_path):
         ingest.append(path, pl.DataFrame({"canonical_id": ["a"], "v": [9]}), "x")
 
 
+def test_appending_takes_the_old_integer_width_and_names_any_other_type_change(tmp_path):
+    # 14/12/2026: the proof of the first versions stopped here with no clue of the cause
+    path = tmp_path / "c.parquet"
+    pl.DataFrame({"canonical_id": ["a"], "v": pl.Series([1], dtype=pl.Int32), "s": ["x"]}).write_parquet(path)
+    out = ingest.append(path, pl.DataFrame({"canonical_id": ["b"], "v": [2], "s": [None]}), "x")
+    assert out.schema["v"] == pl.Int32 and out.schema["s"] == pl.String
+    with pytest.raises(ValueError, match="v.*Int32 -> Float64"):
+        ingest.append(path, pl.DataFrame({"canonical_id": ["b"], "v": [2.5], "s": ["y"]}), "x")
+    with pytest.raises(ValueError, match="'repetidos': 1, 'repetidos_nas_anteriores': 1"):
+        ingest.append(path, pl.DataFrame({"canonical_id": ["a"], "v": [9], "s": ["y"]}), "x")
+
+
 def test_appending_gives_the_same_file_whatever_the_order_of_the_new_rows(tmp_path):
     # 025070, rodadas 2 e 2b (01/12/2026): the same rows in another order changed the calculation_json text and its hashes
     path = tmp_path / "c.parquet"

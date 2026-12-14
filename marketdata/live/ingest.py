@@ -228,7 +228,23 @@ def append(old_path: Path, added: pl.DataFrame, label: str) -> pl.DataFrame:
     """Old rows first and unchanged, new rows after them, sorted by canonical_id: the rows come from group_by and join, which keep no order, and the engine
     lists the accounts of a calculation_json in the order it reads them, so the same rows in another order changed the text and its hashes (025070, rodadas 2 e 2b)."""
     old = pl.read_parquet(old_path)
-    new = pl.concat([old, added.select(old.columns).sort("canonical_id", maintain_order=True)], how="vertical_relaxed")
+    # a column with no value, or an integer of another width, takes the old file's type (strict: a value that does not fit stops here); a wider type would change
+    # the old rows' column. Any other difference of type stops below, with the columns named.
+    added = added.select(old.columns)
+    fit = {c: old.schema[c] for c in old.columns if added.schema[c] != old.schema[c]
+           and (added.schema[c] == pl.Null or (added.schema[c].is_integer() and old.schema[c].is_integer()))}
+    added = added.cast(fit, strict=True) if fit else added
+    new = pl.concat([old, added.sort("canonical_id", maintain_order=True)], how="vertical_relaxed")
     if new.schema != old.schema or new["canonical_id"].is_duplicated().any() or not new.head(old.height).equals(old):
-        raise ValueError(f"{label}: linhas anteriores alteradas ou canonical_id repetido")
+        raise ValueError(f"{label}: linhas anteriores alteradas ou canonical_id repetido: {_append_failure(old, added, new)}")
     return new
+
+
+def _append_failure(old: pl.DataFrame, added: pl.DataFrame, new: pl.DataFrame) -> dict:
+    """What broke an append, for the message: the columns whose type changed, the repeated canonical_ids (and whether the old rows have them)."""
+    types = {c: f"{old.schema[c]} -> {new.schema[c]} (novas: {added.schema[c]})" for c in old.columns if new.schema[c] != old.schema[c]}
+    repeated = new.filter(pl.col("canonical_id").is_duplicated())["canonical_id"].unique().sort()
+    known = set(old["canonical_id"].to_list())
+    return {"tipos": types, "repetidos": repeated.len(), "repetidos_nas_anteriores": sum(1 for c in repeated.to_list() if c in known),
+            "exemplos": added.filter(pl.col("canonical_id").is_in(repeated.head(5).to_list())).select(
+                [c for c in ("canonical_id", "document_id", "account_code", "statement_type", "start_date", "end_date") if c in added.columns]).to_dicts()}
