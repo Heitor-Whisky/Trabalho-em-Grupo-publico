@@ -1,0 +1,123 @@
+[
+ {
+  "company_id": "BR_CVM_003174",
+  "document_id": "8744",
+  "filing_version": "3",
+  "end_date": "2010-12-31",
+  "reference_date": "2011-03-31",
+  "posterior_data": "2011-03-31",
+  "posterior_documento": "8744",
+  "posterior_versao": "3",
+  "bloco_contas_nao_zero": "47"
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "document_id": "11093",
+  "filing_version": "1",
+  "end_date": "2010-12-31",
+  "reference_date": "2011-06-30",
+  "posterior_data": "2011-03-31",
+  "posterior_documento": "8744",
+  "posterior_versao": "3",
+  "bloco_contas_nao_zero": "47"
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "document_id": "8687",
+  "filing_version": "2",
+  "end_date": "2010-12-31",
+  "reference_date": "2011-03-31",
+  "posterior_data": "2011-03-31",
+  "posterior_documento": "8744",
+  "posterior_versao": "3",
+  "bloco_contas_nao_zero": "47"
+ },
+ {
+  "company_id": "BR_CVM_011932",
+  "document_id": "74178",
+  "filing_version": "1",
+  "end_date": "2017-03-31",
+  "reference_date": "2018-03-31",
+  "posterior_data": "2017-12-31",
+  "posterior_documento": "71632",
+  "posterior_versao": "1",
+  "bloco_contas_nao_zero": "87"
+ },
+ {
+  "company_id": "BR_CVM_011975",
+  "document_id": "105715",
+  "filing_version": "2",
+  "end_date": "2020-03-31",
+  "reference_date": "2021-03-31",
+  "posterior_data": "2020-12-31",
+  "posterior_documento": "103282",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "66"
+ },
+ {
+  "company_id": "BR_CVM_011975",
+  "document_id": "104437",
+  "filing_version": "1",
+  "end_date": "2020-03-31",
+  "reference_date": "2021-03-31",
+  "posterior_data": "2020-12-31",
+  "posterior_documento": "103282",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "66"
+ },
+ {
+  "company_id": "BR_CVM_011975",
+  "document_id": "107503",
+  "filing_version": "1",
+  "end_date": "2020-06-30",
+  "reference_date": "2021-06-30",
+  "posterior_data": "2020-12-31",
+  "posterior_documento": "103282",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "66"
+ },
+ {
+  "company_id": "BR_CVM_011975",
+  "document_id": "107540",
+  "filing_version": "2",
+  "end_date": "2020-06-30",
+  "reference_date": "2021-06-30",
+  "posterior_data": "2020-12-31",
+  "posterior_documento": "103282",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "66"
+ },
+ {
+  "company_id": "BR_CVM_020036",
+  "document_id": "69496",
+  "filing_version": "1",
+  "end_date": "2016-09-30",
+  "reference_date": "2017-09-30",
+  "posterior_data": "2017-06-30",
+  "posterior_documento": "68502",
+  "posterior_versao": "1",
+  "bloco_contas_nao_zero": "60"
+ },
+ {
+  "company_id": "BR_CVM_020990",
+  "document_id": "42302",
+  "filing_version": "1",
+  "end_date": "2013-09-30",
+  "reference_date": "2014-09-30",
+  "posterior_data": "2013-12-31",
+  "posterior_documento": "35307",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "78"
+ },
+ {
+  "company_id": "BR_CVM_026077",
+  "document_id": "121619",
+  "filing_version": "1",
+  "end_date": "2021-12-31",
+  "reference_date": "2022-09-30",
+  "posterior_data": "2022-09-30",
+  "posterior_documento": "121621",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "64"
+ }
+]
