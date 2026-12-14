@@ -1,0 +1,31 @@
+{
+ "codigo": "145c3c90",
+ "linhas_propostas": 36,
+ "por_caso": {
+  "posicao_superada": 36
+ },
+ "encadeadas": 0,
+ "sem_proposta": 21,
+ "data_prova_depois_do_mes": 0,
+ "leitores": {
+  "erro_provado": 1062,
+  "master": 1026,
+  "datas": 1089
+ },
+ "base_inteira_v15_3": {
+  "fix_master": 885,
+  "fix_somado": 921,
+  "fix_das_propostas": 36,
+  "divergentes_master": 8,
+  "divergentes_somado": 8
+ },
+ "trava_tesouraria_v15_3": "nao_para",
+ "base_inteira_v2_24_bruta": {
+  "fix_master": 1016,
+  "fix_somado": 1052,
+  "fix_das_propostas": 36,
+  "divergentes_master": 4,
+  "divergentes_somado": 4
+ },
+ "trava_tesouraria_v2_24_bruta": "nao_para"
+}
