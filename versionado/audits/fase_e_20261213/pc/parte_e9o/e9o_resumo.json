@@ -1,0 +1,38 @@
+{
+ "arquivos": 205,
+ "linhas_lidas": 19296522,
+ "min_accounts": 3,
+ "blocos_por_contas_nao_zero": {
+  "7": 22
+ },
+ "na_regra": {
+  "blocos": 22,
+  "linhas": 4937,
+  "companhias": 13,
+  "documentos": 22,
+  "regras_novas": 4937,
+  "linhas_ja_com_regra": 0,
+  "por_companhia": {
+   "BR_CVM_026077": 1269,
+   "BR_CVM_011975": 1080,
+   "BR_CVM_003174": 702,
+   "BR_CVM_019305": 328,
+   "BR_CVM_013285": 184,
+   "BR_CVM_011932": 183,
+   "BR_CVM_020036": 183,
+   "BR_CVM_025062": 180,
+   "BR_CVM_020990": 175,
+   "BR_CVM_022187": 172,
+   "BR_CVM_022780": 167,
+   "BR_CVM_023248": 158,
+   "BR_CVM_012319": 156
+  },
+  "distancia_meses": {
+   "0": 3,
+   "1": 3,
+   "3": 8,
+   "6": 3,
+   "9": 5
+  }
+ }
+}
