@@ -1,0 +1,15 @@
+{
+ "linhas": 18,
+ "por_companhia": {
+  "BR_CVM_020060": 6,
+  "BR_CVM_020648": 4,
+  "BR_CVM_012190": 8
+ },
+ "sozinho": "passa",
+ "chaves_ja_no_registro": 0,
+ "chaves_nas_propostas_e7_e8": 0,
+ "chaves_que_refazem_a_e6": 6,
+ "mesmo_depois_da_e6": 6,
+ "chaves_novas": 12,
+ "com_registro_e7_e8_e6": "passa (1017 linhas)"
+}
