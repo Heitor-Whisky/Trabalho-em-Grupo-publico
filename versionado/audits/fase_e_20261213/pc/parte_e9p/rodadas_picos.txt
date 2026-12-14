@@ -1,0 +1,53 @@
+18:30:33 inicio controles A
+18:36:45 fim controles A: [conferir] fim: código 4, pico 4.01 GB (teto 4.0 GB), 369.9 s
+(reexecução: linhas dos zips já gravadas em controles_A/linhas_zip)
+18:37:08 inicio controles A
+18:39:28 fim controles A: [conferir] fim: código 0, pico 2.8 GB (teto 4.0 GB), 138.2 s
+18:39:28 inicio controles B
+18:41:23 fim controles B: [conferir] fim: código 0, pico 3.75 GB (teto 4.0 GB), 113.5 s
+18:41:24 inicio A_pit_l0
+18:44:19 fim regeneracao A_pit_l0: [conferir] fim: código 0, pico 2.67 GB (teto 4.0 GB), 173.4 s
+18:44:22 fim integracao A_pit_l0: [conferir] fim: código 1, pico 0.13 GB (teto 4.0 GB), 1.5 s
+18:44:22 inicio A_pit_l1
+18:47:04 fim regeneracao A_pit_l1: [conferir] fim: código 0, pico 2.64 GB (teto 4.0 GB), 160.1 s
+18:47:07 fim integracao A_pit_l1: [conferir] fim: código 1, pico 0.13 GB (teto 4.0 GB), 1.5 s
+18:47:07 inicio B_pit_l0
+18:50:04 fim regeneracao B_pit_l0: [conferir] fim: código 0, pico 2.59 GB (teto 4.0 GB), 175.5 s
+18:50:07 fim integracao B_pit_l0: [conferir] fim: código 1, pico 0.13 GB (teto 4.0 GB), 1.5 s
+18:50:07 inicio B_pit_l1
+18:52:49 fim regeneracao B_pit_l1: [conferir] fim: código 0, pico 2.61 GB (teto 4.0 GB), 160.4 s
+18:52:52 fim integracao B_pit_l1: [conferir] fim: código 1, pico 0.13 GB (teto 4.0 GB), 1.5 s
+18:52:52 inicio Bp_pit_l0
+18:55:45 fim regeneracao Bp_pit_l0: [conferir] fim: código 0, pico 2.64 GB (teto 4.0 GB), 171.1 s
+18:55:48 fim integracao Bp_pit_l0: [conferir] fim: código 1, pico 0.13 GB (teto 4.0 GB), 1.5 s
+18:55:48 inicio Bp_pit_l1
+18:58:28 fim regeneracao Bp_pit_l1: [conferir] fim: código 0, pico 2.66 GB (teto 4.0 GB), 158.6 s
+18:58:31 fim integracao Bp_pit_l1: [conferir] fim: código 1, pico 0.13 GB (teto 4.0 GB), 1.4 s
+18:58:32 inicio A_restated_l0
+19:02:08 fim regeneracao A_restated_l0: [conferir] fim: código 0, pico 3.41 GB (teto 4.0 GB), 214.8 s
+19:02:34 fim integracao A_restated_l0: [conferir] fim: código 0, pico 1.62 GB (teto 4.0 GB), 24.3 s
+19:02:34 inicio A_restated_l1
+19:05:52 fim regeneracao A_restated_l1: [conferir] fim: código 0, pico 2.81 GB (teto 4.0 GB), 196.2 s
+19:06:17 fim integracao A_restated_l1: [conferir] fim: código 0, pico 1.44 GB (teto 4.0 GB), 23.2 s
+19:06:17 inicio B_restated_l0
+19:09:56 fim regeneracao B_restated_l0: [conferir] fim: código 0, pico 3.09 GB (teto 4.0 GB), 217.6 s
+19:10:23 fim integracao B_restated_l0: [conferir] fim: código 0, pico 1.57 GB (teto 4.0 GB), 25.2 s
+19:10:23 inicio B_restated_l1
+19:13:43 fim regeneracao B_restated_l1: [conferir] fim: código 0, pico 2.89 GB (teto 4.0 GB), 197.9 s
+19:14:06 fim integracao B_restated_l1: [conferir] fim: código 0, pico 1.41 GB (teto 4.0 GB), 22.1 s
+19:14:06 inicio Bp_restated_l0
+19:17:45 fim regeneracao Bp_restated_l0: [conferir] fim: código 0, pico 3.36 GB (teto 4.0 GB), 216.9 s
+19:18:11 fim integracao Bp_restated_l0: [conferir] fim: código 0, pico 1.54 GB (teto 4.0 GB), 24.7 s
+19:18:12 inicio Bp_restated_l1
+19:21:32 fim regeneracao Bp_restated_l1: [conferir] fim: código 0, pico 2.81 GB (teto 4.0 GB), 199.0 s
+19:21:56 fim integracao Bp_restated_l1: [conferir] fim: código 0, pico 1.42 GB (teto 4.0 GB), 22.1 s
+19:21:56 fim das regeneracoes
+19:22:12 comparar pit A->B: [conferir] fim: código 0, pico 0.91 GB (teto 4.0 GB), 8.8 s
+19:22:22 comparar pit A->Bp: [conferir] fim: código 0, pico 0.93 GB (teto 4.0 GB), 8.8 s
+19:22:35 comparar restated A->B: [conferir] fim: código 0, pico 1.23 GB (teto 4.0 GB), 11.5 s
+19:22:49 comparar restated A->Bp: [conferir] fim: código 0, pico 1.11 GB (teto 4.0 GB), 11.7 s
+19:23:27 comparar pit A->B (2): [conferir] fim: código 0, pico 0.93 GB (teto 4.0 GB), 8.7 s
+19:23:37 comparar pit A->Bp (2): [conferir] fim: código 0, pico 0.89 GB (teto 4.0 GB), 8.6 s
+19:23:51 comparar restated A->B (2): [conferir] fim: código 0, pico 1.13 GB (teto 4.0 GB), 11.9 s
+19:24:04 comparar restated A->Bp (2): [conferir] fim: código 0, pico 1.12 GB (teto 4.0 GB), 11.5 s
+19:25:08 errata: [conferir] fim: código 0, pico 1.05 GB (teto 4.0 GB), 1.8 s

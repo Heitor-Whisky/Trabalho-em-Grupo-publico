@@ -81,7 +81,7 @@ def test_the_preparation_writes_the_key_in_every_stage_configuration(tmp_path, m
     (run.configs / "run_pit.json").write_text(json.dumps({"y": 1}), encoding="utf8")
     for _ in range(2):  # twice: the prefix is not added again
         receipt = update._contradicted_zero(run)
-    replaced = [PREFIX, "MECHANICAL_ZERO_COMPARATIVE_", "MECHANICAL_ZERO_WINDOW_"]  # E9l, cards of 14/12/2026 19:20 UTC
+    replaced = [PREFIX, "MECHANICAL_ZERO_COMPARATIVE_", "MECHANICAL_ZERO_WINDOW_", "MECHANICAL_COMPARATIVE_COPY_"]  # E9l; review of PR 109, A1
     assert receipt["prefixo"] == PREFIX and receipt["prefixos_trocados"] == replaced and receipt["configuracoes"] == ["basic_config_v17.json", "current_config_v17_reapresentado.json"]
     basic = json.loads((run.configs / "basic_config_v17.json").read_text("utf8"))
     assert basic["contradicted_zero_comparative_rules"] == replaced
@@ -148,7 +148,7 @@ def test_the_rule_extends_only_to_the_older_zero_marks():
     import pytest
 
     rule = json.loads((ROOT / zc.RULE).read_text("utf8"))
-    assert zc.replaced_prefixes(zc.validate(dict(rule))) == [PREFIX, "MECHANICAL_ZERO_COMPARATIVE_", "MECHANICAL_ZERO_WINDOW_"]
+    assert zc.replaced_prefixes(zc.validate(dict(rule))) == [PREFIX, "MECHANICAL_ZERO_COMPARATIVE_", "MECHANICAL_ZERO_WINDOW_", "MECHANICAL_COMPARATIVE_COPY_"]
     assert zc.replaced_prefixes(zc.validate({k: v for k, v in rule.items() if k != "own_period_also"})) == [PREFIX]
     for bad in (["MECHANICAL_ZERO_"], ["MECHANICAL_ZERO_WINDOW_", "MECHANICAL_ZERO_WINDOW_"], "MECHANICAL_ZERO_WINDOW_"):
         with pytest.raises(ValueError, match="own_period_also"):
@@ -159,7 +159,7 @@ def test_the_older_zero_marks_are_replaced_when_the_key_lists_them():
     """PR 108 (cartões de 14/12/2026 19:20 UTC): com os prefixos antigos na chave, o zero das janelas da v17 e dos comparativos da v16 também dá lugar ao
     próprio período; sem a linha própria, continua NA."""
     keys = tuple(zc.replaced_prefixes(zc.validate(json.loads((ROOT / zc.RULE).read_text("utf8")))))
-    for old in ("MECHANICAL_ZERO_WINDOW_14734_abc", "MECHANICAL_ZERO_COMPARATIVE_14734_abc"):
+    for old in ("MECHANICAL_ZERO_WINDOW_14734_abc", "MECHANICAL_ZERO_COMPARATIVE_14734_abc", "MECHANICAL_COMPARATIVE_COPY_14734_abc"):
         cell = _cell(_rows(rule=old), True, contradicted_zero_rules=keys)
         assert cell.value == 882_600 and not cell.reasons
         assert [r["applied_rule_ids"] for r in cell.calculation["contradicted_zero_replaced_by_own_period"]] == [[old]]

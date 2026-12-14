@@ -1,0 +1,278 @@
+{
+ "id": "comparativo_copiado_20261214",
+ "data": "2026-12-14",
+ "descricao": "Comparativo copiado de um saldo posterior: as linhas do balanço comparativo consolidado idêntico, em todas as contas diferentes de zero, ao saldo consolidado de uma data posterior conhecido na entrega do comparativo saem da disputa: a célula lê o balanço do próprio período da data, quando existe (marca contradicted_zero_replaced_by_own_period), e sem ele fica NA com causa documented_window_not_reported (regras curadas MECHANICAL_COMPARATIVE_COPY_ em versionado/live/regras_curadas.json; 003174, consolidado de 31/12/2010 nos ITRs de 2011 igual ao de 31/03/2011). Padrões largos: só cobre a célula cuja linhagem traz a marca.",
+ "decisao": "pesquisador, cartão de 14/12/2026 20:59 UTC: \"Recusar a cópia (NA)\"",
+ "documentos": [
+  "versionado/live/comparativo_copiado.json",
+  "versionado/live/regras_curadas.json"
+ ],
+ "variaveis": [
+  "*"
+ ],
+ "colunas": [
+  "*"
+ ],
+ "marcas": [
+  "MECHANICAL_COMPARATIVE_COPY_",
+  "contradicted_zero_replaced_by_own_period"
+ ],
+ "causas": [
+  "documented_window_not_reported"
+ ],
+ "derivadas": {
+  "asset_turnover_ttm": {
+   "fontes": [
+    "revenue_ttm",
+    "assets_average"
+   ]
+  },
+  "ebit_margin_ttm": {
+   "fontes": [
+    "ebit_ttm",
+    "revenue_ttm"
+   ]
+  },
+  "net_margin_ttm": {
+   "fontes": [
+    "net_income_total_ttm",
+    "revenue_ttm"
+   ]
+  },
+  "roa_ttm": {
+   "fontes": [
+    "net_income_total_ttm",
+    "ebit_ttm",
+    "assets_average"
+   ]
+  },
+  "roe_total_ttm": {
+   "fontes": [
+    "net_income_total_ttm",
+    "equity_total_average"
+   ]
+  },
+  "cfo_assets_ttm": {
+   "fontes": [
+    "cfo_ttm",
+    "assets_average"
+   ]
+  },
+  "ebitda": {
+   "fontes": [
+    "ebitda_ttm",
+    "ebit_ttm",
+    "dda_dfc_candidate_ttm",
+    "dda_dva_ttm",
+    "dda_income_ttm"
+   ]
+  },
+  "ebitda_margin": {
+   "fontes": [
+    "ebitda_ttm",
+    "ebit_ttm",
+    "revenue_ttm",
+    "dda_dfc_candidate_ttm",
+    "dda_dva_ttm",
+    "dda_income_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "ebitda_estimated_ttm",
+    "ebit_ttm",
+    "revenue_ttm",
+    "dda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda*": {
+   "fontes": [
+    "ebitda_ttm",
+    "ebitda_estimated_ttm",
+    "ebit_ttm",
+    "dda_dfc_candidate_ttm",
+    "dda_dva_ttm",
+    "dda_income_ttm",
+    "dda_estimated_ttm"
+   ]
+  },
+  "tax_rate_proxy": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm"
+   ]
+  },
+  "research_tax_rate": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm"
+   ]
+  },
+  "nopat_proxy": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm"
+   ]
+  },
+  "nopat_research": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm"
+   ]
+  },
+  "roic_proxy": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm",
+    "invested_capital_average"
+   ]
+  },
+  "roic_research": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm",
+    "invested_capital_research_average"
+   ]
+  },
+  "roic": {
+   "fontes": [
+    "ebit_ttm",
+    "profit_before_tax_ttm",
+    "income_tax_ttm",
+    "net_income_total_ttm",
+    "invested_capital_average"
+   ]
+  },
+  "capex": {
+   "fontes": [
+    "capex_ttm",
+    "capex_ppe_ttm",
+    "capex_intangible_ttm"
+   ]
+  },
+  "fcf": {
+   "fontes": [
+    "cfo_ttm",
+    "capex_ttm",
+    "capex_ppe_ttm",
+    "capex_intangible_ttm"
+   ]
+  },
+  "revenue_ttm_yoy_panel": {
+   "fontes": [
+    "revenue_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy_panel": {
+   "fontes": [
+    "ebit_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy_panel": {
+   "fontes": [
+    "net_income_total_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy_panel": {
+   "fontes": [
+    "cfo_ttm"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "revenue_ttm_yoy": {
+   "fontes": [
+    "revenue_ttm",
+    "revenue_ttm_prior_year_at_current_cutoff"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebit_ttm_yoy": {
+   "fontes": [
+    "ebit_ttm",
+    "ebit_ttm_prior_year_at_current_cutoff"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "net_income_total_ttm_yoy": {
+   "fontes": [
+    "net_income_total_ttm",
+    "net_income_total_ttm_prior_year_at_current_cutoff"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "cfo_ttm_yoy": {
+   "fontes": [
+    "cfo_ttm",
+    "cfo_ttm_prior_year_at_current_cutoff"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "ebitda_estimated_quarter": {
+   "fontes": [
+    "ebit_quarter",
+    "dda_estimated_quarter"
+   ]
+  },
+  "*_quarter_yoy_same_doc": {
+   "fontes": [
+    "revenue_quarter_same_doc",
+    "ebit_quarter_same_doc",
+    "net_income_total_quarter_same_doc"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  },
+  "*_ytd_yoy_same_doc": {
+   "fontes": [
+    "revenue_ytd_same_doc",
+    "ebit_ytd_same_doc",
+    "net_income_total_ytd_same_doc"
+   ],
+   "meses": [
+    0,
+    12
+   ]
+  }
+ }
+}
