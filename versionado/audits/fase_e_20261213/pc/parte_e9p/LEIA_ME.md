@@ -213,4 +213,4 @@ Tudo passou pelo `conferir`, um passo por vez. A integração da PIT dá código
 | `e9p_6_casos.py` | os casos diretos |
 | `rodar_controles_A.sh`, `rodar.sh` | encadeamento das rodadas |
 
-Os estados regenerados ficam em `C:/motor_execucoes/fase_e_20261214/e9p` (staging; não apaguei).
+A pasta de trabalho `C:/motor_execucoes/fase_e_20261214/e9p` (690 arquivos, 2,32 GiB) foi apagada em 14/12/2026 com autorização do Heitor (cartão "Apagar agora", 22:45 UTC), depois de registrar caminho, bytes e sha256 de cada arquivo em `apagado_e9p.csv` (`scripts/e9p_7_apagar_e9p.py`).
