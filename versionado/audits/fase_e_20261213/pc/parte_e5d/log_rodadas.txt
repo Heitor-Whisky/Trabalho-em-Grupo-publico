@@ -1,0 +1,6 @@
+== e5d_linhas 2026-12-14T20:29:26-03:00
+rc=0 2026-12-14T20:29:32-03:00
+[conferir] fim: código 0, pico 0.58 GB (teto 4.0 GB), 3.6 s
+== e5d_linhas 2026-12-14T20:30:24-03:00
+rc=0 2026-12-14T20:30:29-03:00
+[conferir] fim: código 0, pico 0.59 GB (teto 4.0 GB), 3.8 s

@@ -1,0 +1,12 @@
+== e5c_registro 2026-12-14T20:19:53-03:00
+rc=0 2026-12-14T20:20:00-03:00
+[conferir] fim: código 0, pico 0.45 GB (teto 4.0 GB), 4.5 s
+== e5c_registro 2026-12-14T20:20:36-03:00
+rc=0 2026-12-14T20:20:40-03:00
+[conferir] fim: código 0, pico 0.28 GB (teto 4.0 GB), 2.0 s
+== e5c_comparar 2026-12-14T20:20:40-03:00
+rc=0 2026-12-14T20:20:42-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5c_comparar 2026-12-14T20:20:58-03:00
+rc=0 2026-12-14T20:21:00-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.4 s

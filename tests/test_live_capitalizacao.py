@@ -576,6 +576,7 @@ CONFERENCIA_E6 = "conferencia_e6_20261213"  # provas soltas de quantidade (E6, 1
 CONFERENCIA_E6B = "conferencia_e6b_20261213"  # entrega das ações novas da Lupatech, CEEE-D e Bombril (E6b, 14/12/2026)
 CONFERENCIA_GOL = "conferencia_gol_20261214"  # GOL: ON a 1/35 da PN (estatuto) e aumento de 2025 (14/12/2026)
 CONFERENCIA_E6E = "conferencia_e6e_20261214"  # GOL: ON e PN do documento de 2015-03 a 2016-03 (E6e e E6f, 14/12/2026)
+CONFERENCIA_E5D = "conferencia_e5d_20261214"  # tesouraria: 6 documentos com posição superada (E5d, 14/12/2026)
 CONFERENCIA_Q2_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_q2/todos"
 
 
@@ -613,7 +614,7 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
                                                                                    CONFERENCIA_P3C, CONFERENCIA_P4B, CONFERENCIA_P7, CONFERENCIA_P8, CONFERENCIA_P12B,
                                                                                    CONFERENCIA_P14, CONFERENCIA_P16, CONFERENCIA_P18, CONFERENCIA_T1, CONFERENCIA_Q1, CONFERENCIA_T2,
                                                                                    CONFERENCIA_Q2, CONFERENCIA_E7, CONFERENCIA_E8, CONFERENCIA_E6,
-                                                                                   CONFERENCIA_E6B, CONFERENCIA_GOL, CONFERENCIA_E6E]
+                                                                                   CONFERENCIA_E6B, CONFERENCIA_GOL, CONFERENCIA_E6E, CONFERENCIA_E5D]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -709,7 +710,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 1026  # + 17 da GOL (13 do desdobro de 2015 e 4 de 2025-07 a 2025-10) e 1 da Bombril 2020-04 (E6d, 14/12/2026); + 17 da E6b (entrega das ações novas, 14/12/2026); + 87 da E6 e − 1 da CVC 2021-08 (regra da entrega, 13/12/2026); + 74 da E8 (São José e Veste, 13/12/2026); + 1 da Kroton 2012-09 (E7, 13/12/2026); + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2); + 128 do caso inverso (Q2, 12/12/2026)
+    assert cur.height == 6 and reg.height == 1062  # + 36 da E5d (posição superada em 6 documentos de tesouraria, 14/12/2026); + 17 da GOL (13 do desdobro de 2015 e 4 de 2025-07 a 2025-10) e 1 da Bombril 2020-04 (E6d, 14/12/2026); + 17 da E6b (entrega das ações novas, 14/12/2026); + 87 da E6 e − 1 da CVC 2021-08 (regra da entrega, 13/12/2026); + 74 da E8 (São José e Veste, 13/12/2026); + 1 da Kroton 2012-09 (E7, 13/12/2026); + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2); + 128 do caso inverso (Q2, 12/12/2026)
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -1816,11 +1817,11 @@ def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_con
     r2 = cap.conferir_tesouraria_escala(base, reg, conferidos)
     assert r2.height == sus.height and dict(r2.group_by("resolvida_por").len().iter_rows()) == {
         f"erro_provado:{TRIAGEM_20A50}": 11, "erro_provado:correcao_auditoria": 1, "erro_provado:unica_A": 1, f"erro_provado:{CONFERENCIA_T1}": 17,
-        f"erro_provado:{CONFERENCIA_T2}": 225, cap.TESOURARIA_CONFERIDA: 427}
+        f"erro_provado:{CONFERENCIA_T2}": 225, f"erro_provado:{CONFERENCIA_E5D}": 36, cap.TESOURARIA_CONFERIDA: 391}
     # o estado depois da T1, antes da T2: sem as 227 linhas da T2 e sem os 19 documentos que ela conferiu
     prop_t2 = {(e["company_id"], e["documento"]) for e in json.loads((CONFERENCIA_T2_PASTA / "tesouraria_conferida_proposta_t2.json").read_text("utf8"))[
         cap.TESOURARIA_CONFERIDA]}
-    reg = reg.filter(pl.col("camada") != CONFERENCIA_T2)
+    reg = reg.filter(~pl.col("camada").is_in([CONFERENCIA_T2, CONFERENCIA_E5D]))  # a E5d (14/12/2026) vem depois da T2
     conferidos = conferidos | {cap.TESOURARIA_CONFERIDA: [e for e in conferidos[cap.TESOURARIA_CONFERIDA]
                                                            if (e["company_id"], e["documento"]) not in prop_t2]}
     with pytest.raises(cap.TesourariaEscalaSuspeita) as e:

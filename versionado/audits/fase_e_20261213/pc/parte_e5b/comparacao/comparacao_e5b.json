@@ -1,0 +1,169 @@
+{
+ "a_certa_x_tesouraria_conferida": {
+  "proposta_e_conferida": {
+   "pares": 92,
+   "documentos": 92,
+   "linhas_v15_3": 322,
+   "linhas_v2_24_bruta": 326
+  },
+  "so_proposta": {
+   "pares": 2,
+   "documentos": 2,
+   "linhas_v15_3": 14,
+   "linhas_v2_24_bruta": 14
+  },
+  "so_conferida": {
+   "pares": 19,
+   "documentos": 19,
+   "linhas_v15_3": 105,
+   "linhas_v2_24_bruta": 107
+  }
+ },
+ "b_escala_trocada_x_erro_provado": {
+  "bate": {
+   "linhas": 15,
+   "por_causa_do_registro": {
+    "escala_trocada": 15
+   }
+  },
+  "so_registro": {
+   "linhas": 229,
+   "por_causa_do_registro": {
+    "escala_trocada": 96,
+    "escala_trocada_contraria": 18,
+    "outra_causa:posicao_superada": 14,
+    "outra_causa:tesouraria_igual_as_emitidas": 97,
+    "outra_causa:valor_em_reais_como_quantidade": 4
+   }
+  }
+ },
+ "b_dif_max_pct_nas_que_batem": 0.0,
+ "c_para_leitura": {
+  "documentos_classe": {
+   "sem_prova | certa (tesouraria_conferida)": {
+    "pares": 19,
+    "documentos": 19,
+    "linhas_v15_3": 105,
+    "linhas_v2_24_bruta": 107
+   },
+   "sem_prova | escala_trocada": {
+    "pares": 40,
+    "documentos": 33,
+    "linhas_v15_3": 116,
+    "linhas_v2_24_bruta": 117
+   },
+   "outra_causa | outra_causa:tesouraria_igual_as_emitidas": {
+    "pares": 3,
+    "documentos": 3,
+    "linhas_v15_3": 97,
+    "linhas_v2_24_bruta": 97
+   }
+  },
+  "linhas_da_tabela_que_nao_reconciliam": 0
+ },
+ "d_e": [
+  [
+   "suspeito",
+   "BR_CVM_008753",
+   "7355",
+   "PN",
+   "2009-12-31",
+   "como_esta",
+   "certa"
+  ],
+  [
+   "suspeito",
+   "BR_CVM_011312",
+   "82968",
+   "ON",
+   "2017-12-31",
+   "como_esta",
+   "certa"
+  ],
+  [
+   "vizinho (fator 1000)",
+   "BR_CVM_008753",
+   "16543",
+   "PN",
+   "2010-12-31",
+   "como_esta",
+   "certa"
+  ],
+  [
+   "vizinho (fator 1000)",
+   "BR_CVM_016616",
+   "74060",
+   "ON",
+   "2016-12-31",
+   "como_esta",
+   "certa"
+  ],
+  [
+   "vizinho (fator 1000)",
+   "BR_CVM_020990",
+   "8004",
+   "ON",
+   "2009-12-31",
+   "como_esta",
+   "certa"
+  ]
+ ],
+ "modo_registro": {
+  "modo": "registro",
+  "codigo": "dc27b42",
+  "alvos": 0,
+  "tesouraria_conferida_proposta": 0,
+  "erro_provado_proposto": 0,
+  "para_leitura": 0,
+  "erro_provado_datas_proposto": 0,
+  "trava_antes_v15_3": {
+   "linhas": 0,
+   "suspeitas": 682
+  },
+  "trava_antes_v2_24_bruta": {
+   "linhas": 0,
+   "suspeitas": 689
+  },
+  "tempo_s": 0.7
+ },
+ "modo_sem_registro": {
+  "modo": "sem_registro",
+  "codigo": "dc27b42",
+  "regra": "tesouraria_prova_20261214",
+  "alvos": 160,
+  "companhias_fora_dos_caches_de_preco": [],
+  "vereditos": {
+   "certa": 94,
+   "escala_trocada": 4,
+   "outra_causa": 3,
+   "sem_prova": 59
+  },
+  "tesouraria_conferida_proposta": 94,
+  "erro_provado_proposto": 15,
+  "para_leitura": 62,
+  "datas_prova_depois_da_data_a": 7,
+  "datas_sem_prova_decisiva_datada": 0,
+  "leitores": "ok",
+  "trava_depois": {
+   "v15_3": {
+    "para": true,
+    "linhas": 318,
+    "documentos": 52
+   },
+   "v2_24_bruta": {
+    "para": true,
+    "linhas": 321,
+    "documentos": 55
+   }
+  },
+  "trava_antes_v15_3": {
+   "linhas": 669,
+   "documentos": 146
+  },
+  "trava_antes_v2_24_bruta": {
+   "linhas": 676,
+   "documentos": 153
+  },
+  "tempo_s": 2.7
+ }
+}
