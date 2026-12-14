@@ -1,0 +1,13 @@
+{
+ "company_id": "BR_CVM_019100",
+ "unit": "CTAX11",
+ "composicao": {
+  "ON": 1,
+  "PN": 4
+ },
+ "entrega": "2013-04-02",
+ "fim": "2016-04-20",
+ "documento": "Estatuto Social de 02/04/2013 (IPE, protocolo 373542, entregue 2013-04-02), baixado do RAD em 13/12/2026 (C:/motor_execucoes/provas_e678_20261213/BR_CVM_019100/estatuto_20130402.bin) | Estatuto Social de 12/05/2015 (IPE 471204, entregue 2015-05-12), baixado do RAD em 13/12/2026 | fim: ata da AGE de 20/04/2016 (IPE 511603, entregue 2016-04-20), baixada do RAD em 11/12/2026 (C:/motor_execucoes/pendencias_quantidade_20261211/baixados_ipe/511603.pdf)",
+ "sha256": "126e1aaaa7087752c0ecac19da46da045e12cc45cd1e1898fa9368433a37cf91 | c95319f92db82429941c1d4d6c3904d3b06b0c1ecf3c02116ce6c09ec6a9118a | add3561d0fe8eeeadd998093b58aa193450b361e421c6e1505a8641c53b6f484",
+ "motivo": "§ 2º do estatuto: \"Cada Unit representará 1 (uma) ação ordinária e 4 (quatro) ações preferenciais de emissão da Companhia\". O estatuto de 12/05/2015 repete a frase; os FRE de 2013 a 2016 (RAD 28811, 52443, 54043, conferência Q1) também. CTAX11 negociou de 13/05/2013 a 20/04/2016. Fim: a AGE de 20/04/2016 aprova a conversão das PN em ON e a \"extinção dos certificados de depósitos de ações de emissão da Companhia (units)\"; fim é a entrega desse documento. Decisão do pesquisador de 14/12/2026 (cartão \"Aceitar pelo estatuto\"): a conferência pelos preços não barra uma unit cuja composição o documento prova; o desvio de 2015-2016 (mediana +4,3% em 2015 e +5,0% em 2016, -1,1% em 2013 e -0,5% em 2014; 2,5% no período, conferência E6 item 3) fica anotado como de mercado. Os meses antes da entrega do documento ficam como estão."
+}

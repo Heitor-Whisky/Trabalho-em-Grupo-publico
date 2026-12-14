@@ -1,0 +1,48 @@
+{
+ "pit": {
+  "zeros_comparativos": 313636,
+  "por_confirmacao": {
+   "confirmado": 283122,
+   "sem_proprio": 26861,
+   "desmentido": 3653
+  },
+  "companhias_nao_confirmados": 430,
+  "nao_confirmados_por_demonstracao": {
+   "BPA": 1931,
+   "BPP": 9157,
+   "DFC_MD": 75,
+   "DFC_MI": 4143,
+   "DMPL": 20,
+   "DRA": 13,
+   "DRE": 10124,
+   "DVA": 5051
+  },
+  "nao_confirmados_consolidado": {
+   "true": 15112,
+   "false": 15402
+  }
+ },
+ "restated": {
+  "zeros_comparativos": 353869,
+  "por_confirmacao": {
+   "confirmado": 317963,
+   "sem_proprio": 31614,
+   "desmentido": 4292
+  },
+  "companhias_nao_confirmados": 430,
+  "nao_confirmados_por_demonstracao": {
+   "BPA": 2300,
+   "BPP": 11448,
+   "DFC_MD": 78,
+   "DFC_MI": 4735,
+   "DMPL": 20,
+   "DRA": 13,
+   "DRE": 11451,
+   "DVA": 5861
+  },
+  "nao_confirmados_consolidado": {
+   "false": 18446,
+   "true": 17460
+  }
+ }
+}

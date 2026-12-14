@@ -571,6 +571,9 @@ CONFERENCIA_Q1 = "conferencia_q1_20261211"
 CONFERENCIA_Q1_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_q1/validacao"
 CONFERENCIA_Q2 = "conferencia_q2_20261212"
 CONFERENCIA_E7 = "conferencia_e7_20261213"  # Kroton 2012-09 (E7, 13/12/2026)
+CONFERENCIA_E8 = "conferencia_e8_20261213"  # Fiação São José e Veste (E8, 13/12/2026)
+CONFERENCIA_E6 = "conferencia_e6_20261213"  # provas soltas de quantidade (E6, 13/12/2026)
+CONFERENCIA_E6B = "conferencia_e6b_20261213"  # entrega das ações novas da Lupatech, CEEE-D e Bombril (E6b, 14/12/2026)
 CONFERENCIA_Q2_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_q2/todos"
 
 
@@ -602,7 +605,8 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
                                                                                    CONFERENCIA_P3, CONFERENCIA_P3B,
                                                                                    CONFERENCIA_P3C, CONFERENCIA_P4B, CONFERENCIA_P7, CONFERENCIA_P8, CONFERENCIA_P12B,
                                                                                    CONFERENCIA_P14, CONFERENCIA_P16, CONFERENCIA_P18, CONFERENCIA_T1, CONFERENCIA_Q1, CONFERENCIA_T2,
-                                                                                   CONFERENCIA_Q2, CONFERENCIA_E7]
+                                                                                   CONFERENCIA_Q2, CONFERENCIA_E7, CONFERENCIA_E8, CONFERENCIA_E6,
+                                                                                   CONFERENCIA_E6B]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -698,7 +702,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 831  # + 1 da Kroton 2012-09 (E7, 13/12/2026); + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2); + 128 do caso inverso (Q2, 12/12/2026)
+    assert cur.height == 6 and reg.height == 1008  # + 17 da E6b (entrega das ações novas, 14/12/2026); + 87 da E6 e − 1 da CVC 2021-08 (regra da entrega, 13/12/2026); + 74 da E8 (São José e Veste, 13/12/2026); + 1 da Kroton 2012-09 (E7, 13/12/2026); + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2); + 128 do caso inverso (Q2, 12/12/2026)
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -722,9 +726,9 @@ def test_o_registro_recusa_valor_sem_documento():
         cap.validar_erro_provado(com_valor.with_columns(pl.lit(" ").alias("documento")))
     with pytest.raises(SystemExit, match="repetida"):
         cap.validar_erro_provado(pl.concat([com_valor, com_valor]))
-    # sha256 sempre (decisão "Exigir sempre", 07/12/2026), também quando o depois é vazio (a linha vira NA com causa)
+    # sha256 sempre (decisão "Exigir sempre", 07/12/2026), também quando o depois é vazio (a linha vira NA com causa); + 5 da Fiação São José 2011-04 a 08 (E8)
     sem_valor = reg.filter(pl.col("depois").is_null())
-    assert sem_valor.height == 3 and sem_valor["sha256"].null_count() == 0 and reg["sha256"].null_count() == 0
+    assert sem_valor.height == 8 and sem_valor["sha256"].null_count() == 0 and reg["sha256"].null_count() == 0
     with pytest.raises(SystemExit, match="sha256 ausente"):
         cap.validar_erro_provado(sem_valor.head(1).with_columns(pl.lit(None, pl.String).alias("sha256")))
     # a Brisanet de 2024-12, que o Bloco 8 anulou citando o ITR 143189: o zip e o sha256 conferidos no PC em 07/12/2026
@@ -1286,10 +1290,12 @@ def test_o_registro_de_dezembro_e_o_da_conferencia_p11():
                                                          infer_schema_length=0),
                                              pl.read_csv(CONFERENCIA_Q1_PASTA.parent / "passo5/erro_provado_dezembro_008605_proposto.csv",
                                                          infer_schema_length=0)]))
-    assert reg.rows() == p11.rows() + p13.rows() + p14.rows() + p16.rows() + q1.rows()  # Q1: Renova 2015-12 (divisão das classes e preço pela unit)  # P16: FCA 015369 2015-12 NA (escala_contradiz_capital)  # P14: 020141 2015-12 pelo FRE ref 2015 v10 (posição de 31/12 que fecha com o balanço)  # P13 (11/12/2026): 10 linhas refeitas pela posição de 31/12, com documento entregue até 30/06
+    e8 = cap.validar_erro_provado(pl.read_csv(ROOT / "versionado/audits/fase_e_20261213/pc/parte_e8/erro_provado_dezembro_proposto_e8.csv", infer_schema_length=0))
+    e6 = cap.validar_erro_provado(pl.read_csv(ROOT / "versionado/audits/fase_e_20261213/pc/parte_e6/erro_provado_dezembro_proposto_e6.csv", infer_schema_length=0))
+    assert reg.rows() == p11.rows() + p13.rows() + p14.rows() + p16.rows() + q1.rows() + e8.rows() + e6.rows()  # E6: 014605 e 019305 2016-12  # E8 (13/12/2026): Fiação São José 2010-12 a 2015-12 NA, 2016-12 pelo estatuto  # Q1: Renova 2015-12 (divisão das classes e preço pela unit)  # P16: FCA 015369 2015-12 NA (escala_contradiz_capital)  # P14: 020141 2015-12 pelo FRE ref 2015 v10 (posição de 31/12 que fecha com o balanço)  # P13 (11/12/2026): 10 linhas refeitas pela posição de 31/12, com documento entregue até 30/06
     assert reg.select("company_id", "ano_mes", "antes", "depois", "camada").row(0) == (
         "BR_CVM_008605", "2022-12", "2106325280.0", None, "conferencia_p11_20261211")
-    assert reg.group_by("camada").len().sort("camada").rows() == [("conferencia_p11_20261211", 1), ("conferencia_p13_20261211", 10),
+    assert reg.group_by("camada").len().sort("camada").rows() == [("conferencia_e6_20261213", 2), ("conferencia_e8_20261213", 7), ("conferencia_p11_20261211", 1), ("conferencia_p13_20261211", 10),
                                                                  ("conferencia_p14_20261211", 1), ("conferencia_p16_20261211", 1),
                                                                  ("conferencia_q1_20261211", 5)]
 
@@ -1717,7 +1723,9 @@ def test_as_linhas_da_conferencia_q2_sao_as_do_pc():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     p = reg.filter(pl.col("camada") == CONFERENCIA_Q2)
     fonte = pl.read_csv(CONFERENCIA_Q2_PASTA / "erro_provado_lotetodos.csv", infer_schema_length=0)
-    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 128 and p["company_id"].n_unique() == 35
+    # CVC 2021-08 saiu (13/12/2026, cartão "Contar desde a entrega"): o preço do mês é de antes da entrega das ações novas (E9e)
+    fonte = fonte.filter(~((pl.col("company_id") == "BR_CVM_023310") & (pl.col("ano_mes") == "2021-08")))
+    assert p.write_csv() == fonte.select(cap.ERRO_PROVADO_COLUNAS).write_csv() and p.height == 127 and p["company_id"].n_unique() == 35
     assert (p["depois"].cast(pl.Float64) > p["antes"].cast(pl.Float64)).all()  # sempre faltavam ações
     cap.validar_erro_provado(reg)
 

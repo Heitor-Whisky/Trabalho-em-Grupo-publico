@@ -1,0 +1,62 @@
+{
+ "entrada": {
+  "company_id": "BR_CVM_019100",
+  "unit": "CTAX11",
+  "composicao": {
+   "ON": 1,
+   "PN": 4
+  },
+  "entrega": "2013-04-02",
+  "fim": "2016-04-20",
+  "sha256": "126e1aaaa7087752c0ecac19da46da045e12cc45cd1e1898fa9368433a37cf91 | c95319f92db82429941c1d4d6c3904d3b06b0c1ecf3c02116ce6c09ec6a9118a | add3561d0fe8eeeadd998093b58aa193450b361e421c6e1505a8641c53b6f484"
+ },
+ "validar_units": "passa",
+ "controle_de_hoje": {
+  "v15_3": "para: composicao_units.json: BR_CVM_019100 CTAX11 {'ON': 1, 'PN': 4}: a composição não reproduz a unit nos preços da B3 (desvio mediano 2.5% em 353 pregões); a leitura do documento vai à curadoria",
+  "v2_24_bruta": "para: composicao_units.json: BR_CVM_019100 CTAX11 {'ON': 1, 'PN': 4}: a composição não reproduz a unit nos preços da B3 (desvio mediano 2.5% em 353 pregões); a leitura do documento vai à curadoria"
+ },
+ "v15_3": {
+  "linhas_mensais_019100": 202,
+  "fix_hoje": 1,
+  "fix_novo": 11,
+  "linhas_que_mudam": 9,
+  "das_quais_no_erro_provado": 0,
+  "casos_hoje": {
+   "liquidez_classe_unit_e_o_papel_liquido": 9
+  },
+  "casos_novo": {},
+  "origens_novo": {
+   "igual": 47,
+   "mais_liquida": 60,
+   "passa_a_preco_implicito_da_unit": 10,
+   "passa_a_preco_proprio": 3
+  }
+ },
+ "v2_24_bruta": {
+  "linhas_mensais_019100": 203,
+  "fix_hoje": 1,
+  "fix_novo": 11,
+  "linhas_que_mudam": 9,
+  "das_quais_no_erro_provado": 0,
+  "casos_hoje": {
+   "liquidez_classe_unit_e_o_papel_liquido": 9
+  },
+  "casos_novo": {},
+  "origens_novo": {
+   "igual": 47,
+   "mais_liquida": 60,
+   "passa_a_preco_implicito_da_unit": 10,
+   "passa_a_preco_proprio": 3
+  }
+ },
+ "desvio_anotado_ctax11": {
+  "CTAX11": {
+   "company_id": "BR_CVM_019100",
+   "unit": "CTAX11",
+   "entrega": "2013-04-02",
+   "pregoes": "353",
+   "desvio_mediano": "0.024571428571428577",
+   "conferida": "True"
+  }
+ }
+}
