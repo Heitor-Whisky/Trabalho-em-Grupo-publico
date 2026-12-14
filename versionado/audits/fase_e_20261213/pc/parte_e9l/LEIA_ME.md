@@ -282,3 +282,12 @@ Em 14/12/2026, depois das 19:20 UTC, apaguei também `C:/motor_execucoes/fase_e_
 - O registro (caminho, bytes e sha256 de cada arquivo) está em `apagado_e9k.csv`.
 - Livre em C: passou de 32 GB para 34 GB.
 - A pasta da E9l (`fase_e_20261214/e9l`) continua no PC até a mesclagem do PR da extensão.
+
+### Pasta de trabalho da E9l (`apagado_e9l.csv`)
+
+Em 14/12/2026, depois do merge do PR 108 (4762f8f), apaguei `C:/motor_execucoes/fase_e_20261214/e9l` (5,32 GiB, 1.505 arquivos). A autorização é o mesmo cartão do Heitor: "E9k agora, E9l depois".
+
+- Antes, conferi que não há junction nem link e que `parte_e9l` está no branch remoto. O script é `scripts/e9l_11_apagar_e9l.py`.
+- O registro (caminho, bytes e sha256 de cada arquivo) está em `apagado_e9l.csv`.
+- Também removi, com `git worktree remove`, o worktree `C:/motor_execucoes/wt_e9l_codigo`. Ele estava no 49c129a, sem mudança local.
+- Livre em C: passou de 34 GB para 40 GB.

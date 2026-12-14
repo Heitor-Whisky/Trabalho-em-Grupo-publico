@@ -1,0 +1,10 @@
+{
+ "version": "comparativo_copiado_20261214",
+ "decisao": "Decisão do pesquisador de 14/12/2026 20:59 UTC, cartão \"Recusar a cópia (NA)\", depois da conferência E9m (versionado/audits/fase_e_20261213/pc/parte_e9m/LEIA_ME.md): os ITRs de 2011 da 003174 trazem como balanço consolidado de 31/12/2010 o consolidado de 31/03/2011, idêntico nas 7 contas com valor (PL de R$ 85,3 milhões contra −R$ 72,6 milhões do individual de 2010). Regra igual para todas: o comparativo consolidado do balanço idêntico, em todas as contas diferentes de zero, ao saldo consolidado de uma data posterior conhecido na entrega do comparativo fica NA com causa, salvo quando o saldo do próprio período da data do comparativo tem os mesmos valores (saldo que não mudou). marketdata/live/comparativo_copiado.py.",
+ "prefix": "MECHANICAL_COMPARATIVE_COPY_",
+ "statements": ["BPA", "BPP"],
+ "consolidated": [true],
+ "min_accounts": 3,
+ "reason": "comparative_balance_copied_from_a_later_date",
+ "category": "mechanical_scope_review"
+}
