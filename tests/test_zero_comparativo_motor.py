@@ -81,12 +81,13 @@ def test_the_preparation_writes_the_key_in_every_stage_configuration(tmp_path, m
     (run.configs / "run_pit.json").write_text(json.dumps({"y": 1}), encoding="utf8")
     for _ in range(2):  # twice: the prefix is not added again
         receipt = update._contradicted_zero(run)
-    assert receipt["prefixo"] == PREFIX and receipt["configuracoes"] == ["basic_config_v17.json", "current_config_v17_reapresentado.json"]
+    replaced = [PREFIX, "MECHANICAL_ZERO_COMPARATIVE_", "MECHANICAL_ZERO_WINDOW_"]  # E9l, cards of 14/12/2026 19:20 UTC
+    assert receipt["prefixo"] == PREFIX and receipt["prefixos_trocados"] == replaced and receipt["configuracoes"] == ["basic_config_v17.json", "current_config_v17_reapresentado.json"]
     basic = json.loads((run.configs / "basic_config_v17.json").read_text("utf8"))
-    assert basic["contradicted_zero_comparative_rules"] == [PREFIX]
+    assert basic["contradicted_zero_comparative_rules"] == replaced
     assert basic["prior_year_balance_zero_comparative_rules"] == ["MECHANICAL_ZERO_WINDOW_", PREFIX]
     current = json.loads((run.configs / "current_config_v17_reapresentado.json").read_text("utf8"))
-    assert current == {"x": 1, "contradicted_zero_comparative_rules": [PREFIX]}
+    assert current == {"x": 1, "contradicted_zero_comparative_rules": replaced}
     assert json.loads((run.configs / "run_pit.json").read_text("utf8")) == {"y": 1}
     for p in run.configs.glob("*_config_v17*.json"):
         p.unlink()
@@ -140,3 +141,15 @@ def test_the_legacy_and_current_stages_pass_the_key_to_the_engine():
     except Stop:
         pass
     assert seen["contradicted_zero_rules"] == (PREFIX,) or seen["contradicted_zero_rules"] == [PREFIX]
+
+
+def test_the_rule_extends_only_to_the_older_zero_marks():
+    """E9l: own_period_also aceita só os prefixos das marcas antigas de zero (v16 e v17), sem repetir; sem a chave, só o prefixo da regra."""
+    import pytest
+
+    rule = json.loads((ROOT / zc.RULE).read_text("utf8"))
+    assert zc.replaced_prefixes(zc.validate(dict(rule))) == [PREFIX, "MECHANICAL_ZERO_COMPARATIVE_", "MECHANICAL_ZERO_WINDOW_"]
+    assert zc.replaced_prefixes(zc.validate({k: v for k, v in rule.items() if k != "own_period_also"})) == [PREFIX]
+    for bad in (["MECHANICAL_ZERO_"], ["MECHANICAL_ZERO_WINDOW_", "MECHANICAL_ZERO_WINDOW_"], "MECHANICAL_ZERO_WINDOW_"):
+        with pytest.raises(ValueError, match="own_period_also"):
+            zc.validate(rule | {"own_period_also": bad})

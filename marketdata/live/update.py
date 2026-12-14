@@ -505,7 +505,8 @@ def _contradicted_zero(run: Run) -> Optional[dict]:
     próprio período"): every stage configuration of both views gets the rule's prefix under contradicted_zero_comparative_rules, so the engine reads the
     own period's row in place of a zero that a curated rule with that prefix marked; and, where the configuration already has the v16 key
     prior_year_balance_zero_comparative_rules, the prefix is added to it (review of PR 104, M3: a marked zero with no own row left counts as the zero
-    placeholder of the v14 individual balance). None when the rule file does not exist. The curated rules themselves are in regras_curadas.json."""
+    placeholder of the v14 individual balance; only the rule's own prefix, the older ones already have their keys). The key also takes the older zero marks
+    the rule lists under own_period_also (E9l; cards of 14/12/2026 19:20 UTC, "Aceitar o comparativo" and "Aceitar tudo"). None when the rule file does not exist. The curated rules themselves are in regras_curadas.json."""
     from marketdata.live import zero_comparativo
 
     rule = zero_comparativo.settings(run.root)
@@ -514,14 +515,14 @@ def _contradicted_zero(run: Run) -> Optional[dict]:
     changed = []
     for path in sorted(run.configs.glob("*_config_v17*.json")):
         text = json.loads(path.read_text("utf8"))
-        text["contradicted_zero_comparative_rules"] = [rule["prefix"]]
+        text["contradicted_zero_comparative_rules"] = zero_comparativo.replaced_prefixes(rule)
         if "prior_year_balance_zero_comparative_rules" in text and rule["prefix"] not in text["prior_year_balance_zero_comparative_rules"]:
             text["prior_year_balance_zero_comparative_rules"] = [*text["prior_year_balance_zero_comparative_rules"], rule["prefix"]]
         path.write_text(json.dumps(text, ensure_ascii=False, indent=1), encoding="utf8")
         changed.append(path.name)
     if not changed:
         raise ValueError("nenhuma configuração de estágio para a regra do zero do comparativo")
-    return {"versao": rule["version"], "prefixo": rule["prefix"], "configuracoes": changed}
+    return {"versao": rule["version"], "prefixo": rule["prefix"], "prefixos_trocados": zero_comparativo.replaced_prefixes(rule), "configuracoes": changed}
 
 
 def _restated_name(name: str) -> str:

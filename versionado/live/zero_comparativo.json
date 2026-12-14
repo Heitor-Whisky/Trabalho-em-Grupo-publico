@@ -1,8 +1,20 @@
 {
- "version": "zero_comparativo_20261214",
- "decisao": "Decisões do pesquisador de 14/12/2026, iguais para todas as companhias. Cartão de 00:55 UTC, \"NA sem confirmação própria\": o zero da coluna comparativa que o documento do próprio período não confirma não vale (020540, DFP 2011: PL e ativo consolidados de 2010 iguais a zero, contra R$ 882,6 milhões na DFP 2010; 023140, DFP 2013: PL individual de 2012 igual a zero, contra R$ 100 na DFP 2012; medição E9b). Cartão de 08:21 UTC, \"Só o bloco todo zerado\", depois da medição E9g (versionado/audits/fase_e_20261213/pc/parte_e9/e9g/LEIA_ME.md): a regra literal pegava 13.788 células da visão reapresentada, quase todas conta isolada reclassificada de propósito no comparativo reapresentado; vira NA só a linha zero de um bloco comparativo (demonstração, escopo, moeda e janela de uma versão de um documento) com todas as linhas de valor zero, quando o documento do próprio período, entregue até o documento do comparativo, traz valor diferente de zero em alguma das mesmas contas. Conta zero isolada e bloco sem documento do próprio período ficam como estão. marketdata/live/zero_comparativo.py.",
+ "version": "zero_comparativo_20261214b",
+ "decisao": "Decisões do pesquisador de 14/12/2026, iguais para todas as companhias. Cartão de 00:55 UTC, \"NA sem confirmação própria\": o zero da coluna comparativa que o documento do próprio período não confirma não vale (020540, DFP 2011: PL e ativo consolidados de 2010 iguais a zero, contra R$ 882,6 milhões na DFP 2010; 023140, DFP 2013: PL individual de 2012 igual a zero, contra R$ 100 na DFP 2012; medição E9b). Cartão de 08:21 UTC, \"Só o bloco todo zerado\", depois da medição E9g (versionado/audits/fase_e_20261213/pc/parte_e9/e9g/LEIA_ME.md): a regra literal pegava 13.788 células da visão reapresentada, quase todas conta isolada reclassificada de propósito no comparativo reapresentado; vira NA só a linha zero de um bloco comparativo (demonstração, escopo, moeda e janela de uma versão de um documento) com todas as linhas de valor zero, quando o documento do próprio período, entregue até o documento do comparativo, traz valor diferente de zero em alguma das mesmas contas. Conta zero isolada e bloco sem documento do próprio período ficam como estão. marketdata/live/zero_comparativo.py. Cartões de 14/12/2026 19:20 UTC, depois da medição E9l (versionado/audits/fase_e_20261213/pc/parte_e9l/LEIA_ME.md, 65 companhias: nenhum valor existente muda, nenhuma célula vira NA): o motor troca pelo próprio período também o zero das marcas antigas MECHANICAL_ZERO_COMPARATIVE_ (v16) e MECHANICAL_ZERO_WINDOW_ (v17). \"Aceitar o comparativo\": sem linha do próprio período no mesmo escopo (companhia que passa a consolidar), vale o comparativo com valores de um documento posterior (003174, PL consolidado de 2010). \"Aceitar tudo\": quando a janela consolidada inteira é zero marcado e entra o individual do próprio período, médias e variações que cruzam a troca de escopo também valem (018368, 020184).",
  "prefix": "MECHANICAL_ZERO_CONTRADICTED_",
- "statements": ["BPA", "BPP", "DRE", "DRA", "DFC_MI", "DFC_MD", "DVA"],
+ "statements": [
+  "BPA",
+  "BPP",
+  "DRE",
+  "DRA",
+  "DFC_MI",
+  "DFC_MD",
+  "DVA"
+ ],
  "reason": "zero_comparative_block_contradicted_by_own_period",
- "category": "mechanical_scope_review"
+ "category": "mechanical_scope_review",
+ "own_period_also": [
+  "MECHANICAL_ZERO_COMPARATIVE_",
+  "MECHANICAL_ZERO_WINDOW_"
+ ]
 }
