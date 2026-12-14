@@ -1,0 +1,29 @@
+{
+ "erro_provado_proposto_e6": {
+  "linhas": 93,
+  "por_item": {
+   "item1": 8,
+   "item2": 85
+  },
+  "menores_que_0_01": 0,
+  "sozinho": "passa",
+  "chaves_ja_no_registro": 0,
+  "com_o_registro": "passa (923 linhas)",
+  "chaves_nas_propostas_abertas_e7_e8": 0,
+  "com_o_registro_e7_e8": "passa (1005 linhas)"
+ },
+ "erro_provado_dezembro_proposto_e6": {
+  "linhas": 2,
+  "por_item": {
+   "item1": 0,
+   "item2": 1,
+   "item4": 1
+  },
+  "menores_que_0_01": 0,
+  "sozinho": "passa",
+  "chaves_ja_no_registro": 0,
+  "com_o_registro": "passa (20 linhas)",
+  "chaves_nas_propostas_abertas_e7_e8": 0,
+  "com_o_registro_e7_e8": "passa (27 linhas)"
+ }
+}
