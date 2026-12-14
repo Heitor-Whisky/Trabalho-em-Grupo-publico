@@ -1,0 +1,17 @@
+company_id,document_id,statement_type,consolidated,start_date,end_date,contas_e9g,causa,exemplo_nao_zero,proprio_ultima_versao,documentos_proprios_e9g
+BR_CVM_023140,34321,BPP,false,,2012-12-31,2.03,linha_nao_zero_fora_do_dicionario,"2.01.02.01 Fornecedores Nacionais = 70,000 | 2 Passivo Total = 91,878,000 | 2.01 Passivo Circulante = 91,878,000",26415 v1,26415
+BR_CVM_022136,53368,DVA,false,2014-04-01,2014-12-31,7.03 7.05,linha_nao_zero_fora_do_dicionario,"7.06.03 Outros = -9,000,000 | 7.08.04.03 Lucros Retidos / Prejuízo do Período = -33,000,000 | 7.08.03.03 Outras = 13,000,000",44072 v1,44072
+BR_CVM_025003,102776,DVA,false,2019-01-01,2019-12-31,7.03 7.04 7.04.01 7.05,linha_nao_zero_fora_do_dicionario,"7.08.04 Remuneração de Capitais Próprios = 119,353,000 | 7.06.01 Resultado de Equivalência Patrimonial = 125,015,000 | 7.08.04.01 Juros sobre o Capital Próprio = 25,000,000",92548 v1,92548
+BR_CVM_003190,41346,DFC_MI,true,2013-01-01,2013-06-30,6.01 6.01.01.03,proprio_entregue_depois,"",,42817
+BR_CVM_003190,41346,DRE,true,2013-04-01,2013-06-30,3.01 3.05 3.07 3.08 3.09 3.11 3.11.01,proprio_entregue_depois,"",,42817
+BR_CVM_023140,27305,BPP,false,,2012-12-31,2.03,linha_nao_zero_fora_do_dicionario,"2.01.02 Fornecedores = 70,000 | 2.01.02.01 Fornecedores Nacionais = 70,000 | 2.01.05.02.04 Adiantamento de Clientes = 91,808,000",26415 v1,26415
+BR_CVM_023140,30393,BPP,false,,2012-12-31,2.03,linha_nao_zero_fora_do_dicionario,"2.01.05.02 Outros = 91,808,000 | 2.01.05 Outras Obrigações = 91,808,000 | 2.01.02 Fornecedores = 70,000",26415 v1,26415
+BR_CVM_003190,41346,DVA,true,2013-01-01,2013-06-30,7.03 7.04 7.04.01 7.05,proprio_entregue_depois,"",,42817
+BR_CVM_016705,135599,DFC_MI,false,2022-01-01,2022-03-31,6.01,linha_nao_zero_fora_do_dicionario,"6.05.02 Saldo Final de Caixa e Equivalentes = 4,499 | 6.01.01.06 Aumento de capital por subscrição de ações = 200,000 | 6.05.01 Saldo Inicial de Caixa e Equivalentes = 1,531",115532 v1,115532
+BR_CVM_003190,41346,BPP,true,,2013-12-31,2.01.04 2.01.04.01 2.01.04.02 2.02.01 2.02.01.01 2.03 2.03.09,proprio_entregue_depois,"",,42816
+BR_CVM_022136,53332,DVA,false,2014-04-01,2014-12-31,7.03 7.05,linha_nao_zero_fora_do_dicionario,"7.08.04 Remuneração de Capitais Próprios = -33,000,000 | 7.06.03 Outros = -9,000,000 | 7.08.03.03.01 Despesas Financeiras - Variação Cambial = 13,000,000",44072 v1,44072
+BR_CVM_016705,139529,DFC_MI,false,2022-01-01,2022-03-31,6.01,linha_nao_zero_fora_do_dicionario,"6.05.02 Saldo Final de Caixa e Equivalentes = 4,499 | 6.03 Caixa Líquido Atividades de Financiamento = 56,100 | 6.05.01 Saldo Inicial de Caixa e Equivalentes = 1,531",115532 v1,115532
+BR_CVM_023140,32196,BPP,false,,2012-12-31,2.03,linha_nao_zero_fora_do_dicionario,"2.01.05 Outras Obrigações = 91,808,000 | 2.01.02.01 Fornecedores Nacionais = 70,000 | 2.01.05.02.04 Adiantamento de Clientes = 91,808,000",26415 v1,26415
+BR_CVM_023140,27279,BPP,false,,2012-12-31,2.03,linha_nao_zero_fora_do_dicionario,"2.01.02 Fornecedores = 70,000 | 2.01.05.02 Outros = 91,808,000 | 2 Passivo Total = 91,878,000",26415 v1,26415
+BR_CVM_003190,41346,BPA,true,,2013-12-31,1 1.01.01,proprio_entregue_depois,"",,42816
+BR_CVM_003190,41346,DRE,true,2013-01-01,2013-06-30,3.01 3.05 3.07 3.08 3.09 3.11 3.11.01,proprio_entregue_depois,"",,42817
