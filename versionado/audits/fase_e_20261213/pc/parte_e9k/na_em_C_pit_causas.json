@@ -1,0 +1,13 @@
+{
+ "celulas": 81,
+ "por_causa": {
+  "same_doc": 70,
+  "regra_de_janela": 6,
+  "sem_proprio_periodo": 5
+ },
+ "por_origem_grupo_causa": {
+  "current|outra|sem_proprio_periodo": 5,
+  "round7|outra|regra_de_janela": 6,
+  "round7|same_doc|same_doc": 70
+ }
+}

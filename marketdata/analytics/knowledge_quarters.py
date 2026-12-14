@@ -90,8 +90,11 @@ class KnowledgeQuarters:
     including missing accounts. The observation's own document is pinned, rather
     than backdating a later filing. Comparatives compete only after this selection.
     """
-    def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False, scope_policy=None, method_invariant=False):
+    def __init__(self, rows, documents, observation, consolidated=True, tolerance="0.01", breaks=(), precision_evidence=None, documentary_evidence=None, comparability_policy=None, allow_individual_fallback=False, scope_policy=None, method_invariant=False,
+                 contradicted_zero_rules=()):
         self.cutoff = observation["filing_date"]
+        # stage key contradicted_zero_comparative_rules (rule-id prefixes; off when empty): see evaluate_reported
+        self.contradicted_zero_rules = tuple(contradicted_zero_rules or ())
         # v13: cash-flow totals comparable across DFC_MI and DFC_MD (except in the excluded company scopes)
         self.method_invariant = method_invariance_for(method_invariant, observation.get("company_id"), consolidated, allow_individual_fallback)
         # As-restated variant: no document is pinned to the observation; at a
@@ -450,6 +453,21 @@ class KnowledgeQuarters:
             candidates = self.pinned(candidates)
         if not candidates:
             return Cell(reasons={"account_period_not_available_at_cutoff"})
+        # Stage key contradicted_zero_comparative_rules (decision of 14/12/2026, "O valor do próprio período"): a comparative zero that a
+        # control rule with one of these prefixes marked as contradicted by the document of its own period (marketdata/live/zero_comparativo.py)
+        # leaves the competition, and the latest unmarked row known at the cutoff stands (the own period's document, or a later comparative of
+        # the same window: in the proof E9j of 14/12/2026 no such row differed from the own period). Its value, or its zero when it confirms the
+        # zero. Without another candidate the cell stays documented_window_not_reported, as before.
+        replaced = []
+        if self.contradicted_zero_rules:
+            def contradicted(r):
+                return (r['quality_status'] == 'documented_window_not_reported' and r.get('applied_rule_ids')
+                        and all(str(i).startswith(self.contradicted_zero_rules) for i in r['applied_rule_ids']))
+            rest = [r for r in candidates if not contradicted(r)]
+            if rest and len(rest) < len(candidates):
+                replaced = [{k: r.get(k) for k in ('canonical_id', 'document_key', 'start_date', 'end_date', 'applied_rule_ids')}
+                            for r in candidates if contradicted(r)]
+                candidates = rest
         # Never use ingestion order to choose between contemporaneous candidates.
         rank = max(self.candidate_rank(r) for r in candidates)
         candidates = [r for r in candidates if self.candidate_rank(r) == rank]
@@ -547,6 +565,7 @@ class KnowledgeQuarters:
             **scope_operand,
             **({'normalized_dimension_evidence':[{ 'origin':r['canonical_id'], **r['dimension_normalization_evidence']} for r in selected_candidates if r.get('dimension_normalization_evidence')]} if any(r.get('dimension_normalization_evidence') for r in selected_candidates) else {}),
             **({'excluded_source_placeholders':excluded_evidence} if excluded_evidence else {}),
+            **({'contradicted_zero_replaced_by_own_period':replaced} if replaced else {}),
             **({'declared_scale_contradiction':[{'origin':r['canonical_id'],**r['declared_scale_contradiction']} for r in candidates if r.get('declared_scale_contradiction')]} if any(r.get('declared_scale_contradiction') for r in candidates) else {}),
             **({'reported_candidate_reconciliation': candidate_reconciliation} if candidate_reconciliation else {}),
             **({'description_equivalence':description_evidence} if description_evidence else {}),

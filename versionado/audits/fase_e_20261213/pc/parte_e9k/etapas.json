@@ -1,0 +1,154 @@
+{
+ "pit_basic_B_igual_C": {
+  "companhias": 33,
+  "iguais": 21,
+  "diferentes": [
+   "BR_CVM_001686",
+   "BR_CVM_003190",
+   "BR_CVM_004774",
+   "BR_CVM_011207",
+   "BR_CVM_011215",
+   "BR_CVM_013854",
+   "BR_CVM_020184",
+   "BR_CVM_020540",
+   "BR_CVM_022128",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_027570"
+  ]
+ },
+ "checkpoints_conferem": {
+  "C_pit_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_pit_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_pit_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_restated_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_restated_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_restated_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  }
+ },
+ "pit_legacy_B_igual_C": {
+  "companhias": 33,
+  "iguais": 26,
+  "diferentes": [
+   "BR_CVM_003190",
+   "BR_CVM_011207",
+   "BR_CVM_013854",
+   "BR_CVM_020540",
+   "BR_CVM_022128",
+   "BR_CVM_024929",
+   "BR_CVM_025640"
+  ]
+ },
+ "pit_current_B_igual_C": {
+  "companhias": 33,
+  "iguais": 26,
+  "diferentes": [
+   "BR_CVM_003190",
+   "BR_CVM_011207",
+   "BR_CVM_013854",
+   "BR_CVM_020540",
+   "BR_CVM_022128",
+   "BR_CVM_024929",
+   "BR_CVM_025640"
+  ]
+ },
+ "pit_A_para_C_por_origem": {
+  "round7": 197,
+  "current": 100
+ },
+ "pit_na_em_C": 81,
+ "pit_na_em_C_por_origem_e_grupo": {
+  "current|outra": 5,
+  "round7|outra": 6,
+  "round7|same_doc": 70
+ },
+ "restated_basic_B_igual_C": {
+  "companhias": 33,
+  "iguais": 20,
+  "diferentes": [
+   "BR_CVM_001686",
+   "BR_CVM_003190",
+   "BR_CVM_004774",
+   "BR_CVM_011207",
+   "BR_CVM_011215",
+   "BR_CVM_013854",
+   "BR_CVM_020184",
+   "BR_CVM_020540",
+   "BR_CVM_022128",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_026441",
+   "BR_CVM_027570"
+  ]
+ },
+ "restated_legacy_B_igual_C": {
+  "companhias": 33,
+  "iguais": 18,
+  "diferentes": [
+   "BR_CVM_001686",
+   "BR_CVM_003190",
+   "BR_CVM_004774",
+   "BR_CVM_011207",
+   "BR_CVM_011215",
+   "BR_CVM_013854",
+   "BR_CVM_020184",
+   "BR_CVM_020540",
+   "BR_CVM_022128",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_026441",
+   "BR_CVM_027570",
+   "BR_CVM_027626",
+   "BR_CVM_027650"
+  ]
+ },
+ "restated_current_B_igual_C": {
+  "companhias": 33,
+  "iguais": 18,
+  "diferentes": [
+   "BR_CVM_001686",
+   "BR_CVM_003190",
+   "BR_CVM_004774",
+   "BR_CVM_011207",
+   "BR_CVM_011215",
+   "BR_CVM_013854",
+   "BR_CVM_020184",
+   "BR_CVM_020540",
+   "BR_CVM_022128",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_026441",
+   "BR_CVM_027570",
+   "BR_CVM_027626",
+   "BR_CVM_027650"
+  ]
+ },
+ "restated_A_para_C_por_origem": {
+  "current": 886,
+  "round7": 470
+ },
+ "restated_na_em_C": 207,
+ "restated_na_em_C_por_origem_e_grupo": {
+  "current|020540": 97,
+  "current|outra": 31,
+  "round7|020540": 68,
+  "round7|outra": 11
+ }
+}

@@ -281,6 +281,7 @@ def prepare_vintage(label: str, folder: Path, after: str, root: Optional[Path] =
         shutil.rmtree(run.work / "trabalho")
     if revenue_breaks:
         receipt["quebras_receita"] = _vintage_breaks(run, inputs)
+    receipt["zero_comparativo"] = _contradicted_zero(run)
     receipt |= {"rotulo": label, "a_partir": after, "safra": str(folder), "corte_reapresentado": downloaded, "trava_regras_curadas": curated_rules_guard(run),
                 "codigo_vivo": _live_code(), "regras_vivas": _live_rules(run.root)}
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
@@ -359,6 +360,7 @@ def _prepare_first_versions(label, after, root, minimum_gb, revenue_breaks, vint
     shutil.rmtree(run.work / "trabalho")
     if revenue_breaks:
         receipt["quebras_receita"] = _vintage_breaks(run, inputs)
+    receipt["zero_comparativo"] = _contradicted_zero(run)
     receipt |= {"rotulo": label, "a_partir": after, "versao1": {k: str(v) for k, v in sources.items()}, "safras_guardadas": [str(v) for v in vintages],
                 "trava_regras_curadas": curated_rules_guard(run), "codigo_vivo": _live_code(), "regras_vivas": _live_rules(run.root)}
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1, default=str), encoding="utf8")
@@ -459,6 +461,7 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
         receipt["quebras_receita"]["trocas_reapresentado"] = _point_restated(run, inputs)
     if disclosed_judge is not None:
         receipt["juiz_ebitda"] = _disclosed_judge(run, inputs, Path(disclosed_judge))
+    receipt["zero_comparativo"] = _contradicted_zero(run)
     receipt["regras_de_contrato"] = ({"ligadas": registered} if revenue_breaks else
                                      {"ligadas": [], "desligadas": registered,
                                       "motivo": "contratos da v17 (--contratos-v17)" if v17_contracts else "sem --quebras-receita e sem regra de contrato registrada"})
@@ -495,6 +498,30 @@ def _disclosed_judge(run: Run, inputs: Path, catalog: Path) -> dict:
 
 CONTRACTS = ("dependency_contract_integracao_v17.json", "dependency_contract_reintegracao_v17.json")
 RESTATED_SUFFIX = "_reapresentado"  # the restated view reads its own copy of each contract: an exception may hold in one view only (breaks.VIEWS)
+
+
+def _contradicted_zero(run: Run) -> Optional[dict]:
+    """The comparative zero contradicted by its own period (versionado/live/zero_comparativo.py, decisions of 14/12/2026; the third card, "O valor do
+    próprio período"): every stage configuration of both views gets the rule's prefix under contradicted_zero_comparative_rules, so the engine reads the
+    own period's row in place of a zero that a curated rule with that prefix marked; and, where the configuration already has the v16 key
+    prior_year_balance_zero_comparative_rules, the prefix is added to it (review of PR 104, M3: a marked zero with no own row left counts as the zero
+    placeholder of the v14 individual balance). None when the rule file does not exist. The curated rules themselves are in regras_curadas.json."""
+    from marketdata.live import zero_comparativo
+
+    rule = zero_comparativo.settings(run.root)
+    if rule is None:
+        return None
+    changed = []
+    for path in sorted(run.configs.glob("*_config_v17*.json")):
+        text = json.loads(path.read_text("utf8"))
+        text["contradicted_zero_comparative_rules"] = [rule["prefix"]]
+        if "prior_year_balance_zero_comparative_rules" in text and rule["prefix"] not in text["prior_year_balance_zero_comparative_rules"]:
+            text["prior_year_balance_zero_comparative_rules"] = [*text["prior_year_balance_zero_comparative_rules"], rule["prefix"]]
+        path.write_text(json.dumps(text, ensure_ascii=False, indent=1), encoding="utf8")
+        changed.append(path.name)
+    if not changed:
+        raise ValueError("nenhuma configuração de estágio para a regra do zero do comparativo")
+    return {"versao": rule["version"], "prefixo": rule["prefix"], "configuracoes": changed}
 
 
 def _restated_name(name: str) -> str:
