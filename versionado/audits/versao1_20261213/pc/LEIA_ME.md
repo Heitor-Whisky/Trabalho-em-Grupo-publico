@@ -37,3 +37,13 @@ Esta é a prova do roteiro em `../LEIA_ME.md`, feita no PC. Rodou `atualizar pre
   - ITR 3T11 (13172 v1 e 30145 v2): ativo de R$ 128,5 milhões. O 2T11 guardado aparece como R$ 132.918, mas é o mesmo número em milhares com o rótulo "unidade" (R$ 132,9 milhões). Quem tem a escala errada é a versão guardada do 2T11, que já está na base, e não a versão nova.
   - DFP 2011 (16196): R$ 804 milhões, igual ao 1T12 (R$ 813 milhões). O salto do 3T11 para o 4T11 se repete no 1T12, o que sugere um evento real. Falta confirmar no documento.
   - Pendência registrada em `docs/pesquisa/pendencias/contas_e_versoes.md`.
+
+## Repetição no código final (14/12/2026, b1388933)
+
+Os passos 4 e 5 foram refeitos com a causa `escala_sem_prova`, e o resultado é o mesmo:
+- 59 versões entram e 52 têm a escala corrigida;
+- `escala_sem_prova` não pegou nenhuma versão;
+- as linhas contra a guardada são idênticas às da prova anterior;
+- `tudo_ok`.
+
+A saída está no repositório privado, branch claude/project-thread-nw6ypo, em `tentativa_b1388933`.
