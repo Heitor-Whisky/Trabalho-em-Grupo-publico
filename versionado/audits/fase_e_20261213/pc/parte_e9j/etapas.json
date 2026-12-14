@@ -1,0 +1,181 @@
+{
+ "pit_basic_B_igual_C": {
+  "companhias": 33,
+  "iguais": 21,
+  "diferentes": [
+   "BR_CVM_001686",
+   "BR_CVM_003190",
+   "BR_CVM_004774",
+   "BR_CVM_011207",
+   "BR_CVM_011215",
+   "BR_CVM_013854",
+   "BR_CVM_020184",
+   "BR_CVM_020540",
+   "BR_CVM_022128",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_027570"
+  ]
+ },
+ "pit_legacy_B_igual_C": {
+  "companhias": 33,
+  "iguais": 33,
+  "diferentes": []
+ },
+ "pit_current_B_igual_C": {
+  "companhias": 33,
+  "iguais": 33,
+  "diferentes": []
+ },
+ "checkpoints_conferem": {
+  "A_pit_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "A_pit_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "A_pit_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "B_pit_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "B_pit_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "B_pit_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_pit_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_pit_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_pit_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "Cp_pit_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "Cp_pit_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "Cp_pit_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "A_restated_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "A_restated_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "A_restated_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "B_restated_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "B_restated_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "B_restated_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_restated_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_restated_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "C_restated_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "Cp_restated_basic": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "Cp_restated_legacy": {
+   "companhias": 33,
+   "hash_diferente": []
+  },
+  "Cp_restated_current": {
+   "companhias": 33,
+   "hash_diferente": []
+  }
+ },
+ "pit_na_em_C_por_origem": {
+  "round7": 87,
+  "current": 43
+ },
+ "pit_A_para_C_por_origem": {
+  "round7": 203,
+  "current": 132
+ },
+ "pit_B_para_C_por_origem": {
+  "current": 7,
+  "round7": 56
+ },
+ "restated_basic_B_igual_C": {
+  "companhias": 33,
+  "iguais": 20,
+  "diferentes": [
+   "BR_CVM_001686",
+   "BR_CVM_003190",
+   "BR_CVM_004774",
+   "BR_CVM_011207",
+   "BR_CVM_011215",
+   "BR_CVM_013854",
+   "BR_CVM_020184",
+   "BR_CVM_020540",
+   "BR_CVM_022128",
+   "BR_CVM_024929",
+   "BR_CVM_025640",
+   "BR_CVM_026441",
+   "BR_CVM_027570"
+  ]
+ },
+ "restated_legacy_B_igual_C": {
+  "companhias": 33,
+  "iguais": 33,
+  "diferentes": []
+ },
+ "restated_current_B_igual_C": {
+  "companhias": 33,
+  "iguais": 33,
+  "diferentes": []
+ },
+ "restated_na_em_C_por_origem": {
+  "current": 567,
+  "round7": 104
+ },
+ "restated_A_para_C_por_origem": {
+  "current": 1032,
+  "round7": 473
+ },
+ "restated_B_para_C_por_origem": {
+  "round7": 265,
+  "current": 119
+ }
+}

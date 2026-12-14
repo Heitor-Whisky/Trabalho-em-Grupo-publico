@@ -455,8 +455,9 @@ class KnowledgeQuarters:
             return Cell(reasons={"account_period_not_available_at_cutoff"})
         # Stage key contradicted_zero_comparative_rules (decision of 14/12/2026, "O valor do próprio período"): a comparative zero that a
         # control rule with one of these prefixes marked as contradicted by the document of its own period (marketdata/live/zero_comparativo.py)
-        # leaves the competition, and the own period's row known at the cutoff (the latest version of that document, in self.rows) stands: its
-        # value, or its zero when it confirms the zero. Without another candidate the cell stays documented_window_not_reported, as before.
+        # leaves the competition, and the latest unmarked row known at the cutoff stands (the own period's document, or a later comparative of
+        # the same window: in the proof E9j of 14/12/2026 no such row differed from the own period). Its value, or its zero when it confirms the
+        # zero. Without another candidate the cell stays documented_window_not_reported, as before.
         replaced = []
         if self.contradicted_zero_rules:
             def contradicted(r):

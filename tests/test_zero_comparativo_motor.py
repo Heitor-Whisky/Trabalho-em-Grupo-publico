@@ -94,3 +94,49 @@ def test_the_preparation_writes_the_key_in_every_stage_configuration(tmp_path, m
         update._contradicted_zero(run)
     (root / zc.RULE).unlink()
     assert update._contradicted_zero(run) is None
+
+
+def test_a_marked_later_row_does_not_drop_the_warm_up_own_period():
+    """Prova E9j (020540): a DFP 2011 zerada e marcada não tira da história a DFP 2010, que é o próprio período; sem a chave, tira como antes."""
+    from marketdata.services.quarterly_research import drop_superseded_warmup
+
+    rows = _rows()
+    own = [r for r in rows if r["filing_date"] == "2011-03-30"]
+    kept = drop_superseded_warmup(rows, "2012-03-29", "2011-01-01", (PREFIX,))
+    assert own[0] in kept
+    assert own[0] not in drop_superseded_warmup(rows, "2012-03-29", "2011-01-01")
+    other = _rows(rule="MECHANICAL_ZERO_WINDOW_14734_abc")
+    assert [r for r in other if r["filing_date"] == "2011-03-30"][0] not in drop_superseded_warmup(other, "2012-03-29", "2011-01-01", (PREFIX,))
+    # the rule known only through the treatment timeline counts from its date
+    timeline = json.dumps([{"available_date": "2012-03-29", "quality_status": "documented_window_not_reported", "applied_rule_ids": [PREFIX + "x"],
+                            "control_restrictions": ["documented_window_not_reported"], "analytic_value": None}])
+    raw = [r | ({"quality_status": "available", "applied_rule_ids": [], "raw_analytic_value": 0, "raw_quality_status": "available",
+                 "treatment_timeline": timeline} if r["quality_status"] != "available" else {}) for r in rows]
+    assert own[0] in drop_superseded_warmup(raw, "2012-03-29", "2011-01-01", (PREFIX,))
+
+
+def test_the_legacy_and_current_stages_pass_the_key_to_the_engine():
+    """Prova E9j: as etapas legacy e current (AdvancedResearch.factory) não recebiam a chave."""
+    from types import SimpleNamespace
+
+    from marketdata.services.advanced_research import AdvancedResearch
+
+    seen = {}
+
+    class Stop(Exception):
+        pass
+
+    def engine(*args, **kwargs):
+        seen.update(kwargs)
+        raise Stop
+
+    stub = SimpleNamespace(cfg={"contradicted_zero_comparative_rules": [PREFIX], "observation_start": "2011-01-01"}, controlled_rows=lambda r: r,
+                           documentary_accounts=SimpleNamespace(augment_documents=lambda d, c, f: d), breaks=[], documentary_evidence=None,
+                           comparability_policy=None, engine_class=engine)
+    rows = _rows()
+    d = docs(rows)
+    try:
+        AdvancedResearch.transform(stub, rows, d, d[-1])
+    except Stop:
+        pass
+    assert seen["contradicted_zero_rules"] == (PREFIX,) or seen["contradicted_zero_rules"] == [PREFIX]

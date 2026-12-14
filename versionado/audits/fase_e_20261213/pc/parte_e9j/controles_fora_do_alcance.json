@@ -1,0 +1,14 @@
+{
+ "so_na_rodada5": 0,
+ "so_nos_novos": 3086,
+ "mudam_nas_duas": 576,
+ "so_nos_novos_fora_do_alcance": 1478,
+ "mudam_nas_duas_fora_do_alcance": 0,
+ "fora_do_alcance_novas_com_marca_ou_valor": 0,
+ "fora_do_alcance_novas_neutras": 1478,
+ "companhias_fora_do_alcance": [
+  "BR_CVM_003190",
+  "BR_CVM_008427",
+  "BR_CVM_022551"
+ ]
+}
