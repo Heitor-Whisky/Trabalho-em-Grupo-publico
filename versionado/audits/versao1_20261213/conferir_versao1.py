@@ -10,13 +10,15 @@ Grava na pasta de saída:
   (iguais/diferentes nas seis contas);
 - documentos_novos.csv: cada versão nova nas listas PIT e reapresentada, com a data de conhecimento (entrega no RAD) e a da versão guardada.
 Conferências (tudo_ok exige todas): (1) cada versão que entrou está na lista reapresentada, e na PIT salvo as da seleção de versões; (2) a data de
-entrega da versão nova é a da lista do RAD e é anterior à da guardada; (3) as listas e as contas candidatas da rodada anterior estão inteiras no
+entrega da versão nova é a da lista do RAD e não é posterior à da guardada (mesmo dia vale); (3) as listas e as contas candidatas da rodada anterior estão inteiras no
 começo das novas (nenhuma linha anterior mudou); (4) nas versões que a medição do PC achou iguais nas seis contas, nenhuma linha comum difere
 nessas contas; (5) os controles novos não repetem linha.
 """
 import csv
 import json
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import polars as pl
@@ -38,7 +40,10 @@ def main():
     measured = {str(int(r["id_rad"])): r for r in csv.DictReader(open(localizar(insumo("rad_versao1.comparadas"), root), encoding="utf-8"))}
     entered = {d: o for d, o in receipt["por_versao"].items() if not o.get("causa")}
     new = pl.concat([pl.read_parquet(p) for p in sorted((run.work / "versao1_liberado" / "accounting_released").glob("*.parquet"))], how="diagonal_relaxed")
-    stored = versao1.stored_rows(update.released_paths(root), sorted(new["company_id"].unique().to_list()))
+    companies = sorted(new["company_id"].unique().to_list())
+    # the stored versions filed after v17 come from the vintages the preparation read (--safra-guardada), as in the preparation
+    scratch = Path(tempfile.mkdtemp(prefix="conferir_versao1_"))
+    stored = versao1.stored_rows(update.released_paths(root) + update._stored_from_vintages(root, receipt.get("safras_guardadas", []), companies, scratch), companies)
     stored = stored.filter(pl.col("document_id").is_in(sorted({o["guardada"] for o in entered.values()})))
     checks = {}
     # (1) and (2): the lists
@@ -56,7 +61,8 @@ def main():
                      "entrega_rad": lista[doc]["data_entrega"][:10], "conhecimento": str(filing["filing_date"][0])[:10] if filing.height else None,
                      "guardada": o["guardada"], "entrega_guardada": str(guardada["filing_date"][0])[:10] if guardada.height else None})
         r = rows[-1]
-        if r["conhecimento"] != r["entrega_rad"] or not r["entrega_guardada"] or r["conhecimento"] >= r["entrega_guardada"]:
+        # a version restated the same day is legitimate (the selection keeps it out of the point-in-time list)
+        if r["conhecimento"] != r["entrega_rad"] or not r["entrega_guardada"] or r["conhecimento"] > r["entrega_guardada"]:
             bad_dates.append(doc)
     pl.DataFrame(rows).write_csv(out / "documentos_novos.csv")
     # the versions the earlier run already had: in which list, and known on the RAD filing date or later
@@ -124,6 +130,7 @@ def main():
                "conferencias": checks}
     summary["tudo_ok"] = bool(checks["1_listas"] and checks["2_datas"]["ok"] and checks["3_anteriores_inteiras"]["ok"] and checks["4_seis_contas_iguais"]["ok"]
                               and checks["5_controles_sem_repeticao"])
+    shutil.rmtree(scratch, ignore_errors=True)
     (out / "resumo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf8")
     print(json.dumps({k: v for k, v in summary.items() if k != "conferencias"} | {"tudo_ok": summary["tudo_ok"]}, ensure_ascii=False, default=str))
 
