@@ -1,7 +1,7 @@
 {
  "id": "comparativo_copiado_20261214",
  "data": "2026-12-14",
- "descricao": "Comparativo copiado de um saldo posterior: as linhas do balanço comparativo consolidado idêntico, em todas as contas diferentes de zero, ao saldo consolidado de uma data posterior conhecido na entrega do comparativo viram NA com causa documented_window_not_reported (regras curadas MECHANICAL_COMPARATIVE_COPY_ em versionado/live/regras_curadas.json; 003174, consolidado de 31/12/2010 nos ITRs de 2011 igual ao de 31/03/2011). Padrões largos: só cobre a célula cuja linhagem traz a marca.",
+ "descricao": "Comparativo copiado de um saldo posterior: as linhas do balanço comparativo consolidado idêntico, em todas as contas diferentes de zero, ao saldo consolidado de uma data posterior conhecido na entrega do comparativo saem da disputa: a célula lê o balanço do próprio período da data, quando existe (marca contradicted_zero_replaced_by_own_period), e sem ele fica NA com causa documented_window_not_reported (regras curadas MECHANICAL_COMPARATIVE_COPY_ em versionado/live/regras_curadas.json; 003174, consolidado de 31/12/2010 nos ITRs de 2011 igual ao de 31/03/2011). Padrões largos: só cobre a célula cuja linhagem traz a marca.",
  "decisao": "pesquisador, cartão de 14/12/2026 20:59 UTC: \"Recusar a cópia (NA)\"",
  "documentos": [
   "versionado/live/comparativo_copiado.json",
@@ -14,7 +14,8 @@
   "*"
  ],
  "marcas": [
-  "MECHANICAL_COMPARATIVE_COPY_"
+  "MECHANICAL_COMPARATIVE_COPY_",
+  "contradicted_zero_replaced_by_own_period"
  ],
  "causas": [
   "documented_window_not_reported"

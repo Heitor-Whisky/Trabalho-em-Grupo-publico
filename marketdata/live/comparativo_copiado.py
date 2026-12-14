@@ -18,7 +18,8 @@ diferentes de zero e existe um saldo do próprio período (coluna ÚLTIMO, data 
 escopo e moeda, com data posterior à do comparativo, entregue até o comparativo (a versão mais recente entregue até ele), que traz cada um
 desses totais com o mesmo valor, e o saldo do próprio período da data do comparativo, se existe e foi entregue até ele, não traz esses mesmos
 valores (aí o saldo só não mudou, como numa companhia casca com o mesmo caixa e o mesmo PL por um ano). Cada linha disponível do bloco (as zero também) vira NA com causa: regra curada ``mark_not_reported_window``
-com o prefixo ``PREFIX``, que a chave da troca pelo próprio período não alcança. A prova está no próprio documento do comparativo e no do saldo
+com o prefixo da regra. Como nas marcas de zero, o prefixo está na chave da troca pelo próprio período (zero_comparativo.json,
+``own_period_also``; revisão do PR 109, A1): a célula lê o balanço do próprio período da data, quando existe, e fica NA sem ele (003174, 2010). A prova está no próprio documento do comparativo e no do saldo
 posterior, ambos conhecidos na entrega do comparativo, então a regra vale desde ela. As constantes ficam em versionado/live/comparativo_copiado.json.
 """
 import hashlib
@@ -122,7 +123,7 @@ def rules(found: pl.DataFrame, rule: dict, review_date: str, ruled=()) -> list:
                     "reason": rule["reason"], "category": rule["category"], "expected_normalized_value": repr(float(r["analytic_value"])),
                     "source_url": RAD.format(r["posterior_documento"]), "source_sha256": r["prova_sha256"],
                     "source_location": (f"{r['statement_type']} {scope}, coluna {r['exercise_order']} de {r['end_date']} do documento {r['document_id']} "
-                                        f"v{r['filing_version']}: as {r['bloco_contas_nao_zero']} contas diferentes de zero são iguais ao saldo de "
+                                        f"v{r['filing_version']}: os {r['bloco_contas_nao_zero']} totais de 1º e 2º nível diferentes de zero são iguais aos do saldo de "
                                         f"{r['posterior_data']} do documento {r['posterior_documento']} v{r['posterior_versao']} (entregue em "
                                         f"{r['posterior_entrega']}). Regra {rule['version']}"),
                     "evidence_available_date": r["entrega"], "review_date": review_date})
