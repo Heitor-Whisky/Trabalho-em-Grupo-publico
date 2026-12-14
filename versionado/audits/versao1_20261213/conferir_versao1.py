@@ -25,7 +25,7 @@ import polars as pl
 
 from marketdata.live import update, versao1
 from marketdata.utils.insumos import insumo
-from marketdata.utils.paths import localizar
+from marketdata.utils.paths import localizar, project_root
 
 SIX = {code for _, code in versao1.SIX.values()}
 
@@ -33,7 +33,7 @@ SIX = {code for _, code in versao1.SIX.values()}
 def main():
     label, after, out = sys.argv[1], sys.argv[2], Path(sys.argv[3])
     out.mkdir(parents=True, exist_ok=True)
-    root = Path.cwd()
+    root = project_root()  # MARKETDATA_ROOT: the conference may run from a worktree, as on the PC
     run, earlier = update.Run(label, root), update.Run(after, root)
     receipt = json.loads((run.work / "preparo.json").read_text("utf8"))
     lista = {str(int(r["id_rad"])): r for r in csv.DictReader(open(localizar(insumo("rad_versao1.lista"), root), encoding="utf-8"))}
