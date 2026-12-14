@@ -1,0 +1,326 @@
+[
+ {
+  "company_id": "BR_CVM_003174",
+  "document_id": "12924",
+  "filing_version": "1",
+  "end_date": "2010-12-31",
+  "reference_date": "2011-09-30",
+  "posterior_data": "2011-03-31",
+  "posterior_documento": "8744",
+  "posterior_versao": "3",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2011-11-14",
+  "posterior_entrega": "2011-05-30",
+  "doc_nos_zips": [
+   "2011-09-30",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2011-03-31",
+   "3"
+  ],
+  "contas_nao_zero_no_comparativo": 44,
+  "iguais_ao_posterior": 41,
+  "proprio_periodo_nos_zips": [],
+  "ativo_total_comparativo": 249762.0,
+  "pl_comparativo": 85263.0,
+  "fim_do_exercicio_anterior_a_referencia": "2010-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": false
+ },
+ {
+  "company_id": "BR_CVM_011975",
+  "document_id": "11513",
+  "filing_version": "3",
+  "end_date": "2010-12-01",
+  "reference_date": "2011-03-31",
+  "posterior_data": "2010-12-31",
+  "posterior_documento": "6082",
+  "posterior_versao": "3",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2011-08-31",
+  "posterior_entrega": "2011-03-31",
+  "doc_nos_zips": [
+   "2011-03-31",
+   "3"
+  ],
+  "posterior_nos_zips": [
+   "2010-12-31",
+   "3"
+  ],
+  "contas_nao_zero_no_comparativo": 69,
+  "iguais_ao_posterior": 56,
+  "proprio_periodo_nos_zips": [],
+  "ativo_total_comparativo": 153548.0,
+  "pl_comparativo": 21602.0,
+  "fim_do_exercicio_anterior_a_referencia": "2010-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_011975",
+  "document_id": "8958",
+  "filing_version": "2",
+  "end_date": "2010-12-01",
+  "reference_date": "2011-03-31",
+  "posterior_data": "2010-12-31",
+  "posterior_documento": "6082",
+  "posterior_versao": "3",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2011-05-31",
+  "posterior_entrega": "2011-03-31",
+  "doc_nos_zips": [
+   "2011-03-31",
+   "2"
+  ],
+  "posterior_nos_zips": [
+   "2010-12-31",
+   "3"
+  ],
+  "contas_nao_zero_no_comparativo": 0,
+  "iguais_ao_posterior": 0,
+  "proprio_periodo_nos_zips": [],
+  "ativo_total_comparativo": null,
+  "pl_comparativo": null,
+  "fim_do_exercicio_anterior_a_referencia": "2010-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_012319",
+  "document_id": "82250",
+  "filing_version": "1",
+  "end_date": "2017-12-30",
+  "reference_date": "2018-09-30",
+  "posterior_data": "2017-12-31",
+  "posterior_documento": "73126",
+  "posterior_versao": "1",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2019-04-18",
+  "posterior_entrega": "2018-04-05",
+  "doc_nos_zips": [
+   "2018-09-30",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2017-12-31",
+   "1"
+  ],
+  "contas_nao_zero_no_comparativo": 37,
+  "iguais_ao_posterior": 33,
+  "proprio_periodo_nos_zips": [],
+  "ativo_total_comparativo": 97670.0,
+  "pl_comparativo": -2133.0,
+  "fim_do_exercicio_anterior_a_referencia": "2017-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_013285",
+  "document_id": "79247",
+  "filing_version": "1",
+  "end_date": "2017-09-30",
+  "reference_date": "2018-09-30",
+  "posterior_data": "2017-12-31",
+  "posterior_documento": "72967",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2018-11-14",
+  "posterior_entrega": "2018-03-29",
+  "doc_nos_zips": [
+   "2018-09-30",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2017-12-31",
+   "2"
+  ],
+  "contas_nao_zero_no_comparativo": 98,
+  "iguais_ao_posterior": 85,
+  "proprio_periodo_nos_zips": [
+   "2017-09-30 v1 (69697)"
+  ],
+  "iguais_ao_proprio_periodo": 5,
+  "ativo_total_proprio_periodo": 1648105.0,
+  "ativo_total_comparativo": 1712639.0,
+  "pl_comparativo": 639999.0,
+  "fim_do_exercicio_anterior_a_referencia": "2017-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_019305",
+  "document_id": "78942",
+  "filing_version": "1",
+  "end_date": "2017-09-30",
+  "reference_date": "2018-09-30",
+  "posterior_data": "2017-12-31",
+  "posterior_documento": "72570",
+  "posterior_versao": "1",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2018-11-09",
+  "posterior_entrega": "2018-03-23",
+  "doc_nos_zips": [
+   "2018-09-30",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2017-12-31",
+   "1"
+  ],
+  "contas_nao_zero_no_comparativo": 0,
+  "iguais_ao_posterior": 0,
+  "proprio_periodo_nos_zips": [
+   "2017-09-30 v1 (69670)"
+  ],
+  "iguais_ao_proprio_periodo": 0,
+  "ativo_total_proprio_periodo": 267448.0,
+  "ativo_total_comparativo": null,
+  "pl_comparativo": null,
+  "fim_do_exercicio_anterior_a_referencia": "2017-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_019305",
+  "document_id": "78958",
+  "filing_version": "2",
+  "end_date": "2017-09-30",
+  "reference_date": "2018-09-30",
+  "posterior_data": "2017-12-31",
+  "posterior_documento": "72570",
+  "posterior_versao": "1",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2018-11-12",
+  "posterior_entrega": "2018-03-23",
+  "doc_nos_zips": [
+   "2018-09-30",
+   "2"
+  ],
+  "posterior_nos_zips": [
+   "2017-12-31",
+   "1"
+  ],
+  "contas_nao_zero_no_comparativo": 55,
+  "iguais_ao_posterior": 53,
+  "proprio_periodo_nos_zips": [
+   "2017-09-30 v1 (69670)"
+  ],
+  "iguais_ao_proprio_periodo": 4,
+  "ativo_total_proprio_periodo": 267448.0,
+  "ativo_total_comparativo": 262387.0,
+  "pl_comparativo": 59301.0,
+  "fim_do_exercicio_anterior_a_referencia": "2017-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_022187",
+  "document_id": "20260",
+  "filing_version": "1",
+  "end_date": "2011-06-30",
+  "reference_date": "2012-06-30",
+  "posterior_data": "2011-12-31",
+  "posterior_documento": "14918",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2012-08-09",
+  "posterior_entrega": "2012-03-12",
+  "doc_nos_zips": [
+   "2012-06-30",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2011-12-31",
+   "2"
+  ],
+  "contas_nao_zero_no_comparativo": 47,
+  "iguais_ao_posterior": 45,
+  "proprio_periodo_nos_zips": [
+   "2011-06-30 v1 (10741)"
+  ],
+  "iguais_ao_proprio_periodo": 0,
+  "ativo_total_proprio_periodo": 4379278.0,
+  "ativo_total_comparativo": 5390091.0,
+  "pl_comparativo": 3871719.0,
+  "fim_do_exercicio_anterior_a_referencia": "2011-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_022780",
+  "document_id": "79115",
+  "filing_version": "1",
+  "end_date": "2017-12-30",
+  "reference_date": "2018-09-30",
+  "posterior_data": "2017-12-31",
+  "posterior_documento": "72316",
+  "posterior_versao": "1",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2018-11-13",
+  "posterior_entrega": "2018-03-15",
+  "doc_nos_zips": [
+   "2018-09-30",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2017-12-31",
+   "1"
+  ],
+  "contas_nao_zero_no_comparativo": 55,
+  "iguais_ao_posterior": 46,
+  "proprio_periodo_nos_zips": [],
+  "ativo_total_comparativo": 216363.0,
+  "pl_comparativo": 167872.0,
+  "fim_do_exercicio_anterior_a_referencia": "2017-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_023248",
+  "document_id": "89241",
+  "filing_version": "1",
+  "end_date": "2018-12-30",
+  "reference_date": "2019-09-30",
+  "posterior_data": "2018-12-31",
+  "posterior_documento": "81393",
+  "posterior_versao": "2",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2019-11-11",
+  "posterior_entrega": "2019-03-21",
+  "doc_nos_zips": [
+   "2019-09-30",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2018-12-31",
+   "2"
+  ],
+  "contas_nao_zero_no_comparativo": 68,
+  "iguais_ao_posterior": 55,
+  "proprio_periodo_nos_zips": [],
+  "ativo_total_comparativo": 1446470.0,
+  "pl_comparativo": 665249.0,
+  "fim_do_exercicio_anterior_a_referencia": "2018-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ },
+ {
+  "company_id": "BR_CVM_025062",
+  "document_id": "102044",
+  "filing_version": "1",
+  "end_date": "2019-12-01",
+  "reference_date": "2020-12-31",
+  "posterior_data": "2019-12-31",
+  "posterior_documento": "94644",
+  "posterior_versao": "1",
+  "bloco_contas_nao_zero": "7",
+  "entrega": "2021-03-18",
+  "posterior_entrega": "2020-08-26",
+  "doc_nos_zips": [
+   "2020-12-31",
+   "1"
+  ],
+  "posterior_nos_zips": [
+   "2019-12-31",
+   "1"
+  ],
+  "contas_nao_zero_no_comparativo": 79,
+  "iguais_ao_posterior": 78,
+  "proprio_periodo_nos_zips": [],
+  "ativo_total_comparativo": 365872.0,
+  "pl_comparativo": 115522.0,
+  "fim_do_exercicio_anterior_a_referencia": "2019-12-31",
+  "posterior_e_o_fim_do_exercicio_anterior": true
+ }
+]
