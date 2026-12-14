@@ -13,7 +13,6 @@ Uso, com MARKETDATA_ROOT na pasta do projeto, pelo conferir (uma por vez, teto 4
 """
 import json
 import sys
-from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -60,13 +59,16 @@ def main(argv: list) -> None:
     found = pl.concat(founds, how="vertical_relaxed")
     found.drop([c for c in found.columns if found[c].dtype == pl.List]).write_csv(out / "e9h_linhas.csv")
     ruled = {r["match"].get("canonical_id") for r in vintage.release_catalog(root)["rules"]}
-    rules = zc.rules(found, rule, date.today().isoformat(), ruled)
+    review = f"{rule['version'][-8:-4]}-{rule['version'][-4:-2]}-{rule['version'][-2:]}"  # the date of the rule, not of the day (review of PR 104, B3)
+    rules = zc.rules(found, rule, review, ruled)
     (out / "e9h_regras_propostas.json").write_text(json.dumps({"version": rule["version"], "rules": rules}, ensure_ascii=False, indent=1), encoding="utf8")
     blocks = found.unique(["company_id", "document_id", "filing_version", "statement_type", "consolidated", "currency", "start_date", "end_date", "exercise_order"])
     summary = {"arquivos": len(paths), "linhas_lidas": read, "blocos": blocks.height, "linhas_zero": found.height,
                "documentos": found.select("document_id", "filing_version").unique().height, "companhias": found["company_id"].n_unique(),
                "regras_novas": len(rules), "linhas_ja_com_regra": found.filter(pl.col("canonical_id").is_in(list(ruled))).height,
                "linhas_nao_disponiveis": found.filter(pl.col("quality_status") != "available").height,
+               "blocos_so_por_arredondamento": blocks.filter(pl.col("so_arredondamento")).height,
+               "linhas_so_por_arredondamento": found.filter(pl.col("so_arredondamento")).height,
                "por_demonstracao_escopo": {f"{s} {'consolidado' if c else 'individual'}": n for s, c, n in
                                            blocks.group_by("statement_type", "consolidated").len().sort("statement_type", "consolidated").iter_rows()},
                "por_companhia": dict(found.group_by("company_id").len().sort("len", descending=True).iter_rows())}

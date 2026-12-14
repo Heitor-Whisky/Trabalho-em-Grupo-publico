@@ -14,10 +14,13 @@ reclassificada de propósito no comparativo reapresentado (1.01.02 e 2.01.04 em 
 A regra: um bloco é uma demonstração, um escopo, uma moeda e uma janela da coluna comparativa (ordem do exercício diferente de ÚLTIMO) de
 uma versão de um documento, com as linhas de valor em dinheiro (sem a DMPL por coluna e sem o lucro por ação, 3.99). Quando todas as linhas
 do bloco são zero e o documento do próprio período (o da mesma companhia cuja data de referência é o fim da janela, coluna ÚLTIMO, mesma
-demonstração, escopo e janela, qualquer versão entregue até o documento do comparativo) traz valor diferente de zero em alguma das mesmas
+demonstração, escopo, moeda e janela, na versão mais recente entregue até o documento do comparativo) traz valor diferente de zero em alguma das mesmas
 contas, cada linha zero do bloco vira NA com causa: uma regra curada ``mark_not_reported_window`` com o prefixo ``PREFIX`` (o mesmo efeito
 das janelas zeradas da v17). A conta zero isolada num bloco com outras linhas não zero fica como está, e o bloco sem documento do próprio
 período também (primeira DFP da companhia, janelas de 2009 e 2010).
+A linha nula do bloco não conta como não zero; a linha zero não disponível entra no bloco, mas não recebe regra. ``so_arredondamento`` marca
+o bloco desmentido só por valores abaixo de meia unidade da escala do comparativo (R$ 100 contra zero em milhares): uma contagem para a
+decisão, que não muda a regra.
 
 A prova é dos dois documentos, os dois entregues até o documento do comparativo, então a regra vale desde a entrega dele
 (``evidence_available_date``): nenhuma data de conhecimento anterior muda. As regras vão para versionado/live/regras_curadas.json, e os
@@ -74,25 +77,31 @@ def contradicted(rows: pl.DataFrame, rule: dict) -> pl.DataFrame:
     block = ["company_id", "document_id", "filing_version", "statement_type", "consolidated", "currency", "start_date", "end_date", "exercise_order"]
     comparative = money.filter(pl.col("exercise_order") != CURRENT)
     zero = (comparative.group_by(block).agg((pl.col("analytic_value") != 0).sum().alias("nao_zero"), pl.len().alias("bloco_linhas"),
+                                            pl.col("scale").first().alias("escala_comparativo"),
                                             pl.col("account_code").unique().alias("contas"), pl.col("filing_date").max().alias("entrega"))
             .filter(pl.col("nao_zero") == 0).drop("nao_zero"))
-    own = (money.filter((pl.col("exercise_order") == CURRENT) & (pl.col("reference_date") == pl.col("end_date")) & (pl.col("analytic_value") != 0)
-                        & (pl.col("quality_status") == "available"))
-           .select("company_id", "statement_type", "consolidated", "start_date", "end_date", "account_code", pl.col("document_id").alias("proprio_documento"),
+    # every row of the own period (zeros too): the version that counts is the latest one filed up to the comparative, not any of them (review of PR 104,
+    # A1: a version 1 with values and a version 2 that zeroed the same accounts before the comparative do not contradict the zero)
+    own = (money.filter((pl.col("exercise_order") == CURRENT) & (pl.col("reference_date") == pl.col("end_date")) & (pl.col("quality_status") == "available"))
+           .select("company_id", "statement_type", "consolidated", "currency", "start_date", "end_date", "account_code", pl.col("document_id").alias("proprio_documento"),
                    pl.col("filing_version").alias("proprio_versao"), pl.col("filing_date").alias("proprio_entrega"), pl.col("analytic_value").alias("proprio_valor"),
-                   pl.col("canonical_id").alias("proprio_canonical_id")))
-    window = ["company_id", "statement_type", "consolidated", "start_date", "end_date"]
+                   pl.col("canonical_id").alias("proprio_canonical_id"), pl.col("scale").alias("proprio_escala")))
+    window = ["company_id", "statement_type", "consolidated", "currency", "start_date", "end_date"]
     pairs = (zero.explode("contas").rename({"contas": "account_code"})
              .join(own, on=[*window, "account_code"], how="inner", nulls_equal=True)
              .filter((pl.col("proprio_documento") != pl.col("document_id")) & pl.col("proprio_entrega").is_not_null() & pl.col("entrega").is_not_null()
                      & (pl.col("proprio_entrega") <= pl.col("entrega"))))
-    # the evidence of each block: the latest own version filed up to the comparative, and in it every non-zero account of the block
     latest = pairs.sort("proprio_entrega", "proprio_versao", "proprio_documento").group_by(block, maintain_order=True).agg(
         pl.col("proprio_documento").last(), pl.col("proprio_versao").last(), pl.col("proprio_entrega").last())
+    # in that version, the non-zero accounts of the block; none, and the own period confirms the zero
     evidence = (pairs.join(latest, on=[*block, "proprio_documento", "proprio_versao", "proprio_entrega"], how="semi", nulls_equal=True)
+                .filter(pl.col("proprio_valor") != 0)
+                .with_columns((pl.col("proprio_valor").abs() < pl.when(pl.col("escala_comparativo") == "MIL").then(500.0).otherwise(0.5)).alias("_miudo"))
                 .sort("account_code", "proprio_canonical_id")
                 .group_by([*block, "proprio_documento", "proprio_versao", "proprio_entrega"], maintain_order=True)
                 .agg(pl.len().alias("proprio_contas_nao_zero"), pl.col("account_code").first().alias("proprio_conta"), pl.col("proprio_valor").first(),
+                     # M1 of the review: every non-zero own amount below half a unit of the comparative's scale (R$ 100 against zero in thousands)
+                     pl.col("_miudo").all().alias("so_arredondamento"),
                      pl.struct(pl.col("proprio_canonical_id"), pl.col("proprio_valor")).alias("_prova")))
     found = zero.select(block + ["bloco_linhas", "entrega"]).join(evidence, on=block, how="inner", nulls_equal=True)
     out = comparative.join(found, on=block, how="inner", nulls_equal=True).filter(pl.col("analytic_value") == 0)
