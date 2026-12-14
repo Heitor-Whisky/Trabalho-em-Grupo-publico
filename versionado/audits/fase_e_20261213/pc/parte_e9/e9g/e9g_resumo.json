@@ -1,0 +1,97 @@
+{
+ "pit": {
+  "celulas": 22944,
+  "companhias": 429,
+  "celulas_por_tipo": {
+   "sem_proprio_sem_documento": 16546,
+   "desmentido": 2481,
+   "sem_proprio_conta_ausente": 3917
+  },
+  "companhias_por_tipo": {
+   "sem_proprio_conta_ausente": 249,
+   "sem_proprio_sem_documento": 418,
+   "desmentido": 178
+  },
+  "desmentido_valor_nulo": 1855,
+  "desmentido_valor_zero": 140,
+  "desmentido_ja_marcado_por_controle": 43,
+  "zeros_sem_proprio_por_ano_da_janela": {
+   "2009": 4414,
+   "2010": 7592,
+   "2011": 861,
+   "2012": 627,
+   "2013": 741,
+   "2014": 666,
+   "2015": 513,
+   "2016": 822,
+   "2017": 586,
+   "2018": 3100,
+   "2019": 2163,
+   "2020": 2010,
+   "2021": 773,
+   "2022": 457,
+   "2023": 724,
+   "2024": 419,
+   "2025": 393
+  },
+  "celulas_e9b_achadas": []
+ },
+ "restated": {
+  "celulas": 63196,
+  "companhias": 430,
+  "celulas_por_tipo": {
+   "sem_proprio_sem_documento": 37661,
+   "desmentido": 13788,
+   "sem_proprio_conta_ausente": 11747
+  },
+  "companhias_por_tipo": {
+   "sem_proprio_sem_documento": 429,
+   "sem_proprio_conta_ausente": 277,
+   "desmentido": 268
+  },
+  "desmentido_valor_nulo": 7173,
+  "desmentido_valor_zero": 1249,
+  "desmentido_ja_marcado_por_controle": 209,
+  "zeros_sem_proprio_por_ano_da_janela": {
+   "2009": 6735,
+   "2010": 8691,
+   "2011": 961,
+   "2012": 700,
+   "2013": 801,
+   "2014": 680,
+   "2015": 568,
+   "2016": 864,
+   "2017": 668,
+   "2018": 3543,
+   "2019": 2334,
+   "2020": 2156,
+   "2021": 829,
+   "2022": 481,
+   "2023": 755,
+   "2024": 455,
+   "2025": 393
+  },
+  "celulas_e9b_achadas": [
+   [
+    "2010-12-31",
+    "equity_total",
+    "desmentido"
+   ],
+   [
+    "2010-12-31",
+    "equity_controlling",
+    "desmentido"
+   ],
+   [
+    "2012-12-31",
+    "equity_total",
+    "desmentido"
+   ],
+   [
+    "2012-12-31",
+    "equity_controlling",
+    "desmentido"
+   ]
+  ]
+ }
+}
