@@ -1,0 +1,52 @@
+{
+ "linhas": 13,
+ "meses": [
+  "2015-03",
+  "2015-04",
+  "2015-05",
+  "2015-06",
+  "2015-07",
+  "2015-08",
+  "2015-09",
+  "2015-10",
+  "2015-11",
+  "2015-12",
+  "2016-01",
+  "2016-02",
+  "2016-03"
+ ],
+ "data_prova": "2015-03-23",
+ "maior_diferenca_depois_menos_antes": 2.384185791015625e-07,
+ "com_o_registro_e_as_4_linhas": "passa (1025 linhas mensais; ler_erro_provado_datas passa)",
+ "base_inteira_v2_24_bruta": {
+  "decide": 17,
+  "decide_sem_mudar": 13,
+  "ja_na_base": 0,
+  "divergentes": 0,
+  "divergencias": []
+ },
+ "base_inteira_v15_3": {
+  "decide": 13,
+  "decide_sem_mudar": 13,
+  "ja_na_base": 0,
+  "divergentes": 4,
+  "divergencias": [
+   [
+    "2025-07",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-08",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-09",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-10",
+    "valor_da_base_nao_e_antes_nem_depois"
+   ]
+  ]
+ }
+}
