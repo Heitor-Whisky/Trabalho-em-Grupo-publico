@@ -1,0 +1,99 @@
+{
+ "pit": {
+  "pares": 154,
+  "celulas": 82,
+  "proprio_mesmo_escopo_existe": 0,
+  "proprio_mesmo_escopo_so_marcado": 0,
+  "com_proprio_no_outro_escopo": 144,
+  "igual_ao_proprio_no_outro_escopo": 138,
+  "diferente": 6,
+  "sem_proprio_em_escopo_algum": 10,
+  "por_companhia": {
+   "BR_CVM_004693|BR_CVM_004693|ITR|2021-09-30|1|110135|None": 2,
+   "BR_CVM_004693|BR_CVM_004693|ITR|2021-09-30|1|110135|I": 36,
+   "BR_CVM_021334|BR_CVM_021334|ITR|2012-09-30|1|22524|None": 2,
+   "BR_CVM_021334|BR_CVM_021334|ITR|2012-09-30|1|22524|I": 36,
+   "BR_CVM_024929|BR_CVM_024929|ITR|2022-09-30|1|121415|None": 2,
+   "BR_CVM_025704|BR_CVM_025704|ITR|2022-09-30|3|123640|None": 2,
+   "BR_CVM_025704|BR_CVM_025704|ITR|2022-09-30|3|123640|I": 36,
+   "BR_CVM_026069|BR_CVM_026069|DFP|2024-12-31|1|145719|None": 2,
+   "BR_CVM_026069|BR_CVM_026069|DFP|2024-12-31|1|145719|I": 36
+  },
+  "diferentes": [
+   [
+    "BR_CVM_025704",
+    "BPP 2.01.04 C",
+    "None..2021-12-31",
+    92452000.0,
+    89169000.0
+   ]
+  ]
+ },
+ "restated": {
+  "pares": 192,
+  "celulas": 102,
+  "proprio_mesmo_escopo_existe": 0,
+  "proprio_mesmo_escopo_so_marcado": 0,
+  "com_proprio_no_outro_escopo": 180,
+  "igual_ao_proprio_no_outro_escopo": 138,
+  "diferente": 42,
+  "sem_proprio_em_escopo_algum": 12,
+  "por_companhia": {
+   "BR_CVM_003174|BR_CVM_003174|ITR|2011-09-30|1|12924|None": 2,
+   "BR_CVM_003174|BR_CVM_003174|ITR|2011-09-30|1|12924|I": 36,
+   "BR_CVM_004693|BR_CVM_004693|ITR|2021-09-30|1|110135|I": 36,
+   "BR_CVM_004693|BR_CVM_004693|ITR|2021-09-30|1|110135|None": 2,
+   "BR_CVM_021334|BR_CVM_021334|ITR|2012-09-30|1|22524|I": 36,
+   "BR_CVM_021334|BR_CVM_021334|ITR|2012-09-30|1|22524|None": 2,
+   "BR_CVM_024929|BR_CVM_024929|ITR|2022-09-30|1|121415|None": 2,
+   "BR_CVM_025704|BR_CVM_025704|ITR|2022-09-30|3|123640|I": 36,
+   "BR_CVM_025704|BR_CVM_025704|ITR|2022-09-30|3|123640|None": 2,
+   "BR_CVM_026069|BR_CVM_026069|DFP|2024-12-31|1|145719|I": 36,
+   "BR_CVM_026069|BR_CVM_026069|DFP|2024-12-31|1|145719|None": 2
+  },
+  "diferentes": [
+   [
+    "BR_CVM_003174",
+    "BPA 1 C",
+    "None..2010-12-31",
+    249762000.0,
+    88959000.0
+   ],
+   [
+    "BR_CVM_003174",
+    "BPP 2.03 C",
+    "None..2010-12-31",
+    85263000.0,
+    -72562000.0
+   ],
+   [
+    "BR_CVM_003174",
+    "BPP 2.01.04 C",
+    "None..2010-12-31",
+    17071000.0,
+    17215000.0
+   ],
+   [
+    "BR_CVM_003174",
+    "BPP 2.02.01 C",
+    "None..2010-12-31",
+    4774000.0,
+    18115000.0
+   ],
+   [
+    "BR_CVM_003174",
+    "BPA 1.01.01 C",
+    "None..2010-12-31",
+    868000.0,
+    407000.0
+   ],
+   [
+    "BR_CVM_025704",
+    "BPP 2.01.04 C",
+    "None..2021-12-31",
+    92452000.0,
+    89169000.0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,170 @@
+[
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 roa_ttm",
+  "demonstracao": "BPA",
+  "conta": "1",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 249762000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": 88959000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 invested_capital_average",
+  "demonstracao": "BPA",
+  "conta": "1.01.01",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 868000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": 407000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 roic",
+  "demonstracao": "BPP",
+  "conta": "2.01.04",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 17071000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": 17215000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 roic",
+  "demonstracao": "BPP",
+  "conta": "2.02.01",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 4774000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": 18115000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 equity_total_average",
+  "demonstracao": "BPP",
+  "conta": "2.03",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 85263000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": -72562000.0
+  }
+ },
+ {
+  "company_id": "BR_CVM_025704",
+  "classe": "outro_documento",
+  "visao": "pit",
+  "exemplo_celula": "2022-12-31 roic",
+  "demonstracao": "BPP",
+  "conta": "2.01.04",
+  "janela_inicio": null,
+  "janela_fim": "2021-12-31",
+  "valor_no_motor": 92452000.0,
+  "ganhou": {
+   "cd_cvm": "25704",
+   "tipo": "ITR",
+   "dt_refer": "2022-09-30",
+   "versao": 3,
+   "id_doc": "123640",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "25704",
+   "tipo": "DFP",
+   "dt_refer": "2021-12-31",
+   "versao": 2,
+   "id_doc": "113253",
+   "escopo": "I",
+   "valor_no_motor": 89169000.0
+  }
+ }
+]

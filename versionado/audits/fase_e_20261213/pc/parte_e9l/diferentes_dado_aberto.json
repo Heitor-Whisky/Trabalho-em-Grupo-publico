@@ -1,0 +1,314 @@
+[
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 roa_ttm",
+  "demonstracao": "BPA",
+  "conta": "1",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 249762000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": 88959000.0
+  },
+  "dado_aberto_ganhou": {
+   "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2011.zip",
+   "zip_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+   "arquivo": "itr_cia_aberta_BPA_con_2011.csv",
+   "achado": true,
+   "DS_CONTA": "Ativo Total",
+   "VL_CONTA": "249762.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "PENÚLTIMO",
+   "valor_reais": 249762000.0
+  },
+  "confere_ganhou": true,
+  "dado_aberto_proprio": {
+   "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\cvm\\dfp\\dfp_cia_aberta_2010.zip",
+   "zip_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "arquivo": "dfp_cia_aberta_BPA_ind_2010.csv",
+   "achado": true,
+   "DS_CONTA": "Ativo Total",
+   "VL_CONTA": "88959.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "ÚLTIMO",
+   "valor_reais": 88959000.0
+  },
+  "confere_proprio": true
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 invested_capital_average",
+  "demonstracao": "BPA",
+  "conta": "1.01.01",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 868000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": 407000.0
+  },
+  "dado_aberto_ganhou": {
+   "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2011.zip",
+   "zip_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+   "arquivo": "itr_cia_aberta_BPA_con_2011.csv",
+   "achado": true,
+   "DS_CONTA": "Caixa e Equivalentes de Caixa",
+   "VL_CONTA": "868.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "PENÚLTIMO",
+   "valor_reais": 868000.0
+  },
+  "confere_ganhou": true,
+  "dado_aberto_proprio": {
+   "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\cvm\\dfp\\dfp_cia_aberta_2010.zip",
+   "zip_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "arquivo": "dfp_cia_aberta_BPA_ind_2010.csv",
+   "achado": true,
+   "DS_CONTA": "Caixa e Equivalentes de Caixa",
+   "VL_CONTA": "407.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "ÚLTIMO",
+   "valor_reais": 407000.0
+  },
+  "confere_proprio": true
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 roic",
+  "demonstracao": "BPP",
+  "conta": "2.01.04",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 17071000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": 17215000.0
+  },
+  "dado_aberto_ganhou": {
+   "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2011.zip",
+   "zip_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+   "arquivo": "itr_cia_aberta_BPP_con_2011.csv",
+   "achado": true,
+   "DS_CONTA": "Empréstimos e Financiamentos",
+   "VL_CONTA": "17071.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "PENÚLTIMO",
+   "valor_reais": 17071000.0
+  },
+  "confere_ganhou": true,
+  "dado_aberto_proprio": {
+   "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\cvm\\dfp\\dfp_cia_aberta_2010.zip",
+   "zip_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "arquivo": "dfp_cia_aberta_BPP_ind_2010.csv",
+   "achado": true,
+   "DS_CONTA": "Empréstimos e Financiamentos",
+   "VL_CONTA": "17215.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "ÚLTIMO",
+   "valor_reais": 17215000.0
+  },
+  "confere_proprio": true
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 roic",
+  "demonstracao": "BPP",
+  "conta": "2.02.01",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 4774000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": 18115000.0
+  },
+  "dado_aberto_ganhou": {
+   "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2011.zip",
+   "zip_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+   "arquivo": "itr_cia_aberta_BPP_con_2011.csv",
+   "achado": true,
+   "DS_CONTA": "Empréstimos e Financiamentos",
+   "VL_CONTA": "4774.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "PENÚLTIMO",
+   "valor_reais": 4774000.0
+  },
+  "confere_ganhou": true,
+  "dado_aberto_proprio": {
+   "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\cvm\\dfp\\dfp_cia_aberta_2010.zip",
+   "zip_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "arquivo": "dfp_cia_aberta_BPP_ind_2010.csv",
+   "achado": true,
+   "DS_CONTA": "Empréstimos e Financiamentos",
+   "VL_CONTA": "18115.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "ÚLTIMO",
+   "valor_reais": 18115000.0
+  },
+  "confere_proprio": true
+ },
+ {
+  "company_id": "BR_CVM_003174",
+  "classe": "outro_documento",
+  "visao": "restated",
+  "exemplo_celula": "2011-12-31 equity_total_average",
+  "demonstracao": "BPP",
+  "conta": "2.03",
+  "janela_inicio": null,
+  "janela_fim": "2010-12-31",
+  "valor_no_motor": 85263000.0,
+  "ganhou": {
+   "cd_cvm": "3174",
+   "tipo": "ITR",
+   "dt_refer": "2011-09-30",
+   "versao": 1,
+   "id_doc": "12924",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "3174",
+   "tipo": "DFP",
+   "dt_refer": "2010-12-31",
+   "versao": 1,
+   "id_doc": "6164",
+   "escopo": "I",
+   "valor_no_motor": -72562000.0
+  },
+  "dado_aberto_ganhou": {
+   "zip": "C:\\motor_execucoes\\ff3_espelhos\\round3_raw\\itr_cia_aberta_2011.zip",
+   "zip_sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+   "arquivo": "itr_cia_aberta_BPP_con_2011.csv",
+   "achado": true,
+   "DS_CONTA": "Patrimônio Líquido Consolidado",
+   "VL_CONTA": "85263.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "PENÚLTIMO",
+   "valor_reais": 85263000.0
+  },
+  "confere_ganhou": true,
+  "dado_aberto_proprio": {
+   "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\cvm\\dfp\\dfp_cia_aberta_2010.zip",
+   "zip_sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "arquivo": "dfp_cia_aberta_BPP_ind_2010.csv",
+   "achado": true,
+   "DS_CONTA": "Patrimônio Líquido",
+   "VL_CONTA": "-72562.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "ÚLTIMO",
+   "valor_reais": -72562000.0
+  },
+  "confere_proprio": true
+ },
+ {
+  "company_id": "BR_CVM_025704",
+  "classe": "outro_documento",
+  "visao": "pit",
+  "exemplo_celula": "2022-12-31 roic",
+  "demonstracao": "BPP",
+  "conta": "2.01.04",
+  "janela_inicio": null,
+  "janela_fim": "2021-12-31",
+  "valor_no_motor": 92452000.0,
+  "ganhou": {
+   "cd_cvm": "25704",
+   "tipo": "ITR",
+   "dt_refer": "2022-09-30",
+   "versao": 3,
+   "id_doc": "123640",
+   "escopo": "C"
+  },
+  "proprio": {
+   "cd_cvm": "25704",
+   "tipo": "DFP",
+   "dt_refer": "2021-12-31",
+   "versao": 2,
+   "id_doc": "113253",
+   "escopo": "I",
+   "valor_no_motor": 89169000.0
+  },
+  "dado_aberto_ganhou": {
+   "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261104\\itr\\itr_cia_aberta_2022.zip",
+   "zip_sha256": "6e7345ed38d6bd36170b268fd02fd8bfba05438710ce3f4b13d06e8ef0e79c81",
+   "arquivo": "itr_cia_aberta_BPP_con_2022.csv",
+   "achado": true,
+   "DS_CONTA": "Empréstimos e Financiamentos",
+   "VL_CONTA": "92452.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "PENÚLTIMO",
+   "valor_reais": 92452000.0
+  },
+  "confere_ganhou": true,
+  "dado_aberto_proprio": {
+   "zip": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho em Grupo\\data\\raw\\safras\\20261104\\dfp\\dfp_cia_aberta_2021.zip",
+   "zip_sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+   "arquivo": "dfp_cia_aberta_BPP_ind_2021.csv",
+   "achado": true,
+   "DS_CONTA": "Empréstimos e Financiamentos",
+   "VL_CONTA": "89169.0000000000",
+   "ESCALA_MOEDA": "MIL",
+   "ORDEM_EXERC": "ÚLTIMO",
+   "valor_reais": 89169000.0
+  },
+  "confere_proprio": true
+ }
+]
