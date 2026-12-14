@@ -1,0 +1,22 @@
+08:34:17 inicio A pit
+08:43:16 fim A pit: [conferir] fim: código 0, pico 3.65 GB (teto 4.0 GB), 537.5 s
+08:43:16 inicio B pit
+08:52:17 fim B pit: [conferir] fim: código 0, pico 3.42 GB (teto 4.0 GB), 538.8 s
+08:52:17 inicio C pit
+09:01:17 fim C pit: [conferir] fim: código 0, pico 3.42 GB (teto 4.0 GB), 539.2 s
+09:01:18 inicio Cp pit
+09:10:15 fim Cp pit: [conferir] fim: código 0, pico 3.51 GB (teto 4.0 GB), 536.1 s
+09:10:15 inicio A restated
+09:22:11 fim A restated: [conferir] fim: código 4, pico 4.13 GB (teto 4.0 GB), 714.5 s
+09:22:11 inicio B restated
+09:32:24 fim B restated: [conferir] fim: código 4, pico 4.1 GB (teto 4.0 GB), 611.3 s
+09:32:24 inicio C restated
+09:42:39 fim C restated: [conferir] fim: código 4, pico 4.18 GB (teto 4.0 GB), 613.2 s
+09:42:39 inicio Cp restated
+09:54:30 fim Cp restated: [conferir] fim: código 4, pico 4.08 GB (teto 4.0 GB), 709.3 s
+11:59:57 A: [conferir] fim: código 0, pico 1.91 GB (teto 4.0 GB), 103.7 s
+12:01:44 B: [conferir] fim: código 0, pico 1.93 GB (teto 4.0 GB), 104.8 s
+12:03:26 C: [conferir] fim: código 0, pico 1.96 GB (teto 4.0 GB), 101.1 s
+12:05:09 Cp: [conferir] fim: código 0, pico 1.92 GB (teto 4.0 GB), 100.9 s
+19c0a0dc495094afd0d99b23847e957fb01977846a42488166694191e6f590c1 *C:/motor_execucoes/fase_e_20261214/e9j/controles_70cc903/account_controls_reviewed_v12.parquet
+fbe068165dd516d6728d99b571f3ff2ee4012c892198b49bc792a8fe6dfc6d50 *C:/motor_execucoes/vivo_rodada5/insumos/account_controls_reviewed_v12.parquet
