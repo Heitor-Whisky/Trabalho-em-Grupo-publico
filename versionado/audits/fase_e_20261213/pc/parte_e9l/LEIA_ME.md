@@ -273,3 +273,12 @@ Apaguei `C:/motor_execucoes/fase_e_20261214/e9j` (5,16 GiB, 1.412 arquivos), aut
 - Ia junto o arquivo de controles da E9j (sha256 `19c0a0dc…`). Ele se refaz com `parte_e9j/scripts/e9j_1_controles.py`.
 - Livre em C: passou de 28 GB para 33 GB.
 - Não apaguei o trabalho da E9k (`fase_e_20261214/e9k`) nem o da E9l: o cartão nomeia só a pasta da E9j.
+
+### Pasta de trabalho da E9k (`apagado_e9k.csv`)
+
+Em 14/12/2026, depois das 19:20 UTC, apaguei também `C:/motor_execucoes/fase_e_20261214/e9k` (1,55 GiB, 440 arquivos). A autorização é o cartão do Heitor "Apagar no PC as pastas de trabalho da E9k e da E9l?", opção "E9k agora, E9l depois".
+
+- Mesmas conferências de antes: sem junction nem link, e `parte_e9k` no branch remoto. O script é `scripts/e9l_10_apagar_e9k.py`.
+- O registro (caminho, bytes e sha256 de cada arquivo) está em `apagado_e9k.csv`.
+- Livre em C: passou de 32 GB para 34 GB.
+- A pasta da E9l (`fase_e_20261214/e9l`) continua no PC até a mesclagem do PR da extensão.
