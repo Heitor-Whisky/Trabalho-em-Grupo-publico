@@ -1,0 +1,92 @@
+{
+ "rodada": "versao1_prova",
+ "a_partir": "rodada5",
+ "entram": 59,
+ "fora": {
+  "fora_da_selecao": 0,
+  "ja_na_rodada": 336,
+  "retirada_antes": 0,
+  "sem_versao_guardada": 0,
+  "conferencia_seis_contas": 0,
+  "versao_sem_demonstracao_consolidada": 0,
+  "escala_trocada": 1
+ },
+ "fora_da_lista_pit": 34,
+ "regras_copiadas": {
+  "controle": 0,
+  "de_origem": [],
+  "metadados": 30,
+  "arquivo": null
+ },
+ "escala_corrigida": 52,
+ "linhas_iguais_total": 68361,
+ "linhas_diferentes_total": 876,
+ "versoes_sem_diferenca": 46,
+ "conferencias": {
+  "ja_na_rodada": [
+   {
+    "na_pit": false,
+    "na_reapresentada": true,
+    "data_do_rad": true,
+    "len": 336
+   }
+  ],
+  "1_listas": true,
+  "2_datas": {
+   "ok": true,
+   "erradas": []
+  },
+  "3_anteriores_inteiras": {
+   "ok": true,
+   "arquivos": {
+    "documents_v16.parquet": {
+     "antes": 20935,
+     "depois": 20960,
+     "inteiro": true
+    },
+    "basic_candidate_accounts_v17.parquet": {
+     "antes": 669289,
+     "depois": 671125,
+     "inteiro": true
+    },
+    "legacy_candidate_accounts_v17.parquet": {
+     "antes": 1612904,
+     "depois": 1617234,
+     "inteiro": true
+    },
+    "current_candidate_accounts_v17.parquet": {
+     "antes": 2428621,
+     "depois": 2435275,
+     "inteiro": true
+    },
+    "documents_v16_reapresentado.parquet": {
+     "antes": 23760,
+     "depois": 23819,
+     "inteiro": true
+    },
+    "basic_candidate_accounts_v17_reapresentado.parquet": {
+     "antes": 756246,
+     "depois": 758082,
+     "inteiro": true
+    },
+    "legacy_candidate_accounts_v17_reapresentado.parquet": {
+     "antes": 1824137,
+     "depois": 1828467,
+     "inteiro": true
+    },
+    "current_candidate_accounts_v17_reapresentado.parquet": {
+     "antes": 2750587,
+     "depois": 2757241,
+     "inteiro": true
+    }
+   }
+  },
+  "4_seis_contas_iguais": {
+   "ok": true,
+   "divergentes": [],
+   "sem_linha_comum": []
+  },
+  "5_controles_sem_repeticao": true
+ },
+ "tudo_ok": true
+}
