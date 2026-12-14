@@ -503,21 +503,21 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
     lista_dir.mkdir(parents=True)
     cab = ["id_rad", "company_id", "tipo_doc", "ano_fre", "versao", "versao_maxima", "data_entrega", "data_referencia"]
     linhas = [["1", "C1", "FRE", "2015", "2", "2", "2015-05-30", "2015-01-01"], ["2", "C1", "FRE", "2016", "1", "1", "2016-05-30", "2016-01-01"],
-              ["3", "C2", "FRE", "2023", "12", "17", "2023-07-21", "2023-03-31"]]
+              ["3", "C2", "FRE", "2023", "12", "17", "2023-07-21", "2023-03-31"], ["4", "C1", "FRE", "2019", "1", "1", "2019-05-30", "2019-01-01"]]
     _csv(lista_dir / "lista.csv", cab, linhas)
     quadro = (b"<CapitalSocial><CodigoTipoCapital>3</CodigoTipoCapital><DataAutorizacaoCapital>2015-04-01</DataAutorizacaoCapital>"
               b"<QuantidadeAcoesOrdinarias>1.000</QuantidadeAcoesOrdinarias><QuantidadeAcoesPreferenciais>2.000</QuantidadeAcoesPreferenciais>"
               b"<ValorCapitalSocial>10</ValorCapitalSocial></CapitalSocial>")
     so_autorizado = quadro.replace(b"<CodigoTipoCapital>3<", b"<CodigoTipoCapital>4<")
     tre = []
-    for i, b in (("1", quadro), ("2", so_autorizado)):
+    for i, b in (("1", quadro), ("2", so_autorizado), ("4", so_autorizado)):
         (rad / "trechos" / i).mkdir(parents=True)
         (rad / "trechos" / i / "x__CapitalSocial.xml").write_bytes(b)
         tre.append([i, "True", "True", "", json.dumps({"x__CapitalSocial.xml": hashlib.sha256(b).hexdigest()}), "ok"])
     _csv(rad / "trechos.csv", ["id_rad", "versao_confere", "bytes_identicos", "erro", "trechos_sha256", "conferencia"], tre)
     conf_dir.mkdir()
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-    (conf_dir / "conferencia_coleta.json").write_text(json.dumps({"lista_sha256": sha(lista_dir / "lista.csv"), "lista_linhas": 3,
+    (conf_dir / "conferencia_coleta.json").write_text(json.dumps({"lista_sha256": sha(lista_dir / "lista.csv"), "lista_linhas": 4,
                                                                   "trechos_csv_sha256": sha(rad / "trechos.csv")}), encoding="utf8")
     sq = ["id_rad", "causa"]
 
@@ -531,11 +531,19 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
         spec.loader.exec_module(comum)
         comum.LOGS.mkdir(parents=True, exist_ok=True)
         pac = _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
-        return pac._versoes_rad(types.SimpleNamespace(ler_bytes=lambda p: Path(p).read_bytes()))
+        v2 = {"fre_capital": pl.DataFrame(schema={"company_id": pl.String, "Tipo_Capital": pl.String, "data_entrega": pl.String,
+                                                  "Quantidade_Acoes_Ordinarias": pl.String, "Quantidade_Acoes_Preferenciais": pl.String}),
+              "cvm_composicao": pl.DataFrame(schema={"company_id": pl.String, "data_entrega": pl.Date, "QT_ACAO_ORDIN_CAP_INTEGR": pl.String,
+                                                     "QT_ACAO_PREF_CAP_INTEGR": pl.String})}
+        return pac._versoes_rad(types.SimpleNamespace(ler_bytes=lambda p: Path(p).read_bytes(), ler_v2=lambda n: v2[n]))
 
     with pytest.raises(SystemExit, match="sem trecho conferido"):
         rodar([["2", "so_capital_autorizado: teto"]])
-    fre, _itr, reg = rodar([["2", "so_capital_autorizado: teto"], ["3", "documento_quebrado_no_rad: página com erro"]])
-    assert sorted(fre["emitidas"].to_list()) == [1000.0, 2000.0] and set(fre["doc_id"]) == {"1"}
+    with pytest.raises(SystemExit, match="sem quadro"):        # só autorizado e não conferido à mão: a rodada para
+        rodar([["2", "so_capital_autorizado: teto"], ["3", "documento_quebrado_no_rad: página com erro"]])
+    # conferidos à mão: o de 2016 é confirmado pelo FRE de 2015 (mesma quantidade, 366 dias); o de 2019 não tem documento a 400 dias e fica fora
+    fre, _itr, reg = rodar([["2", "so_capital_autorizado: teto"], ["3", "documento_quebrado_no_rad: página com erro"], ["4", "so_capital_autorizado: teto"]])
+    assert set(fre["doc_id"]) == {"1", "2"} and fre.filter(pl.col("doc_id") == "2")["tipo_capital"].to_list() == ["Capital Autorizado (confirmado)"] * 2
     decisao = dict(reg.iter_rows())
-    assert decisao["1"] == "incluido" and decisao["2"].startswith("sem_quadro") and decisao["3"].startswith("documento_quebrado_no_rad")
+    assert decisao["1"] == "incluido" and decisao["2"].startswith("incluido: capital autorizado confirmado") and decisao["3"].startswith("documento_quebrado_no_rad")
+    assert decisao["4"].startswith("so_capital_autorizado_nao_confirmado")

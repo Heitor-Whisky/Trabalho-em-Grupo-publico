@@ -58,6 +58,15 @@ O pesquisador decidiu em 07/12/2026 as regras novas da 2.25 (cartões daquele di
 
 O `e02_documentos_acoes.py` e o `v2_06_acoes.py` do pacote são os do FF3 2.25. O que mudou em relação a eles está inteiro em [tests/ff3_desvios_2_25.diff](../../tests/ff3_desvios_2_25.diff), que o teste cobra: as chaves das regras que não tinham chave no FF3 e uma correção. No `v2_06` da 2.25, a linha que guarda os eventos inferidos por salto de preço ficou dentro do `if pre_conf` (erro de recuo): `eventos_inferidos` só guardava as espécies do `itr_contra_fre_zero`, e a tesouraria deixava de andar com os demais eventos inferidos. Ela volta para o `if inferidos`, como na 2.24. O teste também roda o `serie()` da 2.24 e o do pacote, com as regras desligadas, em 3.000 casos sintéticos, e cobra o mesmo resultado.
 
+A regra `VERSOES_RAD` só roda com a coleta do RAD fechada. Os arquivos que fecham a coleta são curados e ficam versionados em [versionado/insumos/ff3/rad_conferencia](../../versionado/insumos/ff3/rad_conferencia/sem_quadro_conferidos.csv). A chave `rad_conferencia` da configuração aponta para essa pasta, com caminho relativo ao checkout:
+- `conferencia_coleta.json`: o sha256 da lista e do `trechos.csv`;
+- `sem_quadro_conferidos.csv`: os documentos sem quadro de capital emitido, cada um com a causa, conferidos em 14/12/2026 por máquina e à mão.
+
+Três decisões de 14/12/2026 valem aqui:
+- Um FRE que só preenche o campo do capital autorizado vale como ações emitidas se outro documento da companhia confirmar a mesma quantidade, a 0,5%, entregue até 400 dias antes ou depois (cartão das 08:22 UTC). Sem essa confirmação, fica fora com a causa.
+- Um documento que o próprio RAD não entrega fica fora com a causa `documento_quebrado_no_rad`.
+- O ITR do formato pequeno do RAD é lido como o trecho literal.
+
 A 2.25 nunca rodou inteira, então não tem lista de insumos. A primeira rodada usa uma declaração larga, por pastas ([config/ff3/insumos_v2_25_largo.csv](../../config/ff3/insumos_v2_25_largo.csv)), com `--so-registrar`. Depois, `declarar` grava em `<saída>/insumos/declarados_da_rodada.csv` o que a rodada leu, com sha256 e bytes, e essa lista vira a declaração da rodada seguinte.
 
 ## Uso
