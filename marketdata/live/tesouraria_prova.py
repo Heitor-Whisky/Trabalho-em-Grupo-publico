@@ -139,19 +139,24 @@ def veredito(tesouraria: float, emitidas: float, fator: float, balanco: dict, fr
 
 
 def decidir(alvo: dict, tes_doc: dict, suspeitas: set, balanco_linhas: Callable, precos: Callable, fre_obs: list, rule: dict) -> dict:
-    """O veredito de um alvo {company_id, documento, classe, tesouraria, emitidas, fator, tipo, dt_refer, dt_receb, versao}. ``tes_doc``: classe ->
+    """O veredito de um alvo {company_id, documento, classe, tesouraria, emitidas, fator, tipo, dt_refer, dt_receb, versao, tes_ref (documento FRE:
+    a data da posição da tesouraria)}. ``tes_doc``: classe ->
     tesouraria do documento na tabela; ``suspeitas``: as classes suspeitas do documento; ``balanco_linhas(tipo, dt_refer)``: as linhas do balanço
-    (FRE: o ITR/DFP de referência mais próxima da entrega, a até ``janela_balanco_fre_dias``; devolve (tipo, dt_refer, versao, linhas)); ``precos(classes)``:
+    (FRE: o ITR/DFP de referência mais próxima de tes_ref, a até ``janela_balanco_fre_dias``; devolve (tipo, dt_refer, versao, linhas)); ``precos(classes)``:
     [(data, preço)] das séries aceitas das classes."""
     t, e, fator = alvo["tesouraria"], alvo["emitidas"], alvo["fator"]
-    ref = alvo["dt_receb"] if alvo["tipo"] == "FRE" else alvo["dt_refer"]
+    # documento FRE: a referência é a data da posição da tesouraria que a tabela leu (tes_ref), não a entrega; a entrega pode vir depois de uma
+    # movimentação (Metisa 008753, FRE 7355: posição de 31/12/2009, entregue em 09/05/2011, depois do cancelamento de 2010; E5a). Sem tes_ref, o
+    # FRE não decide (a posição sem data contra observações datadas é o defeito que a T1 corrigiu no passo 1b).
+    ref = (alvo.get("tes_ref") or None) if alvo["tipo"] == "FRE" else alvo["dt_refer"]
     tipo, dtr, versao, linhas = balanco_linhas(alvo)
     val, topo, _, cons = valor_tesouraria(linhas, versao) if linhas else (None, [], None, None)
     sus = suspeitas if fator < 1 else {alvo["classe"]}
     q_como = sum(v or 0 for v in tes_doc.values())
     q_alt = sum((v or 0) * (fator if k in sus else 1) for k, v in tes_doc.items())
     classes = [k for k, v in tes_doc.items() if v]
-    faixa = faixa_preco(precos(classes), dtr or ref, rule) if classes and dtr else None
+    faixa = faixa_preco(precos(classes), dtr, rule) if classes and dtr else None
     b = prova_balanco(val, q_como, q_alt, faixa, rule) | {"balanco_documento": (tipo, dtr, versao, cons), "balanco_contas": topo, "faixa": faixa}
-    f = prova_fre(fre_obs, alvo["documento"], alvo["classe"], ref, t / e if e else 0, fator, rule) if e else {"fre": "sem_emitidas"}
+    f = ({"fre": "sem_emitidas"} if not e else {"fre": "sem_data_posicao"} if not ref else
+         prova_fre(fre_obs, alvo["documento"], alvo["classe"], ref, t / e, fator, rule))
     return alvo | b | f | veredito(t, e, fator, b, f, rule)

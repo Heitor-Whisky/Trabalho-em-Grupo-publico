@@ -71,3 +71,20 @@ def test_the_balance_reads_the_top_accounts_of_the_individual_first():
               {"cons": "ind", "versao": 1, "cd": "2.03.05.01", "ds": "Ações em Tesouraria ON", "vl": -5.0, "escala": "MIL"},
               {"cons": "ind", "versao": 2, "cd": "2.03.05", "ds": "Ações em Tesouraria", "vl": -7.0, "escala": "UNIDADE"}]
     assert tp.valor_tesouraria(linhas, 1)[0] == 5_000 and tp.valor_tesouraria(linhas, None)[0] == 7
+
+
+def test_an_fre_document_is_judged_at_its_position_date_not_at_its_delivery():
+    # Metisa 008753, FRE 7355 (E5a): 235.517 PN de 31/12/2009, entregue em 09/05/2011; o FRE seguinte dá 500 PN em 31/12/2010, depois do
+    # cancelamento de 2010. Pela entrega, a posição superada parecia escala trocada; pela data da posição, o FRE anterior confirma.
+    emitidas = 3_000_000.0
+    alvo = {"company_id": "BR_CVM_008753", "documento": "7355", "classe": "PN", "tesouraria": 235_517.0, "emitidas": emitidas, "fator": 1 / 1000,
+            "tipo": "FRE", "dt_refer": "2010-01-01", "dt_receb": "2011-05-09", "versao": 2}
+    obs = [{"id": "8318", "classe": "PN", "data_posicao": "2010-12-31", "entregue": "2011-05-19", "fracao": 500 / emitidas},
+           {"id": "6000", "classe": "PN", "data_posicao": "2009-12-31", "entregue": "2010-05-31", "fracao": 235_517 / emitidas}]
+
+    def run(a):
+        return tp.decidir(a, {"PN": a["tesouraria"]}, {"PN"}, lambda x: (None, None, None, []), lambda classes: [], obs, RULE)
+
+    assert run(alvo)["fre"] == "sem_data_posicao" and run(alvo)["veredito"] == "sem_prova"
+    out = run(alvo | {"tes_ref": "2009-12-31"})
+    assert out["fre"] == "como_esta" and out["fre_distancia"] == 0 and out["veredito"] == "certa"
