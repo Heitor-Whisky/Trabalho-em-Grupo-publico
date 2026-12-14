@@ -4,8 +4,10 @@ import csv
 import hashlib
 import io
 import json
+import os
 import zipfile
 from decimal import Decimal
+from pathlib import Path
 
 import polars as pl
 import pytest
@@ -233,3 +235,14 @@ def test_the_round16_released_rows_that_left_with_the_reorganization_are_back_in
     root = versao1.Path(__file__).resolve().parents[1]
     folder = root / "versionado/research/round16/contabil_2011_2025/accounting_released"
     assert sorted(p.name for p in folder.glob("*.parquet")) == [f"dfp_{y}.parquet" for y in range(2012, 2017)] + [f"itr_{y}.parquet" for y in range(2013, 2018)]
+
+
+def test_the_preparation_reads_relative_paths_against_the_project_root(tmp_path, monkeypatch):
+    # 14/12/2026: the proof on the PC ran the code of a worktree, and the configurations' relative paths were read against it
+    from marketdata.live import update
+
+    seen = {}
+    monkeypatch.setattr(update, "_prepare_first_versions", lambda *a: seen.setdefault("cwd", os.getcwd()))
+    before = os.getcwd()
+    update.prepare_first_versions("x", "y", root=tmp_path)
+    assert Path(seen["cwd"]).resolve() == tmp_path.resolve() and os.getcwd() == before

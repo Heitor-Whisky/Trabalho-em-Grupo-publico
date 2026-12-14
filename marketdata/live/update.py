@@ -313,7 +313,17 @@ def prepare_first_versions(label: str, after: str, root: Optional[Path] = None, 
                            vintages: tuple = ()) -> dict:
     """Inputs and configurations of a run: those of the earlier run plus the first and intermediate versions of the RAD of the documents the open data keep
     only restated (marketdata/live/versao1.py; decision of the researcher of 08/12/2026). The restated cutoff stays that of the earlier run. ``vintages``: the
-    vintage folders whose archives hold stored versions filed after v17, read for the checks. The earlier run is not touched."""
+    vintage folders whose archives hold stored versions filed after v17, read for the checks. The earlier run is not touched.
+
+    The run configurations write paths relative to the project root, and the engines read them against the working folder: the preparation runs in the
+    project root (MARKETDATA_ROOT), so that code from another checkout (a worktree, as in the proof on the PC) reads the same files."""
+    import contextlib
+
+    with contextlib.chdir(Path(root or project_root())):
+        return _prepare_first_versions(label, after, root, minimum_gb, revenue_breaks, vintages)
+
+
+def _prepare_first_versions(label, after, root, minimum_gb, revenue_breaks, vintages) -> dict:
     from marketdata.live import versao1
 
     run, earlier = Run(label, Path(root or project_root())), Run(after, Path(root or project_root()))
