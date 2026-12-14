@@ -1,0 +1,80 @@
+{
+ "tabela": [
+  {
+   "veredito": "certa",
+   "registro_master": "certa",
+   "linhas_v15_3": 322,
+   "linhas_v2_24_bruta": 326,
+   "documentos": 92,
+   "pares_doc_classe": 92
+  },
+  {
+   "veredito": "certa",
+   "registro_master": "outra_causa:posicao_superada",
+   "linhas_v15_3": 3,
+   "linhas_v2_24_bruta": 3,
+   "documentos": 1,
+   "pares_doc_classe": 1
+  },
+  {
+   "veredito": "escala_trocada",
+   "registro_master": "escala_trocada",
+   "linhas_v15_3": 15,
+   "linhas_v2_24_bruta": 15,
+   "documentos": 4,
+   "pares_doc_classe": 4
+  },
+  {
+   "veredito": "escala_trocada",
+   "registro_master": "outra_causa:posicao_superada",
+   "linhas_v15_3": 11,
+   "linhas_v2_24_bruta": 11,
+   "documentos": 1,
+   "pares_doc_classe": 1
+  },
+  {
+   "veredito": "outra_causa",
+   "registro_master": "outra_causa:tesouraria_igual_as_emitidas",
+   "linhas_v15_3": 97,
+   "linhas_v2_24_bruta": 97,
+   "documentos": 3,
+   "pares_doc_classe": 3
+  },
+  {
+   "veredito": "sem_prova",
+   "registro_master": "certa",
+   "linhas_v15_3": 105,
+   "linhas_v2_24_bruta": 107,
+   "documentos": 19,
+   "pares_doc_classe": 19
+  },
+  {
+   "veredito": "sem_prova",
+   "registro_master": "escala_trocada",
+   "linhas_v15_3": 95,
+   "linhas_v2_24_bruta": 96,
+   "documentos": 33,
+   "pares_doc_classe": 33
+  },
+  {
+   "veredito": "sem_prova",
+   "registro_master": "fora_do_registro",
+   "linhas_v15_3": 21,
+   "linhas_v2_24_bruta": 21,
+   "documentos": 7,
+   "pares_doc_classe": 7
+  }
+ ],
+ "linhas": {
+  "v15_3": 669,
+  "v2_24_bruta": 676
+ },
+ "discordancias_certa_x_trocada": 0,
+ "sem_prova": 59,
+ "outras_diferencas": 2,
+ "regressao": {
+  "balanco": 0,
+  "fre": 117,
+  "veredito": 65
+ }
+}
