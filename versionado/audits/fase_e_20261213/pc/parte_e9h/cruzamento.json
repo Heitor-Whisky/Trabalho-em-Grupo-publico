@@ -1,0 +1,159 @@
+{
+ "blocos_e9g": 64,
+ "documentos_e9g": 34,
+ "companhias_e9g": 22,
+ "blocos_e9h": 94,
+ "documentos_e9h": 40,
+ "companhias_e9h": 30,
+ "blocos_nos_dois": 48,
+ "documentos_nos_dois": 23,
+ "so_e9g": {
+  "blocos": 16,
+  "por_causa": {
+   "proprio_entregue_depois": 6,
+   "linha_nao_zero_fora_do_dicionario": 10
+  }
+ },
+ "so_e9h": {
+  "blocos": 46,
+  "por_causa": {
+   "contas_do_dicionario_nao_desmentidas": 10,
+   "nenhuma_conta_do_dicionario_no_bloco": 36
+  }
+ },
+ "arredondamento": {
+  "blocos": 3,
+  "linhas": 69
+ },
+ "companhias_alvo": {
+  "BR_CVM_023140": {
+   "os_dois": 0,
+   "so_e9g": [
+    [
+     "34321",
+     "BPP",
+     false,
+     "2012-12-31",
+     "linha_nao_zero_fora_do_dicionario"
+    ],
+    [
+     "27305",
+     "BPP",
+     false,
+     "2012-12-31",
+     "linha_nao_zero_fora_do_dicionario"
+    ],
+    [
+     "30393",
+     "BPP",
+     false,
+     "2012-12-31",
+     "linha_nao_zero_fora_do_dicionario"
+    ],
+    [
+     "32196",
+     "BPP",
+     false,
+     "2012-12-31",
+     "linha_nao_zero_fora_do_dicionario"
+    ],
+    [
+     "27279",
+     "BPP",
+     false,
+     "2012-12-31",
+     "linha_nao_zero_fora_do_dicionario"
+    ]
+   ],
+   "so_e9h": []
+  },
+  "BR_CVM_020540": {
+   "os_dois": 14,
+   "so_e9g": [],
+   "so_e9h": [
+    [
+     "20042",
+     "DRA",
+     true,
+     "2011-06-30",
+     "nenhuma_conta_do_dicionario_no_bloco"
+    ],
+    [
+     "20042",
+     "DRA",
+     true,
+     "2011-06-30",
+     "nenhuma_conta_do_dicionario_no_bloco"
+    ]
+   ]
+  },
+  "BR_CVM_003190": {
+   "os_dois": 0,
+   "so_e9g": [
+    [
+     "41346",
+     "DFC_MI",
+     true,
+     "2013-06-30",
+     "proprio_entregue_depois"
+    ],
+    [
+     "41346",
+     "DRE",
+     true,
+     "2013-06-30",
+     "proprio_entregue_depois"
+    ],
+    [
+     "41346",
+     "DVA",
+     true,
+     "2013-06-30",
+     "proprio_entregue_depois"
+    ],
+    [
+     "41346",
+     "BPP",
+     true,
+     "2013-12-31",
+     "proprio_entregue_depois"
+    ],
+    [
+     "41346",
+     "BPA",
+     true,
+     "2013-12-31",
+     "proprio_entregue_depois"
+    ],
+    [
+     "41346",
+     "DRE",
+     true,
+     "2013-06-30",
+     "proprio_entregue_depois"
+    ]
+   ],
+   "so_e9h": []
+  },
+  "BR_CVM_011207": {
+   "os_dois": 2,
+   "so_e9g": [],
+   "so_e9h": [
+    [
+     "36120",
+     "DRA",
+     false,
+     "2012-09-30",
+     "nenhuma_conta_do_dicionario_no_bloco"
+    ],
+    [
+     "36118",
+     "DRA",
+     false,
+     "2012-06-30",
+     "nenhuma_conta_do_dicionario_no_bloco"
+    ]
+   ]
+  }
+ }
+}
