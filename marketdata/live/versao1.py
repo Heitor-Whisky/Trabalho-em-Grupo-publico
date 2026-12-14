@@ -23,6 +23,8 @@ Passos, cada um com causa no recibo para o que fica de fora:
    - escala do pacote: quando o pacote declara uma escala mil vezes diferente da guardada e os números escritos são iguais aos da guardada em ao menos
      metade das linhas comuns diferentes de zero, o rótulo do pacote está errado e vale a escala da guardada (decisão do pesquisador, 14/12/2026; 55
      versões na prova de 13/12, quase todas do formato antigo, cujo formulário diz unidade). O recibo marca ``escala_corrigida``;
+   - ``escala_sem_prova``: a escala declarada difere da guardada e nenhuma das duas provas (números escritos iguais, ou valores mil vezes fora, em ao
+     menos metade das linhas comuns) a alcança: a versão poderia ficar mil vezes fora até a reapresentação (condição 3 da revisão independente do PR 89);
    - ``escala_trocada``: a regra da v15 (preparar_v15.scale_off_versions): contra a versão seguinte do mesmo documento que fica, ao menos metade das
      linhas comuns diferentes de zero está a exatamente 1.000 vezes. A versão entraria com valores mil vezes fora até a reapresentação; fica fora, e a
      reapresentação continua a observação do período, como nas 283 versões da v15.1. Aplicada até nada mudar;
@@ -69,7 +71,8 @@ LIST_FIELDS = ("id_rad", "company_id", "cnpj14", "tipo_doc", "data_referencia", 
 STORED_COLUMNS = ["canonical_id", "company_id", "cd_cvm", "cnpj", "document_id", "document_type", "reference_date", "filing_version", "filing_date",
                   "statement_type", "consolidated", "account_code", "start_date", "end_date", "exercise_order", "equity_column", "currency", "scale",
                   "value_original_canonical", "analytic_value"]
-CAUSES = ("fora_da_selecao", "ja_na_rodada", "retirada_antes", "sem_versao_guardada", "conferencia_seis_contas", "versao_sem_demonstracao_consolidada", "escala_trocada")
+CAUSES = ("fora_da_selecao", "ja_na_rodada", "retirada_antes", "sem_versao_guardada", "conferencia_seis_contas", "versao_sem_demonstracao_consolidada", "escala_trocada",
+          "escala_sem_prova")
 
 
 class FirstVersionError(ValueError):
@@ -367,7 +370,7 @@ def assemble(records_: list, known: pl.DataFrame, restated: pl.DataFrame, stored
     """(new rows by version, receipt by version) after the checks of the module docstring. ``known``: document_id of every version the run has (both
     lists); ``restated``: the restated list of documents (every version); ``stored``: stored_rows of the companies; ``measured_rows``: versoes_comparadas.csv
     by id_rad; ``left_out``: document_ids read and taken out before (versoes_fora, curation, the swapped-scale versions of v15)."""
-    built, outcome = {}, {}
+    built, outcome, unproven = {}, {}, {}
     known_ids = set(known["document_id"].cast(pl.String).to_list())
     stored_ids = set(stored["document_id"].to_list()) if stored.height else set()
     for record in records_:
@@ -402,6 +405,8 @@ def assemble(records_: list, known: pl.DataFrame, restated: pl.DataFrame, stored
             outcome[doc] = {"causa": "versao_sem_demonstracao_consolidada", "guardada": surviving_id}
             continue
         relabel = stored_scale(frame, rows)
+        if not relabel and set(frame["scale"].unique().to_list()) != set(rows["scale"].unique().to_list()):
+            unproven[doc] = (sorted(frame["scale"].unique().to_list()), sorted(rows["scale"].unique().to_list()))
         if relabel:
             frame = canonical(package(record), record, record["company_id"].removeprefix("BR_CVM_"), scale=relabel["escala_da_guardada"])
         built[doc] = frame
@@ -411,6 +416,9 @@ def assemble(records_: list, known: pl.DataFrame, restated: pl.DataFrame, stored
         for doc, (scale, next_scale, n, k) in scale_off_versions(new, stored).items():
             built.pop(doc)
             outcome[doc] = {"causa": "escala_trocada", "escala": scale, "escala_seguinte": next_scale, "linhas_comuns": n, "linhas_x1000": k}
+        for doc in [d for d in unproven if d in built]:  # neither proof reached half of the lines: the version could be 1000 times off until the restatement
+            built.pop(doc)
+            outcome[doc] = {"causa": "escala_sem_prova", "escala": unproven[doc][0], "escala_da_guardada": unproven[doc][1]}
     return built, outcome
 
 

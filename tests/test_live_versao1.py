@@ -160,6 +160,15 @@ def test_a_package_that_labels_the_figures_of_the_stored_version_with_another_sc
     assert versao1.stored_scale(new, stored_from(versao1.canonical(delivery(), record, "001570"), factor=3)) is None
 
 
+def test_a_declared_scale_other_than_the_stored_one_without_either_proof_stays_out(tmp_path):
+    # condition 3 of the independent review of PR 89: neither the same written figures nor figures 1000 times off in half of the common lines
+    record = written(tmp_path, delivery(scale="1"))
+    base = versao1.canonical(delivery(), record, "001570")
+    stored = stored_from(base, factor=3)
+    built, outcome = versao1.assemble([record], pl.DataFrame({"document_id": ["1"]}), restated_list(), stored, {"700": measured_row()}, set())
+    assert built == {} and outcome["700"] == {"causa": "escala_sem_prova", "escala": ["UNIDADE"], "escala_da_guardada": ["MIL"]}
+
+
 def test_a_version_without_the_consolidated_statements_the_stored_version_has_stays_out(tmp_path):
     built, outcome = assembled(tmp_path, delivery(consolidated=False), measured=measured_row(consolidated=False))
     assert built == {} and outcome["700"] == {"causa": "versao_sem_demonstracao_consolidada", "guardada": "900"}
