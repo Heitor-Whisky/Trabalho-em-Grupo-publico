@@ -346,7 +346,7 @@ class QuarterlyResearch:
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
         def factory(rows, docs, obs):
             rows = drop_superseded_warmup(rows, obs.get("filing_date"), self.cfg.get("observation_start"))
-            return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None), method_invariant=self.cfg.get("method_invariant_cash_flow_totals", False))
+            return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None), method_invariant=self.cfg.get("method_invariant_cash_flow_totals", False), contradicted_zero_rules=self.cfg.get("contradicted_zero_comparative_rules") or ())
         engine = factory(rows, docs, obs)
         end = obs["reference_date"]
         self._scope_transition_context = (rows, docs, breaks)  # v14 prior_year_balance_after_scope_transition
@@ -425,7 +425,8 @@ class QuarterlyResearch:
         admitted = [r for r in rows if r.get("reference_date") and r["reference_date"] <= obs["reference_date"]]
         individual = KnowledgeQuarters(admitted, docs, obs, False, self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks],
                                        self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy,
-                                       allow_individual_fallback=False, scope_policy=None)
+                                       allow_individual_fallback=False, scope_policy=None,
+                                       contradicted_zero_rules=self.cfg.get("contradicted_zero_comparative_rules") or ())
         ind = individual.quarter(mapping, prior_end)
         if ind.value is None or ind.reasons:
             return None

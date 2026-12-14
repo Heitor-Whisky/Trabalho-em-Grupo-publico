@@ -1,0 +1,61 @@
+"""Stage key contradicted_zero_comparative_rules (decisão de 14/12/2026, cartão "O valor do próprio período"): o zero do comparativo desmentido
+pelo próprio período sai da disputa, e vale a linha do documento do próprio período conhecida no corte."""
+import json
+from pathlib import Path
+
+from marketdata.analytics.knowledge_quarters import KnowledgeQuarters
+from marketdata.live import zero_comparativo as zc
+from tests.test_knowledge_quarters import docs, row
+
+ROOT = Path(__file__).resolve().parents[1]
+PREFIX = zc.validate(json.loads((ROOT / zc.RULE).read_text("utf8")))["prefix"]
+ASSETS = {"variable": "assets", "kind": "stock", "statements": ["BPA"], "code": "1", "names": ["Defined total"]}
+
+
+def _rows(own=882_600, rule=PREFIX + "14734_abc"):
+    """DFP 2010 (own period, filed 2011-03-30) and DFP 2011 (filed 2012-03-29) whose comparative of 2010 is zero, marked by the rule."""
+    own_row = row("2010-12-31", None, own, "2011-03-30", statement_type="BPA", account_code="1")
+    marked = row("2010-12-31", None, None, "2012-03-29", ref="2011-12-31", statement_type="BPA", account_code="1",
+                 quality_status="documented_window_not_reported", applied_rule_ids=[rule], control_restrictions=["documented_window_not_reported"])
+    current = row("2011-12-31", None, 990_000, "2012-03-29", statement_type="BPA", account_code="1")
+    return [own_row, marked, current]
+
+
+def _cell(rows, latest_known, **kw):
+    d = docs(rows)
+    obs = next(x for x in d if x["reference_date"] == "2011-12-31") | ({"vintage_mode": "latest_known"} if latest_known else {})
+    return KnowledgeQuarters(rows, d, obs, **kw).quarter(ASSETS, "2010-12-31")
+
+
+def test_without_the_key_the_marked_zero_stays_na():
+    for latest in (False, True):
+        cell = _cell(_rows(), latest)
+        assert cell.value is None and cell.reasons == {"documented_window_not_reported"}
+
+
+def test_with_the_key_the_own_period_value_stands_in_both_views():
+    for latest in (False, True):
+        cell = _cell(_rows(), latest, contradicted_zero_rules=(PREFIX,))
+        assert cell.value == 882_600 and not cell.reasons
+        assert [r["applied_rule_ids"] for r in cell.calculation["contradicted_zero_replaced_by_own_period"]] == [[PREFIX + "14734_abc"]]
+
+
+def test_the_own_period_confirming_zero_gives_zero():
+    """Revisão do PR 104, N1: a conta que o próprio período confirma em zero fica zero, não NA."""
+    cell = _cell(_rows(own=0), True, contradicted_zero_rules=(PREFIX,))
+    assert cell.value == 0 and not cell.reasons
+
+
+def test_other_rules_and_a_marked_zero_alone_are_left_alone():
+    """As janelas zeradas da v17 (outro prefixo) continuam NA; sem a linha do próprio período, continua documented_window_not_reported."""
+    cell = _cell(_rows(rule="MECHANICAL_ZERO_WINDOW_14734_abc"), True, contradicted_zero_rules=(PREFIX,))
+    assert cell.value is None and cell.reasons == {"documented_window_not_reported"}
+    alone = [r for r in _rows() if r["filing_date"] != "2011-03-30"]
+    cell = _cell(alone, True, contradicted_zero_rules=(PREFIX,))
+    assert cell.value is None and cell.reasons == {"documented_window_not_reported"}
+
+
+def test_the_latest_own_version_known_at_the_cutoff_stands():
+    v2 = row("2010-12-31", None, 900_000, "2011-06-01", version=2, statement_type="BPA", account_code="1")
+    cell = _cell(_rows() + [v2], True, contradicted_zero_rules=(PREFIX,))
+    assert cell.value == 900_000

@@ -35,3 +35,7 @@ Montagem de ensaio da rodada5 com os oito arquivos (`--so-montar`, R5e): passa t
 ## Conflito de rotas decidido pelo documento seguinte (13/12/2026)
 
 - `conflito_rotas_desempate_20261213.json`: a regra `conflito_rotas_desempate_20261213` de `versionado/live/conflito_rotas_desempate.json` (cartão de 13/12/2026, "O documento seguinte desempata"). Só na visão reapresentada: onde a rota acumulada e a soma dos trimestres discordam, vale o lado que o ITR seguinte independente confirma a 5%; sem confirmação, fica a acumulada. Mesmas variáveis e derivadas de `conflito_rotas_20261208.json`, só as colunas `*_restated`, com as marcas da regra nova.
+
+## Zero do comparativo desmentido pelo próprio período (14/12/2026)
+
+- `zero_comparativo_20261214.json`: as 2.184 regras curadas `MECHANICAL_ZERO_CONTRADICTED_` de `versionado/live/regras_curadas.json` (geradas por `marketdata/live/zero_comparativo.py` na conferência E9i) e a chave de estágio `contradicted_zero_comparative_rules`, que o preparo grava em todas as configurações de estágio das duas visões. Cinco cartões de 14/12/2026: "NA sem confirmação própria", "Só o bloco todo zerado", "Demonstração inteira", "Sim, desde a entrega" e "O valor do próprio período". A linha zero marcada sai da disputa e vale a linha do documento do próprio período conhecida no corte (o seu zero, quando ele confirma o zero). Os padrões são `*` porque a regra vale para qualquer conta: a marca restringe a cobertura às células cuja linhagem traz o prefixo ou `contradicted_zero_replaced_by_own_period`.
