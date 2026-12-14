@@ -476,3 +476,66 @@ def test_e02_le_a_composicao_do_formato_pequeno_do_rad(tmp_path, monkeypatch):
     assert x["QuantidadeAcaoPreferencialTesouraria"] == 12
     assert pac._capital_de_xml([("ComposicaoCapital_trecho.xml", xml)]) == x
     assert "QuantidadeAcaoOrdinariaCapitalIntegralizado" not in pac._capital_de_xml([("outro_arquivo.xml", xml)])
+
+
+def test_lista_dos_sem_quadro_tem_causa_para_cada_documento():
+    """A lista curada do fechamento da coleta do RAD: um documento por linha, cada um com causa de um tipo conhecido."""
+    p = ROOT / "versionado" / "insumos" / "ff3" / "rad_conferencia" / "sem_quadro_conferidos.csv"
+    d = pl.read_csv(p, infer_schema_length=0)
+    assert d["id_rad"].n_unique() == d.height and d["causa"].null_count() == 0
+    tipos = {"so_capital_autorizado", "so_capital_autorizado_zerado", "so_distribuicao_do_capital", "sem_quadro", "documento_quebrado_no_rad"}
+    assert set(d["causa"].str.split(":").list.first().to_list()) <= tipos
+
+
+def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
+    """Fechamento da coleta do RAD: a lista confere com conferencia_coleta.json; o FRE com quadro entra, o sem quadro e o quebrado no RAD (conferidos à mão
+    em sem_quadro_conferidos.csv) ficam fora com a causa, e um documento sem trecho que não está na lista curada para a rodada."""
+    import importlib.util
+    import types
+    mundo = _mundo(tmp_path)
+    cfg = json.loads(mundo.read_text("utf8"))
+    rad, conf_dir = tmp_path / "rad", tmp_path / "conf"
+    cfg["regras"] = dict(REGRAS_2_24) | {"VERSOES_RAD": True}
+    cfg["rad_versoes"], cfg["rad_conferencia"] = str(rad), str(conf_dir)
+    mundo.write_text(json.dumps(cfg), encoding="utf8")
+    c = load(mundo)
+    lista_dir = c.caminho(cfg["versao"]) / "fontes" / "recuperacoes_v225" / "rad_versoes"
+    lista_dir.mkdir(parents=True)
+    cab = ["id_rad", "company_id", "tipo_doc", "ano_fre", "versao", "versao_maxima", "data_entrega", "data_referencia"]
+    linhas = [["1", "C1", "FRE", "2015", "2", "2", "2015-05-30", "2015-01-01"], ["2", "C1", "FRE", "2016", "1", "1", "2016-05-30", "2016-01-01"],
+              ["3", "C2", "FRE", "2023", "12", "17", "2023-07-21", "2023-03-31"]]
+    _csv(lista_dir / "lista.csv", cab, linhas)
+    quadro = (b"<CapitalSocial><CodigoTipoCapital>3</CodigoTipoCapital><DataAutorizacaoCapital>2015-04-01</DataAutorizacaoCapital>"
+              b"<QuantidadeAcoesOrdinarias>1.000</QuantidadeAcoesOrdinarias><QuantidadeAcoesPreferenciais>2.000</QuantidadeAcoesPreferenciais>"
+              b"<ValorCapitalSocial>10</ValorCapitalSocial></CapitalSocial>")
+    so_autorizado = quadro.replace(b"<CodigoTipoCapital>3<", b"<CodigoTipoCapital>4<")
+    tre = []
+    for i, b in (("1", quadro), ("2", so_autorizado)):
+        (rad / "trechos" / i).mkdir(parents=True)
+        (rad / "trechos" / i / "x__CapitalSocial.xml").write_bytes(b)
+        tre.append([i, "True", "True", "", json.dumps({"x__CapitalSocial.xml": hashlib.sha256(b).hexdigest()}), "ok"])
+    _csv(rad / "trechos.csv", ["id_rad", "versao_confere", "bytes_identicos", "erro", "trechos_sha256", "conferencia"], tre)
+    conf_dir.mkdir()
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+    (conf_dir / "conferencia_coleta.json").write_text(json.dumps({"lista_sha256": sha(lista_dir / "lista.csv"), "lista_linhas": 3,
+                                                                  "trechos_csv_sha256": sha(rad / "trechos.csv")}), encoding="utf8")
+    sq = ["id_rad", "causa"]
+
+    def rodar(curados):
+        _csv(conf_dir / "sem_quadro_conferidos.csv", sq, curados)
+        monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos()))
+        monkeypatch.syspath_prepend(str(PASTA / "etapas"))
+        spec = importlib.util.spec_from_file_location("comum", PASTA / "etapas" / "comum.py")
+        comum = importlib.util.module_from_spec(spec)
+        monkeypatch.setitem(sys.modules, "comum", comum)
+        spec.loader.exec_module(comum)
+        comum.LOGS.mkdir(parents=True, exist_ok=True)
+        pac = _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
+        return pac._versoes_rad(types.SimpleNamespace(ler_bytes=lambda p: Path(p).read_bytes()))
+
+    with pytest.raises(SystemExit, match="sem trecho conferido"):
+        rodar([["2", "so_capital_autorizado: teto"]])
+    fre, _itr, reg = rodar([["2", "so_capital_autorizado: teto"], ["3", "documento_quebrado_no_rad: página com erro"]])
+    assert sorted(fre["emitidas"].to_list()) == [1000.0, 2000.0] and set(fre["doc_id"]) == {"1"}
+    decisao = dict(reg.iter_rows())
+    assert decisao["1"] == "incluido" and decisao["2"].startswith("sem_quadro") and decisao["3"].startswith("documento_quebrado_no_rad")

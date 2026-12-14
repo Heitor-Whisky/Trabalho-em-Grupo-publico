@@ -221,13 +221,23 @@ def _versoes_rad(E):
     tre = tre.unique("id_rad", keep="last")
     ok = tre.filter(pl.col("bytes_identicos") == "True", pl.col("versao_confere") == "True", pl.col("erro").fill_null("") == "")
     falta = lista.join(ok.select("id_rad"), on="id_rad", how="anti")
+    # marketdata (fechamento da coleta do RAD, 14/12/2026): documento que o próprio RAD não entrega (página com erro, arquivo vazio), conferido à mão e listado
+    # em sem_quadro_conferidos.csv com a causa documento_quebrado_no_rad, fica fora com a causa; qualquer outro que falte ainda para a rodada
+    quebrados = set()
+    if sq.exists():
+        _sq = pl.read_csv(_io.BytesIO(E.ler_bytes(sq)), infer_schema_length=0)
+        if "causa" in _sq.columns:
+            quebrados = set(_sq.filter(pl.col("causa").str.starts_with("documento_quebrado_no_rad"))["id_rad"].to_list())
+    fora_quebrados = falta.filter(pl.col("id_rad").is_in(sorted(quebrados)))
+    falta = falta.filter(~pl.col("id_rad").is_in(sorted(quebrados)))
     if falta.height:
         destino = _cm.LOGS / "rad_versoes_faltantes.csv"
         falta.join(tre.select("id_rad", "conferencia", "versao_confere", "bytes_identicos", "erro"), on="id_rad", how="left").write_csv(destino)
         raise SystemExit(f"v2.25 (d): {falta.height} de {lista.height} documentos da lista do RAD sem trecho conferido; lista em {destino}. A rodada para (não usa o comportamento antigo).")
     sha = {r["id_rad"]: _j.loads(r["trechos_sha256"]) for r in ok.iter_rows(named=True)}
     rf, ri, reg, parar = [], [], [], []
-    for r in lista.sort("tipo_doc", "company_id", "data_entrega", "id_rad").iter_rows(named=True):
+    reg += [{"id_rad": i, "decisao": "documento_quebrado_no_rad (conferido em sem_quadro_conferidos.csv): fica fora"} for i in sorted(fora_quebrados["id_rad"].to_list())]
+    for r in lista.join(fora_quebrados.select("id_rad"), on="id_rad", how="anti").sort("tipo_doc", "company_id", "data_entrega", "id_rad").iter_rows(named=True):
         d = _cm.RAD_VERSOES / "trechos" / r["id_rad"]
         blobs = []
         for nome, h in sorted(sha[r["id_rad"]].items()):
