@@ -1,0 +1,16 @@
+arquivo,company_id,ano_mes,camada,data_prova,documentos_datados,ids_sem_data,sha_linha
+erro_provado.csv,BR_CVM_016390,2012-05,prova_automatica_e5,2012-05-11,1,"",e6e051b05899716ca09d9434bfc768d764f88145723f68125b69ea9b7ab3e63d
+erro_provado.csv,BR_CVM_016390,2012-06,prova_automatica_e5,2012-05-11,1,"",f24815dea760e40f5626902cc1d8452f9d81250213a73c06a864ffd601f306eb
+erro_provado.csv,BR_CVM_016390,2012-07,prova_automatica_e5,2012-05-11,1,"",6efcaf2726b4d9ef0781fe17974d05524a020143bbd5e15e84a27239ca798ffd
+erro_provado.csv,BR_CVM_016390,2012-08,prova_automatica_e5,2012-05-11,1,"",6efcaf2726b4d9ef0781fe17974d05524a020143bbd5e15e84a27239ca798ffd
+erro_provado.csv,BR_CVM_016390,2012-09,prova_automatica_e5,2012-05-11,1,"",6efcaf2726b4d9ef0781fe17974d05524a020143bbd5e15e84a27239ca798ffd
+erro_provado.csv,BR_CVM_019615,2019-10,prova_automatica_e5,2020-09-08,4,"",1c8cece4b7c1ccbfec741d31971388fb8c056628a47270728d482455d105f44f
+erro_provado.csv,BR_CVM_019615,2019-11,prova_automatica_e5,2020-09-08,4,"",2c02ccfc7f6dbc581b2c0c205da3b8c3e835bde5204dc4869287ef0acf3a9037
+erro_provado.csv,BR_CVM_019615,2019-12,prova_automatica_e5,2020-09-08,4,"",c8ebe717d1597be9fdff0303ea0d122f37644c818d37c504e0da88b80597824d
+erro_provado.csv,BR_CVM_019615,2020-01,prova_automatica_e5,2020-09-08,4,"",4974545d55f19d90b421f33fb3ecc80ea26a7ab21cc73b33356c19ff6f581f57
+erro_provado.csv,BR_CVM_019615,2020-02,prova_automatica_e5,2020-11-10,6,"",4199b74b39568cd921ee8fde7d77aaa50480d6e316680c8e0fe3406d80805c43
+erro_provado.csv,BR_CVM_019615,2020-03,prova_automatica_e5,2020-11-10,6,"",5aea8333d236c1a1f79a5f2dfea06a06c7abf7b4e60c6f4da86c57ad4eeb88f5
+erro_provado.csv,BR_CVM_019615,2020-04,prova_automatica_e5,2020-11-10,6,"",d64cd7885c68848bd9fd2e69d0071cd0a8da2a7b542bc505f2a49024546e9302
+erro_provado.csv,BR_CVM_022454,2017-08,prova_automatica_e5,2017-08-10,1,"",85d9ea6fc3e1d734363d33013aa18030a2751df7e9732afdbf4241029413e94a
+erro_provado.csv,BR_CVM_022454,2017-09,prova_automatica_e5,2017-08-10,1,"",f9ea59ae37172dc9f360ba7ce4299029b2cf3d144fb3804e747451a3fac8d47f
+erro_provado.csv,BR_CVM_022454,2017-10,prova_automatica_e5,2017-08-10,1,"",1a65b8ab902d572512b4e9998662e6022ac4b92e59aaec2fe2727de3dbc90000

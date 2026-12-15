@@ -1,0 +1,48 @@
+{
+ "sem_registro/tesouraria_conferida_proposta.json": {
+  "e5c": 86,
+  "e5e": 86,
+  "diferencas": {
+   "so_versao_da_regra": 86
+  }
+ },
+ "sem_registro/erro_provado_proposto.csv": {
+  "e5c": 15,
+  "e5e": 15,
+  "diferencas": {
+   "so_formato_do_numero": 15
+  }
+ },
+ "sem_registro/erro_provado_datas_proposto.csv": {
+  "e5c": 15,
+  "e5e": 15,
+  "diferencas": {
+   "sha_linha_segue_o_texto": 15
+  }
+ },
+ "sem_registro/para_leitura.csv": {
+  "e5c": 188,
+  "e5e": 188,
+  "diferencas": {}
+ },
+ "registro/tesouraria_conferida_proposta.json": {
+  "e5c": 0,
+  "e5e": 0,
+  "diferencas": {}
+ },
+ "registro/erro_provado_proposto.csv": {
+  "e5c": 0,
+  "e5e": 0,
+  "diferencas": {}
+ },
+ "registro/erro_provado_datas_proposto.csv": {
+  "e5c": 0,
+  "e5e": 0,
+  "diferencas": {}
+ },
+ "registro/para_leitura.csv": {
+  "e5c": 0,
+  "e5e": 0,
+  "diferencas": {}
+ }
+}

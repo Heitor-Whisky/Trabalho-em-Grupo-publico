@@ -1,0 +1,44 @@
+{
+ "modo": "sem_registro",
+ "codigo": "ba2b466",
+ "regra": "tesouraria_prova_20261215",
+ "alvos": 160,
+ "companhias_fora_dos_caches_de_preco": [],
+ "vereditos": {
+  "certa": 94,
+  "escala_trocada": 4,
+  "outra_causa": 3,
+  "sem_prova": 59
+ },
+ "tesouraria_conferida_proposta": 86,
+ "erro_provado_proposto": 15,
+ "para_leitura": 188,
+ "guarda_posicao_superada": {
+  "linhas_checadas": 156,
+  "linhas_na_trava": 100
+ },
+ "datas_prova_depois_da_data_a": 7,
+ "datas_sem_prova_decisiva_datada": 0,
+ "leitores": "ok",
+ "trava_depois": {
+  "v15_3": {
+   "para": true,
+   "linhas": 381,
+   "documentos": 60
+  },
+  "v2_24_bruta": {
+   "para": true,
+   "linhas": 384,
+   "documentos": 63
+  }
+ },
+ "trava_antes_v15_3": {
+  "linhas": 669,
+  "documentos": 146
+ },
+ "trava_antes_v2_24_bruta": {
+  "linhas": 676,
+  "documentos": 153
+ },
+ "tempo_s": 9.8
+}
