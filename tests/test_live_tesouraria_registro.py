@@ -65,3 +65,7 @@ def test_a_class_outside_the_market_value_does_not_change_the_line():
     lin = LIN | {"q_PN": 0.0, "emitidas_PN": 1_372_002.0, "tes_PN": 217_000.0, "me_PN": 0.0}
     out = tr.linha(lin, {"ON": G, "PN": G | {"tesouraria": 217_000.0}}, lambda k: [], RULE)
     assert out["ok"] and out["fora_do_valor"] == ["PN"] and out["delta"] == pytest.approx(10.0 * (370_000_000 - 370_000))
+
+
+def test_the_note_writes_numbers_the_brazilian_way():
+    assert tr.linha(LIN, {"ON": G}, lambda k: [], RULE)["notas"][0].startswith("ON: tesouraria 370.000.000 para 370.000,000")

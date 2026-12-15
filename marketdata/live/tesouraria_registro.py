@@ -63,6 +63,11 @@ def documento(vs: dict, meses: list, posicoes, rule: dict) -> dict:
     return {"proposta": "leitura", "causa": "; ".join(sorted(f"{k}: {v['veredito']} ({v.get('causa')})" for k, v in vs.items())), "travas": []}
 
 
+def _br(x: float, casas: int = 0) -> str:
+    """Número no padrão brasileiro (27.151.000 e 27,151), como o resto do registro."""
+    return f"{x:,.{casas}f}".replace(",", "#").replace(".", ",").replace("#", ".")
+
+
 def _f(x) -> Optional[float]:
     try:
         x = float(x)
@@ -97,7 +102,7 @@ def linha(lin: dict, vs: dict, posicoes, rule: dict) -> dict:
         g = posicao_superada(posicoes(k), ref, verdadeira, lin["a"], rule) if ref else None
         if g:
             out["travas"].append(g | {"classe": k})
-        nota = f"{k}: tesouraria {tes:,.0f} para {verdadeira:,.3f}"
+        nota = f"{k}: tesouraria {_br(tes)} para {_br(verdadeira, 3)}"
         if q == 0 and e is not None and e - tes > 0.5 and not mek:
             out["notas"].append(f"{nota}; a classe {k} tem q = 0 na linha (fora do valor de mercado): a correção não muda o valor")
             out["fora_do_valor"].append(k)
