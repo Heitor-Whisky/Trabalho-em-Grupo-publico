@@ -69,3 +69,11 @@ def test_a_class_outside_the_market_value_does_not_change_the_line():
 
 def test_the_note_writes_numbers_the_brazilian_way():
     assert tr.linha(LIN, {"ON": G}, lambda k: [], RULE)["notas"][0].startswith("ON: tesouraria 370.000.000 para 370.000,000")
+
+
+def test_without_the_position_date_the_lock_fails_closed():
+    sem = OI | {"tes_ref": None}
+    out = tr.documento({"ON": sem}, [("2019-06", "ON", "2019-06-28")], lambda k: OI_POS, RULE)
+    assert out["proposta"] == "leitura" and out["causa"] == "sem_data_da_posicao"
+    out = tr.linha(LIN, {"ON": G | {"dt_refer": None}}, lambda k: [], RULE)
+    assert not out["ok"] and "sem a data da posição" in out["fora"][0]

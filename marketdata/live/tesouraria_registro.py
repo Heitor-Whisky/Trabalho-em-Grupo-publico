@@ -53,7 +53,9 @@ def documento(vs: dict, meses: list, posicoes, rule: dict) -> dict:
         travas = []
         for mes, k, a in meses:
             ref = referencia(vs[k])
-            g = posicao_superada(posicoes(k), ref, vs[k]["tesouraria"], a, rule) if ref else None
+            if not ref:  # sem a data da posição a trava não pode ser conferida: falha fechada (revisão do PR 111, A1)
+                return {"proposta": "leitura", "causa": "sem_data_da_posicao", "travas": travas}
+            g = posicao_superada(posicoes(k), ref, vs[k]["tesouraria"], a, rule)
             travas.append((mes, k, g))
         if any(g for *_, g in travas):
             return {"proposta": "leitura", "causa": "posicao_superada_possivel", "travas": travas}
@@ -99,7 +101,10 @@ def linha(lin: dict, vs: dict, posicoes, rule: dict) -> dict:
             continue
         verdadeira = tes / 1000
         ref = referencia(v)
-        g = posicao_superada(posicoes(k), ref, verdadeira, lin["a"], rule) if ref else None
+        if not ref:
+            out["fora"].append(f"{k}: sem a data da posição (a trava da posição superada não pode ser conferida)")
+            continue
+        g = posicao_superada(posicoes(k), ref, verdadeira, lin["a"], rule)
         if g:
             out["travas"].append(g | {"classe": k})
         nota = f"{k}: tesouraria {_br(tes)} para {_br(verdadeira, 3)}"
@@ -126,6 +131,6 @@ def linha(lin: dict, vs: dict, posicoes, rule: dict) -> dict:
                 out["fora"].append(f"{k}: q = 0 e sem preço")
                 continue
         out["delta"] += preco * (tes - verdadeira)
-        out["notas"].append(f"{nota}; preço R$ {preco:.6g} ({origem})")
+        out["notas"].append(f"{nota}; preço R$ {f'{preco:.6g}'.replace('.', ',')} ({origem})")
     out["ok"] = not out["fora"] and not out["travas"]
     return out
