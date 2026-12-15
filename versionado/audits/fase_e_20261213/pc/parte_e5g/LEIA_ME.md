@@ -103,13 +103,20 @@ Continua uma trava ON em 2026-05..07. A tabela usa o DFP 2025 (ON 9.265.000), ma
 | I 014320 | 2011-05 ON e PN, −0,15% (PN fora do valor) | FRE 8657 (tes_ref 2010-09-28): ON 1.263.334, PN 12.030.178 | FRE RAD 8657 v1, 2010: "aquisição" igual ao saldo inicial (ON +1.263.327, PN +12.030.178), saldo final de 2.526.654 e 24.060.356. Os eventos da cadeia têm um DESDOBRAMENTO 2:1 com data ex em 28/09/2010. | **verdadeira, defeito da tabela na fronteira do evento**: a tes_ref cai no dia da data ex e a tabela não aplica o desdobramento. O FRE registra o desdobramento como aquisição e confirma a quantidade em ações novas |
 | J 017892 | 2015-05 ON e PN, sem efeito calculado | FRE 46296 (2013-12-31): ON 128.337, PN 513.348 | FRE RAD 47850 v1, 2014: ON 128.337 + 1.099.412 = 1.227.749; PN 513.348 + 4.397.648 = 4.910.996 | **verdadeira**: recompra em 2014 |
 
-Os casos B (020451) e C (016101) da E5f seguem travados com o mesmo efeito: +52% e −7,0% (o −48,6% era em 2017).
+**B e C da E5f.**
+
+- **B (020451)** continua travado em 2017-06..2018-04 com +52%; não há evento nos eventos da cadeia.
+- **C (016101) caiu e corrijo a E5f.** Nos eventos da cadeia há um GRUPAMENTO com data ex em 23/03/2017 e razão 0,074167 (data ex estimada pelo FRE). 14.160.532 × 0,074167 = 1.050.240, igual aos 1.050.300 da tabela.
+  - O FRE de 2017 traz o capital de 44.500.405 ON já agrupado, mas a movimentação de 2016 está em ações de antes do grupamento: 14 milhões seriam 32% do capital.
+  - Só a hipótese da base da entrega travaria, e por isso não trava.
+  - A trava de C em 2019-05 (−7,0%) é outra: FRE RAD 84620 com 3.943.420 em 2018-12-31, contra 872.000 no ITR de 2018-09-30. Não a li à mão.
+- **Saldo de E5f.** Dos cinco casos da E5f, três eram artefatos de evento ou de cópia (A em 2015-01..04, C e D) e um era classe copiada (E PN). Só B era posição velha de verdade.
 
 ## Leitura
 
 - **Ajustes.** Os ajustes de evento, escala, classe copiada e versão derrubam cerca de 100 das ~1.570 linhas da E5f. O grosso continua.
 - **O que fica.** É quase todo de 2011–2020: a tabela usa a tesouraria de um ITR/DFP ou FRE velho, quando um FRE posterior (anual, do RAD) já trazia outra posição. A mediana é de 530 dias entre a referência e a entrega.
-- **Quem tem razão nos casos lidos.** Nos casos grandes que li, o FRE posterior tem razão (G, H, J e B, C), com duas exceções:
+- **Quem tem razão nos casos lidos.** Nos casos grandes que li, o FRE posterior tem razão (G, H, J e B), e em I a tabela erra na fronteira do evento. As exceções são duas:
   - quando o próprio FRE é inconsistente (F);
   - quando versões do FRE se contradizem (A).
 - **O módulo.** `tr.posicao_superada` deveria comparar só a última versão de cada data e levar a posição para a base de ações da linha. Sem isso, trava por versão superada e por evento.
