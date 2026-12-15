@@ -1,0 +1,31 @@
+{
+ "classes_travadas_2_25": 1656,
+ "linhas": 1518,
+ "reproducao_de_escolher": {
+  "true": 1656
+ },
+ "causas_classes": {
+  "1_ausente_em_a :: so_versao_posterior: a data só existe em FRE dos dados abertos entregue depois de a (última versão do FRE ou FRE de ano seguinte)": 1536,
+  "1_ausente :: intra_ano: posição de trimestre do exercício em curso, só na versão do RAD (nos dados abertos o FRE daquele ano não traz a data)": 114,
+  "1_ausente :: fim_de_exercicio: nenhum documento de tesouraria da espécie com a data": 3,
+  "composicao :: posicao_de_composicao (ITR/DFP)": 3
+ },
+ "causas_linhas": {
+  "1_ausente_em_a :: so_versao_posterior: a data só existe em FRE dos dados abertos entregue depois de a (última versão do FRE ou FRE de ano seguinte)": 1415,
+  "1_ausente :: intra_ano: posição de trimestre do exercício em curso, só na versão do RAD (nos dados abertos o FRE daquele ano não traz a data)": 97,
+  "composicao :: posicao_de_composicao (ITR/DFP)": 3,
+  "1_ausente :: fim_de_exercicio: nenhum documento de tesouraria da espécie com a data": 3
+ },
+ "versao_rad_na_lista": {
+  "false": 3,
+  "true": 1653
+ },
+ "decisoes_rad": {
+  "incluido": 1653,
+  "null": 3
+ },
+ "amostra_30_linhas_causas_classes": {
+  "1_ausente_em_a :: so_versao_posterior: a data só existe em FRE dos dados abertos entregue depois de a (última versão do FRE ou FRE de ano seguinte)": 34,
+  "1_ausente :: intra_ano: posição de trimestre do exercício em curso, só na versão do RAD (nos dados abertos o FRE daquele ano não traz a data)": 2
+ }
+}
