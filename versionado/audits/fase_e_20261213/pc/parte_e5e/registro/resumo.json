@@ -1,0 +1,18 @@
+{
+ "modo": "registro",
+ "codigo": "ba2b466",
+ "alvos": 0,
+ "tesouraria_conferida_proposta": 0,
+ "erro_provado_proposto": 0,
+ "para_leitura": 0,
+ "erro_provado_datas_proposto": 0,
+ "trava_antes_v15_3": {
+  "linhas": 0,
+  "suspeitas": 682
+ },
+ "trava_antes_v2_24_bruta": {
+  "linhas": 0,
+  "suspeitas": 689
+ },
+ "tempo_s": 1.0
+}
