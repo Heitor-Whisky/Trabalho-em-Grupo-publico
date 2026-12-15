@@ -1,0 +1,334 @@
+[
+ {
+  "caso": "A",
+  "company_id": "BR_CVM_006173",
+  "classe": "ON",
+  "id_rad": "45306",
+  "entrega": "2015-03-26",
+  "versao": "17",
+  "zip_sha256": "5a7dfc44371d72431db4bed4ec4ecc77e78ade74c94c23101e32be8d64d59c1a",
+  "trechos": [
+   {
+    "trecho": "006173201401010217.fre__CapitalSocial.xml",
+    "sha256": "6ec026d7a9302be12af994daea09cc9dad7b3f7e065fae15864b7be44f83672c",
+    "capital": {
+     "DataAutorizacaoCapital": "2014-12-19T00:00:00",
+     "QuantidadeAcoesOrdinarias": "8439322",
+     "QuantidadeAcoesPreferenciais": "7704716"
+    }
+   },
+   {
+    "trecho": "006173201401010217.fre__DesdobramentoGrupamentoBonificacao.xml",
+    "sha256": "592e809ccfbb295ec16c3a05138f3f4f917e7bca2418d3d574a2416d88a43aa8",
+    "capital": {
+     "DataAutorizacaoCapital": null,
+     "QuantidadeAcoesOrdinarias": null,
+     "QuantidadeAcoesPreferenciais": null
+    }
+   },
+   {
+    "trecho": "006173201401010217.fre__DistribuicaoCapitalSocial.xml",
+    "sha256": "68454d97ab7d3b17aa686af7f05c8feebc6b0debea8b55b43982d58920884fb4",
+    "capital": {
+     "DataAutorizacaoCapital": null,
+     "QuantidadeAcoesOrdinarias": "3955679",
+     "QuantidadeAcoesPreferenciais": "7587717"
+    }
+   },
+   {
+    "trecho": "006173201401010217.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+    "sha256": "d226a4e6bf6febba57c32d064a11b05e7554131296e660c269ba5f3443090869",
+    "movimentacao": [
+     {
+      "DataFimExercicioSocial": "2013-12-31T00:00:00",
+      "CodigoEspecieAcao": "2",
+      "QuantidadeFisicaSaldoInicial": "9608901",
+      "QuantidadeFisicaAquisicao": "0",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "9608901"
+     },
+     {
+      "DataFimExercicioSocial": "2013-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "2827206",
+      "QuantidadeFisicaAquisicao": "0",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "2827206"
+     },
+     {
+      "DataFimExercicioSocial": "2012-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "2827206",
+      "QuantidadeFisicaAquisicao": "0",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "2827206"
+     },
+     {
+      "DataFimExercicioSocial": "2012-12-31T00:00:00",
+      "CodigoEspecieAcao": "2",
+      "QuantidadeFisicaSaldoInicial": "9608901",
+      "QuantidadeFisicaAquisicao": "0",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "9608901"
+     },
+     {
+      "DataFimExercicioSocial": "2011-12-31T00:00:00",
+      "CodigoEspecieAcao": "2",
+      "QuantidadeFisicaSaldoInicial": "0",
+      "QuantidadeFisicaAquisicao": "9608901",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "9608901"
+     },
+     {
+      "DataFimExercicioSocial": "2011-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "0",
+      "QuantidadeFisicaAquisicao": "2827206",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "2827206"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "caso": "B",
+  "company_id": "BR_CVM_020451",
+  "classe": "ON",
+  "id_rad": "66936",
+  "entrega": "2017-06-28",
+  "versao": "2",
+  "zip_sha256": "4ee8d26ae73acc9b1711d507141c9d77e04fe3d4dab6ce5d6e345412169009b1",
+  "trechos": [
+   {
+    "trecho": "020451201701010802.fre__CapitalSocial.xml",
+    "sha256": "380923247f5445c6c375a08f2e9c7b152e74c2ea283997934b1898c87026c3d5",
+    "capital": {
+     "DataAutorizacaoCapital": "2006-11-06T00:00:00",
+     "QuantidadeAcoesOrdinarias": "25575200",
+     "QuantidadeAcoesPreferenciais": "0"
+    }
+   },
+   {
+    "trecho": "020451201701010802.fre__DesdobramentoGrupamentoBonificacao.xml",
+    "sha256": "8e986a9228b5ae8763ad8d0b1eb28fa92ea13354a921608ffd1305f2874e6dc9",
+    "capital": {
+     "DataAutorizacaoCapital": null,
+     "QuantidadeAcoesOrdinarias": null,
+     "QuantidadeAcoesPreferenciais": null
+    }
+   },
+   {
+    "trecho": "020451201701010802.fre__DistribuicaoCapitalSocial.xml",
+    "sha256": "40d6e7cbc415c7e4c7e247aa459c72e64b899dc778d183410417a23923e1f617",
+    "capital": {
+     "DataAutorizacaoCapital": null,
+     "QuantidadeAcoesOrdinarias": "15161129",
+     "QuantidadeAcoesPreferenciais": "0"
+    }
+   },
+   {
+    "trecho": "020451201701010802.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+    "sha256": "ad26cda5f109ffbd53694467e0224b329e5ef7d340d11787b25a4cded77afa22",
+    "movimentacao": [
+     {
+      "DataFimExercicioSocial": "2016-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "1371273",
+      "QuantidadeFisicaAquisicao": "209690",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "1580963"
+     },
+     {
+      "DataFimExercicioSocial": "2015-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "0",
+      "QuantidadeFisicaAquisicao": "1871273",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "500000",
+      "QuantidadeFisicaSaldoFinal": "1371273"
+     },
+     {
+      "DataFimExercicioSocial": "2014-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "929000",
+      "QuantidadeFisicaAquisicao": "3893392",
+      "QuantidadeFisicaAlienacao": "517000",
+      "QuantidadeFisicaCancelamento": "4305392",
+      "QuantidadeFisicaSaldoFinal": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "caso": "C",
+  "company_id": "BR_CVM_016101",
+  "classe": "ON",
+  "id_rad": "66322",
+  "entrega": "2017-05-31",
+  "versao": "1",
+  "zip_sha256": "a52daad1f3e1cb37ef1eb8613fe872893ca54ed703e94f8ad6bdb4a891a53e6b",
+  "trechos": [
+   {
+    "trecho": "016101201701010801.fre__CapitalSocial.xml",
+    "sha256": "a46721d6b5f05744e18506bc38fea0800c86bfdcf5573e24f791df2a6a542659",
+    "capital": {
+     "DataAutorizacaoCapital": "2017-02-20T00:00:00",
+     "QuantidadeAcoesOrdinarias": "44500405",
+     "QuantidadeAcoesPreferenciais": "0"
+    }
+   },
+   {
+    "trecho": "016101201701010801.fre__DesdobramentoGrupamentoBonificacao.xml",
+    "sha256": "ead87697c887db8c53b1518d53dddd2edf8e154dedeadec6f6d399dcd9ac2b1f",
+    "capital": {
+     "DataAutorizacaoCapital": null,
+     "QuantidadeAcoesOrdinarias": null,
+     "QuantidadeAcoesPreferenciais": null
+    }
+   },
+   {
+    "trecho": "016101201701010801.fre__DistribuicaoCapitalSocial.xml",
+    "sha256": "9aa25ac3ee2326ba62ed29fad2ab6399d0bf6e2bc6405dd0728280721c2dd086",
+    "capital": {
+     "DataAutorizacaoCapital": null,
+     "QuantidadeAcoesOrdinarias": "26826857",
+     "QuantidadeAcoesPreferenciais": "0"
+    }
+   },
+   {
+    "trecho": "016101201701010801.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+    "sha256": "b77bcc80a703820564e68abf8a7c04d38c8e2434ac4dbb291ad120e258df8e5e",
+    "movimentacao": [
+     {
+      "DataFimExercicioSocial": "2016-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "10584756",
+      "QuantidadeFisicaAquisicao": "4503600",
+      "QuantidadeFisicaAlienacao": "927824",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "14160532"
+     },
+     {
+      "DataFimExercicioSocial": "2015-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "29881286",
+      "QuantidadeFisicaAquisicao": "11925330",
+      "QuantidadeFisicaAlienacao": "1221859",
+      "QuantidadeFisicaCancelamento": "30000000",
+      "QuantidadeFisicaSaldoFinal": "10584757"
+     },
+     {
+      "DataFimExercicioSocial": "2014-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "19099486",
+      "QuantidadeFisicaAquisicao": "43738234",
+      "QuantidadeFisicaAlienacao": "5463395",
+      "QuantidadeFisicaCancelamento": "27493039",
+      "QuantidadeFisicaSaldoFinal": "29881286"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "caso": "D",
+  "company_id": "BR_CVM_020710",
+  "classe": "ON",
+  "id_rad": "57251",
+  "entrega": "2016-05-31",
+  "versao": "1",
+  "zip_sha256": "887b4fa95122a6ec278c00d6565b837d4980e973e093fd76d13a7b36a592e530",
+  "trechos": [
+   {
+    "trecho": "020710201601010801.fre__CapitalSocial.xml",
+    "sha256": "8b01a4acb0cf675063300e5cc35a200f187cc1438cfbfddc705ff82d822f9c83",
+    "capital": {
+     "DataAutorizacaoCapital": "2014-04-28T00:00:00",
+     "QuantidadeAcoesOrdinarias": "91711620",
+     "QuantidadeAcoesPreferenciais": "0"
+    }
+   },
+   {
+    "trecho": "020710201601010801.fre__DesdobramentoGrupamentoBonificacao.xml",
+    "sha256": "8e986a9228b5ae8763ad8d0b1eb28fa92ea13354a921608ffd1305f2874e6dc9",
+    "capital": {
+     "DataAutorizacaoCapital": null,
+     "QuantidadeAcoesOrdinarias": null,
+     "QuantidadeAcoesPreferenciais": null
+    }
+   },
+   {
+    "trecho": "020710201601010801.fre__DistribuicaoCapitalSocial.xml",
+    "sha256": "80d37e2e1a201daa2d761a541263824e4d6690521a5e67a5f9f529044b0a1ea4",
+    "capital": {
+     "DataAutorizacaoCapital": null,
+     "QuantidadeAcoesOrdinarias": "84895183",
+     "QuantidadeAcoesPreferenciais": "0"
+    }
+   },
+   {
+    "trecho": "020710201601010801.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+    "sha256": "d6d112bc5b2d830b4f6bb8bd4e99ac01a4df9c2b70b1540334f80eb4b5222413",
+    "movimentacao": [
+     {
+      "DataFimExercicioSocial": "2015-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "6093861",
+      "QuantidadeFisicaAquisicao": "0",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "6093861"
+     },
+     {
+      "DataFimExercicioSocial": "2014-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "6093861",
+      "QuantidadeFisicaAquisicao": "0",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "6093861"
+     },
+     {
+      "DataFimExercicioSocial": "2013-12-31T00:00:00",
+      "CodigoEspecieAcao": "1",
+      "QuantidadeFisicaSaldoInicial": "6093861",
+      "QuantidadeFisicaAquisicao": "0",
+      "QuantidadeFisicaAlienacao": "0",
+      "QuantidadeFisicaCancelamento": "0",
+      "QuantidadeFisicaSaldoFinal": "6093861"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "caso": "E",
+  "company_id": "BR_CVM_023574",
+  "classe": "PN",
+  "zip": "dfp_cia_aberta_2025.zip",
+  "arquivo": "dfp_cia_aberta_composicao_capital_2025.csv",
+  "linhas": [
+   {
+    "CNPJ_CIA": "17.314.329/0001-20",
+    "DT_REFER": "2025-12-31",
+    "VERSAO": "1",
+    "DENOM_CIA": "INTERNATIONAL MEAL COMPANY ALIMENTACAO S.A.",
+    "QT_ACAO_ORDIN_CAP_INTEGR": "2863695300",
+    "QT_ACAO_PREF_CAP_INTEGR": "2863695300",
+    "QT_ACAO_TOTAL_CAP_INTEGR": "5727390600",
+    "QT_ACAO_ORDIN_TESOURO": "9265000",
+    "QT_ACAO_PREF_TESOURO": "9265000",
+    "QT_ACAO_TOTAL_TESOURO": "18530000"
+   }
+  ]
+ }
+]

@@ -1,0 +1,154 @@
+{
+ "v15_3": {
+  "linhas_mensais": 59650,
+  "classes_checadas": 27137,
+  "sem_documento_no_indice": 145,
+  "fre_sem_tes_ref": 0,
+  "classes_inverso_checadas": 59821,
+  "fre_sem_tes_ref_inverso": 20011,
+  "classes_travadas": 1723,
+  "por_caso": {
+   "direto": 1525,
+   "inverso": 198
+  },
+  "linhas_travadas": 1574,
+  "companhias_travadas": 106,
+  "linhas_por_caso": {
+   "direto": 1376,
+   "direto+inverso": 17,
+   "inverso": 181
+  },
+  "faixas_efeito_linhas": {
+   "0,1-1%": 577,
+   "<0,1%": 592,
+   ">5%": 129,
+   "1-5%": 276
+  },
+  "linhas_ultima_posicao_ainda_difere": 1533,
+  "faixas_efeito_linhas_pela_ultima_posicao": {
+   "0,1-1%": 577,
+   "<0,1%": 582,
+   "ultima_posicao_igual": 41,
+   "1-5%": 273,
+   ">5%": 101
+  },
+  "linhas_por_ano": {
+   "2011": 171,
+   "2012": 168,
+   "2013": 130,
+   "2014": 127,
+   "2015": 202,
+   "2016": 141,
+   "2017": 177,
+   "2018": 183,
+   "2019": 193,
+   "2020": 63,
+   "2026": 19
+  },
+  "classes_por_ano_e_fonte": {
+   "2011 movimentacao_rad": 184,
+   "2012 movimentacao_rad": 176,
+   "2013 movimentacao_rad": 147,
+   "2014 movimentacao_rad": 142,
+   "2015 movimentacao_rad": 233,
+   "2016 movimentacao_rad": 156,
+   "2017 movimentacao_rad": 191,
+   "2018 movimentacao_rad": 195,
+   "2019 movimentacao_rad": 208,
+   "2020 movimentacao_rad": 66,
+   "2026 composicao": 25
+  },
+  "linhas_com_tesouraria_no_registro": 66,
+  "classes_documento_conferido": 48,
+  "fonte_da_posicao_classes": {
+   "movimentacao_rad": 1698,
+   "composicao": 25
+  },
+  "linhas_so_unidade_mil": 2,
+  "classes_fora_do_valor_ou_sem_preco": {
+   "fora_do_valor": 97
+  }
+ },
+ "v2_24_bruta": {
+  "linhas_mensais": 59971,
+  "classes_checadas": 27318,
+  "sem_documento_no_indice": 145,
+  "fre_sem_tes_ref": 0,
+  "classes_inverso_checadas": 60280,
+  "fre_sem_tes_ref_inverso": 20011,
+  "classes_travadas": 1706,
+  "por_caso": {
+   "direto": 1510,
+   "inverso": 196
+  },
+  "linhas_travadas": 1560,
+  "companhias_travadas": 102,
+  "linhas_por_caso": {
+   "direto": 1364,
+   "inverso": 179,
+   "direto+inverso": 17
+  },
+  "faixas_efeito_linhas": {
+   "0,1-1%": 521,
+   "1-5%": 271,
+   "<0,1%": 639,
+   ">5%": 129
+  },
+  "linhas_ultima_posicao_ainda_difere": 1519,
+  "faixas_efeito_linhas_pela_ultima_posicao": {
+   "0,1-1%": 521,
+   "1-5%": 268,
+   "<0,1%": 629,
+   ">5%": 101,
+   "ultima_posicao_igual": 41
+  },
+  "linhas_por_ano": {
+   "2011": 171,
+   "2012": 168,
+   "2013": 130,
+   "2014": 127,
+   "2015": 202,
+   "2016": 141,
+   "2017": 177,
+   "2018": 183,
+   "2019": 193,
+   "2020": 63,
+   "2026": 5
+  },
+  "classes_por_ano_e_fonte": {
+   "2011 movimentacao_rad": 184,
+   "2012 movimentacao_rad": 176,
+   "2013 movimentacao_rad": 147,
+   "2014 movimentacao_rad": 142,
+   "2015 movimentacao_rad": 233,
+   "2016 movimentacao_rad": 156,
+   "2017 movimentacao_rad": 191,
+   "2018 movimentacao_rad": 195,
+   "2019 movimentacao_rad": 208,
+   "2020 movimentacao_rad": 66,
+   "2026 composicao": 8
+  },
+  "linhas_com_tesouraria_no_registro": 66,
+  "classes_documento_conferido": 48,
+  "fonte_da_posicao_classes": {
+   "movimentacao_rad": 1698,
+   "composicao": 8
+  },
+  "linhas_so_unidade_mil": 0,
+  "classes_fora_do_valor_ou_sem_preco": {
+   "fora_do_valor": 97,
+   "sem_preco": 24
+  }
+ },
+ "resposta_conhecida_e5c": {
+  "travadas_na_e5c_certa": 100,
+  "tambem_aqui": 100,
+  "faltam": []
+ },
+ "codigo": "330aabc0",
+ "regra": {
+  "version": "tesouraria_prova_20261215",
+  "limite_posicao_superada": 0.005
+ },
+ "tempo_s": 7.4
+}
