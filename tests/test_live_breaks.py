@@ -167,6 +167,12 @@ def test_the_exceptions_need_an_action_and_an_existing_proof(tmp_path):
         path.write_text(json.dumps({"excecoes": [entry | change]}), encoding="utf8")
         with pytest.raises(ValueError, match=message):
             breaks.overrides(tmp_path)
+    # 14/12/2026: a proof written under data/ and kept in versionado/ (the PR 89 proof on the PC stopped here)
+    moved = tmp_path / "versionado" / "audits" / "r" / "prova.md"
+    moved.parent.mkdir(parents=True)
+    moved.write_text("p", encoding="utf8")
+    path.write_text(json.dumps({"excecoes": [entry | {"proof": "data/audits/r/prova.md"}]}), encoding="utf8")
+    assert breaks.overrides(tmp_path)[0]["proof"] == "data/audits/r/prova.md"
 
 
 def proven_out(e):

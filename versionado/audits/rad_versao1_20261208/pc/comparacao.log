@@ -1,0 +1,5 @@
+documentos: 309 | v1 baixada: 309 | v1 no prazo + 15: 214 | valores v1 x guardada: {'iguais': 281, 'diferentes': 27, 'sem_comparacao': 1}
+versão do pacote = lista: {True: 396}
+contas diferentes: {'ativo_total': 11, 'caixa': 5, 'pl': 12, 'receita': 12, 'ebit': 17, 'lucro': 17}
+formações: 21 | v1 conhecida na data da formação: 10 | com valores diferentes: 2
+colunas escolhidas: {('DFP', 'BPA', 'con'): ('2/2', 1, 56), ('DFP', 'BPA', 'ind'): ('2/1', 1, 67), ('DFP', 'BPP', 'con'): ('3/2', 1, 27), ('DFP', 'BPP', 'ind'): ('3/1', 1, 33), ('DFP', 'DRE', 'con'): ('4/2', 1, 79), ('DFP', 'DRE', 'ind'): ('4/1', 1, 89), ('ITR', 'BPA', 'con'): ('2/2', 2, 352), ('ITR', 'BPA', 'ind'): ('2/1', 2, 386), ('ITR', 'BPP', 'con'): ('3/2', 2, 175), ('ITR', 'BPP', 'ind'): ('3/1', 2, 197), ('ITR', 'DRE', 'con'): ('4/2', 4, 515), ('ITR', 'DRE', 'ind'): ('4/1', 4, 535)}

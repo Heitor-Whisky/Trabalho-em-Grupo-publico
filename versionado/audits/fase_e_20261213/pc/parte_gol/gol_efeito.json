@@ -1,0 +1,161 @@
+{
+ "v15_3:registro_do_master": {
+  "linhas_decididas_pela_regra": 135,
+  "linhas_que_mudam": 135,
+  "meses_que_mudam": "2015-03 a 2026-05",
+  "linhas_iguais": 0,
+  "antes_da_prova_curadoria": 46,
+  "antes_da_prova_meses": "2011-05 a 2015-02",
+  "linhas_com_quantidade_de_antes_do_desdobramento": 13,
+  "meses_quantidade_antiga": [
+   "2015-03",
+   "2015-04",
+   "2015-05",
+   "2015-06",
+   "2015-07",
+   "2015-08",
+   "2015-09",
+   "2015-10",
+   "2015-11",
+   "2015-12",
+   "2016-01",
+   "2016-02",
+   "2016-03"
+  ],
+  "decididas_pelo_registro": 0,
+  "causas": {
+   "estrutural:direitos_economicos": 135
+  },
+  "linhas_que_ja_tinham_a_ON_a_1_35_dupla_aplicacao": 122,
+  "meses_dupla_aplicacao": "2016-04 a 2026-05"
+ },
+ "v15_3:com_as_4_linhas_propostas": {
+  "linhas_decididas_pela_regra": 131,
+  "linhas_que_mudam": 131,
+  "meses_que_mudam": "2015-03 a 2026-05",
+  "linhas_iguais": 0,
+  "antes_da_prova_curadoria": 46,
+  "antes_da_prova_meses": "2011-05 a 2015-02",
+  "linhas_com_quantidade_de_antes_do_desdobramento": 13,
+  "meses_quantidade_antiga": [
+   "2015-03",
+   "2015-04",
+   "2015-05",
+   "2015-06",
+   "2015-07",
+   "2015-08",
+   "2015-09",
+   "2015-10",
+   "2015-11",
+   "2015-12",
+   "2016-01",
+   "2016-02",
+   "2016-03"
+  ],
+  "decididas_pelo_registro": 4,
+  "causas": {
+   "estrutural:direitos_economicos": 131
+  },
+  "linhas_que_ja_tinham_a_ON_a_1_35_dupla_aplicacao": 118,
+  "meses_dupla_aplicacao": "2016-04 a 2026-05"
+ },
+ "v15_3:com_as_4_e_as_13_do_desdobro": {
+  "linhas_decididas_pela_regra": 118,
+  "linhas_que_mudam": 118,
+  "meses_que_mudam": "2016-04 a 2026-05",
+  "linhas_iguais": 0,
+  "antes_da_prova_curadoria": 46,
+  "antes_da_prova_meses": "2011-05 a 2015-02",
+  "linhas_com_quantidade_de_antes_do_desdobramento": 0,
+  "meses_quantidade_antiga": [],
+  "decididas_pelo_registro": 17,
+  "causas": {
+   "estrutural:direitos_economicos": 118
+  },
+  "linhas_que_ja_tinham_a_ON_a_1_35_dupla_aplicacao": 118,
+  "meses_dupla_aplicacao": "2016-04 a 2026-05"
+ },
+ "v2_24_bruta:registro_do_master": {
+  "linhas_decididas_pela_regra": 135,
+  "linhas_que_mudam": 135,
+  "meses_que_mudam": "2015-03 a 2026-05",
+  "linhas_iguais": 0,
+  "antes_da_prova_curadoria": 46,
+  "antes_da_prova_meses": "2011-05 a 2015-02",
+  "linhas_com_quantidade_de_antes_do_desdobramento": 13,
+  "meses_quantidade_antiga": [
+   "2015-03",
+   "2015-04",
+   "2015-05",
+   "2015-06",
+   "2015-07",
+   "2015-08",
+   "2015-09",
+   "2015-10",
+   "2015-11",
+   "2015-12",
+   "2016-01",
+   "2016-02",
+   "2016-03"
+  ],
+  "decididas_pelo_registro": 0,
+  "causas": {
+   "estrutural:direitos_economicos": 135
+  },
+  "linhas_que_ja_tinham_a_ON_a_1_35_dupla_aplicacao": 0,
+  "meses_dupla_aplicacao": null
+ },
+ "v2_24_bruta:com_as_4_linhas_propostas": {
+  "linhas_decididas_pela_regra": 131,
+  "linhas_que_mudam": 131,
+  "meses_que_mudam": "2015-03 a 2026-05",
+  "linhas_iguais": 0,
+  "antes_da_prova_curadoria": 46,
+  "antes_da_prova_meses": "2011-05 a 2015-02",
+  "linhas_com_quantidade_de_antes_do_desdobramento": 13,
+  "meses_quantidade_antiga": [
+   "2015-03",
+   "2015-04",
+   "2015-05",
+   "2015-06",
+   "2015-07",
+   "2015-08",
+   "2015-09",
+   "2015-10",
+   "2015-11",
+   "2015-12",
+   "2016-01",
+   "2016-02",
+   "2016-03"
+  ],
+  "decididas_pelo_registro": 4,
+  "causas": {
+   "estrutural:direitos_economicos": 131
+  },
+  "linhas_que_ja_tinham_a_ON_a_1_35_dupla_aplicacao": 0,
+  "meses_dupla_aplicacao": null
+ },
+ "v2_24_bruta:com_as_4_e_as_13_do_desdobro": {
+  "linhas_decididas_pela_regra": 118,
+  "linhas_que_mudam": 118,
+  "meses_que_mudam": "2016-04 a 2026-05",
+  "linhas_iguais": 0,
+  "antes_da_prova_curadoria": 46,
+  "antes_da_prova_meses": "2011-05 a 2015-02",
+  "linhas_com_quantidade_de_antes_do_desdobramento": 0,
+  "meses_quantidade_antiga": [],
+  "decididas_pelo_registro": 17,
+  "causas": {
+   "estrutural:direitos_economicos": 118
+  },
+  "linhas_que_ja_tinham_a_ON_a_1_35_dupla_aplicacao": 0,
+  "meses_dupla_aplicacao": null
+ },
+ "conferencia_2_24_depois_igual_v15_3_antes": {
+  "meses": 118,
+  "de": "2016-04",
+  "ate": "2026-05",
+  "diferentes": 0,
+  "exemplos": {}
+ }
+}

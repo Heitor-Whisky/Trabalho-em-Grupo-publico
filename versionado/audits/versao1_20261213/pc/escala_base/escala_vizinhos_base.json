@@ -1,0 +1,17 @@
+{
+ "versoes": 43611,
+ "companhias": 429,
+ "marcadas": 51,
+ "companhias_marcadas": 18,
+ "por_escala": [
+  {
+   "scale": "MIL",
+   "len": 23
+  },
+  {
+   "scale": "UNIDADE",
+   "len": 28
+  }
+ ],
+ "nota": "marcada: razão do ativo total entre 500 e 2.000 (ou o inverso) contra os dois trimestres vizinhos, ou contra o único que existe"
+}

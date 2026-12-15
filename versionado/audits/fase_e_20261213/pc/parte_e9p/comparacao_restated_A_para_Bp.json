@@ -1,0 +1,84 @@
+{
+ "visao": "restated",
+ "de": "A",
+ "para": "Bp",
+ "companhias": 13,
+ "mudam": 538,
+ "citam_copia": 531,
+ "fora": 7,
+ "fora_por_variavel": {
+  "lease_outside": 7
+ },
+ "viram_na": 406,
+ "saem_de_na": 0,
+ "valor_muda": 0,
+ "celulas_com_valor_que_ainda_usam_copia_no_destino": 0,
+ "so_motivo_ou_status": 132,
+ "por_companhia": {
+  "BR_CVM_003174": {
+   "mudam": 20,
+   "viram_na": 15,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "BR_CVM_011932": {
+   "mudam": 74,
+   "viram_na": 67,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "BR_CVM_011975": {
+   "mudam": 148,
+   "viram_na": 93,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "BR_CVM_013285": {
+   "mudam": 74,
+   "viram_na": 68,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "BR_CVM_019305": {
+   "mudam": 74,
+   "viram_na": 57,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "BR_CVM_020036": {
+   "mudam": 74,
+   "viram_na": 58,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "BR_CVM_022187": {
+   "mudam": 74,
+   "viram_na": 48,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  }
+ },
+ "por_tipo_citado": {
+  "": {
+   "mudam": 7,
+   "viram_na": 7,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "copia": {
+   "mudam": 93,
+   "viram_na": 72,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  },
+  "trimestre_anterior": {
+   "mudam": 438,
+   "viram_na": 327,
+   "valor_muda": 0,
+   "saem_de_na": 0
+  }
+ },
+ "substituicoes_copia_no_destino": {
+  "pares": 0
+ }
+}

@@ -1,0 +1,22 @@
+company_id,documento,classe,tipo,veredito,causa,proposta,conferida,linhas_v15_3,linhas_v2_24_bruta
+BR_CVM_002437,129797,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,3,3
+BR_CVM_002437,131880,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,4,4
+BR_CVM_002437,134729,PN,DFP,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,2,2
+BR_CVM_002437,136783,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,2,2
+BR_CVM_002437,140307,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,1,1
+BR_CVM_002437,141372,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,3,3
+BR_CVM_002437,142618,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,4,4
+BR_CVM_002437,145424,PN,DFP,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,2,2
+BR_CVM_002437,147690,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,3,3
+BR_CVM_002437,150691,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,3,3
+BR_CVM_002437,152697,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,2,2
+BR_CVM_002437,160191,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,3,3
+BR_CVM_002437,161996,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,0,1
+BR_CVM_008753,7355,PN,FRE,certa,sustentam: fre,true,false,11,11
+BR_CVM_009512,137205,PN,ITR,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,false,true,3,3
+BR_CVM_011312,82968,ON,FRE,certa,sustentam: fre,true,false,3,3
+BR_CVM_019100,44808,PN,DFP,sem_prova,sem_evidencia: balanco: ambos; fre: sem_observacao_decisiva,false,true,62,62
+BR_CVM_027910,155642,PN,DFP,sem_prova,sem_evidencia: balanco: nenhum; fre: sem_fre,false,true,2,2
+BR_CVM_027910,157669,PN,ITR,sem_prova,sem_evidencia: balanco: nenhum; fre: sem_fre,false,true,3,3
+BR_CVM_027910,160730,PN,ITR,sem_prova,sem_evidencia: balanco: nenhum; fre: sem_fre,false,true,3,3
+BR_CVM_027910,162510,PN,ITR,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,false,true,0,1

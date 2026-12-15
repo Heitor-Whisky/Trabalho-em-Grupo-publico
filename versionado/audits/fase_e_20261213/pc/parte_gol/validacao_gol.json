@@ -1,0 +1,42 @@
+{
+ "linhas": 4,
+ "camada": "conferencia_gol_20261214",
+ "data_prova": "2025-08-15",
+ "tabela_do_antes": "v2_24_bruta (linha-base do FF3 da base inteira)",
+ "nota_data_prova": "2025-08-15 é a entrega do ITR 2T25, posterior ao fim de 2025-07: prova_posterior na linha de julho",
+ "nota_v15_3": "as 4 divergências na v15.3 são esperadas: o antes é o da 2.24 bruta; a v15.3 já tem a ON a 1/35 com a quantidade antiga",
+ "com_o_registro": "passa (1012 linhas mensais; ler_erro_provado_datas passa)",
+ "base_inteira_v2_24_bruta": {
+  "aplica": 4,
+  "ja_na_base": 0,
+  "divergentes": 0,
+  "divergencias": []
+ },
+ "base_inteira_v15_3": {
+  "aplica": 0,
+  "ja_na_base": 0,
+  "divergentes": 4,
+  "divergencias": [
+   [
+    "2025-07",
+    2753696.8052999997,
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-08",
+    2152518.5266834293,
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-09",
+    2392154.3782868586,
+    "valor_da_base_nao_e_antes_nem_depois"
+   ],
+   [
+    "2025-10",
+    2139906.1134411427,
+    "valor_da_base_nao_e_antes_nem_depois"
+   ]
+  ]
+ }
+}

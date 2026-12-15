@@ -1,0 +1,175 @@
+{
+ "versoes": [
+  "102044 v1",
+  "104437 v1",
+  "105715 v2",
+  "107503 v1",
+  "107540 v2",
+  "11093 v1",
+  "11513 v3",
+  "121619 v1",
+  "12924 v1",
+  "20260 v1",
+  "42302 v1",
+  "69496 v1",
+  "74178 v1",
+  "78942 v1",
+  "78958 v2",
+  "79115 v1",
+  "79247 v1",
+  "82250 v1",
+  "8687 v2",
+  "8744 v3",
+  "89241 v1",
+  "8958 v2"
+ ],
+ "achados": {
+  "11093 v1": [
+   {
+    "arquivo": "data\\research\\round17\\contabil_2011_2025\\accounting_released\\itr_2011.parquet",
+    "linhas": 2056
+   }
+  ],
+  "8744 v3": [
+   {
+    "arquivo": "data\\research\\round17\\contabil_2011_2025\\accounting_released\\itr_2011.parquet",
+    "linhas": 1880
+   }
+  ],
+  "12924 v1": [
+   {
+    "arquivo": "data\\research\\round17\\contabil_2011_2025\\accounting_released\\itr_2011.parquet",
+    "linhas": 2134
+   }
+  ],
+  "8687 v2": [
+   {
+    "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2011.parquet",
+    "linhas": 1146
+   }
+  ],
+  "8958 v2": [
+   {
+    "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2011.parquet",
+    "linhas": 1084
+   }
+  ],
+  "42302 v1": [
+   {
+    "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2014.parquet",
+    "linhas": 1296
+   }
+  ],
+  "78942 v1": [
+   {
+    "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2018.parquet",
+    "linhas": 1230
+   }
+  ],
+  "107503 v1": [
+   {
+    "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2021.parquet",
+    "linhas": 1248
+   }
+  ],
+  "104437 v1": [
+   {
+    "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2021.parquet",
+    "linhas": 1146
+   }
+  ],
+  "121619 v1": [
+   {
+    "arquivo": "data\\research\\round18\\contabil_rad_versoes\\accounting_released\\rad_itr_2022.parquet",
+    "linhas": 8821
+   }
+  ],
+  "102044 v1": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\dfp_2020.parquet",
+    "linhas": 2046
+   }
+  ],
+  "11513 v3": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2011.parquet",
+    "linhas": 1828
+   }
+  ],
+  "20260 v1": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2012.parquet",
+    "linhas": 2156
+   }
+  ],
+  "69496 v1": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2017.parquet",
+    "linhas": 2082
+   }
+  ],
+  "82250 v1": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+    "linhas": 1818
+   }
+  ],
+  "79247 v1": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+    "linhas": 2076
+   }
+  ],
+  "79115 v1": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+    "linhas": 2012
+   }
+  ],
+  "78958 v2": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+    "linhas": 2000
+   }
+  ],
+  "74178 v1": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2018.parquet",
+    "linhas": 2118
+   }
+  ],
+  "89241 v1": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2019.parquet",
+    "linhas": 2196
+   }
+  ],
+  "105715 v2": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2021.parquet",
+    "linhas": 1874
+   }
+  ],
+  "107540 v2": [
+   {
+    "arquivo": "data\\research\\round5\\accounting_released\\itr_2021.parquet",
+    "linhas": 1976
+   }
+  ]
+ },
+ "sem_linhas": [],
+ "esquemas": {
+  "canonical_id | company_id | cd_cvm | cnpj | document_id | document_type | period_type | reference_date | filing_version | statement_type | consolidated | account_code | start_date | end_date | exercise_order | equity_column | currency | scale | origin_count | numeric_choices | missing_values | name_choices | fixed_choices | date_choices | value_original_text | account_name | filing_date | source_sha256 | source_file | source_csv | source_row | quality_status | value_original_canonical | analytic_value | analytic_unit | period_days | flow_basis": [
+   "data\\research\\round12\\accounting_released\\dfp_2010.parquet",
+   "data\\research\\round13\\accounting_released\\itr_2026.parquet",
+   "data\\research\\round14\\contabil_dfp_2010\\accounting_released\\dfp_2010.parquet",
+   "... 83 arquivos"
+  ],
+  "canonical_id | company_id | cd_cvm | cnpj | document_id | document_type | period_type | reference_date | filing_version | statement_type | consolidated | account_code | start_date | end_date | exercise_order | equity_column | currency | scale | origin_count | numeric_choices | missing_values | name_choices | fixed_choices | date_choices | account_name | filing_date | source_sha256 | source_file | source_csv | source_row | quality_status | value_original_canonical | analytic_value | analytic_unit | period_days | flow_basis": [
+   "data\\research\\round14\\contabil_2011_2025\\accounting_released\\dfp_2011.parquet",
+   "data\\research\\round14\\contabil_2011_2025\\accounting_released\\dfp_2012.parquet",
+   "data\\research\\round14\\contabil_2011_2025\\accounting_released\\dfp_2013.parquet",
+   "... 122 arquivos"
+  ]
+ }
+}

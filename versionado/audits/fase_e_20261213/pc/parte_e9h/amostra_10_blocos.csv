@@ -1,0 +1,11 @@
+company_id,documento,versao_bloco,demonstracao,consolidado,janela,linhas_bloco_e9h,zip,versao_no_zip,linhas_zip,nao_zero_zip,proprio,proprio_versao_no_zip,proprio_linhas_zip,proprio_nao_zero_zip,proprio_conta,proprio_valor,so_arredondamento
+BR_CVM_003549,121187,1,DFC_MI,false,2021-01-01..2021-09-30,10,itr_cia_aberta_2022.zip,1,10,0,109902 v1,1,10,6,6.01,-128.0,false
+BR_CVM_011207,36118,1,DRE,false,2012-04-01..2012-06-30,23,itr_cia_aberta_2013.zip,1,23,0,26034 v1,1,23,14,3.01,5440000.0,false
+BR_CVM_011762,49704,2,DRE,true,2014-04-01..2014-06-30,25,itr_cia_aberta_2015.zip,2,25,0,40368 v1,1,25,17,3.01,316687000.0,false
+BR_CVM_020540,12778,1,BPA,true,..2010-12-31,63,itr_cia_aberta_2011.zip,1,63,0,5130 v1,1,61,22,1,1496106000.0,false
+BR_CVM_020540,14734,1,BPP,true,..2010-12-31,109,dfp_cia_aberta_2011.zip,1,109,0,5130 v1,1,107,33,2,1496106000.0,false
+BR_CVM_021393,124728,1,BPA,true,..2021-12-31,51,dfp_cia_aberta_2022.zip,1,51,0,113868 v2,2,60,28,1,2225226000.0,false
+BR_CVM_022128,7932,1,BPP,true,..2010-12-31,103,itr_cia_aberta_2011.zip,1,103,0,6662 v4,4,102,18,2,558706000.0,false
+BR_CVM_024929,119130,1,DFC_MI,true,2021-01-01..2021-06-30,49,itr_cia_aberta_2022.zip,1,49,0,106682 v1,1,46,44,6.01,4182080000.0,false
+BR_CVM_025640,103437,1,DFC_MI,false,2020-01-01..2020-03-31,13,itr_cia_aberta_2021.zip,1,13,0,99268 v1,1,11,4,6.03,50.0,true
+BR_CVM_027650,148369,2,DVA,false,2023-01-01..2023-12-31,39,dfp_cia_aberta_2024.zip,2,39,0,144671 v2,2,39,6,7.06,1000.0,false

@@ -1,0 +1,14 @@
+{
+ "celulas": 207,
+ "por_causa": {
+  "sem_proprio_periodo": 14,
+  "regra_de_janela": 193
+ },
+ "por_origem_grupo_causa": {
+  "current|020540|regra_de_janela": 97,
+  "current|outra|regra_de_janela": 17,
+  "current|outra|sem_proprio_periodo": 14,
+  "round7|020540|regra_de_janela": 68,
+  "round7|outra|regra_de_janela": 11
+ }
+}

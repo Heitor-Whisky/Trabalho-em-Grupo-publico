@@ -1,0 +1,10 @@
+{
+ "version": "tesouraria_prova_20261214",
+ "decisao": "Fase E, E5 (14/12/2026): o documento de tesouraria suspeito de escala trocada é decidido pelo balanço (custo médio da conta de ações em tesouraria contra a faixa de preço da ação) e pelo FRE datado do RAD; a composição dos vizinhos não decide (CEG 016616 e Wetzel 011991, conferência T2). Constantes da conferência T1 (versionado/audits/conferencia_20261209/pc/parte_t1). marketdata/live/tesouraria_prova.py.",
+ "faixa_grandeza": [0.2, 5.0],
+ "janela_dias": 366,
+ "anos_preco": 5,
+ "folga_preco": 3,
+ "igual_emitidas": 0.005,
+ "janela_balanco_fre_dias": 183
+}

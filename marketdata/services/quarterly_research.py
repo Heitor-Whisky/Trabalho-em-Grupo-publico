@@ -85,17 +85,32 @@ def restated_fields(record, engine):
             "result_available_from": max(dates) if dates and record.get("value") is not None else None}
 
 
-def drop_superseded_warmup(rows, cutoff, start):
+def drop_superseded_warmup(rows, cutoff, start, contradicted_zero_rules=()):
     """Rows of periods before ``start`` are history only until superseded.
 
     Once a document of the observation window (known at the cutoff) publishes
     the same account window, the warm-up row leaves the history: it neither
     competes as a candidate nor creates a restatement signal against it.
+    With the stage key contradicted_zero_comparative_rules, a later row that a control rule with one of those prefixes marked at the cutoff
+    (a comparative zero contradicted by its own period) does not supersede anything: the warm-up row is that own period (review of PR 107,
+    proof E9j: the zeroed DFP 2011 of 020540 took the DFP 2010 out of the history before the key could act).
     """
     if not start:
         return rows
     window = lambda r: (r["statement_type"], r["account_code"], r["consolidated"], r.get("start_date"), r["end_date"])
-    later = {window(r) for r in rows if r["reference_date"] >= start and r.get("filing_date") and cutoff and r["filing_date"] <= cutoff}
+    prefixes = tuple(contradicted_zero_rules or ())
+
+    def marked(r):
+        if not prefixes:
+            return False
+        if r.get("treatment_timeline"):
+            from marketdata.services.accounting_controls import AccountingControls
+            r = AccountingControls.at_cutoff([r], cutoff)[0]
+        ids = r.get("applied_rule_ids") or []
+        return (r.get("quality_status") == "documented_window_not_reported" and len(ids) > 0
+                and all(str(i).startswith(prefixes) for i in ids))
+    later = {window(r) for r in rows if r["reference_date"] >= start and r.get("filing_date") and cutoff and r["filing_date"] <= cutoff
+             and not marked(r)}
     return [r for r in rows if r["reference_date"] >= start or window(r) not in later]
 
 
@@ -345,8 +360,9 @@ class QuarterlyResearch:
         # Continuity is a cross-document hypothesis, never a change of regime.
         allow_fallback = self.cfg.get('allow_individual_fallback', False)
         def factory(rows, docs, obs):
-            rows = drop_superseded_warmup(rows, obs.get("filing_date"), self.cfg.get("observation_start"))
-            return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None), method_invariant=self.cfg.get("method_invariant_cash_flow_totals", False))
+            rows = drop_superseded_warmup(rows, obs.get("filing_date"), self.cfg.get("observation_start"),
+                                          self.cfg.get("contradicted_zero_comparative_rules") or ())
+            return KnowledgeQuarters(rows, docs, obs, self.cfg.get("consolidated", True), self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks], self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy, allow_individual_fallback=allow_fallback, scope_policy=getattr(self,'scope_policy',None), method_invariant=self.cfg.get("method_invariant_cash_flow_totals", False), contradicted_zero_rules=self.cfg.get("contradicted_zero_comparative_rules") or ())
         engine = factory(rows, docs, obs)
         end = obs["reference_date"]
         self._scope_transition_context = (rows, docs, breaks)  # v14 prior_year_balance_after_scope_transition
@@ -425,7 +441,8 @@ class QuarterlyResearch:
         admitted = [r for r in rows if r.get("reference_date") and r["reference_date"] <= obs["reference_date"]]
         individual = KnowledgeQuarters(admitted, docs, obs, False, self.cfg.get("tolerance_brl", "0.01"), [b["date"] for b in breaks],
                                        self.cfg.get("precision_evidence", {}), self.documentary_evidence, self.comparability_policy,
-                                       allow_individual_fallback=False, scope_policy=None)
+                                       allow_individual_fallback=False, scope_policy=None,
+                                       contradicted_zero_rules=self.cfg.get("contradicted_zero_comparative_rules") or ())
         ind = individual.quarter(mapping, prior_end)
         if ind.value is None or ind.reasons:
             return None

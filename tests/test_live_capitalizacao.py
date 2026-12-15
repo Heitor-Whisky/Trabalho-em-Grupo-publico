@@ -574,6 +574,9 @@ CONFERENCIA_E7 = "conferencia_e7_20261213"  # Kroton 2012-09 (E7, 13/12/2026)
 CONFERENCIA_E8 = "conferencia_e8_20261213"  # Fiação São José e Veste (E8, 13/12/2026)
 CONFERENCIA_E6 = "conferencia_e6_20261213"  # provas soltas de quantidade (E6, 13/12/2026)
 CONFERENCIA_E6B = "conferencia_e6b_20261213"  # entrega das ações novas da Lupatech, CEEE-D e Bombril (E6b, 14/12/2026)
+CONFERENCIA_GOL = "conferencia_gol_20261214"  # GOL: ON a 1/35 da PN (estatuto) e aumento de 2025 (14/12/2026)
+CONFERENCIA_E6E = "conferencia_e6e_20261214"  # GOL: ON e PN do documento de 2015-03 a 2016-03 (E6e e E6f, 14/12/2026)
+CONFERENCIA_E5D = "conferencia_e5d_20261214"  # tesouraria: 6 documentos com posição superada (E5d, 14/12/2026)
 CONFERENCIA_Q2_PASTA = ROOT / "versionado/audits/conferencia_20261209/pc/parte_q2/todos"
 
 
@@ -581,8 +584,13 @@ def _regras_ate(pasta: Path, camadas) -> Path:
     """Uma cópia da pasta de regras com o registro do erro provado restrito às camadas dadas. As linhas da curadoria do mês novo trazem como antes
     o me_documental da rodada real do FF3 2.24 (que não está aqui): os testes com a base fabricada da origem de 03/12 não podem depender delas."""
     pasta.mkdir(parents=True, exist_ok=True)
-    for n in ("regras.json", "conferidos.json", cap.ESTRUTURAIS, cap.ERRO_PROVADO_FONTES):
+    for n in ("regras.json", "conferidos.json", cap.ERRO_PROVADO_FONTES):
         (pasta / n).write_bytes((REGRAS / n).read_bytes())
+    # a origem de 03/12 e a linha-base da v15.3 já trazem a camada v12.3 (a ON da GOL a 1/35 da PN desde 2016-04): a regra de direitos econômicos
+    # de estruturais.json, feita para a linha-base bruta do FF3, dividiria a ON de novo (ver o teste da GOL contra a v15 sobre a saída bruta de 16/10)
+    est = json.loads((REGRAS / cap.ESTRUTURAIS).read_text("utf8"))
+    est["regras"] = [e for e in est["regras"] if e["regra"]["tipo"] != "direitos_economicos"]
+    (pasta / cap.ESTRUTURAIS).write_text(json.dumps(est, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     (pasta / cap.ERRO_PROVADO).write_text(reg.filter(pl.col("camada").is_in(list(camadas))).write_csv(), encoding="utf8", newline="")
     datas = pl.read_csv(REGRAS / cap.ERRO_PROVADO_DATAS, infer_schema_length=0)
@@ -606,7 +614,7 @@ def test_o_registro_do_erro_provado_e_a_copia_das_camadas_com_sha256_conferido(t
                                                                                    CONFERENCIA_P3C, CONFERENCIA_P4B, CONFERENCIA_P7, CONFERENCIA_P8, CONFERENCIA_P12B,
                                                                                    CONFERENCIA_P14, CONFERENCIA_P16, CONFERENCIA_P18, CONFERENCIA_T1, CONFERENCIA_Q1, CONFERENCIA_T2,
                                                                                    CONFERENCIA_Q2, CONFERENCIA_E7, CONFERENCIA_E8, CONFERENCIA_E6,
-                                                                                   CONFERENCIA_E6B]
+                                                                                   CONFERENCIA_E6B, CONFERENCIA_GOL, CONFERENCIA_E6E, CONFERENCIA_E5D]
     # cada camada bate com as colunas de registro da tabela de origem (o antes e o depois de cada correção)
     origem = pl.read_parquet(ORIGEM)
     for camada, antes in (("correcao_v17", "me_documental_antes_v17"), ("correcao_bloco8", "me_documental_antes_bloco8"),
@@ -702,7 +710,7 @@ def test_sha256_dados_de_insumo_que_nao_se_normaliza_fica_null_com_causa(tmp_pat
 def test_as_linhas_da_curadoria_do_mes_novo_tem_documento_sha256_e_valor():
     reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0)
     cur = reg.filter(pl.col("camada") == CURADORIA_MES_NOVO)
-    assert cur.height == 6 and reg.height == 1008  # + 17 da E6b (entrega das ações novas, 14/12/2026); + 87 da E6 e − 1 da CVC 2021-08 (regra da entrega, 13/12/2026); + 74 da E8 (São José e Veste, 13/12/2026); + 1 da Kroton 2012-09 (E7, 13/12/2026); + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2); + 128 do caso inverso (Q2, 12/12/2026)
+    assert cur.height == 6 and reg.height == 1062  # + 36 da E5d (posição superada em 6 documentos de tesouraria, 14/12/2026); + 17 da GOL (13 do desdobro de 2015 e 4 de 2025-07 a 2025-10) e 1 da Bombril 2020-04 (E6d, 14/12/2026); + 17 da E6b (entrega das ações novas, 14/12/2026); + 87 da E6 e − 1 da CVC 2021-08 (regra da entrega, 13/12/2026); + 74 da E8 (São José e Veste, 13/12/2026); + 1 da Kroton 2012-09 (E7, 13/12/2026); + 6 da Renova, 4 da regra A e 4 da 008605 (conferência Q1, 11/12/2026); + 227 da tesouraria (T2); + 128 do caso inverso (Q2, 12/12/2026)
     assert sorted(cur.select("company_id", "ano_mes").rows()) == [
         ("BR_CVM_016101", "2026-10"), ("BR_CVM_020478", "2026-11"), ("BR_CVM_023574", "2026-10"), ("BR_CVM_023574", "2026-11"),
         ("BR_CVM_025534", "2026-10"), ("BR_CVM_027650", "2026-11")]
@@ -738,7 +746,7 @@ def test_o_registro_recusa_valor_sem_documento():
 
 def test_estruturais_exigem_documento_sha256_e_motivo():
     est = cap.ler_estruturais(REGRAS)
-    assert [e["company_id"] for e in est["regras"]] == ["BR_CVM_014664"] and [e["company_id"] for e in est["pendentes"]] == ["BR_CVM_021148"]
+    assert [e["company_id"] for e in est["regras"]] == ["BR_CVM_014664", "BR_CVM_019569"] and [e["company_id"] for e in est["pendentes"]] == ["BR_CVM_021148"]
     with pytest.raises(SystemExit, match="sem documento, sha256 ou motivo"):
         cap.validar_estruturais(est | {"regras": [SCHULZ | {"sha256": "x"}]})
     with pytest.raises(SystemExit, match="mais de uma entrada"):
@@ -1489,6 +1497,26 @@ def test_as_regras_de_unit_e_de_direitos_economicos_reproduzem_as_camadas_v12_3_
     assert set(fix.join(feitas.select(k), on=k, how="anti")["@correcao"]) <= {"estrutural:NA:unit_sem_preco"}
 
 
+def test_a_regra_da_gol_no_registro_reproduz_a_v12_3_sobre_a_saida_bruta_e_o_erro_provado_cobre_o_resto():
+    """GOL (14/12/2026, cartão "Fração do estatuto"): a ON sem pregão próprio vale PN/35 desde o estatuto de 23/03/2015. Sobre a saída bruta do FF3 de
+    16/10, com as 17 linhas do erro provado da GOL fora (13 de 2015-03 a 2016-03, com a ON de antes do desdobramento na linha, e 4 de 2025-07 a 2025-10), a regra
+    muda só 2016-04 a 2026-05, igual à v15 (que tem a camada v12.3) em todos os meses."""
+    est = cap.ler_estruturais(REGRAS)
+    gol = [e for e in est["regras"] if e["company_id"] == "BR_CVM_019569"]
+    assert len(gol) == 1 and gol[0]["regra"] == REGRAS_V12["BR_CVM_019569"] and gol[0]["entrega"] == "2015-03-23"
+    reg = pl.read_csv(REGRAS / cap.ERRO_PROVADO, infer_schema_length=0).filter(pl.col("company_id") == "BR_CVM_019569")
+    assert dict(reg.group_by("camada").len().iter_rows()) == {CONFERENCIA_GOL: 4, CONFERENCIA_E6E: 13}
+    # 2015-03 a 2016-03: ON e PN em circulação do documento (E6f), com as PN novas desde a homologação de 04/09/2015 (+23% a partir de 2015-09)
+    e6e = reg.filter(pl.col("camada") == CONFERENCIA_E6E).with_columns((pl.col("depois").cast(pl.Float64) / pl.col("antes").cast(pl.Float64) - 1).alias("v"))
+    assert (e6e["ano_mes"].min(), e6e["ano_mes"].max()) == ("2015-03", "2016-03") and e6e.filter(pl.col("ano_mes") >= "2015-09")["v"].min() > 0.22
+    fix, _ = cap.estruturais_base_inteira(pl.read_parquet(SAIDA_FF3_20261016), {"regras": gol, "pendentes": []}, set(reg.select("company_id", "ano_mes").iter_rows()))
+    fix = fix.filter(pl.col("company_id") == "BR_CVM_019569")
+    assert fix.height == 118 and (fix["ano_mes"].min(), fix["ano_mes"].max()) == ("2016-04", "2026-05")
+    v15 = pl.read_parquet(TABELA_V15).filter((pl.col("finalidade") == "mensal") & (pl.col("company_id") == "BR_CVM_019569")).select("ano_mes", pl.col("me_documental").alias("v15"))
+    j = fix.join(v15, on="ano_mes")
+    assert j.height == 118 and ((j["@depois"] - j["v15"]).abs() <= 1e-9 * j["v15"].abs()).all()
+
+
 def test_direitos_economicos_param_se_a_classe_ganha_preco_proprio_e_terminam_no_fim():
     linha = dict(q_ON=10.0, q_PN=1.0, p_PN=35.0, estimada_ON=True, me_ON=350.0, me_PN=35.0)
     e = {"company_id": CID, "documento": "x", "sha256": "a" * 64, "motivo": "m", "entrega": "2020-01-01", "fim": "2026-09-15",
@@ -1789,11 +1817,11 @@ def test_controle_da_tesouraria_acha_os_documentos_da_triagem_e_para_nos_nao_con
     r2 = cap.conferir_tesouraria_escala(base, reg, conferidos)
     assert r2.height == sus.height and dict(r2.group_by("resolvida_por").len().iter_rows()) == {
         f"erro_provado:{TRIAGEM_20A50}": 11, "erro_provado:correcao_auditoria": 1, "erro_provado:unica_A": 1, f"erro_provado:{CONFERENCIA_T1}": 17,
-        f"erro_provado:{CONFERENCIA_T2}": 225, cap.TESOURARIA_CONFERIDA: 427}
+        f"erro_provado:{CONFERENCIA_T2}": 225, f"erro_provado:{CONFERENCIA_E5D}": 36, cap.TESOURARIA_CONFERIDA: 391}
     # o estado depois da T1, antes da T2: sem as 227 linhas da T2 e sem os 19 documentos que ela conferiu
     prop_t2 = {(e["company_id"], e["documento"]) for e in json.loads((CONFERENCIA_T2_PASTA / "tesouraria_conferida_proposta_t2.json").read_text("utf8"))[
         cap.TESOURARIA_CONFERIDA]}
-    reg = reg.filter(pl.col("camada") != CONFERENCIA_T2)
+    reg = reg.filter(~pl.col("camada").is_in([CONFERENCIA_T2, CONFERENCIA_E5D]))  # a E5d (14/12/2026) vem depois da T2
     conferidos = conferidos | {cap.TESOURARIA_CONFERIDA: [e for e in conferidos[cap.TESOURARIA_CONFERIDA]
                                                            if (e["company_id"], e["documento"]) not in prop_t2]}
     with pytest.raises(cap.TesourariaEscalaSuspeita) as e:

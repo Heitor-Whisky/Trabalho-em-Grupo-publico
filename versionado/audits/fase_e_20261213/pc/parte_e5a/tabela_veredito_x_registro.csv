@@ -1,0 +1,9 @@
+veredito,registro_master,linhas_v15_3,linhas_v2_24_bruta,documentos,pares_doc_classe
+certa,certa,322,326,92,92
+certa,outra_causa:posicao_superada,3,3,1,1
+escala_trocada,escala_trocada,15,15,4,4
+escala_trocada,outra_causa:posicao_superada,11,11,1,1
+outra_causa,outra_causa:tesouraria_igual_as_emitidas,97,97,3,3
+sem_prova,certa,105,107,19,19
+sem_prova,escala_trocada,95,96,33,33
+sem_prova,fora_do_registro,21,21,7,7

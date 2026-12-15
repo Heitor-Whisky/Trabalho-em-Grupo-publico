@@ -1,0 +1,63 @@
+company_id,documento,classe,ano_mes,tipo,veredito,causa,detalhe,linhas_v15_3,linhas_v2_24_bruta,erro_provado_registro,meses_no_erro_provado,conferida,registro
+BR_CVM_002437,129797,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,3,3,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,131880,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,4,4,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,134729,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,2,2,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,136783,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,2,2,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,140307,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,1,1,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,141372,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,3,3,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,142618,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,4,4,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,145424,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,2,2,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,147690,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,3,3,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,150691,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,3,3,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,152697,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,2,2,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,160191,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,3,3,,,true,certa (tesouraria_conferida)
+BR_CVM_002437,161996,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,0,1,,,true,certa (tesouraria_conferida)
+BR_CVM_009512,137205,PN,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,,,true,certa (tesouraria_conferida)
+BR_CVM_011991,101036,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_011991,101036,PN,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_011991,104051,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_011991,104051,PN,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_011991,107588,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_011991,107588,PN,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_011991,109735,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_011991,109735,PN,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_011991,94067,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_011991,94067,PN,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_011991,96545,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_011991,96545,PN,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_011991,98614,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_011991,98614,PN,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_016616,102427,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_016616,104414,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,107979,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,110090,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,111920,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,115093,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,119710,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,121849,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_016616,123872,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_016616,126621,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,130232,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,132492,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_016616,134556,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_016616,137494,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,140864,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,142800,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_016616,145237,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_016616,147639,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,151218,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,153264,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_016616,155814,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_016616,157500,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,160771,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,3,3,escala_trocada,3,,escala_trocada
+BR_CVM_016616,162677,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,0,1,escala_trocada,1,,escala_trocada
+BR_CVM_016616,98527,ON,,documento,sem_prova,sem_evidencia: balanco: sem_conta; fre: sem_fre,,4,4,escala_trocada,4,,escala_trocada
+BR_CVM_019100,44808,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_observacao_decisiva,,62,62,,,true,certa (tesouraria_conferida)
+BR_CVM_021393,16548,ON,,documento,outra_causa,tesouraria_igual_as_emitidas,,5,5,outra_causa:tesouraria_igual_as_emitidas,5,,outra_causa:tesouraria_igual_as_emitidas
+BR_CVM_021393,21435,ON,,documento,outra_causa,tesouraria_igual_as_emitidas,,13,13,outra_causa:tesouraria_igual_as_emitidas,13,,outra_causa:tesouraria_igual_as_emitidas
+BR_CVM_021393,31876,ON,,documento,outra_causa,tesouraria_igual_as_emitidas,,79,79,outra_causa:tesouraria_igual_as_emitidas,79,,outra_causa:tesouraria_igual_as_emitidas
+BR_CVM_022055,146030,ON,,documento,sem_prova,sem_evidencia: balanco: nenhum; fre: sem_fre,,2,2,escala_trocada,2,,escala_trocada
+BR_CVM_027910,155642,PN,,documento,sem_prova,sem_evidencia: balanco: nenhum; fre: sem_fre,,2,2,,,true,certa (tesouraria_conferida)
+BR_CVM_027910,157669,PN,,documento,sem_prova,sem_evidencia: balanco: nenhum; fre: sem_fre,,3,3,,,true,certa (tesouraria_conferida)
+BR_CVM_027910,160730,PN,,documento,sem_prova,sem_evidencia: balanco: nenhum; fre: sem_fre,,3,3,,,true,certa (tesouraria_conferida)
+BR_CVM_027910,162510,PN,,documento,sem_prova,sem_evidencia: balanco: ambos; fre: sem_fre,,0,1,,,true,certa (tesouraria_conferida)

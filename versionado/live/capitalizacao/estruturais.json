@@ -1,16 +1,41 @@
 {
- "id": "estruturais_20261207",
- "data": "2026-12-07",
+ "id": "estruturais_20261214",
+ "data": "2026-12-14",
  "decisao": "Correções de estrutura nos meses novos (decisão D3 da pendência 0o, opção i, aprovada pelo pesquisador em 07/12/2026): a regra vale nos meses novos enquanto o documento mais recente entregue até a data, o que a linha lê, mostrar a mesma estrutura; se ele contradisser, a execução para e o caso vai à curadoria. A companhia pendente fica NA com causa até a triagem.",
- "nota": "regras: classe_a_somar soma ao me_documental a quantidade da coluna_quantidade vezes o preço da coluna_preco; a estrutura é a mesma quando a coluna_quantidade tem quantidade e as colunas_fora_da_soma estão zeradas. escala_classe multiplica a classe pelo fator enquanto a quantidade lida for a quantidade_lida. Ficam fora, sem documento com sha256 ou por não valerem em mês novo: as 127 linhas da v15.3 (escala da classe em 11 companhias, cada uma com o fim no documento que já traz a escala certa; o CSV da v15.3 cita os documentos pelo número, sem sha256).",
+ "nota": "regras: classe_a_somar soma ao me_documental a quantidade da coluna_quantidade vezes o preço da coluna_preco; a estrutura é a mesma quando a coluna_quantidade tem quantidade e as colunas_fora_da_soma estão zeradas. escala_classe multiplica a classe pelo fator enquanto a quantidade lida for a quantidade_lida. Ficam fora, sem documento com sha256 ou por não valerem em mês novo: as 127 linhas da v15.3 (escala da classe em 11 companhias, cada uma com o fim no documento que já traz a escala certa; o CSV da v15.3 cita os documentos pelo número, sem sha256). direitos_economicos (GOL, 14/12/2026, cartão \"Fração do estatuto\": classe sem pregão próprio cujos direitos econômicos o estatuto fixa como fração de outra vale o preço da outra vezes a fração) entra com o estatuto de 23/03/2015; os meses de 2015-03 a 2016-03, com a quantidade de ON de antes do desdobramento, e de 2025-07 a 2025-10 ficam com o erro provado (camada conferencia_gol_20261214), que vence a estrutura.",
  "regras": [
   {
    "company_id": "BR_CVM_014664",
    "entrega": "2013-04-04",
-   "regra": {"tipo": "classe_a_somar", "coluna_quantidade": "classe_pn_fora_do_conjunto", "coluna_preco": "p_PN", "colunas_fora_da_soma": ["q_PN", "q_PNA", "q_PNB", "q_PNC", "q_PND"]},
+   "regra": {
+    "tipo": "classe_a_somar",
+    "coluna_quantidade": "classe_pn_fora_do_conjunto",
+    "coluna_preco": "p_PN",
+    "colunas_fora_da_soma": [
+     "q_PN",
+     "q_PNA",
+     "q_PNB",
+     "q_PNC",
+     "q_PND"
+    ]
+   },
    "documento": "FRE 25917 v4, entregue em 04/04/2013 (data/audits/v17_20261030/curadoria/capitalizacao/fontes/schulz/25917.zip) | ITR 2T26, ID 160644, entregue em 13/08/2026 (data/raw/safras/20261124/itr/itr_cia_aberta_2026.zip)",
    "sha256": "71ec545cc0b59b54f23f0b2b36e7014ed155ffbdc393135cc5680caca94bd781 | bc09a9809f77bb66966d0ceff22dda1abde87e2f84bfdb668adc44146cf8da14",
    "motivo": "classe_pn_fora_da_soma: o FRE registra a PN da Schulz como código 21, 'Preferencial Classe U', que o FF3 põe em classe_pn_fora_do_conjunto e deixa fora da soma (q_PN e q_PNA a q_PND zerados). A v17 somou a PN em 48 meses de 2013-06 a 2026-06 (correcao_v17) e o Bloco 8 em 2026-09 (correcao_bloco8, ITR 2T26: 152.689.623 ON e 203.864.596 PN); a ON sem preço usa o da PN, convenção do FF3. Em mês novo, soma classe_pn_fora_do_conjunto vezes p_PN."
+  },
+  {
+   "company_id": "BR_CVM_019569",
+   "entrega": "2015-03-23",
+   "regra": {
+    "tipo": "direitos_economicos",
+    "classe": "ON",
+    "classe_do_preco": "PN",
+    "numerador": 1,
+    "denominador": 35
+   },
+   "documento": "Estatuto Social consolidado aprovado na AGE de 23/03/2015, art. 5º, §3º, alíneas (a) a (d), e §7º (IPE 460568, categoria Estatuto Social, entregue em 2015-03-23); https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=460568&numSequencia=3315&numVersao=1 | Ata da AGE de 23/03/2015: desdobramento das 143.858.204 ON em 35 para 1 (5.035.037.140 ON) e reforma do estatuto (IPE 460478, entregue em 2015-03-23); https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=460478&numSequencia=3225&numVersao=1 | Estatuto Social da AGE de 30/05/2025, art. 5º, §3º, alínea c (IPE 1385204): a mesma razão vigente em 2025; https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1385204&numSequencia=909916&numVersao=1",
+   "sha256": "22321fce4898942188953df899236b01f54e7e0ea6f4d2d601bdb0e5a6d4cde9 | dc5673a06207839c22b32427ba7f3d764406fb978dfcb9a610cbdad95bc2e31d | 88a181acbc7e1baa8e7896350d07d095931b6677991221d328470cbd0b91be63",
+   "motivo": "direitos_economicos (decisão do pesquisador de 14/12/2026, cartão \"Fração do estatuto\"): a ON da GOL não tem pregão próprio (nenhum negócio de GOLL3 no lote padrão nem no fracionário da COTAHIST de 2009 a 03/2026) e o estatuto fixa os direitos econômicos da PN em 35 vezes os da ON desde a AGE de 23/03/2015 (desdobramento das ON de 1 para 35: dividendos, reembolso, tag along e conversão 35 ON para 1 PN); a ON vale o preço da PN vezes 1/35. A regra já era a da camada correcao_v12_3 (122 linhas de 2016-04 a 2026-05, documento 55394); o estatuto de 30/05/2025 mantém a razão."
   }
  ],
  "pendentes": [

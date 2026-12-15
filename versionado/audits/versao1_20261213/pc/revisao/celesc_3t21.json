@@ -1,0 +1,378 @@
+{
+ "versoes": [
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "company_id": "BR_CVM_002461",
+   "document_type": "ITR",
+   "reference_date": "2021-09-30",
+   "filing_version": 1,
+   "filing_date": "2021-11-12",
+   "na_pit": false
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "company_id": "BR_CVM_002461",
+   "document_type": "ITR",
+   "reference_date": "2021-09-30",
+   "filing_version": 2,
+   "filing_date": "2022-03-10",
+   "na_pit": true
+  }
+ ],
+ "substituidas_antes_da_formacao": [],
+ "trimestre_provado_errado": [
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.01",
+   "quarter": 6127115000.0,
+   "year_to_date": 8538236000.0,
+   "previous_year_to_date": 4934811000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 3603425000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.01.01",
+   "quarter": 4900756000.0,
+   "year_to_date": 7019586000.0,
+   "previous_year_to_date": 4339230000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 2680356000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.01.02",
+   "quarter": 357005000.0,
+   "year_to_date": 497884000.0,
+   "previous_year_to_date": 277327000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 220557000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.01.03",
+   "quarter": 859595000.0,
+   "year_to_date": 1007293000.0,
+   "previous_year_to_date": 310429000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 696864000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.01.04",
+   "quarter": 9759000.0,
+   "year_to_date": 13473000.0,
+   "previous_year_to_date": 7825000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 5648000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.02",
+   "quarter": -5410102000.0,
+   "year_to_date": -7549157000.0,
+   "previous_year_to_date": -4302857000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -3246300000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.02.01",
+   "quarter": -4702447000.0,
+   "year_to_date": -6522253000.0,
+   "previous_year_to_date": -3680938000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -2841315000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.02.02",
+   "quarter": 8143000.0,
+   "year_to_date": 5003000.0,
+   "previous_year_to_date": -6022000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 11025000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.02.03",
+   "quarter": -358793000.0,
+   "year_to_date": -534023000.0,
+   "previous_year_to_date": -338570000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -195453000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.02.04",
+   "quarter": -357005000.0,
+   "year_to_date": -497884000.0,
+   "previous_year_to_date": -277327000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -220557000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.03",
+   "quarter": 717013000.0,
+   "year_to_date": 989079000.0,
+   "previous_year_to_date": 631954000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 357125000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.04",
+   "quarter": -215087000.0,
+   "year_to_date": -328369000.0,
+   "previous_year_to_date": -208833000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -119536000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.04.01",
+   "quarter": -98165000.0,
+   "year_to_date": -163670000.0,
+   "previous_year_to_date": -105968000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -57702000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.04.02",
+   "quarter": -158695000.0,
+   "year_to_date": -243751000.0,
+   "previous_year_to_date": -157984000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -85767000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.04.04",
+   "quarter": -23239000.0,
+   "year_to_date": 0.0,
+   "previous_year_to_date": 0.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 0.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.04.05",
+   "quarter": 17334000.0,
+   "year_to_date": 17334000.0,
+   "previous_year_to_date": 23239000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -5905000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.04.06",
+   "quarter": 47678000.0,
+   "year_to_date": 61718000.0,
+   "previous_year_to_date": 31880000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 29838000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.05",
+   "quarter": 501926000.0,
+   "year_to_date": 660710000.0,
+   "previous_year_to_date": 423121000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 237589000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.06",
+   "quarter": 29053000.0,
+   "year_to_date": 53742000.0,
+   "previous_year_to_date": 33906000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 19836000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.06.01",
+   "quarter": 125238000.0,
+   "year_to_date": 201464000.0,
+   "previous_year_to_date": 130934000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 70530000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.06.02",
+   "quarter": -96185000.0,
+   "year_to_date": -147722000.0,
+   "previous_year_to_date": -97028000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -50694000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.07",
+   "quarter": 530979000.0,
+   "year_to_date": 714452000.0,
+   "previous_year_to_date": 457027000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 257425000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.08",
+   "quarter": -187590000.0,
+   "year_to_date": -239553000.0,
+   "previous_year_to_date": -157721000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -81832000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.08.01",
+   "quarter": -92585000.0,
+   "year_to_date": -146931000.0,
+   "previous_year_to_date": -137859000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -9072000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.08.02",
+   "quarter": -95005000.0,
+   "year_to_date": -92622000.0,
+   "previous_year_to_date": -19862000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": -72760000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.09",
+   "quarter": 343389000.0,
+   "year_to_date": 474899000.0,
+   "previous_year_to_date": 299306000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 175593000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.11",
+   "quarter": 343389000.0,
+   "year_to_date": 474899000.0,
+   "previous_year_to_date": 299306000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 175593000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.11.01",
+   "quarter": 374747000.0,
+   "year_to_date": 474899000.0,
+   "previous_year_to_date": 299306000.0,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 175593000.0
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.99.01.01",
+   "quarter": 9167.9,
+   "year_to_date": 11618.0,
+   "previous_year_to_date": 7322.3,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 4295.7
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.99.01.02",
+   "quarter": 10084.7,
+   "year_to_date": 12779.8,
+   "previous_year_to_date": 8054.5,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 4725.3
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.99.02.01",
+   "quarter": 9167.9,
+   "year_to_date": 11618.0,
+   "previous_year_to_date": 7322.3,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 4295.7
+  },
+  {
+   "document_key": "BR_CVM_002461|ITR|2021-09-30|1|110029",
+   "successor": "BR_CVM_002461|ITR|2021-09-30|2|112433",
+   "consolidated": true,
+   "account_code": "3.99.02.02",
+   "quarter": 10084.7,
+   "year_to_date": 12779.8,
+   "previous_year_to_date": 8054.5,
+   "previous_document": "BR_CVM_002461|ITR|2021-06-30|1|107333",
+   "successor_quarter": 4725.3
+  }
+ ],
+ "linhas_de_resultado_lidas": 1358
+}
