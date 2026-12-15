@@ -1,0 +1,946 @@
+{
+ "A": [
+  {
+   "id_rad": "39913",
+   "versao": "5",
+   "entrega": "2014-07-25",
+   "zip_sha256": "137b791a2b9e73b3a95391b45abcbe7f673310adea1b8ba668ce83ac02e66c52",
+   "trechos": {
+    "capital": {
+     "arquivo": "006173201401010205.fre__CapitalSocial.xml",
+     "sha256": "cc76cfc8614c0a2d5d1ec7a058ba5801c9a8b8e43a57bd99550d5c928a695b11",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2011-07-01T00:00:00",
+       "QuantidadeAcoesOrdinarias": "47137539",
+       "QuantidadeAcoesPreferenciais": "94275078"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2011-07-01T00:00:00",
+       "QuantidadeAcoesOrdinarias": "47137539",
+       "QuantidadeAcoesPreferenciais": "94275078"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2011-07-01T00:00:00",
+       "QuantidadeAcoesOrdinarias": "47137539",
+       "QuantidadeAcoesPreferenciais": "94275078"
+      },
+      {
+       "CodigoTipoCapital": "4",
+       "DataAutorizacaoCapital": "2011-07-01T00:00:00",
+       "QuantidadeAcoesOrdinarias": "51851293",
+       "QuantidadeAcoesPreferenciais": "103702585"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "006173201401010205.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "e8f5cf11dba78d22a2444e1db5efcaf2ae6232f84f5cc20db3b96e71ac886f85",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "006173201401010205.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "9f35d5975e2b91528a223fe16112f709284782575c9136619f5b9ff45d692eeb",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "2827206",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "2827206",
+       "QuantidadeFisicaSaldoFinal": "0"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "9608901",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "9608901",
+       "QuantidadeFisicaSaldoFinal": "0"
+      },
+      {
+       "DataFimExercicioSocial": "2012-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "2827206",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2827206"
+      },
+      {
+       "DataFimExercicioSocial": "2012-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "9608901",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "9608901"
+      },
+      {
+       "DataFimExercicioSocial": "2011-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "9608901",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "9608901"
+      },
+      {
+       "DataFimExercicioSocial": "2011-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "2827206",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2827206"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id_rad": "43483",
+   "versao": "13",
+   "entrega": "2015-01-14",
+   "zip_sha256": "709467502fd8c2276d713cb53048455e3eb38493a2d74e0d9f69fa6efc7bd48f",
+   "trechos": {
+    "capital": {
+     "arquivo": "006173201401010213.fre__CapitalSocial.xml",
+     "sha256": "bb891d31ca207c67139ac4aa873e640e1e1758c7076ed1e7060e14ef15c9113a",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2014-08-20T00:00:00",
+       "QuantidadeAcoesOrdinarias": "92832547",
+       "QuantidadeAcoesPreferenciais": "84751880"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2014-08-20T00:00:00",
+       "QuantidadeAcoesOrdinarias": "92832547",
+       "QuantidadeAcoesPreferenciais": "84751880"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2014-08-20T00:00:00",
+       "QuantidadeAcoesOrdinarias": "92832547",
+       "QuantidadeAcoesPreferenciais": "84751880"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "006173201401010213.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "91dca03e719f59e0ed6d7c2a8d1e009cc22cccc8a555dfed99df20347ff65983",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "006173201401010213.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "7e2b8af784fa7d5274948ff70372950a297f8af0310dab0b01432c36fb2503d9",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "9608901",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "9608901"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "2827206",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2827206"
+      },
+      {
+       "DataFimExercicioSocial": "2012-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "2827206",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2827206"
+      },
+      {
+       "DataFimExercicioSocial": "2012-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "9608901",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "9608901"
+      },
+      {
+       "DataFimExercicioSocial": "2011-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "9608901",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "9608901"
+      },
+      {
+       "DataFimExercicioSocial": "2011-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "2827206",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2827206"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id_rad": "45306",
+   "versao": "17",
+   "entrega": "2015-03-26",
+   "zip_sha256": "5a7dfc44371d72431db4bed4ec4ecc77e78ade74c94c23101e32be8d64d59c1a",
+   "trechos": {
+    "capital": {
+     "arquivo": "006173201401010217.fre__CapitalSocial.xml",
+     "sha256": "6ec026d7a9302be12af994daea09cc9dad7b3f7e065fae15864b7be44f83672c",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2014-12-19T00:00:00",
+       "QuantidadeAcoesOrdinarias": "8439322",
+       "QuantidadeAcoesPreferenciais": "7704716"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2014-12-19T00:00:00",
+       "QuantidadeAcoesOrdinarias": "8439322",
+       "QuantidadeAcoesPreferenciais": "7704716"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2014-12-19T00:00:00",
+       "QuantidadeAcoesOrdinarias": "8439322",
+       "QuantidadeAcoesPreferenciais": "7704716"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "006173201401010217.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "592e809ccfbb295ec16c3a05138f3f4f917e7bca2418d3d574a2416d88a43aa8",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "006173201401010217.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "d226a4e6bf6febba57c32d064a11b05e7554131296e660c269ba5f3443090869",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "9608901",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "9608901"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "2827206",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2827206"
+      },
+      {
+       "DataFimExercicioSocial": "2012-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "2827206",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2827206"
+      },
+      {
+       "DataFimExercicioSocial": "2012-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "9608901",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "9608901"
+      },
+      {
+       "DataFimExercicioSocial": "2011-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "9608901",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "9608901"
+      },
+      {
+       "DataFimExercicioSocial": "2011-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "2827206",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2827206"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "D": [
+  {
+   "id_rad": "57251",
+   "versao": "1",
+   "entrega": "2016-05-31",
+   "zip_sha256": "887b4fa95122a6ec278c00d6565b837d4980e973e093fd76d13a7b36a592e530",
+   "trechos": {
+    "capital": {
+     "arquivo": "020710201601010801.fre__CapitalSocial.xml",
+     "sha256": "8b01a4acb0cf675063300e5cc35a200f187cc1438cfbfddc705ff82d822f9c83",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2014-04-28T00:00:00",
+       "QuantidadeAcoesOrdinarias": "91711620",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2014-04-28T00:00:00",
+       "QuantidadeAcoesOrdinarias": "91711620",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2014-04-28T00:00:00",
+       "QuantidadeAcoesOrdinarias": "91711620",
+       "QuantidadeAcoesPreferenciais": "0"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "020710201601010801.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "8e986a9228b5ae8763ad8d0b1eb28fa92ea13354a921608ffd1305f2874e6dc9",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "020710201601010801.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "d6d112bc5b2d830b4f6bb8bd4e99ac01a4df9c2b70b1540334f80eb4b5222413",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2015-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "6093861",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "6093861"
+      },
+      {
+       "DataFimExercicioSocial": "2014-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "6093861",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "6093861"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "6093861",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "6093861"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id_rad": "57685",
+   "versao": "3",
+   "entrega": "2016-06-14",
+   "zip_sha256": "3bde751d6ea2c7446355ca40229f25a6a33c52e753fd1990f534dd2b2f5da6aa",
+   "trechos": {
+    "capital": {
+     "arquivo": "020710201601010803.fre__CapitalSocial.xml",
+     "sha256": "fe7aa707dd6365ec1074807e33b0643746434060bdc861872477d9752c9aa5f2",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2014-04-28T00:00:00",
+       "QuantidadeAcoesOrdinarias": "18342324",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2014-04-28T00:00:00",
+       "QuantidadeAcoesOrdinarias": "18342324",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2014-04-28T00:00:00",
+       "QuantidadeAcoesOrdinarias": "18342324",
+       "QuantidadeAcoesPreferenciais": "0"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "020710201601010803.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "33ce019d56d916113eadf3e728106482447bf13a79762f9f69b68bf5279b3d76",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "020710201601010803.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "1fef90d0611e0da35adfc583cc7e8c2ef071997afb5ae3581296a4408e551fa1",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2015-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "1218772",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "1218772"
+      },
+      {
+       "DataFimExercicioSocial": "2014-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "1218772",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "1218772"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "1218772",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "1218772"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "F": [
+  {
+   "id_rad": "29289",
+   "versao": "3",
+   "entrega": "2013-06-11",
+   "zip_sha256": "f35caecfb06e79aa48047c04584c10d9dfb7d8595b2181e5e525aab4a6dd7c78",
+   "trechos": {
+    "capital": {
+     "arquivo": "014460201301010203.fre__CapitalSocial.xml",
+     "sha256": "9c04fa15a5087ad62bd568cfbb6a3c34e82b7ce2cf366469e0f2db2d2f0da074",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2012-05-10T00:00:00",
+       "QuantidadeAcoesOrdinarias": "416658829",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2010-12-14T00:00:00",
+       "QuantidadeAcoesOrdinarias": "423003887",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2010-12-14T00:00:00",
+       "QuantidadeAcoesOrdinarias": "423003887",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2010-12-14T00:00:00",
+       "QuantidadeAcoesOrdinarias": "423003887",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "4",
+       "DataAutorizacaoCapital": "2010-05-13T00:00:00",
+       "QuantidadeAcoesOrdinarias": "750000000",
+       "QuantidadeAcoesPreferenciais": "0"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "014460201301010203.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "8e986a9228b5ae8763ad8d0b1eb28fa92ea13354a921608ffd1305f2874e6dc9",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "014460201301010203.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "0292f3660e93696e5171474e81c8ec2132d5a33484bcb95a800dda5448034490",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2012-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "123362976",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "1438790",
+       "QuantidadeFisicaCancelamento": "6345058",
+       "QuantidadeFisicaSaldoFinal": "115579128"
+      },
+      {
+       "DataFimExercicioSocial": "2011-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "5997",
+       "QuantidadeFisicaAquisicao": "12330300",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "12336297"
+      },
+      {
+       "DataFimExercicioSocial": "2010-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "5997",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "1",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "5996"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "G": [
+  {
+   "id_rad": "57877",
+   "versao": "5",
+   "entrega": "2016-06-28",
+   "zip_sha256": "909498db6601dab6fdf076d0ab3cb3eb37a25d14de203bf7f45a70028ecdbd20",
+   "trechos": {
+    "capital": {
+     "arquivo": "011312201601010805.fre__CapitalSocial.xml",
+     "sha256": "3767fd35d54acd50c19de4ffa21a8cde07e42c54952eadf1c6a5ae9863178553",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2015-10-08T00:00:00",
+       "QuantidadeAcoesOrdinarias": "668033661",
+       "QuantidadeAcoesPreferenciais": "157727241"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2015-10-08T00:00:00",
+       "QuantidadeAcoesOrdinarias": "668033661",
+       "QuantidadeAcoesPreferenciais": "157727241"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2015-10-08T00:00:00",
+       "QuantidadeAcoesOrdinarias": "668033661",
+       "QuantidadeAcoesPreferenciais": "157727241"
+      },
+      {
+       "CodigoTipoCapital": "4",
+       "DataAutorizacaoCapital": "2014-03-27T00:00:00",
+       "QuantidadeAcoesOrdinarias": "668033661",
+       "QuantidadeAcoesPreferenciais": "157727241"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "011312201601010805.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "b14ec5f0c19270ae599551d157fdf373d9448c1daf6214a6a635fd38cd2ac967",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "011312201601010805.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "b988c1c392878b1e870d82207f1548da7c1414869361d58e4f9387b33db9dcc8",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2015-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "8425069",
+       "QuantidadeFisicaAquisicao": "139856935",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "148282004"
+      },
+      {
+       "DataFimExercicioSocial": "2015-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "7280806",
+       "QuantidadeFisicaAquisicao": "94869744",
+       "QuantidadeFisicaAlienacao": "100338795",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "1811755"
+      },
+      {
+       "DataFimExercicioSocial": "2014-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "8425070",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "1",
+       "QuantidadeFisicaSaldoFinal": "8425069"
+      },
+      {
+       "DataFimExercicioSocial": "2014-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "7280807",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "1",
+       "QuantidadeFisicaSaldoFinal": "7280806"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "7280812",
+       "QuantidadeFisicaAquisicao": "94869744",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "6",
+       "QuantidadeFisicaSaldoFinal": "102150550"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "8425077",
+       "QuantidadeFisicaAquisicao": "47434872",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "9",
+       "QuantidadeFisicaSaldoFinal": "55859940"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "H": [
+  {
+   "id_rad": "10174",
+   "versao": "3",
+   "entrega": "2011-07-18",
+   "zip_sha256": "16d90130b3a7d32592f3779b428b369dd0d740dbe2ccf6f4e8f4474618da87b8",
+   "trechos": {
+    "capital": {
+     "arquivo": "020575201101010203.fre__CapitalSocial.xml",
+     "sha256": "eb2dea7e9b7959a3cbb5f2e032b6550ad56d6ffdddeee10f8947dd5b6fa58089",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2011-07-14T00:00:00",
+       "QuantidadeAcoesOrdinarias": "493972715",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2007-01-02T00:00:00",
+       "QuantidadeAcoesOrdinarias": "2567471476",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2007-01-02T00:00:00",
+       "QuantidadeAcoesOrdinarias": "2567471476",
+       "QuantidadeAcoesPreferenciais": "0"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2007-01-02T00:00:00",
+       "QuantidadeAcoesOrdinarias": "2567471476",
+       "QuantidadeAcoesPreferenciais": "0"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "020575201101010203.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "8e986a9228b5ae8763ad8d0b1eb28fa92ea13354a921608ffd1305f2874e6dc9",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "020575201101010203.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "7ae4b8ae707c59ba62f1839c8f20ce555ba3be56aaa4a23a69db177555fcbbad",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2010-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "43990100",
+       "QuantidadeFisicaAquisicao": "44740500",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "88730600"
+      },
+      {
+       "DataFimExercicioSocial": "2009-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "34226200",
+       "QuantidadeFisicaAquisicao": "9763900",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "43990100"
+      },
+      {
+       "DataFimExercicioSocial": "2008-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "34226200",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "34226200"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "I": [
+  {
+   "id_rad": "8657",
+   "versao": "1",
+   "entrega": "2011-05-27",
+   "zip_sha256": "c22e625157e7eee5c59d59c270c8add2a2a128cf37e1d9d17a173eec534ec8ca",
+   "trechos": {
+    "capital": {
+     "arquivo": "014320201101010201.fre__CapitalSocial.xml",
+     "sha256": "3870190b1bf2f284f0ac791a401624bf95b50ca79eceab10259045a326175b30",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2010-09-27T00:00:00",
+       "QuantidadeAcoesOrdinarias": "505260684",
+       "QuantidadeAcoesPreferenciais": "508525506"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "014320201101010201.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "15380c016f53cd2d05ebedc9a162fa06b1f59603e34f45a129fd10914578c61c",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "014320201101010201.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "a0287f041cc90b06bb5271f5f42909c3a746110a5c57371e74c0076f734177f2",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2010-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "1263334",
+       "QuantidadeFisicaAquisicao": "1263327",
+       "QuantidadeFisicaAlienacao": "7",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "2526654"
+      },
+      {
+       "DataFimExercicioSocial": "2010-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "12030178",
+       "QuantidadeFisicaAquisicao": "12030178",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "24060356"
+      },
+      {
+       "DataFimExercicioSocial": "2009-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "1263334",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "1263334"
+      },
+      {
+       "DataFimExercicioSocial": "2009-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "12030178",
+       "QuantidadeFisicaAquisicao": "0",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "12030178"
+      },
+      {
+       "DataFimExercicioSocial": "2008-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "842223",
+       "QuantidadeFisicaAquisicao": "421111",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "1263334"
+      },
+      {
+       "DataFimExercicioSocial": "2008-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "8020119",
+       "QuantidadeFisicaAquisicao": "4010059",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "12030178"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "J": [
+  {
+   "id_rad": "47850",
+   "versao": "1",
+   "entrega": "2015-05-28",
+   "zip_sha256": "db9ae9d240ba7fd376914bb31201c1a5324e86dec322a74fb4e889bae9856c02",
+   "trechos": {
+    "capital": {
+     "arquivo": "017892201501010201.fre__CapitalSocial.xml",
+     "sha256": "58cde1ffa9d8ae18d1ae3e14bf94774ea60abffab6159ffc4f85e59e24bec34d",
+     "linhas": [
+      {
+       "CodigoTipoCapital": "1",
+       "DataAutorizacaoCapital": "2013-08-22T00:00:00",
+       "QuantidadeAcoesOrdinarias": "454629482",
+       "QuantidadeAcoesPreferenciais": "211457072"
+      },
+      {
+       "CodigoTipoCapital": "2",
+       "DataAutorizacaoCapital": "2013-08-22T00:00:00",
+       "QuantidadeAcoesOrdinarias": "454629482",
+       "QuantidadeAcoesPreferenciais": "211457072"
+      },
+      {
+       "CodigoTipoCapital": "3",
+       "DataAutorizacaoCapital": "2013-08-22T00:00:00",
+       "QuantidadeAcoesOrdinarias": "454629482",
+       "QuantidadeAcoesPreferenciais": "211457072"
+      },
+      {
+       "CodigoTipoCapital": "4",
+       "DataAutorizacaoCapital": "2013-06-20T00:00:00",
+       "QuantidadeAcoesOrdinarias": "0",
+       "QuantidadeAcoesPreferenciais": "0"
+      }
+     ]
+    },
+    "eventos": {
+     "arquivo": "017892201501010201.fre__DesdobramentoGrupamentoBonificacao.xml",
+     "sha256": "8e986a9228b5ae8763ad8d0b1eb28fa92ea13354a921608ffd1305f2874e6dc9",
+     "linhas": []
+    },
+    "movimentacao": {
+     "arquivo": "017892201501010201.fre__MovimentacaoValoresMobiliariosMantidosTesouraria.xml",
+     "sha256": "74f43b016110257fc3b1b766a65fc9c1fd22b3bd0150b0e6b70bee29c9d230d3",
+     "linhas": [
+      {
+       "DataFimExercicioSocial": "2014-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "128337",
+       "QuantidadeFisicaAquisicao": "1099412",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "1227749"
+      },
+      {
+       "DataFimExercicioSocial": "2014-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "513348",
+       "QuantidadeFisicaAquisicao": "4397648",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "4910996"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "2",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "513348",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "513348"
+      },
+      {
+       "DataFimExercicioSocial": "2013-12-31T00:00:00",
+       "CodigoEspecieAcao": "1",
+       "QuantidadeFisicaSaldoInicial": "0",
+       "QuantidadeFisicaAquisicao": "128337",
+       "QuantidadeFisicaAlienacao": "0",
+       "QuantidadeFisicaCancelamento": "0",
+       "QuantidadeFisicaSaldoFinal": "128337"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "E": [
+  {
+   "zip": "dfp_cia_aberta_2025.zip",
+   "arquivo": "dfp_cia_aberta_composicao_capital_2025.csv",
+   "linhas": [
+    {
+     "CNPJ_CIA": "17.314.329/0001-20",
+     "DT_REFER": "2025-12-31",
+     "VERSAO": "1",
+     "DENOM_CIA": "INTERNATIONAL MEAL COMPANY ALIMENTACAO S.A.",
+     "QT_ACAO_ORDIN_CAP_INTEGR": "2863695300",
+     "QT_ACAO_PREF_CAP_INTEGR": "2863695300",
+     "QT_ACAO_TOTAL_CAP_INTEGR": "5727390600",
+     "QT_ACAO_ORDIN_TESOURO": "9265000",
+     "QT_ACAO_PREF_TESOURO": "9265000",
+     "QT_ACAO_TOTAL_TESOURO": "18530000"
+    }
+   ]
+  },
+  {
+   "zip": "itr_cia_aberta_2026.zip",
+   "arquivo": "itr_cia_aberta_composicao_capital_2026.csv",
+   "linhas": [
+    {
+     "CNPJ_CIA": "17.314.329/0001-20",
+     "DT_REFER": "2026-03-31",
+     "VERSAO": "1",
+     "DENOM_CIA": "INTERNATIONAL MEAL COMPANY ALIMENTACAO S.A.",
+     "QT_ACAO_ORDIN_CAP_INTEGR": "2866765400",
+     "QT_ACAO_PREF_CAP_INTEGR": "2866765400",
+     "QT_ACAO_TOTAL_CAP_INTEGR": "5733530800",
+     "QT_ACAO_ORDIN_TESOURO": "0",
+     "QT_ACAO_PREF_TESOURO": "0",
+     "QT_ACAO_TOTAL_TESOURO": "0"
+    },
+    {
+     "CNPJ_CIA": "17.314.329/0001-20",
+     "DT_REFER": "2026-06-30",
+     "VERSAO": "1",
+     "DENOM_CIA": "INTERNATIONAL MEAL COMPANY ALIMENTACAO S.A.",
+     "QT_ACAO_ORDIN_CAP_INTEGR": "28667654000",
+     "QT_ACAO_PREF_CAP_INTEGR": "2866765400",
+     "QT_ACAO_TOTAL_CAP_INTEGR": "31534419400",
+     "QT_ACAO_ORDIN_TESOURO": "0",
+     "QT_ACAO_PREF_TESOURO": "0",
+     "QT_ACAO_TOTAL_TESOURO": "0"
+    },
+    {
+     "CNPJ_CIA": "17.314.329/0001-20",
+     "DT_REFER": "2026-09-30",
+     "VERSAO": "1",
+     "DENOM_CIA": "INTERNATIONAL MEAL COMPANY ALIMENTACAO S.A.",
+     "QT_ACAO_ORDIN_CAP_INTEGR": "28667654000",
+     "QT_ACAO_PREF_CAP_INTEGR": "2866765400",
+     "QT_ACAO_TOTAL_CAP_INTEGR": "31534419400",
+     "QT_ACAO_ORDIN_TESOURO": "0",
+     "QT_ACAO_PREF_TESOURO": "0",
+     "QT_ACAO_TOTAL_TESOURO": "0"
+    }
+   ]
+  }
+ ]
+}
