@@ -27,7 +27,8 @@ from pathlib import Path
 from typing import Callable, Optional
 
 RULE = Path("versionado/live/capitalizacao/tesouraria_prova.json")
-KEYS = {"version", "decisao", "faixa_grandeza", "janela_dias", "anos_preco", "folga_preco", "igual_emitidas", "janela_balanco_fre_dias"}
+KEYS = {"version", "decisao", "faixa_grandeza", "janela_dias", "anos_preco", "folga_preco", "igual_emitidas", "janela_balanco_fre_dias",
+        "limite_posicao_superada"}
 
 
 def validate(rule: dict) -> dict:
@@ -39,8 +40,8 @@ def validate(rule: dict) -> dict:
     for k in ("janela_dias", "anos_preco", "janela_balanco_fre_dias"):
         if not isinstance(rule[k], int) or rule[k] <= 0:
             raise ValueError(f"{RULE}: {k} inteiro positivo")
-    if not rule["folga_preco"] >= 1 or not 0 <= rule["igual_emitidas"] < 0.1:
-        raise ValueError(f"{RULE}: folga_preco >= 1 e igual_emitidas entre 0 e 0,1")
+    if not rule["folga_preco"] >= 1 or not 0 <= rule["igual_emitidas"] < 0.1 or not 0 <= rule["limite_posicao_superada"] < 0.1:
+        raise ValueError(f"{RULE}: folga_preco >= 1; igual_emitidas e limite_posicao_superada entre 0 e 0,1")
     return rule
 
 
