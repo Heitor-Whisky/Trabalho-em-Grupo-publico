@@ -64,6 +64,9 @@ A regra `VERSOES_RAD` só roda com a coleta do RAD fechada. Os arquivos que fech
 
 Três decisões de 14/12/2026 valem aqui:
 - Um FRE que só preenche o campo do capital autorizado vale como ações emitidas se outro documento da companhia confirmar a mesma quantidade, a 0,5%, entregue até 400 dias antes ou depois (cartão das 08:22 UTC). Sem essa confirmação, fica fora com a causa.
+  - Desde a revisão independente de 15/12/2026, um mesmo documento confirma todas as espécies. A espécie positiva tem de bater a 0,5%, e a zerada ou vazia tem de vir zerada ou vazia também.
+  - O registro (`acoes_docs_versoes_rad`) grava qual documento confirmou, a data, as quantidades e se ele é posterior ao FRE.
+  - Decisão do Heitor (cartão de 15/12/2026, 15:19 UTC): "Só sem documento contrário no meio". A confirmação não vale se um documento com capital emitido, entregue entre o FRE e o que confirma, traz quantidade diferente. Nesse caso, vale o confirmador mais próximo sem contrário no meio; se não houver nenhum, o FRE fica fora com a causa `so_capital_autorizado_documento_contrario_no_meio`.
 - Um documento que o próprio RAD não entrega fica fora com a causa `documento_quebrado_no_rad`.
 - O ITR do formato pequeno do RAD é lido como o trecho literal.
 

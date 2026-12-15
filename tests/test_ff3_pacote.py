@@ -503,23 +503,33 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
     lista_dir.mkdir(parents=True)
     cab = ["id_rad", "company_id", "tipo_doc", "ano_fre", "versao", "versao_maxima", "data_entrega", "data_referencia"]
     linhas = [["1", "C1", "FRE", "2015", "2", "2", "2015-05-30", "2015-01-01"], ["2", "C1", "FRE", "2016", "1", "1", "2016-05-30", "2016-01-01"],
-              ["3", "C2", "FRE", "2023", "12", "17", "2023-07-21", "2023-03-31"], ["4", "C1", "FRE", "2019", "1", "1", "2019-05-30", "2019-01-01"]]
+              ["3", "C2", "FRE", "2023", "12", "17", "2023-07-21", "2023-03-31"], ["4", "C1", "FRE", "2019", "1", "1", "2019-05-30", "2019-01-01"],
+              ["5", "C3", "FRE", "2017", "1", "1", "2017-06-01", "2017-01-01"], ["6", "C4", "FRE", "2018", "1", "1", "2018-06-01", "2018-01-01"],
+              ["7", "C5", "FRE", "2020", "1", "1", "2020-06-01", "2020-01-01"], ["8", "C6", "FRE", "2020", "1", "1", "2020-06-01", "2020-01-01"]]
     _csv(lista_dir / "lista.csv", cab, linhas)
     quadro = (b"<CapitalSocial><CodigoTipoCapital>3</CodigoTipoCapital><DataAutorizacaoCapital>2015-04-01</DataAutorizacaoCapital>"
               b"<QuantidadeAcoesOrdinarias>1.000</QuantidadeAcoesOrdinarias><QuantidadeAcoesPreferenciais>2.000</QuantidadeAcoesPreferenciais>"
               b"<ValorCapitalSocial>10</ValorCapitalSocial></CapitalSocial>")
     so_autorizado = quadro.replace(b"<CodigoTipoCapital>3<", b"<CodigoTipoCapital>4<")
     tre = []
-    for i, b in (("1", quadro), ("2", so_autorizado), ("4", so_autorizado)):
+    pn_zero = so_autorizado.replace(b">2.000<", b">0<")
+    for i, b in (("1", quadro), ("2", so_autorizado), ("4", so_autorizado), ("5", so_autorizado), ("6", pn_zero), ("7", so_autorizado), ("8", so_autorizado)):
         (rad / "trechos" / i).mkdir(parents=True)
         (rad / "trechos" / i / "x__CapitalSocial.xml").write_bytes(b)
         tre.append([i, "True", "True", "", json.dumps({"x__CapitalSocial.xml": hashlib.sha256(b).hexdigest()}), "ok"])
     _csv(rad / "trechos.csv", ["id_rad", "versao_confere", "bytes_identicos", "erro", "trechos_sha256", "conferencia"], tre)
     conf_dir.mkdir()
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
-    (conf_dir / "conferencia_coleta.json").write_text(json.dumps({"lista_sha256": sha(lista_dir / "lista.csv"), "lista_linhas": 4,
+    (conf_dir / "conferencia_coleta.json").write_text(json.dumps({"lista_sha256": sha(lista_dir / "lista.csv"), "lista_linhas": 8,
                                                                   "trechos_csv_sha256": sha(rad / "trechos.csv")}), encoding="utf8")
     sq = ["id_rad", "causa"]
+    D = date.fromisoformat
+    comp = [["C3", D("2017-03-01"), "1000", "9999", "ITR", D("2016-12-31"), 1], ["C3", D("2017-04-01"), "7", "2000", "ITR", D("2017-03-31"), 1],  # A1: ON e PN em documentos diferentes
+            ["C4", D("2018-03-01"), "1000", "2000", "ITR", D("2017-12-31"), 1],                                                        # A1: PN zero no FRE, 2.000 no vizinho
+            ["C5", D("2019-12-01"), "1000", "2000", "ITR", D("2019-09-30"), 1], ["C5", D("2020-03-01"), "1100", "2000", "ITR", D("2019-12-31"), 1],
+            ["C5", D("2021-01-15"), "1000", "2000", "ITR", D("2020-09-30"), 1],         # Q1: o anterior tem contrário no meio; vale o posterior, limpo (A2: posterior)
+            ["C6", D("2019-12-01"), "1000", "2000", "ITR", D("2019-09-30"), 1], ["C6", D("2020-03-01"), "1100", "2000", "ITR", D("2019-12-31"), 1]]  # Q1: só o contrário
+    curados = [[i, "so_capital_autorizado: teto"] for i in ("5", "6", "7", "8")]
 
     def rodar(curados):
         _csv(conf_dir / "sem_quadro_conferidos.csv", sq, curados)
@@ -533,8 +543,8 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
         pac = _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
         v2 = {"fre_capital": pl.DataFrame(schema={"company_id": pl.String, "Tipo_Capital": pl.String, "data_entrega": pl.String,
                                                   "Quantidade_Acoes_Ordinarias": pl.String, "Quantidade_Acoes_Preferenciais": pl.String}),
-              "cvm_composicao": pl.DataFrame(schema={"company_id": pl.String, "data_entrega": pl.Date, "QT_ACAO_ORDIN_CAP_INTEGR": pl.String,
-                                                     "QT_ACAO_PREF_CAP_INTEGR": pl.String})}
+              "cvm_composicao": pl.DataFrame(comp, schema={"company_id": pl.String, "data_entrega": pl.Date, "QT_ACAO_ORDIN_CAP_INTEGR": pl.String,
+                                                           "QT_ACAO_PREF_CAP_INTEGR": pl.String, "doc": pl.String, "data_ref": pl.Date, "versao": pl.Int64}, orient="row")}
         return pac._versoes_rad(types.SimpleNamespace(ler_bytes=lambda p: Path(p).read_bytes(), ler_v2=lambda n: v2[n]))
 
     with pytest.raises(SystemExit, match="sem trecho conferido"):
@@ -542,8 +552,17 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="sem quadro"):        # só autorizado e não conferido à mão: a rodada para
         rodar([["2", "so_capital_autorizado: teto"], ["3", "documento_quebrado_no_rad: página com erro"]])
     # conferidos à mão: o de 2016 é confirmado pelo FRE de 2015 (mesma quantidade, 366 dias); o de 2019 não tem documento a 400 dias e fica fora
-    fre, _itr, reg = rodar([["2", "so_capital_autorizado: teto"], ["3", "documento_quebrado_no_rad: página com erro"], ["4", "so_capital_autorizado: teto"]])
-    assert set(fre["doc_id"]) == {"1", "2"} and fre.filter(pl.col("doc_id") == "2")["tipo_capital"].to_list() == ["Capital Autorizado (confirmado)"] * 2
-    decisao = dict(reg.iter_rows())
-    assert decisao["1"] == "incluido" and decisao["2"].startswith("incluido: capital autorizado confirmado") and decisao["3"].startswith("documento_quebrado_no_rad")
-    assert decisao["4"].startswith("so_capital_autorizado_nao_confirmado")
+    fre, _itr, reg = rodar([["2", "so_capital_autorizado: teto"], ["3", "documento_quebrado_no_rad: página com erro"], ["4", "so_capital_autorizado: teto"]] + curados)
+    assert set(fre["doc_id"]) == {"1", "2", "7"} and fre.filter(pl.col("doc_id") == "2")["tipo_capital"].to_list() == ["Capital Autorizado (confirmado)"] * 2
+    decisao = {r["id_rad"]: r for r in reg.iter_rows(named=True)}
+    assert decisao["1"]["decisao"] == "incluido" and decisao["3"]["decisao"].startswith("documento_quebrado_no_rad")
+    # A2: quem confirmou, quando e com que quantidade; o FRE de 2015 do RAD é anterior
+    d2 = decisao["2"]
+    assert d2["decisao"].startswith("incluido: capital autorizado confirmado") and d2["confirmado_por"] == "FRE RAD 1 v2"
+    assert (d2["confirmacao_data"], d2["confirmacao_ON"], d2["confirmacao_PN"], d2["confirmacao_posterior"]) == (D("2015-05-30"), 1000.0, 2000.0, False)
+    for i in ("4", "5", "6"):       # 4 sem vizinho; 5 com ON e PN em documentos diferentes; 6 com PN zero contra 2.000
+        assert decisao[i]["decisao"].startswith("so_capital_autorizado_nao_confirmado"), i
+    d7 = decisao["7"]               # Q1 + A2: o confirmador anterior tem contrário no meio; vale o posterior
+    assert d7["decisao"].startswith("incluido") and d7["confirmacao_data"] == D("2021-01-15") and d7["confirmacao_posterior"] is True
+    d8 = decisao["8"]               # Q1: só o confirmador com contrário no meio: fica fora, com a causa e o confirmador barrado
+    assert d8["decisao"].startswith("so_capital_autorizado_documento_contrario_no_meio") and d8["confirmacao_data"] == D("2019-12-01")
