@@ -15,12 +15,19 @@ Este é só um diagnóstico: não muda a cadeia nem a tabela.
 - o limite `LIM_REF_APOS` (200 dias);
 - a chave de ordenação `(preferir_doc até 135 dias, |ref − d|, ref > d, −publicação, ITR/DFP antes de FRE, −versão, doc_id)`.
 
-A reprodução escolhe o mesmo documento que `tes_doc_<classe>` da tabela em **1.656 de 1.656 classes**.
+A reprodução escolhe o mesmo documento e a mesma data que a tabela em **1.656 de 1.656 classes**. Comparo duas colunas:
 
-Para cada classe olhei a posição que supera, achada pela E5g (documento, data, entrega). Classifiquei a perda em dois tipos:
+- `tes_doc_<classe>`, o documento;
+- `tes_ref_original_<classe>`, a data. Conto a data porque um FRE traz várias datas de exercício com o mesmo `doc_id`.
 
-1. A posição não está entre os documentos que o e04 recebe na data a.
-2. A posição está lá, mas o `escolher()` não a escolhe.
+Para cada classe olhei a posição que supera, achada pela E5g (documento, data, entrega). Na pergunta da nota, a perda pode estar em dois lugares:
+
+1. A posição não está entre os documentos que o e04 recebe.
+2. A posição está lá, mas o `escolher()` não a usa.
+
+A primeira linha da tabela abaixo fica entre os dois. A data existe na entrada, mas só como uma versão posterior. O `escolher()` a exclui pelo estado contemporâneo, que é a regra v2.14 T1: o documento vale desde a própria entrega. Isso é desenho, não defeito. A quantidade vigente em a não está na entrada.
+
+Pela causa 2 em sentido estrito, quando a posição está presente e vigente e a ordenação a perde, a contagem é zero.
 
 A rodada foi pelo `conferir --teto 4`: 2,0 s, pico de 0,33 GB.
 
@@ -28,11 +35,13 @@ A rodada foi pelo `conferir --teto 4`: 2,0 s, pico de 0,33 GB.
 
 | Causa | Classes | Linhas |
 |---|---:|---:|
-| **1. Ausente em a: só existe em versão posterior.** Nos dados abertos, a data da posição só aparece em FRE entregue depois de a: a última versão do mesmo FRE, ou o FRE de anos seguintes. O atraso mediano é de 274 dias depois da entrega da versão vigente. | 1.536 | 1.415 |
-| **1. Ausente: posição intra-ano.** Trimestre do exercício em curso (71 em 31/03, 18 em 30/06, 25 em 30/09), lido numa versão do RAD; o FRE dos dados abertos daquele ano não traz essa data. | 114 | 97 |
-| **1. Ausente: fim de exercício, espécie divergente.** 020788, 2018-12-31: o RAD dá 2.138.475 PN; os dados abertos dão a mesma quantidade como ON e nenhuma PN. Pede leitura. | 3 | 3 |
-| **1. Ausente: ITR sem linha de tesouraria.** IMC 023574, ITR 1T26 (157470): está em `acoes_docs_emitidas`, mas o e02 não gera linha de tesouraria para ele. Não segui o filtro. | 3 | 3 |
-| **2. Presente, mas não escolhida** (distância, `preferir_doc`, `LIM_REF_APOS`, desempate) | **0** | **0** |
+| **Estado contemporâneo: só existe a versão posterior.** A linha com a data da posição existe em `acoes_docs_tesouraria_temporal`, mas só como FRE dos dados abertos entregue depois de a (a última versão do mesmo FRE, ou o FRE de anos seguintes). O `escolher()` a descarta pelo filtro de estado, `estado_desde > a`. A versão vigente em a, que está no RAD, não está na entrada. O atraso mediano é de 274 dias depois da entrega da versão do RAD (quartis 176 e 337). | 1.536 | 1.415 |
+| ↳ a versão posterior traz a mesma quantidade | 1.506 | |
+| ↳ a versão posterior traz **outra** quantidade: FRE reapresentado, vai para leitura (caso H) | 30 | 28 |
+| **Ausente: posição intra-ano.** Trimestre do exercício em curso (71 em 31/03, 18 em 30/06, 25 em 30/09), lido numa versão do RAD; o FRE dos dados abertos daquele ano não traz essa data. | 114 | 97 |
+| **Ausente: fim de exercício, espécie divergente.** 020788, 2018-12-31: o RAD dá 2.138.475 PN; os dados abertos dão a mesma quantidade como ON e nenhuma PN. Pede leitura. | 3 | 3 |
+| **Ausente: ITR sem linha de tesouraria.** IMC 023574, ITR 1T26 (157470): está em `acoes_docs_emitidas`, mas o e02 não gera linha de tesouraria para ele. Não segui o filtro. | 3 | 3 |
+| **Ordenação: presente e vigente em a, mas não escolhida** (distância, `preferir_doc`, `LIM_REF_APOS`, desempate) | **0** | **0** |
 | **Total** | 1.656 | 1.518 |
 
 A amostra de 30 linhas sorteadas (semente 0) tem 36 classes: 34 em "só versão posterior" e 2 em "intra-ano". As candidatas de cada uma, com filtro e chave, estão em `saidas/casos_e_amostra.json`.
@@ -45,9 +54,9 @@ A amostra de 30 linhas sorteadas (semente 0) tem 36 classes: 34 em "só versão 
 - O estado contemporâneo do e02 só a torna vigente a partir dessa entrega.
 - Até lá, o `escolher()` fica com o melhor documento vigente, que é o DFP/ITR ou o FRE de um ano antes.
 
-**As versões do RAD já estão coletadas.** As versões vigentes que a CVM não guarda estão no pacote, em `C:/motor_execucoes/fre_versoes_rad_20261207/trechos`: 1.653 das 1.656 classes estão na lista de 2.25 com decisão `incluido`. Os trechos baixados já trazem `MovimentacaoValoresMobiliariosMantidosTesouraria.xml`. Mas `_versoes_rad()` lê desses FRE só o quadro de capital (`_capital_fre_trecho` → `fre_rad`, que tem `emitidas` e não tem tesouraria). As versões de ITR/DFP do RAD trazem tesouraria; as de FRE, não.
+**As versões do RAD já estão coletadas.** As versões vigentes que a CVM não guarda estão no pacote, em `C:/motor_execucoes/fre_versoes_rad_20261207/trechos`: 1.653 das 1.656 classes estão na lista de 2.25 com decisão `incluido`. Os trechos baixados já trazem `MovimentacaoValoresMobiliariosMantidosTesouraria.xml`, listado com sha256 em `trechos.csv`. Conferi o de 57877: o sha256 começa com b988c1c39287 e bate. Mas `_versoes_rad()` lê desses FRE só o quadro de capital (`_capital_fre_trecho` → `fre_rad`, que tem `emitidas` e não tem tesouraria). As versões de ITR/DFP do RAD trazem tesouraria; as de FRE, não.
 
-**Conclusão: a perda está toda na entrada.** Não há nenhuma classe da causa 2. O `escolher()` não perde a posição nova: nunca a recebe.
+**Conclusão: a perda está toda na entrada.** Nenhuma classe cai por distância, `preferir_doc`, `LIM_REF_APOS` ou desempate. O `escolher()` recebe a data só como versão posterior e, pelo estado contemporâneo, ainda não pode usá-la em a. A versão vigente em a nunca chega a ele.
 
 ## Os cinco casos verdadeiros (2.25)
 
@@ -61,7 +70,21 @@ A amostra de 30 linhas sorteadas (semente 0) tem 36 classes: 34 em "só versão 
 
 Em todos os cinco, a data da posição existe na tabela de tesouraria do e02. Mas cada candidata é FRE dos dados abertos com `estado_desde` depois de a. No mês a, o melhor candidato vigente é o documento que a tabela usa.
 
-Em H, a versão final dos dados abertos diverge da versão do RAD vigente em a: 74,75 milhões contra 88,73 milhões. Isso é FRE reapresentado com outro número. A regra decidida ("última versão entregue até a") pega 88,73 milhões até 15/05/2012 e 74,75 milhões depois.
+Chave de ordenação do escolhido. O 1 inicial significa sem `preferir_doc`; o segundo número é |ref − d| em dias.
+
+| Caso | Chave | Documento | Concorrentes |
+|---|---|---|---|
+| B | `(1, 273, False, …, 0, −1, '60651')` | ITR 60651 | único usável a menos de 2 anos |
+| G | `(1, 547, False, …, 0, −1, '45350')` | DFP 45350 | |
+| H | `(1, 575, False, …, 1, −12, '5472')` | FRE 5472 | o mesmo FRE com 31/12/2008, a 940 dias |
+| I | `(1, 516, False, …, 1, −8, '7172')` | FRE 7172 | |
+| J | `(1, 514, False, …, 1, −6, '46296')` | FRE 46296 | |
+
+Em todos, o escolhido é a referência vigente mais próxima. As listas completas estão em `saidas/casos_e_amostra.json`.
+
+Em B, G e J também não há linha de ITR/DFP com tesouraria entre a referência da tabela e a. Em B, por exemplo, falta tudo entre 2016-12 e 2019-06. Não segui o motivo, como no ITR da IMC; fica como limite deste diagnóstico.
+
+Em H, a versão final dos dados abertos diverge da versão do RAD vigente em a: 74,75 milhões contra 88,73 milhões para 31/12/2010. São duas versões do FRE com números diferentes para a mesma data, o caso que o cartão manda para leitura. Há 30 classes assim (28 linhas), marcadas em `versao_posterior_mesma_quantidade = false`.
 
 ## O que isso implica para a programação (só observação)
 
@@ -69,6 +92,7 @@ Para a regra decidida em 15/12 (posição mais recente, ajustada) valer na cadei
 
 - **Tesouraria do FRE do RAD.** Gerar linhas `FRE_tesouraria` a partir dos trechos de movimentação das versões do RAD, datadas pela entrega de cada versão. Para essas 1.653 classes não é preciso baixar nada: os trechos já estão no pacote, conferidos por sha256.
 - **Posições intra-ano.** Aceitar as posições de trimestre do exercício em curso que vêm nessas versões (as 114 classes intra-ano).
+- **Reapresentação.** As 30 classes cuja versão posterior traz outra quantidade vão para leitura antes.
 
 Os 6 casos restantes (020788 PN e IMC) pedem leitura antes de qualquer regra.
 

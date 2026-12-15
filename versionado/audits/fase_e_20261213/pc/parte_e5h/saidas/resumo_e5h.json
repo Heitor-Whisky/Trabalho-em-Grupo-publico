@@ -24,6 +24,21 @@
   "incluido": 1653,
   "null": 3
  },
+ "so_versao_posterior": {
+  "mesma_quantidade_na_versao_posterior": 1506,
+  "quantidade_diferente_na_versao_posterior": 30,
+  "linhas_com_quantidade_diferente": 28,
+  "atraso_dias_mediana": 274.0,
+  "atraso_dias_p25_p75": [
+   176.0,
+   337.0
+  ]
+ },
+ "intra_ano_por_mes_dia": {
+  "03-31": 71,
+  "06-30": 18,
+  "09-30": 25
+ },
  "amostra_30_linhas_causas_classes": {
   "1_ausente_em_a :: so_versao_posterior: a data só existe em FRE dos dados abertos entregue depois de a (última versão do FRE ou FRE de ano seguinte)": 34,
   "1_ausente :: intra_ano: posição de trimestre do exercício em curso, só na versão do RAD (nos dados abertos o FRE daquele ano não traz a data)": 2

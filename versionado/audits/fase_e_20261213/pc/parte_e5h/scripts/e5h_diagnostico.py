@@ -19,7 +19,7 @@ CASOS = {'B': ('BR_CVM_020451', '2017-06', 'ON'), 'G': ('BR_CVM_011312', '2016-0
 
 trav = pl.read_csv(E5G, infer_schema_length=None).filter((c('tabela') == 'v2_25') & c('trava_ajustada'))
 tab = pl.read_parquet(DADOS / 'capitalizacao_documental.parquet').filter(c('finalidade') == 'mensal')
-cols = ['company_id', 'ano_mes', 'd', 'a'] + [f'{x}_{k}' for k in ('ON', 'PN') for x in ('doc', 'tipo_doc', 'tes_doc', 'tes_ref', 'tes_pub', 'tes')]
+cols = ['company_id', 'ano_mes', 'd', 'a'] + [f'{x}_{k}' for k in ('ON', 'PN') for x in ('doc', 'tipo_doc', 'tes_doc', 'tes_ref', 'tes_ref_original', 'tes_pub', 'tes')]
 tab = tab.select([x for x in cols if x in tab.columns])
 T = pl.read_parquet(DADOS / 'acoes_docs_tesouraria_temporal.parquet')
 FRE = pl.read_parquet(DADOS / 'cadeia_entradas_tesouraria_fre.parquet')
@@ -69,7 +69,8 @@ for r in trav.iter_rows(named=True):
     lst = docs.get((cid, k), [])
     pref = L.get(f'doc_{k}')
     b = escolher(lst, a, d, pref)
-    reproduz = b is not None and str(b[1]['doc_id']) == str(L.get(f'tes_doc_{k}'))
+    # um FRE traz várias datas de exercício com o mesmo doc_id: confere documento E data da quantidade (tes_ref_original; tes_ref é a efetiva)
+    reproduz = b is not None and str(b[1]['doc_id']) == str(L.get(f'tes_doc_{k}')) and b[1]['data_ref'] == L.get(f'tes_ref_original_{k}')
     pdata = date.fromisoformat(r['pos_data'][:10])
     id_rad = r['pos_documento'].split()[2] if r['pos_documento'] and r['pos_documento'].startswith('FRE RAD') else None
     alvo = [x for x in lst if x['data_ref'] == pdata]
@@ -78,6 +79,7 @@ for r in trav.iter_rows(named=True):
 
     def igual(x):
         return x['tesouraria'] is not None and any(abs(x['tesouraria'] - q) <= 0.005 * max(abs(q), 1) for q in (q_adj, q_bruta) if q is not None)
+    igual_post, pub_min, atraso = None, None, None
     if r['pos_fonte'] == 'composicao':
         causa, sub = 'composicao', 'posicao_de_composicao (ITR/DFP)'
     elif not alvo:
@@ -89,6 +91,9 @@ for r in trav.iter_rows(named=True):
         if not usaveis:
             fs = sorted({filtro(x, a, d) for x in alvo})
             pub_min = min(x['data_pub'] for x in alvo)
+            atraso = (pub_min - date.fromisoformat(r['pos_entregue'][:10])).days
+            # a versão posterior (dados abertos) traz a mesma quantidade da versão do RAD vigente em a? (diferente = FRE reapresentado com outro número: leitura)
+            igual_post = any(igual(x) for x in alvo)
             if pub_min > a and all(x['tipo_doc'] == 'FRE_tesouraria' for x in alvo):
                 sub = 'so_versao_posterior: a data só existe em FRE dos dados abertos entregue depois de a (última versão do FRE ou FRE de ano seguinte)'
             else:
@@ -115,7 +120,9 @@ for r in trav.iter_rows(named=True):
     out.append({'company_id': cid, 'ano_mes': am, 'classe': k, 'a': a, 'd': d, 'tes_tabela': r['tesouraria_tabela'], 'tes_doc_tabela': L.get(f'tes_doc_{k}'),
                 'tes_ref_tabela': L.get(f'tes_ref_{k}'), 'escolhido_reproduzido': str(b[1]['doc_id']) if b else None, 'reproduz': reproduz,
                 'pos_fonte': r['pos_fonte'], 'pos_documento': r['pos_documento'], 'pos_data': r['pos_data'], 'pos_entregue': r['pos_entregue'],
-                'pos_quantidade': q_adj, 'causa': causa, 'subcausa': sub,
+                'pos_quantidade': q_adj, 'causa': causa, 'subcausa': sub, 'primeira_pub_nos_dados_abertos': pub_min, 'atraso_dias_apos_entrega_rad': atraso,
+                'versao_posterior_mesma_quantidade': igual_post,
+                'chave_escolhido': str(b[0]) if b else None,
                 'fre_dados_abertos_com_a_data': '; '.join(f"{x['doc_id']} v{x['versao']} pub {x['data_pub']} ({x['tesouraria']:,.0f})" for x in fre_ab.iter_rows(named=True)) or None,
                 'versao_rad_na_lista_2_25': None if lr is None else f"{lr.get('tipo_doc')} {lr.get('data_entrega')}", 'decisao_rad_2_25': rad_dec.get(id_rad) if id_rad else None})
     det.append({'chave': (cid, am, k), 'cands': [(str(x['doc_id']), x['tipo_doc'], x['versao'], str(x['data_ref']), str(x['data_pub']), str(x['estado_desde']),
@@ -147,6 +154,13 @@ for key, nome in sel.items():
                   detd.get(key)})
 json.dump(casos, open(S / 'casos_e_amostra.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1, default=str)
 am_df = O.join(pl.DataFrame([{'company_id': a_, 'ano_mes': b_} for a_, b_ in amostra]), on=['company_id', 'ano_mes'])
+ae = O.filter(c('causa') == '1_ausente_em_a')
+res['so_versao_posterior'] = {'mesma_quantidade_na_versao_posterior': ae.filter(c('versao_posterior_mesma_quantidade')).height,
+                              'quantidade_diferente_na_versao_posterior': ae.filter(~c('versao_posterior_mesma_quantidade')).height,
+                              'linhas_com_quantidade_diferente': ae.filter(~c('versao_posterior_mesma_quantidade')).select('company_id', 'ano_mes').unique().height,
+                              'atraso_dias_mediana': ae['atraso_dias_apos_entrega_rad'].median(), 'atraso_dias_p25_p75': [ae['atraso_dias_apos_entrega_rad'].quantile(.25), ae['atraso_dias_apos_entrega_rad'].quantile(.75)]}
+ia = O.filter(c('subcausa').str.starts_with('intra_ano'))
+res['intra_ano_por_mes_dia'] = dict(ia.group_by(c('pos_data').str.slice(5)).len().sort('pos_data').iter_rows())
 res['amostra_30_linhas_causas_classes'] = {f'{a_} :: {b_}': n for a_, b_, n in am_df.group_by('causa', 'subcausa').len().sort('len', descending=True).iter_rows()}
 json.dump(res, open(S / 'resumo_e5h.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1, default=str)
 print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
