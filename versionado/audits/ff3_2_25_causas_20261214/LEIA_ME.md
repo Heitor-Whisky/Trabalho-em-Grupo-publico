@@ -58,6 +58,10 @@ A rodada definitiva rodou no PC em 15/12/2026 com o código do PR 103 (59017ea6)
 | sem quadro, fora | 87 |
 | quebrado no próprio RAD, fora | 1 |
 
-## Falta
+## Código do PR 103 com VERSOES_RAD desligada
 
-Entre a rodada sem RAD e a definitiva mudaram duas coisas: a chave VERSOES_RAD e o código do e02 do PR 103. Por isso, 16 tabelas de `dados/` diferem entre as duas. Para separar as causas, o PC roda o PR 103 com VERSOES_RAD desligada. Deve sair igual à rodada sem RAD, porque o código novo só age com a chave ligada. Depois vem a revisão independente.
+Entre a rodada sem RAD e a definitiva mudaram duas coisas: a chave VERSOES_RAD e o código do e02 do PR 103. Para separar as duas causas, o PC rodou o PR 103 (59017ea6) com VERSOES_RAD desligada, a partir de uma cópia do pacote definitivo, com `--desde e02_documentos_acoes`. Foi em 15/12/2026, e a saída está no privado, em `pc/parte_ff3_v2_25_definitiva/pr103_rad_desligado` (commit 22a5459).
+
+O e02 não leu nenhuma versão do RAD. Comparada por conteúdo com a rodada sem RAD, a saída deu 55 de 56 tabelas de `dados/` iguais e 28 de 28 de `camada_dados/dados`. A única diferença é `acoes_docs_versoes_rad.parquet`, que sobrou da cópia e que o e02 nem grava nem lê com a chave desligada.
+
+Portanto, o código novo sozinho não muda nada. As 16 tabelas de `dados/` que mudaram na definitiva se devem só a VERSOES_RAD, isto é, à inclusão das versões do RAD com a regra do capital autorizado.
