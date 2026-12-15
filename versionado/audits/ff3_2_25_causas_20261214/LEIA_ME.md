@@ -37,6 +37,27 @@ Rodada provisória da 2.25 pelo pacote, com `VERSOES_RAD` desligada porque a col
 - Os dois eventos inferidos que trocam de lugar vêm da FRE_TODA_HISTORIA: entra o de BR_CVM_016101 em 06/07/2026 e sai o de BR_CVM_025232 em 19/05/2025.
 - O detalhe está nos arquivos da atribuição: `acoes_diarias_trechos.csv` traz cada trecho com a causa e o primeiro valor de cada lado, e `ancoras_mudadas.csv` traz 4.548 âncoras com o tratamento de cada lado e a regra responsável.
 
+## Rodada definitiva (15/12/2026, VERSOES_RAD ligada)
+
+A rodada definitiva rodou no PC em 15/12/2026 com o código do PR 103 (59017ea6) e VERSOES_RAD ligada. A saída está no privado, em `pc/parte_ff3_v2_25_definitiva` (commits 89b78a0 e 4ab9195).
+
+- A primeira tentativa não vale. A limpeza do PC de 14/12 tinha apagado a COTAHIST de 2010 e de 2023, e a declaração larga por pastas não acusou a falta. A rodada foi refeita com cópias de sha256 idêntico. Desde então, a declaração é arquivo a arquivo (`config/ff3/insumos_v2_25.csv`).
+- O `conferir` contra a 2.24 deu 60 tabelas iguais, 23 diferentes e 2 novas (`acoes_docs_quantidade_impossivel` e `acoes_docs_versoes_rad`), com 842.828 linhas diferentes. Nenhum arquivo declarado ficou sem leitura.
+- A camada final (`camada_dados/dados`, 29 arquivos, com `acoes_diarias` e `mktcap_mensal`) é idêntica byte a byte à da rodada sem RAD. Isso decorre da construção: a camada vem das etapas v2_*, que rodam antes do e02 e não leem o RAD. Por isso a atribuição da v2_06 é a mesma de cima: as duas checagens embutidas deram verdadeiro, e são as mesmas 140.479 linhas com causa.
+- `propagacao.py` na definitiva: 0 linhas sem explicação em todas as tabelas (`causas/propagacao_definitiva.csv`).
+- M1: 31 eventos inferidos contra 31, com a mesma troca. A tesouraria muda em 9.300 linhas de 10 companhias.
+- Os arquivos lidos são os mesmos da rodada sem RAD, etapa por etapa, fora as leituras do RAD, o espelho da COTAHIST e a lista do RAD.
+
+### Decisões do RAD no e02 (25.013 documentos da lista)
+
+| decisão | documentos |
+|---|---|
+| incluídos | 24.475 |
+| capital autorizado confirmado por outro documento | 156 |
+| capital autorizado sem confirmação, fora | 294 |
+| sem quadro, fora | 87 |
+| quebrado no próprio RAD, fora | 1 |
+
 ## Falta
 
-A 2.25 definitiva tem VERSOES_RAD ligada e só roda depois do fechamento da coleta do RAD. Esse fechamento está em `versionado/insumos/ff3/rad_conferencia`, com o cartão do capital autorizado. A atribuição será refeita com os mesmos scripts nessa rodada, e a revisão independente olha os trechos.
+Entre a rodada sem RAD e a definitiva mudaram duas coisas: a chave VERSOES_RAD e o código do e02 do PR 103. Por isso, 16 tabelas de `dados/` diferem entre as duas. Para separar as causas, o PC roda o PR 103 com VERSOES_RAD desligada. Deve sair igual à rodada sem RAD, porque o código novo só age com a chave ligada. Depois vem a revisão independente.

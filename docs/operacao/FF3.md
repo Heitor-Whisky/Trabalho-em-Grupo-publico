@@ -67,7 +67,9 @@ Três decisões de 14/12/2026 valem aqui:
 - Um documento que o próprio RAD não entrega fica fora com a causa `documento_quebrado_no_rad`.
 - O ITR do formato pequeno do RAD é lido como o trecho literal.
 
-A 2.25 nunca rodou inteira, então não tem lista de insumos. A primeira rodada usa uma declaração larga, por pastas ([config/ff3/insumos_v2_25_largo.csv](../../config/ff3/insumos_v2_25_largo.csv)), com `--so-registrar`. Depois, `declarar` grava em `<saída>/insumos/declarados_da_rodada.csv` o que a rodada leu, com sha256 e bytes, e essa lista vira a declaração da rodada seguinte.
+A primeira rodada da 2.25 usou uma declaração larga, por pastas ([config/ff3/insumos_v2_25_largo.csv](../../config/ff3/insumos_v2_25_largo.csv)), com `--so-registrar`. Com ela, um arquivo apagado de dentro de uma pasta declarada passa sem aviso. Foi o que aconteceu em 15/12/2026: a limpeza do PC tinha apagado a COTAHIST de 2010 e de 2023, e a cadeia rodou sem os dois anos.
+
+Desde a rodada definitiva de 15/12/2026, a declaração é arquivo a arquivo ([config/ff3/insumos_v2_25.csv](../../config/ff3/insumos_v2_25.csv)). Ela é a saída do `declarar` (18.941 arquivos com sha256 e bytes). A única exceção é a coleta do RAD, que entra como uma linha de pasta, porque o e02 confere a lista e o `trechos.csv` pelo [conferencia_coleta.json](../../versionado/insumos/ff3/rad_conferencia/conferencia_coleta.json). Uma rodada nova para na etapa `insumos` se faltar um arquivo ou se o sha256 dele mudar.
 
 ## Uso
 
