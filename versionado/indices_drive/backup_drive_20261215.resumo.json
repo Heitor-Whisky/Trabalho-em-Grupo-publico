@@ -1,0 +1,127 @@
+{
+ "indice": "indice_backup_drive_final.csv.gz",
+ "sha256_indice": "6b5f6cac88b5b02ffa15c728287efccb7596523dff3df9aef7fcde08123cdf10",
+ "gerado_em": "2026-12-15T10:17:33+00:00",
+ "destino": "G:/Meu Drive/backup_mestrado",
+ "arquivos": 56526,
+ "bytes": 113850039054,
+ "origens": {
+  "fontes_20261212/A_copia_unica": {
+   "arquivos": 8947,
+   "bytes": 15272015809,
+   "release": "",
+   "versao_base": ""
+  },
+  "fontes_20261212/B_ja_no_onedrive": {
+   "arquivos": 1679,
+   "bytes": 8121584687,
+   "release": "",
+   "versao_base": ""
+  },
+  "saidas_20261213/A_arquivo_morto": {
+   "arquivos": 5353,
+   "bytes": 31852465899,
+   "release": "rodada4",
+   "versao_base": "2.0"
+  },
+  "saidas_20261213/B_vigentes": {
+   "arquivos": 5504,
+   "bytes": 32779418845,
+   "release": "rodada5",
+   "versao_base": "3.0"
+  },
+  "saidas_20261213/C_extras": {
+   "arquivos": 34951,
+   "bytes": 10368247074,
+   "release": "",
+   "versao_base": ""
+  },
+  "saidas_20261213/C_extras_zip": {
+   "arquivos": 92,
+   "bytes": 15456306740,
+   "release": "",
+   "versao_base": ""
+  }
+ },
+ "indice_sha256": "6b5f6cac88b5b02ffa15c728287efccb7596523dff3df9aef7fcde08123cdf10",
+ "conferencia_no_drive": {
+  "fontes_inventario.csv": {
+   "arquivos": 10626,
+   "ok": 10626,
+   "tudo_ok": true,
+   "quando_utc": "2026-12-13T12:19:57Z"
+  },
+  "inventario_saidas_vivo_rodada4.csv": {
+   "arquivos": 4916,
+   "ok": 4916,
+   "tudo_ok": true,
+   "quando_utc": "2026-12-13T23:23:36Z"
+  },
+  "inventario_saidas_resto.csv": {
+   "arquivos": 5940,
+   "ok": 5940,
+   "tudo_ok": true,
+   "quando_utc": "2026-12-14T13:02:41Z"
+  },
+  "inventario_extras.csv": {
+   "arquivos": 34950,
+   "ok": 34950,
+   "tudo_ok": true,
+   "quando_utc": "2026-12-14T22:40:42Z"
+  },
+  "inventario_catalogo.csv": {
+   "arquivos": 1,
+   "ok": 1,
+   "tudo_ok": true,
+   "quando_utc": "2026-12-14T22:40:43Z"
+  },
+  "inventario_avulsos.csv": "conferido na cópia (sha256 local = Drive)"
+ },
+ "zips": {
+  "conferidos": 92,
+  "arquivos_dentro": 32493,
+  "pulados": {
+   "n": 11,
+   "motivo": "arquivo só na nuvem do OneDrive (Errno 22 ao ler); sem cópia no Drive",
+   "zips": [
+    "C_extras_zip/repo/data/audits/ebitda_divulgado_calibracao_20261129/leitura_parte01.zip",
+    "C_extras_zip/repo/data/audits/ebitda_divulgado_calibracao_20261129/leitura_parte02.zip",
+    "C_extras_zip/repo/data/audits/ebitda_divulgado_calibracao_20261129/leitura_parte03.zip",
+    "C_extras_zip/repo/data/audits/ebitda_divulgado_calibracao_20261129/leitura_parte04.zip",
+    "C_extras_zip/repo/data/audits/ebitda_divulgado_calibracao_20261129/leitura_parte05.zip",
+    "C_extras_zip/repo/data/audits/ebitda_divulgado_calibracao_20261129/leitura_parte06.zip",
+    "C_extras_zip/repo/data/audits/v10f_20261002.zip",
+    "C_extras_zip/repo/data/audits/v12_20261016.zip",
+    "C_extras_zip/repo/data/audits/v13_20261018.zip",
+    "C_extras_zip/repo/data/audits/v15_20261024.zip",
+    "C_extras_zip/repo/data/audits/v16_20261028.zip"
+   ]
+  }
+ },
+ "estado_no_pc": {
+  "fontes_20261212/A_copia_unica | apagado: C6 1a parte (14/12, conferido no Drive ou purgado da quarentena)": 6390,
+  "fontes_20261212/A_copia_unica | apagado: C6 2a parte (15/12)": 127,
+  "fontes_20261212/A_copia_unica | no_pc": 2430,
+  "fontes_20261212/B_ja_no_onedrive | apagado: C6 1a parte (14/12, conferido no Drive ou purgado da quarentena)": 3,
+  "fontes_20261212/B_ja_no_onedrive | no_pc": 1657,
+  "fontes_20261212/B_ja_no_onedrive | no_pc, em versionado/ (data/ virou versionado/ em 13/12)": 19,
+  "saidas_20261213/A_arquivo_morto | apagado: C6 2a parte (15/12)": 22,
+  "saidas_20261213/A_arquivo_morto | apagado: vivo_rodada4 (14/12, depois de conferir no Drive)": 4916,
+  "saidas_20261213/A_arquivo_morto | no_pc": 415,
+  "saidas_20261213/B_vigentes | no_pc": 5504,
+  "saidas_20261213/C_extras | apagado: C6 2a parte (15/12)": 20365,
+  "saidas_20261213/C_extras | no_pc": 14586
+ },
+ "por_release": {
+  "(sem release)": 42225,
+  "rodada4 2.0": 5315,
+  "rodada4_base 2.0": 209,
+  "rodada5 3.0": 5071,
+  "rodada5_base 3.0": 459,
+  "v17 1.0": 3247
+ },
+ "nota": "versao_base provisória: rodada4/_base 2.0, rodada5/_base 3.0, v17 1.0, vazio no resto (pela release no caminho). O membro de cada zip está em membros.csv do registro de zips; zips não entram no estado_no_pc.",
+ "ausentes_por_outra_via": [],
+ "nota_estado_no_pc": "Os 8 arquivos de data/raw apagados na C6 1a parte e devolvidos do Drive em 15/12 (parte_c6/apagar2_20261215/devolvidos.csv) contam como no_pc. vivo_rodada4: as 4.916 do inventário saíram do PC em 14/12 depois da conferência no Drive (4.916/4.916). Zips pulados não têm cópia no Drive; os arquivos deles seguem no PC (v10f e v13 fixados, ainda só na nuvem do OneDrive).",
+ "reproduzir": "python -I -X utf8 indice_final.py (lê os inventários e os registros de apagar; o CSV.gz é gravado por marketdata.live.backup_drive.gravar_indice, gzip mtime=0, ordenado por origem,caminho)"
+}
