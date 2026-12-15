@@ -81,9 +81,10 @@ class Config:
         # as pastas que o comum monta a partir do projeto também passam pelos espelhos (comum._espelho): original absoluto -> cópia
         out["espelhos"] = {str(Path(d["raiz"]) / pre): str(Path(dest)) for pre, dest in d.get("espelhos", {}).items()}
         out["regras"] = d["regras"]
-        for chave in ("rad_versoes", "rad_conferencia"):
-            if d.get(chave):
-                out[chave] = str(self.caminho(d[chave]))
+        if d.get("rad_versoes"):
+            out["rad_versoes"] = str(self.caminho(d["rad_versoes"]))
+        if d.get("rad_conferencia"):        # a conferência da coleta do RAD é curada e versionada: caminho relativo vale a partir do checkout
+            out["rad_conferencia"] = str(self.do_projeto(d["rad_conferencia"]))
         for chave in ("constantes", "constantes_camada", "datados"):
             out[chave] = {k: ([str(self.caminho(x)) for x in v] if isinstance(v, list) else str(self.caminho(v))) for k, v in d.get(chave, {}).items()}
         # o eB2 lê a COTAHIST com o parser do MarketData; no FF3, o do projeto de origem (PROJ/marketdata). No pacote, o do próprio checkout: o

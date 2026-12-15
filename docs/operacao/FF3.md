@@ -58,7 +58,21 @@ O pesquisador decidiu em 07/12/2026 as regras novas da 2.25 (cartões daquele di
 
 O `e02_documentos_acoes.py` e o `v2_06_acoes.py` do pacote são os do FF3 2.25. O que mudou em relação a eles está inteiro em [tests/ff3_desvios_2_25.diff](../../tests/ff3_desvios_2_25.diff), que o teste cobra: as chaves das regras que não tinham chave no FF3 e uma correção. No `v2_06` da 2.25, a linha que guarda os eventos inferidos por salto de preço ficou dentro do `if pre_conf` (erro de recuo): `eventos_inferidos` só guardava as espécies do `itr_contra_fre_zero`, e a tesouraria deixava de andar com os demais eventos inferidos. Ela volta para o `if inferidos`, como na 2.24. O teste também roda o `serie()` da 2.24 e o do pacote, com as regras desligadas, em 3.000 casos sintéticos, e cobra o mesmo resultado.
 
-A 2.25 nunca rodou inteira, então não tem lista de insumos. A primeira rodada usa uma declaração larga, por pastas ([config/ff3/insumos_v2_25_largo.csv](../../config/ff3/insumos_v2_25_largo.csv)), com `--so-registrar`. Depois, `declarar` grava em `<saída>/insumos/declarados_da_rodada.csv` o que a rodada leu, com sha256 e bytes, e essa lista vira a declaração da rodada seguinte.
+A regra `VERSOES_RAD` só roda com a coleta do RAD fechada. Os arquivos que fecham a coleta são curados e ficam versionados em [versionado/insumos/ff3/rad_conferencia](../../versionado/insumos/ff3/rad_conferencia/sem_quadro_conferidos.csv). A chave `rad_conferencia` da configuração aponta para essa pasta, com caminho relativo ao checkout:
+- `conferencia_coleta.json`: o sha256 da lista e do `trechos.csv`;
+- `sem_quadro_conferidos.csv`: os documentos sem quadro de capital emitido, cada um com a causa, conferidos em 14/12/2026 por máquina e à mão.
+
+Três decisões de 14/12/2026 valem aqui:
+- Um FRE que só preenche o campo do capital autorizado vale como ações emitidas se outro documento da companhia confirmar a mesma quantidade, a 0,5%, entregue até 400 dias antes ou depois (cartão das 08:22 UTC). Sem essa confirmação, fica fora com a causa.
+  - Desde a revisão independente de 15/12/2026, um mesmo documento confirma todas as espécies. A espécie positiva tem de bater a 0,5%, e a zerada ou vazia tem de vir zerada ou vazia também.
+  - O registro (`acoes_docs_versoes_rad`) grava qual documento confirmou, a data, as quantidades e se ele é posterior ao FRE.
+  - Decisão do Heitor (cartão de 15/12/2026, 15:19 UTC): "Só sem documento contrário no meio". A confirmação não vale se um documento com capital emitido, entregue entre o FRE e o que confirma, traz quantidade diferente. Nesse caso, vale o confirmador mais próximo sem contrário no meio; se não houver nenhum, o FRE fica fora com a causa `so_capital_autorizado_documento_contrario_no_meio`.
+- Um documento que o próprio RAD não entrega fica fora com a causa `documento_quebrado_no_rad`.
+- O ITR do formato pequeno do RAD é lido como o trecho literal.
+
+A primeira rodada da 2.25 usou uma declaração larga, por pastas ([config/ff3/insumos_v2_25_largo.csv](../../config/ff3/insumos_v2_25_largo.csv)), com `--so-registrar`. Com ela, um arquivo apagado de dentro de uma pasta declarada passa sem aviso. Foi o que aconteceu em 15/12/2026: a limpeza do PC tinha apagado a COTAHIST de 2010 e de 2023, e a cadeia rodou sem os dois anos.
+
+Desde a rodada definitiva de 15/12/2026, a declaração é arquivo a arquivo ([config/ff3/insumos_v2_25.csv](../../config/ff3/insumos_v2_25.csv)). Ela é a saída do `declarar` (18.941 arquivos com sha256 e bytes). A única exceção é a coleta do RAD, que entra como uma linha de pasta, porque o e02 confere a lista e o `trechos.csv` pelo [conferencia_coleta.json](../../versionado/insumos/ff3/rad_conferencia/conferencia_coleta.json). Uma rodada nova para na etapa `insumos` se faltar um arquivo ou se o sha256 dele mudar.
 
 ## Uso
 

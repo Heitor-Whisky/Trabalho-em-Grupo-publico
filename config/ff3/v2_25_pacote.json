@@ -1,5 +1,5 @@
 {
- "descricao": "FF3 2.25 (regras decididas em 07/12/2026), critério contemporâneo, pela cadeia do pacote. A 2.25 nunca rodou inteira: a primeira rodada usa a declaração larga (insumos_v2_25_largo.csv) com --so-registrar, e 'declarar' gera a lista com sha256 da rodada seguinte. 'conferir' compara com a 2.24 (as diferenças são as das regras novas, cada linha com causa).",
+ "descricao": "FF3 2.25 (regras decididas em 07/12/2026), critério contemporâneo, pela cadeia do pacote. A declaração (insumos_v2_25.csv) é a lista arquivo a arquivo, com sha256, do que a rodada definitiva de 15/12/2026 leu; as pastas do RAD ficam numa linha de pasta, porque o e02 confere a coleta pelo conferencia_coleta.json. A declaração larga da primeira rodada (insumos_v2_25_largo.csv) fica como histórico: com ela, um arquivo apagado de uma pasta declarada passou sem aviso (COTAHIST 2010 e 2023, 15/12/2026). 'conferir' compara com a 2.24 (as diferenças são as das regras novas, cada linha com causa).",
  "raiz": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA",
  "ff3": "Trabalho Fama 3 Fatores",
  "versao": "Trabalho Fama 3 Fatores/ff3_v2_25",
@@ -14,7 +14,7 @@
   "pacote": "ff3_v3_12"
  },
  "python": "C:/Users/hcarr/anaconda3/python.exe",
- "insumos_declarados": "config/ff3/insumos_v2_25_largo.csv",
+ "insumos_declarados": "config/ff3/insumos_v2_25.csv",
  "espelhos": {},
  "datados": {
   "E08": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa",

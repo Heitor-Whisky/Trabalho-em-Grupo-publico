@@ -139,13 +139,16 @@ def _num_br(t):
         return None
 
 
-def _capital_fre_trecho(blobs):
+def _capital_fre_trecho(blobs, autorizado=False):
     """quadro 17.1 de um FRE do RAD (trechos): mesma escolha de fre_emitidas — prioridade integralizado > emitido > subscrito, depois a autorização mais recente.
     Formato antigo (até 2022, CapitalSocial.xml): CodigoTipoCapital 3 = integralizado, 1 = emitido, 2 = subscrito (4 = autorizado, fora). Formato novo:
     InformacoesCapitalSocial com TipoCapital por extenso. Devolve dict (tipo_capital, aprov, ON, PN, valor_capital) ou None."""
     import re as _re
     from datetime import date as _d
     cod = {"3": ("Capital Integralizado", 0), "1": ("Capital Emitido", 1), "2": ("Capital Subscrito", 2)}
+    prior = PRIOR
+    if autorizado:      # marketdata (decisão do pesquisador, cartão 14/12/2026 08:22 UTC): só o quadro do capital autorizado, para conferir contra outro documento
+        cod, prior = {"4": ("Capital Autorizado", 3)}, {"Capital Autorizado": 3}
     lin = []
     for n, b in blobs:
         if n == "CapitalSocial.xml":
@@ -163,10 +166,10 @@ def _capital_fre_trecho(blobs):
                 g = lambda tag: (lambda m_: m_.group(1).decode("utf-8", "replace").strip() if m_ else None)(
                     _re.search(rb"<" + tag + rb">(.*?)</" + tag + rb">", reg_, _re.S))
                 t = g(b"TipoCapital")
-                if t in PRIOR:
+                if t in prior:
                     d = g(b"DataAutorizacao") or ""
                     iso = f"{d[6:10]}-{d[3:5]}-{d[0:2]}" if len(d) == 10 else ""
-                    lin.append((PRIOR[t], iso, t, _num_br(g(b"QtdAcoesOrdinarias")), _num_br(g(b"QtdAcoesPreferenciais")), _num_br(g(b"ValorCapital")), False))
+                    lin.append((prior[t], iso, t, _num_br(g(b"QtdAcoesOrdinarias")), _num_br(g(b"QtdAcoesPreferenciais")), _num_br(g(b"ValorCapital")), False))
     if not lin:
         return None
     # formato antigo (CapitalSocial.xml): autorização mais recente, depois o tipo (integralizado > emitido > subscrito): a ordem validada na amostra do RAD
@@ -197,7 +200,9 @@ def _versoes_rad(E):
              "emitidas": pl.Float64, "tipo_capital": pl.String, "ano_fre": pl.Int32, "aprov": pl.Date, "valor_capital": pl.Float64}
     sch_i = {"company_id": pl.String, "especie": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_ref": pl.Date, "data_pub": pl.Date,
              "pub_primeira": pl.Date, "versao_maxima": pl.Int64, "n_versoes_indice": pl.UInt32, "emitidas": pl.Float64, "tesouraria": pl.Float64}
-    vazio = (pl.DataFrame(schema=sch_f), pl.DataFrame(schema=sch_i), pl.DataFrame(schema={"id_rad": pl.String, "decisao": pl.String}))
+    sch_r = {"id_rad": pl.String, "decisao": pl.String, "confirmado_por": pl.String, "confirmacao_data": pl.Date, "confirmacao_ON": pl.Float64,
+             "confirmacao_PN": pl.Float64, "confirmacao_dias": pl.Int64, "confirmacao_posterior": pl.Boolean}
+    vazio = (pl.DataFrame(schema=sch_f), pl.DataFrame(schema=sch_i), pl.DataFrame(schema=sch_r))
     if not _cm.VERSOES_RAD or _cm.CRITERIO == "retrospectiva_sem_coleta_enet" or (_cm.CRITERIO != "contemporanea" and not _cm.RAD_NA_PRINCIPAL):
         # marketdata: chave VERSOES_RAD desligada = 2.24 (sem as versões do RAD)
         # v2.25 (revisão, item 1): RAD_NA_PRINCIPAL = False: as versões do RAD só entram na contemporânea até a decisão do pesquisador
@@ -217,17 +222,32 @@ def _versoes_rad(E):
         raise SystemExit(f"v2.25 (d): {idx} difere do sha256 gravado no fim da coleta. A rodada para.")
     sq = _cm.RAD_SEM_QUADRO_CONFERIDOS
     sem_quadro_ok = set(pl.read_csv(_io.BytesIO(E.ler_bytes(sq)), infer_schema_length=0)["id_rad"].to_list()) if sq.exists() else set()
+    so_autorizado = set()
+    if sq.exists():
+        _sq0 = pl.read_csv(_io.BytesIO(E.ler_bytes(sq)), infer_schema_length=0)
+        if "causa" in _sq0.columns:
+            so_autorizado = set(_sq0.filter(pl.col("causa").str.starts_with("so_capital_autorizado:"))["id_rad"].to_list())
     tre = pl.read_csv(_io.BytesIO(tb), infer_schema_length=0) if tb else pl.DataFrame(schema={c: pl.String for c in ("id_rad", "versao_confere", "bytes_identicos", "erro", "trechos_sha256", "conferencia")})
     tre = tre.unique("id_rad", keep="last")
     ok = tre.filter(pl.col("bytes_identicos") == "True", pl.col("versao_confere") == "True", pl.col("erro").fill_null("") == "")
     falta = lista.join(ok.select("id_rad"), on="id_rad", how="anti")
+    # marketdata (fechamento da coleta do RAD, 14/12/2026): documento que o próprio RAD não entrega (página com erro, arquivo vazio), conferido à mão e listado
+    # em sem_quadro_conferidos.csv com a causa documento_quebrado_no_rad, fica fora com a causa; qualquer outro que falte ainda para a rodada
+    quebrados = set()
+    if sq.exists():
+        _sq = pl.read_csv(_io.BytesIO(E.ler_bytes(sq)), infer_schema_length=0)
+        if "causa" in _sq.columns:
+            quebrados = set(_sq.filter(pl.col("causa").str.starts_with("documento_quebrado_no_rad"))["id_rad"].to_list())
+    fora_quebrados = falta.filter(pl.col("id_rad").is_in(sorted(quebrados)))
+    falta = falta.filter(~pl.col("id_rad").is_in(sorted(quebrados)))
     if falta.height:
         destino = _cm.LOGS / "rad_versoes_faltantes.csv"
         falta.join(tre.select("id_rad", "conferencia", "versao_confere", "bytes_identicos", "erro"), on="id_rad", how="left").write_csv(destino)
         raise SystemExit(f"v2.25 (d): {falta.height} de {lista.height} documentos da lista do RAD sem trecho conferido; lista em {destino}. A rodada para (não usa o comportamento antigo).")
     sha = {r["id_rad"]: _j.loads(r["trechos_sha256"]) for r in ok.iter_rows(named=True)}
-    rf, ri, reg, parar = [], [], [], []
-    for r in lista.sort("tipo_doc", "company_id", "data_entrega", "id_rad").iter_rows(named=True):
+    rf, ri, reg, parar, autorizados = [], [], [], [], []
+    reg += [{"id_rad": i, "decisao": "documento_quebrado_no_rad (conferido em sem_quadro_conferidos.csv): fica fora"} for i in sorted(fora_quebrados["id_rad"].to_list())]
+    for r in lista.join(fora_quebrados.select("id_rad"), on="id_rad", how="anti").sort("tipo_doc", "company_id", "data_entrega", "id_rad").iter_rows(named=True):
         d = _cm.RAD_VERSOES / "trechos" / r["id_rad"]
         blobs = []
         for nome, h in sorted(sha[r["id_rad"]].items()):
@@ -238,6 +258,11 @@ def _versoes_rad(E):
         entrega = __import__("datetime").date.fromisoformat(r["data_entrega"][:10])
         if r["tipo_doc"] == "FRE":
             c = _capital_fre_trecho(blobs)
+            if (c is None or c["ON"] is None) and r["id_rad"] in so_autorizado:
+                ca = _capital_fre_trecho(blobs, autorizado=True)
+                if ca is not None and ca["ON"] is not None:
+                    autorizados.append((r, entrega, ca))
+                    continue
             if c is None or c["ON"] is None:
                 # v2.25 (revisão, item 3): só fica fora se conferido à mão (sem_quadro_conferidos.csv); senão a rodada para com a lista
                 if r["id_rad"] in sem_quadro_ok:
@@ -270,12 +295,73 @@ def _versoes_rad(E):
                            "data_pub": entrega, "pub_primeira": None, "versao_maxima": int(r["versao_maxima"]) if r["versao_maxima"] else None, "n_versoes_indice": None,
                            "emitidas": q, "tesouraria": t})
             reg.append({"id_rad": r["id_rad"], "decisao": "incluido"})
+    # marketdata (decisão do pesquisador, cartão 14/12/2026 08:22 UTC): FRE do RAD com a quantidade só no campo do capital autorizado (conferido à mão em
+    # sem_quadro_conferidos.csv, causa so_capital_autorizado) vale como ações emitidas só se outro documento da companhia (ITR/DFP, FRE dos dados abertos ou do RAD
+    # com quadro de capital emitido), entregue até 400 dias antes ou depois, traz a mesma quantidade; senão fica fora com a causa.
+    # Na medição de 14/12/2026, 78% das espécies comparáveis batiam: a companhia pôs as ações emitidas no campo do autorizado.
+    # Revisão independente do PR 103 (15/12/2026): (A1) UM MESMO documento confirma todas as espécies: a positiva a 0,5% e a zerada ou vazia com zero ou vazio;
+    # (A2) o registro grava o documento que confirmou (o mais próximo na entrega; no empate, o anterior), a data, as quantidades e se ele é posterior ao FRE
+    # (confirmação posterior, como a data da prova do erro provado, 13/12/2026).
+    if autorizados:
+        _fc = E.ler_v2("fre_capital").filter(pl.col("Tipo_Capital").is_in(list(PRIOR)))
+        _cc = E.ler_v2("cvm_composicao")
+        _txt = lambda c_: pl.col(c_).cast(pl.String).fill_null("") if c_ else pl.lit("")
+        vizinhos = pl.concat([
+            _fc.select("company_id", pl.col("data_entrega").cast(pl.String).str.slice(0, 10).str.to_date(strict=False).alias("d"),
+                       num("Quantidade_Acoes_Ordinarias").alias("ON"), num("Quantidade_Acoes_Preferenciais").alias("PN"),
+                       pl.concat_str([pl.lit("FRE dados abertos "), _txt("ID_Documento" if "ID_Documento" in _fc.columns else None), pl.lit(" v"),
+                                      _txt("Versao" if "Versao" in _fc.columns else None)]).alias("fonte")),
+            _cc.select("company_id", pl.col("data_entrega").cast(pl.String).str.slice(0, 10).str.to_date(strict=False).alias("d"),
+                       num("QT_ACAO_ORDIN_CAP_INTEGR").alias("ON"), num("QT_ACAO_PREF_CAP_INTEGR").alias("PN"),
+                       pl.concat_str([_txt("doc" if "doc" in _cc.columns else None), pl.lit(" dados abertos "), _txt("data_ref" if "data_ref" in _cc.columns else None),
+                                      pl.lit(" v"), _txt("versao" if "versao" in _cc.columns else None)]).alias("fonte")),
+            pl.DataFrame([{"company_id": x["company_id"], "d": x["data_pub"], "esp": x["especie"], "q": x["emitidas"], "fonte": f"{x['tipo_doc']} RAD {x['doc_id']} v{x['versao']}"}
+                          for x in rf + ri], schema={"company_id": pl.String, "d": pl.Date, "esp": pl.String, "q": pl.Float64, "fonte": pl.String})
+            .pivot(on="esp", index=["company_id", "d", "fonte"], values="q", aggregate_function="first")
+            .select("company_id", "d", *[(pl.col(e_) if e_ in ("ON", "PN") else pl.lit(None)).cast(pl.Float64).alias(e_) for e_ in ("ON", "PN")], "fonte")
+            if rf + ri else pl.DataFrame(schema={"company_id": pl.String, "d": pl.Date, "ON": pl.Float64, "PN": pl.Float64, "fonte": pl.String}),
+        ], how="vertical_relaxed").filter(pl.col("d").is_not_null())
+        for r, entrega, ca in autorizados:
+            v = vizinhos.filter(pl.col("company_id") == r["company_id"], (pl.col("d") - pl.lit(entrega)).dt.total_days().abs() <= 400)
+            cond = []
+            for esp in ("ON", "PN"):
+                q = ca[esp] or 0.0
+                cond.append((((pl.col(esp) / q) - 1).abs() <= 0.005).fill_null(False) if q > 0 else pl.col(esp).fill_null(0.0) == 0)
+            positivo = any((ca[e_] or 0.0) > 0 for e_ in ("ON", "PN"))
+            v = v.with_columns((pl.col("d") - pl.lit(entrega)).dt.total_days().alias("dias"), pl.all_horizontal(cond).alias("igual"))
+            # Decisão do pesquisador (cartão Q1 da revisão, 15/12/2026 15:19 UTC): "Só sem documento contrário no meio": não vale a confirmação se um documento
+            # com capital emitido, entregue entre o FRE e o que confirma, traz quantidade diferente; vale o confirmador mais próximo sem contrário no meio
+            contrarios = v.filter(~pl.col("igual"), pl.col("ON").is_not_null() | pl.col("PN").is_not_null())
+            k, barrado = None, None
+            for k_ in (v.filter("igual").sort(pl.col("dias").abs(), "dias", "fonte").iter_rows(named=True) if positivo else ()):
+                lo, hi = sorted((0, k_["dias"]))
+                meio = contrarios.filter(pl.col("dias") > lo, pl.col("dias") < hi)
+                if meio.height:
+                    barrado = barrado or (k_, meio.sort(pl.col("dias").abs()).row(0, named=True))
+                    continue
+                k = k_
+                break
+            if k is not None:
+                for esp in ("ON", "PN"):
+                    rf.append({"company_id": r["company_id"], "especie": esp, "tipo_doc": "FRE", "doc_id": r["id_rad"], "versao": int(r["versao"]), "data_ref": entrega,
+                               "data_pub": entrega, "emitidas": ca[esp], "tipo_capital": "Capital Autorizado (confirmado)",
+                               "ano_fre": int(r["ano_fre"]) if r["ano_fre"] else None, "aprov": ca["aprov"], "valor_capital": ca["valor_capital"]})
+                reg.append({"id_rad": r["id_rad"], "decisao": "incluido: capital autorizado confirmado por outro documento (0,5%, 400 dias)",
+                            "confirmado_por": k["fonte"], "confirmacao_data": k["d"], "confirmacao_ON": k["ON"], "confirmacao_PN": k["PN"],
+                            "confirmacao_dias": k["dias"], "confirmacao_posterior": k["dias"] > 0})
+            elif barrado is not None:
+                k_, m_ = barrado
+                reg.append({"id_rad": r["id_rad"], "decisao": f"so_capital_autorizado_documento_contrario_no_meio ({m_['fonte']} de {m_['d']} entre o FRE e o confirmador): fica fora",
+                            "confirmado_por": k_["fonte"], "confirmacao_data": k_["d"], "confirmacao_ON": k_["ON"], "confirmacao_PN": k_["PN"],
+                            "confirmacao_dias": k_["dias"], "confirmacao_posterior": k_["dias"] > 0})
+            else:
+                reg.append({"id_rad": r["id_rad"], "decisao": "so_capital_autorizado_nao_confirmado (nenhum documento com todas as espécies iguais, a 0,5%, em 400 dias): fica fora"})
     if parar:
         destino = _cm.LOGS / "rad_versoes_sem_quadro_ou_referencia.csv"
         pl.DataFrame(parar, schema={"id_rad": pl.String, "tipo_doc": pl.String, "causa": pl.String, "detalhe": pl.String}).sort("id_rad").write_csv(destino)
         raise SystemExit(f"v2.25 (d): {len(parar)} documentos da lista do RAD sem quadro de capital (não conferidos) ou com referência diferente; lista em {destino}. "
                          "A rodada para.")
-    out = (pl.DataFrame(rf, schema=sch_f), pl.DataFrame(ri, schema=sch_i), pl.DataFrame(reg, schema={"id_rad": pl.String, "decisao": pl.String}))
+    out = (pl.DataFrame(rf, schema=sch_f), pl.DataFrame(ri, schema=sch_i), pl.DataFrame(reg, schema=sch_r))
     _RAD_CACHE["r"] = out
     return out
 
@@ -342,7 +428,9 @@ def _capital_de_xml(blobs):
             m = _re.search(r"<CodigoCvm>([\d-]+)</CodigoCvm>", t)                # formato de 2021 em diante: "01945-3" (dígito após o hífen)
             if m:
                 out["codigo_cvm"] = m.group(1).replace("-", "")
-        if n.startswith("ComposicaoCapital_trecho"):                         # v2.12: formato de 2021 em diante (trecho literal de <ComposicaoCapital>)
+        # marketdata (fechamento da coleta do RAD, 14/12/2026): no formato pequeno do RAD (<cvm>ITR<dd-mm-aaaa>vN.xml, XML inteiro guardado como trecho), o
+        # quadro <ComposicaoCapital> é o mesmo do trecho literal; antes, só o nome ComposicaoCapital_trecho era lido e o ITR ficava "sem composição"
+        if n.startswith("ComposicaoCapital_trecho") or _re.fullmatch(r"\d{6}(ITR|DFP)\d{2}-\d{2}-\d{4}v\d+\.xml", n):   # v2.12: formato de 2021 em diante
             for bloco, sufixo in (("CaptalIntegralizado", "CapitalIntegralizado"), ("Tesouraria", "Tesouraria")):
                 mb = _re.search(rf"<{bloco}>(.*?)</{bloco}>", t, _re.S)
                 if mb:

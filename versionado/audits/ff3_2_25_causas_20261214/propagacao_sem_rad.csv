@@ -1,0 +1,9 @@
+tabela,linhas,acoes_diarias,e02,inferido,so_12_algarismos,sem_explicacao,companhias_sem_explicacao
+camada__base_diaria,75676,31254,26910,10702,45720,0,""
+dados__base_mestre_diaria,75676,31254,26910,10702,45720,0,""
+camada__mktcap_mensal,9818,9818,4730,408,0,0,""
+dados__capitalizacao_documental,10740,10582,5252,440,0,0,""
+camada__conferencia_b3_atual,130,130,52,2,0,0,""
+dados__acoes_docs_emitidas_temporal,123,84,123,0,0,0,""
+dados__reconciliacao_quantidades,62,49,62,0,0,0,""
+camada__eventos_aplicados,3,3,3,3,0,0,""
