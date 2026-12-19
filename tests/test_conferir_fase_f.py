@@ -38,3 +38,19 @@ def test_toda_regra_de_versionado_live_aparece_na_conferencia_das_releases():
     item = mod.regras_vivas()
     vistos = {l["arquivo"] for l in item["linhas"]} | mod.NAO_REGRA
     assert {p.name for p in (ROOT / "versionado/live").glob("*.json")} <= vistos
+
+
+def test_o_b1_fecha_pela_prova_do_pc_e_nao_pela_existencia_de_regra_antiga(tmp_path, monkeypatch):
+    """Revisão do PR 115, M2: o B1 fica ok quando a saída de provar_b1.py traz todo documento refeito ou em dia e as contagens esperadas."""
+    mod = _modulo()
+    cfg = json.loads((ROOT / "config/fase_f/rodada6.json").read_text("utf8"))
+    b1 = next(b for b in cfg["portao"]["bloqueios"] if b["id"] == "B1")
+    monkeypatch.setattr(mod, "ROOT", tmp_path)
+    assert mod.prova_b1()["ok"] is False
+    saida = tmp_path / b1["prova"]
+    saida.parent.mkdir(parents=True)
+    contagem = {"documentos_na_rodada": 61, "regras_na_rodada": 7121, "documentos_de_regra_fora_da_rodada": {"162684 v1": 30, "162721 v1": 17}}
+    saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")
+    assert mod.prova_b1()["ok"] is True
+    saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia_pela_marca": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")
+    assert mod.prova_b1()["ok"] is False

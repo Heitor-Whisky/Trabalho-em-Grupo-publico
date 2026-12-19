@@ -142,8 +142,8 @@ def ff3() -> dict:
 
 
 def regras_curadas_em_documento_antigo(ano_minimo_da_safra: int) -> dict:
-    """B1: as regras curadas cujo documento tem referência anterior ao primeiro ano de uma safra de sete anos. A safra não traz esses documentos, e
-    vintage.refreshed_controls para com 'a safra não traz o documento'; a preparação completa para no curated_rules_guard."""
+    """B1: as regras curadas cujo documento tem referência anterior ao primeiro ano de uma safra de sete anos (a safra não os traz; o preparo completo os
+    refaz pelas linhas liberadas da v17) e a prova do preparo completo no PC (prova_b1)."""
     regras = json.loads((LIVE / "regras_curadas.json").read_text("utf8"))["rules"]
     por_doc = Counter((str(r["match"]["document_id"]), int(r["match"]["filing_version"])) for r in regras)
     try:
@@ -158,11 +158,29 @@ def regras_curadas_em_documento_antigo(ano_minimo_da_safra: int) -> dict:
     junto = alvo.join(docs, on=["document_id", "filing_version"], how="left").with_columns(ano=pl.col("reference_date").str.slice(0, 4).cast(pl.Int64, strict=False))
     fora = junto.filter(pl.col("ano") < ano_minimo_da_safra)
     por_ano = {str(a): {"documentos": d, "regras": r} for a, d, r in junto.group_by("ano").agg(pl.len(), pl.col("regras").sum()).sort("ano").iter_rows()}
-    return _item(PENDENTE if fora.height else OK, "B1: regras curadas em documento que uma safra de sete anos não traz",
+    prova = prova_b1()
+    return _item(OK if prova["ok"] else PENDENTE, "B1: preparo completo com as regras curadas, provado no PC",
                  primeiro_ano_da_safra=ano_minimo_da_safra, regras=len(regras), documentos=len(por_doc),
-                 fora_da_safra={"documentos": fora.height, "regras": int(fora["regras"].sum() or 0)}, por_ano=por_ano,
-                 causa=("o preparo completo refaz os controles desses documentos pelas linhas liberadas da v17 (vintage.full_controls, 19/12/2026); "
-                        "falta a prova no PC, no primeiro preparo da rodada6" if fora.height else None))
+                 fora_da_safra={"documentos": fora.height, "regras": int(fora["regras"].sum() or 0)}, por_ano=por_ano, prova=prova,
+                 causa=None if prova["ok"] else ("o preparo completo refaz os controles pelas linhas liberadas da v17 (vintage.full_controls, PR 115); "
+                                                 "falta a prova no PC (provar_b1.py, revisão do PR 115, C3)"))
+
+
+def prova_b1() -> dict:
+    """A prova do B1 (revisão do PR 115, M2): o critério é a saída de provar_b1.py registrada, com todo documento refeito ou em dia e as contagens
+    esperadas de config/fase_f/rodada6.json, não a existência de regra em documento antigo (que é permanente)."""
+    b1 = next(b for b in json.loads(CONFIG.read_text("utf8"))["portao"]["bloqueios"] if b["id"] == "B1")
+    path = ROOT / b1["prova"]
+    if not path.exists():
+        return {"ok": False, "arquivo": b1["prova"], "causa": "sem a saída da prova"}
+    saida = json.loads(path.read_text("utf8"))
+    contagem = (saida.get("controles") or {}).get("regras_na_rodada") or {}
+    estados = saida.get("estados") or {}
+    esperado = b1["esperado"]
+    achado = {"documentos_na_rodada": contagem.get("documentos_na_rodada"), "regras_na_rodada": contagem.get("regras_na_rodada"),
+              "documentos_de_regra_fora_da_rodada": sorted(contagem.get("documentos_de_regra_fora_da_rodada") or {})}
+    ok = set(estados) <= {"refeito", "em_dia"} and achado == esperado
+    return {"ok": ok, "arquivo": b1["prova"], "estados": estados, "achado": achado, "esperado": esperado}
 
 
 def capitalizacao_pre_v15_3() -> dict:
