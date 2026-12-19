@@ -1,0 +1,128 @@
+{
+ "descricao": "Parâmetros da rodada inteira da fase F (plano de implementação de 12/12/2026): FF3 2.25 pelo pacote, capitalização da base inteira, safra nova e rodada inteira do motor com as regras novas, base pela cadeia do pacote, estresse refeito e publicação com versão nova. Rascunho de 19/12/2026: nada aqui roda sozinho. O roteiro está em docs/pesquisa/FASE_F_RODADA_INTEIRA.md e a conferência em scripts/conferir_fase_f.py. Campo com '<...>' é preenchido no dia, no PC.",
+ "rotulos": {
+  "rodada_dicionario": "rodada6_0",
+  "rodada_safra": "rodada6_1",
+  "rodada": "rodada6",
+  "base": "rodada6_base",
+  "anterior": "rodada5",
+  "base_anterior": "rodada5_base",
+  "versao_esperada": "4.0",
+  "_versao": "rodada5 e rodada5_base são a Base 3.0 (versionado/live/versoes_base.json). Todas as regras da fase E mudam o fecho de marketdata/live e as regras de contrato: o X sobe, então a rodada6 deve sair Base 4.0 (painel com completa false, tag base-4.0-painel) e a rodada6_base completa a 4.0 (tag base-4.0)."
+ },
+ "pc": {
+  "python": "C:/Users/hcarr/anaconda3/envs/P314/python.exe",
+  "motor": "C:/motor_execucoes",
+  "disco_livre_minimo_gb": 52,
+  "teto_conferencia_gb": 4.0,
+  "ambiente": {"MKL_THREADING_LAYER": "sequential", "MKL_CBWR": "COMPATIBLE", "PYTHONUTF8": "1", "PYTHONHASHSEED": "0"},
+  "_disco": "52 GB é o piso da rodada inteira (MIN_FREE_GB do atualizar). A rodada5 terminou com 28 GB livres partindo de 55,5 GB: a rodada6 escreve cerca de 27 GB, mais a FF3 e a capitalização. Em 14/12/2026 o C: tinha 38 GB livres."
+ },
+ "portao": {
+  "_leia_me": "O que precisa estar fechado antes de cada etapa pesada. scripts/conferir_fase_f.py confere o que dá para conferir por arquivo; o resto é marcado à mão no roteiro.",
+  "prs": [
+   {"pr": 103, "o_que": "FF3 2.25: fechamento da coleta do RAD (insumos_v2_25.csv, regra do capital autorizado)", "antes_de": "F1"},
+   {"pr": 114, "o_que": "FF3: tesouraria pela posição mais recente do FRE do RAD (TESOURARIA_POSICAO_MAIS_RECENTE)", "antes_de": "F1"}
+  ],
+  "bloqueios": [
+   {"id": "B1", "antes_de": "F3", "o_que": "Preparo inteiro com as regras curadas em documento antigo. Código feito em 19/12/2026 (vintage.full_controls, PR 115): o preparo completo refaz os controles dos documentos que uma regra curada ou a política alcançam pelas linhas liberadas da v17, com a prova de refreshed_controls. São 61 documentos (7.121 regras) na rodada6_0, não só os 39 antigos; 162684 v1 e 162721 v1 (47 regras) chegam com a safra. Falta a prova no PC (revisão do PR 115, C3): versionado/audits/fase_f_20261219/provar_b1.py pelo conferir, com a saída em versionado/audits/fase_f_20261219/pc/prova_b1.json.", "prova": "versionado/audits/fase_f_20261219/pc/prova_b1.json", "esperado": {"documentos_na_rodada": 61, "regras_na_rodada": 7121, "documentos_de_regra_fora_da_rodada": ["162684 v1", "162721 v1"]}},
+   {"id": "B2", "antes_de": "F2", "o_que": "Capitalização da base inteira: faltam documento, entrega e sha256 das 8 regras e das 41 linhas anteriores à v15.3 (versionado/audits/capitalizacao_base_inteira_20261208). Só a Gol entrou em estruturais.json. Sem isso, a linha-base nova volta ao valor cru nessas linhas (Azul 1/75, Track & Field 1/10, units STBP11, TAEE11, ALUP11, ABRE11, Iguatemi)."},
+   {"id": "B3", "antes_de": "F4", "o_que": "A cadeia-base não tem as opções da base nova: dívida sobre ativo sem arrendamento (base.debt_without_leases, decisão B2 de 08/12/2026; era opção do configurar.py que saiu do master) e a situação do FCA na data (quality_flags.fca_situation, desligada por padrão; pede mudar a etapa configurar-base)."},
+   {"id": "B4", "antes_de": "F4", "o_que": "A cadeia-base não pega o pesado.lock nas etapas pesadas, e a etapa camadas teve pico de 9,06 GB na prova do C1, acima do vigia: medir antes da rodada."},
+   {"id": "B5", "antes_de": "F3", "o_que": "Geradores por safra (M4 dos PRs 104 e 109): rodar os geradores do zero do comparativo e do comparativo copiado sobre a safra nova e levar as regras novas a regras_curadas.json antes do preparo."},
+   {"id": "B6", "antes_de": "F3", "o_que": "Ids das contas documentais com local_file (313 chaves em current_config_v17.json, pendencias/ebitda_divulgado.md): migrar antes da rodada inteira ou confirmar que a rodada não depende deles."},
+   {"id": "B7", "antes_de": "F4", "o_que": "Fila de curadoria do mercado, sobreposição e prova da extensão fora do pacote (fase D; scripts na tag arquivo-pre-c1)."},
+   {"id": "B8", "antes_de": "F1", "o_que": "FF3 2.25: M1 (a camada v2_* não lê o RAD e diverge do documental onde o RAD corrige, 011975 e 011991) e M2 (causa das 33 linhas que viram NA), da revisão do PR 103."}
+  ]
+ },
+ "f0_fontes": {
+  "_leia_me": "Downloads leves, entre pesadas, cada um em pasta nova (dados não confiáveis: python -I, nunca executar).",
+  "safra_cvm": "data/raw/safras/<AAAAMMDD>",
+  "mercado_b3": "fontes b3 (COTAHIST do ano e eventos B3) e depois fontes yahoo, nessa ordem",
+  "fre_capital": "C:/motor_execucoes/fre_capital_<AAAAMMDD>",
+  "catalogo_ebitda_divulgado": "C:/motor_execucoes/ebitda_divulgado_<AAAAMMDD>/catalogo_ebitda_divulgado.json",
+  "coleta_ebitda": {
+   "coleta": "versionado/audits/ebitda_divulgado_calibracao_20261129/coleta_final/coleta.csv",
+   "documentos": "versionado/audits/ebitda_divulgado_calibracao_20261129/documentos_candidatos.csv",
+   "revisado_em": "2026-12-06"
+  }
+ },
+ "f1_ff3": {
+  "config": "config/ff3/v2_25_pacote.json",
+  "saida": "C:/motor_execucoes/ff3_pacote_v2_25",
+  "regras_que_tem_de_estar_ligadas": ["QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "B2_REFERENCIA_ANTES_DA_APROVACAO", "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD",
+                                      "ZERO_E_PASSO", "REINICIO_COM_TESTES", "FRE_TODA_HISTORIA", "PORTAO_FRE_CONFIRMADO", "ANCORA_NA_DATA_EX", "CAPITAL_EM_REAIS_IGNORADO",
+                                      "ITR_CONTRA_FRE_ZERO", "EMPATE_ITR_ANTES_DO_FRE"],
+  "regras_que_entram_com_os_prs": {"TESOURARIA_POSICAO_MAIS_RECENTE": 114},
+  "tabela": "capitalizacao_documental.parquet (variante contemporânea), a linha-base da F2"
+ },
+ "f2_capitalizacao": {
+  "regras": "versionado/live/capitalizacao",
+  "saida": "C:/motor_execucoes/capitalizacao_rodada6",
+  "mes_cobertura": ["<AAAA-MM>"],
+  "patrimonio": "rodada6",
+  "_patrimonio": "Recomendação do roteiro: rodar a F3 antes da F2, para a parte C ler o patrimônio do painel novo (rodada6) e não o da rodada5. A F3 não depende da F1 nem da F2.",
+  "cotahist": ["<COTAHIST diário de 2010 em diante, de liquidez_classe.ler_cotahist>", "versionado/research/cotahist_b3_2009_20261210/cotacoes.parquet"],
+  "comparar": "<tabela vigente da rodada5_base>"
+ },
+ "f3_motor": {
+  "dicionario_de_origem": "versionado/audits/ebitda_dfc_20261128/current_dictionary_20261128.json",
+  "_dicionario_de_origem": "Confirmar no PC que é o dicionário que as configurações da rodada5 leem (current_config_v17.json da pasta vivo_rodada5). O preparo põe a obra de concessão sozinho (versionado/live/capex_obra_concessao.json).",
+  "dicionario_novo": "versionado/live/dicionario_rodada6.json",
+  "chaves_do_dicionario_novo": {
+   "disclosed_ebitda_judge": {"enabled": true, "version": "disclosed-ebitda-judge-20261207", "tolerance_relative": "0.01", "no_match": "use_disclosed",
+                              "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"]},
+   "disclosed_ebitda_last_resort": {"enabled": true, "version": "disclosed-ebitda-last-resort-20261208", "accepted_proofs": ["declarado", "conciliacao", "rotulo_sem_qualificador"]}
+  },
+  "_chaves": "Decisões do pesquisador de 28/11, 07/12 (juiz no motor, com ou sem prova, sem par usa o divulgado) e 08/12/2026 (D9 revista: o divulgado entra no próprio ebitda_ttm, ordem calculado, divulgado, estimado). Na rodada5 as duas estavam desligadas (medição M2 da fase E).",
+  "preparos": [
+   "atualizar preparar rodada6_0 --dicionario versionado/live/dicionario_rodada6.json --juiz-ebitda <catálogo> --quebras-receita --versoes-fora",
+   "atualizar preparar rodada6_1 --safra data/raw/safras/<AAAAMMDD> --a-partir rodada6_0 --quebras-receita --versoes-fora",
+   "atualizar preparar rodada6 --versao1 --a-partir rodada6_1 --quebras-receita"
+  ],
+  "_preparos": "O juiz e o dicionário só entram no preparo completo (o --safra herda as configurações da rodada anterior e recusa --dicionario e --juiz-ebitda); o --versao1 recusa --safra e --dicionario. Por isso são três preparos em cadeia e uma rodada só, inteira. Bloqueado por B1 até a prova do preparo completo no PC (C3 da revisão do PR 115).",
+  "rodar": "atualizar rodar rodada6 --destacado",
+  "publicar": "atualizar publicar rodada6 --anterior rodada5 --regra <cada arquivo de regras_release novo desde a rodada5>",
+  "regras_release_novas": [
+   "versionado/live/regras_release/veiculo_20261213b.json",
+   "versionado/live/regras_release/conflito_rotas_desempate_20261213.json",
+   "versionado/live/regras_release/zero_comparativo_20261214.json",
+   "versionado/live/regras_release/comparativo_copiado_20261214.json",
+   "versionado/live/regras_release/capex_obra_concessao_20261209b.json",
+   "versionado/live/regras_release/juiz_ebitda_divulgado_20261208.json"
+  ],
+  "regras_release_faltando": [],
+  "regras_sem_release": {"versao1.json": "a versão 1 entra como documento novo (chave de documento que a rodada5 não tem): a publicação a aceita pela companhia, como uma safra"}
+ },
+ "f4_base": {
+  "cadeia_modelo": "config/cadeia_base/rodada5_base.json",
+  "cadeia": "config/cadeia_base/rodada6_base.json",
+  "campos_que_mudam": {
+   "rotulo": "rodada6",
+   "anterior": "rodada5",
+   "rotulo_base": "rodada6_base",
+   "rodada": "C:/motor_execucoes/vivo_rodada6",
+   "staging": "C:/motor_execucoes/vivo_rodada6_base",
+   "recibos": "data/audits/rodada6_base_<AAAAMMDD>",
+   "base_anterior": "data/live/bases/viva_20261125_rodada5",
+   "base_nova": "data/live/bases/viva_<último pregão>_rodada6",
+   "staging_anterior": "C:/motor_execucoes/vivo_rodada5_base",
+   "recibos_anterior": "data/audits/rodada5_base_20261212",
+   "rodada_anterior": "C:/motor_execucoes/vivo_rodada5",
+   "rotulo_rodada_anterior": "rodada5",
+   "nome_correcoes": "correcoes_valor_rodada6.csv",
+   "regra_da_trava": "regras_rodada6",
+   "rotulos_da_trava": {"a": "viva_20261125_rodada5", "b": "viva_<último pregão>_rodada6"}
+  },
+  "_fontes_marcas": "A base inteira da capitalização grava um log só (log_marca.csv, origem base_inteira:). Ligar as marcas a ele em fontes_marcas.live_capitalization é passo desta cadeia (pendencias/capitalizacao_no_pacote.md).",
+  "amostra_principal_esperada": "<medir na primeira passada; a rodada5_base tinha 11.771 linhas e 353 companhias>"
+ },
+ "f5_estresse": {
+  "quality_gate": "python -m marketdata quality-gate --base <base nova> --painel data/live/rodada6 --saida data/audits/fase_f_<AAAAMMDD>/qualidade --exigir",
+  "causas": "versionado/live/causas_controles_estresse.json"
+ },
+ "f6_publicacao": {
+  "base": "atualizar base rodada6_base --base data/live/bases/<pasta> --cadeia config/cadeia_base/rodada6_base.json",
+  "versao": "atualizar versao rodada6_base --marcar; git push origin base-4.0"
+ }
+}

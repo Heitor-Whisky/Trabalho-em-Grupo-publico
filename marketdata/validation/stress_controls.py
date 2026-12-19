@@ -23,6 +23,13 @@ Base (one row per company and formation):
   ``quality_flags.fca_situation``) says the CVM registry is not active (cancelled, suspended) or the issuer is bankrupt or in
   liquidation. Judicial or out-of-court recovery is not a case: the company keeps trading and reporting. A base without the columns
   gives the control not run.
+- ``versao_tardia`` (19/12/2026, A2 of the stress of 08/12/2026, fase F): the observation document is a version after the first and
+  the model's data became known more than ``LATE_DAYS`` days after the legal deadline of its type (ITR: ``ITR_DAYS`` days after the
+  quarter; DFP: ``DFP_MONTHS`` months after the year). With the first-version rule (A2, ``--versao1``) the first version is read until
+  the restatement, so a late restated version left in the base points to a first version missing from the data. A late first version
+  is the company's real delay and is not a case.
+- ``conhecido_antes_do_periodo`` (19/12/2026): the model's data known on or before the reference date of its own document, which no
+  filing allows (a knowledge date read from the wrong field).
 
 A column a check needs and the frame lacks gives the check with ``executada`` false (alerta): it did not run, it did not pass.
 """
@@ -40,6 +47,7 @@ SCALE_BACK = 100.0
 SCALE_FLOOR = 1e5
 ZERO_SHARE = 0.02
 FALL_PCT = -50.0
+LATE_DAYS, ITR_DAYS, DFP_MONTHS = 15, 45, 3
 DEBT_COMPONENTS = ("loans_short", "loans_long", "debentures_short", "debentures_long", "lease_inside")
 REGISTRY = "versionado/live/causas_controles_estresse.json"
 REGISTRY_FIELDS = ("controle", "company_id", "data", "causa", "documento")
@@ -54,7 +62,10 @@ PANEL_CONTROLS = {
     "divida_zero_entre_positivos": f"Dívida bruta reportada zero entre dois trimestres com dívida acima de {ZERO_SHARE:.0%} do ativo",
 }
 BASE_CONTROLS = {"queda_extrema": f"Retorno futuro abaixo de {FALL_PCT:g}%",
-                 "cadastro_na_data": "FCA vigente na formação com registro na CVM não ativo ou emissor em falência ou liquidação"}
+                 "cadastro_na_data": "FCA vigente na formação com registro na CVM não ativo ou emissor em falência ou liquidação",
+                 "versao_tardia": (f"Documento da observação em versão posterior à primeira, conhecido mais de {LATE_DAYS} dias depois do prazo legal "
+                                   f"(ITR {ITR_DAYS} dias, DFP {DFP_MONTHS} meses)"),
+                 "conhecido_antes_do_periodo": "Dados do modelo conhecidos na data de referência do próprio documento ou antes dela"}
 ISSUER_ENDED = ("falên", "falen", "liquida")
 NEEDS = {
     "componentes_acima_da_divida": ("gross_debt_reported",) + DEBT_COMPONENTS,
@@ -66,6 +77,8 @@ NEEDS = {
     "divida_zero_entre_positivos": ("gross_debt_reported", "assets"),
     "queda_extrema": ("formation_date", "return_future_pct"),
     "cadastro_na_data": ("formation_date", "situacao_registro_fca_na_data", "situacao_emissor_fca_na_data"),
+    "versao_tardia": ("formation_date", "reference_date", "document_type", "filing_version", "model_available_from"),
+    "conhecido_antes_do_periodo": ("formation_date", "reference_date", "model_available_from"),
 }
 
 
@@ -133,6 +146,21 @@ def base_cases(base: pl.DataFrame, control: str) -> pl.DataFrame:
         return base.filter((registry.is_not_null() & ~registry.str.to_lowercase().str.starts_with("ativ")) | ended).select(
             "company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"),
             pl.concat_str([pl.col("situacao_registro_fca_na_data").fill_null("-"), pl.col("situacao_emissor_fca_na_data").fill_null("-")], separator=" | ").alias("valor"), *extra)
+    if control in ("versao_tardia", "conhecido_antes_do_periodo"):
+        day = lambda c: pl.col(c).cast(pl.String).str.slice(0, 10).str.to_date(strict=False)
+        b = base.with_columns(day("reference_date").alias("_ref"), day("model_available_from").alias("_conhecido"))
+        extra = [c for c in ("ticker", "observation_document") if c in base.columns]
+        if control == "conhecido_antes_do_periodo":
+            found = b.filter(pl.col("_conhecido") <= pl.col("_ref"))
+            deadline = []
+        else:
+            due = (pl.when(pl.col("document_type") == "DFP").then(pl.col("_ref").dt.offset_by(f"{DFP_MONTHS}mo"))
+                   .when(pl.col("document_type") == "ITR").then(pl.col("_ref").dt.offset_by(f"{ITR_DAYS}d")))
+            b = b.with_columns(due.alias("_prazo"))
+            found = b.filter((pl.col("filing_version").cast(pl.Int64) > 1) & (pl.col("_conhecido") > pl.col("_prazo").dt.offset_by(f"{LATE_DAYS}d")))
+            deadline = [pl.col("_prazo").cast(pl.String).alias("prazo_legal"), "document_type", "filing_version"]
+        return found.select("company_id", pl.col("formation_date").cast(pl.String).str.slice(0, 10).alias("reference_date"),
+                            pl.col("_conhecido").cast(pl.String).alias("valor"), pl.col("_ref").cast(pl.String).alias("data_do_documento"), *deadline, *extra)
     raise ValueError(f"Controle de base desconhecido: {control}")
 
 

@@ -1,0 +1,82 @@
+{
+ "id": "capex_obra_concessao_20261209b",
+ "data": "2026-12-09",
+ "descricao": "Obra de concessão em ativo contratual (CPC 47): a linha de investimento da DFC (6.02) que é só adição ao ativo contratual da concessão conta no capex, no capex de intangível e no capex ampliado, com marca; a linha sem prova não entra e deixa a causa na linhagem; a janela anterior à primeira aparição da linha vale zero, com marca (versionado/live/capex_obra_concessao.json, marketdata/analytics/concession_works.py). Entra só no preparo completo, que grava a chave capex_concession_works no dicionário do estágio; o fluxo de caixa livre segue o capex",
+ "decisao": "pesquisador, 09/12/2026, três cartões depois da medição M: \"Contar como capex, com marca\"; \"Fica como hoje, com aviso\" (16:28 UTC); \"Linha ausente antes vale zero\" (16:27 UTC)",
+ "documentos": [
+  "versionado/live/capex_obra_concessao.json",
+  "docs/pesquisa/FASE_F_RODADA_INTEIRA.md"
+ ],
+ "variaveis": [
+  "capex",
+  "capex_quarter",
+  "capex_ttm",
+  "capex_intangible_quarter",
+  "capex_intangible_ttm",
+  "capex_extended_quarter",
+  "capex_extended_ttm"
+ ],
+ "colunas": [
+  "capex",
+  "capex_quarter",
+  "capex_ttm",
+  "capex_intangible_quarter",
+  "capex_intangible_ttm",
+  "capex_extended_quarter",
+  "capex_extended_ttm",
+  "capex_ttm_restated",
+  "capex_extended_ttm_restated",
+  "capex_ttm__concession_works",
+  "capex_quarter__concession_works",
+  "capex_ttm__intangible",
+  "capex_quarter__intangible",
+  "capex_extended_ttm__extended_items"
+ ],
+ "marcas": [
+  "capex_includes_concession_works_in_contract_asset",
+  "concession_works_line_not_counted",
+  "concession_works_line_absent_before_first_appearance_counts_as_zero",
+  "capex_obra_concessao_20261209b"
+ ],
+ "derivadas": {
+  "fcf": {
+   "fontes": [
+    "capex",
+    "capex_ttm"
+   ]
+  },
+  "fcf_ttm": {
+   "fontes": [
+    "capex_ttm"
+   ]
+  },
+  "fcf_quarter": {
+   "fontes": [
+    "capex_quarter"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "fcf": {
+   "fontes": [
+    "capex",
+    "capex_ttm"
+   ]
+  },
+  "fcf_ttm": {
+   "fontes": [
+    "capex_ttm"
+   ]
+  },
+  "fcf_quarter": {
+   "fontes": [
+    "capex_quarter"
+   ]
+  },
+  "fcf_ttm_restated": {
+   "fontes": [
+    "capex_ttm_restated"
+   ]
+  }
+ }
+}

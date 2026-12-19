@@ -375,7 +375,9 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     capex_concession_works of a copy of the dictionary of the current stage (the given one, or that of v17), with a version of its own, in the inputs; ``v17_contracts`` leaves it off.
     The contract rules registered in data/live (CONTRACT_RULES: vehicle company, profit identity, route conflict, income statement route, superseded version, contradicted year to date, later document of the route conflict) are written to the contracts together with the
     revenue breaks. Without ``revenue_breaks`` the contracts are those of v17 and those rules are off: the preparation stops unless ``v17_contracts`` says so
-    (the replay against v17), so a whole run never leaves them out in silence (audit of 08/12/2026, finding 2)."""
+    (the replay against v17), so a whole run never leaves them out in silence (audit of 08/12/2026, finding 2).
+    The controls are those of v17 with the documents a curated rule or the change of the control policy reaches done again from the released rows of v17,
+    with proof (vintage.full_controls, 19/12/2026); with ``v17_contracts`` the v17 file stays."""
     run = Run(label, Path(root or project_root()))
     registered = [str(path) for path in CONTRACT_RULES if (run.root / path).exists()]
     if revenue_breaks and v17_contracts:
@@ -447,6 +449,10 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
         receipt["dicionario"] |= _dictionary_rows(run, table, cut, inputs, bool(until or out), dictionary)
     if revenue_breaks:
         receipt["quebras_receita"] = _revenue_breaks(run, table, cut, inputs)
+    if not v17_contracts:  # the replay against v17 keeps the v17 controls (and the guard stops it when a curated rule reaches a v17 document, as before)
+        controls = _full_controls(run, table, cut, inputs)
+        if controls is not None:
+            receipt["controles"] = controls
     stage_names = [f"{s}_config_v17{x}.json" for s in STAGES for x in VARIANTS.values()] + ["individual_config_icpc09_v17.json"]
     used = {}
     for name in stage_names:
@@ -476,6 +482,31 @@ def prepare(label: str, until: Optional[str] = None, root: Optional[Path] = None
     receipt["regras_vivas"] = _live_rules(run.root)
     (run.work / "preparo.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=1), encoding="utf8")
     return receipt
+
+
+def _full_controls(run: Run, table: dict, cut: list, inputs: Path) -> Optional[dict]:
+    """The controls of a full preparation with the curated rules (vintage.full_controls; fase F, bloqueio B1, 19/12/2026): the documents a curated rule or the
+    change of the control policy reaches are done again from the released rows of v17, with proof, and the configurations read the new file. None when
+    nothing changes: the v17 file stays."""
+    from marketdata.live import vintage
+
+    basic = run.anchor_json("basic_config_v17.json")
+    written = basic["account_controls"]
+    documents = [table.get(str(run.root / source), str(run.root / source)) for source in (DOCUMENTS, DOCUMENTS_RESTATED)]
+    allowance = json.loads(localizar(Path(run.anchor_json("configs", "run_pit_v17.json")["comparability_policy"]), run.root).read_text("utf8"))["comparison_allowance"]
+
+    def released() -> list:
+        paths = released_paths(run.root)
+        if len(paths) != RELEASED_FILES:
+            raise ValueError(f"controles da rodada inteira: accounting_released com {len(paths)} arquivos, esperados {RELEASED_FILES}")
+        return paths
+
+    out = vintage.full_controls(run.root, localizar(Path(written), run.root), documents, released, basic, allowance, inputs)
+    if out is None:
+        return None
+    table[written] = out["controles"]
+    cut.append(written)
+    return out
 
 
 def _disclosed_judge(run: Run, inputs: Path, catalog: Path) -> dict:
@@ -917,13 +948,14 @@ def curated_rules_guard(run: Run) -> dict:
     missing = vintage.unapplied(rules, ledger, controls, documents)
     if missing:
         raise RuntimeError(f"{len(missing)} regras curadas alcançam documentos da rodada {run.label} e não estão nos controles dela ({missing[:5]}): "
-                           f"prepare de novo com --safra --a-partir {run.label} (a mesma safra basta), que refaz os controles desses documentos")
+                           f"prepare de novo, com --safra --a-partir {run.label} (a mesma safra basta) ou pelo preparo completo, que refazem os controles desses documentos")
     if policy != vintage.ingest.control_policy():
         open_ = vintage.policy_stale(run.root, vintage.release_catalog(run.root), policy, vintage.known_documents(documents))
         if open_:
             raise RuntimeError(f"a política dos controles mudou desde que os controles da rodada {run.label} foram escritos, e {len(open_)} documentos dela podem mudar "
                                f"sem prova do contrário ({[f'{d} v{v}' for d, v in open_[:5]]}): prepare de novo com --safra --a-partir {run.label}")
-    return {"regras_curadas": len(rules), "com_registro": ledger is not None, "politica_igual": policy == vintage.ingest.control_policy()}
+    return {**vintage.rules_in_run(rules, vintage.known_documents(documents)), "com_registro": ledger is not None,
+            "politica_igual": policy == vintage.ingest.control_policy()}
 
 
 def signatures(run: Run) -> dict:
