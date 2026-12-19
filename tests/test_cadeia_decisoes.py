@@ -171,3 +171,31 @@ def test_o_portao_da_copia_recusa_sem_conferencia_e_com_arquivo_mudado_depois(tm
     (result / "base_principal.parquet").write_bytes(b"b")
     with pytest.raises(SystemExit, match="não é a que a conferência aprovou"):
         decisoes.approved_decisions(c)
+
+
+def test_gretl_com_linha_que_sai_compara_as_linhas_comuns_pela_chave():
+    """Segunda conferência do PR 116, B1 (sonda G1): com altura diferente, os valores das linhas comuns ainda são comparados."""
+    a = _side([10.0, 20.0], new=False)
+    gone = ("missing_or_invalid_feature",)
+    b = _side([8.0, None], included=(True, False), reasons=(None, gone))
+    cfg = CONF | {"gretl_export": {"columns": {"company_id": "empresa", "formation_date": "data", "debt_assets_pct": "div_at", "roa_pct": "roa"}}}
+    gretl = lambda side, roa: side["base_principal"].select(pl.col("company_id").alias("empresa"), pl.col("formation_date").alias("data"),
+                                                            pl.col("debt_assets_pct").alias("div_at"), pl.lit(roa).alias("roa"))
+    a["base_gretl"], b["base_gretl"] = gretl(a, 1.0), gretl(b, 1.0)
+    out = decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], cfg)
+    assert out["tudo_ok"] and out["gretl"]["linhas_comparadas"] == 1, out["gretl"]
+    b["base_gretl"] = gretl(b, 2.0)
+    out = decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], cfg)
+    assert not out["tudo_ok"] and out["gretl"]["colunas_fora"] == ["roa"]
+    # sem a chave na exportação e com outra altura, não casa: reprova
+    cfg = CONF | {"gretl_export": {"columns": {"debt_assets_pct": "div_at"}}}
+    a["base_gretl"], b["base_gretl"] = (s["base_principal"].select(pl.col("debt_assets_pct").alias("div_at")) for s in (a, b))
+    assert not decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], cfg)["gretl"]["ok"]
+
+
+def test_coluna_winsor_sem_limites_gravados_nao_passa_calada():
+    """Segunda conferência do PR 116, B2 (sonda G2)."""
+    a = _side([10.0, 20.0], new=False, extra={"x": [1.0, 2.0], "x_winsor_antigo": [1.0, 2.0]})
+    b = _side([8.0, 20.0], limits=(0.0, 40.0), extra={"x": [1.0, 2.0], "x_winsor_antigo": [50.0, 60.0]})
+    out = decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)
+    assert not out["tudo_ok"] and "x_winsor_antigo" in out["tabelas"]["base_principal"]["colunas_mudadas_fora_das_decisoes"]

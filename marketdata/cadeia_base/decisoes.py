@@ -7,9 +7,11 @@ decisão entra num passo próprio, depois da trava e antes da cópia:
 1. ``configurar-decisoes``: parte da configuração que a trava aprovou (<staging>/base/base.json) e liga as decisões da configuração da cadeia
    (``decisoes_da_base``), gravando <staging>/base_decisoes/base.json. A configuração só pode mudar nas chaves das decisões e na saída.
 2. ``prepare-estimation`` (o motor) sobre ela.
-3. ``conferir-decisoes``: compara a base com as decisões com a que a trava aprovou. Só podem mudar as colunas das decisões ligadas (``COLUNAS``) e,
-   quando a amostra muda, as colunas que dependem da população (winsorização e cenários). Uma linha só entra ou sai da amostra principal se a variável
-   da decisão mudou de vazia para preenchida (ou o contrário) nela. Fora disso, reprova.
+3. ``conferir-decisoes``: compara a base com as decisões com a que a trava aprovou (revisão independente do PR 116). Mudam só as colunas das decisões
+   (a dívida, conferida pela fórmula e pelo painel da rodada; as colunas do FCA). A elegibilidade de uma linha só muda com virada própria da dívida nela
+   (estado vazio/preenchido, conhecida no sinal, escopo misto, componentes, admissível) por passo de regressora e na direção certa, ou só pela
+   maturidade numa formação posterior da mesma companhia. A winsorização é recalculada pelos limites gravados, e um limite só muda em data cuja
+   população mudou. A exportação do Gretl é comparada pela chave, linha a linha; os cenários, os filtros de perdas e o manifest também. Fora disso, reprova.
 
 A cópia (``copiar``) leva a base com as decisões quando a configuração as tem, e só com a conferência aprovada.
 
@@ -153,6 +155,10 @@ def _admissible(frame: pl.DataFrame, exclude_mixed: bool) -> pl.Expr:
 def turnings(audited_a: pl.DataFrame, audited_b: pl.DataFrame, exclude_mixed: bool) -> pl.DataFrame:
     """Por linha da formação: ``propria`` (o estado da dívida mudou: vazia ou preenchida, ou uma das colunas de STATE), ``adm_a``/``adm_b`` (a dívida
     admissível de cada lado) e ``disponibilidade`` (debt_assets_pct_available_from mudou)."""
+    for name, frame in (("da trava", audited_a), ("com as decisões", audited_b)):
+        if DEBT not in frame.columns:
+            raise SystemExit(f"observacoes_auditadas {name} sem {DEBT}: a conferência das decisões não tem o que comparar")
+
     def state(frame):
         cols = [pl.col(DEBT).is_null().alias("_nulo"), _admissible(frame, exclude_mixed).alias("_adm")]
         cols += [pl.col(DEBT + s).cast(pl.String).alias("_" + s) for s in STATE if DEBT + s in frame.columns]
@@ -253,7 +259,9 @@ def debt_value_check(frame: pl.DataFrame, panel: pl.DataFrame = None) -> dict:
     expected = 100.0 * pl.col(DEBT_NEW).cast(pl.Float64) / pl.col("assets").cast(pl.Float64)
     bad = x.filter(~((pl.col(DEBT).cast(pl.Float64) - expected).abs() <= TOLERANCE * (1 + expected.abs())).fill_null(False)).height
     out = {"linhas": x.height, "fora_da_formula": bad}
-    if panel is not None and "reference_date" in frame.columns:
+    if panel is not None and "reference_date" not in frame.columns:
+        return out | {"ok": False, "nota": "base sem reference_date: a dívida não pode ser casada com o painel"}
+    if panel is not None:
         p = panel.select(pl.col("company_id").cast(pl.String), pl.col("reference_date").cast(pl.String).str.slice(0, 10),
                          pl.col(DEBT_NEW).cast(pl.Float64).alias("_dp"), pl.col("assets").cast(pl.Float64).alias("_ap"))
         j = x.with_columns(pl.col("company_id").cast(pl.String), pl.col("reference_date").cast(pl.String).str.slice(0, 10)).join(
@@ -286,8 +294,8 @@ def columns_check(a: pl.DataFrame, b: pl.DataFrame, decisions: list, proof: dict
         if not rows.height:
             continue
         diffs[n] = rows.height
-        if (debt and is_debt(n)) or n in allowed_new or "_winsor" in n:
-            continue  # a dívida pela fórmula e pelo painel; a winsorização pelos limites gravados (winsor_check e limits_changed)
+        if (debt and is_debt(n)) or n in allowed_new or n in proof.get("winsor_recalculadas", ()):
+            continue  # a dívida pela fórmula e pelo painel; a winsorização recalculada pelos limites gravados (winsor_check e limits_changed)
         if n in ELIGIBILITY or n.startswith("complete_"):
             scope = by_rows["propria"] if n.startswith("complete_") else by_rows["elegibilidade"]
         elif n in MODEL:
@@ -318,7 +326,8 @@ def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None)
     elig = eligibility(A["observacoes_auditadas"], B["observacoes_auditadas"], turned)
     proven = elig.filter(pl.col("causa").is_not_null())
     companies = sorted(set(proven.filter(pl.col("sai") | pl.col("entra"))["company_id"].to_list()))
-    proof = {"viradas": turned, "elegibilidade": elig, "companhias": companies}
+    recalculated = {v + suffix for suffix, t in B["limites"].items() for v in t["variable"].unique().to_list()}
+    proof = {"viradas": turned, "elegibilidade": elig, "companhias": companies, "winsor_recalculadas": recalculated}
     out = {"viradas_proprias": turned.filter(pl.col("propria")).height,
            "elegibilidade": {"mudou": elig.height, "provada": proven.height, "por_causa": dict(proven.group_by("causa").len().iter_rows()),
                              "sem_prova": [list(r) for r in elig.filter(pl.col("causa").is_null()).select(*KEY, "motivos").head(20).rows()]},
@@ -343,32 +352,39 @@ def compare(sides: dict, decisions: list, cfg: dict, panel: pl.DataFrame = None)
 
 
 def gretl_check(A: dict, B: dict, main: dict, cfg: dict) -> dict:
-    """Revisão do PR 116, A4: a exportação do Gretl com a mesma altura da base principal de cada lado e só com as colunas que a base principal pôde
-    mudar (pelos nomes de gretl_export.columns e dos nomes curtos; coluna sem nome conhecido vale pelo próprio nome)."""
+    """Revisão do PR 116, A4 e B1 da segunda conferência: a exportação do Gretl com a altura da base principal de cada lado e, nas linhas comuns (pela
+    chave company_id e formation_date com os nomes que a exportação lhes dá), só com mudança nas colunas que a base principal pôde mudar (nome da base
+    pelos nomes de gretl_export.columns e GRETL_NAMES; ``<nome>_ok`` é o ``_admissible``). Exportação sem a chave só passa com as mesmas linhas."""
     if "base_gretl" not in A and "base_gretl" not in B:
         return {"ok": True, "nota": "sem base_gretl"}
     if "base_gretl" not in A or "base_gretl" not in B:
         return {"ok": False, "nota": "base_gretl só de um lado"}
     from marketdata.services.preparation.dictionary import GRETL_NAMES
 
-    back = {v: k for k, v in {**GRETL_NAMES, **((cfg.get("gretl_export") or {}).get("columns") or {})}.items()}
+    names = {**GRETL_NAMES, **((cfg.get("gretl_export") or {}).get("columns") or {})}
+    back = {v: k for k, v in names.items()}
     ga, gb = A["base_gretl"], B["base_gretl"]
     heights = {"a": [ga.height, A["base_principal"].height], "b": [gb.height, B["base_principal"].height]}
     changed_ok = set(main["colunas_mudadas"]) - set(main["colunas_mudadas_fora_das_decisoes"])
-    source = lambda n: back.get(n, n[:-3] if n.endswith("_ok") else n)
-    bad_new = sorted(n for n in set(gb.columns) - set(ga.columns) if source(n) not in set(main["colunas_novas"]) and not source(n).startswith(DEBT))
-    gone = sorted(set(ga.columns) - set(gb.columns))
-    bad = []
-    if ga.height == gb.height:
-        for n in (c for c in ga.columns if c in gb.columns):
-            if ga[n].cast(pl.String).ne_missing(gb[n].cast(pl.String)).any():
-                s = source(n)
-                if not (s in changed_ok or is_debt(s) or s.endswith("_ok") or "_winsor" in s or s in FCA_COLUMNS):
-                    bad.append(n)
+    source = lambda n: back.get(n, n[:-3] + "_admissible" if n.endswith("_ok") else n)
+    allowed = lambda s: s in changed_ok or is_debt(s) or s in FCA_COLUMNS or s in set(main["colunas_novas"])
+    bad_new = sorted(n for n in set(gb.columns) - set(ga.columns) if not allowed(source(n)))
+    gone = sorted(n for n in set(ga.columns) - set(gb.columns) if source(n) not in set(main["colunas_retiradas"]) - set(main["colunas_retiradas_fora_das_decisoes"]))
+    key = [names.get(k, k) for k in KEY]
+    shared = [c for c in ga.columns if c in gb.columns]
+    if all(k in shared for k in key):
+        norm = lambda g: g.with_columns(pl.col(key[0]).cast(pl.String), pl.col(key[1]).cast(pl.String).str.slice(0, 10))
+        j = norm(ga).join(norm(gb), on=key, how="inner", suffix="__b")
+        compared = j.height
+    elif ga.height == gb.height:
+        j = pl.concat([ga.select(shared), gb.select(shared).rename({c: c + "__b" for c in shared})], how="horizontal")
+        compared = j.height
     else:
-        bad = [] if not main["linhas"]["sem_prova_total"] and main["tudo_ok"] else ["linhas"]
+        return {"ok": False, "nota": "base_gretl sem company_id e formation_date e com outra altura: as linhas não podem ser casadas", "alturas": heights}
+    bad = sorted(n for n in shared if n not in key and j.select(exact_differs(n, n + "__b", ga.schema[n], gb.schema[n]).any()).item()
+                 and not allowed(source(n)))
     ok = heights["a"][0] == heights["a"][1] and heights["b"][0] == heights["b"][1] and not bad and not bad_new and not gone
-    return {"ok": ok, "alturas": heights, "colunas_fora": bad[:20], "colunas_novas_fora": bad_new, "colunas_retiradas": gone}
+    return {"ok": ok, "alturas": heights, "linhas_comparadas": compared, "colunas_fora": bad[:20], "colunas_novas_fora": bad_new, "colunas_retiradas": gone}
 
 
 def scenarios_check(A: dict, B: dict, main: dict) -> dict:
@@ -428,13 +444,19 @@ def conferir(c):
     trava_sha = config.get("base_da_trava_sha256")
     if trava_sha and sha(c.RUN_BASE / "resultado" / "base_principal.parquet") != trava_sha:  # revisão do PR 116, M2
         raise SystemExit("a base da trava mudou depois de configurar-decisoes: rode a trava e as decisões de novo")
-    panel = pl.read_parquet(c.PANEL) if getattr(c, "PANEL", None) and c.PANEL.exists() else None
-    if "debt_without_leases" in decisions and panel is not None and not {"company_id", "reference_date", DEBT_NEW, "assets"} <= set(panel.columns):
-        panel = None
+    panel = None
+    if "debt_without_leases" in decisions:  # revisão do PR 116, B3 da segunda conferência: sem o painel a dívida não é conferida, e a etapa para
+        need = ["company_id", "reference_date", DEBT_NEW, "assets"]
+        if not c.PANEL.exists():
+            raise SystemExit(f"debt_without_leases: o painel da rodada ({c.PANEL}) não existe; a dívida da base não pode ser conferida")
+        missing = sorted(set(need) - set(pl.read_parquet_schema(c.PANEL)))
+        if missing:
+            raise SystemExit(f"debt_without_leases: o painel da rodada não tem {missing}")
+        panel = pl.read_parquet(c.PANEL, columns=need)
     result = compare({"a": read_side(result_a), "b": read_side(result_b)}, decisions, read_json(target), panel)
     shas = {n: sha(p) for n, p in ((p.relative_to(result_b).as_posix(), p) for p in sorted(result_b.rglob("*")) if p.is_file())}
     summary = {"tudo_ok": result["tudo_ok"], "decisoes": decisions, "conferencia": result, "sha256": shas | {"base.json": sha(target)},
-               "painel_usado": panel is not None, "identidade": identity(c, *modules(*IDENTITY))}
+               "painel": str(c.PANEL) if panel is not None else None, "identidade": identity(c, *modules(*IDENTITY))}
     write_json(c.O / "decisoes/conferencia.json", summary)
     print(json.dumps({"tudo_ok": summary["tudo_ok"], "viradas_proprias": result["viradas_proprias"], "elegibilidade": result["elegibilidade"],
                       **{n: {k: f[k] for k in ("linhas", "colunas_mudadas_fora_das_decisoes", "colunas_novas")} for n, f in result["tabelas"].items()}},
