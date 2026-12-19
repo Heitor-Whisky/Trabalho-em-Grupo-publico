@@ -331,7 +331,12 @@ def _versoes_rad(E):
             v = v.with_columns((pl.col("d") - pl.lit(entrega)).dt.total_days().alias("dias"), pl.all_horizontal(cond).alias("igual"))
             # Decisão do pesquisador (cartão Q1 da revisão, 15/12/2026 15:19 UTC): "Só sem documento contrário no meio": não vale a confirmação se um documento
             # com capital emitido, entregue entre o FRE e o que confirma, traz quantidade diferente; vale o confirmador mais próximo sem contrário no meio
-            contrarios = v.filter(~pl.col("igual"), pl.col("ON").is_not_null() | pl.col("PN").is_not_null())
+            # Segunda conferência da revisão (N1, 19/12/2026): o vizinho que bate a 0,5% depois de multiplicado ou dividido por mil (ITR em milhares) é o mesmo
+            # número em outra escala, não um contrário
+            def _escala(f_):
+                return pl.all_horizontal([(((pl.col(e_) * f_ / ca[e_]) - 1).abs() <= 0.005).fill_null(False) if (ca[e_] or 0.0) > 0
+                                          else pl.col(e_).fill_null(0.0) == 0 for e_ in ("ON", "PN")])
+            contrarios = v.filter(~pl.col("igual"), pl.col("ON").is_not_null() | pl.col("PN").is_not_null(), ~_escala(1000.0), ~_escala(0.001))
             k, barrado = None, None
             for k_ in (v.filter("igual").sort(pl.col("dias").abs(), "dias", "fonte").iter_rows(named=True) if positivo else ()):
                 lo, hi = sorted((0, k_["dias"]))
