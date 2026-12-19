@@ -1,0 +1,8 @@
+{
+ "lista_sha256": "402e77ddd17c294842213bd2c0b2c7d2ed3cd19c55480ad508621a093fa0f88c",
+ "lista_linhas": 25013,
+ "trechos_csv_sha256": "2278e460a629a1f60a349a66f05aa62cc2f77ce9d7843c1d419ed6975cd3491c",
+ "trechos_csv_linhas": 25012,
+ "data": "2026-12-14T17:33:58+00:00",
+ "nota": "Fechamento da coleta do RAD em 14/12/2026 (PC). trechos.csv da coleta C:/motor_execucoes/fre_versoes_rad_20261207: 25.007 pacotes da coleta de 07 a 11/12; 5 FRE de 2011 (13224, 13231, 13244, 13253, 13254) baixados de novo em 14/12 pelo mesmo coletor (baixar_lista_rad_v2.py; a CVM tinha devolvido 'There is not enough space on the disk') e extraídos pelo mesmo extrator; 8 FRE de 2023 (124701, 125158, 125369, 125389, 125556, 127866, 130783, 131132) reextraídos com o extrator corrigido extrair_trechos_rad_v2.py (versão pelo <VersaoDocumento> do XML do FRE ou pelo vN do nome do arquivo), trechos idênticos aos anteriores e trechos.csv trocado com autorização do pesquisador (14/12 08:53 UTC; cópia do anterior, sha256 6d80bd81..., em trechos_antes_versao8_20261214.csv); 129119 quebrado no próprio RAD (resposta de 29 bytes; página do documento com 'Erro ao carregar informações'), fora com causa em sem_quadro_conferidos.csv. Nenhum zip apagado nesta etapa."
+}
