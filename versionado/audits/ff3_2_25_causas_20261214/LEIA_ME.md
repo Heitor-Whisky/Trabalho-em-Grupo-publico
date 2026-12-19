@@ -65,3 +65,30 @@ Entre a rodada sem RAD e a definitiva mudaram duas coisas: a chave VERSOES_RAD e
 O e02 não leu nenhuma versão do RAD. Comparada por conteúdo com a rodada sem RAD, a saída deu 55 de 56 tabelas de `dados/` iguais e 28 de 28 de `camada_dados/dados`. A única diferença é `acoes_docs_versoes_rad.parquet`, que sobrou da cópia e que o e02 nem grava nem lê com a chave desligada.
 
 Portanto, o código novo sozinho não muda nada. As 16 tabelas de `dados/` que mudaram na definitiva se devem só a VERSOES_RAD, isto é, à inclusão das versões do RAD com a regra do capital autorizado.
+
+## Revisão e rodadas _r2 e _r3 (19/12/2026)
+
+A revisão independente pediu mudanças na regra do capital autorizado:
+- um mesmo documento confirma todas as espécies;
+- o registro grava o confirmador;
+- um vizinho em escala de mil não conta como contrário.
+
+O Heitor decidiu que um documento contrário no meio barra a confirmação (cartão de 15/12, 15:19 UTC). A rodada `_r2` mostrou que os vizinhos não incluíam os FRE coletados no ENET e que um FRE com duas linhas contava pela linha que batia. A conferência passou a usar os documentos que a cadeia usa, cada um pela linha escolhida.
+
+A `_r3` (código 36764d6e) está no privado, em `pc/parte_ff3_v2_25_r3` (9477fb4). A propagação deixou 0 linhas sem explicação.
+
+| decisão | documentos |
+|---|---|
+| incluídos | 24.628 |
+| dos quais, capital autorizado confirmado | 153 (94 por documento posterior) |
+| autorizado sem confirmação, fora | 296 |
+| sem quadro, fora | 87 |
+| contrário no meio, fora | 1 (014460, FRE 39490) |
+| quebrado no RAD, fora | 1 |
+
+Fica para antes de a 2.25 valer, cada item em PR próprio:
+1. FRE desmentido pelo ITR/DFP seguinte (cartão ao Heitor).
+2. Projeção para trás do e04 que desconta um aumento que o quadro antigo do FRE não inclui (020362 2019-12, 002437 2010-12; cartão ao Heitor).
+3. A camada, que não lê o RAD.
+4. As 33 linhas que viram NA.
+5. 011258, com o autorizado 10.000 vezes a quantidade posterior (grupamento de 12/2010).
