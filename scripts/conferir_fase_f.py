@@ -108,8 +108,10 @@ def insumos_registrados(no_pc: bool, sha: bool) -> dict:
 
 def regras_vivas() -> dict:
     """Cada arquivo de regra de versionado/live com versão, e se algum arquivo de versionado/live/regras_release o cita (a publicação conta as células
-    mudadas pela regra que o cita). Regra sem arquivo de release faz a publicação da rodada6 parar com células sem causa."""
+    mudadas pela regra que o cita). Regra sem arquivo de release faz a publicação da rodada6 parar com células sem causa, salvo a que entra como
+    documento novo (f3_motor.regras_sem_release da configuração, com o porquê)."""
     citados = {}
+    sem_release = json.loads(CONFIG.read_text("utf8"))["f3_motor"].get("regras_sem_release", {})
     for path in sorted(RELEASE_RULES.glob("*.json")):
         regra = json.loads(path.read_text("utf8"))
         for doc in regra.get("documentos") or []:
@@ -120,8 +122,8 @@ def regras_vivas() -> dict:
             continue
         dado = json.loads(path.read_text("utf8"))
         versao = dado.get("version") or dado.get("versao")
-        linhas.append({"arquivo": path.name, "versao": versao, "citado_por": citados.get(path.name, [])})
-    sem = [l["arquivo"] for l in linhas if not l["citado_por"]]
+        linhas.append({"arquivo": path.name, "versao": versao, "citado_por": citados.get(path.name, []), "sem_release_porque": sem_release.get(path.name)})
+    sem = [l["arquivo"] for l in linhas if not l["citado_por"] and not l["sem_release_porque"]]
     return _item(PENDENTE if sem else OK, "Regras de versionado/live com arquivo de release (regras_release) que as cita",
                  sem_release=sem, linhas=linhas)
 
@@ -159,7 +161,8 @@ def regras_curadas_em_documento_antigo(ano_minimo_da_safra: int) -> dict:
     return _item(PENDENTE if fora.height else OK, "B1: regras curadas em documento que uma safra de sete anos não traz",
                  primeiro_ano_da_safra=ano_minimo_da_safra, regras=len(regras), documentos=len(por_doc),
                  fora_da_safra={"documentos": fora.height, "regras": int(fora["regras"].sum() or 0)}, por_ano=por_ano,
-                 causa="a preparação completa para no curated_rules_guard e a safra só refaz os controles dos documentos que traz" if fora.height else None)
+                 causa=("o preparo completo refaz os controles desses documentos pelas linhas liberadas da v17 (vintage.full_controls, 19/12/2026); "
+                        "falta a prova no PC, no primeiro preparo da rodada6" if fora.height else None))
 
 
 def capitalizacao_pre_v15_3() -> dict:

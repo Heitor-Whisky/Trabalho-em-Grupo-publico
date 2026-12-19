@@ -38,7 +38,7 @@ A saída é de código, não de regra (feita em 19/12/2026 num PR próprio, `vin
 | B3 | `configurar-base` com a dívida sem arrendamento e a situação do FCA | nuvem | F4 |
 | B4 | A cadeia-base pegar o `pesado.lock`; medir a memória da etapa `camadas` (pico de 9,06 GB na prova do C1) | nuvem e PC | F4 |
 | B7 | Fila de curadoria do mercado, sobreposição e prova da extensão no pacote (fase D) | nuvem | F4 |
-| Arquivos de release | `regras_release` não tem arquivo para a obra de concessão (`capex_obra_concessao.json`) nem para a versão 1 do RAD (`versao1.json`), e o juiz do EBITDA só tem a entrada do dicionário. Sem eles, a publicação para com células sem causa. | nuvem | F3 (publicar) |
+| Arquivos de release | Feitos em 19/12/2026: `capex_obra_concessao_20261209b.json` (obra de concessão) e `juiz_ebitda_divulgado_20261208.json` (juiz e último recurso do EBITDA divulgado), com as marcas que cada regra grava na linhagem. A versão 1 do RAD não precisa de arquivo: entra como documento novo (chave que a rodada5 não tem), que a publicação aceita pela companhia. Falta a montagem de ensaio (`--so-montar`) confirmar que nenhuma célula fica sem causa. | PC | F3 (publicar) |
 
 Pela decisão 4 do plano, as provas de linha (quantidade, liquidez, saltos) não seguram a rodada: entram depois, pelo registro, na base.
 
@@ -83,7 +83,7 @@ python -m marketdata atualizar comparar rodada6
 - **Por que três preparos.** O `--dicionario` e o `--juiz-ebitda` só valem no preparo completo; o `--safra` herda as configurações e recusa os dois; o `--versao1` recusa `--safra` e `--dicionario`. A ordem é: o método inteiro primeiro, depois os documentos novos, depois as versões 1 do RAD. Os preparos só escrevem insumos e configurações (cerca de 10 a 15 min cada). A rodada é uma só.
 - **Recibos a conferir.** `regras_de_contrato.ligadas` com os sete arquivos de contrato de `versionado/live` (veículo, identidade do lucro, conflito de rotas, rota da DRE, versão substituída, acumulado contraditado e desempate pelo documento seguinte); `obra_concessao` presente; `juiz_ebitda` presente; `trava_regras_curadas` com as 7.168 regras e a política igual; `zero_comparativo` presente; `versoes_fora` com as versões da lista. Os insumos do `--versao1` (`rad_versao1` do registro) estão em `C:/motor_execucoes/itr_dfp_versao1_rad_20261208`.
 - **Comparação com a rodada5**, célula a célula e por causa, como a [R5 de 11/12/2026](../../versionado/audits/conferencia_20261209/pc/parte_r5/LEIA_ME.md), por `marketdata conferir`. Cada célula mudada vai para uma regra pela chave própria do `calculation_json`, com as chaves novas desde a rodada5: `contradicted_zero_comparative_rules`, o comparativo copiado, o desempate pelo documento seguinte, o veículo `20261213b`, `disclosed_ebitda_judge`, `ebitda_last_resort`, `capex_concession_works` e a versão 1 do RAD. A rodada5 teve 9.453 células sem marca no PIT, que foram explicadas depois (parte R5b). Aqui, o alvo é que nenhuma célula fique sem causa.
-- **Publicação do painel.** `atualizar publicar rodada6 --anterior rodada5 --regra <arquivo>` com cada arquivo de `f3_motor.regras_release_novas`, mais os três que faltam (ver portão). Primeiro `--so-montar`. O número sai Base 4.0 com `completa: false`.
+- **Publicação do painel.** `atualizar publicar rodada6 --anterior rodada5 --regra <arquivo>` com cada arquivo de `f3_motor.regras_release_novas`, que já inclui os dois de 19/12 (obra de concessão e juiz do EBITDA). Primeiro `--so-montar`. O número sai Base 4.0 com `completa: false`.
 
 ### F2. Capitalização da base inteira (média)
 

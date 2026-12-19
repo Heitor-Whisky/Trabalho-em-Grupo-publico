@@ -87,9 +87,12 @@
    "versionado/live/regras_release/veiculo_20261213b.json",
    "versionado/live/regras_release/conflito_rotas_desempate_20261213.json",
    "versionado/live/regras_release/zero_comparativo_20261214.json",
-   "versionado/live/regras_release/comparativo_copiado_20261214.json"
+   "versionado/live/regras_release/comparativo_copiado_20261214.json",
+   "versionado/live/regras_release/capex_obra_concessao_20261209b.json",
+   "versionado/live/regras_release/juiz_ebitda_divulgado_20261208.json"
   ],
-  "regras_release_faltando": ["versão 1 do RAD (A2)", "obra de concessão no capex", "juiz e último recurso do EBITDA divulgado (só existe a entrada do dicionário, ebitda_divulgado_20261208.json)"]
+  "regras_release_faltando": [],
+  "regras_sem_release": {"versao1.json": "a versão 1 entra como documento novo (chave de documento que a rodada5 não tem): a publicação a aceita pela companhia, como uma safra"}
  },
  "f4_base": {
   "cadeia_modelo": "config/cadeia_base/rodada5_base.json",
