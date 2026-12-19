@@ -496,7 +496,7 @@ def build(root: Path, vintage: Path, runs: dict, controls: Path, allowance: dict
     receipt["linhas"]["controles"] = (appended_controls(target, frames, catalog, basic_config, allowance, target) if wanted
                                       else {"antes": pl.read_parquet(controls).height, "depois": refreshed.height})
     receipt["trocas"][str(controls)] = str(target)
-    receipt["regras_curadas"] = write_ledger(inputs, rules)
+    receipt["regras_curadas"] = write_ledger(inputs, rules, allowance)
     if copied:
         (inputs / FIRST_VERSION_RULES).write_bytes((Path(controls).parent / FIRST_VERSION_RULES).read_bytes())
         receipt["regras_copiadas_versao1"] = len(copied)

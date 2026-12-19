@@ -8,7 +8,7 @@ No PC, sempre pelo comando de conferência (uma por vez, teto de 4 GB, nunca dur
     python -m marketdata conferir --teto 4 versionado/audits/fase_f_20261219/provar_b1.py C:/motor_execucoes/prova_b1_20261219
 
 Pronto quando: os 61 documentos saem "refeito" (ou "em_dia"), nenhum canonical_id repetido com conteúdo diferente (o preparo para), regras_na_rodada
-diz 61 documentos e 7.121 regras, e documentos_de_regra_fora_da_rodada lista só 162684 v1 e 162721 v1 (47 regras, que chegam com a safra). O pico de
+diz 61 documentos e 7.121 regras, regras_nao_aplicadas vazia (vintage.unapplied no arquivo escrito), e documentos_de_regra_fora_da_rodada lista só 162684 v1 e 162721 v1 (47 regras, que chegam com a safra). O pico de
 memória fica em C:/motor_execucoes/conferencias.jsonl. Se algum documento não devolver o arquivo da v17, o preparo para com o documento: o caso vai
 ao pesquisador como decisão de método, com o mecanismo explicado, e não se contorna no código.
 """
@@ -32,6 +32,10 @@ def main(saida: str) -> int:
     receipt = update._full_controls(update.Run("prova_b1", root), table, cut, inputs)
     summary = {"pasta": str(out), "segundos": round(time.time() - started, 1), "trocas": table, "cortados": cut, "controles": receipt}
     if receipt is not None:
+        from marketdata.live import vintage
+        documents = [str(root / source) for source in (update.DOCUMENTS, update.DOCUMENTS_RESTATED)]
+        written = Path(receipt["controles"])
+        summary["regras_nao_aplicadas"] = vintage.unapplied(vintage.curated_rules(root), vintage.applied_ledger(written), written, documents)
         states = {}
         for doc in receipt["controles_refeitos"].values():
             states[doc["estado"]] = states.get(doc["estado"], 0) + 1

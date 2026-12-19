@@ -179,7 +179,7 @@ def prova_b1() -> dict:
     esperado = b1["esperado"]
     achado = {"documentos_na_rodada": contagem.get("documentos_na_rodada"), "regras_na_rodada": contagem.get("regras_na_rodada"),
               "documentos_de_regra_fora_da_rodada": sorted(contagem.get("documentos_de_regra_fora_da_rodada") or {})}
-    ok = set(estados) <= {"refeito", "em_dia"} and achado == esperado
+    ok = set(estados) <= {"refeito", "em_dia"} and achado == esperado and saida.get("regras_nao_aplicadas") == []
     return {"ok": ok, "arquivo": b1["prova"], "estados": estados, "achado": achado, "esperado": esperado}
 
 
