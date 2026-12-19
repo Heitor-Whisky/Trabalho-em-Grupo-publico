@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 from marketdata.cadeia_base.base import approved_base_config
-from marketdata.cadeia_base import trava as _trava
+from marketdata.cadeia_base import decisoes as _decisoes, trava as _trava
 from marketdata.cadeia_base.comum import approved_preflight, assert_writable, guard_published, identity, modules, read_json, sha
 from marketdata.cadeia_base.insumos import ETAPAS, registros, vigia_limpa
 
@@ -68,7 +68,8 @@ def main(c, so_conferir_trava: str = None):
     if c.PROVA:
         raise SystemExit("configuração de prova: a cópia não roda (a base já está registrada)")
     summary = approved_lock(c)
-    dirty = vigia_limpa(c, registros([e for e in ETAPAS if e != "copiar"]))
+    skip = {"copiar"} | (set() if _decisoes.ligadas(c) else {"configurar-decisoes", "conferir-decisoes"})
+    dirty = vigia_limpa(c, registros([e for e in ETAPAS if e not in skip]))
     if dirty:
         sys.exit(f"a vigia dos insumos não aprovou todas as etapas (aberturas/<etapa>.json): {dirty}")
     guard_published(c)
@@ -79,12 +80,16 @@ def main(c, so_conferir_trava: str = None):
     names = [n for n in recorded if n != "base.json"]
     if not names or any(sha(source / n) != recorded[n] for n in names) or sha(c.RUN_BASE / "base.json") != recorded.get("base.json"):
         sys.exit(f"a base em {c.RUN_BASE} não é a que a trava aprovou: rode a trava de novo")
-    used = read_json(c.RUN_BASE / "base.json")["inputs"]
+    base_dir = c.RUN_BASE
+    if _decisoes.ligadas(c):  # B3 da fase F (cartão de 19/12/2026, "Dois passos"): vai a base com as decisões, só com a conferência delas aprovada
+        decided = _decisoes.approved_decisions(c)
+        base_dir, source, recorded = _decisoes.folder(c), _decisoes.folder(c) / "resultado", decided["sha256"]
+    used = read_json(base_dir / "base.json")["inputs"]
     partial = c.NEW_BASE.with_name(c.NEW_BASE.name + ".partial")
     assert_writable(c, c.NEW_BASE, partial)
     if c.NEW_BASE.exists() or partial.exists():
         sys.exit(f"{c.NEW_BASE} (ou .partial) já existe")
-    targets = {c.RUN_BASE / "base.json": partial / "base_rodada.json", **{Path(used[k]): partial / Path(used[k]).name for k in CARRIED}}
+    targets = {base_dir / "base.json": partial / "base_rodada.json", **{Path(used[k]): partial / Path(used[k]).name for k in CARRIED}}
     shutil.copytree(source, partial)
     for a, b in targets.items():
         if b.exists():

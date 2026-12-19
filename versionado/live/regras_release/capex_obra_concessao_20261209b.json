@@ -34,9 +34,7 @@
  ],
  "marcas": [
   "capex_includes_concession_works_in_contract_asset",
-  "concession_works_line_not_counted",
-  "concession_works_line_absent_before_first_appearance_counts_as_zero",
-  "capex_obra_concessao_20261209b"
+  "concession_works_line_absent_before_first_appearance_counts_as_zero"
  ],
  "derivadas": {
   "fcf": {

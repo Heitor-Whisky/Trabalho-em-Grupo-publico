@@ -10,6 +10,8 @@
  "variaveis": [
   "dda_income_quarter",
   "dda_income_ttm",
+  "dda_estimated_ttm",
+  "dda_estimated_quarter",
   "ebitda",
   "ebitda_quarter",
   "ebitda_ttm",
@@ -21,6 +23,8 @@
  "colunas": [
   "dda_income_quarter",
   "dda_income_ttm",
+  "dda_estimated_ttm",
+  "dda_estimated_quarter",
   "ebitda",
   "ebitda_quarter",
   "ebitda_ttm",
@@ -44,7 +48,10 @@
   "disclosed_EBITDA_judge_unusable",
   "disclosed_EBITDA_judge_ambiguous",
   "disclosed_EBITDA_matches_neither_DVA_nor_DFC",
-  "disclosed_EBITDA_implied_DDA_outside_source_band"
+  "disclosed_EBITDA_implied_DDA_outside_source_band",
+  "dda_source_DVA_selected_by_disclosed_EBITDA",
+  "dda_source_DFC_selected_by_disclosed_EBITDA",
+  "ebitda_taken_from_disclosed_without_DVA_DFC_match"
  ],
  "derivadas": {
   "ebitda_margin": {
