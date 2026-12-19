@@ -547,7 +547,12 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
                                                   "Quantidade_Acoes_Ordinarias": pl.String, "Quantidade_Acoes_Preferenciais": pl.String}),
               "cvm_composicao": pl.DataFrame(comp, schema={"company_id": pl.String, "data_entrega": pl.Date, "QT_ACAO_ORDIN_CAP_INTEGR": pl.String,
                                                            "QT_ACAO_PREF_CAP_INTEGR": pl.String, "doc": pl.String, "data_ref": pl.Date, "versao": pl.Int64}, orient="row")}
-        return pac._versoes_rad(types.SimpleNamespace(ler_bytes=lambda p: Path(p).read_bytes(), ler_v2=lambda n: v2[n]))
+        fre_rad, itr_rad, _ = pac._versoes_rad(types.SimpleNamespace(ler_bytes=lambda p: Path(p).read_bytes(), ler_v2=lambda n: v2[n]))
+        # vizinhos: os documentos que a cadeia usa (o FRE do RAD com quadro e os ITR de comp)
+        itr_docs = pl.DataFrame([{"company_id": c_, "tipo_doc": tipo, "doc_id": f"{c_}-{ref}", "versao": ver, "data_pub": d_, "especie": e_, "emitidas": float(q_)}
+                                 for c_, d_, on_, pn_, tipo, ref, ver in comp for e_, q_ in (("ON", on_), ("PN", pn_))])
+        conf = pac._confirmar_autorizados(fre_rad, itr_docs)
+        return pl.concat([fre_rad, conf]), itr_rad, pac._RAD_CACHE["r"][2]
 
     with pytest.raises(SystemExit, match="sem trecho conferido"):
         rodar([["2", "so_capital_autorizado: teto"]])
@@ -560,7 +565,7 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
     assert decisao["1"]["decisao"] == "incluido" and decisao["3"]["decisao"].startswith("documento_quebrado_no_rad")
     # A2: quem confirmou, quando e com que quantidade; o FRE de 2015 do RAD é anterior
     d2 = decisao["2"]
-    assert d2["decisao"].startswith("incluido: capital autorizado confirmado") and d2["confirmado_por"] == "FRE RAD 1 v2"
+    assert d2["decisao"].startswith("incluido: capital autorizado confirmado") and d2["confirmado_por"] == "FRE 1 v2"
     assert (d2["confirmacao_data"], d2["confirmacao_ON"], d2["confirmacao_PN"], d2["confirmacao_posterior"]) == (D("2015-05-30"), 1000.0, 2000.0, False)
     for i in ("4", "5", "6"):       # 4 sem vizinho; 5 com ON e PN em documentos diferentes; 6 com PN zero contra 2.000
         assert decisao[i]["decisao"].startswith("so_capital_autorizado_nao_confirmado"), i
