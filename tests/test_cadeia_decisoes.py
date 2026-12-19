@@ -1,4 +1,6 @@
 """B3 da fase F (cartão de 19/12/2026, "Dois passos, cada um com controle"): as decisões da base entram depois da trava, num passo com controle próprio."""
+import json
+
 import pytest
 import polars as pl
 
@@ -25,32 +27,147 @@ def test_as_decisoes_ligadas_e_a_configuracao_que_elas_mudam():
         decisoes.apply({"inputs": {}}, ["fca_situation"])
 
 
-def _base(rows, debt, extra=None, winsor=None):
-    data = {"company_id": [r[0] for r in rows], "formation_date": [r[1] for r in rows], "debt_assets_pct": debt, "roa_pct": [1.0] * len(rows),
-            "roa_pct_winsor": winsor or [1.0] * len(rows)}
-    return pl.DataFrame(data | (extra or {}))
+D = "2020-03-31"
+CONF = {"winsorization": {"by": "formation_date", "na_inadmissible": True}, "exclude_mixed_scope_features": True}
+
+
+def _side(debt, assets=(100.0, 100.0), included=(True, True), reasons=(None, None), new=True, limits=(0.0, 50.0), extra=None, companies=("A", "B")):
+    """Um lado da conferência com duas linhas (A e B na mesma formação). ``debt`` é a dívida bruta (None = sem dado); a dívida/ativo é 100 × dívida/ativo."""
+    n = len(companies)
+    pct = [None if d is None else 100.0 * d / a for d, a in zip(debt, assets)]
+    adm = [p is not None for p in pct]
+    lo, hi = limits
+    audited = pl.DataFrame({"company_id": list(companies), "formation_date": [D] * n, "reference_date": ["2019-12-31"] * n, "debt_assets_pct": pct,
+                            "debt_assets_pct_admissible": adm, "debt_assets_pct_winsor": [None if p is None else min(max(p, lo), hi) for p in pct],
+                            "roa_pct": [1.0] * n, "roa_pct_winsor": [1.0] * n, "assets": list(assets),
+                            ("gross_debt_without_leases" if new else "financial_debt_identified"): list(debt),
+                            "exclusion_reasons": [list(r) if r else [] for r in reasons], "primary_exclusion": [r[0] if r else None for r in reasons],
+                            "included_main": list(included), "formation_eligible": list(included)} | (extra or {}),
+                           schema_overrides={"exclusion_reasons": pl.List(pl.String), "primary_exclusion": pl.String, "debt_assets_pct": pl.Float64,
+                                             "debt_assets_pct_winsor": pl.Float64})
+    main = audited.filter(pl.col("included_main")).drop("exclusion_reasons", "primary_exclusion")
+    limits_frame = pl.DataFrame({"variable": ["debt_assets_pct", "roa_pct"], "formation_date": [D, D], "lower": [lo, 1.0], "upper": [hi, 1.0]})
+    return {"base_principal": main, "observacoes_auditadas": audited, "limites": {"_winsor": limits_frame},
+            "manifest": {"inputs": {"painel": "x"}, "code_sha256": "c"},
+            "sensibilidade": pl.DataFrame({"scenario": ["main"], "observations": [main.height]})}
 
 
 def test_a_conferencia_aceita_so_o_que_as_decisoes_explicam():
-    rows = [("A", "2020-03-31"), ("B", "2020-03-31")]
-    a = _base(rows, [10.0, 20.0])
-    b = _base(rows, [8.0, 20.0], {"situacao_emissor_fca_na_data": ["x", "y"]})
-    out = decisoes.compare(a, b, ["debt_without_leases", "fca_situation"])
-    assert out["tudo_ok"] and out["colunas_mudadas"] == {"debt_assets_pct": 1} and out["colunas_novas"] == ["situacao_emissor_fca_na_data"]
-    # outra coluna que muda reprova; a coluna nova sem a decisão ligada também
-    bad = decisoes.compare(a, _base(rows, [8.0, 20.0]).with_columns(pl.lit(2.0).alias("roa_pct")), ["debt_without_leases"])
-    assert not bad["tudo_ok"] and bad["colunas_mudadas_fora_das_decisoes"] == ["roa_pct"]
-    assert not decisoes.compare(a, b, ["debt_without_leases"])["tudo_ok"]
+    a = _side([10.0, 20.0], new=False)
+    b = _side([8.0, 20.0], limits=(0.0, 40.0), extra={"situacao_emissor_fca_na_data": ["x", "y"]})
+    out = decisoes.compare({"a": a, "b": b}, ["debt_without_leases", "fca_situation"], CONF)
+    assert out["tudo_ok"], out
+    main = out["tabelas"]["base_principal"]
+    assert main["colunas_novas"] == ["gross_debt_without_leases", "situacao_emissor_fca_na_data"] and main["colunas_retiradas"] == ["financial_debt_identified"]
+    # a lista exclusion_reasons é comparada (revisão do PR 116, A1) e outra coluna que muda reprova
+    bad = _side([8.0, 20.0], limits=(0.0, 40.0))
+    bad["base_principal"] = bad["base_principal"].with_columns(pl.lit(2.0).alias("roa_pct"))
+    out = decisoes.compare({"a": a, "b": bad}, ["debt_without_leases"], CONF)
+    assert not out["tudo_ok"] and out["tabelas"]["base_principal"]["colunas_mudadas_fora_das_decisoes"] == {"roa_pct": 2}
+    # coluna nova sem a decisão ligada reprova
+    assert not decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)["tudo_ok"]
 
 
-def test_linha_que_sai_da_amostra_so_com_a_divida_que_ficou_vazia():
-    rows = [("A", "2020-03-31"), ("B", "2020-03-31")]
-    a = _base(rows, [10.0, 20.0])
-    b = _base(rows[:1], [8.0], winsor=[1.5])  # B saiu; a winsorização da população nova muda
-    audited_a = _base(rows, [10.0, 20.0])
-    audited_b = _base(rows, [8.0, None])
-    out = decisoes.compare(a, b, ["debt_without_leases"], audited_a, audited_b)
-    assert out["tudo_ok"] and out["linhas"]["sairam"] == 1 and "roa_pct_winsor" in out["colunas_mudadas"]
-    out = decisoes.compare(a, b, ["debt_without_leases"], audited_a, _base(rows, [8.0, 20.0]))
-    assert not out["tudo_ok"] and out["linhas"]["sem_prova"] == [["B", "2020-03-31"]]
-    assert not decisoes.compare(a, b, ["fca_situation"], audited_a, audited_b)["tudo_ok"]  # a situação do FCA só marca: nenhuma linha sai
+def test_linha_que_sai_so_com_a_divida_que_deixou_de_ser_admissivel():
+    a = _side([10.0, 20.0], new=False)
+    gone = ("missing_or_invalid_feature",)
+    b = _side([8.0, None], included=(True, False), reasons=(None, gone))
+    out = decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)
+    assert out["tudo_ok"], out
+    assert out["tabelas"]["base_principal"]["linhas"]["sairam"] == 1 and out["elegibilidade"]["por_causa"] == {"virada_propria": 1}
+    # a linha sai por motivo que não é de regressora: sem prova
+    b = _side([8.0, None], included=(True, False), reasons=(None, ("insufficient_return_window",)))
+    out = decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)
+    assert not out["tudo_ok"] and out["elegibilidade"]["sem_prova"][0][:2] == ["B", D]
+    # direção trocada: a dívida segue admissível e a linha sai pela regressora (A3)
+    b = _side([8.0, 15.0], included=(True, False), reasons=(None, gone))
+    b["observacoes_auditadas"] = b["observacoes_auditadas"].with_columns(pl.Series("debt_assets_pct_winsor", [8.0, 14.0]))
+    assert not decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)["tudo_ok"]
+    # a situação do FCA só marca: nenhuma linha sai
+    assert not decisoes.compare({"a": a, "b": _side([8.0, None], included=(True, False), reasons=(None, gone))}, ["fca_situation"], CONF)["tudo_ok"]
+
+
+def test_winsorizacao_e_divida_recalculadas_e_limites_so_onde_a_populacao_mudou():
+    a = _side([10.0, 20.0], new=False)
+    b = _side([8.0, 20.0], limits=(0.0, 40.0))
+    b["base_principal"] = b["base_principal"].with_columns(pl.Series("debt_assets_pct_winsor", [8.0, 35.0]))  # fora do limite gravado
+    out = decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)
+    assert not out["tudo_ok"] and out["winsorizacao"]["fora_dos_limites"] == {"debt_assets_pct_winsor": 1}
+    b = _side([8.0, 20.0], limits=(0.0, 40.0))
+    b["limites"]["_winsor"] = b["limites"]["_winsor"].with_columns(pl.Series("upper", [40.0, 2.0]))  # roa mudou sem população mudada
+    b["base_principal"] = b["base_principal"].with_columns(pl.lit(1.0).alias("roa_pct_winsor"))
+    assert not decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)["winsorizacao"]["limites_mudados_sem_populacao"] == {}
+    b = _side([8.0, 20.0], limits=(0.0, 40.0))
+    b["base_principal"] = b["base_principal"].with_columns(pl.Series("debt_assets_pct", [8.0, 21.0]))  # fora da fórmula
+    assert not decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)["divida"]["ok"]
+    panel = pl.DataFrame({"company_id": ["A", "B"], "reference_date": ["2019-12-31"] * 2, "gross_debt_without_leases": [8.0, 19.0], "assets": [100.0, 100.0]})
+    out = decisoes.debt_value_check(_side([8.0, 20.0])["base_principal"], panel)
+    assert not out["ok"] and out["fora_do_painel"] == 1
+
+
+def test_gretl_sensibilidade_filtros_e_manifest():
+    a = _side([10.0, 20.0], new=False)
+    b = _side([8.0, 20.0], limits=(0.0, 40.0))
+    b["manifest"] = {"inputs": {"painel": "outro"}, "code_sha256": "c"}
+    assert not decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)["manifest"]["ok"]
+    b = _side([8.0, 20.0], limits=(0.0, 40.0))
+    b["sensibilidade"] = pl.DataFrame({"scenario": ["main"], "observations": [3]})
+    assert not decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)["sensibilidade"]["ok"]
+    loss = lambda n: pl.DataFrame({"step": ["sem_preco", "missing_or_invalid_feature"], "removed": [n, 0], "remaining": [10 - n, 10 - n]})
+    a["filtros_perdas"], b = loss(1), _side([8.0, 20.0], limits=(0.0, 40.0))
+    b["filtros_perdas"] = loss(2)
+    assert not decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], CONF)["sensibilidade"]["filtros_antes_das_regressoras_iguais"]
+    b = _side([8.0, 20.0], limits=(0.0, 40.0))
+    b["filtros_perdas"] = loss(1)
+    gretl = lambda side, roa: side["base_principal"].select(pl.col("company_id").alias("empresa"), pl.col("debt_assets_pct").alias("div_at"),
+                                                            pl.lit(roa).alias("roa"))
+    a["base_gretl"], b["base_gretl"] = gretl(a, 1.0), gretl(b, 1.0)
+    cfg = CONF | {"gretl_export": {"columns": {"company_id": "empresa", "debt_assets_pct": "div_at", "roa_pct": "roa"}}}
+    assert decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], cfg)["tudo_ok"]
+    b["base_gretl"] = gretl(b, 2.0)
+    assert decisoes.compare({"a": a, "b": b}, ["debt_without_leases"], cfg)["gretl"]["colunas_fora"] == ["roa"]
+
+
+def test_ligadas_so_com_booleano_e_configuracao_so_com_a_divida():
+    with pytest.raises(SystemExit, match="só true ou false"):
+        decisoes.ligadas(C({"decisoes_da_base": {"fca_situation": "true"}}))
+    with pytest.raises(SystemExit, match="debt_without_leases"):
+        decisoes.apply(decisoes.apply(CFG, ["debt_without_leases"]), ["debt_without_leases"])  # M1: a decisão não entra duas vezes
+    other = json.loads(json.dumps(CFG))
+    other["features"].append({"name": "roa_pct", "source": "x"})
+    changed = json.loads(json.dumps(other))
+    changed["features"][1]["source"] = "y"
+    assert decisoes.other_features_changed(other, changed) and not decisoes.other_features_changed(other, decisoes.apply(other, ["debt_without_leases"]))
+
+
+def test_o_portao_da_copia_recusa_sem_conferencia_e_com_arquivo_mudado_depois(tmp_path, monkeypatch):
+    """Revisão do PR 116, M4: a cópia só leva a base com as decisões que a conferência aprovou, byte a byte."""
+    from marketdata.cadeia_base import comum
+
+    class Fake:
+        O = tmp_path / "recibos"
+        BASE_STAGING = tmp_path / "staging"
+
+    def approved(c, name, identity_files=()):
+        path = c.O / name
+        result = json.loads(path.read_text("utf8")) if path.exists() else {}
+        if not result.get("tudo_ok"):
+            raise SystemExit(f"{name} não aprovou: rode a etapa que o grava")
+        return result
+
+    monkeypatch.setattr(decisoes, "approved", approved)
+    c = Fake()
+    result = decisoes.folder(c) / "resultado"
+    result.mkdir(parents=True)
+    (result / "base_principal.parquet").write_bytes(b"a")
+    (decisoes.folder(c) / "base.json").write_text("{}", "utf8")
+    with pytest.raises(SystemExit, match="não aprovou"):
+        decisoes.approved_decisions(c)
+    c.O.mkdir()
+    (c.O / "decisoes").mkdir()
+    receipt = {"tudo_ok": True, "sha256": {"base_principal.parquet": comum.sha(result / "base_principal.parquet"), "base.json": comum.sha(decisoes.folder(c) / "base.json")}}
+    (c.O / "decisoes/conferencia.json").write_text(json.dumps(receipt), "utf8")
+    assert decisoes.approved_decisions(c)["tudo_ok"]
+    (result / "base_principal.parquet").write_bytes(b"b")
+    with pytest.raises(SystemExit, match="não é a que a conferência aprovou"):
+        decisoes.approved_decisions(c)

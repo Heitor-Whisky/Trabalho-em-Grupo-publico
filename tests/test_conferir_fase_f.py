@@ -54,3 +54,17 @@ def test_o_b1_fecha_pela_prova_do_pc_e_nao_pela_existencia_de_regra_antiga(tmp_p
     assert mod.prova_b1()["ok"] is True
     saida.write_text(json.dumps({"estados": {"refeito": 60, "em_dia_pela_marca": 1}, "controles": {"regras_na_rodada": contagem}}), encoding="utf8")
     assert mod.prova_b1()["ok"] is False
+
+
+def test_b3_so_fecha_com_a_cadeia_da_rodada6_ligando_as_decisoes_do_roteiro(tmp_path, monkeypatch):
+    mod = _modulo()
+    monkeypatch.setattr(mod, "ROOT", tmp_path)
+    (tmp_path / "marketdata/cadeia_base").mkdir(parents=True)
+    (tmp_path / "marketdata/cadeia_base/decisoes.py").write_text("debt_without_leases fca_situation", "utf8")
+    esperado = {"debt_without_leases": True, "fca_situation": True}
+    cfg = {"f4_base": {"cadeia": "cadeia.json", "campos_que_mudam": {"decisoes_da_base": esperado}}}
+    assert mod.cadeia_base_opcoes(cfg)["estado"] == mod.PENDENTE  # ainda não escrita
+    (tmp_path / "cadeia.json").write_text(json.dumps({"decisoes_da_base": {"debt_without_leases": True}}), "utf8")
+    assert mod.cadeia_base_opcoes(cfg)["estado"] == mod.PENDENTE
+    (tmp_path / "cadeia.json").write_text(json.dumps({"decisoes_da_base": esperado}), "utf8")
+    assert mod.cadeia_base_opcoes(cfg)["estado"] == mod.OK

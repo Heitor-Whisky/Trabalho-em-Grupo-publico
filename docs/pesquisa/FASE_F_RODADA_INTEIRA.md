@@ -111,7 +111,7 @@ python -m marketdata cadeia-base config/cadeia_base/rodada6_base.json copiar
 python -m marketdata atualizar base rodada6_base --base data/live/bases/<pasta> --cadeia config/cadeia_base/rodada6_base.json --so-montar
 ```
 
-Pronto quando a trava, a conferência das decisões (`decisoes/conferencia.json`) e o kit saem `tudo_ok`. A configuração da cadeia leva `decisoes_da_base` (`f4_base.campos_que_mudam`). Antes: B4 (lock e memória da `camadas`), B7, e a chave `quantity_excursion` do portão de qualidade ligada na configuração da base, que faz o achado A4 virar controle.
+Pronto quando a trava, a conferência das decisões (`decisoes/conferencia.json`) e o kit saem `tudo_ok`. A configuração da cadeia leva `decisoes_da_base` (`f4_base.campos_que_mudam`). A conferência das decisões exige que cada linha que entra ou sai da amostra tenha virada própria da dívida na direção certa (ou só maturidade numa formação posterior da mesma companhia), recalcula a winsorização pelos limites gravados e a dívida/ativo pelo painel, e compara a exportação do Gretl, os cenários, os filtros de perdas e o manifest. Grave no relatório da F4 as viradas por motivo (`elegibilidade.por_causa`); linha sem prova vai ao pesquisador. A base 4.1 parte da 4.0, que já tem as decisões: a cadeia dela não liga `decisoes_da_base` de novo (a etapa para se a dívida já estiver trocada ou a situação do FCA já ligada). Antes: B4 (lock e memória da `camadas`), B7, e a chave `quantity_excursion` do portão de qualidade ligada na configuração da base, que faz o achado A4 virar controle.
 
 ### F5 e F6. Estresse, auditoria e publicação
 
