@@ -138,12 +138,14 @@ As duas baterias de 08/12/2026 eram scripts soltos sobre a v17. Na F5 elas rodam
 | Escala do valor de mercado entre formações vizinhas | já é controle (`escala_valor_mercado`) |
 | Disponibilidade da regressora depois do sinal (look-ahead) | já é controle (`disponibilidade_regressoras`, falha) |
 | A1, ativo médio com a companhia-veículo; ativo que salta 50 vezes | regra do veículo no motor; o salto de ativo é visto por `escala_suspeita` (contra a mediana) |
-| A2, versão 1 ausente com conhecimento tardio | regra A2 (`--versao1`) no motor. **Falta controle:** documento conhecido mais de 15 dias depois do prazo legal |
+| A2, versão 1 ausente com conhecimento tardio | regra A2 (`--versao1`) no motor e controle `versao_tardia` (base, 19/12/2026): versão posterior à primeira conhecida mais de 15 dias depois do prazo legal (ITR 45 dias, DFP 3 meses). Na v17 são 113 linhas; com a A2 devem sobrar só as que não têm a versão 1 baixada |
 | B1, janela de saída da bolsa ausente | regra E1 (registro da deslistagem). **Falta controle:** companhia cuja última janela na base termina antes da saída sem linha terminal |
 | B3, Yahoo e B3 divergindo mais de 1 p.p. | regra B3 (`b3_window_corrections`). **Falta controle:** janela que ficou no Yahoo com divergência acima de 1 p.p. sem motivo |
 | B4, fórmula do dia-ex | método (`cash_formula="canonical"`); não pede controle |
 | B2, arrendamento dentro e fora da dívida | regra B2 na base (B3 do portão); não pede controle |
-| Conhecimento cedo demais, data-ex Yahoo e B3, provento na janela errada, setor do FCA na data | **Falta controle** para cada um |
+| Conhecimento cedo demais | controle `conhecido_antes_do_periodo` (base, 19/12/2026): dado conhecido na data de referência do próprio documento ou antes. Na v17, nenhum caso |
+| Setor do FCA na data | já decidido ([DECISOES](../conhecimento/DECISOES.md)): o setor datável é o do FCA vigente na formação (`setor_fca_na_data`, `macrossetor_fca_na_data`, chave `quality_flags.fca_sector`). O `sector` do cadastro atual difere dele em 971 linhas da v17; não pede controle caso a caso, mas a auditoria confere que o modelo lê a coluna datável |
+| Data-ex Yahoo e B3, provento na janela errada | **Falta controle** (pedem a série de proventos da formação, que a base não carrega) |
 
 Os controles que faltam só alertam e nunca mudam valor. Podem ser escritos na nuvem antes da F5, num PR fora de regra.
 
