@@ -107,6 +107,8 @@ A fase E termina quando toda regra decidida está programada, conferida no PC e 
 
 A fase F termina quando a base nova, refeita a partir da FF3 2.25 sem nada congelado, está publicada com o número de versão novo, todas as conferências `tudo_ok` e uma auditoria independente sem achado alto.
 
+**Preparação (19/12/2026):** roteiro, portão (bloqueios B1 a B8), insumos, estresse como controles e checklist da auditoria em [FASE_F_RODADA_INTEIRA.md](FASE_F_RODADA_INTEIRA.md); parâmetros em `config/fase_f/rodada6.json`; conferência leve em `scripts/conferir_fase_f.py`.
+
 | Tarefa | Quem e onde | Depende de | Pronto quando |
 | --- | --- | --- | --- |
 | F1. FF3 2.25 pelo pacote | Opus, PC (pesada) | D4, D5 | Série com recibo e sha256 |

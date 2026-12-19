@@ -1,0 +1,160 @@
+{
+ "id": "juiz_ebitda_divulgado_20261208",
+ "data": "2026-12-08",
+ "descricao": "EBITDA divulgado pela companhia como juiz entre a D&A da DVA e a da DFC quando as duas divergem (chave disclosed_ebitda_judge: tolerância de 1%, provas declarado, conciliação e rótulo sem qualificador; sem par, vale o divulgado, marcado) e como último recurso dentro do próprio ebitda_ttm quando o cálculo fica vazio (chave disclosed_ebitda_last_resort; ordem calculado, divulgado, estimado). Catálogo da coleta pelo atualizar ebitda-divulgado; na visão reapresentada vale o registro mais recente do período, se não for anterior às demonstrações lidas. Entra só no preparo completo com --juiz-ebitda e o dicionário com as duas chaves ligadas",
+ "decisao": "pesquisador: 07/12/2026 22:59 UTC, cartões (no motor, por chave; com ou sem prova da norma; sem par usa o divulgado, marcado); 08/12/2026 10:20 UTC, cartões (D9 revista: o divulgado dentro do ebitda_ttm, marcado; ordem calculado, divulgado, estimado); 13/12/2026 12:55 UTC, cartão (visão reapresentada: o mais recente, se não for anterior)",
+ "documentos": [
+  "docs/pesquisa/pendencias/ebitda_divulgado.md",
+  "docs/pesquisa/FASE_F_RODADA_INTEIRA.md"
+ ],
+ "variaveis": [
+  "dda_income_quarter",
+  "dda_income_ttm",
+  "dda_estimated_ttm",
+  "dda_estimated_quarter",
+  "ebitda",
+  "ebitda_quarter",
+  "ebitda_ttm",
+  "ebitda_estimated_quarter",
+  "ebitda_estimated_ttm",
+  "ebitda_disclosed_quarter",
+  "ebitda_disclosed_ttm"
+ ],
+ "colunas": [
+  "dda_income_quarter",
+  "dda_income_ttm",
+  "dda_estimated_ttm",
+  "dda_estimated_quarter",
+  "ebitda",
+  "ebitda_quarter",
+  "ebitda_ttm",
+  "ebitda_estimated_quarter",
+  "ebitda_estimated_ttm",
+  "ebitda_disclosed_quarter",
+  "ebitda_disclosed_ttm",
+  "ebitda_ttm_restated",
+  "ebitda_estimated_ttm_restated",
+  "ebitda_disclosed_ttm_restated",
+  "ebitda_ttm__dda_scope",
+  "ebitda_quarter__dda_scope",
+  "ebitda_ttm__source",
+  "ebitda_estimated_ttm__source"
+ ],
+ "marcas": [
+  "disclosed_EBITDA_judge_selected_DVA",
+  "disclosed_EBITDA_judge_selected_DFC",
+  "divulgado_sem_par",
+  "externally_disclosed_exact_period",
+  "disclosed_EBITDA_judge_unusable",
+  "disclosed_EBITDA_judge_ambiguous",
+  "disclosed_EBITDA_matches_neither_DVA_nor_DFC",
+  "disclosed_EBITDA_implied_DDA_outside_source_band",
+  "dda_source_DVA_selected_by_disclosed_EBITDA",
+  "dda_source_DFC_selected_by_disclosed_EBITDA",
+  "ebitda_taken_from_disclosed_without_DVA_DFC_match"
+ ],
+ "derivadas": {
+  "ebitda_margin": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  }
+ },
+ "colunas_derivadas": {
+  "ebitda_margin": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "ebitda_margin_estimated": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_identified": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_with_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_without_leases": {
+   "fontes": [
+    "ebitda",
+    "ebitda_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_identified": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_with_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  },
+  "net_debt_ebitda_estimated_without_leases": {
+   "fontes": [
+    "ebitda_estimated_ttm"
+   ]
+  }
+ }
+}

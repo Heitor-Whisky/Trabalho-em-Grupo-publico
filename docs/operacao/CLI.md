@@ -150,12 +150,12 @@ Prepara a base didática de um painel congelado por uma configuração achatada,
 
 One step of the live-base chain (formation, layers, base, lock, copy) with declared inputs
 
-A cadeia da base de uma rodada no pacote (`marketdata/cadeia_base`), configurada por um JSON (`config/cadeia_base/<rodada>.json`): preflight, células do painel, formação, camadas, configuração da base, trava e cópia, na ordem de `plano`. Cada etapa declara seus insumos e grava em `<recibos>/aberturas/<etapa>.csv` o que leu; abrir arquivo de dados fora da lista interrompe a etapa, salvo com `--so-registrar`, que só lista. As etapas `formation` e `prepare-estimation` rodam pelos próprios comandos, com a configuração que a cadeia grava.
+A cadeia da base de uma rodada no pacote (`marketdata/cadeia_base`), configurada por um JSON (`config/cadeia_base/<rodada>.json`): preflight, células do painel, formação, camadas, configuração da base, trava, as decisões da base (quando a configuração liga `decisoes_da_base`: `configurar-decisoes`, o `prepare-estimation` da base com elas e `conferir-decisoes`) e cópia, na ordem de `plano`. Cada etapa declara seus insumos e grava em `<recibos>/aberturas/<etapa>.csv` o que leu; abrir arquivo de dados fora da lista interrompe a etapa, salvo com `--so-registrar`, que só lista. As etapas `formation` e `prepare-estimation` rodam pelos próprios comandos, com a configuração que a cadeia grava.
 
 | Argumento | Obrigatório | Padrão | Descrição |
 |---|---|---|---|
 | `<config>` | sim |  | a configuração da cadeia (config/cadeia_base/<rótulo>.json) |
-| `<etapa>` | sim |  | a etapa a rodar; 'plano' imprime a ordem dos comandos Opções: `preflight`, `celulas-painel`, `configurar-formacao`, `comparar-formacao`, `controle-marcas`, `camadas`, `configurar-base`, `recontar-cenarios`, `recalcular-marcas`, `trava`, `copiar`, `plano`. |
+| `<etapa>` | sim |  | a etapa a rodar; 'plano' imprime a ordem dos comandos Opções: `preflight`, `celulas-painel`, `configurar-formacao`, `comparar-formacao`, `controle-marcas`, `camadas`, `configurar-base`, `recontar-cenarios`, `recalcular-marcas`, `trava`, `configurar-decisoes`, `conferir-decisoes`, `copiar`, `plano`. |
 | `--retomar` | não |  | preflight: o staging pode existir (retomada) |
 | `--so-registrar` | não |  | a vigia registra as aberturas fora da declaração sem parar a etapa |
 | `--lado` | não |  | recontar-cenarios: o lado (a = base anterior, b = base nova) Opções: `a`, `b`. |
