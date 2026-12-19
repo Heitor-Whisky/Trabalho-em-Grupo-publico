@@ -402,7 +402,8 @@ def test_configuracoes_das_regras(tmp_path):
     base = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     for ruim in ({"regras": {k: v for k, v in base["regras"].items() if k != "ZERO_E_PASSO"}}, {"regras": base["regras"] | {"NOVA": True}},
                  {"regras": base["regras"] | {"ZERO_E_PASSO": 1}}, {"rad_versoes": ""}, {"regras": base["regras"] | {"FRE_TODA_HISTORIA": False}},
-                 {"regras": base["regras"] | {"ZERO_E_PASSO": False, "REINICIO_COM_TESTES": False}}):     # PORTAO sem FRE_TODA; ZERO_REGRA "i" sem zero
+                 {"regras": base["regras"] | {"ZERO_E_PASSO": False, "REINICIO_COM_TESTES": False}},     # PORTAO sem FRE_TODA; ZERO_REGRA "i" sem zero
+                 {"regras": base["regras"] | {"VERSOES_RAD": False, "RAD_NA_PRINCIPAL": False}}):     # tesouraria do RAD sem as versões do RAD
         arq = tmp_path / "ruim.json"
         arq.write_text(json.dumps(base | ruim), encoding="utf8")
         with pytest.raises(SystemExit):
@@ -455,3 +456,26 @@ def test_e02_triagem_com_as_regras_desligadas_e_a_da_2_24(tmp_path, monkeypatch)
         linhas += a.height
         descartadas += int(a["descartado_por_inconsistencia"].sum())
     assert linhas > 5000 and descartadas > 100
+
+
+def test_e02_le_a_tesouraria_de_cada_versao_do_fre_do_rad(tmp_path, monkeypatch):
+    """Fase E, E5h (cartão do pesquisador de 15/12/2026, "Posição mais recente, ajustada"): o trecho de movimentação da tesouraria de uma versão do FRE do RAD dá
+    o saldo final por espécie e exercício (só ações; classes da mesma espécie somam; exercício em curso com referência na entrega)."""
+    import importlib.util
+    c = load(_mundo(tmp_path))
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos()))
+    monkeypatch.syspath_prepend(str(PASTA / "etapas"))
+    spec = importlib.util.spec_from_file_location("comum", PASTA / "etapas" / "comum.py")
+    comum = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "comum", comum)
+    spec.loader.exec_module(comum)
+    pac = _modulo("e02_pacote_tes", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
+
+    def bloco(vm, esp, fim, q):
+        return (f"<MovimentacaoValoresMobiliariosMantidosTesouraria><CodigoValorMobiliario>{vm}</CodigoValorMobiliario><CodigoEspecieAcao>{esp}</CodigoEspecieAcao>"
+                f"<DataFimExercicioSocial>{fim}T00:00:00</DataFimExercicioSocial><QuantidadeFisicaSaldoFinal>{q}</QuantidadeFisicaSaldoFinal>"
+                "</MovimentacaoValoresMobiliariosMantidosTesouraria>")
+    xml = ("<Lista>" + bloco(1, 1, "2018-12-31", "32030599") + bloco(1, 2, "2018-12-31", "100") + bloco(1, 2, "2018-12-31", "50")
+           + bloco(3, 1, "2018-12-31", "999") + bloco(1, 1, "2019-12-31", "31000") + "</Lista>").encode()
+    out = pac._tesouraria_fre_trecho([("MovimentacaoValoresMobiliariosMantidosTesouraria.xml", xml), ("CapitalSocial.xml", b"<x/>")], date(2019, 5, 31))
+    assert out == {("ON", date(2018, 12, 31)): 32030599.0, ("PN", date(2018, 12, 31)): 150.0, ("ON", date(2019, 5, 31)): 31000.0}
