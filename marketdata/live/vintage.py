@@ -233,6 +233,64 @@ def refreshed_controls(old: pl.DataFrame, rows: dict, catalog: dict, rules: list
     return out, receipt
 
 
+def released_document_rows(paths: list, keys: list) -> dict:
+    """The released rows of each (document_id, filing_version) of ``keys`` in the released tables of v17 (accounting_released, which keep every version,
+    marketdata/live/update.py RELEASED), for a full preparation. A vintage brings only the archives of its seven years, and the curated rules reach older
+    documents (fase F, bloqueio B1, 19/12/2026: 39 documents up to 2019 with 4.355 rules). One row per canonical_id, as versao1.stored_rows. None for a key
+    no table has: refreshed_controls stops on it."""
+    keys = sorted(set(keys))
+    if not keys:
+        return {}
+    ids = sorted({d for d, _ in keys})
+    frames = []
+    for path in paths:
+        part = (pl.scan_parquet(path).with_columns(pl.col("document_id").cast(pl.String), pl.col("filing_version").cast(pl.Int64))
+                .filter(pl.col("document_id").is_in(ids)).collect())
+        if part.height:
+            frames.append(part)
+    every = pl.concat(frames, how="diagonal_relaxed").unique("canonical_id", keep="first", maintain_order=True) if frames else None
+    out = {}
+    for key in keys:
+        part = every.filter((pl.col("document_id") == key[0]) & (pl.col("filing_version") == key[1])) if every is not None else None
+        out[key] = part if part is not None and part.height else None
+    return out
+
+
+def full_controls(root: Path, controls: Path, documents: list, released_paths, basic_config: dict, allowance: dict, inputs: Path) -> Optional[dict]:
+    """The controls of a full preparation (update.prepare, from the v17 inputs) with the curated rules and the current control policy. Before 19/12/2026
+    the full preparation read the v17 file as it is and update.curated_rules_guard stopped it whenever a curated rule reached a v17 document, and the way out
+    (a vintage from it) only had the rows of the vintage's seven years. Here the documents a curated rule or the change of policy reaches are done again
+    from their released rows (released_document_rows), with the proof of refreshed_controls: done again as the file was written, they must give back its
+    rows, column by column, and only then the rules change. The curated rules go to APPLIED_RULES next to the new file, as a vintage does.
+
+    ``documents``: the documents lists of the run (both views); ``released_paths``: a callable that returns the released tables, called only when some
+    document is reached. Returns None, and the preparation reads the v17 file as before, when there is no curated rule and the policy is that of the file."""
+    controls, inputs = Path(controls), Path(inputs)
+    rules = curated_rules(root)
+    policy = ledger_policy(controls)
+    if not rules and policy == ingest.control_policy():
+        return None
+    ledger = applied_ledger(controls)
+    copied = first_version_rules(controls)
+    catalog = release_catalog(root)
+    catalog = catalog | {"rules": catalog["rules"] + copied}
+    run_documents = known_documents(documents)
+    by_policy = policy_stale(root, catalog, policy, run_documents)
+    before_live = None if policy == ingest.control_policy() else {k: v for k, v in policy.items() if k in ingest.LIVE_KEYS}
+    stale = sorted(set(stale_documents(rules, ledger, run_documents)) | set(by_policy))
+    rows = released_document_rows(released_paths(), stale) if stale else {}
+    refreshed, receipt = refreshed_controls(pl.read_parquet(controls), rows, catalog, rules, ledger, basic_config, allowance, before_live)
+    target = inputs / controls.name
+    atomic_write_parquet(target, refreshed)
+    out = {"controles": str(target), "controles_refeitos": receipt, "regras_curadas": write_ledger(inputs, rules),
+           "politica_dos_controles": {"antes": policy, "depois": ingest.control_policy(), "documentos_refeitos_pela_politica": [f"{d} v{v}" for d, v in by_policy]},
+           "linhas": {"antes": pl.scan_parquet(controls).select(pl.len()).collect().item(), "depois": refreshed.height}}
+    if copied:
+        (inputs / FIRST_VERSION_RULES).write_bytes((controls.parent / FIRST_VERSION_RULES).read_bytes())
+        out["regras_copiadas_versao1"] = len(copied)
+    return out
+
+
 def whole_history(root: Path, vintage: Path, years: set, codes: list) -> tuple:
     """Of the companies new to the selection, those whose whole history is inside the vintage, and the others. A company registered at the CVM at least REGISTRATION_YEARS after the first
     year of a vintage with no year missing has every ITR and DFP in it, so its rows come from the vintage as any new document does, with no full preparation. The registry is the vintage's own,
