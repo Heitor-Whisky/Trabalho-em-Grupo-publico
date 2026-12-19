@@ -35,7 +35,7 @@ A saída é de código, não de regra (feita em 19/12/2026 num PR próprio, `vin
 | B1 | Preparo completo que aplica as regras curadas a documento antigo pelas linhas liberadas da v17. Código no PR 115; a prova dos 61 documentos roda no PC como conferência leve antes da F3 (`versionado/audits/fase_f_20261219/provar_b1.py`); documento que não devolver o arquivo da v17 vira decisão de método do pesquisador | nuvem (código), PC (prova) | F3 |
 | B5 | Geradores do zero do comparativo e do comparativo copiado sobre a safra nova (M4 dos PRs 104 e 109); regras novas em `regras_curadas.json` | PC e nuvem | F3 |
 | B6 | Ids das contas documentais com `local_file` (313 chaves): migrar ou provar que a rodada não depende deles | nuvem | F3 |
-| B3 | `configurar-base` com a dívida sem arrendamento e a situação do FCA | nuvem | F4 |
+| B3 | Decidido em 19/12/2026 ("Dois passos, cada um com controle"): a base sai pela cadeia como a 3.0, e depois `configurar-decisoes`, `prepare-estimation` e `conferir-decisoes` ligam a dívida sem arrendamento e a situação do FCA, com controle que só aceita mudança nas colunas delas. Código feito (`marketdata/cadeia_base/decisoes.py`); roda na F4 | nuvem (feito), PC (F4) | F4 |
 | B4 | A cadeia-base pegar o `pesado.lock`; medir a memória da etapa `camadas` (pico de 9,06 GB na prova do C1) | nuvem e PC | F4 |
 | B7 | Fila de curadoria do mercado, sobreposição e prova da extensão no pacote (fase D) | nuvem | F4 |
 | Arquivos de release | Feitos em 19/12/2026: `capex_obra_concessao_20261209b.json` (obra de concessão) e `juiz_ebitda_divulgado_20261208.json` (juiz e último recurso do EBITDA divulgado), com as marcas que cada regra grava na linhagem. A versão 1 do RAD não precisa de arquivo: entra como documento novo (chave que a rodada5 não tem), que a publicação aceita pela companhia. Falta a montagem de ensaio (`--so-montar`) confirmar que nenhuma célula fica sem causa. | PC | F3 (publicar) |
@@ -103,11 +103,15 @@ Pronto quando não para na lista do erro provado divergente (`<saida>.erro_prova
 ```powershell
 python -m marketdata cadeia-base config/cadeia_base/rodada6_base.json plano
 python -m marketdata cadeia-base config/cadeia_base/rodada6_base.json preflight
-# ... cada etapa na ordem do plano; trava; copiar
+# ... cada etapa na ordem do plano; trava
+python -m marketdata cadeia-base config/cadeia_base/rodada6_base.json configurar-decisoes
+python -m marketdata prepare-estimation C:/motor_execucoes/vivo_rodada6_base/base_decisoes/base.json
+python -m marketdata cadeia-base config/cadeia_base/rodada6_base.json conferir-decisoes
+python -m marketdata cadeia-base config/cadeia_base/rodada6_base.json copiar
 python -m marketdata atualizar base rodada6_base --base data/live/bases/<pasta> --cadeia config/cadeia_base/rodada6_base.json --so-montar
 ```
 
-Pronto quando a trava e o kit saem `tudo_ok`. Antes: B3 (as opções da base nova), B4 (lock e memória da `camadas`), B7, e a chave `quantity_excursion` do portão de qualidade ligada na configuração da base, que faz o achado A4 virar controle.
+Pronto quando a trava, a conferência das decisões (`decisoes/conferencia.json`) e o kit saem `tudo_ok`. A configuração da cadeia leva `decisoes_da_base` (`f4_base.campos_que_mudam`). Antes: B4 (lock e memória da `camadas`), B7, e a chave `quantity_excursion` do portão de qualidade ligada na configuração da base, que faz o achado A4 virar controle.
 
 ### F5 e F6. Estresse, auditoria e publicação
 

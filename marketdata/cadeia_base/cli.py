@@ -12,21 +12,27 @@ from marketdata.cadeia_base.insumos import ETAPAS, vigiar
 
 
 def _etapas():
-    from marketdata.cadeia_base import base, camadas, celulas_painel, copiar, formacao, preflight, recalcular_marcas, recontar_cenarios, trava
+    from marketdata.cadeia_base import base, camadas, celulas_painel, copiar, decisoes, formacao, preflight, recalcular_marcas, recontar_cenarios, trava
     return {"preflight": preflight.main, "celulas-painel": celulas_painel.main, "configurar-formacao": formacao.configurar,
             "comparar-formacao": formacao.comparar, "controle-marcas": camadas.controle, "camadas": camadas.main, "configurar-base": base.main,
-            "recontar-cenarios": recontar_cenarios.main, "recalcular-marcas": recalcular_marcas.main, "trava": trava.main, "copiar": copiar.main}
+            "recontar-cenarios": recontar_cenarios.main, "recalcular-marcas": recalcular_marcas.main, "trava": trava.main, "configurar-decisoes": decisoes.configurar,
+            "conferir-decisoes": decisoes.conferir, "copiar": copiar.main}
 
 
 def ordem(c, config: Path) -> list:
-    """Os comandos da cadeia, na ordem (as etapas da cadeia e os dois comandos do motor entre elas)."""
+    """Os comandos da cadeia, na ordem (as etapas da cadeia e os comandos do motor entre elas). Com ``decisoes_da_base``, entre a trava e a cópia vêm as
+    etapas das decisões (marketdata/cadeia_base/decisoes.py) e o preparo da base com elas."""
+    from marketdata.cadeia_base import decisoes
     step = lambda e: f"python -m marketdata cadeia-base {config.as_posix()} {e}"
     return [step("preflight"), step("celulas-painel"), step("configurar-formacao"),
             f"python -m marketdata formation {(c.FORMATION / 'A/formacao.json').as_posix()}",
             f"python -m marketdata formation {(c.FORMATION / 'B/formacao.json').as_posix()}",
             step("comparar-formacao"), step("controle-marcas"), step("camadas"), step("configurar-base"),
             f"python -m marketdata prepare-estimation {(c.RUN_BASE / 'base.json').as_posix()}",
-            step("recontar-cenarios") + " --lado a", step("recontar-cenarios") + " --lado b", step("recalcular-marcas"), step("trava"), step("copiar")]
+            step("recontar-cenarios") + " --lado a", step("recontar-cenarios") + " --lado b", step("recalcular-marcas"), step("trava"),
+            *([step("configurar-decisoes"), f"python -m marketdata prepare-estimation {(decisoes.folder(c) / 'base.json').as_posix()}", step("conferir-decisoes")]
+              if decisoes.ligadas(c) else []),
+            step("copiar")]
 
 
 def adicionar_argumentos(parser: argparse.ArgumentParser) -> None:

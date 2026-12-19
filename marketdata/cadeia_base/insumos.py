@@ -47,6 +47,8 @@ ETAPAS = {
     "recalcular-marcas": ["catalogo", "congelados", "paineis", "recibos_dos_paineis", "regras", "rodada", "rodada_publicacao", "rodada_anterior", "base_anterior",
                           "cadeia_anterior", "staging", "capturas"],
     "trava": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
+    "configurar-decisoes": ["catalogo", "congelados", "paineis", "rodada_publicacao", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior"],
+    "conferir-decisoes": ["catalogo", "congelados", "staging"],
     "copiar": ["catalogo", "congelados", "base_anterior", "cadeia_anterior", "staging", "insumos_da_base_anterior", "saida_da_copia"],
 }
 

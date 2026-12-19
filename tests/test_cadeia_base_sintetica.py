@@ -79,8 +79,9 @@ def test_the_whole_chain_runs_on_a_small_world_and_copies_the_base(world):
     lock = json.loads((c.O / "trava_aceitar_com_motivos_proprios.json").read_text("utf8"))
     assert lock["tudo_ok"] and lock["variante"]["nome"] == "aceitar_com_motivos_proprios" and lock["release"] == "r2_base"
     # a vigia registrou cada etapa, cada lado da recontagem à parte, sem abertura fora da declaração
-    assert insumos.vigia_limpa(c, insumos.registros([e for e in insumos.ETAPAS])) == []
-    assert {p.stem for p in (c.O / "aberturas").glob("*.json")} == set(insumos.registros(list(insumos.ETAPAS)))
+    ran = [e for e in insumos.ETAPAS if e not in ("configurar-decisoes", "conferir-decisoes")]  # a configuração do mundo pequeno não liga decisão da base
+    assert insumos.vigia_limpa(c, insumos.registros(ran)) == []
+    assert {p.stem for p in (c.O / "aberturas").glob("*.json")} == set(insumos.registros(ran))
     # a cadeia não roda de novo sobre a base copiada (as etapas que gravam param; a das células só lê)
     for step in (STEPS[2], STEPS[10], STEPS[13]):
         with pytest.raises(SystemExit, match="já foi copiada ou publicada"):
