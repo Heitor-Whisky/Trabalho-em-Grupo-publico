@@ -115,3 +115,19 @@ def test_the_gate_runs_the_stress_controls_and_records_the_registry(tmp_path):
     assert codes["ativo_nao_positivo"]["sem_causa"] == 1 and "ativo_nao_positivo" in result["alertas"]
     assert result["registro_causas_estresse"]["causas"] == 0
     assert (tmp_path / "q" / "painel_estresse_ativo_nao_positivo.parquet").exists()
+
+
+def test_a_late_restated_version_and_knowledge_before_the_period():
+    """19/12/2026 (fase F): a version after the first known more than 15 days after the legal deadline (ITR 45 days, DFP 3 months) is a
+    case; a late first version is the company's real delay. Knowledge on or before the document's own reference date is always a case."""
+    base = pl.DataFrame({"company_id": ["A", "B", "C", "D", "E"], "formation_date": ["2020-09-30"] * 5,
+                         "reference_date": ["2020-03-31", "2020-03-31", "2019-12-31", "2019-12-31", "2020-06-30"],
+                         "document_type": ["ITR", "ITR", "DFP", "DFP", "ITR"], "filing_version": [2, 1, 3, 2, 1],
+                         "model_available_from": ["2020-07-01", "2020-07-01", "2020-04-15", "2020-04-16", "2020-06-30"]})
+    late = sc.base_cases(base, "versao_tardia")
+    # A: ITR due 15/05, known 01/07 (> 30/05); B: first version; C: DFP due 31/03, known 15/04 (not > 15/04); D: 16/04
+    assert late["company_id"].to_list() == ["A", "D"] and late["prazo_legal"].to_list() == ["2020-05-15", "2020-03-31"]
+    early = sc.base_cases(base, "conhecido_antes_do_periodo")
+    assert early["company_id"].to_list() == ["E"]
+    checks, _ = sc.base_checks(base.drop("filing_version"), [])
+    assert next(c for c in checks if c["checagem"] == "versao_tardia")["executada"] is False

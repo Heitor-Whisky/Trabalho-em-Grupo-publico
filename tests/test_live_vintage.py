@@ -340,7 +340,8 @@ def test_the_run_stops_on_a_curated_rule_its_controls_lack(tmp_path, monkeypatch
     with pytest.raises(RuntimeError, match="prepare de novo"):
         update.curated_rules_guard(run)
     controls_with([curated("N")]).write_parquet(controls)
-    assert update.curated_rules_guard(run) == {"regras_curadas": 1, "com_registro": False, "politica_igual": True}
+    assert update.curated_rules_guard(run) == {"regras_curadas": 1, "regras_na_rodada": 1, "documentos_na_rodada": 1, "documentos_de_regra_fora_da_rodada": {},
+                                               "com_registro": False, "politica_igual": True}
     vintage.write_ledger(tmp_path, [curated("N", reason="outra")])
     with pytest.raises(RuntimeError, match="prepare de novo"):
         update.curated_rules_guard(run)
@@ -503,7 +504,8 @@ def test_the_run_stops_when_the_policy_changed_on_a_document_no_proof_covers(tmp
         update.curated_rules_guard(run)
     (tmp_path / vintage.POLICY_PROOFS).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / vintage.POLICY_PROOFS).write_text(json.dumps({"provas": [{"de": vintage.POLICY_BEFORE_LEDGER, "para": ingest.control_policy(), "documentos_sem_mudanca": ["999 v1"]}]}))
-    assert update.curated_rules_guard(run) == {"regras_curadas": 0, "com_registro": False, "politica_igual": False}
+    assert update.curated_rules_guard(run) == {"regras_curadas": 0, "regras_na_rodada": 0, "documentos_na_rodada": 0, "documentos_de_regra_fora_da_rodada": {},
+                                               "com_registro": False, "politica_igual": False}
 
 
 def test_the_policy_proof_of_the_repository_covers_the_documents_of_v17():
@@ -511,3 +513,148 @@ def test_the_policy_proof_of_the_repository_covers_the_documents_of_v17():
     proof = json.loads((root / vintage.POLICY_PROOFS).read_text("utf8"))["provas"]
     assert [p["para"] for p in proof] == [ingest.control_policy()] and proof[0]["de"] == vintage.POLICY_BEFORE_LEDGER
     assert len(proof[0]["documentos_sem_mudanca"]) == 163 and "162721 v1" not in proof[0]["documentos_sem_mudanca"]  # the one that changes is done again
+
+
+# full preparation with the curated rules (fase F, bloqueio B1, 19/12/2026): the controls of the reached documents are done again from the released rows of v17
+
+def full_setup(tmp_path, monkeypatch, rules, released=True):
+    monkeypatch.setattr(ingest, "accounting_controls", fake_controls)
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", {})  # the policy of a file from before the ledger: only the curated rules count here
+    (tmp_path / vintage.CATALOG).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / vintage.CATALOG).write_text(json.dumps({"rules": []}))
+    if rules:
+        (tmp_path / vintage.LIVE_RULES).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / vintage.LIVE_RULES).write_text(json.dumps({"rules": rules}))
+    controls, documents = tmp_path / "v17" / "controles.parquet", tmp_path / "documentos.parquet"
+    controls.parent.mkdir()
+    controls_with([]).write_parquet(controls)
+    pl.DataFrame({"document_id": ["162721", "999"], "filing_version": [1, 1]}).write_parquet(documents)
+    tables = []
+    if released:
+        for n, frame in enumerate((document_rows(), document_rows().head(1))):  # the same rows in two rounds: one per canonical_id
+            path = tmp_path / f"liberadas_{n}.parquet"
+            frame.with_columns(pl.col("filing_version").cast(pl.Int32)).write_parquet(path)
+            tables.append(path)
+    inputs = tmp_path / "insumos"
+    inputs.mkdir()
+    return controls, [documents], (lambda: tables), inputs
+
+
+def test_released_rows_of_old_documents_come_from_the_released_tables(tmp_path, monkeypatch):
+    _, _, tables, _ = full_setup(tmp_path, monkeypatch, [])
+    rows = vintage.released_document_rows(tables(), [KEY, ("555", 1), KEY])
+    assert set(rows) == {KEY, ("555", 1)} and rows[("555", 1)] is None
+    assert rows[KEY]["canonical_id"].to_list() == ["r1", "r2"] and rows[KEY]["document_id"].dtype == pl.String
+    assert vintage.released_document_rows([], [KEY]) == {KEY: None} and vintage.released_document_rows(tables(), []) == {}
+
+
+def test_a_full_preparation_applies_the_curated_rules_to_old_documents_with_proof(tmp_path, monkeypatch):
+    rule = curated("N")
+    controls, documents, tables, inputs = full_setup(tmp_path, monkeypatch, [rule])
+    out = vintage.full_controls(tmp_path, controls, documents, tables, {}, {}, inputs)
+    assert out["controles_refeitos"] == {"162721 v1": {"estado": "refeito", "linhas": {"antes": 2, "depois": 2}, "regras": ["N"]}}
+    assert out["regras_na_rodada"] == {"regras_curadas": 1, "regras_na_rodada": 1, "documentos_na_rodada": 1, "documentos_de_regra_fora_da_rodada": {}}
+    assert json.loads((inputs / vintage.APPLIED_RULES).read_text())["tolerancia_sha256"] == vintage.allowance_digest({})
+    target = inputs / controls.name
+    assert out["controles"] == str(target) and rule_ids(pl.read_parquet(target), "r1") == {"N"}
+    assert vintage.applied_ledger(target) == [rule] and vintage.unapplied([rule], [rule], target, documents) == []
+    assert pl.read_parquet(controls).equals(controls_with([]))  # the v17 file is not touched
+
+
+def test_a_full_preparation_stops_when_the_released_rows_do_not_have_or_give_back_the_document(tmp_path, monkeypatch):
+    controls, documents, tables, inputs = full_setup(tmp_path, monkeypatch, [curated("N")], released=False)
+    with pytest.raises(RuntimeError, match="pesquisador.*162721 v1: a v17 liberada não traz o documento"):
+        vintage.full_controls(tmp_path, controls, documents, tables, {}, {}, inputs)
+    other = tmp_path / "outra"
+    other.mkdir()
+    controls, documents, _, inputs = full_setup(other, monkeypatch, [curated("N")], released=False)
+    path = other / "liberadas.parquet"
+    document_rows((Decimal("5"), Decimal("8"))).write_parquet(path)
+    with pytest.raises(RuntimeError, match="não devolvem"):
+        vintage.full_controls(other, controls, documents, lambda: [path], {}, {}, inputs)
+    with pytest.raises(RuntimeError, match="selecionam linha que as tabelas liberadas da v17 não têm.*r9"):  # M1: stops here, with the document
+        controls, documents, tables, inputs = full_setup(other / "m1", monkeypatch, [curated("N", canonical_id="r9")])
+        vintage.full_controls(other / "m1", controls, documents, tables, {}, {}, inputs)
+
+
+def test_a_full_preparation_without_curated_rules_keeps_the_v17_controls(tmp_path, monkeypatch):
+    controls, documents, tables, inputs = full_setup(tmp_path, monkeypatch, [])
+    assert vintage.full_controls(tmp_path, controls, documents, lambda: pytest.fail("nada a ler"), {}, {}, inputs) is None
+    assert not (inputs / controls.name).exists()
+
+
+def test_the_full_preparation_points_every_configuration_at_the_new_controls(tmp_path, monkeypatch):
+    policy = tmp_path / "politica.json"
+    policy.write_text(json.dumps({"comparison_allowance": {"a": 1}}))
+    anchors = {("basic_config_v17.json",): {"account_controls": "versionado/v17/controles.parquet"}, ("configs", "run_pit_v17.json"): {"comparability_policy": str(policy)}}
+    monkeypatch.setattr(update.Run, "anchor_json", lambda self, *parts: anchors[parts])
+    seen = {}
+
+    def fake(root, controls, documents, released, basic, allowance, inputs):
+        seen.update(controls=controls, documents=documents, allowance=allowance)
+        return {"controles": str(inputs / "controles.parquet")}
+
+    monkeypatch.setattr(vintage, "full_controls", fake)
+    table, cut = {str(tmp_path / update.DOCUMENTS): "cortado.parquet"}, []
+    out = update._full_controls(update.Run("x", tmp_path), table, cut, tmp_path / "insumos")
+    assert table["versionado/v17/controles.parquet"] == out["controles"] and cut == ["versionado/v17/controles.parquet"]
+    assert seen["documents"] == ["cortado.parquet", str(tmp_path / update.DOCUMENTS_RESTATED)] and seen["allowance"] == {"a": 1}
+    monkeypatch.setattr(vintage, "full_controls", lambda *a: None)
+    table, cut = {}, []
+    assert update._full_controls(update.Run("x", tmp_path), table, cut, tmp_path / "insumos") is None and table == {} and cut == []
+
+
+def test_released_copies_of_a_row_that_differ_stop_the_full_preparation(tmp_path, monkeypatch):
+    """Review of PR 115, C1: the same canonical_id in two released tables with another value is not resolved by the order of the files."""
+    _, _, tables, _ = full_setup(tmp_path, monkeypatch, [])
+    other = tmp_path / "liberadas_outra.parquet"
+    document_rows((Decimal("5"), Decimal("9"))).write_parquet(other)
+    with pytest.raises(ValueError, match="conteúdo diferente entre arquivos.*r2"):
+        vintage.released_document_rows([*tables(), other], [KEY])
+    assert vintage.released_document_rows([*tables(), tables()[0]], [KEY])[KEY].height == 2  # equal copies are one row
+
+
+def test_the_receipt_and_the_guard_count_the_rules_the_run_reaches(tmp_path, monkeypatch):
+    """Review of PR 115, C2: a rule of a document the run does not have (it comes with the next vintage) is listed apart, not counted as applied."""
+    later = curated("L", canonical_id="q", document_id="162684")
+    controls, documents, tables, inputs = full_setup(tmp_path, monkeypatch, [curated("N"), later])
+    out = vintage.full_controls(tmp_path, controls, documents, tables, {}, {}, inputs)
+    assert out["regras_na_rodada"] == {"regras_curadas": 2, "regras_na_rodada": 1, "documentos_na_rodada": 1, "documentos_de_regra_fora_da_rodada": {"162684 v1": 1}}
+
+
+def test_a_full_preparation_with_the_live_policy_on_redoes_the_document_by_the_policy(tmp_path, monkeypatch):
+    """Review of PR 115, C4: on the PC the live policy is on and the v17 file is from before the ledger, so the document is proven with the old policy
+    (before_live empty) and done again with the new one; a missing document stops even when the file already shows the rule."""
+    on = {"reconciliation_before_documentary_rules": ingest.RECONCILIATION_BEFORE_RULES}
+
+    def policy_controls(frame, catalog, basic_config, allowance, live=None):
+        out = fake_controls(frame, catalog, basic_config, allowance)
+        live = ingest.LIVE_CONTROL_RULES if live is None else live
+        if not live:
+            return out
+        return out.with_columns(pl.when(pl.col("canonical_id") == "r2").then(pl.lit('[{"available_date": "2026-11-16", "applied_rule_ids": [], "x": 1}]'))
+                                .otherwise(pl.col("treatment_timeline")).alias("treatment_timeline"))
+
+    rule = curated("N")
+    controls, documents, tables, inputs = full_setup(tmp_path, monkeypatch, [rule])
+    monkeypatch.setattr(ingest, "accounting_controls", policy_controls)
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", on)
+    out = vintage.full_controls(tmp_path, controls, documents, tables, {}, {}, inputs)
+    assert out["controles_refeitos"]["162721 v1"]["estado"] == "refeito" and out["politica_dos_controles"]["antes"] == vintage.POLICY_BEFORE_LEDGER
+    written = pl.read_parquet(inputs / controls.name)
+    assert rule_ids(written, "r1") == {"N"} and "x" in written.filter(pl.col("canonical_id") == "r2")["treatment_timeline"][0]
+    marked = tmp_path / "marcado"
+    controls, documents, _, inputs = full_setup(marked, monkeypatch, [rule], released=False)
+    controls_with([rule]).write_parquet(controls)  # the file already shows the rule: without the policy on, this would pass by the marks
+    monkeypatch.setattr(ingest, "accounting_controls", policy_controls)
+    monkeypatch.setattr(ingest, "LIVE_CONTROL_RULES", on)
+    with pytest.raises(RuntimeError, match="não traz o documento"):
+        vintage.full_controls(marked, controls, documents, lambda: [], {}, {}, inputs)
+
+
+def test_prepare_with_the_v17_contracts_does_not_redo_the_controls(tmp_path, monkeypatch):
+    """Review of PR 115, C4: --contratos-v17 keeps the v17 controls file; the full preparation calls _full_controls only without it."""
+    import inspect
+    import re
+    source = inspect.getsource(update.prepare)
+    assert re.search(r"\n    if not v17_contracts:[^\n]*\n        controls = _full_controls\(", source) and source.count("_full_controls(") == 1
