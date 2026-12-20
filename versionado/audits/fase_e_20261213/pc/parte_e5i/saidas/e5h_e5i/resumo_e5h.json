@@ -1,0 +1,33 @@
+{
+ "classes_travadas_2_25": 4,
+ "linhas": 4,
+ "reproducao_de_escolher": {
+  "true": 4
+ },
+ "causas_classes": {
+  "composicao :: posicao_de_composicao (ITR/DFP)": 4
+ },
+ "causas_linhas": {
+  "composicao :: posicao_de_composicao (ITR/DFP)": 4
+ },
+ "versao_rad_na_lista": {
+  "false": 4
+ },
+ "decisoes_rad": {
+  "null": 4
+ },
+ "so_versao_posterior": {
+  "mesma_quantidade_na_versao_posterior": 0,
+  "quantidade_diferente_na_versao_posterior": 0,
+  "linhas_com_quantidade_diferente": 0,
+  "atraso_dias_mediana": null,
+  "atraso_dias_p25_p75": [
+   null,
+   null
+  ]
+ },
+ "intra_ano_por_mes_dia": {},
+ "amostra_30_linhas_causas_classes": {
+  "composicao :: posicao_de_composicao (ITR/DFP)": 4
+ }
+}

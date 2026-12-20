@@ -1,0 +1,45 @@
+== e5i_comparar 2026-12-19T20:59:42-03:00
+rc=4 2026-12-19T20:59:49-03:00
+[conferir] fim: código 4, pico 4.0 GB (teto 4.0 GB), 3.9 s
+== e5g_medir 2026-12-19T20:59:49-03:00
+rc=0 2026-12-19T21:00:58-03:00
+[conferir] fim: código 0, pico 0.39 GB (teto 4.0 GB), 67.0 s
+== e5h_diagnostico 2026-12-19T21:00:58-03:00
+rc=0 2026-12-19T21:01:01-03:00
+[conferir] fim: código 0, pico 0.33 GB (teto 4.0 GB), 1.4 s
+== e5g_medir 2026-12-19T21:01:01-03:00
+rc=0 2026-12-19T21:02:09-03:00
+[conferir] fim: código 0, pico 0.39 GB (teto 4.0 GB), 66.7 s
+== e5h_diagnostico 2026-12-19T21:02:09-03:00
+rc=1 2026-12-19T21:02:11-03:00
+[conferir] fim: código 1, pico 0.27 GB (teto 4.0 GB), 0.8 s
+== e5i_comparar 2026-12-19T21:02:24-03:00
+rc=0 2026-12-19T21:02:27-03:00
+[conferir] fim: código 0, pico 0.5 GB (teto 4.0 GB), 1.5 s
+== e5h_diagnostico 2026-12-19T21:02:27-03:00
+rc=1 2026-12-19T21:02:29-03:00
+[conferir] fim: código 1, pico 0.26 GB (teto 4.0 GB), 0.8 s
+== e5i_casos 2026-12-19T21:02:29-03:00
+rc=0 2026-12-19T21:02:31-03:00
+[conferir] fim: código 0, pico 0.28 GB (teto 4.0 GB), 0.6 s
+== e5i_comparar 2026-12-19T21:07:34-03:00
+rc=1 2026-12-19T21:07:36-03:00
+[conferir] fim: código 1, pico 0.05 GB (teto 4.0 GB), 0.4 s
+== e5h_diagnostico 2026-12-19T21:07:36-03:00
+rc=1 2026-12-19T21:07:38-03:00
+[conferir] fim: código 1, pico 0.27 GB (teto 4.0 GB), 0.8 s
+== e5i_causas 2026-12-19T21:07:39-03:00
+rc=0 2026-12-19T21:07:41-03:00
+[conferir] fim: código 0, pico 0.35 GB (teto 4.0 GB), 0.6 s
+== e5i_comparar 2026-12-19T21:07:59-03:00
+rc=0 2026-12-19T21:08:02-03:00
+[conferir] fim: código 0, pico 0.52 GB (teto 4.0 GB), 1.3 s
+== e5h_diagnostico 2026-12-19T21:08:02-03:00
+rc=0 2026-12-19T21:08:04-03:00
+[conferir] fim: código 0, pico 0.36 GB (teto 4.0 GB), 0.8 s
+== e5i_causas 2026-12-19T21:08:04-03:00
+rc=0 2026-12-19T21:08:06-03:00
+[conferir] fim: código 0, pico 0.34 GB (teto 4.0 GB), 0.6 s
+== e5i_causas 2026-12-19T21:08:42-03:00
+rc=0 2026-12-19T21:08:44-03:00
+[conferir] fim: código 0, pico 0.24 GB (teto 4.0 GB), 0.6 s
