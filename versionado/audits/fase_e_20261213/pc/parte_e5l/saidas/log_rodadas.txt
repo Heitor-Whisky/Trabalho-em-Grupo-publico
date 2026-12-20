@@ -1,0 +1,36 @@
+== e5l_leitura 2026-12-19T22:41:47-03:00
+rc=0 2026-12-19T22:41:49-03:00
+[conferir] fim: código 0, pico 0.57 GB (teto 4.0 GB), 0.9 s
+== e5i_comparar 2026-12-19T22:41:49-03:00
+rc=0 2026-12-19T22:41:52-03:00
+[conferir] fim: código 0, pico 0.47 GB (teto 4.0 GB), 1.2 s
+== e5g_medir 2026-12-19T22:41:52-03:00
+rc=0 2026-12-19T22:42:59-03:00
+[conferir] fim: código 0, pico 0.38 GB (teto 4.0 GB), 65.6 s
+== e5g_medir_dezembro 2026-12-19T22:42:59-03:00
+rc=0 2026-12-19T22:43:11-03:00
+[conferir] fim: código 0, pico 0.32 GB (teto 4.0 GB), 10.4 s
+== e5h_diagnostico 2026-12-19T22:43:11-03:00
+rc=0 2026-12-19T22:43:13-03:00
+[conferir] fim: código 0, pico 0.33 GB (teto 4.0 GB), 0.8 s
+== e5i_causas 2026-12-19T22:43:13-03:00
+rc=0 2026-12-19T22:43:15-03:00
+[conferir] fim: código 0, pico 0.35 GB (teto 4.0 GB), 0.6 s
+== e5i_casos 2026-12-19T22:43:15-03:00
+rc=0 2026-12-19T22:43:17-03:00
+[conferir] fim: código 0, pico 0.28 GB (teto 4.0 GB), 0.6 s
+== e5j_blocos 2026-12-19T22:43:17-03:00
+rc=0 2026-12-19T22:43:19-03:00
+[conferir] fim: código 0, pico 0.17 GB (teto 4.0 GB), 1.0 s
+== e5l_contra_e5k 2026-12-19T22:43:19-03:00
+rc=0 2026-12-19T22:43:21-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5l_sem_data 2026-12-19T22:43:27-03:00
+rc=0 2026-12-19T22:43:29-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5l_contradicao_posterior 2026-12-19T22:43:29-03:00
+rc=0 2026-12-19T22:43:31-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.4 s
+== e5l_evidencia_r3 2026-12-19T22:44:52-03:00
+rc=0 2026-12-19T22:44:54-03:00
+[conferir] fim: código 0, pico 0.3 GB (teto 4.0 GB), 0.8 s

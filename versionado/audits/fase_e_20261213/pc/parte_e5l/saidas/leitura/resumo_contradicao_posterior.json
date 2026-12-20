@@ -1,0 +1,263 @@
+{
+ "linhas": {
+  "dezembro_formacao": 5,
+  "mensal": 28
+ },
+ "por_companhia": [
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_006173",
+   "especie": "PN",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 1,
+   "de": "2013-12",
+   "ate": "2013-12",
+   "tes": 0.0,
+   "efeito_max_vs_r3": 0.09465502946282922
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_006173",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 1,
+   "de": "2013-12",
+   "ate": "2013-12",
+   "tes": 0.0,
+   "efeito_max_vs_r3": 0.09465502946282922
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_011312",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 1,
+   "de": "2013-12",
+   "ate": "2013-12",
+   "tes": 84250695.0,
+   "efeito_max_vs_r3": 1.4650914681446636e-07
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_011312",
+   "especie": "PN",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 1,
+   "de": "2013-12",
+   "ate": "2013-12",
+   "tes": 72808066.0,
+   "efeito_max_vs_r3": 1.4650914681446636e-07
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_014460",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 1,
+   "de": "2012-12",
+   "ate": "2012-12",
+   "tes": 115579128.0,
+   "efeito_max_vs_r3": 0.26374301056148874
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020265",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 1,
+   "de": "2010-12",
+   "ate": "2010-12",
+   "tes": 3945472.0,
+   "efeito_max_vs_r3": 0.0011976493420819967
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020842",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 1,
+   "de": "2015-12",
+   "ate": "2015-12",
+   "tes": 14022000.472366275,
+   "efeito_max_vs_r3": 0.005552704363333216
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_006173",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 2,
+   "de": "2014-06",
+   "ate": "2014-07",
+   "tes": 0.0,
+   "efeito_max_vs_r3": 0.092182639085725
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_006173",
+   "especie": "PN",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 2,
+   "de": "2014-06",
+   "ate": "2014-07",
+   "tes": 0.0,
+   "efeito_max_vs_r3": 0.092182639085725
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_011312",
+   "especie": "PN",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 3,
+   "de": "2014-02",
+   "ate": "2014-04",
+   "tes": 72808066.0,
+   "efeito_max_vs_r3": 1.6191731044834512e-07
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_011312",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 3,
+   "de": "2014-02",
+   "ate": "2014-04",
+   "tes": 84250695.0,
+   "efeito_max_vs_r3": 1.6191731044834512e-07
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_014460",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 3,
+   "de": "2013-05",
+   "ate": "2013-07",
+   "tes": 115579128.0,
+   "efeito_max_vs_r3": 0.2678126627431636
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019836",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 3,
+   "de": "2012-08",
+   "ate": "2012-10",
+   "tes": 2907039.0,
+   "efeito_max_vs_r3": 9.646126819529144e-08
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020265",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 5,
+   "de": "2011-06",
+   "ate": "2011-10",
+   "tes": 3945472.0,
+   "efeito_max_vs_r3": 0.0011976493420819967
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020842",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 2,
+   "de": "2016-06",
+   "ate": "2016-07",
+   "tes": 2804400.0,
+   "efeito_max_vs_r3": 0.006042762371639254
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020931",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 3,
+   "de": "2011-02",
+   "ate": "2011-04",
+   "tes": 290000.0,
+   "efeito_max_vs_r3": 0.0
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020974",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 3,
+   "de": "2010-08",
+   "ate": "2010-10",
+   "tes": 2442000.0,
+   "efeito_max_vs_r3": 0.029606053271594934
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021180",
+   "especie": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 4,
+   "de": "2010-08",
+   "ate": "2010-11",
+   "tes": 511100.0,
+   "efeito_max_vs_r3": 0.7608100222690627
+  }
+ ],
+ "controles_que_mudam": [
+  {
+   "controle": "A",
+   "company_id": "BR_CVM_006173",
+   "classe": "PN",
+   "len": 9,
+   "de": "2014-08",
+   "ate": "2015-04",
+   "r3": 9608901.0,
+   "e5l": null,
+   "doc": 41085
+  },
+  {
+   "controle": "A",
+   "company_id": "BR_CVM_006173",
+   "classe": "ON",
+   "len": 9,
+   "de": "2014-08",
+   "ate": "2015-04",
+   "r3": 2827206.0,
+   "e5l": null,
+   "doc": 41085
+  },
+  {
+   "controle": "so_uma_hipotese_de_base",
+   "company_id": "BR_CVM_006173",
+   "classe": "PN",
+   "len": 2,
+   "de": "2015-03",
+   "ate": "2015-04",
+   "r3": 873536.4133175099,
+   "e5l": null,
+   "doc": 45306
+  },
+  {
+   "controle": "so_uma_hipotese_de_base",
+   "company_id": "BR_CVM_006173",
+   "classe": "ON",
+   "len": 2,
+   "de": "2015-03",
+   "ate": "2015-04",
+   "r3": 257018.71342959057,
+   "e5l": null,
+   "doc": 45306
+  },
+  {
+   "controle": "so_uma_hipotese_de_base",
+   "company_id": "BR_CVM_018465",
+   "classe": "ON",
+   "len": 3,
+   "de": "2011-05",
+   "ate": "2011-07",
+   "r3": 105872.0,
+   "e5l": 26468.0,
+   "doc": 9191
+  }
+ ]
+}
