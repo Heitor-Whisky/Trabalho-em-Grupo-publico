@@ -1,0 +1,14 @@
+[
+ {
+  "passo": "cadeia_controle",
+  "saida": 0,
+  "segundos": 657,
+  "pico_gb": 2.99
+ },
+ {
+  "passo": "cadeia_ligada",
+  "saida": 0,
+  "segundos": 603,
+  "pico_gb": 2.97
+ }
+]

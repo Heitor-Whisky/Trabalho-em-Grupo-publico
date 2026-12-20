@@ -1,0 +1,390 @@
+### FRE que mudam
+shape: (5, 8)
+| company_id    | doc_id | data_ref   | tesouraria | base_tesouraria | base_tesouraria_lig | data_ref_efetiva | data_ref_efetiva_lig |
+| ---           | ---    | ---        | ---        | ---             | ---                 | ---              | ---                  |
+| str           | str    | str        | str        | str             | str                 | str              | str                  |
+|---------------|--------|------------|------------|-----------------|---------------------|------------------|----------------------|
+| BR_CVM_020842 | 57747  | 2015-12-31 | 2804400.0  | pos_evento      | pre_evento          | 2016-01-15       | 2015-12-31           |
+| BR_CVM_020842 | 58035  | 2015-12-31 | 2804400.0  | pos_evento      | pre_evento          | 2016-01-15       | 2015-12-31           |
+| BR_CVM_020842 | 58850  | 2015-12-31 | 2804400.0  | pos_evento      | pre_evento          | 2016-01-15       | 2015-12-31           |
+| BR_CVM_020842 | 59982  | 2015-12-31 | 2804400.0  | pos_evento      | pre_evento          | 2016-01-15       | 2015-12-31           |
+| BR_CVM_020842 | 62077  | 2015-12-31 | 2804400.0  | pos_evento      | pre_evento          | 2016-01-15       | 2015-12-31           |
+### Magnesita
+shape: (9, 6)
+| finalidade        | ano_mes | me_documental     | me_documental_lig | tes_ON            | tes_ON_lig        |
+| ---               | ---     | ---               | ---               | ---               | ---               |
+| str               | str     | str               | str               | str               | str               |
+|-------------------|---------|-------------------|-------------------|-------------------|-------------------|
+| dezembro_formacao | 2015-12 | 755917867.9649904 | 770997868.6       | 6500000.218968819 | 1300000.0         |
+| mensal            | 2015-12 | 776507868.6       | 776507868.6       | 15508800.0        | 15508800.0        |
+| mensal            | 2016-01 | 792573521.940171  | 792573521.940171  | 3101759.89550943  | 3101759.89550943  |
+| mensal            | 2016-02 | 774083168.507065  | 774083168.507065  | 3101759.89550943  | 3101759.89550943  |
+| mensal            | 2016-03 | 725159806.15      | 739626206.2718343 | 1300000.0         | 259999.9912412475 |
+| mensal            | 2016-04 | 729851710.0       | 744411710.1226225 | 1300000.0         | 259999.9912412475 |
+| mensal            | 2016-05 | 734048649.75      | 749014249.8760386 | 1300000.0         | 259999.9912412475 |
+| mensal            | 2016-06 | 749862067.5       | 765150067.6287537 | 1300000.0         | 259999.9912412475 |
+| mensal            | 2016-07 | 834030258.7500001 | 851034258.8932056 | 1300000.0         | 259999.9912412475 |
+### tabelas de eventos ['eventos_acrescimos_outro_papel.parquet', 'eventos_classes_abrangidas_no_razao.parquet', 'eventos_composicao.parquet', 'eventos_comprovacao.parquet', 'eventos_inferidos_no_razao.parquet', 'eventos_ledger.parquet', 'eventos_quase_duplicatas.parquet', 'eventos_simultaneos_teste.parquet', 'fluxos_base_posterior_ao_evento.parquet']
+
+######## BR_CVM_017671 2024-06-30..2025-12-31
+-- tesouraria
+shape: (14, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria  | base_tesouraria         | origem_base_tesouraria  | data_ref_efetiva |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---         | ---                     | ---                     | ---              |
+| str     | str      | str    | i64    | date       | date       | f64         | str                     | str                     | date             |
+|---------|----------|--------|--------|------------|------------|-------------|-------------------------|-------------------------|------------------|
+| ON      | ITR      | 139977 | 1      | 2024-06-30 | 2024-07-29 | 5.647956e6  | sem_evento_no_intervalo | n.a.                    | 2024-06-30       |
+| ON      | ITR      | 142553 | 1      | 2024-09-30 | 2024-11-05 | 1.9971856e7 | sem_evento_no_intervalo | n.a.                    | 2024-09-30       |
+| ON      | DFP      | 145006 | 1      | 2024-12-31 | 2025-02-25 | 3.961092e6  | sem_evento_no_intervalo | n.a.                    | 2024-12-31       |
+| ON      | ITR      | 147383 | 1      | 2025-03-31 | 2025-05-12 | 1.0601892e7 | pre_evento              | mesma_base_das_emitidas | 2025-03-31       |
+| ON      | ITR      | 150175 | 1      | 2025-06-30 | 2025-07-28 | 3.474094e7  | sem_evento_no_intervalo | n.a.                    | 2025-06-30       |
+| ON      | ITR      | 152563 | 1      | 2025-09-30 | 2025-10-30 | 2.158197e7  | sem_evento_no_intervalo | n.a.                    | 2025-09-30       |
+| ON      | DFP      | 154821 | 1      | 2025-12-31 | 2026-02-23 | 3.094027e7  | sem_evento_no_intervalo | n.a.                    | 2025-12-31       |
+| PN      | ITR      | 139977 | 1      | 2024-06-30 | 2024-07-29 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-06-30       |
+| PN      | ITR      | 142553 | 1      | 2024-09-30 | 2024-11-05 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-09-30       |
+| PN      | DFP      | 145006 | 1      | 2024-12-31 | 2025-02-25 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-12-31       |
+| PN      | ITR      | 147383 | 1      | 2025-03-31 | 2025-05-12 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2025-03-31       |
+| PN      | ITR      | 150175 | 1      | 2025-06-30 | 2025-07-28 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2025-06-30       |
+| PN      | ITR      | 152563 | 1      | 2025-09-30 | 2025-10-30 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2025-09-30       |
+| PN      | DFP      | 154821 | 1      | 2025-12-31 | 2026-02-23 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2025-12-31       |
+-- emitidas
+shape: (32, 11)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas | base_do_documento       | data_ref_efetiva | ln_base_pre | ln_base_pos |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---      | ---                     | ---              | ---         | ---         |
+| str     | str      | str    | i64    | date       | date       | f64      | str                     | date             | f64         | f64         |
+|---------|----------|--------|--------|------------|------------|----------|-------------------------|------------------|-------------|-------------|
+| ON      | ITR      | 139977 | 1      | 2024-06-30 | 2024-07-29 | 1.6526e9 | sem_evento_no_intervalo | 2024-06-30       | null        | null        |
+| ON      | ITR      | 142553 | 1      | 2024-09-30 | 2024-11-05 | 1.6526e9 | sem_evento_no_intervalo | 2024-09-30       | null        | null        |
+| ON      | FRE      | 143932 | 2      | 2024-12-20 | 2024-12-20 | 1.6306e9 | sem_evento_no_intervalo | 2024-12-20       | null        | null        |
+| ON      | DFP      | 145006 | 1      | 2024-12-31 | 2025-02-25 | 1.6306e9 | sem_evento_no_intervalo | 2024-12-31       | null        | null        |
+| ON      | FRE      | 145109 | 3      | 2025-02-27 | 2025-02-27 | 1.6306e9 | sem_evento_no_intervalo | 2025-02-27       | null        | null        |
+| ON      | FRE      | 145596 | 4      | 2025-03-20 | 2025-03-20 | 1.6306e9 | sem_evento_no_intervalo | 2025-03-20       | null        | null        |
+| ON      | ITR      | 147383 | 1      | 2025-03-31 | 2025-05-12 | 1.6306e9 | pre_evento              | 2025-03-31       | 0.0         | -0.693147   |
+| ON      | FRE      | 146581 | 5      | 2025-04-28 | 2025-04-28 | 3.2613e9 | sem_evento_no_intervalo | 2025-04-28       | null        | null        |
+| ON      | FRE      | 147290 | 7      | 2025-05-09 | 2025-05-09 | 3.2613e9 | sem_evento_no_intervalo | 2025-05-09       | null        | null        |
+| ON      | FRE      | 148436 | 2      | 2025-05-29 | 2025-05-29 | 3.2613e9 | sem_evento_no_intervalo | 2025-05-29       | null        | null        |
+| ON      | FRE      | 149491 | 3      | 2025-06-17 | 2025-06-17 | 3.2613e9 | sem_evento_no_intervalo | 2025-06-17       | null        | null        |
+| ON      | ITR      | 150175 | 1      | 2025-06-30 | 2025-07-28 | 3.2613e9 | sem_evento_no_intervalo | 2025-06-30       | null        | null        |
+| ON      | FRE      | 150583 | 5      | 2025-08-04 | 2025-08-04 | 3.2265e9 | sem_evento_no_intervalo | 2025-08-04       | null        | null        |
+| ON      | ITR      | 152563 | 1      | 2025-09-30 | 2025-10-30 | 3.2265e9 | sem_evento_no_intervalo | 2025-09-30       | null        | null        |
+| ON      | FRE      | 153505 | 6      | 2025-11-19 | 2025-11-19 | 3.2265e9 | sem_evento_no_intervalo | 2025-11-19       | null        | null        |
+| ON      | DFP      | 154821 | 1      | 2025-12-31 | 2026-02-23 | 3.2265e9 | sem_evento_no_intervalo | 2025-12-31       | null        | null        |
+| PN      | ITR      | 139977 | 1      | 2024-06-30 | 2024-07-29 | 0.0      | sem_evento_no_intervalo | 2024-06-30       | null        | null        |
+| PN      | ITR      | 142553 | 1      | 2024-09-30 | 2024-11-05 | 0.0      | sem_evento_no_intervalo | 2024-09-30       | null        | null        |
+| PN      | FRE      | 143932 | 2      | 2024-12-20 | 2024-12-20 | 0.0      | sem_evento_no_intervalo | 2024-12-20       | null        | null        |
+| PN      | DFP      | 145006 | 1      | 2024-12-31 | 2025-02-25 | 0.0      | sem_evento_no_intervalo | 2024-12-31       | null        | null        |
+| PN      | FRE      | 145109 | 3      | 2025-02-27 | 2025-02-27 | 0.0      | sem_evento_no_intervalo | 2025-02-27       | null        | null        |
+| PN      | FRE      | 145596 | 4      | 2025-03-20 | 2025-03-20 | 0.0      | sem_evento_no_intervalo | 2025-03-20       | null        | null        |
+| PN      | ITR      | 147383 | 1      | 2025-03-31 | 2025-05-12 | 0.0      | sem_evento_no_intervalo | 2025-03-31       | null        | null        |
+| PN      | FRE      | 146581 | 5      | 2025-04-28 | 2025-04-28 | 0.0      | sem_evento_no_intervalo | 2025-04-28       | null        | null        |
+| PN      | FRE      | 147290 | 7      | 2025-05-09 | 2025-05-09 | 0.0      | sem_evento_no_intervalo | 2025-05-09       | null        | null        |
+| PN      | FRE      | 148436 | 2      | 2025-05-29 | 2025-05-29 | 0.0      | sem_evento_no_intervalo | 2025-05-29       | null        | null        |
+| PN      | FRE      | 149491 | 3      | 2025-06-17 | 2025-06-17 | 0.0      | sem_evento_no_intervalo | 2025-06-17       | null        | null        |
+| PN      | ITR      | 150175 | 1      | 2025-06-30 | 2025-07-28 | 0.0      | sem_evento_no_intervalo | 2025-06-30       | null        | null        |
+| PN      | FRE      | 150583 | 5      | 2025-08-04 | 2025-08-04 | 0.0      | sem_evento_no_intervalo | 2025-08-04       | null        | null        |
+| PN      | ITR      | 152563 | 1      | 2025-09-30 | 2025-10-30 | 0.0      | sem_evento_no_intervalo | 2025-09-30       | null        | null        |
+| PN      | FRE      | 153505 | 6      | 2025-11-19 | 2025-11-19 | 0.0      | sem_evento_no_intervalo | 2025-11-19       | null        | null        |
+| PN      | DFP      | 154821 | 1      | 2025-12-31 | 2026-02-23 | 0.0      | sem_evento_no_intervalo | 2025-12-31       | null        | null        |
+-- eventos_composicao.parquet
+shape: (1, 10)
+| company_id    | classe | data_ex    | razao_composta | n_eventos_distintos | rotulos                  | razoes     | evento_ids                        | data_ex_estimada | fontes |
+| ---           | ---    | ---        | ---            | ---                 | ---                      | ---        | ---                               | ---              | ---    |
+| str           | str    | date       | f64            | u32                 | str                      | str        | str                               | bool             | str    |
+|---------------|--------|------------|----------------|---------------------|--------------------------|------------|-----------------------------------|------------------|--------|
+| BR_CVM_017671 | ON     | 2025-04-15 | 2.0            | 2                   | GRUPAMENTO+DESDOBRAMENTO | 0.025*80.0 | 99e7c195952c0b26,cdb8c9e979322cb1 | false            | B3     |
+-- eventos_comprovacao.parquet
+shape: (2, 12)
+| evento_id        | company_id    | classe | data_ex    | fontes | fre_publicado_em | ipe_evento_data | ipe_evento_protocolo           | documento_entregue_em | comprovado_em | nivel_prova        | comprovado_ou_divulgado_em |
+| ---              | ---           | ---    | ---        | ---    | ---              | ---             | ---                            | ---                   | ---           | ---                | ---                        |
+| str              | str           | str    | date       | str    | date             | date            | str                            | date                  | date          | str                | date                       |
+|------------------|---------------|--------|------------|--------|------------------|-----------------|--------------------------------|-----------------------|---------------|--------------------|----------------------------|
+| 99e7c195952c0b26 | BR_CVM_017671 | ON     | 2025-04-15 | B3     | null             | 2025-03-11      | 017671IPE130320250104572712-86 | null                  | 2025-04-15    | fonte_B3_ou_curada | 2025-04-15                 |
+| cdb8c9e979322cb1 | BR_CVM_017671 | ON     | 2025-04-15 | B3     | null             | 2025-03-11      | 017671IPE130320250104572712-86 | null                  | 2025-04-15    | fonte_B3_ou_curada | 2025-04-15                 |
+-- eventos_ledger.parquet
+shape: (2, 17)
+| evento_id        | company_id    | classe | data_ex    | label         | razao | fontes | status_data_ex | data_aprovacao | isins        | data_ex_realinhada | linhas_de_origem | resultado_documental_v29 | data_ex_documentada | documento_entregue_em | data_ex_estimada_por_salto_de_preco | especie |
+| ---              | ---           | ---    | ---        | ---           | ---   | ---    | ---            | ---            | ---          | ---                | ---              | ---                      | ---                 | ---                   | ---                                 | ---     |
+| str              | str           | str    | date       | str           | f64   | str    | str            | date           | str          | bool               | u32              | str                      | date                | date                  | bool                                | str     |
+|------------------|---------------|--------|------------|---------------|-------|--------|----------------|----------------|--------------|--------------------|------------------|--------------------------|---------------------|-----------------------|-------------------------------------|---------|
+| 99e7c195952c0b26 | BR_CVM_017671 | ON     | 2025-04-15 | GRUPAMENTO    | 0.025 | B3     | ok             | 2025-03-13     | BRVIVTACNOR0 | false              | 1                | null                     | null                | null                  | false                               | ON      |
+| cdb8c9e979322cb1 | BR_CVM_017671 | ON     | 2025-04-15 | DESDOBRAMENTO | 80.0  | B3     | ok             | 2025-03-13     | BRVIVTACNOR0 | false              | 1                | null                     | null                | null                  | false                               | ON      |
+-- eventos_simultaneos_teste.parquet
+shape: (1, 11)
+| company_id    | classe | data_ex    | razao_composta | n_eventos_distintos | rotulos                  | razoes     | evento_ids                        | data_ex_estimada | fontes | ticker |
+| ---           | ---    | ---        | ---            | ---                 | ---                      | ---        | ---                               | ---              | ---    | ---    |
+| str           | str    | date       | f64            | u32                 | str                      | str        | str                               | bool             | str    | str    |
+|---------------|--------|------------|----------------|---------------------|--------------------------|------------|-----------------------------------|------------------|--------|--------|
+| BR_CVM_017671 | ON     | 2025-04-15 | 2.0            | 2                   | GRUPAMENTO+DESDOBRAMENTO | 0.025*80.0 | 99e7c195952c0b26,cdb8c9e979322cb1 | false            | B3     | TLPP3  |
+
+######## BR_CVM_011592 2023-06-30..2024-12-31
+-- tesouraria
+shape: (14, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | base_tesouraria         | origem_base_tesouraria  | data_ref_efetiva |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                     | ---                     | ---              |
+| str     | str      | str    | i64    | date       | date       | f64        | str                     | str                     | date             |
+|---------|----------|--------|--------|------------|------------|------------|-------------------------|-------------------------|------------------|
+| ON      | ITR      | 130015 | 1      | 2023-06-30 | 2023-08-10 | 318900.0   | sem_evento_no_intervalo | n.a.                    | 2023-06-30       |
+| ON      | ITR      | 132062 | 1      | 2023-09-30 | 2023-11-09 | 318900.0   | sem_evento_no_intervalo | n.a.                    | 2023-09-30       |
+| ON      | DFP      | 134760 | 1      | 2023-12-31 | 2024-03-14 | 318900.0   | sem_evento_no_intervalo | n.a.                    | 2023-12-31       |
+| ON      | ITR      | 136842 | 1      | 2024-03-31 | 2024-05-09 | 540600.0   | pre_evento              | mesma_base_das_emitidas | 2024-03-31       |
+| ON      | ITR      | 140581 | 1      | 2024-06-30 | 2024-08-08 | 594660.0   | sem_evento_no_intervalo | n.a.                    | 2024-06-30       |
+| ON      | ITR      | 143095 | 1      | 2024-09-30 | 2024-11-13 | 596260.0   | sem_evento_no_intervalo | n.a.                    | 2024-09-30       |
+| ON      | DFP      | 145365 | 1      | 2024-12-31 | 2025-03-13 | 16800.0    | sem_evento_no_intervalo | n.a.                    | 2024-12-31       |
+| PN      | ITR      | 130015 | 1      | 2023-06-30 | 2023-08-10 | 79892.0    | sem_evento_no_intervalo | n.a.                    | 2023-06-30       |
+| PN      | ITR      | 132062 | 1      | 2023-09-30 | 2023-11-09 | 27699.0    | sem_evento_no_intervalo | n.a.                    | 2023-09-30       |
+| PN      | DFP      | 134760 | 1      | 2023-12-31 | 2024-03-14 | 27699.0    | sem_evento_no_intervalo | n.a.                    | 2023-12-31       |
+| PN      | ITR      | 136842 | 1      | 2024-03-31 | 2024-05-09 | 62699.0    | pre_evento              | mesma_base_das_emitidas | 2024-03-31       |
+| PN      | ITR      | 140581 | 1      | 2024-06-30 | 2024-08-08 | 68968.0    | sem_evento_no_intervalo | n.a.                    | 2024-06-30       |
+| PN      | ITR      | 143095 | 1      | 2024-09-30 | 2024-11-13 | 100586.0   | sem_evento_no_intervalo | n.a.                    | 2024-09-30       |
+| PN      | DFP      | 145365 | 1      | 2024-12-31 | 2025-03-13 | 433624.0   | sem_evento_no_intervalo | n.a.                    | 2024-12-31       |
+-- emitidas
+shape: (38, 11)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas    | base_do_documento       | data_ref_efetiva | ln_base_pre | ln_base_pos |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---         | ---                     | ---              | ---         | ---         |
+| str     | str      | str    | i64    | date       | date       | f64         | str                     | date             | f64         | f64         |
+|---------|----------|--------|--------|------------|------------|-------------|-------------------------|------------------|-------------|-------------|
+| ON      | ITR      | 130015 | 1      | 2023-06-30 | 2023-08-10 | 3.6308767e7 | sem_evento_no_intervalo | 2023-06-30       | null        | null        |
+| ON      | FRE      | 129042 | 2      | 2023-07-17 | 2023-07-17 | 3.6308767e7 | sem_evento_no_intervalo | 2023-07-17       | null        | null        |
+| ON      | FRE      | 130476 | 3      | 2023-08-15 | 2023-08-15 | 3.6308767e7 | sem_evento_no_intervalo | 2023-08-15       | null        | null        |
+| ON      | ITR      | 132062 | 1      | 2023-09-30 | 2023-11-09 | 3.6308767e7 | sem_evento_no_intervalo | 2023-09-30       | null        | null        |
+| ON      | FRE      | 131585 | 5      | 2023-10-25 | 2023-10-25 | 3.6308767e7 | sem_evento_no_intervalo | 2023-10-25       | null        | null        |
+| ON      | FRE      | 132768 | 6      | 2023-11-22 | 2023-11-22 | 3.6308767e7 | sem_evento_no_intervalo | 2023-11-22       | null        | null        |
+| ON      | DFP      | 134760 | 1      | 2023-12-31 | 2024-03-14 | 3.5989867e7 | sem_evento_no_intervalo | 2023-12-31       | null        | null        |
+| ON      | FRE      | 134363 | 9      | 2024-02-29 | 2024-02-29 | 3.6308767e7 | sem_evento_no_intervalo | 2024-02-29       | null        | null        |
+| ON      | FRE      | 134957 | 11     | 2024-03-21 | 2024-03-21 | 3.6308767e7 | sem_evento_no_intervalo | 2024-03-21       | null        | null        |
+| ON      | ITR      | 136842 | 1      | 2024-03-31 | 2024-05-09 | 3.6308767e7 | pre_evento              | 2024-03-31       | 0.0         | -0.09531    |
+| ON      | FRE      | 135966 | 15     | 2024-04-26 | 2024-04-26 | 3.9939643e7 | sem_evento_no_intervalo | 2024-04-26       | null        | null        |
+| ON      | FRE      | 138686 | 1      | 2024-05-31 | 2024-05-31 | 3.9939643e7 | sem_evento_no_intervalo | 2024-05-31       | null        | null        |
+| ON      | FRE      | 139333 | 2      | 2024-06-28 | 2024-06-28 | 3.9939643e7 | sem_evento_no_intervalo | 2024-06-28       | null        | null        |
+| ON      | ITR      | 140581 | 1      | 2024-06-30 | 2024-08-08 | 3.9939643e7 | sem_evento_no_intervalo | 2024-06-30       | null        | null        |
+| ON      | FRE      | 140762 | 3      | 2024-08-12 | 2024-08-12 | 3.9939643e7 | sem_evento_no_intervalo | 2024-08-12       | null        | null        |
+| ON      | FRE      | 141660 | 4      | 2024-09-10 | 2024-09-10 | 3.9939643e7 | sem_evento_no_intervalo | 2024-09-10       | null        | null        |
+| ON      | ITR      | 143095 | 1      | 2024-09-30 | 2024-11-13 | 3.9939643e7 | sem_evento_no_intervalo | 2024-09-30       | null        | null        |
+| ON      | FRE      | 143204 | 5      | 2024-11-14 | 2024-11-14 | 3.9059883e7 | sem_evento_no_intervalo | 2024-11-14       | null        | null        |
+| ON      | DFP      | 145365 | 1      | 2024-12-31 | 2025-03-13 | 3.9059883e7 | sem_evento_no_intervalo | 2024-12-31       | null        | null        |
+| PN      | ITR      | 130015 | 1      | 2023-06-30 | 2023-08-10 | 6.7567391e7 | sem_evento_no_intervalo | 2023-06-30       | null        | null        |
+| PN      | FRE      | 129042 | 2      | 2023-07-17 | 2023-07-17 | 6.7567391e7 | sem_evento_no_intervalo | 2023-07-17       | null        | null        |
+| PN      | FRE      | 130476 | 3      | 2023-08-15 | 2023-08-15 | 6.7567391e7 | sem_evento_no_intervalo | 2023-08-15       | null        | null        |
+| PN      | ITR      | 132062 | 1      | 2023-09-30 | 2023-11-09 | 6.7567391e7 | sem_evento_no_intervalo | 2023-09-30       | null        | null        |
+| PN      | FRE      | 131585 | 5      | 2023-10-25 | 2023-10-25 | 6.7567391e7 | sem_evento_no_intervalo | 2023-10-25       | null        | null        |
+| PN      | FRE      | 132768 | 6      | 2023-11-22 | 2023-11-22 | 6.7567391e7 | sem_evento_no_intervalo | 2023-11-22       | null        | null        |
+| PN      | DFP      | 134760 | 1      | 2023-12-31 | 2024-03-14 | 6.7521571e7 | sem_evento_no_intervalo | 2023-12-31       | null        | null        |
+| PN      | FRE      | 134363 | 9      | 2024-02-29 | 2024-02-29 | 6.7567391e7 | sem_evento_no_intervalo | 2024-02-29       | null        | null        |
+| PN      | FRE      | 134957 | 11     | 2024-03-21 | 2024-03-21 | 6.7567391e7 | sem_evento_no_intervalo | 2024-03-21       | null        | null        |
+| PN      | ITR      | 136842 | 1      | 2024-03-31 | 2024-05-09 | 6.7567391e7 | pre_evento              | 2024-03-31       | 0.0         | -0.09531    |
+| PN      | FRE      | 135966 | 15     | 2024-04-26 | 2024-04-26 | 7.4324129e7 | sem_evento_no_intervalo | 2024-04-26       | null        | null        |
+| PN      | FRE      | 138686 | 1      | 2024-05-31 | 2024-05-31 | 7.4324129e7 | sem_evento_no_intervalo | 2024-05-31       | null        | null        |
+| PN      | FRE      | 139333 | 2      | 2024-06-28 | 2024-06-28 | 7.4324129e7 | sem_evento_no_intervalo | 2024-06-28       | null        | null        |
+| PN      | ITR      | 140581 | 1      | 2024-06-30 | 2024-08-08 | 7.4324129e7 | sem_evento_no_intervalo | 2024-06-30       | null        | null        |
+| PN      | FRE      | 140762 | 3      | 2024-08-12 | 2024-08-12 | 7.4324129e7 | sem_evento_no_intervalo | 2024-08-12       | null        | null        |
+| PN      | FRE      | 141660 | 4      | 2024-09-10 | 2024-09-10 | 7.4324129e7 | sem_evento_no_intervalo | 2024-09-10       | null        | null        |
+| PN      | ITR      | 143095 | 1      | 2024-09-30 | 2024-11-13 | 7.4324129e7 | sem_evento_no_intervalo | 2024-09-30       | null        | null        |
+| PN      | FRE      | 143204 | 5      | 2024-11-14 | 2024-11-14 | 7.4113382e7 | sem_evento_no_intervalo | 2024-11-14       | null        | null        |
+| PN      | DFP      | 145365 | 1      | 2024-12-31 | 2025-03-13 | 7.4113382e7 | sem_evento_no_intervalo | 2024-12-31       | null        | null        |
+-- eventos_composicao.parquet
+shape: (3, 10)
+| company_id    | classe | data_ex    | razao_composta | n_eventos_distintos | rotulos     | razoes | evento_ids       | data_ex_estimada | fontes |
+| ---           | ---    | ---        | ---            | ---                 | ---         | ---    | ---              | ---              | ---    |
+| str           | str    | date       | f64            | u32                 | str         | str    | str              | bool             | str    |
+|---------------|--------|------------|----------------|---------------------|-------------|--------|------------------|------------------|--------|
+| BR_CVM_011592 | ON     | 2024-04-19 | 1.1            | 1                   | BONIFICACAO | 1.1    | 0177673dde6c30fd | false            | B3     |
+| BR_CVM_011592 | PNA    | 2024-04-19 | 1.1            | 1                   | BONIFICACAO | 1.1    | cc77f4eaa143063e | false            | B3     |
+| BR_CVM_011592 | PNB    | 2024-04-19 | 1.1            | 1                   | BONIFICACAO | 1.1    | 6f6d696bdeecd63e | false            | B3     |
+-- eventos_comprovacao.parquet
+shape: (3, 12)
+| evento_id        | company_id    | classe | data_ex    | fontes | fre_publicado_em | ipe_evento_data | ipe_evento_protocolo           | documento_entregue_em | comprovado_em | nivel_prova        | comprovado_ou_divulgado_em |
+| ---              | ---           | ---    | ---        | ---    | ---              | ---             | ---                            | ---                   | ---           | ---                | ---                        |
+| str              | str           | str    | date       | str    | date             | date            | str                            | date                  | date          | str                | date                       |
+|------------------|---------------|--------|------------|--------|------------------|-----------------|--------------------------------|-----------------------|---------------|--------------------|----------------------------|
+| 0177673dde6c30fd | BR_CVM_011592 | ON     | 2024-04-19 | B3     | null             | 2024-03-18      | 011592IPE180420240104536911-08 | null                  | 2024-04-19    | fonte_B3_ou_curada | 2024-04-19                 |
+| cc77f4eaa143063e | BR_CVM_011592 | PNA    | 2024-04-19 | B3     | null             | 2024-03-18      | 011592IPE180420240104536911-08 | null                  | 2024-04-19    | fonte_B3_ou_curada | 2024-04-19                 |
+| 6f6d696bdeecd63e | BR_CVM_011592 | PNB    | 2024-04-19 | B3     | null             | 2024-03-18      | 011592IPE180420240104536911-08 | null                  | 2024-04-19    | fonte_B3_ou_curada | 2024-04-19                 |
+-- eventos_ledger.parquet
+shape: (3, 17)
+| evento_id        | company_id    | classe | data_ex    | label       | razao | fontes | status_data_ex | data_aprovacao | isins        | data_ex_realinhada | linhas_de_origem | resultado_documental_v29 | data_ex_documentada | documento_entregue_em | data_ex_estimada_por_salto_de_preco | especie |
+| ---              | ---           | ---    | ---        | ---         | ---   | ---    | ---            | ---            | ---          | ---                | ---              | ---                      | ---                 | ---                   | ---                                 | ---     |
+| str              | str           | str    | date       | str         | f64   | str    | str            | date           | str          | bool               | u32              | str                      | date                | date                  | bool                                | str     |
+|------------------|---------------|--------|------------|-------------|-------|--------|----------------|----------------|--------------|--------------------|------------------|--------------------------|---------------------|-----------------------|-------------------------------------|---------|
+| 0177673dde6c30fd | BR_CVM_011592 | ON     | 2024-04-19 | BONIFICACAO | 1.1   | B3     | ok             | 2024-04-18     | BRUNIPACNOR7 | false              | 1                | null                     | null                | null                  | false                               | ON      |
+| cc77f4eaa143063e | BR_CVM_011592 | PNA    | 2024-04-19 | BONIFICACAO | 1.1   | B3     | ok             | 2024-04-18     | BRUNIPACNPA0 | false              | 1                | null                     | null                | null                  | false                               | PN      |
+| 6f6d696bdeecd63e | BR_CVM_011592 | PNB    | 2024-04-19 | BONIFICACAO | 1.1   | B3     | ok             | 2024-04-18     | BRUNIPACNPB8 | false              | 1                | null                     | null                | null                  | false                               | PN      |
+
+######## BR_CVM_025399 2024-01-01..2025-06-30
+-- tesouraria
+shape: (15, 10)
+| especie | tipo_doc | doc_id  | versao | data_ref   | data_pub   | tesouraria  | base_tesouraria         | origem_base_tesouraria  | data_ref_efetiva |
+| ---     | ---      | ---     | ---    | ---        | ---        | ---         | ---                     | ---                     | ---              |
+| str     | str      | str     | i64    | date       | date       | f64         | str                     | str                     | date             |
+|---------|----------|---------|--------|------------|------------|-------------|-------------------------|-------------------------|------------------|
+| ON      | ITR      | 136415  | 1      | 2024-03-31 | 2024-05-06 | 1.0138641e7 | sem_evento_no_intervalo | n.a.                    | 2024-03-31       |
+| ON      | ITR      | 140410  | 1      | 2024-06-30 | 2024-08-06 | 1.0138641e7 | sem_evento_no_intervalo | n.a.                    | 2024-06-30       |
+| ON      | ATA      | 1263840 | 1      | 2024-07-29 | 2024-07-29 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-07-29       |
+| ON      | ITR      | 142510  | 1      | 2024-09-30 | 2024-11-04 | 57112.0     | pre_evento              | mesma_base_das_emitidas | 2024-09-30       |
+| ON      | DFP      | 146017  | 1      | 2024-12-31 | 2025-03-31 | 253692.0    | sem_evento_no_intervalo | n.a.                    | 2024-12-31       |
+| ON      | DFP      | 147940  | 3      | 2024-12-31 | 2025-05-15 | 253692.0    | sem_evento_no_intervalo | n.a.                    | 2024-12-31       |
+| ON      | ITR      | 147942  | 1      | 2025-03-31 | 2025-05-15 | 227625.0    | sem_evento_no_intervalo | n.a.                    | 2025-03-31       |
+| ON      | ITR      | 150667  | 1      | 2025-06-30 | 2025-08-06 | 208062.0    | sem_evento_no_intervalo | n.a.                    | 2025-06-30       |
+| PN      | ITR      | 136415  | 1      | 2024-03-31 | 2024-05-06 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-03-31       |
+| PN      | ITR      | 140410  | 1      | 2024-06-30 | 2024-08-06 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-06-30       |
+| PN      | ITR      | 142510  | 1      | 2024-09-30 | 2024-11-04 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-09-30       |
+| PN      | DFP      | 146017  | 1      | 2024-12-31 | 2025-03-31 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-12-31       |
+| PN      | DFP      | 147940  | 3      | 2024-12-31 | 2025-05-15 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2024-12-31       |
+| PN      | ITR      | 147942  | 1      | 2025-03-31 | 2025-05-15 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2025-03-31       |
+| PN      | ITR      | 150667  | 1      | 2025-06-30 | 2025-08-06 | 0.0         | sem_evento_no_intervalo | n.a.                    | 2025-06-30       |
+-- emitidas
+shape: (36, 11)
+| especie | tipo_doc | doc_id  | versao | data_ref   | data_pub   | emitidas     | base_do_documento       | data_ref_efetiva | ln_base_pre | ln_base_pos |
+| ---     | ---      | ---     | ---    | ---        | ---        | ---          | ---                     | ---              | ---         | ---         |
+| str     | str      | str     | i64    | date       | date       | f64          | str                     | date             | f64         | f64         |
+|---------|----------|---------|--------|------------|------------|--------------|-------------------------|------------------|-------------|-------------|
+| ON      | FRE      | 133736  | 2      | 2024-01-30 | 2024-01-30 | 2.3866233e8  | sem_evento_no_intervalo | 2024-01-30       | null        | null        |
+| ON      | ITR      | 136415  | 1      | 2024-03-31 | 2024-05-06 | 2.3866233e8  | sem_evento_no_intervalo | 2024-03-31       | null        | null        |
+| ON      | FRE      | 135927  | 4      | 2024-04-25 | 2024-04-25 | 2.3866233e8  | sem_evento_no_intervalo | 2024-04-25       | null        | null        |
+| ON      | FRE      | 138630  | 1      | 2024-05-31 | 2024-05-31 | 2.3866233e8  | sem_evento_no_intervalo | 2024-05-31       | null        | null        |
+| ON      | ITR      | 140410  | 1      | 2024-06-30 | 2024-08-06 | 2.3866233e8  | sem_evento_no_intervalo | 2024-06-30       | null        | null        |
+| ON      | ATA      | 1263840 | 1      | 2024-07-29 | 2024-07-29 | 2.28523689e8 | sem_evento_no_intervalo | 2024-07-29       | null        | null        |
+| ON      | FRE      | 141742  | 6      | 2024-09-16 | 2024-09-16 | 9.140944e6   | sem_evento_no_intervalo | 2024-09-16       | null        | null        |
+| ON      | ITR      | 142510  | 1      | 2024-09-30 | 2024-11-04 | 9.140948e6   | pre_evento              | 2024-09-30       | 4.3759e-7   | 3.218876    |
+| ON      | AVISO    | 1289176 | 1      | 2024-10-08 | 2024-10-07 | 9.140944e6   | sem_evento_no_intervalo | 2024-10-08       | null        | null        |
+| ON      | FRE      | 142219  | 8      | 2024-10-16 | 2024-10-16 | 9.140944e6   | sem_evento_no_intervalo | 2024-10-16       | null        | null        |
+| ON      | DFP      | 146017  | 1      | 2024-12-31 | 2025-03-31 | 9.140944e6   | sem_evento_no_intervalo | 2024-12-31       | null        | null        |
+| ON      | DFP      | 147940  | 3      | 2024-12-31 | 2025-05-15 | 9.140944e6   | sem_evento_no_intervalo | 2024-12-31       | null        | null        |
+| ON      | FRE      | 144075  | 9      | 2025-01-02 | 2025-01-02 | 9.140944e6   | sem_evento_no_intervalo | 2025-01-02       | null        | null        |
+| ON      | FRE      | 145182  | 10     | 2025-03-05 | 2025-03-05 | 9.140944e6   | sem_evento_no_intervalo | 2025-03-05       | null        | null        |
+| ON      | ITR      | 147942  | 1      | 2025-03-31 | 2025-05-15 | 9.140944e6   | sem_evento_no_intervalo | 2025-03-31       | null        | null        |
+| ON      | FRE      | 146842  | 11     | 2025-05-06 | 2025-05-06 | 9.140944e6   | sem_evento_no_intervalo | 2025-05-06       | null        | null        |
+| ON      | FRE      | 146843  | 5      | 2025-05-06 | 2025-05-06 | 2.3866233e8  | sem_evento_no_intervalo | 2025-05-06       | null        | null        |
+| ON      | FRE      | 148569  | 1      | 2025-05-30 | 2025-05-30 | 9.140944e6   | sem_evento_no_intervalo | 2025-05-30       | null        | null        |
+| ON      | ITR      | 150667  | 1      | 2025-06-30 | 2025-08-06 | 9.140944e6   | sem_evento_no_intervalo | 2025-06-30       | null        | null        |
+| PN      | FRE      | 133736  | 2      | 2024-01-30 | 2024-01-30 | 0.0          | sem_evento_no_intervalo | 2024-01-30       | null        | null        |
+| PN      | ITR      | 136415  | 1      | 2024-03-31 | 2024-05-06 | 0.0          | sem_evento_no_intervalo | 2024-03-31       | null        | null        |
+| PN      | FRE      | 135927  | 4      | 2024-04-25 | 2024-04-25 | 0.0          | sem_evento_no_intervalo | 2024-04-25       | null        | null        |
+| PN      | FRE      | 138630  | 1      | 2024-05-31 | 2024-05-31 | 0.0          | sem_evento_no_intervalo | 2024-05-31       | null        | null        |
+| PN      | ITR      | 140410  | 1      | 2024-06-30 | 2024-08-06 | 0.0          | sem_evento_no_intervalo | 2024-06-30       | null        | null        |
+| PN      | FRE      | 141742  | 6      | 2024-09-16 | 2024-09-16 | 0.0          | sem_evento_no_intervalo | 2024-09-16       | null        | null        |
+| PN      | ITR      | 142510  | 1      | 2024-09-30 | 2024-11-04 | 0.0          | sem_evento_no_intervalo | 2024-09-30       | null        | null        |
+| PN      | FRE      | 142219  | 8      | 2024-10-16 | 2024-10-16 | 0.0          | sem_evento_no_intervalo | 2024-10-16       | null        | null        |
+| PN      | DFP      | 146017  | 1      | 2024-12-31 | 2025-03-31 | 0.0          | sem_evento_no_intervalo | 2024-12-31       | null        | null        |
+| PN      | DFP      | 147940  | 3      | 2024-12-31 | 2025-05-15 | 0.0          | sem_evento_no_intervalo | 2024-12-31       | null        | null        |
+| PN      | FRE      | 144075  | 9      | 2025-01-02 | 2025-01-02 | 0.0          | sem_evento_no_intervalo | 2025-01-02       | null        | null        |
+| PN      | FRE      | 145182  | 10     | 2025-03-05 | 2025-03-05 | 0.0          | sem_evento_no_intervalo | 2025-03-05       | null        | null        |
+| PN      | ITR      | 147942  | 1      | 2025-03-31 | 2025-05-15 | 0.0          | sem_evento_no_intervalo | 2025-03-31       | null        | null        |
+| PN      | FRE      | 146842  | 11     | 2025-05-06 | 2025-05-06 | 0.0          | sem_evento_no_intervalo | 2025-05-06       | null        | null        |
+| PN      | FRE      | 146843  | 5      | 2025-05-06 | 2025-05-06 | 0.0          | sem_evento_no_intervalo | 2025-05-06       | null        | null        |
+| PN      | FRE      | 148569  | 1      | 2025-05-30 | 2025-05-30 | 0.0          | sem_evento_no_intervalo | 2025-05-30       | null        | null        |
+| PN      | ITR      | 150667  | 1      | 2025-06-30 | 2025-08-06 | 0.0          | sem_evento_no_intervalo | 2025-06-30       | null        | null        |
+-- eventos_composicao.parquet
+shape: (1, 10)
+| company_id    | classe | data_ex    | razao_composta | n_eventos_distintos | rotulos    | razoes | evento_ids       | data_ex_estimada | fontes |
+| ---           | ---    | ---        | ---            | ---                 | ---        | ---    | ---              | ---              | ---    |
+| str           | str    | date       | f64            | u32                 | str        | str    | str              | bool             | str    |
+|---------------|--------|------------|----------------|---------------------|------------|--------|------------------|------------------|--------|
+| BR_CVM_025399 | ON     | 2024-10-08 | 0.04           | 1                   | GRUPAMENTO | 0.04   | cd3b833aa8f07a97 | false            | CURADO |
+-- eventos_comprovacao.parquet
+shape: (1, 12)
+| evento_id        | company_id    | classe | data_ex    | fontes | fre_publicado_em | ipe_evento_data | ipe_evento_protocolo           | documento_entregue_em | comprovado_em | nivel_prova        | comprovado_ou_divulgado_em |
+| ---              | ---           | ---    | ---        | ---    | ---              | ---             | ---                            | ---                   | ---           | ---                | ---                        |
+| str              | str           | str    | date       | str    | date             | date            | str                            | date                  | date          | str                | date                       |
+|------------------|---------------|--------|------------|--------|------------------|-----------------|--------------------------------|-----------------------|---------------|--------------------|----------------------------|
+| cd3b833aa8f07a97 | BR_CVM_025399 | ON     | 2024-10-08 | CURADO | null             | 2024-08-28      | 025399IPE050920240104553211-15 | null                  | 2024-10-08    | fonte_B3_ou_curada | 2024-10-08                 |
+-- eventos_ledger.parquet
+shape: (1, 17)
+| evento_id        | company_id    | classe | data_ex    | label      | razao | fontes | status_data_ex | data_aprovacao | isins | data_ex_realinhada | linhas_de_origem | resultado_documental_v29 | data_ex_documentada | documento_entregue_em | data_ex_estimada_por_salto_de_preco | especie |
+| ---              | ---           | ---    | ---        | ---        | ---   | ---    | ---            | ---            | ---   | ---                | ---              | ---                      | ---                 | ---                   | ---                                 | ---     |
+| str              | str           | str    | date       | str        | f64   | str    | str            | date           | str   | bool               | u32              | str                      | date                | date                  | bool                                | str     |
+|------------------|---------------|--------|------------|------------|-------|--------|----------------|----------------|-------|--------------------|------------------|--------------------------|---------------------|-----------------------|-------------------------------------|---------|
+| cd3b833aa8f07a97 | BR_CVM_025399 | ON     | 2024-10-08 | GRUPAMENTO | 0.04  | CURADO | ok             | null           |       | false              | 1                | null                     | null                | null                  | false                               | ON      |
+
+######## BR_CVM_020745 2025-01-01..2026-09-30
+-- tesouraria
+shape: (14, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | base_tesouraria         | origem_base_tesouraria  | data_ref_efetiva |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                     | ---                     | ---              |
+| str     | str      | str    | i64    | date       | date       | f64        | str                     | str                     | date             |
+|---------|----------|--------|--------|------------|------------|------------|-------------------------|-------------------------|------------------|
+| ON      | ITR      | 147519 | 1      | 2025-03-31 | 2025-05-13 | 2.44236e6  | sem_evento_no_intervalo | n.a.                    | 2025-03-31       |
+| ON      | ITR      | 151229 | 2      | 2025-06-30 | 2025-08-14 | 2.124632e6 | sem_evento_no_intervalo | n.a.                    | 2025-06-30       |
+| ON      | ITR      | 153535 | 2      | 2025-09-30 | 2025-11-24 | 2.122605e6 | sem_evento_no_intervalo | n.a.                    | 2025-09-30       |
+| ON      | DFP      | 155268 | 1      | 2025-12-31 | 2026-03-11 | 1.925172e6 | pos_evento              | mesma_base_das_emitidas | 2026-03-11       |
+| ON      | ITR      | 157297 | 1      | 2026-03-31 | 2026-05-13 | 1.933359e6 | sem_evento_no_intervalo | n.a.                    | 2026-03-31       |
+| ON      | ITR      | 160501 | 1      | 2026-06-30 | 2026-08-12 | 2.434606e6 | sem_evento_no_intervalo | n.a.                    | 2026-06-30       |
+| ON      | ITR      | 162314 | 1      | 2026-09-30 | 2026-11-11 | 2.738696e6 | sem_evento_no_intervalo | n.a.                    | 2026-09-30       |
+| PN      | ITR      | 147519 | 1      | 2025-03-31 | 2025-05-13 | 0.0        | sem_evento_no_intervalo | n.a.                    | 2025-03-31       |
+| PN      | ITR      | 151229 | 2      | 2025-06-30 | 2025-08-14 | 0.0        | sem_evento_no_intervalo | n.a.                    | 2025-06-30       |
+| PN      | ITR      | 153535 | 2      | 2025-09-30 | 2025-11-24 | 0.0        | sem_evento_no_intervalo | n.a.                    | 2025-09-30       |
+| PN      | DFP      | 155268 | 1      | 2025-12-31 | 2026-03-11 | 0.0        | sem_evento_no_intervalo | n.a.                    | 2025-12-31       |
+| PN      | ITR      | 157297 | 1      | 2026-03-31 | 2026-05-13 | 0.0        | sem_evento_no_intervalo | n.a.                    | 2026-03-31       |
+| PN      | ITR      | 160501 | 1      | 2026-06-30 | 2026-08-12 | 0.0        | sem_evento_no_intervalo | n.a.                    | 2026-06-30       |
+| PN      | ITR      | 162314 | 1      | 2026-09-30 | 2026-11-11 | 0.0        | sem_evento_no_intervalo | n.a.                    | 2026-09-30       |
+-- emitidas
+shape: (44, 11)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas     | base_do_documento       | data_ref_efetiva | ln_base_pre | ln_base_pos |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---          | ---                     | ---              | ---         | ---         |
+| str     | str      | str    | i64    | date       | date       | f64          | str                     | date             | f64         | f64         |
+|---------|----------|--------|--------|------------|------------|--------------|-------------------------|------------------|-------------|-------------|
+| ON      | FRE      | 145634 | 6      | 2025-03-21 | 2025-03-21 | 4.43329716e8 | sem_evento_no_intervalo | 2025-03-21       | null        | null        |
+| ON      | ITR      | 147519 | 1      | 2025-03-31 | 2025-05-13 | 4.43329716e8 | sem_evento_no_intervalo | 2025-03-31       | null        | null        |
+| ON      | FRE      | 146231 | 7      | 2025-04-07 | 2025-04-07 | 4.43329716e8 | sem_evento_no_intervalo | 2025-04-07       | null        | null        |
+| ON      | FRE      | 148008 | 8      | 2025-05-19 | 2025-05-19 | 4.43329716e8 | sem_evento_no_intervalo | 2025-05-19       | null        | null        |
+| ON      | FRE      | 148788 | 1      | 2025-05-30 | 2025-05-30 | 4.43329716e8 | sem_evento_no_intervalo | 2025-05-30       | null        | null        |
+| ON      | ITR      | 151229 | 2      | 2025-06-30 | 2025-08-14 | 4.43329716e8 | sem_evento_no_intervalo | 2025-06-30       | null        | null        |
+| ON      | FRE      | 149895 | 2      | 2025-07-14 | 2025-07-14 | 4.43329716e8 | sem_evento_no_intervalo | 2025-07-14       | null        | null        |
+| ON      | FRE      | 151698 | 5      | 2025-08-29 | 2025-08-29 | 4.43329716e8 | sem_evento_no_intervalo | 2025-08-29       | null        | null        |
+| ON      | ITR      | 153535 | 2      | 2025-09-30 | 2025-11-24 | 4.43329716e8 | sem_evento_no_intervalo | 2025-09-30       | null        | null        |
+| ON      | FRE      | 152229 | 6      | 2025-10-09 | 2025-10-09 | 4.43329716e8 | sem_evento_no_intervalo | 2025-10-09       | null        | null        |
+| ON      | FRE      | 152956 | 7      | 2025-11-11 | 2025-11-11 | 4.43329716e8 | sem_evento_no_intervalo | 2025-11-11       | null        | null        |
+| ON      | DFP      | 155268 | 1      | 2025-12-31 | 2026-03-11 | 4.9874593e8  | pos_evento              | 2026-03-11       | 0.117783    | -1.0025e-9  |
+| ON      | FRE      | 154197 | 8      | 2026-01-09 | 2026-01-09 | 4.9874593e8  | sem_evento_no_intervalo | 2026-01-09       | null        | null        |
+| ON      | FRE      | 155370 | 9      | 2026-03-16 | 2026-03-16 | 4.9874593e8  | sem_evento_no_intervalo | 2026-03-16       | null        | null        |
+| ON      | ITR      | 157297 | 1      | 2026-03-31 | 2026-05-13 | 4.9874593e8  | sem_evento_no_intervalo | 2026-03-31       | null        | null        |
+| ON      | FRE      | 157685 | 10     | 2026-05-18 | 2026-05-18 | 4.9874593e8  | sem_evento_no_intervalo | 2026-05-18       | null        | null        |
+| ON      | FRE      | 158293 | 1      | 2026-05-29 | 2026-05-29 | 4.9874593e8  | sem_evento_no_intervalo | 2026-05-29       | null        | null        |
+| ON      | FRE      | 159147 | 2      | 2026-06-19 | 2026-06-19 | 4.9874593e8  | sem_evento_no_intervalo | 2026-06-19       | null        | null        |
+| ON      | ITR      | 160501 | 1      | 2026-06-30 | 2026-08-12 | 4.9874593e8  | sem_evento_no_intervalo | 2026-06-30       | null        | null        |
+| ON      | FRE      | 161107 | 4      | 2026-08-27 | 2026-08-27 | 4.9874593e8  | sem_evento_no_intervalo | 2026-08-27       | null        | null        |
+| ON      | FRE      | 161283 | 5      | 2026-09-10 | 2026-09-10 | 4.9874593e8  | sem_evento_no_intervalo | 2026-09-10       | null        | null        |
+| ON      | ITR      | 162314 | 1      | 2026-09-30 | 2026-11-11 | 4.9874593e8  | sem_evento_no_intervalo | 2026-09-30       | null        | null        |
+| PN      | FRE      | 145634 | 6      | 2025-03-21 | 2025-03-21 | 0.0          | sem_evento_no_intervalo | 2025-03-21       | null        | null        |
+| PN      | ITR      | 147519 | 1      | 2025-03-31 | 2025-05-13 | 0.0          | sem_evento_no_intervalo | 2025-03-31       | null        | null        |
+| PN      | FRE      | 146231 | 7      | 2025-04-07 | 2025-04-07 | 0.0          | sem_evento_no_intervalo | 2025-04-07       | null        | null        |
+| PN      | FRE      | 148008 | 8      | 2025-05-19 | 2025-05-19 | 0.0          | sem_evento_no_intervalo | 2025-05-19       | null        | null        |
+| PN      | FRE      | 148788 | 1      | 2025-05-30 | 2025-05-30 | 0.0          | sem_evento_no_intervalo | 2025-05-30       | null        | null        |
+| PN      | ITR      | 151229 | 2      | 2025-06-30 | 2025-08-14 | 0.0          | sem_evento_no_intervalo | 2025-06-30       | null        | null        |
+| PN      | FRE      | 149895 | 2      | 2025-07-14 | 2025-07-14 | 0.0          | sem_evento_no_intervalo | 2025-07-14       | null        | null        |
+| PN      | FRE      | 151698 | 5      | 2025-08-29 | 2025-08-29 | 0.0          | sem_evento_no_intervalo | 2025-08-29       | null        | null        |
+| PN      | ITR      | 153535 | 2      | 2025-09-30 | 2025-11-24 | 0.0          | sem_evento_no_intervalo | 2025-09-30       | null        | null        |
+| PN      | FRE      | 152229 | 6      | 2025-10-09 | 2025-10-09 | 0.0          | sem_evento_no_intervalo | 2025-10-09       | null        | null        |
+| PN      | FRE      | 152956 | 7      | 2025-11-11 | 2025-11-11 | 0.0          | sem_evento_no_intervalo | 2025-11-11       | null        | null        |
+| PN      | DFP      | 155268 | 1      | 2025-12-31 | 2026-03-11 | 0.0          | sem_evento_no_intervalo | 2025-12-31       | null        | null        |
+| PN      | FRE      | 154197 | 8      | 2026-01-09 | 2026-01-09 | 0.0          | sem_evento_no_intervalo | 2026-01-09       | null        | null        |
+| PN      | FRE      | 155370 | 9      | 2026-03-16 | 2026-03-16 | 0.0          | sem_evento_no_intervalo | 2026-03-16       | null        | null        |
+| PN      | ITR      | 157297 | 1      | 2026-03-31 | 2026-05-13 | 0.0          | sem_evento_no_intervalo | 2026-03-31       | null        | null        |
+| PN      | FRE      | 157685 | 10     | 2026-05-18 | 2026-05-18 | 0.0          | sem_evento_no_intervalo | 2026-05-18       | null        | null        |
+| PN      | FRE      | 158293 | 1      | 2026-05-29 | 2026-05-29 | 0.0          | sem_evento_no_intervalo | 2026-05-29       | null        | null        |
+| PN      | FRE      | 159147 | 2      | 2026-06-19 | 2026-06-19 | 0.0          | sem_evento_no_intervalo | 2026-06-19       | null        | null        |
+| PN      | ITR      | 160501 | 1      | 2026-06-30 | 2026-08-12 | 0.0          | sem_evento_no_intervalo | 2026-06-30       | null        | null        |
+| PN      | FRE      | 161107 | 4      | 2026-08-27 | 2026-08-27 | 0.0          | sem_evento_no_intervalo | 2026-08-27       | null        | null        |
+| PN      | FRE      | 161283 | 5      | 2026-09-10 | 2026-09-10 | 0.0          | sem_evento_no_intervalo | 2026-09-10       | null        | null        |
+| PN      | ITR      | 162314 | 1      | 2026-09-30 | 2026-11-11 | 0.0          | sem_evento_no_intervalo | 2026-09-30       | null        | null        |
+-- eventos_composicao.parquet
+shape: (1, 10)
+| company_id    | classe | data_ex    | razao_composta | n_eventos_distintos | rotulos     | razoes | evento_ids       | data_ex_estimada | fontes |
+| ---           | ---    | ---        | ---            | ---                 | ---         | ---    | ---              | ---              | ---    |
+| str           | str    | date       | f64            | u32                 | str         | str    | str              | bool             | str    |
+|---------------|--------|------------|----------------|---------------------|-------------|--------|------------------|------------------|--------|
+| BR_CVM_020745 | ON     | 2026-01-02 | 1.125          | 1                   | BONIFICACAO | 1.125  | e59f8843ae070117 | false            | B3     |
+-- eventos_comprovacao.parquet
+shape: (1, 12)
+| evento_id        | company_id    | classe | data_ex    | fontes | fre_publicado_em | ipe_evento_data | ipe_evento_protocolo           | documento_entregue_em | comprovado_em | nivel_prova        | comprovado_ou_divulgado_em |
+| ---              | ---           | ---    | ---        | ---    | ---              | ---             | ---                            | ---                   | ---           | ---                | ---                        |
+| str              | str           | str    | date       | str    | date             | date            | str                            | date                  | date          | str                | date                       |
+|------------------|---------------|--------|------------|--------|------------------|-----------------|--------------------------------|-----------------------|---------------|--------------------|----------------------------|
+| e59f8843ae070117 | BR_CVM_020745 | ON     | 2026-01-02 | B3     | null             | 2025-12-08      | 020745IPE081220250101831556-29 | null                  | 2026-01-02    | fonte_B3_ou_curada | 2026-01-02                 |
+-- eventos_ledger.parquet
+shape: (1, 17)
+| evento_id        | company_id    | classe | data_ex    | label       | razao | fontes | status_data_ex | data_aprovacao | isins        | data_ex_realinhada | linhas_de_origem | resultado_documental_v29 | data_ex_documentada | documento_entregue_em | data_ex_estimada_por_salto_de_preco | especie |
+| ---              | ---           | ---    | ---        | ---         | ---   | ---    | ---            | ---            | ---          | ---                | ---              | ---                      | ---                 | ---                   | ---                                 | ---     |
+| str              | str           | str    | date       | str         | f64   | str    | str            | date           | str          | bool               | u32              | str                      | date                | date                  | bool                                | str     |
+|------------------|---------------|--------|------------|-------------|-------|--------|----------------|----------------|--------------|--------------------|------------------|--------------------------|---------------------|-----------------------|-------------------------------------|---------|
+| e59f8843ae070117 | BR_CVM_020745 | ON     | 2026-01-02 | BONIFICACAO | 1.125 | B3     | ok             | 2025-12-30     | BRSLCEACNOR2 | false              | 1                | null                     | null                | null                  | false                               | ON      |
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s

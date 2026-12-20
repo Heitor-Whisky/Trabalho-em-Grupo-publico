@@ -1,0 +1,9 @@
+company_id,especie,tipo_doc,doc_id,versao,data_ref,tesouraria,base_tesouraria,origem_base_tesouraria,data_ref_efetiva,ln_tes_base_pre,ln_tes_base_pos,tesouraria_lig,base_tesouraria_lig,origem_base_tesouraria_lig,data_ref_efetiva_lig,ln_tes_base_pre_lig,ln_tes_base_pos_lig,ln_escolhida
+BR_CVM_002453,PN,ITR,104325,1,2021-03-31,651000.0,pos_evento,documento_anterior,2021-05-03,0.10860865938034225,-0.0002179419882743257,651000.0,pos_evento,mesma_base_das_emitidas,2021-05-14,,,-0.0002179419882743257
+BR_CVM_011592,ON,DFP,44923,1,2014-12-31,97000.0,pos_evento,documento_anterior,2015-01-12,-2.3097756735394,-0.007190580545354366,97000.0,pos_evento,mesma_base_das_emitidas,2015-03-11,,,-0.007190580545354366
+BR_CVM_011592,PN,DFP,44923,1,2014-12-31,2824000.0,pos_evento,documento_anterior,2015-01-12,-2.3025142689563376,0.00007082403770779084,2824000.0,pos_evento,mesma_base_das_emitidas,2015-03-11,,,0.00007082403770779084
+BR_CVM_021180,ON,DFP,131109,2,2022-12-31,12000.0,pos_evento,entrega_anterior_da_mesma_referencia,2023-01-27,-3.912023005428146,0.0,12000.0,pos_evento,mesma_base_das_emitidas,2023-09-22,,,0.0
+BR_CVM_024627,ON,DFP,155446,1,2025-12-31,2227160.0,pos_evento,documento_anterior,2026-01-06,0.26236426446749106,0.0,2227160.0,pos_evento,mesma_base_das_emitidas,2026-03-17,,,0.0
+BR_CVM_024627,ON,DFP,157378,2,2025-12-31,2227160.0,pos_evento,entrega_anterior_da_mesma_referencia,2026-01-06,0.26236426446749106,0.0,2227160.0,pos_evento,mesma_base_das_emitidas,2026-05-14,,,0.0
+BR_CVM_025658,ON,ITR,149371,1,2025-03-31,226379.0,pos_evento,documento_anterior,2025-05-06,-2.7080484341523015,1.7668999088332882e-6,226379.0,pos_evento,mesma_base_das_emitidas,2025-06-09,,,1.7668999088332882e-6
+BR_CVM_026077,ON,ITR,141184,1,2024-06-30,672000.0,pos_evento,documento_anterior,2024-07-22,-1.947609384808273,-0.0016992357729597861,672000.0,pos_evento,mesma_base_das_emitidas,2024-08-14,,,-0.0016992357729597861

@@ -1,0 +1,82 @@
+### (1) decisão antiga dentro de 1% e a nova muda base ou referência efetiva: 8 posições, 6 cias
+shape: (8, 14)
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | tesouraria | base_tesouraria | origem_base_tesouraria               | ln_escolhida | data_ref_efetiva | base_tesouraria_lig | origem_base_tesouraria_lig | data_ref_efetiva_lig |
+| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---             | ---                                  | ---          | ---              | ---                 | ---                        | ---                  |
+| str           | str     | str      | str    | str    | str        | str        | str             | str                                  | f64          | str              | str                 | str                        | str                  |
+|---------------|---------|----------|--------|--------|------------|------------|-----------------|--------------------------------------|--------------|------------------|---------------------|----------------------------|----------------------|
+| BR_CVM_002453 | PN      | ITR      | 104325 | 1      | 2021-03-31 | 651000.0   | pos_evento      | documento_anterior                   | -0.000218    | 2021-05-03       | pos_evento          | mesma_base_das_emitidas    | 2021-05-14           |
+| BR_CVM_011592 | ON      | DFP      | 44923  | 1      | 2014-12-31 | 97000.0    | pos_evento      | documento_anterior                   | -0.007191    | 2015-01-12       | pos_evento          | mesma_base_das_emitidas    | 2015-03-11           |
+| BR_CVM_011592 | PN      | DFP      | 44923  | 1      | 2014-12-31 | 2824000.0  | pos_evento      | documento_anterior                   | 0.000071     | 2015-01-12       | pos_evento          | mesma_base_das_emitidas    | 2015-03-11           |
+| BR_CVM_021180 | ON      | DFP      | 131109 | 2      | 2022-12-31 | 12000.0    | pos_evento      | entrega_anterior_da_mesma_referencia | 0.0          | 2023-01-27       | pos_evento          | mesma_base_das_emitidas    | 2023-09-22           |
+| BR_CVM_024627 | ON      | DFP      | 155446 | 1      | 2025-12-31 | 2227160.0  | pos_evento      | documento_anterior                   | 0.0          | 2026-01-06       | pos_evento          | mesma_base_das_emitidas    | 2026-03-17           |
+| BR_CVM_024627 | ON      | DFP      | 157378 | 2      | 2025-12-31 | 2227160.0  | pos_evento      | entrega_anterior_da_mesma_referencia | 0.0          | 2026-01-06       | pos_evento          | mesma_base_das_emitidas    | 2026-05-14           |
+| BR_CVM_025658 | ON      | ITR      | 149371 | 1      | 2025-03-31 | 226379.0   | pos_evento      | documento_anterior                   | 0.000002     | 2025-05-06       | pos_evento          | mesma_base_das_emitidas    | 2025-06-09           |
+| BR_CVM_026077 | ON      | ITR      | 141184 | 1      | 2024-06-30 | 672000.0   | pos_evento      | documento_anterior                   | -0.001699    | 2024-07-22       | pos_evento          | mesma_base_das_emitidas    | 2024-08-14           |
+linhas dessas posições:
+shape: (15, 9)
+| company_id    | finalidade        | ano_mes | posicao                           | efeito                | me_documental      | me_documental_b    | variacao_pct | cols_mudam            |
+| ---           | ---               | ---     | ---                               | ---                   | ---                | ---                | ---          | ---                   |
+| str           | str               | str     | str                               | str                   | str                | str                | str          | str                   |
+|---------------|-------------------|---------|-----------------------------------|-----------------------|--------------------|--------------------|--------------|-----------------------|
+| BR_CVM_002453 | mensal            | 2021-05 | 002453 PN 104325                  | só colunas auxiliares | 24543617046.94     | 24543617046.94     | 0.0          | tes_ref_PN            |
+| BR_CVM_002453 | mensal            | 2021-06 | 002453 PN 104325                  | só colunas auxiliares | 21919375008.14     | 21919375008.14     | 0.0          | tes_ref_PN            |
+| BR_CVM_002453 | mensal            | 2021-07 | 002453 PN 104325                  | só colunas auxiliares | 21773231261.76     | 21773231261.76     | 0.0          | tes_ref_PN            |
+| BR_CVM_011592 | mensal            | 2015-03 | 011592 ON 44923 | 011592 PN 44923 | só colunas auxiliares | 377455715.54555655 | 377455715.54555655 | 0.0          | tes_ref_PN tes_ref_ON |
+| BR_CVM_011592 | mensal            | 2015-04 | 011592 ON 44923 | 011592 PN 44923 | só colunas auxiliares | 389198563.80532026 | 389198563.80532026 | 0.0          | tes_ref_PN tes_ref_ON |
+| BR_CVM_024627 | dezembro_formacao | 2025-12 | 024627 ON 157378                  | só colunas auxiliares | 2496414386.1923075 | 2496414386.1923075 | 0.0          | tes_ref_ON            |
+| BR_CVM_024627 | mensal            | 2026-03 | 024627 ON 155446                  | só colunas auxiliares | 2347055048.52      | 2347055048.52      | 0.0          | tes_ref_ON            |
+| BR_CVM_024627 | mensal            | 2026-04 | 024627 ON 155446                  | só colunas auxiliares | 2294440754.06      | 2294440754.06      | 0.0          | tes_ref_ON            |
+| BR_CVM_025658 | mensal            | 2025-06 | 025658 ON 149371                  | só colunas auxiliares | 100794015.83999999 | 100794015.83999999 | 0.0          | tes_ref_ON            |
+| BR_CVM_025658 | mensal            | 2025-07 | 025658 ON 149371                  | só colunas auxiliares | 101798607.36       | 101798607.36       | 0.0          | tes_ref_ON            |
+| BR_CVM_025658 | mensal            | 2025-08 | 025658 ON 149371                  | só colunas auxiliares | 95938490.16000001  | 95938490.16000001  | 0.0          | tes_ref_ON            |
+| BR_CVM_025658 | mensal            | 2025-09 | 025658 ON 149371                  | só colunas auxiliares | 95268762.48        | 95268762.48        | 0.0          | tes_ref_ON            |
+| BR_CVM_026077 | mensal            | 2024-08 | 026077 ON 141184                  | só colunas auxiliares | 122375390.0        | 122375390.0        | 0.0          | tes_ref_ON            |
+| BR_CVM_026077 | mensal            | 2024-09 | 026077 ON 141184                  | só colunas auxiliares | 195958114.62       | 195958114.62       | 0.0          | tes_ref_ON            |
+| BR_CVM_026077 | mensal            | 2024-10 | 026077 ON 141184                  | só colunas auxiliares | 217600075.07000002 | 217600075.07000002 | 0.0          | tes_ref_ON            |
+
+### (2) controle: ITR/DFP com emitidas pos_evento_antecipado_confirmado: 0; com tesouraria > 0: 0
+shape: (0, 15)
+| company_id | especie | tipo_doc | doc_id | versao | data_ref | data_pub | emitidas | base_do_documento | ref_ef_emit | fator_para_base_anterior | tesouraria | base_tesouraria | origem_base_tesouraria | ref_ef_tes |
+| ---        | ---     | ---      | ---    | ---    | ---      | ---      | ---      | ---               | ---         | ---                      | ---        | ---             | ---                    | ---        |
+| str        | str     | str      | str    | i64    | date     | date     | f64      | str               | date        | f64                      | f64        | str             | str                    | date       |
+|------------|---------|----------|--------|--------|----------|----------|----------|-------------------|-------------|--------------------------|------------|-----------------|------------------------|------------|
+
+### (2) ligada: ITR/DFP com emitidas pos_evento_antecipado_confirmado: 0; com tesouraria > 0: 0
+shape: (0, 15)
+| company_id | especie | tipo_doc | doc_id | versao | data_ref | data_pub | emitidas | base_do_documento | ref_ef_emit | fator_para_base_anterior | tesouraria | base_tesouraria | origem_base_tesouraria | ref_ef_tes |
+| ---        | ---     | ---      | ---    | ---    | ---      | ---      | ---      | ---               | ---         | ---                      | ---        | ---             | ---                    | ---        |
+| str        | str     | str      | str    | i64    | date     | date     | f64      | str               | date        | f64                      | f64        | str             | str                    | date       |
+|------------|---------|----------|--------|--------|----------|----------|----------|-------------------|-------------|--------------------------|------------|-----------------|------------------------|------------|
+
+### (3) 025399 controle
+shape: (9, 8)
+| finalidade        | ano_mes | me_documental | emitidas_ON  | tes_ON   | q_ON         | doc_ON  | tes_doc_ON |
+| ---               | ---     | ---           | ---          | ---      | ---          | ---     | ---        |
+| str               | str     | f64           | f64          | f64      | f64          | str     | str        |
+|-------------------|---------|---------------|--------------|----------|--------------|---------|------------|
+| dezembro_formacao | 2024-12 | 2.0574e8      | 9.140944e6   | 253692.0 | 8.887252e6   | 147940  | 147940     |
+| mensal            | 2024-08 | 2.9937e8      | 2.28523689e8 | 0.0      | 2.28523689e8 | 1263840 | 1263840    |
+| mensal            | 2024-09 | 1.0421e7      | 9.140944e6   | 0.0      | 9.140944e6   | 141742  | 1263840    |
+| mensal            | 2024-10 | 2.1856e8      | 9.140944e6   | 0.0      | 9.140944e6   | 142219  | 1263840    |
+| mensal            | 2024-11 | 2.4890e8      | 9.140944e6   | 57112.0  | 9.083832e6   | 142219  | 142510     |
+| mensal            | 2024-12 | 2.1029e8      | 9.140944e6   | 57112.0  | 9.083832e6   | 142219  | 142510     |
+| mensal            | 2025-01 | 1.8467e8      | 9.140944e6   | 57112.0  | 9.083832e6   | 144075  | 142510     |
+| mensal            | 2025-02 | 1.9766e8      | 9.140944e6   | 57112.0  | 9.083832e6   | 144075  | 142510     |
+| mensal            | 2025-03 | 1.8690e8      | 9.140944e6   | 253692.0 | 8.887252e6   | 145182  | 146017     |
+
+### (3) 025399 ligada
+shape: (9, 8)
+| finalidade        | ano_mes | me_documental | emitidas_ON  | tes_ON   | q_ON         | doc_ON  | tes_doc_ON |
+| ---               | ---     | ---           | ---          | ---      | ---          | ---     | ---        |
+| str               | str     | f64           | f64          | f64      | f64          | str     | str        |
+|-------------------|---------|---------------|--------------|----------|--------------|---------|------------|
+| dezembro_formacao | 2024-12 | 2.0574e8      | 9.140944e6   | 253692.0 | 8.887252e6   | 147940  | 147940     |
+| mensal            | 2024-08 | 2.9937e8      | 2.28523689e8 | 0.0      | 2.28523689e8 | 1263840 | 1263840    |
+| mensal            | 2024-09 | 1.0421e7      | 9.140944e6   | 0.0      | 9.140944e6   | 141742  | 1263840    |
+| mensal            | 2024-10 | 2.1856e8      | 9.140944e6   | 0.0      | 9.140944e6   | 142219  | 1263840    |
+| mensal            | 2024-11 | 2.5040e8      | 9.140944e6   | 2284.48  | 9.1387e6     | 142219  | 142510     |
+| mensal            | 2024-12 | 2.1156e8      | 9.140944e6   | 2284.48  | 9.1387e6     | 142219  | 142510     |
+| mensal            | 2025-01 | 1.8579e8      | 9.140944e6   | 2284.48  | 9.1387e6     | 144075  | 142510     |
+| mensal            | 2025-02 | 1.9886e8      | 9.140944e6   | 2284.48  | 9.1387e6     | 144075  | 142510     |
+| mensal            | 2025-03 | 1.8690e8      | 9.140944e6   | 253692.0 | 8.887252e6   | 145182  | 146017     |
+[conferir] fim: código 0, pico 0.24 GB (teto 4.0 GB), 0.5 s

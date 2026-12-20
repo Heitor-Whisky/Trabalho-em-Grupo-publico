@@ -1,0 +1,25 @@
+trava livre 2026-12-20T19:36:53-03:00
+Preparing worktree (detached HEAD 7fe9dd5f)
+HEAD is now at 7fe9dd5f FF3 2.25: tesouraria do ITR/DFP na base das emitidas do mesmo documento (TESOURARIA_BASE_DAS_EMITIDAS)
+repo: 7fe9dd5fe56c8af7ce8ae28e5484b4373e0062c4
+cópia C:/motor_execucoes/ff3_pacote_v2_25_e5w_controle: 190 OK
+cópia C:/motor_execucoes/ff3_pacote_v2_25_e5w: 190 OK
+cadeias rc=0
+[
+ {
+  "passo": "cadeia_controle",
+  "saida": 0,
+  "segundos": 657,
+  "pico_gb": 2.99
+ },
+ {
+  "passo": "cadeia_ligada",
+  "saida": 0,
+  "segundos": 603,
+  "pico_gb": 2.97
+ }
+]e5u depois: OK
+C:/motor_execucoes/ff3_pacote_v2_25_e5w_controle fora da declaração no e02: 0
+C:/motor_execucoes/ff3_pacote_v2_25_e5w fora da declaração no e02: 0
+comparar rc=0
+fim 2026-12-20T19:58:10-03:00
