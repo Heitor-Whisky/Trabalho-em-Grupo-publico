@@ -1,0 +1,13 @@
+diff --git a/marketdata/ff3/etapas/e02_documentos_acoes.py b/marketdata/ff3/etapas/e02_documentos_acoes.py
+index 63c5a879..866225b3 100644
+--- a/marketdata/ff3/etapas/e02_documentos_acoes.py
++++ b/marketdata/ff3/etapas/e02_documentos_acoes.py
+@@ -308,7 +308,7 @@ def _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev, tol=0.005, janela_emiti
+         e_ref = None
+         if r["data_ref"] is not None:
+             vs = [v.get(r["especie"], 0.0) for ref, pub, v in docs_cia.get(r["company_id"], [])
+-                  if ref is not None and r["data_ref"] - _td(days=janela_emitidas) <= ref <= r["data_ref"] and (pub is None or r["data_pub"] is None or pub <= r["data_pub"])]
++                  if ref is not None and 0 <= (r["data_ref"] - ref).days <= janela_emitidas and (pub is None or r["data_pub"] is None or pub <= r["data_pub"])]
+             e_ref = max(vs) if vs else None
+         outra = itr_t.get((r["company_id"], "PN" if r["especie"] == "ON" else "ON", r["data_ref"]))
+         extra[r["_i"]] = (e_fre, e_ref, outra)

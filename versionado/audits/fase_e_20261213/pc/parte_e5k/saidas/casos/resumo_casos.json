@@ -1,0 +1,114 @@
+{
+ "travadas": {
+  "linhas_definitiva": 1518,
+  "linhas_e5i": 4,
+  "linhas_que_deixam_de_travar": 1515,
+  "linhas_que_continuam": 3,
+  "linhas_novas_travadas": 1,
+  "classes_por_causa_e5h": {
+   "020788_especie | continua=False": 3,
+   "IMC_composicao | continua=True": 3,
+   "intra_ano | continua=False": 114,
+   "versao_posterior_mesma_quantidade | continua=False": 1506,
+   "versao_posterior_quantidade_diferente | continua=False": 30
+  },
+  "classes_novas": 1,
+  "classes_novas_por_fonte": {
+   "composicao": 1
+  }
+ },
+ "casos": {
+  "B": {
+   "linha": "BR_CVM_020451 2017-06 ON",
+   "tes_definitiva": 16020000.0,
+   "doc_def": "60651",
+   "ref_def": "2016-09-30",
+   "tes_e5i": 1580963.0,
+   "doc_e5i": "66936",
+   "ref_e5i": "2016-12-31",
+   "pub_e5i": "2017-06-28",
+   "me_def": 158173905.6,
+   "me_e5i": 240476416.5,
+   "e5g_posicao_que_supera": 1580963.0,
+   "e5g_documento": "FRE RAD 66936 v2",
+   "trava_definitiva": true,
+   "trava_e5i": null
+  },
+  "G": {
+   "linha": "BR_CVM_011312 2016-06 ON",
+   "tes_definitiva": 8425000.0,
+   "doc_def": "45350",
+   "ref_def": "2014-12-31",
+   "tes_e5i": 148282004.0,
+   "doc_e5i": "57877",
+   "ref_e5i": "2015-12-31",
+   "pub_e5i": "2016-06-28",
+   "me_def": 1484825927.0700002,
+   "me_e5i": 1219324172.67,
+   "e5g_posicao_que_supera": 148282004.0,
+   "e5g_documento": "FRE RAD 57877 v5",
+   "trava_definitiva": true,
+   "trava_e5i": null
+  },
+  "H": {
+   "linha": "BR_CVM_020575 2011-07 ON",
+   "tes_definitiva": 43990100.0,
+   "doc_def": "5472",
+   "ref_def": "2009-12-31",
+   "tes_e5i": 88730600.0,
+   "doc_e5i": "10174",
+   "ref_e5i": "2010-12-31",
+   "pub_e5i": "2011-07-18",
+   "me_def": 2087919333.6,
+   "me_e5i": 1880323413.6,
+   "e5g_posicao_que_supera": 88730600.0,
+   "e5g_documento": "FRE RAD 10174 v3",
+   "trava_definitiva": true,
+   "trava_e5i": null
+  },
+  "I": {
+   "linha": "BR_CVM_014320 2011-05 PN",
+   "tes_definitiva": 12030178.0,
+   "doc_def": "7172",
+   "ref_def": "2009-12-31",
+   "tes_e5i": 24060356.0,
+   "doc_e5i": "8657",
+   "ref_e5i": "2010-12-31",
+   "pub_e5i": "2011-05-27",
+   "me_def": 19240016285.1378,
+   "me_e5i": 19028382690.1756,
+   "e5g_posicao_que_supera": 24060356.0,
+   "e5g_documento": "FRE RAD 8657 v1",
+   "trava_definitiva": true,
+   "trava_e5i": null
+  },
+  "J": {
+   "linha": "BR_CVM_017892 2015-05 ON",
+   "tes_definitiva": 128337.0,
+   "doc_def": "46296",
+   "ref_def": "2013-12-31",
+   "tes_e5i": 1227749.0,
+   "doc_e5i": "47850",
+   "ref_e5i": "2014-12-31",
+   "pub_e5i": "2015-05-28",
+   "me_def": null,
+   "me_e5i": null,
+   "e5g_posicao_que_supera": 1227749.0,
+   "e5g_documento": "FRE RAD 47850 v1",
+   "trava_definitiva": true,
+   "trava_e5i": null
+  }
+ },
+ "e5d_36": {
+  "linhas": 36,
+  "bate_com_a_posicao_do_registro": 36,
+  "nao_bate": []
+ },
+ "controles_negativos": {
+  "A | muda=True": 18,
+  "C | muda=False": 8,
+  "D | muda=False": 7,
+  "so_uma_hipotese_de_base | muda=False": 78,
+  "so_uma_hipotese_de_base | muda=True": 7
+ }
+}

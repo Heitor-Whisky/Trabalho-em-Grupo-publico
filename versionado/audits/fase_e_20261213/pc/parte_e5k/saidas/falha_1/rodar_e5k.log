@@ -1,0 +1,34 @@
+trava obtida 21:45:17
+{"config": "C:\\motor_execucoes\\ff3_fonte_20261213\\repo_e5k_4cd9\\config\\ff3\\v2_25_pacote_pc_e5k.json", "declarados": 3, "ok": 3, "falta": 0, "sha256_diferente": 0, "aprovado": true, "sem_sha256_esperado": 3}
+e02_documentos_acoes: saída 1 (1485s)
+C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\etapas\e02_documentos_acoes.py:751: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  return df.sort(col).join_asof(cum.rename({"data": col}), on=col, by=["company_id", "especie"], strategy="backward").with_columns(pl.col("_cum").fill_null(0.0).alias(nome)).drop("_cum")
+C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\etapas\e02_documentos_acoes.py:854: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  e = emit.filter(pl.col("emitidas") > 0).sort("data_ref_efetiva").join_asof(cum.rename({"data": "data_ref_efetiva"}), on="data_ref_efetiva", by=["company_id", "especie"], strategy="backward").join(tot, on=["company_id", "especie"], how="left")
+C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\etapas\e02_documentos_acoes.py:914: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  e = emit.filter(pl.col("emitidas") >= 0).sort("data_ref_efetiva").join_asof(cum.rename({"data": "data_ref_efetiva"}), on="data_ref_efetiva", by=["company_id", "especie"],
+C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\etapas\e02_documentos_acoes.py:927: UserWarning: Sortedness of columns cannot be checked when 'by' groups provided
+  c = itr.with_columns(pl.col("data_pub").alias("_pub_f")).sort("_pub_f").join_asof(fre_s.sort("_pub_f"), on="_pub_f", by=["company_id", "especie"], strategy="backward")
+Traceback (most recent call last):
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\lancar.py", line 168, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\lancar.py", line 154, in main
+    runpy.run_path(str(script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\etapas\e02_documentos_acoes.py", line 1973, in <module>
+    main()
+    ~~~~^^
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\etapas\e02_documentos_acoes.py", line 1925, in main
+    tes_leitura = _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev)
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5k_4cd9\marketdata\ff3\etapas\e02_documentos_acoes.py", line 311, in _tesouraria_fre_para_leitura
+    if ref is not None and r["data_ref"] - _td(days=janela_emitidas) <= ref <= r["data_ref"] and (pub is None or r["data_pub"] is None or pub <= r["data_pub"])]
+                           ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+OverflowError: date value out of range
+
+== {"passo": "cadeia_desde_e02", "saida": 1, "segundos": 1487, "pico_gb": 1.32}
+sob_trava saida 1 2026-12-19T22:10:04
+FIM

@@ -1,0 +1,155 @@
+{
+ "total": {
+  "posicoes": 58,
+  "documentos": 51,
+  "companhias": 11,
+  "com_saldo": 41,
+  "datas": [
+   "0001-01-01"
+  ]
+ },
+ "fonte": [
+  {
+   "nos_dados_abertos": false,
+   "data_0001_no_xml_do_rad": true,
+   "data_0001_nos_dados_abertos": false,
+   "len": 58
+  }
+ ],
+ "por_companhia": [
+  {
+   "company_id": "BR_CVM_003980",
+   "especie": "PN",
+   "len": 7,
+   "min": 12459663.0,
+   "max": 13149138.0,
+   "de": "2011-05-05",
+   "ate": "2012-02-27",
+   "outros_exercicios_no_rad": "2008-12-31 2009-12-31 2010-12-31"
+  },
+  {
+   "company_id": "BR_CVM_003980",
+   "especie": "ON",
+   "len": 7,
+   "min": 1697538.0,
+   "max": 1697538.0,
+   "de": "2011-05-05",
+   "ate": "2012-02-27",
+   "outros_exercicios_no_rad": "2008-12-31 2009-12-31 2010-12-31"
+  },
+  {
+   "company_id": "BR_CVM_016101",
+   "especie": "ON",
+   "len": 4,
+   "min": 599486.0,
+   "max": 599486.0,
+   "de": "2010-11-18",
+   "ate": "2011-04-04",
+   "outros_exercicios_no_rad": "2007-12-31 2008-12-31 2009-12-31"
+  },
+  {
+   "company_id": "BR_CVM_019763",
+   "especie": "ON",
+   "len": 3,
+   "min": 280225.0,
+   "max": 280225.0,
+   "de": "2011-09-21",
+   "ate": "2012-04-18",
+   "outros_exercicios_no_rad": "2009-12-31 2010-12-31"
+  },
+  {
+   "company_id": "BR_CVM_019909",
+   "especie": "ON",
+   "len": 3,
+   "min": 2570.0,
+   "max": 2570.0,
+   "de": "2011-05-30",
+   "ate": "2013-02-14",
+   "outros_exercicios_no_rad": "2008-12-31 2009-12-31 2010-12-31"
+  },
+  {
+   "company_id": "BR_CVM_020036",
+   "especie": "ON",
+   "len": 4,
+   "min": 3185087.0,
+   "max": 3185087.0,
+   "de": "2021-11-30",
+   "ate": "2022-10-18",
+   "outros_exercicios_no_rad": "2019-06-30 2020-06-30"
+  },
+  {
+   "company_id": "BR_CVM_020435",
+   "especie": "ON",
+   "len": 2,
+   "min": 51450.0,
+   "max": 51450.0,
+   "de": "2011-02-10",
+   "ate": "2011-03-25",
+   "outros_exercicios_no_rad": "2007-12-31 2008-12-31 2009-12-31"
+  },
+  {
+   "company_id": "BR_CVM_020931",
+   "especie": "ON",
+   "len": 4,
+   "min": 3323700.0,
+   "max": 3323700.0,
+   "de": "2011-08-18",
+   "ate": "2012-01-09",
+   "outros_exercicios_no_rad": "2008-12-31 2009-12-31 2010-12-31"
+  },
+  {
+   "company_id": "BR_CVM_021016",
+   "especie": "ON",
+   "len": 7,
+   "min": 15300.0,
+   "max": 290000.0,
+   "de": "2010-10-28",
+   "ate": "2013-04-19",
+   "outros_exercicios_no_rad": "2007-12-31 2008-12-31 2009-12-31"
+  },
+  {
+   "company_id": "BR_CVM_021482",
+   "especie": "ON",
+   "len": 10,
+   "min": 0.0,
+   "max": 0.0,
+   "de": "2013-05-27",
+   "ate": "2014-04-02",
+   "outros_exercicios_no_rad": "2010-10-31 2011-12-31 2012-12-31"
+  },
+  {
+   "company_id": "BR_CVM_022187",
+   "especie": "ON",
+   "len": 5,
+   "min": 0.0,
+   "max": 0.0,
+   "de": "2010-11-18",
+   "ate": "2011-04-14",
+   "outros_exercicios_no_rad": "2009-12-31"
+  },
+  {
+   "company_id": "BR_CVM_022357",
+   "especie": "ON",
+   "len": 2,
+   "min": 0.0,
+   "max": 0.0,
+   "de": "2011-03-11",
+   "ate": "2011-04-28",
+   "outros_exercicios_no_rad": "2009-12-31"
+  }
+ ],
+ "dados_abertos_brutos_0001": {
+  "linhas": 0
+ },
+ "linhas_da_tabela_que_usam": {
+  "ON": 0,
+  "PN": 0
+ },
+ "na_lista_de_leitura": [
+  {
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "company_id": "BR_CVM_003980",
+   "len": 7
+  }
+ ]
+}
