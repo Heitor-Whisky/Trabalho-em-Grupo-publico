@@ -116,8 +116,10 @@ def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs, soc=None):
         mt_ = {d_: v_ for d_, v_ in (soc[1][k_] if k_ >= 0 else {}).items() if d_ in docs}
         # prova _r23: sem retificação identificada (a principal mantém o FRE por outro documento posterior: confirmação, fluxo, prova de outro FRE), a data é a do
         # primeiro corte seguinte em que o registro do corte já não tira o FRE (a informação estava conhecida até essa data); nenhum, fica vazia
+        # revisão do PR 123 (B1): FRE confirmado depois leva a data exata da confirmação (a mesma de fre_data_confirmacao), não a do corte
+        cf_ = {dd_: cv for (pb, cv, dd_) in conf_p if pb <= a < cv}
         for d_ in [d_ for d_, v_ in mt_.items() if v_ is None]:
-            mt_[d_] = next((soc[0][j_] for j_ in range(k_ + 1, len(soc[0])) if d_ not in soc[1][j_]), None)
+            mt_[d_] = cf_.get(d_) or next((soc[0][j_] for j_ in range(k_ + 1, len(soc[0])) if d_ not in soc[1][j_]), None)
     dm_ = [v_ for v_ in mt_.values() if v_ is not None]
     return {"fre_desmentido_data_prova": max(dp_) if dp_ else None, "fre_desmentido_prova_posterior": bool(dp_),
             "fre_data_confirmacao": max(dc_) if dc_ else None, "fre_confirmacao_posterior": bool(dc_),
