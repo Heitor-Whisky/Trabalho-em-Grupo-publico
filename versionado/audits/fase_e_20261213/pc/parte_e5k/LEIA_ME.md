@@ -17,7 +17,7 @@ Dois pontos a corrigir antes de adotar:
 
 Outros dois, para decidir:
 
-3. **021180, 08 a 11/2010:** a posição nova, 511.100, contra 671.784 emitidas, derruba a capitalização em 76% sem marca. A contradição só é conhecida em 20/12/2010. O tamanho sugere emitidas em outra escala; não provei.
+3. **021180, 08 a 11/2010: as emitidas parecem erradas já na r3.** São 671.784 nesses meses e 168.877.126 em 01/2011, e a capitalização pula de R$ 6 milhões para R$ 1,4 bilhão. A tesouraria nova, 511.100, só expõe o problema: derruba em 76% um valor que já não fazia sentido. É das emitidas, não da regra da tesouraria; não procurei a causa.
 4. **Posição que só depois se mostra contraditória.** 70 meses e 9 dezembros usam posição da lista antes da data em que a causa é conhecida. É o que a regra pede (sem informação futura), mas alguns efeitos são grandes: 014460 (−26% a −27%), 006173 em 12/2013 (+9,5%), 020575 (até 9,9%). Lista em `saidas/leitura/usa_posicao_contradita_depois.csv`.
 
 ## Linhas sem valor por tesouraria_para_leitura
