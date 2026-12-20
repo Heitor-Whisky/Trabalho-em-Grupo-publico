@@ -663,6 +663,10 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("S", "ITR", "s1", "2019-11-10", 100.0, ref="2019-09-30")
     doc("S", "FRE", "s2", "2020-01-31", 104.0, aprov="2020-01-15")
     doc("S", "ITR", "s3", "2020-05-10", 100.0, ref="2020-03-31")
+    # 5ª prova: balanço que informa as ações sem a tesouraria (balanço + tesouraria própria = FRE) confirma o FRE (021350)
+    doc("U", "ITR", "u1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("U", "FRE", "u2", "2020-01-31", 153.4, aprov="2020-01-15")
+    doc("U", "ITR", "u3", "2020-05-10", 100.0, ref="2020-03-31")    # 100 + tesouraria 53,4 = 153,4
     # evento que não explica o FRE não impede (025658: FRE com o número de antes do grupamento de 15 para 1)
     doc("T", "ITR", "t1", "2019-11-10", 1500.0, ref="2019-09-30")
     doc("T", "FRE", "t4", "2020-01-31", 1600.0, aprov="2020-01-15")   # 1500 / 15 = 100: o grupamento não explica o FRE
@@ -673,7 +677,8 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("M", "ITR", "m3", "2020-05-10", 5e9, 12.0)
     emit = pl.DataFrame(linhas)
     ev = pl.DataFrame({"company_id": ["S", "T"], "especie": ["ON", "ON"], "data_ex": [D("2020-01-20"), D("2019-12-01")], "razao": [1.04, 1 / 15]})
-    fora = pac.fre_desmentidos(emit, kd, ev)
+    tes = pl.DataFrame({"company_id": ["U"], "tipo_doc": ["ITR"], "doc_id": ["u3"], "versao": [1], "especie": ["ON"], "tesouraria": [53.4]})
+    fora = pac.fre_desmentidos(emit, kd, ev, tes)
     assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2", "t4"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
     reg = {x["doc_id"]: x for x in pac._DESMENTIDOS_D225}
     assert (reg["p3"]["causa"], reg["p3"]["anterior_doc_id"], reg["p3"]["prova_doc_id"]) == ("desmentido_pelo_itr_dfp_seguinte", "p1", "p4")

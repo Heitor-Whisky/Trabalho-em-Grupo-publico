@@ -1728,7 +1728,7 @@ def fluxos(E, led, emit, corte=None):
 _DESMENTIDOS_D225 = []      # marketdata: registro da última cadeia (a principal é gravada em acoes_docs_fre_desmentido)
 
 
-def fre_desmentidos(emit, kd, ev=None):
+def fre_desmentidos(emit, kd, ev=None, tes=None):
     """marketdata (decisão do pesquisador, cartão de 20/12/2026 02:31 UTC: "Fora se o seguinte desmente"; chave FRE_DESMENTIDO_PELO_SEGUINTE): o FRE que muda a
     quantidade de ações em relação ao documento anterior e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois dele, que repete a quantidade
     antiga, fica fora (todas as espécies), com a causa e a data da prova (a entrega do ITR/DFP). Igualdade a 0,5% em cada espécie (zero com zero). O ITR/DFP que
@@ -1742,16 +1742,24 @@ def fre_desmentidos(emit, kd, ev=None):
     aprov = emit.group_by(kd).agg(pl.col("data_autorizacao_17_1").max().alias("_aprov"))
     doc = (emit.group_by(*kd, "data_pub", "data_ref", "especie").agg(pl.col("emitidas").first())
            .pivot(on="especie", index=[*kd, "data_pub", "data_ref"], values="emitidas", aggregate_function="first")).join(aprov, on=kd, how="left")
+    # revisão do PR 117 (5ª prova): tesouraria do próprio ITR/DFP (balanço que informa as ações sem a tesouraria confirma o FRE, não o desmente)
+    if tes is not None and tes.height:
+        tp = tes.group_by(*kd, "especie").agg(pl.col("tesouraria").first()).pivot(on="especie", index=kd, values="tesouraria", aggregate_function="first")
+        tp = tp.rename({e_: "T_" + e_ for e_ in ("ON", "PN") if e_ in tp.columns})
+        doc = doc.join(tp.cast({k: doc.schema[k] for k in kd}), on=kd, how="left")
+    for e_ in ("T_ON", "T_PN"):
+        if e_ not in doc.columns:
+            doc = doc.with_columns(pl.lit(None, pl.Float64).alias(e_))
     for e_ in ("ON", "PN"):
         if e_ not in doc.columns:
             doc = doc.with_columns(pl.lit(None, pl.Float64).alias(e_))
 
-    def igual(a, b, f=1.0):
+    def igual(a, b, f=1.0, tol=0.005):
         # 3ª prova do PR 117: diferença de cada espécie medida contra o total de ações (ON + PN) do maior dos dois, a 0,5% (Vale: 12 PN em bilhões não é mudança)
         tot = max(sum(max(a[e_] or 0.0, 0.0) for e_ in ("ON", "PN")), sum(max(b[e_] or 0.0, 0.0) * f for e_ in ("ON", "PN")))
         if tot <= 0:
             return True
-        return all(abs(max(a[e_] or 0.0, 0.0) - max(b[e_] or 0.0, 0.0) * f) <= 0.005 * tot for e_ in ("ON", "PN"))
+        return all(abs(max(a[e_] or 0.0, 0.0) - max(b[e_] or 0.0, 0.0) * f) <= tol * tot for e_ in ("ON", "PN"))
     td = __import__("datetime").timedelta
     reg, fora = [], []
     for (cid,), g in doc.sort("company_id", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao").group_by(["company_id"], maintain_order=True):
@@ -1762,6 +1770,15 @@ def fre_desmentidos(emit, kd, ev=None):
         # 04/2023, ITR de 06/2023 com a quantidade antiga). Evento que não explica o FRE não impede (025658: FRE com o número de antes do grupamento)
         evs = ([(r_["data_ex"], r_["especie"], r_["razao"]) for r_ in ev.filter(pl.col("company_id") == cid).iter_rows(named=True)
                 if r_["data_ex"] is not None and r_["razao"]] if ev is not None and ev.height else [])
+
+        def confirma(z_, f_):
+            """o ITR/DFP repete o FRE: na mesma escala, em escala de mil (N1) ou somada a própria tesouraria (balanço sem a tesouraria: 021350)"""
+            if any(igual(z_, f_, k) for k in (1.0, 1000.0, 0.001)):
+                return True
+            if (z_.get("T_ON") or 0.0) <= 0 and (z_.get("T_PN") or 0.0) <= 0:
+                return False
+            # soma a 0,01% do total (a soma do balanço sem tesouraria bate exata; 020524/99470: 4,9 mi de tesouraria perto de 5 mi de diferença por acaso)
+            return igual({e_: (z_[e_] or 0.0) + max(z_.get("T_" + e_) or 0.0, 0.0) for e_ in ("ON", "PN")}, f_, tol=0.0001)
 
         def explicado(f_, a_, d0, d1):
             fat = {e_: math.prod(r_ for (d_, es_, r_) in evs if es_ == e_ and d0 < d_ <= d1) for e_ in ("ON", "PN")}
@@ -1782,16 +1799,18 @@ def fre_desmentidos(emit, kd, ev=None):
                       and z["data_ref"] >= f["_aprov"]]
             seg = [z for z in seg_ap if z["data_ref"] >= f["data_pub"]]
             # 4ª prova do PR 117: a referência na entrega só é exigida para desmentir; balanço entre a aprovação e a entrega que repete o FRE confirma
-            if any(igual(z, f, k) for z in seg_ap if z["data_ref"] < f["data_pub"] for k in (1.0, 1000.0, 0.001)):
+            if any(confirma(z, f) for z in seg_ap if z["data_ref"] < f["data_pub"]):
                 continue
             p_ = ant[-1] if ant else None
             n_ = seg[0] if seg else None
             causa = None
             if p_ is not None and n_ is not None and explicado(f, p_, p_["data_ref"], n_["data_pub"]):
                 continue
-            if p_ is not None and n_ is not None and not igual(f, p_) and igual(n_, p_) and not any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001)):
+            ult_ = [y for y in ant if y["tipo_doc"] in ("ITR", "DFP")]
+            if p_ is not None and n_ is not None and not igual(f, p_) and igual(n_, p_) and not confirma(n_, f):
                 causa = "desmentido_pelo_itr_dfp_seguinte"
-            elif not (n_ is not None and any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001))):
+            elif not (n_ is not None and confirma(n_, f)) and not (ult_ and confirma(ult_[-1], f)):
+                # (A2 não vale quando o último ITR/DFP antes do FRE já confirma o número dele: 021350/90192, 021180/61427)
                 # revisão do PR 117 (A2): o FRE que repete, com a mesma aprovação, a quantidade de um FRE da companhia já desmentido por prova entregue antes
                 # dele fica fora desde a entrega, com a prova do anterior (020362: cada FRE novo traz de novo 54 mi); volta se o ITR/DFP seguinte o confirmar
                 ja = [(g_, pr_) for (g_, pr_) in des_cia if g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"]]
@@ -1875,7 +1894,7 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
     imp = (impossiveis_contra_fre(emit0.join(fre_fora, on=kd + ["especie"], how="anti"), ev, kd) if fre_fora is not None
            else pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String}))
     # marketdata (cartão de 20/12/2026 02:31 UTC): FRE desmentido pelo ITR/DFP seguinte, entre os documentos que não saíram acima
-    des = (fre_desmentidos(emit0.join(imp, on=kd + ["especie"], how="anti"), kd, ev) if _cm_b2.FRE_DESMENTIDO_PELO_SEGUINTE
+    des = (fre_desmentidos(emit0.join(imp, on=kd + ["especie"], how="anti"), kd, ev, itr.select(*kd, "especie", "tesouraria")) if _cm_b2.FRE_DESMENTIDO_PELO_SEGUINTE
            else pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String}))
     pre = pl.concat([emit.select(*kd, "especie").join(zt, on=kd, how="inner").with_columns(pl.lit("interna_composicao_total_zero").alias("_ev"), pl.lit(0).alias("_p")),
                      dup.with_columns(pl.lit("interna_classe_pn_duplicada").alias("_ev"), pl.lit(1).alias("_p")),
