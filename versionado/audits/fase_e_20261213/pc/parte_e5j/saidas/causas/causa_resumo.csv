@@ -1,0 +1,12 @@
+finalidade,causa,linhas,companhias,efeito_rs_bi,zero,ate_01,de_01_a_1,de_1_a_5,acima_5,sem_valor
+dezembro_formacao,mesma_referencia_outra_quantidade,46,33,2.72,0,31,4,3,0,8
+dezembro_formacao,referencia_mais_antiga,25,18,0.148,0,9,15,1,0,0
+dezembro_formacao,referencia_mais_recente,218,97,-2.707,1,112,60,35,9,1
+dezembro_formacao,sem_tesouraria_antes,22,22,-0.259,8,5,6,1,1,1
+dezembro_formacao,so_documento_ou_data,235,122,0.0,232,1,0,0,0,2
+mensal,mesma_referencia_outra_quantidade,973,92,46.565,0,764,72,34,5,98
+mensal,referencia_mais_antiga,109,6,0.221,0,3,102,4,0,0
+mensal,referencia_mais_recente,247,29,-2.323,0,232,0,15,0,0
+mensal,sem_tesouraria_antes,982,116,-109.091,221,276,195,232,37,21
+mensal,so_documento_ou_data,2426,156,0.0,2423,0,0,0,0,3
+mensal,travada_E5g,1503,94,-6.137,30,599,522,298,42,12

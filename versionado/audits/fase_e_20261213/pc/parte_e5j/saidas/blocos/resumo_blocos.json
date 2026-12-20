@@ -1,0 +1,1211 @@
+{
+ "rad": [
+  {
+   "cadeia_na_e5i": false,
+   "tipo": "bloco_repetido_igual",
+   "destino_e5j": "na_entrada",
+   "linhas": 28,
+   "companhias": "019100 020125 020346",
+   "mudou": 0
+  },
+  {
+   "cadeia_na_e5i": false,
+   "tipo": "classes_diferentes",
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes",
+   "linhas": 5,
+   "companhias": "004820",
+   "mudou": 0
+  },
+  {
+   "cadeia_na_e5i": false,
+   "tipo": "classes_diferentes",
+   "destino_e5j": "na_entrada",
+   "linhas": 214,
+   "companhias": "004820 009415 010880 011312 011320 011592 013986",
+   "mudou": 0
+  },
+  {
+   "cadeia_na_e5i": false,
+   "tipo": "mesma_classe_sem_cadeia",
+   "destino_e5j": "na_entrada",
+   "linhas": 19,
+   "companhias": "011312 021040",
+   "mudou": 0
+  },
+  {
+   "cadeia_na_e5i": true,
+   "tipo": "cadeia_na_ordem",
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes",
+   "linhas": 67,
+   "companhias": "009415 012793 017655 019100 020575",
+   "mudou": 65
+  },
+  {
+   "cadeia_na_e5i": true,
+   "tipo": "cadeia_na_ordem",
+   "destino_e5j": "na_entrada",
+   "linhas": 1,
+   "companhias": "012793",
+   "mudou": 1
+  },
+  {
+   "cadeia_na_e5i": true,
+   "tipo": "cadeia_na_ordem_inversa",
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes",
+   "linhas": 2,
+   "companhias": "020974",
+   "mudou": 0
+  }
+ ],
+ "rad_exemplos": [
+  {
+   "company_id": "BR_CVM_004820",
+   "doc_id": 2221,
+   "especie": "PN",
+   "data_ref": "2008-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 16595000.0 -> 0.0; cl 2: 209248.0 -> 0.0",
+   "e5i": 0.0,
+   "e5j": 0.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_004820",
+   "doc_id": 13086,
+   "especie": "PN",
+   "data_ref": "2008-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 16594413.0 -> 0.0; cl 2: 209248.0 -> 0.0",
+   "e5i": 0.0,
+   "e5j": 0.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_004820",
+   "doc_id": 8893,
+   "especie": "PN",
+   "data_ref": "2009-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 16595000.0 -> 0.0; cl 2: 209248.0 -> 0.0",
+   "e5i": 0.0,
+   "e5j": 0.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_009415",
+   "doc_id": 1352,
+   "especie": "PN",
+   "data_ref": "2007-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 5113.0 -> 5113.0; cl 2: 11077.0 -> 11077.0",
+   "e5i": 16190.0,
+   "e5j": 16190.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_009415",
+   "doc_id": 1352,
+   "especie": "PN",
+   "data_ref": "2009-12-31",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "cl 2: 11077.0 -> 11077.0; cl 1: 5113.0 -> 8052.0; cl 2: 11077.0 -> 11496.0",
+   "e5i": 30625.0,
+   "e5j": 19548.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_010880",
+   "doc_id": 29387,
+   "especie": "PN",
+   "data_ref": "2012-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 71400.0 -> 0.0; cl 2: 38700.0 -> 0.0",
+   "e5i": 0.0,
+   "e5j": 0.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_010880",
+   "doc_id": 38930,
+   "especie": "PN",
+   "data_ref": "2013-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 71400.0 -> 21400.0; cl 27: 38700.0 -> 5300.0",
+   "e5i": 26700.0,
+   "e5j": 26700.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_010880",
+   "doc_id": 47973,
+   "especie": "PN",
+   "data_ref": "2013-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 71400.0 -> 21400.0; cl 2: 38700.0 -> 5300.0",
+   "e5i": 26700.0,
+   "e5j": 26700.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011312",
+   "doc_id": 2077,
+   "especie": "PN",
+   "data_ref": "2007-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 13678100.0 -> 13678100.0; cl 2: 0.0 -> 0.0",
+   "e5i": 13678100.0,
+   "e5j": 13678100.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011312",
+   "doc_id": 2077,
+   "especie": "PN",
+   "data_ref": "2008-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 13678100.0 -> 13451400.0; cl 2: 0.0 -> 0.0",
+   "e5i": 13451400.0,
+   "e5j": 13451400.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011312",
+   "doc_id": 13976,
+   "especie": "PN",
+   "data_ref": "2008-12-31",
+   "tipo": "mesma_classe_sem_cadeia",
+   "blocos": "cl 0: 13678100.0 -> 13451400.0; cl 0: 0.0 -> 0.0",
+   "e5i": 13451400.0,
+   "e5j": 13451400.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011312",
+   "doc_id": 2077,
+   "especie": "PN",
+   "data_ref": "2009-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 13451400.0 -> 13231556.0; cl 2: 0.0 -> 0.0",
+   "e5i": 13231556.0,
+   "e5j": 13231556.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011312",
+   "doc_id": 13976,
+   "especie": "PN",
+   "data_ref": "2009-12-31",
+   "tipo": "mesma_classe_sem_cadeia",
+   "blocos": "cl 0: 13451400.0 -> 13231556.0; cl 0: 0.0 -> 0.0",
+   "e5i": 13231556.0,
+   "e5j": 13231556.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011312",
+   "doc_id": 8369,
+   "especie": "PN",
+   "data_ref": "2010-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 13231556.0 -> 13231556.0; cl 2: 0.0 -> 0.0",
+   "e5i": 13231556.0,
+   "e5j": 13231556.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011312",
+   "doc_id": 13976,
+   "especie": "PN",
+   "data_ref": "2010-12-31",
+   "tipo": "mesma_classe_sem_cadeia",
+   "blocos": "cl 0: 13231556.0 -> 13231556.0; cl 0: 0.0 -> 0.0",
+   "e5i": 13231556.0,
+   "e5j": 13231556.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011320",
+   "doc_id": 2037,
+   "especie": "PN",
+   "data_ref": "2007-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 2928905.0 -> 2928905.0; cl 2: 1100.0 -> 1100.0",
+   "e5i": 2930005.0,
+   "e5j": 2930005.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011320",
+   "doc_id": 2037,
+   "especie": "PN",
+   "data_ref": "2008-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 2928905.0 -> 223500.0; cl 2: 1100.0 -> 0.0",
+   "e5i": 223500.0,
+   "e5j": 223500.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011320",
+   "doc_id": 2037,
+   "especie": "PN",
+   "data_ref": "2009-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 223500.0 -> 223500.0; cl 2: 0.0 -> 0.0",
+   "e5i": 223500.0,
+   "e5j": 223500.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011592",
+   "doc_id": 39002,
+   "especie": "PN",
+   "data_ref": "2013-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 0.0 -> 981.0; cl 2: 484062.0 -> 28237626.0",
+   "e5i": 28238607.0,
+   "e5j": 28238607.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_011592",
+   "doc_id": 48310,
+   "especie": "PN",
+   "data_ref": "2014-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 98.0 -> 98.0; cl 2: 2823762.0 -> 2823762.0",
+   "e5i": 2823860.0,
+   "e5j": 2823860.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_012793",
+   "doc_id": 8999,
+   "especie": "ON",
+   "data_ref": "2010-12-31",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "cl 0: 0.0 -> 33371.0; cl 0: 33371.0 -> 342822.0",
+   "e5i": 376193.0,
+   "e5j": 342822.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_012793",
+   "doc_id": 25697,
+   "especie": "ON",
+   "data_ref": "2012-12-31",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "cl 0: 342822.0 -> 342823.0; cl 0: 342823.0 -> 342824.0",
+   "e5i": 685647.0,
+   "e5j": 342824.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_012793",
+   "doc_id": 35545,
+   "especie": "ON",
+   "data_ref": "2012-12-31",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "cl 0: 342822.0 -> 342823.0; cl 0: 342823.0 -> 342824.0",
+   "e5i": 685647.0,
+   "e5j": 342824.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "doc_id": 2344,
+   "especie": "PN",
+   "data_ref": "2008-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 2: 1358419.0 -> 1358419.0; cl 1: 0.0 -> 1009583.0",
+   "e5i": 2368002.0,
+   "e5j": 2368002.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "doc_id": 18310,
+   "especie": "PN",
+   "data_ref": "2009-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 1009583.0 -> 1009583.0; cl 2: 1358419.0 -> 1527759.0",
+   "e5i": 2537342.0,
+   "e5j": 2537342.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "doc_id": 9084,
+   "especie": "PN",
+   "data_ref": "2010-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 1009583.0 -> 2244986.0; cl 2: 1527759.0 -> 1909699.0",
+   "e5i": 4154685.0,
+   "e5j": 4154685.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "doc_id": 18310,
+   "especie": "PN",
+   "data_ref": "2011-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 2244986.0 -> 2244988.0; cl 2: 1909699.0 -> 1909699.0",
+   "e5i": 4154687.0,
+   "e5j": 4154687.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "doc_id": 18310,
+   "especie": "PN",
+   "data_ref": "2012-03-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 2: 1909699.0 -> 1909699.0; cl 1: 2244988.0 -> 2244988.0",
+   "e5i": 4154687.0,
+   "e5j": 4154687.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "doc_id": 28445,
+   "especie": "PN",
+   "data_ref": "2012-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 2244988.0 -> 8948388.0; cl 2: 1909699.0 -> 1909699.0",
+   "e5i": 10858087.0,
+   "e5j": 10858087.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "doc_id": 38557,
+   "especie": "PN",
+   "data_ref": "2013-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 8948388.0 -> 14244988.0; cl 2: 1909699.0 -> 1909699.0",
+   "e5i": 16154687.0,
+   "e5j": 16154687.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "doc_id": 48386,
+   "especie": "PN",
+   "data_ref": "2014-12-31",
+   "tipo": "classes_diferentes",
+   "blocos": "cl 1: 14244988.0 -> 12444988.0; cl 2: 1909699.0 -> 1909699.0",
+   "e5i": 14354687.0,
+   "e5j": 14354687.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_017655",
+   "doc_id": 8358,
+   "especie": "ON",
+   "data_ref": "2010-12-31",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "cl 0: 3070731.0 -> 3036149.0; cl 0: 3036149.0 -> 3020880.0",
+   "e5i": 6057029.0,
+   "e5j": 3020880.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_017655",
+   "doc_id": 8358,
+   "especie": "PN",
+   "data_ref": "2010-12-31",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "cl 1: 6475663.0 -> 6275726.0; cl 1: 6275726.0 -> 6166566.0",
+   "e5i": 12442292.0,
+   "e5j": 6166566.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "doc_id": 2284,
+   "especie": "ON",
+   "data_ref": "2007-12-31",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "cl 0: 0.0 -> 1750000.0; cl 0: 1750000.0 -> 3320400.0",
+   "e5i": 5070400.0,
+   "e5j": 3320400.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "doc_id": 2284,
+   "especie": "PN",
+   "data_ref": "2007-12-31",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "cl 0: 0.0 -> 0.0; cl 0: 0.0 -> 0.0",
+   "e5i": 0.0,
+   "e5j": 0.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_020125",
+   "doc_id": 38623,
+   "especie": "ON",
+   "data_ref": "2012-12-31",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "cl 0: 1298400.0 -> 0.0; cl 0: 1298400.0 -> 0.0",
+   "e5i": 0.0,
+   "e5j": 0.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_020346",
+   "doc_id": 2183,
+   "especie": "ON",
+   "data_ref": "2009-12-31",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "cl 0: 0.0 -> 0.0; cl 0: 0.0 -> 0.0",
+   "e5i": 0.0,
+   "e5j": 0.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_020575",
+   "doc_id": 31194,
+   "especie": "ON",
+   "data_ref": "2012-12-31",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "cl 0: 97186895.0 -> 97519995.0; cl 0: 97519995.0 -> 99089095.0",
+   "e5i": 196609090.0,
+   "e5j": 99089095.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_020974",
+   "doc_id": 1822,
+   "especie": "ON",
+   "data_ref": "2008-12-31",
+   "tipo": "cadeia_na_ordem_inversa",
+   "blocos": "cl 0: 783000.0 -> 2442000.0; cl 0: 0.0 -> 783000.0",
+   "e5i": 3225000.0,
+   "e5j": 3225000.0,
+   "destino_e5j": "leitura:fre_contraditorio_entre_versoes"
+  },
+  {
+   "company_id": "BR_CVM_021040",
+   "doc_id": 2105,
+   "especie": "ON",
+   "data_ref": "2008-12-31",
+   "tipo": "mesma_classe_sem_cadeia",
+   "blocos": "cl 0: 6000.0 -> 5995.0; cl 0: 1197.0 -> 901797.0",
+   "e5i": 907792.0,
+   "e5j": 907792.0,
+   "destino_e5j": "na_entrada"
+  },
+  {
+   "company_id": "BR_CVM_021040",
+   "doc_id": 9433,
+   "especie": "ON",
+   "data_ref": "2008-12-31",
+   "tipo": "mesma_classe_sem_cadeia",
+   "blocos": "cl 0: 1197.0 -> 901797.0; cl 0: 6000.0 -> 5995.0",
+   "e5i": 907792.0,
+   "e5j": 907792.0,
+   "destino_e5j": "na_entrada"
+  }
+ ],
+ "dados_abertos": [
+  {
+   "tipo": "bloco_repetido_igual",
+   "linhas": 15,
+   "companhias": "004537 011592 017639 019100 019836 020125 020346 022519 023574 024910"
+  },
+  {
+   "tipo": "cadeia_na_ordem",
+   "linhas": 11,
+   "companhias": "009415 012793 017655 019100 020575 022799"
+  },
+  {
+   "tipo": "classes_diferentes",
+   "linhas": 69,
+   "companhias": "004820 009415 010880 011312 011320 011592 013986 015253"
+  },
+  {
+   "tipo": "mesma_classe_sem_cadeia",
+   "linhas": 3,
+   "companhias": "019836 021040"
+  }
+ ],
+ "dados_abertos_casos": [
+  {
+   "company_id": "BR_CVM_004537",
+   "especie": "PN",
+   "ref": "2012-12-31",
+   "ano_fre": 2015,
+   "doc_id": "55146",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Preferencial/None/None: 0.0 -> 0.0; Preferencial/None/None: 0.0 -> 0.0",
+   "soma_usada": 0.0
+  },
+  {
+   "company_id": "BR_CVM_004537",
+   "especie": "ON",
+   "ref": "2012-12-31",
+   "ano_fre": 2015,
+   "doc_id": "55146",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 0.0 -> 0.0; Ordinária/None/None: 0.0 -> 0.0",
+   "soma_usada": 0.0
+  },
+  {
+   "company_id": "BR_CVM_011592",
+   "especie": "PN",
+   "ref": "2014-12-31",
+   "ano_fre": 2016,
+   "doc_id": "64971",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0",
+   "soma_usada": 5647720.0
+  },
+  {
+   "company_id": "BR_CVM_011592",
+   "especie": "PN",
+   "ref": "2015-12-31",
+   "ano_fre": 2016,
+   "doc_id": "64971",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0; Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe A/None: 98.0 -> 98.0",
+   "soma_usada": 5647720.0
+  },
+  {
+   "company_id": "BR_CVM_017639",
+   "especie": "ON",
+   "ref": "2014-12-31",
+   "ano_fre": 2016,
+   "doc_id": "64586",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 795888.0 -> 795888.0; Ordinária/None/None: 795888.0 -> 795888.0",
+   "soma_usada": 1591776.0
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "especie": "PN",
+   "ref": "2007-12-31",
+   "ano_fre": 2010,
+   "doc_id": "7683",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Preferencial/None/None: 0.0 -> 0.0; Preferencial/None/None: 0.0 -> 0.0",
+   "soma_usada": 0.0
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "especie": "PN",
+   "ref": "2008-12-31",
+   "ano_fre": 2011,
+   "doc_id": "16660",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Preferencial/None/None: 0.0 -> 0.0; Preferencial/None/None: 0.0 -> 0.0",
+   "soma_usada": 0.0
+  },
+  {
+   "company_id": "BR_CVM_019836",
+   "especie": "ON",
+   "ref": "2012-03-31",
+   "ano_fre": 2013,
+   "doc_id": "31180",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 934539.0 -> 2907039.0; Ordinária/None/None: 934539.0 -> 2907039.0",
+   "soma_usada": 5814078.0
+  },
+  {
+   "company_id": "BR_CVM_020125",
+   "especie": "ON",
+   "ref": "2012-12-31",
+   "ano_fre": 2014,
+   "doc_id": "47673",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 1298400.0 -> 0.0; Ordinária/None/None: 1298400.0 -> 0.0",
+   "soma_usada": 0.0
+  },
+  {
+   "company_id": "BR_CVM_020346",
+   "especie": "ON",
+   "ref": "2009-12-31",
+   "ano_fre": 2010,
+   "doc_id": "3615",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 0.0 -> 0.0; Ordinária/None/None: 0.0 -> 0.0",
+   "soma_usada": 0.0
+  },
+  {
+   "company_id": "BR_CVM_020346",
+   "especie": "ON",
+   "ref": "2009-12-31",
+   "ano_fre": 2011,
+   "doc_id": "18032",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 0.0 -> 0.0; Ordinária/None/None: 0.0 -> 0.0",
+   "soma_usada": 0.0
+  },
+  {
+   "company_id": "BR_CVM_022519",
+   "especie": "ON",
+   "ref": "2018-12-31",
+   "ano_fre": 2021,
+   "doc_id": "115591",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 1207800.0 -> 1207800.0; Ordinária/None/None: 1207800.0 -> 1207800.0",
+   "soma_usada": 2415600.0
+  },
+  {
+   "company_id": "BR_CVM_023574",
+   "especie": "ON",
+   "ref": "2019-12-31",
+   "ano_fre": 2021,
+   "doc_id": "115108",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 8459400.0 -> 6791500.0; Ordinária/None/None: 8459400.0 -> 6791500.0",
+   "soma_usada": 13583000.0
+  },
+  {
+   "company_id": "BR_CVM_024910",
+   "especie": "ON",
+   "ref": "2018-12-31",
+   "ano_fre": 2020,
+   "doc_id": "103756",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 100.0 -> 1855682.0; Ordinária/None/None: 100.0 -> 1855682.0",
+   "soma_usada": 3711364.0
+  },
+  {
+   "company_id": "BR_CVM_024910",
+   "especie": "ON",
+   "ref": "2018-12-31",
+   "ano_fre": 2021,
+   "doc_id": "115548",
+   "tipo": "bloco_repetido_igual",
+   "blocos": "Ordinária/None/None: 100.0 -> 1855682.0; Ordinária/None/None: 100.0 -> 1855682.0",
+   "soma_usada": 3711364.0
+  },
+  {
+   "company_id": "BR_CVM_009415",
+   "especie": "PN",
+   "ref": "2009-12-31",
+   "ano_fre": 2010,
+   "doc_id": "4318",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Preferencial/Preferencial Classe B/None: 11077.0 -> 11077.0; Preferencial/Preferencial Classe A/None: 5113.0 -> 8052.0; Preferencial/Preferencial Classe B/None: 11077.0 -> 11496.0",
+   "soma_usada": 30625.0
+  },
+  {
+   "company_id": "BR_CVM_009415",
+   "especie": "PN",
+   "ref": "2010-12-31",
+   "ano_fre": 2011,
+   "doc_id": "13280",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Preferencial/Preferencial Classe B/None: 11077.0 -> 11077.0; Preferencial/Preferencial Classe A/None: 5113.0 -> 8052.0; Preferencial/Preferencial Classe B/None: 11077.0 -> 11496.0",
+   "soma_usada": 30625.0
+  },
+  {
+   "company_id": "BR_CVM_009415",
+   "especie": "PN",
+   "ref": "2010-12-31",
+   "ano_fre": 2012,
+   "doc_id": "27234",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Preferencial/Preferencial Classe B/None: 11077.0 -> 11077.0; Preferencial/Preferencial Classe A/None: 5113.0 -> 8052.0; Preferencial/Preferencial Classe B/None: 11077.0 -> 11496.0",
+   "soma_usada": 30625.0
+  },
+  {
+   "company_id": "BR_CVM_012793",
+   "especie": "ON",
+   "ref": "2010-12-31",
+   "ano_fre": 2011,
+   "doc_id": "14865",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Ordinária/None/None: 0.0 -> 33371.0; Ordinária/None/None: 33371.0 -> 342822.0",
+   "soma_usada": 376193.0
+  },
+  {
+   "company_id": "BR_CVM_012793",
+   "especie": "ON",
+   "ref": "2012-12-31",
+   "ano_fre": 2013,
+   "doc_id": "33363",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Ordinária/None/None: 342822.0 -> 342823.0; Ordinária/None/None: 342823.0 -> 342824.0",
+   "soma_usada": 685647.0
+  },
+  {
+   "company_id": "BR_CVM_017655",
+   "especie": "ON",
+   "ref": "2010-12-31",
+   "ano_fre": 2011,
+   "doc_id": "15193",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Ordinária/None/None: 3070731.0 -> 3036149.0; Ordinária/None/None: 3036149.0 -> 3020880.0",
+   "soma_usada": 6057029.0
+  },
+  {
+   "company_id": "BR_CVM_017655",
+   "especie": "PN",
+   "ref": "2010-12-31",
+   "ano_fre": 2011,
+   "doc_id": "15193",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Preferencial/Preferencial Classe A/None: 6475663.0 -> 6275726.0; Preferencial/Preferencial Classe A/None: 6275726.0 -> 6166566.0",
+   "soma_usada": 12442292.0
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "especie": "ON",
+   "ref": "2007-12-31",
+   "ano_fre": 2010,
+   "doc_id": "7683",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Ordinária/None/None: 0.0 -> 1750000.0; Ordinária/None/None: 1750000.0 -> 3320400.0",
+   "soma_usada": 5070400.0
+  },
+  {
+   "company_id": "BR_CVM_019100",
+   "especie": "ON",
+   "ref": "2008-12-31",
+   "ano_fre": 2011,
+   "doc_id": "16660",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Ordinária/None/None: 0.0 -> 1750000.0; Ordinária/None/None: 1750000.0 -> 3320400.0",
+   "soma_usada": 5070400.0
+  },
+  {
+   "company_id": "BR_CVM_020575",
+   "especie": "ON",
+   "ref": "2012-12-31",
+   "ano_fre": 2013,
+   "doc_id": "36722",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Ordinária/None/None: 97186895.0 -> 97519995.0; Ordinária/None/None: 97519995.0 -> 99089095.0",
+   "soma_usada": 196609090.0
+  },
+  {
+   "company_id": "BR_CVM_022799",
+   "especie": "ON",
+   "ref": "2019-12-31",
+   "ano_fre": 2022,
+   "doc_id": "126512",
+   "tipo": "cadeia_na_ordem",
+   "blocos": "Ordinária/None/None: 269640.0 -> 0.0; Ordinária/None/None: 0.0 -> 133468.0",
+   "soma_usada": 133468.0
+  },
+  {
+   "company_id": "BR_CVM_019836",
+   "especie": "ON",
+   "ref": "2011-03-31",
+   "ano_fre": 2013,
+   "doc_id": "31180",
+   "tipo": "mesma_classe_sem_cadeia",
+   "blocos": "Ordinária/None/None: 934539.0 -> 934539.0; Ordinária/None/None: 343139.0 -> 934539.0",
+   "soma_usada": 1869078.0
+  },
+  {
+   "company_id": "BR_CVM_021040",
+   "especie": "ON",
+   "ref": "2008-12-31",
+   "ano_fre": 2010,
+   "doc_id": "7560",
+   "tipo": "mesma_classe_sem_cadeia",
+   "blocos": "Ordinária/None/None: 6000.0 -> 5995.0; Ordinária/None/None: 1197.0 -> 901797.0",
+   "soma_usada": 907792.0
+  },
+  {
+   "company_id": "BR_CVM_021040",
+   "especie": "ON",
+   "ref": "2008-12-31",
+   "ano_fre": 2011,
+   "doc_id": "17321",
+   "tipo": "mesma_classe_sem_cadeia",
+   "blocos": "Ordinária/None/None: 1197.0 -> 901797.0; Ordinária/None/None: 6000.0 -> 5995.0",
+   "soma_usada": 907792.0
+  }
+ ],
+ "dados_abertos_alcance": [
+  {
+   "tabela": "e5i",
+   "company_id": "BR_CVM_009415",
+   "classe": "PN",
+   "finalidade": "dezembro_formacao",
+   "tipo": "cadeia_na_ordem",
+   "linhas": 7,
+   "de": "2012-12",
+   "ate": "2018-12",
+   "tes": 30625.0,
+   "emitidas": 114095.0
+  },
+  {
+   "tabela": "e5i",
+   "company_id": "BR_CVM_009415",
+   "classe": "PN",
+   "finalidade": "mensal",
+   "tipo": "cadeia_na_ordem",
+   "linhas": 85,
+   "de": "2011-12",
+   "ate": "2020-04",
+   "tes": 30625.0,
+   "emitidas": 114095.0
+  },
+  {
+   "tabela": "e5i",
+   "company_id": "BR_CVM_020346",
+   "classe": "ON",
+   "finalidade": "dezembro_formacao",
+   "tipo": "bloco_repetido_igual",
+   "linhas": 1,
+   "de": "2010-12",
+   "ate": "2010-12",
+   "tes": 0.0,
+   "emitidas": 36300000.0
+  },
+  {
+   "tabela": "e5i",
+   "company_id": "BR_CVM_020346",
+   "classe": "ON",
+   "finalidade": "mensal",
+   "tipo": "bloco_repetido_igual",
+   "linhas": 10,
+   "de": "2010-11",
+   "ate": "2011-08",
+   "tes": 0.0,
+   "emitidas": 36300000.0
+  },
+  {
+   "tabela": "e5j",
+   "company_id": "BR_CVM_020346",
+   "classe": "ON",
+   "finalidade": "dezembro_formacao",
+   "tipo": "bloco_repetido_igual",
+   "linhas": 1,
+   "de": "2010-12",
+   "ate": "2010-12",
+   "tes": 0.0,
+   "emitidas": 36300000.0
+  },
+  {
+   "tabela": "e5j",
+   "company_id": "BR_CVM_020346",
+   "classe": "ON",
+   "finalidade": "mensal",
+   "tipo": "bloco_repetido_igual",
+   "linhas": 10,
+   "de": "2010-11",
+   "ate": "2011-08",
+   "tes": 0.0,
+   "emitidas": 36300000.0
+  },
+  {
+   "tabela": "r3",
+   "company_id": "BR_CVM_009415",
+   "classe": "PN",
+   "finalidade": "mensal",
+   "tipo": "cadeia_na_ordem",
+   "linhas": 101,
+   "de": "2011-12",
+   "ate": "2020-04",
+   "tes": 30625.0,
+   "emitidas": 114095.0
+  },
+  {
+   "tabela": "r3",
+   "company_id": "BR_CVM_009415",
+   "classe": "PN",
+   "finalidade": "dezembro_formacao",
+   "tipo": "cadeia_na_ordem",
+   "linhas": 8,
+   "de": "2011-12",
+   "ate": "2018-12",
+   "tes": 30625.0,
+   "emitidas": 114095.0
+  },
+  {
+   "tabela": "r3",
+   "company_id": "BR_CVM_020346",
+   "classe": "ON",
+   "finalidade": "dezembro_formacao",
+   "tipo": "bloco_repetido_igual",
+   "linhas": 1,
+   "de": "2010-12",
+   "ate": "2010-12",
+   "tes": 0.0,
+   "emitidas": 36300000.0
+  },
+  {
+   "tabela": "r3",
+   "company_id": "BR_CVM_020346",
+   "classe": "ON",
+   "finalidade": "mensal",
+   "tipo": "bloco_repetido_igual",
+   "linhas": 11,
+   "de": "2010-11",
+   "ate": "2011-09",
+   "tes": 0.0,
+   "emitidas": 36300000.0
+  }
+ ],
+ "dados_abertos_sem_especie": {
+  "linhas": 66,
+  "com_saldo": 46,
+  "companhias": 18,
+  "valores": [
+   null
+  ]
+ },
+ "casos": [
+  {
+   "company_id": "BR_CVM_005312",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 8,
+   "e5j_igual_a_r3": 8,
+   "e5j_igual_a_e5i": 7,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_005312",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 96,
+   "e5j_igual_a_r3": 96,
+   "e5j_igual_a_e5i": 96,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_006173",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 5,
+   "e5j_igual_a_r3": 4,
+   "e5j_igual_a_e5i": 4,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_006173",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 47,
+   "e5j_igual_a_r3": 35,
+   "e5j_igual_a_e5i": 45,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_012653",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 2,
+   "e5j_igual_a_r3": 1,
+   "e5j_igual_a_e5i": 2,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_012653",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 32,
+   "e5j_igual_a_r3": 18,
+   "e5j_igual_a_e5i": 30,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_012793",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 6,
+   "e5j_igual_a_r3": 5,
+   "e5j_igual_a_e5i": 4,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_012793",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 14,
+   "e5j_igual_a_r3": 13,
+   "e5j_igual_a_e5i": 10,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_014460",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 3,
+   "e5j_igual_a_r3": 1,
+   "e5j_igual_a_e5i": 2,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_014460",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 52,
+   "e5j_igual_a_r3": 3,
+   "e5j_igual_a_e5i": 49,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_017655",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 1,
+   "e5j_igual_a_r3": 1,
+   "e5j_igual_a_e5i": 0,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_017655",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 13,
+   "e5j_igual_a_r3": 5,
+   "e5j_igual_a_e5i": 8,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_020575",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 4,
+   "e5j_igual_a_r3": 3,
+   "e5j_igual_a_e5i": 3,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_020575",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 41,
+   "e5j_igual_a_r3": 29,
+   "e5j_igual_a_e5i": 35,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_020788",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 8,
+   "e5j_igual_a_r3": 2,
+   "e5j_igual_a_e5i": 7,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_020788",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 98,
+   "e5j_igual_a_r3": 31,
+   "e5j_igual_a_e5i": 98,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_020974",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 2,
+   "e5j_igual_a_r3": 2,
+   "e5j_igual_a_e5i": 2,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_020974",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 19,
+   "e5j_igual_a_r3": 13,
+   "e5j_igual_a_e5i": 16,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_021350",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 1,
+   "e5j_igual_a_r3": 1,
+   "e5j_igual_a_e5i": 1,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_021350",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 17,
+   "e5j_igual_a_r3": 17,
+   "e5j_igual_a_e5i": 14,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_021393",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 9,
+   "e5j_igual_a_r3": 1,
+   "e5j_igual_a_e5i": 0,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_021393",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 108,
+   "e5j_igual_a_r3": 11,
+   "e5j_igual_a_e5i": 0,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_022551",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 4,
+   "e5j_igual_a_r3": 2,
+   "e5j_igual_a_e5i": 3,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_022551",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 42,
+   "e5j_igual_a_r3": 18,
+   "e5j_igual_a_e5i": 42,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_024112",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 1,
+   "e5j_igual_a_r3": 0,
+   "e5j_igual_a_e5i": 1,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_024112",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 7,
+   "e5j_igual_a_r3": 4,
+   "e5j_igual_a_e5i": 4,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_025275",
+   "finalidade": "dezembro_formacao",
+   "linhas_que_mudam_na_e5i_ou_e5j": 1,
+   "e5j_igual_a_r3": 0,
+   "e5j_igual_a_e5i": 0,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  },
+  {
+   "company_id": "BR_CVM_025275",
+   "finalidade": "mensal",
+   "linhas_que_mudam_na_e5i_ou_e5j": 3,
+   "e5j_igual_a_r3": 3,
+   "e5j_igual_a_e5i": 0,
+   "nulos_e5j": 0,
+   "zeros_e5j": 0
+  }
+ ]
+}

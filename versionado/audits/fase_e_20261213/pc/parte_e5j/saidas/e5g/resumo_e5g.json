@@ -1,0 +1,219 @@
+{
+ "v15_3": {
+  "linhas_mensais": 59650,
+  "classes_checadas": 27137,
+  "classes_inverso_checadas": 59821,
+  "posicoes_copia_on_pn_descartadas": 5,
+  "escala_composicao_documentos": {
+   "1": 2941,
+   "1000": 1470
+  },
+  "escala_composicao_posicoes_herdadas": 1500271,
+  "e5f_linhas_travadas": 1574,
+  "e5f_linhas_que_caem_com_os_ajustes": 102,
+  "ajustada_linhas_travadas": 1472,
+  "ajustada_companhias": 99,
+  "ajustada_linhas_novas (não travavam na E5f)": 0,
+  "ajustada_faixas_efeito": {
+   "1-5%": 270,
+   "<0,1%": 533,
+   "0,1-1%": 563,
+   "sem_efeito_calculado": 46,
+   ">5%": 60
+  },
+  "ajustada_companhias_acima_de_5pct": 9,
+  "ajustada_linhas_por_ano": {
+   "2011": 155,
+   "2012": 159,
+   "2013": 130,
+   "2014": 122,
+   "2015": 189,
+   "2016": 126,
+   "2017": 158,
+   "2018": 179,
+   "2019": 181,
+   "2020": 58,
+   "2026": 15
+  },
+  "ajustada_fonte_da_posicao": {
+   "movimentacao_rad": 1583,
+   "composicao": 17
+  },
+  "ajustada_classes_com_fator_diferente_de_1": 130,
+  "classes_que_travam_so_por_versao_superada_da_posicao": 36,
+  "classes_que_travam_so_numa_hipotese_de_base": {
+   "so_base_da_data": 13,
+   "so_base_da_entrega": 72
+  },
+  "ajustada_linhas_ja_no_registro": 66,
+  "t2_linhas_com_tesouraria_trocada": 1472,
+  "t2_companhias": 99,
+  "t2_faixas_efeito": {
+   "1-5%": 270,
+   "<0,1%": 579,
+   "0,1-1%": 563,
+   ">5%": 60
+  },
+  "t2_efeito_agregado_reais": -2912438201.246086,
+  "t2_me_documental_das_linhas_reais": 6438234512466.296,
+  "t2_efeito_medio_pct_absoluto": 1.2512532425337728,
+  "t2_linhas_ja_no_registro": 66,
+  "consistencia_fatores_composicao": {
+   "comparadas": 13278,
+   "iguais_com_fator": 8827,
+   "iguais_sem_fator": 8659,
+   "iguais_com_fator_e_escala_1000": 4413
+  }
+ },
+ "v2_24_bruta": {
+  "linhas_mensais": 59971,
+  "classes_checadas": 27318,
+  "classes_inverso_checadas": 60280,
+  "posicoes_copia_on_pn_descartadas": 5,
+  "escala_composicao_documentos": {
+   "1": 3071,
+   "1000": 1518
+  },
+  "escala_composicao_posicoes_herdadas": 1487802,
+  "e5f_linhas_travadas": 1560,
+  "e5f_linhas_que_caem_com_os_ajustes": 100,
+  "ajustada_linhas_travadas": 1460,
+  "ajustada_companhias": 95,
+  "ajustada_linhas_novas (não travavam na E5f)": 0,
+  "ajustada_faixas_efeito": {
+   "<0,1%": 568,
+   "0,1-1%": 507,
+   ">5%": 60,
+   "1-5%": 267,
+   "sem_efeito_calculado": 58
+  },
+  "ajustada_companhias_acima_de_5pct": 9,
+  "ajustada_linhas_por_ano": {
+   "2011": 155,
+   "2012": 159,
+   "2013": 130,
+   "2014": 122,
+   "2015": 189,
+   "2016": 126,
+   "2017": 158,
+   "2018": 179,
+   "2019": 181,
+   "2020": 58,
+   "2026": 3
+  },
+  "ajustada_fonte_da_posicao": {
+   "movimentacao_rad": 1583,
+   "composicao": 3
+  },
+  "ajustada_classes_com_fator_diferente_de_1": 130,
+  "classes_que_travam_so_por_versao_superada_da_posicao": 36,
+  "classes_que_travam_so_numa_hipotese_de_base": {
+   "so_base_da_data": 13,
+   "so_base_da_entrega": 72
+  },
+  "ajustada_linhas_ja_no_registro": 66,
+  "t2_linhas_com_tesouraria_trocada": 1460,
+  "t2_companhias": 95,
+  "t2_faixas_efeito": {
+   "<0,1%": 626,
+   "0,1-1%": 507,
+   ">5%": 60,
+   "1-5%": 267
+  },
+  "t2_efeito_agregado_reais": -6220039250.466085,
+  "t2_me_documental_das_linhas_reais": 7866739636212.102,
+  "t2_efeito_medio_pct_absoluto": 1.2427184459492018,
+  "t2_linhas_ja_no_registro": 66,
+  "consistencia_fatores_composicao": {
+   "comparadas": 13463,
+   "iguais_com_fator": 8963,
+   "iguais_sem_fator": 8794,
+   "iguais_com_fator_e_escala_1000": 4462
+  }
+ },
+ "v2_25": {
+  "linhas_mensais": 59971,
+  "classes_checadas": 28363,
+  "classes_inverso_checadas": 60454,
+  "posicoes_copia_on_pn_descartadas": 5,
+  "escala_composicao_documentos": {
+   "1": 3049,
+   "1000": 1522
+  },
+  "escala_composicao_posicoes_herdadas": 1497115,
+  "e5f_linhas_travadas": 185,
+  "e5f_linhas_que_caem_com_os_ajustes": 29,
+  "ajustada_linhas_travadas": 156,
+  "ajustada_companhias": 13,
+  "ajustada_linhas_novas (não travavam na E5f)": 0,
+  "ajustada_faixas_efeito": {
+   "sem_efeito_calculado": 104,
+   "1-5%": 14,
+   "<0,1%": 6,
+   ">5%": 13,
+   "0,1-1%": 19
+  },
+  "ajustada_companhias_acima_de_5pct": 5,
+  "ajustada_linhas_por_ano": {
+   "2010": 5,
+   "2011": 25,
+   "2012": 19,
+   "2013": 15,
+   "2014": 14,
+   "2015": 12,
+   "2016": 14,
+   "2017": 12,
+   "2018": 17,
+   "2019": 15,
+   "2020": 4,
+   "2021": 1,
+   "2026": 3
+  },
+  "ajustada_fonte_da_posicao": {
+   "composicao": 4,
+   "movimentacao_rad": 154
+  },
+  "ajustada_classes_com_fator_diferente_de_1": 2,
+  "classes_que_travam_so_por_versao_superada_da_posicao": 30,
+  "classes_que_travam_so_numa_hipotese_de_base": {
+   "so_base_da_data": 11,
+   "so_base_da_entrega": 4
+  },
+  "ajustada_linhas_ja_no_registro": 0,
+  "t2_linhas_com_tesouraria_trocada": 156,
+  "t2_companhias": 13,
+  "t2_faixas_efeito": {
+   "0,1-1%": 19,
+   "<0,1%": 110,
+   ">5%": 13,
+   "1-5%": 14
+  },
+  "t2_efeito_agregado_reais": -6500009167.847754,
+  "t2_me_documental_das_linhas_reais": 260786672508.66754,
+  "t2_efeito_medio_pct_absoluto": 41.204262588968376,
+  "t2_linhas_ja_no_registro": 0,
+  "consistencia_fatores_composicao": {
+   "comparadas": 13329,
+   "iguais_com_fator": 8852,
+   "iguais_sem_fator": 8690,
+   "iguais_com_fator_e_escala_1000": 4439
+  }
+ },
+ "v2_25_contra_v2_24": {
+  "travadas_2_24": 1460,
+  "resolvidas_na_2_25 (mês presente)": 1429,
+  "ausentes_da_2_25": 0,
+  "novas_na_2_25": 125
+ },
+ "codigo": "330aabc0",
+ "fatores": {
+  "v15_3": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\variantes\\contemporanea\\dados\\eventos_composicao.parquet",
+  "v2_24_bruta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\variantes\\contemporanea\\dados\\eventos_composicao.parquet",
+  "v2_25": "C:\\motor_execucoes\\ff3_pacote_v2_25_e5j\\dados\\eventos_composicao.parquet"
+ },
+ "regra": {
+  "version": "tesouraria_prova_20261215",
+  "limite_posicao_superada": 0.005
+ },
+ "tempo_s": 64.6
+}

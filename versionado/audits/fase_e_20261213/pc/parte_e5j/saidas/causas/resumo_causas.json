@@ -1,0 +1,256 @@
+{
+ "linhas_por_causa": [
+  {
+   "finalidade": "dezembro_formacao",
+   "causa": "mesma_referencia_outra_quantidade",
+   "linhas": 46,
+   "companhias": 33,
+   "efeito_rs_bi": 2.72,
+   "zero": 0,
+   "ate_01": 31,
+   "de_01_a_1": 4,
+   "de_1_a_5": 3,
+   "acima_5": 0,
+   "sem_valor": 8
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa": "referencia_mais_antiga",
+   "linhas": 25,
+   "companhias": 18,
+   "efeito_rs_bi": 0.148,
+   "zero": 0,
+   "ate_01": 9,
+   "de_01_a_1": 15,
+   "de_1_a_5": 1,
+   "acima_5": 0,
+   "sem_valor": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa": "referencia_mais_recente",
+   "linhas": 218,
+   "companhias": 97,
+   "efeito_rs_bi": -2.707,
+   "zero": 1,
+   "ate_01": 112,
+   "de_01_a_1": 60,
+   "de_1_a_5": 35,
+   "acima_5": 9,
+   "sem_valor": 1
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa": "sem_tesouraria_antes",
+   "linhas": 22,
+   "companhias": 22,
+   "efeito_rs_bi": -0.259,
+   "zero": 8,
+   "ate_01": 5,
+   "de_01_a_1": 6,
+   "de_1_a_5": 1,
+   "acima_5": 1,
+   "sem_valor": 1
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa": "so_documento_ou_data",
+   "linhas": 235,
+   "companhias": 122,
+   "efeito_rs_bi": 0.0,
+   "zero": 232,
+   "ate_01": 1,
+   "de_01_a_1": 0,
+   "de_1_a_5": 0,
+   "acima_5": 0,
+   "sem_valor": 2
+  },
+  {
+   "finalidade": "mensal",
+   "causa": "mesma_referencia_outra_quantidade",
+   "linhas": 973,
+   "companhias": 92,
+   "efeito_rs_bi": 46.565,
+   "zero": 0,
+   "ate_01": 764,
+   "de_01_a_1": 72,
+   "de_1_a_5": 34,
+   "acima_5": 5,
+   "sem_valor": 98
+  },
+  {
+   "finalidade": "mensal",
+   "causa": "referencia_mais_antiga",
+   "linhas": 109,
+   "companhias": 6,
+   "efeito_rs_bi": 0.221,
+   "zero": 0,
+   "ate_01": 3,
+   "de_01_a_1": 102,
+   "de_1_a_5": 4,
+   "acima_5": 0,
+   "sem_valor": 0
+  },
+  {
+   "finalidade": "mensal",
+   "causa": "referencia_mais_recente",
+   "linhas": 247,
+   "companhias": 29,
+   "efeito_rs_bi": -2.323,
+   "zero": 0,
+   "ate_01": 232,
+   "de_01_a_1": 0,
+   "de_1_a_5": 15,
+   "acima_5": 0,
+   "sem_valor": 0
+  },
+  {
+   "finalidade": "mensal",
+   "causa": "sem_tesouraria_antes",
+   "linhas": 982,
+   "companhias": 116,
+   "efeito_rs_bi": -109.091,
+   "zero": 221,
+   "ate_01": 276,
+   "de_01_a_1": 195,
+   "de_1_a_5": 232,
+   "acima_5": 37,
+   "sem_valor": 21
+  },
+  {
+   "finalidade": "mensal",
+   "causa": "so_documento_ou_data",
+   "linhas": 2426,
+   "companhias": 156,
+   "efeito_rs_bi": 0.0,
+   "zero": 2423,
+   "ate_01": 0,
+   "de_01_a_1": 0,
+   "de_1_a_5": 0,
+   "acima_5": 0,
+   "sem_valor": 3
+  },
+  {
+   "finalidade": "mensal",
+   "causa": "travada_E5g",
+   "linhas": 1503,
+   "companhias": 94,
+   "efeito_rs_bi": -6.137,
+   "zero": 30,
+   "ate_01": 599,
+   "de_01_a_1": 522,
+   "de_1_a_5": 298,
+   "acima_5": 42,
+   "sem_valor": 12
+  }
+ ],
+ "mensal_total_rs_bi": -70.76573491719697,
+ "travadas_na_r3": 1518,
+ "travadas_com_linha_mudada": 1503,
+ "travadas_efeito_cadeia_rs_bi": -6.137021193642384,
+ "travadas_efeito_previsto_e5g_rs_bi": -6.915176602896087,
+ "travadas_diferenca_por_companhia_rs_bi": [
+  {
+   "company_id": "BR_CVM_004170",
+   "dif": -4.743886367083643
+  },
+  {
+   "company_id": "BR_CVM_020575",
+   "dif": 0.70153104
+  },
+  {
+   "company_id": "BR_CVM_014320",
+   "dif": -0.48121475645628775
+  },
+  {
+   "company_id": "BR_CVM_020265",
+   "dif": 0.31618365627
+  },
+  {
+   "company_id": "BR_CVM_019909",
+   "dif": -0.12907386622000233
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "dif": -0.12032468418715764
+  },
+  {
+   "company_id": "BR_CVM_003980",
+   "dif": -0.06956510724000796
+  },
+  {
+   "company_id": "BR_CVM_020125",
+   "dif": 0.04613647999999855
+  }
+ ],
+ "travadas_classes_sem_preco_na_e5g": 124,
+ "fora_da_tesouraria": [
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_004170",
+   "len": 1
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_004170",
+   "len": 16
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_014664",
+   "len": 2
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_014664",
+   "len": 18
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_021393",
+   "len": 8
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021393",
+   "len": 96
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_025003",
+   "len": 1
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_025275",
+   "len": 1
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_025399",
+   "len": 2
+  }
+ ],
+ "mesmo_saldo_nas_duas_classes": [],
+ "tes_acima_30pct_nova": [
+  {
+   "company_id": "BR_CVM_020028",
+   "finalidade": "mensal",
+   "len": 6,
+   "de": "2010-11",
+   "ate": "2011-04"
+  },
+  {
+   "company_id": "BR_CVM_022365",
+   "finalidade": "dezembro_formacao",
+   "len": 1,
+   "de": "2012-12",
+   "ate": "2012-12"
+  }
+ ],
+ "serie_v2": {
+  "linhas": 3449,
+  "aproxima": 2765,
+  "afasta": 683
+ }
+}

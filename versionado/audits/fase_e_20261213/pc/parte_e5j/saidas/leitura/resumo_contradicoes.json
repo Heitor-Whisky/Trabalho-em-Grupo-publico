@@ -1,0 +1,203 @@
+{
+ "grupos": [
+  {
+   "caso": "evento_de_acoes",
+   "grupos": 14,
+   "companhias": 4,
+   "quais": "018465 019909 020710 020982"
+  },
+  {
+   "caso": "quantidade_diferente",
+   "grupos": 51,
+   "companhias": 36,
+   "quais": "003980 004030 004820 006173 011312 013986 014460 016101 019550 019836 019909 019917 020265 020338 020435 020494 020575 020605 020788 020842 020931 020974 021130 021180 021440 022020 022055 022799 023310 024295 024317 024384 024716 025003 025780 027740"
+  },
+  {
+   "caso": "soma_nos_dados_abertos",
+   "grupos": 14,
+   "companhias": 8,
+   "quais": "009415 011592 012793 017639 017655 019100 019836 022519"
+  }
+ ],
+ "linhas": [
+  {
+   "finalidade": "dezembro_formacao",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "evento_de_acoes",
+   "contradicao_ja_visivel_em_a": true,
+   "linhas": 1,
+   "companhias": 1,
+   "quais": "020710",
+   "seguras_pela_trava_e5g": 0,
+   "valor_igual_r3": 1
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "quantidade_diferente",
+   "contradicao_ja_visivel_em_a": false,
+   "linhas": 7,
+   "companhias": 7,
+   "quais": "006173 014460 016101 020265 020575 020842 025780",
+   "seguras_pela_trava_e5g": 0,
+   "valor_igual_r3": 8
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "quantidade_diferente",
+   "contradicao_ja_visivel_em_a": true,
+   "linhas": 3,
+   "companhias": 3,
+   "quais": "019836 019909 020265",
+   "seguras_pela_trava_e5g": 1,
+   "valor_igual_r3": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "soma_nos_dados_abertos",
+   "contradicao_ja_visivel_em_a": false,
+   "linhas": 4,
+   "companhias": 3,
+   "quais": "009415 012793 017655",
+   "seguras_pela_trava_e5g": 1,
+   "valor_igual_r3": 4
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "soma_nos_dados_abertos",
+   "contradicao_ja_visivel_em_a": true,
+   "linhas": 7,
+   "companhias": 1,
+   "quais": "009415",
+   "seguras_pela_trava_e5g": 7,
+   "valor_igual_r3": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "caso": null,
+   "contradicao_ja_visivel_em_a": null,
+   "linhas": 25,
+   "companhias": 6,
+   "quais": "005312 020516 020788 021091 021393 022551",
+   "seguras_pela_trava_e5g": 0,
+   "valor_igual_r3": 14
+  },
+  {
+   "finalidade": "mensal",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "evento_de_acoes",
+   "contradicao_ja_visivel_em_a": false,
+   "linhas": 7,
+   "companhias": 1,
+   "quais": "018465",
+   "seguras_pela_trava_e5g": 0,
+   "valor_igual_r3": 14
+  },
+  {
+   "finalidade": "mensal",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "evento_de_acoes",
+   "contradicao_ja_visivel_em_a": true,
+   "linhas": 3,
+   "companhias": 1,
+   "quais": "018465",
+   "seguras_pela_trava_e5g": 0,
+   "valor_igual_r3": 6
+  },
+  {
+   "finalidade": "mensal",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "quantidade_diferente",
+   "contradicao_ja_visivel_em_a": false,
+   "linhas": 35,
+   "companhias": 11,
+   "quais": "006173 014460 016101 019909 020265 020435 020575 020842 020974 021180 024384",
+   "seguras_pela_trava_e5g": 19,
+   "valor_igual_r3": 36
+  },
+  {
+   "finalidade": "mensal",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "quantidade_diferente",
+   "contradicao_ja_visivel_em_a": true,
+   "linhas": 50,
+   "companhias": 8,
+   "quais": "006173 016101 019836 019909 019917 020265 021180 024384",
+   "seguras_pela_trava_e5g": 26,
+   "valor_igual_r3": 39
+  },
+  {
+   "finalidade": "mensal",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "soma_nos_dados_abertos",
+   "contradicao_ja_visivel_em_a": false,
+   "linhas": 37,
+   "companhias": 3,
+   "quais": "009415 012793 017655",
+   "seguras_pela_trava_e5g": 16,
+   "valor_igual_r3": 26
+  },
+  {
+   "finalidade": "mensal",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "caso": "soma_nos_dados_abertos",
+   "contradicao_ja_visivel_em_a": true,
+   "linhas": 89,
+   "companhias": 1,
+   "quais": "009415",
+   "seguras_pela_trava_e5g": 85,
+   "valor_igual_r3": 4
+  },
+  {
+   "finalidade": "mensal",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "caso": null,
+   "contradicao_ja_visivel_em_a": null,
+   "linhas": 287,
+   "companhias": 8,
+   "quais": "005312 009393 020141 020516 020788 021091 021393 022551",
+   "seguras_pela_trava_e5g": 8,
+   "valor_igual_r3": 151
+  }
+ ],
+ "mensais_da_lista": 508,
+ "mensais_da_lista_que_a_e5g_trava": 152,
+ "e5g_fora_da_lista": [
+  {
+   "company_id": "BR_CVM_020982",
+   "ano_mes": "2021-04",
+   "classe": "ON",
+   "pos_documento": "ITR 103135 v1",
+   "pos_quantidade": 7672845.0,
+   "tesouraria_tabela": 7322845.0
+  },
+  {
+   "company_id": "BR_CVM_023574",
+   "ano_mes": "2026-05",
+   "classe": "ON",
+   "pos_documento": "ITR 157470 v1",
+   "pos_quantidade": 0.0,
+   "tesouraria_tabela": 9265000.0
+  },
+  {
+   "company_id": "BR_CVM_023574",
+   "ano_mes": "2026-06",
+   "classe": "ON",
+   "pos_documento": "ITR 157470 v1",
+   "pos_quantidade": 0.0,
+   "tesouraria_tabela": 9265000.0
+  },
+  {
+   "company_id": "BR_CVM_023574",
+   "ano_mes": "2026-07",
+   "classe": "ON",
+   "pos_documento": "ITR 157470 v1",
+   "pos_quantidade": 0.0,
+   "tesouraria_tabela": 9265000.0
+  }
+ ]
+}
