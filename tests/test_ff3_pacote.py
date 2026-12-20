@@ -669,7 +669,9 @@ def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
                            # 007811: o "aumento" é o total do quadro de um FRE posterior (total no campo do aumento): não move
                            ("L", "ON"): [(D("2020-01-20"), D("2021-01-31"), 240.9e6)],
                            # aumento de 100% (igual ao total de antes) move
-                           ("M", "ON"): [(D("2020-01-20"), D("2020-01-31"), 87.8e6)]}
+                           ("M", "ON"): [(D("2020-01-20"), D("2020-01-31"), 87.8e6)],
+                           # 020362: outro FRE informa só o aumento como total (menor que o quadro) e o ITR seguinte traz quadro + aumento: move
+                           ("N", "ON"): [(D("2020-01-20"), D("2020-01-31"), 54e6)]}
         base = {"versao": 1, "especie": "ON", "ref_base_fre": None, "evento_pos_razao": None, "evento_pos_aprovado_em": None}
         emit = pl.DataFrame([
             base | {"company_id": "G", "tipo_doc": "ITR", "doc_id": "g1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
@@ -693,13 +695,19 @@ def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
             base | {"company_id": "M", "tipo_doc": "ITR", "doc_id": "m1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
             base | {"company_id": "M", "tipo_doc": "FRE", "doc_id": "m2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
                     "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "N", "tipo_doc": "ITR", "doc_id": "n1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "N", "tipo_doc": "FRE", "doc_id": "n2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "N", "tipo_doc": "FRE", "doc_id": "n3", "data_ref": D("2020-02-28"), "data_pub": D("2020-02-28"), "emitidas": 54e6,
+                    "data_autorizacao_17_1": D("2020-01-20")},
+            base | {"company_id": "N", "tipo_doc": "ITR", "doc_id": "n4", "data_ref": D("2020-03-31"), "data_pub": D("2020-05-10"), "emitidas": 141.8e6, "data_autorizacao_17_1": None},
         ])
         ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
         out = {r["doc_id"]: r for r in pac.alinhar_base(emit, ev).iter_rows(named=True)}
         if ligada:
             assert (out["g2"]["base_do_documento"], out["g2"]["data_ref_efetiva"]) == ("pre_fluxo_quadro_17_1_desatualizado", D("2020-01-30"))
             assert (out["j2"]["base_do_documento"], out["j2"]["data_ref_efetiva"]) == ("pre_fluxo_quadro_17_1_desatualizado", D("2019-11-19"))
-            assert out["m2"]["data_ref_efetiva"] == D("2020-01-19")
+            assert out["m2"]["data_ref_efetiva"] == out["n2"]["data_ref_efetiva"] == D("2020-01-19")
         else:
             assert out["g2"]["data_ref_efetiva"] == D("2020-01-31")
         assert out["h2"]["data_ref_efetiva"] == out["k2"]["data_ref_efetiva"] == out["l2"]["data_ref_efetiva"] == D("2020-01-31")
