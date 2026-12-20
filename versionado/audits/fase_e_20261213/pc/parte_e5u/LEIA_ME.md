@@ -11,6 +11,15 @@ O e02 (`itr_dfp_arquivados`) lê documentos arquivados por duas portas, ambas a 
 
 Na `_e5p` há 993 DFP de 2010-2019 com ações emitidas na linha ON: v212 99, v213 327, v219 19, v220 542 e zip 6. Elas cobrem 895 pares companhia-data de 208 companhias.
 
+**Qual contagem vale: 878 ou 895.** Os 878 são da minha E5q (`parte_e5q_dfp_faltantes`, situação `tem`). Lá conto pares companhia-ano de 31/12, de 205 companhias, que atendem a quatro condições:
+
+- a companhia está entre as 452 do universo;
+- a DFP traz a quantidade de ações (emitidas e tesouraria);
+- existe linha na capitalização que possa usar a posição;
+- o exercício termina em 31/12.
+
+Os 895 acima são outra coisa: pares companhia-data de referência de DFP de 2010 a 2019 com emitidas ON na entrada do e02 (`cadeia_entradas_itr`), sem as outras condições. A diferença deve vir de companhias fora do universo ou sem linha que use a posição, de exercícios que não terminam em 31/12 e de pares sem a tesouraria (como o 022055 de 2018). Não reconciliei os 17 um a um. Para dizer o que a base já tem e pode usar, vale o 878. O 895 só descreve o que o e02 lê.
+
 As 10 DFP novas entraram pela porta (b), sem mudar código:
 
 - copiei byte a byte o `ff3_v2_25/fontes` do OneDrive para `C:/motor_execucoes/fontes_e5u_20261220/fontes` (23.889 de 23.889 arquivos com o mesmo sha);
