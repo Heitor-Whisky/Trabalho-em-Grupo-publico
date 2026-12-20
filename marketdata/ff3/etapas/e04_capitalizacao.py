@@ -155,7 +155,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         # fase E, E5i/E5j (TESOURARIA_POSICAO_MAIS_RECENTE): posições de tesouraria do FRE para leitura (e02), com a data desde a qual a causa é conhecida
         LEIT_T = {}
         if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
-            for r_ in E.ler_dado("acoes_docs_tesouraria_fre_para_leitura").iter_rows(named=True):
+            for r_ in E.ler_dado("acoes_docs_tesouraria_fre_para_leitura").filter(pl.col("causa_leitura") != "tesouraria_em_especie_sem_acoes").iter_rows(named=True):
                 k_ = (r_["company_id"], r_["especie"], str(r_["doc_id"]), r_["data_ref"])
                 if k_ not in LEIT_T or r_["leitura_desde"] < LEIT_T[k_][0]:
                     LEIT_T[k_] = (r_["leitura_desde"], r_["causa_leitura"])

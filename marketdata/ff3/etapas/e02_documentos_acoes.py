@@ -208,7 +208,8 @@ def _tesouraria_fre_trecho(blobs, entrega):
             q, fim = _num_br(g(b"QuantidadeFisicaSaldoFinal")), (g(b"DataFimExercicioSocial") or "")[:10]
             if q is None or len(fim) != 10:
                 continue
-            ref = min(_d.fromisoformat(fim), entrega)
+            # exercício em curso sem data no XML (0001-01-01; E5k: 58 posições, saldo inicial = final do último exercício datado): referência = entrega, como em tesouraria_fre
+            ref = entrega if fim < "1900" else min(_d.fromisoformat(fim), entrega)
             blocos.setdefault(("ON" if g(b"CodigoEspecieAcao") == "1" else "PN", ref), []).append((g(b"CodigoClasseAcaoPreferencial"), _num_br(g(b"QuantidadeFisicaSaldoInicial")), q))
     return {k: sum(bs[i][2] for i in _saldos_sem_elos(bs)) for k, bs in blocos.items()}
 
@@ -234,10 +235,12 @@ def _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev, tol=0.005, janela_emiti
     (leitura_desde). A posição continua na entrada; o e04, quando a escolhe para uma linha com data de informação >= leitura_desde, deixa a espécie indeterminada (valor NA,
     com a causa), em vez de cair para outra posição ou para tesouraria zero.
       * fre_contraditorio_entre_versoes: duas versões do mesmo FRE (companhia, espécie, exercício e ano do FRE) com quantidades que nenhuma base explica: a razão entre elas não
-        é o fator dos eventos entre a referência e as entregas (tol). Conhecida na entrega da segunda versão;
+        é o fator dos eventos entre a referência e as entregas (tol), e a diferença passa de tol das emitidas da espécie no FRE. Conhecida na entrega da segunda versão;
       * tesouraria_negativa;
-      * tesouraria_alcanca_as_emitidas: positiva e >= ações emitidas da espécie no mesmo FRE E nos documentos de referência até janela_emitidas dias antes da posição
-        (entregues até o FRE; espécie ausente num documento conta zero; sem documento na janela, vale só o mesmo FRE);
+      * tesouraria_alcanca_as_emitidas: positiva e >= (1 - tol) das ações emitidas da espécie no mesmo FRE E no documento de referência mais próxima da posição, até
+        janela_emitidas dias antes (entregue até o FRE; espécie ausente num documento conta zero; sem documento na janela, vale só o mesmo FRE);
+      * tesouraria_em_especie_sem_acoes: positiva em espécie sem ação emitida no FRE nem no documento da data: só registrada (o e04 não deixa a espécie indeterminada,
+        porque a tesouraria dessa espécie não entra no valor);
       * mesmo_saldo_na_outra_especie: o ITR/DFP da mesma data põe a mesma quantidade (tol) na outra espécie e não põe tesouraria positiva nesta.
     Devolve a lista (colunas de tes_fre + causa_leitura, leitura_desde, emitidas_no_fre, emitidas_na_data, tesouraria_outra_especie_itr)."""
     cum = _cum_eventos(ev)
@@ -255,28 +258,7 @@ def _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev, tol=0.005, janela_emiti
         ch = (r["company_id"], r["especie"])
         return [r["data_ref"]] + [t for t in datas_ev.get(ch, []) if r["data_pub"] is not None and r["data_ref"] < t <= r["data_pub"]]
 
-    def explicam(x, y):
-        qx, qy = x["tesouraria"], y["tesouraria"]
-        if qx == qy:
-            return True
-        if not qx or not qy or qx < 0 or qy < 0:
-            return abs(qx - qy) <= tol * max(abs(qx), abs(qy))
-        ch = (x["company_id"], x["especie"])
-        return any(abs(math.log(qy / qx) - (cum(ch, ty) - cum(ch, tx))) <= tol for tx in bases(x) for ty in bases(y))
-    # 1. versões contraditórias do mesmo FRE
-    grupos = {}
-    for r in linhas:
-        if r["tesouraria"] is not None and r["data_ref"] is not None:
-            grupos.setdefault((r["company_id"], r["especie"], r["data_ref"], r["ano_fre"]), []).append(r)
-    contra = {}
-    for g in grupos.values():
-        for ix, x in enumerate(g):
-            for y in g[ix + 1:]:
-                if x["doc_id"] != y["doc_id"] and not explicam(x, y):
-                    d = max(x["data_pub"], y["data_pub"])
-                    for z in (x, y):
-                        contra[z["_i"]] = min(contra.get(z["_i"], d), d)
-    # 2. emitidas no mesmo FRE e na data da posição
+    # emitidas no mesmo FRE e no documento mais próximo da posição (na janela, entregue até o FRE)
     em = emit.filter(~pl.col("descartado_por_inconsistencia").fill_null(False)) if "descartado_por_inconsistencia" in emit.columns else emit
     em = em.filter(pl.col("emitidas").is_not_null()).select("company_id", "especie", "tipo_doc", "doc_id", "data_ref", "data_pub", "emitidas")
     no_fre, por_doc = {}, {}
@@ -297,23 +279,56 @@ def _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev, tol=0.005, janela_emiti
         itr_t[k] = max(itr_t.get(k, r["tesouraria"]), r["tesouraria"])
     extra = {}
     for r in linhas:
-        q = r["tesouraria"]
-        if r["_i"] in contra:
-            marca(r, "fre_contraditorio_entre_versoes", contra[r["_i"]])
-        if q is None:
-            continue
         nf = no_fre.get((r["company_id"], str(r["doc_id"])))
         e_fre = None if nf is None else nf.get(r["especie"], 0.0)
         e_ref = None
         if r["data_ref"] is not None:
-            vs = [v.get(r["especie"], 0.0) for ref, pub, v in docs_cia.get(r["company_id"], [])
+            vs = [(ref, v.get(r["especie"], 0.0)) for ref, pub, v in docs_cia.get(r["company_id"], [])
                   if ref is not None and 0 <= (r["data_ref"] - ref).days <= janela_emitidas and (pub is None or r["data_pub"] is None or pub <= r["data_pub"])]
-            e_ref = max(vs) if vs else None
-        outra = itr_t.get((r["company_id"], "PN" if r["especie"] == "ON" else "ON", r["data_ref"]))
-        extra[r["_i"]] = (e_fre, e_ref, outra)
+            if vs:
+                rmax = max(x[0] for x in vs)
+                e_ref = max(x[1] for x in vs if x[0] == rmax)
+        extra[r["_i"]] = (e_fre, e_ref, itr_t.get((r["company_id"], "PN" if r["especie"] == "ON" else "ON", r["data_ref"])))
+
+    def sem_acoes(r):
+        e_fre, e_ref, _o = extra[r["_i"]]
+        return e_fre == 0 and not e_ref
+
+    def explicam(x, y):
+        qx, qy = x["tesouraria"], y["tesouraria"]
+        emits = [e for e in (extra[x["_i"]][0], extra[y["_i"]][0]) if e]
+        if qx == qy or (emits and abs(qx - qy) <= tol * max(emits)):        # diferença imaterial: até tol das emitidas da espécie no FRE (020494, 800 ações)
+            return True
+        if not qx or not qy or qx < 0 or qy < 0:
+            return abs(qx - qy) <= tol * max(abs(qx), abs(qy))
+        ch = (x["company_id"], x["especie"])
+        return any(abs(math.log(qy / qx) - (cum(ch, ty) - cum(ch, tx))) <= tol for tx in bases(x) for ty in bases(y))
+    # 1. versões contraditórias do mesmo FRE
+    grupos = {}
+    for r in linhas:
+        if r["tesouraria"] is not None and r["data_ref"] is not None:
+            grupos.setdefault((r["company_id"], r["especie"], r["data_ref"], r["ano_fre"]), []).append(r)
+    contra = {}
+    for g in grupos.values():
+        for ix, x in enumerate(g):
+            for y in g[ix + 1:]:
+                if x["doc_id"] != y["doc_id"] and not explicam(x, y):
+                    d = max(x["data_pub"], y["data_pub"])
+                    for z in (x, y):
+                        contra[z["_i"]] = min(contra.get(z["_i"], d), d)
+    for r in linhas:
+        q = r["tesouraria"]
+        if q is not None and q > 0 and sem_acoes(r):
+            # espécie sem ação emitida documentada: a tesouraria não entra no valor; só registra (não deixa a espécie indeterminada)
+            marca(r, "tesouraria_em_especie_sem_acoes", r["data_pub"])
+        if r["_i"] in contra:
+            marca(r, "fre_contraditorio_entre_versoes", contra[r["_i"]])
+        if q is None:
+            continue
+        e_fre, e_ref, outra = extra[r["_i"]]
         if q < 0:
             marca(r, "tesouraria_negativa", r["data_pub"])
-        elif q > 0 and e_fre is not None and q >= e_fre and (e_ref is None or q >= e_ref):
+        elif q > 0 and e_fre is not None and q >= (1 - tol) * e_fre and (e_ref is None or q >= (1 - tol) * e_ref):
             marca(r, "tesouraria_alcanca_as_emitidas", r["data_pub"])
         elif q > 0 and outra is not None and abs(outra - q) <= tol * q and not (itr_t.get((r["company_id"], r["especie"], r["data_ref"])) or 0) > 0:
             marca(r, "mesmo_saldo_na_outra_especie", r["data_pub"])

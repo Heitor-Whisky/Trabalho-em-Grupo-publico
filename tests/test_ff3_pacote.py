@@ -610,6 +610,9 @@ def test_e02_le_a_tesouraria_de_cada_versao_do_fre_do_rad(tmp_path, monkeypatch)
     xml = ("<Lista>" + elo(1, "", "3070731", "3036149") + elo(1, "", "3036149", "3020880") + elo(2, "1", "0", "500") + elo(2, "2", "500", "700") + "</Lista>").encode()
     out = pac._tesouraria_fre_trecho([("MovimentacaoValoresMobiliariosMantidosTesouraria.xml", xml)], date(2011, 5, 31))
     assert out == {("ON", date(2010, 12, 31)): 3020880.0, ("PN", date(2010, 12, 31)): 1200.0}
+    # exercício em curso sem data (0001-01-01 no XML do RAD): referência = entrega
+    xml = ("<Lista>" + bloco(1, 1, "0001-01-01", "77") + "</Lista>").encode()
+    assert pac._tesouraria_fre_trecho([("MovimentacaoValoresMobiliariosMantidosTesouraria.xml", xml)], date(2011, 5, 31)) == {("ON", date(2011, 5, 31)): 77.0}
 
 
 def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_path, monkeypatch):
@@ -634,16 +637,21 @@ def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_
         ("F", "ON", "2014-12-31", 2015, "7", "2015-05-30", 50.0), ("F", "ON", "2014-12-31", 2015, "8", "2015-09-01", 50.0),      # iguais: fica
         ("G", "ON", "2014-12-31", 2015, "9", "2015-05-30", 100.0), ("G", "ON", "2014-12-31", 2015, "10", "2015-09-01", 200.0),   # desdobramento 1:2 no meio
         ("H", "ON", "2010-12-31", 2011, "11", "2011-05-30", 1000.0),                                                              # >= emitidas no FRE, não na data
+        ("I", "ON", "2010-12-31", 2011, "12", "2011-05-30", 32774246.0),     # = FRE; documento mais antigo da janela com 6.120 a mais, o mais próximo igual (021393)
+        ("J", "ON", "2014-12-31", 2015, "13", "2015-05-30", 1000.0), ("J", "ON", "2014-12-31", 2015, "14", "2015-09-01", 1800.0),   # 800 ações em 1 bi: imaterial
     ]
     tes = pl.DataFrame([{"company_id": a, "especie": e, "data_ref": D(r), "ano_fre": y, "doc_id": d, "tesouraria": q, "versao": 1, "tipo_doc": "FRE_tesouraria",
                          "data_pub": D(p)} for a, e, r, y, d, p, q in linhas])
     emit = pl.DataFrame([{"company_id": a, "doc_id": d, "especie": e, "tipo_doc": t, "emitidas": q, "data_ref": D(r), "data_pub": D(p), "descartado_por_inconsistencia": False}
                          for a, d, e, t, q, r, p in
-                         [("A", "1", "ON", "FRE", 1e6, "2015-05-30", "2015-05-30"), ("A", "2", "ON", "FRE", 1e6, "2015-09-01", "2015-09-01"),
+                         [("A", "1", "ON", "FRE", 1e4, "2015-05-30", "2015-05-30"), ("A", "2", "ON", "FRE", 1e4, "2015-09-01", "2015-09-01"),
                           ("B", "3", "ON", "FRE", 1e6, "2013-05-30", "2013-05-30"), ("C", "4", "ON", "FRE", 1000.0, "2012-05-30", "2012-05-30"),
                           ("C", "d4", "ON", "DFP", 1000.0, "2011-12-31", "2012-03-30"), ("D", "5", "ON", "FRE", 1e6, "2012-05-30", "2012-05-30"),
                           ("E", "6", "ON", "FRE", 1e6, "2014-05-30", "2014-05-30"), ("E", "6", "PN", "FRE", 1e6, "2014-05-30", "2014-05-30"),
-                          ("H", "11", "ON", "FRE", 900.0, "2011-05-30", "2011-05-30"), ("H", "d11", "ON", "DFP", 5000.0, "2010-12-31", "2011-03-30")]])
+                          ("H", "11", "ON", "FRE", 900.0, "2011-05-30", "2011-05-30"), ("H", "d11", "ON", "DFP", 5000.0, "2010-12-31", "2011-03-30"),
+                          ("I", "12", "ON", "FRE", 32774246.0, "2011-05-30", "2011-05-30"), ("I", "f12", "ON", "FRE", 32780366.0, "2010-09-15", "2010-09-15"),
+                          ("I", "d12", "ON", "DFP", 32774246.0, "2010-12-31", "2011-03-30"), ("J", "13", "ON", "FRE", 1e9, "2015-05-30", "2015-05-30"),
+                          ("J", "14", "ON", "FRE", 1e9, "2015-09-01", "2015-09-01")]])
     itr = pl.DataFrame([{"company_id": "E", "especie": "ON", "data_ref": D("2014-03-31"), "tesouraria": 300.0},
                         {"company_id": "E", "especie": "PN", "data_ref": D("2014-03-31"), "tesouraria": 0.0}])
     ev = pl.DataFrame([{"company_id": "G", "especie": "ON", "data_ex": D("2015-07-01"), "razao": 2.0}])
@@ -651,7 +659,8 @@ def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_
     causa = {(r["company_id"], r["doc_id"]): (r["causa_leitura"], r["leitura_desde"]) for r in ler.iter_rows(named=True)}
     assert causa == {("A", "1"): ("fre_contraditorio_entre_versoes", D("2015-09-01")), ("A", "2"): ("fre_contraditorio_entre_versoes", D("2015-09-01")),
                      ("B", "3"): ("tesouraria_negativa", D("2013-05-30")), ("C", "4"): ("tesouraria_alcanca_as_emitidas", D("2012-05-30")),
-                     ("D", "5"): ("tesouraria_alcanca_as_emitidas", D("2012-05-30")), ("E", "6"): ("mesmo_saldo_na_outra_especie", D("2014-05-30"))}
+                     ("D", "5"): ("tesouraria_em_especie_sem_acoes", D("2012-05-30")), ("E", "6"): ("mesmo_saldo_na_outra_especie", D("2014-05-30")),
+                     ("I", "12"): ("tesouraria_alcanca_as_emitidas", D("2011-05-30"))}
     # cadeia e bloco repetido nos dados abertos e no RAD (mesma função)
     assert pac._saldos_sem_elos([("x", 3.0, 2.0), ("x", 2.0, 1.0)]) == [1]
     assert pac._saldos_sem_elos([("x", 2.0, 1.0), ("x", 3.0, 2.0)]) == [0]                      # ordem inversa (020974)
