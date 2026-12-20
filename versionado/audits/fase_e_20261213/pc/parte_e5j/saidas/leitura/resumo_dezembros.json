@@ -1,0 +1,80 @@
+{
+ "classes_travadas_com_qualquer_data": 586,
+ "classes_travadas_com_posicao_ate_dezembro": 24,
+ "formacoes": [
+  {
+   "travada": false,
+   "sem_documento": true,
+   "tem_valor": true,
+   "formacoes": 22,
+   "quais": "005312/2011/PN 005312/2012/PN 005312/2013/PN 005312/2014/PN 005312/2015/PN 005312/2016/PN 005312/2017/PN 005312/2018/PN 020788/2011/PN 020788/2012/PN 020788/2013/PN 021091/2010/PN 021393/2010/ON 021393/2011/ON 021393/2012/ON 021393/2013/ON 021393/2014/ON 021393/2015/ON 021393/2016/ON 021393/2017/ON 021393/2018/ON 022551/2014/PN"
+  },
+  {
+   "travada": true,
+   "sem_documento": false,
+   "tem_valor": true,
+   "formacoes": 19,
+   "quais": "006173/2013/ON 006173/2013/PN 009415/2011/PN 009415/2012/PN 009415/2013/PN 009415/2014/PN 009415/2015/PN 009415/2016/PN 009415/2017/PN 009415/2018/PN 014460/2012/ON 016101/2017/ON 019836/2010/ON 019909/2010/ON 020265/2010/ON 020265/2011/ON 020575/2010/ON 020710/2015/ON 020788/2018/PN 020842/2015/ON"
+  },
+  {
+   "travada": false,
+   "sem_documento": false,
+   "tem_valor": true,
+   "formacoes": 3,
+   "quais": "012793/2010/ON 017655/2010/ON 017655/2010/PN 025780/2021/ON"
+  },
+  {
+   "travada": false,
+   "sem_documento": true,
+   "tem_valor": false,
+   "formacoes": 3,
+   "quais": "009415/2010/PN 020516/2010/ON 020516/2011/ON"
+  }
+ ],
+ "fora_da_lista": [
+  {
+   "company_id": "BR_CVM_002453",
+   "ano_mes": "2017-12",
+   "classe": "ON",
+   "pos_documento": "FRE RAD 75977 v4",
+   "pos_data": "2017-12-31",
+   "pos_quantidade": 69.0,
+   "tesouraria_tabela": 0.0
+  },
+  {
+   "company_id": "BR_CVM_020362",
+   "ano_mes": "2017-12",
+   "classe": "ON",
+   "pos_documento": "FRE RAD 75521 v1",
+   "pos_data": "2017-12-31",
+   "pos_quantidade": 1585408.0,
+   "tesouraria_tabela": 1683000.0
+  },
+  {
+   "company_id": "BR_CVM_020494",
+   "ano_mes": "2014-12",
+   "classe": "ON",
+   "pos_documento": "FRE RAD 48605 v2",
+   "pos_data": "2014-12-31",
+   "pos_quantidade": 236500.0,
+   "tesouraria_tabela": 299700.0
+  },
+  {
+   "company_id": "BR_CVM_022691",
+   "ano_mes": "2018-12",
+   "classe": "ON",
+   "pos_documento": "FRE RAD 85070 v3",
+   "pos_data": "2018-12-31",
+   "pos_quantidade": 1152312.0,
+   "tesouraria_tabela": 1116346.0
+  }
+ ],
+ "fre_tesouraria": {
+  "linhas": [
+   5109,
+   5109
+  ],
+  "mesmas_colunas": true,
+  "conteudo_igual": true
+ }
+}

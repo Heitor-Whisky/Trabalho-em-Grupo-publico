@@ -28,7 +28,7 @@
    "linhas": 1,
    "companhias": 1,
    "quais": "020710",
-   "seguras_pela_trava_e5g": 0,
+   "seguras_pela_trava_e5g": null,
    "valor_igual_r3": 1
   },
   {
@@ -39,7 +39,7 @@
    "linhas": 7,
    "companhias": 7,
    "quais": "006173 014460 016101 020265 020575 020842 025780",
-   "seguras_pela_trava_e5g": 0,
+   "seguras_pela_trava_e5g": null,
    "valor_igual_r3": 8
   },
   {
@@ -50,7 +50,7 @@
    "linhas": 3,
    "companhias": 3,
    "quais": "019836 019909 020265",
-   "seguras_pela_trava_e5g": 0,
+   "seguras_pela_trava_e5g": null,
    "valor_igual_r3": 0
   },
   {
@@ -61,7 +61,7 @@
    "linhas": 4,
    "companhias": 3,
    "quais": "009415 012793 017655",
-   "seguras_pela_trava_e5g": 0,
+   "seguras_pela_trava_e5g": null,
    "valor_igual_r3": 4
   },
   {
@@ -72,7 +72,7 @@
    "linhas": 7,
    "companhias": 1,
    "quais": "009415",
-   "seguras_pela_trava_e5g": 0,
+   "seguras_pela_trava_e5g": null,
    "valor_igual_r3": 0
   },
   {
@@ -83,7 +83,7 @@
    "linhas": 25,
    "companhias": 6,
    "quais": "005312 020516 020788 021091 021393 022551",
-   "seguras_pela_trava_e5g": 0,
+   "seguras_pela_trava_e5g": null,
    "valor_igual_r3": 14
   },
   {

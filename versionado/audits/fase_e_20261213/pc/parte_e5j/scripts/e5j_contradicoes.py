@@ -41,7 +41,7 @@ T = T.join(e5.select('company_id', 'ano_mes', 'classe', pl.lit(True).alias('e5g'
 T = T.with_columns(igual_r3=c('me_e5j').ne_missing(c('me_r3')).not_())
 T.write_csv(S / 'linhas_travadas_com_caso.csv')
 K = ['company_id', 'ano_mes']
-f = lambda x: x.group_by('finalidade', 'causa_leitura', 'caso', 'contradicao_ja_visivel_em_a').agg(linhas=pl.struct(K).n_unique(), companhias=c('company_id').n_unique(), quais=c('company_id').unique().sort().str.slice(-6).str.join(' '), seguras_pela_trava_e5g=c('e5g').sum(), valor_igual_r3=c('igual_r3').sum()).sort('finalidade', 'causa_leitura', 'caso', 'contradicao_ja_visivel_em_a', nulls_last=True)
+f = lambda x: x.group_by('finalidade', 'causa_leitura', 'caso', 'contradicao_ja_visivel_em_a').agg(linhas=pl.struct(K).n_unique(), companhias=c('company_id').n_unique(), quais=c('company_id').unique().sort().str.slice(-6).str.join(' '), seguras_pela_trava_e5g=pl.when(c('e5g').is_not_null().any()).then(c('e5g').sum()), valor_igual_r3=c('igual_r3').sum()).sort('finalidade', 'causa_leitura', 'caso', 'contradicao_ja_visivel_em_a', nulls_last=True)
 res = {'grupos': G.group_by('caso').agg(grupos=pl.len(), companhias=c('company_id').n_unique(), quais=c('company_id').unique().sort().str.slice(-6).str.join(' ')).sort('caso').to_dicts(), 'linhas': f(T).to_dicts(),
        'mensais_da_lista': T.filter(c('finalidade') == 'mensal').select(K).n_unique(), 'mensais_da_lista_que_a_e5g_trava': T.filter((c('finalidade') == 'mensal') & c('e5g')).select(K).n_unique(),
        'e5g_fora_da_lista': e5.join(T.filter(c('finalidade') == 'mensal'), on=['company_id', 'ano_mes', 'classe'], how='anti').select('company_id', 'ano_mes', 'classe', 'pos_documento', 'pos_quantidade', 'tesouraria_tabela').to_dicts()}
