@@ -21,7 +21,7 @@ As outras 6 linhas são os meses anteriores à conversão (002429 10 e 11/2020; 
 
 **Mecanismo.** A última posição de tesouraria é anterior à conversão. As ações emitidas já eram contadas como ON, mas as PN em tesouraria não passavam para a ON. Agora passam 1 para 1: nas 17 linhas a tesouraria ON sobe exatamente a quantidade de PN em tesouraria, e as emitidas ON não mudam.
 
-**Documento posterior.** O FRE com posição de 31/12/2016 (017892) e o de 31/12/2020 (002429) publicam a mesma tesouraria ON que a conversão calcula: 6.138.745 e 2.376.000. Em 014826 a posição seguinte, de 31/03/2020, é 239.000, contra 233.000 calculados.
+**Documento posterior.** O FRE com posição de 31/12/2016 (017892, documento 66000) e a DFP de 31/12/2020 (002429, documento 100486) publicam a mesma tesouraria ON que a conversão calcula: 6.138.745 e 2.376.000. Em 014826 o ITR de 31/03/2020 (documento 93073) traz 239.000, contra 233.000 calculados.
 
 ## Contra a simulação da E5o
 
