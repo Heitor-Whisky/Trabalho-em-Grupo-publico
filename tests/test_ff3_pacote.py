@@ -659,12 +659,17 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("R", "ITR", "r3", "2020-05-10", 100.0, ref="2020-03-31")
     doc("R", "FRE", "r4", "2021-01-31", 150.0, aprov="2020-01-15")
     doc("R", "ITR", "r5", "2021-05-10", 150.0, ref="2021-03-31")     # confirma o r4: fica
+    # revisão (M2): evento de ações entre o anterior e a prova: sem ajuste não se compara, o FRE fica (021490)
+    doc("S", "ITR", "s1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("S", "FRE", "s2", "2020-01-31", 104.0, aprov="2020-01-15")
+    doc("S", "ITR", "s3", "2020-05-10", 100.0, ref="2020-03-31")
     # diferença de uma espécie pequena perto do total de ações não é mudança (Vale: 12 PN)
     doc("M", "ITR", "m1", "2019-11-10", 5e9, 12.0)
     doc("M", "FRE", "m2", "2020-01-31", 5e9, 0.0)
     doc("M", "ITR", "m3", "2020-05-10", 5e9, 12.0)
     emit = pl.DataFrame(linhas)
-    fora = pac.fre_desmentidos(emit, kd)
+    ev = pl.DataFrame({"company_id": ["S"], "especie": ["ON"], "data_ex": [D("2020-01-20")], "razao": [1.04]})
+    fora = pac.fre_desmentidos(emit, kd, ev)
     assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
     reg = {x["doc_id"]: x for x in pac._DESMENTIDOS_D225}
     assert (reg["p3"]["causa"], reg["p3"]["anterior_doc_id"], reg["p3"]["prova_doc_id"]) == ("desmentido_pelo_itr_dfp_seguinte", "p1", "p4")

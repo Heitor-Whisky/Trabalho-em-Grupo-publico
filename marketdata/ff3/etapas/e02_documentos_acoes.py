@@ -1728,7 +1728,7 @@ def fluxos(E, led, emit, corte=None):
 _DESMENTIDOS_D225 = []      # marketdata: registro da última cadeia (a principal é gravada em acoes_docs_fre_desmentido)
 
 
-def fre_desmentidos(emit, kd):
+def fre_desmentidos(emit, kd, ev=None):
     """marketdata (decisão do pesquisador, cartão de 20/12/2026 02:31 UTC: "Fora se o seguinte desmente"; chave FRE_DESMENTIDO_PELO_SEGUINTE): o FRE que muda a
     quantidade de ações em relação ao documento anterior e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois dele, que repete a quantidade
     antiga, fica fora (todas as espécies), com a causa e a data da prova (a entrega do ITR/DFP). Igualdade a 0,5% em cada espécie (zero com zero). O ITR/DFP que
@@ -1757,6 +1757,9 @@ def fre_desmentidos(emit, kd):
     for (cid,), g in doc.sort("company_id", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao").group_by(["company_id"], maintain_order=True):
         ds = g.to_dicts()
         des_cia = []                                   # desmentidos já registrados na companhia: (FRE, prova)
+        # revisão do PR 117 (M2): evento de ações (desdobramento, grupamento, bonificação) entre o documento anterior e a prova impede comparar as
+        # quantidades sem ajuste (021490: FRE com a bonificação de 04/2023, ITR de 06/2023 atrasado; 020478: grupamento de 200 para 1): não há desmentido
+        evs = sorted(ev.filter(pl.col("company_id") == cid)["data_ex"].to_list()) if ev is not None and ev.height else []
         for i, f in enumerate(ds):
             if f["tipo_doc"] != "FRE":
                 continue
@@ -1778,13 +1781,15 @@ def fre_desmentidos(emit, kd):
             p_ = ant[-1] if ant else None
             n_ = seg[0] if seg else None
             causa = None
+            if p_ is not None and n_ is not None and any(p_["data_ref"] < e_ <= n_["data_pub"] for e_ in evs if e_ is not None):
+                continue
             if p_ is not None and n_ is not None and not igual(f, p_) and igual(n_, p_) and not any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001)):
                 causa = "desmentido_pelo_itr_dfp_seguinte"
             elif not (n_ is not None and any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001))):
                 # revisão do PR 117 (A2): o FRE que repete, com a mesma aprovação, a quantidade de um FRE da companhia já desmentido por prova entregue antes
                 # dele fica fora desde a entrega, com a prova do anterior (020362: cada FRE novo traz de novo 54 mi); volta se o ITR/DFP seguinte o confirmar
                 ja = [(g_, pr_) for (g_, pr_) in des_cia if g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"]]
-                if ja:
+                if ja and not any(ja[-1][0]["data_pub"] < e_ <= f["data_pub"] for e_ in evs if e_ is not None):
                     g_, n_ = ja[-1]
                     p_ = {"tipo_doc": g_["_ant_tipo"], "doc_id": g_["_ant_doc"], "data_pub": g_["_ant_pub"], "ON": g_["_ant_ON"], "PN": g_["_ant_PN"]}
                     causa = "repete_fre_ja_desmentido"
@@ -1862,7 +1867,7 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
     imp = (impossiveis_contra_fre(emit0.join(fre_fora, on=kd + ["especie"], how="anti"), ev, kd) if fre_fora is not None
            else pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String}))
     # marketdata (cartão de 20/12/2026 02:31 UTC): FRE desmentido pelo ITR/DFP seguinte, entre os documentos que não saíram acima
-    des = (fre_desmentidos(emit0.join(imp, on=kd + ["especie"], how="anti"), kd) if _cm_b2.FRE_DESMENTIDO_PELO_SEGUINTE
+    des = (fre_desmentidos(emit0.join(imp, on=kd + ["especie"], how="anti"), kd, ev) if _cm_b2.FRE_DESMENTIDO_PELO_SEGUINTE
            else pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String}))
     pre = pl.concat([emit.select(*kd, "especie").join(zt, on=kd, how="inner").with_columns(pl.lit("interna_composicao_total_zero").alias("_ev"), pl.lit(0).alias("_p")),
                      dup.with_columns(pl.lit("interna_classe_pn_duplicada").alias("_ev"), pl.lit(1).alias("_p")),
