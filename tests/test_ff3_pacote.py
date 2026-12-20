@@ -675,8 +675,13 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("M", "ITR", "m1", "2019-11-10", 5e9, 12.0)
     doc("M", "FRE", "m2", "2020-01-31", 5e9, 0.0)
     doc("M", "ITR", "m3", "2020-05-10", 5e9, 12.0)
+    # prova _r14 (d): a prova bate com o FRE somados os fluxos posteriores à entrega (020990): não desmente, confirmado depois
+    doc("V", "ITR", "v1", "2021-11-10", 1000.0, ref="2021-09-30")
+    doc("V", "FRE", "v2", "2022-01-31", 1300.0, aprov="2022-01-15")
+    doc("V", "ITR", "v3", "2022-05-10", 1000.0, ref="2022-03-31")
     emit = pl.DataFrame(linhas)
     ev = pl.DataFrame({"company_id": ["S", "T"], "especie": ["ON", "ON"], "data_ex": [D("2020-01-20"), D("2019-12-01")], "razao": [1.04, 1 / 15]})
+    pac._FLUXOS_D42 = {("V", "ON"): [(D("2022-02-20"), D("2022-05-20"), -300.0)]}
     tes = pl.DataFrame({"company_id": ["U"], "tipo_doc": ["ITR"], "doc_id": ["u3"], "versao": [1], "especie": ["ON"], "tesouraria": [53.4]})
     fora = pac.fre_desmentidos(emit, kd, ev, tes)
     assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2", "t4"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
@@ -684,8 +689,10 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     assert (reg["p3"]["causa"], reg["p3"]["anterior_doc_id"], reg["p3"]["prova_doc_id"]) == ("desmentido_pelo_itr_dfp_seguinte", "p1", "p4")
     assert (reg["q4"]["causa"], reg["q4"]["anterior_doc_id"], reg["q4"]["prova_doc_id"], reg["q4"]["data_prova"]) == ("repete_fre_ja_desmentido", "q1", "q3", D("2020-05-10"))
     # N2: o r4 repete o número já desmentido, mas o ITR/DFP seguinte confirma: vale desde a entrega, registrado com a data da confirmação
-    (c_,) = pac._CONFIRMADOS_D225
-    assert (c_["doc_id"], c_["confirmacao_doc_id"], c_["data_confirmacao"]) == ("r4", "r5", D("2021-05-10"))
+    conf = {x["doc_id"]: x for x in pac._CONFIRMADOS_D225}
+    assert sorted(conf) == ["r4", "v2"]
+    assert (conf["r4"]["confirmacao_doc_id"], conf["r4"]["data_confirmacao"]) == ("r5", D("2021-05-10"))
+    assert (conf["v2"]["confirmacao_doc_id"], conf["v2"]["data_confirmacao"], conf["v2"]["motivo"]) == ("v3", D("2022-05-20"), "prova_com_fluxos_posteriores")
     r, r2 = reg["a2"], reg["h2"]
     assert (r["doc_id"], r["anterior_doc_id"], r["prova_doc_id"], r["data_prova"]) == ("a2", "a1", "a3", D("2020-05-10"))
     assert (r2["doc_id"], r2["anterior_doc_id"], r2["prova_doc_id"], r2["data_autorizacao_17_1"]) == ("h2", "h1", "h4", D("2020-01-15"))

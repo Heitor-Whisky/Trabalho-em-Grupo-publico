@@ -1813,6 +1813,22 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
             ult_ = [y for y in ant if y["tipo_doc"] in ("ITR", "DFP")]
             if p_ is not None and n_ is not None and not igual(f, p_) and igual(n_, p_) and not confirma(n_, f):
                 causa = "desmentido_pelo_itr_dfp_seguinte"
+                # prova _r14 (d): a prova confirma o FRE descontados os aumentos/reduções registrados com data em (entrega do FRE, referência da prova]
+                # (020990: 887.385.359 + 19.725.682 = 907.111.041 do ITR 03/2022, cancelamento informado só no FRE de 20/05/2022): não desmente; o FRE
+                # vale desde a entrega com a data da confirmação (a entrega mais tardia entre a prova e os fluxos usados) e a marca de confirmação posterior
+                sm_, ent_ = {}, [n_["data_pub"]]
+                for e_ in ("ON", "PN"):
+                    pd_ = {}
+                    for (d_, en_, q_) in (_FLUXOS_D42 or {}).get((cid, e_), []):
+                        if f["data_pub"] < d_ <= n_["data_ref"] and d_ not in pd_:
+                            pd_[d_] = (q_, en_)
+                    sm_[e_] = sum(q_ for (q_, _en) in pd_.values())
+                    ent_ += [en_ for (_q, en_) in pd_.values()]
+                if any(sm_[e_] != 0 for e_ in sm_) and igual({e_: (f[e_] or 0.0) + sm_[e_] for e_ in ("ON", "PN")}, n_, tol=0.0001, minimo=1000.0):
+                    conf_.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "ON": f["ON"], "PN": f["PN"], "confirmacao_tipo": n_["tipo_doc"],
+                                  "confirmacao_doc_id": str(n_["doc_id"]), "data_confirmacao": max(ent_), "motivo": "prova_com_fluxos_posteriores"})
+                    causa = None
+                    continue
             elif not (n_ is not None and confirma(n_, f)) and not (ult_ and confirma(ult_[-1], f)):
                 # (A2 não vale quando o último ITR/DFP antes do FRE já confirma o número dele: 021350/90192, 021180/61427)
                 # revisão do PR 117 (A2): o FRE que repete, com a mesma aprovação, a quantidade de um FRE da companhia já desmentido por prova entregue antes
@@ -1828,7 +1844,7 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
                     and any(g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"] for (g_, pr_) in des_cia):
                 # N2: repete número já desmentido, mas o ITR/DFP seguinte confirma: vale desde a entrega, com a data da confirmação (marca de confirmação posterior)
                 conf_.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "ON": f["ON"], "PN": f["PN"], "confirmacao_tipo": n_["tipo_doc"],
-                              "confirmacao_doc_id": str(n_["doc_id"]), "data_confirmacao": n_["data_pub"]})
+                              "confirmacao_doc_id": str(n_["doc_id"]), "data_confirmacao": n_["data_pub"], "motivo": "repete_desmentido_confirmado_pelo_seguinte"})
             if causa is None:
                 continue
             f = {**f, "_ant_tipo": p_["tipo_doc"], "_ant_doc": p_["doc_id"], "_ant_pub": p_["data_pub"], "_ant_ref": p_["data_ref"], "_ant_ON": p_["ON"], "_ant_PN": p_["PN"]}
