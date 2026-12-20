@@ -1840,6 +1840,26 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
                     g_, n_ = ja[-1]
                     p_ = pa_
                     causa = "repete_fre_ja_desmentido"
+            if causa is None and _cm_b2.FRE_SO_O_AUMENTO and n_ is not None and not confirma(n_, f):
+                # cartão do pesquisador de 20/12/2026 16:55 UTC ("Fora, com a data da prova"; chave FRE_SO_O_AUMENTO): o FRE informa só o aumento no lugar do
+                # total (020362: 54 mi = aumento de 31/01/2020; total 141,8 mi) quando a quantidade é a de um aumento/redução registrado com data até a entrega
+                # do FRE e o ITR/DFP seguinte (a prova do desmentido) é o anterior + esse fluxo; anterior = último documento entregue antes do FRE com
+                # referência até a data do fluxo e quantidade diferente do fluxo. Fluxos de qualquer entrega: a data da prova é a mais tardia entre o ITR/DFP e o
+                # FRE que registra o fluxo (marca de prova posterior no e04)
+                fl_ = {e_: (_FLUXOS_D42 or {}).get((cid, e_), []) for e_ in ("ON", "PN")}
+                for d_fl in sorted({d_ for e_ in fl_ for (d_, _en, _q) in fl_[e_] if d_ <= f["data_pub"]}, reverse=True):
+                    aum_, ent_a = {}, []
+                    for e_ in ("ON", "PN"):
+                        qs_ = sorted(((q_, en_) for (d_, en_, q_) in fl_[e_] if d_ == d_fl), key=lambda t_: abs(t_[0] - (f[e_] or 0.0)))
+                        aum_[e_] = qs_[0][0] if qs_ else 0.0
+                        ent_a += [qs_[0][1]] if qs_ else []
+                    if not igual(f, aum_):
+                        continue
+                    pa_ = [y for y in ant if y["data_ref"] <= d_fl and not igual(y, aum_)]
+                    if pa_ and igual(n_, {e_: (pa_[-1][e_] or 0.0) + aum_[e_] for e_ in ("ON", "PN")}):
+                        causa, p_ = "fre_informa_so_o_aumento", pa_[-1]
+                        n_ = {**n_, "data_pub": max([n_["data_pub"], *ent_a])}
+                        break
             if causa is None and n_ is not None and confirma(n_, f) and not (ult_ and confirma(ult_[-1], f)) \
                     and any(g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"] for (g_, pr_) in des_cia):
                 # N2: repete número já desmentido, mas o ITR/DFP seguinte confirma: vale desde a entrega, com a data da confirmação (marca de confirmação posterior)

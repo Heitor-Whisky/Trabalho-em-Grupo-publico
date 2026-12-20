@@ -36,7 +36,9 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "EMPATE_ITR_ANTES_DO_FRE": bool, "TESOURARIA_POSICAO_MAIS_RECENTE": bool,
           # marketdata (cartões do pesquisador de 20/12/2026 02:31 UTC), e02: FRE desmentido pelo ITR/DFP seguinte fica fora; quadro 17.1 aprovado antes de um
           # aumento/redução registrado até a entrega não o inclui (a referência efetiva vai para a véspera do fluxo)
-          "FRE_DESMENTIDO_PELO_SEGUINTE": bool, "QUADRO_ANTES_DO_FLUXO": bool}
+          "FRE_DESMENTIDO_PELO_SEGUINTE": bool, "QUADRO_ANTES_DO_FLUXO": bool,
+          # marketdata (cartão do pesquisador de 20/12/2026 16:55 UTC, "Fora, com a data da prova"): FRE que informa só o aumento no lugar do total
+          "FRE_SO_O_AUMENTO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")

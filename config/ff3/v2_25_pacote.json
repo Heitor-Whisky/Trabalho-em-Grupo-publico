@@ -60,7 +60,8 @@
   "EMPATE_ITR_ANTES_DO_FRE": true,
   "TESOURARIA_POSICAO_MAIS_RECENTE": true,
   "FRE_DESMENTIDO_PELO_SEGUINTE": true,
-  "QUADRO_ANTES_DO_FLUXO": true
+  "QUADRO_ANTES_DO_FLUXO": true,
+  "FRE_SO_O_AUMENTO": true
  },
  "rad_versoes": "C:/motor_execucoes/fre_versoes_rad_20261207",
  "conversoes_curadas": "versionado/insumos/ff3/conversoes_curadas.csv"
