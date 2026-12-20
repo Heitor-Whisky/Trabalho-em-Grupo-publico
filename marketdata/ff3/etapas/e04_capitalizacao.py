@@ -20,6 +20,7 @@ v2.4:
     emissao_nao_projetada, divergencia, indeterminada (sem taxa agregada única).
 Saídas (dados/): capitalizacao_documental, reconciliacao_quantidades
 """
+import bisect
 import math
 from datetime import date, timedelta
 
@@ -170,11 +171,18 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 LEIT_DOC[(c_, d_, r_)] = (min(ld_, v_[0]) if v_ else ld_, bool(v_ and v_[1]) or ca_ == CONTRA_)
         # revisão do PR 117 (A3, cartão de 20/12/2026 14:00 UTC, "Fora também antes, com a data"; N2): linhas com FRE desmentido já entregue e prova ainda não
         # entregue levam a data da prova e a marca de prova posterior; FRE que repete número já desmentido e é confirmado depois leva a marca de confirmação posterior
-        DES_P, CONF_P = {}, {}
+        DES_P, CONF_P, SOP = {}, {}, {}
         if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
             for r_ in E.ler_dado("acoes_docs_fre_desmentido").iter_rows(named=True):
                 if r_.get("data_pub") is not None and r_.get("data_prova") is not None and r_["data_pub"] < r_["data_prova"]:
-                    DES_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_prova"]))
+                    DES_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_prova"], str(r_["doc_id"]), r_.get("data_ref")))
+            # N4: FRE que só o registro da principal tira, por companhia, no último corte em que a cadeia da companhia foi refeita
+            for r_ in E.ler_dado("acoes_docs_fre_desmentido_so_pela_principal").iter_rows(named=True):
+                h_ = SOP.setdefault(r_["company_id"], {})
+                h_.setdefault(r_["corte"], set())
+                if r_["doc_id"] is not None:
+                    h_[r_["corte"]].add(r_["doc_id"])
+            SOP = {c_: (sorted(h_), [h_[k_] for k_ in sorted(h_)]) for c_, h_ in SOP.items()}
             for r_ in E.ler_dado("acoes_docs_fre_confirmado_depois").iter_rows(named=True):
                 if r_.get("data_pub") is not None and r_.get("data_confirmacao") is not None:
                     CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"], str(r_["doc_id"])))
@@ -1213,10 +1221,17 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             row.pop("circ_classes_PN", None)
             if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
                 # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
-                # prova: prova posterior quando a linha não tem âncora ou a âncora de alguma espécie foi entregue antes do FRE desmentido (sem a regra, o FRE,
-                # mais novo, tomaria o lugar dela); confirmação posterior quando a âncora de alguma espécie é o próprio FRE confirmado depois
-                pubs_ = [row.get(f"pub_{e_}") for e_ in ("ON", "PN") if row.get(f"pub_{e_}") is not None]
-                dp_ = [pv for (pb, pv) in DES_P.get(ent, []) if pb <= a < pv and (not pubs_ or any(p_ < pb for p_ in pubs_))]
+                # prova. Prova posterior: o FRE desmentido, entregue até a data de informação e com referência até a da linha, é um dos que só o registro da
+                # principal tira no corte vigente (o registro do próprio corte não o tiraria: a saída depende da prova posterior) e a linha não tem âncora ou a
+                # âncora de alguma espécie tem referência anterior à do FRE (sem a regra, o FRE, mais recente, tomaria o lugar dela). Confirmação posterior: a
+                # âncora de alguma espécie é o próprio FRE confirmado depois
+                refs_ = [row.get(f"ref_{e_}") for e_ in ("ON", "PN") if row.get(f"ref_{e_}") is not None]
+                so_ = set()
+                if ent in SOP:
+                    k_ = bisect.bisect_right(SOP[ent][0], a) - 1
+                    so_ = SOP[ent][1][k_] if k_ >= 0 else set()
+                dp_ = [pv for (pb, pv, dd_, fr_) in DES_P.get(ent, []) if pb <= a < pv and dd_ in so_ and fr_ is not None and fr_ <= row["d"]
+                       and (not refs_ or any(r_ < fr_ for r_ in refs_))]
                 row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = (max(dp_) if dp_ else None), bool(dp_)
                 docs_ = {str(row.get(f"doc_{e_}")) for e_ in ("ON", "PN") if row.get(f"doc_{e_}") is not None}
                 dc_ = [cv for (pb, cv, dd_) in CONF_P.get(ent, []) if pb <= a < cv and dd_ in docs_]
