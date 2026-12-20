@@ -189,12 +189,12 @@ def _capital_fre_trecho(blobs, autorizado=False):
     return {"tipo_capital": t, "aprov": aprov, "ON": on, "PN": pn, "valor_capital": vc}
 
 
-def _tesouraria_fre_trecho(blobs, entrega):
+def _tesouraria_fre_trecho(blobs, entrega, com_marca=False):
     """fase E, E5h (TESOURARIA_POSICAO_MAIS_RECENTE): a movimentação dos valores mobiliários mantidos em tesouraria de um FRE do RAD (trecho
     MovimentacaoValoresMobiliariosMantidosTesouraria.xml): só ações (CodigoValorMobiliario 1), espécie 1 = ON e 2 = PN, saldo final por exercício. Referência como em
     tesouraria_fre: min(fim do exercício, entrega), porque no exercício em curso o saldo final é o da entrega. As classes da mesma espécie somam. Movimentações em cadeia
     da mesma classe (FRE 8358 da 017655, 3.070.731 -> 3.036.149 -> 3.020.880) e blocos repetidos não somam (_saldos_sem_elos; E5i item 1, E5j).
-    Devolve {(espécie, referência): quantidade}."""
+    Devolve {(espécie, referência): quantidade}; com_marca: {(espécie, referência): (quantidade, posição sem data no XML)}."""
     import re as _re
     from datetime import date as _d
     lidos = []
@@ -223,7 +223,8 @@ def _tesouraria_fre_trecho(blobs, entrega):
     for esp, fim, bl in lidos:
         if fim is None and (esp, em_curso) not in datadas:
             blocos.setdefault((esp, em_curso), []).append(bl)
-    return {k: sum(bs[i][2] for i in _saldos_sem_elos(bs)) for k, bs in blocos.items()}
+    out = {k: sum(bs[i][2] for i in _saldos_sem_elos(bs)) for k, bs in blocos.items()}
+    return {k: (q, k not in datadas) for k, q in out.items()} if com_marca else out
 
 
 def _saldos_sem_elos(bs):
@@ -368,7 +369,7 @@ def _versoes_rad(E):
     sch_i = {"company_id": pl.String, "especie": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_ref": pl.Date, "data_pub": pl.Date,
              "pub_primeira": pl.Date, "versao_maxima": pl.Int64, "n_versoes_indice": pl.UInt32, "emitidas": pl.Float64, "tesouraria": pl.Float64}
     sch_t = {"company_id": pl.String, "especie": pl.String, "data_ref": pl.Date, "ano_fre": pl.Int32, "tesouraria": pl.Float64, "data_pub": pl.Date, "doc_id": pl.String,
-             "versao": pl.Int64, "tipo_doc": pl.String}
+             "versao": pl.Int64, "tipo_doc": pl.String, "sem_data": pl.Boolean}
     sch_r = {"id_rad": pl.String, "decisao": pl.String, "confirmado_por": pl.String, "confirmacao_data": pl.Date, "confirmacao_ON": pl.Float64,
              "confirmacao_PN": pl.Float64, "confirmacao_dias": pl.Int64, "confirmacao_posterior": pl.Boolean}
     vazio = (pl.DataFrame(schema=sch_f), pl.DataFrame(schema=sch_i), pl.DataFrame(schema=sch_r), pl.DataFrame(schema=sch_t))
@@ -428,9 +429,9 @@ def _versoes_rad(E):
         entrega = __import__("datetime").date.fromisoformat(r["data_entrega"][:10])
         if r["tipo_doc"] == "FRE":
             if _cm.TESOURARIA_POSICAO_MAIS_RECENTE:
-                for (esp, ref), q in sorted(_tesouraria_fre_trecho(blobs, entrega).items()):
+                for (esp, ref), (q, sd) in sorted(_tesouraria_fre_trecho(blobs, entrega, com_marca=True).items()):
                     rt.append({"company_id": r["company_id"], "especie": esp, "data_ref": ref, "ano_fre": int(r["ano_fre"]) if r["ano_fre"] else None, "tesouraria": q,
-                               "data_pub": entrega, "doc_id": r["id_rad"], "versao": int(r["versao"]), "tipo_doc": "FRE_tesouraria"})
+                               "data_pub": entrega, "doc_id": r["id_rad"], "versao": int(r["versao"]), "tipo_doc": "FRE_tesouraria", "sem_data": sd})
             c = _capital_fre_trecho(blobs)
             if (c is None or c["ON"] is None) and r["id_rad"] in so_autorizado:
                 ca = _capital_fre_trecho(blobs, autorizado=True)
@@ -1511,6 +1512,11 @@ def tesouraria_fre(E):
     if _cm.TESOURARIA_POSICAO_MAIS_RECENTE:
         # fase E, E5h: a tesouraria de cada versão do FRE do RAD (a vigente na sua entrega), que os dados abertos não guardam; versão já nos dados abertos não repete
         rad = _versoes_rad(E)[3].join(esp.select("doc_id").unique(), on="doc_id", how="anti")
+        # E5m: posição sem data no XML (exercício em curso) perde para a posição datada da mesma data já entregue por outro documento (020931, dezembro de 2011)
+        k3 = ["company_id", "especie", "data_ref"]
+        datadas = pl.concat([esp.select(*k3, "data_pub"), rad.filter(~pl.col("sem_data")).select(*k3, "data_pub")], how="vertical_relaxed") \
+            .group_by(k3).agg(pl.col("data_pub").min().alias("_pub_datada"))
+        rad = rad.join(datadas, on=k3, how="left").filter(~(pl.col("sem_data") & pl.col("_pub_datada").is_not_null() & (pl.col("_pub_datada") <= pl.col("data_pub"))))
         esp = pl.concat([esp, rad.select(esp.columns).cast(esp.schema)], how="vertical_relaxed")
     return esp, por_classe
 

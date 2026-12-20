@@ -159,6 +159,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 k_ = (r_["company_id"], r_["especie"], str(r_["doc_id"]), r_["data_ref"])
                 if k_ not in LEIT_T or r_["leitura_desde"] < LEIT_T[k_][0]:
                     LEIT_T[k_] = (r_["leitura_desde"], r_["causa_leitura"])
+        LEIT_DOC = {}                         # documento e data com alguma espécie para leitura (E5m: a outra espécie do mesmo documento também troca pelo ITR/DFP da data)
+        for (c_, e_, d_, r_), (ld_, ca_) in LEIT_T.items():
+            if ca_ != "mesmo_saldo_na_outra_especie" and ((c_, d_, r_) not in LEIT_DOC or ld_ < LEIT_DOC[(c_, d_, r_)]):
+                LEIT_DOC[(c_, d_, r_)] = ld_
         if CONTEMP and usar_estados:
             # v2.14 (T1): seleção da âncora pelos estados contemporâneos (acoes_docs_*_temporal, e02); a versão armazenada só vale desde a própria entrega
             st_e = E.ler_dado("acoes_docs_emitidas_temporal").with_columns((pl.col("versao") > 1).alias("versao_maior_que_1"))
@@ -930,7 +934,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             return l_[1] if l_ is not None and a >= l_[0] else None
                         c_ = _lt(ta) if ta is not None and anc["tipo"] != "SUCESSAO" else None
                         row[f"tesouraria_para_leitura_{esp}"] = c_
-                        if c_ is not None and c_ != "mesmo_saldo_na_outra_especie":
+                        ld_ = LEIT_DOC.get((ent, str(ta["doc_id"]), ta.get("ref_doc"))) if ta is not None and anc["tipo"] != "SUCESSAO" else None
+                        doc_em_leitura_ = ld_ is not None and a >= ld_
+                        if (c_ is not None and c_ != "mesmo_saldo_na_outra_especie") or (c_ is None and doc_em_leitura_):
                             mesma_ = escolher([x_ for x_ in tdocs if x_.get("tipo") in ("ITR", "DFP") and x_.get("ref_sel", x_["ref"]) == ta.get("ref_sel", ta["ref"]) and _lt(x_) is None],
                                               a, d)
                             if mesma_ is not None:
@@ -987,6 +993,15 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     if t_tot > e_tot * (1 + TOL_REL) + 1 and row.get(f"tes_ref_{esp}") is not None and ANC[esp]["ref"] > row[f"tes_ref_{esp}"] + timedelta(days=90):
                         TES[esp] = None
                         row[f"tesouraria_superada_desconsiderada_{esp}"] = True
+            # fase E, E5m: espécie sem ação emitida com tesouraria positiva, convertida em outra depois da data da posição por conversão sem razão (a reclassificação acima
+            # não levou o saldo): o saldo foi para a outra espécie em quantidade desconhecida; a outra espécie fica indeterminada, com a causa (002429, 014826)
+            CONV_SEM_RAZAO = set()
+            if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
+                for esp in ("ON", "PN"):
+                    if Q.get(esp) is not None and ANC.get(esp) is not None and sum(Q[esp].values()) == 0 and TES.get(esp) and sum(TES[esp].values()) > 0 and not leg[esp] \
+                            and TA.get(esp) and any(TA[esp]["ref"] < v_ <= d and k_ is None and MQ.especie_da_classe(co_) == esp and MQ.especie_da_classe(cd_) != esp
+                                                    for (v_, co_, cd_, k_, _q, _p) in em.cv):
+                        CONV_SEM_RAZAO.add("ON" if esp == "PN" else "PN")
             # quantidades por espécie
             for esp in ("ON", "PN"):
                 anc = ANC.get(esp)
@@ -999,6 +1014,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     est = "classe_inexistente" if (esp not in especies_instr.get(ent, set()) and not any(x_["pub"] <= a for x_ in emit_d.get((ent, esp), []))) else "ausente"
                 elif INFO[esp].get("indeterminado"):
                     est = "indeterminado"
+                elif esp in CONV_SEM_RAZAO:
+                    est = "indeterminado"
+                    row[f"tesouraria_para_leitura_{esp}"] = "tesouraria_de_especie_convertida_sem_razao"
                 else:
                     # v2.21 (D55b): emitidas determinadas e tesouraria indeterminada (conversão sem fonte compatível para a transferência): a quantidade emitida documentada
                     # fica; a tesouraria fica ausente (não zero), com motivo próprio de incerteza (N27) e fora do peso totalmente válido
