@@ -1362,6 +1362,19 @@ def alinhar_base_tesouraria(tes, emit, ev):
             if abs(c_pub - c_ref) > 1e-12:
                 if not x["tesouraria"]:
                     base, origem = "irrelevante_tesouraria_zero", "n.a."
+                elif _cm_b2.TESOURARIA_BASE_DAS_EMITIDAS and x["tipo_doc"] in ("ITR", "DFP"):
+                    # fase E, E5v (cartão do pesquisador de 20/12/2026, "A mesma base das emitidas"; chave TESOURARIA_BASE_DAS_EMITIDAS): no ITR/DFP a tesouraria e as
+                    # emitidas vêm do mesmo quadro de composição do capital, na mesma data, e por isso estão na mesma base. A tesouraria muda com recompras e
+                    # cancelamentos, de modo que compará-la com a anterior prova pouco (020842 DFP 53954 de 31/12/2015: 1.300.000 ações antes do grupamento 5:1
+                    # de 15/01/2016, lidas como posteriores contra os 15.508.800 do ITR 51710, cancelados em 12/11/2015). Segue a base das emitidas quando o
+                    # alinhar_base a provou (pre_evento ou pos_evento); sem essa prova, fica na data do balanço
+                    be = base_emit.get((cid, esp, x["doc_id"], x["versao"]))
+                    if be and be[0] in ("pre_evento", "pos_evento"):
+                        base, origem = be[0], "mesma_base_das_emitidas"
+                        if base == "pos_evento":
+                            ref_ef = x["data_pub"]
+                    else:
+                        base, origem = "pre_evento", "data_do_balanco_sem_prova_nas_emitidas"
                 else:
                     # comparador: entrega ANTERIOR da MESMA referência (mesmo número, só a base pode mudar); senão o documento de referência anterior publicado até a entrega
                     mesma = [y for y in docs[:i] if y["data_ref"] == x["data_ref"] and y["data_pub"] < x["data_pub"] and y["tesouraria"] and y["tesouraria"] > 0]
