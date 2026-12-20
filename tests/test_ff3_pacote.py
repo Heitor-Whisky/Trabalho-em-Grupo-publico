@@ -616,6 +616,10 @@ def test_e04_marcas_fre_posterior(tmp_path, monkeypatch):
     assert (r["fre_mantido_por_informacao_posterior"], r["fre_data_informacao_posterior"]) == (True, D("2022-09-13"))
     assert not e04.marcas_fre_posterior([], [], None, D("2022-09-30"), set(), {"119201"}, soc)["fre_mantido_por_informacao_posterior"]
     assert not e04.marcas_fre_posterior([], [], None, D("2022-08-31"), set(), {"i7"}, soc)["fre_mantido_por_informacao_posterior"]
+    # sem retificação identificada: a data é o primeiro corte seguinte em que o registro do corte já não tira o FRE
+    soc2 = ([D("2023-09-30"), D("2023-10-31"), D("2023-11-30")], [{"f9": None}, {"f9": None}, {}])
+    r2 = e04.marcas_fre_posterior([], [], None, D("2023-09-30"), set(), {"f9"}, soc2)
+    assert (r2["fre_mantido_por_informacao_posterior"], r2["fre_data_informacao_posterior"]) == (True, D("2023-11-30"))
 
 def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,

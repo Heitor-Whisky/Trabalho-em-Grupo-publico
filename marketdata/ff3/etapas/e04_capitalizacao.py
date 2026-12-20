@@ -108,11 +108,16 @@ def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs, soc=None):
     dp_ = [pv for (pb, pv, dd_, _fr) in des_p if pb <= a < pv and dd_ in so_ and dd_ in anc_all]
     dc_ = [cv for (pb, cv, dd_) in conf_p if pb <= a < cv and dd_ in docs]
     # marca do documento depois retificado (008672 08/2022): soc = (cortes ordenados, [{doc_id: data da informação posterior}]) dos FRE que o registro do corte
-    # tira e a principal mantém; a linha cuja âncora é um deles usa informação posterior (a retificação da prova); data = a entrega da última versão da prova
+    # tira e a principal mantém; a linha cuja âncora é um deles usa informação posterior (a retificação da prova); data = a entrega da última versão da prova,
+    # ou, sem retificação identificada, o primeiro corte seguinte em que o registro do corte já não tira o FRE
     mt_ = {}
     if soc is not None:
         k_ = bisect.bisect_right(soc[0], a) - 1
         mt_ = {d_: v_ for d_, v_ in (soc[1][k_] if k_ >= 0 else {}).items() if d_ in docs}
+        # prova _r23: sem retificação identificada (a principal mantém o FRE por outro documento posterior: confirmação, fluxo, prova de outro FRE), a data é a do
+        # primeiro corte seguinte em que o registro do corte já não tira o FRE (a informação estava conhecida até essa data); nenhum, fica vazia
+        for d_ in [d_ for d_, v_ in mt_.items() if v_ is None]:
+            mt_[d_] = next((soc[0][j_] for j_ in range(k_ + 1, len(soc[0])) if d_ not in soc[1][j_]), None)
     dm_ = [v_ for v_ in mt_.values() if v_ is not None]
     return {"fre_desmentido_data_prova": max(dp_) if dp_ else None, "fre_desmentido_prova_posterior": bool(dp_),
             "fre_data_confirmacao": max(dc_) if dc_ else None, "fre_confirmacao_posterior": bool(dc_),
