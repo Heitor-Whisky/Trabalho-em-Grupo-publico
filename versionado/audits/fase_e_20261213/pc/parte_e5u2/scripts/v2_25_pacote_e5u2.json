@@ -1,0 +1,71 @@
+{
+ "descricao": "FF3 2.25 (regras decididas em 07/12/2026), critério contemporâneo, pela cadeia do pacote. A declaração (insumos_v2_25.csv) é a lista arquivo a arquivo, com sha256, do que a rodada definitiva de 15/12/2026 leu; as pastas do RAD ficam numa linha de pasta, porque o e02 confere a coleta pelo conferencia_coleta.json. A declaração larga da primeira rodada (insumos_v2_25_largo.csv) fica como histórico: com ela, um arquivo apagado de uma pasta declarada passou sem aviso (COTAHIST 2010 e 2023, 15/12/2026). 'conferir' compara com a 2.24 (as diferenças são as das regras novas, cada linha com causa).",
+ "raiz": "C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA",
+ "ff3": "Trabalho Fama 3 Fatores",
+ "versao": "Trabalho Fama 3 Fatores/ff3_v2_25",
+ "insumos": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130",
+ "restaurados": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4",
+ "projeto": "Trabalho em Grupo",
+ "saida": "C:/motor_execucoes/ff3_pacote_v2_25_e5u2",
+ "criterio": "contemporanea",
+ "versao_rotulos": {
+  "rotulo": "2.25",
+  "rotulo_anterior": "2.24",
+  "pacote": "ff3_v3_12"
+ },
+ "python": "C:/Users/hcarr/anaconda3/python.exe",
+ "insumos_declarados": "C:/motor_execucoes/ff3_fonte_20261213/repo_e5u2_8f05/config/ff3/insumos_v2_25.csv",
+ "espelhos": {},
+ "datados": {
+  "E08": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_20261004/evidencias/E08_saidas_opa",
+  "E19": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/evidencias/E19_sucessoes_codigos",
+  "EVIDENCIAS_TG": [
+   "Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias",
+   "Trabalho em Grupo/data/audits/revisao_v11_1_20261004/evidencias",
+   "Trabalho em Grupo/data/audits/revisao_v11_1_20261004/universo_486_conciliacao",
+   "Trabalho em Grupo/data/audits/revisao_v11_2_20261005/evidencias"
+  ],
+  "EVENTOS_B": [
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_20261002",
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_recuperadas_20261003",
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_v11_20261004",
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/research/eventos_b3_fictor_v11_20261004",
+   "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/eventos_b3_20261207_cortado"
+  ],
+  "CENSO": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/universo_486_conciliacao",
+  "CADASTRO": "Trabalho em Grupo/data/raw/safras/20261124/cad/cad_cia_aberta.csv",
+  "DECISOES_RETORNO": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/revisao_v11_1_20261004/retornos/decisoes_retorno_v11_1.csv",
+  "CANDIDATOS": "Trabalho Fama 3 Fatores/ff3_v2_25/insumos_corte_20261130/restaurados_git_25ca24c4/data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"
+ },
+ "referencia": {
+  "camada": "Trabalho Fama 3 Fatores/ff3_v2_24/camada_dados/dados",
+  "dados": "Trabalho Fama 3 Fatores/ff3_v2_24/variantes/contemporanea/dados"
+ },
+ "regras": {
+  "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": true,
+  "REGRA_A_DUAS_PASSADAS": true,
+  "REGRA_A_POTENCIA_BRUTA": false,
+  "B2_REFERENCIA_ANTES_DA_APROVACAO": true,
+  "B2_VIZINHO_CONCORDANTE": true,
+  "VERSOES_RAD": true,
+  "RAD_NA_PRINCIPAL": false,
+  "ZERO_E_PASSO": true,
+  "ZERO_REGRA": "i",
+  "REINICIO_COM_TESTES": true,
+  "FRE_TODA_HISTORIA": true,
+  "PORTAO_FRE_CONFIRMADO": true,
+  "ANCORA_NA_DATA_EX": true,
+  "CAPITAL_EM_REAIS_IGNORADO": true,
+  "ITR_CONTRA_FRE_ZERO": true,
+  "EMPATE_ITR_ANTES_DO_FRE": true,
+  "TESOURARIA_POSICAO_MAIS_RECENTE": true,
+  "FRE_DESMENTIDO_PELO_SEGUINTE": true,
+  "QUADRO_ANTES_DO_FLUXO": true,
+  "FRE_SO_O_AUMENTO": true,
+  "TESOURARIA_BASE_DAS_EMITIDAS": true,
+  "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": true
+ },
+ "rad_versoes": "C:/motor_execucoes/fre_versoes_rad_20261207",
+ "conversoes_curadas": "versionado/insumos/ff3/conversoes_curadas.csv",
+ "documentos_extra": "C:/motor_execucoes/ff3_documentos_extra_20261220"
+}

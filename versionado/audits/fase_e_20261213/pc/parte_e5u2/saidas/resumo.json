@@ -1,0 +1,9 @@
+{
+ "config": "C:\\motor_execucoes\\wt_fase_e2\\versionado\\audits\\fase_e_20261213\\pc\\parte_e5u2\\scripts\\v2_25_pacote_e5u2.json",
+ "declarados": 18952,
+ "ok": 18952,
+ "falta": 0,
+ "sha256_diferente": 0,
+ "aprovado": true,
+ "sem_sha256_esperado": 1
+}
