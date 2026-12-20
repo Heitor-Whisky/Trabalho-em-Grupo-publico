@@ -1,0 +1,427 @@
+{
+ "total": [
+  {
+   "finalidade": "dezembro_formacao",
+   "linhas": 1,
+   "cias": 1,
+   "nulas": 0,
+   "mesma_tes_da_r3": 0,
+   "mesmo_valor_da_r3": 0,
+   "voltam_contra_e5l": 1,
+   "me_bi": 0.5284840512000001
+  },
+  {
+   "finalidade": "mensal",
+   "linhas": 10,
+   "cias": 4,
+   "nulas": 0,
+   "mesma_tes_da_r3": 10,
+   "mesmo_valor_da_r3": 9,
+   "voltam_contra_e5l": 10,
+   "me_bi": 277.90372258258003
+  }
+ ],
+ "por_companhia": [
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_025275",
+   "classe": "ON",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "len": 1,
+   "de": "2020-12",
+   "ate": "2020-12",
+   "tes": [
+    22402.0
+   ],
+   "tes_r3": [
+    null
+   ],
+   "tes_e5l": [
+    null
+   ],
+   "na_lista": [
+    2623226412.0
+   ],
+   "ef": null,
+   "me_bi": 0.53
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_004170",
+   "classe": "PN",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "len": 1,
+   "de": "2018-06",
+   "ate": "2018-06",
+   "tes": [
+    0.0
+   ],
+   "tes_r3": [
+    0.0
+   ],
+   "tes_e5l": [
+    null
+   ],
+   "na_lista": [
+    59405792.0
+   ],
+   "ef": 0.010679812733741745,
+   "me_bi": 260.49
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021350",
+   "classe": "ON",
+   "causa_leitura": "tesouraria_negativa",
+   "len": 3,
+   "de": "2013-05",
+   "ate": "2013-07",
+   "tes": [
+    1326171.0
+   ],
+   "tes_r3": [
+    1326171.0
+   ],
+   "tes_e5l": [
+    null
+   ],
+   "na_lista": [
+    -334029.0
+   ],
+   "ef": 0.0,
+   "me_bi": 6.69
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_023221",
+   "classe": "ON",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "len": 3,
+   "de": "2019-05",
+   "ate": "2019-07",
+   "tes": [
+    4230300.0
+   ],
+   "tes_r3": [
+    4230300.0
+   ],
+   "tes_e5l": [
+    null
+   ],
+   "na_lista": [
+    132951860.0
+   ],
+   "ef": 0.0,
+   "me_bi": 9.21
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_025275",
+   "classe": "ON",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "len": 3,
+   "de": "2020-12",
+   "ate": "2021-02",
+   "tes": [
+    22402.0
+   ],
+   "tes_r3": [
+    22402.0
+   ],
+   "tes_e5l": [
+    null
+   ],
+   "na_lista": [
+    2623226412.0
+   ],
+   "ef": 0.0,
+   "me_bi": 1.51
+  }
+ ],
+ "tres_dezembros": [
+  {
+   "company_id": "BR_CVM_005312",
+   "ano_mes": "2011-12",
+   "me_documental": 110548988.96,
+   "me_r3": 110548988.96,
+   "estado_PN": "zero_documentado",
+   "tes_PN": 0.0,
+   "emitidas_PN": 0.0
+  },
+  {
+   "company_id": "BR_CVM_020788",
+   "ano_mes": "2018-12",
+   "me_documental": 3390600393.18,
+   "me_r3": 3390600393.18,
+   "estado_PN": "zero_documentado",
+   "tes_PN": 0.0,
+   "emitidas_PN": 0.0
+  },
+  {
+   "company_id": "BR_CVM_022551",
+   "ano_mes": "2014-12",
+   "me_documental": 2970499491.87,
+   "me_r3": 2970499491.87,
+   "estado_PN": "zero_documentado",
+   "tes_PN": 0.0,
+   "emitidas_PN": 0.0
+  }
+ ],
+ "colunas_que_mudam_contra_e5l": [
+  {
+   "coluna": "tesouraria_para_leitura_ON",
+   "linhas": 10,
+   "cias": "021350 023221 025275"
+  },
+  {
+   "coluna": "tesouraria_para_leitura_PN",
+   "linhas": 1,
+   "cias": "004170"
+  },
+  {
+   "coluna": "tesouraria_classe_extinta_reclassificada",
+   "linhas": 1,
+   "cias": "004170"
+  },
+  {
+   "coluna": "tesouraria_superada_desconsiderada_ON",
+   "linhas": 7,
+   "cias": "023221 025275"
+  },
+  {
+   "coluna": "estado_ON",
+   "linhas": 10,
+   "cias": "021350 023221 025275"
+  },
+  {
+   "coluna": "circ_ON",
+   "linhas": 34,
+   "cias": "004170 019763 019909 020036 020931 021016 021350 023221 025275"
+  },
+  {
+   "coluna": "estado_PN",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "circ_PN",
+   "linhas": 11,
+   "cias": "002429 003980 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "q_ON",
+   "linhas": 34,
+   "cias": "004170 019763 019909 020036 020931 021016 021350 023221 025275"
+  },
+  {
+   "coluna": "q_PN",
+   "linhas": 11,
+   "cias": "002429 003980 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "q_PNA",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "q_PNB",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "q_PNC",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "q_PND",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "q_PN_total",
+   "linhas": 11,
+   "cias": "002429 003980 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "me_ON",
+   "linhas": 34,
+   "cias": "004170 019763 019909 020036 020931 021016 021350 023221 025275"
+  },
+  {
+   "coluna": "me_PN",
+   "linhas": 11,
+   "cias": "002429 003980 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "me_PNA",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "me_PNB",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "me_PNC",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "me_PND",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "me_documental",
+   "linhas": 44,
+   "cias": "002429 003980 004170 005312 006211 014826 019763 019909 020036 020788 020931 021016 021350 022551 023221 025275"
+  },
+  {
+   "coluna": "me_reconstruida",
+   "linhas": 44,
+   "cias": "002429 003980 004170 005312 006211 014826 019763 019909 020036 020788 020931 021016 021350 022551 023221 025275"
+  },
+  {
+   "coluna": "quantidade_comprovada_completa",
+   "linhas": 17,
+   "cias": "002429 004170 005312 006211 020788 021350 022551 023221 025275"
+  },
+  {
+   "coluna": "tem_documento",
+   "linhas": 18,
+   "cias": "002429 004170 005312 006211 014826 020788 021350 022551 023221 025275"
+  },
+  {
+   "coluna": "tesouraria_publicada_ON",
+   "linhas": 10,
+   "cias": "021350 023221 025275"
+  },
+  {
+   "coluna": "tesouraria_sem_incerteza_conhecida_ON",
+   "linhas": 11,
+   "cias": "004170 021350 023221 025275"
+  },
+  {
+   "coluna": "tesouraria_publicada_PN",
+   "linhas": 1,
+   "cias": "004170"
+  },
+  {
+   "coluna": "tesouraria_sem_incerteza_conhecida_PN",
+   "linhas": 1,
+   "cias": "004170"
+  },
+  {
+   "coluna": "tesouraria_sem_incerteza_conhecida",
+   "linhas": 16,
+   "cias": "002429 004170 006211 014826 020788 021350 023221 025275"
+  },
+  {
+   "coluna": "motivo_incerteza_tesouraria",
+   "linhas": 1,
+   "cias": "004170"
+  },
+  {
+   "coluna": "recon_status_PN",
+   "linhas": 1,
+   "cias": "005312"
+  },
+  {
+   "coluna": "tes_doc_PN",
+   "linhas": 4,
+   "cias": "003980 004170"
+  },
+  {
+   "coluna": "tes_ref_PN",
+   "linhas": 7,
+   "cias": "003980"
+  },
+  {
+   "coluna": "tes_ref_original_PN",
+   "linhas": 7,
+   "cias": "003980"
+  },
+  {
+   "coluna": "tes_pub_PN",
+   "linhas": 4,
+   "cias": "003980 004170"
+  },
+  {
+   "coluna": "tes_pub_versao_PN",
+   "linhas": 4,
+   "cias": "003980 004170"
+  },
+  {
+   "coluna": "tes_doc_ON",
+   "linhas": 115,
+   "cias": "003980 016101 019763 019909 020036 020435 020931 021016 021350 021482 022187 022357 023221 025275"
+  },
+  {
+   "coluna": "tes_ref_ON",
+   "linhas": 137,
+   "cias": "003980 016101 019763 019909 020036 020435 020931 021016 021482 022187 022357"
+  },
+  {
+   "coluna": "tes_ref_original_ON",
+   "linhas": 137,
+   "cias": "003980 016101 019763 019909 020036 020435 020931 021016 021482 022187 022357"
+  },
+  {
+   "coluna": "tes_pub_ON",
+   "linhas": 115,
+   "cias": "003980 016101 019763 019909 020036 020435 020931 021016 021350 021482 022187 022357 023221 025275"
+  },
+  {
+   "coluna": "tes_pub_versao_ON",
+   "linhas": 115,
+   "cias": "003980 016101 019763 019909 020036 020435 020931 021016 021350 021482 022187 022357 023221 025275"
+  },
+  {
+   "coluna": "sem_tes_ON",
+   "linhas": 10,
+   "cias": "021350 023221 025275"
+  },
+  {
+   "coluna": "emitidas_ON",
+   "linhas": 10,
+   "cias": "021350 023221 025275"
+  },
+  {
+   "coluna": "tes_ON",
+   "linhas": 34,
+   "cias": "004170 019763 019909 020036 020931 021016 021350 023221 025275"
+  },
+  {
+   "coluna": "circ_reconstruida_ON",
+   "linhas": 34,
+   "cias": "004170 019763 019909 020036 020931 021016 021350 023221 025275"
+  },
+  {
+   "coluna": "sem_tes_PN",
+   "linhas": 1,
+   "cias": "004170"
+  },
+  {
+   "coluna": "emitidas_PN",
+   "linhas": 8,
+   "cias": "002429 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "tes_PN",
+   "linhas": 11,
+   "cias": "002429 003980 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "circ_reconstruida_PN",
+   "linhas": 11,
+   "cias": "002429 003980 004170 005312 006211 014826 020788 022551"
+  },
+  {
+   "coluna": "classe_pn_fora_do_conjunto",
+   "linhas": 1,
+   "cias": "004170"
+  }
+ ]
+}

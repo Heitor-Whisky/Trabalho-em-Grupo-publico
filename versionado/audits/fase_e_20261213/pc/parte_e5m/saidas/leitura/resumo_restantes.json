@@ -1,0 +1,517 @@
+{
+ "situacao": [
+  {
+   "antigo": false,
+   "usa": true,
+   "finalidade": "mensal",
+   "len": 14
+  },
+  {
+   "antigo": true,
+   "usa": false,
+   "finalidade": "mensal",
+   "len": 25
+  },
+  {
+   "antigo": true,
+   "usa": true,
+   "finalidade": "mensal",
+   "len": 11
+  },
+  {
+   "antigo": true,
+   "usa": true,
+   "finalidade": "dezembro_formacao",
+   "len": 1
+  }
+ ],
+ "antigas": [
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_003980",
+   "len": 3,
+   "ano_mes": "2012-05 2012-06 2012-07",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019763",
+   "len": 5,
+   "ano_mes": "2012-05 2012-06 2012-07 2012-08 2012-09",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019909",
+   "len": 3,
+   "ano_mes": "2013-05 2013-06 2013-07",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020036",
+   "len": 5,
+   "ano_mes": "2022-09 2022-10 2022-11 2022-12 2023-01",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020931",
+   "len": 3,
+   "ano_mes": "2012-05 2012-06 2012-07",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021016",
+   "len": 6,
+   "ano_mes": "2013-05 2013-06 2013-07 2013-08 2013-09 2013-10",
+   "ef": 0.0
+  },
+  {
+   "sit": "fica: empate com posição datada já entregue",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_003980",
+   "len": 3,
+   "ano_mes": "2012-02 2012-03 2012-04",
+   "ef": 5.4002124678986796e-05
+  },
+  {
+   "sit": "fica: empate com posição datada já entregue",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019763",
+   "len": 2,
+   "ano_mes": "2012-03 2012-04",
+   "ef": 1.4193326632883085e-06
+  },
+  {
+   "sit": "fica: empate com posição datada já entregue",
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020931",
+   "len": 1,
+   "ano_mes": "2011-12",
+   "ef": 0.02048945575502592
+  },
+  {
+   "sit": "fica: empate com posição datada já entregue",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021016",
+   "len": 1,
+   "ano_mes": "2013-04",
+   "ef": 0.0009742620477757313
+  },
+  {
+   "sit": "fica: sem posição datada na mesma referência",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_003980",
+   "len": 3,
+   "ano_mes": "2011-11 2011-12 2012-01",
+   "ef": 3.240453955399847e-05
+  },
+  {
+   "sit": "fica: sem posição datada na mesma referência",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019763",
+   "len": 1,
+   "ano_mes": "2011-09",
+   "ef": 1.4193326632883085e-06
+  },
+  {
+   "sit": "fica: sem posição datada na mesma referência",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019909",
+   "len": 1,
+   "ano_mes": "2013-02",
+   "ef": 9.444308797235124e-07
+  }
+ ],
+ "especie_sem_emissao_zerada": [
+  {
+   "company_id": "BR_CVM_002429",
+   "finalidade": "mensal",
+   "ano_mes": "2020-12",
+   "especie": "PN",
+   "tes_doc": "97967",
+   "tes_ref": "2020-09-30",
+   "me": 1383592706.6499999,
+   "me_r3": null,
+   "tes_outra": 24000.0,
+   "emitidas_outra": 256720235.0,
+   "saldo_zerado": 2352000.0,
+   "itr_seguinte": "2020-12-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 2376000.0
+  },
+  {
+   "company_id": "BR_CVM_002429",
+   "finalidade": "mensal",
+   "ano_mes": "2021-01",
+   "especie": "PN",
+   "tes_doc": "97967",
+   "tes_ref": "2020-09-30",
+   "me": 1429798028.95,
+   "me_r3": null,
+   "tes_outra": 24000.0,
+   "emitidas_outra": 256720235.0,
+   "saldo_zerado": 2352000.0,
+   "itr_seguinte": "2021-03-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 2376000.0
+  },
+  {
+   "company_id": "BR_CVM_005312",
+   "finalidade": "dezembro_formacao",
+   "ano_mes": "2011-12",
+   "especie": "PN",
+   "tes_doc": "19115",
+   "tes_ref": "2011-12-31",
+   "me": 110548988.96,
+   "me_r3": 110548988.96,
+   "tes_outra": 0.0,
+   "emitidas_outra": 257090672.0,
+   "saldo_zerado": 117072.0,
+   "itr_seguinte": "2020-03-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 780.0
+  },
+  {
+   "company_id": "BR_CVM_006211",
+   "finalidade": "mensal",
+   "ano_mes": "2013-12",
+   "especie": "PN",
+   "tes_doc": "32366",
+   "tes_ref": "2013-09-30",
+   "me": 803847239.9999999,
+   "me_r3": null,
+   "tes_outra": 0.0,
+   "emitidas_outra": 99981000.0,
+   "saldo_zerado": 2400000.0,
+   "itr_seguinte": "2013-12-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 0.0
+  },
+  {
+   "company_id": "BR_CVM_014826",
+   "finalidade": "mensal",
+   "ano_mes": "2020-03",
+   "especie": "PN",
+   "tes_doc": "91097",
+   "tes_ref": "2019-12-31",
+   "me": 17781455234.34,
+   "me_r3": null,
+   "tes_outra": 0.0,
+   "emitidas_outra": 268035201.0,
+   "saldo_zerado": 233000.0,
+   "itr_seguinte": "2020-03-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 239000.0
+  },
+  {
+   "company_id": "BR_CVM_020788",
+   "finalidade": "dezembro_formacao",
+   "ano_mes": "2018-12",
+   "especie": "PN",
+   "tes_doc": "84885",
+   "tes_ref": "2018-12-31",
+   "me": 3390600393.18,
+   "me_r3": 3390600393.18,
+   "tes_outra": 290739.0,
+   "emitidas_outra": 621279822.0,
+   "saldo_zerado": 2138475.0,
+   "itr_seguinte": "2019-06-30",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 1689860.0
+  },
+  {
+   "company_id": "BR_CVM_021350",
+   "finalidade": "mensal",
+   "ano_mes": "2013-05",
+   "especie": "PN",
+   "tes_doc": "25252",
+   "tes_ref": "2012-12-31",
+   "me": 2540547537.0,
+   "me_r3": 2540547537.0,
+   "tes_outra": 1326171.0,
+   "emitidas_outra": 155298749.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2013-06-30",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 1337825.0
+  },
+  {
+   "company_id": "BR_CVM_021350",
+   "finalidade": "mensal",
+   "ano_mes": "2013-06",
+   "especie": "PN",
+   "tes_doc": "25252",
+   "tes_ref": "2012-12-31",
+   "me": 2070931174.1,
+   "me_r3": 2070931174.1,
+   "tes_outra": 1326171.0,
+   "emitidas_outra": 155298749.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2013-06-30",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 1337825.0
+  },
+  {
+   "company_id": "BR_CVM_021350",
+   "finalidade": "mensal",
+   "ano_mes": "2013-07",
+   "especie": "PN",
+   "tes_doc": "25252",
+   "tes_ref": "2012-12-31",
+   "me": 2078629803.0,
+   "me_r3": 2078629803.0,
+   "tes_outra": 1326171.0,
+   "emitidas_outra": 155298749.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2013-09-30",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 2496001.0
+  },
+  {
+   "company_id": "BR_CVM_022551",
+   "finalidade": "dezembro_formacao",
+   "ano_mes": "2014-12",
+   "especie": "PN",
+   "tes_doc": "48762",
+   "tes_ref": "2014-12-31",
+   "me": 2970499491.87,
+   "me_r3": 2970499491.87,
+   "tes_outra": 0.0,
+   "emitidas_outra": 261257651.0,
+   "saldo_zerado": 18200.0,
+   "itr_seguinte": "2015-09-30",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 445700.0
+  },
+  {
+   "company_id": "BR_CVM_023221",
+   "finalidade": "mensal",
+   "ano_mes": "2019-05",
+   "especie": "PN",
+   "tes_doc": "81621",
+   "tes_ref": "2018-12-31",
+   "me": 2842135465.7999997,
+   "me_r3": 2842135465.7999997,
+   "tes_outra": 4230300.0,
+   "emitidas_outra": 128721560.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2019-06-30",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 0.0
+  },
+  {
+   "company_id": "BR_CVM_023221",
+   "finalidade": "mensal",
+   "ano_mes": "2019-06",
+   "especie": "PN",
+   "tes_doc": "81621",
+   "tes_ref": "2018-12-31",
+   "me": 3093607811.0,
+   "me_r3": 3093607811.0,
+   "tes_outra": 4230300.0,
+   "emitidas_outra": 128721560.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2019-06-30",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 0.0
+  },
+  {
+   "company_id": "BR_CVM_023221",
+   "finalidade": "mensal",
+   "ano_mes": "2019-07",
+   "especie": "PN",
+   "tes_doc": "81621",
+   "tes_ref": "2018-12-31",
+   "me": 3279099788.4,
+   "me_r3": 3279099788.4,
+   "tes_outra": 4230300.0,
+   "emitidas_outra": 128721560.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2019-09-30",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 0.0
+  },
+  {
+   "company_id": "BR_CVM_025275",
+   "finalidade": "dezembro_formacao",
+   "ano_mes": "2020-12",
+   "especie": "PN",
+   "tes_doc": "102396",
+   "tes_ref": "2020-12-31",
+   "me": 528484051.20000005,
+   "me_r3": null,
+   "tes_outra": 22402.0,
+   "emitidas_outra": 22415794.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2021-03-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 28599.0
+  },
+  {
+   "company_id": "BR_CVM_025275",
+   "finalidade": "mensal",
+   "ano_mes": "2020-12",
+   "especie": "PN",
+   "tes_doc": "98420",
+   "tes_ref": "2020-09-30",
+   "me": 528484051.20000005,
+   "me_r3": 528484051.20000005,
+   "tes_outra": 22402.0,
+   "emitidas_outra": 22415794.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2020-12-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 22402.0
+  },
+  {
+   "company_id": "BR_CVM_025275",
+   "finalidade": "mensal",
+   "ano_mes": "2021-01",
+   "especie": "PN",
+   "tes_doc": "98420",
+   "tes_ref": "2020-09-30",
+   "me": 491087086.56,
+   "me_r3": 491087086.56,
+   "tes_outra": 22402.0,
+   "emitidas_outra": 22415794.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2021-03-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 28599.0
+  },
+  {
+   "company_id": "BR_CVM_025275",
+   "finalidade": "mensal",
+   "ano_mes": "2021-02",
+   "especie": "PN",
+   "tes_doc": "98420",
+   "tes_ref": "2020-09-30",
+   "me": 485936606.4,
+   "me_r3": 485936606.4,
+   "tes_outra": 22402.0,
+   "emitidas_outra": 22415794.0,
+   "saldo_zerado": 0.0,
+   "itr_seguinte": "2021-03-31",
+   "itr_seguinte_na_especie": 0.0,
+   "itr_seguinte_na_outra": 28599.0
+  }
+ ],
+ "mesmo_saldo": [
+  {
+   "company_id": "BR_CVM_024112",
+   "finalidade": "mensal",
+   "ano_mes": "2019-05",
+   "especie_na_lista": "ON",
+   "fre": "84607",
+   "ref": "2018-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 0.0,
+    "PN": 332980.0
+   },
+   "itr_anterior_ref": "2018-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 282980.0
+   }
+  },
+  {
+   "company_id": "BR_CVM_024112",
+   "finalidade": "mensal",
+   "ano_mes": "2019-06",
+   "especie_na_lista": "ON",
+   "fre": "84607",
+   "ref": "2018-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 0.0,
+    "PN": 332980.0
+   },
+   "itr_anterior_ref": "2018-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 282980.0
+   }
+  },
+  {
+   "company_id": "BR_CVM_024112",
+   "finalidade": "mensal",
+   "ano_mes": "2019-07",
+   "especie_na_lista": "ON",
+   "fre": "84607",
+   "ref": "2018-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 0.0,
+    "PN": 332980.0
+   },
+   "itr_anterior_ref": "2018-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 282980.0
+   }
+  },
+  {
+   "company_id": "BR_CVM_012653",
+   "finalidade": "mensal",
+   "ano_mes": "2014-05",
+   "especie_na_lista": "PN",
+   "fre": "38693",
+   "ref": "2013-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 30613500.0,
+    "PN": 0.0
+   },
+   "itr_anterior_ref": "2013-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 30113500.0
+   }
+  },
+  {
+   "company_id": "BR_CVM_012653",
+   "finalidade": "mensal",
+   "ano_mes": "2014-06",
+   "especie_na_lista": "PN",
+   "fre": "38693",
+   "ref": "2013-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 30613500.0,
+    "PN": 0.0
+   },
+   "itr_anterior_ref": "2013-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 30113500.0
+   }
+  }
+ ],
+ "fora_da_tesouraria_novas_contra_e5l": [
+  {
+   "coluna": "emitidas_PN",
+   "linhas": 4,
+   "cias": "BR_CVM_002429 BR_CVM_006211 BR_CVM_014826"
+  },
+  {
+   "coluna": "quantidade_comprovada_completa",
+   "linhas": 4,
+   "cias": "BR_CVM_002429 BR_CVM_006211 BR_CVM_025275"
+  },
+  {
+   "coluna": "tem_documento",
+   "linhas": 5,
+   "cias": "BR_CVM_002429 BR_CVM_006211 BR_CVM_014826 BR_CVM_025275"
+  },
+  {
+   "coluna": "emitidas_ON",
+   "linhas": 1,
+   "cias": "BR_CVM_025275"
+  }
+ ]
+}
