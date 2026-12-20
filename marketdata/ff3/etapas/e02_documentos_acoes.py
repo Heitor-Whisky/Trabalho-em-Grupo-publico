@@ -1224,7 +1224,7 @@ def alinhar_base(emit, ev):
                     soma_ = sum({d: q for (d, q) in sorted(fls_, reverse=True)}.values())
                     # 4ª/5ª prova: "aumento" igual ao total de ações de outro FRE da companhia (007811 FRE 46808 informa o total do quadro no campo do aumento) não move.
                     # Só quando o total desse FRE (de referência na data do fluxo ou depois, entregue até o corte) não é menor que o quadro, pois o total depois do
-                    # aumento não diminui, e quadro + aumento não aparece em nenhum outro documento entregue até o corte; senão é o FRE que pôs só o aumento como
+                    # aumento não diminui, e quadro + aumento não aparece em nenhum outro documento entregue até o corte com referência até 800 dias depois do fluxo; senão é o FRE que pôs só o aumento como
                     # total (020362, 014320, 008605)
                     def _visto(z):
                         return z["doc_id"] != x["doc_id"] and z["emitidas"] and z["emitidas"] > 0 and (corte_fl is None or z["data_pub"] <= corte_fl)
@@ -1232,7 +1232,8 @@ def alinhar_base(emit, ev):
                     total_no_aumento_ = any(
                         any(z["tipo_doc"] == "FRE" and _visto(z) and z["data_ref"] >= d and abs(abs(q) / z["emitidas"] - 1) <= 0.01 and z["emitidas"] >= x["emitidas"]
                             for z in docs)
-                        and not any(_visto(w) and abs(w["emitidas"] / (x["emitidas"] + q) - 1) <= 0.005 for w in docs if x["emitidas"] + q > 0)
+                        and not any(_visto(w) and d <= w["data_ref"] <= d + __import__("datetime").timedelta(days=800)
+                                    and abs(w["emitidas"] / (x["emitidas"] + q) - 1) <= 0.005 for w in docs if x["emitidas"] + q > 0)
                         for (d, q) in fls_)
                     if fls_ and not total_no_aumento_ and min(dproj_) > y["data_ref"] and x["emitidas"] + soma_ > 0 \
                             and abs(cum_em(chave, x["data_ref"]) - cum_em(chave, y["data_ref"])) <= 1e-12 and abs(x["emitidas"] / y["emitidas"] - 1) <= 0.005:
