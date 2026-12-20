@@ -2,6 +2,7 @@
 executor num mundo sintético pequeno, com a vigia dos insumos declarados e a gravação fora da pasta da versão."""
 import ast
 import csv
+import re
 import hashlib
 import json
 import sys
@@ -966,3 +967,19 @@ def test_e02_tesouraria_na_base_das_emitidas_do_mesmo_documento(tmp_path, monkey
     des = _tes_base(tmp_path, monkeypatch, False)
     assert des["dfp"] == ("pos_evento", "documento_anterior", D("2016-01-15"))                       # 2.24: menor distância, sem folga
     assert des["p2"][:2] == ("pre_evento", "documento_anterior")
+
+
+def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
+    """Fase E (E5t/E5u): a 2.25 lê da pasta "documentos_extra" as 10 DFP de 31/12 baixadas do RAD (cartão de 20/12/2026, "Só os 10 das linhas NA"),
+    cada uma declarada com sha256 e bytes; a 2.24 não tem a chave."""
+    v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
+    v24 = json.loads((ROOT / "config/ff3/v2_24_pacote.json").read_text("utf8"))
+    assert "documentos_extra" not in v24
+    pasta = v25["documentos_extra"]
+    with open(ROOT / "config/ff3/insumos_v2_25.csv", encoding="utf8", newline="") as f:
+        dec = [r for r in csv.DictReader(f) if r["caminho"].startswith(pasta + "/")]
+    nomes = sorted(r["caminho"].rsplit("/", 1)[1] for r in dec)
+    assert len(nomes) == 10 and all(re.match(r"^CVM\d{6}_\d{4}-\d{2}-\d{2}_DFP_\d+\.zip$", n) for n in nomes)
+    assert {n.split("_")[-1][:-4] for n in nomes} == {"35957", "34636", "25161", "5891", "53954", "5365", "6769", "8800", "8617", "9688"}
+    assert all(len(r["sha256"]) == 64 and int(r["bytes"]) > 0 for r in dec)
+    assert all(r["caminho"].startswith(pasta + "/docs/") for r in dec)
