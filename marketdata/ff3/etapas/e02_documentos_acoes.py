@@ -1526,7 +1526,8 @@ def fre_desmentidos(emit, kd):
     quantidade de ações em relação ao documento anterior e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois dele, que repete a quantidade
     antiga, fica fora (todas as espécies), com a causa e a data da prova (a entrega do ITR/DFP). Igualdade a 0,5% em cada espécie (zero com zero). O ITR/DFP que
     bate com o FRE em outra escala de mil não desmente (N1 da revisão do PR 103). "Os dois", "nenhum" e FRE sem ITR/DFP seguinte não mudam. Só prova o ITR/DFP
-    com data de referência igual ou posterior à aprovação do capital no quadro 17.1 do FRE (2ª prova do PR 117); FRE sem essa data fica.
+    com data de referência igual ou posterior à aprovação do capital no quadro 17.1 do FRE (2ª prova do PR 117) e à entrega do FRE (3ª prova); FRE sem a data
+    de aprovação fica. A diferença de cada espécie é medida contra o total de ações (3ª prova).
     Devolve as chaves (kd + especie) e guarda o registro em _DESMENTIDOS_D225."""
     global _DESMENTIDOS_D225
     if "data_autorizacao_17_1" not in emit.columns:
@@ -1539,13 +1540,11 @@ def fre_desmentidos(emit, kd):
             doc = doc.with_columns(pl.lit(None, pl.Float64).alias(e_))
 
     def igual(a, b, f=1.0):
-        for e_ in ("ON", "PN"):
-            qa, qb = a[e_] or 0.0, (b[e_] or 0.0) * f
-            if qa <= 0 and qb <= 0:
-                continue
-            if qa <= 0 or qb <= 0 or abs(qb / qa - 1) > 0.005:
-                return False
-        return True
+        # 3ª prova do PR 117: diferença de cada espécie medida contra o total de ações (ON + PN) do maior dos dois, a 0,5% (Vale: 12 PN em bilhões não é mudança)
+        tot = max(sum(max(a[e_] or 0.0, 0.0) for e_ in ("ON", "PN")), sum(max(b[e_] or 0.0, 0.0) * f for e_ in ("ON", "PN")))
+        if tot <= 0:
+            return True
+        return all(abs(max(a[e_] or 0.0, 0.0) - max(b[e_] or 0.0, 0.0) * f) <= 0.005 * tot for e_ in ("ON", "PN"))
     td = __import__("datetime").timedelta
     reg, fora = [], []
     for (cid,), g in doc.sort("company_id", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao").group_by(["company_id"], maintain_order=True):
@@ -1558,8 +1557,10 @@ def fre_desmentidos(emit, kd):
             # não podia trazer a mudança); FRE sem data de aprovação não tem prova possível e fica
             if f["_aprov"] is None:
                 continue
+            # 3ª prova do PR 117: e com data de referência igual ou posterior à entrega do FRE (balanço entre a aprovação e a entrega trocou quantidade certa
+            # por errada em 21 linhas: a emissão aprovada pode ainda não estar homologada na data do balanço)
             seg = [z for z in ds[i + 1:] if z["tipo_doc"] in ("ITR", "DFP") and f["data_pub"] < z["data_pub"] <= f["data_pub"] + td(days=200)
-                   and z["data_ref"] >= f["_aprov"]]
+                   and z["data_ref"] >= max(f["_aprov"], f["data_pub"])]
             if not ant or not seg:
                 continue
             p_, n_ = ant[-1], seg[0]

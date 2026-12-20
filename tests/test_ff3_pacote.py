@@ -632,6 +632,14 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("I", "ITR", "i1", "2019-11-10", 100.0)
     doc("I", "FRE", "i2", "2020-01-31", 150.0, aprov=None)           # sem data de aprovação: sem prova possível, fica
     doc("I", "ITR", "i3", "2020-05-10", 100.0)
+    # 3ª prova do PR 117: balanço de referência entre a aprovação e a entrega do FRE não prova
+    doc("L", "ITR", "l1", "2019-08-10", 100.0, ref="2019-06-30")
+    doc("L", "FRE", "l2", "2020-05-31", 150.0, aprov="2020-01-15")
+    doc("L", "ITR", "l3", "2020-08-10", 100.0, ref="2020-03-31")     # referência antes da entrega: não prova, fica
+    # diferença de uma espécie pequena perto do total de ações não é mudança (Vale: 12 PN)
+    doc("M", "ITR", "m1", "2019-11-10", 5e9, 12.0)
+    doc("M", "FRE", "m2", "2020-01-31", 5e9, 0.0)
+    doc("M", "ITR", "m3", "2020-05-10", 5e9, 12.0)
     emit = pl.DataFrame(linhas)
     fora = pac.fre_desmentidos(emit, kd)
     assert sorted(set(fora["doc_id"])) == ["a2", "h2"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
