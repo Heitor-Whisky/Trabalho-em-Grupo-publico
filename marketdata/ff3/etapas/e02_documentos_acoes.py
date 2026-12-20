@@ -1697,7 +1697,10 @@ def fluxos(E, led, emit, corte=None):
     rep = a.sort("entrega").group_by("company_id", "especie", "data", "_c").agg(pl.col("delta_informado").first().alias("_rep"), pl.col("_delta_vp").first().alias("_rep_vp"))
     a = a.join(rep, on=["company_id", "especie", "data", "_c"]).with_columns(pl.col("_rep").alias("delta_informado"), pl.col("_rep_vp").alias("_delta_vp")).drop("_c", "_rep", "_rep_vp")
     a = a.sort("company_id", "especie", "delta_informado", "data").with_columns(((pl.col("data").diff().over("company_id", "especie", "delta_informado").dt.total_days().fill_null(9999)) > 400).cum_sum().over("company_id", "especie", "delta_informado").alias("_g"))
-    a = a.group_by("company_id", "especie", "delta_informado", "_g").agg(pl.col("_delta_vp").first(), pl.col("data").min(), pl.col("entrega").min().alias("data_pub_primeira"), pl.col("quantidade_especie_limitada_pelo_total").any(),
+    # marketdata (revisão do PR 117, M3; chave FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE): a data mais antiga e a entrega do FRE que a informa (002437: deliberação de
+    # 11/01/2011 só no FRE de 28/05/2012; a entrega de 18/05/2011 é de outro FRE, com a emissão de 16/03/2011); desligada, a entrega mais antiga do grupo
+    ent_ = pl.col("entrega").sort_by("data", "entrega").first() if _cm_b2.FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE else pl.col("entrega").min()
+    a = a.group_by("company_id", "especie", "delta_informado", "_g").agg(pl.col("_delta_vp").first(), pl.col("data").min(), ent_.alias("data_pub_primeira"), pl.col("quantidade_especie_limitada_pelo_total").any(),
                                                                         pl.col("ID_Documento").sort_by("entrega").first().alias("doc_id"), pl.col("conflito_entre_fre").any(),
                                                                         *[pl.col(c_).drop_nulls().first() for c_ in _COLS_D43[1:]]).drop("_g").sort("company_id", "especie", "data")
     # quantidade anterior = emitidas do último documento com referência <= data (mesma espécie)

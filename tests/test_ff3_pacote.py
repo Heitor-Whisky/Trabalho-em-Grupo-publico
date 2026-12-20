@@ -592,6 +592,29 @@ def _e02_pacote(tmp_path, monkeypatch, regras):
     return _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
 
 
+def test_e02_fluxo_data_e_entrega_do_mesmo_fre(tmp_path, monkeypatch):
+    """Revisão do PR 117 (M3; chave FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE): o aumento informado por dois FRE fica com a data mais antiga e a entrega do FRE que a
+    informa (002437: deliberação de 11/01/2011 só no FRE de 28/05/2012; o FRE de 18/05/2011 traz a emissão de 16/03/2011); desligada, a entrega mais antiga."""
+    D = date.fromisoformat
+    S = pl.String
+    aum = pl.DataFrame({"company_id": ["A", "A"], "ID_Documento": ["8288", "18280"], "Tipo_Subscricao": ["Pública", "Pública"],
+                        "Data_Emissao": ["2011-03-16", None], "Data_Deliberacao": [None, "2011-01-11"], "data_entrega": ["2011-05-18", "2012-05-28"],
+                        "Quantidade_Total_Acoes": ["182026770", "182026770"], "Valor_Total_Emissao": [None, None], "Preco_Emissao": [None, None],
+                        "Fator_Cotacao": ["Unidade", "Unidade"], "Quantidade_Acoes_Ordinarias": ["182026770", "182026770"], "Quantidade_Acoes_Preferenciais": ["0", "0"]},
+                       schema={k: S for k in ("company_id", "ID_Documento", "Tipo_Subscricao", "Data_Emissao", "Data_Deliberacao", "data_entrega", "Quantidade_Total_Acoes",
+                                              "Valor_Total_Emissao", "Preco_Emissao", "Fator_Cotacao", "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais")})
+    red = pl.DataFrame(schema={k: S for k in ("company_id", "ID_Documento", "Data_Reducao", "data_entrega", "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais")})
+
+    class _E:
+        def ler_v2(self, nome):
+            return {"fre_aumento": aum, "fre_reducao": red}[nome]
+    led = pl.DataFrame(schema={"company_id": S, "especie": S, "label": S, "data_ex": pl.Date, "razao": pl.Float64, "evento_id": S})
+    emit = pl.DataFrame({"company_id": ["A"], "especie": ["ON"], "data_ref": [D("2010-09-30")], "emitidas": [722996757.0], "descartado_por_inconsistencia": [False]})
+    for ligada, entrega in ((True, D("2012-05-28")), (False, D("2011-05-18"))):
+        pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": ligada})
+        fl = pac.fluxos(_E(), led, emit).filter(pl.col("especie") == "ON")
+        assert fl.height == 1 and (fl["data"][0], fl["data_pub_primeira"][0]) == (D("2011-01-11"), entrega)
+
 def test_e04_marcas_fre_posterior(tmp_path, monkeypatch):
     """Revisão do PR 117 (N4) e do PR 121 (B1, B2): a marca de prova posterior vale só quando o FRE desmentido é um dos que só a principal tira no corte
     vigente e a seleção da âncora com os FRE que só a principal tira o escolhe; a de confirmação posterior, quando a âncora é o próprio FRE confirmado depois."""
@@ -620,6 +643,9 @@ def test_e04_marcas_fre_posterior(tmp_path, monkeypatch):
     soc2 = ([D("2023-09-30"), D("2023-10-31"), D("2023-11-30")], [{"f9": None}, {"f9": None}, {}])
     r2 = e04.marcas_fre_posterior([], [], None, D("2023-09-30"), set(), {"f9"}, soc2)
     assert (r2["fre_mantido_por_informacao_posterior"], r2["fre_data_informacao_posterior"]) == (True, D("2023-11-30"))
+    # revisão do PR 123 (B1): FRE confirmado depois leva a data exata da confirmação
+    r3 = e04.marcas_fre_posterior([], [(D("2023-09-15"), D("2023-11-07"), "f9")], None, D("2023-09-30"), set(), {"f9"}, soc2)
+    assert (r3["fre_data_informacao_posterior"], r3["fre_data_confirmacao"]) == (D("2023-11-07"), D("2023-11-07"))
 
 def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,
