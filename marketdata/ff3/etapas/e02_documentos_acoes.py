@@ -1730,6 +1730,8 @@ _DESMENTIDOS_D225 = []      # marketdata: registro da última cadeia (a principa
 
 _CORTE_ATUAL = None         # revisão do PR 117 (N4): corte da contemporânea em curso (estados_contemporaneos); None na principal
 _SO_PRINCIPAL = []          # N4: por companhia refeita em cada corte, os FRE que só o registro da principal tira (o registro do próprio corte não tiraria)
+_SO_CORTE = []              # marca do documento depois retificado (008672): por companhia refeita em cada corte, os FRE que o registro do corte tira e a principal mantém
+_VERSAO_FINAL = {}          # (companhia, tipo, referência) -> entrega da última versão do ITR/DFP na cadeia principal
 _DES_PRINCIPAL = None       # revisão do PR 117 (A3): chaves dos FRE desmentidos na cadeia principal (todos os documentos), aplicadas em cada corte da contemporânea
 _CONFIRMADOS_D225 = []      # revisão do PR 117 (N2): FRE que repetem número já desmentido e que o ITR/DFP seguinte confirma (valem desde a entrega)
 
@@ -1880,7 +1882,7 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
             fora.append({k: f[k] for k in kd})
             reg.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "data_ref": f["data_ref"], "data_autorizacao_17_1": f["_aprov"], "ON": f["ON"], "PN": f["PN"], "causa": causa,
                         "anterior_tipo": p_["tipo_doc"], "anterior_doc_id": str(p_["doc_id"]), "anterior_data_pub": p_["data_pub"], "anterior_ON": p_["ON"], "anterior_PN": p_["PN"],
-                        "prova_tipo": n_["tipo_doc"], "prova_doc_id": str(n_["doc_id"]), "data_prova": n_["data_pub"], "prova_ON": n_["ON"], "prova_PN": n_["PN"]})
+                        "prova_tipo": n_["tipo_doc"], "prova_doc_id": str(n_["doc_id"]), "prova_data_ref": n_.get("data_ref"), "data_prova": n_["data_pub"], "prova_ON": n_["ON"], "prova_PN": n_["PN"]})
     _DESMENTIDOS_D225, _CONFIRMADOS_D225 = reg, conf_
     chaves = pl.DataFrame(fora, schema={k: emit.schema[k] for k in kd}) if fora else pl.DataFrame(schema={k: emit.schema[k] for k in kd})
     return emit.select(*kd, "especie").join(chaves, on=kd, how="inner").unique()
@@ -1949,6 +1951,15 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
     # marketdata (cartão de 20/12/2026 02:31 UTC): FRE desmentido pelo ITR/DFP seguinte, entre os documentos que não saíram acima
     # revisão do PR 117 (A3, cartão do pesquisador de 20/12/2026 14:00 UTC, "Fora também antes, com a data"): nos cortes da contemporânea vale o registro da cadeia
     # principal (o FRE desmentido não vale em mês nenhum, nem antes da entrega da prova; o e04 grava a data da prova e a marca de prova posterior)
+    # diagnóstico do documento retificado (022055/68802): ITR/DFP com alguma espécie tirada acima (reapresentação, descarte documental, quantidade impossível)
+    # não entra inteiro na comparação do desmentido: a espécie que sobra, comparada com a que falta como zero, desmentia o FRE (versão 1 excluída como prova)
+    parc_ = pl.concat([er_e.select(kd), imp.select(kd)] + ([dd_e.select(kd)] if dd_e is not None else []), how="vertical_relaxed").filter(
+        pl.col("tipo_doc").is_in(["ITR", "DFP"])).unique()
+    fd_in = emit0.join(imp, on=kd + ["especie"], how="anti").join(parc_.cast({k: emit0.schema[k] for k in kd}), on=kd, how="anti")
+    if _CORTE_ATUAL is None and _cm_b2.FRE_DESMENTIDO_PELO_SEGUINTE:
+        global _VERSAO_FINAL
+        _VERSAO_FINAL = {(r_["company_id"], r_["tipo_doc"], r_["data_ref"]): r_["data_pub"] for r_ in base_v.sort("versao", "data_pub").group_by(
+            "company_id", "tipo_doc", "data_ref").agg(pl.col("data_pub").last()).iter_rows(named=True)}
     if not _cm_b2.FRE_DESMENTIDO_PELO_SEGUINTE:
         des = pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String})
     elif _DES_PRINCIPAL is not None:
@@ -1958,7 +1969,8 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
             # que só a principal tira são os que dependem de prova posterior (o e04 marca a linha só quando um deles seria o documento usado)
             global _DESMENTIDOS_D225, _CONFIRMADOS_D225
             g_ = (_DESMENTIDOS_D225, _CONFIRMADOS_D225)
-            proprio = fre_desmentidos(emit0.join(imp, on=kd + ["especie"], how="anti"), kd, ev, itr.select(*kd, "especie", "tesouraria"))
+            proprio = fre_desmentidos(fd_in, kd, ev, itr.select(*kd, "especie", "tesouraria"))
+            reg_p = {(r_["company_id"], str(r_["doc_id"]), r_["versao"]): r_ for r_ in _DESMENTIDOS_D225}
             _DESMENTIDOS_D225, _CONFIRMADOS_D225 = g_
             so_ = des.select(*kd).unique().join(proprio.select(*kd).unique(), on=kd, how="anti")
             por_ = {}
@@ -1967,8 +1979,20 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
             for c_ in emit0["company_id"].unique().sort():
                 _SO_PRINCIPAL.extend([{"company_id": c_, "corte": _CORTE_ATUAL, "doc_id": str(r_["doc_id"]), "versao": r_["versao"]} for r_ in por_.get(c_, [])]
                                      or [{"company_id": c_, "corte": _CORTE_ATUAL, "doc_id": None, "versao": None}])
+            # marca do documento depois retificado (008672 08/2022: o ITR 06/2022 v1 desmentia os FRE no corte; a v4, entregue em 13/09/2022, os confirma): FRE
+            # que o registro do próprio corte tira e a principal mantém; data da informação posterior = entrega da última versão do ITR/DFP que era a prova no
+            # corte, quando posterior a ela (sem retificação identificada, a data fica vazia)
+            mant_ = proprio.select(*kd).unique().join(des.select(*kd).unique(), on=kd, how="anti")
+            por_m = {}
+            for r_ in mant_.iter_rows(named=True):
+                rp_ = reg_p.get((r_["company_id"], str(r_["doc_id"]), r_["versao"]), {})
+                vf_ = _VERSAO_FINAL.get((r_["company_id"], rp_.get("prova_tipo"), rp_.get("prova_data_ref")))
+                por_m.setdefault(r_["company_id"], []).append({**r_, "_dt": vf_ if vf_ is not None and rp_.get("data_prova") is not None and vf_ > rp_["data_prova"] else None})
+            for c_ in emit0["company_id"].unique().sort():
+                _SO_CORTE.extend([{"company_id": c_, "corte": _CORTE_ATUAL, "doc_id": str(r_["doc_id"]), "versao": r_["versao"], "data_informacao_posterior": r_["_dt"]}
+                                  for r_ in por_m.get(c_, [])] or [{"company_id": c_, "corte": _CORTE_ATUAL, "doc_id": None, "versao": None, "data_informacao_posterior": None}])
     else:
-        des = fre_desmentidos(emit0.join(imp, on=kd + ["especie"], how="anti"), kd, ev, itr.select(*kd, "especie", "tesouraria"))
+        des = fre_desmentidos(fd_in, kd, ev, itr.select(*kd, "especie", "tesouraria"))
     pre = pl.concat([emit.select(*kd, "especie").join(zt, on=kd, how="inner").with_columns(pl.lit("interna_composicao_total_zero").alias("_ev"), pl.lit(0).alias("_p")),
                      dup.with_columns(pl.lit("interna_classe_pn_duplicada").alias("_ev"), pl.lit(1).alias("_p")),
                      er_e.with_columns(pl.lit("posterior_reapresentacao_do_documento").alias("_ev"), pl.lit(2).alias("_p"))] + ([dd_e] if dd_e is not None else [])
@@ -2204,6 +2228,9 @@ def main():
             if _cm.FRE_DESMENTIDO_PELO_SEGUINTE:                         # revisão do PR 117 (N4): FRE que só a principal tira, por companhia refeita em cada corte
                 E.gravar(pl.DataFrame(_SO_PRINCIPAL, schema={"company_id": pl.String, "corte": pl.Date, "doc_id": pl.String, "versao": pl.Int64}).sort(
                     "company_id", "corte", "doc_id", nulls_last=True), "acoes_docs_fre_desmentido_so_pela_principal")
+                E.gravar(pl.DataFrame(_SO_CORTE, schema={"company_id": pl.String, "corte": pl.Date, "doc_id": pl.String, "versao": pl.Int64,
+                                                         "data_informacao_posterior": pl.Date}).sort("company_id", "corte", "doc_id", nulls_last=True),
+                         "acoes_docs_fre_mantido_so_pela_principal")
             # v2.14 (T4): entradas da cadeia, para o teste de truncamento recalcular com os documentos publicados até cada corte
             E.gravar(itr_bruto, "cadeia_entradas_itr")
             E.gravar(fre, "cadeia_entradas_fre")
