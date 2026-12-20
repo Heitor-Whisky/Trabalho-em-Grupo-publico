@@ -52,13 +52,16 @@ for x in E.filter(c('tipo_doc').is_in(['ITR', 'DFP']), c('base_do_documento').is
                    comp_tipo=y['tipo_doc'], comp_doc=y['doc_id'], comp_base=y['base_do_documento'], comp_pub=y['data_pub'], comp_ref=y['data_ref'], comp_q=y['q'], ln_pre=lp, ln_pos=lq, base_refeita=base_de(lp, lq),
                    comp_depois_da_aprov=(ad is not None and y['data_pub'] >= ad),
                    comp2_tipo=y2['tipo_doc'] if y2 else None, comp2_base=y2['base_do_documento'] if y2 else None, comp2_doc=y2['doc_id'] if y2 else None, comp2_pub=y2['data_pub'] if y2 else None, comp2_q=y2['q'] if y2 else None,
-                   ln_pre2=lp2, ln_pos2=lq2, base_com_comp2=base_de(lp2, lq2) if y2 else None))
+                   ln_pre2=lp2, ln_pos2=lq2, base_com_comp2=base_de(lp2, lq2) if y2 else 'indeterminada',   # sem comparador o alinhar_base dá indeterminada
+                   sem_comp2=y2 is None, aprov_led=min([e['data_aprovacao'] for e in evs if e['data_aprovacao'] is not None], default=None)))
 N = pl.DataFrame(n1, infer_schema_length=None)
 N = N.with_columns(((c('ln_pre') - c('ln_pre_cadeia')).abs() < 1e-9).alias('refeito_bate'))
+N = N.with_columns((c('aprov_led').is_not_null() & (c('comp_pub') >= c('aprov_led'))).alias('comp_depois_da_aprovacao_do_razao'))
 N.write_csv(O / 'n1_posicoes.csv')
 print('### N1 posições:', N.height, '| refeito bate com a cadeia:', N['refeito_bate'].sum(), '| base refeita = cadeia:', (N['base_refeita'] == N['base_cadeia']).sum())
 print(N.group_by('base_cadeia', 'comp_depois_da_aprov').len().sort('base_cadeia', 'comp_depois_da_aprov'))
 print('sem data de aprovação/divulgação:', N.filter(c('aprov_div').is_null()).height)
+print('só pela data_aprovacao do razão: com data', N.filter(c('aprov_led').is_not_null()).height, '| comparador entregue depois dela', N['comp_depois_da_aprovacao_do_razao'].sum())
 M = N.filter(c('comp_depois_da_aprov'))
 print('\n### N1 comparador entregue depois da aprovação/divulgação:', M.height, '| mudam de base com o comparador anterior à aprovação:', M.filter(c('base_com_comp2') != c('base_cadeia')).height)
 print(M.select('company_id', 'especie', 'tipo_doc', 'doc_id', 'data_ref', 'data_pub', 'q', 'data_ex', 'razao', 'aprov_div', 'base_cadeia', 'comp_tipo', 'comp_doc', 'comp_base', 'comp_pub', 'comp_q', 'ln_pre', 'ln_pos',
@@ -90,28 +93,42 @@ for (cid, esp), docs in DOCS.items():
         if ad is None or not R or abs(math.log(R)) <= 0.01 or ad >= dx: continue
         antes = [z for z in docs if z['data_pub'] < ad and z['q'] and z['q'] > 0]
         if not antes: continue
-        y = max(antes, key=lambda z: (z['data_ref'], z['data_pub']))   # referência mais recente entre os entregues antes da aprovação ou divulgação
+        yA = max(antes, key=lambda z: (z['data_pub'], z['data_ref']))   # A: último entregue antes da aprovação ou divulgação
+        yB = max(antes, key=lambda z: (z['data_ref'], z['data_pub']))   # B: referência mais recente entre os entregues antes
+        cand = [z for z in antes if (ad - z['data_ref']).days <= 400]   # C: qualquer um entregue antes, com referência até 400 dias antes
         for x in docs:
             if not (ad <= x['data_pub'] < dx) or not x['q'] or x['q'] <= 0 or x['tipo_doc'] not in ('ITR', 'DFP', 'FRE'): continue
-            lnR = math.log(x['q'] / (y['q'] * R)); ln1 = math.log(x['q'] / y['q'])
-            if abs(lnR) < 0.01 and abs(ln1) >= 0.01:
+            ok = lambda y: abs(math.log(x['q'] / (y['q'] * R))) < 0.01 and abs(math.log(x['q'] / y['q'])) >= 0.01
+            pegA, pegB = ok(yA), ok(yB); yC = next((z for z in sorted(cand, key=lambda z: (z['data_ref'], z['data_pub']), reverse=True) if ok(z)), None)
+            if pegA or pegB or yC is not None:
+                y = yA if pegA else (yB if pegB else yC); lnR = math.log(x['q'] / (y['q'] * R)); ln1 = math.log(x['q'] / y['q'])
                 m1.append(dict(company_id=cid, especie=esp, tipo_doc=x['tipo_doc'], doc_id=x['doc_id'], versao=x['versao'], data_ref=x['data_ref'], data_pub=x['data_pub'], q=x['q'],
                                base_cadeia=x['base_do_documento'], ref_ef_cadeia=x['data_ref_efetiva'], fator_cadeia=x['fator_para_base_anterior'], emitidas_cadeia=x['emitidas'],
-                               data_ex=dx, razao=R, rotulos=e['rotulos'], aprov_div=ad, ipe=e['ipe_evento_protocolo'], anterior_tipo=y['tipo_doc'], anterior_doc=y['doc_id'], anterior_pub=y['data_pub'], anterior_q=y['q'], ln_com_razao=lnR, ln_sem_razao=ln1))
+                               data_ex=dx, razao=R, rotulos=e['rotulos'], aprov_div=ad, ipe=e['ipe_evento_protocolo'], anterior_tipo=y['tipo_doc'], anterior_doc=y['doc_id'], anterior_pub=y['data_pub'], anterior_q=y['q'], ln_com_razao=lnR, ln_sem_razao=ln1,
+                               pega_A_ultimo_entregue=pegA, pega_B_ref_mais_recente=pegB, pega_C_qualquer_400d=yC is not None,
+                               evento_pos_razao=x['evento_pos_razao'], evento_pos_aprovado_em=x['evento_pos_aprovado_em'], data_autorizacao_17_1=x['data_autorizacao_17_1'], data_aprovacao_razao=e['data_aprovacao'], ipe_data=e['ipe_evento_data']))
 M1 = pl.DataFrame(m1, infer_schema_length=None)
 M1 = M1.with_columns(c('base_cadeia').str.contains('antecipado').alias('marcado_antecipado'), c('fator_cadeia').is_not_null().alias('cadeia_divide_pela_razao'))
 M1.write_csv(O / 'm1_documentos.csv')
 print('\n### M1 documentos entregues entre aprovação/divulgação e data ex já na base nova:', M1.height, 'cias', M1['company_id'].n_unique() if M1.height else 0)
 print(M1.group_by('tipo_doc', 'base_cadeia', 'cadeia_divide_pela_razao').len().sort('len', descending=True))
+print(M1.group_by('pega_A_ultimo_entregue', 'pega_B_ref_mais_recente', 'pega_C_qualquer_400d', 'cadeia_divide_pela_razao').len())
 nm = M1.filter(~c('cadeia_divide_pela_razao'))
 print('\n### M1 não corrigidos pela cadeia (sem fator para a base anterior):', nm.height)
-print(nm.select('company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'data_ref', 'data_pub', 'q', 'base_cadeia', 'data_ex', 'razao', 'aprov_div', 'anterior_tipo', 'anterior_doc', 'anterior_q', 'ln_com_razao').sort('company_id', 'data_pub'))
-rows = []
+print(nm.select('company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'data_ref', 'data_pub', 'q', 'base_cadeia', 'data_ex', 'razao', 'aprov_div', 'anterior_tipo', 'anterior_doc', 'anterior_q', 'ln_com_razao', 'pega_A_ultimo_entregue', 'pega_B_ref_mais_recente', 'pega_C_qualquer_400d').sort('company_id', 'data_pub'))
+print(nm.select('company_id', 'especie', 'doc_id', 'evento_pos_razao', 'evento_pos_aprovado_em', 'data_autorizacao_17_1', 'data_aprovacao_razao', 'ipe_data'))
+N41 = N.filter(c('comp_depois_da_aprov'), ~c('comp_base').str.contains('antecip|reconciliada'))
+print('N1: comparadores depois da aprovação não marcados pela cadeia:', N41.height, '| desses, comparador na lista M1 não corrigida:', N41.join(nm.select('company_id', 'especie', c('doc_id').alias('comp_doc')).unique(), on=['company_id', 'especie', 'comp_doc']).select('company_id', 'especie', 'doc_id', 'comp_doc').rows())
+rows = []; pos_ex = []
 for r in nm.iter_rows(named=True):
     esp = r['especie']
-    L = CAP.filter(c('company_id') == r['company_id'], c(f'doc_{esp}').cast(pl.String) == str(r['doc_id']), c('d') < r['data_ex'])
+    L = CAP.filter(c('company_id') == r['company_id'], c(f'doc_{esp}').cast(pl.String) == str(r['doc_id']))
     for l in L.iter_rows(named=True):
-        meE = l.get(f'me_{esp}') or 0.0
+        if l['d'] >= r['data_ex']:
+            pos_ex.append(dict(company_id=r['company_id'], especie=esp, doc_id=r['doc_id'], data_ex=r['data_ex'], finalidade=l['finalidade'], ano_mes=l['ano_mes'], d=l['d'], q_E=l.get(f'q_{esp}'), me_documental=l['me_documental'],
+                               **{k: l.get(k) for k in ('q_ON', 'q_PN', 'q_PNA', 'q_PNB', 'q_PN_total', 'p_ON', 'p_PN', 'p_PNA', 'p_PNB', 'me_ON', 'me_PN', 'me_PNA', 'me_PNB')}))
+            continue
+        meE = (l.get('me_ON') or 0.0) if esp == 'ON' else sum((l.get(k) or 0.0) for k in ('me_PN', 'me_PNA', 'me_PNB', 'me_PNC', 'me_PND'))
         rows.append(dict(company_id=r['company_id'], especie=esp, doc_id=r['doc_id'], tipo_doc=r['tipo_doc'], data_ex=r['data_ex'], razao=r['razao'], finalidade=l['finalidade'], ano_mes=l['ano_mes'], d=l['d'],
                          q_E=l.get(f'q_{esp}'), p_E=l.get(f'p_{esp}'), me_E=meE, me_documental=l['me_documental'], me_estimado=(l['me_documental'] or 0) - meE + meE / r['razao']))
 LM = pl.DataFrame(rows, infer_schema_length=None) if rows else pl.DataFrame()
@@ -121,3 +138,5 @@ if LM.height:
     LM = LM.join(viz.rename({'ano_mes': '_ant', 'me_mes': 'me_mes_anterior'}), on=['company_id', '_ant'], how='left').join(viz.rename({'ano_mes': '_seg', 'me_mes': 'me_mes_seguinte'}), on=['company_id', '_seg'], how='left').drop('_ant', '_seg')
 LM.write_csv(O / 'm1_linhas.csv')
 print('\n### M1 linhas que usam essas quantidades com preço de antes da data ex:', LM.height); print(LM)
+PX = pl.DataFrame(pos_ex, infer_schema_length=None) if pos_ex else pl.DataFrame(); PX.write_csv(O / 'm1_linhas_depois_do_ex.csv')
+print('\n### M1 linhas depois da data ex que ainda usam esses documentos:', PX.height); print(PX)

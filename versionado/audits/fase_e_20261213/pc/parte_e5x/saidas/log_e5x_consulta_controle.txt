@@ -11,8 +11,9 @@ shape: (6, 3)
 | pre_evento    | false                | 99  |
 | pre_evento    | true                 | 35  |
 sem data de aprovação/divulgação: 0
+só pela data_aprovacao do razão: com data 152 | comparador entregue depois dela 20
 
-### N1 comparador entregue depois da aprovação/divulgação: 50 | mudam de base com o comparador anterior à aprovação: 3
+### N1 comparador entregue depois da aprovação/divulgação: 50 | mudam de base com o comparador anterior à aprovação: 6
 shape: (50, 26)
 | company_id    | especie | tipo_doc | doc_id | data_ref   | data_pub   | q            | data_ex    | razao    | aprov_div  | base_cadeia   | comp_tipo | comp_doc | comp_base                                  | comp_pub   | comp_q       | ln_pre     | ln_pos     | comp2_tipo | comp2_doc | comp2_base                                 | comp2_pub  | comp2_q      | ln_pre2    | ln_pos2    | base_com_comp2 |
 | ---           | ---     | ---      | ---    | ---        | ---        | ---          | ---        | ---      | ---        | ---           | ---       | ---      | ---                                        | ---        | ---          | ---        | ---        | ---        | ---       | ---                                        | ---        | ---          | ---        | ---        | ---            |
@@ -42,8 +43,8 @@ shape: (50, 26)
 | BR_CVM_011592 | PN      | ITR      | 136842 | 2024-03-31 | 2024-05-09 | 6.7567391e7  | 2024-04-19 | 1.1      | 2024-03-18 | pre_evento    | FRE       | 134957   | sem_evento_no_intervalo                    | 2024-03-21 | 6.7567391e7  | 0.0        | -0.09531   | FRE        | 134363    | sem_evento_no_intervalo                    | 2024-02-29 | 6.7567391e7  | 0.0        | -0.09531   | pre_evento     |
 | BR_CVM_012572 | ON      | ITR      | 130490 | 2023-06-30 | 2023-08-15 | 4.2655e7     | 2023-07-10 | 0.5      | 2023-05-15 | pos_evento    | FRE       | 128669   | sem_evento_no_intervalo                    | 2023-06-29 | 8.5311011e7  | -0.693159  | -0.000012  | ITR        | 126511    | sem_evento_no_intervalo                    | 2023-05-12 | 1.2704e7     | 1.211228   | 1.904375   | indeterminada  |
 | BR_CVM_012572 | PN      | ITR      | 130490 | 2023-06-30 | 2023-08-15 | 8.4634e7     | 2023-07-10 | 0.5      | 2023-05-15 | indeterminada | FRE       | 128669   | sem_evento_no_intervalo                    | 2023-06-29 | 7.5546406e7  | 0.113589   | 0.806736   | ITR        | 126511    | sem_evento_no_intervalo                    | 2023-05-12 | 2.5207e7     | 1.211214   | 1.904362   | indeterminada  |
-| BR_CVM_012696 | ON      | ITR      | 96120  | 2020-06-30 | 2020-08-14 | 66448.0      | 2020-07-28 | 40.0     | 2020-06-25 | pre_evento    | ITR       | 94279    | sem_evento_no_intervalo                    | 2020-06-25 | 66448.0      | 0.0        | -3.688879  | null       | null      | null                                       | null       | null         | null       | null       | null           |
-| BR_CVM_012696 | PN      | ITR      | 96120  | 2020-06-30 | 2020-08-14 | 126462.0     | 2020-07-28 | 40.0     | 2020-06-25 | pre_evento    | ITR       | 94279    | sem_evento_no_intervalo                    | 2020-06-25 | 126462.0     | 0.0        | -3.688879  | null       | null      | null                                       | null       | null         | null       | null       | null           |
+| BR_CVM_012696 | ON      | ITR      | 96120  | 2020-06-30 | 2020-08-14 | 66448.0      | 2020-07-28 | 40.0     | 2020-06-25 | pre_evento    | ITR       | 94279    | sem_evento_no_intervalo                    | 2020-06-25 | 66448.0      | 0.0        | -3.688879  | null       | null      | null                                       | null       | null         | null       | null       | indeterminada  |
+| BR_CVM_012696 | PN      | ITR      | 96120  | 2020-06-30 | 2020-08-14 | 126462.0     | 2020-07-28 | 40.0     | 2020-06-25 | pre_evento    | ITR       | 94279    | sem_evento_no_intervalo                    | 2020-06-25 | 126462.0     | 0.0        | -3.688879  | null       | null      | null                                       | null       | null         | null       | null       | indeterminada  |
 | BR_CVM_016616 | ON      | ITR      | 56114  | 2016-03-31 | 2016-05-12 | 5.1928e10    | 2016-04-28 | 0.005    | 2016-04-18 | pre_evento    | DFP       | 55287    | sem_evento_no_intervalo                    | 2016-04-27 | 5.1928e10    | 0.0        | 5.298317   | DFP        | 54485     | sem_evento_no_intervalo                    | 2016-03-28 | 5.1928e10    | 0.0        | 5.298317   | pre_evento     |
 | BR_CVM_017671 | ON      | ITR      | 147383 | 2025-03-31 | 2025-05-12 | 1.6306e9     | 2025-04-15 | 2.0      | 2025-03-11 | pre_evento    | FRE       | 145596   | sem_evento_no_intervalo                    | 2025-03-20 | 1.6306e9     | 0.0        | -0.693147  | FRE        | 145109    | sem_evento_no_intervalo                    | 2025-02-27 | 1.6306e9     | 0.0        | -0.693147  | pre_evento     |
 | BR_CVM_018376 | ON      | ITR      | 82475  | 2019-03-31 | 2019-04-29 | 6.4484433e7  | 2019-04-05 | 4.0      | 2019-02-28 | pre_evento    | FRE       | 81353    | sem_evento_no_intervalo                    | 2019-03-20 | 6.4484433e7  | 0.0        | -1.386294  | FRE        | 78577     | sem_evento_no_intervalo                    | 2018-11-01 | 6.4484433e7  | 0.0        | -1.386294  | pre_evento     |
@@ -62,64 +63,126 @@ shape: (50, 26)
 | BR_CVM_025259 | ON      | ITR      | 162441 | 2026-09-30 | 2026-11-12 | 2.05017e8    | 2026-10-09 | 0.1      | 2026-09-08 | pre_evento    | FRE       | 161450   | sem_evento_no_intervalo                    | 2026-09-24 | 2.0501799e8  | -0.000005  | 2.30258    | FRE        | 161159    | sem_evento_no_intervalo                    | 2026-08-31 | 2.0501799e8  | -0.000005  | 2.30258    | pre_evento     |
 | BR_CVM_025399 | ON      | ITR      | 142510 | 2024-09-30 | 2024-11-04 | 9.140948e6   | 2024-10-08 | 0.04     | 2024-08-28 | pre_evento    | FRE       | 141742   | sem_evento_no_intervalo                    | 2024-09-16 | 9.140944e6   | 4.3759e-7  | 3.218876   | ATA        | 1263840   | sem_evento_no_intervalo                    | 2024-07-29 | 2.28523689e8 | -3.218876  | 4.8135e-8  | pos_evento     |
 | BR_CVM_025518 | ON      | DFP      | 145545 | 2024-12-31 | 2025-03-19 | 1.11093486e8 | 2025-01-16 | 0.1      | 2024-12-13 | pre_evento    | FRE       | 143849   | sem_evento_no_intervalo                    | 2024-12-17 | 1.11093486e8 | 0.0        | 2.302585   | FRE        | 142934    | sem_evento_no_intervalo                    | 2024-11-12 | 1.11093486e8 | 0.0        | 2.302585   | pre_evento     |
-| BR_CVM_025690 | ON      | ITR      | 104136 | 2021-03-31 | 2021-05-13 | 2.86552072e8 | 2021-04-09 | 2.5      | 2021-03-19 | pos_evento    | DFP       | 100167   | sem_evento_no_intervalo                    | 2021-03-22 | 1.14620829e8 | 0.916291   | -1.7449e-9 | null       | null      | null                                       | null       | null         | null       | null       | null           |
+| BR_CVM_025690 | ON      | ITR      | 104136 | 2021-03-31 | 2021-05-13 | 2.86552072e8 | 2021-04-09 | 2.5      | 2021-03-19 | pos_evento    | DFP       | 100167   | sem_evento_no_intervalo                    | 2021-03-22 | 1.14620829e8 | 0.916291   | -1.7449e-9 | null       | null      | null                                       | null       | null         | null       | null       | indeterminada  |
 | BR_CVM_025747 | ON      | ITR      | 151179 | 2025-06-30 | 2025-08-13 | 1.4804e9     | 2025-07-31 | 0.05     | 2025-06-06 | pre_evento    | FRE       | 149635   | sem_evento_no_intervalo                    | 2025-06-26 | 1.4804e9     | 0.0        | 2.995732   | FRE        | 147490    | sem_evento_no_intervalo                    | 2025-05-13 | 1.4804e9     | 0.0        | 2.995732   | pre_evento     |
 | BR_CVM_025747 | ON      | ITR      | 153420 | 2025-09-30 | 2025-11-14 | 2.2389e9     | 2025-11-07 | 0.05     | 2025-09-08 | indeterminada | FRE       | 151960   | sem_evento_no_intervalo                    | 2025-09-19 | 1.04756826e8 | 3.062085   | 6.057818   | FRE        | 151586    | sem_evento_no_intervalo                    | 2025-08-21 | 9.077835e7   | 3.205306   | 6.201039   | indeterminada  |
 | BR_CVM_025879 | ON      | ITR      | 143014 | 2024-09-30 | 2024-11-12 | 7.73348e8    | 2024-10-11 | 0.1      | 2024-08-20 | pre_evento    | FRE       | 141688   | sem_evento_no_intervalo                    | 2024-09-11 | 7.73348067e8 | -8.6636e-8 | 2.302585   | FRE        | 139932    | sem_evento_no_intervalo                    | 2024-07-26 | 7.73348067e8 | -8.6636e-8 | 2.302585   | pre_evento     |
 | BR_CVM_026077 | ON      | ITR      | 141184 | 2024-06-30 | 2024-08-14 | 4.0021e7     | 2024-07-22 | 0.142857 | 2024-06-11 | pos_evento    | FRE       | 139179   | pos_evento_quadro_17_1_antecipado_sem_17_3 | 2024-06-20 | 4.0021019e7  | -1.945911  | -4.7475e-7 | FRE        | 138709    | sem_evento_no_intervalo                    | 2024-05-31 | 2.80147138e8 | -1.945911  | -4.9262e-7 | pos_evento     |
 | BR_CVM_027626 | ON      | ITR      | 160887 | 2026-06-30 | 2026-08-14 | 4.0011514e7  | 2026-07-09 | 0.1      | 2026-05-15 | pos_evento    | FRE       | 159246   | sem_evento_no_intervalo                    | 2026-06-26 | 4.00115142e8 | -2.302585  | -4.9986e-9 | FRE        | 156922    | sem_evento_no_intervalo                    | 2026-05-08 | 3.5910334e8  | -2.194443  | 0.108142   | indeterminada  |
 
-### N1 linhas que usam os documentos que mudariam de base: 10
-shape: (10, 12)
-| company_id    | especie | doc_id | base_cadeia | base_nova     | finalidade | ano_mes | usa_emitidas | usa_tesouraria | me_documental | q_ON        | me_ON     |
-| ---           | ---     | ---    | ---         | ---           | ---        | ---     | ---          | ---            | ---           | ---         | ---       |
-| str           | str     | str    | str         | str           | str        | str     | bool         | bool           | f64           | f64         | f64       |
-|---------------|---------|--------|-------------|---------------|------------|---------|--------------|----------------|---------------|-------------|-----------|
-| BR_CVM_012572 | ON      | 130490 | pos_evento  | indeterminada | mensal     | 2023-08 | true         | true           | 1.3730e8      | 4.2655e7    | 8.78693e7 |
-| BR_CVM_012572 | ON      | 130490 | pos_evento  | indeterminada | mensal     | 2023-09 | true         | true           | 1.4340e8      | 4.2655e7    | 8.18976e7 |
-| BR_CVM_012572 | ON      | 130490 | pos_evento  | indeterminada | mensal     | 2023-10 | true         | true           | 1.0390e8      | 4.2655e7    | 6.65418e7 |
-| BR_CVM_025399 | ON      | 142510 | pre_evento  | pos_evento    | mensal     | 2024-11 | false        | true           | 2.4890e8      | 9.083832e6  | 2.4890e8  |
-| BR_CVM_025399 | ON      | 142510 | pre_evento  | pos_evento    | mensal     | 2024-12 | false        | true           | 2.1029e8      | 9.083832e6  | 2.1029e8  |
-| BR_CVM_025399 | ON      | 142510 | pre_evento  | pos_evento    | mensal     | 2025-01 | false        | true           | 1.8467e8      | 9.083832e6  | 1.8467e8  |
-| BR_CVM_025399 | ON      | 142510 | pre_evento  | pos_evento    | mensal     | 2025-02 | false        | true           | 1.9766e8      | 9.083832e6  | 1.9766e8  |
-| BR_CVM_027626 | ON      | 160887 | pos_evento  | indeterminada | mensal     | 2026-08 | false        | true           | 5.6418e7      | 4.0012478e7 | 5.6418e7  |
-| BR_CVM_027626 | ON      | 160887 | pos_evento  | indeterminada | mensal     | 2026-09 | false        | true           | 4.9615e7      | 4.0012478e7 | 4.9615e7  |
-| BR_CVM_027626 | ON      | 160887 | pos_evento  | indeterminada | mensal     | 2026-10 | false        | true           | 3.1610e7      | 4.0012478e7 | 3.1610e7  |
+### N1 linhas que usam os documentos que mudariam de base: 19
+shape: (19, 14)
+| company_id    | especie | doc_id | base_cadeia | base_nova     | finalidade | ano_mes | usa_emitidas | usa_tesouraria | me_documental | q_ON         | me_ON      | q_PN      | me_PN       |
+| ---           | ---     | ---    | ---         | ---           | ---        | ---     | ---          | ---            | ---           | ---          | ---        | ---       | ---         |
+| str           | str     | str    | str         | str           | str        | str     | bool         | bool           | f64           | f64          | f64        | f64       | f64         |
+|---------------|---------|--------|-------------|---------------|------------|---------|--------------|----------------|---------------|--------------|------------|-----------|-------------|
+| BR_CVM_012572 | ON      | 130490 | pos_evento  | indeterminada | mensal     | 2023-08 | true         | true           | 1.3730e8      | 4.2655e7     | 8.78693e7  | null      | null        |
+| BR_CVM_012572 | ON      | 130490 | pos_evento  | indeterminada | mensal     | 2023-09 | true         | true           | 1.4340e8      | 4.2655e7     | 8.18976e7  | null      | null        |
+| BR_CVM_012572 | ON      | 130490 | pos_evento  | indeterminada | mensal     | 2023-10 | true         | true           | 1.0390e8      | 4.2655e7     | 6.65418e7  | null      | null        |
+| BR_CVM_012696 | ON      | 96120  | pre_evento  | indeterminada | mensal     | 2020-08 | false        | true           | 1.5958e8      | 2.65792e6    | 1.1472e8   | null      | null        |
+| BR_CVM_012696 | ON      | 96120  | pre_evento  | indeterminada | mensal     | 2020-09 | false        | true           | 1.47796336e8  | 2.65792e6    | 1.063168e8 | null      | null        |
+| BR_CVM_012696 | ON      | 96120  | pre_evento  | indeterminada | mensal     | 2020-10 | false        | true           | 1.1801e8      | 2.65792e6    | 8.5585e7   | null      | null        |
+| BR_CVM_012696 | PN      | 96120  | pre_evento  | indeterminada | mensal     | 2020-08 | false        | true           | 1.5958e8      | null         | null       | 5.05848e6 | 4.4869e7    |
+| BR_CVM_012696 | PN      | 96120  | pre_evento  | indeterminada | mensal     | 2020-09 | false        | true           | 1.47796336e8  | null         | null       | 5.05848e6 | 4.1479536e7 |
+| BR_CVM_012696 | PN      | 96120  | pre_evento  | indeterminada | mensal     | 2020-10 | false        | true           | 1.1801e8      | null         | null       | 5.05848e6 | 3.2425e7    |
+| BR_CVM_025399 | ON      | 142510 | pre_evento  | pos_evento    | mensal     | 2024-11 | false        | true           | 2.4890e8      | 9.083832e6   | 2.4890e8   | null      | null        |
+| BR_CVM_025399 | ON      | 142510 | pre_evento  | pos_evento    | mensal     | 2024-12 | false        | true           | 2.1029e8      | 9.083832e6   | 2.1029e8   | null      | null        |
+| BR_CVM_025399 | ON      | 142510 | pre_evento  | pos_evento    | mensal     | 2025-01 | false        | true           | 1.8467e8      | 9.083832e6   | 1.8467e8   | null      | null        |
+| BR_CVM_025399 | ON      | 142510 | pre_evento  | pos_evento    | mensal     | 2025-02 | false        | true           | 1.9766e8      | 9.083832e6   | 1.9766e8   | null      | null        |
+| BR_CVM_025690 | ON      | 104136 | pos_evento  | indeterminada | mensal     | 2021-05 | false        | true           | 5.8158e9      | 3.55057093e8 | 5.8158e9   | null      | null        |
+| BR_CVM_025690 | ON      | 104136 | pos_evento  | indeterminada | mensal     | 2021-06 | false        | true           | 5.9579e9      | 3.55057093e8 | 5.9579e9   | null      | null        |
+| BR_CVM_025690 | ON      | 104136 | pos_evento  | indeterminada | mensal     | 2021-07 | false        | true           | 6.6005e9      | 3.55057093e8 | 6.6005e9   | null      | null        |
+| BR_CVM_027626 | ON      | 160887 | pos_evento  | indeterminada | mensal     | 2026-08 | false        | true           | 5.6418e7      | 4.0012478e7  | 5.6418e7   | null      | null        |
+| BR_CVM_027626 | ON      | 160887 | pos_evento  | indeterminada | mensal     | 2026-09 | false        | true           | 4.9615e7      | 4.0012478e7  | 4.9615e7   | null      | null        |
+| BR_CVM_027626 | ON      | 160887 | pos_evento  | indeterminada | mensal     | 2026-10 | false        | true           | 3.1610e7      | 4.0012478e7  | 3.1610e7   | null      | null        |
 
-### M1 documentos entregues entre aprovação/divulgação e data ex já na base nova: 51 cias 32
-shape: (4, 4)
+### M1 documentos entregues entre aprovação/divulgação e data ex já na base nova: 58 cias 34
+shape: (5, 4)
 | tipo_doc | base_cadeia                                | cadeia_divide_pela_razao | len |
 | ---      | ---                                        | ---                      | --- |
 | str      | str                                        | bool                     | u32 |
 |----------|--------------------------------------------|--------------------------|-----|
 | FRE      | pos_evento_quadro_17_1_antecipado_sem_17_3 | true                     | 39  |
-| FRE      | sem_evento_no_intervalo                    | false                    | 5   |
+| FRE      | sem_evento_no_intervalo                    | false                    | 10  |
 | FRE      | pos_evento_quadro_17_1_antecipado          | true                     | 5   |
+| ITR      | sem_evento_no_intervalo                    | false                    | 2   |
 | FRE      | pos_evento_antecipado_confirmado           | true                     | 2   |
+shape: (7, 5)
+| pega_A_ultimo_entregue | pega_B_ref_mais_recente | pega_C_qualquer_400d | cadeia_divide_pela_razao | len |
+| ---                    | ---                     | ---                  | ---                      | --- |
+| bool                   | bool                    | bool                 | bool                     | u32 |
+|------------------------|-------------------------|----------------------|--------------------------|-----|
+| false                  | true                    | true                 | true                     | 1   |
+| true                   | true                    | true                 | true                     | 43  |
+| false                  | false                   | true                 | false                    | 7   |
+| true                   | true                    | true                 | false                    | 2   |
+| false                  | true                    | true                 | false                    | 1   |
+| true                   | true                    | false                | true                     | 2   |
+| true                   | true                    | false                | false                    | 2   |
 
-### M1 não corrigidos pela cadeia (sem fator para a base anterior): 5
-shape: (5, 16)
-| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | q            | base_cadeia             | data_ex    | razao    | aprov_div  | anterior_tipo | anterior_doc | anterior_q   | ln_com_razao |
-| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---          | ---                     | ---        | ---      | ---        | ---           | ---          | ---          | ---          |
-| str           | str     | str      | str    | i64    | date       | date       | f64          | str                     | date       | f64      | date       | str           | str          | f64          | f64          |
-|---------------|---------|----------|--------|--------|------------|------------|--------------|-------------------------|------------|----------|------------|---------------|--------------|--------------|--------------|
-| BR_CVM_011975 | ON      | FRE      | 84053  | 12     | 2019-05-27 | 2019-05-27 | 1.8e6        | sem_evento_no_intervalo | 2019-06-10 | 0.2      | 2019-04-17 | FRE           | 66085        | 9e6          | 0.0          |
-| BR_CVM_011975 | PN      | FRE      | 84053  | 12     | 2019-05-27 | 2019-05-27 | 3.6e6        | sem_evento_no_intervalo | 2019-06-10 | 0.2      | 2019-04-17 | FRE           | 66085        | 1.8e7        | 0.0          |
-| BR_CVM_012653 | ON      | FRE      | 34021  | 6      | 2014-01-16 | 2014-01-16 | 3.45102174e8 | sem_evento_no_intervalo | 2014-03-26 | 1.089243 | 2014-01-07 | FRE           | 33482        | 3.16827563e8 | 0.0          |
-| BR_CVM_012653 | ON      | FRE      | 34988  | 7      | 2014-03-05 | 2014-03-05 | 3.45102174e8 | sem_evento_no_intervalo | 2014-03-26 | 1.089243 | 2014-01-07 | FRE           | 33482        | 3.16827563e8 | 0.0          |
-| BR_CVM_025399 | ON      | FRE      | 141742 | 6      | 2024-09-16 | 2024-09-16 | 9.140944e6   | sem_evento_no_intervalo | 2024-10-08 | 0.04     | 2024-08-28 | ATA           | 1263840      | 2.28523689e8 | -3.8946e-7   |
+### M1 não corrigidos pela cadeia (sem fator para a base anterior): 12
+shape: (12, 19)
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | q            | base_cadeia             | data_ex    | razao    | aprov_div  | anterior_tipo | anterior_doc | anterior_q   | ln_com_razao | pega_A_ultimo_entregue | pega_B_ref_mais_recente | pega_C_qualquer_400d |
+| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---          | ---                     | ---        | ---      | ---        | ---           | ---          | ---          | ---          | ---                    | ---                     | ---                  |
+| str           | str     | str      | str    | i64    | date       | date       | f64          | str                     | date       | f64      | date       | str           | str          | f64          | f64          | bool                   | bool                    | bool                 |
+|---------------|---------|----------|--------|--------|------------|------------|--------------|-------------------------|------------|----------|------------|---------------|--------------|--------------|--------------|------------------------|-------------------------|----------------------|
+| BR_CVM_000094 | ON      | FRE      | 36484  | 8      | 2014-04-29 | 2014-04-29 | 1.1841369e7  | sem_evento_no_intervalo | 2014-05-15 | 1.106599 | 2014-04-03 | FRE           | 31493        | 1.0784408e7  | -0.007794    | false                  | false                   | true                 |
+| BR_CVM_000094 | PN      | FRE      | 36484  | 8      | 2014-04-29 | 2014-04-29 | 745893.0     | sem_evento_no_intervalo | 2014-05-20 | 1.106599 | 2014-04-03 | FRE           | 31493        | 679315.0     | -0.007794    | false                  | false                   | true                 |
+| BR_CVM_000094 | ON      | ITR      | 37386  | 1      | 2014-03-31 | 2014-05-13 | 1.1841e7     | sem_evento_no_intervalo | 2014-05-15 | 1.106599 | 2014-04-03 | FRE           | 31493        | 1.0784408e7  | -0.007825    | false                  | false                   | true                 |
+| BR_CVM_000094 | PN      | ITR      | 37386  | 1      | 2014-03-31 | 2014-05-13 | 746000.0     | sem_evento_no_intervalo | 2014-05-20 | 1.106599 | 2014-04-03 | FRE           | 31493        | 679315.0     | -0.007651    | false                  | false                   | true                 |
+| BR_CVM_010456 | ON      | FRE      | 25197  | 5      | 2013-03-22 | 2013-03-22 | 1.99676488e8 | sem_evento_no_intervalo | 2013-04-25 | 1.1      | 2013-03-15 | FRE           | 15421        | 1.8152408e8  | -9.1056e-10  | false                  | false                   | true                 |
+| BR_CVM_010456 | PN      | FRE      | 25197  | 5      | 2013-03-22 | 2013-03-22 | 1.8912498e8  | sem_evento_no_intervalo | 2013-04-25 | 1.1      | 2013-03-15 | FRE           | 15421        | 1.719318e8   | -1.1102e-16  | false                  | false                   | true                 |
+| BR_CVM_011975 | ON      | FRE      | 84053  | 12     | 2019-05-27 | 2019-05-27 | 1.8e6        | sem_evento_no_intervalo | 2019-06-10 | 0.2      | 2019-04-17 | FRE           | 66085        | 9e6          | 0.0          | true                   | true                    | false                |
+| BR_CVM_011975 | PN      | FRE      | 84053  | 12     | 2019-05-27 | 2019-05-27 | 3.6e6        | sem_evento_no_intervalo | 2019-06-10 | 0.2      | 2019-04-17 | FRE           | 66085        | 1.8e7        | 0.0          | true                   | true                    | false                |
+| BR_CVM_012653 | ON      | FRE      | 34021  | 6      | 2014-01-16 | 2014-01-16 | 3.45102174e8 | sem_evento_no_intervalo | 2014-03-26 | 1.089243 | 2014-01-07 | FRE           | 33482        | 3.16827563e8 | 0.0          | true                   | true                    | true                 |
+| BR_CVM_012653 | ON      | FRE      | 34988  | 7      | 2014-03-05 | 2014-03-05 | 3.45102174e8 | sem_evento_no_intervalo | 2014-03-26 | 1.089243 | 2014-01-07 | FRE           | 33482        | 3.16827563e8 | 0.0          | true                   | true                    | true                 |
+| BR_CVM_021091 | ON      | FRE      | 35472  | 13     | 2014-03-24 | 2014-03-24 | 6.05059489e8 | sem_evento_no_intervalo | 2014-04-23 | 1.1      | 2014-03-21 | FRE           | 24740        | 5.50054081e8 | -3.1552e-10  | false                  | false                   | true                 |
+| BR_CVM_025399 | ON      | FRE      | 141742 | 6      | 2024-09-16 | 2024-09-16 | 9.140944e6   | sem_evento_no_intervalo | 2024-10-08 | 0.04     | 2024-08-28 | ATA           | 1263840      | 2.28523689e8 | -3.8946e-7   | false                  | true                    | true                 |
+shape: (12, 8)
+| company_id    | especie | doc_id | evento_pos_razao | evento_pos_aprovado_em | data_autorizacao_17_1 | data_aprovacao_razao | ipe_data   |
+| ---           | ---     | ---    | ---              | ---                    | ---                   | ---                  | ---        |
+| str           | str     | str    | f64              | date                   | date                  | date                 | date       |
+|---------------|---------|--------|------------------|------------------------|-----------------------|----------------------|------------|
+| BR_CVM_000094 | ON      | 37386  | null             | null                   | null                  | null                 | 2014-04-03 |
+| BR_CVM_000094 | ON      | 36484  | null             | null                   | 2013-11-19            | null                 | 2014-04-03 |
+| BR_CVM_000094 | PN      | 37386  | null             | null                   | null                  | null                 | 2014-04-03 |
+| BR_CVM_000094 | PN      | 36484  | null             | null                   | 2013-11-19            | null                 | 2014-04-03 |
+| BR_CVM_012653 | ON      | 34021  | null             | null                   | 2014-01-07            | 2014-01-07           | 2014-02-07 |
+| BR_CVM_012653 | ON      | 34988  | null             | null                   | 2014-01-07            | 2014-01-07           | 2014-02-07 |
+| BR_CVM_010456 | ON      | 25197  | null             | null                   | 2012-04-25            | 2013-04-24           | 2013-03-15 |
+| BR_CVM_010456 | PN      | 25197  | null             | null                   | 2012-04-25            | 2013-04-24           | 2013-03-15 |
+| BR_CVM_021091 | ON      | 35472  | null             | null                   | 2013-04-22            | 2014-04-22           | 2014-03-21 |
+| BR_CVM_011975 | ON      | 84053  | null             | null                   | 2014-04-30            | 2019-05-08           | 2019-04-17 |
+| BR_CVM_011975 | PN      | 84053  | null             | null                   | 2014-04-30            | 2019-05-08           | 2019-04-17 |
+| BR_CVM_025399 | ON      | 141742 | null             | null                   | 2020-12-15            | null                 | 2024-08-28 |
+N1: comparadores depois da aprovação não marcados pela cadeia: 41 | desses, comparador na lista M1 não corrigida: [('BR_CVM_025399', 'ON', '142510', '141742')]
 
-### M1 linhas que usam essas quantidades com preço de antes da data ex: 7
-shape: (7, 16)
+### M1 linhas que usam essas quantidades com preço de antes da data ex: 12
+shape: (12, 16)
 | company_id    | especie | doc_id | tipo_doc | data_ex    | razao    | finalidade        | ano_mes | d          | q_E          | p_E   | me_E     | me_documental | me_estimado | me_mes_anterior | me_mes_seguinte |
 | ---           | ---     | ---    | ---      | ---        | ---      | ---               | ---     | ---        | ---          | ---   | ---      | ---           | ---         | ---             | ---             |
 | str           | str     | str    | str      | date       | f64      | str               | str     | date       | f64          | f64   | f64      | f64           | f64         | f64             | f64             |
 |---------------|---------|--------|----------|------------|----------|-------------------|---------|------------|--------------|-------|----------|---------------|-------------|-----------------|-----------------|
+| BR_CVM_000094 | ON      | 36484  | FRE      | 2014-05-15 | 1.106599 | mensal            | 2014-04 | 2014-04-30 | 1.1841369e7  | 19.8  | 2.3446e8 | 2.4900e8      | 2.2642e8    | 2.45451609e8    | 2.7138e8        |
+| BR_CVM_000094 | PN      | 36484  | FRE      | 2014-05-20 | 1.106599 | mensal            | 2014-04 | 2014-04-30 | 745893.0     | 19.5  | 1.4545e7 | 2.4900e8      | 2.4760e8    | 2.45451609e8    | 2.7138e8        |
 | BR_CVM_012653 | ON      | 34021  | FRE      | 2014-03-26 | 1.089243 | mensal            | 2014-01 | 2014-01-31 | 3.45102174e8 | 12.5  | 4.3138e9 | 1.1357e10     | 1.1003e10   | 1.0482e10       | 1.0907e10       |
 | BR_CVM_012653 | ON      | 34021  | FRE      | 2014-03-26 | 1.089243 | mensal            | 2014-02 | 2014-02-28 | 3.14488674e8 | 12.52 | 3.9374e9 | 1.0907e10     | 1.0585e10   | 1.1357e10       | 1.0939e10       |
+| BR_CVM_010456 | ON      | 25197  | FRE      | 2013-04-25 | 1.1      | mensal            | 2013-03 | 2013-03-28 | 1.99676488e8 | 13.01 | 2.5978e9 | 5.0937e9      | 4.8575e9    | 5.1360e9        | 5.4025e9        |
+| BR_CVM_010456 | PN      | 25197  | FRE      | 2013-04-25 | 1.1      | mensal            | 2013-03 | 2013-03-28 | 1.8352198e8  | 13.6  | 2.4959e9 | 5.0937e9      | 4.8668e9    | 5.1360e9        | 5.4025e9        |
+| BR_CVM_021091 | ON      | 35472  | FRE      | 2014-04-23 | 1.1      | mensal            | 2014-03 | 2014-03-31 | 6.03654489e8 | 11.55 | 6.9722e9 | 6.9722e9      | 6.3384e9    | 6.5617e9        | 6.4078e9        |
 | BR_CVM_011975 | ON      | 84053  | FRE      | 2019-06-10 | 0.2      | dezembro_formacao | 2018-12 | 2018-12-28 | 1.8e6        | 9.0   | 1.62e7   | 1.9692e7      | 8.4492e7    | 1.0674e8        | 7.992e7         |
 | BR_CVM_011975 | ON      | 84053  | FRE      | 2019-06-10 | 0.2      | mensal            | 2019-05 | 2019-05-31 | 1.8e6        | 1.87  | 3.366e6  | 5.274e6       | 1.8738e7    | 3.933e7         | 3.2184e6        |
-| BR_CVM_011975 | PN      | 84053  | FRE      | 2019-06-10 | 0.2      | dezembro_formacao | 2018-12 | 2018-12-28 | 0.0          | 0.97  | 0.0      | 1.9692e7      | 1.9692e7    | 1.0674e8        | 7.992e7         |
-| BR_CVM_011975 | PN      | 84053  | FRE      | 2019-06-10 | 0.2      | mensal            | 2019-05 | 2019-05-31 | 0.0          | 0.53  | 0.0      | 5.274e6       | 5.274e6     | 3.933e7         | 3.2184e6        |
+| BR_CVM_011975 | PN      | 84053  | FRE      | 2019-06-10 | 0.2      | dezembro_formacao | 2018-12 | 2018-12-28 | 0.0          | 0.97  | 3.492e6  | 1.9692e7      | 3.366e7     | 1.0674e8        | 7.992e7         |
+| BR_CVM_011975 | PN      | 84053  | FRE      | 2019-06-10 | 0.2      | mensal            | 2019-05 | 2019-05-31 | 0.0          | 0.53  | 1.908e6  | 5.274e6       | 1.2906e7    | 3.933e7         | 3.2184e6        |
 | BR_CVM_025399 | ON      | 141742 | FRE      | 2024-10-08 | 0.04     | mensal            | 2024-09 | 2024-09-30 | 9.140944e6   | 1.14  | 1.0421e7 | 1.0421e7      | 2.6052e8    | 2.9937e8        | 2.1856e8        |
-[conferir] fim: código 0, pico 0.33 GB (teto 4.0 GB), 0.9 s
+
+### M1 linhas depois da data ex que ainda usam esses documentos: 3
+shape: (3, 22)
+| company_id    | especie | doc_id | data_ex    | finalidade | ano_mes | d          | q_E          | me_documental | q_ON         | q_PN     | q_PNA | q_PNB | q_PN_total | p_ON | p_PN  | p_PNA | p_PNB | me_ON    | me_PN    | me_PNA | me_PNB |
+| ---           | ---     | ---    | ---        | ---        | ---     | ---        | ---          | ---           | ---          | ---      | ---   | ---   | ---        | ---  | ---   | ---   | ---   | ---      | ---      | ---    | ---    |
+| str           | str     | str    | date       | str        | str     | date       | f64          | f64           | f64          | f64      | f64   | f64   | f64        | f64  | f64   | null  | null  | f64      | f64      | f64    | f64    |
+|---------------|---------|--------|------------|------------|---------|------------|--------------|---------------|--------------|----------|-------|-------|------------|------|-------|-------|-------|----------|----------|--------|--------|
+| BR_CVM_012653 | ON      | 34988  | 2014-03-26 | mensal     | 2014-03 | 2014-03-31 | 1.7128e9     | 1.0939e10     | 1.7128e9     | 3.0043e9 | 0.0   | 0.0   | 3.0043e9   | 2.3  | 2.33  | null  | null  | 3.9394e9 | 7.0000e9 | 0.0    | 0.0    |
+| BR_CVM_010456 | ON      | 25197  | 2013-04-25 | mensal     | 2013-04 | 2013-04-30 | 2.19644137e8 | 5.4025e9      | 2.19644137e8 | 2.0187e8 | 0.0   | 0.0   | 2.0187e8   | 12.4 | 13.27 | null  | null  | 2.7236e9 | 2.6789e9 | 0.0    | 0.0    |
+| BR_CVM_010456 | PN      | 25197  | 2013-04-25 | mensal     | 2013-04 | 2013-04-30 | 2.0187e8     | 5.4025e9      | 2.19644137e8 | 2.0187e8 | 0.0   | 0.0   | 2.0187e8   | 12.4 | 13.27 | null  | null  | 2.7236e9 | 2.6789e9 | 0.0    | 0.0    |
+[conferir] fim: código 0, pico 0.34 GB (teto 4.0 GB), 1.2 s
