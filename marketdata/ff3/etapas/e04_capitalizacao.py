@@ -93,6 +93,23 @@ def main():
         calcular(E)
 
 
+
+def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs):
+    """revisão do PR 117 (N4) e do PR 121 (B1, B2): marcas de prova e de confirmação posterior de uma linha (data de informação a).
+    des_p: [(entrega, data da prova, doc_id, data_ref)] dos FRE desmentidos da companhia; conf_p: [(entrega, data da confirmação, doc_id)] dos confirmados depois;
+    sop: (cortes ordenados, [doc_ids que só a principal tira em cada corte]) da companhia, ou None; anc_all: doc_ids que a seleção da âncora, com os descartados,
+    escolhe nas espécies da linha; docs: doc_ids das âncoras da linha. Prova posterior: o FRE é um dos que só a principal tira no último corte refeito até a
+    (o registro do próprio corte não o tiraria) e a seleção com os descartados o escolhe ("seria o documento usado"; o mesmo critério da seleção: 006211
+    04/2016, FRE entregue depois de d e antes da informação). Confirmação posterior: a âncora é o próprio FRE confirmado depois."""
+    so_ = set()
+    if sop is not None:
+        k_ = bisect.bisect_right(sop[0], a) - 1
+        so_ = sop[1][k_] if k_ >= 0 else set()
+    dp_ = [pv for (pb, pv, dd_, _fr) in des_p if pb <= a < pv and dd_ in so_ and dd_ in anc_all]
+    dc_ = [cv for (pb, cv, dd_) in conf_p if pb <= a < cv and dd_ in docs]
+    return {"fre_desmentido_data_prova": max(dp_) if dp_ else None, "fre_desmentido_prova_posterior": bool(dp_),
+            "fre_data_confirmacao": max(dc_) if dc_ else None, "fre_confirmacao_posterior": bool(dc_)}
+
 def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a=None, gravar=True, tabelas=None):
     """corpo da etapa (v2.14, T4: reutilizado pelo teste de truncamento). emit/tes: documentos (None = tabelas desta rodada); contemporanea: critério (None = comum.CRITERIO);
     usar_estados: na contemporânea, lê os estados por intervalo do e02 (o teste de truncamento passa documentos de um único estado); so_a: só as requisições com essa data
@@ -171,7 +188,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 LEIT_DOC[(c_, d_, r_)] = (min(ld_, v_[0]) if v_ else ld_, bool(v_ and v_[1]) or ca_ == CONTRA_)
         # revisão do PR 117 (A3, cartão de 20/12/2026 14:00 UTC, "Fora também antes, com a data"; N2): linhas com FRE desmentido já entregue e prova ainda não
         # entregue levam a data da prova e a marca de prova posterior; FRE que repete número já desmentido e é confirmado depois leva a marca de confirmação posterior
-        DES_P, CONF_P, SOP, REF_EF = {}, {}, {}, {}
+        DES_P, CONF_P, SOP = {}, {}, {}
         if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
             for r_ in E.ler_dado("acoes_docs_fre_desmentido").iter_rows(named=True):
                 if r_.get("data_pub") is not None and r_.get("data_prova") is not None and r_["data_pub"] < r_["data_prova"]:
@@ -183,9 +200,6 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 if r_["doc_id"] is not None:
                     h_[r_["corte"]].add(r_["doc_id"])
             SOP = {c_: (sorted(h_), [h_[k_] for k_ in sorted(h_)]) for c_, h_ in SOP.items()}
-            # N4 (prova _r19): referência efetiva de cada espécie do FRE desmentido (a da seleção da âncora: data do aumento no 17.1), da cadeia principal
-            for r_ in emit.filter(pl.col("tipo_doc") == "FRE").select("doc_id", "especie", "data_ref_efetiva", "data_ref").iter_rows(named=True):
-                REF_EF[(str(r_["doc_id"]), r_["especie"])] = r_["data_ref_efetiva"] or r_["data_ref"]
             for r_ in E.ler_dado("acoes_docs_fre_confirmado_depois").iter_rows(named=True):
                 if r_.get("data_pub") is not None and r_.get("data_confirmacao") is not None:
                     CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"], str(r_["doc_id"])))
@@ -901,6 +915,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["tesouraria_data_prova_ON"] = row["tesouraria_data_prova_PN"] = None
                 row["tesouraria_prova_posterior_ON"] = row["tesouraria_prova_posterior_PN"] = False
             Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
+            ANC_ALL = {}                                   # N4 (revisão do PR 121, B1): âncora que a seleção escolheria com os descartados, por espécie
             # espécies: PN primeiro (saídas de conversão/acréscimo alimentam a ON)
             transf_e, transf_t = {}, {}
             # v2.21 (DECLARACOES_V2_21.md, D55a): conversões entre espécies vigentes até d (vigência, espécie de origem, espécie de destino). A tesouraria da origem é escolhida
@@ -924,6 +939,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     row[f"capa_liquida_de_tesouraria_{esp}"] = bool(anc is not None and anc.get("capa_liquida"))
                     row[f"especies_trocadas_no_documento_{esp}"] = bool(anc is not None and anc.get("especies_trocadas"))
                     anc_all = escolher(docs, a, d, incluir_descartados=True)
+                    ANC_ALL[esp] = str(anc_all["doc_id"]) if anc_all is not None else None
                     row[f"recon_anterior_{esp}"] = recp.get((ent, esp, anc["doc_id"])) if anc is not None else None
                     row[f"recon_categoria_{esp}"] = recc.get((ent, esp, anc["doc_id"])) if anc is not None else None
                     row[f"recon_seguinte_{esp}"] = recn.get((ent, esp, anc["doc_id"])) if anc is not None else None
@@ -1224,31 +1240,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             row.pop("circ_classes_PN", None)
             if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
                 # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
-                # prova. Prova posterior: o FRE desmentido, entregue até a data de informação e com referência até a da linha, é um dos que só o registro da
-                # principal tira no corte vigente (o registro do próprio corte não o tiraria: a saída depende da prova posterior) e, em alguma espécie do FRE, a
-                # linha não tem âncora ou a âncora tem referência efetiva anterior à do FRE (sem a regra, o FRE, mais recente, tomaria o lugar dela). Confirmação posterior: a
+                # prova. Prova posterior: o FRE desmentido é um dos que só o registro da principal tira no corte vigente (o registro do próprio corte não o
+                # tiraria: a saída depende da prova posterior) e a seleção da âncora com os descartados o escolhe em alguma espécie. Confirmação posterior: a
                 # âncora de alguma espécie é o próprio FRE confirmado depois
-                so_ = set()
-                if ent in SOP:
-                    k_ = bisect.bisect_right(SOP[ent][0], a) - 1
-                    so_ = SOP[ent][1][k_] if k_ >= 0 else set()
-
-                def usado_(dd_):
-                    # espécie a espécie: sem âncora na espécie, ou âncora com referência efetiva anterior à do FRE na espécie (prova _r19: a data_ref do FRE é a
-                    # da entrega, e a seleção usa a referência efetiva, a data do aumento no 17.1)
-                    for e_ in ("ON", "PN"):
-                        rf_ = REF_EF.get((dd_, e_))
-                        if rf_ is None:
-                            continue
-                        ra_ = row.get(f"ref_efetiva_{e_}")
-                        if ra_ is None or ra_ < rf_:
-                            return True
-                    return False
-                dp_ = [pv for (pb, pv, dd_, fr_) in DES_P.get(ent, []) if pb <= a < pv and dd_ in so_ and fr_ is not None and fr_ <= row["d"] and usado_(dd_)]
-                row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = (max(dp_) if dp_ else None), bool(dp_)
                 docs_ = {str(row.get(f"doc_{e_}")) for e_ in ("ON", "PN") if row.get(f"doc_{e_}") is not None}
-                dc_ = [cv for (pb, cv, dd_) in CONF_P.get(ent, []) if pb <= a < cv and dd_ in docs_]
-                row["fre_data_confirmacao"], row["fre_confirmacao_posterior"] = (max(dc_) if dc_ else None), bool(dc_)
+                row.update(marcas_fre_posterior(DES_P.get(ent, []), CONF_P.get(ent, []), SOP.get(ent), a, set(ANC_ALL.values()) - {None}, docs_))
             linhas.append(row)
         out = pl.DataFrame(linhas, infer_schema_length=None).sort("company_id", "d", "finalidade")
         if gravar:
