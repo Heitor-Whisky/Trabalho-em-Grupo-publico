@@ -46,3 +46,6 @@ rc=0 2026-12-19T23:08:10-03:00
 == e5m_itr_mesma_data 2026-12-19T23:08:51-03:00
 rc=0 2026-12-19T23:08:53-03:00
 [conferir] fim: código 0, pico 0.4 GB (teto 4.0 GB), 0.8 s
+== e5m_abertos_em_curso 2026-12-19T23:13:12-03:00
+rc=0 2026-12-19T23:13:14-03:00
+[conferir] fim: código 0, pico 0.16 GB (teto 4.0 GB), 0.8 s
