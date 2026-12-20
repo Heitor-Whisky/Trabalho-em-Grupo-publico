@@ -1754,12 +1754,12 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
         if e_ not in doc.columns:
             doc = doc.with_columns(pl.lit(None, pl.Float64).alias(e_))
 
-    def igual(a, b, f=1.0, tol=0.005):
+    def igual(a, b, f=1.0, tol=0.005, minimo=0.0):
         # 3ª prova do PR 117: diferença de cada espécie medida contra o total de ações (ON + PN) do maior dos dois, a 0,5% (Vale: 12 PN em bilhões não é mudança)
         tot = max(sum(max(a[e_] or 0.0, 0.0) for e_ in ("ON", "PN")), sum(max(b[e_] or 0.0, 0.0) * f for e_ in ("ON", "PN")))
         if tot <= 0:
             return True
-        return all(abs(max(a[e_] or 0.0, 0.0) - max(b[e_] or 0.0, 0.0) * f) <= tol * tot for e_ in ("ON", "PN"))
+        return all(abs(max(a[e_] or 0.0, 0.0) - max(b[e_] or 0.0, 0.0) * f) <= max(tol * tot, minimo) for e_ in ("ON", "PN"))
     td = __import__("datetime").timedelta
     reg, fora = [], []
     for (cid,), g in doc.sort("company_id", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao").group_by(["company_id"], maintain_order=True):
@@ -1777,8 +1777,8 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
                 return True
             if (z_.get("T_ON") or 0.0) <= 0 and (z_.get("T_PN") or 0.0) <= 0:
                 return False
-            # soma a 0,01% do total (a soma do balanço sem tesouraria bate exata; 020524/99470: 4,9 mi de tesouraria perto de 5 mi de diferença por acaso)
-            return igual({e_: (z_[e_] or 0.0) + max(z_.get("T_" + e_) or 0.0, 0.0) for e_ in ("ON", "PN")}, f_, tol=0.0001)
+            # soma a 0,01% do total, mínimo de 1.000 ações pelo arredondamento de mil (a soma do balanço sem tesouraria bate exata; 020524/99470: 4,9 mi de tesouraria perto de 5 mi de diferença por acaso)
+            return igual({e_: (z_[e_] or 0.0) + max(z_.get("T_" + e_) or 0.0, 0.0) for e_ in ("ON", "PN")}, f_, tol=0.0001, minimo=1000.0)
 
         def explicado(f_, a_, d0, d1):
             fat = {e_: math.prod(r_ for (d_, es_, r_) in evs if es_ == e_ and d0 < d_ <= d1) for e_ in ("ON", "PN")}
