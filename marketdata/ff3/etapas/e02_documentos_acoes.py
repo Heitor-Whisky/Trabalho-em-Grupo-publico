@@ -1048,7 +1048,11 @@ def alinhar_base(emit, ev):
                     # quantidade depois dele (redução que os FRE seguintes não confirmam, 014915) não move a referência.
                     dproj_ = [min(d2 for (d2, q2) in todos_ if abs(q2 / q - 1) <= 0.01 and abs((d2 - d).days) <= 400) for (d, q) in fls_]
                     soma_ = sum({d: q for (d, q) in sorted(fls_, reverse=True)}.values())
-                    if fls_ and min(dproj_) > y["data_ref"] and x["emitidas"] + soma_ > 0 \
+                    # 4ª prova: "aumento" igual ao total de ações de um FRE da companhia (007811 FRE 46808 informa o total do quadro no campo do aumento) não move
+                    # (total de outro FRE com referência na data do fluxo ou depois: o total depois do aumento; um aumento de 100% iguala o total de antes, não o de depois)
+                    total_no_aumento_ = any(abs(abs(q) / z["emitidas"] - 1) <= 0.01 for (d, q) in fls_ for z in docs
+                                            if z["tipo_doc"] == "FRE" and z["doc_id"] != x["doc_id"] and z["emitidas"] and z["emitidas"] > 0 and z["data_ref"] >= d)
+                    if fls_ and not total_no_aumento_ and min(dproj_) > y["data_ref"] and x["emitidas"] + soma_ > 0 \
                             and abs(cum_em(chave, x["data_ref"]) - cum_em(chave, y["data_ref"])) <= 1e-12 and abs(x["emitidas"] / y["emitidas"] - 1) <= 0.005:
                         base, ref_ef = "pre_fluxo_quadro_17_1_desatualizado", min(dproj_) - __import__("datetime").timedelta(days=1)
             if x["tipo_doc"] in ("ITR", "DFP") and x["emitidas"] and x["emitidas"] > 0:
@@ -1559,8 +1563,12 @@ def fre_desmentidos(emit, kd):
                 continue
             # 3ª prova do PR 117: e com data de referência igual ou posterior à entrega do FRE (balanço entre a aprovação e a entrega trocou quantidade certa
             # por errada em 21 linhas: a emissão aprovada pode ainda não estar homologada na data do balanço)
-            seg = [z for z in ds[i + 1:] if z["tipo_doc"] in ("ITR", "DFP") and f["data_pub"] < z["data_pub"] <= f["data_pub"] + td(days=200)
-                   and z["data_ref"] >= max(f["_aprov"], f["data_pub"])]
+            seg_ap = [z for z in ds[i + 1:] if z["tipo_doc"] in ("ITR", "DFP") and f["data_pub"] < z["data_pub"] <= f["data_pub"] + td(days=200)
+                      and z["data_ref"] >= f["_aprov"]]
+            seg = [z for z in seg_ap if z["data_ref"] >= f["data_pub"]]
+            # 4ª prova do PR 117: a referência na entrega só é exigida para desmentir; balanço entre a aprovação e a entrega que repete o FRE confirma
+            if any(igual(z, f, k) for z in seg_ap if z["data_ref"] < f["data_pub"] for k in (1.0, 1000.0, 0.001)):
+                continue
             if not ant or not seg:
                 continue
             p_, n_ = ant[-1], seg[0]
