@@ -1757,9 +1757,15 @@ def fre_desmentidos(emit, kd, ev=None):
     for (cid,), g in doc.sort("company_id", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao").group_by(["company_id"], maintain_order=True):
         ds = g.to_dicts()
         des_cia = []                                   # desmentidos já registrados na companhia: (FRE, prova)
-        # revisão do PR 117 (M2): evento de ações (desdobramento, grupamento, bonificação) entre o documento anterior e a prova impede comparar as
-        # quantidades sem ajuste (021490: FRE com a bonificação de 04/2023, ITR de 06/2023 atrasado; 020478: grupamento de 200 para 1): não há desmentido
-        evs = sorted(ev.filter(pl.col("company_id") == cid)["data_ex"].to_list()) if ev is not None and ev.height else []
+        # revisão do PR 117 (M2): evento de ações (desdobramento, grupamento, bonificação) entre o documento anterior e a prova que EXPLICA o FRE
+        # (FRE = anterior x fator dos eventos do intervalo, 0,5%) impede o desmentido: o ITR/DFP é que está atrasado (021490: FRE com a bonificação de
+        # 04/2023, ITR de 06/2023 com a quantidade antiga). Evento que não explica o FRE não impede (025658: FRE com o número de antes do grupamento)
+        evs = ([(r_["data_ex"], r_["especie"], r_["razao"]) for r_ in ev.filter(pl.col("company_id") == cid).iter_rows(named=True)
+                if r_["data_ex"] is not None and r_["razao"]] if ev is not None and ev.height else [])
+
+        def explicado(f_, a_, d0, d1):
+            fat = {e_: math.prod(r_ for (d_, es_, r_) in evs if es_ == e_ and d0 < d_ <= d1) for e_ in ("ON", "PN")}
+            return any(fat[e_] != 1.0 for e_ in fat) and igual(f_, {e_: (a_[e_] or 0.0) * fat[e_] for e_ in ("ON", "PN")})
         for i, f in enumerate(ds):
             if f["tipo_doc"] != "FRE":
                 continue
@@ -1781,7 +1787,7 @@ def fre_desmentidos(emit, kd, ev=None):
             p_ = ant[-1] if ant else None
             n_ = seg[0] if seg else None
             causa = None
-            if p_ is not None and n_ is not None and any(p_["data_ref"] < e_ <= n_["data_pub"] for e_ in evs if e_ is not None):
+            if p_ is not None and n_ is not None and explicado(f, p_, p_["data_ref"], n_["data_pub"]):
                 continue
             if p_ is not None and n_ is not None and not igual(f, p_) and igual(n_, p_) and not any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001)):
                 causa = "desmentido_pelo_itr_dfp_seguinte"
@@ -1789,13 +1795,15 @@ def fre_desmentidos(emit, kd, ev=None):
                 # revisão do PR 117 (A2): o FRE que repete, com a mesma aprovação, a quantidade de um FRE da companhia já desmentido por prova entregue antes
                 # dele fica fora desde a entrega, com a prova do anterior (020362: cada FRE novo traz de novo 54 mi); volta se o ITR/DFP seguinte o confirmar
                 ja = [(g_, pr_) for (g_, pr_) in des_cia if g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"]]
-                if ja and not any(ja[-1][0]["data_pub"] < e_ <= f["data_pub"] for e_ in evs if e_ is not None):
+                pa_ = ({"tipo_doc": ja[-1][0]["_ant_tipo"], "doc_id": ja[-1][0]["_ant_doc"], "data_pub": ja[-1][0]["_ant_pub"], "data_ref": ja[-1][0]["_ant_ref"],
+                        "ON": ja[-1][0]["_ant_ON"], "PN": ja[-1][0]["_ant_PN"]} if ja else None)
+                if ja and not explicado(f, pa_, pa_["data_ref"], f["data_pub"]):
                     g_, n_ = ja[-1]
-                    p_ = {"tipo_doc": g_["_ant_tipo"], "doc_id": g_["_ant_doc"], "data_pub": g_["_ant_pub"], "ON": g_["_ant_ON"], "PN": g_["_ant_PN"]}
+                    p_ = pa_
                     causa = "repete_fre_ja_desmentido"
             if causa is None:
                 continue
-            f = {**f, "_ant_tipo": p_["tipo_doc"], "_ant_doc": p_["doc_id"], "_ant_pub": p_["data_pub"], "_ant_ON": p_["ON"], "_ant_PN": p_["PN"]}
+            f = {**f, "_ant_tipo": p_["tipo_doc"], "_ant_doc": p_["doc_id"], "_ant_pub": p_["data_pub"], "_ant_ref": p_["data_ref"], "_ant_ON": p_["ON"], "_ant_PN": p_["PN"]}
             des_cia.append((f, n_))
             fora.append({k: f[k] for k in kd})
             reg.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "data_autorizacao_17_1": f["_aprov"], "ON": f["ON"], "PN": f["PN"], "causa": causa,
