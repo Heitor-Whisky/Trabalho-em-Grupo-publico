@@ -1,0 +1,7 @@
+trava obtida 18:14:13
+{"config": "C:\\motor_execucoes\\wt_fase_e2\\versionado\\audits\\fase_e_20261213\\pc\\parte_e5u\\scripts\\v2_25_pacote_pc_e5u.json", "declarados": 4, "ok": 4, "falta": 0, "sha256_diferente": 0, "aprovado": true, "sem_sha256_esperado": 4}
+e02_documentos_acoes: saída 0 (1489s)
+e03_instrumentos: saída 0 (4s)
+e05_sucessoes: saída 0 (2s)
+e04_capitalizacao: saída 0 (35s)
+== {"passo": "cadeia_desde_e02", "saida": 0, "segundos": 1532, "pico_gb": 2.93}

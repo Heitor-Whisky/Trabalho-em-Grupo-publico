@@ -1,0 +1,359 @@
+
+### tabelas só na e5p / só na e5u
+   ([], [])
+
+### tabelas
+   {'comparadas': 86, 'iguais': 68}
+
+### tabelas diferentes
+   {'tabela': 'dados/acoes_docs_arquivados.parquet', 'linhas_e5p': 3759, 'linhas_e5u': 3769, 'igual': False, 'so_e5p': 0, 'so_e5u': 10}
+   {'tabela': 'dados/acoes_docs_classes.parquet', 'linhas_e5p': 1203, 'linhas_e5u': 1203, 'igual': False, 'so_e5p': 0, 'so_e5u': 0}
+   {'tabela': 'dados/acoes_docs_emitidas.parquet', 'linhas_e5p': 85342, 'linhas_e5u': 85362, 'igual': False, 'so_e5p': 22, 'so_e5u': 42}
+   {'tabela': 'dados/acoes_docs_emitidas_temporal.parquet', 'linhas_e5p': 85779, 'linhas_e5u': 85799, 'igual': False, 'so_e5p': 0, 'so_e5u': 20}
+   {'tabela': 'dados/acoes_docs_fluxos.parquet', 'linhas_e5p': 5000, 'linhas_e5u': 5000, 'igual': False, 'so_e5p': 0, 'so_e5u': 0}
+   {'tabela': 'dados/acoes_docs_tesouraria.parquet', 'linhas_e5p': 59081, 'linhas_e5u': 59101, 'igual': False, 'so_e5p': 30, 'so_e5u': 50}
+   {'tabela': 'dados/acoes_docs_tesouraria_fre_classe.parquet', 'linhas_e5p': 4949, 'linhas_e5u': 4949, 'igual': False, 'so_e5p': 0, 'so_e5u': 0}
+   {'tabela': 'dados/acoes_docs_tesouraria_fre_para_leitura.parquet', 'linhas_e5p': 502, 'linhas_e5u': 502, 'igual': False, 'so_e5p': 98, 'so_e5u': 98}
+   {'tabela': 'dados/acoes_docs_tesouraria_temporal.parquet', 'linhas_e5p': 59179, 'linhas_e5u': 59199, 'igual': False, 'so_e5p': 0, 'so_e5u': 20}
+   {'tabela': 'dados/cadeia_entradas_curados.parquet', 'linhas_e5p': 48, 'linhas_e5u': 48, 'igual': False, 'so_e5p': 0, 'so_e5u': 0}
+   {'tabela': 'dados/cadeia_entradas_empresas_com_pn.parquet', 'linhas_e5p': 188, 'linhas_e5u': 188, 'igual': False, 'so_e5p': 0, 'so_e5u': 0}
+   {'tabela': 'dados/cadeia_entradas_itr.parquet', 'linhas_e5p': 25598, 'linhas_e5u': 25618, 'igual': False, 'so_e5p': 0, 'so_e5u': 20}
+   {'tabela': 'dados/cadeia_entradas_registro_arquivados.parquet', 'linhas_e5p': 3711, 'linhas_e5u': 3721, 'igual': False, 'so_e5p': 0, 'so_e5u': 10}
+   {'tabela': 'dados/cadeia_entradas_tesouraria_fre.parquet', 'linhas_e5p': 33489, 'linhas_e5u': 33489, 'igual': False, 'so_e5p': 0, 'so_e5u': 0}
+   {'tabela': 'dados/capitalizacao_documental.parquet', 'linhas_e5p': 64715, 'linhas_e5u': 64715, 'igual': False, 'so_e5p': 208, 'so_e5u': 208}
+   {'tabela': 'dados/fre_indice_versoes.parquet', 'linhas_e5p': 44988, 'linhas_e5u': 44988, 'igual': False, 'so_e5p': 0, 'so_e5u': 0}
+   {'tabela': 'dados/ipe_divulgacoes_capital.parquet', 'linhas_e5p': 18264, 'linhas_e5u': 18264, 'igual': False, 'so_e5p': 0, 'so_e5u': 0}
+   {'tabela': 'dados/reconciliacao_quantidades.parquet', 'linhas_e5p': 82049, 'linhas_e5u': 82063, 'igual': False, 'so_e5p': 20, 'so_e5u': 34}
+
+### dados/cadeia_entradas_registro_arquivados.parquet (10 DFP)
+   {'arquivo': 'recuperacoes_e5u/docs/CVM006173_2014-03-31_DFP_35957.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_006173', 'tipo_doc': 'DFP', 'doc_id': '35957', 'data_ref': datetime.date(2013, 12, 31), 'data_pub': datetime.date(2014, 3, 31), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '1', 'on_xml': 47137539.0, 'pn_xml': 94275078.0, 'on_tes_xml': 2827206.0, 'pn_tes_xml': 9608901.0, 'decisao': 'incluido', 'escala_x1000_aplicada': False, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM011312_2014-02-19_DFP_34636.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_011312', 'tipo_doc': 'DFP', 'doc_id': '34636', 'data_ref': datetime.date(2013, 12, 31), 'data_pub': datetime.date(2014, 2, 19), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '2', 'on_xml': 599009.0, 'pn_xml': 1198078.0, 'on_tes_xml': 84251.0, 'pn_tes_xml': 72808.0, 'decisao': 'incluido', 'escala_x1000_aplicada': True, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM014460_2013-03-21_DFP_25161.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_014460', 'tipo_doc': 'DFP', 'doc_id': '25161', 'data_ref': datetime.date(2012, 12, 31), 'data_pub': datetime.date(2013, 3, 21), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '2', 'on_xml': 416659.0, 'pn_xml': 0.0, 'on_tes_xml': 4552.0, 'pn_tes_xml': 0.0, 'decisao': 'incluido', 'escala_x1000_aplicada': True, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM020265_2011-03-29_DFP_5891.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_020265', 'tipo_doc': 'DFP', 'doc_id': '5891', 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 3, 29), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '1', 'on_xml': 438140215.0, 'pn_xml': 0.0, 'on_tes_xml': 3945472.0, 'pn_tes_xml': 0.0, 'decisao': 'incluido', 'escala_x1000_aplicada': False, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM020842_2016-03-09_DFP_53954.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_020842', 'tipo_doc': 'DFP', 'doc_id': '53954', 'data_ref': datetime.date(2015, 12, 31), 'data_pub': datetime.date(2016, 3, 9), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '1', 'on_xml': 267161334.0, 'pn_xml': 0.0, 'on_tes_xml': 1300000.0, 'pn_tes_xml': 0.0, 'decisao': 'incluido', 'escala_x1000_aplicada': False, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM020931_2011-03-21_DFP_5365.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_020931', 'tipo_doc': 'DFP', 'doc_id': '5365', 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 3, 21), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '1', 'on_xml': 105793418.0, 'pn_xml': 0.0, 'on_tes_xml': 1980800.0, 'pn_tes_xml': 0.0, 'decisao': 'incluido', 'escala_x1000_aplicada': False, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM020931_2011-04-29_DFP_6769.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_020931', 'tipo_doc': 'DFP', 'doc_id': '6769', 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 4, 29), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '1', 'on_xml': 105793418.0, 'pn_xml': 0.0, 'on_tes_xml': 1980800.0, 'pn_tes_xml': 0.0, 'decisao': 'incluido', 'escala_x1000_aplicada': False, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM020931_2011-05-30_DFP_8800.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_020931', 'tipo_doc': 'DFP', 'doc_id': '8800', 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 5, 30), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '1', 'on_xml': 105793418.0, 'pn_xml': 0.0, 'on_tes_xml': 1980800.0, 'pn_tes_xml': 0.0, 'decisao': 'incluido', 'escala_x1000_aplicada': False, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM021393_2011-05-27_DFP_8617.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_021393', 'tipo_doc': 'DFP', 'doc_id': '8617', 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 5, 27), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '2', 'on_xml': 32774.0, 'pn_xml': 0.0, 'on_tes_xml': 0.0, 'pn_tes_xml': 0.0, 'decisao': 'incluido', 'escala_x1000_aplicada': True, 'escala_evidencia': 'contemporanea'}
+   {'arquivo': 'recuperacoes_e5u/docs/CVM021393_2011-06-13_DFP_9688.zip', 'origem_arquivo': 'zip_arquivado', 'company_id': 'BR_CVM_021393', 'tipo_doc': 'DFP', 'doc_id': '9688', 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 6, 13), 'data_pub_fonte': 'indice_versoes_cvm', 'escala_declarada': '2', 'on_xml': 32774.0, 'pn_xml': 0.0, 'on_tes_xml': 0.0, 'pn_tes_xml': 0.0, 'decisao': 'incluido', 'escala_x1000_aplicada': True, 'escala_evidencia': 'contemporanea'}
+
+### dados/cadeia_entradas_itr.parquet (10 DFP)
+   {'company_id': 'BR_CVM_006173', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '35957', 'versao': 3, 'data_ref': datetime.date(2013, 12, 31), 'data_pub': datetime.date(2014, 3, 31), 'pub_primeira': datetime.date(2014, 3, 31), 'versao_maxima': 3, 'n_versoes_indice': 1, 'emitidas': 47137539.0, 'tesouraria': 2827206.0}
+   {'company_id': 'BR_CVM_006173', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '35957', 'versao': 3, 'data_ref': datetime.date(2013, 12, 31), 'data_pub': datetime.date(2014, 3, 31), 'pub_primeira': datetime.date(2014, 3, 31), 'versao_maxima': 3, 'n_versoes_indice': 1, 'emitidas': 94275078.0, 'tesouraria': 9608901.0}
+   {'company_id': 'BR_CVM_011312', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '34636', 'versao': 1, 'data_ref': datetime.date(2013, 12, 31), 'data_pub': datetime.date(2014, 2, 19), 'pub_primeira': datetime.date(2014, 2, 19), 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 599009.0, 'tesouraria': 84251.0}
+   {'company_id': 'BR_CVM_011312', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '34636', 'versao': 1, 'data_ref': datetime.date(2013, 12, 31), 'data_pub': datetime.date(2014, 2, 19), 'pub_primeira': datetime.date(2014, 2, 19), 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 1198078.0, 'tesouraria': 72808.0}
+   {'company_id': 'BR_CVM_014460', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '25161', 'versao': 1, 'data_ref': datetime.date(2012, 12, 31), 'data_pub': datetime.date(2013, 3, 21), 'pub_primeira': datetime.date(2013, 3, 21), 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 416659.0, 'tesouraria': 4552.0}
+   {'company_id': 'BR_CVM_014460', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '25161', 'versao': 1, 'data_ref': datetime.date(2012, 12, 31), 'data_pub': datetime.date(2013, 3, 21), 'pub_primeira': datetime.date(2013, 3, 21), 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 0.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_020265', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '5891', 'versao': 1, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 3, 29), 'pub_primeira': datetime.date(2011, 3, 29), 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 438140215.0, 'tesouraria': 3945472.0}
+   {'company_id': 'BR_CVM_020265', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '5891', 'versao': 1, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 3, 29), 'pub_primeira': datetime.date(2011, 3, 29), 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 0.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_020842', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '53954', 'versao': 1, 'data_ref': datetime.date(2015, 12, 31), 'data_pub': datetime.date(2016, 3, 9), 'pub_primeira': datetime.date(2016, 3, 9), 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 267161334.0, 'tesouraria': 1300000.0}
+   {'company_id': 'BR_CVM_020842', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '53954', 'versao': 1, 'data_ref': datetime.date(2015, 12, 31), 'data_pub': datetime.date(2016, 3, 9), 'pub_primeira': datetime.date(2016, 3, 9), 'versao_maxima': 1, 'n_versoes_indice': 1, 'emitidas': 0.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_020931', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '5365', 'versao': 3, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 3, 21), 'pub_primeira': datetime.date(2011, 3, 21), 'versao_maxima': 3, 'n_versoes_indice': 1, 'emitidas': 105793418.0, 'tesouraria': 1980800.0}
+   {'company_id': 'BR_CVM_020931', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '5365', 'versao': 3, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 3, 21), 'pub_primeira': datetime.date(2011, 3, 21), 'versao_maxima': 3, 'n_versoes_indice': 1, 'emitidas': 0.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_020931', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '6769', 'versao': 4, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 4, 29), 'pub_primeira': datetime.date(2011, 4, 29), 'versao_maxima': 4, 'n_versoes_indice': 1, 'emitidas': 105793418.0, 'tesouraria': 1980800.0}
+   {'company_id': 'BR_CVM_020931', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '6769', 'versao': 4, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 4, 29), 'pub_primeira': datetime.date(2011, 4, 29), 'versao_maxima': 4, 'n_versoes_indice': 1, 'emitidas': 0.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_020931', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '8800', 'versao': 8, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 5, 30), 'pub_primeira': datetime.date(2011, 5, 30), 'versao_maxima': 8, 'n_versoes_indice': 1, 'emitidas': 105793418.0, 'tesouraria': 1980800.0}
+   {'company_id': 'BR_CVM_020931', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '8800', 'versao': 8, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 5, 30), 'pub_primeira': datetime.date(2011, 5, 30), 'versao_maxima': 8, 'n_versoes_indice': 1, 'emitidas': 0.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_021393', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '8617', 'versao': 2, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 5, 27), 'pub_primeira': datetime.date(2011, 5, 27), 'versao_maxima': 2, 'n_versoes_indice': 1, 'emitidas': 32774.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_021393', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '8617', 'versao': 2, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 5, 27), 'pub_primeira': datetime.date(2011, 5, 27), 'versao_maxima': 2, 'n_versoes_indice': 1, 'emitidas': 0.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_021393', 'especie': 'ON', 'tipo_doc': 'DFP', 'doc_id': '9688', 'versao': 3, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 6, 13), 'pub_primeira': datetime.date(2011, 6, 13), 'versao_maxima': 3, 'n_versoes_indice': 1, 'emitidas': 32774.0, 'tesouraria': 0.0}
+   {'company_id': 'BR_CVM_021393', 'especie': 'PN', 'tipo_doc': 'DFP', 'doc_id': '9688', 'versao': 3, 'data_ref': datetime.date(2010, 12, 31), 'data_pub': datetime.date(2011, 6, 13), 'pub_primeira': datetime.date(2011, 6, 13), 'versao_maxima': 3, 'n_versoes_indice': 1, 'emitidas': 0.0, 'tesouraria': 0.0}
+
+### chave e colunas
+   (0, True, 64715, 64715)
+
+### colunas que mudam (linhas)
+   ('tesouraria_para_leitura_ON', 159)
+   ('tesouraria_para_leitura_PN', 16)
+   ('tesouraria_do_itr_da_mesma_data_ON', 153)
+   ('tesouraria_do_itr_da_mesma_data_PN', 14)
+   ('tesouraria_data_prova_ON', 6)
+   ('tesouraria_data_prova_PN', 2)
+   ('tesouraria_prova_posterior_ON', 5)
+   ('tesouraria_prova_posterior_PN', 2)
+   ('recon_anterior_PN', 5)
+   ('recon_categoria_PN', 5)
+   ('recon_seguinte_PN', 6)
+   ('recon_anterior_ON', 8)
+   ('recon_categoria_ON', 8)
+   ('recon_seguinte_ON', 10)
+   ('tesouraria_superada_desconsiderada_PN', 10)
+   ('estado_ON', 159)
+   ('circ_ON', 180)
+   ('estado_PN', 16)
+   ('circ_PN', 16)
+   ('q_ON', 180)
+   ('q_PN', 16)
+   ('q_PNA', 16)
+   ('q_PNB', 16)
+   ('q_PNC', 16)
+   ('q_PND', 16)
+   ('q_PN_total', 16)
+   ('pn_sem_divisao_publicada', 16)
+   ('me_ON', 180)
+   ('me_PN', 16)
+   ('me_PNA', 16)
+   ('me_PNB', 16)
+   ('me_PNC', 16)
+   ('me_PND', 16)
+   ('me_documental', 180)
+   ('me_reconstruida', 180)
+   ('quantidade_comprovada_completa', 158)
+   ('classe_sem_preco_valida', 38)
+   ('tem_documento', 159)
+   ('idade_doc_max_dias', 6)
+   ('tesouraria_publicada_ON', 159)
+   ('tesouraria_sem_incerteza_conhecida_ON', 159)
+   ('tesouraria_publicada_PN', 16)
+   ('tesouraria_sem_incerteza_conhecida_PN', 16)
+   ('tesouraria_sem_incerteza_conhecida', 159)
+   ('recon_status_ON', 8)
+   ('recon_status_PN', 5)
+   ('tes_doc_PN', 186)
+   ('tes_ref_PN', 170)
+   ('tes_ref_original_PN', 170)
+   ('tes_pub_PN', 185)
+   ('tes_pub_versao_PN', 185)
+   ('tes_doc_ON', 170)
+   ('tes_ref_ON', 11)
+   ('tes_ref_original_ON', 11)
+   ('tes_pub_ON', 169)
+   ('tes_pub_versao_ON', 169)
+   ('sem_tes_ON', 159)
+   ('emitidas_ON', 159)
+   ('tes_ON', 180)
+   ('circ_reconstruida_ON', 180)
+   ('doc_ON', 6)
+   ('versao_ON', 6)
+   ('tipo_doc_ON', 6)
+   ('ref_ON', 6)
+   ('ref_efetiva_ON', 6)
+   ('base_documento_ON', 1)
+   ('pub_ON', 6)
+   ('utilizavel_desde_ON', 6)
+   ('idade_ON', 6)
+   ('escala_x1000_ON', 2)
+   ('escala_evidencia_ON', 6)
+   ('versao_maior_que_1_ON', 5)
+   ('sem_tes_PN', 16)
+   ('emitidas_PN', 16)
+   ('tes_PN', 16)
+   ('circ_reconstruida_PN', 16)
+   ('doc_PN', 6)
+   ('versao_PN', 6)
+   ('tipo_doc_PN', 6)
+   ('ref_PN', 6)
+   ('ref_efetiva_PN', 6)
+   ('pub_PN', 6)
+   ('utilizavel_desde_PN', 6)
+   ('idade_PN', 6)
+   ('escala_x1000_PN', 2)
+   ('escala_evidencia_PN', 6)
+   ('versao_maior_que_1_PN', 5)
+   ('estimada_ON', 38)
+
+### resumo por atribuição e efeito
+   {'atribuicao': 'DFP 25161', 'efeito': 'NA ganha valor', 'len': 4, 'cias': 1}
+   {'atribuicao': 'DFP 25161', 'efeito': 'valor muda', 'len': 2, 'cias': 1}
+   {'atribuicao': 'DFP 34636', 'efeito': 'NA ganha valor', 'len': 4, 'cias': 1}
+   {'atribuicao': 'DFP 35957', 'efeito': 'NA ganha valor', 'len': 12, 'cias': 1}
+   {'atribuicao': 'DFP 35957', 'efeito': 'só colunas auxiliares', 'len': 3, 'cias': 1}
+   {'atribuicao': 'DFP 5365', 'efeito': 'NA ganha valor', 'len': 1, 'cias': 1}
+   {'atribuicao': 'DFP 53954', 'efeito': 'NA ganha valor', 'len': 3, 'cias': 1}
+   {'atribuicao': 'DFP 53954', 'efeito': 'valor muda', 'len': 3, 'cias': 1}
+   {'atribuicao': 'DFP 5891', 'efeito': 'NA ganha valor', 'len': 16, 'cias': 1}
+   {'atribuicao': 'DFP 5891', 'efeito': 'valor muda', 'len': 3, 'cias': 1}
+   {'atribuicao': 'DFP 6769', 'efeito': 'NA ganha valor', 'len': 1, 'cias': 1}
+   {'atribuicao': 'DFP 8617', 'efeito': 'NA ganha valor', 'len': 1, 'cias': 1}
+   {'atribuicao': 'DFP 8800', 'efeito': 'NA ganha valor', 'len': 1, 'cias': 1}
+   {'atribuicao': 'DFP 8800', 'efeito': 'só colunas auxiliares', 'len': 16, 'cias': 1}
+   {'atribuicao': 'DFP 9688', 'efeito': 'NA ganha valor', 'len': 116, 'cias': 1}
+   {'atribuicao': 'conversão E5s', 'efeito': 'só colunas auxiliares', 'len': 6, 'cias': 3}
+   {'atribuicao': 'conversão E5s', 'efeito': 'valor muda', 'len': 13, 'cias': 3}
+   {'atribuicao': 'sem atribuição', 'efeito': 'só colunas auxiliares', 'len': 3, 'cias': 2}
+
+### resumo por companhia
+   {'company_id': 'BR_CVM_002429', 'finalidade': 'mensal', 'efeito': 'só colunas auxiliares', 'atribuicao': 'conversão E5s', 'len': 2, 'de': '2020-10', 'ate': '2020-11', 'min_pct': 0.0, 'max_pct': 0.0}
+   {'company_id': 'BR_CVM_002429', 'finalidade': 'mensal', 'efeito': 'valor muda', 'atribuicao': 'conversão E5s', 'len': 2, 'de': '2020-12', 'ate': '2021-01', 'min_pct': -0.9162580822426158, 'max_pct': -0.9162580822426158}
+   {'company_id': 'BR_CVM_006173', 'finalidade': 'dezembro_formacao', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 35957', 'len': 1, 'de': '2013-12', 'ate': '2013-12', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_006173', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 35957', 'len': 11, 'de': '2014-06', 'ate': '2015-04', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_006173', 'finalidade': 'mensal', 'efeito': 'só colunas auxiliares', 'atribuicao': 'DFP 35957', 'len': 3, 'de': '2014-03', 'ate': '2014-05', 'min_pct': 0.0, 'max_pct': 0.0}
+   {'company_id': 'BR_CVM_011312', 'finalidade': 'dezembro_formacao', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 34636', 'len': 1, 'de': '2013-12', 'ate': '2013-12', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_011312', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 34636', 'len': 3, 'de': '2014-02', 'ate': '2014-04', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_014460', 'finalidade': 'dezembro_formacao', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 25161', 'len': 1, 'de': '2012-12', 'ate': '2012-12', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_014460', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 25161', 'len': 3, 'de': '2013-05', 'ate': '2013-07', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_014460', 'finalidade': 'mensal', 'efeito': 'só colunas auxiliares', 'atribuicao': 'sem atribuição', 'len': 2, 'de': '2012-11', 'ate': '2012-12', 'min_pct': 0.0, 'max_pct': 0.0}
+   {'company_id': 'BR_CVM_014460', 'finalidade': 'mensal', 'efeito': 'valor muda', 'atribuicao': 'DFP 25161', 'len': 2, 'de': '2013-03', 'ate': '2013-04', 'min_pct': 0.21578208262793552, 'max_pct': 0.21578208262793552}
+   {'company_id': 'BR_CVM_014826', 'finalidade': 'mensal', 'efeito': 'só colunas auxiliares', 'atribuicao': 'conversão E5s', 'len': 1, 'de': '2020-02', 'ate': '2020-02', 'min_pct': 0.0, 'max_pct': 0.0}
+   {'company_id': 'BR_CVM_014826', 'finalidade': 'mensal', 'efeito': 'valor muda', 'atribuicao': 'conversão E5s', 'len': 2, 'de': '2020-03', 'ate': '2020-04', 'min_pct': -0.0869288806584767, 'max_pct': -0.08692546863329209}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'efeito': 'só colunas auxiliares', 'atribuicao': 'conversão E5s', 'len': 3, 'de': '2016-05', 'ate': '2016-07', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'efeito': 'valor muda', 'atribuicao': 'conversão E5s', 'len': 9, 'de': '2016-08', 'ate': '2017-04', 'min_pct': -0.7386524722343246, 'max_pct': -0.7386524722343024}
+   {'company_id': 'BR_CVM_020265', 'finalidade': 'dezembro_formacao', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 5891', 'len': 2, 'de': '2010-12', 'ate': '2011-12', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_020265', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 5891', 'len': 14, 'de': '2011-06', 'ate': '2012-07', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_020265', 'finalidade': 'mensal', 'efeito': 'valor muda', 'atribuicao': 'DFP 5891', 'len': 3, 'de': '2011-03', 'ate': '2011-05', 'min_pct': 0.11976493420819967, 'max_pct': 0.11976493420822187}
+   {'company_id': 'BR_CVM_020842', 'finalidade': 'dezembro_formacao', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 53954', 'len': 1, 'de': '2015-12', 'ate': '2015-12', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_020842', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 53954', 'len': 2, 'de': '2016-06', 'ate': '2016-07', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_020842', 'finalidade': 'mensal', 'efeito': 'só colunas auxiliares', 'atribuicao': 'sem atribuição', 'len': 1, 'de': '2016-02', 'ate': '2016-02', 'min_pct': 0.0, 'max_pct': 0.0}
+   {'company_id': 'BR_CVM_020842', 'finalidade': 'mensal', 'efeito': 'valor muda', 'atribuicao': 'DFP 53954', 'len': 3, 'de': '2016-03', 'ate': '2016-05', 'min_pct': 3.5798565736004706, 'max_pct': 3.6614241071952325}
+   {'company_id': 'BR_CVM_020931', 'finalidade': 'dezembro_formacao', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 8800', 'len': 1, 'de': '2010-12', 'ate': '2010-12', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_020931', 'finalidade': 'dezembro_formacao', 'efeito': 'só colunas auxiliares', 'atribuicao': 'DFP 8800', 'len': 1, 'de': '2011-12', 'ate': '2011-12', 'min_pct': 0.0, 'max_pct': 0.0}
+   {'company_id': 'BR_CVM_020931', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 6769', 'len': 1, 'de': '2011-04', 'ate': '2011-04', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_020931', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 5365', 'len': 1, 'de': '2011-03', 'ate': '2011-03', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_020931', 'finalidade': 'mensal', 'efeito': 'só colunas auxiliares', 'atribuicao': 'DFP 8800', 'len': 15, 'de': '2011-05', 'ate': '2012-07', 'min_pct': 0.0, 'max_pct': 0.0}
+   {'company_id': 'BR_CVM_021393', 'finalidade': 'dezembro_formacao', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 9688', 'len': 9, 'de': '2010-12', 'ate': '2018-12', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_021393', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 8617', 'len': 1, 'de': '2011-05', 'ate': '2011-05', 'min_pct': None, 'max_pct': None}
+   {'company_id': 'BR_CVM_021393', 'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 9688', 'len': 107, 'de': '2011-06', 'ate': '2020-04', 'min_pct': None, 'max_pct': None}
+
+### linhas da E5s que não aparecem aqui (deviam ser 0)
+   (0,)
+
+### E5t: previstas que resolvem x o que a cadeia fez
+   {'efeito_na_cadeia': 'NA ganha valor', 'len': 123}
+
+### E5t previsto x cadeia, por companhia
+   {'company_id': 'BR_CVM_006173', 'len': 12, 'com_valor': 12, 'dif_min': 0.0, 'dif_max': 0.0}
+   {'company_id': 'BR_CVM_011312', 'len': 4, 'com_valor': 4, 'dif_min': 0.0, 'dif_max': 3.6403227454684384e-05}
+   {'company_id': 'BR_CVM_014460', 'len': 4, 'com_valor': 4, 'dif_min': -1.5162763503083543, 'dif_max': 0.0}
+   {'company_id': 'BR_CVM_020265', 'len': 16, 'com_valor': 16, 'dif_min': 0.0, 'dif_max': 0.0}
+   {'company_id': 'BR_CVM_020842', 'len': 3, 'com_valor': 3, 'dif_min': -7.557112491555163, 'dif_max': -1.9980394403063984}
+   {'company_id': 'BR_CVM_020931', 'len': 3, 'com_valor': 3, 'dif_min': 0.0, 'dif_max': 0.054359152280958334}
+   {'company_id': 'BR_CVM_021393', 'len': 81, 'com_valor': 81, 'dif_min': 0.0, 'dif_max': 0.0}
+
+### Celgpar 021393
+   {'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 9688', 'len': 107, 'de': '2011-06', 'ate': '2020-04'}
+   {'finalidade': 'dezembro_formacao', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 9688', 'len': 9, 'de': '2010-12', 'ate': '2018-12'}
+   {'finalidade': 'mensal', 'efeito': 'NA ganha valor', 'atribuicao': 'DFP 8617', 'len': 1, 'de': '2011-05', 'ate': '2011-05'}
+
+### Magnesita 020842, 12/2015 a 02/2016 (antes | e5u)
+   {'company_id': 'BR_CVM_020842', 'finalidade': 'dezembro_formacao', 'ano_mes': '2015-12', 'me_documental': None, 'me_documental_e5u': 755917867.9649904, 'emitidas_ON': None, 'emitidas_ON_e5u': 267161334.0, 'tes_ON': None, 'tes_ON_e5u': 6500000.218968819, 'q_ON': None, 'q_ON_e5u': 260661333.7810312, 'doc_ON': '52214', 'doc_ON_e5u': '53954', 'tes_doc_ON': '57747', 'tes_doc_ON_e5u': '53954', 'estado_ON': 'indeterminado', 'estado_ON_e5u': 'positivo', 'escala_x1000_ON': False, 'escala_x1000_ON_e5u': False}
+   {'company_id': 'BR_CVM_020842', 'finalidade': 'mensal', 'ano_mes': '2015-12', 'me_documental': 776507868.6, 'me_documental_e5u': 776507868.6, 'emitidas_ON': 283270134.0, 'emitidas_ON_e5u': 283270134.0, 'tes_ON': 15508800.0, 'tes_ON_e5u': 15508800.0, 'q_ON': 267761334.0, 'q_ON_e5u': 267761334.0, 'doc_ON': '52214', 'doc_ON_e5u': '52214', 'tes_doc_ON': '51710', 'tes_doc_ON_e5u': '51710', 'estado_ON': 'positivo', 'estado_ON_e5u': 'positivo', 'escala_x1000_ON': False, 'escala_x1000_ON_e5u': False}
+   {'company_id': 'BR_CVM_020842', 'finalidade': 'mensal', 'ano_mes': '2016-01', 'me_documental': 792573521.940171, 'me_documental_e5u': 792573521.940171, 'emitidas_ON': 56654024.89146693, 'emitidas_ON_e5u': 56654024.89146693, 'tes_ON': 3101759.89550943, 'tes_ON_e5u': 3101759.89550943, 'q_ON': 53552264.9959575, 'q_ON_e5u': 53552264.9959575, 'doc_ON': '52214', 'doc_ON_e5u': '52214', 'tes_doc_ON': '51710', 'tes_doc_ON_e5u': '51710', 'estado_ON': 'positivo', 'estado_ON_e5u': 'positivo', 'escala_x1000_ON': False, 'escala_x1000_ON_e5u': False}
+   {'company_id': 'BR_CVM_020842', 'finalidade': 'mensal', 'ano_mes': '2016-02', 'me_documental': 774083168.507065, 'me_documental_e5u': 774083168.507065, 'emitidas_ON': 53432265.0, 'emitidas_ON_e5u': 53432265.0, 'tes_ON': 3101759.89550943, 'tes_ON_e5u': 3101759.89550943, 'q_ON': 50330505.10449057, 'q_ON_e5u': 50330505.10449057, 'doc_ON': '53214', 'doc_ON_e5u': '53214', 'tes_doc_ON': '51710', 'tes_doc_ON_e5u': '51710', 'estado_ON': 'positivo', 'estado_ON_e5u': 'positivo', 'escala_x1000_ON': False, 'escala_x1000_ON_e5u': False}
+
+### dados/acoes_docs_arquivados.parquet
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 3}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 2}
+
+### dados/acoes_docs_classes.parquet
+
+### dados/acoes_docs_emitidas.parquet
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 4}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5p', 'len': 4}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 6}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5p', 'len': 3}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 5}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 4}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5p', 'len': 3}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 5}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5p', 'len': 3}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 9}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5p', 'len': 5}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 9}
+
+### dados/acoes_docs_emitidas_temporal.parquet
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 6}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 4}
+
+### dados/acoes_docs_fluxos.parquet
+
+### dados/acoes_docs_tesouraria.parquet
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5p', 'len': 17}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 19}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5p', 'len': 12}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 14}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5p', 'len': 1}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 3}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 6}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 4}
+
+### dados/acoes_docs_tesouraria_fre_classe.parquet
+
+### dados/acoes_docs_tesouraria_fre_para_leitura.parquet
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5p', 'len': 14}
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 14}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5p', 'len': 26}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 26}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5p', 'len': 9}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 9}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5p', 'len': 14}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 14}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5p', 'len': 7}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 7}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5p', 'len': 9}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 9}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5p', 'len': 19}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 19}
+
+### dados/acoes_docs_tesouraria_temporal.parquet
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 6}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 4}
+
+### dados/cadeia_entradas_curados.parquet
+
+### dados/cadeia_entradas_empresas_com_pn.parquet
+
+### dados/cadeia_entradas_itr.parquet
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 6}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 4}
+
+### dados/cadeia_entradas_registro_arquivados.parquet
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 1}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 3}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 2}
+
+### dados/cadeia_entradas_tesouraria_fre.parquet
+
+### dados/fre_indice_versoes.parquet
+
+### dados/ipe_divulgacoes_capital.parquet
+
+### dados/reconciliacao_quantidades.parquet
+   {'company_id': 'BR_CVM_002429', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_002429', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_006173', 'lado': 'e5u', 'len': 4}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_011312', 'lado': 'e5u', 'len': 4}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_014460', 'lado': 'e5u', 'len': 4}
+   {'company_id': 'BR_CVM_014826', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_014826', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_017892', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_017892', 'lado': 'e5u', 'len': 2}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_020265', 'lado': 'e5u', 'len': 4}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_020842', 'lado': 'e5u', 'len': 4}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_020931', 'lado': 'e5u', 'len': 4}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_021393', 'lado': 'e5u', 'len': 4}
+[conferir] fim: código 0, pico 2.29 GB (teto 4.0 GB), 3.4 s

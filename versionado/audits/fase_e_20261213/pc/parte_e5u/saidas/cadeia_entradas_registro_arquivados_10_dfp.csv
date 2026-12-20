@@ -1,0 +1,11 @@
+arquivo,origem_arquivo,company_id,tipo_doc,doc_id,data_ref,data_pub,data_pub_fonte,escala_declarada,on_xml,pn_xml,on_tes_xml,pn_tes_xml,decisao,escala_x1000_aplicada,escala_evidencia
+recuperacoes_e5u/docs/CVM006173_2014-03-31_DFP_35957.zip,zip_arquivado,BR_CVM_006173,DFP,35957,2013-12-31,2014-03-31,indice_versoes_cvm,1,47137539.0,94275078.0,2827206.0,9608901.0,incluido,false,contemporanea
+recuperacoes_e5u/docs/CVM011312_2014-02-19_DFP_34636.zip,zip_arquivado,BR_CVM_011312,DFP,34636,2013-12-31,2014-02-19,indice_versoes_cvm,2,599009.0,1198078.0,84251.0,72808.0,incluido,true,contemporanea
+recuperacoes_e5u/docs/CVM014460_2013-03-21_DFP_25161.zip,zip_arquivado,BR_CVM_014460,DFP,25161,2012-12-31,2013-03-21,indice_versoes_cvm,2,416659.0,0.0,4552.0,0.0,incluido,true,contemporanea
+recuperacoes_e5u/docs/CVM020265_2011-03-29_DFP_5891.zip,zip_arquivado,BR_CVM_020265,DFP,5891,2010-12-31,2011-03-29,indice_versoes_cvm,1,438140215.0,0.0,3945472.0,0.0,incluido,false,contemporanea
+recuperacoes_e5u/docs/CVM020842_2016-03-09_DFP_53954.zip,zip_arquivado,BR_CVM_020842,DFP,53954,2015-12-31,2016-03-09,indice_versoes_cvm,1,267161334.0,0.0,1300000.0,0.0,incluido,false,contemporanea
+recuperacoes_e5u/docs/CVM020931_2011-03-21_DFP_5365.zip,zip_arquivado,BR_CVM_020931,DFP,5365,2010-12-31,2011-03-21,indice_versoes_cvm,1,105793418.0,0.0,1980800.0,0.0,incluido,false,contemporanea
+recuperacoes_e5u/docs/CVM020931_2011-04-29_DFP_6769.zip,zip_arquivado,BR_CVM_020931,DFP,6769,2010-12-31,2011-04-29,indice_versoes_cvm,1,105793418.0,0.0,1980800.0,0.0,incluido,false,contemporanea
+recuperacoes_e5u/docs/CVM020931_2011-05-30_DFP_8800.zip,zip_arquivado,BR_CVM_020931,DFP,8800,2010-12-31,2011-05-30,indice_versoes_cvm,1,105793418.0,0.0,1980800.0,0.0,incluido,false,contemporanea
+recuperacoes_e5u/docs/CVM021393_2011-05-27_DFP_8617.zip,zip_arquivado,BR_CVM_021393,DFP,8617,2010-12-31,2011-05-27,indice_versoes_cvm,2,32774.0,0.0,0.0,0.0,incluido,true,contemporanea
+recuperacoes_e5u/docs/CVM021393_2011-06-13_DFP_9688.zip,zip_arquivado,BR_CVM_021393,DFP,9688,2010-12-31,2011-06-13,indice_versoes_cvm,2,32774.0,0.0,0.0,0.0,incluido,true,contemporanea
