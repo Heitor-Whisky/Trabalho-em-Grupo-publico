@@ -71,7 +71,7 @@ A PN não é contestada: zero, do ITR 22389.
 | 006173 | 3 | O FRE contradito traz zero. Os seguintes repetem exatamente o número da r3: **a r3 estava certa**. |
 | 014460 | 4 | Ver acima: **a r3 estava quase certa** e a E5o, errada. |
 | 011312 | 4 | O FRE contradito e os ITR de 30/09/2013 e 31/03/2014 concordam, a menos do arredondamento. Quem destoa são os FRE de 28/04/2015 em diante (55.859.940 ON e 102.150.550 PN). **r3 e E5o provavelmente certas**. |
-| 020265 | 6 | O 3.945.472 foi trocado por 15.827.575 em 21/11/2011, mas volta nos oito FRE de 28/01/2013 em diante: **a E5o provavelmente certa**. A r3 usava a posição de 2009. |
+| 020265 | 6 | O 3.945.472 foi trocado por 15.827.575 em 21/11/2011, mas volta nos nove FRE de 28/01/2013 em diante: **a E5o provavelmente certa**. A r3 usava a posição de 2009. |
 | 020842 | 3 | O FRE trazia 2.804.400 e os de 26/04/2017 em diante, zero. Não sei qual está certo. |
 | 020931 | 3 | 290.000 vira 1.337.200. r3 e E5o usavam 290.000. |
 | 020974 | 3 | 2.442.000 vira 783.000. A r3 usava zero. |
