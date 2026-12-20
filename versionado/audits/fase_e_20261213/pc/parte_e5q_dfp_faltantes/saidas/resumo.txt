@@ -1,0 +1,299 @@
+
+### zips de DFP com a tabela de composição do capital
+   {2010: False, 2011: False, 2012: False, 2013: False, 2014: False, 2015: False, 2016: False, 2017: False, 2018: False, 2019: False}
+
+### versões com ID repetido ou sem data
+   {'linhas': 4330, 'ids': 4330, 'sem_data': 0}
+
+### situação por ano
+   {'ano': 2010, 'b_presente_sem_composicao': 325, 'tem': 2, 'a_ausente_dos_dados_abertos': 12, 'sem_documento_e_sem_linha': 113, 'exercicio_em_outra_data': 0, 'incompleta': 0}
+   {'ano': 2011, 'b_presente_sem_composicao': 238, 'tem': 86, 'a_ausente_dos_dados_abertos': 7, 'sem_documento_e_sem_linha': 114, 'exercicio_em_outra_data': 7, 'incompleta': 0}
+   {'ano': 2012, 'b_presente_sem_composicao': 220, 'tem': 95, 'a_ausente_dos_dados_abertos': 5, 'sem_documento_e_sem_linha': 125, 'exercicio_em_outra_data': 7, 'incompleta': 0}
+   {'ano': 2013, 'b_presente_sem_composicao': 206, 'tem': 106, 'a_ausente_dos_dados_abertos': 4, 'sem_documento_e_sem_linha': 131, 'exercicio_em_outra_data': 5, 'incompleta': 0}
+   {'ano': 2014, 'b_presente_sem_composicao': 211, 'tem': 90, 'a_ausente_dos_dados_abertos': 9, 'sem_documento_e_sem_linha': 136, 'exercicio_em_outra_data': 6, 'incompleta': 0}
+   {'ano': 2015, 'b_presente_sem_composicao': 200, 'tem': 93, 'a_ausente_dos_dados_abertos': 8, 'sem_documento_e_sem_linha': 146, 'exercicio_em_outra_data': 5, 'incompleta': 0}
+   {'ano': 2016, 'b_presente_sem_composicao': 197, 'tem': 97, 'a_ausente_dos_dados_abertos': 3, 'sem_documento_e_sem_linha': 150, 'exercicio_em_outra_data': 5, 'incompleta': 0}
+   {'ano': 2017, 'b_presente_sem_composicao': 197, 'tem': 98, 'a_ausente_dos_dados_abertos': 2, 'sem_documento_e_sem_linha': 150, 'exercicio_em_outra_data': 5, 'incompleta': 0}
+   {'ano': 2018, 'b_presente_sem_composicao': 187, 'tem': 107, 'a_ausente_dos_dados_abertos': 7, 'sem_documento_e_sem_linha': 145, 'exercicio_em_outra_data': 5, 'incompleta': 1}
+   {'ano': 2019, 'b_presente_sem_composicao': 223, 'tem': 104, 'a_ausente_dos_dados_abertos': 2, 'sem_documento_e_sem_linha': 118, 'exercicio_em_outra_data': 5, 'incompleta': 0}
+
+### situação, com ou sem linha na capitalização
+   {'situacao': 'a_ausente_dos_dados_abertos', 'usada': True, 'len': 59, 'cias': 55, 'n_versoes': 0}
+   {'situacao': 'b_presente_sem_composicao', 'usada': False, 'len': 194, 'cias': 71, 'n_versoes': 276}
+   {'situacao': 'b_presente_sem_composicao', 'usada': True, 'len': 2010, 'cias': 376, 'n_versoes': 2839}
+   {'situacao': 'exercicio_em_outra_data', 'usada': False, 'len': 2, 'cias': 2, 'n_versoes': 0}
+   {'situacao': 'exercicio_em_outra_data', 'usada': True, 'len': 48, 'cias': 10, 'n_versoes': 0}
+   {'situacao': 'incompleta', 'usada': True, 'len': 1, 'cias': 1, 'n_versoes': 1}
+   {'situacao': 'sem_documento_e_sem_linha', 'usada': False, 'len': 1328, 'cias': 196, 'n_versoes': 0}
+   {'situacao': 'tem', 'usada': True, 'len': 878, 'cias': 205, 'n_versoes': 1214}
+
+### a) ausentes
+   {'ano': 2010, 'len': 12, 'com_itr_no_ano': 0}
+   {'ano': 2011, 'len': 7, 'com_itr_no_ano': 6}
+   {'ano': 2012, 'len': 5, 'com_itr_no_ano': 4}
+   {'ano': 2013, 'len': 4, 'com_itr_no_ano': 3}
+   {'ano': 2014, 'len': 9, 'com_itr_no_ano': 9}
+   {'ano': 2015, 'len': 8, 'com_itr_no_ano': 6}
+   {'ano': 2016, 'len': 3, 'com_itr_no_ano': 1}
+   {'ano': 2017, 'len': 2, 'com_itr_no_ano': 2}
+   {'ano': 2018, 'len': 7, 'com_itr_no_ano': 5}
+   {'ano': 2019, 'len': 2, 'com_itr_no_ano': 1}
+
+### a) ausentes com ITR no ano
+   {'company_id': 'BR_CVM_000140', 'company_name': 'YARA BRASIL FERTILIZANTES', 'ano': 2011, 'itr_no_indice': 3, 'linhas_mensais': 2}
+   {'company_id': 'BR_CVM_001970', 'company_name': 'BRASMOTOR SA', 'ano': 2016, 'itr_no_indice': 4, 'linhas_mensais': 3}
+   {'company_id': 'BR_CVM_002488', 'company_name': 'CERAMICA CHIARELLI SA - EM RECUPERAÇÃO JUDICIAL', 'ano': 2014, 'itr_no_indice': 4, 'linhas_mensais': 13}
+   {'company_id': 'BR_CVM_002909', 'company_name': 'CIA CACIQUE CAFE SOLUVEL', 'ano': 2014, 'itr_no_indice': 3, 'linhas_mensais': 6}
+   {'company_id': 'BR_CVM_003174', 'company_name': 'CIA DOCAS DE IMBITUBA', 'ano': 2015, 'itr_no_indice': 2, 'linhas_mensais': 13}
+   {'company_id': 'BR_CVM_003336', 'company_name': 'CIA. IGUAÇU DE CAFÉ SOLÚVEL', 'ano': 2013, 'itr_no_indice': 5, 'linhas_mensais': 13}
+   {'company_id': 'BR_CVM_004057', 'company_name': 'SOUZA CRUZ SA', 'ano': 2015, 'itr_no_indice': 3, 'linhas_mensais': 2}
+   {'company_id': 'BR_CVM_005150', 'company_name': 'DHB IND E COMERCIO SA', 'ano': 2014, 'itr_no_indice': 3, 'linhas_mensais': 13}
+   {'company_id': 'BR_CVM_005991', 'company_name': 'VICUNHA TEXTIL SA', 'ano': 2013, 'itr_no_indice': 3, 'linhas_mensais': 2}
+   {'company_id': 'BR_CVM_006017', 'company_name': 'FIBAM CIA INDUSTRIAL', 'ano': 2018, 'itr_no_indice': 4, 'linhas_mensais': 4}
+   {'company_id': 'BR_CVM_008648', 'company_name': 'METALURGICA DUQUE SA - EM RECUPERAÇÃO JUDICIAL', 'ano': 2014, 'itr_no_indice': 3, 'linhas_mensais': 3}
+   {'company_id': 'BR_CVM_012840', 'company_name': 'RIMET EMPREEND. INDS. E COMERCIAIS S/A', 'ano': 2012, 'itr_no_indice': 3, 'linhas_mensais': 1}
+   {'company_id': 'BR_CVM_014028', 'company_name': 'VALE FERTILIZANTES S.A.', 'ano': 2011, 'itr_no_indice': 4, 'linhas_mensais': 3}
+   {'company_id': 'BR_CVM_014559', 'company_name': 'M&G POLIÉSTER SA', 'ano': 2014, 'itr_no_indice': 2, 'linhas_mensais': 1}
+   {'company_id': 'BR_CVM_014621', 'company_name': 'NET SERVIÇOS DE COMUNICAÇÃO S.A.', 'ano': 2014, 'itr_no_indice': 4, 'linhas_mensais': 4}
+   {'company_id': 'BR_CVM_016730', 'company_name': 'INEPAR ENERGIA SA', 'ano': 2011, 'itr_no_indice': 4, 'linhas_mensais': 5}
+   {'company_id': 'BR_CVM_017604', 'company_name': 'TELE NORTE CELULAR PARTICIPAÇÕES SA', 'ano': 2012, 'itr_no_indice': 3, 'linhas_mensais': 4}
+   {'company_id': 'BR_CVM_017647', 'company_name': 'EMBRATEL PARTICIPAÇÕES SA', 'ano': 2014, 'itr_no_indice': 3, 'linhas_mensais': 4}
+   {'company_id': 'BR_CVM_017655', 'company_name': 'TELE NORTE LESTE PARTICIPAÇÕES SA', 'ano': 2011, 'itr_no_indice': 3, 'linhas_mensais': 7}
+   {'company_id': 'BR_CVM_018112', 'company_name': 'COMPANHIA DE BEBIDAS DAS AMÉRICAS-AMBEV', 'ano': 2013, 'itr_no_indice': 4, 'linhas_mensais': 2}
+   {'company_id': 'BR_CVM_018350', 'company_name': 'AES TIETE SA', 'ano': 2015, 'itr_no_indice': 4, 'linhas_mensais': 3}
+   {'company_id': 'BR_CVM_019437', 'company_name': 'ANDRADE GUTIERREZ CONCESSOES SA', 'ano': 2018, 'itr_no_indice': 3, 'linhas_mensais': 3}
+   {'company_id': 'BR_CVM_019887', 'company_name': 'UNIVERSO ONLINE SA', 'ano': 2011, 'itr_no_indice': 4, 'linhas_mensais': 4}
+   {'company_id': 'BR_CVM_020141', 'company_name': 'CREMER SA', 'ano': 2018, 'itr_no_indice': 3, 'linhas_mensais': 1}
+   {'company_id': 'BR_CVM_020150', 'company_name': 'AFLUENTE GERAÇÃO DE ENERGIA ELÉTRICA S.A.', 'ano': 2017, 'itr_no_indice': 3, 'linhas_mensais': 2}
+   {'company_id': 'BR_CVM_020168', 'company_name': 'ÓLEO E GÁS PARTICIPAÇÕES S/A', 'ano': 2018, 'itr_no_indice': 3, 'linhas_mensais': 4}
+   {'company_id': 'BR_CVM_020486', 'company_name': 'CAMARGO CORREA DESENVOLVIMENTO  IMOBILIARIO SA', 'ano': 2012, 'itr_no_indice': 2, 'linhas_mensais': 1}
+   {'company_id': 'BR_CVM_020656', 'company_name': 'BEMATECH  S/A', 'ano': 2015, 'itr_no_indice': 3, 'linhas_mensais': 1}
+   {'company_id': 'BR_CVM_020842', 'company_name': 'MAGNESITA REFRATARIOS S.A.', 'ano': 2018, 'itr_no_indice': 3, 'linhas_mensais': 4}
+   {'company_id': 'BR_CVM_020893', 'company_name': 'REDECARD S/A', 'ano': 2012, 'itr_no_indice': 4, 'linhas_mensais': 1}
+   {'company_id': 'BR_CVM_020974', 'company_name': 'COMPANHIA PROVIDENCIA IND E COMERCIO', 'ano': 2015, 'itr_no_indice': 4, 'linhas_mensais': 1}
+   {'company_id': 'BR_CVM_021725', 'company_name': 'ADVANCED DIGITAL HEALTH MEDICINA PREVENTIVA S.A.', 'ano': 2019, 'itr_no_indice': 4, 'linhas_mensais': 13}
+   {'company_id': 'BR_CVM_022128', 'company_name': 'REDENTOR ENERGIA S/A', 'ano': 2015, 'itr_no_indice': 3, 'linhas_mensais': 4}
+   {'company_id': 'BR_CVM_022306', 'company_name': 'RAIA SA', 'ano': 2011, 'itr_no_indice': 3, 'linhas_mensais': 3}
+   {'company_id': 'BR_CVM_022381', 'company_name': 'AUTOMETAL S/A', 'ano': 2014, 'itr_no_indice': 2, 'linhas_mensais': 1}
+   {'company_id': 'BR_CVM_022438', 'company_name': 'INTERNATIONAL MEAL COMPANY HOLDINGS, SA', 'ano': 2014, 'itr_no_indice': 3, 'linhas_mensais': 6}
+   {'company_id': 'BR_CVM_023140', 'company_name': 'SMILES S.A.', 'ano': 2017, 'itr_no_indice': 3, 'linhas_mensais': 1}
+
+### incompletas
+   {'company_id': 'BR_CVM_022055', 'ano': 2018, 'em_ON': True, 'em_PN': True, 'tes_ON': False, 'tes_PN': True, 'ids_e02': '81220'}
+
+### c) local
+   {'company_id': 'BR_CVM_003158', 'ano': 2016, 'ids': '64527 64640', 'no_rad_local': '64527:rad_versao1'}
+   {'company_id': 'BR_CVM_003174', 'ano': 2012, 'ids': '36934 36970', 'no_rad_local': '36934:rad_versao1'}
+   {'company_id': 'BR_CVM_003190', 'ano': 2012, 'ids': '26184 26437 42814', 'no_rad_local': '26184:rad_versao1'}
+   {'company_id': 'BR_CVM_006629', 'ano': 2011, 'ids': '16088 16125 16360', 'no_rad_local': '16088:rad_versao1 16125:rad_versao1'}
+   {'company_id': 'BR_CVM_006629', 'ano': 2015, 'ids': '56783 57561', 'no_rad_local': '56783:rad_versao1'}
+   {'company_id': 'BR_CVM_006815', 'ano': 2011, 'ids': '16196 33260', 'no_rad_local': '16196:rad_versao1'}
+   {'company_id': 'BR_CVM_006815', 'ano': 2012, 'ids': '25769 26177 26274 33276', 'no_rad_local': '25769:rad_versao1 26177:rad_versao1'}
+   {'company_id': 'BR_CVM_007595', 'ano': 2019, 'ids': '94572 94762', 'no_rad_local': '94572:rad_versao1'}
+   {'company_id': 'BR_CVM_007811', 'ano': 2018, 'ids': '83873 83880 84933', 'no_rad_local': '83873:rad_versao1 83880:rad_versao1'}
+   {'company_id': 'BR_CVM_008397', 'ano': 2013, 'ids': '36473 37604', 'no_rad_local': '36473:rad_versao1'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2011, 'ids': '16220 16235 16309', 'no_rad_local': '16220:rad_versao1 16235:rad_versao1'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2013, 'ids': '41507 41628 62831', 'no_rad_local': '41507:rad_versao1'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2017, 'ids': '77819 77828', 'no_rad_local': '77819:rad_versao1'}
+   {'company_id': 'BR_CVM_011207', 'ano': 2012, 'ids': '36116 36134', 'no_rad_local': '36116:rad_versao1'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2018, 'ids': '85447 85459', 'no_rad_local': '85447:rad_versao1'}
+   {'company_id': 'BR_CVM_013439', 'ano': 2012, 'ids': '25825 26205', 'no_rad_local': '25825:rad_versao1'}
+   {'company_id': 'BR_CVM_016101', 'ano': 2011, 'ids': '16072 16085 16139 16306', 'no_rad_local': '16072:rad_versao1 16085:rad_versao1 16139:rad_versao1'}
+   {'company_id': 'BR_CVM_016632', 'ano': 2011, 'ids': '16211 16214', 'no_rad_local': '16211:rad_versao1'}
+   {'company_id': 'BR_CVM_018309', 'ano': 2019, 'ids': '92418 92539', 'no_rad_local': '92418:rad_versao1'}
+   {'company_id': 'BR_CVM_019305', 'ano': 2011, 'ids': '15828 16024 19296', 'no_rad_local': '15828:rad_versao1 16024:rad_versao1'}
+   {'company_id': 'BR_CVM_020010', 'ano': 2019, 'ids': '93388 93389', 'no_rad_local': '93388:rad_versao1'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2011, 'ids': '16039 16163 16273', 'no_rad_local': '16039:rad_versao1 16163:rad_versao1'}
+   {'company_id': 'BR_CVM_020648', 'ano': 2017, 'ids': '72719 73276 74293', 'no_rad_local': '72719:rad_versao1 73276:rad_versao1'}
+   {'company_id': 'BR_CVM_021342', 'ano': 2013, 'ids': '36299 36314', 'no_rad_local': '36299:rad_versao1'}
+   {'company_id': 'BR_CVM_021342', 'ano': 2016, 'ids': '66820 66828 66831 66897 66898 66916', 'no_rad_local': '66820:rad_versao1 66828:rad_versao1 66831:rad_versao1 66897:rad_versao1 66898:rad_versao1'}
+   {'company_id': 'BR_CVM_021393', 'ano': 2011, 'ids': '18774 19277', 'no_rad_local': '18774:rad_versao1'}
+   {'company_id': 'BR_CVM_022691', 'ano': 2011, 'ids': '14448 14469 14474 15888 15897 17602', 'no_rad_local': '14448:rad_versao1 14469:rad_versao1 14474:rad_versao1 15888:rad_versao1 15897:rad_versao1'}
+   {'company_id': 'BR_CVM_022799', 'ano': 2011, 'ids': '16646 16954', 'no_rad_local': '16646:rad_versao1'}
+   {'company_id': 'BR_CVM_023310', 'ano': 2012, 'ids': '33416 33545', 'no_rad_local': '33416:rad_versao1'}
+   {'company_id': 'BR_CVM_023310', 'ano': 2019, 'ids': '95598 96766', 'no_rad_local': '95598:rad_versao1'}
+   {'company_id': 'BR_CVM_025046', 'ano': 2019, 'ids': '91347 97102', 'no_rad_local': '91347:rad_versao1'}
+   {'company_id': 'BR_CVM_025372', 'ano': 2019, 'ids': '97517 99174 99878', 'no_rad_local': '97517:rad_versao1'}
+
+### c) tentativa ENET anterior
+
+### c) nome no disco
+   {'company_id': 'BR_CVM_003158', 'ano': 2016, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/64527.zip'}
+   {'company_id': 'BR_CVM_003174', 'ano': 2012, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/36934.zip'}
+   {'company_id': 'BR_CVM_003190', 'ano': 2012, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/26184.zip'}
+   {'company_id': 'BR_CVM_005380', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/escopo/fontes/altona/72701.zip'}
+   {'company_id': 'BR_CVM_005380', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/capitalizacao/fontes/altona/81737.zip'}
+   {'company_id': 'BR_CVM_005380', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/capitalizacao/fontes/altona/91985.zip'}
+   {'company_id': 'BR_CVM_006629', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16088.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16125.zip'}
+   {'company_id': 'BR_CVM_006629', 'ano': 2015, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/56783.zip'}
+   {'company_id': 'BR_CVM_006815', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16196.zip'}
+   {'company_id': 'BR_CVM_006815', 'ano': 2012, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/25769.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/26177.zip'}
+   {'company_id': 'BR_CVM_007595', 'ano': 2019, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/94572.zip'}
+   {'company_id': 'BR_CVM_007811', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/capitalizacao/fontes/jfen/72850.zip'}
+   {'company_id': 'BR_CVM_007811', 'ano': 2018, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/83873.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/83880.zip'}
+   {'company_id': 'BR_CVM_008397', 'ano': 2013, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/36473.zip'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16220.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16235.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/009989/16309.zip'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2012, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/009989/31350.zip'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2013, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/41507.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/receita_apresentacao_20261129/conferencia_50pct_20261130/documentos/009989/41628.zip'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2015, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/009989/54914.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/009989/55088.zip'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/009989/64355.zip'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2017, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/77819.zip'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/009989/85177.zip'}
+   {'company_id': 'BR_CVM_009989', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/009989/93573.zip'}
+   {'company_id': 'BR_CVM_011207', 'ano': 2012, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/36116.zip'}
+   {'company_id': 'BR_CVM_011207', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/capitalizacao/fontes/tcno/64252.zip'}
+   {'company_id': 'BR_CVM_011975', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E07_lucros_nulos/fontes/94285/'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2011, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012319/15126.zip'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2012, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012319/24267.zip'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2013, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012319/34527.zip'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2014, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012319/45555.zip'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2015, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012319/55604.zip'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012319/66727.zip'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012319/73126.zip'}
+   {'company_id': 'BR_CVM_012319', 'ano': 2018, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/85447.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E07_lucros_nulos/fontes/85459/'}
+   {'company_id': 'BR_CVM_012572', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012572/81419.zip'}
+   {'company_id': 'BR_CVM_012572', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_1/fontes/cvm_enet/enet_91773.zip'}
+   {'company_id': 'BR_CVM_013439', 'ano': 2012, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/25825.zip'}
+   {'company_id': 'BR_CVM_014320', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/014320/62585.zip'}
+   {'company_id': 'BR_CVM_014664', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/capitalizacao/fontes/schulz/81565.zip'}
+   {'company_id': 'BR_CVM_015539', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/015539/91020.zip'}
+   {'company_id': 'BR_CVM_016101', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16072.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16085.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16139.zip'}
+   {'company_id': 'BR_CVM_016101', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E07_lucros_nulos/fontes/72149/'}
+   {'company_id': 'BR_CVM_016632', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16211.zip'}
+   {'company_id': 'BR_CVM_017892', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_25/fontes/composicao_publicada/docs/enet_62550.zip'}
+   {'company_id': 'BR_CVM_018309', 'ano': 2019, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/92418.zip'}
+   {'company_id': 'BR_CVM_019100', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/019100/63283.zip'}
+   {'company_id': 'BR_CVM_019305', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/15828.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16024.zip'}
+   {'company_id': 'BR_CVM_019615', 'ano': 2010, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_1/fontes/cvm_enet/enet_4980.zip'}
+   {'company_id': 'BR_CVM_020010', 'ano': 2019, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/93388.zip'}
+   {'company_id': 'BR_CVM_020184', 'ano': 2011, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/escopo/fontes/ccx/15591.zip'}
+   {'company_id': 'BR_CVM_020346', 'ano': 2014, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020346/45616.zip'}
+   {'company_id': 'BR_CVM_020451', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E07_lucros_nulos/fontes/72315/'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16039.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16163.zip'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2012, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020478/25382.zip'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2013, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020478/34541.zip'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2015, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020478/54655.zip'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020478/63852.zip'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020478/73029.zip'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020478/81916.zip'}
+   {'company_id': 'BR_CVM_020478', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020478/92016.zip'}
+   {'company_id': 'BR_CVM_020605', 'ano': 2012, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020605/25560.zip'}
+   {'company_id': 'BR_CVM_020605', 'ano': 2013, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020605/35522.zip'}
+   {'company_id': 'BR_CVM_020648', 'ano': 2017, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/72719.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/73276.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2011, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/15850.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2012, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/25906.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2013, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/35512.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2014, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/45696.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2015, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/54762.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/63824.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/72849.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/81624.zip'}
+   {'company_id': 'BR_CVM_020702', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020702/92004.zip'}
+   {'company_id': 'BR_CVM_020931', 'ano': 2011, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020931/15230.zip'}
+   {'company_id': 'BR_CVM_020931', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020931/62687.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020931/62780.zip'}
+   {'company_id': 'BR_CVM_020931', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020931/91056.zip'}
+   {'company_id': 'BR_CVM_021342', 'ano': 2013, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/36299.zip'}
+   {'company_id': 'BR_CVM_021342', 'ano': 2016, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/66820.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/66828.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/66831.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/66897.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/66898.zip'}
+   {'company_id': 'BR_CVM_021393', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/18774.zip'}
+   {'company_id': 'BR_CVM_021393', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/receita_apresentacao_20261129/conferencia_50pct_20261130/documentos/021393/63680.zip'}
+   {'company_id': 'BR_CVM_021636', 'ano': 2011, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/021636/14650.zip'}
+   {'company_id': 'BR_CVM_021636', 'ano': 2012, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/021636/25010.zip'}
+   {'company_id': 'BR_CVM_021636', 'ano': 2013, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/021636/35029.zip'}
+   {'company_id': 'BR_CVM_021636', 'ano': 2014, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/021636/44698.zip'}
+   {'company_id': 'BR_CVM_021636', 'ano': 2015, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/021636/54537.zip'}
+   {'company_id': 'BR_CVM_021636', 'ano': 2016, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/021636/63451.zip'}
+   {'company_id': 'BR_CVM_021636', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/021636/81618.zip'}
+   {'company_id': 'BR_CVM_021636', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/021636/92412.zip'}
+   {'company_id': 'BR_CVM_022179', 'ano': 2014, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/receita_apresentacao_20261129/conferencia_50pct_20261130/documentos/022179/44279.zip'}
+   {'company_id': 'BR_CVM_022500', 'ano': 2011, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/022500/15144.zip'}
+   {'company_id': 'BR_CVM_022500', 'ano': 2013, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/022500/35576.zip'}
+   {'company_id': 'BR_CVM_022500', 'ano': 2015, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/022500/54340.zip'}
+   {'company_id': 'BR_CVM_022500', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/022500/73024.zip'}
+   {'company_id': 'BR_CVM_022500', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/022500/81880.zip'}
+   {'company_id': 'BR_CVM_022691', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/14448.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/14469.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/14474.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/15888.zip | C:/motor_execucoes/itr_dfp_versao1_rad_20261208/15897.zip'}
+   {'company_id': 'BR_CVM_022691', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_25/fontes/composicao_publicada/docs/enet_80874.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_25/fontes/composicao_publicada/docs/enet_82281.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_25/fontes/composicao_publicada/docs/enet_82288.zip'}
+   {'company_id': 'BR_CVM_022691', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_25/fontes/composicao_publicada/docs/enet_91544.zip'}
+   {'company_id': 'BR_CVM_022799', 'ano': 2011, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16646.zip'}
+   {'company_id': 'BR_CVM_022799', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_25/fontes/composicao_publicada/docs/enet_91366.zip'}
+   {'company_id': 'BR_CVM_023140', 'ano': 2013, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/escopo/fontes/smiles/34321.zip'}
+   {'company_id': 'BR_CVM_023310', 'ano': 2012, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/33416.zip'}
+   {'company_id': 'BR_CVM_023310', 'ano': 2019, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/95598.zip'}
+   {'company_id': 'BR_CVM_023485', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/023485/71839.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E07_lucros_nulos/fontes/72680/'}
+   {'company_id': 'BR_CVM_023485', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/023485/80626.zip | C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/023485/80646.zip'}
+   {'company_id': 'BR_CVM_023507', 'ano': 2014, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho Fama 3 Fatores/ff3_v2_1/fontes/cvm_enet/enet_45257.zip'}
+   {'company_id': 'BR_CVM_024252', 'ano': 2017, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/escopo/fontes/smiles_fidelidade/71844.zip'}
+   {'company_id': 'BR_CVM_024392', 'ano': 2018, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/024392/81182.zip'}
+   {'company_id': 'BR_CVM_024805', 'ano': 2019, 'nome_no_disco': 'C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/revisao_v11_20261004/evidencias/E07_lucros_nulos/fontes/91745/'}
+   {'company_id': 'BR_CVM_025046', 'ano': 2019, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/91347.zip'}
+   {'company_id': 'BR_CVM_025372', 'ano': 2019, 'nome_no_disco': 'C:/motor_execucoes/itr_dfp_versao1_rad_20261208/97517.zip'}
+
+### tamanho dos zips de DFP já baixados
+   {'ano': 2010, 'amostra': 4, 'media_mb': 4.97016375, 'mediana_mb': 4.9685155, 'p90': 6.652822, 'maximo': 6.652822}
+   {'ano': 2011, 'amostra': 121, 'media_mb': 6.899863008264462, 'mediana_mb': 6.668825999999999, 'p90': 9.015257, 'maximo': 13.683295999999999}
+   {'ano': 2012, 'amostra': 115, 'media_mb': 7.139710591304348, 'mediana_mb': 6.766064, 'p90': 8.972783, 'maximo': 17.584269}
+   {'ano': 2013, 'amostra': 122, 'media_mb': 7.991937762295082, 'mediana_mb': 7.1737135, 'p90': 9.935127999999999, 'maximo': 60.312740999999995}
+   {'ano': 2014, 'amostra': 102, 'media_mb': 7.6916014705882345, 'mediana_mb': 7.3375315, 'p90': 10.192449, 'maximo': 13.904169}
+   {'ano': 2015, 'amostra': 105, 'media_mb': 8.087310409523809, 'mediana_mb': 7.499060999999999, 'p90': 11.559991, 'maximo': 20.809179}
+   {'ano': 2016, 'amostra': 113, 'media_mb': 8.17304996460177, 'mediana_mb': 7.733344, 'p90': 10.794822, 'maximo': 16.988925}
+   {'ano': 2017, 'amostra': 114, 'media_mb': 8.538619061403509, 'mediana_mb': 7.8024425, 'p90': 11.9468, 'maximo': 17.757785}
+   {'ano': 2018, 'amostra': 122, 'media_mb': 10.080117868852458, 'mediana_mb': 8.302456, 'p90': 11.729595999999999, 'maximo': 80.12901}
+   {'ano': 2019, 'amostra': 119, 'media_mb': 10.289902411764706, 'mediana_mb': 8.725875, 'p90': 14.017190999999999, 'maximo': 39.917812}
+   {'ano': 2020, 'amostra': 32, 'media_mb': 9.93063446875, 'mediana_mb': 8.34437, 'p90': 14.829383, 'maximo': 29.580430999999997}
+   {'ano': 2021, 'amostra': 28, 'media_mb': 10.583869107142856, 'mediana_mb': 7.8499235, 'p90': 13.734453, 'maximo': 39.496438999999995}
+   {'ano': 2022, 'amostra': 47, 'media_mb': 11.16851529787234, 'mediana_mb': 8.884438, 'p90': 21.631745, 'maximo': 38.711469}
+   {'ano': 2023, 'amostra': 31, 'media_mb': 11.213514741935484, 'mediana_mb': 8.252137, 'p90': 14.48931, 'maximo': 79.965425}
+   {'ano': 2024, 'amostra': 34, 'media_mb': 9.236641382352941, 'mediana_mb': 8.094078, 'p90': 14.728838, 'maximo': 23.907491}
+   {'ano': 2025, 'amostra': 15, 'media_mb': 11.6366308, 'mediana_mb': 10.354621999999999, 'p90': 17.086285, 'maximo': 30.132184}
+
+### b) todas
+   {'companhia_anos': 2204, 'cias': 404, 'GB_so_primeira': 17.19, 'documentos_todas_versoes': 3115, 'GB_todas': 23.67}
+
+### b) com linha na capitalização
+   {'companhia_anos': 2010, 'cias': 376, 'GB_so_primeira': 15.58, 'documentos_todas_versoes': 2839, 'GB_todas': 21.39}
+
+### b) por ano, com linha
+   {'ano': 2010, 'len': 308, 'n_versoes': 580, 'gb': 1.530810435}
+   {'ano': 2011, 'len': 219, 'n_versoes': 330, 'gb': 1.5110699988099172}
+   {'ano': 2012, 'len': 205, 'n_versoes': 293, 'gb': 1.4636406712173913}
+   {'ano': 2013, 'len': 187, 'n_versoes': 254, 'gb': 1.4944923615491805}
+   {'ano': 2014, 'len': 196, 'n_versoes': 255, 'gb': 1.507553888235294}
+   {'ano': 2015, 'len': 185, 'n_versoes': 227, 'gb': 1.4961524257619045}
+   {'ano': 2016, 'len': 184, 'n_versoes': 235, 'gb': 1.5038411934867257}
+   {'ano': 2017, 'len': 177, 'n_versoes': 233, 'gb': 1.511335573868421}
+   {'ano': 2018, 'len': 162, 'n_versoes': 202, 'gb': 1.6329790947540983}
+   {'ano': 2019, 'len': 187, 'n_versoes': 230, 'gb': 1.924211751}
+
+### linhas NA 30 novas da E5p
+   {'finalidade': 'dezembro_formacao', 'caso': 'DFP da data já entregue', 'len': 5}
+   {'finalidade': 'mensal', 'caso': 'DFP da data já entregue', 'len': 17}
+   {'finalidade': 'mensal', 'caso': 'DFP entregue depois da linha', 'len': 1}
+   {'finalidade': 'mensal', 'caso': 'sem DFP nessa data no índice', 'len': 7}
+
+### linhas NA 30 novas da E5p, por companhia
+   {'company_id': 'BR_CVM_006173', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2013, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 4, 'rotulos': 3, 'de': '2013-12', 'ate': '2014-07', 'dfp_vigente_id': ['35957'], 'dfp_primeira_id': '35822', 'dfp_primeira_pub': datetime.date(2014, 3, 28), 'dfp_versoes': 3, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_011312', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2013, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 6, 'rotulos': 4, 'de': '2013-12', 'ate': '2014-04', 'dfp_vigente_id': ['34636'], 'dfp_primeira_id': '34636', 'dfp_primeira_pub': datetime.date(2014, 2, 19), 'dfp_versoes': 1, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_014460', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2012, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 3, 'rotulos': 4, 'de': '2012-12', 'ate': '2013-07', 'dfp_vigente_id': ['25161'], 'dfp_primeira_id': '25161', 'dfp_primeira_pub': datetime.date(2013, 3, 21), 'dfp_versoes': 1, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_020265', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2010, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 5, 'rotulos': 6, 'de': '2010-12', 'ate': '2011-10', 'dfp_vigente_id': ['5891'], 'dfp_primeira_id': '5891', 'dfp_primeira_pub': datetime.date(2011, 3, 29), 'dfp_versoes': 1, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_020842', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2015, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 2, 'rotulos': 3, 'de': '2015-12', 'ate': '2016-07', 'dfp_vigente_id': ['53954'], 'dfp_primeira_id': '53954', 'dfp_primeira_pub': datetime.date(2016, 3, 9), 'dfp_versoes': 1, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_020931', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2010, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 2, 'rotulos': 2, 'de': '2011-03', 'ate': '2011-04', 'dfp_vigente_id': ['5365', '6769'], 'dfp_primeira_id': '5139', 'dfp_primeira_pub': datetime.date(2011, 3, 4), 'dfp_versoes': 9, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_020931', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2010, 12, 31), 'caso': 'DFP entregue depois da linha', 'meses_x_especie': 1, 'rotulos': 1, 'de': '2011-02', 'ate': '2011-02', 'dfp_vigente_id': [None], 'dfp_primeira_id': '5139', 'dfp_primeira_pub': datetime.date(2011, 3, 4), 'dfp_versoes': 9, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_020974', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2008, 12, 31), 'caso': 'sem DFP nessa data no índice', 'meses_x_especie': 3, 'rotulos': 3, 'de': '2010-08', 'ate': '2010-10', 'dfp_vigente_id': [None], 'dfp_primeira_id': None, 'dfp_primeira_pub': None, 'dfp_versoes': 0, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_021180', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2009, 12, 31), 'caso': 'sem DFP nessa data no índice', 'meses_x_especie': 4, 'rotulos': 4, 'de': '2010-08', 'ate': '2010-11', 'dfp_vigente_id': [None], 'dfp_primeira_id': None, 'dfp_primeira_pub': None, 'dfp_versoes': 0, 'dfp_no_pc': False}
+
+### linhas NA da E5o
+   {'finalidade': 'dezembro_formacao', 'caso': 'DFP da data já entregue', 'len': 11}
+   {'finalidade': 'mensal', 'caso': 'DFP da data já entregue', 'len': 131}
+   {'finalidade': 'mensal', 'caso': 'sem DFP nessa data no índice', 'len': 11}
+
+### linhas NA da E5o, por companhia
+   {'company_id': 'BR_CVM_006173', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2013, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 18, 'rotulos': 9, 'de': '2014-08', 'ate': '2015-04', 'dfp_vigente_id': ['35957'], 'dfp_primeira_id': '35822', 'dfp_primeira_pub': datetime.date(2014, 3, 28), 'dfp_versoes': 3, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_012653', 'causa': 'mesmo_saldo_na_outra_especie', 'ref': datetime.date(2013, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 2, 'rotulos': 2, 'de': '2014-05', 'ate': '2014-06', 'dfp_vigente_id': ['34485'], 'dfp_primeira_id': '34485', 'dfp_primeira_pub': datetime.date(2014, 2, 12), 'dfp_versoes': 1, 'dfp_no_pc': True}
+   {'company_id': 'BR_CVM_020141', 'causa': 'tesouraria_alcanca_as_emitidas', 'ref': datetime.date(2009, 12, 31), 'caso': 'sem DFP nessa data no índice', 'meses_x_especie': 5, 'rotulos': 5, 'de': '2010-06', 'ate': '2010-10', 'dfp_vigente_id': [None], 'dfp_primeira_id': None, 'dfp_primeira_pub': None, 'dfp_versoes': 0, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_020265', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2010, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 9, 'rotulos': 9, 'de': '2011-11', 'ate': '2012-07', 'dfp_vigente_id': ['5891'], 'dfp_primeira_id': '5891', 'dfp_primeira_pub': datetime.date(2011, 3, 29), 'dfp_versoes': 1, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_020931', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2010, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 0, 'rotulos': 1, 'de': '2010-12', 'ate': '2010-12', 'dfp_vigente_id': ['8800'], 'dfp_primeira_id': '5139', 'dfp_primeira_pub': datetime.date(2011, 3, 4), 'dfp_versoes': 9, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_021180', 'causa': 'fre_contraditorio_entre_versoes', 'ref': datetime.date(2009, 12, 31), 'caso': 'sem DFP nessa data no índice', 'meses_x_especie': 6, 'rotulos': 6, 'de': '2010-12', 'ate': '2011-05', 'dfp_vigente_id': [None], 'dfp_primeira_id': None, 'dfp_primeira_pub': None, 'dfp_versoes': 0, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_021393', 'causa': 'tesouraria_alcanca_as_emitidas', 'ref': datetime.date(2010, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 108, 'rotulos': 109, 'de': '2010-12', 'ate': '2020-04', 'dfp_vigente_id': ['9688', '8617'], 'dfp_primeira_id': '7256', 'dfp_primeira_pub': datetime.date(2011, 5, 6), 'dfp_versoes': 3, 'dfp_no_pc': False}
+   {'company_id': 'BR_CVM_024112', 'causa': 'mesmo_saldo_na_outra_especie', 'ref': datetime.date(2018, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 3, 'rotulos': 3, 'de': '2019-05', 'ate': '2019-07', 'dfp_vigente_id': ['81237'], 'dfp_primeira_id': '81186', 'dfp_primeira_pub': datetime.date(2019, 3, 14), 'dfp_versoes': 2, 'dfp_no_pc': True}
+
+### documentos vigentes que faltam para as linhas NA
+   {'n': 12, 'ids': [('BR_CVM_006173', datetime.date(2013, 12, 31), '35957', datetime.date(2014, 3, 31)), ('BR_CVM_011312', datetime.date(2013, 12, 31), '34636', datetime.date(2014, 2, 19)), ('BR_CVM_012653', datetime.date(2013, 12, 31), '34485', datetime.date(2014, 2, 12)), ('BR_CVM_014460', datetime.date(2012, 12, 31), '25161', datetime.date(2013, 3, 21)), ('BR_CVM_020265', datetime.date(2010, 12, 31), '5891', datetime.date(2011, 3, 29)), ('BR_CVM_020842', datetime.date(2015, 12, 31), '53954', datetime.date(2016, 3, 9)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '8800', datetime.date(2011, 5, 30)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '5365', datetime.date(2011, 3, 21)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '6769', datetime.date(2011, 4, 29)), ('BR_CVM_021393', datetime.date(2010, 12, 31), '9688', datetime.date(2011, 6, 13)), ('BR_CVM_021393', datetime.date(2010, 12, 31), '8617', datetime.date(2011, 5, 27)), ('BR_CVM_024112', datetime.date(2018, 12, 31), '81237', datetime.date(2019, 3, 15))]}

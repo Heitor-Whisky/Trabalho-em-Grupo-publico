@@ -14,9 +14,9 @@ O cartão da tesouraria impossível, que a E5o dava como sem resposta, foi respo
 
 ## Por que 30 de 33 viram NA
 
-O pacote não tem ITR nem DFP na data dessas posições, quase sempre 31 de dezembro. Não é só destas companhias: em cada ano de 2011 a 2019, de 25 a 38 companhias têm tesouraria no ITR de setembro e não têm na DFP de dezembro. A partir de 2020 são de 1 a 7.
+O pacote não tem ITR nem DFP na data dessas posições, quase sempre 31 de dezembro. Não é só destas companhias: em cada ano de 2011 a 2019, de 25 a 38 companhias têm tesouraria no ITR de setembro e não têm na DFP de dezembro. A partir de 2020 são de 1 a 7. **Corrigido pela E5q:** esse número só conta quem tem tesouraria no ITR de setembro; no total faltam de 162 a 308 DFP por ano (ver `parte_e5q_dfp_faltantes`).
 
-A DFP existe na CVM em dois casos que pude conferir no PC: 020265 (entregue em 29/03/2011) e 020931 (primeira entrega em 04/03/2011). O arquivo de dados abertos de 2010 não traz a composição do capital, então a quantidade só viria do documento completo. Não conferi as outras seis companhias: os arquivos de DFP de 2008, 2009, 2012, 2013 e 2015 não estão na pasta de dados do PC. Detalhe em `saidas/leitura/dfp_ausente.txt`.
+A DFP existe na CVM em dois casos que pude conferir no PC: 020265 (entregue em 29/03/2011) e 020931 (primeira entrega em 04/03/2011). O arquivo de dados abertos de 2010 não traz a composição do capital, então a quantidade só viria do documento completo. **A E5q conferiu as outras:** 006173, 011312, 014460 e 020842 também têm a DFP na CVM, sem a composição nos dados abertos; para 020974 e 021180 (posições de 2008 e 2009) o índice não alcança. Detalhe em `saidas/leitura/dfp_ausente.txt`.
 
 ## As 33 linhas
 

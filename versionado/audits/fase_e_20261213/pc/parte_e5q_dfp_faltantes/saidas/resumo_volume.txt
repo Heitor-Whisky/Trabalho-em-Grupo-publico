@@ -1,0 +1,9 @@
+linhas NA: 10 documentos, 7 companhia-anos, 7 companhias, 0.1 GB
+primeira versão, com linha: 1917 documentos, 1917 companhia-anos, 375 companhias, 14.8 GB
+última versão, com linha: 1947 documentos, 1947 companhia-anos, 376 companhias, 15.0 GB
+primeira e última, com linha: 2523 documentos, 1952 companhia-anos, 376 companhias, 19.2 GB
+todas as versões, com linha: 2715 documentos, 1953 companhia-anos, 376 companhias, 20.4 GB
+todas, com e sem linha: 2989 documentos, 2147 companhia-anos, 404 companhias, 22.6 GB
+companhia-anos com linha sem nenhuma versão no PC 1911
+trecho guardado por DFP, KB médio 113
+exercício fora de dezembro [('BR_CVM_003336', 1, 0, datetime.date(2014, 3, 31)), ('BR_CVM_009539', 9, 0, datetime.date(2019, 6, 30)), ('BR_CVM_012181', 1, 0, datetime.date(2011, 6, 30)), ('BR_CVM_012220', 1, 0, datetime.date(2011, 3, 31)), ('BR_CVM_019836', 2, 1, datetime.date(2012, 3, 31)), ('BR_CVM_020036', 9, 7, datetime.date(2019, 6, 30)), ('BR_CVM_020516', 9, 0, datetime.date(2019, 3, 31)), ('BR_CVM_022136', 5, 4, datetime.date(2015, 3, 31)), ('BR_CVM_022845', 8, 2, datetime.date(2019, 3, 31)), ('BR_CVM_024228', 3, 0, datetime.date(2019, 2, 28))]

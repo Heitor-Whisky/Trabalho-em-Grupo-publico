@@ -1,0 +1,5 @@
+documentos com cópia 134 | por conteúdo [('com composição', 126), ('outro documento (None, None)', 3), ('só na nuvem', 5)]
+com composição: documentos 126 companhia-anos 101 com tesouraria nas duas espécies 126
+origem [('RAD versão 1', 49), ('outras pastas', 77)]
+com linha na capitalização 99 | afeta linha NA 0
+companhia-anos com todas as versões já no PC 57

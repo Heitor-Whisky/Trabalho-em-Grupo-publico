@@ -1,0 +1,200 @@
+v,company_id,finalidade,ano_mes,classe,causa,doc,ref,tinha_valor_r3,nulo,na_na_e5o,a,dfp_versoes,dfp_vigente_id,dfp_vigente_pub,dfp_primeira_id,dfp_primeira_pub,caso,dfp_no_pc
+e5p,BR_CVM_006173,dezembro_formacao,2013-12,ON,fre_contraditorio_entre_versoes,39217,2013-12-31,true,true,false,2014-06-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,dezembro_formacao,2013-12,PN,fre_contraditorio_entre_versoes,39217,2013-12-31,true,true,false,2014-06-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-06,PN,fre_contraditorio_entre_versoes,39217,2013-12-31,true,true,false,2014-06-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-06,ON,fre_contraditorio_entre_versoes,39217,2013-12-31,true,true,false,2014-06-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-07,ON,fre_contraditorio_entre_versoes,39913,2013-12-31,true,true,false,2014-07-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-07,PN,fre_contraditorio_entre_versoes,39913,2013-12-31,true,true,false,2014-07-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-08,ON,fre_contraditorio_entre_versoes,41085,2013-12-31,true,true,true,2014-08-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-08,PN,fre_contraditorio_entre_versoes,41085,2013-12-31,true,true,true,2014-08-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-09,ON,fre_contraditorio_entre_versoes,41085,2013-12-31,true,true,true,2014-09-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-09,PN,fre_contraditorio_entre_versoes,41085,2013-12-31,true,true,true,2014-09-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-10,ON,fre_contraditorio_entre_versoes,41085,2013-12-31,true,true,true,2014-10-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-10,PN,fre_contraditorio_entre_versoes,41085,2013-12-31,true,true,true,2014-10-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-11,ON,fre_contraditorio_entre_versoes,42868,2013-12-31,true,true,true,2014-11-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-11,PN,fre_contraditorio_entre_versoes,42868,2013-12-31,true,true,true,2014-11-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-12,ON,fre_contraditorio_entre_versoes,42868,2013-12-31,true,true,true,2014-12-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2014-12,PN,fre_contraditorio_entre_versoes,42868,2013-12-31,true,true,true,2014-12-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2015-01,ON,fre_contraditorio_entre_versoes,43483,2013-12-31,true,true,true,2015-01-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2015-01,PN,fre_contraditorio_entre_versoes,43483,2013-12-31,true,true,true,2015-01-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2015-02,PN,fre_contraditorio_entre_versoes,43483,2013-12-31,true,true,true,2015-02-28,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2015-02,ON,fre_contraditorio_entre_versoes,43483,2013-12-31,true,true,true,2015-02-28,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2015-03,ON,fre_contraditorio_entre_versoes,45306,2013-12-31,true,true,true,2015-03-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2015-03,PN,fre_contraditorio_entre_versoes,45306,2013-12-31,true,true,true,2015-03-31,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2015-04,ON,fre_contraditorio_entre_versoes,45306,2013-12-31,true,true,true,2015-04-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_006173,mensal,2015-04,PN,fre_contraditorio_entre_versoes,45306,2013-12-31,true,true,true,2015-04-30,3,35957,2014-03-31,35822,2014-03-28,DFP da data já entregue,false
+e5p,BR_CVM_011312,dezembro_formacao,2013-12,ON,fre_contraditorio_entre_versoes,39528,2013-12-31,true,true,false,2014-06-30,1,34636,2014-02-19,34636,2014-02-19,DFP da data já entregue,false
+e5p,BR_CVM_011312,dezembro_formacao,2013-12,PN,fre_contraditorio_entre_versoes,39528,2013-12-31,true,true,false,2014-06-30,1,34636,2014-02-19,34636,2014-02-19,DFP da data já entregue,false
+e5p,BR_CVM_011312,mensal,2014-02,ON,fre_contraditorio_entre_versoes,34669,2013-12-31,true,true,false,2014-02-28,1,34636,2014-02-19,34636,2014-02-19,DFP da data já entregue,false
+e5p,BR_CVM_011312,mensal,2014-02,PN,fre_contraditorio_entre_versoes,34669,2013-12-31,true,true,false,2014-02-28,1,34636,2014-02-19,34636,2014-02-19,DFP da data já entregue,false
+e5p,BR_CVM_011312,mensal,2014-03,PN,fre_contraditorio_entre_versoes,36008,2013-12-31,true,true,false,2014-03-31,1,34636,2014-02-19,34636,2014-02-19,DFP da data já entregue,false
+e5p,BR_CVM_011312,mensal,2014-03,ON,fre_contraditorio_entre_versoes,36008,2013-12-31,true,true,false,2014-03-31,1,34636,2014-02-19,34636,2014-02-19,DFP da data já entregue,false
+e5p,BR_CVM_011312,mensal,2014-04,PN,fre_contraditorio_entre_versoes,36467,2013-12-31,true,true,false,2014-04-30,1,34636,2014-02-19,34636,2014-02-19,DFP da data já entregue,false
+e5p,BR_CVM_011312,mensal,2014-04,ON,fre_contraditorio_entre_versoes,36467,2013-12-31,true,true,false,2014-04-30,1,34636,2014-02-19,34636,2014-02-19,DFP da data já entregue,false
+e5p,BR_CVM_012653,mensal,2014-05,PN,mesmo_saldo_na_outra_especie,38693,2013-12-31,true,true,true,2014-05-31,1,34485,2014-02-12,34485,2014-02-12,DFP da data já entregue,true
+e5p,BR_CVM_012653,mensal,2014-06,PN,mesmo_saldo_na_outra_especie,38693,2013-12-31,true,true,true,2014-06-30,1,34485,2014-02-12,34485,2014-02-12,DFP da data já entregue,true
+e5p,BR_CVM_014460,dezembro_formacao,2012-12,ON,fre_contraditorio_entre_versoes,29289,2012-12-31,true,true,false,2013-06-30,1,25161,2013-03-21,25161,2013-03-21,DFP da data já entregue,false
+e5p,BR_CVM_014460,mensal,2013-05,ON,fre_contraditorio_entre_versoes,28870,2012-12-31,true,true,false,2013-05-31,1,25161,2013-03-21,25161,2013-03-21,DFP da data já entregue,false
+e5p,BR_CVM_014460,mensal,2013-06,ON,fre_contraditorio_entre_versoes,29289,2012-12-31,true,true,false,2013-06-30,1,25161,2013-03-21,25161,2013-03-21,DFP da data já entregue,false
+e5p,BR_CVM_014460,mensal,2013-07,ON,fre_contraditorio_entre_versoes,29289,2012-12-31,true,true,false,2013-07-31,1,25161,2013-03-21,25161,2013-03-21,DFP da data já entregue,false
+e5p,BR_CVM_020141,mensal,2010-06,ON,tesouraria_alcanca_as_emitidas,1391,2009-12-31,true,true,true,2010-06-30,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_020141,mensal,2010-07,ON,tesouraria_alcanca_as_emitidas,1391,2009-12-31,true,true,true,2010-07-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_020141,mensal,2010-08,ON,tesouraria_alcanca_as_emitidas,1391,2009-12-31,true,true,true,2010-08-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_020141,mensal,2010-09,ON,tesouraria_alcanca_as_emitidas,1391,2009-12-31,true,true,true,2010-09-30,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_020141,mensal,2010-10,ON,tesouraria_alcanca_as_emitidas,3383,2009-12-31,true,true,true,2010-10-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_020265,dezembro_formacao,2010-12,ON,fre_contraditorio_entre_versoes,9658,2010-12-31,true,true,false,2011-06-30,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,dezembro_formacao,2011-12,ON,fre_contraditorio_entre_versoes,16299,2010-12-31,true,true,true,2012-06-30,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2011-06,ON,fre_contraditorio_entre_versoes,9658,2010-12-31,true,true,false,2011-06-30,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2011-07,ON,fre_contraditorio_entre_versoes,10355,2010-12-31,true,true,false,2011-07-31,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2011-08,ON,fre_contraditorio_entre_versoes,10355,2010-12-31,true,true,false,2011-08-31,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2011-09,ON,fre_contraditorio_entre_versoes,11855,2010-12-31,true,true,false,2011-09-30,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2011-10,ON,fre_contraditorio_entre_versoes,12166,2010-12-31,true,true,false,2011-10-31,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2011-11,ON,fre_contraditorio_entre_versoes,13085,2010-12-31,true,true,true,2011-11-30,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2011-12,ON,fre_contraditorio_entre_versoes,13085,2010-12-31,true,true,true,2011-12-31,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2012-01,ON,fre_contraditorio_entre_versoes,13085,2010-12-31,true,true,true,2012-01-31,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2012-02,ON,fre_contraditorio_entre_versoes,13085,2010-12-31,true,true,true,2012-02-29,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2012-03,ON,fre_contraditorio_entre_versoes,15563,2010-12-31,true,true,true,2012-03-31,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2012-04,ON,fre_contraditorio_entre_versoes,16299,2010-12-31,true,true,true,2012-04-30,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2012-05,ON,fre_contraditorio_entre_versoes,16299,2010-12-31,true,true,true,2012-05-31,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2012-06,ON,fre_contraditorio_entre_versoes,16299,2010-12-31,true,true,true,2012-06-30,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020265,mensal,2012-07,ON,fre_contraditorio_entre_versoes,16299,2010-12-31,true,true,true,2012-07-31,1,5891,2011-03-29,5891,2011-03-29,DFP da data já entregue,false
+e5p,BR_CVM_020842,dezembro_formacao,2015-12,ON,fre_contraditorio_entre_versoes,57747,2015-12-31,true,true,false,2016-06-30,1,53954,2016-03-09,53954,2016-03-09,DFP da data já entregue,false
+e5p,BR_CVM_020842,mensal,2016-06,ON,fre_contraditorio_entre_versoes,57747,2015-12-31,true,true,false,2016-06-30,1,53954,2016-03-09,53954,2016-03-09,DFP da data já entregue,false
+e5p,BR_CVM_020842,mensal,2016-07,ON,fre_contraditorio_entre_versoes,58035,2015-12-31,true,true,false,2016-07-31,1,53954,2016-03-09,53954,2016-03-09,DFP da data já entregue,false
+e5p,BR_CVM_020931,dezembro_formacao,2010-12,ON,fre_contraditorio_entre_versoes,4745,2010-12-31,true,true,true,2011-06-30,9,8800,2011-05-30,5139,2011-03-04,DFP da data já entregue,false
+e5p,BR_CVM_020931,mensal,2011-02,ON,fre_contraditorio_entre_versoes,4745,2010-12-31,true,true,false,2011-02-28,9,,,5139,2011-03-04,DFP entregue depois da linha,false
+e5p,BR_CVM_020931,mensal,2011-03,ON,fre_contraditorio_entre_versoes,5076,2010-12-31,true,true,false,2011-03-31,9,5365,2011-03-21,5139,2011-03-04,DFP da data já entregue,false
+e5p,BR_CVM_020931,mensal,2011-04,ON,fre_contraditorio_entre_versoes,5076,2010-12-31,true,true,false,2011-04-30,9,6769,2011-04-29,5139,2011-03-04,DFP da data já entregue,false
+e5p,BR_CVM_020974,mensal,2010-08,ON,fre_contraditorio_entre_versoes,1822,2008-12-31,true,true,false,2010-08-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_020974,mensal,2010-09,ON,fre_contraditorio_entre_versoes,3022,2008-12-31,true,true,false,2010-09-30,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_020974,mensal,2010-10,ON,fre_contraditorio_entre_versoes,3022,2008-12-31,true,true,false,2010-10-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2010-08,ON,fre_contraditorio_entre_versoes,2259,2009-12-31,true,true,false,2010-08-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2010-09,ON,fre_contraditorio_entre_versoes,2259,2009-12-31,true,true,false,2010-09-30,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2010-10,ON,fre_contraditorio_entre_versoes,3264,2009-12-31,true,true,false,2010-10-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2010-11,ON,fre_contraditorio_entre_versoes,3623,2009-12-31,true,true,false,2010-11-30,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2010-12,ON,fre_contraditorio_entre_versoes,3899,2009-12-31,true,true,true,2010-12-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2011-01,ON,fre_contraditorio_entre_versoes,4406,2009-12-31,true,true,true,2011-01-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2011-02,ON,fre_contraditorio_entre_versoes,4529,2009-12-31,true,true,true,2011-02-28,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2011-03,ON,fre_contraditorio_entre_versoes,5863,2009-12-31,true,true,true,2011-03-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2011-04,ON,fre_contraditorio_entre_versoes,5863,2009-12-31,true,true,true,2011-04-30,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021180,mensal,2011-05,ON,fre_contraditorio_entre_versoes,5863,2009-12-31,true,true,true,2011-05-31,0,,,,,sem DFP nessa data no índice,false
+e5p,BR_CVM_021393,dezembro_formacao,2010-12,ON,tesouraria_alcanca_as_emitidas,9772,2010-12-31,true,true,true,2011-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,dezembro_formacao,2011-12,ON,tesouraria_alcanca_as_emitidas,19481,2010-12-31,false,true,true,2012-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,dezembro_formacao,2012-12,ON,tesouraria_alcanca_as_emitidas,27460,2010-12-31,false,true,true,2013-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,dezembro_formacao,2013-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,dezembro_formacao,2014-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,dezembro_formacao,2015-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,dezembro_formacao,2016-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,dezembro_formacao,2017-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,dezembro_formacao,2018-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2011-05,ON,tesouraria_alcanca_as_emitidas,9042,2010-12-31,true,true,true,2011-05-31,3,8617,2011-05-27,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2011-06,ON,tesouraria_alcanca_as_emitidas,9772,2010-12-31,true,true,true,2011-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2011-07,ON,tesouraria_alcanca_as_emitidas,9772,2010-12-31,true,true,true,2011-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2011-08,ON,tesouraria_alcanca_as_emitidas,11301,2010-12-31,true,true,true,2011-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2011-09,ON,tesouraria_alcanca_as_emitidas,11878,2010-12-31,true,true,true,2011-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2011-10,ON,tesouraria_alcanca_as_emitidas,12069,2010-12-31,true,true,true,2011-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2011-11,ON,tesouraria_alcanca_as_emitidas,13160,2010-12-31,true,true,true,2011-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2011-12,ON,tesouraria_alcanca_as_emitidas,13302,2010-12-31,true,true,true,2011-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-01,ON,tesouraria_alcanca_as_emitidas,14011,2010-12-31,true,true,true,2012-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-02,ON,tesouraria_alcanca_as_emitidas,14400,2010-12-31,true,true,true,2012-02-29,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-03,ON,tesouraria_alcanca_as_emitidas,14400,2010-12-31,true,true,true,2012-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-04,ON,tesouraria_alcanca_as_emitidas,16548,2010-12-31,false,true,true,2012-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-05,ON,tesouraria_alcanca_as_emitidas,18877,2010-12-31,false,true,true,2012-05-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-06,ON,tesouraria_alcanca_as_emitidas,19481,2010-12-31,false,true,true,2012-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-07,ON,tesouraria_alcanca_as_emitidas,19481,2010-12-31,false,true,true,2012-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-08,ON,tesouraria_alcanca_as_emitidas,20303,2010-12-31,false,true,true,2012-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-09,ON,tesouraria_alcanca_as_emitidas,21435,2010-12-31,false,true,true,2012-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-10,ON,tesouraria_alcanca_as_emitidas,21435,2010-12-31,false,true,true,2012-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-11,ON,tesouraria_alcanca_as_emitidas,21435,2010-12-31,false,true,true,2012-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2012-12,ON,tesouraria_alcanca_as_emitidas,21435,2010-12-31,false,true,true,2012-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-01,ON,tesouraria_alcanca_as_emitidas,21435,2010-12-31,false,true,true,2013-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-02,ON,tesouraria_alcanca_as_emitidas,21435,2010-12-31,false,true,true,2013-02-28,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-03,ON,tesouraria_alcanca_as_emitidas,24640,2010-12-31,false,true,true,2013-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-04,ON,tesouraria_alcanca_as_emitidas,24640,2010-12-31,false,true,true,2013-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-05,ON,tesouraria_alcanca_as_emitidas,27460,2010-12-31,false,true,true,2013-05-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-06,ON,tesouraria_alcanca_as_emitidas,27460,2010-12-31,false,true,true,2013-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-07,ON,tesouraria_alcanca_as_emitidas,30069,2010-12-31,false,true,true,2013-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-08,ON,tesouraria_alcanca_as_emitidas,30069,2010-12-31,false,true,true,2013-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-09,ON,tesouraria_alcanca_as_emitidas,31396,2010-12-31,false,true,true,2013-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-10,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2013-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-11,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2013-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2013-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2013-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-01,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-02,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-02-28,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-03,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-04,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-05,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-05-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-06,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-07,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-08,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-09,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-10,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-11,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2014-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2014-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-01,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-02,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-02-28,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-03,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-04,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-05,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-05-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-06,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-07,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-08,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-09,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-10,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-11,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2015-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2015-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-01,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-02,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-02-29,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-03,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-04,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-05,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-05-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-06,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-07,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-08,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-09,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-10,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-11,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2016-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2016-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-01,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-02,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-02-28,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-03,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-04,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-05,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-05-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-06,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-07,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-08,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-09,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-10,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-11,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2017-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2017-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-01,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-02,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-02-28,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-03,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-04,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-05,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-05-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-06,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-07,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-08,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-09,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-10,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-11,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2018-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2018-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-01,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-02,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-02-28,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-03,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-04,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-05,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-05-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-06,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-06-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-07,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-07-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-08,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-08-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-09,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-09-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-10,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-10-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-11,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-11-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2019-12,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2019-12-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2020-01,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2020-01-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2020-02,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2020-02-29,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2020-03,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,false,true,true,2020-03-31,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_021393,mensal,2020-04,ON,tesouraria_alcanca_as_emitidas,31876,2010-12-31,true,true,true,2020-04-30,3,9688,2011-06-13,7256,2011-05-06,DFP da data já entregue,false
+e5p,BR_CVM_024112,mensal,2019-05,ON,mesmo_saldo_na_outra_especie,84607,2018-12-31,true,true,true,2019-05-31,2,81237,2019-03-15,81186,2019-03-14,DFP da data já entregue,true
+e5p,BR_CVM_024112,mensal,2019-06,ON,mesmo_saldo_na_outra_especie,84607,2018-12-31,true,true,true,2019-06-30,2,81237,2019-03-15,81186,2019-03-14,DFP da data já entregue,true
+e5p,BR_CVM_024112,mensal,2019-07,ON,mesmo_saldo_na_outra_especie,84607,2018-12-31,true,true,true,2019-07-31,2,81237,2019-03-15,81186,2019-03-14,DFP da data já entregue,true

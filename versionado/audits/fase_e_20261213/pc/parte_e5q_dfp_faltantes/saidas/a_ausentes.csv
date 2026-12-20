@@ -1,0 +1,60 @@
+company_id,company_name,tickers,ano,n_versoes,id_primeira,pub_primeira,id_ultima,pub_ultima,ids,outra_data,itr_no_indice,em_ON,em_PN,tes_ON,tes_PN,ids_e02,linhas_mensais,tem,no_rad_local,tentativa_enet,nome_no_disco,situacao,usada
+BR_CVM_000108,AÇOS VILLARES SA,AVIL3,2010,,,,,,,,,,,,,,5,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_000140,YARA BRASIL FERTILIZANTES,"ILMD3,ILMD4",2011,,,,,,,,3,,,,,,2,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_001970,BRASMOTOR SA,"BMTO3,BMTO4",2016,,,,,,,,4,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_002062,CAFE SOLUVEL BRASILIA SA,"CAFE3,CAFE4",2012,,,,,,,,,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_002488,CERAMICA CHIARELLI SA - EM RECUPERAÇÃO JUDICIAL,"CCHI3,CCHI4",2014,,,,,,,,4,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_002488,CERAMICA CHIARELLI SA - EM RECUPERAÇÃO JUDICIAL,"CCHI3,CCHI4",2015,,,,,,,,,,,,,,2,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_002909,CIA CACIQUE CAFE SOLUVEL,"CIQU3,CIQU4",2014,,,,,,,,3,,,,,,6,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_003174,CIA DOCAS DE IMBITUBA,"IMBI3,IMBI4",2015,,,,,,,,2,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_003174,CIA DOCAS DE IMBITUBA,"IMBI3,IMBI4",2016,,,,,,,,,,,,,,2,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_003336,CIA. IGUAÇU DE CAFÉ SOLÚVEL,"IGUA3,IGUA5,IGUA6",2013,,,,,,,,5,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_004057,SOUZA CRUZ SA,CRUZ3,2015,,,,,,,,3,,,,,,2,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_005150,DHB IND E COMERCIO SA,"DHBI3,DHBI4",2014,,,,,,,,3,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_005150,DHB IND E COMERCIO SA,"DHBI3,DHBI4",2015,,,,,,,,,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_005991,VICUNHA TEXTIL SA,"VINE3,VINE5,VINE6",2013,,,,,,,,3,,,,,,2,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_006017,FIBAM CIA INDUSTRIAL,"FBMC3,FBMC4",2018,,,,,,,,4,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_008648,METALURGICA DUQUE SA - EM RECUPERAÇÃO JUDICIAL,"DUQE3,DUQE4",2014,,,,,,,,3,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_009539,PETTENATI S.A. INDUSTRIA TEXTIL,"PTNT3,PTNT4",2010,,,,,,,,,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_012181,MARAMBAIA ENERGIA RENOVÁVEL SA,CTPC3,2010,,,,,,,,,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_012220,COSTA PINTO S.A.,UCOP4,2010,,,,,,,,,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_012840,RIMET EMPREEND. INDS. E COMERCIAIS S/A,REEM4,2012,,,,,,,,3,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_014028,VALE FERTILIZANTES S.A.,"FFTL3,FFTL4",2011,,,,,,,,4,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_014397,WIEST SA,"WISA3,WISA4",2010,,,,,,,,,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_014397,WIEST SA,"WISA3,WISA4",2011,,,,,,,,,,,,,,9,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_014559,M&G POLIÉSTER SA,RHDS3,2014,,,,,,,,2,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_014621,NET SERVIÇOS DE COMUNICAÇÃO S.A.,"NETC3,NETC4",2014,,,,,,,,4,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_016730,INEPAR ENERGIA SA,"IENG3,IENG5",2011,,,,,,,,4,,,,,,5,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_017604,TELE NORTE CELULAR PARTICIPAÇÕES SA,"TNCP3,TNCP4",2012,,,,,,,,3,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_017647,EMBRATEL PARTICIPAÇÕES SA,"EBTP3,EBTP4",2014,,,,,,,,3,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_017655,TELE NORTE LESTE PARTICIPAÇÕES SA,"TNLP3,TNLP4",2011,,,,,,,,3,,,,,,7,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_017906,PEARSON SISTEMAS DO BRASIL S.A.,SEBB11,2010,,,,,,,,,,,,,,6,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_018112,COMPANHIA DE BEBIDAS DAS AMÉRICAS-AMBEV,"AMBV3,AMBV4",2013,,,,,,,,4,,,,,,2,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_018350,AES TIETE SA,"GETI3,GETI4",2015,,,,,,,,4,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_019267,QUATTOR PETROQUÍMICA S.A.,SZPQ4,2010,,,,,,,,,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_019437,ANDRADE GUTIERREZ CONCESSOES SA,ANDG3B,2018,,,,,,,,3,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_019836,COSAN S.A.,CSAN3,2010,,,,,,,,,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_019887,UNIVERSO ONLINE SA,UOLL4,2011,,,,,,,,4,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020036,BRASILAGRO CIA BRAS DE PROP AGRICOLAS,AGRO3,2010,,,,,,,,,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020141,CREMER SA,CREM3,2018,,,,,,,,3,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020150,AFLUENTE GERAÇÃO DE ENERGIA ELÉTRICA S.A.,"AFLU3,AFLU5",2017,,,,,,,,3,,,,,,2,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020168,ÓLEO E GÁS PARTICIPAÇÕES S/A,OGXP3,2018,,,,,,,,3,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020486,CAMARGO CORREA DESENVOLVIMENTO  IMOBILIARIO SA,CCIM3,2012,,,,,,,,2,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020516,SÃO MARTINHO SA,SMTO3,2010,,,,,,,,,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020656,BEMATECH  S/A,BEMA3,2015,,,,,,,,3,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020842,MAGNESITA REFRATARIOS S.A.,MAGG3,2018,,,,,,,,3,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020893,REDECARD S/A,RDCD3,2012,,,,,,,,4,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_020974,COMPANHIA PROVIDENCIA IND E COMERCIO,PRVI3,2015,,,,,,,,4,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_021725,ADVANCED DIGITAL HEALTH MEDICINA PREVENTIVA S.A.,"ADHM3,AORE3,STLB3,SWET3,VTLM3",2019,,,,,,,,4,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_021768,"TIVIT TERCEIRIZAÇÃO DE PROCESSOS, SERVIÇOS E TECNOLOGIA S/A",TVIT3,2010,,,,,,,,,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_022128,REDENTOR ENERGIA S/A,RDTR3,2015,,,,,,,,3,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_022136,TEREOS INTERNACIONAL S/A,TERI3,2010,,,,,,,,,,,,,,13,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_022306,RAIA SA,RAIA3,2011,,,,,,,,3,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_022381,AUTOMETAL S/A,AUTM3,2014,,,,,,,,2,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_022438,"INTERNATIONAL MEAL COMPANY HOLDINGS, SA",IMCH3,2014,,,,,,,,3,,,,,,6,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_023140,SMILES S.A.,SMLE3,2017,,,,,,,,3,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_023507,OUROFINO S.A.,OFSA3,2013,,,,,,,,,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_024228,CAMIL ALIMENTOS S/A,CAML3,2016,,,,,,,,,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_024783,NATURA & CO HOLDING S.A.,NTCO3,2018,,,,,,,,,,,,,,1,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_024805,VIVARA PARTICIPAÇÕES S.A.,VIVA3,2018,,,,,,,,,,,,,,3,false,,,,a_ausente_dos_dados_abertos,true
+BR_CVM_025070,PLANO & PLANO DESENVOLVIMENTO IMOBILIÁRIO S.A.,PLPL3,2019,,,,,,,,,,,,,,4,false,,,,a_ausente_dos_dados_abertos,true
