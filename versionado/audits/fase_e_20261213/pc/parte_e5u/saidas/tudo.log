@@ -1,0 +1,47 @@
+trava livre 2026-12-20T18:11:14-03:00
+Preparing worktree (detached HEAD d8533d70)
+HEAD is now at d8533d70 FF3 2.25: conversões curadas versionadas com as PN->ON provadas pelos FRE (014826, 002429, 017892) (#118)
+repo: d8533d7047a6db5130fd3ec7a0a82c56affd18e0
+ac18c9205a8a04c8c1636757687f235af9107eca815fc494cb2ed2753df2a302 *CVM006173_2014-03-31_DFP_35957.zip
+f55e24ed6b10351901db3d5029f57c338e473ce8104b44116933ee569d95d076 *CVM011312_2014-02-19_DFP_34636.zip
+3605794d43cf1bebaad60dac083c8980f95b2300f3f78996784ea04659748731 *CVM014460_2013-03-21_DFP_25161.zip
+17c3fd2d27b78e9faa4f49b56b50e5774372bb82729034652bc5c74fb8a86a0a *CVM020265_2011-03-29_DFP_5891.zip
+e4cfe7610a13cda8b8b7de8195b6b9090b0969b8ebf99b711cf6cb8f13067519 *CVM020842_2016-03-09_DFP_53954.zip
+ea4767676cfb4e55f0b976135b8207fbbe01ac33b5fd6f3505e477ea48e4e9fe *CVM020931_2011-03-21_DFP_5365.zip
+b4aad979c3d0ea22df78b23b5c73d20d93e2cb152e9d8466a7442f3d995d6c23 *CVM020931_2011-04-29_DFP_6769.zip
+25311065b6171c831526c33f1b91ea70bd57b63b3b570b22e26ec1f996658e9c *CVM020931_2011-05-30_DFP_8800.zip
+f94545829d6cf529ce672059c779a68569e859dfad8128e5ed44756b2a907e6d *CVM021393_2011-05-27_DFP_8617.zip
+92b8036f2dba6cf2de853840e2e0f5138e3384bf4d629335793b9c68b6c6a818 *CVM021393_2011-06-13_DFP_9688.zip
+fontes da copia fora a pasta nova: 23889 OK de 23889
+copia e5p: 190 de 190 OK
+FONTES = C:\motor_execucoes\fontes_e5u_20261220\fontes
+RAD_LISTA (derivada antes da troca) = <OneDrive>\Trabalho Fama 3 Fatores\ff3_v2_25\fontes\recuperacoes_v225\rad_versoes\lista.csv
+zips do glob: 29 | na pasta recuperacoes_e5u: 10
+   recuperacoes_e5u\docs\CVM006173_2014-03-31_DFP_35957.zip
+   recuperacoes_e5u\docs\CVM011312_2014-02-19_DFP_34636.zip
+   recuperacoes_e5u\docs\CVM014460_2013-03-21_DFP_25161.zip
+   recuperacoes_e5u\docs\CVM020265_2011-03-29_DFP_5891.zip
+   recuperacoes_e5u\docs\CVM020842_2016-03-09_DFP_53954.zip
+   recuperacoes_e5u\docs\CVM020931_2011-03-21_DFP_5365.zip
+   recuperacoes_e5u\docs\CVM020931_2011-04-29_DFP_6769.zip
+   recuperacoes_e5u\docs\CVM020931_2011-05-30_DFP_8800.zip
+   recuperacoes_e5u\docs\CVM021393_2011-05-27_DFP_8617.zip
+   recuperacoes_e5u\docs\CVM021393_2011-06-13_DFP_9688.zip
+ok
+cadeia rc=0
+[
+ {
+  "passo": "cadeia_desde_e02",
+  "saida": 0,
+  "segundos": 1532,
+  "pico_gb": 2.93
+ }
+]e5p depois: 190 de 190 OK
+aberturas das 10 DFP no e02:
+10
+python,c:/motor_execucoes/fontes_e5u_20261220/fontes/recuperacoes_e5u/docs/cvm006173_2014-03-31_dfp_35957.zip,True
+python,c:/motor_execucoes/fontes_e5u_20261220/fontes/recuperacoes_e5u/docs/cvm011312_2014-02-19_dfp_34636.zip,True
+python,c:/motor_execucoes/fontes_e5u_20261220/fontes/recuperacoes_e5u/docs/cvm014460_2013-03-21_dfp_25161.zip,True
+fora da declaracao no e02: 0
+comparar rc=1
+fim 2026-12-20T18:39:54-03:00

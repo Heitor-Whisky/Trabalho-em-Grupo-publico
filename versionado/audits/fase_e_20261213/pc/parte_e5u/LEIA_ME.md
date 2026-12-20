@@ -73,14 +73,22 @@ São 208 linhas, chaveadas por companhia, finalidade e mês. O arquivo é `linha
 | só colunas auxiliares | sem atribuição | 3 |
 
 - As 19 linhas das conversões da E5s aparecem todas, como deviam, pois a `_e5p` não tinha a chave `conversoes_curadas`. Nenhuma ficou de fora (`e5s_ausentes.csv` = 0).
-- As 3 linhas "sem atribuição" estão em `linhas_sem_atribuicao.csv`: 014460 em 2012-11 e 2012-12, e 020842 em 2016-02. Em nenhuma delas o valor, as quantidades ou o documento mudam. O que muda são marcas de reconciliação (`recon_seguinte_ON`, `recon_anterior_ON`) no mês vizinho à DFP nova da mesma companhia.
+- As 3 linhas "sem atribuição" estão em `linhas_sem_atribuicao.csv`: 014460 em 2012-11 e 2012-12, e 020842 em 2016-02. Nenhuma tem atribuição mecânica, porque o documento da linha não é uma das 10 DFP. Em nenhuma delas o valor, as quantidades ou o documento mudam. O que muda são as marcas de reconciliação (`recon_*`). A causa está em `reconciliacao_quantidades`: a DFP nova entra no meio da sequência de documentos.
+  - Em 014460, o par 22389 → 23962 vira 22389 → 25161 → 23962.
+  - Em 020842, o par 52214 → 53214 vira 52214 → 53954 → 53214.
+
+  Com isso mudam as marcas do mês vizinho.
 
 **As 159 linhas que ganham valor:**
 
 - **123 batem com as previstas pela E5t.** Todas ganharam valor, e a diferença ficou em 0 em 006173, 020265 e 021393. As outras diferem pouco: 011312 até 0,00004%, 020931 até 0,05%, 014460 até −1,5% e 020842 de −2% a −7,6%. A diferença na Magnesita é explicada abaixo.
 - **36 são da Celgpar** e estão entre 2012-07 e 2019-04. A E5t não as estimou, porque a r3 não tinha preço nesses meses. A cadeia tem preço, mas é um preço repetido mês a mês (17,00 em boa parte de 2012, 13,99 e 9,00 depois), o que sugere ativo sem negócio. Não analisei isso aqui.
 
-**A Celgpar inteira (117 linhas, de 2010-12 a 2020-04) usa a tesouraria zero da DFP 9688** (8617 em 2011-05), com 32.774.246 ON emitidas. A última linha, 2020-04, usa 77.928.432 emitidas. Com a regra da posição mais recente, a DFP de 31/12/2010 segue como a tesouraria válida até 2020, porque os FRE que dizem o contrário estão em "para leitura". Isso é efeito da regra vigente, não decisão minha.
+**A Celgpar inteira (117 linhas, de 2010-12 a 2020-04) usa a tesouraria zero da DFP 9688** (8617 em 2011-05). Só a tesouraria vem das DFP. As emitidas vêm de outros documentos que já estavam na `_e5p`:
+
+- 32.774.246 ON, sem ×1000;
+- `doc_ON` 4038 em dezembro de 2010, 9042 em 2011-05 e 9772 em 2011-06;
+- `doc_ON` 92389 em 2020-04, com 77.928.432 emitidas. Com a regra da posição mais recente, a DFP de 31/12/2010 segue como a tesouraria válida até 2020, porque os FRE que dizem o contrário estão em "para leitura". Isso é efeito da regra vigente, não decisão minha.
 
 **As 8 linhas com valor que muda:**
 
@@ -96,7 +104,18 @@ São 208 linhas, chaveadas por companhia, finalidade e mês. O arquivo é `linha
   - ON emitidas 267.161.334, com referência em 31/12/2015, antes do grupamento 5:1;
   - tesouraria de 1.300.000 na DFP, que a cadeia lê como posição **posterior** ao grupamento (`pos_evento`, referência efetiva 15/01/2016, `origem_base_tesouraria = documento_anterior`) e volta para a base anterior, dando 6.500.000,2;
   - ações em circulação 260.661.333,8;
-  - valor de mercado documental **R$ 755.917.868**. A E5t estimava 817.713.389, com tesouraria 1.300.000 sem conversão, o que explica a diferença de −7,6%.
+  - valor de mercado documental **R$ 755.917.868** = (267.161.334 − 6.500.000,2) × 2,90.
+- **De onde vem a diferença de −7,6% para a E5t.** A E5t estimou R$ 817.713.388,6 = (283.270.134 − 1.300.000) × 2,90. Ela usou as emitidas antigas da linha (doc 52214), e não as da DFP. A diferença tem duas partes:
+  - cerca de −5,7% vem das emitidas, que caem de 283.270.134 para 267.161.334 (16.108.800 a menos);
+  - cerca de −2% vem da tesouraria, de 1.300.000 para 6.500.000,2.
+- **Nos meses de 2016-06 e 2016-07, a diferença de −2% é a mesma divergência no sentido oposto.** A E5t leu os 1.300.000 como anteriores ao grupamento e dividiu por 5 (260.000). A cadeia os lê como posteriores e usa 1.300.000 sem conversão.
+- **Base de cada número, sem decidir.** Dentro da mesma DFP 53954, a cadeia trata:
+  - as emitidas como de 31/12/2015, ainda antes do grupamento (`base_do_documento = indeterminada`);
+  - a tesouraria como posterior (`pos_evento`, referência efetiva 15/01/2016, `ln_tes_base_pre` = −2,479 e `ln_tes_base_pos` = −0,870 contra o ITR 51710, que tinha 15.508.800).
+- **O que a DFP diz.** O XML de composição (`ComposicaoCapitalSocialDemonstracaoFinanceiraNegocios.xml`, `CodigoEscalaQuantidade` 0) traz `QuantidadeAcaoOrdinariaCapitalIntegralizado` 267161334 e `QuantidadeAcaoOrdinariaTesouraria` 1300000. O balanço traz "Ações em tesouraria" de −48.625 mil reais em 31/12/2015. Não li as notas explicativas, que vêm num anexo. A queda de 283.270.134 para 267.161.334 (16.108.800) é compatível com um cancelamento de ações em tesouraria no 4º trimestre. A tesouraria do ITR 51710 era de 15.508.800. Fica a seguinte leitura possível: depois do cancelamento, os 1.300.000 seriam anteriores ao grupamento. Isso não está provado aqui.
+- A reconciliação aponta na mesma direção, mas só para as emitidas:
+  - 53954 → 53214 (FRE de 04/02/2016) concorda: 267.161.334 / 5 dá 53.432.265, como publicado;
+  - 52214 → 53954 diverge em −16.108.800.
 - **`mensal` 2015-12** não muda: valor de mercado 776.507.868,6, ITR 51710 e emitidas 283.270.134.
 - **2016-03 a 2016-05** passam a usar a tesouraria 1.300.000 da DFP 53954 no lugar de 3.101.759,9 (ITR 51710 convertido), contra 53,4 e 52,3 milhões de emitidas já agrupadas. Por isso sobem 3,6%.
 - **Ponto a olhar:** para a mesma data de 31/12/2015, o documento 57747 (entregue em 17/06/2016) diz 2.804.400 `pos_evento`. A partir de 2016-06 a cadeia ainda usa o 53954, com 1.300.000. Mais detalhes em `acoes_docs_tesouraria` da `_e5u`.
@@ -111,7 +130,8 @@ São 208 linhas, chaveadas por companhia, finalidade e mês. O arquivo é `linha
 ## Arquivos
 
 - `scripts/`: config `v2_25_pacote_pc_e5u.json`, declaração `insumos_e5u_largo.csv`, `tudo.sh` (preparo, rodada e comparação), `verificar_fontes.py`, `sob_trava_e5u.py`, `e5u_comparar.py`, `rodar.sh`, `esperar_e_rodar.sh`, `recomparar.sh` e `copiar.sh`.
-- `saidas/`: as tabelas citadas acima, `log_e5u_comparar_e5u.txt`, `tempo_memoria.json` e `sha_dfp_na_copia.txt`.
+- `saidas/`: as tabelas citadas acima, `log_e5u_comparar_e5u.txt`, `tempo_memoria.json`, `sha_dfp_na_copia.txt`, `sha_e5p_antes.txt` e `tudo.log`. O `tudo.log` vai sem a barra de progresso do git e traz as provas: fontes 23.889 de 23.889, `_e5p` 190 de 190 antes e depois, `FONTES` na cópia, o glob com os 10 zips e as aberturas no e02 com 0 fora da declaração.
+- `scripts/ler53954b.py`: lê a composição da DFP 53954 dentro do zip aninhado, com `python -I`.
 
 A comparação falhou duas vezes por nome de coluna repetido no script (`dif_pct` e `ano_mes`). Corrigi os aliases e rodei de novo com a trava livre. A cadeia não foi refeita.
 
