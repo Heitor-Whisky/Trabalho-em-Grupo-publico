@@ -1,0 +1,230 @@
+{
+ "v15_3": {
+  "linhas_mensais": 4741,
+  "classes_checadas": 2343,
+  "classes_inverso_checadas": 5096,
+  "posicoes_copia_on_pn_descartadas": 1,
+  "escala_composicao_documentos": {
+   "1": 687,
+   "1000": 344
+  },
+  "escala_composicao_posicoes_herdadas": 168867,
+  "e5f_linhas_travadas": 925,
+  "e5f_linhas_que_caem_com_os_ajustes": 218,
+  "ajustada_linhas_travadas": 711,
+  "ajustada_companhias": 217,
+  "ajustada_linhas_novas (não travavam na E5f)": 4,
+  "ajustada_faixas_efeito": {
+   "<0,1%": 276,
+   "0,1-1%": 277,
+   "sem_efeito_calculado": 17,
+   ">5%": 23,
+   "1-5%": 118
+  },
+  "ajustada_companhias_acima_de_5pct": 16,
+  "ajustada_linhas_por_ano": {
+   "2010": 32,
+   "2011": 22,
+   "2012": 15,
+   "2013": 16,
+   "2014": 27,
+   "2015": 17,
+   "2016": 24,
+   "2017": 19,
+   "2018": 19,
+   "2019": 53,
+   "2020": 62,
+   "2021": 87,
+   "2022": 73,
+   "2023": 70,
+   "2024": 98,
+   "2025": 77
+  },
+  "ajustada_fonte_da_posicao": {
+   "movimentacao_rad": 212,
+   "composicao": 545
+  },
+  "ajustada_classes_com_fator_diferente_de_1": 38,
+  "classes_que_travam_so_por_versao_superada_da_posicao": 5,
+  "classes_que_travam_so_numa_hipotese_de_base": {
+   "so_base_da_data": 17,
+   "so_base_da_entrega": 3
+  },
+  "ajustada_linhas_ja_no_registro": 10,
+  "t2_linhas_com_tesouraria_trocada": 711,
+  "t2_companhias": 217,
+  "t2_faixas_efeito": {
+   "1-5%": 118,
+   "<0,1%": 293,
+   "0,1-1%": 277,
+   ">5%": 23
+  },
+  "t2_efeito_agregado_reais": 16397011631.147976,
+  "t2_me_documental_das_linhas_reais": 13430214324899.596,
+  "t2_efeito_medio_pct_absoluto": 1.113917822497873,
+  "t2_linhas_ja_no_registro": 10,
+  "consistencia_fatores_composicao": {
+   "comparadas": 1085,
+   "iguais_com_fator": 687,
+   "iguais_sem_fator": 724,
+   "iguais_com_fator_e_escala_1000": 344
+  }
+ },
+ "v2_24_bruta": {
+  "linhas_mensais": 4744,
+  "classes_checadas": 2343,
+  "classes_inverso_checadas": 5102,
+  "posicoes_copia_on_pn_descartadas": 1,
+  "escala_composicao_documentos": {
+   "1": 687,
+   "1000": 344
+  },
+  "escala_composicao_posicoes_herdadas": 169029,
+  "e5f_linhas_travadas": 925,
+  "e5f_linhas_que_caem_com_os_ajustes": 218,
+  "ajustada_linhas_travadas": 711,
+  "ajustada_companhias": 217,
+  "ajustada_linhas_novas (não travavam na E5f)": 4,
+  "ajustada_faixas_efeito": {
+   "sem_efeito_calculado": 17,
+   "1-5%": 118,
+   "0,1-1%": 277,
+   ">5%": 23,
+   "<0,1%": 276
+  },
+  "ajustada_companhias_acima_de_5pct": 16,
+  "ajustada_linhas_por_ano": {
+   "2010": 32,
+   "2011": 22,
+   "2012": 15,
+   "2013": 16,
+   "2014": 27,
+   "2015": 17,
+   "2016": 24,
+   "2017": 19,
+   "2018": 19,
+   "2019": 53,
+   "2020": 62,
+   "2021": 87,
+   "2022": 73,
+   "2023": 70,
+   "2024": 98,
+   "2025": 77
+  },
+  "ajustada_fonte_da_posicao": {
+   "movimentacao_rad": 212,
+   "composicao": 545
+  },
+  "ajustada_classes_com_fator_diferente_de_1": 38,
+  "classes_que_travam_so_por_versao_superada_da_posicao": 5,
+  "classes_que_travam_so_numa_hipotese_de_base": {
+   "so_base_da_data": 17,
+   "so_base_da_entrega": 3
+  },
+  "ajustada_linhas_ja_no_registro": 10,
+  "t2_linhas_com_tesouraria_trocada": 711,
+  "t2_companhias": 217,
+  "t2_faixas_efeito": {
+   ">5%": 23,
+   "0,1-1%": 277,
+   "<0,1%": 293,
+   "1-5%": 118
+  },
+  "t2_efeito_agregado_reais": 16397011631.147982,
+  "t2_me_documental_das_linhas_reais": 13430214324899.594,
+  "t2_efeito_medio_pct_absoluto": 1.113917822497873,
+  "t2_linhas_ja_no_registro": 10,
+  "consistencia_fatores_composicao": {
+   "comparadas": 1085,
+   "iguais_com_fator": 687,
+   "iguais_sem_fator": 724,
+   "iguais_com_fator_e_escala_1000": 344
+  }
+ },
+ "v2_25": {
+  "linhas_mensais": 4744,
+  "classes_checadas": 2369,
+  "classes_inverso_checadas": 5122,
+  "posicoes_copia_on_pn_descartadas": 1,
+  "escala_composicao_documentos": {
+   "1": 667,
+   "1000": 337
+  },
+  "escala_composicao_posicoes_herdadas": 170338,
+  "e5f_linhas_travadas": 740,
+  "e5f_linhas_que_caem_com_os_ajustes": 209,
+  "ajustada_linhas_travadas": 535,
+  "ajustada_companhias": 186,
+  "ajustada_linhas_novas (não travavam na E5f)": 4,
+  "ajustada_faixas_efeito": {
+   "<0,1%": 214,
+   "sem_efeito_calculado": 11,
+   "0,1-1%": 211,
+   "1-5%": 88,
+   ">5%": 11
+  },
+  "ajustada_companhias_acima_de_5pct": 8,
+  "ajustada_linhas_por_ano": {
+   "2010": 1,
+   "2011": 1,
+   "2012": 1,
+   "2014": 1,
+   "2016": 1,
+   "2017": 2,
+   "2018": 2,
+   "2019": 58,
+   "2020": 62,
+   "2021": 87,
+   "2022": 73,
+   "2023": 71,
+   "2024": 98,
+   "2025": 77
+  },
+  "ajustada_fonte_da_posicao": {
+   "movimentacao_rad": 13,
+   "composicao": 554
+  },
+  "ajustada_classes_com_fator_diferente_de_1": 26,
+  "classes_que_travam_so_por_versao_superada_da_posicao": 0,
+  "classes_que_travam_so_numa_hipotese_de_base": {
+   "so_base_da_data": 12,
+   "so_base_da_entrega": 0
+  },
+  "ajustada_linhas_ja_no_registro": 2,
+  "t2_linhas_com_tesouraria_trocada": 535,
+  "t2_companhias": 186,
+  "t2_faixas_efeito": {
+   "0,1-1%": 211,
+   "<0,1%": 225,
+   "1-5%": 88,
+   ">5%": 11
+  },
+  "t2_efeito_agregado_reais": 20989262438.084095,
+  "t2_me_documental_das_linhas_reais": 13133284550655.889,
+  "t2_efeito_medio_pct_absoluto": 1.0030986651526166,
+  "t2_linhas_ja_no_registro": 2,
+  "consistencia_fatores_composicao": {
+   "comparadas": 1055,
+   "iguais_com_fator": 667,
+   "iguais_sem_fator": 703,
+   "iguais_com_fator_e_escala_1000": 337
+  }
+ },
+ "v2_25_contra_v2_24": {
+  "travadas_2_24": 711,
+  "resolvidas_na_2_25 (mês presente)": 186,
+  "ausentes_da_2_25": 0,
+  "novas_na_2_25": 10
+ },
+ "codigo": "330aabc0",
+ "fatores": {
+  "v15_3": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\variantes\\contemporanea\\dados\\eventos_composicao.parquet",
+  "v2_24_bruta": "C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_24\\variantes\\contemporanea\\dados\\eventos_composicao.parquet",
+  "v2_25": "C:\\motor_execucoes\\ff3_pacote_v2_25_e5o\\dados\\eventos_composicao.parquet"
+ },
+ "regra": {
+  "version": "tesouraria_prova_20261215",
+  "limite_posicao_superada": 0.005
+ },
+ "tempo_s": 9.1
+}

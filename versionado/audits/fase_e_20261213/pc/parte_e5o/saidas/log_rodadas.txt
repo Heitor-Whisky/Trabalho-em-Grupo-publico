@@ -1,0 +1,48 @@
+== e5o_leitura 2026-12-19T23:25:48-03:00
+rc=0 2026-12-19T23:25:50-03:00
+[conferir] fim: código 0, pico 0.57 GB (teto 4.0 GB), 0.9 s
+== e5i_comparar 2026-12-19T23:25:50-03:00
+rc=0 2026-12-19T23:25:53-03:00
+[conferir] fim: código 0, pico 0.44 GB (teto 4.0 GB), 1.1 s
+== e5g_medir 2026-12-19T23:25:53-03:00
+rc=0 2026-12-19T23:27:03-03:00
+[conferir] fim: código 0, pico 0.39 GB (teto 4.0 GB), 68.4 s
+== e5g_medir_dezembro 2026-12-19T23:27:03-03:00
+rc=0 2026-12-19T23:27:15-03:00
+[conferir] fim: código 0, pico 0.32 GB (teto 4.0 GB), 10.5 s
+== e5h_diagnostico 2026-12-19T23:27:15-03:00
+rc=0 2026-12-19T23:27:17-03:00
+[conferir] fim: código 0, pico 0.27 GB (teto 4.0 GB), 0.8 s
+== e5i_causas 2026-12-19T23:27:17-03:00
+rc=0 2026-12-19T23:27:19-03:00
+[conferir] fim: código 0, pico 0.35 GB (teto 4.0 GB), 0.6 s
+== e5i_casos 2026-12-19T23:27:19-03:00
+rc=0 2026-12-19T23:27:21-03:00
+[conferir] fim: código 0, pico 0.29 GB (teto 4.0 GB), 0.6 s
+== e5j_blocos 2026-12-19T23:27:21-03:00
+rc=0 2026-12-19T23:27:24-03:00
+[conferir] fim: código 0, pico 0.11 GB (teto 4.0 GB), 1.0 s
+== e5o_contra_e5m 2026-12-19T23:27:24-03:00
+rc=0 2026-12-19T23:27:25-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5o_sem_data 2026-12-19T23:27:26-03:00
+rc=0 2026-12-19T23:27:29-03:00
+[conferir] fim: código 0, pico 0.5 GB (teto 4.0 GB), 0.9 s
+== e5o_itr_mesma_data 2026-12-19T23:27:29-03:00
+rc=0 2026-12-19T23:27:31-03:00
+[conferir] fim: código 0, pico 0.41 GB (teto 4.0 GB), 0.7 s
+== e5o_contradicao_posterior 2026-12-19T23:27:31-03:00
+rc=0 2026-12-19T23:27:33-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5o_evidencia_r3 2026-12-19T23:27:33-03:00
+rc=0 2026-12-19T23:27:35-03:00
+[conferir] fim: código 0, pico 0.32 GB (teto 4.0 GB), 0.8 s
+== e5o_restantes 2026-12-19T23:27:35-03:00
+rc=1 2026-12-19T23:27:37-03:00
+[conferir] fim: código 1, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5o_abertos_em_curso 2026-12-19T23:27:37-03:00
+rc=0 2026-12-19T23:27:39-03:00
+[conferir] fim: código 0, pico 0.15 GB (teto 4.0 GB), 0.8 s
+== e5o_restantes 2026-12-19T23:28:23-03:00
+rc=0 2026-12-19T23:28:25-03:00
+[conferir] fim: código 0, pico 0.48 GB (teto 4.0 GB), 1.1 s

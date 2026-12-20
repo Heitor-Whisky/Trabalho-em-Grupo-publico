@@ -1,0 +1,738 @@
+{
+ "situacao": [
+  {
+   "antigo": false,
+   "usa": true,
+   "finalidade": "mensal",
+   "len": 14
+  },
+  {
+   "antigo": true,
+   "usa": false,
+   "finalidade": "mensal",
+   "len": 31
+  },
+  {
+   "antigo": true,
+   "usa": false,
+   "finalidade": "dezembro_formacao",
+   "len": 1
+  },
+  {
+   "antigo": true,
+   "usa": true,
+   "finalidade": "mensal",
+   "len": 5
+  }
+ ],
+ "antigas": [
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_003980",
+   "len": 6,
+   "ano_mes": "2012-02 2012-03 2012-04 2012-05 2012-06 2012-07",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019763",
+   "len": 7,
+   "ano_mes": "2012-03 2012-04 2012-05 2012-06 2012-07 2012-08 2012-09",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019909",
+   "len": 3,
+   "ano_mes": "2013-05 2013-06 2013-07",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020036",
+   "len": 5,
+   "ano_mes": "2022-09 2022-10 2022-11 2022-12 2023-01",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020931",
+   "len": 1,
+   "ano_mes": "2011-12",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020931",
+   "len": 3,
+   "ano_mes": "2012-05 2012-06 2012-07",
+   "ef": 0.0
+  },
+  {
+   "sit": "corrigida",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021016",
+   "len": 7,
+   "ano_mes": "2013-04 2013-05 2013-06 2013-07 2013-08 2013-09 2013-10",
+   "ef": 0.0
+  },
+  {
+   "sit": "fica: sem posição datada na mesma referência",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_003980",
+   "len": 3,
+   "ano_mes": "2011-11 2011-12 2012-01",
+   "ef": 3.240453955399847e-05
+  },
+  {
+   "sit": "fica: sem posição datada na mesma referência",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019763",
+   "len": 1,
+   "ano_mes": "2011-09",
+   "ef": 1.4193326632883085e-06
+  },
+  {
+   "sit": "fica: sem posição datada na mesma referência",
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019909",
+   "len": 1,
+   "ano_mes": "2013-02",
+   "ef": 9.444308797235124e-07
+  }
+ ],
+ "conversoes_classe": [
+  {
+   "company_id": "BR_CVM_024112",
+   "classe_origem": "PN",
+   "classe_destino": "ON",
+   "data_vigencia": "2026-01-13",
+   "primeiro_pregao_novo": "2026-01-13",
+   "k": null
+  },
+  {
+   "company_id": "BR_CVM_002100",
+   "classe_origem": "PN",
+   "classe_destino": "ON",
+   "data_vigencia": "2019-12-21",
+   "primeiro_pregao_novo": "2019-12-23",
+   "k": 1.0
+  },
+  {
+   "company_id": "BR_CVM_002461",
+   "classe_origem": "PNB",
+   "classe_destino": "PN",
+   "data_vigencia": "2012-01-20",
+   "primeiro_pregao_novo": "2012-01-20",
+   "k": 1.0
+  },
+  {
+   "company_id": "BR_CVM_014605",
+   "classe_origem": "PN",
+   "classe_destino": "ON",
+   "data_vigencia": "2015-02-20",
+   "primeiro_pregao_novo": "2015-02-27",
+   "k": null
+  },
+  {
+   "company_id": "BR_CVM_014176",
+   "classe_origem": "PNA",
+   "classe_destino": "PN",
+   "data_vigencia": "2010-12-21",
+   "primeiro_pregao_novo": "2010-12-21",
+   "k": null
+  },
+  {
+   "company_id": "BR_CVM_014176",
+   "classe_origem": "PNB",
+   "classe_destino": "PN",
+   "data_vigencia": "2010-12-21",
+   "primeiro_pregao_novo": "2010-12-21",
+   "k": null
+  },
+  {
+   "company_id": "BR_CVM_008575",
+   "classe_origem": "PN",
+   "classe_destino": "ON",
+   "data_vigencia": "2011-01-08",
+   "primeiro_pregao_novo": "2011-01-12",
+   "k": 1.0
+  },
+  {
+   "company_id": "BR_CVM_017779",
+   "classe_origem": "ON",
+   "classe_destino": "PN",
+   "data_vigencia": "2012-07-19",
+   "primeiro_pregao_novo": "2012-07-18",
+   "k": null
+  },
+  {
+   "company_id": "BR_CVM_017779",
+   "classe_origem": "PN",
+   "classe_destino": "ON",
+   "data_vigencia": "2012-07-19",
+   "primeiro_pregao_novo": "2012-07-18",
+   "k": null
+  },
+  {
+   "company_id": "BR_CVM_008818",
+   "classe_origem": "ON",
+   "classe_destino": "PN",
+   "data_vigencia": "2024-12-28",
+   "primeiro_pregao_novo": "2024-12-27",
+   "k": null
+  },
+  {
+   "company_id": "BR_CVM_014826",
+   "classe_origem": "PNA",
+   "classe_destino": "PN",
+   "data_vigencia": "2011-04-01",
+   "primeiro_pregao_novo": "2011-04-01",
+   "k": 1.0
+  },
+  {
+   "company_id": "BR_CVM_013986",
+   "classe_origem": "PNA",
+   "classe_destino": "ON",
+   "data_vigencia": "2017-11-10",
+   "primeiro_pregao_novo": "2017-11-10",
+   "k": 1.0
+  },
+  {
+   "company_id": "BR_CVM_017639",
+   "classe_origem": "PN",
+   "classe_destino": "ON",
+   "data_vigencia": "2011-08-03",
+   "primeiro_pregao_novo": "2011-08-03",
+   "k": null
+  },
+  {
+   "company_id": "BR_CVM_004170",
+   "classe_origem": "PNA",
+   "classe_destino": "ON",
+   "data_vigencia": "2017-11-25",
+   "primeiro_pregao_novo": null,
+   "k": 0.9342
+  },
+  {
+   "company_id": "BR_CVM_017671",
+   "classe_origem": "PN",
+   "classe_destino": "ON",
+   "data_vigencia": "2020-11-21",
+   "primeiro_pregao_novo": null,
+   "k": 1.0
+  }
+ ],
+ "especie_sem_emissao_com_tesouraria": [
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_004030",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 10,
+   "de": "2014-05",
+   "ate": "2015-02",
+   "saldo": 1457970128.0,
+   "emitidas_na_posicao": 0.0,
+   "emitidas_ref": "2013-12-31",
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 28549900.0,
+   "saldo_pct_da_outra": 100.0,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_005312",
+   "especie": "PN",
+   "finalidade": "dezembro_formacao",
+   "len": 8,
+   "de": "2011-12",
+   "ate": "2018-12",
+   "saldo": 117072.0,
+   "emitidas_na_posicao": null,
+   "emitidas_ref": null,
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 780.0,
+   "saldo_pct_da_outra": 4.72,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_005312",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 96,
+   "de": "2012-06",
+   "ate": "2020-05",
+   "saldo": 117072.0,
+   "emitidas_na_posicao": null,
+   "emitidas_ref": null,
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 780.0,
+   "saldo_pct_da_outra": 4.72,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_009393",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 9,
+   "de": "2010-08",
+   "ate": "2011-04",
+   "saldo": 24201.0,
+   "emitidas_na_posicao": null,
+   "emitidas_ref": null,
+   "tes_outra": 171.0,
+   "itr_seguinte_na_outra": 24505.0,
+   "saldo_pct_da_outra": 0.008,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_017973",
+   "especie": "PN",
+   "finalidade": "dezembro_formacao",
+   "len": 2,
+   "de": "2012-12",
+   "ate": "2013-12",
+   "saldo": 5881200.0,
+   "emitidas_na_posicao": null,
+   "emitidas_ref": null,
+   "tes_outra": 280057.142862744,
+   "itr_seguinte_na_outra": 178161.0,
+   "saldo_pct_da_outra": 4.377,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_017973",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 20,
+   "de": "2012-12",
+   "ate": "2014-07",
+   "saldo": 5881200.0,
+   "emitidas_na_posicao": null,
+   "emitidas_ref": null,
+   "tes_outra": 280057.142862744,
+   "itr_seguinte_na_outra": 178161.0,
+   "saldo_pct_da_outra": 4.377,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_020788",
+   "especie": "PN",
+   "finalidade": "dezembro_formacao",
+   "len": 4,
+   "de": "2011-12",
+   "ate": "2018-12",
+   "saldo": 2138475.0,
+   "emitidas_na_posicao": 0.0,
+   "emitidas_ref": "2018-11-12",
+   "tes_outra": 1332598.0,
+   "itr_seguinte_na_outra": 421151.0,
+   "saldo_pct_da_outra": 0.344,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_020788",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 33,
+   "de": "2012-05",
+   "ate": "2019-07",
+   "saldo": 2138475.0,
+   "emitidas_na_posicao": 0.0,
+   "emitidas_ref": "2018-11-12",
+   "tes_outra": 1332598.0,
+   "itr_seguinte_na_outra": 421151.0,
+   "saldo_pct_da_outra": 0.344,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_021091",
+   "especie": "PN",
+   "finalidade": "dezembro_formacao",
+   "len": 1,
+   "de": "2010-12",
+   "ate": "2010-12",
+   "saldo": 463205.0,
+   "emitidas_na_posicao": null,
+   "emitidas_ref": null,
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 1849000.0,
+   "saldo_pct_da_outra": 0.101,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_021091",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 6,
+   "de": "2011-05",
+   "ate": "2011-10",
+   "saldo": 463205.0,
+   "emitidas_na_posicao": null,
+   "emitidas_ref": null,
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 1849000.0,
+   "saldo_pct_da_outra": 0.084,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_021130",
+   "especie": "PN",
+   "finalidade": "dezembro_formacao",
+   "len": 1,
+   "de": "2015-12",
+   "ate": "2015-12",
+   "saldo": 3040000.0,
+   "emitidas_na_posicao": 0.0,
+   "emitidas_ref": "2014-12-31",
+   "tes_outra": 3040000.0,
+   "itr_seguinte_na_outra": 17000.0,
+   "saldo_pct_da_outra": 4.013,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_021130",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 6,
+   "de": "2016-05",
+   "ate": "2016-10",
+   "saldo": 3040000.0,
+   "emitidas_na_posicao": 0.0,
+   "emitidas_ref": "2014-12-31",
+   "tes_outra": 3040000.0,
+   "itr_seguinte_na_outra": 17000.0,
+   "saldo_pct_da_outra": 4.161,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_022551",
+   "especie": "PN",
+   "finalidade": "dezembro_formacao",
+   "len": 1,
+   "de": "2014-12",
+   "ate": "2014-12",
+   "saldo": 18200.0,
+   "emitidas_na_posicao": 0.0,
+   "emitidas_ref": "2014-11-19",
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 445700.0,
+   "saldo_pct_da_outra": 0.007,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": false,
+   "company_id": "BR_CVM_022551",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 6,
+   "de": "2015-05",
+   "ate": "2015-10",
+   "saldo": 18200.0,
+   "emitidas_na_posicao": 0.0,
+   "emitidas_ref": "2014-11-19",
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 445700.0,
+   "saldo_pct_da_outra": 0.007,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_002429",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 2,
+   "de": "2020-12",
+   "ate": "2021-01",
+   "saldo": 2352000.0,
+   "emitidas_na_posicao": 12810000.0,
+   "emitidas_ref": "2020-09-30",
+   "tes_outra": 24000.0,
+   "itr_seguinte_na_outra": 2376000.0,
+   "saldo_pct_da_outra": 0.916,
+   "r3_nula": 2
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_006211",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 3,
+   "de": "2013-12",
+   "ate": "2014-02",
+   "saldo": 2400000.0,
+   "emitidas_na_posicao": 36207000.0,
+   "emitidas_ref": "2013-09-30",
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 0.0,
+   "saldo_pct_da_outra": 2.4,
+   "r3_nula": 1
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_013986",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 5,
+   "de": "2017-11",
+   "ate": "2018-03",
+   "saldo": 7047000.0,
+   "emitidas_na_posicao": 734681000.0,
+   "emitidas_ref": "2017-09-30",
+   "tes_outra": 13833000.0,
+   "itr_seguinte_na_outra": 12042000.0,
+   "saldo_pct_da_outra": 0.637,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_014320",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 3,
+   "de": "2016-07",
+   "ate": "2016-09",
+   "saldo": 23705728.0,
+   "emitidas_na_posicao": 508525506.0,
+   "emitidas_ref": "2015-12-31",
+   "tes_outra": 2526656.0,
+   "itr_seguinte_na_outra": 2526656.0,
+   "saldo_pct_da_outra": 11.853,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_014320",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "len": 1,
+   "de": "2016-06",
+   "ate": "2016-06",
+   "saldo": 2526656.0,
+   "emitidas_na_posicao": 505260684.0,
+   "emitidas_ref": "2015-12-31",
+   "tes_outra": 23705728.0,
+   "itr_seguinte_na_outra": 23705728.0,
+   "saldo_pct_da_outra": 6.43,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_014826",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 2,
+   "de": "2020-03",
+   "ate": "2020-04",
+   "saldo": 233000.0,
+   "emitidas_na_posicao": 168317000.0,
+   "emitidas_ref": "2019-12-31",
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 239000.0,
+   "saldo_pct_da_outra": 0.087,
+   "r3_nula": 1
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_017671",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 3,
+   "de": "2020-11",
+   "ate": "2021-01",
+   "saldo": 1000.0,
+   "emitidas_na_posicao": 1119341000.0,
+   "emitidas_ref": "2020-09-30",
+   "tes_outra": 2291000.0,
+   "itr_seguinte_na_outra": 2811000.0,
+   "saldo_pct_da_outra": 0.0,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_017892",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 9,
+   "de": "2016-08",
+   "ate": "2017-04",
+   "saldo": 4910996.0,
+   "emitidas_na_posicao": 211457072.0,
+   "emitidas_ref": "2015-12-08",
+   "tes_outra": 1227749.0,
+   "itr_seguinte_na_outra": 6139000.0,
+   "saldo_pct_da_outra": 0.737,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_018465",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 3,
+   "de": "2011-08",
+   "ate": "2011-10",
+   "saldo": 8295088.0,
+   "emitidas_na_posicao": 346664408.0,
+   "emitidas_ref": "2011-06-30",
+   "tes_outra": 8321556.0,
+   "itr_seguinte_na_outra": 8321556.0,
+   "saldo_pct_da_outra": 1.524,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_019100",
+   "especie": "PN",
+   "finalidade": "dezembro_formacao",
+   "len": 3,
+   "de": "2016-12",
+   "ate": "2018-12",
+   "saldo": 5433200.0,
+   "emitidas_na_posicao": 226042163.0,
+   "emitidas_ref": "2014-12-31",
+   "tes_outra": 68083.0,
+   "itr_seguinte_na_outra": 2204.0,
+   "saldo_pct_da_outra": 157.134,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_019100",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 49,
+   "de": "2016-05",
+   "ate": "2020-05",
+   "saldo": 5433200.0,
+   "emitidas_na_posicao": 226042163.0,
+   "emitidas_ref": "2014-12-31",
+   "tes_outra": 68083.0,
+   "itr_seguinte_na_outra": 2204.0,
+   "saldo_pct_da_outra": 194.178,
+   "r3_nula": 0
+  },
+  {
+   "extinta_depois_da_posicao": true,
+   "company_id": "BR_CVM_024112",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 3,
+   "de": "2026-02",
+   "ate": "2026-04",
+   "saldo": 194861.0,
+   "emitidas_na_posicao": 896039753.0,
+   "emitidas_ref": "2025-12-31",
+   "tes_outra": 0.0,
+   "itr_seguinte_na_outra": 88679000.0,
+   "saldo_pct_da_outra": 0.024,
+   "r3_nula": 0
+  }
+ ],
+ "mesmo_saldo": [
+  {
+   "company_id": "BR_CVM_024112",
+   "finalidade": "mensal",
+   "ano_mes": "2019-05",
+   "especie_na_lista": "ON",
+   "fre": "84607",
+   "ref": "2018-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 0.0,
+    "PN": 332980.0
+   },
+   "itr_anterior_ref": "2018-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 282980.0
+   }
+  },
+  {
+   "company_id": "BR_CVM_024112",
+   "finalidade": "mensal",
+   "ano_mes": "2019-06",
+   "especie_na_lista": "ON",
+   "fre": "84607",
+   "ref": "2018-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 0.0,
+    "PN": 332980.0
+   },
+   "itr_anterior_ref": "2018-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 282980.0
+   }
+  },
+  {
+   "company_id": "BR_CVM_024112",
+   "finalidade": "mensal",
+   "ano_mes": "2019-07",
+   "especie_na_lista": "ON",
+   "fre": "84607",
+   "ref": "2018-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 0.0,
+    "PN": 332980.0
+   },
+   "itr_anterior_ref": "2018-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 282980.0
+   }
+  },
+  {
+   "company_id": "BR_CVM_012653",
+   "finalidade": "mensal",
+   "ano_mes": "2014-05",
+   "especie_na_lista": "PN",
+   "fre": "38693",
+   "ref": "2013-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 30613500.0,
+    "PN": 0.0
+   },
+   "itr_anterior_ref": "2013-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 30113500.0
+   }
+  },
+  {
+   "company_id": "BR_CVM_012653",
+   "finalidade": "mensal",
+   "ano_mes": "2014-06",
+   "especie_na_lista": "PN",
+   "fre": "38693",
+   "ref": "2013-12-31",
+   "itr_dfp_mesma_data": {
+    "ON": 30613500.0,
+    "PN": 0.0
+   },
+   "itr_anterior_ref": "2013-09-30",
+   "itr_anterior": {
+    "ON": 0.0,
+    "PN": 30113500.0
+   }
+  }
+ ],
+ "fora_da_tesouraria_novas_contra_e5m": []
+}
