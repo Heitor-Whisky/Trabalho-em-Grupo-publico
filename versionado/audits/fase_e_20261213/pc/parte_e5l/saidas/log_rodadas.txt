@@ -34,3 +34,6 @@ rc=0 2026-12-19T22:43:31-03:00
 == e5l_evidencia_r3 2026-12-19T22:44:52-03:00
 rc=0 2026-12-19T22:44:54-03:00
 [conferir] fim: código 0, pico 0.3 GB (teto 4.0 GB), 0.8 s
+== e5l_sem_data_ordem 2026-12-19T22:47:09-03:00
+rc=0 2026-12-19T22:47:11-03:00
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
