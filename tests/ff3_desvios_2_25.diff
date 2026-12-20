@@ -704,7 +704,7 @@
 +        conv_c = E.ler_csv(__import__("comum").CONVERSOES_CURADAS, infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
 +            if __import__("comum").CONVERSOES_CURADAS.exists() else None
          acr = E.ler_dado("eventos_acrescimos_outro_papel")
-@@ -154,2 +155,35 @@
+@@ -154,2 +155,38 @@
          emit_rec = emit_d                     # reconciliação entre documentos consecutivos: estado final (diagnóstico)
 +        # fase E, E5i/E5j (TESOURARIA_POSICAO_MAIS_RECENTE): posições de tesouraria do FRE para leitura (e02), com a data desde a qual a causa é conhecida
 +        LEIT_T = {}
@@ -724,7 +724,7 @@
 +                LEIT_DOC[(c_, d_, r_)] = (min(ld_, v_[0]) if v_ else ld_, bool(v_ and v_[1]) or ca_ == CONTRA_)
 +        # revisão do PR 117 (A3, cartão de 20/12/2026 14:00 UTC, "Fora também antes, com a data"; N2): linhas com FRE desmentido já entregue e prova ainda não
 +        # entregue levam a data da prova e a marca de prova posterior; FRE que repete número já desmentido e é confirmado depois leva a marca de confirmação posterior
-+        DES_P, CONF_P, SOP = {}, {}, {}
++        DES_P, CONF_P, SOP, REF_EF = {}, {}, {}, {}
 +        if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +            for r_ in E.ler_dado("acoes_docs_fre_desmentido").iter_rows(named=True):
 +                if r_.get("data_pub") is not None and r_.get("data_prova") is not None and r_["data_pub"] < r_["data_prova"]:
@@ -736,11 +736,14 @@
 +                if r_["doc_id"] is not None:
 +                    h_[r_["corte"]].add(r_["doc_id"])
 +            SOP = {c_: (sorted(h_), [h_[k_] for k_ in sorted(h_)]) for c_, h_ in SOP.items()}
++            # N4 (prova _r19): referência efetiva de cada espécie do FRE desmentido (a da seleção da âncora: data do aumento no 17.1), da cadeia principal
++            for r_ in emit.filter(pl.col("tipo_doc") == "FRE").select("doc_id", "especie", "data_ref_efetiva", "data_ref").iter_rows(named=True):
++                REF_EF[(str(r_["doc_id"]), r_["especie"])] = r_["data_ref_efetiva"] or r_["data_ref"]
 +            for r_ in E.ler_dado("acoes_docs_fre_confirmado_depois").iter_rows(named=True):
 +                if r_.get("data_pub") is not None and r_.get("data_confirmacao") is not None:
 +                    CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"], str(r_["doc_id"])))
          if CONTEMP and usar_estados:
-@@ -857,2 +891,10 @@
+@@ -857,2 +894,10 @@
              row = {"company_id": cid, "E": ent, "ano_mes": am, "d": d, "a": a, "finalidade": fin}
 +            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +                row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = None, False
@@ -751,7 +754,7 @@
 +                row["tesouraria_data_prova_ON"] = row["tesouraria_data_prova_PN"] = None
 +                row["tesouraria_prova_posterior_ON"] = row["tesouraria_prova_posterior_PN"] = False
              Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
-@@ -913,2 +955,34 @@
+@@ -913,2 +958,34 @@
                                      row[f"tesouraria_origem_compatibilizada_{esp}"] = True
 +                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
 +                        # fase E, E5j/E5l: a posição escolhida está na lista de leitura desde antes da data de informação. Se o ITR/DFP da mesma data traz tesouraria que não está
@@ -786,7 +789,7 @@
 +                        if c_ is not None:
 +                            INFO[esp]["indeterminado"] = True
                      if anc["tipo"] == "SUCESSAO":
-@@ -961,2 +1035,11 @@
+@@ -961,2 +1038,11 @@
                          row[f"tesouraria_superada_desconsiderada_{esp}"] = True
 +            # fase E, E5m: espécie sem ação emitida com tesouraria positiva, convertida em outra depois da data da posição por conversão sem razão (a reclassificação acima
 +            # não levou o saldo): o saldo foi para a outra espécie em quantidade desconhecida; a outra espécie fica indeterminada, com a causa (002429, 014826)
@@ -798,32 +801,42 @@
 +                                                    for (v_, co_, cd_, k_, _q, _p) in em.cv):
 +                        CONV_SEM_RAZAO.add("ON" if esp == "PN" else "PN")
              # quantidades por espécie
-@@ -973,2 +1056,5 @@
+@@ -973,2 +1059,5 @@
                      est = "indeterminado"
 +                elif esp in CONV_SEM_RAZAO:
 +                    est = "indeterminado"
 +                    row[f"tesouraria_para_leitura_{esp}"] = "tesouraria_de_especie_convertida_sem_razao"
                  else:
-@@ -980,2 +1066,4 @@
+@@ -980,2 +1069,4 @@
                      e_tot = sum(Q[esp].values())
 +                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE and e_tot == 0 and TES.get(esp):
 +                        TES[esp] = {c: 0.0 for c in TES[esp]}      # fase E, E5l: espécie sem ação emitida: a tesouraria dela não entra (nem torna a espécie inconsistente)
                      t_tot = sum(TES[esp].values()) if TES.get(esp) else 0.0
-@@ -1133,2 +1221,19 @@
+@@ -1133,2 +1224,29 @@
              row.pop("circ_classes_PN", None)
 +            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
 +                # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
 +                # prova. Prova posterior: o FRE desmentido, entregue até a data de informação e com referência até a da linha, é um dos que só o registro da
-+                # principal tira no corte vigente (o registro do próprio corte não o tiraria: a saída depende da prova posterior) e a linha não tem âncora ou a
-+                # âncora de alguma espécie tem referência anterior à do FRE (sem a regra, o FRE, mais recente, tomaria o lugar dela). Confirmação posterior: a
++                # principal tira no corte vigente (o registro do próprio corte não o tiraria: a saída depende da prova posterior) e, em alguma espécie do FRE, a
++                # linha não tem âncora ou a âncora tem referência efetiva anterior à do FRE (sem a regra, o FRE, mais recente, tomaria o lugar dela). Confirmação posterior: a
 +                # âncora de alguma espécie é o próprio FRE confirmado depois
-+                refs_ = [row.get(f"ref_{e_}") for e_ in ("ON", "PN") if row.get(f"ref_{e_}") is not None]
 +                so_ = set()
 +                if ent in SOP:
 +                    k_ = bisect.bisect_right(SOP[ent][0], a) - 1
 +                    so_ = SOP[ent][1][k_] if k_ >= 0 else set()
-+                dp_ = [pv for (pb, pv, dd_, fr_) in DES_P.get(ent, []) if pb <= a < pv and dd_ in so_ and fr_ is not None and fr_ <= row["d"]
-+                       and (not refs_ or any(r_ < fr_ for r_ in refs_))]
++
++                def usado_(dd_):
++                    # espécie a espécie: sem âncora na espécie, ou âncora com referência efetiva anterior à do FRE na espécie (prova _r19: a data_ref do FRE é a
++                    # da entrega, e a seleção usa a referência efetiva, a data do aumento no 17.1)
++                    for e_ in ("ON", "PN"):
++                        rf_ = REF_EF.get((dd_, e_))
++                        if rf_ is None:
++                            continue
++                        ra_ = row.get(f"ref_efetiva_{e_}")
++                        if ra_ is None or ra_ < rf_:
++                            return True
++                    return False
++                dp_ = [pv for (pb, pv, dd_, fr_) in DES_P.get(ent, []) if pb <= a < pv and dd_ in so_ and fr_ is not None and fr_ <= row["d"] and usado_(dd_)]
 +                row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = (max(dp_) if dp_ else None), bool(dp_)
 +                docs_ = {str(row.get(f"doc_{e_}")) for e_ in ("ON", "PN") if row.get(f"doc_{e_}") is not None}
 +                dc_ = [cv for (pb, cv, dd_) in CONF_P.get(ent, []) if pb <= a < cv and dd_ in docs_]
