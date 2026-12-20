@@ -1,6 +1,6 @@
 # E5v: Magnesita 020842 em 12/2015, base da tesouraria contra base das emitidas
 
-Feito em 20/12/2026 no PC, só por leitura do código (master `d8533d7`, worktree `repo_e5u_d853`) e das tabelas da `_e5u` e da `_e5p`. Nenhuma cadeia foi rodada. Cada consulta esperou a trava pesada ficar livre, e nada foi baixado nem apagado.
+Feito em 20/12/2026 no PC, só por leitura do código (master `d8533d7`, worktree `repo_e5u_d853`) e das tabelas da `_e5u` e da `_e5p`. Nenhuma cadeia foi rodada, e nada foi baixado nem apagado. As medições sobre as tabelas rodaram por `marketdata conferir` com a trava livre. Algumas leituras curtas (grep em XML e um script de 0,04 GB) foram feitas enquanto a trava de outro tópico estava ocupada.
 
 ## 1. De onde vem a referência efetiva 15/01/2016 da tesouraria
 
@@ -10,7 +10,7 @@ O e02 decide a base de cada quantidade separadamente, quando há evento entre a 
 
 - Compara a quantidade com a do documento anterior, projetada até o balanço (`ln_pre`) e até a entrega (`ln_post`).
 - `pre_evento` só se `|ln_pre| < 0,01`; `pos_evento` só se `|ln_post| < 0,01`, e então a referência efetiva passa a ser a entrega. Se nenhuma das duas cabe, a base fica **`indeterminada`** e a referência continua sendo a do balanço.
-- Na DFP 53954, contra o ITR 51710: `ln_pre` = −0,0585 e `ln_post` = +1,551. Nenhuma cabe em 1%, então as emitidas ficam `indeterminada`, com referência em 31/12/2015 (base anterior ao grupamento).
+- Na DFP 53954, o comparador é o último documento com emitidas e referência anterior, publicado até a entrega: o FRE 52214 (referência 26/11/2015, 283.270.134 ON, a mesma quantidade do ITR 51710). Contra ele, `ln_pre` = −0,0585 e `ln_post` = +1,551. Nenhuma cabe em 1%, então as emitidas ficam `indeterminada`, com referência em 31/12/2015 (base anterior ao grupamento).
 
 **Tesouraria: `alinhar_base_tesouraria`** (chamada na linha 1781, decisão nas linhas 1328-1344)
 
@@ -18,9 +18,11 @@ O e02 decide a base de cada quantidade separadamente, quando há evento entre a 
 - As candidatas são a data do balanço e a data de cada evento entre o balanço e a entrega (linha 1339).
 - A regra escolhe a candidata de **menor `|ln|`, sem tolerância** (linha 1342: `melhor = min(lns, key=lambda z: abs(z[0]))`). A referência efetiva é a data dessa candidata (linhas 1343-1344).
 - Na DFP 53954, contra o ITR 51710 (15.508.800): `ln_pre` = ln(1.300.000 / 15.508.800) = −2,479 e `ln_pos` = ln(1.300.000 / 3.101.760) = −0,870. Ganha a de menor distância: `pos_evento`, com referência efetiva igual à data ex do grupamento, 15/01/2016.
-- A regra da tesouraria não tem a saída "indeterminada". Por isso uma queda real (o cancelamento, que é fluxo e não evento de razão) pode ser lida como grupamento.
+- A regra da tesouraria só tem a saída "indeterminada" quando não há documento anterior com tesouraria positiva (linhas 1346-1349, que herdam a base das emitidas). Quando há, ela sempre escolhe uma base. Por isso uma queda real (o cancelamento, que é fluxo e não evento de razão) pode ser lida como grupamento.
 
-**Por que as duas diferem no mesmo documento:** a regra das emitidas exige que uma das bases bata em 1% e, se nenhuma bate, mantém a base do balanço. A da tesouraria sempre escolhe a mais próxima. As duas olham o mesmo documento anterior, mas só a das emitidas pode recusar.
+**Por que as duas diferem no mesmo documento:** a regra das emitidas exige que uma das bases bata em 1% e, se nenhuma bate, mantém a base do balanço. A da tesouraria sempre escolhe a mais próxima. Os comparadores também são diferentes: o FRE 52214 para as emitidas e o ITR 51710 para a tesouraria. Só a regra das emitidas pode recusar uma base.
+
+**A escolha se propaga.** A linha 1337 projeta o comparador a partir da referência efetiva dele (`_ref_ef`). Com a DFP 53954 lida como `pos_evento`, os FRE seguintes com a mesma referência, 31/12/2015 (57747, 58035, 58850, 59982, 62077), também saem `pos_evento` (`ln` −0,84 contra +0,77).
 
 **É regra genérica.** Vale para qualquer ITR ou DFP com evento entre o balanço e a entrega e com tesouraria positiva. Contagem (`e5v_medir.py` e `e5v_refinar.py`):
 
@@ -28,7 +30,7 @@ O e02 decide a base de cada quantidade separadamente, quando há evento entre a 
 |---|---|---|
 | tesouraria > 0 com referência efetiva diferente da das emitidas | 19 posições | 18 posições |
 | dessas, com **base trocada** de fato (pré ou indeterminada contra pós) | **7 posições, 6 documentos, 6 companhias** | 6, 5, 5 |
-| linhas da capitalização cuja tesouraria vem desses documentos | **25** (3 de `dezembro_formacao`) | 19 (2) |
+| linhas da capitalização cuja tesouraria vem desses documentos | **22 linhas distintas** (25 blocos linha × espécie; 3 de `dezembro_formacao`) | 16 (19 blocos; 2) |
 | tesouraria > 0 com base escolhida sem caber em 1% em nenhuma candidata | 33 posições, 25 companhias | 32, 24 |
 
 As outras 12 posições com referência diferente têm `pos_evento` dos dois lados. Só a data difere: a entrega, para as emitidas, e a data do último evento até a entrega, para a tesouraria. A base é a mesma.
@@ -44,6 +46,13 @@ As 7 posições com base trocada na `_e5u` (`docs_base_trocada_e5u.csv`; as linh
 | 020745 ON | DFP 155268 | 31/12/2025 | 1.925.172 | pré | −0,098 / −0,215 | pós | 3 |
 | 020842 ON | DFP 53954 | 31/12/2015 | 1.300.000 | pós | −2,479 / −0,870 | indeterminada | 6 |
 | 025399 ON | ITR 142510 | 30/09/2024 | 57.112 | pós | −5,179 / −1,960 | pré | 4 |
+
+A coluna "linhas" conta blocos. Na 011592, os mesmos 3 meses aparecem na ON e na PN, então são 22 linhas distintas.
+
+**Fora da contagem acima:**
+
+- **Posições `FRE_tesouraria`.** A mesma regra decide a base delas. Na `_e5u` e na `_e5p` são 4.514 posições com tesouraria > 0 e base decidida, de 78 companhias. Delas, 691 saem `pos_evento` e 85 não cabem em 1% em nenhuma candidata. Nos FRE não há emitidas do mesmo documento para comparar, então elas não entram na tabela.
+- **Base `pre_evento_capa_defasada` das emitidas.** É uma base em que as emitidas mudam e a tesouraria não. Contei os ITR e as DFP com essa base: zero, nas duas pastas, porque a regra só vale nas execuções retrospectivas.
 
 Nas 7, a tesouraria foi decidida fora de 1% (algumas quase empatadas, como 004650 com 0,181 contra 0,174). A Magnesita só aparece na `_e5u`, porque a DFP 53954 entrou na E5u. Não li os documentos das outras 5 companhias.
 
@@ -61,7 +70,7 @@ O zip veio do RAD na E5t. O PDF completo veio truncado em 8 MiB, mas o texto das
 
 ### ITR 51710 (30/09/2015, v1)
 
-Só tenho no PC o XML de composição (`recuperacoes_v213/composicao/xml/51710`, `CodigoEscalaQuantidade` 0): 283.270.134 ON integralizadas e 15.508.800 em tesouraria. As notas desse ITR não estão no PC e não baixei nada. A nota da DFP fecha a conta: até 12/11/2015 o 3º programa chegou a 16.108.800 ações, 600.000 a mais que em 30/09, e todas foram canceladas.
+Só tenho no PC o XML de composição (`recuperacoes_v213/composicao/xml/51710`, `CodigoEscalaQuantidade` 0): 283.270.134 ON integralizadas e 15.508.800 em tesouraria. As notas desse ITR não estão no PC. Ler essas notas exige baixar o ITR do RAD, o que depende do OK do pesquisador, então essa parte do item 2 ficou aberta. A nota da DFP fecha a conta: até 12/11/2015 o 3º programa chegou a 16.108.800 ações, 600.000 a mais que em 30/09, e todas foram canceladas.
 
 ### Doc 57747 (FRE 2016, v3, entregue em 17/06/2016)
 
@@ -82,7 +91,7 @@ Lido dos trechos do RAD guardados em `C:/motor_execucoes/fre_versoes_rad_2026120
 
 - **Com os números como os documentos dizem** (emitidas 267.161.334 e tesouraria 1.300.000, ambas antes do grupamento), dezembro de 2015 daria (267.161.334 − 1.300.000) × 2,90 = R$ 770.997.868,6. A cadeia dá R$ 755.917.868, com a tesouraria levada para 6.500.000,2.
 - **De 2016-03 em diante**, a tesouraria na base nova seria 260.000, e não 1.300.000.
-- **A regra genérica**, menor distância sem tolerância, afeta 7 posições em 6 companhias e 25 linhas da `_e5u`. As opções são regras iguais para todas as companhias, por exemplo:
+- **A regra genérica**, menor distância sem tolerância, afeta 7 posições ITR/DFP em 6 companhias e 22 linhas da `_e5u`, além do que ela decide nos FRE. As opções são regras iguais para todas as companhias, por exemplo:
   - (a) exigir 1% também na tesouraria e, fora disso, herdar a base das emitidas ou marcar como indeterminada;
   - (b) considerar os fluxos (cancelamentos e recompras do FRE ou das notas) antes de comparar.
 
