@@ -595,7 +595,7 @@ def _e02_pacote(tmp_path, monkeypatch, regras):
 def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,
     que repete a antiga, fica fora com a data da prova; os outros casos não mudam."""
-    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"FRE_DESMENTIDO_PELO_SEGUINTE": True})
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"FRE_DESMENTIDO_PELO_SEGUINTE": True, "FRE_SO_O_AUMENTO": True})
     D = date.fromisoformat
     kd = ["company_id", "tipo_doc", "doc_id", "versao"]
     linhas = []
@@ -679,12 +679,17 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("V", "ITR", "v1", "2021-11-10", 1000.0, ref="2021-09-30")
     doc("V", "FRE", "v2", "2022-01-31", 1300.0, aprov="2022-01-15")
     doc("V", "ITR", "v3", "2022-05-10", 1000.0, ref="2022-03-31")
+    # cartão de 20/12/2026 16:55 UTC ("Fora, com a data da prova"): o FRE informa só o aumento (020362: 54 mi; anterior 87,8; seguinte 141,8);
+    # o fluxo é registrado depois (entrega 15/09/2020), e a data da prova é a mais tardia
+    doc("W", "ITR", "w1", "2019-11-10", 87.8, ref="2019-09-30")
+    doc("W", "FRE", "w2", "2020-05-31", 54.0, aprov="2020-01-31")
+    doc("W", "ITR", "w3", "2020-08-10", 141.8, ref="2020-06-30")
     emit = pl.DataFrame(linhas)
     ev = pl.DataFrame({"company_id": ["S", "T"], "especie": ["ON", "ON"], "data_ex": [D("2020-01-20"), D("2019-12-01")], "razao": [1.04, 1 / 15]})
-    pac._FLUXOS_D42 = {("V", "ON"): [(D("2022-02-20"), D("2022-05-20"), -300.0)]}
+    pac._FLUXOS_D42 = {("V", "ON"): [(D("2022-02-20"), D("2022-05-20"), -300.0)], ("W", "ON"): [(D("2020-01-31"), D("2020-09-15"), 54.0)]}
     tes = pl.DataFrame({"company_id": ["U"], "tipo_doc": ["ITR"], "doc_id": ["u3"], "versao": [1], "especie": ["ON"], "tesouraria": [53.4]})
     fora = pac.fre_desmentidos(emit, kd, ev, tes)
-    assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2", "t4"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
+    assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2", "t4", "w2"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
     reg = {x["doc_id"]: x for x in pac._DESMENTIDOS_D225}
     assert (reg["p3"]["causa"], reg["p3"]["anterior_doc_id"], reg["p3"]["prova_doc_id"]) == ("desmentido_pelo_itr_dfp_seguinte", "p1", "p4")
     assert (reg["q4"]["causa"], reg["q4"]["anterior_doc_id"], reg["q4"]["prova_doc_id"], reg["q4"]["data_prova"]) == ("repete_fre_ja_desmentido", "q1", "q3", D("2020-05-10"))
@@ -693,6 +698,7 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     assert sorted(conf) == ["r4", "v2"]
     assert (conf["r4"]["confirmacao_doc_id"], conf["r4"]["data_confirmacao"]) == ("r5", D("2021-05-10"))
     assert (conf["v2"]["confirmacao_doc_id"], conf["v2"]["data_confirmacao"], conf["v2"]["motivo"]) == ("v3", D("2022-05-20"), "prova_com_fluxos_posteriores")
+    assert (reg["w2"]["causa"], reg["w2"]["anterior_doc_id"], reg["w2"]["prova_doc_id"], reg["w2"]["data_prova"]) == ("fre_informa_so_o_aumento", "w1", "w3", D("2020-09-15"))
     r, r2 = reg["a2"], reg["h2"]
     assert (r["doc_id"], r["anterior_doc_id"], r["prova_doc_id"], r["data_prova"]) == ("a2", "a1", "a3", D("2020-05-10"))
     assert (r2["doc_id"], r2["anterior_doc_id"], r2["prova_doc_id"], r2["data_autorizacao_17_1"]) == ("h2", "h1", "h4", D("2020-01-15"))
