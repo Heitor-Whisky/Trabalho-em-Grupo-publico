@@ -1,0 +1,31 @@
+
+### acoes_docs_tesouraria
+shape: (5, 13)
+| especie | tipo_doc       | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | base_tesouraria             | origem_base_tesouraria            | data_ref_efetiva | ln_tes_base_pre | ln_tes_base_pos |
+| ---     | ---            | ---    | ---    | ---        | ---        | ---        | ---                    | ---                         | ---                               | ---              | ---             | ---             |
+| str     | str            | str    | i64    | date       | date       | f64        | bool                   | str                         | str                               | date             | f64             | f64             |
+|---------|----------------|--------|--------|------------|------------|------------|------------------------|-----------------------------|-----------------------------------|------------------|-----------------|-----------------|
+| ON      | ITR            | 51710  | 1      | 2015-09-30 | 2015-11-12 | 1.55088e7  | false                  | sem_evento_no_intervalo     | n.a.                              | 2015-09-30       | null            | null            |
+| ON      | DFP            | 53954  | 1      | 2015-12-31 | 2016-03-09 | 1.3e6      | false                  | pos_evento                  | documento_anterior                | 2016-01-15       | -2.479043       | -0.869605       |
+| ON      | FRE_tesouraria | 57747  | 3      | 2013-12-31 | 2016-06-17 | 1.7732e6   | false                  | pre_evento                  | entrega_anterior_da_mesma_refe... | 2013-12-31       | 0.0             | 1.609438        |
+| ON      | FRE_tesouraria | 57747  | 3      | 2014-12-31 | 2016-06-17 | 0.0        | false                  | irrelevante_tesouraria_zero | n.a.                              | 2014-12-31       | null            | null            |
+| ON      | FRE_tesouraria | 57747  | 3      | 2015-12-31 | 2016-06-17 | 2.8044e6   | false                  | pos_evento                  | entrega_anterior_da_mesma_refe... | 2016-01-15       | -0.840613       | 0.768825        |
+
+### acoes_docs_emitidas
+shape: (3, 12)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas     | escala_corrigida_x1000 | data_ref_efetiva | base_do_documento       | ano_fre | tipo_capital          |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---          | ---                    | ---              | ---                     | ---     | ---                   |
+| str     | str      | str    | i64    | date       | date       | f64          | bool                   | date             | str                     | i32     | str                   |
+|---------|----------|--------|--------|------------|------------|--------------|------------------------|------------------|-------------------------|---------|-----------------------|
+| ON      | ITR      | 51710  | 1      | 2015-09-30 | 2015-11-12 | 2.83270134e8 | false                  | 2015-09-30       | sem_evento_no_intervalo | null    | null                  |
+| ON      | DFP      | 53954  | 1      | 2015-12-31 | 2016-03-09 | 2.67161334e8 | false                  | 2015-12-31       | indeterminada           | null    | null                  |
+| ON      | FRE      | 57747  | 3      | 2016-06-17 | 2016-06-17 | 5.2311025e7  | false                  | 2016-06-17       | sem_evento_no_intervalo | 2016    | Capital Integralizado |
+57747 aparece em acoes_docs_emitidas.parquet 2
+57747 aparece em acoes_docs_emitidas_temporal.parquet 2
+57747 aparece em acoes_docs_tesouraria.parquet 3
+57747 aparece em acoes_docs_tesouraria_fre_para_leitura.parquet 1
+57747 aparece em acoes_docs_tesouraria_temporal.parquet 3
+57747 aparece em cadeia_entradas_fre.parquet 2
+57747 aparece em cadeia_entradas_tesouraria_fre.parquet 3
+57747 aparece em fre_indice_versoes.parquet 1
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s

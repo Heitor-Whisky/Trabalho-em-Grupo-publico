@@ -1,0 +1,46 @@
+
+### e5p documentos ITR/DFP com evento no intervalo, por base da tesouraria x base das emitidas
+   {'base_tesouraria': 'irrelevante_tesouraria_zero', 'base_do_documento': 'pre_evento', 'len': 81, 'cias': 41}
+   {'base_tesouraria': 'pre_evento', 'base_do_documento': 'pre_evento', 'len': 49, 'cias': 33}
+   {'base_tesouraria': 'irrelevante_tesouraria_zero', 'base_do_documento': 'pos_evento', 'len': 19, 'cias': 12}
+   {'base_tesouraria': 'pos_evento', 'base_do_documento': 'pos_evento', 'len': 13, 'cias': 9}
+   {'base_tesouraria': 'pre_evento', 'base_do_documento': 'indeterminada', 'len': 8, 'cias': 5}
+   {'base_tesouraria': 'irrelevante_tesouraria_zero', 'base_do_documento': 'indeterminada', 'len': 6, 'cias': 5}
+   {'base_tesouraria': 'pos_evento', 'base_do_documento': 'pre_evento', 'len': 4, 'cias': 3}
+   {'base_tesouraria': 'pre_evento', 'base_do_documento': 'pos_evento', 'len': 1, 'cias': 1}
+   {'base_tesouraria': 'pos_evento', 'base_do_documento': 'indeterminada', 'len': 1, 'cias': 1}
+
+### e5p tesouraria > 0 com referência efetiva diferente da das emitidas do mesmo documento
+   {'posicoes': 18, 'documentos': 16, 'cias': 11, 'tes_decidida_fora_de_1pct': 10}
+
+### e5p por combinação
+   {'base_tesouraria': 'pos_evento', 'base_do_documento': 'pos_evento', 'tes_fora_de_1pct': False, 'len': 8, 'cias': 6}
+   {'base_tesouraria': 'pos_evento', 'base_do_documento': 'pos_evento', 'tes_fora_de_1pct': True, 'len': 4, 'cias': 3}
+   {'base_tesouraria': 'pos_evento', 'base_do_documento': 'pre_evento', 'tes_fora_de_1pct': True, 'len': 4, 'cias': 3}
+   {'base_tesouraria': 'pos_evento', 'base_do_documento': 'indeterminada', 'tes_fora_de_1pct': True, 'len': 1, 'cias': 1}
+   {'base_tesouraria': 'pre_evento', 'base_do_documento': 'pos_evento', 'tes_fora_de_1pct': True, 'len': 1, 'cias': 1}
+
+### e5p tesouraria > 0 com base escolhida por menor distância sem caber em 1% (pre e pos)
+   {'posicoes': 32, 'cias': 24}
+
+### e5p linhas da capitalização cuja tesouraria vem desses documentos
+   {'especie': 'ON', 'finalidade': 'dezembro_formacao', 'mesmo_doc': False, 'len': 3, 'com_valor': 3, 'cias': 3}
+   {'especie': 'ON', 'finalidade': 'mensal', 'mesmo_doc': False, 'len': 19, 'com_valor': 19, 'cias': 7}
+   {'especie': 'ON', 'finalidade': 'mensal', 'mesmo_doc': True, 'len': 14, 'com_valor': 14, 'cias': 7}
+   {'especie': 'PN', 'finalidade': 'dezembro_formacao', 'mesmo_doc': True, 'len': 1, 'com_valor': 1, 'cias': 1}
+   {'especie': 'PN', 'finalidade': 'mensal', 'mesmo_doc': False, 'len': 10, 'com_valor': 10, 'cias': 3}
+   {'especie': 'PN', 'finalidade': 'mensal', 'mesmo_doc': True, 'len': 1, 'com_valor': 1, 'cias': 1}
+
+### e5p por companhia
+   {'company_id': 'BR_CVM_011592', 'len': 10, 'docs': '136842 44923', 'de': '2015-03', 'ate': '2024-07'}
+   {'company_id': 'BR_CVM_022470', 'len': 7, 'docs': '51427 98133', 'de': '2015-11', 'ate': '2021-02'}
+   {'company_id': 'BR_CVM_020745', 'len': 5, 'docs': '112563 155268', 'de': '2022-03', 'ate': '2026-04'}
+   {'company_id': 'BR_CVM_025399', 'len': 4, 'docs': '142510', 'de': '2024-11', 'ate': '2025-02'}
+   {'company_id': 'BR_CVM_025658', 'len': 4, 'docs': '149371', 'de': '2025-06', 'ate': '2025-09'}
+   {'company_id': 'BR_CVM_004650', 'len': 4, 'docs': '7087', 'de': '2010-12', 'ate': '2011-07'}
+   {'company_id': 'BR_CVM_021180', 'len': 3, 'docs': '124791', 'de': '2022-12', 'ate': '2023-04'}
+   {'company_id': 'BR_CVM_026077', 'len': 3, 'docs': '141184', 'de': '2024-08', 'ate': '2024-10'}
+   {'company_id': 'BR_CVM_002453', 'len': 3, 'docs': '104325', 'de': '2021-05', 'ate': '2021-07'}
+   {'company_id': 'BR_CVM_024627', 'len': 3, 'docs': '155446 157378', 'de': '2025-12', 'ate': '2026-04'}
+   {'company_id': 'BR_CVM_017671', 'len': 2, 'docs': '147383', 'de': '2025-05', 'ate': '2025-06'}
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.4 s
