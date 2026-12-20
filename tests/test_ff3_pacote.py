@@ -643,14 +643,33 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("N", "FRE", "n2", "2020-05-31", 150.0, aprov="2020-01-15")
     doc("N", "ITR", "n3", "2020-06-10", 150.0, ref="2020-03-31")
     doc("N", "ITR", "n4", "2020-08-10", 100.0, ref="2020-06-30")
+    # revisão (A1): a reapresentação do FRE errado, antes do ITR/DFP, não compara com a primeira versão: as duas saem
+    doc("P", "ITR", "p1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("P", "FRE", "p2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("P", "FRE", "p3", "2020-02-20", 150.0, aprov="2020-01-15")
+    doc("P", "ITR", "p4", "2020-05-10", 100.0, ref="2020-03-31")
+    # revisão (A2): o FRE seguinte repete, com a mesma aprovação, o número já desmentido: fora desde a entrega, com a prova do anterior;
+    # o que o ITR/DFP seguinte confirma fica
+    doc("Q", "ITR", "q1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("Q", "FRE", "q2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("Q", "ITR", "q3", "2020-05-10", 100.0, ref="2020-03-31")
+    doc("Q", "FRE", "q4", "2021-01-31", 150.0, aprov="2020-01-15")     # sem ITR/DFP seguinte: sai pela prova do q2
+    doc("R", "ITR", "r1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("R", "FRE", "r2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("R", "ITR", "r3", "2020-05-10", 100.0, ref="2020-03-31")
+    doc("R", "FRE", "r4", "2021-01-31", 150.0, aprov="2020-01-15")
+    doc("R", "ITR", "r5", "2021-05-10", 150.0, ref="2021-03-31")     # confirma o r4: fica
     # diferença de uma espécie pequena perto do total de ações não é mudança (Vale: 12 PN)
     doc("M", "ITR", "m1", "2019-11-10", 5e9, 12.0)
     doc("M", "FRE", "m2", "2020-01-31", 5e9, 0.0)
     doc("M", "ITR", "m3", "2020-05-10", 5e9, 12.0)
     emit = pl.DataFrame(linhas)
     fora = pac.fre_desmentidos(emit, kd)
-    assert sorted(set(fora["doc_id"])) == ["a2", "h2"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
-    r, r2 = sorted(pac._DESMENTIDOS_D225, key=lambda x: x["doc_id"])
+    assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
+    reg = {x["doc_id"]: x for x in pac._DESMENTIDOS_D225}
+    assert (reg["p3"]["causa"], reg["p3"]["anterior_doc_id"], reg["p3"]["prova_doc_id"]) == ("desmentido_pelo_itr_dfp_seguinte", "p1", "p4")
+    assert (reg["q4"]["causa"], reg["q4"]["anterior_doc_id"], reg["q4"]["prova_doc_id"], reg["q4"]["data_prova"]) == ("repete_fre_ja_desmentido", "q1", "q3", D("2020-05-10"))
+    r, r2 = reg["a2"], reg["h2"]
     assert (r["doc_id"], r["anterior_doc_id"], r["prova_doc_id"], r["data_prova"]) == ("a2", "a1", "a3", D("2020-05-10"))
     assert (r2["doc_id"], r2["anterior_doc_id"], r2["prova_doc_id"], r2["data_autorizacao_17_1"]) == ("h2", "h1", "h4", D("2020-01-15"))
 

@@ -1756,14 +1756,17 @@ def fre_desmentidos(emit, kd):
     reg, fora = [], []
     for (cid,), g in doc.sort("company_id", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao").group_by(["company_id"], maintain_order=True):
         ds = g.to_dicts()
+        des_cia = []                                   # desmentidos já registrados na companhia: (FRE, prova)
         for i, f in enumerate(ds):
             if f["tipo_doc"] != "FRE":
                 continue
-            ant = [y for y in ds[:i] if y["data_pub"] < f["data_pub"]]
             # 2ª prova do PR 117: só prova o ITR/DFP cuja data de referência não é anterior à aprovação do capital no quadro 17.1 do FRE (balanço anterior
             # não podia trazer a mudança); FRE sem data de aprovação não tem prova possível e fica
             if f["_aprov"] is None:
                 continue
+            # revisão do PR 117 (A1): o documento anterior não é outra versão do mesmo FRE (FRE com a mesma aprovação e a mesma quantidade); senão a
+            # reapresentação do FRE errado compara com a primeira versão e escapa
+            ant = [y for y in ds[:i] if y["data_pub"] < f["data_pub"] and not (y["tipo_doc"] == "FRE" and y["_aprov"] == f["_aprov"] and igual(y, f))]
             # 3ª prova do PR 117: e com data de referência igual ou posterior à entrega do FRE (balanço entre a aprovação e a entrega trocou quantidade certa
             # por errada em 21 linhas: a emissão aprovada pode ainda não estar homologada na data do balanço)
             seg_ap = [z for z in ds[i + 1:] if z["tipo_doc"] in ("ITR", "DFP") and f["data_pub"] < z["data_pub"] <= f["data_pub"] + td(days=200)
@@ -1772,13 +1775,25 @@ def fre_desmentidos(emit, kd):
             # 4ª prova do PR 117: a referência na entrega só é exigida para desmentir; balanço entre a aprovação e a entrega que repete o FRE confirma
             if any(igual(z, f, k) for z in seg_ap if z["data_ref"] < f["data_pub"] for k in (1.0, 1000.0, 0.001)):
                 continue
-            if not ant or not seg:
+            p_ = ant[-1] if ant else None
+            n_ = seg[0] if seg else None
+            causa = None
+            if p_ is not None and n_ is not None and not igual(f, p_) and igual(n_, p_) and not any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001)):
+                causa = "desmentido_pelo_itr_dfp_seguinte"
+            elif not (n_ is not None and any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001))):
+                # revisão do PR 117 (A2): o FRE que repete, com a mesma aprovação, a quantidade de um FRE da companhia já desmentido por prova entregue antes
+                # dele fica fora desde a entrega, com a prova do anterior (020362: cada FRE novo traz de novo 54 mi); volta se o ITR/DFP seguinte o confirmar
+                ja = [(g_, pr_) for (g_, pr_) in des_cia if g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"]]
+                if ja:
+                    g_, n_ = ja[-1]
+                    p_ = {"tipo_doc": g_["_ant_tipo"], "doc_id": g_["_ant_doc"], "data_pub": g_["_ant_pub"], "ON": g_["_ant_ON"], "PN": g_["_ant_PN"]}
+                    causa = "repete_fre_ja_desmentido"
+            if causa is None:
                 continue
-            p_, n_ = ant[-1], seg[0]
-            if igual(f, p_) or not igual(n_, p_) or any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001)):
-                continue
+            f = {**f, "_ant_tipo": p_["tipo_doc"], "_ant_doc": p_["doc_id"], "_ant_pub": p_["data_pub"], "_ant_ON": p_["ON"], "_ant_PN": p_["PN"]}
+            des_cia.append((f, n_))
             fora.append({k: f[k] for k in kd})
-            reg.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "data_autorizacao_17_1": f["_aprov"], "ON": f["ON"], "PN": f["PN"],
+            reg.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "data_autorizacao_17_1": f["_aprov"], "ON": f["ON"], "PN": f["PN"], "causa": causa,
                         "anterior_tipo": p_["tipo_doc"], "anterior_doc_id": str(p_["doc_id"]), "anterior_data_pub": p_["data_pub"], "anterior_ON": p_["ON"], "anterior_PN": p_["PN"],
                         "prova_tipo": n_["tipo_doc"], "prova_doc_id": str(n_["doc_id"]), "data_prova": n_["data_pub"], "prova_ON": n_["ON"], "prova_PN": n_["PN"]})
     _DESMENTIDOS_D225 = reg
