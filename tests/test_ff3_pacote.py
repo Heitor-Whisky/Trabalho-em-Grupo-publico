@@ -579,6 +579,183 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
     assert d9["decisao"].startswith("incluido") and d9["confirmacao_data"] == D("2019-12-01") and d9["confirmacao_posterior"] is False
 
 
+def _e02_pacote(tmp_path, monkeypatch, regras):
+    """O e02 do pacote com o comum do mundo sintético e as regras dadas."""
+    import importlib.util
+    c = load(_mundo(tmp_path))
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos() | {"regras": regras}))
+    monkeypatch.syspath_prepend(str(PASTA / "etapas"))
+    spec = importlib.util.spec_from_file_location("comum", PASTA / "etapas" / "comum.py")
+    comum = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "comum", comum)
+    spec.loader.exec_module(comum)
+    return _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
+
+
+def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
+    """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,
+    que repete a antiga, fica fora com a data da prova; os outros casos não mudam."""
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"FRE_DESMENTIDO_PELO_SEGUINTE": True})
+    D = date.fromisoformat
+    kd = ["company_id", "tipo_doc", "doc_id", "versao"]
+    linhas = []
+
+    def doc(cid, tipo, did, pub, on, pn=0.0, ref=None, aprov="2019-12-31"):
+        for e_, q_ in (("ON", on), ("PN", pn)):
+            linhas.append({"company_id": cid, "tipo_doc": tipo, "doc_id": did, "versao": 1, "especie": e_, "data_pub": D(pub), "data_ref": D(ref or pub), "emitidas": q_,
+                           "data_autorizacao_17_1": D(aprov) if tipo == "FRE" and aprov else None})
+    doc("A", "ITR", "a1", "2019-11-10", 100.0, 50.0)
+    doc("A", "FRE", "a2", "2020-01-31", 150.0, 50.0)
+    doc("A", "ITR", "a3", "2020-05-10", 100.0, 50.0)      # desmente: repete a antiga em todas as espécies
+    doc("B", "ITR", "b1", "2019-11-10", 100.0)
+    doc("B", "FRE", "b2", "2020-01-31", 150.0)
+    doc("B", "ITR", "b3", "2020-05-10", 150.0)            # repete o FRE: fica
+    doc("C", "ITR", "c1", "2019-11-10", 100.0)
+    doc("C", "FRE", "c2", "2020-01-31", 150.0)
+    doc("C", "ITR", "c3", "2020-09-30", 100.0)            # o primeiro ITR/DFP passa de 200 dias: fica
+    doc("D", "ITR", "d1", "2019-11-10", 100.0)
+    doc("D", "FRE", "d2", "2020-01-31", 150.0)
+    doc("D", "ITR", "d3", "2020-05-10", 120.0)            # nenhum dos dois: fica
+    doc("E", "ITR", "e1", "2019-11-10", 150000.0)
+    doc("E", "FRE", "e2", "2020-01-31", 150.0)
+    doc("E", "ITR", "e3", "2020-05-10", 150000.0)         # bate com o FRE em escala de mil (N1): não desmente
+    doc("F", "ITR", "f1", "2019-11-10", 100.0)
+    doc("F", "FRE", "f2", "2020-01-31", 100.0)
+    doc("F", "ITR", "f3", "2020-05-10", 100.0)            # o FRE não muda a quantidade: fica
+    # 2ª prova do PR 117: balanço de referência anterior à aprovação do capital no FRE não prova; o primeiro posterior decide
+    doc("G", "ITR", "g1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("G", "FRE", "g2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("G", "DFP", "g3", "2020-03-20", 100.0, ref="2019-12-31")     # referência antes da aprovação: não prova
+    doc("G", "ITR", "g4", "2020-05-10", 150.0, ref="2020-03-31")     # o primeiro que podia trazer o aumento confirma: fica
+    doc("H", "ITR", "h1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("H", "FRE", "h2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("H", "DFP", "h3", "2020-03-20", 150.0, ref="2019-12-31")
+    doc("H", "ITR", "h4", "2020-05-10", 100.0, ref="2020-03-31")     # o primeiro posterior à aprovação desmente: sai, provado por h4
+    doc("I", "ITR", "i1", "2019-11-10", 100.0)
+    doc("I", "FRE", "i2", "2020-01-31", 150.0, aprov=None)           # sem data de aprovação: sem prova possível, fica
+    doc("I", "ITR", "i3", "2020-05-10", 100.0)
+    # 3ª prova do PR 117: balanço de referência entre a aprovação e a entrega do FRE não prova
+    doc("L", "ITR", "l1", "2019-08-10", 100.0, ref="2019-06-30")
+    doc("L", "FRE", "l2", "2020-05-31", 150.0, aprov="2020-01-15")
+    doc("L", "ITR", "l3", "2020-08-10", 100.0, ref="2020-03-31")     # referência antes da entrega: não prova, fica
+    # 4ª prova: balanço entre a aprovação e a entrega que repete o FRE confirma, mesmo que o seguinte à entrega repita o anterior (011312/106730)
+    doc("N", "ITR", "n1", "2019-08-10", 100.0, ref="2019-06-30")
+    doc("N", "FRE", "n2", "2020-05-31", 150.0, aprov="2020-01-15")
+    doc("N", "ITR", "n3", "2020-06-10", 150.0, ref="2020-03-31")
+    doc("N", "ITR", "n4", "2020-08-10", 100.0, ref="2020-06-30")
+    # revisão (A1): a reapresentação do FRE errado, antes do ITR/DFP, não compara com a primeira versão: as duas saem
+    doc("P", "ITR", "p1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("P", "FRE", "p2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("P", "FRE", "p3", "2020-02-20", 150.0, aprov="2020-01-15")
+    doc("P", "ITR", "p4", "2020-05-10", 100.0, ref="2020-03-31")
+    # revisão (A2): o FRE seguinte repete, com a mesma aprovação, o número já desmentido: fora desde a entrega, com a prova do anterior;
+    # o que o ITR/DFP seguinte confirma fica
+    doc("Q", "ITR", "q1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("Q", "FRE", "q2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("Q", "ITR", "q3", "2020-05-10", 100.0, ref="2020-03-31")
+    doc("Q", "FRE", "q4", "2021-01-31", 150.0, aprov="2020-01-15")     # sem ITR/DFP seguinte: sai pela prova do q2
+    doc("R", "ITR", "r1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("R", "FRE", "r2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("R", "ITR", "r3", "2020-05-10", 100.0, ref="2020-03-31")
+    doc("R", "FRE", "r4", "2021-01-31", 150.0, aprov="2020-01-15")
+    doc("R", "ITR", "r5", "2021-05-10", 150.0, ref="2021-03-31")     # confirma o r4: fica
+    # revisão (M2): evento de ações entre o anterior e a prova: sem ajuste não se compara, o FRE fica (021490)
+    doc("S", "ITR", "s1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("S", "FRE", "s2", "2020-01-31", 104.0, aprov="2020-01-15")
+    doc("S", "ITR", "s3", "2020-05-10", 100.0, ref="2020-03-31")
+    # 5ª prova: balanço que informa as ações sem a tesouraria (balanço + tesouraria própria = FRE) confirma o FRE (021350)
+    doc("U", "ITR", "u1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("U", "FRE", "u2", "2020-01-31", 153.4, aprov="2020-01-15")
+    doc("U", "ITR", "u3", "2020-05-10", 100.0, ref="2020-03-31")    # 100 + tesouraria 53,4 = 153,4
+    # evento que não explica o FRE não impede (025658: FRE com o número de antes do grupamento de 15 para 1)
+    doc("T", "ITR", "t1", "2019-11-10", 1500.0, ref="2019-09-30")
+    doc("T", "FRE", "t4", "2020-01-31", 1600.0, aprov="2020-01-15")   # 1500 / 15 = 100: o grupamento não explica o FRE
+    doc("T", "ITR", "t5", "2020-05-10", 1500.0, ref="2020-03-31")
+    # diferença de uma espécie pequena perto do total de ações não é mudança (Vale: 12 PN)
+    doc("M", "ITR", "m1", "2019-11-10", 5e9, 12.0)
+    doc("M", "FRE", "m2", "2020-01-31", 5e9, 0.0)
+    doc("M", "ITR", "m3", "2020-05-10", 5e9, 12.0)
+    # prova _r14 (d): a prova bate com o FRE somados os fluxos posteriores à entrega (020990): não desmente, confirmado depois
+    doc("V", "ITR", "v1", "2021-11-10", 1000.0, ref="2021-09-30")
+    doc("V", "FRE", "v2", "2022-01-31", 1300.0, aprov="2022-01-15")
+    doc("V", "ITR", "v3", "2022-05-10", 1000.0, ref="2022-03-31")
+    emit = pl.DataFrame(linhas)
+    ev = pl.DataFrame({"company_id": ["S", "T"], "especie": ["ON", "ON"], "data_ex": [D("2020-01-20"), D("2019-12-01")], "razao": [1.04, 1 / 15]})
+    pac._FLUXOS_D42 = {("V", "ON"): [(D("2022-02-20"), D("2022-05-20"), -300.0)]}
+    tes = pl.DataFrame({"company_id": ["U"], "tipo_doc": ["ITR"], "doc_id": ["u3"], "versao": [1], "especie": ["ON"], "tesouraria": [53.4]})
+    fora = pac.fre_desmentidos(emit, kd, ev, tes)
+    assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2", "t4"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
+    reg = {x["doc_id"]: x for x in pac._DESMENTIDOS_D225}
+    assert (reg["p3"]["causa"], reg["p3"]["anterior_doc_id"], reg["p3"]["prova_doc_id"]) == ("desmentido_pelo_itr_dfp_seguinte", "p1", "p4")
+    assert (reg["q4"]["causa"], reg["q4"]["anterior_doc_id"], reg["q4"]["prova_doc_id"], reg["q4"]["data_prova"]) == ("repete_fre_ja_desmentido", "q1", "q3", D("2020-05-10"))
+    # N2: o r4 repete o número já desmentido, mas o ITR/DFP seguinte confirma: vale desde a entrega, registrado com a data da confirmação
+    conf = {x["doc_id"]: x for x in pac._CONFIRMADOS_D225}
+    assert sorted(conf) == ["r4", "v2"]
+    assert (conf["r4"]["confirmacao_doc_id"], conf["r4"]["data_confirmacao"]) == ("r5", D("2021-05-10"))
+    assert (conf["v2"]["confirmacao_doc_id"], conf["v2"]["data_confirmacao"], conf["v2"]["motivo"]) == ("v3", D("2022-05-20"), "prova_com_fluxos_posteriores")
+    r, r2 = reg["a2"], reg["h2"]
+    assert (r["doc_id"], r["anterior_doc_id"], r["prova_doc_id"], r["data_prova"]) == ("a2", "a1", "a3", D("2020-05-10"))
+    assert (r2["doc_id"], r2["anterior_doc_id"], r2["prova_doc_id"], r2["data_autorizacao_17_1"]) == ("h2", "h1", "h4", D("2020-01-15"))
+
+
+def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
+    """Cartão de 20/12/2026 ("Não subtrair"): FRE cujo quadro 17.1, aprovado antes de um aumento registrado até a entrega, repete a quantidade do documento
+    anterior vale na véspera do aumento (o motor não desconta na projeção para trás um aumento que o quadro não inclui). Com a chave desligada, nada muda."""
+    D = date.fromisoformat
+    for ligada in (True, False):
+        pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"QUADRO_ANTES_DO_FLUXO": ligada})
+        pac._FLUXOS_D42 = {("G", "ON"): [(D("2020-01-31"), D("2020-01-31"), 54e6)], ("H", "ON"): [(D("2020-01-31"), D("2020-01-31"), 54e6)],
+                           # 002437: o mesmo aumento datado pela emissão num FRE e pela deliberação noutro (a projeção usa a mais antiga)
+                           ("J", "ON"): [(D("2020-01-20"), D("2020-01-31"), 182e6), (D("2019-11-20"), D("2020-01-31"), 182e6)],
+                           # 014915: redução que zera a quantidade não move a referência
+                           ("K", "ON"): [(D("2020-01-20"), D("2020-01-31"), -87.8e6)],
+                           # 007811: o "aumento" é o total do quadro de um FRE posterior (total no campo do aumento): não move
+                           ("L", "ON"): [(D("2020-01-20"), D("2021-01-31"), 240.9e6)],
+                           # aumento de 100% (igual ao total de antes) move
+                           ("M", "ON"): [(D("2020-01-20"), D("2020-01-31"), 87.8e6)],
+                           # 020362: outro FRE informa só o aumento como total (menor que o quadro) e o ITR seguinte traz quadro + aumento: move
+                           ("N", "ON"): [(D("2020-01-20"), D("2020-01-31"), 54e6)]}
+        base = {"versao": 1, "especie": "ON", "ref_base_fre": None, "evento_pos_razao": None, "evento_pos_aprovado_em": None}
+        emit = pl.DataFrame([
+            base | {"company_id": "G", "tipo_doc": "ITR", "doc_id": "g1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "G", "tipo_doc": "FRE", "doc_id": "g2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            # o quadro já inclui o aumento (não repete o anterior): nada muda
+            base | {"company_id": "H", "tipo_doc": "ITR", "doc_id": "h1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 33.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "H", "tipo_doc": "FRE", "doc_id": "h2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "J", "tipo_doc": "ITR", "doc_id": "j1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 723e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "J", "tipo_doc": "FRE", "doc_id": "j2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 723e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "K", "tipo_doc": "ITR", "doc_id": "k1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "K", "tipo_doc": "FRE", "doc_id": "k2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "L", "tipo_doc": "ITR", "doc_id": "l1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 177.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "L", "tipo_doc": "FRE", "doc_id": "l2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 177.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "L", "tipo_doc": "FRE", "doc_id": "l3", "data_ref": D("2021-01-31"), "data_pub": D("2021-01-31"), "emitidas": 240.9e6,
+                    "data_autorizacao_17_1": D("2020-12-30")},
+            base | {"company_id": "M", "tipo_doc": "ITR", "doc_id": "m1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "M", "tipo_doc": "FRE", "doc_id": "m2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "N", "tipo_doc": "ITR", "doc_id": "n1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "N", "tipo_doc": "FRE", "doc_id": "n2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "N", "tipo_doc": "FRE", "doc_id": "n3", "data_ref": D("2020-02-28"), "data_pub": D("2020-02-28"), "emitidas": 54e6,
+                    "data_autorizacao_17_1": D("2020-01-20")},
+            base | {"company_id": "N", "tipo_doc": "ITR", "doc_id": "n4", "data_ref": D("2020-03-31"), "data_pub": D("2020-05-10"), "emitidas": 141.8e6, "data_autorizacao_17_1": None},
+        ])
+        ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
+        out = {r["doc_id"]: r for r in pac.alinhar_base(emit, ev).iter_rows(named=True)}
+        if ligada:
+            assert (out["g2"]["base_do_documento"], out["g2"]["data_ref_efetiva"]) == ("pre_fluxo_quadro_17_1_desatualizado", D("2020-01-30"))
+            assert (out["j2"]["base_do_documento"], out["j2"]["data_ref_efetiva"]) == ("pre_fluxo_quadro_17_1_desatualizado", D("2019-11-19"))
+            assert out["m2"]["data_ref_efetiva"] == out["n2"]["data_ref_efetiva"] == D("2020-01-19")
+        else:
+            assert out["g2"]["data_ref_efetiva"] == D("2020-01-31")
+        assert out["h2"]["data_ref_efetiva"] == out["k2"]["data_ref_efetiva"] == out["l2"]["data_ref_efetiva"] == D("2020-01-31")
+
+
 def test_e02_le_a_tesouraria_de_cada_versao_do_fre_do_rad(tmp_path, monkeypatch):
     """Fase E, E5h (cartão do pesquisador de 15/12/2026, "Posição mais recente, ajustada"): o trecho de movimentação da tesouraria de uma versão do FRE do RAD dá
     o saldo final por espécie e exercício (só ações; classes da mesma espécie somam; exercício em curso com referência na entrega)."""
