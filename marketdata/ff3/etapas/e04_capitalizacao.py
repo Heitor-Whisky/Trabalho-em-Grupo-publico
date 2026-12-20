@@ -159,6 +159,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 k_ = (r_["company_id"], r_["especie"], str(r_["doc_id"]), r_["data_ref"])
                 if k_ not in LEIT_T or r_["leitura_desde"] < LEIT_T[k_][0]:
                     LEIT_T[k_] = (r_["leitura_desde"], r_["causa_leitura"])
+        SEM_DATA_T = set()                    # E5n: posições do RAD sem data no XML (exercício em curso), do e02
+        if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
+            SEM_DATA_T = {(r_["company_id"], r_["especie"], str(r_["doc_id"]), r_["data_ref"]) for r_ in E.ler_dado("acoes_docs_tesouraria_fre_sem_data").iter_rows(named=True)}
         LEIT_DOC = {}                         # documento e data com alguma espécie para leitura (E5m: a outra espécie do mesmo documento também troca pelo ITR/DFP da data)
         for (c_, e_, d_, r_), (ld_, ca_) in LEIT_T.items():
             if ca_ != "mesmo_saldo_na_outra_especie" and ((c_, d_, r_) not in LEIT_DOC or ld_ < LEIT_DOC[(c_, d_, r_)]):
@@ -932,6 +935,13 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         def _lt(x_):
                             l_ = LEIT_T.get((ent, esp, str(x_["doc_id"]), x_.get("ref_doc")))
                             return l_[1] if l_ is not None and a >= l_[0] else None
+                        def _sd(x_):
+                            return (ent, esp, str(x_["doc_id"]), x_.get("ref_doc")) in SEM_DATA_T
+                        if ta is not None and anc["tipo"] != "SUCESSAO" and _sd(ta):
+                            # E5n: a posição sem data perde para a datada da mesma data já entregue em a (qualquer documento)
+                            dat_ = escolher([x_ for x_ in tdocs if x_.get("ref_sel", x_["ref"]) == ta.get("ref_sel", ta["ref"]) and not _sd(x_)], a, d)
+                            if dat_ is not None:
+                                ta = dat_
                         c_ = _lt(ta) if ta is not None and anc["tipo"] != "SUCESSAO" else None
                         row[f"tesouraria_para_leitura_{esp}"] = c_
                         ld_ = LEIT_DOC.get((ent, str(ta["doc_id"]), ta.get("ref_doc"))) if ta is not None and anc["tipo"] != "SUCESSAO" else None

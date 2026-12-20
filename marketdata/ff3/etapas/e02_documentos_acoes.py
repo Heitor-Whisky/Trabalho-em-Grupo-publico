@@ -1512,11 +1512,9 @@ def tesouraria_fre(E):
     if _cm.TESOURARIA_POSICAO_MAIS_RECENTE:
         # fase E, E5h: a tesouraria de cada versão do FRE do RAD (a vigente na sua entrega), que os dados abertos não guardam; versão já nos dados abertos não repete
         rad = _versoes_rad(E)[3].join(esp.select("doc_id").unique(), on="doc_id", how="anti")
-        # E5m: posição sem data no XML (exercício em curso) perde para a posição datada da mesma data já entregue por outro documento (020931, dezembro de 2011)
-        k3 = ["company_id", "especie", "data_ref"]
-        datadas = pl.concat([esp.select(*k3, "data_pub"), rad.filter(~pl.col("sem_data")).select(*k3, "data_pub")], how="vertical_relaxed") \
-            .group_by(k3).agg(pl.col("data_pub").min().alias("_pub_datada"))
-        rad = rad.join(datadas, on=k3, how="left").filter(~(pl.col("sem_data") & pl.col("_pub_datada").is_not_null() & (pl.col("_pub_datada") <= pl.col("data_pub"))))
+        # E5m/E5n: posição sem data no XML (exercício em curso): a lista vai ao e04, onde perde para a posição datada da mesma data (qualquer documento) já entregue na
+        # data de informação da linha (020931, dezembro de 2011)
+        E.gravar(rad.filter(pl.col("sem_data")).select("company_id", "especie", "doc_id", "versao", "data_ref", "data_pub"), "acoes_docs_tesouraria_fre_sem_data")
         esp = pl.concat([esp, rad.select(esp.columns).cast(esp.schema)], how="vertical_relaxed")
     return esp, por_classe
 
