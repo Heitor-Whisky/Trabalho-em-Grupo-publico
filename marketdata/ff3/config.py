@@ -85,6 +85,8 @@ class Config:
             out["rad_versoes"] = str(self.caminho(d["rad_versoes"]))
         if d.get("rad_conferencia"):        # a conferência da coleta do RAD é curada e versionada: caminho relativo vale a partir do checkout
             out["rad_conferencia"] = str(self.do_projeto(d["rad_conferencia"]))
+        if d.get("conversoes_curadas"):     # fase E (E5o): conversões entre espécies curadas e versionadas no checkout; sem a chave, o arquivo original do FF3
+            out["conversoes_curadas"] = str(self.do_projeto(d["conversoes_curadas"]))
         for chave in ("constantes", "constantes_camada", "datados"):
             out[chave] = {k: ([str(self.caminho(x)) for x in v] if isinstance(v, list) else str(self.caminho(v))) for k, v in d.get(chave, {}).items()}
         # o eB2 lê a COTAHIST com o parser do MarketData; no FF3, o do projeto de origem (PROJ/marketdata). No pacote, o do próprio checkout: o

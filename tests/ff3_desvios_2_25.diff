@@ -440,6 +440,13 @@
          tes = cadeia_tesouraria(itr, tes_fre, emit, errata, zt, dup, ev, desc_doc)
 --- ff3_v2_25/scripts/e04_capitalizacao.py
 +++ marketdata/ff3/etapas/e04_capitalizacao.py
+@@ -111,4 +111,4 @@
+         conv = E.ler_dado("conversoes_classe")
+-        conv_c = E.ler_csv(__import__("comum").FONTES / "reorganizacoes" / "conversoes_curadas.csv", infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
+-            if (__import__("comum").FONTES / "reorganizacoes" / "conversoes_curadas.csv").exists() else None
++        conv_c = E.ler_csv(__import__("comum").CONVERSOES_CURADAS, infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
++            if __import__("comum").CONVERSOES_CURADAS.exists() else None
+         acr = E.ler_dado("eventos_acrescimos_outro_papel")
 @@ -154,2 +154,18 @@
          emit_rec = emit_d                     # reconciliação entre documentos consecutivos: estado final (diagnóstico)
 +        # fase E, E5i/E5j (TESOURARIA_POSICAO_MAIS_RECENTE): posições de tesouraria do FRE para leitura (e02), com a data desde a qual a causa é conhecida

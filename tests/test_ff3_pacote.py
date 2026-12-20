@@ -672,3 +672,18 @@ def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_
     assert pac._saldos_sem_elos([("x", 3.0, 2.0), ("x", 2.0, 1.0)]) == [1]
     assert pac._saldos_sem_elos([("x", 2.0, 1.0), ("x", 3.0, 2.0)]) == [0]                      # ordem inversa (020974)
     assert pac._saldos_sem_elos([("x", 0.0, 5.0), ("x", 0.0, 5.0), ("y", 5.0, 7.0)]) == [0, 2]  # repetido conta uma vez; classes diferentes somam
+
+
+def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fre():
+    """Fase E (E5o): a cópia versionada de conversoes_curadas.csv (chave "conversoes_curadas" da 2.25) é o arquivo do FF3 com o comprovado_em da 017892 preenchido e
+    as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois); a 2.24 lê o original."""
+    orig = (FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_text("utf8").splitlines()
+    nova = (ROOT / "versionado/insumos/ff3/conversoes_curadas.csv").read_text("utf8").splitlines()
+    assert hashlib.sha256((FONTE / "fontes_cadeia/ff3_v2_24/fontes/reorganizacoes/conversoes_curadas.csv").read_bytes()).hexdigest().startswith("f2132016")
+    assert nova[0] == orig[0] and nova[2:5] == orig[2:5] and nova[1] == orig[1] + "2016-08-16"
+    novas = list(csv.DictReader(nova[5:], fieldnames=orig[0].split(",")))
+    assert [(r["company_id"], r["classe_origem"], r["classe_destino"], r["data_vigencia"], r["k"], r["comprovado_em"]) for r in novas] == [
+        ("BR_CVM_014826", "PN", "ON", "2020-02-29", "1.0", "2020-02-21"), ("BR_CVM_002429", "PN", "ON", "2020-12-12", "1.0", "2020-12-08")]
+    v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
+    v24 = json.loads((ROOT / "config/ff3/v2_24_pacote.json").read_text("utf8"))
+    assert v25["conversoes_curadas"] == "versionado/insumos/ff3/conversoes_curadas.csv" and "conversoes_curadas" not in v24
