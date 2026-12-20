@@ -50,7 +50,7 @@
    "linhas": 3,
    "companhias": 3,
    "quais": "019836 019909 020265",
-   "seguras_pela_trava_e5g": 1,
+   "seguras_pela_trava_e5g": 0,
    "valor_igual_r3": 0
   },
   {
@@ -61,7 +61,7 @@
    "linhas": 4,
    "companhias": 3,
    "quais": "009415 012793 017655",
-   "seguras_pela_trava_e5g": 1,
+   "seguras_pela_trava_e5g": 0,
    "valor_igual_r3": 4
   },
   {
@@ -72,7 +72,7 @@
    "linhas": 7,
    "companhias": 1,
    "quais": "009415",
-   "seguras_pela_trava_e5g": 7,
+   "seguras_pela_trava_e5g": 0,
    "valor_igual_r3": 0
   },
   {

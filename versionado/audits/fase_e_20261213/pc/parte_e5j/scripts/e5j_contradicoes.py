@@ -37,7 +37,7 @@ T = pl.read_csv(S / 'linhas_travadas_pela_lista.csv', infer_schema_length=None).
     P.select('company_id', c('especie').alias('classe'), c('doc_id').alias('ano'), c('data_ref').cast(pl.String).alias('ref_retirada'), 'ano_fre').unique(), on=['company_id', 'classe', 'ano', 'ref_retirada'], how='left') \
     .join(G.select('company_id', c('especie').alias('classe'), c('data_ref').alias('ref_retirada'), 'ano_fre', 'caso'), on=['company_id', 'classe', 'ref_retirada', 'ano_fre'], how='left')
 e5 = pl.read_csv(E / 'e5g_e5j/data/classes_e5g.csv', infer_schema_length=None).filter((c('tabela') == 'v2_25') & c('trava_ajustada'))
-T = T.join(e5.select('company_id', 'ano_mes', 'classe', pl.lit(True).alias('e5g')), on=['company_id', 'ano_mes', 'classe'], how='left').with_columns(c('e5g').fill_null(False))
+T = T.join(e5.select('company_id', 'ano_mes', 'classe', pl.lit(True).alias('e5g')), on=['company_id', 'ano_mes', 'classe'], how='left').with_columns(e5g=pl.when(c('finalidade') == 'mensal').then(c('e5g').fill_null(False)))  # a E5g só mede as linhas mensais; a formação tem outra data de corte
 T = T.with_columns(igual_r3=c('me_e5j').ne_missing(c('me_r3')).not_())
 T.write_csv(S / 'linhas_travadas_com_caso.csv')
 K = ['company_id', 'ano_mes']

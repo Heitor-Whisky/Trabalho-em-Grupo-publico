@@ -5,7 +5,7 @@ As regras da lista de leitura seguem a opção recomendada do cartão da tesoura
 
 ## O que precisa de atenção antes de adotar
 
-1. **A lista tira a posição, mas na maioria dos casos nada trava a linha.** Das 508 linhas mensais afetadas, a trava da posição superada (`tesouraria_registro.posicao_superada`, alimentada com as posições do RAD) segura 152. Nas outras 356 a tabela segue com valor. Em 340 delas a causa é a mesma: a posição retirada era a única da classe, a tesouraria vira 0 sem documento, e a trava só compara com uma posição usada. O texto da função ("a trava ... segura a linha até a leitura") não vale aí. O caso com valor é o 021393: capitalização zero na r3, agora o total emitido (de R$ 131 a 557 milhões, 108 meses e 9 dezembros).
+1. **A lista tira a posição, mas na maioria dos casos nada trava a linha.** Das 508 linhas mensais afetadas, a trava da posição superada (`tesouraria_registro.posicao_superada`, alimentada com as posições do RAD) segura 152. Nas outras 356 a tabela segue com valor. Em 340 delas a causa é a mesma: a posição retirada era a única da classe, a tesouraria vira 0 sem documento, e a trava só compara com uma posição usada. O texto da função ("a trava ... segura a linha até a leitura") não vale aí. O caso com valor é o 021393: capitalização zero na r3 em 96 meses e 8 dezembros, agora o total emitido em 108 meses e 9 dezembros (de R$ 131 a 557 milhões nos dezembros).
 2. **A soma em cadeia continua nos dados abertos** (`tesouraria_fre`) e, como o RAD foi corrigido, agora gera contradição falsa: 14 grupos de 8 companhias. Atinge 126 linhas mensais e 11 dezembros da lista (009415, 012793, 017655).
 3. **Quatro companhias saem como contraditórias só por desdobramento ou grupamento entre as entregas** (018465, 019909, 020710, 020982; 14 grupos): as quantidades diferem pelo fator do evento. Linhas da lista: 10 meses do 018465 e 12/2015 do 020710.
 4. **Informação futura.** A contradição é medida com todas as versões, sem olhar a data de entrega. Em 79 das 221 linhas mensais e 11 dos 22 dezembros com essa causa, só uma versão entregue depois da data da linha revela a divergência.
@@ -17,13 +17,13 @@ As regras da lista de leitura seguem a opção recomendada do cartão da tesoura
 
 | causa | posições | companhias | linhas mensais | dezembros |
 |---|---|---|---|---|
-| FRE contraditório entre versões | 575 | 46 | 221 (19 cias) | 22 |
+| FRE contraditório entre versões | 575 | 46 | 221 (17 cias) | 22 |
 | tesouraria alcança as emitidas | 485 | 37 | 287 (8 cias) | 25 |
 | mesmo saldo na outra espécie | 101 | 5 | 0 | 0 |
 | tesouraria negativa | 22 | 3 | 0 | 0 |
 | total | 1.183 | 79 | 508 | 47 |
 
-Dezembros por companhia: 021393 (2010 a 2018), 009415 (2010 a 2018), 005312 (2011 a 2018), 020788 (2011, 2012, 2013, 2018), 020265 (2010, 2011), 020516 (2010, 2011) e um de cada em 006173 (2013), 012793, 017655, 019836, 019909, 020575 e 021091 (2010), 014460 (2012), 016101 (2017), 020710 e 020842 (2015), 022551 (2014), 025780 (2021). A trava segura 9 deles: 009415 de 2011 a 2018 e 020265 de 2011.
+Dezembros por companhia: 021393 (2010 a 2018), 009415 (2010 a 2018), 005312 (2011 a 2018), 020788 (2011, 2012, 2013, 2018), 020265 (2010, 2011), 020516 (2010, 2011) e um de cada em 006173 (2013), 012793, 017655, 019836, 019909, 020575 e 021091 (2010), 014460 (2012), 016101 (2017), 020710 e 020842 (2015), 022551 (2014), 025780 (2021). A E5g só mede linhas mensais, então não diz se a trava seguraria esses dezembros; em 25 dos 47 a classe fica sem nenhum documento de tesouraria, a situação do item 1.
 No 005312, 009393, 020788, 021091 e 022551 a classe afetada é PN sem ação emitida: o valor da companhia não depende dela.
 Por companhia e causa: `saidas/leitura/posicoes_por_causa_e_companhia.csv`; linha a linha: `linhas_travadas_com_caso.csv`; grupos contraditórios: `contradicoes_por_grupo.csv`.
 
@@ -53,7 +53,7 @@ As 266 sem cadeia, portanto, são soma legítima ou soma com zero, fora o 021040
 | mensal, E5i para E5j | 560 | 210 | 57 | 129 | 46 | 11 | 107 | +R$ 59,5 bi |
 | dezembro, E5i para E5j | 52 | 14 | 6 | 13 | 5 | 2 | 12 | +R$ 5,3 bi |
 
-"Sem base" é linha com capitalização nula ou zero antes. O efeito é a soma das linhas, e a maior parte da diferença entre as rodadas é um caso só: o 021393 soma R$ 48,3 bi de E5i para E5j, pelo item 1. 52 das 57 tabelas são idênticas às da r3; a lista de leitura é tabela nova. O total por tabela (6.240 mensais em `comparacao/`) inclui uma linha que muda só em campo fora destas colunas.
+"Sem base" é linha com capitalização nula ou zero antes. O efeito é a soma das linhas, e a maior parte da diferença entre as rodadas é um caso só: o 021393 soma R$ 48,3 bi de E5i para E5j, pelo item 1. 52 das 57 tabelas são idênticas às da r3; a lista de leitura é tabela nova. Em `comparacao/` são 6.240 mensais: uma linha muda só em campo fora das colunas comparadas aqui.
 
 Dezembros com efeito de 5% ou mais sobre a r3 (10): 006173/2014 (+6,4%), 011312/2012 (−8,3%), 2015 (−17,3%) e 2018 (+5,0%), 016101/2018 (−7,2%), 020028/2010 (+37,8%), 020141/2010 (+6,7%), 020451/2016 (+52,0%), 020656/2010 (+5,5%), 022365/2012 (−34,5%). Passam de zero ou nulo a valor: 021393 (2011 a 2018) e 025275/2020.
 
@@ -72,10 +72,10 @@ Dezembros com efeito de 5% ou mais sobre a r3 (10): 006173/2014 (+6,4%), 011312/
 | 005312, 022551, 020788 | PN sem emissão: 12/2011, 12/2014 e 12/2018 voltam a ter valor |
 | 021350 | negativa retirada (−334.029); as 17 linhas mensais iguais à r3 |
 | 012653, 024112 | posição com o mesmo saldo na outra espécie retirada; nenhuma linha na lista |
-| 014460 | 12/2012 usa 5.453.000 em vez de 115.579.128 (+35,8% sobre a E5i); sem trava nesse dezembro, com trava nos 3 meses |
+| 014460 | 12/2012 usa 5.453.000 em vez de 115.579.128 (+35,8% sobre a E5i); os 3 meses (05 a 07/2013) ficam travados |
 | 020575 | 12/2010 e 05 a 07/2011 voltam a 43.990.100; meses travados |
 | 006173 | 12/2013 usa ON 2.827.206 e PN 9.608.901 em vez de zero (−8,6% sobre a E5i) |
-| 025275 | tesouraria de 2,62 bi retirada; 12/2020 usa 22.402 ações e tem valor, que na r3 era nulo |
+| 025275 | tesouraria de 2,62 bi retirada; 12/2020 usa 22.402 ações; a formação, nula na r3, já tinha valor na E5i |
 
 ## O que sobra
 
