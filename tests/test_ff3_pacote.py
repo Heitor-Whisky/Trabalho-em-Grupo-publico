@@ -594,7 +594,7 @@ def _e02_pacote(tmp_path, monkeypatch, regras):
 
 def test_e04_marcas_fre_posterior(tmp_path, monkeypatch):
     """Revisão do PR 117 (N4) e do PR 121 (B1, B2): a marca de prova posterior vale só quando o FRE desmentido é um dos que só a principal tira no corte
-    vigente e a seleção da âncora com os descartados o escolhe; a de confirmação posterior, quando a âncora é o próprio FRE confirmado depois."""
+    vigente e a seleção da âncora com os FRE que só a principal tira o escolhe; a de confirmação posterior, quando a âncora é o próprio FRE confirmado depois."""
     _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"FRE_DESMENTIDO_PELO_SEGUINTE": True})
     e04 = _modulo("e04_pacote", (PASTA / "etapas" / "e04_capitalizacao.py").read_text("utf8"), PASTA / "etapas" / "e04_capitalizacao.py")
     D = date.fromisoformat

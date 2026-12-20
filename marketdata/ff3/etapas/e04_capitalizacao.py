@@ -97,9 +97,9 @@ def main():
 def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs):
     """revisão do PR 117 (N4) e do PR 121 (B1, B2): marcas de prova e de confirmação posterior de uma linha (data de informação a).
     des_p: [(entrega, data da prova, doc_id, data_ref)] dos FRE desmentidos da companhia; conf_p: [(entrega, data da confirmação, doc_id)] dos confirmados depois;
-    sop: (cortes ordenados, [doc_ids que só a principal tira em cada corte]) da companhia, ou None; anc_all: doc_ids que a seleção da âncora, com os descartados,
+    sop: (cortes ordenados, [doc_ids que só a principal tira em cada corte]) da companhia, ou None; anc_all: doc_ids que a seleção da âncora, com os FRE que só a principal tira,
     escolhe nas espécies da linha; docs: doc_ids das âncoras da linha. Prova posterior: o FRE é um dos que só a principal tira no último corte refeito até a
-    (o registro do próprio corte não o tiraria) e a seleção com os descartados o escolhe ("seria o documento usado"; o mesmo critério da seleção: 006211
+    (o registro do próprio corte não o tiraria) e a seleção com os FRE que só a principal tira o escolhe ("seria o documento usado"; o mesmo critério da seleção: 006211
     04/2016, FRE entregue depois de d e antes da informação). Confirmação posterior: a âncora é o próprio FRE confirmado depois."""
     so_ = set()
     if sop is not None:
@@ -915,7 +915,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["tesouraria_data_prova_ON"] = row["tesouraria_data_prova_PN"] = None
                 row["tesouraria_prova_posterior_ON"] = row["tesouraria_prova_posterior_PN"] = False
             Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
-            ANC_ALL = {}                                   # N4 (revisão do PR 121, B1): âncora que a seleção escolheria com os descartados, por espécie
+            ANC_ALL = {}                                   # N4 (revisão do PR 121, B1): âncora que a seleção escolheria com os FRE que só a principal tira, por espécie
+            SO_ATUAL = set()
+            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE and ent in SOP:
+                k_ = bisect.bisect_right(SOP[ent][0], a) - 1
+                SO_ATUAL = SOP[ent][1][k_] if k_ >= 0 else set()
             # espécies: PN primeiro (saídas de conversão/acréscimo alimentam a ON)
             transf_e, transf_t = {}, {}
             # v2.21 (DECLARACOES_V2_21.md, D55a): conversões entre espécies vigentes até d (vigência, espécie de origem, espécie de destino). A tesouraria da origem é escolhida
@@ -939,7 +943,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     row[f"capa_liquida_de_tesouraria_{esp}"] = bool(anc is not None and anc.get("capa_liquida"))
                     row[f"especies_trocadas_no_documento_{esp}"] = bool(anc is not None and anc.get("especies_trocadas"))
                     anc_all = escolher(docs, a, d, incluir_descartados=True)
-                    ANC_ALL[esp] = str(anc_all["doc_id"]) if anc_all is not None else None
+                    # prova _r21: devolve à seleção só os FRE que só a principal tira no corte (com todos os descartados, um FRE mais novo que o próprio corte
+                    # também tira esconderia o FRE: 020362 08-10/2020, 95679 x 95572)
+                    if SO_ATUAL:
+                        anc_so = escolher([x for x in docs if not x["descartado"] or str(x["doc_id"]) in SO_ATUAL], a, d, incluir_descartados=True)
+                        ANC_ALL[esp] = str(anc_so["doc_id"]) if anc_so is not None else None
                     row[f"recon_anterior_{esp}"] = recp.get((ent, esp, anc["doc_id"])) if anc is not None else None
                     row[f"recon_categoria_{esp}"] = recc.get((ent, esp, anc["doc_id"])) if anc is not None else None
                     row[f"recon_seguinte_{esp}"] = recn.get((ent, esp, anc["doc_id"])) if anc is not None else None
@@ -1241,7 +1249,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
                 # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
                 # prova. Prova posterior: o FRE desmentido é um dos que só o registro da principal tira no corte vigente (o registro do próprio corte não o
-                # tiraria: a saída depende da prova posterior) e a seleção da âncora com os descartados o escolhe em alguma espécie. Confirmação posterior: a
+                # tiraria: a saída depende da prova posterior) e a seleção da âncora com os FRE que só a principal tira o escolhe em alguma espécie. Confirmação posterior: a
                 # âncora de alguma espécie é o próprio FRE confirmado depois
                 docs_ = {str(row.get(f"doc_{e_}")) for e_ in ("ON", "PN") if row.get(f"doc_{e_}") is not None}
                 row.update(marcas_fre_posterior(DES_P.get(ent, []), CONF_P.get(ent, []), SOP.get(ent), a, set(ANC_ALL.values()) - {None}, docs_))
