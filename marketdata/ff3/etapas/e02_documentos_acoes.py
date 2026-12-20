@@ -1728,6 +1728,10 @@ def fluxos(E, led, emit, corte=None):
 _DESMENTIDOS_D225 = []      # marketdata: registro da última cadeia (a principal é gravada em acoes_docs_fre_desmentido)
 
 
+_DES_PRINCIPAL = None       # revisão do PR 117 (A3): chaves dos FRE desmentidos na cadeia principal (todos os documentos), aplicadas em cada corte da contemporânea
+_CONFIRMADOS_D225 = []      # revisão do PR 117 (N2): FRE que repetem número já desmentido e que o ITR/DFP seguinte confirma (valem desde a entrega)
+
+
 def fre_desmentidos(emit, kd, ev=None, tes=None):
     """marketdata (decisão do pesquisador, cartão de 20/12/2026 02:31 UTC: "Fora se o seguinte desmente"; chave FRE_DESMENTIDO_PELO_SEGUINTE): o FRE que muda a
     quantidade de ações em relação ao documento anterior e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois dele, que repete a quantidade
@@ -1736,7 +1740,7 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
     com data de referência igual ou posterior à aprovação do capital no quadro 17.1 do FRE (2ª prova do PR 117) e à entrega do FRE (3ª prova); FRE sem a data
     de aprovação fica. A diferença de cada espécie é medida contra o total de ações (3ª prova).
     Devolve as chaves (kd + especie) e guarda o registro em _DESMENTIDOS_D225."""
-    global _DESMENTIDOS_D225
+    global _DESMENTIDOS_D225, _CONFIRMADOS_D225
     if "data_autorizacao_17_1" not in emit.columns:
         emit = emit.with_columns(pl.lit(None, pl.Date).alias("data_autorizacao_17_1"))
     aprov = emit.group_by(kd).agg(pl.col("data_autorizacao_17_1").max().alias("_aprov"))
@@ -1761,7 +1765,7 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
             return True
         return all(abs(max(a[e_] or 0.0, 0.0) - max(b[e_] or 0.0, 0.0) * f) <= max(tol * tot, minimo) for e_ in ("ON", "PN"))
     td = __import__("datetime").timedelta
-    reg, fora = [], []
+    reg, fora, conf_ = [], [], []
     for (cid,), g in doc.sort("company_id", "data_pub", "data_ref", "tipo_doc", "doc_id", "versao").group_by(["company_id"], maintain_order=True):
         ds = g.to_dicts()
         des_cia = []                                   # desmentidos já registrados na companhia: (FRE, prova)
@@ -1820,6 +1824,11 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
                     g_, n_ = ja[-1]
                     p_ = pa_
                     causa = "repete_fre_ja_desmentido"
+            if causa is None and n_ is not None and confirma(n_, f) and not (ult_ and confirma(ult_[-1], f)) \
+                    and any(g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"] for (g_, pr_) in des_cia):
+                # N2: repete número já desmentido, mas o ITR/DFP seguinte confirma: vale desde a entrega, com a data da confirmação (marca de confirmação posterior)
+                conf_.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "ON": f["ON"], "PN": f["PN"], "confirmacao_tipo": n_["tipo_doc"],
+                              "confirmacao_doc_id": str(n_["doc_id"]), "data_confirmacao": n_["data_pub"]})
             if causa is None:
                 continue
             f = {**f, "_ant_tipo": p_["tipo_doc"], "_ant_doc": p_["doc_id"], "_ant_pub": p_["data_pub"], "_ant_ref": p_["data_ref"], "_ant_ON": p_["ON"], "_ant_PN": p_["PN"]}
@@ -1828,7 +1837,7 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
             reg.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "data_autorizacao_17_1": f["_aprov"], "ON": f["ON"], "PN": f["PN"], "causa": causa,
                         "anterior_tipo": p_["tipo_doc"], "anterior_doc_id": str(p_["doc_id"]), "anterior_data_pub": p_["data_pub"], "anterior_ON": p_["ON"], "anterior_PN": p_["PN"],
                         "prova_tipo": n_["tipo_doc"], "prova_doc_id": str(n_["doc_id"]), "data_prova": n_["data_pub"], "prova_ON": n_["ON"], "prova_PN": n_["PN"]})
-    _DESMENTIDOS_D225 = reg
+    _DESMENTIDOS_D225, _CONFIRMADOS_D225 = reg, conf_
     chaves = pl.DataFrame(fora, schema={k: emit.schema[k] for k in kd}) if fora else pl.DataFrame(schema={k: emit.schema[k] for k in kd})
     return emit.select(*kd, "especie").join(chaves, on=kd, how="inner").unique()
 
@@ -1894,8 +1903,14 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
     imp = (impossiveis_contra_fre(emit0.join(fre_fora, on=kd + ["especie"], how="anti"), ev, kd) if fre_fora is not None
            else pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String}))
     # marketdata (cartão de 20/12/2026 02:31 UTC): FRE desmentido pelo ITR/DFP seguinte, entre os documentos que não saíram acima
-    des = (fre_desmentidos(emit0.join(imp, on=kd + ["especie"], how="anti"), kd, ev, itr.select(*kd, "especie", "tesouraria")) if _cm_b2.FRE_DESMENTIDO_PELO_SEGUINTE
-           else pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String}))
+    # revisão do PR 117 (A3, cartão do pesquisador de 20/12/2026 14:00 UTC, "Fora também antes, com a data"): nos cortes da contemporânea vale o registro da cadeia
+    # principal (o FRE desmentido não vale em mês nenhum, nem antes da entrega da prova; o e04 grava a data da prova e a marca de prova posterior)
+    if not _cm_b2.FRE_DESMENTIDO_PELO_SEGUINTE:
+        des = pl.DataFrame(schema={**{k: emit.schema[k] for k in kd}, "especie": pl.String})
+    elif _DES_PRINCIPAL is not None:
+        des = emit0.select(*kd, "especie").join(_DES_PRINCIPAL.cast({k: emit.schema[k] for k in kd}), on=kd, how="inner").unique()
+    else:
+        des = fre_desmentidos(emit0.join(imp, on=kd + ["especie"], how="anti"), kd, ev, itr.select(*kd, "especie", "tesouraria"))
     pre = pl.concat([emit.select(*kd, "especie").join(zt, on=kd, how="inner").with_columns(pl.lit("interna_composicao_total_zero").alias("_ev"), pl.lit(0).alias("_p")),
                      dup.with_columns(pl.lit("interna_classe_pn_duplicada").alias("_ev"), pl.lit(1).alias("_p")),
                      er_e.with_columns(pl.lit("posterior_reapresentacao_do_documento").alias("_ev"), pl.lit(2).alias("_p"))] + ([dd_e] if dd_e is not None else [])
@@ -2068,7 +2083,13 @@ def main():
         if _cm.FRE_DESMENTIDO_PELO_SEGUINTE:                             # marketdata (cartão de 20/12/2026): FRE desmentido pelo ITR/DFP seguinte
             E.gravar(pl.DataFrame(_DESMENTIDOS_D225, infer_schema_length=None).sort("company_id", "doc_id", "versao") if _DESMENTIDOS_D225
                      else pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "data_prova": pl.Date}), "acoes_docs_fre_desmentido")
-            print("FRE desmentidos pelo ITR/DFP seguinte:", len(_DESMENTIDOS_D225))
+            E.gravar(pl.DataFrame(_CONFIRMADOS_D225, infer_schema_length=None).sort("company_id", "doc_id", "versao") if _CONFIRMADOS_D225
+                     else pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "data_confirmacao": pl.Date}), "acoes_docs_fre_confirmado_depois")
+            print("FRE desmentidos pelo ITR/DFP seguinte:", len(_DESMENTIDOS_D225), "| repetem número desmentido e são confirmados depois (N2):", len(_CONFIRMADOS_D225))
+            if _cm.CRITERIO == "contemporanea":              # A3: o registro da principal vale em cada corte
+                global _DES_PRINCIPAL
+                _DES_PRINCIPAL = (pl.DataFrame([{k: r_[k] for k in ("company_id", "tipo_doc", "doc_id", "versao")} for r_ in _DESMENTIDOS_D225]).unique()
+                                  if _DESMENTIDOS_D225 else pl.DataFrame(schema={"company_id": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64}))
         if _cm.VERSOES_RAD:
             E.gravar(_versoes_rad(E)[2], "acoes_docs_versoes_rad")
         print("v2.25 (a) quantidade impossível contra o FRE:", len(_IMPOSSIVEIS_D225), "| (d) versões do RAD:", _versoes_rad(E)[2]["decisao"].value_counts().to_dicts() if _versoes_rad(E)[2].height else 0)

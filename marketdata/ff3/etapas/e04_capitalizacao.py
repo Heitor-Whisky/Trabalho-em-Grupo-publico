@@ -168,6 +168,16 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             if ca_ != "mesmo_saldo_na_outra_especie":
                 v_ = LEIT_DOC.get((c_, d_, r_))
                 LEIT_DOC[(c_, d_, r_)] = (min(ld_, v_[0]) if v_ else ld_, bool(v_ and v_[1]) or ca_ == CONTRA_)
+        # revisão do PR 117 (A3, cartão de 20/12/2026 14:00 UTC, "Fora também antes, com a data"; N2): linhas com FRE desmentido já entregue e prova ainda não
+        # entregue levam a data da prova e a marca de prova posterior; FRE que repete número já desmentido e é confirmado depois leva a marca de confirmação posterior
+        DES_P, CONF_P = {}, {}
+        if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
+            for r_ in E.ler_dado("acoes_docs_fre_desmentido").iter_rows(named=True):
+                if r_.get("data_pub") is not None and r_.get("data_prova") is not None and r_["data_pub"] < r_["data_prova"]:
+                    DES_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_prova"]))
+            for r_ in E.ler_dado("acoes_docs_fre_confirmado_depois").iter_rows(named=True):
+                if r_.get("data_pub") is not None and r_.get("data_confirmacao") is not None:
+                    CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"]))
         if CONTEMP and usar_estados:
             # v2.14 (T1): seleção da âncora pelos estados contemporâneos (acoes_docs_*_temporal, e02); a versão armazenada só vale desde a própria entrega
             st_e = E.ler_dado("acoes_docs_emitidas_temporal").with_columns((pl.col("versao") > 1).alias("versao_maior_que_1"))
@@ -871,6 +881,13 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         for (cid, ent, am, d, a, fin) in reqs:
             em = empresa(ent)
             row = {"company_id": cid, "E": ent, "ano_mes": am, "d": d, "a": a, "finalidade": fin}
+            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
+                dp_ = [pv for (pb, pv) in DES_P.get(ent, []) if pb <= a < pv]
+                row["fre_desmentido_data_prova"] = max(dp_) if dp_ else None
+                row["fre_desmentido_prova_posterior"] = bool(dp_)
+                dc_ = [cv for (pb, cv) in CONF_P.get(ent, []) if pb <= a < cv]
+                row["fre_data_confirmacao"] = max(dc_) if dc_ else None
+                row["fre_confirmacao_posterior"] = bool(dc_)
             if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
                 row["tesouraria_para_leitura_ON"] = row["tesouraria_para_leitura_PN"] = None
                 row["tesouraria_do_itr_da_mesma_data_ON"] = row["tesouraria_do_itr_da_mesma_data_PN"] = False
