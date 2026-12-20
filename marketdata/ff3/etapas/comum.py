@@ -125,6 +125,9 @@ RAD_VERSOES_TESTE = False
 _RAD_DIR_CONF = Path(_CAM["rad_conferencia"]) if _CAM.get("rad_conferencia") else FONTES / "recuperacoes_v225" / "rad_versoes"
 RAD_CONFERENCIA = _RAD_DIR_CONF / "conferencia_coleta.json"
 RAD_SEM_QUADRO_CONFERIDOS = _RAD_DIR_CONF / "sem_quadro_conferidos.csv"
+# marketdata (fase E, E5o): conversões entre espécies curadas; "conversoes_curadas" na configuração aponta para a cópia versionada no checkout (com as conversões
+# provadas pelos FRE: 002429, 014826, 017892); sem a chave, o arquivo original do FF3
+CONVERSOES_CURADAS = Path(_CAM["conversoes_curadas"]) if _CAM.get("conversoes_curadas") else FONTES / "reorganizacoes" / "conversoes_curadas.csv"
 # marketdata: as regras da 2.25 ficam atrás de chaves com nome, todas explícitas na configuração ("regras"; ver marketdata/ff3/config.py). Com todas
 # desligadas, a cadeia é a da 2.24. No FF3 2.25, quatro delas vinham de variáveis de ambiente e as demais não tinham chave.
 _R = _CAM["regras"]

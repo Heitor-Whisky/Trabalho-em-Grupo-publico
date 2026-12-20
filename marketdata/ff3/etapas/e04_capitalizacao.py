@@ -109,8 +109,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         evc = (tabelas["evc"] if "evc" in tabelas else E.ler_dado("eventos_comprovacao")).select("evento_id", pl.col("comprovado_ou_divulgado_em").alias("comprovado_em"))
         comp = tabelas["comp"] if "comp" in tabelas else E.ler_dado("eventos_composicao")
         conv = E.ler_dado("conversoes_classe")
-        conv_c = E.ler_csv(__import__("comum").FONTES / "reorganizacoes" / "conversoes_curadas.csv", infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
-            if (__import__("comum").FONTES / "reorganizacoes" / "conversoes_curadas.csv").exists() else None
+        conv_c = E.ler_csv(__import__("comum").CONVERSOES_CURADAS, infer_schema_length=0).with_columns(pl.col("data_vigencia").str.to_date(), pl.col("k").cast(pl.Float64, strict=False)) \
+            if __import__("comum").CONVERSOES_CURADAS.exists() else None
         acr = E.ler_dado("eventos_acrescimos_outro_papel")
         px = E.ler_dado("precos_classe")
         mc = E.ler_v2("mktcap_mensal", columns=["company_id", "ano_mes", "mktcap_total"])
