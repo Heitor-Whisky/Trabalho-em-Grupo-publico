@@ -1,0 +1,38 @@
+cia,de,para,ultimo_pregao,k,prova,em_conversoes_classe,em_curadas,coberta,na_capitalizacao
+004170,VALE5,VALE3,None,0.9342,documentada_oficial,razao_documentada,com data,true,false
+017671,VIVT4,VIVT3,None,1.0,documentada_oficial,razao_documentada,,true,false
+018961,AEDU11,AEDU3,2010-12-03,,proximidade_de_preco,,,false,true
+008575,LEVE4,LEVE3,2011-01-07,1.0,documentada_E19,razao_documentada,,true,true
+017639,TCSL4,TIMP3,2011-08-02,,proximidade_de_preco,razao_nao_documentada,,false,true
+018465,UGPA4,UGPA3,2011-08-16,1.0,documentada_oficial,,com data,true,true
+005312,MNDL4,MNDL3,2012-03-01,0.8,documentada_oficial,,,false,true
+017779,MAOR4B,MAOR3B,2012-07-18,,proximidade_de_preco,razao_nao_documentada,,false,true
+017779,MAOR3B,MAOR4B,2012-07-18,,proximidade_de_preco,razao_nao_documentada,,false,true
+017973,KROT4,KROT3,2012-11-30,1.0,documentada_oficial,,,false,true
+017973,KROT11,KROT3,2012-12-04,1.0,documentada_oficial,,,false,true
+006343,TUPY4,TUPY3,2013-02-08,2.0,documentada_oficial,,,false,true
+019305,BIOM4,BIOM3,2013-08-30,1.0,documentada_oficial,,,false,true
+006211,FRAS4,FRAS3,2014-01-06,1.0,documentada_oficial,,,false,true
+022551,ABRE11,ABRE3,2014-09-25,,proximidade_de_preco,,,false,true
+009989,RPMG4,RPMG3,2014-12-16,1.0,documentada_oficial,,,false,true
+014605,CMGR4,ENMT3,2015-02-19,,proximidade_de_preco,razao_nao_documentada,,false,true
+019100,CTAX11,CTAX3,2016-04-20,0.05,documentada_oficial,,,false,true
+019100,CTAX4,CTAX3,2016-04-20,0.01,documentada_oficial,,,false,true
+017892,STBP11,STBP3,2016-08-19,5.0,documentada_E19,,SEM data,false,true
+003190,REDE4,REDE3,2017-07-26,1.0,documentada_oficial,,,false,true
+013986,SUZB5,SUZB3,2017-11-09,1.0,documentada_E19,razao_documentada,,true,true
+014176,ELPL4,ELPL3,2017-11-24,1.0,documentada_oficial,,com data,true,true
+008672,JPSA4,JPSA3,2018-02-28,0.9,documentada_oficial,,,false,true
+006505,VVAR11,VVAR3,2018-11-23,3.0,documentada_oficial,,,false,true
+006505,VVAR4,VVAR3,2018-11-23,1.0,documentada_oficial,,,false,true
+015458,BTTL4,BTTL3,2018-12-10,1.0,documentada_oficial,,,false,true
+004669,GUAR4,GUAR3,2019-02-06,1.0,documentada_oficial,,,false,true
+002100,CAMB4,CAMB3,2019-12-20,1.0,documentada_E19,razao_documentada,,true,true
+014826,PCAR4,PCAR3,2020-02-28,1.0,documentada_oficial,,,false,true
+002429,RANI4,RANI3,2020-12-11,1.0,documentada_oficial,,,false,true
+009342,PNVL4,PNVL3,2021-08-04,1.0,documentada_oficial,,,false,true
+008818,MMAQ3,MMAQ4,2024-12-27,,proximidade_de_preco,razao_nao_documentada,,false,true
+020575,JBSS3,JBSS32,2025-06-06,0.5,documentada_oficial,,,false,true
+024112,AZUL54,AZUL53,2026-01-12,,proximidade_de_preco,razao_nao_documentada,,false,true
+002437,AXIA5,AXIA3,2026-06-01,1.1,documentada_oficial,,,false,true
+002437,AXIA6,AXIA3,2026-06-05,1.1,documentada_oficial,,,false,true

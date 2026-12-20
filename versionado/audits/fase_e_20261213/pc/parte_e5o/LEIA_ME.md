@@ -29,7 +29,7 @@ A razão está nos próprios documentos, nas ações emitidas antes e depois:
 
 O mesmo problema já existia na r3 em 10 meses: 017892 de 08/2016 a 04/2017 (0,7% alto) e 014826 de 04/2020 (0,09%). Ali a tesouraria da PN é descartada como superada, por ser mais de 90 dias anterior às emitidas.
 
-**Sugestão:** incluir 002429, 014826 e 017892 em `conversoes_classe` com razão 1, com o FRE de antes e o de depois como prova. A reclassificação que já existe leva o saldo para a ON e os 13 meses ficam certos (002429, 2; 014826, 2; 017892, 9). Uma regra automática pelas emitidas precisaria de uma exceção: no 018465 (08 a 10/2011) o ITR de 30/06/2011 já traz o saldo somado na ON (8.321.556 = 26.468 + 8.295.088), e levar de novo contaria em dobro. Não passou pela cadeia.
+**Sugestão:** incluir 002429, 014826 e 017892 em `conversoes_classe` com razão 1, com o FRE de antes e o de depois como prova. A reclassificação que já existe leva o saldo para a ON e os 13 meses ficam certos (002429, 2; 014826, 2; 017892, 9). **Corrigido em 20/12/2026:** aqui eu dizia que, no 018465, o ITR de 30/06/2011 já trazia o saldo somado na ON. Não traz (são 26.468); a soma vem da conversão já cadastrada em `conversoes_curadas.csv`, que é por onde estas três devem entrar. O 019100 tem o mesmo problema (05/2016 a 04/2017). Ver `parte_e5o_conversoes`. Não passou pela cadeia.
 
 ## Linhas sem valor por tesouraria_para_leitura
 
