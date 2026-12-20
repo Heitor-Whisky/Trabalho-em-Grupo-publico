@@ -6,35 +6,35 @@
    {'linhas': 4330, 'ids': 4330, 'sem_data': 0}
 
 ### situação por ano
-   {'ano': 2010, 'b_presente_sem_composicao': 325, 'tem': 2, 'a_ausente_dos_dados_abertos': 12, 'sem_documento_e_sem_linha': 113, 'exercicio_em_outra_data': 0, 'incompleta': 0}
-   {'ano': 2011, 'b_presente_sem_composicao': 238, 'tem': 86, 'a_ausente_dos_dados_abertos': 7, 'sem_documento_e_sem_linha': 114, 'exercicio_em_outra_data': 7, 'incompleta': 0}
+   {'ano': 2010, 'b_presente_sem_composicao': 325, 'tem': 2, 'a_ausente_dos_dados_abertos': 5, 'sem_documento_e_sem_linha': 113, 'exercicio_em_outra_data': 7, 'incompleta': 0}
+   {'ano': 2011, 'b_presente_sem_composicao': 238, 'tem': 86, 'a_ausente_dos_dados_abertos': 7, 'sem_documento_e_sem_linha': 113, 'exercicio_em_outra_data': 8, 'incompleta': 0}
    {'ano': 2012, 'b_presente_sem_composicao': 220, 'tem': 95, 'a_ausente_dos_dados_abertos': 5, 'sem_documento_e_sem_linha': 125, 'exercicio_em_outra_data': 7, 'incompleta': 0}
-   {'ano': 2013, 'b_presente_sem_composicao': 206, 'tem': 106, 'a_ausente_dos_dados_abertos': 4, 'sem_documento_e_sem_linha': 131, 'exercicio_em_outra_data': 5, 'incompleta': 0}
+   {'ano': 2013, 'b_presente_sem_composicao': 206, 'tem': 106, 'a_ausente_dos_dados_abertos': 3, 'sem_documento_e_sem_linha': 131, 'exercicio_em_outra_data': 6, 'incompleta': 0}
    {'ano': 2014, 'b_presente_sem_composicao': 211, 'tem': 90, 'a_ausente_dos_dados_abertos': 9, 'sem_documento_e_sem_linha': 136, 'exercicio_em_outra_data': 6, 'incompleta': 0}
    {'ano': 2015, 'b_presente_sem_composicao': 200, 'tem': 93, 'a_ausente_dos_dados_abertos': 8, 'sem_documento_e_sem_linha': 146, 'exercicio_em_outra_data': 5, 'incompleta': 0}
-   {'ano': 2016, 'b_presente_sem_composicao': 197, 'tem': 97, 'a_ausente_dos_dados_abertos': 3, 'sem_documento_e_sem_linha': 150, 'exercicio_em_outra_data': 5, 'incompleta': 0}
+   {'ano': 2016, 'b_presente_sem_composicao': 197, 'tem': 97, 'a_ausente_dos_dados_abertos': 2, 'sem_documento_e_sem_linha': 150, 'exercicio_em_outra_data': 6, 'incompleta': 0}
    {'ano': 2017, 'b_presente_sem_composicao': 197, 'tem': 98, 'a_ausente_dos_dados_abertos': 2, 'sem_documento_e_sem_linha': 150, 'exercicio_em_outra_data': 5, 'incompleta': 0}
    {'ano': 2018, 'b_presente_sem_composicao': 187, 'tem': 107, 'a_ausente_dos_dados_abertos': 7, 'sem_documento_e_sem_linha': 145, 'exercicio_em_outra_data': 5, 'incompleta': 1}
-   {'ano': 2019, 'b_presente_sem_composicao': 223, 'tem': 104, 'a_ausente_dos_dados_abertos': 2, 'sem_documento_e_sem_linha': 118, 'exercicio_em_outra_data': 5, 'incompleta': 0}
+   {'ano': 2019, 'b_presente_sem_composicao': 223, 'tem': 104, 'a_ausente_dos_dados_abertos': 2, 'sem_documento_e_sem_linha': 116, 'exercicio_em_outra_data': 7, 'incompleta': 0}
 
 ### situação, com ou sem linha na capitalização
-   {'situacao': 'a_ausente_dos_dados_abertos', 'usada': True, 'len': 59, 'cias': 55, 'n_versoes': 0}
+   {'situacao': 'a_ausente_dos_dados_abertos', 'usada': True, 'len': 50, 'cias': 46, 'n_versoes': 0}
    {'situacao': 'b_presente_sem_composicao', 'usada': False, 'len': 194, 'cias': 71, 'n_versoes': 276}
    {'situacao': 'b_presente_sem_composicao', 'usada': True, 'len': 2010, 'cias': 376, 'n_versoes': 2839}
-   {'situacao': 'exercicio_em_outra_data', 'usada': False, 'len': 2, 'cias': 2, 'n_versoes': 0}
-   {'situacao': 'exercicio_em_outra_data', 'usada': True, 'len': 48, 'cias': 10, 'n_versoes': 0}
+   {'situacao': 'exercicio_em_outra_data', 'usada': False, 'len': 5, 'cias': 5, 'n_versoes': 0}
+   {'situacao': 'exercicio_em_outra_data', 'usada': True, 'len': 57, 'cias': 10, 'n_versoes': 0}
    {'situacao': 'incompleta', 'usada': True, 'len': 1, 'cias': 1, 'n_versoes': 1}
-   {'situacao': 'sem_documento_e_sem_linha', 'usada': False, 'len': 1328, 'cias': 196, 'n_versoes': 0}
+   {'situacao': 'sem_documento_e_sem_linha', 'usada': False, 'len': 1325, 'cias': 196, 'n_versoes': 0}
    {'situacao': 'tem', 'usada': True, 'len': 878, 'cias': 205, 'n_versoes': 1214}
 
 ### a) ausentes
-   {'ano': 2010, 'len': 12, 'com_itr_no_ano': 0}
+   {'ano': 2010, 'len': 5, 'com_itr_no_ano': 0}
    {'ano': 2011, 'len': 7, 'com_itr_no_ano': 6}
    {'ano': 2012, 'len': 5, 'com_itr_no_ano': 4}
-   {'ano': 2013, 'len': 4, 'com_itr_no_ano': 3}
+   {'ano': 2013, 'len': 3, 'com_itr_no_ano': 2}
    {'ano': 2014, 'len': 9, 'com_itr_no_ano': 9}
    {'ano': 2015, 'len': 8, 'com_itr_no_ano': 6}
-   {'ano': 2016, 'len': 3, 'com_itr_no_ano': 1}
+   {'ano': 2016, 'len': 2, 'com_itr_no_ano': 1}
    {'ano': 2017, 'len': 2, 'com_itr_no_ano': 2}
    {'ano': 2018, 'len': 7, 'com_itr_no_ano': 5}
    {'ano': 2019, 'len': 2, 'com_itr_no_ano': 1}
@@ -45,7 +45,6 @@
    {'company_id': 'BR_CVM_002488', 'company_name': 'CERAMICA CHIARELLI SA - EM RECUPERAÇÃO JUDICIAL', 'ano': 2014, 'itr_no_indice': 4, 'linhas_mensais': 13}
    {'company_id': 'BR_CVM_002909', 'company_name': 'CIA CACIQUE CAFE SOLUVEL', 'ano': 2014, 'itr_no_indice': 3, 'linhas_mensais': 6}
    {'company_id': 'BR_CVM_003174', 'company_name': 'CIA DOCAS DE IMBITUBA', 'ano': 2015, 'itr_no_indice': 2, 'linhas_mensais': 13}
-   {'company_id': 'BR_CVM_003336', 'company_name': 'CIA. IGUAÇU DE CAFÉ SOLÚVEL', 'ano': 2013, 'itr_no_indice': 5, 'linhas_mensais': 13}
    {'company_id': 'BR_CVM_004057', 'company_name': 'SOUZA CRUZ SA', 'ano': 2015, 'itr_no_indice': 3, 'linhas_mensais': 2}
    {'company_id': 'BR_CVM_005150', 'company_name': 'DHB IND E COMERCIO SA', 'ano': 2014, 'itr_no_indice': 3, 'linhas_mensais': 13}
    {'company_id': 'BR_CVM_005991', 'company_name': 'VICUNHA TEXTIL SA', 'ano': 2013, 'itr_no_indice': 3, 'linhas_mensais': 2}
@@ -296,4 +295,4 @@
    {'company_id': 'BR_CVM_024112', 'causa': 'mesmo_saldo_na_outra_especie', 'ref': datetime.date(2018, 12, 31), 'caso': 'DFP da data já entregue', 'meses_x_especie': 3, 'rotulos': 3, 'de': '2019-05', 'ate': '2019-07', 'dfp_vigente_id': ['81237'], 'dfp_primeira_id': '81186', 'dfp_primeira_pub': datetime.date(2019, 3, 14), 'dfp_versoes': 2, 'dfp_no_pc': True}
 
 ### documentos vigentes que faltam para as linhas NA
-   {'n': 12, 'ids': [('BR_CVM_006173', datetime.date(2013, 12, 31), '35957', datetime.date(2014, 3, 31)), ('BR_CVM_011312', datetime.date(2013, 12, 31), '34636', datetime.date(2014, 2, 19)), ('BR_CVM_012653', datetime.date(2013, 12, 31), '34485', datetime.date(2014, 2, 12)), ('BR_CVM_014460', datetime.date(2012, 12, 31), '25161', datetime.date(2013, 3, 21)), ('BR_CVM_020265', datetime.date(2010, 12, 31), '5891', datetime.date(2011, 3, 29)), ('BR_CVM_020842', datetime.date(2015, 12, 31), '53954', datetime.date(2016, 3, 9)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '8800', datetime.date(2011, 5, 30)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '5365', datetime.date(2011, 3, 21)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '6769', datetime.date(2011, 4, 29)), ('BR_CVM_021393', datetime.date(2010, 12, 31), '9688', datetime.date(2011, 6, 13)), ('BR_CVM_021393', datetime.date(2010, 12, 31), '8617', datetime.date(2011, 5, 27)), ('BR_CVM_024112', datetime.date(2018, 12, 31), '81237', datetime.date(2019, 3, 15))]}
+   {'n': 12, 'ids': [('BR_CVM_006173', datetime.date(2013, 12, 31), '35957', datetime.date(2014, 3, 31)), ('BR_CVM_011312', datetime.date(2013, 12, 31), '34636', datetime.date(2014, 2, 19)), ('BR_CVM_012653', datetime.date(2013, 12, 31), '34485', datetime.date(2014, 2, 12)), ('BR_CVM_014460', datetime.date(2012, 12, 31), '25161', datetime.date(2013, 3, 21)), ('BR_CVM_020265', datetime.date(2010, 12, 31), '5891', datetime.date(2011, 3, 29)), ('BR_CVM_020842', datetime.date(2015, 12, 31), '53954', datetime.date(2016, 3, 9)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '5365', datetime.date(2011, 3, 21)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '6769', datetime.date(2011, 4, 29)), ('BR_CVM_020931', datetime.date(2010, 12, 31), '8800', datetime.date(2011, 5, 30)), ('BR_CVM_021393', datetime.date(2010, 12, 31), '9688', datetime.date(2011, 6, 13)), ('BR_CVM_021393', datetime.date(2010, 12, 31), '8617', datetime.date(2011, 5, 27)), ('BR_CVM_024112', datetime.date(2018, 12, 31), '81237', datetime.date(2019, 3, 15))]}

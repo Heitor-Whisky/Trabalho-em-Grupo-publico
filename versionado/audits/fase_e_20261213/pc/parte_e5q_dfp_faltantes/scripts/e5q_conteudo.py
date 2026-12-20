@@ -20,7 +20,7 @@ for i, ps in cam.items():
         if nuv: continue
         try: x = ns['_xml_capital'](Le, Path(p))
         except Exception as e: st = f'erro {type(e).__name__}'; continue
-        if not x['codigo_cvm'] or int(x['codigo_cvm']) != int(r['company_id'][-6:]) or x['data_ref'] != r['DT_REFER']: st = f"outro documento ({x['codigo_cvm']}, {x['data_ref']})"; continue
+        if not x['codigo_cvm'] or int(x['codigo_cvm']) != int(r['company_id'][-6:]) or x['data_ref'] != r['DT_REFER']: st = 'só demonstrações, sem código nem quadro de capital (formato InfoFinaDFin)' if not x['codigo_cvm'] else f"outro documento ({x['codigo_cvm']}, {x['data_ref']})"; continue
         on = x.get('QuantidadeAcaoOrdinariaCapitalIntegralizado'); st = 'com composição' if on is not None else 'sem composição'
         b |= {'arquivo': p, 'escala': x['escala_declarada'], 'on': on, 'pn': x.get('QuantidadeAcaoPreferencialCapitalIntegralizado'), 'on_tes': x.get('QuantidadeAcaoOrdinariaTesouraria'), 'pn_tes': x.get('QuantidadeAcaoPreferencialTesouraria')}
         if on is not None: break

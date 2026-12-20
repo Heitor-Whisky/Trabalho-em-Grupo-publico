@@ -41,7 +41,7 @@ BR_CVM_012319,2017,1,73126,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCI
 BR_CVM_012319,2018,1,85447,1,C:/motor_execucoes/itr_dfp_versao1_rad_20261208/85447.zip,1,45218.0,90435.0,0.0,0.0,com composição
 BR_CVM_012319,2018,2,85459,1,,,,,,,só na nuvem
 BR_CVM_012572,2018,1,81419,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/012572/81419.zip,2,1703.0,3378.0,0.0,0.0,com composição
-BR_CVM_012572,2019,2,91773,1,,,,,,,"outro documento (None, None)"
+BR_CVM_012572,2019,2,91773,1,,,,,,,"só demonstrações, sem código nem quadro de capital (formato InfoFinaDFin)"
 BR_CVM_013439,2012,1,25825,1,C:/motor_execucoes/itr_dfp_versao1_rad_20261208/25825.zip,1,343000.0,240000.0,0.0,0.0,com composição
 BR_CVM_014320,2016,1,62585,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/014320/62585.zip,1,705260684.0,547818424.0,2526656.0,23705728.0,com composição
 BR_CVM_014664,2018,2,81565,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/capitalizacao/fontes/schulz/81565.zip,1,38173191.0,51170504.0,7560.0,385271.0,com composição
@@ -56,7 +56,7 @@ BR_CVM_018309,2019,1,92418,1,C:/motor_execucoes/itr_dfp_versao1_rad_20261208/924
 BR_CVM_019100,2016,2,63283,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/019100/63283.zip,1,4185596.0,0.0,68083.0,0.0,com composição
 BR_CVM_019305,2011,1,15828,1,C:/motor_execucoes/itr_dfp_versao1_rad_20261208/15828.zip,1,7543248.0,9795585.0,0.0,0.0,com composição
 BR_CVM_019305,2011,2,16024,1,C:/motor_execucoes/itr_dfp_versao1_rad_20261208/16024.zip,1,7543248.0,9795585.0,0.0,0.0,com composição
-BR_CVM_019615,2010,2,4980,1,,,,,,,"outro documento (None, None)"
+BR_CVM_019615,2010,2,4980,1,,,,,,,"só demonstrações, sem código nem quadro de capital (formato InfoFinaDFin)"
 BR_CVM_020010,2019,1,93388,1,C:/motor_execucoes/itr_dfp_versao1_rad_20261208/93388.zip,1,1010186085.0,0.0,0.0,0.0,com composição
 BR_CVM_020184,2011,1,15591,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/escopo/fontes/ccx/15591.zip,1,63776809.0,0.0,0.0,0.0,com composição
 BR_CVM_020346,2014,1,45616,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/020346/45616.zip,2,41509.0,0.0,1202.0,0.0,com composição
@@ -127,7 +127,7 @@ BR_CVM_023485,2017,1,71839,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCI
 BR_CVM_023485,2017,3,72680,2,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/023485/72680.zip,1,463224241.0,0.0,518650.0,0.0,com composição
 BR_CVM_023485,2018,1,80626,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/023485/80626.zip,1,463224241.0,0.0,283150.0,0.0,com composição
 BR_CVM_023485,2018,2,80646,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/023485/80646.zip,1,463224241.0,0.0,283150.0,0.0,com composição
-BR_CVM_023507,2014,1,45257,1,,,,,,,"outro documento (None, None)"
+BR_CVM_023507,2014,1,45257,1,,,,,,,"só demonstrações, sem código nem quadro de capital (formato InfoFinaDFin)"
 BR_CVM_024252,2017,2,71844,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/v17_20261030/curadoria/escopo/fontes/smiles_fidelidade/71844.zip,1,123856953.0,0.0,0.0,0.0,com composição
 BR_CVM_024392,2018,2,81182,1,C:/Users/hcarr/OneDrive/Documentos/Mestrado/CIÊNCIAS E DADOS APLICADA/Trabalho em Grupo/data/audits/capital_2011_2019_20261129/revisao/fontes/024392/81182.zip,1,671958573.0,0.0,0.0,0.0,com composição
 BR_CVM_024805,2019,1,91745,1,,,,,,,só na nuvem

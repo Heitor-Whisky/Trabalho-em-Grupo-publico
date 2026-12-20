@@ -20,6 +20,8 @@ D = IV.filter((c('doc') == 'DFP') & (c('DT_REFER').dt.month() == 12) & (c('DT_RE
 p('versões com ID repetido ou sem data', {'linhas': D.height, 'ids': D['ID_DOC'].n_unique(), 'sem_data': D['DT_RECEB'].null_count()})
 d = D.group_by('company_id', 'ano').agg(n_versoes=pl.len(), id_primeira=c('ID_DOC').first(), pub_primeira=c('DT_RECEB').first(), id_ultima=c('ID_DOC').last(), pub_ultima=c('DT_RECEB').last(), ids=c('ID_DOC').str.join(' '))
 outra = IV.filter((c('doc') == 'DFP') & ~((c('DT_REFER').dt.month() == 12) & (c('DT_REFER').dt.day() == 31))).group_by('company_id', ano=c('DT_REFER').dt.year().cast(pl.Int32)).agg(outra_data=c('DT_REFER').max())
+# exercício fora de dezembro também cobre o ano anterior (o de 31/03/2011 começou em 2010)
+outra = pl.concat([outra, outra.with_columns(c('ano') - 1)]).sort('company_id', 'ano', 'outra_data').unique(['company_id', 'ano'], keep='first')
 itri = IV.filter(c('doc') == 'ITR').group_by('company_id', ano=c('DT_REFER').dt.year().cast(pl.Int32)).agg(itr_no_indice=pl.len())
 # entrada do e02
 e = ITR.filter((c('tipo_doc') == 'DFP') & (c('data_ref').dt.month() == 12) & (c('data_ref').dt.day() == 31)).with_columns(ano=c('data_ref').dt.year().cast(pl.Int32)).filter(c('ano').is_in(ANOS))
