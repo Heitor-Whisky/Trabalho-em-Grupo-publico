@@ -33,7 +33,7 @@ OBRIGATORIAS = ("raiz", "ff3", "versao", "insumos", "restaurados", "projeto", "s
 REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": bool, "REGRA_A_POTENCIA_BRUTA": bool, "B2_REFERENCIA_ANTES_DA_APROVACAO": bool,
           "B2_VIZINHO_CONCORDANTE": bool, "VERSOES_RAD": bool, "RAD_NA_PRINCIPAL": bool, "ZERO_E_PASSO": bool, "ZERO_REGRA": str, "REINICIO_COM_TESTES": bool,
           "FRE_TODA_HISTORIA": bool, "PORTAO_FRE_CONFIRMADO": bool, "ANCORA_NA_DATA_EX": bool, "CAPITAL_EM_REAIS_IGNORADO": bool, "ITR_CONTRA_FRE_ZERO": bool,
-          "EMPATE_ITR_ANTES_DO_FRE": bool,
+          "EMPATE_ITR_ANTES_DO_FRE": bool, "TESOURARIA_POSICAO_MAIS_RECENTE": bool,
           # marketdata (cartões do pesquisador de 20/12/2026 02:31 UTC), e02: FRE desmentido pelo ITR/DFP seguinte fica fora; quadro 17.1 aprovado antes de um
           # aumento/redução registrado até a entrega não o inclui (a referência efetiva vai para a véspera do fluxo)
           "FRE_DESMENTIDO_PELO_SEGUINTE": bool, "QUADRO_ANTES_DO_FLUXO": bool}
@@ -131,6 +131,7 @@ def load(arquivo) -> Config:
     # uma regra que depende de outra desligada não roda: ligada, o manifesto diria "ligada" para uma regra que não rodou (revisão de 13/12/2026, M3)
     dependem = {"REGRA_A_DUAS_PASSADAS": "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_POTENCIA_BRUTA": "QUANTIDADE_IMPOSSIVEL_CONTRA_FRE",
                 "B2_VIZINHO_CONCORDANTE": "B2_REFERENCIA_ANTES_DA_APROVACAO", "RAD_NA_PRINCIPAL": "VERSOES_RAD", "REINICIO_COM_TESTES": "ZERO_E_PASSO",
+                "TESOURARIA_POSICAO_MAIS_RECENTE": "VERSOES_RAD",
                 "PORTAO_FRE_CONFIRMADO": "FRE_TODA_HISTORIA"}
     sem_efeito = [f"{k} (pede {m})" for k, m in dependem.items() if regras[k] and not regras[m]]
     if regras["ZERO_REGRA"] != "atual" and not regras["ZERO_E_PASSO"]:

@@ -135,10 +135,13 @@ B2_REFERENCIA_ANTES_DA_APROVACAO = _R["B2_REFERENCIA_ANTES_DA_APROVACAO"]   # (b
 B2_VIZINHO_CONCORDANTE = _R["B2_VIZINHO_CONCORDANTE"]   # B2 ajustado: vizinho seguinte que concorda (até 2x) mantém o FRE (cartão 07/12 20:26 UTC)
 VERSOES_RAD = _R["VERSOES_RAD"]                         # (d) mecanismo A: versões vigentes do RAD
 RAD_NA_PRINCIPAL = _R["RAD_NA_PRINCIPAL"]               # versões do RAD também fora da contemporânea (decisão: só nela, cartão 07/12 20:26 UTC)
+# fase E, E5h (cartão do pesquisador de 15/12/2026, 10:23 UTC, "Posição mais recente, ajustada"): a tesouraria de cada versão do FRE do RAD (movimentação dos valores
+# mobiliários mantidos em tesouraria) entra como documento de tesouraria datado pela entrega daquela versão; os dados abertos guardam só a última versão
+TESOURARIA_POSICAO_MAIS_RECENTE = _R["TESOURARIA_POSICAO_MAIS_RECENTE"]
 FRE_DESMENTIDO_PELO_SEGUINTE = _R["FRE_DESMENTIDO_PELO_SEGUINTE"]   # marketdata (cartão 20/12/2026 02:31 UTC): FRE desmentido pelo ITR/DFP seguinte fica fora
 QUADRO_ANTES_DO_FLUXO = _R["QUADRO_ANTES_DO_FLUXO"]     # marketdata (cartão 20/12/2026 02:31 UTC): quadro 17.1 aprovado antes de aumento não o inclui
 CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "REGRA_A_POTENCIA_BRUTA", "B2_REFERENCIA_ANTES_DA_APROVACAO",
-                                    "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD", "RAD_NA_PRINCIPAL",
+                                    "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD", "RAD_NA_PRINCIPAL", "TESOURARIA_POSICAO_MAIS_RECENTE",
                                     "FRE_DESMENTIDO_PELO_SEGUINTE", "QUADRO_ANTES_DO_FLUXO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 

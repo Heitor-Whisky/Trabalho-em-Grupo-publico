@@ -21,9 +21,10 @@ ADAPTADOS = {"comum.py", "versao.py"}
 LINHAS_TROCADAS = {"v2_03_pregoes.py": {'CANDIDATOS = __import__("comum").RESTAURADOS_V224 / "data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"      # v2.24: restaurado do git':
                                         'CANDIDATOS = __import__("comum").CANDIDATOS      # marketdata: da configuração ("datados"; na 2.24, candidatos_formacao_v11_1.csv restaurado do git)'}}
 ORIGEM = {"etapas": "scripts", "camada": "camada_dados/scripts"}
-# os dois scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
-# arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25)
-DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py"}
+# os scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
+# arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25). O e04 (igual na 2.24 e na 2.25) entra pela chave TESOURARIA_POSICAO_MAIS_RECENTE (fase E, E5j):
+# a posição de tesouraria para leitura deixa a espécie indeterminada
+DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py", "e04_capitalizacao.py"}
 DESVIOS_2_25 = ROOT / "tests" / "ff3_desvios_2_25.diff"
 
 
@@ -402,7 +403,8 @@ def test_configuracoes_das_regras(tmp_path):
     base = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     for ruim in ({"regras": {k: v for k, v in base["regras"].items() if k != "ZERO_E_PASSO"}}, {"regras": base["regras"] | {"NOVA": True}},
                  {"regras": base["regras"] | {"ZERO_E_PASSO": 1}}, {"rad_versoes": ""}, {"regras": base["regras"] | {"FRE_TODA_HISTORIA": False}},
-                 {"regras": base["regras"] | {"ZERO_E_PASSO": False, "REINICIO_COM_TESTES": False}}):     # PORTAO sem FRE_TODA; ZERO_REGRA "i" sem zero
+                 {"regras": base["regras"] | {"ZERO_E_PASSO": False, "REINICIO_COM_TESTES": False}},     # PORTAO sem FRE_TODA; ZERO_REGRA "i" sem zero
+                 {"regras": base["regras"] | {"VERSOES_RAD": False, "RAD_NA_PRINCIPAL": False}}):     # tesouraria do RAD sem as versões do RAD
         arq = tmp_path / "ruim.json"
         arq.write_text(json.dumps(base | ruim), encoding="utf8")
         with pytest.raises(SystemExit):
@@ -547,7 +549,7 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
                                                   "Quantidade_Acoes_Ordinarias": pl.String, "Quantidade_Acoes_Preferenciais": pl.String}),
               "cvm_composicao": pl.DataFrame(comp, schema={"company_id": pl.String, "data_entrega": pl.Date, "QT_ACAO_ORDIN_CAP_INTEGR": pl.String,
                                                            "QT_ACAO_PREF_CAP_INTEGR": pl.String, "doc": pl.String, "data_ref": pl.Date, "versao": pl.Int64}, orient="row")}
-        fre_rad, itr_rad, _ = pac._versoes_rad(types.SimpleNamespace(ler_bytes=lambda p: Path(p).read_bytes(), ler_v2=lambda n: v2[n]))
+        fre_rad, itr_rad, _, _ = pac._versoes_rad(types.SimpleNamespace(ler_bytes=lambda p: Path(p).read_bytes(), ler_v2=lambda n: v2[n]))
         # vizinhos: os documentos que a cadeia usa (o FRE do RAD com quadro e os ITR de comp)
         itr_docs = pl.DataFrame([{"company_id": c_, "tipo_doc": tipo, "doc_id": f"{c_}-{ref}", "versao": ver, "data_pub": d_, "especie": e_, "emitidas": float(q_)}
                                  for c_, d_, on_, pn_, tipo, ref, ver in comp for e_, q_ in (("ON", on_), ("PN", pn_))])
@@ -701,3 +703,98 @@ def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
         else:
             assert out["g2"]["data_ref_efetiva"] == D("2020-01-31")
         assert out["h2"]["data_ref_efetiva"] == out["k2"]["data_ref_efetiva"] == out["l2"]["data_ref_efetiva"] == D("2020-01-31")
+
+
+def test_e02_le_a_tesouraria_de_cada_versao_do_fre_do_rad(tmp_path, monkeypatch):
+    """Fase E, E5h (cartão do pesquisador de 15/12/2026, "Posição mais recente, ajustada"): o trecho de movimentação da tesouraria de uma versão do FRE do RAD dá
+    o saldo final por espécie e exercício (só ações; classes da mesma espécie somam; exercício em curso com referência na entrega)."""
+    import importlib.util
+    c = load(_mundo(tmp_path))
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos()))
+    monkeypatch.syspath_prepend(str(PASTA / "etapas"))
+    spec = importlib.util.spec_from_file_location("comum", PASTA / "etapas" / "comum.py")
+    comum = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "comum", comum)
+    spec.loader.exec_module(comum)
+    pac = _modulo("e02_pacote_tes", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
+
+    def bloco(vm, esp, fim, q):
+        return (f"<MovimentacaoValoresMobiliariosMantidosTesouraria><CodigoValorMobiliario>{vm}</CodigoValorMobiliario><CodigoEspecieAcao>{esp}</CodigoEspecieAcao>"
+                f"<DataFimExercicioSocial>{fim}T00:00:00</DataFimExercicioSocial><QuantidadeFisicaSaldoFinal>{q}</QuantidadeFisicaSaldoFinal>"
+                "</MovimentacaoValoresMobiliariosMantidosTesouraria>")
+    xml = ("<Lista>" + bloco(1, 1, "2018-12-31", "32030599") + bloco(1, 2, "2018-12-31", "100") + bloco(1, 2, "2018-12-31", "50")
+           + bloco(3, 1, "2018-12-31", "999") + bloco(1, 1, "2019-12-31", "31000") + "</Lista>").encode()
+    out = pac._tesouraria_fre_trecho([("MovimentacaoValoresMobiliariosMantidosTesouraria.xml", xml), ("CapitalSocial.xml", b"<x/>")], date(2019, 5, 31))
+    assert out == {("ON", date(2018, 12, 31)): 32030599.0, ("PN", date(2018, 12, 31)): 150.0, ("ON", date(2019, 5, 31)): 31000.0}
+
+    # E5i, item 1: movimentações em cadeia da mesma classe não somam (FRE 8358 da 017655); classes diferentes com saldo coincidente somam
+    def elo(esp, cl, ini, fin):
+        return (f"<MovimentacaoValoresMobiliariosMantidosTesouraria><CodigoValorMobiliario>1</CodigoValorMobiliario><CodigoEspecieAcao>{esp}</CodigoEspecieAcao>"
+                f"<CodigoClasseAcaoPreferencial>{cl}</CodigoClasseAcaoPreferencial><DataFimExercicioSocial>2010-12-31T00:00:00</DataFimExercicioSocial>"
+                f"<QuantidadeFisicaSaldoInicial>{ini}</QuantidadeFisicaSaldoInicial><QuantidadeFisicaSaldoFinal>{fin}</QuantidadeFisicaSaldoFinal>"
+                "</MovimentacaoValoresMobiliariosMantidosTesouraria>")
+    xml = ("<Lista>" + elo(1, "", "3070731", "3036149") + elo(1, "", "3036149", "3020880") + elo(2, "1", "0", "500") + elo(2, "2", "500", "700") + "</Lista>").encode()
+    out = pac._tesouraria_fre_trecho([("MovimentacaoValoresMobiliariosMantidosTesouraria.xml", xml)], date(2011, 5, 31))
+    assert out == {("ON", date(2010, 12, 31)): 3020880.0, ("PN", date(2010, 12, 31)): 1200.0}
+    # exercício em curso sem data (0001-01-01 no XML do RAD): referência = último exercício datado + 1 ano ou a entrega, a menor; a datada da mesma referência vence
+    M = "MovimentacaoValoresMobiliariosMantidosTesouraria.xml"
+    xml = ("<Lista>" + bloco(1, 1, "0001-01-01", "77") + "</Lista>").encode()
+    assert pac._tesouraria_fre_trecho([(M, xml)], date(2011, 5, 31)) == {("ON", date(2011, 5, 31)): 77.0}
+    xml = ("<Lista>" + bloco(1, 1, "2010-12-31", "60") + bloco(1, 1, "0001-01-01", "77") + "</Lista>").encode()
+    assert pac._tesouraria_fre_trecho([(M, xml)], date(2011, 5, 31)) == {("ON", date(2010, 12, 31)): 60.0, ("ON", date(2011, 5, 31)): 77.0}
+    xml = ("<Lista>" + bloco(1, 1, "2010-12-31", "60") + bloco(1, 1, "2011-12-31", "65") + bloco(1, 1, "0001-01-01", "60") + "</Lista>").encode()
+    assert pac._tesouraria_fre_trecho([(M, xml)], date(2012, 1, 15)) == {("ON", date(2010, 12, 31)): 60.0, ("ON", date(2011, 12, 31)): 65.0, ("ON", date(2012, 1, 15)): 60.0}
+    xml = ("<Lista>" + bloco(1, 1, "2010-12-31", "60") + bloco(1, 1, "0001-01-01", "60") + "</Lista>").encode()
+    assert pac._tesouraria_fre_trecho([(M, xml)], date(2012, 1, 15)) == {("ON", date(2010, 12, 31)): 60.0, ("ON", date(2011, 12, 31)): 60.0}
+
+
+def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_path, monkeypatch):
+    """Fase E, E5i/E5j: versões do mesmo FRE com posições que nenhuma base de evento explica (conhecido na entrega da segunda), tesouraria negativa, que alcança as
+    emitidas da espécie no mesmo FRE e na data da posição (ou de espécie sem ações) e o mesmo saldo que o ITR/DFP da data põe na outra espécie vão para a lista."""
+    import importlib.util
+    c = load(_mundo(tmp_path))
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos()))
+    monkeypatch.syspath_prepend(str(PASTA / "etapas"))
+    spec = importlib.util.spec_from_file_location("comum", PASTA / "etapas" / "comum.py")
+    comum = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "comum", comum)
+    spec.loader.exec_module(comum)
+    pac = _modulo("e02_pacote_tes2", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
+    D = date.fromisoformat
+    linhas = [  # (cia, espécie, ref, ano_fre, doc, entrega, q)
+        ("A", "ON", "2014-12-31", 2015, "1", "2015-05-30", 100.0), ("A", "ON", "2014-12-31", 2015, "2", "2015-09-01", 200.0),   # contraditórias
+        ("B", "ON", "2012-12-31", 2013, "3", "2013-05-30", -5.0),                                                                 # negativa
+        ("C", "ON", "2011-12-31", 2012, "4", "2012-05-30", 1000.0),                                                               # = emitidas no FRE e na data
+        ("D", "PN", "2011-12-31", 2012, "5", "2012-05-30", 10.0),                                                                 # PN sem PN
+        ("E", "PN", "2014-03-31", 2014, "6", "2014-05-30", 300.0),                                                                # ITR pôs 300 na ON
+        ("F", "ON", "2014-12-31", 2015, "7", "2015-05-30", 50.0), ("F", "ON", "2014-12-31", 2015, "8", "2015-09-01", 50.0),      # iguais: fica
+        ("G", "ON", "2014-12-31", 2015, "9", "2015-05-30", 100.0), ("G", "ON", "2014-12-31", 2015, "10", "2015-09-01", 200.0),   # desdobramento 1:2 no meio
+        ("H", "ON", "2010-12-31", 2011, "11", "2011-05-30", 1000.0),                                                              # >= emitidas no FRE, não na data
+        ("I", "ON", "2010-12-31", 2011, "12", "2011-05-30", 32774246.0),     # = FRE; documento mais antigo da janela com 6.120 a mais, o mais próximo igual (021393)
+        ("J", "ON", "2014-12-31", 2015, "13", "2015-05-30", 1000.0), ("J", "ON", "2014-12-31", 2015, "14", "2015-09-01", 1800.0),   # 800 ações em 1 bi: imaterial
+    ]
+    tes = pl.DataFrame([{"company_id": a, "especie": e, "data_ref": D(r), "ano_fre": y, "doc_id": d, "tesouraria": q, "versao": 1, "tipo_doc": "FRE_tesouraria",
+                         "data_pub": D(p)} for a, e, r, y, d, p, q in linhas])
+    emit = pl.DataFrame([{"company_id": a, "doc_id": d, "especie": e, "tipo_doc": t, "emitidas": q, "data_ref": D(r), "data_pub": D(p), "descartado_por_inconsistencia": False}
+                         for a, d, e, t, q, r, p in
+                         [("A", "1", "ON", "FRE", 1e4, "2015-05-30", "2015-05-30"), ("A", "2", "ON", "FRE", 1e4, "2015-09-01", "2015-09-01"),
+                          ("B", "3", "ON", "FRE", 1e6, "2013-05-30", "2013-05-30"), ("C", "4", "ON", "FRE", 1000.0, "2012-05-30", "2012-05-30"),
+                          ("C", "d4", "ON", "DFP", 1000.0, "2011-12-31", "2012-03-30"), ("D", "5", "ON", "FRE", 1e6, "2012-05-30", "2012-05-30"),
+                          ("E", "6", "ON", "FRE", 1e6, "2014-05-30", "2014-05-30"), ("E", "6", "PN", "FRE", 1e6, "2014-05-30", "2014-05-30"),
+                          ("H", "11", "ON", "FRE", 900.0, "2011-05-30", "2011-05-30"), ("H", "d11", "ON", "DFP", 5000.0, "2010-12-31", "2011-03-30"),
+                          ("I", "12", "ON", "FRE", 32774246.0, "2011-05-30", "2011-05-30"), ("I", "f12", "ON", "FRE", 32780366.0, "2010-09-15", "2010-09-15"),
+                          ("I", "d12", "ON", "DFP", 32774246.0, "2010-12-31", "2011-03-30"), ("J", "13", "ON", "FRE", 1e9, "2015-05-30", "2015-05-30"),
+                          ("J", "14", "ON", "FRE", 1e9, "2015-09-01", "2015-09-01")]])
+    itr = pl.DataFrame([{"company_id": "E", "especie": "ON", "data_ref": D("2014-03-31"), "tesouraria": 300.0, "data_pub": D("2014-06-15")},
+                        {"company_id": "E", "especie": "PN", "data_ref": D("2014-03-31"), "tesouraria": 0.0, "data_pub": D("2014-06-15")}])
+    ev = pl.DataFrame([{"company_id": "G", "especie": "ON", "data_ex": D("2015-07-01"), "razao": 2.0}])
+    ler = pac._tesouraria_fre_para_leitura(tes, emit, itr, ev)
+    causa = {(r["company_id"], r["doc_id"]): (r["causa_leitura"], r["leitura_desde"]) for r in ler.iter_rows(named=True)}
+    assert causa == {("A", "1"): ("fre_contraditorio_entre_versoes", D("2015-09-01")), ("A", "2"): ("fre_contraditorio_entre_versoes", D("2015-09-01")),
+                     ("B", "3"): ("tesouraria_negativa", D("2013-05-30")), ("C", "4"): ("tesouraria_alcanca_as_emitidas", D("2012-05-30")),
+                     ("D", "5"): ("tesouraria_em_especie_sem_acoes", D("2012-05-30")), ("E", "6"): ("mesmo_saldo_na_outra_especie", D("2014-06-15")),
+                     ("I", "12"): ("tesouraria_alcanca_as_emitidas", D("2011-05-30"))}
+    # cadeia e bloco repetido nos dados abertos e no RAD (mesma função)
+    assert pac._saldos_sem_elos([("x", 3.0, 2.0), ("x", 2.0, 1.0)]) == [1]
+    assert pac._saldos_sem_elos([("x", 2.0, 1.0), ("x", 3.0, 2.0)]) == [0]                      # ordem inversa (020974)
+    assert pac._saldos_sem_elos([("x", 0.0, 5.0), ("x", 0.0, 5.0), ("y", 5.0, 7.0)]) == [0, 2]  # repetido conta uma vez; classes diferentes somam
