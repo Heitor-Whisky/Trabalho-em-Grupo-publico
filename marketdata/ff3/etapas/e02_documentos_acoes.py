@@ -286,10 +286,13 @@ def _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev, tol=0.005, janela_emiti
     docs_cia = {}
     for (cid, did, ref, pub), v in por_doc.items():
         docs_cia.setdefault(cid, []).append((ref, pub, v))
-    itr_t = {}
-    for r in itr.filter(pl.col("tesouraria").is_not_null()).select("company_id", "especie", "data_ref", "tesouraria").iter_rows(named=True):
+    itr_t, itr_pub = {}, {}
+    cols_itr = ["company_id", "especie", "data_ref", "tesouraria"] + (["data_pub"] if "data_pub" in itr.columns else [])
+    for r in itr.filter(pl.col("tesouraria").is_not_null()).select(cols_itr).iter_rows(named=True):
         k = (r["company_id"], r["especie"], r["data_ref"])
         itr_t[k] = max(itr_t.get(k, r["tesouraria"]), r["tesouraria"])
+        if r.get("data_pub") is not None:
+            itr_pub[k] = min(itr_pub.get(k, r["data_pub"]), r["data_pub"])
     extra = {}
     for r in linhas:
         nf = no_fre.get((r["company_id"], str(r["doc_id"])))
@@ -344,7 +347,9 @@ def _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev, tol=0.005, janela_emiti
         elif q > 0 and e_fre is not None and q >= (1 - tol) * e_fre and (e_ref is None or q >= (1 - tol) * e_ref):
             marca(r, "tesouraria_alcanca_as_emitidas", r["data_pub"])
         elif q > 0 and outra is not None and abs(outra - q) <= tol * q and not (itr_t.get((r["company_id"], r["especie"], r["data_ref"])) or 0) > 0:
-            marca(r, "mesmo_saldo_na_outra_especie", r["data_pub"])
+            # revisão do PR 114 (B1): conhecida quando os dois documentos estão entregues
+            k_o = (r["company_id"], "PN" if r["especie"] == "ON" else "ON", r["data_ref"])
+            marca(r, "mesmo_saldo_na_outra_especie", max(r["data_pub"], itr_pub.get(k_o, r["data_pub"])))
     sch = {**tes_fre.schema, "causa_leitura": pl.String, "leitura_desde": pl.Date, "emitidas_no_fre": pl.Float64, "emitidas_na_data": pl.Float64,
            "tesouraria_outra_especie_itr": pl.Float64}
     out = [{**{c: r[c] for c in tes_fre.columns}, "causa_leitura": causa[r["_i"]], "leitura_desde": desde[r["_i"]], "emitidas_no_fre": extra.get(r["_i"], (None,) * 3)[0],

@@ -659,14 +659,14 @@ def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_
                           ("I", "12", "ON", "FRE", 32774246.0, "2011-05-30", "2011-05-30"), ("I", "f12", "ON", "FRE", 32780366.0, "2010-09-15", "2010-09-15"),
                           ("I", "d12", "ON", "DFP", 32774246.0, "2010-12-31", "2011-03-30"), ("J", "13", "ON", "FRE", 1e9, "2015-05-30", "2015-05-30"),
                           ("J", "14", "ON", "FRE", 1e9, "2015-09-01", "2015-09-01")]])
-    itr = pl.DataFrame([{"company_id": "E", "especie": "ON", "data_ref": D("2014-03-31"), "tesouraria": 300.0},
-                        {"company_id": "E", "especie": "PN", "data_ref": D("2014-03-31"), "tesouraria": 0.0}])
+    itr = pl.DataFrame([{"company_id": "E", "especie": "ON", "data_ref": D("2014-03-31"), "tesouraria": 300.0, "data_pub": D("2014-06-15")},
+                        {"company_id": "E", "especie": "PN", "data_ref": D("2014-03-31"), "tesouraria": 0.0, "data_pub": D("2014-06-15")}])
     ev = pl.DataFrame([{"company_id": "G", "especie": "ON", "data_ex": D("2015-07-01"), "razao": 2.0}])
     ler = pac._tesouraria_fre_para_leitura(tes, emit, itr, ev)
     causa = {(r["company_id"], r["doc_id"]): (r["causa_leitura"], r["leitura_desde"]) for r in ler.iter_rows(named=True)}
     assert causa == {("A", "1"): ("fre_contraditorio_entre_versoes", D("2015-09-01")), ("A", "2"): ("fre_contraditorio_entre_versoes", D("2015-09-01")),
                      ("B", "3"): ("tesouraria_negativa", D("2013-05-30")), ("C", "4"): ("tesouraria_alcanca_as_emitidas", D("2012-05-30")),
-                     ("D", "5"): ("tesouraria_em_especie_sem_acoes", D("2012-05-30")), ("E", "6"): ("mesmo_saldo_na_outra_especie", D("2014-05-30")),
+                     ("D", "5"): ("tesouraria_em_especie_sem_acoes", D("2012-05-30")), ("E", "6"): ("mesmo_saldo_na_outra_especie", D("2014-06-15")),
                      ("I", "12"): ("tesouraria_alcanca_as_emitidas", D("2011-05-30"))}
     # cadeia e bloco repetido nos dados abertos e no RAD (mesma função)
     assert pac._saldos_sem_elos([("x", 3.0, 2.0), ("x", 2.0, 1.0)]) == [1]
