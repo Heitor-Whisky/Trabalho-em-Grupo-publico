@@ -177,7 +177,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     DES_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_prova"]))
             for r_ in E.ler_dado("acoes_docs_fre_confirmado_depois").iter_rows(named=True):
                 if r_.get("data_pub") is not None and r_.get("data_confirmacao") is not None:
-                    CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"]))
+                    CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"], str(r_["doc_id"])))
         if CONTEMP and usar_estados:
             # v2.14 (T1): seleção da âncora pelos estados contemporâneos (acoes_docs_*_temporal, e02); a versão armazenada só vale desde a própria entrega
             st_e = E.ler_dado("acoes_docs_emitidas_temporal").with_columns((pl.col("versao") > 1).alias("versao_maior_que_1"))
@@ -882,12 +882,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             em = empresa(ent)
             row = {"company_id": cid, "E": ent, "ano_mes": am, "d": d, "a": a, "finalidade": fin}
             if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
-                dp_ = [pv for (pb, pv) in DES_P.get(ent, []) if pb <= a < pv]
-                row["fre_desmentido_data_prova"] = max(dp_) if dp_ else None
-                row["fre_desmentido_prova_posterior"] = bool(dp_)
-                dc_ = [cv for (pb, cv) in CONF_P.get(ent, []) if pb <= a < cv]
-                row["fre_data_confirmacao"] = max(dc_) if dc_ else None
-                row["fre_confirmacao_posterior"] = bool(dc_)
+                row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = None, False
+                row["fre_data_confirmacao"], row["fre_confirmacao_posterior"] = None, False
             if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
                 row["tesouraria_para_leitura_ON"] = row["tesouraria_para_leitura_PN"] = None
                 row["tesouraria_do_itr_da_mesma_data_ON"] = row["tesouraria_do_itr_da_mesma_data_PN"] = False
@@ -1215,6 +1211,16 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                               else "reconciliada_com_seguinte" if row.get(f"recon_seguinte_{esp}") is True else "sem_reconciliacao_disponivel")
             row.pop("circ_classes_ON", None)
             row.pop("circ_classes_PN", None)
+            if CONTEMP and _cm0.FRE_DESMENTIDO_PELO_SEGUINTE:
+                # revisão do PR 117 (N4): a marca vale só na linha em que o FRE seria o documento usado, e não em toda a janela da companhia entre a entrega e a
+                # prova: prova posterior quando a linha não tem âncora ou a âncora de alguma espécie foi entregue antes do FRE desmentido (sem a regra, o FRE,
+                # mais novo, tomaria o lugar dela); confirmação posterior quando a âncora de alguma espécie é o próprio FRE confirmado depois
+                pubs_ = [row.get(f"pub_{e_}") for e_ in ("ON", "PN") if row.get(f"pub_{e_}") is not None]
+                dp_ = [pv for (pb, pv) in DES_P.get(ent, []) if pb <= a < pv and (not pubs_ or any(p_ < pb for p_ in pubs_))]
+                row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = (max(dp_) if dp_ else None), bool(dp_)
+                docs_ = {str(row.get(f"doc_{e_}")) for e_ in ("ON", "PN") if row.get(f"doc_{e_}") is not None}
+                dc_ = [cv for (pb, cv, dd_) in CONF_P.get(ent, []) if pb <= a < cv and dd_ in docs_]
+                row["fre_data_confirmacao"], row["fre_confirmacao_posterior"] = (max(dc_) if dc_ else None), bool(dc_)
             linhas.append(row)
         out = pl.DataFrame(linhas, infer_schema_length=None).sort("company_id", "d", "finalidade")
         if gravar:
