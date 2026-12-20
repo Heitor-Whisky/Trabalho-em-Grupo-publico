@@ -163,9 +163,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
             SEM_DATA_T = {(r_["company_id"], r_["especie"], str(r_["doc_id"]), r_["data_ref"]) for r_ in E.ler_dado("acoes_docs_tesouraria_fre_sem_data").iter_rows(named=True)}
         LEIT_DOC = {}                         # documento e data com alguma espécie para leitura (E5m: a outra espécie do mesmo documento também troca pelo ITR/DFP da data)
+        CONTRA_ = "fre_contraditorio_entre_versoes"   # cartão do pesquisador de 20/12/2026 03:23 UTC (Q1 da revisão do PR 114): fora também antes da entrega da versão que contradiz
         for (c_, e_, d_, r_), (ld_, ca_) in LEIT_T.items():
-            if ca_ != "mesmo_saldo_na_outra_especie" and ((c_, d_, r_) not in LEIT_DOC or ld_ < LEIT_DOC[(c_, d_, r_)]):
-                LEIT_DOC[(c_, d_, r_)] = ld_
+            if ca_ != "mesmo_saldo_na_outra_especie":
+                v_ = LEIT_DOC.get((c_, d_, r_))
+                LEIT_DOC[(c_, d_, r_)] = (min(ld_, v_[0]) if v_ else ld_, bool(v_ and v_[1]) or ca_ == CONTRA_)
         if CONTEMP and usar_estados:
             # v2.14 (T1): seleção da âncora pelos estados contemporâneos (acoes_docs_*_temporal, e02); a versão armazenada só vale desde a própria entrega
             st_e = E.ler_dado("acoes_docs_emitidas_temporal").with_columns((pl.col("versao") > 1).alias("versao_maior_que_1"))
@@ -872,6 +874,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
                 row["tesouraria_para_leitura_ON"] = row["tesouraria_para_leitura_PN"] = None
                 row["tesouraria_do_itr_da_mesma_data_ON"] = row["tesouraria_do_itr_da_mesma_data_PN"] = False
+                row["tesouraria_data_prova_ON"] = row["tesouraria_data_prova_PN"] = None
+                row["tesouraria_prova_posterior_ON"] = row["tesouraria_prova_posterior_PN"] = False
             Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
             # espécies: PN primeiro (saídas de conversão/acréscimo alimentam a ON)
             transf_e, transf_t = {}, {}
@@ -933,8 +937,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         # na lista, vale ele (salvo quando a causa é o mesmo saldo na outra espécie, porque aí é o ITR/DFP que está em dúvida); senão a espécie fica
                         # indeterminada (valor NA), com a causa; não cai para outra posição nem para tesouraria zero
                         def _lt(x_):
+                            # a causa vale desde leitura_desde; o FRE contraditório vale em qualquer data (com a data da prova e a marca de prova posterior)
                             l_ = LEIT_T.get((ent, esp, str(x_["doc_id"]), x_.get("ref_doc")))
-                            return l_[1] if l_ is not None and a >= l_[0] else None
+                            return l_[1] if l_ is not None and (a >= l_[0] or l_[1] == CONTRA_) else None
                         def _sd(x_):
                             return (ent, esp, str(x_["doc_id"]), x_.get("ref_doc")) in SEM_DATA_T
                         if ta is not None and anc["tipo"] != "SUCESSAO" and _sd(ta):
@@ -945,7 +950,11 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         c_ = _lt(ta) if ta is not None and anc["tipo"] != "SUCESSAO" else None
                         row[f"tesouraria_para_leitura_{esp}"] = c_
                         ld_ = LEIT_DOC.get((ent, str(ta["doc_id"]), ta.get("ref_doc"))) if ta is not None and anc["tipo"] != "SUCESSAO" else None
-                        doc_em_leitura_ = ld_ is not None and a >= ld_
+                        doc_em_leitura_ = ld_ is not None and (a >= ld_[0] or ld_[1])
+                        if c_ is not None or doc_em_leitura_:
+                            dp_ = LEIT_T[(ent, esp, str(ta["doc_id"]), ta.get("ref_doc"))][0] if c_ is not None else ld_[0]
+                            row[f"tesouraria_data_prova_{esp}"] = dp_
+                            row[f"tesouraria_prova_posterior_{esp}"] = a < dp_
                         if (c_ is not None and c_ != "mesmo_saldo_na_outra_especie") or (c_ is None and doc_em_leitura_):
                             mesma_ = escolher([x_ for x_ in tdocs if x_.get("tipo") in ("ITR", "DFP") and x_.get("ref_sel", x_["ref"]) == ta.get("ref_sel", ta["ref"]) and _lt(x_) is None],
                                               a, d)
