@@ -240,7 +240,6 @@ def _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev, tol=0.005, janela_emiti
         (entregues até o FRE; espécie ausente num documento conta zero; sem documento na janela, vale só o mesmo FRE);
       * mesmo_saldo_na_outra_especie: o ITR/DFP da mesma data põe a mesma quantidade (tol) na outra espécie e não põe tesouraria positiva nesta.
     Devolve a lista (colunas de tes_fre + causa_leitura, leitura_desde, emitidas_no_fre, emitidas_na_data, tesouraria_outra_especie_itr)."""
-    from datetime import timedelta as _td
     cum = _cum_eventos(ev)
     datas_ev = {}
     for (cid, esp), g in ev.group_by(["company_id", "especie"]):
@@ -308,7 +307,7 @@ def _tesouraria_fre_para_leitura(tes_fre, emit, itr, ev, tol=0.005, janela_emiti
         e_ref = None
         if r["data_ref"] is not None:
             vs = [v.get(r["especie"], 0.0) for ref, pub, v in docs_cia.get(r["company_id"], [])
-                  if ref is not None and r["data_ref"] - _td(days=janela_emitidas) <= ref <= r["data_ref"] and (pub is None or r["data_pub"] is None or pub <= r["data_pub"])]
+                  if ref is not None and 0 <= (r["data_ref"] - ref).days <= janela_emitidas and (pub is None or r["data_pub"] is None or pub <= r["data_pub"])]
             e_ref = max(vs) if vs else None
         outra = itr_t.get((r["company_id"], "PN" if r["especie"] == "ON" else "ON", r["data_ref"]))
         extra[r["_i"]] = (e_fre, e_ref, outra)
