@@ -575,3 +575,78 @@ def test_versoes_rad_fecham_com_a_conferencia_curada(tmp_path, monkeypatch):
     assert d8["decisao"].startswith("so_capital_autorizado_documento_contrario_no_meio") and d8["confirmacao_data"] == D("2019-12-01")
     d9 = decisao["9"]               # N1: o documento do meio é o mesmo número em milhares: não barra
     assert d9["decisao"].startswith("incluido") and d9["confirmacao_data"] == D("2019-12-01") and d9["confirmacao_posterior"] is False
+
+
+def _e02_pacote(tmp_path, monkeypatch, regras):
+    """O e02 do pacote com o comum do mundo sintético e as regras dadas."""
+    import importlib.util
+    c = load(_mundo(tmp_path))
+    monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos() | {"regras": regras}))
+    monkeypatch.syspath_prepend(str(PASTA / "etapas"))
+    spec = importlib.util.spec_from_file_location("comum", PASTA / "etapas" / "comum.py")
+    comum = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "comum", comum)
+    spec.loader.exec_module(comum)
+    return _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
+
+
+def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
+    """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,
+    que repete a antiga, fica fora com a data da prova; os outros casos não mudam."""
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"FRE_DESMENTIDO_PELO_SEGUINTE": True})
+    D = date.fromisoformat
+    kd = ["company_id", "tipo_doc", "doc_id", "versao"]
+    linhas = []
+
+    def doc(cid, tipo, did, pub, on, pn=0.0):
+        for e_, q_ in (("ON", on), ("PN", pn)):
+            linhas.append({"company_id": cid, "tipo_doc": tipo, "doc_id": did, "versao": 1, "especie": e_, "data_pub": D(pub), "data_ref": D(pub), "emitidas": q_})
+    doc("A", "ITR", "a1", "2019-11-10", 100.0, 50.0)
+    doc("A", "FRE", "a2", "2020-01-31", 150.0, 50.0)
+    doc("A", "ITR", "a3", "2020-05-10", 100.0, 50.0)      # desmente: repete a antiga em todas as espécies
+    doc("B", "ITR", "b1", "2019-11-10", 100.0)
+    doc("B", "FRE", "b2", "2020-01-31", 150.0)
+    doc("B", "ITR", "b3", "2020-05-10", 150.0)            # repete o FRE: fica
+    doc("C", "ITR", "c1", "2019-11-10", 100.0)
+    doc("C", "FRE", "c2", "2020-01-31", 150.0)
+    doc("C", "ITR", "c3", "2020-09-30", 100.0)            # o primeiro ITR/DFP passa de 200 dias: fica
+    doc("D", "ITR", "d1", "2019-11-10", 100.0)
+    doc("D", "FRE", "d2", "2020-01-31", 150.0)
+    doc("D", "ITR", "d3", "2020-05-10", 120.0)            # nenhum dos dois: fica
+    doc("E", "ITR", "e1", "2019-11-10", 150000.0)
+    doc("E", "FRE", "e2", "2020-01-31", 150.0)
+    doc("E", "ITR", "e3", "2020-05-10", 150000.0)         # bate com o FRE em escala de mil (N1): não desmente
+    doc("F", "ITR", "f1", "2019-11-10", 100.0)
+    doc("F", "FRE", "f2", "2020-01-31", 100.0)
+    doc("F", "ITR", "f3", "2020-05-10", 100.0)            # o FRE não muda a quantidade: fica
+    emit = pl.DataFrame(linhas)
+    fora = pac.fre_desmentidos(emit, kd)
+    assert sorted(set(fora["doc_id"])) == ["a2"] and sorted(fora["especie"]) == ["ON", "PN"]
+    (r,) = pac._DESMENTIDOS_D225
+    assert (r["doc_id"], r["anterior_doc_id"], r["prova_doc_id"], r["data_prova"]) == ("a2", "a1", "a3", D("2020-05-10"))
+
+
+def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
+    """Cartão de 20/12/2026 ("Não subtrair"): FRE cujo quadro 17.1, aprovado antes de um aumento registrado até a entrega, repete a quantidade do documento
+    anterior vale na véspera do aumento (o motor não desconta na projeção para trás um aumento que o quadro não inclui). Com a chave desligada, nada muda."""
+    D = date.fromisoformat
+    for ligada in (True, False):
+        pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"QUADRO_ANTES_DO_FLUXO": ligada})
+        pac._FLUXOS_D42 = {("G", "ON"): [(D("2020-01-31"), D("2020-01-31"), 54e6)], ("H", "ON"): [(D("2020-01-31"), D("2020-01-31"), 54e6)]}
+        base = {"versao": 1, "especie": "ON", "ref_base_fre": None, "evento_pos_razao": None, "evento_pos_aprovado_em": None}
+        emit = pl.DataFrame([
+            base | {"company_id": "G", "tipo_doc": "ITR", "doc_id": "g1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "G", "tipo_doc": "FRE", "doc_id": "g2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            # o quadro já inclui o aumento (não repete o anterior): nada muda
+            base | {"company_id": "H", "tipo_doc": "ITR", "doc_id": "h1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 33.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "H", "tipo_doc": "FRE", "doc_id": "h2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+        ])
+        ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
+        out = {r["doc_id"]: r for r in pac.alinhar_base(emit, ev).iter_rows(named=True)}
+        if ligada:
+            assert (out["g2"]["base_do_documento"], out["g2"]["data_ref_efetiva"]) == ("pre_fluxo_quadro_17_1_desatualizado", D("2020-01-30"))
+        else:
+            assert out["g2"]["data_ref_efetiva"] == D("2020-01-31")
+        assert out["h2"]["data_ref_efetiva"] == D("2020-01-31")

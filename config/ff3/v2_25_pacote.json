@@ -57,7 +57,9 @@
   "ANCORA_NA_DATA_EX": true,
   "CAPITAL_EM_REAIS_IGNORADO": true,
   "ITR_CONTRA_FRE_ZERO": true,
-  "EMPATE_ITR_ANTES_DO_FRE": true
+  "EMPATE_ITR_ANTES_DO_FRE": true,
+  "FRE_DESMENTIDO_PELO_SEGUINTE": true,
+  "QUADRO_ANTES_DO_FLUXO": true
  },
  "rad_versoes": "C:/motor_execucoes/fre_versoes_rad_20261207"
 }
