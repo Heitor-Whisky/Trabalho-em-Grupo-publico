@@ -27,7 +27,7 @@ As outras 6 linhas são os meses anteriores à conversão (002429 10 e 11/2020; 
 
 **Arquivos do pacote.** Dos 188, 179 são idênticos byte a byte. Os 9 diferentes são as duas tabelas e os registros da própria execução: três de `aberturas/e04_capitalizacao`, `insumos/resumo.json`, `manifest.json` e dois logs.
 
-**Controle.** A r3 rodou com um código anterior (`36764d6e`), e o e04 mudou entre os dois. `scripts/controle.sh` roda o código do PR sem a chave, para separar o efeito do código do efeito do arquivo. Resultado pendente: esperava a trava pesada quando este texto foi escrito.
+**Controle.** A r3 rodou com um código anterior (`36764d6e`), e o e04 mudou entre os dois. `scripts/controle.sh` roda o código do PR sem a chave, para separar o efeito do código do efeito do arquivo. As 84 tabelas saem iguais às da r3, e as duas do e04 são idênticas byte a byte. Toda a diferença vem do arquivo de conversões. Levou 34 s, pico de 1,96 GB.
 
 ## Contra a simulação da E5o
 
@@ -46,7 +46,7 @@ A rodada com `TESOURARIA_POSICAO_MAIS_RECENTE` ligada, que é a configuração d
 - Cadeia: 34 s, pico de 1,49 GB, sob a trava pesada. Saída 0.
 - Comparação: pelo `conferir`, pico de 2,25 GB (teto 4 GB).
 - A cópia conferiu com a r3 antes da rodada, e a r3 ficou intacta depois (188 de 188 arquivos pelo sha256).
-- Nada foi apagado. Ficam o pacote `ff3_pacote_v2_25_e5r` e o código em `ff3_fonte_20261213/repo_e5r_3563`.
+- Nada foi apagado. Ficam os pacotes `ff3_pacote_v2_25_e5r` e `ff3_pacote_v2_25_e5r_controle` e o código em `ff3_fonte_20261213/repo_e5r_3563`.
 
 ## Arquivos
 

@@ -1,0 +1,22 @@
+
+### tabelas só na r3 / só na E5r
+   ([], [])
+
+### tabelas
+   {'comparadas': 84, 'iguais': 84}
+
+### tabelas diferentes
+
+### chave e colunas
+   (0, True, 64715, 64715)
+
+### colunas que mudam
+
+### conferência: a ON em tesouraria sobe exatamente a PN convertida; emitidas ON não mudam
+
+### linhas
+
+### sem atribuição
+
+### resumo
+[conferir] fim: código 0, pico 2.21 GB (teto 4.0 GB), 2.7 s
