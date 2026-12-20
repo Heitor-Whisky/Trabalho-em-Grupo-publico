@@ -53,7 +53,7 @@
   "regras_que_tem_de_estar_ligadas": ["QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "B2_REFERENCIA_ANTES_DA_APROVACAO", "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD",
                                       "ZERO_E_PASSO", "REINICIO_COM_TESTES", "FRE_TODA_HISTORIA", "PORTAO_FRE_CONFIRMADO", "ANCORA_NA_DATA_EX", "CAPITAL_EM_REAIS_IGNORADO",
                                       "ITR_CONTRA_FRE_ZERO", "EMPATE_ITR_ANTES_DO_FRE"],
-  "regras_que_entram_com_os_prs": {"TESOURARIA_POSICAO_MAIS_RECENTE": 114},
+  "regras_que_entram_com_os_prs": {"TESOURARIA_POSICAO_MAIS_RECENTE": 114, "FRE_DESMENTIDO_PELO_SEGUINTE": 117, "QUADRO_ANTES_DO_FLUXO": 117},
   "tabela": "capitalizacao_documental.parquet (variante contemporânea), a linha-base da F2"
  },
  "f2_capitalizacao": {
