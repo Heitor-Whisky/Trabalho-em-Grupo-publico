@@ -8,7 +8,7 @@ O cartão da tesouraria impossível, que a E5o dava como sem resposta, foi respo
 
 1. **A regra nova faz o que foi pedido.** Mudam exatamente as 33 linhas (28 meses e 5 dezembros) e nenhuma outra. As 33 têm a data da prova e a marca, e nenhuma linha fora delas é marcada.
 2. **30 ficam NA** (25 meses e 5 dezembros), com a causa `fre_contraditorio_entre_versoes`, **e 3 usam a DFP** (019836), com o valor exato da r3.
-3. **São 9 companhias, não 10.**
+3. **São 9 companhias, não 10.** O `resumo_contradicao_posterior.json` da E5o também traz 9.
 4. **O B1 não muda nada.**
 5. **Fora da tesouraria não aparece efeito.**
 
@@ -20,7 +20,7 @@ A DFP existe na CVM em dois casos que pude conferir no PC: 020265 (entregue em 2
 
 ## As 33 linhas
 
-Valores em R$ milhões. "Prova" é a entrega da primeira versão que contradiz.
+Valores em R$ milhões. "Prova" é a entrega da primeira versão que contradiz além da tolerância do e02. Por isso, no 011312 ela é de 28/04/2015: os FRE desde 24/10/2014 já diferem, mas só em 9 ações ON e 4 PN.
 
 | companhia | linha | espécie | valor r3 | valor E5o | valor E5p | tesouraria r3 | tesouraria E5o (FRE, posição) | ITR/DFP usado | data da prova | marca |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -64,6 +64,10 @@ As quatro linhas ficam NA, como a regra manda. Os FRE entregues de 31/05/2013 a 
 
 A PN não é contestada: zero, do ITR 22389.
 
+## Conferência por outro caminho
+
+O `e5p_contradicao_posterior.py` não usa a marca do código: procura as linhas cujo documento escolhido só depois foi contraditado. Na E5o achava as 33, todas com valor. Agora acha 30, **todas sem valor**, e o 019836 saiu, porque usa a DFP. Nenhuma linha com valor usa posição contradita depois.
+
 ## O que se perde nas 30 linhas
 
 | companhia | linhas NA | o que os documentos mostram |
@@ -85,7 +89,7 @@ No 019836, que usa a DFP, só uma versão destoa: a 31180, com 5.814.078, o dobr
 
 ## B1: mesmo saldo na outra espécie
 
-Nenhuma mudança. A lista segue com 502 posições, 101 por essa causa, com as mesmas causas e datas. As linhas afetadas são as mesmas 5: 012653 (05 e 06/2014) e 024112 (05 a 07/2019). Nesta base não há posição em que o ITR/DFP tenha sido entregue depois e a ordem importe.
+Nenhuma mudança. A lista segue com 502 posições, 101 por essa causa, com as mesmas causas e datas. As linhas afetadas são as mesmas 5: 012653 (05 e 06/2014) e 024112 (05 a 07/2019). O motivo: nas 101 posições, o ITR/DFP da mesma data já tinha sido entregue quando o FRE saiu (nenhum posterior).
 
 ## Linhas sem valor por tesouraria_para_leitura
 
@@ -100,7 +104,7 @@ Na E5o eram 142 meses (46 com valor na r3) e 11 dezembros (3). Nenhuma linha per
 
 ## Fora da tesouraria
 
-**Não aparece efeito.** 51 das 57 tabelas da r3 são idênticas; as outras 6 são as de tesouraria e a capitalização, e a lista é a mesma da E5o. Contra a E5o só mudam as 33 linhas. Nelas, estado, emitidas, quantidade e valor da espécie ficam vazios como consequência do NA. Há quatro colunas novas, as duas da data da prova e as duas da marca.
+**Não aparece efeito.** 51 das 56 tabelas comparadas da r3 são idênticas; as outras 5 são quatro de tesouraria e a capitalização. Há duas tabelas novas, `acoes_docs_tesouraria_fre_para_leitura` e `acoes_docs_tesouraria_fre_sem_data`. É o mesmo quadro da E5o, cujo LEIA_ME dizia 57, 6 e uma tabela nova: a contagem certa é esta. Contra a E5o só mudam as 33 linhas. Nelas, estado, emitidas, quantidade e valor da espécie ficam vazios como consequência do NA. Há quatro colunas novas, as duas da data da prova e as duas da marca.
 
 ## Comparação
 
@@ -119,4 +123,4 @@ O efeito soma só linhas com valor dos dois lados.
 
 ## Arquivos
 
-`scripts/`: novos, `e5p_prova_posterior.py` (as 33 linhas e o B1), `e5p_docs_da_data.py` (todos os documentos de cada posição), `e5p_dfp_ausente.py` e `e5p_tabela_33.py`; os outros são os da E5o. Nas colunas dos scripts E5i e E5j, "e5i" ou "e5j" quer dizer a rodada nova (E5p) e "definitiva", a r3. As 33 linhas estão em `saidas/leitura/linhas_33.csv` e `docs_da_data_33.csv`. `log_rodadas.txt` mostra o `e5p_contra_e5o` com saída 2 na primeira vez (nome de arquivo errado) e 0 na segunda.
+`scripts/`: novos, `e5p_prova_posterior.py` (as 33 linhas e o B1), `e5p_docs_da_data.py` (todos os documentos de cada posição), `e5p_dfp_ausente.py` e `e5p_tabela_33.py`; os outros são os da E5o. Nas colunas dos scripts E5i e E5j, "e5i" ou "e5j" quer dizer a rodada nova (E5p) e "definitiva", a r3. As 33 linhas estão em `saidas/leitura/linhas_33.csv` e `docs_da_data_33.csv`. Três scripts só de leitura (`e5p_docs_da_data.py`, `e5p_dfp_ausente.py` e `e5p_tabela_33.py`) rodaram direto, com `python -I`, fora do `conferir`, e não estão no log. `log_rodadas.txt` mostra o `e5p_contra_e5o` com saída 2 na primeira vez (nome de arquivo errado) e 0 na segunda.
