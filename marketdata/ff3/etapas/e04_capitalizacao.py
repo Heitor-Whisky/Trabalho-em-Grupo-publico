@@ -864,6 +864,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             row = {"company_id": cid, "E": ent, "ano_mes": am, "d": d, "a": a, "finalidade": fin}
             if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
                 row["tesouraria_para_leitura_ON"] = row["tesouraria_para_leitura_PN"] = None
+                row["tesouraria_do_itr_da_mesma_data_ON"] = row["tesouraria_do_itr_da_mesma_data_PN"] = False
             Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
             # espécies: PN primeiro (saídas de conversão/acréscimo alimentam a ON)
             transf_e, transf_t = {}, {}
@@ -921,11 +922,22 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                     ta = alt_
                                     row[f"tesouraria_origem_compatibilizada_{esp}"] = True
                     if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
-                        # fase E, E5j: a posição escolhida está na lista de leitura desde antes da data de informação: espécie indeterminada (valor NA), com a causa; não cai
-                        # para outra posição nem para tesouraria zero
-                        lt_ = LEIT_T.get((ent, esp, str(ta["doc_id"]), ta.get("ref_doc"))) if ta is not None and anc["tipo"] != "SUCESSAO" else None
-                        row[f"tesouraria_para_leitura_{esp}"] = lt_[1] if lt_ is not None and a >= lt_[0] else None
-                        if row[f"tesouraria_para_leitura_{esp}"] is not None:
+                        # fase E, E5j/E5l: a posição escolhida está na lista de leitura desde antes da data de informação. Se o ITR/DFP da mesma data traz tesouraria que não está
+                        # na lista, vale ele (salvo quando a causa é o mesmo saldo na outra espécie, porque aí é o ITR/DFP que está em dúvida); senão a espécie fica
+                        # indeterminada (valor NA), com a causa; não cai para outra posição nem para tesouraria zero
+                        def _lt(x_):
+                            l_ = LEIT_T.get((ent, esp, str(x_["doc_id"]), x_.get("ref_doc")))
+                            return l_[1] if l_ is not None and a >= l_[0] else None
+                        c_ = _lt(ta) if ta is not None and anc["tipo"] != "SUCESSAO" else None
+                        row[f"tesouraria_para_leitura_{esp}"] = c_
+                        if c_ is not None and c_ != "mesmo_saldo_na_outra_especie":
+                            mesma_ = escolher([x_ for x_ in tdocs if x_.get("tipo") in ("ITR", "DFP") and x_.get("ref_sel", x_["ref"]) == ta.get("ref_sel", ta["ref"]) and _lt(x_) is None],
+                                              a, d)
+                            if mesma_ is not None:
+                                ta = mesma_
+                                row[f"tesouraria_para_leitura_{esp}"] = c_ = None
+                                row[f"tesouraria_do_itr_da_mesma_data_{esp}"] = True
+                        if c_ is not None:
                             INFO[esp]["indeterminado"] = True
                     if anc["tipo"] == "SUCESSAO":
                         TES[esp] = {c: 0.0 for c in Q[esp]}
@@ -994,6 +1006,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         TES[esp] = None
                         row[f"tesouraria_indeterminada_{esp}"] = True
                     e_tot = sum(Q[esp].values())
+                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE and e_tot == 0 and TES.get(esp):
+                        TES[esp] = {c: 0.0 for c in TES[esp]}      # fase E, E5l: espécie sem ação emitida: a tesouraria dela não entra (nem torna a espécie inconsistente)
                     t_tot = sum(TES[esp].values()) if TES.get(esp) else 0.0
                     row[f"sem_tes_{esp}"] = TES.get(esp) is None and e_tot > 0          # classe com zero emitidas não precisa de tesouraria
                     c_tot = e_tot - t_tot

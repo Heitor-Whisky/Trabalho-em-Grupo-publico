@@ -610,9 +610,16 @@ def test_e02_le_a_tesouraria_de_cada_versao_do_fre_do_rad(tmp_path, monkeypatch)
     xml = ("<Lista>" + elo(1, "", "3070731", "3036149") + elo(1, "", "3036149", "3020880") + elo(2, "1", "0", "500") + elo(2, "2", "500", "700") + "</Lista>").encode()
     out = pac._tesouraria_fre_trecho([("MovimentacaoValoresMobiliariosMantidosTesouraria.xml", xml)], date(2011, 5, 31))
     assert out == {("ON", date(2010, 12, 31)): 3020880.0, ("PN", date(2010, 12, 31)): 1200.0}
-    # exercício em curso sem data (0001-01-01 no XML do RAD): referência = entrega
+    # exercício em curso sem data (0001-01-01 no XML do RAD): referência = último exercício datado + 1 ano ou a entrega, a menor; a datada da mesma referência vence
+    M = "MovimentacaoValoresMobiliariosMantidosTesouraria.xml"
     xml = ("<Lista>" + bloco(1, 1, "0001-01-01", "77") + "</Lista>").encode()
-    assert pac._tesouraria_fre_trecho([("MovimentacaoValoresMobiliariosMantidosTesouraria.xml", xml)], date(2011, 5, 31)) == {("ON", date(2011, 5, 31)): 77.0}
+    assert pac._tesouraria_fre_trecho([(M, xml)], date(2011, 5, 31)) == {("ON", date(2011, 5, 31)): 77.0}
+    xml = ("<Lista>" + bloco(1, 1, "2010-12-31", "60") + bloco(1, 1, "0001-01-01", "77") + "</Lista>").encode()
+    assert pac._tesouraria_fre_trecho([(M, xml)], date(2011, 5, 31)) == {("ON", date(2010, 12, 31)): 60.0, ("ON", date(2011, 5, 31)): 77.0}
+    xml = ("<Lista>" + bloco(1, 1, "2010-12-31", "60") + bloco(1, 1, "2011-12-31", "65") + bloco(1, 1, "0001-01-01", "60") + "</Lista>").encode()
+    assert pac._tesouraria_fre_trecho([(M, xml)], date(2012, 1, 15)) == {("ON", date(2010, 12, 31)): 60.0, ("ON", date(2011, 12, 31)): 65.0, ("ON", date(2012, 1, 15)): 60.0}
+    xml = ("<Lista>" + bloco(1, 1, "2010-12-31", "60") + bloco(1, 1, "0001-01-01", "60") + "</Lista>").encode()
+    assert pac._tesouraria_fre_trecho([(M, xml)], date(2012, 1, 15)) == {("ON", date(2010, 12, 31)): 60.0, ("ON", date(2011, 12, 31)): 60.0}
 
 
 def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_path, monkeypatch):

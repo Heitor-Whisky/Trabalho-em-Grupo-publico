@@ -197,7 +197,7 @@ def _tesouraria_fre_trecho(blobs, entrega):
     Devolve {(espécie, referência): quantidade}."""
     import re as _re
     from datetime import date as _d
-    blocos = {}
+    lidos = []
     for n, b in blobs:
         if "MovimentacaoValoresMobiliariosMantidosTesouraria" not in n:
             continue
@@ -208,9 +208,21 @@ def _tesouraria_fre_trecho(blobs, entrega):
             q, fim = _num_br(g(b"QuantidadeFisicaSaldoFinal")), (g(b"DataFimExercicioSocial") or "")[:10]
             if q is None or len(fim) != 10:
                 continue
-            # exercício em curso sem data no XML (0001-01-01; E5k: 58 posições, saldo inicial = final do último exercício datado): referência = entrega, como em tesouraria_fre
-            ref = entrega if fim < "1900" else min(_d.fromisoformat(fim), entrega)
-            blocos.setdefault(("ON" if g(b"CodigoEspecieAcao") == "1" else "PN", ref), []).append((g(b"CodigoClasseAcaoPreferencial"), _num_br(g(b"QuantidadeFisicaSaldoInicial")), q))
+            lidos.append(("ON" if g(b"CodigoEspecieAcao") == "1" else "PN", None if fim < "1900" else _d.fromisoformat(fim),
+                          (g(b"CodigoClasseAcaoPreferencial"), _num_br(g(b"QuantidadeFisicaSaldoInicial")), q)))
+    # exercício em curso sem data no XML (0001-01-01; E5k/E5l: 58 posições, saldo inicial = final do último exercício datado): referência = fim do exercício em curso
+    # (último exercício datado do documento + 1 ano) ou a entrega, a menor; a posição datada da mesma referência vence (FRE que repete um saldo antigo: 020931)
+    datados = [f for _e, f, _b in lidos if f is not None]
+    u = max(datados) if datados else None
+    em_curso = entrega if u is None else min(entrega, u.replace(year=u.year + 1, day=28) if (u.month, u.day) == (2, 29) else u.replace(year=u.year + 1))
+    blocos = {}
+    for esp, fim, bl in lidos:
+        if fim is not None:
+            blocos.setdefault((esp, min(fim, entrega)), []).append(bl)
+    datadas = set(blocos)
+    for esp, fim, bl in lidos:
+        if fim is None and (esp, em_curso) not in datadas:
+            blocos.setdefault((esp, em_curso), []).append(bl)
     return {k: sum(bs[i][2] for i in _saldos_sem_elos(bs)) for k, bs in blocos.items()}
 
 
