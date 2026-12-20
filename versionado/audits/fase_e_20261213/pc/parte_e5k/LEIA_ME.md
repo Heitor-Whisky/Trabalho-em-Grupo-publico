@@ -8,17 +8,18 @@ As regras da tesouraria impossível seguem a opção recomendada do cartão, **a
 
 ## Resultado
 
-**Nenhuma linha tem posição da lista, com a causa já conhecida, e valor seguindo.** Isso vale para a posição usada e para posição da lista mais recente que a usada. Toda linha marcada fica sem valor, e nenhuma linha perde o valor sem marca.
+**Nenhuma linha tem posição da lista, com a causa já conhecida, e valor seguindo.** Isso vale para a posição usada e para posição da lista mais recente que a usada. Toda linha marcada fica sem valor, e nenhuma linha perde o valor sem marca. O e04 procura a lista pela companhia do documento (`E`), que só difere da companhia da linha no 017450 (usa o 023450, fora da lista); refeita por essa chave, a conferência também dá zero.
 
 Dois pontos a corrigir antes de adotar:
 
 1. **O 021393 voltou a capitalização zero** (107 meses e 9 dezembros; na r3, 96 e 8). A tesouraria de 31/12/2010 (32.774.246) é igual às emitidas do mesmo FRE, mas a regra nova exige também que ela alcance o maior número de emitidas dos 120 dias anteriores. O FRE 2982, de 16/09/2010, trazia 32.780.366, 6.120 ações a mais (0,02%), e a posição saiu da lista. Sugestão: comparar com o documento mais próximo da posição (FRE 4038, de 30/12/2010: 32.774.246) em vez do máximo da janela, ou aceitar uma tolerância de 0,5%.
 2. **PN sem ação emitida apaga o valor da companhia.** Em 164 dos 228 meses e 15 dos 21 dezembros sem valor, a marca está numa PN que a r3 registra com emissão zero documentada. O valor não depende dessa posição, mas a companhia inteira vira NA: 005312 (96 meses e 8 dezembros), 020788 (33 e 4), 009393 (9), 004030 (8), 021091 (6 e 1), 021130 (6 e 1), 022551 (6 e 1). Sugestão: com emissão zero documentada na espécie, registrar a causa e não deixar a espécie indeterminada.
 
-Outros dois, para decidir:
+Outros três, para decidir:
 
 3. **021180, 08 a 11/2010: as emitidas parecem erradas já na r3.** São 671.784 nesses meses e 168.877.126 em 01/2011, e a capitalização pula de R$ 6 milhões para R$ 1,4 bilhão. A tesouraria nova, 511.100, só expõe o problema: derruba em 76% um valor que já não fazia sentido. É das emitidas, não da regra da tesouraria; não procurei a causa.
 4. **Posição que só depois se mostra contraditória.** 70 meses e 9 dezembros usam posição da lista antes da data em que a causa é conhecida. É o que a regra pede (sem informação futura), mas alguns efeitos são grandes: 014460 (−26% a −27%), 006173 em 12/2013 (+9,5%), 020575 (até 9,9%). Lista em `saidas/leitura/usa_posicao_contradita_depois.csv`.
+5. **Divergência pequena também apaga a linha.** No 020494 (12/2012, R$ 4,3 bi na r3), as versões dizem 100.200 e 101.000: 800 ações, 0,0005% das emitidas. Com diferença abaixo de 0,5% das emitidas estão 24 dos 48 meses contraditórios com emissão (016101, 019836, 019909, 020494, 024384) e 3 dos 5 dezembros (019836, 019909, 020494). Uma tolerância sobre as emitidas manteria essas linhas; falta escolher qual valor usar. Tabela em `saidas/leitura/materialidade_contradicao.csv`.
 
 ## Linhas sem valor por tesouraria_para_leitura
 
@@ -62,7 +63,20 @@ Os 70 blocos em cadeia do RAD ficam com o último saldo, inclusive os 2 do 02097
 | mensal, E5j para E5k | 560 | 36 | 40 | 116 | 22 | 118 | 228 | −R$ 57,0 bi |
 | dezembro, E5j para E5k | 52 | 3 | 4 | 11 | 2 | 11 | 21 | −R$ 5,0 bi |
 
-O efeito soma só linhas com valor dos dois lados. A capitalização da r3 nas linhas que viram NA soma R$ 718,8 bi nos meses (271,9 da PN sem emissão) e R$ 49,7 bi nos dezembros (24,3). De E5j para E5k, R$ 48,3 bi são o 021393.
+O efeito soma só linhas com valor dos dois lados. A capitalização da r3 nas linhas que viram NA soma R$ 718,0 bi nos meses (271,9 da PN sem emissão) e R$ 49,7 bi nos dezembros (24,3). De E5j para E5k, R$ 48,3 bi são o 021393.
+
+**Dezembros com 5% ou mais contra a r3 (13):** 006173/2013 (+9,5%) e 2014 (+6,4%), 011312/2012 (−8,3%), 2015 (−17,3%) e 2018 (+5,0%), 014460/2012 (−26,4%), 016101/2018 (−7,2%), 020028/2010 (+37,8%), 020141/2010 (+6,7%), 020451/2016 (+52,0%), 020656/2010 (+5,5%), 021393/2010 (−100%) e 022365/2012 (−34,5%).
+
+Causa da mudança contra a r3, em linhas:
+
+| causa | meses | efeito | dezembros | efeito |
+|---|---|---|---|---|
+| estava travada na E5g | 1.515 | −11,8 bi | - | - |
+| não havia tesouraria antes | 1.047 | −117,6 bi | 25 | −0,7 bi |
+| mesma data, outra quantidade | 987 | +2,1 bi | 44 | −0,2 bi |
+| data mais recente | 258 | −0,3 bi | 227 | −4,3 bi |
+| data mais antiga | 4 | −0,1 bi | 16 | +0,1 bi |
+| só muda o documento ou a data | 2.496 | 0 | 241 | 0 |
 
 **Fora da tesouraria não há efeito novo.** 51 das 57 tabelas são idênticas às da r3; as 6 diferentes são as de tesouraria (a por classe entrou agora, pela correção dos dados abertos) e a capitalização. 276 meses e 24 dezembros mudam também em colunas de fora da tesouraria: as linhas marcadas, que perdem emitidas, estado e quantidade, e as mesmas consequências da E5j (021393, 025399, 004170, 014664, 025003).
 
@@ -74,8 +88,10 @@ Sobram 18 meses e 1 dezembro com tesouraria negativa vinda do ITR (022349, 02350
 
 ## Datas 0001-01-01
 
-58 posições, de 51 FRE e 11 companhias (003980, 016101, 019763, 019909, 020036, 020435, 020931, 021016, 021482, 022187, 022357); 41 têm saldo. Todas vêm do RAD: o próprio XML do FRE traz `DataFimExercicioSocial` como 0001-01-01, ao lado de exercícios com data normal. Os dados abertos não têm nenhuma. Nenhuma linha da tabela usa essas posições; 7 do 003980 (PN) estão na lista como contraditórias. Documento a documento: `saidas/leitura/posicoes_data_0001.csv`. Sugestão: descartar no leitor do trecho, com a causa registrada, já que a posição não tem data.
+58 posições, de 51 FRE e 11 companhias (003980, 016101, 019763, 019909, 020036, 020435, 020931, 021016, 021482, 022187, 022357); 41 têm saldo. Todas vêm do RAD: o próprio XML do FRE traz `DataFimExercicioSocial` como 0001-01-01, ao lado de exercícios com data normal. Os dados abertos não têm nenhuma. Nenhuma linha da tabela usa essas posições; 7 do 003980 (PN) estão na lista como contraditórias. Documento a documento: `saidas/leitura/posicoes_data_0001.csv`. São o exercício em curso: em 54 das 58 o saldo inicial é igual ao final do último exercício datado do mesmo FRE. O saldo final é, então, uma posição mais nova que a datada, sem o dia.
+
+Há duas saídas, e é decisão de regra: descartar com a causa registrada (a tabela fica como está) ou datar pela entrega do FRE (41 posições com saldo passariam a ser as mais recentes e mudariam linhas; não medi). Bloco a bloco: `saidas/leitura/blocos_data_0001.csv`.
 
 ## Arquivos
 
-`scripts/`: `e5k_leitura.py`, `e5k_contradicao_posterior.py`, `e5k_datas_0001.py`, `e5k_contra_e5j.py` e os da E5i e E5j; nas colunas destes, "e5i" ou "e5j" quer dizer a rodada nova (E5k) e "definitiva" a r3. `saidas/medir.sh` tem os argumentos; `saidas/falha_1/`, o log da rodada que parou.
+`scripts/`: `e5k_leitura.py`, `e5k_conferencias.py`, `e5k_contradicao_posterior.py`, `e5k_datas_0001.py`, `e5k_contra_e5j.py` e os da E5i e E5j; nas colunas destes, "e5i" ou "e5j" quer dizer a rodada nova (E5k) e "definitiva" a r3. `saidas/medir.sh` tem os argumentos; `saidas/falha_1/`, o log da rodada que parou.

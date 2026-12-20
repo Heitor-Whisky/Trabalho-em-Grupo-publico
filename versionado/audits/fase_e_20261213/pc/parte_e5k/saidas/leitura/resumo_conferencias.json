@@ -1,0 +1,336 @@
+{
+ "E_diferente_de_company_id": [
+  {
+   "company_id": "BR_CVM_017450",
+   "E": "BR_CVM_023450",
+   "len": 23
+  }
+ ],
+ "desses_com_E_na_lista": [],
+ "escape_com_chave_E": 0,
+ "me_r3_bi": {
+  "dezembro_formacao | pn_sem_emissao=True": [
+   15,
+   24.3
+  ],
+  "mensal | pn_sem_emissao=True": [
+   164,
+   271.9
+  ],
+  "dezembro_formacao | pn_sem_emissao=False": [
+   6,
+   25.4
+  ],
+  "mensal | pn_sem_emissao=False": [
+   64,
+   446.1
+  ]
+ },
+ "materialidade": [
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_019836",
+   "classe": "ON",
+   "linhas": 1,
+   "minq": 343139.0,
+   "maxq": 934539.0,
+   "emitidas": 407101853.0,
+   "pct": 0.1453,
+   "me_r3_bi": 11.24
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_019909",
+   "classe": "ON",
+   "linhas": 1,
+   "minq": 1051714.0,
+   "maxq": 2966350.0,
+   "emitidas": 406277988.0,
+   "pct": 0.4713,
+   "me_r3_bi": 6.91
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020265",
+   "classe": "ON",
+   "linhas": 1,
+   "minq": 3945472.0,
+   "maxq": 15827575.0,
+   "emitidas": 460183757.0,
+   "pct": 2.582,
+   "me_r3_bi": 2.2
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020494",
+   "classe": "ON",
+   "linhas": 1,
+   "minq": 100200.0,
+   "maxq": 101000.0,
+   "emitidas": 158510978.0,
+   "pct": 0.0005,
+   "me_r3_bi": 4.32
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020931",
+   "classe": "ON",
+   "linhas": 1,
+   "minq": 290000.0,
+   "maxq": 1337200.0,
+   "emitidas": 105737017.0,
+   "pct": 0.9904,
+   "me_r3_bi": 0.74
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_006173",
+   "classe": "ON",
+   "linhas": 9,
+   "minq": 0.0,
+   "maxq": 2827206.0,
+   "emitidas": 92832547.0,
+   "pct": 33.5004,
+   "me_r3_bi": 0.12
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_006173",
+   "classe": "PN",
+   "linhas": 9,
+   "minq": 0.0,
+   "maxq": 9608901.0,
+   "emitidas": 84751880.0,
+   "pct": 124.7145,
+   "me_r3_bi": 0.12
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_016101",
+   "classe": "ON",
+   "linhas": 4,
+   "minq": 932776.0,
+   "maxq": 938044.0,
+   "emitidas": 44757914.0,
+   "pct": 0.0118,
+   "me_r3_bi": 0.54
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019836",
+   "classe": "ON",
+   "linhas": 5,
+   "minq": 343139.0,
+   "maxq": 934539.0,
+   "emitidas": 407101853.0,
+   "pct": 0.1453,
+   "me_r3_bi": 10.34
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019909",
+   "classe": "ON",
+   "linhas": 8,
+   "minq": 1051714.0,
+   "maxq": 2966350.0,
+   "emitidas": 406884274.0,
+   "pct": 0.4706,
+   "me_r3_bi": 8.6
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020265",
+   "classe": "ON",
+   "linhas": 9,
+   "minq": 3945472.0,
+   "maxq": 15827575.0,
+   "emitidas": 460183757.0,
+   "pct": 2.669,
+   "me_r3_bi": 2.96
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020494",
+   "classe": "ON",
+   "linhas": 1,
+   "minq": 100200.0,
+   "maxq": 101000.0,
+   "emitidas": 158510978.0,
+   "pct": 0.0005,
+   "me_r3_bi": 4.57
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021180",
+   "classe": "ON",
+   "linhas": 6,
+   "minq": 511100.0,
+   "maxq": 3769934.0,
+   "emitidas": 671784.0,
+   "pct": 485.1015,
+   "me_r3_bi": 1.64
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_024384",
+   "classe": "ON",
+   "linhas": 6,
+   "minq": 308099.0,
+   "maxq": 661235.0,
+   "emitidas": 488281204.0,
+   "pct": 0.0723,
+   "me_r3_bi": 18.57
+  }
+ ],
+ "data_0001": [
+  {
+   "continua_o_ultimo": false,
+   "ordem": "primeiro",
+   "len": 4
+  },
+  {
+   "continua_o_ultimo": true,
+   "ordem": "primeiro",
+   "len": 47
+  },
+  {
+   "continua_o_ultimo": true,
+   "ordem": "meio",
+   "len": 7
+  }
+ ],
+ "data_0001_exemplos": [
+  {
+   "doc_id": 3369,
+   "company_id": "BR_CVM_021016",
+   "entrega": "2010-10-28",
+   "especie": "1",
+   "inicial": "0",
+   "final": "15300",
+   "ultimo_exercicio_datado": "2009-12-31",
+   "final_do_ultimo": "0",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 3564,
+   "company_id": "BR_CVM_022187",
+   "entrega": "2010-11-18",
+   "especie": "1",
+   "inicial": "13794",
+   "final": "0",
+   "ultimo_exercicio_datado": "2009-12-31",
+   "final_do_ultimo": "13794",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 3561,
+   "company_id": "BR_CVM_016101",
+   "entrega": "2010-11-18",
+   "especie": "1",
+   "inicial": "599486",
+   "final": "599486",
+   "ultimo_exercicio_datado": "2009-12-31",
+   "final_do_ultimo": "299743",
+   "continua_o_ultimo": false,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 4709,
+   "company_id": "BR_CVM_020435",
+   "entrega": "2011-02-10",
+   "especie": "1",
+   "inicial": "109900",
+   "final": "51450",
+   "ultimo_exercicio_datado": "2009-12-31",
+   "final_do_ultimo": "109900",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 5226,
+   "company_id": "BR_CVM_022357",
+   "entrega": "2011-03-11",
+   "especie": "1",
+   "inicial": "0",
+   "final": "0",
+   "ultimo_exercicio_datado": "2009-12-31",
+   "final_do_ultimo": "0",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 7192,
+   "company_id": "BR_CVM_003980",
+   "entrega": "2011-05-05",
+   "especie": "1",
+   "inicial": "1697538",
+   "final": "1697538",
+   "ultimo_exercicio_datado": "2010-12-31",
+   "final_do_ultimo": "1697538",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 8801,
+   "company_id": "BR_CVM_019909",
+   "entrega": "2011-05-30",
+   "especie": "1",
+   "inicial": "2966350",
+   "final": "2570",
+   "ultimo_exercicio_datado": "2010-12-31",
+   "final_do_ultimo": "2966350",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 11312,
+   "company_id": "BR_CVM_020931",
+   "entrega": "2011-08-18",
+   "especie": "1",
+   "inicial": "1337200",
+   "final": "3323700",
+   "ultimo_exercicio_datado": "2010-12-31",
+   "final_do_ultimo": "1337200",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 11784,
+   "company_id": "BR_CVM_019763",
+   "entrega": "2011-09-21",
+   "especie": "1",
+   "inicial": "280225",
+   "final": "280225",
+   "ultimo_exercicio_datado": "2010-12-31",
+   "final_do_ultimo": "280225",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 28327,
+   "company_id": "BR_CVM_021482",
+   "entrega": "2013-05-27",
+   "especie": "1",
+   "inicial": "0",
+   "final": "0",
+   "ultimo_exercicio_datado": "2012-12-31",
+   "final_do_ultimo": "0",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  },
+  {
+   "doc_id": 110526,
+   "company_id": "BR_CVM_020036",
+   "entrega": "2021-11-30",
+   "especie": "1",
+   "inicial": "2761820",
+   "final": "3185087",
+   "ultimo_exercicio_datado": "2020-06-30",
+   "final_do_ultimo": "2761820",
+   "continua_o_ultimo": true,
+   "ordem": "primeiro"
+  }
+ ]
+}
