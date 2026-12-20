@@ -1,6 +1,6 @@
 # E5r: conversões curadas versionadas na FF3 2.25 (PR 118)
 
-Código do PR 118 (`35632c6d`), cadeia 2.25 sobre uma cópia da r3 (`ff3_pacote_v2_25_e5r`). A configuração é a da r3 mais a chave `conversoes_curadas`. A regra `TESOURARIA_POSICAO_MAIS_RECENTE`, que a configuração do PR traz ligada, ficou desligada, como na r3: assim a diferença vem só das conversões.
+Código do PR 118 (`35632c6d`), cadeia 2.25 sobre uma cópia da r3 (`ff3_pacote_v2_25_e5r`). A configuração é a da r3 mais a chave `conversoes_curadas`. A regra `TESOURARIA_POSICAO_MAIS_RECENTE`, que a configuração do PR traz ligada, ficou desligada, como na r3: assim a regra não entra na diferença.
 
 Das etapas, só o `e04_capitalizacao` lê o arquivo, e ele é o último da cadeia. A rodada começou nele.
 
@@ -22,6 +22,12 @@ As outras 6 linhas são os meses anteriores à conversão (002429 10 e 11/2020; 
 **Mecanismo.** A última posição de tesouraria é anterior à conversão. As ações emitidas já eram contadas como ON, mas as PN em tesouraria não passavam para a ON. Agora passam 1 para 1: nas 17 linhas a tesouraria ON sobe exatamente a quantidade de PN em tesouraria, e as emitidas ON não mudam.
 
 **Documento posterior.** O FRE com posição de 31/12/2016 (017892, documento 66000) e a DFP de 31/12/2020 (002429, documento 100486) publicam a mesma tesouraria ON que a conversão calcula: 6.138.745 e 2.376.000. Em 014826 o ITR de 31/03/2020 (documento 93073) traz 239.000, contra 233.000 calculados.
+
+**Ligação com o arquivo.** A rodada leu o `conversoes_curadas.csv` do PR (sha256 `58775b29…`, igual ao do commit). Na lista de arquivos abertos pelo e04, a única troca em relação à r3 é a desse arquivo. Nas 6 linhas de `reconciliacao_quantidades`, a PN passa de `extincao_nao_projetada`, sem conversão, para `concordancia_em_zero`, com 1 conversão.
+
+**Arquivos do pacote.** Dos 188, 179 são idênticos byte a byte. Os 9 diferentes são as duas tabelas e os registros da própria execução: três de `aberturas/e04_capitalizacao`, `insumos/resumo.json`, `manifest.json` e dois logs.
+
+**Controle.** A r3 rodou com um código anterior (`36764d6e`), e o e04 mudou entre os dois. `scripts/controle.sh` roda o código do PR sem a chave, para separar o efeito do código do efeito do arquivo. Resultado pendente: esperava a trava pesada quando este texto foi escrito.
 
 ## Contra a simulação da E5o
 
