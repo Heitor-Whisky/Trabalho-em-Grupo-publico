@@ -598,9 +598,10 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     kd = ["company_id", "tipo_doc", "doc_id", "versao"]
     linhas = []
 
-    def doc(cid, tipo, did, pub, on, pn=0.0):
+    def doc(cid, tipo, did, pub, on, pn=0.0, ref=None, aprov="2019-12-31"):
         for e_, q_ in (("ON", on), ("PN", pn)):
-            linhas.append({"company_id": cid, "tipo_doc": tipo, "doc_id": did, "versao": 1, "especie": e_, "data_pub": D(pub), "data_ref": D(pub), "emitidas": q_})
+            linhas.append({"company_id": cid, "tipo_doc": tipo, "doc_id": did, "versao": 1, "especie": e_, "data_pub": D(pub), "data_ref": D(ref or pub), "emitidas": q_,
+                           "data_autorizacao_17_1": D(aprov) if tipo == "FRE" and aprov else None})
     doc("A", "ITR", "a1", "2019-11-10", 100.0, 50.0)
     doc("A", "FRE", "a2", "2020-01-31", 150.0, 50.0)
     doc("A", "ITR", "a3", "2020-05-10", 100.0, 50.0)      # desmente: repete a antiga em todas as espécies
@@ -619,11 +620,24 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("F", "ITR", "f1", "2019-11-10", 100.0)
     doc("F", "FRE", "f2", "2020-01-31", 100.0)
     doc("F", "ITR", "f3", "2020-05-10", 100.0)            # o FRE não muda a quantidade: fica
+    # 2ª prova do PR 117: balanço de referência anterior à aprovação do capital no FRE não prova; o primeiro posterior decide
+    doc("G", "ITR", "g1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("G", "FRE", "g2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("G", "DFP", "g3", "2020-03-20", 100.0, ref="2019-12-31")     # referência antes da aprovação: não prova
+    doc("G", "ITR", "g4", "2020-05-10", 150.0, ref="2020-03-31")     # o primeiro que podia trazer o aumento confirma: fica
+    doc("H", "ITR", "h1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("H", "FRE", "h2", "2020-01-31", 150.0, aprov="2020-01-15")
+    doc("H", "DFP", "h3", "2020-03-20", 150.0, ref="2019-12-31")
+    doc("H", "ITR", "h4", "2020-05-10", 100.0, ref="2020-03-31")     # o primeiro posterior à aprovação desmente: sai, provado por h4
+    doc("I", "ITR", "i1", "2019-11-10", 100.0)
+    doc("I", "FRE", "i2", "2020-01-31", 150.0, aprov=None)           # sem data de aprovação: sem prova possível, fica
+    doc("I", "ITR", "i3", "2020-05-10", 100.0)
     emit = pl.DataFrame(linhas)
     fora = pac.fre_desmentidos(emit, kd)
-    assert sorted(set(fora["doc_id"])) == ["a2"] and sorted(fora["especie"]) == ["ON", "PN"]
-    (r,) = pac._DESMENTIDOS_D225
+    assert sorted(set(fora["doc_id"])) == ["a2", "h2"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
+    r, r2 = sorted(pac._DESMENTIDOS_D225, key=lambda x: x["doc_id"])
     assert (r["doc_id"], r["anterior_doc_id"], r["prova_doc_id"], r["data_prova"]) == ("a2", "a1", "a3", D("2020-05-10"))
+    assert (r2["doc_id"], r2["anterior_doc_id"], r2["prova_doc_id"], r2["data_autorizacao_17_1"]) == ("h2", "h1", "h4", D("2020-01-15"))
 
 
 def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
@@ -632,7 +646,11 @@ def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
     D = date.fromisoformat
     for ligada in (True, False):
         pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"QUADRO_ANTES_DO_FLUXO": ligada})
-        pac._FLUXOS_D42 = {("G", "ON"): [(D("2020-01-31"), D("2020-01-31"), 54e6)], ("H", "ON"): [(D("2020-01-31"), D("2020-01-31"), 54e6)]}
+        pac._FLUXOS_D42 = {("G", "ON"): [(D("2020-01-31"), D("2020-01-31"), 54e6)], ("H", "ON"): [(D("2020-01-31"), D("2020-01-31"), 54e6)],
+                           # 002437: o mesmo aumento datado pela emissão num FRE e pela deliberação noutro (a projeção usa a mais antiga)
+                           ("J", "ON"): [(D("2020-01-20"), D("2020-01-31"), 182e6), (D("2019-11-20"), D("2020-01-31"), 182e6)],
+                           # 014915: redução que zera a quantidade não move a referência
+                           ("K", "ON"): [(D("2020-01-20"), D("2020-01-31"), -87.8e6)]}
         base = {"versao": 1, "especie": "ON", "ref_base_fre": None, "evento_pos_razao": None, "evento_pos_aprovado_em": None}
         emit = pl.DataFrame([
             base | {"company_id": "G", "tipo_doc": "ITR", "doc_id": "g1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
@@ -642,11 +660,18 @@ def test_e02_quadro_17_1_aprovado_antes_do_fluxo(tmp_path, monkeypatch):
             base | {"company_id": "H", "tipo_doc": "ITR", "doc_id": "h1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 33.8e6, "data_autorizacao_17_1": None},
             base | {"company_id": "H", "tipo_doc": "FRE", "doc_id": "h2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
                     "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "J", "tipo_doc": "ITR", "doc_id": "j1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 723e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "J", "tipo_doc": "FRE", "doc_id": "j2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 723e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
+            base | {"company_id": "K", "tipo_doc": "ITR", "doc_id": "k1", "data_ref": D("2019-09-30"), "data_pub": D("2019-11-10"), "emitidas": 87.8e6, "data_autorizacao_17_1": None},
+            base | {"company_id": "K", "tipo_doc": "FRE", "doc_id": "k2", "data_ref": D("2020-01-31"), "data_pub": D("2020-01-31"), "emitidas": 87.8e6,
+                    "data_autorizacao_17_1": D("2008-04-30")},
         ])
         ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
         out = {r["doc_id"]: r for r in pac.alinhar_base(emit, ev).iter_rows(named=True)}
         if ligada:
             assert (out["g2"]["base_do_documento"], out["g2"]["data_ref_efetiva"]) == ("pre_fluxo_quadro_17_1_desatualizado", D("2020-01-30"))
+            assert (out["j2"]["base_do_documento"], out["j2"]["data_ref_efetiva"]) == ("pre_fluxo_quadro_17_1_desatualizado", D("2019-11-19"))
         else:
             assert out["g2"]["data_ref_efetiva"] == D("2020-01-31")
-        assert out["h2"]["data_ref_efetiva"] == D("2020-01-31")
+        assert out["h2"]["data_ref_efetiva"] == out["k2"]["data_ref_efetiva"] == D("2020-01-31")

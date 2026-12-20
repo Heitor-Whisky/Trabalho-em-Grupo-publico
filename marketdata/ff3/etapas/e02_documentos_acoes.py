@@ -1041,10 +1041,16 @@ def alinhar_base(emit, ev):
                 if ant_q:
                     y = ant_q[-1]
                     d0_ = max(x["data_autorizacao_17_1"], y["data_ref"])
-                    fls_ = sorted(d for (d, e, q) in (_FLUXOS_D42 or {}).get(chave, []) if d0_ < d <= x["data_ref"] and (corte_fl is None or e <= corte_fl)
-                                  and abs(q) > 0.005 * x["emitidas"])
-                    if fls_ and abs(cum_em(chave, x["data_ref"]) - cum_em(chave, y["data_ref"])) <= 1e-12 and abs(x["emitidas"] / y["emitidas"] - 1) <= 0.005:
-                        base, ref_ef = "pre_fluxo_quadro_17_1_desatualizado", fls_[0] - __import__("datetime").timedelta(days=1)
+                    todos_ = [(d, q) for (d, e, q) in (_FLUXOS_D42 or {}).get(chave, []) if corte_fl is None or e <= corte_fl]
+                    fls_ = [(d, q) for (d, q) in todos_ if d0_ < d <= x["data_ref"] and abs(q) > 0.005 * x["emitidas"]]
+                    # 2ª prova do PR 117: a projeção (fluxos) data o aumento pela data mais antiga entre os FRE que o informam (mesma quantidade a 1%, 400 dias;
+                    # 002437: emissão 16/03/2011 num FRE, deliberação 11/01/2011 noutro): a véspera é a dessa data. Fluxo que zera ou deixa negativa a
+                    # quantidade depois dele (redução que os FRE seguintes não confirmam, 014915) não move a referência.
+                    dproj_ = [min(d2 for (d2, q2) in todos_ if abs(q2 / q - 1) <= 0.01 and abs((d2 - d).days) <= 400) for (d, q) in fls_]
+                    soma_ = sum({d: q for (d, q) in sorted(fls_, reverse=True)}.values())
+                    if fls_ and min(dproj_) > y["data_ref"] and x["emitidas"] + soma_ > 0 \
+                            and abs(cum_em(chave, x["data_ref"]) - cum_em(chave, y["data_ref"])) <= 1e-12 and abs(x["emitidas"] / y["emitidas"] - 1) <= 0.005:
+                        base, ref_ef = "pre_fluxo_quadro_17_1_desatualizado", min(dproj_) - __import__("datetime").timedelta(days=1)
             if x["tipo_doc"] in ("ITR", "DFP") and x["emitidas"] and x["emitidas"] > 0:
                 c_ref, c_pub = cum_em(chave, x["data_ref"]), cum_em(chave, x["data_pub"])
                 # v2.19 (DECLARACOES_V2_19.md, D49): sem evento no intervalo, aumento/redução do FRE entre o balanço e a entrega -> a capa pode estar na data da entrega
@@ -1519,11 +1525,15 @@ def fre_desmentidos(emit, kd):
     """marketdata (decisão do pesquisador, cartão de 20/12/2026 02:31 UTC: "Fora se o seguinte desmente"; chave FRE_DESMENTIDO_PELO_SEGUINTE): o FRE que muda a
     quantidade de ações em relação ao documento anterior e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois dele, que repete a quantidade
     antiga, fica fora (todas as espécies), com a causa e a data da prova (a entrega do ITR/DFP). Igualdade a 0,5% em cada espécie (zero com zero). O ITR/DFP que
-    bate com o FRE em outra escala de mil não desmente (N1 da revisão do PR 103). "Os dois", "nenhum" e FRE sem ITR/DFP seguinte não mudam.
+    bate com o FRE em outra escala de mil não desmente (N1 da revisão do PR 103). "Os dois", "nenhum" e FRE sem ITR/DFP seguinte não mudam. Só prova o ITR/DFP
+    com data de referência igual ou posterior à aprovação do capital no quadro 17.1 do FRE (2ª prova do PR 117); FRE sem essa data fica.
     Devolve as chaves (kd + especie) e guarda o registro em _DESMENTIDOS_D225."""
     global _DESMENTIDOS_D225
+    if "data_autorizacao_17_1" not in emit.columns:
+        emit = emit.with_columns(pl.lit(None, pl.Date).alias("data_autorizacao_17_1"))
+    aprov = emit.group_by(kd).agg(pl.col("data_autorizacao_17_1").max().alias("_aprov"))
     doc = (emit.group_by(*kd, "data_pub", "data_ref", "especie").agg(pl.col("emitidas").first())
-           .pivot(on="especie", index=[*kd, "data_pub", "data_ref"], values="emitidas", aggregate_function="first"))
+           .pivot(on="especie", index=[*kd, "data_pub", "data_ref"], values="emitidas", aggregate_function="first")).join(aprov, on=kd, how="left")
     for e_ in ("ON", "PN"):
         if e_ not in doc.columns:
             doc = doc.with_columns(pl.lit(None, pl.Float64).alias(e_))
@@ -1544,14 +1554,19 @@ def fre_desmentidos(emit, kd):
             if f["tipo_doc"] != "FRE":
                 continue
             ant = [y for y in ds[:i] if y["data_pub"] < f["data_pub"]]
-            seg = [z for z in ds[i + 1:] if z["tipo_doc"] in ("ITR", "DFP") and f["data_pub"] < z["data_pub"] <= f["data_pub"] + td(days=200)]
+            # 2ª prova do PR 117: só prova o ITR/DFP cuja data de referência não é anterior à aprovação do capital no quadro 17.1 do FRE (balanço anterior
+            # não podia trazer a mudança); FRE sem data de aprovação não tem prova possível e fica
+            if f["_aprov"] is None:
+                continue
+            seg = [z for z in ds[i + 1:] if z["tipo_doc"] in ("ITR", "DFP") and f["data_pub"] < z["data_pub"] <= f["data_pub"] + td(days=200)
+                   and z["data_ref"] >= f["_aprov"]]
             if not ant or not seg:
                 continue
             p_, n_ = ant[-1], seg[0]
             if igual(f, p_) or not igual(n_, p_) or any(igual(n_, f, k) for k in (1.0, 1000.0, 0.001)):
                 continue
             fora.append({k: f[k] for k in kd})
-            reg.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "ON": f["ON"], "PN": f["PN"],
+            reg.append({**{k: f[k] for k in kd}, "data_pub": f["data_pub"], "data_autorizacao_17_1": f["_aprov"], "ON": f["ON"], "PN": f["PN"],
                         "anterior_tipo": p_["tipo_doc"], "anterior_doc_id": str(p_["doc_id"]), "anterior_data_pub": p_["data_pub"], "anterior_ON": p_["ON"], "anterior_PN": p_["PN"],
                         "prova_tipo": n_["tipo_doc"], "prova_doc_id": str(n_["doc_id"]), "data_prova": n_["data_pub"], "prova_ON": n_["ON"], "prova_PN": n_["PN"]})
     _DESMENTIDOS_D225 = reg
