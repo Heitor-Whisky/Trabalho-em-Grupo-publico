@@ -592,6 +592,25 @@ def _e02_pacote(tmp_path, monkeypatch, regras):
     return _modulo("e02_pacote", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
 
 
+def test_e04_marcas_fre_posterior(tmp_path, monkeypatch):
+    """Revisão do PR 117 (N4) e do PR 121 (B1, B2): a marca de prova posterior vale só quando o FRE desmentido é um dos que só a principal tira no corte
+    vigente e a seleção da âncora com os FRE que só a principal tira o escolhe; a de confirmação posterior, quando a âncora é o próprio FRE confirmado depois."""
+    _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"FRE_DESMENTIDO_PELO_SEGUINTE": True})
+    e04 = _modulo("e04_pacote", (PASTA / "etapas" / "e04_capitalizacao.py").read_text("utf8"), PASTA / "etapas" / "e04_capitalizacao.py")
+    D = date.fromisoformat
+    des = [(D("2020-01-31"), D("2020-05-10"), "f1", D("2020-01-31"))]
+    sop = ([D("2020-01-31"), D("2020-03-31")], [{"f1"}, set()])
+    m = e04.marcas_fre_posterior(des, [], sop, D("2020-02-29"), {"f1"}, {"i0"})
+    assert (m["fre_desmentido_prova_posterior"], m["fre_desmentido_data_prova"]) == (True, D("2020-05-10"))
+    assert not e04.marcas_fre_posterior(des, [], sop, D("2020-02-29"), {"i9"}, {"i9"})["fre_desmentido_prova_posterior"]   # a seleção escolheria outro
+    assert not e04.marcas_fre_posterior(des, [], sop, D("2020-04-30"), {"f1"}, {"i0"})["fre_desmentido_prova_posterior"]   # o próprio corte já o tira
+    assert not e04.marcas_fre_posterior(des, [], None, D("2020-02-29"), {"f1"}, {"i0"})["fre_desmentido_prova_posterior"]  # companhia sem registro
+    assert not e04.marcas_fre_posterior(des, [], sop, D("2020-05-31"), {"f1"}, {"i0"})["fre_desmentido_prova_posterior"]   # depois da prova
+    conf = [(D("2021-01-31"), D("2021-05-10"), "r4")]
+    c = e04.marcas_fre_posterior([], conf, None, D("2021-02-28"), set(), {"r4"})
+    assert (c["fre_confirmacao_posterior"], c["fre_data_confirmacao"]) == (True, D("2021-05-10"))
+    assert not e04.marcas_fre_posterior([], conf, None, D("2021-02-28"), set(), {"i5"})["fre_confirmacao_posterior"]      # âncora é outro documento
+
 def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,
     que repete a antiga, fica fora com a data da prova; os outros casos não mudam."""
