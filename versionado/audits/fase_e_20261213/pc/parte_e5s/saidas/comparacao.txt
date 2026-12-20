@@ -1,0 +1,76 @@
+
+### tabelas só na e5p / só na E5s
+   ([], [])
+
+### tabelas
+   {'comparadas': 86, 'iguais': 84}
+
+### tabelas diferentes
+   {'tabela': 'dados/capitalizacao_documental.parquet', 'linhas_e5p': 64715, 'linhas_e5s': 64715, 'igual': False, 'regravada': True, 'mesma_ordem': None, 'so_e5p': 19, 'so_e5s': 19}
+   {'tabela': 'dados/reconciliacao_quantidades.parquet', 'linhas_e5p': 82049, 'linhas_e5s': 82049, 'igual': False, 'regravada': True, 'mesma_ordem': None, 'so_e5p': 6, 'so_e5s': 6}
+
+### chave e colunas
+   (0, True, 64715, 64715)
+
+### colunas que mudam
+   ('recon_anterior_PN', 4)
+   ('recon_categoria_PN', 4)
+   ('recon_seguinte_PN', 6)
+   ('recon_anterior_ON', 4)
+   ('recon_categoria_ON', 4)
+   ('recon_seguinte_ON', 6)
+   ('tesouraria_superada_desconsiderada_PN', 10)
+   ('circ_ON', 13)
+   ('q_ON', 13)
+   ('me_ON', 13)
+   ('me_documental', 13)
+   ('me_reconstruida', 13)
+   ('recon_status_ON', 4)
+   ('recon_status_PN', 4)
+   ('tes_ON', 13)
+   ('circ_reconstruida_ON', 13)
+
+### conferência: a ON em tesouraria sobe exatamente a PN convertida; emitidas ON não mudam
+   {'company_id': 'BR_CVM_002429', 'len': 2, 'tesouraria_confere': True, 'emitidas_iguais': True}
+   {'company_id': 'BR_CVM_014826', 'len': 2, 'tesouraria_confere': True, 'emitidas_iguais': True}
+   {'company_id': 'BR_CVM_017892', 'len': 9, 'tesouraria_confere': True, 'emitidas_iguais': True}
+
+### linhas
+   {'company_id': 'BR_CVM_002429', 'finalidade': 'mensal', 'ano_mes': '2020-10', 'emitidas_ON_antes': 243909975.0, 'emitidas_ON_depois': 243909975.0, 'emitidas_PN_antes': 12810260.0, 'emitidas_PN_depois': 12810260.0, 'tes_ON_antes': 24000.0, 'tes_ON_depois': 24000.0, 'tes_PN_antes': 2352000.0, 'tes_PN_depois': 2352000.0, 'q_ON_antes': 243885975.0, 'q_ON_depois': 243885975.0, 'q_PN_antes': 10458260.0, 'q_PN_depois': 10458260.0, 'valor_antes': 1161809389.25, 'valor_depois': 1161809389.25, 'variacao_pct': 0.0, 'conversao': 'PN->ON 2020-12-12 (comprovada em 2020-12-08)', 'atribuivel': True, 'tipo': 'só etiqueta de reconciliação'}
+   {'company_id': 'BR_CVM_002429', 'finalidade': 'mensal', 'ano_mes': '2020-11', 'emitidas_ON_antes': 243909975.0, 'emitidas_ON_depois': 243909975.0, 'emitidas_PN_antes': 12810260.0, 'emitidas_PN_depois': 12810260.0, 'tes_ON_antes': 24000.0, 'tes_ON_depois': 24000.0, 'tes_PN_antes': 2352000.0, 'tes_PN_depois': 2352000.0, 'q_ON_antes': 243885975.0, 'q_ON_depois': 243885975.0, 'q_PN_antes': 10458260.0, 'q_PN_depois': 10458260.0, 'valor_antes': 1321033891.25, 'valor_depois': 1321033891.25, 'variacao_pct': 0.0, 'conversao': 'PN->ON 2020-12-12 (comprovada em 2020-12-08)', 'atribuivel': True, 'tipo': 'só etiqueta de reconciliação'}
+   {'company_id': 'BR_CVM_002429', 'finalidade': 'mensal', 'ano_mes': '2020-12', 'emitidas_ON_antes': 256720235.0, 'emitidas_ON_depois': 256720235.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 24000.0, 'tes_ON_depois': 2376000.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 256696235.0, 'q_ON_depois': 254344235.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1383592706.6499999, 'valor_depois': 1370915426.6499999, 'variacao_pct': -0.9162580822426158, 'conversao': 'PN->ON 2020-12-12 (comprovada em 2020-12-08)', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_002429', 'finalidade': 'mensal', 'ano_mes': '2021-01', 'emitidas_ON_antes': 256720235.0, 'emitidas_ON_depois': 256720235.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 24000.0, 'tes_ON_depois': 2376000.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 256696235.0, 'q_ON_depois': 254344235.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1429798028.95, 'valor_depois': 1416697388.95, 'variacao_pct': -0.9162580822426158, 'conversao': 'PN->ON 2020-12-12 (comprovada em 2020-12-08)', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_014826', 'finalidade': 'mensal', 'ano_mes': '2020-02', 'emitidas_ON_antes': 99679851.0, 'emitidas_ON_depois': 99679851.0, 'emitidas_PN_antes': 168355350.0, 'emitidas_PN_depois': 168355350.0, 'tes_ON_antes': 0.0, 'tes_ON_depois': 0.0, 'tes_PN_antes': 233000.0, 'tes_PN_depois': 233000.0, 'q_ON_antes': 99679851.0, 'q_ON_depois': 99679851.0, 'q_PN_antes': 168122350.0, 'q_PN_depois': 168122350.0, 'valor_antes': 20297050440.5, 'valor_depois': 20297050440.5, 'variacao_pct': 0.0, 'conversao': 'PN->ON 2020-02-29 (comprovada em 2020-02-21)', 'atribuivel': True, 'tipo': 'só etiqueta de reconciliação'}
+   {'company_id': 'BR_CVM_014826', 'finalidade': 'mensal', 'ano_mes': '2020-03', 'emitidas_ON_antes': 268035201.0, 'emitidas_ON_depois': 268035201.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 0.0, 'tes_ON_depois': 233000.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 268035201.0, 'q_ON_depois': 267802201.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 17781455234.34, 'valor_depois': 17765998014.34, 'variacao_pct': -0.0869288806584767, 'conversao': 'PN->ON 2020-02-29 (comprovada em 2020-02-21)', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_014826', 'finalidade': 'mensal', 'ano_mes': '2020-04', 'emitidas_ON_antes': 268045722.0, 'emitidas_ON_depois': 268045722.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 0.0, 'tes_ON_depois': 233000.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 268045722.0, 'q_ON_depois': 267812722.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 17749987710.84, 'valor_depois': 17734558450.84, 'variacao_pct': -0.08692546863329209, 'conversao': 'PN->ON 2020-02-29 (comprovada em 2020-02-21)', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2016-05', 'emitidas_ON_antes': 454629482.0, 'emitidas_ON_depois': 454629482.0, 'emitidas_PN_antes': 211457072.0, 'emitidas_PN_depois': 211457072.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 1227749.0, 'tes_PN_antes': 4910996.0, 'tes_PN_depois': 4910996.0, 'q_ON_antes': 453401733.0, 'q_ON_depois': 453401733.0, 'q_PN_antes': 206546076.0, 'q_PN_depois': 206546076.0, 'valor_antes': None, 'valor_depois': None, 'variacao_pct': None, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'só etiqueta de reconciliação'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2016-06', 'emitidas_ON_antes': 454629482.0, 'emitidas_ON_depois': 454629482.0, 'emitidas_PN_antes': 211457072.0, 'emitidas_PN_depois': 211457072.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 1227749.0, 'tes_PN_antes': 4910996.0, 'tes_PN_depois': 4910996.0, 'q_ON_antes': 453401733.0, 'q_ON_depois': 453401733.0, 'q_PN_antes': 206546076.0, 'q_PN_depois': 206546076.0, 'valor_antes': None, 'valor_depois': None, 'variacao_pct': None, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'só etiqueta de reconciliação'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2016-07', 'emitidas_ON_antes': 454629482.0, 'emitidas_ON_depois': 454629482.0, 'emitidas_PN_antes': 211457072.0, 'emitidas_PN_depois': 211457072.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 1227749.0, 'tes_PN_antes': 4910996.0, 'tes_PN_depois': 4910996.0, 'q_ON_antes': 453401733.0, 'q_ON_depois': 453401733.0, 'q_PN_antes': 206546076.0, 'q_PN_depois': 206546076.0, 'valor_antes': None, 'valor_depois': None, 'variacao_pct': None, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'só etiqueta de reconciliação'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2016-08', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1981279238.9, 'valor_depois': 1966644470.82, 'variacao_pct': -0.7386524722343246, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2016-09', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1861604654.0, 'valor_depois': 1847853865.1999998, 'variacao_pct': -0.7386524722343246, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2016-10', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 2007873591.1, 'valor_depois': 1993042383.18, 'variacao_pct': -0.7386524722343024, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2016-11', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1801767361.55, 'valor_depois': 1788458562.3899999, 'variacao_pct': -0.7386524722343135, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2016-12', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1595661132.0, 'valor_depois': 1583874741.6, 'variacao_pct': -0.7386524722343135, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2017-01', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1422797842.7, 'valor_depois': 1412288311.26, 'variacao_pct': -0.7386524722343135, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2017-02', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1695389952.75, 'valor_depois': 1682866912.9499998, 'variacao_pct': -0.7386524722343246, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2017-03', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1515878075.3999999, 'valor_depois': 1504681004.52, 'variacao_pct': -0.7386524722343024, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'ano_mes': '2017-04', 'emitidas_ON_antes': 666086554.0, 'emitidas_ON_depois': 666086554.0, 'emitidas_PN_antes': 0.0, 'emitidas_PN_depois': 0.0, 'tes_ON_antes': 1227749.0, 'tes_ON_depois': 6138745.0, 'tes_PN_antes': 0.0, 'tes_PN_depois': 0.0, 'q_ON_antes': 664858805.0, 'q_ON_depois': 659947809.0, 'q_PN_antes': 0.0, 'q_PN_depois': 0.0, 'valor_antes': 1562418191.75, 'valor_depois': 1550877351.15, 'variacao_pct': -0.7386524722343024, 'conversao': 'PN->ON 2016-08-20, comprovado_em 2016-08-16', 'atribuivel': True, 'tipo': 'valor'}
+
+### sem atribuição
+
+### resumo
+   {'company_id': 'BR_CVM_002429', 'finalidade': 'mensal', 'muda_valor': False, 'tipo': 'só etiqueta de reconciliação', 'len': 2, 'de': '2020-10', 'ate': '2020-11', 'min': 0.0, 'max': 0.0, 'efeito_rs': 0.0}
+   {'company_id': 'BR_CVM_002429', 'finalidade': 'mensal', 'muda_valor': True, 'tipo': 'valor', 'len': 2, 'de': '2020-12', 'ate': '2021-01', 'min': -0.9162580822426158, 'max': -0.9162580822426158, 'efeito_rs': -25777920.0}
+   {'company_id': 'BR_CVM_014826', 'finalidade': 'mensal', 'muda_valor': False, 'tipo': 'só etiqueta de reconciliação', 'len': 1, 'de': '2020-02', 'ate': '2020-02', 'min': 0.0, 'max': 0.0, 'efeito_rs': 0.0}
+   {'company_id': 'BR_CVM_014826', 'finalidade': 'mensal', 'muda_valor': True, 'tipo': 'valor', 'len': 2, 'de': '2020-03', 'ate': '2020-04', 'min': -0.0869288806584767, 'max': -0.08692546863329209, 'efeito_rs': -30886480.0}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'muda_valor': True, 'tipo': 'valor', 'len': 9, 'de': '2016-08', 'ate': '2017-04', 'min': -0.7386524722343246, 'max': -0.7386524722343024, 'efeito_rs': -114082437.0800004}
+   {'company_id': 'BR_CVM_017892', 'finalidade': 'mensal', 'muda_valor': False, 'tipo': 'só etiqueta de reconciliação', 'len': 3, 'de': '2016-05', 'ate': '2016-07', 'min': None, 'max': None, 'efeito_rs': 0.0}
+
+### dados/reconciliacao_quantidades.parquet
+   {'company_id': 'BR_CVM_002429', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_002429', 'lado': 'e5s', 'len': 2}
+   {'company_id': 'BR_CVM_014826', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_014826', 'lado': 'e5s', 'len': 2}
+   {'company_id': 'BR_CVM_017892', 'lado': 'e5p', 'len': 2}
+   {'company_id': 'BR_CVM_017892', 'lado': 'e5s', 'len': 2}
+[conferir] fim: código 0, pico 2.23 GB (teto 4.0 GB), 2.9 s

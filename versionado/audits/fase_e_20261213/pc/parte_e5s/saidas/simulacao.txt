@@ -1,0 +1,5 @@
+linhas com valor: 13 simuladas: 13 tesouraria igual: 13 valor antes igual ao da E5o: 13
+maior diferença de variação (p.p.): 1.3211653993039363e-14
+fora da simulação ou só nela: []
+E5r e E5s com o mesmo valor nas linhas que mudam: 19 de 19
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.4 s

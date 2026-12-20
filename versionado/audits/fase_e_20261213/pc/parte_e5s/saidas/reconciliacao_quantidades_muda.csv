@@ -1,0 +1,13 @@
+company_id,especie,doc_origem,doc_destino,ref_origem,ref_destino,tipo_destino,q_origem,q_destino_publicado,q_projetado,ln_publicado_sobre_projetado,n_eventos,n_fluxos,n_conversoes,indeterminado,versao_destino,base_destino,dif_unidades,tolerancia_unidades,categoria,pub_destino,reconciliado,lado
+BR_CVM_002429,PN,97548,99320,2020-10-08,2020-12-22,FRE,12810260.0,0.0,12810260.0,,0,0,0,false,11,sem_evento_no_intervalo,-12810260.0,25620.52,extincao_nao_projetada,2020-12-22,false,e5p
+BR_CVM_014826,PN,91253,91338,2020-02-28,2020-03-04,FRE,168355350.0,0.0,168355350.0,,0,0,0,false,19,sem_evento_no_intervalo,-168355350.0,336710.7,extincao_nao_projetada,2020-03-04,false,e5p
+BR_CVM_017892,PN,56844,59438,2016-05-25,2016-08-31,FRE,211457072.0,0.0,211457072.0,,0,0,0,false,2,sem_evento_no_intervalo,-211457072.0,422914.14400000003,extincao_nao_projetada,2016-08-31,false,e5p
+BR_CVM_002429,ON,97548,99320,2020-10-08,2020-12-22,FRE,243909975.0,256720235.0,243909975.0,0.05118770990082925,0,0,0,false,11,sem_evento_no_intervalo,12810260.0,513440.47000000003,divergencia,2020-12-22,false,e5p
+BR_CVM_014826,ON,91253,91338,2020-02-28,2020-03-04,FRE,99679851.0,268035201.0,99679851.0,0.9891547586457988,0,0,0,false,19,sem_evento_no_intervalo,168355350.0,536070.402,divergencia,2020-03-04,false,e5p
+BR_CVM_017892,ON,56844,59438,2016-05-25,2016-08-31,FRE,454629482.0,666086554.0,454629482.0,0.3819368611238673,0,0,0,false,2,sem_evento_no_intervalo,211457072.0,1332173.108,divergencia,2016-08-31,false,e5p
+BR_CVM_002429,PN,97548,99320,2020-10-08,2020-12-22,FRE,12810260.0,0.0,0.0,,0,0,1,false,11,sem_evento_no_intervalo,0.0,1000.0,concordancia_em_zero,2020-12-22,true,e5s
+BR_CVM_014826,PN,91253,91338,2020-02-28,2020-03-04,FRE,168355350.0,0.0,0.0,,0,0,1,false,19,sem_evento_no_intervalo,0.0,1000.0,concordancia_em_zero,2020-03-04,true,e5s
+BR_CVM_017892,PN,56844,59438,2016-05-25,2016-08-31,FRE,211457072.0,0.0,0.0,,0,0,1,false,2,sem_evento_no_intervalo,0.0,1000.0,concordancia_em_zero,2016-08-31,true,e5s
+BR_CVM_002429,ON,97548,99320,2020-10-08,2020-12-22,FRE,243909975.0,256720235.0,256720235.0,0.0,0,0,0,false,11,sem_evento_no_intervalo,0.0,513440.47000000003,concordancia_positiva,2020-12-22,true,e5s
+BR_CVM_014826,ON,91253,91338,2020-02-28,2020-03-04,FRE,99679851.0,268035201.0,268035201.0,0.0,0,0,0,false,19,sem_evento_no_intervalo,0.0,536070.402,concordancia_positiva,2020-03-04,true,e5s
+BR_CVM_017892,ON,56844,59438,2016-05-25,2016-08-31,FRE,454629482.0,666086554.0,666086554.0,0.0,0,0,0,false,2,sem_evento_no_intervalo,0.0,1332173.108,concordancia_positiva,2016-08-31,true,e5s
