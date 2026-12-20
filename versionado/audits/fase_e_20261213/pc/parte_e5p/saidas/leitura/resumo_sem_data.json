@@ -1,0 +1,196 @@
+{
+ "posicoes": {
+  "total": 58,
+  "data_0001": 0,
+  "com_o_saldo_sem_data": 58,
+  "outra_quantidade_na_referencia": 0,
+  "ausentes": 0,
+  "referencia_igual_a_entrega": 29
+ },
+ "linhas_que_usam": {
+  "dezembro_formacao": 3,
+  "mensal": 62
+ },
+ "muda_contra_e5k": [
+  {
+   "company_id": "BR_CVM_003980",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 9,
+   "de": "2011-05",
+   "ate": "2012-01",
+   "tes": [
+    12459663.0,
+    13149138.0
+   ],
+   "antes": [
+    10288314.0,
+    12151687.0,
+    13097065.0
+   ],
+   "ef": 0.0013393551337036458
+  },
+  {
+   "company_id": "BR_CVM_016101",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "len": 4,
+   "de": "2018-07",
+   "ate": "2018-10",
+   "tes": [
+    932776.0,
+    938044.0
+   ],
+   "antes": [
+    null
+   ],
+   "ef": null
+  },
+  {
+   "company_id": "BR_CVM_019763",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "len": 1,
+   "de": "2011-09",
+   "ate": "2011-09",
+   "tes": [
+    280225.0
+   ],
+   "antes": [
+    280000.0
+   ],
+   "ef": 1.4193326632883085e-06
+  },
+  {
+   "company_id": "BR_CVM_019909",
+   "especie": "ON",
+   "finalidade": "dezembro_formacao",
+   "len": 1,
+   "de": "2010-12",
+   "ate": "2010-12",
+   "tes": [
+    2966350.0
+   ],
+   "antes": [
+    null
+   ],
+   "ef": null
+  },
+  {
+   "company_id": "BR_CVM_019909",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "len": 9,
+   "de": "2011-05",
+   "ate": "2013-02",
+   "tes": [
+    2570.0
+   ],
+   "antes": [
+    null,
+    3000.0
+   ],
+   "ef": 9.444308797235124e-07
+  },
+  {
+   "company_id": "BR_CVM_020931",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "len": 3,
+   "de": "2011-02",
+   "ate": "2011-04",
+   "tes": [
+    null
+   ],
+   "antes": [
+    290000.0
+   ],
+   "ef": null
+  }
+ ],
+ "muda_contra_e5o": [
+  {
+   "company_id": "BR_CVM_020931",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "len": 3,
+   "de": "2011-02",
+   "ate": "2011-04",
+   "tes": [
+    null
+   ],
+   "antes": [
+    290000.0
+   ],
+   "ef": null
+  }
+ ],
+ "dados_abertos_linhas": {
+  "total": 4983,
+  "sem_data": 0,
+  "data_antes_de_1900": 0,
+  "fim_depois_da_entrega": 1,
+  "documentos_sem_data": 0,
+  "documentos_fim_depois": 1,
+  "entrega_nula": 0
+ },
+ "posicoes_em_curso": [
+  {
+   "fonte": "aberto_fim_posterior",
+   "len": 1,
+   "cias": 1,
+   "com_saldo": 1
+  },
+  {
+   "fonte": "rad",
+   "len": 29,
+   "cias": 8,
+   "com_saldo": 20
+  }
+ ],
+ "linhas_com_posicao_em_curso": [
+  {
+   "fonte": "aberto_fim_posterior",
+   "finalidade": "mensal",
+   "len": 3,
+   "cias": 1,
+   "antigo": 0,
+   "pct_max": null
+  },
+  {
+   "fonte": "rad",
+   "finalidade": "dezembro_formacao",
+   "len": 3,
+   "cias": 3,
+   "antigo": 0,
+   "pct_max": null
+  },
+  {
+   "fonte": "rad",
+   "finalidade": "mensal",
+   "len": 48,
+   "cias": 8,
+   "antigo": 2,
+   "pct_max": 0.005
+  }
+ ],
+ "antigos_por_companhia": [
+  {
+   "fonte": "rad",
+   "company_id": "BR_CVM_003980",
+   "especie": "PN",
+   "finalidade": "mensal",
+   "len": 2,
+   "de": "2011-11",
+   "ate": "2011-12",
+   "tes": 13149138.0,
+   "tes_r3": 13097065.0,
+   "saldo_desde": "2011-08-29",
+   "ref": "2011-11-14",
+   "datada_ref": "2011-09-30",
+   "datada_tipo": "ITR",
+   "datada_saldo": 13097065.0,
+   "pct": 0.005
+  }
+ ]
+}

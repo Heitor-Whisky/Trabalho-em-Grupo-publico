@@ -1,0 +1,99 @@
+company_id,especie,ref,ano_fre,doc_id,tipo,blocos,soma_usada
+BR_CVM_004537,PN,2012-12-31,2015,55146,bloco_repetido_igual,Preferencial/None/None: 0.0 -> 0.0; Preferencial/None/None: 0.0 -> 0.0,0.0
+BR_CVM_004537,ON,2012-12-31,2015,55146,bloco_repetido_igual,Ordinária/None/None: 0.0 -> 0.0; Ordinária/None/None: 0.0 -> 0.0,0.0
+BR_CVM_011592,PN,2014-12-31,2016,64971,bloco_repetido_igual,Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0,5647720.0
+BR_CVM_011592,PN,2015-12-31,2016,64971,bloco_repetido_igual,Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0; Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe A/None: 98.0 -> 98.0,5647720.0
+BR_CVM_017639,ON,2014-12-31,2016,64586,bloco_repetido_igual,Ordinária/None/None: 795888.0 -> 795888.0; Ordinária/None/None: 795888.0 -> 795888.0,1591776.0
+BR_CVM_019100,PN,2007-12-31,2010,7683,bloco_repetido_igual,Preferencial/None/None: 0.0 -> 0.0; Preferencial/None/None: 0.0 -> 0.0,0.0
+BR_CVM_019100,PN,2008-12-31,2011,16660,bloco_repetido_igual,Preferencial/None/None: 0.0 -> 0.0; Preferencial/None/None: 0.0 -> 0.0,0.0
+BR_CVM_019836,ON,2012-03-31,2013,31180,bloco_repetido_igual,Ordinária/None/None: 934539.0 -> 2907039.0; Ordinária/None/None: 934539.0 -> 2907039.0,5814078.0
+BR_CVM_020125,ON,2012-12-31,2014,47673,bloco_repetido_igual,Ordinária/None/None: 1298400.0 -> 0.0; Ordinária/None/None: 1298400.0 -> 0.0,0.0
+BR_CVM_020346,ON,2009-12-31,2010,3615,bloco_repetido_igual,Ordinária/None/None: 0.0 -> 0.0; Ordinária/None/None: 0.0 -> 0.0,0.0
+BR_CVM_020346,ON,2009-12-31,2011,18032,bloco_repetido_igual,Ordinária/None/None: 0.0 -> 0.0; Ordinária/None/None: 0.0 -> 0.0,0.0
+BR_CVM_022519,ON,2018-12-31,2021,115591,bloco_repetido_igual,Ordinária/None/None: 1207800.0 -> 1207800.0; Ordinária/None/None: 1207800.0 -> 1207800.0,2415600.0
+BR_CVM_023574,ON,2019-12-31,2021,115108,bloco_repetido_igual,Ordinária/None/None: 8459400.0 -> 6791500.0; Ordinária/None/None: 8459400.0 -> 6791500.0,13583000.0
+BR_CVM_024910,ON,2018-12-31,2020,103756,bloco_repetido_igual,Ordinária/None/None: 100.0 -> 1855682.0; Ordinária/None/None: 100.0 -> 1855682.0,3711364.0
+BR_CVM_024910,ON,2018-12-31,2021,115548,bloco_repetido_igual,Ordinária/None/None: 100.0 -> 1855682.0; Ordinária/None/None: 100.0 -> 1855682.0,3711364.0
+BR_CVM_009415,PN,2009-12-31,2010,4318,cadeia_na_ordem,Preferencial/Preferencial Classe B/None: 11077.0 -> 11077.0; Preferencial/Preferencial Classe A/None: 5113.0 -> 8052.0; Preferencial/Preferencial Classe B/None: 11077.0 -> 11496.0,30625.0
+BR_CVM_009415,PN,2010-12-31,2011,13280,cadeia_na_ordem,Preferencial/Preferencial Classe B/None: 11077.0 -> 11077.0; Preferencial/Preferencial Classe A/None: 5113.0 -> 8052.0; Preferencial/Preferencial Classe B/None: 11077.0 -> 11496.0,30625.0
+BR_CVM_009415,PN,2010-12-31,2012,27234,cadeia_na_ordem,Preferencial/Preferencial Classe B/None: 11077.0 -> 11077.0; Preferencial/Preferencial Classe A/None: 5113.0 -> 8052.0; Preferencial/Preferencial Classe B/None: 11077.0 -> 11496.0,30625.0
+BR_CVM_012793,ON,2010-12-31,2011,14865,cadeia_na_ordem,Ordinária/None/None: 0.0 -> 33371.0; Ordinária/None/None: 33371.0 -> 342822.0,376193.0
+BR_CVM_012793,ON,2012-12-31,2013,33363,cadeia_na_ordem,Ordinária/None/None: 342822.0 -> 342823.0; Ordinária/None/None: 342823.0 -> 342824.0,685647.0
+BR_CVM_017655,ON,2010-12-31,2011,15193,cadeia_na_ordem,Ordinária/None/None: 3070731.0 -> 3036149.0; Ordinária/None/None: 3036149.0 -> 3020880.0,6057029.0
+BR_CVM_017655,PN,2010-12-31,2011,15193,cadeia_na_ordem,Preferencial/Preferencial Classe A/None: 6475663.0 -> 6275726.0; Preferencial/Preferencial Classe A/None: 6275726.0 -> 6166566.0,12442292.0
+BR_CVM_019100,ON,2007-12-31,2010,7683,cadeia_na_ordem,Ordinária/None/None: 0.0 -> 1750000.0; Ordinária/None/None: 1750000.0 -> 3320400.0,5070400.0
+BR_CVM_019100,ON,2008-12-31,2011,16660,cadeia_na_ordem,Ordinária/None/None: 0.0 -> 1750000.0; Ordinária/None/None: 1750000.0 -> 3320400.0,5070400.0
+BR_CVM_020575,ON,2012-12-31,2013,36722,cadeia_na_ordem,Ordinária/None/None: 97186895.0 -> 97519995.0; Ordinária/None/None: 97519995.0 -> 99089095.0,196609090.0
+BR_CVM_022799,ON,2019-12-31,2022,126512,cadeia_na_ordem,Ordinária/None/None: 269640.0 -> 0.0; Ordinária/None/None: 0.0 -> 133468.0,133468.0
+BR_CVM_004820,PN,2008-12-31,2010,7525,classes_diferentes,Preferencial/Preferencial Classe A/None: 16595000.0 -> 0.0; Preferencial/Preferencial Classe B/None: 209248.0 -> 0.0,0.0
+BR_CVM_004820,PN,2008-12-31,2011,17766,classes_diferentes,Preferencial/Preferencial Classe A/None: 16594413.0 -> 0.0; Preferencial/Preferencial Classe B/None: 209248.0 -> 0.0,0.0
+BR_CVM_009415,PN,2007-12-31,2010,4318,classes_diferentes,Preferencial/Preferencial Classe A/None: 5113.0 -> 5113.0; Preferencial/Preferencial Classe B/None: 11077.0 -> 11077.0,16190.0
+BR_CVM_009415,PN,2008-12-31,2011,13280,classes_diferentes,Preferencial/Preferencial Classe A/None: 5113.0 -> 5113.0; Preferencial/Preferencial Classe B/None: 11077.0 -> 11077.0,16190.0
+BR_CVM_010880,PN,2012-12-31,2013,37150,classes_diferentes,Preferencial/Preferencial Classe A/None: 71400.0 -> 0.0; Preferencial/Preferencial Classe B/None: 38700.0 -> 0.0,0.0
+BR_CVM_010880,PN,2012-12-31,2014,46901,classes_diferentes,Preferencial/Preferencial Classe A/None: 71400.0 -> 0.0; Preferencial/Preferencial Classe B/None: 38700.0 -> 0.0,0.0
+BR_CVM_010880,PN,2012-12-31,2015,55908,classes_diferentes,Preferencial/Preferencial Classe A/None: 71400.0 -> 0.0; Preferencial/Preferencial Classe B/None: 38700.0 -> 0.0,0.0
+BR_CVM_010880,PN,2013-12-31,2014,46901,classes_diferentes,Preferencial/Preferencial Classe A/None: 71400.0 -> 21400.0; Preferencial/Preferencial Classe AR/None: 38700.0 -> 5300.0,26700.0
+BR_CVM_010880,PN,2013-12-31,2015,55908,classes_diferentes,Preferencial/Preferencial Classe A/None: 71400.0 -> 21400.0; Preferencial/Preferencial Classe B/None: 38700.0 -> 5300.0,26700.0
+BR_CVM_011312,PN,2007-12-31,2010,4755,classes_diferentes,Preferencial/Preferencial Classe A/None: 13678100.0 -> 13678100.0; Preferencial/Preferencial Classe B/None: 0.0 -> 0.0,13678100.0
+BR_CVM_011312,PN,2008-12-31,2010,4755,classes_diferentes,Preferencial/Preferencial Classe A/None: 13678100.0 -> 13451400.0; Preferencial/Preferencial Classe B/None: 0.0 -> 0.0,13451400.0
+BR_CVM_011312,PN,2009-12-31,2010,4755,classes_diferentes,Preferencial/Preferencial Classe A/None: 13451400.0 -> 13231556.0; Preferencial/Preferencial Classe B/None: 0.0 -> 0.0,13231556.0
+BR_CVM_011320,PN,2007-12-31,2010,6618,classes_diferentes,Preferencial/Preferencial Classe A/None: 2928905.0 -> 2928905.0; Preferencial/Preferencial Classe B/None: 1100.0 -> 1100.0,2930005.0
+BR_CVM_011320,PN,2008-12-31,2010,6618,classes_diferentes,Preferencial/Preferencial Classe A/None: 2928905.0 -> 223500.0; Preferencial/Preferencial Classe B/None: 1100.0 -> 0.0,223500.0
+BR_CVM_011320,PN,2008-12-31,2011,16948,classes_diferentes,Preferencial/Preferencial Classe A/None: 2928905.0 -> 2928905.0; Preferencial/Preferencial Classe B/None: 1100.0 -> 1100.0,2930005.0
+BR_CVM_011320,PN,2009-12-31,2010,6618,classes_diferentes,Preferencial/Preferencial Classe A/None: 223500.0 -> 223500.0; Preferencial/Preferencial Classe B/None: 0.0 -> 0.0,223500.0
+BR_CVM_011320,PN,2009-12-31,2011,16948,classes_diferentes,Preferencial/Preferencial Classe A/None: 2928905.0 -> 223500.0; Preferencial/Preferencial Classe B/None: 1100.0 -> 0.0,223500.0
+BR_CVM_011320,PN,2010-12-31,2011,16948,classes_diferentes,Preferencial/Preferencial Classe A/None: 223500.0 -> 223500.0; Preferencial/Preferencial Classe B/None: 0.0 -> 0.0,223500.0
+BR_CVM_011592,PN,2013-12-31,2014,47653,classes_diferentes,Preferencial/Preferencial Classe A/None: 0.0 -> 981.0; Preferencial/Preferencial Classe B/None: 484062.0 -> 28237626.0,28238607.0
+BR_CVM_011592,PN,2013-12-31,2015,56683,classes_diferentes,Preferencial/Preferencial Classe A/None: 0.0 -> 981.0; Preferencial/Preferencial Classe B/None: 484062.0 -> 28237626.0,28238607.0
+BR_CVM_011592,PN,2013-12-31,2016,64971,classes_diferentes,Preferencial/Preferencial Classe A/None: 0.0 -> 981.0; Preferencial/Preferencial Classe B/None: 484062.0 -> 28237626.0,28238607.0
+BR_CVM_011592,PN,2014-12-31,2015,56683,classes_diferentes,Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0,2823860.0
+BR_CVM_011592,PN,2014-12-31,2017,74996,classes_diferentes,Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0,2823860.0
+BR_CVM_011592,PN,2015-12-31,2017,74996,classes_diferentes,Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0; Preferencial/Preferencial Classe A/None: 98.0 -> 98.0,2823860.0
+BR_CVM_011592,PN,2015-12-31,2018,83931,classes_diferentes,Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0; Preferencial/Preferencial Classe A/None: 98.0 -> 98.0,2823860.0
+BR_CVM_011592,PN,2016-12-31,2018,83931,classes_diferentes,Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0,2823860.0
+BR_CVM_011592,PN,2016-12-31,2019,93087,classes_diferentes,Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0,2823860.0
+BR_CVM_011592,PN,2017-12-31,2018,83931,classes_diferentes,Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0,2823860.0
+BR_CVM_011592,PN,2017-12-31,2019,93087,classes_diferentes,Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0,2823860.0
+BR_CVM_011592,PN,2017-12-31,2020,104656,classes_diferentes,Preferencial/Preferencial Classe A/None: 98.0 -> 98.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 2823762.0,2823860.0
+BR_CVM_011592,PN,2018-12-31,2019,93087,classes_diferentes,Preferencial/Preferencial Classe A/None: 98.0 -> 5598.0; Preferencial/Preferencial Classe B/None: 2823762.0 -> 3250662.0,3256260.0
+BR_CVM_011592,PN,2018-12-31,2020,104656,classes_diferentes,Preferencial/Preferencial Classe B/None: 2823762.0 -> 3542894.0; Preferencial/Preferencial Classe A/None: 98.0 -> 6106.0,3549000.0
+BR_CVM_011592,PN,2018-12-31,2021,115522,classes_diferentes,Preferencial/Preferencial Classe B/None: 2823762.0 -> 3542894.0; Preferencial/Preferencial Classe A/None: 98.0 -> 6106.0,3549000.0
+BR_CVM_011592,PN,2019-12-31,2020,104656,classes_diferentes,Preferencial/Preferencial Classe B/None: 3542894.0 -> 2807736.0; Preferencial/Preferencial Classe A/None: 6106.0 -> 92603.0,2900339.0
+BR_CVM_011592,PN,2019-12-31,2021,115522,classes_diferentes,Preferencial/Preferencial Classe A/None: 6106.0 -> 92603.0; Preferencial/Preferencial Classe B/None: 3542894.0 -> 2807736.0,2900339.0
+BR_CVM_011592,PN,2019-12-31,2022,125570,classes_diferentes,Preferencial/Preferencial Classe B/None: 3542894.0 -> 2807736.0; Preferencial/Preferencial Classe A/None: 6106.0 -> 92603.0,2900339.0
+BR_CVM_011592,PN,2020-12-31,2021,115522,classes_diferentes,Preferencial/Preferencial Classe B/None: 2807736.0 -> 0.0; Preferencial/Preferencial Classe A/None: 92603.0 -> 25100.0,25100.0
+BR_CVM_011592,PN,2020-12-31,2022,125570,classes_diferentes,Preferencial/Preferencial Classe B/None: 2807736.0 -> 0.0; Preferencial/Preferencial Classe A/None: 92603.0 -> 25100.0,25100.0
+BR_CVM_011592,PN,2021-12-31,2022,125570,classes_diferentes,Preferencial/Preferencial Classe A/None: 25100.0 -> 25100.0; Preferencial/Preferencial Classe B/None: 0.0 -> 5000.0,30100.0
+BR_CVM_013986,PN,2008-12-31,2010,8428,classes_diferentes,Preferencial/Preferencial Classe B/None: 1358419.0 -> 1358419.0; Preferencial/Preferencial Classe A/None: 0.0 -> 1009583.0,2368002.0
+BR_CVM_013986,PN,2008-12-31,2011,16990,classes_diferentes,Preferencial/Preferencial Classe B/None: 1358419.0 -> 1358419.0; Preferencial/Preferencial Classe A/None: 0.0 -> 1009583.0,2368002.0
+BR_CVM_013986,PN,2009-12-31,2012,28050,classes_diferentes,Preferencial/Preferencial Classe A/None: 1009583.0 -> 1009583.0; Preferencial/Preferencial Classe B/None: 1358419.0 -> 1527759.0,2537342.0
+BR_CVM_013986,PN,2010-12-31,2011,16990,classes_diferentes,Preferencial/Preferencial Classe A/None: 1009583.0 -> 2244986.0; Preferencial/Preferencial Classe B/None: 1527759.0 -> 1909699.0,4154685.0
+BR_CVM_013986,PN,2010-12-31,2012,28050,classes_diferentes,Preferencial/Preferencial Classe A/None: 1009583.0 -> 2244986.0; Preferencial/Preferencial Classe B/None: 1527759.0 -> 1909699.0,4154685.0
+BR_CVM_013986,PN,2010-12-31,2013,38132,classes_diferentes,Preferencial/Preferencial Classe A/None: 1009583.0 -> 2244986.0; Preferencial/Preferencial Classe B/None: 1527759.0 -> 1909699.0,4154685.0
+BR_CVM_013986,PN,2011-12-31,2012,28050,classes_diferentes,Preferencial/Preferencial Classe A/None: 2244986.0 -> 2244988.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,4154687.0
+BR_CVM_013986,PN,2011-12-31,2013,38132,classes_diferentes,Preferencial/Preferencial Classe A/None: 2244986.0 -> 2244988.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,4154687.0
+BR_CVM_013986,PN,2011-12-31,2014,46189,classes_diferentes,Preferencial/Preferencial Classe A/None: 2244986.0 -> 2244988.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,4154687.0
+BR_CVM_013986,PN,2012-12-31,2013,38132,classes_diferentes,Preferencial/Preferencial Classe A/None: 2244988.0 -> 8948388.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,10858087.0
+BR_CVM_013986,PN,2012-12-31,2014,46189,classes_diferentes,Preferencial/Preferencial Classe A/None: 2244988.0 -> 8948388.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,10858087.0
+BR_CVM_013986,PN,2012-12-31,2015,55625,classes_diferentes,Preferencial/Preferencial Classe A/None: 2244988.0 -> 8948388.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,10858087.0
+BR_CVM_013986,PN,2013-12-31,2014,46189,classes_diferentes,Preferencial/Preferencial Classe A/None: 8948388.0 -> 14244988.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,16154687.0
+BR_CVM_013986,PN,2013-12-31,2015,55625,classes_diferentes,Preferencial/Preferencial Classe A/None: 8948388.0 -> 14244988.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,16154687.0
+BR_CVM_013986,PN,2013-12-31,2016,65978,classes_diferentes,Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0; Preferencial/Preferencial Classe A/None: 8948388.0 -> 14244988.0,16154687.0
+BR_CVM_013986,PN,2014-12-31,2015,55625,classes_diferentes,Preferencial/Preferencial Classe A/None: 14244988.0 -> 12444988.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,14354687.0
+BR_CVM_013986,PN,2014-12-31,2016,65978,classes_diferentes,Preferencial/Preferencial Classe A/None: 14244988.0 -> 12444988.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,14354687.0
+BR_CVM_013986,PN,2014-12-31,2017,73955,classes_diferentes,Preferencial/Preferencial Classe A/None: 14244988.0 -> 12444988.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,14354687.0
+BR_CVM_013986,PN,2015-12-31,2016,65978,classes_diferentes,Preferencial/Preferencial Classe A/None: 12444988.0 -> 10644997.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,12554696.0
+BR_CVM_013986,PN,2015-12-31,2017,73955,classes_diferentes,Preferencial/Preferencial Classe A/None: 12444988.0 -> 10644997.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,12554696.0
+BR_CVM_013986,PN,2015-12-31,2018,84013,classes_diferentes,Preferencial/Preferencial Classe A/None: 12444988.0 -> 10644997.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1909699.0,12554696.0
+BR_CVM_013986,PN,2016-12-31,2017,73955,classes_diferentes,Preferencial/Preferencial Classe A/None: 10644997.0 -> 8846932.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1912532.0,10759464.0
+BR_CVM_013986,PN,2016-12-31,2018,84013,classes_diferentes,Preferencial/Preferencial Classe A/None: 10644997.0 -> 8846932.0; Preferencial/Preferencial Classe B/None: 1909699.0 -> 1912532.0,10759464.0
+BR_CVM_013986,PN,2016-12-31,2019,93248,classes_diferentes,Preferencial/Preferencial Classe B/None: 1909699.0 -> 1912532.0; Preferencial/Preferencial Classe A/None: 10644997.0 -> 8846932.0,10759464.0
+BR_CVM_013986,PN,2017-12-31,2018,84013,classes_diferentes,Preferencial/Preferencial Classe A/None: 8846932.0 -> 0.0; Preferencial/Preferencial Classe B/None: 1912532.0 -> 0.0,0.0
+BR_CVM_013986,PN,2017-12-31,2019,93248,classes_diferentes,Preferencial/Preferencial Classe A/None: 8846932.0 -> 0.0; Preferencial/Preferencial Classe B/None: 1912532.0 -> 0.0,0.0
+BR_CVM_013986,PN,2017-12-31,2020,104701,classes_diferentes,Preferencial/Preferencial Classe A/None: 8846932.0 -> 7055810.0; Preferencial/Preferencial Classe B/None: 1912532.0 -> 0.0,7055810.0
+BR_CVM_015253,PN,2016-12-31,2017,74952,classes_diferentes,Preferencial/None/None: 17529630.0 -> 0.0; None/None/None: 4368045.0 -> 0.0,0.0
+BR_CVM_015253,PN,2016-12-31,2018,84470,classes_diferentes,Preferencial/None/None: 17529630.0 -> 0.0; None/None/None: 4368045.0 -> 0.0,0.0
+BR_CVM_015253,PN,2016-12-31,2019,93244,classes_diferentes,Preferencial/None/None: 17529630.0 -> 0.0; None/None/None: 4368045.0 -> 0.0,0.0
+BR_CVM_019836,ON,2011-03-31,2013,31180,mesma_classe_sem_cadeia,Ordinária/None/None: 934539.0 -> 934539.0; Ordinária/None/None: 343139.0 -> 934539.0,1869078.0
+BR_CVM_021040,ON,2008-12-31,2010,7560,mesma_classe_sem_cadeia,Ordinária/None/None: 6000.0 -> 5995.0; Ordinária/None/None: 1197.0 -> 901797.0,907792.0
+BR_CVM_021040,ON,2008-12-31,2011,17321,mesma_classe_sem_cadeia,Ordinária/None/None: 1197.0 -> 901797.0; Ordinária/None/None: 6000.0 -> 5995.0,907792.0

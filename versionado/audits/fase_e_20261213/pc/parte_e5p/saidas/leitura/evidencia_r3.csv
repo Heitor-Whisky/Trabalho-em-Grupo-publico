@@ -1,0 +1,200 @@
+company_id,finalidade,ano_mes,classe,causa,ref,doc,tes_r3,me_documental_r3,emitidas,me_e5o,a,itr_dfp_mesma_data,fre_posteriores,tes_e5o,marca_e5o
+BR_CVM_006173,dezembro_formacao,2013-12,ON,fre_contraditorio_entre_versoes,2013-12-31,39217,2827206.0,310904369.34,47137539.0,340333031.58,2014-06-30,,0x1 2827206x22,0.0,
+BR_CVM_006173,dezembro_formacao,2013-12,PN,fre_contraditorio_entre_versoes,2013-12-31,39217,9608901.0,310904369.34,94275078.0,340333031.58,2014-06-30,,0x1 9608901x22,0.0,
+BR_CVM_006173,mensal,2014-06,PN,fre_contraditorio_entre_versoes,2013-12-31,39217,9608901.0,136382522.4,94275078.0,148954623.24,2014-06-30,,0x1 9608901x22,0.0,
+BR_CVM_006173,mensal,2014-06,ON,fre_contraditorio_entre_versoes,2013-12-31,39217,2827206.0,136382522.4,47137539.0,148954623.24,2014-06-30,,0x1 2827206x22,0.0,
+BR_CVM_006173,mensal,2014-07,ON,fre_contraditorio_entre_versoes,2013-12-31,39913,2827206.0,108086779.98,47137539.0,117843847.5,2014-07-31,,2827206x22,0.0,
+BR_CVM_006173,mensal,2014-07,PN,fre_contraditorio_entre_versoes,2013-12-31,39913,9608901.0,108086779.98,94275078.0,117843847.5,2014-07-31,,9608901x22,0.0,
+BR_CVM_006173,mensal,2014-08,ON,fre_contraditorio_entre_versoes,2013-12-31,41085,2827206.0,117833178.3,92832547.0,,2014-08-31,,2827206x21,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-08,PN,fre_contraditorio_entre_versoes,2013-12-31,41085,9608901.0,117833178.3,84751880.0,,2014-08-31,,9608901x21,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-09,ON,fre_contraditorio_entre_versoes,2013-12-31,41085,2827206.0,113324599.56,92832547.0,,2014-09-30,,2827206x21,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-09,PN,fre_contraditorio_entre_versoes,2013-12-31,41085,9608901.0,113324599.56,84751880.0,,2014-09-30,,9608901x21,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-10,ON,fre_contraditorio_entre_versoes,2013-12-31,41085,2827206.0,92458124.13,92832547.0,,2014-10-31,,2827206x21,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-10,PN,fre_contraditorio_entre_versoes,2013-12-31,41085,9608901.0,92458124.13,84751880.0,,2014-10-31,,9608901x21,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-11,ON,fre_contraditorio_entre_versoes,2013-12-31,42868,2827206.0,92309500.50999999,92832547.0,,2014-11-30,,2827206x20,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-11,PN,fre_contraditorio_entre_versoes,2013-12-31,42868,9608901.0,92309500.50999999,84751880.0,,2014-11-30,,9608901x20,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-12,ON,fre_contraditorio_entre_versoes,2013-12-31,42868,2827206.0,103721259.28999999,92832547.0,,2014-12-31,,2827206x20,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2014-12,PN,fre_contraditorio_entre_versoes,2013-12-31,42868,9608901.0,103721259.28999999,84751880.0,,2014-12-31,,9608901x20,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2015-01,ON,fre_contraditorio_entre_versoes,2013-12-31,43483,257018.71342959057,68120588.77486669,8439322.0,,2015-01-31,,2827206x19,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2015-01,PN,fre_contraditorio_entre_versoes,2013-12-31,43483,873536.4133175099,68120588.77486669,7704716.0,,2015-01-31,,9608901x19,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2015-02,PN,fre_contraditorio_entre_versoes,2013-12-31,43483,873536.4133175099,67887119.6915236,7704716.0,,2015-02-28,,9608901x19,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2015-02,ON,fre_contraditorio_entre_versoes,2013-12-31,43483,257018.71342959057,67887119.6915236,8439322.0,,2015-02-28,,2827206x19,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2015-03,ON,fre_contraditorio_entre_versoes,2013-12-31,45306,257018.71342959057,55542330.52231144,8439322.0,,2015-03-31,,2827206x18,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2015-03,PN,fre_contraditorio_entre_versoes,2013-12-31,45306,873536.4133175099,55542330.52231144,7704716.0,,2015-03-31,,9608901x18,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2015-04,ON,fre_contraditorio_entre_versoes,2013-12-31,45306,257018.71342959057,47281136.8876602,8439322.0,,2015-04-30,,2827206x18,,fre_contraditorio_entre_versoes
+BR_CVM_006173,mensal,2015-04,PN,fre_contraditorio_entre_versoes,2013-12-31,45306,873536.4133175099,47281136.8876602,7704716.0,,2015-04-30,,9608901x18,,fre_contraditorio_entre_versoes
+BR_CVM_011312,dezembro_formacao,2013-12,ON,fre_contraditorio_entre_versoes,2013-12-31,39528,84251000.0,5897993532.94,599008629.0,5897994397.05,2014-06-30,,55859940x24 84250686x4 84250695x2,84250695.0,
+BR_CVM_011312,dezembro_formacao,2013-12,PN,fre_contraditorio_entre_versoes,2013-12-31,39528,72808000.0,5897993532.94,1198077775.0,5897994397.05,2014-06-30,,72808066x2 72808070x4 102150550x24,72808066.0,
+BR_CVM_011312,mensal,2014-02,ON,fre_contraditorio_entre_versoes,2013-12-31,34669,84251000.0,6109044160.83,599008629.0,6109045149.99,2014-02-28,,55859940x24 84250686x4 84250695x6,84250695.0,
+BR_CVM_011312,mensal,2014-02,PN,fre_contraditorio_entre_versoes,2013-12-31,34669,72808000.0,6109044160.83,1198077775.0,6109045149.99,2014-02-28,,72808066x6 72808070x4 102150550x24,72808066.0,
+BR_CVM_011312,mensal,2014-03,PN,fre_contraditorio_entre_versoes,2013-12-31,36008,72808000.0,5173508839.67,1198077775.0,5173509618.9,2014-03-31,,72808066x5 72808070x4 102150550x24,72808066.0,
+BR_CVM_011312,mensal,2014-03,ON,fre_contraditorio_entre_versoes,2013-12-31,36008,84251000.0,5173508839.67,599008629.0,5173509618.9,2014-03-31,,55859940x24 84250686x4 84250695x5,84250695.0,
+BR_CVM_011312,mensal,2014-04,PN,fre_contraditorio_entre_versoes,2013-12-31,36467,72808000.0,3566281983.75,1198077775.0,3566282528.76,2014-04-30,,72808066x4 72808070x4 102150550x24,72808066.0,
+BR_CVM_011312,mensal,2014-04,ON,fre_contraditorio_entre_versoes,2013-12-31,36467,84251000.0,3566281983.75,599008629.0,3566282528.76,2014-04-30,,55859940x24 84250686x4 84250695x4,84250695.0,
+BR_CVM_012653,mensal,2014-05,PN,mesmo_saldo_na_outra_especie,2013-12-31,38693,0.0,10767372228.018023,3044891685.0,,2014-05-31,0.0,30613500x23,,mesmo_saldo_na_outra_especie
+BR_CVM_012653,mensal,2014-06,PN,mesmo_saldo_na_outra_especie,2013-12-31,38693,0.0,10767372228.018023,3044891685.0,,2014-06-30,0.0,30613500x23,,mesmo_saldo_na_outra_especie
+BR_CVM_014460,dezembro_formacao,2012-12,ON,fre_contraditorio_entre_versoes,2012-12-31,29289,5453000.0,7469985368.43,423003887.0,5499828938.51,2013-06-30,,4552448x18 115579128x4,115579128.0,
+BR_CVM_014460,mensal,2013-05,ON,fre_contraditorio_entre_versoes,2012-12-31,28870,5453000.0,6990499093.0,416658829.0,5118354917.0,2013-05-31,,4552448x18 115579128x5,115579128.0,
+BR_CVM_014460,mensal,2013-06,ON,fre_contraditorio_entre_versoes,2012-12-31,29289,5453000.0,6307897416.86,416658829.0,4618562613.34,2013-06-30,,4552448x18 115579128x4,115579128.0,
+BR_CVM_014460,mensal,2013-07,ON,fre_contraditorio_entre_versoes,2012-12-31,29289,5453000.0,6698542954.41,416658829.0,4904588329.29,2013-07-31,,4552448x18 115579128x4,115579128.0,
+BR_CVM_020141,mensal,2010-06,ON,tesouraria_alcanca_as_emitidas,2009-12-31,1391,0.0,2828320.5,159342.0,,2010-06-30,,1997519x26,,tesouraria_alcanca_as_emitidas
+BR_CVM_020141,mensal,2010-07,ON,tesouraria_alcanca_as_emitidas,2009-12-31,1391,0.0,2884090.2,159342.0,,2010-07-31,,1997519x26,,tesouraria_alcanca_as_emitidas
+BR_CVM_020141,mensal,2010-08,ON,tesouraria_alcanca_as_emitidas,2009-12-31,1391,0.0,2796452.1,159342.0,,2010-08-31,,1997519x26,,tesouraria_alcanca_as_emitidas
+BR_CVM_020141,mensal,2010-09,ON,tesouraria_alcanca_as_emitidas,2009-12-31,1391,0.0,2884090.2,159342.0,,2010-09-30,,1997519x26,,tesouraria_alcanca_as_emitidas
+BR_CVM_020141,mensal,2010-10,ON,tesouraria_alcanca_as_emitidas,2009-12-31,3383,0.0,2866562.5799999996,159342.0,,2010-10-31,,1997519x25,,tesouraria_alcanca_as_emitidas
+BR_CVM_020265,dezembro_formacao,2010-12,ON,fre_contraditorio_entre_versoes,2010-12-31,9658,4464863.0,3751291794.8,438140215.0,3755784526.9500003,2011-06-30,,3945472x12 15827575x7,3945472.0,
+BR_CVM_020265,dezembro_formacao,2011-12,ON,fre_contraditorio_entre_versoes,2010-12-31,16299,15827575.0,2199563100.9,460183757.0,,2012-06-30,,3945472x9 15827575x4,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2011-06,ON,fre_contraditorio_entre_versoes,2010-12-31,9658,4464863.0,3300269428.7200003,438140215.0,3304221994.23,2011-06-30,,3945472x12 15827575x7,3945472.0,
+BR_CVM_020265,mensal,2011-07,ON,fre_contraditorio_entre_versoes,2010-12-31,10355,4464863.0,2957665900.6400003,438140215.0,2961208147.26,2011-07-31,,3945472x11 15827575x7,3945472.0,
+BR_CVM_020265,mensal,2011-08,ON,fre_contraditorio_entre_versoes,2010-12-31,10355,4464863.0,3035727464.0,438140215.0,3039363201.0,2011-08-31,,3945472x11 15827575x7,3945472.0,
+BR_CVM_020265,mensal,2011-09,ON,fre_contraditorio_entre_versoes,2010-12-31,11855,4464863.0,2393887943.04,438140215.0,2396754981.3599997,2011-09-30,,3945472x10 15827575x7,3945472.0,
+BR_CVM_020265,mensal,2011-10,ON,fre_contraditorio_entre_versoes,2010-12-31,12166,4464863.0,2862257323.2,438140215.0,2865685303.7999997,2011-10-31,,3945472x9 15827575x7,3945472.0,
+BR_CVM_020265,mensal,2011-11,ON,fre_contraditorio_entre_versoes,2010-12-31,13085,4464863.0,2706970230.36,460183757.0,,2011-11-30,,3945472x9 15827575x6,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2011-12,ON,fre_contraditorio_entre_versoes,2010-12-31,13085,4464863.0,2255808525.3,460183757.0,,2011-12-31,,3945472x9 15827575x6,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2012-01,ON,fre_contraditorio_entre_versoes,2010-12-31,13085,4464863.0,2798114009.16,460183757.0,,2012-01-31,,3945472x9 15827575x6,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2012-02,ON,fre_contraditorio_entre_versoes,2010-12-31,13085,4464863.0,2962172811.0,460183757.0,,2012-02-29,,3945472x9 15827575x6,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2012-03,ON,fre_contraditorio_entre_versoes,2010-12-31,15563,4464863.0,2656841152.02,460183757.0,,2012-03-31,,3945472x9 15827575x5,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2012-04,ON,fre_contraditorio_entre_versoes,2010-12-31,16299,15827575.0,2230668033.64,460183757.0,,2012-04-30,,3945472x9 15827575x4,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2012-05,ON,fre_contraditorio_entre_versoes,2010-12-31,16299,15827575.0,1524214446.1,445183757.0,,2012-05-31,,3945472x9 15827575x4,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2012-06,ON,fre_contraditorio_entre_versoes,2010-12-31,16299,15827575.0,1421168962.42,445183757.0,,2012-06-30,,3945472x9 15827575x4,,fre_contraditorio_entre_versoes
+BR_CVM_020265,mensal,2012-07,ON,fre_contraditorio_entre_versoes,2010-12-31,16299,15827575.0,1318123478.74,445183757.0,,2012-07-31,,3945472x9 15827575x4,,fre_contraditorio_entre_versoes
+BR_CVM_020842,dezembro_formacao,2015-12,ON,fre_contraditorio_entre_versoes,2015-12-31,57747,15508800.0,776507868.6,283270134.0,780819587.2301378,2016-06-30,,0x19 2804400x4,14022000.472366275,
+BR_CVM_020842,mensal,2016-06,ON,fre_contraditorio_entre_versoes,2015-12-31,57747,3101759.89550943,723376197.0360113,52311025.0,727747387.5,2016-06-30,,0x19 2804400x4,2804400.0,
+BR_CVM_020842,mensal,2016-07,ON,fre_contraditorio_entre_versoes,2015-12-31,58035,3101759.89550943,804571484.4584209,52311025.0,809433318.7500001,2016-07-31,,0x19 2804400x3,2804400.0,
+BR_CVM_020931,dezembro_formacao,2010-12,ON,fre_contraditorio_entre_versoes,2010-12-31,4745,290000.0,736020178.6600001,105737017.0,,2011-06-30,,1337200x25,,fre_contraditorio_entre_versoes
+BR_CVM_020931,mensal,2011-02,ON,fre_contraditorio_entre_versoes,2010-12-31,4745,290000.0,679078789.48,105737017.0,679078789.48,2011-02-28,,290000x1 1337200x26,290000.0,
+BR_CVM_020931,mensal,2011-03,ON,fre_contraditorio_entre_versoes,2010-12-31,5076,290000.0,680500916.1,105794018.0,680500916.1,2011-03-31,,1337200x26,290000.0,
+BR_CVM_020931,mensal,2011-04,ON,fre_contraditorio_entre_versoes,2010-12-31,5076,290000.0,705821880.4200001,105794018.0,705821880.4200001,2011-04-30,,1337200x26,290000.0,
+BR_CVM_020974,mensal,2010-08,ON,fre_contraditorio_entre_versoes,2008-12-31,1822,0.0,614499333.4,82483132.0,596306433.4,2010-08-31,,783000x7 2442000x1,2442000.0,
+BR_CVM_020974,mensal,2010-09,ON,fre_contraditorio_entre_versoes,2008-12-31,3022,0.0,577381924.0,82483132.0,560287924.0,2010-09-30,,783000x7,2442000.0,
+BR_CVM_020974,mensal,2010-10,ON,fre_contraditorio_entre_versoes,2008-12-31,3022,0.0,598002707.0,82483132.0,580298207.0,2010-10-31,,783000x7,2442000.0,
+BR_CVM_021180,mensal,2010-08,ON,fre_contraditorio_entre_versoes,2009-12-31,2259,0.0,4440492.24,671784.0,1062121.24,2010-08-31,,511100x2 3769934x16,511100.0,
+BR_CVM_021180,mensal,2010-09,ON,fre_contraditorio_entre_versoes,2009-12-31,2259,0.0,5038380.0,671784.0,1205130.0,2010-09-30,,511100x2 3769934x16,511100.0,
+BR_CVM_021180,mensal,2010-10,ON,fre_contraditorio_entre_versoes,2009-12-31,3264,0.0,6308051.760000001,671784.0,1508822.76,2010-10-31,,511100x1 3769934x16,511100.0,
+BR_CVM_021180,mensal,2010-11,ON,fre_contraditorio_entre_versoes,2009-12-31,3623,0.0,6314769.600000001,671784.0,1510429.6,2010-11-30,,3769934x16,511100.0,
+BR_CVM_021180,mensal,2010-12,ON,fre_contraditorio_entre_versoes,2009-12-31,3899,0.0,6415537.2,671784.0,,2010-12-31,,3769934x15,,fre_contraditorio_entre_versoes
+BR_CVM_021180,mensal,2011-01,ON,fre_contraditorio_entre_versoes,2009-12-31,4406,0.0,1367904720.6,168877126.0,,2011-01-31,,3769934x14,,fre_contraditorio_entre_versoes
+BR_CVM_021180,mensal,2011-02,ON,fre_contraditorio_entre_versoes,2009-12-31,4529,0.0,1308797726.5,168877126.0,,2011-02-28,,3769934x13,,fre_contraditorio_entre_versoes
+BR_CVM_021180,mensal,2011-03,ON,fre_contraditorio_entre_versoes,2009-12-31,5863,3769934.0,1607092169.5,192839601.0,,2011-03-31,,3769934x12,,fre_contraditorio_entre_versoes
+BR_CVM_021180,mensal,2011-04,ON,fre_contraditorio_entre_versoes,2009-12-31,5863,3769934.0,1635452619.55,192839601.0,,2011-04-30,,3769934x12,,fre_contraditorio_entre_versoes
+BR_CVM_021180,mensal,2011-05,ON,fre_contraditorio_entre_versoes,2009-12-31,5863,3769934.0,1588185202.8,192839601.0,,2011-05-31,,3769934x12,,fre_contraditorio_entre_versoes
+BR_CVM_021393,dezembro_formacao,2010-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,9772,0.0,458839444.0,32774246.0,,2011-06-30,,32774246x17,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,dezembro_formacao,2011-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,19481,32774246.0,0.0,32774246.0,,2012-06-30,,32774246x7,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,dezembro_formacao,2012-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,27460,32774246.0,0.0,32774246.0,,2013-06-30,,32774246x3,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,dezembro_formacao,2013-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,dezembro_formacao,2014-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,dezembro_formacao,2015-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,dezembro_formacao,2016-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,dezembro_formacao,2017-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,dezembro_formacao,2018-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2011-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,9042,0.0,622710674.0,32774246.0,,2011-05-31,,32774246x18,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2011-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,9772,0.0,622710674.0,32774246.0,,2011-06-30,,32774246x17,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2011-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,9772,0.0,622710674.0,32774246.0,,2011-07-31,,32774246x17,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2011-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,11301,0.0,622710674.0,32774246.0,,2011-08-31,,32774246x16,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2011-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,11878,0.0,622710674.0,32774246.0,,2011-09-30,,32774246x15,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2011-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,12069,0.0,430325849.98,32774246.0,,2011-10-31,,32774246x14,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2011-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,13160,0.0,458839444.0,32774246.0,,2011-11-30,,32774246x13,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2011-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,13302,0.0,458839444.0,32774246.0,,2011-12-31,,32774246x12,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,14011,0.0,458839444.0,32774246.0,,2012-01-31,,32774246x11,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,14400,0.0,655812662.46,32774246.0,,2012-02-29,,32774246x10,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,14400,0.0,655812662.46,32774246.0,,2012-03-31,,32774246x10,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,16548,32774246.0,0.0,32774246.0,,2012-04-30,,32774246x9,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,18877,32774246.0,0.0,32774246.0,,2012-05-31,,32774246x8,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,19481,32774246.0,0.0,32774246.0,,2012-06-30,,32774246x7,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,19481,32774246.0,0.0,32774246.0,,2012-07-31,,32774246x7,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,20303,32774246.0,0.0,32774246.0,,2012-08-31,,32774246x6,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,21435,32774246.0,0.0,32774246.0,,2012-09-30,,32774246x5,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,21435,32774246.0,0.0,32774246.0,,2012-10-31,,32774246x5,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,21435,32774246.0,0.0,32774246.0,,2012-11-30,,32774246x5,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2012-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,21435,32774246.0,0.0,32774246.0,,2012-12-31,,32774246x5,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,21435,32774246.0,0.0,32774246.0,,2013-01-31,,32774246x5,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,21435,32774246.0,0.0,32774246.0,,2013-02-28,,32774246x5,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,24640,32774246.0,0.0,32774246.0,,2013-03-31,,32774246x4,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,24640,32774246.0,0.0,32774246.0,,2013-04-30,,32774246x4,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,27460,32774246.0,0.0,32774246.0,,2013-05-31,,32774246x3,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,27460,32774246.0,0.0,32774246.0,,2013-06-30,,32774246x3,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,30069,32774246.0,0.0,32774246.0,,2013-07-31,,32774246x2,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,30069,32774246.0,0.0,32774246.0,,2013-08-31,,32774246x2,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31396,32774246.0,0.0,32774246.0,,2013-09-30,,32774246x1,,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2013-10-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2013-11-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2013-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2013-12-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-01-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-02-28,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-03-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-04-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-05-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-07-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-08-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-09-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-10-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-11-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2014-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2014-12-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-01-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-02-28,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-03-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-04-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-05-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-07-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-08-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-09-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-10-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-11-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2015-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2015-12-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-01-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-02-29,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-03-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-04-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-05-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-07-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-08-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-09-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-10-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-11-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2016-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2016-12-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-01-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-02-28,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-03-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-04-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-05-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-07-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-08-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-09-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-10-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-11-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2017-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2017-12-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-01-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-02-28,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-03-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-04-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-05-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-07-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-08-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-09-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-10-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-11-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2018-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2018-12-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-01-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-02-28,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-03-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-04-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-05,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-05-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-06,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-06-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-07,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-07-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-08,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-08-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-09,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-09-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-10,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-10-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-11,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-11-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2019-12,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2019-12-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2020-01,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2020-01-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2020-02,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2020-02-29,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2020-03,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,0.0,32774246.0,,2020-03-31,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_021393,mensal,2020-04,ON,tesouraria_alcanca_as_emitidas,2010-12-31,31876,32774246.0,1350110161.3999999,77928432.0,,2020-04-30,,"",,tesouraria_alcanca_as_emitidas
+BR_CVM_024112,mensal,2019-05,ON,mesmo_saldo_na_outra_especie,2018-12-31,84607,0.0,49227643180.8,928965058.0,,2019-05-31,0.0,332980x6,,mesmo_saldo_na_outra_especie
+BR_CVM_024112,mensal,2019-06,ON,mesmo_saldo_na_outra_especie,2018-12-31,84607,0.0,54363894726.96,928965058.0,,2019-06-30,0.0,332980x6,,mesmo_saldo_na_outra_especie
+BR_CVM_024112,mensal,2019-07,ON,mesmo_saldo_na_outra_especie,2018-12-31,84607,0.0,65025698058.72,928965058.0,,2019-07-31,0.0,332980x6,,mesmo_saldo_na_outra_especie

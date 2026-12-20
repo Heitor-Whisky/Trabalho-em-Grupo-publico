@@ -1,0 +1,422 @@
+{
+ "total": [
+  {
+   "finalidade": "dezembro_formacao",
+   "linhas": 1,
+   "cias": 1,
+   "nulas": 0,
+   "mesma_tes_da_r3": 0,
+   "mesmo_valor_da_r3": 0,
+   "voltam_contra_e5o": 0,
+   "me_bi": 0.5284840512000001
+  },
+  {
+   "finalidade": "mensal",
+   "linhas": 13,
+   "cias": 5,
+   "nulas": 0,
+   "mesma_tes_da_r3": 14,
+   "mesmo_valor_da_r3": 14,
+   "voltam_contra_e5o": 0,
+   "me_bi": 577.2766034844001
+  }
+ ],
+ "por_companhia": [
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_025275",
+   "classe": "ON",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "len": 1,
+   "de": "2020-12",
+   "ate": "2020-12",
+   "tes": [
+    22402.0
+   ],
+   "tes_r3": [
+    null
+   ],
+   "tes_e5o": [
+    22402.0
+   ],
+   "na_lista": [
+    2623226412.0
+   ],
+   "ef": null,
+   "me_bi": 0.53
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_004170",
+   "classe": "ON",
+   "causa_leitura": null,
+   "len": 1,
+   "de": "2018-06",
+   "ate": "2018-06",
+   "tes": [
+    87043000.0
+   ],
+   "tes_r3": [
+    87043000.0
+   ],
+   "tes_e5o": [
+    87043000.0
+   ],
+   "na_lista": null,
+   "ef": 0.0,
+   "me_bi": 257.74
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_004170",
+   "classe": "PN",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "len": 1,
+   "de": "2018-06",
+   "ate": "2018-06",
+   "tes": [
+    0.0
+   ],
+   "tes_r3": [
+    0.0
+   ],
+   "tes_e5o": [
+    0.0
+   ],
+   "na_lista": [
+    59405792.0
+   ],
+   "ef": 0.0,
+   "me_bi": 257.74
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_019836",
+   "classe": "ON",
+   "causa_leitura": "fre_contraditorio_entre_versoes",
+   "len": 3,
+   "de": "2012-08",
+   "ate": "2012-10",
+   "tes": [
+    2907000.0
+   ],
+   "tes_r3": [
+    2907000.0
+   ],
+   "tes_e5o": [
+    2907039.0
+   ],
+   "na_lista": [
+    2907039.0,
+    5814078.0
+   ],
+   "ef": 0.0,
+   "me_bi": 44.38
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021350",
+   "classe": "ON",
+   "causa_leitura": "tesouraria_negativa",
+   "len": 3,
+   "de": "2013-05",
+   "ate": "2013-07",
+   "tes": [
+    1326171.0
+   ],
+   "tes_r3": [
+    1326171.0
+   ],
+   "tes_e5o": [
+    1326171.0
+   ],
+   "na_lista": [
+    -334029.0
+   ],
+   "ef": 0.0,
+   "me_bi": 6.69
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_023221",
+   "classe": "ON",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "len": 3,
+   "de": "2019-05",
+   "ate": "2019-07",
+   "tes": [
+    4230300.0
+   ],
+   "tes_r3": [
+    4230300.0
+   ],
+   "tes_e5o": [
+    4230300.0
+   ],
+   "na_lista": [
+    132951860.0
+   ],
+   "ef": 0.0,
+   "me_bi": 9.21
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_025275",
+   "classe": "ON",
+   "causa_leitura": "tesouraria_alcanca_as_emitidas",
+   "len": 3,
+   "de": "2020-12",
+   "ate": "2021-02",
+   "tes": [
+    22402.0
+   ],
+   "tes_r3": [
+    22402.0
+   ],
+   "tes_e5o": [
+    22402.0
+   ],
+   "na_lista": [
+    2623226412.0
+   ],
+   "ef": 0.0,
+   "me_bi": 1.51
+  }
+ ],
+ "tres_dezembros": [
+  {
+   "company_id": "BR_CVM_005312",
+   "ano_mes": "2011-12",
+   "me_documental": 110548988.96,
+   "me_r3": 110548988.96,
+   "estado_PN": "zero_documentado",
+   "tes_PN": 0.0,
+   "emitidas_PN": 0.0
+  },
+  {
+   "company_id": "BR_CVM_020788",
+   "ano_mes": "2018-12",
+   "me_documental": 3390600393.18,
+   "me_r3": 3390600393.18,
+   "estado_PN": "zero_documentado",
+   "tes_PN": 0.0,
+   "emitidas_PN": 0.0
+  },
+  {
+   "company_id": "BR_CVM_022551",
+   "ano_mes": "2014-12",
+   "me_documental": 2970499491.87,
+   "me_r3": 2970499491.87,
+   "estado_PN": "zero_documentado",
+   "tes_PN": 0.0,
+   "emitidas_PN": 0.0
+  }
+ ],
+ "colunas_que_mudam_contra_e5o": [
+  {
+   "coluna": "tesouraria_para_leitura_ON",
+   "linhas": 30,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "tesouraria_para_leitura_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "tesouraria_do_itr_da_mesma_data_ON",
+   "linhas": 3,
+   "cias": "019836"
+  },
+  {
+   "coluna": "estado_ON",
+   "linhas": 30,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "circ_ON",
+   "linhas": 33,
+   "cias": "006173 011312 014460 019836 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "estado_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "circ_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "q_ON",
+   "linhas": 33,
+   "cias": "006173 011312 014460 019836 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "q_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "q_PNA",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "q_PNB",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "q_PNC",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "q_PND",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "q_PN_total",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "pn_sem_divisao_publicada",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "me_ON",
+   "linhas": 33,
+   "cias": "006173 011312 014460 019836 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "me_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "me_PNA",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "me_PNB",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "me_PNC",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "me_PND",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "me_documental",
+   "linhas": 33,
+   "cias": "006173 011312 014460 019836 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "me_reconstruida",
+   "linhas": 33,
+   "cias": "006173 011312 014460 019836 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "quantidade_comprovada_completa",
+   "linhas": 28,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "tem_documento",
+   "linhas": 30,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "tesouraria_publicada_ON",
+   "linhas": 30,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "tesouraria_sem_incerteza_conhecida_ON",
+   "linhas": 30,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "tesouraria_publicada_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "tesouraria_sem_incerteza_conhecida_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "tesouraria_sem_incerteza_conhecida",
+   "linhas": 30,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "tes_doc_ON",
+   "linhas": 3,
+   "cias": "019836"
+  },
+  {
+   "coluna": "tes_pub_ON",
+   "linhas": 3,
+   "cias": "019836"
+  },
+  {
+   "coluna": "tes_pub_versao_ON",
+   "linhas": 3,
+   "cias": "019836"
+  },
+  {
+   "coluna": "sem_tes_ON",
+   "linhas": 30,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "emitidas_ON",
+   "linhas": 30,
+   "cias": "006173 011312 014460 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "tes_ON",
+   "linhas": 33,
+   "cias": "006173 011312 014460 019836 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "circ_reconstruida_ON",
+   "linhas": 33,
+   "cias": "006173 011312 014460 019836 020265 020842 020931 020974 021180"
+  },
+  {
+   "coluna": "sem_tes_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "emitidas_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "tes_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  },
+  {
+   "coluna": "circ_reconstruida_PN",
+   "linhas": 7,
+   "cias": "006173 011312"
+  }
+ ]
+}

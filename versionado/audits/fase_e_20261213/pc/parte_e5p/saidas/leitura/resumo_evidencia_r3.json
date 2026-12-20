@@ -1,0 +1,700 @@
+{
+ "por_companhia": [
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_006173",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 1,
+   "tinha": 1,
+   "me_r3_bi": 0.31,
+   "tes_r3": [
+    2827206.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "0x1 2827206x22",
+   "tes_e5o": [
+    0.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_006173",
+   "classe": "PN",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 1,
+   "tinha": 1,
+   "me_r3_bi": 0.31,
+   "tes_r3": [
+    9608901.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "0x1 9608901x22",
+   "tes_e5o": [
+    0.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_011312",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 1,
+   "tinha": 1,
+   "me_r3_bi": 5.9,
+   "tes_r3": [
+    84251000.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "55859940x24 84250686x4 84250695x2",
+   "tes_e5o": [
+    84250695.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_011312",
+   "classe": "PN",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 1,
+   "tinha": 1,
+   "me_r3_bi": 5.9,
+   "tes_r3": [
+    72808000.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "72808066x2 72808070x4 102150550x24",
+   "tes_e5o": [
+    72808066.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_014460",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 1,
+   "tinha": 1,
+   "me_r3_bi": 7.47,
+   "tes_r3": [
+    5453000.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "4552448x18 115579128x4",
+   "tes_e5o": [
+    115579128.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020265",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 2,
+   "tinha": 2,
+   "me_r3_bi": 5.95,
+   "tes_r3": [
+    4464863.0,
+    15827575.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "3945472x12 15827575x7",
+   "tes_e5o": [
+    3945472.0,
+    null
+   ],
+   "marca_e5o": [
+    null,
+    "fre_contraditorio_entre_versoes"
+   ],
+   "me_e5o_nulo": 1
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020842",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 1,
+   "tinha": 1,
+   "me_r3_bi": 0.78,
+   "tes_r3": [
+    15508800.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "0x19 2804400x4",
+   "tes_e5o": [
+    14022000.472366275
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_020931",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 1,
+   "tinha": 1,
+   "me_r3_bi": 0.74,
+   "tes_r3": [
+    290000.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "1337200x25",
+   "tes_e5o": [
+    null
+   ],
+   "marca_e5o": [
+    "fre_contraditorio_entre_versoes"
+   ],
+   "me_e5o_nulo": 1
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "company_id": "BR_CVM_021393",
+   "classe": "ON",
+   "causa": "tesouraria_alcanca_as_emitidas",
+   "n": 9,
+   "tinha": 1,
+   "me_r3_bi": 0.46,
+   "tes_r3": [
+    0.0,
+    32774246.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "32774246x17",
+   "tes_e5o": [
+    null
+   ],
+   "marca_e5o": [
+    "tesouraria_alcanca_as_emitidas"
+   ],
+   "me_e5o_nulo": 9
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_006173",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 11,
+   "tinha": 11,
+   "me_r3_bi": 1.0,
+   "tes_r3": [
+    257018.71342959057,
+    2827206.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "0x1 2827206x22",
+   "tes_e5o": [
+    0.0,
+    null
+   ],
+   "marca_e5o": [
+    null,
+    "fre_contraditorio_entre_versoes"
+   ],
+   "me_e5o_nulo": 9
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_006173",
+   "classe": "PN",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 11,
+   "tinha": 11,
+   "me_r3_bi": 1.0,
+   "tes_r3": [
+    873536.4133175099,
+    9608901.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "0x1 9608901x22",
+   "tes_e5o": [
+    0.0,
+    null
+   ],
+   "marca_e5o": [
+    null,
+    "fre_contraditorio_entre_versoes"
+   ],
+   "me_e5o_nulo": 9
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_011312",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 3,
+   "tinha": 3,
+   "me_r3_bi": 14.85,
+   "tes_r3": [
+    84251000.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "55859940x24 84250686x4 84250695x6",
+   "tes_e5o": [
+    84250695.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_011312",
+   "classe": "PN",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 3,
+   "tinha": 3,
+   "me_r3_bi": 14.85,
+   "tes_r3": [
+    72808000.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "72808066x6 72808070x4 102150550x24",
+   "tes_e5o": [
+    72808066.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_012653",
+   "classe": "PN",
+   "causa": "mesmo_saldo_na_outra_especie",
+   "n": 2,
+   "tinha": 2,
+   "me_r3_bi": 21.53,
+   "tes_r3": [
+    0.0
+   ],
+   "itr": [
+    0.0
+   ],
+   "fre_depois": "30613500x23",
+   "tes_e5o": [
+    null
+   ],
+   "marca_e5o": [
+    "mesmo_saldo_na_outra_especie"
+   ],
+   "me_e5o_nulo": 2
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_014460",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 3,
+   "tinha": 3,
+   "me_r3_bi": 20.0,
+   "tes_r3": [
+    5453000.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "4552448x18 115579128x5",
+   "tes_e5o": [
+    115579128.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020141",
+   "classe": "ON",
+   "causa": "tesouraria_alcanca_as_emitidas",
+   "n": 5,
+   "tinha": 5,
+   "me_r3_bi": 0.01,
+   "tes_r3": [
+    0.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "1997519x26",
+   "tes_e5o": [
+    null
+   ],
+   "marca_e5o": [
+    "tesouraria_alcanca_as_emitidas"
+   ],
+   "me_e5o_nulo": 5
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020265",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 14,
+   "tinha": 14,
+   "me_r3_bi": 34.42,
+   "tes_r3": [
+    4464863.0,
+    15827575.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "3945472x12 15827575x7",
+   "tes_e5o": [
+    3945472.0,
+    null
+   ],
+   "marca_e5o": [
+    null,
+    "fre_contraditorio_entre_versoes"
+   ],
+   "me_e5o_nulo": 9
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020842",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 2,
+   "tinha": 2,
+   "me_r3_bi": 1.53,
+   "tes_r3": [
+    3101759.89550943
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "0x19 2804400x4",
+   "tes_e5o": [
+    2804400.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020931",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 3,
+   "tinha": 3,
+   "me_r3_bi": 2.07,
+   "tes_r3": [
+    290000.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "290000x1 1337200x26",
+   "tes_e5o": [
+    290000.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_020974",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 3,
+   "tinha": 3,
+   "me_r3_bi": 1.79,
+   "tes_r3": [
+    0.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "783000x7 2442000x1",
+   "tes_e5o": [
+    2442000.0
+   ],
+   "marca_e5o": [
+    null
+   ],
+   "me_e5o_nulo": 0
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021180",
+   "classe": "ON",
+   "causa": "fre_contraditorio_entre_versoes",
+   "n": 10,
+   "tinha": 10,
+   "me_r3_bi": 7.54,
+   "tes_r3": [
+    0.0,
+    3769934.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "511100x2 3769934x16",
+   "tes_e5o": [
+    511100.0,
+    null
+   ],
+   "marca_e5o": [
+    null,
+    "fre_contraditorio_entre_versoes"
+   ],
+   "me_e5o_nulo": 6
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_021393",
+   "classe": "ON",
+   "causa": "tesouraria_alcanca_as_emitidas",
+   "n": 108,
+   "tinha": 12,
+   "me_r3_bi": 7.58,
+   "tes_r3": [
+    0.0,
+    32774246.0
+   ],
+   "itr": [
+    null
+   ],
+   "fre_depois": "32774246x18",
+   "tes_e5o": [
+    null
+   ],
+   "marca_e5o": [
+    "tesouraria_alcanca_as_emitidas"
+   ],
+   "me_e5o_nulo": 108
+  },
+  {
+   "finalidade": "mensal",
+   "company_id": "BR_CVM_024112",
+   "classe": "ON",
+   "causa": "mesmo_saldo_na_outra_especie",
+   "n": 3,
+   "tinha": 3,
+   "me_r3_bi": 168.62,
+   "tes_r3": [
+    0.0
+   ],
+   "itr": [
+    0.0
+   ],
+   "fre_depois": "332980x6",
+   "tes_e5o": [
+    null
+   ],
+   "marca_e5o": [
+    "mesmo_saldo_na_outra_especie"
+   ],
+   "me_e5o_nulo": 3
+  }
+ ],
+ "E_diferente": [
+  {
+   "company_id": "BR_CVM_017450",
+   "E": "BR_CVM_023450",
+   "len": 23,
+   "E_na_lista": false
+  }
+ ],
+ "emitidas_021180": [
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "2259",
+   "versao": 1,
+   "data_ref": "2010-08-31",
+   "data_pub": "2010-08-31",
+   "emitidas": 671784.0,
+   "tipo_capital": "Capital Subscrito",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "3264",
+   "versao": 3,
+   "data_ref": "2010-10-18",
+   "data_pub": "2010-10-18",
+   "emitidas": 671784.0,
+   "tipo_capital": "Capital Subscrito",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "3623",
+   "versao": 4,
+   "data_ref": "2010-11-26",
+   "data_pub": "2010-11-26",
+   "emitidas": 671784.0,
+   "tipo_capital": "Capital Subscrito",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "3899",
+   "versao": 6,
+   "data_ref": "2010-12-20",
+   "data_pub": "2010-12-20",
+   "emitidas": 168877126.0,
+   "tipo_capital": "Capital Integralizado",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "4406",
+   "versao": 11,
+   "data_ref": "2011-01-25",
+   "data_pub": "2011-01-25",
+   "emitidas": 168877126.0,
+   "tipo_capital": "Capital Integralizado",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "4529",
+   "versao": 12,
+   "data_ref": "2011-02-01",
+   "data_pub": "2011-02-01",
+   "emitidas": 168877126.0,
+   "tipo_capital": "Capital Integralizado",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "5863",
+   "versao": 13,
+   "data_ref": "2011-03-29",
+   "data_pub": "2011-03-29",
+   "emitidas": 192839601.0,
+   "tipo_capital": "Capital Integralizado",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "8904",
+   "versao": 1,
+   "data_ref": "2011-05-31",
+   "data_pub": "2011-05-31",
+   "emitidas": 192839601.0,
+   "tipo_capital": "1",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "9405",
+   "versao": 2,
+   "data_ref": "2011-06-01",
+   "data_pub": "2011-06-01",
+   "emitidas": 192839601.0,
+   "tipo_capital": "Capital Integralizado",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "10141",
+   "versao": 3,
+   "data_ref": "2011-07-14",
+   "data_pub": "2011-07-14",
+   "emitidas": 192839601.0,
+   "tipo_capital": "Capital Integralizado",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "ITR",
+   "doc_id": "11147",
+   "versao": 1,
+   "data_ref": "2011-06-30",
+   "data_pub": "2011-08-15",
+   "emitidas": 192840000.0,
+   "tipo_capital": null,
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "11809",
+   "versao": 4,
+   "data_ref": "2011-09-22",
+   "data_pub": "2011-09-22",
+   "emitidas": 192839601.0,
+   "tipo_capital": "Capital Integralizado",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "FRE",
+   "doc_id": "12064",
+   "versao": 5,
+   "data_ref": "2011-10-18",
+   "data_pub": "2011-10-18",
+   "emitidas": 192839601.0,
+   "tipo_capital": "Capital Integralizado",
+   "estado_emitidas": "positivo"
+  },
+  {
+   "tipo_doc": "ITR",
+   "doc_id": "12988",
+   "versao": 1,
+   "data_ref": "2011-09-30",
+   "data_pub": "2011-11-14",
+   "emitidas": 192840000.0,
+   "tipo_capital": null,
+   "estado_emitidas": "positivo"
+  }
+ ]
+}
