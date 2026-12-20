@@ -1,6 +1,8 @@
 # E5w: prova do PR 124 (TESOURARIA_BASE_DAS_EMITIDAS)
 
-PR 124 do repositório público: head `7fe9dd5f`, branch `claude/project-thread-fsu1j0`. A regra nova vale para ITR e DFP. A tesouraria segue a base pré ou pós que o `alinhar_base` provou para as emitidas do mesmo documento. Sem essa prova, a tesouraria fica na data do balanço. O FRE não muda.
+PR 124 do repositório público: head `7fe9dd5f`, branch `claude/project-thread-fsu1j0`.
+
+**Head.** O PR 124 recebeu depois o master (PR 123, que mexe no e04), com head novo `1f0d99f4`. Quando o aviso chegou, as duas cadeias já tinham terminado com `7fe9dd5f`, e não refiz. O controle roda no mesmo código da ligada, então continua valendo para atribuir as linhas. O que o PR 123 muda no e04 não está medido aqui. A regra nova vale para ITR e DFP. A tesouraria segue a base pré ou pós que o `alinhar_base` provou para as emitidas do mesmo documento. Sem essa prova, a tesouraria fica na data do balanço. O FRE não muda.
 
 ## Como rodei
 
@@ -20,10 +22,11 @@ PR 124 do repositório público: head `7fe9dd5f`, branch `claude/project-thread-
 
 ## 1. O controle não dá a `_e5u`: comparei a ligada contra o controle
 
-- **Controle × `_e5u`:** 70 de 89 tabelas iguais e 1.649 linhas de capitalização diferentes, em 40 companhias (`saidas/tabelas_controle_x_e5u.csv`, `saidas/capitalizacao_controle_x_e5u.csv`).
-- **Causa:** as três chaves do master (PRs 117/119/121/122). Elas criam tabelas novas (`acoes_docs_fre_desmentido*`, `acoes_docs_fre_confirmado_depois`) e mudam emitidas, fluxos e reconciliação.
+- **Controle × `_e5u`:** 1.649 linhas de capitalização diferentes, em **171 companhias** (`saidas/capitalizacao_controle_x_e5u.csv`).
+- **Tabelas:** das 19 tabelas marcadas como diferentes, 7 são iguais fora a ordem das linhas e 3 existem só no controle. As outras 9 diferem de conteúdo: emitidas, emitidas_temporal, fluxos, tesouraria_fre_para_leitura, capitalização, fluxos_conflitantes, reconciliação e reorganizações (`saidas/tabelas_detalhe.csv`, coluna a coluna).
+- **Causa provável:** as três chaves do master (PRs 117/119/121/122), que criam as tabelas `acoes_docs_fre_desmentido*` e `acoes_docs_fre_confirmado_depois`. Não atribuí as 1.649 linhas chave a chave.
 - **Consequência:** todo o efeito do PR 124 abaixo é **ligada × controle**, não ligada × `_e5u`.
-- **Ligada × controle:** 76 de 89 tabelas iguais e **49 linhas** de capitalização diferentes. Destas, 22 mudam de valor, em 6 companhias. As outras 27 mudam só colunas auxiliares (`tes_ref_*`), em 8 companhias. As 49 linhas estão todas atribuídas a uma posição.
+- **Ligada × controle:** das 13 tabelas marcadas, 10 são iguais fora a ordem. Só 3 diferem de conteúdo: `acoes_docs_tesouraria` (base, origem, data efetiva, ln e transformações), `acoes_docs_tesouraria_temporal` (base e data efetiva) e `capitalizacao_documental`. Na capitalização mudam **49 linhas**, de 12 companhias. Destas, 22 mudam de valor, em 6 companhias. As outras 27 mudam só colunas auxiliares (`tes_ref_*`), em 8 companhias. As 49 linhas estão todas atribuídas a uma posição.
 
 ## 2. Posições de tesouraria ITR/DFP que mudam
 
@@ -108,17 +111,27 @@ Li os números da composição que estão nos dados abertos e os documentos vizi
 - Ou seja, a "prova" nas emitidas é falsa: o quadro inteiro está em ações agrupadas.
 - A regra nova herda esse rótulo e divide a tesouraria por 25: 57.112 → 2.284,48. As 4 linhas mensais de 2024-11 a 2025-02 sobem 0,60%. O controle (57.112 tratados como pós) estava certo em quantidade.
 - Até aqui não havia efeito porque as linhas mensais tiram as emitidas dos FRE, não deste ITR. Quem usa o rótulo pré deste documento é só a tesouraria.
+- **Defeito anterior ao PR, com a mesma raiz.** A linha mensal de 2024-09 vale R$ 10,4 mi, entre R$ 299 mi (2024-08) e R$ 219 mi (2024-10), igual nas duas rodadas. Ela usa a quantidade já agrupada do FRE 141742 (9.140.944) com preço de antes da data ex, um erro de cerca de 25×. O quadro já está na base nova antes da data ex, mas a cadeia não o marca como antecipado (rótulo `pos_evento_antecipado_confirmado`). Por isso a contagem zero do acréscimo (2) não cobre este caso.
 
 **020745, DFP 155268 (31/12/2025): a nova base (pós) está certa.**
-- O evento é uma bonificação de 12,5%, ex 02/01/2026. As emitidas da DFP, 498.745.930 = 443.329.716 × 1,125, já são as de depois.
-- A tesouraria de 1.925.172 é seguida de 1.933.359 no ITR de março de 2026, quase igual. Se ela fosse pré, a série teria de cair 233 mil no trimestre.
+- O evento é uma bonificação de 12,5%, ex 02/01/2026.
+- O argumento decisivo: as emitidas do mesmo quadro, 498.745.930 = 443.329.716 × 1,125, já são as de depois. A tesouraria está no mesmo quadro, então também.
+- A série é compatível com isso: 1.925.172 aqui e 1.933.359 no ITR de março de 2026. Sozinha, a série não decide.
 - O controle (pré) estava errado.
+
+**004650, ITR 7087 (31/03/2011): sem veredito.** É a única posição que muda valor e não está na amostra.
+- O evento é uma bonificação de 0,7% (razão 1,007), ex 27/04/2011.
+- As emitidas PN do ITR ficaram `indeterminada`: ln pré −1,5%, ln pós −2,2%. As duas distâncias são maiores que o próprio evento.
+- A tesouraria PN vai de 1,72 mi no FRE 2010 para 3,56 mi neste ITR e 5,74 mi no ITR seguinte. As recompras dominam a série, e um fator de 0,7% não se distingue nela.
+- A regra nova põe a tesouraria na data do balanço, que é a convenção sem prova. O efeito é de −0,005%.
 
 **Resumo da amostra:** de quatro casos, três a regra acerta e um erra (025399). O erro não está na ideia de seguir as emitidas. Está numa prova falsa das emitidas: o comparador "anterior" foi publicado depois que o evento já tinha mudado o capital.
 
 Uma regra igual para todas as companhias resolveria isso: um comparador pré só prova pré se tiver sido publicado antes da aprovação ou divulgação do evento (o IPE). Se não for, a base das emitidas fica sem prova, e a tesouraria fica na data do balanço. No 025399, "data do balanço" ainda daria pré na quantidade. Para acertar esse caso é preciso reconhecer que o capital já estava agrupado na data do balanço, ou seja, uma data de efeito societário anterior à data ex. Isso fica para decisão; não mexi no código.
 
 ## 5. Acréscimo da revisão independente
+
+Nenhuma das 7 trocas de base da seção 2 cabia em 1% na decisão antiga.
 
 **(1) Decisão antiga dentro de 1% e a regra nova muda base ou data efetiva.** São **8 posições / 6 companhias** (`saidas/extra1_posicoes_em_1pct_que_mudam.csv` e `saidas/extra1_linhas.csv`).
 
@@ -134,14 +147,15 @@ Uma regra igual para todas as companhias resolveria isso: um comparador pré só
 - Em **todas**, a base é pós antes e depois. A quantidade de tesouraria bate com o comparador pós a menos de 0,72% (|ln| de 0 a 0,0072), e isso é a prova da base, que não mudou.
 - Muda só a data de referência efetiva: sai da data projetada do documento anterior e vai para a entrega do próprio documento, igual às emitidas.
 - Linhas afetadas: **15**, todas "só colunas auxiliares" (`tes_ref_*`), com valor antes = depois. Nenhum valor muda.
-- **Qual base está certa:** pós, nas duas versões, provada pela própria quantidade da composição.
+- **Qual base está certa:** pós, nas duas versões. O veredito vem da distância (ln) entre a quantidade de tesouraria da composição e o comparador pós. Não li a composição de cada documento separadamente.
 - **Qual data está certa:** não dá para afirmar sem ler as notas, que pediriam download. Um quadro pós-evento só garante que a contagem é de algum dia entre a data ex e a entrega. A data nova, a entrega, é a mesma das emitidas do quadro, então é a escolha coerente. Mas é metadado: não muda valor.
 - Um ponto para a revisão: no 021180, a reapresentação (v2) leva a data para 8 meses depois.
 
-**(2) Emitidas com base `pos_evento_antecipado_confirmado` em ITR/DFP com tesouraria positiva.** **0** no controle e **0** na ligada (`saidas/extra2_antecipado_confirmado_*.csv`).
+**(2) Emitidas com base `pos_evento_antecipado_confirmado` em ITR/DFP com tesouraria positiva.** A rodada usa o critério `contemporanea`. Resultado: **0** no controle e **0** na ligada (`saidas/extra2_antecipado_confirmado_*.csv`).
 - A base existe no código (e02, linha 1314, regra D35) e vale para qualquer tipo de documento.
 - Nesta rodada, ela só aparece em 8 posições de FRE.
 - Não há linha a listar.
+- O 025399 da seção 4 é um quadro antecipado que a cadeia rotulou `pre_evento`, então fica fora desta contagem.
 
 ## O que ficou no PC (não apaguei nada)
 
@@ -163,4 +177,5 @@ Todos em `scripts/`:
 - `e5w_comparar.py`: tabelas, capitalização, posições, linhas e Magnesita;
 - `e5w_amostra.py`: amostra e FRE;
 - `e5w_extra.py`: o acréscimo da revisão e o 025399;
+- `e5w_tabelas.py`: tabelas coluna a coluna, contagem de companhias e o 004650;
 - `rodar.sh`: comparações por `marketdata conferir --teto 4`.

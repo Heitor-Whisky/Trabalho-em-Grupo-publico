@@ -1,0 +1,93 @@
+controle_x_e5u | dados/acoes_docs_arquivados.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+controle_x_e5u | dados/acoes_docs_classes.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+controle_x_e5u | dados/acoes_docs_emitidas.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['base_do_documento', 'data_ref_efetiva', 'descartado_por_inconsistencia', 'evidencia_exclusao', 'ln_razao_anterior', 'ln_razao_proximo', 'q_normalizada']; só A: []; só B: []
+controle_x_e5u | dados/acoes_docs_emitidas_temporal.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'estado_desde', 'estado_ate', 'data_pub', 'data_ref', 'emitidas', 'escala_corrigida_x1000', 'escala_evidencia', 'base_do_documento', 'data_ref_efetiva', 'descartado_por_inconsistencia', 'evidencia_exclusao', 'estado_emitidas']; só A: []; só B: []
+controle_x_e5u | dados/acoes_docs_fluxos.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['emitidas', 'razao_implicita']; só A: []; só B: []
+controle_x_e5u | dados/acoes_docs_fre_confirmado_depois.parquet |  | só num lado
+controle_x_e5u | dados/acoes_docs_fre_desmentido.parquet |  | só num lado
+controle_x_e5u | dados/acoes_docs_fre_desmentido_so_pela_principal.parquet |  | só num lado
+controle_x_e5u | dados/acoes_docs_tesouraria_fre_classe.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+controle_x_e5u | dados/acoes_docs_tesouraria_fre_para_leitura.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['company_id', 'especie', 'data_ref', 'ano_fre', 'tesouraria', 'data_pub', 'doc_id', 'versao', 'tipo_doc', 'pub_primeira_fre', 'dt_refer', 'causa_leitura', 'leitura_desde', 'emitidas_no_fre', 'emitidas_na_data', 'tesouraria_outra_especie_itr']; só A: []; só B: []
+controle_x_e5u | dados/cadeia_entradas_curados.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+controle_x_e5u | dados/cadeia_entradas_empresas_com_pn.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+controle_x_e5u | dados/cadeia_entradas_tesouraria_fre.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+controle_x_e5u | dados/capitalizacao_documental.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['recon_anterior_PN', 'recon_categoria_PN', 'recon_seguinte_PN', 'anchor_afetada_por_exclusao_PN', 'evidencia_exclusao_PN', 'recon_anterior_ON', 'recon_categoria_ON', 'recon_seguinte_ON', 'anchor_afetada_por_exclusao_ON', 'evidencia_exclusao_ON', 'estado_ON', 'circ_ON', 'circ_PN', 'q_ON', 'q_PN', 'q_PNA', 'q_PNB', 'q_PNC', 'q_PN_total', 'me_ON', 'me_PN', 'me_PNA', 'me_documental', 'me_reconstruida', 'quantidade_comprovada_completa', 'idade_doc_max_dias', 'tesouraria_publicada_ON', 'tesouraria_sem_incerteza_conhecida_ON', 'recon_status_ON', 'recon_status_PN'
+controle_x_e5u | dados/fluxos_conflitantes_entre_fre.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['erro_reconciliacao']; só A: []; só B: []
+controle_x_e5u | dados/fre_indice_versoes.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+controle_x_e5u | dados/ipe_divulgacoes_capital.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+controle_x_e5u | dados/reconciliacao_quantidades.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['company_id', 'especie', 'doc_origem', 'doc_destino', 'ref_origem', 'ref_destino', 'tipo_destino', 'q_origem', 'q_destino_publicado', 'q_projetado', 'ln_publicado_sobre_projetado', 'n_eventos', 'n_fluxos', 'n_conversoes', 'indeterminado', 'versao_destino', 'base_destino', 'dif_unidades', 'tolerancia_unidades', 'categoria', 'pub_destino', 'reconciliado']; só A: []; só B: []
+controle_x_e5u | dados/reorganizacoes_fluxos_incorporacao.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['delta', 'comprovado_em', 'situacao', 'capital_anterior_doc', 'evidencia_quantidade', 'evidencia_vigencia']; só A: []; só B: []
+ligada_x_controle | dados/acoes_docs_arquivados.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/acoes_docs_classes.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/acoes_docs_fluxos.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/acoes_docs_tesouraria.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['base_tesouraria', 'origem_base_tesouraria', 'data_ref_efetiva', 'ln_tes_base_pre', 'ln_tes_base_pos', 'transformacoes_aplicadas']; só A: []; só B: []
+ligada_x_controle | dados/acoes_docs_tesouraria_fre_classe.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/acoes_docs_tesouraria_fre_para_leitura.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/acoes_docs_tesouraria_temporal.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['base_tesouraria', 'data_ref_efetiva']; só A: []; só B: []
+ligada_x_controle | dados/cadeia_entradas_curados.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/cadeia_entradas_empresas_com_pn.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/cadeia_entradas_tesouraria_fre.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/capitalizacao_documental.parquet | conteúdo difere | colunas que diferem (multiconjunto): ['circ_ON', 'circ_PN', 'q_ON', 'q_PN', 'q_PNA', 'q_PNB', 'q_PN_total', 'me_ON', 'me_PN', 'me_PNA', 'me_PNB', 'me_documental', 'me_reconstruida', 'tes_ref_PN', 'tes_ref_ON', 'tes_ON', 'circ_reconstruida_ON', 'tes_PN', 'circ_reconstruida_PN']; só A: []; só B: []
+ligada_x_controle | dados/fre_indice_versoes.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+ligada_x_controle | dados/ipe_divulgacoes_capital.parquet | iguais fora a ordem | colunas que diferem (multiconjunto): []; só A: []; só B: []
+
+controle x e5u: linhas 1649 companhias 171
+ligada x controle: linhas 49 companhias 12
+
+004650 tesouraria
+shape: (16, 9)
+| especie | tipo_doc       | doc_id | data_ref   | data_pub   | tesouraria | base_tesouraria             | origem_base_tesouraria                 | data_ref_efetiva |
+| ---     | ---            | ---    | ---        | ---        | ---        | ---                         | ---                                    | ---              |
+| str     | str            | str    | date       | date       | f64        | str                         | str                                    | date             |
+|---------|----------------|--------|------------|------------|------------|-----------------------------|----------------------------------------|------------------|
+| ON      | ITR            | 7087   | 2011-03-31 | 2011-05-04 | 0.0        | irrelevante_tesouraria_zero | n.a.                                   | 2011-03-31       |
+| ON      | ITR            | 10480  | 2011-06-30 | 2011-08-03 | 0.0        | sem_evento_no_intervalo     | n.a.                                   | 2011-06-30       |
+| ON      | ITR            | 12308  | 2011-09-30 | 2011-11-03 | 0.0        | sem_evento_no_intervalo     | n.a.                                   | 2011-09-30       |
+| PN      | FRE_tesouraria | 8782   | 2010-12-31 | 2011-05-30 | 1.7173e6   | pre_evento                  | documento_anterior                     | 2010-12-31       |
+| PN      | FRE_tesouraria | 9746   | 2010-12-31 | 2011-06-16 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | FRE_tesouraria | 10127  | 2010-12-31 | 2011-07-13 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | FRE_tesouraria | 11479  | 2010-12-31 | 2011-08-29 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | FRE_tesouraria | 11759  | 2010-12-31 | 2011-09-19 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | FRE_tesouraria | 12105  | 2010-12-31 | 2011-10-20 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | FRE_tesouraria | 13167  | 2010-12-31 | 2011-11-30 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | FRE_tesouraria | 13818  | 2010-12-31 | 2012-01-16 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | FRE_tesouraria | 14665  | 2010-12-31 | 2012-03-02 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | FRE_tesouraria | 16930  | 2010-12-31 | 2012-05-07 | 1.7173e6   | pre_evento                  | entrega_anterior_da_mesma_referencia   | 2010-12-31       |
+| PN      | ITR            | 7087   | 2011-03-31 | 2011-05-04 | 3.5603e6   | pre_evento                  | data_do_balanco_sem_prova_nas_emitidas | 2011-03-31       |
+| PN      | ITR            | 10480  | 2011-06-30 | 2011-08-03 | 5.738174e6 | sem_evento_no_intervalo     | n.a.                                   | 2011-06-30       |
+| PN      | ITR            | 12308  | 2011-09-30 | 2011-11-03 | 5.738174e6 | sem_evento_no_intervalo     | n.a.                                   | 2011-09-30       |
+004650 emitidas
+shape: (20, 10)
+| especie | tipo_doc | doc_id | data_ref   | data_pub   | emitidas     | base_do_documento       | data_ref_efetiva | ln_base_pre | ln_base_pos |
+| ---     | ---      | ---    | ---        | ---        | ---          | ---                     | ---              | ---         | ---         |
+| str     | str      | str    | date       | date       | f64          | str                     | date             | f64         | f64         |
+|---------|----------|--------|------------|------------|--------------|-------------------------|------------------|-------------|-------------|
+| ON      | ITR      | 7087   | 2011-03-31 | 2011-05-04 | 1.67447439e8 | pre_evento              | 2011-03-31       | 0.0         | -0.006976   |
+| ON      | FRE      | 6670   | 2011-04-25 | 2011-04-25 | 1.67447439e8 | sem_evento_no_intervalo | 2011-04-25       | null        | null        |
+| ON      | FRE      | 8471   | 2011-05-24 | 2011-05-24 | 1.68619571e8 | sem_evento_no_intervalo | 2011-05-24       | null        | null        |
+| ON      | FRE      | 8782   | 2011-05-30 | 2011-05-30 | 1.68619571e8 | sem_evento_no_intervalo | 2011-05-30       | null        | null        |
+| ON      | FRE      | 9746   | 2011-06-16 | 2011-06-16 | 1.68619571e8 | sem_evento_no_intervalo | 2011-06-16       | null        | null        |
+| ON      | ITR      | 10480  | 2011-06-30 | 2011-08-03 | 1.68619571e8 | sem_evento_no_intervalo | 2011-06-30       | null        | null        |
+| ON      | FRE      | 10127  | 2011-07-13 | 2011-07-13 | 1.68619571e8 | sem_evento_no_intervalo | 2011-07-13       | null        | null        |
+| ON      | FRE      | 11479  | 2011-08-29 | 2011-08-29 | 1.68619571e8 | sem_evento_no_intervalo | 2011-08-29       | null        | null        |
+| ON      | FRE      | 11759  | 2011-09-19 | 2011-09-19 | 1.68619571e8 | sem_evento_no_intervalo | 2011-09-19       | null        | null        |
+| ON      | ITR      | 12308  | 2011-09-30 | 2011-11-03 | 1.68619571e8 | sem_evento_no_intervalo | 2011-09-30       | null        | null        |
+| PN      | ITR      | 7087   | 2011-03-31 | 2011-05-04 | 2.39849571e8 | indeterminada           | 2011-03-31       | -0.014735   | -0.02171    |
+| PN      | FRE      | 6670   | 2011-04-25 | 2011-04-25 | 2.43409871e8 | sem_evento_no_intervalo | 2011-04-25       | null        | null        |
+| PN      | FRE      | 8471   | 2011-05-24 | 2011-05-24 | 2.43384419e8 | sem_evento_no_intervalo | 2011-05-24       | null        | null        |
+| PN      | FRE      | 8782   | 2011-05-30 | 2011-05-30 | 2.43384419e8 | sem_evento_no_intervalo | 2011-05-30       | null        | null        |
+| PN      | FRE      | 9746   | 2011-06-16 | 2011-06-16 | 2.43384419e8 | sem_evento_no_intervalo | 2011-06-16       | null        | null        |
+| PN      | ITR      | 10480  | 2011-06-30 | 2011-08-03 | 2.37646245e8 | sem_evento_no_intervalo | 2011-06-30       | null        | null        |
+| PN      | FRE      | 10127  | 2011-07-13 | 2011-07-13 | 2.43384419e8 | sem_evento_no_intervalo | 2011-07-13       | null        | null        |
+| PN      | FRE      | 11479  | 2011-08-29 | 2011-08-29 | 2.43384419e8 | sem_evento_no_intervalo | 2011-08-29       | null        | null        |
+| PN      | FRE      | 11759  | 2011-09-19 | 2011-09-19 | 2.43384419e8 | sem_evento_no_intervalo | 2011-09-19       | null        | null        |
+| PN      | ITR      | 12308  | 2011-09-30 | 2011-11-03 | 2.37646245e8 | sem_evento_no_intervalo | 2011-09-30       | null        | null        |
+eventos_ledger.parquet
+shape: (2, 6)
+| classe | data_ex    | label                 | razao | fontes                  | data_aprovacao |
+| ---    | ---        | ---                   | ---   | ---                     | ---            |
+| str    | date       | str                   | f64   | str                     | date           |
+|--------|------------|-----------------------|-------|-------------------------|----------------|
+| ON     | 2011-04-27 | CLASSE_ADICIONAL_V211 | 1.007 | CURADO_CLASSE_ADICIONAL | null           |
+| PN     | 2011-04-27 | BONIFICACAO           | 1.007 | CURADO                  | null           |
+[conferir] fim: código 0, pico 0.72 GB (teto 4.0 GB), 3.8 s
