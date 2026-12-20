@@ -1780,7 +1780,8 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
             if any(igual(z_, f_, k) for k in (1.0, 1000.0, 0.001)):
                 return True
             # revisão do PR 117 (N3): também confirma quando o balanço é o FRE vezes o fator dos eventos de ações com data em (referência do FRE,
-            # entrega do balanço] (021180: DFP 12/2022 depois do grupamento de 50 para 1; 010472: ITR 09/2021 depois do grupamento de 35 para 1)
+            # entrega do balanço] (021180: DFP 12/2022 depois do grupamento de 50 para 1 de 27/01/2023). A 010472 (35 para 1 em 23/12/2021) não muda: o
+            # primeiro balanço depois do FRE 108752 é o ITR 09/2021, anterior ao grupamento, e o desmente; só a DFP 12/2021, o segundo, confirma
             fat_ = {e_: math.prod(r_ for (d_, es_, r_) in evs if es_ == e_ and f_["data_ref"] < d_ <= z_["data_pub"]) for e_ in ("ON", "PN")}
             if any(fat_[e_] != 1.0 for e_ in fat_) and igual(z_, {e_: (f_[e_] or 0.0) * fat_[e_] for e_ in ("ON", "PN")}):
                 return True
