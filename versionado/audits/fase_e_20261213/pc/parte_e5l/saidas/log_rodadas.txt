@@ -37,3 +37,6 @@ rc=0 2026-12-19T22:44:54-03:00
 == e5l_sem_data_ordem 2026-12-19T22:47:09-03:00
 rc=0 2026-12-19T22:47:11-03:00
 [conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s
+== e5l_sem_data_opcoes 2026-12-19T22:53:18-03:00
+rc=0 2026-12-19T22:53:20-03:00
+[conferir] fim: código 0, pico 0.33 GB (teto 4.0 GB), 0.6 s

@@ -6,12 +6,12 @@ As regras da tesouraria impossível seguem a opção recomendada do cartão, **a
 
 ## Resultado
 
-As mudanças 1 a 3 fazem o que se queria, com falhas pontuais. **A mudança 4, datar pela entrega o exercício sem data, piora a tabela e eu a retiraria.** Pontos a corrigir:
+As mudanças 1 a 3 fazem o que se queria, com falhas pontuais. A mudança 4, datar pela entrega o exercício sem data, acerta 14 meses e piora outros. Pontos a corrigir:
 
 1. **PN sem ação emitida ainda apaga 3 dezembros:** 005312/2011, 020788/2018 e 022551/2014 (R$ 6,5 bi na r3), sem causa em `tesouraria_para_leitura`. A causa nova não deixa mais a espécie indeterminada, mas o teste seguinte do e04 compara a tesouraria (positiva) com as emitidas (zero) e devolve `estado_PN = inconsistente`. Nas outras linhas a posição é descartada como superada, porque o documento das emitidas é mais de 90 dias posterior à posição; nessas três não é. Sugestão: com a causa `tesouraria_em_especie_sem_acoes`, o e04 ignora a tesouraria da espécie antes desse teste.
-2. **004170, 06/2018, perde R$ 257,7 bi, e o valor estava certo.** O FRE de 25/06/2018 traz 59.405.792 ações da PNA, classe já convertida, contra 12 PN emitidas. Até a E5k, a reclassificação de classe extinta do e04 resolvia. Agora a posição entra na lista e a espécie fica indeterminada antes disso.
+2. **004170, 06/2018, perde R$ 257,7 bi, e o valor estava certo.** O FRE de 25/06/2018 traz 59.405.792 ações da PNA, classe já convertida, contra 12 PN emitidas. Até a E5k, a reclassificação de classe extinta do e04 resolvia. Agora a posição entra na lista e a espécie fica indeterminada antes disso. Vem da mudança 1: o documento mais próximo é a DFP de 31/12/2017, com zero PN, e o maior da janela, usado na E5k, tinha 307.140.096. O mesmo motivo pôs o 023221 na lista.
 3. **Em 13 dos 56 meses que perdem valor, o ITR ou a DFP da mesma data já trazia uma tesouraria possível, a que a r3 usava** (seção seguinte).
-4. **Datar pela entrega faz saldo velho passar por novo.** Uma reentrega do FRE repete o saldo da primeira versão, e ele vence posições datadas mais recentes. Dos 50 meses e 1 dezembro que mudam contra a E5k, 32 meses e o dezembro trocam a posição certa por um saldo antigo (seção das 58 posições).
+4. **Datar pela entrega faz saldo velho passar por novo.** Uma reentrega do FRE repete o saldo da primeira versão, e ele vence posições datadas mais recentes. Isso ocorre em 36 dos 50 meses que mudam contra a E5k e no único dezembro. Datar pelo fim do exercício em curso resolveria quase todos (seção das 58 posições).
 
 ## Linhas sem valor por tesouraria_para_leitura
 
@@ -60,14 +60,14 @@ São 25 dos 56 meses com tesouraria certa na r3 (13 pelo ITR ou DFP da mesma dat
 | 019909 | nenhuma linha sem valor. 1.051.714 contra 2.966.350 é 0,47% das emitidas. Dezembro de 2010 usa 2.966.350; de maio de 2011 em diante, 2.570, do exercício em curso, o mesmo saldo do FRE com referência em 30/09/2011 |
 | 006173 | igual à E5k: 08/2014 a 04/2015 sem valor, com a r3 certa. 06 e 07/2014 e o dezembro de 2013 usam tesouraria zero, da primeira versão do FRE (+9,0% a +9,5% sobre a r3) |
 | 014460 | igual à E5k: 115.579.128 em 12/2012 e 05 a 07/2013 (−26% a −27%); a versão que contradiz só chega em 15/01/2014 |
-| H (020575, 07/2011) | igual à E5k: 88.730.600 (−9,9%). A contradição do FRE de 2010 passou a ser imaterial e saiu da lista |
+| H (020575, 07/2011) | igual à E5k: 88.730.600 (−9,9%). A contradição do FRE de 2010 passou a ser imaterial e saiu da lista: 13.977.400 ações são 0,46% das emitidas na versão de 02/2012 (3.061.444.191), a maior das duas, que é a que o código usa; sobre a versão de 05/2011 seriam 0,54% |
 | 020494 | nenhuma linha sem valor. 12/2012 usa 202.000, com R$ 4,312 bi contra R$ 4,315 bi na r3 |
 
 ## As 58 posições que não tinham data
 
 Todas têm agora a entrega do FRE como referência, com a mesma quantidade; não resta nenhuma em 0001-01-01. Nenhuma coincide com outro bloco do mesmo FRE, nenhuma está na lista, e as 58 são usadas por alguma linha: 173 meses e 7 dezembros.
 
-Contra a E5k, mudam 50 meses e 1 dezembro, com efeito de até 2,1%. Em 32 meses e no dezembro a troca é para pior:
+Contra a E5k, mudam 50 meses e 1 dezembro, com efeito de até 2,1%. Critério: o saldo é antigo quando a mesma quantidade já constava de posição anterior à que a E5k usava. São 36 meses e o dezembro:
 
 | companhia | linhas | o que acontece |
 |---|---|---|
@@ -75,11 +75,22 @@ Contra a E5k, mudam 50 meses e 1 dezembro, com efeito de até 2,1%. Em 32 meses 
 | 020036 | 5 meses | os FRE de 09 e 10/2022 repetem 3.185.087, de 2021, e vencem a DFP de 30/06/2022 (3.533.499) e o ITR de 30/09/2022 (3.571.179) (0,39%) |
 | 019763 | 8 meses | o FRE de 18/04/2012 repete 280.225, de 31/03/2011. Como a entrega é posterior ao desdobramento de 3 para 1 (11/04/2012), o saldo não é ajustado; o certo é 840.675 (0,12%) |
 | 021016 | 7 meses | o FRE de 19/04/2013 repete 290.000, de 30/09/2012, e vence a DFP de 31/12/2012 (385.000) (0,10%) |
+| 019909 | 4 meses de 2013 | 2.570 no lugar de 3.000 e 2.572 (desprezível) |
 | 003980 (PN) | 9 meses, 11/2011 a 07/2012 | as reentregas repetem 13.149.138, de 29/08/2011, e vencem o ITR de 30/09/2011 e a DFP de 31/12/2011 (0,01%) |
 
-Nos outros 18 meses a posição sem data é de fato a mais nova: 003980, de 05 a 10/2011 (até 0,13%), e 019909 (12 meses, 8 deles sem valor na E5k).
+Seis desses meses são diferença desprezível (019909 e dois do 019763). Nos outros 14 a posição sem data é de fato a mais nova: 003980, de 05 a 10/2011 (até 0,13%), e 019909, de 05 a 12/2011, que na E5k estava sem valor.
 
-**Sugestão:** descartar a posição sem data, com a causa registrada, como já era uma das opções da E5k. Os 8 meses do 019909 voltariam a ter valor mesmo assim, porque a contradição dele agora é imaterial (não medi). Usar a data da primeira entrega do saldo não basta: o 021016 só aparece uma vez e já está velho. O comentário do código diz que `tesouraria_fre` (dados abertos) já data assim pela entrega; o mesmo efeito pode existir lá, e não medi. Linha a linha: `saidas/leitura/sem_data_ordem.csv`.
+Três opções, comparadas por consulta, **sem rodar a cadeia**:
+
+| opção | acerta | erra |
+|---|---|---|
+| datar pela entrega (E5l) | os 14 meses novos | 36 meses e 1 dezembro com saldo antigo, até 2,1% |
+| descartar com a causa registrada | os 36 meses e o dezembro | os 14 meses novos. No 019909 voltaria 2.966.350 no lugar de 2.570, 0,73% das emitidas, cerca de R$ 0,47 bi somados em 8 meses |
+| datar pelo fim do exercício em curso | os 14 meses novos, 31 dos 36 e o dezembro | 5 meses, com efeito de no máximo 0,01% (003980, 019763, 019909) |
+
+**Sugestão: a terceira.** A referência seria a menor entre a entrega e o último exercício datado do mesmo FRE mais um ano, e no empate venceria a posição datada. Um saldo do exercício de 2011 nunca passaria à frente de uma posição de 31/12/2011, por mais tarde que o FRE fosse reentregue.
+
+O comentário do código diz que `tesouraria_fre` (dados abertos) já data assim pela entrega; o mesmo efeito pode existir lá, e não medi. Opções linha a linha: `saidas/leitura/sem_data_opcoes.csv`. Linha a linha: `saidas/leitura/sem_data_ordem.csv`.
 
 A soma é −R$ 0,08 bi nos meses e −R$ 0,01 bi no dezembro. É toda a diferença entre a E5k e a E5l nas linhas com valor dos dois lados.
 
@@ -94,7 +105,7 @@ A soma é −R$ 0,08 bi nos meses e −R$ 0,01 bi no dezembro. É toda a diferen
 
 O efeito soma só linhas com valor dos dois lados. Dezembros com 5% ou mais contra a r3: os mesmos da E5k, menos o 021393/2010, que agora fica sem valor.
 
-**Fora da tesouraria não aparece efeito.** 51 das 57 tabelas são idênticas às da r3; as 6 diferentes são as de tesouraria e a capitalização. Na capitalização, 189 meses e 17 dezembros mudam também em outras colunas: são as linhas marcadas, os 3 dezembros do item 1 e as consequências já vistas na E5j e na E5k.
+**Fora da tesouraria não aparece efeito.** 51 das 57 tabelas são idênticas às da r3; as 6 diferentes são as de tesouraria e a capitalização. Na capitalização, 189 meses e 17 dezembros mudam também em outras colunas: são as linhas marcadas, os 3 dezembros do item 1 e as consequências já vistas na E5j e na E5k. Nas colunas como `classe_pn_fora_do_conjunto` e `motivo_incerteza_tesouraria`, E5k e E5l só diferem nas linhas marcadas do 004170 e do 023221.
 
 **Posição da lista com valor seguindo:** só a causa nova, que é só registrada (166 meses e 12 dezembros com valor). Nas outras causas, nenhuma.
 
@@ -110,4 +121,4 @@ Os FRE 2259, 3264 e 3623 (31/08 a 26/11/2010) trazem 671.784 ações como "Capit
 
 ## Arquivos
 
-`scripts/`: novos, `e5l_sem_data.py`, `e5l_sem_data_ordem.py` e `e5l_evidencia_r3.py`; os outros são os da E5k. Nas colunas dos scripts E5i e E5j, "e5i" ou "e5j" quer dizer a rodada nova (E5l) e "definitiva", a r3. `saidas/tudo.sh` e `saidas/medir.sh` têm a ordem e os argumentos.
+`scripts/`: novos, `e5l_sem_data.py`, `e5l_sem_data_ordem.py`, `e5l_sem_data_opcoes.py` e `e5l_evidencia_r3.py`; os outros são os da E5k. Nas colunas dos scripts E5i e E5j, "e5i" ou "e5j" quer dizer a rodada nova (E5l) e "definitiva", a r3. `saidas/tudo.sh` e `saidas/medir.sh` têm a ordem e os argumentos.
