@@ -934,3 +934,35 @@ def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fr
     v25 = json.loads((ROOT / "config/ff3/v2_25_pacote.json").read_text("utf8"))
     v24 = json.loads((ROOT / "config/ff3/v2_24_pacote.json").read_text("utf8"))
     assert v25["conversoes_curadas"] == "versionado/insumos/ff3/conversoes_curadas.csv" and "conversoes_curadas" not in v24
+
+
+def _tes_base(tmp_path, monkeypatch, ligada):
+    """020842 sintética: DFP de 31/12/2015 entregue depois do grupamento 5:1 de 15/01/2016, tesouraria 1.300.000 contra 15.508.800 no ITR anterior (cancelados)."""
+    e02 = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"TESOURARIA_BASE_DAS_EMITIDAS": ligada})
+    D = date.fromisoformat
+    tes = pl.DataFrame([
+        {"company_id": "M", "especie": "ON", "doc_id": "itr", "versao": 1, "tipo_doc": "ITR", "data_ref": D("2015-09-30"), "data_pub": D("2015-11-10"), "tesouraria": 15508800.0, "escala_corrigida_x1000": False},
+        {"company_id": "M", "especie": "ON", "doc_id": "dfp", "versao": 1, "tipo_doc": "DFP", "data_ref": D("2015-12-31"), "data_pub": D("2016-03-20"), "tesouraria": 1300000.0, "escala_corrigida_x1000": False},
+        {"company_id": "M", "especie": "ON", "doc_id": "fre", "versao": 1, "tipo_doc": "FRE", "data_ref": D("2015-12-31"), "data_pub": D("2016-05-31"), "tesouraria": 560880.0, "escala_corrigida_x1000": False},
+        {"company_id": "P", "especie": "ON", "doc_id": "p1", "versao": 1, "tipo_doc": "ITR", "data_ref": D("2015-09-30"), "data_pub": D("2015-11-10"), "tesouraria": 1000.0, "escala_corrigida_x1000": False},
+        {"company_id": "P", "especie": "ON", "doc_id": "p2", "versao": 1, "tipo_doc": "DFP", "data_ref": D("2015-12-31"), "data_pub": D("2016-03-20"), "tesouraria": 900.0, "escala_corrigida_x1000": False}])
+    emit = pl.DataFrame([
+        {"company_id": "M", "especie": "ON", "doc_id": "dfp", "versao": 1, "base_do_documento": "indeterminada", "data_ref_efetiva": D("2015-12-31")},
+        {"company_id": "M", "especie": "ON", "doc_id": "fre", "versao": 1, "base_do_documento": "pos_evento", "data_ref_efetiva": D("2016-05-31")},
+        {"company_id": "P", "especie": "ON", "doc_id": "p2", "versao": 1, "base_do_documento": "pos_evento", "data_ref_efetiva": D("2016-03-20")}])
+    ev = pl.DataFrame([{"company_id": c, "especie": "ON", "data_ex": D("2016-01-15"), "razao": 0.2} for c in ("M", "P")])
+    r = e02.alinhar_base_tesouraria(tes, emit, ev)
+    return {x["doc_id"]: (x["base_tesouraria"], x["origem_base_tesouraria"], x["data_ref_efetiva"]) for x in r.iter_rows(named=True)}
+
+
+def test_e02_tesouraria_na_base_das_emitidas_do_mesmo_documento(tmp_path, monkeypatch):
+    """Cartão de 20/12/2026 (E5v, "A mesma base das emitidas"): no ITR/DFP a tesouraria segue a base que o alinhar_base provou para as emitidas do mesmo
+    documento; sem prova, fica na data do balanço. O FRE (quadros diferentes) segue a comparação com o documento anterior. Desligada, a 2.24."""
+    D = date.fromisoformat
+    lig = _tes_base(tmp_path, monkeypatch, True)
+    assert lig["dfp"] == ("pre_evento", "data_do_balanco_sem_prova_nas_emitidas", D("2015-12-31"))     # 020842: não multiplica por 5
+    assert lig["p2"] == ("pos_evento", "mesma_base_das_emitidas", D("2016-03-20"))                    # emitidas provadas depois do evento
+    assert lig["fre"][1] == "entrega_anterior_da_mesma_referencia"                                   # FRE segue a comparação
+    des = _tes_base(tmp_path, monkeypatch, False)
+    assert des["dfp"] == ("pos_evento", "documento_anterior", D("2016-01-15"))                       # 2.24: menor distância, sem folga
+    assert des["p2"][:2] == ("pre_evento", "documento_anterior")

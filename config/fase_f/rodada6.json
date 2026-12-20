@@ -25,6 +25,7 @@
    {"pr": 114, "o_que": "FF3: tesouraria pela posição mais recente do FRE do RAD (TESOURARIA_POSICAO_MAIS_RECENTE)", "antes_de": "F1"},
    {"pr": 117, "o_que": "FF3 2.25: FRE desmentido pelo ITR/DFP seguinte e quadro 17.1 anterior ao fluxo (FRE_DESMENTIDO_PELO_SEGUINTE, QUADRO_ANTES_DO_FLUXO)", "antes_de": "F1"},
    {"pr": 119, "o_que": "FF3 2.25: FRE que informa só o aumento no lugar do total (FRE_SO_O_AUMENTO)", "antes_de": "F1"},
+   {"pr": 124, "o_que": "FF3 2.25: tesouraria do ITR/DFP na base das emitidas do mesmo documento (TESOURARIA_BASE_DAS_EMITIDAS)", "antes_de": "F1"},
    {"pr": 125, "o_que": "FF3 2.25: data e entrega do fluxo do mesmo FRE (FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE)", "antes_de": "F1"}
   ],
   "bloqueios": [
@@ -56,7 +57,7 @@
   "regras_que_tem_de_estar_ligadas": ["QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "B2_REFERENCIA_ANTES_DA_APROVACAO", "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD",
                                       "ZERO_E_PASSO", "REINICIO_COM_TESTES", "FRE_TODA_HISTORIA", "PORTAO_FRE_CONFIRMADO", "ANCORA_NA_DATA_EX", "CAPITAL_EM_REAIS_IGNORADO",
                                       "ITR_CONTRA_FRE_ZERO", "EMPATE_ITR_ANTES_DO_FRE"],
-  "regras_que_entram_com_os_prs": {"TESOURARIA_POSICAO_MAIS_RECENTE": 114, "FRE_DESMENTIDO_PELO_SEGUINTE": 117, "QUADRO_ANTES_DO_FLUXO": 117, "FRE_SO_O_AUMENTO": 119, "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": 125},
+  "regras_que_entram_com_os_prs": {"TESOURARIA_POSICAO_MAIS_RECENTE": 114, "FRE_DESMENTIDO_PELO_SEGUINTE": 117, "QUADRO_ANTES_DO_FLUXO": 117, "FRE_SO_O_AUMENTO": 119, "TESOURARIA_BASE_DAS_EMITIDAS": 124, "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": 125},
   "tabela": "capitalizacao_documental.parquet (variante contemporânea), a linha-base da F2"
  },
  "f2_capitalizacao": {
