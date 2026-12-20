@@ -1779,6 +1779,11 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
             """o ITR/DFP repete o FRE: na mesma escala, em escala de mil (N1) ou somada a própria tesouraria (balanço sem a tesouraria: 021350)"""
             if any(igual(z_, f_, k) for k in (1.0, 1000.0, 0.001)):
                 return True
+            # revisão do PR 117 (N3): também confirma quando o balanço é o FRE vezes o fator dos eventos de ações com data em (referência do FRE,
+            # entrega do balanço] (021180: DFP 12/2022 depois do grupamento de 50 para 1; 010472: ITR 09/2021 depois do grupamento de 35 para 1)
+            fat_ = {e_: math.prod(r_ for (d_, es_, r_) in evs if es_ == e_ and f_["data_ref"] < d_ <= z_["data_pub"]) for e_ in ("ON", "PN")}
+            if any(fat_[e_] != 1.0 for e_ in fat_) and igual(z_, {e_: (f_[e_] or 0.0) * fat_[e_] for e_ in ("ON", "PN")}):
+                return True
             if (z_.get("T_ON") or 0.0) <= 0 and (z_.get("T_PN") or 0.0) <= 0:
                 return False
             # soma a 0,01% do total, mínimo de 1.000 ações pelo arredondamento de mil (a soma do balanço sem tesouraria bate exata; 020524/99470: 4,9 mi de tesouraria perto de 5 mi de diferença por acaso)
