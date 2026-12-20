@@ -152,6 +152,13 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         tes_d = docs_por(tes, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"], "pub": r["utilizavel_desde"], "pub_versao": r["data_pub"], "q": r["tesouraria"],
                                          "base": r["base_tesouraria"], "descartado": False, "corrob_doc": r.get("corroboracao_doc_id"), "corrob_pub": r.get("corroboracao_publicacao")})
         emit_rec = emit_d                     # reconciliação entre documentos consecutivos: estado final (diagnóstico)
+        # fase E, E5i/E5j (TESOURARIA_POSICAO_MAIS_RECENTE): posições de tesouraria do FRE para leitura (e02), com a data desde a qual a causa é conhecida
+        LEIT_T = {}
+        if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
+            for r_ in E.ler_dado("acoes_docs_tesouraria_fre_para_leitura").iter_rows(named=True):
+                k_ = (r_["company_id"], r_["especie"], str(r_["doc_id"]), r_["data_ref"])
+                if k_ not in LEIT_T or r_["leitura_desde"] < LEIT_T[k_][0]:
+                    LEIT_T[k_] = (r_["leitura_desde"], r_["causa_leitura"])
         if CONTEMP and usar_estados:
             # v2.14 (T1): seleção da âncora pelos estados contemporâneos (acoes_docs_*_temporal, e02); a versão armazenada só vale desde a própria entrega
             st_e = E.ler_dado("acoes_docs_emitidas_temporal").with_columns((pl.col("versao") > 1).alias("versao_maior_que_1"))
@@ -855,6 +862,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         for (cid, ent, am, d, a, fin) in reqs:
             em = empresa(ent)
             row = {"company_id": cid, "E": ent, "ano_mes": am, "d": d, "a": a, "finalidade": fin}
+            if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
+                row["tesouraria_para_leitura_ON"] = row["tesouraria_para_leitura_PN"] = None
             Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
             # espécies: PN primeiro (saídas de conversão/acréscimo alimentam a ON)
             transf_e, transf_t = {}, {}
@@ -911,6 +920,13 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                 if alt_ is not None:
                                     ta = alt_
                                     row[f"tesouraria_origem_compatibilizada_{esp}"] = True
+                    if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
+                        # fase E, E5j: a posição escolhida está na lista de leitura desde antes da data de informação: espécie indeterminada (valor NA), com a causa; não cai
+                        # para outra posição nem para tesouraria zero
+                        lt_ = LEIT_T.get((ent, esp, str(ta["doc_id"]), ta.get("ref_doc"))) if ta is not None and anc["tipo"] != "SUCESSAO" else None
+                        row[f"tesouraria_para_leitura_{esp}"] = lt_[1] if lt_ is not None and a >= lt_[0] else None
+                        if row[f"tesouraria_para_leitura_{esp}"] is not None:
+                            INFO[esp]["indeterminado"] = True
                     if anc["tipo"] == "SUCESSAO":
                         TES[esp] = {c: 0.0 for c in Q[esp]}
                         ta = None

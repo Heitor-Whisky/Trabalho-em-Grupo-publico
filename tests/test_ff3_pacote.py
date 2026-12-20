@@ -21,9 +21,10 @@ ADAPTADOS = {"comum.py", "versao.py"}
 LINHAS_TROCADAS = {"v2_03_pregoes.py": {'CANDIDATOS = __import__("comum").RESTAURADOS_V224 / "data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"      # v2.24: restaurado do git':
                                         'CANDIDATOS = __import__("comum").CANDIDATOS      # marketdata: da configuração ("datados"; na 2.24, candidatos_formacao_v11_1.csv restaurado do git)'}}
 ORIGEM = {"etapas": "scripts", "camada": "camada_dados/scripts"}
-# os dois scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
-# arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25)
-DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py"}
+# os scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
+# arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25). O e04 (igual na 2.24 e na 2.25) entra pela chave TESOURARIA_POSICAO_MAIS_RECENTE (fase E, E5j):
+# a posição de tesouraria para leitura deixa a espécie indeterminada
+DA_2_25 = {"e02_documentos_acoes.py", "v2_06_acoes.py", "e04_capitalizacao.py"}
 DESVIOS_2_25 = ROOT / "tests" / "ff3_desvios_2_25.diff"
 
 
@@ -612,8 +613,8 @@ def test_e02_le_a_tesouraria_de_cada_versao_do_fre_do_rad(tmp_path, monkeypatch)
 
 
 def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_path, monkeypatch):
-    """Fase E, E5i: versões do mesmo FRE com posições diferentes, tesouraria negativa, que alcança as emitidas da espécie no mesmo FRE (ou de espécie sem ações) e
-    o mesmo saldo que o ITR/DFP da data põe na outra espécie saem da entrada, com a causa."""
+    """Fase E, E5i/E5j: versões do mesmo FRE com posições que nenhuma base de evento explica (conhecido na entrega da segunda), tesouraria negativa, que alcança as
+    emitidas da espécie no mesmo FRE e na data da posição (ou de espécie sem ações) e o mesmo saldo que o ITR/DFP da data põe na outra espécie vão para a lista."""
     import importlib.util
     c = load(_mundo(tmp_path))
     monkeypatch.setenv("MARKETDATA_FF3_CAMINHOS", json.dumps(c.caminhos()))
@@ -624,23 +625,34 @@ def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_
     spec.loader.exec_module(comum)
     pac = _modulo("e02_pacote_tes2", (PASTA / "etapas" / "e02_documentos_acoes.py").read_text("utf8"), PASTA / "etapas" / "e02_documentos_acoes.py")
     D = date.fromisoformat
-    linhas = [  # (cia, espécie, ref, ano_fre, doc, q)
-        ("A", "ON", "2014-12-31", 2015, "1", 100.0), ("A", "ON", "2014-12-31", 2015, "2", 200.0),      # versões contraditórias
-        ("B", "ON", "2012-12-31", 2013, "3", -5.0),                                                        # negativa
-        ("C", "ON", "2011-12-31", 2012, "4", 1000.0),                                                      # = emitidas ON do FRE
-        ("D", "PN", "2011-12-31", 2012, "5", 10.0),                                                        # PN sem PN no FRE
-        ("E", "PN", "2014-03-31", 2014, "6", 300.0),                                                       # ITR pôs 300 na ON
-        ("F", "ON", "2014-12-31", 2015, "7", 50.0), ("F", "ON", "2014-12-31", 2015, "8", 50.0),          # versões iguais: fica
+    linhas = [  # (cia, espécie, ref, ano_fre, doc, entrega, q)
+        ("A", "ON", "2014-12-31", 2015, "1", "2015-05-30", 100.0), ("A", "ON", "2014-12-31", 2015, "2", "2015-09-01", 200.0),   # contraditórias
+        ("B", "ON", "2012-12-31", 2013, "3", "2013-05-30", -5.0),                                                                 # negativa
+        ("C", "ON", "2011-12-31", 2012, "4", "2012-05-30", 1000.0),                                                               # = emitidas no FRE e na data
+        ("D", "PN", "2011-12-31", 2012, "5", "2012-05-30", 10.0),                                                                 # PN sem PN
+        ("E", "PN", "2014-03-31", 2014, "6", "2014-05-30", 300.0),                                                                # ITR pôs 300 na ON
+        ("F", "ON", "2014-12-31", 2015, "7", "2015-05-30", 50.0), ("F", "ON", "2014-12-31", 2015, "8", "2015-09-01", 50.0),      # iguais: fica
+        ("G", "ON", "2014-12-31", 2015, "9", "2015-05-30", 100.0), ("G", "ON", "2014-12-31", 2015, "10", "2015-09-01", 200.0),   # desdobramento 1:2 no meio
+        ("H", "ON", "2010-12-31", 2011, "11", "2011-05-30", 1000.0),                                                              # >= emitidas no FRE, não na data
     ]
     tes = pl.DataFrame([{"company_id": a, "especie": e, "data_ref": D(r), "ano_fre": y, "doc_id": d, "tesouraria": q, "versao": 1, "tipo_doc": "FRE_tesouraria",
-                         "data_pub": D(r)} for a, e, r, y, d, q in linhas])
-    emit = pl.DataFrame([{"company_id": a, "doc_id": d, "especie": e, "tipo_doc": "FRE", "emitidas": q} for a, d, e, q in
-                         [("A", "1", "ON", 1e6), ("A", "2", "ON", 1e6), ("B", "3", "ON", 1e6), ("C", "4", "ON", 1000.0), ("D", "5", "ON", 1e6),
-                          ("E", "6", "ON", 1e6), ("E", "6", "PN", 1e6), ("F", "7", "ON", 1e6), ("F", "8", "ON", 1e6)]])
+                         "data_pub": D(p)} for a, e, r, y, d, p, q in linhas])
+    emit = pl.DataFrame([{"company_id": a, "doc_id": d, "especie": e, "tipo_doc": t, "emitidas": q, "data_ref": D(r), "data_pub": D(p), "descartado_por_inconsistencia": False}
+                         for a, d, e, t, q, r, p in
+                         [("A", "1", "ON", "FRE", 1e6, "2015-05-30", "2015-05-30"), ("A", "2", "ON", "FRE", 1e6, "2015-09-01", "2015-09-01"),
+                          ("B", "3", "ON", "FRE", 1e6, "2013-05-30", "2013-05-30"), ("C", "4", "ON", "FRE", 1000.0, "2012-05-30", "2012-05-30"),
+                          ("C", "d4", "ON", "DFP", 1000.0, "2011-12-31", "2012-03-30"), ("D", "5", "ON", "FRE", 1e6, "2012-05-30", "2012-05-30"),
+                          ("E", "6", "ON", "FRE", 1e6, "2014-05-30", "2014-05-30"), ("E", "6", "PN", "FRE", 1e6, "2014-05-30", "2014-05-30"),
+                          ("H", "11", "ON", "FRE", 900.0, "2011-05-30", "2011-05-30"), ("H", "d11", "ON", "DFP", 5000.0, "2010-12-31", "2011-03-30")]])
     itr = pl.DataFrame([{"company_id": "E", "especie": "ON", "data_ref": D("2014-03-31"), "tesouraria": 300.0},
                         {"company_id": "E", "especie": "PN", "data_ref": D("2014-03-31"), "tesouraria": 0.0}])
-    fica, ler = pac._tesouraria_fre_para_leitura(tes, emit, itr)
-    causa = {(r["company_id"], r["doc_id"]): r["causa_leitura"] for r in ler.iter_rows(named=True)}
-    assert causa == {("A", "1"): "fre_contraditorio_entre_versoes", ("A", "2"): "fre_contraditorio_entre_versoes", ("B", "3"): "tesouraria_negativa",
-                     ("C", "4"): "tesouraria_alcanca_as_emitidas", ("D", "5"): "tesouraria_alcanca_as_emitidas", ("E", "6"): "mesmo_saldo_na_outra_especie"}
-    assert sorted(fica["doc_id"].to_list()) == ["7", "8"] and fica.columns == tes.columns
+    ev = pl.DataFrame([{"company_id": "G", "especie": "ON", "data_ex": D("2015-07-01"), "razao": 2.0}])
+    ler = pac._tesouraria_fre_para_leitura(tes, emit, itr, ev)
+    causa = {(r["company_id"], r["doc_id"]): (r["causa_leitura"], r["leitura_desde"]) for r in ler.iter_rows(named=True)}
+    assert causa == {("A", "1"): ("fre_contraditorio_entre_versoes", D("2015-09-01")), ("A", "2"): ("fre_contraditorio_entre_versoes", D("2015-09-01")),
+                     ("B", "3"): ("tesouraria_negativa", D("2013-05-30")), ("C", "4"): ("tesouraria_alcanca_as_emitidas", D("2012-05-30")),
+                     ("D", "5"): ("tesouraria_alcanca_as_emitidas", D("2012-05-30")), ("E", "6"): ("mesmo_saldo_na_outra_especie", D("2014-05-30"))}
+    # cadeia e bloco repetido nos dados abertos e no RAD (mesma função)
+    assert pac._saldos_sem_elos([("x", 3.0, 2.0), ("x", 2.0, 1.0)]) == [1]
+    assert pac._saldos_sem_elos([("x", 2.0, 1.0), ("x", 3.0, 2.0)]) == [0]                      # ordem inversa (020974)
+    assert pac._saldos_sem_elos([("x", 0.0, 5.0), ("x", 0.0, 5.0), ("y", 5.0, 7.0)]) == [0, 2]  # repetido conta uma vez; classes diferentes somam
