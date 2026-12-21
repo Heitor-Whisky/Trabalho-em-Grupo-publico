@@ -1,0 +1,2 @@
+ M marketdata/ff3/etapas/e02_documentos_acoes.py
+?? config/ff3/v2_25_pacote_pc_e5k.json

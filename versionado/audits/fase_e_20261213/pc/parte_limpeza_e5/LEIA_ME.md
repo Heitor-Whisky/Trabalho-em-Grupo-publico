@@ -98,3 +98,24 @@ Heitor escolheu "Apagar as 8,3 GB e a cópia de 4 GB".
 - `ff3_documentos_extra_20261220`;
 - as provas E5i a E5p e os `wt_e5d/e/f_codigo`;
 - tudo da FF3.
+
+## Provas antigas E5i a E5p e wt_e5d/e/f: fase 1, salvar e conferir (21/12/2026; nada apagado)
+
+Heitor autorizou às 19:28 UTC: "Se puderem ser apagadas ou colocadas em backup sem comprometer nada, pode seguir". O coordenador pediu fazer em duas fases. Esta é a primeira; a segunda espera a confirmação dele.
+
+**O que conferi:**
+- **Trava e processos:** a trava estava ausente e não havia nenhum Python rodando.
+- **Referências:** procurei os nomes das 22 pastas em todos os `.json`, `.csv`, `.sh`, `.py`, `.toml` e `.yaml` de `C:/motor_execucoes`. O grep terminou com código 0 e achou só dois arquivos: o mesmo resumo da limpeza C6, de 15/12, em duas cópias, `resumo_apagar2_passada1.json`. Ele cita o `wt_e5f_codigo` como lugar onde um teste lia outras pastas; nenhuma rodada lê o `wt_e5f_codigo`. Nenhuma config, insumo, espelho ou `documentos_extra` cita as pastas.
+- **Junctions:** nenhuma aponta para elas; a conferência é a mesma da etapa anterior.
+- **Worktrees:**
+  - Os 9 `repo_e5i` a `repo_e5p_2115` são do `ff3_fonte_20261213/repo/.git`. Têm arquivos soltos, e guardei tudo em `salvos/`.
+  - Os `wt_e5d/e/f_codigo` são do `fundamentos.git` e estão limpos.
+  - Em todos, a pasta ignorada `logs/` está vazia.
+- **Resultados publicados:** `pc/parte_e5d`, `e5e`, `e5f`, `e5i`, `e5j`, `e5k`, `e5l`, `e5m`, `e5o`, `e5o_conversoes` e `e5p` estão todos no git, com LEIA_ME e CSVs, e nenhum arquivo local fica fora do git.
+  - A exceção é a `parte_e5n`: os 18 arquivos dela ficam só no disco, em `wt_fase_e2`, pela regra de não pôr essa pasta no git.
+  - Isso não muda com a limpeza: o pacote `_e5n` sai, mas a `parte_e5n` local fica.
+
+**Para a fase 2:**
+- Os 10 pacotes saem com `rm`.
+- Os `wt_e5d/e/f` saem com `git --git-dir=C:/repositorios/fundamentos.git worktree remove`, sem força.
+- Os 9 `repo_e5*` saem com `git -C ff3_fonte_20261213/repo worktree remove`. Os que recusarem por causa dos arquivos já salvos saem com `--force`, e só esses.
