@@ -76,6 +76,7 @@ def fre_emitidas(E):
     # como documento FRE próprio, com a sua entrega e o quadro 17.1 na autorização mais recente do mesmo tipo de capital que reproduz a base na última versão
     from comum import FONTES as _F39
     # v2.19 (DECLARACOES_V2_19.md, D48): também as versões intermediárias lidas na busca binária (lote v219), no mesmo esquema
+    base39 = []                  # marketdata (VERSOES_ENET_COM_17_3_DA_ULTIMA): (company_id, doc_id da versão do ENET, doc_id da última versão, entrega)
     for (a39, c39) in ((_F39 / "recuperacoes_v218" / "fre_versoes" / "fre_versoes_v218.csv", _F39 / "recuperacoes_v218" / "fre_versoes" / "conferencia_trechos_v218.csv"),
                        (_F39 / "recuperacoes_v219" / "fre_versoes" / "fre_versoes_intermediarias_v219.csv", _F39 / "recuperacoes_v219" / "fre_versoes" / "conferencia_trechos_v219.csv")):
         if not (a39.exists() and c39.exists()):
@@ -88,6 +89,8 @@ def fre_emitidas(E):
         if v39.height:
             v39 = v39.with_columns(pl.col("data_pub").str.to_date().alias("entrega"), pl.col("data_autorizacao").str.to_date().alias("aprov"),
                                    pl.col("dt_refer").str.slice(0, 4).cast(pl.Int32, strict=False).alias("ano_fre"))
+            base39 += [(r_["company_id"], str(r_["doc_id"]), str(r_["doc_id_base"]), r_["entrega"]) for r_ in v39.iter_rows(named=True)
+                       if r_.get("doc_id_base") and str(r_["doc_id_base"]) != str(r_["doc_id"])]
             out = pl.concat([out, *[v39.select("company_id", pl.lit(e_).alias("especie"), pl.lit("FRE").alias("tipo_doc"), "doc_id", pl.col("versao").cast(pl.Int64),
                                                pl.col("entrega").alias("data_ref"), pl.col("entrega").alias("data_pub"), pl.col(f"emitidas_{e_}").cast(pl.Float64).alias("emitidas"),
                                                pl.col("tipo_capital").alias("tipo_capital"), "ano_fre", "aprov", pl.lit(None, pl.Float64).alias("valor_capital")) for e_ in ("ON", "PN")]], how="vertical_relaxed")
@@ -114,6 +117,8 @@ def fre_emitidas(E):
                                                 num("Quantidade_Acoes_Ordinarias_Depois_Aprovacao").alias("ON_d"), num("Quantidade_Acoes_Preferenciais_Depois_Aprovacao").alias("PN_d"))
     dsd = pl.concat([dsd0.select("company_id", "doc_id", "aprov_ev", pl.lit(e_).alias("especie"), pl.col(f"{e_}_a").alias("q_antes"), pl.col(f"{e_}_d").alias("q_depois")) for e_ in ("ON", "PN")])
     dsd = dsd.filter(pl.col("q_antes").is_not_null())
+    if _cm.VERSOES_ENET_COM_17_3_DA_ULTIMA and base39:
+        dsd = pl.concat([dsd, _17_3_da_ultima(dsd, base39)], how="vertical_relaxed")
     # marketdata (leitura da 011258 12/2010, chave C6_17_3_DO_RAD): a versão do FRE vinda do RAD é julgada pelo 17.3 dela mesma (formato antigo; o novo não tem o
     # quadro), e não pelo 17.3 da última versão nos dados abertos; versão do RAD sem o arquivo do 17.3 segue com o dos dados abertos. Com a chave, as junções e os
     # agrupamentos levam a versão (versões do RAD e a última versão dos dados abertos podem ter o mesmo doc_id)
@@ -171,6 +176,19 @@ def fre_emitidas(E):
                                                              pl.lit("interna").alias("evidencia_exclusao"))
         ruins = pl.concat([ruins, rr_.select([pl.col(c_).cast(t_) for c_, t_ in ruins.schema.items()])], how="vertical_relaxed")
     return out, ruins
+
+
+def _17_3_da_ultima(dsd, base39):
+    """marketdata (leitura da 012653 03/2014, chave VERSOES_ENET_COM_17_3_DA_ULTIMA): os dados abertos só guardam o 17.3 da última versão do FRE, com o doc_id
+    dela; as versões baixadas no ENET (v1 da D39, intermediárias da D48) têm doc_id próprio e ficavam sem 17.3, sem a C5/C6 (FRE 34988 da 012653, entregue em
+    05/03/2014 com o quadro já depois da bonificação de 8,92%: o motor a aplicava de novo e 03/2014 ficava 8,9% alto). Cada uma recebe as linhas do 17.3 da
+    última versão do mesmo FRE com o evento aprovado até a própria entrega (o que a versão podia registrar), sob o doc_id dela."""
+    m_ = pl.DataFrame(base39, schema={"company_id": pl.String, "doc_id_v": pl.String, "doc_id": pl.String, "entrega_v": pl.Date}, orient="row").unique()
+    d_ = dsd.with_columns(pl.col("doc_id").cast(pl.String))
+    ja_ = set(d_["doc_id"].unique().to_list())
+    m_ = m_.filter(~pl.col("doc_id_v").is_in(list(ja_)))
+    return (d_.join(m_, on=["company_id", "doc_id"], how="inner").filter(pl.col("aprov_ev") <= pl.col("entrega_v"))
+            .drop("doc_id", "entrega_v").rename({"doc_id_v": "doc_id"}).select(dsd.columns).cast(dsd.schema))
 
 
 _RAD_CACHE = {}
@@ -562,7 +580,8 @@ def _versoes_rad(E):
                 ti, tot = _total_implicito_trecho(blobs), (c["ON"] or 0.0) + (c["PN"] or 0.0)
                 if ti and tot > 0 and abs(math.log(tot / ti)) > 2:
                     ruins_rad.append({"company_id": r["company_id"], "ano_fre": r["ano_fre"], "ID_Documento": r["id_rad"], "Versao": str(r["versao"]), "entrega": entrega,
-                                      "Quantidade_Total_Acoes": tot, "total_implicito": ti, "dif_log_distribuicao": math.log(tot / ti)})
+                                      "Quantidade_Total_Acoes": tot, "total_implicito": ti, "dif_log_distribuicao": math.log(tot / ti),
+                                      "ON": c["ON"], "PN": c["PN"]})
             for esp in ("ON", "PN"):
                 rf.append({"company_id": r["company_id"], "especie": esp, "tipo_doc": "FRE", "doc_id": r["id_rad"], "versao": int(r["versao"]), "data_ref": entrega,
                            "data_pub": entrega, "emitidas": c[esp], "tipo_capital": c["tipo_capital"], "ano_fre": int(r["ano_fre"]) if r["ano_fre"] else None,
@@ -641,9 +660,12 @@ def _distribuicao_confirmada(itr_docs):
         ds, cs = cum.get((cid, esp), ([], []))
         k = bisect.bisect_right(ds, d)
         return cs[k - 1] if k else 0.0
-    docs = {}
+    docs, pub_ = {}, {}
     for r_ in itr_docs.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]), pl.col("emitidas").is_not_null(), pl.col("emitidas") >= 0).iter_rows(named=True):
-        docs.setdefault(r_["company_id"], {}).setdefault((r_["data_ref"], r_["tipo_doc"], str(r_["doc_id"]), r_["versao"]), []).append((r_["especie"], r_["emitidas"]))
+        k_ = (r_["data_ref"], r_["tipo_doc"], str(r_["doc_id"]), r_["versao"])
+        docs.setdefault(r_["company_id"], {}).setdefault(k_, []).append((r_["especie"], r_["emitidas"]))
+        if r_.get("data_pub") is not None:
+            pub_[(r_["company_id"], k_)] = min(r_["data_pub"], pub_.get((r_["company_id"], k_), r_["data_pub"]))
     exp173 = {}
     for e_ in _RAD_CACHE.get("dsd") or []:
         t_ = (e_["ON_d"] or 0.0) + (e_["PN_d"] or 0.0)
@@ -670,12 +692,26 @@ def _distribuicao_confirmada(itr_docs):
             t = sum(q * math.exp(c_em(cid, e_, en) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k])
             if t > 0:
                 totais.append((k, t))
+        # revisão do PR 128 (B2; 016101 FRE 149426, 010960 FRE 57136): sem 17.3 (formato novo) ou sem o evento nele, o quadro pode já estar na base de um
+        # evento com data ex até 120 dias depois da entrega (entregue entre a aprovação e a data ex): o balanço levado até depois dessa data ex bate com o quadro
+        # e a distribuição é a de antes; a versão fica, e a C6/D35/ANTECIPADO_PELA_QUANTIDADE a levam à base certa
+        exs_ = sorted({dx for (c2, _e2), (ds, _cs) in cum.items() if c2 == cid for dx in ds if en < dx <= en + __import__("datetime").timedelta(days=120)})
+        adiantado = any(lado(sum(q * math.exp(c_em(cid, e_, dx) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k]), c_["total_implicito"], tq)[1]
+                        for k, _t in totais for dx in exs_)
+        if adiantado:
+            c_["causa_mantido"] = "quadro já depois de evento ainda não ex"
+            fica.append(c_)
+            continue
         lados_ = [(k, lado(t, c_["total_implicito"], tq)) for k, t in totais]
         conf_d = [k for k, (d_, q_) in lados_ if d_]
         conf_q = [k for k, (d_, q_) in lados_ if q_]
         if conf_d and not conf_q:
             sai.add((cid, str(c_["ID_Documento"]), int(c_["Versao"])))
             c_["confirmado_por_balanco"] = f"{conf_d[0][1]} {conf_d[0][2]} de {conf_d[0][0]}"
+            # revisão do PR 128 (M1): data da prova = entrega do primeiro balanço que confirma a distribuição; posterior à entrega do FRE, as linhas da
+            # contemporânea entre as duas datas usam informação posterior (o e04 grava a data e a marca, como no FRE desmentido)
+            kp_ = min(conf_d, key=lambda k: (pub_.get((cid, k)) or k[0], k[1:]))
+            c_.update({"prova_tipo": kp_[1], "prova_doc_id": kp_[2], "prova_data_ref": kp_[0], "data_prova": pub_.get((cid, kp_))})
         else:
             c_["causa_mantido"] = "balanço confirma o quadro" if conf_q else ("nenhum balanço confirma a distribuição" if totais else "sem balanço da companhia")
             fica.append(c_)
@@ -689,6 +725,17 @@ def _distribuicao_confirmada(itr_docs):
     fre_rad = fre_rad.join(k_, on=["company_id", "doc_id", "versao"], how="anti")
     _RAD_CACHE["r"] = (fre_rad, itr_rad, pl.concat([reg0, pl.DataFrame(reg, schema=reg0.schema)]), tes_rad)
     return sai
+
+
+def _tabela_distribuicao_rad():
+    """revisão do PR 128 (M1): as versões do FRE do RAD que a DISTRIBUICAO_NO_RAD tira, com as quantidades do quadro e o balanço que confirma a distribuição
+    (data da prova = entrega dele). O e04 da contemporânea marca a linha que, entre a entrega do FRE e a da prova, usaria o FRE tirado."""
+    sch = {"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_pub": pl.Date, "ON": pl.Float64, "PN": pl.Float64, "prova_tipo": pl.String,
+           "prova_doc_id": pl.String, "prova_data_ref": pl.Date, "data_prova": pl.Date}
+    rs = [{"company_id": c_["company_id"], "doc_id": str(c_["ID_Documento"]), "versao": int(c_["Versao"]), "data_pub": c_["entrega"], "ON": c_.get("ON"),
+           "PN": c_.get("PN"), "prova_tipo": c_.get("prova_tipo"), "prova_doc_id": c_.get("prova_doc_id"), "prova_data_ref": c_.get("prova_data_ref"),
+           "data_prova": c_.get("data_prova")} for c_ in (_RAD_CACHE.get("ruins") or [])]
+    return pl.DataFrame(rs, schema=sch).sort("company_id", "doc_id", "versao") if rs else pl.DataFrame(schema=sch)
 
 
 def _confirmar_autorizados(fre_docs, itr_docs):
@@ -2652,6 +2699,8 @@ def main():
                                   if _DESMENTIDOS_D225 else pl.DataFrame(schema={"company_id": pl.String, "tipo_doc": pl.String, "doc_id": pl.String, "versao": pl.Int64}))
         if _cm.VERSOES_RAD:
             E.gravar(_versoes_rad(E)[2], "acoes_docs_versoes_rad")
+        if _cm.DISTRIBUICAO_NO_RAD:                                     # revisão do PR 128 (M1): versões do RAD tiradas pela distribuição, com a prova
+            E.gravar(_tabela_distribuicao_rad(), "acoes_docs_fre_rad_distribuicao")
         print("v2.25 (a) quantidade impossível contra o FRE:", len(_IMPOSSIVEIS_D225), "| (d) versões do RAD:", _versoes_rad(E)[2]["decisao"].value_counts().to_dicts() if _versoes_rad(E)[2].height else 0)
         if reg_arq.height:
             esc = itr.filter(pl.col("doc_id").is_in(reg_arq["doc_id"].implode())).group_by("doc_id").agg(pl.col("escala_corrigida_x1000").any().alias("escala_x1000_aplicada"),

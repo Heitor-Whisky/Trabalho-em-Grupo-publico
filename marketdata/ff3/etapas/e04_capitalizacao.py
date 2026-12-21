@@ -94,6 +94,17 @@ def main():
 
 
 
+def prova_distribuicao_rad(ext, docs, a, d):
+    """revisão do PR 128 (M1): ext são as versões do FRE do RAD que a DISTRIBUICAO_NO_RAD tira com a prova (balanço que confirma a distribuição) entregue depois
+    delas, na forma dos documentos da seleção, com a data da prova em "_prova". Na linha de data de informação a, entre a entrega da versão e a da prova, se a
+    seleção da âncora com essas versões escolhe uma delas, a linha usa informação posterior: devolve a data da prova; senão None."""
+    ext_ = [x for x in ext if x["pub"] <= a < x["_prova"]]
+    if not ext_:
+        return None
+    anc_ = escolher(list(docs) + ext_, a, d)
+    return anc_["_prova"] if anc_ is not None and "_prova" in anc_ else None
+
+
 def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs, soc=None):
     """revisão do PR 117 (N4) e do PR 121 (B1, B2): marcas de prova e de confirmação posterior de uma linha (data de informação a).
     des_p: [(entrega, data da prova, doc_id, data_ref)] dos FRE desmentidos da companhia; conf_p: [(entrega, data da confirmação, doc_id)] dos confirmados depois;
@@ -227,6 +238,18 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             for r_ in E.ler_dado("acoes_docs_fre_confirmado_depois").iter_rows(named=True):
                 if r_.get("data_pub") is not None and r_.get("data_confirmacao") is not None:
                     CONF_P.setdefault(r_["company_id"], []).append((r_["data_pub"], r_["data_confirmacao"], str(r_["doc_id"])))
+        # revisão do PR 128 (M1): versões do FRE do RAD tiradas pela DISTRIBUICAO_NO_RAD com o balanço que confirma a distribuição entregue depois do FRE; entre as
+        # duas entregas a versão fica fora (registro da principal, como no FRE desmentido: "Fora também antes, com a data") e a linha que a usaria leva a data da prova
+        DIST_P = {}
+        if CONTEMP and _cm0.DISTRIBUICAO_NO_RAD:
+            for r_ in E.ler_dado("acoes_docs_fre_rad_distribuicao").iter_rows(named=True):
+                if r_["data_prova"] is None or r_["data_pub"] >= r_["data_prova"]:
+                    continue
+                for e_ in ("ON", "PN"):
+                    if r_[e_] is not None:
+                        DIST_P.setdefault(r_["company_id"], {}).setdefault(e_, []).append(
+                            {"doc_id": r_["doc_id"], "versao": r_["versao"], "tipo": "FRE", "ref": r_["data_pub"], "ref_doc": r_["data_pub"], "pub": r_["data_pub"], "q": r_[e_],
+                             "descartado": False, "_prova": r_["data_prova"]})
         if CONTEMP and usar_estados:
             # v2.14 (T1): seleção da âncora pelos estados contemporâneos (acoes_docs_*_temporal, e02); a versão armazenada só vale desde a própria entrega
             st_e = E.ler_dado("acoes_docs_emitidas_temporal").with_columns((pl.col("versao") > 1).alias("versao_maior_que_1"))
@@ -934,6 +957,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["fre_desmentido_data_prova"], row["fre_desmentido_prova_posterior"] = None, False
                 row["fre_data_confirmacao"], row["fre_confirmacao_posterior"] = None, False
                 row["fre_data_informacao_posterior"], row["fre_mantido_por_informacao_posterior"] = None, False
+            if CONTEMP and _cm0.DISTRIBUICAO_NO_RAD:
+                row["fre_rad_distribuicao_data_prova"], row["fre_rad_distribuicao_prova_posterior"] = None, False
+            DIST_HIT = set()
             if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
                 row["tesouraria_para_leitura_ON"] = row["tesouraria_para_leitura_PN"] = None
                 row["tesouraria_do_itr_da_mesma_data_ON"] = row["tesouraria_do_itr_da_mesma_data_PN"] = False
@@ -965,6 +991,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     if anc is None:
                         anc = ancora_sintetica(ent, esp, a, d)
                     ANC[esp] = anc
+                    # M1 (revisão do PR 128): a seleção com as versões do RAD tiradas por prova ainda não entregue escolheria uma delas
+                    pv_ = prova_distribuicao_rad([x for x in DIST_P.get(ent, {}).get(esp, []) if reorg is None or d < reorg or x["ref_doc"] >= reorg], docs, a, d)
+                    if pv_ is not None:
+                        DIST_HIT.add(pv_)
                     row[f"capa_liquida_de_tesouraria_{esp}"] = bool(anc is not None and anc.get("capa_liquida"))
                     row[f"especies_trocadas_no_documento_{esp}"] = bool(anc is not None and anc.get("especies_trocadas"))
                     anc_all = escolher(docs, a, d, incluir_descartados=True)
@@ -1281,6 +1311,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 # âncora de alguma espécie é o próprio FRE confirmado depois
                 docs_ = {str(row.get(f"doc_{e_}")) for e_ in ("ON", "PN") if row.get(f"doc_{e_}") is not None}
                 row.update(marcas_fre_posterior(DES_P.get(ent, []), CONF_P.get(ent, []), SOP.get(ent), a, set(ANC_ALL.values()) - {None}, docs_, SOC.get(ent)))
+            if DIST_HIT:
+                row["fre_rad_distribuicao_data_prova"], row["fre_rad_distribuicao_prova_posterior"] = max(DIST_HIT), True
             linhas.append(row)
         out = pl.DataFrame(linhas, infer_schema_length=None).sort("company_id", "d", "finalidade")
         if gravar:
