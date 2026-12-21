@@ -93,6 +93,9 @@ def fre_emitidas(E):
                                                pl.col("tipo_capital").alias("tipo_capital"), "ano_fre", "aprov", pl.lit(None, pl.Float64).alias("valor_capital")) for e_ in ("ON", "PN")]], how="vertical_relaxed")
     # v2.25 (d, mecanismo A): versões vigentes do FRE que os dados abertos não guardam, lidas dos trechos conferidos do RAD (mesmo esquema das versões da D39/D48)
     fre_rad = _versoes_rad(E)[0]
+    if _cm.DISTRIBUICAO_NO_RAD and _RAD_CACHE.get("ruins"):
+        _distribuicao_confirmada(_itr_completo(E)[0])
+        fre_rad = _RAD_CACHE["r"][0]
     if fre_rad.height:
         out = pl.concat([out, fre_rad.select(out.columns)], how="vertical_relaxed")
     # marketdata (cartões do pesquisador de 14/12 08:22 e 15/12/2026 15:19 UTC): FRE do RAD só com o capital autorizado, contra os documentos que a cadeia usa
@@ -115,22 +118,19 @@ def fre_emitidas(E):
     # quadro), e não pelo 17.3 da última versão nos dados abertos; versão do RAD sem o arquivo do 17.3 segue com o dos dados abertos. Com a chave, as junções e os
     # agrupamentos levam a versão (versões do RAD e a última versão dos dados abertos podem ter o mesmo doc_id)
     k3 = ["company_id", "doc_id", "especie"] + (["versao"] if _cm.C6_17_3_DO_RAD else [])
-    _j173 = _j173_rad = None
-    if _cm.C6_17_3_DO_RAD or _cm.VIZINHO_COM_QUADRO_DESATUALIZADO:
+    if _cm.C6_17_3_DO_RAD:
         rad_ = pl.DataFrame(_RAD_CACHE.get("dsd") or [], schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64, "aprov_ev": pl.Date, "ON_a": pl.Float64,
                                                                   "PN_a": pl.Float64, "ON_d": pl.Float64, "PN_d": pl.Float64})
         rad_ = pl.concat([rad_.select("company_id", "doc_id", "versao", "aprov_ev", pl.lit(e_).alias("especie"), pl.col(f"{e_}_a").alias("q_antes"), pl.col(f"{e_}_d").alias("q_depois"))
                           for e_ in ("ON", "PN")]).filter(pl.col("q_antes").is_not_null())
         c173 = pl.DataFrame(sorted(_RAD_CACHE.get("com_173") or set()), schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64}, orient="row")
 
-        def _j173_rad(o_, d_, f_):
+        def _j173(o_, d_, f_):
             o_ = o_.with_columns(pl.col("doc_id").cast(pl.String))
             pr_ = o_.join(c173, on=["company_id", "doc_id", "versao"], how="semi").join(rad_.filter(f_), on=["company_id", "doc_id", "versao", "especie"], how="inner")
             ab_ = o_.join(c173, on=["company_id", "doc_id", "versao"], how="anti").join(d_.filter(f_).with_columns(pl.col("doc_id").cast(pl.String)),
                                                                                          on=["company_id", "doc_id", "especie"], how="inner")
             return pl.concat([ab_, pr_.select(ab_.columns)], how="vertical_relaxed")
-    if _cm.C6_17_3_DO_RAD:
-        _j173 = _j173_rad
     else:
         def _j173(o_, d_, f_):
             return o_.join(d_.filter(f_), on=["company_id", "doc_id", "especie"], how="inner")
@@ -146,19 +146,6 @@ def fre_emitidas(E):
         (pl.col("emitidas") - pl.col("q_depois")).abs() <= pl.max_horizontal(pl.lit(1000.0), 0.002 * pl.col("emitidas")))
     m2 = m2.group_by(*k3).agg(pl.col("aprov_ev").max().alias("evento_pos_aprovado_em"),
                                                            (pl.col("q_depois") / pl.col("q_antes")).sort_by("aprov_ev").last().alias("evento_pos_razao"))
-    global _QUADRO_DESATUALIZADO
-    _QUADRO_DESATUALIZADO = set()
-    if _cm.VIZINHO_COM_QUADRO_DESATUALIZADO:
-        # marketdata (leitura da 013765 2010-11 a 2011-07, chave VIZINHO_COM_QUADRO_DESATUALIZADO): FRE cujo próprio 17.3 registra evento aprovado DEPOIS da
-        # autorização do quadro 17.1, sem que a C5 o reconcilie (quantidade = "antes" do evento) e sem estar na base "depois" do último desses eventos, traz um
-        # quadro desatualizado: na triagem ele não julga os vizinhos (013765: FRE 2243 do RAD, quadro de 2007 com 483 mil ON e três eventos aprovados depois,
-        # derrubava o FRE 3485 certo); ele mesmo continua julgado por eles
-        rec_ = m.select(*[c_ for c_ in ("company_id", "doc_id", "especie", "versao") if c_ in m.columns], pl.lit(True).alias("_c5"))
-        dz_ = _j173_rad(out, dsd, pl.lit(True)).filter(pl.col("aprov").is_not_null(), pl.col("aprov_ev") > pl.col("aprov"), pl.col("emitidas") > 0)
-        dz_ = dz_.sort("aprov_ev").group_by("company_id", "doc_id", "versao", "especie").agg(pl.col("emitidas").first(), pl.col("q_depois").last())
-        dz_ = dz_.join(rec_.with_columns(pl.col("doc_id").cast(pl.String)), on=[c_ for c_ in rec_.columns if c_ != "_c5"], how="left").filter(
-            pl.col("_c5").is_null(), ~((pl.col("emitidas") - pl.col("q_depois")).abs() <= pl.max_horizontal(pl.lit(1000.0), 0.002 * pl.col("emitidas"))).fill_null(False))
-        _QUADRO_DESATUALIZADO = {(r_["company_id"], str(r_["doc_id"]), r_["versao"], r_["especie"]) for r_ in dz_.iter_rows(named=True)}
     if _cm.C6_17_3_DO_RAD:
         m, m2 = m.with_columns(pl.col("doc_id").cast(out.schema["doc_id"])), m2.with_columns(pl.col("doc_id").cast(out.schema["doc_id"]))
     out = out.join(m, on=k3, how="left").join(m2, on=k3, how="left").rename({"aprov": "data_autorizacao_17_1"})
@@ -171,7 +158,6 @@ def fre_emitidas(E):
 
 
 _RAD_CACHE = {}
-_QUADRO_DESATUALIZADO = set()      # marketdata (VIZINHO_COM_QUADRO_DESATUALIZADO): {(company_id, doc_id, versao, especie)}
 
 
 def _num_br(t):
@@ -548,20 +534,18 @@ def _versoes_rad(E):
                 else:
                     parar.append({"id_rad": r["id_rad"], "tipo_doc": "FRE", "causa": "sem_quadro_de_capital_emitido", "detalhe": ""})
                 continue
-            if _cm.C6_17_3_DO_RAD or _cm.VIZINHO_COM_QUADRO_DESATUALIZADO:
+            if _cm.C6_17_3_DO_RAD:
                 ev3 = _eventos_17_3_trecho(blobs)
                 if ev3 is not None:
                     com_173.add((r["company_id"], r["id_rad"], int(r["versao"])))
                     dsd_rad += [{"company_id": r["company_id"], "doc_id": r["id_rad"], "versao": int(r["versao"]), **e3} for e3 in ev3]
             if _cm.DISTRIBUICAO_NO_RAD:
                 # marketdata (leitura da 016993, chave DISTRIBUICAO_NO_RAD): o mesmo teste de fre_emitidas (total do 17.1 contra o total implícito na distribuição
-                # de capital do próprio FRE, |ln| > 2) também nas versões do RAD
+                # de capital do próprio FRE, |ln| > 2) também nas versões do RAD; aqui só a candidata, decidida em _distribuicao_confirmada contra os ITR/DFP
                 ti, tot = _total_implicito_trecho(blobs), (c["ON"] or 0.0) + (c["PN"] or 0.0)
                 if ti and tot > 0 and abs(math.log(tot / ti)) > 2:
                     ruins_rad.append({"company_id": r["company_id"], "ano_fre": r["ano_fre"], "ID_Documento": r["id_rad"], "Versao": str(r["versao"]), "entrega": entrega,
                                       "Quantidade_Total_Acoes": tot, "total_implicito": ti, "dif_log_distribuicao": math.log(tot / ti)})
-                    reg.append({"id_rad": r["id_rad"], "decisao": "fora: total do capital incompatível com a distribuição de capital do próprio FRE (|ln| > 2)"})
-                    continue
             for esp in ("ON", "PN"):
                 rf.append({"company_id": r["company_id"], "especie": esp, "tipo_doc": "FRE", "doc_id": r["id_rad"], "versao": int(r["versao"]), "data_ref": entrega,
                            "data_pub": entrega, "emitidas": c[esp], "tipo_capital": c["tipo_capital"], "ano_fre": int(r["ano_fre"]) if r["ano_fre"] else None,
@@ -609,6 +593,47 @@ def _itr_completo(E):
         arqv, reg_arq = itr_dfp_arquivados(E, ja, ja_ref)
         _RAD_CACHE["itr"] = (pl.concat([itr, arqv.select(itr.columns).cast(itr.schema)], how="vertical_relaxed"), reg_arq)
     return _RAD_CACHE["itr"]
+
+
+def _distribuicao_confirmada(itr_docs):
+    """marketdata (prova _r27a do PR 128, chave DISTRIBUICAO_NO_RAD): a versão do FRE do RAD cujo total do quadro 17.1 difere do total implícito na distribuição
+    de capital do próprio FRE (|ln| > 2) só sai quando o ITR/DFP da companhia mais próximo da entrega do FRE (referência a até 400 dias, sem evento de ações da
+    companhia entre a entrega e a referência) confirma a distribuição: o total de ações dele bate com o total implícito a 5% e não com o do quadro. Sem esse
+    balanço, ou com o balanço do lado do quadro, a versão fica. Sem a confirmação, o teste tirava 393 versões e piorava 189 linhas (011258: quadro certo,
+    distribuição de antes do grupamento). Devolve o conjunto (company_id, id_rad, versao) que sai e deixa em _RAD_CACHE["ruins"] só os que saem."""
+    cand = _RAD_CACHE.get("ruins") or []
+    if not cand:
+        return set()
+    tot_itr = (itr_docs.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]), pl.col("emitidas").is_not_null())
+               .group_by("company_id", "tipo_doc", "doc_id", "versao", "data_ref").agg(pl.col("emitidas").sum().alias("t")).filter(pl.col("t") > 0))
+    por_cia = {}
+    for r_ in tot_itr.iter_rows(named=True):
+        por_cia.setdefault(r_["company_id"], []).append((r_["data_ref"], r_["t"]))
+    evs = {}
+    for (cid, _esp), lst in (_EV_D225 or {}).items():
+        evs.setdefault(cid, []).extend(dx for dx, rz in lst if rz and abs(math.log(rz)) > 0.005)
+    sai, fica = set(), []
+    for c_ in cand:
+        en = c_["entrega"]
+        viz = [(abs((d - en).days), d, t) for d, t in por_cia.get(c_["company_id"], []) if abs((d - en).days) <= 400
+               and not any(min(d, en) < dx <= max(d, en) for dx in evs.get(c_["company_id"], []))]
+        if viz:
+            _, d, t = min(viz, key=lambda z: (z[0], z[1]))
+            if abs(math.log(t / c_["total_implicito"])) <= 0.05 and abs(math.log(t / c_["Quantidade_Total_Acoes"])) > 0.05:
+                sai.add((c_["company_id"], str(c_["ID_Documento"]), int(c_["Versao"])))
+                c_["confirmado_por_balanco"] = d
+                continue
+        fica.append(c_)
+    _RAD_CACHE["ruins"] = [c_ for c_ in cand if (c_["company_id"], str(c_["ID_Documento"]), int(c_["Versao"])) in sai]
+    fre_rad, itr_rad, reg0, tes_rad = _RAD_CACHE["r"]
+    reg = [{"id_rad": str(c_["ID_Documento"]), "decisao": f"fora: total do capital incompatível com a distribuição de capital do próprio FRE (|ln| > 2), distribuição "
+            f"confirmada pelo ITR/DFP de {c_['confirmado_por_balanco']}"} for c_ in _RAD_CACHE["ruins"]]
+    reg += [{"id_rad": str(c_["ID_Documento"]), "decisao": "mantido: total do capital incompatível com a distribuição de capital do próprio FRE, sem ITR/DFP que "
+             "confirme a distribuição"} for c_ in fica]
+    k_ = pl.DataFrame(sorted(sai), schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64}, orient="row")
+    fre_rad = fre_rad.join(k_, on=["company_id", "doc_id", "versao"], how="anti")
+    _RAD_CACHE["r"] = (fre_rad, itr_rad, pl.concat([reg0, pl.DataFrame(reg, schema=reg0.schema)]), tes_rad)
+    return sai
 
 
 def _confirmar_autorizados(fre_docs, itr_docs):
@@ -1008,12 +1033,6 @@ def triagem(emit, ev):
             rp = math.log(q[i] / q[i - 1]) if i > 0 and q[i - 1] > 0 else None
             rn = math.log(q[i] / q[i + 1]) if i < n - 1 and q[i + 1] > 0 else None
             rn_b2 = None
-            if _QUADRO_DESATUALIZADO:          # marketdata (chave VIZINHO_COM_QUADRO_DESATUALIZADO): FRE com quadro 17.1 desatualizado não julga o vizinho
-                dz_ = lambda j: g["tipo_doc"][j] == "FRE" and (cid, str(g["doc_id"][j]), g["versao"][j], esp) in _QUADRO_DESATUALIZADO
-                if rp is not None and dz_(i - 1):
-                    rp = None
-                if rn is not None and dz_(i + 1):
-                    rn = None
             if _cm_b2.B2_REFERENCIA_ANTES_DA_APROVACAO and rn is not None and g["tipo_doc"][i] == "FRE":      # v2.25 (b): B2 (marketdata: com chave)
                 ap = g["data_autorizacao_17_1"][i]
                 if ap is not None and g["data_ref_efetiva"][i + 1] < ap:
