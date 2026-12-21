@@ -46,6 +46,14 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": bool,
           # fase E, E5x (cartão do pesquisador de 20/12/2026 23:58 UTC): documento entregue antes da data ex que já traz a quantidade nova está na base nova
           "ANTECIPADO_PELA_QUANTIDADE": bool,
+          # marketdata (leitura da 025461 2026-10, pendências finais da 2.25), e02: na D35 o FRE só é base pós-evento (ou a confirma) com o quadro 17.1 autorizado
+          # na aprovação do evento ou depois
+          "D35_QUADRO_DEPOIS_DA_APROVACAO": bool,
+          # marketdata (leituras da 011258, 016993 e 013765, pendências finais da 2.25), e02: C5/C6 com o 17.3 da própria versão do RAD (e a C6 não usa a véspera
+          # da data ex quando outro evento da espécie fica no meio); teste da distribuição de capital também nas versões do RAD, quando um balanço confirma a distribuição;
+          # FRE com quadro 17.1 desatualizado
+          # pelo próprio 17.3 não julga os vizinhos na triagem
+          "C6_17_3_DO_RAD": bool, "DISTRIBUICAO_NO_RAD": bool, "VIZINHO_COM_QUADRO_DESATUALIZADO": bool,
           # fase E, E5z (cartões do pesquisador de 21/12/2026 09:17 UTC), e02: tesouraria do ITR/DFP conferida pelas posições vizinhas. Escala: o x1000 da tesouraria
           # acima de 10% das emitidas só vale se cair na ordem das vizinhas ("O valor que bate com os vizinhos"); espécie: saldo que pula de espécie fica na do FRE da
           # mesma data ou do documento anterior ("A do FRE ou do anterior"); sinal: negativa vale sem o sinal se uma vizinha confirma ("Sem sinal, se um vizinho confirmar")
