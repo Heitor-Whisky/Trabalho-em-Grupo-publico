@@ -46,7 +46,11 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": bool,
           # marketdata (leitura da 025461 2026-10, pendências finais da 2.25), e02: na D35 o FRE só é base pós-evento (ou a confirma) com o quadro 17.1 autorizado
           # na aprovação do evento ou depois
-          "D35_QUADRO_DEPOIS_DA_APROVACAO": bool}
+          "D35_QUADRO_DEPOIS_DA_APROVACAO": bool,
+          # marketdata (leituras da 011258, 016993 e 013765, pendências finais da 2.25), e02: C5/C6 com o 17.3 da própria versão do RAD (e a C6 não usa a véspera
+          # da data ex quando outro evento da espécie fica no meio); teste da distribuição de capital também nas versões do RAD; FRE com quadro 17.1 desatualizado
+          # pelo próprio 17.3 não julga os vizinhos na triagem
+          "C6_17_3_DO_RAD": bool, "DISTRIBUICAO_NO_RAD": bool, "VIZINHO_COM_QUADRO_DESATUALIZADO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")

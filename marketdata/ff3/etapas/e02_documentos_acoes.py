@@ -53,6 +53,7 @@ def num(c):
 
 
 def fre_emitidas(E):
+    import comum as _cm
     f = E.ler_v2("fre_capital").filter(pl.col("Tipo_Capital").is_in(list(PRIOR)))
     f = (f.with_columns(pl.col("Tipo_Capital").replace_strict(PRIOR).alias("_p"), pl.col("Data_Autorizacao_Aprovacao").str.to_date(strict=False).alias("aprov"),
                         pl.col("data_entrega").str.to_date(strict=False).alias("entrega"))
@@ -110,23 +111,67 @@ def fre_emitidas(E):
                                                 num("Quantidade_Acoes_Ordinarias_Depois_Aprovacao").alias("ON_d"), num("Quantidade_Acoes_Preferenciais_Depois_Aprovacao").alias("PN_d"))
     dsd = pl.concat([dsd0.select("company_id", "doc_id", "aprov_ev", pl.lit(e_).alias("especie"), pl.col(f"{e_}_a").alias("q_antes"), pl.col(f"{e_}_d").alias("q_depois")) for e_ in ("ON", "PN")])
     dsd = dsd.filter(pl.col("q_antes").is_not_null())
-    m = out.join(dsd, on=["company_id", "doc_id", "especie"], how="inner").filter(
+    # marketdata (leitura da 011258 12/2010, chave C6_17_3_DO_RAD): a versão do FRE vinda do RAD é julgada pelo 17.3 dela mesma (formato antigo; o novo não tem o
+    # quadro), e não pelo 17.3 da última versão nos dados abertos; versão do RAD sem o arquivo do 17.3 segue com o dos dados abertos. Com a chave, as junções e os
+    # agrupamentos levam a versão (versões do RAD e a última versão dos dados abertos podem ter o mesmo doc_id)
+    k3 = ["company_id", "doc_id", "especie"] + (["versao"] if _cm.C6_17_3_DO_RAD else [])
+    _j173 = _j173_rad = None
+    if _cm.C6_17_3_DO_RAD or _cm.VIZINHO_COM_QUADRO_DESATUALIZADO:
+        rad_ = pl.DataFrame(_RAD_CACHE.get("dsd") or [], schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64, "aprov_ev": pl.Date, "ON_a": pl.Float64,
+                                                                  "PN_a": pl.Float64, "ON_d": pl.Float64, "PN_d": pl.Float64})
+        rad_ = pl.concat([rad_.select("company_id", "doc_id", "versao", "aprov_ev", pl.lit(e_).alias("especie"), pl.col(f"{e_}_a").alias("q_antes"), pl.col(f"{e_}_d").alias("q_depois"))
+                          for e_ in ("ON", "PN")]).filter(pl.col("q_antes").is_not_null())
+        c173 = pl.DataFrame(sorted(_RAD_CACHE.get("com_173") or set()), schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64}, orient="row")
+
+        def _j173_rad(o_, d_, f_):
+            o_ = o_.with_columns(pl.col("doc_id").cast(pl.String))
+            pr_ = o_.join(c173, on=["company_id", "doc_id", "versao"], how="semi").join(rad_.filter(f_), on=["company_id", "doc_id", "versao", "especie"], how="inner")
+            ab_ = o_.join(c173, on=["company_id", "doc_id", "versao"], how="anti").join(d_.filter(f_).with_columns(pl.col("doc_id").cast(pl.String)),
+                                                                                         on=["company_id", "doc_id", "especie"], how="inner")
+            return pl.concat([ab_, pr_.select(ab_.columns)], how="vertical_relaxed")
+    if _cm.C6_17_3_DO_RAD:
+        _j173 = _j173_rad
+    else:
+        def _j173(o_, d_, f_):
+            return o_.join(d_.filter(f_), on=["company_id", "doc_id", "especie"], how="inner")
+    m = _j173(out, dsd, pl.lit(True)).filter(
         pl.col("aprov").is_not_null(), pl.col("aprov_ev") > pl.col("aprov"), pl.col("emitidas") > 0,
         (pl.col("emitidas") - pl.col("q_antes")).abs() <= pl.max_horizontal(pl.lit(1000.0), 0.002 * pl.col("emitidas")))
-    m = m.group_by("company_id", "doc_id", "especie").agg((pl.col("aprov_ev").min() - pl.duration(days=1)).alias("ref_base_fre"), pl.col("aprov_ev").min().alias("evento_fre_aprovado_em"))
+    m = m.group_by(*k3).agg((pl.col("aprov_ev").min() - pl.duration(days=1)).alias("ref_base_fre"), pl.col("aprov_ev").min().alias("evento_fre_aprovado_em"))
     # v2.14 (C6, GRND3 2018; mesma prova documental, direção oposta): FRE entregue entre a APROVAÇÃO e a data ex de um evento que o próprio 17.3 registra, com o quadro 17.1
     # JÁ na base posterior (quantidade igual à "depois" do evento) -> a quantidade só vale a partir da data ex (o motor não aplica o evento de novo; antes dela, desfaz).
     # A data ex vem do razão de eventos (alinhar_base), com a razão depois/antes do 17.3 a 1%.
-    m2 = out.join(dsd.filter(pl.col("q_depois").is_not_null(), pl.col("q_antes") > 0), on=["company_id", "doc_id", "especie"], how="inner").filter(
+    m2 = _j173(out, dsd, pl.col("q_depois").is_not_null() & (pl.col("q_antes") > 0)).filter(
         pl.col("emitidas") > 0, pl.col("aprov_ev") <= pl.col("data_ref"), (pl.col("q_depois") - pl.col("q_antes")).abs() > pl.max_horizontal(pl.lit(1000.0), 0.002 * pl.col("q_antes")),
         (pl.col("emitidas") - pl.col("q_depois")).abs() <= pl.max_horizontal(pl.lit(1000.0), 0.002 * pl.col("emitidas")))
-    m2 = m2.group_by("company_id", "doc_id", "especie").agg(pl.col("aprov_ev").max().alias("evento_pos_aprovado_em"),
+    m2 = m2.group_by(*k3).agg(pl.col("aprov_ev").max().alias("evento_pos_aprovado_em"),
                                                            (pl.col("q_depois") / pl.col("q_antes")).sort_by("aprov_ev").last().alias("evento_pos_razao"))
-    out = out.join(m, on=["company_id", "doc_id", "especie"], how="left").join(m2, on=["company_id", "doc_id", "especie"], how="left").rename({"aprov": "data_autorizacao_17_1"})
+    global _QUADRO_DESATUALIZADO
+    _QUADRO_DESATUALIZADO = set()
+    if _cm.VIZINHO_COM_QUADRO_DESATUALIZADO:
+        # marketdata (leitura da 013765 2010-11 a 2011-07, chave VIZINHO_COM_QUADRO_DESATUALIZADO): FRE cujo próprio 17.3 registra evento aprovado DEPOIS da
+        # autorização do quadro 17.1, sem que a C5 o reconcilie (quantidade = "antes" do evento) e sem estar na base "depois" do último desses eventos, traz um
+        # quadro desatualizado: na triagem ele não julga os vizinhos (013765: FRE 2243 do RAD, quadro de 2007 com 483 mil ON e três eventos aprovados depois,
+        # derrubava o FRE 3485 certo); ele mesmo continua julgado por eles
+        rec_ = m.select(*[c_ for c_ in ("company_id", "doc_id", "especie", "versao") if c_ in m.columns], pl.lit(True).alias("_c5"))
+        dz_ = _j173_rad(out, dsd, pl.lit(True)).filter(pl.col("aprov").is_not_null(), pl.col("aprov_ev") > pl.col("aprov"), pl.col("emitidas") > 0)
+        dz_ = dz_.sort("aprov_ev").group_by("company_id", "doc_id", "versao", "especie").agg(pl.col("emitidas").first(), pl.col("q_depois").last())
+        dz_ = dz_.join(rec_.with_columns(pl.col("doc_id").cast(pl.String)), on=[c_ for c_ in rec_.columns if c_ != "_c5"], how="left").filter(
+            pl.col("_c5").is_null(), ~((pl.col("emitidas") - pl.col("q_depois")).abs() <= pl.max_horizontal(pl.lit(1000.0), 0.002 * pl.col("emitidas"))).fill_null(False))
+        _QUADRO_DESATUALIZADO = {(r_["company_id"], str(r_["doc_id"]), r_["versao"], r_["especie"]) for r_ in dz_.iter_rows(named=True)}
+    if _cm.C6_17_3_DO_RAD:
+        m, m2 = m.with_columns(pl.col("doc_id").cast(out.schema["doc_id"])), m2.with_columns(pl.col("doc_id").cast(out.schema["doc_id"]))
+    out = out.join(m, on=k3, how="left").join(m2, on=k3, how="left").rename({"aprov": "data_autorizacao_17_1"})
+    if _RAD_CACHE.get("ruins"):
+        # marketdata (chave DISTRIBUICAO_NO_RAD): as versões do RAD reprovadas pela distribuição de capital entram na mesma tabela das dos dados abertos
+        rr_ = pl.DataFrame(_RAD_CACHE["ruins"]).with_columns(pl.lit("interna: total do capital incompatível com a distribuição de capital do próprio FRE (|ln| > 2)").alias("motivo"),
+                                                             pl.lit("interna").alias("evidencia_exclusao"))
+        ruins = pl.concat([ruins, rr_.select([pl.col(c_).cast(t_) for c_, t_ in ruins.schema.items()])], how="vertical_relaxed")
     return out, ruins
 
 
 _RAD_CACHE = {}
+_QUADRO_DESATUALIZADO = set()      # marketdata (VIZINHO_COM_QUADRO_DESATUALIZADO): {(company_id, doc_id, versao, especie)}
 
 
 def _num_br(t):
@@ -187,6 +232,57 @@ def _capital_fre_trecho(blobs, autorizado=False):
     except ValueError:
         aprov = None
     return {"tipo_capital": t, "aprov": aprov, "ON": on, "PN": pn, "valor_capital": vc}
+
+
+def _eventos_17_3_trecho(blobs):
+    """quadro 17.3 (desdobramentos, grupamentos e bonificações) de um FRE do RAD no formato antigo (DesdobramentoGrupamentoBonificacao.xml; o formato novo, FRE da
+    Resolução CVM 59, não tem o quadro). Cada evento é um <HistoricoEventoSocietario>: data de aprovação e quantidades antes e depois por espécie, inteiros sem
+    separador. Devolve a lista de eventos (vazia se o quadro está vazio) ou None se o documento não tem o arquivo."""
+    import re as _re
+    from datetime import date as _d
+    corpo = next((b for n, b in blobs if n == "DesdobramentoGrupamentoBonificacao.xml"), None)
+    if corpo is None:
+        return None
+    evs = []
+    for m in _re.finditer(rb"<HistoricoEventoSocietario>(.*?)</HistoricoEventoSocietario>", corpo, _re.S):
+        b = m.group(1).split(b"</FormularioReferencia>")[-1]
+        g = lambda t: (lambda m_: m_.group(1).decode("utf-8", "replace").strip() if m_ else "")(_re.search(rb"<" + t + rb">(.*?)</" + t + rb">", b, _re.S))
+        q = lambda t: float(g(t)) if g(t) else None
+        try:
+            ap = _d.fromisoformat(g(b"DataAprovacao")[:10])
+        except ValueError:
+            continue
+        if ap.year <= 1:
+            continue
+        evs.append({"aprov_ev": ap, "ON_a": q(b"QuantidadeAcaoOrdinariaAntesAprovacao"), "PN_a": q(b"QuantidadeAcaoPreferencialAntesAprovacao"),
+                    "ON_d": q(b"QuantidadeAcaoOrdinariaDepoisAprovacao"), "PN_d": q(b"QuantidadeAcaoPreferencialDepoisAprovacao")})
+    return evs
+
+
+def _total_implicito_trecho(blobs):
+    """total de ações implícito na distribuição de capital de um FRE do RAD (ações em circulação / percentual em circulação), a mesma conta de fre_emitidas sobre
+    fre_distribuicao. Formato antigo (DistribuicaoCapitalSocial.xml, ponto decimal): QuantidadeTotalAcoes e PercentualTotalAcoes na raiz. Formato novo
+    (DistribuicaoCapital_<n>, formato brasileiro): QtdTotalAcoes e PercentualTotalAcoes dentro de AcoesCirculacao. None sem o dado ou com percentual zero."""
+    import re as _re
+    for n, b in blobs:
+        if n == "DistribuicaoCapitalSocial.xml":
+            conv = lambda t: float(t) if t else None
+            qt, pc = b"QuantidadeTotalAcoes", b"PercentualTotalAcoes"
+        elif n.startswith("DistribuicaoCapital_"):
+            m = _re.search(rb"<AcoesCirculacao>(.*?)</AcoesCirculacao>", b, _re.S)
+            if m is None:
+                continue
+            b, conv = m.group(1), _num_br
+            qt, pc = b"QtdTotalAcoes", b"PercentualTotalAcoes"
+        else:
+            continue
+        g = lambda t: (lambda m_: m_.group(1).decode("utf-8", "replace").strip() if m_ else "")(_re.search(rb"<" + t + rb">(.*?)</" + t + rb">", b, _re.S))
+        try:
+            q, p = conv(g(qt)), conv(g(pc))
+        except ValueError:
+            return None
+        return q / (p / 100) if q and p else None
+    return None
 
 
 def _tesouraria_fre_trecho(blobs, entrega, com_marca=False):
@@ -383,6 +479,7 @@ def _versoes_rad(E):
         # v2.25 (revisão, item 1): RAD_NA_PRINCIPAL = False: as versões do RAD só entram na contemporânea até a decisão do pesquisador
         _RAD_CACHE["r"] = vazio
         _RAD_CACHE["autorizados"] = []
+        _RAD_CACHE["dsd"], _RAD_CACHE["com_173"], _RAD_CACHE["ruins"] = [], set(), []
         return vazio
     import io as _io
     if not _cm.RAD_CONFERENCIA.exists():
@@ -422,6 +519,7 @@ def _versoes_rad(E):
         raise SystemExit(f"v2.25 (d): {falta.height} de {lista.height} documentos da lista do RAD sem trecho conferido; lista em {destino}. A rodada para (não usa o comportamento antigo).")
     sha = {r["id_rad"]: _j.loads(r["trechos_sha256"]) for r in ok.iter_rows(named=True)}
     rf, ri, reg, parar, autorizados, rt = [], [], [], [], [], []
+    dsd_rad, com_173, ruins_rad = [], set(), []
     reg += [{"id_rad": i, "decisao": "documento_quebrado_no_rad (conferido em sem_quadro_conferidos.csv): fica fora"} for i in sorted(fora_quebrados["id_rad"].to_list())]
     for r in lista.join(fora_quebrados.select("id_rad"), on="id_rad", how="anti").sort("tipo_doc", "company_id", "data_entrega", "id_rad").iter_rows(named=True):
         d = _cm.RAD_VERSOES / "trechos" / r["id_rad"]
@@ -450,6 +548,20 @@ def _versoes_rad(E):
                 else:
                     parar.append({"id_rad": r["id_rad"], "tipo_doc": "FRE", "causa": "sem_quadro_de_capital_emitido", "detalhe": ""})
                 continue
+            if _cm.C6_17_3_DO_RAD or _cm.VIZINHO_COM_QUADRO_DESATUALIZADO:
+                ev3 = _eventos_17_3_trecho(blobs)
+                if ev3 is not None:
+                    com_173.add((r["company_id"], r["id_rad"], int(r["versao"])))
+                    dsd_rad += [{"company_id": r["company_id"], "doc_id": r["id_rad"], "versao": int(r["versao"]), **e3} for e3 in ev3]
+            if _cm.DISTRIBUICAO_NO_RAD:
+                # marketdata (leitura da 016993, chave DISTRIBUICAO_NO_RAD): o mesmo teste de fre_emitidas (total do 17.1 contra o total implícito na distribuição
+                # de capital do próprio FRE, |ln| > 2) também nas versões do RAD
+                ti, tot = _total_implicito_trecho(blobs), (c["ON"] or 0.0) + (c["PN"] or 0.0)
+                if ti and tot > 0 and abs(math.log(tot / ti)) > 2:
+                    ruins_rad.append({"company_id": r["company_id"], "ano_fre": r["ano_fre"], "ID_Documento": r["id_rad"], "Versao": str(r["versao"]), "entrega": entrega,
+                                      "Quantidade_Total_Acoes": tot, "total_implicito": ti, "dif_log_distribuicao": math.log(tot / ti)})
+                    reg.append({"id_rad": r["id_rad"], "decisao": "fora: total do capital incompatível com a distribuição de capital do próprio FRE (|ln| > 2)"})
+                    continue
             for esp in ("ON", "PN"):
                 rf.append({"company_id": r["company_id"], "especie": esp, "tipo_doc": "FRE", "doc_id": r["id_rad"], "versao": int(r["versao"]), "data_ref": entrega,
                            "data_pub": entrega, "emitidas": c[esp], "tipo_capital": c["tipo_capital"], "ano_fre": int(r["ano_fre"]) if r["ano_fre"] else None,
@@ -482,6 +594,7 @@ def _versoes_rad(E):
                          "A rodada para.")
     out = (pl.DataFrame(rf, schema=sch_f), pl.DataFrame(ri, schema=sch_i), pl.DataFrame(reg, schema=sch_r), pl.DataFrame(rt, schema=sch_t))
     _RAD_CACHE["r"] = out
+    _RAD_CACHE["dsd"], _RAD_CACHE["com_173"], _RAD_CACHE["ruins"] = dsd_rad, com_173, ruins_rad
     _RAD_CACHE["autorizados"] = autorizados      # decididos em _confirmar_autorizados, contra os documentos que a cadeia usa
     return out
 
@@ -895,6 +1008,12 @@ def triagem(emit, ev):
             rp = math.log(q[i] / q[i - 1]) if i > 0 and q[i - 1] > 0 else None
             rn = math.log(q[i] / q[i + 1]) if i < n - 1 and q[i + 1] > 0 else None
             rn_b2 = None
+            if _QUADRO_DESATUALIZADO:          # marketdata (chave VIZINHO_COM_QUADRO_DESATUALIZADO): FRE com quadro 17.1 desatualizado não julga o vizinho
+                dz_ = lambda j: g["tipo_doc"][j] == "FRE" and (cid, str(g["doc_id"][j]), g["versao"][j], esp) in _QUADRO_DESATUALIZADO
+                if rp is not None and dz_(i - 1):
+                    rp = None
+                if rn is not None and dz_(i + 1):
+                    rn = None
             if _cm_b2.B2_REFERENCIA_ANTES_DA_APROVACAO and rn is not None and g["tipo_doc"][i] == "FRE":      # v2.25 (b): B2 (marketdata: com chave)
                 ap = g["data_autorizacao_17_1"][i]
                 if ap is not None and g["data_ref_efetiva"][i + 1] < ap:
@@ -1172,6 +1291,11 @@ def alinhar_base(emit, ev):
                         # o número é levado à base de ANTES do evento e vale na véspera da data ex (o evento entra pelo motor na data ex, como os demais);
                         # o valor do documento fica em emitidas_no_documento
                         base, ref_ef, fator_base = "pos_evento_quadro_17_1_antecipado", dx - __import__("datetime").timedelta(days=1), rz
+                        # marketdata (leitura da 012653 FRE 34021, chave C6_17_3_DO_RAD): outro evento da espécie com data ex entre a referência do FRE e a data
+                        # ex deste (desdobramento 5:1 ex 25/03/2014 antes da bonificação ex 26/03) não está no número do FRE: a véspera da data ex o contaria como
+                        # já aplicado; o número levado à base anterior vale então na própria referência do FRE
+                        if _cm_b2.C6_17_3_DO_RAD and any(x["data_ref"] < d2 < dx for (d2, r2) in exd.get(chave, []) if r2 and abs(math.log(r2)) > 0.005):
+                            ref_ef = x["data_ref"]
                         break
             # v2.16 (D19): na variante só documentadas a D10 só vale para documento verificado por leitura
             if x["tipo_doc"] == "FRE" and base == "sem_evento_no_intervalo" and x.get("data_autorizacao_17_1") is not None and x["emitidas"] and x["emitidas"] > 0 \

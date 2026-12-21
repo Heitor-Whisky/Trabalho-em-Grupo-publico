@@ -5,6 +5,7 @@ import csv
 import re
 import hashlib
 import json
+import math
 import sys
 from datetime import date
 from pathlib import Path
@@ -632,6 +633,98 @@ def test_e02_d35_quadro_depois_da_aprovacao(tmp_path, monkeypatch):
         assert r["base_do_documento"][0] == base
     pac._APROV_D35 = {}                                    # sem a data de aprovação no razão, vale como antes
     assert pac.alinhar_base(emit, ev).filter(pl.col("doc_id") == "v6")["base_do_documento"][0] == "pos_evento_antecipado_confirmado"
+
+
+def test_e02_le_17_3_e_distribuicao_das_versoes_do_rad(tmp_path, monkeypatch):
+    """Leituras da 011258, 016993 e 013765 (chaves C6_17_3_DO_RAD, DISTRIBUICAO_NO_RAD, VIZINHO_COM_QUADRO_DESATUALIZADO): o 17.3 do formato antigo do RAD
+    (011258 FRE 3744 v5, grupamento 10.000:1) e a distribuição de capital nos dois formatos (016993 FRE 2295: |ln| > 2; formato novo em número brasileiro)."""
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+    D = date.fromisoformat
+    ev = (b"<ArrayOfHistoricoEventoSocietario><HistoricoEventoSocietario><FormularioReferencia><DataAprovacao>0001-01-01T00:00:00</DataAprovacao>"
+          b"</FormularioReferencia><DataAprovacao>2010-12-03T00:00:00</DataAprovacao><CodigoTipoEvento>2</CodigoTipoEvento>"
+          b"<QuantidadeAcaoOrdinariaAntesAprovacao>886959131950</QuantidadeAcaoOrdinariaAntesAprovacao>"
+          b"<QuantidadeAcaoPreferencialAntesAprovacao>210029997060</QuantidadeAcaoPreferencialAntesAprovacao>"
+          b"<QuantidadeAcaoOrdinariaDepoisAprovacao>88695913</QuantidadeAcaoOrdinariaDepoisAprovacao>"
+          b"<QuantidadeAcaoPreferencialDepoisAprovacao>21002999</QuantidadeAcaoPreferencialDepoisAprovacao></HistoricoEventoSocietario>"
+          b"</ArrayOfHistoricoEventoSocietario>")
+    assert pac._eventos_17_3_trecho([("DesdobramentoGrupamentoBonificacao.xml", ev)]) == [
+        {"aprov_ev": D("2010-12-03"), "ON_a": 886959131950.0, "PN_a": 210029997060.0, "ON_d": 88695913.0, "PN_d": 21002999.0}]
+    assert pac._eventos_17_3_trecho([("DesdobramentoGrupamentoBonificacao.xml", b"<ArrayOfHistoricoEventoSocietario />")]) == []
+    assert pac._eventos_17_3_trecho([("CapitalSocial.xml", b"")]) is None                         # formato novo: sem o quadro
+    antigo = (b"<DistribuicaoCapitalSocial><Documento></Documento><QuantidadeAcoesOrdinarias>350832</QuantidadeAcoesOrdinarias>"
+              b"<QuantidadeTotalAcoes>22540478</QuantidadeTotalAcoes><PercentualTotalAcoes>61.007</PercentualTotalAcoes></DistribuicaoCapitalSocial>")
+    assert abs(pac._total_implicito_trecho([("DistribuicaoCapitalSocial.xml", antigo)]) - 22540478 / 0.61007) < 1e-3     # ponto decimal, não milhar
+    assert math.log(14705369591 / pac._total_implicito_trecho([("DistribuicaoCapitalSocial.xml", antigo)])) > 2      # quadro de antes do grupamento 1.000:1
+    novo = (b"<DistribuicaoCapital><QtdTotalAcoes>9</QtdTotalAcoes><AcoesCirculacao><QtdTotalAcoes>1.191.642.404</QtdTotalAcoes>"
+            b"<PercentualTotalAcoes>88,32</PercentualTotalAcoes></AcoesCirculacao></DistribuicaoCapital>")
+    assert abs(pac._total_implicito_trecho([("DistribuicaoCapital_1", novo)]) - 1191642404 / 0.8832) < 1e-3
+    assert pac._total_implicito_trecho([("DistribuicaoCapital_1", novo.replace(b"88,32", b"0"))]) is None
+
+
+def test_e02_c6_com_evento_no_meio_vale_na_referencia(tmp_path, monkeypatch):
+    """Leitura da 012653 FRE 34021 (chave C6_17_3_DO_RAD): o FRE já traz a bonificação aprovada em 07/01/2014 (ex 26/03), mas um desdobramento 5:1 tem data
+    ex em 25/03, a véspera da bonificação: com a chave, o número levado à base anterior vale na referência do FRE, e não na véspera da data ex."""
+    D = date.fromisoformat
+    ev = pl.DataFrame({"company_id": ["A", "A"], "especie": ["ON", "ON"], "data_ex": [D("2014-03-25"), D("2014-03-26")], "razao": [5.0, 345.1 / 316.8]})
+    emit = pl.DataFrame({"company_id": ["A"], "especie": ["ON"], "tipo_doc": ["FRE"], "doc_id": ["34021"], "versao": [1], "data_ref": [D("2014-01-20")],
+                         "data_pub": [D("2014-01-20")], "emitidas": [345.1e6], "data_autorizacao_17_1": [D("2014-01-07")], "evento_pos_aprovado_em": [D("2014-01-07")],
+                         "evento_pos_razao": [345.1 / 316.8]})
+    for ligada, ref in ((False, D("2014-03-25")), (True, D("2014-01-20"))):
+        pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"C6_17_3_DO_RAD": ligada})
+        r = pac.alinhar_base(emit, ev)
+        assert (r["base_do_documento"][0], r["data_ref_efetiva"][0]) == ("pos_evento_quadro_17_1_antecipado", ref)
+        assert abs(r["emitidas"][0] - 316.8e6) < 1
+
+
+def test_e02_fre_com_quadro_desatualizado_nao_julga_o_vizinho(tmp_path, monkeypatch):
+    """Leitura da 013765 (chave VIZINHO_COM_QUADRO_DESATUALIZADO): o FRE 2243 do RAD (quadro de 2007, 483 mil ON, três eventos aprovados depois no próprio 17.3)
+    e o FRE 3485 (115,9 mi) se derrubavam um ao outro; com a chave, o 2243 não julga o 3485 e só ele cai."""
+    D = date.fromisoformat
+    ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
+    emit = pl.DataFrame({"company_id": ["A", "A"], "especie": ["ON", "ON"], "tipo_doc": ["FRE", "FRE"], "doc_id": ["2243", "3485"], "versao": [1, 1],
+                         "data_ref": [D("2010-08-31"), D("2010-11-30")], "data_pub": [D("2010-08-31"), D("2010-11-30")], "data_ref_efetiva": [D("2010-08-31"), D("2010-11-30")],
+                         "emitidas": [483000.0, 115.92e6], "data_autorizacao_17_1": [D("2007-07-31"), D("2010-04-05")]})
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"VIZINHO_COM_QUADRO_DESATUALIZADO": True})
+    assert pac.triagem(emit, ev)["descartado_por_inconsistencia"].to_list() == [True, True]
+    pac._QUADRO_DESATUALIZADO = {("A", "2243", 1, "ON")}
+    assert pac.triagem(emit, ev)["descartado_por_inconsistencia"].to_list() == [True, False]
+
+
+def test_e02_fre_emitidas_com_o_17_3_e_a_distribuicao_do_rad(tmp_path, monkeypatch):
+    """fre_emitidas com as três chaves: a versão do RAD usa o próprio 17.3 (C6: quadro já depois do grupamento, 011258), a reprovada pela distribuição sai e
+    entra nos reprovados (016993), e a com quadro desatualizado pelo próprio 17.3 entra no conjunto da triagem (013765)."""
+    D = date.fromisoformat
+    S = pl.String
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"C6_17_3_DO_RAD": True, "DISTRIBUICAO_NO_RAD": True, "VIZINHO_COM_QUADRO_DESATUALIZADO": True})
+    linhas = [("011258", "3744", 5, D("2010-12-09"), D("2010-11-30"), 88695913.0, 21002999.0), ("013765", "2243", 1, D("2010-08-31"), D("2007-07-31"), 483000.0, 0.0)]
+    fre_rad = pl.DataFrame([{"company_id": c_, "especie": e_, "tipo_doc": "FRE", "doc_id": d_, "versao": v_, "data_ref": en_, "data_pub": en_, "emitidas": q_,
+                             "tipo_capital": "Capital Integralizado", "ano_fre": 2010, "aprov": au_, "valor_capital": None}
+                            for c_, d_, v_, en_, au_, on_, pn_ in linhas for e_, q_ in (("ON", on_), ("PN", pn_))],
+                           schema={"company_id": S, "especie": S, "tipo_doc": S, "doc_id": S, "versao": pl.Int64, "data_ref": pl.Date, "data_pub": pl.Date,
+                                   "emitidas": pl.Float64, "tipo_capital": S, "ano_fre": pl.Int32, "aprov": pl.Date, "valor_capital": pl.Float64})
+    pac._RAD_CACHE.update({"r": (fre_rad, None, None, None), "autorizados": [],
+                           "dsd": [{"company_id": "011258", "doc_id": "3744", "versao": 5, "aprov_ev": D("2010-12-03"), "ON_a": 886959131950.0, "PN_a": 210029997060.0,
+                                    "ON_d": 88695913.0, "PN_d": 21002999.0},
+                                   {"company_id": "013765", "doc_id": "2243", "versao": 1, "aprov_ev": D("2009-05-27"), "ON_a": 24150000.0, "PN_a": None,
+                                    "ON_d": 96600000.0, "PN_d": None}],
+                           "com_173": {("011258", "3744", 5), ("013765", "2243", 1)},
+                           "ruins": [{"company_id": "016993", "ano_fre": "2010", "ID_Documento": "2295", "Versao": "1", "entrega": D("2010-08-31"),
+                                      "Quantidade_Total_Acoes": 14705369591.0, "total_implicito": 22540478 / 0.61007461, "dif_log_distribuicao": 6.49}]})
+    cap = pl.DataFrame(schema={k: S for k in ("company_id", "ano_fre", "Tipo_Capital", "Data_Autorizacao_Aprovacao", "data_entrega", "ID_Documento", "Versao",
+                                              "Quantidade_Total_Acoes", "Quantidade_Acoes_Ordinarias", "Quantidade_Acoes_Preferenciais", "Valor_Capital")})
+    dist = pl.DataFrame(schema={k: S for k in ("company_id", "ano_fre", "Quantidade_Total_Acoes_Circulacao", "Percentual_Total_Acoes_Circulacao")})
+    desd = pl.DataFrame(schema={k: S for k in ("company_id", "ID_Documento", "Data_Aprovacao", "Quantidade_Acoes_Ordinarias_Antes_Aprovacao",
+                                               "Quantidade_Acoes_Preferenciais_Antes_Aprovacao", "Quantidade_Acoes_Ordinarias_Depois_Aprovacao",
+                                               "Quantidade_Acoes_Preferenciais_Depois_Aprovacao")})
+
+    class _E:
+        def ler_v2(self, nome):
+            return {"fre_capital": cap, "fre_distribuicao": dist, "fre_desdobramento": desd}[nome]
+    out, ruins = pac.fre_emitidas(_E())
+    t = out.filter(pl.col("doc_id") == "3744", pl.col("especie") == "ON")
+    assert (t["evento_pos_aprovado_em"][0], round(t["evento_pos_razao"][0], 6)) == (D("2010-12-03"), 1e-4)
+    assert ruins.filter(pl.col("ID_Documento") == "2295").height == 1
+    assert pac._QUADRO_DESATUALIZADO == {("013765", "2243", 1, "ON")}
 
 
 def test_e04_marcas_fre_posterior(tmp_path, monkeypatch):
