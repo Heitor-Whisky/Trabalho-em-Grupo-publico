@@ -132,12 +132,14 @@ def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, q_anterio
     return com(muda - meio), True
 
 
-def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, d, q_ancora, q_anterior):
+def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, d, q_ancora, q_anterior, q_no_meio=None):
     """chave "fluxos_curados" (revisão do PR 133, A3 e A4): a âncora fora do intervalo entre a data do FRE e a homologação também pode trazer, ou não, o aumento provado.
     orig: fluxos com a data do FRE; fl: os mesmos, na mesma ordem, depois de fluxos_na_homologacao; q_anterior(fluxos, data): a quantidade do último documento com
     referência antes da data, levada até ref com esses fluxos. Compara a quantidade da âncora com a anterior sem e com o aumento (0,5%; aumentos acima de 1%).
     - âncora até 120 dias antes do aumento que já o inclui (022500: FRE de 30/05/2014 com o total de depois da oferta de 24/06): o aumento não entra de novo;
-    - âncora depois da homologação que repete a quantidade de antes (014451: FRE de 2015 com o quadro de antes do aumento): o aumento entra depois da âncora;
+    - âncora depois da homologação que repete a quantidade de antes (014451: FRE de 2015 com o quadro de antes do aumento): o aumento entra depois da âncora,
+      salvo, e aí fica só a marca, se um documento entre a homologação e a âncora já o incluía (q_no_meio(data): as quantidades desses documentos levadas até ref; 015458
+      2017-10: a volta ao número de antes pode ser saída de ações) ou se a quantidade de antes é igual ao próprio aumento (012319 2016: o quadro traz só um aumento);
     - âncora até 400 dias depois da homologação com menos ações do que só o aumento (012572: FRE de 11/05/2020): fica o valor com a marca.
     Devolve (fluxos, em_duvida)."""
     cur = [k_ for k_, f_ in enumerate(orig) if f_[1] == esp and homol.get((esp, f_[0])) is not None
@@ -166,7 +168,9 @@ def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, d, q_ancora, 
         h_ = homol[(esp, orig[k_][0])]
         l_ = lados(k_, orig[k_][0]) if h_ <= d else None
         if l_ is not None and l_[0] <= 0.005 and l_[0] < l_[1]:
-            return (na_data(k_, ref + timedelta(days=1)), False) if ref < d else (fl, True)
+            voltou = any(q_ and abs(q_ / (q_ancora + l_[2]) - 1) <= 0.005 for q_ in (q_no_meio(h_) if q_no_meio is not None else []))
+            so_aumento = abs(q_ancora / l_[2] - 1) <= 0.005
+            return (na_data(k_, ref + timedelta(days=1)), False) if ref < d and not voltou and not so_aumento else (fl, True)
         if l_ is not None and q_ancora < 0.995 * l_[2] and (ref - h_).days <= 400:
             return fl, True
     return fl, False
@@ -1134,7 +1138,16 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             return None if inf_a["indeterminado"] else sum(st_a.values())
                         fl_q, duv_ = fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"], anc["q"], q_ant_)
                         duv_ = duv_ and any(e_ == esp and t_ <= anc["ref"] < h_ <= d for (e_, t_), h_ in homol[ent].items())
-                        fl_q, duv2_ = conferir_aumento_na_ancora(em.fl, fl_q, homol[ent], em.ev, esp, anc["ref"], d, anc["q"], q_ant_)
+
+                        def q_meio_(h_):
+                            # documentos já entregues, no estado conhecido em a, com referência entre a homologação e a âncora, levados até a âncora
+                            out_ = []
+                            for x_ in docs:
+                                if h_ <= x_["ref"] < anc["ref"] and x_["q"] and escolher([x_], a, d) is not None:
+                                    st_m, inf_m = MQ.projetar(em, esp, x_["q"], x_["ref"], anc["ref"], a, "emit", transf_e, prova=a)
+                                    out_ += [] if inf_m["indeterminado"] else [sum(st_m.values())]
+                            return out_
+                        fl_q, duv2_ = conferir_aumento_na_ancora(em.fl, fl_q, homol[ent], em.ev, esp, anc["ref"], d, anc["q"], q_ant_, q_meio_)
                         em_q = MQ.Empresa(em.ev, fl_q, em.cv, em.ac, em.cd)
                         duv_h = duv_h or duv_ or duv2_
                     st, info = MQ.projetar(em_q, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=a)

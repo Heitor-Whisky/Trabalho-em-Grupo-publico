@@ -1188,12 +1188,12 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
     q0 = 100.0
 
-    def confere(ref, d, q, delta=40.0, homologado="2014-06-24"):
+    def confere(ref, d, q, delta=40.0, homologado="2014-06-24", meio=()):
         fl = [(D("2014-06-24"), "ON", delta, D(homologado))]
         homol = {("ON", D("2014-06-24")): D(homologado)}
         base = e04.fluxos_na_homologacao(fl, homol, [], "ON", D(ref))[0]
         ant = lambda fl_, antes_de: q0 + sum(f_[2] for f_ in fl_ if f_[0] <= D(ref))
-        saida, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, [], "ON", D(ref), D(d), q, ant)
+        saida, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, [], "ON", D(ref), D(d), q, ant, lambda h_: list(meio))
         return saida[0][0].isoformat(), duvida
     assert confere("2014-06-23", "2014-06-30", 140.0) == ("2014-06-23", False)        # já inclui: fora de (âncora, d]
     assert confere("2014-06-23", "2014-06-30", 100.0) == ("2014-06-24", False)
@@ -1203,6 +1203,9 @@ def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch
     assert confere("2014-09-15", "2014-09-30", 140.0) == ("2014-06-24", False)
     assert confere("2014-09-30", "2014-09-29", 100.0) == ("2014-06-24", True)         # d não passa da âncora: só a marca
     assert confere("2014-09-15", "2014-09-30", 30.0) == ("2014-06-24", True)
+    assert confere("2014-09-15", "2014-09-30", 100.0, meio=(140.0,)) == ("2014-06-24", True)      # um documento do meio já o incluía (015458)
+    assert confere("2014-09-15", "2014-09-30", 100.0, meio=(100.0,)) == ("2014-09-16", False)
+    assert confere("2014-09-15", "2014-09-30", 100.0, delta=100.0) == ("2014-06-24", True)        # o quadro traz só um aumento (012319)
     assert confere("2016-09-15", "2016-09-30", 30.0) == ("2014-06-24", False)
 
 
