@@ -76,6 +76,7 @@ def fre_emitidas(E):
     # como documento FRE próprio, com a sua entrega e o quadro 17.1 na autorização mais recente do mesmo tipo de capital que reproduz a base na última versão
     from comum import FONTES as _F39
     # v2.19 (DECLARACOES_V2_19.md, D48): também as versões intermediárias lidas na busca binária (lote v219), no mesmo esquema
+    base39 = []                  # marketdata (VERSOES_ENET_COM_17_3_DA_ULTIMA): (company_id, doc_id da versão do ENET, doc_id da última versão, entrega)
     for (a39, c39) in ((_F39 / "recuperacoes_v218" / "fre_versoes" / "fre_versoes_v218.csv", _F39 / "recuperacoes_v218" / "fre_versoes" / "conferencia_trechos_v218.csv"),
                        (_F39 / "recuperacoes_v219" / "fre_versoes" / "fre_versoes_intermediarias_v219.csv", _F39 / "recuperacoes_v219" / "fre_versoes" / "conferencia_trechos_v219.csv")):
         if not (a39.exists() and c39.exists()):
@@ -88,6 +89,8 @@ def fre_emitidas(E):
         if v39.height:
             v39 = v39.with_columns(pl.col("data_pub").str.to_date().alias("entrega"), pl.col("data_autorizacao").str.to_date().alias("aprov"),
                                    pl.col("dt_refer").str.slice(0, 4).cast(pl.Int32, strict=False).alias("ano_fre"))
+            base39 += [(r_["company_id"], str(r_["doc_id"]), str(r_["doc_id_base"]), r_["entrega"]) for r_ in v39.iter_rows(named=True)
+                       if r_.get("doc_id_base") and str(r_["doc_id_base"]) != str(r_["doc_id"])]
             out = pl.concat([out, *[v39.select("company_id", pl.lit(e_).alias("especie"), pl.lit("FRE").alias("tipo_doc"), "doc_id", pl.col("versao").cast(pl.Int64),
                                                pl.col("entrega").alias("data_ref"), pl.col("entrega").alias("data_pub"), pl.col(f"emitidas_{e_}").cast(pl.Float64).alias("emitidas"),
                                                pl.col("tipo_capital").alias("tipo_capital"), "ano_fre", "aprov", pl.lit(None, pl.Float64).alias("valor_capital")) for e_ in ("ON", "PN")]], how="vertical_relaxed")
@@ -114,6 +117,8 @@ def fre_emitidas(E):
                                                 num("Quantidade_Acoes_Ordinarias_Depois_Aprovacao").alias("ON_d"), num("Quantidade_Acoes_Preferenciais_Depois_Aprovacao").alias("PN_d"))
     dsd = pl.concat([dsd0.select("company_id", "doc_id", "aprov_ev", pl.lit(e_).alias("especie"), pl.col(f"{e_}_a").alias("q_antes"), pl.col(f"{e_}_d").alias("q_depois")) for e_ in ("ON", "PN")])
     dsd = dsd.filter(pl.col("q_antes").is_not_null())
+    if _cm.VERSOES_ENET_COM_17_3_DA_ULTIMA and base39:
+        dsd = pl.concat([dsd, _17_3_da_ultima(dsd, base39)], how="vertical_relaxed")
     # marketdata (leitura da 011258 12/2010, chave C6_17_3_DO_RAD): a versão do FRE vinda do RAD é julgada pelo 17.3 dela mesma (formato antigo; o novo não tem o
     # quadro), e não pelo 17.3 da última versão nos dados abertos; versão do RAD sem o arquivo do 17.3 segue com o dos dados abertos. Com a chave, as junções e os
     # agrupamentos levam a versão (versões do RAD e a última versão dos dados abertos podem ter o mesmo doc_id)
@@ -171,6 +176,19 @@ def fre_emitidas(E):
                                                              pl.lit("interna").alias("evidencia_exclusao"))
         ruins = pl.concat([ruins, rr_.select([pl.col(c_).cast(t_) for c_, t_ in ruins.schema.items()])], how="vertical_relaxed")
     return out, ruins
+
+
+def _17_3_da_ultima(dsd, base39):
+    """marketdata (leitura da 012653 03/2014, chave VERSOES_ENET_COM_17_3_DA_ULTIMA): os dados abertos só guardam o 17.3 da última versão do FRE, com o doc_id
+    dela; as versões baixadas no ENET (v1 da D39, intermediárias da D48) têm doc_id próprio e ficavam sem 17.3, sem a C5/C6 (FRE 34988 da 012653, entregue em
+    05/03/2014 com o quadro já depois da bonificação de 8,92%: o motor a aplicava de novo e 03/2014 ficava 8,9% alto). Cada uma recebe as linhas do 17.3 da
+    última versão do mesmo FRE com o evento aprovado até a própria entrega (o que a versão podia registrar), sob o doc_id dela."""
+    m_ = pl.DataFrame(base39, schema={"company_id": pl.String, "doc_id_v": pl.String, "doc_id": pl.String, "entrega_v": pl.Date}, orient="row").unique()
+    d_ = dsd.with_columns(pl.col("doc_id").cast(pl.String))
+    ja_ = set(d_["doc_id"].unique().to_list())
+    m_ = m_.filter(~pl.col("doc_id_v").is_in(list(ja_)))
+    return (d_.join(m_, on=["company_id", "doc_id"], how="inner").filter(pl.col("aprov_ev") <= pl.col("entrega_v"))
+            .drop("doc_id", "entrega_v").rename({"doc_id_v": "doc_id"}).select(dsd.columns).cast(dsd.schema))
 
 
 _RAD_CACHE = {}

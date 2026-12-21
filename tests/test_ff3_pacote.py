@@ -711,6 +711,18 @@ def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
         assert pac._distribuicao_confirmada(itr) == sai
 
 
+def test_e02_versao_enet_com_17_3_da_ultima(tmp_path, monkeypatch):
+    """Leitura da 012653 03/2014 (chave VERSOES_ENET_COM_17_3_DA_ULTIMA): a versão intermediária 34988 (entregue em 05/03/2014) recebe o 17.3 da última versão
+    36049 com os eventos aprovados até a entrega; o evento aprovado depois não entra, e a versão que já tem 17.3 próprio não recebe outro."""
+    D = date.fromisoformat
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"VERSOES_ENET_COM_17_3_DA_ULTIMA": True})
+    dsd = pl.DataFrame({"company_id": ["012653"] * 3, "doc_id": ["36049", "36049", "777"], "aprov_ev": [D("2014-01-07"), D("2014-03-20"), D("2014-01-07")],
+                        "especie": ["ON"] * 3, "q_antes": [316827563.0, 345102174.0, 1.0], "q_depois": [345102174.0, 1684897850.0, 2.0]})
+    base = [("012653", "34988", "36049", D("2014-03-05")), ("012653", "777", "36049", D("2014-03-05"))]
+    t = pac._17_3_da_ultima(dsd, base)
+    assert t.rows() == [("012653", "34988", D("2014-01-07"), "ON", 316827563.0, 345102174.0)]
+
+
 def test_distribuicao_rad_data_da_prova(tmp_path, monkeypatch):
     """Revisão do PR 128 (M1): a versão do RAD que sai pela distribuição grava o balanço que a confirma e a data da prova (entrega dele); no e04 da contemporânea,
     a linha entre a entrega do FRE e a da prova cuja seleção da âncora escolheria a versão tirada leva a data da prova."""
