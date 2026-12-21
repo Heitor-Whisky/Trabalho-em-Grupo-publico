@@ -1,0 +1,18 @@
+2010 49 docs das companhias 11 com linha de tesouraria
+2011 86 docs das companhias 12 com linha de tesouraria
+2012 90 docs das companhias 11 com linha de tesouraria
+2013 97 docs das companhias 11 com linha de tesouraria
+2014 110 docs das companhias 9 com linha de tesouraria
+2015 88 docs das companhias 10 com linha de tesouraria
+2016 90 docs das companhias 9 com linha de tesouraria
+2017 77 docs das companhias 9 com linha de tesouraria
+2018 97 docs das companhias 11 com linha de tesouraria
+2019 88 docs das companhias 10 com linha de tesouraria
+2020 92 docs das companhias 10 com linha de tesouraria
+2021 75 docs das companhias 10 com linha de tesouraria
+2022 80 docs das companhias 11 com linha de tesouraria
+2023 92 docs das companhias 11 com linha de tesouraria
+2024 87 docs das companhias 11 com linha de tesouraria
+2025 84 docs das companhias 12 com linha de tesouraria
+2026 53 docs das companhias 12 com linha de tesouraria
+2876 linhas

@@ -1,0 +1,56 @@
+company_id,especie,doc_id,data_ref,valor,linhas_mensais_na,linhas_dezembro_na,fre_lidos_400d,resultado,15_1_entregue_antes,15_1_mais_recente,causa
+BR_CVM_003549,ON,115264,2022-03-31,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,PN,115264,2022-03-31,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,ON,119872,2022-06-30,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,PN,119872,2022-06-30,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,ON,121187,2022-09-30,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,PN,121187,2022-09-30,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,ON,123285,2022-12-31,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,PN,123285,2022-12-31,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,ON,126470,2023-03-31,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,PN,126470,2023-03-31,460000.0,0,0,,,,,15.1 não lido
+BR_CVM_003549,ON,130461,2023-06-30,460000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,130461,2023-06-30,460000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,132005,2023-09-30,460000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,132005,2023-09-30,460000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,135394,2023-12-31,460000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,135394,2023-12-31,460000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,137390,2024-03-31,460000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,137390,2024-03-31,460000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,141233,2024-06-30,460000.0,0,0,1,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,141233,2024-06-30,460000.0,0,0,1,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,143037,2024-09-30,460000.0,0,0,1,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,143037,2024-09-30,460000.0,0,0,1,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,144734,2024-12-31,460000.0,0,0,1,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,144734,2024-12-31,460000.0,0,0,1,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,147569,2025-03-31,460000.0,0,0,4,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,147569,2025-03-31,460000.0,0,0,4,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,150900,2025-06-30,460000.0,0,0,5,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,150900,2025-06-30,460000.0,0,0,5,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,152848,2025-09-30,460000.0,0,0,4,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,152848,2025-09-30,460000.0,0,0,4,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,154621,2025-12-31,460000.0,0,0,4,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,154621,2025-12-31,460000.0,0,0,4,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,157546,2026-03-31,460000.0,0,0,4,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,157546,2026-03-31,460000.0,0,0,4,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,160578,2026-06-30,460000.0,0,0,4,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,160578,2026-06-30,460000.0,0,0,4,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,ON,162378,2026-09-30,460000.0,0,0,4,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_003549,PN,162378,2026-09-30,460000.0,0,0,4,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_004448,PN,160871,2026-06-30,1000.0,0,0,1,fre_zero,,0.0,15.1 lido (dados abertos)
+BR_CVM_004537,PN,94518,2020-03-31,7350361.0,1,0,3,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_005983,ON,93124,2020-03-31,948.0,0,0,,,,,15.1 não lido
+BR_CVM_006173,PN,12752,2011-09-30,9608901.0,4,0,2,fre_zero;valor_do_documento,0.0,9608901.0,15.1 lido (dados abertos)
+BR_CVM_009539,PN,161459,2026-06-30,10116660.0,0,0,2,fre_zero;valor_do_documento,0.0,10116660.0,15.1 lido (dados abertos)
+BR_CVM_011312,ON,34636,2013-12-31,84251000.0,0,0,2,valor_do_documento,84250695.0,84250695.0,15.1 lido (dados abertos)
+BR_CVM_013986,ON,156475,2026-03-31,280207650.0,4,0,3,nao_bate,10006687.0,33806893.0,15.1 lido (dados abertos)
+BR_CVM_016632,PN,160426,2026-06-30,758622.0,3,0,3,nao_bate,387170.0,198622.0,15.1 lido (dados abertos)
+BR_CVM_016705,PN,130588,2023-06-30,34968050.0,2,0,2,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_016705,ON,156260,2025-12-31,57121260.0,0,0,3,fre_zero;valor_do_documento,0.0,57130093.0,15.1 lido (dados abertos)
+BR_CVM_016705,PN,156260,2025-12-31,8833000.0,0,0,3,fre_zero,0.0,0.0,15.1 lido (dados abertos)
+BR_CVM_022187,ON,123803,2022-12-31,391523650.0,2,1,2,nao_bate,39172770.0,43214496.0,15.1 lido (dados abertos)
+BR_CVM_027910,ON,151730,2025-06-30,82200000.0,1,0,1,nao_bate,,12919900.0,15.1 lido (dados abertos)
+BR_CVM_027910,PN,151730,2025-06-30,35000000.0,1,0,1,nao_bate,,13701500.0,15.1 lido (dados abertos)
+BR_CVM_027910,ON,153418,2025-09-30,315000000.0,4,0,2,nao_bate,,5948620.0,15.1 lido (dados abertos)
+BR_CVM_027910,PN,153418,2025-09-30,35000000.0,4,0,2,nao_bate,,10701500.0,15.1 lido (dados abertos)
+BR_CVM_027910,ON,160730,2026-06-30,17900100.0,3,0,2,nao_bate,12919900.0,5948620.0,15.1 lido (dados abertos)
