@@ -617,9 +617,11 @@ def _distribuicao_confirmada(itr_docs):
     distribuição de capital do próprio FRE (|ln| > 2) só sai quando um balanço da companhia confirma a distribuição. Os balanços são o ITR/DFP mais próximo
     antes e o mais próximo depois da entrega do FRE (pela referência, a qualquer distância), cada espécie levada até a entrega pelos eventos do razão. Sai
     quando um deles bate com o total implícito a 5% e nenhum bate com o total do quadro a 5%; senão a versão fica, com a causa no registro do RAD. O balanço
-    que bate depois de multiplicado ou dividido por mil é o mesmo número em outra escala (ITR em milhares; 016993, 020370), como na N1 do PR 103. A versão
-    cujo total do quadro é o de antes ou o de depois de um evento do próprio 17.3 (0,2% ou 1.000 ações) fica: o quadro é explicado pelo documento e a C5/C6
-    o leva à base certa (011258 FRE 3744: quadro já depois do grupamento de 10.000:1, distribuição de antes). Sem a confirmação, o teste tirava 393 versões e piorava 189 linhas (011258: quadro certo, distribuição de antes do grupamento). Devolve o conjunto
+    que bate depois de multiplicado ou dividido por mil é o mesmo número em outra escala (ITR em milhares; 016993, 020370), como na N1 do PR 103; a escala
+    de cada balanço é a primeira que bate com um dos dois lados, na ordem 1, 1.000, 1/1.000 (sem isso, quadro e distribuição a mil vezes um do outro
+    seriam os dois confirmados). A versão cujo total do quadro é o de DEPOIS de um evento do próprio 17.3 aprovado até a entrega (0,2% ou 1.000 ações)
+    fica: o quadro já está na base nova e a C6 o leva à base certa (011258 FRE 3744: quadro já depois do grupamento de 10.000:1, distribuição de antes).
+    O total igual ao de ANTES de um evento do próprio 17.3 não protege (016993: quadro de 1998/1999, de antes do grupamento de 1.000:1 de 2007). Sem a confirmação, o teste tirava 393 versões e piorava 189 linhas (011258: quadro certo, distribuição de antes do grupamento). Devolve o conjunto
     (company_id, id_rad, versao) que sai e deixa em _RAD_CACHE["ruins"] só os que saem."""
     import bisect
     cand = _RAD_CACHE.get("ruins") or []
@@ -644,17 +646,22 @@ def _distribuicao_confirmada(itr_docs):
         docs.setdefault(r_["company_id"], {}).setdefault((r_["data_ref"], r_["tipo_doc"], str(r_["doc_id"]), r_["versao"]), []).append((r_["especie"], r_["emitidas"]))
     exp173 = {}
     for e_ in _RAD_CACHE.get("dsd") or []:
-        for lado in ("a", "d"):
-            t_ = (e_[f"ON_{lado}"] or 0.0) + (e_[f"PN_{lado}"] or 0.0)
-            if t_ > 0:
-                exp173.setdefault((e_["company_id"], str(e_["doc_id"]), int(e_["versao"])), []).append(t_)
-    bate = lambda t, alvo: any(abs(math.log(t * f_ / alvo)) <= 0.05 for f_ in (1.0, 1000.0, 0.001))
+        t_ = (e_["ON_d"] or 0.0) + (e_["PN_d"] or 0.0)
+        if t_ > 0:
+            exp173.setdefault((e_["company_id"], str(e_["doc_id"]), int(e_["versao"])), []).append((t_, e_["aprov_ev"]))
+
+    def lado(t, ti, tq):
+        for f_ in (1.0, 1000.0, 0.001):
+            d_, q_ = abs(math.log(t * f_ / ti)) <= 0.05, abs(math.log(t * f_ / tq)) <= 0.05
+            if d_ or q_:
+                return d_, q_
+        return False, False
     sai, fica = set(), []
     for c_ in cand:
         cid, en = c_["company_id"], c_["entrega"]
         tq = c_["Quantidade_Total_Acoes"]
-        if any(abs(tq - t_) <= max(1000.0, 0.002 * tq) for t_ in exp173.get((cid, str(c_["ID_Documento"]), int(c_["Versao"])), [])):
-            c_["causa_mantido"] = "quadro explicado por evento do próprio 17.3"
+        if any(abs(tq - t_) <= max(1000.0, 0.002 * tq) and ap_ <= en for t_, ap_ in exp173.get((cid, str(c_["ID_Documento"]), int(c_["Versao"])), [])):
+            c_["causa_mantido"] = "quadro já depois de evento do próprio 17.3"
             fica.append(c_)
             continue
         lados = [sorted((k for k in docs.get(cid, {}) if (k[0] <= en) == antes), key=lambda k: (abs((k[0] - en).days), k[1:]))[:1] for antes in (True, False)]
@@ -663,8 +670,9 @@ def _distribuicao_confirmada(itr_docs):
             t = sum(q * math.exp(c_em(cid, e_, en) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k])
             if t > 0:
                 totais.append((k, t))
-        conf_d = [k for k, t in totais if bate(t, c_["total_implicito"])]
-        conf_q = [k for k, t in totais if bate(t, tq)]
+        lados_ = [(k, lado(t, c_["total_implicito"], tq)) for k, t in totais]
+        conf_d = [k for k, (d_, q_) in lados_ if d_]
+        conf_q = [k for k, (d_, q_) in lados_ if q_]
         if conf_d and not conf_q:
             sai.add((cid, str(c_["ID_Documento"]), int(c_["Versao"])))
             c_["confirmado_por_balanco"] = f"{conf_d[0][1]} {conf_d[0][2]} de {conf_d[0][0]}"

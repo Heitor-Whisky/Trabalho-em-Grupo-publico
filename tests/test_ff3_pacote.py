@@ -695,7 +695,7 @@ def test_e02_fre_emitidas_com_o_17_3_e_a_distribuicao_do_rad(tmp_path, monkeypat
     quadro difere da distribuição sai só quando o ITR/DFP mais próximo, sem evento no meio, confirma a distribuição (016993 FRE 2295), e fica quando ele
     confirma o quadro (011258 FRE 4484, quadro certo e distribuição de antes do grupamento) ou quando não há balanço (prova _r27a do PR 128). O balanço vale a
     qualquer distância, levado pelos eventos do razão (016993: o único ITR/DFP vizinho é de 30/06/2012, 670 dias depois do FRE 2295; revisão do PR 128, A1), e em
-    milhares conta multiplicado por mil (_r27e); quadro igual ao antes ou depois de um evento do próprio 17.3 fica (011258 FRE 3744)."""
+    milhares conta multiplicado por mil (_r27e); quadro igual ao de depois de um evento do próprio 17.3 fica (011258 FRE 3744), o de antes não (016993)."""
     D = date.fromisoformat
     S = pl.String
     pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"C6_17_3_DO_RAD": True, "DISTRIBUICAO_NO_RAD": True, "VIZINHO_COM_QUADRO_DESATUALIZADO": True})
@@ -714,8 +714,10 @@ def test_e02_fre_emitidas_com_o_17_3_e_a_distribuicao_do_rad(tmp_path, monkeypat
                         "emitidas": [350.832, 36596.538, 88695913.0, 21002999.0]})        # 016993: ITR em milhares
     pac._RAD_CACHE.update({"r": (fre_rad, None, reg0, None), "autorizados": [], "itr": (itr, None),
                            "dsd": [{"company_id": "011258", "doc_id": "3744", "versao": 5, "aprov_ev": D("2010-12-03"), "ON_a": 886959131950.0, "PN_a": 210029997060.0,
-                                    "ON_d": 88695913.0, "PN_d": 21002999.0}],
-                           "com_173": {("011258", "3744", 5)},
+                                    "ON_d": 88695913.0, "PN_d": 21002999.0},
+                                   {"company_id": "016993", "doc_id": "2295", "versao": 1, "aprov_ev": D("2007-07-26"), "ON_a": 14705369591.0, "PN_a": 0.0,
+                                    "ON_d": 14705370.0, "PN_d": 0.0}],
+                           "com_173": {("011258", "3744", 5), ("016993", "2295", 1)},
                            "ruins": [ruim("016993", "2295", D("2010-08-31"), 14705369591.0, 36947363.0), ruim("011258", "4484", D("2011-03-31"), 109698912.0, 1.0969e12),
                                      ruim("020000", "7", D("2011-03-31"), 5e9, 1e6), {**ruim("011258", "3744", D("2010-12-09"), 109698912.0, 1.0969e12), "Versao": "5"}]})
     cap = pl.DataFrame(schema={k: S for k in ("company_id", "ano_fre", "Tipo_Capital", "Data_Autorizacao_Aprovacao", "data_entrega", "ID_Documento", "Versao",
