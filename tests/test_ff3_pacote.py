@@ -1319,6 +1319,9 @@ def test_item_15_1_curado_e_a_leitura_da_e5a():
         (int(r["cd_cvm"]), r["classe"], r["id"], r["entregue"][:10], r["quantidade"], r["sha256"]) for r in orig}
     w = {(r["especie"], float(r["quantidade"])) for r in cur if r["company_id"] == "BR_CVM_011991" and r["data_entrega"] >= "2019"}
     assert w == {("ON", 107.0), ("PN", 217.0)}
+    for r in cur:                                      # o próprio item prova a escala: quantidade / total da classe = percentual do XML (até 0,001 ponto)
+        if float(r["capital_classe"] or 0) > 0:
+            assert abs(100 * float(r["quantidade"]) / float(r["capital_classe"]) - float(r["percentual_xml"])) <= 0.001, r
 
 
 def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
