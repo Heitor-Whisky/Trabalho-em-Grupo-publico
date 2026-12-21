@@ -643,6 +643,7 @@ def _distribuicao_confirmada(itr_docs):
     O total igual ao de ANTES de um evento do próprio 17.3 não protege (016993: quadro de 1998/1999, de antes do grupamento de 1.000:1 de 2007). Sem a confirmação, o teste tirava 393 versões e piorava 189 linhas (011258: quadro certo, distribuição de antes do grupamento). Devolve o conjunto
     (company_id, id_rad, versao) que sai e deixa em _RAD_CACHE["ruins"] só os que saem."""
     import bisect
+    import comum as _cm_dist
     cand = _RAD_CACHE.get("ruins") or []
     if not cand:
         return set()
@@ -687,8 +688,19 @@ def _distribuicao_confirmada(itr_docs):
             fica.append(c_)
             continue
         lados = [sorted((k for k in docs.get(cid, {}) if (k[0] <= en) == antes), key=lambda k: (abs((k[0] - en).days), k[1:]))[:1] for antes in (True, False)]
-        totais = []
+        totais, com_fluxo, pela_excecao = [], False, set()
+        so_aum_ = _cm_dist.DISTRIBUICAO_SEM_FLUXO_NO_MEIO and _quadro_e_aumento(cid, c_, en)
         for k in sum(lados, []):
+            # leitura B1 da revisão do PR 128 (018309: único balanço é o ITR de 2020, depois dos aumentos de 2013 e 2015, que bate com a distribuição por
+            # coincidência): os eventos levam o balanço até a entrega, os aumentos e reduções do FRE não; com um deles entre a referência e a entrega, o balanço
+            # não decide (nem confirma a distribuição, nem o quadro)
+            # prova _r29: não vale para o FRE cujo quadro é um aumento registrado ou uma soma de aumentos (informa só o aumento; 021300, 020370): quem
+            # informa só o aumento tem, por construção, um aumento entre o balanço e a entrega
+            if _cm_dist.DISTRIBUICAO_SEM_FLUXO_NO_MEIO and any(_fluxo_no_intervalo((cid, e_), min(k[0], en), max(k[0], en), None) for e_ in ("ON", "PN")):
+                if not so_aum_:
+                    com_fluxo = True
+                    continue
+                pela_excecao.add(k)
             t = sum(q * math.exp(c_em(cid, e_, en) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k])
             if t > 0:
                 totais.append((k, t))
@@ -710,10 +722,15 @@ def _distribuicao_confirmada(itr_docs):
             c_["confirmado_por_balanco"] = f"{conf_d[0][1]} {conf_d[0][2]} de {conf_d[0][0]}"
             # revisão do PR 128 (M1): data da prova = entrega do primeiro balanço que confirma a distribuição; posterior à entrega do FRE, as linhas da
             # contemporânea entre as duas datas usam informação posterior (o e04 grava a data e a marca, como no FRE desmentido)
-            kp_ = min(conf_d, key=lambda k: (pub_.get((cid, k)) or k[0], k[1:]))
-            c_.update({"prova_tipo": kp_[1], "prova_doc_id": kp_[2], "prova_data_ref": kp_[0], "data_prova": pub_.get((cid, kp_))})
+            # revisão do PR 131 (A1; 014320 FRE 57690, 016390 FRE 19173): o balanço que só decide pela exceção do FRE que informa só o aumento depende também do
+            # FRE que registra esse aumento: a data da prova é a mais tardia das duas entregas
+            dp_ = {k: max(pub_[(cid, k)], so_aum_) if k in pela_excecao else pub_[(cid, k)] for k in conf_d if (cid, k) in pub_}
+            kp_ = min(conf_d, key=lambda k: (dp_.get(k) or k[0], k[1:]))
+            c_.update({"prova_tipo": kp_[1], "prova_doc_id": kp_[2], "prova_data_ref": kp_[0], "data_prova": dp_.get(kp_),
+                       "aumento_registrado_em": so_aum_ if kp_ in pela_excecao else None})
         else:
-            c_["causa_mantido"] = "balanço confirma o quadro" if conf_q else ("nenhum balanço confirma a distribuição" if totais else "sem balanço da companhia")
+            c_["causa_mantido"] = "balanço confirma o quadro" if conf_q else ("nenhum balanço confirma a distribuição" if totais else
+                                                                          "balanço com aumento ou redução de capital no meio" if com_fluxo else "sem balanço da companhia")
             fica.append(c_)
     _RAD_CACHE["ruins"] = [c_ for c_ in cand if (c_["company_id"], str(c_["ID_Documento"]), int(c_["Versao"])) in sai]
     fre_rad, itr_rad, reg0, tes_rad = _RAD_CACHE["r"]
@@ -727,13 +744,39 @@ def _distribuicao_confirmada(itr_docs):
     return sai
 
 
+def _quadro_e_aumento(cid, c_, en):
+    """prova _r29 do PR 131 (021300, 020370, 020141, 016390, 014320, 021636): o quadro do FRE (o total, ou uma espécie positiva) é igual (0,5% ou 1.000 ações)
+    a um aumento de capital do FRE com data até a entrega da versão, qualquer um, ou à soma de alguns dos 12 mais recentes (da espécie; no total, das duas):
+    o FRE informa só o aumento, como na FRE_SO_O_AUMENTO. Devolve a data em que isso ficou conhecido (a entrega do primeiro FRE que registra o aumento; na soma,
+    a do último aumento a ser registrado; entre os que batem, a mais antiga), ou None."""
+    import itertools
+    # prova _r29b: conta a DATA do aumento, não a entrega do FRE que o registra (020370 FRE 3961: quadro igual ao aumento de 14/12/2010, que só aparece no FRE
+    # entregue em 16/02/2011). O mesmo aumento em vários FRE conta uma vez, pela primeira entrega
+    fl_ = {}
+    for e_ in ("ON", "PN"):
+        reg_ = {}
+        for (d, e, q) in (_FLUXOS_D42 or {}).get((cid, e_), []):
+            if q > 0 and d <= en:
+                reg_[(d, round(q))] = min(e, reg_.get((d, round(q)), e))
+        fl_[e_] = sorted((d, q, e) for (d, q), e in reg_.items())
+
+    def datas(x, xs):
+        if x is None or x <= 0:
+            return []
+        u_, tol = xs[-12:], max(1000.0, 0.005 * x)
+        cs_ = [(x_,) for x_ in xs] + [c for n_ in range(2, len(u_) + 1) for c in itertools.combinations(u_, n_)]
+        return [max(e for _d, _q, e in c) for c in cs_ if abs(x - sum(q for _d, q, _e in c)) <= tol]
+    return min(datas(c_.get("ON"), fl_["ON"]) + datas(c_.get("PN"), fl_["PN"]) + datas(c_["Quantidade_Total_Acoes"], sorted(fl_["ON"] + fl_["PN"])), default=None)
+
+
 def _tabela_distribuicao_rad():
     """revisão do PR 128 (M1): as versões do FRE do RAD que a DISTRIBUICAO_NO_RAD tira, com as quantidades do quadro e o balanço que confirma a distribuição
     (data da prova = entrega dele). O e04 da contemporânea marca a linha que, entre a entrega do FRE e a da prova, usaria o FRE tirado."""
     sch = {"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64, "data_pub": pl.Date, "ON": pl.Float64, "PN": pl.Float64, "prova_tipo": pl.String,
-           "prova_doc_id": pl.String, "prova_data_ref": pl.Date, "data_prova": pl.Date}
+           "prova_doc_id": pl.String, "prova_data_ref": pl.Date, "data_prova": pl.Date, "aumento_registrado_em": pl.Date}
     rs = [{"company_id": c_["company_id"], "doc_id": str(c_["ID_Documento"]), "versao": int(c_["Versao"]), "data_pub": c_["entrega"], "ON": c_.get("ON"),
            "PN": c_.get("PN"), "prova_tipo": c_.get("prova_tipo"), "prova_doc_id": c_.get("prova_doc_id"), "prova_data_ref": c_.get("prova_data_ref"),
+           "aumento_registrado_em": c_.get("aumento_registrado_em"),
            "data_prova": c_.get("data_prova")} for c_ in (_RAD_CACHE.get("ruins") or [])]
     return pl.DataFrame(rs, schema=sch).sort("company_id", "doc_id", "versao") if rs else pl.DataFrame(schema=sch)
 

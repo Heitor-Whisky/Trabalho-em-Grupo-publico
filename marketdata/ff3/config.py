@@ -66,6 +66,9 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # fase E, E5z (cartão do pesquisador de 21/12/2026 11:50 UTC, "NA até um documento confirmar"), e02: tesouraria do ITR/DFP nova ou que sobe acima de 10%
           # das emitidas fica NA até outro documento trazer o mesmo número
           "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": bool,
+          # marketdata (leitura B1 da revisão do PR 128, 018309), e02: na DISTRIBUICAO_NO_RAD, balanço com aumento ou redução de capital do FRE entre a
+          # referência dele e a entrega da versão não confirma nem desmente (os eventos levam o balanço, os aumentos não)
+          "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": bool,
           # fase E (revisão do PR 129, M1; 002429 PN 2020), e02: sem vizinha a até 400 dias, a posição mais próxima com o mesmo número (2%) confirma a qualquer distância
           "TESOURARIA_VIZINHA_DISTANTE_IGUAL": bool,
           # fase E (revisão do PR 129, M5; 011991), e02: a tesouraria do item 15.1 do FRE (curada em rad_conferencia) confirma pelo mesmo número; não vira posição
