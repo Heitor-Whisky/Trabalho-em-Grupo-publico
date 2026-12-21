@@ -68,7 +68,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": bool,
           # marketdata (leitura B1 da revisão do PR 128, 018309), e02: na DISTRIBUICAO_NO_RAD, balanço com aumento ou redução de capital do FRE entre a
           # referência dele e a entrega da versão não confirma nem desmente (os eventos levam o balanço, os aumentos não)
-          "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": bool}
+          "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": bool,
+          # marketdata (revisão do PR 131, 018309 2013-2015), e04: linha que mudaria acima do limite com um aumento ou redução que só um FRE entregue depois da data de
+          # informação registra, sem documento da época que o prove, fica sem valor, com a causa e a data da prova
+          "MOVIMENTO_SEM_DOCUMENTO_NA": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
@@ -122,6 +125,8 @@ class Config:
             out["rad_conferencia"] = str(self.do_projeto(d["rad_conferencia"]))
         if d.get("conversoes_curadas"):     # fase E (E5o): conversões entre espécies curadas e versionadas no checkout; sem a chave, o arquivo original do FF3
             out["conversoes_curadas"] = str(self.do_projeto(d["conversoes_curadas"]))
+        if d.get("fluxos_curados"):        # documentos da época que provam aumentos registrados só em FRE posterior: curado e versionado no checkout
+            out["fluxos_curados"] = str(self.do_projeto(d["fluxos_curados"]))
         if d.get("documentos_extra"):      # fase E (E5t/E5u): pasta de ITR/DFP baixados do RAD fora das fontes do FF3 (docs/<código>_<data>_<ITR|DFP>_<ID>.zip), declarados arquivo a arquivo
             out["documentos_extra"] = str(self.caminho(d["documentos_extra"]))
         for chave in ("constantes", "constantes_camada", "datados"):

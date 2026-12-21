@@ -128,6 +128,8 @@ RAD_SEM_QUADRO_CONFERIDOS = _RAD_DIR_CONF / "sem_quadro_conferidos.csv"
 # marketdata (fase E, E5o): conversões entre espécies curadas; "conversoes_curadas" na configuração aponta para a cópia versionada no checkout (com as conversões
 # provadas pelos FRE: 002429, 014826, 017892); sem a chave, o arquivo original do FF3
 CONVERSOES_CURADAS = Path(_CAM["conversoes_curadas"]) if _CAM.get("conversoes_curadas") else FONTES / "reorganizacoes" / "conversoes_curadas.csv"
+# marketdata: documentos da época (atas, avisos) que provam aumentos de capital registrados só em FRE posterior; sem a chave "fluxos_curados", nenhum
+FLUXOS_CURADOS = Path(_CAM["fluxos_curados"]) if _CAM.get("fluxos_curados") else None
 # fase E (E5t/E5u, cartão do pesquisador de 20/12/2026, "Só os 10 das linhas NA"): ITR/DFP baixados do RAD para posições de tesouraria sem composição nos dados abertos
 # (antes de 2020) ficam numa pasta própria, fora das fontes do FF3; o e02 os lê como os zips arquivados de fontes/recuperacoes_*/**/docs. Sem a chave, nenhum
 DOCUMENTOS_EXTRA = Path(_CAM["documentos_extra"]) if _CAM.get("documentos_extra") else None
@@ -160,6 +162,7 @@ DISTRIBUICAO_NO_RAD = _R["DISTRIBUICAO_NO_RAD"]         # marketdata (016993): t
 VIZINHO_COM_QUADRO_DESATUALIZADO = _R["VIZINHO_COM_QUADRO_DESATUALIZADO"]   # marketdata (013765): FRE com quadro desatualizado pelo 17.3 não julga vizinho
 VERSOES_ENET_COM_17_3_DA_ULTIMA = _R["VERSOES_ENET_COM_17_3_DA_ULTIMA"]     # marketdata (012653 03/2014): versão do FRE do ENET usa o 17.3 da última versão
 DISTRIBUICAO_SEM_FLUXO_NO_MEIO = _R["DISTRIBUICAO_SEM_FLUXO_NO_MEIO"]       # marketdata (018309): balanço com aumento/redução no meio não decide a distribuição
+MOVIMENTO_SEM_DOCUMENTO_NA = _R["MOVIMENTO_SEM_DOCUMENTO_NA"]   # marketdata (018309 2013-2015): aumento só em FRE posterior e sem documento da época, acima do limite: NA
 CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "REGRA_A_POTENCIA_BRUTA", "B2_REFERENCIA_ANTES_DA_APROVACAO",
                                     "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD", "RAD_NA_PRINCIPAL", "TESOURARIA_POSICAO_MAIS_RECENTE",
                                     "FRE_DESMENTIDO_PELO_SEGUINTE", "QUADRO_ANTES_DO_FLUXO", "FRE_SO_O_AUMENTO", "TESOURARIA_BASE_DAS_EMITIDAS",
@@ -167,7 +170,7 @@ CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_
                                     "VIZINHO_COM_QUADRO_DESATUALIZADO", "VERSOES_ENET_COM_17_3_DA_ULTIMA",
                                     "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_NEGATIVA_PELO_MODULO",
                                     "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA",
-                                    "DISTRIBUICAO_SEM_FLUXO_NO_MEIO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+                                    "DISTRIBUICAO_SEM_FLUXO_NO_MEIO", "MOVIMENTO_SEM_DOCUMENTO_NA")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 
 def _na_variante(path, leitura):

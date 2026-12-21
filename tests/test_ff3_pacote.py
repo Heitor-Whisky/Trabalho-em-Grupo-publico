@@ -1159,6 +1159,49 @@ def test_e02_tesouraria_do_fre_contraditoria_ou_impossivel_vai_para_leitura(tmp_
     assert pac._saldos_sem_elos([("x", 0.0, 5.0), ("x", 0.0, 5.0), ("y", 5.0, 7.0)]) == [0, 2]  # repetido conta uma vez; classes diferentes somam
 
 
+def _e04_puro(tmp_path, monkeypatch):
+    _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))          # o comum da configuração sintética
+    return _modulo("e04_pacote", (PASTA / "etapas" / "e04_capitalizacao.py").read_text("utf8"), PASTA / "etapas" / "e04_capitalizacao.py")
+
+
+def test_e04_aumento_curado_vale_na_homologacao(tmp_path, monkeypatch):
+    """Chave "fluxos_curados" (014133: FRE data o aumento em 20/12/2017, homologação entregue em 23/02/2018): vale na homologação, salvo com âncora ou evento no meio."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    fl = [(D("2017-12-20"), "ON", 12.0, D("2018-02-23")), (D("2017-12-20"), "PN", 11.0, D("2018-02-23")), (D("2016-01-04"), "ON", 1.0, D("2016-05-30"))]
+    homol = {("ON", D("2017-12-20")): D("2018-02-23"), ("PN", D("2017-12-20")): D("2018-02-23")}
+    na = e04.fluxos_na_homologacao(fl, homol, [], "ON", D("2017-09-30"))
+    assert na == [(D("2018-02-23"), "ON", 12.0, D("2018-02-23"))] + fl[1:]                                    # só a espécie projetada muda de data
+    assert e04.fluxos_na_homologacao(fl, homol, [], "ON", D("2018-03-31"))[0][0] == D("2018-02-23")           # projeção para trás: 12/2017 fica sem as ações
+    assert e04.fluxos_na_homologacao(fl, homol, [], "ON", D("2017-12-31")) == fl                              # a âncora do meio pode já incluir as ações
+    assert e04.fluxos_na_homologacao(fl, homol, [(D("2018-01-10"), "ON", 0.1, D("2018-01-02"))], "ON", D("2017-09-30")) == fl
+    assert e04.fluxos_na_homologacao(fl, homol, [(D("2018-01-10"), "PN", 0.1, D("2018-01-02"))], "ON", D("2017-09-30")) == na
+
+
+def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
+    """Chave MOVIMENTO_SEM_DOCUMENTO_NA: a razão vale para mais e para menos; redução que zera a espécie não conta; espécie nova sem preço compara as quantidades."""
+    r = _e04_puro(tmp_path, monkeypatch).razao_movimento_sem_documento
+    assert r([(100.0, 10.0, 300.0), (0.0, None, None)]) == pytest.approx(30.0)                # 018309
+    assert r([(100.0, 10.0, 5.0), (0.0, 0.0, 0.0)]) == pytest.approx(2.0)
+    assert r([(100.0, 10.0, 11.0), (100.0, 10.0, 10.0)]) == pytest.approx(1.05)               # o efeito é no valor total
+    assert r([(100.0, 10.0, 0.0), (50.0, 5.0, 5.0)]) == pytest.approx(1.0)                    # redução que zera a espécie: erro de preenchimento
+    assert r([(100.0, 10.0, 10.0), (0.0, 0.0, 10.0)]) == pytest.approx(2.0)
+    assert r([(0.0, 0.0, 10.0)]) == float("inf") and r([(0.0, None, None)]) is None
+
+
+def test_fluxos_curados_da_2_25():
+    """Cada linha tem documento, sha256 e trecho; "confere" bate com o FRE a 1%; "substitui" é a quantidade do documento, diferente da do FRE; sem CPF no trecho."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert v25["fluxos_curados"] == "versionado/insumos/ff3/fluxos_curados_2_25.csv" and "fluxos_curados" not in v24
+    linhas = list(csv.DictReader((ROOT / v25["fluxos_curados"]).read_text("utf8").splitlines()))
+    assert len(linhas) >= 79
+    for r in linhas:
+        q, fre = float(r["quantidade_documento_especie"]), abs(float(r["delta_fre"]))
+        assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"], r["company_id"]
+        assert date.fromisoformat(r["documento_data_entrega"]) >= date.fromisoformat(r["data_fluxo"]), r["company_id"]
+        assert r["efeito"] in ("confere", "substitui") and (abs(q / fre - 1) <= 0.01) == (r["efeito"] == "confere") or r["company_id"] == "BR_CVM_004146", r["company_id"]
+        assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", r["trecho_literal"] + r["observacao"]), r["company_id"]
+
+
 def test_conversoes_curadas_versionadas_sao_o_original_mais_as_provadas_pelos_fre():
     """Fase E (E5o): a cópia versionada de conversoes_curadas.csv (chave "conversoes_curadas" da 2.25) é o arquivo do FF3 com o comprovado_em da 017892 preenchido e
     as conversões PN->ON 1:1 da 014826 (2020) e da 002429 (2020), provadas pelos FRE (ON + PN antes = ON depois); a 2.24 lê o original."""

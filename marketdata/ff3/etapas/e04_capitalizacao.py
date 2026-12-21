@@ -105,6 +105,40 @@ def prova_distribuicao_rad(ext, docs, a, d):
     return anc_["_prova"] if anc_ is not None and "_prova" in anc_ else None
 
 
+LIMITE_MOVIMENTO_SEM_DOCUMENTO = 0.20          # chave MOVIMENTO_SEM_DOCUMENTO_NA
+
+
+def fluxos_na_homologacao(fl, homol, eventos, esp, ref):
+    """chave "fluxos_curados": o FRE data o aumento pela aprovação, e o documento curado prova a emissão (homologação) depois. fl: fluxos da companhia
+    (data, espécie, delta, comprovado_em); homol: {(espécie, data do FRE): entrega do documento}; ref: referência da âncora da linha. O fluxo passa a valer na entrega
+    do documento (014133: aprovado em 20/12/2017, homologado em 23/02/2018; em 12/2017 as ações não existiam). Fica na data do FRE quando a âncora tem referência entre
+    as duas datas (o documento pode já incluir as ações: contaria duas vezes) ou quando há evento de ações da espécie no meio (a quantidade é da base de antes)."""
+    out = []
+    for f_ in fl:
+        h_ = homol.get((f_[1], f_[0])) if f_[1] == esp else None
+        if h_ is not None and h_ > f_[0] and not (f_[0] <= ref < h_) and not any(f_[0] < e_[0] <= h_ and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos):
+            f_ = (h_, f_[1], f_[2], f_[3])
+        out.append(f_)
+    return out
+
+
+def razao_movimento_sem_documento(especies):
+    """chave MOVIMENTO_SEM_DOCUMENTO_NA: quanto a linha mudaria (razão >= 1, para mais ou para menos) com os aumentos e reduções que só um FRE entregue depois da data
+    de informação registra. especies: [(valor de mercado, circulação, circulação com os movimentos)], uma por espécie. A redução que zera a espécie não conta: nas
+    lidas, o FRE pôs no campo das ações canceladas a quantidade que restou (reduções do valor do capital, sem cancelar ações: 021393 07/2020, 020141 02/2016). Sem valor
+    na espécie que passa a existir, compara as quantidades. None se nada pode ser comparado."""
+    esp_ = [(me or 0.0, ci or 0.0, (ci or 0.0) if (ci or 0.0) > 0 and (cr or 0.0) <= 0 else (cr if cr is not None else ci) or 0.0) for (me, ci, cr) in especies]
+    if any(ci <= 0 < cr for (_m, ci, cr) in esp_):
+        antes, depois = sum(ci for (_m, ci, _c) in esp_), sum(cr for (_m, _c, cr) in esp_)
+        if antes <= 0:
+            return float("inf")
+    else:
+        antes, depois = sum(m for (m, _c, _r) in esp_), sum(m * cr / ci for (m, ci, cr) in esp_ if ci > 0)
+    if antes <= 0 or depois <= 0:
+        return None
+    return max(depois / antes, antes / depois)
+
+
 def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs, soc=None):
     """revisão do PR 117 (N4) e do PR 121 (B1, B2): marcas de prova e de confirmação posterior de uma linha (data de informação a).
     des_p: [(entrega, data da prova, doc_id, data_ref)] dos FRE desmentidos da companhia; conf_p: [(entrega, data da confirmação, doc_id)] dos confirmados depois;
@@ -303,6 +337,18 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             (date.fromisoformat(r["documento_data_entrega"][:10]), float(r["delta_fre"]) if r.get("delta_fre") else None))
                     except ValueError:
                         pass
+        # marketdata ("fluxos_curados" na configuração): documentos da época lidos para os aumentos que só um FRE posterior registra. efeito "confere": prova desde a
+        # entrega, e o fluxo vale na homologação (fluxos_na_homologacao); "substitui": o FRE pôs o máximo ou o total depois do aumento, e vale a quantidade do documento
+        homol, fc_sub = {}, []
+        if _cm.FLUXOS_CURADOS is not None:
+            for r in E.ler_csv(_cm.FLUXOS_CURADOS, infer_schema_length=0).iter_rows(named=True):
+                ch_, ent_ = (r["company_id"], r["especie"], date.fromisoformat(r["data_fluxo"])), date.fromisoformat(r["documento_data_entrega"])
+                if r["efeito"] == "confere":
+                    doc_ok.setdefault(ch_, []).append((ent_, float(r["delta_fre"])))
+                    homol.setdefault(ch_[0], {})[ch_[1:]] = ent_
+                else:
+                    fc_sub.append((*ch_, float(r["quantidade_documento_especie"]), ent_))
+        if arq_fc.exists():
             # TLPP4 2011: o documento só traz o total após a incorporação; a quantidade anterior não consta de nenhum documento baixado -> conferência indireta, não usada como prova
             doc_ok = {k: v for k, v in doc_ok.items() if not (k[0] == "BR_CVM_017671" and k[2] == date(2011, 4, 27))}
 
@@ -329,6 +375,9 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     if dsub:
                         substituir.add((r["company_id"], r["especie"], date.fromisoformat(dsub)))
                 documentados.append((r["company_id"], date.fromisoformat(r["data"]), r["especie"], float(r["delta"]), date.fromisoformat(r["comprovado_em"])))
+        for (cid_, esp_, dt_, q_, ent_) in fc_sub:
+            substituir.add((cid_, esp_, dt_))
+            documentados.append((cid_, max(dt_, ent_), esp_, q_, ent_))
         for (cid_, dt_, esp_, dl_, pv_) in documentados:
             fluxos.setdefault(cid_, []).append((dt_, esp_, dl_, pv_))
         for r in fl.iter_rows(named=True):
@@ -1012,9 +1061,12 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         Q[esp] = None
                         INFO[esp] = {}
                         continue
-                    st, info = MQ.projetar(em, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=a)
+                    em_q = em
+                    if ent in homol:
+                        em_q = MQ.Empresa(em.ev, fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"]), em.cv, em.ac, em.cd)
+                    st, info = MQ.projetar(em_q, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=a)
                     Q[esp], INFO[esp] = st, info
-                    st_r, info_r = MQ.projetar(em, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=None)
+                    st_r, info_r = MQ.projetar(em_q, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=None)
                     QR[esp] = None if info_r["indeterminado"] else sum(st_r.values())
                     nc = list(info["nao_comprovados"])
                     row[f"n_mov_nao_comprovados_{esp}"] = len(nc)
@@ -1263,6 +1315,19 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             row["fluxo_incorporacao_pela_vigencia"] = bool(tard_)
             if tard_:
                 row["quantidade_comprovada_completa"] = False
+            if CONTEMP and _cm0.MOVIMENTO_SEM_DOCUMENTO_NA:
+                # aumento ou redução com data até d que só um FRE entregue depois de a registra, sem documento da época: acima do limite a linha fica sem valor, com a causa
+                # e a data da prova (a entrega do FRE); até o limite, fica o valor com a marca (quantidade_comprovada_completa falsa)
+                nc_ = [x_ for e_ in ("ON", "PN") for x_ in (INFO.get(e_) or {}).get("nao_comprovados", [])]
+                rz_ = razao_movimento_sem_documento([(sum((row.get(f"me_{c}") or 0.0) for c in cls_), row.get(f"circ_{e_}"), row.get(f"circ_reconstruida_{e_}", row.get(f"circ_{e_}")))
+                                                     for e_, cls_ in (("ON", ("ON",)), ("PN", ("PN", "PNA", "PNB", "PNC", "PND")))]) if nc_ and conhecido else None
+                fora_ = rz_ is not None and rz_ > 1 + LIMITE_MOVIMENTO_SEM_DOCUMENTO
+                row["movimento_sem_documento_razao"] = rz_
+                row["movimento_sem_documento_data_prova"] = max((x_[-1] for x_ in nc_ if x_[-1] is not None), default=None) if fora_ else None
+                row["movimento_sem_documento_valor_retirado"] = row["me_documental"] if fora_ else None
+                row["causa_sem_valor"] = "movimento_de_capital_registrado_so_em_fre_posterior" if fora_ else None
+                if fora_:
+                    row["me_documental"], conhecido = None, False
             row["classe_sem_preco_valida"] = sem_preco
             row["tem_documento"] = bool(conhecido and (row.get("q_ON") or 0) + (row.get("q_PN_total") or 0) > 0)
             row["mktcap_serie_v2"] = mcd.get((cid, am))
