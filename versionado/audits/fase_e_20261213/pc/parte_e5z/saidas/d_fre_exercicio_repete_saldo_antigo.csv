@@ -1,0 +1,4 @@
+company_id,especie,doc_id,versao,data_ref,ano_fre,data_pub,tesouraria,ref_antiga_igual,ref_imediata,q_imediata,q_entrega_mais_recente,doc_mais_recente,pub_mais_recente,situacao
+BR_CVM_024716,ON,123220,7,2022-06-30,2022,2023-01-24,7926608.0,2021-12-31,2021-12-31,8000000.0,7926608.0,123665,2023-02-23,mais recente repete
+BR_CVM_024716,ON,120708,5,2022-06-30,2022,2022-09-22,7926608.0,2021-12-31,2021-12-31,8000000.0,7926608.0,123665,2023-02-23,mais recente repete
+BR_CVM_024716,ON,123665,9,2022-06-30,2022,2023-02-23,7926608.0,2021-12-31,2021-12-31,8000000.0,,,,sem entrega posterior
