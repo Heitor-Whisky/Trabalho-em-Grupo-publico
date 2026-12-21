@@ -1202,12 +1202,16 @@ def _tes_vizinhos(tmp_path, monkeypatch, ligada):
         t("U", "ON", "u1", "ITR", "2024-09-30", "2024-11-10", 0.0), t("U", "PN", "u1", "ITR", "2024-09-30", "2024-11-10", 5000.0),
         t("U", "ON", "u2", "DFP", "2024-12-31", "2025-03-21", 5000.0), t("U", "PN", "u2", "DFP", "2024-12-31", "2025-03-21", 0.0),
         t("U", "ON", "u3", "FRE_tesouraria", "2024-12-31", "2025-05-31", 5000.0),
+        # V (024112 ITR 03/2026): o saldo pula para ON, mas o próprio ITR não tem PN emitida: fica
+        t("V", "ON", "v1", "ITR", "2025-12-31", "2026-03-10", 0.0), t("V", "PN", "v1", "ITR", "2025-12-31", "2026-03-10", 88679.0),
+        t("V", "ON", "v2", "ITR", "2026-03-31", "2026-05-10", 88679.0), t("V", "PN", "v2", "ITR", "2026-03-31", "2026-05-10", 0.0),
         # X (013986): o ITR do meio traz 280 mi (22%, um dígito a mais) entre 28,2 e 31,0 mi; Y (006173): primeiro ITR com 9,6 mi (10,2%), a DFP seguinte confirma
         t("X", "ON", "x1", "ITR", "2025-12-31", "2026-03-10", 28208827.0), t("X", "ON", "x2", "ITR", "2026-03-31", "2026-04-29", 280207650.0),
         t("X", "ON", "x3", "ITR", "2026-06-30", "2026-08-10", 30980893.0),
         t("Y", "PN", "y1", "ITR", "2011-09-30", "2011-11-11", 9608901.0), t("Y", "PN", "y2", "DFP", "2011-12-31", "2012-03-20", 9608901.0)])
     em_ = [("A", "ON", "a2", 1597354000.0), ("B", "ON", "b2", 902160000.0), ("B", "ON", "b3", 902160000.0), ("C", "ON", "c1", 668034000.0), ("D", "ON", "d1", 100000000.0),
-           ("X", "ON", "x2", 1264117615.0), ("Y", "PN", "y1", 94275078.0)]
+           ("X", "ON", "x2", 1264117615.0), ("Y", "PN", "y1", 94275078.0),
+           ("V", "ON", "v2", 1000000000.0), ("V", "PN", "v2", 0.0)]
     emit = pl.DataFrame([{"company_id": c, "especie": e, "tipo_doc": "ITR", "doc_id": d, "versao": 1, "emitidas": q} for (c, e, d, q) in em_]).with_columns(
         pl.when(pl.col("doc_id") == "b3").then(pl.lit("DFP")).otherwise(pl.col("tipo_doc")).alias("tipo_doc"))
     ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
@@ -1233,6 +1237,7 @@ def test_e02_tesouraria_conferida_pelas_vizinhas(tmp_path, monkeypatch):
     assert lig[("u2", "ON")] == (5000.0, "positivo", None)                                     # o FRE confirma a espécie do documento
     assert lig[("x2", "ON")][1] == "indeterminada_acima_de_10pct_sem_documento_que_confirme"   # cartão de 11:50 UTC
     assert lig[("y1", "PN")] == (9608901.0, "positivo", None)                                  # nova, mas a DFP seguinte traz o mesmo número
+    assert lig[("v2", "ON")] == (88679.0, "positivo", None)                                    # sem PN emitida no próprio ITR
     des = _tes_vizinhos(tmp_path, monkeypatch, False)
     assert des[("a2", "ON")] == (300000000.0, "positivo", None) and des[("n2", "ON")][0] == -65000.0 and des[("s2", "ON")][0] == 265461.0
 

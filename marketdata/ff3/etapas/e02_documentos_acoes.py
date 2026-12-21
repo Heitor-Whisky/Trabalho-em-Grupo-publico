@@ -1663,7 +1663,8 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
         06 e 09/2025 (campos trocados). Volta quando o documento que confirma é entregue.
       * TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR ("A do FRE ou do anterior"): ITR/DFP com tesouraria positiva numa espécie e zero na outra, cujo ITR/DFP anterior (já
         conferido) tem a mesma quantidade (2%, ou 1000x; 012653 DFP 2013 difere 1,65% do ITR anterior) na outra espécie e zero nesta: o saldo pulou de espécie. Vale a espécie do FRE da mesma referência que traz
-        essa quantidade; sem esse FRE, a do documento anterior (024112 DFP 2020, 012653 DFP 2013). Se o FRE traz a quantidade na espécie do próprio documento, fica.
+        essa quantidade; sem esse FRE, a do documento anterior (024112 DFP 2020, 012653 DFP 2013). Se o FRE traz a quantidade na espécie do próprio documento, fica; também fica
+        quando o próprio documento não tem ação emitida na outra espécie.
     Devolve tes com tesouraria, escala_corrigida_x1000 e estado_tesouraria conferidos e a coluna conferencia_tesouraria_vizinhos (a regra aplicada, ou nula).
     Posição indeterminada: estado_tesouraria começa com "indeterminada_" (o e04 deixa a espécie NA, com a causa, quando a escolhe)."""
     import comum as _cm_z
@@ -1785,6 +1786,9 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
                         continue
                     if not (igual(ant[1].get(b_["especie"], 0.0), a_["tesouraria"]) and ant[1].get(a_["especie"], 0.0) == 0):
                         continue
+                    e_b = em.get((cid, b_["especie"], b_["tipo_doc"], str(b_["doc_id"]), b_["versao"]))
+                    if e_b is not None and e_b <= 0:
+                        continue                       # E5z2: o próprio documento não tem ação emitida na outra espécie (024112 ITR 03/2026)
                     fre_ = [f_["especie"] for f_ in fre_ref.get((cid, ref), []) if igual(f_["tesouraria"], a_["tesouraria"])]
                     if a_["especie"] in fre_ and b_["especie"] not in fre_:
                         break                          # o FRE da mesma referência confirma a espécie do próprio documento
