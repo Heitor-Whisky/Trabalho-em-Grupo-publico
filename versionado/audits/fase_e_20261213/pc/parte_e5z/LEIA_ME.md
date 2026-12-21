@@ -197,13 +197,13 @@ Simulei as três cláusulas como um detector. Cada posição só enxerga o que j
 |---|---|---|
 | 1. o bruto é igual a outra fonte da mesma data, já entregue | 0 | A DFP 2019 da 019615 **não** entra: o FRE de 31/12/2019 só foi entregue em 31/07/2020. No corte, ela cai na cláusula 3. |
 | 2. o ×1000 salta mais de 10× e o bruto é igual à posição anterior | 3 | 006505 ITR 06/2021 (provado). Também entram 014826 PN ITR 06/2013 (233 mil, contra 233 no bruto anterior) e 019909 ITR 09/2019 (29,6 mi, contra 29.604). Nesses dois, o que estava em unidades é a posição **anterior**, e não está provado qual está certa. |
-| 3 (revista). Fração acima de 10% das emitidas do documento, posição nova ou que sobe mais de 1% sobre a anterior, e nenhuma fonte entregue a concilia: NA | 26 posições, em 19 companhias | Pega todos os citados: 019615 (ITR 09/2019 e DFP 2019), 027910 (ITR 06/2025 ON e PN, ITR 09/2025 ON) e 013986 (ITR 03/2026). |
+| 3 (revista). Fração acima de 10% das emitidas do documento, posição nova ou que sobe mais de 1% sobre a anterior, e nenhuma fonte entregue a concilia: NA | 26 posições, em 18 companhias | Pega todos os citados: 019615 (ITR 09/2019 e DFP 2019), 027910 (ITR 06/2025 ON e PN, ITR 09/2025 ON) e 013986 (ITR 03/2026). |
 
 - **Mudança na cláusula 3.** O critério de "salto de 10×" do complemento deixava de fora a 013986 (9,93×) e a 027910 (anterior zero). Por isso, a cláusula 3 passou a usar o próprio critério do item: fração acima de 10%, sem conciliação.
 - **Custo:** a regra também marca posições que parecem reais.
   - 006173 ITR 09/2011 (9,6 mi). É o primeiro ITR, sem posição anterior, e os FRE confirmam depois.
   - 027910 ITR 06/2026 (17,9 mi, 10,6%).
-  - Outras 15 posições, de 12 companhias, ainda não foram lidas.
+  - As outras 18 posições, de 14 companhias, ainda não foram lidas (por exemplo, 022187 DFP 2022 com 391,5 mi contra 38,65 mi na anterior, que parece outro ×10).
 - **Casos reais conferidos que a regra não marca, como deve ser:**
   - 002429 e 006173 ficam fora a partir do segundo documento: a posição anterior concilia.
   - 011312 2013 e 2016: o FRE anterior concilia.
