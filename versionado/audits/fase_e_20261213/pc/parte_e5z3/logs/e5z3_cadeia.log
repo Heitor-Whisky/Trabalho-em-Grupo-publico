@@ -1,0 +1,5 @@
+{"config": "C:\\motor_execucoes\\wt_fase_e2\\versionado\\audits\\fase_e_20261213\\pc\\parte_e5z3\\scripts\\v2_25_pacote_pc_e5z3.json", "declarados": 4, "ok": 4, "falta": 0, "sha256_diferente": 0, "aprovado": true, "sem_sha256_esperado": 4}
+e02_documentos_acoes: saída 0 (1103s)
+e03_instrumentos: saída 0 (5s)
+e05_sucessoes: saída 0 (3s)
+e04_capitalizacao: saída 0 (55s)

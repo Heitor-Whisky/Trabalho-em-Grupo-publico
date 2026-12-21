@@ -1,0 +1,29 @@
+PR 130 (_r27 -> _r28b): células 247 linhas 16
+E5z2 -> E5z3: células 269 linhas 19
+
+### células que mudam da E5z2 para a E5z3 e não mudam no PR 130
+shape: (3, 4)
+| company_id    | finalidade | ano_mes | coluna                            |
+| ---           | ---        | ---     | ---                               |
+| str           | str        | str     | str                               |
+|---------------|------------|---------|-----------------------------------|
+| BR_CVM_024112 | mensal     | 2026-05 | circ_ON,circ_reconstruida_ON,m... |
+| BR_CVM_024112 | mensal     | 2026-06 | circ_ON,circ_reconstruida_ON,m... |
+| BR_CVM_024112 | mensal     | 2026-07 | circ_ON,circ_reconstruida_ON,m... |
+
+### células que o PR 130 muda e não mudam da E5z2 para a E5z3
+shape: (0, 4)
+| company_id | finalidade | ano_mes | coluna |
+| ---        | ---        | ---     | ---    |
+| str        | str        | str     | str    |
+|------------|------------|---------|--------|
+
+### nas linhas do PR 130, colunas em que a E5z3 difere da _r28b
+shape: (2, 4)
+| company_id    | finalidade | ano_mes | coluna                            |
+| ---           | ---        | ---     | ---                               |
+| str           | str        | str     | str                               |
+|---------------|------------|---------|-----------------------------------|
+| BR_CVM_012653 | mensal     | 2014-02 | circ_ON,circ_PN,circ_reconstru... |
+| BR_CVM_012653 | mensal     | 2014-03 | circ_ON,circ_PN,circ_reconstru... |
+[conferir] fim: código 0, pico 0.48 GB (teto 4.0 GB), 1.4 s

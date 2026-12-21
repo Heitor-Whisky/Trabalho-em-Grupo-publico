@@ -1,0 +1,20 @@
+[
+ {
+  "passo": "cadeia",
+  "saida": 0,
+  "segundos": 1169,
+  "pico_gb": 2.79
+ },
+ {
+  "passo": "conferir",
+  "saida": 1,
+  "segundos": 38,
+  "pico_gb": 4.32
+ },
+ {
+  "passo": "linhas",
+  "saida": 0,
+  "segundos": 18,
+  "pico_gb": 3.37
+ }
+]
