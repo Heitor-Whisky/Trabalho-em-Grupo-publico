@@ -679,7 +679,8 @@ def test_e02_c6_com_evento_no_meio_vale_na_referencia(tmp_path, monkeypatch):
 def test_e02_fre_emitidas_com_o_17_3_e_a_distribuicao_do_rad(tmp_path, monkeypatch):
     """fre_emitidas com as duas chaves: a versão do RAD usa o próprio 17.3 (C6: quadro já depois do grupamento, 011258 FRE 3744 v5); a versão cujo total do
     quadro difere da distribuição sai só quando o ITR/DFP mais próximo, sem evento no meio, confirma a distribuição (016993 FRE 2295), e fica quando ele
-    confirma o quadro (011258 FRE 4484, quadro certo e distribuição de antes do grupamento) ou quando não há balanço (prova _r27a do PR 128)."""
+    confirma o quadro (011258 FRE 4484, quadro certo e distribuição de antes do grupamento) ou quando não há balanço (prova _r27a do PR 128). O balanço vale a
+    qualquer distância, levado pelos eventos do razão (016993: o único ITR/DFP vizinho é de 30/06/2012, 670 dias depois do FRE 2295; revisão do PR 128, A1)."""
     D = date.fromisoformat
     S = pl.String
     pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"C6_17_3_DO_RAD": True, "DISTRIBUICAO_NO_RAD": True})
@@ -694,7 +695,7 @@ def test_e02_fre_emitidas_com_o_17_3_e_a_distribuicao_do_rad(tmp_path, monkeypat
     ruim = lambda c_, d_, en_, tot_, ti_: {"company_id": c_, "ano_fre": "2010", "ID_Documento": d_, "Versao": "1", "entrega": en_, "Quantidade_Total_Acoes": tot_,
                                           "total_implicito": ti_, "dif_log_distribuicao": math.log(tot_ / ti_)}
     itr = pl.DataFrame({"company_id": ["016993", "016993", "011258", "011258"], "tipo_doc": ["ITR"] * 4, "doc_id": ["i1", "i1", "i2", "i2"], "versao": [1] * 4,
-                        "data_ref": [D("2010-09-30")] * 2 + [D("2011-03-31")] * 2, "especie": ["ON", "PN", "ON", "PN"],
+                        "data_ref": [D("2012-06-30")] * 2 + [D("2011-03-31")] * 2, "especie": ["ON", "PN", "ON", "PN"],
                         "emitidas": [350832.0, 36596538.0, 88695913.0, 21002999.0]})
     pac._RAD_CACHE.update({"r": (fre_rad, None, reg0, None), "autorizados": [], "itr": (itr, None),
                            "dsd": [{"company_id": "011258", "doc_id": "3744", "versao": 5, "aprov_ev": D("2010-12-03"), "ON_a": 886959131950.0, "PN_a": 210029997060.0,

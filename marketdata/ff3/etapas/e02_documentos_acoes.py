@@ -596,40 +596,56 @@ def _itr_completo(E):
 
 
 def _distribuicao_confirmada(itr_docs):
-    """marketdata (prova _r27a do PR 128, chave DISTRIBUICAO_NO_RAD): a versão do FRE do RAD cujo total do quadro 17.1 difere do total implícito na distribuição
-    de capital do próprio FRE (|ln| > 2) só sai quando o ITR/DFP da companhia mais próximo da entrega do FRE (referência a até 400 dias, sem evento de ações da
-    companhia entre a entrega e a referência) confirma a distribuição: o total de ações dele bate com o total implícito a 5% e não com o do quadro. Sem esse
-    balanço, ou com o balanço do lado do quadro, a versão fica. Sem a confirmação, o teste tirava 393 versões e piorava 189 linhas (011258: quadro certo,
-    distribuição de antes do grupamento). Devolve o conjunto (company_id, id_rad, versao) que sai e deixa em _RAD_CACHE["ruins"] só os que saem."""
+    """marketdata (prova _r27a do PR 128 e revisão, chave DISTRIBUICAO_NO_RAD): a versão do FRE do RAD cujo total do quadro 17.1 difere do total implícito na
+    distribuição de capital do próprio FRE (|ln| > 2) só sai quando um balanço da companhia confirma a distribuição. Os balanços são o ITR/DFP mais próximo
+    antes e o mais próximo depois da entrega do FRE (pela referência, a qualquer distância), cada espécie levada até a entrega pelos eventos do razão. Sai
+    quando um deles bate com o total implícito a 5% e nenhum bate com o total do quadro a 5%; senão a versão fica, com a causa no registro do RAD. Sem a
+    confirmação, o teste tirava 393 versões e piorava 189 linhas (011258: quadro certo, distribuição de antes do grupamento). Devolve o conjunto
+    (company_id, id_rad, versao) que sai e deixa em _RAD_CACHE["ruins"] só os que saem."""
+    import bisect
     cand = _RAD_CACHE.get("ruins") or []
     if not cand:
         return set()
-    tot_itr = (itr_docs.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]), pl.col("emitidas").is_not_null())
-               .group_by("company_id", "tipo_doc", "doc_id", "versao", "data_ref").agg(pl.col("emitidas").sum().alias("t")).filter(pl.col("t") > 0))
-    por_cia = {}
-    for r_ in tot_itr.iter_rows(named=True):
-        por_cia.setdefault(r_["company_id"], []).append((r_["data_ref"], r_["t"]))
-    evs = {}
-    for (cid, _esp), lst in (_EV_D225 or {}).items():
-        evs.setdefault(cid, []).extend(dx for dx, rz in lst if rz and abs(math.log(rz)) > 0.005)
+    cum = {}
+    for (cid, esp), lst in (_EV_D225 or {}).items():
+        ds, acc, cs = [], 0.0, []
+        for dx, rz in sorted(lst):
+            if rz and rz > 0:
+                acc += math.log(rz)
+                ds.append(dx)
+                cs.append(acc)
+        cum[(cid, esp)] = (ds, cs)
+
+    def c_em(cid, esp, d):
+        ds, cs = cum.get((cid, esp), ([], []))
+        k = bisect.bisect_right(ds, d)
+        return cs[k - 1] if k else 0.0
+    docs = {}
+    for r_ in itr_docs.filter(pl.col("tipo_doc").is_in(["ITR", "DFP"]), pl.col("emitidas").is_not_null(), pl.col("emitidas") >= 0).iter_rows(named=True):
+        docs.setdefault(r_["company_id"], {}).setdefault((r_["data_ref"], r_["tipo_doc"], str(r_["doc_id"]), r_["versao"]), []).append((r_["especie"], r_["emitidas"]))
     sai, fica = set(), []
     for c_ in cand:
-        en = c_["entrega"]
-        viz = [(abs((d - en).days), d, t) for d, t in por_cia.get(c_["company_id"], []) if abs((d - en).days) <= 400
-               and not any(min(d, en) < dx <= max(d, en) for dx in evs.get(c_["company_id"], []))]
-        if viz:
-            _, d, t = min(viz, key=lambda z: (z[0], z[1]))
-            if abs(math.log(t / c_["total_implicito"])) <= 0.05 and abs(math.log(t / c_["Quantidade_Total_Acoes"])) > 0.05:
-                sai.add((c_["company_id"], str(c_["ID_Documento"]), int(c_["Versao"])))
-                c_["confirmado_por_balanco"] = d
-                continue
-        fica.append(c_)
+        cid, en = c_["company_id"], c_["entrega"]
+        lados = [sorted((k for k in docs.get(cid, {}) if (k[0] <= en) == antes), key=lambda k: (abs((k[0] - en).days), k[1:]))[:1] for antes in (True, False)]
+        totais = []
+        for k in sum(lados, []):
+            t = sum(q * math.exp(c_em(cid, e_, en) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k])
+            if t > 0:
+                totais.append((k, t))
+        conf_d = [k for k, t in totais if abs(math.log(t / c_["total_implicito"])) <= 0.05]
+        conf_q = [k for k, t in totais if abs(math.log(t / c_["Quantidade_Total_Acoes"])) <= 0.05]
+        if conf_d and not conf_q:
+            sai.add((cid, str(c_["ID_Documento"]), int(c_["Versao"])))
+            c_["confirmado_por_balanco"] = f"{conf_d[0][1]} {conf_d[0][2]} de {conf_d[0][0]}"
+        else:
+            c_["causa_mantido"] = "balanço confirma o quadro" if conf_q else ("nenhum balanço confirma a distribuição" if totais else "sem balanço da companhia")
+            fica.append(c_)
     _RAD_CACHE["ruins"] = [c_ for c_ in cand if (c_["company_id"], str(c_["ID_Documento"]), int(c_["Versao"])) in sai]
     fre_rad, itr_rad, reg0, tes_rad = _RAD_CACHE["r"]
-    reg = [{"id_rad": str(c_["ID_Documento"]), "decisao": f"fora: total do capital incompatível com a distribuição de capital do próprio FRE (|ln| > 2), distribuição "
-            f"confirmada pelo ITR/DFP de {c_['confirmado_por_balanco']}"} for c_ in _RAD_CACHE["ruins"]]
-    reg += [{"id_rad": str(c_["ID_Documento"]), "decisao": "mantido: total do capital incompatível com a distribuição de capital do próprio FRE, sem ITR/DFP que "
-             "confirme a distribuição"} for c_ in fica]
+    reg = [{"id_rad": str(c_["ID_Documento"]), "decisao": "fora: total do capital incompatível com a distribuição de capital do próprio FRE (|ln| > 2), distribuição "
+            f"confirmada pelo {c_['confirmado_por_balanco']}"} for c_ in _RAD_CACHE["ruins"]]
+    reg += [{"id_rad": str(c_["ID_Documento"]), "decisao": "mantido: total do capital incompatível com a distribuição de capital do próprio FRE; "
+             f"{c_['causa_mantido']}"} for c_ in fica]
     k_ = pl.DataFrame(sorted(sai), schema={"company_id": pl.String, "doc_id": pl.String, "versao": pl.Int64}, orient="row")
     fre_rad = fre_rad.join(k_, on=["company_id", "doc_id", "versao"], how="anti")
     _RAD_CACHE["r"] = (fre_rad, itr_rad, pl.concat([reg0, pl.DataFrame(reg, schema=reg0.schema)]), tes_rad)
