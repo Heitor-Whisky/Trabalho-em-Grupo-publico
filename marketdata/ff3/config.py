@@ -53,7 +53,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # da data ex quando outro evento da espécie fica no meio); teste da distribuição de capital também nas versões do RAD, quando um balanço confirma a distribuição;
           # FRE com quadro 17.1 desatualizado
           # pelo próprio 17.3 não julga os vizinhos na triagem
-          "C6_17_3_DO_RAD": bool, "DISTRIBUICAO_NO_RAD": bool, "VIZINHO_COM_QUADRO_DESATUALIZADO": bool}
+          "C6_17_3_DO_RAD": bool, "DISTRIBUICAO_NO_RAD": bool, "VIZINHO_COM_QUADRO_DESATUALIZADO": bool,
+          # marketdata (leitura da 012653 03/2014, revisão do PR 128), e02: as versões do FRE baixadas no ENET (v1 da D39, intermediárias da D48) usam na C5/C6 o
+          # 17.3 da última versão do mesmo FRE (dados abertos), só com os eventos aprovados até a entrega delas
+          "VERSOES_ENET_COM_17_3_DA_ULTIMA": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
