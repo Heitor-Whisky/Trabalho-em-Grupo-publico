@@ -207,6 +207,40 @@ def razao_movimento_sem_documento(especies):
     return max(depois / antes, antes / depois)
 
 
+DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave TESOURARIA_DA_SERIE_DAS_EMITIDAS
+
+
+def tesouraria_da_serie_das_emitidas(em, esp, anc, ta, emit_docs, tes_docs, a, d):
+    """fase E, E5ac (chave TESOURARIA_DA_SERIE_DAS_EMITIDAS; cartão do pesquisador de 21/12/2026 23:48 UTC, "Corrigir, com a data da prova"): a linha tira as emitidas do
+    documento mais recente (anc) e a tesouraria de outro (ta). Se um mostra ações novas que nasceram em tesouraria, ou ações em tesouraria já canceladas, e o outro ainda
+    não, a circulação sai errada (011312: 644 mi de ON a mais; 006173: o cancelamento é descontado duas vezes). A prova é a posição de tesouraria seguinte: ela muda,
+    a 10%, a mesma quantidade em que as emitidas de anc diferem das emitidas do próprio documento de ta (diferença acima de 1%). Aumento de capital comum não mexe na
+    tesouraria e não passa. Tudo é comparado na base de d, só com os eventos de ações; linha com evento ainda não comprovado em a, ou com conversão no meio, não é julgada.
+    emit_docs: documentos de emitidas da espécie (o de ta vale se publicado e no estado de a); tes_docs: posições que podem provar (sem as que estão para leitura).
+    Devolve a posição seguinte, que passa a valer na linha, ou None."""
+    if anc["doc_id"] == ta["doc_id"] or anc.get("capa_liquida") or not anc["q"] or ta["q"] is None:
+        return None
+
+    def levar(q_, ref_, prova=None):
+        st_, inf_ = MQ.projetar(em, esp, q_, ref_, d, a, "tes", None, prova=prova)
+        return None if inf_["indeterminado"] or inf_["n_conversoes"] else sum(st_.values())
+    proprio = escolher([x for x in emit_docs if x["doc_id"] == ta["doc_id"] and x["q"] and not x.get("capa_liquida")], a, d)
+    if proprio is None:
+        return None
+    e_, p_, t_ = levar(anc["q"], anc["ref"]), levar(proprio["q"], proprio["ref"]), levar(ta["q"], ta["ref"])
+    if None in (e_, p_, t_) or e_ != levar(anc["q"], anc["ref"], a) or t_ != levar(ta["q"], ta["ref"], a):
+        return None
+    dif_ = e_ - p_
+    if abs(dif_) <= DELTA_MIN_SERIE * p_:
+        return None
+    r0_ = ta.get("ref_sel", ta["ref"])
+    seg_ = min((x for x in tes_docs if x["q"] is not None and x.get("estado_ate") is None and x["doc_id"] != ta["doc_id"]
+                and 0 < (x.get("ref_sel", x["ref"]) - r0_).days <= DIAS_SEGUINTE_SERIE),
+               key=lambda x: (x.get("ref_sel", x["ref"]), x["pub"], 0 if x.get("tipo") in ("ITR", "DFP") else 1, str(x["doc_id"])), default=None)
+    s_ = levar(seg_["q"], seg_["ref"]) if seg_ is not None else None
+    return seg_ if s_ is not None and abs((s_ - t_) / dif_ - 1) <= FOLGA_SERIE else None
+
+
 def marcas_fre_posterior(des_p, conf_p, sop, a, anc_all, docs, soc=None):
     """revisão do PR 117 (N4) e do PR 121 (B1, B2): marcas de prova e de confirmação posterior de uma linha (data de informação a).
     des_p: [(entrega, data da prova, doc_id, data_ref)] dos FRE desmentidos da companhia; conf_p: [(entrega, data da confirmação, doc_id)] dos confirmados depois;
@@ -1084,6 +1118,10 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                 row["tesouraria_do_itr_da_mesma_data_ON"] = row["tesouraria_do_itr_da_mesma_data_PN"] = False
                 row["tesouraria_data_prova_ON"] = row["tesouraria_data_prova_PN"] = None
                 row["tesouraria_prova_posterior_ON"] = row["tesouraria_prova_posterior_PN"] = False
+            if _cm0.TESOURARIA_DA_SERIE_DAS_EMITIDAS:
+                row["tesouraria_da_serie_das_emitidas_ON"] = row["tesouraria_da_serie_das_emitidas_PN"] = False
+                row["tesouraria_defasada_doc_ON"] = row["tesouraria_defasada_doc_PN"] = None
+                row["tesouraria_defasada_q_ON"] = row["tesouraria_defasada_q_PN"] = None
             Q, TES, INFO, ANC, QR = {}, {}, {}, {}, {}
             ANC_ALL = {}                                   # N4 (revisão do PR 121, B1): âncora que a seleção escolheria com os FRE que só a principal tira, por espécie
             SO_ATUAL = set()
@@ -1239,6 +1277,19 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                 row[f"tesouraria_do_itr_da_mesma_data_{esp}"] = True
                         if c_ is not None:
                             INFO[esp]["indeterminado"] = True
+                    prova_t_ = a
+                    if _cm0.TESOURARIA_DA_SERIE_DAS_EMITIDAS:
+                        # a última passada decide: os campos voltam ao padrão antes de cada uma
+                        row[f"tesouraria_da_serie_das_emitidas_{esp}"], row[f"tesouraria_defasada_doc_{esp}"], row[f"tesouraria_defasada_q_{esp}"] = False, None, None
+                        if ta is not None and anc["tipo"] != "SUCESSAO" and row.get(f"tesouraria_para_leitura_{esp}") is None:
+                            seg_ = tesouraria_da_serie_das_emitidas(em, esp, anc, ta, docs, [x_ for x_ in tdocs if not (x_.get("estado") or "").startswith("indeterminada_")
+                                and (ent, esp, str(x_["doc_id"]), x_.get("ref_doc")) not in LEIT_T and (ent, esp, str(x_["doc_id"]), x_.get("ref_doc")) not in SEM_DATA_T], a, d)
+                            if seg_ is not None:
+                                row[f"tesouraria_da_serie_das_emitidas_{esp}"] = True
+                                row[f"tesouraria_defasada_doc_{esp}"], row[f"tesouraria_defasada_q_{esp}"] = str(ta["doc_id"]), ta["q"]
+                                dp_ = max(x_ for x_ in (seg_["pub"], seg_.get("pub_versao"), row.get(f"tesouraria_data_prova_{esp}")) if x_ is not None)
+                                row[f"tesouraria_data_prova_{esp}"], row[f"tesouraria_prova_posterior_{esp}"] = dp_, a < dp_
+                                ta, prova_t_ = seg_, None
                     if anc["tipo"] == "SUCESSAO":
                         TES[esp] = {c: 0.0 for c in Q[esp]}
                         ta = None
@@ -1246,7 +1297,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         TES[esp] = None
                     else:
                         if ta["doc_id"] == anc["doc_id"] or True:
-                            sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=a)
+                            sts, infot = MQ.projetar(em, esp, ta["q"], ta["ref"], d, a, "tes", transf_t, prova=prova_t_)
                             TES[esp] = sts
                             row[f"n_mov_nao_comprovados_{esp}"] = row.get(f"n_mov_nao_comprovados_{esp}", 0) + len(infot["nao_comprovados"])
                             for (t, tipo, cdest, qty) in infot["saidas"]:

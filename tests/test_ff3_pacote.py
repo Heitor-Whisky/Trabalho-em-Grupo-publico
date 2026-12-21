@@ -873,6 +873,50 @@ def test_e04_marcas_fre_posterior(tmp_path, monkeypatch):
     r3 = e04.marcas_fre_posterior([], [(D("2023-09-15"), D("2023-11-07"), "f9")], None, D("2023-09-30"), set(), {"f9"}, soc2)
     assert (r3["fre_data_informacao_posterior"], r3["fre_data_confirmacao"]) == (D("2023-11-07"), D("2023-11-07"))
 
+def test_e04_tesouraria_da_serie_das_emitidas(tmp_path, monkeypatch):
+    """Chave TESOURARIA_DA_SERIE_DAS_EMITIDAS (E5ac): a posição seguinte só entra quando muda a mesma quantidade em que as emitidas da linha diferem das do documento da
+    tesouraria. Números da 011312 (ações novas em tesouraria) e de um cancelamento, com e sem evento de ações no meio."""
+    _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"TESOURARIA_DA_SERIE_DAS_EMITIDAS": True})
+    e04 = _modulo("e04_pacote", (PASTA / "etapas" / "e04_capitalizacao.py").read_text("utf8"), PASTA / "etapas" / "e04_capitalizacao.py")
+    D = date.fromisoformat
+
+    def doc(id_, ref, pub, q, **k):
+        return {"doc_id": id_, "ref": D(ref), "ref_sel": D(ref), "pub": D(pub), "q": q, "tipo": "ITR", "versao": 1, "descartado": False, **k}
+
+    def regra(anc, ta, emit, tes, eventos=(), a="2021-05-31", conv=()):
+        em = e04.MQ.Empresa(list(eventos), [], list(conv), [], [])
+        r = e04.tesouraria_da_serie_das_emitidas(em, "ON", anc, ta, emit, [ta, *tes], D(a), D("2021-05-28"))
+        return r["doc_id"] if r is not None else None
+    itr1, fre = doc("itr1", "2021-03-31", "2021-05-12", 5796.478e6), doc("fre", "2021-05-28", "2021-05-28", 6440.497e6)
+    t1, t2 = doc("itr1", "2021-03-31", "2021-05-12", 0.03e6), doc("itr2", "2021-06-30", "2021-08-11", 644.02e6)
+    assert regra(fre, t1, [itr1, fre], [t2]) == "itr2"
+    # aumento de capital comum: a tesouraria não se move; ou move outra quantidade
+    assert regra(fre, t1, [itr1, fre], [dict(t2, q=0.03e6)]) is None
+    assert regra(fre, t1, [itr1, fre], [dict(t2, q=500e6)]) is None
+    # vale a primeira posição seguinte, e não outra adiante que coincida; nem posição a mais de 400 dias, nem estado que deixou de valer
+    assert regra(fre, t1, [itr1, fre], [dict(t2, doc_id="itr2", q=0.03e6), doc("itr3", "2021-09-30", "2021-11-10", 644.02e6)]) is None
+    assert regra(fre, t1, [itr1, fre], [doc("dfp", "2022-12-31", "2023-03-30", 644.02e6)]) is None
+    assert regra(fre, t1, [itr1, fre], [dict(t2, estado_ate=D("2021-09-01"))]) is None
+    # mesmo documento, ou documento da tesouraria sem emitidas: não há o que comparar
+    assert regra(itr1, t1, [itr1, fre], [t2]) is None
+    assert regra(fre, t1, [fre], [t2]) is None
+    # cancelamento: o FRE já tirou as ações das emitidas, e o ITR ainda as mostra em tesouraria
+    e0, f0 = doc("i", "2021-03-31", "2021-05-12", 1000e6), doc("f", "2021-05-28", "2021-05-28", 900e6)
+    ti, tj = doc("i", "2021-03-31", "2021-05-12", 100e6), doc("j", "2021-06-30", "2021-08-11", 0.0)
+    assert regra(f0, ti, [e0, f0], [tj]) == "j"
+    # diferença de até 1% não é julgada
+    assert regra(dict(f0, q=992e6), dict(ti, q=8e6), [e0, f0], [tj]) is None
+    # grupamento de 10 para 1 depois da data da linha: a posição seguinte volta à base da linha
+    grup = [(D("2021-06-15"), "ON", 0.1, D("2021-06-10"))]
+    assert regra(fre, t1, [itr1, fre], [dict(t2, q=64.402e6)], grup) == "itr2"
+    assert regra(fre, t1, [itr1, fre], [t2], grup) is None
+    # evento entre a tesouraria e a linha ainda não comprovado em a: não julga
+    tarde = [(D("2021-04-15"), "ON", 0.1, D("2021-07-10"))]
+    assert regra(dict(fre, q=644.0497e6), t1, [itr1, fre], [dict(t2, q=64.402e6)], tarde) is None
+    # conversão entre espécies no meio: não julga
+    assert regra(fre, t1, [itr1, fre], [t2], conv=[(D("2021-06-10"), "PN", "ON", 1.0, None, None)]) is None
+
+
 def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     """Cartão de 20/12/2026 ("Fora se o seguinte desmente"): o FRE que muda a quantidade e não é repetido pelo primeiro ITR/DFP entregue até 200 dias depois,
     que repete a antiga, fica fora com a data da prova; os outros casos não mudam."""
