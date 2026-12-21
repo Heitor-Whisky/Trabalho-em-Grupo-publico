@@ -711,6 +711,35 @@ def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
         assert pac._distribuicao_confirmada(itr) == sai
 
 
+def test_distribuicao_rad_data_da_prova(tmp_path, monkeypatch):
+    """Revisão do PR 128 (M1): a versão do RAD que sai pela distribuição grava o balanço que a confirma e a data da prova (entrega dele); no e04 da contemporânea,
+    a linha entre a entrega do FRE e a da prova cuja seleção da âncora escolheria a versão tirada leva a data da prova."""
+    D = date.fromisoformat
+    S = pl.String
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"DISTRIBUICAO_NO_RAD": True})
+    pac._EV_D225 = {}
+    fre_rad = pl.DataFrame({"company_id": ["030000"] * 2, "especie": ["ON", "PN"], "doc_id": ["f1"] * 2, "versao": [1, 1]},
+                           schema={"company_id": S, "especie": S, "doc_id": S, "versao": pl.Int64})
+    itr = pl.DataFrame({"company_id": ["030000"] * 2, "tipo_doc": ["ITR"] * 2, "doc_id": ["i2"] * 2, "versao": [1, 1], "data_ref": [D("2016-06-30")] * 2,
+                        "data_pub": [D("2016-08-12")] * 2, "especie": ["ON", "PN"], "emitidas": [100e6, 26e6]})
+    pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "dsd": [],
+                           "ruins": [{"company_id": "030000", "ano_fre": "2016", "ID_Documento": "f1", "Versao": "1", "entrega": D("2016-05-31"),
+                                      "Quantidade_Total_Acoes": 2.52e6, "total_implicito": 126e6, "dif_log_distribuicao": -3.9, "ON": 2e6, "PN": 0.52e6}]})
+    assert pac._distribuicao_confirmada(itr) == {("030000", "f1", 1)}
+    t = pac._tabela_distribuicao_rad()
+    assert t.select("doc_id", "data_pub", "prova_tipo", "prova_doc_id", "prova_data_ref", "data_prova", "ON").row(0) == (
+        "f1", D("2016-05-31"), "ITR", "i2", D("2016-06-30"), D("2016-08-12"), 2e6)
+    assert "confirmada pelo ITR i2" in pac._RAD_CACHE["r"][2]["decisao"][0]
+    e04 = _modulo("e04_pacote", (PASTA / "etapas" / "e04_capitalizacao.py").read_text("utf8"), PASTA / "etapas" / "e04_capitalizacao.py")
+    ext = [{"doc_id": "f1", "versao": 1, "tipo": "FRE", "ref": D("2016-05-31"), "pub": D("2016-05-31"), "descartado": False, "_prova": D("2016-08-12")}]
+    docs = [{"doc_id": "i1", "versao": 1, "tipo": "ITR", "ref": D("2016-03-31"), "pub": D("2016-05-10"), "descartado": False}]
+    assert e04.prova_distribuicao_rad(ext, docs, D("2016-06-30"), D("2016-06-30")) == D("2016-08-12")      # o FRE de 31/05 seria a âncora
+    assert e04.prova_distribuicao_rad(ext, docs, D("2016-08-31"), D("2016-08-31")) is None                # a prova já foi entregue
+    assert e04.prova_distribuicao_rad(ext, docs, D("2016-05-15"), D("2016-05-15")) is None                # o FRE ainda não foi entregue
+    perto = docs + [{"doc_id": "i9", "versao": 1, "tipo": "ITR", "ref": D("2016-06-30"), "pub": D("2016-07-20"), "descartado": False}]
+    assert e04.prova_distribuicao_rad(ext, perto, D("2016-07-31"), D("2016-07-31")) is None               # a seleção escolhe outro documento
+
+
 def test_e02_fre_emitidas_com_o_17_3_e_a_distribuicao_do_rad(tmp_path, monkeypatch):
     """fre_emitidas com as duas chaves: a versão do RAD usa o próprio 17.3 (C6: quadro já depois do grupamento, 011258 FRE 3744 v5); a versão cujo total do
     quadro difere da distribuição sai só quando o ITR/DFP mais próximo, sem evento no meio, confirma a distribuição (016993 FRE 2295), e fica quando ele
