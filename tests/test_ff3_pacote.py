@@ -690,6 +690,27 @@ def test_e02_fre_com_quadro_desatualizado_nao_julga_o_vizinho(tmp_path, monkeypa
     assert pac.triagem(emit, ev)["descartado_por_inconsistencia"].to_list() == [True, False]
 
 
+def test_e02_distribuicao_quadro_adiantado_fica(tmp_path, monkeypatch):
+    """Revisão do PR 128 (B2; 010960 FRE 57136): o quadro (2.529.419) já está na base do grupamento 0,02 com data ex em 01/06/2016, um dia depois da
+    entrega, e a distribuição é a de antes (126,5 mi); o balanço levado até depois da data ex bate com o quadro, e a versão fica."""
+    D = date.fromisoformat
+    S = pl.String
+    pac = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"DISTRIBUICAO_NO_RAD": True})
+    fre_rad = pl.DataFrame({"company_id": ["010960"] * 2, "especie": ["ON", "PN"], "doc_id": ["57136"] * 2, "versao": [1, 1]},
+                           schema={"company_id": S, "especie": S, "doc_id": S, "versao": pl.Int64})
+    itr = pl.DataFrame({"company_id": ["010960"] * 2, "tipo_doc": ["ITR"] * 2, "doc_id": ["i"] * 2, "versao": [1, 1], "data_ref": [D("2016-03-31")] * 2,
+                        "especie": ["ON", "PN"], "emitidas": [94450200.0, 32020750.0]})
+    pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "dsd": [],
+                           "ruins": [{"company_id": "010960", "ano_fre": "2016", "ID_Documento": "57136", "Versao": "1", "entrega": D("2016-05-31"),
+                                      "Quantidade_Total_Acoes": 2529419.0, "total_implicito": 126471030.0, "dif_log_distribuicao": -3.9}]})
+    for evs, sai in (({}, {("010960", "57136", 1)}), ({("010960", e_): [(D("2016-06-01"), 0.02)] for e_ in ("ON", "PN")}, set())):
+        pac._EV_D225 = evs
+        pac._RAD_CACHE["r"] = (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None)
+        pac._RAD_CACHE["ruins"] = [dict(pac._RAD_CACHE["ruins"][0])] if pac._RAD_CACHE["ruins"] else [{"company_id": "010960", "ano_fre": "2016", "ID_Documento": "57136",
+                                   "Versao": "1", "entrega": D("2016-05-31"), "Quantidade_Total_Acoes": 2529419.0, "total_implicito": 126471030.0, "dif_log_distribuicao": -3.9}]
+        assert pac._distribuicao_confirmada(itr) == sai
+
+
 def test_e02_fre_emitidas_com_o_17_3_e_a_distribuicao_do_rad(tmp_path, monkeypatch):
     """fre_emitidas com as duas chaves: a versão do RAD usa o próprio 17.3 (C6: quadro já depois do grupamento, 011258 FRE 3744 v5); a versão cujo total do
     quadro difere da distribuição sai só quando o ITR/DFP mais próximo, sem evento no meio, confirma a distribuição (016993 FRE 2295), e fica quando ele

@@ -670,6 +670,16 @@ def _distribuicao_confirmada(itr_docs):
             t = sum(q * math.exp(c_em(cid, e_, en) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k])
             if t > 0:
                 totais.append((k, t))
+        # revisão do PR 128 (B2; 016101 FRE 149426, 010960 FRE 57136): sem 17.3 (formato novo) ou sem o evento nele, o quadro pode já estar na base de um
+        # evento com data ex até 120 dias depois da entrega (entregue entre a aprovação e a data ex): o balanço levado até depois dessa data ex bate com o quadro
+        # e a distribuição é a de antes; a versão fica, e a C6/D35/ANTECIPADO_PELA_QUANTIDADE a levam à base certa
+        exs_ = sorted({dx for (c2, _e2), (ds, _cs) in cum.items() if c2 == cid for dx in ds if en < dx <= en + __import__("datetime").timedelta(days=120)})
+        adiantado = any(lado(sum(q * math.exp(c_em(cid, e_, dx) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k]), c_["total_implicito"], tq)[1]
+                        for k, _t in totais for dx in exs_)
+        if adiantado:
+            c_["causa_mantido"] = "quadro já depois de evento ainda não ex"
+            fica.append(c_)
+            continue
         lados_ = [(k, lado(t, c_["total_implicito"], tq)) for k, t in totais]
         conf_d = [k for k, (d_, q_) in lados_ if d_]
         conf_q = [k for k, (d_, q_) in lados_ if q_]
