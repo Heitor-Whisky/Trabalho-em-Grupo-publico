@@ -1,0 +1,241 @@
+
+## BR_CVM_011258
+shape: (2, 6)
+| classe | data_ex    | label      | razao  | fontes | data_aprovacao |
+| ---    | ---        | ---        | ---    | ---    | ---            |
+| str    | date       | str        | f64    | str    | date           |
+|--------|------------|------------|--------|--------|----------------|
+| ON     | 2011-01-24 | GRUPAMENTO | 0.0001 | FRE    | 2010-12-03     |
+| PNA    | 2011-01-24 | GRUPAMENTO | 0.0001 | FRE    | 2010-12-03     |
+shape: (12, 10)
+| tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas_no_documento | emitidas    | base_do_documento                | data_ref_efetiva | fator_para_base_anterior |
+| ---      | ---    | ---    | ---        | ---        | ---                   | ---         | ---                              | ---              | ---                      |
+| str      | str    | i64    | date       | date       | f64                   | f64         | str                              | date             | f64                      |
+|----------|--------|--------|------------|------------|-----------------------|-------------|----------------------------------|------------------|--------------------------|
+| FRE      | 3744   | 5      | 2010-12-09 | 2010-12-09 | 8.8695913e7           | 8.8696e11   | pos_evento_antecipado_confirmado | 2011-01-23       | 0.0001                   |
+| FRE      | 4484   | 6      | 2011-01-28 | 2011-01-28 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-01-28       | null                     |
+| FRE      | 4704   | 7      | 2011-02-10 | 2011-02-10 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-02-10       | null                     |
+| FRE      | 6423   | 8      | 2011-04-08 | 2011-04-08 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-04-08       | null                     |
+| FRE      | 7826   | 1      | 2011-05-13 | 2011-05-13 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-05-13       | null                     |
+| FRE      | 9841   | 4      | 2011-06-27 | 2011-06-27 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-06-27       | null                     |
+| FRE      | 10107  | 5      | 2011-07-12 | 2011-07-12 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-07-12       | null                     |
+| FRE      | 11246  | 7      | 2011-08-16 | 2011-08-16 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-08-16       | null                     |
+| FRE      | 11880  | 8      | 2011-09-30 | 2011-09-30 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-09-30       | null                     |
+| FRE      | 11953  | 9      | 2011-10-06 | 2011-10-06 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-10-06       | null                     |
+| FRE      | 13155  | 11     | 2011-11-29 | 2011-11-29 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-11-29       | null                     |
+| FRE      | 13284  | 13     | 2011-12-12 | 2011-12-12 | 8.8695913e7           | 8.8695913e7 | sem_evento_no_intervalo          | 2011-12-12       | null                     |
+
+## BR_CVM_021091
+shape: (1, 6)
+| classe | data_ex    | label       | razao | fontes | data_aprovacao |
+| ---    | ---        | ---         | ---   | ---    | ---            |
+| str    | date       | str         | f64   | str    | date           |
+|--------|------------|-------------|-------|--------|----------------|
+| ON     | 2022-12-21 | BONIFICACAO | 1.1   | FRE    | 2022-12-15     |
+shape: (45, 10)
+| tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas_no_documento | emitidas     | base_do_documento                     | data_ref_efetiva | fator_para_base_anterior |
+| ---      | ---    | ---    | ---        | ---        | ---                   | ---          | ---                                   | ---              | ---                      |
+| str      | str    | i64    | date       | date       | f64                   | f64          | str                                   | date             | f64                      |
+|----------|--------|--------|------------|------------|-----------------------|--------------|---------------------------------------|------------------|--------------------------|
+| FRE      | 94065  | 2      | 2020-06-16 | 2020-06-16 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2020-06-16       | null                     |
+| ITR      | 95150  | 1      | 2020-06-30 | 2020-07-29 | 6.91785e8             | 6.91785e8    | sem_evento_no_intervalo               | 2020-06-30       | null                     |
+| FRE      | 94815  | 5      | 2020-07-17 | 2020-07-17 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2020-07-17       | null                     |
+| FRE      | 96567  | 7      | 2020-08-27 | 2020-08-27 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2020-08-27       | null                     |
+| FRE      | 96903  | 8      | 2020-09-08 | 2020-09-08 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2020-09-08       | null                     |
+| ITR      | 97983  | 1      | 2020-09-30 | 2020-11-03 | 6.91785e8             | 6.91785e8    | sem_evento_no_intervalo               | 2020-09-30       | null                     |
+| FRE      | 98205  | 9      | 2020-11-10 | 2020-11-10 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2020-11-10       | null                     |
+| DFP      | 100004 | 1      | 2020-12-31 | 2021-02-08 | 6.91785e8             | 6.91785e8    | sem_evento_no_intervalo               | 2020-12-31       | null                     |
+| FRE      | 99562  | 10     | 2021-01-13 | 2021-01-13 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2021-01-13       | null                     |
+| FRE      | 100822 | 11     | 2021-03-10 | 2021-03-10 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2021-03-10       | null                     |
+| ITR      | 103186 | 1      | 2021-03-31 | 2021-04-29 | 6.91785e8             | 6.91785e8    | sem_evento_no_intervalo               | 2021-03-31       | null                     |
+| FRE      | 104593 | 13     | 2021-05-19 | 2021-05-19 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2021-05-19       | null                     |
+| FRE      | 105623 | 1      | 2021-05-31 | 2021-05-31 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2021-05-31       | null                     |
+| ITR      | 106768 | 1      | 2021-06-30 | 2021-07-28 | 6.91785e8             | 6.91785e8    | sem_evento_no_intervalo               | 2021-06-30       | null                     |
+| FRE      | 106382 | 3      | 2021-07-08 | 2021-07-08 | 6.91784501e8          | 6.91784501e8 | sem_evento_no_intervalo               | 2021-07-08       | null                     |
+| ITR      | 109262 | 1      | 2021-09-30 | 2021-10-27 | 6.91785e8             | 6.91785e8    | sem_evento_no_intervalo               | 2021-09-30       | null                     |
+| FRE      | 110964 | 7      | 2021-12-24 | 2021-12-24 | 7.60962951e8          | 7.60962951e8 | sem_evento_no_intervalo               | 2021-12-24       | null                     |
+| DFP      | 111679 | 1      | 2021-12-31 | 2022-02-09 | 7.60963e8             | 7.60963e8    | sem_evento_no_intervalo               | 2021-12-31       | null                     |
+| FRE      | 111108 | 8      | 2022-01-05 | 2022-01-05 | 7.60962951e8          | 7.60962951e8 | sem_evento_no_intervalo               | 2022-01-05       | null                     |
+| FRE      | 111566 | 9      | 2022-02-04 | 2022-02-04 | 7.60962951e8          | 7.60962951e8 | sem_evento_no_intervalo               | 2022-02-04       | null                     |
+| FRE      | 113032 | 10     | 2022-03-25 | 2022-03-25 | 7.60962951e8          | 7.60962951e8 | sem_evento_no_intervalo               | 2022-03-25       | null                     |
+| ITR      | 113993 | 1      | 2022-03-31 | 2022-04-27 | 7.60963e8             | 7.60963e8    | sem_evento_no_intervalo               | 2022-03-31       | null                     |
+| FRE      | 113505 | 11     | 2022-04-04 | 2022-04-04 | 7.60962951e8          | 7.60962951e8 | sem_evento_no_intervalo               | 2022-04-04       | null                     |
+| FRE      | 115636 | 14     | 2022-05-23 | 2022-05-23 | 7.60962951e8          | 7.60962951e8 | sem_evento_no_intervalo               | 2022-05-23       | null                     |
+| FRE      | 116401 | 1      | 2022-05-31 | 2022-05-31 | 7.60962951e8          | 7.60962951e8 | sem_evento_no_intervalo               | 2022-05-31       | null                     |
+| FRE      | 117121 | 2      | 2022-06-23 | 2022-06-23 | 7.60962951e8          | 7.60962951e8 | sem_evento_no_intervalo               | 2022-06-23       | null                     |
+| ITR      | 118744 | 1      | 2022-06-30 | 2022-07-27 | 7.60963e8             | 7.60963e8    | sem_evento_no_intervalo               | 2022-06-30       | null                     |
+| ITR      | 121172 | 1      | 2022-09-30 | 2022-10-26 | 7.60963e8             | 6.9178e8     | pos_evento_antecipado_pela_quantidade | 2022-12-20       | 1.1                      |
+| FRE      | 122711 | 3      | 2022-12-22 | 2022-12-22 | 8.37059246e8          | 8.37059246e8 | sem_evento_no_intervalo               | 2022-12-22       | null                     |
+| DFP      | 123979 | 1      | 2022-12-31 | 2023-03-08 | 8.37059e8             | 8.37059e8    | sem_evento_no_intervalo               | 2022-12-31       | null                     |
+| FRE      | 123116 | 4      | 2023-01-18 | 2023-01-18 | 8.37059246e8          | 8.37059246e8 | pre_fluxo_quadro_17_1_desatualizado   | 2022-12-22       | null                     |
+| FRE      | 123311 | 5      | 2023-02-01 | 2023-02-01 | 8.37059246e8          | 8.37059246e8 | sem_evento_no_intervalo               | 2023-02-01       | null                     |
+| FRE      | 123481 | 7      | 2023-02-10 | 2023-02-10 | 8.37059246e8          | 8.37059246e8 | sem_evento_no_intervalo               | 2023-02-10       | null                     |
+| ITR      | 127159 | 2      | 2023-03-31 | 2023-05-23 | 8.37059e8             | 8.37059e8    | sem_evento_no_intervalo               | 2023-03-31       | null                     |
+| FRE      | 126783 | 9      | 2023-05-15 | 2023-05-15 | 8.20566246e8          | 8.20566246e8 | sem_evento_no_intervalo               | 2023-05-15       | null                     |
+| FRE      | 127888 | 1      | 2023-05-31 | 2023-05-31 | 8.20566246e8          | 8.20566246e8 | sem_evento_no_intervalo               | 2023-05-31       | null                     |
+| FRE      | 128638 | 3      | 2023-06-27 | 2023-06-27 | 8.20566246e8          | 8.20566246e8 | sem_evento_no_intervalo               | 2023-06-27       | null                     |
+| ITR      | 129679 | 1      | 2023-06-30 | 2023-08-02 | 8.20566e8             | 8.20566e8    | sem_evento_no_intervalo               | 2023-06-30       | null                     |
+| FRE      | 129024 | 4      | 2023-07-14 | 2023-07-14 | 8.20566246e8          | 8.20566246e8 | sem_evento_no_intervalo               | 2023-07-14       | null                     |
+| FRE      | 130005 | 5      | 2023-08-10 | 2023-08-10 | 8.20566246e8          | 8.20566246e8 | sem_evento_no_intervalo               | 2023-08-10       | null                     |
+| FRE      | 131174 | 6      | 2023-09-28 | 2023-09-28 | 8.20566246e8          | 8.20566246e8 | sem_evento_no_intervalo               | 2023-09-28       | null                     |
+| ITR      | 131871 | 1      | 2023-09-30 | 2023-11-07 | 8.20566e8             | 8.20566e8    | sem_evento_no_intervalo               | 2023-09-30       | null                     |
+| FRE      | 131549 | 7      | 2023-10-24 | 2023-10-24 | 8.20566246e8          | 8.20566246e8 | sem_evento_no_intervalo               | 2023-10-24       | null                     |
+| FRE      | 133224 | 8      | 2023-12-21 | 2023-12-21 | 8.20566246e8          | 8.20566246e8 | sem_evento_no_intervalo               | 2023-12-21       | null                     |
+| DFP      | 134509 | 1      | 2023-12-31 | 2024-03-06 | 8.20566e8             | 8.20566e8    | sem_evento_no_intervalo               | 2023-12-31       | null                     |
+
+## BR_CVM_021490
+shape: (8, 6)
+| classe | data_ex    | label       | razao | fontes | data_aprovacao |
+| ---    | ---        | ---         | ---   | ---    | ---            |
+| str    | date       | str         | f64   | str    | date           |
+|--------|------------|-------------|-------|--------|----------------|
+| ON     | 2023-04-18 | BONIFICACAO | 1.04  | FRE    | 2023-04-17     |
+| ON     | 2024-04-22 | BONIFICACAO | 1.04  | CURADO | null           |
+| ON     | 2025-04-17 | BONIFICACAO | 1.04  | B3     | 2025-04-16     |
+| PN     | 2023-04-18 | BONIFICACAO | 1.04  | FRE    | 2023-04-17     |
+| PN     | 2024-04-22 | BONIFICACAO | 1.04  | CURADO | null           |
+| PN     | 2025-04-17 | BONIFICACAO | 1.04  | B3     | 2025-04-16     |
+| UNT    | 2023-04-18 | BONIFICACAO | 1.04  | CURADO | null           |
+| UNT    | 2024-04-22 | BONIFICACAO | 1.04  | CURADO | null           |
+shape: (50, 10)
+| tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas_no_documento | emitidas     | base_do_documento                     | data_ref_efetiva | fator_para_base_anterior |
+| ---      | ---    | ---    | ---        | ---        | ---                   | ---          | ---                                   | ---              | ---                      |
+| str      | str    | i64    | date       | date       | f64                   | f64          | str                                   | date             | f64                      |
+|----------|--------|--------|------------|------------|-----------------------|--------------|---------------------------------------|------------------|--------------------------|
+| ITR      | 114653 | 1      | 2022-03-31 | 2022-05-10 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-03-31       | null                     |
+| FRE      | 113780 | 13     | 2022-04-14 | 2022-04-14 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-04-14       | null                     |
+| FRE      | 115786 | 1      | 2022-05-26 | 2022-05-26 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-05-26       | null                     |
+| FRE      | 117078 | 2      | 2022-06-21 | 2022-06-21 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-06-21       | null                     |
+| ITR      | 119355 | 1      | 2022-06-30 | 2022-08-09 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-06-30       | null                     |
+| FRE      | 118368 | 3      | 2022-07-08 | 2022-07-08 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-07-08       | null                     |
+| FRE      | 119215 | 4      | 2022-08-04 | 2022-08-04 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-08-04       | null                     |
+| ITR      | 121558 | 1      | 2022-09-30 | 2022-11-09 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-09-30       | null                     |
+| FRE      | 120964 | 5      | 2022-10-11 | 2022-10-11 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-10-11       | null                     |
+| FRE      | 121292 | 6      | 2022-11-01 | 2022-11-01 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-11-01       | null                     |
+| FRE      | 122494 | 7      | 2022-12-06 | 2022-12-06 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-12-06       | null                     |
+| DFP      | 123842 | 1      | 2022-12-31 | 2023-03-02 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2022-12-31       | null                     |
+| FRE      | 123134 | 8      | 2023-01-19 | 2023-01-19 | 5.9695597e8           | 5.9695597e8  | sem_evento_no_intervalo               | 2023-01-19       | null                     |
+| FRE      | 123930 | 9      | 2023-03-07 | 2023-03-07 | 5.96955968e8          | 5.96955968e8 | sem_evento_no_intervalo               | 2023-03-07       | null                     |
+| ITR      | 126194 | 2      | 2023-03-31 | 2023-05-10 | 5.96955968e8          | 5.96955968e8 | pre_evento                            | 2023-03-31       | null                     |
+| FRE      | 125430 | 10     | 2023-04-25 | 2023-04-25 | 6.20834207e8          | 6.20834207e8 | sem_evento_no_intervalo               | 2023-04-25       | null                     |
+| FRE      | 127024 | 11     | 2023-05-18 | 2023-05-18 | 6.20834207e8          | 6.20834207e8 | sem_evento_no_intervalo               | 2023-05-18       | null                     |
+| FRE      | 127496 | 1      | 2023-05-30 | 2023-05-30 | 6.20834207e8          | 6.20834207e8 | sem_evento_no_intervalo               | 2023-05-30       | null                     |
+| FRE      | 128490 | 2      | 2023-06-16 | 2023-06-16 | 6.20834207e8          | 6.20834207e8 | sem_evento_no_intervalo               | 2023-06-16       | null                     |
+| ITR      | 129910 | 1      | 2023-06-30 | 2023-08-09 | 5.96955968e8          | 5.96955968e8 | sem_evento_no_intervalo               | 2023-06-30       | null                     |
+| ITR      | 132061 | 1      | 2023-09-30 | 2023-11-09 | 6.20834207e8          | 6.20834207e8 | sem_evento_no_intervalo               | 2023-09-30       | null                     |
+| FRE      | 131424 | 3      | 2023-10-16 | 2023-10-16 | 6.20834207e8          | 6.20834207e8 | sem_evento_no_intervalo               | 2023-10-16       | null                     |
+| FRE      | 133297 | 5      | 2023-12-26 | 2023-12-26 | 6.20834207e8          | 5.9696e8     | pos_evento_antecipado_pela_quantidade | 2024-04-21       | 1.04                     |
+| DFP      | 134463 | 1      | 2023-12-31 | 2024-03-05 | 6.20834207e8          | 5.9696e8     | pos_evento_antecipado_pela_quantidade | 2024-04-21       | 1.04                     |
+| FRE      | 133723 | 6      | 2024-01-29 | 2024-01-29 | 6.20834207e8          | 5.9696e8     | pos_evento_antecipado_pela_quantidade | 2024-04-21       | 1.04                     |
+| ITR      | 136889 | 1      | 2024-03-31 | 2024-05-09 | 6.20834207e8          | 6.20834207e8 | pos_evento                            | 2024-05-09       | null                     |
+| FRE      | 135895 | 7      | 2024-04-24 | 2024-04-24 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-04-24       | null                     |
+| FRE      | 138184 | 1      | 2024-05-29 | 2024-05-29 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-05-29       | null                     |
+| FRE      | 138939 | 2      | 2024-06-05 | 2024-06-05 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-06-05       | null                     |
+| ITR      | 140606 | 1      | 2024-06-30 | 2024-08-08 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-06-30       | null                     |
+| FRE      | 139483 | 3      | 2024-07-05 | 2024-07-05 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-07-05       | null                     |
+| FRE      | 141232 | 5      | 2024-08-15 | 2024-08-15 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-08-15       | null                     |
+| FRE      | 141683 | 6      | 2024-09-11 | 2024-09-11 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-09-11       | null                     |
+| ITR      | 142716 | 1      | 2024-09-30 | 2024-11-07 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-09-30       | null                     |
+| FRE      | 142189 | 8      | 2024-10-14 | 2024-10-14 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-10-14       | null                     |
+| FRE      | 143545 | 10     | 2024-11-27 | 2024-11-27 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-11-27       | null                     |
+| FRE      | 143655 | 11     | 2024-12-04 | 2024-12-04 | 6.45667575e8          | 6.45667575e8 | sem_evento_no_intervalo               | 2024-12-04       | null                     |
+| DFP      | 145069 | 1      | 2024-12-31 | 2025-02-26 | 6.45667575e8          | 6.2083e8     | pos_evento_antecipado_pela_quantidade | 2025-04-16       | 1.04                     |
+| FRE      | 144314 | 12     | 2025-01-16 | 2025-01-16 | 6.45667575e8          | 6.2083e8     | pos_evento_antecipado_pela_quantidade | 2025-04-16       | 1.04                     |
+| FRE      | 145027 | 14     | 2025-02-26 | 2025-02-26 | 6.45667575e8          | 6.2083e8     | pos_evento_antecipado_pela_quantidade | 2025-04-16       | 1.04                     |
+| ITR      | 147077 | 1      | 2025-03-31 | 2025-05-08 | 6.45667575e8          | 6.45667575e8 | pos_evento                            | 2025-05-08       | null                     |
+| FRE      | 146573 | 15     | 2025-04-28 | 2025-04-28 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-04-28       | null                     |
+| FRE      | 147454 | 17     | 2025-05-13 | 2025-05-13 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-05-13       | null                     |
+| FRE      | 148497 | 1      | 2025-05-29 | 2025-05-29 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-05-29       | null                     |
+| ITR      | 151259 | 2      | 2025-06-30 | 2025-08-14 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-06-30       | null                     |
+| FRE      | 152082 | 2      | 2025-09-30 | 2025-09-30 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-09-30       | null                     |
+| ITR      | 152758 | 1      | 2025-09-30 | 2025-11-06 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-09-30       | null                     |
+| FRE      | 152146 | 3      | 2025-10-03 | 2025-10-03 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-10-03       | null                     |
+| FRE      | 153912 | 6      | 2025-12-18 | 2025-12-18 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-12-18       | null                     |
+| DFP      | 155099 | 1      | 2025-12-31 | 2026-03-05 | 6.71494278e8          | 6.71494278e8 | sem_evento_no_intervalo               | 2025-12-31       | null                     |
+shape: (333, 7)
+| column                                      | column_0      | column_1      | column_2      | column_3      | column_4      | column_5      |
+| ---                                         | ---           | ---           | ---           | ---           | ---           | ---           |
+| str                                         | str           | str           | str           | str           | str           | str           |
+|---------------------------------------------|---------------|---------------|---------------|---------------|---------------|---------------|
+| company_id                                  | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 |
+| finalidade                                  | mensal        | mensal        | mensal        | mensal        | mensal        | mensal        |
+| ano_mes                                     | 2025-04       | 2025-05       | 2025-06       | 2025-07       | 2025-08       | 2025-09       |
+| E                                           | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 |
+| E_lig                                       | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 | BR_CVM_016101 |
+| d                                           | 2025-04-30    | 2025-05-30    | 2025-06-30    | 2025-07-31    | 2025-08-29    | 2025-09-30    |
+| d_lig                                       | 2025-04-30    | 2025-05-30    | 2025-06-30    | 2025-07-31    | 2025-08-29    | 2025-09-30    |
+| a                                           | 2025-04-30    | 2025-05-31    | 2025-06-30    | 2025-07-31    | 2025-08-31    | 2025-09-30    |
+| a_lig                                       | 2025-04-30    | 2025-05-31    | 2025-06-30    | 2025-07-31    | 2025-08-31    | 2025-09-30    |
+| fre_desmentido_data_prova                   | null          | null          | null          | null          | null          | null          |
+| fre_desmentido_data_prova_lig               | null          | null          | null          | null          | null          | null          |
+| fre_desmentido_prova_posterior              | false         | false         | false         | false         | false         | false         |
+| fre_desmentido_prova_posterior_lig          | false         | false         | false         | false         | false         | false         |
+| fre_data_confirmacao                        | null          | null          | null          | null          | null          | null          |
+| fre_data_confirmacao_lig                    | null          | null          | null          | null          | null          | null          |
+| fre_confirmacao_posterior                   | false         | false         | false         | false         | false         | false         |
+| fre_confirmacao_posterior_lig               | false         | false         | false         | false         | false         | false         |
+| fre_data_informacao_posterior               | null          | null          | null          | null          | null          | null          |
+| fre_data_informacao_posterior_lig           | null          | null          | null          | null          | null          | null          |
+| fre_mantido_por_informacao_posterior        | false         | false         | false         | false         | false         | false         |
+| fre_mantido_por_informacao_posterior_lig    | false         | false         | false         | false         | false         | false         |
+| tesouraria_para_leitura_ON                  | null          | null          | null          | null          | null          | null          |
+| tesouraria_para_leitura_ON_lig              | null          | null          | null          | null          | null          | null          |
+| tesouraria_para_leitura_PN                  | null          | null          | null          | null          | null          | null          |
+| tesouraria_para_leitura_PN_lig              | null          | null          | null          | null          | null          | null          |
+| tesouraria_do_itr_da_mesma_data_ON          | false         | false         | false         | false         | false         | false         |
+| tesouraria_do_itr_da_mesma_data_ON_lig      | false         | false         | false         | false         | false         | false         |
+| tesouraria_do_itr_da_mesma_data_PN          | false         | false         | false         | false         | false         | false         |
+| tesouraria_do_itr_da_mesma_data_PN_lig      | false         | false         | false         | false         | false         | false         |
+| tesouraria_data_prova_ON                    | null          | null          | null          | null          | null          | null          |
+| tesouraria_data_prova_ON_lig                | null          | null          | null          | null          | null          | null          |
+| tesouraria_data_prova_PN                    | null          | null          | null          | null          | null          | null          |
+| tesouraria_data_prova_PN_lig                | null          | null          | null          | null          | null          | null          |
+| tesouraria_prova_posterior_ON               | false         | false         | false         | false         | false         | false         |
+| tesouraria_prova_posterior_ON_lig           | false         | false         | false         | false         | false         | false         |
+| tesouraria_prova_posterior_PN               | false         | false         | false         | false         | false         | false         |
+| tesouraria_prova_posterior_PN_lig           | false         | false         | false         | false         | false         | false         |
+| capa_liquida_de_tesouraria_PN               | false         | false         | false         | false         | false         | false         |
+| capa_liquida_de_tesouraria_PN_lig           | false         | false         | false         | false         | false         | false         |
+| especies_trocadas_no_documento_PN           | false         | false         | false         | false         | false         | false         |
+| ...                                         | ...           | ...           | ...           | ...           | ...           | ...           |
+| escala_evidencia_PN                         | n.a.          | n.a.          | n.a.          | n.a.          | n.a.          | n.a.          |
+| escala_evidencia_PN_lig                     | n.a.          | n.a.          | n.a.          | n.a.          | n.a.          | n.a.          |
+| uso_de_versao_posterior_PN                  | false         | false         | false         | false         | false         | false         |
+| uso_de_versao_posterior_PN_lig              | false         | false         | false         | false         | false         | false         |
+| versao_maior_que_1_PN                       | true          | false         | true          | true          | true          | true          |
+| versao_maior_que_1_PN_lig                   | true          | false         | true          | true          | true          | true          |
+| evento_classe_sem_divisao_PN                | false         | false         | false         | false         | false         | false         |
+| evento_classe_sem_divisao_PN_lig            | false         | false         | false         | false         | false         | false         |
+| pn_aumento_rateado_PN                       | false         | false         | false         | false         | false         | false         |
+| pn_aumento_rateado_PN_lig                   | false         | false         | false         | false         | false         | false         |
+| n_eventos_PN                                | 0             | 0             | 0             | 0             | 0             | 0             |
+| n_eventos_PN_lig                            | 0             | 0             | 0             | 0             | 0             | 0             |
+| n_fluxos_PN                                 | 0             | 0             | 0             | 0             | 0             | 0             |
+| n_fluxos_PN_lig                             | 0             | 0             | 0             | 0             | 0             | 0             |
+| n_conversoes_PN                             | 0             | 0             | 0             | 0             | 0             | 0             |
+| n_conversoes_PN_lig                         | 0             | 0             | 0             | 0             | 0             | 0             |
+| corroboracao_doc_PN                         | null          | null          | null          | null          | null          | null          |
+| corroboracao_doc_PN_lig                     | null          | null          | null          | null          | null          | null          |
+| corroboracao_pub_PN                         | null          | null          | null          | null          | null          | null          |
+| corroboracao_pub_PN_lig                     | null          | null          | null          | null          | null          | null          |
+| sucessao_docs_PN                            | null          | null          | null          | null          | null          | null          |
+| sucessao_docs_PN_lig                        | null          | null          | null          | null          | null          | null          |
+| sucessao_pub_docs_PN                        | null          | null          | null          | null          | null          | null          |
+| sucessao_pub_docs_PN_lig                    | null          | null          | null          | null          | null          | null          |
+| sucessao_corroboracao_pub_PN                | null          | null          | null          | null          | null          | null          |
+| sucessao_corroboracao_pub_PN_lig            | null          | null          | null          | null          | null          | null          |
+| estimada_ON                                 | null          | null          | null          | null          | null          | null          |
+| estimada_ON_lig                             | null          | null          | null          | null          | null          | null          |
+| estimada_PN                                 | null          | null          | null          | null          | null          | null          |
+| estimada_PN_lig                             | null          | null          | null          | null          | null          | null          |
+| preco_da_unica_preferencial_negociada       | null          | null          | null          | null          | null          | null          |
+| preco_da_unica_preferencial_negociada_li... | null          | null          | null          | null          | null          | null          |
+| estimada_PNA                                | null          | null          | null          | null          | null          | null          |
+| estimada_PNA_lig                            | null          | null          | null          | null          | null          | null          |
+| estimada_PNC                                | null          | null          | null          | null          | null          | null          |
+| estimada_PNC_lig                            | null          | null          | null          | null          | null          | null          |
+| classe_pn_fora_do_conjunto                  | null          | null          | null          | null          | null          | null          |
+| classe_pn_fora_do_conjunto_lig              | null          | null          | null          | null          | null          | null          |
+| estimada_PNB                                | null          | null          | null          | null          | null          | null          |
+| estimada_PNB_lig                            | null          | null          | null          | null          | null          | null          |
+[conferir] fim: código 0, pico 0.23 GB (teto 4.0 GB), 0.6 s
