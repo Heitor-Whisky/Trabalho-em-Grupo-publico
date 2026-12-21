@@ -149,11 +149,15 @@ FRE_SO_O_AUMENTO = _R["FRE_SO_O_AUMENTO"]               # marketdata (cartão 20
 FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE = _R["FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE"]   # marketdata (M3, 002437): data e entrega do fluxo vêm do mesmo FRE
 TESOURARIA_BASE_DAS_EMITIDAS = _R["TESOURARIA_BASE_DAS_EMITIDAS"]   # fase E, E5v: tesouraria do ITR/DFP na base das emitidas do mesmo documento
 ANTECIPADO_PELA_QUANTIDADE = _R["ANTECIPADO_PELA_QUANTIDADE"]       # fase E, E5x: documento antes da data ex com a quantidade nova está na base nova
+TESOURARIA_ESCALA_PELOS_VIZINHOS = _R["TESOURARIA_ESCALA_PELOS_VIZINHOS"]             # fase E, E5z: x1000 da tesouraria conferido pelas posições vizinhas
+TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR = _R["TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR"]   # fase E, E5z: saldo que pula de espécie fica na do FRE ou do anterior
+TESOURARIA_NEGATIVA_PELO_MODULO = _R["TESOURARIA_NEGATIVA_PELO_MODULO"]               # fase E, E5z: tesouraria negativa do ITR/DFP vale sem o sinal se a vizinha confirma
 QUADRO_ANTES_DO_FLUXO = _R["QUADRO_ANTES_DO_FLUXO"]     # marketdata (cartão 20/12/2026 02:31 UTC): quadro 17.1 aprovado antes de aumento não o inclui
 CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "REGRA_A_POTENCIA_BRUTA", "B2_REFERENCIA_ANTES_DA_APROVACAO",
                                     "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD", "RAD_NA_PRINCIPAL", "TESOURARIA_POSICAO_MAIS_RECENTE",
                                     "FRE_DESMENTIDO_PELO_SEGUINTE", "QUADRO_ANTES_DO_FLUXO", "FRE_SO_O_AUMENTO", "TESOURARIA_BASE_DAS_EMITIDAS",
-                                    "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE", "ANTECIPADO_PELA_QUANTIDADE")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+                                    "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE", "ANTECIPADO_PELA_QUANTIDADE",
+                                    "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_NEGATIVA_PELO_MODULO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 
 def _na_variante(path, leitura):

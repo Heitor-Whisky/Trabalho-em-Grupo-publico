@@ -45,7 +45,13 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # (a data mais antiga e a entrega do FRE que a informa; antes, a entrega mais antiga de outro FRE antecipava a data)
           "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": bool,
           # fase E, E5x (cartão do pesquisador de 20/12/2026 23:58 UTC): documento entregue antes da data ex que já traz a quantidade nova está na base nova
-          "ANTECIPADO_PELA_QUANTIDADE": bool}
+          "ANTECIPADO_PELA_QUANTIDADE": bool,
+          # fase E, E5z (cartões do pesquisador de 21/12/2026 09:17 UTC), e02: tesouraria do ITR/DFP conferida pelas posições vizinhas. Escala: o x1000 da tesouraria
+          # acima de 10% das emitidas só vale se cair na ordem das vizinhas ("O valor que bate com os vizinhos"); espécie: saldo que pula de espécie fica na do FRE da
+          # mesma data ou do documento anterior ("A do FRE ou do anterior"); sinal: negativa vale sem o sinal se uma vizinha confirma ("Sem sinal, se um vizinho confirmar")
+          "TESOURARIA_ESCALA_PELOS_VIZINHOS": bool,
+          "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR": bool,
+          "TESOURARIA_NEGATIVA_PELO_MODULO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")

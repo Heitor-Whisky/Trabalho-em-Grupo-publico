@@ -969,6 +969,71 @@ def test_e02_tesouraria_na_base_das_emitidas_do_mesmo_documento(tmp_path, monkey
     assert des["p2"][:2] == ("pre_evento", "documento_anterior")
 
 
+def _tes_vizinhos(tmp_path, monkeypatch, ligada):
+    """E5z sintética: escala (006505, 019615, 011312), sinal (022349, 023507) e espécie (024112, 002453)."""
+    e02 = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {k: ligada for k in (
+        "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_NEGATIVA_PELO_MODULO", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR")})
+    D = date.fromisoformat
+
+    def t(c, e, doc, tipo, ref, pub, q, x=False):
+        return {"company_id": c, "especie": e, "doc_id": doc, "versao": 1, "tipo_doc": tipo, "data_ref": D(ref), "data_pub": D(pub), "tesouraria": q,
+                "escala_corrigida_x1000": x, "estado_tesouraria": "zero_documentado" if q == 0 else ("positivo" if q > 0 else "negativo_inconsistente")}
+    tes = pl.DataFrame([
+        # A (006505): 300 mil antes e depois; o ITR do meio, x1000, vira 300 mi (18,8% de 1,6 bi)
+        t("A", "ON", "a1", "ITR", "2021-03-31", "2021-05-10", 300000.0, True), t("A", "ON", "a2", "ITR", "2021-06-30", "2021-08-11", 300000000.0, True),
+        t("A", "ON", "a3", "ITR", "2021-09-30", "2021-11-10", 300000.0, True),
+        # B (019615): dois x1000 seguidos; vizinhas fora deles: 1,9 mi e 150 mil
+        t("B", "ON", "b1", "ITR", "2018-09-30", "2018-11-10", 1905000.0, True), t("B", "ON", "b2", "ITR", "2019-09-30", "2019-10-24", 130000000.0, True),
+        t("B", "ON", "b3", "DFP", "2019-12-31", "2020-02-13", 370000000.0, True), t("B", "ON", "b4", "ITR", "2020-03-31", "2020-05-10", 150000.0, True),
+        # C (011312): x1000 real, o FRE anterior em unidades traz a mesma quantidade
+        t("C", "ON", "c0", "FRE_tesouraria", "2015-12-31", "2016-05-31", 148282004.0), t("C", "ON", "c1", "ITR", "2016-06-30", "2016-08-11", 148282000.0, True),
+        # D: x1000 acima de 10% sem vizinha nenhuma
+        t("D", "ON", "d1", "ITR", "2016-06-30", "2016-08-11", 50000000.0, True),
+        # N (022349): +65 mil, -65 mil, -4 mil, +4 mil
+        t("N", "ON", "n1", "ITR", "2020-03-31", "2020-05-10", 65000.0, True), t("N", "ON", "n2", "ITR", "2020-06-30", "2020-08-13", -65000.0, True),
+        t("N", "ON", "n3", "ITR", "2020-09-30", "2020-11-12", -4000.0, True), t("N", "ON", "n4", "DFP", "2020-12-31", "2021-03-01", 4000.0, True),
+        # O: negativa sem vizinha igual
+        t("O", "ON", "o1", "ITR", "2023-03-31", "2023-05-10", 1000.0), t("O", "ON", "o2", "ITR", "2023-06-30", "2023-08-10", -181400.0),
+        # S (024112): o ITR põe o saldo em PN, a DFP em ON, o FRE da mesma data em PN
+        t("S", "ON", "s1", "ITR", "2020-09-30", "2020-11-10", 0.0), t("S", "PN", "s1", "ITR", "2020-09-30", "2020-11-10", 265462.0),
+        t("S", "ON", "s2", "DFP", "2020-12-31", "2021-03-01", 265461.0), t("S", "PN", "s2", "DFP", "2020-12-31", "2021-03-01", 0.0),
+        t("S", "PN", "s3", "FRE_tesouraria", "2020-12-31", "2021-05-31", 265462.0),
+        # T (002453): a DFP põe em ON o saldo do ITR anterior em PN, sem FRE; o ITR seguinte repete ON (fica PN pelo anterior já conferido)
+        t("T", "ON", "t1", "ITR", "2024-09-30", "2024-11-10", 0.0), t("T", "PN", "t1", "ITR", "2024-09-30", "2024-11-10", 1100000.0),
+        t("T", "ON", "t2", "DFP", "2024-12-31", "2025-03-21", 1100000.0), t("T", "PN", "t2", "DFP", "2024-12-31", "2025-03-21", 0.0),
+        t("T", "ON", "t3", "ITR", "2025-03-31", "2025-05-10", 1100000.0), t("T", "PN", "t3", "ITR", "2025-03-31", "2025-05-10", 0.0),
+        # U: o FRE da mesma data confirma a espécie nova do documento
+        t("U", "ON", "u1", "ITR", "2024-09-30", "2024-11-10", 0.0), t("U", "PN", "u1", "ITR", "2024-09-30", "2024-11-10", 5000.0),
+        t("U", "ON", "u2", "DFP", "2024-12-31", "2025-03-21", 5000.0), t("U", "PN", "u2", "DFP", "2024-12-31", "2025-03-21", 0.0),
+        t("U", "ON", "u3", "FRE_tesouraria", "2024-12-31", "2025-05-31", 5000.0)])
+    em_ = [("A", "ON", "a2", 1597354000.0), ("B", "ON", "b2", 902160000.0), ("B", "ON", "b3", 902160000.0), ("C", "ON", "c1", 668034000.0), ("D", "ON", "d1", 100000000.0)]
+    emit = pl.DataFrame([{"company_id": c, "especie": e, "tipo_doc": "ITR", "doc_id": d, "versao": 1, "emitidas": q} for (c, e, d, q) in em_]).with_columns(
+        pl.when(pl.col("doc_id") == "b3").then(pl.lit("DFP")).otherwise(pl.col("tipo_doc")).alias("tipo_doc"))
+    ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
+    r = e02._conferir_tesouraria_pelos_vizinhos(tes, emit, ev)
+    return {(x["doc_id"], x["especie"]): (x["tesouraria"], x["estado_tesouraria"], x["conferencia_tesouraria_vizinhos"]) for x in r.iter_rows(named=True)}
+
+
+def test_e02_tesouraria_conferida_pelas_vizinhas(tmp_path, monkeypatch):
+    """Cartões de 21/12/2026 09:17 UTC (E5z): escala "O valor que bate com os vizinhos", espécie "A do FRE ou do anterior", sinal "Sem sinal, se um vizinho
+    confirmar". Desligadas, nada muda."""
+    lig = _tes_vizinhos(tmp_path, monkeypatch, True)
+    assert lig[("a2", "ON")] == (300000.0, "positivo", "escala_do_documento_na_ordem_da_vizinha")
+    assert lig[("a1", "ON")][2] is None                                                       # abaixo de 10%: não é conferida
+    assert lig[("b2", "ON")][:2] == (130000.0, "positivo") and lig[("b3", "ON")][0] == 370000.0
+    assert lig[("c1", "ON")] == (148282000.0, "positivo", "escala_x1000_na_ordem_da_vizinha")  # real: o FRE em unidades confirma
+    assert lig[("d1", "ON")][1:] == ("indeterminada_escala_sem_vizinha",) * 2
+    assert lig[("n2", "ON")] == (65000.0, "positivo", "negativa_pelo_modulo_igual_a_vizinha")
+    assert lig[("n3", "ON")][:2] == (4000.0, "positivo")                                       # a seguinte (DFP) confirma
+    assert lig[("o2", "ON")][1] == "indeterminada_negativa_sem_vizinha_igual"
+    assert lig[("s2", "PN")] == (265461.0, "positivo", "especie_do_fre_da_mesma_referencia") and lig[("s2", "ON")][0] == 0.0
+    assert lig[("t2", "PN")] == (1100000.0, "positivo", "especie_do_documento_anterior") and lig[("t2", "ON")][0] == 0.0
+    assert lig[("t3", "PN")][0] == 1100000.0 and lig[("t3", "ON")][0] == 0.0                  # segue o anterior já conferido
+    assert lig[("u2", "ON")] == (5000.0, "positivo", None)                                     # o FRE confirma a espécie do documento
+    des = _tes_vizinhos(tmp_path, monkeypatch, False)
+    assert des[("a2", "ON")] == (300000000.0, "positivo", None) and des[("n2", "ON")][0] == -65000.0 and des[("s2", "ON")][0] == 265461.0
+
+
 def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
     """Fase E (E5t/E5u): a 2.25 lê da pasta "documentos_extra" as 10 DFP de 31/12 baixadas do RAD (cartão de 20/12/2026, "Só os 10 das linhas NA"),
     cada uma declarada com sha256 e bytes; a 2.24 não tem a chave."""
