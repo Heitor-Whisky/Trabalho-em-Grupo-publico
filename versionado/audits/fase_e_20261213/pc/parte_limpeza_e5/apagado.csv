@@ -1,0 +1,21 @@
+caminho,bytes,arquivos,metodo,data
+C:/motor_execucoes/ff3_pacote_v2_25_e5u2,8749442,2,rm -rf,2026-12-21T16:03:01-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5w,374873642,193,rm -rf,2026-12-21T16:03:02-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5w_controle,374876124,193,rm -rf,2026-12-21T16:03:04-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5y,374873642,193,rm -rf,2026-12-21T16:03:05-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5y_controle,385193550,193,rm -rf,2026-12-21T16:03:06-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5y2,402368930,194,rm -rf,2026-12-21T16:03:07-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5y2_controle,402354788,194,rm -rf,2026-12-21T16:03:08-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5y3,402354899,194,rm -rf,2026-12-21T16:03:10-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5z2,378088245,197,rm -rf,2026-12-21T16:03:11-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5z2_parada_f754,804709991,389,rm -rf,2026-12-21T16:03:14-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5z2_parada_e815,378070704,198,rm -rf,2026-12-21T16:03:15-03:00
+C:/motor_execucoes/fontes_e5u_20261220,4238442407,23899,rm -rf,2026-12-21T16:07:23-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5u2_8f05,567405957,5134,git worktree remove,2026-12-21T16:08:08-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5w_7fe9,567381517,5134,git worktree remove,2026-12-21T16:08:44-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5y_238d,567424352,5134,git worktree remove,2026-12-21T16:09:15-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5y_c6a5,567423060,5134,git worktree remove,2026-12-21T16:09:52-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5y_eb78,567426163,5134,git worktree remove,2026-12-21T16:10:28-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5z2_4688,567536949,5134,git worktree remove,2026-12-21T16:11:04-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5z2_e815,567528835,5134,git worktree remove,2026-12-21T16:11:40-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5z2_f754,567464707,5134,git worktree remove,2026-12-21T16:12:16-03:00

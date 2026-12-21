@@ -72,3 +72,29 @@ A E5v não tem pacote próprio: só deixou logs, em `fase_e_20261214/e5v`.
 
 - **Worktrees:** `git --git-dir=C:/repositorios/fundamentos.git worktree remove <caminho>`, sem `--force`. Se aparecer alguma mudança não commitada, paro e aviso.
 - **Pacotes:** apago só se nenhum processo estiver rodando e a trava estiver livre.
+
+## Limpeza feita em 21/12/2026, autorizada no cartão das 19:02 UTC
+
+Heitor escolheu "Apagar as 8,3 GB e a cópia de 4 GB".
+
+**O que saiu** (o registro está em `apagado.csv`, com caminho, bytes, número de arquivos, método e data):
+- os 11 pacotes da classe "pode apagar";
+- a `fontes_e5u_20261220`;
+- os 8 worktrees, removidos com `git worktree remove` sem `--force`.
+
+**O que conferi antes:**
+- A trava estava ausente e nenhum Python rodava.
+- Nenhum reparse point existia nas pastas, nem em `C:/motor_execucoes` ou no nível logo abaixo.
+- Os 8 worktrees tinham `git status` limpo.
+
+**Os 10 zip de `ff3_documentos_extra_20261220`** batem com o sha256 declarado em `config/ff3/insumos_v2_25.csv` antes e depois da limpeza, 10 de 10 nas duas vezes (`sha_extra_antes.txt` e `sha_extra_depois.txt`).
+
+**Espaço:** o C: passou de 13 GiB livres para 25 GiB (26.863.730.688 bytes).
+
+**Ficaram:**
+- `ff3_pacote_v2_25_e5u` e `repo_e5u_d853`;
+- `dfp_rad_e5t_20261220`;
+- a E5z3 e o `repo_e5z3_1515`;
+- `ff3_documentos_extra_20261220`;
+- as provas E5i a E5p e os `wt_e5d/e/f_codigo`;
+- tudo da FF3.

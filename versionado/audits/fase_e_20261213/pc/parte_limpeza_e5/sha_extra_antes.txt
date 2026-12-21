@@ -1,0 +1,10 @@
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM006173_2014-03-31_DFP_35957.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM011312_2014-02-19_DFP_34636.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM014460_2013-03-21_DFP_25161.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM020265_2011-03-29_DFP_5891.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM020842_2016-03-09_DFP_53954.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM020931_2011-03-21_DFP_5365.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM020931_2011-04-29_DFP_6769.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM020931_2011-05-30_DFP_8800.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM021393_2011-05-27_DFP_8617.zip: OK
+C:/motor_execucoes/ff3_documentos_extra_20261220/docs/CVM021393_2011-06-13_DFP_9688.zip: OK
