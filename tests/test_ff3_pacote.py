@@ -19,9 +19,12 @@ from marketdata.ff3.config import PASTA, REGRAS, REGRAS_2_24, load
 ROOT = Path(__file__).resolve().parents[1]
 FONTE = ROOT / "versionado/audits/ff3_fonte_20261213"
 ADAPTADOS = {"comum.py", "versao.py"}
-# a única linha mudada fora dos adaptados: o caminho datado dos candidatos da formação v11.1 vem da configuração (C4: o pacote não escreve pasta datada)
+TROCAS_V2_05 = json.loads((ROOT / "tests" / "ff3_trocas_v2_05.json").read_text("utf8"))
+# as linhas mudadas fora dos adaptados e dos da 2.25: o caminho datado dos candidatos da formação v11.1 vem da configuração (C4: o pacote não escreve pasta datada)
 LINHAS_TROCADAS = {"v2_03_pregoes.py": {'CANDIDATOS = __import__("comum").RESTAURADOS_V224 / "data/audits/formacao_v11_1_20261004/candidatos_formacao_v11_1.csv"      # v2.24: restaurado do git':
-                                        'CANDIDATOS = __import__("comum").CANDIDATOS      # marketdata: da configuração ("datados"; na 2.24, candidatos_formacao_v11_1.csv restaurado do git)'}}
+                                        'CANDIDATOS = __import__("comum").CANDIDATOS      # marketdata: da configuração ("datados"; na 2.24, candidatos_formacao_v11_1.csv restaurado do git)'},
+                   # a data ex documentada dos eventos que só o FRE registra (chave "eventos_data_ex"): a função nova e a chamada
+                   "v2_05_eventos.py": TROCAS_V2_05}
 ORIGEM = {"etapas": "scripts", "camada": "camada_dados/scripts"}
 # os scripts com as regras da 2.25: o texto é o do FF3 2.25, com as chaves que faltavam e a correção do recuo do v2_06 (desvios conferidos contra o
 # arquivo abaixo, que é a revisão do que mudou em relação ao FF3 2.25). O e04 (igual na 2.24 e na 2.25) entra pela chave TESOURARIA_POSICAO_MAIS_RECENTE (fase E, E5j):
@@ -1238,6 +1241,37 @@ def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
     assert r([(100.0, 10.0, 0.0), (50.0, 5.0, 5.0)]) == pytest.approx(1.0)                    # redução que zera a espécie: erro de preenchimento
     assert r([(100.0, 10.0, 10.0), (0.0, 0.0, 10.0)]) == pytest.approx(2.0)
     assert r([(0.0, 0.0, 10.0)]) == float("inf") and r([(0.0, None, None)]) is None
+
+
+def _v2_05_pacote(tmp_path, monkeypatch):
+    _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24))
+    monkeypatch.setitem(sys.modules, "comum", _modulo("comum", (PASTA / "camada" / "comum.py").read_text("utf8"), PASTA / "camada" / "comum.py"))
+    return _modulo("v2_05_pacote", (PASTA / "camada" / "v2_05_eventos.py").read_text("utf8"), PASTA / "camada" / "v2_05_eventos.py")
+
+
+def test_v2_05_data_ex_documentada(tmp_path, monkeypatch):
+    """Chave "eventos_data_ex": a data do documento vale para o evento do FRE da companhia, aprovação e razão; sem a chave nada muda; linha sem evento para a rodada."""
+    m, D = _v2_05_pacote(tmp_path, monkeypatch), date.fromisoformat
+    ev = pl.DataFrame({"company_id": ["A", "A", "B"], "classe": ["ON", "PN", "ON"], "data_aprovacao": [D("2022-12-14")] * 3, "razao": [0.12499999985, 0.125, 0.125],
+                       "data_ex": [None, D("2023-03-01"), None], "erro_salto": [None, 0.05, None], "ticker_salto": [None, "X4", None], "sinal_cotahist": [None, True, None]},
+                      schema_overrides={"data_ex": pl.Date, "erro_salto": pl.Float64, "ticker_salto": pl.String, "sinal_cotahist": pl.Boolean})
+    assert m.data_ex_documentada(ev, None) is ev
+    arq = tmp_path / "ex.csv"
+    _csv(arq, ["company_id", "data_aprovacao_fre", "razao", "data_ex"], [["A", "2022-12-14", "0.125", "2023-02-09"]])
+    s = m.data_ex_documentada(ev, arq)
+    assert s["data_ex"].to_list() == [D("2023-02-09"), D("2023-02-09"), None] and s.columns == ev.columns and s["erro_salto"].to_list() == [None, None, None]
+    _csv(arq, ["company_id", "data_aprovacao_fre", "razao", "data_ex"], [["A", "2022-12-14", "0.1", "2023-02-09"]])
+    with pytest.raises(SystemExit, match="sem evento do FRE"):
+        m.data_ex_documentada(ev, arq)
+
+
+def test_eventos_data_ex_da_2_25():
+    """Cada data ex tem documento, sha256 e trecho, e o documento foi entregue até a data ex; a 2.24 não lê o arquivo."""
+    v25, v24 = (json.loads((ROOT / f"config/ff3/v2_{v}_pacote.json").read_text("utf8")) for v in ("25", "24"))
+    assert "eventos_data_ex" not in v24
+    for r in csv.DictReader((ROOT / v25["eventos_data_ex"]).read_text("utf8").splitlines()):
+        assert len(r["sha256"]) == 64 and r["trecho_literal"] and r["numProtocolo"] and float(r["razao"]) > 0, r["company_id"]
+        assert r["data_aprovacao_fre"] <= r["data_ex"] and r["documento_data_entrega"] <= r["data_ex"], r["company_id"]
 
 
 def test_fluxos_curados_da_2_25():

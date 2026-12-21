@@ -16,7 +16,7 @@ from datetime import timedelta
 
 import polars as pl
 
-from comum import DADOS, EVENTOS_B, EVENTOS_NOVOS, br_num, registrar
+from comum import DADOS, EVENTOS_B, EVENTOS_DATA_EX, EVENTOS_NOVOS, br_num, registrar
 
 EVENTOS = EVENTOS_B + [EVENTOS_NOVOS]
 
@@ -44,6 +44,23 @@ def classe_isin(isin):
 def razao_redonda(r):
     """Razão plausível de desdobramento/grupamento/bonificação: r ou 1/r a até 0,2% de um número com 2 casas."""
     return (((r - r.round(2)).abs() / r) < 0.002) | (((1 / r - (1 / r).round(2)).abs() * r) < 0.002)
+
+
+def data_ex_documentada(so_fre, arquivo):
+    """marketdata (chave "eventos_data_ex" da configuração): a data ex escrita em documento da época vale para o evento do FRE 17.3 da mesma companhia, data de aprovação
+    e razão (1%), no lugar da procurada pelo salto de preço. O salto não acha o evento que coincide com a troca de código (021440, LLIS3 -> VSTE3: o salto é medido dentro
+    de cada código) nem o que cai no dia de outro provento (021091). Linha do arquivo sem evento do FRE para a rodada."""
+    if arquivo is None:
+        return so_fre
+    doc = pl.read_csv(arquivo, infer_schema_length=0).select("company_id", pl.col("data_aprovacao_fre").str.to_date().alias("data_aprovacao"),
+                                                             pl.col("razao").cast(pl.Float64).alias("_rz"), pl.col("data_ex").str.to_date().alias("_dx")).with_row_index("_i")
+    m = so_fre.with_row_index("_k").join(doc, on=["company_id", "data_aprovacao"], how="inner").filter((pl.col("razao").log() - pl.col("_rz").log()).abs() < TOL_RAZAO)
+    falta = doc.join(m.select("_i").unique(), on="_i", how="anti")
+    if falta.height or m["_k"].is_duplicated().any():
+        raise SystemExit(f"eventos_data_ex: linha sem evento do FRE, ou duas para o mesmo evento: {falta.rows()}")
+    print("eventos do FRE com data ex documentada:", m.height)
+    return so_fre.with_row_index("_k").join(m.select("_k", "_dx"), on="_k", how="left", maintain_order="left").with_columns(
+        pl.coalesce("_dx", "data_ex").alias("data_ex"), *[pl.when(pl.col("_dx").is_null()).then(pl.col(c)).alias(c) for c in ("erro_salto", "ticker_salto", "sinal_cotahist")]).drop("_k", "_dx")
 
 
 def main():
@@ -161,7 +178,7 @@ def main():
               .sort(pl.col("sinal"), pl.col("erro"), descending=[True, False]).group_by("evento_id")
               .agg(pl.col("data").first().alias("data_ex"), pl.col("erro").first().alias("erro_salto"),
                    pl.col("ticker").first().alias("ticker_salto"), pl.col("sinal").first().alias("sinal_cotahist")))
-    so_fre = so_fre.join(melhor, on="evento_id", how="left")
+    so_fre = data_ex_documentada(so_fre.join(melhor, on="evento_id", how="left"), EVENTOS_DATA_EX)
     # Data com = pregão anterior à data ex
     so_fre = so_fre.sort("data_ex").join_asof(pregoes_bolsa.rename({"data": "data_com"}), left_on="data_ex", right_on="data_com",
                                               strategy="backward", allow_exact_matches=False)

@@ -1,0 +1,2 @@
+company_id,data_aprovacao_fre,label,razao,data_ex,documento_tipo,documento_data_entrega,numProtocolo,sha256,trecho_literal,observacao
+BR_CVM_021440,2022-12-14,GRUPAMENTO,0.125,2023-02-09,Comunicado ao Mercado,2023-02-08,1056955,c5fe556cdc2df1cfc4770585bfe1893fe4d2ad57b931e33945d13c45baf730bd,"as ações da Companhia passarão a negociar de maneira grupada na B3 … a partir do dia 09 de fevereiro de 2023, inclusive",LLIS3 passa a VSTE3 na mesma data; aprovado na AGE de 10/01/2023 (o FRE 17.3 dá a RCA de 14/12/2022)

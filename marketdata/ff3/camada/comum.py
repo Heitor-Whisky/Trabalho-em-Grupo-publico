@@ -58,6 +58,8 @@ NEFIN = A / "nefin_factors.csv"
 
 # Eventos já coletados (B) e coleta nova (esta versão)
 EVENTOS_NOVOS = A / "ff3_v2" / "fontes" / "eventos_b3_v2"      # v2.24: coleta da v2 (out/2026), só lida; v2_02 não roda na camada da 2.24
+# marketdata: data ex escrita em documento da época, para eventos que só o FRE 17.3 registra (v2_05); sem a chave "eventos_data_ex", nenhuma
+EVENTOS_DATA_EX = Path(_CAM["eventos_data_ex"]) if _CAM.get("eventos_data_ex") else None
 
 # marketdata: troca de caminho pelo nome da constante, como em etapas/comum.py (a derivada não é recalculada)
 # v2.25 (decisão c de 07/12/2026, revisão independente): regras da v2_06 atrás de chaves com nome. marketdata: todas explícitas na configuração ("regras");

@@ -131,6 +131,8 @@ class Config:
             out["conversoes_curadas"] = str(self.do_projeto(d["conversoes_curadas"]))
         if d.get("fluxos_curados"):        # documentos da época que provam aumentos registrados só em FRE posterior: curado e versionado no checkout
             out["fluxos_curados"] = str(self.do_projeto(d["fluxos_curados"]))
+        if d.get("eventos_data_ex"):       # data ex, escrita em documento da época, dos eventos de ações que só o FRE 17.3 registra: curado e versionado no checkout
+            out["eventos_data_ex"] = str(self.do_projeto(d["eventos_data_ex"]))
         if d.get("documentos_extra"):      # fase E (E5t/E5u): pasta de ITR/DFP baixados do RAD fora das fontes do FF3 (docs/<código>_<data>_<ITR|DFP>_<ID>.zip), declarados arquivo a arquivo
             out["documentos_extra"] = str(self.caminho(d["documentos_extra"]))
         for chave in ("constantes", "constantes_camada", "datados"):
