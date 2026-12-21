@@ -1,0 +1,18 @@
+trava livre 2026-12-21T06:10:18-03:00
+Preparing worktree (detached HEAD eb78f589)
+HEAD is now at eb78f589 ANTECIPADO_PELA_QUANTIDADE: a busca para no documento mais recente com a mesma quantidade (E5y: 000094, 021091, 021490)
+repo: eb78f5897d5a7aae93142b666e14c34f40330e03
+cópia C:/motor_execucoes/ff3_pacote_v2_25_e5y3: 193 OK
+cadeia rc=0
+[
+ {
+  "passo": "cadeia_ligada",
+  "saida": 0,
+  "segundos": 2675,
+  "pico_gb": 2.96
+ }
+]e5w depois: OK
+C:/motor_execucoes/ff3_pacote_v2_25_e5y3 fora da declaração no e02: 0
+comparar rc=0
+revisao rc=0
+fim 2026-12-21T06:55:22-03:00

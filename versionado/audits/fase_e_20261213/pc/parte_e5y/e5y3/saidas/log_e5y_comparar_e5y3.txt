@@ -1,0 +1,140 @@
+
+### tabelas ligada_x_controle: comparadas 90, iguais 74
+shape: (16, 5)
+| tabela                                                | igual | iguais_fora_ordem | linhas_a | linhas_b |
+| ---                                                   | ---   | ---               | ---      | ---      |
+| str                                                   | bool  | bool              | i64      | i64      |
+|-------------------------------------------------------|-------|-------------------|----------|----------|
+| dados/acoes_docs_arquivados.parquet                   | false | true              | 3769     | 3769     |
+| dados/acoes_docs_classes.parquet                      | false | true              | 1203     | 1203     |
+| dados/acoes_docs_emitidas.parquet                     | false | false             | 85362    | 85362    |
+| dados/acoes_docs_emitidas_temporal.parquet            | false | false             | 85939    | 85936    |
+| dados/acoes_docs_fluxos.parquet                       | false | true              | 5000     | 5000     |
+| dados/acoes_docs_tesouraria.parquet                   | false | false             | 59101    | 59101    |
+| dados/acoes_docs_tesouraria_fre_classe.parquet        | false | true              | 4949     | 4949     |
+| dados/acoes_docs_tesouraria_fre_para_leitura.parqu... | false | true              | 495      | 495      |
+| dados/acoes_docs_tesouraria_temporal.parquet          | false | false             | 59199    | 59199    |
+| dados/cadeia_entradas_curados.parquet                 | false | true              | 48       | 48       |
+| dados/cadeia_entradas_empresas_com_pn.parquet         | false | true              | 188      | 188      |
+| dados/cadeia_entradas_tesouraria_fre.parquet          | false | true              | 33489    | 33489    |
+| dados/capitalizacao_documental.parquet                | false | false             | 64715    | 64715    |
+| dados/fre_indice_versoes.parquet                      | false | true              | 44988    | 44988    |
+| dados/ipe_divulgacoes_capital.parquet                 | false | true              | 18264    | 18264    |
+| dados/reconciliacao_quantidades.parquet               | false | false             | 81298    | 81300    |
+
+### capitalização ligada x controle: linhas que mudam 7, cias 2
+
+### documentos de emitidas que mudam, por base antes -> depois
+shape: (2, 5)
+| tipo_doc | base_do_documento       | base_do_documento_lig                 | len | cias |
+| ---      | ---                     | ---                                   | --- | ---  |
+| str      | str                     | str                                   | u32 | u32  |
+|----------|-------------------------|---------------------------------------|-----|------|
+| FRE      | sem_evento_no_intervalo | pos_evento_antecipado_pela_quantidade | 1   | 1    |
+| ITR      | pre_evento              | pos_evento                            | 1   | 1    |
+
+### documentos que passam a ['pos_evento_antecipado_pela_quantidade']: 1, cias 1
+shape: (1, 20)
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas_no_documento | emitidas   | base_do_documento       | data_ref_efetiva | ln_base_pre | ln_base_pos | fator_para_base_anterior | emitidas_lig | base_do_documento_lig                 | data_ref_efetiva_lig | ln_base_pre_lig | ln_base_pos_lig | fator_para_base_anterior_lig |
+| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---                   | ---        | ---                     | ---              | ---         | ---         | ---                      | ---          | ---                                   | ---                  | ---             | ---             | ---                          |
+| str           | str     | str      | str    | i64    | date       | date       | f64                   | f64        | str                     | date             | f64         | f64         | f64                      | f64          | str                                   | date                 | f64             | f64             | f64                          |
+|---------------|---------|----------|--------|--------|------------|------------|-----------------------|------------|-------------------------|------------------|-------------|-------------|--------------------------|--------------|---------------------------------------|----------------------|-----------------|-----------------|------------------------------|
+| BR_CVM_025399 | ON      | FRE      | 141742 | 6      | 2024-09-16 | 2024-09-16 | 9.140944e6            | 9.140944e6 | sem_evento_no_intervalo | 2024-09-16       | null        | null        | null                     | 2.285236e8   | pos_evento_antecipado_pela_quantidade | 2024-10-07           | null            | -3.8946e-7      | 0.04                         |
+
+### outras posições de emitidas que mudam: 1
+shape: (1, 20)
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | emitidas_no_documento | emitidas   | base_do_documento | data_ref_efetiva | ln_base_pre | ln_base_pos | fator_para_base_anterior | emitidas_lig | base_do_documento_lig | data_ref_efetiva_lig | ln_base_pre_lig | ln_base_pos_lig | fator_para_base_anterior_lig |
+| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---                   | ---        | ---               | ---              | ---         | ---         | ---                      | ---          | ---                   | ---                  | ---             | ---             | ---                          |
+| str           | str     | str      | str    | i64    | date       | date       | f64                   | f64        | str               | date             | f64         | f64         | f64                      | f64          | str                   | date                 | f64             | f64             | f64                          |
+|---------------|---------|----------|--------|--------|------------|------------|-----------------------|------------|-------------------|------------------|-------------|-------------|--------------------------|--------------|-----------------------|----------------------|-----------------|-----------------|------------------------------|
+| BR_CVM_025399 | ON      | ITR      | 142510 | 1      | 2024-09-30 | 2024-11-04 | 9.140948e6            | 9.140948e6 | pre_evento        | 2024-09-30       | 4.3759e-7   | 3.218876    | null                     | 9.140948e6   | pos_evento            | 2024-11-04           | -3.218875       | 4.3759e-7       | null                         |
+total na ligada com o rótulo novo: 1 [('FRE', 1)]
+
+### posições de tesouraria que mudam: 1
+shape: (1, 14)
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | tesouraria | base_tesouraria | origem_base_tesouraria  | data_ref_efetiva | tesouraria_lig | base_tesouraria_lig | origem_base_tesouraria_lig | data_ref_efetiva_lig |
+| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---             | ---                     | ---              | ---            | ---                 | ---                        | ---                  |
+| str           | str     | str      | str    | i64    | date       | f64        | str             | str                     | date             | f64            | str                 | str                        | date                 |
+|---------------|---------|----------|--------|--------|------------|------------|-----------------|-------------------------|------------------|----------------|---------------------|----------------------------|----------------------|
+| BR_CVM_025399 | ON      | ITR      | 142510 | 1      | 2024-09-30 | 57112.0    | pre_evento      | mesma_base_das_emitidas | 2024-09-30       | 57112.0        | pos_evento          | mesma_base_das_emitidas    | 2024-11-04           |
+
+### linhas que mudam, por posição e efeito
+shape: (3, 9)
+| company_id    | posicao          | finalidade | efeito     | len | de      | ate     | min_pct     | max_pct     |
+| ---           | ---              | ---        | ---        | --- | ---     | ---     | ---         | ---         |
+| str           | str              | str        | str        | u32 | str     | str     | f64         | f64         |
+|---------------|------------------|------------|------------|-----|---------|---------|-------------|-------------|
+| BR_CVM_016101 | sem atribuição   | mensal     | valor muda | 2   | 2025-06 | 2025-07 | 1909.364106 | 1909.364106 |
+| BR_CVM_025399 | 025399 ON 141742 | mensal     | valor muda | 1   | 2024-09 | 2024-09 | 2400.0      | 2400.0      |
+| BR_CVM_025399 | 025399 ON 142510 | mensal     | valor muda | 4   | 2024-11 | 2025-02 | -0.599951   | -0.599908   |
+
+### linhas com valor que muda (todas)
+shape: (7, 7)
+| company_id    | finalidade | ano_mes | me_documental | me_documental_b | variacao_pct | posicao          |
+| ---           | ---        | ---     | ---           | ---             | ---          | ---              |
+| str           | str        | str     | f64           | f64             | f64          | str              |
+|---------------|------------|---------|---------------|-----------------|--------------|------------------|
+| BR_CVM_016101 | mensal     | 2025-06 | 6.9971e6      | 1.4060e8        | 1909.364106  | sem atribuição   |
+| BR_CVM_016101 | mensal     | 2025-07 | 5.1122e6      | 1.0272e8        | 1909.364106  | sem atribuição   |
+| BR_CVM_025399 | mensal     | 2024-09 | 1.0421e7      | 2.6052e8        | 2400.0       | 025399 ON 141742 |
+| BR_CVM_025399 | mensal     | 2024-11 | 2.5040e8      | 2.4890e8        | -0.599908    | 025399 ON 142510 |
+| BR_CVM_025399 | mensal     | 2024-12 | 2.1156e8      | 2.1029e8        | -0.599908    | 025399 ON 142510 |
+| BR_CVM_025399 | mensal     | 2025-01 | 1.8579e8      | 1.8467e8        | -0.599951    | 025399 ON 142510 |
+| BR_CVM_025399 | mensal     | 2025-02 | 1.9886e8      | 1.9766e8        | -0.599951    | 025399 ON 142510 |
+
+### resumo
+shape: (2, 4)
+| efeito     | sem_atrib | len | cias |
+| ---        | ---       | --- | ---  |
+| str        | bool      | u32 | u32  |
+|------------|-----------|-----|------|
+| valor muda | false     | 5   | 1    |
+| valor muda | true      | 2   | 1    |
+
+### caso BR_CVM_025399 (controle E5w | controle | ligada)
+shape: (9, 20)
+| company_id    | finalidade        | ano_mes | me_controle_e5w | me_documental | me_documental_lig | emitidas_ON  | emitidas_ON_lig | tes_ON   | tes_ON_lig | q_ON         | q_ON_lig     | doc_ON  | doc_ON_lig | tes_doc_ON | tes_doc_ON_lig | q_PN | q_PN_lig | doc_PN | doc_PN_lig |
+| ---           | ---               | ---     | ---             | ---           | ---               | ---          | ---             | ---      | ---        | ---          | ---          | ---     | ---        | ---        | ---            | ---  | ---      | ---    | ---        |
+| str           | str               | str     | f64             | f64           | f64               | f64          | f64             | f64      | f64        | f64          | f64          | str     | str        | str        | str            | f64  | f64      | str    | str        |
+|---------------|-------------------|---------|-----------------|---------------|-------------------|--------------|-----------------|----------|------------|--------------|--------------|---------|------------|------------|----------------|------|----------|--------|------------|
+| BR_CVM_025399 | dezembro_formacao | 2024-12 | 2.0574e8        | 2.0574e8      | 2.0574e8          | 9.140944e6   | 9.140944e6      | 253692.0 | 253692.0   | 8.887252e6   | 8.887252e6   | 147940  | 147940     | 147940     | 147940         | 0.0  | 0.0      | 147940 | 147940     |
+| BR_CVM_025399 | mensal            | 2024-08 | 2.9937e8        | 2.9937e8      | 2.9937e8          | 2.28523689e8 | 2.28523689e8    | 0.0      | 0.0        | 2.28523689e8 | 2.28523689e8 | 1263840 | 1263840    | 1263840    | 1263840        | 0.0  | 0.0      | 140410 | 140410     |
+| BR_CVM_025399 | mensal            | 2024-09 | 1.0421e7        | 1.0421e7      | 2.6052e8          | 9.140944e6   | 2.285236e8      | 0.0      | 0.0        | 9.140944e6   | 2.285236e8   | 141742  | 141742     | 1263840    | 1263840        | 0.0  | 0.0      | 141742 | 141742     |
+| BR_CVM_025399 | mensal            | 2024-10 | 2.1856e8        | 2.1856e8      | 2.1856e8          | 9.140944e6   | 9.140944e6      | 0.0      | 0.0        | 9.140944e6   | 9.140944e6   | 142219  | 142219     | 1263840    | 1263840        | 0.0  | 0.0      | 142219 | 142219     |
+| BR_CVM_025399 | mensal            | 2024-11 | 2.4890e8        | 2.5040e8      | 2.4890e8          | 9.140944e6   | 9.140948e6      | 2284.48  | 57112.0    | 9.1387e6     | 9.083836e6   | 142219  | 142510     | 142510     | 142510         | 0.0  | 0.0      | 142219 | 142219     |
+| BR_CVM_025399 | mensal            | 2024-12 | 2.1029e8        | 2.1156e8      | 2.1029e8          | 9.140944e6   | 9.140948e6      | 2284.48  | 57112.0    | 9.1387e6     | 9.083836e6   | 142219  | 142510     | 142510     | 142510         | 0.0  | 0.0      | 142219 | 142219     |
+| BR_CVM_025399 | mensal            | 2025-01 | 1.8467e8        | 1.8579e8      | 1.8467e8          | 9.140944e6   | 9.140944e6      | 2284.48  | 57112.0    | 9.1387e6     | 9.083832e6   | 144075  | 144075     | 142510     | 142510         | 0.0  | 0.0      | 144075 | 144075     |
+| BR_CVM_025399 | mensal            | 2025-02 | 1.9766e8        | 1.9886e8      | 1.9766e8          | 9.140944e6   | 9.140944e6      | 2284.48  | 57112.0    | 9.1387e6     | 9.083832e6   | 144075  | 144075     | 142510     | 142510         | 0.0  | 0.0      | 144075 | 144075     |
+| BR_CVM_025399 | mensal            | 2025-03 | 1.8690e8        | 1.8690e8      | 1.8690e8          | 9.140944e6   | 9.140944e6      | 253692.0 | 253692.0   | 8.887252e6   | 8.887252e6   | 145182  | 145182     | 146017     | 146017         | 0.0  | 0.0      | 145182 | 145182     |
+
+### caso BR_CVM_011975 (controle E5w | controle | ligada)
+shape: (10, 20)
+| company_id    | finalidade        | ano_mes | me_controle_e5w | me_documental | me_documental_lig | emitidas_ON | emitidas_ON_lig | tes_ON | tes_ON_lig | q_ON     | q_ON_lig | doc_ON | doc_ON_lig | tes_doc_ON | tes_doc_ON_lig | q_PN | q_PN_lig | doc_PN | doc_PN_lig |
+| ---           | ---               | ---     | ---             | ---           | ---               | ---         | ---             | ---    | ---        | ---      | ---      | ---    | ---        | ---        | ---            | ---  | ---      | ---    | ---        |
+| str           | str               | str     | f64             | f64           | f64               | f64         | f64             | f64    | f64        | f64      | f64      | str    | str        | str        | str            | f64  | f64      | str    | str        |
+|---------------|-------------------|---------|-----------------|---------------|-------------------|-------------|-----------------|--------|------------|----------|----------|--------|------------|------------|----------------|------|----------|--------|------------|
+| BR_CVM_011975 | dezembro_formacao | 2018-12 | 1.9692e7        | 1.9692e7      | 1.9692e7          | 1.8e6       | 1.8e6           | 0.0    | 0.0        | 1.8e6    | 1.8e6    | 84053  | 84053      | null       | null           | 0.0  | 0.0      | 84053  | 84053      |
+| BR_CVM_011975 | mensal            | 2018-11 | 1.0674e8        | 1.0674e8      | 1.0674e8          | 9e6         | 9e6             | 0.0    | 0.0        | 9e6      | 9e6      | 66085  | 66085      | null       | null           | 0.0  | 0.0      | 66085  | 66085      |
+| BR_CVM_011975 | mensal            | 2018-12 | 9.846e7         | 9.846e7       | 9.846e7           | 9e6         | 9e6             | 0.0    | 0.0        | 9e6      | 9e6      | 66085  | 66085      | null       | null           | 0.0  | 0.0      | 66085  | 66085      |
+| BR_CVM_011975 | mensal            | 2019-01 | 7.992e7         | 7.992e7       | 7.992e7           | 9e6         | 9e6             | 0.0    | 0.0        | 9e6      | 9e6      | 66085  | 66085      | null       | null           | 0.0  | 0.0      | 66085  | 66085      |
+| BR_CVM_011975 | mensal            | 2019-02 | 5.58e7          | 5.58e7        | 5.58e7            | 9e6         | 9e6             | 0.0    | 0.0        | 9e6      | 9e6      | 66085  | 66085      | null       | null           | 0.0  | 0.0      | 66085  | 66085      |
+| BR_CVM_011975 | mensal            | 2019-03 | 7.182e7         | 7.182e7       | 7.182e7           | 9e6         | 9e6             | 0.0    | 0.0        | 9e6      | 9e6      | 66085  | 66085      | null       | null           | 0.0  | 0.0      | 66085  | 66085      |
+| BR_CVM_011975 | mensal            | 2019-04 | 3.933e7         | 3.933e7       | 3.933e7           | 9e6         | 9e6             | 0.0    | 0.0        | 9e6      | 9e6      | 66085  | 66085      | null       | null           | 0.0  | 0.0      | 66085  | 66085      |
+| BR_CVM_011975 | mensal            | 2019-05 | 5.274e6         | 5.274e6       | 5.274e6           | 1.8e6       | 1.8e6           | 0.0    | 0.0        | 1.8e6    | 1.8e6    | 84053  | 84053      | null       | null           | 0.0  | 0.0      | 84053  | 84053      |
+| BR_CVM_011975 | mensal            | 2019-06 | 3.2184e6        | 3.2184e6      | 3.2184e6          | 360000.0    | 360000.0        | 0.0    | 0.0        | 360000.0 | 360000.0 | 84799  | 84799      | null       | null           | 0.0  | 0.0      | 84799  | 84799      |
+| BR_CVM_011975 | mensal            | 2019-07 | 3.564e6         | 3.564e6       | 3.564e6           | 360000.0    | 360000.0        | 0.0    | 0.0        | 360000.0 | 360000.0 | 84799  | 84799      | null       | null           | 0.0  | 0.0      | 84799  | 84799      |
+
+### caso BR_CVM_011258 (controle E5w | controle | ligada)
+shape: (7, 20)
+| company_id    | finalidade        | ano_mes | me_controle_e5w | me_documental | me_documental_lig | emitidas_ON | emitidas_ON_lig | tes_ON | tes_ON_lig | q_ON        | q_ON_lig    | doc_ON | doc_ON_lig | tes_doc_ON | tes_doc_ON_lig | q_PN        | q_PN_lig    | doc_PN | doc_PN_lig |
+| ---           | ---               | ---     | ---             | ---           | ---               | ---         | ---             | ---    | ---        | ---         | ---         | ---    | ---        | ---        | ---            | ---         | ---         | ---    | ---        |
+| str           | str               | str     | f64             | f64           | f64               | f64         | f64             | f64    | f64        | f64         | f64         | str    | str        | str        | str            | f64         | f64         | str    | str        |
+|---------------|-------------------|---------|-----------------|---------------|-------------------|-------------|-----------------|--------|------------|-------------|-------------|--------|------------|------------|----------------|-------------|-------------|--------|------------|
+| BR_CVM_011258 | dezembro_formacao | 2010-12 | 1.8012e9        | 1.8012e9      | 1.8012e9          | 8.8696e11   | 8.8696e11       | 0.0    | 0.0        | 8.8696e11   | 8.8696e11   | 3744   | 3744       | null       | null           | 0.0         | 0.0         | 3744   | 3744       |
+| BR_CVM_011258 | mensal            | 2010-10 | null            | null          | null              | null        | null            | null   | null       | null        | null        | null   | null       | null       | null           | null        | null        | null   | null       |
+| BR_CVM_011258 | mensal            | 2010-11 | null            | null          | null              | null        | null            | null   | null       | null        | null        | null   | null       | null       | null           | null        | null        | null   | null       |
+| BR_CVM_011258 | mensal            | 2010-12 | 180117.73822    | 180117.73822  | 180117.73822      | 8.8695913e7 | 8.8695913e7     | 0.0    | 0.0        | 8.8695913e7 | 8.8695913e7 | 3744   | 3744       | null       | null           | 2.1002999e7 | 2.1002999e7 | 3744   | 3744       |
+| BR_CVM_011258 | mensal            | 2011-01 | 202660.849158   | 202660.849158 | 202660.849158     | 8869.591281 | 8869.591281     | 0.0    | 0.0        | 8869.591281 | 8869.591281 | 3744   | 3744       | null       | null           | 2100.299829 | 2100.299829 | 3744   | 3744       |
+| BR_CVM_011258 | mensal            | 2011-02 | 1.7307e9        | 1.7307e9      | 1.7307e9          | 8.8695913e7 | 8.8695913e7     | 0.0    | 0.0        | 8.8695913e7 | 8.8695913e7 | 4704   | 4704       | null       | null           | 2.1002999e7 | 2.1002999e7 | 4704   | 4704       |
+| BR_CVM_011258 | mensal            | 2011-03 | 2.2436e9        | 2.2436e9      | 2.2436e9          | 8.8695913e7 | 8.8695913e7     | 0.0    | 0.0        | 8.8695913e7 | 8.8695913e7 | 4704   | 4704       | null       | null           | 2.1002999e7 | 2.1002999e7 | 4704   | 4704       |
+[conferir] fim: código 0, pico 2.16 GB (teto 4.0 GB), 6.2 s

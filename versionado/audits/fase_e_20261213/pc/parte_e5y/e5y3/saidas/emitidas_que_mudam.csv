@@ -1,0 +1,3 @@
+company_id,especie,tipo_doc,doc_id,versao,data_ref,data_pub,emitidas_no_documento,emitidas,base_do_documento,data_ref_efetiva,ln_base_pre,ln_base_pos,fator_para_base_anterior,emitidas_lig,base_do_documento_lig,data_ref_efetiva_lig,ln_base_pre_lig,ln_base_pos_lig,fator_para_base_anterior_lig
+BR_CVM_025399,ON,FRE,141742,6,2024-09-16,2024-09-16,9140944.0,9140944.0,sem_evento_no_intervalo,2024-09-16,,,,228523600.0,pos_evento_antecipado_pela_quantidade,2024-10-07,,-3.8945641801393885e-7,0.04
+BR_CVM_025399,ON,ITR,142510,1,2024-09-30,2024-11-04,9140948.0,9140948.0,pre_evento,2024-09-30,4.3759147035052545e-7,3.2188762624596707,,9140948.0,pos_evento,2024-11-04,-3.2188753872767304,4.3759147012848095e-7,

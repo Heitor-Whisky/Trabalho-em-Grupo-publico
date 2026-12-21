@@ -1,0 +1,290 @@
+{
+ "17415": [
+  {
+   "company_id": "BR_CVM_020931",
+   "ano": 2011,
+   "Versao": "16",
+   "ent": "2012-05-11",
+   "fim": "2011-12-31",
+   "especie": "ON",
+   "Quantidade_Inicial": "1337200",
+   "Quantidade_Final": "3323700"
+  },
+  {
+   "company_id": "BR_CVM_020931",
+   "ano": 2011,
+   "Versao": "16",
+   "ent": "2012-05-11",
+   "fim": "2010-12-31",
+   "especie": "ON",
+   "Quantidade_Inicial": "290000",
+   "Quantidade_Final": "1337200"
+  },
+  {
+   "company_id": "BR_CVM_020931",
+   "ano": 2011,
+   "Versao": "16",
+   "ent": "2012-05-11",
+   "fim": "2009-12-31",
+   "especie": "ON",
+   "Quantidade_Inicial": "180000",
+   "Quantidade_Final": "290000"
+  },
+  {
+   "company_id": "BR_CVM_020931",
+   "ano": 2011,
+   "Versao": "16",
+   "ent": "2012-05-11",
+   "fim": "2008-12-31",
+   "especie": "ON",
+   "Quantidade_Inicial": "0",
+   "Quantidade_Final": "180000"
+  }
+ ],
+ "linhas": {
+  "total": 4983,
+  "em_curso": 83,
+  "docs": 76,
+  "cias": 60,
+  "entregue_depois_do_fim": 82,
+  "por_ano_fre": {
+   "2010": 8,
+   "2011": 6,
+   "2012": 10,
+   "2013": 5,
+   "2014": 1,
+   "2015": 1,
+   "2016": 3,
+   "2017": 6,
+   "2018": 2,
+   "2019": 13,
+   "2020": 11,
+   "2021": 10,
+   "2022": 7
+  }
+ },
+ "r3_situacao": [
+  {
+   "finalidade": "dezembro_formacao",
+   "sit": "confere",
+   "linhas": 4,
+   "cias": 4,
+   "dif_pct_emitidas": 0.0,
+   "acima_0_1pct": 0,
+   "repete_anterior": 4
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "sit": "difere, só depois",
+   "linhas": 1,
+   "cias": 1,
+   "dif_pct_emitidas": 0.392,
+   "acima_0_1pct": 1,
+   "repete_anterior": 1
+  },
+  {
+   "finalidade": "mensal",
+   "sit": "confere",
+   "linhas": 54,
+   "cias": 6,
+   "dif_pct_emitidas": 0.0,
+   "acima_0_1pct": 0,
+   "repete_anterior": 44
+  },
+  {
+   "finalidade": "mensal",
+   "sit": "difere, já conhecida",
+   "linhas": 2,
+   "cias": 2,
+   "dif_pct_emitidas": 0.135,
+   "acima_0_1pct": 1,
+   "repete_anterior": 2
+  },
+  {
+   "finalidade": "mensal",
+   "sit": "difere, só depois",
+   "linhas": 13,
+   "cias": 4,
+   "dif_pct_emitidas": 0.392,
+   "acima_0_1pct": 6,
+   "repete_anterior": 13
+  },
+  {
+   "finalidade": "mensal",
+   "sit": "sem outro documento",
+   "linhas": 17,
+   "cias": 2,
+   "dif_pct_emitidas": null,
+   "acima_0_1pct": 0,
+   "repete_anterior": 17
+  }
+ ],
+ "r3_difere_acima_0_1pct": [
+  {
+   "company_id": "BR_CVM_020494",
+   "especie": "ON",
+   "finalidade": "dezembro_formacao",
+   "sit": "difere, só depois",
+   "doc_id": "37107",
+   "data_ref": "2013-12-31",
+   "q": 160000.0,
+   "outro_doc": "65855",
+   "outro_tipo": "FRE_tesouraria",
+   "outra_q": 852800.0,
+   "len": 1,
+   "de": "2013-12",
+   "ate": "2013-12",
+   "dif_pct_emitidas": 0.39,
+   "repete_anterior": true,
+   "nulas": 0
+  },
+  {
+   "company_id": "BR_CVM_020494",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "sit": "difere, só depois",
+   "doc_id": "37107",
+   "data_ref": "2013-12-31",
+   "q": 160000.0,
+   "outro_doc": "65855",
+   "outro_tipo": "FRE_tesouraria",
+   "outra_q": 852800.0,
+   "len": 6,
+   "de": "2014-05",
+   "ate": "2014-10",
+   "dif_pct_emitidas": 0.39,
+   "repete_anterior": true,
+   "nulas": 0
+  },
+  {
+   "company_id": "BR_CVM_026034",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "sit": "difere, já conhecida",
+   "doc_id": "113741",
+   "data_ref": "2021-12-31",
+   "q": 8998919.0,
+   "outro_doc": "112965",
+   "outro_tipo": "DFP",
+   "outra_q": 7891885.0,
+   "len": 1,
+   "de": "2022-04",
+   "ate": "2022-04",
+   "dif_pct_emitidas": 0.13,
+   "repete_anterior": true,
+   "nulas": 0
+  }
+ ],
+ "e5m_situacao": [
+  {
+   "finalidade": "dezembro_formacao",
+   "sit": "confere",
+   "linhas": 4,
+   "cias": 4,
+   "dif_pct_emitidas": 0.0,
+   "acima_0_1pct": 0,
+   "repete_anterior": 4
+  },
+  {
+   "finalidade": "dezembro_formacao",
+   "sit": "difere, só depois",
+   "linhas": 1,
+   "cias": 1,
+   "dif_pct_emitidas": 0.392,
+   "acima_0_1pct": 1,
+   "repete_anterior": 1
+  },
+  {
+   "finalidade": "mensal",
+   "sit": "confere",
+   "linhas": 54,
+   "cias": 6,
+   "dif_pct_emitidas": 0.0,
+   "acima_0_1pct": 0,
+   "repete_anterior": 44
+  },
+  {
+   "finalidade": "mensal",
+   "sit": "difere, já conhecida",
+   "linhas": 2,
+   "cias": 2,
+   "dif_pct_emitidas": 0.135,
+   "acima_0_1pct": 1,
+   "repete_anterior": 2
+  },
+  {
+   "finalidade": "mensal",
+   "sit": "difere, só depois",
+   "linhas": 13,
+   "cias": 4,
+   "dif_pct_emitidas": 0.392,
+   "acima_0_1pct": 6,
+   "repete_anterior": 13
+  },
+  {
+   "finalidade": "mensal",
+   "sit": "sem outro documento",
+   "linhas": 17,
+   "cias": 2,
+   "dif_pct_emitidas": null,
+   "acima_0_1pct": 0,
+   "repete_anterior": 17
+  }
+ ],
+ "e5m_difere_acima_0_1pct": [
+  {
+   "company_id": "BR_CVM_020494",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "sit": "difere, só depois",
+   "doc_id": "37107",
+   "data_ref": "2013-12-31",
+   "q": 160000.0,
+   "outro_doc": "65855",
+   "outro_tipo": "FRE_tesouraria",
+   "outra_q": 852800.0,
+   "len": 6,
+   "de": "2014-05",
+   "ate": "2014-10",
+   "dif_pct_emitidas": 0.39,
+   "repete_anterior": true,
+   "nulas": 0
+  },
+  {
+   "company_id": "BR_CVM_020494",
+   "especie": "ON",
+   "finalidade": "dezembro_formacao",
+   "sit": "difere, só depois",
+   "doc_id": "37107",
+   "data_ref": "2013-12-31",
+   "q": 160000.0,
+   "outro_doc": "65855",
+   "outro_tipo": "FRE_tesouraria",
+   "outra_q": 852800.0,
+   "len": 1,
+   "de": "2013-12",
+   "ate": "2013-12",
+   "dif_pct_emitidas": 0.39,
+   "repete_anterior": true,
+   "nulas": 0
+  },
+  {
+   "company_id": "BR_CVM_026034",
+   "especie": "ON",
+   "finalidade": "mensal",
+   "sit": "difere, já conhecida",
+   "doc_id": "113741",
+   "data_ref": "2021-12-31",
+   "q": 8998919.0,
+   "outro_doc": "112965",
+   "outro_tipo": "DFP",
+   "outra_q": 7891885.0,
+   "len": 1,
+   "de": "2022-04",
+   "ate": "2022-04",
+   "dif_pct_emitidas": 0.13,
+   "repete_anterior": true,
+   "nulas": 0
+  }
+ ]
+}

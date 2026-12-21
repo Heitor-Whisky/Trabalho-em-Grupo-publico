@@ -106,3 +106,76 @@ Abaixo, para cada item: o que achei, a leitura dos casos e uma regra possível, 
 3. **Tesouraria negativa:** vale o módulo quando ele coincide com uma posição vizinha; senão, NA.
 4. **Data efetiva de reapresentação com a mesma quantidade:** a da primeira versão.
 5. **Item (d):** aguarda a lista das 83 linhas.
+
+## Complemento (segundo commit): casos lidos, correções e o item (d)
+
+**Como rodou**
+- Scripts: `scripts/e5z_complemento.py`, `e5z_complemento2.py` e `e5m_abertos_em_curso_copia.py`. Este último é a cópia do script da E5m; a fila é `fila_compl.sh`.
+- Rodaram pelo `conferir` depois da E5y3, com a trava livre. O pico ficou abaixo de 0,3 GB.
+- Fonte: a ligada da E5y2. Para tudo o que é lido aqui, ela é igual ao controle.
+- Saídas: em `complemento/`.
+
+### (a) Os casos que faltavam: qual escala bate com os vizinhos
+
+| companhia | o que os documentos mostram | veredito |
+|---|---|---|
+| 020028 | A tesouraria é coerente em todas as fontes: FRE 2009 com 462.100, FRE 2010 com 70.000, ITR 06/2011 com 433 × 1000, e DFP 2011 com 401 × 1000, que bate com o FRE (401.190). O problema está nas **emitidas**: os FRE 1812, 3836 e 4519 (08/2010 a 02/2011) trazem 1,5 mi e o FRE 8410 (05/2011) traz 56,65 mi. A razão é 37,8 e não há evento no ledger; o único é a bonificação de 2017. | A tesouraria está certa. As emitidas de 1,5 mi estão fora de linha, sem explicação. As 6 linhas de 11/2010 a 04/2011 dividem por elas. |
+| 021180 | Mesmo padrão. Os FRE 2259, 3264 e 3623 (08 a 11/2010) trazem 671.784 emitidas, e o FRE 3899 (12/2010) traz 168,9 mi. Contra essas emitidas, a tesouraria de 511.100 é **76%**, e não 2,2% como escrevi no primeiro commit. | O mesmo defeito de emitidas. Sem efeito hoje: essas linhas não têm valor de mercado. |
+| 022365 | A tesouraria do FRE 28444 (3.588.956 em 2012) segue 5.709.275 (2013) e 7.954.632 (ITR 06/2014, sem ×1000). Contra as 265,8 mi do próprio documento, é 1,35%. As emitidas de 10,4 mi vêm dos FRE de 03/2011 a 12/2012. Em 02/2011 eram 186,1 mi, depois 265,8 mi, sem evento. | A tesouraria é real e está na escala certa. O problema são as emitidas de 10,4 mi. Elas afetam também as linhas mensais de 2012-10 a 2013-03, que têm tesouraria zero. |
+| 027910 | Nos ITR 06/2025 e 09/2025 os números estão nos campos errados. O ITR 06 traz emitidas de 739,8 mi ON e 315 mi PN, e tesouraria de 82,2 mi ON e 35 mi PN. O ITR 09 traz emitidas de 82,2 mi PN e tesouraria de 315 mi ON. O FRE de 10/2025 traz 168,6 mi ON e 149,0 mi PN; a DFP 2025 traz tesouraria de 13,1 e 13,7 mi. | Nenhuma escala bate, nem o bruto (82.200 e 315.000) nem o ×1000. É erro de campo: fica NA. |
+| 013986 | O ITR 03/2026 traz 280.207.650, sem ×1000. A DFP 2025 tinha 28.208.827, e o ITR 06/2026 traz 30.980.893. 280.207.650 = 10 × 28.020.765. | Erro de um dígito (×10), nem escala nem recompra. Os ITR 06 e 09/2025 (28.209 × 1000) estão certos. |
+| 004537 | A linha 2020-06 usa o ITR 94518 (entregue em 30/06/2020), com 582.361 ON e 7.350.361 PN. Esse documento não está na tabela de tesouraria (fonte nula). O ITR 94671, da mesma data e entregue 9 dias depois, traz 23.100 e 297.600, iguais à DFP 2019 e aos ITR seguintes. | Não é escala; a razão é cerca de 25. No corte, só existia o documento errado. Afeta 1 linha. |
+| 019615 (reconferido) | A DFP 2019 traz 370.000 no bruto, **igual** ao FRE de 31/12/2019 (370.000). O ITR 09/2019 traz 130.000 no bruto, entre 1.905.000 (12/2018) e 370.000 (12/2019). | A DFP está em unidades: está provado que o ×1000 está errado. O ITR é a mesma coisa, mas só pela ordem de grandeza, porque nenhum vizinho bate a 1%. |
+| 006505 (reconferido) | Todos os ITR de 2019 a 2021 trazem 300 no bruto (× 1000 = 300.000), e o FRE traz 300.000. O ITR 06/2021 traz 300.000 no bruto. | Está em unidades: está provado que o ×1000 está errado. |
+
+**Correção da regra (a).** A regra do primeiro commit ("vale o bruto se bater a 1% com o vizinho") dava NA para o ITR 09/2019 da 019615, e eu o tinha chamado de unidades. A proposta revista, sem decidir:
+
+1. Se o bruto é igual (a 1%) a uma posição da **mesma data** em outra fonte, vale o bruto. Caso da DFP 2019 da 019615.
+2. Se o resultado com ×1000 salta mais de 10× contra a posição anterior, e o bruto é igual (a 1%) a ela, vale o bruto. Caso da 006505.
+3. Se a posição salta mais de 10× contra a anterior, que não é zero, e nada a concilia, fica NA. Cai aqui o ITR 09/2019 da 019615, a 027910 e o ×10 da 013986.
+- No corte, só a posição anterior está disponível. Uma recompra real grande, partindo de um saldo pequeno, também cairia em NA; é o custo da regra.
+
+**Achado novo, fora da tesouraria.** As emitidas dos primeiros FRE de 020028, 021180 e 022365 diferem por 25× a 250× do documento seguinte, sem evento. Regra possível: quando as emitidas de um FRE diferem mais de 10× das do documento seguinte da companhia, e não há evento entre os dois, ficam NA. É a mesma mecânica do item (a), aplicada às emitidas.
+
+### (b) Correção: contagem pelo detector proposto e a tolerância
+
+- **No primeiro commit, os números estavam errados.** Os "9 posições e 30 linhas" vinham de um teste de igualdade exata, e as "101 linhas" eram linhas do FRE para leitura, não linhas do painel.
+- **O detector proposto:** posição ITR/DFP em que a espécie X recebe v > 0, a outra espécie do mesmo documento é zero, e no documento anterior a outra espécie tinha v (ou v × 1000) e X era zero. A contagem é sobre as linhas do painel (`complemento/b_detector_*.csv`):
+
+| tolerância | posições | companhias | linhas | inclui |
+|---|---|---|---|---|
+| 1% | 11 | 5 | 36 | 002453, 008656, 011258, 019569, 024112 (2020 e 2026) |
+| 2% | 12 | 6 | 42 | + 012653 (30,61 mi contra 30,11 mi, a 1,65%) |
+| 5% | 13 | 7 | 44 | + 014826 (239 mil contra 233 mil, que pode ser compra real) |
+
+- **012653 escapa da regra a 1%.** O FRE que confirma a espécie PN (30,61 mi) só foi entregue em 30/05/2014, depois de as linhas começarem. A tolerância de 2% pega o caso sem incluir o 014826.
+- A 019569 troca a espécie a cada trimestre de 2024 e 2025 (ON, PN, ON).
+- A linha de 2018 da 024112 não aparece pelo detector, porque vem do FRE.
+
+### (c) Correção: contagem e o que se sabe no corte
+
+- **São 27 posições negativas: 23 de FRE, em 4 companhias, e 4 de ITR, em 2 companhias.** No primeiro commit eu escrevi 22 e 5. Os 4 ITR são o 96021 e o 98404 da 022349 e o 129981 e o 132020 da 023507.
+- **No corte**, olhando só para trás:
+  - 023507: a posição positiva anterior é a DFP 2022, com 181.400, entregue em 02/03/2023. É igual ao módulo, então a regra vale sem olhar à frente.
+  - 022349 ITR 06/2020 (−65.000): a anterior é o ITR 03/2020, com 65.000. A regra vale.
+  - 022349 ITR 09/2020 (−4.000): a anterior é 65.000, e só a DFP 2020 (+4.000, entregue em 03/2021) confirma o módulo. No corte, fica NA nas linhas de 2020-11 a 2021-02.
+
+### (d) Os 83: reproduzidos
+
+- Rodei o script da E5m (`e5m_abertos_em_curso.py`, cópia sem mudança) sobre o controle e a ligada da E5y2.
+- **O resultado é o mesmo da E5m:** 83 linhas da tabela aberta `fre_tesouraria` (de 4.983), em 76 documentos e 60 companhias. São posições do exercício do próprio ano do FRE com data no fim do exercício; 82 delas foram entregues depois do fim.
+- Ligada e controle são iguais.
+- No painel, 17 posições, de 16 companhias, são usadas em 91 linhas (`complemento/d_abertos_em_curso_e5y2.csv`). Para cada uma, comparo com o outro documento da mesma data (ITR/DFP, ou o FRE seguinte):
+
+| situação | linhas | companhias e posição |
+|---|---|---|
+| confere | 58 meses + 4 dezembros | 019763, 019909, 020842, 021342, 022136, 022357, 022365 (2022), 024260 |
+| difere, e o documento divergente já estava entregue | 2 meses | 016292 (02/2022: FRE com 4,06 mi, DFP com 5,05 mi, 0,09%); 026034 (04/2022: FRE com 9,00 mi, DFP com 7,89 mi, 0,13%) |
+| difere, e só um documento posterior corrige | 13 meses + 1 dezembro | 020338 (04/2011, 0,04%); 020494 (2013-02/03 com 0,05%, e 2013-12 a 2014-10 com **0,39%**: 160.000 contra 852.800); 022055 (04/2020, 0,004%); 022691 (2019-02 a 04, 0,02%) |
+| sem outro documento | 17 meses | 006505 (2014-05 a 09, zero); 022187 (2011-05 a 2012-04, zero) |
+
+- **"A posição mais recente corrige?":** a posição mais recente é a do outro documento da mesma data.
+  - Ela corrige 4 companhias (14 linhas), mas só depois do corte.
+  - Já estava disponível e não foi usada em 2 companhias (2 linhas).
+  - Acima de 0,1% das emitidas ficam só o 020494 (0,39%) e o 026034 (0,13%).
+- **Regra possível:** quando, na mesma data, há posição de ITR/DFP entregue antes da linha, ela tem prioridade sobre a posição do exercício em curso do FRE. É o caso de 016292 e 026034. Para os que só um documento posterior corrige, nada muda no corte.
