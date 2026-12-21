@@ -97,6 +97,8 @@ class Config:
             out["rad_conferencia"] = str(self.do_projeto(d["rad_conferencia"]))
         if d.get("conversoes_curadas"):     # fase E (E5o): conversões entre espécies curadas e versionadas no checkout; sem a chave, o arquivo original do FF3
             out["conversoes_curadas"] = str(self.do_projeto(d["conversoes_curadas"]))
+        if d.get("documentos_extra"):      # fase E (E5t/E5u): pasta de ITR/DFP baixados do RAD fora das fontes do FF3 (docs/<código>_<data>_<ITR|DFP>_<ID>.zip), declarados arquivo a arquivo
+            out["documentos_extra"] = str(self.caminho(d["documentos_extra"]))
         for chave in ("constantes", "constantes_camada", "datados"):
             out[chave] = {k: ([str(self.caminho(x)) for x in v] if isinstance(v, list) else str(self.caminho(v))) for k, v in d.get(chave, {}).items()}
         # o eB2 lê a COTAHIST com o parser do MarketData; no FF3, o do projeto de origem (PROJ/marketdata). No pacote, o do próprio checkout: o

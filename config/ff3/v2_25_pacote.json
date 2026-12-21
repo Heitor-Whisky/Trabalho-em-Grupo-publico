@@ -66,5 +66,6 @@
   "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": true
  },
  "rad_versoes": "C:/motor_execucoes/fre_versoes_rad_20261207",
- "conversoes_curadas": "versionado/insumos/ff3/conversoes_curadas.csv"
+ "conversoes_curadas": "versionado/insumos/ff3/conversoes_curadas.csv",
+ "documentos_extra": "C:/motor_execucoes/ff3_documentos_extra_20261220"
 }

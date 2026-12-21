@@ -670,7 +670,8 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
     ivd = {r["ID_DOC"]: (r["DT_RECEB"], r["versao"]) for r in iv.iter_rows(named=True)}
     linhas, reg, vistos = [], [], set()
     fontes_docs = []
-    for p in sorted(_F.glob("recuperacoes_*/**/docs/*.zip")):
+    _extra = __import__("comum").DOCUMENTOS_EXTRA      # fase E (E5u): pasta própria de ITR/DFP baixados do RAD (chave "documentos_extra"), lida como os zips arquivados
+    for p in sorted(_F.glob("recuperacoes_*/**/docs/*.zip")) + (sorted(_extra.glob("docs/*.zip")) if _extra is not None else []):
         m = _re.match(r"^([A-Z0-9]+)_(\d{4}-\d{2}-\d{2})_(ITR|DFP)_(\d+)\.zip$", p.name)
         if m:
             fontes_docs.append((p, m.group(4), m.group(3), m.group(2)))
