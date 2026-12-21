@@ -1,0 +1,11 @@
+id_rad,na_coleta,versao,entregue,zip_mb,zip_apagado,zip_no_pc,trechos_no_pc
+105574,True,1,2021-05-31,9.1,sim,False,True
+106186,True,3,2021-06-28,9.2,sim,False,True
+106730,True,4,2021-07-28,9.2,sim,False,True
+107404,True,5,2021-08-09,9.1,sim,False,True
+108541,True,6,2021-09-09,9.5,sim,False,True
+109512,True,7,2021-11-08,9.5,sim,False,True
+110722,True,8,2021-12-13,9.5,sim,False,True
+111674,True,9,2022-02-09,9.5,sim,False,True
+113689,True,10,2022-04-11,9.8,sim,False,True
+114704,False,,,,,False,False

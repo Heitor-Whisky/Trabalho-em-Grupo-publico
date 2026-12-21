@@ -1,0 +1,31 @@
+['evento_id', 'company_id', 'classe', 'data_ex', 'label', 'razao', 'fontes', 'status_data_ex', 'data_aprovacao', 'isins', 'data_ex_realinhada', 'linhas_de_origem', 'resultado_documental_v29', 'data_ex_documentada', 'documento_entregue_em', 'data_ex_estimada_por_salto_de_preco', 'especie']
+shape: (7, 5)
+| label                 | n   | mn        | md       | mx       |
+| ---                   | --- | ---       | ---      | ---      |
+| str                   | u32 | f64       | f64      | f64      |
+|-----------------------|-----|-----------|----------|----------|
+| CLASSE_ADICIONAL_V211 | 16  | 0.01      | 1.029838 | 4.0      |
+| GRUPAMENTO            | 232 | 0.0000003 | 0.1      | 0.5      |
+| BONIFICACAO           | 189 | 1.00161   | 1.1      | 10.0     |
+| DESDOBRAMENTO         | 175 | 1.25      | 4.0      | 1500.0   |
+| DOCUMENTADO_R5        | 7   | 0.000001  | 0.05     | 0.1      |
+| DOCUMENTADO_V211      | 6   | 0.1       | 0.57808  | 1.056976 |
+| DOCUMENTADO_V213      | 2   | 1.307653  | 1.653827 | 2.0      |
+shape: (3, 16)
+| ano_mes | finalidade | d          | a          | emitidas_ON  | doc_ON | tipo_doc_ON | ref_ON     | tes_ON   | tes_doc_ON | tes_ref_ON | n_eventos_ON | escala_x1000_ON | emitidas_PN  | tes_PN        | tes_doc_PN |
+| ---     | ---        | ---        | ---        | ---          | ---    | ---         | ---        | ---      | ---        | ---        | ---          | ---             | ---          | ---           | ---        |
+| str     | str        | date       | date       | f64          | str    | str         | date       | f64      | str        | date       | i64          | bool            | f64          | f64           | str        |
+|---------|------------|------------|------------|--------------|--------|-------------|------------|----------|------------|------------|--------------|-----------------|--------------|---------------|------------|
+| 2021-06 | mensal     | 2021-06-30 | 2021-06-30 | 6.4405e9     | 106186 | FRE         | 2021-06-28 | 30000.0  | 103972     | 2021-03-31 | 0            | false           | 1.57727241e8 | 1.812e6       | 103972     |
+| 2022-01 | mensal     | 2022-01-31 | 2022-01-31 | 6.4405e9     | 110722 | FRE         | 2021-12-13 | 30000.0  | 109727     | 2021-09-30 | 0            | false           | 1.57727241e8 | 1.812e6       | 109727     |
+| 2023-02 | mensal     | 2023-02-28 | 2023-02-28 | 6.44531021e8 | 123136 | FRE         | 2023-01-19 | 6.4405e7 | 121606     | 2022-09-30 | 0            | false           | 1.5772724e7  | 181199.998851 | 121606     |
+acoes_docs_emitidas_temporal ['company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'estado_desde', 'estado_ate', 'data_pub', 'data_ref', 'emitidas', 'escala_corrigida_x1000', 'escala_evidencia', 'base_do_documento', 'data_ref_efetiva', 'descartado_por_inconsistencia', 'evidencia_exclusao', 'estado_emitidas']
+acoes_docs_tesouraria_temporal ['company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'data_ref', 'estado_desde', 'estado_ate', 'data_pub', 'tesouraria', 'escala_corrigida_x1000', 'base_tesouraria', 'data_ref_efetiva', 'estado_tesouraria']
+shape: (2, 2)
+| finalidade        | count |
+| ---               | ---   |
+| str               | u32   |
+|-------------------|-------|
+| mensal            | 59971 |
+| dezembro_formacao | 4744  |
+[conferir] fim: código 0, pico 0.09 GB (teto 4.0 GB), 0.6 s
