@@ -901,6 +901,7 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
         dr = __import__("datetime").date.fromisoformat(x["data_ref"]) if x["data_ref"] else None
         pub_idx, ver = ivd.get(doc_id, (None, None))
         pub = pub_idx or __import__("datetime").date.fromisoformat(data_nome)
+        # fase E (E5y): os zips de documentos_extra ficam fora das fontes; o registro guarda o caminho absoluto deles
         base = {"arquivo": (str(p.relative_to(_F)) if p.is_relative_to(_F) else p.as_posix()).replace("\\", "/"), "origem_arquivo": (next((f"coleta_enet_{v_}" for v_ in ("v220", "v219", "v213") if f"recuperacoes_{v_}" in str(p)), "coleta_enet_v212") if p.is_dir() else "zip_arquivado"), "company_id": cid, "tipo_doc": tipo, "doc_id": doc_id, "data_ref": dr, "data_pub": pub,
                 "data_pub_fonte": "indice_versoes_cvm" if pub_idx else "nome_do_arquivo", "escala_declarada": x["escala_declarada"],
                 "on_xml": x.get("QuantidadeAcaoOrdinariaCapitalIntegralizado"), "pn_xml": x.get("QuantidadeAcaoPreferencialCapitalIntegralizado"),
@@ -1467,7 +1468,7 @@ def alinhar_base(emit, ev):
                     ant = [y for y in docs[:i] if y["data_ref"] < x["data_ref"] and y["data_pub"] <= x["data_pub"] and y["emitidas"] and y["emitidas"] > 0]
                     if ant:
                         y = ant[-1]
-                        d10_ = y.get("_base_v215") in ("fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3")
+                        d10_ = y.get("_base_v215") in ("fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3", "pos_evento_antecipado_pela_quantidade")
                         yref = y["_ref_ef_v215"] if (d10_ or y.get("_base_v215") in ("pos_evento", "pos_fluxo_na_entrega")) else y["data_ref"]
                         y_q = y["emitidas"] / (y.get("_fator_v215") or 1.0) if d10_ else y["emitidas"]
                         f_ = math.exp(c_ref - cum_em(chave, yref))
@@ -1505,7 +1506,7 @@ def alinhar_base(emit, ev):
                     if ant:
                         y = ant[-1]
                         # v2.15 (D10): documento anterior corrigido pela D10 entra na base corrigida (referência efetiva e quantidade na base anterior ao evento)
-                        d10_ = y.get("_base_v215") in ("fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3")
+                        d10_ = y.get("_base_v215") in ("fre_quadro_17_1_base_anterior_reconciliada", "pos_evento_quadro_17_1_antecipado_sem_17_3", "pos_evento_antecipado_pela_quantidade")
                         c_y = cum_em(chave, y["_ref_ef_v215"] if d10_ else y["data_ref"])
                         y_q = y["emitidas"] / (y.get("_fator_v215") or 1.0) if d10_ else y["emitidas"]
                         ln_pre = math.log(x["emitidas"] / (y_q * math.exp(c_ref - c_y)))
@@ -1534,6 +1535,32 @@ def alinhar_base(emit, ev):
                             and all(_aut_depois_da_aprovacao_d35(d_, cid, evs_[0][0]) for d_ in (x, y_, z_)):
                         dx, rz = evs_[0]
                         base, ref_ef, fator_base = "pos_evento_antecipado_confirmado", dx - __import__("datetime").timedelta(days=1), rz
+            # fase E, E5x (cartão do pesquisador de 20/12/2026 23:58 UTC, "Tratar como já na base nova"; chave ANTECIPADO_PELA_QUANTIDADE): documento entregue antes
+            # da data ex de um evento de ações (até 120 dias antes dela) cuja quantidade é a de um documento dos 400 dias anteriores, entregue até ele, vezes a razão do
+            # evento (1%), e não a mesma quantidade, já está na base nova: vale na véspera da data ex dividido pela razão, como o antecipado da D35, e não prova a base
+            # antiga para os documentos seguintes. Pega o FRE que atualiza a quantidade sem atualizar a data de autorização do 17.1 (a D41 o trata como defasado):
+            # 025399 FRE 141742 de 16/09/2024 (grupamento 25:1, ex 08/10/2024)
+            if _cm_b2.ANTECIPADO_PELA_QUANTIDADE and base == "sem_evento_no_intervalo" and x["emitidas"] and x["emitidas"] > 0:
+                _td_aq = __import__("datetime").timedelta
+                lim_ = max(x["data_pub"], x["data_ref"])
+                evs_aq = [(dx, rz) for (dx, rz) in exd.get(chave, []) if lim_ < dx <= lim_ + _td_aq(days=120) and rz and abs(math.log(rz)) > 0.005]
+                if evs_aq:
+                    dx, rz = evs_aq[0]
+                    c_v = cum_em(chave, dx - _td_aq(days=1))
+                    for y in reversed(docs[:i]):
+                        if not (x["data_ref"] - _td_aq(days=400) <= y["data_ref"] < x["data_ref"] and y["data_pub"] <= x["data_pub"] and y["emitidas"] and y["emitidas"] > 0) \
+                                or y.get("_base_v215") == "pos_evento_antecipado_pela_quantidade":
+                            continue
+                        y_q = y["emitidas"] / (y.get("_fator_v215") or 1.0)
+                        y_v = y_q * math.exp(c_v - cum_em(chave, y.get("_ref_ef_v215") or y["data_ref"]))      # o anterior na véspera da data ex
+                        # E5y (revisão do PR 127): o documento mais recente que já traz a MESMA quantidade prova que ela não é nova (000094: aumento de capital
+                        # que coincide com a bonificação; 021490: ITR desatualizado); a busca para no primeiro documento igual, sem marcar
+                        if abs(math.log(x["emitidas"] / y_v)) < 0.01:
+                            break
+                        if abs(math.log(x["emitidas"] / (y_v * rz))) < 0.01:
+                            base, ref_ef, fator_base = "pos_evento_antecipado_pela_quantidade", dx - _td_aq(days=1), rz
+                            ln_post = math.log(x["emitidas"] / (y_v * rz))
+                            break
             linhas.append((cid, esp, x["doc_id"], x["versao"], x["tipo_doc"], base, ref_ef, ln_pre, ln_post, fator_base))
             x["_ref_ef_v215"], x["_fator_v215"], x["_base_v215"] = ref_ef, fator_base, base
     r = pl.DataFrame(linhas, schema={"company_id": pl.String, "especie": pl.String, "doc_id": pl.String, "versao": pl.Int64, "tipo_doc": pl.String, "base_do_documento": pl.String,
@@ -1572,16 +1599,22 @@ def alinhar_base_tesouraria(tes, emit, ev):
     datas_ev = {}
     for (cid, esp), g in ev.group_by(["company_id", "especie"]):
         datas_ev[(cid, esp)] = sorted(g["data_ex"].to_list())
-    base_emit = {(r["company_id"], r["especie"], r["doc_id"], r["versao"]): (r["base_do_documento"], r["data_ref_efetiva"]) for r in
-                 emit.select("company_id", "especie", "doc_id", "versao", "base_do_documento", "data_ref_efetiva").iter_rows(named=True)}
+    base_emit = {(r["company_id"], r["especie"], r["doc_id"], r["versao"]): (r["base_do_documento"], r["data_ref_efetiva"], r["fator_para_base_anterior"]) for r in
+                 emit.select("company_id", "especie", "doc_id", "versao", "base_do_documento", "data_ref_efetiva", "fator_para_base_anterior").iter_rows(named=True)}
     linhas = []
     for (cid, esp), g in tes.sort("data_ref", "data_pub").group_by(["company_id", "especie"], maintain_order=True):
         docs = g.to_dicts()
         chave = (cid, esp)
         for i, x in enumerate(docs):
-            base, origem, ref_ef, ln_pre, ln_pos = "sem_evento_no_intervalo", "n.a.", x["data_ref"], None, None
+            base, origem, ref_ef, ln_pre, ln_pos, fator_tes = "sem_evento_no_intervalo", "n.a.", x["data_ref"], None, None, None
             c_ref, c_pub = cum_em(chave, x["data_ref"]), cum_em(chave, x["data_pub"])
-            if abs(c_pub - c_ref) > 1e-12:
+            be_aq = base_emit.get((cid, esp, x["doc_id"], x["versao"]))
+            if _cm_b2.ANTECIPADO_PELA_QUANTIDADE and _cm_b2.TESOURARIA_BASE_DAS_EMITIDAS and x["tipo_doc"] in ("ITR", "DFP") and x["tesouraria"] \
+                    and be_aq and be_aq[0] == "pos_evento_antecipado_pela_quantidade":
+                # fase E, E5x (cartões de 20/12/2026): o ITR/DFP antecipado está inteiro na base nova; a tesouraria, do mesmo quadro, também (véspera da data ex, dividida
+                # pela razão, como as emitidas)
+                base, origem, ref_ef, fator_tes = be_aq[0], "mesma_base_das_emitidas", be_aq[1], be_aq[2]
+            elif abs(c_pub - c_ref) > 1e-12:
                 if not x["tesouraria"]:
                     base, origem = "irrelevante_tesouraria_zero", "n.a."
                 elif _cm_b2.TESOURARIA_BASE_DAS_EMITIDAS and x["tipo_doc"] in ("ITR", "DFP"):
@@ -1619,9 +1652,14 @@ def alinhar_base_tesouraria(tes, emit, ev):
                         if base == "pos_evento":
                             ref_ef = x["data_pub"]
             x["_ref_ef"] = ref_ef
-            linhas.append((cid, esp, x["doc_id"], x["versao"], x["tipo_doc"], x["data_ref"], base, origem, ref_ef, ln_pre, ln_pos))
-    r = pl.DataFrame(linhas, schema={"company_id": pl.String, "especie": pl.String, "doc_id": pl.String, "versao": pl.Int64, "tipo_doc": pl.String, "data_ref": pl.Date, "base_tesouraria": pl.String, "origem_base_tesouraria": pl.String, "data_ref_efetiva": pl.Date, "ln_tes_base_pre": pl.Float64, "ln_tes_base_pos": pl.Float64}, orient="row")
+            if fator_tes:
+                x["tesouraria"] = x["tesouraria"] / fator_tes          # o comparador dos seguintes fica na base anterior, como as emitidas
+            linhas.append((cid, esp, x["doc_id"], x["versao"], x["tipo_doc"], x["data_ref"], base, origem, ref_ef, ln_pre, ln_pos, fator_tes))
+    r = pl.DataFrame(linhas, schema={"company_id": pl.String, "especie": pl.String, "doc_id": pl.String, "versao": pl.Int64, "tipo_doc": pl.String, "data_ref": pl.Date, "base_tesouraria": pl.String, "origem_base_tesouraria": pl.String, "data_ref_efetiva": pl.Date, "ln_tes_base_pre": pl.Float64, "ln_tes_base_pos": pl.Float64, "fator_tes_base_anterior": pl.Float64}, orient="row")
     out = tes.join(r, on=["company_id", "especie", "doc_id", "versao", "tipo_doc", "data_ref"], how="left")
+    if _cm_b2.ANTECIPADO_PELA_QUANTIDADE:
+        out = out.with_columns(pl.when(pl.col("fator_tes_base_anterior").is_not_null()).then(pl.col("tesouraria") / pl.col("fator_tes_base_anterior")).otherwise(pl.col("tesouraria")).alias("tesouraria"))
+    out = out.drop("fator_tes_base_anterior")
     return out.with_columns(pl.concat_str([pl.when(pl.col("escala_corrigida_x1000")).then(pl.lit("escala_x1000;")).otherwise(pl.lit("")),
                                            pl.when(pl.col("data_ref_efetiva") != pl.col("data_ref")).then(pl.lit("referencia_efetiva_") + pl.col("base_tesouraria")).otherwise(pl.lit(""))]).alias("transformacoes_aplicadas"))
 

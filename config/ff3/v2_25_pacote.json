@@ -64,12 +64,14 @@
   "FRE_SO_O_AUMENTO": true,
   "TESOURARIA_BASE_DAS_EMITIDAS": true,
   "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": true,
+  "ANTECIPADO_PELA_QUANTIDADE": true,
   "D35_QUADRO_DEPOIS_DA_APROVACAO": true,
   "C6_17_3_DO_RAD": true,
   "DISTRIBUICAO_NO_RAD": true,
   "VIZINHO_COM_QUADRO_DESATUALIZADO": true
  },
  "rad_versoes": "C:/motor_execucoes/fre_versoes_rad_20261207",
+ "rad_conferencia": "versionado/insumos/ff3/rad_conferencia",
  "conversoes_curadas": "versionado/insumos/ff3/conversoes_curadas.csv",
  "documentos_extra": "C:/motor_execucoes/ff3_documentos_extra_20261220"
 }
