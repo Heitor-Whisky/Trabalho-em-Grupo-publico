@@ -1050,6 +1050,16 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                     anc = escolher(docs, a, d)
                     if anc is None:
                         anc = ancora_sintetica(ent, esp, a, d)
+                    if _cm0.FLUXOS_CURADOS is not None:
+                        row[f"ancora_contradiz_aumento_curado_{esp}"] = False
+                        if anc is not None and ent in homol and anc["ref"] > d and (anc["q"] or 0) > 0:
+                            # prova _r30 do PR 133 (012572, dezembro de 2018 na formação): a âncora é posterior à homologação, mas tirar dela o aumento provado não deixa ação
+                            # nenhuma: ela não o inclui (ou está errada na espécie) e não serve para d; vale o documento com referência até d
+                            em_h = MQ.Empresa(em.ev, fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"])[0], em.cv, em.ac, em.cd)
+                            st_h, inf_h = MQ.projetar(em_h, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=a)
+                            alt_h = escolher([x for x in docs if x["ref"] <= d], a, d) if not inf_h["indeterminado"] and sum(st_h.values()) <= 0 else None
+                            if alt_h is not None and any(e_ == esp and t_ <= d < h_ <= anc["ref"] for (e_, t_), h_ in homol[ent].items()):
+                                anc, row[f"ancora_contradiz_aumento_curado_{esp}"] = alt_h, True
                     ANC[esp] = anc
                     # M1 (revisão do PR 128): a seleção com as versões do RAD tiradas por prova ainda não entregue escolheria uma delas
                     pv_ = prova_distribuicao_rad([x for x in DIST_P.get(ent, {}).get(esp, []) if reorg is None or d < reorg or x["ref_doc"] >= reorg], docs, a, d)
