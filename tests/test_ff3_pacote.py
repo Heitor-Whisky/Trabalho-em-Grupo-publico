@@ -1209,7 +1209,8 @@ def test_e02_tesouraria_na_base_das_emitidas_do_mesmo_documento(tmp_path, monkey
 def _tes_vizinhos(tmp_path, monkeypatch, ligada):
     """E5z sintética: escala (006505, 019615, 011312), sinal (022349, 023507) e espécie (024112, 002453)."""
     e02 = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {k: ligada for k in (
-        "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_NEGATIVA_PELO_MODULO", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA")})
+        "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_NEGATIVA_PELO_MODULO", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA",
+        "TESOURARIA_VIZINHA_DISTANTE_IGUAL")})
     D = date.fromisoformat
 
     def t(c, e, doc, tipo, ref, pub, q, x=False):
@@ -1281,6 +1282,87 @@ def test_e02_tesouraria_conferida_pelas_vizinhas(tmp_path, monkeypatch):
     assert lig[("v2", "ON")] == (88679.0, "positivo", None)                                    # sem PN emitida no próprio ITR
     des = _tes_vizinhos(tmp_path, monkeypatch, False)
     assert des[("a2", "ON")] == (300000000.0, "positivo", None) and des[("n2", "ON")][0] == -65000.0 and des[("s2", "ON")][0] == 265461.0
+
+
+def test_e02_tesouraria_vizinha_distante_so_confirma_pelo_mesmo_numero(tmp_path, monkeypatch):
+    """Revisão do PR 129 (M1): sem vizinha a até 400 dias, a mais próxima de cada lado confirma a qualquer distância, se traz o mesmo número (2%)."""
+    D = date.fromisoformat
+
+    def roda(ligada):
+        e02 = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {
+            "TESOURARIA_ESCALA_PELOS_VIZINHOS": True, "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": True, "TESOURARIA_VIZINHA_DISTANTE_IGUAL": ligada})
+
+        def t(c, doc, tipo, ref, q, x=False):
+            return {"company_id": c, "especie": "PN", "doc_id": doc, "versao": 1, "tipo_doc": tipo, "data_ref": D(ref), "data_pub": D(ref), "tesouraria": q,
+                    "escala_corrigida_x1000": x, "estado_tesouraria": "positivo" if q else "zero_documentado"}
+        F = "FRE_tesouraria"
+        tes = pl.DataFrame([
+            t("A", "a0", F, "2018-12-31", 2352100.0), t("A", "a1", "ITR", "2020-03-31", 2352000.0, True), t("A", "a2", "DFP", "2020-12-31", 0.0),   # 002429
+            t("B", "b0", F, "2018-12-31", 2352.0), t("B", "b1", "ITR", "2020-03-31", 2352000.0, True),            # o número sem o x1000 é o igual
+            t("C", "c0", F, "2018-12-31", 2000000.0), t("C", "c1", "ITR", "2020-03-31", 2352000.0, True),         # mesma ordem, outro número
+            t("E", "e0", F, "2017-12-31", 2352100.0), t("E", "e1", F, "2018-12-31", 0.0), t("E", "e2", "ITR", "2020-03-31", 2352000.0, True),   # zero no meio
+            t("G", "g0", F, "2018-12-31", 1176050.0), t("G", "g1", "ITR", "2020-03-31", 2352000.0, True),         # desdobramento 2:1 no meio
+            t("H", "h0", F, "2018-12-31", 2352100.0), t("H", "h1", "ITR", "2020-03-31", 2352000.0),               # sem x1000: só a regra dos 10%
+            t("I", "i0", F, "2018-12-31", 2352100.0), t("I", "i1", "DFP", "2019-12-31", 900000.0), t("I", "i2", "ITR", "2020-03-31", 2352000.0),   # vizinha perto que não bate
+        ])
+        emit = tes.filter(pl.col("tipo_doc") == "ITR").select("company_id", "especie", "tipo_doc", "doc_id", "versao").with_columns(pl.lit(12810000.0).alias("emitidas"))
+        ev = pl.DataFrame([{"company_id": "G", "especie": "PN", "data_ex": D("2019-06-03"), "razao": 2.0}])
+        r = e02._conferir_tesouraria_pelos_vizinhos(tes, emit, ev)
+        return {x["doc_id"]: (x["tesouraria"], x["estado_tesouraria"], x["conferencia_tesouraria_vizinhos"]) for x in r.iter_rows(named=True)}
+    lig, des = roda(True), roda(False)
+    assert lig["a1"] == lig["g1"] == (2352000.0, "positivo", "escala_x1000_igual_a_vizinha_distante")
+    assert lig["b1"] == (2352.0, "positivo", "escala_do_documento_igual_a_vizinha_distante")
+    assert lig["h1"] == (2352000.0, "positivo", "acima_de_10pct_igual_a_vizinha_distante")
+    assert all(lig[d][1] == "indeterminada_escala_sem_vizinha" for d in ("c1", "e2"))
+    assert lig["i2"][1] == "indeterminada_acima_de_10pct_sem_documento_que_confirme"
+    assert all(des[d][1] == "indeterminada_escala_sem_vizinha" for d in ("a1", "b1", "c1", "e2", "g1")) and des["h1"][1].startswith("indeterminada_")
+
+
+def test_e02_tesouraria_item_15_1_so_confirma_e_so_depois_de_entregue(tmp_path, monkeypatch):
+    """Revisão do PR 129 (M5; 011991): o item 15.1 do FRE decide a escala pelo mesmo número (2%), só do FRE entregue até o corte, e não vira posição."""
+    D = date.fromisoformat
+
+    def roda(ligada, corte=None):
+        e02 = _e02_pacote(tmp_path / f"{ligada}{corte}", monkeypatch, dict(REGRAS_2_24) | {
+            "TESOURARIA_ESCALA_PELOS_VIZINHOS": True, "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": True, "TESOURARIA_VIZINHA_DISTANTE_IGUAL": True,
+            "TESOURARIA_ITEM_15_1_CONFIRMA": ligada})
+        arq = tmp_path / "item.csv"
+        arq.write_text("company_id,especie,id_rad,data_entrega,quantidade\n" + "".join(f"{c},ON,{i},{e},{q}\n" for c, i, e, q in (
+            ("A", 1, "2019-08-01", 107), ("A", 2, "2020-07-30", 107), ("B", 3, "2020-07-30", 107000), ("C", 4, "2020-07-30", 5000), ("E", 5, "2018-06-11", 107),
+            ("G", 6, "2020-07-30", 107), ("H", 7, "2020-07-30", 0), ("I", 8, "2020-07-30", 107000))), "utf8")
+        monkeypatch.setattr(sys.modules["comum"], "TESOURARIA_ITEM_15_1", arq)
+
+        def t(c, doc, tipo, ref, q, x=True):
+            return {"company_id": c, "especie": "ON", "doc_id": doc, "versao": 1, "tipo_doc": tipo, "data_ref": D(ref), "data_pub": D(ref), "tesouraria": q,
+                    "escala_corrigida_x1000": x, "estado_tesouraria": "positivo"}
+        tes = pl.DataFrame([t(c, c.lower(), "ITR", "2020-03-31", 107000.0) for c in "ABCEGH"] + [t("G", "g0", "FRE_tesouraria", "2017-12-31", 107000.0, False),
+                                                                                              t("I", "i", "ITR", "2020-03-31", 107000.0, False)])
+        emit = tes.filter(pl.col("tipo_doc") == "ITR").select("company_id", "especie", "tipo_doc", "doc_id", "versao").with_columns(pl.lit(686000.0).alias("emitidas"))
+        ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
+        r = e02._conferir_tesouraria_pelos_vizinhos(tes, emit, ev, corte)
+        assert r.height == tes.height                                                      # o item 15.1 não vira posição
+        return {x["doc_id"]: (x["tesouraria"], x["estado_tesouraria"], x["conferencia_tesouraria_vizinhos"]) for x in r.iter_rows(named=True)}
+    lig, antes, des = roda(True), roda(True, D("2020-06-30")), roda(False)
+    na = "indeterminada_escala_sem_vizinha"
+    assert lig["a"] == antes["a"] == (107.0, "positivo", "escala_do_documento_igual_a_item_15_1_do_fre")          # no corte de 06/2020, pelo FRE de 08/2019
+    assert lig["b"] == (107000.0, "positivo", "escala_x1000_igual_a_item_15_1_do_fre") and antes["b"][1] == na    # o FRE que confirma ainda não foi entregue
+    assert all(lig[d][1] == na for d in ("c", "e", "g", "h"))      # outro número; FRE a mais de 400 dias; as duas fontes se contradizem; zero não confirma
+    assert lig["i"] == (107000.0, "positivo", "acima_de_10pct_igual_a_item_15_1_do_fre")
+    assert all(des[d][1].startswith("indeterminada_") for d in ("a", "b", "c", "e", "h", "i"))
+
+
+def test_item_15_1_curado_e_a_leitura_da_e5a():
+    """O CSV curado traz as linhas da leitura do item 15.1 (parte_e5a), com a entrega e o sha256 de cada FRE; a 011991 diz 107 ON e 217 PN em todos os FRE desde 2019."""
+    ler = lambda p: list(csv.DictReader((ROOT / p).read_text("utf8").splitlines()))
+    cur = ler("versionado/insumos/ff3/rad_conferencia/tesouraria_item_15_1.csv")
+    orig = ler("versionado/audits/fase_e_20261213/pc/parte_e5a/item15_1_rad.csv")
+    assert {(int(r["company_id"][-6:]), r["especie"], r["id_rad"], r["data_entrega"], r["quantidade"], r["sha256"]) for r in cur} >= {
+        (int(r["cd_cvm"]), r["classe"], r["id"], r["entregue"][:10], r["quantidade"], r["sha256"]) for r in orig}
+    w = {(r["especie"], float(r["quantidade"])) for r in cur if r["company_id"] == "BR_CVM_011991" and r["data_entrega"] >= "2019"}
+    assert w == {("ON", 107.0), ("PN", 217.0)}
+    for r in cur:                                      # o próprio item prova a escala: quantidade / total da classe = percentual do XML (até 0,001 ponto)
+        if float(r["capital_classe"] or 0) > 0:
+            assert abs(100 * float(r["quantidade"]) / float(r["capital_classe"]) - float(r["percentual_xml"])) <= 0.001, r
 
 
 def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():

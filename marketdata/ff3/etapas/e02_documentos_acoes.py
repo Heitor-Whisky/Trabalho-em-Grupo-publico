@@ -1690,7 +1690,23 @@ TES_ACIMA_DAS_EMITIDAS_E5Z = 0.10      # fase E, E5z: tesouraria x1000 acima des
 DIAS_VIZINHA_E5Z = 400                 # distância máxima (referência) da posição vizinha
 
 
-def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
+def _item_15_1(corte):
+    """fase E (TESOURARIA_ITEM_15_1_CONFIRMA): linha AcoesTesouraria do item 15.1 (posição acionária) dos FRE, por companhia e espécie: [(entrega, quantidade, documento)],
+    só dos FRE entregues até o corte. O item não traz data: a referência é a entrega. Com a chave ligada, o arquivo curado é obrigatório."""
+    import csv as _csv
+    from datetime import date as _d
+
+    import comum as _cm_i
+    out = {}
+    with open(_cm_i.TESOURARIA_ITEM_15_1, encoding="utf8", newline="") as f:
+        for r in _csv.DictReader(f):
+            e_ = _d.fromisoformat(r["data_entrega"])
+            if (corte is None or e_ <= corte) and r["quantidade"]:
+                out.setdefault((r["company_id"], r["especie"]), []).append((e_, float(r["quantidade"]), r["id_rad"]))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev, corte=None):
     """fase E, E5z (cartões do pesquisador de 21/12/2026 09:17 UTC). Confere a tesouraria do ITR/DFP pelas posições vizinhas da mesma companhia e espécie (qualquer fonte:
     ITR, DFP ou FRE; outro documento; positiva; referência a até DIAS_VIZINHA_E5Z dias; levada pelos eventos de ações entre as referências). Vizinhas = a posição de
     referência mais recente até a da posição e a mais antiga a partir dela. Na contemporânea a função roda em cada corte, só com os documentos entregues até ele.
@@ -1704,6 +1720,12 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
         10% das emitidas do mesmo documento, nova ou que sobe (mais de 2% acima da posição anterior de qualquer fonte, zero inclusive, a até DIAS_VIZINHA_E5Z dias; sem
         posição anterior, nova), fica indeterminada (NA, com a causa) se nenhuma das vizinhas traz o mesmo número (2%): 013986 ITR 156475 (um dígito a mais), 027910
         06 e 09/2025 (campos trocados). Volta quando o documento que confirma é entregue.
+      * TESOURARIA_VIZINHA_DISTANTE_IGUAL (revisão do PR 129, M1; 002429 PN 2020): nas regras da escala e dos 10%, sem vizinha positiva a até DIAS_VIZINHA_E5Z dias, a
+        posição mais próxima de cada lado, a qualquer distância, confirma o valor (com ou sem o x1000) quando traz o mesmo número (2%), levada pelos eventos. Um zero mais
+        próximo daquele lado impede. Só a igualdade serve; a ordem de grandeza continua limitada a DIAS_VIZINHA_E5Z dias.
+      * TESOURARIA_ITEM_15_1_CONFIRMA (revisão do PR 129, M5; 011991): nas mesmas duas regras, sem vizinha positiva a até DIAS_VIZINHA_E5Z dias, também confirma, pelo mesmo
+        número (2%), a tesouraria do item 15.1 (posição acionária) do FRE entregue mais perto da referência, de cada lado, a até DIAS_VIZINHA_E5Z dias (e até o corte).
+        O item só confirma: não vira posição. Se uma fonte confirma o x1000 e outra o valor sem correção, a posição segue indeterminada.
       * TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR ("A do FRE ou do anterior"): ITR/DFP com tesouraria positiva numa espécie e zero na outra, cujo ITR/DFP anterior (já
         conferido) tem a mesma quantidade (2%, ou 1000x; 012653 DFP 2013 difere 1,65% do ITR anterior) na outra espécie e zero nesta: o saldo pulou de espécie. Vale a espécie do FRE da mesma referência que traz
         essa quantidade; sem esse FRE, a do documento anterior (024112 DFP 2020, 012653 DFP 2013). Se o FRE traz a quantidade na espécie do próprio documento, fica; também fica
@@ -1748,6 +1770,34 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
                 seg = (k_, p)
         return [p["tesouraria"] * math.exp(cum(ch, r["data_ref"]) - cum(ch, p["data_ref"])) for p in (x[1] for x in (ant, seg) if x is not None)]
 
+    def distantes(r, excluir_suspeitas):
+        """valores (levados pelos eventos) da posição mais próxima de cada lado, a qualquer distância, zero inclusive: um zero no meio quebra a continuidade do saldo."""
+        ch = (r["company_id"], r["especie"])
+        ant, seg = None, None
+        for p in por.get(ch, []):
+            if str(p["doc_id"]) == str(r["doc_id"]) or p["tesouraria"] is None or p["tesouraria"] < 0 or p["data_ref"] is None \
+                    or p["estado_tesouraria"].startswith("indeterminada_") or (excluir_suspeitas and p.get("_suspeita")):
+                continue
+            desemp = ((p["data_pub"] or p["data_ref"]).toordinal(), str(p["doc_id"]), p["versao"] or 0)
+            if p["data_ref"] <= r["data_ref"] and (ant is None or (p["data_ref"].toordinal(), *desemp) > ant[0]):
+                ant = ((p["data_ref"].toordinal(), *desemp), p)
+            if p["data_ref"] >= r["data_ref"] and (seg is None or (-p["data_ref"].toordinal(), *desemp) > seg[0]):
+                seg = ((-p["data_ref"].toordinal(), *desemp), p)
+        return [x[1]["tesouraria"] * math.exp(cum(ch, r["data_ref"]) - cum(ch, x[1]["data_ref"])) for x in (ant, seg) if x is not None and x[1]["tesouraria"] > 0]
+
+    item = _item_15_1(corte) if _cm_z.TESOURARIA_ITEM_15_1_CONFIRMA else {}
+
+    def confirmam(r, excluir_suspeitas):
+        """[(valor, causa)] que confirmam pelo mesmo número quando não há vizinha: a posição distante e o item 15.1 do FRE."""
+        out = [(v, "vizinha_distante") for v in distantes(r, excluir_suspeitas)] if _cm_z.TESOURARIA_VIZINHA_DISTANTE_IGUAL else []
+        ch = (r["company_id"], r["especie"])
+        perto = [x for x in item.get(ch, []) if abs((x[0] - r["data_ref"]).days) <= DIAS_VIZINHA_E5Z]
+        lados = [x for x in perto if x[0] <= r["data_ref"]][-1:] + [x for x in perto if x[0] > r["data_ref"]][:1]
+        return out + [(q_ * math.exp(cum(ch, r["data_ref"]) - cum(ch, e_)), "item_15_1_do_fre") for e_, q_, _ in lados if q_ > 0]
+
+    def causa_igual(valor, fontes):
+        return next((c for v, c in fontes if abs(valor / v - 1) <= 0.02), None)
+
     # 1. escala
     if esc_on:
         for r in L:
@@ -1759,7 +1809,13 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
             c_, u_ = r["tesouraria"], r["tesouraria"] / 1000.0
             dc = min((abs(math.log10(c_ / v)) for v in vs), default=None)
             du = min((abs(math.log10(u_ / v)) for v in vs), default=None)
-            if not vs:
+            fontes = confirmam(r, True) if not vs else []
+            ic, iu = causa_igual(c_, fontes), causa_igual(u_, fontes)
+            if ic and not iu:
+                r["_conf"] = f"escala_x1000_igual_a_{ic}"
+            elif iu and not ic:
+                r["tesouraria"], r["escala_corrigida_x1000"], r["_conf"] = u_, False, f"escala_do_documento_igual_a_{iu}"
+            elif not vs:
                 r["estado_tesouraria"] = r["_conf"] = "indeterminada_escala_sem_vizinha"
             elif dc <= 1 and dc <= du:
                 r["_conf"] = "escala_x1000_na_ordem_da_vizinha"
@@ -1799,7 +1855,12 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
                     ant = (k_, p)
             if ant is not None and r["tesouraria"] <= ant[1]["tesouraria"] * math.exp(cum(ch, r["data_ref"]) - cum(ch, ant[1]["data_ref"])) * 1.02:
                 continue
-            if any(abs(r["tesouraria"] / v - 1) <= 0.02 for v in vizinhas(r, False)):
+            vs = vizinhas(r, False)
+            if any(abs(r["tesouraria"] / v - 1) <= 0.02 for v in vs):
+                continue
+            ig = causa_igual(r["tesouraria"], confirmam(r, False)) if not vs else None
+            if ig:
+                r["_conf"] = r["_conf"] or f"acima_de_10pct_igual_a_{ig}"
                 continue
             marcar.append(r)
         for r in marcar:
@@ -2574,7 +2635,7 @@ def cadeia(itr, fre, ev, led, reg_arq, qc, com_pn, itr_arb=None, desc_doc=None):
     return itr, emit, errata, zt, dup, pre
 
 
-def cadeia_tesouraria(itr, tes_fre, emit, errata, zt, dup, ev, desc_doc=None):
+def cadeia_tesouraria(itr, tes_fre, emit, errata, zt, dup, ev, desc_doc=None, corte=None):
     """tesouraria dos documentos recebidos: ITR/DFP (escala do próprio documento) e FRE, sem os documentos/espécies descartados antes da triagem (composição zero, PN duplicada,
     errata da tesouraria); base antes/depois de evento decidida separadamente; corroboração."""
     kd = ["company_id", "tipo_doc", "doc_id", "versao"]
@@ -2585,7 +2646,7 @@ def cadeia_tesouraria(itr, tes_fre, emit, errata, zt, dup, ev, desc_doc=None):
             (desc_doc.filter(pl.col("campos").str.contains("tesouraria")).select("company_id", "doc_id", "especie") if desc_doc is not None and desc_doc.height
              else pl.DataFrame(schema={"company_id": pl.String, "doc_id": pl.String, "especie": pl.String})), on=["company_id", "doc_id", "especie"], how="anti").with_columns(pl.when(pl.col("tesouraria") == 0).then(pl.lit("zero_documentado")).when(pl.col("tesouraria") > 0).then(pl.lit("positivo")).otherwise(pl.lit("negativo_inconsistente")).alias("estado_tesouraria")).sort(*ORDEM_DOCS)
     if CHAVES_E5Z():
-        tes = _conferir_tesouraria_pelos_vizinhos(tes, emit, ev)
+        tes = _conferir_tesouraria_pelos_vizinhos(tes, emit, ev, corte)
     tes = alinhar_base_tesouraria(tes, emit, ev)
     return corroborar_tesouraria(tes, ev)
 
@@ -2636,7 +2697,7 @@ def estados_contemporaneos(itr_bruto, fre, tes_fre, ev, led, reg_arq, qc, com_pn
         it, em, err, zt, dup, _ = cadeia(itr_a, fre_a, ev, led, reg_arq, qc_a, com_pn, desc_doc=dd_a)
         _CORTE_ATUAL = None
         em = em.with_columns(pl.col("data_pub").alias("utilizavel_desde"))
-        ts = cadeia_tesouraria(it, tf_a, em, err, zt, dup, ev, dd_a)
+        ts = cadeia_tesouraria(it, tf_a, em, err, zt, dup, ev, dd_a, corte=a)
         for r in em.select(CHAVE_E + CAMPOS_ESTADO_E).iter_rows():
             k, v = r[:len(CHAVE_E)], r[len(CHAVE_E):]
             h = est_e.setdefault(k, [])
