@@ -38,6 +38,7 @@ Em 12/12/2026 o pesquisador pausou as melhorias para revisar a estrutura de arqu
 | [quantidade_de_acoes.md](pendencias/quantidade_de_acoes.md) | Aumento de capital, giro mínimo, FCA e Bemobi, trava sem prova contra os FREs, saltos de 20% a 50% (A4) | 0p |
 | [contas_e_versoes.md](pendencias/contas_e_versoes.md) | Obra de concessão no capex, ativo médio com a companhia-veículo (A1), versão 1 ausente (A2) | 0p |
 | [capitalizacao_no_pacote.md](pendencias/capitalizacao_no_pacote.md) | Capitalização única no pacote, etapas 1 a 7 e curadoria do mês novo | 0o |
+| [ff3_2_25_quantidade.md](pendencias/ff3_2_25_quantidade.md) | FF3 2.25: quantidade de ações, abertos dos PRs 128, 130, 131 e 133 | 0o |
 | [ebitda_divulgado.md](pendencias/ebitda_divulgado.md) | EBITDA divulgado no pacote e o juiz no motor; plano de melhorias de 28/11 | 0o, 0m |
 | [estresse_retornos_cadastro.md](pendencias/estresse_retornos_cadastro.md) | Deslistagem, arrendamento, Yahoo contra B3, dia-ex (B1 a B4) e menores da segunda bateria | 0q |
 | [rodada_e_publicacao.md](pendencias/rodada_e_publicacao.md) | Rodada5 e a publicação por regra; curadoria e ordem do preparo; cadeia e curadoria que continuam | 0r, 0n, 2, 3 |
