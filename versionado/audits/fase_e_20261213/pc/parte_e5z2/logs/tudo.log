@@ -1,0 +1,25 @@
+repo: 468829bf4f94ac64534292144aca6755b278c938
+cópia C:/motor_execucoes/ff3_pacote_v2_25_e5z2: 197 OK 2026-12-21T08:52:37-03:00
+sob_trava rc=1
+[
+ {
+  "passo": "cadeia",
+  "saida": 0,
+  "segundos": 1627,
+  "pico_gb": 2.87
+ },
+ {
+  "passo": "conferir",
+  "saida": 1,
+  "segundos": 40,
+  "pico_gb": 3.84
+ },
+ {
+  "passo": "linhas",
+  "saida": 0,
+  "segundos": 18,
+  "pico_gb": 3.53
+ }
+]_r27 depois: OK
+fora da declaração no e02: 0
+fim 2026-12-21T10:49:50-03:00

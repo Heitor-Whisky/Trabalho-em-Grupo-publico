@@ -1,0 +1,56 @@
+
+### BR_CVM_011312 ON 2020-09-30..2023-03-31
+shape: (23, 9)
+| tipo_doc       | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas  |
+| ---            | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---       |
+| str            | str    | i64    | date       | date       | f64        | bool                   | str               | f64       |
+|----------------|--------|--------|------------|------------|------------|------------------------|-------------------|-----------|
+| ITR            | 98421  | 1      | 2020-09-30 | 2020-11-12 | 30000.0    | true                   | positivo          | 5.7965e9  |
+| DFP            | 102340 | 1      | 2020-12-31 | 2021-03-29 | 30000.0    | true                   | positivo          | 5.7965e9  |
+| DFP            | 103694 | 2      | 2020-12-31 | 2021-05-10 | 30000.0    | true                   | positivo          | 5.7965e9  |
+| FRE_tesouraria | 105574 | 1      | 2020-12-31 | 2021-05-31 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 106186 | 3      | 2020-12-31 | 2021-06-28 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 106730 | 4      | 2020-12-31 | 2021-07-28 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 107404 | 5      | 2020-12-31 | 2021-08-09 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 108541 | 6      | 2020-12-31 | 2021-09-09 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 109512 | 7      | 2020-12-31 | 2021-11-08 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 110722 | 8      | 2020-12-31 | 2021-12-13 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 111674 | 9      | 2020-12-31 | 2022-02-09 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 113689 | 10     | 2020-12-31 | 2022-04-11 | 30595.0    | false                  | positivo          | null      |
+| FRE_tesouraria | 114704 | 12     | 2020-12-31 | 2022-05-10 | 30595.0    | false                  | positivo          | null      |
+| ITR            | 103972 | 1      | 2021-03-31 | 2021-05-13 | 30000.0    | true                   | positivo          | 5.7965e9  |
+| ITR            | 106352 | 2      | 2021-03-31 | 2021-07-07 | 30000.0    | true                   | positivo          | 5.7965e9  |
+| ITR            | 107583 | 1      | 2021-06-30 | 2021-08-11 | 6.4402e8   | true                   | positivo          | 6.4405e9  |
+| ITR            | 109727 | 1      | 2021-09-30 | 2021-11-10 | 30000.0    | true                   | positivo          | 5.7965e9  |
+| DFP            | 114301 | 1      | 2021-12-31 | 2022-05-05 | 6.4405e8   | true                   | positivo          | 6.4405e9  |
+| ITR            | 118172 | 1      | 2022-03-31 | 2022-06-29 | 6.4405e8   | true                   | positivo          | 6.4405e9  |
+| ITR            | 119687 | 1      | 2022-06-30 | 2022-08-11 | 6.4405e8   | true                   | positivo          | 6.4453e9  |
+| ITR            | 121606 | 1      | 2022-09-30 | 2022-11-09 | 6.4405e8   | true                   | positivo          | 6.4453e9  |
+| DFP            | 127122 | 1      | 2022-12-31 | 2023-05-22 | 6.4405e8   | true                   | positivo          | 6.4453e9  |
+| ITR            | 128443 | 1      | 2023-03-31 | 2023-06-14 | 6.4405e7   | true                   | positivo          | 6.44531e8 |
+
+### BR_CVM_005983 ON 2019-01-01..2021-03-31
+shape: (5, 9)
+| tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas |
+| ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---      |
+| str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64      |
+|----------|--------|--------|------------|------------|------------|------------------------|-------------------|----------|
+| ITR      | 93124  | 1      | 2020-03-31 | 2020-05-14 | 948.0      | false                  | positivo          | 4500.0   |
+| ITR      | 95955  | 1      | 2020-06-30 | 2020-08-12 | 948.0      | false                  | positivo          | 4500.0   |
+| ITR      | 98562  | 1      | 2020-09-30 | 2020-11-13 | 948.0      | false                  | positivo          | 4500.0   |
+| DFP      | 102406 | 1      | 2020-12-31 | 2021-03-30 | 948.0      | false                  | positivo          | 4500.0   |
+| ITR      | 104387 | 1      | 2021-03-31 | 2021-05-16 | 948.0      | false                  | positivo          | 4500.0   |
+
+### BR_CVM_009539 PN 2025-06-30..2026-12-31
+shape: (6, 9)
+| tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas    |
+| ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---         |
+| str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64         |
+|----------|--------|--------|------------|------------|------------|------------------------|-------------------|-------------|
+| DFP      | 152019 | 1      | 2025-06-30 | 2025-09-25 | 0.0        | false                  | zero_documentado  | 3.2029564e7 |
+| ITR      | 153260 | 1      | 2025-09-30 | 2025-11-14 | 0.0        | false                  | zero_documentado  | 3.2029564e7 |
+| ITR      | 154788 | 1      | 2025-12-31 | 2026-02-19 | 0.0        | false                  | zero_documentado  | 3.2029564e7 |
+| ITR      | 157459 | 1      | 2026-03-31 | 2026-05-14 | 0.0        | false                  | zero_documentado  | 3.2029564e7 |
+| DFP      | 161459 | 1      | 2026-06-30 | 2026-09-24 | 1.011666e7 | false                  | positivo          | 3.1560577e7 |
+| ITR      | 162560 | 1      | 2026-09-30 | 2026-11-13 | 1.011666e7 | false                  | positivo          | 2.1443917e7 |
+[conferir] fim: código 0, pico 0.04 GB (teto 4.0 GB), 0.5 s

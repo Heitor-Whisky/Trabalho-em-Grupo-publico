@@ -1,0 +1,5 @@
+[conferir 08:52:38] trabalho pesado em curso: FF3 2.25 r28b e r28x (PR 130 907e626e): cadeia --desde e02, conferir, linhas (pid 39132, desde 2026-12-21T08:51:46); uma conferência ou rodada por vez: esperando a vez
+trava obtida 10:21:42
+== {"passo": "cadeia", "saida": 0, "segundos": 1627, "pico_gb": 2.87}
+== {"passo": "conferir", "saida": 1, "segundos": 40, "pico_gb": 3.84}
+== {"passo": "linhas", "saida": 0, "segundos": 18, "pico_gb": 3.53}

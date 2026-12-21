@@ -1,0 +1,868 @@
+colunas de leitura: ['tesouraria_para_leitura_ON', 'tesouraria_para_leitura_PN'] | no controle: ['tesouraria_para_leitura_ON', 'tesouraria_para_leitura_PN']
+
+### linhas que viram NA (68) por causa de leitura na E5z2
+shape: (6, 5)
+| tesouraria_para_leitura_ON_n                            | tesouraria_para_leitura_PN_n                            | len | cias | lista                                                   |
+| ---                                                     | ---                                                     | --- | ---  | ---                                                     |
+| str                                                     | str                                                     | u32 | u32  | str                                                     |
+|---------------------------------------------------------|---------------------------------------------------------|-----|------|---------------------------------------------------------|
+| null                                                    | indeterminada_acima_de_10pct_sem_documento_que_confirme | 8   | 3    | BR_CVM_004537 BR_CVM_006173 BR_CVM_016632               |
+| null                                                    | indeterminada_escala_sem_vizinha                        | 10  | 1    | BR_CVM_002429                                           |
+| indeterminada_acima_de_10pct_sem_documento_que_confirme | null                                                    | 10  | 3    | BR_CVM_013986 BR_CVM_022187 BR_CVM_027910               |
+| indeterminada_escala_fora_da_ordem_das_vizinhas         | null                                                    | 12  | 4    | BR_CVM_011312 BR_CVM_019615 BR_CVM_021148 BR_CVM_021440 |
+| indeterminada_escala_sem_vizinha                        | indeterminada_escala_sem_vizinha                        | 24  | 2    | BR_CVM_011991 BR_CVM_027910                             |
+| indeterminada_negativa_sem_vizinha_igual                | null                                                    | 4   | 1    | BR_CVM_022349                                           |
+
+### linhas que viram NA, por companhia e causa
+shape: (14, 6)
+| company_id    | tesouraria_para_leitura_ON_n                            | tesouraria_para_leitura_PN_n                            | linhas | de      | ate     |
+| ---           | ---                                                     | ---                                                     | ---    | ---     | ---     |
+| str           | str                                                     | str                                                     | u32    | str     | str     |
+|---------------|---------------------------------------------------------|---------------------------------------------------------|--------|---------|---------|
+| BR_CVM_002429 | null                                                    | indeterminada_escala_sem_vizinha                        | 10     | 2019-12 | 2021-01 |
+| BR_CVM_004537 | null                                                    | indeterminada_acima_de_10pct_sem_documento_que_confirme | 1      | 2020-06 | 2020-06 |
+| BR_CVM_006173 | null                                                    | indeterminada_acima_de_10pct_sem_documento_que_confirme | 4      | 2011-11 | 2012-02 |
+| BR_CVM_011312 | indeterminada_escala_fora_da_ordem_das_vizinhas         | null                                                    | 1      | 2022-05 | 2022-05 |
+| BR_CVM_011991 | indeterminada_escala_sem_vizinha                        | indeterminada_escala_sem_vizinha                        | 23     | 2019-12 | 2022-02 |
+| BR_CVM_013986 | indeterminada_acima_de_10pct_sem_documento_que_confirme | null                                                    | 4      | 2026-04 | 2026-07 |
+| BR_CVM_016632 | null                                                    | indeterminada_acima_de_10pct_sem_documento_que_confirme | 3      | 2026-08 | 2026-10 |
+| BR_CVM_019615 | indeterminada_escala_fora_da_ordem_das_vizinhas         | null                                                    | 4      | 2019-10 | 2020-01 |
+| BR_CVM_021148 | indeterminada_escala_fora_da_ordem_das_vizinhas         | null                                                    | 3      | 2026-08 | 2026-10 |
+| BR_CVM_021440 | indeterminada_escala_fora_da_ordem_das_vizinhas         | null                                                    | 4      | 2012-12 | 2013-05 |
+| BR_CVM_022187 | indeterminada_acima_de_10pct_sem_documento_que_confirme | null                                                    | 3      | 2022-12 | 2023-04 |
+| BR_CVM_022349 | indeterminada_negativa_sem_vizinha_igual                | null                                                    | 4      | 2020-11 | 2021-02 |
+| BR_CVM_027910 | indeterminada_acima_de_10pct_sem_documento_que_confirme | null                                                    | 3      | 2026-08 | 2026-10 |
+| BR_CVM_027910 | indeterminada_escala_sem_vizinha                        | indeterminada_escala_sem_vizinha                        | 1      | 2025-10 | 2025-10 |
+
+### linhas da E5z2 com a causa nova em tesouraria_para_leitura_ON: 10
+shape: (10, 5)
+| company_id    | finalidade        | ano_mes | me_documental | tesouraria_para_leitura_ON                              |
+| ---           | ---               | ---     | ---           | ---                                                     |
+| str           | str               | str     | f64           | str                                                     |
+|---------------|-------------------|---------|---------------|---------------------------------------------------------|
+| BR_CVM_013986 | mensal            | 2026-04 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_013986 | mensal            | 2026-05 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_013986 | mensal            | 2026-06 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_013986 | mensal            | 2026-07 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_022187 | dezembro_formacao | 2022-12 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_022187 | mensal            | 2023-03 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_022187 | mensal            | 2023-04 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_027910 | mensal            | 2026-08 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_027910 | mensal            | 2026-09 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_027910 | mensal            | 2026-10 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+
+### linhas da E5z2 com a causa nova em tesouraria_para_leitura_PN: 10
+shape: (10, 5)
+| company_id    | finalidade | ano_mes | me_documental | tesouraria_para_leitura_PN                              |
+| ---           | ---        | ---     | ---           | ---                                                     |
+| str           | str        | str     | f64           | str                                                     |
+|---------------|------------|---------|---------------|---------------------------------------------------------|
+| BR_CVM_004537 | mensal     | 2020-06 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_006173 | mensal     | 2011-11 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_006173 | mensal     | 2011-12 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_006173 | mensal     | 2012-01 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_006173 | mensal     | 2012-02 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016632 | mensal     | 2026-08 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016632 | mensal     | 2026-09 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016632 | mensal     | 2026-10 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016705 | mensal     | 2023-10 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016705 | mensal     | 2023-11 | null          | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+colunas temporal: ['company_id', 'especie', 'tipo_doc', 'doc_id', 'versao', 'data_ref', 'estado_desde', 'estado_ate', 'data_pub', 'tesouraria', 'escala_corrigida_x1000', 'base_tesouraria', 'data_ref_efetiva', 'estado_tesouraria']
+
+### temporal: estados, controle
+shape: (3, 2)
+| estado_tesouraria      | len   |
+| ---                    | ---   |
+| str                    | u32   |
+|------------------------|-------|
+| negativo_inconsistente | 27    |
+| positivo               | 36829 |
+| zero_documentado       | 22343 |
+
+### temporal: estados, E5z2
+shape: (7, 3)
+| estado_tesouraria                                       | len   | cias |
+| ---                                                     | ---   | ---  |
+| str                                                     | u32   | u32  |
+|---------------------------------------------------------|-------|------|
+| indeterminada_acima_de_10pct_sem_documento_que_confirme | 14    | 10   |
+| indeterminada_escala_fora_da_ordem_das_vizinhas         | 5     | 5    |
+| indeterminada_escala_sem_vizinha                        | 61    | 6    |
+| indeterminada_negativa_sem_vizinha_igual                | 2     | 1    |
+| negativo_inconsistente                                  | 23    | 4    |
+| positivo                                                | 36766 | 285  |
+| zero_documentado                                        | 22343 | 405  |
+
+### temporal E5z2: posições com algum corte indeterminado: 77, cias 18; por estado final no documento
+shape: (3, 3)
+| final_indeterminada | len | cias |
+| ---                 | --- | ---  |
+| bool                | u32 | u32  |
+|---------------------|-----|------|
+| true                | 66  | 11   |
+| null                | 2   | 2    |
+| false               | 9   | 8    |
+
+### posições NA só até um documento posterior (temporal indeterminada, final não): 9, cias 8
+shape: (19, 11)
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | estado_desde | estado_ate | tesouraria | estado_tesouraria                                       |
+| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---          | ---        | ---        | ---                                                     |
+| str           | str     | str      | str    | i64    | date       | date       | date         | date       | f64        | str                                                     |
+|---------------|---------|----------|--------|--------|------------|------------|--------------|------------|------------|---------------------------------------------------------|
+| BR_CVM_005983 | ON      | ITR      | 93124  | 1      | 2020-03-31 | 2020-05-14 | 2020-05-31   | 2020-08-31 | 948.0      | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_005983 | ON      | ITR      | 93124  | 1      | 2020-03-31 | 2020-05-14 | 2020-08-31   | null       | 948.0      | positivo                                                |
+| BR_CVM_006173 | PN      | ITR      | 12752  | 1      | 2011-09-30 | 2011-11-11 | 2011-11-30   | 2012-03-31 | 9.608901e6 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_006173 | PN      | ITR      | 12752  | 1      | 2011-09-30 | 2011-11-11 | 2012-03-31   | null       | 9.608901e6 | positivo                                                |
+| BR_CVM_009539 | PN      | DFP      | 161459 | 1      | 2026-06-30 | 2026-09-24 | 2026-09-30   | 2026-11-30 | 1.011666e7 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_009539 | PN      | DFP      | 161459 | 1      | 2026-06-30 | 2026-09-24 | 2026-11-30   | null       | 1.011666e7 | positivo                                                |
+| BR_CVM_011312 | ON      | DFP      | 114301 | 1      | 2021-12-31 | 2022-05-05 | 2022-05-31   | 2022-06-30 | 6.4405e8   | indeterminada_escala_fora_da_ordem_das_vizinhas         |
+| BR_CVM_011312 | ON      | DFP      | 114301 | 1      | 2021-12-31 | 2022-05-05 | 2022-06-30   | null       | 6.4405e8   | positivo                                                |
+| BR_CVM_016632 | PN      | ITR      | 160426 | 1      | 2026-06-30 | 2026-08-11 | 2026-08-31   | 2026-11-30 | 758622.0   | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016632 | PN      | ITR      | 160426 | 1      | 2026-06-30 | 2026-08-11 | 2026-11-30   | null       | 758622.0   | positivo                                                |
+| BR_CVM_019615 | ON      | ITR      | 88803  | 1      | 2019-09-30 | 2019-10-24 | 2019-10-31   | 2020-05-31 | 1.3e8      | indeterminada_escala_fora_da_ordem_das_vizinhas         |
+| BR_CVM_019615 | ON      | ITR      | 88803  | 1      | 2019-09-30 | 2019-10-24 | 2020-05-31   | null       | 130000.0   | positivo                                                |
+| BR_CVM_021440 | ON      | DFP      | 24776  | 1      | 2012-12-31 | 2013-03-07 | 2013-03-31   | 2014-06-30 | 2.5599e7   | indeterminada_escala_fora_da_ordem_das_vizinhas         |
+| BR_CVM_021440 | ON      | DFP      | 24776  | 1      | 2012-12-31 | 2013-03-07 | 2014-06-30   | null       | 25599.0    | positivo                                                |
+| BR_CVM_027910 | PN      | ITR      | 151730 | 1      | 2025-06-30 | 2025-09-02 | 2025-09-30   | 2025-10-31 | 35000.0    | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_027910 | PN      | ITR      | 151730 | 1      | 2025-06-30 | 2025-09-02 | 2025-10-31   | 2026-03-31 | 3.5e7      | indeterminada_escala_sem_vizinha                        |
+| BR_CVM_027910 | PN      | ITR      | 151730 | 1      | 2025-06-30 | 2025-09-02 | 2026-03-31   | null       | 3.5e7      | positivo                                                |
+| BR_CVM_027910 | PN      | ITR      | 153418 | 1      | 2025-09-30 | 2025-11-14 | 2025-11-30   | 2026-03-31 | 3.5e7      | indeterminada_escala_sem_vizinha                        |
+| BR_CVM_027910 | PN      | ITR      | 153418 | 1      | 2025-09-30 | 2025-11-14 | 2026-03-31   | null       | 3.5e7      | positivo                                                |
+
+### causas temporais dessas posições
+shape: (3, 3)
+| estado_tesouraria                                       | len | cias |
+| ---                                                     | --- | ---  |
+| str                                                     | u32 | u32  |
+|---------------------------------------------------------|-----|------|
+| indeterminada_escala_sem_vizinha                        | 2   | 1    |
+| indeterminada_escala_fora_da_ordem_das_vizinhas         | 3   | 3    |
+| indeterminada_acima_de_10pct_sem_documento_que_confirme | 5   | 5    |
+colunas fre_para_leitura: ['company_id', 'especie', 'data_ref', 'ano_fre', 'tesouraria', 'data_pub', 'doc_id', 'versao', 'tipo_doc', 'pub_primeira_fre', 'dt_refer', 'causa_leitura', 'leitura_desde', 'emitidas_no_fre', 'emitidas_na_data', 'tesouraria_outra_especie_itr']
+
+### contexto BR_CVM_004537: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 1 de 2020-06 a 2020-06
+shape: (16, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas    |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---         |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64         |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------------|-------------|
+| ON      | ITR      | 88959  | 1      | 2019-09-30 | 2019-11-01 | 11900.0    | false                  | positivo          | 8.174413e6  |
+| ON      | DFP      | 91592  | 1      | 2019-12-31 | 2020-03-16 | 23100.0    | false                  | positivo          | 8.174413e6  |
+| ON      | ITR      | 94671  | 2      | 2020-03-31 | 2020-07-09 | 23100.0    | false                  | positivo          | 8.174413e6  |
+| ON      | ITR      | 96235  | 2      | 2020-06-30 | 2020-08-17 | 23100.0    | false                  | positivo          | 8.174413e6  |
+| ON      | ITR      | 98729  | 2      | 2020-09-30 | 2020-11-17 | 23100.0    | false                  | positivo          | 8.174413e6  |
+| ON      | DFP      | 102652 | 1      | 2020-12-31 | 2021-04-05 | 78942.0    | false                  | positivo          | 8.174413e6  |
+| ON      | ITR      | 104264 | 1      | 2021-03-31 | 2021-05-14 | 83042.0    | false                  | positivo          | 8.174413e6  |
+| ON      | ITR      | 107962 | 2      | 2021-06-30 | 2021-08-16 | 0.0        | false                  | zero_documentado  | 8.091371e6  |
+| PN      | ITR      | 88959  | 1      | 2019-09-30 | 2019-11-01 | 41300.0    | false                  | positivo          | 1.192657e7  |
+| PN      | DFP      | 91592  | 1      | 2019-12-31 | 2020-03-16 | 297600.0   | false                  | positivo          | 1.192657e7  |
+| PN      | ITR      | 94671  | 2      | 2020-03-31 | 2020-07-09 | 297600.0   | false                  | positivo          | 1.192657e7  |
+| PN      | ITR      | 96235  | 2      | 2020-06-30 | 2020-08-17 | 297600.0   | false                  | positivo          | 1.192657e7  |
+| PN      | ITR      | 98729  | 2      | 2020-09-30 | 2020-11-17 | 297600.0   | false                  | positivo          | 1.1973166e7 |
+| PN      | DFP      | 102652 | 1      | 2020-12-31 | 2021-04-05 | 429911.0   | false                  | positivo          | 1.1973166e7 |
+| PN      | ITR      | 104264 | 1      | 2021-03-31 | 2021-05-14 | 510011.0   | false                  | positivo          | 1.1973166e7 |
+| PN      | ITR      | 107962 | 2      | 2021-06-30 | 2021-08-16 | 0.0        | false                  | zero_documentado  | 1.1505332e7 |
+
+### contexto BR_CVM_004537: temporal E5z2 (estados indeterminados por corte)
+shape: (1, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                                       |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                                                     |
+| str     | str      | str    | date       | date         | date       | f64        | str                                                     |
+|---------|----------|--------|------------|--------------|------------|------------|---------------------------------------------------------|
+| PN      | ITR      | 94518  | 2020-03-31 | 2020-06-30   | 2020-07-31 | 7.350361e6 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+
+### contexto BR_CVM_011991: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 23 de 2019-12 a 2022-02
+shape: (22, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---      |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64      |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------------|----------|
+| ON      | ITR      | 94067  | 1      | 2020-03-31 | 2020-06-17 | 107000.0   | true                   | positivo          | 686000.0 |
+| ON      | ITR      | 96545  | 1      | 2020-06-30 | 2020-08-27 | 107000.0   | true                   | positivo          | 686000.0 |
+| ON      | ITR      | 98614  | 1      | 2020-09-30 | 2020-11-16 | 107000.0   | true                   | positivo          | 686000.0 |
+| ON      | DFP      | 101036 | 1      | 2020-12-31 | 2021-03-18 | 107000.0   | true                   | positivo          | 686000.0 |
+| ON      | ITR      | 104051 | 1      | 2021-03-31 | 2021-05-13 | 107000.0   | true                   | positivo          | 686000.0 |
+| ON      | ITR      | 107588 | 1      | 2021-06-30 | 2021-08-12 | 107000.0   | true                   | positivo          | 686000.0 |
+| ON      | ITR      | 109735 | 1      | 2021-09-30 | 2021-11-11 | 107000.0   | true                   | positivo          | 686000.0 |
+| ON      | DFP      | 112743 | 1      | 2021-12-31 | 2022-03-21 | 0.0        | true                   | zero_documentado  | 686000.0 |
+| ON      | ITR      | 115092 | 1      | 2022-03-31 | 2022-05-13 | 0.0        | true                   | zero_documentado  | 686000.0 |
+| ON      | ITR      | 119417 | 1      | 2022-06-30 | 2022-08-10 | 0.0        | true                   | zero_documentado  | 686000.0 |
+| ON      | ITR      | 121844 | 1      | 2022-09-30 | 2022-11-11 | 0.0        | true                   | zero_documentado  | 686000.0 |
+| PN      | ITR      | 94067  | 1      | 2020-03-31 | 2020-06-17 | 217000.0   | true                   | positivo          | 1.372e6  |
+| PN      | ITR      | 96545  | 1      | 2020-06-30 | 2020-08-27 | 217000.0   | true                   | positivo          | 1.372e6  |
+| PN      | ITR      | 98614  | 1      | 2020-09-30 | 2020-11-16 | 217000.0   | true                   | positivo          | 1.372e6  |
+| PN      | DFP      | 101036 | 1      | 2020-12-31 | 2021-03-18 | 217000.0   | true                   | positivo          | 1.372e6  |
+| PN      | ITR      | 104051 | 1      | 2021-03-31 | 2021-05-13 | 217000.0   | true                   | positivo          | 1.372e6  |
+| PN      | ITR      | 107588 | 1      | 2021-06-30 | 2021-08-12 | 217000.0   | true                   | positivo          | 1.372e6  |
+| PN      | ITR      | 109735 | 1      | 2021-09-30 | 2021-11-11 | 217000.0   | true                   | positivo          | 1.372e6  |
+| PN      | DFP      | 112743 | 1      | 2021-12-31 | 2022-03-21 | 0.0        | true                   | zero_documentado  | 1.372e6  |
+| PN      | ITR      | 115092 | 1      | 2022-03-31 | 2022-05-13 | 0.0        | true                   | zero_documentado  | 1.372e6  |
+| PN      | ITR      | 119417 | 1      | 2022-06-30 | 2022-08-10 | 0.0        | true                   | zero_documentado  | 1.372e6  |
+| PN      | ITR      | 121844 | 1      | 2022-09-30 | 2022-11-11 | 0.0        | true                   | zero_documentado  | 1.372e6  |
+
+### contexto BR_CVM_011991: temporal E5z2 (estados indeterminados por corte)
+shape: (14, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                              |
+| str     | str      | str    | date       | date         | date       | f64        | str                              |
+|---------|----------|--------|------------|--------------|------------|------------|----------------------------------|
+| ON      | ITR      | 94067  | 2020-03-31 | 2020-06-30   | null       | 107000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 94067  | 2020-03-31 | 2020-06-30   | null       | 217000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 96545  | 2020-06-30 | 2020-08-31   | null       | 107000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 96545  | 2020-06-30 | 2020-08-31   | null       | 217000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 98614  | 2020-09-30 | 2020-11-30   | null       | 107000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 98614  | 2020-09-30 | 2020-11-30   | null       | 217000.0   | indeterminada_escala_sem_vizinha |
+| ON      | DFP      | 101036 | 2020-12-31 | 2021-03-31   | null       | 107000.0   | indeterminada_escala_sem_vizinha |
+| PN      | DFP      | 101036 | 2020-12-31 | 2021-03-31   | null       | 217000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 104051 | 2021-03-31 | 2021-05-31   | null       | 107000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 104051 | 2021-03-31 | 2021-05-31   | null       | 217000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 107588 | 2021-06-30 | 2021-08-31   | null       | 107000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 107588 | 2021-06-30 | 2021-08-31   | null       | 217000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 109735 | 2021-09-30 | 2021-11-30   | null       | 107000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 109735 | 2021-09-30 | 2021-11-30   | null       | 217000.0   | indeterminada_escala_sem_vizinha |
+
+### contexto BR_CVM_016101: posições de todas as fontes no controle (janela ±15 meses das posições alteradas)
+shape: (24, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas  |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---       |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64       |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------------|-----------|
+| ON      | ITR      | 130391 | 1      | 2023-06-30 | 2023-08-14 | 33000.0    | true                   | positivo          | 6.0422e7  |
+| ON      | ITR      | 132149 | 1      | 2023-09-30 | 2023-11-09 | 33000.0    | true                   | positivo          | 6.326e7   |
+| ON      | DFP      | 135175 | 1      | 2023-12-31 | 2024-03-26 | 33000.0    | true                   | positivo          | 6.3267e7  |
+| ON      | ITR      | 137546 | 1      | 2024-03-31 | 2024-05-15 | 33000.0    | true                   | positivo          | 6.933e7   |
+| ON      | ITR      | 140646 | 1      | 2024-06-30 | 2024-08-08 | 0.0        | true                   | zero_documentado  | 8.941e7   |
+| ON      | ITR      | 143194 | 1      | 2024-09-30 | 2024-11-13 | 3.2913e7   | true                   | positivo          | 1.15936e8 |
+| ON      | DFP      | 145879 | 1      | 2024-12-31 | 2025-03-27 | 3.2913e7   | true                   | positivo          | 1.15936e8 |
+| ON      | ITR      | 147900 | 1      | 2025-03-31 | 2025-05-15 | 33000.0    | true                   | positivo          | 1.34576e8 |
+| ON      | ITR      | 151419 | 1      | 2025-06-30 | 2025-08-14 | 2000.0     | true                   | positivo          | 6.729e6   |
+| ON      | ITR      | 153257 | 1      | 2025-09-30 | 2025-11-13 | 2000.0     | true                   | positivo          | 1.1162e7  |
+| ON      | DFP      | 155755 | 1      | 2025-12-31 | 2026-03-26 | 1.646e6    | true                   | positivo          | 1.1162e7  |
+| ON      | ITR      | 157481 | 1      | 2026-03-31 | 2026-05-14 | 2000.0     | true                   | positivo          | 2.4516e7  |
+| PN      | ITR      | 130391 | 1      | 2023-06-30 | 2023-08-14 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 132149 | 1      | 2023-09-30 | 2023-11-09 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | DFP      | 135175 | 1      | 2023-12-31 | 2024-03-26 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 137546 | 1      | 2024-03-31 | 2024-05-15 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 140646 | 1      | 2024-06-30 | 2024-08-08 | 0.0        | false                  | zero_documentado  | 33.0      |
+| PN      | ITR      | 143194 | 1      | 2024-09-30 | 2024-11-13 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | DFP      | 145879 | 1      | 2024-12-31 | 2025-03-27 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 147900 | 1      | 2025-03-31 | 2025-05-15 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 151419 | 1      | 2025-06-30 | 2025-08-14 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 153257 | 1      | 2025-09-30 | 2025-11-13 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | DFP      | 155755 | 1      | 2025-12-31 | 2026-03-26 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 157481 | 1      | 2026-03-31 | 2026-05-14 | 0.0        | false                  | zero_documentado  | 0.0       |
+
+### contexto BR_CVM_016101: temporal E5z2 (estados indeterminados por corte)
+shape: (0, 8)
+| especie | tipo_doc | doc_id | data_ref | estado_desde | estado_ate | tesouraria | estado_tesouraria |
+| ---     | ---      | ---    | ---      | ---          | ---        | ---        | ---               |
+| str     | str      | str    | date     | date         | date       | f64        | str               |
+|---------|----------|--------|----------|--------------|------------|------------|-------------------|
+
+### contexto BR_CVM_016390: posições de todas as fontes no controle (janela ±15 meses das posições alteradas)
+shape: (14, 10)
+| especie | tipo_doc       | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas |
+| ---     | ---            | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---      |
+| str     | str            | str    | i64    | date       | date       | f64        | bool                   | str               | f64      |
+|---------|----------------|--------|--------|------------|------------|------------|------------------------|-------------------|----------|
+| ON      | ITR            | 12513  | 1      | 2011-09-30 | 2011-11-10 | 0.0        | true                   | zero_documentado  | 5.5816e7 |
+| ON      | ITR            | 17420  | 1      | 2012-03-31 | 2012-05-11 | 0.0        | true                   | zero_documentado  | 5.5816e7 |
+| PN      | FRE_tesouraria | 14443  | 1      | 2010-12-31 | 2012-02-17 | 212580.0   | false                  | positivo          | null     |
+| PN      | FRE_tesouraria | 16401  | 3      | 2010-12-31 | 2012-04-24 | 212580.0   | false                  | positivo          | null     |
+| PN      | FRE_tesouraria | 18062  | 5      | 2010-12-31 | 2012-05-21 | 212580.0   | false                  | positivo          | null     |
+| PN      | FRE_tesouraria | 19173  | 7      | 2010-12-31 | 2012-06-06 | 212580.0   | false                  | positivo          | null     |
+| PN      | FRE_tesouraria | 19728  | 8      | 2010-12-31 | 2012-07-16 | 212580.0   | false                  | positivo          | null     |
+| PN      | ITR            | 12513  | 1      | 2011-09-30 | 2011-11-10 | 42000.0    | true                   | positivo          | 1.0039e8 |
+| PN      | FRE_tesouraria | 14443  | 1      | 2011-12-31 | 2012-02-17 | 80255.0    | false                  | positivo          | null     |
+| PN      | FRE_tesouraria | 16401  | 3      | 2011-12-31 | 2012-04-24 | 80255.0    | false                  | positivo          | null     |
+| PN      | FRE_tesouraria | 18062  | 5      | 2011-12-31 | 2012-05-21 | 80255.0    | false                  | positivo          | null     |
+| PN      | FRE_tesouraria | 19173  | 7      | 2011-12-31 | 2012-06-06 | 80255.0    | false                  | positivo          | null     |
+| PN      | FRE_tesouraria | 19728  | 8      | 2011-12-31 | 2012-07-16 | 80255.0    | false                  | positivo          | null     |
+| PN      | ITR            | 17420  | 1      | 2012-03-31 | 2012-05-11 | 2.7151e7   | true                   | positivo          | 1.0039e8 |
+
+### contexto BR_CVM_016390: temporal E5z2 (estados indeterminados por corte)
+shape: (0, 8)
+| especie | tipo_doc | doc_id | data_ref | estado_desde | estado_ate | tesouraria | estado_tesouraria |
+| ---     | ---      | ---    | ---      | ---          | ---        | ---        | ---               |
+| str     | str      | str    | date     | date         | date       | f64        | str               |
+|---------|----------|--------|----------|--------------|------------|------------|-------------------|
+
+### contexto BR_CVM_016632: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 3 de 2026-08 a 2026-10
+shape: (14, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas     |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---          |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64          |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------------|--------------|
+| ON      | ITR      | 147856 | 1      | 2025-03-31 | 2025-05-15 | 741581.0   | false                  | positivo          | 1.03538833e8 |
+| ON      | ITR      | 150870 | 1      | 2025-06-30 | 2025-08-11 | 1.018281e6 | false                  | positivo          | 1.03538833e8 |
+| ON      | ITR      | 153377 | 1      | 2025-09-30 | 2025-11-14 | 1.379881e6 | false                  | positivo          | 1.03538833e8 |
+| ON      | DFP      | 155652 | 1      | 2025-12-31 | 2026-03-24 | 1.86894e6  | false                  | positivo          | 1.16481187e8 |
+| ON      | ITR      | 157082 | 1      | 2026-03-31 | 2026-05-11 | 2.07404e6  | false                  | positivo          | 1.16481187e8 |
+| ON      | ITR      | 160426 | 1      | 2026-06-30 | 2026-08-11 | 2.272939e6 | false                  | positivo          | 1.16481187e8 |
+| ON      | ITR      | 162246 | 1      | 2026-09-30 | 2026-11-10 | 2.493439e6 | false                  | positivo          | 1.16481187e8 |
+| PN      | ITR      | 147856 | 1      | 2025-03-31 | 2025-05-15 | 361279.0   | false                  | positivo          | 5.771805e6   |
+| PN      | ITR      | 150870 | 1      | 2025-06-30 | 2025-08-11 | 361279.0   | false                  | positivo          | 5.771805e6   |
+| PN      | ITR      | 153377 | 1      | 2025-09-30 | 2025-11-14 | 361279.0   | false                  | positivo          | 5.771805e6   |
+| PN      | DFP      | 155652 | 1      | 2025-12-31 | 2026-03-24 | 406438.0   | false                  | positivo          | 6.49328e6    |
+| PN      | ITR      | 157082 | 1      | 2026-03-31 | 2026-05-11 | 387170.0   | false                  | positivo          | 6.49328e6    |
+| PN      | ITR      | 160426 | 1      | 2026-06-30 | 2026-08-11 | 758622.0   | false                  | positivo          | 6.49328e6    |
+| PN      | ITR      | 162246 | 1      | 2026-09-30 | 2026-11-10 | 758622.0   | false                  | positivo          | 6.49328e6    |
+
+### contexto BR_CVM_016632: temporal E5z2 (estados indeterminados por corte)
+shape: (1, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                                       |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                                                     |
+| str     | str      | str    | date       | date         | date       | f64        | str                                                     |
+|---------|----------|--------|------------|--------------|------------|------------|---------------------------------------------------------|
+| PN      | ITR      | 160426 | 2026-06-30 | 2026-08-31   | 2026-11-30 | 758622.0   | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+
+### contexto BR_CVM_021148: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 3 de 2026-08 a 2026-10
+shape: (14, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas  |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---       |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64       |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------------|-----------|
+| ON      | ITR      | 148308 | 2      | 2025-03-31 | 2025-05-27 | 0.0        | true                   | zero_documentado  | 1.22578e8 |
+| ON      | ITR      | 150780 | 1      | 2025-06-30 | 2025-08-07 | 0.0        | true                   | zero_documentado  | 1.22578e8 |
+| ON      | ITR      | 152793 | 1      | 2025-09-30 | 2025-11-06 | 0.0        | true                   | zero_documentado  | 1.22578e8 |
+| ON      | DFP      | 155118 | 1      | 2025-12-31 | 2026-03-05 | 1.396e6    | true                   | positivo          | 1.22578e8 |
+| ON      | ITR      | 156664 | 1      | 2026-03-31 | 2026-05-05 | 0.0        | true                   | zero_documentado  | 1.22578e8 |
+| ON      | ITR      | 160192 | 2      | 2026-06-30 | 2026-08-05 | 6.5148e7   | true                   | positivo          | 1.22578e8 |
+| ON      | ITR      | 162016 | 1      | 2026-09-30 | 2026-11-04 | 0.0        | true                   | zero_documentado  | 1.22578e8 |
+| PN      | ITR      | 148308 | 2      | 2025-03-31 | 2025-05-27 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 150780 | 1      | 2025-06-30 | 2025-08-07 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 152793 | 1      | 2025-09-30 | 2025-11-06 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | DFP      | 155118 | 1      | 2025-12-31 | 2026-03-05 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 156664 | 1      | 2026-03-31 | 2026-05-05 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 160192 | 2      | 2026-06-30 | 2026-08-05 | 0.0        | false                  | zero_documentado  | 0.0       |
+| PN      | ITR      | 162016 | 1      | 2026-09-30 | 2026-11-04 | 0.0        | false                  | zero_documentado  | 0.0       |
+
+### contexto BR_CVM_021148: temporal E5z2 (estados indeterminados por corte)
+shape: (1, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                               |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                                             |
+| str     | str      | str    | date       | date         | date       | f64        | str                                             |
+|---------|----------|--------|------------|--------------|------------|------------|-------------------------------------------------|
+| ON      | ITR      | 160192 | 2026-06-30 | 2026-08-31   | null       | 6.5148e7   | indeterminada_escala_fora_da_ordem_das_vizinhas |
+
+### contexto BR_CVM_021440: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 4 de 2012-12 a 2013-05
+shape: (60, 10)
+| especie | tipo_doc       | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas  |
+| ---     | ---            | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---       |
+| str     | str            | str    | i64    | date       | date       | f64        | bool                   | str               | f64       |
+|---------|----------------|--------|--------|------------|------------|------------|------------------------|-------------------|-----------|
+| ON      | ITR            | 12837  | 1      | 2011-09-30 | 2011-11-14 | 1.112e6    | true                   | positivo          | 5.725e7   |
+| ON      | DFP            | 15066  | 1      | 2011-12-31 | 2012-03-16 | 162000.0   | true                   | positivo          | 5.725e7   |
+| ON      | FRE_tesouraria | 19313  | 2      | 2011-12-31 | 2012-06-18 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 20947  | 3      | 2011-12-31 | 2012-08-22 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 21821  | 4      | 2011-12-31 | 2012-10-22 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 23145  | 5      | 2011-12-31 | 2012-12-11 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 26095  | 6      | 2011-12-31 | 2013-04-12 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 26892  | 7      | 2011-12-31 | 2013-05-08 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 29367  | 2      | 2011-12-31 | 2013-06-14 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 29892  | 3      | 2011-12-31 | 2013-07-18 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 31152  | 6      | 2011-12-31 | 2013-08-27 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 31573  | 7      | 2011-12-31 | 2013-09-25 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 33502  | 8      | 2011-12-31 | 2013-12-12 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 36404  | 9      | 2011-12-31 | 2014-04-24 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 37630  | 11     | 2011-12-31 | 2014-05-14 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 39498  | 4      | 2011-12-31 | 2014-06-26 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 40310  | 6      | 2011-12-31 | 2014-08-11 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 45073  | 9      | 2011-12-31 | 2015-03-18 | 162300.0   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 46358  | 10     | 2011-12-31 | 2015-05-04 | 162300.0   | false                  | positivo          | null      |
+| ON      | ITR            | 20708  | 1      | 2012-06-30 | 2012-08-14 | 853000.0   | true                   | positivo          | 1.7175e8  |
+| ON      | ITR            | 22515  | 1      | 2012-09-30 | 2012-11-14 | 355000.0   | true                   | positivo          | 1.7175e8  |
+| ON      | DFP            | 24776  | 1      | 2012-12-31 | 2013-03-07 | 2.5599e7   | true                   | positivo          | 1.72171e8 |
+| ON      | FRE_tesouraria | 29367  | 2      | 2012-12-31 | 2013-06-14 | 0.0        | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 29892  | 3      | 2012-12-31 | 2013-07-18 | 0.0        | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 31152  | 6      | 2012-12-31 | 2013-08-27 | 0.0        | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 31573  | 7      | 2012-12-31 | 2013-09-25 | 0.0        | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 33502  | 8      | 2012-12-31 | 2013-12-12 | 0.0        | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 36404  | 9      | 2012-12-31 | 2014-04-24 | 0.0        | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 37630  | 11     | 2012-12-31 | 2014-05-14 | 0.0        | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 39498  | 4      | 2012-12-31 | 2014-06-26 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 40310  | 6      | 2012-12-31 | 2014-08-11 | 25599.0    | false                  | positivo          | null      |
+| ON      | DFP            | 42911  | 2      | 2012-12-31 | 2014-12-01 | 2.5599e7   | true                   | positivo          | 1.72171e8 |
+| ON      | FRE_tesouraria | 45073  | 9      | 2012-12-31 | 2015-03-18 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 46358  | 10     | 2012-12-31 | 2015-05-04 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 48396  | 1      | 2012-12-31 | 2015-05-30 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 48562  | 2      | 2012-12-31 | 2015-06-09 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 49554  | 3      | 2012-12-31 | 2015-08-07 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 51207  | 7      | 2012-12-31 | 2015-10-30 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 52508  | 8      | 2012-12-31 | 2015-12-17 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 53007  | 9      | 2012-12-31 | 2016-01-21 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 53701  | 11     | 2012-12-31 | 2016-02-26 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 54133  | 13     | 2012-12-31 | 2016-03-16 | 25599.0    | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 56653  | 14     | 2012-12-31 | 2016-05-17 | 25599.0    | false                  | positivo          | null      |
+| ON      | ITR            | 30876  | 1      | 2013-06-30 | 2013-08-14 | 1.058e6    | true                   | positivo          | 1.72171e8 |
+| ON      | ITR            | 32815  | 1      | 2013-09-30 | 2013-11-14 | 2.861e6    | true                   | positivo          | 1.72171e8 |
+| ON      | DFP            | 34781  | 1      | 2013-12-31 | 2014-02-24 | 3.919e6    | true                   | positivo          | 1.72171e8 |
+| ON      | FRE_tesouraria | 39498  | 4      | 2013-12-31 | 2014-06-26 | 3.944699e6 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 40310  | 6      | 2013-12-31 | 2014-08-11 | 3.944699e6 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 45073  | 9      | 2013-12-31 | 2015-03-18 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 46358  | 10     | 2013-12-31 | 2015-05-04 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 48396  | 1      | 2013-12-31 | 2015-05-30 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 48562  | 2      | 2013-12-31 | 2015-06-09 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 49554  | 3      | 2013-12-31 | 2015-08-07 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 51207  | 7      | 2013-12-31 | 2015-10-30 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 52508  | 8      | 2013-12-31 | 2015-12-17 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 53007  | 9      | 2013-12-31 | 2016-01-21 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 53701  | 11     | 2013-12-31 | 2016-02-26 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 54133  | 13     | 2013-12-31 | 2016-03-16 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 56653  | 14     | 2013-12-31 | 2016-05-17 | 3.9191e6   | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 57390  | 1      | 2013-12-31 | 2016-05-31 | 3.9191e6   | false                  | positivo          | null      |
+
+### contexto BR_CVM_021440: temporal E5z2 (estados indeterminados por corte)
+shape: (1, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                               |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                                             |
+| str     | str      | str    | date       | date         | date       | f64        | str                                             |
+|---------|----------|--------|------------|--------------|------------|------------|-------------------------------------------------|
+| ON      | DFP      | 24776  | 2012-12-31 | 2013-03-31   | 2014-06-30 | 2.5599e7   | indeterminada_escala_fora_da_ordem_das_vizinhas |
+
+### contexto BR_CVM_022187: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 3 de 2022-12 a 2023-04
+shape: (22, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria  | escala_corrigida_x1000 | estado_tesouraria | emitidas     |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---         | ---                    | ---               | ---          |
+| str     | str      | str    | i64    | date       | date       | f64         | bool                   | str               | f64          |
+|---------|----------|--------|--------|------------|------------|-------------|------------------------|-------------------|--------------|
+| ON      | ITR      | 109478 | 2      | 2021-09-30 | 2021-11-05 | 3.9077565e7 | false                  | positivo          | 8.78330845e8 |
+| ON      | DFP      | 111782 | 1      | 2021-12-31 | 2022-02-15 | 3.9077565e7 | false                  | positivo          | 8.78330845e8 |
+| ON      | ITR      | 114282 | 1      | 2022-03-31 | 2022-05-04 | 0.0         | false                  | zero_documentado  | 8.82646385e8 |
+| ON      | ITR      | 119205 | 1      | 2022-06-30 | 2022-08-03 | 3.8652365e7 | false                  | positivo          | 8.82646385e8 |
+| ON      | ITR      | 121259 | 1      | 2022-09-30 | 2022-10-31 | 3.8652365e7 | false                  | positivo          | 8.82646385e8 |
+| ON      | DFP      | 123803 | 1      | 2022-12-31 | 2023-03-01 | 3.9152365e8 | false                  | positivo          | 8.82646385e8 |
+| ON      | ITR      | 125710 | 1      | 2023-03-31 | 2023-05-03 | 4.0216438e7 | false                  | positivo          | 8.87229147e8 |
+| ON      | ITR      | 129676 | 1      | 2023-06-30 | 2023-08-02 | 5.0895565e7 | false                  | positivo          | 8.87229147e8 |
+| ON      | ITR      | 131719 | 1      | 2023-09-30 | 2023-10-31 | 5.0895565e7 | false                  | positivo          | 8.87229147e8 |
+| ON      | DFP      | 134591 | 1      | 2023-12-31 | 2024-03-08 | 5.2697965e7 | false                  | positivo          | 8.87229147e8 |
+| ON      | ITR      | 136634 | 1      | 2024-03-31 | 2024-05-07 | 5.4330165e7 | false                  | positivo          | 8.92059934e8 |
+| PN      | ITR      | 109478 | 2      | 2021-09-30 | 2021-11-05 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | DFP      | 111782 | 1      | 2021-12-31 | 2022-02-15 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | ITR      | 114282 | 1      | 2022-03-31 | 2022-05-04 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | ITR      | 119205 | 1      | 2022-06-30 | 2022-08-03 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | ITR      | 121259 | 1      | 2022-09-30 | 2022-10-31 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | DFP      | 123803 | 1      | 2022-12-31 | 2023-03-01 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | ITR      | 125710 | 1      | 2023-03-31 | 2023-05-03 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | ITR      | 129676 | 1      | 2023-06-30 | 2023-08-02 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | ITR      | 131719 | 1      | 2023-09-30 | 2023-10-31 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | DFP      | 134591 | 1      | 2023-12-31 | 2024-03-08 | 0.0         | false                  | zero_documentado  | 0.0          |
+| PN      | ITR      | 136634 | 1      | 2024-03-31 | 2024-05-07 | 0.0         | false                  | zero_documentado  | 0.0          |
+
+### contexto BR_CVM_022187: temporal E5z2 (estados indeterminados por corte)
+shape: (1, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria  | estado_tesouraria                                       |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---         | ---                                                     |
+| str     | str      | str    | date       | date         | date       | f64         | str                                                     |
+|---------|----------|--------|------------|--------------|------------|-------------|---------------------------------------------------------|
+| ON      | DFP      | 123803 | 2022-12-31 | 2023-03-31   | null       | 3.9152365e8 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+
+### contexto BR_CVM_016705: posições de todas as fontes no controle (janela ±15 meses das posições alteradas)
+shape: (39, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas   |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---        |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64        |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------------|------------|
+| ON      | ITR      | 115532 | 1      | 2022-03-31 | 2022-05-18 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 120497 | 1      | 2022-06-30 | 2022-09-08 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 122041 | 1      | 2022-09-30 | 2022-11-14 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | DFP      | 124876 | 1      | 2022-12-31 | 2023-03-31 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 130585 | 2      | 2023-03-31 | 2023-08-21 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 133129 | 4      | 2023-03-31 | 2023-12-15 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 139529 | 6      | 2023-03-31 | 2024-07-09 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 130588 | 1      | 2023-06-30 | 2023-08-21 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 133130 | 2      | 2023-06-30 | 2023-12-15 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 139530 | 5      | 2023-06-30 | 2024-07-09 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 133131 | 1      | 2023-09-30 | 2023-12-15 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 139577 | 5      | 2023-09-30 | 2024-07-11 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | DFP      | 139532 | 4      | 2023-12-31 | 2024-07-09 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 138084 | 3      | 2024-03-31 | 2024-05-28 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 142239 | 3      | 2024-06-30 | 2024-10-17 | 0.0        | false                  | zero_documentado  | 1.16754e8  |
+| ON      | ITR      | 143502 | 2      | 2024-09-30 | 2024-11-25 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | DFP      | 146094 | 1      | 2024-12-31 | 2025-04-01 | 0.0        | true                   | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 151873 | 3      | 2025-03-31 | 2025-09-11 | 0.0        | false                  | zero_documentado  | 1.16754e8  |
+| ON      | ITR      | 151384 | 1      | 2025-06-30 | 2025-08-14 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | ITR      | 153389 | 1      | 2025-09-30 | 2025-11-14 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| ON      | DFP      | 156260 | 2      | 2025-12-31 | 2026-04-16 | 5.712126e7 | false                  | positivo          | 5.945274e7 |
+| PN      | ITR      | 115532 | 1      | 2022-03-31 | 2022-05-18 | 0.0        | false                  | zero_documentado  | 200000.0   |
+| PN      | ITR      | 120497 | 1      | 2022-06-30 | 2022-09-08 | 0.0        | false                  | zero_documentado  | 200000.0   |
+| PN      | ITR      | 122041 | 1      | 2022-09-30 | 2022-11-14 | 0.0        | false                  | zero_documentado  | 553320.0   |
+| PN      | DFP      | 124876 | 1      | 2022-12-31 | 2023-03-31 | 0.0        | false                  | zero_documentado  | 553320.0   |
+| PN      | ITR      | 130585 | 2      | 2023-03-31 | 2023-08-21 | 0.0        | false                  | zero_documentado  | 553320.0   |
+| PN      | ITR      | 133129 | 4      | 2023-03-31 | 2023-12-15 | 0.0        | false                  | zero_documentado  | 553320.0   |
+| PN      | ITR      | 139529 | 6      | 2023-03-31 | 2024-07-09 | 0.0        | false                  | zero_documentado  | 553320.0   |
+| PN      | ITR      | 139530 | 5      | 2023-06-30 | 2024-07-09 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| PN      | ITR      | 139577 | 5      | 2023-09-30 | 2024-07-11 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| PN      | DFP      | 139532 | 4      | 2023-12-31 | 2024-07-09 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| PN      | ITR      | 138084 | 3      | 2024-03-31 | 2024-05-28 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| PN      | ITR      | 142239 | 3      | 2024-06-30 | 2024-10-17 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| PN      | ITR      | 143502 | 2      | 2024-09-30 | 2024-11-25 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| PN      | DFP      | 146094 | 1      | 2024-12-31 | 2025-04-01 | 0.0        | true                   | zero_documentado  | 1.16574e8  |
+| PN      | ITR      | 151873 | 3      | 2025-03-31 | 2025-09-11 | 0.0        | false                  | zero_documentado  | 1.16754e8  |
+| PN      | ITR      | 151384 | 1      | 2025-06-30 | 2025-08-14 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| PN      | ITR      | 153389 | 1      | 2025-09-30 | 2025-11-14 | 0.0        | false                  | zero_documentado  | 1.16574e8  |
+| PN      | DFP      | 156260 | 2      | 2025-12-31 | 2026-04-16 | 8.833e6    | true                   | positivo          | 1.4495e7   |
+
+### contexto BR_CVM_016705: temporal E5z2 (estados indeterminados por corte)
+shape: (3, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                                       |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                                                     |
+| str     | str      | str    | date       | date         | date       | f64        | str                                                     |
+|---------|----------|--------|------------|--------------|------------|------------|---------------------------------------------------------|
+| PN      | ITR      | 130588 | 2023-06-30 | 2023-08-31   | 2023-12-31 | 3.496805e7 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| ON      | DFP      | 156260 | 2025-12-31 | 2026-04-30   | null       | 5.712126e7 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| PN      | DFP      | 156260 | 2025-12-31 | 2026-04-30   | null       | 8.833e6    | indeterminada_escala_sem_vizinha                        |
+
+### contexto BR_CVM_003549: posições de todas as fontes no controle (janela ±15 meses das posições alteradas)
+shape: (48, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---      |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64      |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------------|----------|
+| ON      | DFP      | 102551 | 1      | 2020-12-31 | 2021-03-31 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| ON      | ITR      | 104648 | 1      | 2021-03-31 | 2021-05-20 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| ON      | ITR      | 107954 | 1      | 2021-06-30 | 2021-08-16 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| ON      | ITR      | 109902 | 1      | 2021-09-30 | 2021-11-12 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| ON      | DFP      | 111521 | 1      | 2021-12-31 | 2022-02-03 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| ON      | ITR      | 115264 | 1      | 2022-03-31 | 2022-05-16 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 119872 | 1      | 2022-06-30 | 2022-08-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 121187 | 1      | 2022-09-30 | 2022-10-27 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | DFP      | 123285 | 1      | 2022-12-31 | 2023-01-31 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 126470 | 1      | 2023-03-31 | 2023-05-12 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 130461 | 1      | 2023-06-30 | 2023-08-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 132005 | 1      | 2023-09-30 | 2023-11-09 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | DFP      | 135394 | 1      | 2023-12-31 | 2024-04-01 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 137390 | 1      | 2024-03-31 | 2024-05-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 141233 | 1      | 2024-06-30 | 2024-08-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 143037 | 1      | 2024-09-30 | 2024-11-13 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | DFP      | 144734 | 1      | 2024-12-31 | 2025-02-12 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 147569 | 1      | 2025-03-31 | 2025-05-14 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 150900 | 1      | 2025-06-30 | 2025-08-12 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 152848 | 1      | 2025-09-30 | 2025-11-10 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | DFP      | 154621 | 1      | 2025-12-31 | 2026-02-06 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 157546 | 1      | 2026-03-31 | 2026-05-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 160578 | 1      | 2026-06-30 | 2026-08-13 | 460000.0   | true                   | positivo          | 480000.0 |
+| ON      | ITR      | 162378 | 1      | 2026-09-30 | 2026-11-12 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | DFP      | 102551 | 1      | 2020-12-31 | 2021-03-31 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| PN      | ITR      | 104648 | 1      | 2021-03-31 | 2021-05-20 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| PN      | ITR      | 107954 | 1      | 2021-06-30 | 2021-08-16 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| PN      | ITR      | 109902 | 1      | 2021-09-30 | 2021-11-12 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| PN      | DFP      | 111521 | 1      | 2021-12-31 | 2022-02-03 | 0.0        | true                   | zero_documentado  | 480000.0 |
+| PN      | ITR      | 115264 | 1      | 2022-03-31 | 2022-05-16 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 119872 | 1      | 2022-06-30 | 2022-08-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 121187 | 1      | 2022-09-30 | 2022-10-27 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | DFP      | 123285 | 1      | 2022-12-31 | 2023-01-31 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 126470 | 1      | 2023-03-31 | 2023-05-12 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 130461 | 1      | 2023-06-30 | 2023-08-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 132005 | 1      | 2023-09-30 | 2023-11-09 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | DFP      | 135394 | 1      | 2023-12-31 | 2024-04-01 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 137390 | 1      | 2024-03-31 | 2024-05-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 141233 | 1      | 2024-06-30 | 2024-08-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 143037 | 1      | 2024-09-30 | 2024-11-13 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | DFP      | 144734 | 1      | 2024-12-31 | 2025-02-12 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 147569 | 1      | 2025-03-31 | 2025-05-14 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 150900 | 1      | 2025-06-30 | 2025-08-12 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 152848 | 1      | 2025-09-30 | 2025-11-10 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | DFP      | 154621 | 1      | 2025-12-31 | 2026-02-06 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 157546 | 1      | 2026-03-31 | 2026-05-15 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 160578 | 1      | 2026-06-30 | 2026-08-13 | 460000.0   | true                   | positivo          | 480000.0 |
+| PN      | ITR      | 162378 | 1      | 2026-09-30 | 2026-11-12 | 460000.0   | true                   | positivo          | 480000.0 |
+
+### contexto BR_CVM_003549: temporal E5z2 (estados indeterminados por corte)
+shape: (38, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                              |
+| str     | str      | str    | date       | date         | date       | f64        | str                              |
+|---------|----------|--------|------------|--------------|------------|------------|----------------------------------|
+| ON      | ITR      | 115264 | 2022-03-31 | 2022-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 115264 | 2022-03-31 | 2022-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 119872 | 2022-06-30 | 2022-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 119872 | 2022-06-30 | 2022-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 121187 | 2022-09-30 | 2022-10-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 121187 | 2022-09-30 | 2022-10-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | DFP      | 123285 | 2022-12-31 | 2023-01-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | DFP      | 123285 | 2022-12-31 | 2023-01-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 126470 | 2023-03-31 | 2023-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 126470 | 2023-03-31 | 2023-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 130461 | 2023-06-30 | 2023-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 130461 | 2023-06-30 | 2023-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 132005 | 2023-09-30 | 2023-11-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 132005 | 2023-09-30 | 2023-11-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | DFP      | 135394 | 2023-12-31 | 2024-04-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | DFP      | 135394 | 2023-12-31 | 2024-04-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 137390 | 2024-03-31 | 2024-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 137390 | 2024-03-31 | 2024-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 141233 | 2024-06-30 | 2024-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 141233 | 2024-06-30 | 2024-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 143037 | 2024-09-30 | 2024-11-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 143037 | 2024-09-30 | 2024-11-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | DFP      | 144734 | 2024-12-31 | 2025-02-28   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | DFP      | 144734 | 2024-12-31 | 2025-02-28   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 147569 | 2025-03-31 | 2025-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 147569 | 2025-03-31 | 2025-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 150900 | 2025-06-30 | 2025-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 150900 | 2025-06-30 | 2025-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 152848 | 2025-09-30 | 2025-11-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 152848 | 2025-09-30 | 2025-11-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | DFP      | 154621 | 2025-12-31 | 2026-02-28   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | DFP      | 154621 | 2025-12-31 | 2026-02-28   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 157546 | 2026-03-31 | 2026-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 157546 | 2026-03-31 | 2026-05-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 160578 | 2026-06-30 | 2026-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 160578 | 2026-06-30 | 2026-08-31   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| ON      | ITR      | 162378 | 2026-09-30 | 2026-11-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 162378 | 2026-09-30 | 2026-11-30   | null       | 460000.0   | indeterminada_escala_sem_vizinha |
+
+### contexto BR_CVM_004448: posições de todas as fontes no controle (janela ±15 meses das posições alteradas)
+shape: (12, 10)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas     |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---          |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | str               | f64          |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------------|--------------|
+| ON      | ITR      | 147771 | 1      | 2025-03-31 | 2025-05-15 | 0.0        | true                   | zero_documentado  | 4.03041e8    |
+| ON      | ITR      | 151454 | 1      | 2025-06-30 | 2025-08-15 | 0.0        | true                   | zero_documentado  | 4.03041e8    |
+| ON      | ITR      | 153398 | 1      | 2025-09-30 | 2025-11-14 | 0.0        | false                  | zero_documentado  | 1.65260409e8 |
+| ON      | ITR      | 157567 | 1      | 2026-03-31 | 2026-05-15 | 0.0        | false                  | zero_documentado  | 1.65260409e8 |
+| ON      | ITR      | 160871 | 1      | 2026-06-30 | 2026-08-14 | 1000.0     | true                   | positivo          | 1.6526e8     |
+| ON      | ITR      | 162721 | 1      | 2026-09-30 | 2026-11-16 | 0.0        | true                   | zero_documentado  | 1.6526e8     |
+| PN      | ITR      | 147771 | 1      | 2025-03-31 | 2025-05-15 | 0.0        | true                   | zero_documentado  | 6.22808e8    |
+| PN      | ITR      | 151454 | 1      | 2025-06-30 | 2025-08-15 | 0.0        | true                   | zero_documentado  | 6.22808e8    |
+| PN      | ITR      | 153398 | 1      | 2025-09-30 | 2025-11-14 | 0.0        | true                   | zero_documentado  | 1000.0       |
+| PN      | ITR      | 157567 | 1      | 2026-03-31 | 2026-05-15 | 0.0        | true                   | zero_documentado  | 6.22808e8    |
+| PN      | ITR      | 160871 | 1      | 2026-06-30 | 2026-08-14 | 1000.0     | true                   | positivo          | 2000.0       |
+| PN      | ITR      | 162721 | 1      | 2026-09-30 | 2026-11-16 | 0.0        | false                  | zero_documentado  | 0.0          |
+
+### contexto BR_CVM_004448: temporal E5z2 (estados indeterminados por corte)
+shape: (1, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                              |
+| str     | str      | str    | date       | date         | date       | f64        | str                              |
+|---------|----------|--------|------------|--------------|------------|------------|----------------------------------|
+| PN      | ITR      | 160871 | 2026-06-30 | 2026-08-31   | null       | 1000.0     | indeterminada_escala_sem_vizinha |
+
+### contexto BR_CVM_011312: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 1 de 2022-05 a 2022-05
+shape: (60, 10)
+| especie | tipo_doc       | doc_id | versao | data_ref   | data_pub   | tesouraria  | escala_corrigida_x1000 | estado_tesouraria | emitidas  |
+| ---     | ---            | ---    | ---    | ---        | ---        | ---         | ---                    | ---               | ---       |
+| str     | str            | str    | i64    | date       | date       | f64         | bool                   | str               | f64       |
+|---------|----------------|--------|--------|------------|------------|-------------|------------------------|-------------------|-----------|
+| ON      | FRE_tesouraria | 28069  | 2      | 2012-12-31 | 2013-05-20 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 29631  | 7      | 2012-12-31 | 2013-06-28 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 29855  | 8      | 2012-12-31 | 2013-07-16 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 31072  | 9      | 2012-12-31 | 2013-08-21 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 31239  | 10     | 2012-12-31 | 2013-09-02 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 33129  | 12     | 2012-12-31 | 2013-11-19 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 33507  | 13     | 2012-12-31 | 2013-12-12 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 34268  | 14     | 2012-12-31 | 2014-01-31 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 34669  | 1      | 2012-12-31 | 2014-02-19 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 36008  | 3      | 2012-12-31 | 2014-03-31 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 36467  | 6      | 2012-12-31 | 2014-04-29 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 38908  | 14     | 2012-12-31 | 2014-05-30 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 39528  | 17     | 2012-12-31 | 2014-06-30 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 40449  | 18     | 2012-12-31 | 2014-08-13 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 41310  | 19     | 2012-12-31 | 2014-09-17 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 41802  | 22     | 2012-12-31 | 2014-10-24 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 42872  | 23     | 2012-12-31 | 2014-11-27 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 43687  | 26     | 2012-12-31 | 2015-01-29 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 45103  | 28     | 2012-12-31 | 2015-03-19 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 46187  | 31     | 2012-12-31 | 2015-04-28 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 47654  | 34     | 2012-12-31 | 2015-05-22 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 48817  | 3      | 2012-12-31 | 2015-06-26 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 49109  | 5      | 2012-12-31 | 2015-07-16 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 49751  | 7      | 2012-12-31 | 2015-08-12 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 50745  | 9      | 2012-12-31 | 2015-09-29 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 51128  | 13     | 2012-12-31 | 2015-10-27 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 52023  | 14     | 2012-12-31 | 2015-11-16 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 52596  | 16     | 2012-12-31 | 2015-12-23 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 53058  | 19     | 2012-12-31 | 2016-01-26 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 53694  | 20     | 2012-12-31 | 2016-02-26 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 53889  | 21     | 2012-12-31 | 2016-03-07 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 56802  | 25     | 2012-12-31 | 2016-05-23 | 0.0         | false                  | zero_documentado  | null      |
+| ON      | FRE_tesouraria | 29631  | 7      | 2013-03-31 | 2013-06-28 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | ITR            | 30553  | 1      | 2013-06-30 | 2013-08-14 | 8.4251e7    | true                   | positivo          | 5.99009e8 |
+| ON      | ITR            | 32656  | 1      | 2013-09-30 | 2013-11-13 | 8.4251e7    | true                   | positivo          | 5.99009e8 |
+| ON      | FRE_tesouraria | 34669  | 1      | 2013-12-31 | 2014-02-19 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | DFP            | 34636  | 1      | 2013-12-31 | 2014-02-19 | 8.4251e7    | true                   | positivo          | 5.99009e8 |
+| ON      | FRE_tesouraria | 36008  | 3      | 2013-12-31 | 2014-03-31 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 36467  | 6      | 2013-12-31 | 2014-04-29 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 38908  | 14     | 2013-12-31 | 2014-05-30 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 39528  | 17     | 2013-12-31 | 2014-06-30 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 40449  | 18     | 2013-12-31 | 2014-08-13 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 41310  | 19     | 2013-12-31 | 2014-09-17 | 8.4250695e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 41802  | 22     | 2013-12-31 | 2014-10-24 | 8.4250686e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 42872  | 23     | 2013-12-31 | 2014-11-27 | 8.4250686e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 43687  | 26     | 2013-12-31 | 2015-01-29 | 8.4250686e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 45103  | 28     | 2013-12-31 | 2015-03-19 | 8.4250686e7 | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 46187  | 31     | 2013-12-31 | 2015-04-28 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 47654  | 34     | 2013-12-31 | 2015-05-22 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 48817  | 3      | 2013-12-31 | 2015-06-26 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 49109  | 5      | 2013-12-31 | 2015-07-16 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 49751  | 7      | 2013-12-31 | 2015-08-12 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 50745  | 9      | 2013-12-31 | 2015-09-29 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 51128  | 13     | 2013-12-31 | 2015-10-27 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 52023  | 14     | 2013-12-31 | 2015-11-16 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 52596  | 16     | 2013-12-31 | 2015-12-23 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 53058  | 19     | 2013-12-31 | 2016-01-26 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 53694  | 20     | 2013-12-31 | 2016-02-26 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 53889  | 21     | 2013-12-31 | 2016-03-07 | 5.585994e7  | false                  | positivo          | null      |
+| ON      | FRE_tesouraria | 56802  | 25     | 2013-12-31 | 2016-05-23 | 5.585994e7  | false                  | positivo          | null      |
+
+### contexto BR_CVM_011312: temporal E5z2 (estados indeterminados por corte)
+shape: (2, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                                       |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                                                     |
+| str     | str      | str    | date       | date         | date       | f64        | str                                                     |
+|---------|----------|--------|------------|--------------|------------|------------|---------------------------------------------------------|
+| ON      | DFP      | 34636  | 2013-12-31 | 2015-04-30   | null       | 8.4251e7   | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| ON      | DFP      | 114301 | 2021-12-31 | 2022-05-31   | 2022-06-30 | 6.4405e8   | indeterminada_escala_fora_da_ordem_das_vizinhas         |
+
+### contexto BR_CVM_006173: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 4 de 2011-11 a 2012-02
+shape: (60, 10)
+| especie | tipo_doc       | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas    |
+| ---     | ---            | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---         |
+| str     | str            | str    | i64    | date       | date       | f64        | bool                   | str               | f64         |
+|---------|----------------|--------|--------|------------|------------|------------|------------------------|-------------------|-------------|
+| ON      | FRE_tesouraria | 20973  | 5      | 2010-12-31 | 2012-08-24 | 0.0        | false                  | zero_documentado  | null        |
+| ON      | FRE_tesouraria | 21335  | 6      | 2010-12-31 | 2012-09-18 | 0.0        | false                  | zero_documentado  | null        |
+| ON      | FRE_tesouraria | 23468  | 8      | 2010-12-31 | 2012-12-27 | 0.0        | false                  | zero_documentado  | null        |
+| ON      | FRE_tesouraria | 24284  | 9      | 2010-12-31 | 2013-02-18 | 0.0        | false                  | zero_documentado  | null        |
+| ON      | FRE_tesouraria | 26911  | 10     | 2010-12-31 | 2013-05-08 | 0.0        | false                  | zero_documentado  | null        |
+| ON      | ITR            | 12752  | 1      | 2011-09-30 | 2011-11-11 | 2.827206e6 | false                  | positivo          | 4.7137539e7 |
+| ON      | DFP            | 15473  | 1      | 2011-12-31 | 2012-03-27 | 2.827206e6 | false                  | positivo          | 4.7137539e7 |
+| ON      | FRE_tesouraria | 20973  | 5      | 2011-12-31 | 2012-08-24 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 21335  | 6      | 2011-12-31 | 2012-09-18 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 23468  | 8      | 2011-12-31 | 2012-12-27 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 24284  | 9      | 2011-12-31 | 2013-02-18 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 26911  | 10     | 2011-12-31 | 2013-05-08 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 28837  | 1      | 2011-12-31 | 2013-05-30 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 29602  | 4      | 2011-12-31 | 2013-06-27 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 29722  | 5      | 2011-12-31 | 2013-07-05 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 30406  | 7      | 2011-12-31 | 2013-08-12 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 31926  | 8      | 2011-12-31 | 2013-10-21 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 33257  | 10     | 2011-12-31 | 2013-11-26 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 34394  | 11     | 2011-12-31 | 2014-02-07 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 36119  | 12     | 2011-12-31 | 2014-04-04 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 38490  | 14     | 2011-12-31 | 2014-05-29 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 39217  | 2      | 2011-12-31 | 2014-06-06 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 39913  | 5      | 2011-12-31 | 2014-07-25 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 41085  | 8      | 2011-12-31 | 2014-08-29 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 42868  | 10     | 2011-12-31 | 2014-11-27 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 43483  | 13     | 2011-12-31 | 2015-01-14 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 45306  | 17     | 2011-12-31 | 2015-03-26 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | FRE_tesouraria | 47921  | 21     | 2011-12-31 | 2015-05-28 | 2.827206e6 | false                  | positivo          | null        |
+| ON      | ITR            | 17511  | 1      | 2012-03-31 | 2012-05-14 | 2.827206e6 | false                  | positivo          | 4.7137539e7 |
+| ON      | ITR            | 20398  | 1      | 2012-06-30 | 2012-08-13 | 2.827206e6 | false                  | positivo          | 4.7137539e7 |
+| ON      | ITR            | 22455  | 1      | 2012-09-30 | 2012-11-13 | 2.827206e6 | false                  | positivo          | 4.7137539e7 |
+| PN      | FRE_tesouraria | 20973  | 5      | 2010-12-31 | 2012-08-24 | 0.0        | false                  | zero_documentado  | null        |
+| PN      | FRE_tesouraria | 21335  | 6      | 2010-12-31 | 2012-09-18 | 0.0        | false                  | zero_documentado  | null        |
+| PN      | FRE_tesouraria | 23468  | 8      | 2010-12-31 | 2012-12-27 | 0.0        | false                  | zero_documentado  | null        |
+| PN      | FRE_tesouraria | 24284  | 9      | 2010-12-31 | 2013-02-18 | 0.0        | false                  | zero_documentado  | null        |
+| PN      | FRE_tesouraria | 26911  | 10     | 2010-12-31 | 2013-05-08 | 0.0        | false                  | zero_documentado  | null        |
+| PN      | ITR            | 12752  | 1      | 2011-09-30 | 2011-11-11 | 9.608901e6 | false                  | positivo          | 9.4275078e7 |
+| PN      | DFP            | 15473  | 1      | 2011-12-31 | 2012-03-27 | 9.608901e6 | false                  | positivo          | 9.4275078e7 |
+| PN      | FRE_tesouraria | 20973  | 5      | 2011-12-31 | 2012-08-24 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 21335  | 6      | 2011-12-31 | 2012-09-18 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 23468  | 8      | 2011-12-31 | 2012-12-27 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 24284  | 9      | 2011-12-31 | 2013-02-18 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 26911  | 10     | 2011-12-31 | 2013-05-08 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 28837  | 1      | 2011-12-31 | 2013-05-30 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 29602  | 4      | 2011-12-31 | 2013-06-27 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 29722  | 5      | 2011-12-31 | 2013-07-05 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 30406  | 7      | 2011-12-31 | 2013-08-12 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 31926  | 8      | 2011-12-31 | 2013-10-21 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 33257  | 10     | 2011-12-31 | 2013-11-26 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 34394  | 11     | 2011-12-31 | 2014-02-07 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 36119  | 12     | 2011-12-31 | 2014-04-04 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 38490  | 14     | 2011-12-31 | 2014-05-29 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 39217  | 2      | 2011-12-31 | 2014-06-06 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 39913  | 5      | 2011-12-31 | 2014-07-25 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 41085  | 8      | 2011-12-31 | 2014-08-29 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 42868  | 10     | 2011-12-31 | 2014-11-27 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 43483  | 13     | 2011-12-31 | 2015-01-14 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 45306  | 17     | 2011-12-31 | 2015-03-26 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | FRE_tesouraria | 47921  | 21     | 2011-12-31 | 2015-05-28 | 9.608901e6 | false                  | positivo          | null        |
+| PN      | ITR            | 17511  | 1      | 2012-03-31 | 2012-05-14 | 9.608901e6 | false                  | positivo          | 9.4275078e7 |
+
+### contexto BR_CVM_006173: temporal E5z2 (estados indeterminados por corte)
+shape: (1, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                                       |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                                                     |
+| str     | str      | str    | date       | date         | date       | f64        | str                                                     |
+|---------|----------|--------|------------|--------------|------------|------------|---------------------------------------------------------|
+| PN      | ITR      | 12752  | 2011-09-30 | 2011-11-30   | 2012-03-31 | 9.608901e6 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+
+### contexto BR_CVM_019615: posições de todas as fontes no controle (janela ±15 meses das posições alteradas); linhas NA 4 de 2019-10 a 2020-01
+shape: (60, 10)
+| especie | tipo_doc       | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | estado_tesouraria | emitidas |
+| ---     | ---            | ---    | ---    | ---        | ---        | ---        | ---                    | ---               | ---      |
+| str     | str            | str    | i64    | date       | date       | f64        | bool                   | str               | f64      |
+|---------|----------------|--------|--------|------------|------------|------------|------------------------|-------------------|----------|
+| ON      | ITR            | 78282  | 1      | 2018-09-30 | 2018-10-25 | 1.905e6    | true                   | positivo          | 9.0216e8 |
+| ON      | FRE_tesouraria | 84466  | 1      | 2018-12-31 | 2019-05-31 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 86065  | 3      | 2018-12-31 | 2019-08-06 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 87195  | 4      | 2018-12-31 | 2019-09-09 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 88865  | 6      | 2018-12-31 | 2019-10-29 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 89107  | 7      | 2018-12-31 | 2019-11-07 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 89927  | 8      | 2018-12-31 | 2019-12-05 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 90307  | 10     | 2018-12-31 | 2020-01-03 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 90942  | 12     | 2018-12-31 | 2020-02-13 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 91339  | 13     | 2018-12-31 | 2020-03-04 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 92371  | 15     | 2018-12-31 | 2020-04-14 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 93173  | 16     | 2018-12-31 | 2020-05-15 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 93682  | 17     | 2018-12-31 | 2020-06-01 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 94693  | 18     | 2018-12-31 | 2020-07-10 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 95397  | 1      | 2018-12-31 | 2020-07-31 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 96248  | 3      | 2018-12-31 | 2020-08-17 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 96890  | 4      | 2018-12-31 | 2020-09-08 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 97511  | 5      | 2018-12-31 | 2020-10-07 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 98161  | 6      | 2018-12-31 | 2020-11-10 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 99465  | 7      | 2018-12-31 | 2021-01-06 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 100015 | 8      | 2018-12-31 | 2021-02-09 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 100932 | 9      | 2018-12-31 | 2021-03-15 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 102813 | 10     | 2018-12-31 | 2021-04-12 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 103471 | 11     | 2018-12-31 | 2021-05-06 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 105271 | 1      | 2018-12-31 | 2021-05-31 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 106350 | 2      | 2018-12-31 | 2021-07-07 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 109534 | 3      | 2018-12-31 | 2021-11-09 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 110635 | 4      | 2018-12-31 | 2021-12-08 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 111541 | 5      | 2018-12-31 | 2022-02-04 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 112189 | 6      | 2018-12-31 | 2022-03-03 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 113541 | 8      | 2018-12-31 | 2022-04-06 | 1.905e6    | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 114234 | 9      | 2018-12-31 | 2022-05-04 | 1.905e6    | false                  | positivo          | null     |
+| ON      | ITR            | 88803  | 1      | 2019-09-30 | 2019-10-24 | 1.3e8      | true                   | positivo          | 9.0216e8 |
+| ON      | DFP            | 90940  | 1      | 2019-12-31 | 2020-02-13 | 3.7e8      | true                   | positivo          | 9.0216e8 |
+| ON      | FRE_tesouraria | 95397  | 1      | 2019-12-31 | 2020-07-31 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 96248  | 3      | 2019-12-31 | 2020-08-17 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 96890  | 4      | 2019-12-31 | 2020-09-08 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 97511  | 5      | 2019-12-31 | 2020-10-07 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 98161  | 6      | 2019-12-31 | 2020-11-10 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 99465  | 7      | 2019-12-31 | 2021-01-06 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 100015 | 8      | 2019-12-31 | 2021-02-09 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 100932 | 9      | 2019-12-31 | 2021-03-15 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 102813 | 10     | 2019-12-31 | 2021-04-12 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 103471 | 11     | 2019-12-31 | 2021-05-06 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 105271 | 1      | 2019-12-31 | 2021-05-31 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 106350 | 2      | 2019-12-31 | 2021-07-07 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 109534 | 3      | 2019-12-31 | 2021-11-09 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 110635 | 4      | 2019-12-31 | 2021-12-08 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 111541 | 5      | 2019-12-31 | 2022-02-04 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 112189 | 6      | 2019-12-31 | 2022-03-03 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 113541 | 8      | 2019-12-31 | 2022-04-06 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 114234 | 9      | 2019-12-31 | 2022-05-04 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 116091 | 1      | 2019-12-31 | 2022-05-31 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 116973 | 2      | 2019-12-31 | 2022-06-13 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 118255 | 3      | 2019-12-31 | 2022-07-04 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 119288 | 4      | 2019-12-31 | 2022-08-08 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 120469 | 5      | 2019-12-31 | 2022-09-06 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 120854 | 6      | 2019-12-31 | 2022-10-05 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 121299 | 7      | 2019-12-31 | 2022-11-03 | 370000.0   | false                  | positivo          | null     |
+| ON      | FRE_tesouraria | 122474 | 8      | 2019-12-31 | 2022-12-05 | 370000.0   | false                  | positivo          | null     |
+
+### contexto BR_CVM_019615: temporal E5z2 (estados indeterminados por corte)
+shape: (1, 8)
+| especie | tipo_doc | doc_id | data_ref   | estado_desde | estado_ate | tesouraria | estado_tesouraria                               |
+| ---     | ---      | ---    | ---        | ---          | ---        | ---        | ---                                             |
+| str     | str      | str    | date       | date         | date       | f64        | str                                             |
+|---------|----------|--------|------------|--------------|------------|------------|-------------------------------------------------|
+| ON      | ITR      | 88803  | 2019-09-30 | 2019-10-31   | 2020-05-31 | 1.3e8      | indeterminada_escala_fora_da_ordem_das_vizinhas |
+[conferir] fim: código 0, pico 0.34 GB (teto 4.0 GB), 0.9 s
