@@ -723,6 +723,26 @@ def test_e02_versao_enet_com_17_3_da_ultima(tmp_path, monkeypatch):
     assert t.rows() == [("012653", "34988", D("2014-01-07"), "ON", 316827563.0, 345102174.0)]
 
 
+def test_e02_distribuicao_sem_fluxo_no_meio(tmp_path, monkeypatch):
+    """Leitura B1 da revisão do PR 128 (018309, chave DISTRIBUICAO_SEM_FLUXO_NO_MEIO): o único balanço (ITR de 2020, em milhares) vem depois de aumentos de
+    capital e bate com a distribuição por coincidência; com a chave ele não decide e a versão fica, com a causa; sem a chave, sai."""
+    D = date.fromisoformat
+    S = pl.String
+    itr = pl.DataFrame({"company_id": ["018309"] * 2, "tipo_doc": ["ITR"] * 2, "doc_id": ["94448"] * 2, "versao": [1, 1], "data_ref": [D("2020-03-31")] * 2,
+                        "data_pub": [D("2020-05-15")] * 2, "especie": ["ON", "PN"], "emitidas": [2204620569.0, 4453438.0]})
+    fre_rad = pl.DataFrame({"company_id": ["018309"] * 2, "especie": ["ON", "PN"], "doc_id": ["2357"] * 2, "versao": [1, 1]},
+                           schema={"company_id": S, "especie": S, "doc_id": S, "versao": pl.Int64})
+    ruim = {"company_id": "018309", "ano_fre": "2010", "ID_Documento": "2357", "Versao": "1", "entrega": D("2010-08-31"), "Quantidade_Total_Acoes": 63850934.0,
+            "total_implicito": 2221246.0, "dif_log_distribuicao": 3.36, "ON": 59397496.0, "PN": 4453438.0}
+    for chave, sai in ((False, {("018309", "2357", 1)}), (True, set())):
+        pac = _e02_pacote(tmp_path / str(chave), monkeypatch, dict(REGRAS_2_24) | {"DISTRIBUICAO_NO_RAD": True, "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": chave})
+        pac._EV_D225 = {}
+        pac._FLUXOS_D42 = {("018309", "ON"): [(D("2013-07-01"), D("2014-05-30"), 1.8e9)]}
+        pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "dsd": [], "ruins": [dict(ruim)]})
+        assert pac._distribuicao_confirmada(itr) == sai
+    assert "aumento ou redução de capital no meio" in pac._RAD_CACHE["r"][2]["decisao"][0]
+
+
 def test_distribuicao_rad_data_da_prova(tmp_path, monkeypatch):
     """Revisão do PR 128 (M1): a versão do RAD que sai pela distribuição grava o balanço que a confirma e a data da prova (entrega dele); no e04 da contemporânea,
     a linha entre a entrega do FRE e a da prova cuja seleção da âncora escolheria a versão tirada leva a data da prova."""

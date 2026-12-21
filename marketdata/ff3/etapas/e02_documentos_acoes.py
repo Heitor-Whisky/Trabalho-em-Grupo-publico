@@ -643,6 +643,7 @@ def _distribuicao_confirmada(itr_docs):
     O total igual ao de ANTES de um evento do próprio 17.3 não protege (016993: quadro de 1998/1999, de antes do grupamento de 1.000:1 de 2007). Sem a confirmação, o teste tirava 393 versões e piorava 189 linhas (011258: quadro certo, distribuição de antes do grupamento). Devolve o conjunto
     (company_id, id_rad, versao) que sai e deixa em _RAD_CACHE["ruins"] só os que saem."""
     import bisect
+    import comum as _cm_dist
     cand = _RAD_CACHE.get("ruins") or []
     if not cand:
         return set()
@@ -687,8 +688,14 @@ def _distribuicao_confirmada(itr_docs):
             fica.append(c_)
             continue
         lados = [sorted((k for k in docs.get(cid, {}) if (k[0] <= en) == antes), key=lambda k: (abs((k[0] - en).days), k[1:]))[:1] for antes in (True, False)]
-        totais = []
+        totais, com_fluxo = [], False
         for k in sum(lados, []):
+            # leitura B1 da revisão do PR 128 (018309: único balanço é o ITR de 2020, depois dos aumentos de 2013 e 2015, que bate com a distribuição por
+            # coincidência): os eventos levam o balanço até a entrega, os aumentos e reduções do FRE não; com um deles entre a referência e a entrega, o balanço
+            # não decide (nem confirma a distribuição, nem o quadro)
+            if _cm_dist.DISTRIBUICAO_SEM_FLUXO_NO_MEIO and any(_fluxo_no_intervalo((cid, e_), min(k[0], en), max(k[0], en), None) for e_ in ("ON", "PN")):
+                com_fluxo = True
+                continue
             t = sum(q * math.exp(c_em(cid, e_, en) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k])
             if t > 0:
                 totais.append((k, t))
@@ -713,7 +720,8 @@ def _distribuicao_confirmada(itr_docs):
             kp_ = min(conf_d, key=lambda k: (pub_.get((cid, k)) or k[0], k[1:]))
             c_.update({"prova_tipo": kp_[1], "prova_doc_id": kp_[2], "prova_data_ref": kp_[0], "data_prova": pub_.get((cid, kp_))})
         else:
-            c_["causa_mantido"] = "balanço confirma o quadro" if conf_q else ("nenhum balanço confirma a distribuição" if totais else "sem balanço da companhia")
+            c_["causa_mantido"] = "balanço confirma o quadro" if conf_q else ("nenhum balanço confirma a distribuição" if totais else
+                                                                          "balanço com aumento ou redução de capital no meio" if com_fluxo else "sem balanço da companhia")
             fica.append(c_)
     _RAD_CACHE["ruins"] = [c_ for c_ in cand if (c_["company_id"], str(c_["ID_Documento"]), int(c_["Versao"])) in sai]
     fre_rad, itr_rad, reg0, tes_rad = _RAD_CACHE["r"]

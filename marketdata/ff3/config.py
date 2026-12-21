@@ -56,7 +56,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "C6_17_3_DO_RAD": bool, "DISTRIBUICAO_NO_RAD": bool, "VIZINHO_COM_QUADRO_DESATUALIZADO": bool,
           # marketdata (leitura da 012653 03/2014, revisão do PR 128), e02: as versões do FRE baixadas no ENET (v1 da D39, intermediárias da D48) usam na C5/C6 o
           # 17.3 da última versão do mesmo FRE (dados abertos), só com os eventos aprovados até a entrega delas
-          "VERSOES_ENET_COM_17_3_DA_ULTIMA": bool}
+          "VERSOES_ENET_COM_17_3_DA_ULTIMA": bool,
+          # marketdata (leitura B1 da revisão do PR 128, 018309), e02: na DISTRIBUICAO_NO_RAD, balanço com aumento ou redução de capital do FRE entre a
+          # referência dele e a entrega da versão não confirma nem desmente (os eventos levam o balanço, os aumentos não)
+          "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
