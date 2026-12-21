@@ -1169,12 +1169,17 @@ def test_e04_aumento_curado_vale_na_homologacao(tmp_path, monkeypatch):
     e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
     fl = [(D("2017-12-20"), "ON", 12.0, D("2018-02-23")), (D("2017-12-20"), "PN", 11.0, D("2018-02-23")), (D("2016-01-04"), "ON", 1.0, D("2016-05-30"))]
     homol = {("ON", D("2017-12-20")): D("2018-02-23"), ("PN", D("2017-12-20")): D("2018-02-23")}
-    na = e04.fluxos_na_homologacao(fl, homol, [], "ON", D("2017-09-30"))
-    assert na == [(D("2018-02-23"), "ON", 12.0, D("2018-02-23"))] + fl[1:]                                    # só a espécie projetada muda de data
-    assert e04.fluxos_na_homologacao(fl, homol, [], "ON", D("2018-03-31"))[0][0] == D("2018-02-23")           # projeção para trás: 12/2017 fica sem as ações
-    assert e04.fluxos_na_homologacao(fl, homol, [], "ON", D("2017-12-31")) == fl                              # a âncora do meio pode já incluir as ações
-    assert e04.fluxos_na_homologacao(fl, homol, [(D("2018-01-10"), "ON", 0.1, D("2018-01-02"))], "ON", D("2017-09-30")) == fl
-    assert e04.fluxos_na_homologacao(fl, homol, [(D("2018-01-10"), "PN", 0.1, D("2018-01-02"))], "ON", D("2017-09-30")) == na
+    f = lambda ev, ref, *q: e04.fluxos_na_homologacao(fl, homol, ev, "ON", D(ref), *q)
+    na = ([(D("2018-02-23"), "ON", 12.0, D("2018-02-23"))] + fl[1:], False)                                   # só a espécie projetada muda de data
+    assert f([], "2017-09-30") == na and f([], "2018-03-31") == na                                            # âncora antes ou depois das duas datas
+    # âncora no meio (revisão do PR 133, A1): decide a quantidade; q_anterior recebe os fluxos já na homologação
+    visto = []
+    ant = lambda fl_: visto.append(fl_) or 10.0
+    assert f([], "2017-12-31", 10.0, ant) == na and visto == [na[0]]                                         # sem as ações: vai para a homologação (016101)
+    assert f([], "2017-12-31", 22.0, ant) == (fl, False)                                                      # já com as ações: fica (014133, FRE de 03/01/2018)
+    assert f([], "2017-12-31", 15.0, ant) == (fl, True) and f([], "2017-12-31", 10.0, lambda fl_: None) == (fl, True)
+    assert f([(D("2018-01-10"), "ON", 0.1, D("2018-01-02"))], "2017-09-30") == (fl, False)
+    assert f([(D("2018-01-10"), "PN", 0.1, D("2018-01-02"))], "2017-09-30") == na
 
 
 def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
