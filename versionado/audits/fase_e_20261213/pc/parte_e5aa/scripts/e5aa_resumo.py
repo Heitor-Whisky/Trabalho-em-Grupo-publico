@@ -10,7 +10,7 @@ da = da.with_columns(dif=(c('fracao_pct') - c('percentual')).abs()).with_columns
     conferencia=pl.when(c('total_classe') == 0).then(pl.lit('classe_sem_acoes')).when(c('dif') <= 0.001).then(pl.lit('confere_0001'))
     .when(c('dif') <= 0.005).then(pl.lit('so_arredondamento_2_casas')).otherwise(pl.lit('nao_confere')))
 print('### conferência do percentual (linhas lidas nos dados abertos)'); print(da.group_by('conferencia').len().sort('conferencia'))
-nc = da.filter(c('conferencia') == 'nao_confere'); print(nc.select('company_id', 'especie', 'id_doc', 'dt_refer', 'quantidade', 'percentual', 'total_classe', 'fracao_pct')); nc.write_csv(O / 'p4_percentual_nao_confere.csv')
+nc = da.filter(c('conferencia').is_in(['nao_confere', 'so_arredondamento_2_casas'])); print(nc.filter(c('conferencia') == 'nao_confere').select('company_id', 'especie', 'id_doc', 'dt_refer', 'quantidade', 'percentual', 'total_classe', 'fracao_pct')); nc.write_csv(O / 'p4_percentual_nao_confere.csv')
 da.write_csv(O / 'p_15_1_dados_abertos_conferido.csv')
 lei = pl.read_csv(O / 'p4_15_1_por_posicao.csv', infer_schema_length=0)
 res = pl.read_csv(O / 'p_resumo_por_posicao.csv', infer_schema_length=0)

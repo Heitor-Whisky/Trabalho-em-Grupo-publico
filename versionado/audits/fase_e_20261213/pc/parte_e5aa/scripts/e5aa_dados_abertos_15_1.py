@@ -26,12 +26,12 @@ for zp in sorted(pasta.glob('fre_cia_aberta_20??.zip')):
             total = tot.get(idd, [0, 0, 0])[k]
             if not ts:
                 out.append({'company_id': f"BR_CVM_{int(d['CD_CVM']):06d}", 'especie': esp, 'id_doc': idd, 'versao': d['VERSAO'], 'dt_refer': d['DT_REFER'], 'entregue': d['DT_RECEB'],
-                            'quantidade': '', 'percentual': '', 'total_classe': total, 'fracao_pct': '', 'confere_0001': '', 'situacao': 'sem_linha_tesouraria' if idd in tot else 'sem_15_1_nos_dados_abertos',
+                            'quantidade': '', 'percentual': '', 'total_classe': total, 'fracao_pct': '', 'confere_0001': '', 'situacao': 'sem_linha_tesouraria' if idd in tot else 'sem_15_1_nos_dados_abertos', 'data_ultima_alteracao': '', 'data_composicao_capital': '',
                             'arquivo': zp.name, 'sha256': sha}); continue
             for r in ts:
                 qq = float(r[q] or 0); pp = float(r[p] or 0); fr = qq / total * 100 if total else None
                 out.append({'company_id': f"BR_CVM_{int(d['CD_CVM']):06d}", 'especie': esp, 'id_doc': idd, 'versao': d['VERSAO'], 'dt_refer': d['DT_REFER'], 'entregue': d['DT_RECEB'],
                             'quantidade': qq, 'percentual': pp, 'total_classe': total, 'fracao_pct': fr, 'confere_0001': fr is not None and abs(fr - pp) <= 0.001,
-                            'situacao': 'lido', 'arquivo': zp.name, 'sha256': sha})
+                            'situacao': 'lido', 'data_ultima_alteracao': r['Data_Ultima_Alteracao'], 'data_composicao_capital': r['Data_Composicao_Capital_Social'], 'arquivo': zp.name, 'sha256': sha})
     print(ano, len(docs), 'docs das companhias', sum(1 for i in docs if i in tes), 'com linha de tesouraria')
 w = csv.DictWriter(open(sys.argv[3], 'w', encoding='utf-8', newline=''), fieldnames=list(out[0])); w.writeheader(); w.writerows(out); print(len(out), 'linhas')

@@ -2,9 +2,11 @@
 
 **Em resumo:**
 - São 55 posições, em 12 companhias.
-- 44 posições, de 10 companhias, ganham uma leitura do item 15.1. Todas vêm dos dados abertos do FRE que já estavam no PC; nenhuma veio de pacote do RAD.
-- Ficam 11 posições com "15.1 não lido": 10 da 003549 e 1 da 005983. Nenhuma delas deixa linha NA, e não há FRE a baixar para elas.
-- Não baixei nem apaguei nada.
+- **Pela rota pedida, a dos pacotes do RAD, nenhuma das 55 tem 15.1 lido**, porque nenhum zip está no PC. Todas ficam com "15.1 não lido".
+- **Pela segunda camada,** os dados abertos do FRE que já estavam no PC, 44 posições de 10 companhias ganham uma leitura. Essa camada tem só a última versão de cada FRE.
+- **Para ler o 15.1 dos pacotes** faltariam 18 documentos, cerca de 133 MB, um FRE por posição a até 400 dias. Para as 11 posições da 003549 e da 005983 não há nenhum FRE a pedir.
+- **Não baixei nada.**
+- **Apaguei só três saídas minhas, provisórias e substituídas,** da pasta de trabalho local `fase_e_20261214/e5aa/saidas`: `p3_fre_400_dias.csv`, `p5_cobertura.csv` e `p2_companhias.csv`. O `scripts/e5aa_passo2.py` as refaz.
 - O pacote lido é `C:/motor_execucoes/ff3_pacote_v2_25_e5aa2`, a prova do PR 132; ele toma o lugar da _r29d.
 
 ## O que entra na conta (`saidas/p2_posicoes.csv`)
@@ -18,7 +20,13 @@ Entram as posições ITR/DFP com estado `indeterminada_escala_sem_vizinha` ou `i
   - 004537 PN, 006173 PN, 013986 ON, 016632 PN e 016705 PN de 2023;
   - 022187 ON;
   - cinco da 027910.
-- **Sem linha NA:** as 40 da 003549 e da 004448 e a 011312 de 2013. Essas companhias estão fora das linhas nessas datas, ou a linha usa outra posição.
+- **Sem linha NA, 44 posições:**
+  - 38 da 003549 e 1 da 004448;
+  - 005983 ON 03/2020 e 009539 PN 06/2026;
+  - 011312 ON DFP 2013;
+  - as 2 da 016705 de 2025.
+
+  Nessas, a companhia está fora das linhas na data, ou a linha usa outra posição.
 
 ## FRE do RAD e zips no PC (`saidas/p3_fre_rad_400_dias.csv`)
 
@@ -54,6 +62,7 @@ Entram as posições ITR/DFP com estado `indeterminada_escala_sem_vizinha` ou `i
 | classe sem ações | 50 |
 | não confere | 13 |
 
+- O arquivo lista à parte as 64 que falham no teste de 0,001 ponto, com a coluna `conferencia`: 51 `so_arredondamento_2_casas` e 13 `nao_confere`.
 - Nas 13 que não conferem, o percentual parece calculado sobre outra base: 011312 (2012, 2013 e 2022), 005983 (2010 e 2011), 022187 (2017 e 2020) e 016632 (2021).
 - As quantidades dessas linhas não estão erradas por isso, mas aqui não as uso para confirmar escala.
 
@@ -83,20 +92,37 @@ Entram as posições ITR/DFP com estado `indeterminada_escala_sem_vizinha` ou `i
 
 **Duas posições mostram um fator de 10:** a 022187, com o FRE entregue antes, e a 013986, com o FRE entregue depois. Nenhuma regra trata esse caso. Fica registrado, sem aplicar.
 
-**Os zeros do FRE** (004537, 016705, 003549) dizem que não havia ações em tesouraria. Pela regra "NA até um documento confirmar", nada muda sem decisão.
+**Os zeros do FRE** (004537, 016705, 003549) são linhas "Ações Tesouraria" com quantidade zero.
+- Dos 23 zeros usados na leitura das posições, só 2 têm data de última alteração, ambos da 004537 (2019-04-23 e 2021-04-30). Nenhum tem data de composição do capital.
+- Por isso trato esses zeros como linhas zeradas sem data, não como zero documentado numa data.
+- Pela regra "NA até um documento confirmar", nada muda sem decisão.
 
-## 15.1 não lido (`saidas/p5_*.csv`)
+## 15.1 não lido e o que faltaria baixar (`saidas/p5_pacotes_a_baixar.csv`)
 
-- **Quais:** 11 posições, de 2 companhias.
-  - 003549: ON e PN, de 03/2022 a 03/2023, 10 posições.
-  - 005983: ON, ITR 03/2020.
-- **Por que:** não há nenhum FRE dessas companhias entregue a até 400 dias da referência, nem na coleta do RAD nem na lista completa de versões dos dados abertos (`fre_cia_aberta_<ano>.csv`, todas as versões).
-- **O que faltaria baixar:** nada. Não há documento para pedir: são 0 documentos e 0 MB.
-- **Linhas NA:** nenhuma dessas posições deixa linha NA.
+**Pela rota dos pacotes, as 55 posições ficam com "15.1 não lido".**
+
+| camada | posições com 15.1 lido |
+|---|---|
+| pacotes do RAD (`e5a_0_item15_1.py`) | 0 |
+| dados abertos do FRE (última versão do ano) | 44 |
+
+**O que faltaria baixar, um FRE por posição** (o mais próximo entregue a até 400 dias, pelo índice de versões dos dados abertos):
+- **44 posições têm candidato.** São 18 documentos distintos, cerca de 133 MB. Não baixei nada.
+- **4 estão na coleta do RAD,** e o tamanho é o `zip_bytes` dela:
+  - 91291 (004537), 11,1 MB;
+  - 11350 (006173), 13,2 MB;
+  - 33507 (011312), 5,9 MB;
+  - 122710 (022187), 9,3 MB.
+- **Os outros 14 são de 2023 a 2026** e estão fora da coleta. O tamanho é estimado pela média dos FRE da mesma companhia na coleta ou, sem eles, pela média da coleta, cerca de 10 MB.
+- **Sem nenhum FRE a até 400 dias:** 11 posições, 10 da 003549 (03/2022 a 03/2023) e 1 da 005983 (03/2020). Para elas não há documento a pedir, e nenhuma deixa linha NA.
 
 ## 002429 de 2019 a 2021
 
 **Nos pacotes do RAD,** o item 15.1 não está legível: nenhum zip da 002429 está no PC.
+
+**O que os dados abertos deixam de fora:** eles guardam só a última versão de cada ano. De 2019 a 2021 a 002429 entregou 22 versões do FRE, e 19 não estão nos dados abertos.
+- Para ler todas, seriam cerca de 204 MB (`saidas/p6_002429_versoes.csv`).
+- 12 delas estão na coleta do RAD, mas com o zip apagado.
 
 **Nos dados abertos (última versão de cada ano):**
 
@@ -118,6 +144,7 @@ Entram as posições ITR/DFP com estado `indeterminada_escala_sem_vizinha` ou `i
   - `e5aa_dados_abertos_15_1.py`;
   - `e5aa_juntar.py`, que faz os passos 2 a 5;
   - `e5aa_resumo.py`;
+  - `e5aa_pacotes.py`, para a rota dos pacotes, os zeros e as versões da 002429;
   - `rodar.sh`.
   - As consultas aos pacotes rodaram por `python -m marketdata conferir --esperar --teto 4`, com pico de 0,2 GB. Os zips foram lidos com `python -I`.
 - **`saidas/`:** os CSVs citados acima.

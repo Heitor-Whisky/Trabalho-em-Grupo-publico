@@ -1,0 +1,120 @@
+### passo 5, rota dos pacotes: 55 posições, nenhuma com pacote no PC; com FRE a até 400 dias: 44; sem nenhum: 11
+shape: (44, 12)
+| company_id    | especie | tipo_doc | doc_id | data_ref   | id_doc | versao | entregue   | dias | na_coleta_rad | mb   | tamanho            |
+| ---           | ---     | ---      | ---    | ---        | ---    | ---    | ---        | ---  | ---           | ---  | ---                |
+| str           | str     | str      | str    | date       | str    | str    | date       | i64  | bool          | f64  | str                |
+|---------------|---------|----------|--------|------------|--------|--------|------------|------|---------------|------|--------------------|
+| BR_CVM_003549 | ON      | ITR      | 130461 | 2023-06-30 | 138577 | 1      | 2024-05-31 | 336  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 130461 | 2023-06-30 | 138577 | 1      | 2024-05-31 | 336  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 132005 | 2023-09-30 | 138577 | 1      | 2024-05-31 | 244  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 132005 | 2023-09-30 | 138577 | 1      | 2024-05-31 | 244  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | DFP      | 135394 | 2023-12-31 | 138577 | 1      | 2024-05-31 | 152  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | DFP      | 135394 | 2023-12-31 | 138577 | 1      | 2024-05-31 | 152  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 137390 | 2024-03-31 | 138577 | 1      | 2024-05-31 | 61   | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 137390 | 2024-03-31 | 138577 | 1      | 2024-05-31 | 61   | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 141233 | 2024-06-30 | 138577 | 1      | 2024-05-31 | -30  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 141233 | 2024-06-30 | 138577 | 1      | 2024-05-31 | -30  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 143037 | 2024-09-30 | 138577 | 1      | 2024-05-31 | -122 | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 143037 | 2024-09-30 | 138577 | 1      | 2024-05-31 | -122 | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | DFP      | 144734 | 2024-12-31 | 138577 | 1      | 2024-05-31 | -214 | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | DFP      | 144734 | 2024-12-31 | 138577 | 1      | 2024-05-31 | -214 | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 147569 | 2025-03-31 | 138577 | 1      | 2024-05-31 | -304 | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 147569 | 2025-03-31 | 138577 | 1      | 2024-05-31 | -304 | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 150900 | 2025-06-30 | 156363 | 1      | 2026-04-24 | 298  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 150900 | 2025-06-30 | 156363 | 1      | 2026-04-24 | 298  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 152848 | 2025-09-30 | 156356 | 1      | 2026-04-24 | 206  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 152848 | 2025-09-30 | 156362 | 1      | 2026-04-24 | 206  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | DFP      | 154621 | 2025-12-31 | 156356 | 1      | 2026-04-24 | 114  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | DFP      | 154621 | 2025-12-31 | 156356 | 1      | 2026-04-24 | 114  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 157546 | 2026-03-31 | 156363 | 1      | 2026-04-24 | 24   | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 157546 | 2026-03-31 | 156363 | 1      | 2026-04-24 | 24   | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 160578 | 2026-06-30 | 158069 | 2      | 2026-05-28 | -33  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 160578 | 2026-06-30 | 158069 | 2      | 2026-05-28 | -33  | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | ON      | ITR      | 162378 | 2026-09-30 | 158069 | 2      | 2026-05-28 | -125 | false         | 2.4  | media_da_companhia |
+| BR_CVM_003549 | PN      | ITR      | 162378 | 2026-09-30 | 158069 | 2      | 2026-05-28 | -125 | false         | 2.4  | media_da_companhia |
+| BR_CVM_004448 | PN      | ITR      | 160871 | 2026-06-30 | 158802 | 1      | 2026-06-01 | -29  | false         | 3.1  | media_da_companhia |
+| BR_CVM_004537 | PN      | ITR      | 94518  | 2020-03-31 | 91291  | 4      | 2020-03-02 | -29  | true          | 11.1 | zip_bytes_do_RAD   |
+| BR_CVM_006173 | PN      | ITR      | 12752  | 2011-09-30 | 11350  | 8      | 2011-08-22 | -39  | true          | 13.2 | zip_bytes_do_RAD   |
+| BR_CVM_009539 | PN      | DFP      | 161459 | 2026-06-30 | 159211 | 4      | 2026-06-25 | -5   | false         | 5.3  | media_da_companhia |
+| BR_CVM_011312 | ON      | DFP      | 34636  | 2013-12-31 | 33507  | 13     | 2013-12-12 | -19  | true          | 5.9  | zip_bytes_do_RAD   |
+| BR_CVM_013986 | ON      | ITR      | 156475 | 2026-03-31 | 156290 | 8      | 2026-04-17 | 17   | false         | 9.8  | media_da_companhia |
+| BR_CVM_016632 | PN      | ITR      | 160426 | 2026-06-30 | 158600 | 1      | 2026-05-29 | -32  | false         | 12.8 | media_da_companhia |
+| BR_CVM_016705 | PN      | ITR      | 130588 | 2023-06-30 | 128640 | 3      | 2023-06-27 | -3   | false         | 10.1 | media_da_coleta    |
+| BR_CVM_016705 | ON      | DFP      | 156260 | 2025-12-31 | 154363 | 3      | 2026-01-16 | 16   | false         | 10.1 | media_da_coleta    |
+| BR_CVM_016705 | PN      | DFP      | 156260 | 2025-12-31 | 154363 | 3      | 2026-01-16 | 16   | false         | 10.1 | media_da_coleta    |
+| BR_CVM_022187 | ON      | DFP      | 123803 | 2022-12-31 | 122710 | 6      | 2022-12-22 | -9   | true          | 9.3  | zip_bytes_do_RAD   |
+| BR_CVM_027910 | ON      | ITR      | 151730 | 2025-06-30 | 149506 | 1      | 2025-06-17 | -13  | false         | 10.1 | media_da_coleta    |
+| BR_CVM_027910 | PN      | ITR      | 151730 | 2025-06-30 | 149506 | 1      | 2025-06-17 | -13  | false         | 10.1 | media_da_coleta    |
+| BR_CVM_027910 | ON      | ITR      | 153418 | 2025-09-30 | 152184 | 4      | 2025-10-07 | 7    | false         | 10.1 | media_da_coleta    |
+| BR_CVM_027910 | PN      | ITR      | 153418 | 2025-09-30 | 152184 | 4      | 2025-10-07 | 7    | false         | 10.1 | media_da_coleta    |
+| BR_CVM_027910 | ON      | ITR      | 160730 | 2026-06-30 | 159013 | 3      | 2026-06-10 | -20  | false         | 10.1 | media_da_coleta    |
+documentos distintos: 18 | MB aproximados: 133.0 | na coleta do RAD: 4
+sem FRE a 400 dias:
+shape: (2, 2)
+| company_id    | len |
+| ---           | --- |
+| str           | u32 |
+|---------------|-----|
+| BR_CVM_005983 | 1   |
+| BR_CVM_003549 | 10  |
+
+### 002429: versões do FRE 2019 a 2021 (o 15.1 dos dados abertos é só da última de cada ano)
+shape: (22, 7)
+| id_doc | versao | dt_refer   | entregue   | na_coleta_rad | mb   | tamanho            |
+| ---    | ---    | ---        | ---        | ---           | ---  | ---                |
+| str    | str    | str        | date       | bool          | f64  | str                |
+|--------|--------|------------|------------|---------------|------|--------------------|
+| 84494  | 1      | 2019-01-01 | 2019-05-31 | true          | 8.8  | zip_bytes_do_RAD   |
+| 85778  | 2      | 2019-01-01 | 2019-07-30 | true          | 9.1  | zip_bytes_do_RAD   |
+| 86245  | 3      | 2019-01-01 | 2019-08-09 | true          | 9.1  | zip_bytes_do_RAD   |
+| 89988  | 4      | 2019-01-01 | 2019-12-09 | false         | 8.3  | media_da_companhia |
+| 93634  | 1      | 2020-01-01 | 2020-05-29 | true          | 10.3 | zip_bytes_do_RAD   |
+| 94720  | 2      | 2020-01-01 | 2020-07-12 | false         | 8.3  | media_da_companhia |
+| 94912  | 4      | 2020-01-01 | 2020-07-23 | false         | 8.3  | media_da_companhia |
+| 94911  | 3      | 2020-01-01 | 2020-07-23 | false         | 8.3  | media_da_companhia |
+| 95524  | 5      | 2020-01-01 | 2020-07-31 | true          | 11.3 | zip_bytes_do_RAD   |
+| 96782  | 6      | 2020-01-01 | 2020-09-01 | false         | 8.3  | media_da_companhia |
+| 96942  | 7      | 2020-01-01 | 2020-09-10 | false         | 8.3  | media_da_companhia |
+| 97187  | 8      | 2020-01-01 | 2020-09-25 | true          | 11.1 | zip_bytes_do_RAD   |
+| 97548  | 9      | 2020-01-01 | 2020-10-08 | true          | 11.0 | zip_bytes_do_RAD   |
+| 99128  | 10     | 2020-01-01 | 2020-12-10 | false         | 8.3  | media_da_companhia |
+| 99320  | 11     | 2020-01-01 | 2020-12-22 | true          | 10.7 | zip_bytes_do_RAD   |
+| 100850 | 12     | 2020-01-01 | 2021-03-11 | true          | 10.7 | zip_bytes_do_RAD   |
+| 103544 | 13     | 2020-01-01 | 2021-05-07 | false         | 8.3  | media_da_companhia |
+| 103613 | 14     | 2020-01-01 | 2021-05-07 | false         | 8.3  | media_da_companhia |
+| 105364 | 1      | 2021-01-01 | 2021-05-31 | true          | 9.5  | zip_bytes_do_RAD   |
+| 105773 | 2      | 2021-01-01 | 2021-06-07 | true          | 9.5  | zip_bytes_do_RAD   |
+| 107316 | 3      | 2021-01-01 | 2021-08-06 | true          | 9.5  | zip_bytes_do_RAD   |
+| 115475 | 4      | 2021-01-01 | 2022-05-17 | false         | 8.3  | media_da_companhia |
+versões fora dos dados abertos: 19 | MB aproximados para todas: 203.6
+
+### zeros do 15.1 usados na leitura das posições: 23 | com data de última alteração: 2 | com data de composição do capital: 0
+shape: (23, 9)
+| company_id    | especie | id_doc | versao | entregue   | quantidade | total_classe | data_ultima_alteracao | data_composicao_capital |
+| ---           | ---     | ---    | ---    | ---        | ---        | ---          | ---                   | ---                     |
+| str           | str     | str    | str    | str        | str        | str          | str                   | str                     |
+|---------------|---------|--------|--------|------------|------------|--------------|-----------------------|-------------------------|
+| BR_CVM_006173 | PN      | 7337   | 2      | 2011-05-09 | 0.0        | 94038384.0   | null                  | null                    |
+| BR_CVM_004537 | PN      | 82788  | 7      | 2019-05-07 | 0.0        | 11882481.0   | null                  | null                    |
+| BR_CVM_004537 | PN      | 94077  | 5      | 2020-06-17 | 0.0        | 11926570.0   | 2019-04-23            | null                    |
+| BR_CVM_004537 | PN      | 103338 | 4      | 2021-05-04 | 0.0        | 11463155.0   | 2021-04-30            | null                    |
+| BR_CVM_016705 | PN      | 124153 | 2      | 2023-03-14 | 0.0        | 200000.0     | null                  | null                    |
+| BR_CVM_003549 | ON      | 156356 | 1      | 2026-04-24 | 0.0        | 480000.0     | null                  | null                    |
+| BR_CVM_003549 | PN      | 156356 | 1      | 2026-04-24 | 0.0        | 480000.0     | null                  | null                    |
+| BR_CVM_016705 | PN      | 135772 | 5      | 2024-04-18 | 0.0        | 116574000.0  | null                  | null                    |
+| BR_CVM_003549 | ON      | 156362 | 1      | 2026-04-24 | 0.0        | 416403.0     | null                  | null                    |
+| BR_CVM_003549 | PN      | 156362 | 1      | 2026-04-24 | 0.0        | 252980.0     | null                  | null                    |
+| BR_CVM_016705 | ON      | 145166 | 11     | 2025-03-05 | 0.0        | 116574000.0  | null                  | null                    |
+| BR_CVM_016705 | PN      | 145166 | 11     | 2025-03-05 | 0.0        | 116574000.0  | null                  | null                    |
+| BR_CVM_003549 | ON      | 138577 | 1      | 2024-05-31 | 0.0        | 416403.0     | null                  | null                    |
+| BR_CVM_003549 | PN      | 138577 | 1      | 2024-05-31 | 0.0        | 252980.0     | null                  | null                    |
+| BR_CVM_016705 | ON      | 155935 | 5      | 2026-03-31 | 0.0        | 116574000.0  | null                  | null                    |
+| BR_CVM_016705 | PN      | 155935 | 5      | 2026-03-31 | 0.0        | 116574000.0  | null                  | null                    |
+| BR_CVM_003549 | ON      | 156363 | 1      | 2026-04-24 | 0.0        | 416403.0     | null                  | null                    |
+| BR_CVM_003549 | PN      | 156363 | 1      | 2026-04-24 | 0.0        | 252980.0     | null                  | null                    |
+| BR_CVM_009539 | PN      | 152806 | 2      | 2025-11-07 | 0.0        | 32082964.0   | null                  | null                    |
+| BR_CVM_016705 | PN      | 162852 | 3      | 2026-11-25 | 0.0        | 5000.0       | null                  | null                    |
+| BR_CVM_004448 | PN      | 161612 | 6      | 2026-10-08 | 0.0        | 62280750.0   | null                  | null                    |
+| BR_CVM_003549 | ON      | 158069 | 2      | 2026-05-28 | 0.0        | 480000.0     | null                  | null                    |
+| BR_CVM_003549 | PN      | 158069 | 2      | 2026-05-28 | 0.0        | 480000.0     | null                  | null                    |
+[conferir] fim: código 0, pico 0.07 GB (teto 4.0 GB), 4.5 s
