@@ -1,0 +1,61 @@
+### (c) 002429, fontes reconstruídas da _r29d
+shape: (6, 15)
+| company_id    | especie | doc       | data_ref   | entrega    | tesouraria | lado     | fonte                   | ref_fonte  | entrega_fonte | dias_ref | valor_fonte | razao_crua | confirma_2pct | fonte_entregue_antes_da_posicao |
+| ---           | ---     | ---       | ---        | ---        | ---        | ---      | ---                     | ---        | ---           | ---      | ---         | ---        | ---           | ---                             |
+| str           | str     | str       | date       | date       | f64        | str      | str                     | date       | date          | i64      | f64         | f64        | bool          | bool                            |
+|---------------|---------|-----------|------------|------------|------------|----------|-------------------------|------------|---------------|----------|-------------|------------|---------------|---------------------------------|
+| BR_CVM_002429 | PN      | ITR 92772 | 2020-03-31 | 2020-05-06 | 2.352e6    | anterior | FRE_tesouraria 89988 v4 | 2018-12-31 | 2019-12-09    | 456      | 2.3521e6    | 0.999957   | true          | true                            |
+| BR_CVM_002429 | PN      | ITR 92772 | 2020-03-31 | 2020-05-06 | 2.352e6    | seguinte | DFP 100486 v1           | 2020-12-31 | 2021-02-26    | -275     | 0.0         | null       | false         | false                           |
+| BR_CVM_002429 | PN      | ITR 95270 | 2020-06-30 | 2020-07-31 | 2.352e6    | anterior | FRE_tesouraria 89988 v4 | 2018-12-31 | 2019-12-09    | 547      | 2.3521e6    | 0.999957   | true          | true                            |
+| BR_CVM_002429 | PN      | ITR 95270 | 2020-06-30 | 2020-07-31 | 2.352e6    | seguinte | DFP 100486 v1           | 2020-12-31 | 2021-02-26    | -184     | 0.0         | null       | false         | false                           |
+| BR_CVM_002429 | PN      | ITR 97967 | 2020-09-30 | 2020-10-30 | 2.352e6    | anterior | FRE_tesouraria 89988 v4 | 2018-12-31 | 2019-12-09    | 639      | 2.3521e6    | 0.999957   | true          | true                            |
+| BR_CVM_002429 | PN      | ITR 97967 | 2020-09-30 | 2020-10-30 | 2.352e6    | seguinte | DFP 100486 v1           | 2020-12-31 | 2021-02-26    | -92      | 0.0         | null       | false         | false                           |
+
+### (g) linhas únicas com indeterminada_* em ON ou PN: 41 | com me_documental nulo: 41
+shape: (12, 7)
+| company_id    | linhas | mensais | dezembro | de      | ate     | causa                                                                               |
+| ---           | ---    | ---     | ---      | ---     | ---     | ---                                                                                 |
+| str           | u32    | u32     | u32      | str     | str     | str                                                                                 |
+|---------------|--------|---------|----------|---------|---------|-------------------------------------------------------------------------------------|
+| BR_CVM_004537 | 1      | 1       | 0        | 2020-06 | 2020-06 |  / indeterminada_acima_de_10pct_sem_documento_que_confirme                          |
+| BR_CVM_006173 | 4      | 4       | 0        | 2011-11 | 2012-02 |  / indeterminada_acima_de_10pct_sem_documento_que_confirme                          |
+| BR_CVM_011312 | 1      | 1       | 0        | 2022-05 | 2022-05 | indeterminada_escala_fora_da_ordem_das_vizinhas /                                   |
+| BR_CVM_013986 | 4      | 4       | 0        | 2026-04 | 2026-07 | indeterminada_acima_de_10pct_sem_documento_que_confirme /                           |
+| BR_CVM_016632 | 3      | 3       | 0        | 2026-08 | 2026-10 |  / indeterminada_acima_de_10pct_sem_documento_que_confirme                          |
+| BR_CVM_016705 | 2      | 2       | 0        | 2023-10 | 2023-11 |  / indeterminada_acima_de_10pct_sem_documento_que_confirme                          |
+| BR_CVM_019615 | 4      | 4       | 0        | 2019-10 | 2020-01 | indeterminada_escala_fora_da_ordem_das_vizinhas /                                   |
+| BR_CVM_021148 | 3      | 3       | 0        | 2026-08 | 2026-10 | indeterminada_escala_fora_da_ordem_das_vizinhas /                                   |
+| BR_CVM_021440 | 4      | 3       | 1        | 2012-12 | 2013-05 | indeterminada_escala_fora_da_ordem_das_vizinhas /                                   |
+| BR_CVM_022187 | 3      | 2       | 1        | 2022-12 | 2023-04 | indeterminada_acima_de_10pct_sem_documento_que_confirme /                           |
+| BR_CVM_022349 | 4      | 4       | 0        | 2020-11 | 2021-02 | indeterminada_negativa_sem_vizinha_igual /                                          |
+| BR_CVM_027910 | 8      | 8       | 0        | 2025-10 | 2026-10 | indeterminada_acima_de_10pct_sem_documento_que_confirme /  ; indeterminada_escal... |
+companhias: 12
+
+### (e) 002429: as 10 linhas na E5aa2
+shape: (10, 10)
+| company_id    | finalidade        | ano_mes | me_documental | emitidas_ON  | tes_ON  | circ_ON      | emitidas_PN | tes_PN  | circ_PN    |
+| ---           | ---               | ---     | ---           | ---          | ---     | ---          | ---         | ---     | ---        |
+| str           | str               | str     | f64           | f64          | f64     | f64          | f64         | f64     | f64        |
+|---------------|-------------------|---------|---------------|--------------|---------|--------------|-------------|---------|------------|
+| BR_CVM_002429 | dezembro_formacao | 2019-12 | 6.60514418e8  | 1.53909975e8 | 24000.0 | 1.53885975e8 | 1.281026e7  | 2.352e6 | 1.045826e7 |
+| BR_CVM_002429 | mensal            | 2020-05 | 5.8605e8      | 1.53909975e8 | 24000.0 | 1.53885975e8 | 1.281026e7  | 2.352e6 | 1.045826e7 |
+| BR_CVM_002429 | mensal            | 2020-06 | 7.8041e8      | 1.53909975e8 | 24000.0 | 1.53885975e8 | 1.281026e7  | 2.352e6 | 1.045826e7 |
+| BR_CVM_002429 | mensal            | 2020-07 | 1.0750e9      | 2.43909975e8 | 24000.0 | 2.43885975e8 | 1.281026e7  | 2.352e6 | 1.045826e7 |
+| BR_CVM_002429 | mensal            | 2020-08 | 1.2099e9      | 2.43909975e8 | 24000.0 | 2.43885975e8 | 1.281026e7  | 2.352e6 | 1.045826e7 |
+| BR_CVM_002429 | mensal            | 2020-09 | 1.2055e9      | 2.43909975e8 | 24000.0 | 2.43885975e8 | 1.281026e7  | 2.352e6 | 1.045826e7 |
+| BR_CVM_002429 | mensal            | 2020-10 | 1.1618e9      | 2.43909975e8 | 24000.0 | 2.43885975e8 | 1.281026e7  | 2.352e6 | 1.045826e7 |
+| BR_CVM_002429 | mensal            | 2020-11 | 1.3210e9      | 2.43909975e8 | 24000.0 | 2.43885975e8 | 1.281026e7  | 2.352e6 | 1.045826e7 |
+| BR_CVM_002429 | mensal            | 2020-12 | 1.3709e9      | 2.56720235e8 | 2.376e6 | 2.54344235e8 | 0.0         | 0.0     | 0.0        |
+| BR_CVM_002429 | mensal            | 2021-01 | 1.4167e9      | 2.56720235e8 | 2.376e6 | 2.54344235e8 | 0.0         | 0.0     | 0.0        |
+
+### (e) 002429 PN desde a DFP 2020: 25 posições; iguais à _r29d: 25 ; zero: 25 ; última ref: 2026-09-30
+
+### (f) eventos da 011312 de 2021 a 2023
+shape: (2, 17)
+| evento_id        | company_id    | classe | data_ex    | label      | razao | fontes | status_data_ex        | data_aprovacao | isins | data_ex_realinhada | linhas_de_origem | resultado_documental_v29 | data_ex_documentada | documento_entregue_em | data_ex_estimada_por_salto_de_preco | especie |
+| ---              | ---           | ---    | ---        | ---        | ---   | ---    | ---                   | ---            | ---   | ---                | ---              | ---                      | ---                 | ---                   | ---                                 | ---     |
+| str              | str           | str    | date       | str        | f64   | str    | str                   | date           | str   | bool               | u32              | str                      | date                | date                  | bool                                | str     |
+|------------------|---------------|--------|------------|------------|-------|--------|-----------------------|----------------|-------|--------------------|------------------|--------------------------|---------------------|-----------------------|-------------------------------------|---------|
+| 86da1b77a5d716d3 | BR_CVM_011312 | ON     | 2023-01-09 | GRUPAMENTO | 0.1   | FRE    | ex_por_salto_de_preco | 2022-12-01     |       | false              | 1                | null                     | null                | null                  | true                                | ON      |
+| b5c50bf129472225 | BR_CVM_011312 | PNA    | 2023-01-09 | GRUPAMENTO | 0.1   | FRE    | ex_por_salto_de_preco | 2022-12-01     |       | false              | 1                | null                     | null                | null                  | true                                | PN      |
+[conferir] fim: código 0, pico 0.13 GB (teto 4.0 GB), 0.7 s
