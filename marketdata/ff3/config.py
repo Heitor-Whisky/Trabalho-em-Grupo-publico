@@ -71,7 +71,11 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": bool,
           # marketdata (revisão do PR 131, 018309 2013-2015), e04: linha que mudaria acima do limite com um aumento ou redução que só um FRE entregue depois da data de
           # informação registra, sem documento da época que o prove, fica sem valor, com a causa e a data da prova
-          "MOVIMENTO_SEM_DOCUMENTO_NA": bool}
+          "MOVIMENTO_SEM_DOCUMENTO_NA": bool,
+          # fase E (revisão do PR 129, M1; 002429 PN 2020), e02: sem vizinha a até 400 dias, a posição mais próxima com o mesmo número (2%) confirma a qualquer distância
+          "TESOURARIA_VIZINHA_DISTANTE_IGUAL": bool,
+          # fase E (revisão do PR 129, M5; 011991), e02: a tesouraria do item 15.1 do FRE (curada em rad_conferencia) confirma pelo mesmo número; não vira posição
+          "TESOURARIA_ITEM_15_1_CONFIRMA": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
