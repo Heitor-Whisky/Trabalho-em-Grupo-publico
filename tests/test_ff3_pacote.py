@@ -747,14 +747,26 @@ def test_e02_fre_desmentido_pelo_itr_dfp_seguinte(tmp_path, monkeypatch):
     doc("X", "ITR", "x3", "2020-05-10", 100.0, ref="2020-03-31")
     doc("X", "FRE", "x4", "2021-01-31", 150.0, aprov="2020-01-15")
     doc("X", "ITR", "x5", "2021-05-10", 3.0, ref="2021-03-31")       # 150 / 50 = 3: confirma o x4
+    # cartão de 21/12/2026 00:14 UTC ("Tirar sem limite de dias"): sem ITR/DFP em 200 dias, a prova do "só o aumento" é o primeiro ITR/DFP seguinte (014524,
+    # 021091), também somados os fluxos registrados entre a entrega do FRE e a referência da prova
+    doc("Y", "ITR", "y1", "2019-11-10", 87.8, ref="2019-09-30")
+    doc("Y", "FRE", "y2", "2020-05-31", 54.0, aprov="2020-01-31")
+    doc("Y", "DFP", "y3", "2021-03-10", 141.8, ref="2020-12-31")
+    doc("Z", "ITR", "z1", "2019-11-10", 100.0, ref="2019-09-30")
+    doc("Z", "FRE", "z2", "2020-05-31", 50.0, aprov="2020-01-31")
+    doc("Z", "DFP", "z3", "2021-03-10", 180.0, ref="2020-12-31")      # 100 + 50 + 30 (aumento de 01/08/2020)
     emit = pl.DataFrame(linhas)
     ev = pl.DataFrame({"company_id": ["S", "T", "X"], "especie": ["ON", "ON", "ON"], "data_ex": [D("2020-01-20"), D("2019-12-01"), D("2021-02-15")],
                        "razao": [1.04, 1 / 15, 1 / 50]})
-    pac._FLUXOS_D42 = {("V", "ON"): [(D("2022-02-20"), D("2022-05-20"), -300.0)], ("W", "ON"): [(D("2020-01-31"), D("2020-09-15"), 54.0)]}
+    pac._FLUXOS_D42 = {("V", "ON"): [(D("2022-02-20"), D("2022-05-20"), -300.0)], ("W", "ON"): [(D("2020-01-31"), D("2020-09-15"), 54.0)],
+                      ("Y", "ON"): [(D("2020-01-31"), D("2020-09-15"), 54.0)],
+                      ("Z", "ON"): [(D("2020-01-31"), D("2020-09-15"), 50.0), (D("2020-08-01"), D("2020-09-15"), 30.0)]}
     tes = pl.DataFrame({"company_id": ["U"], "tipo_doc": ["ITR"], "doc_id": ["u3"], "versao": [1], "especie": ["ON"], "tesouraria": [53.4]})
     fora = pac.fre_desmentidos(emit, kd, ev, tes)
-    assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2", "t4", "w2", "x2"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
+    assert sorted(set(fora["doc_id"])) == ["a2", "h2", "p2", "p3", "q2", "q4", "r2", "t4", "w2", "x2", "y2", "z2"] and sorted(fora.filter(pl.col("doc_id") == "a2")["especie"]) == ["ON", "PN"]
     reg = {x["doc_id"]: x for x in pac._DESMENTIDOS_D225}
+    assert (reg["y2"]["causa"], reg["y2"]["prova_doc_id"], reg["y2"]["data_prova"]) == ("fre_informa_so_o_aumento", "y3", D("2021-03-10"))
+    assert (reg["z2"]["causa"], reg["z2"]["prova_doc_id"], reg["z2"]["data_prova"]) == ("fre_informa_so_o_aumento", "z3", D("2021-03-10"))
     assert (reg["p3"]["causa"], reg["p3"]["anterior_doc_id"], reg["p3"]["prova_doc_id"]) == ("desmentido_pelo_itr_dfp_seguinte", "p1", "p4")
     assert (reg["q4"]["causa"], reg["q4"]["anterior_doc_id"], reg["q4"]["prova_doc_id"], reg["q4"]["data_prova"]) == ("repete_fre_ja_desmentido", "q1", "q3", D("2020-05-10"))
     # N2: o r4 repete o número já desmentido, mas o ITR/DFP seguinte confirma: vale desde a entrega, registrado com a data da confirmação

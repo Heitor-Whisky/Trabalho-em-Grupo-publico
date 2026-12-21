@@ -1867,13 +1867,26 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
                     g_, n_ = ja[-1]
                     p_ = pa_
                     causa = "repete_fre_ja_desmentido"
-            if causa is None and _cm_b2.FRE_SO_O_AUMENTO and n_ is not None and not confirma(n_, f):
+            # cartão do pesquisador de 21/12/2026 00:14 UTC ("Tirar sem limite de dias"): sem ITR/DFP em 200 dias, a prova do "só o aumento" é o primeiro ITR/DFP
+            # entregue depois do FRE, a qualquer distância, com referência igual ou posterior à aprovação e à entrega (014524, 021091: anos sem balanço)
+            n_s = n_ if n_ is not None else next((z for z in ds[i + 1:] if z["tipo_doc"] in ("ITR", "DFP") and z["data_pub"] > f["data_pub"]
+                                                  and z["data_ref"] >= max(f["_aprov"], f["data_pub"])), None)
+            if causa is None and _cm_b2.FRE_SO_O_AUMENTO and n_s is not None and not confirma(n_s, f):
                 # cartão do pesquisador de 20/12/2026 16:55 UTC ("Fora, com a data da prova"; chave FRE_SO_O_AUMENTO): o FRE informa só o aumento no lugar do
                 # total (020362: 54 mi = aumento de 31/01/2020; total 141,8 mi) quando a quantidade é a de um aumento/redução registrado com data até a entrega
                 # do FRE e o ITR/DFP seguinte (a prova do desmentido) é o anterior + esse fluxo; anterior = último documento entregue antes do FRE com
                 # referência até a data do fluxo e quantidade diferente do fluxo. Fluxos de qualquer entrega: a data da prova é a mais tardia entre o ITR/DFP e o
-                # FRE que registra o fluxo (marca de prova posterior no e04)
+                # FRE que registra o fluxo (marca de prova posterior no e04). Prova sem limite de dias (cartão de 21/12): também o anterior + o fluxo + os
+                # fluxos registrados com data em (entrega do FRE, referência da prova] (0,01% ou 1.000 ações, como o ajuste (d))
                 fl_ = {e_: (_FLUXOS_D42 or {}).get((cid, e_), []) for e_ in ("ON", "PN")}
+                sm_p, ent_p = {}, []
+                for e_ in ("ON", "PN"):
+                    pd_ = {}
+                    for (d_, en_, q_) in fl_[e_]:
+                        if f["data_pub"] < d_ <= n_s["data_ref"] and d_ not in pd_:
+                            pd_[d_] = (q_, en_)
+                    sm_p[e_] = sum(q_ for (q_, _en) in pd_.values())
+                    ent_p += [en_ for (_q, en_) in pd_.values()]
                 for d_fl in sorted({d_ for e_ in fl_ for (d_, _en, _q) in fl_[e_] if d_ <= f["data_pub"]}, reverse=True):
                     aum_, ent_a = {}, []
                     for e_ in ("ON", "PN"):
@@ -1883,9 +1896,16 @@ def fre_desmentidos(emit, kd, ev=None, tes=None):
                     if not igual(f, aum_):
                         continue
                     pa_ = [y for y in ant if y["data_ref"] <= d_fl and not igual(y, aum_)]
-                    if pa_ and igual(n_, {e_: (pa_[-1][e_] or 0.0) + aum_[e_] for e_ in ("ON", "PN")}):
+                    if not pa_:
+                        continue
+                    alvo_ = {e_: (pa_[-1][e_] or 0.0) + aum_[e_] for e_ in ("ON", "PN")}
+                    if igual(n_s, alvo_):
                         causa, p_ = "fre_informa_so_o_aumento", pa_[-1]
-                        n_ = {**n_, "data_pub": max([n_["data_pub"], *ent_a])}
+                        n_ = {**n_s, "data_pub": max([n_s["data_pub"], *ent_a])}
+                        break
+                    if n_ is None and any(sm_p[e_] != 0 for e_ in sm_p) and igual({e_: alvo_[e_] + sm_p[e_] for e_ in ("ON", "PN")}, n_s, tol=0.0001, minimo=1000.0):
+                        causa, p_ = "fre_informa_so_o_aumento", pa_[-1]
+                        n_ = {**n_s, "data_pub": max([n_s["data_pub"], *ent_a, *ent_p])}
                         break
             if causa is None and n_ is not None and confirma(n_, f) and not (ult_ and confirma(ult_[-1], f)) \
                     and any(g_["_aprov"] == f["_aprov"] and igual(g_, f) and pr_["data_pub"] < f["data_pub"] for (g_, pr_) in des_cia):
