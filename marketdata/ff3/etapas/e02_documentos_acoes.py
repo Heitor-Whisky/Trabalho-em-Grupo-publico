@@ -708,7 +708,8 @@ def itr_dfp_arquivados(E, ja, ja_ref=None):
         dr = __import__("datetime").date.fromisoformat(x["data_ref"]) if x["data_ref"] else None
         pub_idx, ver = ivd.get(doc_id, (None, None))
         pub = pub_idx or __import__("datetime").date.fromisoformat(data_nome)
-        base = {"arquivo": str(p.relative_to(_F)).replace("\\", "/"), "origem_arquivo": (next((f"coleta_enet_{v_}" for v_ in ("v220", "v219", "v213") if f"recuperacoes_{v_}" in str(p)), "coleta_enet_v212") if p.is_dir() else "zip_arquivado"), "company_id": cid, "tipo_doc": tipo, "doc_id": doc_id, "data_ref": dr, "data_pub": pub,
+        # fase E (E5y): os zips de documentos_extra ficam fora das fontes; o registro guarda o caminho absoluto deles
+        base = {"arquivo": (str(p.relative_to(_F)) if p.is_relative_to(_F) else p.as_posix()).replace("\\", "/"), "origem_arquivo": (next((f"coleta_enet_{v_}" for v_ in ("v220", "v219", "v213") if f"recuperacoes_{v_}" in str(p)), "coleta_enet_v212") if p.is_dir() else "zip_arquivado"), "company_id": cid, "tipo_doc": tipo, "doc_id": doc_id, "data_ref": dr, "data_pub": pub,
                 "data_pub_fonte": "indice_versoes_cvm" if pub_idx else "nome_do_arquivo", "escala_declarada": x["escala_declarada"],
                 "on_xml": x.get("QuantidadeAcaoOrdinariaCapitalIntegralizado"), "pn_xml": x.get("QuantidadeAcaoPreferencialCapitalIntegralizado"),
                 "on_tes_xml": x.get("QuantidadeAcaoOrdinariaTesouraria"), "pn_tes_xml": x.get("QuantidadeAcaoPreferencialTesouraria")}
