@@ -746,13 +746,22 @@ def test_e02_distribuicao_sem_fluxo_no_meio(tmp_path, monkeypatch):
     pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "ruins": [dict(ruim)]})
     assert pac._distribuicao_confirmada(itr) == {("018309", "2357", 1)}
     # prova _r29b (020370 FRE 3961): o aumento tem data anterior à entrega, mas só um FRE posterior o registra; com data posterior, não conta
-    for data_, so_aum in ((D("2010-07-01"), True), (D("2010-09-15"), False)):
+    for data_, so_aum in ((D("2010-07-01"), D("2011-02-16")), (D("2010-09-15"), None)):
         pac._FLUXOS_D42 = {("018309", "ON"): [(data_, D("2011-02-16"), 59397496.0), (data_, D("2011-05-30"), 59397496.0)]}
-        assert pac._quadro_e_aumento("018309", ruim, D("2010-08-31")) is so_aum
+        assert pac._quadro_e_aumento("018309", ruim, D("2010-08-31")) == so_aum
     # um aumento antigo sozinho conta mesmo com mais de 12 aumentos depois dele (021300 FRE 33201)
     pac._FLUXOS_D42 = {("018309", "ON"): [(D("2009-01-01"), D("2010-06-30"), 59397496.0)] + [(date(2010, 1, k_), D("2010-06-30"), 1e9 * k_) for k_ in range(1, 15)]}
-    assert pac._quadro_e_aumento("018309", ruim, D("2010-08-31")) is True
-    assert pac._quadro_e_aumento("018309", {"ON": None, "PN": None, "Quantidade_Total_Acoes": 59397496.0 + 4453438.0}, D("2010-08-31")) is False
+    assert pac._quadro_e_aumento("018309", ruim, D("2010-08-31")) == D("2010-06-30")
+    # na soma, vale a entrega do último aumento a ser registrado
+    pac._FLUXOS_D42 = {("018309", "ON"): [(D("2010-01-04"), D("2010-06-30"), 30000000.0), (D("2010-07-01"), D("2011-05-30"), 29397496.0)]}
+    assert pac._quadro_e_aumento("018309", {**ruim, "PN": None, "ON": 59397496.0, "Quantidade_Total_Acoes": 5e6}, D("2010-08-31")) == D("2011-05-30")
+    # revisão do PR 131 (A1): a saída que depende da exceção leva a mais tardia entre a entrega do balanço e a do FRE que registra o aumento
+    for reg_, prova in ((D("2021-04-30"), D("2021-04-30")), (D("2011-02-16"), D("2020-05-15"))):
+        pac._FLUXOS_D42 = {("018309", "ON"): [(D("2010-07-01"), reg_, 59397496.0), (D("2013-07-01"), D("2014-05-30"), 1.8e9)]}
+        pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "ruins": [dict(ruim)]})
+        assert pac._distribuicao_confirmada(itr) == {("018309", "2357", 1)}
+        assert pac._tabela_distribuicao_rad().select("data_prova", "aumento_registrado_em").row(0) == (prova, reg_)
+    assert pac._quadro_e_aumento("018309", {"ON": None, "PN": None, "Quantidade_Total_Acoes": 59397496.0 + 4453438.0}, D("2010-08-31")) is None
 
 
 def test_distribuicao_rad_data_da_prova(tmp_path, monkeypatch):

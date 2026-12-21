@@ -97,6 +97,13 @@ As chaves do PR 128 corrigem 011258 2010-12 e 2011-01 (`C6_17_3_DO_RAD`), 013765
 - **17.3 das versões recuperadas na v2.19** (`fre_versoes_intermediarias_v219`): elas guardaram só o 17.1. Na 012653, o FRE 34988 (05/03/2014) entra sem evento e a bonificação de 07/01/2014 é aplicada de novo em 26/03 (2014-03 com 1.879,5 mi ON contra 1.725,5 mi). Sugestão: dar a essas versões o 17.3 da última versão do mesmo FRE (36049 nos dados abertos). PR próprio.
 - **Limitações registradas:** 018961 2010-12 (4,91 contra 5,83 bi na camada) é o critério contemporâneo (os aumentos de 09 e 20/12/2010 só aparecem no FRE de 10/01/2011). 011312 2024-05 (razão 1,0008 na `_r27f`) só volta se a conjunta repetir.
 
+### PR 130 e PR 131 (21/12/2026)
+
+- **Fechados pelo PR 130:** a data da prova e a marca da distribuição (M1 da revisão do PR 128) e o 17.3 das versões do ENET (012653, chave `VERSOES_ENET_COM_17_3_DA_ULTIMA`).
+- **018309, fechado pelo PR 131 (`DISTRIBUICAO_SEM_FLUXO_NO_MEIO`, cartão do Heitor de 21/12/2026 17:01 UTC, "Não, se houve aumento no meio"):** das 18 versões tiradas com balanço a mais de 3 anos e em outra escala, 10 saem certo e as 8 da 018309 saíam errado, por coincidência com o ITR de 2020.
+- **Limitações da regra (revisão do PR 131):** B1, qualquer aumento no meio tira o balanço, por menor que seja; um piso de materialidade seria decisão do Heitor, e na prova `_r29` nenhum caso dependia dele fora os FRE que informam só o aumento. B2, a bonificação lançada como aumento no FRE conta como aumento, embora os eventos já a levem. B3, as somas de até 12 aumentos podem coincidir por acaso; o erro só devolve o caso à regra anterior.
+- **A ler (leitura B1):** 011223, a linha sai com PN zero, embora haja 335.240 PN emitidas; 007544 2016-05 e 2016-06, linhas no dobro da camada.
+
 ## Tesouraria do ITR/DFP conferida pelas vizinhas (fase E, E5z, 21/12/2026)
 
 Consulta E5z (`pc/parte_e5z` de `claude/fase-e-medicoes-20261213`) e cartões do Heitor de 21/12/2026 09:17 UTC. Três chaves da 2.25, descritas em `docs/operacao/FF3.md`:
