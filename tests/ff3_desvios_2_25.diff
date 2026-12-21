@@ -504,6 +504,11 @@
 +    _extra = __import__("comum").DOCUMENTOS_EXTRA      # fase E (E5u): pasta própria de ITR/DFP baixados do RAD (chave "documentos_extra"), lida como os zips arquivados
 +    for p in sorted(_F.glob("recuperacoes_*/**/docs/*.zip")) + (sorted(_extra.glob("docs/*.zip")) if _extra is not None else []):
          m = _re.match(r"^([A-Z0-9]+)_(\d{4}-\d{2}-\d{2})_(ITR|DFP)_(\d+)\.zip$", p.name)
+@@ -415,3 +823,3 @@
+         pub = pub_idx or __import__("datetime").date.fromisoformat(data_nome)
+-        base = {"arquivo": str(p.relative_to(_F)).replace("\\", "/"), "origem_arquivo": (next((f"coleta_enet_{v_}" for v_ in ("v220", "v219", "v213") if f"recuperacoes_{v_}" in str(p)), "coleta_enet_v212") if p.is_dir() else "zip_arquivado"), "company_id": cid, "tipo_doc": tipo, "doc_id": doc_id, "data_ref": dr, "data_pub": pub,
++        base = {"arquivo": (str(p.relative_to(_F)) if p.is_relative_to(_F) else p.as_posix()).replace("\\", "/"), "origem_arquivo": (next((f"coleta_enet_{v_}" for v_ in ("v220", "v219", "v213") if f"recuperacoes_{v_}" in str(p)), "coleta_enet_v212") if p.is_dir() else "zip_arquivado"), "company_id": cid, "tipo_doc": tipo, "doc_id": doc_id, "data_ref": dr, "data_pub": pub,
+                 "data_pub_fonte": "indice_versoes_cvm" if pub_idx else "nome_do_arquivo", "escala_declarada": x["escala_declarada"],
 @@ -602,3 +1010,9 @@
              rn_b2 = None
 -            if rn is not None and g["tipo_doc"][i] == "FRE":                      # v2.25 (b): B2
