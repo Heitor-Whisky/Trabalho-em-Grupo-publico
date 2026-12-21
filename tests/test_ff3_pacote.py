@@ -741,6 +741,11 @@ def test_e02_distribuicao_sem_fluxo_no_meio(tmp_path, monkeypatch):
         pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "dsd": [], "ruins": [dict(ruim)]})
         assert pac._distribuicao_confirmada(itr) == sai
     assert "aumento ou redução de capital no meio" in pac._RAD_CACHE["r"][2]["decisao"][0]
+    # prova _r29 (020370): o FRE que informa só o aumento (quadro = um aumento registrado) segue julgado pelo balanço, mesmo com o aumento no meio
+    pac._FLUXOS_D42 = {("018309", "ON"): [(D("2010-07-01"), D("2010-08-31"), 59397496.0), (D("2013-07-01"), D("2014-05-30"), 1.8e9)]}
+    pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "ruins": [dict(ruim)]})
+    assert pac._distribuicao_confirmada(itr) == {("018309", "2357", 1)}
+    assert pac._quadro_e_aumento("018309", {"ON": None, "PN": None, "Quantidade_Total_Acoes": 59397496.0 + 4453438.0}, D("2010-08-31")) is False
 
 
 def test_distribuicao_rad_data_da_prova(tmp_path, monkeypatch):

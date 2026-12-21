@@ -689,11 +689,14 @@ def _distribuicao_confirmada(itr_docs):
             continue
         lados = [sorted((k for k in docs.get(cid, {}) if (k[0] <= en) == antes), key=lambda k: (abs((k[0] - en).days), k[1:]))[:1] for antes in (True, False)]
         totais, com_fluxo = [], False
+        so_aum_ = _cm_dist.DISTRIBUICAO_SEM_FLUXO_NO_MEIO and _quadro_e_aumento(cid, c_, en)
         for k in sum(lados, []):
             # leitura B1 da revisão do PR 128 (018309: único balanço é o ITR de 2020, depois dos aumentos de 2013 e 2015, que bate com a distribuição por
             # coincidência): os eventos levam o balanço até a entrega, os aumentos e reduções do FRE não; com um deles entre a referência e a entrega, o balanço
             # não decide (nem confirma a distribuição, nem o quadro)
-            if _cm_dist.DISTRIBUICAO_SEM_FLUXO_NO_MEIO and any(_fluxo_no_intervalo((cid, e_), min(k[0], en), max(k[0], en), None) for e_ in ("ON", "PN")):
+            # prova _r29: não vale para o FRE cujo quadro é um aumento registrado ou uma soma de aumentos (informa só o aumento; 021300, 020370): quem
+            # informa só o aumento tem, por construção, um aumento entre o balanço e a entrega
+            if _cm_dist.DISTRIBUICAO_SEM_FLUXO_NO_MEIO and not so_aum_ and any(_fluxo_no_intervalo((cid, e_), min(k[0], en), max(k[0], en), None) for e_ in ("ON", "PN")):
                 com_fluxo = True
                 continue
             t = sum(q * math.exp(c_em(cid, e_, en) - c_em(cid, e_, k[0])) for e_, q in docs[cid][k])
@@ -733,6 +736,26 @@ def _distribuicao_confirmada(itr_docs):
     fre_rad = fre_rad.join(k_, on=["company_id", "doc_id", "versao"], how="anti")
     _RAD_CACHE["r"] = (fre_rad, itr_rad, pl.concat([reg0, pl.DataFrame(reg, schema=reg0.schema)]), tes_rad)
     return sai
+
+
+def _quadro_e_aumento(cid, c_, en):
+    """prova _r29 do PR 131 (021300, 020370, 020141, 016390, 014320, 021636): o quadro do FRE (o total, ou uma espécie positiva) é igual (0,5% ou 1.000 ações)
+    a um aumento de capital do FRE entregue até a entrega da versão, ou à soma de alguns deles (os 12 mais recentes da espécie; no total, os 12 mais
+    recentes das duas): o FRE informa só o aumento,
+    como na FRE_SO_O_AUMENTO."""
+    import itertools
+    fl_ = {e_: sorted((d, q) for (d, e, q) in (_FLUXOS_D42 or {}).get((cid, e_), []) if q > 0 and e <= en) for e_ in ("ON", "PN")}
+    qs_ = {e_: [q for _d, q in fl_[e_]][-12:] for e_ in ("ON", "PN")}
+    ambos_ = [q for _d, q in sorted(fl_["ON"] + fl_["PN"])][-12:]
+
+    def somas(xs):
+        return {sum(c) for n_ in range(1, len(xs) + 1) for c in itertools.combinations(xs, n_)}
+
+    def bate(x, ss):
+        return x is not None and x > 0 and any(abs(x - s_) <= max(1000.0, 0.005 * x) for s_ in ss)
+    if any(bate(c_.get(e_), somas(qs_[e_])) for e_ in ("ON", "PN")):
+        return True
+    return bate(c_["Quantidade_Total_Acoes"], somas(ambos_))
 
 
 def _tabela_distribuicao_rad():
