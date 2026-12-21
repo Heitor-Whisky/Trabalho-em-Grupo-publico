@@ -26,3 +26,14 @@ O head eb78f589 implementa a variante D. Ao procurar o anterior, a busca para, s
 
 - **Tabelas:** das 90 comparadas, 16 diferem. Dez só pela ordem das linhas; as 6 que mudam de conteúdo são emitidas, emitidas temporal, tesouraria, tesouraria temporal, capitalização e reconciliação.
 - **Falsos positivos:** 0. A simulação da variante D sobre o controle (E5y2) previa exatamente estes 2 documentos.
+
+## Conferência extra: E5y3 contra a ligada da E5y2
+
+Passei a ligada da E5y2 como "controle" no `e5y_comparar` (saída em `x_e5y2/`).
+
+- **Mudam 13 linhas em valor, todas de 000094, 021091 e 021490.** São as 13 linhas falsas da E5y2, e cada uma volta ao valor do controle.
+  - 000094: 2013-12 dezembro, 2014-03 e 2014-04.
+  - 021091: 2022-10 a 2023-02, incluindo a tesouraria do ITR 121172.
+  - 021490: 2024-01 a 03 e 2025-02 e 03.
+- **025399 e 016101 não mudam.** As 11 linhas da tabela temporal estão nessas 3 companhias.
+- **Tempo:** o e02 levou 2.441 s, contra 924 s na E5y2 (`rodar.log`). As outras etapas levaram o mesmo tempo. Não investiguei a causa: o `break` novo só tira trabalho, e o pico de memória ficou igual.

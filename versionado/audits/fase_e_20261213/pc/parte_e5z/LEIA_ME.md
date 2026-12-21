@@ -42,7 +42,7 @@ Abaixo, para cada item: o que achei, a leitura dos casos e uma regra possível, 
   - O FRE de 31/12/2010 traz 70.000. O ITR de 06/2011 traz 433.000, contra 56,65 mi emitidas (0,8%).
   - O que parece fora de escala são as **emitidas** de 1,5 mi em 2010, e não a tesouraria. Não fecho sem ler o FRE 1812.
 - **021180, 08 a 11/2010:** as linhas não têm valor de mercado (`me` nulo), então não há efeito.
-  - A tesouraria do FRE de 2009 vai de 511.100 para 3.769.934 (FRE 3899, de 20/12/2010), contra 168,9 mi emitidas (2,2%). Não passa de 10%.
+  - A tesouraria do FRE de 2009 vai de 511.100 para 3.769.934 (FRE 3899, de 20/12/2010), contra 168,9 mi emitidas (2,2%). **Corrigido no complemento:** contra as emitidas dos FRE da mesma época (671.784), é 76%.
 - **011312, 05 a 07/2016:** é real (tabela acima).
 - **022365, 12/2012:** só a linha de dezembro de formação usa o FRE 28444, com 3.588.956 de 10,4 mi (34,5%). As linhas mensais usam zero. A fonte é única; precisa ler o documento.
 
@@ -67,8 +67,9 @@ Abaixo, para cada item: o que achei, a leitura dos casos e uma regra possível, 
 ## (c) Tesouraria negativa vinda do ITR
 
 - **Na tabela de documentos:** 27 posições negativas.
-  - 22 são de FRE: 017973, 020788, 021350 e 023221, que já vão para leitura pela causa `tesouraria_negativa`.
-  - 5 são de ITR, e é delas que saem as 19 linhas com tesouraria ON negativa. Nenhuma linha tem tesouraria PN negativa.
+  - **Corrigido no complemento:** são 23 de FRE e 4 de ITR, e não 22 e 5.
+  - De FRE: 017973, 020788, 021350 e 023221, que já vão para leitura pela causa `tesouraria_negativa`.
+  - De ITR (96021 e 98404 da 022349, 129981 e 132020 da 023507); é delas que saem as 19 linhas com tesouraria ON negativa. Nenhuma linha tem tesouraria PN negativa.
 
 | companhia | composição dos documentos | leitura |
 |---|---|---|
@@ -79,6 +80,8 @@ Abaixo, para cada item: o que achei, a leitura dos casos e uma regra possível, 
 - **Regra proposta:** tesouraria negativa no ITR/DFP vale pelo módulo quando o módulo é igual (a 1%) a uma posição positiva vizinha, anterior ou seguinte, de qualquer fonte. Sem vizinha igual, fica NA, com causa.
 
 ## (d) As 83 linhas do exercício do próprio ano que repetem saldo antigo
+
+**Reproduzido no complemento** (fim do arquivo): a fonte é a E5m. O texto abaixo é o do primeiro commit.
 
 **Não achei a fonte das 83.**
 
@@ -100,6 +103,8 @@ Abaixo, para cada item: o que achei, a leitura dos casos e uma regra possível, 
 - **Regra proposta:** numa reapresentação com a mesma quantidade da versão anterior (a 1%), a data efetiva de uma base pós-evento é a da primeira versão (`pub_primeira`). Se a quantidade muda, vale a entrega da nova versão.
 
 ## Resumo das regras propostas (nenhuma decidida)
+
+**Superado:** as regras (a), (b), (c) e (d) foram revistas no complemento; vale o resumo revisto no fim do arquivo.
 
 1. **Escala ×1000 conferida pelos vizinhos:** quando a correção não bate e o valor sem correção bate, vale o valor sem correção. Se nenhum dos dois bate, NA.
 2. **Espécie da tesouraria:** quando o saldo pula para a outra espécie com a mesma quantidade, vale a espécie do FRE da mesma data ou, sem ele, a do documento anterior.
@@ -169,7 +174,7 @@ Abaixo, para cada item: o que achei, a leitura dos casos e uma regra possível, 
 
 | situação | linhas | companhias e posição |
 |---|---|---|
-| confere | 58 meses + 4 dezembros | 019763, 019909, 020842, 021342, 022136, 022357, 022365 (2022), 024260 |
+| confere | 54 meses + 4 dezembros | 019763, 019909, 020842, 021342, 022136, 022357, 022365 (2022), 024260 |
 | difere, e o documento divergente já estava entregue | 2 meses | 016292 (02/2022: FRE com 4,06 mi, DFP com 5,05 mi, 0,09%); 026034 (04/2022: FRE com 9,00 mi, DFP com 7,89 mi, 0,13%) |
 | difere, e só um documento posterior corrige | 13 meses + 1 dezembro | 020338 (04/2011, 0,04%); 020494 (2013-02/03 com 0,05%, e 2013-12 a 2014-10 com **0,39%**: 160.000 contra 852.800); 022055 (04/2020, 0,004%); 022691 (2019-02 a 04, 0,02%) |
 | sem outro documento | 17 meses | 006505 (2014-05 a 09, zero); 022187 (2011-05 a 2012-04, zero) |
@@ -179,3 +184,71 @@ Abaixo, para cada item: o que achei, a leitura dos casos e uma regra possível, 
   - Já estava disponível e não foi usada em 2 companhias (2 linhas).
   - Acima de 0,1% das emitidas ficam só o 020494 (0,39%) e o 026034 (0,13%).
 - **Regra possível:** quando, na mesma data, há posição de ITR/DFP entregue antes da linha, ela tem prioridade sobre a posição do exercício em curso do FRE. É o caso de 016292 e 026034. Para os que só um documento posterior corrige, nada muda no corte.
+
+## Revisão do complemento (terceiro commit): regras simuladas no corte
+
+**Como rodou.** Script `scripts/e5z_revisao.py`, rodado pelo `conferir` sobre a ligada da E5y2. Esperou a rodada do PR 128 terminar; o pico foi 0,26 GB. Saídas em `revisao/`.
+
+### (a) As três cláusulas como detector, no corte
+
+Simulei as três cláusulas como um detector. Cada posição só enxerga o que já estava entregue na data dela (`revisao/a_regras_simuladas.csv`, linhas marcadas ou com fração acima de 10%).
+
+| cláusula | posições | casos citados |
+|---|---|---|
+| 1. o bruto é igual a outra fonte da mesma data, já entregue | 0 | A DFP 2019 da 019615 **não** entra: o FRE de 31/12/2019 só foi entregue em 31/07/2020. No corte, ela cai na cláusula 3. |
+| 2. o ×1000 salta mais de 10× e o bruto é igual à posição anterior | 3 | 006505 ITR 06/2021 (provado). Também entram 014826 PN ITR 06/2013 (233 mil, contra 233 no bruto anterior) e 019909 ITR 09/2019 (29,6 mi, contra 29.604). Nesses dois, o que estava em unidades é a posição **anterior**, e não está provado qual está certa. |
+| 3 (revista). Fração acima de 10% das emitidas do documento, posição nova ou que sobe mais de 1% sobre a anterior, e nenhuma fonte entregue a concilia: NA | 26 posições, em 19 companhias | Pega todos os citados: 019615 (ITR 09/2019 e DFP 2019), 027910 (ITR 06/2025 ON e PN, ITR 09/2025 ON) e 013986 (ITR 03/2026). |
+
+- **Mudança na cláusula 3.** O critério de "salto de 10×" do complemento deixava de fora a 013986 (9,93×) e a 027910 (anterior zero). Por isso, a cláusula 3 passou a usar o próprio critério do item: fração acima de 10%, sem conciliação.
+- **Custo:** a regra também marca posições que parecem reais.
+  - 006173 ITR 09/2011 (9,6 mi). É o primeiro ITR, sem posição anterior, e os FRE confirmam depois.
+  - 027910 ITR 06/2026 (17,9 mi, 10,6%).
+  - Outras 15 posições, de 12 companhias, ainda não foram lidas.
+- **Casos reais conferidos que a regra não marca, como deve ser:**
+  - 002429 e 006173 ficam fora a partir do segundo documento: a posição anterior concilia.
+  - 011312 2013 e 2016: o FRE anterior concilia.
+
+### (b) Detector em cadeia
+
+A referência passa a ser a espécie **já corrigida** do documento anterior, e não a espécie bruta (`revisao/b_cadeia.csv`).
+
+| tolerância | posições trocadas | companhias | linhas que usam essas posições |
+|---|---|---|---|
+| 1% | 12 | 5 | 116 |
+| 2% | 13 | 6 | 122 (+012653) |
+
+- **Os documentos que voltam à espécie anterior não são mais trocados:** 008656 ITR 64659, 002453 ITR 151353 e 019569 ITR 147877. O detector do complemento os trocava para o lado errado.
+- **A cadeia pega documentos que o complemento perdia**, porque o documento anterior também estava na espécie trocada:
+  - 002453 ITR 03/2025 (147164);
+  - 019569 ITR 03/2014 (37633);
+  - 019569 ITR 09/2025 e 12/2025.
+- **Risco:** se a companhia realmente mudou a espécie da tesouraria, a cadeia propaga a troca até aparecer um documento que a quebre. Na 019569 de 2025 são 4 documentos seguidos.
+- **A contagem de linhas mudou de base.** No complemento eram as linhas que usam o documento só na espécie detectada (36). Agora são todas as linhas que usam os documentos trocados (116).
+
+### Emitidas dos primeiros FRE (achado do complemento): agora com prova
+
+| companhia | emitidas do FRE | o que explica |
+|---|---|---|
+| 020028 | 1,5 mi (FRE 1812, 3836 e 4519) | O 17.2 do FRE 8410 traz um aumento de 5,15 mi em 11/05/2011, e as emitidas passam a 56,65 mi. Isso só fecha com 51,5 mi antes do aumento. Falta um dígito ("51.500.000" lido como "1.500.000"). |
+| 021180 | 671.784 (FRE 2259, 3264 e 3623) | É exatamente o aumento de 16/06/2009 no 17.2 do FRE 5863. O campo do total traz o último aumento, e não o capital. |
+| 022365 | 10.401.002 (FRE 5396 a 23105) | É exatamente o aumento de 02/03/2011 no 17.2. O controle `acoes_docs_descartados` já descarta o FRE 5396 v4 por "total do capital incompatível" (implícito de 263,5 mi), mas não os FRE seguintes com o mesmo número. |
+
+**Regra possível:** estender o descarte "total do capital incompatível" a todo FRE cujo total é igual à quantidade de um fluxo do seu próprio 17.2 e incompatível com o total implícito. É o caso de 021180 e 022365. A 020028, com o dígito faltando, só cai por incompatibilidade com o fluxo seguinte; fica para leitura.
+
+### (d) RAD e a lista das 83
+
+- **RAD.** A tabela `acoes_docs_versoes_rad` só tem a decisão de inclusão de cada id RAD, sem quantidades.
+  - Dos 17 documentos usados pelas linhas e dos documentos que os contradizem, só aparece o FRE 58441 (da 021342, decisão `incluido`). Ele não traz posição.
+  - Por isso, respondi "a posição mais recente corrige?" com o outro documento da mesma data (ITR, DFP ou o FRE seguinte), e não com o RAD.
+- **As 83 posições por companhia**, inclusive as 44 companhias sem linha no painel, estão em `revisao/d_83_posicoes.csv`.
+
+## Resumo revisto das regras (nenhuma decidida)
+
+1. **(a) Escala e salto.**
+   - O bruto vale quando bate (a 1%) com outra fonte da mesma data já entregue, ou quando o ×1000 salta mais de 10× e o bruto bate com a posição anterior.
+   - Fora isso, fica NA a posição acima de 10% das emitidas que é nova ou sobe, sem conciliação. No corte, são 26 posições; o custo inclui algumas reais.
+2. **(b) Espécie em cadeia.** Quando o saldo pula para a outra espécie com a mesma quantidade (a 2%, ou ×1000), vale a espécie corrigida do documento anterior. São 13 posições em 6 companhias.
+3. **(c) Negativa.** Vale o módulo quando ele é igual a uma posição positiva **anterior** já entregue. Senão, NA até haver confirmação (022349 ITR 09/2020).
+4. **(d) Exercício em curso.** Na mesma data, a posição de ITR/DFP entregue antes da linha tem prioridade sobre a do exercício em curso do FRE (016292, 026034).
+5. **(e) Reapresentação com a mesma quantidade:** vale a data da primeira versão.
+6. **Emitidas (achado):** estender o descarte "total incompatível" aos FRE que trazem um fluxo no lugar do total.
