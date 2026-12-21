@@ -1041,8 +1041,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             # v2.14 (C1, OMGE3 -> MEGA3 2021): depois de uma reorganização documentada (sucessão entre empresas), documento da sucessora com referência ANTERIOR à
             # reorganização (holding ainda vazia) não é âncora sozinho; vale a quantidade documentada depois dela ou a âncora sintética da sucessão
             reorg = reorg_ent.get(ent)                     # v2.15 (D8): só nova holding e mudança de emissor
-            duv_h = False                                  # aumento curado com a âncora no meio e quantidade que não bate com nenhum dos lados
             for _passada in (1, 2):   # 2 passadas: as saídas de conversão/acréscimo de uma espécie alimentam a outra (ON→PN e PN→ON)
+                duv_h = False                              # aumento curado com a âncora no meio e quantidade que não bate com nenhum dos lados (vale a última passada)
                 for esp in ("PN", "ON"):
                     docs = emit_d.get((ent, esp), [])
                     if reorg is not None and d >= reorg:
@@ -1080,7 +1080,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                             x_ = escolher([x for x in docs if x["ref"] < t0_], a, d)
                             if x_ is None or not x_["q"]:
                                 return None
-                            st_a, inf_a = MQ.projetar(MQ.Empresa(em.ev, fl_, em.cv, em.ac, em.cd), esp, x_["q"], x_["ref"], anc["ref"], a, "emit", transf_e, prova=None)
+                            st_a, inf_a = MQ.projetar(MQ.Empresa(em.ev, fl_, em.cv, em.ac, em.cd), esp, x_["q"], x_["ref"], anc["ref"], a, "emit", transf_e, prova=a)
                             return None if inf_a["indeterminado"] else sum(st_a.values())
                         fl_q, duv_ = fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"], anc["q"], q_ant_)
                         em_q = MQ.Empresa(em.ev, fl_q, em.cv, em.ac, em.cd)
