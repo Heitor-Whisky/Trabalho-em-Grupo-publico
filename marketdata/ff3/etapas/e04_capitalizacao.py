@@ -105,7 +105,7 @@ def prova_distribuicao_rad(ext, docs, a, d):
     return anc_["_prova"] if anc_ is not None and "_prova" in anc_ else None
 
 
-LIMITE_MOVIMENTO_SEM_DOCUMENTO = 0.20          # chave MOVIMENTO_SEM_DOCUMENTO_NA
+LIMITE_MOVIMENTO_SEM_DOCUMENTO = 0.20          # chave MOVIMENTO_SEM_DOCUMENTO_NA (cartão do pesquisador de 21/12/2026 23:18 UTC, "NA se mudar mais de 20%")
 
 
 def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, q_anterior=None):
@@ -130,6 +130,46 @@ def fluxos_na_homologacao(fl, homol, eventos, esp, ref, q_ancora=None, q_anterio
         if min(e0_, e1_) <= 0.005:
             return com(muda if e0_ < e1_ else muda - meio), False
     return com(muda - meio), True
+
+
+def conferir_aumento_na_ancora(orig, fl, homol, eventos, esp, ref, d, q_ancora, q_anterior):
+    """chave "fluxos_curados" (revisão do PR 133, A3 e A4): a âncora fora do intervalo entre a data do FRE e a homologação também pode trazer, ou não, o aumento provado.
+    orig: fluxos com a data do FRE; fl: os mesmos, na mesma ordem, depois de fluxos_na_homologacao; q_anterior(fluxos, data): a quantidade do último documento com
+    referência antes da data, levada até ref com esses fluxos. Compara a quantidade da âncora com a anterior sem e com o aumento (0,5%; aumentos acima de 1%).
+    - âncora até 120 dias antes do aumento que já o inclui (022500: FRE de 30/05/2014 com o total de depois da oferta de 24/06): o aumento não entra de novo;
+    - âncora depois da homologação que repete a quantidade de antes (014451: FRE de 2015 com o quadro de antes do aumento): o aumento entra depois da âncora;
+    - âncora até 400 dias depois da homologação com menos ações do que só o aumento (012572: FRE de 11/05/2020): fica o valor com a marca.
+    Devolve (fluxos, em_duvida)."""
+    cur = [k_ for k_, f_ in enumerate(orig) if f_[1] == esp and homol.get((esp, f_[0])) is not None
+           and not any(f_[0] < e_[0] <= homol[(esp, f_[0])] and MQ.especie_da_classe(e_[1]) == esp for e_ in eventos)]
+    if not q_ancora or not cur:
+        return fl, False
+
+    def lados(k_, antes_de):
+        sem_ = q_anterior([f_ for j_, f_ in enumerate(fl) if j_ != k_], antes_de)
+        dep_ = q_anterior([f_ if j_ != k_ else (ref, *f_[1:]) for j_, f_ in enumerate(fl)], antes_de)
+        if not sem_ or not dep_ or sem_ <= 0 or dep_ <= 0 or abs(dep_ / sem_ - 1) <= 0.01:
+            return None
+        return abs(q_ancora / sem_ - 1), abs(q_ancora / dep_ - 1), dep_ - sem_
+
+    def na_data(k_, t_):
+        return [f_ if j_ != k_ else (t_, *f_[1:]) for j_, f_ in enumerate(fl)]
+    antes = [k_ for k_ in cur if ref < orig[k_][0] <= ref + timedelta(days=120)]
+    if antes and ref <= d:
+        k_ = min(antes, key=lambda j_: orig[j_][0])
+        l_ = lados(k_, ref)
+        if l_ is not None and l_[1] <= 0.005 and l_[1] < l_[0]:
+            fl = na_data(k_, ref)
+    depois = [k_ for k_ in cur if max(orig[k_][0], homol[(esp, orig[k_][0])]) <= ref]
+    if depois:
+        k_ = max(depois, key=lambda j_: homol[(esp, orig[j_][0])])
+        h_ = homol[(esp, orig[k_][0])]
+        l_ = lados(k_, orig[k_][0]) if h_ <= d else None
+        if l_ is not None and l_[0] <= 0.005 and l_[0] < l_[1]:
+            return (na_data(k_, ref + timedelta(days=1)), False) if ref < d else (fl, True)
+        if l_ is not None and q_ancora < 0.995 * l_[2] and (ref - h_).days <= 400:
+            return fl, True
+    return fl, False
 
 
 def razao_movimento_sem_documento(especies):
@@ -1084,17 +1124,19 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         continue
                     em_q = em
                     if ent in homol:
-                        def q_ant_(fl_):
-                            # o último documento com referência antes do primeiro aumento com homologação depois da âncora, levado até a âncora com esses fluxos
-                            t0_ = min(t_ for (e_, t_), h_ in homol[ent].items() if e_ == esp and t_ <= anc["ref"] < h_)
+                        def q_ant_(fl_, antes_de=None):
+                            # o último documento com referência antes do aumento (sem data: o primeiro com homologação depois da âncora), levado até a âncora com esses fluxos
+                            t0_ = antes_de or min(t_ for (e_, t_), h_ in homol[ent].items() if e_ == esp and t_ <= anc["ref"] < h_)
                             x_ = escolher([x for x in docs if x["ref"] < t0_], a, d)
                             if x_ is None or not x_["q"]:
                                 return None
                             st_a, inf_a = MQ.projetar(MQ.Empresa(em.ev, fl_, em.cv, em.ac, em.cd), esp, x_["q"], x_["ref"], anc["ref"], a, "emit", transf_e, prova=a)
                             return None if inf_a["indeterminado"] else sum(st_a.values())
                         fl_q, duv_ = fluxos_na_homologacao(em.fl, homol[ent], em.ev, esp, anc["ref"], anc["q"], q_ant_)
+                        duv_ = duv_ and any(e_ == esp and t_ <= anc["ref"] < h_ <= d for (e_, t_), h_ in homol[ent].items())
+                        fl_q, duv2_ = conferir_aumento_na_ancora(em.fl, fl_q, homol[ent], em.ev, esp, anc["ref"], d, anc["q"], q_ant_)
                         em_q = MQ.Empresa(em.ev, fl_q, em.cv, em.ac, em.cd)
-                        duv_h = duv_h or (duv_ and any(e_ == esp and t_ <= anc["ref"] < h_ <= d for (e_, t_), h_ in homol[ent].items()))
+                        duv_h = duv_h or duv_ or duv2_
                     st, info = MQ.projetar(em_q, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=a)
                     Q[esp], INFO[esp] = st, info
                     st_r, info_r = MQ.projetar(em_q, esp, anc["q"], anc["ref"], d, a, "emit", transf_e, prova=None)

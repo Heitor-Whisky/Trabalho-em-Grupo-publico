@@ -1182,6 +1182,30 @@ def test_e04_aumento_curado_vale_na_homologacao(tmp_path, monkeypatch):
     assert f([(D("2018-01-10"), "PN", 0.1, D("2018-01-02"))], "2017-09-30") == na
 
 
+def test_e04_ancora_fora_do_intervalo_com_ou_sem_o_aumento(tmp_path, monkeypatch):
+    """Revisão do PR 133, A3 e A4: âncora de antes do aumento que já o inclui não o conta de novo (022500); âncora de depois da homologação com o quadro de antes recebe o
+    aumento (014451); com menos ações do que só o aumento, a linha leva a marca (012572); aumento igual ou menor que 1% não decide."""
+    e04, D = _e04_puro(tmp_path, monkeypatch), date.fromisoformat
+    q0 = 100.0
+
+    def confere(ref, d, q, delta=40.0, homologado="2014-06-24"):
+        fl = [(D("2014-06-24"), "ON", delta, D(homologado))]
+        homol = {("ON", D("2014-06-24")): D(homologado)}
+        base = e04.fluxos_na_homologacao(fl, homol, [], "ON", D(ref))[0]
+        ant = lambda fl_, antes_de: q0 + sum(f_[2] for f_ in fl_ if f_[0] <= D(ref))
+        saida, duvida = e04.conferir_aumento_na_ancora(fl, base, homol, [], "ON", D(ref), D(d), q, ant)
+        return saida[0][0].isoformat(), duvida
+    assert confere("2014-06-23", "2014-06-30", 140.0) == ("2014-06-23", False)        # já inclui: fora de (âncora, d]
+    assert confere("2014-06-23", "2014-06-30", 100.0) == ("2014-06-24", False)
+    assert confere("2014-01-31", "2014-06-30", 140.0) == ("2014-06-24", False)        # mais de 120 dias antes
+    assert confere("2014-06-23", "2014-06-30", 100.5, delta=0.5) == ("2014-06-24", False)
+    assert confere("2014-09-15", "2014-09-30", 100.0) == ("2014-09-16", False)        # quadro de antes: entra depois da âncora
+    assert confere("2014-09-15", "2014-09-30", 140.0) == ("2014-06-24", False)
+    assert confere("2014-09-30", "2014-09-29", 100.0) == ("2014-06-24", True)         # d não passa da âncora: só a marca
+    assert confere("2014-09-15", "2014-09-30", 30.0) == ("2014-06-24", True)
+    assert confere("2016-09-15", "2016-09-30", 30.0) == ("2014-06-24", False)
+
+
 def test_e04_razao_do_movimento_sem_documento(tmp_path, monkeypatch):
     """Chave MOVIMENTO_SEM_DOCUMENTO_NA: a razão vale para mais e para menos; redução que zera a espécie não conta; espécie nova sem preço compara as quantidades."""
     r = _e04_puro(tmp_path, monkeypatch).razao_movimento_sem_documento
