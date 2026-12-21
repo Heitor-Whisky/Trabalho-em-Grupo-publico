@@ -34,8 +34,8 @@ Os 3 erros têm a mesma causa. Para achar o "anterior", o código percorre os do
 
 ## O que muda (ligada × controle)
 
-- **Tabelas:** 90 comparadas, 16 diferentes; 8 delas só pela ordem das linhas.
-- **Documentos que passam a `pos_evento_antecipado_pela_quantidade`:** 22, em 4 companhias (13 FRE, 6 DFP, 3 ITR).
+- **Tabelas:** 90 comparadas, 16 diferentes; 10 delas só pela ordem das linhas e 6 no conteúdo (emitidas, tesouraria, as duas temporais, capitalização e reconciliação).
+- **Documentos que passam a `pos_evento_antecipado_pela_quantidade`:** 22 na tabela de documentos, em 4 companhias (13 FRE, 6 DFP, 3 ITR). A tabela temporal tem mais um, o FRE 149426 da 016101 (ver a revisão no fim).
   - 000094: 8 documentos;
   - 021091: 1;
   - 021490: 12, dos quais 6 em cascata, em 2025;
@@ -73,7 +73,7 @@ Os 3 erros têm a mesma causa. Para achar o "anterior", o código percorre os do
 | 021091 | ITR 121172 (09/2022), 760,96 mi | ITR 109262 (09/2021), 691,78 mi | ITR 118744 (06/2022), **760,96 mi, igual** | A bonificação de dezembro de 2021 (691,78 → 760,96, × 1,1, entre o ITR de 09/2021 e o FRE de 24/12/2021) **não está no ledger**. O ITR de 09/2022 está antes da bonificação de 2022 (ex 21/12/2022). |
 | 021490 | FRE 133297, DFP 134463, FRE 133723 (ON e PN), mais 6 em 2025 | ITR 129910 (06/2023), 596,96 mi | FRE 131424 (10/2023), **620,83 mi, igual** | O ITR de 06/2023 está **desatualizado**: repete a quantidade de antes da bonificação de 4% de 18/04/2023, enquanto os FRE de abril a junho de 2023 já trazem 620,83. Em 2025, a cascata faz o ITR 136889, que ficou pós, servir de anterior. |
 
-Nenhum dos três é aumento de capital com dinheiro. Num caso há um documento desatualizado, no outro falta um evento no ledger, e no terceiro a base é a de antes da bonificação. Os três só são pegos porque o laço pula os documentos iguais.
+**Corrigido na revisão (fim do arquivo):** a 000094 **é** um aumento de capital real que coincide com a bonificação a 0,78%. A 021091 tem um salto de 10% sem evento e sem fluxo; dizer que é bonificação não está provado.
 
 ### Simulação sobre o controle (`scripts/e5y_simular.py`, sem cascata)
 
@@ -83,7 +83,7 @@ Nenhum dos três é aumento de capital com dinheiro. Num caso há um documento d
 | B | só o anterior mais recente, como o comparador do `alinhar_base` | **1, só o 025399** |
 | C | B, testando cada evento da janela | 1 |
 
-Na variante B os 3 falsos positivos somem e o 025399 fica.
+Na variante B os 3 falsos positivos somem e o 025399 fica. **A revisão mostra que B perde o 016101; a variante proposta passa a ser a D (fim do arquivo).**
 
 Não simulei a tabela temporal. O 016101 (no corte, o anterior mais recente é o FRE 148981) provavelmente continua pego, mas isso não está provado.
 
@@ -135,3 +135,56 @@ Não simulei a tabela temporal. O 016101 (no corte, o anterior mais recente é o
   - falta no ledger a bonificação de dezembro de 2021 da 021091;
   - o ITR 06/2023 da 021490 está desatualizado;
   - o fator do 012653 em 03/2014 continua aberto.
+
+## Revisão (segundo commit): o que muda no que está acima
+
+`scripts/e5y_revisao.py`, saída em `saidas2/log_e5y_revisao_e5y2.txt` e `simulacao_variante_D.csv`.
+
+1. **A tabela temporal tem 23 documentos marcados, em 5 companhias.** São os 22 da tabela de documentos mais o FRE 149426 da 016101, marcado no corte de 30/06/2025 a 31/08/2025.
+   - Nenhum fica fora da lista abaixo.
+   - O 016101 foi entregue em 11/06, antes do ex de 16/06. A aprovação e o IPE não foram consultados para ele.
+   - Na janela do 016101 há 1 evento: grupamento de 20:1.
+2. **A variante B perde o 016101.** O anterior mais recente no corte é o FRE 148981 (30/05/2025), com 115,9 mi. Vezes 0,05 dá 5,80 mi, contra 6,73 mi no documento: não casa. O código acha o ITR 147900 (03/2025, 134,6 mi × 0,05 = 6,73 mi).
+   - **Variante D:** anda para trás como o código, mas não marca se algum documento pulado já tem a mesma quantidade do documento (a 1%).
+   - Simulada sobre o controle, incluindo o FRE 149426 no estado do corte, a D marca **2 documentos: 025399 FRE 141742 e 016101 FRE 149426.** Os 15 documentos de 000094, 021091 e 021490 caem; cada um tem pelo menos um documento pulado com a mesma quantidade.
+   - **A regra proposta passa a ser a D, no lugar da R1.**
+3. **000094 é um aumento de capital real.** O quadro 17.2 do FRE 38070 registra:
+   - aumento de 1.056.961 ON e 66.578 PN em 19/11/2013, com IPE de 28/10/2013 e razão implícita de 1,098;
+   - antes dele, 280.885 PN em 11/09/2013.
+   - É esse aumento que leva de 10,78 a 11,84 mi entre o FRE 31493 e o FRE 33283. A regra o confunde com a bonificação de 1,1066 (diferença de 0,78%). É o falso positivo que a revisão temia.
+   - A base dos documentos de 2013-12 a 2014-04 é a de antes da bonificação. Prova: o total do FRE 38070 é o total da DFP 2013 × 1,106599.
+4. **021091 em 2021: não está provado que é bonificação.**
+   - Entre o ITR 09/2021 (691,78 mi) e o FRE de 24/12/2021 (760,96 mi), o salto é de exatos 10%.
+   - Não há evento no ledger nem fluxo no 17.2 lido; o único fluxo é o de 23/12/2022.
+   - A razão exata e as bonificações anuais de 10% da companhia (2013, 2014, 2022) sugerem bonificação, mas fica como achado, não como prova.
+   - O falso positivo de 2022 não depende disso: o ITR 06/2022, com a mesma quantidade, prova que o de 09/2022 é anterior ao evento.
+5. **011258 confirmado nas linhas:**
+   - 2010-12 usa o FRE 3744 com base `sem_evento_no_intervalo` e data efetiva 09/12/2010;
+   - em 2011-01 esse mesmo documento recebe 1 evento (`n_eventos_ON` = 1, q = 8.869,6);
+   - no corte, a confirmação D35 ainda não existe.
+6. **012653: o −2,4% fecha como conversão ON→PN.**
+   - 345,10 mi × 5 + 600,86 mi × 5 = 4.729,8 mi.
+   - O FRE 36017 traz 1.684,9 + 3.044,9 = 4.729,8 mi (iguais nos 5 dígitos que a tabela mostra).
+   - Para 2014-03, o certo é ON emitidas = 1.725,5 mi (sem a bonificação de novo). Com a mesma tesouraria (166,7 mi) e o mesmo preço (2,30), a linha passa de 10,94 bi para **≈ 10,59 bi**.
+7. **Acréscimo (1), conclusão:** "entregue antes da aprovação ou do IPE" marca 17 das 21 linhas falsas e não marca o 025399. Mas deixa passar 4 da 000094 (ITR 37386 e FRE 36484, ON e PN) e marcaria também o 016101 (entregue antes da data ex). Não serve como regra sozinho.
+
+### Conciliação com os 12 documentos da E5x
+
+| E5x | nesta rodada | motivo |
+|---|---|---|
+| 025399 FRE 141742 | marcado, certo | grupamento antecipado |
+| 000094 (4 documentos) | marcados, errados | aumento real em 19/11/2013 (item 3) |
+| 011975 FRE 84053, ON e PN | não marcados | anterior a 727 dias |
+| 012653 FRE 34021 e 34988 | não marcados | o primeiro evento da janela é o desdobramento |
+| 010456 FRE 25197, ON e PN | não marcados, certo | quantidade anterior à bonificação de 2013; o anterior da E5x atravessava a de 2012 |
+| 021091 FRE 35472 (2014) | não marcado, certo | 605,06 mi é a quantidade anterior à bonificação de 23/04/2014 (o FRE de 30/04 traz 665,57 = × 1,1) |
+
+**Estimativas da E5x retiradas** (o controle está certo):
+- 000094 2014-04 (≈ 225 mi; fica 249 mi);
+- 010456 2013-03 (≈ 4,63 bi; fica 5,09 bi);
+- 021091 2014-03 (≈ 6,34 bi; fica 6,97 bi).
+
+**Continuam sem correção:**
+- 011975 dez/2018 (dezembro de formação) e 05/2019 (19,7 e 5,3 mi);
+- 012653 2014-01 a 03 (≈ 10,59 bi em 2014-03);
+- 011258, linhas mensais de 2010-12 e 2011-01.
