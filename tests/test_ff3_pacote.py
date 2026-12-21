@@ -883,9 +883,10 @@ def test_e04_tesouraria_da_serie_das_emitidas(tmp_path, monkeypatch):
     def doc(id_, ref, pub, q, **k):
         return {"doc_id": id_, "ref": D(ref), "ref_sel": D(ref), "pub": D(pub), "q": q, "tipo": "ITR", "versao": 1, "descartado": False, **k}
 
-    def regra(anc, ta, emit, tes, eventos=(), a="2021-05-31", conv=()):
-        em = e04.MQ.Empresa(list(eventos), [], list(conv), [], [])
-        r = e04.tesouraria_da_serie_das_emitidas(em, "ON", anc, ta, emit, [ta, *tes], D(a), D("2021-05-28"))
+    def regra(anc, ta, emit, tes, eventos=(), a="2021-05-31", conv=(), fluxos=()):
+        em = e04.MQ.Empresa(list(eventos), list(fluxos), list(conv), [], [])
+        q = sum(e04.MQ.projetar(em, "ON", anc["q"], anc["ref"], D("2021-05-28"), D(a), "emit", None, prova=D(a))[0].values())
+        r = e04.tesouraria_da_serie_das_emitidas(em, "ON", q, anc, ta, emit, [ta, *tes], D(a), D("2021-05-28"))
         return r["doc_id"] if r is not None else None
     itr1, fre = doc("itr1", "2021-03-31", "2021-05-12", 5796.478e6), doc("fre", "2021-05-28", "2021-05-28", 6440.497e6)
     t1, t2 = doc("itr1", "2021-03-31", "2021-05-12", 0.03e6), doc("itr2", "2021-06-30", "2021-08-11", 644.02e6)
@@ -904,6 +905,10 @@ def test_e04_tesouraria_da_serie_das_emitidas(tmp_path, monkeypatch):
     e0, f0 = doc("i", "2021-03-31", "2021-05-12", 1000e6), doc("f", "2021-05-28", "2021-05-28", 900e6)
     ti, tj = doc("i", "2021-03-31", "2021-05-12", 100e6), doc("j", "2021-06-30", "2021-08-11", 0.0)
     assert regra(f0, ti, [e0, f0], [tj]) == "j"
+    # revisão do PR 134 (A1): âncora depois da linha, já sem as ações canceladas; o cancelamento registrado volta às emitidas da linha, que está na série antiga
+    depois, red = doc("f", "2021-06-20", "2021-06-20", 900e6), [(D("2021-06-10"), "ON", -100e6, D("2021-06-20"))]
+    assert regra(depois, ti, [e0, depois], [tj], a="2021-07-31", fluxos=red) is None
+    assert regra(depois, ti, [e0, depois], [tj], a="2021-07-31") == "j"
     # diferença de até 1% não é julgada
     assert regra(dict(f0, q=992e6), dict(ti, q=8e6), [e0, f0], [tj]) is None
     # grupamento de 10 para 1 depois da data da linha: a posição seguinte volta à base da linha

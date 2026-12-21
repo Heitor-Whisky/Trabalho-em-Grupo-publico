@@ -210,15 +210,17 @@ def razao_movimento_sem_documento(especies):
 DELTA_MIN_SERIE, FOLGA_SERIE, DIAS_SEGUINTE_SERIE = 0.01, 0.10, 400      # chave TESOURARIA_DA_SERIE_DAS_EMITIDAS
 
 
-def tesouraria_da_serie_das_emitidas(em, esp, anc, ta, emit_docs, tes_docs, a, d):
+def tesouraria_da_serie_das_emitidas(em, esp, q_linha, anc, ta, emit_docs, tes_docs, a, d):
     """fase E, E5ac (chave TESOURARIA_DA_SERIE_DAS_EMITIDAS; cartão do pesquisador de 21/12/2026 23:48 UTC, "Corrigir, com a data da prova"): a linha tira as emitidas do
     documento mais recente (anc) e a tesouraria de outro (ta). Se um mostra ações novas que nasceram em tesouraria, ou ações em tesouraria já canceladas, e o outro ainda
     não, a circulação sai errada (011312: 644 mi de ON a mais; 006173: o cancelamento é descontado duas vezes). A prova é a posição de tesouraria seguinte: ela muda,
-    a 10%, a mesma quantidade em que as emitidas de anc diferem das emitidas do próprio documento de ta (diferença acima de 1%). Aumento de capital comum não mexe na
+    a 10%, a mesma quantidade em que as emitidas da linha diferem das emitidas do próprio documento de ta (diferença acima de 1%). Aumento de capital comum não mexe na
     tesouraria e não passa. Tudo é comparado na base de d, só com os eventos de ações; linha com evento ainda não comprovado em a, ou com conversão no meio, não é julgada.
+    q_linha: emitidas da linha em d, com os aumentos e reduções entre a âncora e d (revisão do PR 134, A1): com a âncora depois de d, a linha já devolve o cancelamento
+    posterior e está na série da tesouraria antiga; a quantidade crua da âncora acusaria uma diferença que a linha não tem.
     emit_docs: documentos de emitidas da espécie (o de ta vale se publicado e no estado de a); tes_docs: posições que podem provar (sem as que estão para leitura).
     Devolve a posição seguinte, que passa a valer na linha, ou None."""
-    if anc["doc_id"] == ta["doc_id"] or anc.get("capa_liquida") or not anc["q"] or ta["q"] is None:
+    if anc["doc_id"] == ta["doc_id"] or anc.get("capa_liquida") or not q_linha or ta["q"] is None:
         return None
 
     def levar(q_, ref_, prova=None):
@@ -227,10 +229,10 @@ def tesouraria_da_serie_das_emitidas(em, esp, anc, ta, emit_docs, tes_docs, a, d
     proprio = escolher([x for x in emit_docs if x["doc_id"] == ta["doc_id"] and x["q"] and not x.get("capa_liquida")], a, d)
     if proprio is None:
         return None
-    e_, p_, t_ = levar(anc["q"], anc["ref"]), levar(proprio["q"], proprio["ref"]), levar(ta["q"], ta["ref"])
-    if None in (e_, p_, t_) or e_ != levar(anc["q"], anc["ref"], a) or t_ != levar(ta["q"], ta["ref"], a):
+    a_, p_, t_ = levar(anc["q"], anc["ref"]), levar(proprio["q"], proprio["ref"]), levar(ta["q"], ta["ref"])
+    if None in (a_, p_, t_) or a_ != levar(anc["q"], anc["ref"], a) or t_ != levar(ta["q"], ta["ref"], a):
         return None
-    dif_ = e_ - p_
+    dif_ = q_linha - p_
     if abs(dif_) <= DELTA_MIN_SERIE * p_:
         return None
     r0_ = ta.get("ref_sel", ta["ref"])
@@ -1282,7 +1284,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         # a última passada decide: os campos voltam ao padrão antes de cada uma
                         row[f"tesouraria_da_serie_das_emitidas_{esp}"], row[f"tesouraria_defasada_doc_{esp}"], row[f"tesouraria_defasada_q_{esp}"] = False, None, None
                         if ta is not None and anc["tipo"] != "SUCESSAO" and row.get(f"tesouraria_para_leitura_{esp}") is None:
-                            seg_ = tesouraria_da_serie_das_emitidas(em, esp, anc, ta, docs, [x_ for x_ in tdocs if not (x_.get("estado") or "").startswith("indeterminada_")
+                            seg_ = tesouraria_da_serie_das_emitidas(em, esp, sum(Q[esp].values()), anc, ta, docs, [x_ for x_ in tdocs if not (x_.get("estado") or "").startswith("indeterminada_")
                                 and (ent, esp, str(x_["doc_id"]), x_.get("ref_doc")) not in LEIT_T and (ent, esp, str(x_["doc_id"]), x_.get("ref_doc")) not in SEM_DATA_T], a, d)
                             if seg_ is not None:
                                 row[f"tesouraria_da_serie_das_emitidas_{esp}"] = True
