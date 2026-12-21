@@ -740,16 +740,18 @@ def _distribuicao_confirmada(itr_docs):
 
 def _quadro_e_aumento(cid, c_, en):
     """prova _r29 do PR 131 (021300, 020370, 020141, 016390, 014320, 021636): o quadro do FRE (o total, ou uma espécie positiva) é igual (0,5% ou 1.000 ações)
-    a um aumento de capital do FRE entregue até a entrega da versão, ou à soma de alguns deles (os 12 mais recentes da espécie; no total, os 12 mais
-    recentes das duas): o FRE informa só o aumento,
-    como na FRE_SO_O_AUMENTO."""
+    a um aumento de capital do FRE com data até a entrega da versão, qualquer um, ou à soma de alguns dos 12 mais recentes (da espécie; no total, das duas):
+    o FRE informa só o aumento, como na FRE_SO_O_AUMENTO."""
     import itertools
-    fl_ = {e_: sorted((d, q) for (d, e, q) in (_FLUXOS_D42 or {}).get((cid, e_), []) if q > 0 and e <= en) for e_ in ("ON", "PN")}
-    qs_ = {e_: [q for _d, q in fl_[e_]][-12:] for e_ in ("ON", "PN")}
-    ambos_ = [q for _d, q in sorted(fl_["ON"] + fl_["PN"])][-12:]
+    # prova _r29b: conta a DATA do aumento, não a entrega do FRE que o registra (020370 FRE 3961: quadro igual ao aumento de 14/12/2010, que só aparece no FRE
+    # entregue em 16/02/2011); a saída já depende de balanço que pode ser posterior e leva a data da prova. O mesmo aumento em vários FRE conta uma vez
+    fl_ = {e_: sorted({(d, round(q)) for (d, _e, q) in (_FLUXOS_D42 or {}).get((cid, e_), []) if q > 0 and d <= en}) for e_ in ("ON", "PN")}
+    qs_ = {e_: [q for _d, q in fl_[e_]] for e_ in ("ON", "PN")}
+    ambos_ = [q for _d, q in sorted(fl_["ON"] + fl_["PN"])]
 
     def somas(xs):
-        return {sum(c) for n_ in range(1, len(xs) + 1) for c in itertools.combinations(xs, n_)}
+        u_ = xs[-12:]
+        return set(xs) | {sum(c) for n_ in range(2, len(u_) + 1) for c in itertools.combinations(u_, n_)}
 
     def bate(x, ss):
         return x is not None and x > 0 and any(abs(x - s_) <= max(1000.0, 0.005 * x) for s_ in ss)
