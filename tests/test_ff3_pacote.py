@@ -948,9 +948,9 @@ def _tes_base(tmp_path, monkeypatch, ligada):
         {"company_id": "P", "especie": "ON", "doc_id": "p1", "versao": 1, "tipo_doc": "ITR", "data_ref": D("2015-09-30"), "data_pub": D("2015-11-10"), "tesouraria": 1000.0, "escala_corrigida_x1000": False},
         {"company_id": "P", "especie": "ON", "doc_id": "p2", "versao": 1, "tipo_doc": "DFP", "data_ref": D("2015-12-31"), "data_pub": D("2016-03-20"), "tesouraria": 900.0, "escala_corrigida_x1000": False}])
     emit = pl.DataFrame([
-        {"company_id": "M", "especie": "ON", "doc_id": "dfp", "versao": 1, "base_do_documento": "indeterminada", "data_ref_efetiva": D("2015-12-31")},
-        {"company_id": "M", "especie": "ON", "doc_id": "fre", "versao": 1, "base_do_documento": "pos_evento", "data_ref_efetiva": D("2016-05-31")},
-        {"company_id": "P", "especie": "ON", "doc_id": "p2", "versao": 1, "base_do_documento": "pos_evento", "data_ref_efetiva": D("2016-03-20")}])
+        {"company_id": "M", "especie": "ON", "doc_id": "dfp", "versao": 1, "base_do_documento": "indeterminada", "data_ref_efetiva": D("2015-12-31"), "fator_para_base_anterior": None},
+        {"company_id": "M", "especie": "ON", "doc_id": "fre", "versao": 1, "base_do_documento": "pos_evento", "data_ref_efetiva": D("2016-05-31"), "fator_para_base_anterior": None},
+        {"company_id": "P", "especie": "ON", "doc_id": "p2", "versao": 1, "base_do_documento": "pos_evento", "data_ref_efetiva": D("2016-03-20"), "fator_para_base_anterior": None}], schema_overrides={"fator_para_base_anterior": pl.Float64})
     ev = pl.DataFrame([{"company_id": c, "especie": "ON", "data_ex": D("2016-01-15"), "razao": 0.2} for c in ("M", "P")])
     r = e02.alinhar_base_tesouraria(tes, emit, ev)
     return {x["doc_id"]: (x["base_tesouraria"], x["origem_base_tesouraria"], x["data_ref_efetiva"]) for x in r.iter_rows(named=True)}
@@ -983,3 +983,56 @@ def test_documentos_extra_da_2_25_sao_as_10_dfp_declaradas():
     assert {n.split("_")[-1][:-4] for n in nomes} == {"35957", "34636", "25161", "5891", "53954", "5365", "6769", "8800", "8617", "9688"}
     assert all(len(r["sha256"]) == 64 and int(r["bytes"]) > 0 for r in dec)
     assert all(r["caminho"].startswith(pasta + "/docs/") for r in dec)
+
+
+def _antecipado(tmp_path, monkeypatch, ligada):
+    """025399 sintética: grupamento 25:1 com data ex em 08/10/2024; o FRE de 16/09/2024 já traz a quantidade agrupada (9.140.947 = 228.523.689 / 25) e o ITR de
+    30/09/2024, entregue depois da data ex, também. Companhia Q: FRE antes da data ex com a quantidade antiga (não é antecipado). Companhia R: aumento de capital
+    que coincide com a razão de um evento a mais de 120 dias (fora da janela)."""
+    regras = dict(REGRAS_2_24) | {"ANTECIPADO_PELA_QUANTIDADE": ligada, "TESOURARIA_BASE_DAS_EMITIDAS": ligada}
+    e02 = _e02_pacote(tmp_path / str(ligada), monkeypatch, regras)
+    D = date.fromisoformat
+    lin = []
+
+    def doc(cid, tipo, did, ref, pub, q):
+        lin.append({"company_id": cid, "especie": "ON", "doc_id": did, "versao": 1, "tipo_doc": tipo, "data_ref": D(ref), "data_pub": D(pub), "emitidas": q})
+    doc("S", "ITR", "s1", "2024-06-30", "2024-08-10", 228523689.0)
+    doc("S", "FRE", "s2", "2024-09-16", "2024-09-16", 9140947.0)
+    doc("S", "ITR", "s3", "2024-09-30", "2024-11-12", 9140947.0)
+    doc("Q", "ITR", "q1", "2024-06-30", "2024-08-10", 228523689.0)
+    doc("Q", "FRE", "q2", "2024-09-16", "2024-09-16", 228523689.0)
+    doc("R", "ITR", "r1", "2024-03-31", "2024-05-10", 1000000.0)
+    doc("R", "FRE", "r2", "2024-06-01", "2024-06-01", 2000000.0)
+    emit = pl.DataFrame(lin)
+    ev = pl.DataFrame([{"company_id": "S", "especie": "ON", "data_ex": D("2024-10-08"), "razao": 0.04},
+                       {"company_id": "Q", "especie": "ON", "data_ex": D("2024-10-08"), "razao": 0.04},
+                       {"company_id": "R", "especie": "ON", "data_ex": D("2024-12-01"), "razao": 2.0}])
+    r = e02.alinhar_base(emit, ev)
+    return {x["doc_id"]: (x["base_do_documento"], x["data_ref_efetiva"], x["emitidas"]) for x in r.iter_rows(named=True)}
+
+
+def test_e02_documento_antes_da_data_ex_com_a_quantidade_nova_esta_na_base_nova(tmp_path, monkeypatch):
+    """Cartão de 20/12/2026 23:58 UTC (E5x, "Tratar como já na base nova"): o FRE entregue antes da data ex cuja quantidade é a anterior vezes a razão vale na
+    véspera da data ex dividido pela razão, e não prova a base antiga para o ITR seguinte (025399). Desligada, a 2.24."""
+    D = date.fromisoformat
+    lig = _antecipado(tmp_path, monkeypatch, True)
+    assert lig["s2"][0] == "pos_evento_antecipado_pela_quantidade" and lig["s2"][1] == D("2024-10-07") and abs(lig["s2"][2] - 228523675.0) < 1.0
+    assert lig["s3"][0] == "pos_evento"                       # o ITR de 30/09 deixa de sair "pré" contra o FRE agrupado
+    assert lig["q2"][0] == "sem_evento_no_intervalo"          # quantidade antiga: não é antecipado
+    assert lig["r2"][0] == "sem_evento_no_intervalo"          # evento a mais de 120 dias da entrega
+    des = _antecipado(tmp_path, monkeypatch, False)
+    assert des["s2"][0] == "sem_evento_no_intervalo" and des["s3"][0] == "pre_evento"
+
+
+def test_e02_tesouraria_do_itr_antecipado_segue_as_emitidas(tmp_path, monkeypatch):
+    """Cartões de 20/12/2026: o ITR antecipado pela quantidade está inteiro na base nova; a tesouraria vai à véspera da data ex dividida pela razão."""
+    e02 = _e02_pacote(tmp_path, monkeypatch, dict(REGRAS_2_24) | {"ANTECIPADO_PELA_QUANTIDADE": True, "TESOURARIA_BASE_DAS_EMITIDAS": True})
+    D = date.fromisoformat
+    tes = pl.DataFrame([{"company_id": "S", "especie": "ON", "doc_id": "i", "versao": 1, "tipo_doc": "ITR", "data_ref": D("2024-06-30"), "data_pub": D("2024-09-20"),
+                         "tesouraria": 2284.0, "escala_corrigida_x1000": False}])
+    emit = pl.DataFrame([{"company_id": "S", "especie": "ON", "doc_id": "i", "versao": 1, "base_do_documento": "pos_evento_antecipado_pela_quantidade",
+                          "data_ref_efetiva": D("2024-10-07"), "fator_para_base_anterior": 0.04}])
+    ev = pl.DataFrame([{"company_id": "S", "especie": "ON", "data_ex": D("2024-10-08"), "razao": 0.04}])
+    r = e02.alinhar_base_tesouraria(tes, emit, ev).row(0, named=True)
+    assert (r["base_tesouraria"], r["origem_base_tesouraria"], r["data_ref_efetiva"]) == ("pos_evento_antecipado_pela_quantidade", "mesma_base_das_emitidas", D("2024-10-07"))
+    assert abs(r["tesouraria"] - 57100.0) < 1e-6

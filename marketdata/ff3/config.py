@@ -43,7 +43,9 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "TESOURARIA_BASE_DAS_EMITIDAS": bool,
           # marketdata (revisão do PR 117, M3; 002437 12/2010), e02: o fluxo que junta o mesmo aumento de vários FRE fica com a data e a entrega do MESMO FRE
           # (a data mais antiga e a entrega do FRE que a informa; antes, a entrega mais antiga de outro FRE antecipava a data)
-          "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": bool}
+          "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": bool,
+          # fase E, E5x (cartão do pesquisador de 20/12/2026 23:58 UTC): documento entregue antes da data ex que já traz a quantidade nova está na base nova
+          "ANTECIPADO_PELA_QUANTIDADE": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
