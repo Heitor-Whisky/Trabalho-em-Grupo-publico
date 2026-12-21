@@ -5,15 +5,24 @@
 ## Como conferi (21/12/2026, por volta das 15:00 no horário do PC)
 
 - **Trava e processos:** a `C:/motor_execucoes/pesado.lock` não existia e não havia nenhum processo Python rodando. Nenhuma rodada da FF3 estava usando as pastas no momento.
-- **Junctions:** nenhuma das 25 pastas tem link ou junction até 3 níveis abaixo. Não segui nenhum.
+- **Junctions:**
+  - Nenhuma das 25 pastas tem link ou junction até 3 níveis abaixo.
+  - Também não há nenhum ponto de nova análise (reparse point) em `C:/motor_execucoes` nem no nível logo abaixo, então nenhuma junction aponta para elas de fora.
+  - Não segui nenhuma.
+- **`ff3_espelhos` (804 MiB):** guarda `raw_b3_cotahist`, `round3_raw`, `round3_raw_origens.json` e três logs de contagem da nuvem. Nenhum desses arquivos cita as pastas da lista.
 - **Configs e espelhos:**
-  - Procurei os nomes das pastas em todos os `.json`, `.csv`, `.sh`, `.py`, `.toml` e `.yaml` de `C:/motor_execucoes`, fora as próprias pastas, e em `config/` do repositório.
+  - Procurei os nomes das pastas em todos os `.json`, `.csv`, `.sh`, `.py`, `.toml` e `.yaml` de `C:/motor_execucoes` e em `config/` do repositório.
+    - Ficaram de fora as próprias pastas, os pacotes, `.git`, `fase_e_20261214` e `wt_fase_e2`.
+    - O grep terminou com código 1 (nenhum achado), não 124 (tempo esgotado). A busca foi completa.
   - Nenhum `v2_25_pacote*.json`, `insumos_v2_25*.csv`, `ff3_espelhos` ou `ff3_documentos_extra_20261220` cita alguma delas.
   - Só os scripts da própria fase E as citam, em `fase_e_20261214` e `pc/parte_e5*`. São registros históricos, não entradas de rodada.
 - **Worktrees:** os 10 worktrees estão em HEAD destacado do `C:/repositorios/fundamentos.git`, todos com `git status` limpo. Saem com `git worktree remove`, sem `--force`, e os commits continuam no repositório.
 - **Downloads e fontes:**
   - Os 10 zip de `dfp_rad_e5t_20261220` têm o mesmo sha256 dos que estão em `ff3_documentos_extra_20261220/docs`.
-  - Comparei `fontes_e5u_20261220/fontes` com a origem no OneDrive (`Trabalho Fama 3 Fatores/ff3_v2_25/fontes`) pela lista de arquivos. A cópia tem os 23.889 arquivos da origem, mais os mesmos 10 DFP, em `recuperacoes_e5u/docs`. Não comparei o conteúdo, para não forçar o download dos 4 GB do OneDrive.
+  - Comparei `fontes_e5u_20261220/fontes` com a origem no OneDrive (`Trabalho Fama 3 Fatores/ff3_v2_25/fontes`).
+    - A cópia tem os 23.889 arquivos da origem, todos com o mesmo tamanho, mais os mesmos 10 DFP, em `recuperacoes_e5u/docs`.
+    - Na origem, 23.870 arquivos estão fixados e nenhum está só na nuvem. A cópia não existe para evitar download: existe porque as rodadas ficam em `C:/motor_execucoes`, já que o OneDrive trava arquivos.
+    - Não comparei o conteúdo byte a byte.
 
 ## Resumo
 
@@ -38,12 +47,26 @@
 **Perguntar (5,0 GiB):**
 - **`fontes_e5u_20261220` (4,0 GiB):** pela lista de arquivos, tudo o que está nela existe também na origem do OneDrive ou em `ff3_documentos_extra_20261220`. Recomendo apagar. Antes estava marcada para manter.
 - **`ff3_pacote_v2_25_e5u` e `repo_e5u_d853`:** são prova encerrada e worktree limpo. Também estavam marcados para manter.
+- **De onde vem a ordem de manter:** ela veio numa nota do coordenador durante as provas seguintes, quando a E5u ainda servia de base de comparação. Os arquivos da parte_e5u não registram outro motivo, e hoje nenhuma config de rodada lê essas pastas.
 - **`dfp_rad_e5t_20261220` (61 MiB):** é o download original. Os 10 zip estão iguais em `ff3_documentos_extra_20261220`; aqui sobra só o `indice.csv`. Recomendo manter, porque é pequeno e guarda a origem do download.
 
 **Manter:**
 - `ff3_pacote_v2_25_e5z3` e `repo_e5z3_1515`: são a prova do PR 129 mesclado.
 - `ff3_documentos_extra_20261220`: é insumo declarado e está fora da lista.
 - Os logs em `fase_e_20261213` (144 MiB) e `fase_e_20261214` (383 MiB) também ficam fora da lista.
+
+## Pastas mais antigas, fora da lista da nota (perguntar)
+
+São 22 pastas, com 10.163 MiB (9,9 GiB) no total:
+- **Pacotes das provas E5i a E5p:** 10 pastas, 3.606 MiB, entre elas `_e5k_falha_1`. As pastas `_e5i_r3` e `_e5p` tinham ordem de manter.
+- **Worktrees `repo_e5i` a `repo_e5p_2115`:** 9 worktrees, 4.920 MiB.
+  - Todos têm a config da rodada não rastreada.
+  - O `repo_e5i` tem também um `conferencia_coleta.json`.
+  - O `repo_e5k_4cd9` tem o `e02` modificado.
+  - Por isso, `git worktree remove` sem `--force` recusaria. Precisam de decisão à parte: guardar os arquivos soltos antes ou forçar.
+- **Worktrees limpos `wt_e5d_codigo`, `wt_e5e_codigo` e `wt_e5f_codigo`:** 1.637 MiB.
+
+A E5v não tem pacote próprio: só deixou logs, em `fase_e_20261214/e5v`.
 
 ## Como apagar, quando autorizado
 

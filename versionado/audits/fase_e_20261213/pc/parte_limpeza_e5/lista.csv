@@ -24,3 +24,25 @@ ff3_fonte_20261213/repo_e5u_d853,554,2026-12-20 18:14,perguntar,worktree limpo; 
 dfp_rad_e5t_20261220,61,2026-12-20 15:59,perguntar,download original: 10 zip idênticos (sha256) aos de ff3_documentos_extra_20261220 mais indice.csv; guarda a origem do download
 ff3_pacote_v2_25_e5z3,362,2026-12-21 14:16,manter,prova do PR 129 mesclado (referência)
 ff3_fonte_20261213/repo_e5z3_1515,554,2026-12-21 13:57,manter,código da E5z3 (151504d3)
+ff3_pacote_v2_25_e5i,360,2026-12-15 06:37,perguntar (fora da nota),prova antiga
+ff3_pacote_v2_25_e5i_r3,361,2026-12-19 20:59,perguntar (fora da nota),prova antiga; havia ordem anterior de manter (_r3)
+ff3_pacote_v2_25_e5j,361,2026-12-19 21:28,perguntar (fora da nota),prova antiga
+ff3_pacote_v2_25_e5k,361,2026-12-19 22:21,perguntar (fora da nota),prova antiga
+ff3_pacote_v2_25_e5k_falha_1,360,2026-12-19 22:10,perguntar (fora da nota),parcial de rodada que falhou
+ff3_pacote_v2_25_e5l,361,2026-12-19 22:41,perguntar (fora da nota),prova antiga
+ff3_pacote_v2_25_e5m,361,2026-12-19 23:04,perguntar (fora da nota),prova antiga
+ff3_pacote_v2_25_e5n,360,2026-12-19 23:16,perguntar (fora da nota),prova antiga (parte_e5n nunca vai ao git)
+ff3_pacote_v2_25_e5o,361,2026-12-19 23:25,perguntar (fora da nota),prova antiga
+ff3_pacote_v2_25_e5p,361,2026-12-20 00:48,perguntar (fora da nota),prova antiga; havia ordem anterior de manter (_e5p)
+ff3_fonte_20261213/repo_e5i,488,2026-12-19 17:21,perguntar (fora da nota),worktree com 2 arquivos não rastreados (config e5i e conferencia_coleta.json)
+ff3_fonte_20261213/repo_e5i_b037,554,2026-12-19 20:51,perguntar (fora da nota),worktree com a config da rodada não rastreada
+ff3_fonte_20261213/repo_e5j_a3aa,554,2026-12-19 21:19,perguntar (fora da nota),worktree com a config da rodada não rastreada
+ff3_fonte_20261213/repo_e5k_4cd9,554,2026-12-19 21:45,perguntar (fora da nota),worktree com e02 modificado e config não rastreada
+ff3_fonte_20261213/repo_e5l_ebcb,554,2026-12-19 22:32,perguntar (fora da nota),worktree com a config da rodada não rastreada
+ff3_fonte_20261213/repo_e5m_3d45,554,2026-12-19 22:56,perguntar (fora da nota),worktree com a config da rodada não rastreada
+ff3_fonte_20261213/repo_e5n_ed50,554,2026-12-19 23:16,perguntar (fora da nota),worktree com a config da rodada não rastreada
+ff3_fonte_20261213/repo_e5o_83ee,554,2026-12-19 23:17,perguntar (fora da nota),worktree com a config da rodada não rastreada
+ff3_fonte_20261213/repo_e5p_2115,554,2026-12-20 00:39,perguntar (fora da nota),worktree com a config da rodada não rastreada
+wt_e5d_codigo,544,2026-12-14 20:29,perguntar (fora da nota),worktree limpo
+wt_e5e_codigo,546,2026-12-15 05:21,perguntar (fora da nota),worktree limpo
+wt_e5f_codigo,547,2026-12-15 06:05,perguntar (fora da nota),worktree limpo
