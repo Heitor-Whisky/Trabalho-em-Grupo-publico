@@ -1389,7 +1389,7 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
       * TESOURARIA_NEGATIVA_PELO_MODULO ("Sem sinal, se um vizinho confirmar"): tesouraria negativa do ITR/DFP vale sem o sinal quando o valor sem sinal é igual (1%) a
         uma das vizinhas (o ITR copiou o saldo com o sinal da conta redutora do patrimônio: 022349 2020, 023507 2023); senão fica indeterminada (NA, com a causa).
       * TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR ("A do FRE ou do anterior"): ITR/DFP com tesouraria positiva numa espécie e zero na outra, cujo ITR/DFP anterior (já
-        conferido) tem a mesma quantidade (1%, ou 1000x) na outra espécie e zero nesta: o saldo pulou de espécie. Vale a espécie do FRE da mesma referência que traz
+        conferido) tem a mesma quantidade (2%, ou 1000x; 012653 DFP 2013 difere 1,65% do ITR anterior) na outra espécie e zero nesta: o saldo pulou de espécie. Vale a espécie do FRE da mesma referência que traz
         essa quantidade; sem esse FRE, a do documento anterior (024112 DFP 2020, 012653 DFP 2013). Se o FRE traz a quantidade na espécie do próprio documento, fica.
     Devolve tes com tesouraria, escala_corrigida_x1000 e estado_tesouraria conferidos e a coluna conferencia_tesouraria_vizinhos (a regra aplicada, ou nula).
     Posição indeterminada: estado_tesouraria começa com "indeterminada_" (o e04 deixa a espécie NA, com a causa, quando a escolhe)."""
@@ -1463,7 +1463,7 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
     # 3. espécie
     if esp_on:
         def igual(a_, b_):
-            return a_ > 0 and b_ > 0 and any(abs(a_ * f_ / b_ - 1) <= 0.01 for f_ in (1.0, 1000.0, 0.001))
+            return a_ > 0 and b_ > 0 and any(abs(a_ * f_ / b_ - 1) <= 0.02 for f_ in (1.0, 1000.0, 0.001))
         fre_ref = {}
         for r in L:
             if r["tipo_doc"] == "FRE_tesouraria" and r["tesouraria"] is not None and r["tesouraria"] > 0 and not r["estado_tesouraria"].startswith("indeterminada_"):
