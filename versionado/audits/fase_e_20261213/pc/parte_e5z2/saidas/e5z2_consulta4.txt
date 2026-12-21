@@ -1,0 +1,299 @@
+
+### as 26 posições da cláusula 3 da E5z (18 cias) no estado final e na temporal da E5z2
+shape: (26, 14)
+| company_id    | especie | tipo_doc | doc_id | data_ref   | tes         | versao | final                                   | regra                                  | tes_final   | temporal_indet                         | na_desde   | na_ate     | ate_aberto |
+| ---           | ---     | ---      | ---    | ---        | ---         | ---    | ---                                     | ---                                    | ---         | ---                                    | ---        | ---        | ---        |
+| str           | str     | str      | str    | str        | str         | i64    | str                                     | str                                    | f64         | str                                    | date       | date       | bool       |
+|---------------|---------|----------|--------|------------|-------------|--------|-----------------------------------------|----------------------------------------|-------------|----------------------------------------|------------|------------|------------|
+| BR_CVM_003549 | ON      | ITR      | 115264 | 2022-03-31 | 460000.0    | 1      | indeterminada_escala_sem_vizinha        | indeterminada_escala_sem_vizinha       | 460000.0    | indeterminada_escala_sem_vizinha       | 2022-05-31 | null       | true       |
+| BR_CVM_003549 | PN      | ITR      | 115264 | 2022-03-31 | 460000.0    | 1      | indeterminada_escala_sem_vizinha        | indeterminada_escala_sem_vizinha       | 460000.0    | indeterminada_escala_sem_vizinha       | 2022-05-31 | null       | true       |
+| BR_CVM_004448 | PN      | ITR      | 160871 | 2026-06-30 | 1000.0      | 1      | indeterminada_escala_sem_vizinha        | indeterminada_escala_sem_vizinha       | 1000.0      | indeterminada_escala_sem_vizinha       | 2026-08-31 | null       | true       |
+| BR_CVM_005983 | ON      | ITR      | 93124  | 2020-03-31 | 948.0       | 1      | positivo                                | null                                   | 948.0       | indeterminada_acima_de_10pct_sem_docum | 2020-05-31 | 2020-08-31 | false      |
+|               |         |          |        |            |             |        |                                         |                                        |             | ento_que_confirme                      |            |            |            |
+| BR_CVM_006173 | PN      | ITR      | 12752  | 2011-09-30 | 9608901.0   | 1      | positivo                                | null                                   | 9.608901e6  | indeterminada_acima_de_10pct_sem_docum | 2011-11-30 | 2012-03-31 | false      |
+|               |         |          |        |            |             |        |                                         |                                        |             | ento_que_confirme                      |            |            |            |
+| BR_CVM_009539 | PN      | DFP      | 161459 | 2026-06-30 | 10116660.0  | 1      | positivo                                | null                                   | 1.011666e7  | indeterminada_acima_de_10pct_sem_docum | 2026-09-30 | 2026-11-30 | false      |
+|               |         |          |        |            |             |        |                                         |                                        |             | ento_que_confirme                      |            |            |            |
+| BR_CVM_011312 | ON      | DFP      | 114301 | 2021-12-31 | 644050000.0 | 1      | positivo                                | escala_x1000_na_ordem_da_vizinha       | 6.4405e8    | indeterminada_escala_fora_da_ordem_das | 2022-05-31 | 2022-06-30 | false      |
+|               |         |          |        |            |             |        |                                         |                                        |             | _vizinhas                              |            |            |            |
+| BR_CVM_011991 | ON      | ITR      | 94067  | 2020-03-31 | 107000.0    | 1      | indeterminada_escala_sem_vizinha        | indeterminada_escala_sem_vizinha       | 107000.0    | indeterminada_escala_sem_vizinha       | 2020-06-30 | null       | true       |
+| BR_CVM_011991 | PN      | ITR      | 94067  | 2020-03-31 | 217000.0    | 1      | indeterminada_escala_sem_vizinha        | indeterminada_escala_sem_vizinha       | 217000.0    | indeterminada_escala_sem_vizinha       | 2020-06-30 | null       | true       |
+| BR_CVM_013986 | ON      | ITR      | 156475 | 2026-03-31 | 280207650.0 | 1      | indeterminada_acima_de_10pct_sem_docume | indeterminada_acima_de_10pct_sem_docum | 2.8020765e8 | indeterminada_acima_de_10pct_sem_docum | 2026-04-30 | null       | true       |
+|               |         |          |        |            |             |        | nto_que_confirme                        | ento_que_confirme                      |             | ento_que_confirme                      |            |            |            |
+| BR_CVM_016101 | ON      | ITR      | 143194 | 2024-09-30 | 32913000.0  | 1      | positivo                                | escala_do_documento_na_ordem_da_vizinh | 32913.0     | null                                   | null       | null       | null       |
+|               |         |          |        |            |             |        |                                         | a                                      |             |                                        |            |            |            |
+| BR_CVM_016101 | ON      | DFP      | 155755 | 2025-12-31 | 1646000.0   | 1      | positivo                                | escala_do_documento_na_ordem_da_vizinh | 1646.0      | null                                   | null       | null       | null       |
+|               |         |          |        |            |             |        |                                         | a                                      |             |                                        |            |            |            |
+| BR_CVM_016390 | PN      | ITR      | 17420  | 2012-03-31 | 27151000.0  | 1      | positivo                                | escala_do_documento_na_ordem_da_vizinh | 27151.0     | null                                   | null       | null       | null       |
+|               |         |          |        |            |             |        |                                         | a                                      |             |                                        |            |            |            |
+| BR_CVM_016632 | PN      | ITR      | 160426 | 2026-06-30 | 758622.0    | 1      | positivo                                | null                                   | 758622.0    | indeterminada_acima_de_10pct_sem_docum | 2026-08-31 | 2026-11-30 | false      |
+|               |         |          |        |            |             |        |                                         |                                        |             | ento_que_confirme                      |            |            |            |
+| BR_CVM_016705 | ON      | DFP      | 156260 | 2025-12-31 | 57121260.0  | 2      | indeterminada_acima_de_10pct_sem_docume | indeterminada_acima_de_10pct_sem_docum | 5.712126e7  | indeterminada_acima_de_10pct_sem_docum | 2026-04-30 | null       | true       |
+|               |         |          |        |            |             |        | nto_que_confirme                        | ento_que_confirme                      |             | ento_que_confirme                      |            |            |            |
+| BR_CVM_016705 | PN      | DFP      | 156260 | 2025-12-31 | 8833000.0   | 2      | indeterminada_escala_sem_vizinha        | indeterminada_escala_sem_vizinha       | 8.833e6     | indeterminada_escala_sem_vizinha       | 2026-04-30 | null       | true       |
+| BR_CVM_019615 | ON      | ITR      | 88803  | 2019-09-30 | 130000000.0 | 1      | positivo                                | escala_do_documento_na_ordem_da_vizinh | 130000.0    | indeterminada_escala_fora_da_ordem_das | 2019-10-31 | 2020-05-31 | false      |
+|               |         |          |        |            |             |        |                                         | a                                      |             | _vizinhas                              |            |            |            |
+| BR_CVM_019615 | ON      | DFP      | 90940  | 2019-12-31 | 370000000.0 | 1      | positivo                                | escala_do_documento_na_ordem_da_vizinh | 370000.0    | null                                   | null       | null       | null       |
+|               |         |          |        |            |             |        |                                         | a                                      |             |                                        |            |            |            |
+| BR_CVM_021148 | ON      | ITR      | 160192 | 2026-06-30 | 65148000.0  | 2      | indeterminada_escala_fora_da_ordem_das_ | indeterminada_escala_fora_da_ordem_das | 6.5148e7    | indeterminada_escala_fora_da_ordem_das | 2026-08-31 | null       | true       |
+|               |         |          |        |            |             |        | vizinhas                                | _vizinhas                              |             | _vizinhas                              |            |            |            |
+| BR_CVM_021440 | ON      | DFP      | 24776  | 2012-12-31 | 25599000.0  | 1      | positivo                                | escala_do_documento_na_ordem_da_vizinh | 25599.0     | indeterminada_escala_fora_da_ordem_das | 2013-03-31 | 2014-06-30 | false      |
+|               |         |          |        |            |             |        |                                         | a                                      |             | _vizinhas                              |            |            |            |
+| BR_CVM_022187 | ON      | DFP      | 123803 | 2022-12-31 | 391523650.0 | 1      | indeterminada_acima_de_10pct_sem_docume | indeterminada_acima_de_10pct_sem_docum | 3.9152365e8 | indeterminada_acima_de_10pct_sem_docum | 2023-03-31 | null       | true       |
+|               |         |          |        |            |             |        | nto_que_confirme                        | ento_que_confirme                      |             | ento_que_confirme                      |            |            |            |
+| BR_CVM_025399 | PN      | ITR      | 97711  | 2020-06-30 | 4935885.0   | 1      | positivo                                | null                                   | 4.935885e6  | null                                   | null       | null       | null       |
+| BR_CVM_027910 | ON      | ITR      | 151730 | 2025-06-30 | 82200000.0  | 1      | indeterminada_acima_de_10pct_sem_docume | indeterminada_acima_de_10pct_sem_docum | 8.22e7      | indeterminada_acima_de_10pct_sem_docum | 2025-09-30 | 2026-03-31 | true       |
+|               |         |          |        |            |             |        | nto_que_confirme                        | ento_que_confirme                      |             | ento_que_confirme ...                  |            |            |            |
+| BR_CVM_027910 | PN      | ITR      | 151730 | 2025-06-30 | 35000000.0  | 1      | positivo                                | escala_x1000_na_ordem_da_vizinha       | 3.5e7       | indeterminada_acima_de_10pct_sem_docum | 2025-09-30 | 2026-03-31 | false      |
+|               |         |          |        |            |             |        |                                         |                                        |             | ento_que_confirme ...                  |            |            |            |
+| BR_CVM_027910 | ON      | ITR      | 153418 | 2025-09-30 | 315000000.0 | 1      | indeterminada_escala_fora_da_ordem_das_ | indeterminada_escala_fora_da_ordem_das | 3.15e8      | indeterminada_escala_fora_da_ordem_das | 2025-11-30 | 2026-03-31 | true       |
+|               |         |          |        |            |             |        | vizinhas                                | _vizinhas                              |             | _vizinhas + indete...                  |            |            |            |
+| BR_CVM_027910 | ON      | ITR      | 160730 | 2026-06-30 | 17900100.0  | 1      | indeterminada_acima_de_10pct_sem_docume | indeterminada_acima_de_10pct_sem_docum | 1.79001e7   | indeterminada_acima_de_10pct_sem_docum | 2026-08-31 | null       | true       |
+|               |         |          |        |            |             |        | nto_que_confirme                        | ento_que_confirme                      |             | ento_que_confirme                      |            |            |            |
+
+### chave nova na temporal: 14 linhas
+shape: (14, 11)
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | estado_desde | estado_ate | tesouraria  | final                                                   |
+| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---          | ---        | ---         | ---                                                     |
+| str           | str     | str      | str    | i64    | date       | date       | date         | date       | f64         | str                                                     |
+|---------------|---------|----------|--------|--------|------------|------------|--------------|------------|-------------|---------------------------------------------------------|
+| BR_CVM_004537 | PN      | ITR      | 94518  | 1      | 2020-03-31 | 2020-06-30 | 2020-06-30   | 2020-07-31 | 7.350361e6  | null                                                    |
+| BR_CVM_005983 | ON      | ITR      | 93124  | 1      | 2020-03-31 | 2020-05-14 | 2020-05-31   | 2020-08-31 | 948.0       | positivo                                                |
+| BR_CVM_006173 | PN      | ITR      | 12752  | 1      | 2011-09-30 | 2011-11-11 | 2011-11-30   | 2012-03-31 | 9.608901e6  | positivo                                                |
+| BR_CVM_009539 | PN      | DFP      | 161459 | 1      | 2026-06-30 | 2026-09-24 | 2026-09-30   | 2026-11-30 | 1.011666e7  | positivo                                                |
+| BR_CVM_011312 | ON      | DFP      | 34636  | 1      | 2013-12-31 | 2014-02-19 | 2015-04-30   | null       | 8.4251e7    | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_013986 | ON      | ITR      | 156475 | 1      | 2026-03-31 | 2026-04-29 | 2026-04-30   | null       | 2.8020765e8 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016632 | PN      | ITR      | 160426 | 1      | 2026-06-30 | 2026-08-11 | 2026-08-31   | 2026-11-30 | 758622.0    | positivo                                                |
+| BR_CVM_016705 | PN      | ITR      | 130588 | 1      | 2023-06-30 | 2023-08-21 | 2023-08-31   | 2023-12-31 | 3.496805e7  | null                                                    |
+| BR_CVM_016705 | ON      | DFP      | 156260 | 2      | 2025-12-31 | 2026-04-16 | 2026-04-30   | null       | 5.712126e7  | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_022187 | ON      | DFP      | 123803 | 1      | 2022-12-31 | 2023-03-01 | 2023-03-31   | null       | 3.9152365e8 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_027910 | ON      | ITR      | 151730 | 1      | 2025-06-30 | 2025-09-02 | 2025-09-30   | 2025-10-31 | 82200.0     | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_027910 | PN      | ITR      | 151730 | 1      | 2025-06-30 | 2025-09-02 | 2025-09-30   | 2025-10-31 | 35000.0     | positivo                                                |
+| BR_CVM_027910 | ON      | ITR      | 151730 | 1      | 2025-06-30 | 2025-09-02 | 2026-03-31   | null       | 8.22e7      | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_027910 | ON      | ITR      | 160730 | 1      | 2026-06-30 | 2026-08-14 | 2026-08-31   | null       | 1.79001e7   | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+
+### 016705: temporal inteira de 2023 a 2026
+shape: (6, 11)
+| company_id    | especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | estado_desde | estado_ate | tesouraria | estado_tesouraria                                       |
+| ---           | ---     | ---      | ---    | ---    | ---        | ---        | ---          | ---        | ---        | ---                                                     |
+| str           | str     | str      | str    | i64    | date       | date       | date         | date       | f64        | str                                                     |
+|---------------|---------|----------|--------|--------|------------|------------|--------------|------------|------------|---------------------------------------------------------|
+| BR_CVM_016705 | ON      | DFP      | 156260 | 2      | 2025-12-31 | 2026-04-16 | 2026-04-30   | null       | 5.712126e7 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016705 | PN      | ITR      | 130588 | 1      | 2023-06-30 | 2023-08-21 | 2023-08-31   | 2023-12-31 | 3.496805e7 | indeterminada_acima_de_10pct_sem_documento_que_confirme |
+| BR_CVM_016705 | PN      | ITR      | 130588 | 1      | 2023-06-30 | 2023-08-21 | 2023-12-31   | 2024-07-31 | 3.496805e7 | positivo                                                |
+| BR_CVM_016705 | PN      | ITR      | 133130 | 2      | 2023-06-30 | 2023-12-15 | 2023-12-31   | 2024-07-31 | 3.496805e7 | positivo                                                |
+| BR_CVM_016705 | PN      | ITR      | 133131 | 1      | 2023-09-30 | 2023-12-15 | 2023-12-31   | 2024-07-31 | 3.496805e7 | positivo                                                |
+| BR_CVM_016705 | PN      | DFP      | 156260 | 2      | 2025-12-31 | 2026-04-16 | 2026-04-30   | null       | 8.833e6    | indeterminada_escala_sem_vizinha                        |
+
+### BR_CVM_024112  2025-06-30..2026-12-31
+shape: (12, 11)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | emitidas     | tes_e5z2 | estado_e5z2      |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---          | ---      | ---              |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | f64          | f64      | str              |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|--------------|----------|------------------|
+| ON      | ITR      | 151354 | 1      | 2025-06-30 | 2025-08-14 | 0.0        | false                  | 2.1290e9     | 0.0      | zero_documentado |
+| ON      | ITR      | 153272 | 1      | 2025-09-30 | 2025-11-14 | 0.0        | false                  | 2.1290e9     | 0.0      | zero_documentado |
+| ON      | DFP      | 155967 | 3      | 2025-12-31 | 2026-03-31 | 0.0        | false                  | 2.1290e9     | 0.0      | zero_documentado |
+| ON      | ITR      | 156794 | 1      | 2026-03-31 | 2026-05-07 | 88679.0    | false                  | 5.4731e13    | 0.0      | zero_documentado |
+| ON      | ITR      | 160990 | 2      | 2026-06-30 | 2026-08-19 | 0.0        | false                  | 3.68557924e8 | 0.0      | zero_documentado |
+| ON      | ITR      | 162371 | 1      | 2026-09-30 | 2026-11-12 | 0.0        | false                  | 3.68557924e8 | 0.0      | zero_documentado |
+| PN      | ITR      | 151354 | 1      | 2025-06-30 | 2025-08-14 | 268496.0   | false                  | 8.96039753e8 | 268496.0 | positivo         |
+| PN      | ITR      | 153272 | 1      | 2025-09-30 | 2025-11-14 | 194861.0   | false                  | 8.96039753e8 | 194861.0 | positivo         |
+| PN      | DFP      | 155967 | 3      | 2025-12-31 | 2026-03-31 | 88679.0    | false                  | 8.96039753e8 | 88679.0  | positivo         |
+| PN      | ITR      | 156794 | 1      | 2026-03-31 | 2026-05-07 | 0.0        | false                  | 0.0          | 88679.0  | positivo         |
+| PN      | ITR      | 160990 | 2      | 2026-06-30 | 2026-08-19 | 0.0        | false                  | 0.0          | 0.0      | zero_documentado |
+| PN      | ITR      | 162371 | 1      | 2026-09-30 | 2026-11-12 | 0.0        | false                  | 0.0          | 0.0      | zero_documentado |
+
+### BR_CVM_024112: eventos do ledger 2025-06-30..2026-12-31
+shape: (2, 7)
+| evento_id        | classe | especie | data_ex    | label      | razao    | fontes |
+| ---              | ---    | ---     | ---        | ---        | ---      | ---    |
+| str              | str    | str     | date       | str        | f64      | str    |
+|------------------|--------|---------|------------|------------|----------|--------|
+| 88f79b4afc10ad52 | ON     | ON      | 2026-02-19 | GRUPAMENTO | 0.013333 | B3     |
+| 494df6a9072ffa59 | ON     | ON      | 2026-04-20 | GRUPAMENTO | 0.000007 | B3     |
+
+### BR_CVM_011312 ON 2021-01-01..2021-12-31
+shape: (5, 11)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | emitidas | tes_e5z2 | estado_e5z2 |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---      | ---      | ---         |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | f64      | f64      | str         |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|----------|----------|-------------|
+| ON      | ITR      | 103972 | 1      | 2021-03-31 | 2021-05-13 | 30000.0    | true                   | 5.7965e9 | 30000.0  | positivo    |
+| ON      | ITR      | 106352 | 2      | 2021-03-31 | 2021-07-07 | 30000.0    | true                   | 5.7965e9 | 30000.0  | positivo    |
+| ON      | ITR      | 107583 | 1      | 2021-06-30 | 2021-08-11 | 6.4402e8   | true                   | 6.4405e9 | 6.4402e8 | positivo    |
+| ON      | ITR      | 109727 | 1      | 2021-09-30 | 2021-11-10 | 30000.0    | true                   | 5.7965e9 | 30000.0  | positivo    |
+| ON      | DFP      | 114301 | 1      | 2021-12-31 | 2022-05-05 | 6.4405e8   | true                   | 6.4405e9 | 6.4405e8 | positivo    |
+
+### BR_CVM_011312: eventos do ledger 2021-01-01..2021-12-31
+shape: (0, 7)
+| evento_id | classe | especie | data_ex | label | razao | fontes |
+| ---       | ---    | ---     | ---     | ---   | ---   | ---    |
+| str       | str    | str     | date    | str   | f64   | str    |
+|-----------|--------|---------|---------|-------|-------|--------|
+
+### BR_CVM_002429  2017-12-31..2021-06-30
+shape: (12, 11)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | emitidas | tes_e5z2 | estado_e5z2                      |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---      | ---      | ---                              |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | f64      | f64      | str                              |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|----------|----------|----------------------------------|
+| ON      | ITR      | 92772  | 1      | 2020-03-31 | 2020-05-06 | 24000.0    | true                   | 1.5391e8 | 24000.0  | positivo                         |
+| ON      | ITR      | 95270  | 1      | 2020-06-30 | 2020-07-31 | 24000.0    | true                   | 1.5391e8 | 24000.0  | positivo                         |
+| ON      | ITR      | 97967  | 1      | 2020-09-30 | 2020-10-30 | 24000.0    | true                   | 2.4391e8 | 24000.0  | positivo                         |
+| ON      | DFP      | 100486 | 1      | 2020-12-31 | 2021-02-26 | 2.376e6    | true                   | 2.5672e8 | 2.376e6  | positivo                         |
+| ON      | ITR      | 103193 | 1      | 2021-03-31 | 2021-04-30 | 2.376e6    | true                   | 2.5672e8 | 2.376e6  | positivo                         |
+| ON      | ITR      | 106973 | 1      | 2021-06-30 | 2021-07-30 | 2.376e6    | true                   | 2.5672e8 | 2.376e6  | positivo                         |
+| PN      | ITR      | 92772  | 1      | 2020-03-31 | 2020-05-06 | 2.352e6    | true                   | 1.281e7  | 2.352e6  | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 95270  | 1      | 2020-06-30 | 2020-07-31 | 2.352e6    | true                   | 1.281e7  | 2.352e6  | indeterminada_escala_sem_vizinha |
+| PN      | ITR      | 97967  | 1      | 2020-09-30 | 2020-10-30 | 2.352e6    | true                   | 1.281e7  | 2.352e6  | indeterminada_escala_sem_vizinha |
+| PN      | DFP      | 100486 | 1      | 2020-12-31 | 2021-02-26 | 0.0        | false                  | 0.0      | 0.0      | zero_documentado                 |
+| PN      | ITR      | 103193 | 1      | 2021-03-31 | 2021-04-30 | 0.0        | false                  | 0.0      | 0.0      | zero_documentado                 |
+| PN      | ITR      | 106973 | 1      | 2021-06-30 | 2021-07-30 | 0.0        | false                  | 0.0      | 0.0      | zero_documentado                 |
+
+### BR_CVM_002429: eventos do ledger 2017-12-31..2021-06-30
+shape: (0, 7)
+| evento_id | classe | especie | data_ex | label | razao | fontes |
+| ---       | ---    | ---     | ---     | ---   | ---   | ---    |
+| str       | str    | str     | date    | str   | f64   | str    |
+|-----------|--------|---------|---------|-------|-------|--------|
+
+### BR_CVM_027910 PN 2025-03-31..2026-12-31
+shape: (7, 11)
+| especie | tipo_doc | doc_id | versao | data_ref   | data_pub   | tesouraria | escala_corrigida_x1000 | emitidas    | tes_e5z2  | estado_e5z2      |
+| ---     | ---      | ---    | ---    | ---        | ---        | ---        | ---                    | ---         | ---       | ---              |
+| str     | str      | str    | i64    | date       | date       | f64        | bool                   | f64         | f64       | str              |
+|---------|----------|--------|--------|------------|------------|------------|------------------------|-------------|-----------|------------------|
+| PN      | ITR      | 149842 | 1      | 2025-03-31 | 2025-07-08 | 0.0        | false                  | 0.0         | 0.0       | zero_documentado |
+| PN      | ITR      | 151730 | 1      | 2025-06-30 | 2025-09-02 | 3.5e7      | true                   | 3.15e8      | 3.5e7     | positivo         |
+| PN      | ITR      | 153418 | 1      | 2025-09-30 | 2025-11-14 | 3.5e7      | true                   | 8.22e7      | 3.5e7     | positivo         |
+| PN      | DFP      | 155642 | 1      | 2025-12-31 | 2026-03-24 | 1.37015e7  | false                  | 1.4900554e8 | 1.37015e7 | positivo         |
+| PN      | ITR      | 157669 | 1      | 2026-03-31 | 2026-05-15 | 1.3705e7   | false                  | 1.4900554e8 | 1.3705e7  | positivo         |
+| PN      | ITR      | 160730 | 1      | 2026-06-30 | 2026-08-14 | 1.3705e7   | false                  | 1.4900554e8 | 1.3705e7  | positivo         |
+| PN      | ITR      | 162510 | 1      | 2026-09-30 | 2026-11-13 | 1.07015e7  | false                  | 1.4600554e8 | 1.07015e7 | positivo         |
+
+### BR_CVM_027910: eventos do ledger 2025-03-31..2026-12-31
+shape: (0, 7)
+| evento_id | classe | especie | data_ex | label | razao | fontes |
+| ---       | ---    | ---     | ---     | ---   | ---   | ---    |
+| str       | str    | str     | date    | str   | f64   | str    |
+|-----------|--------|---------|---------|-------|-------|--------|
+
+### BR_CVM_014826: posições com escala_corrigida_x1000 e o que a E5z2 fez
+shape: (40, 8)
+| company_id    | especie | tipo_doc | doc_id | data_ref   | tesouraria | estado_tesouraria | conferencia_tesouraria_vizinhos |
+| ---           | ---     | ---      | ---    | ---        | ---        | ---               | ---                             |
+| str           | str     | str      | str    | date       | f64        | str               | str                             |
+|---------------|---------|----------|--------|------------|------------|-------------------|---------------------------------|
+| BR_CVM_014826 | ON      | ITR      | 19825  | 2012-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 19825  | 2012-06-30 | 232000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 22031  | 2012-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 22031  | 2012-09-30 | 232000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | DFP      | 24359  | 2012-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | DFP      | 24359  | 2012-12-31 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 26412  | 2013-03-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | ON      | ITR      | 26499  | 2013-03-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 26412  | 2013-03-31 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | PN      | ITR      | 26499  | 2013-03-31 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 29978  | 2013-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 29978  | 2013-06-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 31881  | 2013-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 31881  | 2013-09-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | DFP      | 34543  | 2013-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | DFP      | 34543  | 2013-12-31 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 36514  | 2014-03-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 36514  | 2014-03-31 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 39870  | 2014-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 39870  | 2014-06-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 41896  | 2014-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | ON      | ITR      | 41907  | 2014-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 41896  | 2014-09-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | PN      | ITR      | 41907  | 2014-09-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | DFP      | 44071  | 2014-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | DFP      | 44071  | 2014-12-31 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 51194  | 2015-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 51194  | 2015-09-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | DFP      | 53610  | 2015-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | DFP      | 53610  | 2015-12-31 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 58298  | 2016-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | ON      | ITR      | 58416  | 2016-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 58298  | 2016-06-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | PN      | ITR      | 58416  | 2016-06-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | ITR      | 60223  | 2016-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | ITR      | 60223  | 2016-09-30 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | ON      | DFP      | 62786  | 2016-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | ON      | DFP      | 62966  | 2016-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_014826 | PN      | DFP      | 62786  | 2016-12-31 | 233000.0   | positivo          | null                            |
+| BR_CVM_014826 | PN      | DFP      | 62966  | 2016-12-31 | 233000.0   | positivo          | null                            |
+
+### BR_CVM_019909: posições com escala_corrigida_x1000 e o que a E5z2 fez
+shape: (40, 8)
+| company_id    | especie | tipo_doc | doc_id | data_ref   | tesouraria | estado_tesouraria | conferencia_tesouraria_vizinhos |
+| ---           | ---     | ---      | ---    | ---        | ---        | ---               | ---                             |
+| str           | str     | str      | str    | date       | f64        | str               | str                             |
+|---------------|---------|----------|--------|------------|------------|-------------------|---------------------------------|
+| BR_CVM_019909 | ON      | ITR      | 20034  | 2012-06-30 | 3000.0     | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 20034  | 2012-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 22396  | 2012-09-30 | 3000.0     | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 22396  | 2012-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 30437  | 2013-06-30 | 552000.0   | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 30437  | 2013-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 32271  | 2013-09-30 | 1.06e6     | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 32271  | 2013-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | DFP      | 35187  | 2013-12-31 | 1.06e6     | positivo          | null                            |
+| BR_CVM_019909 | PN      | DFP      | 35187  | 2013-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 40101  | 2014-06-30 | 1.06e6     | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 40101  | 2014-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 42015  | 2014-09-30 | 1.06e6     | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 42015  | 2014-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | DFP      | 44919  | 2014-12-31 | 1.06e6     | positivo          | null                            |
+| BR_CVM_019909 | PN      | DFP      | 44919  | 2014-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 49397  | 2015-06-30 | 1.06e6     | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 49397  | 2015-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 51222  | 2015-09-30 | 1.06e6     | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 51222  | 2015-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | DFP      | 54051  | 2015-12-31 | 1.06e6     | positivo          | null                            |
+| BR_CVM_019909 | PN      | DFP      | 54051  | 2015-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 58873  | 2016-06-30 | 1.379e6    | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 58873  | 2016-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 61026  | 2016-09-30 | 1.379e6    | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 61026  | 2016-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | DFP      | 63185  | 2016-12-31 | 1.379e6    | positivo          | null                            |
+| BR_CVM_019909 | PN      | DFP      | 63185  | 2016-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 68099  | 2017-06-30 | 1.585e6    | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 68099  | 2017-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 70110  | 2017-09-30 | 1.585e6    | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 70110  | 2017-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | DFP      | 81224  | 2018-12-31 | 2.9604e7   | positivo          | null                            |
+| BR_CVM_019909 | PN      | DFP      | 81224  | 2018-12-31 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | PN      | ITR      | 86211  | 2019-06-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 89439  | 2019-09-30 | 2.9604e7   | positivo          | null                            |
+| BR_CVM_019909 | PN      | ITR      | 89439  | 2019-09-30 | 0.0        | zero_documentado  | null                            |
+| BR_CVM_019909 | ON      | ITR      | 93815  | 2020-03-31 | 2.9414e7   | positivo          | null                            |
+| BR_CVM_019909 | ON      | ITR      | 96100  | 2020-06-30 | 2.9413e7   | positivo          | null                            |
+| BR_CVM_019909 | ON      | ITR      | 98376  | 2020-09-30 | 2.9413e7   | positivo          | null                            |
+
+### 003549: linhas do controle 2022-2026 (com e sem valor)
+shape: (0, 2)
+| tem_valor | len |
+| ---       | --- |
+| bool      | u32 |
+|-----------|-----|
+
+### 003549: qualquer linha no controle
+shape: (1, 3)
+| de      | ate     | len |
+| ---     | ---     | --- |
+| str     | str     | u32 |
+|---------|---------|-----|
+| 2010-01 | 2017-04 | 95  |
+
+### 016705: linhas do controle 2023-10 e 2023-11 e 2026
+shape: (2, 7)
+| finalidade | ano_mes | me_documental | tes_ON | tes_PN | tesouraria_para_leitura_ON | tesouraria_para_leitura_PN |
+| ---        | ---     | ---           | ---    | ---    | ---                        | ---                        |
+| str        | str     | f64           | f64    | f64    | str                        | str                        |
+|------------|---------|---------------|--------|--------|----------------------------|----------------------------|
+| mensal     | 2023-10 | null          | 0.0    | null   | null                       | null                       |
+| mensal     | 2023-11 | null          | 0.0    | null   | null                       | null                       |
+[conferir] fim: código 0, pico 0.22 GB (teto 4.0 GB), 0.6 s

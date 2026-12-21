@@ -1,0 +1,27 @@
+company_id,especie,tipo_doc,doc_id,data_ref,tes,frac,versao,final,regra,tes_final,temporal_indet,na_desde,na_ate,ate_aberto
+BR_CVM_003549,ON,ITR,115264,2022-03-31,460000.0,0.9583333333333334,1,indeterminada_escala_sem_vizinha,indeterminada_escala_sem_vizinha,460000.0,indeterminada_escala_sem_vizinha,2022-05-31,,true
+BR_CVM_003549,PN,ITR,115264,2022-03-31,460000.0,0.9583333333333334,1,indeterminada_escala_sem_vizinha,indeterminada_escala_sem_vizinha,460000.0,indeterminada_escala_sem_vizinha,2022-05-31,,true
+BR_CVM_004448,PN,ITR,160871,2026-06-30,1000.0,0.5,1,indeterminada_escala_sem_vizinha,indeterminada_escala_sem_vizinha,1000.0,indeterminada_escala_sem_vizinha,2026-08-31,,true
+BR_CVM_005983,ON,ITR,93124,2020-03-31,948.0,0.21066666666666667,1,positivo,,948.0,indeterminada_acima_de_10pct_sem_documento_que_confirme,2020-05-31,2020-08-31,false
+BR_CVM_006173,PN,ITR,12752,2011-09-30,9608901.0,0.10192408432693102,1,positivo,,9608901.0,indeterminada_acima_de_10pct_sem_documento_que_confirme,2011-11-30,2012-03-31,false
+BR_CVM_009539,PN,DFP,161459,2026-06-30,10116660.0,0.3205473714881702,1,positivo,,10116660.0,indeterminada_acima_de_10pct_sem_documento_que_confirme,2026-09-30,2026-11-30,false
+BR_CVM_011312,ON,DFP,114301,2021-12-31,644050000.0,0.10000004658025616,1,positivo,escala_x1000_na_ordem_da_vizinha,644050000.0,indeterminada_escala_fora_da_ordem_das_vizinhas,2022-05-31,2022-06-30,false
+BR_CVM_011991,ON,ITR,94067,2020-03-31,107000.0,0.15597667638483964,1,indeterminada_escala_sem_vizinha,indeterminada_escala_sem_vizinha,107000.0,indeterminada_escala_sem_vizinha,2020-06-30,,true
+BR_CVM_011991,PN,ITR,94067,2020-03-31,217000.0,0.15816326530612246,1,indeterminada_escala_sem_vizinha,indeterminada_escala_sem_vizinha,217000.0,indeterminada_escala_sem_vizinha,2020-06-30,,true
+BR_CVM_013986,ON,ITR,156475,2026-03-31,280207650.0,0.22166264173132338,1,indeterminada_acima_de_10pct_sem_documento_que_confirme,indeterminada_acima_de_10pct_sem_documento_que_confirme,280207650.0,indeterminada_acima_de_10pct_sem_documento_que_confirme,2026-04-30,,true
+BR_CVM_016101,ON,ITR,143194,2024-09-30,32913000.0,0.2838893872481369,1,positivo,escala_do_documento_na_ordem_da_vizinha,32913.0,,,,
+BR_CVM_016101,ON,DFP,155755,2025-12-31,1646000.0,0.14746461207668876,1,positivo,escala_do_documento_na_ordem_da_vizinha,1646.0,,,,
+BR_CVM_016390,PN,ITR,17420,2012-03-31,27151000.0,0.27045522462396654,1,positivo,escala_do_documento_na_ordem_da_vizinha,27151.0,,,,
+BR_CVM_016632,PN,ITR,160426,2026-06-30,758622.0,0.11683186309538476,1,positivo,,758622.0,indeterminada_acima_de_10pct_sem_documento_que_confirme,2026-08-31,2026-11-30,false
+BR_CVM_016705,ON,DFP,156260,2025-12-31,57121260.0,0.9607843137254902,2,indeterminada_acima_de_10pct_sem_documento_que_confirme,indeterminada_acima_de_10pct_sem_documento_que_confirme,57121260.0,indeterminada_acima_de_10pct_sem_documento_que_confirme,2026-04-30,,true
+BR_CVM_016705,PN,DFP,156260,2025-12-31,8833000.0,0.6093825457054156,2,indeterminada_escala_sem_vizinha,indeterminada_escala_sem_vizinha,8833000.0,indeterminada_escala_sem_vizinha,2026-04-30,,true
+BR_CVM_019615,ON,ITR,88803,2019-09-30,130000000.0,0.14409860778575861,1,positivo,escala_do_documento_na_ordem_da_vizinha,130000.0,indeterminada_escala_fora_da_ordem_das_vizinhas,2019-10-31,2020-05-31,false
+BR_CVM_019615,ON,DFP,90940,2019-12-31,370000000.0,0.41012680677485147,1,positivo,escala_do_documento_na_ordem_da_vizinha,370000.0,,,,
+BR_CVM_021148,ON,ITR,160192,2026-06-30,65148000.0,0.5314819951377898,2,indeterminada_escala_fora_da_ordem_das_vizinhas,indeterminada_escala_fora_da_ordem_das_vizinhas,65148000.0,indeterminada_escala_fora_da_ordem_das_vizinhas,2026-08-31,,true
+BR_CVM_021440,ON,DFP,24776,2012-12-31,25599000.0,0.14868357621202177,1,positivo,escala_do_documento_na_ordem_da_vizinha,25599.0,indeterminada_escala_fora_da_ordem_das_vizinhas,2013-03-31,2014-06-30,false
+BR_CVM_022187,ON,DFP,123803,2022-12-31,391523650.0,0.4435792823192722,1,indeterminada_acima_de_10pct_sem_documento_que_confirme,indeterminada_acima_de_10pct_sem_documento_que_confirme,391523650.0,indeterminada_acima_de_10pct_sem_documento_que_confirme,2023-03-31,,true
+BR_CVM_025399,PN,ITR,97711,2020-06-30,4935885.0,0.7645880004597548,1,positivo,,4935885.0,,,,
+BR_CVM_027910,ON,ITR,151730,2025-06-30,82200000.0,0.1111111111111111,1,indeterminada_acima_de_10pct_sem_documento_que_confirme,indeterminada_acima_de_10pct_sem_documento_que_confirme,82200000.0,indeterminada_acima_de_10pct_sem_documento_que_confirme + indeterminada_escala_sem_vizinha,2025-09-30,2026-03-31,true
+BR_CVM_027910,PN,ITR,151730,2025-06-30,35000000.0,0.1111111111111111,1,positivo,escala_x1000_na_ordem_da_vizinha,35000000.0,indeterminada_acima_de_10pct_sem_documento_que_confirme + indeterminada_escala_sem_vizinha,2025-09-30,2026-03-31,false
+BR_CVM_027910,ON,ITR,153418,2025-09-30,315000000.0,0.4257907542579075,1,indeterminada_escala_fora_da_ordem_das_vizinhas,indeterminada_escala_fora_da_ordem_das_vizinhas,315000000.0,indeterminada_escala_fora_da_ordem_das_vizinhas + indeterminada_escala_sem_vizinha,2025-11-30,2026-03-31,true
+BR_CVM_027910,ON,ITR,160730,2026-06-30,17900100.0,0.10616387577828362,1,indeterminada_acima_de_10pct_sem_documento_que_confirme,indeterminada_acima_de_10pct_sem_documento_que_confirme,17900100.0,indeterminada_acima_de_10pct_sem_documento_que_confirme,2026-08-31,,true
