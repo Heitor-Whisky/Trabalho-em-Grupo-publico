@@ -1,0 +1,30 @@
+
+--- stderr ---
+Traceback (most recent call last):
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5y_c6a5\marketdata\ff3\lancar.py", line 168, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5y_c6a5\marketdata\ff3\lancar.py", line 154, in main
+    runpy.run_path(str(script), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5y_c6a5\marketdata\ff3\etapas\e02_documentos_acoes.py", line 2320, in <module>
+    main()
+    ~~~~^^
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5y_c6a5\marketdata\ff3\etapas\e02_documentos_acoes.py", line 2170, in main
+    fre, ruins = fre_emitidas(E)
+                 ~~~~~~~~~~~~^^^
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5y_c6a5\marketdata\ff3\etapas\e02_documentos_acoes.py", line 99, in fre_emitidas
+    conf_ = _confirmar_autorizados(out.filter(pl.col("emitidas").is_not_null()), _itr_completo(E)[0])
+                                                                                 ~~~~~~~~~~~~~^^^
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5y_c6a5\marketdata\ff3\etapas\e02_documentos_acoes.py", line 496, in _itr_completo
+    arqv, reg_arq = itr_dfp_arquivados(E, ja, ja_ref)
+                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\motor_execucoes\ff3_fonte_20261213\repo_e5y_c6a5\marketdata\ff3\etapas\e02_documentos_acoes.py", line 711, in itr_dfp_arquivados
+    base = {"arquivo": str(p.relative_to(_F)).replace("\\", "/"), "origem_arquivo": (next((f"coleta_enet_{v_}" for v_ in ("v220", "v219", "v213") if f"recuperacoes_{v_}" in str(p)), "coleta_enet_v212") if p.is_dir() else "zip_arquivado"), "company_id": cid, "tipo_doc": tipo, "doc_id": doc_id, "data_ref": dr, "data_pub": pub,
+                           ~~~~~~~~~~~~~^^^^
+  File "C:\Users\hcarr\anaconda3\Lib\pathlib\_local.py", line 385, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'C:\\motor_execucoes\\ff3_documentos_extra_20261220\\docs\\CVM006173_2014-03-31_DFP_35957.zip' is not in the subpath of 'C:\\Users\\hcarr\\OneDrive\\Documentos\\Mestrado\\CIÊNCIAS E DADOS APLICADA\\Trabalho Fama 3 Fatores\\ff3_v2_25\\fontes'
