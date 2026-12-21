@@ -119,3 +119,29 @@ Heitor autorizou às 19:28 UTC: "Se puderem ser apagadas ou colocadas em backup 
 - Os 10 pacotes saem com `rm`.
 - Os `wt_e5d/e/f` saem com `git --git-dir=C:/repositorios/fundamentos.git worktree remove`, sem força.
 - Os 9 `repo_e5*` saem com `git -C ff3_fonte_20261213/repo worktree remove`. Os que recusarem por causa dos arquivos já salvos saem com `--force`, e só esses.
+
+## Provas antigas: fase 2, apagado em 21/12/2026
+
+Autorização: a mensagem de Heitor das 19:28 UTC, com a confirmação do coordenador às 19:32 UTC. O registro está em `apagado_e5i_e5p.csv`: 22 itens, com 10.485.117.411 bytes (9,77 GiB).
+
+**O que saiu:**
+- **Os 10 pacotes, `_e5i` a `_e5p`:** saíram com `rm`, depois de eu conferir de novo que não havia link nem reparse point dentro deles.
+- **`wt_e5d/e/f_codigo`:** saíram com `git worktree remove` no `fundamentos.git`, sem força.
+- **Os 9 `repo_e5*`:** o `git worktree remove` no `ff3_fonte_20261213/repo` recusou todos sem `--force`. Antes de forçar cada um, conferi duas coisas:
+  - o `git status` era idêntico ao `status.txt` salvo;
+  - cada arquivo solto era igual, byte a byte, ao de `salvos/`, e o diff era igual ao `diff.patch`.
+
+  Só depois disso usei `--force`.
+
+**O que conferi depois:**
+- Rodei `git worktree prune` nos dois repositórios. Nenhum branch ou commit foi apagado.
+- Os 10 zip do `documentos_extra` continuam batendo com o sha256 declarado: 10 de 10 (`sha_extra_depois_e5i_e5p.txt`).
+
+**Espaço:** o C: passou de 26 GiB livres para 36 GiB (37.874.991.104 bytes).
+
+**O que ficou:**
+- `ff3_v2_25`;
+- `ff3_documentos_extra_20261220`;
+- os pacotes da FF3, entre eles `_r3`, `_r27`, `_r28b`, `_r29` e `_r29x`;
+- a `parte_e5n` local;
+- `_e5u`, `repo_e5u_d853`, `dfp_rad_e5t_20261220`, a E5z3 e o `repo_e5z3_1515`.

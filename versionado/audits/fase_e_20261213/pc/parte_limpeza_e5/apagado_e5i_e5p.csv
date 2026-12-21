@@ -1,0 +1,23 @@
+caminho,bytes,arquivos,metodo,data
+C:/motor_execucoes/ff3_pacote_v2_25_e5i,376501914,188,rm -rf,2026-12-21T16:32:57-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5i_r3,377167063,188,rm -rf,2026-12-21T16:32:58-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5j,377165641,189,rm -rf,2026-12-21T16:33:00-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5k,377184542,189,rm -rf,2026-12-21T16:33:02-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5k_falha_1,376548349,188,rm -rf,2026-12-21T16:33:03-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5l,377168467,189,rm -rf,2026-12-21T16:33:05-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5m,377167838,189,rm -rf,2026-12-21T16:33:06-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5n,376551502,189,rm -rf,2026-12-21T16:33:08-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5o,377171551,190,rm -rf,2026-12-21T16:33:10-03:00
+C:/motor_execucoes/ff3_pacote_v2_25_e5p,377172485,190,rm -rf,2026-12-21T16:33:12-03:00
+C:/motor_execucoes/wt_e5d_codigo,557614838,5004,git worktree remove,2026-12-21T16:33:39-03:00
+C:/motor_execucoes/wt_e5e_codigo,559634944,5089,git worktree remove,2026-12-21T16:33:59-03:00
+C:/motor_execucoes/wt_e5f_codigo,560231193,5114,git worktree remove,2026-12-21T16:34:11-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5i,499640771,4717,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:34:59-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5i_b037,567242151,5134,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:35:34-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5j_a3aa,567255290,5134,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:36:10-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5k_4cd9,567270632,5134,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:36:46-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5l_ebcb,567274514,5134,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:37:20-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5m_3d45,567279617,5134,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:37:52-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5n_ed50,567285270,5134,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:38:16-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5o_83ee,567299207,5135,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:38:44-03:00
+C:/motor_execucoes/ff3_fonte_20261213/repo_e5p_2115,567289632,5134,git worktree remove --force (soltos iguais aos de salvos/),2026-12-21T16:39:06-03:00
