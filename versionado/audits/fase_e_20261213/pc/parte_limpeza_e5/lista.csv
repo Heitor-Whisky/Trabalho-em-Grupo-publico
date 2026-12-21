@@ -1,0 +1,26 @@
+pasta,mib,data,classe,motivo
+ff3_pacote_v2_25_e5u2,9,2026-12-20 20:55,apagar,prova encerrada; nenhuma config de rodada a lê
+ff3_pacote_v2_25_e5w,358,2026-12-20 19:58,apagar,prova encerrada; nenhuma config de rodada a lê
+ff3_pacote_v2_25_e5w_controle,358,2026-12-20 19:47,apagar,controle de prova encerrada
+ff3_pacote_v2_25_e5y,358,2026-12-20 21:13,apagar,prova encerrada (era manter até OK do Heitor)
+ff3_pacote_v2_25_e5y_controle,368,2026-12-20 21:39,apagar,controle de prova encerrada (idem)
+ff3_pacote_v2_25_e5y2,385,2026-12-21 00:32,apagar,prova encerrada (idem)
+ff3_pacote_v2_25_e5y2_controle,385,2026-12-21 00:16,apagar,controle de prova encerrada (idem)
+ff3_pacote_v2_25_e5y3,385,2026-12-21 06:55,apagar,prova encerrada (idem)
+ff3_pacote_v2_25_e5z2,362,2026-12-21 10:48,apagar,superada pela E5z3; comparação já publicada
+ff3_pacote_v2_25_e5z2_parada_e815,362,2026-12-21 08:51,apagar,parcial de rodada parada (head trocado)
+ff3_pacote_v2_25_e5z2_parada_f754,769,2026-12-21 08:19,apagar,parcial de rodada parada (head trocado)
+ff3_fonte_20261213/repo_e5u2_8f05,554,2026-12-20 20:53,apagar,worktree limpo (0 mudanças) em commit do fundamentos.git
+ff3_fonte_20261213/repo_e5w_7fe9,554,2026-12-20 19:37,apagar,worktree limpo
+ff3_fonte_20261213/repo_e5y_238d,554,2026-12-21 00:00,apagar,worktree limpo
+ff3_fonte_20261213/repo_e5y_c6a5,554,2026-12-20 21:13,apagar,worktree limpo
+ff3_fonte_20261213/repo_e5y_eb78,554,2026-12-21 06:10,apagar,worktree limpo
+ff3_fonte_20261213/repo_e5z2_4688,554,2026-12-21 10:21,apagar,worktree limpo
+ff3_fonte_20261213/repo_e5z2_e815,554,2026-12-21 08:51,apagar,worktree limpo
+ff3_fonte_20261213/repo_e5z2_f754,554,2026-12-21 08:19,apagar,worktree limpo
+fontes_e5u_20261220,4102,2026-12-20 17:35,perguntar,cópia da pasta fontes do ff3_v2_25 no OneDrive mais os 10 DFP de recuperacoes_e5u (que estão em ff3_documentos_extra_20261220); nada só aqui pela lista de arquivos; havia ordem anterior de manter
+ff3_pacote_v2_25_e5u,358,2026-12-20 18:39,perguntar,prova encerrada; havia ordem anterior de manter
+ff3_fonte_20261213/repo_e5u_d853,554,2026-12-20 18:14,perguntar,worktree limpo; havia ordem anterior de manter
+dfp_rad_e5t_20261220,61,2026-12-20 15:59,perguntar,download original: 10 zip idênticos (sha256) aos de ff3_documentos_extra_20261220 mais indice.csv; guarda a origem do download
+ff3_pacote_v2_25_e5z3,362,2026-12-21 14:16,manter,prova do PR 129 mesclado (referência)
+ff3_fonte_20261213/repo_e5z3_1515,554,2026-12-21 13:57,manter,código da E5z3 (151504d3)
