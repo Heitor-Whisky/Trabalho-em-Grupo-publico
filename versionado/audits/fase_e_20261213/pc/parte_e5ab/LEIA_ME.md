@@ -19,38 +19,44 @@ Esta parte foi só de leitura. Rodei as consultas sobre `C:/motor_execucoes/ff3_
 
 **Delta** = emitidas da linha − emitidas do documento que dá a tesouraria, levadas pelos eventos.
 
-**Como levei pelos eventos:** usei o mesmo fator com que a linha levou a tesouraria desse documento (tesouraria da linha ÷ tesouraria crua do documento).
+**Junção:** as emitidas e a tesouraria crua do documento da tesouraria entram pela publicação e referência que a linha usa.
+- Na tabela de tesouraria, (companhia, espécie, documento) não é única: 59.101 linhas para 38.622 chaves, e 8.347 chaves têm valores diferentes entre versões.
+- 96.596 de 96.781 linhas×espécie acharam a versão exata. As outras usam a última versão.
+
+**Como levei pelos eventos:** usei o mesmo fator com que a linha levou a tesouraria desse documento (tesouraria da linha ÷ tesouraria crua).
 - Quando a tesouraria do documento é zero, usei o fator com que a linha levou as emitidas do seu próprio documento.
 - Quando não há evento no intervalo, o fator é 1.
-- 13 linhas×espécie ficaram sem fator e saíram da conta.
 
-**Teste na 011312 ON:**
-- As 9 linhas dão Delta de +644,02 mi (+11,11%). Na 2022-04 é +648,8 mi, porque o FRE já traz o aumento de 4,8 mi de 22/02/2022.
-- As linhas de 2023, depois do grupamento de 10 para 1, dão Delta perto de zero (+21,8 ações).
-- As outras linhas de 2021 e 2022 também dão perto de zero.
+**O que ficou de fora da medição:** 32.741 linhas×espécie.
+- 32.364 porque a classe tem zero ações no documento da tesouraria. Em 156 delas a linha tem ações.
+- 364 sem emitidas no documento.
+- 13 sem fator.
 
-**Contagem:** 64.040 linhas×espécie medidas.
+**Controles:**
+- **Mesmo documento para as emitidas e a tesouraria,** sem evento no intervalo: Delta acima de 1% em só 16 de 19.863 linhas×espécie.
+  - Com evento no intervalo, são 398 acima de 1%. As razões são as de eventos (0,5, 10, 1/1,1, 50 e outras): o fator tirado de outro documento não cobre os eventos entre as duas datas.
+  - Por isso, **as linhas com evento no intervalo ficam como não medidas** (3.453 linhas×espécie) e não entram na contagem abaixo.
+- **011312 ON:**
+  - As 9 linhas dão Delta de +644,02 mi (+11,11%). Na 2022-04 é +648,8 mi, porque o FRE já traz o aumento de 4,8 mi de 22/02/2022.
+  - As linhas de 2023, depois do grupamento de 10 para 1, e as outras de 2021 e 2022 dão perto de zero.
+
+**Contagem, sobre as 60.587 linhas×espécie sem evento no intervalo:**
 
 | \|Delta\| acima de | linhas×espécie | linhas | companhias | mensais | dezembro |
 |---|---|---|---|---|---|
-| 1% | 6.266 | 5.335 | 319 | 5.959 | 307 |
-| 5% | 4.895 | 4.116 | 296 | 4.639 | 256 |
-| 10% | 4.103 | 3.497 | 278 | 3.890 | 213 |
+| 1% | 4.137 | 3.649 | 300 | 3.925 | 212 |
+| 5% | 2.880 | 2.494 | 268 | 2.716 | 164 |
+| 10% | 2.242 | 1.982 | 246 | 2.115 | 127 |
 
-**Só com tesouraria maior que zero,** onde a mistura das séries muda a circulação, e com o fator tirado da própria tesouraria:
+**Só com tesouraria da linha maior que zero,** onde a mistura das séries muda a circulação:
 
 | \|Delta\| acima de | linhas×espécie | linhas | companhias |
 |---|---|---|---|
-| 1% | 2.489 | 2.283 | 198 |
-| 5% | 1.598 | 1.427 | 158 |
-| 10% | 1.342 | 1.181 | 142 |
+| 1% | 1.820 | 1.719 | 192 |
+| 5% | 961 | 894 | 146 |
+| 10% | 762 | 704 | 128 |
 
-**Delta sozinho não é erro.** Um aumento de capital entre os dois documentos, com a tesouraria parada, dá Delta e não altera a tesouraria.
-
-**Uma parte dos Delta grandes vem da medição:**
-- Em 2.118 linhas×espécie há evento no intervalo, e o fator tirado das emitidas não cobre os eventos entre as duas datas de referência.
-- Também aparecem ×1000 e ÷1000 isolados.
-- O passo 2 separa os casos em que a tesouraria confirma o mecanismo.
+**Delta sozinho não é erro.** Um aumento de capital entre os dois documentos, com a tesouraria parada, dá Delta e não altera a tesouraria. O passo 2 separa os casos em que a tesouraria confirma o mecanismo.
 
 ## Passo 2: a assinatura e o espelho (`saidas/p2_assinatura.csv`)
 
@@ -59,7 +65,15 @@ Esta parte foi só de leitura. Rodei as consultas sobre `C:/motor_execucoes/ff3_
 **Espelho:** Delta < 0 e a seguinte cai entre 0,9 e 1,1 vez o |Delta|. É o cancelamento de ações em tesouraria que um documento já mostra e o outro ainda não.
 
 **Encontrei 154 linhas×espécie (150 linhas, 153 mensais e 1 de dezembro) em 42 companhias.**
-- Em todas, a posição que confirma foi entregue depois da linha. Nenhuma confirmação estava disponível no corte.
+
+**A posição seguinte,** usada para achar a assinatura, foi sempre entregue depois da data da linha. Isso vem da construção: se uma posição mais nova já estivesse entregue, ela seria a fonte da tesouraria da linha.
+
+**Teste para trás** (colunas `ja_havia_documento_no_corte`, `doc_que_ja_mostrava`, `entregue_em`): procurei um documento entregue até a data da linha, com referência no máximo 1 ano antes da usada, cuja tesouraria já difere da usada em 0,9 a 1,1 vez o Delta.
+- **Já havia documento no corte em 62 linhas×espécie, de 18 companhias.** Nas outras 92, de 28 companhias, não havia.
+- **Na 011312, as 6 linhas de 2021-11 a 2022-04 já tinham a ITR 107583** (06/2021, 644,02 mi, entregue em 11/08/2021).
+  - A linha usou a ITR 109727 (09/2021), mais nova na referência, que voltou a dizer 30 mil.
+  - As 3 linhas de 2021-05 a 2021-07 não tinham nenhum documento disponível.
+- Sem o limite de 1 ano, o teste acha 134. Os casos a mais vêm de documentos de 2010 a 2012 com o mesmo número por coincidência, e por isso não os conto.
 - O erro da linha é sobre a circulação certa, que é emitidas do documento da tesouraria menos tesouraria da linha. Erro no valor é sobre o valor de mercado da linha.
 
 **Sobe junto (o caso da 011312):**
@@ -87,7 +101,13 @@ Esta parte foi só de leitura. Rodei as consultas sobre `C:/motor_execucoes/ff3_
 
 - As outras 31 ficam entre −1,0% e −3,3%. A lista completa, linha a linha, com documentos, números, valor e erros, está no CSV.
 
-**Sem a assinatura:** 5.952 linhas×espécie com |Delta| > 1% não têm a tesouraria seguinte se movendo junto, e 154 não têm posição seguinte.
+**Sem a assinatura:** 5.951 linhas×espécie com |Delta| > 1% têm uma posição seguinte que não se move junto.
+
+**Sem posição seguinte para testar:** outras 154 linhas×espécie. É outro conjunto, que só coincide no número com as 154 da assinatura.
+
+**Limite:** a comparação entre a tesouraria usada e a seguinte ainda leva os eventos pelo razão de eventos entre as duas referências. Pode perder casos em que há um evento entre elas.
+
+**Atenção:** o passo 2 roda sobre todas as linhas com |Delta| > 1%, inclusive as com evento no intervalo.
 
 ## Passo 3: os FRE 2021 da 011312 (`saidas/p3_*.csv`)
 
@@ -107,15 +127,17 @@ Esta parte foi só de leitura. Rodei as consultas sobre `C:/motor_execucoes/ff3_
 | 2022 v9 (124658) | 27/03/2023 | 64.404.968 (depois do grupamento de 10 para 1) | 181.175 |
 
 **Capital, item 17.1, pelos trechos dos nove FRE de 2021:**
-- Todos trazem o capital autorizado em 03/05/2021: 6.440.496.850 ON e 157.727.241 PN.
-- Antes era 5.796.477.760 ON, autorizado em 21/01/2019. A diferença é de **644.019.090 ON**.
+- Todos trazem os tipos 2 e 3 de capital (subscrito e integralizado) com data de aprovação em 03/05/2021: 6.440.496.850 ON e 157.727.241 PN.
+- Antes era 5.796.477.760 ON, com data de 21/01/2019. A diferença é de **644.019.090 ON**.
 - O valor do capital (R$ 32.538.937.370) não muda entre as duas datas.
+- O tipo 4, de outro valor (R$ 38.038.701.741,49), é o capital autorizado. Só passa a 6.445.310.218 ON no 113689, em 22/02/2022.
 
 **Aumentos de capital, item 17.2:**
-- Nenhum dos nove FRE registra aumento deliberado em 2021.
+- Nenhum dos nove FRE registra aumento deliberado em 2021. Nenhuma entrada do 17.2 tem data vazia, então o filtro por data não deixou nada de fora.
 - O único aumento depois de 2020 é o de 22/02/2022, no FRE 113689: 4.813.368 ON a R$ 0,95, R$ 4,57 mi, pela capitalização de créditos.
 - Por isso o capital de 113689 passa a 6.445.310.218 ON.
-- **Os FRE não trazem data, quantidade nem motivo de emissão das 644 mi em 2021 nos itens 17.1 e 17.2.** Só mostram o capital novo de 03/05/2021.
+- **O item 17.3** (desdobramentos, grupamentos e bonificações) está vazio nos nove FRE.
+- **Os FRE não trazem data de emissão, quantidade nem motivo das 644 mi em 2021 nos itens 17.1, 17.2 e 17.3.** Só mostram o capital novo de 03/05/2021.
 
 **Movimentação de tesouraria:** os FRE de 2021 trazem só os exercícios de 2018 a 2020.
 
@@ -134,15 +156,19 @@ O exercício de 2021, com a entrada das 644 mi, não está em nenhum desses dez 
 
 ## Passo 4: o FRE que dá as emitidas resolveria? (`saidas/p4_fre_das_emitidas.csv`)
 
-Nas 154 linhas×espécie do passo 2, o documento das emitidas é sempre um FRE.
+**Como li:** usei o 15.1 dos dados abertos para as 42 companhias do passo 2 (`saidas/p_15_1_dados_abertos_42.csv`, com o script da E5aa).
 
-- **Zip no PC:** nenhum.
-- **15.1 nos dados abertos:** só 2 linhas têm o FRE das emitidas nos dados abertos, porque só a última versão de cada ano está lá. Nas duas, o 15.1 resolve:
-  - 027910 PN 2026-10: o FRE 161694 traz 10.701.500, igual à tesouraria seguinte;
-  - 004537 PN 2022-04: o FRE 114083 traz 0, igual à seguinte.
-- **Nas outras 152,** entre elas as 9 da 011312, o 15.1 do FRE que dá as emitidas não é legível no PC.
-  - Nas da 011312 esse 15.1 não existe nos dados abertos, porque são versões intermediárias do FRE 2021.
-  - A versão final, 114704, mostra a tesouraria da série nova: 645,45 mi.
+**O documento das emitidas é sempre um FRE,** nas 154 linhas×espécie. Nenhum tem zip no PC.
+
+**Nos dados abertos, o FRE das emitidas aparece em só 3 linhas,** porque só a última versão de cada ano está lá. Nas três, o 15.1 resolve:
+
+| linha | FRE | 15.1 | seguinte |
+|---|---|---|---|
+| 004537 PN 2022-04 | 114083 | 0 | 0 |
+| 027910 PN 2026-10 | 161694 | 10.701.500 | 10.701.500 |
+| 025089 ON 2026-02 | 154894 | 0 | 0 |
+
+**Nas outras 151, o 15.1 do FRE que dá as emitidas não é legível no PC.** Isso inclui as 9 da 011312, que são versões intermediárias do FRE 2021. A versão final, 114704, mostra a tesouraria da série nova: 645,45 mi.
 
 ## Arquivos
 
