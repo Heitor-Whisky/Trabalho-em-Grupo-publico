@@ -723,6 +723,47 @@ def test_e02_versao_enet_com_17_3_da_ultima(tmp_path, monkeypatch):
     assert t.rows() == [("012653", "34988", D("2014-01-07"), "ON", 316827563.0, 345102174.0)]
 
 
+def test_e02_distribuicao_sem_fluxo_no_meio(tmp_path, monkeypatch):
+    """Leitura B1 da revisão do PR 128 (018309, chave DISTRIBUICAO_SEM_FLUXO_NO_MEIO): o único balanço (ITR de 2020, em milhares) vem depois de aumentos de
+    capital e bate com a distribuição por coincidência; com a chave ele não decide e a versão fica, com a causa; sem a chave, sai."""
+    D = date.fromisoformat
+    S = pl.String
+    itr = pl.DataFrame({"company_id": ["018309"] * 2, "tipo_doc": ["ITR"] * 2, "doc_id": ["94448"] * 2, "versao": [1, 1], "data_ref": [D("2020-03-31")] * 2,
+                        "data_pub": [D("2020-05-15")] * 2, "especie": ["ON", "PN"], "emitidas": [2204620569.0, 4453438.0]})
+    fre_rad = pl.DataFrame({"company_id": ["018309"] * 2, "especie": ["ON", "PN"], "doc_id": ["2357"] * 2, "versao": [1, 1]},
+                           schema={"company_id": S, "especie": S, "doc_id": S, "versao": pl.Int64})
+    ruim = {"company_id": "018309", "ano_fre": "2010", "ID_Documento": "2357", "Versao": "1", "entrega": D("2010-08-31"), "Quantidade_Total_Acoes": 63850934.0,
+            "total_implicito": 2221246.0, "dif_log_distribuicao": 3.36, "ON": 59397496.0, "PN": 4453438.0}
+    for chave, sai in ((False, {("018309", "2357", 1)}), (True, set())):
+        pac = _e02_pacote(tmp_path / str(chave), monkeypatch, dict(REGRAS_2_24) | {"DISTRIBUICAO_NO_RAD": True, "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": chave})
+        pac._EV_D225 = {}
+        pac._FLUXOS_D42 = {("018309", "ON"): [(D("2013-07-01"), D("2014-05-30"), 1.8e9)]}
+        pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "dsd": [], "ruins": [dict(ruim)]})
+        assert pac._distribuicao_confirmada(itr) == sai
+    assert "aumento ou redução de capital no meio" in pac._RAD_CACHE["r"][2]["decisao"][0]
+    # prova _r29 (020370): o FRE que informa só o aumento (quadro = um aumento registrado) segue julgado pelo balanço, mesmo com o aumento no meio
+    pac._FLUXOS_D42 = {("018309", "ON"): [(D("2010-07-01"), D("2010-08-31"), 59397496.0), (D("2013-07-01"), D("2014-05-30"), 1.8e9)]}
+    pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "ruins": [dict(ruim)]})
+    assert pac._distribuicao_confirmada(itr) == {("018309", "2357", 1)}
+    # prova _r29b (020370 FRE 3961): o aumento tem data anterior à entrega, mas só um FRE posterior o registra; com data posterior, não conta
+    for data_, so_aum in ((D("2010-07-01"), D("2011-02-16")), (D("2010-09-15"), None)):
+        pac._FLUXOS_D42 = {("018309", "ON"): [(data_, D("2011-02-16"), 59397496.0), (data_, D("2011-05-30"), 59397496.0)]}
+        assert pac._quadro_e_aumento("018309", ruim, D("2010-08-31")) == so_aum
+    # um aumento antigo sozinho conta mesmo com mais de 12 aumentos depois dele (021300 FRE 33201)
+    pac._FLUXOS_D42 = {("018309", "ON"): [(D("2009-01-01"), D("2010-06-30"), 59397496.0)] + [(date(2010, 1, k_), D("2010-06-30"), 1e9 * k_) for k_ in range(1, 15)]}
+    assert pac._quadro_e_aumento("018309", ruim, D("2010-08-31")) == D("2010-06-30")
+    # na soma, vale a entrega do último aumento a ser registrado
+    pac._FLUXOS_D42 = {("018309", "ON"): [(D("2010-01-04"), D("2010-06-30"), 30000000.0), (D("2010-07-01"), D("2011-05-30"), 29397496.0)]}
+    assert pac._quadro_e_aumento("018309", {**ruim, "PN": None, "ON": 59397496.0, "Quantidade_Total_Acoes": 5e6}, D("2010-08-31")) == D("2011-05-30")
+    # revisão do PR 131 (A1): a saída que depende da exceção leva a mais tardia entre a entrega do balanço e a do FRE que registra o aumento
+    for reg_, prova in ((D("2021-04-30"), D("2021-04-30")), (D("2011-02-16"), D("2020-05-15"))):
+        pac._FLUXOS_D42 = {("018309", "ON"): [(D("2010-07-01"), reg_, 59397496.0), (D("2013-07-01"), D("2014-05-30"), 1.8e9)]}
+        pac._RAD_CACHE.update({"r": (fre_rad, None, pl.DataFrame(schema={"id_rad": S, "decisao": S}), None), "ruins": [dict(ruim)]})
+        assert pac._distribuicao_confirmada(itr) == {("018309", "2357", 1)}
+        assert pac._tabela_distribuicao_rad().select("data_prova", "aumento_registrado_em").row(0) == (prova, reg_)
+    assert pac._quadro_e_aumento("018309", {"ON": None, "PN": None, "Quantidade_Total_Acoes": 59397496.0 + 4453438.0}, D("2010-08-31")) is None
+
+
 def test_distribuicao_rad_data_da_prova(tmp_path, monkeypatch):
     """Revisão do PR 128 (M1): a versão do RAD que sai pela distribuição grava o balanço que a confirma e a data da prova (entrega dele); no e04 da contemporânea,
     a linha entre a entrega do FRE e a da prova cuja seleção da âncora escolheria a versão tirada leva a data da prova."""

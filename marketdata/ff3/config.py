@@ -65,7 +65,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "TESOURARIA_NEGATIVA_PELO_MODULO": bool,
           # fase E, E5z (cartão do pesquisador de 21/12/2026 11:50 UTC, "NA até um documento confirmar"), e02: tesouraria do ITR/DFP nova ou que sobe acima de 10%
           # das emitidas fica NA até outro documento trazer o mesmo número
-          "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": bool}
+          "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": bool,
+          # marketdata (leitura B1 da revisão do PR 128, 018309), e02: na DISTRIBUICAO_NO_RAD, balanço com aumento ou redução de capital do FRE entre a
+          # referência dele e a entrega da versão não confirma nem desmente (os eventos levam o balanço, os aumentos não)
+          "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")
