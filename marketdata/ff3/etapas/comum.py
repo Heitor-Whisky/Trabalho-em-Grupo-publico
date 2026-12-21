@@ -149,10 +149,11 @@ FRE_SO_O_AUMENTO = _R["FRE_SO_O_AUMENTO"]               # marketdata (cartão 20
 FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE = _R["FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE"]   # marketdata (M3, 002437): data e entrega do fluxo vêm do mesmo FRE
 TESOURARIA_BASE_DAS_EMITIDAS = _R["TESOURARIA_BASE_DAS_EMITIDAS"]   # fase E, E5v: tesouraria do ITR/DFP na base das emitidas do mesmo documento
 QUADRO_ANTES_DO_FLUXO = _R["QUADRO_ANTES_DO_FLUXO"]     # marketdata (cartão 20/12/2026 02:31 UTC): quadro 17.1 aprovado antes de aumento não o inclui
+D35_QUADRO_DEPOIS_DA_APROVACAO = _R["D35_QUADRO_DEPOIS_DA_APROVACAO"]   # marketdata (025461 2026-10): na D35, quadro 17.1 autorizado antes da aprovação do evento não vale
 CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_DUAS_PASSADAS", "REGRA_A_POTENCIA_BRUTA", "B2_REFERENCIA_ANTES_DA_APROVACAO",
                                     "B2_VIZINHO_CONCORDANTE", "VERSOES_RAD", "RAD_NA_PRINCIPAL", "TESOURARIA_POSICAO_MAIS_RECENTE",
                                     "FRE_DESMENTIDO_PELO_SEGUINTE", "QUADRO_ANTES_DO_FLUXO", "FRE_SO_O_AUMENTO", "TESOURARIA_BASE_DAS_EMITIDAS",
-                                    "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+                                    "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE", "D35_QUADRO_DEPOIS_DA_APROVACAO")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 
 def _na_variante(path, leitura):

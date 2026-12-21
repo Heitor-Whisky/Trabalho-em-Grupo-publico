@@ -43,7 +43,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           "TESOURARIA_BASE_DAS_EMITIDAS": bool,
           # marketdata (revisão do PR 117, M3; 002437 12/2010), e02: o fluxo que junta o mesmo aumento de vários FRE fica com a data e a entrega do MESMO FRE
           # (a data mais antiga e a entrega do FRE que a informa; antes, a entrega mais antiga de outro FRE antecipava a data)
-          "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": bool}
+          "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE": bool,
+          # marketdata (leitura da 025461 2026-10, pendências finais da 2.25), e02: na D35 o FRE só é base pós-evento (ou a confirma) com o quadro 17.1 autorizado
+          # na aprovação do evento ou depois
+          "D35_QUADRO_DEPOIS_DA_APROVACAO": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")

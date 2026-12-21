@@ -1115,6 +1115,22 @@ def _aut_ok_d41(doc, dx):
     return au is not None and au >= dx - __import__("datetime").timedelta(days=120)
 
 
+_APROV_D35 = {}      # marketdata (D35_QUADRO_DEPOIS_DA_APROVACAO): {(company_id, data_ex): data de aprovação do evento no razão}
+
+
+def _aut_depois_da_aprovacao_d35(doc, cid, dx):
+    """marketdata (leitura da 025461 2026-10, chave D35_QUADRO_DEPOIS_DA_APROVACAO): na D35, o FRE só é base pós-evento (ou a confirma) se o quadro 17.1 foi
+    autorizado na data de aprovação do evento ou depois; quadro autorizado antes da aprovação não pode trazer o número de depois do evento (025461: quadro de
+    30/04/2026, grupamento 1:20 aprovado em 27/07 e ex em 28/08; v7 e v8 iguais ao v6 só porque nenhum dos três mudou o quadro). Sem a data de aprovação no
+    razão, vale como antes. ITR/DFP e documentos curados não têm o quadro e valem como estão."""
+    import comum as _cm
+    if not _cm.D35_QUADRO_DEPOIS_DA_APROVACAO or doc["tipo_doc"] != "FRE":
+        return True
+    ap = _APROV_D35.get((cid, dx))
+    au = doc.get("data_autorizacao_17_1")
+    return ap is None or (au is not None and au >= ap)
+
+
 def alinhar_base(emit, ev):
     """BASE DA CAPA do ITR/DFP: a composição do capital da capa pode estar na base ANTERIOR ou POSTERIOR a um desdobramento/grupamento/bonificação ocorrido entre a data do balanço e a entrega
     (MGLU 3T20 e Sinqia 3T19 em base posterior; LCAM 3T19 e Méliuz 3T21 v1 em base anterior). Decide-se com o documento ANTERIOR da mesma espécie, publicado até a entrega (evidência contemporânea):
@@ -1310,7 +1326,8 @@ def alinhar_base(emit, ev):
                     # v2.19 (DECLARACOES_V2_19.md, D41): FRE com o 17.1 autorizado mais de 120 dias antes da data ex está DEFASADO (TELB 47975/55304/65188, DTCY, 008087):
                     # não é base pós-evento nem a confirma
                     if len(evs_) == 1 and z_["data_ref"] > evs_[0][0] and abs(math.log(y_["emitidas"] / x["emitidas"])) < 0.002 \
-                            and abs(math.log(z_["emitidas"] / x["emitidas"])) < 0.002 and all(_aut_ok_d41(d_, evs_[0][0]) for d_ in (x, y_, z_)):
+                            and abs(math.log(z_["emitidas"] / x["emitidas"])) < 0.002 and all(_aut_ok_d41(d_, evs_[0][0]) for d_ in (x, y_, z_)) \
+                            and all(_aut_depois_da_aprovacao_d35(d_, cid, evs_[0][0]) for d_ in (x, y_, z_)):
                         dx, rz = evs_[0]
                         base, ref_ef, fator_base = "pos_evento_antecipado_confirmado", dx - __import__("datetime").timedelta(days=1), rz
             linhas.append((cid, esp, x["doc_id"], x["versao"], x["tipo_doc"], base, ref_ef, ln_pre, ln_post, fator_base))
@@ -2154,6 +2171,10 @@ def main():
         _EV_D225 = {}
         for r_ in ev.sort("company_id", "especie", "data_ex").iter_rows(named=True):
             _EV_D225.setdefault((r_["company_id"], r_["especie"]), []).append((r_["data_ex"], r_["razao"]))
+        global _APROV_D35
+        _APROV_D35 = {}
+        for r_ in led.filter(pl.col("data_aprovacao").is_not_null()).group_by("company_id", "data_ex").agg(pl.col("data_aprovacao").min()).iter_rows(named=True):
+            _APROV_D35[(r_["company_id"], r_["data_ex"])] = r_["data_aprovacao"]
         fre, ruins = fre_emitidas(E)
         _VALOR_CAPITAL_D225 = valor_capital_por_doc(fre)
         if not _cm.QUANTIDADE_IMPOSSIVEL_CONTRA_FRE:

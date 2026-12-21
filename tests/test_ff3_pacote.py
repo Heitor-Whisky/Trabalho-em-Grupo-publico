@@ -616,6 +616,24 @@ def test_e02_fluxo_data_e_entrega_do_mesmo_fre(tmp_path, monkeypatch):
         fl = pac.fluxos(_E(), led, emit).filter(pl.col("especie") == "ON")
         assert fl.height == 1 and (fl["data"][0], fl["data_pub_primeira"][0]) == (D("2011-01-11"), entrega)
 
+def test_e02_d35_quadro_depois_da_aprovacao(tmp_path, monkeypatch):
+    """Leitura da 025461 2026-10 (chave D35_QUADRO_DEPOIS_DA_APROVACAO): três FRE iguais com o quadro 17.1 de 30/04/2026 e o grupamento 1:20 aprovado em 27/07
+    e ex em 28/08 no meio; a D35 os tomava como base posterior ao evento. Com a chave, quadro autorizado antes da aprovação não é base pós-evento."""
+    D = date.fromisoformat
+    ev = pl.DataFrame({"company_id": ["A"], "especie": ["ON"], "data_ex": [D("2026-08-28")], "razao": [0.05]})
+    linhas = [("v6", D("2026-08-26")), ("v7", D("2026-09-14")), ("v8", D("2026-10-23"))]
+    emit = pl.DataFrame({"company_id": ["A"] * 3, "especie": ["ON"] * 3, "tipo_doc": ["FRE"] * 3, "doc_id": [d for d, _ in linhas], "versao": [1, 1, 1],
+                         "data_ref": [r for _, r in linhas], "data_pub": [r for _, r in linhas], "emitidas": [54196748.0] * 3,
+                         "data_autorizacao_17_1": [D("2026-04-30")] * 3})
+    for ligada, base in ((False, "pos_evento_antecipado_confirmado"), (True, "sem_evento_no_intervalo")):
+        pac = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {"D35_QUADRO_DEPOIS_DA_APROVACAO": ligada})
+        pac._APROV_D35 = {("A", D("2026-08-28")): D("2026-07-27")}
+        r = pac.alinhar_base(emit, ev).filter(pl.col("doc_id") == "v6")
+        assert r["base_do_documento"][0] == base
+    pac._APROV_D35 = {}                                    # sem a data de aprovação no razão, vale como antes
+    assert pac.alinhar_base(emit, ev).filter(pl.col("doc_id") == "v6")["base_do_documento"][0] == "pos_evento_antecipado_confirmado"
+
+
 def test_e04_marcas_fre_posterior(tmp_path, monkeypatch):
     """Revisão do PR 117 (N4) e do PR 121 (B1, B2): a marca de prova posterior vale só quando o FRE desmentido é um dos que só a principal tira no corte
     vigente e a seleção da âncora com os FRE que só a principal tira o escolhe; a de confirmação posterior, quando a âncora é o próprio FRE confirmado depois."""
