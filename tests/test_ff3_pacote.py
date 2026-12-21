@@ -1106,7 +1106,7 @@ def test_e02_tesouraria_na_base_das_emitidas_do_mesmo_documento(tmp_path, monkey
 def _tes_vizinhos(tmp_path, monkeypatch, ligada):
     """E5z sintética: escala (006505, 019615, 011312), sinal (022349, 023507) e espécie (024112, 002453)."""
     e02 = _e02_pacote(tmp_path / str(ligada), monkeypatch, dict(REGRAS_2_24) | {k: ligada for k in (
-        "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_NEGATIVA_PELO_MODULO", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR")})
+        "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_NEGATIVA_PELO_MODULO", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA")})
     D = date.fromisoformat
 
     def t(c, e, doc, tipo, ref, pub, q, x=False):
@@ -1139,8 +1139,13 @@ def _tes_vizinhos(tmp_path, monkeypatch, ligada):
         # U: o FRE da mesma data confirma a espécie nova do documento
         t("U", "ON", "u1", "ITR", "2024-09-30", "2024-11-10", 0.0), t("U", "PN", "u1", "ITR", "2024-09-30", "2024-11-10", 5000.0),
         t("U", "ON", "u2", "DFP", "2024-12-31", "2025-03-21", 5000.0), t("U", "PN", "u2", "DFP", "2024-12-31", "2025-03-21", 0.0),
-        t("U", "ON", "u3", "FRE_tesouraria", "2024-12-31", "2025-05-31", 5000.0)])
-    em_ = [("A", "ON", "a2", 1597354000.0), ("B", "ON", "b2", 902160000.0), ("B", "ON", "b3", 902160000.0), ("C", "ON", "c1", 668034000.0), ("D", "ON", "d1", 100000000.0)]
+        t("U", "ON", "u3", "FRE_tesouraria", "2024-12-31", "2025-05-31", 5000.0),
+        # X (013986): o ITR do meio traz 280 mi (22%, um dígito a mais) entre 28,2 e 31,0 mi; Y (006173): primeiro ITR com 9,6 mi (10,2%), a DFP seguinte confirma
+        t("X", "ON", "x1", "ITR", "2025-12-31", "2026-03-10", 28208827.0), t("X", "ON", "x2", "ITR", "2026-03-31", "2026-04-29", 280207650.0),
+        t("X", "ON", "x3", "ITR", "2026-06-30", "2026-08-10", 30980893.0),
+        t("Y", "PN", "y1", "ITR", "2011-09-30", "2011-11-11", 9608901.0), t("Y", "PN", "y2", "DFP", "2011-12-31", "2012-03-20", 9608901.0)])
+    em_ = [("A", "ON", "a2", 1597354000.0), ("B", "ON", "b2", 902160000.0), ("B", "ON", "b3", 902160000.0), ("C", "ON", "c1", 668034000.0), ("D", "ON", "d1", 100000000.0),
+           ("X", "ON", "x2", 1264117615.0), ("Y", "PN", "y1", 94275078.0)]
     emit = pl.DataFrame([{"company_id": c, "especie": e, "tipo_doc": "ITR", "doc_id": d, "versao": 1, "emitidas": q} for (c, e, d, q) in em_]).with_columns(
         pl.when(pl.col("doc_id") == "b3").then(pl.lit("DFP")).otherwise(pl.col("tipo_doc")).alias("tipo_doc"))
     ev = pl.DataFrame(schema={"company_id": pl.String, "especie": pl.String, "data_ex": pl.Date, "razao": pl.Float64})
@@ -1150,7 +1155,7 @@ def _tes_vizinhos(tmp_path, monkeypatch, ligada):
 
 def test_e02_tesouraria_conferida_pelas_vizinhas(tmp_path, monkeypatch):
     """Cartões de 21/12/2026 09:17 UTC (E5z): escala "O valor que bate com os vizinhos", espécie "A do FRE ou do anterior", sinal "Sem sinal, se um vizinho
-    confirmar". Desligadas, nada muda."""
+    confirmar"; e de 11:50 UTC, "NA até um documento confirmar". Desligadas, nada muda."""
     lig = _tes_vizinhos(tmp_path, monkeypatch, True)
     assert lig[("a2", "ON")] == (300000.0, "positivo", "escala_do_documento_na_ordem_da_vizinha")
     assert lig[("a1", "ON")][2] is None                                                       # abaixo de 10%: não é conferida
@@ -1164,6 +1169,8 @@ def test_e02_tesouraria_conferida_pelas_vizinhas(tmp_path, monkeypatch):
     assert lig[("t2", "PN")] == (1100000.0, "positivo", "especie_do_documento_anterior") and lig[("t2", "ON")][0] == 0.0
     assert lig[("t3", "PN")][0] == 1100000.0 and lig[("t3", "ON")][0] == 0.0                  # segue o anterior já conferido
     assert lig[("u2", "ON")] == (5000.0, "positivo", None)                                     # o FRE confirma a espécie do documento
+    assert lig[("x2", "ON")][1] == "indeterminada_acima_de_10pct_sem_documento_que_confirme"   # cartão de 11:50 UTC
+    assert lig[("y1", "PN")] == (9608901.0, "positivo", None)                                  # nova, mas a DFP seguinte traz o mesmo número
     des = _tes_vizinhos(tmp_path, monkeypatch, False)
     assert des[("a2", "ON")] == (300000000.0, "positivo", None) and des[("n2", "ON")][0] == -65000.0 and des[("s2", "ON")][0] == 265461.0
 

@@ -187,7 +187,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
         emit_rec = emit_d                     # reconciliação entre documentos consecutivos: estado final (diagnóstico)
         # fase E, E5i/E5j (TESOURARIA_POSICAO_MAIS_RECENTE): posições de tesouraria do FRE para leitura (e02), com a data desde a qual a causa é conhecida
         LEIT_T = {}
-        IND_E5Z = _cm0.TESOURARIA_ESCALA_PELOS_VIZINHOS or _cm0.TESOURARIA_NEGATIVA_PELO_MODULO or _cm0.TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR
+        IND_E5Z = (_cm0.TESOURARIA_ESCALA_PELOS_VIZINHOS or _cm0.TESOURARIA_NEGATIVA_PELO_MODULO or _cm0.TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR
+                   or _cm0.TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA)
         if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
             for r_ in E.ler_dado("acoes_docs_tesouraria_fre_para_leitura").filter(pl.col("causa_leitura") != "tesouraria_em_especie_sem_acoes").iter_rows(named=True):
                 k_ = (r_["company_id"], r_["especie"], str(r_["doc_id"]), r_["data_ref"])

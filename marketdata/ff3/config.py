@@ -59,7 +59,10 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # mesma data ou do documento anterior ("A do FRE ou do anterior"); sinal: negativa vale sem o sinal se uma vizinha confirma ("Sem sinal, se um vizinho confirmar")
           "TESOURARIA_ESCALA_PELOS_VIZINHOS": bool,
           "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR": bool,
-          "TESOURARIA_NEGATIVA_PELO_MODULO": bool}
+          "TESOURARIA_NEGATIVA_PELO_MODULO": bool,
+          # fase E, E5z (cartão do pesquisador de 21/12/2026 11:50 UTC, "NA até um documento confirmar"), e02: tesouraria do ITR/DFP nova ou que sobe acima de 10%
+          # das emitidas fica NA até outro documento trazer o mesmo número
+          "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": bool}
 REGRAS_2_24 = {k: ("atual" if t is str else False) for k, t in REGRAS.items()}
 DATADOS = ("E08", "E19", "EVIDENCIAS_TG", "EVENTOS_B", "CENSO", "CADASTRO", "DECISOES_RETORNO", "CANDIDATOS")
 CRITERIOS = ("reconstruida_retrospectiva", "contemporanea", "retrospectiva_sem_coleta_enet", "retrospectiva_so_documentadas")

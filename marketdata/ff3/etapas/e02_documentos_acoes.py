@@ -1592,7 +1592,8 @@ def _cum_eventos(ev):
 def CHAVES_E5Z():
     """fase E, E5z: alguma das três regras da tesouraria conferida pelas vizinhas ligada (a coluna conferencia_tesouraria_vizinhos só existe com elas)."""
     import comum as _cm_z
-    return _cm_z.TESOURARIA_ESCALA_PELOS_VIZINHOS or _cm_z.TESOURARIA_NEGATIVA_PELO_MODULO or _cm_z.TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR
+    return (_cm_z.TESOURARIA_ESCALA_PELOS_VIZINHOS or _cm_z.TESOURARIA_NEGATIVA_PELO_MODULO or _cm_z.TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR
+            or _cm_z.TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA)
 
 
 TES_ACIMA_DAS_EMITIDAS_E5Z = 0.10      # fase E, E5z: tesouraria x1000 acima desta fração das emitidas do mesmo documento é conferida pelas vizinhas
@@ -1609,6 +1610,10 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
         vizinhas não incluem outra posição na mesma situação (x1000 acima de 10%).
       * TESOURARIA_NEGATIVA_PELO_MODULO ("Sem sinal, se um vizinho confirmar"): tesouraria negativa do ITR/DFP vale sem o sinal quando o valor sem sinal é igual (1%) a
         uma das vizinhas (o ITR copiou o saldo com o sinal da conta redutora do patrimônio: 022349 2020, 023507 2023); senão fica indeterminada (NA, com a causa).
+      * TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA (cartão de 21/12/2026 11:50 UTC, "NA até um documento confirmar"): depois das duas acima, tesouraria do ITR/DFP acima de
+        10% das emitidas do mesmo documento, nova ou que sobe (mais de 2% acima da posição anterior de qualquer fonte, zero inclusive, a até DIAS_VIZINHA_E5Z dias; sem
+        posição anterior, nova), fica indeterminada (NA, com a causa) se nenhuma das vizinhas traz o mesmo número (2%): 013986 ITR 156475 (um dígito a mais), 027910
+        06 e 09/2025 (campos trocados). Volta quando o documento que confirma é entregue.
       * TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR ("A do FRE ou do anterior"): ITR/DFP com tesouraria positiva numa espécie e zero na outra, cujo ITR/DFP anterior (já
         conferido) tem a mesma quantidade (2%, ou 1000x; 012653 DFP 2013 difere 1,65% do ITR anterior) na outra espécie e zero nesta: o saldo pulou de espécie. Vale a espécie do FRE da mesma referência que traz
         essa quantidade; sem esse FRE, a do documento anterior (024112 DFP 2020, 012653 DFP 2013). Se o FRE traz a quantidade na espécie do próprio documento, fica.
@@ -1617,7 +1622,7 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
     import comum as _cm_z
     esc_on, neg_on, esp_on = _cm_z.TESOURARIA_ESCALA_PELOS_VIZINHOS, _cm_z.TESOURARIA_NEGATIVA_PELO_MODULO, _cm_z.TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR
     tes = tes.with_columns(pl.lit(None, pl.String).alias("conferencia_tesouraria_vizinhos"))
-    if not (esc_on or neg_on or esp_on) or tes.height == 0:
+    if not (esc_on or neg_on or esp_on or _cm_z.TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA) or tes.height == 0:
         return tes
     cum = _cum_eventos(ev)
     em = {}
@@ -1681,6 +1686,33 @@ def _conferir_tesouraria_pelos_vizinhos(tes, emit, ev):
                 r["tesouraria"], r["estado_tesouraria"], r["_conf"] = m_, "positivo", "negativa_pelo_modulo_igual_a_vizinha"
             else:
                 r["estado_tesouraria"] = r["_conf"] = "indeterminada_negativa_sem_vizinha_igual"
+    # 2b. tesouraria nova ou que sobe acima de 10% das emitidas, sem outro documento com o mesmo número
+    if _cm_z.TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA:
+        marcar = []
+        for r in L:
+            if r["tipo_doc"] not in itr_dfp or r["data_ref"] is None or r["tesouraria"] is None or r["tesouraria"] <= 0 \
+                    or r["estado_tesouraria"].startswith("indeterminada_"):
+                continue
+            e_ = em.get((r["company_id"], r["especie"], r["tipo_doc"], str(r["doc_id"]), r["versao"]))
+            if e_ is None or e_ <= 0 or r["tesouraria"] <= TES_ACIMA_DAS_EMITIDAS_E5Z * e_:
+                continue
+            ch = (r["company_id"], r["especie"])
+            # posição anterior (qualquer fonte, outro documento, zero inclusive, até DIAS_VIZINHA_E5Z dias): se a tesouraria não sobe (2%), não é nova
+            ant = None
+            for p in por.get(ch, []):
+                if str(p["doc_id"]) == str(r["doc_id"]) or p["tesouraria"] is None or p["tesouraria"] < 0 or p["data_ref"] is None \
+                        or p["estado_tesouraria"].startswith("indeterminada_") or not (0 <= (r["data_ref"] - p["data_ref"]).days <= DIAS_VIZINHA_E5Z):
+                    continue
+                k_ = (p["data_ref"], p["data_pub"] or p["data_ref"], str(p["doc_id"]), p["versao"] or 0)
+                if ant is None or k_ > ant[0]:
+                    ant = (k_, p)
+            if ant is not None and r["tesouraria"] <= ant[1]["tesouraria"] * math.exp(cum(ch, r["data_ref"]) - cum(ch, ant[1]["data_ref"])) * 1.02:
+                continue
+            if any(abs(r["tesouraria"] / v - 1) <= 0.02 for v in vizinhas(r, False)):
+                continue
+            marcar.append(r)
+        for r in marcar:
+            r["estado_tesouraria"] = r["_conf"] = "indeterminada_acima_de_10pct_sem_documento_que_confirme"
     # 3. espécie
     if esp_on:
         def igual(a_, b_):
