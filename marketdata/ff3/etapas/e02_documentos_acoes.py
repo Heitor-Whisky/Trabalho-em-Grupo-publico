@@ -1332,7 +1332,11 @@ def alinhar_base(emit, ev):
                             continue
                         y_q = y["emitidas"] / (y.get("_fator_v215") or 1.0)
                         y_v = y_q * math.exp(c_v - cum_em(chave, y.get("_ref_ef_v215") or y["data_ref"]))      # o anterior na véspera da data ex
-                        if abs(math.log(x["emitidas"] / (y_v * rz))) < 0.01 and abs(math.log(x["emitidas"] / y_v)) >= 0.01:
+                        # E5y (revisão do PR 127): o documento mais recente que já traz a MESMA quantidade prova que ela não é nova (000094: aumento de capital
+                        # que coincide com a bonificação; 021490: ITR desatualizado); a busca para no primeiro documento igual, sem marcar
+                        if abs(math.log(x["emitidas"] / y_v)) < 0.01:
+                            break
+                        if abs(math.log(x["emitidas"] / (y_v * rz))) < 0.01:
                             base, ref_ef, fator_base = "pos_evento_antecipado_pela_quantidade", dx - _td_aq(days=1), rz
                             ln_post = math.log(x["emitidas"] / (y_v * rz))
                             break

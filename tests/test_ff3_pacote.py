@@ -1001,12 +1001,16 @@ def _antecipado(tmp_path, monkeypatch, ligada):
     doc("S", "ITR", "s3", "2024-09-30", "2024-11-12", 9140947.0)
     doc("Q", "ITR", "q1", "2024-06-30", "2024-08-10", 228523689.0)
     doc("Q", "FRE", "q2", "2024-09-16", "2024-09-16", 228523689.0)
+    doc("T", "ITR", "t1", "2023-12-31", "2024-03-20", 1000.0)
+    doc("T", "ITR", "t2", "2024-03-31", "2024-05-10", 1100.0)    # aumento de capital real de 10%: o mais recente já tem a quantidade
+    doc("T", "FRE", "t3", "2024-09-16", "2024-09-16", 1100.0)
     doc("R", "ITR", "r1", "2024-03-31", "2024-05-10", 1000000.0)
     doc("R", "FRE", "r2", "2024-06-01", "2024-06-01", 2000000.0)
     emit = pl.DataFrame(lin)
     ev = pl.DataFrame([{"company_id": "S", "especie": "ON", "data_ex": D("2024-10-08"), "razao": 0.04},
                        {"company_id": "Q", "especie": "ON", "data_ex": D("2024-10-08"), "razao": 0.04},
-                       {"company_id": "R", "especie": "ON", "data_ex": D("2024-12-01"), "razao": 2.0}])
+                       {"company_id": "R", "especie": "ON", "data_ex": D("2024-12-01"), "razao": 2.0},
+                       {"company_id": "T", "especie": "ON", "data_ex": D("2024-10-08"), "razao": 1.1}])
     r = e02.alinhar_base(emit, ev)
     return {x["doc_id"]: (x["base_do_documento"], x["data_ref_efetiva"], x["emitidas"]) for x in r.iter_rows(named=True)}
 
@@ -1020,6 +1024,7 @@ def test_e02_documento_antes_da_data_ex_com_a_quantidade_nova_esta_na_base_nova(
     assert lig["s3"][0] == "pos_evento"                       # o ITR de 30/09 deixa de sair "pré" contra o FRE agrupado
     assert lig["q2"][0] == "sem_evento_no_intervalo"          # quantidade antiga: não é antecipado
     assert lig["r2"][0] == "sem_evento_no_intervalo"          # evento a mais de 120 dias da entrega
+    assert lig["t3"][0] == "sem_evento_no_intervalo"          # o ITR anterior mais recente já tem a quantidade (E5y: 000094, 021490)
     des = _antecipado(tmp_path, monkeypatch, False)
     assert des["s2"][0] == "sem_evento_no_intervalo" and des["s3"][0] == "pre_evento"
 
