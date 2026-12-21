@@ -57,6 +57,15 @@ REGRAS = {"QUANTIDADE_IMPOSSIVEL_CONTRA_FRE": bool, "REGRA_A_DUAS_PASSADAS": boo
           # marketdata (leitura da 012653 03/2014, revisão do PR 128), e02: as versões do FRE baixadas no ENET (v1 da D39, intermediárias da D48) usam na C5/C6 o
           # 17.3 da última versão do mesmo FRE (dados abertos), só com os eventos aprovados até a entrega delas
           "VERSOES_ENET_COM_17_3_DA_ULTIMA": bool,
+          # fase E, E5z (cartões do pesquisador de 21/12/2026 09:17 UTC), e02: tesouraria do ITR/DFP conferida pelas posições vizinhas. Escala: o x1000 da tesouraria
+          # acima de 10% das emitidas só vale se cair na ordem das vizinhas ("O valor que bate com os vizinhos"); espécie: saldo que pula de espécie fica na do FRE da
+          # mesma data ou do documento anterior ("A do FRE ou do anterior"); sinal: negativa vale sem o sinal se uma vizinha confirma ("Sem sinal, se um vizinho confirmar")
+          "TESOURARIA_ESCALA_PELOS_VIZINHOS": bool,
+          "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR": bool,
+          "TESOURARIA_NEGATIVA_PELO_MODULO": bool,
+          # fase E, E5z (cartão do pesquisador de 21/12/2026 11:50 UTC, "NA até um documento confirmar"), e02: tesouraria do ITR/DFP nova ou que sobe acima de 10%
+          # das emitidas fica NA até outro documento trazer o mesmo número
+          "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA": bool,
           # marketdata (leitura B1 da revisão do PR 128, 018309), e02: na DISTRIBUICAO_NO_RAD, balanço com aumento ou redução de capital do FRE entre a
           # referência dele e a entrega da versão não confirma nem desmente (os eventos levam o balanço, os aumentos não)
           "DISTRIBUICAO_SEM_FLUXO_NO_MEIO": bool}

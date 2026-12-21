@@ -193,11 +193,13 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                                            "uso_post": r["uso_de_versao_posterior_possivel"], "versao_gt1": r["versao_maior_que_1"],
                                            # v2.22 (D60): fonte comprobatória do uso antes da publicação da versão
                                            "corrob_doc": r.get("corroboracao_doc_id"), "corrob_pub": r.get("corroboracao_publicacao")})
-        tes_d = docs_por(tes, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"], "pub": r["utilizavel_desde"], "pub_versao": r["data_pub"], "q": r["tesouraria"],
+        tes_d = docs_por(tes, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"], "pub": r["utilizavel_desde"], "pub_versao": r["data_pub"], "q": r["tesouraria"], "estado": r.get("estado_tesouraria"),
                                          "base": r["base_tesouraria"], "descartado": False, "corrob_doc": r.get("corroboracao_doc_id"), "corrob_pub": r.get("corroboracao_publicacao")})
         emit_rec = emit_d                     # reconciliação entre documentos consecutivos: estado final (diagnóstico)
         # fase E, E5i/E5j (TESOURARIA_POSICAO_MAIS_RECENTE): posições de tesouraria do FRE para leitura (e02), com a data desde a qual a causa é conhecida
         LEIT_T = {}
+        IND_E5Z = (_cm0.TESOURARIA_ESCALA_PELOS_VIZINHOS or _cm0.TESOURARIA_NEGATIVA_PELO_MODULO or _cm0.TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR
+                   or _cm0.TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA)
         if _cm0.TESOURARIA_POSICAO_MAIS_RECENTE:
             for r_ in E.ler_dado("acoes_docs_tesouraria_fre_para_leitura").filter(pl.col("causa_leitura") != "tesouraria_em_especie_sem_acoes").iter_rows(named=True):
                 k_ = (r_["company_id"], r_["especie"], str(r_["doc_id"]), r_["data_ref"])
@@ -258,7 +260,7 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
             st_t = E.ler_dado("acoes_docs_tesouraria_temporal")
             tes_d = docs_por(st_t, lambda r: {"doc_id": r["doc_id"], "versao": r["versao"], "tipo": r["tipo_doc"], "ref": r["data_ref_efetiva"], "ref_sel": r["data_ref"], "ref_doc": r["data_ref"],
                                               "pub": r["data_pub"], "pub_versao": r["data_pub"], "q": r["tesouraria"], "base": r["base_tesouraria"], "descartado": False,
-                                              "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"]})
+                                              "estado": r.get("estado_tesouraria"), "estado_desde": r["estado_desde"], "estado_ate": r["estado_ate"]})
         # v2.18 (DECLARACOES_V2_18.md, D38): tesouraria da própria companhia pelo formulário mensal da Instrução CVM 358 (posição individual; saldo final do mês; publicação =
         # entrega), lote v218 conferido por script. Entra na lista de documentos de tesouraria em todas as execuções; a escolha da âncora segue a regra existente.
         L38 = _cm0.FONTES / "recuperacoes_v218" / "tesouraria"
@@ -1040,6 +1042,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         def _lt(x_):
                             # a causa vale desde leitura_desde; o FRE contraditório vale em qualquer data (com a data da prova e a marca de prova posterior)
                             l_ = LEIT_T.get((ent, esp, str(x_["doc_id"]), x_.get("ref_doc")))
+                            if l_ is None and IND_E5Z and (x_.get("estado") or "").startswith("indeterminada_"):
+                                return x_["estado"]          # fase E, E5z: tesouraria do ITR/DFP que as vizinhas não confirmam (escala ou sinal), desde a entrega
                             return l_[1] if l_ is not None and (a >= l_[0] or l_[1] == CONTRA_) else None
                         def _sd(x_):
                             return (ent, esp, str(x_["doc_id"]), x_.get("ref_doc")) in SEM_DATA_T
@@ -1053,7 +1057,8 @@ def calcular(E, emit=None, tes=None, contemporanea=None, usar_estados=True, so_a
                         ld_ = LEIT_DOC.get((ent, str(ta["doc_id"]), ta.get("ref_doc"))) if ta is not None and anc["tipo"] != "SUCESSAO" else None
                         doc_em_leitura_ = ld_ is not None and (a >= ld_[0] or ld_[1])
                         if c_ is not None or doc_em_leitura_:
-                            dp_ = LEIT_T[(ent, esp, str(ta["doc_id"]), ta.get("ref_doc"))][0] if c_ is not None else ld_[0]
+                            k_lt_ = (ent, esp, str(ta["doc_id"]), ta.get("ref_doc"))
+                            dp_ = (LEIT_T[k_lt_][0] if k_lt_ in LEIT_T else ta["pub_versao"]) if c_ is not None else ld_[0]
                             row[f"tesouraria_data_prova_{esp}"] = dp_
                             row[f"tesouraria_prova_posterior_{esp}"] = a < dp_
                         if (c_ is not None and c_ != "mesmo_saldo_na_outra_especie") or (c_ is None and doc_em_leitura_):
