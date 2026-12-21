@@ -1,0 +1,74 @@
+colunas iguais: True
+
+### acoes_docs_tesouraria, todas as colunas: só na E5z2 3 | só na E5z3 3
+shape: (6, 6)
+| company_id    | especie | tipo_doc | doc_id | data_ref   | tesouraria |
+| ---           | ---     | ---      | ---    | ---        | ---        |
+| str           | str     | str      | str    | date       | f64        |
+|---------------|---------|----------|--------|------------|------------|
+| BR_CVM_024112 | ON      | ITR      | 156794 | 2026-03-31 | 0.0        |
+| BR_CVM_024112 | PN      | ITR      | 156794 | 2026-03-31 | 88679.0    |
+| BR_CVM_024112 | PN      | ITR      | 160990 | 2026-06-30 | 0.0        |
+| BR_CVM_024112 | ON      | ITR      | 156794 | 2026-03-31 | 88679.0    |
+| BR_CVM_024112 | PN      | ITR      | 156794 | 2026-03-31 | 0.0        |
+| BR_CVM_024112 | PN      | ITR      | 160990 | 2026-06-30 | 0.0        |
+
+### colunas M1 ['fre_rad_distribuicao_data_prova', 'fre_rad_distribuicao_prova_posterior'] : linhas 64715 | diferem 0
+
+### 012653 2014-02: colunas E5z3 x _r28b (13): circ_ON,circ_PN,q_ON,q_PN,q_PN_total,me_ON,me_PN,me_documental,me_reconstruida,tes_ON,circ_reconstruida_ON,tes_PN,circ_reconstruida_PN
+colunas E5z2 x _r27 (13): circ_ON,circ_PN,q_ON,q_PN,q_PN_total,me_ON,me_PN,me_documental,me_reconstruida,tes_ON,circ_reconstruida_ON,tes_PN,circ_reconstruida_PN | mesmo conjunto: True
+
+### 012653 2014-03: colunas E5z3 x _r28b (13): circ_ON,circ_PN,q_ON,q_PN,q_PN_total,me_ON,me_PN,me_documental,me_reconstruida,tes_ON,circ_reconstruida_ON,tes_PN,circ_reconstruida_PN
+colunas E5z2 x _r27 (13): circ_ON,circ_PN,q_ON,q_PN,q_PN_total,me_ON,me_PN,me_documental,me_reconstruida,tes_ON,circ_reconstruida_ON,tes_PN,circ_reconstruida_PN | mesmo conjunto: True
+
+### 012653 2014-02: emitidas/doc/base_documento iguais à _r28b? {'emitidas_ON': True, 'doc_ON': True, 'base_documento_ON': True, 'emitidas_PN': True, 'doc_PN': True, 'base_documento_PN': True}
+shape: (13, 3)
+| coluna               | e5z3_menos_r28b | e5z2_menos_r27 |
+| ---                  | ---             | ---            |
+| str                  | f64             | f64            |
+|----------------------|-----------------|----------------|
+| circ_ON              | 3.06135e7       | 3.06135e7      |
+| circ_PN              | -3.06135e7      | -3.06135e7     |
+| circ_reconstruida_ON | 3.06135e7       | 3.06135e7      |
+| circ_reconstruida_PN | -3.06135e7      | -3.06135e7     |
+| me_ON                | 3.8328102e8     | 3.8328102e8    |
+| me_PN                | -3.5512e8       | -3.5512e8      |
+| me_documental        | 2.816442e7      | 2.816442e7     |
+| me_reconstruida      | 2.8164e7        | 2.8164e7       |
+| q_ON                 | 3.06135e7       | 3.06135e7      |
+| q_PN                 | -3.06135e7      | -3.06135e7     |
+| q_PN_total           | -3.06135e7      | -3.06135e7     |
+| tes_ON               | -3.06135e7      | -3.06135e7     |
+| tes_PN               | 3.06135e7       | 3.06135e7      |
+
+### 012653 2014-03: emitidas/doc/base_documento iguais à _r28b? {'emitidas_ON': True, 'doc_ON': True, 'base_documento_ON': True, 'emitidas_PN': True, 'doc_PN': True, 'base_documento_PN': True}
+shape: (13, 3)
+| coluna               | e5z3_menos_r28b | e5z2_menos_r27 |
+| ---                  | ---             | ---            |
+| str                  | f64             | f64            |
+|----------------------|-----------------|----------------|
+| circ_ON              | 1.6673e8        | 1.6673e8       |
+| circ_PN              | -1.5307e8       | -1.5307e8      |
+| circ_reconstruida_ON | 1.6673e8        | 1.6673e8       |
+| circ_reconstruida_PN | -1.5307e8       | -1.5307e8      |
+| me_ON                | 3.8347e8        | 3.8347e8       |
+| me_PN                | -3.5665e8       | -3.5665e8      |
+| me_documental        | 2.6826e7        | 2.6826e7       |
+| me_reconstruida      | 2.6826e7        | 2.6826e7       |
+| q_ON                 | 1.6673e8        | 1.6673e8       |
+| q_PN                 | -1.5307e8       | -1.5307e8      |
+| q_PN_total           | -1.5307e8       | -1.5307e8      |
+| tes_ON               | -1.6673e8       | -1.6673e8      |
+| tes_PN               | 1.530675e8      | 1.530675e8     |
+
+### 024112 PN ITR 160990: colunas que diferem
+shape: (4, 3)
+| coluna                  | e5z2  | e5z3       |
+| ---                     | ---   | ---        |
+| str                     | str   | str        |
+|-------------------------|-------|------------|
+| corroboracao_doc_id     | None  | 156794     |
+| corroboracao_publicacao | None  | 2026-05-07 |
+| corroboracao_data_ref   | None  | 2026-03-31 |
+| tesouraria_corroborada  | False | True       |
+[conferir] fim: código 0, pico 0.4 GB (teto 4.0 GB), 0.8 s
