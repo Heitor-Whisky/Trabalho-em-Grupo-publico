@@ -125,6 +125,7 @@ RAD_VERSOES_TESTE = False
 _RAD_DIR_CONF = Path(_CAM["rad_conferencia"]) if _CAM.get("rad_conferencia") else FONTES / "recuperacoes_v225" / "rad_versoes"
 RAD_CONFERENCIA = _RAD_DIR_CONF / "conferencia_coleta.json"
 RAD_SEM_QUADRO_CONFERIDOS = _RAD_DIR_CONF / "sem_quadro_conferidos.csv"
+TESOURARIA_ITEM_15_1 = _RAD_DIR_CONF / "tesouraria_item_15_1.csv"          # marketdata (fase E): ações em tesouraria do item 15.1 dos FRE do RAD, curado
 # marketdata (fase E, E5o): conversões entre espécies curadas; "conversoes_curadas" na configuração aponta para a cópia versionada no checkout (com as conversões
 # provadas pelos FRE: 002429, 014826, 017892); sem a chave, o arquivo original do FF3
 CONVERSOES_CURADAS = Path(_CAM["conversoes_curadas"]) if _CAM.get("conversoes_curadas") else FONTES / "reorganizacoes" / "conversoes_curadas.csv"
@@ -153,6 +154,8 @@ TESOURARIA_ESCALA_PELOS_VIZINHOS = _R["TESOURARIA_ESCALA_PELOS_VIZINHOS"]       
 TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR = _R["TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR"]   # fase E, E5z: saldo que pula de espécie fica na do FRE ou do anterior
 TESOURARIA_NEGATIVA_PELO_MODULO = _R["TESOURARIA_NEGATIVA_PELO_MODULO"]               # fase E, E5z: tesouraria negativa do ITR/DFP vale sem o sinal se a vizinha confirma
 TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA = _R["TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA"]     # fase E, E5z: tesouraria nova acima de 10% fica NA até um documento confirmar
+TESOURARIA_VIZINHA_DISTANTE_IGUAL = _R["TESOURARIA_VIZINHA_DISTANTE_IGUAL"]           # fase E, revisão do PR 129 (M1): vizinha distante com o mesmo número confirma
+TESOURARIA_ITEM_15_1_CONFIRMA = _R["TESOURARIA_ITEM_15_1_CONFIRMA"]                   # fase E, revisão do PR 129 (M5): o item 15.1 do FRE confirma
 QUADRO_ANTES_DO_FLUXO = _R["QUADRO_ANTES_DO_FLUXO"]     # marketdata (cartão 20/12/2026 02:31 UTC): quadro 17.1 aprovado antes de aumento não o inclui
 D35_QUADRO_DEPOIS_DA_APROVACAO = _R["D35_QUADRO_DEPOIS_DA_APROVACAO"]   # marketdata (025461 2026-10): na D35, quadro 17.1 autorizado antes da aprovação do evento não vale
 C6_17_3_DO_RAD = _R["C6_17_3_DO_RAD"]                   # marketdata (011258 12/2010): C5/C6 com o 17.3 da própria versão do RAD; C6 com evento no meio
@@ -165,7 +168,8 @@ CHAVES_V2_25 = {k: _R[k] for k in ("QUANTIDADE_IMPOSSIVEL_CONTRA_FRE", "REGRA_A_
                                     "FLUXO_DATA_E_ENTREGA_DO_MESMO_FRE", "ANTECIPADO_PELA_QUANTIDADE", "D35_QUADRO_DEPOIS_DA_APROVACAO", "C6_17_3_DO_RAD", "DISTRIBUICAO_NO_RAD",
                                     "VIZINHO_COM_QUADRO_DESATUALIZADO", "VERSOES_ENET_COM_17_3_DA_ULTIMA",
                                     "TESOURARIA_ESCALA_PELOS_VIZINHOS", "TESOURARIA_ESPECIE_DO_FRE_OU_ANTERIOR", "TESOURARIA_NEGATIVA_PELO_MODULO",
-                                    "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
+                                    "TESOURARIA_ACIMA_DE_10PCT_CONFIRMADA", "TESOURARIA_VIZINHA_DISTANTE_IGUAL",
+             "TESOURARIA_ITEM_15_1_CONFIRMA")} | {"RAD_VERSOES": str(RAD_VERSOES), "RAD_VERSOES_TESTE": RAD_VERSOES_TESTE}
 
 
 def _na_variante(path, leitura):
